@@ -44,7 +44,7 @@ describe('Chime Caller (ENEMIES-elites.md l.529)', () => {
   // "with the two auras (LA3 Drowned Toll, LA8 Harmonic Cadence)" (R71: 'aura', "a broken neutral aura about
   // a body"). The octagon is the painter's, by the card; the shape that is drawn by is the ring's own.
   it('Harmonic Cadence: the ring of its tell prints the contract\'s neutral mark `aura`, the ring as it lies, from the tell\'s first tick to its last, and stands locked through the Strike (l.552; R71; the lead, 6:15 AM)', () => {
-    ringPrintsAura('Harmonic Cadence, Chime Caller');
+    ringPrintsAura('Harmonic Cadence, Chime Caller', 'aura.chime');
   });
   it('Harmonic Cadence refreshes its links once, on the bodies it linked that live, to the same end; a Caller that left refreshes none (l.554)', () => {
     const heading = 'Harmonic Cadence, Chime Caller';

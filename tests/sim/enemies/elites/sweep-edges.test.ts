@@ -874,7 +874,7 @@
 import { describe, expect, it } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
-import { addHazard, enemyById } from '../../../../src/sim/contract/index';
+import { addHazard, enemyById, markFamilyOf } from '../../../../src/sim/contract/index';
 import type { Barrier, BossFight, DataId, Enemy, EnemyHit, Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
 import { births, eliteBand, eliteCards, eliteGait, eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card, Lock, Look } from '../../../../src/sim/enemies/elites/index';
@@ -5682,7 +5682,7 @@ describe('the forty-ninth sweep: the Solar Standard with another body\'s mark on
     const far = off(n('reach_L'));
     if (foreign) addHazard(bed.state, { ownerId: NEVER, owner: 'enemies', attack: '', class: 'Hit', phase: 'live', shape: { kind: 'circle', x: far.x, y: far.y, r: 0 }, liveAt: 0, endAt: NEVER, once: true, own: {} });
     const at = start(bed, heading);
-    const auras = (): number => bed.hazards().filter((h) => h.phase !== 'spent' && h.card === heading && h.mark?.kind === 'aura').length;
+    const auras = (): number => bed.hazards().filter((h) => h.phase !== 'spent' && h.card === heading && h.mark !== undefined && markFamilyOf(h.mark.kind) === 'aura').length;
     let zoned = 0;
     const read = (): void => {
       const zone = bed.bag().zone;

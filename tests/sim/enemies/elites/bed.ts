@@ -9,7 +9,7 @@
 import { expect } from 'vitest';
 import { catalogue, rosters, settingNumber, SOUND_KEY_ANY, SOUND_KEY_JOIN, soundTriggers } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
-import { addEnemy, addHazard, makeFixture, viewAtStart, ZOOM_NONE } from '../../../../src/sim/contract/index';
+import { addEnemy, addHazard, makeFixture, markFamilyOf, viewAtStart, ZOOM_NONE } from '../../../../src/sim/contract/index';
 import type { DamageClass, DataId, Enemy, Fixture, Hazard, NeutralMarkKind, SimEvent, State, Vec } from '../../../../src/sim/contract/index';
 import type { CardKeys, Gait, HandSays, Host, Laid } from '../../../../src/sim/enemies/frame';
 import { bagOf, cardsOfElite, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
@@ -495,7 +495,7 @@ export function cued(trigger: 'attackBeat' | 'enemyBeat', parts: string[]): bool
 
 /** A tick no cooldown of a test reaches. */
 export const NEVER = Number.MAX_SAFE_INTEGER;
-/** The contract's word for a rally's ring (R71, NEUTRAL_MARK_KINDS). */
+/** The contract's word for a rally's ring, the family's own (R71, NEUTRAL_MARK_KINDS; a card's own word is of this family, O1738). */
 const AURA: NeutralMarkKind = 'aura';
 
 /** Start a card of the bed's elite by its heading: the other card waits on its cooldown. */
@@ -606,7 +606,7 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
     // a solid to be: it lies live under its crest while the crest stands, and never hurts (CONTRACT 3B).
     // Nor is a rally's aura: its locked ring stands live through the card's Strike and never hurts (the lead's
     // ruling of Dec 5, 2026, 6:15 AM MT; ./looks.ts ringPrintsAura holds its ticks).
-    if (live.some((h) => h.own['harm'] !== true && h.effect !== 'slow' && h.effect !== 'solid' && h.mark?.kind !== AURA)) neutralLive = true;
+    if (live.some((h) => h.own['harm'] !== true && h.effect !== 'slow' && h.effect !== 'solid' && (h.mark === undefined || markFamilyOf(h.mark.kind) !== AURA))) neutralLive = true;
     hits.forEach((spot, i) => { if (bed.touched(spot)) hit[i] = true; });
     misses.forEach((spot, i) => { if (bed.touched(spot)) missed[i] = true; });
   });

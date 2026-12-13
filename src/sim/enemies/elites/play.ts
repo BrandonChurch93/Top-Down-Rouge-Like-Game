@@ -9,8 +9,8 @@
 // as any other). The bag is plain JSON: a save carries it.
 import { cos, hypot, sin } from '../../../core/math';
 import { catalogue, rosterChild } from '../../../data/index';
-import { addHazard, clipsMark, enemyById, firstHit, hudOverGround, sharedStatus, solidGap, solidsOf, stopsShot, wholeOf } from '../../contract/index';
-import type { AnyShape, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
+import { addHazard, clipsMark, enemyById, firstHit, hudOverGround, markFamilyOf, sharedStatus, solidGap, solidsOf, stopsShot, wholeOf } from '../../contract/index';
+import type { AnyShape, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, NeutralMarkKind, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, keysOf, linked, shapeTouches } from '../hand';
 import { restSite, ruleCap, ruleInPlay } from '../landrule';
@@ -957,29 +957,37 @@ function strikeBegins(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBa
 
 /**
  * The planted zone on the ground (ENEMIES-elites.md l.275: "anchoring a fixed ground aura zone (radius 3.20 L)
- * for `SolarStandardDuration` 5.00 s", "the bone-gold sun-ring settles on the floor under all danger marks";
+ * for `SolarStandardDuration` 5.00 s", "bone-gold sun-ring settles on the floor under all danger marks";
  * l.277 "bone-gold floor ring overlay"; l.278 "the 3.20 L gold circle"; the lead's ruling of Dec 5, 2026,
  * 7:54 AM MT: "a neutral aura hazard for the zones time, hurting nobody"). The ring of the tell stands through
  * the Strike (`lay`); on the tick it is off the ground the zone itself is laid as one hazard of its own: the
  * zone's circle where the staff stands, live to the zone's last tick, effect 'none', the contract's neutral
- * word 'aura' (../../contract/types.ts, NEUTRAL_MARK_KINDS) with the circle as the shape that is drawn. So on
- * no tick two rings of the card lie, and on every tick of the zone one does.
+ * word of the aura's family (../../contract/types.ts, NEUTRAL_MARK_KINDS) with the circle as the shape that is
+ * drawn. So on no tick two rings of the card lie, and on every tick of the zone one does.
+ * THE WORD (the keeper's row O1738): the zone says the word its card's own ring says ('aura.sun' for the Solar
+ * Standard), read off the card and typed nowhere here, and the ring that still lies is known by its family
+ * (the contract's `markFamilyOf`), not by a word.
+ * PICK (l.275 "bone-gold sun-ring settles on the floor"; the contract words the card's Tell, l.273, and
+ * names no line of the zone): the planted zone is the same card's aura and prints the same word. To undo:
+ * `word` below. A card that stays and whose ring names no word of the family (none today) prints the plain one.
  * It is no mark of a cast (`bag.hz` holds none of it): a freeze of the body does not hold it, as it does not
  * hold the zone (`tendZone`). It ends with the zone, and so with its body (l.275: "immediately when
  * Sun-Priestess dies"): it carries no `own.stays`, the module spends it with a body that leaves, and `unzone`
  * spends it wherever this hand ends the zone. It gates nothing: `canHurt` reads marks that hurt, `siteFree`
  * what stays, the ridge's own read skips what has the effect 'none' (`seedRidge`).
  */
+const ZONE_AURA = 'aura' satisfies NeutralMarkKind;
 function groundZone(state: State, ctx: Ctx, e: Enemy, z: Zone): void {
   if (z.hz >= 0) return;
   const card = cardsFor(state, ctx, e)[z.card];
   if (!card) return;
-  if (state.hazards.some((h) => h.owner === 'enemies' && h.ownerId === e.id && h.phase !== 'spent' && h.own['elite'] === true && h.card === card.heading && h.mark?.kind === 'aura')) return;
+  if (state.hazards.some((h) => h.owner === 'enemies' && h.ownerId === e.id && h.phase !== 'spent' && h.own['elite'] === true && h.card === card.heading && h.mark !== undefined && markFamilyOf(h.mark.kind) === ZONE_AURA)) return;
   const tick = state.clock.tick;
+  const word = card.acts.flatMap((a) => a.marks).map((m) => m.neutral).find((k) => k !== undefined && markFamilyOf(k) === ZONE_AURA) ?? ZONE_AURA;
   const h = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: 'Graze', phase: 'live', shape: { kind: 'circle', x: z.x, y: z.y, r: z.r },
     liveAt: tick, endAt: z.until, once: false, raw: 0, effect: 'none', tellAt: tick,
-    mark: { kind: 'aura', shape: { kind: 'circle', x: z.x, y: z.y, r: z.r }, from: tick },
+    mark: { kind: word, shape: { kind: 'circle', x: z.x, y: z.y, r: z.r }, from: tick },
     own: { elite: true, form: 'zone', harm: false, g: 0, flock: 0, m: { k: 'stand' }, body: e.body },
   });
   z.hz = h.id;

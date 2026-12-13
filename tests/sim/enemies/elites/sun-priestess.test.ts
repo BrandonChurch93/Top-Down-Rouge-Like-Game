@@ -35,7 +35,7 @@ describe('Sun-Priestess (ENEMIES-elites.md l.262)', () => {
   // 'aura' ... The Solar Standard's ring lies about her planted staff point and stays when she walks on, so
   // its mark's shape is the zone's own and not her body's: hold that in its test."
   it('Solar Standard: the ring of its tell prints the contract\'s neutral mark `aura`, and the shape it is drawn by is the zone\'s own: where the staff is planted at the strike, at the zone\'s reach, locked through the Strike and following nobody (l.273, l.275, l.278; R71; the lead, 6:15 AM)', () => {
-    const { t, ring } = ringPrintsAura('Solar Standard, Sun-Priestess');
+    const { t, ring } = ringPrintsAura('Solar Standard, Sun-Priestess', 'aura.sun');
     // The Strike is ridden to its end: the staff was planted on its first tick, and the zone stands on.
     const drawn = { ...ring.mark!.shape };
     expect(t.bed.state.clock.tick).toBe(ring.endAt);
@@ -49,7 +49,7 @@ describe('Sun-Priestess (ENEMIES-elites.md l.262)', () => {
     expect(zone!.until).toBeGreaterThan(ring.endAt);
   });
   // "S1: ... anchoring a fixed ground aura zone (radius 3.20 L) for `SolarStandardDuration` 5.00 s" (l.275);
-  // "S2: ... the bone-gold sun-ring settles on the floor under all danger marks" (l.275); "bone-gold floor ring
+  // "S2 bone-gold sun-ring settles on the floor under all danger marks" (l.275); "bone-gold floor ring
   // overlay" (l.277); "the 3.20 L gold circle" (l.278). The lead's ruling of Dec 5, 2026, 7:54 AM MT: "a
   // neutral aura hazard for the zones time, hurting nobody ... (1) a neutral aura must NOT take a free site
   // from a ridge or count as a danger in any count that gates a rule". The ring of the tell stands through the
@@ -57,7 +57,8 @@ describe('Sun-Priestess (ENEMIES-elites.md l.262)', () => {
   // zone's last tick, so the scene has the circle to draw for as long as the zone links.
   describe('Solar Standard: the planted zone lies on the ground as a neutral aura for its time (l.275, l.277, l.278)', () => {
     const heading = 'Solar Standard, Sun-Priestess';
-    const AURA: NeutralMarkKind = 'aura';
+    /** The card's own word of the aura's family (the contract's NEUTRAL_MARK_KINDS; O1738): the zone says what its ring says. */
+    const AURA: NeutralMarkKind = 'aura.sun';
     /** The card's auras that lie on the ground: a hazard that is spent is off it (the module's pass takes it from the list). */
     const auras = (t: Tell): Hazard[] => t.bed.hazards().filter((h) => h.phase !== 'spent' && h.card === heading && h.mark?.kind === AURA);
     /** The card begun and ridden to the tick its ring ends: the first tick of the zone's own hazard. */
