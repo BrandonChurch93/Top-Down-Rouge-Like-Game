@@ -34,10 +34,15 @@
 // file's own form composed in the room under the banner (src/ui/binders/g2/banner-room.ts `ROOMED_WHERE_BARE`),
 // which holds the banner by the composer's hand and not by this one; those forms, and the calm files they are
 // of, are counted here and held whole by tests/ui/binders/upgrades-room.test.ts.
+// NOT ASKED HERE EITHER (turned with the cure of the keeper's row O3561; before it clause 6 asked of them the
+// view bound with no trouble, and they were named NOT DONE): the Store of the sideways phone under the storage's
+// trouble, but for two moments. The page binds each file's form composed under the banner (`ROOMED_WHERE_BARE`
+// again); those forms and the calm files they are of are counted here and held whole by
+// tests/ui/binders/store-column.test.ts.
 // ON THE PAGE: a profile whose storage refuses opens the Store and the Upgrades from Main in each window: the
-// banner stands with its offers live (on the upright phone the law's own, on the computer's Upgrades the
-// room's), but on the one view named NOT DONE there, which holds none; every control of the view is as with no
-// trouble, and no offer lies on one in sight.
+// banner stands with its offers live (on the upright phone the law's own, on the computer's Upgrades and the
+// sideways phone's Store the room's), but on a view named NOT DONE there (none is), which holds none; every
+// control of the view is as with no trouble, and no offer lies on one in sight.
 // No word and no number of the game is typed here: the files' own names of their pieces and moments.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -80,13 +85,17 @@ const [T100, , T150] = TEXT_SIZES;
 /**
  * NOT DONE (PICK O3466-3 of src/ui/binders/g2/column-banner.ts): the files of the Store on the sideways phone
  * on which the banner is not laid, the list being left lower than its tallest row (at the first Text size the
- * stock is a grid of cards, and a card is taller than what the storage's banner leaves of the window): by Text
- * size and trouble, the moments, or `true` for every moment. Left as bound with no trouble. A file more, or one
- * less, is told.
+ * stock is a grid of cards, and a card is taller than what a banner leaves of the window): by Text size and
+ * trouble, the moments, or `true` for every moment. Left as bound with no trouble. A file more, or one less, is
+ * told.
+ * TURNED with the keeper's row O3561 (PICK O3561-1, pipeline/compose/moments/store.py): under the storage's
+ * trouble at the first Text size this named every moment; it names the two the composer does not lay under the
+ * banner. The others are bound from their form composed under the banner, which this file steps past as it
+ * steps past the forge's (counted `roomed` below) and tests/ui/binders/store-column.test.ts holds whole.
  */
 const NOT_LAID: Readonly<Record<string, Readonly<Record<string, readonly string[] | true>>>> = {
   [T100]: {
-    [STORAGE]: true,
+    [STORAGE]: ['focus_tab_stock_buy', 'preview_turned'],
     [OTHER_TAB]: ['focus_tab_stock_buy', 'new_badge', 'new_badge_item_owned_not_approved', 'new_badge_item_short_gold_not_approved', 'preview_turned'],
   },
   [T150]: {
@@ -274,13 +283,13 @@ const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record
 const RIDE = 'menu.title.ride';
 const TO_MAIN = 'run.result.main_menu';
 const HUD = 'hud';
-const [WIDE, , , PHONE_SIDEWAYS] = WINDOWS;
+const [WIDE] = WINDOWS;
 /**
  * NOT DONE on the page, by window and screen: the view a profile that has ridden once opens from Main holds no
- * banner under a storage that refuses. The Store of the sideways phone is of the files named NOT DONE above (the
- * keeper's row O3561). The computer's Upgrades stood here until the cure of row O3467 composed their form.
+ * banner under a storage that refuses. None is named: the computer's Upgrades stood here until the cure of row
+ * O3467 composed their form, and the Store of the sideways phone until the cure of row O3561 composed its own.
  */
-const PAGE_NOT_LAID: readonly (readonly [string | undefined, string])[] = [[PHONE_SIDEWAYS, OPENS.store]];
+const PAGE_NOT_LAID: readonly (readonly [string | undefined, string])[] = [];
 /**
  * ON THE PAGE THE ROOM'S FORM STANDS, by window and screen (row O3467): the view under the trouble is another
  * form of the forge than the calm one (the single purchases stand in the list, so they come before Refund and
