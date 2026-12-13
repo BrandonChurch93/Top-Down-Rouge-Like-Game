@@ -16,7 +16,7 @@ import type { Clip } from '../clip';
 import { easeInOut, easeOut, keyAt, tellLoad } from '../clip';
 import type { CodeMotion } from '../plan';
 import type { BigTimes } from './plan';
-import { leanAt, wayOf } from './way';
+import { leanAt, strikeShareOf, wayOf } from './way';
 
 /** The three clips of one attack of a fight, with its times in ticks as the rules count them. */
 export interface BigAttack {
@@ -221,7 +221,8 @@ export interface BigMoment {
   /**
    * The way the body moves this tick (the item's `moveAngle`: ./way.ts), in radians as `angle` is, a quarter
    * turn down the screen, not mirrored by the side. Absent: it stands, or the caller says none. A walk and a
-   * ride lean by it (./way.ts, leanOf); nothing else reads it.
+   * ride lean by it (./way.ts, leanOf), and a strike that goes up the screen keeps of its forward tilt the share
+   * that does not go up (./way.ts, strikeShareOf); nothing else reads it.
    */
   readonly way?: number | undefined;
   readonly deadAt?: number | undefined;
@@ -380,8 +381,11 @@ function intoOpening(clips: BigClips): { readonly a: BigAttack; readonly kept: n
   return tail < clips.times.opening ? { a, kept, tail } : undefined;
 }
 
-/** `kept`, in a recovery alone: the first keys of it that show, spread evenly over its ticks (BigClips.openInto). */
-function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'recovery', left: number, extra: number, run: number | undefined, kept?: number): BigPose {
+/**
+ * `way`, in a strike alone: the way the body goes (BigMoment.way). `kept`, in a recovery alone: the first keys of
+ * it that show, spread evenly over its ticks (BigClips.openInto).
+ */
+function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'recovery', left: number, extra: number, run: number | undefined, way: number | undefined, kept?: number): BigPose {
   const m = clips.motion, sq = m.squashShare, tilt = m.tiltRad, hold = clips.times.hold;
   if (state === 'tell') {
     // the first loop's extra tell is spent in the last key: the keys run on the card's own tell (LR79)
@@ -399,12 +403,13 @@ function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'r
   }
   if (state === 'strike') {
     const c = a.strike, t = clamp(c.ticks - left, 0, c.ticks), at = keyAt(c, t), key = a.strikeKeys?.[at] ?? at;
-    // the snap: full back on the tell's last tick, full forward on the strike's first; a strike of one long
-    // key (a bellow) shakes on, so that it never stands still
+    // the snap: full back on the tell's last tick, full forward on the strike's first (less forward where the
+    // strike goes up the screen: ./way.ts, strikeShareOf); a strike of one long key (a bellow) shakes on, so that
+    // it never stands still
     const shake = c.ticks / c.starts.length > hold ? TREMBLE_SHARE * Math.sin((TURN * t * TREMBLES_A_HOLD) / hold) : 0;
     const runs = a.strikeFrames;
     const named = runs && runs.length > 0 ? runs[clamp(Math.floor(run ?? 0), 0, runs.length - 1)]![at] : undefined;
-    return { frame: named ?? `${a.prefix}-strike-${key + 1}`, clip: `${a.prefix}-strike`, key, t, squash: sq * ((1 - TREMBLE_SHARE) * (1 - easeOut(t / c.ticks)) + shake), tilt, alpha: 1 };
+    return { frame: named ?? `${a.prefix}-strike-${key + 1}`, clip: `${a.prefix}-strike`, key, t, squash: sq * ((1 - TREMBLE_SHARE) * (1 - easeOut(t / c.ticks)) + shake), tilt: tilt * strikeShareOf(way), alpha: 1 };
   }
   const c = a.recovery, t = clamp(c.ticks - left, 0, c.ticks), share = t / c.ticks;
   const key = kept === undefined ? keyAt(c, t) : Math.min(Math.floor(share * kept), kept - 1);
@@ -491,7 +496,7 @@ function posed(clips: BigClips, at: BigMoment, now: number, still: boolean): Big
   const clock = (ticks: number): number => (still ? 0 : phased(now, at.id, ticks));
   if ((state === 'tell' || state === 'strike' || state === 'recovery') && left !== undefined) {
     const a = attackOf(clips, at.card), into = state === 'recovery' ? intoOpening(clips) : undefined;
-    if (a) return recoiled(clips, attackPose(clips, a, state, left, state === 'tell' ? extraTellOf(clips, a, at) : 0, at.run, into && into.a === a ? into.kept : undefined), at, now);
+    if (a) return recoiled(clips, attackPose(clips, a, state, left, state === 'tell' ? extraTellOf(clips, a, at) : 0, at.run, at.way, into && into.a === a ? into.kept : undefined), at, now);
   }
   const own = at.state !== undefined ? clips.own?.[at.state] : undefined;
   if (own && left !== undefined) {
@@ -504,7 +509,7 @@ function posed(clips: BigClips, at: BigMoment, now: number, still: boolean): Big
     // showed over its last ticks, tick for tick, so that the body comes up out of its opening into its walk. Read
     // by the rules' own clock of the opening and by no other: an opening that says no end holds its key.
     const into = intoOpening(clips);
-    if (into && left <= into.tail) return recoiled(clips, attackPose(clips, into.a, 'recovery', left, 0, undefined), at, now);
+    if (into && left <= into.tail) return recoiled(clips, attackPose(clips, into.a, 'recovery', left, 0, undefined, undefined), at, now);
   }
   if (state === 'open' || (state === undefined && at.open)) {
     // one held pose, breathing hard: the pose the rider reads as his opening (ENEMIES-bosses.md l.229). A body

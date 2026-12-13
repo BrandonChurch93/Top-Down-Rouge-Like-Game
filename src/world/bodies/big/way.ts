@@ -43,6 +43,22 @@ export function leanOf(way: number | undefined): number {
 }
 
 /**
+ * The share of its strike's forward tilt a body keeps going the way `way` (row O2604, its share by code, Dec 12,
+ * 2026). A strike throws the body forward by the whole limit, which turns the head of the picture DOWN the
+ * screen on either side: right for a blow that stands and for a lunge that goes level or down, and the wrong
+ * way for a lunge that goes UP the screen (the Giant Hellhound's first leaps of his Pounce Chain), by more than
+ * the walk ever said it (the head of this file).
+ * PICK (the giants' painter's, by rule 24, on the ruling above and the plan's line): the WHOLE where the body
+ * says no way and on a way that goes level or down; on a way that goes up, the share of the way that does not go
+ * up: whole on a level way, none straight up. The head is never LIFTED by a strike, as a walk's is: the snap of
+ * a blow stays a snap forward, and no body's top stands higher than before (./top.ts gives a giant's strike
+ * both limits whole). To undo: 1.
+ */
+export function strikeShareOf(way: number | undefined): number {
+  return way === undefined ? 1 : 1 + Math.min(0, Math.sin(way));
+}
+
+/**
  * The share of its walk's lean a body shows in a moment (the ruling at the head of this file): its way's own
  * where it says one (`leanOf`); NONE where it says no way and STANDS (a speed of 0 or under); and THE WHOLE
  * SHARE, the lean as it was before the way turned it, where it says no way and moves or says no speed (the
