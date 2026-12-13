@@ -2881,3 +2881,23 @@ The keeper's lot (his mail of 11:13 PM MT, STATED): "evolve_fuse_choice at Text 
 The two playproof files that write (read before their runs) were ridden on the prober's terms for writers: no file newer than the stamp outside node_modules and .git, none in .git, status 0, nothing alive after; the empty folders `out/work/playproof/rider` were left behind, named to him.
 
 **The lead's ruling on the tap (his mail cch228 of 11:36 PM MT, STATED):** "THE TAP TOO ... a tap on a closed choice opens it, a tap on the open one takes it"; both reds of 9dfb205f stand as faults (O2926, O3083); 478227cb is taken as a finished failing test and goes with the cure lot. The keeper numbered the red of lot OS row O3292.
+
+## THE READINGS OF THE CHEST'S PAGE CHECK MARKED PICK: FOUR, NOT SIX (written 12:58 AM MT, Dec 13, 2026, clock read)
+
+**The order (the keeper's PICK 2039 (3) and PICK 2055, STATED):** "the readings of your own files that stand in your record alone, marked PICK beside their line (tools/picks.mjs l.11 to l.13), ONE head, comments alone." The file is `tests/app/chest-show/states-check.mjs`, of the apps builder's folder: his yes by path at 11:57:24 PM MT, Dec 12, and again for the second commit at 12:48:51 AM MT, Dec 13.
+
+**The head.** `e3989d348e521c0bd03c540d70a0f8c0ca06f2a0` at origin `agent/cards-picks-states-check`, over `0adbc44fdf5a8a57920b10e1b0237d649cc1e3ed`, over main `02dfdff035c829feb1a1b9021385ca3a125d15e6`. One path, 15 lines added and 4 taken out, comment lines alone. PASSED by floor reader 5 at 12:56:37 AM MT; pushed at 12:57 AM MT on K1's line; handed in as cch268. K1 read the file's blob equal on the new main `48c727d8190b75617725200e34f229c76987478a` (STATED by him).
+
+**The four picks, as marked.** Each rests on `kit/addenda/030-the-chests-show.md` l.45 (rule 14), which names what is owed of the show in the four windows and no ride that proves a chest's states; each says its undo in its own comment.
+- A window's ride takes the window's own view and cap row, not the stored ride's (this record, "Picks of this piece", the first).
+- The first seeds are the check's own, a pair for a window, found by riding (the third there).
+- The two levels are the check's own, ridden by a kept-alive knight with Redraw bought (the last of the second list).
+- The rider meets a Runner inside its round by twice the Runner's body (the second of the first list).
+
+**Two readings of this record that are picks no more.** The marks CP1 and CP2 in the form of R47, and a missing war line printed as OWED and passed: the file says itself that both were cured since by the second screens' helper and that nothing is owed there now. They take no mark. I had told the keeper and the apps builder six; I set it right to four at 11:55 PM MT, Dec 12, before a line was laid.
+
+**MEASURED on the tree of the head, each alone:** the file less its comment lines has the md5 it has on main (`abb59120bd26f0ba7af1d1648a2e5f72`); `node --check` exit 0; `node tools/picks.mjs --check` exit 1 by design, this file alone named with 4 (l.33, l.44, l.72, l.170), 4119 rows equal; the type check 112 lines, 0 new over main's own; `node tools/skips.mjs --check` PASS.
+
+**The first reading was NOT PASSED** (floor reader 5, 12:47:12 AM MT, by the lead's pr250: a mark names the silent line, says its undo, stands at the line it governs). Marks 2 and 3 said no undo; marks 1 and 2 stand in the file's head and did not say where their code is; mark 4 said that rule 14 "asks the states", which it does not (the states are the row O1865's). The second commit mends the words; nothing was amended. Its message also sets right a word of the first: l.45 does name "from a ride that does not press", for the strip, so "names no ride" is said of the states alone.
+
+**NOT RUN:** the check itself (it rides a built page in a browser; no build on this seat), any test file (none reads this file's text), the whole `npm test`, a build, the stored rides. The head writes neither `src/data/MANIFEST.json` nor `work/PICKS.md`.
