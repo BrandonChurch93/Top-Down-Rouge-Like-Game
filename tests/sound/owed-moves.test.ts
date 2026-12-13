@@ -123,7 +123,6 @@ const HEADING = { x: 1, y: 0 };
 const FORMS: readonly EnemyForm[] = ['regular', 'elite', 'namedElite'];
 /** A lord's phases are counted from one (tests/sim/boss/lords/helpers.ts, toPhase: "(from 1)"). */
 const FIRST_PHASE = 1;
-/** The first weapon of the fixture's start deals the blow that kills. */
 type Way = 'stands' | 'killed at the half' | 'killed in its first tell' | 'with two beside it' | 'put with a heading' | 'trailed by the knight';
 interface Plan { d: number; way: Way }
 
@@ -226,7 +225,6 @@ function plansOf(nears: readonly number[]): Plan[] {
   ];
 }
 
-/** One ride: the body put at `d` from a knight who stands, heard to its end. */
 /**
  * The sound hears a ride's events from a place of them on, as it hears a run's: a held line is asked when a
  * signal of an attack's beat fits it and the sound asks its cue for that signal. Gives the place it read to.
@@ -288,6 +286,7 @@ function rideFile(level: LevelId, heard: Heard): void {
   heard.rides += 1;
 }
 
+/** One ride: the body put at `d` from a knight who stands or, in the one plan that says so, trails it; heard to its end. */
 function ride(body: string, form: EnemyForm, level: LevelId, plan: Plan, heard: Heard): void {
   rideBegun();
   const bed = makeBed(BED_SEEDS[0], VIEW_OF_ONE, level);
@@ -303,6 +302,7 @@ function ride(body: string, form: EnemyForm, level: LevelId, plan: Plan, heard: 
   let read = 0;
   const hear = (): void => { read = hearFrom(bed.events, read, memory, heard); };
   let killed = false;
+  /** The first weapon of the fixture's start deals the blow that kills. */
   const kill = (): void => {
     if (killed || e.gone) return;
     killed = true;
