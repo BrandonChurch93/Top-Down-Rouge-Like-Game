@@ -72,7 +72,10 @@
 //      is the strip's slot that holds the item; where none does, the first empty slot of its side (a weapon's
 //      left of the strip's rule, a relic's right). In a slot the picture lands where the slot's own picture
 //      lies; on the bar and the figure, in a square as high as they are, about their middle. Where the file
-//      lays no such place (a hand whose words grew lays no strip), nothing flies and nothing is lit.
+//      lays no strip and lays the HUD's own two rows (a hand whose words grew, on the two wider shapes; the
+//      map's row O3652), the slot is the slot of the item's row that holds it, else the first empty slot of
+//      that row: rule 6 names the HUD's build rows and no Text size. Where the file lays no such place,
+//      nothing flies and nothing is lit.
 //  F2. (rule 12: "its icon flies", and no line says how) the flight is a straight way, soft at both ends.
 //  F3. (the same) what flies is a copy of the card's picture; the card keeps its own and goes out with its
 //      light as the schedule says. A drawer of shares keeps nothing from frame to frame, and a picture taken
@@ -159,6 +162,8 @@ const CENTRE_PIN = 'top';
 const STRIP = 'build strip';
 const STRIP_RULE = 'build strip rule';
 const STRIP_SLOT = /^build strip slot \d+/;
+/** The names the hand's files give the slots of the HUD's own two build rows where they lay them (src/ui/bind.ts `bindHud`): a weapon's row and a relic's. */
+const HUD_ROWS = { weapon: /^weapon slot \d+$/, relic: /^relic slot \d+$/ } as const;
 /** A card's own picture is named so in every file of the hand. */
 const ART = ' art';
 /** PICK F1: where a fallback card's picture lands: the health bar's track and the gold figure. */
@@ -379,12 +384,22 @@ function wayOf(elements: readonly LayoutElement[], shares: HandShares, frame: Ha
     return { picture, from, to: [about[X]! + about[WIDTH]! / HALVES - side / HALVES, about[Y]!, side, side], about };
   }
   const strip = laid.find((el) => el.name === STRIP);
-  if (strip === undefined) return null;
-  const slots = kidsOf(strip).filter((el) => STRIP_SLOT.test(el.name) && el.box !== undefined);
-  const rule = kidsOf(strip).find((el) => el.name === STRIP_RULE)?.box?.[X];
   const left = weapons[id] !== undefined;
-  const slot = slots.find((el) => el.name.endsWith(`, ${id}`) || kidsOf(el).some((kid) => kid.picture !== undefined && STEM.exec(kid.picture)?.[NONE] === id))
-    ?? slots.find((el) => kidsOf(el).length === NONE && rule !== undefined && (el.box![X]! < rule) === left);
+  const holds = (el: LayoutElement): boolean => el.name.endsWith(`, ${id}`) || kidsOf(el).some((kid) => kid.picture !== undefined && STEM.exec(kid.picture)?.[NONE] === id);
+  let slot: LayoutElement | undefined;
+  if (strip !== undefined) {
+    const slots = kidsOf(strip).filter((el) => STRIP_SLOT.test(el.name) && el.box !== undefined);
+    const rule = kidsOf(strip).find((el) => el.name === STRIP_RULE)?.box?.[X];
+    slot = slots.find(holds) ?? slots.find((el) => kidsOf(el).length === NONE && rule !== undefined && (el.box![X]! < rule) === left);
+  } else {
+    // PICK O3652-1 (kit/addenda/037-level-up-is-a-moment.md l.132, rule 6: "to the slot it fills, or to the
+    // item's slot when it gains a rank"; it says the HUD's build rows and not which slot of a row a new item
+    // fills): no strip is laid; the HUD's own rows are, where the file lays them. The item's row by its name;
+    // in it the slot that holds the item, else the first that holds nothing, as PICK F1 has it of the strip.
+    // UNDO: `if (strip === undefined) return null;` in place of this branch; nothing then flies on such a file.
+    const row = laid.filter((el) => (left ? HUD_ROWS.weapon : HUD_ROWS.relic).test(el.name) && el.box !== undefined);
+    slot = row.find(holds) ?? row.find((el) => kidsOf(el).length === NONE);
+  }
   const about = slot === undefined ? null : placeOf(elements, slot);
   if (slot === undefined || about === null) return null;
   return { picture, from, to: placeOf(elements, kidsOf(slot).find((kid) => kid.picture !== undefined) ?? slot) ?? about, about };

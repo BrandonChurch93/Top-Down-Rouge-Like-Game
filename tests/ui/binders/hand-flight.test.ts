@@ -25,6 +25,8 @@ const MOMENT = 'hand_standard';
 const STRIP = 'build strip';
 const SLOT = /^build strip slot \d+/;
 const RULE = 'build strip rule';
+/** The names the files give the slots of the HUD's own two build rows where they lay them and no strip (src/ui/bind.ts `bindHud`), by the kind of the card that lands there. */
+const HUD_ROW: Readonly<Record<'weapon' | 'relic', RegExp>> = { weapon: /^weapon slot \d+$/, relic: /^relic slot \d+$/ };
 /** Where a fallback card flies (rule 6: "to the health bar or the gold figure"). */
 const HEALTH = 'bar.health.track';
 const GOLD = 'run.hud.gold';
@@ -79,7 +81,17 @@ function landing(elements: LayoutElement[], card: HandCard): Rect4 | null {
     return [mid(b)[X] - b[H] / 2, b[Y], b[H], b[H]];
   }
   const strip = all.find((el) => el.name === STRIP);
-  if (strip === undefined) return null;
+  // A CLAUSE TURNED (the map's row O3652; kit/addenda/037-level-up-is-a-moment.md l.132, rule 6: "The chosen
+  // card's icon flies to its slot there", the HUD's build rows, and no Text size named). BEFORE: a file that
+  // lays no strip lays no place, and nothing flies on it. NOW: where it lays the HUD's own rows the place is
+  // the slot of the item's row that shows the item, else the first that shows nothing, and all that is asked of
+  // a flight to a strip's slot is asked of the flight there; a file that lays neither lays no place, as before
+  // (made cases of both in tests/ui/binders/hand-flight-hud-rows.test.ts).
+  if (strip === undefined) {
+    const row = all.filter((el) => HUD_ROW[card.kind as 'weapon' | 'relic'].test(el.name) && el.box !== undefined);
+    const held = row.find((el) => kids(el).some((k) => k.picture !== undefined && STEM.exec(k.picture)?.[NONE] === card.item)) ?? row.find((el) => kids(el).length === NONE);
+    return held === undefined ? null : inFile(elements, kids(held).find((k) => k.picture !== undefined) ?? held);
+  }
   const slots = kids(strip).filter((el) => SLOT.test(el.name));
   const ruleX = kids(strip).find((el) => el.name === RULE)?.box?.[X];
   const own = slots.find((el) => el.name.endsWith(`, ${card.item}`));
@@ -122,7 +134,7 @@ describe('the flight of the chosen card\'s icon to its slot, by the schedule\'s 
       expect([h.at, h.cards.length]).toEqual([h.at, hand.length]);
       h.cards.forEach((card, i) => expect([h.at, i, stem(artOf(card)!.picture!)]).toEqual([h.at, i, shownId(hand[i]!)]));
     }
-    // A file whose words grew may lay no strip of the build (the hand gave way to them): there nothing flies.
+    // A file whose words grew may lay no strip of the build (the hand gave way to them) and the HUD's own rows in its place; one that lays neither lays no place, and there nothing flies.
     for (const family of FAMILIES) expect([family, hands.some((h) => h.of.family === family && hand.every((card) => landing(h.elements, card) !== null))]).toEqual([family, true]);
   }, G2_READS_FILES_MS);
 

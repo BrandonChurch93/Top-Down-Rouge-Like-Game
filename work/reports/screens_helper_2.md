@@ -4,6 +4,197 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O3652: THE PICKED CARD FLIES TO THE HUD'S OWN ROWS WHERE THE HAND LAYS NO STRIP; O3615 AND O3434 SKIPPED; OVER MAIN 48c727d8 (9:37 AM Dec 13, 2026 MT, clock read)
+
+One head over main 48c727d8190b75617725200e34f229c76987478a on the name agent/screens-2-o3652; its full sha is
+in the mail. src/data/MANIFEST.json NOT moved; no made file, no layout, no stored ride, no picture moved.
+THIS RECORD STANDS OVER MAIN'S RECORD OF MINE (newest there: O2812 of Dec 10). My entry of O3651 stands in the
+head 8e07935927198bf870ce6bc762b668d959c83eca, my entries of Dec 11 to Dec 13 in 84302c42a600f8c4bc3803dfb99d9aed555c5622;
+neither is in main. Where the heads are joined this file knots at its top: every entry is kept, newest on top
+(the lead's g2s204).
+
+WHAT A PLAYER SEES. On a computer or an iPad at the two larger Text sizes he picks a card of a Level Up: its
+icon now flies to its slot of the HUD's build rows, and with Reduce Motion that slot is lit. Before, nothing
+flew there and nothing was lit.
+
+ROW O3652 (the apps builder's find, STATED by him; "a row to read it against the plan first, then a failing test"):
+- READ AGAINST THE PLAN: kit/addenda/037-level-up-is-a-moment.md l.132, rule 6: "The HUD's build rows stay lit
+  through the dim, at their place, and are not drawn a second time. The chosen card's icon flies to its slot
+  there: to the slot it fills, or to the item's slot when it gains a rank."; l.140, rule 14: "on a choice the
+  cards fade and the slot is lit, with no flight." Neither names a Text size. So the plan asks the flight there.
+- THE CAUSE, READ: src/ui/binders/hand-parts.ts `wayOf` (main l.381, l.382) found the landing in the piece the
+  files name `build strip` alone and gave nothing where none is laid. A hand whose words grew lays no strip on
+  the two wider shapes; it lays the HUD's own rows, each slot a piece at the file's top (`weapon slot <n>`,
+  `relic slot <n>`, part slot.hud, bound by src/ui/bind.ts `bindHud`).
+- A PROBE, STATED (three reads by node of main's src/ui/layouts/level_up, 96 files; no test holds the counts):
+  32 files (computer and ipad at t125 and t150) lay no strip and lay those rows (12 to 22 slots a file); 5
+  files lay neither, nor a health bar, nor the gold figure (see THE FIND).
+- THE FAILING TEST FIRST, its own commit: tests/ui/binders/hand-flight-hud-rows.test.ts (222 lines, md5
+  7627a1374d2b32b6f1895be3fce031f4), four clauses on every carried file of the hand's plain moment that lays
+  no strip and lays the rows, bound as the app binds it: (1) such files stand and every item card has a slot
+  to land in; (2) the flight, all that the neighbour asks of a flight to a strip's slot; (3) Reduce Motion,
+  the slot in the kit's gold ring and no picture; (4) THE CONTROL, made cases: the rows taken out, nothing
+  flies and nothing is lit; the slot moved, the flight ends where the slot stands.
+  RED FIRST, MEASURED on main's binder (ride o3652a, 9:28 AM, alone, --fsModuleCache=false): 3 failed | 1
+  passed (4), exit 1; the first red line l.153, "hand_standard_computer_t125.json card 0 flight 0": 53 things
+  where 54 are looked for (no picture more).
+- THE CURE: src/ui/binders/hand-parts.ts (21 in, 6 out; md5 9fb4d78f20cbea33e579ee2d75f42516), in `wayOf`:
+  where no strip is laid, the slot is looked for in the HUD's row of the item's kind, by the row's name: the
+  slot that holds the item, else the first that holds nothing. The strip's way is as it was, line for line.
+  PICK O3652-1, marked at its line with its undo (037 l.132 says the HUD's build rows and not which slot of a
+  row a new item fills: the first that holds nothing, as PICK F1 has it of the strip). F1's words in the
+  file's head say the new reach.
+- A CLAUSE TURNED (the lead's pr238), tests/ui/binders/hand-flight.test.ts `landing` (14 in, 2 out; md5
+  7e5e97b3858382d06e85695c9e5c28aa), said at its line:
+  (a) THE PAGE DOES WHAT THE PLAN SAYS: 037 l.132, rule 6 (above). THE CLAUSE ASKED WHAT NO RULE SAYS: that
+      on a file that lays no strip nothing flies (main l.81, l.82 of the test: `if (strip === undefined)
+      return null`, and l.150, l.187, l.228 then ask the hand as with no flight); its one ground was my own
+      PICK F1's gloss in hand-parts.ts (main l.74, l.75), no line of the plan.
+  (b) WHAT IT ASKS NOW of the files it lets through: `landing` gives the HUD slot's place, so they take the
+      same loop as the strip's files: one picture more, the card's own, from its place, to the slot, never
+      further, its size between, the hand under it as with no flight; the ring about the slot. Nothing less.
+  (c) TEETH, by made cases, a failing test first: the new file's clause (4) (red first, o3652a). And the
+      turned clause itself: with the cure taken out (main's hand-parts.ts laid in scratch, 81a2e8b2) the
+      turned file reads 4 failed | 4 passed (8) (ride o3652m: l.168, l.203, l.242, l.258); the cured file
+      laid back by its sum.
+  (d) THE RIDE THAT TAKES THE NEW PATH, MEASURED green on this tree: hand-flight.test.ts 8 passed (8) (o3652d,
+      and o3652n on the final text); the new file 4 passed (4) (o3652b). K1's rides on his line come before
+      the head rides in a round.
+  (e) BEFORE: a file that lays no strip lays no place, and nothing flies on it. NOW: where it lays the HUD's
+      own rows the place is the slot of the item's row that shows the item, else the first that shows
+      nothing; a file that lays neither lays no place, as before. Before the turn, with the cure, the file
+      read 3 failed | 5 passed (8) (o3652c).
+- MEASURED with the cure and the turn, each file alone, its own command, --fsModuleCache=false, niced
+  (9:29 to 9:36 AM): hand-flight-hud-rows 4 passed; hand-flight 8; hand-parts 15; hand-whole 7; hand-strip 7;
+  hand-pane 8; hand-detail 10; g2-hand-names 5; hand-words 10; tests/app/hand-frame 12: ten files, 86 passed,
+  0 failed. tsc --noEmit exit 0 on the final texts (9:36 AM). Lowest free 3,443 MB; ids 22,477, lacking 0.
+  NOT RUN: any list, the whole npm test, the build, a page check, a still.
+- NOT HELD: where the icon lands in a window that is not of the file's own shape (the flight is laid in the
+  file's units, with no pin, as the flights to a strip's slot and to the health bar are; the HUD's rows are
+  pinned top_left); a chain on these files; a look (no still).
+- THE FIND, to the keeper at 9:36:34 AM (STATED by a probe; no test): hand_held_card, hand_pick_banish,
+  hand_pick_hold, hand_standard and hand_tools_used_up, each _upright_phone_t150, lay neither strip nor rows
+  nor health bar nor gold figure: there no card, a fallback's too, has a place to fly to. Not my files.
+  The keeper, 9:37 AM: no new row; the find goes on row O3084 (the apps builder's, open) for rev 323 and asks
+  the lead whether the flight is owed where the strip is given up; "Your cure of O3652 does not wait on it."
+
+ROWS SKIPPED BY THEIR OWN WORDS (the keeper's order of 8:26 AM: "skip it and say so in one line"):
+- O3615: its named file tests/ui/binders/column-banner.test.ts does not stand on main (MEASURED: no such
+  file); it rides in 84302c42 (O3561, a MOVER that waits on K1's cure of the picture memory).
+- O3434: the twin is composed beside O2936's cure (49bc28ee, an ancestor of 84302c42, not of main); main's
+  settings.ts holds no FLASH, calmHolds or shownAt. Both wait on the landing of 84302c42.
+
+THE STILL OF THE GROWN PROMPT (the lead's g2s204: YES, one still, Revive, upright phone, Text 150): NOT MADE.
+READ: the app's road shows no Revive prompt on a still's page (upgrades.ts l.266 to l.271: BUY "takes no
+press where the wallet does not pay"; the capture's page keeps no save; no door gives an account;
+openLive binds with no view, a rank). MY PICK, said to the lead at 9:25:09 AM (g2s216): a bound still off
+the road, drawn by the app's painter in a scratch page, after this row; K1's line, floor reader 5's read.
+
+THE LOG SINCE THE RECORD OF O3651, each line as it was written at its hour (clock reads):
+- Floor reader 5 9:12:20: six texts READ WHOLE, GO for one run of the commit script; five words: (1) OWED before
+  PASSED: a control that reads clause 2 red at its own line; (2) nobody asks that a GROWN prompt stands clear of the
+  dimmed head (a find for the keeper or a clause on top); (3) the neighbours rode from one loop = A LIST by K1's
+  word of 8:36:28: one line to K1 and a sentence in the record; (4) the ten views of the final test on main's binder
+  STATED until its print is in his hand; (5) rank/weapon/look UNKNOWN: a line to the keeper.
+- THE COMMITS (script md5 a0db40b42a9a32f3c2153f6ec5883371, once, 9:12:28-9:12:32 AM, exit 0): A
+  537a870b4d2be8bb1d3aba523a71d3cfe812525e (the test, red by intent; parent 48c727d8; tree
+  88fa99311df6dbc60ad63afea177e807ac6fdcc2 = write-tree); HEAD 8e07935927198bf870ce6bc762b668d959c83eca (cure and
+  record; parent A; tree 3e40b89d09903ee9fc17b489ebbda0fc20ce1759 = write-tree); numstat over main 21 1 binder, 154
+  0 test, 178 0 record; status 0 lines. No push.
+- MY SLIP (fr5's word 3): the neighbours' rides and the tsc after them were started by loops of one command (3, 2, 6
+  and 5 files a loop), one alive at a time: by K1's word that is a list, his to line; said to K1.
+- THE CONTROL OF CLAUSE 2 (fr5's word 1), ride o3651g 9:13:21-9:13:29 AM, my test alone over a scratch turn of
+  src/ui/binders/g2/prompt-lines.ts (l.64 out, md5 43437f907f7a03a3a7de647b9063fde6): exit 1, 1 failed 2 passed (3):
+  clause 2 red at its own line with ten lines "buy prompt line 1 ends at ..., under the top of buy prompt line 2 at
+  ..."; clauses 1 and 3 green. The file laid back (c61b7d4831eb1bb96db0be722eb9b1e5), status 0 lines. Lowest free
+  3,464 MB.
+- Apps builder 9:13:57: STOP, hand-detail.test.ts l.388-389 red on the import of '../hand-face' (1 failed, 9
+  passed); his three ways; my word: (2) no import, by the piece's name.
+- Keeper 9:14: my two finds are rows of mine: O3700 (buy prompt of a rank, weapon or look against its sample: a
+  probe on the carried files first), O3701 (a grown prompt of a single clear of the head: one test, a made control);
+  behind O3651, O3652, O3683. My word to the apps builder 9:14:26: his (2), no import, the face told by the piece's
+  name ' kind word'; MEASURED on main: 48 carried files hold such a name (24 boss_warning, 24 teach_captions), none
+  of a hand.
+- Floor reader 5 9:14:57: PASSED 8e07935927198bf870ce6bc762b668d959c83eca for K1 (A 537a870b under it); the push of
+  the new name is K1's. Push script /tmp/g2b/push-o3651.sh written, NOT run.
+- K1 9:15:34: the new name given; push of 8e079359 ONCE, no force, by a guarded script whose text floor reader 5 has
+  read; the print to K1 and 'floor reader 1' (as written); enters no round before the tenth is closed. Push script
+  md5 c4032bdc02929fd42d7b93df03cf6111 to fr5 for his read.
+- Apps builder 9:15:45: hand-detail2.diff attached (baad4003dae6b12e4a78028c06b08916, 41 l., +8 -3): read whole;
+  MEASURED by my own patch on main's file a0dcca7d -> b3b17f7721c11048f11736a29b3ed8d7 (exit 0), no import. YES BY
+  PATH given.
+- Floor reader 5 9:16:22: push script c4032bdc READ WHOLE, NO LINE AGAINST. THE PUSH, once, 9:16:29-9:16:34 AM:
+  origin held no such name; push exit 0, "[new branch] 8e07935927198bf870ce6bc762b668d959c83eca ->
+  agent/screens-2-o3651"; origin after 8e07935927198bf870ce6bc762b668d959c83eca; HEAD same, status 0 lines, free
+  3,475 MB. Print /tmp/g2b/push.print.txt to K1, floor reader 1 (as K1 wrote), floor reader 5. Hand-in g2s214 to the
+  lead.
+- g2s214 9:16:57 hand-in of 8e079359 to the lead. MY MISSTATEMENT in it: 'NEXT: O3652' - the keeper's order of 8:26
+  is O3615, O3434, O3652, O3468, O2722. K1 9:16:55: push yes (crossed my push), rides on his line before placing,
+  after the tenth.
+- O3615 read 9:17: its named file tests/ui/binders/column-banner.test.ts does not stand on main 48c727d8 (ls: no
+  such file); it stands in 84302c42 (O3561: 15 files of g2/, store.ts, upgrades.ts and that test differ from main,
+  3,580 in, 83 out). The row's own words: 'after O3561, the same cure'. SKIPPED: waits on O3561's landing (K1's
+  picture-memory cure and placing). Next: O3434.
+- O3434 read 9:19: 'the composed twin of the Flashing row under Reduce Motion', beside O2936 (head 49bc28ee, held;
+  ancestor of 84302c42 exit 0, of main's line exit 1). On main 48c727d8 src/ui/binders/settings.ts holds no
+  FLASH/calmHolds/shownAt (rg: none): O2936's cure is not on main. SKIPPED: waits on the landing of 84302c42. The
+  two trees differ in 100 paths of src/ui/binders, tests/ui/binders, pipeline/compose/moments (39 only in 84302c42,
+  61 changed); hand-parts.ts is not among them: O3652 can be read on main.
+- 9:18:54 keeper told (low) of the O3434 skip. O3652 begun: read against the plan first.
+- O3652 9:2x READ AGAINST THE PLAN: kit/addenda/037-level-up-is-a-moment.md l.132 rule 6 ('The chosen card's icon
+  flies to its slot there: to the slot it fills, or to the item's slot when it gains a rank') names no Text size;
+  hand-parts.ts wayOf l.381-382 returns null where no 'build strip' is laid (PICK F1 l.70-75 'a hand whose words
+  grew lays no strip'). PROBE (STATED, /tmp/g2w/o3652-probe.mjs on main's src/ui/layouts/level_up, 96 files): 32
+  files (computer and ipad at t125 and t150) lay no build strip and lay top-level 'weapon slot N' / 'relic slot N'
+  of part slot.hud (12 to 22 a file); 5 files (upright_phone_t150 of the five small hands) lay neither. So the plan
+  asks the flight there: a failing test first.
+- g2s204 9:20 lead: O3651 on his list for a round after the tenth by K1's placing; BOTH PICKS STAND (pr247): (1)
+  record both kept, newest on top where this head and 84302c42 meet; (2) the still YES, ONE still of the grown
+  prompt (Revive, upright phone, Text 150), its ride K1's to give on his line; 'send me its path, I open it before
+  any word of the look goes on'. 'Your order by the keeper stands (O3434 next)' (crossed my skip line of 9:18:54).
+- 9:21:59 apps builder's figures before his commit (STATED by him, MEASURED on his seat, each alone, my file at
+  b3b17f77): his new test 4 passed (3 failed | 1 passed before); my seven exit 0 each: hand-detail 10, hand-whole 7,
+  hand-strip 7, hand-pane 8, hand-parts 15, hand-flight 8, g2-hand-names 5 = 60 passed, 0 failed; type check exit 0;
+  his element-pill-fits 13 passed with the turn. No commit yet (on floor reader 5's GO). No answer owed; none sent.
+- THE STILL (g2s204): READ 9:2x: the app's road gives no Revive prompt on a new save: upgrades.ts l.271 BUY 'takes
+  no press where the wallet does not pay'; the capture's page keeps no save and has no door for an account
+  (src/app/main.ts l.56 createAppGame; core.ts l.752 options.account is Node's alone); openLive binds with no view =
+  a rank on the single's file (buy_confirm.ts laid). WAY TAKEN: a bound still off the road: the carried file bound
+  by the binder with a single's view, composed, drawn by the app's painter (ScreenPainter, as
+  tests/ui/stills/drawn3.entry.ts l.24-37 does) in the dev page; said so beside the still.
+- 9:27:36 L1+L2 by /tmp/g2c/switch-o3652.sh: new local name agent/screens-2-o3652 on main 48c727d8 (switch exit 0,
+  status 0 lines, free 3475). Test text v1 /tmp/g2c/hand-flight-hud-rows.test.ts 222 lines md5 7627a137 laid in
+  tests/ui/binders. LOOKED FOR on main's hand-parts.ts: clause 1 green, clauses 2, 3, 4 red (no picture more, no
+  ring).
+- 9:28:25 RED FIRST MEASURED on main 48c727d8 (o3652a, alone, --fsModuleCache=false): 3 failed | 1 passed (4), exit
+  1, lowest free 3443; first red line l.153: hand_standard_computer_t125.json card 0 flight 0: 53 things where 54
+  are looked for (no picture more); tsc exit 0 before (o3652-tsc1); ids 22477 lacking 0.
+- 9:29:39 CURE laid in src/ui/binders/hand-parts.ts (19 in, 6 out; md5 9fb4d78f; PICK O3652-1 with its undo; F1's
+  words turned): tsc exit 0 (o3652-tsc2); the new test 4 passed (4), exit 0 (o3652b, lowest 3446). LOOKED FOR next:
+  hand-flight.test.ts red where its landing knows the strip alone (the flight and Reduce Motion clauses).
+- 9:30 hand-flight.test.ts CLAUSE TURNED laid (14 in, 2 out; md5 6174ffee): landing learns the HUD's rows; before
+  the turn, with the cure: 3 failed | 5 passed (8) (o3652c; l.150, l.187, l.228); tsc exit 0 after the turn
+  (o3652-tsc3). OWED: the ride of hand-flight after the turn; the six other neighbours each alone. 9:30:25 apps
+  builder HIGH: hand-detail3.diff (556c6f9c) for my yes by path (l.309 the rank's twin of l.310).
+- 9:31:08 YES BY PATH to the apps builder for hand-detail3.diff md5 556c6f9c (read whole; a0dcca7d -> 65085b57 by
+  patch exit 0, 9 in 4 out: MEASURED); one word on the comment's stamp '9:10 AM' (names no yes of mine). OWED by
+  him: held-tag, his new test, my seven, tsc, figures.
+- hand-flight.test.ts after the turn, with the cure: 8 passed (8), exit 0 (o3652d, lowest 3446).
+- 9:34:09 SIX NEIGHBOURS each alone, own command each, with the cure and the turn: hand-parts 15 passed (o3652e),
+  hand-whole 7 (o3652f), hand-strip 7 (o3652g), hand-pane 8 (o3652h), hand-detail 10 (o3652i), g2-hand-names 5
+  (o3652j); each exit 0; lowest free 3443. With hand-flight 8 and the new file 4: eight files, 64 passed, 0 failed
+  (counted: 15+7+7+8+10+5+8+4).
+- 9:35:05 tests/app/hand-frame.test.ts alone 12 passed (o3652k); tests/ui/binders/hand-words.test.ts alone 10 passed
+  (o3652l); each exit 0. Ten files in all with the cure: 86 passed, 0 failed (64+12+10).
+- 9:36 CONTROL of the turned clause: hand-flight.test.ts (turned) on main's hand-parts.ts (81a2e8b2): 4 failed | 4
+  passed (8) (o3652m; l.168, l.203, l.242, l.258); the cured file laid back, md5 9fb4d78f.
+- 9:35:28 apps builder's figures for diff3 (STATED by him, MEASURED on his seat): held-tag 17 passed (4 failed | 13
+  passed before), his new test 4 passed, my seven 60 passed 0 failed, tsc exit 0; his commit waits on floor reader
+  5's GO; no answer owed, none sent. PROBE (STATED, /tmp/g2w/o3652-neither.mjs): five carried files lay neither
+  strip nor HUD rows nor health bar nor gold figure: hand_held_card, hand_pick_banish, hand_pick_hold,
+  hand_standard, hand_tools_used_up, each _upright_phone_t150: a find for the keeper. A comment of the turned clause
+  put right (it said no carried file is such).
+
 ## O2812: THE SAVE GROUP'S FORMS OF TWO THINGS AT ONCE; THE APP BUILDER'S LOT TAKEN (5:53 PM Dec 10, 2026 MT, clock read)
 
 THE FORMS ARE CARRIED AND NOT APPROVED: the build composed them (moments ending `_not_approved`); no look of
