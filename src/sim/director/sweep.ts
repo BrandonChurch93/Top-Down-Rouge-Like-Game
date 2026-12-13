@@ -10,6 +10,12 @@ import type { LevelData } from '../contract/index';
 export const SWEEP_ROLE = 'Swarmer (event)';
 /** The card of the event. */
 export const SWEEP_CARD = 'Crow Sweep, Carrion Crow-Swarm event only';
+/**
+ * O3475: the word in the bag of a body of a flock that a take-up from the store found before its launch,
+ * true from the enemies' door to the body's first thought after it (src/sim/enemies/crow.ts, KEPT_FLOCK:
+ * the same word, written there; this folder does not import that one). The director's door reads it.
+ */
+export const SWEEP_KEPT = 'flockKept';
 
 function card(data: SimData): SimData['tables']['enemyCards'][number] {
   const found = data.tables.enemyCards.find((c) => c.heading === SWEEP_CARD);
