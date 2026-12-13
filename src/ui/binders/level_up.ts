@@ -26,6 +26,7 @@ import { handDetail, handPane, handStrip } from './hand-detail';
 import { handNames } from './g2/hand-names';
 import { layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
 import { layBuildRows } from './first-hand-rows';
+import { layHandKills } from './hand-kills';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
 import { HAND_STANDARD } from '../flow';
@@ -1028,6 +1029,10 @@ function layOneOpen(elements: LayoutElement[], cards: LayoutElement[], open: num
 }
 function bindHand(elements: LayoutElement[], { state, file, ui, flashing, sibling }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
   bindHud(elements, state);
+  // THE KILLS BESIDE THE GOLD where the hand's file holds the HUD's top only to the gold (the third screens helper's
+  // ./hand-kills.ts, PICK J100, row O3455, on the apps builder's lend of Dec 12, 10:13 PM MT; addendum 037, rule 7):
+  // laid before the room over the words is measured. To undo: the call.
+  layHandKills(elements, file, state);
   const overlay = state.run.overlay;
   if (overlay === null || overlay.kind !== 'hand') return;
   // THE MOMENT'S FRAME (kit/addenda/037 rule 9; RunFacts.handMoment): null or absent where the app counts none.
