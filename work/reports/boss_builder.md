@@ -1,5 +1,100 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 185: A MOVER. THE CUE B611: THE BOSS SAYS THE FIRST KEY OF THE STEP THE FAE GLAMOUR BEGINS FOR THE GIANT GLOAM HOUND
+
+WRITTEN 7:44 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-b611`, three commits over the head of
+J 184, 455e872e1e55f6465463dda93fb8a483c113483a: the test red 431554fa00f64e4ce445f4fb68892dddf0e25afe, the
+sender 3674c85fe7a6c3f72c400d2035b02487cf6b9660, this record on top. Main at origin is
+02dfdff035c829feb1a1b9021385ca3a125d15e6 by the prober's word of 10:22 AM; it is not in my store and this
+head is not joined with it.
+
+THE ORDER. The lead's bb109 (2), carried again in bb110: the next open row of my own field, a failing test
+first, one head a piece. The cue (game-plan/sound/cues.tsv l.913, a should): "Giant Gloam Hound (LA7): land
+rule Fae Glamour (added row, checker)", "the first key of the 0.22 s step to the copy's place", "One thin dry
+thread pulled taut and snapped". The data's line: `enemy_la7_giant_gloam_hound|B611`, a bossBeat
+(src/data/sound-triggers.json l.5046). The keeper's word of 7:34 PM: "B611, B347, B247 are yours by bb109 (2)."
+
+WHAT WAS WRONG. Nobody said it (my find of J 181). The step is the enemies' (src/sim/enemies/glamour.ts),
+begun when the giant asks the rule at its inherited attack (landRuleStart, R89, the answer 'step'); they say
+their own cue of it (`enemyBeat` 'copyStep'). A bossBeat of a middle boss has one sender, the boss, and the
+frame had no line for this one.
+
+THE CURE, one file of mine. `src/sim/boss/index.ts`: the name `STEP_KEY` and one line in `stepBegan` (which
+takes `ctx` now), `sayMoment(ctx, boss, STEP_KEY)`: on the tick the rule answers 'step', once a step, for the
+body the data pairs the cue with and for no other. No state, no draw, no clock: one event more. No number,
+no rules math, no file of another owner.
+
+MY PICK (rule 24), with its undo. The key is said on the tick the step BEGINS (ENEMIES-behaviours.md l.596,
+P1), the same tick as the enemies' 'copyStep', so the two rows sound together on one key; the cue's words
+name the first key and no other. TO UNDO: the name and its line.
+
+THE TESTS, both new, mine, in my folder.
+- `tests/sim/boss/giant-step-key.test.ts` (198 lines, md5 a2d48fcd5d50e1ac6222809229fd52d1), six tests on
+  the fixture with a door of the test's own: the ground; a step begun says the moment once on that tick and
+  no tick of the carry or of the card after it says it; a second step, a second word on its own tick; 'none'
+  and 'wait' say none; another giant with a step begun says none.
+- `tests/sim/boss/giant-step-key-real.test.ts` (126 lines, md5 674a7440404f01ecf7833cc32b64a6cc): the real
+  loop with the enemies' own rule, the data's first fight of the Giant Gloam Hound, 90 s, the bed's rider who
+  keeps away (tests/sim/integration/bed.ts, AwayRider 'far', read and not touched).
+
+A FAULT OF MY OWN RED, SAID PLAINLY. The red 431554fa asked the event without its tick; the fixture's events
+carry the tick (tests/sim/boss/helpers.ts). So with the sender it was still red at l.141 (1 failed of 6). I
+mended two lines of the test in the cure's commit (the tick is held now, which is the stronger word) and rode
+the mended test without the sender to see it red for the right cause. No amend.
+
+MEASURED, each run alone, niced, `--fsModuleCache=false`, on my one tree; the lowest free disk of any 2,206 MB.
+- The red as committed (431554fa's tree): 2 failed of 6 (l.141, l.165), 4 passed. tsc 0.
+- The mended test WITHOUT the sender (the base index.ts laid by cp, the cure laid back after, cmp 0): 2
+  failed of 6 (l.142, l.166).
+- With the sender: 6 of 6.
+- The real loop with the sender: 1 of 1; 1 step of the rule begun for the giant, 1 moment, 1 copy step of
+  the enemies', on one tick. WITHOUT the sender (the base index.ts laid by cp): red at l.122, no moment.
+  For a rider who stands the rule began no step in the 90 s (ridden once, the test's first shape): the
+  rider who keeps away is the one with whom it does. ONE step in 90 s is thin; it is what the fight gave.
+- tsc 0 (twice: before the red's commit and before the cure's).
+- `tests/sim/boss/beats.test.ts` 38 of 38; `land-rule-ask.test.ts` 75 of 75; `land-rule-real.test.ts` 2 of 2;
+  `land-rule-stored.test.ts` 4 passed, 3 skipped.
+- `tests/sound/owed.test.ts`: 1 failed of 133, l.344, the six LA7 lines known since J 180 (B283, B292, B293,
+  B315, B323, B430), none mine; B611 is not among them and the row of `tests/sound/owed.json` stands (no ride
+  of that test reaches a step). The sound's builder lowers it with his act, on his own head.
+NOT MEASURED: the whole folder, the whole `npm test`, any stored ride. A ride that reaches a step of the
+Giant Gloam Hound's Fae Glamour gains one bossBeat a step; whether a stored ride does is the renewal's to
+measure (the lead's bb110 (1)).
+
+FILES OF OTHER HANDS: none touched. Read only: tests/sim/integration/bed.ts, src/sim/enemies/glamour.ts
+(`GLAMOUR_GIANTS`, as land-rule-real.test.ts reads it).
+
+SET RIGHT FROM J 184, by floor reader 2's word of 7:24 PM (no amend): the message of the red
+da077db7c5b7c1333438830f92b828ea9ae56988 says both tests rode "on the tree of this commit's parent". The
+fixture's test did. The real-loop red rode on the cure's tree with the base index.ts laid by cp.
+
+SINCE J 184, for the book.
+- The lead's bb110 (7:27 PM): (1) B114 is a mover and lands with the ONE renewal of the stored rides, in no
+  round by itself. (2) `agent/boss_builder-o966` (5f48e82e320073a07bf81945145c757d39415c7f) stays behind the
+  O1137 mover and lands with it: my pick, said to the data's builder. (3) MY PICK ON THE O158 CLAUSE STANDS:
+  a save inside the warning before its clearing keeps the clearing owed, and it runs once in the warning
+  anew. (4) The unbuilt end of ENEMIES-bosses.md l.485 (the Warlord's guards and the rider's way out) is the
+  roles' builder's, his file and his words at warlord.ts l.68; the keeper laid it as his row O3453.
+- O158, clause 3: my two patches lie with the contract's builder (o158-1-test.patch md5
+  cd49af1e1e65055cb5198197ec515b51, o158-2-clause.patch md5 eb2511793ab21597b42e64a2cb32cdbb), unlaid; they
+  wait the roles' builder's head and the prober's line. The roles' builder's pick (7:32 PM): his `begin`
+  deletes `fight.own['kept']` on reading; it fits the clause, which lays the key once and never reads it.
+  The contract builder's word (his ct137, STATED): his join 2e4c1a5b and every head over it is a mover.
+- B447 (row O3379): two patches cut in my scratch at 7:33 PM (b447-1-test.patch md5
+  87944bf27336589400e73d92fd19f300, b447-2-sender.patch md5 f372dbebccce206134123ea441346e6d), NOT RIDDEN; the
+  prober makes the dry join on his own seat.
+- The keeper's PICK 1616 and 1617 (7:29 PM, 7:34 PM): eight rows, all held already, said with their shas.
+  O3132 measured anew: `tests/sim/boss/wayout-real-reader.test.ts` 2 of 2 on 455e872e. O3177's cure
+  d5b80bbb80ce2aed913f8a7b746b17631ef7ef22 is NOT under this head (a head of its own).
+- TWO TEST FILES OF THE ROLES' BUILDER IN MY FOLDER, his line of 7:31 PM, my yes: at his
+  61a50eafd28addea8d5245b31ae24d6fb9b4c776, `tests/sim/boss/escape-gems-aside.test.ts` and
+  `tests/sim/boss/runner-lock-behind.test.ts`. Not under this head.
+- A slip of mine: one mail typed to an address that is refused (nothing delivered), between my mails of
+  7:25 PM and 7:27 PM; its own minute was not read.
+
+NEXT ON THIS LINE: B347 (the copy's threads fade) over this head, then B247 (the Giant Glacial Ram's hooves,
+the giants' painter's line of 7:31 PM).
+
 ## J 184: A MOVER. THE CUE B114: THE BOSS SAYS THE TELL OF THE BRIAR SNAG THE LAND'S RULE LAYS FOR THE GIANT BRIAR THRALL
 
 WRITTEN 7:16 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-b114`, three commits over the head of
