@@ -7610,8 +7610,8 @@
   },
   "cueNumbers": {
     "counts": {
-      "cues": 20,
-      "numbers": 21
+      "cues": 32,
+      "numbers": 34
     },
     "cues": {
       "B007": {
@@ -7643,7 +7643,67 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 7
+              "line": 9
+            }
+          }
+        }
+      },
+      "B065": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 377,
+        "names": {
+          "entryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\bcleaver_on_shield at entry key (\\d+)/",
+            "line": 1648,
+            "lines": [
+              1648
+            ],
+            "read": "entry_map/\\bcleaver_on_shield at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 25
+            }
+          }
+        }
+      },
+      "B071": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 383,
+        "names": {
+          "entryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\bhound_land at entry key (\\d+)/",
+            "line": 1683,
+            "lines": [
+              1683
+            ],
+            "read": "entry_map/\\bhound_land at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 26
+            }
+          }
+        }
+      },
+      "B122": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 434,
+        "names": {
+          "entryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\bbell lip rasp at entry key (\\d+)/",
+            "line": 1707,
+            "lines": [
+              1707
+            ],
+            "read": "entry_map/\\bbell lip rasp at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 28
             }
           }
         }
@@ -7677,7 +7737,27 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 8
+              "line": 10
+            }
+          }
+        }
+      },
+      "B246": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 558,
+        "names": {
+          "entryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\bHeavy cloven-hoof stomp at entry key (\\d+)/",
+            "line": 1664,
+            "lines": [
+              1664
+            ],
+            "read": "entry_map/\\bHeavy cloven-hoof stomp at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 29
             }
           }
         }
@@ -7694,7 +7774,27 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 9
+              "line": 11
+            }
+          }
+        }
+      },
+      "B275": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 587,
+        "names": {
+          "entryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\bHeavy iron-greave stomp at entry key (\\d+)/",
+            "line": 1671,
+            "lines": [
+              1671
+            ],
+            "read": "entry_map/\\bHeavy iron-greave stomp at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 30
             }
           }
         }
@@ -7714,7 +7814,7 @@
             "read": "entry_map/\\bvine_arch_grow at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 17
+              "line": 19
             }
           }
         }
@@ -7734,7 +7834,7 @@
             "read": "entry_map/\\bvine_arch_step at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 18
+              "line": 20
             }
           }
         }
@@ -7751,7 +7851,7 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 10
+              "line": 12
             }
           }
         }
@@ -7768,7 +7868,7 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 11
+              "line": 13
             }
           }
         }
@@ -7833,7 +7933,7 @@
             "read": "entry_map/\\bherald_stilt_step at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 19
+              "line": 21
             }
           }
         }
@@ -7850,7 +7950,7 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 12
+              "line": 14
             }
           }
         }
@@ -7867,7 +7967,7 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 13
+              "line": 15
             }
           }
         }
@@ -7887,7 +7987,7 @@
             "read": "entry_map/\\bgloamhound_bound at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 20
+              "line": 22
             }
           }
         }
@@ -7907,7 +8007,27 @@
             "read": "entry_map/\\bgloamhound_land at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 21
+              "line": 23
+            }
+          }
+        }
+      },
+      "B353": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 665,
+        "names": {
+          "entryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\btitan_grind_step at entry key (\\d+)/",
+            "line": 1675,
+            "lines": [
+              1675
+            ],
+            "read": "entry_map/\\btitan_grind_step at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 32
             }
           }
         }
@@ -7924,7 +8044,101 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 14
+              "line": 16
+            }
+          }
+        }
+      },
+      "B414": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 726,
+        "names": {
+          "entryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\beyewheel_spin_up at entry key (\\d+)/",
+            "line": 1680,
+            "lines": [
+              1680
+            ],
+            "read": "entry_map/\\beyewheel_spin_up at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 33
+            }
+          }
+        }
+      },
+      "B417": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 729,
+        "names": {
+          "entryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\brim_sparks at entry key (\\d+)/",
+            "line": 1680,
+            "lines": [
+              1680
+            ],
+            "read": "entry_map/\\brim_sparks at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 34
+            }
+          }
+        }
+      },
+      "B420": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 732,
+        "names": {
+          "entryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\blancer_stamp at entry key (\\d+)/",
+            "line": 1681,
+            "lines": [
+              1681
+            ],
+            "read": "entry_map/\\blancer_stamp at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 35
+            }
+          }
+        }
+      },
+      "B429": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 741,
+        "names": {
+          "chainClatterEntryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\bchain_clatter at entry key (\\d+)/",
+            "line": 1683,
+            "lines": [
+              1683
+            ],
+            "read": "entry_map/\\bchain_clatter at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 7
+            }
+          },
+          "collarChainsEntryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\bclinking collar chains at entry key (\\d+)/",
+            "line": 1697,
+            "lines": [
+              1697
+            ],
+            "read": "entry_map/\\bclinking collar chains at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 8
             }
           }
         }
@@ -7945,7 +8159,27 @@
             "read": "entry_map/\\bcoin_spill at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 22
+              "line": 24
+            }
+          }
+        }
+      },
+      "B563": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 865,
+        "names": {
+          "entryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\bwet hook rasp at entry key (\\d+)/",
+            "line": 1657,
+            "lines": [
+              1657
+            ],
+            "read": "entry_map/\\bwet hook rasp at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 27
             }
           }
         }
@@ -7962,7 +8196,24 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 15
+              "line": 17
+            }
+          }
+        }
+      },
+      "B613": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 915,
+        "names": {
+          "entryKey": {
+            "field": "plays_when",
+            "file": "game-plan/sound/cues.tsv",
+            "how": "the plan's words at the group of the pattern /[Ee]ntry \\w+ (\\d+)/",
+            "line": 915,
+            "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 31
             }
           }
         }
@@ -7979,7 +8230,7 @@
             "read": "plays_when/[Ee]ntry \\w+ (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 16
+              "line": 18
             }
           }
         }
