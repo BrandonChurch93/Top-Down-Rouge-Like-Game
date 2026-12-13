@@ -1,3 +1,118 @@
+## ROW O3726 (A FIND OF THE SWEEP, CURED IN THE TEST AND ITS BED, NO EXPECT OUT) AND ROW O3675, FILES THIRTEEN TO SIXTEEN. THE HEAD 1bbf6acf PUSHED.
+
+Written at 10:33:10 MT, Dec 13, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No stored ride moves. Free disk at the writing: 2753 MB (the megabyte of 1,000,000 bytes). This commit turns three paths: tests/sim/weapons/the_wild_hunt_wall.test.ts, tests/sim/weapons/wall_bed.ts and this report. No file of src.
+
+- THE HEAD OF THIS COMMIT, tests alone, row O3726 (the keeper's number, his mail of 10:25 AM): tests/sim/weapons/the_wild_hunt_wall.test.ts, 5 lines in and 0 out (new md5 374fa91411656a2c948ccb1dd86e7401, 97 lines; before 1742f96762d6bacbad991f83ea615bf7, 92 lines); its bed tests/sim/weapons/wall_bed.ts, 25 lines in and 9 out (new md5 51334abbd0031edf2326af5a4e70c719; before 014dcc1b83a0e4123bd347810598582d). WHY: the third test of the file (the real loop) says by its name that the arrows hit the body; its count (the old l.87) took every blow of the weapon, the falcons' dives too, so with the arrow's hit taken out of the_wild_hunt.ts l.143 it stayed green (MEASURED, control A143, 10:16:58 to 10:17:02, 2 red of 6, both in the first test). THE CURE, my pick, no expect out and none loosened: rideAtWall of the bed also counts the asks at the enemies' own door for the held body that say they pierce (EnemyHit.pierces); the third test holds two expects more, a premise at l.91 (the Hunt's own pierce count, read by its name from the data, is over nought) and the clause at l.92 (that count is over nought). The door is one for every ride of a file (src/sim/index.ts l.17, buildModules), so the span stands in a try and the door is laid back in its finally; of the nine lines out, seven are the span's body set two spaces in, one the line of the import and one the line of the return, each with one word added.
+- WHOSE THE TWO FILES ARE: both were written by the weapons helper (work/reports/weapons_helper.md l.1568 and l.1644 to l.1653). HIS YES BY PATH, quoted from his mail of 10:32 AM: "YES for cure15b.diff by its md5 00c8c29ab275d33093c362fc4c33862e (86 lines, read whole by me; the try and its finally are the better text, since the door is one object), in place of cure15.diff, for the two paths tests/sim/weapons/wall_bed.ts and tests/sim/weapons/the_wild_hunt_wall.test.ts and nothing else. The files stay mine to mend". NOT RUN by him (his word). The diff of the two paths in this commit is that file, md5 00c8c29ab275d33093c362fc4c33862e (MEASURED before the commit). His mail of 10:28 AM: his sweep holds no control on any test file.
+- ITS MEASURES, each ride alone, on the text of this commit: the file with the code as it stands 6 passed of 6 (10:26:16 to 10:26:23); control K143 (the_wild_hunt.ts l.143, the arrow's hit out): red at l.57 and l.92, AssertionErrors, 4 red of 6 (10:26:41 to 10:26:46; l.66 in the raw line is the caller's frame of the helper [lay]); control P91 (the test's own l.91): red at l.91 alone, 2 red of 6 (10:26:46 to 10:26:51), teeth against src NOT SHOWN (a number of the data). Both named to floor reader 9 at 10:26:23 before they rode; each file laid back by its sum. Type check 0 (10:26:51 to 10:27:11). The three other files that call rideAtWall, one after another in one loop of my shell, each alone: longbow_wall 10 of 10 (10:27:19 to 10:27:26), cinder_hatchets_wall 10 of 10 (10:27:26 to 10:27:33), rime_glaive_wall 10 of 10 (10:27:33 to 10:27:40). NOT RIDDEN: the other files that read the bed and not rideAtWall (foe_at_wall, frame_clauses, iron_snares_wall, rime_glaive_since_turn, stormward_snares_wall; the bed ring_bed.ts), and no whole run (K1's line).
+- THE SWEEP SO FAR, sixteen files: the twelve of the records below, and aim_hold_windup.test.ts 10 of 10, mire_anim_guard.test.ts 13 of 13, the_wild_hunt_wall.test.ts 20 of 20 (swept as it stood before this commit; its lines from l.45 on stand two lower now, and the old l.88 and l.89 five lower, at l.93 and l.94), facing_turned.test.ts 8 of 8 (the four sheets below, whole).
+- LAID BY, read and not swept, with the reason: props_beyond_reach.test.ts (its clause is the frame's strikeProps, frame.ts, which the row leaves out); reads.test.ts (it reads frame.ts and the text of every file of the folder).
+- OWED FROM THE RECORDS BELOW, SAID HERE BY A LINE ADDED: the find cured in 1bbf6acf (wild_hunt_arrow_way.test.ts, its l.86 that could never fail) is the keeper's row O3719 (his mail of 10:05 AM).
+- OWED ON FILE THIRTEEN (floor reader 9, 10:11:42): on aim_hold_windup.test.ts the controls T114, T115, T126 and T127 turn the expect itself: reached and able to fail, teeth against src NOT SHOWN for those four; six of its ten expects have a control of the code.
+- THE HEAD 1bbf6acf1d44ca898ae25d2c35d191ca59ebccf0: PASSED by floor reader 9 at 10:07:07, no condition; pushed once, 10:07:18 to 10:07:24, origin agent/weapons-o3162 from 5f388039 to 1bbf6acf (push9.out, 8 lines, md5 0ab4232b909acfc3cda1b821ded2b65d).
+- SLIPS OF MINE in this stretch: (1) the_wild_hunt_wall.test.ts (file fifteen) and iron_snares_wall.test.ts (file ten, record 5f388039) are of the weapons helper's writing and were swept without the line to him that the row asks; said to him and to floor reader 9 at 10:25:19. (2) My naming mail of 10:16:19 promised a stop at a green control; ctl15.py held none, and after M215 came green at 10:17:13 the seven named after it rode on; no control rode unnamed; the scripts from ctl15c.py on hold the stop. (3) The first text of this cure (cure15.diff, ridden 10:22:47 to 10:24:47) left the door unlaid where a ride throws; turned before any commit, every ride made anew on the last text. (4) The three bed rides of 10:27:19 to 10:27:40 ran from one loop of my shell, each alone and one after another, not as three steps.
+- WAITING, as before: O3562 part two and O3630 on the joins under my feet; O3631 a round after the tenth; the knot 52fbd611 a mover after the stored rides are made anew. NO PICK mark in this commit (the cure is said above as my pick; its undo: the lines of this commit out).
+
+### ROW O3675, THE TEETH OF tests/sim/weapons/aim_hold_windup.test.ts (md5 aada51e40b2e36c63bdaef1281f88168, 149 lines, 10 lines with an expect, 21 tests: 6 rows of thunder_bell.ts and 1 of the_wild_hunt.ts, 3 tests a row)
+Written at 10:09:45 MT, Dec 13, 2026. On my tree 1bbf6acf1d44ca898ae25d2c35d191ca59ebccf0 (pushed 10:07:24 AM). src/sim/weapons/thunder_bell.ts md5 6e2f2491ffa9370dffe5362e07d984c8, src/sim/weapons/the_wild_hunt.ts md5 1558d9c0161a285defdf0d705ba26220, each laid back by its sum after each ride. Against my base c981c69e none of the three files is moved by the tip of the tenth or by the knot (by name only). All lines below MEASURED on my seat, one test file alone, --fsModuleCache=false.
+
+| expect | red once, by | control (the line turned) |
+|---|---|---|
+| l.114 | T114: red at l.114 alone (7 of 21) | the test's own l.114, the expect itself |
+| l.115 | T115: red at l.115 alone (7 of 21) | the test's own l.115, the expect itself |
+| l.117 | B117: red at l.117 alone (6 of 21). H117: red at l.117 alone (1 of 21) | B117: thunder_bell.ts l.48, the first peal says no landing. H117: the_wild_hunt.ts l.189, the first volley says no leaving |
+| l.118 | B118: red at l.118 alone (6 of 21) | thunder_bell.ts l.89: the start a period after the first is not said |
+| l.126 | T126: red at l.126 alone (7 of 21) | the test's own l.126, the expect itself |
+| l.127 | T127: red at l.127 alone (7 of 21) | the test's own l.127, the expect itself |
+| l.132 | B132: red at l.132 alone (6 of 21). H132: red at l.132 alone (1 of 21) | B132: thunder_bell.ts l.38, an empty landing does not end the cooldown. H132: the_wild_hunt.ts l.189, the same for an empty volley |
+| l.133 | B133: red at l.133 alone (6 of 21) | thunder_bell.ts l.89: a start sooner than a period after the last is not said |
+| l.144 | B144: red at l.144 alone (6 of 21). H144: red at l.144 alone (1 of 21) | B144: thunder_bell.ts l.89, a start later than a period after the last arms no landing. H144: the_wild_hunt.ts l.181, the same for the volley |
+| l.145 | B145: red at l.145 alone (6 of 21) | thunder_bell.ts l.89: a start later than a period after the last is not said |
+
+SAID OF FOUR CONTROLS (named so to floor reader 9 before the rides): T114, T115, T126 and T127 turn the expect itself. They guard numbers the test makes from the data (the wind-up and the period in ticks, the tick the body is back); there is no line of src/sim/weapons to turn for them; they show that the line is reached and can fail.
+SAID OF THREE LINES: l.118, l.133 and l.145 ride for thunder_bell.ts alone, by the test's own `if` (the_wild_hunt.ts names no start of a volley: its l.181 hands the clock no beat). For the_wild_hunt.ts they hold nothing and are not owed.
+
+COUNT: 10 of 10 expects seen red at the expect aimed at (bb120 (3)), each control red at its aim alone, an AssertionError alone; l.117, l.132 and l.144 seen red twice, once a weapon. 13 controls, 13 rides (10:08:44 to 10:09:25), one base ride (10:07:08 to 10:07:14, 21 of 21). All thirteen named to floor reader 9 at 10:08:26 before they rode. No control left live; no fault of the code shown; no head.
+Raw lines: ctl13.out 13 lines md5 fdb4dd98b3d470df431b3fb0ec54a64c; script ctl13.py 50 lines md5 ca2a460d9cefe45fdfa2d4269720147a; logs ah.<name>.log under /tmp/reads/hr/o3675/.
+
+### ROW O3675, THE TEETH OF tests/sim/weapons/mire_anim_guard.test.ts (md5 a60631582bbb72867bcdaa12364da09d, 101 lines, 13 lines with an expect, 13 tests)
+Written at 10:12:09 MT, Dec 13, 2026. On my tree 1bbf6acf1d44ca898ae25d2c35d191ca59ebccf0. src/sim/weapons/plague_mire.ts md5 b4600e58c8831dec3d6874d99308f69e, src/sim/weapons/stats.ts md5 d75d0c5cca49514c4ecbf46d2a82e0c7, each laid back by its sum after each ride. Against my base c981c69e none of the three files is moved by the tip of the tenth or by the knot (by name only). All lines below MEASURED on my seat, one test file alone, --fsModuleCache=false.
+
+| expect | red once, by | control (the line turned) | teeth against src |
+|---|---|---|---|
+| l.58 | S58: red at l.58, an AssertionError (12 of 13; the raw line names l.75 and l.81 too: the two lines of the test that call the helper holding l.58, one fall, two frames) | stats.ts l.82: the Hourglass left out of the attack rate | SHOWN |
+| l.59 | T59: red at l.59 (12 of 13; l.75 and l.81 named as above) | the test's own l.59, the expect itself | NOT SHOWN |
+| l.68 | T68: red at l.68 alone (1 of 13) | the test's own l.68, the expect itself | NOT SHOWN |
+| l.69 | T69: red at l.69 alone (1 of 13) | the test's own l.69, the expect itself | NOT SHOWN |
+| l.70 | T70: red at l.70 alone (1 of 13) | the test's own l.70, the expect itself | NOT SHOWN |
+| l.76 | T76: red at l.76 alone (6 of 13) | the test's own l.76, the expect itself | NOT SHOWN |
+| l.77 | T77: red at l.77 alone (6 of 13) | the test's own l.77: a period shorter than the attack handed to the frame's scale | NOT SHOWN |
+| l.85 | T85: red at l.85 alone (6 of 13) | the test's own l.85, the expect itself | NOT SHOWN |
+| l.86 | T86: red at l.86 alone (6 of 13) | the test's own l.86, the expect itself | NOT SHOWN |
+| l.94 | M94: red at l.94 alone (6 of 13) | plague_mire.ts l.40: the cooldown twice the row's | SHOWN |
+| l.95 | M95: red at l.95 alone (6 of 13) | plague_mire.ts l.43: a pool opens two wind-ups after its cast | SHOWN |
+| l.97 | M97: red at l.97 alone (6 of 13) | plague_mire.ts l.72: a pool says it is live from its cast | SHOWN |
+| l.98 | M98: red at l.98 alone (6 of 13) | plague_mire.ts l.72: a pool never says it is live | SHOWN |
+
+SAID OF THE EIGHT (named so to floor reader 9 at 10:10:47 before the rides): l.59, l.68, l.69, l.70, l.76, l.77, l.85 and l.86 guard numbers of the data (the rows of the check, the attack's length, the period at the most attack speed, the wind-up in ticks). l.59 and l.76 cannot come red by a line of stats.ts without l.58 coming red first; l.77 reads the frame's own function, and the row leaves frame.ts out. The eight controls show that the line is reached and can fail, no more.
+
+COUNT: 13 of 13 expects seen red at the expect aimed at (bb120 (3)); for 5 of them by a line of the code, for 8 by the test's own line (teeth against src NOT SHOWN). 13 controls, 13 rides (10:11:11 to 10:11:49), one base ride (10:11:08 to 10:11:11, 13 of 13). All thirteen named to floor reader 9 at 10:10:47 before they rode. No control left live; no fault of the code shown; no head.
+Raw lines: ctl14.out 13 lines md5 94274b9b0fbe8c4a1a879c8d7918b1b6; script ctl14.py 44 lines md5 ba170a6330fe4738bb42f74de7cc8eb9; logs mg.<name>.log under /tmp/reads/hr/o3675/.
+
+### ROW O3675, THE TEETH OF tests/sim/weapons/the_wild_hunt_wall.test.ts (as swept: md5 1742f96762d6bacbad991f83ea615bf7, 92 lines, 20 lines with an expect, 6 tests: three for each of two walled levels)
+Written at 10:20:49 MT, Dec 13, 2026. On my tree 1bbf6acf1d44ca898ae25d2c35d191ca59ebccf0. src/sim/weapons/the_wild_hunt.ts md5 1558d9c0161a285defdf0d705ba26220, the bed tests/sim/weapons/wall_bed.ts md5 014dcc1b83a0e4123bd347810598582d, each laid back by its sum after each ride. Against my base c981c69e none of the three files is moved by the tip or by the knot (by name: moved2.tip, n.knot). l.64 of the test calls the helper [lay] and holds no expect: where a raw line names it, it is the caller's frame.
+
+| expect | red once, by | control (the line turned) | teeth against src |
+|---|---|---|---|
+| l.45 | T45: red at l.45 alone (2 of 6) | the test's own l.45, the expect itself | NOT SHOWN |
+| l.50 | F128: red at l.50, l.74, l.86 (6 of 6) | the_wild_hunt.ts l.128: the arrow not said in flight | SHOWN |
+| l.51 | W121: red at l.51 and l.88 (4 of 6) | the_wild_hunt.ts l.121: the wall block never entered | SHOWN |
+| l.53 | L77: red at l.53 alone (2 of 6) | the_wild_hunt.ts l.77: the arrows past the first fly no way | SHOWN |
+| l.54 | T54: red at l.54 alone (2 of 6) | the test's own l.54, the expect itself | NOT SHOWN |
+| l.55 | A143: red at l.55 alone (2 of 6); A143F too | the_wild_hunt.ts l.143: the arrow's hit taken out | SHOWN |
+| l.57 | B98: red at l.57 alone (2 of 6) | the bed wall_bed.ts l.98: the twin walled too | NOT SHOWN (the bed) |
+| l.60 | T60: red at l.60 alone (2 of 6) | the test's own l.60, the expect itself | NOT SHOWN |
+| l.61 | M157: red at l.61 and l.76 (4 of 6) | the_wild_hunt.ts l.157: the flock's count doubled where a wall stands | SHOWN |
+| l.62 | D143: red at l.62 and l.77 (4 of 6) | the_wild_hunt.ts l.143: the arrow's amount doubled where a wall stands | SHOWN |
+| l.74 | F128, as l.50 | as l.50 | SHOWN |
+| l.75 | R101: red at l.75 in the keep's test; BESIDE it l.51 and l.88 in the two other tests (6 of 6; hw.R101.log l.24 to l.59) | the_wild_hunt.ts l.101, l.102: the arrow flies the other way | SHOWN |
+| l.76 | M157, as l.61 | as l.61 | SHOWN |
+| l.77 | D143, as l.62 | as l.62 | SHOWN |
+| l.84 | B231: red at l.84 alone (2 of 6) | the bed wall_bed.ts l.231: he stops two widths off | NOT SHOWN (the bed) |
+| l.85 | T85: red at l.85 alone (2 of 6) | the test's own l.85, the expect itself | NOT SHOWN |
+| l.86 | F128, as l.50 | as l.50 | SHOWN |
+| l.87 | A143F: red at l.55 and l.87 (4 of 6). TWO lines turned at once | the_wild_hunt.ts l.143 the arrow's hit out AND l.157 the flock's count nought | SHOWN only so far: reached, and falls by the code when the Hunt hits nothing at all. THE FIND below |
+| l.88 | W121, as l.51 | as l.51 | SHOWN |
+| l.89 | W121b: red at l.51 and l.89 (4 of 6) | the_wild_hunt.ts l.121: the wall block for every second arrow only | SHOWN |
+
+THE FIND (to the keeper as a row, tests alone): A143 (the arrow's hit alone out) left the third test GREEN on both levels. l.87 counts every blow of the weapon on the body (wall_bed.ts, rideAtWall), the falcon's dives too, so the third test does not hold what its name says of the arrows' hit. The first test's l.55 does hold it in the bed (A143 red there).
+TWO CONTROLS THAT DID NOT DO WHAT WAS LOOKED FOR, both named before they rode: M215 (the_wild_hunt.ts l.215, the mark's size doubled where a wall stands) rode GREEN, 6 of 6: why is UNKNOWN (STATED guess, not measured: no mark is laid inside the span). A143 was named for l.55 and l.87 and fell at l.55 alone. Neither turn was ridden a second time; M157 and A143F are other turns, named at 10:19:14 before they rode.
+SAID OF THE EIGHT WITH NO TEETH SHOWN (named so at 10:16:19 before the rides): l.45 and l.85 guard numbers of the data (the Longbow's range against the gate's width and against where he stood); l.54 follows from l.51 and l.53 and no line of the code reddens it with those two whole; l.60 could be reddened only in storm_falcons.ts, which the knot moves (laid by); l.57 and l.84 guard the bed (the twin has no wall; he stands within a gate's width), shown by a line of the bed.
+MY SLIP: my naming mail of 10:16:19 promised a stop at a green control; ctl15.py held no stop, and after M215 came green at 10:17:13 the seven named after it rode on. No control rode unnamed. Told to floor reader 9 at 10:19:14, taken as told at 10:20:05.
+
+COUNT: 20 of 20 expects seen red once at the expect aimed at (bb120 (3); weighed by floor reader 9 at 10:20:05 for 17, the last three by ctl15b.out): 14 by a line of the code (l.50, 51, 53, 55, 61, 62, 74, 75, 76, 77, 86, 88, 89, and l.87 by two lines turned at once, the find beside it), 2 by a line of the bed (l.57, l.84), 4 by the test's own line (l.45, 54, 60, 85). Teeth against src NOT SHOWN for the six of the bed and of the test's own line.
+16 controls (14 in ctl15.py, 2 in ctl15b.py), 16 rides (10:16:37 to 10:17:48 and 10:19:32 to 10:20:16), one base ride (10:14:14 to 10:14:21, 6 of 6).
+Raw lines: ctl15.out 14 lines md5 05c5f5926c604b87064a583c69414971; ctl15b.out 2 lines md5 cf5dff8d8b698737a779d1f7d8ddb128; scripts ctl15.py 46 lines md5 1f56433f23267606fa1ad9a9966dadd5, ctl15b.py 35 lines md5 3a4001d86347d46ab32bc1cc9245fcca; logs hw.<name>.log and hwb.<name>.log under /tmp/reads/hr/o3675/.
+
+### ROW O3675, THE TEETH OF tests/sim/weapons/facing_turned.test.ts (md5 9fd839180b4e0f6c9a84fc7c2aeffeb2, 263 lines, 8 lines with an expect, 129 tests)
+Written at 10:32:35 MT, Dec 13, 2026. On my tree 1bbf6acf1d44ca898ae25d2c35d191ca59ebccf0 (the two files of row O3726's cure lay turned in the work tree; this test reads neither). src/sim/weapons/greatsword.ts md5 fb2c43f1d73ba5fff58f8bfe24133063, src/sim/weapons/fireball.ts md5 bd0a4c7713ec8bff5d0f0b1513e97d80, each laid back by its sum after each ride. Against my base c981c69e none of the three files is moved by the tip or by the knot (by name: moved2.tip, n.knot). Six of the eight expects (l.169 to l.178) stand in the helper [expectSame] of the test: every raw line names the lines that call it too (l.184, 192, 198, 205, 212, 227, 240), which hold no expect.
+
+| expect | red once, by | control (the line turned) | teeth against src |
+|---|---|---|---|
+| l.169 | G102: red at l.169 alone of the eight (15 of 129) | greatsword.ts l.102, l.106: no shape said | SHOWN |
+| l.170 | G109a: red at l.170 alone (15 of 129) | greatsword.ts l.109: no body taken | SHOWN |
+| l.171 | G106: red at l.171 alone (12 of 129) | greatsword.ts l.106: the cut said only when he faces right | SHOWN |
+| l.176 | G73: red at l.176 alone (12 of 129); F56 too | greatsword.ts l.73, l.79: the facing held at nought | SHOWN |
+| l.177 | G109b: red at l.177 alone (12 of 129) | greatsword.ts l.109: the bodies tried by the sector not turned | SHOWN |
+| l.178 | G112: red at l.178 alone (9 of 129) | greatsword.ts l.112: the amount grown by the facing | SHOWN |
+| l.242 | F57: red at l.242 and l.261 (6 of 129) | fireball.ts l.57: the plus laid on the spot | SHOWN |
+| l.261 | F56: red at l.176 and l.261 (6 of 129); F57 too | fireball.ts l.56: the plus not turned | SHOWN |
+
+SAID OF WHAT THE SHEET DOES NOT SHOW: the six controls of greatsword.ts redden the tests of the Greatsword alone (the first five tests and its rows); the same six expects are held for the thirteen other weapons of the test's list by the same helper, and no control of this sheet turns one of those thirteen files (five of them, knight_lance.ts, unbroken_charge.ts, frost_horn.ts, storm_falcons.ts and comet_flail.ts, are left out by the row).
+
+COUNT: 8 of 8 expects seen red once at the expect aimed at (bb120 (3)), all eight by a line of the code. 8 controls, 8 rides (10:30:49 to 10:32:17), one base ride (10:29:20 to 10:29:30, 129 of 129). All eight named to floor reader 9 at 10:30:30 before the rides; the script held the stop and did not stop.
+Raw lines: ctl16.out 8 lines md5 491d8510468ce46475d90b07e7931203; script ctl16.py 44 lines md5 cac8bfc0618a1ec5097cbce57f1aae27; logs ft.<name>.log under /tmp/reads/hr/o3675/.
+
 ## ROW O3675, FILE TWELVE: wild_hunt_arrow_way.test.ts. AN EXPECT THAT COULD NEVER FAIL, CURED IN THE TEST, NONE TAKEN OUT. THE HEAD 5f388039 PUSHED.
 
 Written at 10:04:42 MT, Dec 13, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No stored ride moves. Free disk at the writing: 2759 MB (the megabyte of 1,000,000 bytes). This commit turns two paths: tests/sim/weapons/wild_hunt_arrow_way.test.ts and this report. No src. Every line MEASURED on my seat unless it says STATED or UNKNOWN.
