@@ -15,6 +15,502 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 159: el60's two heads, O3067, O2998, O3108, my parts of the ninth's whole test, O1738 (each of four rallies writes its own word of the aura's family), the reading of O158
+
+Written 10:35 PM, Dec 12, 2026, free disk 6,515 MB. This record is a commit of this ONE path over 33d3dc0e
+(agent/elites-o2449), made without a laid tree on floor reader 9's line; the heads it speaks of stand each
+on its own name.
+
+FOUR MOVERS OF MY FOLDER for the ONE renewal of the stored rides after the ninth is main, each over main
+02dfdff035c829feb1a1b9021385ca3a125d15e6, each at origin: agent/elites-o3067
+e5b5370cd180cea0644a1b5b8ecedfaa70a1ff38; agent/elites-o2998 ef42a90536a68bca1b5e16b55cabba6c996273e1;
+agent/elites-o3108 10b6fbe8ac2bce2c7b68878ab1e65f36e435f77e; agent/elites-o1738
+c5e55cbbaddf4ce6fc05674fe04e410f16279481 (the cure; the name's head is now
+3fe7a8771f408faedb140ee331a9a3e3ac9fe52f, four titles of tests over it, told under O1738 below). The lead's
+el66 (3) and el67 (2): ONE head of the four over the new main, by merges, my folder ridden once on it, named
+whole to the data builder and to him; AFTER the ninth is main ("Made now it would be made twice"). A scratch
+probe on copies (git merge-file under /tmp, nothing of the tree): src/sim/enemies/elites/play.ts of O1738
+with O3067's and O2998's joins with no knot, cards.ts of O1738 with O3108's with no knot; NOT RIDDEN.
+
+THE TWO HEADS OF el60, each over main 02dfdff035c829feb1a1b9021385ca3a125d15e6, each made and pushed on the
+prober's line (YES TO MAKE, GO), read back by ls-remote:
+- agent/elites-band-when-2 112a1798dde1f13c87784bf413e72e9ae05c3578 over the failing test
+  739b4a02c07b56e9c632df220085b72f5084a72d. The red: tests/sim/enemies/elites/band-when-by-data.test.ts (92
+  in, 0 out); the file alone, 2:56:57 PM to 2:57:00 PM: 1 file, 4 tests, 1 passed, 3 failed, 0 skipped, each
+  for its own reason: "Elder Briar Witch: the band is his cooldown's alone by the word: expected 'busy' to
+  be 'free' // Object.is equality" (1); "Houndmaster: expected [] to deep equally contain [ 'Houndmaster',
+  'bandWhen' ]" (1); "Houndmaster: the band is his at all times with no word: expected 'free' to be 'busy'
+  // Object.is equality" (1). The cure: src/sim/enemies/elites/index.ts (1 in, 1 out);
+  src/sim/enemies/elites/play.ts (3 in, 4 out); src/sim/enemies/elites/reads.ts (18 in, 1 out);
+  tests/sim/enemies/elites/band-on-cooldown.test.ts (3 in, 0 out);
+  tests/sim/enemies/elites/band-when-by-data.test.ts (17 in, 1 out). The band's five files, 3:09:59 PM to
+  3:10:04 PM: 5 files, 87 tests, 87 passed, 0 failed, 0 skipped. The folder without its real-loop and soak
+  files, with tests/engine-math.test.ts, 3:10:15 PM to 3:11:13 PM: 73 files, 3,484 tests, 3,483 passed, 0
+  failed, 1 skipped. A proof ride with a change by hand (the throw of reads.ts out), put back, 3:11:55 PM to
+  3:11:58 PM: 1 file, 5 tests, 4 passed, 1 failed, 0 skipped: "expected [Function] to throw an error" (1).
+  At origin now: 112a1798dde1f13c87784bf413e72e9ae05c3578.
+- agent/elites-o2796-acolyte-2 371a610c442936028fbf64bcaf26fd547f884907, one commit, tests alone:
+  tests/sim/boss/giant-death-land-rule-la6-la8.test.ts (47 in, 13 out). The file alone, 3:20:04 PM to
+  3:20:23 PM: 1 file, 10 tests, 10 passed, 0 failed, 0 skipped. With the giant's three files beside it,
+  3:20:32 PM to 3:20:50 PM: 4 files, 70 tests, 70 passed, 0 failed, 0 skipped. A proof ride with a change by
+  hand (src/sim/enemies/formation.ts, "ownerId: first.id" out), put back, 3:25:09 PM to 3:25:29 PM: 1 file,
+  10 tests, 8 passed, 2 failed, 0 skipped: "expected [ …(11385) ] to deeply equal []" (2). At origin now:
+  371a610c442936028fbf64bcaf26fd547f884907.
+THE BASE they stand on, ridden before either: the folder without its real-loop and soak files, with
+tests/engine-math.test.ts, on 02dfdff035c829feb1a1b9021385ca3a125d15e6, 2:51:19 PM to 2:52:16 PM: 72 files,
+3,479 tests, 3,478 passed, 0 failed, 1 skipped. A SLIP of mine, said to the prober and the lead: the ride b1
+began before I had seen the count of vitest of the command before it. It read 0; the ride stands.
+
+O3067 (the lead's el61: "on a tick where state.due.bossWarning is written the hand ends its own marks at its
+own tick"), NOT FINISHED:
+- commit 1, LOCAL, not pushed: 240b1cad5aa7fa5f2e595ddb4c53c817243de327 over
+  02dfdff035c829feb1a1b9021385ca3a125d15e6: tests/sim/enemies/elites/boss-warning-first-tick.test.ts (88 in,
+  0 out), the blob of agent/elites-o3067-red. The file alone on that tree's src, 3:32:16 PM to 3:32:20 PM: 1
+  file, 2 tests, 0 passed, 2 failed, 0 skipped: "expected [ …(16) ] to deeply equal []" (1); "expected [
+  …(19) ] to deeply equal []" (1).
+- THE FIRST TEXT OF THE CURE WAS MY FAULT: with it the file read 3:37:55 PM to 3:37:59 PM: 1 file, 2 tests,
+  0 passed, 2 failed, 0 skipped, red by another reason: "expected 58 to be less than 58" (2) (the bed's own
+  hold of the act's clock, contract E15: the halt left the tick outside the card's act). The second text
+  moves the card's own clock by the one tick; no cooldown is moved.
+- THE SECOND TEXT, laid by hand and in NO commit: src/sim/enemies/elites/play.ts alone, 58 lines in, 0 out
+  (blob b1f8355c over 0f766a97; the diff's md5 df415fe44a500c119c5526394418a626). With it: the file alone,
+  3:42:45 PM to 3:42:49 PM: 1 file, 2 tests, 2 passed, 0 failed, 0 skipped; the folder without its real-loop
+  and soak files, with tests/engine-math.test.ts, 3:42:57 PM to 3:43:55 PM: 73 files, 3,481 tests, 3,480
+  passed, 0 failed, 1 skipped.
+- IT TURNS ANOTHER OWNER'S FILE RED: tests/lands/la8/judicator-ride.test.ts, 3:45:31 PM to 3:48:38 PM: 1
+  file, 63 tests, 43 passed, 20 failed, 0 skipped: 10 at l.191, 10 at l.197: "expected +0 to be 4 //
+  Object.is equality" (10); "expected 0 to be greater than 0" (10). They are its two driven clauses of O3014
+  (b), which hold that the Cross's strike beats ARE said on the step the warning falls due.
+- THE SAME with the halt off and the marks ended alone, 3:51:55 PM to 3:54:56 PM: 1 file, 63 tests, 43
+  passed, 20 failed, 0 skipped, at the same lines and the same tests: the reds come of the ending of the
+  marks, not of the halt.
+- TWO PROOF RIDES of my own file, each with a change by hand, put back by git restore and the diff, the hash
+  read: the line of `tick` out, 3:49:16 PM to 3:49:20 PM: 1 file, 2 tests, 0 passed, 2 failed, 0 skipped:
+  "expected [ …(16) ] to deeply equal []" (1); "expected [ …(19) ] to deeply equal []" (1); the halt off,
+  3:49:36 PM to 3:49:40 PM: 1 file, 2 tests, 2 passed, 0 failed, 0 skipped: the halt is held by no test of
+  that file.
+
+O3067, AFTER THE LEAD'S el62 (Dec 12, 2026, 4:09 PM MT: the halt "stays only behind a second failing clause
+of yours (no card begun and no child born on that tick) ridden on 02dfdff0 first"; of the touch "a failing
+clause first; if red, the cure in your own file in the same head"):
+- commit 2, LOCAL, not pushed: 2dac19bd45b89a023aaf18617967b9f74e588079 over
+  240b1cad5aa7fa5f2e595ddb4c53c817243de327: tests/sim/enemies/elites/boss-warning-halt.test.ts (162 in, 0
+  out). A first text of it was ridden first, 4:31:13 PM to 4:31:18 PM: 1 file, 4 tests, 0 passed, 4 failed,
+  0 skipped, red at the same expects but saying a list's length alone; the expects were made to say their
+  counts, no clause loosened. The second text on 02dfdff0's src, 4:36:45 PM to 4:36:50 PM: 1 file, 4 tests,
+  0 passed, 4 failed, 0 skipped: the halt, "on 110 of 110: a card begun on 32; an attack beat said on 109; a
+  moment said on 8; a mark laid on 45; a child born on 6; a link asked on 5; a step on 9. The first:
+  Shield-Wall Rally, Ironclad Captain, tick 1: a card begun, an attack beat said, a mark laid" and "on 132
+  of 132: a card begun on 32; an attack beat said on 131; a moment said on 8; a mark laid on 57; a child
+  born on 6; a link asked on 5; a step on 11. The first: Shield-Wall Rally, Ironclad Captain, tick 1: a card
+  begun, an attack beat said, a mark laid"; the touch, both, "on 64 of 64; the first: Shield-Wall Rally,
+  Ironclad Captain, between cards". So a card is begun and a child born on that tick: the halt stays.
+- THE THIRD TEXT of the cure (the second and `e.contact = false` in the halt; the diff's md5
+  c338c3f51826ac0206249135fd1cf3dc, blob 5ff5cb2d) was SHORT: the two warning files, 4:41:45 PM to 4:41:50
+  PM: 2 files, 6 tests, 4 passed, 2 failed, 0 skipped: "on 1 of 110: an attack beat said on 1. The first:
+  Horn-Toss Fissure, Obsidian Scarab-Guard, tick 108: an attack beat said" and "on 2 of 132: an attack beat
+  said on 2. The first: Obsidian Lance-Charge, Obsidian Scarab-Guard, tick 244: an attack beat said". The
+  hand's `tick` packed the ridges before it ended the marks: a ridge whose tell ended on that tick raised
+  its crest and said its strike.
+- THE FOURTH TEXT (the diff's md5 63e098868ac33fed7dc02aa3115d53aa, blob 80fb7429): on that tick the marks
+  end first and the ridges are packed after; on every other tick the order is 02dfdff0's. The two warning
+  files, 4:47:21 PM to 4:47:27 PM: 2 files, 6 tests, 6 passed, 0 failed, 0 skipped; the folder without its
+  real-loop and soak files, with tests/engine-math.test.ts, 4:47:37 PM to 4:48:38 PM: 74 files, 3,485 tests,
+  3,484 passed, 0 failed, 1 skipped.
+- FOUR PROOF RIDES of the two files with the fourth text, each with one change by hand, each put back and
+  the hash read: the halt off, 4:49:56 PM to 4:50:01 PM: 2 files, 6 tests, 2 passed, 4 failed, 0 skipped;
+  `e.contact = false` out, 4:50:16 PM to 4:50:21 PM: 2 files, 6 tests, 4 passed, 2 failed, 0 skipped;
+  `endAtWarning` out of `tick`, 4:50:36 PM to 4:50:41 PM: 2 files, 6 tests, 2 passed, 4 failed, 0 skipped;
+  the ridges packed first again, 4:50:56 PM to 4:51:01 PM: 2 files, 6 tests, 4 passed, 2 failed, 0 skipped,
+  the two lines of the third text.
+
+THE LORDS' BUILDER'S QUESTION (the Caller's band at a start zoom of 0.67), in the second tree at
+2fa2ed698f5b66413dfca8bfa49045e3189fa75b, tests/lands/la5/elite-cards.test.ts alone, the settings laid over
+by hand and put back: at 0.75, 4:00:39 PM to 4:03:56 PM: 1 file, 60 tests, 60 passed, 0 failed, 0 skipped;
+at 0.67, 4:04:13 PM to 4:07:16 PM: 1 file, 60 tests, 60 passed, 0 failed, 0 skipped; at 0.67 with the shut
+clause made to count every shut step, the one describe, 4:26:52 PM to 4:29:58 PM: 1 file, 60 tests, 2
+passed, 0 failed, 58 skipped: no shut step at 0.67 on that tree. His red is the old clause of 02dfdff0's
+file; why it reads 11 on his tree: UNKNOWN.
+
+SLIPS of mine in this stretch, each said when it was seen: a clock in a mail to the prober ("4:01 PM") was
+typed and not read. The tool's own line "stopped background processes this command left running" came a
+second time on a command that only read (a git diff piped into head); its cause is UNKNOWN; nothing read
+after it had changed; I pipe no git into head since.
+
+O3067 FINISHED: agent/elites-o3067 e5b5370cd180cea0644a1b5b8ecedfaa70a1ff38, pushed on the prober's GO and
+read back by ls-remote; named to the lead (el149), TAKEN by him (el64) as a finished piece and a MOVER for
+the round after the ninth; my two picks stand as WORKING PICKS.
+- THE BLOCK AND ITS END: the lead's el62 held that nothing is pushed before the tip is green, and the tip is
+  made by my merge of the team of Land 8's turn, which stood on its maker's seat alone. Named to the lead
+  (el148); his el63: the turn is pushed to its own name, red by its making, in no round alone. Fetched by
+  its full sha in one fetch (5:32:01 PM, exit 0) and its one blob by its id (5:38:28 PM, exit 0), each under
+  the watcher, the disk unmoved.
+- THE JOIN: 8758b7a3e0c6bab72b4660502033a2a1eadbebd4, a merge of git of
+  f0ff0ae162fcd607d3a629d3ba701c3e11feef49 into 2dac19bd45b89a023aaf18617967b9f74e588079, no line by hand:
+  tests/lands/la8/judicator-ride.test.ts (37 in, 23 out) against the first parent.
+- THE CURE: e5b5370cd180cea0644a1b5b8ecedfaa70a1ff38 over the join: src/sim/enemies/elites/play.ts (68 in, 1
+  out). The whole head against 02dfdff0: src/sim/enemies/elites/play.ts (68 in, 1 out);
+  tests/lands/la8/judicator-ride.test.ts (37 in, 23 out);
+  tests/sim/enemies/elites/boss-warning-first-tick.test.ts (88 in, 0 out);
+  tests/sim/enemies/elites/boss-warning-halt.test.ts (162 in, 0 out).
+- MEASURED ON THE JOINED TREE with the cure laid (the tip's tree to the byte), each ride alone: the two
+  warning files, 5:45:24 PM to 5:45:29 PM: 2 files, 6 tests, 6 passed, 0 failed, 0 skipped;
+  tests/lands/la8/judicator-ride.test.ts, 5:45:40 PM to 5:48:42 PM: 1 file, 63 tests, 63 passed, 0 failed, 0
+  skipped; the folder without its real-loop and soak files, with tests/engine-math.test.ts, 5:48:52 PM to
+  5:49:51 PM: 74 files, 3,485 tests, 3,484 passed, 0 failed, 1 skipped; tsc exit 0, NARROW (this seat's
+  lines); node tools/skips.mjs --check exit 0.
+- OWED: the whole type check of the tip, the prober's to place before its round. Which stored rides the cure
+  moves: UNKNOWN, none ridden.
+- A SLIP: before the ride m1 the count of vitest was read at the end of the command that laid the cure, not
+  in a command of its own. It read 0; the ride stands.
+
+O2998 (the keeper's row; the lead's el62 of Dec 12, 2026, 4:09 PM MT: "the mover on its own name over
+02dfdff0, after O3067, before O1738; floor reader 1s red 9be12373 (agent/fr1-o2998) fetched and ridden
+first"):
+- THE RED, floor reader 1's: 9be1237376c8bbadb3dd5a2dd921f9e0a3d76aab over
+  caf5e0f39584da7758476ae93e2bed3e05424660 (3,412 commits behind 02dfdff0):
+  tests/sim/enemies/elites/standard-cooldown-held.test.ts (79 in, 0 out). Fetched by its full sha on the
+  prober's GO, under a watcher, 5:59:49 PM to 5:59:50 PM. His file laid alone on 02dfdff0, 6:14:25 PM to
+  6:14:29 PM: 1 file, 3 tests, 2 passed, 1 failed, 0 skipped: "ticks from the zone's end to the card free
+  again: expected 462 to be 450 // Object.is equality" (1).
+- THE JOIN: 0120455aec62d613c24e4680eff61aa0cd839d9e, a merge of git of
+  9be1237376c8bbadb3dd5a2dd921f9e0a3d76aab into 02dfdff035c829feb1a1b9021385ca3a125d15e6, made on the
+  prober's YES, no line by hand; LOCAL until the tip was pushed.
+- THE FIRST TEXT OF THE CURE HELD TWO PLACES AND WAS STOPPED. With his file given a named limit and a second
+  file of mine (a hold after her card while her zone stands), on the join: 6:22:36 PM to 6:22:40 PM: 2
+  files, 6 tests, 3 passed, 3 failed, 0 skipped. The first place alone: 6:24:56 PM to 6:25:00 PM: 2 files, 6
+  tests, 4 passed, 2 failed, 0 skipped; both places: 6:25:11 PM to 6:25:14 PM: 2 files, 6 tests, 6 passed, 0
+  failed, 0 skipped; proofs, the first place out: 6:25:25 PM to 6:25:29 PM: 2 files, 6 tests, 5 passed, 1
+  failed, 0 skipped; the second out: 6:25:40 PM to 6:25:43 PM: 2 files, 6 tests, 4 passed, 2 failed, 0
+  skipped. Then the folder without its real-loop and soak files, with tests/engine-math.test.ts, both places
+  laid, 6:25:58 PM to 6:26:55 PM: 74 files, 3,485 tests, 3,483 passed, 1 failed, 1 skipped: "expected 900 to
+  be 1160 // Object.is equality" (1): my own test of sweep-edges.test.ts holds for every card that a hold
+  moves the cooldown tick for tick, and my second place said otherwise for the card that stays. STOPPED
+  there and said to the prober: nothing of a test was turned to make the ride pass. The cure was narrowed to
+  the first place; the second is a QUESTION to the lead and is not built (the two-place diff's md5
+  05ae10a2bec73a5ffc4293d809abae62, in no commit; my second file in no commit).
+- THE LIMIT: d6f2a7edacd4aa71118268686e3f2817b18299b7 over the join:
+  tests/sim/enemies/elites/standard-cooldown-held.test.ts (5 in, 3 out): `LIMIT_MS` named and given to his
+  three tests, no clause turned.
+- THE CURE: ef42a90536a68bca1b5e16b55cabba6c996273e1 over it: src/sim/enemies/elites/play.ts (8 in, 4 out)
+  (the diff's md5 844001b26107044b645d5f985d4d76ee): `playOn`, the cooldown of a card that stays is counted
+  from the tick its zone was laid to (`bag.rallyUntil`) and not from `bag.start + card.stays`, which a hold
+  inside the Strike moves; `hold` is 02dfdff0's to the byte.
+- MEASURED on the tip's tree (the texts laid by hand before the commits, byte-equal to them): the file
+  alone, 6:35:22 PM to 6:35:25 PM: 1 file, 3 tests, 3 passed, 0 failed, 0 skipped; the folder without its
+  real-loop and soak files, with tests/engine-math.test.ts, 6:35:33 PM to 6:36:29 PM: 73 files, 3,482 tests,
+  3,481 passed, 0 failed, 1 skipped; the proof, src/sim/enemies/elites/play.ts at 02dfdff0's, the file
+  alone, 6:36:41 PM to 6:36:44 PM: 1 file, 3 tests, 2 passed, 1 failed, 0 skipped: "ticks from the zone's
+  end to the card free again: expected 462 to be 450 // Object.is equality" (1). On the tip itself: tsc exit
+  0, NARROW (this seat's lines), 6:42:35 PM to 6:42:52 PM; node tools/skips.mjs --check exit 0.
+- el49's question (whether floor reader 1's case and mine are one fault): by READING, one: his 462 for 450
+  is MEASURED above; my 457 for 450 of Dec 10 is STATED, a probe held by no test; both are a hold inside the
+  Strike moving `bag.start`.
+- NOT RUN: the whole npm test, the build, the folder's real-loop and soak files, any stored ride of a land.
+  Which stored rides it moves: UNKNOWN; the head is a MOVER.
+- THE WHOLE TYPE CHECK, placed by the prober on floor reader 10's seat (his measure, not mine): 02dfdff0
+  laid whole, my two files laid by their ids, tsc --noEmit once, 6:48:07 PM to 6:48:24 PM, exit 0, 0 lines;
+  the files taken out again.
+- PUSHED on the prober's PASSED: agent/elites-o2998 ef42a90536a68bca1b5e16b55cabba6c996273e1, a new name,
+  read back by ls-remote (ef42a90536a68bca1b5e16b55cabba6c996273e1 refs/heads/agent/elites-o2998); named to
+  the lead as el150, to the keeper, to the landing builder as a MOVER, to floor reader 1.
+- THE LEAD'S el65 (Dec 12, 2026, 6:52 PM MT): O2998 TAKEN, read by him at origin. "By my standing word a
+  head that moves a stored ride lands with the ONE renewal after the ninth is main, unless a measure shows
+  that no stored ride moves: ask the prober for the replay check of the stored rides over your head when a
+  seat is free after the ninths whole test, and name me its count." Asked of the prober at 6:53 PM. MY
+  QUESTION ANSWERED NO, his pick: "One rule for every card: a tick held on her moves her cooldown tick for
+  tick wherever it falls, as built and as sweep-edges holds it for the 32 cards. Line 272 names where the
+  count of a card that stays begins, the tick its zone ends, and your cure makes that true; a hold after her
+  card is over stretches the count like any other hold." Nothing more is built; my second file and the
+  two-place text stay in scratch.
+- A SLIP of mine: one `git ls-remote` of the new name before the prober's PASSED (a read at GitHub his leave
+  gives only at the push); said to him in the close and taken as owned.
+
+O3108 (the keeper's row; the lead's el51 and el62 (2)): agent/elites-o3108
+10b6fbe8ac2bce2c7b68878ab1e65f36e435f77e, one parent 5b1cfa9ddef7e82237a46ba44d5127c99ef050df, a merge of
+main 02dfdff035c829feb1a1b9021385ca3a125d15e6 with the failing test first
+14c8cf3648615feb7487a7a736f60e00bdb75997 (agent/elites-o3108-red); src/sim/enemies/elites/cards.ts (18 in, 2
+out).
+- WHAT: a veteran Armillary Countess's Closing Rim Echo holds back itself alone; her Fairy Ring Snare begins
+  on the disk's own room. `asks: true` on the echo's mark. PICK, marked at cards.ts l.1419
+  (ENEMIES-elites.md l.479; ENEMIES-behaviours.md l.39): the ring is asked once, on the tick it would be
+  laid, and a ring refused there is cancelled and not delayed. TAKEN by the lead as his pick (el66 (2)).
+- MEASURED (the commit's own message holds each ride whole): O3108: 02dfdff0 laid two-tree 8:45:25 PM; dry
+  join no knot (tree 4b29cb69); merge 5b1cfa9ddef7e82237a46ba44d5127c99ef050df 8:46:04 PM; red 1/5 of 6;
+  cure 6/6; proofs pB 1, pC 4, pD 2 failed; folder 73 files 3,485 tests 3,484 passed 1 skipped; tsc NARROW
+  0; skips 0; cure commit 10b6fbe8ac2bce2c7b68878ab1e65f36e435f77e 8:50:42 PM (msg md5 2ceaf8bd...).
+- PASSED by floor reader 9 (the lead's pr228: my deputy) at 8:59:04 PM, pushed 9:00:20 PM to a new name,
+  read back; handed in as el155; TAKEN by the lead (el66 (1)) as a MOVER. NOT RUN: the whole type check, the
+  whole test, the build, real-loop and soak, any stored ride.
+
+MY PARTS OF THE NINTH'S WHOLE TEST, on the prober's line, his script and his lists (each line below is my
+note of the time, its figures read from the scripts' own outputs):
+- REHEARSAL df3eea3a77e10d2e1deb829ddd089029aca84f28 (trial/t69-ahead): lay 7:18:53-7:18:58 PM exit 0 (515
+  of 515 on disk; tree a26102c9...); share of the 39: 7 files alone, 7 green (9,6,3,4,5,4,5 tests),
+  7:19:29-7:19:57 PM; part ride begun 7:20:08 PM group 19262; ended by ONE kill -TERM 7:34:59 PM on K1's
+  line: 332 of 515 ended green, 0 reds, 183 NOT RUN.
+- TIP c99e962d628d33f6e840b63d65db2bd3101de787 (trial/t69): part 520 md5 e435bc32...; lay 7:35:13-7:35:18 PM
+  exit 0 (tree 0e9196ce...); ride begun 7:35:26 PM group 24260; ended by ONE kill -TERM 7:50:11 PM (head
+  moved, lead's pr213/lb231: boss head c8c80272 OUT): 178 of 520 ended green, 0 reds, 342 NOT RUN. Judges
+  nothing.
+- CORRECTION 8:19:48 PM (my fault, owned to K1, lead el152, floor reader 4): "332 of 515" and "178 of 520"
+  files ended were counts of every ticked line (slow TESTS are ticked too). As files: 95 of 515 on df3eea3a,
+  41 of 520 on c99e962d. 0 fail marks in both stands. RULE: a file count is `grep -cE '^ ✓ [^ ]+\.test\.tsx?
+  '`, or the json.
+- PART ON a32528f4 ENDED 8:39:25 PM after 2,660 s, exit 1: 514 files: 512 green, 2 red
+  (tests/sound/pairing.test.ts 2 of 9, B283; tests/ui/hand-pictures-played.test.ts 2 of 14, data stamp
+  bfd6a73f vs f7a88178), 0 not run for the tree; tests 9,130: 9,094 passed, 4 failed, 32 pending. Mailed
+  8:40 PM: K1 (report.txt, reds), lead el154, floor reader 4, landing builder (report.txt, ride.json).
+- THIRD CUT 70f9d3264fa46b34023b39523bdfcc3f21f10be6 (trial/t69c, tree 380fc3d2...): lay 8:58:32-8:58:36 PM
+  exit 0 (492 of 492 on disk); part 492 md5 acbe926f...; ride 9:01:22-9:49:30 PM, 2,888 s, exit 1, group
+  21092: FILES 492: 490 passed, 1 skipped whole (tests/ui/boxed-plates.test.ts, describe.skipIf, skips list
+  l.910; the seat script says GREEN 491), 1 RED; TESTS 8,766: 8,731 passed, 12 expected fail, 2 failed, 21
+  skipped (json: passed 8,743, failed 2, pending 21). RED tests/ui/hand-pictures-played.test.ts 12 of 14,
+  l.206:28, la1-1-death-revive.json and la1-1-death.json in the window ipad, expected 'bfd6a73f...' to be
+  'd80155b5...' (on a32528f4 the right value was f7a88178...). Alone after 9:49:58-9:52:26 PM exit 1: 12 of
+  14, same two, same line (/tmp/m3/o3067/r/t69c.hpp.*). K1 9:15:31 PM: on the lead's nine named. report.txt
+  md5 24243469..., ride.json md5 4e5ddd37..., reds /tmp/m3/ninth/reds.70f9d326.txt. Mailed 9:53 PM: K1,
+  landing builder, floor reader 4, lead el156. K1 9:55:04 PM: part taken, seat free; room round: nothing
+  goes.
+- READ AGAIN now from the stored json of the third cut's part (/tmp/n9seat/70f9d326/ride.json): 492 files,
+  8,766 tests, 8,743 passed, 2 failed, 21 pending; the one red file tests/ui/hand-pictures-played.test.ts. A
+  red of the lead's nine named (the prober, 9:15:31 PM): not classed by me.
+
+O1738 (the keeper's row, the marks' painter's ask of Dec 9, 2026; the lead's el57: "the failing test first,
+then the four words, a mover on a name of its own; before the cures commit you read which files outside your
+folder read the plain word and tell each owner in one line"):
+- THE FAILING TEST FIRST: 2734394e55eabe8b21454d9b9a35a3598788fb1f over main
+  02dfdff035c829feb1a1b9021385ca3a125d15e6 (tests/sim/enemies/elites/aura-words.test.ts, a new file) and its
+  mend 0ff72e57bb51253c4acbebbce5e4fb02b66eef81 (a quote of the plan set right, a comment alone, on floor
+  reader 9's reading), at origin as agent/elites-o1738-red. MEASURED on 0ff72e57, the file alone, 10:04:26
+  PM to 10:04:29 PM: 1 file, 8 tests, 2 passed, 6 failed, 0 skipped, exit 1, at l.54, l.90, l.107.
+- THE CURE: agent/elites-o1738 c5e55cbbaddf4ce6fc05674fe04e410f16279481 over 0ff72e57: 12 paths, 66 lines
+  in, 37 out: src/sim/contract/types.ts (2 in, 2 out); src/sim/enemies/elites/cards.ts (29 in, 11 out);
+  src/sim/enemies/elites/play.ts (15 in, 7 out); tests/sim/contract/mark-aura-words.test.ts (1 in, 1 out);
+  tests/sim/enemies/elites/alpha-dire-wolf.test.ts (1 in, 1 out); tests/sim/enemies/elites/bed.ts (3 in, 3
+  out); tests/sim/enemies/elites/chime-caller.test.ts (1 in, 1 out);
+  tests/sim/enemies/elites/coven-mire-witch.test.ts (1 in, 1 out);
+  tests/sim/enemies/elites/ironclad-captain.test.ts (1 in, 1 out); tests/sim/enemies/elites/looks.ts (6 in,
+  4 out); tests/sim/enemies/elites/sun-priestess.test.ts (4 in, 3 out);
+  tests/sim/enemies/elites/sweep-edges.test.ts (2 in, 2 out). Pack Snarl writes 'aura.howl', Drowned Toll
+  'aura.toll', Solar Standard 'aura.sun', Harmonic Cadence 'aura.chime'; the Captain's Shield-Wall Rally
+  stays 'aura'. A ring is known for an aura by its family (the contract's markFamilyOf), in cards.ts (the
+  rally's live time) and in play.ts (groundZone's guard).
+- THE CONTRACT BUILDER'S YES (Dec 12, 2026, 10:07 PM MT), his words: "THREE LINES OF MINE turn with your
+  cure, in the SAME commit as your writer so that no head between is red; you have my YES to lay exactly
+  these three in your commit". They are src/sim/contract/types.ts (the WRITER line of the four words; "No
+  maker writes one yet" to "Each is written by its card") and tests/sim/contract/mark-aura-words.test.ts
+  l.175. Without the first, tests/sim/contract/writers-named.test.ts is red with the cure (5 of 6, l.100,
+  MEASURED before his lines were laid).
+- THE OTHER OUTSIDE OWNERS, each told in one line at 10:05:37 PM before the cure's commit: the marks'
+  painter YES to the four words and to the pick (10:07 PM); the effects' painter: nothing of his against it
+  (10:06 PM); the scene builder: NO ANSWER to that line (the contract builder STATED that
+  src/scenes/level/model.ts asks the family at l.3086 and l.6381).
+- PICK, marked in play.ts (groundZone's doc) and in the test l.73 (ENEMIES-elites.md l.275 "anchoring a
+  fixed ground aura zone", "bone-gold sun-ring settles on the floor under all danger marks"; the contract
+  words the card's Tell, l.273, and names no line of the zone): the planted zone of the Solar Standard
+  prints the card's word, 'aura.sun', and not the plain one. The lead's el67 (3): "YES as a working pick".
+  To undo: `word` in groundZone and the test's clause.
+- MEASURED on the cure's tree, each alone, by node_modules/.bin/vitest, niced: tsc --noEmit exit 0, NARROW
+  (this seat's sparse lines), and node tools/skips.mjs --check exit 0; twenty files each alone, 10:11:50 PM
+  to 10:14:04 PM: twenty of twenty exit 0, 661 tests, 661 passed; the folder with tests/engine-math.test.ts,
+  real-loop and soak left out, ONE list ride on floor reader 9's GO: 10:14:04 PM to 10:15:02 PM: 73 files,
+  3,487 tests, 3,486 passed, 0 failed, 1 skipped, exit 0 (the one skip glamour-pair, a row of the skips'
+  list).
+- PASSED by floor reader 9 at 10:18:35 PM; pushed 10:18:46 to 10:18:49 PM to a new name, read back; handed
+  in as el157; TAKEN by the lead (el67 (1)) "as a MOVER on your word (stated from the read, not measured)".
+  A MOVER is STATED: the word a hazard's mark carries is in the state; no stored ride was read or ridden.
+- THE PROBE THE LEAD ASKED (el67 (5): "turn the cure off piece by piece, nothing of the probe kept, and name
+  which of the six fail. A line that cannot fail is said so, not struck"), eleven rides of
+  aura-words.test.ts alone, each over ONE text turned by hand and put back (md5 read; status 0 lines after),
+  10:25:40 PM to 10:26:34 PM. THE SEVEN PIECES OF THE CURE, each turned off alone: the Snarl's word back to
+  'aura' (2 failed, l.54, l.107); the Toll's (2 failed, l.54, l.107); the Standard's (3 failed, l.54, l.90,
+  l.107); the Cadence's (2 failed, l.54, l.107); the ring's live time asking the plain word (1 failed,
+  l.87); the zone's guard asking the plain word (0 failed: 8 of 8 passed; that fault is held by
+  sun-priestess.test.ts alone, 4 failed there); the zone printing the plain word (1 failed, l.90). OF THE
+  SIX LINES NOT SHOWN RED (l.42, l.44, l.95, l.96, l.112, l.113) NONE FAILS BY A TURN OF THE CURE.
+- THE SIX BY CONTROLS that are no part of the cure: l.96 FAILS where the zone's hazard lies a tick longer (1
+  failed, l.96); l.95 FAILS where the zone is a tick shorter (1 failed, l.95); l.42 and l.113 FAIL on a
+  sixth row in the test's own table (3 failed, at l.43, l.50 and l.114 of the turned file, a line longer:
+  l.42 and l.113 of the committed one, and the row's own ring with no play); l.44 FAILS on a row taken out
+  (2 failed, at l.43 and l.106 of the turned file, a line shorter: l.44 and l.107). l.112 (twice the elites
+  are more than the words) is NOT SHOWN: it fails only on a roster of fewer than three elites; it guards the
+  count before it and no turn of the cure or of the table reaches it.
+- FLOOR READER 9'S REMARK (3), owed: four titles in the card tests still say the ring "prints the contract's
+  neutral mark `aura`" where the card's word is now its own (alpha-dire-wolf, chime-caller,
+  coven-mire-witch, sun-priestess): a title's word, the check is right; not turned in the cure. TURNED
+  AFTER, tests' words alone: 3fe7a8771f408faedb140ee331a9a3e3ac9fe52f over c5e55cbb, 4 paths, 4 lines in, 4
+  out, each title now naming the word its check asks (`aura.howl`, `aura.chime`, `aura.toll`, `aura.sun`).
+  MEASURED, each file alone, 10:32:10 PM to 10:32:21 PM: 3, 18, 4, 8 tests, each all passed, exit 0 each;
+  tsc --noEmit exit 0 NARROW and the skips' check exit 0. PASSED by floor reader 9 at 10:33:53 PM; pushed
+  10:34:19 PM to 10:34:21 PM to the standing name, forward, read back by ls-remote:
+  3fe7a8771f408faedb140ee331a9a3e3ac9fe52f. NOT RUN on it: the folder.
+- NOT RUN: the whole type check, the whole npm test, the build, real-loop and soak, any stored ride, the
+  scene's tests but tests/scenes/level/neutral-aura and aura-family, the page.
+
+O158, READ on the enemies builder's 25ddbd9ddf7c4f4ef7bbce7b810164a4927942b4 (agent/enemies-resumed; two
+fetches on the prober's bound, 10:07:36 to 10:07:39 PM, nothing laid): at a take-up from the store
+`enemies.resumed` gives every body the bag of one newly born and calls the hand's OPTIONAL door `Hand.anew`
+with the old bag (src/sim/enemies/frame.ts, src/sim/enemies/index.ts there). MY PICK, the lead's el67 (4)
+"YES as a working pick": the elites' hand keeps TWO words of its bag, `adds` (the children it raised that
+live: the card's liveAdds counts them, and the module keeps each child's `summon`) and `shown` (the cards
+this body has begun: the lesson's rule, my pick on ENEMIES-behaviours.md l.646); all else goes as a body
+newly born. NOT BUILT, by the lead's word: "Build nothing of it before the heads it stands on are main ...
+Then a failing test first." READ, no fault seen: the land's place is the module's `ai.place` and goes with
+the new bag, so `bag.place` leaks none. STATED from the read, held by no test: until `anew` lands an elite
+taken up may call a batch over its liveAdds.
+
+O3497 (the keeper's row, the scene builder's list of the calls of field.lower that say no word): my ONE call
+is lowerCrest (src/sim/enemies/elites/play.ts l.1692 at 02dfdff0). My line to the keeper, 10:23 PM: it ends
+one Sand Ridge of the Obsidian Scarab-Guard before its time (a living elite's withdrawal at a boss's
+warning, ENEMIES-elites.md l.235; the land's boundary); the plan's word for a ridge's end is
+ENEMIES-behaviours.md l.565 ("R1 the crest breaks inward, R2 grains slump, R3 a flat dust trace clears") and
+no line read says a ridge sinks: no word is said, no change of mine.
+
+SLIPS, each said when read: (1) two clocks written before the clock was read (my close of 10:17 PM and my
+line to the contract builder of "10:18 PM"; the clock read 10:17:04 PM after both), said to floor reader 9.
+(2) write-tree was NOT READ before the commit 2734394e (said in 0ff72e57's message). (3) one control of the
+cure's close (the ride o1738pF.1, 10:10:33 PM to 10:10:36 PM: the zone's hazard given a tick more at the
+zone's end, where the hazard was already off the ground by its own end) was not caught, 8 of 8 passed, and
+was ill made: the control of the probe above that reads "l.96 FAILS where the zone's hazard lies a tick
+longer" (the ride o1738qG) gives the longer end at the hazard's birth, takes the zone's own taking off away,
+and IS caught at l.96.
+
+STILL OWED: the ONE head of the four movers after the ninth is main; `anew` for O158 after its heads are
+main; the replay check's count of the stored rides (asked of the prober 6:53 PM, NOT RUN); the join of the
+sweep line agent/elites-sweep and sweep 75.
+
+## ELITES 158: the Caller at a wall, two heads of tests alone: the made case in my folder (a3f7c759) and the la5 clause held on the steps her way back is open (2fa2ed69)
+
+HEADS, both pushed on the prober's GO and read back by ls-remote, tests alone, no file of src moved:
+- agent/elites-sweep a3f7c759cbbb50b506eb94d8dd212ba6bfec782f (one parent
+  4591004595eb2afc1d8996105516f2c5afc62669, a head over main e6621f0fdf6f2c4562263d43346b18fddb1ead77):
+  tests/sim/enemies/elites/caller-at-a-wall.test.ts, a new file, 108 lines.
+- agent/elites-o3320 2fa2ed698f5b66413dfca8bfa49045e3189fa75b (one parent
+  bb459ffc0c5c6837c7f045b491c4128be033de2a): tests/lands/la5/elite-cards.test.ts alone, 21 lines in, 4 out.
+Written 2:18 PM, free disk 7,096 MB.
+
+THE ORDER: the lead's el57 (6:11 AM), THE CALLER AT A WALL: "QUESTION 1: yours stands as a working pick"
+(she stands at a wall, as built); "QUESTION 2: (a) needs the lords builders yes in one line; (b) by your own
+made case." The lords' builder's yes of 8:40 AM for the la5 file alone, with two asks: "(1) after the shut
+steps are left out, an expect that at least one step inside the retreat with her way open remains, and those
+back off as before; (2) on the shut steps she still takes no step toward the rider ... if your measure says
+(2) does not hold, do not bend it: tell me the count and why first."
+
+(b) THE MADE CASE, tests/sim/enemies/elites/caller-at-a-wall.test.ts. A bed of the real enemies module at
+the window itself by name, one placed Caller, her cards held off, the rider set at half her retreat
+distance, straight before her and a quarter of her retreat distance beside that line; a limit of its own of
+60,000 ms; no size typed (her band is the data's, the wall is made of her own radius). Four tests: with no
+wall every step that begins with him inside her retreat distance is a stride at Slow straight away (and no
+such step comes after she is out of it); with a wall touching her back her hand says back on every step, she
+stands on every step, takes none toward him and is not in the wall. RIDES OF THE ONE FILE, each alone,
+niced, with --fsModuleCache=false, MEASURED:
+- r1, the draft: 1:38:24 PM to 1:38:28 PM: 2 failed, 2 passed. A fault of the draft: step 34: he is inside
+  her retreat distance: expected 2.0200000000000085 to be less than 2. With no wall she walks out of her
+  retreat distance within the second, and the draft asked him inside it on every step. Mended in the test.
+- r2: 1:38:45 PM to 1:38:49 PM: 0 failed, 4 passed. r3, the as-built clause made harder (she stands on EVERY
+  step in both wall cases, where the draft asked it straight on alone): 1:39:52 PM to 1:39:56 PM: 0 failed,
+  4 passed. r4, the final text: 1:40:05 PM to 1:40:08 PM: 0 failed, 4 passed.
+PROOF RIDES WITH A CHANGE BY HAND, one at a time, play.ts put back by git restore under the flag, its hash
+equal to the kept copy and the status read after each:
+- p1, play.ts l.1926 `keepBand`, told to back off she stands ("return leaves(away) ? stand() : walk(away);"
+  to "return leaves(away) ? stand() : stand();"): 1:39:18 PM to 1:39:21 PM: 2 failed, 2 passed. Red by: step
+  0: a stride: expected +0 to be close to 0.030000000000000002, received difference is 0.030000000000000002,
+  but expected 5e-10.
+- p2, play.ts l.1882 `keepBand`, her step asks no solid ("const went = host.step(e, dir.x * len, dir.y *
+  len);" to "const went = ((e.pos = { x: e.pos.x + dir.x * len, y: e.pos.y + dir.y * len }), 1);"): 1:39:25
+  PM to 1:39:28 PM: 1 failed, 3 passed. Red by: expected 0 to be greater than 0. NOT AS I EXPECTED: I looked
+  for the red by "not into the wall"; the wall case straight before her PASSED, since the enemies module
+  puts her out of the solid again after the hand, so straight on she ends where she stood. That clause is
+  held by the module and not by her hand alone; the file says so. This ride was made before the clause was
+  made harder (on the text of r2) and was not made again on the final text.
+- p3, play.ts l.1925 `keepBand`, told to back off she steps toward him ("const away =
+  bearing(state.rider.pos, e.pos, { x: -k.fx, y: -k.fy });" to "const away = bearing(e.pos, state.rider.pos,
+  { x: k.fx, y: k.fy });"): 1:40:09 PM to 1:40:12 PM: 4 failed, 0 passed. Red by: step 0: no step toward
+  him: expected 0.029999999999999805 to be less than or equal to 1e-9; step 0: no step toward him: expected
+  0.03000000000000003 to be less than or equal to 1e-9; step 0: straight away: expected
+  -0.029999999999999805 to be close to 0.030000000000000002, received difference is 0.059999999999999803,
+  but expected 5e-10; step 0: straight away: expected -0.03000000000000003 to be close to
+  0.030000000000000002, received difference is 0.06000000000000003, but expected 5e-10.
+- p4, play.ts l.1882 `keepBand`, a step the solid takes whole slides along it ("const went = host.step(e,
+  dir.x * len, dir.y * len);" to "const went = host.step(e, dir.x * len, dir.y * len) || host.step(e, -dir.y
+  * len, dir.x * len);"): 1:40:24 PM to 1:40:27 PM: 2 failed, 2 passed. Red by: steps on which she stood:
+  expected 3 to be 60 // Object.is equality.
+THE FOLDER'S FAST TESTS with tests/engine-math.test.ts (the real-loop and soak files left out), once whole
+and alone, 1:41:03 PM to 1:41:57 PM: 68 files, 3,453 passed, 0 failed, 1 skipped. tsc --noEmit exit 0; node
+tools/skips.mjs --check exit 0. No it.fails; no row of tests/tools/skips.list.ts moved.
+
+(a) THE la5 CLAUSE, tests/lands/la5/elite-cards.test.ts. A new word of the watch, `Step.shut`: one stride at
+Slow directly away from the rider, from her place as the step began, would end with her circle inside a
+solid of the floor as they stood at the step's end (the contract's `solidGap` under nought). PICK (the
+lead's el57, QUESTION 2; ENEMIES-elites.md l.331 "retreats at Slow if rider closes inside 2.00 L" names no
+wall): the retreat is held on the steps her way back is open. In the clause: at least one open step inside
+the retreat remains; none of the open ones fails to back off; on the shut ones she takes no step toward him.
+Four hunks: the Step's doc and field, one helper beside `edged`, the step's push line, the clause. The Fan's
+clause is untouched. THE MEASURE WHERE THE 41 STEPS ARE, on the prober's line: the second tree laid at
+79e7758982933a4f6d44a47fd44987df8a0bfe1f detached (lacking ids in its lines read first: 0), that tree's own
+la5 blob 0777bf3f turned by hand to the same change and one print (in no commit), ONE ride alone, niced,
+with the word, -t "the Caller, her band", 1:50:13 PM to 1:53:22 PM: 0 failed, 2 passed, 54 skipped of 56:
+the clause that was red there by 41 is green. Its print:
+- LA5.2 (plain trim): 90 steps inside the retreat, 90 open, 0 shut; open that did not back off 0.
+- LA5.6 (veteran trim): 139 steps inside the retreat, 97 open, 42 shut; open that did not back off 0; of the
+  shut she stood on 41 and moved on 1, away from him (1); shut and toward him 0.
+So the 41 are all shut by the measure and both asks hold there; nothing was bent. The file back by git
+restore, hash 0777bf3f; the tree home. ON THE HEAD'S OWN TEXT (blob e4a2daad on bb459ffc's tree): the file
+whole, alone, niced, with the word, 1:54:12 PM to 1:57:26 PM: 0 failed, 60 passed. PROOF RIDES WITH A CHANGE
+BY HAND in the test file's own new lines, -t "the Caller, her band", the file back to blob e4a2daad by hash
+after each:
+- pA, the la5 file l.237, every step is called shut ("from.y - to.y * slowStride, radius) < 0);" to "from.y
+  - to.y * slowStride, radius) < Infinity);"): 1:57:52 PM to 2:01:06 PM: 2 failed, 0 passed, 58 skipped. Red
+  by: steps inside the retreat with her way back open: expected 0 to be greater than 0.
+- pB, the la5 file l.724, the open clause counts the steps that did back off ("expect(open.filter((s) =>
+  s.toward >= 0).length," to "expect(open.filter((s) => s.toward < 0).length,"): 2:01:10 PM to 2:04:25 PM: 2
+  failed, 0 passed, 58 skipped. Red by: steps inside the retreat, her way back open, that did not back off:
+  expected 24 to be +0 // Object.is equality; steps inside the retreat, her way back open, that did not back
+  off: expected 90 to be +0 // Object.is equality.
+- pC, the la5 file l.725, the shut clause counts every shut step inside the retreat (a measure: how many
+  does this tree's ride hold) ("expect(near.filter((s) => s.shut && s.toward > 0).length," to
+  "expect(near.filter((s) => s.shut).length,"): 2:04:39 PM to 2:07:52 PM: 0 failed, 2 passed, 58 skipped. A
+  MEASURE and no proof: on this head's own ride the retreat holds NO shut step on either level.
+NOT PROVED ON THIS HEAD: the third expect (no step toward him on a shut step) reads no step on 2fa2ed69's
+own ride; it read 42 on 79e77589. ELITES 154 STATED that the cut's ride does not walk her to a wall; of
+bb459ffc's ride it is now MEASURED that the retreat holds no shut step. VOID FOR THE TREE (the second tree's
+lines are narrow): tsc --noEmit there exits 1 with 33 lines "error TS", none of tests/lands/la5, the sorted
+list equal to my two stored lists of that tree (with the cut's la5 file and with 4fae53db's); I hold no list
+made at bb459ffc itself. node tools/skips.mjs --check there: "0 new without a row, 55 listed and gone, 0
+rows at fault (tests/tools/skips.list.ts)" (tests/world is not laid).
+
+BREACHES AND SLIPS, each said to the prober when read: (1) TWO RIDES AT ONCE, MEASURED: at 1:40:35 PM I
+began the folder's fast ride in a way the shell's tool ended at the command's end; its vitest group lived
+on, and my count of vitest read 7 in the very command that began the ride again at 1:40:42 PM. Two rides of
+the folder went at once for some 15 s. Both groups killed by their ids (1:40:58 PM), nothing removed, BOTH
+VOID (their log kept under /tmp/m3/caller/void). The ride above is the third beginning, alone. My rule from
+it: the count of vitest is read and ACTED ON before a ride is begun, in a command of its own. (2) A command
+of 2:08 PM (the message and the staging of the la5 commit) got no response from the shell's tool; by reads
+after it had done nothing; done again. No exit 143 and no -9 in this stretch.
+
+FOR el60, READ and not ridden: by two reads of blob ids at GitHub (1:29 PM) main
+02dfdff035c829feb1a1b9021385ca3a125d15e6 holds in src/sim/enemies/elites cards.ts, index.ts, reads.ts,
+way.ts as this line has them, and play.ts 0f766a97, the blob of my mover
+9f5c899de4d21fc7280a34de56499da49663997f: so that mover is in the eighth round's main, and this sweep line's
+play.ts (c380dc15) is 19 lines behind it (0 taken out). My stored swap of bandWhen applies to main's three
+blobs by a dry run of patch (two hunks of play.ts at an offset of 17 lines). The Acolyte's file is blob
+851d25f4 there. Asked of the lead in el139 with my pick: the sweep line is joined with 02dfdff0 by a merge
+on the prober's line before sweep 75; no sweep begins before his word. The fetch of 02dfdff0 waits on the
+lead's word to the prober on its bound; nothing of el60 is begun.
+
+NOT RUN in this stretch: the whole npm test, the build, the real-loop and soak files, the rest of
+tests/lands/la5, tsc on wide lines for the la5 head, tests/ui/carry.test.ts and
+tests/ui/carried-blanks.test.ts, anything on main 02dfdff0, a sweep.
+
+MAILS: the sandbox prober (every step, commit and push on his line); the lead el139 (the record ELITES 157
+and a mend), el140 (a3f7c759), el141 (2fa2ed69); the lords' builder (the measure at 1:53 PM, the sha at 2:15
+PM).
+
+NEXT, each named to the prober before it begins: the swap of bandWhen and the Acolyte's file over 02dfdff0
+(el60); the lead's word on O3067's cure and on the join of the sweep line; O1738, the four aura words (the
+failing test first, each outside owner told before the cure commits); sweep 75.
+
 ## ELITES 157: the 358 rows that stood in sweeps 2 and 8 to 72, each ridden again alone with the word and the bail: 142 held and red, 210 stand, 3 that stood are red now, 3 without an end; two heads of mine that never landed, found by reading (Dec 12, 2026, 1:29 PM MT, clock read)
 
 NO HEAD OF TESTS OR SRC IN THIS RECORD: nothing was written but this file. The sweep's head is unchanged,
