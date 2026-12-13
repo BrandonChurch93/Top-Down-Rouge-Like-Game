@@ -1,5 +1,165 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 12, 2026, 11:56 PM MT. The keeper's PICK 2000: O3536 read, the PICK comments handed (D en116), O2916's left handed (D en117), the 16 waits read
+
+Labels: MEASURED is a ride or a read of this seat named with its tree; STATED is a read or a word of another
+seat; UNKNOWN is said so. Every time is Mountain Time by `TZ=America/Boise date`, read in a step of its own.
+
+### Since the entry below
+
+- MEASURED (ls-remote read back after the push, 11:29 PM): `agent/enemies-o559-reserve` =
+  06d372139e9817cde57bedb3b49b5882faa47008, the record below, PASSED by floor reader 9 at 11:29:08 PM (STATED).
+- The lead's idle21, 11:27 PM: becc74b0 TAKEN. My next: (a) row O3521: nothing until the riders' builder's
+  ride with the parent tallied; a body over the ordinary cap that is no child of a cast born while the event
+  stood is mine, a failing test first. (b) the PICK comments, one head, comments alone.
+- The keeper's PICK 2000, 11:30 PM, four things in order; (1) to (4) below.
+- A SLIP, told to K1 and in his sheet: one `git rev-parse` of a short name (four letters) that ran over two
+  minutes and was stopped by a kill of my own pid; nothing written. No short name in a git read again.
+- A WORD TAKEN BACK, to floor reader 9 and K1 at 11:49:41 PM: in the close of 8ca345c9 I wrote that he had
+  passed a9e12269 (agent/enemies-holds). This record names a9e12269 as handed in by D en106 and names no
+  PASSED of it; who passed it, or whether it was passed, is UNKNOWN on my seat.
+
+### (1) Row O3536: a reading, no build
+
+Read on main 02dfdff0 (cues.tsv and coverage.tsv, game-plan/ENEMIES-behaviours.md l.551 to l.587, the
+addenda) and mailed to the keeper at 11:32:40 PM: all seven cues are ASKED (E094, E095 "should"; A056,
+A060, A061 "must"; A057, A059 "could"). The keeper split the row at 11:38 PM: mine is Lingering Bile and
+Cinder Fall (src/sim/enemies/lands/la3.ts, la6.ts, 6 lines of the list); the new row O3538 is the lords'
+builder's (shards.ts, ridges.ts). At 11:45 PM, from the lords' builder through the keeper: he gives no yes by
+path; my ONE sender stands in src/sim/enemies/landrule.ts, a failing test first, and he lays the calls in
+his two files himself over my head after it.
+MY PICK, in the rows by the keeper: the moment of A057 and of A059 is read off the cue's own name (the pool
+going live; the solid's expiry). Floor reader 4's second sheet (STATED, md5 ce773c9bbc77fce73a826e9e375a8882)
+names where a sender would stand: the Bile's tell at la3.ts l.101 `layPool`, its strike on the tick the pool
+goes live; the Cinder's tell at la6.ts l.65 `cinderFall`, its strike on the tick the ring goes live.
+NOT BUILT, by the keeper's word: nothing before the sound owner's list is measured on main.
+
+### (2) The PICK comments: 269922d488e266df1b1d05015483b5b0e16f93a2, agent/enemies-picks, D en116
+
+One commit over becc74b05a1da98ab2d8ecb6f34fcff34ba01069, comments alone: 4 lines in
+src/sim/director/plan-of-level.ts at `quietAt`, 6 lines in src/sim/enemies/splitter.ts at the birth of a
+helper Splitter's child. PASSED by floor reader 9 at 11:39:18 PM; the new name by K1's YES of 11:42:48 PM
+(both STATED); pushed, exit 0, one try, read back; handed to the lead at 11:43:03 PM.
+HOW THE AUDIT WAS MADE (a reading, STATED as mine: no test holds it): the lines of this record that carry the
+word PICK (292) and "MY PICK" (29) were read against the tree of becc74b0. Found marked in the code or ruled
+by a line of the lead since: the fall (index.ts), runEvents (O1946), the Summoner's inner edge, the "safe"
+slots, Host.place (the Rally's and the Banner's call), the freeze's clocks (LR80, ruled Dec 5), goldRunner
+(kit/addenda/004 rule 4), the flock's role place (ruled Dec 4). Left unmarked by me, each not mine to write or
+not in that tree: OWN_DEATH (shards.ts, the lords' builder's), near.ts (of 8beacfa8, not in that tree), the
+tier's picks (66091cc9).
+A PROBE, MEASURED and put back: a helper Splitter's Small Child has the form 'regular'
+(tests/sim/enemies/child-pays-nothing.test.ts with one temporary expect, 10 passed, the file restored).
+The narrow type check is the same 174 lines by md5 (f1c9092f37958e49375cc3057f87fd05) with the comments.
+KNOWN, not cured by this head: older comment lines of plan-of-level.ts cite l.668 where the plan's line is
+l.667 (agent/enemies-cites 6f3a5d9d turns them; my new mark says l.667; the two merge clean by merge-file -p).
+
+### (3) O2916's left: 8ca345c9c48f836e61f7b0c766d4a3ebb82dcd75, agent/enemies-o2916-caught, D en117
+
+One commit over 269922d4, one file added, a test alone:
+tests/sim/enemies/elite-boar-strike-fighter-la1.test.ts (254 lines, md5 440af21a513ddbd1a7bd9efa05fc1a47).
+The first Ride's level on the real loop, the level's own slot, the bed's fighter (FightRider) kept alive, on
+each of the bed's seeds, at a view of 1 by name. Eight clauses, each ride: an elite of the name came; the
+fighter meets a cut; every cut is the card's cone, stationary, for the card's times, its window moved only
+with a held owner; a hit of his falls in a cut's window on a knight in its cone, of the card's class, once;
+a cut that must land lands.
+
+MEASURED, the file alone, niced, `--fsModuleCache=false`, tree 8ca345c9 (/tmp/wtmain, 30 sparse lines):
+ - 0.75: 11:44:58 to 11:45:25 PM, exit 0, 1 file, 2 passed. 1.00: 11:45:25 to 11:45:51 PM, exit 0, 2 passed.
+ - seed 20261202: 3 cuts (laid on ticks 10984, 11078, 11278), 2 stood their whole window, 2 with the knight
+   in the cone on a tick of the window, must land 0, hits 0; the windows stood 44 ticks with a held owner;
+   strays 0.
+ - seed 20261203: 6 cuts (11110, 11182, 11390, 11462, 11660, 11732), 5 whole, 5 in the cone, must land 1,
+   hits 1 at tick 11513; held 0; strays 0.
+ - READ TO ITS CAUSE: every tick in a cone with no hit was a tick the knight stood under the safety after a
+   hit (game-plan/BALANCE.md D2, the rider's side): the fighter stands in the crowd's touch. No tick in a
+   cone was shut by another cause. The file prints the cause tick by tick and holds no count of it.
+ - WITNESS, one: clause 4's first expect turned by one tick in the working file: 0.75, 11:46:19 to
+   11:46:46 PM, exit 1, 2 failed ("expected 46 to be 47"); the file laid back, the same md5.
+   Clauses 1, 2, 3, 5, 6, 7 and 8 were seen red by no ride. Clause 7 rests on ONE cut (seed 20261203).
+ - tsc --noEmit, NARROW: exit 1, 174 lines, md5 f1c9092f37958e49375cc3057f87fd05, none of the new file.
+   `node tools/skips.mjs --check`: exit 1, "0 new without a row, 91 listed and gone, 0 rows at fault" (the
+   sparse tree's known reading).
+NOT RUN: elite-boar-strike-la1.test.ts (of a9e12269, not in this tree); any other file; the whole type check;
+npm test; the build.
+PICK, one, marked in the file's head: the knight who is caught is the bed's fighter.
+OWED AT THE ONE HEAD: this file repeats the reader of elite-boar-strike-la1.test.ts; the two are made one.
+PASSED by floor reader 9 at 11:49:05 PM, K1's YES to the new name at 11:49:21 PM, the deputy's GO at
+11:50:20 PM (all STATED); pushed, exit 0, one try, read back 8ca345c9…; handed to the lead at 11:50:37 PM.
+MANIFEST not moved; no ride stored, no hash moves; no src; no new skip, todo or expected fail.
+
+### (4) The 16 waits (the keeper's ROWS-ENEMIES-waits.txt of rev 315, md5 1a495ab24b2b0cf2343b576f7a063926)
+
+Mailed to the keeper at 11:53:01 PM, a line a row. READ is of this seat, 11:48 to 11:53 PM: `git merge-base
+--is-ancestor` by full shas (exit 0 is yes), `git cat-file -e <main>:<path>`, rg on the tree of 8ca345c9 and
+on main's blobs; main is 02dfdff035c829feb1a1b9021385ca3a125d15e6. REC is this record, STATED. No ride was
+made for this reading.
+
+TWO LINES OF MINE STAND BESIDE MAIN, MEASURED by is-ancestor:
+ - the heads over main 02dfdff0 (8ca345c9 and its fellows: a9e12269, 25ddbd9d and the rest);
+ - the line f80c9c4adfba2416172c4527c3b2557b47aa7e68 under c66fa5014754c0582aebd0497a3a71c05452b707 under
+   6f3a5d9d405f8df323bc831d84bbe7306bbf6c68 (agent/enemies-cites): not under main, and its tips not under
+   8ca345c9, 25ddbd9d or a9e12269. The two share older commits (8496bb80 and 0c57c1ab are under both).
+So a row "built under f80c9c4a" is in my heads over main only where its commit is one of the shared ones.
+
+| Row | Does the wait stand | Ground |
+| --- | --- | --- |
+| O36 | no wait of mine | READ: `seek` on main, banner.ts l.150; the octagon skin and the refresh's pulse are pictures with no rule (banner.ts l.8 to l.10) |
+| O296 | my part is on main | READ: main's skirmisher.ts l.426 sends hazardEnded with `hit` and `body`; the loops B314, B358, B368 are the boss builder's and the lords': UNKNOWN here |
+| O325 | stands, on the painted elite | READ: plan.ts `weaponSide` l.113 reads the data's pick `elite_boar_raider_weapon_hand`; whether the elite is painted: UNKNOWN here |
+| O970 | stands, on the lead | REC: my clause met; READ: O969's two commits (7a08a3b05ba69a1c4c270c79c236dfc407e04f7e, 8d451c07b273bb33c629494be346ffe97ed9eecb) are under 8ca345c9 and under 6f3a5d9d, not under main; the recount NOT RUN, waits on the ONE recording |
+| O1035 | nothing to build; the count again waits on the rides stored anew | READ: rally-under-strip-count.test.ts in my tree, not on main; REC: counted once by floor reader 7 |
+| O1205 | no wait of mine | READ: hurt-hit.test.ts on main; the readers outside my files are the manager's: UNKNOWN here |
+| O1380 | gone: built, on main | READ: main's splitter.ts l.210; brood-second-cue.test.ts on main; not ridden today |
+| O1457 | stands, on the lead | no number of the plan given; nothing built; no later word in this record |
+| O1772 | the planner's wait gone; waits on a landing | REC: the lead's kp118 (8); built at 66091cc99ed6b8a9101964b7afd03fce2ad4e968, not on main |
+| O2450 | gone: built, on main | READ: c495190173a24e564c309aa3015dbb8f8317601f under main |
+| O2697 | the data line's wait gone; waits on the round of 6f3a5d9d | READ: main's views.ts l.624 names "fileBody"; 5cd88457e6ba87aefc756745e087f18c055205b5 under f80c9c4a, not under main, not under 8ca345c9; main's file.ts still reads the When by its words |
+| O2816 | cured in my tree, not on main | READ: my holdGap (index.ts l.2467) leaves a held body; main's (l.2236) has no such word; freeze-crowd-strike.test.ts not on main |
+| O2873 | measured (en72); the lead's reading of the count waits | READ: 9f08e403f9f952ab7b8cfe75035c0b1ff07a50d4 under f80c9c4a, not under main, not under 8ca345c9 |
+| O2886 | built, not on main | READ: the guard in my tree, index.ts l.2292 to l.2301 (8496bb802b1f692d5a36ba887545d16a9b13d19a, under both lines); none on main |
+| O3105 | built, not on main | READ: 0c57c1ab1f1c7ed81cb75144498bda2e72708ed3 under 8ca345c9, not under main; sapper-felled-at-blast.test.ts not on main |
+| O3347 | stands, on the round of 6f3a5d9d | READ: 9a0a8e4dbd22e6cb6068e9efcd853e33813f7393 under f80c9c4a, not under main, not under 8ca345c9; main's level-7-kiter.test.ts holds no `ends false` |
+
+A SLIP OF READING, caught before any mail: I first read the exit 1 of is-ancestor as a yes. Every line above
+is by exit 0 as yes, read again.
+ONE LINE OF THE MAIL MENDED AFTER IT WENT: of O970 I wrote that O969 "is built on the movers' line"; it is
+under my heads over main too (the row above). Said to the keeper with the file below.
+
+### The row shas of the sheet of 26, in full (the keeper's ask of 11:53 PM)
+
+Sent to the keeper as one file, ROW-SHAS-ENEMIES.txt (49 lines, md5 35b573adef7e30a62fa577e949460e83): the 45
+lines of row and sha of the sheet below (42 commits, three of them in two rows), each by its full sha, read
+as the one commit of that beginning in `git rev-list` of eight heads of mine by their full shas (21,071
+commits), and each said under main, under 8ca345c9 and under 6f3a5d9d by is-ancestor. MEASURED by that read:
+under main 2 (3e8108ab, dc3dc89e); under 8ca345c9 and not main 31; under neither 9 (the tier's three, the
+reservation's two, e66bedf3, c0a04694, f4ef3761, a9e12269). His count of 33 is not mine: I count 42.
+
+### Heads at origin (each read back after its push)
+
+| name | full sha | what | hand-in |
+|---|---|---|---|
+| agent/enemies-o2916-caught | 8ca345c9c48f836e61f7b0c766d4a3ebb82dcd75 | O2916's left, a test alone, over 269922d4 | D en117, 11:50:37 PM |
+| agent/enemies-picks | 269922d488e266df1b1d05015483b5b0e16f93a2 | two PICK comments, over becc74b0 | D en116, 11:43:03 PM |
+| agent/enemies-o559-reserve | 06d372139e9817cde57bedb3b49b5882faa47008 | this record's name before this entry | |
+
+### NOT DONE, and what waits
+
+- THE ONE HEAD (the lead's pr230 (3)): a9e12269, e66bedf3, c0532831, c056a012, becc74b0, 269922d4, 8ca345c9
+  and the tier 66091cc9 by merges over the main of the ninth when the lead names it, each join on K1's line.
+  NOT MADE. MY PICK, to be said to the lead with it: 6f3a5d9d (and the reservation 8ac89227 over it) is
+  joined in too, since O2697, O2873's test and O3347 stand on that line alone; if he keeps it for a
+  round of its own, the ONE head is made without it. agent/enemies-resumed 25ddbd9d and the PICK head both
+  touch splitter.ts: that join is not tried.
+- O3536 (the Bile's two cues, the Cinder's four): the sender in landrule.ts, a failing test first, only after
+  the sound owner's list is measured on main.
+- O3521: nothing until the riders' builder's tallied ride.
+- Floor reader 10's test over 25ddbd9d for O158 (tests/sim/enemies/wave-foes-taken-up.test.ts, his alone,
+  passed by floor reader 9): if its ride is placed on my seat he tells me. My four answers went 11:41:05 PM.
+- Still not to be built before the lead's word: siteFree and the boss mark in its tell; the helper Splitter's
+  Small Child's form; O2333's cure; O925's rest; O559's rest. O827 is not mine.
+- Every head of mine stays out of every round until the stored rides are made anew (K1); the whole type
+  check of each is NOT RUN FOR THE TREE and is owed at its round.
+
 ## Dec 12, 2026, 11:28 PM MT. The keeper's PICK 1901: the 26 rows of my column, row by row; O2916's rest built and handed (D en115); D en113 and D en114 on row O3529
 
 Labels: MEASURED is a ride or a read of this seat named with its tree; STATED is a read or a word of another
