@@ -21,6 +21,10 @@
 // the tool said; `drawBy` is that run resolving with nothing. Held by a second script in the tool's place that says
 // a line on each stream and ends with 0 (fixtures/draw_said/says_and_ends.mjs). Each turned file is held to the
 // name it draws by (`by`).
+//
+// KIT 202: THE LIST OF THE FILES THAT STILL DRAW BY THEIR OWN HAND IS EMPTY. The last of the six that KIT 190 left,
+// ui_kit.lot_O1615.test.ts, draws by the helper. The list stays, held empty: a new file of the kit that starts the
+// tool by its own hand is red here.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -59,9 +63,7 @@ const ASKS_WHILE_PLAIN = /^\s+if \(!?[A-Za-z]+\) drawn\.said\(\);\n\s+if \(drawn
  * once. A NAMED LIST, held here so it cannot grow unseen; each goes off it with a ride of its own (each starts the
  * browser). ui_kit.lay.test.ts is not on it.
  */
-const WAITING = [
-  'ui_kit.lot_O1615.test.ts',
-];
+const WAITING: string[] = [];
 /**
  * THE FILES TURNED SINCE KIT 190, each gone off the list above with a ride of its own: the file, how the describe
  * that draws opens in it, and how many of its rows may wait their cure as an expected fail (such a row returns at
@@ -74,6 +76,7 @@ const TURNED: { file: string; opens: string; waits: number; by: 'drawBy' | 'answ
   { file: 'ui_kit.lot_O1794.test.ts', opens: 'describe(\'row O1794, what is left:', waits: 1, by: 'drawBy' }, // KIT 199: the rule's row of each of its rows waits where that row is open
   { file: 'ui_kit.stills_alone.test.ts', opens: 'describe(\'the stills tool draws a moment the same,', waits: 0, by: 'drawBy' }, // KIT 200
   { file: 'ui_kit.page_strips.test.ts', opens: 'describe(\'the two page pictures drawn from their packs', waits: 0, by: 'answerBy' }, // KIT 201: it reads how often the tool answered a row's file
+  { file: 'ui_kit.lot_O1615.test.ts', opens: 'describe(\'row O1615:', waits: 0, by: 'drawBy' }, // KIT 202: its two rows that wait a browser are skipped by name, none waits as an expected fail
 ];
 /** The one line by which a turned file takes the helper, by the name it draws by. */
 const TAKES = { drawBy: 'import { drawBy, kept } from \'./drawn.mjs\';', answerBy: 'import { answerBy, kept } from \'./drawn.mjs\';' };
