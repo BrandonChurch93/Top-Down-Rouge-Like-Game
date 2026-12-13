@@ -1,5 +1,131 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 222: NO MOVER (THIS RECORD ALONE; NO LINE OF THE RULES, NO TEST CHANGED). EIGHT MORE CONTROLS OVER THREE TEST FILES, ALL EIGHT RED AT THE EXPECT AIMED AT: loop.test.ts l.73 IS NOW SHOWN RED. AND THE MEND OF MY PICK MARKS, DRAFTED IN SCRATCH, NOT LAID
+
+WRITTEN 4:02 AM MT, Dec 13, 2026 (clock read 4:02:00). Branch `agent/boss_builder-o3030-one`, one commit over
+1e07191e8e8bc7cd082a9756e254cfaa90846120 (J 221). Never rebased, never forced, no amend. NO MOVER: this
+record alone; no line of src, no test, no stored ride, MANIFEST not touched.
+
+### WHAT IS IN THE COMMIT
+
+- This record, `work/reports/boss_builder.md`. Nothing else. No file of another owner is changed.
+
+### UNDER WHOSE LINES THE CONTROLS RODE
+
+Tree of every ride: 1e07191e8e8bc7cd082a9756e254cfaa90846120 (my head and origin's since 3:36:38 AM), with
+the one turn named at each line. Each ride ONE test file alone by node_modules/.bin/vitest with
+--fsModuleCache=false, niced, nothing beside it (alive 0 read before each), the whole file, no clause named.
+Controls in NO commit; after each the turned file laid back and its md5 read back (`src/sim/boss/index.ts`
+749f35761bfb55bbb2b4bd24cd445465 every time), status `?? node_modules` alone. The scripts are the ones of
+J 221, not changed: ctlb.sh 13cf1fa6ae95d2f78ccf23a94d60b7de, rideb.sh 3fc7e1c5f167162c2aa915bb72a832c4.
+
+- K1's bound of 3:22:44 AM: "THE BOUND IS 120 SECONDS for one control on your seat ... by the timeout tool
+  with its kill 10 s after, never by hand." Laid as `timeout -s TERM -k 10 120` round the one vitest. No
+  control of this lot was ended by the bound: the longest took nine seconds.
+- l7: floor reader 9's GO of 3:38:16 AM for ONE control (the aim for loop.test.ts l.73 was named to him
+  first, as his line of 3:21:39 AM asks for an expect whose first control did not end).
+- n6 to n9, m6 to m8: floor reader 9's standing lines of 3:09:29 AM ("one file alone, niced, not under
+  1,900 MB free ... nothing beside it, one try a control") and of 3:21:39 AM ("every control rides under a
+  bound in seconds and is ended by the bound, not by hand"). READ before n8 and n9, which take out a line
+  that ends a state (the clock's hold; the fight in the state): the test steps nothing after the kill, its
+  expects read the state on the kill's own tick, so no loop is fed anew.
+- Free disk before the first 2,247 MB, after the last 2,247 MB; the low of each ride stands in its row.
+  K1's floor for a control is 1,900 MB.
+
+### THE EIGHT CONTROLS
+
+All on Dec 13, 2026, MT. Every turn is ONE place of `src/sim/boss/index.ts`.
+
+| name | hours | test file | the turn | exit | aimed | result | low |
+|---|---|---|---|---|---|---|---|
+| l7 | 3:38:21 to 3:38:30 AM | loop.test.ts | l.5315, `state.due.bossWarning = null;` to `if (state.boss !== null) state.due.bossWarning = null;` | 1 | l.73 | 2 failed, 1 passed of 3: clause 1 at l.73 "expected +0 to be null" (the aim); clause 3 at l.182 "expected [ +0, +0, 1, 1 ] to deeply equal [ +0, 1 ]" (beside the aim) | 2,233 MB |
+| n6 | 3:39:25 to 3:39:31 AM | part-left-standing.test.ts | l.4632, after the remove, on the same line: `ctx.modules.enemies.kill(state, ctx, part.id, null);` | 1 | l.106 | 2 failed of 2, both at l.106 "never handed to enemies.kill: expected true to be false" | 2,241 MB |
+| m6 | 3:39:39 to 3:39:46 AM | middle-boss-fall.test.ts | l.5588, `falling,` to `falling: (state, ctx) => falling(state, ctx),` | 1 | l.66 | 1 failed, 7 passed of 8: clause 2 at l.66 "expected [Function falling] to be [Function falling]" | 2,241 MB |
+| n7 | 3:59:36 to 3:59:42 AM | part-left-standing.test.ts | l.4632, after the remove, on the same line: an `enemyKilled` told of the part | 1 | l.107 | 2 failed of 2, both at l.107 "no enemyKilled names it: expected true to be false" | 2,247 MB |
+| n8 | 3:59:49 to 3:59:55 AM | part-left-standing.test.ts | l.4822, `if (fight.last) state.clock.held = 'cleared';` out | 1 | l.114 | 1 failed, 1 passed of 2: the last boss's clause at l.114 "expected 'fight' to be 'cleared'" | 2,241 MB |
+| n9 | 4:00:02 to 4:00:08 AM | part-left-standing.test.ts | l.4904, `state.boss = null;` out (the middle boss's) | 1 | l.115 | 1 failed, 1 passed of 2: the middle boss's clause at l.115 "expected { fight: +0, last: false, …(12) } to be null" | 2,241 MB |
+| m7 | 4:00:13 to 4:00:19 AM | middle-boss-fall.test.ts | l.4808, `return false` to `return true` (no kill yet) | 1 | l.71 | 4 failed, 4 passed of 8: clause 2 at l.71 "expected true to be false" (the aim); beside it the giant's clause at l.79, "a Runner that got away" at l.104, "after a Runner that got away" at l.129 | 2,241 MB |
+| m8 | 4:00:24 to 4:00:30 AM | middle-boss-fall.test.ts | l.4810, `killedAt +` to `killedAt -` | 1 | l.73 | 5 failed, 3 passed of 8: clause 2 at l.73 "expected false to be true" (the aim); beside it "tick 0 of the fall" (l.51) in the giant's clause (called at l.83), the two caught Runners' (l.92) and "after a Runner" (l.131) | 2,240 MB |
+
+THE COUNT: 8 controls, 8 red at the expect aimed at, in the clause aimed at; none green, none without a
+verdict. MEASURED on 1e07191e8e8bc7cd082a9756e254cfaa90846120 with the turn named at each.
+
+Where two clauses of a file came red on one error, the log prints the error once under both names: so n6
+and n7 show one AssertionError line for two failed clauses.
+
+### WHAT THIS SHUTS, AND WHAT STAYS OPEN, BY NAME
+
+- loop.test.ts l.73 ("WHAT STAYS OPEN" of J 221; l3 gave no verdict): SHOWN RED by l7, an aim that ends.
+  l.182 came red beside the aim in l7; it was not aimed at and I count no teeth for it by that ride.
+- part-left-standing.test.ts: l.106, l.107, l.114, l.115 SHOWN RED (n6 to n9). NOT SHOWN RED: l.66, l.80,
+  l.81, l.82, l.83, l.84, l.85, l.92 (the ground before the kill); l.110, l.111, l.112 (the standard beside
+  the part: it is faded by the Warlord's own `died`, warlord.ts, J2's; no line of his was turned).
+- middle-boss-fall.test.ts: clause 2 whole SHOWN RED (l.66 by m6, l.71 by m7, l.73 by m8). l.71 and l.73
+  ask the door of the real registry (src/sim/boss/lords/index.ts, the lords builder's; not turned): they
+  came red by a turn of the word the door asks, my `falling`. NOT SHOWN RED: clause 1 (the switch; not
+  turned, pr249 (7)); l.49, l.54, l.57, l.78, l.81, l.101, l.102, l.113, l.118, l.127. l.129 came red
+  beside the aim in m7; not aimed at, no teeth counted.
+- field-walls.test.ts l.302: the early wait, not turned (as in J 221).
+- The other expects listed NOT SHOWN RED under each file in J 220 and J 221 stand as written there.
+
+### EVERY FILE RIDDEN IN THIS LOT
+
+tests/sim/boss/loop.test.ts (once, l7), tests/sim/boss/part-left-standing.test.ts (four times: n6 to n9),
+tests/sim/boss/middle-boss-fall.test.ts (three times: m6 to m8); each alone, each with a turn; none without
+a turn. NOT RUN: the type check (no file of code or test is in the commit; its last ride is J 221's, 3:28:04
+AM, exit 0, on the same `src/sim/boss/index.ts` 749f35761bfb55bbb2b4bd24cd445465), tools/skips.mjs, the
+whole list, any folder, the browser, the stills tool, tests/ui/carry.test.ts and carried-blanks.test.ts.
+
+### THE MEND OF MY PICK MARKS (THE KEEPER'S SHEET 1): DRAFTED IN SCRATCH, NOTHING LAID
+
+By the lead's pr260 (2) the mend is laid AFTER the tenth has landed, over the new main. So: no comment is
+turned in this commit. What is done is a draft of every sentence, READ off tree
+1e07191e8e8bc7cd082a9756e254cfaa90846120, each cited line found by its words by a script that stops unless
+it finds one match. Scratch, `/tmp/q18/lot18/kmend/`: mend-draft.md (534fe31e50718cd1290688619bbad6da, 162
+lines: the 58 marks that say no undo), mend-findings.md (c84ee154376022c6e6e35a273c0c90e2, 79 lines: the
+audit of quotes and lines), mend-draft-b.md (22861e8358b9270b11b560bdcd9ff65d, 122 lines: the 43 marks that
+name no tag), mend-notes.md (what my deputy said of them). All three sheets went to floor reader 9 for his
+read (3:50:01, 3:55:04, 3:57:28 AM). Line numbers below are of index.ts at that tree unless a file is named.
+
+THE COUNT, READ: 178 PICK marks in my files. 58 say no undo: 56 have their "To undo:" sentence drafted; one
+is no pick (F1); one is not laid now (F4). 27 point back at a tag ("the same line", "the ruling", "the
+cue"): all 27 tags found on the lines above them. 13 name none: 10 have what is to be said, 1 is A2 below,
+1 is F4, 1 is NOT READ (beats.ts l.307). 3 say themselves that no line names the case and owe nothing.
+
+- F1, BY ITSELF: l.2515 is no pick. The kit speaks: kit/addenda/010 l.34, rule 6 (quoted at l.2531). The
+  mend would write RULED BY ADDENDUM 010, RULE 6 for the word PICK, which takes ONE mark out of the lead's
+  count. Floor reader 9, 3:54:56 AM: "I FIND NO LINE AGAINST IT". UNDO: the word PICK back.
+- A1: l.4868 and l.4891 quote EnemiesModule.kill as "its drop, its chest". The contract now says "its drop,
+  an elite's chest" and "the middle boss's chest is dropped by the boss (chests.drop(pos, 'boss')), not
+  here" (src/sim/contract/modules.ts l.711 to l.715). The quote is to be set right. NO CODE IS TOUCHED.
+- A2: l.4568 quotes words of openIds the contract no longer holds; src/sim/contract/types.ts l.2189 to
+  l.2196 names it "the boss builder's pick, the lead's yes of Dec 9, 2026, 12:29 PM MT".
+- OF A1's l.4891 AND A2's l.4568: I had written that both leave the count. Floor reader 9 (3:57:31 AM) DOES
+  NOT AGREE, on the lead's pr250 (a mark "names the line of the plan that is silent or the ruling it rests
+  on"): both STAY PICK marks, the quote set right, the contract's line and the lead's yes named, with the
+  undo. I take his reading. ONE QUESTION goes to the lead with the mail of the mend, by pr247 (2) (e): does
+  a pick that has his yes, or one the contract now words, leave his count.
+- A3: l.285 says "events.ts l.36"; fieldCleared stands at src/sim/contract/events.ts l.198. A4: beats.ts
+  l.39 says "events.ts l.123"; it is l.212.
+- B1: four marks (beats.ts l.36, breaker-la3.ts l.226, breaker-la7.ts l.354, breaker-la8.ts l.353) quote
+  "every tell and strike of its own is spent" as LR34's. They are MY words (l.5526). LR34 says "Every enemy
+  attack in flight is removed, marks are cleared, pools stay ..." (LEAD-RULINGS.md l.60). A fault of mine.
+- B2: l.1621's quote of ENEMIES-behaviours.md l.39 is not to the letter. B3: l.1396's quote of
+  modules.ts l.388 to l.389 is not to the letter.
+- C1 to C3, a line number beside its quote: kit.ts l.195 (the quote stands at ENEMIES-bosses.md l.603, not
+  l.608); l.3330 (at l.264); l.1074 (at the LA7 card's l.56).
+- D: 8 rows of the keeper's sheet 1 that I gave as "ENEMIES-bosses.md by the head" name another file's
+  line (l.2311, l.2533, l.2657, l.2696, l.2970, l.2974: ENEMIES-behaviours.md; l.3740: BALANCE-build.md;
+  l.3860: BALANCE-feel.md). Said to the keeper at 3:55 AM.
+- E1: eight comments of the way-out check (l.1383 to l.1640) name a ruling of the lead by its hour and no
+  day. E2: l.4305 and l.4307 lean on a quote that names no file (LA1-borderland-keep.md l.38).
+- F4: l.5045 stands in the head comment of showFight: nothing is laid there while J2's row O3560 is out.
+- NOT READ, three rows of the draft lean on lines I did not open: l.3307 (runMeets), l.5533 (the frame's
+  rest), l.4665 (clearMade's helpers).
+
+Floor reader 9 found no line against F2, F3, F5, A3, A4, B1 to B3, C1 to C3 and D (3:54:56, 3:57:31 AM).
+He has not read the 58 sentences whole, nor the third sheet, at the time of this record.
+
 ## J 221: NO MOVER (ONE NEW TEST FILE AND THIS RECORD; NO LINE OF THE RULES). THE KEEPER'S LIST OF 2:31 AM (3), THE REST: 40 CONTROLS OVER 12 TEST FILES, 38 RED AT THE EXPECT AIMED AT, ONE GREEN (p2), ONE THAT DID NOT END (l3, NO VERDICT); THE GREEN ONE ANSWERED BY A NEW GUARD, part-left-standing.test.ts
 
 WRITTEN 3:29 AM MT, Dec 13, 2026 (clock read 3:29:25). Branch `agent/boss_builder-o3030-one`, one commit over
