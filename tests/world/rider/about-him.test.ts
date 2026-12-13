@@ -3,7 +3,8 @@
 // him (the shadow, the ring's segment, the flecks) is left out`; `knight-reach.ts leaves out every frame of ONE
 // list the painter exports; ABOUT_HIM_FRAMES`). The list is the painter's own word for those frames, so that a
 // measure of the painted knight (tests/sim/rider/knight-reach.ts, the rider and field agent's) types no frame
-// name. No frame name and no number of the game is typed here: his keys are read from the two parts' own lists.
+// name. No frame name and no number of the game is typed here: his keys are read from the two parts' own lists, and
+// the raised wings' and the ring's names and stages from the painter's own rig (src/world/rider/rig.json `wing`).
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
@@ -18,13 +19,21 @@ import type { FrameBook, RiderPlan } from '../../../src/world/rider/index';
 const LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: LIMIT_MS });
 
-const { CAPE, FLASH_LINE, FLECK_FRAME, KNIGHT, MOUNT, SAFETY_RING, SEGMENT_FRAME, SHADOW_FRAME, riderPainter, riderPlan } = painter;
+const { CAPE, FLASH_LINE, FLECK_FRAME, HOLY, KNIGHT, MOUNT, SAFETY_RING, SEGMENT_FRAME, SHADOW_FRAME, WING, riderPainter, riderPlan } = painter;
 const ABOUT: readonly string[] = (painter as { ABOUT_HIM_FRAMES?: readonly string[] }).ABOUT_HIM_FRAMES ?? [];
 
 const read = (path: string): unknown => JSON.parse(readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8'));
-/** The frames of his body and his mount: each key of the two parts, and its hurt's flash, its dark edge and its light. */
+/**
+ * THE HOLY LINE'S OWN PICTURES ON HIS MOUNT (row O3712, the keeper, Dec 13, 2026, 9:43 AM MT: `a moment at a holy stage`): from `wing.fromStage`
+ * on the painter lays the wing at the shoulder (`wing-...-horse-<key>`, a key's own by its name), and from `wing.raised.fromStage` on the raised
+ * wing, the far wing and the rayed ring (src/world/rider/index.ts l.1224, l.1299, l.1307, l.1308), no key of keys/index.json. PICK (the painter's,
+ * l.26 to l.36; the lead's ruling above names no wing and no ring): laid among his mount's layers, not on the ground about him, they are HIS here.
+ */
+const WINGS = (read('src/world/rider/rig.json') as { wing: { fromStage: number; raised: { fromStage: number; near: string; far: string; ring: string } } }).wing;
+const RAISED = [WINGS.raised.near, WINGS.raised.far, WINGS.raised.ring];
+/** The frames of his body and his mount: each key of the two parts, and its hurt's flash, its dark edge and its light; and the raised three of his mount. */
 const HIS = new Set([MOUNT, KNIGHT].flatMap((part) => {
-  const keys = Object.keys((read(`assets-src/${part}/keys/index.json`) as { keys: Record<string, unknown> }).keys);
+  const keys = Object.keys((read(`assets-src/${part}/keys/index.json`) as { keys: Record<string, unknown> }).keys).concat(part === MOUNT ? RAISED : []);
   const made = (read(`assets-src/${part}/part.json`) as { frames: { name: string }[] }).frames.map((f) => f.name);
   return made.filter((name) => keys.some((key) => name === key || name.endsWith(`-${key}`))).map((name) => `${part}/${name}`);
 }));
@@ -44,7 +53,8 @@ const laid = (over: Partial<WorldItem>, now: number, sinceEnd?: number): string[
   return names;
 };
 const risen = { state: 'risen', stateSince: SINCE, until: SINCE + life };
-/** Every moment the painter knows: riding and standing, after a hit, risen through the whole safety, the ring's own item, fallen. */
+const holy = (stage: number): string => `${HOLY}${stage}`;
+/** Every moment the painter knows: riding and standing, after a hit, risen through the whole safety, the ring's own item, fallen; and riding and standing at the Holy line's stages. */
 const MOMENTS: { name: string; frames: string[] }[] = [
   { name: 'riding', frames: Array.from({ length: hz }, (_, t) => laid({ speed: 1, since: 0 }, SINCE + t)).flat() },
   { name: 'standing', frames: Array.from({ length: hz }, (_, t) => laid({ speed: 0, since: 0 }, SINCE + t)).flat() },
@@ -52,6 +62,9 @@ const MOMENTS: { name: string; frames: string[] }[] = [
   { name: 'risen, riding', frames: Array.from({ length: life }, (_, t) => laid({ ...risen, speed: 1 }, SINCE + t)).flat() },
   { name: 'risen, standing', frames: Array.from({ length: life }, (_, t) => laid({ ...risen, speed: 0 }, SINCE + t)).flat() },
   { name: 'fallen', frames: Array.from({ length: riderPlan().deathTicks }, (_, t) => laid({ state: 'down', stateSince: SINCE, flags: FLAG.down }, SINCE, t)).flat() },
+  { name: 'winged, riding', frames: Array.from({ length: hz }, (_, t) => laid({ speed: 1, since: 0, look: holy(WINGS.fromStage) }, SINCE + t)).flat() },
+  { name: 'wings raised, riding', frames: Array.from({ length: hz }, (_, t) => laid({ speed: 1, since: 0, look: holy(WINGS.raised.fromStage) }, SINCE + t)).flat() },
+  { name: 'wings raised, standing', frames: Array.from({ length: hz }, (_, t) => laid({ speed: 0, since: 0, look: holy(WINGS.raised.fromStage) }, SINCE + t)).flat() },
 ];
 const RING = Array.from({ length: life }, (_, t) => laid({ ...risen, form: SAFETY_RING }, SINCE + t)).flat();
 
@@ -84,5 +97,14 @@ describe('what the painter lays about him and not on him: one list of its own', 
     expect(MOMENTS[0].frames).toContain(SHADOW_FRAME);
     expect(MOMENTS[3].frames).toContain(FLECK_FRAME);
     expect(RING).toContain(SEGMENT_FRAME);
+  });
+
+  it('is ridden at the Holy line\'s stages too, and no such moment is hollow: the wing is laid at its stage, the raised wings and the ring at theirs', () => {
+    const at = (name: string): string[] => MOMENTS.find((m) => m.name === name)!.frames;
+    expect(at('winged, riding').some((name) => name.startsWith(`${MOUNT}/${WING}-`)), 'the wing at the shoulder').toBe(true);
+    for (const name of RAISED) {
+      expect(at('wings raised, riding'), name).toContain(`${MOUNT}/${name}`);
+      expect(at('wings raised, standing'), name).toContain(`${MOUNT}/${name}`);
+    }
   });
 });
