@@ -1,0 +1,39 @@
+{
+ "take": 4,
+ "kind": "the ward alone",
+ "what_this_is": "the record of the ward's take 4 (the ward alone, a plate of flags), written by me after the call; read by assets-src/floor-la1/proof_ward_plate.py",
+ "row": "O1565, fault (10)",
+ "file": "original/ward_look_t4.png",
+ "bytes": 3391681,
+ "sha256": "a633cbc36e95bae89932764caac5026ddb8b95ade7891950dbeeca2b2e5be845",
+ "the_files_own_stamp": "Dec 13, 2026, 8:42:23 AM MT (by stat, read at 8:42:30 AM MT)",
+ "made": "Dec 13, 2026, 8:41 to 8:42 AM MT, by the workspace's picture tool, generate_image, model gpt_image_2_6_sunburst named in the call, 1:1 and an opaque ground asked, ONE call, ONE try, inside the lead's grant of 12 takes (fb105 (3): \"A take inside its twelve is your own pick with your deputys read (pr247) and needs no word of mine.\"), on floor reader 2's GO as K1's deputy of 8:40:51 AM MT; the prompt read whole by floor reader 2 as a draft (8:38:50 AM MT, one clash turned) and as laid (8:40:51 AM MT, no line against); the sheet of take 3 had gone to the lead at 8:39 AM MT.",
+ "prompt": "prompts/prompt ward take 4.txt",
+ "the_prompts_sha256": "df69f40e6a2177151a8a9af72429841d0a43cb688270080897c3421e91de4507",
+ "turned": "A NEW PROMPT, not a turn of take 3's: the paving ALONE, a square filled to its four edges with the flags of take 3 and nothing else (no ring, no stake, no body, no shadow, no grass), the same size of flag (\"do NOT zoom\"), the same two slanting directions, the same stone and wear; four things asked better than take 3: the face of a flag one worn stone, not crazed into small cells; no clump of very small stones; no flag longer than twice the lord's height; no flag clearly darker than its neighbours; the light even to the corners, no vignette.",
+ "passed_in": [
+  {
+   "file": "original/ward_look_t3.png",
+   "sha256": "fff2009776aa96cf45b77d708a16c3570c70b5752db6226d659ceba9f139c7a3",
+   "what": "the ward's take 3 itself, bytes untouched: the look whose flags were to be kept"
+  },
+  {
+   "file": "prompts/ward take 1 input approved bridge and path - 836x470.png",
+   "sha256": "c9f4183c918b2dc960d56116b5d7e5f1a467398f6a4d5062ac91cc5daa296fc2",
+   "what": "a cut of the approved picture, key LA1, its px untouched; as with takes 1 to 3"
+  }
+ ],
+ "the_look": {
+  "file": "original/ward_look_t3.png",
+  "sha256": "fff2009776aa96cf45b77d708a16c3570c70b5752db6226d659ceba9f139c7a3",
+  "label": "The ward's take 3 (the fourth sheet's), the look passed in. NOT APPROVED."
+ },
+ "sheet": "fifth sheet",
+ "name": "the ward's take 4, the ward alone, laid by script inside the ring under the game's own lord and knight, beside take 3 and the approved picture",
+ "title": "THE WARD'S TAKE 4, THE WARD ALONE, LAID BY SCRIPT INSIDE THE RING UNDER THE GAME'S OWN LORD AND KNIGHT, beside take 3 and the approved picture",
+ "what": "Takes 1 to 3 were looks with the ring and two bodies painted into them by the tool; none could show the flags under the game's own bodies. For this take the tool was handed take 3 and a cut of the approved picture and asked for the paving ALONE, one square of take 3's flags with no ring, no body and no grass. This sheet lays that square, by script and in memory, inside one lord's locked ring on the committed still, and draws the game's own kept lord and knight over it. Judged by me; floor reader 2 opens the take whole before the run.",
+ "takes": "The ward: 4 made (take 1 on the second sheet, take 2 on the third, take 3 on the fourth, this one), 4 kept as working looks, 0 approved (tripwire 12 a piece).",
+ "the_ward_takes_made": 4,
+ "faults": "ward-take4-sheet-faults.txt",
+ "sheets_record": "ward-take4-sheet.json"
+}

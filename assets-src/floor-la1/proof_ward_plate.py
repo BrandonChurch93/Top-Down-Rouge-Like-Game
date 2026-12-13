@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""assets-src/floor-la1/proof_ward_plate.py: THE LORD'S WARD OF FLAGSTONES: THE SHEET OF A TAKE THAT IS THE WARD ALONE
+(A PLATE OF FLAGS, NO RING, NO BODY, NO GRASS), LAID BY SCRIPT, IN MEMORY, INSIDE ONE LORD'S LOCKED RING UNDER THE
+GAME'S OWN KEPT LORD AND KNIGHT, beside the look it was made from and the approved picture (row O1565, fault (10); the
+lead's kp129 (b) of Dec 13, 2026: the ward is the floors builder's, a working look, 12 takes a piece; fb105 (4): the
+sheet of the take beside the approved picture with my own list of faults).
+
+  WARD_TAKE=<the take's number> WARD_LOOK_SCRATCH=<an empty folder> python3 -B assets-src/floor-la1/proof_ward_plate.py
+
+A WORKING LOOK ONLY. The takes before were LOOKS with the ring and two bodies painted into them by the tool; none can
+show the flags under the game's own bodies. This take is the flags alone. The script paints nothing: it brings the
+plate, whole, to the square that the first picture passed in to the earlier takes was cut from (so a flag lies where
+the look's flag lay and is as large against the ring), lays it inside the ring's line alone on the committed still of
+that ring, and draws the lord and the knight over it by the rider's rigdraw.py, at proof_ward.py's own places. Nothing
+is cut into a piece, no key, nothing in a pack, no file of src before the look sample is approved.
+
+What is the take's own is READ from its record, prompts/ward take <N>.json, written by me after the call. The still,
+the ring, the bodies' places, the cuts of the page and the approved picture's cut are proof_ward.py's and the input
+record's, taken from them, not typed again; proof_ward.py's build is NOT called. The page is weighed in the scratch
+folder first; this script takes nothing out.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+"""
+import hashlib, importlib.util, io, json, os, sys
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.dont_write_bytecode = True
+
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, name + '.py'))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+
+
+pl = load('proof_ward_look')            # for the input record's name and the sheets' whole width alone; its build is NOT called
+pw = pl.pw; p25, p35, p11 = pw.p25, pw.p35, pw.p11
+INPUT_RECORD, WHOLE_WIDE = pl.INPUT_RECORD, pl.WHOLE_WIDE
+CLOSE, EDGE, TWICE, INSIDE_PX = pw.CLOSE, pw.EDGE, pw.TWICE, pw.INSIDE_PX     # the first sheet's cuts of the still and its lay's distance inside the ring's line
+T0 = "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones"
+# PICK 1 (mine, a working pick, to be read by floor reader 2; undo: lay the plate px for px about the ring's middle):
+# THE PLATE IS BROUGHT TO THE SQUARE OF THE FIRST PICTURE PASSED IN (the input record's box_of_the_view), whole, by
+# LANCZOS. The look (the take before) was painted over that square brought to the tool's px, so a flag of the plate
+# then lies where the look's lay and is as large against the ring and the bodies as on the look. The price: each px of
+# the plate is made a little larger than one px of the still (the share is written on the page), which softens it a little.
+# PICK 2 (mine, a working pick; undo: lay the two cuts back and make the sheet two pages): TODAY's two cuts at 100
+# percent are not on the page. With them the page weighed 3,228,803 B at its first run (Dec 13, 2026, 8:48 AM MT),
+# over the page-maker's limit (proof.py's LIMIT_B), and that run stopped there, nothing written under proof/. Both
+# cuts stand px for px on the ward's first sheet; the whole still of today stays on this page beside the laid view.
+
+
+def sha(b): return hashlib.sha256(b).hexdigest()
+
+
+def build(n):
+    """Everything of the page but its writing: nothing is written here."""
+    tr = json.load(open(os.path.join(HERE, 'prompts', f'ward take {n}.json'), encoding='utf-8'))
+    assert tr['take'] == n and tr.get('kind') == 'the ward alone', ("the record is another take's, or is not a plate's", tr['take'], tr.get('kind'))
+    raw_take = open(os.path.join(HERE, tr['file']), 'rb').read()
+    assert sha(raw_take) == tr['sha256'] and len(raw_take) == tr['bytes'], ('the take on disk is not the take its record names', sha(raw_take))
+    as_given = Image.open(io.BytesIO(raw_take)); mode = as_given.mode; plate = as_given.convert('RGB')
+    for p in tr['passed_in']:
+        assert sha(open(os.path.join(HERE, p['file']), 'rb').read()) == p['sha256'], ("a picture passed in is not the one the take's record names", p['file'])
+    look_raw = open(os.path.join(HERE, tr['the_look']['file']), 'rb').read()
+    assert sha(look_raw) == tr['the_look']['sha256'], ('the look is not the file named', tr['the_look']['file'])
+    look = Image.open(io.BytesIO(look_raw)).convert('RGB')
+    prompt_raw = open(os.path.join(HERE, tr['prompt']), 'rb').read()
+    assert sha(prompt_raw) == tr['the_prompts_sha256'], 'the prompt on disk is not the prompt the record names'
+    irec = json.load(open(os.path.join(HERE, INPUT_RECORD)))
+    appr_raw = p11.blob(pw.APPROVED); appr = Image.open(io.BytesIO(appr_raw)).convert('RGB'); bx = irec['second']['box']
+    assert sha(appr_raw) == irec['second']['the_approved_pictures_sha256']
+    second = appr.crop(tuple(bx)); assert (np.asarray(second) == np.asarray(appr)[bx[1]:bx[3], bx[0]:bx[2]]).all()
+
+    # the still of the ring, as proof_ward.py reads it
+    settings = json.load(open(os.path.join(ROOT, 'src/data/settings.json'))); radius_l = settings['lord_arena_radius_L']['value']
+    rec = json.load(open(os.path.join(HERE, 'proof', pw.RING_RECORD)))
+    assert rec['ring']['r'] == radius_l and rec['ring']['locked'], ("the record's ring is not the settings' radius, or is not locked", rec['ring'], radius_l)
+    px_l = rec['view']['pxPerL']; mid = tuple(rec['the_rings_middle_px']); rad_px = rec['the_rings_radius_px']
+    assert abs(rad_px - radius_l * px_l) < 1
+    row = rec['the_whole_stills']['with']; path = os.path.join(HERE, 'proof', row['file'])
+    assert os.path.getsize(path) == row['bytes'], ('the still on disk is not the still its record names', row['file'])
+    today = Image.open(path).convert('RGB'); assert list(today.size) == rec['size']
+    box = irec['first']['box_of_the_view']
+    assert irec['first']['the_view_px'] == list(today.size) and irec['first']['the_rings_middle_px'] == list(mid) and irec['first']['the_rings_radius_px'] == rad_px, 'the input record is of another still'
+    side = (box[2] - box[0], box[3] - box[1]); share = (side[0] / plate.width, side[1] / plate.height)
+    big = plate.resize(side, Image.LANCZOS)
+    lay = Image.new('RGB', today.size); lay.paste(big, (box[0], box[1]))
+    mask = Image.new('L', today.size, 0); r_in = rad_px - INSIDE_PX
+    ImageDraw.Draw(mask).ellipse((mid[0] - r_in, mid[1] - r_in, mid[0] + r_in, mid[1] + r_in), fill=255)
+    m = np.asarray(mask) > 0
+    yy, xx = np.mgrid[0:today.size[1], 0:today.size[0]]
+    assert ((xx >= box[0]) & (xx < box[2]) & (yy >= box[1]) & (yy < box[3]))[m].all(), "the ring's line leaves the square the plate is brought to"
+    ground = Image.composite(lay, today, mask)
+    assert (np.asarray(ground)[~m] == np.asarray(today)[~m]).all(), "outside the ring's line the view is not the still's px"
+    body, drawn = pw.bodies(today.size, px_l, mid)
+    view = ground.convert('RGBA'); view.alpha_composite(body); view = view.convert('RGB')
+    clear = np.asarray(body)[..., 3] == 0
+    assert (np.asarray(view)[~m & clear] == np.asarray(today)[~m & clear]).all()
+    assert (np.asarray(view)[m & clear] == np.asarray(lay)[m & clear]).all(), "inside the ring's line, clear of a body, the view is not the plate's px"
+    # the look's flags inside its ring, by proof_ward_take.py's own lines of the ring in a take's px
+    kx, ky = look.width / side[0], look.height / side[1]; cx, cy = (mid[0] - box[0]) * kx, (mid[1] - box[1]) * ky
+    ly, lx = np.mgrid[0:look.height, 0:look.width]; inside_look = np.hypot((lx - cx) / kx, (ly - cy) / ky) < rad_px - pl.STAKES_PX
+    mean = lambda a: [round(float(v), 1) for v in a.mean(axis=0)]
+    made = {'the_plates_px': list(plate.size), 'the_plates_mode_as_given': mode, 'brought_to_px': list(side), 'the_square_of_the_still': box,
+            'a_px_of_the_plate_is_this_many_px_of_the_still': [round(share[0], 4), round(share[1], 4)], 'laid_inside_the_rings_line_by_px': INSIDE_PX,
+            'the_stills_px_a_L': round(px_l, 4), 'the_rings_radius_L': radius_l,
+            'mean_colour_of_the_plate_inside_the_rings_line': mean(np.asarray(lay)[m].astype(np.int32)),
+            'mean_colour_of_the_look_inside_the_rings_line': mean(np.asarray(look).astype(np.int32)[inside_look]),
+            'mean_colour_of_the_whole_plate': mean(np.asarray(plate).astype(np.int32).reshape(-1, 3)),
+            'mean_colour_of_the_plates_four_corners_a_tenth_of_its_side_each': [mean(np.asarray(plate.crop(b)).astype(np.int32).reshape(-1, 3)) for b in (
+                (0, 0, plate.width // 10, plate.height // 10), (plate.width - plate.width // 10, 0, plate.width, plate.height // 10),
+                (0, plate.height - plate.height // 10, plate.width // 10, plate.height), (plate.width - plate.width // 10, plate.height - plate.height // 10, plate.width, plate.height))],
+            'the_lords_keys_drawn': drawn, 'the_knights_key': pw.KNIGHT_KEY, 'the_bodies_stand_at_L_from_the_rings_middle': {'lord': list(pw.LORD_AT), 'knight': list(pw.KNIGHT_AT)}}
+    whole = lambda im: im.resize((WHOLE_WIDE, round(im.height * WHOLE_WIDE / im.width)), Image.LANCZOS)
+    twice = view.crop(TWICE); twice = twice.resize((twice.width * 2, twice.height * 2), Image.NEAREST)
+    plan = open(os.path.join(ROOT, pw.PLAN), encoding='utf-8').read().split('\n')[pw.PLAN_LINE - 1]
+    assert pw.PLAN_WORDS in plan, ('the plan has moved: its line of the arena is not where it was', pw.PLAN_LINE)
+    arena = plan[plan.index('Sunlit'):plan.index(' Blue flags')] if 'Sunlit' in plan and ' Blue flags' in plan else plan
+    here = p25.git('rev-parse', 'HEAD').stdout.strip()
+    fault_file = os.path.join(HERE, tr['faults'])
+    faults = open(fault_file, encoding='utf-8').read().strip() if os.path.exists(fault_file) else None
+    T = f"{T0}, {tr['sheet']}"
+    under_t = (f"WORKING pictures, not approved. The ward's take {n} of the tripwire's 12: THE WARD ALONE, laid by script inside the ring under the game's own kept bodies. "
+               f"A look: nothing cut into a piece, no key, nothing in a pack, no file of src. Tree {here}.")
+    passed_words = '; '.join(f"{i + 1}. {os.path.basename(p['file'])} ({p['what']})" for i, p in enumerate(tr['passed_in']))
+    legend = [('WHAT THIS SHEET IS', f"Row O1565, fault (10): THE LORD'S WARD OF FLAGSTONES (the lead's kp129 (b): the ward is the floors builder's). THE WARD'S TAKE {n}: THE WARD ALONE. {tr['what']} "
+               "NOT APPROVED. Nothing of it is in the game: the game draws no ward, and this sheet decides nothing of how the game would lay one."),
+              (f"THE PLAN'S WORD ({pw.PLAN} l.{pw.PLAN_LINE}, read by this script)", f"\"{arena}\""),
+              ('HOW THE TAKE WAS MADE', f"{tr['made']} Its file, bytes untouched: assets-src/floor-la1/{tr['file']} ({plate.width}x{plate.height} {mode}, {len(raw_take)} B, sha256 {tr['sha256']}). "
+               f"Its prompt whole: assets-src/floor-la1/{tr['prompt']} (sha256 {sha(prompt_raw)}). {tr['turned']} Passed in, in this order: {passed_words}."),
+              ('HOW IT IS LAID, by script, nothing painted', f"The plate whole is brought to the square of the still that the first picture of the earlier takes was cut from ({side[0]}x{side[1]} px at {box[0]}, {box[1]}; "
+               f"a px of the plate becomes {round(share[0], 3)} px of the still, PICK 1 of the script) and laid inside the ring's line alone, {INSIDE_PX} px inside it, on proof_lord_ring.py's still WITH the ring "
+               f"(the game's own painter, iPad, {round(px_l, 2)} px a L). The lord ({', '.join(drawn)}) and the knight ({pw.KNIGHT_KEY}) are the game's kept pictures, drawn by the rider's rigdraw.py at the first sheet's places. "
+               "NO SHADOW of a body is drawn and the ward's end at the stakes is the ring's line itself: a round cut, not a painted edge. "
+               "TODAY's two cuts at 100 percent (the ring's middle, the ring's line) are NOT shown here: they stand px for px on the first sheet (PICK 2 of the script)."),
+              ('MEASURED BY THIS SCRIPT', f"ASSERTED: the take, the pictures passed in, the look and the prompt are the files the record names; the still on disk is the still its record names and its ring is the settings' radius, locked; "
+               "outside the ring's line every px of the view is the still's but under a body; inside it, clear of a body, every px is the plate's as brought to the square; the approved cut is the approved picture px for px. "
+               f"WRITTEN, NOT ASSERTED: the mean colour of the plate inside the ring's line is {made['mean_colour_of_the_plate_inside_the_rings_line']}; of the look inside its ring's line {made['mean_colour_of_the_look_inside_the_rings_line']}; "
+               f"of the whole plate {made['mean_colour_of_the_whole_plate']}; of its four corners {made['mean_colour_of_the_plates_four_corners_a_tenth_of_its_side_each']}. "
+               "NOT MEASURED: a flag's size; whether the plate's flags are the look's flags; whether a seam helps to judge a lane; whether a warning, a strike, a pickup or a number reads on these flags; "
+               "the ward without the ring; other windows than the iPad; the closer view; how the game would lay it (no file of src moves before the look sample)."),
+              ('TAKES', tr['takes']),
+              ('SEEN ON THIS PAGE, AND MY PICKS', faults or 'NOT YET WRITTEN.')]
+    blocks = [("THE APPROVED PICTURE (key LA1), px untouched: the cut that was passed in", [[("Approved by Brandon: the bridge, the path of slabs to it and the meadow.", second, [])]]),
+              (f"THE LOOK AND THE PLATE, each whole, {WHOLE_WIDE} px wide", [[(tr['the_look']['label'], whole(look), []), (f"The ward's take {n}: THE WARD ALONE, as the tool gave it. NOT APPROVED.", whole(plate), [])]]),
+              (f"THE WHOLE STILL, each px of {WHOLE_WIDE} one of {today.width}",
+               [[("TODAY: one lord's locked ring as the game draws it.", whole(today), []), (f"TAKE {n} LAID BY SCRIPT inside the ring's line, the game's own lord and knight over it.", whole(view), [])]]),
+              ("100 PERCENT, THE MIDDLE OF THE RING", [[(f"TAKE {n} LAID BY SCRIPT, the first sheet's rows and columns; the game's own kept bodies.", view.crop(CLOSE), [])]]),
+              ("100 PERCENT, THE RING'S LINE AT ITS UPPER LEFT", [[(f"TAKE {n} LAID BY SCRIPT: the ward ends at the ring's line, a round cut.", view.crop(EDGE), [])]]),
+              ("EACH PX TWICE: THE FLAGS AND THEIR SEAMS BETWEEN THE LORD AND THE KNIGHT", [[(f"TAKE {n} LAID BY SCRIPT.", twice, [])]])]
+    name = f"{T}, {tr['name']}"
+    title = f"{T}: {tr['title']}"
+    numbers = {'sheet': T, 'row': 'O1565 (10)', 'tree': here, 'takes_made_for_this_sheet': 1, 'the_ward_takes_made': tr['the_ward_takes_made'],
+               'the_plan': {'file': pw.PLAN, 'line': pw.PLAN_LINE, 'the_arena': arena},
+               'the_take': {'take': n, 'kind': tr['kind'], 'file': 'assets-src/floor-la1/' + tr['file'], 'bytes': len(raw_take), 'sha256': tr['sha256'], 'px': list(plate.size), 'mode': mode, 'made': tr['made'],
+                            'prompt': 'assets-src/floor-la1/' + tr['prompt'], 'the_prompts_sha256': sha(prompt_raw), 'record': f'assets-src/floor-la1/prompts/ward take {n}.json'},
+               'the_look': tr['the_look'],
+               'the_still': {'record': 'assets-src/floor-la1/proof/' + pw.RING_RECORD, 'file': row['file'], 'bytes': row['bytes'], 'window': rec['window'], 'size': rec['size']},
+               'the_approved_picture': {'file': pw.APPROVED, 'sha256': sha(appr_raw), 'cut': bx},
+               'made': made,
+               'picks': {'from': 'assets-src/floor-la1/proof_ward.py', 'CLOSE': list(CLOSE), 'EDGE': list(EDGE), 'TWICE': list(TWICE), 'INSIDE_PX': INSIDE_PX, 'WHOLE_WIDE': WHOLE_WIDE,
+                         'LORD_AT': list(pw.LORD_AT), 'LORD_KEY': pw.LORD_KEY, 'KNIGHT_AT': list(pw.KNIGHT_AT), 'KNIGHT_KEY': pw.KNIGHT_KEY}, 'pages': []}
+    return {'title': title, 'under': under_t, 'legend': legend, 'blocks': blocks, 'name': name, 'numbers': numbers, 'faults': faults, 'record': tr['sheets_record']}
+
+
+def main():
+    n = int(os.environ['WARD_TAKE'])
+    OUT, scratch = os.environ.get('WARD_LOOK_OUT') or os.path.join(HERE, 'proof'), os.environ.get('WARD_LOOK_SCRATCH')
+    assert scratch, 'WARD_LOOK_SCRATCH (an empty folder for the page weighed first; this script takes nothing out) must be named'
+    assert os.path.isdir(scratch) and not os.listdir(scratch), ('WARD_LOOK_SCRATCH is no folder or is not empty', scratch)
+    b = build(n)
+    assert b['faults'], 'the list of faults is not written'
+    assert not os.path.exists(os.path.join(OUT, b['record'])), ('the sheet\'s record stands already: this script writes over nothing', b['record'])
+    pw.fits(b['blocks'], b['legend'], b['name'])
+    weighed = {'pages': []}; p35.OUT = scratch                      # weighed in the scratch folder first, as proof_ward.py does
+    p35.page(b['title'], b['under'], b['legend'], b['blocks'], b['name'], weighed)
+    numbers = b['numbers']; p35.OUT = OUT
+    p35.page(b['title'], b['under'], b['legend'], b['blocks'], b['name'], numbers)
+    assert [(p['file'], p['bytes']) for p in numbers['pages']] == [(p['file'], p['bytes']) for p in weighed['pages']], 'the page under proof/ is not the page weighed'
+    with open(os.path.join(OUT, b['record']), 'w') as f: f.write(json.dumps(numbers, indent=1) + '\n')
+    print(json.dumps({'pages': numbers['pages'], 'made': numbers['made']}))
+
+
+if __name__ == '__main__':
+    main()
