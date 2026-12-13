@@ -10,7 +10,7 @@
 //
 // THE FIVE (game-plan/ENEMIES-bosses.md l.612, LR74): the Giant Hellhound and the Giant Iron Juggernaut (Cinder
 // Fall), the Giant Gloam Hound (Fae Glamour), the Giant Marble Acolyte and the Giant Dawn Lancer (Geometric
-// Formation). ALL FIVE HOLD on main 57b00891: no test of this file is an expected fail.
+// Formation). ALL FIVE HOLD on main 567ee9a4 (57b00891 before it): no test of this file is an expected fail.
 //
 // THE JUDGE: game-plan/ENEMIES-behaviours.md l.37, "Cancel an unlaunched strike when the enemy dies ... once
 // released, projectiles already seen by the rider persist through shooter death". None of the five casts a
@@ -24,11 +24,19 @@
 //    immediately". The rule's tell is the copy and the step to it (l.595, l.596); the copy hurts nothing.
 //  - GEOMETRIC FORMATION (l.605): the cap "counts ... each announced or travelling axis Bolt or Ram, each
 //    through the end of its pattern". The Giant Dawn Lancer's part is the grid-axis Ram (LA8-dawnreach-
-//    terrace.md l.246). The Giant Marble Acolyte's part (l.220, his own entry file; l.219, his called Acolytes'
-//    files) is NOT BUILT on main: tests/sim/enemies/formation.giant.test.ts ("no bracket is laid for it") and
-//    the expected fail D6 of tests/lands/la8/helper-files-ride.test.ts. So he has no tell of the rule to be
-//    killed inside; what this file holds of him is his own cards and the Acolytes he called. When D6 is built
-//    the file's bracket is read here already (BRACKET), where a ride of this form shows one.
+//    terrace.md l.246). The Giant Marble Acolyte's part is two (l.219, his called Acolytes' files; l.220, his
+//    own entry file). THE FILES OF THE ACOLYTES HE CALLS ARE BUILT (the keeper's row O2391, the cure of D6,
+//    Dec 10, 2026; src/sim/enemies/formation.ts, "THE FILES A GIANT CALLS"): each stands under its bracket,
+//    the rule's tell (l.606), and that bracket is laid under the number of the file's first Acolyte, not the
+//    giant's. THE REST OF ROW O2796 (the keeper's line of Dec 11, 2026, 7:18 AM MT; floor reader 8's reading
+//    that his death inside the rule's tell was held by the count alone): until this head `standing` read a
+//    bracket under the giant's own number alone and so saw none; it reads every file's bracket now, the case
+//    is shown (brackets of his called files stand while he lives, counted by the rule) and held: killed on
+//    each such tick, no bracket stands from the tick of his death.
+//    HIS OWN ENTRY FILE (l.220) is not held here: tests/sim/enemies/formation.giant.test.ts holds on main
+//    that "no bracket is laid for it and nothing is written in its bag". Whether that is ruled or a gap I
+//    have not read (UNKNOWN; named to the lead in my mail of Dec 11, 2026, 7:51 AM MT); it is not this
+//    file's to bend, and a ride of this form begins at the fight's first tick, after any entry.
 //
 // THE FORM: the enemies' module and the game's boss module, every other module a stub (the knight stands
 // where the test's hand sets him and is never hurt); one tick in the loop's order, as the Snow Stalker's file
@@ -129,15 +137,20 @@ function toFight(name: string, zoom: number | undefined, side: number): { f: Rea
 
 /** True for a hazard that can hurt (src/sim/enemies/ruleland.ts, giantCard: "one that hurts"). */
 const hurts = (h: Hazard): boolean => h.effect === undefined;
-/** What stands of a giant's on the field: every hazard of the boss's, and every one under the giant's number that hurts or is a mark of a rule (the copy, a file's bracket); none of them spent. */
+/**
+ * What stands of a giant's on the field: every hazard of the boss's; every one under the giant's number that
+ * hurts or is his copy; and every file's bracket, under whatever number (a called file's is laid under its
+ * first Acolyte's: src/sim/enemies/formation.ts, `tick`; in this form no file stands that a giant did not
+ * call, which the Acolyte's test holds of its own window). None of them spent.
+ */
 const standing = (state: State, id: number): Hazard[] =>
-  state.hazards.filter((h) => h.phase !== 'spent' && (h.owner === 'boss' || (h.ownerId === id && (hurts(h) || h.own['hand'] === COPY || h.own['hand'] === BRACKET))));
+  state.hazards.filter((h) => h.phase !== 'spent' && (h.owner === 'boss' || h.own['hand'] === BRACKET || (h.ownerId === id && (hurts(h) || h.own['hand'] === COPY))));
 /** The helpers of a fight that stand. */
 const helpers = (state: State): Enemy[] => state.enemies.filter((e) => e.form === 'helper' && !e.gone);
 const word = (h: Hazard): string => `#${h.id} ${h.owner} "${h.attack}" ${String(h.own['hand'] ?? '')} ${h.phase}`;
 
-/** What one unkilled ride shows on a tick of the window: the tick's place in it, what stood, the copy's stage, the rule's count, the helpers, the knight's place, the copies of his that `standing` reads. */
-interface Seen { k: number; boss: Hazard[]; stage: ReturnType<typeof glamourStage>; inPlay: number; helpers: number; knight: { x: number; y: number }; copies: number }
+/** What one unkilled ride shows on a tick of the window: the tick's place in it, what stood, the copy's stage, the rule's count, the helpers, the knight's place, the copies of his and the files' brackets that `standing` reads. */
+interface Seen { k: number; boss: Hazard[]; stage: ReturnType<typeof glamourStage>; inPlay: number; helpers: number; knight: { x: number; y: number }; copies: number; brackets: Hazard[] }
 
 /**
  * The window: one ride, not killed, from the fight's first tick until `over` says so (asked after each tick
@@ -153,6 +166,7 @@ function windowOf(name: string, zoom: number | undefined, side: number, over: (s
       k, boss: f.state.hazards.filter((h) => h.owner === 'boss' && h.ownerId === id && h.phase !== 'spent').map((h) => ({ ...h })),
       stage: glamourStage(giant), inPlay: formationInPlay(f.state), helpers: helpers(f.state).length, knight: { x: f.state.rider.pos.x, y: f.state.rider.pos.y },
       copies: standing(f.state, id).filter((h) => h.own['hand'] === COPY).length,
+      brackets: standing(f.state, id).filter((h) => h.own['hand'] === BRACKET).map((h) => ({ ...h })),
     });
     if (over(seen)) return seen;
     f.tick();
@@ -296,14 +310,34 @@ describe.each(VIEWS)('the giants of Land 8 killed on every tick of their first a
     expect(deaths(FORMATION_GIANTS.ram, view.zoom, side, seen).flatMap(nothingLeft)).toEqual([]);
   });
 
-  it(`the ${FORMATION_GIANTS.file}: killed on every tick of his first loop through his first Warcry Rally, no card of his stands from the tick of his death and no Acolyte he called`, () => {
-    // The window: until Acolytes he called stand and no card of his does (the band of his first Warcry Rally is over).
-    const seen = windowOf(FORMATION_GIANTS.file, view.zoom, 0, (s) => s[s.length - 1]!.helpers > 0 && s[s.length - 1]!.boss.length === 0);
+  it(`the ${FORMATION_GIANTS.file}: killed on every tick of his first loop through his first Warcry Rally, the tell of his called files in it, no card of his stands from the tick of his death, no Acolyte he called and no bracket of their files`, () => {
+    // The window: until Acolytes he called stand, a bracket of their files has stood, and no card of his and
+    // no bracket does (the band of his first Warcry Rally and the files' tell are both over).
+    const seen = windowOf(FORMATION_GIANTS.file, view.zoom, 0, (s) => {
+      const now = s[s.length - 1]!;
+      return now.helpers > 0 && now.boss.length === 0 && now.brackets.length === 0 && s.some((x) => x.brackets.length > 0);
+    });
     // The case is shown: he is killed inside a tell and a strike of his own, and with his called Acolytes on the field.
     expect(seen.some((s) => s.boss.some((h) => h.phase === 'tell'))).toBe(true);
     expect(seen.some((s) => s.boss.some((h) => h.phase === 'live'))).toBe(true);
     expect(seen.some((s) => s.helpers > 0 && s.boss.length > 0)).toBe(true);
     expect(new Set(seen.flatMap((s) => s.boss.map((h) => h.attack))).size).toBeGreaterThan(1);
+    // THE RULE'S TELL (the rest of row O2796): he is killed while brackets of the files he called stand. They
+    // are the rule's (its own name, in their tell, hurting nothing), more files than one, each under the
+    // number of an Acolyte and none under his; the rule counts a place for each; and no bracket stands on a
+    // tick with no Acolyte of his on the field (no file here is one he did not call).
+    const told = seen.filter((s) => s.brackets.length > 0);
+    expect(told.length).toBeGreaterThan(0);
+    const { id } = toFight(FORMATION_GIANTS.file, view.zoom, 0);
+    for (const s of told) {
+      const at = `tick ${s.k} of the window`;
+      expect(s.helpers, at).toBeGreaterThan(0);
+      expect(s.inPlay, at).toBeGreaterThanOrEqual(s.brackets.length);
+      for (const h of s.brackets) {
+        expect({ owner: h.owner, phase: h.phase, hurts: hurts(h), his: h.ownerId === id }, `${at}, ${word(h)}`).toEqual({ owner: 'enemies', phase: 'tell', hurts: false, his: false });
+      }
+    }
+    expect(new Set(told.flatMap((s) => s.brackets.map((h) => h.own['file']))).size).toBeGreaterThan(1);
     expect(deaths(FORMATION_GIANTS.file, view.zoom, 0, seen).flatMap(nothingLeft)).toEqual([]);
   });
 });
