@@ -21,15 +21,13 @@ import { bind } from '../../src/ui/binders/boss_bar';
 import { freshRunUi, runScreen } from '../../src/ui/flow';
 import { barKindOf } from '../../src/ui/hud-top';
 import type { LayoutElement } from '../../src/ui/layouts';
-import { chipPx, markName, PIP_KIND, pipCount, pipMost, pipName, pipSize, ROW_KINDS, ROW_LOOK, rowElements } from '../../src/ui/status-row';
-import type { MarkShapes, RowKind } from '../../src/ui/status-row';
+import { chipPx, layRow, markName, METER_LOOK, meterName, meterOf, partName, PIP_FORM, PIP_KIND, pipCount, pipForm, pipMost, pipName, pipSize, ROW_KINDS, ROW_LOOK, rowElements } from '../../src/ui/status-row';
+import type { Mark, MarkShapes, Row, RowKind } from '../../src/ui/status-row';
 import { FAMILIES, layoutWindow, pinnedRect, TOUCH_FAMILIES } from '../../src/ui/window-rule';
 import type { Pin, WindowLayout } from '../../src/ui/window-rule';
 import { statusPipMost } from '../../src/world/marks/status';
 import { WINDOW_NAMES, windowOf } from '../app/helpers';
 import { TEXT_SIZES, layout, runState, stand } from './binders/boss_helpers';
-import { layRow, METER_LOOK, meterName, meterOf, partName, PIP_FORM, pipForm } from './status-row-meter-names';
-import type { MeterMark, MeterRow } from './status-row-meter-names';
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const lays = (): [string, WindowLayout][] => WINDOWS.map((name) => [name, layoutWindow(windowOf(name))]);
@@ -43,8 +41,8 @@ const EPS = 1e-6; // the rounding of a place turned to the layout's units and ba
 const SETS: RowKind[][] = Array.from({ length: 1 << ROW_KINDS.length }, (_, mask) => ROW_KINDS.filter((_kind, i) => (mask & (1 << i)) !== 0));
 const whole = (n: number): boolean => Number.isInteger(n);
 /** A row laid at a window's chip as a meter, and the same as rounds. */
-const meterRow = (lay: WindowLayout, shown: readonly string[], stacks: Record<string, number> = {}): MeterRow => layRow(LEFT, FOOT, chipPx(lay), shown, stacks, SHAPES, 'meter');
-const roundsRow = (lay: WindowLayout, shown: readonly string[], stacks: Record<string, number> = {}): MeterRow => layRow(LEFT, FOOT, chipPx(lay), shown, stacks, SHAPES, 'rounds');
+const meterRow = (lay: WindowLayout, shown: readonly string[], stacks: Record<string, number> = {}): Row => layRow(LEFT, FOOT, chipPx(lay), shown, stacks, SHAPES, 'meter');
+const roundsRow = (lay: WindowLayout, shown: readonly string[], stacks: Record<string, number> = {}): Row => layRow(LEFT, FOOT, chipPx(lay), shown, stacks, SHAPES, 'rounds');
 /** The stacks a body may be told to bear: none told, each whole count to the most, and one over it. */
 const TOLD: (number | undefined)[] = [undefined, ...Array.from({ length: pipMost() + 1 }, (_, i) => i + 1)];
 const stacksOfTold = (told: number | undefined): Record<string, number> => (told === undefined ? {} : { [PIP_KIND]: told });
@@ -67,7 +65,7 @@ describe('the meter of Chill under a boss\'s bar: where it is drawn', () => {
   });
 
   it('as a meter the mark itself is not turned: every mark and the room stand as in the row of rounds, in every row of the five', () => {
-    const still = ({ kind, x, y, w, h }: MeterMark) => ({ kind, x, y, w, h });
+    const still = ({ kind, x, y, w, h }: Mark) => ({ kind, x, y, w, h });
     for (const [, lay] of lays()) for (const set of SETS) for (const told of TOLD) {
       const [meter, rounds] = [meterRow(lay, set, stacksOfTold(told)), roundsRow(lay, set, stacksOfTold(told))];
       expect(meter.marks.map(still)).toEqual(rounds.marks.map(still));

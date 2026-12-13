@@ -18,13 +18,12 @@ import { freshRunUi, runScreen } from '../../src/ui/flow';
 import { BAR_KINDS, barKindOf, barMomentFile, barMomentsOf, bossBarFile, hudTopShare, stripBottomPx } from '../../src/ui/hud-top';
 import type { BarKind } from '../../src/ui/hud-top';
 import type { LayoutElement } from '../../src/ui/layouts';
-import { boxAt, chipPx, markName, PIP_KIND, pipMost, pipName, ROOM_NAME, ROW_KINDS, ROW_LOOK, rowFootPx, rowTopPx } from '../../src/ui/status-row';
+import { boxAt, chipPx, markName, METER_LOOK, meterName, PIP_KIND, pipForm, pipMost, pipName, ROOM_NAME, ROW_KINDS, ROW_LOOK, rowFootPx, rowTopPx } from '../../src/ui/status-row';
 import { BAR, barStatuses, bindStatusRow, referenceLayout, stacksOf } from '../../src/ui/status-row-bar';
 import { layoutWindow, pinnedRect, textScales } from '../../src/ui/window-rule';
 import type { Family, Pin, Rect, WindowLayout } from '../../src/ui/window-rule';
 import { WINDOW_NAMES, windowOf } from '../app/helpers';
 import { TEXT_SIZES, layout, runState, stand, warn } from './binders/boss_helpers';
-import { METER_LOOK, meterName, pipForm } from './status-row-meter-names';
 
 const PCT = 100; // per cent: a unit
 /** The limits of the two clauses of the strip's foot, in ms: one reads the carried files of the bar, the other rides the loop to a standing boss. */
