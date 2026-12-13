@@ -20,7 +20,9 @@
 // - while the giant walks up, the moment is said on ticks it moved alone, two to a loop of three poses, a
 //   pose and two poses apart by turns;
 // - nothing is said in the entry, and nothing from a tell's first tick to the rest after it;
-// - in a rest in which the body stands, the moment is said once, on the first tick at or past its half;
+// - in a rest in which the body stands, the moment is NOT said (row O3464, the lead's br227 (1) of Dec 13,
+//   2026, 1:59 PM MT: the clink of the rest is said once, at its half, under a key of its own, and that once
+//   is held by tests/sim/boss/giant-rest-clink-own-key.test.ts, its second case);
 // - a giant the data does not pair the cue with says none.
 import { describe, expect, it, vi } from 'vitest';
 import { SOUND_KEY_JOIN, levels, regularMovePoseRatePerS, soundTriggers } from '../../../src/data/index';
@@ -128,7 +130,7 @@ function walkUp(f: BossFixture): Did[] {
   return out;
 }
 
-describe(`the cue ${CUE}: the iron cuffs of the giant clank on the steps of its trot, and once in its rest`, () => {
+describe(`the cue ${CUE}: the iron cuffs of the giant clank on the steps of its trot, and not in a rest it stands through (row O3464: the clink's once is giant-rest-clink-own-key.test.ts's)`, () => {
   it('the ground: the data pairs the cue as a moment of one body, and a fight of the data is that giant', () => {
     expect(LINE.trigger).toBe('bossBeat');
     expect(MOMENT).toBe(CUE);
@@ -187,7 +189,7 @@ describe(`the cue ${CUE}: the iron cuffs of the giant clank on the steps of its 
     expect(phases).toContain('recovery');
   });
 
-  it('a rest in which the body stands: the moment is said once, on the first tick at or past the half of the rest', () => {
+  it('a rest in which the body stands: the moment is not said in it (row O3464: the clink has a key of its own, held by giant-rest-clink-own-key.test.ts)', () => {
     const f = giant(true);
     until(f, () => {
       keep(f, farEnd(f) / OUT_OF_RANGE);
@@ -207,7 +209,7 @@ describe(`the cue ${CUE}: the iron cuffs of the giant clank on the steps of its 
     const share = (d: Did): number => (d.tick - d.since) / (d.until - d.since);
     const first = did.find((d) => share(d) >= REST_POSE_2_FROM);
     expect(first, 'the rest reaches its half').toBeDefined();
-    expect(did.filter((d) => d.said).map((d) => d.tick)).toEqual([first!.tick]);
+    expect(did.filter((d) => d.said).map((d) => d.tick)).toEqual([]);
   });
 
   it('a giant the data does not pair the cue with walks up and says no such moment', () => {
