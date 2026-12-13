@@ -5377,7 +5377,7 @@ export class SceneModel {
     // PICK, game-plan/ENEMIES-behaviours.md l.81 ("No ground mark for a regular ... The wind-up is the
     // warning") against game-plan/BALANCE-feel.md l.19 on (the knight is the first thing read): the plan
     // orders no part of a body over the knight; a warning that lies under him for its whole length warns
-    // nobody, so the striking part alone is laid over him, and under the shots and his weapons' shapes
+    // nobody, so the striking part alone is laid over him, and under his weapons' shapes and the shots
     // (the lead's ruling of Dec 3, 2026, 5:40 AM MT). One pass; easy to undo.
     for (const b of winders) {
       if (lookFor('enemy', b.look, b.form)) continue;
@@ -5392,9 +5392,6 @@ export class SceneModel {
       it.windPart = true;
     }
 
-    // Shots over the rider.
-    this.shots(state, now, a);
-
     // The block of the Skylord's Block Drop while it falls (skylord-blocks.ts; the lead's ruling of Dec 5,
     // 2026, 9:29 AM MT, (5): "solid item, look barrier, state falling, over the bodies until it lands"): a
     // solid of the look `barrier` where it will lie, as wide and as long as it will lie, with the word
@@ -5403,9 +5400,9 @@ export class SceneModel {
     // too, and it is listed only where a painter answers for (solid, barrier, falling) that is not the
     // look's own (skylord-blocks.ts, BARRIER_FALLING: a painter of every form would draw it standing). The
     // stand-in has no fall of a block: its warning is the landing ring.
-    // PICK (the ruling says "over the bodies" and names no place among what else lies over them): over the
-    // shots, as a thing that comes down from above every one of them, and under the knight's weapons'
-    // shapes and the scene's own marks, so that none hides where a weapon hits. To undo: move this block.
+    // PICK (the ruling says "over the bodies" and names no place among what else lies over them): under
+    // the knight's weapons' shapes and the scene's own marks, so that none hides where a weapon hits, and
+    // so under the shots too, which lie over the shapes (below). To undo: move this block.
     const falls = fallingBlock(state);
     const fallPainter = falls === null ? null : lookFor('solid', BARRIER, BARRIER_FALLING);
     if (falls !== null && fallPainter !== null && fallPainter !== lookFor('solid', BARRIER, '') && now + a < falls.lands && seen(falls.x, falls.y, Math.hypot(falls.hx, falls.hy) + falls.r)) {
@@ -5421,14 +5418,15 @@ export class SceneModel {
       it.t = span > 0 ? clamp01((now + a - falls.from) / span) : 0;
     }
 
-    // The knight's weapons' shapes (R24), over the shots: those of the rules' list in its order (slot order),
+    // The knight's weapons' shapes (R24), under the shots: those of the rules' list in its order (slot order),
     // then those that left it, kept on for the scene's short time. The shapes that lie on the ground are not
     // among them: they were laid under the bodies (above; kinds.ts, GROUND_SHAPE_LOOKS). Nor are the pulse's
     // circle and the breath's sector: they were laid under the knight (above; R124).
     // PICK (no line of the plan orders a weapon's shape among the bodies; game-plan/BALANCE-feel.md l.326:
-    // a solid never blocks "player weapons"): over the bodies, the knight and the shots, so that none hides
-    // where a weapon hits; under the scene's own marks of a hit. (Since the lead's fx57, row (b), a foe's
-    // spark and the burst of its death lie with the bodies, ofBody above, and so under these shapes.)
+    // a solid never blocks "player weapons"): over the bodies and the knight, so that none hides where a
+    // weapon hits; under the scene's own marks of a hit. (Since the lead's fx57, row (b), a foe's spark and
+    // the burst of its death lie with the bodies, ofBody above, and so under these shapes.) NOT over the
+    // shots: that part of the pick went out by the lead's ruling of Dec 12, 2026, 9:12 PM MT (below).
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.over);
 
     // THE EDGES of every danger mark that hurts, over the weapons' shapes (kinds.ts, DrawItem.edges; the
@@ -5447,6 +5445,16 @@ export class SceneModel {
     // the numbers): right after the last weapon's shape, under all that is listed after it. To undo: move
     // this one line.
     for (const i of this.edged) this.lineOf(i, bounds !== undefined).edges = true;
+
+    // THE SHOTS, over the rider, over every weapon's shape and over the marks' edges (the lead's ruling of
+    // Dec 12, 2026, 9:12 PM MT, scene227 (i), a fault: "a shot that can hurt the knight is listed after every
+    // weapon shape and is drawn over them"; game-plan/BALANCE-feel.md l.205: the missile is "drawn above every
+    // body and every weapon effect ... a shot that can hurt is never hidden"). Until that ruling they were
+    // listed right after the bodies' striking parts, under the shapes.
+    // PICK (the ruling names the shapes alone): after the edges too, which stay "right after the last
+    // weapon's shape" (above; mark-edges.test.ts), so that a mark's two lines never cross a shot; under the
+    // gold cues, the traces, the rings and the numbers as before. To undo: move this one call.
+    this.shots(state, now, a);
 
     // The gold cue of each elite going off that this picture shows (kit/REQUESTS.md R36): an item of its own
     // on the kind `ring`, the look `going`, at his shown place, with his way, his radius and his form; `t`
