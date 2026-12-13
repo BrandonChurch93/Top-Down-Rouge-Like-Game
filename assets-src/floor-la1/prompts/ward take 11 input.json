@@ -1,0 +1,306 @@
+{
+ "what": "the first picture passed in with the ward's take 11: a court of level flags with no course running through, the lay made unlike tier under tier by the seed, laid by script of take 6's own slabs, a picture shown to the tool, not a picture of the game",
+ "row": "O1565, fault (10)",
+ "first": {
+  "file": "ward take 11 input take 6 slabs laid level tier under tier by the seed - 1254x1254.jpg",
+  "bytes": 555741,
+  "sha256": "091db494cddfb39834329c1accb727a92da443bac3e24a2d0a8078d5f83a7508",
+  "px": [
+   1254,
+   1254
+  ],
+  "jpeg_quality": 95,
+  "made_of": "assets-src/floor-la1/original/ward_look_t6.png",
+  "its_sha256": "2fc9b9ee868301e4fea1c400a3df69d7eba97687b4c1c18a352ee6c79fbad604",
+  "its_mode_as_given": "RGB",
+  "by": "as assets-src/floor-la1/ward_take8_input.py (its shear, its sieve, its joints 2 px wide and its dark shade, each px times 0.55, taken from it), the court turned: a net of cells of 6 px; a flag 12 to 18 cells broad and 8 to 14 high, always broader than high, none narrower or lower than the lesser flag of take 10's weave (6 by 4 of its cells of 12 px); the seed 20261202; the court laid tier under tier: the line of a tier's feet sought under the line above it, stretch by stretch, each stretch 22 to 42 cells long (shorter only at the two edges of the net), its foot 2 to 4 cells over or under the foot of the stretch at its left, every end and foot that can lie tried in an order drawn by the seed (first a foot within 6 cells of the tier's middle); the flags between the two lines side by side with one foot under each part of a stretch, their breadths drawn by the seed, no upright joint under one that ends on the line above nor nearer to it than 2 cells; no level joint runs over 42 cells, no upright one over 22, no four flags meet in a point; the ring's level line steers nothing: what lies by it is measured on the finished court; the pale line of each slab cut off at its sides (0.07 of its breadth each), at its foot (0.1 of its height) and along its upper edge (0.1 of its height); the dark lower side 2 to 3 px by flag, each stretch one px more or less; green tufts in the corners of the joints at 0.3 of the flags, in the middle colour of the green px of the approved cut; no other colour turned",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "the_lie_of_the_take_read_from": "assets-src/floor-la1/prompts/ward take 7 input.json",
+  "the_map": [
+   [
+    0.718251,
+    -0.855978
+   ],
+   [
+    0.445562,
+    1.024723
+   ]
+  ],
+  "the_sheared_take_px": [
+   1975,
+   1844
+  ],
+  "patches_found": 367,
+  "slabs_in_the_pool": 108,
+  "the_middle_slab_of_the_take_px_breadth_and_height": [
+   136.0,
+   82.0
+  ],
+  "smaller": 2.3,
+  "a_cell_px": 6,
+  "a_cell_L": 0.085,
+  "the_lesser_flag_of_take_10s_weave_read_from": "assets-src/floor-la1/ward_take10_input.py",
+  "a_cell_of_take_10s_net_px": 12,
+  "the_lesser_flag_of_take_10s_weave_px_breadth_and_height": [
+   72,
+   48
+  ],
+  "no_flag_is_narrower_or_lower_than_px": [
+   72,
+   48
+  ],
+  "the_knights_length_read_from": "assets-src/floor-la1/proof/ward-take8-sheet.json",
+  "the_knights_length_px_of_the_plate": 128.1,
+  "no_slab_is_longer_or_higher_than_px": 108,
+  "the_middle_slab_of_the_court_is": "the middle of the lengths and of the heights of the flags that lie in the picture, each with its joint",
+  "the_middle_slab_of_the_court_px_breadth_and_height": [
+   90.0,
+   60.0
+  ],
+  "places": 311,
+  "slab_lengths_px_least_and_most_with_the_joint": [
+   72,
+   108
+  ],
+  "slab_heights_px_least_and_most_with_the_joint": [
+   48,
+   84
+  ],
+  "flags_by_breadth_and_height_in_cells": {
+   "12 by 10": 11,
+   "12 by 11": 10,
+   "12 by 8": 14,
+   "12 by 9": 3,
+   "13 by 10": 11,
+   "13 by 11": 6,
+   "13 by 12": 10,
+   "13 by 8": 12,
+   "13 by 9": 3,
+   "14 by 10": 7,
+   "14 by 11": 11,
+   "14 by 12": 16,
+   "14 by 13": 13,
+   "14 by 8": 4,
+   "14 by 9": 1,
+   "15 by 10": 13,
+   "15 by 11": 13,
+   "15 by 12": 11,
+   "15 by 13": 5,
+   "15 by 14": 11,
+   "15 by 8": 5,
+   "15 by 9": 7,
+   "16 by 10": 10,
+   "16 by 11": 3,
+   "16 by 12": 8,
+   "16 by 13": 3,
+   "16 by 14": 3,
+   "16 by 8": 9,
+   "16 by 9": 8,
+   "17 by 10": 12,
+   "17 by 11": 1,
+   "17 by 12": 5,
+   "17 by 13": 5,
+   "17 by 14": 2,
+   "17 by 8": 5,
+   "17 by 9": 4,
+   "18 by 10": 8,
+   "18 by 11": 3,
+   "18 by 12": 7,
+   "18 by 13": 2,
+   "18 by 14": 2,
+   "18 by 8": 11,
+   "18 by 9": 3
+  },
+  "the_longest_level_joint_px": 204,
+  "it_lies_at_y": 1162,
+  "the_longest_upright_joint_px": 132,
+  "level_joints_in_the_picture_by_their_cells": {
+   "3": 1,
+   "5": 1,
+   "6": 3,
+   "7": 2,
+   "8": 2,
+   "9": 3,
+   "10": 1,
+   "11": 2,
+   "12": 1,
+   "13": 1,
+   "14": 1,
+   "15": 1,
+   "17": 1,
+   "19": 1,
+   "20": 3,
+   "21": 1,
+   "22": 3,
+   "23": 2,
+   "24": 2,
+   "25": 2,
+   "26": 8,
+   "27": 9,
+   "28": 14,
+   "29": 23,
+   "30": 29,
+   "31": 20,
+   "32": 8,
+   "33": 11,
+   "34": 1
+  },
+  "upright_joints_in_the_picture_by_their_cells": {
+   "1": 1,
+   "2": 3,
+   "4": 2,
+   "5": 2,
+   "6": 3,
+   "8": 3,
+   "10": 1,
+   "11": 1,
+   "12": 1,
+   "13": 2,
+   "14": 2,
+   "15": 2,
+   "16": 2,
+   "17": 1,
+   "18": 5,
+   "19": 7,
+   "20": 14,
+   "21": 40,
+   "22": 61
+  },
+  "the_set_off_is": "for each two flags that lie side by side in the picture, by how many cells the foot of the right one lies under (or, with a minus, over) the foot of the left one; 0 is a level joint running on under both",
+  "set_offs_in_the_picture_by_their_cells": {
+   "0": 140,
+   "2": 41,
+   "3": 16,
+   "4": 9,
+   "8": 24,
+   "9": 15,
+   "10": 25,
+   "11": 5,
+   "12": 2
+  },
+  "tiers_laid": 26,
+  "tiers_taken_up_and_laid_anew": 39,
+  "flags_on_the_whole_net": 497,
+  "counted_against_pick_3_on_the_whole_net_is": "the cells of level joints over the most, the cells of upright joints over the most, the points where four flags meet",
+  "counted_against_pick_3_on_the_whole_net": [
+   0,
+   0,
+   0
+  ],
+  "the_rings_middle_read_from": "assets-src/floor-la1/prompts/ward take 1 input.json",
+  "the_rings_middle_in_this_picture_px": [
+   627.0,
+   802.11
+  ],
+  "the_rings_radius_in_this_picture_px": 564.8,
+  "a_L_in_this_picture_px": 70.607,
+  "the_pike_walls_gap_read_from": "game-plan/ENEMIES-lords.md l.85",
+  "the_pike_walls_gap_L": 2.1,
+  "the_gap_in_this_picture_px": 148.3,
+  "the_pike_rows_breadth_read_from": "game-plan/ENEMIES-lords.md l.88",
+  "the_pike_rows_breadth_L": 0.8,
+  "the_level_line_is_y": 802,
+  "it_lies_this_many_px_from_the_level_line_through_the_rings_middle": 0.11,
+  "a_joint_on_it_lies_on_the_rows": [
+   801,
+   802
+  ],
+  "the_gap_lies_from_x_to_x": [
+   552.9,
+   701.1
+  ],
+  "level_joints_on_the_line_from_x_to_x": [
+   [
+    780,
+    954
+   ]
+  ],
+  "half_a_flag_px": 30.0,
+  "half_a_flag_is": "half the middle height of the flags that lie in the picture, with the joint",
+  "shares_of_the_rings_level_diameter_measured_on_the_net_px_column_by_px_column": {
+   "left_of_the_middle": {
+    "px_columns": 564,
+    "a_level_joint_on_the_line": 0.0,
+    "a_level_joint_within_one_cell_of_it": 0.0,
+    "a_level_joint_within_one_cell_of_take_10s_net_of_it": 0.037,
+    "a_level_joint_within_half_a_flag_of_it": 0.702,
+    "a_level_joint_within_half_the_pike_rows_breadth_of_it": 0.702
+   },
+   "right_of_the_middle": {
+    "px_columns": 565,
+    "a_level_joint_on_the_line": 0.308,
+    "a_level_joint_within_one_cell_of_it": 0.308,
+    "a_level_joint_within_one_cell_of_take_10s_net_of_it": 0.579,
+    "a_level_joint_within_half_a_flag_of_it": 1.0,
+    "a_level_joint_within_half_the_pike_rows_breadth_of_it": 0.876
+   },
+   "left_outer_part_from_the_gap_to_the_rim": {
+    "px_columns": 490,
+    "a_level_joint_on_the_line": 0.0,
+    "a_level_joint_within_one_cell_of_it": 0.0,
+    "a_level_joint_within_one_cell_of_take_10s_net_of_it": 0.0,
+    "a_level_joint_within_half_a_flag_of_it": 0.657,
+    "a_level_joint_within_half_the_pike_rows_breadth_of_it": 0.657
+   },
+   "right_outer_part_from_the_gap_to_the_rim": {
+    "px_columns": 491,
+    "a_level_joint_on_the_line": 0.354,
+    "a_level_joint_within_one_cell_of_it": 0.354,
+    "a_level_joint_within_one_cell_of_take_10s_net_of_it": 0.515,
+    "a_level_joint_within_half_a_flag_of_it": 1.0,
+    "a_level_joint_within_half_the_pike_rows_breadth_of_it": 0.857
+   },
+   "the_gap": {
+    "px_columns": 148,
+    "a_level_joint_on_the_line": 0.0,
+    "a_level_joint_within_one_cell_of_it": 0.0,
+    "a_level_joint_within_one_cell_of_take_10s_net_of_it": 0.642,
+    "a_level_joint_within_half_a_flag_of_it": 1.0,
+    "a_level_joint_within_half_the_pike_rows_breadth_of_it": 1.0
+   }
+  },
+  "the_joints_colour": [
+   126,
+   101,
+   57
+  ],
+  "the_dark_lower_side_px_least_and_most": [
+   1,
+   4
+  ],
+  "the_green_read_from": "assets-src/floor-la1/prompts/ward take 1 input approved bridge and path - 836x470.png",
+  "the_approved_cuts_sha256": "c9f4183c918b2dc960d56116b5d7e5f1a467398f6a4d5062ac91cc5daa296fc2",
+  "green_px_found_in_it": 8759,
+  "the_greens_colour": [
+   93,
+   108,
+   42
+  ],
+  "tufts_laid": 84,
+  "a_slab_of_the_pool_lies_this_often_least_and_most": [
+   0,
+   6
+  ],
+  "mean_colour_of_the_take": [
+   191.2,
+   161.4,
+   128.6
+  ],
+  "mean_colour_of_this_picture": [
+   192.4,
+   162.4,
+   132.9
+  ]
+ },
+ "picks": {
+  "1": "a cell is the middle height of take 6 made 2.3 times smaller, divided by 6: take 10's net twice as fine",
+  "2": "a flag is 12 to 18 cells broad and 8 to 14 cells high, always broader than high; none narrower or lower than the lesser flag of take 10's weave; never over 0.85 of the knight's length",
+  "3": "the court is laid tier under tier by the seed: a level stretch 22 to 42 cells long, its foot 2 to 4 cells over or under the foot of the stretch at its left, a foot within 6 cells of the tier's middle tried first; no upright joint nearer than 2 cells to one that ends on the line above; no level joint over 42 cells, no upright one over 22; a tier's search begun again 40 times at most, each within 4000 steps; a tier with no line under it laid anew, 400 times at most, one tier more for every 3 dead ends under one tier; the net 72 cells deeper than the picture",
+  "4": "the ring's level line steers nothing; what lies by it is measured on the finished court and written",
+  "5": "the pale line of each slab is cut off at its sides (0.07 of its breadth each), at its foot (0.1 of its height) and along its upper edge (0.1 of its height)",
+  "6": "the dark lower side is 2 to 3 px high by flag, each stretch of it one px more or less",
+  "7": "green tufts in the corners of the joints at 0.3 of the flags, 6 to 14 px along and 3 to 8 px up, in the middle colour of the px of the approved cut whose green is over red and blue by 10 or more"
+ }
+}

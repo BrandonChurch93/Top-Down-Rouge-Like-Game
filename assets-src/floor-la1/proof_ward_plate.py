@@ -209,10 +209,11 @@ def build(n):
     if line:
         assert level, 'PICK 6 stands on PICK 5: a record that names "line" names "level" too'
         seam = t7.seams(np.asarray(plate).astype(np.float64), t7.BREADTH_TAKE); joints = np.zeros_like(seam)
-        for y, across in enumerate(seam):                                          # the level runs of seam px at least a cell of the guide long
+        run_least = guide.get('a_cell_of_take_10s_net_px', guide['a_cell_px'])   # from take 11 on the guide's net is finer than take 10's: the least run stays a cell of take 10's net, so that the sheets are measured alike
+        for y, across in enumerate(seam):                                          # the level runs of seam px at least a cell of take 10's guide long
             ends = np.flatnonzero(np.diff(np.concatenate(([0], across.astype(np.int8), [0]))))
             for a, b in zip(ends[::2], ends[1::2]):
-                if b - a >= guide['a_cell_px']: joints[y, a:b] = True
+                if b - a >= run_least: joints[y, a:b] = True
         cxp, radp, halfp, gapp = (mid[0] - box[0]) / share[0], rad_px / share[0], guide['half_a_flag_px'], guide['the_gap_in_this_picture_px']
         holds = joints[max(int(np.ceil(dia - halfp - .5)), 0):int(np.floor(dia + halfp - .5)) + 1].any(axis=0)   # a row r holds y from r to r + 1: its middle within half a flag of the line
         xs = np.arange(max(int(np.ceil(cxp - radp)), 0), min(int(np.floor(cxp + radp)) + 1, plate.width))       # the px columns of the ring's level diameter
@@ -222,12 +223,12 @@ def build(n):
         gs = guide['shares_of_the_rings_level_diameter_measured_on_the_net_px_column_by_px_column']
         got = {k: {'px_columns': int(v.sum()), 'the_plates_share_that_holds_a_level_joint_within_half_a_flag_of_the_line': round(float(holds[xs][v].mean()), 3),
                    'the_guides_share_on_its_net': gs[k]['a_level_joint_within_half_a_flag_of_it'], 'the_guides_share_with_a_joint_on_the_line_itself': gs[k]['a_level_joint_on_the_line']} for k, v in parts.items()}
-        made['line'] = {'a_level_joint_px_is': "a seam px by ward_take7_input.py's sieve that lies in a level run of seam px at least a cell of the guide long", 'a_cell_of_the_guide_px': guide['a_cell_px'],
+        made['line'] = {'a_level_joint_px_is': "a seam px by ward_take7_input.py's sieve that lies in a level run of seam px at least a cell of take 10's guide long", 'a_cell_of_the_guide_px': guide['a_cell_px'], 'the_least_level_run_px': run_least,
                         'half_a_flag_px_of_the_plate': halfp, 'the_pike_walls_gap_px_of_the_plate': gapp, 'the_gap_read_by_the_guides_script_from': guide['the_pike_walls_gap_read_from'], 'the_gap_L': guide['the_pike_walls_gap_L'],
                         'the_rings_middle_x_and_radius_px_of_the_plate': [round(cxp, 2), round(radp, 1)], 'the_level_line_y_of_the_plate': round(dia, 2), 'shares': got, 'LINE_BAND': LINE_BAND}
         say = lambda k: (f"{got[k]['the_plates_share_that_holds_a_level_joint_within_half_a_flag_of_the_line']} of {got[k]['px_columns']} px columns "
                          f"(the guide on its net: {got[k]['the_guides_share_on_its_net']} within half a flag, {got[k]['the_guides_share_with_a_joint_on_the_line_itself']} on the line itself)")
-        line_words = (f"{line} MEASURED ON THE PLATE AS THE TOOL GAVE IT: a level-joint px is a seam px (ward_take7_input.py's sieve) in a level run of seam px at least {guide['a_cell_px']} px long, a cell of the guide; "
+        line_words = (f"{line} MEASURED ON THE PLATE AS THE TOOL GAVE IT: a level-joint px is a seam px (ward_take7_input.py's sieve) in a level run of seam px at least {run_least} px long, a cell of take 10's guide; "
                       f"a px column of the ring's level diameter holds a level joint where such a px lies in it within half a flag ({halfp} px of the plate, the guide's record) of the level line, y {dia:.1f} of the plate. "
                       f"THE SHARE OF THE PX COLUMNS THAT HOLD ONE: LEFT of the ring's middle {say('left_of_the_middle')}; RIGHT of it {say('right_of_the_middle')}. "
                       f"The Pike Wall's gap ({guide['the_pike_walls_gap_L']} L, read by the guide's script from {guide['the_pike_walls_gap_read_from']}) is {gapp} px of the plate: "
