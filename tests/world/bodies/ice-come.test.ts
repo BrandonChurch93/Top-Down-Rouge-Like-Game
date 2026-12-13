@@ -57,12 +57,15 @@ describe('the ice coming and a death in it, tick by tick on a stored ride (O1216
     }
   });
 
-  it('the coming: the body is free on every tick before the touch and held from it, and the first held picture is not the last free one', () => {
+  it('the coming: the body is free on every tick before the touch and held from it, and the touch\'s own tick is in the strip', () => {
     const m = read();
     for (const w of WINDOWS) {
       const s = m.cases[w]!.coming;
       expect(s.ticks.some((t) => t.k < 0), w).toBe(true);
       expect(s.ticks.some((t) => t.k > 0)).toBe(true);
+      // the touch's own tick is in the strip. That its picture is not the one of the tick before is a figure of
+      // the look and is asked by no line (the header: no figure of the look is held as a pass, the lead's b5).
+      expect(s.ticks.some((t) => t.k === 0), w).toBe(true);
       for (const t of s.ticks) {
         expect(t.rules, `${w}, tick ${t.k}`).toBe(t.k < 0 ? 'free, living' : 'held, living');
         expect(t.tick).toBe(m.cases[w]!.touch.tick + t.k);
