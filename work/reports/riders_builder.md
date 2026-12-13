@@ -3,6 +3,251 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-CF, Dec 12, 2026: THE CAUSE OF WHAT LAND 3 MEASURED (the lead's rb45, 6:03 PM MT). A REPORT, NO CURE. Read on 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa, the first attempts of LA3.8, LA3.9 and LA3.10 ridden again with a reader (6:13:28 to 6:23:28 PM MT)
+
+No number of the game is turned here, no row is closed, no lever is pulled or proposed, and no cause is named that a figure below does not carry. RIDES_WITH is empty; no stored ride, no record, no table of bots/out/ and no MANIFEST moved. The harm these tables count is that of a test rider who is blind to a wind-up with no mark (the lead's ruling of Dec 6, 2026, 3:56 PM MT): section 2 (d) measures how much of land 3's last three levels that blindness is.
+
+### 1. What was read, and how (MEASURED unless marked)
+
+- What the stored record holds: bots/records/campaign-la3-bfd6a73f-2026-12-12.json (in 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa) holds of each ride its route, its steps, the wave clock at its end, the knight's level, kills, gold and the fights begun. It does not hold what dealt the last harm, what dealt the most, the weapons at the death, or the health lost by fight. So those were ridden anew, on the prober's GO of 6:13:15 PM MT.
+- The ride (p3): `bash /tmp/t90/make.sh p3 -- bash /tmp/t92/run.sh`, four probes side by side, niced, alone, a watcher on the disk beside it, GIT_NO_LAZY_FETCH=1 in its shell; 6:13:28 to 6:23:28 PM MT, exit 0; free disk 1,844 MB throughout, 1,843 MB after. In /tmp/t85/cut at 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa, whose code and data are those of 35c1fbed03aa02d103a072154c17961d0c152420 (the two differ by the two records and their two rows of bots/README.md), data set bfd6a73f, the build label 35c1fbed0 that the stored rides carry.
+- The reader: /tmp/t92/probe.mjs (md5 66562a423503bdecd074e0c72432a13a) and /tmp/t92/run.sh (md5 e93d6802f09e0991eeefeedc8f07bb38), scratch, NOT in the repo; their texts went whole to the prober at 6:11 PM MT. It rides attempt 1 of a level as bots/campaign-ride.ts plays it (the same start, the same seeds 0 to 7, the same rider) and reads, tick by tick, the events and the state the rules give: each harm with its attack, its body and its class, each hazard from the tick it first lay in the state, each beat a boss said, each heal, and the knight at the end.
+- The proof that it is the same ride: 24 of 24 rides end the same as the stored ride (route, steps, wave clock, level, kills, gold, fights begun). A reader that changed a ride would have shown here.
+- The figures: /tmp/t92/out/share-0.json to share-3.json (md5 22c03ef116922e1bb0c62b7483cbdceb, 5b8bad98377c9e71ed2b1b6e02b5991f, 8d1d6daec2305d9094e838176ce93e4b, 5b0d9a422826c4f4a5e3c4fdb5177945; 415,590 B together), scratch, not in the repo. Every table of sections 3 to 5 is printed from them by /tmp/t92/sheet.mjs (md5 a2ba46c3eccabff1a595726e85739003), and the other figures by three small reads of the same four files (more.mjs, more2.mjs and two lines at the prompt); none is typed by hand.
+- How a hit is counted. "A touch" is harm by a body's contact. "Hazard seen" means: at the tick of the harm at least one hazard of that attack's name lay in the state, and "seen N s before" is the time since the first tick the youngest such hazard lay there. "No hazard seen" means none lay there: the rider had nothing to read. The match is by the attack's name, not by proof that this hazard dealt this harm: UNKNOWN beyond the name.
+- 8 rides a level: every share of 8 is wide (1 of 8 has a 95% interval of about 2% to 47%, 8 of 8 of about 68% to 100%), and seeds 0 to 7 of one attempt are not a second sample.
+- ONE THING OF RIDERS-CE SET RIGHT: its note on the Marksman as the wall of LA3.8 and LA3.9 does not explain these deaths. No lost ride of the first attempt of either level reached the 7:00 fight (section 2 (a), (b)).
+
+### 2. What the figures carry (each line MEASURED on the 24 rides unless marked)
+
+(a) LA3.8, 1 of 8 against the model's 68 percent: the first fight is where 4 of the 7 died, and most of the health went to the Warlord's helpers, not to the Warlord.
+
+- Where: 4 of 7 died inside the locked ring of the first fight (the Dread Drowned Bell-Captain, Warlord, stronger form, 3:30), the wave clock held at 3:30, 44.5 to 143.8 s after its warning; 1 died on the field at 2:32 before any fight; 2 died on the field after killing him, at 4:15 and 5:45. None reached the 7:00 fight.
+- The knight at the death: level 6 to 18, 3 or 4 weapons (the table of section 3 names them and their ranks).
+- The last harm: Muster Line of the Bell-Captain twice (a mark seen 2.8 s and 2.6 s before), the touch of a Mire Troll three times, the touch of a Bog Drowned once, of a Bloat Corpse once.
+- The most harm over the ride: the touch of a Mire Troll in 4 of 7, the touch of a Marsh Leech in 2, Scimitar Reave of the Bell-Captain in 1.
+- The first fight over all 8 rides (7 began it) cost 683.7 health: the Mire Trolls the reader marks as helpers took 440.8 of it (64.5%: their touch 302.3 in 24 hits, their Shield Shove 138.5 in 11 hits), the Bell-Captain's own two attacks 218.9 (32.0%: Muster Line 113.3 in 9 hits, Scimitar Reave 105.6 in 4 hits), Marsh Leeches 24.0.
+- Three of the four that died in the ring came to its warning with 114.1 to 130.3 of 130 to 140 health and lost 132.8 to 182.0 in the fight; the fourth came with 66.1.
+- The same boss, met later: in LA3.10 the same Bell-Captain (Warlord, stronger form) is the second fight, at 10:00. There the knight stood at level 20 to 31, the fight lasted 33.2 to 86.9 s and cost 0 to 55.5 (mean 18.7); a Mire Troll hit him once in it (a Shield Shove, 13.3) and touched him never. In LA3.8 he stood at level 6 to 11, the fight lasted 44.5 to 143.8 s and cost 12.6 to 182.0 (mean of the 7 that began it 97.7). What of that gap the level, the weapons or the place in the level carries: UNKNOWN, no ride took them apart.
+
+(b) LA3.9, 1 of 8 against the model's 72 percent: the field before the first fight, and one body's touch.
+
+- Where: 3 of 7 died on the field before any fight (2:10, 2:42, 2:51); 2 died inside the locked ring of the first fight (the Dread Marsh-Gas Ferryman, Bombardier, stronger form, 3:30), having come to its warning with 29.7 and 25.2 of 130 health; 1 died on the field at 3:35, five seconds of wave clock after killing him (he came with 61.9, lowest 10.1); 1 died on the field at 6:51. None reached the 7:00 fight.
+- The knight at the death: level 7 to 17, 3 or 4 weapons.
+- The last harm: a touch in 4 of 7 (Marsh Leech 2, Bog Drowned 2); Great Barrel of the Ferryman once (a mark seen 2.4 s before); Acid Glob and Puddle of a Venom Toad once (seen 0.4 s before); Acid Stampede of a Bile-Belly Troll once (seen 1.1 s before).
+- The most harm over the ride: the touch of a Marsh Leech in every one of the 7 (31.9% to 81.1% of all the ride lost).
+- All health lost in the 7 lost rides, 1,362.7: on the field 84.3%, by touches 81.8% (Marsh Leech 52.1%, Bog Drowned 22.4%); the Ferryman's own attacks 202.4.
+- Field health lost before 3:30, mean of the 8 rides: 126.8 of a whole health of 130. In LA3.8 it is 86.7, in LA3.10 56.8. Marsh Leech touches before 3:30, all 8 rides: 94 in LA3.9, 73 in LA3.8, 44 in LA3.10.
+- Why LA3.9's early field costs more than LA3.8's: UNKNOWN. The budget of bodies is nearly the same by the rule (STATED, src/sim/director/plan-of-level.ts `budgetAt` with the data's numbers: at 209 s a floor of 67.7 alive and 117.7 a minute against 66.5 and 115.7, before the ramp); a hit is 5.9 and 12.9 against 5.7 and 12.6. No figure of mine says which bodies came or how the rider met them.
+
+(c) LA3.10, 8 of 8 against the plan's 25 to 50 percent: the three fights cost little, the lord the least.
+
+- The three fights together cost, by seed, 120.7, 27.8, 13.3, 68.8, 13.3, 94.1, 53.1, 111.0 health (502.1 in all, of 1,920.9 lost over the 8 rides; the field took the other 1,418.8). Whole health 130 to 170. No revive was held and none used.
+- By fight, by seed: the Dread Drowned Colossus (Breaker, 5:00) 66.4, 27.8, 13.3, 13.3, 13.3, 80.9, 26.6, 0.0 (mean 30.2); the Dread Drowned Bell-Captain (Warlord, 10:00) 26.6, 0.0, 0.0, 27.8, 0.0, 13.3, 26.6, 55.5 (mean 18.7); the lord, The Drowned Baron (15:00) 27.8, 0.0, 0.0, 27.8, 0.0, 0.0, 0.0, 55.5 (mean 13.9, nothing in 5 of 8 rides, 4 hits in 8 fights of 69.6 to 194.0 s).
+- Which attacks ever hit him. The Colossus: Quake Stomp 14 hits, 185.9, in 6 of 8 rides; Overhead Smash 1; Breaker Charge 1; Twin Charge never. The Bell-Captain: Muster Line 4 hits, 53.1; Scimitar Reave 3 hits, 83.3; and one Shield Shove of a Mire Troll, 13.3. The Baron: Bog Gates 3 hits, 83.3, in 3 rides; Undertow Mooring 1 hit, 27.8; Anchor Fall, Mire Breath, The Toll Returns and Empty Basin never, in 60, 188, 28 and 99 hazards laid.
+- Is any attack of the level one the rider is blind to: of the bosses and the lord, none. Every one of their 1,154 hazards in the 8 rides first lay in the state in its tell (0 first seen live), 0.9 to 1.6 s before it went live; of their 27 hits, 0 came with no hazard seen. The one blind hit in a fight of this level is the Mire Troll's Shield Shove (1 hit, 13.3); on the field one Hook of a Bog Drowned (6.0).
+- Has any attack no mark: Call to Arms and Rallying Roar of the Bell-Captain lay no hazard, as the data has them (STATED, src/data/attack-cards.json, W1 and W2 `lays: false`), and his Empty-Bank Clapper says a tell with no hazard (STATED, src/sim/boss/warlord-la3.ts l.155 to l.158: "the beat lays no hazard (its marks hurt nothing)"); the three dealt no harm in any ride. Every other attack of the three laid hazards. The six cards of the Baron all say `lays: true` with a named mark (STATED, the same file).
+- Is any attack a stand-in: in the code's own sense (`Playing.standIn`, src/sim/boss/beats.ts l.291: a card in whose place a signature's beat plays) none that I found: warlord-la3.ts l.167 says `instead: false`, and breaker-la3.ts and lords/baron.ts hold no `instead` and no such word (STATED, by search, the three files not read whole). The three files hold 7, 7 and 9 lines marked PICK, readings where the plan names no point or shape; whether any of them makes an attack easier than the plan means: UNKNOWN, not measured.
+- What stands beside the 8 of 8, with no cause named: (i) the first fight of LA3.10 is at 5:00, not 3:30, and the knight came to it at level 11 to 16, against 6 to 11 in LA3.8 and 8 to 12 in LA3.9; (ii) its early field is lighter: 56.8 health lost before 3:30 against 86.7 and 126.8. STATED from the rule: the budget rises with the wave clock over the level's length (`budgetAt`, f = waveS / lengthS), LA3.10 is 900 s long and the other two 600 s, so at 209 s its floor is 55.1 alive and 99.4 a minute against 66.5 to 67.7 and 115.7 to 117.7, and the ramp before a boss (`pre_boss_ramp`, the last `pre_boss_ramp_s` before a fight) lies before 3:30 in LA3.8 and LA3.9 and before 5:00 in LA3.10. How much of the measured gap that rule carries: UNKNOWN; (iii) he came to the lord at level 28 to 40 with 6 weapons, 4 to 6 of them at rank 5; (iv) the rider reads every mark that lies in the state; how often a player would be hit by the same attacks: UNKNOWN, no figure of mine measures a player.
+
+(d) The blindness of the test rider, measured in these 24 rides.
+
+- Harm by a strike with no hazard seen: LA3.8 144.2 of 1,758.0 lost in the 8 rides (8.2%: Shield Shove of a Mire Troll 11 hits, Hook of a Bog Drowned 1 hit); LA3.9 0.0 of 1,627.2; LA3.10 19.3 of 1,920.9 (1.0%: one of each).
+- Both are attacks for which the plan gives a regular body no ground mark (STATED, src/data/attack-cards.json: Shield Shove and Hook, `laysForRegular: false`, `regularNone: true`; src/data/rosters.json on the Hook: "no ground mark for a regular, the wind-up is the warning, LR467 (1) point 3"). The rules do as the plan says; the rider cannot read a wind-up.
+- In LA3.8 the Shield Shove hit 6 of the 8 rides, every time inside the first fight: by seed 4, 1, 2, 0, 0, 1, 1, 2 hits (50.4, 12.6, 25.2, 0, 0, 12.6, 12.6, 25.2 health). The four that died in the ring took 50.4, 25.2, 12.6 and 25.2 of it. Whether any of them would have lived had the rider read the wind-up: UNKNOWN, no such ride was made.
+- So the blindness bears on LA3.8 and on nothing of LA3.9: the 1 of 8 of LA3.9 holds no blind hit at all.
+
+(e) What the hits look like in time (MEASURED): the smallest gap between two harms of a ride is 30 ticks, the data's `safety_after_hit_s` of 0.50 s. Harm that landed exactly that gap after the harm before it: LA3.8 454.3 of 1,758.0 (25.8%, 41 hits), LA3.9 296.1 of 1,627.2 (18.2%, 36 hits), LA3.10 229.4 of 1,920.9 (11.9%, 26 hits). A body that stays on the knight harms him again the moment the safety ends; LA3.9 seed 0 died of three Marsh Leech touches of 12.9 in a row, LA3.8 seed 5 of four Mire Troll touches of 12.6 in a row.
+
+### 3. LA3.8: the 7 lost rides of the first attempt
+
+Fights of the level by the data: 3:30 Dread Drowned Bell-Captain (Warlord, stronger form); 7:00 Dread Fen Hydra-Spawn (Marksman, stronger form); 10:00 Dread Drowned Colossus (Breaker, stronger form). Health at the start 100.0; revive held at the start: 0.
+
+| Seed | Death, wave clock | Where | In a boss ring | Last harm | Most harm over the ride | Level | Weapons at the death | Relics |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 3:30 (210.0 s), tick 21,227 | the fight of Drowned Bell-Captain (fight 1, stage fight), 143.8 s after its warning began | locked, he inside | Muster Line of enemy_la3_drowned_bell_captain, 12.6 (Hit); mark seen, shortest 2.8 s before | the touch of enemy_la3_mire_troll: 75.6 of 223.1 (33.9%), 6 hits | 10 | greatsword 3, longbow 2, censer 1, knight_lance 2 | relic_whetstone 1, relic_trolls_heart 1, relic_gilded_spurs 1 |
+| 1 | 5:45 (345.3 s), tick 26,043 | the field, no fight | no ring | the touch of enemy_la3_mire_troll, 12.6 (Hit); a touch, no mark | the touch of enemy_la3_mire_troll: 138.5 of 325.6 (42.5%), 11 hits | 18 | greatsword 5, fireball 5, blight_curse 5, knight_lance 1 | relic_whetstone 4 |
+| 2 | 3:30 (210.0 s), tick 16,332 | the fight of Drowned Bell-Captain (fight 1, stage fight), 62.2 s after its warning began | locked, he inside | Muster Line of enemy_la3_drowned_bell_captain, 12.6 (Hit); mark seen, shortest 2.6 s before | Scimitar Reave of enemy_la3_drowned_bell_captain: 52.8 of 197.9 (26.7%), 2 hits | 8 | greatsword 1, knight_lance 4, spiked_flail 3 | none |
+| 3 | 2:32 (152.5 s), tick 9,152 | the field, no fight | no ring | the touch of enemy_la3_bog_drowned, 5.7 (Graze); a touch, no mark | the touch of enemy_la3_marsh_leech: 101.6 of 152.9 (66.5%), 13 hits | 7 | greatsword 1, fireball 2, spiked_flail 3 | relic_grimoire 1 |
+| 4 | 4:15 (255.8 s), tick 21,185 | the field, no fight | no ring | the touch of enemy_la3_bloat_corpse, 5.7 (Graze); a touch, no mark | the touch of enemy_la3_mire_troll: 63.0 of 221.6 (28.4%), 5 hits | 13 | greatsword 5, blight_curse 5, spiked_flail 5 | relic_gamblers_bones 1 |
+| 5 | 3:30 (210.0 s), tick 15,267 | the fight of Drowned Bell-Captain (fight 1, stage fight), 44.5 s after its warning began | locked, he inside | the touch of enemy_la3_mire_troll, 12.6 (Hit); a touch, no mark | the touch of enemy_la3_marsh_leech: 94.8 of 205.7 (46.1%), 13 hits | 9 | greatsword 3, spiked_flail 4, knight_lance 1 | relic_gilded_spurs 2 |
+| 7 | 3:30 (210.0 s), tick 15,456 | the fight of Drowned Bell-Captain (fight 1, stage fight), 47.6 s after its warning began | locked, he inside | the touch of enemy_la3_mire_troll, 12.6 (Hit); a touch, no mark | the touch of enemy_la3_mire_troll: 50.4 of 162.5 (31.0%), 4 hits | 6 | greatsword 3, knight_lance 1, blight_curse 1 | relic_whetstone 1 |
+
+#### LA3.8: all health lost in the 7 lost rides, by what dealt it (1,489.4 in 167 hits)
+
+| What | Hits | Health | Share | Rides | In a fight | Hits with no hazard seen |
+| --- | --- | --- | --- | --- | --- | --- |
+| the touch of enemy_la3_marsh_leech | 68 | 456.4 | 30.6% | 7 of 7 | 2 | 0 |
+| the touch of enemy_la3_mire_troll | 33 | 415.6 | 27.9% | 6 of 7 | 24 | 0 |
+| the touch of enemy_la3_bog_drowned | 29 | 165.2 | 11.1% | 7 of 7 | 0 | 0 |
+| Shield Shove of enemy_la3_mire_troll | 10 | 125.9 | 8.5% | 5 of 7 | 10 | 10 |
+| Muster Line of enemy_la3_drowned_bell_captain | 9 | 113.3 | 7.6% | 4 of 7 | 9 | 0 |
+| Scimitar Reave of enemy_la3_drowned_bell_captain | 4 | 105.6 | 7.1% | 3 of 7 | 4 | 0 |
+| the touch of enemy_la3_bloat_corpse | 8 | 45.6 | 3.1% | 2 of 7 | 0 | 0 |
+| Cut-in of enemy_la3_marsh_leech | 3 | 37.8 | 2.5% | 3 of 7 | 1 | 0 |
+| Acid Glob and Puddle of enemy_la3_venom_toad | 2 | 18.3 | 1.2% | 1 of 7 | 0 | 0 |
+| Hook of enemy_la3_bog_drowned | 1 | 5.7 | 0.4% | 1 of 7 | 0 | 1 |
+
+In a warning or a fight: 671.1 (45.1%) in 50 hits; on the field: 818.3 (54.9%) in 117 hits. By a boss's own body or a boss's hazard: 218.9. Touches: 1,082.8 (72.7%); strikes with a hazard seen: 275.0; strikes with no hazard seen: 131.6.
+
+#### LA3.8: the health of each ride at the first fight
+
+| Seed | Route | Health at the warning | Level at the warning | Lowest in the fight | Lost in the fight | Of it by the boss and his own | The fight lasted |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | death | 130.3 of 140.0 | 10 | 0.0 | 182.0 | 50.4 | 143.8 s, last stage fight |
+| 1 | death | 60.2 of 130.0 | 11 | 32.5 | 37.8 | 0.0 | 88.8 s, last stage fight |
+| 2 | death | 119.0 of 130.0 | 7 | 0.0 | 140.9 | 78.0 | 62.2 s, last stage fight |
+| 3 | death | no fight began |  |  |  |  |  |
+| 4 | death | 109.7 of 130.0 | 9 | 38.2 | 89.4 | 26.4 | 97.3 s, last stage fight |
+| 5 | death | 66.1 of 130.0 | 9 | 0.0 | 88.2 | 25.2 | 44.5 s, last stage fight |
+| 6 | clear | 106.4 of 130.0 | 11 | 95.7 | 12.6 | 0.0 | 51.4 s, last stage fight |
+| 7 | death | 114.1 of 130.0 | 6 | 0.0 | 132.8 | 39.0 | 47.6 s, last stage fight |
+
+### 4. LA3.9: the 7 lost rides of the first attempt
+
+Fights of the level by the data: 3:30 Dread Marsh-Gas Ferryman (Bombardier, stronger form); 7:00 Dread Bloodfen Mosquito Queen (Skylord, stronger form); 10:00 Dread Fen Hydra-Spawn (Marksman, stronger form). Health at the start 100.0; revive held at the start: 0.
+
+| Seed | Death, wave clock | Where | In a boss ring | Last harm | Most harm over the ride | Level | Weapons at the death | Relics |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 2:10 (130.7 s), tick 7,840 | the field, no fight | no ring | the touch of enemy_la3_marsh_leech, 12.9 (Hit); a touch, no mark | the touch of enemy_la3_marsh_leech: 124.6 of 165.6 (75.2%), 14 hits | 8 | greatsword 3, longbow 2, censer 1, knight_lance 1 | relic_whetstone 1 |
+| 1 | 3:30 (210.0 s), tick 15,630 | the fight of Marsh-Gas Ferryman (fight 1, stage fight), 50.5 s after its warning began | locked, he inside | Great Barrel of enemy_la3_marsh_gas_ferryman, 27.1 (Heavy); mark seen, shortest 2.4 s before | the touch of enemy_la3_marsh_leech: 90.4 of 191.5 (47.2%), 13 hits | 13 | greatsword 4, fireball 3, blight_curse 5 | relic_whetstone 2 |
+| 2 | 2:42 (162.4 s), tick 9,742 | the field, no fight | no ring | the touch of enemy_la3_bog_drowned, 5.9 (Graze); a touch, no mark | the touch of enemy_la3_marsh_leech: 125.8 of 155.1 (81.1%), 13 hits | 7 | greatsword 1, knight_lance 3, spiked_flail 3 | none |
+| 3 | 2:51 (171.9 s), tick 10,315 | the field, no fight | no ring | the touch of enemy_la3_marsh_leech, 5.9 (Graze); a touch, no mark | the touch of enemy_la3_marsh_leech: 117.4 of 183.1 (64.1%), 20 hits | 10 | greatsword 1, fireball 4, spiked_flail 3, blight_curse 1 | relic_grimoire 1 |
+| 4 | 3:35 (215.0 s), tick 17,694 | the field, no fight | no ring | Acid Glob and Puddle of enemy_la3_venom_toad, 12.9 (Hit); mark seen, shortest 0.4 s before | the touch of enemy_la3_marsh_leech: 71.6 of 186.8 (38.3%), 11 hits | 12 | greatsword 5, blight_curse 5, spiked_flail 5, fireball 1 | none |
+| 5 | 3:30 (210.0 s), tick 20,602 | the fight of Marsh-Gas Ferryman (fight 1, stage fight), 133.4 s after its warning began | locked, he inside | the touch of enemy_la3_bog_drowned, 5.9 (Graze); a touch, no mark | the touch of enemy_la3_marsh_leech: 98.7 of 223.2 (44.2%), 12 hits | 10 | greatsword 3, spiked_flail 5, knight_lance 1 | relic_gilded_spurs 2 |
+| 7 | 6:51 (411.6 s), tick 33,626 | the field, no fight | no ring | Acid Stampede of enemy_la3_bile_belly_troll, 27.1 (Heavy); mark seen, shortest 1.1 s before | the touch of enemy_la3_marsh_leech: 82.2 of 257.3 (31.9%), 14 hits | 17 | greatsword 5, knight_lance 5, blight_curse 5, frost_horn 2 | relic_whetstone 2, relic_grimoire 1, relic_gamblers_bones 1 |
+
+#### LA3.9: all health lost in the 7 lost rides, by what dealt it (1,362.7 in 172 hits)
+
+| What | Hits | Health | Share | Rides | In a fight | Hits with no hazard seen |
+| --- | --- | --- | --- | --- | --- | --- |
+| the touch of enemy_la3_marsh_leech | 97 | 710.6 | 52.1% | 7 of 7 | 0 | 0 |
+| the touch of enemy_la3_bog_drowned | 52 | 305.1 | 22.4% | 7 of 7 | 2 | 0 |
+| Powder Ring of enemy_la3_marsh_gas_ferryman | 5 | 135.4 | 9.9% | 3 of 7 | 5 | 0 |
+| Great Barrel of enemy_la3_marsh_gas_ferryman | 2 | 54.1 | 4.0% | 1 of 7 | 2 | 0 |
+| the touch of enemy_la3_bloat_corpse | 7 | 41.1 | 3.0% | 1 of 7 | 0 | 0 |
+| the touch of enemy_la3_coven_mire_witch | 3 | 38.8 | 2.8% | 2 of 7 | 0 | 0 |
+| Acid Stampede of enemy_la3_bile_belly_troll | 1 | 27.1 | 2.0% | 1 of 7 | 0 | 0 |
+| Acid Glob and Puddle of enemy_la3_venom_toad | 2 | 18.8 | 1.4% | 2 of 7 | 0 | 0 |
+| Fuse Roll of enemy_la3_marsh_gas_ferryman | 1 | 12.9 | 0.9% | 1 of 7 | 1 | 0 |
+| the touch of enemy_la3_mire_troll | 1 | 12.9 | 0.9% | 1 of 7 | 0 | 0 |
+| the touch of enemy_la3_venom_toad | 1 | 5.9 | 0.4% | 1 of 7 | 0 | 0 |
+
+In a warning or a fight: 214.2 (15.7%) in 10 hits; on the field: 1,148.5 (84.3%) in 162 hits. By a boss's own body or a boss's hazard: 202.4. Touches: 1,114.4 (81.8%); strikes with a hazard seen: 248.3; strikes with no hazard seen: 0.0.
+
+#### LA3.9: the health of each ride at the first fight
+
+| Seed | Route | Health at the warning | Level at the warning | Lowest in the fight | Lost in the fight | Of it by the boss and his own | The fight lasted |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | death | no fight began |  |  |  |  |  |
+| 1 | death | 29.7 of 130.0 | 12 | 0.0 | 54.1 | 54.1 | 50.5 s, last stage fight |
+| 2 | death | no fight began |  |  |  |  |  |
+| 3 | death | no fight began |  |  |  |  |  |
+| 4 | death | 61.9 of 130.0 | 10 | 10.1 | 67.1 | 67.1 | 79.9 s, last stage fight |
+| 5 | death | 25.2 of 130.0 | 10 | 0.0 | 60.0 | 54.1 | 133.4 s, last stage fight |
+| 6 | clear | 107.1 of 130.0 | 10 | 62.3 | 54.1 | 54.1 | 48.7 s, last stage fight |
+| 7 | death | 130.0 of 130.0 | 8 | 102.4 | 32.9 | 27.1 | 148.8 s, last stage fight |
+
+### 5. LA3.10: what its bosses and its lord cost the knight, the 8 rides of the first attempt
+
+Fights of the level by the data: 5:00 Dread Drowned Colossus (Breaker, stronger form); 10:00 Dread Drowned Bell-Captain (Warlord, stronger form); 15:00 the land's lord (`ENEMIES-lords.md`) (Lord). Health at the start 100.0; revive held at the start: 0.
+
+| Seed | Route | Fight | Health at the warning | Lost in the fight | Of it by the boss, his hazards and his own bodies | By others | Lowest | At its end | Lasted | Level |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | clear | 1 Drowned Colossus | 140.0 of 140.0 | 66.4 (47.4% of the knight's whole health), 5 hits | 66.4, 5 hits | 0.0 | 103.3 | 103.5 of 140.0 | 93.1 s | 12 |
+| 0 | clear | 2 Drowned Bell-Captain | 133.5 of 140.0 | 26.6 (19.0% of the knight's whole health), 2 hits | 26.6, 2 hits | 0.0 | 113.6 | 130.4 of 140.0 | 86.9 s | 20 |
+| 0 | clear | 3 The Drowned Baron | 170.0 of 170.0 | 27.8 (16.3% of the knight's whole health), 1 hits | 27.8, 1 hits | 0.0 | 142.3 | 170.0 of 170.0 | 194.0 s | 28 |
+| 1 | clear | 1 Drowned Colossus | 73.8 of 130.0 | 27.8 (21.4% of the knight's whole health), 1 hits | 27.8, 1 hits | 0.0 | 54.9 | 56.6 of 130.0 | 52.9 s | 14 |
+| 1 | clear | 2 Drowned Bell-Captain | 129.0 of 130.0 | 0.0 (0.0% of the knight's whole health), 0 hits | 0.0, 0 hits | 0.0 | 129.0 | 130.0 of 130.0 | 52.8 s | 28 |
+| 1 | clear | 3 The Drowned Baron | 130.0 of 130.0 | 0.0 (0.0% of the knight's whole health), 0 hits | 0.0, 0 hits | 0.0 | 130.0 | 130.0 of 130.0 | 146.1 s | 35 |
+| 2 | clear | 1 Drowned Colossus | 53.1 of 130.0 | 13.3 (10.2% of the knight's whole health), 1 hits | 13.3, 1 hits | 0.0 | 53.1 | 64.0 of 130.0 | 91.0 s | 12 |
+| 2 | clear | 2 Drowned Bell-Captain | 125.3 of 130.0 | 0.0 (0.0% of the knight's whole health), 0 hits | 0.0, 0 hits | 0.0 | 125.3 | 130.0 of 130.0 | 47.6 s | 24 |
+| 2 | clear | 3 The Drowned Baron | 140.0 of 140.0 | 0.0 (0.0% of the knight's whole health), 0 hits | 0.0, 0 hits | 0.0 | 140.0 | 140.0 of 140.0 | 113.8 s | 32 |
+| 3 | clear | 1 Drowned Colossus | 76.4 of 130.0 | 13.3 (10.2% of the knight's whole health), 1 hits | 13.3, 1 hits | 0.0 | 65.8 | 72.7 of 130.0 | 47.7 s | 16 |
+| 3 | clear | 2 Drowned Bell-Captain | 130.0 of 130.0 | 27.8 (21.4% of the knight's whole health), 1 hits | 27.8, 1 hits | 0.0 | 102.2 | 108.8 of 130.0 | 35.6 s | 31 |
+| 3 | clear | 3 The Drowned Baron | 130.0 of 130.0 | 27.8 (21.4% of the knight's whole health), 1 hits | 27.8, 1 hits | 0.0 | 102.2 | 130.0 of 130.0 | 103.2 s | 39 |
+| 4 | clear | 1 Drowned Colossus | 116.0 of 130.0 | 13.3 (10.2% of the knight's whole health), 1 hits | 13.3, 1 hits | 0.0 | 114.8 | 116.3 of 130.0 | 67.9 s | 14 |
+| 4 | clear | 2 Drowned Bell-Captain | 130.0 of 130.0 | 0.0 (0.0% of the knight's whole health), 0 hits | 0.0, 0 hits | 0.0 | 130.0 | 130.0 of 130.0 | 33.2 s | 27 |
+| 4 | clear | 3 The Drowned Baron | 130.0 of 130.0 | 0.0 (0.0% of the knight's whole health), 0 hits | 0.0, 0 hits | 0.0 | 130.0 | 130.0 of 130.0 | 69.6 s | 40 |
+| 5 | clear | 1 Drowned Colossus | 115.1 of 130.0 | 80.9 (62.2% of the knight's whole health), 5 hits | 80.9, 5 hits | 0.0 | 71.6 | 72.7 of 130.0 | 102.3 s | 13 |
+| 5 | clear | 2 Drowned Bell-Captain | 119.7 of 130.0 | 13.3 (10.2% of the knight's whole health), 1 hits | 0.0, 0 hits | 13.3 | 116.7 | 130.0 of 130.0 | 64.0 s | 23 |
+| 5 | clear | 3 The Drowned Baron | 130.0 of 130.0 | 0.0 (0.0% of the knight's whole health), 0 hits | 0.0, 0 hits | 0.0 | 130.0 | 130.0 of 130.0 | 131.5 s | 37 |
+| 6 | clear | 1 Drowned Colossus | 130.0 of 130.0 | 26.6 (20.4% of the knight's whole health), 2 hits | 26.6, 2 hits | 0.0 | 114.8 | 118.5 of 130.0 | 64.7 s | 14 |
+| 6 | clear | 2 Drowned Bell-Captain | 130.0 of 130.0 | 26.6 (20.4% of the knight's whole health), 2 hits | 26.6, 2 hits | 0.0 | 103.5 | 112.1 of 130.0 | 58.4 s | 26 |
+| 6 | clear | 3 The Drowned Baron | 130.0 of 130.0 | 0.0 (0.0% of the knight's whole health), 0 hits | 0.0, 0 hits | 0.0 | 130.0 | 130.0 of 130.0 | 127.8 s | 37 |
+| 7 | clear | 1 Drowned Colossus | 130.0 of 130.0 | 0.0 (0.0% of the knight's whole health), 0 hits | 0.0, 0 hits | 0.0 | 130.0 | 130.0 of 130.0 | 127.0 s | 11 |
+| 7 | clear | 2 Drowned Bell-Captain | 130.0 of 130.0 | 55.5 (42.7% of the knight's whole health), 2 hits | 55.5, 2 hits | 0.0 | 81.1 | 86.7 of 130.0 | 63.4 s | 26 |
+| 7 | clear | 3 The Drowned Baron | 130.0 of 130.0 | 55.5 (42.7% of the knight's whole health), 2 hits | 55.5, 2 hits | 0.0 | 102.2 | 123.4 of 130.0 | 154.8 s | 35 |
+
+| Seed | Lost over the whole ride | In the three fights | On the field | Revives used | Health at the end | Level at the end |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 334.4 | 120.7 | 213.7 | 0 | 170.0 of 170.0 | 30 |
+| 1 | 262.2 | 27.8 | 234.5 | 0 | 130.0 of 130.0 | 42 |
+| 2 | 212.2 | 13.3 | 198.9 | 0 | 140.0 of 140.0 | 34 |
+| 3 | 291.0 | 68.8 | 222.2 | 0 | 130.0 of 130.0 | 44 |
+| 4 | 169.1 | 13.3 | 155.8 | 0 | 130.0 of 130.0 | 42 |
+| 5 | 271.7 | 94.1 | 177.5 | 0 | 130.0 of 130.0 | 38 |
+| 6 | 119.5 | 53.1 | 66.4 | 0 | 130.0 of 130.0 | 40 |
+| 7 | 260.8 | 111.0 | 149.7 | 0 | 123.4 of 130.0 | 38 |
+
+#### LA3.10, fight 1, Drowned Colossus: every attack of the boss, his hazards and his own bodies
+
+| Attack | Class | Hazards laid, 8 rides | Of them live when first seen (no tell seen) | Tell seen, shortest to longest | Beats said | Hits on him | Health taken | Rides it hit in |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Breaker Charge of enemy_la3_drowned_colossus | Heavy | 41 | 0 | 1.1 to 1.3 s | tell 41, strike 40, recovery with no hazard 40 | 1 | 27.8 | 1 of 8 |
+| Overhead Smash of enemy_la3_drowned_colossus | Heavy | 42 | 0 | 1.0 to 1.2 s | tell 42, strike 40, recovery with no hazard 40 | 1 | 27.8 | 1 of 8 |
+| Quake Stomp of enemy_la3_drowned_colossus | Hit | 39 | 0 | 1.0 to 1.2 s | tell 39, strike 39, recovery with no hazard 38 | 14 | 185.9 | 6 of 8 |
+| Twin Charge of enemy_la3_drowned_colossus | Heavy | 32 | 0 | 1.1 to 1.3 s | tell 32, strike 31, recovery with no hazard 29 | 0 | 0.0 | 0 of 8 |
+
+Hits of the boss, his hazards and his own bodies that came with no hazard seen before them: 0 of 16 (0.0 of 241.4 health): none.
+
+#### LA3.10, fight 2, Drowned Bell-Captain: every attack of the boss, his hazards and his own bodies
+
+| Attack | Class | Hazards laid, 8 rides | Of them live when first seen (no tell seen) | Tell seen, shortest to longest | Beats said | Hits on him | Health taken | Rides it hit in |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Call to Arms of enemy_la3_drowned_bell_captain |  | 0 | 0 | none | tell with no hazard 25, strike with no hazard 25, recovery with no hazard 25 | 0 | 0.0 | 0 of 8 |
+| Empty-Bank Clapper of enemy_la3_drowned_bell_captain |  | 0 | 0 | none | tell with no hazard 28 | 0 | 0.0 | 0 of 8 |
+| Muster Line of enemy_la3_drowned_bell_captain | Hit | 38 | 0 | 1.2 to 1.4 s | tell 38, strike 38, recovery with no hazard 18 | 4 | 53.1 | 2 of 8 |
+| Rallying Roar of enemy_la3_drowned_bell_captain |  | 0 | 0 | none | tell with no hazard 23, strike with no hazard 22, recovery with no hazard 21 | 0 | 0.0 | 0 of 8 |
+| Scimitar Reave of enemy_la3_drowned_bell_captain | Heavy | 15 | 0 | 0.9 to 1.1 s | tell 15, strike 15, recovery with no hazard 15 | 3 | 83.3 | 2 of 8 |
+
+Others that hit him in this fight: Shield Shove of enemy_la3_mire_troll 13.3 in 1 hits (1 of 8 rides).
+
+Hits of the boss, his hazards and his own bodies that came with no hazard seen before them: 0 of 7 (0.0 of 136.4 health): none.
+
+#### LA3.10, fight 3, The Drowned Baron: every attack of the boss, his hazards and his own bodies
+
+| Attack | Class | Hazards laid, 8 rides | Of them live when first seen (no tell seen) | Tell seen, shortest to longest | Beats said | Hits on him | Health taken | Rides it hit in |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Anchor Fall of enemy_la3_the_drowned_baron | Heavy | 60 | 0 | 1.4 to 1.6 s | tell 60, strike 58, recovery with no hazard 57 | 0 | 0.0 | 0 of 8 |
+| Bog Gates of enemy_la3_the_drowned_baron | Heavy | 28 | 0 | 1.4 to 1.4 s | tell 28, strike 28, recovery with no hazard 26 | 3 | 83.3 | 3 of 8 |
+| Empty Basin of enemy_la3_the_drowned_baron | Heavy | 99 | 0 | 1.4 to 1.4 s | tell 99, strike 96, recovery with no hazard 31 | 0 | 0.0 | 0 of 8 |
+| Mire Breath of enemy_la3_the_drowned_baron | Hit | 188 | 0 | 1.0 to 1.2 s | tell 188, strike 183, recovery with no hazard 93 | 0 | 0.0 | 0 of 8 |
+| The Toll Returns of enemy_la3_the_drowned_baron | Crushing | 28 | 0 | 1.6 to 1.6 s | tell 28, strike 52, recovery with no hazard 25 | 0 | 0.0 | 0 of 8 |
+| Undertow Mooring of enemy_la3_the_drowned_baron | Heavy | 544 | 0 | 1.4 to 1.4 s | tell 544, strike 514, recovery with no hazard 32 | 1 | 27.8 | 1 of 8 |
+
+Hits of the boss, his hazards and his own bodies that came with no hazard seen before them: 0 of 4 (0.0 of 111.0 health): none.
+
+### 6. What the stored records say without a ride (MEASURED by reading bots/records/, no ride)
+
+- LA3.8, data bfd6a73f, all six attempts: clears by attempt 1, 2, 6, 4, 4, 5 of 8, 22 of 48 rides; 18 of its 26 deaths ended with the wave clock held at 3:30, the first fight.
+- LA3.9, all seven attempts: clears by attempt 1, 4, 5, 2, 2, 6, 3 of 8, 23 of 56 rides; 14 of its 33 deaths came before any fight began.
+- LA3.10: one attempt, 8 of 8.
+- Gold banked before the first attempt: LA3.8 46,814; LA3.9 49,254; LA3.10 51,841.
+- The older ride of land 3 (Dec 10, data 13368c2d, bots/records/campaign-la3-13368c2d-2026-12-10.json): LA3.8 25 of 56 rides, LA3.9 27 of 96, LA3.10 21 of 24.
+- So what the first attempts show holds over the later attempts in kind: LA3.8 dies at its first fight, LA3.9 before it. The reader rode only the first attempts; the last harm of the later attempts is not read.
+
+### 7. UNKNOWN, and NOT RUN
+
+- UNKNOWN: why the Mire Trolls cost so much in the first fight of LA3.8 (how many stood, where, and how the rider moved among them: the reader counted harm, not bodies); why LA3.9's field before 3:30 costs more than LA3.8's; how much of LA3.10's lighter start the budget rule carries; whether a rider that read a wind-up would have cleared LA3.8 more often; how a player fares against the Baron; whether any PICK of the three boss files eases an attack.
+- NOT RUN: the later attempts of LA3.8 and LA3.9 through the reader; any ride with a number turned or a mark added; lands 4 to 8; the whole `npm test`; `tsc`; `node tools/skips.mjs --check`; `node tools/picks.mjs`. This record moves one file, this report; no test and no code moved.
+- No PICK is made in this record.
+
+### 8. The rows this sheet bears on (named to the keeper)
+
+- O3436 (land 3 does not meet the plan's line; cause UNKNOWN): sections 2 (a), (b), (c) are its measure; the cause stays UNKNOWN in the three places section 7 names.
+- O3437 (the test rider is blind to a wind-up with no mark): section 2 (d) is its size in LA3.8, LA3.9 and LA3.10.
+
 ## RIDERS-CE, Dec 12, 2026: the riders' own campaign of lands 2 and 3, ridden on 35c1fbed03aa02d103a072154c17961d0c152420 (data bfd6a73f, the mend of row O3326; 8 rides an attempt), IN agent/riders-haunch = 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa (5:48 PM MT)
 
 The lead's rb41 (2:23 PM: "Your campaign of land 2 stands") and rb42 (4:09 PM: "land 3 rides and pauses at a jobs end if the landing builder asks"). No code moved for it: the two records and their two rows of bots/README.md are all that sha adds over 35c1fbed03aa02d103a072154c17961d0c152420. The landing builder did not ask for a pause.
