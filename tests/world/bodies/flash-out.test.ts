@@ -300,4 +300,20 @@ describe('the walk on a tree with a makeable flash frame in it', () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  // THE HEADER'S WORD, ON A MADE CASE: "A file this folder's reader does not read (png.ts) is counted as makeable: the
+  // test never passes a frame it could not measure." The flash's file here is no picture at all, so the reader throws.
+  it('counts as makeable a flash whose file the reader does not read: no frame it could not measure is passed', () => {
+    const root = mkdtempSync(join(tmpdir(), 'dusk-flash-unread-'));
+    try {
+      const flash = `${FLASH.prefix}move-1`;
+      mkdirSync(join(root, 'assets-src/unread'), { recursive: true });
+      writeFileSync(join(root, 'assets-src/unread/part.json'), JSON.stringify({ part: 'unread', frames: [{ name: 'move-1', file: 'move-1.png' }, { name: flash, file: `${flash}.png` }] }));
+      writeFileSync(join(root, 'assets-src/unread/move-1.png'), png([[90, 60, 40, FULL]]));
+      writeFileSync(join(root, `assets-src/unread/${flash}.png`), 'no picture');
+      expect(walkSource(root, {}).map((f) => [f.part, f.makeable, f.kept])).toEqual([['unread', [flash], []]]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });
