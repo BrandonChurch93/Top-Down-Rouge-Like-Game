@@ -244,7 +244,9 @@ export function looseDrum(): BreakerSignature {
     // barrier off and the drum rolls in this signature's state. The knight, who rides faster than it rolls,
     // rides through a rolling drum, which neither stops nor hurts him and does not break on him. To undo:
     // keep the barrier and move it with the drum.
-    ctx.modules.field.lower?.(state, ctx, barrier.id);
+    // O3512 (the contract's R181, types.ts, BARRIER_ENDS: 'moved', "a lying drum pushed, that rolls on"):
+    // nothing ended, so the end's word is 'moved' and no ending is shown where the drum lay.
+    ctx.modules.field.lower?.(state, ctx, barrier.id, 'moved');
     delete drum.solid;
     drum.way = way;
     drum.shown = true;
@@ -356,7 +358,12 @@ export function looseDrum(): BreakerSignature {
         own.armed = false;
         own.hit = false;
       },
-      // What the boss made leaves the field with it (ENEMIES-bosses.md l.111): the drums too.
+      // The fight is over: the lying drums leave the field with their Titan.
+      // THAT they leave is the plan's: ENEMIES-bosses.md l.161, "When a boss dies, everything it made is
+      // cleared at once" (l.111 speaks of HELPERS alone). O3512, the WORD of that end: "cleared" is no
+      // sinking and no break, and the Titan's death, l.46, names the column's drums and no end of a drum
+      // that lies: so no word is said and the end is told 'lowered' (R181's default; no pick). Clause (D) of
+      // tests/sim/boss/breaker-carried-solid-moved.test.ts holds it.
       over(state, ctx, fight) {
         const own = looseDrumOwn(fight);
         for (const drum of own.drums) if (drum.solid !== undefined && state.clock.tick < drum.until) ctx.modules.field.lower?.(state, ctx, drum.solid);

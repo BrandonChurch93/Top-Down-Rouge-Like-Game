@@ -7,7 +7,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
-import { firstHit, fliersSolids, LAID_STATUSES, leftOf, passerOf, SHOWN_STATUSES, solidsOf, stopsGround, wayForward } from '../contract/index';
+import { committedNow, firstHit, fliersSolids, LAID_STATUSES, leftOf, passerOf, SHOWN_STATUSES, solidsOf, stopsGround, wayForward } from '../contract/index';
 import type {
   AnyShape, Ctx, DataId, Derived, Enemy, EnemyHit, Json, JsonObject, LaidStatus, ShownStatus, Slot, Solid, SolidHit, State, Tick, Vec,
   WeaponBeat, WeaponShape,
@@ -1223,15 +1223,15 @@ function dying(state: State, e: Enemy): boolean {
 }
 
 /**
- * True while a hard body has a committed hostile tell or strike (LR67, BALANCE-build.md l.96; LEAD-RULINGS.md
- * l.93). The lead's ruling of Dec 11, 2026, 12:41 PM MT, point (1), row O3162: a hazard of its own that is in
- * its tell or live (his ruling of Dec 2, 2026, 7:44 PM MT) OR its act says tell or strike (EnemyAct.state),
- * whether or not a danger mark is drawn (the Skull-Banner Warchief's Roar draws none). Point (4): a pose of
- * its fight that takes the slow counts as committed (`FREEZE_POSES`).
+ * True while a hard body has a committed hostile tell or strike (LR67, BALANCE-build.md l.96; LEAD-RULINGS.md l.93). ONE OF THREE, by the lead's lb240q (1) of Dec 13, 2026, 6:26 AM MT:
+ * its act says tell or strike (EnemyAct.state; his wb81 (1) of Dec 11, 2026, 12:41 PM MT), whether or not a danger mark is drawn (the Skull-Banner Warchief's Roar draws none); OR the pose
+ * of its fight is a word of the exported list that takes the slow (`FREEZE_POSES`; his wb81 (4), wb82 and wb83 (2)); OR the contract's one way to the fight's word says yes, `committedNow`
+ * of src/sim/contract/state.ts (his ct77 (3) of Dec 10, 2026, 5:43 PM MT, and ct81), whose own words say what it reads; the frame keeps no reading of the hazards of its own.
+ * PICK (ground: the lead's ct81, wb81 and wb82, as his lb240q (1) lays them on one another; the rulings met in one join, Dec 13, 2026): the three are joined by OR, so a fight's no lifts none of them. To undo: the first line of the body.
  */
-function committed(state: State, e: Enemy): boolean {
+function committed(state: State, ctx: Ctx, e: Enemy): boolean {
   if (e.act?.state === 'tell' || e.act?.state === 'strike' || poseTakes(state, e) === 'slow') return true;
-  return state.hazards.some((h) => h.ownerId === e.id && h.owner === e.owner && (h.phase === 'tell' || h.phase === 'live'));
+  return committedNow(state, ctx, e);
 }
 
 /**
@@ -1250,7 +1250,7 @@ export function freeze(f: Clock, e: Enemy, control?: Control): void {
   s.chill = [];
   delete s.chillShare;
   s.freezeImmuneUntil = until + f.ctx.ticks(num('status_freeze_immunity_s'));
-  if (hardBody(e) && committed(f.state, e)) {
+  if (hardBody(e) && committed(f.state, f.ctx, e)) {
     slow(f, e, num('hard_body_control_slow'), until);
     return;
   }
@@ -1276,7 +1276,7 @@ function thawCommitted(state: State, ctx: Ctx, e: Enemy, s: StatusBag): void {
   // Called once the turn has taken off a Freeze that ended: one that stands here runs past this tick.
   if (thaw === undefined || !hardBody(e)) return;
   const dies = dying(state, e);
-  if (!dies && !committed(state, e)) return;
+  if (!dies && !committed(state, ctx, e)) return;
   delete s.frozenUntil;
   if (e.stunUntil === thaw) e.stunUntil = now;
   if (!dies) slow({ now, ctx, state }, e, num('hard_body_control_slow'), thaw);

@@ -1,6 +1,7 @@
 // The binder of the boss warning: the name of the fight that is coming, in capitals, and its kind word, over
 // the HUD, and the pulse of its red edge. It also holds what the two boss screens share (the boss bar's binder reads it from here): which
 // fight of the level the state is at, its shown name and its kind. See src/ui/bind.ts for a binder's shape.
+import { cos, sin } from '../../core/math';
 import { buildData, optionOn, stepHz, ticksOf } from '../../sim/contract/index';
 import type { LevelFight, State } from '../../sim/contract/index';
 import { levels } from '../../data/index';
@@ -9,6 +10,8 @@ import { bindHud, byKey, each, named, setVars } from '../bind';
 import type { Binder } from '../bind';
 import { edgeBands } from '../compose';
 import type { LayoutElement } from '../layouts';
+import { designBox } from '../window-rule';
+import type { Family } from '../window-rule';
 import { words } from '../words';
 
 export const screens = ['boss_warning'] as const;
@@ -133,7 +136,86 @@ export function pulseEdge(elements: LayoutElement[], state: State, flashing: str
 /** How the composed warning names its sample of the arena ring (and the shade under it). */
 const ARENA_RING = 'faint arena ring';
 
-export const bind: Binder = (elements, { state, flashing }) => {
+/** The name every boss's edge marker begins with (src/ui/edge-marker.ts, FORM); the side it stands on is the word after the comma. */
+const EDGE_MARKER = 'boss edge marker';
+/** The four sides of the window, in the order of the guide arrow's quarter turns (src/ui/edge-marker.ts, TURNS). */
+export const ENTRY_SIDES = ['top', 'right', 'bottom', 'left'] as const;
+export type EntrySide = (typeof ENTRY_SIDES)[number];
+const HALF = 2;
+const QUARTER = 90; // degrees: a unit of the turn
+
+/**
+ * The side of the window an entry angle points to (src/sim/contract/types.ts, BossRing.gate: "an angle in
+ * radians from the ring's centre as a sector's `dir`"): the side its greater part points to, down the screen
+ * being the bottom. A boss's own frame tells the right or the left alone; a lord's gate may stand anywhere.
+ */
+export function entrySide(gate: number): EntrySide {
+  const dx = cos(gate);
+  const dy = sin(gate);
+  if (Math.abs(dx) >= Math.abs(dy)) return dx >= 0 ? 'right' : 'left';
+  return dy >= 0 ? 'bottom' : 'top';
+}
+
+/** The side a composed marker's name tells (`boss edge marker, right`); the right where it tells none. */
+function namedSide(name: string): EntrySide {
+  const word = name.slice(name.indexOf(',') + 1).trim();
+  return ENTRY_SIDES.find((side) => side === word) ?? 'right';
+}
+
+/**
+ * The composed marker shown on the side the boss rides in by (row O3030; game-plan/SCREENS-run.md l.16, l.943,
+ * "an always-on entry-edge directional marker showing where the boss will ride in"; LR83; ENEMIES-bosses.md
+ * l.79). The composed marker stands on one side (the right), as far from the design box's edge as it was
+ * composed; here it is named for `side`, pinned on it and turned to it by quarter turns, as
+ * src/ui/edge-marker.ts `place` turns a fight's marker: every part goes round the marker's middle, the guide
+ * arrow alone is turned, the mark stays upright. On the side across it keeps its place along the edge and its
+ * distance from it.
+ * PICK (no line says where on a side the warning's marker stands, and the composed files hold the right side
+ * alone): on the top and the bottom it stands at the middle of the side, as far from the edge as composed; on
+ * the top under the lowest piece of the top's own (the banner), that it lies on nothing. To undo: `along` and
+ * `under` below.
+ */
+export function markEntry(elements: LayoutElement[], side: EntrySide, family: Family): void {
+  const marker = elements.find((el) => el.name.startsWith(EDGE_MARKER)) ?? null;
+  if (marker === null || marker.box === undefined) return;
+  const from = namedSide(marker.name);
+  const turns = (ENTRY_SIDES.indexOf(side) - ENTRY_SIDES.indexOf(from) + ENTRY_SIDES.length) % ENTRY_SIDES.length;
+  marker.name = `${EDGE_MARKER}, ${side}`;
+  marker.hidden = false;
+  if (turns === 0) return;
+  const design = designBox(family);
+  const [x, y, w, h] = marker.box as [number, number, number, number];
+  const right = design.x + design.width;
+  const bottom = design.y + design.height;
+  // How far the composed marker's outer side stands from the design box's edge.
+  const off = from === 'right' ? right - (x + w) : from === 'left' ? x - design.x : from === 'bottom' ? bottom - (y + h) : y - design.y;
+  const lying = turns % HALF === 1;
+  const [mw, mh] = lying ? [h, w] : [w, h];
+  const upright = side === 'left' || side === 'right';
+  // Along its side: where it was composed, on the side across; the middle of the side after a quarter turn.
+  const along = lying ? (upright ? design.y + (design.height - mh) / HALF : design.x + (design.width - mw) / HALF) : upright ? y : x;
+  // The top's own pieces over the marker's place: the marker stands under the lowest of them.
+  const under = side !== 'top' ? design.y : elements
+    .filter((el) => el !== marker && el.hidden !== true && el.pin === 'top' && el.box !== undefined && el.box[0]! < along + mw && el.box[0]! + el.box[2]! > along)
+    .reduce((low, el) => Math.max(low, el.box![1]! + el.box![3]!), design.y);
+  marker.pin = side;
+  marker.box = side === 'left' ? [design.x + off, along, mw, mh]
+    : side === 'right' ? [right - off - mw, along, mw, mh]
+      : side === 'top' ? [along, under + off, mw, mh]
+        : [along, bottom - off - mh, mw, mh];
+  for (const child of marker.children ?? []) {
+    const [cx, cy, cw, ch] = (child.box ?? [0, 0, 0, 0]) as [number, number, number, number];
+    let dx = cx + cw / HALF - w / HALF;
+    let dy = cy + ch / HALF - h / HALF;
+    for (let i = 0; i < turns; i++) [dx, dy] = [-dy, dx];
+    const whole = cw === w && ch === h;
+    const [kw, kh] = whole && lying ? [ch, cw] : [cw, ch];
+    child.box = [mw / HALF + dx - kw / HALF, mh / HALF + dy - kh / HALF, kw, kh];
+    if (child.icon !== undefined || (whole && child.part !== undefined)) child.rotate = ((child.rotate ?? 0) + turns * QUARTER) % (ENTRY_SIDES.length * QUARTER);
+  }
+}
+
+export const bind: Binder = (elements, { state, flashing, file }) => {
   if (state === null) return;
   hudKeys(elements);
   bindHud(elements, state);
@@ -143,10 +225,12 @@ export const bind: Binder = (elements, { state, flashing }) => {
   setVars(elements, 'run.boss.name_banner', { boss: bossName(state, fight).toUpperCase() });
   const kind = named(elements, 'boss kind') ?? byKey(elements, 'run.boss.kind_giant')[0] ?? byKey(elements, 'run.boss.kind_boss')[0] ?? null;
   if (kind !== null) kind.text_key = kindKey(fight);
-  // The edge marker points to the side the boss comes from. PICK (src/sim/contract/types.ts, BossFight:
-  // during the warning enemyId is -1 and no side is told): the sample's marker would name a side the rules
-  // did not choose, so it is left out until the contract tells the side.
-  for (const el of elements) if (el.name.startsWith('boss edge marker')) el.hidden = true;
+  // The edge marker points to the side the boss comes from: the side the contract tells (BossRing.gate, from
+  // the warning's first tick). Where no side is told (no ring, or a ring with no gate) the sample's marker
+  // would name a side the rules did not choose, so it is left out.
+  for (const el of elements) if (el.name.startsWith(EDGE_MARKER)) el.hidden = true;
+  const gate = state.boss?.ring?.gate;
+  if (gate !== undefined) markEntry(elements, entrySide(gate), file.shape);
   // The sample's faint arena ring (the preview of where the ring will stand, round the knight, LR29) is the
   // field's to draw, on the ground in L: laid here it would be an oval at the window's middle in window units.
   for (const el of elements) if (el.name.startsWith(ARENA_RING)) el.hidden = true;

@@ -1,7 +1,7 @@
 // S3, the weapons (work/PHASE-1-MAP.md, 3.1): the starter into the build, each carried weapon's tick in
 // step 7, the stat order, the recipes. One file a weapon (registry.ts); the shared frame is frame.ts.
 import type { Ctx, Recipe, Slot, State, WeaponsModule } from '../contract/index';
-import { endDots, freezeFrom, openBooks, openShapes, openSmites, showStatuses, takeKills, tickStatuses, writeShapes } from './frame';
+import { endDots, freezeFrom, openBooks, openShapes, openSmites, rotOn, showStatuses, takeKills, tickStatuses, writeShapes } from './frame';
 import { dotGate, tickMutations } from './mutation';
 import type { Fire } from './frame';
 import { applyRecipe, readyRecipes, updateMutation } from './recipes';
@@ -82,6 +82,16 @@ export const weapons: WeaponsModule = {
     const e = state.enemies.find((b) => b.id === enemyId);
     // A body that is gone or unknown is passed by (the row's words).
     if (e && !e.gone) endDots(e);
+  },
+
+  /**
+   * The strongest unexpired bonus of Rot on one body now (the contract's WeaponsModule.rot; BALANCE-build.md
+   * l.90; frame.ts, rotOn): the status bag is the weapons'. 0 for a body with no Rot, gone or unknown. A read
+   * alone: it lays no bonus and no cap (the asker does, l.124).
+   */
+  rot(state, _ctx, enemyId) {
+    const e = state.enemies.find((b) => b.id === enemyId);
+    return e && !e.gone ? rotOn(state, e) : 0;
   },
 
   readyRecipes,

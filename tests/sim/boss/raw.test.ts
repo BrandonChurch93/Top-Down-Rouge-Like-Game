@@ -10,7 +10,7 @@
 // Each ride then goes on for a span of the test's own, and every mark that hurts laid in it is judged too.
 // No number of the game is typed here: the factors are read through the data's view of the plan's table.
 import { describe, expect, it, vi } from 'vitest';
-import { landMult, levels } from '../../../src/data/index';
+import { landMult, levels, views } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
 import { FRAME } from '../../../src/sim/boss/index';
 import type { DamageClass, Hazard, LevelId } from '../../../src/sim/contract/index';
@@ -47,8 +47,8 @@ const BESIDE_RADII = 2;
 /** How long a ride goes on after its first mark that hurts, in seconds of the game's clock: the test's own span, no number of the game. */
 const RIDE_ON_S = 20;
 
-/** What a mark that hurts was when it was first seen: the hazard's own words, kept (the hazard itself moves on). */
-interface Mark { attack: string; class: DamageClass; raw: number }
+/** What a mark that hurts was when it was first seen: the hazard's own words, kept (the hazard itself moves on), and the tick of the ride it was first seen on. */
+interface Mark { attack: string; class: DamageClass; raw: number; at: number }
 
 /**
  * The marks of the boss's that hurt, each once, in the order laid: from the fight's start to its first, and
@@ -63,7 +63,7 @@ function strikes(f: BossFixture, beside = false): Mark[] {
     for (const h of f.state.hazards) {
       if (h.owner !== 'boss' || h.effect !== undefined || h.raw === undefined || marks.has(h.id)) continue;
       if (marks.size === 0) end = i + f.ctx.ticks(RIDE_ON_S);
-      marks.set(h.id, { attack: h.attack, class: h.class, raw: h.raw });
+      marks.set(h.id, { attack: h.attack, class: h.class, raw: h.raw, at: i });
     }
     if (f.state.boss === null) break;
     if (beside) rideRound(f, bossBody(f).radius * BESIDE_RADII, 0);
@@ -100,6 +100,7 @@ describe("a boss's strike before armour", () => {
       let struck = 0;
       let chased = 0;
       let marks = 0;
+      let later = 0;
       const attacks = new Set<string>();
       for (const x of FIGHTS.filter((y) => y.land === land.number)) {
         const f = bossFixture({ level: x.level });
@@ -126,6 +127,8 @@ describe("a boss's strike before armour", () => {
         }
         for (const h of laid) {
           marks += 1;
+          // Laid after the tick of the ride's first mark: only a ride that went on sees it.
+          if (h.at > laid[0]!.at) later += 1;
           attacks.add(h.attack);
           const want = stepped(f, h.class) * factor;
           if (!same(h.raw, want)) faults.push(`${x.level} ${x.who}: ${h.attack} ${h.class} raw ${h.raw}, the plan's ${want}`);
@@ -136,8 +139,11 @@ describe("a boss's strike before armour", () => {
       expect(struck + struck).toBeGreaterThan(fights);
       // Every fight is judged by a mark it laid: on the rider who stands, or on the one at its side.
       expect(struck + chased).toBe(fights);
-      // The ride went on: more marks were judged than fights, of more than one attack.
+      // More marks were judged than fights, of more than one attack.
       expect(marks).toBeGreaterThan(fights);
+      expect(attacks.size).toBeGreaterThan(1);
+      // The ride went on (RIDE_ON_S): more marks than fights were laid after the tick of a ride's first.
+      expect(later).toBeGreaterThan(fights);
       seen.push(`land ${land.number}: ${fights} fights, ${struck} judged on a rider who stands, ${chased} on one at the boss's side, ${marks} marks of ${attacks.size} attacks`);
       expect(faults, faults.join('\n')).toEqual([]);
     });
@@ -157,12 +163,21 @@ describe("a boss's strike before armour", () => {
     const first = FIGHTS.find((x) => x.lordLevel)!;
     // Land 1's lord level is the row's own exception (LR58): its middle bosses strike harder than the steps alone.
     expect(landMult('lord_hit_land_mult', first.land)).toBeGreaterThan(none);
+    // Which lands the plan's sentence names ("Lands 1 to 3") is read from the data's view of it, not typed.
+    const early = views.landMults.earlyLands;
+    let tabled = 0;
     for (const land of levels) {
       const plain = landMult('boss_hit_land_mult', land.number);
-      if (plain === none) continue;
+      if (land.number >= early.from && land.number <= early.to) {
+        expect(plain, `land ${land.number}: none on levels 1 to 9`).toBe(none);
+        continue;
+      }
+      tabled += 1;
       expect(plain, `land ${land.number}`).toBeGreaterThan(none);
       expect(landMult('lord_hit_land_mult', land.number), `land ${land.number}, the lord's level`).toBeGreaterThan(none);
     }
+    // Some land stands in the plan's table: the two expects above were asked.
+    expect(tabled).toBeGreaterThan(0);
     // The red control of the loop above: a strike that left the factor out is told from one that carries it.
     const hard = FIGHTS.find((x) => landMult(x.lordLevel ? 'lord_hit_land_mult' : 'boss_hit_land_mult', x.land) !== none)!;
     const f = bossFixture({ level: hard.level });

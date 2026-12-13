@@ -2,6 +2,9 @@
 // is lawful (7 d): each place of yours that scales with a share takes a test at 0, or one line why 0 cannot
 // reach it"). The places of the boss's own files that scale with a share, each with its test or its line:
 //  - a body's speed share (Enemy.slowMult) in the walk: tests/sim/boss/rooted.test.ts.
+//  - the same share in the ground a boss gives (index.ts, giveGround): toward the ring's middle,
+//    tests/sim/boss/still-knight.test.ts ("a rooted one gives none"); away from the rider behind a solid's
+//    cut, tests/sim/boss/giant-lunge-short-lane.test.ts ("so refused with its slow whole").
 //  - the share of a strike's time a band has grown to (index.ts, the live tick of the Quake, the Bulwark Slam
 //    and the Warcry): (tick - from + 1) over the strike's ticks, and the live tick is never before `from`, so
 //    its top is 1 or more: 0 cannot reach it.

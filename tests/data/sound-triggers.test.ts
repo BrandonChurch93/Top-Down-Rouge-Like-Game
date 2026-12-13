@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { SOUND_KEY_ANY, SOUND_KEY_JOIN, catalogue, cueNumberHas, soundCues, soundCueIsLoose, soundEnds, soundTrigger, soundTriggerLines, soundTriggers } from '../../src/data/index';
+import { SOUND_KEY_ANY, SOUND_KEY_JOIN, catalogue, cueNumber, cueNumberHas, soundCues, soundCueIsLoose, soundEnds, soundTrigger, soundTriggerLines, soundTriggers } from '../../src/data/index';
 import type { CueNumberCue } from '../../src/data/index';
 import provenance from '../../src/data/provenance/sound-triggers.json';
 import views from '../../src/data/views.json';
@@ -263,6 +263,7 @@ describe('the sound triggers', () => {
   // math's builder); the lines are hand rows of pipeline/sound-triggers.where.tsv. The cues are named here by the
   // keeper's rows; every key is read from the plan's row and the made data.
   const ALSO_AT_A_MOMENT_OF_ITS_OWN: readonly { row: string; id: string; beat: string }[] = [
+    { row: 'O3278', id: 'B281', beat: 'tell' },
   ];
   it.each(ALSO_AT_A_MOMENT_OF_ITS_OWN)('starts the boss cue $id at the $beat of the card its row names first and, beside it, at a moment of its own told by the cue (row $row)', ({ id, beat }) => {
     const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
@@ -288,6 +289,8 @@ describe('the sound triggers', () => {
   // The plan writes the same moment in a second way, "the second tell of B4 Twin Charge" (the Ogre's maul whirl,
   // B019: the tell between the two runs; the keeper's row O3293, the bosses' builder's ask).
   const AT_ONE_LANE_OF_A_CARD: readonly { row: string; id: string }[] = [
+    { row: 'O3278', id: 'B288' },
+    { row: 'O3293', id: 'B019' },
   ];
   it.each(AT_ONE_LANE_OF_A_CARD)('starts the boss cue $id, whose row names one lane of a card, at that moment told by the cue and at no beat of the card (row $row)', ({ id }) => {
     const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
@@ -311,6 +314,9 @@ describe('the sound triggers', () => {
   // (tell) of G2") is RULED once a Chain, at the first lane's tell (the lead, Dec 12, 2026, 12:29 AM MT, pb83 (4);
   // game-plan/ENEMIES-bosses.md, card G2; game-plan/SOUND.md, the cue's row).
   const ONCE_A_CHAIN: readonly { row: string; id: string }[] = [
+    { row: 'O3281', id: 'B344' },
+    { row: 'O3281', id: 'B441' },
+    { row: 'pb83 (4)', id: 'B069' },
   ];
   it.each(ONCE_A_CHAIN)('asks the cue $id of a Pounce Chain\'s Tell at a moment told by the cue, once for each of its bodies, and at no beat of the card (row $row)', ({ id }) => {
     const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
@@ -341,7 +347,7 @@ describe('the sound triggers', () => {
   // The simulation tells the landing by the cue, and the cue holds that one line and no beat of the card; the bound
   // of the same body stays at the strike's beat. The cues are named here by the keeper's row; the body is read
   // from the cue's own name and the catalogue.
-  const AT_A_LUNGES_END: readonly { row: string; id: string; bound: string }[] = [];
+  const AT_A_LUNGES_END: readonly { row: string; id: string; bound: string }[] = [{ row: 'O3298', id: 'B346', bound: 'B345' }];
   it.each(AT_A_LUNGES_END)('asks the landing sound $id of a Pounce Chain\'s lunge at a moment told by the cue and at no beat of the card, and the bound $bound at the strike (row $row)', ({ id, bound }) => {
     const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
     expect(cue[id]!.plays_when, id).toMatch(/^landing or hit of G2\b/);
@@ -379,11 +385,36 @@ describe('the sound triggers', () => {
   // squeak and the Herald's crack are said by the role's entry at their keys too (the same builder, 2:26 AM MT).
   const BODY = '<body>';
   const ALSO_AT_ITS_ENTRY_KEY: readonly { row: string; id: string; stands: readonly string[]; card?: string }[] = [
+    { row: 'O3318', id: 'B345', stands: ['attackBeat', BODY, 'Pounce Chain', 'strike'] },
     { row: 'O3318', id: 'B292', stands: ['attackBeat', BODY, 'Follow Her Through', 'tell'] },
     { row: 'O3318', id: 'B293', stands: ['attackBeat', BODY, 'Fall Back', 'strike'] },
     { row: 'O3318', id: 'B430', stands: ['bossBeat', SOUND_KEY_ANY, 'coins'], card: 'LA7|Hob Horse-Thief' },
     { row: 'O3318', id: 'B315', stands: ['attackBeat', BODY, 'Rookery Call', 'strike'] },
     { row: 'O3318', id: 'B323', stands: ['attackBeat', BODY, 'Call to Arms', 'tell'] },
+    // Land 1's two giants, the first a new save meets: the Giant Boar Raider's snort and his cleaver on the shield,
+    // the Giant Gargoyle Hound's landing (the keeper's row O3332; the bosses' builder's red test on the real loop,
+    // tests/sim/boss/giant-entry-key-sounds-first-land.test.ts, Dec 12, 2026, 3:21 AM MT). The snort's own row names
+    // its entry key; the other two have theirs from the map (tests/data/cue-entry-keys.test.ts).
+    { row: 'O3332', id: 'B064', stands: ['attackBeat', BODY, 'Warcry Rally', 'recovery'] },
+    { row: 'O3332', id: 'B065', stands: ['attackBeat', BODY, 'Warcry Rally', 'tell'] },
+    { row: 'O3332', id: 'B071', stands: ['attackBeat', BODY, 'Pounce Chain', 'strike'] },
+    // Land 5's Avalanche Ettin: the roar of its two heads. The plan's row names two places, the pose of its entry
+    // and the held last tell of an attack; the tell's line stays and the entry is heard at its key (the keeper's
+    // row O3351; the lead's bb97 (c) to the bosses' builder, Dec 12, 2026, 6:11 AM MT: "each row is held to its own
+    // words in the plan"; the bosses' builder's red test agent/boss_builder-entry-keys-all).
+    { row: 'O3351', id: 'B219', stands: ['attackBeat', BODY, 'Quake Stomp', 'tell'] },
+    // Seven cues of six giants and a boss whose row of the sound list names a tell or a strike and no key, while
+    // the plan's map of the shared entry sound gives each a key of the body's entry. The plan's own word governs
+    // both (game-plan/SOUND.md, the part on the entry of a boss or giant; the lead's bb98 to the bosses' builder,
+    // Dec 12, 2026, 6:20 AM MT: "cured like B219: the key added, the tells pairing kept"). The key of each is read
+    // from the map (tests/data/cue-entry-keys.test.ts).
+    { row: 'O3351', id: 'B563', stands: ['attackBeat', BODY, 'Giant Hook', 'tell'] },
+    { row: 'O3351', id: 'B122', stands: ['attackBeat', BODY, 'Breaker Charge', 'tell'] },
+    { row: 'O3351', id: 'B246', stands: ['attackBeat', BODY, 'Wall Breaker', 'tell'] },
+    { row: 'O3351', id: 'B275', stands: ['attackBeat', BODY, 'Wall Breaker', 'tell'] },
+    { row: 'O3351', id: 'B414', stands: ['attackBeat', BODY, 'Pounce Chain', 'tell'] },
+    { row: 'O3351', id: 'B417', stands: ['attackBeat', BODY, 'Pounce Chain', 'strike'] },
+    { row: 'O3351', id: 'B420', stands: ['attackBeat', BODY, 'Wall Breaker', 'tell'] },
   ];
   it.each(ALSO_AT_ITS_ENTRY_KEY)('asks the cue $id at the line it had and also at a moment told by the cue, for the one body, where the plan gives it an entry key (row $row)', ({ id, stands, card }) => {
     const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
@@ -405,6 +436,74 @@ describe('the sound triggers', () => {
       `bossBeat ${[body!, id].join(SOUND_KEY_JOIN)}`,
     ]);
     expect(prov.cues[id]!.whereLines?.length, `${id}: its two hand rows`).toBe(2);
+  }, READS_MADE_DATA_MS);
+
+  // A giant's cue whose whole row is its entry key ("Entry key 2"). RULED by the plan (the lead, pb85 (2), Dec 12,
+  // 2026, 3:37 AM MT; game-plan/SOUND.md, the rows of the two cues): a player hears it on the first step of its own
+  // entry key, counted from the step the ring locks, not on the ring's locking itself. So the cue holds one line, a
+  // moment told by the cue for its body, and no line at the ring's locking; the simulation says the moment at the
+  // key the view of the cues' numbers holds. The second place the plan's row of B612 names is a proposal of the
+  // plan and is not built. The cues are named here by the ruling; the body is read from the cue's name.
+  const AT_ITS_ENTRY_KEY_ONLY: readonly { row: string; id: string }[] = [
+    { row: 'pb85 (2)', id: 'B340' },
+    { row: 'pb85 (2)', id: 'B612' },
+  ];
+  it.each(AT_ITS_ENTRY_KEY_ONLY)('starts the giant\'s cue $id, whose row is its entry key, at a moment told by the cue and not at the ring\'s locking ($row)', ({ id }) => {
+    const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
+    expect(cue[id]!.plays_when, `${id}: its row opens on its entry key`).toMatch(/^Entry key \d+\b/);
+    expect(cueNumberHas(id as CueNumberCue, 'entryKey'), `${id}: an entry key in the view of the cues' numbers`).toBe(true);
+    const own = /^(.+?) \((LA\d+)\): /.exec(cue[id]!.name);
+    expect(own, `${id}: the body of the cue's name`).not.toBeNull();
+    const ids = new Map<string, string>();
+    for (const [group, of] of Object.entries(catalogue)) {
+      const land = /^Bestiary \/ LA(\d+):/.exec(group);
+      if (land) for (const body of of.order) ids.set(`LA${land[1]!}|${of.items[body]!['Shown name']!.raw}`, body);
+    }
+    const body = ids.get(`${own![2]!}|${own![1]!}`);
+    expect(body, `${id}: ${own![1]!} in the catalogue`).toBeDefined();
+    const lines = soundTriggerLines(id);
+    expect(lines.map((l) => `${l.trigger} ${l.key}`), id).toEqual([`bossBeat ${[body!, id].join(SOUND_KEY_JOIN)}`]);
+    expect(prov.cues[id]!.whereLines?.length, `${id}: its hand row`).toBe(1);
+  }, READS_MADE_DATA_MS);
+
+  // A cue of a boss's or giant's entry that the data asked a key early: at the ring's locking, or when the body is
+  // set down. RULED as the keeper's row O3332 (the lead's bb97 (c) to the bosses' builder, Dec 12, 2026, 6:11 AM
+  // MT: "Where the plans row names a key of the entry, the sound is heard on the first step of that key and the
+  // DATA is cured"; "B353 and B696, a key early: cured to the key their row names"). So each holds one line, a
+  // moment told by the cue for its body, and nothing earlier; the simulation says the moment at the key the view
+  // of the cues' numbers holds. Where the key stands is said beside each: in the cue's own row of the sound list,
+  // read again here from that row, or in the plan's map of the shared entry sound (tests/data/cue-entry-keys.test.ts
+  // reads that one again). The Giant Blackthorn Knight's glaive is the lead's WORKING PICK, marked, for the first
+  // listening stop: its row says UNKNOWN and then that the glaive moves only at a key of the entry, and the pick
+  // is the first step of that key; the plan's file is not touched.
+  // The cues are named here by the keeper's row; the body is read from the cue's name.
+  const AT_ITS_ENTRY_KEY_NOT_EARLIER: readonly { row: string; id: string; key: 'its row' | 'the map'; pick?: true }[] = [
+    { row: 'O3351', id: 'B696', key: 'its row' },
+    { row: 'O3351', id: 'B353', key: 'the map' },
+    { row: 'O3351', id: 'B613', key: 'its row', pick: true },
+  ];
+  it.each(AT_ITS_ENTRY_KEY_NOT_EARLIER)('starts the cue $id at a moment told by the cue on its entry key, which $key names, and at nothing earlier (row $row)', ({ id, key, pick }) => {
+    const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
+    expect(cueNumberHas(id as CueNumberCue, 'entryKey'), `${id}: an entry key in the view of the cues' numbers`).toBe(true);
+    const written = /\bentry key (\d+)\b/i.exec(cue[id]!.plays_when);
+    if (key === 'its row') {
+      expect(written, `${id}: its own row names a key of the entry`).not.toBeNull();
+      expect(cueNumber(id as CueNumberCue, 'entryKey'), `${id}: the key its own row names`).toBe(Number(written![1]));
+    } else expect(written, `${id}: its own row names no key of the entry`).toBeNull();
+    const own = /^(.+?) \((LA\d+)\): /.exec(cue[id]!.name);
+    expect(own, `${id}: the body of the cue's name`).not.toBeNull();
+    const ids = new Map<string, string>();
+    for (const [group, of] of Object.entries(catalogue)) {
+      const land = /^Bestiary \/ LA(\d+):/.exec(group);
+      if (land) for (const body of of.order) ids.set(`LA${land[1]!}|${of.items[body]!['Shown name']!.raw}`, body);
+    }
+    const body = ids.get(`${own![2]!}|${own![1]!}`);
+    expect(body, `${id}: ${own![1]!} in the catalogue`).toBeDefined();
+    const lines = soundTriggerLines(id);
+    expect(lines.map((l) => `${l.trigger} ${l.key}`), id).toEqual([`bossBeat ${[body!, id].join(SOUND_KEY_JOIN)}`]);
+    // The pick's line stood before the pick, read from the row's own words by the reader's rule: no hand row.
+    if (pick) expect(prov.cues[id]!.whereLines, `${id}: no hand row`).toBeUndefined();
+    else expect(prov.cues[id]!.whereLines?.length, `${id}: its hand row`).toBe(1);
   }, READS_MADE_DATA_MS);
 
   // The shared sound of a boss or giant that comes in through its land's ring wall. The plan gives it to "a body
@@ -441,15 +540,7 @@ describe('the sound triggers', () => {
   // before those rows; a body is read from the cue's own name and the catalogue, a family's bodies from the
   // members of the plan's map, in the map's order.
   const HELD_UNTIL_ITS_MOMENT_IS_SAID: readonly { row: string; id: string; held: readonly (readonly [string, string])[] }[] = [
-    { row: 'O3293', id: 'B019', held: [['Twin Charge', 'tell']] },
-    { row: 'pb83 (4)', id: 'B069', held: [['Pounce Chain', 'tell']] },
-    { row: 'O3278', id: 'B281', held: [['Breaker Charge', 'tell'], ['Twin Charge', 'tell']] },
     { row: 'O3277', id: 'B283', held: [['Overhead Smash', 'strike']] },
-    { row: 'O3278', id: 'B288', held: [['Twin Charge', 'tell']] },
-    { row: 'O3281', id: 'B344', held: [['Pounce Chain', 'tell']] },
-    { row: 'O3318', id: 'B345', held: [['Pounce Chain', 'strike']] },
-    { row: 'O3298', id: 'B346', held: [['Pounce Chain', 'strike']] },
-    { row: 'O3281', id: 'B441', held: [['Pounce Chain', 'tell']] },
   ];
   it.each(HELD_UNTIL_ITS_MOMENT_IS_SAID)('holds for the cue $id the beats of its card and no moment told by the cue, while the cut holds no sender of that moment (row $row; lb234 (2))', ({ id, held }) => {
     const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;

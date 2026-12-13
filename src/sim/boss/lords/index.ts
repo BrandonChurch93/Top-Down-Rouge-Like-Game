@@ -9,7 +9,7 @@ import type { BossModule } from '../../contract/index';
 import { boss } from '../index';
 import { ARCHON_LAND, archon } from './archon';
 import { BARON_LAND, baron } from './baron';
-import { isLordFight, lordDamage, lordMove, lordRest, lordWarning, registerLord } from './frame';
+import { isLordFight, lordCommitted, lordDamage, lordMove, lordRest, lordWarning, registerLord } from './frame';
 import { MONARCH_LAND, monarch } from './monarch';
 import { PHARAOH_LAND, pharaoh } from './pharaoh';
 import { QUEEN_LAND, queen } from './queen';
@@ -64,6 +64,12 @@ export const lords: BossModule = {
     else boss.rest?.(state, ctx, seconds);
   },
 
+  // LR67's "committed" (modules.ts, BossModule.committed): in a lord's fight the lords' frame answers, for
+  // the lord's own body alone; in every other fight the built bosses' frame, where it holds the door.
+  committed(state, ctx, enemyId) {
+    if (isLordFight(state.boss)) return lordCommitted(state, enemyId);
+    return boss.committed?.(state, ctx, enemyId);
+  },
   // Row O3029 (the lead's bb64 and bb66 of Dec 11, 2026): the loop asks whether a middle boss's death plays.
   // The word is the boss module's own; a lord is not touched by it (his kill clears the level, and it says false).
   falling(state, ctx) {

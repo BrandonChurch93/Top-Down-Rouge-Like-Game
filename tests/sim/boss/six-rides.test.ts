@@ -41,10 +41,10 @@
 //  - rules 1 and 2: every ring locked where the rule's own function (ringSpot) puts it for the field's own
 //    props near the knight, and no ask was answered by the seam (there is none).
 //
-// SIX MORE, WHERE THE TWO STATES PART (the test's own; rule 9 asks the six alone). On this tree neither of
-// the bed's two seeds meets a prop that makes a pocket at the giant's lock, so rule 2 slides neither ring
-// and each of the six rides is the same ride under both states, to the last bit of its hash: the six speak,
-// and say nothing of rule 2. So the measure rides the same three riders on the first two seeds on from the
+// SIX MORE, WHERE THE TWO STATES PART (the test's own; rule 9 asks the six alone). On the first measure's tree
+// (Dec 9, 2026) neither of the bed's two seeds met a prop that makes a pocket at the giant's lock, so rule 2 slid neither
+// ring and each of the six rides was the same ride under both states, to the last bit of its hash: the six spoke,
+// and said nothing of rule 2. (It turns with the tree: see AS MEASURED ANEW below.) So the measure rides the same three riders on the first two seeds on from the
 // bed's first whose giant's ring rule 2 does slide (PARTING_SEEDS; found by the scout, SIX_RIDES_SCOUT=n: the
 // kiter under rule 1 alone to the giant's lock on n seeds from the bed's first on, each line with how far
 // rule 2's own spot lies off him). PICK (the same l.30 asks the six alone); reason: a measure of two states that cannot part measures one, and
@@ -84,7 +84,18 @@
 // of giants killed below compares the two states of the rules on the same rides and says nothing of how
 // long a player fights the first giant.
 //
-// THE MEASURE is asked for by SIX_RIDES=1: twenty-four whole rides of the level, many minutes.
+// AS MEASURED ANEW (Dec 13, 2026, on agent/boss_builder-o3030-one bff66f78dc75e938d112468810cc638b4f02898e, not
+// over the main of that day; this file alone, SIX_RIDES=1: 35 passed of 35, 904.82 s; the keeper's row O3177).
+// The six now part: the bed's first seed meets a prop at the giant's lock, and under rules 1 and 2 its three
+// rings slid 0.85 L (rings that slid: 3 of the six, 6 of the six more). The giant killed: in 3 of the six
+// under rule 1 alone and in 4 under rules 1 and 2; in none of the six more under either. Seconds in a pocket
+// in the giant's fight: the six, rule 1 alone 21.5, 49.8, 63.5, 0.0, 0.0, 0.0 and rules 1 and 2 none in all
+// six; the six more, rule 1 alone 7.8, 49.1, 0.0, 50.6, 4.1, 0.0 and rules 1 and 2 0.0, 0.4, 0.9, 0.0, 0.0,
+// 0.0. A reading of that tree, held by nothing here: the next ride of the measure says its own.
+//
+// THE MEASURE is asked for by SIX_RIDES=1: twenty-four whole rides of the level, many minutes (a ride took
+// from 24 s to 83 s on Dec 13). The 26 tests it makes (24 rides and one line a set) wait on that word alone:
+// on no row, no seat and no key of the data.
 // Every number of the game is read by name; the seeds are the bed's; the tolerance, the lengths of the
 // hand-laid shapes (made of named numbers) and the time limits are the test's.
 import { describe, expect, it, vi } from 'vitest';

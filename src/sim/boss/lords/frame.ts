@@ -156,6 +156,29 @@ export function isLordFight(fight: BossFight | null): fight is BossFight {
   return fight !== null && fight.own['kind'] === 'lord';
 }
 
+/**
+ * The contract's door `committed` for a lord (src/sim/contract/modules.ts, BossModule.committed; LR67,
+ * BALANCE-build.md l.96: "A giant, boss or lord may hard-freeze only in a move, rest or recovery without a
+ * committed hostile tell or strike"; the lead's ruling ct77 of Dec 10, 2026, 5:43 PM MT: "A WINDUP IS
+ * COMMITTED"). The contract's form, by the lord's own steps: true "from the first step of a windup to the end
+ * of its strike", his tell and his strike (a lord has no windup apart from his tell: the tell is the first
+ * step of a card); false "while the fight says the body walks, rests or recovers (an opening with them)",
+ * every other step; undefined "for a body that is not the module's, gone or unknown", every id but the
+ * lord's own and the lord once his body is gone. It reads the fight's step and writes nothing.
+ * PICK (the contract names the walk, the rest and the recovery, and not the wait for a mark to drain, the
+ * phase break or the dying): each of the three is a step in which he attacks nothing, so each says false.
+ * PICK (the contract: "a role's frame where a role has a windup of its own"): a helper and a prop of a lord
+ * have no step in his fight, so the frame says nothing of them and the hazards are read as before the word.
+ */
+export function lordCommitted(state: State, enemyId: number): boolean | undefined {
+  const fight = state.boss;
+  if (!isLordFight(fight) || enemyId !== fight.enemyId) return undefined;
+  const body = enemyById(state, enemyId);
+  if (!body || body.gone) return undefined;
+  const step = lordOwn(fight).step;
+  return step === 'tell' || step === 'strike';
+}
+
 /** What a card is handed. */
 export interface CardCtx {
   state: State;

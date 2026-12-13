@@ -88,8 +88,23 @@ vi.setConfig({ testTimeout: REAL_RIDE_MS });
  * the seed 18 on, which met no such lock any more. The same scan on the cut's own files, the 30 seeds from
  * the bed's first, each ridden beside its twin with every line of the clause asked: the lock is turned at
  * 0, 4, 23 and 29 on. Taken: 4 on, which turns before those movers and after them. No clause is moved.
+ * FOUND ANEW ON THE JOIN with the enemies' builder's f80c9c4a (Dec 12, 2026, 6:20 to 6:29 AM MT; the bosses'
+ * builder's record J 179; the lead's bb97 (a): "the Musters number found anew by one scan"): the enemies'
+ * movers moved the ride of 18 on off its lock, as they moved the enemies' own seed of this file (6 on, taken
+ * over f6d80445, which turns no lock on the join either). Of the 30 seeds from the bed's first, each ridden
+ * beside its twin on the joined tree, every line of the clause asked: it holds whole at 0, 5, 8, 10, 14, 16,
+ * 19 and 25 on. Taken: the first of them after the bed's own seed. No clause is moved.
+ * FOUND ANEW ON THE JOIN INTO THE CUT OF THE TENTH ROUND (the bosses' builder's da284e69 joined into the cut
+ * 0b5a593f, not committed yet; Dec 13, 2026, 7:03 to 7:11 AM MT; the lead's lb240s (3): "the scan asks only at
+ * which seeds the Muster comes about on the joined tree, never at which the test is green; the lowest such
+ * seed is taken"): the two numbers above were each found on its own tree, 4 on the cut and 5 on this file's
+ * head, and neither was known to hold on the join. The same scan on the joined tree, by the bosses' builder's
+ * script on the landing builder's seat, the 30 seeds from the bed's first, each ridden beside its twin: the
+ * Muster Line comes about at 0, 5, 8, 14, 16, 19 and 25 on (at 1 and 3 on the lock is turned at a Call to Arms
+ * and not at a Muster Line; at the other 21 no lock is turned; 10 on, which held on this file's head, holds no
+ * more). Taken: the lowest of them. No clause is moved.
  */
-const MUSTER_SEEDS_ON = 4;
+const MUSTER_SEEDS_ON = 0;
 
 /** The bed of the Reave's clause: the state of a ride the real fight reached, and the inputs of its next step (the header says whose). */
 interface ReaveBed { level: LevelId; fight: number; seed: number; inputs: InputBody[]; state: State }
