@@ -101,6 +101,121 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3357, ITS LAST PIECE: THE MARKSMAN'S MATE TEST IS LAID (tests/sim/boss/marksman-circle-after-flight.test.ts); 0 HELD OF 4,096 RIDES ON ITS OWN MOVE; NO FAULT FOUND, NO CURE. BESIDE IT: THE ROLES' TEST FILE UNTIED FOR THE JOIN OF B403 (O3663) AND A SECOND RED OF THAT JOIN KNOWN BEFOREHAND (8:00 AM MT, Dec 13, 2026)
+
+THE ORDER: the lead's idle73 (2) ("Go on with the next row of your list by the keeper"); the keeper's line of
+7:06 AM MT (O3357 behind the three); the row itself, the keeper's O3357 of Dec 12, 6:50 AM MT: "the Marksman
+and the Bombardier ride with own.round after a flight and may meet a turned round kept from it". The
+Bombardier's half is held since Dec 12 by tests/sim/boss/bombardier-walk-after-flight.test.ts. This is the
+Marksman's half. A test alone: no file of src is turned by this head, the data set and the stored rides are
+NOT MOVED, and nothing a player sees changes.
+
+THE TREE: the laid tree of 242398bc4b851a6472fe0fced94a0bd65e09ed9a (my own head of O3560 with the record
+of 7:42 AM over it), on my seat. Every figure below is of that tree with the new file in it.
+
+WHAT THE FILE HOLDS (353 lines, md5 6fdb4e602026b5ce03eefa6c3f1e97ac), on the Marksman's own move, for the
+Marksman of every land and form of the data (16), the prop on either hand of the body:
+- (A) not idle: the grounds are made, the way between the prop and the wall is narrower than the body is
+  wide, some ground brings a round the wall has turned, and some rides begin their circling on such a round.
+- (B) the measure bites: a body that cannot stride is called held by it.
+- (C) in every ride, while the Marksman circles (it rests and the rider is no nearer than the kept length),
+  it never stands longer than the strides of its own width at Walk, and it lies over the prop and outside
+  the wall on no tick. The rider leaves two ways: laid at once at a place of the lattice, or riding there.
+
+PICKS (2, both in the head note of tests/sim/boss/marksman-circle-after-flight.test.ts, each with its undo):
+- PICK 1 (ENEMIES-bosses.md l.304 names no time a circling body may stand where the wall or a prop stops its
+  stride and it turns about): the strides of its own width at Walk, in a row. Undo: HOLD_WIDTHS.
+- PICK 2 (the same line names no length of the circling to be watched): once round the prop at Walk, and
+  no more ticks than OVER times that.
+Both are picks of a test's measure, not of the game: no number of the game is typed and none is tuned.
+
+MEASURED (each ride that one file alone, the bin by its path, nice 15, --fsModuleCache=false, nothing beside
+it, one try; the times by the machine's clock, Mountain Time):
+- THE FIRST TEXT (two rounds of the prop, 12 places), whole, 7:44:27 to 7:49:27 AM: exit 124, ENDED BY MY OWN
+  BOUND of 300 s, no count written. My lattice was too heavy; no fault of the tree. The text was made
+  thinner (once round the prop, 8 places) and no check was taken away by it: the three expects of (C) stand
+  as they stood.
+- parts of it by -t: "not idle", 7:50:02 to 7:50:07, exit 0, 33 passed, 96 skipped; a name that matched
+  nothing, 7:50:17 to 7:50:21, exit 0, 129 skipped (my pattern, no ride); one hand of land 1, 7:50:30 to
+  7:50:44, exit 0, 4 passed, 125 skipped; the same with the counts written, 7:51:05 to 7:51:18, exit 0.
+- THE TEXT AS IT STANDS, WHOLE, 7:51:50 to 7:52:58 AM: exit 0, 129 passed of 129, 0 failed, 0 skipped,
+  67.00 s. By its own prints (MARKSMAN_CIRCLE_SAY=1): 64 tests of (C), 4,096 rides, 3,420 with a circling
+  stride (the least of a test 47), 2,656 begun on a round the wall had turned (the least 37), 167,116
+  circling strides on a kept turn, the last kept stride of a ride its 179th of 303 watched at the most.
+  It stood 1 stride in a row at the most, against 30. 0 held.
+- the type check alone, 7:53:51 to 7:54:14 AM: exit 0, no line.
+- free: 2,452 MB before the first ride, 2,439 MB after the last.
+
+THE TEETH, one turn of my own src/sim/boss/marksman.ts each (the head's blob
+efd67420f4df8b6062df387ac03a96b89f2710b7, md5 3458557a0474b6d514c727f4ac2e4820), -t "land 1 > the prop on its
+hand of the angle growing", bound 120 s, laid back by cp from a kept copy after each, the sum read back:
+- M1, l.1143, a body on a kept turned round stands: 7:54:22 to 7:54:29, exit 1, 2 failed, 2 passed, 125
+  skipped; both (C) RED at l.347 ("it stood 181 strides in a row"; the other 144), AS AIMED.
+- M2, l.1141 the prop not rounded while it circles and l.1149 holdOnGround not called then: 7:54:39 to
+  7:54:47, exit 1, 2 failed, 2 passed; both (C) RED at l.348 ("the least room between the body and the
+  prop: expected -1.0967128476225365 to be greater than or equal to -1e-9"), AS AIMED.
+- M3, l.1131 the wall's bound of a stride to a side off and l.1149 as in M2: 7:55:02 to 7:55:08, exit 1,
+  2 failed, 2 passed; both (C) RED at l.347, NOT at l.349 where it was aimed. RED ELSEWHERE: a STOP, told to
+  floor reader 9 and K1 at 7:55 AM before a second. Why, by reading: roundSolids, handed the ring, still
+  holds the stride at the wall; the role takes that for a stopped stride and turns to and fro.
+- M3b, on floor reader 9's GO of 7:59:06 AM (his way: all three holds off in one turn, the ring handed to
+  roundSolids made wider by the body's width; the turned file md5 b91d4b7473a61eb4076bf6f6ee3031b4):
+  7:59:21 to 7:59:26, exit 1, 2 failed, 2 passed, 125 skipped; both (C) RED at l.348 ("expected
+  -0.027199973773944452 ..." and "-0.03409191741447104 ..."), NOT at l.349. RED ELSEWHERE again: the body
+  lies over the prop before it lies outside the wall.
+- So: l.347 SHOWN (M1), l.348 SHOWN (M2), l.349 (outside the wall) TEETH NOT SHOWN, with both reasons
+  (M3: l.347 came first; M3b: l.348 came first). No third was made, by floor reader 9's word. l.345 and
+  l.346 (the counts that the rides are not idle) and the expects of (A) and (B) have no made case of their
+  own: TEETH NOT SHOWN; (B) is the measure's own proof that it calls a lame body held.
+- after the last: marksman.ts md5 3458557a0474b6d514c727f4ac2e4820 (the head's), status one line, the new
+  test file.
+
+NOT RUN: the wide lattice (MARKSMAN_CIRCLE_WIDE=1; 80 grounds, 4 waits, 24 places): by the weight of the
+first text it would pass my bound of 300 s for one file many times over, and it is asked of K1 if it is
+wanted. The whole of tests/sim/boss, npm test, the build: not run; this head turns no src and joins nothing
+(my rule br193 does not ask it of a head of a new test file alone).
+
+WHAT THIS SAYS OF O3357: on its own move the Marksman met a turned round kept from its flight in 2,656
+rides of the thin lattice and stood on none: it turns about after one stride. No fault found, no cure. With
+the Bombardier's file of Dec 12 both halves of the row are held by a test. My pick: the row may close when
+this head lies under main; the keeper's to say.
+
+BESIDE IT, FOR THE JOIN (the lead's br224 of 7:43 AM, (4)(b); the keeper's row O3663, the Chariot's rail
+clank B403 with two senders):
+- THE ROLES' TEST FILE UNTIED, sent whole at 7:58 AM to the landing builder and floor reader 9 with my YES
+  BY PATH for that one path and that one join: tests/sim/boss/entry-key-sounds-ride.test.ts, 273 lines, md5
+  4dc3049f13a2e0dd8abd53720ee53af2. Made by git merge-file of 39db74ac's blob
+  abf9bfc9465a039ba66d5c42341326fc6ef74a96 and 15cd1668's blob b37bddf687a42338f01fd0afb8753dc3cc81547c over
+  the base's 93a030245e518694e2bd61b4a1ca42b1b236d5b7 (3182a8bf72d2ccdb008deab41bf6e30627f35034): 2 knots,
+  the note over OWED and the list, untied by hand; every other line git's weave. OWED keeps the three names
+  both heads kept (the Ferryman's jar tick, the Ember Wyrm's collar chains, the Seraph's wingbeat turn);
+  what either head took out is out; NO line is made an expected fail to hide the Chariot. NOT RIDDEN: no
+  joined tree lies on my seat. The landing builder read at 7:58:25 AM that the path's blob in the cut is the
+  base's still, so 39db74ac lays abf9bfc9 as the untie supposes (his MEASURED, STATED here).
+- A SECOND RED OF THAT JOIN KNOWN BEFOREHAND (STATED by reading, said at 7:59 AM to the landing builder,
+  floor reader 9, K1 and the lead): tests/sim/boss/beats.test.ts (blob
+  8f00bcfea43770945751c74354e4055987839158 in both heads and their base) at its l.838, "the moment B403 is
+  named at more than one place": the word is typed in src/sim/boss/runner.ts (39db74ac) and in
+  src/sim/boss/runner-la8.ts l.64 (15cd1668). The same fault as the ride file's red in (B); both go green
+  by my one forward head.
+- THE CURE MADE READY in my scratch, no head, no push, no ride (br224 (5)): the sender of runner.ts out
+  (its word RAIL_CLANK and the line of its `entry`), runner-la8.ts kept. PICK (pr247, mine in my own piece;
+  the map's line both files quote names the clank on the Chariot's card alone, and a land's own sound is its
+  signature's to say: J's "NO SHARED FILE TAKES A LAND'S if"): the land's file stays. Undo: the other way
+  round. The failing tests first are those two files as they stand on the joined tree. It waits on the tip
+  of the cut that first holds both heads and on K1's line.
+- Of src/sim/boss and tests/sim/boss the two heads both turn three paths only: src/sim/boss/runner.ts and
+  tests/sim/boss/runner.test.ts (git weaves both, 0 knots, by merge-file on scratch copies) and the ride
+  file above.
+
+SLIPS OF MINE: the first text of the new file was too heavy and ran into my own bound (5 minutes of the
+machine); my first ask for a second made case of l.349 was a weaker turn than M3 and was refused by floor
+reader 9 with the reason; it came without the texts attached.
+
+STILL OPEN OF MINE: O3663 (B403, waits as above); O3453 and O3560 until their heads lie under main; O3041,
+the next sweep; O3543/O3532 (15cd1668, a mover, lands with the one renewal).
+
+
 ## J2: THREE ROWS BY THE KEEPER'S LINE OF 7:06 AM: O3287 CLOSED AS READ, O3286 ANSWERED YES, O3453'S TEETH (Dec 13, 2026)
 
 THE ORDER: the lead's idle73 (2) of 7:04 AM MT ("Go on with the next row of your list by the keeper") and
