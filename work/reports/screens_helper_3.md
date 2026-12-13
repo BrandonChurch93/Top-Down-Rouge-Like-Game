@@ -2,6 +2,40 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 13, 2026, 3:49 PM MT (clock read): ROW O3819 (from part (b) of O1750): THE NAME PLATE OF A TILE OF THE RESUME PANEL COVERS NO WORD OF THE SAVED RUN'S LINES; THE FAILING TEST FIRST, THEN THE CURE
+
+Two commits over ace84e83c1b00d84de9b7466a80feeeaa024228f (at origin as agent/screens-3-join-o2902): the first is the failing test, red by intent and so named in its subject; the second is the cure with this entry. The first rides in no round and no join by itself.
+
+- THE ROW (keeper, 3:27 PM MT): "ROW O3819 IS SET ASIDE for it as a row of your own, under nothing, in the order you name (after the head of O2148 and O3808; red first under tests/ui/binders); row O1750 keeps part (a) alone." Part (b) of O1750 was: the tile's name plate on the saved run's line on the sideways phone.
+- WHAT STOOD. On the sideways phone the plate of a tile named is laid by `nameTile` of `src/ui/binders/resume_panel.ts` with its middle over its tile's, above the tile or under it, clear of the head's word alone (the lists' rule). The saved land, the level and the saved time stand beside the rows of tiles, and the plate of the first tile of a row reached over their end. MEASURED by the new test on the tree without the cure (ride plateR2): clause 2, 265 faults of 1944 cases; clause 3, 115 faults of 576; by file the cases that cover a word and the most across, in units of the file: `tile_name` sideways phone 37 and 47.39865600000002; Text 125, 41 and 66.37332000000004; Text 150, 46 and 85.347984; `boss_note` (the plate lent, J102) 37 and 47.39865600000002; Text 125, 10 and 34.373320000000035; Text 150, 57 and 83.23330799999997. UNKNOWN to me: floor reader 7's figures of the page (his red b922367e is not in my tree).
+- PICK J109, marked at its line (the comment of `nameTile`; game-plan/SCREENS-menus.md l.545: "saved land and `Level {level}`, `Saved time {wave clock}`" are the panel's own words; no line of the plan says where the plate stands against them): where the plate would lie on the box of a saved run's line it is slid sideways, the shorter way, till it stands clear of every such box, as the lists slide it at the design box's side; the pointer stays at the tile's middle and inside the plate; a side of the tile where no such place is to be had is not taken. A plate that reaches no line stands where the lists laid it. The measure is the line's BOX, not its words: the plate does not move with the land's name or the level's digits. To undo it: `across` returns `laidX` wherever the head's word is not met.
+- THE CURE, `src/ui/binders/resume_panel.ts` (30 in, 8 out, mine): `RUN_LINE` (the lines by the names the files give them), `Spot`, and in `nameTile` the place across of each side (`across`), the side found by it, the pointer laid from the place taken. No layout file, no word and no number is touched.
+- THE TEST, `tests/ui/binders/resume_panel_plate_off_lines.test.ts` (new, mine; 5 clauses): (1) the files it stands on, six of them (the moment `tile_name` at three Text sizes and the restart note beside each), each with its lines saying words about the middle of their box; (2) every item on every cell: the plate and its pointer cover no word of a line (the words measured by the table of widths, about the middle of the box); (3) the same in every land with the widest name of each kind; (4) the plate keeps what it kept (inside the design box, above its tile or under it, the pointer between them at the tile's middle and inside the plate's sides, the head's word not covered); (5) a plate that would reach no line's box stands where the lists laid it. Clauses 2 and 3 are the red ones; 1, 4 and 5 were green before and are green after.
+- TWO EXPECTS OF MY OWN TEST MOVED, `tests/ui/binders/resume_panel.test.ts` (40 in, 5 out; mine since 047241de1): "Save A shown over a file of Save A is the file as carried" and "lays the file's own plate where the lists laid it" both held that the binder gives the carried box of the file's own plate, which IS the fault (the lists laid the plate of the file's own tile, the first of the weapons, on the lines). They now hold the file as carried with that one move, made in the test from the file's own boxes (`slid`: the plate's near side at the far side of the lines it lay on, the pointer left over the tile), and that a second laying leaves it still. SHOWN TO BITE: with the binder of ace84e83 laid back both are red (ride plateN4, 2 failed | 16 passed); the binder laid back by its sum after (bca93def9ed4b07404740af6bbc9e1b3), never staged.
+- NOT TOUCHED: the carried files of `src/ui/layouts/resume_panel/` (the lists' own plate still lies on the lines there; the binder moves it whenever a file is shown), CARRY.json, MANIFEST.json, any stored ride.
+
+MEASURED, each ALONE (niced, `--fsModuleCache=false`, nothing beside), Dec 13 MT, on ace84e83 with these files in the tree:
+
+| ride | file | result | clock |
+|---|---|---|---|
+| plateR2 | the new test, the binder of ace84e83 | 2 failed, 3 passed, exit 1 | 3:43:37 to 3:43:51 PM |
+| plateG1 | the new test, the cure | 5 passed, exit 0 | 3:43:17 to 3:43:31 PM |
+| plateN1 | tests/ui/binders/resume_panel_lord_name.test.ts | 9 passed | 3:43:57 to 3:44:07 PM |
+| plateN3 | tests/ui/binders/resume_panel.test.ts | 18 passed | 3:46:09 to 3:46:20 PM |
+| plateN4 | the same, the binder of ace84e83 (control) | 2 failed, 16 passed, exit 1 | 3:46:26 to 3:46:37 PM |
+| plateN5 | tests/app/item-binding.test.ts | 9 passed | 3:46:42 to 3:46:56 PM |
+| plateN6 | tests/app/menu-turned-has-a-layout.test.ts | 7 passed | 3:47:04 to 3:47:15 PM |
+| plateN7 | tests/ui/binders/g3-pointed-rules.test.ts | 5 passed | 3:47:15 to 3:47:27 PM |
+| plateN8 | tests/ui/like-plates-line.test.ts | 2 passed | 3:47:27 to 3:47:40 PM |
+| plateN9 | tests/ui/seat-moments.test.ts | 10 passed | 3:47:45 to 3:49:02 PM |
+| plateN11 | tests/ui/line-frames.test.ts | 3 passed | 3:49:06 to 3:49:11 PM |
+
+tsc exit 0 with all three files in the tree, and exit 0 on the red tree (the new test alone over ace84e83, 3:50:11 to 3:50:25 PM). NOT RUN: the whole list, the build, the page check, any stills run. STATED, not measured: how the plate looks in a browser. NOT HELD by a test: words other than the saved run's lines and the head's word (the restart note's words lie under the rows and were not met by a plate in the files read; no clause holds it).
+
+A NOTE OWED TO THE ENTRY BELOW (floor reader 5, 3:24:04 PM MT; the tools builder's YES BY PATH for my 8 lines went to floor reader 5 at 3:22:28 PM MT): the words that entry sets in quote marks at its line of THE SKIPS LIST ("Who cures O2148 takes the mark and the row out in that sha") are MY wording of the tools builder's sense, not his letter for letter.
+
+THE LINE CARRIES ITS KNOWN REDS (last whole measure on a35b44f1, none of this entry's making): tests/app/menu-caps-follow-the-device 35, legend-caps-follow-the-device 3, small-bar-ride 5, tests/ui/hand-pictures-played 2, ride-list 6, words-made 6; the page check's FAILs at Text 100 on the iPad (5), the upright phone (3) and the sideways phone (5). This head rides in no round and no join by itself.
+
 ## Dec 13, 2026, 3:17 PM MT (clock read): O2148 AND O3808: THE KNIGHT IS DRAWN A SECOND TIME OVER THE MARKS OF THE BOSS'S STATUS ROW (the lead's sh3bs of 2:31 PM and sh3bt of 2:38 PM MT); THE FAILING TEST FIRST, THEN THE CURE
 
 Two commits over 863ff643f789db5edb44834ef8162300f98631ef (at origin as agent/screens-3-join-o2902): the first is the failing test, red by intent and so named in its subject; the second is the cure with this entry. The first rides in no round and no join by itself.
