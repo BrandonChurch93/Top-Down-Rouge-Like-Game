@@ -3,6 +3,17 @@
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
 
+## Dec 12, 2026, 10:14 PM MT: O2152, THE TWO ROWS OWED FOR MY TWO PICTURES UNDER references/working (THE KEEPER'S PICK 1707). NO TAKE, NOTHING DRAWN
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- WHY: the keeper's line of 9:56 PM MT with floor reader 7's sort: of the 33 pictures with no row on main 02dfdff0, two of heap A are mine: `references/working/Dusk Knight - Working - Side gate LA1 bars standing - input 1, the left wall's gate as it is, four times - 968x1720.png` and `... - input 2, the upper wall's gate, twice - 1320x422.png`. ASSETS.md's own rule: a working key under references/working is a kept picture and gets its row.
+- BOTH ARE KEPT: they are the two pictures passed into the side gate's two takes (the takes' rows name them as sources; their recipe names them with sha256), made by script from the kept pieces run_left.png and run_top.png, no px painted, no picture tool called.
+- WHAT MOVED: ASSETS.md, two rows at the end of the table Pictures, one a picture, eight cells each: the file with its px and sha256 (read anew from the files, equal to the recipe's), that it is not generated, the script that makes it again to the byte, the piece it is made of, no prompt, no model, the day, whose rows hold the terms, no account, kept by me as a working picture. The pictures themselves do not move.
+- UNKNOWN: the minute each was made (the row says before the first take they were passed into, Dec 7, 2026, 10:29 AM MT). NOT RUN: offer_side_take.py's own assert that it makes both again to the byte (STATED from the recipe).
+- RIDES, MEASURED, each alone and niced, after the rows were laid: see the commit's message.
+- NOT DONE HERE: the twelve rows of mine that hold four cells of eight (named in the block under this one): asked of the keeper as a row of its own.
+
 ## Dec 12, 2026, 10:13 PM MT: O1735, THE THIRTEENTH WORKING SHEET: TAKE 11, THE RIGHT SIDE ANEW WITH NO STONE, NOT CUT, BESIDE THE LEFT SIDE, TODAY'S RIGHT SIDE AND THE APPROVED PICTURE. ONE TAKE MADE. A WORKING LOOK ONLY
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
