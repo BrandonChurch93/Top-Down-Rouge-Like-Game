@@ -305,11 +305,13 @@ describe('every painted key of land 2\'s three giants', () => {
     }, FILE_MS);
   }
 
-  it('red control: the Giant Dire Wolf\'s second and third impacts are shown only where the moment names the run', () => {
+  it('red control: the Giant Dire Wolf\'s impacts after the first are shown only where the moment names the run', () => {
     const asked = new Set<string>();
     for (const state of ['tell', 'strike', 'recovery', 'crouch']) for (let now = 0; now < UNTIL; now++) asked.add(bigPoseAt(wolf.clips, at({ state, card: g.pounce.code, until: UNTIL }), now).frame);
+    // the impacts are a lane's each, as many as the kit's card has lanes (the clause of `paints an impact a lane`), and
+    // none of them is typed here (the lead's gp247 (3) (b)): the first is shown, and every one after it is not
+    expect(g.pounce.lanes).toBeGreaterThan(1);
     expect(asked.has('pounce-strike-1')).toBe(true);
-    expect(asked.has('pounce-strike-2')).toBe(false);
-    expect(asked.has('pounce-strike-3')).toBe(false);
+    for (let lane = 1; lane < g.pounce.lanes; lane++) expect(asked.has(`pounce-strike-${lane + 1}`), `impact ${lane + 1}`).toBe(false);
   });
 });

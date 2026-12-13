@@ -374,6 +374,10 @@ describe('the giants prepared up to the take', () => {
       const paced = plan.takes.filter((t) => t.gait !== undefined);
       expect(paced.map((t) => t.gait), `${folder}: a sheet of keys for each pace it moves at`).toEqual(g.card === g.rest ? [g.card] : [g.card, g.rest]);
       expect(paced[0].piece).toBe('move');
+      // PICK (the giants painter's, RULE 24): the least keys of a pace's sheet is this test's own floor and no count of
+      // the plan, whose table of clips has no column of the giants (game-plan/ENEMIES-behaviours.md l.622, its row
+      // Move l.624; each sheet's own `pick` says how many keys it holds and why). It is not a count the data holds.
+      // To undo: where the plan gives the giants a column of that table, read its count here in the place of the floor.
       for (const t of paced) expect(t.keys.length, `${folder} ${t.file}`).toBeGreaterThanOrEqual(3);
       // the opening pose: owed by the plan, dressed from the Keep's idea, named on this body by its own card
       const o = plan.opening;

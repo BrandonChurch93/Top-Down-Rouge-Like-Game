@@ -123,7 +123,7 @@ describe('the stronger Powder-Badger\'s poses', () => {
     }
   });
 
-  it('holds the barrel through the wind-up, which is the burn of the first of its fuses: unshoulders, sets it down, slaps the lid, the fuse takes, each for a quarter of it', () => {
+  it('holds the barrel through the wind-up, which is the burn of the first of its fuses: unshoulders, sets it down, slaps the lid, the fuse takes, each for an equal share of it', () => {
     expect(barrel.tell.ticks).toBe(ticksOf(kit.barrel.tellS));
     // the set barrel is the effects' piece from the tick the wind-up ends, with one fuse burnt down: the wind-up is one fuse's time
     expect(windup).toBe(ticksOf(kit.barrel.markS));

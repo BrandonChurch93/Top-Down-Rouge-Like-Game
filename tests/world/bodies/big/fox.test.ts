@@ -246,7 +246,7 @@ describe('the baked clips', () => {
     }
     expect(pose(at({ state: 'gone', stateSince: T0, until: T0 }), T0).frame).toBe(`escape-${keys.escape}`);
   });
-  it('flinches by its three baked keys only where he stands, and by the code\'s recoil alone where he rides, in a tell and over the spill\'s keys', () => {
+  it('flinches by its baked keys only where he stands, and by the code\'s recoil alone where he rides, in a tell and over the spill\'s keys', () => {
     // the spill's strike and recovery keep their keys through a hit (ENEMIES-bosses.md l.228; fox.ts, `spilled`)
     const spilt = state('spilled', times.rest);
     expect(shown({ ...spilt, hitAt: T0 }, T0, T0 + times.rest, true)).toEqual(shown(spilt, T0, T0 + times.rest, true));

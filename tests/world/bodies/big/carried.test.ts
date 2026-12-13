@@ -150,7 +150,9 @@ describe('the Warchief\'s painter lays the standard behind his body, in his fist
   it('in the tell\'s last key: his shadow, the standard\'s key and its edge hung on the fist by the grip, then his own key and edge over them', () => {
     const now = tellAt(3) + 1, item = telling(roar), calls = lay(item, now);
     const pose = body.poseAt!({ id: 5, open: false, state: 'tell', card: roar.names[2], stateSince: T0, until: T0 + roar.tell.ticks }, now);
-    expect(pose.frame).toBe('roar-tell-3');
+    // the LAST key: by the part's own count of the tell's keys, which is not typed here (the lead's gp247 (3) (b)),
+    // so the key asked by its number above and below is held to be the last
+    expect(pose.frame).toBe(`roar-tell-${keys.clips['roar-tell']!}`);
     const key = standardKeyAt(standard, now)!;
     expect(calls.map((c) => c.frame)).toEqual([SHADOW_FRAME, `${S}/${key}`, `${S}/edge-${key}`, `${P}/roar-tell-3`, `${P}/edge-roar-tell-3`]);
     const at = carriedAt('roar-tell-3')!, f = book(`${S}/${key}`)!;

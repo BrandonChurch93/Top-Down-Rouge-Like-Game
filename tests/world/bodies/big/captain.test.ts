@@ -137,8 +137,13 @@ describe('the Captain\'s pose', () => {
     expect(elitePoseAt(C, at({ hitAt: 4 }), 4 + C.hit.ticks).clip).toBe('move');
   });
 
-  it('arrives over the grace with the rim coming in through the third key', () => {
+  it('arrives over the grace with the rim coming in through the key the plan\'s cell names for it', () => {
     const c = C.arrival, n = c.starts.length;
+    // which key that is the plan's cell says in words, one a key in their order (the column Elite, Arrival: "boot or
+    // claws, upper silhouette, rim comes in, ready"), and it is not typed here (the lead's gp247 (3) (b)): the cell
+    // has a word for every key, and the rim's is the key before the last, the one asked below
+    const words = cell('Arrival').slice(cell('Arrival').indexOf(':') + 1).split(',');
+    expect([words.length, words.findIndex((w) => /\brim\b/.test(w)) + 1]).toEqual([n, n - 1]);
     expect(elitePoseAt(C, at({ since: 10 }), 10)).toMatchObject({ frame: 'arrival-1', rim: 0 });
     expect(elitePoseAt(C, at({ since: 10 }), 10 + c.starts[n - 2]!).rim).toBe(0);
     const mid = elitePoseAt(C, at({ since: 10 }), 10 + (c.starts[n - 2]! + c.starts[n - 1]!) / 2);
