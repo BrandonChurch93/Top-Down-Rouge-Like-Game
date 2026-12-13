@@ -5,6 +5,19 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O3450: THE SCENE LISTS THE ROOTS OF THE SEAM: TWO REDS AND THE CURE (the keeper's row O3450; src/contracts/world.ts l.1193, WorldItem.roots; written Saturday Dec 12, 2026, 8:46 PM MT)
+
+Over the contract's head dc6f864b285ead7aa09905eaf58eab92e3784365 (agent/contract-seam-roots; MEASURED by git: main 02dfdff035c829feb1a1b9021385ca3a125d15e6 lies under it, the scene's one head 032148002257816769903381893bafbf9a62c8a4 and the cap's head 0f43aaac632757a5b34720c2080aba64e3e229ae do NOT), straight, no join by me.
+RED c5fa3ceadb87eb9b72ae20d040c17bfd8288f08d (new tests/scenes/level/seam-roots.test.ts, 275 lines). RED dd11cf3a6933fb4b1c3df8e0551320bf9c97af22 (3 0, one clause more). CURE 092b524ecb5612881082d75b43c2ad106ab9c220 (new src/scenes/level/seam-roots.ts 134 lines; 15 6 src/scenes/level/model.ts; 9 1 src/scenes/level/kinds.ts).
+
+- THE REDS, MEASURED (the file alone): on dc6f864b 2 failed of 2 (8:37:07 PM: "one root: expected undefined to be 1"); on c5fa3cea with the clause 2 failed of 2 (8:42:13 PM). The clause's own red, MEASURED on dd11cf3a with the cure laid and its leave-out off: 1 failed, 1 passed of 2 (8:44:02 PM, "move 5, alpha 0: place 2 is not behind place 1").
+- THE CURE, MEASURED on dd11cf3a with the three files laid, each file alone: seam-roots 2 of 2 (8:44:19 PM); fight-grounds 2 of 2 (8:44:50 PM); marks-held 4 of 4 (8:45:05 PM); kept-until 1 of 1 (8:45:20 PM). Types NARROW (a scratch tsconfig over the new test and what it reads, 1396 files): 0 errors (8:44:27 PM); its red control with one wrong line: 1 error (8:38:43 PM).
+- NOT RUN: the whole type check, every other test file, the whole npm test, npm run build, the page, every stored ride, any still.
+- WHAT IT DOES: SeamRoots keeps the knight's place tick by tick for each ground of the seam's kind in a state of SEAM_STATES (src/sim/boss/breaker-la2.ts): a record at first sight, a place more a step of `rider_body_radius_L` from the last, the first root closed and the second begun at the return, the record gone with the ground. The seam's item carries `roots`: the kept places and last the knight's place of the picture.
+- PICKS (each with its undo in seam-roots.ts, its head): (a) a place kept at this very tick is left out of a picture before the tick, the first place of a root stands; (b) a take-up after the return says a first root of one place and the second from there; (c) the lists handed are the scene's own, written again; (d) 'crossed' again after a return begins anew; (e) a file of its own, the boss's two words read by name as fox-trail.ts does. In the test: (f) the counts of kept places bounded by the steps of the leg; (g) the clause "not behind" asked on the straight leg alone.
+- STATED, by reading: no painter of src/world names a line for the look 'seam' at dd11cf3a, so the scene lists no seam in the game yet and no item carries a root. A PLAYER SEES NOTHING NEW until the marks' painter names that line.
+- OWED: a still of the root under the horse, when the painter's line stands and the look sample allows it. The stored rides: not measured.
+
 ## O2866: A SPENT RUNE STONE IS LISTED ON FOR THE TIME OF ITS OWN CUE (the effects' painter's ask of Dec 12, 6:17 PM MT; the keeper's LOT AIV; written Saturday Dec 12, 2026, 6:59 PM MT)
 
 Over main 02dfdff035c829feb1a1b9021385ca3a125d15e6 (tree 96936bf2063fac71f997e80711d4142ae7f3422b), straight, no join.
