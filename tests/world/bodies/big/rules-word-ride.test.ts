@@ -10,7 +10,7 @@
 //
 // HOW IT RIDES: the elites' own real loop (tests/sim/enemies/elites/real-loop.ts, read and not written): a level
 // of the elite's land, the elite brought by the director's own hand, the knight on his circle as wide as the
-// longest range of the elite's cards, until both cards were told and he walks again, at most the time the level's
+// longest range of the elite's cards, until every card of his was told and he walks again, at most the time the level's
 // first slot would have taken to fall due. Each of this folder's two named elites, on the tree's seed, twice:
 // plain, from his land's first level, and a VETERAN, from the level the data names veterans from
 // (real-loop.ts, VETERAN_FROM), with the veteran's cards.
@@ -18,7 +18,7 @@
 // WHAT IS HELD, of each tick of the ride on which he lives:
 //  (1) the key his painter shows by the page's word is the key it shows by the item's word (elitePoseAt on his
 //      own clips: the frame's name);
-//  (2) the ride holds a thing: ticks of a tell, of a strike and of a recovery were each met, and both cards;
+//  (2) the ride holds a thing: ticks of a tell, of a strike and of a recovery were each met, and every card of his;
 //  (3) the veteran Captain's ride meets the act his veteran's card adds (game-plan/ENEMIES-elites.md l.60): a
 //      tell of the card straight after its own strike.
 // WHAT IT DOES NOT HOLD: the Houndmaster's added act on the real loop (MEASURED Dec 13, 2026: his veteran's ride
@@ -53,7 +53,7 @@ const RIDES = [{ what: 'plain', veteran: false, from: FROM_LEVEL }, { what: 'a v
 
 describe('the dev page\'s `rules` word of an elite, on a ride of the real loop', () => {
   for (const { name, body, added } of ELITES) for (const { what, veteran, from } of RIDES) {
-    it(`${name}, ${what}: on every tick of a ride through both of his cards the page's word names the key the item's word names`, { timeout: REAL_LOOP_MS }, () => {
+    it(`${name}, ${what}: on every tick of a ride through every card of his the page's word names the key the item's word names`, { timeout: REAL_LOOP_MS }, () => {
       const clips = body().clips;
       const cards = cardsOfElite((s) => probe.ctx.ticks(s), probe.data.stepHz, name, veteran);
       const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));

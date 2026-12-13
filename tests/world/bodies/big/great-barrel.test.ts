@@ -7,14 +7,17 @@
 // place. This file holds the part to what he asks: the names, each key's dark edge beside it, one canvas, one
 // foot, and the Powder-Badger's own scale, so the barrel stands as large beside him as the approved sheet EN9
 // shows it on his back. It holds no frame a player cannot see (the lead's ruling of Dec 5, 2026, 8:48 PM MT).
-// No number of the game is typed here: every size is read from the folder's own files or the Badger's part.
+// No number of the game is typed here: every size is read from the folder's own files or the Badger's part, the
+// count of the barrel's frames from the rules' kit.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { bombardierKit } from '../../../../src/sim/boss/bombardier';
+import { buildData } from '../../../../src/sim/contract/data';
 import { GREAT_BARREL_PART, GREAT_FUSES, greatBarrelFuse } from '../../../../src/world/effects/great';
-import { BADGER_PART } from '../../../../src/world/bodies/big/badger';
+import { BADGER_PART, badgerBody } from '../../../../src/world/bodies/big/badger';
 import { PARTS } from '../../../../src/world/bodies/big/keys.mjs';
-import { partKeys } from '../../../../src/world/bodies/big/plan';
+import { landOf, partKeys } from '../../../../src/world/bodies/big/plan';
 import { readPng } from '../png';
 
 /** The time a test that decodes pictures may take (the lead's rule of Dec 4, 2026, 1:22 AM MT). A time of the test runner, no number of the game. */
@@ -49,6 +52,20 @@ describe('the Great Barrel set on the ground: a part the effects\' painter lays 
     for (const fuse of asked) { expect(names).toContain(fuse); expect(names).toContain(`${EDGE}${fuse}`); }
     // NOTHING A PLAYER CANNOT SEE IS PACKED: the barrel is struck by nothing, so no white shape of it is a frame
     expect(part().frames.filter((f) => f.file.startsWith('flash/') || f.name.startsWith('flash-'))).toEqual([]);
+  });
+
+  // "EVERY THIRD" (the name above): the card counts the fuse marks on the barrel's rim, which "burn down one after
+  // another" through the tell (game-plan/ENEMIES-bosses.md l.409; l.413 asks the barrel drawn in as many fuse
+  // states), and the rules read that count from the data made from the plan (src/sim/boss/bombardier.ts, the kit's
+  // `barrel.marks`). The count is read from the kit and typed nowhere (the lead's gp247: a count a name says is
+  // held by a clause that reads the plan's data).
+  // PICK (the giants painter's, RULE 24): the part holds one frame of the barrel for each fuse mark; that the card's
+  // fuse states of l.413 are one for each mark of l.409 is this seat's reading (the effects' painter reads it so:
+  // src/world/effects/great.ts, greatBarrelFuse).
+  // To undo: this clause goes out, and the name above is turned to "every share of the tell the effects' painter asks".
+  it('holds as many frames of the barrel as the card counts fuse marks on its rim, the count read from the rules\' kit', () => {
+    const fuses = part().frames.map((f) => f.name).filter((name) => !name.startsWith(EDGE));
+    expect(fuses).toHaveLength(bombardierKit(buildData(), landOf(badgerBody().id)).barrel.marks);
   });
 
   it('is no body: it names no look, and it is no part the big bodies read their keys from', () => {
