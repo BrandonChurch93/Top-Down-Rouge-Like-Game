@@ -1,3 +1,111 @@
+## ROW O3675, FILES FIVE TO SEVEN: registry.test.ts, stats.test.ts, longbow.test.ts. ONE HOLE OF A TEST CLOSED: tests/sim/weapons/longbow.test.ts GAINS ONE TEST FOR THE HOLD. THE RECORD 6087c88b PUSHED.
+
+Written at 09:31:50 MT, Dec 13, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No stored ride moves. Free disk at the writing: 2762 MB (the megabyte of 1,000,000 bytes). This commit turns two paths: tests/sim/weapons/longbow.test.ts (13 lines in, none out) and this file. No line of src/. Every result below is MEASURED on my seat unless it is marked STATED or UNKNOWN; hours are AM.
+
+- THE HEAD OF THIS COMMIT, a test alone: tests/sim/weapons/longbow.test.ts, one test more after l.50 (new md5 54fc613628bd91962b0184b57322bbe9, 126 lines; before 99abddc9fa70e79042a46df3026267b9, 113 lines). WHY: control A3 of the sweep took the bow's hold away and the file stayed green, 22 of 22: the bed's foe stands past the arrow's flight, so the expect at l.46 cannot tell a bow that holds from one that looses short. The new test stands its foe past the reach and inside the flight (game-plan/BALANCE-weapons.md l.312 and l.68), both lengths read from the data. NO FAULT OF THE CODE: src/sim/weapons/longbow.ts holds, and is not touched.
+- ITS MEASURES: the file alone as it stands in this commit 23 passed of 23 (9:30:07 to 9:30:10); with the hold taken away 1 red of 23, at the new l.62 (9:30:10 to 9:30:14); the bed's premise at the new l.57 seen red by the test's own line turned (9:30:14 to 9:30:17); the type check alone exit 0, no line (9:30:28 to 9:30:44). No red first of the code can be had: the code is right; the control is the test's teeth. NOT RIDDEN: any other file with the new text, a folder, the whole run, the build.
+- THE SWEEP SO FAR, seven files: greatsword.test.ts 10 of 11, fireball.test.ts 10 of 11, spiked_flail.test.ts 5 of 5, plan_words.test.ts 6 of 6 (those four in the record 6087c88b), registry.test.ts 8 of 8, stats.test.ts 12 of 12 (and six controls more, 6 of 6), longbow.test.ts 13 of 13. The three new sheets stand whole below. No control left live that shows a fault of the code.
+- THE STRETCHES NAMED to floor reader 9 before they rode: registry 9:15:14 (seven controls), stats 9:23:08 (twelve) and 9:24:37 (six), longbow 9:27:04 (twelve).
+- SLIPS OF MINE in this stretch, three: (1) on longbow.test.ts six controls more rode at one stretch, 9:28:43 to 9:30:17, not named first (a stretch over five is named first, K1 8:34:42). (2) In the first writing of the registry sheet and in my mails of 9:16:08 I said stats.test.ts and longbow.test.ts were kept out because the joins of the tenth move their src files: WRONG. Their ids differ on the tip 2df440ba from my tree only by my own row O3562 part one (comments); against my base c981c69e the tip moves of src/sim/weapons frame.ts, index.ts and resumed.ts alone. Set right to floor reader 9 and the keeper at 9:21:58. (3) In that setting right I first typed a clock of 9:22 where I had read 9:21:52; turned at once, before it was sent.
+- THE RECORD 6087c88bcd9d378c1df7ce413a2f2ba2bc5b3a03: the close handed by floor reader 9 to floor reader 3 at 9:17:33; PASSED by floor reader 3 at 9:20:02 (told beside, no line against: I wrote the fetch as 8:36:30 to 8:36:33 and as 2 s; my sums of greatsword.ts, fireball.ts and spiked_flail.ts are of tree 3b867336). PUSHED ONCE on K1's yes of 9:14:20, 9:20:36 to 9:20:40: origin agent/weapons-o3162 was 3b867336, is 6087c88b, read back. The lead told by wb160 at 9:21:00.
+- STATED by the landing builder: at 9:07:24 origin trial/t70 = 22f376ac318eda38a8ab9f81cb87cec67fa4857e; at 9:18:16 origin trial/t70 = b445e6ff8cfcf12f19a2615566926ddc3b0d1154, the join of my head bd0dab57 into it; on its tree, on his seat, the type check exit 0 and tests/sim/weapons/resumed.test.ts alone 11 passed of 11 (9:15:37). Not ridden on mine. K1 at 9:14:20: bd0dab57 takes nothing on top in this round; the rest of row O3675 lifted for rides on my seat.
+- SEEN IN PASSING, not touched: a 100 typed by hand for the per cent at tests/sim/weapons/longbow.test.ts l.120 (l.107 before this commit) and tests/sim/weapons/cinder_hatchets.test.ts l.263 and l.307. Whether rule 5 counts it: UNKNOWN, not mine to say.
+- WAITING, as before: O3562 part two and O3630 on the joins under my feet; O3631 a round after the tenth; the knot 52fbd611 a mover after the stored rides are made anew. NO PICK in this commit.
+
+### ROW O3675, THE TEETH OF tests/sim/weapons/registry.test.ts (md5 eee97ffc20c1a7510cb43061ef9600d1, 42 lines, 8 expects)
+Written at 09:16:08 MT, Dec 13, 2026. On my tree 6087c88bcd9d378c1df7ce413a2f2ba2bc5b3a03 (the file and src/sim/weapons/registry.ts, md5 092ed915836d68bf188160ccb3a74e1a, have the same ids on 3b867336, on the tip 2df440ba and on the knot's join 52fbd611). All MEASURED on my seat, each ride that file alone, niced, `--fsModuleCache=false`, a bound of 300 s. The stretch of seven NAMED to floor reader 9 at 9:15:14 AM, before it rode; on K1's line of 9:14:20 AM (the rest of the row lifted). Base ride 9:15:29 to 9:15:32 AM: exit 0, 3 of 3. Seven controls 9:15:32 to 9:15:51 AM (ctl5.py, md5 68b732b7606adf49b32259e024020bd6; ctl5.out), each exit 1, each laid back with both sums equal; after them the status 0 lines.
+
+| expect | red once, by | control (the line turned) |
+|---|---|---|
+| l.25 | T1: red at l.25 alone | the test's l.24: the list of the data's weapons read as empty. THE TEST'S OWN GROUND: no line of registry.ts turns it, it reads the data alone |
+| l.26 | R1: red at l.26 alone | registry.ts l.33: a weapon's line taken out of the list |
+| l.27 | R2: red at l.27 and at l.34 (2 of 3 red) | registry.ts l.51: each file stored under the next file's id |
+| l.32 | T2: red at l.32 alone | the test's l.11: a name that is no fusion of the data put in NOT_YET. THE TEST'S OWN GROUND: the list is empty as it stands, so the expect runs for no id |
+| l.33 | R3: red at l.33 alone | registry.ts l.47: a fusion's line taken out of the list |
+| l.34 | R2: red at l.34, with l.27 | registry.ts l.51, as above |
+| l.39 | R4: red at l.39 alone | registry.ts l.51: one key more that the data does not name |
+| l.40 | R5: red at l.40 alone | registry.ts l.56: the throw taken away, the first file given instead |
+
+8 of 8 expects seen red at the expect aimed at. NO FAULT OF THE CODE shown by a control left live. No test file needs a change: no head.
+SET RIGHT at 9:21:52 AM (a wrong reading of mine in the first writing of this sheet, md5 f8e6db3ba67ce3d5750c8343240d88b1, and in my mails of 9:16:08 AM): stats.test.ts and longbow.test.ts ARE NOT kept out by the row. src/sim/weapons/stats.ts and longbow.ts have another id on the tip 2df440ba than on my tree only because my own head holds row O3562 part one (comments alone, 22 files, not in the cut); against my base c981c69e, which the tip holds, no join of the tenth moves them (by name and id, no body read: of src/sim/weapons the tip moves frame.ts, index.ts and resumed.ts alone).
+
+### ROW O3675, THE TEETH OF tests/sim/weapons/stats.test.ts (md5 4775696199127b28e5c90fa55b3fdfd4, 88 lines, 12 expects in 11 tests)
+Written at 09:24:02 MT, Dec 13, 2026. On my tree 6087c88bcd9d378c1df7ce413a2f2ba2bc5b3a03. src/sim/weapons/stats.ts, md5 d75d0c5cca49514c4ecbf46d2a82e0c7. Against my base c981c69e no join of the tenth moves either file (by name, lists moved2.tip and n.knot, no body read). The stretch of twelve was named to floor reader 9 at 9:23:08 AM, before it rode. Each ride: the one file alone, --fsModuleCache=false, niced, bounded at 300 s (no ride ended by the bound: 2 s to 3 s each), the file laid back by its sum after each. Rides 9:23:18 to 9:23:52 AM; the base ride after them 11 passed of 11, exit 0. Status 0 lines after. Free 2,762 MB before, 2,761 MB after.
+
+Seven expects are one line of the test, l.37, called from l.58 to l.64 and from l.83 and l.86; each call is counted as an expect of its own and was seen red apart.
+
+| expect | red once, by | control (the line turned) |
+|---|---|---|
+| l.56 | T1: red at l.56 (and l.58, l.59, l.60 fall with a TypeError, 4 of 11 red) | the test's l.53: one letter more in the pattern, so the script's line is not found |
+| l.58 (by l.37) | S1: red at l.58 alone | stats.ts l.81: the relic's share left out of the sum |
+| l.59 (by l.37) | S2: red at l.59 alone | stats.ts l.82: the relic's share left out of the sum |
+| l.60 (by l.37) | S3: red at l.60 alone | stats.ts l.83: the relic's share left out of the sum |
+| l.61 (by l.37) | S4: red at l.61 alone | stats.ts l.86: the relic's count times nought |
+| l.62 (by l.37) | S5: red at l.62 alone | stats.ts l.84: the relic's share left out |
+| l.63 (by l.37) | S6: red at l.63 alone | stats.ts l.87: the relic's second column times nought |
+| l.64 (by l.37) | S7: red at l.64 alone | stats.ts l.85: the relic's share left out |
+| l.72 | T2: red at l.72 alone | the test's l.70: two pairs taken of the script, not three. THE TEST'S OWN GROUND: it counts the script's pairs against the output's numbers, no line of stats.ts turns it |
+| l.79 | S8: red at l.79 alone | stats.ts l.88: the relic's share left out of the sum |
+| l.83 (by l.37) | S9: red at l.83 alone | stats.ts l.89: the relic's share left out of the sum |
+| l.86 (by l.37) | S10: red at l.86 alone | stats.ts l.91: the relic's number left out of the sum |
+
+COUNT: 12 of 12 expects seen red, each at the expect aimed at (bb120 (3)). 12 controls, 12 rides, and one base ride. No control left live; no fault of the code shown; no head. The raw lines: ctl6.out, 12 lines, md5 75e4c294adf2311667bc006bfa4babbf; the script ctl6.py, 38 lines, md5 a0a73961c2f4815579ce398498b089dc; the logs st.<name>.log beside them.
+
+A SECOND STRETCH, six controls more, named to floor reader 9 at 9:24:37 AM before it rode, rides 9:24:48 to 9:25:06 AM, to learn whether the file has teeth for the permanent rank's part of the same sums (not owed by the row's count, added to it for nothing):
+
+| control | red at | the line turned |
+|---|---|---|
+| P1 | l.58 alone | stats.ts l.81: the permanent rank's part left out of the sum |
+| P2 | l.59 alone | stats.ts l.82: the same |
+| P3 | l.60 alone | stats.ts l.83: the same |
+| P4 | l.79 alone | stats.ts l.88: the same |
+| P5 | l.83 alone | stats.ts l.89: the same |
+| P6 | l.86 alone | stats.ts l.91: the same |
+
+6 of 6 red at the expect aimed at; files laid back by their sums; status 0 lines; free 2,761 MB after. Raw lines: ctl6b.out, 6 lines, md5 240220b7db5df2d33697dffdbcd78e84; script ctl6b.py, 32 lines, md5 8a7499825789654ed47c736ce3bc3a83. This part written at 09:25:16 MT.
+
+NOT SHOWN BY THIS FILE, said so it is not read into the count: the caps (Math.min, stats.ts l.81 to l.95) were not turned; whether the file would come red for a cap taken away is UNKNOWN here. The lines of stats.ts no expect of this file reads: l.90, l.92 to l.95 and the three of `more` (l.75, l.77, l.78).
+
+### ROW O3675, THE TEETH OF tests/sim/weapons/longbow.test.ts (as it stood: md5 99abddc9fa70e79042a46df3026267b9, 113 lines, 13 lines with an expect, 22 tests)
+Written at 09:31:20 MT, Dec 13, 2026. On my tree 6087c88bcd9d378c1df7ce413a2f2ba2bc5b3a03. src/sim/weapons/longbow.ts, md5 247e45193114374d4557a9ba1e09e990; no line of src/sim/weapons/frame.ts turned. Against my base c981c69e no join of the tenth moves either file (by name, no body read). Each ride: one test file alone, --fsModuleCache=false, niced, bounded at 300 s (no ride ended by the bound: 3 s each), the turned file laid back by its sum after each. Base ride 9:27:15 to 9:27:18 AM, 22 passed of 22. Free 2,762 MB before, 2,761 MB after.
+
+| expect | red once, by | control (the line turned) |
+|---|---|---|
+| l.29 | A1: red at l.29 and l.109 (7 of 22 red) | longbow.ts l.49: the arrow's hit one more than the row's |
+| l.32 | A2: red at l.32, l.77, l.109 (13 of 22 red) | longbow.ts l.47: the row's pierce left out of the arrow's hits |
+| l.46 | B3: red at l.46 alone. NOT red by A3 (see below) | the test's l.44: the foe stood inside the reach. THE TEST'S OWN GROUND |
+| l.49 | A4: red at l.49 (an AssertionError there; 22 of 22 red) | longbow.ts l.59: the attack never starts |
+| l.58 | A5: red at l.58 alone | longbow.ts l.39: the targets taken from the far end |
+| l.66 | A6: red at l.66 alone | longbow.ts l.39: of two as near, the second taken |
+| l.77 | A2: red at l.77, with l.32 | longbow.ts l.47, as above |
+| l.85 | A7: red at l.85 alone | longbow.ts l.120: one Chill stack more |
+| l.86 | B8: red at l.86 alone. NOT red by A8 (see below) | longbow.ts l.125: every foe's slow written to none at the end of the weapon's tick |
+| l.93 | A9: red at l.93 alone | longbow.ts l.121: the Freeze never laid |
+| l.109 | A10: red at l.109 alone | longbow.ts l.47: Fletching's pierce left out of the arrow's hits |
+| l.110 | A11: red at l.110 alone | longbow.ts l.48: Quiver's share halved |
+| l.111 | A12: red at l.111 alone | longbow.ts l.107: one hit more a foe a shot for Quiver's arrows |
+
+COUNT: 13 of 13 expects seen red at the expect aimed at (bb120 (3)), by 12 controls of the code and 1 of the test's own line. 14 controls rode on this file (A1 to A12, 9:27:23 to 9:28:01 AM; B3 and B8, 9:28:43 to 9:28:49 AM). Raw lines: ctl7.out, 12 lines, md5 e0e22edb3142940685c548ac11a1414a; ctl7b.out, 2 lines, md5 3effe9ba7012992461dbb6985b30c7a6. Scripts: ctl7.py, 44 lines, md5 c49d5fe17f0eb21804fbe676e4771312; ctl7b.py, 34 lines, md5 e0a65113c3aa71e892c930b1ff08f551.
+
+TWO CONTROLS STAYED GREEN, each with its reason:
+- A8 (aimed l.86; longbow.ts l.120, the slow written to none right after the Chill is laid): 22 passed of 22. Reason: the frame writes the slow anew each tick from the stacks, so a write on the tick of the hit is gone by the next. No hole of the test: B8 shows l.86 red.
+- A3 (aimed l.46; longbow.ts l.34 and l.58, the reach read four times as long, so the bow no longer holds for a foe past the reach): 22 passed of 22. Reason: THE BED, not the code. The test's foe stands at twice the reach, past the arrow's flight (the data's w_longbow_range_L is under twice aim_reach_nearest_L), so a bow that looses at it falls short and lays no hit: l.46 cannot tell a bow that holds from one that looses short. A HOLE OF THE TEST, no fault of the code.
+- The same control A3 over two files more, each alone: tests/sim/weapons/aim_hold_windup.test.ts, 9:29:06 to 9:29:09 AM, 21 passed of 21; tests/sim/weapons/aim.test.ts, 9:29:09 to 9:29:12 AM, 11 passed of 11. Whether any other file of the suite comes red for it is UNKNOWN: no list and no whole run is mine.
+
+THE HOLE CLOSED, a head, the test file alone: ONE test more in tests/sim/weapons/longbow.test.ts, 13 lines in after l.50, none out (new md5 54fc613628bd91962b0184b57322bbe9, 126 lines, 23 tests): a foe past the reach and inside the flight, half way between the two lengths of the data (game-plan/BALANCE-weapons.md l.312 and l.68), two cooldowns, no hit. Its two expects:
+
+| expect (new file) | seen | by |
+|---|---|---|
+| both | N0: 23 passed of 23, 9:30:07 to 9:30:10 AM | the code as it stands |
+| l.62 | N1: red at l.62 alone (1 of 23), 9:30:10 to 9:30:14 AM | control A3 (longbow.ts l.34 and l.58) |
+| l.57 | N2: red at l.57 alone (1 of 23), 9:30:14 to 9:30:17 AM | the test's own l.56: the flight read as the reach. THE TEST'S OWN GROUND: it is the bed's premise, that the data's flight is longer than its reach |
+
+Raw lines: ctl7c.out, 3 lines. The type check alone after, 9:30:28 to 9:30:44 AM: exit 0, no line. The old 13 expects stand word for word, 13 lines lower from l.58 on. No "red first" can be had of the code for this test: the code is right and the test comes green; its teeth are the control N1. The new test stands on the bed's view by name through the helper's weaponFixture (BED_VIEW), as the file's other tests do.
+
+A SLIP OF MINE: after the twelve named at 9:27:04 AM, six controls more rode at one stretch (B3, B8, A3 twice, N1, N2; 9:28:43 to 9:30:17 AM) and I did not name them to floor reader 9 first; a stretch over five is named first (K1 8:34:42 AM).
+
+SEEN IN PASSING, not touched: a 100 typed by hand for the per cent at tests/sim/weapons/longbow.test.ts l.107 (l.120 of the new file) and at tests/sim/weapons/cinder_hatchets.test.ts l.263 and l.307. Whether rule 5 counts it is not mine to say: UNKNOWN.
+
 ## THE ONE FORWARD HEAD OF lb240w (4): tests/sim/weapons/resumed.test.ts SORTS `perched` AND `perchedOf` AS DROPPED (bd0dab57, at origin agent/weapons-resumed-perch, NOT on this branch). ROW O3675: FOUR SHEETS. THE SLIPS OF THE STRETCH.
 
 Written at 09:08:58 MT, Dec 13, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No stored ride moves. Free disk at the writing: 2,763 MB (the megabyte of 1,000,000 bytes). This commit turns this file alone. Every result below is MEASURED on my seat unless it is marked STATED or UNKNOWN; hours are AM.
