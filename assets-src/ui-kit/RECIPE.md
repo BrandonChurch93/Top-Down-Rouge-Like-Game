@@ -2,6 +2,51 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 192, THE ROUND TOOLS OF LEVEL UP: THE SHEETS, TWO WORKING TAKES, NOT APPROVED, NO PIECE CUT, BOUND IN NO ROW AND CUT INTO NO PACK (the keeper's row O3525; the lead's sa145 (3), kt115, kp120 (2) and kt116, Dec 12, 2026)
+
+WHAT IS OWED (the lead's sa145 (3): "the round tool button with its count badge and its states, and the four tool icons, are yours by rule 17 of 037 (the first round, sheets first). They are drawn to the boxes the layout names and swapped in by name, moving no box"; kp120 (2): "the sheets first, as WORKING PICTURES NOT APPROVED"; kt116 (2): "Write the failing test now and lay the two takes under assets-src/ui-kit/original/takes/, bound nowhere").
+THE TAKES, two, each one call and take 1 of 1 of its pieces, both kept: `generate_image`, `model: gpt_image_2_6_flare` named in each call, two pictures passed in each, Dec 12, 2026, 11:17 to 11:18 PM MT (MEASURED on my scratch's files: the words of both calls written 11:17:40 PM, the tool's files of 11:18:03 and 11:18:04 PM). Each is the tool's file, untouched, and holds a `caBX` chunk whose block says `gpt-image-2.6-flare` (MEASURED).
+- `original/takes/tool_round_sheet_t1.png`, 1536 x 1024 RGBA, 2,135,200 B, sha256 `0cc986d1413ec8a63c627172320317bbf27718bc8b6a0e35891593893e191178`: six pieces, three across and two down: the gold, the iron and the spent round button; the lit one, the round count plate, the wide count plate. Drawn boxes (alpha over 32): 435 x 432, 438 x 433, 435 x 433; 435 x 429, 316 x 316, 434 x 167.
+- `original/takes/tool_icons_sheet_t1.png`, 1254 x 1254 RGBA, 340,543 B, sha256 `cd48b84abdee68ab0cfbd63588641aebef92addfc81f7518e39a3689a5f11000`: Reroll and Hold above, Banish and Skip below. Drawn boxes: 418 x 397, 296 x 402; 412 x 413, 377 x 287.
+THE COUNT OF TAKES (ASSETS.md, The tripwire of takes): 2 made, 2 kept, 0 not kept; each piece has had one take.
+PASSED IN (STATED from the words of the calls, which name each picture by its number, and from my scratch's record of the boards; the calls' own arguments are kept in no file). The buttons' call: image 1 the approved `references/approved/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png` (sha256 `d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af`, equal to its line of `references/approved/MANIFEST.sha256`); image 2 a board by code of the kit's own plates and round cap (1536 x 1024, sha256 `78029e2e8753fb09134755a0f31ae8a0507d4134757342c6870fd21d66420fd9`). The icons' call: image 1 a board by code of the kit's five line icons, the four of the tools enlarged once (1536 x 1024, sha256 `26692e736babd5974e78b497a8e5a760f98bfc4d548eb277c6650312f90cb32e`); image 2 the same approved picture. The files on each board and their sha256 stand in the two rows of ASSETS.md.
+WHAT STANDS BESIDE THE TAKES: `tool_round/sheet.json` (which piece stands in which cell) and `tests/world/kit/ui_kit.tool_round.test.ts` (the takes are the files the record names, no row of the kit names them, no button is enlarged in a judged window), both of the commits before this record.
+NAMED FAULTS of the takes, by the lead's kt116: (b) the lit button's ring of light lies inside the rim where the words asked it around the rim ("yours to cure inside the piece, by code over the cut or by one more take"); the spent button is taken as no piece ("the iron one dimmed by the page, no further take").
+FLOOR READER 2'S EYE on the two takes whole (STATED by him, Dec 12, 2026, 11:43 PM MT, a reading; I name them as faults of the sheets): the iron and the spent button are all but one picture, the rim a shade lighter on the spent one; the gold and the lit button differ by one bright inner line; the four icons are flat brown with a wavering edge and are of another hand than the textured buttons.
+NOT DONE with this record: no piece is cut, no row of `binds.json` or `kit.json` names a take, nothing is in a pack. The cuts come as one head of their own, a failing test first.
+
+THE WORDS OF THE CALLS, WHOLE, each written into a file of my scratch before its call and laid here byte for byte (the files' md5 `bc9ef42aa5c73fb4a7c6f6fdf3bf8635`, 2,397 B, and `fa31ddb3d68023c2e1790b084ef5c66d`, 1,559 B; quoted line by line, a `> ` before each).
+`tool_round_sheet_t1.png`:
+> A flat sheet of six separate game interface pieces for a dark medieval fantasy game, painted in exactly the style and materials of the supplied pictures. Landscape sheet, three columns by two rows, one piece centred in each of the six equal cells, wide empty margins between pieces so that none touches another or the sheet's edge. Transparent background. Every piece is seen straight from the front, lit softly from the upper left, with no cast shadow and no glow outside its own outline unless said. Every face is EMPTY: no icon, no letter, no number, no symbol anywhere on the sheet.
+>
+> Image 1 is the approved interface kit of this game: take its look from it (hammered dark iron, warm polished gold, thin gold inner lines, small rivets, hand-painted texture). Image 2 shows this kit's own button plates and badges: the long gold button, the long dark iron button with a pale steel rim, the long dull disabled plate, a small square dark badge with a thin gold edge, and a round dark cap with an iron rim and a thin gold inner ring. The new pieces are ROUND members of that same family.
+>
+> Top row, left to right, three round buttons of the same size, each a perfect circle about four fifths of its cell's height:
+> 1. The gold round button: the face is the same warm polished gold as the long gold button of image 2, with the same thin dark inner line running just inside a bevelled gold rim. Smooth, flat face.
+> 2. The iron round button: the face is the same near-black iron as the long iron button of image 2, with the same pale steel bevelled rim. Smooth, flat face.
+> 3. The spent round button: the same shape, dull and lifeless, as the long disabled plate of image 2: a flat charcoal face and a thin worn grey rim with no shine.
+>
+> Bottom row, left to right:
+> 4. The gold round button of piece 1 once more, the same size, with one thin bright pale-gold ring of light close around its rim, as a button that is armed.
+> 5. A small round count badge, drawn large to fill about half of its cell's height: a dark iron disc with a thin gold rim, made like the square badge and the round cap of image 2. Empty face.
+> 6. A small wide count badge, a short pill with fully rounded ends about two and a half times as wide as it is high, about one third of its cell's height: the same dark iron face and thin gold rim as piece 5. Empty face.
+>
+> Nothing else on the sheet: no labels, no captions, no frame, no ground.
+
+`tool_icons_sheet_t1.png`:
+> A square sheet of four separate flat line icons for the tool buttons of a dark medieval fantasy game. Two columns by two rows, one icon centred in each of the four equal cells, each icon filling about two thirds of its cell, wide empty margins, no icon touching another or the sheet's edge. Transparent background. No letters, no numbers, no labels, no frame, no shadow, no glow, no texture, no wood grain, no gradient.
+>
+> Image 1 shows the game's own five small icons, enlarged and blurred by the enlarging: two arrows chasing each other round a circle; a bookmark ribbon with a notched foot; a circle with a diagonal cross inside; two solid triangles pointing right; and a plain diagonal cross. Draw the FIRST FOUR again, the same designs, clean and sharp at this large size. Do not draw the plain cross. Image 2 is the game's approved interface kit, for the family the icons belong to.
+>
+> All four icons are drawn in ONE flat colour, the same very dark warm brown as in image 1, with strokes of ONE even weight as thin as the strokes of the circle with the cross in image 1, and with slightly rounded stroke ends.
+>
+> Top left: REROLL, two curved arrows chasing each other clockwise round an open circle, each with a solid arrowhead.
+> Top right: HOLD, an upright bookmark ribbon drawn as an outline, its foot cut into a V notch.
+> Bottom left: BANISH, a circle drawn as an outline with a diagonal cross inside it that does not touch the circle.
+> Bottom right: SKIP, two solid filled triangles side by side, both pointing right, in the same dark brown, of equal size.
+
+---
+
 ## KIT 191, THE MAKE OF THE KIT WRITES ONLY THE FILES THAT DIFFER AND REMOVES ONLY THE FILES IT NO LONGER MAKES; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (the keeper's row O3514; the lead's kt114, Dec 12, 2026)
 
 WHAT WAS WRONG (my find of KIT 189): `write` of `pipeline/art/ui_kit.mjs`, the bare run `node pipeline/art/ui_kit.mjs`, removed `public/assets/ui` WHOLE (`rmSync(out, { recursive: true, force: true })`) and wrote every file anew: 281 files for a change of two, a removal nobody asked for on a seat whose tree leaves pictures out, and every file's time moved though its bytes did not. So KIT 189 laid its two files by hand and did not run the make.
