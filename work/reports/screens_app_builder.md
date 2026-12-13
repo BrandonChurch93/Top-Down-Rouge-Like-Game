@@ -1,3 +1,78 @@
+## Dec 12, 2026, 11:05 PM MT. TWO RECORDS OF CLAUSES TURNED (the lead's pr238 and sa144): the small bar ride; the sticks
+
+Branch agent/screens-page-join, over e44ce63b15a6833f84b8647220431065fa8ee114. src/data/MANIFEST.json and the
+stored rides: NOT MOVED (three files under tests/app and this report; no line of src).
+NOT RUN on this head: the quick list, the whole test, the build, any page check.
+
+### A. THE SMALL BAR RIDE, pr238 (b) and (c): clause 2 of tests/app/small-bar-ride.test.ts, "moved for nothing"
+
+WHAT IT ASKED AND ASKS:
+- before e44ce63b: where the BARE marker's END meets no bar of a body whose arrow is laid, the cleared marker
+  is where the bare one is.
+- at e44ce63b: the same wherever the marker met no such bar ON ITS WAY (from where it first lay to where the
+  bare one ends); of a step that met a bar on its way alone: not across, nothing more.
+- now: of such a step all that is asked of a step whose bare marker ends on the bar: up over bars of the
+  window's lower half, down under bars of its upper half (of both halves, neither), never across; and, as of
+  every marker-step, the cleared marker over no such bar, in the window, on no new part of the HUD's top.
+
+THE COMMITS:
+- dac9dba574d36972ef8b1bf878a43135e501f06e: RED. The judging of one marker-step drawn out as
+  tests/app/marker-step.ts `judgeStep` (as e44ce63b held it inline), the ride calls it, and eleven cases of
+  made boxes in tests/app/marker-step.test.ts. MEASURED alone: the cases 3 FAILED of 11 ("up where the bar met
+  on the path is of the upper half: wrong"; "down where the bar met on the path is of the lower half: wrong";
+  "THE SAME QUESTION, AT THE END AND ON THE WAY"); the ride 7 of 7 (384 s); type check 0 lines.
+- cc4647e740034241aed40c3df006db26949d9ede: THE CURE. One question, `againstOf`, put to a bar met at the end
+  and to a bar met on the way. MEASURED alone: the cases 11 of 11; the ride 7 of 7 (386 s; in its five rides
+  wrongWay 0, movedForNothing 0, metOnWay 0); type check 0 lines.
+
+THE LEAD'S FOUR CASES, each by its name in the file: "moved with no bar on the path: moved for nothing" (green
+on both commits); "straight down under an upper bar met on the path: let through, and said met on its way"
+(green on both); "across, a bar met on the path: wrong" (green on both); "up where the bar met on the path is of
+the upper half: wrong" (RED on dac9dba5, green on cc4647e7).
+
+NOT SHOWN ON A RIDE HERE: no stored ride of the showcase on this head takes the way alone (metOnWay 0 in five
+rides; every bar met is of the lower half: metFoot 172, 351, 49, 1129, metTop 0). pr238 (d), the three steps of
+the ninth round's cut (33869, 33906, 33907 of the upright phone's ride), is the capture builder's measure.
+THE BOXES OF THE CASES ARE MADE: whole counts of a made unit, lengths of no window and no file of the game.
+
+### B. THE STICKS, sa144: the two turned clauses of tests/app/stick-anew.test.ts, and the fixed stick
+
+AS BUILT is src/app/inputs/touch.ts as 889fef6cf7aadf3c052ad603946f54e2e6516072 holds it (blob 273e39ce03767048e7e6bce570f6b762ea4418fe):
+that commit is the parent of 585bc6090d2b0d55e6d3886867cad51265cfd72d, the commit that changed touch.ts (to
+blob c43228dca5afb8f85fb1bbd2b9860db41078822c, which this head holds). The test file is this head's
+(blob 5abe16efba895e39878020d1eb6106b24c91dc50), unchanged since 585bc609. No file was changed for this record:
+the as built touch.ts was written into the tree, the one file ridden alone, and the path restored (status 0
+after, the blob read back).
+
+(1) THE TWO CLAUSES AS TURNED, AGAINST touch.ts AS BUILT. MEASURED: 2 FAILED, 14 passed of 16.
+- "A (O1874, narrowed by sa142 (a)) > floating: it keeps its anchor: the middle stays where the thumb landed,
+  the thumb leans from it as it rests, and back on its landing it leans nothing": fails at
+  tests/app/stick-anew.test.ts l.175.
+- "B (O1929) > with the stick held no finger waits: the thumb keeps the stick, and the other is no stick when
+  the thumb lifts": fails at tests/app/stick-anew.test.ts l.276.
+  Each: "expected { pointer: 1, middle: ... } to deeply equal ...": as built the middle is anew where the thumb
+  rests; the clause asks the middle where the thumb landed.
+AGAINST THE CURE (this head): 16 of 16.
+What each asked before 585bc609 (the pick of Dec 6): a held thumb has the Floating stick's middle anew where it
+rests and leans nothing until it moves. What each asks now (sa142 (a)): it keeps its anchor and leans from it.
+
+(2) THE FIXED STICK NEVER HAD THE FAULT. Its case stands in the same file: "A > fixed: the middle is the place
+the page hands as the ride goes on, as `begin` has it" (a thumb down before the screen, slid while it stood,
+still down as the ride goes on, the stick set to fixed). MEASURED: GREEN against touch.ts as built and GREEN
+against the cure. WHY, by the lines of touch.ts as built (889fef6c): l.153, `anew` calls
+`this.begin(this.pointer, this.at.x, this.at.y, restAt)` for a thumb held through the screen; l.80, `begin`:
+`this.origin = this.floating ? { x, y } : { ...restAt }`; l.81 keeps the thumb's place. So with the fixed stick
+the middle is the stick's place and the thumb leans from it at once: its offset steers from the first live
+step, as built. The cure (this head, l.165 and l.166) sets the same middle, `{ ...restAt }`, and leaves the
+thumb's place. The fault was the Floating stick's alone (l.80, `{ x, y }`: the middle anew under the thumb,
+so no lean). THE CLAUSE STAYS AS A GUARD.
+NOT MEASURED: the fixed stick against touch.ts as built through the core (clause (a) of
+tests/app/held-key-steers-after-a-hand.test.ts takes Floating first and stops there as built); the fixed stick
+on the built page; a real finger.
+ONE THING NO CLAUSE ASKS, said: a thumb held through a screen while the mode is turned from fixed to Floating.
+As built the middle came anew under the thumb; on the cure it stays the fixed stick's place. The clause "the
+mode is the one that stands as the ride goes on" turns Floating to fixed alone.
+
 ## Dec 12, 2026, 10:31 PM MT. O3400 CURED: what is held down steers from the first step after a hand
 
 Branch agent/screens-page-join, over 985e4facd (the section below). ONE head: ec44822e67a01e9b6fa4d8ba08f69be748aebf78.
