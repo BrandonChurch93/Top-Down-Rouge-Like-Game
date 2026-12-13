@@ -26,7 +26,7 @@ import { BOSS_OWNER, NO_END_WORDS, PART_FORM, playRun } from './play';
 import type { SimLike } from './play';
 import { RIDES_WITH, makeMind } from './policy';
 import { expectedGoldOf, ownsRevive, ranksBought, riderStartOfLand } from './riders';
-import { NOT_THE_PLANS_EXPECTED, show } from './table';
+import { NOT_THE_PLANS_EXPECTED, harmNotes, show } from './table';
 
 /** The table the whole ride writes when no file is named, and the record the gate reads. */
 export const LEVELS_TABLE = 'bots/out/levels.md';
@@ -1020,6 +1020,13 @@ export function printLevels(input: LevelsTableInput): string {
   out.push('');
   out.push(`One ride a level, window and seed (${input.seeds === 1 ? `seed ${input.seedFrom}` : `seeds ${input.seedFrom} to ${last}`}), each to its end or to its throw, by ${riderWords(input.rider)}. Data ${data.hash}, build ${input.buildCommit || 'not known'}.${input.rules ? ` ${input.rules}` : ''}`);
   if (input.expectedNote) out.push('', input.expectedNote);
+  // PICK (game-plan/ENEMIES-behaviours.md l.168, "No ground mark for a regular", gives the riders' tables no word;
+  // the lead's ruling of Dec 6, 2026, 3:56 PM MT says "every table of yours that counts harm" and names none; row
+  // O3437 of work/OWED.md): this table counts harm for every rider of its own, the end of a ride being a death
+  // where he can fall and `riderHit` standing among the events fired, also for the rider kept alive, who thinks
+  // as the rider `all`. So its head says the lines of the table of rides and of the campaign's (bots/table.ts,
+  // harmNotes), for the levels it holds. No ride and no count moves by it. To undo: drop the line under this.
+  for (const note of harmNotes(levels.map((id) => ({ id, fights: data.level(id).fights })))) out.push('', note);
   out.push('');
   out.push(`${ended.length} of ${levels.length} levels reach their own end (${OWN_END}) in every ride; ${levels.length - ended.length} do not. Of ${rides.length} rides, ${rides.length - thrown.length - other.length} reach the level's own end, ${other.length} end another way, ${thrown.length - noEnd.length} throw${noEnd.length === 0 ? '' : `, ${noEnd.length} reach no end within the guard of the command (${NO_END}: ${noEnd.map((r) => `${r.level} in ${r.window}${input.seeds === 1 ? '' : `, seed ${r.seed}`}`).join('; ')})`}.`);
   out.push('');
