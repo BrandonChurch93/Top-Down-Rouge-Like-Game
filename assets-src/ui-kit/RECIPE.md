@@ -2,6 +2,20 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 200, THE TEST OF A MOMENT'S STILL ASKED ALONE DRAWS BY THE KIT'S HELPER AND KEEPS THE DRAW'S FAULT: THE FOURTH OF THE SIX FILES KIT 190 LEFT; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (my own row, left NOT DONE by KIT 190 and KIT 197 to KIT 199; written Dec 13, 2026, MT)
+
+THE TURN is KIT 197's, KIT 198's and KIT 199's (below), word for word: the file's own `spawn` out, `const draw = drawBy(TOOL, ROOT)` for it, the body of its `beforeAll` the body of `kept(...)`, the keeper's own given to its one `beforeAll`, `drawn.said();` the first line of each plain row. No expect is taken away or turned and no row's name moves.
+
+THIS FILE: `tests/world/kit/ui_kit.stills_alone.test.ts`. One describe, ONE row ("a moment asked after another of its screen is the same still as that moment asked alone"), a plain test at every hour: no row of it may wait as an expected fail, so it takes no `if (drawn.fell()) return;` and its row of `TURNED` says `waits: 0`. It is off `WAITING` (two names left: `ui_kit.lot_O1615`, `page_strips` `.test.ts`) and holds the fourth row of `TURNED` in `tests/world/kit/ui_kit.draw_said.test.ts`.
+
+THE LIMIT'S NAME, A PICK (mine, a WORKING pick). This file named the limit of its draw `RIDES_MS`; every file turned before names it `DRAWS_MS`, and the holding test asks each turned file for the keeper's own given to the hook under that name. The const is RENAMED here, at its two places, the figure (7_200_000) not moved; the clause is not loosened. The mark stands in the comment over the const. TO UNDO IT: the old name at the const and at its one use, and a column for the limit's name in `TURNED`. The consts named `RIDES_MS` in `ui_kit.stills_end`, `ui_kit.lock` and `ui_kit.defeat_look` `.test.ts` are their own and are not touched.
+
+A LESSON FOR THE NEXT TURN, from a fault of mine that floor reader 2 found in the text before it was laid: THE HOLDING TEST READS THE WHOLE TEXT OF A TURNED FILE, COMMENTS TOO. It counts every `beforeAll` that is followed by an opening bracket and asks ONE; it looks for the keeper's call anywhere in the text. A comment of a turned file that writes that call out is counted as a second one, and makes the clause of the call's words unable to fail. Name the call in a comment by other words.
+
+MEASURED ON THE FILE ITSELF (a control, not kept in the tree): with the fixture `tests/world/kit/fixtures/draw_said/ends_at_once.mjs` in the tool's place, the file's one test is red in the json report and holds the tool's code and its own last line.
+
+NOT MOVED: the helper, the fixture, the stills tool, every picture, the pack, the register. The rides and the controls: the record of this rev in `work/reports/kit_builder.md`.
+
 ## KIT 199, THE RIDE'S LESSON TEST (O1794) DRAWS BY THE KIT'S HELPER AND KEEPS THE DRAW'S FAULT, AND THE HOLDING TEST NOW HOLDS THE LINE BY WHICH A ROW THAT MAY WAIT ASKS PLAINLY: THE THIRD OF THE SIX FILES KIT 190 LEFT; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (my own row, left NOT DONE by KIT 190, KIT 197 and KIT 198; written Dec 13, 2026, MT)
 
 THE TURN is KIT 197's and KIT 198's (below), word for word: the file's own `spawn` out, `const draw = drawBy(TOOL, ROOT)` for it, the body of its `beforeAll` the body of `kept(...)`, `beforeAll(drawn.before, DRAWS_MS);` its one `beforeAll`, `drawn.said();` the first line of each plain row. No expect is taken away or turned and no row's name moves.
