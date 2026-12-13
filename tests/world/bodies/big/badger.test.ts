@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
-import { settingNumber } from '../../../../src/data';
+import { bossCards, settingNumber } from '../../../../src/data';
 import { bombardierKit } from '../../../../src/sim/boss/bombardier';
 import { buildData } from '../../../../src/sim/contract/data';
 import { ticksOf } from '../../../../src/sim/contract/ticks';
@@ -45,6 +45,17 @@ function shown(m: BigMoment, from: number, to: number): string[] {
   return out;
 }
 const named = (clip: string) => Array.from({ length: keys[clip]! }, (_, k) => `${clip}-${k + 1}`);
+/**
+ * The count a cell of his card's table begins with (game-plan/boss-cards/LA1-borderland-keep.md, the table under
+ * his heading: a count, then a colon or `per throw`), read from the data made from the plan (src/data/boss-cards.json)
+ * by the kit card's code and the column's name, and typed nowhere (the lead's gp247 (3) (b), row O3732). Not a
+ * number where the card holds no such row, no such column or no count at the cell's head.
+ */
+function cardCount(code: string, column: string): number {
+  const card = (bossCards[`LA${landOf(body.id)}`] ?? []).find((c) => c.role === 'Bombardier');
+  const row = card?.tables.flatMap((t) => t.rows).find((r) => r['Kit card']?.raw === code);
+  return Number(/^\d+/.exec(row?.[column]?.raw ?? '')?.[0]);
+}
 const gap = ticksOf(kit.lob.gapS), kegs = kit.lob.count;
 const lob = attackOf(clips, 'lob')!, roll = attackOf(clips, 'roll')!, ring = attackOf(clips, 'ring')!;
 const T0 = 1000;
@@ -86,7 +97,8 @@ describe('the Powder-Badger\'s clips are timed by the rules\' kit of a Bombardie
 describe('the Keg Lob', () => {
   const wind = ticksOf(kit.lob.windupS), tell = lob.tell.ticks;
 
-  it('winds up through the three poses of a throw, evenly, before the first keg flies', () => {
+  it('winds up through the three poses of a throw, as many as his card gives a throw\'s tell, in their order, before the first keg flies', () => {
+    expect(keys['lob-tell']).toBe(cardCount('Bo1', 'Tell poses'));
     expect(clips.own!.windup!.clip.ticks).toBe(wind);
     expect(shown(at({ state: 'windup', stateSince: T0, until: T0 + wind, card: 'Bo1' }), T0, T0 + wind)).toEqual(named('lob-tell'));
   });
@@ -125,6 +137,8 @@ describe('the Keg Lob', () => {
 
 describe('the Fuse Roll and the Powder Ring', () => {
   it('rolls: the three keys of its tell, the shove held while the keg rolls, then he straightens, shades his eyes and claps', () => {
+    // the three of the name: as many as his card gives the tell of a Fuse Roll
+    expect(keys['roll-tell']).toBe(cardCount('Bo2', 'Tell poses'));
     expect(shown(at({ state: 'tell', stateSince: T0, until: T0 + roll.tell.ticks, card: 'Bo2' }), T0, T0 + roll.tell.ticks)).toEqual(named('roll-tell'));
     for (const lane of [roll.strike.ticks, Math.ceil(roll.strike.ticks / 2), 1]) {
       expect(shown(at({ state: 'strike', stateSince: T0, until: T0 + lane, card: 'Bo2' }), T0, T0 + lane)).toEqual(['roll-strike-1']);
@@ -206,7 +220,10 @@ describe('the stands: Hold Still and a blast of his own', () => {
     for (let k = 0; k < hunt; k++) expect(pose({ ...m, stateSince: T0 - 7 }, T0 + k).frame).toBe(pose(m, T0 + k).frame);
   });
 
-  it('holds the self-blast\'s four keys under the stand\'s own word, evenly over the stun', () => {
+  // The card numbers the key poses of the self-blast in a line of its own (LA1-borderland-keep.md l.98), in no table:
+  // the data made from the plan does not carry that count, so none is asked or typed here (the lead's gp247 (3) (b);
+  // the count onto the road of the data is asked of the keeper under row O3732, open).
+  it('shows every key the part names of the self-blast, in their order, under the stand\'s own word, through a clip as long as the stun', () => {
     const c = clips.own!.blasted!;
     expect(c.clip.ticks).toBe(stun);
     expect(kit.stunS).toBe(settingNumber('bombardier.self_blast_stun_s'));

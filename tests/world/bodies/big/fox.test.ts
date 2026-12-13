@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PART as SPRAY_PART } from '../../../../src/world/effects/steel';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
+import { bossCards } from '../../../../src/data';
 import { runnerKit } from '../../../../src/sim/boss/runner';
 import { buildData } from '../../../../src/sim/contract/data';
 import { ticksOf } from '../../../../src/sim/contract/ticks';
@@ -39,6 +40,17 @@ const T0 = 1000;
 const at = (over: Partial<BigMoment> = {}): BigMoment => ({ id: 0, open: false, speed: kit.runLs, ...over });
 const pose = (m: BigMoment, now: number): BigPose => body.poseAt!(m, now);
 const named = (clip: string) => Array.from({ length: keys[clip]! }, (_, k) => `${clip}-${k + 1}`);
+/**
+ * The count a cell of his card's table begins with (game-plan/boss-cards/LA1-borderland-keep.md, the table under
+ * his heading: a count, then a colon), read from the data made from the plan (src/data/boss-cards.json)
+ * by the kit card's code and the column's name, and typed nowhere (the lead's gp247 (3) (b), row O3732). Not a
+ * number where the card holds no such row, no such column or no count at the cell's head.
+ */
+function cardCount(code: string, column: string): number {
+  const card = (bossCards[`LA${landOf(body.id)}`] ?? []).find((c) => c.role === 'Runner');
+  const row = card?.tables.flatMap((t) => t.rows).find((r) => r['Kit card']?.raw === code);
+  return Number(/^\d+/.exec(row?.[column]?.raw ?? '')?.[0]);
+}
 /** What a state shows from one tick to another, each once, in order: the key under, or the key over it where `over` is asked. */
 function shown(m: BigMoment, from: number, to: number, over = false): string[] {
   const out: string[] = [];
@@ -217,7 +229,9 @@ describe('the baked clips', () => {
       expect(new Set(shown(o, T0 + Math.ceil(open * HALF), T0 + open))).toEqual(new Set(named('open')));
     }
   });
-  it('spills on a word of its own: the strike\'s key and the recovery\'s three on the rider\'s layer, evenly over the rest that follows', () => {
+  it('spills on a word of its own: the strike\'s key and the recovery\'s three, as many as his card gives each, on the rider\'s layer in their order through the rest that follows', () => {
+    expect(keys['rider-caltrop-strike']).toBe(cardCount('R1', 'Strike poses'));
+    expect(keys['rider-caltrop-recovery']).toBe(cardCount('R1', 'Recovery poses'));
     const rest = state('spilled', times.rest);
     expect(shown(rest, T0, T0 + times.rest, true)).toEqual([...named('rider-caltrop-strike'), ...named('rider-caltrop-recovery')]);
     for (let now = T0; now < T0 + times.rest; now++) expect(named('move')).toContain(pose(rest, now).frame);
@@ -264,6 +278,12 @@ describe('the baked clips', () => {
     expect(hit.squash).toBeLessThan(plain.squash);
   });
   it('dies by its four keys inside the fall, the last fading through its own share, after a hitstop on the picture of the tick he died', () => {
+    // PICK (the giants painter's, RULE 24; the lead's gp247 (3) (b), row O3732): the four of the name is read from the
+    // data as the fall over a key's time (game-plan/ENEMIES-bosses.md l.231 gives a boss's death its keys, a key's time
+    // each of the fall; his card, LA1-borderland-keep.md l.165, numbers as many): the data holds the two times and no
+    // setting of the count itself.
+    // To undo: take this expect out and turn the name to say every key the part names of his death.
+    expect(keys.death).toBe(times.deathFall / times.deathKey);
     const run = at({ state: 'run' }), died = T0 + 7;
     const alive = pose(run, died), held = pose({ ...run, deadAt: died }, died + times.deathHitstop - 1);
     expect(held).toEqual({ ...alive, clip: 'hitstop', t: times.deathHitstop - 1 });

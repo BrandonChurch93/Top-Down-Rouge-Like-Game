@@ -230,6 +230,12 @@ describe('the giants prepared up to the take', () => {
         const part = JSON.parse(readFileSync(join(SRC, folder, 'part.json'), 'utf8')) as { looks: { look: string; sets: Record<string, string[]> }[] };
         expect(part.looks[0]!.look, folder).toBe(plan.id);
         expect(Object.fromEntries(Object.entries(part.looks[0]!.sets).map(([clip, names]) => [clip, names.length])), folder).toEqual(built.clips);
+        // the part's sets hold, clip by clip, the keys cut and no other: so the count a card's line gives a clip (`counts`,
+        // the next clause, with the quotes held by the clause before this one) is the count of that clip in the
+        // part, and a test that names such a count in words stands on it (the lead's gp247 (3) (a), row O3732)
+        const cut: Record<string, string[]> = {};
+        for (const k of built.keyNames) (cut[k.replace(/-\d+$/, '')] ??= []).push(k);
+        expect(Object.fromEntries(Object.entries(part.looks[0]!.sets).map(([clip, names]) => [clip, [...names].sort()])), folder).toEqual(cut);
       }
     }
   }, READ_MS);
