@@ -70,8 +70,8 @@
 // WHAT IT DOES NOT HOLD: the ice's look, its pieces and its size on a pack's frames (the bodies builder's); WHERE
 // the box lies (./painter.test.ts, ./open-ease.test.ts and ./freeze-scene.test.ts hold the box a stunned giant
 // tells; the cure moves none of its numbers); the thaw's box of a free body number for number (the free body's
-// pose is its own); the telling of a long hold's end in the ice of code, which the scene's item lays (a giant's
-// painter says nothing of motion to it: a row of its own); a hit's flash under the veil; what a body carries
+// pose is its own); the telling of a long hold's end in the ice of code, which the scene's item lays
+// (./giants-code-ice-end.test.ts); a hit's flash under the veil; what a body carries
 // behind or before it under the veil (it wears none: the veil is on the body's own shape); a lord (the bodies
 // builder's src/world/bodies/lord.ts); the scene's listing (./freeze-scene.test.ts).
 // No number of the game is typed: the boxes of the book are a test's own, every colour, share and length of the

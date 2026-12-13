@@ -111,7 +111,7 @@ function held(line: BodyLine, facing: 1 | -1, reduce: boolean) {
 }
 
 describe('a long hold tells its end in the ice of code round a giant or a boss (kit/addenda/025 l.30; ice.ts, frozenMarkOf, noteBody `moves`)', () => {
-  it('(1) with motion on, the scene\'s item after it lays the bodies\' ice of the telling WITH MOTION round the box it told: not the still change, not the calm ice', () => {
+  it('(1) with motion on, the scene\'s item after it lays the bodies\' ice of the telling WITH MOTION round the box the ice lies round: not the still change, not the calm ice', () => {
     for (const line of BIG) for (const facing of [1, -1] as const) {
       const { mark, shake, still, calm } = held(line, facing, false);
       expect([mark[0].length > 0, same(mark, shake), same(mark, still), same(mark, calm)], said(line, facing)).toEqual([true, true, false, false]);

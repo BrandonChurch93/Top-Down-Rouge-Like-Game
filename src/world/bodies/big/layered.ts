@@ -324,7 +324,9 @@ export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (it
     if (spray) spray(item, sink, pose, f, scale, tall);
     // He tells the box of the key he stands in (ice.ts, noteBody), as bigPainter does and with its reasons: the
     // body's own key; stunned as before, `held`; on a book that holds the painted pieces free too, and `within`.
-    if (stunned || glassStands(frames)) noteBody(sink, item.id, cx, cy, w, h, alpha, stunned, glassStands(frames));
+    // He says whether motion is on (noteBody, `moves`), as bigPainter does and with its reason: the scene's
+    // `frozen` item shakes the ice of code it lays round this box only where he said so.
+    if (stunned || glassStands(frames)) noteBody(sink, item.id, cx, cy, w, h, alpha, stunned, glassStands(frames), (item.flags & FLAG.reduceMotion) === 0);
     if (within) {
       // the veil on his own shape, the body's and the weapon's as a hit lays them (above), then the ice's other
       // half: as bigPainter lays both (./painter.ts, with its PICK of where the veil lies)

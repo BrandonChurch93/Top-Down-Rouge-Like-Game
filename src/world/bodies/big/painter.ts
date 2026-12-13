@@ -227,7 +227,13 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     // On a book of code a free body tells nothing, as before Dec 13, 2026: its thaw falls round the disc of the
     // item (ice.ts, thawMarkOf, the bodies builder's PICK, "a body whose painter tells a held body alone"; the
     // thaw under the ice of code is not this seat's to move: floor reader 2, Dec 13, 2026, 7:31 AM MT).
-    if (stunned || glassStands(frames)) noteBody(sink, item.id, cx, cy, w, h, alpha, stunned, glassStands(frames));
+    // IT SAYS WHETHER MOTION IS ON (noteBody, `moves`: the bit reduceMotion read off its own item and found clear;
+    // src/contracts/world.ts, WorldFlags, reduceMotion: "on a held living body's item ... A painter reads it and
+    // stills what it moves"), as the bodies' painter of a regular says it: the scene's `frozen` item wears no such
+    // bit and shakes the ice of code it lays round this box, in a long hold's telling, only where this painter
+    // said so (ice.ts, frozenMarkOf). Until Dec 13, 2026 it said nothing and that ice told its end by the still
+    // change with the option off too (tests/world/bodies/big/giants-code-ice-end.test.ts).
+    if (stunned || glassStands(frames)) noteBody(sink, item.id, cx, cy, w, h, alpha, stunned, glassStands(frames), (item.flags & FLAG.reduceMotion) === 0);
     if (within) {
       // The veil on its own shape: the shape of every key it shows, as a hit lays it (above), at the wash's
       // strength, whole over a danger mark where the cluster gives way (ice.ts, iceVeil, iceOverMark). A key that
