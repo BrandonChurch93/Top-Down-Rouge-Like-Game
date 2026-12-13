@@ -1,9 +1,6 @@
 {
   "note": "The lines of an attack's beat (cue, trigger, key; the elite forms' lines at the rate marked so) of each body of the rosters that is no middle boss's and of each lord, that no ride of tests/sound/owed-moves.test.ts asked for when this list was made: its sender is not there, or the line names an attack its body does not send, or no ride of that file reaches its act. The list may only fall. Made by SOUND_MOVES_WRITE=1; not written by hand.",
   "bodies": {
-    "enemy_la8_marble_acolyte": [
-      "E096 attackBeat enemy_la8_marble_acolyte|Geometric Formation|tell"
-    ],
     "enemy_la5_snow_stalker": [
       "E094 attackBeat enemy_la5_snow_stalker|Shatter Shards|strike"
     ],
@@ -38,29 +35,12 @@
     "enemy_la8_chime_caller": [
       "at the rate: E086 attackBeat enemy_la8_chime_caller|Marching Rally|strike"
     ],
-    "enemy_la1_camp_looter": [
-      "E092 attackBeat enemy_la1_camp_looter|Back Kick|tell",
-      "E093 attackBeat enemy_la1_camp_looter|Back Kick|strike"
-    ],
-    "enemy_la2_relic_stag": [
-      "E092 attackBeat enemy_la2_relic_stag|Back Kick|tell",
-      "E093 attackBeat enemy_la2_relic_stag|Back Kick|strike"
-    ],
-    "enemy_la3_sunken_peddler": [
-      "E092 attackBeat enemy_la3_sunken_peddler|Back Kick|tell",
-      "E093 attackBeat enemy_la3_sunken_peddler|Back Kick|strike"
-    ],
-    "enemy_la7_gilded_hob": [
-      "E092 attackBeat enemy_la7_gilded_hob|Back Kick|tell",
-      "E093 attackBeat enemy_la7_gilded_hob|Back Kick|strike"
-    ],
     "any body": [
       "A056 attackBeat *|Lingering Bile|tell",
       "A057 attackBeat *|Lingering Bile|strike",
       "A059 attackBeat *|Sand Ridges|recovery",
       "A060 attackBeat *|Shatter Shards|tell",
-      "A061 attackBeat *|Cinder Fall|tell",
-      "A062 attackBeat *|Fae Glamour|strike"
+      "A061 attackBeat *|Cinder Fall|tell"
     ]
   }
 }
