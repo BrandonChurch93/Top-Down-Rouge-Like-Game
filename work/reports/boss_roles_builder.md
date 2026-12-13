@@ -101,6 +101,117 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 20 OF THE OGRE'S SET: 29 CHANGES, 26 CAUGHT, 3 STAND AND NONE A HOLE BY READING. THE KEEPER'S TWO ASKS: THE ROW'S BOX IS NOW ASKED INTO ITS MARK (A TEST ALONE); O577, TWO RED OF THE WARCHIEF'S RIDES, KNOWN SINCE DEC 3 (Dec 13, 2026, 12:43 AM MT, clock read)
+
+Signed J2. No file of `src` changed. Not a mover: one test file and this record. The head lies over
+b7b880eaae5858799fdf798f796b03d3458153b0 and holds main 02dfdff035c829feb1a1b9021385ca3a125d15e6, NOT the
+ninth (48c727d8, the lead's lb239 of 12:34 AM MT: this seat fetches nothing before K1's line).
+
+THE ORDER: the lead's br221 (my own open rows by rule 24); the keeper's row O3041; floor reader 9's GO of
+Dec 12, 11:59:24 PM MT for the plan and list 1; K1's lines of 12:01:46 AM ("LET IT RIDE ON TO ITS END ...
+The crossing is no fault of yours") and 12:11:06 AM MT (the three parts of list 2: "The end line to us
+both, the four named caught or stood"). The keeper's asks of 12:17 and 12:27 AM MT, answered below.
+
+### SWEEP 20, MEASURED by the tool's exit codes
+
+- THE TOOL: `/tmp/la3/sweep3/sweepb.py`, md5 888c6a3c69d35f98d3ce205bb2e63ca2, 10,657 B, its file time
+  Dec 12, 5:54:18 PM MT, read whole by floor reader 9 before the first ride; the same md5 after the last.
+  The set `ogreA.json` (md5 855115ba2fa65ca727fbd91707fa9f9b, 1,994 B); list 1, 157 files (md5
+  0a0cafe5b5fa49490850306c4cb85533); list 2, 285 files in three parts of 95 (md5
+  2201027b8422b31d62773b823eeb00a9); every name of both under `tests/sim/boss`, neither list holds
+  `tests/world/kit/ui_kit.lay.test.ts`. Seed 20. The tree: b7b880ea, clean.
+- WHAT A CHANGE IS: one sign turned on one line, the file laid back from a kept copy after each ride. 29
+  changes: 28 lines of `src/sim/boss/index.ts` between l.927 and l.4179 and 1 of
+  `src/sim/boss/breaker-la1.ts` (l.89); the whole list stands in the scratch's `plan-ogre-20.txt`.
+- THE RIDES, one at a time, nothing beside them: the plan 11:59:27 PM, exit 0. List 1, 11:59:31 PM to
+  12:09:10 AM: 25 caught, 4 stood; lowest free 2,478 MiB. Part 1, 12:11:17 to 12:20:33 AM: 1 caught, 3
+  stood; lowest 2,467 MiB. Part 2, 12:20:44 to 12:26:24 AM: 3 stood; lowest 2,492 MiB. Part 3, 12:26:34 to
+  12:34:08 AM: 3 stood; lowest 2,466 MiB. Each exit 0; no ride ended at its limit (the longest 152 s), no
+  stop for space. After each: the five files (`index.ts`, `kit.ts`, `beats.ts`, `breaker.ts`,
+  `breaker-la1.ts`) equal to their kept copies by cmp, `git status` 0 lines, no vitest alive.
+- A SLIP SAID: K1's word of 11:59:55 PM (three reads to floor reader 9 before a list rides) crossed the
+  start of list 1 by 24 s; he ruled it no fault and the ride went on; the reads went before the parts.
+- WHO CAUGHT: 23 by `barrier-sides-six-signatures.test.ts` (the first file of list 1; it is green under
+  the three changes that stand, so its red is the change's and not its own), 2 by
+  `box-marks.test.ts` (index.ts l.3688, breaker-la1.ts l.89), 1 by `beat-helpers-marks.test.ts` in part 1.
+
+| Line of `index.ts` | The change | After all 442 files | By reading |
+| --- | --- | --- | --- |
+| l.4179 | `hazard && pieces.length > 0` to `\|\|` | CAUGHT in part 1 by `tests/sim/boss/beat-helpers-marks.test.ts` | held |
+| l.3132 | `met.t * c.lengthL < wall` to `<=` | STANDS | A TIE: it differs only where a soft barrier is met at the very length at which the ring's wall is met: two lengths worked out by two different sums. No test built; STATED, not measured. |
+| l.3153 | `own.lane < kitFor(...).leadingEdgeL` to `<=` | STANDS | A TIE: it differs only where a solid leaves a lane exactly as long as the front that hurts. The note over the line says which way a tie falls ("A lane of the front's length or more is told and run as before"); the lane's length is the product of a met share and the Charge's length, and I found no placing that makes it the kit's number to the last bit. No test built; STATED, not measured. |
+| l.3762 | in `stuns`, `return false` to `return true` where no stun is owed | STANDS | CHANGES NOTHING: `stuns` is called at l.4090 and l.4106 as a bare statement and by no other line of `src` or of `tests/sim/boss` (rg); what it gives is read by nobody. |
+
+SO: 26 caught of 29, 3 stand, none a hole by my reading. `index.ts` is the bosses' builder's: the three
+are named to him in one line, no cure by my hand.
+
+LEFT OF O3041: the 46 slow files outside both lists (`out-of-lists.txt`: the tool has no word for them; a
+turn of the script goes to K1 for reading first); the Giant's set, 551 changes on 217 lines of `index.ts`
+and 3 on 2 of `beats.ts` by the tool's count.
+
+### The keeper's ask of 12:17 AM MT: does 2a946e5b ask `warlord-muster-mark.test.ts` l.144's clause of the box? NO; now it is asked
+
+- READ: the clause "the row in its mark" (l.142 to l.145) takes `h.shape.kind === 'capsule' && h.shape.r >
+  0`. Since row O2045 (822b148c, under main) the row that marches is the contract's box (`warlord.ts`,
+  `rowOf`), and a capsule is left only as the point without size of a side with no floor. So no row with
+  floor reached the clause. 2a946e5b did not touch the file (its one commit is e9a97571 of Dec 6).
+- BUILT, the test alone, c1c6024e178df43f47972e2f3d849e0d75bf2f79: beside the old clause (kept: no check
+  taken away) the same is asked of the box, each of its four corners in its side's mark, to the hair by
+  which the test already reads the mark's back (two ticks of the march); the count `rows` must be over
+  none, so the clause cannot fall silent again. No number of the game typed.
+- MEASURED, the file alone, 12:36:10 to 12:36:47 AM MT: 1 passed of 1; `rows` 4,425 (each with four
+  corners), `boxes` 6,066, `bare` 594. No fault of the game: the row lies in its mark.
+- THE CONTROL, by my hand and not kept, 12:41:33 to 12:41:38 AM MT: the row's box made twice as deep in
+  `rowOf` (one line of `warlord.ts`, mine), the same file 1 failed of 1, at the new clause alone ("tick
+  451: side 1, the row's corner (-1, -1) in its mark: expected 0.5999999999999988 to be less than or equal
+  to 0.10666666666666667"); before the new clause this file was green under that change by reading (no
+  other line of it reads the row's shape where it is a box). The line put back by the editor, `git status`
+  the test file alone; the file again, 12:41:49 to 12:42:25 AM MT: 1 passed of 1.
+- tsc --noEmit, alone, 12:40:13 to 12:40:38 AM MT: exit 0.
+
+### The keeper's row O577 (12:27 AM MT): two red of the ten rides of `warlord-ride.test.ts` l.101
+
+(a) IS TWO RED KNOWN TO ME, AND SINCE WHICH HEAD: yes, since Dec 3. What my record holds, each MEASURED
+with the word `WARCHIEF_RIDES=1`, seed 20261202, the plain form on LA1.6:
+
+| When | Tree | Red at `expect(f.fightFrom).toBeGreaterThan(0)` | Where in this file |
+| --- | --- | --- | --- |
+| Dec 3, 10:14 to 10:22 AM MT | 269230f8 | ONE: away, far (the straight rider came to his cap of 180 s there) | "THE RIDES ON THE MERGE" |
+| Dec 3, 2:36 to 2:45 PM MT | 6bdbc542's tree | TWO: away, far and away, straight | "BUILD-33 point 7 (6bdbc542)" |
+| Dec 6, 12:43:56 to 12:58:34 PM MT | b2dd399c | ONE: away, straight (9 passed of 10) | "J2b: THE WARCHIEF'S RIDES (O734)" |
+| Dec 13, 12:37:25 to 12:39:50 AM MT | c1c6024e's tree (holds main 02dfdff0) | TWO: away, far and away, straight | here |
+
+The last line is mine of this night, the two rides alone (`-t "plain, away"`: 2 failed, 8 skipped of 10;
+the other eight NOT ridden by me, floor reader 1's "two of ten" on 02dfdff0 is his). Both lines of the
+print: "no fight in 93600 steps at 420.00 s of the level's clock; held in fight 2 of the level (Brigand
+Quarrelmaster), stage fight", the far rider's named at tick 27482, the Quarrelmaster's body at 100.0%; the
+straight rider's named at tick 27368, its body at 98.6%. So the count has stood at one or two as the trees
+moved what these riders carry into that fight; the "one" of my section of Dec 6 was that day's measure,
+not a rule (`warlord-ride.ts` l.63 to l.66 names no count). UNKNOWN: which head between b2dd399c and
+02dfdff0 brought the far rider back among the held; not looked for.
+
+(b) MY PICK: the ruled failing expect covers both; nothing is cured in the test's hand. One cause, one
+line: a rider who only flees is kept alive by the measure's own hand (`kept`), the level's clock does not
+run in a fight, so the Quarrelmaster's fight never ends and the Warchief's hour never comes (MEASURED Dec 6:
+with his health his own the same knight falls 48.38 s into that fight; no stalemate of the game). The
+lead's ruling of Dec 6 stands on it word for word ("(c) the failing expect stays", it rides only under the
+word), and the ride's line names what held it (`RideFacts.held`). To take the second red away by the test's
+hand would be to tune the measure to hide what it says. Not a fault of a new save's first ten minutes:
+LA1.6, a measure's rider, a hand no player has. To undo the pick: a third form of `kept` (the hand until
+the Quarrelmaster's fight is named, then none), which I did not build on Dec 6 and do not build now.
+
+### NOT DONE, NOT RUN
+
+- The whole of `tests/sim/boss` on this head: NOT ridden (my rule br193 asks it of a head with a merge or a
+  change of a role's `src`; this one has neither). Last whole: b80aade2, 487 passed, 5 skipped of 492.
+- No build, no page check, no `npm test`. `node tools/skips.mjs --check` not ridden again (no mark moved).
+- No test for the two ties, no word for the 46 slow files, the Giant's set not begun.
+- Free 2,512 MiB (df -BM) at 12:42:46 AM MT.
+- A SLIP SAID: six small turns of this section's own words were written by one short python call in place
+  of the editor, against my own rule (a script is read before it writes in the clone). It wrote this file
+  alone; the staged list and the numstat (this file, lines added, none taken) were read after it.
+
+
 ## J2: O3496, THE READER BY BODY BESIDE `entryKeyOf`, DRAFTED WITH THE DATA'S DOOR HANDED IN. A FAILING TEST FIRST. NO SENDER TURNED, NO MADE FILE TOUCHED, NOT A MOVER BY KIND. AND WHAT WAITS ON THE ONE RENEWAL. (11:53 PM MT, Dec 12, 2026, clock read)
 
 THE ORDER: the keeper's row O3496; the lead's pb117 ("The reader by body beside entryKeyOf in
