@@ -5243,12 +5243,18 @@ const GAIT_WORD: Record<Gait, MoveGait> = { slow: 'Slow', walk: 'Walk', run: 'Ru
  * giantGait: "the speed class of its regular").
  * THE CLINK: once a rest, on the first tick at or past the share of the rest from which `REST_CLINK` shows,
  * on which the body stood (where it walks, the trot shows and steps). `BeatsOwn.clinked` keeps it once, since
- * a freeze moves the rest's clocks on (holdClocks).
+ * a freeze moves the rest's clocks on (holdClocks). It is said under a word of its own, `restClink`, and
+ * never under the cue's (row O3464; the lead's cm261 (5) of Dec 13, 2026, 6:35 AM MT: "the key of its own for
+ * the rest clink"): the data pairs that word with the body in a line of its own under the cue, so that who
+ * hears the events alone tells the soft clink from a step.
  * PICK (the picture's clock of a loop is not in the state: it stands apart by the body's number, phased of
  * src/world/bodies/big): the loop is counted on the sim's own clock, the same for every body, so a step may
  * sound up to a loop's share off the hoof shown. To undo: give the loop the picture's start.
- * PICK (the cue's "softer"): the event holds no loudness; the fight's pose is 'rest' on the tick of a clink
- * and of a step of the rest, by which the sound may tell them. To undo: nothing of the rules'.
+ * PICK (the cue's "softer", game-plan/sound/cues.tsv, B247; the plan names no word for the clink: the bosses'
+ * builder's of row O3464, held by tests/sim/boss/giant-rest-clink-own-key.test.ts): the event holds no
+ * loudness; the clink is told by its word, `restClink`, a short name as the data keys a moment by (beats.ts,
+ * sayMoment), and a step of the rest keeps the cue's own. To undo: say `FETLOCK` for the clink as for a step,
+ * and take the data's line of the word out.
  * PICK (the cue names "every step of the trot" and no gait; J 187): the gait of the pose is the kit's
  * `giantGait`, the speed class of the giant's regular; the picture reads the gait of the regular's row of the
  * roster, and no test holds the two reads against each other. To undo: read the roster's word here.
@@ -5275,7 +5281,8 @@ function sayTrot(state: State, ctx: Ctx, fight: BossFight, was: { pos: Vec; phas
     says = key(tick) !== key(tick - 1) && TROT_STRIKES.includes(key(tick));
   } else if (own.phase === 'rest' && !mem.clinked && REST_POSES.length * (tick - own.since) >= REST_POSES.indexOf(REST_CLINK) * (own.until - own.since)) {
     mem.clinked = true;
-    says = true;
+    // The clink's own word (row O3464), as the data's line under the cue keys it: never the step's.
+    sayMoment(ctx, body, 'restClink');
   }
   if (says) sayMoment(ctx, body, FETLOCK);
 }
