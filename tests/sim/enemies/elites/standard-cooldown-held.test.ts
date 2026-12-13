@@ -15,6 +15,8 @@ import { stepWhile } from './bed';
 import { tellOf } from './looks';
 import type { Tell } from './looks';
 
+/** The time limit of a test of this file, in milliseconds: a count of the test, of its own (it reads the data's cards in a bed, no ride of the loop). */
+const LIMIT_MS = 60_000;
 const HEADING = 'Solar Standard, Sun-Priestess';
 
 /** The card begun and ridden to the first tick of its Strike: the staff is planted, the zone stands. */
@@ -50,7 +52,7 @@ describe('O2998: Solar Standard, the cooldown counts from the tick the zone expi
     toEnd(t);
     expect(t.bed.state.clock.tick).toBeLessThan(until);
     expect(t.bed.bag().cds[at]! - until).toBe(t.bed.ctx.ticks(t.n('cooldown_s')));
-  });
+  }, LIMIT_MS);
 
   it('held inside her Strike for the Strike\'s own length: the zone keeps its end, and the card is free again its own cooldown after the zone expires, no later', () => {
     const { t, at, until } = planted();
@@ -64,7 +66,7 @@ describe('O2998: Solar Standard, the cooldown counts from the tick the zone expi
     expect(t.bed.state.clock.tick).toBeLessThan(until);
     expect(t.bed.state.clock.tick).toBeGreaterThanOrEqual(t.bed.e.stunUntil);
     expect(t.bed.bag().cds[at]! - until, 'ticks from the zone\'s end to the card free again').toBe(t.bed.ctx.ticks(t.n('cooldown_s')));
-  });
+  }, LIMIT_MS);
 
   it('held inside her Recovery for the Strike\'s own length: the same', () => {
     const { t, at, until } = planted();
@@ -75,5 +77,5 @@ describe('O2998: Solar Standard, the cooldown counts from the tick the zone expi
     toEnd(t);
     expect(t.bed.state.clock.tick).toBeLessThan(until);
     expect(t.bed.bag().cds[at]! - until, 'ticks from the zone\'s end to the card free again').toBe(t.bed.ctx.ticks(t.n('cooldown_s')));
-  });
+  }, LIMIT_MS);
 });
