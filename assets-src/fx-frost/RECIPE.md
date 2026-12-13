@@ -148,3 +148,21 @@ How to make it again (one job at a time; read the free disk first):
 PICKS of the script (its own lines at 8cb43770): BEFORE, AFTER, PAD, TIMES, SMALL, PER, ROOM, KNIGHT, POINTS (the block under the imports). SEEN, EDGE, NEAR are `assets-src/fx-hunt/cap_states.py`'s. The shape, its reach and its angle are the scan's; the kept time is read by name (src/scenes/level/kinds.ts SHAPE_KEPT_S; standin-style.ts LIFE_S.burst for a circle); the step rate is `sim_step_hz` of src/data/settings.json. No number of the game is typed.
 
 The measures and the faults: `work/reports/effects_painter.md`, the entry of this time.
+
+## The mount's breath, one offer beside the approved MU6-1, Dec 12, 2026, 8:30 PM MT: a sheet, nothing built (row O1147; the lead's fx162 (3))
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+What it is: `offer_sheet.py`, a script that lays ONE offer for the mount's frost breath on pictures and measures what it drew. Nothing of the game moves: no painter, key or test is touched; no take (the plume is the smallest of take 2's three, `original/t2_frost.png`).
+
+How to make it again (alone; it starts git alone, under GIT_NO_LAZY_FETCH=1, and reads three approved pictures as blobs of the main it is given; nothing is fetched):
+1. A first look into out/work/frost-offer/ (untracked): `python3 -B assets-src/fx-frost/offer_sheet.py --main <the full sha of the main the Dec 11 record names> --look`.
+2. The leaf and its record under proof/: the same without `--look`, with `--faults <a file of what a fresh eye would fault>`. It does not write over a leaf that stands and differs; it writes `proof/frost-offer-wide.measures.json` over the one that stands.
+
+What it reads by name, and types no number of the game: the rules' cone of the game's own tick 723 (its place, direction, reach, angle and the window's px a L) from `proof/e-frost-strip-stage-1-wide-56e20bc4.measures.json`; the muzzle from `pieces/index.json`; `FROST.most` from src/world/effects/mutations.ts; the palest and the darkest floor from assets-src/body-common/proof/rim-measures.json; the game as it is and the same tick without the breath from the Dec 11 leaf itself.
+
+What it holds before it writes (it stops where one fails): every cell of the offer differs from its twin without it; the two floors differ; the three moments and the plume alone differ each from each; the plume's point, read from the drawn still, lies within `POINT_PX` of the muzzle; nothing is drawn beyond `FAR` of the rules' reach; the game's two cuts differ.
+
+PICKS of the sheet (its own frame, nothing of the game; each named at the head of the script): `MIST` 0.7, `BLUR` 9, `NOISE` 6, `POINT_PX` 8, `FAR` 1.05, `ROOM` 1.5, `BAND` 40, `GAP_PX` 12, `PER_LINE` 4, `RIDER_X` 60, `MUZZLE_Y` 190, the cell 480x402, the head 3 times; READ BY EYE on the approved MU6-1: its muzzle, its ground point, the box of its own puff (cut away for the offer's cells, said on the sheet).
