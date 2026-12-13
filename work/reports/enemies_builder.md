@@ -1,5 +1,199 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 13, 2026, 6:36 AM MT. The narrowing of BAND and PAST (pr290 (4), pr292): built, probed on main, passed, joined into the movers; green at both views
+
+Labels as in the entry below. Every time is Mountain Time by `TZ=America/Boise date`, read in a step of its own.
+
+### Owed from the entry below (floor reader 9's PASSED of 1eacf8ab, 5:06:07 AM, six things named, none a bar)
+
+1. `git write-tree --missing-ok` before that commit: NOT RUN. It is run before the next.
+2. The minute of section (5), 1:30:42 AM: UNKNOWN; no other minute has come from the tools builder.
+3. Not in that entry and set down here: the lead's pr292 (5:03 AM), pb131 (5:04 AM), my D en131 and D en132,
+   K1's word of 5:07:07 AM (the record's push NOT NOW: one push when floor reader 9 has passed the head after
+   the lead's three terms; the commit 1eacf8ab stays local, no second one of it).
+
+### (1) The lead's lines since
+
+- pr290 (4:59 AM): my pick stands, mine to build: ONE commit of the one file over ce0d54e3, read by floor
+  readers 5 and 9, FOUR BOUNDS (a) to (d). (5): why the shield stands charged on the movers, one line: D en131.
+- pr292 (5:03 AM): the hold of the fourth on 5286a4ae ends on three terms: (a) the narrowed file on my mover
+  head by a merge of my own, green at BOTH views on K1's line; (b) the probe on main with ce0d54e3 says why
+  main's ride of seed 20261202 is hurt and not turned; (c) if it is anything but the course of the fight, ONE
+  line to the lead before the head enters a list. The head is a MOVER: the round after the tenth.
+- pb129 (4:42 AM), pb131 (5:04 AM): the flanker beyond the wall of a locked ring is the contract builder's to
+  cure in my src/sim/enemies/index.ts, by my YES BY PATH (en128; D en132, 5:04:45 AM for the second place; my
+  own word on `const ROUNDING = 1e-9` at 5:19:44 AM to K1, floor reader 9 and him). His commits, STATED:
+  fda436116f52b1532849352d580c422f48f63e9c (the test) and 4d9badb3f8c9d267e0bf66cc3a431ee3cecaaffa (the cure,
+  54 in, 2 out; c2.diff 63 lines md5 070b330349ff24b70c94a721264a5400, READ by me once and whole; his head's
+  tree not read by me, nothing of it run by me). I take both by a merge of my own; no second cure. The guard
+  test of pb131 (3), every kind that pursues inside a locked ring, is my row: see (5).
+- pr294 (5:23 AM): tests/lands/la2/level-1-kiter.test.ts is ONE head's to turn, mine; a count quoted by its
+  name names the text with it (my 5286a4ae: 348 lines; main's blob 065e132d: 259 lines).
+- Floor reader 5 (5:20:52 AM) asked whether 5286a4ae holds f80c9c4a and O969's cure: YES both, by
+  merge-base --is-ancestor exit 0 of f80c9c4adfba2416172c4527c3b2557b47aa7e68,
+  7a08a3b05ba69a1c4c270c79c236dfc407e04f7e and 8d451c07b273bb33c629494be346ffe97ed9eecb; neither under main.
+- K1 (5:32:58 AM) and the lords' builder: the lords' join 2794d16c45585db514d125cc00328addb70b5385 (dc104a62
+  with ce0d54e3) rode ce0d54e3's file alone at the full view: 4 failed of 24, l.615, l.642, l.644 and l.636
+  (the band harms). Cause on the join: UNKNOWN (STATED to me; nothing of the join run by me).
+
+### (2) The probes, each a scratch file never committed; what they show is STATED until a test holds it
+
+The view is given by the ride's start (RunStart.fieldZoomStart); no settings file is turned by any of them.
+
+- PROBE 3a on the movers' head (begun 5:15:00 AM by its log, 317 s, 7 of 7): at the view of 1, 0 of 12 seeds met the first text's case.
+  The first measure of free ground swept the knight's whole circle, and a knight who touches the map's wall
+  read shut for every way; and where his own line ran into the wall no seed gave him ground. More seeds alone
+  reached no floor. MENDED in the text: the line of his middle, his body asked at the point, and the nearest
+  free bearing; the reach bounded by his mount's speed in the Orbit's tell.
+- PROBE 3b on the movers' head (tree 1eacf8ab = 5286a4ae and the record, the text laid; 5:25:15 to 5:30:37
+  AM, 7 of 7): floors met at both views. 0.75: Orbits told on seeds 02, 03, 04, 13 of the twelve. The view of
+  1: Orbits on 02, 06, 10, 12; the file takes 5 seeds, 02 and 06 meet the case, BAND hurt 1, turned 1.
+- PROBE 3 ON MAIN with ce0d54e3 (pm3.sh, K1's yes 5:44:52 AM: a sparse tree /tmp/wtm2 detached at
+  ce0d54e37e00c20cedab2bc56bad9019ee3c96fa, laid and taken down by the script, refs the same before and
+  after; 5:45:12 to 5:50:56 AM, 7 of 7; print md5 3b301b7596923d491f90921806fa66de, log md5
+  aaebd5708fc93b3c86591ee5d8f22b1c, read whole by floor reader 9). 0.75: the bed's 2 seeds meet the case,
+  BAND hurt 1 (20261203), turned 1 (20261202), PAST 2. The view of 1: 3 seeds taken, 20261202 and 20261204
+  meet the case, BAND hurt on both, PAST both; 20261203: NO ORBIT TOLD in 3,330 ticks.
+- PROBE 4 (probe 3 with two prints more: each hit the knight's shield turned, named at the door
+  weapons.block; what shut his own line): on the movers' head 5:59:57 to 6:01:50 AM, 7 of 7 (log md5
+  f8158cc82501769c98afc42d6fcd0633); ON MAIN with ce0d54e3 (pm4.sh, K1's yes 6:04:00 AM, the same tree made
+  and taken down; 6:04:07 to 6:05:29 AM, 7 of 7; print md5 b85dc8ac9d4dbe505213fc5a8f1bf91d, log md5
+  8dc0586362fadbce68936669130d9544).
+
+THE LEAD'S BOUND (a), main's three reds at the view of 1, by what the probes show on main:
+- l.615 (main's l.539), BAND seed 20261203, "expected +0 to be 1": NO ORBIT TOLD in that ride.
+- l.642 (main's l.566), PAST seed 20261203: the same ride until an Orbit is told; none is.
+- l.644 (main's l.568), PAST seed 20261202, 3.3851573822550107: an Orbit told on tick 1956 with the knight at
+  17.424,13.235; the point of his way on his own line lies at 18.110,12.687, beyond the map's bounds (18): no
+  free ground on his own line. On a bearing turned one sixteenth he stands 3.769 L out at the strike, unhurt.
+
+THE LEAD'S TERM pr292 (2)(b), why main's BAND ride of seed 20261202 at the view of 1 is hurt and not turned:
+THE COURSE OF THE FIGHT. His shield turned a touch of a Redcap Cutthroat on tick 215 and a touch of a Gloam
+Hound on tick 1408; it stood ready again from tick 1815; the Orbit was told on tick 1956; on tick 1997, in
+the tell, the shield turned the Dive of a Gorget Moth (#380, a regular Flier); the Orbit's strike began on
+tick 2013 and the band landed on it with the charge spent. On the movers' head the same seed fights another
+fight: the shield turned a Gorget Moth's Dive on tick 199, the Orbit was told on tick 2598, and on tick 2655,
+the tick its strike began, the shield turned the Orbit. The recharge reads 407 ticks on both trees. So (c):
+no rule of the shield, of the loop or of the weapons reads otherwise on the movers than on main; no line to
+the lead was owed.
+
+### (3) The narrowed text and its commit
+
+- THE COMMIT: 20317674d8d2d595d98da8bb915bed9433022f08, local name agent/enemies-huntsman-narrow, ONE commit
+  of ONE file over ce0d54e37e00c20cedab2bc56bad9019ee3c96fa; tree cfc4d741adf0e549456cc452051acb79ceed7fcf;
+  numstat 259 42 (674 lines to 891); blob b61b22f68e7fc85c9aae7bddaaffc502416a3d0e, text md5
+  c6be3c5c69b8df7552889817801bfb6e. Made of objects by h5.sh (md5 5a313b49603c03538d111b3915ee2211) on K1's
+  yes, 6:15:55 AM, exit 0: no tree laid, no index made. Its message (65 lines, md5
+  b69dbdc516d2d37040d5902f35e4ebef) was mended twice BEFORE the commit was made: after floor reader 9's three
+  things of 5:55 AM (probe 4 ridden to show them), and after his two record notes of 6:13 AM, which K1 asked
+  into the message (the lines of PAST no control reddens; one name for one tree).
+- WHAT IT HOLDS: BAND and PAST ask the case (an Orbit told AND free ground on the tick it is told) of the
+  rides that meet it; FLOOR = the bed's seeds (2), HURTS 1, MORE 10 seeds at most; every ride that does not
+  meet the case is counted and said. 24 tests, no skip, no todo, no expected fail. STAY, CUT, OUT, THE CONTROL
+  not turned.
+- THREE PICKS, each in the text with its undo: l.161 ONE floor for every view (the lead's pr301, 6:26 AM:
+  "THE PICK OF l.161 STANDS ... pr290 (4)(b) is so read from now"); l.164 the measure of free ground; l.170
+  the knight sent to the nearest free bearing of 16 (floor reader 5: past the letter of (b), the lead's to see
+  first in the hand-in; the lead's pr301: "the seats under pr247").
+- PASSED by floor reader 5 (6:19:52 AM) and floor reader 9 (6:24:57 AM). Named by them, none a bar: TEETH NOT
+  SHOWN of the clause of a ride that does not meet the case, of PAST's l.845, l.849, l.850, l.851, l.853,
+  l.854, of BAND's l.815, l.818 to l.820, l.824 to l.826, l.829 to l.831, l.838, and of l.805, l.806 (as
+  written they cannot fail); and, as it stood at their passes, no GREEN ride of the file took a turned
+  bearing, a seed past the bed's or a ride that does not meet the case: the ride at the view of 1 on the join
+  (below) is the first green ride that does.
+- Floor reader 9's (a), WHEN THE FIVE LINES l.176 TO l.180 (THE TEETH, a comment) CAME IN: MEASURED by stat on
+  my seat, the scratch text was last written at 5:36:47 AM, after the control's end (5:36:08) and before the
+  green ride's begin (5:37:05); the ride of 5:37:05 rode the text with them. n3-075.log names no sum of the
+  text it rode; that it is c6be3c5c... stands on that time alone.
+- THE JOIN INTO THE MOVERS' HEAD (pr292 (2)(a)): bafcc1f589af98d6f0625c25dc3bc29af7bcf932 on agent/enemies-tenth,
+  parents 1eacf8ab693c103a2badb02cbf646eb96f667048 and 20317674..., tree
+  8a81c371b284c56b5f82eb54fa202f7bfbacde15, by j6.sh (md5 e492d9a68ad2231dacfeb1a937bc0162) on K1's GO,
+  6:25:19 AM, exit 0, no knot, the ONE path staged. MEASURED on it: tsc NARROW 6:25:27 to 6:25:34 AM, exit 1,
+  197 lines, 728f04a0f4f4c09d1cd92f9938caf418; the file alone at 0.75, 6:25:42 to 6:27:09 AM, 24 of 24. The
+  trailer check over main: 238 commits, 0 with an empty middle field. PASSED by floor reader 9, 6:33:38 AM.
+- THE VIEW OF 1 ON THE JOIN (pr292 (2)(a), "green at BOTH views on K1s line"; K1's YES ONCE 6:28:18 AM; the
+  data builder's YES BY PATH, ONCE, 6:29:02 AM), by v1.sh (md5 f354650bbf46e7cf6a505a122931c26f): the file
+  alone on bafcc1f5..., RIDDEN OVER A SETTINGS FILE TURNED BY HAND (the one row field_zoom_start, 0.75 to
+  1.00), 6:29:15 to 6:35:00 AM, exit 0: 24 of 24 (log md5 0d151b66b6ce532bdd991f29473f88f6). It says, the view
+  18.00x18.00 L: BAND 5 seeds taken (the bed's 2 and the 3 after them), 2 rides meet the case (20261202 and
+  20261206, each on a bearing turned -1 of 16), hurt 1, turned 1; 3 do not (20261203, 20261204, 20261205: no
+  Orbit told in 3,330 ticks). PAST: 5 taken, the same 2 meet (each on a bearing turned -2 of 16), 3 do not.
+  The row went back from HEAD right after: settings 1cf537f162ae88e60d09bdcc13d41b6a as before, the status as
+  before, never staged. No control was ridden at this view.
+- The lead's pr301 (6:26 AM): "That the fourth red comes from the course of the fight stays the word of a
+  probe until K1s ride at both views stands; nothing is called cured on it before." The ride above is that
+  ride on my seat on K1's line; what spent the charge on main stays a probe's word, held by no test.
+
+### (4) MEASURED on /tmp/wtmain (1eacf8ab = 5286a4ae and the record, the text laid), each alone, niced, --fsModuleCache=false, no git beside a ride
+
+- tsc NARROW: exit 1, 197 lines, md5 728f04a0f4f4c09d1cd92f9938caf418, the same as without the text; no
+  line of the file.
+- the file alone at 0.75, the text c6be3c5c69b8df7552889817801bfb6e: 24 of 24 (5:37:05 to 5:38:31 AM).
+- THE CONTROLS, scratch copies laid over the one file and the text put back each time, at 0.75: the ring's
+  harm turned off (md5 0be757699b323a4257d98b03f7c584c5), 5:32:40 to 5:36:08 AM, exit 1, 2 failed of 24, both
+  BAND clauses; PAST sent to the band's length (md5 e8be26eb3450b9ce66245fa340a8007d), 6:06:13 to 6:07:40 AM,
+  exit 1, 1 failed of 24, PAST's clause; a floor one over the bed's seeds and no seed after them (md5
+  2192f6eea678d58b4cc784afe6f4960e), 6:07:48 to 6:09:15 AM, exit 1, 3 failed of 24, THE FLOOR and the two
+  clauses of each ride that meets the case. TEETH NOT SHOWN: as the readers list them in (3).
+- NOT RUN on 20317674's own tree: any ride, the type check (every ride is on the movers' tree). NOT RUN on
+  any head: the whole list; the build.
+
+### (5) The guard of pb131 (3), tests alone
+
+tests/sim/enemies/ring-wall-pursuers.test.ts (184 lines, md5 1407453be41501b02c74b2c7e5d64428), every role of
+each land's roster as a helper (10 kinds a land, 8 lands), both halves of the knight's line, the view of 1 BY
+NAME: 160 rides, 17 tests. THREE PICKS in it (the kinds; both halves; the floor of the kinds that walk).
+RIDDEN ONCE WITHOUT THE CURE on /tmp/wtmain at 1eacf8ab, 6:18:11 to 6:18:19 AM, exit 1: 8 failed of 17: the
+Pack Flanker ALONE beyond the wall, in each of the 8 lands, on the half -1 (93 ticks, at most 0.73 L, first
+on tick 117, in the pursuit); every kind walked; no other kind beyond the wall on any tick. So pb131 (3)'s
+"red for another kind" does not show and the hold stays the flanker's own (the contract builder's 4d9badb3).
+The red comes on the half -1 ALONE; the half 1 is green for the flanker too. READ WHOLE by floor reader 9
+(6:36:13 AM), untracked, nothing passed: no line against the text; TEETH NOT SHOWN of its l.164, l.165, l.174,
+l.175 and l.180 (green, no control ridden); THREE THINGS to cure in the text before its commit, comments and
+the picks' words alone: the elites left out and the first body of a role alone are narrowings to be written as
+picks with their undo, or KINDS widened; the two places the head names (./hand.ts insideRing, clip.ts's bound)
+to be named by the head they stand on; the commit's subject to say red by intent or the green ride. Named by
+him too: the floor of 2 where 10 of 10 walked has no tooth. NOT DONE yet, each of them.
+The file is UNTRACKED on my tree and in NO commit: a red rev is not mailed. With the cure: NOT MEASURED. The
+contract builder (6:30:27 AM, STATED): fda43611 and 4d9badb3 stand at origin on agent/contract-o3526-two-callers;
+their foot is not main but bb9f9b5beb24ce2018b5565372f3bbe22466df98, six commits to his head, so a merge of
+4d9badb3 brings his whole mover line; and his head has a red of its own, cause UNKNOWN
+(tests/sim/enemies/rally-under-strip-count.test.ts, 1 of 2, l.187). So the cure and the guard are a piece of
+their own and are NOT in this head; the weighing is put to the lead.
+
+### (6) A knot not mine
+
+6:18 AM, the landing builder: src/sim/enemies/formation.ts knots in one place (the imports) at his join of the
+boss builder's b59b5c9c into the cut. The file is the sample mapper's by path; his word (6:21:52 AM): the
+head's first line and the cut's second. A SLIP OF MINE: my reader's count of 6:19 took a comment (l.603) for
+a line of code that reads `measure`; corrected to both at 6:22 AM. His untied file's sum,
+4e28b715293f03d1105e59cf6604c3ff, is the sum of the file on my mover head's tree (MEASURED).
+
+### (7) Slips of mine, told to K1
+
+- 5:36 AM: an ls-tree list of ce0d54e3 lay in /tmp/zk2 for seconds and took the scratch about 8 MB over its
+  5,000,000 B; removed by whole path.
+- 5:40 AM: `rm -rf __pycache__` from inside /tmp/zk2/m9/bp: a path not whole.
+- 5:38 AM: pm.sh's read stopped (git archive exit 128: it asked the blob of ASSETS.md, a path not given to
+  it; why, UNKNOWN). 5:42 AM: pm2.sh's read held (7,833 files) and its ride could not begin in a plain folder
+  (203 faults of the config's loader: 31 of paths not on disk with no git there to say whether they are
+  tracked, 172 of approved pictures not laid; floor reader 9's count); the folder went by its whole path.
+- 5:52 AM: the first commit message said two things the probe's log did not show (the wall of main's l.644,
+  and the ticks of another ride without its name) and one reading (what spent the charge). Floor reader 9
+  found all three, K1 took his yes back, and probe 4 was ridden to show them. h5.sh had not run.
+- Probe 4's first ride on my tree printed each turned hit once for every ride made before (the one weapons
+  module wrapped anew by each ride); mended before it rode on main.
+
+### (8) NOT DONE
+
+- The flanker's cure and my guard of pb131 (3) on my head (above, (5)); the steel_pulse_loop clause of pb129
+  (5), measured only after that merge.
+- The whole list and the build on bafcc1f5 or on this record's commit: NOT RUN (K1's lines).
+- A control at the view of 1; the teeth listed NOT SHOWN.
+- The push of agent/enemies-tenth and of agent/enemies-huntsman-narrow: K1's to give; neither is at origin.
+- The O3149 join on my seat (the round after the tenth); O3536, O3521; the tiers head 66091cc9 stays out of
+  main; O3234 and 42a8b133 out.
+
 ## Dec 13, 2026, 5:00 AM MT. The head for the tenth: piece (A) handed (D en123); the Huntsman turn a head of its own, PASSED and at the source (D en129); piece (B), the movers, held
 
 Labels: MEASURED is a ride or a read of this seat named with its tree; STATED is a read or a word of another
