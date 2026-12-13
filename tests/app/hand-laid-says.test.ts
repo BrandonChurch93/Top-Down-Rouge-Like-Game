@@ -14,9 +14,10 @@
 import '../ui/fit/limit-loop';
 import { existsSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { relics, settingNumber, weapons } from '../../src/data/index';
+import { settingNumber, weapons } from '../../src/data/index';
 import { fallbackCard } from '../../src/sim/cards/hand';
 import { SKIP_FLOOR_XP } from '../../src/sim/cards/index';
+import { RELIC_IDS } from '../../src/sim/cards/pool';
 import { cardTold, toolTold } from '../../src/sim/cards/told';
 import type { HandCard, State } from '../../src/sim/contract/index';
 import { bindHud, each, kids } from '../../src/ui/bind';
@@ -45,6 +46,7 @@ const FIRST = 1; // a rank and a hand's number count from one
 const NONE = 0; // no charge left: a count, not a number of the game
 const X = 0;
 const WIDTH = 2;
+const HEIGHT = 3;
 /** What a laid card holds beside its words: the parts' names end so (src/ui/lay-hand.mjs). */
 const LINE = / line$/;
 const EVO = / evo \d+$/;
@@ -52,8 +54,12 @@ const RANK = / rank$/;
 const TAG = /^badge /;
 /** The parts of a card's face over its line, in the order the script stacks them. */
 const PARTS = [/ kind word$/, / well$/, / art$/, / name$/];
-/** The script's file of a hand of fallbacks alone. */
-const FALLBACKS = 'hand_fallback_only';
+/**
+ * The script's file of a hand that holds items and a fallback: its cards are as high as the standard hand's at
+ * every Text size, so its fallback is the script's own answer for a fallback among items. (The file of
+ * fallbacks alone lays a card of another height at the two larger Text sizes: 171 against 174.6 at Text 125.)
+ */
+const MIXED = 'hand_short_two_items_heal';
 /** The grain the script lays a box to: a tenth of a point (src/ui/lay-hand.mjs `r1`). */
 const GRAIN = 1 / 10;
 
@@ -111,7 +117,7 @@ function hands(state: State): HandCard[][] {
   const base = overlayOf(state).cards[0]!;
   const loan = state.meta.start.loan;
   const [sword, lance] = Object.keys(weapons).filter((id) => id !== loan);
-  const [relic] = Object.keys(relics);
+  const [relic] = RELIC_IDS;
   const weapon = (item: string, rank: number, isNew: boolean, held = false): HandCard => ({ ...base, kind: 'weapon', item, rank, isNew, held });
   const risen = FIRST + FIRST;
   return [
@@ -181,9 +187,10 @@ describe('a laid file of the Level up hand says the hand the rules hold', () => 
       const hand = [{ ...overlayOf(first.state).cards[0]!, held: false }, structuredClone(fallbackCard('heal')), structuredClone(fallbackCard('gold'))];
       const { state, family, file } = handOn(window, scale, (s) => { overlayOf(s).cards = hand; });
       expect(shown(named(file, 'tool skip xp')), `${at}: what Skip gives is shown`).toBe(true);
-      // The script's own fallback, of its file of fallbacks alone at this Text size: where its kind word, its well, its picture and its name stand.
-      const sample = (JSON.parse(readFileSync(laidPath(FALLBACKS, family, scale), 'utf8')) as LayoutFile).elements.find((el) => el.role === 'row' && el.name.startsWith('card '));
-      expect(sample, 'the control: the script has laid a hand of fallbacks').toBeDefined();
+      // The script's own fallback among items at this Text size: where its kind word, its well, its picture and its name stand.
+      const sample = cardsOf(JSON.parse(readFileSync(laidPath(MIXED, family, scale), 'utf8')) as LayoutFile).find((el) => !kids(el).some((k) => RANK.test(k.name)));
+      expect(sample, 'the control: the script has laid a fallback among items').toBeDefined();
+      expect(sample!.box![HEIGHT], 'the control: that card is as high as the cards of this file').toBe(cardsOf(file)[0]!.box![HEIGHT]);
       const places = (card: LayoutElement): (number[] | undefined)[] => PARTS.map((part) => kids(card).find((k) => part.test(k.name) && shown(k))?.box);
       const cards = cardsOf(file);
       expect(cards.length).toBe(hand.length);
