@@ -3,7 +3,7 @@
  "part": "pictures",
  "note": "The menus' pictures: single pictures a screen of the menus places by the `name` on its row of `sheets[]`, made by pipeline/art/pictures.mjs inside npm run art from assets-src/pictures/recipe.json; never by hand. Each is its picture whole, at its own size; nothing is cut, scaled or repainted. `frames{}` traces each to its originals (tools/marks.mjs); `pictures{}` holds the sha256 of the PNG each was read from.",
  "sources": {
-  "assets-src/pictures/recipe.json": "e172ca6eafc39c5458cbcf5ce92cea15f4914a93182d1dba2ff88f22d55bfa7a"
+  "assets-src/pictures/recipe.json": "ef5bd1646eb6fb9f58791ff215d74df67a6db3404a3e21d069b29313ee5057e3"
  },
  "pictures": {
   "assets-src/pictures/tiles/enemy_land1_battering_rammer.png": "28804ef588a0c7efe0a4c803e9b7880ff559c44eba00a99c7d4973b6285c4901",
@@ -22,7 +22,7 @@
   "assets-src/pictures/tiles/enemy_land1_giant_boar_raider.png": "9b3c0cd316c604107aa95ffa87d17519f4f6db769ed89404bc85bbdcc1903dd3",
   "assets-src/pictures/tiles/enemy_land1_giant_gargoyle_hound.png": "8c278c36f11858698aeccac511b4ebfa6332cd7c0c7013a4fa208490f75d0826",
   "assets-src/pictures/tiles/enemy_land1_houndmaster.png": "bfb724b17d5b622167f83188ce9a2cf9941aa1e1d5129b4b9f49841d8faa9477",
-  "assets-src/pictures/tiles/enemy_land1_ironclad_captain.png": "106a0a2af5eedd2431a5fbdd583837bd4f2a258957d096632f91d4873998af88",
+  "assets-src/pictures/tiles/enemy_land1_ironclad_captain.png": "23632ed99a884c6947518bdf6dd8eeddf70ecc0bd15a2ada419db138dfe1befd",
   "assets-src/pictures/tiles/enemy_land1_ogre_knight.png": "2634f84ba21cbf34f742de203a0a5df3e3396638870ad81ddc7d4b44a970113d",
   "assets-src/pictures/tiles/enemy_land1_powder_badger.png": "8533d99b74f950ffe29358d0f6efe25923cabe3fd805fb7571e020ec70ea110b",
   "assets-src/pictures/tiles/enemy_land1_rookery_gargoyle.png": "9cb15ba8109afdb4ecbe79624cb893062e5ea13c2db473d7e4ef699899cde390",
@@ -247,8 +247,8 @@
    "name": "picture.enemy_la1_ironclad_captain",
    "width": 279,
    "height": 356,
-   "bytes": 36798,
-   "sha256": "63ef504b0d8373410ca500129efdc56525ccbbd3cfdfd08a452a2de09fc06f2b",
+   "bytes": 37826,
+   "sha256": "4b2db2b5f4aee79fc792fab70d399f5519dc66c4abfef8a9a34b1fbf1f6e33d9",
    "lossy": 90,
    "method": 4,
    "hold": "menus"

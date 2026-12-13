@@ -280,7 +280,7 @@
    "name": "picture.enemy_la1_ironclad_captain",
    "what": "the Bestiary's picture of enemy_la1_ironclad_captain: the frame idle-1 of body-la1-ironclad-captain (baked/idle-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
    "picture": "assets-src/pictures/tiles/enemy_land1_ironclad_captain.png",
-   "sha256": "106a0a2af5eedd2431a5fbdd583837bd4f2a258957d096632f91d4873998af88",
+   "sha256": "23632ed99a884c6947518bdf6dd8eeddf70ecc0bd15a2ada419db138dfe1befd",
    "made": "assets-src/pictures/tiles.json",
    "from": [
     "assets-src/body-la1-ironclad-captain/original/t2_idle.png"
