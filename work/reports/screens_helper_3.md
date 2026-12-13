@@ -2,6 +2,44 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 13, 2026, 7:51 AM MT (clock read): THE SWEEP OF THE TEETH, THE TWO NOTES OF THE FOURTH PIECE CURED: TWO BESTIARY TESTS SAY SKIPPED WHERE THE LENT FOLDER IS NOT LAID (tests alone, and two rows of the kept list)
+
+WHAT STOOD: f4100a84d21422bb059f8cf5d5792b0443cb6fb6 (the join, the entry below). The fourth piece's entry named two tests that end with a print and a `return` where the lent folder `pipeline/compose/layouts/codex_bestiary` is not in the clone, and so PASS with nothing compared: `tests/ui/binders/codex_bestiary_pairs.test.ts` ("the folder lent for them holds each file as laid here, and no other") and `tests/ui/binders/codex_bestiary_lands.test.ts` ("THE WIDE TILE's sample files ...: the lent folder holds each as laid here").
+
+THE CURE (3 lines in, 2 out, in each): `if (!existsSync(lent)) ctx.skip();` with `(ctx) =>`: there the test is told SKIPPED, not passed. Where the folder is laid nothing changes: both compare as before. No title is turned. NO PICK: it is the house's own form (a test that cannot be judged on a host says SKIPPED and stands in `tests/tools/skips.list.ts`).
+
+THE LENT PATH: `tests/tools/skips.list.ts` is the tools builder's; by his YES BY PATH of 7:09:23 AM (sent again whole to K1 and floor reader 5 at 7:47:50 AM) it takes two rows of mine (how `ctx.skip`, after the row of `tests/ui/binders/chest-lesson.test.ts`) and one dated paragraph at the end of its head comment: 8 lines in, none out. His condition names `tests/tools/skips-owners.test.ts`, which this head does not hold; by his word of 7:47:50 AM the check, `skips.test.ts` and `skips-rows.test.ts`, each alone, keep it here.
+
+THE TOOTH, MEASURED (floor reader 5's GO; what each was looked for to print was written down first): four scratch copies, each ONE line from its text (the lent folder's name made `pipeline/compose/no-such-layouts`, which is not there), each laid as a new untracked file, ridden once alone, taken out by its whole path:
+- the pairs test as it stood: exit 0, 6 passed (6), the print "nothing was compared" once; with the cure: exit 0, 5 passed | 1 skipped (6), that print gone;
+- the lands test as it stood: exit 0, 11 passed (11), the print once; with the cure: exit 0, 10 passed | 1 skipped (11), that print gone.
+
+MEASURED on the laid tree (K1's yes for the laying and the eight), each alone, its own call, niced, `--fsModuleCache=false`, free 3,771 or 3,770 MB, 7:49:12 to 7:50:43 AM: `codex_bestiary_pairs.test.ts` exit 0, 6 passed (6), none skipped (this clone holds the lent folder); `codex_bestiary_lands.test.ts` exit 0, 11 passed (11); `node tools/skips.mjs --check` exit 0, PASS, 185 places and 185 rows; `tests/tools/skips.test.ts` 17 passed; `tests/tools/skips-rows.test.ts` 8 passed; `tests/ui/limits3.test.ts` 14 passed; `tests/ui/limits.test.ts` 5 passed; the type check exit 0.
+
+NOT RUN: `tests/ui`, `tests/app` and `tests/tools` whole, the build, the page check. NOT MOVED: MANIFEST.json, the stored rides, any file of the game. WHAT THE RIDES DO NOT SHOW: a whole run on a clone without the lent folder; there the two tests now count among the skipped.
+
+OPEN OF THE SWEEP, read and not turned: of the 184 lines of my test files that pass an item by (`continue`), read to the end (STATED, by reading), none found that passes a missing file or folder by beyond those cured here or named in the entries below; one clause of `tests/ui/paint-treatment.test.ts` (the ramp, l.209) holds no count of the treatments it judged and would pass with none if every treatment were undressed; the probe of the fourth piece counted that file's 14 walks with none never run and none with every item passed by (MEASURED), so it is not empty today.
+
+THE CAPS JOIN (lb240n (3)) waits: by the data builder's line of 7:45:18 AM the whole caps sha does not exist yet and waits on the lead's GO moving main; told to the lead at 7:49:30 AM.
+
+## Dec 13, 2026, 7:39 AM MT (clock read): THE JOIN WITH THE CARDS BUILDER'S LINE UNDER A SEATED WORD (ROW O2902), ONE TRUE MERGE: f4100a84
+
+WHAT IT IS: f4100a84d21422bb059f8cf5d5792b0443cb6fb6 on the local name `join-o2902`, two parents: my kept head 93b234465a92c67f2c6664504411e698cc2e25f5 and the cards builder's 800de67b373e9111cc201a8b304a8adf6feb1733 (two commits over main 48c727d8190b75617725200e34f229c76987478a: 8869dea9e4b88d598863e13146ee31964acaf954 his red test, then his cure). The join is mine by the lead's pr300; every step rode on K1's lines (the fetch of the tip and of 2 ids, the merge, the list, the commit), read by floor reader 5. PASSED by floor reader 5 at 7:40:44 AM; pushed on K1's yes, 7:40:54 to 7:40:57 AM, exit 0, to a NEW name at origin, `agent/screens-3-join-o2902`; the kept name `agent/screens-3-over-main9-keep` stays at 93b23446.
+
+AGAINST MY HEAD, MEASURED (numstat): `src/ui/paint.ts` 48 in, 1 out; `tests/ui/land-line-under-word.test.ts` 339 in (his, his blob). No other path.
+
+THE CROSSING: `src/ui/paint.ts` alone; two clashes (counted in my scratch merge of the same three texts), in `stackOn` and at the head of `roomAfter`, both turned by my O3220. As joined: his 44 added lines letter for letter in his order (MEASURED by floor reader 5's own diff, STATED here), his one turned line set in my `roomAfter` head, four lines of comment.
+
+PICK J108 (marked at its line in `stackOn`; pr300 gives the join and names no order of the two): his loop stands AFTER my `wordRoom` (J79) and after the lines a list's window leaves out of sight are taken (J83), unchanged, its `from` the rule's gap. To undo: set the loop before the lines out of sight are taken. The cards builder's word, 7:13:31 AM: "YES to that place".
+
+MEASURED on the open join (the commit's tree), each alone, niced, `--fsModuleCache=false`, nothing beside:
+- the type check, 7:15:47 to 7:16:03 AM: exit 0;
+- `tests/ui/land-line-under-word.test.ts`: exit 0, 2 passed (2); its own prints there: on the sideways phone at Text 1.5, 13 lines that move and 19 laid as before (his figures to read, not mine);
+- `tests/ui/seat.test.ts` 71 passed, `seat-moments.test.ts` 10, `seat-grown-plate.test.ts` 8, `seat-scrolled.test.ts` 2, `seated-caps.test.ts` 2: each exit 0;
+- a list of 80 test files that import `src/ui/paint` (78 of `tests/ui`, 2 of `tests/app`), four calls of 20, 7:20:13 to 7:34:00 AM: 80 exits 0, 1,155 tests passed, none skipped. Free 3,771 MB before each, 3,769 MB the lowest read at an end.
+
+NOT RUN: `tests/ui` and `tests/app` whole, the build, the page check; of the files that import the painter, the three of the stored kind (`hand-pictures-played`, `ride-list`, `words-made`), left out by K1's word. NOT MOVED: MANIFEST.json, the stored rides, `src/ui/layouts`. The known reds the head carries are as the entry below names them; this head rides in no round and no join by itself (lb240n).
+
 ## Dec 13, 2026, 7:01 AM MT (clock read): THE SWEEP OF THE TEETH, FOURTH PIECE: THE WALKS OF MY 111 TEST FILES THAT NEVER RUN OR PASS EVERY ITEM BY, COUNTED AS RIDDEN; ONE CURE: THE WELL'S SHAPES PACKED AS WebP WERE NEVER MEASURED, 2 OF THE KIT'S 4. TESTS ALONE.
 
 WHAT STOOD: 12335b7f04780444f3f2e0754c735618db100cbf (the entry below), PASSED by floor reader 5 at 6:23:20 AM, pushed forward onto `agent/screens-3-over-main9-keep` on K1's yes (8a5e4080 -> 12335b7f, 6:24:04 to 6:24:07 AM, exit 0; K1's own read back at 6:24:33 AM).
