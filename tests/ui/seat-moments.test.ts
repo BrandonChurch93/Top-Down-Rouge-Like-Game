@@ -64,6 +64,12 @@ function notedOf(held: Held): Noted[] {
   return out;
 }
 const noteOf = (held: Held): string[] => notedOf(held).map((one) => one.plate);
+/** Of `files`, those that lay the part `part` themselves, and of them those that still carry the note of a button with no seat: by name. */
+function layingOf(files: readonly Held[], part: string): { laying: string[]; stillNoted: string[] } {
+  const laying = files.filter((held) => everyElement(held.file).some(({ el }) => (el as unknown as { part?: string }).part === part));
+  const named = (held: Held): string => `${held.screen}/${held.name}`;
+  return { laying: laying.map(named), stillNoted: laying.filter((held) => noteOf(held).length > 0).map(named) };
+}
 
 const all: Held[] = screenFolders().flatMap((folder) => layoutsOf(folder));
 const noted: Held[] = all.filter((held) => noteOf(held).length > 0);
@@ -120,10 +126,29 @@ describe('(i) the seat moves no layout file', () => {
 
   it('(iii) no carried file lays the seat\'s part today: the painter\'s seat is the only one, and gives way the day a layout lays it', () => {
     const part = seatOf(COMMITTED)?.part;
-    if (part === undefined) return;
-    const laying = all.filter((held) => everyElement(held.file).some(({ el }) => (el as unknown as { part?: string }).part === part)).map((held) => `${held.screen}/${held.name}`);
+    // A kit with no seat has no part a layout could lay: said, not passed by.
+    if (part === undefined) { expect(seatOf(COMMITTED)).toBeNull(); return; }
+    const { laying, stillNoted } = layingOf(all, part);
     console.log(`the seat: ${laying.length} carried files lay \`${part}\` themselves`);
-    for (const name of laying) expect(noted.map((held) => `${held.screen}/${held.name}`), `${name} lays the seat and still says it has none`).not.toContain(name);
+    expect(stillNoted, 'these lay the seat and still say it has none').toEqual([]);
+  }, SEAT_WALK_MS);
+
+  it('(iii) the reader of the files that lay the seat\'s part names one that lays it and still carries the note, and none that lays it without (made cases)', () => {
+    const part = seatOf(COMMITTED)?.part ?? MADE_SEAT;
+    const real = noted[0]!;
+    const name = `${real.screen}/${real.name}`;
+    const made = (turn: (file: LayoutFile) => void): Held => { const file = structuredClone(real.file); turn(file); return { ...real, file }; };
+    const loose = (el: LayoutElement): { part?: string; note?: string } => el as unknown as { part?: string; note?: string };
+    // The file as carried lays no seat.
+    expect(layingOf([real], part)).toEqual({ laying: [], stillNoted: [] });
+    // A button of the note that lays the seat's part while its note still stands: named twice.
+    const both = made((file) => { for (const { el } of everyElement(file)) if (NOTE.test(loose(el).note ?? '')) { loose(el).part = part; break; } });
+    expect(layingOf([both], part)).toEqual({ laying: [name], stillNoted: [name] });
+    // The same with every note gone: it lays the seat, and says nothing against it.
+    const lays = made((file) => { let first = true; for (const { el } of everyElement(file)) if (NOTE.test(loose(el).note ?? '')) { if (first) loose(el).part = part; first = false; delete loose(el).note; } });
+    expect(layingOf([lays], part)).toEqual({ laying: [name], stillNoted: [] });
+    // Another part than the seat's is no laying of the seat.
+    expect(layingOf([both], `${part}.other`)).toEqual({ laying: [], stillNoted: [] });
   }, SEAT_WALK_MS);
 });
 

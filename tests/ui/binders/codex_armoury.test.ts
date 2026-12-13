@@ -4,7 +4,7 @@
 import '../fit/limit-files';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { count, each, named } from '../../../src/ui/bind';
+import { count, each, named, setText } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { fusions, levels, views, weapons } from '../../../src/data/index';
 import { saveA, saveB } from '../../../src/ui/binders/fixtures/account';
@@ -54,6 +54,30 @@ const viewIn = (elements: LayoutElement[]): ArmouryView => {
   expect(said(named(elements, 'wallet')!)).toBe(count(base.wallet));
   return { ...base, made: openIn(elements).filter((id) => id in fusions || Object.keys(weapons).some((w) => evolvedOf(w) === id)) };
 };
+/** Why a file is no proof that a pill stays as composed: no entry is chosen in it, its account is not read or `show` refuses it, or a pill changed. */
+type NotKept = { at: string; why: 'no entry chosen' | 'refused' | 'changed'; said: string };
+/**
+ * Every file shown with the very account it was composed for (`viewOf`, a made one in a made case), in its own
+ * room: how many `show` judged, and each file that is no proof, by name. None is passed by: a file with no chosen
+ * entry, or one that throws, is a fault.
+ */
+function keptAsComposed(list: readonly { moment: string; file: LayoutFile }[], viewOf: (elements: LayoutElement[]) => ArmouryView = viewIn): { judged: number; faults: NotKept[] } {
+  const faults: NotKept[] = [];
+  let judged = 0;
+  for (const { moment, file } of list) {
+    const at = `${moment} | ${file.shape} | ${file.text_scale}`;
+    const sample = chosenIn(file.elements);
+    if (sample === null) { faults.push({ at, why: 'no entry chosen', said: '' }); continue; }
+    try {
+      const changed = show(structuredClone(file.elements), viewOf(file.elements), file);
+      judged += 1;
+      if (changed.length > 0) faults.push({ at, why: 'changed', said: changed.map(({ el }) => el.name).join(', ') });
+    } catch (thrown) {
+      faults.push({ at, why: 'refused', said: thrown instanceof Error ? thrown.message : String(thrown) });
+    }
+  }
+  return { judged, faults };
+}
 
 describe('the binder of the Armoury', () => {
   it('is found by its file; every file lists every weapon, evolved form, relic and fusion of the data, each once', () => {
@@ -312,14 +336,41 @@ describe('every entry of the Armoury on the composed detail of its shape (the le
   });
 
   it('a pill that shows the word it was composed with stays as composed', () => {
-    for (const { file } of files) {
-      const sample = chosenIn(file.elements);
-      if (sample === null) continue;
-      const elements = structuredClone(file.elements);
-      let changed: unknown[] = [];
-      try { changed = show(elements, viewIn(file.elements), file); } catch { continue; }
-      expect(changed, `${sample} ${file.shape} ${file.text_scale}`).toEqual([]);
-    }
+    const { judged, faults } = keptAsComposed(files);
+    expect(faults).toEqual([]);
+    // Every file is judged, and there are files: none is passed by for want of a chosen entry or for a throw.
+    expect(files.length).toBeGreaterThan(0);
+    expect(judged).toBe(files.length);
+  });
+
+  it('the judge of the pills as composed names a file with no entry chosen, one whose account it cannot read, and one whose pill changed (made cases)', () => {
+    const isPill = (file: LayoutFile) => (el: LayoutElement): boolean => pillHold(el) !== null && el.hidden !== true && el.box !== undefined && wordWidth(el, file) !== null;
+    const real = files.find(({ file }) => [...each(file.elements)].some(isPill(file)));
+    expect(real).toBeDefined();
+    const made = (turn: (elements: LayoutElement[]) => void): { moment: string; file: LayoutFile }[] => {
+      const file = structuredClone(real!.file);
+      turn(file.elements);
+      return [{ moment: real!.moment, file }];
+    };
+    const twice = (el: LayoutElement): void => setText(el, `${said(el)}${said(el)}`);
+    // The file as it stands is judged and holds; nothing given, nothing judged.
+    expect(keptAsComposed([real!])).toEqual({ judged: 1, faults: [] });
+    expect(keptAsComposed([])).toEqual({ judged: 0, faults: [] });
+    // No entry is chosen where every tile wears one part.
+    const plain = keptAsComposed(made((elements) => {
+      const tiles = tilesOf(elements);
+      for (const { tile } of tiles) { tile.part = tiles[0]!.tile.part; delete (tile as unknown as Record<string, unknown>)['effect']; }
+    }));
+    expect([plain.judged, plain.faults.map((f) => f.why)]).toEqual([0, ['no entry chosen']]);
+    // The account is neither fixture's where the wallet says another figure: the judge names the file, where the test before passed it by.
+    const wallet = keptAsComposed(made((elements) => twice(named(elements, 'wallet')!)));
+    expect([wallet.judged, wallet.faults.map((f) => f.why)]).toEqual([0, ['refused']]);
+    // A pill that shows another word than it was composed with changes, and is named: the file's own account with another entry of its moment chosen.
+    const pills = (id: string): string[] => show(structuredClone(real!.file.elements), { ...viewIn(real!.file.elements), chosen: id }, real!.file).map(({ el }) => el.name);
+    const other = entries().find((id) => armouryMoment(id) === real!.moment && pills(id).length > 0);
+    expect(other).toBeDefined();
+    const pill = keptAsComposed([real!], (elements) => ({ ...viewIn(elements), chosen: other! }));
+    expect([pill.judged, pill.faults.map((f) => f.why), pill.faults.map((f) => f.said)]).toEqual([1, ['changed'], [pills(other!).join(', ')]]);
   });
 });
 
