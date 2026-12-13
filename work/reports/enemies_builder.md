@@ -1,5 +1,99 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 13, 2026, 7:46 AM MT. The guard's head pushed and handed (D en134, b3e3fddb; the record 7f601421 over it, D en135); THE ONE CONTROL AT THE VIEW OF 1 ridden: the pick of l.170 has teeth there, by a probe's two rides; ram-ride 60 of 60 on this tree
+
+Labels as in the entry below. Every time is Mountain Time by `TZ=America/Boise date`, read in a step of its own.
+
+### SET RIGHT: a count of the entry below
+
+I wrote r7.sh as 28 lines in my mail of 7:20:51 AM; it is 24 (`wc -l`, 7:23 AM), floor reader 9's count. Its
+sum bfce8da0... is right.
+
+### (1) The pushes and the hand-in
+
+- 7:23 AM, on floor reader 9's PASSED of b3e3fddbb81f270cb8eaba1b34ef17aa54546fac (7:22:42 AM) and K1's yes
+  (7:22:01 AM). MEASURED: the trailer check 48c727d8190b75617725200e34f229c76987478a..b3e3fddb: 253 commits,
+  0 with an empty field; ls-remote of refs/heads/agent/enemies-tenth right before a07328119a6b02ece401e4d4c3f3b81ee6a70dcb;
+  push by the full sha, no force, exit 0; read back b3e3fddb. K1 read it at origin at 7:23:05 AM (STATED by him).
+- D en134 (7:23:22 AM): b3e3fddb handed to the lead as a MOVER for the round after the tenth.
+- 7:23 AM, the record 7f601421c98851a83d048b4359411441dc98e4b8 (the entry below), on floor reader 9's PASSED
+  (7:23:26 AM) and K1's yes (7:23:42 AM). MEASURED: 254 commits, 0 empty; ls-remote before b3e3fddb; push exit
+  0; read back 7f601421. K1 read it at origin at 7:24:41 AM (STATED by him). D en135 to the lead (low).
+- The landing builder told the new head (7:27:06 AM, low).
+
+### (2) THE ONE CONTROL AT THE VIEW OF 1 (floor reader 9's ask of 6:57:47 AM; the lead's pr247, pr303 (1), (3))
+
+What was asked: the undo the pick of l.170 of tests/lands/la7/huntsman-snap.test.ts names itself ("`aimOf`
+returns its first point"), ridden at the view of 1 by the row the ride carries, in a scratch copy, never a
+data file turned by hand; red wanted at the floor's expect. It gates no head already passed.
+
+The texts, all in scratch (/tmp/zk2/m9/v1c), none committed:
+- base.test.ts (909 lines, md5 9ad4e20f3dde9f92cda86b7b25770aac): the tracked text (891 lines, c6be3c5c...)
+  with ONE turn, the view: its one call of `begin` goes to a `begin` of the copy's own, ./elite-ride.ts's
+  l.147 to l.158 word for word but for `fieldZoomStart: ZOOM_NONE` (the contract's name, as tests/bots/aim.test.ts
+  l.25 gives it) and the shield's door left unwrapped (the file never takes `turned` from `begin`).
+- control.test.ts (899 lines, 32ac2800f0d9d39d73fba84a64e3aca5): the base with ONE turn more: `aimOf` returns
+  its first point with what shut it, no bearing tried.
+- cv.sh (52 lines, e140ac4d533162f1a22382592a974ccd): the two rides, the base first; by floor reader 9's one
+  line against its first text (f7b5fda2...) ride 2 is not begun unless ride 1 ended 0 with the copy gone and
+  the settings and the status as before. READ by floor reader 9 (7:29:01 and 7:29:48 AM, the six texts and the
+  diff, no line against) and by K1 (YES by that sum, once, 7:30:49 AM).
+Why two rides: the green at 1 that stood (v1.sh, the entry of 6:36 AM) was over a settings row turned by hand;
+without a green base by the carried row a red of the control has no owner. Floor reader 9: keep ride 1.
+
+MEASURED, cv.sh run once, 7:30:52 to 7:44:03 AM, on /tmp/wtmain at 7f601421, each ride alone, niced, the
+module cache off (cv.print b156cf447160e5795c82d6a872dcb8de; ride1.log 0e10f812be43f847bd10492c856c3b07;
+ride2.log 24880249f8f6d6829e7f84eee77a602a):
+- RIDE 1, THE BASE, 7:30:52 to 7:36:40 AM: exit 0, 24 of 24 passed, 345 s; the view 18.00x18.00 L. BAND: 5
+  seeds taken (the bed's 2 and the 3 after them); 2 rides meet the case (20261202 and 20261206, each on a
+  bearing turned -1 of 16); the Orbit hurt the knight on 1 and was turned by his shield on 1. PAST: 2 meet
+  (the same two, each on a bearing turned -2 of 16). Seeds 20261203, 20261204, 20261205: no Orbit told.
+- RIDE 2, THE CONTROL, 7:36:40 to 7:44:02 AM: exit 1, 4 failed and 20 passed of 24, 439 s, no time-limit
+  red. Red at the floor's three expects, `toBeGreaterThanOrEqual(FLOOR)`: the copy's l.815 (the base's l.825,
+  the tracked text's l.807) in "THE FLOOR: ..."; l.821 (l.831; l.813) in "BAND, each ride that meets the
+  case ..."; l.851 (l.861; l.843) in "PAST, each ride that meets the case ...". BAND: 12 seeds taken (all it
+  may), 1 ride meets the case (20261210), the floor is 2. PAST: 0 meet. Seeds 20261202, 20261206, 20261212:
+  "no free ground ... his ground was shut by the map's bounds at its point"; the other eight of BAND's
+  eleven: no Orbit told.
+- ONE RED MORE in ride 2: the copy's l.845 (the base's l.855; the tracked text's l.837), "BAND: the band
+  harms", `expect(hurtOf(t.met).length).toBeGreaterThanOrEqual(HURTS)`: the Orbit hurt the knight on 0 rides,
+  the floor of the hurt is 1. It is the floor's other number, not one of the three lines floor reader 9
+  named. No other expect red. Floor reader 9 (7:47:10 AM): A FOURTH RED BESIDE THE THREE, seen red under
+  the undo and NOT AIMED AT; by the ride it comes of the same lack (one ride meets the case, and his shield
+  turned its hit); it is no control of that line and takes nothing from the three.
+- After each ride: the laid copy (tests/lands/la7/zz-huntsman-view1.test.ts) gone by its whole path; the
+  settings 1cf537f162ae88e60d09bdcc13d41b6a as before; the status `?? node_modules` as before. No data file
+  turned; nothing staged or committed.
+
+WHAT IT SHOWS, and what it does not: by a probe's two rides, held by no test, at the view of 1 the pick of
+l.170 has teeth by its own undo: with it the file is green, without it the floor is red. The words of pr303
+(3), "the green at 1 is called a ride and no proof of teeth", are answered by this control for the pick of
+l.170 alone. NOT SHOWN at the view of 1: the teeth of pr290 (4)(d) (the ring that hurts no more), ridden at
+the settings' view only. No test of the tree rides the file at the view of 1.
+FLOOR READER 9'S SAYING (7:47:10 AM, the three files counted by him, the sums equal): THE CONTROL COUNTS; at
+the view of 1 the pick has TEETH SHOWN, by a probe's two rides; no further control at the view of 1 is asked.
+
+### (3) ram-ride on this tree (K1's word of 7:34:04 AM, for the landing builder and the lead)
+
+The landing builder (7:32:05 AM) MEASURED on his join of the boss builder's da284e69 into the cut:
+tests/sim/integration/ram-ride.test.ts 13 failed of 60, blob 5bb85b88 (f80c9c4a's). It is the red this record
+knows (the section "THE 21 OF tests/sim/integration" below): the test read a lane's hurt as a capsule; the
+contract builder's turn 2dbc0ff6f64c936a3d3f57390db083da69badd15 turns the test (blob 61a43b9e).
+MEASURED by me, 7:44:16 to 7:45:57 AM, the file alone on /tmp/wtmain at 7f601421 (which holds the contract
+line 4d9badb3 by my merge), niced, the module cache off: blob 61a43b9e0cd279627abe89d4917529da70d543d3 at HEAD
+and on disk; exit 0, 60 of 60 passed, 98 s (log md5 2980a503c2a24ce391c7a3b6960c7557). Nothing cured or
+turned. NOT MEASURED by me: the file on the landing builder's joined tree, or on 4d9badb3 alone. Mailed to the
+landing builder, K1 and the lead (D en136). The lead's ct149 (3): if the file knots where the contract line
+comes over the boss join, the knot is the contract builder's and mine to settle by one word, passed by floor
+reader 9; nothing owed by me before that.
+
+### (4) NOT RUN for this entry, and what stands open
+
+NOT RUN: the whole list, the build, the type check (no tracked text moved since r7.sh), the view of 1 by any
+test of the tree. MANIFEST not moved; no stored ride's hash moved; no new skip, todo or expected fail; no
+pick new. Open and waiting on others: the O3149 join on my seat (the round after the tenth, K1's line);
+O3536 and O3521; the knot of ram-ride if git makes one.
+
 ## Dec 13, 2026, 7:21 AM MT. The mover head handed (D en133, a0732811); the flanker's cure taken by ONE merge of my own (pr303 (4), 07ddd8d8); the guard of pb131 (3) committed over it, green (b3e3fddb)
 
 Labels as in the entry below. Every time is Mountain Time by `TZ=America/Boise date`, read in a step of its own.
