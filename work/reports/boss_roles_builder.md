@@ -101,6 +101,46 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3543, AFTER THE READ: THE CONTROL OF THE ONE WORD `strong` CAME RED AT CLAUSE (C); THE NAME OF THE PUSH; TWO SET-RIGHTS (written Dec 13, 2026, clock read 6:58:07 AM MT)
+
+THE HEAD 75db21333d2d6a76be286fcff002f138c80da712 (the cure, over the red 2a453620) was PASSED by floor
+reader 9 at 6:55:32 AM, no condition. He asked one control, not a condition of the pass; K1 gave its bound
+at 6:56:47 (1,900 MB, 120 s, one try, alone), floor reader 9 the GO at 6:57:47.
+
+THE CONTROL, MEASURED: status 0 lines before, `src/sim/boss/runner-la2.ts` at md5
+fb4209b49648a3bc27300ef2dd360e91; the words `runnerOwn(fight).strong && ` taken out of the one line of the
+seam `entry` in the working copy by the editor, nothing else, never staged, never committed;
+tests/sim/boss/entry-key-moments.test.ts alone, niced, --fsModuleCache=false, stdin from /dev/null, timeout
+120, 6:57:59 to 6:58:02 AM, exit 1: Test Files 1 failed (1); Tests 1 failed | 47 passed (48). The one red:
+"(C) Reliquary Hart (LA2): shrine straps, a row of the stronger form alone: said in no entry of the plain
+form", AssertionError "expected [ { tick: 15, said: [ 'B108' ] } ] to deeply equal []" at l.156, the expect
+aimed at. The file laid back by cp from the kept copy at once, md5 fb4209b49648a3bc27300ef2dd360e91 read
+after, status 0 lines; free 2,456 by df -m before and after. Out: /tmp/la3/o3543/ctl-ekm.plain (89 lines,
+md5 97f69591a016e15e2c320208a216b434). So the word `strong` of the Hart's seam HAS TEETH. Still TEETH NOT
+SHOWN: "once" beyond what `entryKeyBegins` itself holds.
+
+THE NAME OF THE PUSH (K1, 6:53:43 AM): NOT onto agent/boss-o3532-senders, which holds a0e2756e, a tip
+listed for the tenth; a NEW NAME he gave, agent/boss-o3543-three-senders. Where the section below says "the
+tip a0e2756e made newer" it is so by its parents, not by its name at origin. The push waits under K1's hold
+of 6:56:29 AM (no push to any seat until the cut reads back).
+
+TWO SET-RIGHTS of the section below, by added lines:
+- it says "floor reader 9 read each script". His word of 6:55:32: his log holds lay1781.sh at md5
+  1858e7179c7c62024192799313825e27 (6:11:40); the b28d3e1e0c6ea8f6f9b0eed1675915e8 that was ridden differs
+  from it by K1's two figures alone (2,400 and 150 for 2,289 and 143), and he gave no line on the ridden
+  bytes then. The figures were K1's own word of 6:10:34.
+- a mail of mine to the landing builder is stamped "6:53" with no clock read before it; the clock read
+  after it was 6:52:29.
+
+THE LANDING BUILDER'S ASK of 6:40:19 (the dry join of the boss builder's da284e69 into the cut 0b5a593f,
+seven paths of mine), answered 6:48 and closed after: NO STRIKE either way. The head's lines the join lacks
+are later edits of mine on the road to main (O3173, O1553, O3532, guardsHold, the shut prop of role.ts).
+The cut's lines the join lacks are replaced by my own 2f2cbadb5f805cad5cbc018f80d1fddd33cb2ad9 (LR67,
+`committedOf`), which rides in the boss builder's head and is NOT under this head (MEASURED: is-ancestor 1;
+its numstat 2 in 3 out bombardier.ts, 2 in 2 out the four other roles, 41 in role.ts, the count of his
+table), and in warlord-la2.ts by the boss builder's 5b4974f5 (O3479) on a yes by path of mine that HIS
+record quotes (STATED by him; not found in this line's record by search).
+
 ## J2: O3543, THE THREE ENTRY SOUNDS THE DATA NOW CARRIES ARE SAID BY THEIR ROLES: THE QUARRELMASTER'S PAWL CLICKS (B020), THE STRONGER HART'S SHRINE STRAPS CREAK (B108), THE ARBITER'S HALO CLICKS (B363). A MOVER BY ITS BASE. (written Dec 13, 2026, clock read 6:50:33 AM MT)
 
 WHICH HISTORY THIS IS (STATED): this file on this line is the history of the tip a0e2756e made newer, over
