@@ -2540,7 +2540,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     async draw(drawOptions = {}) {
       await ready;
       // A layout asked for is waited for, so the picture drawn is the screen that stands.
-      for (let i = 0; i <= pending.size + 1; i++) { refresh(); if (pending.size === 0) break; await Promise.all([...pending]); }
+      // EVERY WAIT IS FOLLOWED BY A LAYING (row O2984; tests/app/draw-stands-check.mjs): the loop here before
+      // counted its turns against `pending.size + 1`, read anew when the wait had just emptied `pending`, so after
+      // two waits in a row (a peak of the chest opened first) it left without laying the screen, and the picture
+      // drawn was the screen shown before. Now the screen is laid, and laid again after each wait, until a laying
+      // asks for nothing more: the form of the driven page's `ready`, above.
+      // PICK (no count of turns is typed, as none is there): to undo, the line as it stood.
+      refresh();
+      while (pending.size > 0) { await Promise.all([...pending]); refresh(); }
       painter.root.visible = drawOptions.interface !== false;
       paint(drawOptions.alpha ?? 0);
       // A picture the screen asked the kit for as it was drawn (an item's own file, src/ui/item-art.ts) is waited
