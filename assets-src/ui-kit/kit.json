@@ -4473,6 +4473,134 @@
       ],
       "sha256": "be4f5d96faea3dc06944751f0f6b4caafc3d47009caa8ec7b5f358b2c1d073f2"
     },
+    "button.round.gold": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The round button of a Level up tool with a charge left, gold (game-plan/rulings/LR487.md l.251: gold while a charge is left, iron for Skip). A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride's peak moves by it. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "original": "tool_round/button.round.gold.png",
+      "take": "original/takes/tool_round_sheet_t1.png",
+      "take_sha256": "0cc986d1413ec8a63c627172320317bbf27718bc8b6a0e35891593893e191178",
+      "size": [
+        212,
+        212
+      ],
+      "sha256": "b5bd95541a01f1ee36d3a75b3004e39602e3b8399e91f7a4d235439b131b140e"
+    },
+    "button.round.iron": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The round button of Skip on Level up, iron (game-plan/rulings/LR487.md l.251: gold while a charge is left, iron for Skip); the spent button of a tool is this one dimmed by the page (the lead's kt116 (1): \"the iron one dimmed by the page, no further take\"). A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride's peak moves by it. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "original": "tool_round/button.round.iron.png",
+      "take": "original/takes/tool_round_sheet_t1.png",
+      "take_sha256": "0cc986d1413ec8a63c627172320317bbf27718bc8b6a0e35891593893e191178",
+      "size": [
+        212,
+        212
+      ],
+      "sha256": "4d4e32087584248b99138ef8dcaafd9d8532e846f8c6b1cdfefa4f75f9bce8ae"
+    },
+    "button.round.lit": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The round button of a Level up tool whose card is being picked, lit. Its light lies AROUND the rim, outside the box, in the picture's `bleed` (read from the maker's record, `bleed_of`): the take's fault (b), \"the ring of light inside the rim where it was asked around it\", cured BY CODE OVER THE CUT (PICK; the lead's kt116 (3): \"yours to cure inside the piece, by code over the cut or by one more take, your pick\"): the circle's own shape made soft, in the take's own lightest colour, laid under the cut. The painted light inside the rim stays as painted (a fault of the take, named on the sheet). It carries its own light, so the page lays no glow of a state on it. A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride's peak moves by it. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "original": "tool_round/button.round.lit.png",
+      "take": "original/takes/tool_round_sheet_t1.png",
+      "take_sha256": "0cc986d1413ec8a63c627172320317bbf27718bc8b6a0e35891593893e191178",
+      "size": [
+        264,
+        264
+      ],
+      "sha256": "b1c90ebca77efe1b4085f2d07cf37f63c1cee48e99b9f7d8ee57d7beef5fa5e3",
+      "bleed": {
+        "left": 26,
+        "top": 26,
+        "right": 26,
+        "bottom": 26
+      },
+      "bleed_of": "tool_round/cut.json"
+    },
+    "badge.count": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The round count plate of a Level up tool, at the buttons' own scale. A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride's peak moves by it. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "original": "tool_round/badge.count.png",
+      "take": "original/takes/tool_round_sheet_t1.png",
+      "take_sha256": "0cc986d1413ec8a63c627172320317bbf27718bc8b6a0e35891593893e191178",
+      "size": [
+        153,
+        153
+      ],
+      "sha256": "348858941f073f41b66271ebf7c7b2acf36080789902a1927adc53a6be164851"
+    },
+    "badge.count.wide": {
+      "kind": "plate",
+      "status": "not approved",
+      "bound": "The plate of what Skip gives on Level up, a plate with two round ends, as high as the round count plate so that the two stand on one line at one sharpness. A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride's peak moves by it. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "caps": [
+        76,
+        76
+      ],
+      "original": "tool_round/badge.count.wide.png",
+      "take": "original/takes/tool_round_sheet_t1.png",
+      "take_sha256": "0cc986d1413ec8a63c627172320317bbf27718bc8b6a0e35891593893e191178",
+      "size": [
+        399,
+        153
+      ],
+      "sha256": "8e68e5da05ef90ae57c9b4f53726b409edbce78ee4cbd8173edd77dfce68a985"
+    },
+    "icon.tool.reroll": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The icon of Reroll on its round tool button. ONE FLAT INK (PICK, taken by the lead, kt116 (6): \"One flat ink an icon, tinted by the page: your pick, taken\"): the take's own shape in the one dark ink of the kit's icons (src/data/ui/styles.json, icon_colors), on the one square canvas of the four so that one box lays all four at the sizes they were painted to each other. A row of its own beside the kit's icon of today, which stays. Its light copy, the same picture inked by the page, is bound in the rev that takes this row off NOT_DRAWN_YET. A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride's peak moves by it. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "original": "tool_round/icon.tool.reroll.png",
+      "take": "original/takes/tool_icons_sheet_t1.png",
+      "take_sha256": "cd48b84abdee68ab0cfbd63588641aebef92addfc81f7518e39a3689a5f11000",
+      "size": [
+        212,
+        212
+      ],
+      "sha256": "48d55344908dfd38c06f03354794b94b59780fcb64cf794b68458361fface543"
+    },
+    "icon.tool.hold": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The icon of Hold on its round tool button. ONE FLAT INK (PICK, taken by the lead, kt116 (6): \"One flat ink an icon, tinted by the page: your pick, taken\"): the take's own shape in the one dark ink of the kit's icons (src/data/ui/styles.json, icon_colors), on the one square canvas of the four so that one box lays all four at the sizes they were painted to each other. A row of its own beside the kit's icon of today, which stays. Its light copy, the same picture inked by the page, is bound in the rev that takes this row off NOT_DRAWN_YET. A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride's peak moves by it. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "original": "tool_round/icon.tool.hold.png",
+      "take": "original/takes/tool_icons_sheet_t1.png",
+      "take_sha256": "cd48b84abdee68ab0cfbd63588641aebef92addfc81f7518e39a3689a5f11000",
+      "size": [
+        212,
+        212
+      ],
+      "sha256": "7a761a05c7c472ef6372543a8abbf6de48301b0727ce4b950e88ff6c74dbc0d9"
+    },
+    "icon.tool.banish": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The icon of Banish on its round tool button. ONE FLAT INK (PICK, taken by the lead, kt116 (6): \"One flat ink an icon, tinted by the page: your pick, taken\"): the take's own shape in the one dark ink of the kit's icons (src/data/ui/styles.json, icon_colors), on the one square canvas of the four so that one box lays all four at the sizes they were painted to each other. A row of its own beside the kit's icon of today, which stays. Its light copy, the same picture inked by the page, is bound in the rev that takes this row off NOT_DRAWN_YET. A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride's peak moves by it. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "original": "tool_round/icon.tool.banish.png",
+      "take": "original/takes/tool_icons_sheet_t1.png",
+      "take_sha256": "cd48b84abdee68ab0cfbd63588641aebef92addfc81f7518e39a3689a5f11000",
+      "size": [
+        212,
+        212
+      ],
+      "sha256": "b0851ff6b0c1cea3bf0fdb43362a3c384ead928fefcaee63e51f464c4453a6ea"
+    },
+    "icon.tool.skip": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The icon of Skip on its round tool button. ONE FLAT INK (PICK, taken by the lead, kt116 (6): \"One flat ink an icon, tinted by the page: your pick, taken\"): the take's own shape in the one dark ink of the kit's icons (src/data/ui/styles.json, icon_colors), on the one square canvas of the four so that one box lays all four at the sizes they were painted to each other. A row of its own beside the kit's icon of today, which stays. Its light copy, the same picture inked by the page, is bound in the rev that takes this row off NOT_DRAWN_YET. A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride's peak moves by it. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "original": "tool_round/icon.tool.skip.png",
+      "take": "original/takes/tool_icons_sheet_t1.png",
+      "take_sha256": "cd48b84abdee68ab0cfbd63588641aebef92addfc81f7518e39a3689a5f11000",
+      "size": [
+        212,
+        212
+      ],
+      "sha256": "526bbccc36866cda8b892ce9ed2d0f9e4ad19f086150d1c714b1095c59ba8eb0"
+    },
     "icon.arrow": {
       "kind": "glyph",
       "by_code": true,

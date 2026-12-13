@@ -1,0 +1,177 @@
+{
+  "note": "Written by `python3 assets-src/ui-kit/tool_round/make.py`; never by hand. KIT 192, the round tools of Level up, THE CUTS: WORKING PICTURES, NOT APPROVED. Each cut with the piece of sheet.json it is (`of`), its size, its bytes, its sha256, the take and the cell it is cut from, and the scale it was made smaller by, once. `largest`: the side of a tool's circle in px of the largest window the game is shown or recorded in, read and not typed (the script's head). `bleed`: what of the lit button's picture lies outside the box, its light. `caps`: the two round ends of the wide plate.",
+  "status": "not approved",
+  "largest": {
+    "px": 211.134,
+    "side": 212,
+    "window": "3840 x 2160",
+    "sketch": "Computer, 873 by 491",
+    "plan": "kit/addenda/038-level-up-keeps-one-margin.md",
+    "windows": "assets-src/ui-kit/trim/asked.json"
+  },
+  "not_cut": [
+    "button.round.spent"
+  ],
+  "cuts": {
+    "badge.count": {
+      "file": "badge.count.png",
+      "of": "badge.count",
+      "size": [
+        153,
+        153
+      ],
+      "bytes": 37356,
+      "sha256": "348858941f073f41b66271ebf7c7b2acf36080789902a1927adc53a6be164851",
+      "take": "original/takes/tool_round_sheet_t1.png",
+      "cell": [
+        1,
+        1
+      ],
+      "scale": 0.482916
+    },
+    "badge.count.wide": {
+      "file": "badge.count.wide.png",
+      "of": "badge.count.wide",
+      "size": [
+        399,
+        153
+      ],
+      "bytes": 96903,
+      "sha256": "8e68e5da05ef90ae57c9b4f53726b409edbce78ee4cbd8173edd77dfce68a985",
+      "take": "original/takes/tool_round_sheet_t1.png",
+      "cell": [
+        2,
+        1
+      ],
+      "scale": 0.916168,
+      "kind": "plate",
+      "caps": [
+        76,
+        76
+      ]
+    },
+    "button.round.gold": {
+      "file": "button.round.gold.png",
+      "of": "button.round.gold",
+      "size": [
+        212,
+        212
+      ],
+      "bytes": 72904,
+      "sha256": "b5bd95541a01f1ee36d3a75b3004e39602e3b8399e91f7a4d235439b131b140e",
+      "take": "original/takes/tool_round_sheet_t1.png",
+      "cell": [
+        0,
+        0
+      ],
+      "scale": 0.482916
+    },
+    "button.round.iron": {
+      "file": "button.round.iron.png",
+      "of": "button.round.iron",
+      "size": [
+        212,
+        212
+      ],
+      "bytes": 70184,
+      "sha256": "4d4e32087584248b99138ef8dcaafd9d8532e846f8c6b1cdfefa4f75f9bce8ae",
+      "take": "original/takes/tool_round_sheet_t1.png",
+      "cell": [
+        1,
+        0
+      ],
+      "scale": 0.482916
+    },
+    "button.round.lit": {
+      "file": "button.round.lit.png",
+      "of": "button.round.lit",
+      "size": [
+        264,
+        264
+      ],
+      "bytes": 82361,
+      "sha256": "b1c90ebca77efe1b4085f2d07cf37f63c1cee48e99b9f7d8ee57d7beef5fa5e3",
+      "take": "original/takes/tool_round_sheet_t1.png",
+      "cell": [
+        0,
+        1
+      ],
+      "scale": 0.482916,
+      "bleed": {
+        "left": 26,
+        "top": 26,
+        "right": 26,
+        "bottom": 26
+      },
+      "light": "#fcf7ca"
+    },
+    "icon.tool.banish": {
+      "file": "icon.tool.banish.png",
+      "of": "icon.banish",
+      "size": [
+        212,
+        212
+      ],
+      "bytes": 13279,
+      "sha256": "b0851ff6b0c1cea3bf0fdb43362a3c384ead928fefcaee63e51f464c4453a6ea",
+      "take": "original/takes/tool_icons_sheet_t1.png",
+      "cell": [
+        0,
+        1
+      ],
+      "scale": 0.505967,
+      "ink": "#23150a"
+    },
+    "icon.tool.hold": {
+      "file": "icon.tool.hold.png",
+      "of": "icon.hold",
+      "size": [
+        212,
+        212
+      ],
+      "bytes": 5806,
+      "sha256": "7a761a05c7c472ef6372543a8abbf6de48301b0727ce4b950e88ff6c74dbc0d9",
+      "take": "original/takes/tool_icons_sheet_t1.png",
+      "cell": [
+        1,
+        0
+      ],
+      "scale": 0.505967,
+      "ink": "#23150a"
+    },
+    "icon.tool.reroll": {
+      "file": "icon.tool.reroll.png",
+      "of": "icon.reroll",
+      "size": [
+        212,
+        212
+      ],
+      "bytes": 10815,
+      "sha256": "48d55344908dfd38c06f03354794b94b59780fcb64cf794b68458361fface543",
+      "take": "original/takes/tool_icons_sheet_t1.png",
+      "cell": [
+        0,
+        0
+      ],
+      "scale": 0.505967,
+      "ink": "#23150a"
+    },
+    "icon.tool.skip": {
+      "file": "icon.tool.skip.png",
+      "of": "icon.skip",
+      "size": [
+        212,
+        212
+      ],
+      "bytes": 5710,
+      "sha256": "526bbccc36866cda8b892ce9ed2d0f9e4ad19f086150d1c714b1095c59ba8eb0",
+      "take": "original/takes/tool_icons_sheet_t1.png",
+      "cell": [
+        1,
+        1
+      ],
+      "scale": 0.505967,
+      "ink": "#23150a"
+    }
+  }
+}

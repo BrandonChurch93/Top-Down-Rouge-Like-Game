@@ -186,6 +186,34 @@ export const TITLE_LETTERING = (family) => `art.title.lettering.${family}`;
 export const TITLE_LETTERING_AT = 'lettering word';
 export const CUTS_KEY = 'cuts';
 export const IN_WORD_BOX = 'in_word_box';
+/**
+ * KIT 192, THE BLEED A PIECE'S MAKER SAYS OF IT (`BLEED_KEY`; the keeper's row O3525; the lead's kt116 of Dec 12, 2026,
+ * 11:25 PM MT, (3): "the ring of light inside the rim where it was asked around it: yours to cure inside the piece, by
+ * code over the cut"). A piece whose picture is larger than the box it is laid in (a light, a shadow round it) says
+ * so by its `bleed`, four sides in px of the picture (src/ui/kit-register.ts l.27), and until now only a hand's record
+ * gave one (`HAND_KEY`). A bind that names the record its maker writes beside the piece (`bleed_of`, a path under
+ * assets-src/ui-kit/: the lit round button's is tool_round/cut.json, by tool_round/make.py) takes the bleed from it
+ * and types none of it. The record is held to the file: under `cuts`, by the bind's own name, its sha256 is the
+ * piece's and its size the picture's (the maker makes his picture and his record together), and its `bleed` is four
+ * sides of whole px that leave something of the picture between them. tests/world/kit/ui_kit.tool_round.test.ts.
+ */
+export const BLEED_KEY = 'bleed_of';
+/**
+ * The bleed a maker's record says of a piece, or a throw where the record is not of that piece or says none.
+ * @param {string} bound the bind's name, by which the record holds the piece under `cuts`
+ * @param {string} path the record's path as the bind names it (for the words of a refusal)
+ * @param {unknown} said the record as read
+ * @param {{ sha256: string, size: number[] }} row the piece as the kit read it
+ * @returns {{ left: number, top: number, right: number, bottom: number }}
+ */
+export function bleedSaid(bound, path, said, row) {
+  const cut = said?.cuts?.[bound];
+  if (cut === null || typeof cut !== 'object' || cut.sha256 !== row.sha256 || !Array.isArray(cut.size) || cut.size[0] !== row.size[0] || cut.size[1] !== row.size[1]) throw new Error(`${BINDS}: ${bound}: the maker's record ${path} is not of this piece (sha256, size): the maker makes his picture and his record together`);
+  const whole = (n) => Number.isInteger(n) && n >= 0;
+  const bleed = cut.bleed;
+  if (bleed === null || typeof bleed !== 'object' || Object.keys(bleed).sort().join() !== [...SIDES].sort().join() || !SIDES.every((k) => whole(bleed[k])) || bleed.left + bleed.right >= row.size[0] || bleed.top + bleed.bottom >= row.size[1]) throw new Error(`${BINDS}: ${bound}: the maker's record ${path} says a bleed that is not four sides of whole px inside its picture`);
+  return Object.fromEntries(SIDES.map((k) => [k, bleed[k]]));
+}
 /** The placeholder a family's layouts hold for the painting: named by the px of the family's reference window. */
 export function titlePaintingAt(family, root = ROOT) {
   const shape = JSON.parse(readFileSync(join(root, RULES), 'utf8')).shapes[family];
@@ -504,6 +532,7 @@ export function placedAt(e, mark, screen) {
  * place of `banner.danger` where a boss's name takes two lines (src/ui/compose.ts, the third screens helper's
  * binding; the one-line plate's `words` name it, `taller`). It is a part, not an icon (`what`).
  */
+const TOOLS_LAID = 'the layout of the round tools of Level up, not laid yet (the screens app builder\'s); the lead\'s sa145 (3) and kt116 (2) of Dec 12, 2026, 11:25 PM MT; the keeper\'s row O3525';
 export const LAID_BY_CODE = {
   'icon.chevrons.danger': { screens: ['hud', 'boss_bar', 'boss_warning', 'teach_captions', 'post_revive', 'found_banner', 'land_rules'], by: 'src/ui/flow.ts LIVE_SCREENS; game-plan/BALANCE-feel.md l.127' },
   'icon.guide_arrow.elite': { screens: ['hud', 'boss_bar', 'boss_warning', 'teach_captions', 'post_revive', 'found_banner', 'land_rules'], by: 'src/ui/flow.ts LIVE_SCREENS; src/ui/edge-marker.ts guideMarkers; game-plan/LEAD-RULINGS.md l.96' },
@@ -598,6 +627,17 @@ export const LAID_BY_CODE = {
   // alone. NOT LAID YET: the laying is the screens app builder's line in src/app/title-art.ts; no row of NOT_DRAWN_YET, which is of the
   // pictures a ride's screen waits for.
   ...Object.fromEntries(familiesOf(ROOT).map((family) => [TITLE_LETTERING(family), { screens: ['abandon_confirm', 'main_menu', 'resume_panel', 'save_notices', 'title'], what: 'part', by: 'src/app/title-art.ts, the screens app builder\'s laying of the painted lettering in the box `lettering word` (not laid yet); the giants\' painter\'s record, references/working/, `names`' }])),
+  // KIT 192: THE ROUND TOOLS OF LEVEL UP, the cuts of the two sheets (assets-src/ui-kit/tool_round/make.py and cut.json): WORKING
+  // PICTURES, NOT APPROVED (the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): "after the red test you cut the pieces into the kit as
+  // WORKING pictures, one head, one finished piece"; his sa145 (3): "They are drawn to the boxes the layout names and swapped in by
+  // name, moving no box"). The round button of a tool with a charge left (gold), of Skip (iron; the spent one is the iron one dimmed
+  // by the page, kt116 (1)) and of a tool whose card is being picked (lit, its light around it in its `bleed`); the round count plate
+  // and the wide plate of what Skip gives; the four icons, each one flat ink (PICK, taken by the lead in kt116 (6): "One flat ink an
+  // icon, tinted by the page"). No carried file names a row: Level up lays button.small.gold, button.small.iron and the kit's four
+  // icons of today, which stay. NOT LAID YET: the laying is the screens app builder's layout of Level up; each stands on
+  // NOT_DRAWN_YET below, of the menus until then. tests/world/kit/ui_kit.tool_round.test.ts.
+  ...Object.fromEntries(['button.round.gold', 'button.round.iron', 'button.round.lit', 'badge.count', 'badge.count.wide'].map((name) => [name, { screens: ['level_up'], what: 'part', by: TOOLS_LAID }])),
+  ...Object.fromEntries(['icon.tool.reroll', 'icon.tool.hold', 'icon.tool.banish', 'icon.tool.skip'].map((name) => [name, { screens: ['level_up'], by: TOOLS_LAID }])),
 };
 /**
  * THE ROOMS OF THE WORDS LAID ON A PLATE (KIT 47; the lead's order of Dec 5, 2026, 7:55 PM MT: "its record names
@@ -868,6 +908,7 @@ export const asksOver = (screen) => RIDE_OVER.includes(screen) || OVER_A_RUN.som
  */
 export const TALL_TABLE = 'src/ui/tail-plates.json';
 const A_RULED = 'the lead\'s ruling of Dec 7, 2026, 1:33 PM MT ("A: YES, by the hold menus, your pick: rows and files stay"), and the kit builder\'s mending of 1:39 PM MT (five pictures)';
+const TOOLS_RULED = 'the lead\'s kt116 of Dec 12, 2026, 11:25 PM MT, (2) ("after the red test you cut the pieces into the kit as WORKING pictures"), by his precedent of Dec 9, 2026, 4:26 PM MT, for the hands ("each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET; the swap on a screen is the screens helpers rev")';
 export const NOT_DRAWN_YET = {
   'plate.boss_name.tall': { by: A_RULED, proof: 'src/ui/strip-words.ts namePlates lays a name of two lines on the kept plate on a higher box ("PICK ...: the kept plate on the higher box ...; the kit\'s taller picture is not approved (KIT 53)"); no row of the register names it and no file of code under src does', until: 'the composer lays a boss\'s name of two lines on this picture' },
   'light.ray.not_approved': { by: A_RULED, proof: 'the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "the show\'s lights are meshes filled in code, no kit picture"; no row of the register names it and no file of code under src does', until: 'the Treasure show draws its rays from this picture' },
@@ -906,6 +947,11 @@ export const NOT_DRAWN_YET = {
   // binder gives a tile the name where the register holds the row and builds the name from pieces (src/ui/binders/chest.ts
   // `LOCK_WELL`, the second screens helper's), which nothing here sees. A ROW A PAINTER DRAWS BY THE REGISTER'S WORD ALONE IS
   // NEVER SET ON THIS LIST: it is held as its waiter holds it from the rev that brings the row.
+  // KIT 192: the nine cuts of the round tools of Level up, working pictures no code lays yet (LAID_BY_CODE above). Each is of the
+  // menus until the rev that lays it, and is taken off IN THAT REV (or in a child before it, as the hands' rows were): the base of a
+  // ride does not grow by a picture no ride draws. The light copies of the four icons are bound in that rev too: a row of this list
+  // may be named by no other row (`letGoFaults`), and a light copy names the picture it is a copy of.
+  ...Object.fromEntries(['button.round.gold', 'button.round.iron', 'button.round.lit', 'badge.count', 'badge.count.wide', 'icon.tool.reroll', 'icon.tool.hold', 'icon.tool.banish', 'icon.tool.skip'].map((name) => [name, { by: TOOLS_RULED, proof: 'no carried layout names it: the layouts of Level up lay button.small.gold, button.small.iron and the kit\'s four icons of today; no row of the register names it and no file of code under src does (tests/world/kit/ui_kit.let_go.test.ts)', until: 'the layout of the round tools of Level up lays it (the screens app builder\'s; the keeper\'s row O3525)' }])),
 };
 /**
  * KIT 116, (3) LAID BY A BINDER UNDER ANOTHER ROW'S NAME, typed, each with its proof (the lead's ruling of Dec 8, 2026,
@@ -1922,6 +1968,13 @@ export function take(root = ROOT, rev = 'origin/main') {
         row.on_painting[family] = Object.fromEntries(ON_PAINTING.map((k) => [k, says[k]]));
       }
       row[HAND_KEY] = b[HAND_KEY];
+    }
+    // KIT 192. What the maker's record says of the picture's bleed (BLEED_KEY): the four sides of it that lie outside the box it is laid in.
+    if (b[BLEED_KEY] !== undefined) {
+      const at = typeof b[BLEED_KEY] === 'string' ? join(dir0, b[BLEED_KEY]) : null;
+      if (boundKind !== 'piece' || at === null || !existsSync(at) || typeof b.piece !== 'string' || b[HAND_KEY] !== undefined) throw new Error(`${BINDS}: ${bound} names a maker's record of its bleed that is not there, or is no piece, or is a hand's (whose own record says its bleed)`);
+      row.bleed = bleedSaid(bound, b[BLEED_KEY], readJson(at), row);
+      row[BLEED_KEY] = b[BLEED_KEY];
     }
     // KIT 164. What the copy of a painter's record of cuts says of the piece (CUTS_KEY): where it lies in the box of the carried files.
     if (b[CUTS_KEY] !== undefined) {

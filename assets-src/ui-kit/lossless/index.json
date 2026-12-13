@@ -8,8 +8,8 @@
     "method": 6,
     "quality": 100
   },
-  "from_bytes": 13902848,
-  "bytes": 10007560,
+  "from_bytes": 14298166,
+  "bytes": 10274918,
   "files": {
     "kit/art.defeat.knight.png": {
       "ships": "kit/art.defeat.knight.webp",
@@ -95,6 +95,30 @@
         1050
       ]
     },
+    "kit/badge.count.png": {
+      "ships": "kit/badge.count.webp",
+      "file": "lossless/kit/badge.count.webp",
+      "from_sha256": "348858941f073f41b66271ebf7c7b2acf36080789902a1927adc53a6be164851",
+      "from_bytes": 37356,
+      "sha256": "7ed30ae0d92e3bfb262ccb8acaccba9fd564f8afb99d0adf9258c8bc18338b57",
+      "bytes": 26068,
+      "size": [
+        153,
+        153
+      ]
+    },
+    "kit/badge.count.wide.png": {
+      "ships": "kit/badge.count.wide.webp",
+      "file": "lossless/kit/badge.count.wide.webp",
+      "from_sha256": "8e68e5da05ef90ae57c9b4f53726b409edbce78ee4cbd8173edd77dfce68a985",
+      "from_bytes": 96903,
+      "sha256": "3a8ea4035c3994c2299c0e066f3ba734c919c18fce9c6524575e5d3e35b4b933",
+      "bytes": 70610,
+      "size": [
+        399,
+        153
+      ]
+    },
     "kit/badge.iron.png": {
       "ships": "kit/badge.iron.webp",
       "file": "lossless/kit/badge.iron.webp",
@@ -177,6 +201,42 @@
       "size": [
         1112,
         240
+      ]
+    },
+    "kit/button.round.gold.png": {
+      "ships": "kit/button.round.gold.webp",
+      "file": "lossless/kit/button.round.gold.webp",
+      "from_sha256": "b5bd95541a01f1ee36d3a75b3004e39602e3b8399e91f7a4d235439b131b140e",
+      "from_bytes": 72904,
+      "sha256": "1a1a74fc1058cec3bfd62fb3a989ddb24952ddfc5fd237c21771eea5f46afbeb",
+      "bytes": 51822,
+      "size": [
+        212,
+        212
+      ]
+    },
+    "kit/button.round.iron.png": {
+      "ships": "kit/button.round.iron.webp",
+      "file": "lossless/kit/button.round.iron.webp",
+      "from_sha256": "4d4e32087584248b99138ef8dcaafd9d8532e846f8c6b1cdfefa4f75f9bce8ae",
+      "from_bytes": 70184,
+      "sha256": "10736ee58aa8d721cb9e1576baef8897beb3ef15a0d05820c601cbaa6b6f7fc1",
+      "bytes": 44112,
+      "size": [
+        212,
+        212
+      ]
+    },
+    "kit/button.round.lit.png": {
+      "ships": "kit/button.round.lit.webp",
+      "file": "lossless/kit/button.round.lit.webp",
+      "from_sha256": "b1c90ebca77efe1b4085f2d07cf37f63c1cee48e99b9f7d8ee57d7beef5fa5e3",
+      "from_bytes": 82361,
+      "sha256": "d608d66042183d61616d92c09986603e9938d7843908963e7b851ccb6c2a3d00",
+      "bytes": 56020,
+      "size": [
+        264,
+        264
       ]
     },
     "kit/button.seat.png": {
@@ -849,6 +909,54 @@
       "size": [
         73,
         66
+      ]
+    },
+    "kit/icon.tool.banish.png": {
+      "ships": "kit/icon.tool.banish.webp",
+      "file": "lossless/kit/icon.tool.banish.webp",
+      "from_sha256": "b0851ff6b0c1cea3bf0fdb43362a3c384ead928fefcaee63e51f464c4453a6ea",
+      "from_bytes": 13279,
+      "sha256": "4802e113210d56cb0d2fd73863625e24c80279e568e6dad607feb90a123dd715",
+      "bytes": 6778,
+      "size": [
+        212,
+        212
+      ]
+    },
+    "kit/icon.tool.hold.png": {
+      "ships": "kit/icon.tool.hold.webp",
+      "file": "lossless/kit/icon.tool.hold.webp",
+      "from_sha256": "7a761a05c7c472ef6372543a8abbf6de48301b0727ce4b950e88ff6c74dbc0d9",
+      "from_bytes": 5806,
+      "sha256": "2085da0b53a8f5c3ee0a158b69c299393e0ae8cd329b3a575d82504d1a01db75",
+      "bytes": 3262,
+      "size": [
+        212,
+        212
+      ]
+    },
+    "kit/icon.tool.reroll.png": {
+      "ships": "kit/icon.tool.reroll.webp",
+      "file": "lossless/kit/icon.tool.reroll.webp",
+      "from_sha256": "48d55344908dfd38c06f03354794b94b59780fcb64cf794b68458361fface543",
+      "from_bytes": 10815,
+      "sha256": "05778e9c62a100ef943d5516d11bb9189ce8b69aec7730f9840f785ce4f073c8",
+      "bytes": 5862,
+      "size": [
+        212,
+        212
+      ]
+    },
+    "kit/icon.tool.skip.png": {
+      "ships": "kit/icon.tool.skip.webp",
+      "file": "lossless/kit/icon.tool.skip.webp",
+      "from_sha256": "526bbccc36866cda8b892ce9ed2d0f9e4ad19f086150d1c714b1095c59ba8eb0",
+      "from_bytes": 5710,
+      "sha256": "49c46fe55ae13e5fef89809d36fd6f09d120205be76a81d7c1cb2ffc5f0be4a8",
+      "bytes": 2824,
+      "size": [
+        212,
+        212
       ]
     },
     "kit/icon.turn_left.png": {
