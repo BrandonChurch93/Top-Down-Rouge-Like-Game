@@ -1,0 +1,3218 @@
+{
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "page": "32aa84476362524c1816068a46e9ea17990212b5",
+ "made": "Dec 11, 2026, 9:23 PM MT",
+ "picks": {
+  "BEFORE": 1,
+  "AFTER": 3,
+  "PAD": 1.5,
+  "ROUND": 0.5,
+  "TIMES": 2,
+  "SMALL": 300,
+  "PER": 11,
+  "ROOM": 3,
+  "KNIGHT": 0.1,
+  "POINTS": 24,
+  "SEEN": 12,
+  "EDGE": 1.5
+ },
+ "ride": {
+  "counts": {
+   "shapes": 382,
+   "ofAnotherStage": 15,
+   "aHandOpenOnATickOfTheStrip": 9,
+   "nearTheEdge": 165,
+   "underADangerMark": 5,
+   "noBodyWithinItsReach": 3,
+   "anotherShapeOfTheLineOnTheStrip": 105
+  },
+  "fit": 79,
+  "keptTicks": 30,
+  "keptBy": "the circle: standin-style.ts LIFE_S.burst 0.3 s at 60 steps a second; the death's burst, which bears the splash: 30 ticks, kinds.ts deathBurstTicks, the setting steel_blood_fade_s"
+ },
+ "moments": [
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21195,
+   "step": 21537,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 23.394758273754533,
+    "y": -23.613485548579032,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 23.518153967351413,
+    "y": -24.464157331823056
+   },
+   "cameraStepL": [
+    -0.024913319403143674,
+    0.08334720986626465
+   ],
+   "knightStepL": [
+    -0.025527398902884357,
+    0.061585682992863156
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21196,
+   "step": 21538,
+   "listed": true,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 23.33950150496579,
+    "y": -23.552288748651524,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 23.47101351527231,
+    "y": -24.417016879743954
+   },
+   "cameraStepL": [
+    -0.05525676878874464,
+    0.06119679992750804
+   ],
+   "knightStepL": [
+    -0.04714045207910189,
+    0.04714045207910189
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21197,
+   "step": 21539,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 23.28495565056441,
+    "y": -23.492323154981328,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 23.42387306319321,
+    "y": -24.369876427664853
+   },
+   "cameraStepL": [
+    -0.054545854401379046,
+    0.059965593670195716
+   ],
+   "knightStepL": [
+    -0.04714045207910189,
+    0.04714045207910189
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21198,
+   "step": 21540,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 23.23105844101555,
+    "y": -23.433480925270825,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 23.376732611114107,
+    "y": -24.32273597558575
+   },
+   "cameraStepL": [
+    -0.053897209548861014,
+    0.058842229710503346
+   ],
+   "knightStepL": [
+    -0.04714045207910189,
+    0.04714045207910189
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21199,
+   "step": 21541,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 23.157508759862246,
+    "y": -23.40595332490434,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 23.315146928121244,
+    "y": -24.297208576682866
+   },
+   "cameraStepL": [
+    -0.07354968115330252,
+    0.027527600366486382
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21200,
+   "step": 21542,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 23.08500701445701,
+    "y": -23.378600923713655,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 23.25356124512838,
+    "y": -24.271681177779982
+   },
+   "cameraStepL": [
+    -0.07250174540523702,
+    0.02735240119068294
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21201,
+   "step": 21543,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 23.013461415306278,
+    "y": -23.35140837586899,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 23.191975562135518,
+    "y": -24.246153778877098
+   },
+   "cameraStepL": [
+    -0.07154559915073122,
+    0.027192547844666848
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21202,
+   "step": 21544,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 22.942788212828432,
+    "y": -23.39591254021809,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 23.130389879142655,
+    "y": -24.271681177779982
+   },
+   "cameraStepL": [
+    -0.07067320247784536,
+    -0.04450416434910309
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    -0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21203,
+   "step": 21545,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 22.872910993131747,
+    "y": -23.438754515169716,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 23.06880419614979,
+    "y": -24.297208576682866
+   },
+   "cameraStepL": [
+    -0.0698772196966857,
+    -0.04284197495162445
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    -0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21204,
+   "step": 21546,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 22.803760035475708,
+    "y": -23.48007989316431,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 23.00721851315693,
+    "y": -24.32273597558575
+   },
+   "cameraStepL": [
+    -0.06915095765603851,
+    -0.04132537799459257
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    -0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21205,
+   "step": 21547,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 22.735271726012787,
+    "y": -23.52002151408912,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 22.945632830164065,
+    "y": -24.348263374488635
+   },
+   "cameraStepL": [
+    -0.06848830946292139,
+    -0.039941620924810906
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    -0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21206,
+   "step": 21548,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 22.667388022881003,
+    "y": -23.558700582284086,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 22.884047147171202,
+    "y": -24.37379077339152
+   },
+   "cameraStepL": [
+    -0.06788370313178405,
+    -0.03867906819496625
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    -0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21207,
+   "step": 21549,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 22.60005596814945,
+    "y": -23.596227685708325,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 22.82246146417834,
+    "y": -24.399318172294404
+   },
+   "cameraStepL": [
+    -0.06733205473155124,
+    -0.03752710342423882
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    -0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21208,
+   "step": 21550,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 22.533227242512897,
+    "y": -23.63270372583704,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 22.760875781185476,
+    "y": -24.424845571197288
+   },
+   "cameraStepL": [
+    -0.06682872563655451,
+    -0.03647604012871497
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    -0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21209,
+   "step": 21551,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 22.466857758991,
+    "y": -23.668220766108064,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 22.699290098192613,
+    "y": -24.450372970100172
+   },
+   "cameraStepL": [
+    -0.0663694835218962,
+    -0.035517040271024314
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    -0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21210,
+   "step": 21552,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 22.40090729221574,
+    "y": -23.702862806052305,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 22.63770441519975,
+    "y": -24.475900369003057
+   },
+   "cameraStepL": [
+    -0.06595046677525929,
+    -0.03464203994424153
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    -0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21211,
+   "step": 21553,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 22.328218384260996,
+    "y": -23.700931057355234,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 22.571037748533083,
+    "y": -24.475900369003057
+   },
+   "cameraStepL": [
+    -0.07268890795474547,
+    0.001931748697071356
+   ],
+   "knightStepL": [
+    -0.06666666666666643,
+    0.0
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21212,
+   "step": 21554,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 22.256056969026044,
+    "y": -23.6991685120038,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 22.504371081866417,
+    "y": -24.475900369003057
+   },
+   "cameraStepL": [
+    -0.07216141523495168,
+    0.0017625453514327205
+   ],
+   "knightStepL": [
+    -0.06666666666666643,
+    0.0
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21213,
+   "step": 21555,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 22.184376843020168,
+    "y": -23.697560349347565,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 22.43770441519975,
+    "y": -24.475900369003057
+   },
+   "cameraStepL": [
+    -0.07168012600587659,
+    0.0016081626562360896
+   ],
+   "knightStepL": [
+    -0.06666666666666643,
+    0.0
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21214,
+   "step": 21556,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 22.1202566056806,
+    "y": -23.660317616625907,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 22.376118732206887,
+    "y": -24.450372970100172
+   },
+   "cameraStepL": [
+    -0.06412023733956929,
+    0.037242732721658456
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21215,
+   "step": 21557,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 22.056358371894497,
+    "y": -23.624101038952467,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 22.314533049214024,
+    "y": -24.424845571197288
+   },
+   "cameraStepL": [
+    -0.0638982337861016,
+    0.03621657767343933
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21216,
+   "step": 21558,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 21.992662696200846,
+    "y": -23.588820734621844,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 22.25294736622116,
+    "y": -24.399318172294404
+   },
+   "cameraStepL": [
+    -0.06369567569365131,
+    0.035280304330623125
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21217,
+   "step": 21559,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 21.949396137539715,
+    "y": -23.52410503304333,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 22.20580691414206,
+    "y": -24.352177720215302
+   },
+   "cameraStepL": [
+    -0.043266558661130716,
+    0.06471570157851403
+   ],
+   "knightStepL": [
+    -0.04714045207910189,
+    0.04714045207910189
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21218,
+   "step": 21560,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 21.905790261591633,
+    "y": -23.460928761008734,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 22.158666462062957,
+    "y": -24.3050372681362
+   },
+   "cameraStepL": [
+    -0.04360587594808152,
+    0.06317627203459608
+   ],
+   "knightStepL": [
+    -0.04714045207910189,
+    0.04714045207910189
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21219,
+   "step": 21561,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 21.86187478941725,
+    "y": -23.399157078707063,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 22.111526009983855,
+    "y": -24.257896816057098
+   },
+   "cameraStepL": [
+    -0.0439154721743833,
+    0.061771682301671405
+   ],
+   "knightStepL": [
+    -0.04714045207910189,
+    0.04714045207910189
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21220,
+   "step": 21562,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 21.797432537628495,
+    "y": -23.3689566187421,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 22.049940326990992,
+    "y": -24.232369417154214
+   },
+   "cameraStepL": [
+    -0.06444225178875485,
+    0.03020045996496279
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21221,
+   "step": 21563,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 21.733240494885067,
+    "y": -23.339165475769178,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 21.98835464399813,
+    "y": -24.20684201825133
+   },
+   "cameraStepL": [
+    -0.0641920427434286,
+    0.029791142972921847
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21222,
+   "step": 21564,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 21.669276745185343,
+    "y": -23.309747797399954,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 21.926768961005266,
+    "y": -24.181314619348445
+   },
+   "cameraStepL": [
+    -0.06396374969972385,
+    0.029417678369224376
+   ],
+   "knightStepL": [
+    -0.061585682992863156,
+    0.025527398902884357
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21223,
+   "step": 21565,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 21.625765593325337,
+    "y": -23.250381209891568,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 21.879628508926164,
+    "y": -24.134174167269343
+   },
+   "cameraStepL": [
+    -0.04351115186000598,
+    0.05936658750838575
+   ],
+   "knightStepL": [
+    -0.04714045207910189,
+    0.04714045207910189
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21224,
+   "step": 21566,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 21.581936548283714,
+    "y": -23.19208551893509,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 21.832488056847062,
+    "y": -24.08703371519024
+   },
+   "cameraStepL": [
+    -0.04382904504162255,
+    0.05829569095647713
+   ],
+   "knightStepL": [
+    -0.04714045207910189,
+    0.04714045207910189
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21225,
+   "step": 21567,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 21.53781745456736,
+    "y": -23.134766923882594,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 21.78534760476796,
+    "y": -24.03989326311114
+   },
+   "cameraStepL": [
+    -0.04411909371635403,
+    0.05731859505249659
+   ],
+   "knightStepL": [
+    -0.04714045207910189,
+    0.04714045207910189
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21226,
+   "step": 21568,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 21.493433717761498,
+    "y": -23.078339840156637,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 21.738207152688858,
+    "y": -23.992752811032037
+   },
+   "cameraStepL": [
+    -0.044383736805862384,
+    0.05642708372595706
+   ],
+   "knightStepL": [
+    -0.04714045207910189,
+    0.04714045207910189
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21227,
+   "step": 21569,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 21.448808518156717,
+    "y": -23.022726179598365,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 21.691066700609756,
+    "y": -23.945612358952935
+   },
+   "cameraStepL": [
+    -0.04462519960478062,
+    0.055613660558272215
+   ],
+   "knightStepL": [
+    -0.04714045207910189,
+    0.04714045207910189
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21228,
+   "step": 21570,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 21.40396300566423,
+    "y": -22.967854693850473,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 21.643926248530654,
+    "y": -23.898471906873834
+   },
+   "cameraStepL": [
+    -0.04484551249248625,
+    0.054871485747892024
+   ],
+   "knightStepL": [
+    -0.04714045207910189,
+    0.04714045207910189
+   ]
+  },
+  {
+   "line": "blight",
+   "look": "mutation_blight",
+   "stage": 3,
+   "starter": "spiked_flail",
+   "level": "LA1.1",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.scan.json",
+   "replay": "out/work/lines/rides/flail-blight-la1-1-phoneUpright-seed-20261202-none-kept-until-60000.json",
+   "tick": 21229,
+   "step": 21571,
+   "listed": false,
+   "underADangerMark": false,
+   "twin": [
+    "--muteshapes",
+    "mutation_blight",
+    "--rot",
+    "none"
+   ],
+   "bodiesThrown": 0,
+   "streaks": [],
+   "shape": {
+    "id": 1597,
+    "kind": "circle",
+    "x": 22.383811755380542,
+    "y": -25.84344181234375,
+    "r": 2.875,
+    "from": 21196,
+    "until": 21196
+   },
+   "bodiesWithinItsReach": 9,
+   "view": {
+    "x": 21.35891647765835,
+    "y": -22.91366037525376,
+    "w": 12.22500324030027,
+    "h": 26.503060459887607
+   },
+   "knight": {
+    "x": 21.596785796451552,
+    "y": -23.85133145479473
+   },
+   "cameraStepL": [
+    -0.04504652800588005,
+    0.0541943185967142
+   ],
+   "knightStepL": [
+    -0.04714045207910189,
+    0.04714045207910189
+   ]
+  }
+ ],
+ "cells": [
+  {
+   "tick": 21195,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    489.6,
+    1071.0
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -2.4,
+    8.0
+   ],
+   "knightStepPx": [
+    -2.5,
+    5.9
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    111.9,
+    127.1
+   ],
+   "cutPx": [
+    162,
+    743,
+    818,
+    1399
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 21196,
+   "listedByTheRules": true,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    492.0,
+    1062.9
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 8367,
+   "pxSeen": 5955,
+   "pxSeenInsideTheStatedShape": 5955,
+   "sumOfChange": 222634,
+   "greatestChangeOf255": 72,
+   "cameraStepPx": [
+    -5.3,
+    5.9
+   ],
+   "knightStepPx": [
+    -4.5,
+    4.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    109.4,
+    133.0
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.396,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.236,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.268,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -38.1,
+    15.7
+   ],
+   "cutPx": [
+    164,
+    735,
+    820,
+    1391
+   ],
+   "shareOfTheStrongestTick": 0.185
+  },
+  {
+   "tick": 21197,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    497.3,
+    1057.0
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 12288,
+   "pxSeen": 9136,
+   "pxSeenInsideTheStatedShape": 9136,
+   "sumOfChange": 326702,
+   "greatestChangeOf255": 68,
+   "cameraStepPx": [
+    -5.3,
+    5.8
+   ],
+   "knightStepPx": [
+    -4.5,
+    4.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    104.9,
+    137.6
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.496,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.296,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.333,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -49.2,
+    29.8
+   ],
+   "cutPx": [
+    169,
+    729,
+    825,
+    1385
+   ],
+   "shareOfTheStrongestTick": 0.271
+  },
+  {
+   "tick": 21198,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    502.6,
+    1051.3
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 18655,
+   "pxSeen": 14605,
+   "pxSeenInsideTheStatedShape": 14605,
+   "sumOfChange": 470327,
+   "greatestChangeOf255": 64,
+   "cameraStepPx": [
+    -5.2,
+    5.7
+   ],
+   "knightStepPx": [
+    -4.5,
+    4.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    100.3,
+    142.1
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.583,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.037,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.399,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -59.0,
+    10.2
+   ],
+   "cutPx": [
+    175,
+    723,
+    831,
+    1379
+   ],
+   "shareOfTheStrongestTick": 0.39
+  },
+  {
+   "tick": 21199,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    507.8,
+    1045.6
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 26405,
+   "pxSeen": 20499,
+   "pxSeenInsideTheStatedShape": 20499,
+   "sumOfChange": 623148,
+   "greatestChangeOf255": 58,
+   "cameraStepPx": [
+    -7.1,
+    2.7
+   ],
+   "knightStepPx": [
+    -5.9,
+    2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    95.8,
+    146.7
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.659,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.029,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.445,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -40.6,
+    -15.8
+   ],
+   "cutPx": [
+    180,
+    718,
+    836,
+    1374
+   ],
+   "shareOfTheStrongestTick": 0.517
+  },
+  {
+   "tick": 21200,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    514.9,
+    1042.9
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 36799,
+   "pxSeen": 29789,
+   "pxSeenInsideTheStatedShape": 29789,
+   "sumOfChange": 907176,
+   "greatestChangeOf255": 186,
+   "cameraStepPx": [
+    -7.0,
+    2.6
+   ],
+   "knightStepPx": [
+    -5.9,
+    2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    89.8,
+    149.1
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.726,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.002,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.135,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -21.0,
+    -14.7
+   ],
+   "cutPx": [
+    187,
+    715,
+    843,
+    1371
+   ],
+   "shareOfTheStrongestTick": 0.753
+  },
+  {
+   "tick": 21201,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    521.9,
+    1040.3
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 45973,
+   "pxSeen": 37715,
+   "pxSeenInsideTheStatedShape": 37715,
+   "sumOfChange": 1042089,
+   "greatestChangeOf255": 237,
+   "cameraStepPx": [
+    -6.9,
+    2.6
+   ],
+   "knightStepPx": [
+    -5.9,
+    2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    83.9,
+    151.6
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.782,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.002,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.214,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -13.8,
+    -12.7
+   ],
+   "cutPx": [
+    194,
+    712,
+    850,
+    1368
+   ],
+   "shareOfTheStrongestTick": 0.865
+  },
+  {
+   "tick": 21202,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    528.8,
+    1037.7
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 54711,
+   "pxSeen": 44084,
+   "pxSeenInsideTheStatedShape": 44084,
+   "sumOfChange": 1118478,
+   "greatestChangeOf255": 253,
+   "cameraStepPx": [
+    -6.8,
+    -4.3
+   ],
+   "knightStepPx": [
+    -5.9,
+    -2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    77.9,
+    154.0
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.829,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.003,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.533,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -7.7,
+    -10.1
+   ],
+   "cutPx": [
+    201,
+    710,
+    857,
+    1366
+   ],
+   "shareOfTheStrongestTick": 0.929
+  },
+  {
+   "tick": 21203,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    535.6,
+    1042.0
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 62285,
+   "pxSeen": 49500,
+   "pxSeenInsideTheStatedShape": 49500,
+   "sumOfChange": 1204492,
+   "greatestChangeOf255": 245,
+   "cameraStepPx": [
+    -6.7,
+    -4.1
+   ],
+   "knightStepPx": [
+    -5.9,
+    -2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    72.0,
+    151.6
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.87,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.006,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.177,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -5.2,
+    -6.5
+   ],
+   "cutPx": [
+    208,
+    714,
+    864,
+    1370
+   ],
+   "shareOfTheStrongestTick": 1.0
+  },
+  {
+   "tick": 21204,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    542.3,
+    1046.1
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 67107,
+   "pxSeen": 51839,
+   "pxSeenInsideTheStatedShape": 51839,
+   "sumOfChange": 1174300,
+   "greatestChangeOf255": 235,
+   "cameraStepPx": [
+    -6.7,
+    -4.0
+   ],
+   "knightStepPx": [
+    -5.9,
+    -2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    66.1,
+    149.1
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.901,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.005,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.178,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -2.6,
+    -2.5
+   ],
+   "cutPx": [
+    214,
+    718,
+    870,
+    1374
+   ],
+   "shareOfTheStrongestTick": 0.975
+  },
+  {
+   "tick": 21205,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    549.0,
+    1050.1
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 71345,
+   "pxSeen": 51631,
+   "pxSeenInsideTheStatedShape": 51631,
+   "sumOfChange": 1084552,
+   "greatestChangeOf255": 198,
+   "cameraStepPx": [
+    -6.6,
+    -3.9
+   ],
+   "knightStepPx": [
+    -5.9,
+    -2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    60.1,
+    146.7
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.928,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.005,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.177,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -2.0,
+    -3.4
+   ],
+   "cutPx": [
+    221,
+    722,
+    877,
+    1378
+   ],
+   "shareOfTheStrongestTick": 0.9
+  },
+  {
+   "tick": 21206,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    555.6,
+    1053.9
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 73274,
+   "pxSeen": 47069,
+   "pxSeenInsideTheStatedShape": 47069,
+   "sumOfChange": 878984,
+   "greatestChangeOf255": 190,
+   "cameraStepPx": [
+    -6.5,
+    -3.7
+   ],
+   "knightStepPx": [
+    -5.9,
+    -2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    54.2,
+    144.2
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.948,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.012,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.611,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -1.4,
+    -4.7
+   ],
+   "cutPx": [
+    228,
+    726,
+    884,
+    1382
+   ],
+   "shareOfTheStrongestTick": 0.73
+  },
+  {
+   "tick": 21207,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    562.2,
+    1057.7
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 75751,
+   "pxSeen": 35897,
+   "pxSeenInsideTheStatedShape": 35897,
+   "sumOfChange": 658908,
+   "greatestChangeOf255": 183,
+   "cameraStepPx": [
+    -6.5,
+    -3.6
+   ],
+   "knightStepPx": [
+    -5.9,
+    -2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    48.2,
+    141.7
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.962,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.003,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.174,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -1.1,
+    -5.5
+   ],
+   "cutPx": [
+    234,
+    730,
+    890,
+    1386
+   ],
+   "shareOfTheStrongestTick": 0.547
+  },
+  {
+   "tick": 21208,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    568.6,
+    1061.3
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 77728,
+   "pxSeen": 16244,
+   "pxSeenInsideTheStatedShape": 16244,
+   "sumOfChange": 333810,
+   "greatestChangeOf255": 178,
+   "cameraStepPx": [
+    -6.4,
+    -3.5
+   ],
+   "knightStepPx": [
+    -5.9,
+    -2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    42.3,
+    139.3
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.972,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.001,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.104,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -4.9,
+    5.4
+   ],
+   "cutPx": [
+    241,
+    733,
+    897,
+    1389
+   ],
+   "shareOfTheStrongestTick": 0.277
+  },
+  {
+   "tick": 21209,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    575.1,
+    1064.8
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 78897,
+   "pxSeen": 4672,
+   "pxSeenInsideTheStatedShape": 4672,
+   "sumOfChange": 144264,
+   "greatestChangeOf255": 165,
+   "cameraStepPx": [
+    -6.4,
+    -3.4
+   ],
+   "knightStepPx": [
+    -5.9,
+    -2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    36.4,
+    136.8
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.977,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.002,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.056,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -16.0,
+    18.8
+   ],
+   "cutPx": [
+    247,
+    737,
+    903,
+    1393
+   ],
+   "shareOfTheStrongestTick": 0.12
+  },
+  {
+   "tick": 21210,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    581.5,
+    1068.2
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 78790,
+   "pxSeen": 2077,
+   "pxSeenInsideTheStatedShape": 2077,
+   "sumOfChange": 86002,
+   "greatestChangeOf255": 146,
+   "cameraStepPx": [
+    -6.4,
+    -3.3
+   ],
+   "knightStepPx": [
+    -5.9,
+    -2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    30.4,
+    134.3
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.224,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.001,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.027,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -6.3,
+    4.0
+   ],
+   "cutPx": [
+    253,
+    740,
+    909,
+    1396
+   ],
+   "shareOfTheStrongestTick": 0.071
+  },
+  {
+   "tick": 21211,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    587.9,
+    1071.6
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 77771,
+   "pxSeen": 2182,
+   "pxSeenInsideTheStatedShape": 2182,
+   "sumOfChange": 70620,
+   "greatestChangeOf255": 107,
+   "cameraStepPx": [
+    -7.0,
+    0.2
+   ],
+   "knightStepPx": [
+    -6.4,
+    0.0
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    24.5,
+    131.9
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.223,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.001,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.022,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -8.3,
+    2.4
+   ],
+   "cutPx": [
+    260,
+    744,
+    916,
+    1400
+   ],
+   "shareOfTheStrongestTick": 0.059
+  },
+  {
+   "tick": 21212,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    594.9,
+    1071.4
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 75507,
+   "pxSeen": 2023,
+   "pxSeenInsideTheStatedShape": 2023,
+   "sumOfChange": 57524,
+   "greatestChangeOf255": 83,
+   "cameraStepPx": [
+    -7.0,
+    0.2
+   ],
+   "knightStepPx": [
+    -6.4,
+    0.0
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    18.1,
+    131.9
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.222,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.001,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.021,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -8.5,
+    1.5
+   ],
+   "cutPx": [
+    267,
+    743,
+    923,
+    1399
+   ],
+   "shareOfTheStrongestTick": 0.048
+  },
+  {
+   "tick": 21213,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    601.8,
+    1071.2
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 2441,
+   "pxSeen": 1268,
+   "pxSeenInsideTheStatedShape": 1268,
+   "sumOfChange": 25493,
+   "greatestChangeOf255": 46,
+   "cameraStepPx": [
+    -6.9,
+    0.2
+   ],
+   "knightStepPx": [
+    -6.4,
+    0.0
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    11.6,
+    131.9
+   ],
+   "farthestSeenPxAsAShareOfTheStatedReach": 0.218,
+   "nearestSeenPxAsAShareOfTheStatedReach": 0.002,
+   "nearEndOfItsBodyAsAShareOfTheStatedReach": 0.019,
+   "shareOfTheSeenPxInsideTheStatedShape": 1.0,
+   "middleOfTheChangeFromTheStatedPlacePx": [
+    -11.6,
+    1.7
+   ],
+   "cutPx": [
+    274,
+    743,
+    930,
+    1399
+   ],
+   "shareOfTheStrongestTick": 0.021
+  },
+  {
+   "tick": 21214,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    608.7,
+    1071.0
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -6.2,
+    3.6
+   ],
+   "knightStepPx": [
+    -5.9,
+    2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    5.2,
+    131.9
+   ],
+   "cutPx": [
+    281,
+    743,
+    937,
+    1399
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 21215,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    614.9,
+    1067.5
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -6.2,
+    3.5
+   ],
+   "knightStepPx": [
+    -5.9,
+    2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -0.7,
+    134.3
+   ],
+   "cutPx": [
+    287,
+    739,
+    943,
+    1395
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 21216,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    621.1,
+    1064.0
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -6.1,
+    3.4
+   ],
+   "knightStepPx": [
+    -5.9,
+    2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -6.7,
+    136.8
+   ],
+   "cutPx": [
+    293,
+    736,
+    949,
+    1392
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 21217,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    627.2,
+    1060.6
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -4.2,
+    6.2
+   ],
+   "knightStepPx": [
+    -4.5,
+    4.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -12.6,
+    139.3
+   ],
+   "cutPx": [
+    299,
+    733,
+    955,
+    1389
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 21218,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    631.4,
+    1054.3
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -4.2,
+    6.1
+   ],
+   "knightStepPx": [
+    -4.5,
+    4.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -17.2,
+    143.8
+   ],
+   "cutPx": [
+    303,
+    726,
+    959,
+    1382
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 21219,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    635.6,
+    1048.2
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -4.2,
+    6.0
+   ],
+   "knightStepPx": [
+    -4.5,
+    4.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -21.7,
+    148.4
+   ],
+   "cutPx": [
+    308,
+    720,
+    964,
+    1376
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 21220,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    639.8,
+    1042.3
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -6.2,
+    2.9
+   ],
+   "knightStepPx": [
+    -5.9,
+    2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -26.3,
+    152.9
+   ],
+   "cutPx": [
+    312,
+    714,
+    968,
+    1370
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 21221,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    646.1,
+    1039.4
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -6.2,
+    2.9
+   ],
+   "knightStepPx": [
+    -5.9,
+    2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -32.2,
+    155.4
+   ],
+   "cutPx": [
+    318,
+    711,
+    974,
+    1367
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 21222,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    652.2,
+    1036.5
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -6.2,
+    2.8
+   ],
+   "knightStepPx": [
+    -5.9,
+    2.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -38.1,
+    157.8
+   ],
+   "cutPx": [
+    324,
+    708,
+    980,
+    1364
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 21223,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    658.4,
+    1033.6
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -4.2,
+    5.7
+   ],
+   "knightStepPx": [
+    -4.5,
+    4.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -44.1,
+    160.3
+   ],
+   "cutPx": [
+    330,
+    706,
+    986,
+    1362
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 21224,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    662.6,
+    1027.9
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -4.2,
+    5.6
+   ],
+   "knightStepPx": [
+    -4.5,
+    4.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -48.6,
+    164.8
+   ],
+   "cutPx": [
+    335,
+    700,
+    991,
+    1356
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 21225,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    666.8,
+    1022.3
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -4.3,
+    5.5
+   ],
+   "knightStepPx": [
+    -4.5,
+    4.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -53.2,
+    169.4
+   ],
+   "cutPx": [
+    339,
+    694,
+    995,
+    1350
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 21226,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    671.1,
+    1016.8
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -4.3,
+    5.4
+   ],
+   "knightStepPx": [
+    -4.5,
+    4.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -57.7,
+    173.9
+   ],
+   "cutPx": [
+    343,
+    689,
+    999,
+    1345
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 21227,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    675.4,
+    1011.3
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -4.3,
+    5.4
+   ],
+   "knightStepPx": [
+    -4.5,
+    4.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -62.3,
+    178.5
+   ],
+   "cutPx": [
+    347,
+    683,
+    1003,
+    1339
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 21228,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    679.7,
+    1006.0
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -4.3,
+    5.3
+   ],
+   "knightStepPx": [
+    -4.5,
+    4.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -66.8,
+    183.0
+   ],
+   "cutPx": [
+    352,
+    678,
+    1008,
+    1334
+   ],
+   "shareOfTheStrongestTick": 0.0
+  },
+  {
+   "tick": 21229,
+   "listedByTheRules": false,
+   "shareOfTheTickDrawnAt": 0,
+   "statedPlaceDrawnAtPx": [
+    684.0,
+    1000.7
+   ],
+   "pxPerL": 96.44169222903548,
+   "statedReachPx": 277.3,
+   "pxThatDifferAtAll": 0,
+   "pxSeen": 0,
+   "pxSeenInsideTheStatedShape": 0,
+   "sumOfChange": 0,
+   "greatestChangeOf255": 0,
+   "cameraStepPx": [
+    -4.3,
+    5.2
+   ],
+   "knightStepPx": [
+    -4.5,
+    4.5
+   ],
+   "theKnightsGroundPointFromTheStatedPlacePx": [
+    -71.4,
+    187.6
+   ],
+   "cutPx": [
+    356,
+    673,
+    1012,
+    1329
+   ],
+   "shareOfTheStrongestTick": 0.0
+  }
+ ],
+ "theTwoDifferOnTicks": [
+  21196,
+  21197,
+  21198,
+  21199,
+  21200,
+  21201,
+  21202,
+  21203,
+  21204,
+  21205,
+  21206,
+  21207,
+  21208,
+  21209,
+  21210,
+  21211,
+  21212,
+  21213
+ ],
+ "oneRun": true,
+ "leastPxBetweenTwoCutsWith": 377196,
+ "leaf": {
+  "file": "Dusk Knight - The rot at a death at stage 3, every tick of one from 21195, with and without, Borderland Keep level 1, the upright phone, leaf 1 of 2, ticks 21195 to 21205, the page of 32aa8447 - main c8fa7029 - 7400x1855.jpg",
+  "bytes": 2956612
+ },
+ "faults": "(1) ONE THING READS AS ANOTHER: the spread is a ring of some nine curled green tufts on Land 1's green meadow, green on green (while the ring grows, the greatest change anywhere in the cut is 58 to 72 of 255 on its first four ticks), here in a crowd of nine bodies, the flail's white sweep, the knight's own pale curls, the hit numbers and the sparks: a fresh eye takes them for tufts of grass, or for the knight's pale curls grown and tinted, not for a sickness leaving the fallen body; in this crowd the ring is all but lost. (2) FLAT OR PLASTIC MATERIAL: every tuft is the one curl, turned, of one flat tint, set evenly about the ring: a stamp, without body or light. (3) EMPTY OR UNFINISHED AREA: the ring marks the rim alone and travels (its farthest pixel at 40 of 100 of the stated reach on the rules' tick, at 97 of 100 twelve ticks after), while the rules strike everything inside on the first tick: the middle stays bare, and nothing joins the ring to the body it left or to the nine it struck. (4) FLICKER OR POP: the ring is born at 40 of 100 of the reach (no tick of it smaller) and goes in four ticks (73, 55, 28, 12 of 100 of the strongest tick). (5) ONE THING READS AS ANOTHER: the splash on the fallen body is a small green splat by the wall's end (its farthest pixel at 22 of 100 of the reach on the last four ticks, when it is all that is left), among the other deaths' pale bursts: which body died of the rot is not told. MY PICK: nothing cured before the look sample (the guard); after it, the tufts against the meadow first."
+}

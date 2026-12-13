@@ -31,7 +31,7 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
   // builder laid for that device where one is carried (`screenElements`), and after the binder its caps bear
   // the letters the app says (`bindScreenCaps`).
   const copy: LayoutFile = { ...file, elements: moment === undefined ? structuredClone(file.elements) : screenElements(file, { ui, sibling }, moment) };
-  binder(copy.elements, { screen, state, ui, file: copy, sibling, ...(view === undefined ? {} : { view }), ...(flashing === undefined ? {} : { flashing }) });
+  binder(copy.elements, { screen, state, ui, file: copy, carried: file, sibling, ...(view === undefined ? {} : { view }), ...(flashing === undefined ? {} : { flashing }) });
   if (moment !== undefined) bindScreenCaps(copy.elements, { ui });
   return copy;
 }

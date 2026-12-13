@@ -21,6 +21,7 @@ import { dangerOnBorder } from '../ui/border-danger';
 import { bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
 import { MAIN_MENU } from '../ui/binders/abandon_confirm';
 import { SKIP as REVEAL_SKIP } from '../ui/binders/fusion';
+import { screens as BUY_SCREENS } from '../ui/binders/buy_confirm';
 import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import type { MainView } from '../ui/binders/main_menu';
 import { screens as REVIVE_SCREENS } from '../ui/binders/revive_prompt';
@@ -75,9 +76,11 @@ import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { asksAtLift, boxPressed, pasteHeard, pasteKeys } from './code-hand';
 import { Focus, listens, oneEach, tabbed, takeIntent } from './inputs/intents';
-import { WHEEL_REST_S, alongOf, barDragged, carriedFrom, barPressed, caughtOn, dragged, openedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, travelOf, wheelReader, wheeled } from './inputs/lists';
+import { WHEEL_REST_S, alongOf, barDragged, carriedFrom, barPressed, caughtOn, dragged, openedAt, pagedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, travelOf, wheelReader, wheeled } from './inputs/lists';
 import { reasonPress, tipOverPage } from './paused-reason';
 import type { Intent } from './inputs/intents';
+import { placesAs } from './places-under';
+import type { PlacesUnder } from './places-under';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
 import type { Side } from './inputs/face';
@@ -322,8 +325,10 @@ export const createGame: CreateGame = (options): AppGame => createAppGame(option
  * press that starts a level then waits for no land.
  * `dev.review`: the review door of the play copy (src/app/review-door.ts; the lead's order of Dec 5, 2026,
  * 12:07 AM MT), given by the page only where the build was made with its word (src/app/main.ts).
+ * `dev.cardTold`: a driven page is told of its card as a played page is (src/app/mode.ts `GameAsk.cardTold`,
+ * row O3102); unsaid, the driven drive is never told.
  */
-export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: { standIns?: boolean; review?: ReviewDoor; itemsAtHand?: boolean } = {}): AppGame {
+export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves, dev: { standIns?: boolean; review?: ReviewDoor; itemsAtHand?: boolean; cardTold?: boolean } = {}): AppGame {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
   let followsPage = options.window === undefined;
@@ -531,6 +536,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let scrollOf = '';
   /** The screen moment of the composing that stands (`laid`): `scrollOf` as it was when that was composed. While a screen waits for its pictures (`kitHolds`) the one before stands, and this names it. */
   let laidAs = '';
+  /** The places of the moment the Buy prompt stands over, kept until it closes (src/app/places-under.ts; row O3038). */
+  let placesUnder: PlacesUnder | null = null;
   /** A list being moved by a pointer: by the list itself (a finger, a mouse on its rows) or, `bar`, by its scroll bar under a mouse. */
   let drag: { pointer: number; name: string; x: number; y: number; bar: boolean } | null = null;
   /** The slider a finger carries (row O1523; src/app/inputs/lists.ts `slides`): the finger, the slider and the screen it stood on. Its list is not dragged while it stands. */
@@ -1104,7 +1111,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const source = plated ? PLATE_FORM : { id: screen.id, moment: core.fixed() ? moment : formMoment(screen.id, moment, lay.family, pct) };
     if (!hasLayout(source.id, source.moment, lay.family, pct)) throw new Error(`The screen "${source.id}/${source.moment}" has no layout for ${lay.family} at ${pct}%.`);
     // Asked for where it is not held, once, and again only by its clock where it did not come (src/app/forms.ts).
-    const file = forms.get(source.id, source.moment, lay.family, pct);
+    const carried = forms.get(source.id, source.moment, lay.family, pct);
+    // THE SETTINGS' SAVE GROUP WITH THE PACKS' ROW (the keeper's rows O65 and O470 (2); game-plan/PACKS.md l.178;
+    // src/app/core.ts `packsFile`): where the pack pages gave the group composed with the row RESTORE PURCHASES,
+    // it is laid in the carried file's place, once the carried file has come; the Settings binder lays the rest
+    // on it as on every file of the screen. Until the pages' file has come the carried group stands, with no row.
+    const file = carried === null || plated ? carried : core.packsFile() ?? carried;
     // The picture of the screen before stays until the new one is laid; its controls do not: nothing of it can be pressed.
     // A MENU'S SCREEN WHOSE FILE DID NOT COME (row O1494 (C); the lead's ruling fr4o173 of Dec 10, 2026, 10:44 AM MT:
     // "no screen is ever left with no control that takes a finger"; tests/app/net-gone-press-check.mjs, 4 to 6):
@@ -1145,6 +1157,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // holds nothing (no `owed`). A tap made before it has come is taken as before: the figure turns, and no
     // control is told until the file is there.
     if (!plated) for (const turnedOf of [TURNED.moment, ...Object.values(STANDS).map((stand) => stand.turned)]) if (hasLayout(screen.id, turnedOf, lay.family, pct)) borrow(screen.id, turnedOf, pct);
+    // THE FORMS A REST MAY BRING ARE ASKED AHEAD TOO (the keeper's row O3256; `Core.restForms`: Main's forms with a
+    // lock tip open): the mouse come onto a locked door opens its tip and the click that follows is the door's
+    // (src/app/lock-tip.ts `held`); asked for at the rest alone the form was on its way at that click, the screen
+    // took no press and the click was lost (tests/app/notice-tap-check.mjs, the door's two taps, MEASURED red on
+    // the built page, Dec 11, 2026). This asking holds nothing, as the one above.
+    if (!plated) for (const form of core.restForms()) borrow(screen.id, form, pct);
     // Whether the widths' table was owed before this screen's binder was called: an asking that stands already
     // is the composer's (below), or another screen's, and is not this binder's.
     const owedBefore = widthsOwed() !== null;
@@ -1257,8 +1275,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // land into view" (src/ui/layouts/world_map/realm_save_a_upright_phone.json, `proposals`).
       const sameScreen = scrollOf.slice(0, scrollOf.indexOf('/')) === screen.id;
       const places = sameScreen && composed !== null ? composed.scrolls.filter((sc) => sc.place === true && sc.lead === undefined && scrollAt[sc.name] !== undefined).map((sc) => [sc.name, scrollAt[sc.name]!] as const) : [];
+      // The Buy prompt's CANCEL, or its BUY, back to the moment it was opened over: the lists where they stood (src/app/places-under.ts; row O3038).
+      const kept = placesAs(stands, scrollOf, scrollAt, Object.fromEntries(places), placesUnder, (id) => (BUY_SCREENS as readonly string[]).includes(id));
       scrollOf = stands;
-      scrollAt = Object.fromEntries(places);
+      scrollAt = kept.at;
+      placesUnder = kept.under;
       drag = null;
       slide = null;
     }
@@ -1618,7 +1639,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function intent(i: Intent): void {
     refresh();
     if (i.kind === 'confirm') pressedOn(focus.peek(core.screen(), controlsNow()));
-    takeIntent(core, focus, controlsNow(), i);
+    const taken = takeIntent(core, focus, controlsNow(), i);
+    // THE PAGE (row O3238; ./inputs/lists.ts `pagedAt`): the plan's Page up and Page down, where the screen that
+    // stands took the press as no turn of a plinth, move its list a page. Not asked while the screen waits or
+    // fades: what is composed then takes no press (`controlsNow`).
+    const paged = stale || composed === null || core.fading() !== null ? null : pagedAt(i, taken, composed.scrolls, composed.items, scrollAt);
+    if (paged !== null) { scrollAt = paged; refresh(); }
   }
   /** The hand that stands, as one word: a key lifted under another hand, or under none, chooses nothing. */
   function handKey(): string {
@@ -2051,7 +2077,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // drag of a list, no hold of the mouse, no waiting stick begins by it.
     // PICK (LR500 (3) names no device): the mouse's click counts as the finger's tap; the left button only.
     // To undo: `!byMouse` in the condition.
-    if (noticeOpen() && (!byMouse || e.button === MOUSE_LEFT)) { core.act(BACK); e.preventDefault(); return; }
+    // NOT WHILE THE FORM WITH THE NOTICE IS STILL ON ITS WAY (`stale`; the keeper's row O3256; floor reader 3's
+    // tests/app/main-lock-tip-hover-check.mjs, clause 2, MEASURED red on the built page, Dec 11, 2026): the mouse
+    // come onto a locked door opens its notice (`tellMouseRest`), the form is asked for, and until it has come
+    // the page tells no control; the click of that same mouse on that door was then "under no control" and shut
+    // the notice it had come to read, before it was ever drawn. A screen not yet laid takes no press, as on
+    // every other screen (`layScreen`: "nothing of it can be pressed"). To undo: `!stale` out of the condition.
+    if (!stale && noticeOpen() && (!byMouse || e.button === MOUSE_LEFT)) { core.act(BACK); e.preventDefault(); return; }
     if (list !== null) {
       // A second finger on a list drags nothing (row O1523); the mouse presses as it did.
       if (!byMouse && secondFinger(drag ?? slide, taps, e.pointerId, e.isPrimary)) { e.preventDefault(); return; }
@@ -2105,8 +2137,34 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const groove = grooveOf(slide.id);
     if (groove !== null) core.act(slide.id, travelOf(groove, x - slide.caught));
   };
+  /**
+   * WHERE THE MOUSE RESTS, TOLD TO THE CORE (the keeper's row O3256; game-plan/LEAD-RULINGS.md l.330, LR243 (3):
+   * "With a mouse it also shows on hover"; floor reader 3's tests/app/main-lock-tip-hover-check.mjs): the control
+   * under the mouse's pointer, of the controls as last laid (as `tellHandFocus` reads them), at each move of the
+   * mouse and as it leaves the window; none while it is off every control or gone. What a rest does is the
+   * core's (`Core.restOn`: Main's lock tip, nothing on any other screen, and nothing where the rest has not
+   * changed). A finger has no rest of this kind: its tap is its word.
+   * WHILE THE SCREEN THAT STANDS IS NOT LAID (its file still on its way, a frame that fades: `stale`), NOTHING IS
+   * TOLD: the controls are none then, and "off every control" would be told of a mouse that has not left its
+   * door; the tip its rest had just opened (a form of Main whose file is asked for at that moment) was put away
+   * at the next move and opened at the one after, turn about (MEASURED on the built page, Dec 11, 2026).
+   */
+  function tellMouseRest(): void {
+    if (composed === null || stale || core.halted() || core.fading() !== null) return;
+    let on: string | null = null;
+    if (mouse.at !== null && !mouse.out) {
+      const p = mouse.at;
+      const list = controlsNow();
+      // The inner control wins where two lie over each other, as under a press (`controlAt`).
+      for (let i = list.length - 1; i >= 0 && on === null; i--) {
+        const c = list[i]!;
+        if (c.enabled && !c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) on = c.id;
+      }
+    }
+    core.restOn(on, 'mouse');
+  }
   const onPointerMove = caught((e: PointerEvent): void => {
-    if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; fingerLast = false; }
+    if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; fingerLast = false; tellMouseRest(); }
     if (rest === e.pointerId) {
       // PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, names the rest and the lift, and no finger
       // that slides): a finger that leaves its landing, by the stick's dead zone as a tap in a list is told,
@@ -2156,7 +2214,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     steerFromTouch();
   });
   /** The mouse's pointer left the window: it tells no facing side until it is back (R101: "the pointer gone"). */
-  const onPointerLeave = caught((e: PointerEvent): void => { if (e.pointerType === 'mouse') mouse.out = true; });
+  const onPointerLeave = caught((e: PointerEvent): void => { if (e.pointerType === 'mouse') { mouse.out = true; tellMouseRest(); } });
   const onWheel = caught((e: WheelEvent): void => {
     // The wheel's rest (`wheelRest`): every turn is told, over a list or not; a turn refused moves nothing.
     const rested = wheelRest === null || wheelRest.turned(e.timeStamp);
@@ -2341,8 +2399,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     stage = await createStage(canvas, win.width, win.height);
     // Each sheet of a land on the card before its first step (src/app/world.ts `card`); the played game tells the
     // door of each sheet sent, the driven drive never (the lead's ruling of Dec 6, 2026, 9:51 PM MT: its bitmaps
-    // stay, and a recording is the same whether or not its card was lost).
-    world.card((sheet) => { stage?.renderer.texture.initSource(sheet.source); }, !driven);
+    // stay, and a recording is the same whether or not its card was lost). `dev.cardTold`: a driven page that
+    // names the switch is told as the played game is (row O3102: the check of what a player's page holds rides
+    // the driven drive); a recording names none and keeps the ruling.
+    world.card((sheet) => { stage?.renderer.texture.initSource(sheet.source); }, !driven || dev.cardTold === true);
     kit.card?.((picture) => { stage?.renderer.texture.initSource(picture.source); }, !driven); // and each picture of the kit a ride can show, at the ride's telling; the played game lets the kit close the bitmap of each one sent, the driven drive never, as above (src/ui/paint.ts `Kit.card`, O1871)
     // A lost drawing context (exact-rules l.195, I6: "handled the same way: it is noticed, the game pauses, the
     // pictures load again and the run goes on from the pause"): the held input goes, the ride is paused and

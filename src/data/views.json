@@ -4970,6 +4970,22 @@
           "entryKey": 2
         }
       },
+      "B292": {
+        "cue": "B292",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Lantern Courtier (LA7): vine_arch_grow",
+        "numbers": {
+          "entryKey": 1
+        }
+      },
+      "B293": {
+        "cue": "B293",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Lantern Courtier (LA7): vine_arch_step",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B294": {
         "cue": "B294",
         "file": "game-plan/sound/cues.tsv",
@@ -5003,6 +5019,14 @@
           "lostInTheDustKey": 3
         }
       },
+      "B322": {
+        "cue": "B322",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Hollow Herald (LA7): herald_stilt_step",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B323": {
         "cue": "B323",
         "file": "game-plan/sound/cues.tsv",
@@ -5019,12 +5043,36 @@
           "entryKey": 2
         }
       },
+      "B345": {
+        "cue": "B345",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Gloam Hound (LA7): gloamhound_bound",
+        "numbers": {
+          "entryKey": 1
+        }
+      },
+      "B346": {
+        "cue": "B346",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Gloam Hound (LA7): gloamhound_land",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B403": {
         "cue": "B403",
         "file": "game-plan/sound/cues.tsv",
         "name": "Treasury Chariot (LA8): rail_clank",
         "numbers": {
           "entryKey": 4
+        }
+      },
+      "B430": {
+        "cue": "B430",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "family coin_spill: the Runner spills coins at each fifth of health",
+        "numbers": {
+          "entryKey": 1
         }
       },
       "B612": {
@@ -5063,7 +5111,13 @@
       "B340",
       "B403",
       "B612",
-      "B696"
+      "B696",
+      "B292",
+      "B293",
+      "B322",
+      "B345",
+      "B346",
+      "B430"
     ]
   },
   "dropChances": {
@@ -13778,6 +13832,18 @@
       "unit": "s",
       "value": 1
     },
+    "boss_warning_drum_first_at_s": {
+      "raw": "then two drum beats at 1.0 s and 2.0 s",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 1
+    },
+    "boss_warning_drum_second_at_s": {
+      "raw": "then two drum beats at 1.0 s and 2.0 s",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 2
+    },
     "boss_warning_field_clears_at_s": {
       "raw": "At 1.0 s: the field clears",
       "readFromProse": true,
@@ -14394,6 +14460,12 @@
       "unit": "",
       "value": 1
     },
+    "sound_ad_rise_gate_wait_max_s": {
+      "raw": "waits for the gate, 0.3 s at most",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.3
+    },
     "sound_attack_once_window_s": {
       "raw": "one play for an attack inside 0.05 s however many bodies it strikes",
       "readFromProse": true,
@@ -14430,6 +14502,30 @@
       "unit": "",
       "value": 3
     },
+    "sound_music_drop_dB": {
+      "raw": "the music drops 6 dB under a warning and the level-up hand",
+      "readFromProse": true,
+      "unit": "",
+      "value": 6
+    },
+    "sound_music_drop_recover_s": {
+      "raw": "with one second to recover",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
+    },
+    "sound_music_pause_drop_dB": {
+      "raw": "The drop is 6 dB, the value under the level-up hand",
+      "readFromProse": true,
+      "unit": "",
+      "value": 6
+    },
+    "sound_purchase_sheet_fade_s": {
+      "raw": "they fade out in about 0.2 seconds and come back the same way",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.2
+    },
     "sound_same_enemy_family_voices_max": {
       "raw": "of the same sound at once, at most 3 for a weapon, 2 for an enemy family, 1 for an interface sound",
       "readFromProse": true,
@@ -14454,11 +14550,41 @@
       "unit": "ms",
       "value": 80
     },
+    "sound_true_peak_max_dB": {
+      "raw": "with the true peak not above -1 dB",
+      "readFromProse": true,
+      "unit": "",
+      "value": -1
+    },
+    "sound_varied_loudness_dB": {
+      "raw": "and within about 2 dB of loudness",
+      "readFromProse": true,
+      "unit": "",
+      "value": 2
+    },
+    "sound_varied_rate_max": {
+      "raw": "play at a random rate between 0.94 and 1.06",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1.06
+    },
+    "sound_varied_rate_min": {
+      "raw": "play at a random rate between 0.94 and 1.06",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.94
+    },
     "stampede_lane_wide_L": {
       "raw": "Fodder or Light, lane 2 L wide",
       "readFromProse": true,
       "unit": "L",
       "value": 2
+    },
+    "starter_weapon_rank": {
+      "raw": "with the starter weapon at rank 1.",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
     },
     "status_icon_L": {
       "raw": "| Overhead enemy status icon | 0.40 L (min",
@@ -14679,6 +14805,12 @@
       "unit": "s",
       "value": 0.08
     },
+    "w_bulwark_bleed_stacks_per_hit_evolved": {
+      "raw": "Evolved Bleed: 1 stack per wave hit.",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
+    },
     "w_bulwark_wave_from_L": {
       "raw": "| bulwark | 0.1 | 0.3 | 0.4 | The wave grows from 0.3 L to its radius between 0.10 and 0.40 s;",
       "readFromProse": true,
@@ -14696,6 +14828,18 @@
       "readFromProse": true,
       "unit": "s",
       "value": 0.4
+    },
+    "w_glaive_chill_from_rank": {
+      "raw": "Chill from rank 3: 1 stack per hit.",
+      "readFromProse": true,
+      "unit": "",
+      "value": 3
+    },
+    "w_glaive_chill_stacks": {
+      "raw": "Chill from rank 3: 1 stack per hit.",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
     },
     "w_greatsword_cut1_arc_minus_deg": {
       "raw": "| greatsword | 0.12 | 0.15 | 0.65 | Cut 1 (left side) sweeps from (arc minus 10) deg left of facing to 10 deg right",

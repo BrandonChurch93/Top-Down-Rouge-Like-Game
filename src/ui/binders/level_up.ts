@@ -22,7 +22,8 @@ import { bodyLines, partnerItems, partnerLine } from '../card-lines';
 import { showItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
-import { handDetail, handPane, handStrip } from './hand-detail';
+import { ITEMS, itemOf, kindOf } from './store';
+import { REASON, handDetail, handPane, handStrip } from './hand-detail';
 import { handNames } from './g2/hand-names';
 import { layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
 import { layBuildRows } from './first-hand-rows';
@@ -231,7 +232,12 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
       const copy = structuredClone(pattern);
       const size = (copy.size ?? 0) * share;
       const may = isDesc ? form.descLines ?? copy.lines ?? 1 : copy.lines ?? 1;
-      const takes = linesIn(wide(line, form.drawn(copy, size)), width, may);
+      // THE LINES A LINE'S WORDS TAKE (row O3316): as the face's own widths break them in the line's width
+      // (src/ui/own-words.ts `needOf`, the breaking the fit's judge uses), wherever the table of widths has come:
+      // a line is as high as the lines its words take, and the sample's count of lines is no cap on them (a
+      // line laid with fewer was a word over its own box). Until the table has come, the stand-in as before.
+      const told = form.need({ ...copy, box: [x, y, width, lineH], lines: may, size, text: undefined, text_key: line.key, vars: line.vars })?.lines;
+      const takes = told ?? linesIn(wide(line, form.drawn(copy, size)), width, may);
       // A description that stands alone has the whole room of the sample's lines, and every line it may take.
       const alone = isDesc && lines.length === 1;
       // Risen, it gives up the room of the sample's lines its own words do not fill (as the face measures them
@@ -240,7 +246,7 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
       const own = !alone || rise <= 0 || !footsUnderBody(p) ? 0 : Math.max(lineH * takes, form.need({ ...copy, box: [x, y, width, lineH * takes], lines: may, size, text: undefined, text_key: line.key, vars: line.vars })?.height ?? 0);
       const h = alone ? Math.max(lineH * takes, sampleEnd - top - (footsUnderBody(p) ? rise : 0), own) : lineH * takes;
       copy.box = [x, y, width, h];
-      copy.lines = alone ? may : takes;
+      copy.lines = alone ? Math.max(may, takes) : takes;
       if (copy.size !== undefined) copy.size = size;
       copy.name = `${card.name} line ${i + 1}`;
       copy.text_key = line.key;
@@ -472,11 +478,19 @@ function settleTags(form: CardForm): void {
 
 /**
  * How wide a tag is: as the cards of this hand's file draw that tag; else as any card of the file draws it; else
- * as wide as the place's own tag (the tag of a word the file draws nowhere: `Found`, and `Mutation` or `Evolve
- * Ready` on a short hand's file, which composes neither).
+ * the tag of a word the file draws nowhere (`Found`, and `Mutation`, `Evolve Ready` or `Supplies` on a hand's
+ * file that composes none), which is as wide as the place's own tag until the faces' widths have come.
  */
 function tagWidth(key: string, place: LayoutElement, form: CardForm): number {
-  return form.tagWidths[key] ?? form.tags[key]?.box?.[WIDTH] ?? place.box![WIDTH]!;
+  const drawn = form.tagWidths[key] ?? form.tags[key]?.box?.[WIDTH];
+  if (drawn !== undefined) return drawn;
+  // A WORD THE FILE DRAWS NOWHERE IS NOT LAID OVER ITS OWN BOX (row O3316: `Supplies` on a hand of the standard
+  // file, which composes no fallback card): where the faces' widths have come the tag keeps the room the
+  // place's own tag leaves beside its own word, and is never narrower than the place's. PICK (no line names a
+  // rounding): up to the next whole unit, as a ribbon's width is. To undo: answer `own`.
+  const own = place.box![WIDTH]!;
+  const [was, now] = [form.told(place), form.told({ ...place, text_key: key, text: undefined, vars: undefined })];
+  return was === null || now === null ? own : Math.max(own, Math.ceil(own - was + now - HAIR));
 }
 
 /** The key of the mount's line (game-plan/GAME-PLAN-text.md l.151, "Your mount gains {stage}."). */
@@ -940,6 +954,21 @@ function bindBuildStrip(elements: LayoutElement[], state: NonNullable<BindContex
 
 /** The word the rules' door tells of a tool that takes its press (src/sim/cards/told.ts `ToolWord`). */
 const TOOL_READY: ToolWord = 'ready';
+/**
+ * THE LINE BESIDE A TOOL (row O3226): what lies in the tool's own list and is named by its name, as
+ * ./hand-parts.ts `handTools` reads it ("whatever lies beside a tool and is named by its name (its helper
+ * line)"), where it says words. Each with its tool. A file that lays no such line gives none (the two phones,
+ * and the larger Text sizes that draw no caption: game-plan/LEAD-RULINGS.md LR493).
+ */
+function toolLines(list: readonly LayoutElement[], found: { tool: LayoutElement; line: LayoutElement }[] = []): { tool: LayoutElement; line: LayoutElement }[] {
+  const tools = list.filter((el) => el.kind === 'tool');
+  for (const el of list) {
+    const tool = tools.find((t) => t !== el && el.name.startsWith(`${t.name} `));
+    if (tool !== undefined && el.text_key !== undefined) found.push({ tool, line: el });
+    toolLines(kids(el), found);
+  }
+  return found;
+}
 
 /** The counter of the hands still owed and the words of the hand, by their keys (game-plan/GAME-PLAN-text.md). */
 const QUEUE_KEY = 'run.card.queue';
@@ -1027,7 +1056,7 @@ function layOneOpen(elements: LayoutElement[], cards: LayoutElement[], open: num
   });
   cards.splice(0, cards.length, ...rows);
 }
-function bindHand(elements: LayoutElement[], { state, file, ui, flashing, sibling }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
+function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashing, sibling }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
   bindHud(elements, state);
   // THE KILLS BESIDE THE GOLD where the hand's file holds the HUD's top only to the gold (the third screens helper's
   // ./hand-kills.ts, PICK J100, row O3455, on the apps builder's lend of Dec 12, 10:13 PM MT; addendum 037, rule 7):
@@ -1087,9 +1116,23 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   for (const [tool, left] of [['reroll', c.reroll], ['hold', c.hold], ['banish', c.banish]] as const) {
     for (const el of byKey(elements, `run.card.tool_${tool}`)) { el.vars = { charges: left }; if (tools[tool] !== TOOL_READY) el.off = true; }
   }
+  // A DIM TOOL SAYS WHY IN ITS HELPER'S PLACE (row O3226, floor reader 7's find; game-plan/LEAD-RULINGS.md
+  // LR350: "A dimmed tool shows its reason in the helper's place"; game-plan/SCREENS-run.md l.1049; exact-rules
+  // C1: "Show a reason when a tool has a charge but no target or alternative"): where the file lays a line
+  // beside a tool, the line of a tool the rules tell any word but ready is its reason, by the lead's mapping
+  // of Dec 6, 2026 (./hand-detail.ts `REASON`, the caption on demand's own); a ready tool keeps the line the
+  // file lays. Skip too: it is never dimmed here, and the rules tell it all the same (noItem on a hand of
+  // supplies alone). The reasons some files type under a tool were composed for one hand each; here the
+  // rules' word is asked on every hand.
+  for (const { tool, line } of toolLines(elements)) {
+    const word = (Object.keys(tools) as (keyof typeof tools)[]).find((name) => tool.name.endsWith(` ${name}`));
+    const reason = word === undefined ? null : REASON[tools[word]](word);
+    if (reason !== null) line.text_key = reason;
+  }
   // Exact-rules C5, LR234, as the cards module pays it: the hand's cost times skip_xp_share, rounded down, never under its floor.
   setVars(elements, 'run.card.tool_skip_xp', { xp: Math.max(SKIP_FLOOR_XP, Math.floor(overlay.cost * settingNumber('skip_xp_share'))) });
   bindBuildStrip(elements, state, sibling);
+  bindToolKeys(elements, (ui as RunUiFacts).toolKeys);
   // THE HAND OF THIS FRAME: the cards' rise, the tools' fade, the choice's pulse and fall, drawn by the second
   // screens helper's one function from the shares the app says (the lead's order of Dec 6, 2026, 10:15 AM MT:
   // "you call it in ONE line of level_up.ts when the wiring gives ui.handMoment"). Steady where Flashing is
@@ -1105,7 +1148,13 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // the lessons' own element at its file's own place, laid where it meets no card and no button of this file
   // as carried and nowhere else (PICK H1); under the detail, which is laid last. Only on a frame that lays
   // the open hand's own cards: through a choice the hand BEFORE it is drawn, and its lesson went with it.
-  const plates = laid === overlay.cards ? layFirstHandLesson(elements, file, state, ui) : [];
+  // THE PLATES ARE THE CARRIED FILE'S ANSWER, THE SAME ON EVERY STEP OF A HAND (rows O2673 and O2747; l.907: a
+  // lesson stays "until that first hand ... closes", and a hand that does not hold a plate "is drawn without
+  // it"): `file` here is the copy being bound, whose list by now holds the frame's parts (a card the entrance
+  // has not lit takes no press, a card that rises stands elsewhere), so asked of it a plate came for a part of
+  // an entrance on a hand that does not hold it at rest and that the app, which asks the carried file
+  // (`handLessonLaid`), never marks. To undo: `file` in the place of `carried ?? file`.
+  const plates = laid === overlay.cards ? layFirstHandLesson(elements, carried ?? file, state, ui) : [];
   // THE BUILD STRIP UNDER A LESSON'S PLATE IS NOT DRAWN (row O2750; PICK H10 of first-hand-lesson.ts, the screens
   // and app builder's of Dec 10, 2026, 12:00 PM MT: "THE PLATE DOES NOT MOVE ...; on a hand where a lesson's
   // plate is laid and would meet the build strip, THE STRIP IS NOT DRAWN on that hand, as the lessons' own files
@@ -1219,6 +1268,39 @@ function bindCaps(panel: LayoutElement[], caps: RunUiFacts['promptCaps']): void 
   }
 }
 
+/** The beginning of the key of words of a tool's button on the hand; what follows it is the tool's row in the keyboard's list (src/app/inputs/keyboard.ts `ROW`). */
+const TOOL_KEY = 'run.card.tool_';
+/**
+ * THE KEY CAP OF A TOOL OF THE HAND READS THE KEY SET FOR ITS ROW (row O3081, floor reader 5's find, floor
+ * reader 3's test tests/app/hand-cap-bound-key.test.ts; game-plan/GAME-PLAN-settings.md l.303, the actions of
+ * the keyboard that can be set anew, Reroll, Banish, Hold and Skip among them; l.308: "Every on-screen prompt,
+ * tooltip and teaching caption updates immediately to show the bound key."). The hand's file of the computer
+ * bears on each tool's button a cap named `<button> cap <letter>`, the letter the row's own key; the files of
+ * the other shapes bear none and are left as they are. By the fact the app says (`RunFacts.toolKeys`), the
+ * cap's word is the key of the row its button plays. Where the fact is absent, or names no such row, the
+ * file's letter stands: a bind with no app behind it is as it was.
+ * PICK (a) (the plan gives a row two slots and the file gives a button one cap): the cap reads the first slot
+ * that holds a key. UNDO: take another of `slots` for `shown`.
+ * PICK (b) (a row neither of whose slots holds a key): the cap is hidden and the button gives up the room
+ * its file kept for it (`pad`), as `bindCaps` does for a button on which no cap stands. UNDO: drop the
+ * `else` and the file's letter stands again.
+ * OWED, decided nowhere: whether the word of a key of more marks than one (Esc, Enter) fits the square cap;
+ * measured by tests/app/hand-cap-key-roads.test.ts.
+ */
+function bindToolKeys(elements: LayoutElement[], keys: RunUiFacts['toolKeys']): void {
+  if (keys === undefined) return;
+  for (const button of each(elements)) {
+    // The row: the tail of the key of words the button bears, itself or on a piece of its own (Skip's word).
+    const row = [button, ...(button.children ?? [])].map((el) => (el.text_key?.startsWith(TOOL_KEY) === true ? el.text_key.slice(TOOL_KEY.length) : null)).find((tail) => tail !== null && keys[tail] !== undefined);
+    const slots = row === undefined || row === null ? undefined : keys[row];
+    if (slots === undefined) continue;
+    const shown = slots.find((key) => key !== null) ?? null;
+    for (const cap of (button.children ?? []).filter((kid) => kid.name.startsWith(`${button.name} cap `))) {
+      if (shown !== null) cap.text = shown; else { cap.hidden = true; delete button.pad; }
+    }
+  }
+}
+
 /** The layer a file of the Banish prompt lays between its hand and its panel, by its word in a layout file (src/data/ui/styles.json `dim_layer_panel`). */
 const PANEL_DIM = 'panel';
 /**
@@ -1285,9 +1367,30 @@ function dimHand(elements: LayoutElement[], ui: BindContext['ui']): void {
  * of the Banish prompt it is that rule of the hand under the prompt, and the prompt's own rules under `BANISH?`
  * with it (the list's line banish_confirm 78), by the same call.
  */
+/**
+ * THE CARD FRAME THE SAVE WEARS, NAMED ON THE HAND'S CARDS (row O3262; game-plan/GAME-PLAN-exact-rules.md l.29,
+ * B5: "Use the equipped cosmetic Card Frame even in a mixed hand"; game-plan/SCREENS-run.md l.81: "the card
+ * border is the player's equipped Card Frame cosmetic and never carries gameplay meaning (`LR8`). All cards
+ * wear the same frame style"). THE NAME AND NO PICTURE (the keeper's lot of Dec 12, 2026, 6:07 AM MT: "build
+ * ONLY the carry of the equipped frame's name to the hand's cards, no picture"): every element of the hand
+ * that is drawn by the part its cards are drawn by is told the frame's data id (`LayoutElement.wears`), and
+ * the part, its state and its picture stay as they were. The frame every save owns from its start names
+ * nothing: its cards are the file's own. No look told (a test's core without a save, a still's page): nothing.
+ * PICK: the Card Frames' tab is found by its things' ids, as the Stable finds the cloths' (./stable `CLOTH_TAB`).
+ * To undo: the call in `bind`.
+ */
+const FRAME_TAB = ITEMS.find((i) => i.id.startsWith('card_frame'))?.tab;
+function wearFrame(elements: LayoutElement[], look: RunUiFacts['look']): void {
+  const worn = itemOf(look?.[kindOf(FRAME_TAB ?? '') ?? ''] ?? '');
+  const part = [...each(elements)].find(isCard)?.part;
+  if (worn === undefined || worn.tab !== FRAME_TAB || worn.lock.kind === 'start' || part === undefined) return;
+  for (const el of each(elements)) if (el.part === part) el.wears = worn.id;
+}
+
 export const bind: Binder = (elements, ctx) => {
   const { state } = ctx;
   dimHand(elements, ctx.ui);
   if (state !== null) { if (ctx.screen === 'banish_confirm') bindBanish(elements, { ...ctx, state }); else bindHand(elements, { ...ctx, state }); }
   layPointedRules(elements);
+  wearFrame(elements, (ctx.ui as RunUiFacts).look);
 };

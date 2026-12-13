@@ -29,6 +29,7 @@ import type { HandLessons } from '../ui/binders/first-hand-lesson';
 import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
 import { hasLayout, layoutMoments, loadedLayout } from '../ui/layouts';
+import type { LayoutFile } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
 import { keptEndsAt, keptWorthSaying } from '../ui/kept-notice';
 import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
@@ -83,7 +84,7 @@ import { laysNew } from '../ui/binders/hand-parts';
 import { seenOf } from './hand-moment/seen';
 import { stageOf } from './hand-moment/stage';
 import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
-import type { PackNotice, PackPages } from './doorways/pack-pages';
+import type { PackNotice, PackPages, PackWhere } from './doorways/pack-pages';
 import { deafMoment } from './deaf-moment';
 import { CONTINUE as LORD_CONTINUE, NEXT, goldLines } from '../ui/binders/results';
 import type { FirstBuy } from '../ui/binders/results';
@@ -95,6 +96,7 @@ import { screens as ENDING_SCREENS } from '../ui/binders/campaign_ending';
 import { OPENS } from '../ui/binders/g2/deeds';
 import { knownIds, landCode } from './save/index';
 import type { RunRead, Saves } from './save/index';
+import { SEEN_NEW } from '../ui/binders/store';
 import { savedStore } from './saved-store';
 import { doorsEarned } from './earned-doors';
 import type { Stages } from './earned-doors';
@@ -109,6 +111,9 @@ import type { SaveScope, SaveScopeView } from '../ui/save-status-row';
 import { FAULT_BACK, FAULT_MOMENT, RIDE_STOPPED } from '../ui/fault-plate';
 import { NO_RIDE_MOMENT } from './fault-no-ride';
 import { ABANDONED } from '../ui/binders/main_menu';
+import type { MainView } from '../ui/binders/main_menu';
+import { NO_REST, held as tipHeld, restKey, restPress, tipViews } from './lock-tip';
+import type { RestBy, Rested } from './lock-tip';
 import { CANCEL as RESUME_CANCEL, UNREADABLE, screens as RESUME_SCREENS } from '../ui/binders/resume_panel';
 import { CANCEL as DELETE_CANCEL, screens as DELETE_SCREENS } from '../ui/binders/delete_save';
 import type { SavedRun } from '../ui/binders/fixtures/account';
@@ -142,9 +147,10 @@ export interface CoreOptions {
   /**
    * The pack pages' word on a run (src/app/doorways/pack-pages.ts; game-plan/PACKS.md l.169: "A run in flight
    * keeps what it began with"): told when a ride begins from a screen and when a run is over or left. Null or
-   * absent in a build with `packs` off.
+   * absent in a build with `packs` off. The four calls of the Settings' row (`restoreRow`, `pressRestoreRow`,
+   * `leftSettings`, `settingsLayout`; game-plan/PACKS.md l.178) are asked where the pages hold them (`Core.packsFile`).
    */
-  packs?: (Pick<PackPages, 'runStarts' | 'runEnds'> & Partial<Pick<PackPages, 'takeNotices'>>) | null;
+  packs?: (Pick<PackPages, 'runStarts' | 'runEnds'> & Partial<Pick<PackPages, 'takeNotices' | 'restoreRow' | 'pressRestoreRow' | 'leftSettings' | 'settingsLayout'>>) | null;
   /**
    * The review door of the play copy (src/app/review-door.ts; the lead's order of Dec 5, 2026, 12:07 AM MT; row
    * O1357): its rows lie over the road's own. Absent in the plain build, and then the road is the road.
@@ -323,6 +329,16 @@ export interface Core {
   /** The view the road holds of the screen showing, for its binder (BindContext.view); undefined where the road holds none. */
   view(): unknown;
   /**
+   * THE SETTINGS' SAVE GROUP WITH THE PACKS' ROW (the keeper's rows O65 and O470 (2); game-plan/PACKS.md l.178:
+   * "the row `RESTORE PURCHASES` in Settings (S22)", "Both are drawn only with `packs` on"): the file the pack
+   * pages gave for the group as it stands now, which the page lays in the carried file's place; null where no
+   * pack pages were given, where the row does not stand, and until the file asked for has come. The asking is
+   * made here, once for each way the group stands.
+   */
+  packsFile(): LayoutFile | null;
+  /** Settled when the file `packsFile` asked for last has come or has failed to; at once where none was asked for. */
+  packsReady(): Promise<void>;
+  /**
    * A CODE HANDED TO THE PAGE (OWED O355; game-plan/SCREENS-menus.md l.547: "a paste box"): the words laid in
    * the box of Import Save, by a paste or from the clipboard (the page's own to hear). The spaces and the line
    * ends about them are not the code's. True where the box took them: the entry view of Import Save stands.
@@ -431,6 +447,23 @@ export interface Core {
    * control is a card or a tool of a hand that takes presses, and nothing else. It presses nothing.
    */
   handFocus(control: { id: string; name: string } | null): void;
+  /**
+   * WHERE A REST STANDS ON A MENU (the keeper's rows O3256 and O3232; game-plan/LEAD-RULINGS.md l.330, LR243 (3):
+   * "With a mouse it also shows on hover; with a controller, on focus"; the lead's ruling fr7r6 (c): "the tip opens
+   * on focus and closes when the focus leaves"): the page tells the control its mouse rests on, the taker of the
+   * keys' and the controller's words the control the focus came onto (src/app/inputs/intents.ts); null for none.
+   * On Main a rest come onto a locked door opens its lock tip, and a rest gone from it puts the tip away
+   * (src/app/lock-tip.ts, with its picks); on every other screen nothing. It presses no control of the player's:
+   * true where the screen changed.
+   */
+  restOn(control: string | null, by: RestBy): boolean;
+  /**
+   * THE FORMS A REST MAY BRING TO THE SCREEN THAT STANDS (`restOn`): on Main, its form with the lock tip of each
+   * locked door open, where this window's family holds one; none on every other screen. The page asks for their
+   * files as Main is laid (src/app/game.ts `layScreen`), so the tip is drawn at the rest itself and the click
+   * that follows a rest meets a screen that is laid (while a form is on its way a screen takes no press).
+   */
+  restForms(): string[];
   /**
    * THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS (`RunFacts.promptCaps`): the page tells the device whose caps
    * are drawn and the control its ring stands on; null for none (a finger). Kept while the prompt stands and
@@ -635,6 +668,8 @@ const RIDES_ON: readonly string[] = ['run.pause.resume', 'run.pause.restart', 'r
 const BOSS_ON_HAND: readonly string[] = ['warning', 'fight'];
 /** The id the way back is pressed by: the Back arrow of a screen (src/ui/compose.ts gives an icon box its name), Escape and the controller's B. */
 export const BACK = 'back';
+/** Main, as the road names it (src/app/roads.ts). */
+const MAIN = 'main_menu';
 /** The gear of the Title and of Main, and the screen it opens. */
 export const SETTINGS = 'settings';
 /** A tab of the Settings' rail by its text key, and the moment of its group: `group_<name>`, or `group_<name>_<kind of device>`. */
@@ -709,6 +744,8 @@ export function createCore(options: CoreOptions): Core {
   let trail: Stop[] = [];
   /** The view of the screen showing, as its reducer left it (src/ui/road.ts); undefined where the road holds none yet. */
   let menuView: unknown = undefined;
+  /** Main's rests as told (`restOn`; src/app/lock-tip.ts): the rest last told and the door whose tip stands by a rest alone. */
+  let tipRests: Rested = NO_REST;
   /**
    * The account the screens read where no save is given (a test, the capture's page): kept in memory and gone
    * with the page; no ride is settled into it, so its wallet holds what a test gave it.
@@ -891,6 +928,8 @@ export function createCore(options: CoreOptions): Core {
     const fresh: RunUiFacts = freshRunUi();
     fresh.lessonsSeen = lessonsSeen();
     if (!playback) fresh.lesson = lessonFacts();
+    // THE LOOKS THE SAVE WEARS (row O3262; src/ui/run-moments.ts `RunFacts.look`): its record, for the hand's binder.
+    if (saves !== null) fresh.look = saves.account().look;
     return fresh;
   }
   /** The lesson whose screen the flow answers on a state: the one due, where no other screen stands over it. */
@@ -1787,7 +1826,15 @@ export function createCore(options: CoreOptions): Core {
   function openSettings(): Taken {
     const first = settingsMoment(SETTINGS_FIRST);
     if (first === null) return 'none';
-    trail.push({ at: { ...menu }, view: menuView });
+    // MAIN IS LEFT BY ITS GEAR WITH ITS LOCK TIP SHUT (the keeper's row O3181; game-plan/SCREENS-menus.md l.587: a
+    // lock `tooltip` "closes on the next tap or by Back, Escape or B"; floor reader 3's
+    // tests/app/lock-tip-closes-on-settings.test.ts): the gear is no control of Main's reducer, so the view was
+    // kept as it stood, the tip in it, and stood again after the Settings; a first Back then only shut it.
+    // PICK (LR385: the receipt "stays until the player leaves Main"; PACKS.md l.170; no line counts the
+    // Settings as leaving Main): the tip alone is shut, the receipt and the packs' notice stand on the return.
+    // To undo: `menuView` on this line again.
+    const left = menu.id === MAIN && menuView !== undefined && (menuView as MainView).tip !== null ? { ...(menuView as MainView), tip: null } : menuView;
+    trail.push({ at: { ...menu }, view: left });
     menu = at(SETTINGS, first);
     menuView = undefined;
     return 'screen';
@@ -2056,6 +2103,17 @@ export function createCore(options: CoreOptions): Core {
       void saves.discardRun();
       return true;
     }
+    if (deed.type === SEEN_NEW) {
+      // A new thing tapped on its tile is seen (LEAD-RULINGS.md LR430 (1) as LR511 (17)(ae) amends it: "a focus
+      // or a tap on it counts as that"; src/ui/binders/store.ts, `SEEN_NEW`; the keeper's row O3063): its id
+      // leaves the account's list of the new at once (src/app/save/account.ts, `fresh`: "who shows a thing takes
+      // its id out"). The tile is picked where nothing is written too: a page that reads only writes nothing
+      // (exact-rules l.129, H6).
+      const thing = String(deed.thing);
+      if (saves === null) kept = { ...kept, fresh: (kept.fresh ?? []).filter((id) => id !== thing) };
+      else if (!readsOnly()) void saves.changeAccount((draft) => { draft.fresh = draft.fresh.filter((id) => id !== thing); });
+      return true;
+    }
     if (deed.type === BIND_KEY) {
       // l.307: the key is the slot's, and the one of the same screens that held it takes the key this one held
       // (src/app/inputs/keyboard.ts, `bound`). The first key set starts from the rows' own keys (`ownKeys`).
@@ -2289,6 +2347,86 @@ export function createCore(options: CoreOptions): Core {
     const kind = (end: string): string | undefined => kinds.find((m) => m === `${group}${end}`) ?? kinds.find((m) => m === `${group}${end}${BUILT}`);
     const asked = !win.touch ? [KIND.keys] : attached.controller ? [KIND.touchRemap, KIND.touch] : attached.keyboard ? [KIND.keys, KIND.touch] : [KIND.touch];
     return held.find((m) => m === group) ?? asked.map(kind).find((m) => m !== undefined) ?? kinds[0] ?? null;
+  }
+
+  /**
+   * THE PACKS' ROW OF THE SETTINGS (the keeper's rows O65 and O470 (2); game-plan/PACKS.md l.178: "the row
+   * `RESTORE PURCHASES` in Settings (S22)", "Both are drawn only with `packs` on"; l.70, of a build with `packs`
+   * off: "Settings shows no `RESTORE PURCHASES` row"). The pack pages give the Save group as it was composed
+   * with the row in it (src/app/doorways/pack-pages.ts `settingsLayout`), by a Promise. The core asks for it when
+   * the group comes to stand and when what the file is made for changes (the window's family, the Text size,
+   * where the Settings stand, the row's own state), holds what came, and gives it to the page in the carried
+   * file's place (`Core.packsFile`). UNTIL IT HAS COME THE CARRIED GROUP STANDS, which holds no row: nothing of
+   * the row is drawn and nothing of it takes a press (the app's builder's bound of Dec 12, 2026, 1:24 PM MT:
+   * "the row's control takes its press only while the file stands"). A file that did not come is not asked for
+   * again until the group is opened anew or stands another way.
+   * PICK (game-plan/PACKS.md l.182, l.185 and l.186 name the row's place, the paused group and the second tab;
+   * no line says which other forms of the Save group give way to the file composed with the row, and the pages
+   * hold a file of the plain group and of the paused one alone, src/packs/settings.ts SETTINGS_MOMENT): the
+   * packs' file stands where the carried file is the plain group or the plain group composed for the save's
+   * scope, and over a paused ride where it is the paused group or the form of a dead row's reason. Where another
+   * form stands (no ride kept, a trouble of the save, the code just copied) the carried form stands and the row
+   * is not drawn. To undo: the moments named in `rowStands`.
+   * PICK (game-plan/PACKS.md l.178: the row is "drawn only with `packs` on"; no line says what stands while the
+   * file of the row's next state is on its way; the app's builder's bound of Dec 12, 2026, 2:04 PM MT: "the file
+   * last come stays laid while the next of the SAME group is on its way, its row taking no press in the gap"):
+   * while the group stands in one place (`place`: the window's family, the Text size, where the Settings stand,
+   * the dead row's reason) and the row's state alone has changed, the file that came last stays in the picture
+   * until the file of the new state has come, so the row and a focus on it do not leave the picture; the row of
+   * that older file takes no press. An asking that failed drops the file: the carried group stands. To undo:
+   * `packsFile` gives the file only where its `key` is the one that stands.
+   */
+  let rowFile: { key: string; place: string; control: string; file: LayoutFile } | null = null;
+  let rowAsked: string | null = null;
+  let rowComes: Promise<void> = Promise.resolve();
+  let rowSeen = false;
+  /** The Settings where they are the screen that shows, as the page reads it (a plate over them, a fixed moment and a ride are not); null with no pack pages. */
+  function rowSettings(): ScreenNow | null {
+    if (packs === null || fixed !== null || menu.id !== SETTINGS) return null;
+    const now = core.screen();
+    return now.id === SETTINGS ? now : null;
+  }
+  /** How the packs' file is asked for as the Settings stand, with the name of that asking; null where the row does not stand. */
+  function rowStands(): { where: PackWhere; reason: boolean; dim: boolean; control: string; key: string; place: string } | null {
+    if (packs === null || packs.settingsLayout === undefined || packs.restoreRow === undefined) return null;
+    const now = rowSettings();
+    if (now === null || now.moment === null) return null;
+    const paused = `${SETTINGS_SAVE.slice(GROUP.length)}${FROM_PAUSE}`;
+    const reason = aside && reasonLeft(paused, now.moment) !== null;
+    const stands = aside ? reason || now.moment === paused : [SETTINGS_SAVE, ...Object.values(SCOPE_MOMENT)].includes(now.moment);
+    if (!stands) return null;
+    const where: PackWhere = { secondTab: readsOnly(), fromPause: aside };
+    const row = packs.restoreRow(where);
+    const place = JSON.stringify([lay.family, store.textSizePct(), where, reason]);
+    return { where, reason, dim: row.dim, control: row.textKey, key: JSON.stringify([place, row]), place };
+  }
+  /**
+   * The row is tended as the Settings stand: the pages are told when the Settings were left ("Settings was left:
+   * the row's answer goes with its tooltip", src/app/doorways/pack-pages.ts), and the file is asked for where the
+   * row stands and this asking was not made yet. Returns how the row stands, as `rowStands`.
+   */
+  function rowTend(): ReturnType<typeof rowStands> {
+    const inSettings = rowSettings() !== null;
+    if (rowSeen && !inSettings) packs?.leftSettings?.();
+    rowSeen = inSettings;
+    const stands = rowStands();
+    if (stands === null || packs === null || packs.settingsLayout === undefined) { rowAsked = null; rowFile = null; return null; }
+    if (stands.key === rowAsked) return stands;
+    const asked = stands.key, place = stands.place, control = stands.control;
+    rowAsked = asked;
+    // The file that came last stays while the group stands in its place; in another place it is let go at once.
+    if (rowFile !== null && rowFile.place !== place) rowFile = null;
+    // The answer of an asking that is no longer the one made last is let go: the group stands another way by then.
+    rowComes = packs.settingsLayout(stands.where, lay.family, store.textSizePct(), stands.reason).then(
+      (file) => { if (rowAsked === asked) rowFile = { key: asked, place, control, file }; },
+      () => { if (rowAsked === asked) rowFile = null; },
+    );
+    return stands;
+  }
+  /** `Core.packsFile`. */
+  function packsFile(): LayoutFile | null {
+    const stands = rowTend();
+    return stands !== null && rowFile !== null && rowFile.place === stands.place ? rowFile.file : null;
   }
 
   /**
@@ -2786,11 +2924,26 @@ export function createCore(options: CoreOptions): Core {
   }
 
   function actInMenu(control: string, along?: number): Taken {
+    // A press ends what the rests had kept of a tip (src/app/lock-tip.ts): after it no tip of Main stands "by a rest
+    // alone", whether the press kept it (below), put it away or left Main. So a tip the player opens afterwards by
+    // a press is one a press opened, and the next press on its door puts it away.
+    const rested = tipRests;
+    if (tipRests.door !== null) tipRests = { ...tipRests, door: null };
     if (menu.id === SETTINGS) {
       if (control === BACK) return back();
       const group = SETTINGS_TAB.exec(control)?.[1];
       const moment = group === undefined ? null : settingsMoment(group);
       if (moment !== null) { menu = at(SETTINGS, moment); return 'screen'; }
+      // The packs' row (`rowStands`): a press on it is the pages' own to take (src/app/doorways/pack-pages.ts
+      // `pressRestoreRow`: "A dimmed row takes none"), and only while the file with the row stands. What the
+      // restore answers is the pages' to say on the row; a restore that threw leaves the row as they say it.
+      // (In the gap between two states of the row the older file stands: its row takes none.)
+      const row = rowStands();
+      if (row !== null && (control === row.control || (packsFile() !== null && control === rowFile?.control))) {
+        if (packs?.pressRestoreRow === undefined || row.dim || packsFile() === null || rowFile?.key !== row.key) return 'none';
+        packs.pressRestoreRow(row.where).catch(() => undefined);
+        return 'screen';
+      }
       // A banner's offer (Retry save, Export code; Take over), on the Save group composed for a trouble (the
       // lead's row sa62 (b)) as on every group, was taken before this (`offerPressed`).
       sync();
@@ -2830,6 +2983,9 @@ export function createCore(options: CoreOptions): Core {
     if (road === undefined) return control === BACK ? back() : 'none';
     sync();
     const view = menuView ?? seen(menu.id, road, undefined);
+    // A press on the locked door of Main whose tip stands by a rest alone keeps the tip (src/app/lock-tip.ts, the
+    // first PICK): the press is taken, the tip stands as one a press opened, and Main's reducer is not asked.
+    if (menu.id === MAIN && tipHeld(view as MainView, rested, control)) return 'screen';
     const step = road.press(view, control, where(menu.id));
     if (step !== null) return take(road, step, view);
     // Back on a prompt is pressed as its CANCEL (`PROMPT_CANCEL`); where the prompt has none standing (the
@@ -3201,6 +3357,32 @@ export function createCore(options: CoreOptions): Core {
     const overlay = sim === null ? null : sim.state.run.overlay;
     const open = ui.handOpen ?? null;
     return overlay !== null && overlay.kind === 'hand' && open !== null && position >= overlay.cards.length ? open : position;
+  }
+  /** Whether a rest is heard: Main stands, and a press on it would reach its road. */
+  const restsHeard = (): boolean => menu.id === MAIN && !(halted || fixed !== null || landAsked || wanted !== null || formless() || (sim !== null && (playback || !aside)));
+  /** `Core.restOn`: Main alone answers a rest, by the presses its own reducer takes (src/app/lock-tip.ts). */
+  function restOn(control: string | null, by: RestBy): boolean {
+    const road = roads[MAIN];
+    // Where `act` hands a press to a menu's road, and nowhere else (as `turn`): not under the plate of a loop that
+    // threw, on a page that only shows, in the wait, under a plate, in a ride that is not put aside.
+    if (!restsHeard() || road === undefined) { tipRests = NO_REST; return false; }
+    if (tipRests.at === restKey(control, by)) return false;
+    sync();
+    const view = (menuView ?? seen(MAIN, road, undefined)) as MainView;
+    const asked = restPress(view, tipRests, control, by, BACK);
+    tipRests = asked.mem;
+    if (asked.press === null) return false;
+    const step = road.press(view, asked.press, where(MAIN));
+    return step !== null && take(road, step, view) === 'screen';
+  }
+  /** `Core.restForms`: Main's forms with a lock tip open, named as `stand` would name them; it changes nothing. */
+  function restForms(): string[] {
+    const road = roads[MAIN];
+    if (!restsHeard() || road === undefined) return [];
+    const here = where(MAIN);
+    const view = (menuView ?? seen(MAIN, road, undefined)) as MainView;
+    const forms = tipViews(view).map((tipped) => road.moment(tipped, here) ?? null);
+    return forms.filter((form): form is string => form !== null && form !== menu.moment && here.moments.includes(form));
   }
   /**
    * PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, "wherever a card or a tool has the focus",
@@ -3649,6 +3831,8 @@ export function createCore(options: CoreOptions): Core {
       // A view of a save this build cannot read, shown so, stands anew: it has answered nothing (`answered`).
       answered = null;
       fixed = null;
+      // The screen stands anew: no rest has been told on it (src/app/lock-tip.ts).
+      tipRests = NO_REST;
     },
     window: () => win,
     layout: () => lay,
@@ -3807,6 +3991,8 @@ export function createCore(options: CoreOptions): Core {
     handRested,
     handLift,
     handFocus,
+    restOn,
+    restForms,
     promptCaps,
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback || halted) return;
@@ -3864,6 +4050,9 @@ export function createCore(options: CoreOptions): Core {
       return carry;
     },
     ui: () => {
+      // The keys a player set are said for the caps of the hand's tools (row O3081; `RunFacts.toolKeys`), as
+      // the core holds them at the asking; no key where none was set.
+      if (bindings.keyboard !== undefined) ui.toolKeys = bindings.keyboard; else delete ui.toolKeys;
       // Save and leave may be pressed (src/ui/binders/pause.ts lays the button live by it): told as the save
       // stands at the asking, and no key where it may not.
       const facts = ui as RunUiFacts & { leaveSaves?: boolean; firstBuy?: FirstBuy; deviceCaps?: NonNullable<ReturnType<typeof capWords>> };
@@ -3878,6 +4067,8 @@ export function createCore(options: CoreOptions): Core {
     },
     fading,
     view: () => (fixed !== null || (sim !== null && !aside) ? undefined : menu.id === SETTINGS ? settingsView() : menu.id === RECOVERY && answered !== null ? { ...noticeShown(), answer: answered } : menuView),
+    packsFile,
+    packsReady: () => { rowTend(); return rowComes; },
     state: () => (sim === null ? null : sim.state),
     packThings: () => packThings ?? [],
     leaving: () => (sim === null ? [] : cues.standing(sim.state)),
@@ -3891,7 +4082,8 @@ export function createCore(options: CoreOptions): Core {
   // A press and a step are told to the sound's map; it reads the screen, the view, the banner and the control's role itself.
   const watch = watchApp(heard, {
     screen: () => core.screen(), view: () => core.view(), banner: () => bannerCued(),
-    role: (on, control) => (options.roleOf !== undefined ? options.roleOf(control) : on.moment === null ? null : roleOn(loadedLayout(on.id, on.moment, lay.family, store.textSizePct()), control)),
+    // (On the Settings the file read is the one that stands: the packs' file where it does, `packsFile`, so the row's press has its role.)
+    role: (on, control) => (options.roleOf !== undefined ? options.roleOf(control) : on.moment === null ? null : roleOn((on.id === SETTINGS ? packsFile() : null) ?? loadedLayout(on.id, on.moment, lay.family, store.textSizePct()), control)),
     // The results of the run that ended, told once a run: the gold its route did not keep, by its line. The things won are not counted here
     // (the results' binder names them from the composed file alone), so none is told: `app.resultsLine won` is not sent yet.
     results: () => (sim === null || sim.state.run.end === null ? null : { run: sim, lost: goldLines(sim.state)?.[GOLD_LOST] ?? 0, won: 0 }),
