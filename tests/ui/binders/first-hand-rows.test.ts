@@ -18,7 +18,12 @@
 //   4. each row says what the HUD's own binder says of that slot for the same ride;
 //   5. no row meets a shown piece of the hand; where one would, none is laid (all the rows or none);
 //   6. the build is never shown twice: no row beside a strip that is drawn, no row twice;
-//   7. with no lesson facts of the app every hand is as it was.
+//   7. with no lesson facts of the app every hand is as it was;
+//   8. no hand under a plate shows nothing of the build for its own title's sake (PICK J99: the iPad's two pick
+//      steps at the first Text size lay their prompt's plate over the sixth slot of both rows);
+//   9. where the title's plate would lie over a row it is drawn narrower about its own middle, clear of the
+//      rows by the rows' own gap and no narrower; its word keeps its room's edges and its middle and is as much
+//      smaller as its room; nothing else of the title moves; a plate that lies over no row is as it was.
 // No number of the game and no word of it is typed: the rows, their places and what they say are the files'
 // and the binders' own.
 import '../fit/limit-loop';
@@ -44,6 +49,12 @@ const STRIP = 'build strip';
 const MODES: readonly RunUi['handMode'][] = ['pick', 'hold', 'banish'];
 /** The pieces of a hand's title, as its files name them; and the files of the two pick steps. */
 const TITLE = /^title banner /;
+const PLATE = 'title banner plate';
+const WORD = 'title banner word';
+const HALVES = 2;
+/** Less than this of a design unit is the arithmetic's own. */
+const NEAR = 1e-6;
+const near = (a: number, b: number): boolean => Math.abs(a - b) < NEAR;
 const PICK_STEP = /^hand_pick_/;
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const meet = (a: readonly number[], b: readonly number[]): boolean => a[X]! < b[X]! + b[W]! && b[X]! < a[X]! + a[W]! && a[Y]! < b[Y]! + b[H]! && b[Y]! < a[Y]! + a[H]!;
@@ -60,7 +71,11 @@ const said = (thing: unknown): string => JSON.stringify(thing) ?? '';
 /** One carried file of the hand, bound once: what it shows of the build. */
 interface Case {
   at: string;
+  /** The file and the mode: the same hand with other lesson facts has the same. */
+  hand: string;
   family: string;
+  /** The pieces of the hand's title after the bind, as bound. */
+  title: LayoutElement[];
   /** The rows the hand's file itself carries. */
   own: string[];
   /** The rows shown after the bind, as bound. */
@@ -102,7 +117,9 @@ function caseOf(of: Carried, state: State, ui: RunUi, word: string): Case {
   const taught = lesson === undefined ? [] : lesson.file.elements.filter((el) => ROW.test(el.name));
   return {
     at: `${of.name} ${word}`,
+    hand: `${of.name} ${ui.handMode}`,
     family: of.family,
+    title: elements.filter((el) => TITLE.test(el.name)),
     own: of.file.elements.filter((el) => ROW.test(el.name)).map((el) => el.name),
     rows,
     strip: strip !== undefined,
@@ -195,5 +212,48 @@ describe('the build on a hand that draws no strip under a lesson\'s plate (O3449
   it('7. with no lesson facts of the app every hand shows of the build what its own file carries: no row is laid', () => {
     expect(bare.length).toBeGreaterThan(0);
     expect(bare.filter((c) => said(c.rows.map((row) => row.name)) !== said(c.own)).map((c) => c.at)).toEqual([]);
+  }, RIDES_LOOP_MS);
+
+  it('8. no hand that draws no strip under a plate shows nothing of the build for its own title\'s sake: no row of its lesson\'s file would meet a piece the hand shows', () => {
+    expect(lapped.map((c) => `${c.at}: ${c.wouldMeet.join(', ')}`)).toEqual([]);
+  }, RIDES_LOOP_MS);
+
+  it('9. a title\'s plate that would lie over a row is drawn narrower about its own middle, clear of the rows by the rows\' own gap and no narrower; its word keeps its room\'s edges and its middle and is as much smaller as its room; nothing else of the title moves, and a plate that lies over no row is as it was', () => {
+    const asWas = new Map(bare.map((c) => [c.hand, c.title]));
+    const piece = (list: readonly LayoutElement[], name: string): LayoutElement | undefined => list.find((el) => el.name === name);
+    const faults: string[] = [];
+    let narrowed = 0;
+    for (const c of taught.filter((t) => t.strip && !t.stripDrawn && t.rows.length > 0)) {
+      const was = asWas.get(c.hand) ?? [];
+      const [plate, before] = [piece(c.title, PLATE)?.box, piece(was, PLATE)?.box];
+      if (plate === undefined || before === undefined) continue;
+      const rows = c.rows.map((row) => row.box!);
+      const lay = rows.some((row) => meet(row, before));
+      if (said(plate) === said(before)) {
+        if (lay) faults.push(`${c.at}: the plate lies over a row and is as it was`);
+        if (said(c.title) !== said(was)) faults.push(`${c.at}: the plate is as it was and the title is not`);
+        continue;
+      }
+      narrowed += 1;
+      if (!lay) faults.push(`${c.at}: the plate lay over no row and is ${said(plate)}, was ${said(before)}`);
+      if (!near(plate[X]! + plate[W]! / HALVES, before[X]! + before[W]! / HALVES) || plate[Y] !== before[Y] || plate[H] !== before[H] || !(plate[W]! < before[W]!)) faults.push(`${c.at}: the plate is ${said(plate)}, was ${said(before)}: narrower about its own middle and nothing else`);
+      // The rows' own gap: the least way from a slot to the next of its row.
+      const gap = Math.min(...rows.flatMap((a) => rows.filter((b) => b[Y] === a[Y] && b[X]! > a[X]!).map((b) => b[X]! - a[X]! - a[W]!)));
+      const beside = rows.filter((row) => row[Y]! < plate[Y]! + plate[H]! && plate[Y]! < row[Y]! + row[H]!);
+      const clear = Math.min(...beside.map((row) => Math.max(plate[X]! - row[X]! - row[W]!, row[X]! - plate[X]! - plate[W]!)));
+      if (!(gap > 0) || !near(clear, gap)) faults.push(`${c.at}: the plate stands ${clear} from the nearest row, the rows ${gap} apart`);
+      const [word, wordWas] = [piece(c.title, WORD), piece(was, WORD)];
+      if (word?.box === undefined || wordWas?.box === undefined) { faults.push(`${c.at}: the title holds no word`); continue; }
+      const [room, roomWas] = [word.box, wordWas.box];
+      const share = room[W]! / roomWas[W]!;
+      if (!near(room[X]! - plate[X]!, roomWas[X]! - before[X]!) || !near(plate[X]! + plate[W]! - room[X]! - room[W]!, before[X]! + before[W]! - roomWas[X]! - roomWas[W]!)) faults.push(`${c.at}: the word's room is ${said(room)} on ${said(plate)}, was ${said(roomWas)} on ${said(before)}: not as far from the plate's edges`);
+      if (!near(room[Y]! + room[H]! / HALVES, roomWas[Y]! + roomWas[H]! / HALVES) || !near(room[H]!, roomWas[H]! * share)) faults.push(`${c.at}: the word's room is ${said(room)}, was ${said(roomWas)}: not about its own middle, as much lower as it is narrower`);
+      if (typeof word.size !== 'number' || typeof wordWas.size !== 'number' || !near(word.size, wordWas.size * share)) faults.push(`${c.at}: the word is set at ${word.size}, was ${wordWas.size}, its room ${share} of what it was`);
+      if (said({ ...word, box: null, size: null }) !== said({ ...wordWas, box: null, size: null })) faults.push(`${c.at}: the word says another thing than it did`);
+      const others = (list: readonly LayoutElement[]): string => said(list.filter((el) => el.name !== PLATE && el.name !== WORD));
+      if (others(c.title) !== others(was) || said({ ...piece(c.title, PLATE), box: null }) !== said({ ...piece(was, PLATE), box: null })) faults.push(`${c.at}: more of the title than the plate's and the word's room moved`);
+    }
+    expect(faults).toEqual([]);
+    expect(narrowed).toBeGreaterThan(0);
   }, RIDES_LOOP_MS);
 });
