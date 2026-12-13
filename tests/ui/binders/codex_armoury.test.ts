@@ -33,6 +33,15 @@ const TABS = ['menu.codex.tab_armoury', 'menu.codex.tab_bestiary', 'menu.codex.t
 const a = shownView();
 const sb = saveB();
 const b: ArmouryView = { wallet: sb.wallet, revealed: sb.revealed, made: sb.made, bought: sb.bought };
+/**
+ * A file's elements with the name of the entry shown off the foot of its box, as the binder lays it on every file
+ * (the kit's row (n), codex_armoury_name_middle.test.ts): in everything else a file laid stays the file.
+ */
+const nameMid = (elements: LayoutElement[]): LayoutElement[] => {
+  const out = structuredClone(elements);
+  for (const el of each(out)) if (el.name === 'entry name') delete el.valign;
+  return out;
+};
 const laid = (elements: LayoutElement[], view: ArmouryView): LayoutElement[] => {
   const copy = structuredClone(elements);
   show(copy, view);
@@ -69,7 +78,7 @@ describe('the binder of the Armoury', () => {
     expect(saveA().revealed).toEqual(a.revealed);
     for (const { file, moment } of files) {
       const view = viewIn(file.elements);
-      expect(laid(file.elements, view)).toEqual(file.elements);
+      expect(laid(file.elements, view)).toEqual(nameMid(file.elements));
       // The tiles are open or dark by the account, tile for tile.
       for (const { tile, id } of tilesOf(file.elements)) expect(isDark(tile)).toBe(!isMet(view, id));
       if (moment === armouryMoment(chosenIn(fileOf(SCREEN, DETAILS[Object.keys(DETAILS)[0]!]!).elements)!)) expect(view).toEqual(a);
@@ -159,7 +168,7 @@ describe('the binder of the Armoury', () => {
       expect(named(dark, 'entry name')!.text_key).toBe('menu.codex.unmet');
       // Until the save exists the account is Save A, which has not met this entry: the file stays as composed.
       // O2928: but for the section row, at rest with a cut chip at its edge (src/ui/chips-rest.ts), as `rested` lays it.
-      expect(boundBy(bind, SCREEN, file)).toEqual(ruled(rested(asCarried(file.elements), file)));
+      expect(boundBy(bind, SCREEN, file)).toEqual(nameMid(ruled(rested(asCarried(file.elements), file))));
     }
   });
 
