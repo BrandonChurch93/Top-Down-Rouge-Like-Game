@@ -2,6 +2,31 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 13, 2026, 2:34 AM MT (clock read): ROW O3548 (the pair of a text's last two words and the count of its lines, LR512 (6)): HELD BY A TEST, PICK J103, NO CODE MOVED; ROW O500's count of today; the kept name stands at 6271aee4
+
+THE PUSH BEFORE THIS: 6271aee498f5272aebd16b666e01febad2491fe3 (the clause turned, the entry below) PASSED by floor reader 5 at 2:30:19 AM and pushed forward only to agent/screens-3-over-main9-keep, 2:30:33 to 2:30:37 AM, read back; the working name stays at c1ff7840. The prober ruled NO second whole run; the count of 57 known reds on it stays STATED until his list rides it.
+
+ROW O3548, the finding of the second screens helper (his mail of 1:14 AM, row O3253), READ AND NOW MEASURED: in the room of an item's name on the Pause's build list (src/ui/layouts/pause/pause_build_computer.json, the first name of more lines than one), the name of `evolved_thurible_of_judgement`:
+- its plain words fall on two lines, the last a word alone (`linesFallen`: `Thurible of` over `Judgement`);
+- `linesTold` tells it on ONE line, the name whole: the breaker pairs the last two words by a no-break space (`glue`, the port of dk/measure.py `_glue`) and wraps THOSE, and the face kerns the paired words narrower than the plain ones, so the whole name holds the room;
+- composed, the painter is told that one line with its pair (pick J94), no wider than its room by the widths' table where the plain words are wider, and draws it at its own size (no `fit`).
+Of the 424 names of the catalogue told in that room, this ONE stands on fewer lines than its plain words fall on; NONE on more.
+
+PICK J103 (game-plan/rulings/LR512.md (6): "no wrapped paragraph of two or more lines ends on a lone last word, centred or not; the word before comes down with it, and the line count never changes"; LR515): THE COUNT THAT STANDS IS THE RECORD'S, and nothing in the breaker moves. Reasons: (1) the port wraps what the record's tool wraps and hands a browser, so the record's stills show this name on one line, and the look to be met is theirs; (2) what the ruling is for is kept: no lone last word (the name is whole), and the count is never MORE than the plain words' count, which is what a box is cut for; (3) the other way, the plain words back where the pair makes fewer lines, was RIDDEN as a made case and gives `Thurible of` over `Judgement`: the lone last word the ruling forbids. What the pick does NOT settle: the ruling's letter says the count "never changes", and here it is one fewer; that reading is the lead's or the planner's, and a binder that reads the plain breaker's count (own-words `lineCount`) where the composer asks `linesTold` will differ by that one line (the second helper cured his own binder so). A QUESTION TO THE LEAD with this pick. To undo: in `glue` hand `t` back where `lw` is of fewer lines than `wrap(t, w, room)`. The mark stands at `glue` in src/ui/line-break.ts (six comment lines) and in the test's head.
+
+THE TEST: tests/ui/told-count-glued.test.ts (new, 4 clauses, each its own): the fall of the plain words; the told one line; the composed word (paired, not wider, at its own size); every name of the catalogue in that room (never more lines than fallen; where fewer, the lines as drawn hold the name's words and none is wider than the room; the case is among them). No word and no width typed: the room is the carried file's, the names the data's.
+
+MEASURED, each alone, niced, --fsModuleCache=false, Dec 13:
+- tests/ui/told-count-glued.test.ts: exit 0, 4 passed (2:30:56 to 2:31:07 AM; again 2:31:52 to 2:32:02 AM with the mark laid). Its print: "424 names of the catalogue in the room of pause/pause_build_computer; 1 told on fewer lines than their plain words fall on: Thurible of Judgement".
+- THE MADE CASE (my own src/ui/line-break.ts with one line more in `glue`, the plain words back where the pair is of fewer lines; laid back after, cmp same; not committed): exit 1, 3 failed | 1 passed (2:31:22 to 2:31:33 AM): `expected [ 'Thurible of', 'Judgement' ] to deeply equal [ 'Thurible of Judgement' ]`; the first clause stays green. So the test holds the pick and not a count that would stand either way.
+- tests/ui/line-break.test.ts (it reads the source of line-break.ts): exit 0, 9 passed (2:32:46 to 2:32:49 AM). tests/ui/limits3.test.ts: exit 0, 2 passed (2:32:10 AM). node tools/skips.mjs --check: PASS. tsc --noEmit: exit 0 (2:33:28 to 2:33:46 AM, on the tree as committed).
+NOT RUN: every other file; no whole tests/ui. The code line of src that moved: none (six comment lines).
+MANIFEST.json and the stored rides: NOT MOVED by this head.
+
+ROW O500, TODAY'S COUNT (one ride alone of tests/ui/kit_lacking.test.ts with PRINT_LACKING=1 on 6271aee4, 2:26:35 to 2:26:47 AM, exit 0, 3 passed; sent to the keeper with the log): 189,474 elements name a part; by the old rule 27 names (5 parts with no row, 2,938 elements; 22 states with no part); by the new rule 4 names left, 2,969 elements: `slot | filled` (1,526, no_look), `button.disabled | disabled` (1,290, painted_as), `button.tool.spent | disabled` (120, painted_as), `button.disabled.run970 | disabled` (33, painted_as). MY READING ONLY: three are a disabled button drawn as the disabled part is; ONE is open, whether a filled slot should look other than an empty one. Taken after O753 with one still of the two side by side.
+
+PICKS of this stretch: J103 (above). The next is J104.
+
 ## Dec 13, 2026, 2:23 AM MT (clock read): A CLAUSE TURNED BY ITS OWNER: tests/ui/compose-room.test.ts asks a word at the place the composer is told after its first pass (the kit's row (n); the first reader's row 44); THE ONE NEW RED OF THE WHOLE RUN ON THE JOIN, AND A FAULT OF MINE
 
 WHAT THE WHOLE RUN FOUND: on 2aae79196a5d4590ab6cd6876ad6295eb9abb2cb, beyond the 57 known reds, ONE new: tests/ui/compose-room.test.ts > a word in its room > "in every carried file: a word that names top or bottom stands there, and every other word in the middle of its room": `codex_armoury/early_computer.json "GREATSWORD": expected 'middle' to be 'bottom'` (l.45). Ridden once more alone (2:18:13 to 2:18:25 AM): 1 failed | 1 passed, the same line.

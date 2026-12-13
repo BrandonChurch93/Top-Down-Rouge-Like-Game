@@ -170,6 +170,12 @@ const wrap = (t: string, w: Measure, room: number): Line[] => wrapEnds(t, w, roo
 
 const oneWord = (line: string): boolean => { const l = line.replace(/^ +| +$/g, ''); return l !== '' && !l.includes(' ') && !l.includes(NBSP); };
 
+// PICK J103 (LR512 (6): "the word before comes down with it, and the line count never changes"; the keeper's row
+// O3548): the paired words are wrapped as the record wraps them, so a text whose pair is narrower than its plain
+// words by the face's kerning may stand on ONE LINE FEWER than its plain words fall on (one name of the catalogue,
+// whole on one line in the room of an item's name on the Pause's build list). The count is never more; the lone
+// last word is gone; the painter draws the paired line (pick J94). Held by tests/ui/told-count-glued.test.ts. To
+// undo: hand `t` back here where `lw` is of fewer lines than `wrap(t, w, room)`.
 /** dk/measure.py _glue (G2R-13 point 41, P2C-114 (a), P2C-193): a no-break space for the last space, where the last two words hold one line. */
 function glue(t: string, w: Measure, room: number): string {
   const i = t.lastIndexOf(' ');
