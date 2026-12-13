@@ -1,0 +1,181 @@
+{
+ "sheet": "Dusk Knight - Working - Land 2 Blackwood Weald, the darker ground under the rim",
+ "row": "O1736",
+ "tree": "16a9596884e76d5a501f580b6412b6a0fe9ad063",
+ "model": "gpt_image_2_6_sunburst",
+ "takes_made_for_this_sheet": 0,
+ "the_band": {
+  "from": "assets-src/floor-la2/dusk_mock.py, layer (b)",
+  "UNDER_SOFT_L": 0.656,
+  "UNDER_EDGE": [
+   0.05,
+   0.6
+  ],
+  "UNDER_DARK": 0.5,
+  "steps": {
+   "none": 0.0,
+   "half": 0.5,
+   "whole": 1.0
+  }
+ },
+ "the_view": {
+  "field_zoom_start": 0.75,
+  "camera_wall_overscan_L": 1.5,
+  "shape": "Walled Courtyard",
+  "from": "tests/world/floors/rim-shown.test.ts"
+ },
+ "read": [
+  {
+   "window": [
+    1920,
+    1080
+   ],
+   "at": "the upper left corner",
+   "px_to_one_L": 106.667,
+   "the_line_asked": {
+    "column": 160,
+    "row": 290
+   },
+   "half": {
+    "px_that_differ": 170870,
+    "the_farthest_px_that_differs_lies_inside_the_line_L": 1.097,
+    "bare_ground_within_NEAR_L_of_a_line": {
+     "px": 55854,
+     "mean_lightness_of_255_without": 103.62,
+     "with": 91.8,
+     "share_of_the_light_kept": 0.886
+    }
+   },
+   "whole": {
+    "px_that_differ": 184362,
+    "the_farthest_px_that_differs_lies_inside_the_line_L": 1.134,
+    "bare_ground_within_NEAR_L_of_a_line": {
+     "px": 55854,
+     "mean_lightness_of_255_without": 103.62,
+     "with": 79.99,
+     "share_of_the_light_kept": 0.772
+    }
+   }
+  },
+  {
+   "window": [
+    1179,
+    2556
+   ],
+   "at": "the upper left corner",
+   "px_to_one_L": 128.589,
+   "the_line_asked": {
+    "column": 193,
+    "row": 602
+   },
+   "half": {
+    "px_that_differ": 249742,
+    "the_farthest_px_that_differs_lies_inside_the_line_L": 1.097,
+    "bare_ground_within_NEAR_L_of_a_line": {
+     "px": 95074,
+     "mean_lightness_of_255_without": 104.15,
+     "with": 92.2,
+     "share_of_the_light_kept": 0.885
+    }
+   },
+   "whole": {
+    "px_that_differ": 268151,
+    "the_farthest_px_that_differs_lies_inside_the_line_L": 1.135,
+    "bare_ground_within_NEAR_L_of_a_line": {
+     "px": 95074,
+     "mean_lightness_of_255_without": 104.15,
+     "with": 80.24,
+     "share_of_the_light_kept": 0.77
+    }
+   }
+  },
+  {
+   "window": [
+    1920,
+    1080
+   ],
+   "at": "the right wall",
+   "px_to_one_L": 106.667,
+   "the_line_asked": {
+    "column": 1760,
+    "row": 0
+   },
+   "half": {
+    "px_that_differ": 51847,
+    "the_farthest_px_that_differs_lies_inside_the_line_L": 0.928,
+    "bare_ground_within_NEAR_L_of_a_line": {
+     "px": 10891,
+     "mean_lightness_of_255_without": 103.76,
+     "with": 93.62,
+     "share_of_the_light_kept": 0.902
+    }
+   },
+   "whole": {
+    "px_that_differ": 58343,
+    "the_farthest_px_that_differs_lies_inside_the_line_L": 0.966,
+    "bare_ground_within_NEAR_L_of_a_line": {
+     "px": 10891,
+     "mean_lightness_of_255_without": 103.76,
+     "with": 83.46,
+     "share_of_the_light_kept": 0.804
+    }
+   }
+  }
+ ],
+ "picks": {
+  "PLACES": [
+   [
+    "wide",
+    "Computer 16:9",
+    "the upper left corner",
+    [
+     7.0,
+     1
+    ],
+    false
+   ],
+   [
+    "phoneUpright",
+    "Upright phone 9:19.5",
+    "the upper left corner",
+    [
+     7.0,
+     1
+    ],
+    false
+   ],
+   [
+    "wide",
+    "Computer 16:9",
+    "the right wall",
+    [
+     5.0,
+     0
+    ],
+    true
+   ]
+  ],
+  "FAR_L": 2.0,
+  "NEAR_L": 0.5,
+  "SHOWN": [
+   1000,
+   760
+  ],
+  "SHOWN_AT": 0.5,
+  "CLOSE": [
+   480,
+   420
+  ]
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - Land 2 Blackwood Weald, the darker ground under the rim, a band by script at a field's lines, without it, at half and whole, the rim as on its eleventh sheet - 1638x4159.jpg",
+   "bytes": 2296237,
+   "quality": 92,
+   "size": [
+    1638,
+    4159
+   ]
+  }
+ ]
+}
