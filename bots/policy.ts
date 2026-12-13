@@ -312,7 +312,7 @@ export interface MindOptions {
    * and no more in bodies while they are not yet near (a body is charged by the nearest pass, bodyGap, which
    * for a body behind him is the start): he slides on the wall's face at a share of his speed, and a body that
    * walks slower than he rides gains on him (LA2.5, seed 5 of the stored record of Dec 12, 2026: 225 ticks on
-   * the wall's face at 2.98 of his 4.22 a second, an Alpha Dire Wolf that walks 3.2 behind him, till it and a
+   * the wall's face at 2.98 a second and less, an Alpha Dire Wolf that walks 3.2 behind him, till it and a
    * body beside him closed him in; work/reports/riders_builder.md, RIDERS-CZ). On, a heading that a stop slows
    * is not judged where a free heading leads the same way farther (slowedBy); the stand and every free heading
    * are judged as with the switch off. It is his mind's alone: nothing of the rules moves. No command of bots/
