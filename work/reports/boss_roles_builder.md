@@ -101,6 +101,105 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: B403 HAS ONE SENDER AGAIN (lb249 (4)): THE SENDER IN `runner.ts` OUT, THE ONE IN `runner-la8.ts` KEPT. THE THREE FILES RED ON THE TIP ARE THE FAILING TEST; ALL THREE GREEN IN EVERY CASE WITH THE CURE. ONE FILE OF `src`, MINE. NOT A MOVER BY KIND (STATED). (10:53 AM MT, Dec 13, 2026, clock read)
+
+Local line `agent/boss-b403-one-sender`, ONE commit over the tip 53f95ecb7f4f7a21a54fd63e6dd5ed59911f18f2
+(the landing builder's trial/t70 of 10:41:04 AM MT, tree 690a06be0711b0376f0a71e384b236ae52c517e8, parents
+48c610d221eaecd1f4e66de51abc03fd5aea57f6 then 15cd16682f7c3402f86ab7fcf401717300f46505: the first tip that
+holds both senders; K1's word of 10:42:34 AM MT that it is the tip).
+
+THE CAUSE (MEASURED by reading, said to the lead, K1 and the landing builder at 10:37:09 AM MT). Two heads
+each gave the Treasury Chariot's rail clank (B403, "Entry key 4") a sender of its own and neither held the
+other: my 39db74ac9448681a4cec7fa513b3e9b231da498e wrote it into the kit (`src/sim/boss/runner.ts`, the
+const `RAIL_CLANK` and one line of `entry`), and a0e2756e1cce55af1c61f7ce1fcf4d1e911168a9 (beneath
+15cd1668) wrote it into the land's signature (`src/sim/boss/runner-la8.ts`, its const and its `entry`).
+The base fb40e08a holds neither. Joined, the Chariot's entry asked the cue twice on the same tick.
+
+THE ORDER (the lead, lb249 (4), 10:37 AM MT): the sender in `runner.ts` out, the one in `runner-la8.ts`
+kept, my pick of pr247; the three files red on the tip are the failing test and none is written anew
+(floor reader 9, his mail of 10:58:21 AM MT: he asks no test anew).
+
+THE PICK (pr247), with its plan line: the land's signature says the moments its own card's sounds name by
+an entry key, and the kit says none (game-plan/sound/cues.tsv, B403: "Entry key 4, and each time it rolls
+back onto a rail after Leap the Rail"; ENEMIES-bosses.md l.227, the entry; `beat.ts`, `BeatSeams.entry`).
+The reason: the sound is one card's of one land, and no shared file takes a land's `if`; every other
+sound of an entry key in the Runner's lands is said by its land's file already.
+
+WHAT CHANGED, one file, 3 lines in and 10 out (`git diff --numstat`): `src/sim/boss/runner.ts`
+(joined md5 41397c8895fbaf57366d6f83cb6b8139, cured md5 1f5cecef859bcb7d1c610744c10139b2).
+- the const `RAIL_CLANK` and its comment: out;
+- in `entry`: the line that asked `entryKeyBegins(ctx, RAIL_CLANK, ...)` and said the moment: out; the
+  seam's call stays, alone;
+- the comment of `entry`: back to the three lines 15cd1668 holds (the kit itself says nothing on an entry
+  key; the land's signature is asked).
+`entryKeyBegins` stays imported: the entry coins ask it. `runner-la8.ts` is untouched; no test is touched;
+no line of the data, none of the contract, `role.ts` and `beat.ts` untouched.
+
+MEASURED on the laid tree, each file once, alone (vitest by its path, niced, `--fsModuleCache=false`,
+nothing beside, free 2,950 MB by `df -m`):
+
+| File | BEFORE the cure (the bare tip) | AFTER the cure |
+| --- | --- | --- |
+| `tests/sim/boss/entry-key-moments.test.ts` | 10:48:16 to 10:48:24 AM, exit 1: 2 failed, 48 passed (50); l.151, the Chariot's plain and stronger form, `[ 2 ]` for `[ 1 ]` | 10:49:39 to 10:49:43 AM, exit 0: 50 passed (50) |
+| `tests/sim/boss/entry-key-sounds-ride.test.ts` | 10:48:29 to 10:48:38 AM, exit 1: 1 failed, 25 passed, 3 expected fail (29); l.267, four rides, each "B403 asked on [45 by bossBeat, 45 by bossBeat]" | 10:49:47 to 10:49:55 AM, exit 0: 26 passed, 3 expected fail (29) |
+| `tests/sim/boss/beats.test.ts` | 10:48:42 to 10:48:54 AM, exit 1: 1 failed, 37 passed (38); l.838, "the moment B403 is named at more than one place" (`runner-la8.ts`, `runner.ts`) | 10:49:58 to 10:50:08 AM, exit 0: 38 passed (38) |
+
+The four red cases were the ones looked for and no other; after the cure every case of the three is green.
+`tsc --noEmit` alone, 10:50:20 to 10:50:44 AM: exit 0, no line. Also alone, after the cure:
+`tests/sim/boss/runner.test.ts` 88 passed, 1 todo (89); `tests/sim/boss/entry-key-senders.test.ts` 3 of 3;
+`tests/sim/boss/runner-la8.test.ts` 61 of 61; `tests/data/entry-prop-lines.test.ts` 4 of 4.
+
+THE THREE EXPECTED FAILS of `entry-key-sounds-ride.test.ts` are the marks the tip brings (R47, the
+keeper's row O3332; the list `OWED` of that file: the Marsh-Gas Ferryman's jar tick, the Ember Wyrm's
+clinking collar chains, the Seraph of the Long Watch's `seraph_wingbeat_turn`). None is of this head and
+none is turned by it.
+
+A RED THE TIP CARRIES, NOT OF THIS HEAD AND NOT CURED BY IT (named at 10:53:06 AM MT to K1, floor reader 9,
+the data builder, the landing builder and the keeper): `tests/data/once-on-entry-key.test.ts`, 2 failed,
+2 passed (4), the same two with the cure laid (10:52:07 to 10:52:10 AM) and on the bare tip, `runner.ts`
+laid back by copy (10:52:44 to 10:52:46 AM): the cases of B384 (a TypeError in `cueNumberHas`) and B447
+("an entry key in the view of the cues' numbers: expected false to be true"). The file imports
+`src/data` and `node:fs` alone. KNOWN AND RULED, by the data builder's word of 10:53:49 AM MT (STATED, his):
+the lead's lb245 of 9:23 AM; the view holds B447's keys by the body on purpose and the test stayed
+behind, B384 is held as it stands until row O3398; the cure is his, tests alone, local at
+e376ff8d00a253126d7b5f7693e2dea17402d14b and with floor reader 5.
+
+MOVER OR NOT (STATED, no stored ride ridden): each parent of the tip asked B403 once on the Chariot's
+entry, on the first tick of its key; the tip asked it twice on that tick; this head asks it once again,
+by the land's file. By kind it gives back the sounds either parent's rides hold and moves none against
+them. The stored rides that name B403 (`tests/lands/la8/rides/levels-kept-alive.md` and the kept rides of
+other lands) were NOT RIDDEN by me.
+
+THE WHOLE OF `tests/sim/boss` BEFORE THE COMMIT (the lead's rule to me, br193; K1's line of 10:57:44 AM
+MT), MEASURED on the tree as it lay with the cure, not yet committed: the 530 test files of the folder
+(135 of them under `lords`), sorted and split in order into eleven parts, 50 a part and the last 30; one
+part a call, each alone, under K1's watcher, nothing beside; free 2,949 to 2,950 MB at each begin.
+
+| Part | Rode (AM MT) | Exit | Test files | Tests |
+| --- | --- | --- | --- | --- |
+| 00 | 10:57:46 to 10:59:32 | 0 | 50 passed (50) | 930 passed (930) |
+| 01 | 10:59:38 to 11:01:34 | 0 | 50 passed (50) | 903 passed, 5 expected fail, 33 skipped (941) |
+| 02 | 11:01:39 to 11:02:37 | 0 | 49 passed, 1 skipped (50) | 463 passed, 3 skipped, 2 todo (468) |
+| 03 | 11:02:41 to 11:04:14 | 0 | 50 passed (50) | 649 passed, 3 skipped (652) |
+| 04 | 11:04:19 to 11:05:46 | 0 | 49 passed, 1 skipped (50) | 928 passed, 19 skipped (947) |
+| 05 | 11:05:50 to 11:07:13 | 0 | 50 passed (50) | 800 passed (800) |
+| 06 | 11:07:17 to 11:08:02 | 0 | 49 passed, 1 skipped (50) | 685 passed, 20 skipped (705) |
+| 07 | 11:08:06 to 11:09:51 | 0 | 48 passed, 2 skipped (50) | 1142 passed, 37 skipped (1179) |
+| 08 | 11:09:55 to 11:11:08 | 0 | 50 passed (50) | 943 passed, 34 skipped, 2 todo (979) |
+| 09 | 11:11:12 to 11:17:28 | 0 | 50 passed (50) | 828 passed, 1 todo (829) |
+| 10 | 11:17:32 to 11:24:46 | 0 | 30 passed (30) | 437 passed, 8 skipped, 1 todo (446) |
+
+Summed by a script from the eleven prints: 530 test files, 525 passed, 5 skipped, 0 failed; 8,876 tests,
+8,708 passed, 5 expected fail, 157 skipped, 6 todo, 0 failed. NO RED in the folder. The five expected
+fails of part 01 are marks the tip brings, by my read of the files that hold `it.fails` in that part: the
+three of O3332 above, one of O3477 (`entry-prop-sounds-of-three.test.ts`, the Reliquary Hart's plain form;
+its cure is my second head of lb247 (6), not this one) and one of O3344
+(`gargoyle-hound-chain-at-entry-key.test.ts`).
+
+NOT RUN: the whole `npm test` (T51); `tests/lands` and every stored ride; `tests/data` but the two files
+named above; the build; `node tools/skips.mjs --check` (no mark and no row is touched).
+
+
 ## J2: THE WARLORD'S ENTRY ASKS ITS CUE'S KEY BY THE BODY (lb240z (3)): THE MUSTER CASE AND ONE NEW CLAUSE RED FIRST, THEN THE CURE IN `warlord.ts` ALONE. NO LINE OF THE DATA, NONE OF THE CONTRACT, `role.ts` UNTOUCHED. NOT A MOVER BY KIND (STATED). (10:04 AM MT, Dec 13, 2026)
 
 Local line `agent/boss-entry-by-body`, two commits over the join 22f376ac318eda38a8ab9f81cb87cec67fa4857e
