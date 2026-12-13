@@ -53,7 +53,7 @@ const item = (over: Partial<WorldItem>): WorldItem => ({
 } as WorldItem);
 /** The cuts asked: a side cut of every arc the data names, each sense, and the cut all the way round (the evolved third cut). */
 const CUTS: Partial<WorldItem>[] = [
-  ...settingNumbers('w_greatsword_arc_deg').flatMap((a) => [{ arc: (a * DEG) / 2, facing: 1 }, { arc: (a * DEG) / 2, facing: -1 }]),
+  ...settingNumbers('w_greatsword_arc_deg').flatMap((a): Partial<WorldItem>[] => [{ arc: (a * DEG) / 2, facing: 1 }, { arc: (a * DEG) / 2, facing: -1 }]),
   { arc: (settingNumber('w_greatsword_arc_deg_evolved') * DEG) / 2, facing: 1 },
 ];
 /** Shares of the cut's life, its first and its last tick with them. */

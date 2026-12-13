@@ -37,7 +37,17 @@ export const SWING = {
   fadeTo: 0.45,
   /** The piece is laid twice: as paint at this share of its alpha (the silver body of FX4-1's slash, which keeps its own colour over any ground), then as light, added, at `glow`. Together they leave a body under the band to be seen (FX4-1: the slash is see-through but for its rim). */
   body: 0.75,
-  glow: 0.3,
+  /**
+   * The light's whole strength. PICK, working (ROW O2983 (a), the taming: the lead's fx174 (2) of Dec 13, 2026 and his fx181 of 8:45 AM MT, "you tame the
+   * crescents rise over the fill under Flashing on"; the plan names no strength of a cut's light: game-plan/GAME-PLAN-settings.md l.36 speaks of `reduced` and
+   * `off` alone): a third of what it was (0.3). With Flashing on the cut rises over its own paint under `reduced` by this share of its own light and by no more
+   * (flare.ts: the light laid at FLARE.share of it, the paint raised by the rest; tests/world/effects/greatsword-tame.test.ts). MEASURED at 0.3, the sword
+   * alone on the computer, the worst second: 0.825 of the safe area at blocks of 60 px, over the lead's WORKING bar of 0.8 (his figure; the plan names none);
+   * under `reduced` 0.495. What it reads at this figure: the record (work/reports/effects_painter.md, Dec 13, 2026). Under `reduced` and `off` no light is
+   * laid and the paint is not raised: nothing moves there. The holy wings name their own shares (mutations.ts, WINGS): not moved. To undo: 0.3 here and
+   * RISE_MOST of that test.
+   */
+  glow: 0.1,
   /** A sector wider than this share of a turn is a cut all the way round (the evolved third cut): the widest piece is carried round with the blade. */
   roundFrom: 0.75,
 } as const;
