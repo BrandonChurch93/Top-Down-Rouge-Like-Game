@@ -15,18 +15,18 @@ const ALPHAS = [0, 0.25, 0.5, 1];
 
 // The standing wall of a locked ring lies between the marks and the loose things (kit/REQUESTS.md R193;
 // ring-wall-over.test.ts): a place of its own between the two, the demo state's ring being locked.
-/** The order of the kinds in a picture: a body's status marks lie right after it, among the bodies (R62), and a solid that stands lies among them by its anchor (R93; solid-anchor.test.ts); the scene's own marks may lie among each other, the numbers are last. */
+/** The order of the kinds in a picture: a body's status marks lie right after it, among the bodies (R62), and a solid that stands lies among them by its anchor (R93; solid-anchor.test.ts); the scene's own marks may lie among each other, the numbers over them and under the shots (the lead's ruling of Dec 12, 2026, 10:37 PM MT, scene231). */
 const LAYER: Record<ItemKind, number> = {
   ground: 0, solid: 8, prop: 1, arena: 2, arenaWall: 3.5, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, status: 8, swing: 8, health: 9, rider: 10, shape: 11,
-  trace: 12, spark: 12, burst: 12, ring: 12, shot: 13, number: 14,
+  trace: 12, spark: 12, burst: 12, ring: 12, number: 13, shot: 14,
 };
 /**
  * The place of one item in that order: its kind's; but a gold cue of an elite (a ring of the look going or
- * coming) lies OVER the shots, where every other ring lies under them (the lead's ruling of Dec 12, 2026,
+ * coming) lies OVER the shots, the last of all, where every other ring lies under them (the lead's ruling of Dec 12, 2026,
  * 9:57 PM MT, scene228 (2)(i) and (ii); shot-over-shapes.test.ts holds the order by its own bed).
  */
 const GOLD_CUES: readonly string[] = [RING_GOING, RING_COMING];
-const layerOf = (it: DrawItem): number => (it.kind === 'ring' && GOLD_CUES.includes(it.look) ? (LAYER.shot + LAYER.number) / 2 : LAYER[it.kind]);
+const layerOf = (it: DrawItem): number => (it.kind === 'ring' && GOLD_CUES.includes(it.look) ? LAYER.shot + 1 : LAYER[it.kind]);
 
 /** The demo state shown to a model with all its events, the late ones too. */
 function shown(model: SceneModel, dev: { state: Parameters<SceneModel['tick']>[0]; events: SimEvent[]; late: SimEvent[] }): void {

@@ -115,7 +115,7 @@ describe('a foe\'s shot and the knight\'s weapons\' shapes', () => {
     }
   });
 
-  it('lists a shot after every trace, spark, burst and ring that is no gold cue, and before the gold cues and the numbers, wherever the sparks lie', () => {
+  it('lists a shot after every trace, spark, burst, number and ring that is no gold cue, and before the gold cues, wherever the sparks lie', () => {
     /** The effects of the ruling: a trace, a spark, a burst, and a ring that is no gold cue. */
     const GOLD: readonly string[] = [RING_GOING, RING_COMING];
     const effect = (it: DrawItem): boolean => it.kind === 'trace' || it.kind === 'spark' || it.kind === 'burst' || (it.kind === 'ring' && !GOLD.includes(it.look));
@@ -152,10 +152,13 @@ describe('a foe\'s shot and the knight\'s weapons\' shapes', () => {
           for (const kind of ['trace', 'spark', 'burst', 'number']) expect(list.some((it) => it.kind === kind), `${where}: a ${kind} is listed`).toBe(true);
           expect(list.some((it) => it.kind === 'ring' && it.look === RING_STONE_BOUNCE), `${where}: the stone's ring is listed`).toBe(true);
           expect(list.filter((it) => it.kind === 'ring' && it.look === RING_GOING).length, `${where}: the gold cue of the elite ${elite.id} going`).toBe(1);
-          // THE RULING: the shot after each effect; before every gold cue and every number.
+          // THE RULING: the shot after each effect and after every number (the lead's ruling of Dec 12, 2026, 10:37 PM MT, scene231: "the damage numbers are of the field and lie UNDER a
+          // foes missile, since a number over a shot hides a thing that can hurt; the gold cue of an elite stays
+          // over it"); before every gold cue.
           for (const [i, it] of list.entries()) {
             if (effect(it)) expect(i, `${where}: the ${it.kind} ${it.look} under the shot`).toBeLessThan(shotAt);
-            if (it.kind === 'number' || (it.kind === 'ring' && GOLD.includes(it.look))) expect(i, `${where}: the ${it.kind} ${it.look} over the shot`).toBeGreaterThan(shotAt);
+            if (it.kind === 'number') expect(i, `${where}: the number under the shot`).toBeLessThan(shotAt);
+            if (it.kind === 'ring' && GOLD.includes(it.look)) expect(i, `${where}: the ${it.kind} ${it.look} over the shot`).toBeGreaterThan(shotAt);
           }
           asked++;
         }
