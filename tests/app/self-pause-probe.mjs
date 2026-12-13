@@ -28,6 +28,10 @@ const RIDE_MS = Math.round(MINUTES * 60000);
 const [TITLE_MS, START_MS] = [60000, 120000];
 const [STALL_MS, NEAR_TICKS, FEW_PICTURES, BEFORE_MS] = [500, 6, 6, 2000];
 const [STEER_MS, STAND_MS, KEYS] = [2000, 30000, ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft']];
+// THE STAND WATCH (v3; floor reader 3's reading of 8:31 PM MT, Dec 12, and the lead's sp2 (3)): a hand, a chest or a prompt
+// over the ride holds the world's tick by rule, so a standing tick counts toward STAND_MS only while none of them stands
+// (state().run.overlay is null). Under one of them the probe waits without a limit of its own: the ride's length ends it.
+const watch = (grew, now, at) => (now.tick !== grew.tick || now.over !== null ? { tick: now.tick, at } : grew);
 const gpu = process.argv.includes('--gpu');
 const oneWindow = arg('window');
 const say = (s) => console.log(`self-pause-probe: ${s}`);
@@ -163,7 +167,7 @@ const report = ({ RIDE_MS, STALL_MS, NEAR_TICKS, FEW_PICTURES, BEFORE_MS }) => {
       overStall: over.length, overStallAt: over.slice(0, 12), selfPauses: lines.length, setItems: P.set.length, clonesCalled: P.clones, clonesOf1ms: P.clone.length,
       longTasks: P.long.length, longFrames: P.loaf.length, filesAnswered: P.res.filter(([, e]) => e >= from && e <= to).length, wrapFaults: P.wrapFaults, lists,
     },
-    screens: P.s.map(([t, id, tick]) => [Math.round(t - from), id, tick]).slice(0, 40),
+    screens: P.s.map(([t, id, tick]) => [Math.round(t - from), id, tick]), // v3: the list is not cut
     lessons: P.lessons.map(([t, n, tick]) => [Math.round(t - from), n, tick]),
     hands: P.hands.map(([t, tick]) => [Math.round(t - from), tick]),
   };
@@ -188,16 +192,20 @@ try {
     const began = Date.now();
     let grew = { tick: null, at: began };
     let stood = null;
+    let under = 0; // v3: the rounds of the steering in which a hand, a chest or a prompt stood
     for (let k = 0; Date.now() - began < RIDE_MS + 500; k++) {
       const key = KEYS[k % KEYS.length];
       await page.keyboard.down(key);
       await page.waitForTimeout(Math.max(0, Math.min(STEER_MS, RIDE_MS + 500 - (Date.now() - began))));
       await page.keyboard.up(key);
-      const now = await run(() => ({ id: window.game.screen().id, tick: window.game.state()?.clock.tick ?? null }));
-      if (now.tick !== grew.tick) grew = { tick: now.tick, at: Date.now() };
-      else if (Date.now() - grew.at >= STAND_MS) { stood = now; break; }
+      const now = await run(() => { const st = window.game.state(); return { id: window.game.screen().id, tick: st?.clock.tick ?? null, over: st?.run?.overlay?.kind ?? null }; });
+      const at = Date.now();
+      if (now.over !== null) under++;
+      grew = watch(grew, now, at);
+      if (at - grew.at >= STAND_MS) { stood = now; break; }
     }
     if (stood !== null) say(`${name}: THE RIDE STOOD: the tick did not grow in ${STAND_MS} ms: ${JSON.stringify(stood)}; this window is ended there after ${Date.now() - began} ms and not ridden again`);
+    say(`${name}: THE STAND WATCH: in ${under} round(s) of ${STEER_MS} ms a hand, a chest or a prompt stood over the ride and the standing tick was not counted`);
     const out = await run(report, { RIDE_MS, STALL_MS, NEAR_TICKS, FEW_PICTURES, BEFORE_MS });
     // What the page drew with, asked of a canvas of the probe's own AFTER the measure (the game's canvas is not touched).
     const card = await run(() => {
