@@ -43,15 +43,27 @@ interface Lock {
   tick: number;
 }
 
-/** A hit shape of a lane, measured along and across its lock: its rear and its front along, its reach across. */
+/**
+ * A hit shape of a lane, measured along and across its lock: its rear and its front along, its reach across.
+ * The shape is the card's rectangle (the keeper's row O778), read by its four corners, so that it is the same
+ * whichever of its sides the box's half vector lies along.
+ */
 function spanOf(h: Hazard, lock: Lock): { rear: number; front: number; side: number } {
-  if (h.shape.kind !== 'capsule') throw new Error(`the lane's shape is a ${h.shape.kind}`);
-  const { x0, y0, x1, y1, r } = h.shape;
-  const a0 = (x0 - lock.o.x) * lock.d.x + (y0 - lock.o.y) * lock.d.y;
-  const a1 = (x1 - lock.o.x) * lock.d.x + (y1 - lock.o.y) * lock.d.y;
-  const c0 = Math.abs((x0 - lock.o.x) * lock.d.y - (y0 - lock.o.y) * lock.d.x);
-  const c1 = Math.abs((x1 - lock.o.x) * lock.d.y - (y1 - lock.o.y) * lock.d.x);
-  return { rear: Math.min(a0, a1) - r, front: Math.max(a0, a1) + r, side: Math.max(c0, c1) + r };
+  if (h.shape.kind !== 'box') throw new Error(`the lane's shape is a ${h.shape.kind}`);
+  const { x, y, hx, hy, w } = h.shape;
+  const len = Math.hypot(hx, hy);
+  if (len === 0) throw new Error('the lane\'s box has no length');
+  const nx = (0 - hy) / len * w;
+  const ny = hx / len * w;
+  const along: number[] = [];
+  const across: number[] = [];
+  for (const [sx, sy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
+    const cx = x + sx * hx + sy * nx - lock.o.x;
+    const cy = y + sx * hy + sy * ny - lock.o.y;
+    along.push(cx * lock.d.x + cy * lock.d.y);
+    across.push(Math.abs(cx * lock.d.y - cy * lock.d.x));
+  }
+  return { rear: Math.min(...along), front: Math.max(...along), side: Math.max(...across) };
 }
 
 /** The Pack Flanker of the first land, set down where its lane card's "When" holds. */

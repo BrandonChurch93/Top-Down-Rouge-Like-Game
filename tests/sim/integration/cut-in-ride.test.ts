@@ -41,9 +41,11 @@
 //   l.133, "1.50 L long": through its strike the body goes along its locked bearing from that place, an
 //     even share of the lane's length a step, and never past the lane's end;
 //   l.133, "0.52 L wide", "0.52 L deep", "clipping its feet-side edge at the locked origin", "Hit": the
-//     one shape of a strike is a capsule of the card's class on the lane's line, never behind the origin,
-//     never past the lane's end, no wider than the card's width and as wide where it has the room, as deep
-//     as the card's depth where the origin leaves it, and its front goes forward step by step;
+//     one shape of a strike is the card's box (O778, ruled: a lane hurts as its card's rectangle; turned
+//     from the capsule by the enemies' builder on this file's owner's yes of Dec 10, 2026, 5:09 PM MT), of
+//     the card's class on the lane's line, never behind the origin, never past the lane's end, of the
+//     card's full width, as deep as the card's depth where the origin leaves it, and its front goes
+//     forward step by step;
 //   and the bed's guards find no fault.
 // WHAT IS COUNTED AS ACTIVE, my reading (pick; l.129 says "active" and names no first or last step): a
 // Cut-in is active from the first step of its wind-up to the last step of its recovery, as the Hook's "in
@@ -344,7 +346,7 @@ describe.each(RIDES)('the Cut-ins of the bed\'s first level beside a knight who 
     expect(said).toBe('');
   });
 
-  it('l.133, "0.52 L wide", "0.52 L deep", "clipping its feet-side edge at the locked origin", "Hit": the one shape of a strike is a capsule of the card\'s class on the lane\'s line, between the origin and the lane\'s end, of the card\'s width and depth where it has the room, and its front goes forward', () => {
+  it('l.133, "0.52 L wide", "0.52 L deep", "clipping its feet-side edge at the locked origin", "Hit": the one shape of a strike is the card\'s box, of the card\'s class on the lane\'s line, between the origin and the lane\'s end, of the card\'s width and depth where it has the room, and its front goes forward', () => {
     const said = firstSaid(struck.map((c) => {
       let before = NONE;
       for (const r of of(c, 'strike')) {
@@ -353,20 +355,29 @@ describe.each(RIDES)('the Cut-ins of the bed\'s first level beside a knight who 
         if (r.laid.length !== ONCE) return `${at}: ${r.laid.length} shapes`;
         const l = r.laid[NONE]!;
         const s = l.shape;
-        if (s.kind !== 'capsule') return `${at}: a ${s.kind}`;
+        if (s.kind !== 'box') return `${at}: a ${s.kind}`;
         if (l.card !== CUT || l.cls !== CLASS || l.phase !== 'live') return `${at}: the card ${String(l.card)}, the class ${l.cls}, the phase ${l.phase}`;
-        const [a0, c0] = lane(c, s.x0, s.y0);
-        const [a1, c1] = lane(c, s.x1, s.y1);
-        if (Math.abs(c0) > ROOM || Math.abs(c1) > ROOM || a1 < a0 - ROOM) return `${at}: the capsule's ends lie ${c0} and ${c1} L off the line, ${a0} and ${a1} L along it`;
-        const rear = a0 - s.r;
-        const front = a1 + s.r;
+        // The box's four corners, along the lane and across it: its middle, its half length as a vector
+        // and its half width square to that (the contract's BoxShape; whichever side the half length lies on).
+        const half = Math.sqrt(s.hx * s.hx + s.hy * s.hy);
+        if (!(half > NONE)) return `${at}: a box of no length`;
+        const nx = (-s.hy / half) * s.w;
+        const ny = (s.hx / half) * s.w;
+        const corners = [lane(c, s.x + s.hx + nx, s.y + s.hy + ny), lane(c, s.x + s.hx - nx, s.y + s.hy - ny), lane(c, s.x - s.hx + nx, s.y - s.hy + ny), lane(c, s.x - s.hx - nx, s.y - s.hy - ny)];
+        const alongs = corners.map(([a]) => a);
+        const sides = corners.map(([, b]) => b);
+        const rear = Math.min(...alongs);
+        const front = Math.max(...alongs);
+        const left = Math.min(...sides);
+        const right = Math.max(...sides);
+        if (Math.abs(left + right) > ROOM) return `${at}: the box's sides lie ${left} and ${right} L off the line`;
         const long = front - rear;
         if (rear < -ROOM) return `${at}: the shape reaches ${-rear} L behind the origin`;
         if (front > REACH + ROOM) return `${at}: the shape reaches ${front} L along a lane of ${REACH} L`;
         if (front <= before) return `${at}: the front stands at ${front} L, where it stood at ${before} L`;
         before = front;
-        const wide = s.r * TWO;
-        if (wide > WIDTH + ROOM || Math.abs(wide - Math.min(WIDTH, long)) > ROOM) return `${at}: the shape is ${wide} L wide and ${long} L long, the card's width is ${WIDTH} L`;
+        const wide = right - left;
+        if (Math.abs(wide - WIDTH) > ROOM) return `${at}: the shape is ${wide} L wide and ${long} L long, the card's width is ${WIDTH} L`;
         if (long < Math.min(DEPTH, front) - ROOM || long > Math.max(DEPTH, STRIDE) + ROOM) return `${at}: the shape is ${long} L deep with its front at ${front} L, the card's depth is ${DEPTH} L`;
       }
       return '';

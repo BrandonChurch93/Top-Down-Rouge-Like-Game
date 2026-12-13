@@ -1,5 +1,1048 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 181: A MOVER (BY BOTH SIDES UNDER IT; THE MERGE ITSELF CHANGES NO LINE OF THE GAME). THE ONE HEAD OF THE LEAD'S bb100. EVERY RED ON IT BY FILE AND LINE, EACH WITH ITS OWNER AND ITS CURE. AND THE WORD OF J 179 SET RIGHT
+
+WRITTEN 12:02 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-one`. THE MERGE: 3ffd464d, of
+9183923522cc (`agent/boss_builder-o3143-enemies`, J 179: O3143's head with the enemies' builder's f80c9c4a)
+with 400f863a (`agent/boss_builder-entry-keys-all`, J 180: the data's a8b88a02 and my eleven senders of
+O3351). A merge on my seat, never a rebase, never forced. Over main e6621f0f; not joined with the eighth
+main 02dfdff0. The lead's bb100: "ONE head of yours ... by a merge on your seat".
+
+THE KNOT, ONE: this file. Mended by hand: J 180, J 179, J 178 and on, newest on top; both sides whole, no
+line taken. No other file knotted. `src/sim/boss/index.ts` was joined by git into a third blob (both sides'
+lines, no clash). The eight made data files and six more are 400f863a's blobs whole. tsc after the merge:
+0 lines.
+
+FILES OF ANOTHER HAND: none new by the merge. Under it, as J 179 and J 180 name them, each with its owner's
+yes: `tests/tools/skips.list.ts` (the tools builder's) and `tests/sound/owed.json` (the sounds', seat the
+core maths builder). HIS TERM for owed.json: at the join that holds every sender the file is made anew by
+its own road (`SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`) and must come out the same.
+
+THE RIDES ON 3ffd464d, each alone, niced:
+- (a) `tests/sim/boss` whole, 460 files: 455 passed, 5 skipped, 0 failed; 7,740 tests passed. Exit 0.
+- (b) `tests/sim/enemies` and `tests/sim/director` whole, 324 files: 324 passed; 7,688 tests passed. Exit 0.
+- (c) `tests/sim/integration` whole, 131 files: 127 passed, 4 failed; 19 tests red. Exit 1.
+- (d) `tests/lands` whole, 123 files: 119 passed, 4 failed; 11 tests red. Exit 1.
+- (e) `tests/sound/owed.test.ts`, `tests/data/sound-triggers.test.ts`, `tests/data/cue-entry-keys.test.ts`:
+  2 passed, 1 failed; 1 test red. Exit 1. `node tools/skips.mjs --check`: PASS.
+Lowest free disk in the rides: 2,236 MB.
+
+EVERY RED, 31 tests in 9 files. None is new by this merge and none comes from my senders or my O3143:
+1. `tests/sim/integration/ram-ride.test.ts`, 13 (l.478 four times, l.518 four times, l.537 four times,
+   l.598 once). The enemies' line. CURE: the contract builder's 2dbc0ff6 (STATED by him and by the enemies'
+   builder).
+2. `tests/sim/integration/stub-beside-real.test.ts` l.1573, 2: the doors `rot` (weapons, 0fb756f0) and
+   `committed` (boss, 04b2966a) are not named in the test's list. The enemies' line. CURE: 2dbc0ff6 (STATED).
+3. `tests/sim/integration/chain-collar-lash-ride.test.ts` l.277, 1. The enemies' line. CURE: 2dbc0ff6
+   (STATED).
+4. `tests/sim/integration/run-clear.test.ts` l.78, l.91, l.99, 3: the ride of seed 20261237 ends by death.
+   The enemies' line. CURE: none in hand; the lead's bb103: a seed found anew on the cut of the ninth, by
+   the contract builder.
+5. `tests/lands/la5/twin-second-lane.test.ts` l.218 and l.255 (thrown at `tests/lands/la5/boss-cards.ts`
+   l.1243), 2. The enemies' line. CAUSE as the enemies' builder measured it: his movers turn the steered
+   ride, a pillar cuts the second lane, and the file's `laneLine` reads a box shorter than wide as running
+   across; no fault of the game read. CURE: maybe the lords' builder's 2bb03f85; UNKNOWN whether it holds
+   this file.
+6. `tests/lands/la5/giants-added-move.test.ts` l.97, 1: the file's kiter dies before the fight. The
+   enemies' line. CURE: the lords' builder's 752eeb1b (STATED by the enemies' builder).
+7. `tests/lands/la7/huntsman-snap.test.ts` l.412, 1. The enemies' line. CURE: floor reader 5's a396b1f9
+   with the enemies' builder's 42a8b133 atop (STATED by him).
+8. `tests/lands/la7/entry-key-sounds.test.ts` l.259, 7: B292, B293, B294, B315, B322, B323, B430. The
+   roles' builder's seven. B340 and B612, mine, are green here.
+9. `tests/sound/owed.test.ts` l.344, 1, by six lines: B283, B292, B293, B315, B323, B430. Not mine: B283
+   is Land 7's (179d7086), the five others the roles' builder's.
+
+HOW THEY WERE PLACED. Reds 1 to 4: by the enemies' builder's record (red with the same lines on d57f43a1,
+an ancestor of f80c9c4a, Dec 11) and the contract builder's; STATED, not ridden by me on a parent. Reds 5
+to 7: BY MEASURE. The three files alone on 815ef2e9 (O3143 without the enemies' line): 3 of 3 files, 56 of
+56 tests, green. The same on 91839235: 4 red, the same lines and the same figures to the last digit as on
+this head. They were green on 400f863a this morning (J 180). Reds 8 and 9: as on 400f863a (J 180).
+
+THE WORD OF J 179 SET RIGHT. J 179 says of 91839235 that 22 tests are red and none is new. That spoke of a
+list of 94 files I rode there, not of whole folders. `tests/sim/integration` whole and `tests/lands` whole
+were not ridden on it. Reds 2 to 7 above (10 tests in 6 files) stand on 91839235 too (5 to 7 by measure, 2
+to 4 by the owners' records) and were not said. My fault, named to the lead at 10:58 AM and 11:54 AM.
+
+NOT RUN on this head: the whole `npm test`; `tests/world`, `tests/app`, `tests/ui`, `tests/scenes`,
+`tests/tools`, `tests/sim/contract`, the rest of `tests/data` and `tests/sound`; the stored rides are not
+made anew; no build, no page. One view alone (the tree's own); no row turned on disk.
+
+THE LEAD'S RULE FOR IT (bb99, bb103): this head comes into a round only with its reds cured in the same
+round. THE UNDO: the head is one merge; its two parents stand at origin under their own names.
+
+## J 180: A MOVER (BY THE DATA UNDER IT AND BY MY ELEVEN SENDERS). THE KEEPER'S ROW O3351: THE ENTRY SOUNDS OF THE FRAME'S BODIES OF EVERY LAND ARE SAID ON THEIR KEYS. AND ONE LINE OF J 179 SET RIGHT
+
+WRITTEN 9:15 AM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-entry-keys-all`, over 18dd98e9
+(J 178, the red test). J 179 does not lie on this line: it is on `agent/boss_builder-o3143-enemies`.
+
+THE RULINGS: the lead's bb97 (c) (6:11 AM): each row is held to its own words in the plan; where the row
+names a key of the entry the sound is heard on the first step of that key and the data is cured, the data's
+builder adding the pairing and the key and I the one line in `sayEntryKeys`, the failing test first, a row at
+a time, Land by Land. bb98 (6:20 AM): `game-plan/SOUND.md` l.150 is the plan's own word and governs ("A prop
+that a card's Entry line draws sounds at entry, with its key pose, whether or not the same sound is a tell
+later"), so the seven rows that are a tell besides are cured too, the tell's pairing kept, ON ONE TERM: this
+record names the line of the card whose Entry draws that prop at that key.
+
+THE DATA'S HALF: the data's builder's ONE sha a8b88a025e6f547cdc54a077d78eabf3b9bdb804
+(`agent/pipeline_builder-o3351-entry-keys`), joined here as c42f2ded (no knot: my side had changed none of
+his 13 paths). The keys ride with THAT head: `views.cueNumbers` `entryKey` under each cue's id, read by him
+from the map `game-plan/sound/coverage.tsv` and the rows' own words. On main the map's keys are not in the
+data (the lead's bb98).
+
+MY HALF, a row a commit, each one name and one line of `sayEntryKeys` (`src/sim/boss/index.ts`), each said to
+the body the data pairs it with and to no other (`sayMoment`), on the first tick of its key counted from the
+tick the ring locks (`entryKeyBegins`). THE CARD'S ENTRY LINE of each (game-plan/boss-cards):
+- 94293942, B563, Giant Bog Drowned (LA3), `wet hook rasp`, key 1: LA3-blighted-mire.md l.189, "entry, hook
+  noses out".
+- 5a0acb65, B122, Drowned Colossus (LA3), `bell lip rasp`, key 2: LA3-blighted-mire.md l.18, "bell lip rises
+  side-on".
+- ee27e51b, B696, Giant Snow Stalker (LA5), its entry sound, key 2: LA5-frostpeak-pass.md l.189, "2. Drops
+  into a wide four-paw braking crouch, snow spraying ahead"; the row's own words: "Nothing plays on the bound
+  of key 1". It was asked a key early (on the lock's tick); now on its key.
+- 11573cee, B219, Avalanche Ettin (LA5), `twin-voice frost roar`, key 3: LA5-frostpeak-pass.md l.14, "3. ...
+  both heads roaring"; the row's own words: "Entry pose 3".
+- 4d1b0eaf, B246, Giant Glacial Ram (LA5), `Heavy cloven-hoof stomp`, key 1: LA5-frostpeak-pass.md l.203, "1.
+  Stomps out of the snowdrift".
+- 94706557, B275, Giant Iron Juggernaut (LA6), `Heavy iron-greave stomp`, key 1: LA6-ashen-citadel.md l.202,
+  "1. Stomps into the ring".
+- 511b2374, B613, Giant Blackthorn Knight (LA7), `glaive_swing`, key 3: LA7-gloaming-glade.md l.235, "3, it
+  raises the glaive upright". THE ROW OF THE SOUND LIST READS UNKNOWN ("no attack on the card swings the
+  glaive. It moves only at Entry key 3 ... and Death key 1"). It is built as A WORKING PICK OF THE LEAD'S
+  (bb97 (d), his ruling of 6:11 AM MT Dec 12), marked, for the first listening stop; the plan's file is not
+  touched. TO UNDO: the name `GLAIVE_RISES` and its line, and the data's key and pairing of B613.
+- ef881070, B353, Gold-Seam Titan (LA8), `titan_grind_step`, key 2: LA8-dawnreach-terrace.md l.42, "2, the
+  Titan steps through, the floor inlay flaring under its foot"; the map, coverage.tsv l.1675. It was asked a
+  key early; now on its key.
+- 7bfc0210, B414, Giant Brazen Eye-Wheel (LA8), `eyewheel_spin_up`, key 2: LA8-dawnreach-terrace.md l.227,
+  "2, it spins in place, sparks flying".
+- 0718ae6c, B417, Giant Brazen Eye-Wheel (LA8), `rim_sparks`, key 2: the same line l.227, "sparks flying".
+- 8fea775a, B420, Giant Dawn Lancer (LA8), `lancer_stamp`, key 2: LA8-dawnreach-terrace.md l.240, "2, it
+  stamps to attention".
+NO ROW STAYED OUT: every one of the eleven has a line of its card's Entry that draws the prop or the move.
+TO UNDO a row: its name and its line in `sayEntryKeys` (and the data's key and pairing, the data's builder's).
+
+TWO COMMITS MORE:
+- 8d26ec65, NO MOVER: `tests/sound/owed.json` (the sounds' file, the core maths builder's seat) falls by one
+  line BY HAND: the entry "LA7 Giant Blackthorn Knight" with its one line B613, three lines of the file. The
+  list's own rule (a line goes out in the rev that brings its sender); the file's tool cannot write on this
+  head (it refuses while six lines not mine are silent). HIS YES 8:33 AM, the lead's in bb102. HIS TERM: at
+  the join that holds every sender the file is made anew by its own road (SOUND_OWED_WRITE=1) and must come
+  out the same.
+- 2e09ffb7, NO MOVER, a comment alone: my test's head says it is cured since.
+
+THE FAILING TEST FIRST: `tests/sim/boss/frame-entry-key-sounds-every-land.test.ts` (18dd98e9) on the join
+c42f2ded, before any sender: 11 failed of 21 (the ten of J 178 and B613, a row of the file since the data
+names its key). After each sender, one run each: 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0 failed; the row of that
+commit green in that run.
+
+MEASURED (my 11 lines, md5 4b213b9f453cd5e726ddcdc5e7538950; lowest free disk 2,260 MB), each run alone, niced:
+- `tsc --noEmit`: exit 0 after the join, and alone before each of the eleven commits and before 2e09ffb7 (13
+  runs; each log's 1 line is my wrapper's `ENDED 0`; tsc wrote none).
+- On 8fea775a (the eleven senders): `tests/sim/boss` whole: 442 files, 437 passed, 5 skipped whole, 0 failed;
+  7,528 tests passed, 139 skipped, 7 todo; exit 0. `tests/sim/boss/beats.test.ts` 38 of 38,
+  `tests/data/sound-triggers.test.ts` 41 of 41, `tests/data/cue-entry-keys.test.ts` 4 of 4,
+  `tests/sim/boss/giant-entry-key-sounds-first-land.test.ts` 5 of 5.
+- On 8d26ec65: `tests/sound/owed.test.ts` alone: 132 passed, 1 failed of 133. l.362 GREEN (it was red on
+  8fea775a by B613 alone). l.344 RED BY SIX LINES, NONE MINE AND NONE OF THIS ROW: B283 (Briar Boggart; cured
+  by Land 7's 179d7086, STATED, not under this head) and B292, B293 (Lantern Courtier), B315 (Death's-Head
+  Moth), B323 (Hollow Herald), B430 (Hob Horse-Thief), the roles' builder's. The ten lines of O3351 that the
+  data's head added at l.344 are gone.
+- On 8d26ec65: the Lands' tests of Lands 3, 5, 6, 7, 8 (`tests/lands/la3 la5 la6 la7 la8`): 71 files, 70
+  passed, 1 failed; 1,813 tests passed, 7 failed; exit 1. THE SEVEN RED, ALL OF
+  `tests/lands/la7/entry-key-sounds.test.ts` l.259 (16 tests there), THE ROLES' BUILDER'S ENTRIES, NONE MINE:
+  B292, B293, B294 (Lantern Courtier), B315 (Death's-Head Moth), B322, B323 (Hollow Herald), B430 (Hob
+  Horse-Thief). The lead's bb100: six said on their keys by the roles' builder's f9abfc1c (STATED by him, not
+  measured by me); B322 ruled in br210.
+- On 2e09ffb7: my test alone, 21 of 21.
+
+THE STORED RIDES OF THE LANDS (the data's builder, 7:24 AM: 11 stored rides of Lands 2 to 8 name each cue
+once; "if your join moves one, say so"): the files `tests/lands/la*/rides/*.md` that name these cues hold counts of askings
+by cue. I FOUND NO TEST THAT COMPARES THEM (none of the 71 files above failed on one); they move only when
+their own writers write them anew, and then the counts of these cues may differ (an asking more an entry;
+NOT MEASURED). NOT WRITTEN ANEW BY ME: they are not my files.
+
+NOT RUN: `tests/app`, `tests/capture`, `tests/sim` outside `tests/sim/boss`, the Lands' tests of Lands 1, 2
+and 4, the whole list, the build. NOT LAID on this head and so not ridden:
+`tests/sim/boss/entry-key-sounds-ride.test.ts` (the roles' builder's, on his heads).
+
+J 179'S LINE SET RIGHT (a fault of my words, named to the lead 8:14 AM; no amend): J 179 l.47 and my mails of
+8:05 and 8:08 said of the join 7527523c "9 of `tests/lands/la7/entry-key-sounds.test.ts`: the nine entry keys
+that are not mine". THAT IS WRONG. Read again in that run's log: SEVEN are the roles' builder's (B292, B293,
+B294, B315, B322, B323, B430) and TWO ARE MINE: B340 (Giant Redcap Cutthroat, `sickle_whet`) and B612 (Giant
+Blackthorn Knight, `slab_shield_thud`), cured in J 177 on ddcad76a, which lies under THIS head and not under
+the join's. "None new by the join" stands: the same nine were red on 815ef2e9. The lead's bb99 and bb100:
+that head comes into a round only with its red cured in the same round; ONE head of mine is to be made by a
+merge of that head with this one.
+
+FILES OF ANOTHER HAND IN THESE COMMITS: `tests/sound/owed.json` (the sounds', his YES in hand before the
+commit). By the join, the data's 13 paths as he made them.
+
+OWED, not in this head: B447, the Drowned Colossus's stone wade on Entry key 1 (the lead's bb101 and bb102):
+a head after the ONE head, the data's line first (his pick: a second number `stoneWadeEntryKey` under B447),
+my failing test first. The map's sounds without a row of the card's own name stay out until a row names them.
+
+## J 179: A MOVER (BY BOTH SIDES UNDER IT; THE JOIN'S OWN HAND MOVES NO RIDE OF THE GAME): THE ENEMIES' BUILDER'S f80c9c4a JOINED INTO ROW O3143'S HEAD, BY THE LEAD'S bb97 (a)
+
+WRITTEN 8:03 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3143-enemies, this
+report's commit, ONE commit over the join 7527523cfb184510d6cdc4f3f460b60f63cdc5c6, whose two parents are
+815ef2e977ba19eb83f1b1d3f7f49311a6eeb827 (agent/boss_builder-o3143, J 174) and
+f80c9c4adfba2416172c4527c3b2557b47aa7e68 (agent/enemies-overmain, the enemies' builder's; 146 over main).
+Main e6621f0fdf6f2c4562263d43346b18fddb1ead77 lies under both; the join is 230 over main, 0 behind. By the
+lead's bb97 (a) of 6:11 AM ("you make it on your seat on the probers line: mend the two knots ... tsc, the
+rides, ONE head; the enemies builder reads the join and says yes in one line before it is named to me") and
+the prober's line of 6:16 AM. Never rebased, never forced. The join's tree:
+a67a354c0c79bfbad04256fd04611e7a76552b35. The numbers J 175 to J 178 are records of my other heads
+(agent/boss_builder-o3332, agent/boss_builder-entry-keys-all) and do not lie under this one.
+
+A MOVER, SAID PLAINLY: my side holds O3219's cure (J 163, J 173) and the enemies' side holds his movers (his
+record, work/reports/enemies_builder.md); against main the head moves what each of them moves. What the
+join's own hand changed is two test files (below) and nothing of src.
+
+TWO FILES KNOTTED, each mended by hand as the lead's words say; no third path touched by hand (the join's
+tree against my merge-tree read of 4:33 AM, af48e587: those two paths apart and no other):
+- `tests/tools/skips.list.ts`, 1 knot: both blocks of comment whole, mine first, then the enemies'
+  builder's (numstat 26/3 against my side, 15/0 against his; the 3 lines gone from my side are three rows his
+  side took out). No row written by hand. `node tools/skips.mjs --check`: PASS, 169 rows.
+- `tests/sim/boss/wayout-real-reader.test.ts`, 2 knots: my side's shape stands (the Reave on its stored bed,
+  J 143; one seed for the Muster's ride); his side's two seeds (`REAVE_SEEDS_ON`, `MUSTER_SEEDS_ON`, found by
+  me over his f6d80445, J 131) are not kept (numstat 7/1 against my side, 90/34 against his).
+  THE MUSTER'S SEED FOUND ANEW BY ONE SCAN (6:20 to 6:29 AM, by the files' stamps; a copy of the file with the
+  seed read from the shell, the Muster's clause alone, laid untracked and taken out again by `mv`): the 30
+  seeds from the bed's first, each ridden beside its twin on the joined tree, every line of the clause asked.
+  THE CLAUSE HOLDS WHOLE AT 0, 5, 8, 10, 14, 16, 19 and 25 on (8 of 30). At 1 and 3 on the two first differ on
+  a Call, not a Muster Line; at the other 20 the two never differ in the fight (among them 18 on, my side's,
+  and 6 on, his). `MUSTER_SEEDS_ON` is 5.
+  PICK (mine, rule 24): 5 on, the first that holds after the bed's own seed. THE UNDO: any other of the
+  eight, one number of the test. No clause moved.
+THE FOUR OTHER FILES BOTH SIDES CHANGED were joined by git and are untouched by hand: `src/sim/boss/index.ts`,
+`src/sim/boss/runner.ts`, `src/sim/boss/warlord.ts`, `tests/lands/la2/level-1-kiter.test.ts` (his eight seeds
+and my 8 lines of O3143 both whole).
+
+MEASURED on the join (my 11 lines, md5 4b213b9f; lowest free disk 2,275 MB), each run alone, niced:
+- `npx tsc --noEmit -p .` on the mended tree before the commit: exit 0, no line written.
+- `tests/sim/boss/wayout-real-reader.test.ts`: 2 of 2.
+- THE WHOLE OF `tests/sim/boss` (458 files): 453 passed, 5 skipped whole, 0 failed; 7,714 tests passed, 139
+  skipped, 7 todo.
+- THE 94 OTHER TEST FILES EITHER SIDE CHANGED (every test file that differs between the join and one of its
+  parents, outside tests/sim/boss): the run read 92 and left the two kiter files of Land 2 unreported, so I
+  rode those two alone after it. 92: 90 passed, 2 failed; 1,622 tests passed, 22 failed, 2 expected fail.
+  THE 22 RED LINES, NONE NEW BY THE JOIN:
+    9 of `tests/lands/la7/entry-key-sounds.test.ts`: the nine entry keys that are not mine, as on 815ef2e9
+      (J 172 to J 174).
+    13 of `tests/sim/integration/ram-ride.test.ts`: red on f80c9c4a itself by the enemies' builder's own
+      record (STATED by him, l.935 of his report: "the test reads a lane's hurt as a capsule; on this line a
+      lane hurts by its card's rectangle (O778, O2670). The contract builder's turn, 2dbc0ff6"). The file
+      lies on his side alone and the join changed no file it loads but mine of src/sim/boss and the sound
+      data; NOT MEASURED by me on f80c9c4a alone (I hold one tree).
+  The two kiter files alone: `tests/lands/la2/level-7-kiter.test.ts` 74 of 74,
+  `tests/lands/la2/level-1-kiter.test.ts` 116 of 116 (the eight seeds).
+- `node tools/skips.mjs --check`: PASS.
+NOT RUN: the other folders of tests (tests/sim/enemies beyond the 54 files a side changed, tests/sim/contract
+beyond 2, tests/app, tests/capture and the stored rides, which move by the two sides' movers and are the
+round's to renew); `node pipeline/data.mjs --check` (my tree does not lay research/round7/compose); the
+whole `npm test`.
+
+NEXT TO THIS, NOT IN THIS HEAD: the enemies' builder's word of 4:25 AM that my turn of O3219 is to be laid
+over `tests/lands/la2/level-1-kiter.test.ts`: it is, by git (my 8 lines stand in his file of eight seeds).
+
+### FILES OF ANOTHER HAND
+
+None changed by my hand. `tests/tools/skips.list.ts` is the tools' file that every seat writes its own block
+in; I wrote no row, only kept both blocks. The enemies' builder's files came in by the join, as he made them.
+
+## J 178: NO MOVER, A TEST ALONE, RED ON PURPOSE, NO CURE. THE ENTRY SOUNDS OF THE FRAME'S BODIES OF EVERY LAND: TEN ROWS ARE NOT ASKED ON THEIR ENTRY KEY
+
+WRITTEN 5:52 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-entry-keys-all, this
+report's commit, two over ddcad76a3237650a3876b675b04728a982c63ba2 (agent/boss_builder-o3332, J 177). MY PICK
+by rule 24, said to the lead at 5:47 AM; TO UNDO: the head is not joined. It rides in no round by itself.
+
+- THE COMMIT: b00a054f50b29ceca6edd7647cdefb2a990baf47, ONE path, new, in my folder:
+  `tests/sim/boss/frame-entry-key-sounds-every-land.test.ts`. No file of src touched.
+- WHAT IT HOLDS: every fight of every land the frame plays itself (`kindOf`: a giant or a Breaker); of each
+  card, the rows of the sound list of its own name for which the data names an entry key or the map
+  (game-plan/sound/coverage.tsv) writes "<sound> at entry key <n>" on its line; each asked once in the
+  entry, on the first tick of its key, both seeds of the bed.
+- MEASURED (one run, alone, niced, --fsModuleCache=false): 18 rows of 14 cards in 26 fights, 52 rides. 20
+  tests: 10 passed, 10 failed, exit 1. (A), (B) green. GREEN ROWS: B064, B065, B071 (land 1), B340, B345,
+  B346, B612 (land 7), B415 (the Giant Brazen Eye-Wheel's eyewheel_roll, key 1).
+- THE TEN RED, in every ride of each.
+  Asked on NO tick of the entry: B563 Giant Bog Drowned, wet hook rasp, key 1; B122 Drowned Colossus, bell
+  lip rasp, key 2; B219 Avalanche Ettin, twin-voice frost roar, key 3; B246 Giant Glacial Ram, Heavy
+  cloven-hoof stomp, key 1; B275 Giant Iron Juggernaut, Heavy iron-greave stomp, key 1; B414
+  eyewheel_spin_up and B417 rim_sparks of the Giant Brazen Eye-Wheel, key 2; B420 Giant Dawn Lancer,
+  lancer_stamp, key 2.
+  Asked A KEY EARLY, on the lock's tick, for key 2: B696 Giant Snow Stalker's entry sound; B353 Gold-Seam
+  Titan, titan_grind_step.
+- NOT HELD (the map's sound has no row of the card's own name): the Giant Gargoyle Hound's chain_clatter
+  (the lead's bb96), the Drowned Colossus's stone wade, the Giant Frost Draugr's heavy snow crunch, the
+  Avalanche Ettin's Heavy snow crunch footsteps.
+- `tsc --noEmit` exit 0 before the commit. `node tools/skips.mjs --check` PASS. No other file ridden for
+  this record; the whole `npm test` NOT RUN.
+- A FAULT OF MY OWN IN THE FIRST RUN, mended before the commit: the test read a row's own words of a key
+  by their capitals alone and so failed (A) on B696 ("entry key 2"); the letters' case is set aside now,
+  and a key the data alone names (B219, "Entry pose 3") stands by the data.
+- THE READ OF 4:26 TO 4:34 AM (no commit, no join): the enemies' builder's f80c9c4a against my 815ef2e9 by
+  merge-tree: the kiter file merges without a knot; two knots, tests/sim/boss/wayout-real-reader.test.ts
+  (the seeds) and tests/tools/skips.list.ts (words). A FAULT OF MINE THERE, said at 4:32 AM to the prober
+  and the lead: one `git cat-file --batch-check` typed without GIT_NO_LAZY_FETCH=1 drew four small packs
+  unasked (164,803 B); killed at once, nothing removed.
+
+FILES OF ANOTHER HAND: none changed. The test loads tests/lands/la7/elite-ride.ts (`begin`, `hands`), by its
+owner's word of 3:27 AM.
+
+## J 177: THE ENTRY SOUNDS OF THE FIRST LAND'S GIANTS (THE KEEPER'S ROW O3332) AND OF TWO GIANTS OF LAND 7 (B340, B612, THE LEAD'S bb95 (2)): CURED. MY COMMIT NO MOVER; THE HEAD CARRIES THE DATA'S, WHICH MOVES MANIFEST
+
+WRITTEN 4:15 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3332, this
+report's commit, over my cure ebb27a1b2f4a3c7e0d983e1b9976269cd7fe619f, over the join
+01950c20670b9022cb8d2b27b1ee64574432fb16, whose two parents are my b726705be41423faf93d4dcbd18a858de26fdc8e
+(J 176) and the data's builder's 41f2e014792aea446e9d07bce519e44d56923809
+(agent/pipeline_builder-o3332-giant-entry, two commits over his 38b6dba3649200a77877b2d4fe0b33dc0599d59a).
+The join clashed nowhere (tree fe025fcf, as the merge-tree read); MANIFEST came whole from his side. Never
+rebased, never forced.
+
+THE CURE, in two halves. THE DATA'S (41f2e014, not mine): B064, B065, B071 paired ALSO with a moment of the
+body's own id, the attack's beat kept; entry key 2 named for B065 and B071 (B064 held 3); B340 and B612 a
+moment of their own id IN THE PLACE of the ring's lock. MINE (ebb27a1b, `src/sim/boss/index.ts`): five named
+cues (`CLEAVER`, `SNORT`, `HOUND_LANDS`, `WHET`, `SLAB`) and one line each in `sayEntryKeys`; each is said on
+the first tick of its own entry key, counted from the tick the ring locks, to the body the data keys it to
+and to no other (`sayMoment`). The beat of an attack stays the looking's (beats.ts).
+
+MY PICK OF THE COUNT (the lead's bb95 (2): "your pick of the count"): the same as every other entry key
+(`entryKeyBegins`): key n begins (n - 1) holds of `boss_entry_key_s` after the lock's tick. TO UNDO: another
+reader in the five lines.
+
+MEASURED, niced, one at a time (list 11 lines, md5 4b213b9f453cd5e726ddcdc5e7538950):
+- RED on the join 01950c20: `tests/sim/boss/giant-entry-key-sounds-first-land.test.ts` 3 failed of 5 (B064,
+  B065, B071, both runs of the bed); `tests/lands/la7/entry-key-sounds.test.ts` 9 failed of 15, (C) B340 and
+  (C) B612 among them; `tests/sound/owed.test.ts` l.344 names 11 lines without a sender.
+- GREEN at ebb27a1b: my file 5 of 5; (C) B340 and (C) B612 green; `tests/sim/boss/beats.test.ts` 38 of 38;
+  `tests/data/sound-triggers.test.ts` 30 of 30; `tests/data/cue-entry-keys.test.ts` 4 of 4.
+- `tests/sound/owed.test.ts` l.344 AT THIS HEAD: 6 LINES, none mine: B283 (as before; cured by Land 7's
+  179d7086, not under this head) and five that came with the data's 38b6dba3, whose senders are the roles'
+  builder's and not under this head: B292, B293 (Lantern Courtier), B315 (Death's-Head Moth), B323 (Hollow
+  Herald), B430 (Hob Horse-Thief).
+- THE WIDER LIST, 97 files: 93 passed, 3 failed, 1 skipped; 2,438 tests passed, 10 failed. THE 10, none
+  mine: seven of Land 7's file (B292, B293, B294, B315, B322, B323, B430: the roles' `entry`), two of
+  `tests/sound/pairing.test.ts` (B283), the one of `owed.test.ts` above. They were 12 before: B340 and B612
+  are gone.
+- `tsc --noEmit` exit 0 on the join and before my commit. `node tools/skips.mjs --check` PASS.
+- NOT RUN: tests/app/small-bar-ride.test.ts (of the stored kind on a line that moves the data's hash, the
+  prober's rule (D)); tests/ui/carry.test.ts, tests/ui/carried-blanks.test.ts (my lines lack what they
+  read); `node pipeline/data.mjs --check` (the same); the whole `npm test`.
+
+NO MOVER, MY COMMIT, BY READING, NOT BY A STORED RIDE: `sayMoment` emits an event and nothing else; no field
+of the state is written and no number drawn (as J 167, J 172). THE HEAD carries the data's 41f2e014, which
+moves MANIFEST (his word): stored rides are of another data set on it.
+
+NOT HERE: the Gargoyle Hound's `chain_clatter` (family B429 `chain_body`): the lead's bb96, a row of its own
+with the keeper (one cue holds one entry key today; the family has two). The second place B612's row names:
+a proposal, not built.
+
+FILES OF ANOTHER HAND: none changed by me. The data's paths came by the join, as he wrote them.
+
+## J 176: NO MOVER, A COMMENT ALONE. THE UNWRITTEN PICK OF callMarks IS NAMED (THE LEAD'S bb95 (4))
+
+WRITTEN 3:40 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3332, this
+report's commit, two over 17e59606523793bac38b8977f67989a9f93d134f (J 175).
+
+- THE COMMIT: 2985d34a6c19bf5dd158a700c5c5e5e3311ed5f5, src/sim/boss/index.ts, four lines of words over
+  `callMarks`, no line of code. THE PICK IT NAMES: at each step out from a mark's point, the side the angle
+  grows to is tried first, then the other (`[m, -m]`). No word of the plan names a side. TO UNDO: `[-m, m]`.
+- WHO FOUND IT: the roles' builder (3:10 AM), whose test tests/sim/boss/giant-sweep-call-marks.test.ts stands
+  in my folder on his head agent/boss-2-rows under my folder's terms. MY PICK OF THE PLACE (the lead left it
+  to me): this head, since it holds the file and is my next to push.
+- PROVEN: tsc --noEmit exit 0 before the commit (tsc writes no line; the log's one line is my wrapper's).
+  tests/sim/boss/giant-marks-free.test.ts and tests/sim/boss/beats.test.ts: 2 files, 57 tests, exit 0.
+  The red test of J 175 stands red as before, by intent, until the data's head is joined.
+- NOT DONE HERE: the cure of O3332 and of B340, B612 (the data's builder builds his one head now, over
+  38b6dba3649200a77877b2d4fe0b33dc0599d59a); B429's chain_clatter is left out by his pick and goes to the lead.
+
+## J 175: NO MOVER, A TEST ALONE, RED BY INTENT. THE KEEPER'S ROW O3332: THE ENTRY SOUNDS OF THE FIRST LAND'S GIANTS ARE ASKED ON NO TICK OF THEIR ENTRY
+
+WRITTEN 3:23 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3332, this
+report's commit, two over cc8e176a1e13912a092ad589a76ff23fcac2c9e0 (agent/boss_builder-entry-keys, J 172):
+the test aa3d39a708adc622ffcc917b38ca10df77e3121c, then this record. PICK (mine, rule 24): the base is
+cc8e176a, where the frame's sender of an entry key stands and nothing moves; not my later heads, which carry
+O3219's mover. J 173 and J 174 are on those heads (agent/boss_builder-o3219, -o3143), not under this one.
+THE UNDO: the head is left. Never rebased, never forced.
+
+THE ROW (the keeper, 3:17 AM, the roles' builder's reading, not ridden before): "a test like Land 7's for
+the Giant Boar Raider's entry, on a head of its own: is each of the two sounds asked on the first tick of
+its key today". THE ANSWER, MEASURED: NO.
+
+THE FILE: `tests/sim/boss/giant-entry-key-sounds-first-land.test.ts` (new, mine, in my folder). It is
+Land 7's `tests/lands/la7/entry-key-sounds.test.ts` laid on the giants of the land a new save starts in:
+his rows, his reading of a key's tick, his hand of a ride (it reads `begin` and `hands` of his
+`tests/lands/la7/elite-ride.ts`; nothing of his is changed). The land is read from the bed's first level,
+the giants from the levels' fights, each key from the row's own words, the data, or the map's line of the
+card (game-plan/sound/coverage.tsv): no number of the game typed; its limit is its own, 240,000 ms.
+
+MEASURED on the real loop, the bed's two seeds, on this head (free disk 2,300 MB, my 11 lines):
+- (A) the plan's words: green. (B) not idle: green (2 fights, 4 rides: the ring locks, the giant stands,
+  the entry is ridden through, no beat of his own before its end).
+- (C) THREE ROWS, EACH RED IN EVERY RIDE, the sound asked on no tick of the entry:
+  - B065, Giant Boar Raider, level 1: `cleaver_on_shield`, entry key 2 (the map's line; the data names no
+    key for it).
+  - B064, Giant Boar Raider, level 1: `giant_boar_snort`, entry key 3 (its own row's words and the data's).
+  - B071, Giant Gargoyle Hound, level 2: `hound_land`, entry key 2 (the map's line; the data names none).
+- `npx tsc --noEmit -p .`: exit 0, no line written. `node tools/skips.mjs --check`: PASS.
+5 tests: 2 passed, 3 failed, exit 1, as meant.
+
+NOT HELD, said: the Hound's `chain_clatter` (the map writes it at key 2; the list holds no row of his own
+name for it, only the family's B429 `chain_body`: whose it is to say on a key is not mine to pick; with the
+lead). The roles' bodies of the land (the Warchief, the Plunder-Rider, the Quarrelmaster) are not mine.
+
+THE CURE, NOT BUILT, its shape as row O3318's: the data's builder pairs each of the three with a moment of
+the body's own besides its beat (and names the map's key for B065 and B071 if the lead would have the data
+hold it); then one named line each in my `sayEntryKeys` (src/sim/boss/index.ts), as J 171 and J 172 did.
+I build my half when his sha stands.
+
+NOT RUN: any other file (nothing of src is touched); `node pipeline/data.mjs --check`; the whole `npm test`.
+
+### FILES OF ANOTHER HAND
+
+None changed. Read, not changed: Land 7's `tests/lands/la7/elite-ride.ts` (one line to its builder).
+
+## J 174: ROW O3143'S HEAD BROUGHT UP TO MAIN AND TO J 173. THE ROW'S OWN THREE COMMITS ARE TESTS ALONE, NO MOVER; THE HEAD IS A MOVER BY WHAT NOW LIES UNDER IT (O3219, J 163)
+
+WRITTEN 3:14 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3143, this
+report's commit, ONE commit over the join a1e01fa439877b0fa44a44352e1027e68a5bcb8d, whose two parents are
+b9c557db2c5457ec0b56cbf82556784733f450e7 (the row's head, J 151: three commits of tests alone over
+4955573afe4bee576b2110f9d4f9a813775a3422) and 037dbd3ef6ae791ee5c6407b083729b771f4bc93
+(agent/boss_builder-o3219, J 173; main e6621f0fdf6f2c4562263d43346b18fddb1ead77 lies under it). By the
+keeper's lot SX (3) and the prober's terms. Never rebased, never forced.
+
+PICK (mine, rule 24): the other side is 037dbd3e and not main alone, because two of the three paths both
+sides changed are row O3219's own (`tests/sim/boss/giant-flanker.test.ts`, `tests/sim/boss/lanes.test.ts`).
+WHAT IT COSTS, SAID PLAINLY: this head now holds O3219's cure, so against main it moves what O3219 moves;
+the row's own work moves nothing. THE UNDO: this head is left; b9c557db stands as the row's head again.
+
+ONE KNOT, in this report alone, mended with both sides kept whole, newest on top: J 173 down to J 155, then
+J 151 and J 150, then J 149 on. No line of either changed (by `cmp`: the top 877 lines are 037dbd3e's,
+l.878 to 1010 are b9c557db's l.3 to 135, the rest 037dbd3e's). ONE BLANK LINE written by hand between
+J 155 and J 151: git had taken the blank that ends each side's block as one line held by both, and the two
+headings stood without it. The two test files were joined by git, untouched by hand. No third path touched.
+The join's tree: 6018b3fdfc9c88e57cd54d7878c409ed0b4a4931. The join is 82 over main, 42 over the cut
+13e37adf (this record's commit one more).
+
+MEASURED on the join (my 11 lines, md5 4b213b9f; lowest free disk 2,299 MB):
+- `npx tsc --noEmit -p .`: exit 0, no line written.
+- The row's five test files: 5 passed, 58 tests.
+- 101 files (the 46 of J 173, `tests/sim/boss/phases-lot6.test.ts`, and every test file that imports
+  `inside` from the helpers, the one helper this row changed, among them the tests main has gained since the
+  row's base): 97 passed, 3 failed, 1 skipped whole (`role-corners.measure.test.ts`, in the kept list);
+  2,478 passed, 12 failed. THE 12 ARE THE SAME 12 as at 037dbd3e and cc8e176a, line for line (J 172, J 173):
+  nine entry keys not mine, B283's three. NO NEW RED LINE; no test of main reads the helper otherwise than
+  the row left it.
+- `node tools/skips.mjs --check`: PASS.
+NOT RUN: the other files that load `tests/sim/boss/helpers.ts` without `inside` (171 files name it in an
+import, by my count of its three forms);
+`node pipeline/data.mjs --check` (my tree does not lay research/round7/compose); the whole `npm test`.
+
+### FILES OF ANOTHER HAND
+
+None.
+
+## J 173: A MOVER (BY J 163 UNDER IT; THE JOIN MOVES NOTHING MORE): ROW O3219'S HEAD BROUGHT UP TO MAIN AND TO MY LATER LINE
+
+WRITTEN 3:00 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3219, this
+report's commit, ONE commit over the join d193c8dc1a012d7ec79c62a1889815a303660d3b, whose two parents are
+9076a2449d54377cb56765e58c54f7a5cbcb5e8d (the row's head, J 163) and
+cc8e176a1e13912a092ad589a76ff23fcac2c9e0 (agent/boss_builder-entry-keys, J 172; main
+e6621f0fdf6f2c4562263d43346b18fddb1ead77 lies under it). By the keeper's lot SX (3), the lead's pr144 (4)
+("stands; the merge-tree print first") and the prober's terms. Never rebased, never forced.
+
+TWO KNOTS, both in files of my own, each mended with both sides kept whole and no third thing written:
+- `src/sim/boss/index.ts`, startTell's Pounce Chain: both sides changed about one line. O3219's line stands
+  (`lungeLane(p, l, boss.hurtRadius)`, the lane from the body's front edge), and under it the later line's
+  comment and `sayMoment(ctx, boss, 'B344', 'B441', 'B069');` (J 167, J 170).
+- this report: J 172 down to J 166 on top, then J 163 down to J 132; no line of either changed (proven by
+  `cmp` against both sides).
+No third path touched. The join's tree: d23406035e88e0e52245be1d4fcc711954282970.
+
+SAID PLAINLY, A THING I HAD WRONG: my head for the seventh, 03c17d88af54e21e779f8bac6ba41261ab6cbcc7, lies
+under the eighth's cut 13e37adf and under this row's head, NOT under main e6621f0f (40 commits of it are not
+in main). So the join is 77 over main and 37 over the cut (this record's commit one more: 78 and 38), and
+it is the first place where main, those 40
+and my records J 166 to J 172 stand together. Said to the prober before the join; with the lead.
+
+MEASURED on the join (lowest free disk 2,310 MB):
+- `npx tsc --noEmit -p .`: exit 0, no line written.
+- The row's own eight files and `tests/sim/boss/beats.test.ts`: 9 files passed, 209 tests passed.
+- 46 files (the 42 of J 172 and the row's four that list lacked): 43 passed, 3 failed; 1,280 passed,
+  12 failed. THE 12 ARE THE SAME 12 AS AT cc8e176a, line for line (J 172): the nine entry keys of
+  `tests/lands/la7/entry-key-sounds.test.ts` that are not mine (B292, B293, B322, B430, B294, B315, B323 of
+  the roles' bodies; B340, B612 the lead's to rule) and B283's three (`tests/sound/owed.test.ts` one,
+  `tests/sound/pairing.test.ts` two; cured by Land 7's 179d7086, not under this head). NO NEW RED LINE.
+- `node tools/skips.mjs --check`: PASS.
+NOT RUN: `node pipeline/data.mjs --check` (my tree does not lay research/round7/compose); the whole
+`npm test`.
+
+THE UNDO: this head is left and 9076a244 stands as the row's head again; nothing of the row's cure is in the
+join itself.
+
+## J 172: THE GLOAM HOUND'S BOUND ON ITS ENTRY KEY (THE KEEPER'S ROW O3318, B345): MY HALF OF THE ROW IS WHOLE. NO MOVER
+
+WRITTEN 2:38 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-entry-keys, this
+report's commit, ONE commit over the join 65b67af28fdd1ecf2b7f6bf9bae3e1cde65242c8, whose two parents are my
+a75a0b054ddc609fc8d8d568533e0fb485d48161 (J 171) and the data's builder's
+47dfa391c77cdd009ba410a25310ad2288a12538 (agent/pipeline_builder-o3318-bound: two commits over fd874b5b, his
+red 15c11006 and the cure). The join clashed nowhere (tree 72a91621, as the merge-tree read);
+`src/data/MANIFEST.json` came whole from his side (blob d6b18d69, his), not made by hand. Never rebased,
+never forced.
+
+THE CURE, in two halves. The data's (47dfa391, not mine): B345 `gloamhound_bound` is paired ALSO with the
+moment `enemy_la7_giant_gloam_hound|B345`, its strike beat of the Pounce Chain kept. MINE, in
+`src/sim/boss/index.ts`: `const BOUND = 'B345'` and one line of `sayEntryKeys` (J 171), which says it on the
+first tick of its entry key, the tick the ring locks. The bound of a lunge stays the strike's beat, said by
+the looking (beats.ts), not here.
+
+MEASURED, each file ridden after the last change, niced, one at a time (list 11 lines, md5
+4b213b9f453cd5e726ddcdc5e7538950):
+- RED on the join 65b67af2: Land 7's file 10 failed of 15, (C) B345 among them; `tests/sound/owed.test.ts`
+  1 failed of 133, naming two lines without a sender, B283's and `enemy_la7_giant_gloam_hound|B345`.
+- GREEN at this head: Land 7's file 9 failed, 6 passed: (C) B345 and (C) B346 green. `owed.test.ts` names
+  B283 alone. `tests/sim/boss/beats.test.ts` 38 of 38. `tests/data/sound-triggers.test.ts` 20 of 20. Land
+  7's `tests/lands/la7/pounce-lunge-sounds.test.ts` of f1cff548738bf5e9e6bcde8f0f97203b4545b8f9 (blob
+  75f8e328, by git restore, a ride without a commit, out again): 4 of 4.
+- THE NINE LEFT of Land 7's file, none mine: B292, B293, B322, B430 (bodies of roles: the roles' builder's
+  `entry`, and the data's pairing); B294, B315, B323 (roles' too, of the file's first six); B340 and B612
+  (the two other giants, heard on the ring's lock: the lead's to rule; then a pairing of the data's and a
+  named line of mine each).
+- The 42 files of J 171's list: 39 files passed, 3 failed; 1,210 tests passed, 12 failed: the nine above and
+  the three of B283 (`owed.test.ts` 1, `tests/sound/pairing.test.ts` 2; cured by Land 7's
+  179d70867ea52dff3356343de2d9913f0ad589fb, not under this head).
+- `tsc --noEmit` exit 0 on the join and at this head. `node tools/skips.mjs --check` PASS.
+- NOT RUN: `node pipeline/data.mjs --check` (my 11 lines do not lay research/round7/compose, which
+  pipeline/lib reads: a ride here would be void; the data's builder measured it 0 on 47dfa391). The whole
+  `npm test`: NOT RUN.
+
+NO MOVER, by reading: one `bossBeat` more, on the lock's tick of the Giant Gloam Hound's entry; no field of
+the state is written.
+
+FILES OF ANOTHER HAND: none changed by me. The data's eight paths came by the join, as he wrote them.
+
+## J 171: THE GLOAM HOUND'S LANDING ON ITS ENTRY KEY (THE KEEPER'S ROW O3318, B346); B345 WAITS FOR ONE LINE OF THE DATA'S. NO MOVER
+
+WRITTEN 2:23 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-entry-keys, this
+report's commit, ONE commit over the join 32ced933c994f0b2838c6487f6b57b62c87d91b1, whose two parents are my
+9b492a15e72babbe6b051523a25108e92bea7931 (J 170, agent/boss_builder-hound-sounds) and Land 7's red
+39cb91f90e7b86a53cb507d1f71e7104bf4236fe (agent/core_math_builder-la7-entry-keys-six, one commit over the
+data's ff727233: `tests/lands/la7/entry-key-sounds.test.ts`). His red first. The join clashed nowhere (tree
+8a7a731c, as the merge-tree read). Never rebased, never forced.
+
+THE ROW. Six sounds the map of the shared entry sound (game-plan/sound/coverage.tsv) writes "at entry key"
+of a body of land 7 are asked on no tick of the entry (B292, B293, B345, B346, B430) or on the lock's tick
+(B322). The keeper: "your half of the cure where the asking file is yours ... say which keys are not yours".
+
+WHICH ARE MINE. The frame (`src/sim/boss/index.ts`) plays a giant's and the Breaker's entry itself; a role
+speaks in its own `entry` (role.ts).
+- MINE: B345 `gloamhound_bound` and B346 `gloamhound_land`, the Giant Gloam Hound's.
+- NOT MINE: B292 and B293 (Lantern Courtier, a Marksman), B322 (Hollow Herald, a Warlord), B430 (Hob
+  Horse-Thief, a Runner). Said to the keeper and to the roles' builder, 2:10 AM. Each wants a pairing of the
+  data's too (B322 off the spawn's tick).
+
+THE CURE IN THIS HEAD, B346. `sayEntryKeys` in the frame: on every tick of the entry of a body the frame
+plays itself, a cue the data names an entry key for is said on the first tick of that key (role.ts,
+`entryKeyBegins`), counted from the tick the ring locks. Called in `enter` for the lock's tick, which the
+loop does not play, and at the top of `runLoop` for the others. The cue is named at ONE place (my folder's
+`tests/sim/boss/beats.test.ts`): `const LANDING = 'B346'` and `sayLanding`, which the end of a lunge
+(J 170's line) and the entry key both call. `sayMoment` sends it only for the body the data pairs it with.
+No number of the game is typed: the key is the data's (views.cueNumbers), its seconds `boss_entry_key_s`.
+
+B345 IS NOT IN THIS HEAD. The data pairs it with the strike beat alone; my folder's test refuses a cue the
+data's `bossBeat` lines do not hold. ASKED of the data's builder, 2:07 AM: B345 paired ALSO with
+`bossBeat enemy_la7_giant_gloam_hound|B345`. MEASURED AHEAD with a stand-in of that line in
+`src/data/sound-triggers.json` and a sender that named no cue, neither kept: B345 green; and with a stand-in
+line each for B340 and B612 (the two other giants, now on the ring's lock): green too. Each would want a
+named line of mine beside the data's.
+
+A FIRST SHAPE, DROPPED: a sender that named no cue (every cue of views.cueNumbers with an entry key, through
+`sayMoment`). `beats.test.ts` turned red on it ("index.ts: cue", a sender unread); the test is right (the
+lead's ruling of Dec 4, 2026, 8:58 PM MT), so the cue is named.
+
+MY PICK, AS A WORKING PICK (rule 24), with its undo:
+- The tick of a key is its first, counted from the tick the ring locks: Land 7's PICK 1, and the reading of
+  `entryKeyBegins`, by which the Moth's blink is said. THE UNDO: the line of `sayEntryKeys`.
+
+MEASURED, each file ridden after the last change, niced, one at a time (list 11 lines, md5
+4b213b9f453cd5e726ddcdc5e7538950):
+- Land 7's file on the join 32ced933: 11 failed, 4 passed of 15 (as on 9b492a15).
+- At this head: 10 failed, 5 passed: (C) B346 green. The ten left: B345 (the data's line, then mine); B292,
+  B293, B322, B430 (roles); B294, B315, B323, B340, B612 (the file's first six, not of this row).
+- `tests/sim/boss/beats.test.ts` 38 of 38. Land 7's `tests/lands/la7/pounce-lunge-sounds.test.ts` of
+  f1cff548738bf5e9e6bcde8f0f97203b4545b8f9 (blob 75f8e328, by git restore, a ride without a commit, out
+  again): 4 of 4, so the landing at a lunge's end stands through `sayLanding`.
+- The 41 files of J 170's list and Land 7's file, 42: 39 files passed, 3 failed; 1,208 tests passed, 13
+  failed: the ten above and the three of B283 (`tests/sound/owed.test.ts` 1, `tests/sound/pairing.test.ts`
+  2; cured by Land 7's 179d70867ea52dff3356343de2d9913f0ad589fb, not under this head).
+- `tsc --noEmit` exit 0 (on the join and at this head). `node tools/skips.mjs --check` PASS.
+- The whole `npm test`: NOT RUN.
+
+NO MOVER, by reading: one `bossBeat` more, in the Giant Gloam Hound's entry; no field of the state is
+written. A stored ride through that entry that counts events would hold one more: none ridden.
+
+FILES OF ANOTHER HAND: none changed. Land 7's test stands as he wrote it (blob 3c7a722d).
+
+## J 170: THE GARGOYLE HOUND'S SNARL ONCE A CHAIN (THE LEAD'S bb93, B069); THE GLOAM HOUND LANDS WHERE ITS LUNGE ENDS (THE KEEPER'S ROW O3298, B346). NO MOVER
+
+WRITTEN 1:41 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-hound-sounds, this
+report's commit, ONE commit over the join 724d846295ac5d8756123f18e8dec8915106ed15, whose two parents are my
+d180f96d84937a080d793a753d88d79f1e6ccb78 (J 168, agent/boss_builder-b019) and the data's builder's
+fd874b5b6fed06014368e9ae6213ca44392241e7 (agent/pipeline_builder-b069-chain: six commits in one line over
+e7950ae7, his O3296 pair c91514fd and ff727233, then B069's pair and O3298's pair). The join clashed nowhere
+(his 17 paths and my two do not meet; tree 6a982207, as the merge-tree read). Never rebased, never forced.
+
+THE TWO FAULTS. (1) B069, the lead's bb93: "ONCE A CHAIN, at the first lanes tell"; the data paired the
+Giant Gargoyle Hound's snarl with the tell beat of every lane (floor reader 5's
+`tests/lands/la1/pounce-tell-pants.test.ts`, ced8ce36, clause (D)). (2) O3298, the lead's ruling of Dec 11,
+11:36 PM MT: "the landing sound belongs at the end of the lunge, where the body lands; the bound at the
+release"; the data paired the Giant Gloam Hound's `gloamhound_land` with the strike's beat, the tick a
+lunge leaves (Land 7's `tests/lands/la7/pounce-lunge-sounds.test.ts`, f1cff548, clause (D)).
+
+THE CURE, in two halves each. The data's (fd874b5b, not mine): B069 is the moment
+`enemy_la1_giant_gargoyle_hound|B069` alone; B346 is the moment `enemy_la7_giant_gloam_hound|B346` alone.
+MINE, two lines of `src/sim/boss/index.ts`: 'B069' said beside 'B344' and 'B441' in `startTell`, case
+'pounce' (J 167's line: once a Chain, after the way-out check); and
+`if (own.attack === 'pounce') sayMoment(ctx, boss, 'B346');` at the top of the strike's end, the tick a
+lunge's time is over and its lane is spent. `sayMoment` says a moment only for the body the data keys it to.
+
+MY PICKS, AS WORKING PICKS (rule 24), each with its undo:
+- B346 is said on the tick the strike ends, for every lunge of a Chain, the last too: the first tick the
+  body is in its crouch or its recovery, which is Land 7's own PICK 2 of the landing. The row's "or hit" is
+  not said apart. THE UNDO: that one line.
+- B346 is NOT said at the inherited Cut-in's lunge: the row names G2 alone (Land 7's file: "not ruled").
+  THE UNDO: `|| own.attack === 'cutin'` in that line.
+- B069 is NOT said at a Cut-in either, as J 167's pick for B344: the line stands in the Chain's own case.
+
+MEASURED, each run alone and niced, on the sparse list of 11 lines (md5 4b213b9f453cd5e726ddcdc5e7538950):
+- The two failing tests (each laid by git restore of its own commit, blobs bacc807c and 75f8e328, taken out
+  again, in no commit of mine). On d180f96d: the la1 file 1 failed of 6 ((D), B069); the la7 file 1 failed of
+  4 ((D)). On the join: the la1 file 1 failed of 6 ((C), B069: the data's half without mine, asked in no
+  tell); the la7 file 1 failed of 4 ((D)); `tests/sound/owed.test.ts` 1 failed of 133, naming three lines
+  without a sender: B069, B346 and B283. At the head: 6 of 6; 4 of 4; owed.test.ts 1 failed, naming B283 alone.
+- 41 files of the head (the lists of J 167 and J 168, `tests/sound/pairing.test.ts`, and the data's
+  `tests/data/cue-entry-keys.test.ts` and `tests/data/seam-names.test.ts`): 39 files passed, 2 failed;
+  1,203 passed, 3 failed, 33 skipped, 3 todo. The three reds are on ONE cue alone, B283 of the Briar Boggart
+  (the core math builder's, cured at origin by his 179d7086, not under this head): owed.test.ts 1,
+  pairing.test.ts 2.
+- `npx tsc --noEmit -p .` after the join and at the head: exit 0, tsc wrote no line. `node tools/skips.mjs
+  --check`: PASS. The lowest free disk: 2,328 MB.
+
+NO MOVER, BY READING, NOT BY A STORED RIDE: as J 167 (an event only; stored rides are refused on the data's
+new set).
+
+FILES OF ANOTHER HAND IN THIS COMMIT: none. `src/sim/boss/index.ts` and this report are mine.
+
+## J 169: THE MUSTER LINE'S REAL-READER RIDE TAKES THE SEED 4 ON (THE LEAD'S bb93 AND bb94). NO MOVER. ON ANOTHER HEAD
+
+THE HEAD of that work is NOT this one: d71516732b08c7a06678cdea0ad1738040def908 on
+agent/boss_builder-muster-seed, ONE commit over my 03c17d88af54e21e779f8bac6ba41261ab6cbcc7 (in the cut of
+the eighth round), pushed 12:57 AM, Dec 12, 2026 MT (the clock read by `date`). ONE path:
+`tests/sim/boss/wayout-real-reader.test.ts` (b975cc12 to d37af66a). This record lies here by MY PICK: on
+03c17d88 a new record would have knotted the join with the cut's report.
+
+- THE FAULT: on the cut (trial/t68-cut, 13e37adf6c3c4b579e45169c0d83296da99a8092) the file read 1 failed of
+  2: the Muster Line clause, "the reader turned no lock". The seed 18 on (J 143's scan) meets no such lock on
+  the cut. Which head moved that ride: UNKNOWN, not asked (bb94).
+- THE MEASURE, on the cut's own files (37 paths of the cut laid over d180f96d; the import walk of the test
+  304 files, 0 apart from the cut; no ride of the cut's whole tree): the 30 seeds from the bed's first, each
+  beside its twin, every line of the clause asked: the lock is turned at 0, 4, 23 and 29 on; not at the
+  other 26.
+- THE CURE: `MUSTER_SEEDS_ON` is 4 (was 18), and five lines of comment. No clause moved, no file of src, no
+  stored ride moved.
+- PROOF: on the cut's files 1 failed of 2 before, 2 passed of 2 after (the same bytes). On 03c17d88: 2 of 2.
+  tsc exit 0. The merge-tree of the cut with the head: no knot, ONE path apart from the cut.
+- MY PICK (rule 24): 4 on, of the four, since it turned on the seventh head too (4, 18, 23). THE UNDO: one
+  number.
+- A SLIP OF MINE, SAID: the comment first carried a guessed minute of the scan's end; set to the logs' own
+  before the commit, and the final bytes ridden again.
+
+## J 168: THE OGRE'S MAUL WHIRL IS THE SECOND TELL'S OF A TWIN CHARGE (THE KEEPER'S ROW O3293, B019). NO MOVER
+
+WRITTEN 12:25 AM, Dec 12, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-b019, this report's
+commit, ONE commit over the join 9cf74be57cd0701bdb7dc989e25120782e8d8b8a, whose two parents are my
+23c70f399ba0ad865b9eee74672ed8a6c5e96b4d (J 167, agent/boss_builder-pounce-sounds) and the data's builder's
+e7950ae79f8121f9f05d9c80a8bc64d8ca9c1073 (agent/pipeline_builder-o3293-whirl; under it his O3297, 64192e43,
+and 631d6506). The join clashed nowhere (no path on both sides; tree dc3a7ddb, as the merge-tree read).
+Never rebased, never forced. By the lead's bb92 (1), as a cure lot.
+
+THE FAULT (floor reader 5's failing test `tests/lands/la1/maul-whirl-second-tell.test.ts` on
+99b11bf0c9001a2b5a6c40a880168b4ed940046d, 3 of 14 red on main, at the three levels of Land 1 that hold the
+Ogre's stronger form): the maul's whirl (cues.tsv B019: "Dread form, the second tell of B4 Twin Charge (1.1 s,
+between the two runs)") was asked in the first lane's tell too, since the data paired it with the one beat
+`enemy_la1_siege_breaker_ogre|Twin Charge|tell`, which the rules say for each lane. The shape of J 166's B288.
+
+THE CURE, in two halves. The data's (e7950ae7, not mine): B019 is the moment
+`enemy_la1_siege_breaker_ogre|B019` alone. MINE, one word of `src/sim/boss/index.ts`: 'B019' said beside
+'B288' in `secondRun`, before `layTell`, the one place a second lane is told (a second lane that is cancelled
+says nothing). `sayMoment` says a moment only for the body the data keys it to.
+
+MEASURED, each run alone and niced, on the sparse list of 11 lines (md5 4b213b9f453cd5e726ddcdc5e7538950):
+- Floor reader 5's file (laid by git restore of 99b11bf0, blob 10e3a807, taken out again, in no commit of
+  mine): on my 23c70f39, 3 of 14 red, the three (C) tests (asked in the first lane's tell). On the join, 3 of
+  14 red, the three (D) tests (asked in no tell: the data's half without mine). At the head: 14 of 14.
+- `tests/sound/owed.test.ts`, `tests/sound/pairing.test.ts` and 23 files of the head's own that name B019,
+  B288, the Twin Charge or `secondRun`: 23 files passed, 2 failed; 714 passed, 3 failed, 1 todo. The three
+  reds are on ONE cue alone, B283 of the Briar Boggart, the core math builder's (cured at origin by his
+  179d7086, not under this head): owed.test.ts 1, pairing.test.ts 2. B019's line of the owed test is gone.
+- `npx tsc --noEmit -p .` after the join and at the head: exit 0, no line. `node tools/skips.mjs --check`:
+  PASS. The lowest free disk: 2,370 MB.
+
+NO MOVER, BY READING, NOT BY A STORED RIDE: as J 167 (an event only; stored rides are refused on the data's
+new set).
+
+FILES OF ANOTHER HAND IN THIS COMMIT: none. `src/sim/boss/index.ts` and this report are mine.
+
+## J 167: THE GIANTS' POUNCE CHAIN SAYS ITS OWN TWO SOUNDS ONCE A CHAIN (THE DATA'S ROW O3281, B344 AND B441). NO MOVER
+
+WRITTEN 11:45 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-pounce-sounds, this
+report's commit, ONE commit over the join 934c6dc112d3a73a8fd73377ff03f9f7484dac8c, whose two parents are my
+e197b45bd420e5b0e33fcf415914881b50ff7a6b (J 166, agent/boss_builder-twin-sounds) and the data's builder's
+631d65067c5220e3d878e729f7106ef62ef5fbe7 (agent/pipeline_builder-o3281-pants, his row O3281, two commits over
+his b91899e5). The join clashed nowhere (the merge-tree read gave the tree 50c2c949 the join holds). Never
+rebased, never forced. By rule 24, said to the lead at 11:34 PM; his bb92 did not say wait.
+
+THE ASK (the data's builder, 11:33 PM): his head pairs the gloam hound's snarl of the Chain (cues.tsv B344,
+"tell of G2 Pounce Chain, first lane") with the moment `enemy_la7_giant_gloam_hound|B344`, and the family's
+three pants (B441, "tell of G2 Pounce Chain") with `<body>|B441` for five giants (the gargoyle hound of Land
+1, the dire wolf of Land 2, the jackal raider of Land 4, the snow stalker of Land 5, the gloam hound of Land
+7). No file of the rules said either moment, so his head stood red 1 of 133 in `tests/sound/owed.test.ts`.
+
+THE CURE, one line of `src/sim/boss/index.ts`: `sayMoment(ctx, boss, 'B344', 'B441')` in `startTell`, case
+'pounce', after the way-out check has passed and before `startLunges` (a Chain that is turned to the plain
+attack says neither). `sayMoment` says a moment only for a body the data keys it to.
+
+MY PICK, AS A WORKING PICK (rule 24): the line stands in the Pounce Chain's own case and NOT in `startLunges`,
+which tells a Cut-in, a Ram and a Wallbreaker too. The two rows name the Pounce Chain; B344's row names the
+inherited Cut-in as a PROPOSAL only, and Land 7's test says of it "not asked there". THE UNDO: move the one
+line into `startLunges` (or add `'cutin'` beside it) if the lead rules the Cut-in says them too.
+
+MEASURED, each run alone and niced, on the sparse list of 11 lines (md5 4b213b9f453cd5e726ddcdc5e7538950):
+- Land 7's `tests/lands/la7/pounce-tell-sounds.test.ts` of c0f4c13f2617c23697e87004cb56663b81a241f6 (laid by
+  git restore, blob 0a88ce48, taken out again, in no commit of mine): RED 2 of 6 on the join (both (C) tests:
+  B344 and B441 asked on the tick the first lane of every Chain is told); 6 of 6 with the line.
+- Floor reader 5's `tests/lands/la1/pounce-tell-pants.test.ts` of ced8ce3645cfcd0d4ba0c2e702d3de17c05895c3
+  (the same road, blob bacc807c, in no commit of mine): RED 2 of 6 on the join; with the line 5 of 6, the pants
+  (B441) green in (C) and (D). STILL RED, NOT MINE TO CURE HERE: (D) the snarl `hound_snarl` (B069) once a
+  Chain. The data pairs B069 with the beat of every lane's tell; "once a Chain" for it is the core math
+  builder's marked pick and waits for the lead's word (the data's builder: red there by design).
+- `tests/sound/owed.test.ts` with 19 files of the head's own that name the Pounce Chain, `startLunges`, B344
+  or B441 (tests/sim/boss, tests/lands, tests/bots, tests/data, tests/sim/enemies): 19 files passed, 1 failed;
+  735 passed, 1 failed, 33 skipped, 2 todo. The one red is `owed.test.ts` "no line outside the owed list is
+  silent", on ONE line alone: `LA7 Briar Boggart: B283`, the core math builder's, as on J 166's head. The nine
+  lines of the data's head are gone.
+- `npx tsc --noEmit -p .`: exit 0, no line. `node tools/skips.mjs --check`: PASS. The lowest free disk: 2,390 MB.
+
+NO MOVER, BY READING, NOT BY A STORED RIDE: `sayMoment` emits an event and nothing else; it writes no state and
+draws no number. On main's data neither moment is keyed, so nothing is said. On this head `node
+tools/replay.mjs` refuses every stored ride (another data set: the data's and the landing's, recorded once on
+the new set by the lead's bb92). J 166 measured the same sender on a stored ride with a stand-in: same hashes
+with and without.
+
+FILES OF ANOTHER HAND IN THIS COMMIT: none. `src/sim/boss/index.ts` and this report are mine.
+
+## J 166: THE TWO TELLS OF THE BRIAR BOGGART'S TWIN CHARGE EACH SOUND THEIR OWN (LAND 7's RED 13eb854e). NO MOVER
+
+WRITTEN 11:17 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-twin-sounds, this
+report's commit, ONE commit over the data's builder's b91899e5b73e73fa020216c6f579a2cf079a07b6
+(agent/pipeline_builder-o3278-twin, his row O3278, 4 commits over main e6621f0f). Never rebased, never forced.
+By the lead's bb90 (2). J 138, J 164 and J 165 stand on my other heads, not under this one.
+
+THE FAULT (Land 7's finding, his failing test `tests/lands/la7/twin-lane-sounds.test.ts` on 13eb854e): both
+sounds of the Twin Charge, the moss tear (cues.tsv B281) and the flail's whirl (B288), were asked at each
+lane's tell, since the data paired both with the one beat `Twin Charge|tell`. The plan gives the moss tear to
+the first lane's tell and the whirl to the second's.
+
+THE CURE, in two halves. The data's (b91899e5, not mine): B281 keeps its Breaker Charge beat and takes the
+moment `enemy_la7_briar_boggart|B281`; B288 is the moment `enemy_la7_briar_boggart|B288` alone. MINE, two
+lines of `src/sim/boss/index.ts`: `sayMoment(ctx, boss, 'B281')` in `startTell`, case 'twin', after the
+way-out check has passed (a first lane that is cancelled says nothing); `sayMoment(ctx, boss, 'B288')` in
+`secondRun`, before `layTell` (a second lane that is cancelled says nothing). `sayMoment` says a moment only
+for a body the data keys it to, so no other Breaker's Twin Charge says either.
+
+THE FAILING TEST FIRST. Land 7's file, brought over the tree by `git restore --source=13eb854e --worktree`
+(blob 32a244c3, the one his tree names), run, and taken out again: it is HIS and is NOT in this commit.
+- On b91899e5 before my lines: RED, 9 of 14. And the data's `tests/sound/owed.test.ts`: red 1 of 133, naming
+  three lines no ride asks for: B281, B283, B288.
+- With my lines: Land 7's file GREEN, 14 of 14. `tests/sound/owed.test.ts` still red 1 of 133, naming B283
+  alone, which is the core math's builder's, not mine.
+
+NO MOVER, MEASURED (10:25 PM, on my head 6513ac11 with the data's two lines stood in by hand, since the tool
+refuses a ride on a changed data set): the one stored ride of Land 7, replays/la7-5-all-seed-0.json, says
+neither moment (0 and 0) and plays to the same hashes with my lines and without; the two records are equal
+but for their stamp. The other 22 stored rides are of Land 1, where no Boggart is. A said moment is an event
+and writes nothing into the state.
+
+A FACT OF THE BASE, NOT MINE: on b91899e5 `node tools/replay.mjs` REFUSES the stored ride (made on the data
+set c21d8cf6681d, the data set here is 0a19b18059aa): the data's head changes the data set, so the stored
+rides are the data's builder's and the landing's to answer for. Named to both.
+
+THE CHECKS, on this head: 21 files that name the Twin Charge, the two cues or `secondRun`
+(tests/sim/boss 17, tests/lands/la5 1, tests/lands/la7 2, tests/data 1): 529 passed, 1 todo, exit 0. tsc: 0
+lines. The skips check PASS. No rules math of `Math` in the file. Lowest free disk 2,393 MB. NOT RUN: the
+whole list, tests/ui, tests/world.
+
+THE ORDER (the data's builder's word): his head lands with mine or after it, never before; mine is over his.
+
+THE UNDO: `git revert` of this commit (the two lines out; the two sounds then play nowhere at a Twin Charge
+until the data's lines are turned back too).
+## J 163: ROW O3219: A GIANT'S LANE STARTS AT THE FRONT EDGE OF HIS BODY; THE WALL BREAKER'S END RING LIES ON THE LANE'S END; A LUNGE HURTS ONLY WHERE THE FRONT HAS COME. A MOVER (none of main's 23 stored rides is moved by it)
+
+WRITTEN 9:07 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3219, six commits
+over 03c17d88af54e21e779f8bac6ba41261ab6cbcc7 (J 159, my one head, the sixth main c8fa7029 under it):
+- bc6940129684a2d381a9951fef794609a26a2e7f, the red of the lane (pushed 7:18 PM);
+- efaf11037a2410c679054f5fb984656222b84dcd, the cure of the lane;
+- 739af45693aa939d9879de5e8571c5fb160839b8, the red of the ring;
+- 96d3290673118ab77a0895a5bfab2c543b9e8043, the cure of the ring;
+- 4f5e088f76eed53b4a24003f0d8a4360d6e4c84c, the red of the leading body;
+- this record's commit, the cure of the leading body.
+Never rebased, never forced. J 160 (O3200), J 161 (the pose words) and J 162 (O3177) are on heads of their
+own and not under this one: the report knots there at a join, both sides kept.
+
+### THE RULINGS (the lead, on the keeper's row O3219)
+
+bb85, 6:52 PM MT: "O3219, YOUR READING STANDS, (a) to (d): YES ... (a) every lane of a giants lunge; (b) ...
+the mark and its hurt box start at the front edge and are as long as the body travels, so they lie one body
+radius farther on than today; (c) the bodys own travel does not change; (d) the Giant Shield Shove keeps its
+cone at the bodys feet, since its own card says so (ENEMIES-behaviours.md l.193) and a cards own word of
+place stands before the general line. Where a card of a lane names its own start in words, the same holds:
+say such a case in your record. A mover: the failing test first, one head over your one head, and the
+stored rides it moves named with it."
+bb86, 7:44 PM MT: "(a) THE POUNCE CHAIN: YOUR PICK STANDS. Each later lane starts at the landed bodys front
+edge toward its new aim, the aim is read from the landed middle, the bodys travel is unchanged. Ground:
+ENEMIES-bosses.md l.153 with l.638 ... (b) THE TWO TESTS OF OTHER HANDS: you turn both in your one head,
+the expected start alone and nothing else of them ... (c) THE WALL BREAKERS END RING: NOT as built. Its
+middle is THE LANES END (ENEMIES-bosses.md l.649, l.651 and l.386), not the place where the body stops."
+bb88, 8:21 PM MT: "(1) THE BOUND OF A CUT LANE: (A): the upper bound takes the contracts slack, the lower
+bound stays as it was, the module is not moved, no row ... (2) THE LEADING BODY: (P) ... ENEMIES-bosses.md
+l.155 says a travelling body hurts only with its leading edge, a band as wide as the lane and 1 L deep at
+its front, and its body is harmless behind that. So the round body is not held ahead of the front; it
+hurts only where the front has come. Your probe becomes your pick of the leading body in this one head
+... the clause of l.643 stays as it is and goes green on it."
+The plan: ENEMIES-bosses.md l.153 "a lane, cone or line starts at the front edge of the boss's body", with
+l.601 (a giant runs every boss rule of section 1). My PICK of the body's centre (lungeFrom) is ended, my
+PICK of the ring round the place the body stops (layEndRing), and my PICK of the round body held at the
+lane's near end (lungeBody).
+
+### A FAULT OF MINE, SAID TO THE LEAD AT 8:10 PM
+
+My mail of 7:56 PM said "the module rounds a cut lunge's ticks to the nearest tick". WRONG. A lunge's ticks
+go through the contract's one door (src/sim/contract/ticks.ts, ticksAtRate): the time is read to the
+nearest thousandth of a second, then rounded UP to the whole tick. The lead's bb87 (1) was built on my
+word; put in and run it gave 5 new reds on the file's two seeds, and I put the old bound back the same
+minute. bb88 (1) rules the bound anew.
+
+### THE THREE REDS
+
+- bc694012, tests/sim/boss/giant-lane-front.test.ts: on the first lane told by each land's first giant made
+  of the Pack Flanker and of the Charger: the mark and the told shape start at the body's front edge and end
+  where its front stops; the body travels as before; what hurts keeps inside the told lane and reaches its
+  far end. As built: 24 of 25 failed.
+- 739af456, tests/sim/boss/giant-end-ring-lane-end.test.ts: on the first Wall Breaker of each land's first
+  giant made of the Charger: the ring's middle, told and marked, is the far end of the lane's mark; when the
+  run is over the body's front edge stands on it and the ring hurts where it was told. As built (over the
+  lane's cure): 8 of 9 failed, each by the body's hurt radius.
+- 4f5e088f, tests/sim/boss/giant-leading-front.test.ts: on every live tick of the first lunge of each such
+  giant, and of lunges along a lane the ring's wall cuts shorter than it is wide: nothing hurts a hair
+  beyond the body's front edge; on a whole lane it hurts a hair behind it. As built: 14 of 14 failed.
+
+### THE CURE (src/sim/boss/index.ts alone of src)
+
+- `lungeLane(card, l, front)`: the lane from `along(l, front)` to `along(l, front + l.travel)`; `front` is
+  the body's hurt radius. The Giant Cut-in, the Giant Ram, each lane of the Pounce Chain, the Wall Breaker's
+  lane: the mark, the told shape, the way-out check's mark.
+- `endRingOf(kit, l, front)`: the ring round `along(l, front + l.travel)`, the lane's end: in the mark, in
+  the shape and in the way-out check. Where the wall cuts the lane the ring's middle lies on the wall.
+- `lungeBody`: the round body that hurts is the giant's leading part, its foremost point the body's front
+  edge on every tick. `inLane` is gone with the hold it made.
+- `LungeTold` x and y stay where the BODY starts, its feet. `lungeFrom`, the body's travel, the ticks of a
+  lunge, the cut by the wall and by a solid, `cutUnderWidth`: not changed.
+- The Giant Shield Shove's fan: not changed (its card: "Cone at the body's feet").
+
+### MY PICKS LEFT, EACH WITH ITS UNDO (rule 24)
+
+1. THE LEADING BODY IS ROUND AND LIES BEHIND THE FRONT (ENEMIES-behaviours.md l.155 "Leading body 1.30 L
+   deep, clipped inside lane"; ENEMIES-bosses.md l.155): its foremost point is the body's front edge; at the
+   lunge's end it reaches the lane's far end. To undo: in `lungeBody`, `s0` and `s1` in the place of
+   `s0 - rho` and `s1 - rho`.
+2. HOW bb88 (2) IS BUILT, AND WHERE IT DEPARTS FROM THE PROBE: the probe let the round body lie whole behind
+   the front from the first tick, so for the first ticks its back lay under the giant's own body, behind
+   the lane's start and outside the told lane: a knight at the giant's shoulder, wholly behind the lane's
+   start, could be hurt by a lunge that was never told on him. BUILT: until the front has gone the body's
+   depth from the lane's start, the round body is as deep as the front has gone (it grows from the lane's
+   start to its whole depth); nothing hurts behind the lane's start. Ground: the card's "clipped inside
+   lane", and the ruling of BUILD-36, point one, on the bosses' own Charge (leadingEdge: "hurts nowhere
+   behind ... the lane's start ... until the front is the band's depth past the start, the band is as deep
+   as the front has gone"). The knight straight ahead is hurt on the same tick as in the probe; one at the
+   lane's side by the start a little later. To undo: `r` in the place of `rho` and no lower bound of the
+   two middles. MEASURED again on the ten seeds, below: 22 saved of 29 (the probe: 21 of 29).
+3. A LANE SHORTER THAN THE BODY IS DEEP (the ring's wall cuts it): it holds no such body; until this head the
+   whole told lane hurt from the first tick, which is "held ahead of the front" too. BUILT: the told lane
+   hurts from its start as far as the front has come, and whole at the lunge's end. To undo:
+   `lungeTold(card, l, front)` in the first return of `lungeBody`.
+NOT TOUCHED, SAID SO: the two lines of the plan name two depths and two shapes: ENEMIES-bosses.md l.155 "a
+band as wide as the lane and 1 L deep" (`boss_leading_edge_L`), ENEMIES-behaviours.md l.155 "Leading body
+1.30 L deep". The giants' lunges read the card's own depth and a round body, as before this head.
+
+### CARDS OF A LANE THAT SAY A WORD OF PLACE (the lead's "say such a case in your record")
+
+1. CARD G2 (ENEMIES-bosses.md l.638 "each next one from the end of the last toward the rider"): ruled, bb86
+   (a), as built. Where the giant does not turn, a later lane's start is the end of the last; where it
+   turns, the two lie on the same body edge, a chord apart (0.14 L in one ride of LA2.1).
+2. CARD G3 ("Charge lane ... ending in a Landing ring"): ruled, bb86 (c), against my pick; cured here.
+3. THE GIANT RAM'S TELL (ENEMIES-behaviours.md l.228 "bright sweep from the lead foot to far rim"): MY
+   READING, not ruled: the paint's sweep; it gives no measure; the lane is the general line's.
+No other card of a giant's lane says a word of place (read: the Giant Cut-in, ENEMIES-behaviours.md l.150
+to l.159; the Giant Ram, l.225 to l.234; cards G2 and G3 of ENEMIES-bosses.md).
+
+### TESTS OF MINE TURNED
+
+- tests/sim/boss/giant-flanker.test.ts: the Cut-in's lane; the lane the wall cuts; the Pounce Chain's three
+  marks (each from the landed body's front edge along its own aim); the Cut-in's leading body (its foremost
+  point the front edge, as deep as the front has gone until it is whole).
+- tests/sim/boss/giant-charger.test.ts: the Ram's lane and leading body, the same; the Wall Breaker's ring
+  round the lane's end, and on the wall where the wall cuts the lane (the body's middle stops a hurt radius
+  short of the ring's middle).
+- tests/sim/boss/lanes.test.ts: the lane's rectangle of a lunge the wall cuts shorter than it is wide.
+In each the body's own start and travel are held as they were.
+
+### FILES OF OTHER HANDS, CHANGED ON THE LEAD'S WORD: tests/lands/la7/giant-pounce.test.ts, tests/lands/la2/level-1-kiter.test.ts
+
+- tests/lands/la7/giant-pounce.test.ts (the core math's builder's, Land 7's; his yes of 7:57 PM for the
+  start; his yes of 8:33 PM for the bound, with the terms of his folder).
+  (i) THE EXPECTED START (bb86 (b)), the clause "l.638: the first lane runs from the giant at the knight,
+  each next from the end of the last". OLD: lane 1's start is the giant's middle; each next lane's start is
+  the very end of the lane before; the aim is read from that point. Under the cure the first was 0.8 L off
+  (the giant's hurt radius). NEW: a lane's start is the body's middle plus the giant's hurt radius (the
+  kit's `giant.hurtR`) along the aim; the aim is read from the middle; the next middle is the last lane's
+  length on.
+  (ii) THE BOUND OF A CUT LANE (bb88 (1)), the clause "l.640 and l.641: a lunge runs its lane at the card's
+  pace". OLD: a lane is no longer than its live ticks times a stride (`l.live * STRIDE + EPS`). NEW: no
+  longer than that plus the run of half a thousandth of a second at the card's pace (`+ SLACK_RUN_L`, two
+  named lines under EPS: 0.00375 L by the card's numbers). The lower bound as it was. The lane that was
+  red: 1.500313 L, 12 live ticks, old bound 1.5 L (seed 20261203, TURN, on the head as built at 8:10 PM).
+  (iii) NOT TOUCHED: the clause of l.643 (TURN: a later lane that reached where he stood does not hurt the
+  knight who turned, and one such is in the ride). Red on the head as built at 8:10 PM (seed 20261202: 3
+  reached, 3 landed); green on the cure of the leading body.
+  Left as they were, by "nothing else of them": the file's head comment (l.45) and its `Lane` (l.120) still
+  say the mark's box runs "from the feet".
+- tests/lands/la2/level-1-kiter.test.ts (Land 2's; its owner not known to me or to the core math's builder;
+  changed on the lead's word alone), the clause "its start from the end of the lane before it".
+  OLD: the start of a whole lane is the end of the whole lane before it, 0 L apart. Under the cure: 0.1438 L
+  apart on the lane laid on tick 18572. NEW: the start is the end of the lane before it, less the hurt
+  radius along that lane, plus the hurt radius along this one: the one landed body's edge.
+
+### THE TABLE OF bb87 (2): THE POUNCE CHAIN OF LA7.2 ON TEN SEEDS (the file's two and the eight whole numbers after the larger)
+
+Measured by a copy of the file's own ride (tests/lands/la7/giant-pounce.test.ts), its seeds made ten; the
+copy is not in the tree (moved to /tmp/q18/lot9/zz-probe-pounce-ten.moved.ts). Each cell: the later lanes
+of the ride, those that reached where he stood as lunge 1 ended, those of them that landed on him (a hurt,
+or a hit his shield turned), those he was saved from. Columns: main's src (c8fa7029, its four files of
+src/sim/boss written over the tree's and put back, md5 read equal; my one head 03c17d88 before O3219 gave
+the same figures row for row), the head as built at 8:10 PM (the lane's cure and the ring's), the probe
+(the round body whole behind the front; src put back), and this head (the leading body as built).
+
+TURN
+
+| seed | main's src | as built at 8:10 PM | the probe | this head |
+|---|---|---|---|---|
+| 20261202 | 3, 3, 1, 2 | 3, 3, 3, 0 | 3, 3, 1, 2 | 3, 3, 0, 3 |
+| 20261203 | 3, 3, 1, 2 | 4, 3, 2, 1 | 3, 3, 1, 2 | 3, 3, 1, 2 |
+| 20261204 | 3, 3, 3, 0 | 3, 2, 2, 0 | 4, 3, 0, 3 | 4, 3, 0, 3 |
+| 20261205 | 1, 1, 0, 1 (the ride ended at its cap) | 2, 2, 2, 0 | 2, 2, 0, 2 | 2, 2, 0, 2 |
+| 20261206 | 3, 3, 3, 0 | 3, 2, 2, 0 | 4, 3, 0, 3 | 4, 3, 0, 3 |
+| 20261207 | 3, 3, 2, 1 | 3, 2, 2, 0 | 4, 3, 1, 2 | 4, 3, 1, 2 |
+| 20261208 | 3, 3, 1, 2 | 3, 3, 3, 0 | 3, 3, 1, 2 | 3, 3, 1, 2 |
+| 20261209 | 3, 2, 0, 2 | 3, 3, 3, 0 | 3, 3, 1, 2 | 3, 3, 1, 2 |
+| 20261210 | 3, 3, 1, 2 | 4, 3, 2, 1 | 3, 3, 1, 2 | 3, 3, 1, 2 |
+| 20261211 | 3, 3, 2, 1 | 3, 3, 3, 0 | 3, 3, 2, 1 | 3, 3, 2, 1 |
+| ALL TEN | 28, 27, 14, 13 | 31, 26, 24, 2 | 32, 29, 8, 21 | 32, 29, 7, 22 |
+| rides with none saved | 2 | 8 | 0 | 0 |
+| first lanes that landed, of the Chains | 0 of 29 | 8 of 30 | 6 of 30 | 6 of 30 |
+
+HOLD (he backs straight away: the file's one rider who rides on)
+
+| seed | main's src | as built at 8:10 PM | the probe | this head |
+|---|---|---|---|---|
+| 20261202 | 2, 0, 0, 0 | 2, 2, 0, 2 | 2, 2, 0, 2 | 2, 2, 0, 2 |
+| 20261203 | 6, 0, 0, 0 | 6, 3, 0, 3 | 6, 3, 0, 3 | 6, 3, 0, 3 |
+| 20261204 | 3, 0, 0, 0 | 4, 3, 0, 3 | 4, 3, 0, 3 | 4, 3, 0, 3 |
+| 20261205 | 1, 0, 0, 0 (the ride ended at its cap) | 2, 2, 1, 1 | 2, 2, 1, 1 | 2, 2, 1, 1 |
+| 20261206 | 3, 0, 0, 0 | 4, 3, 0, 3 | 4, 3, 0, 3 | 4, 3, 0, 3 |
+| 20261207 | 3, 0, 0, 0 | 4, 3, 0, 3 | 4, 3, 0, 3 | 4, 3, 0, 3 |
+| 20261208 | 3, 0, 0, 0 | 3, 3, 0, 3 | 3, 3, 0, 3 | 3, 3, 0, 3 |
+| 20261209 | 4, 0, 0, 0 | 4, 3, 0, 3 | 4, 3, 0, 3 | 4, 3, 0, 3 |
+| 20261210 | 6, 0, 0, 0 | 6, 3, 0, 3 | 6, 3, 0, 3 | 6, 3, 0, 3 |
+| 20261211 | 3, 0, 0, 0 | 3, 3, 0, 3 | 3, 3, 0, 3 | 3, 3, 0, 3 |
+| ALL TEN | 34, 0, 0, 0 | 38, 28, 1, 27 | 38, 28, 1, 27 | 38, 28, 1, 27 |
+| rides with none saved | 10 | 0 | 0 | 0 |
+| first lanes that landed, of the Chains | 0 of 28 | 1 of 30 | 1 of 30 | 1 of 30 |
+
+STAND
+
+| seed | main's src | as built at 8:10 PM | the probe | this head |
+|---|---|---|---|---|
+| 20261202 | 2, 2, 2, 0 | 2, 2, 2, 0 | 2, 2, 2, 0 | 2, 2, 2, 0 |
+| 20261203 | 3, 3, 3, 0 | 4, 3, 3, 0 | 3, 3, 3, 0 | 3, 3, 3, 0 |
+| 20261204 | 3, 3, 3, 0 | 3, 2, 2, 0 | 4, 3, 3, 0 | 4, 3, 3, 0 |
+| 20261205 | 1, 1, 1, 0 (the ride ended at its cap) | 1, 1, 1, 0 (the ride ended at its cap) | 1, 1, 1, 0 (the ride ended at its cap) | 1, 1, 1, 0 (the ride ended at its cap) |
+| 20261206 | 3, 3, 3, 0 | 3, 2, 2, 0 | 4, 3, 3, 0 | 4, 3, 3, 0 |
+| 20261207 | 3, 3, 3, 0 | 3, 2, 2, 0 | 4, 3, 3, 0 | 4, 3, 3, 0 |
+| 20261208 | 3, 3, 3, 0 | 3, 3, 3, 0 | 3, 3, 3, 0 | 3, 3, 3, 0 |
+| 20261209 | 3, 2, 2, 0 | 3, 3, 3, 0 | 3, 3, 3, 0 | 3, 3, 3, 0 |
+| 20261210 | 3, 3, 3, 0 | 4, 3, 3, 0 | 3, 3, 3, 0 | 3, 3, 3, 0 |
+| 20261211 | 3, 3, 3, 0 | 3, 3, 3, 0 | 3, 3, 3, 0 | 3, 3, 3, 0 |
+| ALL TEN | 27, 26, 26, 0 | 29, 24, 24, 0 | 30, 27, 27, 0 | 30, 27, 27, 0 |
+| rides with none saved | 10 | 10 | 10 | 10 |
+| first lanes that landed, of the Chains | 0 of 29 | 10 of 28 | 10 of 28 | 10 of 28 |
+
+THE CAUSE, AS I READ IT. Not the seeds' chance. On the head as built at 8:10 PM the lane lay a body radius
+farther on (bb85 (b)), and my pick held the round body at the lane's near end from the lunge's first live
+tick: it hurt the body's whole depth (1.3 L) ahead of the front edge at once; on main, where the lane
+began at the feet, 0.5 L ahead. The TURN knight stands through lunge 1; the giant's front lands some
+0.75 L from him; he has the crouch alone (9 ticks) before the next lunge is live, and in it he rides 0.4 L
+of the 0.9 L he needs to be clear; he was hurt on tick one of the next lunge. On main the hurt came to him
+some 6 ticks later. With the round body at the front, the hurt comes when the front comes.
+FIRST LANES: on main no first lane landed on any of the three knights (the knight holds in the middle of the
+When's band, and the lane from the feet ended short of him). With the lane a body radius farther on, a
+first lane lands on the knight who stands in that band: 6 of 30 Chains (TURN), 10 of 28 (STAND), 1 of 30
+(HOLD) on this head. That is bb85 (b) itself, not the leading body.
+
+### MEASURED (each run alone, niced; the cut of the tree: 11 lines of git sparse-checkout list, md5 4b213b9f453cd5e726ddcdc5e7538950, no pictures; not the common 12)
+
+On the tree of this record's commit; the runs rode on the commit under it (4f5e088f) with this commit's
+changes in the tree. Lowest free disk read: 2,470 MB.
+- My 451 files (the 449 of my folders and the two new ones, giant-end-ring-lane-end and
+  giant-leading-front): 446 files passed, 5 skipped, none failed; 7,689 tests passed, 131 skipped, 7 todo;
+  exit 0; 1,375 s (/tmp/q18/lot9/lf-mine451.log). The la7 file's bound was written after this run began; it
+  is not one of the 451.
+- The seven files of the lanes (giant-leading-front, giant-end-ring-lane-end, giant-charger,
+  giant-lane-front, giant-flanker, lanes, giant-lunge-short-lane): 181 of 181.
+- 33 files of other hands that read a giant or a lane: 32 passed, 795 tests; exit 1 by ONE file,
+  tests/world/bodies/big/top.test.ts, 108 of 222 red: NOT RUN FOR THE TREE (this seat has no pictures; the
+  prober's word of 7:25 PM). tests/lands/la7/giant-pounce.test.ts 52 of 52;
+  tests/lands/la2/level-1-kiter.test.ts 13 of 13.
+- The type check (npx tsc --noEmit -p .): exit 0, no line; new lines against main: 0.
+- node tools/skips.mjs --check: PASS, 171 rows.
+- The replay of main's 23: under THE STORED RIDES.
+NOT RUN, said so: the whole npm test; a build; a browser; a picture; tests/lands/la7/shared-rules.test.ts
+(asked for by the core math's builder: it is not on this head, the sixth main holds none); any test on the
+seventh main e6621f0fdf6f2c4562263d43346b18fddb1ead77 (not on this seat).
+NOT MEASURED, said so: the ten seeds on any giant but LA7.2's; the Giant Cut-in and the Giant Ram on a real
+ride (the fixture alone); how often a first lane lands on a knight in play (the table's last rows are of
+three scripted knights); stored rides other than main's 23 of the sixth.
+
+### THE STORED RIDES
+
+Main's 23 (the sixth's) played on this head: 20 equal. The three that differ are J 134's (judged/la1-8-none-
+seed-20261203-ipad.json, -20261204-wide.json, -20261205-phone-sideways.json), at the same checkpoints and
+with the same played hashes as on 03c17d88 (the md5 of the played lines: 8d9e0680ad90ba67c3eebaa451a3f9ba,
+read three times: on the lane's cure, on the ring's cure, on this commit). O3219 MOVES NONE OF THE 23, by
+the lane, by the ring or by the leading body: none of them rides a level with a giant made of the Pack
+Flanker or the Charger (LA1.1's giant is the Swarmer's; the others are LA1.5, LA1.8, LA1.10 and LA7.5). A
+ride stored on LA1.2, LA1.4, LA2.1, LA7.2 or a like level would be moved.
+
 ## J 164: ROW O3059, A SHOWER IN THE AIR AT AN END THAT IS NO CLEAR IS NOT CREDITED: A TEST; AND A RED OF THE JOIN CURED
 
 WRITTEN 10:02 PM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3059, this report's
@@ -501,6 +1544,139 @@ your one head."
 ### FILES OF ANOTHER HAND
 
 None. (tests/tools/skips.list.ts is joined by git from my own two sides.)
+
+## J 151: NO MOVER (TESTS ALONE). ROW O3143: THE HELPER `inside` READS A BOX OF NO LENGTH AS THE RULES' OWN READER DOES; NO CLAUSE TURNED RED
+
+WRITTEN 10:43 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-o3143, two commits
+over 4aba60b2 (J 150, the head of agent/boss_builder-sweep3): 72833aff (the failing test) and this one (the
+cure). 4955573a stays the head of agent/boss_builder-sweep2 and my ONE head for the seventh (the lead's bb74,
+bb76). No rule line is changed. Never rebased, never forced.
+
+### THE ASK (the lead's bb74 (5), 9:12 AM; the keeper's row O3143, 9:15 AM)
+
+"A failing test first, then the helper reads as inShape does, then the list of the clauses that changed their
+answer, each named. A clause that turns red by it is a finding and goes to its owner; you cure none in another
+owners file."
+
+### THE FAILING TEST (72833aff, measured red: 3 of 3)
+
+tests/sim/boss/helpers-inside.test.ts, new. inShape of src/sim/boss/lords/geometry.ts with no grow is the
+measure. Twelve shapes of the test's own (every kind a hazard may carry, two with a hole), each asked at every
+place of a lattice. Before the cure the helper differed at 197 places:
+- 196: a box of no length, read as a round of its half width; the rule says its middle point alone.
+- 1: the point of a sector with no inner edge, answered by the sector's facing; the rule says that point is in.
+held, groundOf and untold stand on the helper and read so too (the second clause).
+
+### THE CURE (this commit; the same file green, 3 of 3)
+
+tests/sim/boss/helpers.ts, `inside`: a box of no length is in at its middle point alone; the point of a sector
+with no inner edge is in. The helper keeps its own arithmetic: it does not call inShape.
+
+### THE LIST OF THE CLAUSES THAT CHANGED THEIR ANSWER (measured, one run with the helper made to write down each ask)
+
+WHICH FILES CAN REACH THE HELPER: 48 test files, found by following the names inside, held, groundOf and untold
+through the imports under tests/ (helpers.ts; the two helper files that use them, can-do-ride.ts and
+lords/close-ride.ts; lords/helpers.ts, which hands `inside` on). 46 of tests/sim/boss (17 of them the lords'),
+2 of tests/world/marks. All 48 run with the cured helper: 47 files passed, 1 skipped whole as it stands on
+main (lords/live-shape.measure.test.ts), 874 tests passed, 8 skipped, NONE RED.
+- A BOX OF NO LENGTH is asked by two clauses alone, both of tests/sim/boss/lords/over-ride-late.test.ts ("land
+  6: the lord over a knight at eight places of the wall ..." 24 asks; "land 7: ..." 8 asks). NONE CHANGED ITS
+  ANSWER: every one was no before and is no now.
+- THE POINT OF A SECTOR is asked once, in tests/sim/boss/lords/beam-mark.test.ts ("F1 Boreal Sweep: what the
+  tell prints covers every place the live beam hurts > on every live tick every place the beam hurts lies in
+  the print of its mark ..."). THAT ONE ASK CHANGED, from no to yes. The clause stays green. The lords' file;
+  nothing changed in it; told to its owner.
+So no clause leaned on the wrong reading of a box of no length, and none turned red.
+
+### FOUND BESIDE IT
+
+- tests/sim/boss/lanes.test.ts (mine), a small `awayFrom` of one block read a box of no length as a round too.
+  Mended in this commit: the distance to its middle point. The file is green (measured).
+- tests/sim/boss/role-helpers.ts l.78 (the roles builder's), `awayFrom`: the same reading, a box of no length
+  as a round of its half width. NOT TOUCHED. Told to its owner as a finding. Whether a clause leans on it is
+  UNKNOWN: not measured by me.
+- THE EDGE TO THE LAST BIT: on the very end edge of a box aslant the helper and the rule differ by the last bit
+  of a root (Math.hypot of three and three against the rule's own root of src/core/math; ten places of my
+  first lattice). No reading of a shape and no fault; the lattice is laid off that edge and the test's head
+  says so.
+
+### PICKS (rule 24, working picks, each with its undo)
+
+1. The sector's point is cured with the box, though the row names the box alone: the row's rule is "the helper
+   reads as inShape does". UNDO: the one line `if (d === 0) return true;` of the sector's case, and the shape
+   "a sector from its point" of the test.
+2. The helper keeps its own arithmetic and is held to inShape by the test, so that a test which asks the
+   helper is no echo of the rule. UNDO: make `inside` a call of inShape with no grow.
+3. The files that can reach the helper were found by their imports, not by running the whole list. UNDO: run
+   every file under tests/ with the writing helper (it is kept at /tmp/q18/o3143/helpers.probe.ts).
+
+### FILES OF ANOTHER HAND
+
+None changed. Read alone: src/sim/boss/lords/geometry.ts, tests/sim/boss/lords/*, tests/sim/boss/role-helpers.ts.
+
+## J 150: NO MOVER (TESTS ALONE). LOT 6 OF THE SWEEP: HOW A PHASE THAT IS OVER HANDS ON (nextPhase): 102 CHANGES, 15 STOOD GREEN, 4 HELD NOW, 11 NAMED NOT HELD
+
+WRITTEN 10:34 AM, Dec 11, 2026 MT (the clock read by `date`). THE HEAD: agent/boss_builder-sweep3, one commit over
+4955573a (J 149), which stays the head of agent/boss_builder-sweep2 and my ONE head for the seventh (the
+lead's bb74). No rule line is changed. Never rebased, never forced.
+
+### THE SWEEP
+
+One line of `nextPhase` (src/sim/boss/index.ts) changed at a time in a scratch copy, the source put back after
+each and proved the same by `cmp` at the end of every run. 102 changes: the entry, the tell's end (18), the
+strike's end with the Wall Stun, the Twin Charge, the Pounce and the Wall Breaker (41), the slam (5), the
+recovery (6), a signature's beat (4), the Wall Stun's end (4), an earned opening's end (11), the rest (5), the
+loop's opening (6), the approach (1).
+
+- First over 93 quick files of tests/sim/boss (clean: 1,342 passed): 76 caught, 26 stood green.
+- The 26 again over 259 more files (every file of tests/sim/boss under 10 s and the quick files of
+  tests/sound; clean: 4,803 passed): 11 caught (five sound moments and four of the chain, nine in
+  all, by tests/sim/boss/moments.test.ts; the lee and the beat of no seconds by breaker-la7.test.ts). 15 stood green.
+- NOT RUN for the 15: the 50 files of tests/sim/boss that take 10 s or more, and six slow files of
+  tests/sound (deaf, arms, owed, hunt, count, acts). The whole `npm test` is not mine to run.
+
+### FOUR HELD NOW, EACH MEASURED RED UNDER ITS CHANGE AND GREEN ON THE RULES AS THEY ARE
+
+1. "Every strike calls helpers" (the Warcry's own line read for any card). tests/sim/boss/giant.test.ts, one
+   test more: two helpers gone, the cry's marks still kept, the Hook that strikes after it bears none.
+   Under the change: 8 spawned for 6.
+2. "The crouch does not turn the body" (Pounce Chain, card G2). tests/sim/boss/giant-flanker.test.ts, one
+   test more: the rider leaves the first lane's line, and the body faces the second lane through its crouch
+   and its lunge. Under the change: it faced along the first lane. Every older scene kept him on the line.
+3. "The opening a stun was laid over is kept after it ended." tests/sim/boss/phases-lot6.test.ts (new, on a
+   double of the signature as signs-lot5 has): a stun over the loop's opening, then a stun in a tell of the
+   next loop; the second ends into the tell's next place. Under the change: the loop was counted again (2 for 1).
+4. "At the loop's last place the Wall Stun's end asks what is owed." The same file: a stronger Breaker's
+   Twin Charge ends in the wall; the loop's opening follows and nothing is asked; the owed opening begins as
+   that opening ends. Under the change: 'earned' for 'opening' on the stun's last tick.
+
+Clean: the three files 40 passed. tsc clean; `node tools/skips.mjs --check` PASS (171 rows).
+
+### ELEVEN NOT HELD, NAMED, AND WHY (READ in the source, not measured further)
+
+- Pounce, the crouch: `own.aim` and `own.lane` are not turned to the next lane (2). A lunge goes by its own
+  lane of the chain; nothing reads the two for a Pounce before the next tell writes them.
+- Pounce: the chain is not said over after the last lunge (1). Only a tell, a lunge or a crouch asks it, and
+  the next chain's first lane sets it anew.
+- Wall Breaker: the end ring is looked up without "still told" (1); the ring's id is kept after the slam
+  begins, and after a strike with no ring (2). No scene spends the end ring before its run ends, and the
+  "still told" guard covers the kept id.
+- Wall Breaker: the slam's first tick is not kept (1); the ring is still named after the slam (1). Nothing
+  reads either before the next tell writes it.
+- An open recovery and an earned opening shut at the loop's last place too (2). Equal by the frame's second
+  guard: a shut taken back on the same tick says nothing (`shuts`, `setOpen`).
+- A signature's beat leaves the fight open (1). No Breaker's last place has an open recovery (the Quake,
+  the Twin Charge), so no kit of today reaches the line.
+
+### PICKS (rule 24)
+
+- The eleven stand not held and not changed, as the four of lot 5 (J 147): no test is written for a line
+  nothing reads or no scene reaches. UNDO: write a test by the test's own hand on the state for any of them.
+- Tests 3 and 4 play a double, not a land's card. UNDO: drop phases-lot6.test.ts; the two changes stand green again.
+
+### FILES OF ANOTHER HAND
+
+None. Three test files of my own and this record.
 
 ## J 149: NO MOVER BY THE MEASURE. ROW O3140'S SECOND DOOR: A STUN THAT WAITED OUT THE FIRST RUN OF A TWIN CHARGE CLEARS THE MARKS NOT YET LIVE TOO
 

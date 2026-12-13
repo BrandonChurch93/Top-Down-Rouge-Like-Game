@@ -18,7 +18,7 @@ import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
 import type { Interlude } from './beat';
 import { laneBox, laneKept, laneTold } from './lane';
 import type { Lane } from './lane';
-import { footingOf, isPart, namedOrNull } from './role';
+import { entryKeyBegins, footingOf, isPart, namedOrNull } from './role';
 import type { Footing, Frame, LoopOwn, Role, RoleName } from './role';
 import { breakerSign } from './breaker';
 import type { BreakerGaps, BreakerLee, BreakerNow, BreakerSignature } from './breaker';
@@ -183,8 +183,9 @@ export type BossOwn = {
 };
 
 /**
- * A lane of a giant's lunge, told: where it starts (the body's feet), its locked aim, how far the body
- * travels along it, the id of its hazard and the tick its lunge starts.
+ * A lane of a giant's lunge, told: where the body stands at its start (its feet), its locked aim, how far
+ * the body travels along it, the id of its hazard and the tick its lunge starts. The lane's mark and the
+ * ground it hurts on start at the body's front edge, its hurt radius farther along the aim (lungeLane).
  */
 export type LungeTold = { x: number; y: number; aim: number; travel: number; hazard: number; liveAt: Tick };
 
@@ -841,7 +842,118 @@ function startFight(state: State, ctx: Ctx, fight: BossFight): void {
   if (role) {
     role.begin(state, ctx, fight, body);
     role.entry?.(state, ctx, fight, body);
-  } else if (own.kind === 'breaker') signOf(state)?.seams.begin?.(state, ctx, fight, body);
+  } else {
+    if (own.kind === 'breaker') signOf(state)?.seams.begin?.(state, ctx, fight, body);
+    // The first entry key begins on this tick, which the loop does not play (sayEntryKeys).
+    sayEntryKeys(ctx, body, state.clock.tick, state.clock.tick);
+  }
+}
+
+/**
+ * The Giant Gloam Hound's landing (game-plan/sound/cues.tsv, B346 `gloamhound_land`), named at this one
+ * place of the folder: the end of a lunge and the hound's entry key both say it through `sayLanding`.
+ */
+const LANDING = 'B346';
+
+function sayLanding(ctx: Ctx, body: { id: number; body: DataId }): void {
+  sayMoment(ctx, body, LANDING);
+}
+
+/**
+ * The Giant Gloam Hound's bound at its entry (game-plan/sound/cues.tsv, B345 `gloamhound_bound`; the map of
+ * the shared entry sound, game-plan/sound/coverage.tsv: "gloamhound_bound at entry key" of the hound's
+ * line). The bound of a lunge is the strike's beat of the Pounce Chain, which the data pairs beside this
+ * moment and the looking says (beats.ts): it is not said here.
+ */
+const BOUND = 'B345';
+
+/**
+ * The entry sounds of the first land's giants (the keeper's row O3332, the lead's bb95 of Dec 12, 2026:
+ * "a fault a player meets in the first ten minutes"; tests/sim/boss/giant-entry-key-sounds-first-land.test.ts):
+ * the Giant Boar Raider's `cleaver_on_shield` (game-plan/sound/cues.tsv, B065; boss card "Entry: ... 2, it
+ * bangs the cleaver on the shield once"; the map, game-plan/sound/coverage.tsv: "cleaver_on_shield at entry
+ * key" of his line) and `giant_boar_snort` (B064: "also Entry key 3"; "3, it snorts, tusks up"), and the
+ * Giant Gargoyle Hound's `hound_land` (B071; "2, lands low"; the map: "hound_land at entry key" of his line).
+ * Each stays the beat of an attack besides, which the data pairs beside this moment and the looking says
+ * (beats.ts): it is not said here.
+ */
+const CLEAVER = 'B065';
+const SNORT = 'B064';
+const HOUND_LANDS = 'B071';
+
+/**
+ * Two giants of land 7 whose rows name an entry key and nothing else of the frame's (the lead's bb95 (2),
+ * RULED BY THE PLAN: "a player hears each on the first step of its own entry key, counted from the step the
+ * ring locks ...; not on the ring's lock itself"): the Giant Redcap Cutthroat's `sickle_whet` (B340, "Entry
+ * key 2") and the Giant Blackthorn Knight's `slab_shield_thud` (B612, "Entry key 2 (STATED)"). The second
+ * place B612's row names is a PROPOSAL of the plan and is not built.
+ */
+const WHET = 'B340';
+const SLAB = 'B612';
+
+/**
+ * The entry sounds of the frame's bodies of the other lands (the keeper's row O3351, kin of O3332; the
+ * lead's bb97 (c) and bb98 of Dec 12, 2026; tests/sim/boss/frame-entry-key-sounds-every-land.test.ts): a
+ * prop or a move that its card's Entry line draws, said on the first tick of the key the data names under
+ * the cue's id (views.cueNumbers `entryKey`; the data's builder's a8b88a02, whose map of the keys is
+ * game-plan/sound/coverage.tsv). Where the sound is the beat of an attack besides, the data pairs it
+ * beside this moment and the looking says it (beats.ts): it is not said here. One name a row, each with
+ * the line of its card (game-plan/boss-cards). To undo a row: its name and its line in sayEntryKeys.
+ */
+/** The Giant Bog Drowned's `wet hook rasp` (LA3, B563), Entry key 1: game-plan/boss-cards/LA3-blighted-mire.md l.189, "entry, hook noses out". */
+const HOOK_RASP = 'B563';
+/** The Drowned Colossus's `bell lip rasp` (LA3, B122), Entry key 2: game-plan/boss-cards/LA3-blighted-mire.md l.18, "bell lip rises side-on". */
+const BELL_LIP = 'B122';
+/** The Giant Snow Stalker's entry sound (LA5, B696), Entry key 2: game-plan/boss-cards/LA5-frostpeak-pass.md l.189, "2. Drops into a wide four-paw braking crouch, snow spraying ahead"; its own row: "Nothing plays on the bound of key 1". */
+const SNOW_BRAKE = 'B696';
+/** The Avalanche Ettin's `twin-voice frost roar` (LA5, B219), Entry key 3: game-plan/boss-cards/LA5-frostpeak-pass.md l.14, "3. ... both heads roaring"; its own row: "Entry pose 3". */
+const TWIN_ROAR = 'B219';
+/** The Giant Glacial Ram's `Heavy cloven-hoof stomp` (LA5, B246), Entry key 1: game-plan/boss-cards/LA5-frostpeak-pass.md l.203, "1. Stomps out of the snowdrift". */
+const HOOF_STOMP = 'B246';
+/** The Giant Iron Juggernaut's `Heavy iron-greave stomp` (LA6, B275), Entry key 1: game-plan/boss-cards/LA6-ashen-citadel.md l.202, "1. Stomps into the ring". */
+const GREAVE_STOMP = 'B275';
+/** The Giant Blackthorn Knight's `glaive_swing` (LA7, B613), Entry key 3: game-plan/boss-cards/LA7-gloaming-glade.md l.235, "3, it raises the glaive upright". A WORKING PICK OF THE LEAD'S (bb97 (d), Dec 12, 2026, 6:11 AM MT), marked, for the first listening stop: the sound list's row reads UNKNOWN and is not touched. */
+const GLAIVE_RISES = 'B613';
+/** The Gold-Seam Titan's `titan_grind_step` (LA8, B353), Entry key 2: game-plan/boss-cards/LA8-dawnreach-terrace.md l.42, "2, the Titan steps through, the floor inlay flaring under its foot"; the map, game-plan/sound/coverage.tsv l.1675. */
+const GRIND_STEP = 'B353';
+/** The Giant Brazen Eye-Wheel's `eyewheel_spin_up` (LA8, B414), Entry key 2: game-plan/boss-cards/LA8-dawnreach-terrace.md l.227, "2, it spins in place, sparks flying". */
+const SPIN_UP = 'B414';
+/** The Giant Brazen Eye-Wheel's `rim_sparks` (LA8, B417), Entry key 2: game-plan/boss-cards/LA8-dawnreach-terrace.md l.227, "2, it spins in place, sparks flying". */
+const RIM_SPARKS = 'B417';
+/** The Giant Dawn Lancer's `lancer_stamp` (LA8, B420), Entry key 2: game-plan/boss-cards/LA8-dawnreach-terrace.md l.240, "2, it stamps to attention". */
+const LANCER_STAMP = 'B420';
+
+/**
+ * The sounds of the entry keys of a body the frame plays itself, a giant's and the Breaker's
+ * (game-plan/SOUND.md l.150: "A prop that a card's Entry line draws sounds at entry, with its key pose";
+ * ENEMIES-bosses.md l.227: "each entry key is held `boss_entry_key_s`", one after another from the tick the
+ * ring locks): a cue the data names an entry key for (views.cueNumbers) is said on the first tick of that
+ * key (role.ts, `entryKeyBegins`) of an entry begun on `from`, once, for the body the data pairs it with
+ * and for no other (beats.ts). Asked on every tick of the entry. A role says its own in its `entry`
+ * (role.ts). The bound and the landing: game-plan/sound/coverage.tsv, the map of the shared entry sound,
+ * "gloamhound_bound at entry key" and "gloamhound_land at entry key" of the Giant Gloam Hound's line (the
+ * keeper's row O3318). The first land's giants: row O3332. The Cutthroat's and the Blackthorn Knight's: the
+ * lead's bb95. The other lands': row O3351. To undo: its line here.
+ */
+function sayEntryKeys(ctx: Ctx, body: { id: number; body: DataId }, tick: Tick, from: Tick): void {
+  if (entryKeyBegins(ctx, BOUND, tick, from)) sayMoment(ctx, body, BOUND);
+  if (entryKeyBegins(ctx, LANDING, tick, from)) sayLanding(ctx, body);
+  if (entryKeyBegins(ctx, CLEAVER, tick, from)) sayMoment(ctx, body, CLEAVER);
+  if (entryKeyBegins(ctx, SNORT, tick, from)) sayMoment(ctx, body, SNORT);
+  if (entryKeyBegins(ctx, HOUND_LANDS, tick, from)) sayMoment(ctx, body, HOUND_LANDS);
+  if (entryKeyBegins(ctx, WHET, tick, from)) sayMoment(ctx, body, WHET);
+  if (entryKeyBegins(ctx, SLAB, tick, from)) sayMoment(ctx, body, SLAB);
+  if (entryKeyBegins(ctx, HOOK_RASP, tick, from)) sayMoment(ctx, body, HOOK_RASP);
+  if (entryKeyBegins(ctx, BELL_LIP, tick, from)) sayMoment(ctx, body, BELL_LIP);
+  if (entryKeyBegins(ctx, SNOW_BRAKE, tick, from)) sayMoment(ctx, body, SNOW_BRAKE);
+  if (entryKeyBegins(ctx, TWIN_ROAR, tick, from)) sayMoment(ctx, body, TWIN_ROAR);
+  if (entryKeyBegins(ctx, HOOF_STOMP, tick, from)) sayMoment(ctx, body, HOOF_STOMP);
+  if (entryKeyBegins(ctx, GREAVE_STOMP, tick, from)) sayMoment(ctx, body, GREAVE_STOMP);
+  if (entryKeyBegins(ctx, GLAIVE_RISES, tick, from)) sayMoment(ctx, body, GLAIVE_RISES);
+  if (entryKeyBegins(ctx, GRIND_STEP, tick, from)) sayMoment(ctx, body, GRIND_STEP);
+  if (entryKeyBegins(ctx, SPIN_UP, tick, from)) sayMoment(ctx, body, SPIN_UP);
+  if (entryKeyBegins(ctx, RIM_SPARKS, tick, from)) sayMoment(ctx, body, RIM_SPARKS);
+  if (entryKeyBegins(ctx, LANCER_STAMP, tick, from)) sayMoment(ctx, body, LANCER_STAMP);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -2165,14 +2277,6 @@ function along(l: { x: number; y: number; aim: number }, s: number): Vec {
   return { x: l.x + cos(l.aim) * s, y: l.y + sin(l.aim) * s };
 }
 
-/**
- * Where the middle of a round body of radius `r` lies when it has gone `s` along a lane `travel` long and is
- * kept inside the lane: no nearer either end than its radius; in a lane shorter than the body, its middle.
- */
-function inLane(travel: number, r: number, s: number): number {
-  return travel >= r + r ? Math.min(Math.max(s, r), travel - r) : travel / 2;
-}
-
 /** How far a lunge goes in one tick at its card's pace: the lane's length over the ticks of a whole lunge. */
 function lungeStride(ctx: Ctx, card: AttackTimes & LungeLane): number {
   return card.longL / Math.max(1, ctx.ticks(card.strikeS ?? 0));
@@ -2188,9 +2292,19 @@ function lungeTicks(ctx: Ctx, card: AttackTimes & LungeLane, travel: number): nu
  * straight ... S3 lands at the endpoint or earlier blocked stop. Stop on solid terrain; no separate endpoint
  * hit"; card G2, ENEMIES-bosses.md l.638): the body travels the lane's length, or as far as the ring wall or
  * a solid lets it. Null where that leaves no run.
- * PICK (ENEMIES-behaviours.md l.127 "clipping its feet-side edge at the locked origin" for the regular; the
- * giant's card names no origin): the lane starts at the body's feet, its centre, and not at its front as a
- * Breaker's does.
+ * RULED (the lead, Dec 11, 2026, 4:36 PM MT, the keeper's row O3219, his word of 6:52 PM: "a giants lane
+ * starts at the front edge of his body, by ENEMIES-bosses.md l.153 ... with l.601 (a giant runs every boss
+ * rule of section 1); the pick ... the centre, falls"): the lane starts at the body's front edge, as a
+ * Breaker's does, and is as long as the body travels; the body's own travel is not changed by it (lungeLane).
+ * What is given back here is where the BODY starts, its feet, and how far it travels. My PICK of the centre
+ * (from ENEMIES-behaviours.md l.127, the regular's "feet-side edge at the locked origin") is ended. The
+ * Giant Shield Shove keeps its fan at the body's feet: its own card says so (fanOf), and "a cards own word
+ * of place stands before the general line" (the same word of the lead).
+ * CARDS OF A LANE THAT SAY A WORD OF PLACE (the same word: "say such a case in your record"; J 163):
+ * card G2 "each next one from the end of the last" (showNextLane, RULED there); card G3 "ending in a
+ * Landing ring" (layEndRing, RULED there); the Giant Ram's tell "bright sweep from the lead foot to far
+ * rim" (ENEMIES-behaviours.md l.228) is the paint's sweep and gives no measure: the lane is the general
+ * line's.
  * PICK (l.155 names no measure of the stop): the lunge ends where the body's front meets the ring wall, as a
  * Charge's lane does, and where its body, by its own radius as every ground body's, meets a solid.
  * PICK (l.152 "on a clear flank"; no line says how clear): a lane cut shorter than one tick of the lunge at
@@ -2262,10 +2376,15 @@ function lungeCutHere(state: State, kit: Kit, own: BossOwn, boss: Enemy): boolea
   return cutUnderWidth(lungeMeets(state, boss, card, boss.pos, lungeAim(state, kit, own, boss, move)), card);
 }
 
-/** A lunge's lane as its card draws it: square-ended from the feet to the lunge's end, as wide as the card says. */
-function lungeLane(card: LungeLane, l: { x: number; y: number; aim: number; travel: number }): Lane {
-  const end = along(l, l.travel);
-  return { x0: l.x, y0: l.y, x1: end.x, y1: end.y, r: card.wideL / 2 };
+/**
+ * A lunge's lane as its card draws it: square-ended, as wide as the card says, from the body's front edge
+ * (ENEMIES-bosses.md l.153; the ruling of row O3219, lungeFrom) to where its front stops: as long as the body
+ * travels. `front` is the body's front edge from its centre, its hurt radius (the PICK of `front`).
+ */
+function lungeLane(card: LungeLane, l: { x: number; y: number; aim: number; travel: number }, front: number): Lane {
+  const start = along(l, front);
+  const end = along(l, front + l.travel);
+  return { x0: start.x, y0: start.y, x1: end.x, y1: end.y, r: card.wideL / 2 };
 }
 
 /**
@@ -2273,25 +2392,45 @@ function lungeLane(card: LungeLane, l: { x: number; y: number; aim: number; trav
  * contract's box, long or short (lane.ts, laneTold; the stand-in capsule of the ruling BUILD-36 is ended, the
  * keeper's rows O779 and O842).
  */
-function lungeTold(card: LungeLane, l: { x: number; y: number; aim: number; travel: number }): HazardShape {
-  return laneTold(lungeLane(card, l));
+function lungeTold(card: LungeLane, l: { x: number; y: number; aim: number; travel: number }, front: number): HazardShape {
+  return laneTold(lungeLane(card, l, front));
 }
 
 /**
  * What hurts in a tick of a lunge, the body having gone from `s0` to `s1` along its lane (l.155 "Leading
  * body 1.30 L deep, clipped inside lane, Hit once on overlap during travel").
- * PICK (the same line gives the depth and no shape): a round body, half the depth its radius, on the body's
- * own centre and kept inside the lane's two ends; a tick hurts on the ground it swept. With the card's
- * numbers the depth is the lane's width, so it fills the lane and never leaves the shape that was told.
+ * PICK (the same line gives the depth and no shape): a round body, half the depth its radius, kept inside
+ * the lane's two ends; a tick hurts on the ground it swept. With the card's numbers the depth is the lane's
+ * width, so it fills the lane and never leaves the shape that was told.
+ * PICK (row O3219: the lane starts at the body's front edge, lungeLane; "Leading body", and ENEMIES-bosses.md
+ * l.155 "a travelling body hurts only with its leading edge ... at its front"): the round body is the
+ * giant's LEADING part: its foremost point is the body's front edge, so its middle lies half the depth
+ * behind the front. At the lunge's end it reaches the lane's far end, where the front stops.
+ * To undo: `s0` and `s1` in the place of `s0 - rho` and `s1 - rho` (the round body on the front edge itself).
+ * RULED (the lead, Dec 11, 2026, 8:21 PM MT, his bb88 (2), on the ten rides of the report's J 163): "the
+ * round body is not held ahead of the front; it hurts only where the front has come. Your probe becomes
+ * your pick of the leading body". Until then the round body was held whole at the lane's near end from the
+ * first tick, and a lane shorter than the body is deep hurt whole from its first tick: both reached the
+ * body's depth ahead of the front at once.
+ * PICK (how the ruling is built; the card: "clipped inside lane", and the ruling of BUILD-36, point one, of
+ * the Charge's band: it "hurts nowhere behind ... the lane's start", leadingEdge): until the front has gone
+ * the body's depth from the lane's start, the round body is as deep as the front has gone: it lies between
+ * the lane's start and the front, and grows to its whole depth. Nothing hurts behind the lane's start,
+ * under the giant. The probe let the round body lie whole behind the front, its back under the giant's own
+ * body and outside the told lane. To undo: `r` in the place of `rho`, and no lower bound of the two middles.
+ * PICK (a lane shorter than the body is deep holds no such body; GAME-PLAN-settings.md l.133; the ruling's
+ * point one): the lane's told shape hurts, from its start as far as the front has come, and whole at the
+ * lunge's end; nothing beyond the lane's two ends. To undo: `lungeTold(card, l, front)`, the whole lane
+ * from the first tick.
  */
-function lungeBody(card: LungeLane, l: LungeTold, s0: number, s1: number): HazardShape {
+function lungeBody(card: LungeLane, l: LungeTold, front: number, s0: number, s1: number): HazardShape {
   const r = card.deepL / 2;
-  // A lane shorter than the body is deep holds no such body: the whole of the lane's told shape hurts, and
-  // nothing beyond the lane's two ends (GAME-PLAN-settings.md l.133; the ruling's point one).
-  if (l.travel < r + r) return lungeTold(card, l);
-  const a = along(l, inLane(l.travel, r, s0));
-  const b = along(l, inLane(l.travel, r, s1));
-  return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
+  const come = Math.min(l.travel, Math.max(0, s1));
+  if (l.travel < r + r) return lungeTold(card, { ...l, travel: come }, front);
+  const rho = Math.min(r, come / 2);
+  const a = along(l, front + Math.max(rho, s0 - rho));
+  const b = along(l, front + Math.max(rho, come - rho));
+  return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r: rho };
 }
 
 /**
@@ -2310,18 +2449,18 @@ const WAY_B: LungeWord = 'lane';
 /**
  * A lane of a lunge is told: its mark is laid for the tell and its lunge follows. The hazard is spent by its
  * first landed hit ("Hit once on overlap during travel"; card G2 "Hit each"), and carries the lane as the
- * plan draws it, square-ended from the feet to the lunge's end, as its printed footprint, under the word of
+ * plan draws it, square-ended from the body's front edge to where its front stops, as its printed footprint, under the word of
  * its way (LungeWord).
  */
 function layLunge(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes & LungeLane, l: { x: number; y: number; aim: number; travel: number }, tellS: number, word: LungeWord): LungeTold {
   const own = bossOwn(fight);
   const tick = state.clock.tick;
   const liveAt = tick + ctx.ticks(tellS);
-  const end = along(l, l.travel);
+  const lane = lungeLane(card, l, boss.hurtRadius);
   const hazard = addHazard(state, {
-    ownerId: boss.id, owner: 'boss', attack: card.name, card: card.code, class: card.class, phase: 'tell', shape: lungeTold(card, l),
+    ownerId: boss.id, owner: 'boss', attack: card.name, card: card.code, class: card.class, phase: 'tell', shape: lungeTold(card, l, boss.hurtRadius),
     liveAt, endAt: liveAt + lungeTicks(ctx, card, l.travel), once: true, raw: rawOf(state, ctx, card.class), own: {},
-    tellAt: tick, mark: { kind: word, shape: shapeBox(l.x, l.y, end.x, end.y, card.wideL / 2), from: tick },
+    tellAt: tick, mark: { kind: word, shape: shapeBox(lane.x0, lane.y0, lane.x1, lane.y1, lane.r), from: tick },
   });
   const told: LungeTold = { ...l, hazard: hazard.id, liveAt };
   own.chain.push(told);
@@ -2429,7 +2568,7 @@ function inheritedMark(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, mo
   if (move === 'cutin' || move === 'ram') {
     const c = move === 'cutin' ? kit.giant.cutin : kit.giant.ram;
     const l = lungeFrom(state, ctx, fight, boss, c, boss.pos, aim);
-    return l === null ? null : { shape: lungeTold(c, l), mark: laneMark(lungeLane(c, l)), strike: lungeTicks(ctx, c, l.travel) };
+    return l === null ? null : { shape: lungeTold(c, l, boss.hurtRadius), mark: laneMark(lungeLane(c, l, boss.hurtRadius)), strike: lungeTicks(ctx, c, l.travel) };
   }
   const fan = fanOf(boss, move, kit, aim);
   return { shape: fan, mark: fanMark(fan), strike: Math.max(1, ctx.ticks(attackOf(kit, move).strikeS ?? 0)) };
@@ -2608,17 +2747,24 @@ function wallBreakerHolds(state: State, ctx: Ctx, boss: Enemy): boolean {
   return dist(state.rider.pos, boss.pos) >= kitFor(state, ctx).giant.wallbreaker.fromL;
 }
 
-/** The end ring of a Wall Breaker's lane (card G3, l.648 "ending in a Landing ring ... of radius 2 L"). */
-function endRingOf(kit: Kit, l: { x: number; y: number; aim: number; travel: number }): Shape & { kind: 'circle' } {
-  const end = along(l, l.travel);
+/**
+ * The end ring of a Wall Breaker's lane (card G3, l.648 "ending in a Landing ring ... of radius 2 L"): round
+ * the lane's end, where the body's FRONT stops, `front` (its hurt radius) beyond where its middle stops
+ * (RULED, layEndRing).
+ */
+function endRingOf(kit: Kit, l: { x: number; y: number; aim: number; travel: number }, front: number): Shape & { kind: 'circle' } {
+  const end = along(l, front + l.travel);
   return { kind: 'circle', x: end.x, y: end.y, r: kit.giant.wallbreaker.ringR };
 }
 
 /**
  * A Wall Breaker's end ring is told with its lane (card G3, l.648 "both fill together over 1.1 s") and hurts
  * when the run is over (l.650 "drives the ram into the ground at the end: the end ring hurts, Heavy, 0.15 s").
- * PICK (the card names no place of the ring but the lane's end): its centre is where the body stops, the end
- * of the lane as it was told, cut by the wall or a solid where the lane is.
+ * RULED (the lead, Dec 11, 2026, 7:44 PM MT, his bb86 (c), the keeper's row O3219): "THE WALL BREAKERS END
+ * RING: NOT as built. Its middle is THE LANES END (ENEMIES-bosses.md l.649, l.651 and l.386), not the place
+ * where the body stops." The lane's end is where the body's front stops (lungeLane), cut by the wall or a
+ * solid where the lane is: the ram is driven into the ground at the body's front. My PICK of the place the
+ * body's middle stops is ended.
  * PICK (Hazard.liveAt is the tick a hazard first hurts, and the ring hurts a run's time after its fill is
  * whole): `tellAt` is the tell's first tick and `liveAt` the run's last; the tick its fill is whole, the
  * lane's `liveAt`, is in its own bag under `fullAt` for the drawer.
@@ -2629,7 +2775,7 @@ function layEndRing(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, told:
   const w = kit.giant.wallbreaker;
   const tick = state.clock.tick;
   const liveAt = told.liveAt + lungeTicks(ctx, w, told.travel);
-  const shape = endRingOf(kit, told);
+  const shape = endRingOf(kit, told, boss.hurtRadius);
   const hazard = addHazard(state, {
     ownerId: boss.id, owner: 'boss', attack: w.name, card: w.code, class: w.class, phase: 'tell', shape,
     liveAt, endAt: liveAt + ctx.ticks(w.ringS), once: true, raw: rawOf(state, ctx, w.class), own: { fullAt: told.liveAt },
@@ -2708,6 +2854,12 @@ function tooFar(state: State, ctx: Ctx, boss: Enemy, move: AttackName): boolean 
  * first loop's longer tells too.
  * PICK (the card names a later lane that leaves no way out, and none that the wall or a solid leaves no run
  * of): that lane is cancelled the same way.
+ * RULED (the lead, Dec 11, 2026, 7:44 PM MT, his bb86 (a), on my pick named to him at 7:23 PM; row O3219;
+ * ENEMIES-bosses.md l.153 with l.638 "each next one from the end of the last toward the rider"): "YOUR PICK
+ * STANDS. Each later lane starts at the landed bodys front edge toward its new aim, the aim is read from the
+ * landed middle, the bodys travel is unchanged." Where the giant does not turn, that start IS the end of the last lane; where it turns, the two
+ * lie on the same body edge, a chord apart. The other reading, the lane from the very end point of the last,
+ * would lay the lane beside the body's run by up to its hurt radius.
  */
 function showNextLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   const kit = kitFor(state, ctx);
@@ -2722,7 +2874,7 @@ function showNextLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): vo
   const aim = dist(rider, from) > 0 ? atan2(rider.y - from.y, rider.x - from.x) : last.aim;
   const tellS = tellOf(kit, own, p);
   const l = lungeFrom(state, ctx, fight, boss, p, from, aim);
-  if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(p, l)))) {
+  if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(p, l, boss.hurtRadius)))) {
     own.chainOff = true;
     return;
   }
@@ -2852,7 +3004,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // The way-out check on the plain attack itself (l.145): no run, or no place clear of the lane in reach,
       // and the giant rests. A lunge of an inherited slot comes here checked, on this tick and for this lane
       // (inheritedHolds).
-      if (l === null || (!checked && !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(c, l))))) return restInstead(state, ctx, fight);
+      if (l === null || (!checked && !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(c, l, boss.hurtRadius))))) return restInstead(state, ctx, fight);
       return startLunges(state, ctx, fight, boss, c, l, tellS, attack === 'cutin' ? WAY_A : WAY_B);
     }
     case 'pounce': {
@@ -2862,7 +3014,14 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // attack, which is checked in its turn.
       // PICK (LR29 names a mark that leaves no way out, and no line a first lane that the wall or a solid
       // leaves no run of): the same, the plain attack in its place.
-      if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(p, l)))) return startTell(state, ctx, fight, boss, plainOf(own));
+      if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(p, l, boss.hurtRadius)))) return startTell(state, ctx, fight, boss, plainOf(own));
+      // The Chain's own sounds, once a Chain, where its first lane is told (game-plan/sound/cues.tsv, B344:
+      // "tell of G2 Pounce Chain, first lane"; B441, the family's three pants: "tell of G2 Pounce Chain"; B069,
+      // the Giant Gargoyle Hound's snarl: "warning (tell) of G2", once a Chain by the lead's word of Dec 12,
+      // 2026, bb93): each is said for a body the data keys it to, for no other.
+      // PICK: here and not in startLunges, which tells a Cut-in, a Ram and a Wallbreaker too: the rows name
+      // the Pounce Chain, and B344's row names the inherited Cut-in as a PROPOSAL only.
+      sayMoment(ctx, boss, 'B344', 'B441', 'B069');
       return startLunges(state, ctx, fight, boss, p, l, tellS, WAY_A);
     }
     case 'wallbreaker': {
@@ -2871,7 +3030,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // The way-out check (LR29) of the lane and its end ring as one mark: no place clear of both in reach,
       // and the giant plays its plain attack, which is checked in its turn.
       // PICK (as for card G2's first lane): a lane that the wall or a solid leaves no run of is the same.
-      if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, marksAsOne([laneMark(lungeLane(w, l)), shapeMark(endRingOf(kit, l))], true))) return startTell(state, ctx, fight, boss, plainOf(own));
+      if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, marksAsOne([laneMark(lungeLane(w, l, boss.hurtRadius)), shapeMark(endRingOf(kit, l, boss.hurtRadius))], true))) return startTell(state, ctx, fight, boss, plainOf(own));
       startLunges(state, ctx, fight, boss, w, l, tellS, WAY_B);
       return layEndRing(state, ctx, fight, boss, own.chain[0]!);
     }
@@ -2925,6 +3084,9 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       if (!wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lane))) return startTell(state, ctx, fight, boss, plainOf(own));
       shape = laneTold(lane);
       printed = lane;
+      // The first lane's own sound (game-plan/sound/cues.tsv, B281: "also the first lane tell of B4"): a moment,
+      // since both lanes of a Twin Charge are one attack's tell and the second lane sounds otherwise (B288).
+      sayMoment(ctx, boss, 'B281');
       break;
     }
     case 'smash': {
@@ -3179,6 +3341,10 @@ function secondRun(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     own.until = state.clock.tick + ctx.ticks(card.recoveryS);
     return;
   }
+  // The second lane's own sound (game-plan/sound/cues.tsv, B288: "tell of the second lane of B4 Twin Charge";
+  // B019, the Ogre's maul whirl: "the second tell of B4 Twin Charge (1.1 s, between the two runs)"): each is
+  // said for the body the data keys it to, for no other.
+  sayMoment(ctx, boss, 'B288', 'B019');
   layTell(state, ctx, fight, boss, card, laneTold(lane), tellS, own.lane / kit.breaker.charge.paceLs, lane);
 }
 
@@ -3305,6 +3471,10 @@ function afterAttack(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, skip
  * answers no freePlace, or a land whose regular has no radius by the data, has no solid to answer for: the
  * marks stand on their points. The rider's clearance is asked at the birth as before (entryOf), not here.
  * To undo: lay every mark on its point again.
+ * PICK (which of the two sides is tried first at a step; no word of the plan or of this module named it,
+ * found by the roles' builder's sweep of Dec 12, 2026, 3:10 AM MT, who measured every test of the folder
+ * green with the other side first; the lead's bb95 (4): "name it in a comment"): the side the angle grows
+ * to, then the other (`[m, -m]` below). To undo: `[-m, m]`.
  */
 function callMarks(state: State, ctx: Ctx, fight: BossFight, kit: Kit, aim: number): Vec[] {
   const ring = fight.ring!;
@@ -3488,6 +3658,59 @@ function entryOf(fight: BossFight, kit: Kit, mark: Vec, rider: Vec, off: Circle 
 }
 
 /**
+ * The phases of the frame's own loops that count as attacking: a Freeze holds nothing in them (`frozen`) and
+ * the body is committed in them (`committedOf`). One list for both, so that the two cannot part.
+ * A signature's beat is a tell of its own (breaker.ts, BreakerSeams.after): its timing does not change.
+ * A crouch of a Pounce Chain stands inside its attack, in the next lane's tell: its timing does not change.
+ * The slam of a Wall Breaker is the last of its strike.
+ */
+function attacks(phase: BossPhase): boolean {
+  return phase === 'tell' || phase === 'strike' || phase === 'sign' || phase === 'crouch' || phase === 'slam';
+}
+
+/** The role's own word of LR67's "committed", as the frame asks it (role.ts, Role.committed: the roles' builder's to lay). */
+type RoleSays = { committed?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean | undefined };
+
+/**
+ * BossModule.committed, the frame's side (the contract's word, modules.ts; LR67, BALANCE-build.md l.96; the
+ * lead's rulings ct77 (3) and bb48 of Dec 10, 2026: "A WINDUP IS COMMITTED"): is this body of a fight under
+ * way committed to a hostile tell or strike on this tick? It reads; it writes nothing and says nothing.
+ *   - No fight under way, a fight that is not this frame's (a lord's), a body that is not the fight's, gone
+ *     or dead: undefined.
+ *   - The entry of every fight (the frame's own walk in): true. The lead's ruling bb49 (3) of Dec 10, 2026,
+ *     6:35 PM MT (br181): "The entry of a boss is committed (by LR67 at game-plan/BALANCE-build.md l.96)".
+ *     It is none of a move, a rest or a recovery; the frame holds nothing in it (`frozen`) and it lays no
+ *     hazard, so the hazards alone read it free and the body was shown frozen while it walked in.
+ *   - A role's fight: what the role says, and nothing where it says nothing (the hazards are then read by the
+ *     contract's reader, as before the word). A part of a role's fight is the role's to answer for too.
+ *   - A giant's and the Breaker's: true in the phases that count as attacking (`attacks`: the frame holds
+ *     nothing in them); the beat of a land's signature lays no hazard, so the hazards alone could not say it.
+ *     PICK (the word names "false while the fight says the body walks, rests or recovers"; l.96 lets a hard
+ *     Freeze fall "only in a move, rest or recovery without a committed hostile tell or strike"): in a walk,
+ *     a rest, a recovery or an opening the answer is true while a hazard of the body's own still stands in
+ *     its tell or live (a strike that outlasts its phase), as the lead's ruling of Dec 2, 2026 read it and as
+ *     the weapons read it until this word; false where none stands. So nothing that was read committed
+ *     before the word is read free by it. To undo: `false` in the last line.
+ */
+function committedOf(state: State, ctx: Ctx, enemyId: number): boolean | undefined {
+  const fight = state.boss;
+  if (!fight || fight.stage !== 'fight') return undefined;
+  const kind = fight.own['kind'];
+  if (kind !== 'giant' && kind !== 'breaker' && kind !== 'role') return undefined;
+  const enemy = enemyById(state, enemyId);
+  if (!enemy || enemy.gone || enemy.hp <= 0) return undefined;
+  const first = enemy.id === fight.enemyId;
+  if (!first && !isPart(fight, enemy)) return undefined;
+  const own = bossOwn(fight);
+  if (own.phase === 'entry') return first ? true : undefined;
+  const role: (Role & RoleSays) | null = roleFor(state, ctx, fight);
+  if (role) return role.committed?.(state, ctx, fight, enemy);
+  if (!first) return undefined;
+  if (attacks(own.phase)) return true;
+  return state.hazards.some((h) => h.ownerId === enemy.id && h.owner === enemy.owner && (h.phase === 'tell' || h.phase === 'live'));
+}
+
+/**
  * A Freeze on a giant or a boss (lead ruling LR67, game-plan/LEAD-RULINGS.md l.93; BALANCE-build.md l.96): it
  * holds the body "only while it walks, rests or recovers": the body stands and the clock of that rest, recovery
  * or opening stops, so the opening is longer by the hold. "During a tell or a strike ... the attack's timing
@@ -3499,10 +3722,7 @@ function entryOf(fight: BossFight, kit: Kit, mark: Vec, rider: Vec, off: Circle 
 function frozen(state: State, fight: BossFight, boss: Enemy): boolean {
   const own = bossOwn(fight);
   const tick = state.clock.tick;
-  // A signature's beat is a tell of its own (breaker.ts, BreakerSeams.after): its timing does not change.
-  // A crouch of a Pounce Chain stands inside its attack, in the next lane's tell: its timing does not change.
-  // The slam of a Wall Breaker is the last of its strike.
-  if (own.phase === 'tell' || own.phase === 'strike' || own.phase === 'sign' || own.phase === 'crouch' || own.phase === 'slam') {
+  if (attacks(own.phase)) {
     own.unheld = Math.max(own.unheld, boss.stunUntil);
     return false;
   }
@@ -3886,6 +4106,12 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     }
     case 'strike': {
       const hazard = hazardOf(state, own);
+      // "landing or hit of G2" (game-plan/sound/cues.tsv, B346, the Giant Gloam Hound's `gloamhound_land`: "A
+      // hound lands on turf"): the tick a lunge of the Pounce Chain ends and the body lands (card G2, l.641
+      // "Between lunges it lands and crouches"), once a lunge; the lead's ruling of Dec 11, 2026, 11:36 PM MT:
+      // "the landing sound belongs at the end of the lunge, where the body lands; the bound at the release".
+      // Said for the body the data keys it to (beats.ts). To undo: this one line.
+      if (own.attack === 'pounce') sayLanding(ctx, boss);
       // A Quake laid as a cast of fans ends whole (quakePieces).
       if (hazard && own.attack === 'quake') for (const piece of quakePieces(state, hazard)) piece.phase = 'spent';
       if (hazard) hazard.phase = 'spent';
@@ -4081,6 +4307,9 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   }
   boss.prev.x = boss.pos.x;
   boss.prev.y = boss.pos.y;
+  // A tick of the entry after its first (enter says the first): the sounds of the entry keys, counted from
+  // the tick the ring locked. No Freeze holds an entry (frozen), so every tick of it is asked.
+  if (own.phase === 'entry' && tick < own.until) sayEntryKeys(ctx, boss, tick, own.until - ctx.ticks((own.kind === 'giant' ? kit.giant : kit.breaker).entryS));
   if (own.kind === 'breaker' && own.phase !== 'entry') signOf(state)?.seams.tick?.(state, ctx, fight, boss);
 
   // A Freeze holds a walk, a rest or a recovery (LR67): nothing of the boss moves on this tick.
@@ -4169,7 +4398,7 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
           const at = along(l, s1);
           boss.pos.x = at.x;
           boss.pos.y = at.y;
-          if (hazard && hazard.phase === 'live') hazard.shape = lungeBody(attackOf(kit, own.attack) as AttackTimes & LungeLane, l, s0, s1);
+          if (hazard && hazard.phase === 'live') hazard.shape = lungeBody(attackOf(kit, own.attack) as AttackTimes & LungeLane, l, boss.hurtRadius, s0, s1);
           if (tick + 1 >= own.until) endOnRim(solidsOf(state), boss);
         }
       } else if (own.attack === 'quake') {
@@ -5113,6 +5342,11 @@ const unsaid: BossModule = {
     shareBar(state, fight, enemy);
     die(state, ctx, fight, enemy, hit, late ? dealt : 0);
     return { dealt, killed: true };
+  },
+
+  /** LR67's "committed", the frame's side (committedOf): a reading alone. */
+  committed(state, ctx, enemyId) {
+    return committedOf(state, ctx, enemyId);
   },
 
   /**
