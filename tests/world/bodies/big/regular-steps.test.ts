@@ -13,8 +13,21 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-/** The most bytes a picture of a mail holds (the lead's rule of the hand-in: each attached picture under it). */
-const MOST = 3_000_000;
+/**
+ * The file that names the most bytes a picture of a mail holds: the proof sheets' shared tool, which stops at it
+ * (`LIMIT`, the lead's rule as that file names it).
+ */
+const LIMIT_FILE = 'assets-src/body-common/sheet.py';
+/**
+ * The most bytes a picture of a mail holds (the lead's rule of the hand-in: each attached picture under it): READ BY
+ * ITS NAME out of LIMIT_FILE and typed nowhere here (the keeper's row O3692, Dec 13, 2026: until then this file typed
+ * the figure by hand, and a limit moved there would have left this one holding the old). THE LINE IS READ WHOLE: the
+ * name, one whole number as Python writes one (underscores between its digits), and after it nothing or a `#` note.
+ * A tool that names no such limit, or writes it as a sum, gives no number here, and the clause of the limit says so
+ * before it looks at a record. NOT HELD HERE: that dev/regular-steps-sheet.py, which lays these sheets, stops at the
+ * same limit; it types its own.
+ */
+const MOST = Number(/^LIMIT = (\d[\d_]*)[ \t]*(?:#.*)?$/m.exec(readFileSync(LIMIT_FILE, 'utf8'))?.[1]?.replace(/_/g, ''));
 /** A record's name: `regular-steps-sheet.json`, or a further sheet's `regular-steps-sheet-<a word>.json` (the sheet's `name=`). */
 const RECORD = /^regular-steps-sheet(-[a-z0-9-]+)?\.json$/;
 interface Row { state: string; steps: number; every: number; cells: { step: number; sha256: string; shown?: string[] }[] }
@@ -66,17 +79,23 @@ describe('A REGULAR\'S CARD AT PLAY, STEP BY STEP: THE SHEETS KEPT BESIDE THE BO
     expect(new Set(kept.map((k) => `${k.part}/${k.rec.sheet}`)).size).toBe(kept.length);
   });
 
-  it('each record names a sheet that stands beside it with its bytes and its sha256, small enough for a mail, and says it is not the build', () => {
+  it('each record names a sheet that stands beside it with its bytes and its sha256, and says it is not the build', () => {
     for (const { part, rec } of kept) {
       const file = `assets-src/${part}/proof/${rec.sheet}`;
       expect(existsSync(file), file).toBe(true);
       expect(statSync(file).size, file).toBe(rec.bytes);
-      expect(rec.bytes, file).toBeLessThanOrEqual(MOST);
       expect(createHash('sha256').update(readFileSync(file)).digest('hex'), file).toBe(rec.sha256);
       expect(rec.sheet.startsWith('Dusk Knight - Work In Progress - '), file).toBe(true);
       expect(rec.sheet.includes('NOT THE BUILD'), file).toBe(true);
       expect(rec.notTheBuild, file).toBe(true);
     }
+  });
+
+  // A CLAUSE OF ITS OWN, of the records alone: it opens no picture, so it is measured on a tree that lays the records
+  // and not their sheets too (the clause above holds each record's bytes to its sheet's).
+  it('no record says more bytes than a mail carries: the limit the proof sheets\' tool names, read there by its name', () => {
+    expect(Number.isInteger(MOST) && MOST > 0, `${LIMIT_FILE} names its LIMIT as one whole number on a line of its own: read ${MOST}`).toBe(true);
+    expect(kept.filter((k) => !(k.rec.bytes <= MOST)).map((k) => `${k.part}/${k.rec.sheet}: ${k.rec.bytes} bytes`)).toEqual([]);
   });
 
   it('the sheet\'s name says whose the ride is: a ride under replays/ is `a stored ride`, any other `an own ride`, and both stand among the kept', () => {
