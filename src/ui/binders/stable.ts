@@ -9,7 +9,7 @@ import { NO_VALUE, count, each, find, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { nameOf, words } from '../words';
-import { ITEMS, kindOf, stateOf as stockState } from './store';
+import { ITEMS, SEEN_NEW, kindOf, stateOf as stockState } from './store';
 import { STEPPER_ENDS } from '../compose';
 import type { Step } from '../road';
 import { clearedOf } from './g2/account';
@@ -47,6 +47,10 @@ export interface StableView {
   /** The looks bought, by id, and the count done of each achievement: by them the horse cloths the stepper walks. Not named: none. */
   looks?: readonly string[];
   deeds?: Readonly<Record<string, number>>;
+  /** The mounts new to the account, by id: those of its list of the new (src/app/settle.ts writes a mount won there). Not named: none. */
+  fresh?: readonly string[];
+  /** The mounts seen while this Stable stands (`press`): each keeps its mark in the view until the Stable is closed. Not named: none. */
+  tagged?: readonly string[];
 }
 
 const KEY = 'menu.stable.';
@@ -293,6 +297,12 @@ export function clothsOf(view: StableView): string[] {
  * the stages previewed and the legend's line are the screen's own, kept from the view before.
  */
 export function viewOf(account: Kept, was?: StableView): StableView {
+  // THE NEW MARK OF A MOUNT WON, the account's half (the map's row O2722; LEAD-RULINGS.md LR247 with LR430: "the
+  // NEW badge stands on the new thing ... from the moment the thing is revealed, won or granted until the player
+  // has focused it once"): the mounts of the account's list of the new, in its order; a thing of the Store that
+  // is new there is no matter of the Stable. Named only where there is one, so a view of no new mount is the
+  // view it was.
+  const fresh = (account.fresh ?? []).filter((id) => MOUNTS.some((m) => m.id === id));
   return {
     gold: account.gold,
     cleared: clearedOf(account),
@@ -305,6 +315,8 @@ export function viewOf(account: Kept, was?: StableView): StableView {
     preview: was?.preview ?? {},
     legend: was?.legend ?? null,
     ...(was?.turn === undefined ? {} : { turn: was.turn }),
+    ...(fresh.length > 0 ? { fresh } : {}),
+    ...(was?.tagged === undefined ? {} : { tagged: was.tagged }),
   };
 }
 
@@ -334,7 +346,17 @@ export function press(view: StableView, control: string): Step<StableView> | nul
     return { kind: 'deed', view, deed: { type: DEED.equipLook, kind, look }, then: 'stay' };
   }
   const mount = MOUNTS.find((m) => mountControl(m.id) === control);
-  if (mount !== undefined) return { kind: 'stay', view: { ...view, picked: mount.id } };
+  if (mount !== undefined) {
+    const picked = { ...view, picked: mount.id };
+    if (!(view.fresh ?? []).includes(mount.id)) return { kind: 'stay', view: picked };
+    // A NEW MOUNT'S TILE TAPPED IS SEEN (row O2722; LR430 (1) as LR511 (17)(ae) amends it: "a focus or a tap on
+    // it counts as that"): the deed of its seeing beside the pick, the Store's own (./store `SEEN_NEW`; the app
+    // takes any id out of the account's list of the new, src/app/core.ts). The mount stays marked in the view
+    // (`tagged`; LR511 (17)(ae): "The tag keeps its place until that tab is left or the screen is closed"): the
+    // Stable has no tab, so until it is closed.
+    const tagged = [...new Set([...(view.tagged ?? []), mount.id])];
+    return { kind: 'deed', view: { ...picked, tagged }, deed: { type: SEEN_NEW, thing: mount.id }, then: 'stay' };
+  }
   const line = Object.keys(LINES).find((l) => lineControl(l) === control);
   if (line === undefined) return null;
   const stages = LINES[line]?.length ?? 0;

@@ -4,6 +4,98 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O2722, G2'S HALF, PIECE A OF THREE: A NEW MOUNT'S TILE TAPPED IS SEEN; THE STILL OF O3651'S PROMPT; O3468 SKIPPED; OVER MAIN 48c727d8 (10:15 AM Dec 13, 2026 MT, clock read)
+
+One head over main 48c727d8190b75617725200e34f229c76987478a on the name agent/screens-2-o2722; its full sha is
+in the mail. src/data/MANIFEST.json NOT moved; no made file, no layout, no stored ride, no picture moved.
+THIS RECORD STANDS OVER MAIN'S RECORD OF MINE (newest there: O2812 of Dec 10). My entry of O3652 stands in
+ca8ca10b43f1816758839c038698a32881441051, of O3651 in 8e07935927198bf870ce6bc762b668d959c83eca, my entries of Dec 11
+to Dec 13 in 84302c42a600f8c4bc3803dfb99d9aed555c5622; none is in main. Where the heads are joined this file knots
+at its top: every entry is kept, newest on top (the lead's g2s204).
+
+### O2722, my half (the NEW mark of a mount won), read and cut in three pieces
+- THE PLAN: game-plan/LEAD-RULINGS.md l.334 (LR247 with LR430): "the NEW badge stands on the new thing, on a tab
+  that holds one and on Main's entry to that screen, from the moment the thing is revealed, won or granted until
+  the player has focused it once."; LR430 (1) as LR511 (17)(ae) amends it: "a focus or a tap on it counts as that."
+- THE FAULT, STATED by reads: src/app/settle.ts l.50 to l.52: "The NEW mark of a mount won is written here
+  (`fresh`); no screen shows it on a mount or takes it out yet (the Stable's, its binder's owner's)."
+  src/ui/binders/stable.ts held nothing of that list; a tile's press was a pick alone.
+- PIECE A, DONE HERE (the account's half; no file read, no tag looked for): `StableView.fresh` (the mounts of the
+  account's list of the new, in its order; named only where there is one) and `tagged`; `viewOf`; `press`: the
+  tile of a new mount asks the deed `{ type: SEEN_NEW, thing }` beside the pick (the Store's own deed,
+  src/ui/binders/store.ts l.149; src/app/core.ts l.2105 to l.2115 takes ANY id out of the account's list, so the
+  app is not touched) and keeps the mount in `tagged`. src/ui/binders/stable.ts 24 in, 2 out.
+- NO PICK in piece A: that the mark keeps its place until the screen is closed is LR511 (17)(ae)'s own line ("The
+  tag keeps its place until that tab is left or the screen is closed"); the Stable has no tab.
+- PIECE B, NOT DONE: the tag IN SIGHT on the tile. STATED by reads: none of the carried Stable files holds
+  `menu.main.new`; the planning's module research/round7/compose/screens/stable.py (1,495 l.) lays no NEW
+  (`lay_tiles` l.1053 to l.1064: tile, padlock, tick badge); the library lays a NEW by `badge`
+  (research/round7/compose/dk/widgets.py l.1690 to l.1716, "the largest of the three Text sizes that holds in its
+  room"). So a composed room is owed first, in pipeline/compose/moments/stable.py: a composer ride (K1's), made
+  files, and a still to the lead before it is laid. UNKNOWN: whether a NEW holds in a tile's width.
+- PIECE C, NOT DONE: Main's entry to the Stable. STATED: Main's gold NEW over STORE is a composed file's own
+  (src/ui/binders/main_menu.ts l.172 to l.181 `WITH_NEW`, l.225 to l.250: "none is laid here"); l.621
+  `fresh: holdsNew(account)` reads the Store's things alone. Composed Main files with a NEW over STABLE are owed.
+- THE TEST, new, tests/ui/binders/stable-new-account.test.ts (94 l., SEVEN clauses). A FAILING TEST FIRST, in two
+  steps. (1) The first six clauses (74 l.), MEASURED on main 48c727d8190b75617725200e34f229c76987478a with the test
+  alone before the cure was written (ended 10:12:25 AM): 3 failed | 3 passed (6). (2) FLOOR READER 1'S FIND
+  (10:26:24 AM, on his read of the six texts): the cure's line of `tagged` in press was held by no clause, nor the
+  account's order of `fresh`. Placed BEFORE the commit (the keeper, 10:29 AM: mine to place): clause two now
+  turns the list about; clause seven taps two new mounts in turn and one again. The seven-clause file MEASURED
+  RED on main's body of the binder (control c0, 10:30:50 AM): 4 failed | 3 passed (7): red are "the view names
+  its new mounts", "a tap asks the deed", "the mark stays", "the marks gather"; GREEN ON MAIN, so guards and no
+  red shown: the fixture, "an account with no new mount gives the view it gave before", "a tap on a tile of a
+  mount that is not new is the pick alone". The type check alone on main with the first six: exit 0 (10:12:48 AM).
+- THE TEETH OF THE NEW LINES, MEASURED by three made bodies of the binder, one line turned in each, the test
+  alone, K1's YES of 10:30:40 AM, the cure's body back by its sum after each: the marks turned to the tapped
+  mount alone, 1 failed | 6 passed, at the test's l.85 (10:31:02 AM); a plain add with no Set, 1 failed | 6
+  passed, at l.89 (10:31:12 AM); `fresh` in the data's order, 1 failed | 6 passed, at l.43 (10:31:22 AM).
+- MEASURED on the cure, each file alone, one ride a command: stable-new-account.test.ts 7 passed (7), 0 failed
+  (10:28:17 AM); the type check alone exit 0 (10:28:38 AM); with the first six clauses, before the find:
+  stable.test.ts 29 passed (29), 0 failed (10:13:59 AM); g2-road.test.ts 5 passed (5), 0 failed (10:14:35 AM);
+  the binder has not moved since (md5 2daadaa81a7d98be6beb972872ab7871). No clause of another test is turned.
+- NOT MEASURED: the whole `npm test`, the build, any test of tests/app (lists and builds are K1's).
+- NOT HELD: that the app's deed takes a MOUNT's id out (read in core.ts, held by no test of mine); that the
+  account's list ever holds a mount (settle.ts's own, read).
+
+### THE STILL OF THE GROWN PROMPT (the lead's g2s204; row O3651's head 8e079359), three runs, scratch alone
+- ASKED: "ONE still of the grown prompt (Revive, upright phone, Text size 150)". A BOUND STILL OFF THE ROAD: the
+  carried file bound by the head's binder and drawn by the painter in a scratch page; no road, no press.
+- RUN ONE (9:55:13 to 9:55:16 AM): node exit 1, NO PICTURE. MY FAULT: a build key `minify: 'esbuild'` that the
+  pattern (tests/ui/stills/drawn3.mjs l.44 to l.47) has not; this vite holds no esbuild.
+- RUN TWO (9:58:44 to 9:58:58 AM): node exit 3, void by its own clauses; a picture that is NOT the grown prompt,
+  shown to nobody as it. MY FAULTS: the page bound before the table of widths had come (src/ui/own-words.ts l.38
+  to l.45, l.69 to l.72: no face known, so nothing measured and nothing grown; the test awaits it,
+  buy-single-lines.test.ts l.83; the app lays again when it comes, src/app/game.ts l.975); and it asked a
+  sentence's name whole where the file names `buy prompt line <n>`.
+- RUN THREE (10:04:13 to 10:04:27 AM), the last on K1's word: node exit 0, as looked for by its clauses. BY
+  CLAUSE: page faults 0, kit faults 0, lacks 0, canvas = window 1179x2556, as many sentences bound as in the
+  file, one at least higher than the file laid it, the table not owed. BY MY READING of its facts, held by no
+  clause: three sentences; the first [35, 406, 323, 29] in the file, [35, 377, 323, 86.5] bound (up 29, its foot
+  down 28.5: the prompt goes up by Math.round(57.5) / 2, g2/prompt-lines.ts l.73 to l.77); the two under it
+  lower by 28.5, 58 high as in the file. IN NO FACT: that the first stands on three lines (O3651's test holds it).
+- Floor reader 5 read every text before its run and opened the picture (10:06:54 AM): no line against. THE LEAD
+  (g2s205, 10:07 AM) opened it: "NO FAULT SEEN BY ME. It stays A WORKING LOOK". Nothing of it is committed.
+- The site folders of the three runs and the out folders of runs one and two are removed on K1's yes, each by its
+  whole path; /tmp/g2still3/out (the picture, the facts) stays.
+
+### O3468 SKIPPED (the keeper told 9:52:30 AM), STATED by reads
+- The half is G2's: src/ui/save-banner.ts l.55 to l.58 (its pick E: "Its binder lays it from those moments, on
+  every group"); src/ui/binders/settings.ts l.225 lays the Save status row alone; rule BN is
+  game-plan/LEAD-RULINGS.md l.447. It waits on the landing of 84302c42 (the banner helpers stand there alone).
+
+### OWED FROM THE ENTRY OF O3652 (lines added here, nothing there changed)
+- CORRECTION: that entry's log line of 9:29:39 says the cure of src/ui/binders/hand-parts.ts is "19 in, 6 out";
+  21 in, 6 out is right (floor reader 5's word of 9:42:43 AM).
+- Clause 1 of tests/ui/binders/hand-flight-hud-rows.test.ts is a guard: green on main, no red was shown for it.
+- NOT HELD there: the test and the binder hold PICK O3652-1 in the same words; that the first slot in the file's
+  order is the lowest is asked by nobody.
+- MY TWO SLIPS there, said to K1 (9:43 AM), taken by him as slips: a control that laid another body over a
+  tracked file with no line to him first; the type check four times.
+- O3652 after its record: commits 9:42:57 to 9:43:02 AM; floor reader 5 PASSED ca8ca10b 9:44:33; pushed once
+  9:44:41 to 9:44:47 to agent/screens-2-o3652; handed in g2s218, 9:45:06 AM. The keeper (9:37 AM): my find of five
+  upright-phone hand files with neither strip nor HUD rows goes on row O3084, no new row.
+
 ## O2812: THE SAVE GROUP'S FORMS OF TWO THINGS AT ONCE; THE APP BUILDER'S LOT TAKEN (5:53 PM Dec 10, 2026 MT, clock read)
 
 THE FORMS ARE CARRIED AND NOT APPROVED: the build composed them (moments ending `_not_approved`); no look of
