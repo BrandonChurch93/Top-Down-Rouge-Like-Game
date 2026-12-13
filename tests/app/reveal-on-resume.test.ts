@@ -34,7 +34,7 @@ import { fusions, settingNumber, weapons } from '../../src/data/index';
 import { ALWAYS_OPEN, partnerRelic } from '../../src/sim/cards/pool';
 import { buildModules, ticksOf } from '../../src/sim/index';
 import type { Ctx, DataId, Modules, Recipe, State } from '../../src/sim/index';
-import { chestOf } from '../../src/ui/binders/chest';
+import { KEY_COLLECT, chestOf } from '../../src/ui/binders/chest';
 import { MOMENTS as EVOLUTION } from '../../src/ui/binders/evolution';
 import { CONTINUE, MOMENTS as FUSED, SKIP } from '../../src/ui/binders/fusion';
 import { RESUME_CARD } from '../../src/ui/binders/main_menu';
@@ -62,7 +62,7 @@ const PAUSE = 'pause';
 const PAUSE_RESUME = 'run.pause.resume';
 const LEAVE = 'run.pause.leave';
 const SAVE_AND_LEAVE = 'run.pause.leave_save_btn';
-const COLLECT = 'run.chest.collect';
+const COLLECT = KEY_COLLECT;
 
 /** The rules of the game, with one ready recipe and an elite's chest dropped under the rider at the first tick (tests/app/reveal.test.ts). */
 function modulesOf(recipe: Recipe): () => Modules {
