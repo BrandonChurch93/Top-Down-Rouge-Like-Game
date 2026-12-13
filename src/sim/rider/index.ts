@@ -1981,11 +1981,14 @@ function promptGuard(state: State, ctx: Ctx): number {
   // PICK (game-plan/GAME-PLAN-exact-rules.md l.123, H3: "with fresh input guard"): the plan names no guard
   // of its own for the revive prompt; the guard of a hand, card_input_delay_s, is used
   // (game-plan/STORES.md l.637: "the input guard of the card hands applies, so a press meant for the fight
-  // starts nothing").
+  // starts nothing"). The kit says the same and goes before the plan: kit/addenda/037-level-up-is-a-moment.md,
+  // rule 10, "it is the rules' guard of the hand, of a chest's decisions and of the revive prompt, and a
+  // longer value would hold all three".
   // PICK (game-plan/GAME-PLAN-settings.md l.58, the player's row "Card input delay", whose choices go down
   // to nothing; l.18, "Every setting takes effect immediately without restarting a run"): no line says what
-  // the prompt's guard is where the player set the hand's under the data's number. The greater of the two
-  // is taken, the lead's working pick (his rf72 of Dec 11, 2026; the keeper's row O3164): a longer row is
+  // the prompt's guard is where the player set the hand's under the data's number, and no addendum does
+  // (rule 10 above speaks of a longer value alone). The greater of the two is taken,
+  // the lead's working pick (his rf72 of Dec 11, 2026; the keeper's row O3164): a longer row is
   // the longer guard at his fall too, and a shorter one, or none, never lets the press of the fight spend
   // or throw away a charge (l.637). The player's number is read by the contract's one reader of it. To
   // undo: return the ticks of `chosen` alone (the row rules), or of `least` alone (the row is the hand's).

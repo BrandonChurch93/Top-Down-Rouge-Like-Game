@@ -7,6 +7,12 @@
 // without restarting a run". No line says what the prompt's guard is where the player set the hand's to
 // nothing or under the data's number (game-plan/GAME-PLAN-exact-rules.md l.123, H3, has "with fresh input
 // guard" and no length).
+// THE KIT, which goes before the plan: kit/addenda/037-level-up-is-a-moment.md, rule 10 (l.136):
+// "`card_input_delay_s` stays 0.35 s: it is the rules' guard of the hand, of a chest's decisions and of the
+// revive prompt, and a longer value would hold all three." So the prompt's guard IS the hand's, by the
+// kit's own word, and a longer value holds the prompt too: the upper half of the ruling below. Of a
+// player's row UNDER the data's number no addendum has a word (floor reader 7's search of 001 to 052,
+// Dec 13, 2026, STATED): the lower half is the lead's working pick alone.
 //
 // THE RULING, a working pick of the lead where the plan has no line (his rf72 of Dec 11, 2026, by the
 // keeper's row): the prompt's guard is THE GREATER of the data's `card_input_delay_s` and the player's row.
@@ -19,8 +25,8 @@
 // data's number on a fixture, for a run that gave none. tests/app/revive-guard-look.test.ts and
 // tests/ui/binders/revive-guard-look.test.ts hold the LOOK of the two buttons inside the guard and read its
 // length from the state: none of the three names the length where the player chose one.
-// THE RED of this file, before the cure: clauses (2), (3) and (5) at each value of the plan's row that is
-// over the data's number.
+// THE RED of this file, before the cure: clauses (2), (3), (5) and (6) at each value of the plan's row that
+// is over the data's number.
 //
 // WHAT IS RIDDEN. The real loop with the registry's own modules (clause (1)), the first level, the bed's
 // two seeds. The knight's fall is by this test's hand (his health set to nothing after the level's first
@@ -35,7 +41,10 @@
 //       prompt stands, the charge is whole), and the same press on the first step past it raises him;
 //   (4) a run that gave no value rides on the data's number;
 //   (5) a value changed inside a run holds at the next prompt that opens (GAME-PLAN-settings.md l.18), at
-//       each value of the plan's row.
+//       each value of the plan's row;
+//   (6) at each value, a press of FALL on every step inside that guard ends no run (he lies, the prompt
+//       stands, the charge is whole), and the same press on the first step past it ends the run by his
+//       death: the half of the harm that ends the run (floor reader 7's reading of Dec 13, 2026).
 //
 // NOT HELD HERE: the hand's and the chest's guards (tests/sim/cards/, tests/sim/chests/player-delay.test.ts,
 // their owners'); the look of the buttons (the two files named above); a value changed while a prompt
@@ -61,6 +70,12 @@ const CHARGES = settingNumber('revive_charges');
 const VALUES = planValues();
 
 const RISE: InputBody = { type: 'prompt', prompt: 'revive', rise: true };
+const FALL: InputBody = { type: 'prompt', prompt: 'revive', rise: false };
+/** The road of a run that ends by his death (src/sim/contract: the event `runEnded` and the run's end). */
+const DEATH = 'death';
+
+/** The roads of the runs a step's events end: none while he lies at the prompt. */
+const ended = (events: readonly SimEvent[]): string[] => events.flatMap((e) => (e.type === 'runEnded' ? [e.route] : []));
 
 /** The two rows of the view these clauses are ridden at: none of them is a clause of the view. */
 const VIEWS: readonly (readonly [string, Partial<RunStart>])[] = [
@@ -138,6 +153,30 @@ describe('row O3164: the Revive prompt\'s guard is the greater of the data\'s nu
           expect(has(report.events, 'revived')).toBe(true);
           expect(state.rider.hp).toBeGreaterThan(NONE);
           expect(state.run.overlay).toBeNull();
+        });
+
+        it(`(6) ${told}: FALL is refused on every step inside that guard and ends the run on the first step past it`, () => {
+          const sim = ride(seed, view, seconds);
+          const state = sim.state;
+          sim.step();
+          const { gate } = fall(sim);
+          const end = gate + guardOf(seconds);
+          const inside = end - state.run.gateTick;
+          expect(inside).toBeGreaterThan(NONE);
+          let refused = NONE;
+          while (state.run.gateTick < end) {
+            const report = sim.step([FALL]);
+            expect(ended(report.events)).toEqual([]);
+            expect(state.run.end).toBeNull();
+            expect(state.run.overlay?.kind).toBe('revive');
+            expect(state.rider.reviveLeft).toBe(CHARGES);
+            refused++;
+          }
+          expect(refused).toBe(inside);
+          const report = sim.step([FALL]);
+          expect(ended(report.events)).toEqual([DEATH]);
+          expect(state.run.end?.route).toBe(DEATH);
+          expect(state.rider.reviveLeft).toBe(CHARGES);
         });
 
         it(`(5) ${told}, chosen inside the run: the next prompt that opens holds it`, () => {
