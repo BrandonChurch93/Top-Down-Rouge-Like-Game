@@ -194,6 +194,23 @@ export interface Host {
    */
   way(e: Enemy, dx: number, dy: number): number;
   /**
+   * One step of a walk to a place, the way round a solid as the module's own walk takes it (the keeper's row
+   * O3765; BALANCE-feel.md l.326: props "stop ground bodies only"): the body goes `len` L toward `to`, or
+   * onto `to` where it lies nearer than that; with `past` the whole `len` along the same way, beyond `to`.
+   * Straight where the way is clear; along the edge of a solid that stands in it, on the side the module
+   * keeps for the body until the place opens again, and never into it (the pursuit's own two rules, read
+   * and not written anew). The wall of a locked ring ends the step of a body that stood whole inside it, as
+   * it ends a stride of the module's. A body that flies is stopped by what stops a flier alone.
+   * It gives back the share of `len` the body went: 1 for the whole, 0 where `len` is not over 0 or the body
+   * stands on `to`. Of the body it writes the place (`pos`) alone, and in the module's own bag the turn it
+   * keeps round a solid, which the pursuit shares: the speed told (`vel`) and the facing are the hand's to
+   * write, as after `step`. Not asked of it: the room of the crowd and the knight in the way.
+   * `to` is also how far ahead the way is felt for a solid (no farther than the place): a hand that walks
+   * along a bearing names a place well ahead on it, with `past` or without.
+   * Optional in the type alone, as `place` is: a hand of a bed with none falls back to `step`.
+   */
+  walk?(e: Enemy, to: Vec, len: number, past?: boolean): number;
+  /**
    * A rally: link the targets to `by` until the tick; `speedOnly` leaves their next Graze as it is.
    * `pushCap`, where the rally's card names one (ENEMIES-elites.md l.45, `CaptainBraceKnockback`): the most of
    * a push a linked body that is no elite takes while the link lasts; the hand reads it from its card.

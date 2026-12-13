@@ -2193,6 +2193,25 @@ export function hostOf(state: State, ctx: Ctx): Host {
       e.pos = { x: e.pos.x + dx * share, y: e.pos.y + dy * share };
       return share;
     },
+    // One step of a hand's walk to a place (./frame.ts, Host.walk; row O3765): the pursuit's own way round a
+    // solid (wayRound, with the turn it keeps in the body's bag) and its slide along the edge (moveRound),
+    // neither written anew; the stride's hold at the wall of a locked ring (wallHeld).
+    // PICK (the row names the way round and the slide; ENEMIES-bosses.md l.84, "Ours is a solid wall", names
+    // no hand's walk): the wall holds the step as it holds a stride of a chase that heads past the knight,
+    // since `step`, which the hands walked by until now, stops at it too (./clip.ts). To undo: `laid` for
+    // `held` below.
+    walk(e: Enemy, to: Vec, len: number, past?: boolean): number {
+      const d = dist(e.pos, to);
+      if (!(len > 0) || !(d > 0)) return 0;
+      const solids = solidsFor(state, ctx, e, defOf(e));
+      const was = e.pos;
+      const way = wayRound(solids, e, aiOf(e), to, (to.x - was.x) / d, (to.y - was.y) / d, d);
+      const reach = past ? len : Math.min(len, d);
+      const laid = moveRound(solids, was.x, was.y, e.radius, way.x * reach, way.y * reach);
+      const held = wallHeld(state, e, was, laid);
+      e.pos = held;
+      return dist(was, held) / len;
+    },
     link(by: Enemy, targets: Enemy[], until: number, speedOnly: boolean, pushCap?: number): void {
       for (const o of targets) {
         if (o.owner !== 'enemies' || o.gone) continue;
