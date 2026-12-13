@@ -411,6 +411,39 @@ describe('the units whose views are set below', () => {
   });
 });
 
+describe('a view of a screen set again', () => {
+  // The first unit whose plan holds a view of the first screen, by the rule: the guard above holds that there is one.
+  const [unit] = Object.keys(plan).filter(holdsFirstScreen) as [string];
+  const cfg = real();
+  const [, otherWindow] = windowNames as [string, string];
+  const screens = Object.entries(plan[unit]!.views).filter(([, rule]) => rule === FIRST_SCREEN).map(([name]) => name);
+  const found = Object.fromEntries(screens.map((name) => [name, { window: otherWindow, rule: FIRST_SCREEN, screen: A_SCREEN, moment: A_MOMENT }]));
+  // The earlier setting: each such view holds the made screen at the made moment.
+  const earlier: Config = structuredClone(cfg);
+  earlier.units[unit]!.views = viewsSet(unit, cfg, found, FOLDER) as Config['units'][string]['views'];
+
+  it('takes the earlier setting\'s moment off the view where the screen found names none', () => {
+    // The keeper's row O3729 of Dec 13, 2026: a screen may stand with no moment (src/contracts/game.ts, ScreenNow:
+    // `moment: string | null`; the screen the page names is found with null then), and the view once set held the
+    // earlier setting's moment on: a moment the page did not stand at. The screen found is written as ever.
+    expect(screens.length).toBeGreaterThan(0);
+    for (const name of screens) {
+      expect((earlier.units[unit]!.views[name] as Record<string, unknown>).moment, name).toBe(A_MOMENT);
+      const again = viewsSet(unit, earlier, { [name]: { ...found[name]!, moment: null } }, FOLDER) as Record<string, Record<string, unknown>>;
+      expect(again[name]!.screen, name).toBe(A_SCREEN);
+      expect(Object.hasOwn(again[name]!, 'moment'), name).toBe(false);
+    }
+  });
+
+  it('writes the moment the screen found names over the earlier setting\'s', () => {
+    const other = `${A_MOMENT}_named_later`;
+    for (const name of screens) {
+      const again = viewsSet(unit, earlier, { [name]: { ...found[name]!, moment: other } }, FOLDER) as Record<string, Record<string, unknown>>;
+      expect([again[name]!.screen, again[name]!.moment], name).toEqual([A_SCREEN, other]);
+    }
+  });
+});
+
 describe.each(SET_UNITS)('a unit\'s views once set: %s', (unit) => {
   const cfg = real();
   const [aWindow, otherWindow] = windowNames as [string, string];
