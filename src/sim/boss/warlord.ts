@@ -126,8 +126,9 @@ const GUARDS = ['Swarmer', 'Pack Flanker', 'Heavy Shieldbearer'];
  * tick is read by the rider's hits on the same tick and by the guard's own walk and its cards on the tick
  * after. So a touch that is to be harmless on this tick names the tick after it (`Enemy.harmlessUntil`: "a
  * tick ahead"), and a hold that is to stand at the guard's next step names the tick after that step.
+ * Told out of the file, so that a signature that writes such a word of its own names this one (O3479).
  */
-const AHEAD = 1;
+export const AHEAD = 1;
 
 export type WarlordAttack = 'call' | 'roar' | 'reave' | 'muster';
 
@@ -462,7 +463,12 @@ export type WarlordOwn = LoopOwn & BeatsOwn & {
   trails: { shapes: HazardShape[]; from: Tick; until: Tick; grounds?: number[] } | null;
   /** The guards whose banner glow a stagger took (Stagger.noGlow), while the stagger's stand lasts. */
   noGlow: number[];
-  /** The guards a stagger paused, and the tick each pause ends (Stagger.hold). */
+  /**
+   * The guards a stagger paused, and the tick each pause ends (Stagger.hold).
+   * A LEAVE GIVEN BY NAME (Dec 12, 2026, 10:09 PM MT; the keeper's row O3479): land 2's signature
+   * (warlord-la2.ts) writes this one key of the role's bag from its seams `tick`, `called` and `beat`, to
+   * stand a guard still at its entry. No other signature writes a key of this bag (beat.ts, BeatSeams.tick).
+   */
   paused: { id: number; until: Tick }[];
   /** True from a stagger that asked it (Stagger.noHaste) to the end of the attack that follows it. */
   noHaste: boolean;
