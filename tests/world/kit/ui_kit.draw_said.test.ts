@@ -1,0 +1,117 @@
+// KIT 190 (the kit builder's row of lb236 and pr230; the lead's kt110 (6) of Dec 12, 2026: "a draw of the stills
+// tool that ends at once says why in the json reporter too"; red first).
+//
+// WHAT WAS WRONG, MEASURED BY READING the runner (vitest 5.1.2, node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js,
+// the json reporter's `onTestRunEnd`): a row's `failureMessages` are that row's OWN errors, and a file's `message`
+// is the file's own first error. A fault thrown in a `beforeAll` of a `describe` stands on the describe: on no row
+// and not on the file. Its rows read as not run. So where a kit's test drew its stills in such a `beforeAll`
+// (tests/world/kit/ui_kit.lay.test.ts) and the tool ended at once, the plain reporter said why and the json one,
+// which a seat reads when it rides a list, held no word of it.
+//
+// THE RULE (tests/world/kit/drawn.mjs): the `beforeAll` KEEPS the draw's fault and does not throw it; every plain
+// row throws it first (`said()`), so each row is red with the tool's own last lines; a row that waits its cure as
+// an expected fail returns at once where the draw fell (`fell()`), which the runner reads as red ("Expect test to
+// fail", node_modules/vitest/dist/chunks/run.zBhXlcZQ.js), never as green.
+//
+// HOW IT IS HELD, WITH NO BROWSER AND NO STILLS TOOL: one child run of the runner with the json reporter on one
+// fixture (tests/world/kit/fixtures/draw_said/), a file that draws before its rows by the same helper, with a
+// script in the tool's place that says one line and ends at once. And the file that draws is read as text.
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { CODE, WHY } from './fixtures/draw_said/ends_at_once.mjs';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const KIT = 'tests/world/kit';
+const FIXTURES = `${KIT}/fixtures/draw_said`;
+const HELPER = `${KIT}/drawn.mjs`;
+/** The kit's test that draws its stills before its rows, cured by KIT 190. */
+const LAY = `${KIT}/ui_kit.lay.test.ts`;
+/** The limit every suite of the kit's test files names, in ms (tests/world/kit/ui_kit.test.ts holds it equal in
+ * each); the one child run of the runner on one small file stands under it too (MEASURED: under one second). */
+const READS_MS = 60_000;
+/** How a kit's test starts the stills tool by its own hand, as every one did before KIT 190 (the words are set
+ * together here, so that this file does not hold them itself). */
+const OWN_SPAWN = ['spawn(process.execPath,', '[TOOL'].join(' ');
+/**
+ * THE FILES THAT STILL DRAW BY THEIR OWN HAND and so say nothing in the json reporter where their draw ends at
+ * once. A NAMED LIST, held here so it cannot grow unseen; each goes off it with a ride of its own (each starts the
+ * browser). ui_kit.lay.test.ts is not on it.
+ */
+const WAITING = [
+  'ui_kit.lot_O1615.test.ts',
+  'ui_kit.lot_O1794.test.ts',
+  'ui_kit.lot_O1921.test.ts',
+  'ui_kit.lot_O1922.test.ts',
+  'ui_kit.page_strips.test.ts',
+  'ui_kit.stills_alone.test.ts',
+];
+
+type Row = { status: string; title: string; failureMessages: string[] };
+type Report = { success: boolean; numTotalTests: number; numFailedTests: number; testResults: { name: string; status: string; message: string; assertionResults: Row[] }[] };
+
+/** One child run of the runner on the fixture, with the json reporter writing to a folder of the system's own. */
+function child(): { code: number | null; said: string; report: Report | null } {
+  const dir = mkdtempSync(join(tmpdir(), 'kit-draw-said-'));
+  const out = join(dir, 'report.json');
+  try {
+    // The child is a run of its own: nothing of this run's own words for the runner goes with it.
+    const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('VITEST')));
+    const run = spawnSync(process.execPath, [join('node_modules', 'vitest', 'vitest.mjs'), 'run', '--config', `${FIXTURES}/vitest.config.mjs`, '--reporter=json', `--outputFile=${out}`], { cwd: ROOT, encoding: 'utf8', timeout: READS_MS, env });
+    return { code: run.status, said: `${run.stdout}${run.stderr}`, report: existsSync(out) ? (JSON.parse(readFileSync(out, 'utf8')) as Report) : null };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+describe('a draw that ends at once says why in the json reporter (KIT 190)', { timeout: READS_MS }, () => {
+  it('every row of a file whose draw ended at once is red in the json report, and each says the tool\'s own code and its own last line', () => {
+    const ran = child();
+    expect(ran.report, `the child wrote no report; it ended with ${ran.code} and said: ${ran.said.split('\n').slice(-12).join(' | ')}`).not.toBeNull();
+    const report = ran.report!;
+    expect(ran.code, 'a run with red rows ends with a code that is not 0').not.toBe(0);
+    expect(report.success).toBe(false);
+    expect(report.testResults.length, 'one file is ridden: the fixture').toBe(1);
+    const file = report.testResults[0]!;
+    expect(file.name.endsWith('ended_at_once.fixture.mjs'), file.name).toBe(true);
+    expect(file.status).toBe('failed');
+    const rows = file.assertionResults;
+    expect(rows.map((r) => r.title), `the file's own message: ${file.message}`).toEqual(['a first row', 'a second row']);
+    for (const row of rows) {
+      expect(row.status, row.title).toBe('failed');
+      const said = row.failureMessages.join('\n');
+      expect(said, row.title).toContain(`ended with ${CODE}`);
+      expect(said, row.title).toContain(WHY);
+    }
+    expect(report.numFailedTests).toBe(rows.length);
+  });
+
+  it('the kit\'s test that draws before its rows draws by the helper and keeps the fault: no run of the tool by its own hand, its beforeAll is the keeper\'s, and every row of that describe asks the keeper first', () => {
+    const text = readFileSync(join(ROOT, LAY), 'utf8');
+    expect(existsSync(join(ROOT, HELPER)), HELPER).toBe(true);
+    expect(text.includes(OWN_SPAWN), `${LAY} starts the tool by its own hand`).toBe(false);
+    expect(/import \{ drawBy, kept \} from '\.\/drawn\.mjs';/.test(text), `${LAY} imports the helper`).toBe(true);
+    expect(text.includes('beforeAll(drawn.before, DRAWS_MS);'), `${LAY} gives beforeAll the keeper's own`).toBe(true);
+    // The describe that draws: from its opening to the next describe of the file.
+    const from = text.indexOf('describe(\'the page\\\'s own faults of lay');
+    expect(from).toBeGreaterThan(-1);
+    const to = text.indexOf('\ndescribe(', from + 1);
+    const body = text.slice(from, to === -1 ? undefined : to);
+    // A row opens by the runner's word, plain or chosen, and its title: a quote or a template right after the bracket.
+    const rows = body.match(/\bit(?:\.[a-z]+)?\)?\(['`]/g) ?? [];
+    const plain = body.match(/^\s+drawn\.said\(\);$/gm) ?? [];
+    const waits = body.match(/^\s+if \(drawn\.fell\(\)\) return;$/gm) ?? [];
+    expect(rows.length).toBeGreaterThan(0);
+    expect(plain.length, 'rows that throw the kept fault first').toBeGreaterThan(0);
+    expect(waits.length, 'the rows that may wait as an expected fail return at once where the draw fell').toBe(1);
+    expect(plain.length + waits.length, `${rows.length} rows open in the describe that draws`).toBe(rows.length);
+  });
+
+  it('the files of the kit that still start the tool by their own hand are the named ones, and no other', () => {
+    const own = readdirSync(join(ROOT, KIT)).filter((n) => n.endsWith('.test.ts') && readFileSync(join(ROOT, KIT, n), 'utf8').includes(OWN_SPAWN)).sort();
+    expect(own).toEqual(WAITING);
+  });
+});
