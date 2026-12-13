@@ -34,6 +34,366 @@
    "lossless": false,
    "quality": 90,
    "status": "approved key picture (references/approved/)"
+  },
+  {
+   "id": "enemy_land1_battering_rammer",
+   "name": "picture.enemy_la1_battering_rammer",
+   "what": "the Bestiary's picture of enemy_la1_battering_rammer: the frame idle-1 of body-la1-battering-rammer (baked/idle-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_battering_rammer.png",
+   "sha256": "28804ef588a0c7efe0a4c803e9b7880ff559c44eba00a99c7d4973b6285c4901",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-battering-rammer/original/t3_idlehit.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_battlement_gargoyle",
+   "name": "picture.enemy_la1_battlement_gargoyle",
+   "what": "the Bestiary's picture of enemy_la1_battlement_gargoyle: the frame move-1 of body-la1-battlement-gargoyle (keys/move-1.png), cut to the body's own bounds, scaled from 632 by 644; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_battlement_gargoyle.png",
+   "sha256": "a407be53d755672eca4cc3f6f0c7235c6e4660a4bcbb85ab4d6cdc30132b24da",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_boar_raider",
+   "name": "picture.enemy_la1_boar_raider",
+   "what": "the Bestiary's picture of enemy_la1_boar_raider: the frame idle-1 of body-la1-boar-raider (baked/idle-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_boar_raider.png",
+   "sha256": "2418cb9778414a8075a5933d853edabe83188af6ab704b3d14e5f516956da8e9",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_idlehit.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_brigand_crossbowman",
+   "name": "picture.enemy_la1_brigand_crossbowman",
+   "what": "the Bestiary's picture of enemy_la1_brigand_crossbowman: the frame idle-1 of body-la1-brigand-crossbowman (baked/idle-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_brigand_crossbowman.png",
+   "sha256": "4b3b679be799aacb8b709011d756fa1964538e118d4acbb86e13d75ac1b1a340",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_brigand_quarrelmaster",
+   "name": "picture.enemy_la1_brigand_quarrelmaster",
+   "what": "the Bestiary's picture of enemy_la1_brigand_quarrelmaster: the frame move-1 of body-la1-brigand-quarrelmaster (keys/move-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_brigand_quarrelmaster.png",
+   "sha256": "21819cebb339e1bbaae0d6fc16c92bc50cd9a7fa455f15d8098b77618cd36f99",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_camp_looter",
+   "name": "picture.enemy_la1_camp_looter",
+   "what": "the Bestiary's picture of enemy_la1_camp_looter: the frame idle-1 of body-la1-camp-looter (baked/idle-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_camp_looter.png",
+   "sha256": "aa2795895f972b1d98e9dafcd44a6f5248e3696868b839acefe4b30caf55c688",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-camp-looter/original/t1_idlehit.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_carrion_crow_swarm",
+   "name": "picture.enemy_la1_carrion_crow_swarm",
+   "what": "the Bestiary's picture of enemy_la1_carrion_crow_swarm: the frame windup-1 of body-la1-carrion-crow-swarm (baked/windup-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_carrion_crow_swarm.png",
+   "sha256": "48a79d6393b8fed695d9dc18f799e9b3c5170987ead9b870798ae48fd8f056c9",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_castellan_vane",
+   "name": "picture.enemy_la1_castellan_vane",
+   "what": "the Bestiary's picture of enemy_la1_castellan_vane: the frame p1-rest-1 of body-la1-castellan-vane (keys/p1-rest-1.png), cut to the body's own bounds, scaled from 329 by 742; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_castellan_vane.png",
+   "sha256": "9c84f6e3d5fa502b543cd4c5a62346d1996bb6dba76c15ea4a7f217aa0947c28",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t1_p1march.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_castellan_vane_phase2",
+   "name": "picture.enemy_la1_castellan_vane.phase2",
+   "what": "the Bestiary's picture of enemy_la1_castellan_vane.phase2: the frame p2-rest-1 of body-la1-castellan-vane (keys/p2-rest-1.png), cut to the body's own bounds, scaled from 331 by 674; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_castellan_vane_phase2.png",
+   "sha256": "af6da8a605aa01cc50d81f282ba04700d81e25e91aa61b9aa46e98c471ccdacf",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t2_p2flinch.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_castellan_vane_phase3",
+   "name": "picture.enemy_la1_castellan_vane.phase3",
+   "what": "the Bestiary's picture of enemy_la1_castellan_vane.phase3: the frame p3-rest-1 of body-la1-castellan-vane (keys/p3-rest-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_castellan_vane_phase3.png",
+   "sha256": "2b9d127cb77047aadb9546a552d5927021b7c603eb8b34c7c11ba06dbb313a59",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t5_p3rest.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_fox_plunder_rider",
+   "name": "picture.enemy_la1_fox_plunder_rider",
+   "what": "the Bestiary's picture of enemy_la1_fox_plunder_rider: the frame move-1 of body-la1-fox-plunder-rider (keys/move-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_fox_plunder_rider.png",
+   "sha256": "81da912bc515d018c1ea967a3848cfe2c604aa3e8b403ae5f3e4e1f87546dc0b",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-fox-plunder-rider/original/t1_boar.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_gargoyle_hound",
+   "name": "picture.enemy_la1_gargoyle_hound",
+   "what": "the Bestiary's picture of enemy_la1_gargoyle_hound: the frame idle-1 of body-la1-gargoyle-hound (baked/idle-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_gargoyle_hound.png",
+   "sha256": "c58e3d712905462581daf5d073fbc4e12670c84262a28bbffb8f113d611d7fcd",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_giant_battering_rammer",
+   "name": "picture.enemy_la1_giant_battering_rammer",
+   "what": "the Bestiary's picture of enemy_la1_giant_battering_rammer: the frame move-1 of body-la1-giant-battering-rammer (keys/move-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_giant_battering_rammer.png",
+   "sha256": "39a0e04fb180e82ca5fed046d21119f7a3a562a7d3a9df4bb3eb29defe7f22d4",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-giant-battering-rammer/original/t1_move.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_giant_boar_raider",
+   "name": "picture.enemy_la1_giant_boar_raider",
+   "what": "the Bestiary's picture of enemy_la1_giant_boar_raider: the frame move-1 of body-la1-giant-boar-raider (keys/move-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_giant_boar_raider.png",
+   "sha256": "9b3c0cd316c604107aa95ffa87d17519f4f6db769ed89404bc85bbdcc1903dd3",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-giant-boar-raider/original/t3_move.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_giant_gargoyle_hound",
+   "name": "picture.enemy_la1_giant_gargoyle_hound",
+   "what": "the Bestiary's picture of enemy_la1_giant_gargoyle_hound: the frame move-1 of body-la1-giant-gargoyle-hound (keys/move-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_giant_gargoyle_hound.png",
+   "sha256": "8c278c36f11858698aeccac511b4ebfa6332cd7c0c7013a4fa208490f75d0826",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-giant-gargoyle-hound/original/t1_move.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_houndmaster",
+   "name": "picture.enemy_la1_houndmaster",
+   "what": "the Bestiary's picture of enemy_la1_houndmaster: the frame idle-1 of body-la1-houndmaster (keys/idle-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_houndmaster.png",
+   "sha256": "bfb724b17d5b622167f83188ce9a2cf9941aa1e1d5129b4b9f49841d8faa9477",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-houndmaster/original/t2_idle.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_ironclad_captain",
+   "name": "picture.enemy_la1_ironclad_captain",
+   "what": "the Bestiary's picture of enemy_la1_ironclad_captain: the frame idle-1 of body-la1-ironclad-captain (baked/idle-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_ironclad_captain.png",
+   "sha256": "106a0a2af5eedd2431a5fbdd583837bd4f2a258957d096632f91d4873998af88",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-ironclad-captain/original/t2_idle.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_ogre_knight",
+   "name": "picture.enemy_la1_ogre_knight",
+   "what": "the Bestiary's picture of enemy_la1_ogre_knight: the frame idle-1 of body-la1-ogre-knight (baked/idle-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_ogre_knight.png",
+   "sha256": "2634f84ba21cbf34f742de203a0a5df3e3396638870ad81ddc7d4b44a970113d",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-ogre-knight/original/t1_idlehit.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_powder_badger",
+   "name": "picture.enemy_la1_powder_badger",
+   "what": "the Bestiary's picture of enemy_la1_powder_badger: the frame move-1 of body-la1-powder-badger (keys/move-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_powder_badger.png",
+   "sha256": "8533d99b74f950ffe29358d0f6efe25923cabe3fd805fb7571e020ec70ea110b",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-powder-badger/original/t1_move.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_rookery_gargoyle",
+   "name": "picture.enemy_la1_rookery_gargoyle",
+   "what": "the Bestiary's picture of enemy_la1_rookery_gargoyle: the frame move-1 of body-la1-rookery-gargoyle (baked/move-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_rookery_gargoyle.png",
+   "sha256": "9cb15ba8109afdb4ecbe79624cb893062e5ea13c2db473d7e4ef699899cde390",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t2_move.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_siege_breaker_ogre",
+   "name": "picture.enemy_la1_siege_breaker_ogre",
+   "what": "the Bestiary's picture of enemy_la1_siege_breaker_ogre: the frame move-1 of body-la1-siege-breaker-ogre (keys/move-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_siege_breaker_ogre.png",
+   "sha256": "3a1230c99816607590ba43fae638b5b2cb2bc5896737584a4ca0dbb6021339b4",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-siege-breaker-ogre/original/t1_move.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_siege_sapper",
+   "name": "picture.enemy_la1_siege_sapper",
+   "what": "the Bestiary's picture of enemy_la1_siege_sapper: the frame idle-1 of body-la1-siege-sapper (baked/idle-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_siege_sapper.png",
+   "sha256": "797bb928084dbc66af3b80f53f3e00124d3a996c5a4f04cf144bbf7c15f224a5",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-siege-sapper/original/t1_idlehit.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_skull_banner_warchief",
+   "name": "picture.enemy_la1_skull_banner_warchief",
+   "what": "the Bestiary's picture of enemy_la1_skull_banner_warchief: the frame move-1 of body-la1-skull-banner-warchief (keys/move-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_skull_banner_warchief.png",
+   "sha256": "5cbe47232e0caf084240243ab4952655e68b9cf615d30828c05ba2ddf92e05c8",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-skull-banner-warchief/original/t1_move.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+  },
+  {
+   "id": "enemy_land1_warhorn_herald",
+   "name": "picture.enemy_la1_warhorn_herald",
+   "what": "the Bestiary's picture of enemy_la1_warhorn_herald: the frame idle-1 of body-la1-warhorn-herald (baked/idle-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "picture": "assets-src/pictures/tiles/enemy_land1_warhorn_herald.png",
+   "sha256": "b8652abaea6c0d2d8a418bbf5e8b55fe7c8f8b935d47a765706c3cccb0082a70",
+   "made": "assets-src/pictures/tiles.json",
+   "from": [
+    "assets-src/body-la1-warhorn-herald/original/t1_idlehit.png"
+   ],
+   "lossless": false,
+   "quality": 90,
+   "method": 4,
+   "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
   }
  ]
 }

@@ -10,7 +10,10 @@
 // on its row of pack.json), the PNG it is read from (`picture`, with its sha256), the originals it is traced to
 // (`from`; tools/marks.mjs reads them from pack.json), and how it is written: `lossless` true writes every
 // pixel as it is (a picture with a clear ground), else an opaque picture as a lossy WebP of the recipe's
-// `quality`. No pixel is cut, scaled or repainted here.
+// `quality`; a lossy row that names the writer's `method` too is a picture with a clear ground written as the
+// items are, its alpha kept whole (pipeline/art/lib/webp.mjs, `encodeWebpAlpha`: "For a single picture a screen
+// places"; the lead's wsb224 of Dec 12, 2026, 7:39 PM MT, of the Bestiary's pictures: "As the items are
+// written."). No pixel is cut, scaled or repainted here.
 // PICK (the lead's order of Dec 4, 2026, 12:57 PM MT, point 2, as the items carry `asked`): each row of
 // sheets[] carries the ledger's field `hold` with the ledger's word `menus`: a picture of the menus is let go
 // when a land is loaded (src/app/doorways/picture-memory.mjs; both names are read there and typed nowhere here).
@@ -22,7 +25,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { decodePng } from './lib/png.mjs';
-import { encodeWebp, encodeWebpLossy } from './lib/webp.mjs';
+import { encodeWebp, encodeWebpAlpha, encodeWebpLossy } from './lib/webp.mjs';
 import { webpSize } from './items.mjs';
 import { HOLD_FIELD, MENUS } from '../../src/app/doorways/picture-memory.mjs';
 
@@ -31,6 +34,8 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const PICTURES = { part: 'assets-src/pictures', recipe: 'assets-src/pictures/recipe.json', out: 'public/assets/pictures', folder: 'pictures', packer: 'pictures', json: 'pack.json', hold: MENUS, nameField: 'name' };
 const CHANNELS = 4;
 const OPAQUE = 255;
+/** The writer's highest method (pipeline/art/lib/webp.mjs, `encodeWebpAlpha`: "the writer's method (0 to 6"). */
+const METHODS = 6;
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const isSum = (s) => typeof s === 'string' && /^[0-9a-f]{64}$/.test(s);
 
@@ -57,6 +62,7 @@ export function readRecipe(root = ROOT) {
     if (!Array.isArray(p.from) || !p.from.length || p.from.some((o) => typeof o !== 'string' || !o)) say(`${p.id}: \`from\` names no original`);
     if (typeof p.lossless !== 'boolean') say(`${p.id}: \`lossless\` is neither true nor false`);
     if (p.lossless === false && !(Number.isInteger(p.quality) && p.quality >= 1 && p.quality <= 100)) say(`${p.id}: a lossy file asks a \`quality\` from 1 to 100`);
+    if (p.method !== undefined && (p.lossless !== false || !(Number.isInteger(p.method) && p.method >= 0 && p.method <= METHODS))) say(`${p.id}: \`method\` is the writer's, a whole number from 0 to ${METHODS}, of a lossy file with a clear ground alone`);
     if (typeof p.status !== 'string' || !p.status) say(`${p.id}: \`status\` says nothing`);
   }
   return { recipe, faults };
@@ -89,17 +95,17 @@ export function buildPictures(root = ROOT) {
     if (!whole) continue;
     let img;
     try { img = decodePng(read, p.picture); } catch (e) { faults.push(e.message); continue; }
-    if (!p.lossless) {
+    if (!p.lossless && p.method === undefined) {
       let clear = 0;
       for (let i = CHANNELS - 1; i < img.data.length; i += CHANNELS) if (img.data[i] !== OPAQUE) clear += 1;
       if (clear) { faults.push(`${p.id}: ${clear} px of ${p.picture} are not opaque; a lossy file is for an opaque picture alone (\`lossless\`: true keeps a clear ground)`); continue; }
     }
-    const bytes = p.lossless ? encodeWebp(img) : encodeWebpLossy(img, p.quality);
+    const bytes = p.lossless ? encodeWebp(img) : p.method === undefined ? encodeWebpLossy(img, p.quality) : encodeWebpAlpha(img, p.quality, p.method);
     const file = `${p.id}.webp`;
     files.set(file, bytes);
     json.pictures[p.picture] = p.sha256;
     json.frames[`${p.id}/whole`] = { sheet: json.sheets.length, from: [...p.from] };
-    json.sheets.push({ file, [PICTURES.nameField]: p.name, width: img.width, height: img.height, bytes: bytes.length, sha256: sha256(bytes), ...(p.lossless ? {} : { lossy: p.quality }), [HOLD_FIELD]: PICTURES.hold });
+    json.sheets.push({ file, [PICTURES.nameField]: p.name, width: img.width, height: img.height, bytes: bytes.length, sha256: sha256(bytes), ...(p.lossless ? {} : { lossy: p.quality }), ...(p.method === undefined ? {} : { method: p.method }), [HOLD_FIELD]: PICTURES.hold });
     json.memoryBytes += img.width * img.height * CHANNELS;
     facts.push({ id: p.id, name: p.name, file, width: img.width, height: img.height, bytes: bytes.length, lossless: p.lossless });
   }

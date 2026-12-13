@@ -1,0 +1,35 @@
+{
+ "note": "The Bestiary's pictures of the bodies (OWED O1722), read by pipeline/art/tiles.mjs: one picture a body of the packs below, cut from a frame of the body's own part and laid as a row of recipe.json beside this file; never by hand. RULED by the lead (wsb223 of Dec 12, 2026, 7:33 PM MT: \"Land 1s Bestiary tiles may be laid before the hold by screen; my word of Dec 10 that forbade a file before it is lifted for Land 1 alone\"; \"The hold by screen stays owed for Lands 2 to 8\"; wsb224 of 7:39 PM MT: \"24 rows, the lords two further phases cut from p2-rest and p3-rest; they are working pictures like the rest\"; \"As the items are written.\"). A body's frame is the first of the first of `sets` its look holds; a body that holds none of them, and a picture that is no look of a part, has its frame in `picks`.",
+ "screen": "src/ui/layouts/codex_bestiary",
+ "packs": [
+  "la1"
+ ],
+ "sets": [
+  "idle",
+  "move"
+ ],
+ "picks": {
+  "enemy_la1_carrion_crow_swarm": {
+   "part": "body-la1-carrion-crow-swarm",
+   "frame": "windup-1",
+   "why": "PICK: the part holds no `idle` and no `move` (its sets are windup, strike, recovery, hit, death); the first frame of its first set (assets-src/body-la1-carrion-crow-swarm/part.json, `looks[0].sets`)"
+  },
+  "enemy_la1_castellan_vane": {
+   "part": "body-la1-castellan-vane",
+   "frame": "p1-rest-1",
+   "why": "PICK: the lord's sets are named by his phase; as the lead's wsb224 names `p2-rest` and `p3-rest` for his further phases, his first is `p1-rest` (assets-src/body-la1-castellan-vane/part.json, `looks[0].sets`)"
+  },
+  "enemy_la1_castellan_vane.phase2": {
+   "part": "body-la1-castellan-vane",
+   "frame": "p2-rest-1",
+   "why": "the lead's wsb224 of Dec 12, 2026, 7:39 PM MT: \"the lords two further phases cut from p2-rest and p3-rest\""
+  },
+  "enemy_la1_castellan_vane.phase3": {
+   "part": "body-la1-castellan-vane",
+   "frame": "p3-rest-1",
+   "why": "the lead's wsb224 of Dec 12, 2026, 7:39 PM MT: \"the lords two further phases cut from p2-rest and p3-rest\""
+  }
+ },
+ "written": "assets-src/items/recipe.json",
+ "status": "working look, not approved: under the GUARD (no painted look of the screens is called finished before Brandon has approved the look sample); judged by no one"
+}

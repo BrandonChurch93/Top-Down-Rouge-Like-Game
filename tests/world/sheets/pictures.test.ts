@@ -12,6 +12,7 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { webpSize } from '../../../pipeline/art/items.mjs';
 import { LIST, mine } from '../../../pipeline/art/pack.mjs';
 import { PICTURES, ROOT, buildPictures, checkPictures, readRecipe, writePictures } from '../../../pipeline/art/pictures.mjs';
+import { TILES } from '../../../pipeline/art/tiles.mjs';
 import { HOLD_FIELD, MENUS, PACK_FILE, groupOf, holdsOf, landCodes } from '../../../src/app/doorways/picture-memory.mjs';
 
 /**
@@ -45,9 +46,12 @@ const BYTES_A_PIXEL = 4;
 afterAll(() => rmSync(WORK, { recursive: true, force: true }));
 
 describe('the menus\' pictures: the recipe', () => {
-  it('is whole, and names the knight of the Loadout and land 1, each once', () => {
+  it('is whole, and names the knight of the Loadout and land 1, each once, beside the rows the Bestiary\'s script lays in', () => {
     expect(readRecipe().faults).toEqual([]);
-    expect(recipe.pictures.map((p) => p.name).sort()).toEqual([LAND_1, KNIGHT].sort());
+    // the Bestiary's rows carry their list as `made` and are held by tests/world/sheets/tiles.test.ts
+    const laid = recipe.pictures.filter((p) => p.made === TILES.list);
+    expect(recipe.pictures.filter((p) => !laid.includes(p)).map((p) => p.name).sort()).toEqual([LAND_1, KNIGHT].sort());
+    expect(new Set(recipe.pictures.map((p) => p.name)).size).toBe(recipe.pictures.length);
     expect(new Set(recipe.pictures.map((p) => p.id)).size).toBe(recipe.pictures.length);
   });
 

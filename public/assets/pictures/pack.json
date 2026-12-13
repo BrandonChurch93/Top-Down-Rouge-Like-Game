@@ -3,13 +3,61 @@
  "part": "pictures",
  "note": "The menus' pictures: single pictures a screen of the menus places by the `name` on its row of `sheets[]`, made by pipeline/art/pictures.mjs inside npm run art from assets-src/pictures/recipe.json; never by hand. Each is its picture whole, at its own size; nothing is cut, scaled or repainted. `frames{}` traces each to its originals (tools/marks.mjs); `pictures{}` holds the sha256 of the PNG each was read from.",
  "sources": {
-  "assets-src/pictures/recipe.json": "b7c51335c7c4fdd1cbb48639413347c6b94124b49246c6a14a3e58a4b5c7109b"
+  "assets-src/pictures/recipe.json": "71cbb5ef7eb32f596334ea524ac69361ad6901172014f653f6ddfbc7e10e65de"
  },
  "pictures": {
+  "assets-src/pictures/tiles/enemy_land1_battering_rammer.png": "28804ef588a0c7efe0a4c803e9b7880ff559c44eba00a99c7d4973b6285c4901",
+  "assets-src/pictures/tiles/enemy_land1_battlement_gargoyle.png": "a407be53d755672eca4cc3f6f0c7235c6e4660a4bcbb85ab4d6cdc30132b24da",
+  "assets-src/pictures/tiles/enemy_land1_boar_raider.png": "2418cb9778414a8075a5933d853edabe83188af6ab704b3d14e5f516956da8e9",
+  "assets-src/pictures/tiles/enemy_land1_brigand_crossbowman.png": "4b3b679be799aacb8b709011d756fa1964538e118d4acbb86e13d75ac1b1a340",
+  "assets-src/pictures/tiles/enemy_land1_brigand_quarrelmaster.png": "21819cebb339e1bbaae0d6fc16c92bc50cd9a7fa455f15d8098b77618cd36f99",
+  "assets-src/pictures/tiles/enemy_land1_camp_looter.png": "aa2795895f972b1d98e9dafcd44a6f5248e3696868b839acefe4b30caf55c688",
+  "assets-src/pictures/tiles/enemy_land1_carrion_crow_swarm.png": "48a79d6393b8fed695d9dc18f799e9b3c5170987ead9b870798ae48fd8f056c9",
+  "assets-src/pictures/tiles/enemy_land1_castellan_vane.png": "9c84f6e3d5fa502b543cd4c5a62346d1996bb6dba76c15ea4a7f217aa0947c28",
+  "assets-src/pictures/tiles/enemy_land1_castellan_vane_phase2.png": "af6da8a605aa01cc50d81f282ba04700d81e25e91aa61b9aa46e98c471ccdacf",
+  "assets-src/pictures/tiles/enemy_land1_castellan_vane_phase3.png": "2b9d127cb77047aadb9546a552d5927021b7c603eb8b34c7c11ba06dbb313a59",
+  "assets-src/pictures/tiles/enemy_land1_fox_plunder_rider.png": "81da912bc515d018c1ea967a3848cfe2c604aa3e8b403ae5f3e4e1f87546dc0b",
+  "assets-src/pictures/tiles/enemy_land1_gargoyle_hound.png": "c58e3d712905462581daf5d073fbc4e12670c84262a28bbffb8f113d611d7fcd",
+  "assets-src/pictures/tiles/enemy_land1_giant_battering_rammer.png": "39a0e04fb180e82ca5fed046d21119f7a3a562a7d3a9df4bb3eb29defe7f22d4",
+  "assets-src/pictures/tiles/enemy_land1_giant_boar_raider.png": "9b3c0cd316c604107aa95ffa87d17519f4f6db769ed89404bc85bbdcc1903dd3",
+  "assets-src/pictures/tiles/enemy_land1_giant_gargoyle_hound.png": "8c278c36f11858698aeccac511b4ebfa6332cd7c0c7013a4fa208490f75d0826",
+  "assets-src/pictures/tiles/enemy_land1_houndmaster.png": "bfb724b17d5b622167f83188ce9a2cf9941aa1e1d5129b4b9f49841d8faa9477",
+  "assets-src/pictures/tiles/enemy_land1_ironclad_captain.png": "106a0a2af5eedd2431a5fbdd583837bd4f2a258957d096632f91d4873998af88",
+  "assets-src/pictures/tiles/enemy_land1_ogre_knight.png": "2634f84ba21cbf34f742de203a0a5df3e3396638870ad81ddc7d4b44a970113d",
+  "assets-src/pictures/tiles/enemy_land1_powder_badger.png": "8533d99b74f950ffe29358d0f6efe25923cabe3fd805fb7571e020ec70ea110b",
+  "assets-src/pictures/tiles/enemy_land1_rookery_gargoyle.png": "9cb15ba8109afdb4ecbe79624cb893062e5ea13c2db473d7e4ef699899cde390",
+  "assets-src/pictures/tiles/enemy_land1_siege_breaker_ogre.png": "3a1230c99816607590ba43fae638b5b2cb2bc5896737584a4ca0dbb6021339b4",
+  "assets-src/pictures/tiles/enemy_land1_siege_sapper.png": "797bb928084dbc66af3b80f53f3e00124d3a996c5a4f04cf144bbf7c15f224a5",
+  "assets-src/pictures/tiles/enemy_land1_skull_banner_warchief.png": "5cbe47232e0caf084240243ab4952655e68b9cf615d30828c05ba2ddf92e05c8",
+  "assets-src/pictures/tiles/enemy_land1_warhorn_herald.png": "b8652abaea6c0d2d8a418bbf5e8b55fe7c8f8b935d47a765706c3cccb0082a70",
   "assets-src/rider/plinth/knight-plinth.png": "b9c9bcc033380b8408b31a43585ca8b0a06eda01370ed18bff39f0984066fbe0",
   "assets-src/pictures/original/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png": "cf5179cb4859f71e782269ed8f6b6c1e0a7bbea61c0ea6743a26c254bc3f98a0"
  },
  "originals": {
+  "assets-src/body-la1-battering-rammer/original/t3_idlehit.png": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc",
+  "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png": "05ad75510ef22d956759929c7bfd30226474ecadd29f5d61fa25b65e977133fd",
+  "assets-src/body-la1-boar-raider/original/t2_idlehit.png": "17780fad2e9f63e1d41b29d3df05827a6435bd887f8dc62320549c4a0b8a55b0",
+  "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png": "9399514ce6470ed592599b17f771561a2081d0b281a69cf28f569853cd770946",
+  "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png": "232fb13e53dfaf9fb5aea750256e043cf1823b6c54d23ad6615f3ac5428087f8",
+  "assets-src/body-la1-camp-looter/original/t1_idlehit.png": "881218265cc7c1a9d810ae732efb4b3a417d618a2186365f803f226bbd82d16e",
+  "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png": "27e510265c776428c5c93110f5dbf1fdb14f7be2c772ff35333d241aa6dc3d04",
+  "assets-src/body-la1-castellan-vane/original/t1_p1march.png": "1559e4dc5ead1e4c295256af61ac178d99154119072ace4c83ff38ce75186619",
+  "assets-src/body-la1-castellan-vane/original/t2_p2flinch.png": "b5997a16f5cd9244f9450b329d32b634b5658d6616bbb53f52078facc9093333",
+  "assets-src/body-la1-castellan-vane/original/t5_p3rest.png": "9456b2a8b73ad804e5d4f081470210201cef116d34e82189d1a7ce5e059a9d25",
+  "assets-src/body-la1-fox-plunder-rider/original/t1_boar.png": "a0095d35c048db89d0853c5e17ffc5f085f8424e856dd2388ebab0ae86a93d84",
+  "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png": "5569bfe9eb97166c624a7734fb39c0341b2976e69e39b78bf9c641688e1dc6c7",
+  "assets-src/body-la1-giant-battering-rammer/original/t1_move.png": "75f3c09a288fbd3db3952202f0c656754077b1ed0be3becf0028d608aee213c4",
+  "assets-src/body-la1-giant-boar-raider/original/t3_move.png": "08cacb4a4e9d6e08519029524343e5b8b95e033c57c910eaaf1378f469c9e4ff",
+  "assets-src/body-la1-giant-gargoyle-hound/original/t1_move.png": "f29bc3375c783659d2a6365dd821dab0cefca5ed1e3ba59acefc24cc9dad2f5d",
+  "assets-src/body-la1-houndmaster/original/t2_idle.png": "b9d52358376ffb1d49e7d31ddd7d5b5bbaa1af83ca411a8a9deccaff670e2582",
+  "assets-src/body-la1-ironclad-captain/original/t2_idle.png": "523535e7453e115169046960f4fba148b48bd2a3e34edb945371d096b283a01f",
+  "assets-src/body-la1-ogre-knight/original/t1_idlehit.png": "2862921ae6571cde9562eb6e488a79d1adeeebdab7835fb411160be959bdb80d",
+  "assets-src/body-la1-powder-badger/original/t1_move.png": "9f7fc512feb5ac5d070c57e6c54671342f6a67a67be1db781af0481ee0bf7358",
+  "assets-src/body-la1-rookery-gargoyle/original/t2_move.png": "9b10f709fcc7ffc613705649dd044ee9f5f0079af237857259d9363b18ba5abe",
+  "assets-src/body-la1-siege-breaker-ogre/original/t1_move.png": "ffb19b80f14c87acfaa71e0a55e3c43a6af965153d898bf9b940ef73cc0fd45b",
+  "assets-src/body-la1-siege-sapper/original/t1_idlehit.png": "0c6773473f495bbc556659b1242c0d12a7701839a4ac4f440ffbe7ff6572014d",
+  "assets-src/body-la1-skull-banner-warchief/original/t1_move.png": "0432c558514e71b6232a07d67d87a5d34fd4da3f2b7de423851fa7649e81d957",
+  "assets-src/body-la1-warhorn-herald/original/t1_idlehit.png": "eba3be4e155e0093e50d602202f55df19242c8f8be2540d711e4067b32e07dd8",
   "assets-src/mount-destrier/original/t1_manetail.png": "34b82316254191ad9338a05c1b3647c80659955f9c8b1ad5cff8f70f9e68ca30",
   "assets-src/mount-destrier/original/t2_mane.png": "03657e1bc130b0fe9ce11fb99f8d06206be644c1767abe5eec6e475de6191611",
   "assets-src/mount-destrier/original/t3_halt.png": "d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3",
@@ -18,6 +66,270 @@
   "assets-src/pictures/original/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png": "cf5179cb4859f71e782269ed8f6b6c1e0a7bbea61c0ea6743a26c254bc3f98a0"
  },
  "sheets": [
+  {
+   "file": "enemy_land1_battering_rammer.webp",
+   "name": "picture.enemy_la1_battering_rammer",
+   "width": 349,
+   "height": 499,
+   "bytes": 52478,
+   "sha256": "e4ebcb1e5bfa062fb8bac51ea1efbc0f5ae277dfcce42ad68b7c4ef4d706dd1f",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_battlement_gargoyle.webp",
+   "name": "picture.enemy_la1_battlement_gargoyle",
+   "width": 589,
+   "height": 600,
+   "bytes": 107824,
+   "sha256": "e181d77d029daadcd943a11272b2d4d7cd3aa1081f0b2ab9b27b59634944beab",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_boar_raider.webp",
+   "name": "picture.enemy_la1_boar_raider",
+   "width": 329,
+   "height": 433,
+   "bytes": 46600,
+   "sha256": "5627cfae3cc9905a614a244d57070d0e10d23f422948c4f7c3c8d1029fba86cf",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_brigand_crossbowman.webp",
+   "name": "picture.enemy_la1_brigand_crossbowman",
+   "width": 420,
+   "height": 415,
+   "bytes": 39948,
+   "sha256": "1250214d5491d63a2097e657e048c541e5b23d0afdefbe958f465541a48a2fdc",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_brigand_quarrelmaster.webp",
+   "name": "picture.enemy_la1_brigand_quarrelmaster",
+   "width": 347,
+   "height": 510,
+   "bytes": 63530,
+   "sha256": "1415462c53e6bdc717e9c8beec77179a7d1511dbb7b4b1a5d66e67384178fd4c",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_camp_looter.webp",
+   "name": "picture.enemy_la1_camp_looter",
+   "width": 287,
+   "height": 413,
+   "bytes": 42514,
+   "sha256": "ab6507a4479f2f403889da38deb536b3bba673bd61c727cb9da3c429f4afd4c6",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_carrion_crow_swarm.webp",
+   "name": "picture.enemy_la1_carrion_crow_swarm",
+   "width": 496,
+   "height": 370,
+   "bytes": 28998,
+   "sha256": "7cd58ec51462e30de4fec3173319f0285ee3340daa195b3f29dafd7322b5293c",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_castellan_vane.webp",
+   "name": "picture.enemy_la1_castellan_vane",
+   "width": 278,
+   "height": 626,
+   "bytes": 65336,
+   "sha256": "11945a3d0456359d121971baa441dfbbb1d9d01518485b7a84da3ceb8089eb62",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_castellan_vane_phase2.webp",
+   "name": "picture.enemy_la1_castellan_vane.phase2",
+   "width": 307,
+   "height": 626,
+   "bytes": 86578,
+   "sha256": "ed13c10adcad0f6b86c6ce9901a5cae27571db6aec2b9c621f4bc486e5d54871",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_castellan_vane_phase3.webp",
+   "name": "picture.enemy_la1_castellan_vane.phase3",
+   "width": 431,
+   "height": 606,
+   "bytes": 77024,
+   "sha256": "23855aa1b3be7b09a6b816fc2e146c760a7a5bf6bcf17e317d38b40d7d2cb7ea",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_fox_plunder_rider.webp",
+   "name": "picture.enemy_la1_fox_plunder_rider",
+   "width": 490,
+   "height": 312,
+   "bytes": 48080,
+   "sha256": "f439fe918aaf326112e5e36aea68d14c9a702dbc02bf401546f1d45b2c8f5c38",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_gargoyle_hound.webp",
+   "name": "picture.enemy_la1_gargoyle_hound",
+   "width": 538,
+   "height": 321,
+   "bytes": 33792,
+   "sha256": "33059244b06574ca13912f5ebb026e70c7d29a0f2a2a5163b7977ddbfe44ea75",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_giant_battering_rammer.webp",
+   "name": "picture.enemy_la1_giant_battering_rammer",
+   "width": 455,
+   "height": 491,
+   "bytes": 83676,
+   "sha256": "db7fbe18e6cc935333f7596d790fdf2f8ade1a88b4516c318118b450a56a8ed5",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_giant_boar_raider.webp",
+   "name": "picture.enemy_la1_giant_boar_raider",
+   "width": 393,
+   "height": 488,
+   "bytes": 86646,
+   "sha256": "fd4d928e59d1a511213f359de6efe96a0864c33632436435b970dfe6d92ab3a4",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_giant_gargoyle_hound.webp",
+   "name": "picture.enemy_la1_giant_gargoyle_hound",
+   "width": 604,
+   "height": 349,
+   "bytes": 69176,
+   "sha256": "2285f907c8ed75bb6c6d5516c914c5f520155b6bce40d82fbaa55098d4d16461",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_houndmaster.webp",
+   "name": "picture.enemy_la1_houndmaster",
+   "width": 360,
+   "height": 386,
+   "bytes": 56518,
+   "sha256": "d808ecb5f605a101617fef7dfa683374bb9103ac3e8b508b9e640f5dde1a369e",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_ironclad_captain.webp",
+   "name": "picture.enemy_la1_ironclad_captain",
+   "width": 279,
+   "height": 356,
+   "bytes": 36798,
+   "sha256": "63ef504b0d8373410ca500129efdc56525ccbbd3cfdfd08a452a2de09fc06f2b",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_ogre_knight.webp",
+   "name": "picture.enemy_la1_ogre_knight",
+   "width": 466,
+   "height": 483,
+   "bytes": 64468,
+   "sha256": "e2ab41fa2c928df30d6006b530783edb011a670cf3a7bb81aa49b388e29fe222",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_powder_badger.webp",
+   "name": "picture.enemy_la1_powder_badger",
+   "width": 382,
+   "height": 508,
+   "bytes": 77534,
+   "sha256": "0e6ac6dfdfa5a41f4e9a66f1ba10f4048f2e419dafdfa20b3764d6a69331c59d",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_rookery_gargoyle.webp",
+   "name": "picture.enemy_la1_rookery_gargoyle",
+   "width": 577,
+   "height": 561,
+   "bytes": 38194,
+   "sha256": "982ceb7b16c598bbf9e98576fdc7d0f2fb0aec0d01dd23e6607b842fb41e9cee",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_siege_breaker_ogre.webp",
+   "name": "picture.enemy_la1_siege_breaker_ogre",
+   "width": 343,
+   "height": 492,
+   "bytes": 74304,
+   "sha256": "ec8a114a6336e1a004410e7d9e33b858e0c46935e2763963f59f16d9a230c8fd",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_siege_sapper.webp",
+   "name": "picture.enemy_la1_siege_sapper",
+   "width": 362,
+   "height": 408,
+   "bytes": 49506,
+   "sha256": "77296c23e276c70c8693ccdd79d9cb9aff7ff66b72d363e4f5317acb0791b049",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_skull_banner_warchief.webp",
+   "name": "picture.enemy_la1_skull_banner_warchief",
+   "width": 376,
+   "height": 501,
+   "bytes": 76028,
+   "sha256": "480afcc86575c06848ff63da506d44e453773ae84abc58d80762c83aad8615e1",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
+  {
+   "file": "enemy_land1_warhorn_herald.webp",
+   "name": "picture.enemy_la1_warhorn_herald",
+   "width": 262,
+   "height": 449,
+   "bytes": 36382,
+   "sha256": "ba7d0ee2dd12ed586e5ea463c1eec53047d805f39dd8775d787df1fe2812aa2a",
+   "lossy": 90,
+   "method": 4,
+   "hold": "menus"
+  },
   {
    "file": "knight.webp",
    "name": "picture.knight",
@@ -39,8 +351,152 @@
   }
  ],
  "frames": {
-  "knight/whole": {
+  "enemy_land1_battering_rammer/whole": {
    "sheet": 0,
+   "from": [
+    "assets-src/body-la1-battering-rammer/original/t3_idlehit.png"
+   ]
+  },
+  "enemy_land1_battlement_gargoyle/whole": {
+   "sheet": 1,
+   "from": [
+    "assets-src/body-la1-battlement-gargoyle/original/t5_hover.png"
+   ]
+  },
+  "enemy_land1_boar_raider/whole": {
+   "sheet": 2,
+   "from": [
+    "assets-src/body-la1-boar-raider/original/t2_idlehit.png"
+   ]
+  },
+  "enemy_land1_brigand_crossbowman/whole": {
+   "sheet": 3,
+   "from": [
+    "assets-src/body-la1-brigand-crossbowman/original/t1_idlehit.png"
+   ]
+  },
+  "enemy_land1_brigand_quarrelmaster/whole": {
+   "sheet": 4,
+   "from": [
+    "assets-src/body-la1-brigand-quarrelmaster/original/t1_bare_walk.png"
+   ]
+  },
+  "enemy_land1_camp_looter/whole": {
+   "sheet": 5,
+   "from": [
+    "assets-src/body-la1-camp-looter/original/t1_idlehit.png"
+   ]
+  },
+  "enemy_land1_carrion_crow_swarm/whole": {
+   "sheet": 6,
+   "from": [
+    "assets-src/body-la1-carrion-crow-swarm/original/t3_windup.png"
+   ]
+  },
+  "enemy_land1_castellan_vane/whole": {
+   "sheet": 7,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t1_p1march.png"
+   ]
+  },
+  "enemy_land1_castellan_vane_phase2/whole": {
+   "sheet": 8,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t2_p2flinch.png"
+   ]
+  },
+  "enemy_land1_castellan_vane_phase3/whole": {
+   "sheet": 9,
+   "from": [
+    "assets-src/body-la1-castellan-vane/original/t5_p3rest.png"
+   ]
+  },
+  "enemy_land1_fox_plunder_rider/whole": {
+   "sheet": 10,
+   "from": [
+    "assets-src/body-la1-fox-plunder-rider/original/t1_boar.png"
+   ]
+  },
+  "enemy_land1_gargoyle_hound/whole": {
+   "sheet": 11,
+   "from": [
+    "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png"
+   ]
+  },
+  "enemy_land1_giant_battering_rammer/whole": {
+   "sheet": 12,
+   "from": [
+    "assets-src/body-la1-giant-battering-rammer/original/t1_move.png"
+   ]
+  },
+  "enemy_land1_giant_boar_raider/whole": {
+   "sheet": 13,
+   "from": [
+    "assets-src/body-la1-giant-boar-raider/original/t3_move.png"
+   ]
+  },
+  "enemy_land1_giant_gargoyle_hound/whole": {
+   "sheet": 14,
+   "from": [
+    "assets-src/body-la1-giant-gargoyle-hound/original/t1_move.png"
+   ]
+  },
+  "enemy_land1_houndmaster/whole": {
+   "sheet": 15,
+   "from": [
+    "assets-src/body-la1-houndmaster/original/t2_idle.png"
+   ]
+  },
+  "enemy_land1_ironclad_captain/whole": {
+   "sheet": 16,
+   "from": [
+    "assets-src/body-la1-ironclad-captain/original/t2_idle.png"
+   ]
+  },
+  "enemy_land1_ogre_knight/whole": {
+   "sheet": 17,
+   "from": [
+    "assets-src/body-la1-ogre-knight/original/t1_idlehit.png"
+   ]
+  },
+  "enemy_land1_powder_badger/whole": {
+   "sheet": 18,
+   "from": [
+    "assets-src/body-la1-powder-badger/original/t1_move.png"
+   ]
+  },
+  "enemy_land1_rookery_gargoyle/whole": {
+   "sheet": 19,
+   "from": [
+    "assets-src/body-la1-rookery-gargoyle/original/t2_move.png"
+   ]
+  },
+  "enemy_land1_siege_breaker_ogre/whole": {
+   "sheet": 20,
+   "from": [
+    "assets-src/body-la1-siege-breaker-ogre/original/t1_move.png"
+   ]
+  },
+  "enemy_land1_siege_sapper/whole": {
+   "sheet": 21,
+   "from": [
+    "assets-src/body-la1-siege-sapper/original/t1_idlehit.png"
+   ]
+  },
+  "enemy_land1_skull_banner_warchief/whole": {
+   "sheet": 22,
+   "from": [
+    "assets-src/body-la1-skull-banner-warchief/original/t1_move.png"
+   ]
+  },
+  "enemy_land1_warhorn_herald/whole": {
+   "sheet": 23,
+   "from": [
+    "assets-src/body-la1-warhorn-herald/original/t1_idlehit.png"
+   ]
+  },
+  "knight/whole": {
+   "sheet": 24,
    "from": [
     "assets-src/mount-destrier/original/t1_manetail.png",
     "assets-src/mount-destrier/original/t2_mane.png",
@@ -50,11 +506,11 @@
    ]
   },
   "land1/whole": {
-   "sheet": 1,
+   "sheet": 25,
    "from": [
     "assets-src/pictures/original/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png"
    ]
   }
  },
- "memoryBytes": 7716248
+ "memoryBytes": 25739724
 }
