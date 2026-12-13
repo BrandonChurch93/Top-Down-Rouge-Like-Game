@@ -5,6 +5,40 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O665: THE HELPERS' PAGE RIDE, A TOOL OF THE DEV PAGE; O333: A LOOK (rule 24 (6), the keeper's line of Dec 12, 12:24 AM; written Saturday Dec 12, 1:39 AM, 2026 MT)
+
+Main e6621f0fdf6f2c4562263d43346b18fddb1ead77 lies under this line. Local line helper-page-ride, cut from cbe54ddbf0751678757c345b7b48408b4444dd40 (agent/scene-helper-tell): RED 5574fc702657528e78ff32f85bad8bced52c76ec, CURE eba4aad46c756d950ddda10e7ddd01eafbdc9307, then this REPORT. Free 2402 MB at the writing.
+
+- THE ROW (O665): the helpers' own page ride was owed on a main that holds T33. The tool is src/scenes/level/dev/helper-ride-page.mjs; the page's part is helperRide (src/scenes/level/dev/dev.ts l.1916, on the page's list l.2911); the reading is helperRideOf and helperRows (src/scenes/level/dev/helper-ride.ts l.61, l.109).
+- MEASURED, each alone, niced, the watcher not fired: tests/scenes/level/helper-ride.test.ts 3 of 3, exit 0 (red on 5574fc70: exit 1, no test run, for want of the path); tests/sim/cards/outside-rides.test.ts 53 of 53, exit 0; npx tsc --noEmit exit 0, 0 lines.
+- THE ONE JOB of the tool, MEASURED on eba4aad4 (`node src/scenes/level/dev/helper-ride-page.mjs --window wide --main e6621f0f`): exit 0; LA1.8, seed 20261202, stand-ins, no packs; ended on enough after 13698 steps of 108000, tick 13458; strikes of helpers 3, their tell in the page's list 3, unwarned 0. By body: enemy_la1_ogre_knight Shield Shove tell 51 ticks; enemy_la1_gargoyle_hound Cut-in 44; enemy_la1_boar_raider Hook 42; each listed 1, a mark on the floor 0, the wind-up 1. Facts: out/work/scene/o665/FACTS.json (1330 bytes, sha256 253c7580508c24ce first 16; git ignores it); they say playersRide false.
+- A RUN THAT WENT WRONG, said to the prober as it happened: the tool first stood as helper-ride.mjs beside helper-ride.ts; the test's import took the tool, which started once inside the test's run (vite, chromium), ended by its own error and wrote no facts. Cure on his word: the tool's name; the folder holds no second file of the test's name.
+- NOT RUN: the whole list; the whole build; the pipeline; the ride with packs entered (--packs); any still (the stills of a helper's tell wait on the look sample).
+- NOT SHOWN by this ride: the tell on a main without cbe54ddb (the line holds that cure); how the tell looks (no picture made); a mark on the floor for a helper (0 of 3: the wind-up alone warned).
+- MANIFEST not touched. No stored ride moved: the three paths of src lie under src/scenes/level/dev. A player sees nothing new.
+- PICKS (rule 24), each with its undo: the ride on the dev page by Vite from source, no whole build (drop the tool); the knight standing and kept alive (helperRide's start); the model read at both ends of a step (helper-ride.ts); stand-ins by default, --packs enters the packs (the tool's ask); the line cut from cbe54ddb so the ride shows its cure; the facts say HAND-SET first. One word of the red's test is stale (its l.3 names dev/helper-ride.mjs); the test stays as committed.
+
+O333, A LOOK ALONE (no commit of the game; two still jobs on detached main e6621f0f, the prober's yes each; working pictures, none judged):
+- `node src/scenes/level/dev/aim-stills.mjs --window wide --weapons spiked_flail,fireball --label o333`: out/work/scene/aim/o333/aim-spiked_flail-wide-main-988badfc-o333.png (2532708 bytes), aim-fireball-wide-main-988badfc-o333.png (2590003 bytes). The 988badfc in the names is the clone's stale origin/main, not the main the tree stood on.
+- THE TOOL WITH 3 LINES CHANGED (a scratch, not main's tool; laid, run once, removed): out/work/scene/aim/o333-fall/aim-fireball-wide-main-988badfc-o333-fall.png (2558987 bytes), tick 70. A look, no proof of a row by itself.
+- MY LINE to the keeper (Dec 12, 1:25 AM): the Flail's chain runs from the knight to the ball on 3 of 4 rides (the fourth, up, is covered by his picture); the Fireball's ball is a streak leaving the knight toward its burst, not a straight fall (src/world/effects/weapons.ts l.270 to l.272; the scene sets the second place at src/scenes/level/model.ts l.5719). NOT JUDGED: how strong the streak reads (the effects' painter's).
+
+## O665'S LEFTOVER: A HELPER'S AND AN EVENT BODY'S TELL IS WARNED AS A REGULAR'S (rule 24 (6), the keeper's LOT NI; written Friday Dec 11, 11:19 PM, 2026 MT)
+
+Main e6621f0fdf6f2c4562263d43346b18fddb1ead77. Local line helper-strike: RED 25f9efa78bf92b255fbb9ad31f579fbbaac6e46c, CURE 0f64cf9a33bff92c3ec868fcbf36c2bbc471f4af, then this record.
+
+- THE ROW: the helpers' page ride was owed on a main that holds T33. The old page-ride script is gone; the ride was made in memory by the real rules first (PICK below).
+- MEASURED, RED on main: tests/scenes/level/helper-tell-warned.test.ts alone, exit 1, 2 of 2 failed. LA1.8, seed 20261202: helper Shield Shove 2 and Cut-in 1, tell in the picture, a mark on the floor 0, the wind-up 0; a regular's Hook 7, the wind-up 7. LA1.1, same seed: event Hook 1 and Cut-in 2, mark 0, wind-up 0; a regular's Hook 4, the wind-up 4.
+- MEASURED, a longer ride of LA1.8 to its end (the run cleared at tick 61524, before the test took its final form): helper strikes 31 (Shield Shove 17, tell 51 ticks; Cut-in 13, tell 44; Hook 1, tell 42), every one with its tell, a mark 0, the wind-up 0.
+- THE FAULT: src/scenes/level/kinds.ts l.1008, WIND_UP_FORMS held regular, elite, namedElite. A helper or an event body on a plain card lays no mark (the plan: game-plan/ENEMIES-bosses.md l.110; game-plan/ENEMIES-behaviours.md l.81, l.82), and its stand-in showed no wind-up: nothing warned.
+- MEASURED, CURE: the same file exit 0, 2 of 2 passed (the wind-up said 3 of 3 helper tells, 3 of 3 event tells). 14 further files of tests/scenes/level each once alone, each exit 0, 114 passed (wind-up, helper-act, model, picture, solid-anchor, keg-roll, kegs-lob-set, great-barrel, event-mark-thins, hidden-mark, tougher-word, part-stand, spark-body, crossing-herd-side). tsc exit 0, 0 lines. My list 122 lines, md5 ed67a0133a3ac766a8091c4f980ef6f4. 2261 MB free.
+- NOT RUN: the whole list, a build, the page ride and its stills (the stills wait on the look sample; a page ride would be named to the prober apart). A child's tell. The helpers of a Bombardier, a Skylord, a Runner and of the Giant Swarmer beyond LA1.5's Dive (3 of 3 with a floor mark, measured before the test took its final form).
+- UNKNOWN: why the Carrion Crow-Swarm's item is in the picture on no tick of its tell (15 of 15 on LA1.8); not asked by the test.
+- MANIFEST not touched. Stored rides not moved: WIND_UP_FORMS is read by src/scenes/level/model.ts and src/scenes/level/dev/dev.ts alone. No picture made.
+- PICKS: (1) a ride in memory before a page ride; reason: the same rules, no disk for a build; undo: remove the test file. (2) helper and event join WIND_UP_FORMS; reason: the plan's lines above, no new look; undo: the two words out. (3) a tell the picture never held, and a boss's, a giant's, an elite's tell, are not asked by the test; undo: the two lines named in the red's commit.
+- WHAT A PLAYER SEES: a helper a Warlord calls, and a raider or a hound of an event, now lean back before they strike, as the same body does as a regular; before, they struck from a still stand. A painted body is not changed.
+- MAY CLASH AT LANDING: src/scenes/level/kinds.ts is moved over their base by two of my unlanded heads too (37f693f7, 4d57db06; measured by numstat against each merge base); mine to settle.
+
 ## MAIN e6621f0f (THE SEVENTH) JOINED INTO O593 (3)'S LINE (the lead's sc82; written Friday Dec 11, 2026, 10:56 PM MT)
 
 - WHAT: one merge of main e6621f0fdf6f2c4562263d43346b18fddb1ead77 into a new line cut at be2316f08a65774a68963d58990a1f9f918a9399 (agent/scene-ridge-still, which stays as named). No rebase, no force. Nothing fetched for it: every id of the draw inside my 122 lines was held.
