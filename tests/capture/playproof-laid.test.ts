@@ -30,8 +30,8 @@
 //  5. framesSite(words, gate): the legs alone (--frames, no --gate) may ride a built site of ANOTHER folder
 //     (--site DIR), so a tree laid without a build can be measured on a page built elsewhere; the folder is
 //     given back whole, to be named in the line and the record. Refused under --gate and without --frames (every
-//     other run rides this tree's own build: the gate's record names the tree's own site), and for a folder that
-//     holds no index.html. With no --site: null, and the run builds and rides its own as before.
+//     other run rides this tree's own build: the gate's record names the tree's own site), with --fake (that
+//     run makes its own site), and for a folder that holds no index.html. With no --site: null, and the run builds and rides its own as before.
 // PICK (the row names "the named window's own" family and no window by a finger that its device has not): the
 // pair wide-touch, which no leg rides unless --pairs names it, opens the computer's window with a finger, and
 // the window rule lays a touch window as no computer (src/core/window.ts). Such a leg stops with the word like
@@ -198,6 +198,7 @@ describe('the built site of the legs alone (--site)', () => {
   it('is refused under the gate and without --frames, and for a folder with no index.html, each by name', () => {
     expect(() => door('framesSite')({ frames: true, site: withIndex }, 'x')).toThrow(/--site is for the real-frames legs alone/);
     expect(() => door('framesSite')({ site: withIndex }, null)).toThrow(/--site is for the real-frames legs alone/);
+    expect(() => door('framesSite')({ frames: true, fake: true, site: withIndex }, null)).toThrow(/--site is for the real-frames legs alone/);
     expect(() => door('framesSite')({ frames: true, site: without }, null)).toThrow(/holds no index\.html/);
     expect(() => door('framesSite')({ frames: true, site: true }, null)).toThrow(/--site takes a folder/);
   });

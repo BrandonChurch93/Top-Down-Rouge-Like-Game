@@ -56,6 +56,9 @@
 //                         The line and the record then say that the first-second rule was NOT JUDGED: whether the
 //                         start's Pause is gone on a real machine is UNKNOWN by this leg (the lead's ruling, Dec 3, 9:56 PM MT).
 //       --throttle RATE   with --frames alone: the legs under the browser's own CPU throttle (the page's thread RATE times slower)
+//       --site DIR        with --frames alone (never under --gate): the legs ride the built site of DIR, not this tree's
+//                         own dist/, and nothing is built; the last line and the record name the folder. For a tree laid
+//                         without a build: what rides is THAT folder's page, by this tree's tool.
 //   --text-change PCT     with --live: the Text size set to PCT once inside each run (the app then sends the input 'view')
 //   --chest-choice last   with --live: the rider answers a chest's choice of more changes than one with the LAST change
 //                         on show, not the first (bots/policy.ts answers the first alone): a choice that is opened
@@ -82,7 +85,7 @@
 // Everything the proof knows of the page stands in SEAM, below: the app's names in one place.
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { dirname, isAbsolute, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, pngBytes, record, serveDist } from './browser.mjs';
@@ -853,6 +856,23 @@ export function frameLaid(window, input, laid) {
   const ok = family === own;
   const text = `opened at ${opened.viewport.width} by ${opened.viewport.height} points at ${opened.deviceScaleFactor} px a point, ${frameTouch(window, input) ? 'touch' : 'no touch'}; the page laid the family ${family} at scale ${laid?.scale ?? null}; the window's own family is ${own}`;
   return { own, ok, text, fault: ok ? null : `${NOT_OWN_FAMILY}: the page laid the family ${family} and the window's own is ${own}; the leg is not ridden and nothing of it is measured` };
+}
+
+/**
+ * The built site a run of the legs alone rides where it is not this tree's own dist/ (--site DIR): the folder,
+ * whole, or null where the word is not given. Only with --frames, never under --gate and never with --fake:
+ * every other run rides this tree's own build (the gate's record names the tree's own site: GATE_TIME, distSum)
+ * or the site it makes for itself.
+ * @param {{ site?: unknown, frames?: unknown, fake?: unknown }} a the command's words
+ * @param {string | null} gate the gate's phase, null where none is asked
+ */
+export function framesSite(a, gate) {
+  if (a.site === undefined) return null;
+  if (gate !== null || !a.frames || a.fake) throw new Error('--site is for the real-frames legs alone (--frames, no --gate, no --fake): every other run rides this tree\'s own build or the site it makes.');
+  if (typeof a.site !== 'string') throw new Error('--site takes a folder after it: the built site to ride.');
+  const dir = isAbsolute(a.site) ? a.site : at(a.site);
+  if (!existsSync(join(dir, 'index.html'))) throw new Error(`--site: ${dir} holds no index.html: it is no built site.`);
+  return dir;
 }
 
 /**
@@ -2148,7 +2168,7 @@ async function sideBySide(a) {
 export const WORDS = {
   fake: 'alone', windows: 'value', inputs: 'value', rider: 'value', 'hand-rider': 'alone', 'first-launch': 'value', live: 'alone',
   level: 'value', seeds: 'value', seed: 'value', gate: 'value', 'side-by-side': 'alone', routes: 'value', lands: 'either',
-  levels: 'value', window: 'value', 'kept-alive': 'alone', pairs: 'value', frames: 'either', throttle: 'value',
+  levels: 'value', window: 'value', 'kept-alive': 'alone', pairs: 'value', frames: 'either', throttle: 'value', site: 'value',
   'text-change': 'value', 'chest-choice': 'value', options: 'value', measure: 'alone', every: 'value', json: 'value', gpu: 'alone',
 };
 
@@ -2227,7 +2247,10 @@ export async function main(a = args()) {
     }
     const hz = rules.data.stepHz;
     let site;
+    // --site DIR (framesSite): the legs alone on a built site of another folder; nothing is built then.
+    const otherSite = framesSite(a, gate);
     if (fake) site = await buildFake(rider.replay);
+    else if (otherSite !== null) site = otherSite;
     else { ensureBuilt(); site = at('dist'); }
     const distBefore = gate !== null ? distSum(site) : null;
     const started = Date.now();
@@ -2277,9 +2300,9 @@ export async function main(a = args()) {
           }
         }
       }
-      writeJson(`${OUT}/frames.json`, record({ made: mt(), browser: launched.version, drawing: launched.drawing, cure: REAL_FRAMES.cure, joins, spanS: REAL_FRAMES.spanS, firstSecond: a.gpu ? FIRST_SECOND.judged : FIRST_SECOND.notJudged, legs }));
+      writeJson(`${OUT}/frames.json`, record({ made: mt(), browser: launched.version, drawing: launched.drawing, cure: REAL_FRAMES.cure, joins, spanS: REAL_FRAMES.spanS, firstSecond: a.gpu ? FIRST_SECOND.judged : FIRST_SECOND.notJudged, ...(otherSite === null ? {} : { site: otherSite }), legs }));
       const red = legs.filter((l) => l.red);
-      console.log(`playproof: FRAMES ${red.length === 0 ? framesGreen(!a.gpu) : joins ? 'RED' : red.every((l) => l.known) ? 'red, the known pause' : 'red'}  ${legs.length - red.length} of ${legs.length} leg(s) green${joins ? '' : `; this tree does not hold the cure (${REAL_FRAMES.cure}): a named step, and no gate is failed by it`}`);
+      console.log(`playproof: FRAMES ${red.length === 0 ? framesGreen(!a.gpu) : joins ? 'RED' : red.every((l) => l.known) ? 'red, the known pause' : 'red'}  ${legs.length - red.length} of ${legs.length} leg(s) green${joins ? '' : `; this tree does not hold the cure (${REAL_FRAMES.cure}): a named step, and no gate is failed by it`}${otherSite === null ? '' : `; THE PAGE RIDDEN IS THE BUILT SITE OF ${otherSite}, not this tree's own build`}`);
       return red.length && joins ? 1 : 0;
     }
     const results = [];
