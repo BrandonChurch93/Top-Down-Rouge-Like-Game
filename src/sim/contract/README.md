@@ -411,7 +411,7 @@ Tests: `tests/sim/contract/contract3.test.ts`. The ids are the asks' own.
 | S1 | `Barrier` (a `Solid` of class `barrier`), `state.field.barriers?`, `FieldModule.raise?(state, ctx, ask: BarrierAsk): number`, `lower?(state, ctx, id): boolean`; `solidsOf(state)` gives the solids and then the barriers; `RIDER_PASSING` | `types.ts`, `modules.ts`, `state.ts` |
 | S2, S3 | `SolidClass` gains `wall`, `pillar`, `gate`, `barrier`; `Solid.passableBy?`; `state.field.bounds?` (`Bounds`) | `types.ts` |
 | S4 | `PICKUP_KINDS`, `PickupKind`. `Pickup.kind` is the type since CONTRACT 3B (pick 8, closed) | `types.ts` |
-| C1 | `CardsModule.atClear?(state, ctx)`; the stub field's `beginClear` calls it | `modules.ts`, `stubs.ts` |
+| C1 | `CardsModule.atClear?(state, ctx)`; the stub field's `beginClear` calls it; a second caller, the lords' frame when a lord's victory locks, phase `live` (O3526) | `modules.ts`, `stubs.ts` |
 | P1, P2 | `Game.setDiagnostic?(name)`; `Game.startRun(start, seed, capRow, buildCommit?)` | `src/contracts/game.ts` |
 
 ### A prop a lord's ring cleared (addendum 009; the asks' S5, rev 21)
