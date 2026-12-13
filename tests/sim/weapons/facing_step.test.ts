@@ -10,22 +10,27 @@
 // wind-up starts at the attacks start, a later cuts on the step after the cut before ends. The evolved circle:
 // untouched." And: "THE OTHER THREE STAY AS BUILT: the Lance (l.125: the lane is fixed to the knight while it
 // is live; the lance is in his hand), the Unbroken Charge (he rides it), the Frost Horn (l.131: the cone is a
-// breath from his front, each foe once a gust)": each reads the facing on every step, held below so that the
-// choice is held and is no accident.
+// breath from his front, each foe once a gust)": each read the facing on every step, and that was held below
+// until the three orders that follow ended it, one weapon at a time.
 // THE LANCE SINCE DEC 12, 2026 (the lead's wb101 of 12:41 PM MT, his row O1940, the keeper's row O3378; kit/addenda/051, rule 5:
 // "a weapon fires on the tick its tell is born. What that firing brings, the cut and every shape of it, falls
 // where the tell lay and goes the way he had on the tell's tick"; rule 7: "nothing is turned after its firing"):
 // "the lance takes the way once on the first tick of the tell and keeps it for the tell, the lane and the burst,
 // as the greatsword does; its place still follows the knight (game-plan/BALANCE-weapons.md l.125)". The Lance's
 // block below is TURNED to hold that: what it held before (a half turn on a step turns the shape on that step)
-// is what the order ends. The Unbroken Charge stands as it stood; the Frost Horn follows.
+// is what the order ends.
+// THE UNBROKEN CHARGE LIKEWISE (the contract builder's finding of Dec 12, 2026, 1:03 PM MT, tests/sim/
+// integration/charge-roll-ride.test.ts; the lead's word of 1:05 PM MT to the sandbox prober, pr167 (3), of
+// that test: "its cure after it by the same road and the same hands."; his wb102 of 2:23 PM MT, row O1940:
+// "its block of facing_step.test.ts is turned in the Charges own commit"): its block below is turned as the
+// Lance's.
 // THE FROST HORN SINCE DEC 12, 2026 (the lead's el69 of 11:05 PM MT, the keeper's row O3387; kit/addenda/051,
 // l.29, rule 5, and l.31, rule 7): "it takes the way once, on the first tick of its tell, and keeps it for the
 // tell and the gust of that attack; its place still follows the knight on every tick (l.131, Follows the
 // knight: yes). A plain turn in the wind-up or the hit span turns that gust no more than a roll does." His
 // ruling of Dec 7 for the Horn (above) is withdrawn by el69 (3). The Horn's block below is TURNED to hold that:
-// what it held before (a half turn on a step turns the shape on that step) is what el69 ends. The Unbroken
-// Charge stands here as it stood.
+// what it held before (a half turn on a step turns the shape on that step) is what el69 ends. None of the
+// three stays as built: the block that held a turn on every step (`everyStep`) is gone with its last weapon.
 //
 // THE BED: the knight stands; the direction he last rode is laid by the test's hand (helper.ts, `ridden`) and
 // turned half a turn before the fire of one step. No rider module rides, so nothing else turns him. The bed is
@@ -269,60 +274,6 @@ describe('the Greatsword: each side cut reads the facing once, on the first step
 });
 
 /**
- * THE ONE THAT STAYS AS BUILT HERE, the Unbroken Charge (three until Dec 12, 2026: the Lance and the Frost Horn
- * now take the way once, `takenOnce` and `gustTakenOnce` below). One body stands behind the knight and none
- * ahead of him: with no turn the attack hits nothing. With a half turn before the fire of a step of the hit
- * span, the shape listed on that very step is the unturned ride's turned half a turn about him, and the body is
- * hit on that very step. And the wind-up's tell (the Charge's own): a half turn in the wind-up turns it on that
- * very step, and the strike that follows lies on the turned facing.
- */
-function everyStep(id: string, r: CheckRow, behind: number): void {
-  const bed = (): { fx: WeaponFixture; body: number } => {
-    const fx = weaponFixture(id, r.rank, r.form);
-    const way = forward(fx);
-    return { fx, body: still(fx, -way.x * behind, -way.y * behind).id };
-  };
-
-  it(`${r.label}: with no turn the body behind him is never hit, and the hit span is listed`, () => {
-    const p = ride(bed().fx);
-    expect(spans(p, 'live').length).toBe(1);
-    expect(p.steps.flatMap((s) => s.hits)).toEqual([]);
-  });
-
-  it(`${r.label}: a half turn on any step of the hit span turns the shape on that very step and hits the body behind him on it`, () => {
-    const p = ride(bed().fx);
-    const live = spans(p, 'live')[0]!;
-    const kind = listed(p, live.from).kind;
-    for (let on = live.from; on <= live.until; on++) {
-      const { fx, body } = bed();
-      const t = ride(fx, turnOn(on));
-      for (let s = live.from; s <= live.until; s++) {
-        if (s < on) expect(listed(t, s, 'live', kind), `turned on ${on}, step ${s}`).toEqual(listed(p, s));
-        else expect(turnedHalf(listed(p, s), listed(t, s, 'live', kind), t.steps[s]!.at), `turned on ${on}, step ${s}`).toBe(true);
-      }
-      // The body's first hit is on the step of the turn: none before it.
-      expect(t.steps.findIndex((s) => s.hits.includes(body)), `turned on ${on}`).toBe(on);
-    }
-  });
-
-  it(`${r.label}: the wind-up's tell is listed where the strike lies on each step: a half turn in the wind-up turns it on that very step`, () => {
-    const p = ride(bed().fx);
-    const tell = spans(p, 'tell')[0]!;
-    const live = spans(p, 'live')[0]!;
-    for (let on = tell.from; on <= tell.until; on++) {
-      const { fx, body } = bed();
-      const t = ride(fx, turnOn(on));
-      for (let s = tell.from; s <= tell.until; s++) {
-        if (s < on) expect(listed(t, s, 'tell'), `turned on ${on}, step ${s}`).toEqual(listed(p, s, 'tell'));
-        else expect(turnedHalf(listed(p, s, 'tell'), listed(t, s, 'tell'), t.steps[s]!.at), `turned on ${on}, step ${s}`).toBe(true);
-      }
-      // The strike that follows lies on the turned facing: the body behind him is hit as the hit span opens.
-      expect(t.steps.findIndex((s) => s.hits.includes(body)), `turned on ${on}`).toBe(live.from);
-    }
-  });
-}
-
-/**
  * THE LANCE: THE WAY IS TAKEN ONCE, on the first step of the thrust's tell, and kept for the tell and the lane
  * (the lead's wb101 of Dec 12, 2026, 12:41 PM MT, his row O1940; addendum 051, rules 5 and 7). One body stands behind the
  * knight and none ahead of him: with no turn the thrust hits nothing. A half turn before the fire of any step
@@ -506,10 +457,10 @@ describe('the Knight\'s Lance takes the way once, on the first step of its tell 
   for (const r of checkRows('knight_lance')) takenOnce('knight_lance', r, rowSetting('w_lance_jab_length_L', r) / 2);
 });
 
-describe('the Unbroken Charge reads the facing on every step (he rides it; as built, the lead, Dec 7, 2026)', () => {
+describe('the Unbroken Charge takes the way of a thrust once, on the first step of its tell, as the Lance (the lead\'s wb102, Dec 12, 2026, 2:23 PM MT, his row O1940; kit/addenda/051, rules 5 and 7; the contract builder\'s finding of Dec 12, 2026, 1:03 PM MT)', () => {
   // The fusion keeps the Lance's jab at its last rank's length (unbroken_charge.ts); the knight stands: a jab.
   const lengths = settings['w_lance_jab_length_L'].value as number[];
-  everyStep('unbroken_charge', fusionRow('unbroken_charge'), lengths.at(-1)! / 2);
+  takenOnce('unbroken_charge', fusionRow('unbroken_charge'), lengths.at(-1)! / 2);
 });
 
 describe('the Frost Horn takes the way once, on the first step of its tell (the lead\'s el69, Dec 12, 2026, 11:05 PM MT, the keeper\'s row O3387; kit/addenda/051, rules 5 and 7; BALANCE-weapons.md l.131 is his place alone)', () => {
