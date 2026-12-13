@@ -60,6 +60,7 @@ describe('the Queen\'s copies on a held tick of her recovery, on the real loop (
     addChill(fireOf(r), r.body(), toFreeze);
     let ticks = 0;
     let held = 0;
+    let stood = 0;
     let apart = 0;
     let first = '';
     for (let i = 0; i <= REACH_CAP && inRecovery(r); i++) {
@@ -68,17 +69,24 @@ describe('the Queen\'s copies on a held tick of her recovery, on the real loop (
       if (!inRecovery(r)) break;
       ticks += 1;
       const end = r.own().until;
-      if (end > was) held += 1;
+      if (end > was) {
+        held += 1;
+        if (ends(r).length > NONE) stood += 1;
+      }
       if (ends(r).some((e) => e !== end)) {
         apart += 1;
         if (first === '') first = `tick ${r.state.clock.tick}: her recovery ends at ${end}, her copies say ${ends(r).join(' and ')}`;
       }
     }
     expect(inRecovery(r)).toBe(false);
-    console.log(`QUEEN COPIES HELD: the Freeze laid at tick ${laidAt}, her recovery to end at ${plain}; ${ticks} ticks of it after, ${held} of them held; ticks on which a copy's end was not hers ${apart}${first === '' ? '' : `; the first, ${first}`}; she left it at tick ${r.state.clock.tick}`);
+    console.log(`QUEEN COPIES HELD: the Freeze laid at tick ${laidAt}, her recovery to end at ${plain}; ${ticks} ticks of it after, ${held} of them held, on ${stood} of those a copy standing; ticks on which a copy's end was not hers ${apart}${first === '' ? '' : `; the first, ${first}`}; she left it at tick ${r.state.clock.tick}`);
     // The Freeze did hold her: the test's own teeth.
     expect(held).toBeGreaterThan(NONE);
     expect(r.state.clock.tick).toBeGreaterThan(plain);
+    // Her copies stand on every held tick: the fold is the recovery's own play (l.579) and a held recovery has
+    // not ended (l.40); queen.ts, tend: "a copy stands to its card's recovery's end". So the clause below is not
+    // kept by a figure that is gone, of which nothing can be said.
+    expect(stood).toBe(held);
     expect(apart).toBe(NONE);
   });
 });
