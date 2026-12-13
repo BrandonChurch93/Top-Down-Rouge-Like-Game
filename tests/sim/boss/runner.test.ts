@@ -1466,14 +1466,24 @@ describe('the Runner\'s moments (game-plan/sound/cues.tsv; SOUND.md l.169)', () 
 
   it('the coin spill (l.544; the family\'s cue, "the Runner loses a fifth of its health"): said once a spill that paid, with the hit that took the fifth; none for a hit short of a fifth, for the same fifth again, or for a spill past runner.trail_gold_cap (l.545)', () => {
     const f = fixture();
-    const word = momentNamed(f.body.body, SPILL);
+    // Two words of the data stand on this cue of the Fox since the row O3532: the spill's, and the cue's own
+    // id for the first tick of its entry key (runner.ts, sayEntryCoins). The spill's is the one word that is
+    // no cue's id; a spill never says the entry's.
+    const named = cuesNamed(f.body.body, SPILL);
+    const spills = [...new Set(named.filter((c) => c.moment !== c.cue).map((c) => c.moment))];
+    const entrys = [...new Set(named.filter((c) => c.moment === c.cue).map((c) => c.moment))];
+    expect(spills, `the words of ${f.body.body} named ${String(SPILL)} that are no cue's id`).toHaveLength(1);
+    expect(entrys.length).toBeGreaterThan(0);
+    const word = spills[0]!;
     reach(f, 'caltrop');
     // A hit short of the first fifth.
     const from = f.ctx.events.length;
     f.body.hp = HEALTH - (HEALTH * n(f, 'runner.spill_every_share')) / 2;
     f.role.hit!(f.state, f.ctx, f.fight, f.body, 0);
     expect(timesSaid(momentsSince(f, from), word)).toBe(0);
-    expect(timesSaid(lose(f, 1), word)).toBe(1);
+    const first = lose(f, 1);
+    expect(timesSaid(first, word)).toBe(1);
+    for (const entry of entrys) expect(timesSaid(first, entry), `the entry's word ${entry} at a spill`).toBe(0);
     // The same fifth pays once; a hit that takes two more fifths pays two spills.
     expect(timesSaid(lose(f, 1), word)).toBe(0);
     expect(timesSaid(lose(f, 3), word)).toBe(2);

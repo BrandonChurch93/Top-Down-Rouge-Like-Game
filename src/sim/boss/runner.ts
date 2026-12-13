@@ -75,7 +75,7 @@ import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { sayMoment } from './beats';
 import { rad } from './kit';
-import { angleTo, boltMark, boltTold, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, lyingOf, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, spendButLying, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, boltMark, boltTold, dist, entryKeyBegins, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, lyingOf, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, spendButLying, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Flight, Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -576,6 +576,22 @@ export type LandingMark = {
 
 export function runnerOwn(fight: BossFight): RunnerOwn {
   return ownOf<RunnerOwn>(fight, RUNNER_KEY);
+}
+
+/** The family's spilled coins (game-plan/sound/cues.tsv, coin_spill), as a Runner's entry says them: the cue's id, no measure. */
+const ENTRY_COINS = 'B430';
+
+/**
+ * The coins of a Runner's entry (the map of the shared entry sound, game-plan/sound/coverage.tsv: "<card>
+ * (<land>) with coin_spill at entry key <n>"): the family's cue, said once under the cue's own id for this
+ * body, on the first tick of the key its row names, of the entry begun on the bag's `from`. No coin is
+ * spilled by it: the coins of a fifth of its health are the role's own (`coins`). The kit says nothing on
+ * an entry key by itself: a land's signature whose card the map names calls this from its `entry`
+ * (beat.ts, BeatSeams.entry), and the cue is named here alone (the lead's ruling of Dec 4, 2026, 8:58 PM
+ * MT: a cue at one place of the folder).
+ */
+export function sayEntryCoins(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+  if (entryKeyBegins(ctx, ENTRY_COINS, state.clock.tick, runnerOwn(fight).from)) sayMoment(ctx, body, ENTRY_COINS);
 }
 
 /**
