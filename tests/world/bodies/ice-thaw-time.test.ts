@@ -31,8 +31,9 @@ const WINDOWS = ['wide', 'ipad', 'phoneUpright', 'phoneSideways'] as const;
 /** The states timed of each window, in the order they are timed. */
 const STATES = ['free', 'held', 'thawFirst', 'thawMiddle', 'thawAfter', 'freeFirst', 'thawFirstReduced'] as const;
 const round = (n: number): number => Math.round(n * 1000) / 1000;
-/** The plan's ordinary cap of each cap row, by its name in the settings. */
+/** The plan's two caps of each cap row, by their names in the settings: the ordinary one and the one during an event (game-plan/BALANCE.md l.297 to l.301). */
 const CAP_OF = { phone: 'cap_phone', ipad: 'cap_ipad', computer: 'cap_computer' } as const;
+const EVENT_CAP_OF = { phone: 'cap_event_phone', ipad: 'cap_event_ipad', computer: 'cap_event_computer' } as const;
 
 describe('the frame\'s time on the tick of the thaw, the fullest pack of each window\'s judged ride, its cap beside (O1216; the measure at the cap, BUILD-56 1 (e), stays owed)', () => {
   it('the record is of a tree with no uncommitted file, and nothing it stands on has changed since', () => {
@@ -55,6 +56,11 @@ describe('the frame\'s time on the tick of the thaw, the fullest pack of each wi
       expect(c.seed, w).toBe(ride.seed);
       expect(c.capRow, w).toBe(ride.capRow);
       expect(c.cap, w).toBe(settingNumber(CAP_OF[ride.capRow]));
+      // PICK (the lead's bod282a (2), Dec 13, 2026): the pack is bounded by the cap during an event of the case's own row, by its name. The
+      // director's arrivals stop at the ordinary cap and an event alone takes the count past it, up to the event's cap (its own PICK,
+      // src/sim/director/index.ts l.199 to l.202), so a true record may stand over the ordinary cap. To undo: this expect and EVENT_CAP_OF.
+      // THE GAP (bod282a (3)): heldAll is every living enemy, any owner, parts too (src/world/bodies/dev/dev.ts l.1123); the director's caps count only the bodies of the owner enemies that are no part (index.ts l.192 to l.196): this count may stand over the director's, and a stored record cannot count anew.
+      expect(c.states.held!.heldAll!, w).toBeLessThanOrEqual(settingNumber(EVENT_CAP_OF[ride.capRow]));
       expect(Object.keys(c.states).sort(), w).toEqual([...STATES].sort());
       for (const s of STATES) {
         const t = c.states[s]!;
