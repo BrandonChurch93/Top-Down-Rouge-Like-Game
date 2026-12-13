@@ -5,6 +5,48 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## MAIN e6621f0f (THE SEVENTH) JOINED INTO O593 (3)'S LINE (the lead's sc82; written Friday Dec 11, 2026, 10:56 PM MT)
+
+- WHAT: one merge of main e6621f0fdf6f2c4562263d43346b18fddb1ead77 into a new line cut at be2316f08a65774a68963d58990a1f9f918a9399 (agent/scene-ridge-still, which stays as named). No rebase, no force. Nothing fetched for it: every id of the draw inside my 122 lines was held.
+- MEASURED before the merge: one base, c8fa7029d88c70e47457b27133c6221084672c38; 2 commits on mine not on main, 282 on main not on mine; merge-tree named TWO clashes: src/scenes/level/dev/dev.ts and this file.
+- THE CLASH IN src/scenes/level/dev/dev.ts (my own file; main's side is my own death-fire ride of 215a36f6, landed), settled by my hand in three places, BOTH SIDES KEPT, main's first: (1) the import from '../kinds': main's line (it brings FIREBALL_LOOK) with my two names WARNING_SOLID and isSolidHazard added at its end; (2) the two rides: main's deathFireRide block, then mine, solidRide, whole, under a comment's opening line of its own; (3) the door's list: deathFireRide, deathFireUnder, deathFireOn, then solidRide. MEASURED: against main's dev.ts the settled file differs in one changed line (the import) and 62 added lines, 0 removed else; of the lines my head added over the base, the one import line alone is not there as it was (it stands widened).
+- THE CLASH IN THIS FILE: both sides' entries kept, newest on top. MEASURED: 0 lines of my side and 0 lines of main's side absent.
+- MEASURED on the joined tree, each alone, niced: 18 files, each exit 0, 121 passed, 0 failed, 2 files with one skipped each: the 17 of the head's own list (tests/scenes/level/ridge-of-the-rules.test.ts 1 of 1 among them) and tests/scenes/level/death-fire.test.ts 1 of 1 (main's ride beside mine). npx tsc --noEmit exit 0, 0 lines.
+- NOT RUN on the joined tree: every other test file; the still job (the 16 stills stand as taken ON c8fa7029 WITH a05a485b, BY THE DEV PAGE, not on this tree); npm run build; the page; the pipeline, the packer, paint.
+- MANIFEST and the stored rides: not touched by this join's own hand; what main moved of them is main's.
+- PICKS: (1) main's side first in each place of dev.ts, so that the head reads against main as additions; undo: the order turned. (2) this entry laid in the merge itself; undo: revert the merge.
+
+## O593 (3): A SOLID'S MARK FROM A RIDE OF THE RULES, ITS TEST AND ITS STILLS; LOT MJ (the keeper, 9:31 PM; written Friday Dec 11, 2026, 10:01 PM MT)
+
+Branch ridge-still over main c8fa7029 (main at origin is e6621f0f by the prober's word: not fetched, not laid).
+TEST a05a485ba36d8631928e3875466f18cfe37a421e. No failing test stands first: the scene already lists the mark.
+
+- THE MAKER, READ: Sand Ridges, the land rule of LA4 (src/sim/enemies/ridges.ts l.348); an elite of that land lays one too (src/sim/enemies/elites/play.ts l.1465). No stored ride of LA4 lies in replays/.
+- MEASURED tests/scenes/level/ridge-of-the-rules.test.ts (new): 1 of 1; 10425 steps of LA4.1, ridges seen told 9, standing 3; the land rule's 8, another maker's 1.
+- MEASURED 17 files of tests/scenes that read the dev folder or walk folders, each alone, on my list of 122 lines: 17 exit 0, 120 passed, 0 failed. tsc exit 0, 0 lines.
+- MEASURED the still job, ON c8fa7029 WITH a05a485ba36d8631928e3875466f18cfe37a421e, BY THE DEV PAGE (not on e6621f0f): `node src/scenes/level/dev/ridge-still.mjs --windows wide,ipad,phoneSideways,phoneUpright --main c8fa7029`, exit 0, software drawing, seed 1, 16 stills in out/work/scene/ridge (git ignores it), the packs stood at each window with 0 faults, a painter answers the look at each stop:
+  - wide: told at the tick 5046 (hazard 4, Sand Ridges); standing at 16168 (hazard 156, Horn-Toss Fissure, the elite's).
+  - ipad: told 4535 (hazard 11); standing 7235 (hazard 38). Both Sand Ridges.
+  - phoneSideways: told 3889 (hazard 4); standing 4443 (hazard 7). Both Sand Ridges.
+  - phoneUpright: told 3992 (hazard 6); standing 14916 (hazard 122). Both Sand Ridges.
+- NOT RUN: the whole list, the build, the page check. The four stills of the trial before the commit lie in the same folder under the name of c8fa7029.
+- MANIFEST not moved. Stored rides not moved, none stored. No picture written into the tree.
+
+PICKS:
+1. The level is named LA4.1 in the test and the job, as tests/sim/enemies/land-rules-ride.test.ts names it. Undo: find it from the data.
+2. The test rides the bed's rider, the job the dev rider (src/scenes/level/dev/dev.ts, at solidRide). Undo: none needed, no rule reads either.
+3. A still is taken with half the tell or half the stand behind it and the whole shape in the window. Undo: SHARE in ridge-still.mjs.
+4. A dev job and a test, no cure: nothing of the game moved. Undo: none.
+
+WHAT THE STILLS SHOW (working looks, not approved, Partners guard; I judge none): told, a broken bracket of dark bars on the sand where the ridge will rise; standing, a grey stone ridge with the bracket's corners at its ends. The field alone, no HUD.
+
+LOT MJ, one line each (said to the keeper 9:35 PM):
+- O593 (3): this head.
+- O760: under main, tests/scenes/level/lord-figures.test.ts 5 of 5. Left: the stills of the seam and the Queen's figures.
+- O1265: under main, tests/scenes/level/cut-foot-wrapped.test.ts 4 of 4; the cause in the entry of Dec 10, 7:00 AM; my pick no cure.
+- O1282: under main, muzzle.test.ts 3 of 3 (R112, R122), rider-mutation.test.ts 4 of 4 (R120), mark-over.test.ts 4 of 4; left: the frame time on a real card.
+- O534: agent/scene-after-seventh 4d57db0603c52383d15b968788f54e92bbbb4fe9, not under c8fa7029.
+
 ## O2257 SETTLED INTO ONE HEAD: 4d57db06 AND 37f693f7 OVER MAIN WITH THE TAKEN 878c9471 (the lead's sc83, sc84, sc86; written Saturday Dec 12, 1:14 AM, 2026 MT)
 
 Main e6621f0fdf6f2c4562263d43346b18fddb1ead77. Local line settle-planters, cut from 37f693f7565c7af5f406bc3cc72d968b6e20613a (which holds 4d57db06). Free 2410 MB.
