@@ -1,3 +1,62 @@
+## Dec 12, 2026, 10:31 PM MT. O3400 CURED: what is held down steers from the first step after a hand
+
+Branch agent/screens-page-join, over 985e4facd (the section below). ONE head: ec44822e67a01e9b6fa4d8ba08f69be748aebf78.
+src/data/MANIFEST.json and the stored rides: NOT MOVED by these commits (READ: a stored ride goes by the core's
+door; the cure lies in the app's reading of what is down, not in the rules).
+
+WHAT A PLAYER MET: he holds a Move key, a stick of the controller or a thumb on the touch stick, a Level up hand
+opens, he takes a card, and the knight stands still until he lets go and presses again.
+
+THE RULINGS: kp105 (2) (row O3400, the first ten minutes); the lead's sa142 of 9:57 PM MT for the touch stick:
+(a) a thumb anchored before the hand and still down keeps its anchor and steers from the first live step,
+Floating and fixed; (b) a finger that came down inside the hand holds no anchor: in the lower 40 percent it
+becomes the stick's thumb at that step (Floating: no direction until it moves; fixed: its offset at once),
+above it it steers nothing.
+
+THE COMMITS, in their order:
+- 8dc6db5e: RED, tests/app/held-key-steers-after-a-hand.test.ts (keys, click, tap, pad).
+- 30e148a4: THE CURE for keys and the controller: src/app/steer-rest.ts `HeldKeys`, src/app/game.ts `steerAll`.
+- 081df455c57a04c8d1ecb119e52048e84499ae28: tests/app/held-key-page-check.mjs, the built page's hold.
+- 889fef6cf7aadf3c052ad603946f54e2e6516072: RED for sa142: two clauses more of the same test file, (a) and (b).
+  MEASURED alone: 1 failed, 7 passed of 8. (a) Floating red; (b) green as built, by intent. (a) FIXED IS NOT
+  SHOWN RED: UNKNOWN whether it was red as built (floor reader 5's read: likely green; it stands on its control).
+- 585bc6090d2b0d55e6d3886867cad51265cfd72d: THE CURE for the thumb: src/app/inputs/touch.ts `anew` (19 in, 5 out).
+  Two clauses of tests/app/stick-anew.test.ts TURNED by the ruling (they held the pick of Dec 6 for a held
+  thumb; MEASURED 2 failed of 16 as they stood); a comment of
+  tests/app/controller-lost-held-key-thumb-click-moves-nothing.test.ts mended, no expect.
+- 34e83be724869f6eddf00e9da517d03c175b2070: tests/app/stick-anew-check.mjs, ride A turned to sa142 (a).
+- ec44822e67a01e9b6fa4d8ba08f69be748aebf78: the same check takes `--as-built` (dist ridden as it lies).
+
+PICKS, each to undo by one line:
+1. The thumb keeps its anchor after EVERY screen that stood over the ride (a chest, a Pause), not the hand
+   alone: the stick has one telling of a ride that goes on. To undo: the page tells which screen stood.
+2. The stick's mode is read anew as the ride goes on, for a held thumb too.
+3. After Controller lost the core's wait for a steer at rest (I5) holds the knight, for both modes.
+NOT TURNED, named: a thumb held through a hand that a KEY or a controller's button takes is told to the core by
+no one until it moves or a touch lands (the page tells the stick only while the pointer is the last device).
+O3221: its cause is NOT the same. It is the opposite rule (I5: after Controller lost is cleared a held thing
+steers only after it has been at rest), held by the core's wait; this cure leaves it as it stood.
+
+MEASURED on my seat, each file alone, niced:
+- held-key-steers-after-a-hand 8 of 8; stick-anew 16 of 16; controller-lost-held-key-thumb-click-moves-nothing
+  12 of 12; the type check 0 lines. Before the last edit of comments, also green alone: touch-chase 15, tap 6,
+  inputs 16, stick-look 19, touch-rows 10, steer-rest 6, store-seams 30.
+- THE BUILT PAGE, keys and the controller (d.sh, 9:54:55 to 10:00:58 PM MT): held-key-page-check before the
+  cure exit 1, "3 FAILED" (click, tap, pad); after, ALL PASS; old-steer-page-check 0; hostcheck --no-build 0.
+- THE BUILT PAGE, the thumb (e.sh, 10:18:12 to 10:30:12 PM MT), one try, all seven as looked for:
+  stick-anew-check on the build of 081df455: exit 1, three lines FAIL, A1, A2 and A3 of ride A and no other
+  ("the stick's middle is still where the thumb first landed, (589.5, 2504.9): it is (785.0, 2504.9)"; "the
+  lean is {"x":0,"y":0}"; "he went (0.00, 0.00) over 8 steps"); the build 0; the same check on the cured
+  build, the upright phone: PASS (the lean {"x":900,"y":0}; he went (0.53, 0.00) over 8 steps);
+  held-key-page-check ALL PASS; old-steer 0; hostcheck 0; the stick's check in the iPad's window (opened as
+  tests/app/true-window.mjs opens it): PASS, the page paused itself and was resumed 9 times in ride A and A1
+  to A3 held; its ride C NOT MEASURED there by its own note (the lowest card lies above the zone).
+  Lowest free 4,178 MB; no browser alive after.
+
+NOT MEASURED: the fixed stick on the built page (the page rides the stick as it comes, Floating; Node holds
+both); the phone held sideways; a real finger on a real phone. NOT RUN: the quick list, the whole page check,
+the whole npm test.
+
 ## Dec 12, 2026, 9:36 PM MT. O3186 CURED: a press that changes the moment leaves its list where it stood
 
 Branch agent/screens-page-join, over 88e5989efa354876dc42ea6b2f4dba58926f41f3 (the section below).
