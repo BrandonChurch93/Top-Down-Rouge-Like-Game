@@ -24,7 +24,15 @@
   "file": "knight-plinth-left.png",
   "facts": "plinth-left.json",
   "script": "left.py",
-  "lacks": "no picture of his left side is painted, and the binder shows no turn today (see stops.today); a plain mirror of his right side would put the lance in his other hand, so his left side is a picture of its own",
+  "lacks": "his left side stands as a WORKING PICTURE laid by the script (see stands), not approved: his near fist is closed about nothing and the cape's sun is the mirror's, which a take of his left side would cure (byTake, not made before Brandon's word on the look sample); no pack holds it, and the binder shows no turn today (see stops.today). A plain mirror of his right side would put the lance in his other hand, so his left side is a picture of its own",
+  "stands": {
+   "since": "Dec 12, 2026, by the keeper's PICK 1586 of 6:41 PM MT",
+   "file": "knight-plinth-left.png",
+   "by": "left.py",
+   "approved": false,
+   "inAPack": false,
+   "sheetWords": "left-sheet.json"
+  },
   "byScript": {
    "take": "none",
    "mirrored": [
@@ -78,7 +86,7 @@
    "file": "src/data/ui/screens_menus.json",
    "reads": "The plinth turned (\\d+) degrees by an arrow tap"
   },
-  "lacks": "of the stops of a whole turn one has a picture, his right side; the others have none, and the arrows of the Loadout turn nothing today",
+  "lacks": "of the stops of a whole turn one has a painted picture, his right side, and one a working picture laid by a script, his left side (secondSide.stands); the others have none, and the arrows of the Loadout turn nothing today",
   "list": [
    {
     "stop": "his right side",
