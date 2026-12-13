@@ -179,6 +179,19 @@ export interface KitPart {
    */
   repeat?: Repeat;
   /**
+   * A PIECE THAT FILLS ITS BOX TO THE EDGE (kit/REQUESTS.md R238; the lead's kt112 of Dec 12, 2026: "a piece
+   * under an element with bleed true fills its box to the edge, the spare cut away, the foot kept"). A piece is
+   * laid whole, as large as its box holds, where the row says nothing: on a box of another shape that leaves
+   * ground bare beside or over it. With this word the picture is laid at its own shape as small as COVERS the
+   * box (`fillCrop`): "foot", its foot on the box's foot and its middle on the box's middle, what the box does
+   * not hold cut away at the top and evenly at the two sides (the kit builder's word, for the stall behind the
+   * mount). PICK J101: the ROW says it, never the element (`lay` is told nothing of an element's `bleed`, and
+   * the crest, the seal and its star stand under such elements and stay whole). Read on a row of kind piece
+   * that is laid whole at its own shape (no floor, no `stretch`, not turned, in no one ink, no pack of strips);
+   * any other word, and the word on any other row, is said and left unread.
+   */
+  fill?: Fill;
+  /**
    * A picture written as the strips of its band (kit/REQUESTS.md R210, line 1): how far each strip reaches in
    * from the picture's edge, in whole px of the picture (its bleed counted). The row's `file` is then the PACK
    * (`stripBoxes`; tests/ui/kit-register/strips.py writes and reads it): the four strips alone, the middle they
@@ -192,6 +205,9 @@ export interface KitPart {
 /** How a frame's run is laid in repeated lengths (`KitPart.repeat`). */
 export const REPEATS = ['mirror', 'tile'] as const;
 export type Repeat = (typeof REPEATS)[number];
+/** How a piece fills its box to the edge (`KitPart.fill`). */
+export const FILLS = ['foot'] as const;
+export type Fill = (typeof FILLS)[number];
 /**
  * One length of a frame's run laid in repeated lengths, in px of the picture at the corners' scale: the whole
  * painted run drawn `length` px long, `at` px after the corner the run starts from, `mirrored` end for end
@@ -372,6 +388,10 @@ function stripsFault(row: Record<string, unknown>, size: [number, number]): stri
 /** What is said of a row whose file another row tells otherwise. */
 const PACK_FAULT = 'names a file that another row tells with other `strips` or with none: a file is a pack for every row that names it or for none';
 const REPEAT_FAULT = `carries a \`repeat\` that is not read (the word is one of ${REPEATS.join(', ')}, on a row of kind frame): the row is drawn with its one stretched run`;
+const FILL_FAULT = `carries a \`fill\` that is not read (the word is one of ${FILLS.join(', ')}, on a row of kind piece that is laid whole at its own shape: no floor, no stretched, turned or inked picture, no pack of strips): the row is laid as it is without it`;
+/** Whether a row's `fill` can be laid: a word of `FILLS`, on a piece laid whole at its own shape and drawn as its file is. */
+const fills = (row: Record<string, unknown>): boolean =>
+  row.kind === 'piece' && FILLS.includes(row.fill as Fill) && row.px_per_pt === undefined && row.kit_kind !== STRETCH && row.turned !== true && row.ink !== true && row.strips === undefined;
 /** Why a row cannot be drawn, or null. */
 function faultOf(row: unknown): string | null {
   if (!isObject(row)) return 'is no row';
@@ -488,6 +508,7 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
     if (read.seat !== undefined && !isSeat(read.seat)) { delete read.seat; faults.push(`${name} ${SEAT_FAULT}`); }
     if (read.words !== undefined && !isPlateWords(read.words)) { delete read.words; faults.push(`${name} ${WORDS_FAULT}`); }
     if (read.repeat !== undefined && !(read.kind === 'frame' && REPEATS.includes(read.repeat as Repeat))) { delete read.repeat; faults.push(`${name} ${REPEAT_FAULT}`); }
+    if (read.fill !== undefined && !fills(read)) { delete read.fill; faults.push(`${name} ${FILL_FAULT}`); }
     if (read[WINDOW_KEY] !== undefined && !isWindowWord(read[WINDOW_KEY])) {
       delete read[WINDOW_KEY];
       faults.push(`${name} carries a word of its window that is no family of the window rule (${FAMILIES.join(', ')})`);
@@ -627,6 +648,8 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
       const [sx, sy] = [rect.width / innerW, rect.height / innerH];
       return { kind: 'whole', part: name, address, x: rect.x - bleed.left * sx, y: rect.y - bleed.top * sy, width: w * sx, height: h * sy, ...how, ...packed };
     }
+    // A piece that fills its box (the row's `fill`): one crop of the picture over the whole box, nothing past it.
+    if (row.fill !== undefined) return { kind: 'tiles', part: name, address, tiles: [fillCrop([innerW, innerH], bleed, rect)] };
     // Any other piece is laid whole at its own shape, as large as the box holds, centred (the compose tool's `object-fit: contain`).
     const s = Math.min(rect.width / innerW, rect.height / innerH);
     return { kind: 'whole', part: name, address, x: rect.x + (rect.width - innerW * s) / 2 - bleed.left * s, y: rect.y + (rect.height - innerH * s) / 2 - bleed.top * s, width: w * s, height: h * s, ...how, ...packed };
@@ -660,6 +683,23 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
     ...(units !== null ? { units } : {}),
     ...(runs !== null ? { runs } : {}),
     ...(frame ? packed : {}),
+  };
+}
+
+/**
+ * A picture that fills a box to the edge, its foot kept (the row's `fill`, "foot"): the one crop of it that is
+ * drawn over the whole box, in the form the painter draws a floor's tiles in. `inner` is the picture's size
+ * without its bleed, in px; the crop is told in px of the file, so it starts past the `bleed`. The picture is
+ * laid at its own shape as small as covers the box: its foot on the box's foot, its middle on the box's middle,
+ * what the box does not hold cut away at the top and evenly at the two sides. Nothing is stretched or mirrored.
+ */
+export function fillCrop(inner: readonly [number, number], bleed: Sides, rect: Rect): FloorTile {
+  const scale = Math.max(rect.width / inner[0], rect.height / inner[1]);
+  const [width, height] = [rect.width / scale, rect.height / scale];
+  return {
+    source: { x: bleed.left + (inner[0] - width) / 2, y: bleed.top + inner[1] - height, width, height },
+    rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+    flipX: false, flipY: false,
   };
 }
 

@@ -9,18 +9,16 @@
 //           the box's middle, what the box does not hold cut away at the top and evenly at the two sides.
 // No word: the whole picture as large as the box holds, centred, as before, so no row moves until the kit names
 // the word (PICK J101: the ROW says it, not the element; the loader is told nothing of an element's `bleed`, and
-// 12,216 elements that say bleed true name a piece that must stay whole: the crest, the seal, its star).
+// many elements that say bleed true name a piece that must stay whole: the crest, the seal, its star).
 // Held on a made register; the committed register's rows are read as they stand. The made-up sizes and boxes
 // of this file are no number of the game.
 import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
-import * as kit from '../../../src/ui/kit-register';
-import { COMMITTED, lay, readRegister, type FloorTile, type KitRegister, type Piece } from '../../../src/ui/kit-register';
+import { COMMITTED, FILLS, STRETCH, lay, readRegister, type FloorTile, type KitRegister, type Piece } from '../../../src/ui/kit-register';
 import type { Rect } from '../../../src/ui/window-rule';
 
-/** The words a row's `fill` may be, as the loader names them; none while it reads none. */
-const FILLS: readonly string[] = (kit as unknown as { FILLS?: readonly string[] }).FILLS ?? [];
-const FOOT = FILLS[0] ?? 'a word the loader does not read yet';
+/** The word of a row's `fill`, as the loader names it. */
+const [FOOT] = FILLS;
 
 const FILLED = 'made.filled';
 const WHOLE = 'made.whole';
@@ -36,7 +34,7 @@ const UNREAD: Record<string, Record<string, unknown>> = {
   'made.frame': { file: 'kit/made.frame.png', size: SIZE, kind: 'frame', slice: { left: 30, top: 20, right: 40, bottom: 10 }, slice_pt: 20 },
   'made.plate': { file: 'kit/made.plate.png', size: SIZE, kind: 'plate', caps: [30, 40] },
   'made.floor': picture({ file: 'kit/made.floor.png', px_per_pt: 2 }),
-  'made.stretched': picture({ file: 'kit/made.stretched.png', kit_kind: kit.STRETCH }),
+  'made.stretched': picture({ file: 'kit/made.stretched.png', kit_kind: STRETCH }),
   'made.turned': picture({ file: 'kit/made.turned.png', turned: true }),
   'made.inked': picture({ file: 'kit/made.inked.png', ink: true, ink_colour: '#102030' }),
   'made.packed': picture({ file: 'kit/made.packed.png', strips: { left: 4, top: 4, right: 4, bottom: 4 } }),
@@ -87,12 +85,12 @@ const said = (name: string): string[] => READ.faults.filter((fault) => fault.sta
 describe('a piece that fills its box to the edge (R238)', () => {
   it('THE WORD IS READ on a row of kind piece, "foot"; any other word, and the word on a frame, a plate, a floor, a stretched, a turned or an inked picture or a pack of strips, is said once and left unread, and the row is laid as the same row without it', () => {
     expect(FILLS).toEqual(['foot']);
-    expect((MADE.parts[FILLED] as { fill?: string } | undefined)?.fill).toBe(FOOT);
-    expect((MADE.parts[BLED] as { fill?: string } | undefined)?.fill).toBe(FOOT);
+    expect(MADE.parts[FILLED]?.fill).toBe(FOOT);
+    expect(MADE.parts[BLED]?.fill).toBe(FOOT);
     for (const name of [FILLED, BLED, WHOLE, BLED_WHOLE]) expect(said(name), name).toEqual([]);
     for (const name of Object.keys(UNREAD)) {
       expect(MADE.parts[name], `${name} is still a row`).toBeDefined();
-      expect((MADE.parts[name] as { fill?: string }).fill, `${name} carries no word`).toBeUndefined();
+      expect(MADE.parts[name]!.fill, `${name} carries no word`).toBeUndefined();
       expect(said(name).length, `${name} is said once`).toBe(1);
       for (const [width, height] of BOXES) {
         const [with_, without] = [lay(MADE, piece(name), box(width, height)), lay(MADE, piece(name + TWIN), box(width, height))];
@@ -114,7 +112,7 @@ describe('a piece that fills its box to the edge (R238)', () => {
     }
     const rows = Object.entries(COMMITTED.parts);
     expect(rows.length).toBeGreaterThan(0);
-    expect(rows.filter(([, row]) => (row as { fill?: unknown }).fill !== undefined).map(([name]) => name)).toEqual([]);
+    expect(rows.filter(([, row]) => row.fill !== undefined).map(([name]) => name)).toEqual([]);
   });
 
   it('TO THE EDGE: the picture is drawn over the whole box and nothing past it, on a box wider or higher than its shape, smaller or larger than it', () => {
