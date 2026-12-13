@@ -5,6 +5,16 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O338, ONE THING MORE: THE CLOUD THE MOTH IS LOST AT SAYS THE TICK THE SEARCH BEGAN AT (the effects painter's ask of Dec 13, 1:26 AM MT, row O3531; written Sunday Dec 13, 2026, 1:44 AM MT by the machine's clock)
+
+- THE ASK: a cloud thins inside the last share of its life, so a search that begins while it thins brings it back; without the tick the search began at it comes back in one picture. The field is the painter's pick: `value` on the item that says no `until`; 0 where no search is on (his painter reads 0 as "whole at once").
+- A FAILING TEST FIRST, commit c54261bf2eea16c7b62989a03eda9ce916d2dbe7: the second clause of tests/scenes/level/dust-cloud.test.ts (6 in, 1 out). Red: 1 failed, 2 passed, "tick 154: lost at it, the tick the search began at: expected +0 to be 154".
+- THE CURE: src/scenes/level/dust-cloud.ts 16 in 1 out (the tick kept, `lostSinceOf`); src/scenes/level/model.ts 2 in (dustCloudsHang); src/scenes/level/kinds.ts 4 in (the item's words).
+- MEASURED with the cure, each alone: dust-cloud 3 passed (the search from tick 154; the cloud born 82, its time 262, the fan 347); model 21 passed; the narrow read of the types 1 fault, in the control 1, elsewhere 0. NOT RUN: all else.
+- PICK 3 (marked in src/scenes/level/dust-cloud.ts): the tick is the one the scene was first told the Moth is lost at that cloud; the rules keep the cloud of a search and no tick of it (src/sim/boss/skylord-la7.ts, DustOwn.lost), and the card's l.138 gives the search its length alone. 0 where the scene was told of no search. To undo: `lostSinceOf` gives 0.
+- MANIFEST, the stored rides, pictures: none moved. A PLAYER SEES nothing new until the effects painter's painter is named for the look.
+
+
 ## TWO STALE WORDS SET RIGHT (owed since Dec 12; written Sunday Dec 13, 2026, 1:07 AM MT by the machine's clock)
 
 - src/scenes/level/lord-props.ts l.16 said of the Queen's false figures "NOT DONE: the figures are not drawn by the scene". They are listed (src/scenes/level/model.ts, list, THE FALSE FIGURES OF A LORD; row-figures.ts, lordFiguresOf; row O760). The comment says so now: 2 lines in, 1 out. No line of code moved.

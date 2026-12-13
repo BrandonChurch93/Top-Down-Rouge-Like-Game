@@ -22,6 +22,11 @@
 //     a count that the scene's other rings may carry too): one number of the scene's own count of marks,
 //     taken when the cloud is first seen and kept for the hanging item and the fanned one. To undo: the
 //     rules' own number, `id`.
+//  PICK 3. THE TICK A SEARCH BEGAN AT (the card's l.138 gives a search its length; the rules keep the cloud
+//     of a search and no tick of it, DustOwn.lost): the tick the scene was first told the Moth is
+//     lost at that cloud, kept here; 0 where the scene was told of no search. The item says it in `value`,
+//     the field the effects' painter picked (his word of Dec 13, 2026, 1:26 AM MT). To undo: `lostSinceOf`
+//     gives 0.
 import { dustKept } from '../../sim/boss/skylord-la7';
 import type { BossFight } from '../../sim/contract';
 
@@ -43,11 +48,14 @@ export class DustClouds {
   private readonly seen = new Map<number, CloudSeen>();
   /** The rules' number of the cloud the Moth was lost at on the last tick told; -1 where none. */
   private lost = -1;
+  /** The tick the scene first saw the Moth lost at that cloud (PICK 3); 0 where none. */
+  private lostSince = 0;
 
   /** A new ride: nothing is kept. */
   reset(): void {
     this.seen.clear();
     this.lost = -1;
+    this.lostSince = 0;
   }
 
   /**
@@ -69,13 +77,20 @@ export class DustClouds {
     for (const k of kept.clouds) {
       if (!this.seen.has(k.id)) this.seen.set(k.id, { id: k.id, item: nextItem(), x: k.x, y: k.y, r: k.r, until: k.until });
     }
-    this.lost = kept.lost === null ? -1 : kept.lost.cloud;
+    const lost = kept.lost === null ? -1 : kept.lost.cloud;
+    if (lost !== this.lost) this.lostSince = lost < 0 ? 0 : now;
+    this.lost = lost;
     return fanned;
   }
 
   /** The id the item of a cloud carries; null of a cloud the scene was not told of yet. */
   itemOf(id: number): number | null {
     return this.seen.get(id)?.item ?? null;
+  }
+
+  /** The tick the search at the cloud began, as the scene saw it (PICK 3); 0 of a cloud the Moth is not lost at. */
+  lostSinceOf(id: number): number {
+    return id === this.lost ? this.lostSince : 0;
   }
 }
 

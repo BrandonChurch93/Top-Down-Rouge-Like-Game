@@ -1654,6 +1654,10 @@ export const RING_HOOF_DUST = 'hoofDust';
  *  - WHILE THE MOTH IS LOST AT IT: the same item with NO `until`. The rules hold that cloud past its time,
  *    "until the Moth fans it away" (skylord-la7.ts, the PICK at `tick`): its end is not known, and `t`
  *    stands at 1 once its time has run.
+ *    `value` is the tick that search began at, as the scene saw it (dust-cloud.ts, the PICK 3 there; the
+ *    effects' painter's ask of Dec 13, 2026, 1:26 AM MT: a cloud that thins in the last share of its life
+ *    comes back from that tick on, not in one picture); 0 on a cloud the Moth is not lost at and where the
+ *    scene was told of no search.
  *  - FANNED AWAY: `state` the word `fanned`, the same `id`, `x`, `y` and `size`; `stateSince` the tick the
  *    rules took it out (the tick they say the moment of the cue `moth_wings_fan`, B317); `angle` the way
  *    from the Moth's middle to the cloud's middle on that tick, in radians as atan2(dy, dx) on the state's

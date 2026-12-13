@@ -6185,7 +6185,9 @@ export class SceneModel {
       it.state = DUST_CLOUD_HANGS;
       it.stateSince = born;
       // By the PICK (d) of kinds.ts at RING_DUST_CLOUD: the cloud the Moth is lost at says no end. To undo: this condition.
+      // Lost at it, it says the tick the search began at, as the scene saw it (dust-cloud.ts, the PICK 3 there).
       if (kept.lost === null || kept.lost.cloud !== c.id) it.until = c.until;
+      else it.value = this.dustClouds.lostSinceOf(c.id);
       if (this.reduceMotion) it.flags = FLAG.reduceMotion;
     }
   }
