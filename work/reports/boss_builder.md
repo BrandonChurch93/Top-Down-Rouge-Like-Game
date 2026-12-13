@@ -1,5 +1,94 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 182: A MOVER BY THE RULE (NO STORED RIDE MEASURED). ROW O1137, THE BOSSES' HALF: THE BOGGART'S STRIP ENDS AT THE RING'S WALL, AND WHAT STANDS OUTSIDE THE RING DENIES NONE. ONE CLAUSE OF THE SCAFFOLD BUILDER'S TEST TURNED ON HIS YES. AND THE WORKING PICKS OF THIS EVENING, EACH WITH ITS UNDO
+
+WRITTEN 6:46 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o1137`, three commits over my ONE head
+c8c80272d7c123ca4dd2b37eeec5e1d40674dcf8 (J 181): the failing test 38c368c39284306aa9cacde7f3b9104daa97ce47, the cure dabab77d629bb14a16afb56108b643cb72eb4870, this record. Not
+joined with the eighth main 02dfdff035c829feb1a1b9021385ca3a125d15e6. The keeper's pick 1574 of 6:25 PM MT.
+
+THE ROW. O1137: "whether a card file that reads the solids itself counts a map's wall where it meant a prop".
+The roles' builder answered for his four reads; "the five of the Breaker's files are the bosses' builder's
+word" (work/reports/boss_roles_builder.md).
+
+THE READING. A map's wall is a solid of class 'wall' in solidsOf (src/sim/contract/types.ts, Solid). Four of
+the Breaker's reads stay whole inside the ring, where no map's wall stands, so none counts one:
+breaker-la2.ts (the seam's ends and the knight's turn, each held inside the ring first), breaker-la3.ts (the
+lip's three spots), breaker-la7.ts `plant` (the stone whole inside the ring), breaker-la8.ts (the drum breaks
+at the ring's wall, and a map's wall stands the band beyond it). The frame's own reads (index.ts) mean every solid.
+
+THE FAULT, ONE: the Boggart's lee strip (breaker-la7.ts, `shelter`). A circle as wide as the strip is swept
+along its middle line to the ring's wall, so its round end reaches half the strip's width
+(`boggart.lee_width_L`) PAST the wall, further than the band outside a ring (`boss_arena_band_L`). A wall
+of the map beside the ring (the Courtyard's levels 6 and 9 of Land 7 hold a Breaker) or a prop beyond the
+ring's wall denied a strip the card allows: LA7-gloaming-glade.md l.53, "the strip runs from the stone's far
+side to the toadstool ring", "shown only when the stone stands where the full 2.1 L width is clear to the ring
+wall".
+
+THE CURE, one clause and an import: a solid that stands whole outside the ring (`solidGap` to the ring's
+circle not under nought) is not swept. A MOVER BY THE RULE: a Quake of the Boggart shows a strip where it
+showed none. Whether a stored ride moves is NOT MEASURED. KNOWN GAP: a prop that straddles the ring's wall
+is swept whole, its outer part too. UNDO: the clause.
+
+THE FAILING TEST, new, mine: tests/sim/boss/breaker-la7-strip-past-wall.test.ts (3 clauses, the fixture): the
+ground of the scenes; a wall of the map as near the ring as the band leaves it; a prop a hair outside the
+ring's wall (the strip) and a hair inside it (no strip).
+
+A FILE OF ANOTHER HAND (bb30, addendum 052): tests/sim/boss/breaker-la7-askew-edges.test.ts, the scaffold
+builder's (69e42daa). Its net of props held the old sweep past the wall at the net's corners. Asked 6:40 PM
+MT with the diff; HIS YES 6:41 PM MT: "YES: turn the clause yourself, as your diff has it (askew.diff, 40
+lines, md5 f5fb5216797989413f4285268c460146, read whole by me), and list the file under my name in your
+hand-in." The turn: a prop whole outside the wall is looked for as a strip shown; a hair at the wall is
+skipped; a new count `past` holds that each bearing met such a prop. His two terms, both kept (below).
+
+MEASURED on c8c80272's tree with these files laid, each file alone, niced, --fsModuleCache=false, on the
+prober's GO of 6:36 PM MT and his (a) of 6:43 PM MT:
+- the failing test, the old source: exit 1, 2 failed and 1 passed of 3 (l.109, l.118). tsc exit 0.
+- with the cure: the failing test exit 0, 3 of 3; tests/sim/boss/breaker-la7.test.ts exit 0, 40 of 40; tsc
+  exit 0. The scaffold builder's file as it was: exit 1, 4 failed and 34 passed of 38 (l.413, the four
+  bearings): the red of the cure's own, named to the prober as a STOP at 6:40 PM MT.
+- with the cure and his file turned: tsc exit 0; his file exit 0, 38 of 38; breaker-la7.test.ts exit 0, 40 of
+  40.
+- THE KILL (his term): the cure out, his file turned: exit 1, 4 failed and 34 passed of 38, the four bearings,
+  each at a prop whole outside the wall ("a prop at 10 24 of the net ... 0.139 outside the wall").
+- Lowest free 2,220 MB. NOT RIDDEN: the rest of tests/sim/boss; any real ride of a level of Land 7.
+
+THE WORKING PICKS OF THIS EVENING (rule 24; the keeper's picks 1555, 1570, 1574 and 1582, by the lead's kp84
+(2)). Each STATED by reading on c8c80272; nothing ridden for them. Told to the lead 6:35 PM MT.
+- O2391, the guard `landRuleCalled?.` in callHelpers: KEPT AS MEANT; the word is optional by the contract.
+  Held by tests/sim/boss/giant-call-seam.test.ts l.95, tests/sim/enemies/land-rule-door.test.ts l.175,
+  tests/lands/la8/helper-files-ride.test.ts l.99, tests/sim/integration/stub-beside-real.test.ts l.1545.
+  UNDO: the word owed in the contract and given to the stub first, then the guard out, a failing test first.
+- O2671, the Bellside Sinkhole: THE CARD RULES, AS BUILT: no lip on the other half of the rim
+  (LA3-blighted-mire.md l.32, l.35; tests/sim/boss/breaker-la3.test.ts). UNDO: a new word of the card first.
+- O3266, the Spore Duchess turns in the Wind-up of her Cap Lob: the Wind-up locks the mirror and stays no
+  tell; not cured in `actState` (a mover for every Bombardier). The least cure is the scene's (bodies.ts,
+  BossFight.pose 'windup'), asked of the scene's builder 6:24 PM MT; no answer yet. UNDO: 'windup' read as
+  'tell' in actState with the act's `since` kept, a mover, mine.
+- O966 (addendum 017): a giant's count of its helpers sees a helper's child, AS BUILT (index.ts, callHelpers,
+  counts every living body of form 'helper'; the enemies bear a helper's child as a helper). No test held it.
+  A holding test lies outside the clone, NOT RIDDEN (giant-helper-child.test.ts, md5
+  c20c4d6b2b75b22d2cf829447df685b6): my next head. 017's first UNKNOWN (the most bodies alive) is not mine.
+- O1407: stale for my files. One old comment of mine, breaker.ts ("until RoleName holds 'Breaker'"; role.ts
+  holds it): for my next head, a comment alone.
+- A FIND for the keeper's rev 316: B611 (Giant Gloam Hound) is paired as a bossBeat no file sends, while the
+  enemies' module says that moment already (`enemyBeat enemy_la7_giant_gloam_hound|copyStep`): the data's
+  key. B347 has a word at the pop alone.
+- STALE, said to the keeper with the shas: O3143 (b9c557db), O3182 as O3173 (cd99542b; that the two rows ask
+  the same is my reading, no line of the finder), O3298 (9b492a15), O3219 (9076a244 and two before it), O3293
+  (d180f96d), O2935 (31c421ea), O476 (2ffb9f8b).
+
+NOT IN THIS HEAD, STILL MINE:
+- THE MUSTER'S SEARCH (tests/sim/boss/wayout-real-reader.test.ts, my working pick of 6:01 PM MT: the clause
+  rides up to MUSTER_SEEK seeds from MUSTER_SEEDS_ON to the first on which both fights tell the Muster Line;
+  UNDO: MUSTER_SEEK of one seed). MEASURED on c8c80272, the file alone: exit 0, 2 of 2. It lies in the contract
+  builder's join 2e4c1a5be51f91ce54aba392a624b75e1cbb9499 (blob 33e10acfbe31005379ef6ada420cf41f1ef34d89; his
+  measure there, not mine). My own commit of it waits his line and the prober's.
+- B447 (row O3379): its failing test and sender lie outside the clone, NOT RIDDEN; the dry join of c8c80272
+  with the data's caee9c79 and the roles' 294c4b80 waits the seat the prober names. The roles' builder's YES
+  for warlord.ts stands (5:33 PM MT).
+- THE LANDING BUILDER'S KNOTS on c8c80272 against his cut fd0d0a16: answered 6:15 PM MT (the mended
+  wayout-real-reader; this record with the cut's four entries set above J 159).
+
 ## J 181: A MOVER (BY BOTH SIDES UNDER IT; THE MERGE ITSELF CHANGES NO LINE OF THE GAME). THE ONE HEAD OF THE LEAD'S bb100. EVERY RED ON IT BY FILE AND LINE, EACH WITH ITS OWNER AND ITS CURE. AND THE WORD OF J 179 SET RIGHT
 
 WRITTEN 12:02 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-one`. THE MERGE: 3ffd464d, of
