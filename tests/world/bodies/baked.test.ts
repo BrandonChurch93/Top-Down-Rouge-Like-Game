@@ -91,6 +91,9 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
     expect(keyOf(a).map((l) => l.tint)).toEqual([WHITE]);
     expect(a.filter((l) => l.frame.includes('/edge-'))).toHaveLength(1);
     expect(washOf(a).map((l) => l.alpha)).toEqual([ICE.fill * GLASS.wash]);
+    // ONE SHAPE AND NO SECOND (row O3709): the wash above is found by its colour, so a shape laid beside it in any
+    // other colour was not counted; here every shape of the held body is, whatever its colour
+    expect(a.filter((l) => l.frame.includes('/flash-'))).toHaveLength(1);
     // the baked body: its key in the ice's colour (the colour times the key: a dark edge stays dark), whole; and no shape of it
     for (const book of [baked, bakedWithEdges]) {
       const b = heldOf(book);
@@ -103,6 +106,11 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
     expect(keyOf(e).map((l) => [l.tint, l.add])).toEqual([[ice, false]]);
     expect(washOf(e)).toHaveLength(0);
     expect(e.filter((l) => l.frame.includes('/flash-')).length).toBeGreaterThan(0);
+    // ITS SHAPES ARE ITS LINES AND NO MORE (row O3709): `more than none` and `none in the ice's colour` let a shape
+    // in any other colour stand beside the lines; held, it lays the shapes the same elite lays not held, each in its
+    // colour, at its opacity, laid as that one is laid, and not one more
+    const shapesOf = (laid: Laid[]): [number, number, boolean][] => laid.filter((l) => l.frame.includes('/flash-')).map((l) => [l.tint, l.alpha, l.add]);
+    expect(shapesOf(e)).toEqual(shapesOf(heldOf(baked, 'elite', { flags: 0 })));
     // a baked body that is not held is drawn plain
     const s = sink(0);
     regularPainter(body, baked)(item(BOAR.id, 'regular'), s.sink);
@@ -131,6 +139,8 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
       const plain = heldOn(two, over);
       expect(plain.some((l) => l.add)).toBe(false);
       expect(plain.filter((l) => l.frame.includes('/flash-') && l.tint === ice).map((l) => l.alpha)).toEqual([wash]);
+      // and that wash is its one shape, of whatever colour (row O3709)
+      expect(plain.filter((l) => l.frame.includes('/flash-'))).toHaveLength(1);
     }
     // at a hit the added key is the last picture still, over the hit's shape in the pulse's colour
     const hit = heldOn(baked, true, FLAG.stunned | FLAG.flash);
