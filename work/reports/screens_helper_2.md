@@ -4,6 +4,71 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O3465, AFTER THE DEPUTY'S READ: the third turned place turned back, three controls, the stills (written 12:46:59 AM Dec 13, 2026, a clock read)
+
+Floor reader 5 read the close of the three commits below at 12:32:56 AM and did not pass it on two things: the cure
+turned THREE places of tests/ui/binders/world-map-banner.test.ts and its message and this record named two; and the
+teeth of the turned clauses were not shown. Both are answered here. A fourth commit stands over the record's:
+8b1c2021e118f06e14efe6034b9bde3e1c83696a (tree d9b26b30fbfeb755bfd3143910d9251ac0ef0acd, one path, 1 in 1 out).
+
+### The third turned place, and why it is turned back (pr238 (e))
+
+- WHERE: the window that does NOT travel down under the banner (the sideways phone's), the else branch.
+- WHAT IT ASKED at the red 8011b888: no piece in sight of the shorter window ends under its foot
+  (`foot(kid) > el.box[H] + NEAR`).
+- WHAT THE CURE 2a04c6fd MADE IT ASK: the same, but only of a piece whose foot stood inside the calm window
+  (`&& foot(kid) <= was.box[H] + NEAR`), on my belief that a calm file hangs a piece under its window's foot (the
+  picked plaque's halo, the focus ring).
+- THAT BELIEF WAS WRONG, MEASURED: control C below, the older asking laid back, is green, 6 of 6, 0 faults. No calm
+  file of the sideways phone hangs a piece under its window's foot, so there is no file to name. The turn was
+  needless and weakened the asking for nothing.
+- WHAT IT ASKS NOW (8b1c2021): what it asked at the red, every piece in sight. The other two turned places stand as
+  the cure's message names them (the travel grown by the step; the kids' heights and the names of what travels).
+
+### The controls (each ONE scratch copy beside the test, one line other, ridden alone, taken out by its whole path, status read back to 0 lines)
+
+| control | the one line | its id | diff md5 | ride | what failed |
+|---|---|---|---|---|---|
+| A | the cure's first turned clause undone: the window that travels down keeps its calm travel and its kids their calm heights | 8c2259511612fc6ff6588d8943b8f7e1f4e7cb6f | 7d946cfac48e48e2d8a4839a034c4e17 | exit 1, 1 failed, 5 passed | 504 faults: 114 "travels over less than it did", 114 "are taller than it", 114 of the unturned travel, 114 of the names of what travels, 48 "controls live with no trouble are not" |
+| B | the window that does not travel down has its kids set to end at the calm foot | 30d16a19aef6b4e7af65ac1ba53426523c7f7df1 | 7b928f153933bf2585b003aa71ab32b0 | exit 1 | 72 faults, all "which does not travel down, end under its foot", no other kind |
+| C | the else branch's older asking laid back | e67f457ef99dd80865b2afe0e7b9632d60d07144 | 7497b5a3ee84108868b6b1178f87592e | exit 0, 6 passed of 6 | nothing: 0 faults |
+
+C's content is the content committed as 8b1c2021 (the same id). MEASURED on 8b1c2021's tree, the file alone,
+--fsModuleCache=false, lacking ids 0 of 24,177 read before: 6 passed of 6 (156 of a file and a trouble, the banner
+laid on 150, not laid on 6, 0 faults); tsc --noEmit alone exit 0, 0 lines. The other 35 files of the cure's list
+were NOT ridden again on this tree: 8b1c2021 moves one line of one test and no file of src.
+
+### The stills (K1's line of 12:38:16 AM, ONCE; the scripts stills-cure.mjs md5 91ed5e3627cfd55e0e75f60305a7d819 and stills-cure.sh md5 10170cc02b00a2cf082198219ed79999, both proven before)
+
+- HEAD read by hand just before: 8b1c2021e118f06e14efe6034b9bde3e1c83696a, status 0 lines; alive 0; free 3,411 MB.
+- The run: sh exit 0, node exit 0, 293 seconds, lowest free read 3,402 MB, free after 3,408 MB, browsers alive 0
+  after, the memory disk 0 MB used. The note's md5 26323a408ab32f08d186ee6cb23e6b30.
+- THE VOID PROBE, the log's own line: swaps openLive 1, troubled 1, formOf 1; 24 shots, 24 pictures; under a banner
+  20, with the offers (menu.save.retry, menu.save.export_btn) in the facts 20; calm with offers 0; page faults 0.
+  So the run is NOT void by K1's four words.
+- A TURNED PAGE: the three swaps were made in memory by the dev server, turned in no file. The stills show where the
+  banner and the map lie when a trouble is given to the page; they do not show what a press on the road does.
+- approved pictures NOT CHECKED: 172 of 172 of references/approved/MANIFEST.sha256 are not laid on my tree (STATED
+  of my earlier read of the narrowed tree).
+- A WEAKNESS OF MY SCRIPT, said: the page keeps a list's place while the same moment of the same screen stands
+  (src/app/game.ts, `scrollAt`), and my shots follow one another on one page. So of the shots under a banner only
+  "t100-banner" is at rest; "t150-banner" and "t125-banner-held" stand where the shot before left the list (wide
+  105 of 105; iPad 144 of 465 and 438 of 438; upright phone 3,393 of 4,718 and 3,542 of 3,542). The Text sizes at
+  rest above 100% are therefore not shown by a still; the test holds them by figures.
+- WHAT THE FACTS SAY (in the window's pixels): wide: no list at calm, under the banner the map travels over 105 and
+  its bar is drawn; iPad: no list at calm, travel 144 (465 at 150%, 438 at 125%); upright phone: travel 3,117 at
+  calm, 3,393 under the banner, the window's head 276 lower; sideways phone: the sideways travel 4,373 at calm and the
+  same under the banner (6,153 at 150% under it, no calm shot beside), the window's head 192 lower and 192 shorter, no travel down. At every end shot of a window
+  that travels down the list stood at its whole travel.
+- WHAT I SAW in the 24 (the sheet sheet-o3465-cure-1665258B.png, 2272 x 1768, in my scratch, not committed): the
+  banner under the header with both offers in all four windows; no land's plaque, pill or flag under the banner or
+  over it; at rest the first row whole under the banner; at the end the lowest row and the road's tail whole above
+  the land's sheet; the bar beside the map on the computer and the iPad; on the sideways phone the land's column
+  whole beside a shorter map. The "-held" shot (the form taken by `heldLayout`, the way of a built page) draws the
+  same banner in all four. NOT SHOWN: a built page (the build is NOT RUN). On the iPad at 150% the lands travel
+  sideways too (204); whether the calm page does the same there I did not picture and no test of mine asks it
+  (UNKNOWN). STATED of the code: src/ui/binders/g2/map-banner.ts writes `content_h` alone; `content_w` stands there in a comment only.
+
 ## O3465, THE WORLD MAP TAKES THE SAVE'S BANNER, THE MAP GIVING THE ROOM (Dec 13, 2026 MT; this block written 12:25:23 AM Dec 13, 2026, a clock read)
 
 Two commits over 333e483ab738f3b0df9d22d3df879f3d70c2c3aa (O3360 rev 3, which the lead holds out of every round,
