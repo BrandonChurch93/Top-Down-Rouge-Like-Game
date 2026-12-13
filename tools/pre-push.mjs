@@ -193,6 +193,10 @@ export function testFilesOf(root, folder) {
  * between the passed and the failed, and a line of its own names them. Where none failed as marked the lines
  * read to the letter as they did; where the caller says the list was not read (null), a line says so and
  * they stand among the passed. Neither line refuses anything.
+ * PICK (row O2884; the lead's mail of Dec 10, 2026, 4:58 PM MT, names what the line says of the tests failed
+ * as marked and nothing of a ride that has none): the count "failed as marked (it.fails)" stands on the first
+ * line only where it is over nothing, so that every line of a ride without one is unchanged. A wording;
+ * easy to undo: the one clause of the first line.
  * @param {{ folder: string, files?: string[], left?: string[], code: number | null, report: any, root: string, onDisk: string[], fault?: string | null, asMarked?: { file: string, titles: string[] }[] | null, asMarkedFault?: string | null }} m
  *   `left` the files of the folder the run was without (leftOf): named in a line, and not held against it;
  *   `asMarked` the tests that failed as marked, their files from the repo's root (not given: not asked);

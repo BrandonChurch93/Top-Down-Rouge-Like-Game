@@ -449,6 +449,10 @@ const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
  * public/assets/, or under src/, ships with no pack.json that could trace it, so it fails by name; the mend
  * is to move it into a pack. Out of this reach, and said in the report: a picture written into code or a
  * style sheet as a data address, a picture of a kind `MARKS.picture` does not name, and one a script draws.
+ * PICK (Partner's ruling of Dec 3, 2026, 1:16 AM MT, by the lead's mail of 1:28 AM, H, names the row of the
+ * shipped piece and not whether its original needs a row of its own): an original behind a shipped file must
+ * have its own row in the table Pictures (a take not kept cannot stand behind a shipped file), since the row
+ * is where its model is named and held. Easy to undo: the fault "has no row in the table" below.
  * @param {{ paths: string[], read: (path: string) => Uint8Array }} source
  * @returns {{ files: { file: string, pack: string | null, sheet: number | null, frames: number, code: string[], originals: string[] | null, faults: string[] }[], originals: Map<string, { sha256: string | null, files: string[] }>, faults: string[] }}
  */

@@ -2148,6 +2148,9 @@ export async function main(a = args()) {
   // The word --chest-choice, judged here and not after the next line: the lines of other seats stand after it
   // (row O2013's refusal of the data on disk), and two seats' lines in one place knot at every join. It reads
   // the command's words alone; a word the command does not know is refused by the next line as before.
+  // PICK (rows O3074 and O3119 name the word and not its place among the refusals of the command): given both
+  // a word the command does not know and a misuse of --chest-choice, the misuse is said first. Easy to undo:
+  // the line moved back under the next.
   const chestChoice = chestChoiceOf(a);
   knownWords(a, WORDS, { tool: 'node tools/playproof.mjs', head: 'tools/playproof.mjs' });
   // Then, before a ride is played, drawn or stored: the data on disk is the data set the MANIFEST names, or
