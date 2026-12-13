@@ -8,6 +8,12 @@ import { describe, expect, it } from 'vitest';
 import { SKIPS } from '../../tools/skips.mjs';
 import { KEPT } from './skips.list';
 
+// PICK (the keeper's idle12 (3) of Dec 13, 2026 names the silence of the list and no mark; no line of the plan,
+// of an addendum or of a ruling is found that says which marks the list must answer for; floor reader 5 read
+// for one on Dec 13 and found none): the guard holds an expected fail and a todo alone. A condition (it.skipIf, it.runIf, describe.skipIf, describe.runIf, ctx.skip) is NOT held
+// and its row may go on saying `lifts: 'UNKNOWN'`; so may a plain it.skip. That is the reading easiest to
+// undo: to hold more, add the mark's word to OWED below (every row of that mark must then name what lifts it
+// or say `none: ...`); to hold nothing, take this file out, and the rows of the list stand without it.
 /** The marks that say a thing is owed: a test expected to fail, and a test not written yet. */
 const OWED = ['it.fails', 'it.todo'];
 
