@@ -4,7 +4,8 @@
 // foe before him inside a marks box, enlarged, so that it is seen and not only stated").
 // Builds tests/ui/stills/over3.entry.ts (the level's scene, the world's painters, the composer and the
 // screens' painter themselves) beside the game's packs and, in each of the four judged windows, draws the
-// worst stand of that window by the test's own measure (over3.case.ts; tests/ui/status-row-over-knight.test.ts)
+// deepest stand of that window by the test's own measure (over3.case.ts; tests/ui/status-row-over-knight.test.ts)
+// in which a drawn pixel differs (PICK J110, below: the deepest by the measure alone may show nothing)
 // twice: BEFORE (no box told to the scene: the head before the cure draws so) and AFTER (the row's boxes told).
 // In the window of --foe (the first where none is named) the same stand twice more with a foe just before him.
 // IT PROVES, from the drawn pixels, before a still is written: BEFORE and AFTER differ; every pixel in which

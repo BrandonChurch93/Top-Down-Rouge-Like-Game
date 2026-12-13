@@ -3,8 +3,9 @@
 // the game's packs, the composer and the screens' painter themselves on one canvas of a judged window's size,
 // seated and told as the page does it (src/app/game.ts: the scene's root under the painter's, the scene's
 // second picture of the knight a guest at the row's depth, the boxes told before each drawing).
-// WHAT IS DRAWN is the case of over3.case.ts: the worst stand of the window by the test's own measure, the
-// bar of that kind bound with all five marks showing. BEFORE: no box is told (the head before the cure draws
+// WHAT IS DRAWN is the case of over3.case.ts: a stand of the window by the test's own measure, the one the
+// tool asks for (over3.mjs, PICK J110: the deepest in which a drawn pixel differs, which need not be the
+// deepest by the measure), the bar of that kind bound with all five marks showing. BEFORE: no box is told (the head before the cure draws
 // so). AFTER: the row's boxes are told, as `tellRiderOver` tells them.
 // IT IS NO RIDE OF THE RULES: the field's state is the measure's (a fight laid by hand on the walled map), the
 // bar's state another (the data's first fight of the kind); the two meet on this page alone.
