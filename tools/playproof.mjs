@@ -876,6 +876,18 @@ export function framesSite(a, gate) {
 }
 
 /**
+ * The word of a run's opening line for the site it rides: the fake page the run makes, the built folder of
+ * --site by its whole path (never "dist/": it is not this tree's own build), or this tree's own build.
+ * @param {boolean} fake whether the run makes and rides the fake page
+ * @param {string | null} otherSite the folder of --site (framesSite), null where the word is not given
+ */
+export function siteSaid(fake, otherSite) {
+  if (fake) return 'FAKE PAGE (tests/capture/fake/): the app is not proven by this run';
+  if (otherSite !== null) return `THE BUILT SITE OF ${otherSite} (--site), not this tree's own build`;
+  return 'the built site (dist/)';
+}
+
+/**
  * The pairs a run of the legs alone rides (--frames with no --gate): the leg's two, or each pair --pairs names,
  * in the grid's order. Under --gate the leg stays with its two pairs.
  * @param {string | null | undefined} asked the word of --pairs, a list by commas
@@ -2257,7 +2269,7 @@ export async function main(a = args()) {
     server = await serveDist(site);
     const launched = await launch({ gpu: Boolean(a.gpu) });
     browser = launched.browser;
-    console.log(`playproof: ${fake ? 'FAKE PAGE (tests/capture/fake/): the app is not proven by this run' : 'the built site (dist/)'}; browser ${launched.version}, drawing by ${launched.drawing}`);
+    console.log(`playproof: ${siteSaid(fake, otherSite)}; browser ${launched.version}, drawing by ${launched.drawing}`);
     if (framesAlone) console.log('playproof: no rider: the real-frames legs alone, nothing sent after the Ride');
     else if (noTape) console.log(`playproof: no rider's file: level ${tape.level}, seeds ${a.seeds ?? a.seed}`);
     else console.log(`playproof: rider ${rider.path}: seed ${tape.seed}, level ${tape.level}, ${tape.steps} steps, ${tape.timed.length} timed actions, ${tape.picks.length} picks, ${tape.collects} collects${Object.keys(tape.notTurned).length ? `; NOT TURNED into device actions: ${JSON.stringify(tape.notTurned)}` : ''}`);
