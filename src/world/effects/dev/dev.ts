@@ -3688,6 +3688,17 @@ const effectsDev = {
    */
   sceneMotion(reduce: boolean, flashing: string | null): { reduce: boolean; flashing: string | null } { scene.setReduceMotion(reduce); if (!scene.setFlashing) throw new Error('This scene takes no word of flashing'); scene.setFlashing(flashing); return { reduce, flashing }; },
   /**
+   * For a measure alone (the lead's scene238 (3) of Dec 13, 2026, 4:06 AM MT): the player's Screen shake handed to the scene as the setting writes it
+   * (src/scenes/level/view.ts, setScreenShake: a percent of the setting's range; 0: the whole shake out; null: the setting's start). The scene throws on a
+   * percent outside its range. Nothing of the state changes.
+   */
+  sceneShake(pct: number | null): number | null { if (!scene.setScreenShake) throw new Error('This scene takes no Screen shake'); scene.setScreenShake(pct); return pct; },
+  /**
+   * For a measure alone: the shake of the last picture as the scene says it (src/scenes/level/view.ts, shake): its most move in L, and what it moved
+   * and rolled the picture by. Read only.
+   */
+  shakeNow(): { x: number; y: number; roll: number; amplitudeL: number } { return (scene as LevelView).shake(); },
+  /**
    * For a sheet alone: the word of the player's `danger_mark_palette` handed to the scene as the app would hand it
    * (src/scenes/level/view.ts, setMarkPalette; null: the setting's start). Nothing of the state changes.
    */

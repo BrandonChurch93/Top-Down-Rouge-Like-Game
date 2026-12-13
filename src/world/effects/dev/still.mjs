@@ -2308,7 +2308,7 @@ try {
       await w.context.close();
     }
   }
-  //   --replay <file> --guide <step>:<n> --guideblock <css px> [--flashing reduced|off] [--scenereduce] [--unlit <looks>|all] [--guidecontrol <k>] [--calm <kind:how,...>] [--guidemute <looks>] [--guidekinds true] [--guideas <name>]
+  //   --replay <file> --guide <step>:<n> --guideblock <css px> [--flashing reduced|off] [--scenereduce] [--unlit <looks>|all] [--guidecontrol <k>] [--calm <kind:how,...>] [--guidemute <looks>] [--guidekinds true] [--screenshake <pct>] [--guideas <name>]
   // --unlit greatsword,pyre_nova or all: those looks painted by the game's own line with their ADDED LIGHT not laid (dev.ts, unlightShapes), all else as it
   // is and the player's Flashing as said: the run beside the run without tells whose light a count was.
   // <n> pictures from that STEP, one a step, each read back in the page and brought to blocks of <css px> times the window's device scale (the plan's:
@@ -2335,6 +2335,13 @@ try {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
       if (sceneReduce || word !== 'on') await w.page.evaluate(([r, f]) => window.effectsDev.sceneMotion(r, f), [sceneReduce, word === 'on' ? null : word]);
+      // --screenshake <pct>: A MEASURE ALONE (the lead's scene238 (3) of Dec 13, 2026, 4:06 AM MT: "the screen shake out alone, the lights as they are"): the player's
+      // Screen shake handed to the scene as the setting writes it (dev.ts, sceneShake; 0: the whole shake out, its move, its roll and its reach, from the next
+      // picture on). With --scenereduce the scene reads the reduce share instead (model.ts), so the two are not asked together. Name the run with --guideas.
+      const shakePct = a.screenshake !== undefined ? Number(a.screenshake) : null;
+      if (shakePct !== null && typeof a.guideas !== 'string') throw new Error('--screenshake wants --guideas: a measure is named by its run');
+      if (shakePct !== null && sceneReduce) throw new Error('--screenshake with --scenereduce: under Reduce Motion the scene reads the reduce share, not the setting');
+      const shakeSaid = shakePct !== null ? await w.page.evaluate(([p]) => window.effectsDev.sceneShake(p), [shakePct]) : null;
       const unlit = typeof a.unlit === 'string' ? a.unlit.split(',').filter(Boolean) : [];
       const unlitLooks = unlit.length ? await w.page.evaluate(([l]) => window.effectsDev.unlightShapes(l), [unlit]) : [];
       // --calm spark:reduced,spark:off,number:mute,enemy:noflash: every thing of those KINDS painted by its own painter handed the word `reduced` or `off`, by nothing, or (a
@@ -2361,6 +2368,7 @@ try {
       rmSync(at(file), { force: true });
       mkdirSync(at(`${OUT}/guide-control`), { recursive: true });
       const steps = [], ticks = [], control = [];
+      const shaken = { pictures: 0, firstStep: null, lastStep: null, mostAmplitudeL: 0, mostMovedPx: 0, mostRollRad: 0 };
       let rows = 0, cols = 0, pxPerL = 0;
       for (let i = 0; i < n; i++) {
         const got = await w.page.evaluate(([s]) => window.effectsDev.rideToStep(s), [s0 + i]);
@@ -2369,6 +2377,12 @@ try {
         const g = await w.page.evaluate(([b, p, sh]) => window.effectsDev.guideBlocks(sh, b, p), [blockPx, withPng, share]);
         rows = g.rows; cols = g.cols; pxPerL = got.pxPerL;
         appendFileSync(at(file), Buffer.from(g.b64, 'base64'));
+        // THE SCENE'S SHAKE OF THIS PICTURE, as the scene says it after its draw (dev.ts, shakeNow): written into the facts so that a run with the Screen shake
+        // out can be told from a stretch that has no shake in it (the lead's scene238 (3) (a); the first such run gave the bytes of the run with it in)
+        const sk = await w.page.evaluate(() => window.effectsDev.shakeNow());
+        const movedPx = Math.hypot(sk.x, sk.y) * got.pxPerL;
+        if (sk.amplitudeL > 0 || sk.roll !== 0 || movedPx > 0) { shaken.pictures++; shaken.firstStep ??= got.step; shaken.lastStep = got.step; }
+        shaken.mostAmplitudeL = Math.max(shaken.mostAmplitudeL, sk.amplitudeL); shaken.mostMovedPx = Math.max(shaken.mostMovedPx, movedPx); shaken.mostRollRad = Math.max(shaken.mostRollRad, Math.abs(sk.roll));
         steps.push(got.step); ticks.push(got.tick);
         if (tally) {
           const listed = await w.page.evaluate(() => window.effectsDev.allListed());
@@ -2382,7 +2396,7 @@ try {
           control.push({ i, file: png });
         }
       }
-      writeFileSync(at(`${OUT}/guide-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, deviceScale: scale, blockCss, blockPx, rows, cols, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, unlit: unlitLooks, calm: calmed, mutedShapes: mutedLooks, ...(dimmedAs ? { trialDimmed: dimmedAs } : {}), ...(tally ? { listedOverTheStretch: tally } : {}), shareOfTheTick: share, fromStep: s0, pictures: steps.length, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, pxPerL, steps, ticks, control, blood, brightness, quality }) + '\n');
+      writeFileSync(at(`${OUT}/guide-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, deviceScale: scale, blockCss, blockPx, rows, cols, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, unlit: unlitLooks, calm: calmed, mutedShapes: mutedLooks, ...(shakeSaid !== null ? { screenShakePct: shakeSaid } : {}), theScenesShakeOverTheStretch: shaken, ...(dimmedAs ? { trialDimmed: dimmedAs } : {}), ...(tally ? { listedOverTheStretch: tally } : {}), shareOfTheTick: share, fromStep: s0, pictures: steps.length, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, pxPerL, steps, ticks, control, blood, brightness, quality }) + '\n');
       console.log(`effects still: ${file}: ${steps.length} pictures from step ${s0}, ${rows} by ${cols} blocks of ${blockPx} px`);
       if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
       await w.context.close();
