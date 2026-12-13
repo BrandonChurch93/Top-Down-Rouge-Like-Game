@@ -107,7 +107,8 @@ export function standingStone(): BreakerSignature {
    * O3512 (the contract's R181, types.ts, BARRIER_ENDS; the contract builder's word of Dec 12, 2026, 10:38 PM
    * MT: "a thing carried and raised later or not at all stands under the word"): `how` is the end's word.
    * Where the stone GOES ON in the Boggart's hand (the opening over, a Rise again) the caller says 'moved',
-   * "NOTHING ENDED", and no ending is shown where it stood. Where the fight ends the caller says no word.
+   * "NOTHING ENDED", and no ending is shown where it stood. Where the fight ends the caller says the card's
+   * own word for that end (the seam `over`, below).
    */
   const hauled = (state: State, ctx: Ctx, fight: BossFight, how?: BarrierLowerHow): void => {
     const own = standingStoneOwn(fight);
@@ -356,12 +357,16 @@ export function standingStone(): BreakerSignature {
       rose(state, ctx, fight) {
         hauled(state, ctx, fight, 'moved');
       },
-      // What the boss made leaves the field with it (ENEMIES-bosses.md l.111): the stone too.
-      // PICK (O3512; the contract grounds 'moved' on "NOTHING ENDED"): here the stone ENDS with its boss, so
-      // no word is said and the end is told 'lowered', the stone's own ending picture. To undo: say 'moved'
-      // here too (tests/sim/boss/breaker-carried-solid-moved.test.ts, clause (D), turns).
+      // The fight is over: the stone leaves the field with its Boggart. O3512: here the stone ENDS (the
+      // contract grounds 'moved' on "NOTHING ENDED"), and the card words that end (l.43, the Boggart's death:
+      // "leaving the stone club to sink into the moss and vanish"): a sinking, so by R181 the end is told
+      // 'sunk'.
+      // PICK (l.43 is worded of the stone that slips from its hand; of a stone that stands planted as the
+      // Boggart dies no other line speaks; ENEMIES-bosses.md l.111 says of HELPERS alone that they fade with
+      // the boss): the planted stone leaves with it, by the same word. To undo the word: none said here, and
+      // the end is told 'lowered' (tests/sim/boss/breaker-carried-solid-moved.test.ts, clause (D), turns).
       over(state, ctx, fight) {
-        hauled(state, ctx, fight);
+        hauled(state, ctx, fight, 'sunk');
       },
     },
   };

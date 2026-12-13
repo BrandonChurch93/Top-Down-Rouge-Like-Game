@@ -1,5 +1,44 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 200: NO MOVER BY ITSELF, BY MY READING (THE WORD OF ONE EVENT; THE HEAD IS A MOVER BY J 188 AND J 194 UNDER IT). O3512, THE SECOND CURE: THE STONE AT THE BOGGART'S DEATH IS TOLD 'sunk'
+
+WRITTEN 10:59 PM MT, Dec 12, 2026 (clock read 10:59:33 PM). Branch `agent/boss_builder-o3030-one`, ONE commit
+over 94bae39c483149bde5a14ea6a821fe839324abd5 (J 199, the red). Never rebased, never forced, no join. Two
+files of my own folder and this record.
+
+- src/sim/boss/breaker-la7.ts (+11, -6): the seam `over` says 'sunk' (the card's l.43, "leaving the stone
+  club to sink into the moss and vanish"; R181). The comment over it no longer cites ENEMIES-bosses.md l.111
+  for words that line does not hold; the pick and its undo stand at the seam.
+- src/sim/boss/breaker-la8.ts (+6, -1): A COMMENT ALONE, no line of code: the seam `over` of the lying drums
+  says truly what the plan holds and marks its pick ('lowered', no word) with its undo.
+
+MEASURED on 94bae39c with the two files laid, each file alone, 10:57 PM to 10:59 PM, lowest 2,281 MB:
+tests/sim/boss/breaker-carried-solid-moved.test.ts 5 of 5 (red before: 1 failed, 4 passed);
+breaker-la7.test.ts 40 of 40; standing-stone-can-do.test.ts 21 of 21; breaker-la8.test.ts 39 of 39;
+tests/sim/integration/barrier-no-end.test.ts 15 of 15; tsc 0 lines (log tsc-sunk-2).
+NOT RIDDEN on this head: breaker-la7-askew-edges, breaker-la7-strip-past-wall, the other files of land 8,
+tests/scenes/level/barrier-end-word.test.ts (green on 72c71461, J 197 and J 198).
+
+EVERY CLAUSE OF THE TEST HAS NOW BEEN SEEN RED: (A), (B), (C) in J 196; the stone's (D) in J 199 (and, asking
+'lowered', in the control of J 198); the drum's (D) in the control of J 198.
+
+A SLIP OF J 199, mended here: it gave the test's change as "+16, -6"; the staged numstat read 17 in, 7 out.
+
+NO MOVER, my reading, NOT MEASURED on a stored ride (the lead's bb115; K1's word of 10:56:06 PM: the head
+"rides in no round before the stored rides are made anew"): the `how` of one event more, no state of the sim.
+WHAT THE PAGE DRAWS of a round stone told 'sunk' is the scene's (src/scenes/level/gone-barriers.ts: the state
+'sunk'; `sinks` is false for a round one, READ): NOT SEEN by me; a still is the scene builder's.
+
+OWED, small, named: the same loose cite of ENEMIES-bosses.md l.111 stands in the seam `over` of
+breaker-la3.ts (l.218, the disk) and breaker-la6.ts (l.212); whether the plan words the disk's end at its
+boss's death is NOT READ by me.
+
+FOR MY BOOK, STATED by the enemies builder (10:58:15 PM): his half of O3495 is at origin,
+agent/enemies-o3495 = c056a012ad9b01d590acbd21a6ecde7e8be85088, PASSED by floor reader 9 at 10:55:53 PM; the
+two halves (his, and the contract builder's bc5a25b5) are not ridden joined.
+
+NOT RUN: the whole list, the build, the page, the stills, any stored ride.
+
 ## J 199: NO MOVER BY ITSELF (A TEST TURNED ALONE; THE HEAD IS A MOVER BY J 188 AND J 194 UNDER IT). O3512, A SECOND RED: THE STONE AT THE BOGGART'S DEATH IS TOLD 'lowered', AND THE CARD SAYS IT SINKS
 
 WRITTEN 10:57 PM MT, Dec 12, 2026 (clock read 10:57:00 PM). Branch `agent/boss_builder-o3030-one`, ONE commit
