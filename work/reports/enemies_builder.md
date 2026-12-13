@@ -1,5 +1,383 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 13, 2026, 5:00 AM MT. The head for the tenth: piece (A) handed (D en123); the Huntsman turn a head of its own, PASSED and at the source (D en129); piece (B), the movers, held
+
+Labels: MEASURED is a ride or a read of this seat named with its tree; STATED is a read or a word of another
+seat; UNKNOWN is said so. Every time is Mountain Time by `TZ=America/Boise date`, read in a step of its own.
+
+### Three things owed from the entry below, set down
+
+1. tests/sim/enemies/wave-foes-taken-up.test.ts: floor reader 9 is named its reader and HAS PASSED NOTHING of
+   it. What is known of it is the contract builder's word (STATED): on his c68070644c18190b0881186360f294a88c5eadb8
+   green 5 of 5, and red 5 of 5 in the made case.
+2. K1's YES to the name agent/enemies-picks: 11:42:48 PM in my notes, 11:42:18 PM in his line. UNKNOWN which.
+3. The word "passed" of a9e12269 (agent/enemies-holds) is taken back, as said below; it was read and PASSED by
+   floor reader 9 this night among the eight tips (see (2)), STATED.
+
+### (1) The lead's lines of this night, as they bind this piece
+
+- lb239: the ninth is main, 48c727d8190b75617725200e34f229c76987478a. The tenth: non-movers first, then
+  movers, then the ONE renewal of the stored rides, then the whole list, then main moves once. A head for the
+  tenth is ONE head a piece over 48c727d8 by a merge of one's own, read by the deputy, then given to the prober.
+- pr228: floor reader 9 is my deputy and the reader of all my closes. pr247: an own pick stands as a working
+  pick once the deputy has read it. pr250: no seat writes work/PICKS.md.
+- D en118 to D en120 (12:46 AM): my row of nine tips and its order. D en121 (1:02 AM): found by reads that
+  the first four tips are tests alone and the others are movers; I picked TWO pieces on one local name:
+  (A) the commit after join 4, tests alone, for the first part of the list; (B) the one head, a mover.
+  The lead's idle27 (1:05 AM): "your (A) and (B) stand as you picked them"; the lines for a join, its commit,
+  its script and a fetch by full sha are floor reader 9's, under K1's bounds; "(B) waits for the head of the
+  rides lines cure".
+- pr251 (12:49 AM) and ct142 (1:00 AM): the red of tests/lands/la5/elite-cards.test.ts l.667 stands on the
+  rides' line 2e4c1a5be51f91ce54aba392a624b75e1cbb9499; the game is not turned (the separation moves no frozen
+  body; ct65 (a) and en39 (1) stand as built); the cure is in the test alone, the contract builder's.
+  The contract builder, 1:16 AM (STATED): my ec6494e19c84a372e63ef0816bdfea46b39a130a (`separate`,
+  src/sim/enemies/index.ts) made one watch of that file red on the rides' line (Caller 273 at LA5.2, tick
+  11456, parted by the held Rime Javelineer 506); cured in the test alone,
+  eb4fd3854ed70f6abcb8f79f6e2e2d733a2897fb on agent/contract-o3541-pressers (row O3541), 56 of 56.
+- kp127 (8), 1:27 AM: the tier's head (66091cc9, agent/enemies-tier) STAYS OUT OF MAIN until the riders'
+  builder's measure of levels 6 to 10 stands. It is in no row of mine (en35, en36).
+- The lords' builder, 1:25 AM (STATED, no answer owed): for row O3538 he sends the beats of Shatter Shards and
+  Sand Ridges from his own shards.ts and ridges.ts by ctx.emit and needs NO sender in landrule.ts. Row O3536
+  (mine: Lingering Bile, Cinder Fall) is not begun: nothing before the sound owner's list is measured on main.
+
+### (2) The tips and what was read of them
+
+Nine tips of mine stood at origin at midnight; floor reader 9 PASSED eight (STATED); the ninth, the tier, is
+left out. MEASURED by reads in /tmp/wtmain (is-ancestor, rev-list --count, merge-base --all, diff-tree):
+- main lacks my movers (src/sim/enemies/clip.ts differs); the movers' line f6d804452c1d51a3811ff239b7b71edd3d46bd25
+  lies under 8ca345c9 and not under main; 8ca345c9 is 161 commits beyond main.
+- the rides' line 2e4c1a5b and its first parent 2dbc0ff6f64c936a3d3f57390db083da69badd15 lie under 8ca345c9
+  and c0532831 alone. en88's two cures: 2dbc0ff6 IS the rides' line's foot; the run-clear seated anew,
+  1f03dd4523403aeb65453086d8d454605d403a56, lies under main and not under the record's tip.
+- tests/sim/enemies/ram-ride.test.ts is not in main; the record's line carries it unturned (13 reds, STATED),
+  2dbc0ff6 turns it.
+- agent/enemies-huntsman-floor 42a8b133beb89f873c8b59d93a193ef05701afa7 IS at origin (pushed Dec 12, 1:33 AM,
+  D en83). My notes of this night called it local only: wrong, set right to K1 at 1:28 AM. It is one commit of
+  mine over floor reader 5's a396b1f9badbdab76be4b498af40a42c03680e41, 13 commits of his under no main.
+
+### (3) Piece (A): fccf97ced30ee9714dbf4e017358824882c6da60, agent/enemies-tenth, D en123 (1:23:51 AM)
+
+Four joins of my own over main 48c727d8, each closed by git, nothing by hand, tests alone (10 paths):
+| join | head | tip joined | its name |
+|---|---|---|---|
+| 1 | cdecc3986b0b07a6f377f132ff8100ff7490df4f | a9e12269703d0023561d2d4cc2894a30baf44909 | agent/enemies-holds |
+| 2 | a18182b2f5aa49fc36a922e1226dede520c5d803 | e66bedf39288439d7a0a15e7a80b310dd0ed6026 | agent/enemies-event-size |
+| 3 | 122fe9816fc8225c5e572699a1cf78dbeb837d21 | d07176aadb1947ba2e870c095e95b7280204e3f8 | agent/enemies-o827-table |
+| 4 | fccf97ced30ee9714dbf4e017358824882c6da60 | 637c51a8dcff492aecc783a3ce6f2576761af65c | agent/enemies-o3282-watch |
+Tree cb3aa6c5dab651d4949c1882f5d1fe42a888e4e2. One path of another owner:
+tests/sim/enemies/formation.giant.loop.test.ts, the sample mapper's, by his lend of Dec 11, 11:23 PM.
+MEASURED on that sha in /tmp/wtmain (30 sparse lines): nine test files each alone at 0.75 and at 1.00, 18
+runs, 1:13:57 to 1:18:29 AM, exit 0 each: rule-carriers-seven 9, event-size-counter 16,
+events-under-size-count 3 (3 skipped at 1.00 by tests/capture/not-judged.setup.ts), legal-place 5,
+minute-rows-plan 10, minute-live 36, elite-return-gap 4, formation.giant.loop 4, elite-boar-strike-la1 3.
+NARROW ONLY: the type check on the sparse tree, exit 1, 197 lines (md5 728f04a0f4f4c09d1cd92f9938caf418), none
+in my four folders; `node tools/skips.mjs --check` exit 1 on the narrow tree ("0 new without a row, 94 listed
+and gone, 0 rows at fault"). NOT RUN: the whole type check, npm test, the build, any folder whole.
+PASSED by floor reader 9 at 1:21:18 AM (STATED), who names: the four messages say "join k of 8" (the row was
+cut at four since; no amend); the 1.00 rides turned field_zoom_start of src/data/settings.json on disk and
+laid it back. K1, 1:23:00 AM: the new name given; FROM NOW a ride that turns a row of the settings on disk
+waits for the data builder's yes by path. Pushed 1:23:29 AM, exit 0, one try, read back the same sha.
+
+### (4) How it was made: the scripts, the knot, the slips
+
+- one.sh (K1's YES 12:52:50 AM; 12:52:59 to 12:53:09 AM, exit 0): main fetched by full sha; no tip under it.
+- two.sh (floor reader 9's GO 1:09:43 AM; 1:09:51 to 1:10:05 AM, exit 7): 158 ids fetched, the switch to the
+  new local name at main, joins 1 to 4 committed, A KNOT at join 5, which was then 42a8b133 straight over (A):
+  four files of other owners (tests/lands/la5/elite-cards.test.ts 6 marks, la5/giants-added-move.test.ts 1,
+  la7/huntsman-snap.test.ts 2, tests/tools/skips.list.ts 1). Stop told to floor reader 9, K1 and the lead
+  (D en122). THE CAUSE, read: my order. That tip's one base with (A) is the old 1adbcc80 (Dec 11). The open
+  join was taken back on K1's YES (`git merge --abort`, exit 0, the tree clean at fccf97ce).
+- FOUND: rerere.enabled=true in the store. Every join since carries -c rerere.enabled=false; the rerere folder
+  is not removed (K1).
+- cure.sh (K1's GO 1:23:00 AM; 1:23:36 to 1:23:42 AM, exit 0): the cure eb4fd385 fetched (one parent, the
+  rides' line; one path), one blob lacking fetched.
+- SLIPS, each told to K1: (a) a scratch file of 10,535,224 B for one command, over the 5,000,000 B; (b) an
+  exit of `merge-base --is-ancestor` read the wrong way round once (0 is yes), found and said before it was
+  used; (c) 1:21 AM, four copies for a merge-file read put scratch at 5,087,743 B for one command.
+
+### (5) Piece (B): the row, the dry read, the owners' words
+
+THE ROW, my pick (D en124, 1:34:50 AM), four joins over piece (A):
+| join | head | tip joined | what it is |
+|---|---|---|---|
+| 5 | 4720b35d2117c25e21dfb9d21afabfd21c56657b | 8ca345c9c48f836e61f7b0c766d4a3ebb82dcd75 | agent/enemies-o2916-caught: my movers over the rides' line |
+| 6 | 2e587ff54d3da6e3c383a308e4bc9922573c8ec1 | c05328310edd15102588165d965e5876d70f3f0e | agent/enemies-facing |
+| 7 | 7c930294b609011c5e7bbda25f839e25314491ea | eb4fd3854ed70f6abcb8f79f6e2e2d733a2897fb | the contract builder's cure O3541 over the rides' line |
+| 8 | 5286a4ae9dbc8c6f354f92a921e4b3d38870d6e9 | 02c9b13e7aa00592748d843a80e5611b0156be3f | agent/enemies-o559-reserve: the record's line |
+Tree c630b86ed566f4316cc04c0537d15fdcc449f315. 234 commits over main, no trailer field empty (MEASURED).
+
+LEFT OUT, my pick: 42a8b133beb89f873c8b59d93a193ef05701afa7 (agent/enemies-huntsman-floor, row O3234). It is
+one commit of mine over floor reader 5's a396b1f9, and the dry read showed 14 knots in six files of
+tests/lands, none of them mine to close. Floor reader 5, 1:37:15 AM (STATED): "YOUR PICK HAS MY YES: my line
+... is NOT in your one head; 42a8b133 stays where it is"; he takes what still owes main as a piece of his own.
+THE HEAD CARRIES the rides' line 2e4c1a5be51f91ce54aba392a624b75e1cbb9499 (MEASURED: not under main, not
+under piece (A); under 8ca345c9 and under the cure eb4fd385): piece (B) is a MOVER and lands with it.
+NOT under the head (MEASURED): the tier 66091cc99ed6b8a9101964b7afd03fce2ad4e968, 42a8b133, a396b1f9.
+
+THE DRY READ (dry.sh, 75 lines, md5 e24475a6476ec7cc1071eb4d031f385e; K1's GO; 1:30:38 to 1:30:50 AM, exit 0):
+each join made in memory into scratch objects, no tree laid, the store as it was before and after. It showed:
+join 5 one knot (tests/tools/skips.list.ts); joins 6 and 7 closed by git; join 8 three files knotted
+(src/sim/enemies/formation.ts 1 knot, src/sim/enemies/index.ts 1, tests/tools/skips.list.ts 5); the fifth tip
+six files, 14 knots. The scratch objects were removed by whole path after the row (1:42 AM).
+
+THE OWNERS' WORDS, each by path (STATED, quoted in the mails of the hour):
+- tests/tools/skips.list.ts at join 5, the tools' builder, 1:30:42 AM: the one hunk takes the tip's side, the
+  three rows out (flanker-sides-ride, O2253; the two of freeze-hold-ride, O2778 and O2816).
+- tests/tools/skips.list.ts at join 8, the tools' builder, 1:35:49 AM: every knot to the head's side whole,
+  then the one it.fails row of tests/sim/enemies/glamour-reservation.test.ts (O559) out, with its cure 8ac89227.
+- src/sim/enemies/formation.ts at join 8, the sample mapper, 1:36:35 AM: the data's import as the record has
+  it, `import { rosterBody } from './bodies';` as main has it; no other line of his file by hand.
+- src/sim/enemies/index.ts at join 8 is my own: the contract's values as the head has them (with
+  clearedBeforeOf), the types as the record has them (without SolidHit, which the joined body does not use).
+
+THE ROW ITSELF (b.sh, 224 lines, md5 7a75ecf633f927bedff6b7dbb0f86745; read whole by K1 and by floor reader 9;
+K1's GO 1:40:26 AM; 1:40:32 to 1:40:41 AM, exit 0, once). MEASURED: the merges' exits 1, 0, 0, 1; the idents of
+the four commits; the blob of skips.list.ts one and the same (38f7a7d4cb8ca060dfe7f619621882375453f977) at
+joins 5, 6 and 7, so the head's file at join 8 was main's with join 5's settling; each tree against the dry
+read's tree of its join differs in the knotted paths and in no other.
+A SLIP THAT STANDS: the message of join 8 says "Three knots"; it is THREE FILES KNOTTED, 7 knots (1, 1 and 5).
+The commit is not amended. Floor reader 9 named it (1:42:11 AM), with five more: the script said the merges'
+exits and did not test them; it did not compare the two blobs; join 8's settling of the skips list was not
+tried on a true text beforehand; the idents were said and not tested; df was read of / alone (one disk,
+MEASURED). His read crossed K1's GO; each was measured after the fact as above.
+
+### (6) Piece (B), the measures on 5286a4ae9dbc8c6f354f92a921e4b3d38870d6e9 (/tmp/wtmain, 31 sparse lines)
+
+NARROW ONLY, and so NOT RUN FOR THE TREE (K1, 1:45:09 and 1:48:07 AM): the type check (1:41:06 to 1:41:15 AM,
+exit 1, 197 lines, md5 728f04a0f4f4c09d1cd92f9938caf418, byte for byte the text of piece (A): 161 errors, all
+of paths cut from the sparse tree); `node tools/skips.mjs --check` (exit 1: "0 new without a row, 94 listed
+and gone, 0 rows at fault"; 180 rows where (A) has 184, 6 it.fails where (A) has 10; the 94 name 66 files of
+tests/world, tests/ui, tests/app and tests/scenes, none in the tree); tests/tools/skips.test.ts (2 of 17 red,
+l.192 and l.203, both of the gone list); tests/tools/skips-rows.test.ts (2 of 8 red, l.111 and l.117:
+work/OWED.md is not in the tree). There is no tests/tools/skips-owners.test.ts.
+
+THE 123 FILES THE ROW TURNS OR THAT READ WHAT IT TURNS, each alone at 0.75 (chain4.sh, K1's GO; 1:48:17 to
+3:29:18 AM; chain4.out md5 1c94114a66b9416c19cb979728fdd139): 119 green, 2,110 tests (land-rule-stored 4
+passed and 3 skipped). Among them glamour-reservation 8, freeze-hold-ride 86, flanker-sides-ride 6,
+shield-shove-ride 59, formation 55, formation.giant 46, formation.giant.loop 4, land-rule-measures-by-name 8,
+carriers-by-name-la7-la8 5, file-body-name 3, freeze-mark-last-tick 17. FOUR NOT GREEN, nothing cured:
+1. tests/tools/skips-rows.test.ts: as above, the narrow tree.
+2. tests/lands/la2/level-1-kiter.test.ts: NO COUNT. My chain's own bound of 900 s cut it (2:25:13 to 2:40:13
+   AM) while it still printed; no fail line in its last 6,000 B. Ridden again alone: see (10).
+3. tests/lands/la5/elite-cards.test.ts, 1 failed of 56: "the Caller, her band ...", l.705, 'steps inside the
+   retreat that did not back off: expected 24 to be +0'. Cause NOT READ. Floor reader 5 (1:44:10 AM) names it
+   among the lands' files that went red on my movers; he holds the lands' narrowings as a piece of his own.
+4. tests/sim/integration/stub-beside-real.test.ts, 6 failed of 134, all at l.1587: the door `resumed` of the
+   real rider, field, weapons, enemies, director and boss is not held by the stub and not named in the file's
+   ABSENT. The contract builder (3:35:25 AM, STATED): the file is his; his one head
+   bb9f9b5beb24ce2018b5565372f3bbe22466df98 names the six (blob 0064a96b2694d0c66a06b3ad1590843776ace7b2, by
+   his cure a457915767bd2a9c638281034d56ddd58251e21c); so my head is red in that file only until it lies
+   beside his in the cut. K1 noted it for the cut (3:31:48 AM).
+
+THE 20 FILES OF tests/lands that floor reader 5 asked (chain4.sh, 3:30:02 to 3:51:56 AM; chain4-2.out md5
+adafb6d746ec68481894c730e0e0fe94): 19 green: la2/level-10-ride 11; la5/giants-added-move 5; la7/countess-echo
+25; la7/queen-helpers 19; la8/judicator-ride 63; la5: boss-cards-cover 4, boss-cards-ride-1 61, -2 69, -3 70,
+-4 37, -5 18, frostbow-rebound 29, giant-shards 3, lane-run 5, sign-hit-place 2, sled-heading 6,
+sled-never-cornered 13, spike-cluster-what 1, twin-second-lane 28. ONE RED: la7/huntsman-snap, 1 failed of
+23, l.412, "expected 262 to be 240": the failing test first of the turn in (7).
+
+### (7) THE HUNTSMAN'S SNAP: A CLAUSE TURNED (the lead's ld221, ld222 (3), pr267; his en75 (2) and (4) of Dec 11)
+
+THE FILE: tests/lands/la7/huntsman-snap.test.ts, of tests/lands/la7 and so not of my folders; its turn is mine
+by the lead's en75 (4) and ld222 (3). THE CLAUSE "a Snap is told on the tick the Orbit ends": it asked that
+every Snap is told on the very tick its Orbit ends. IT ASKS NOW that every Snap is told on the first tick at
+or after the Orbit's end on which no hold stands on him, never before the end and no later; that where that
+tick is later than the end every tick that held him was a Freeze's (he showed the status frozen); and, a
+test of its own, the floor: one Snap at least is told on the very tick its Orbit ends.
+pr238, point by point:
+(a) THE PLAN: game-plan/ENEMIES-elites.md l.20, "Freeze lasts 0.50x (`boss_freeze_resistance`) and pauses the
+    elite, all its clocks, and its marks in place until thaw"; l.457 says "after S4" and names no tick; the
+    lead's en75 (2): a Freeze laid on the last tick before a mark's end lets the mark end as laid and the
+    held act waits for the thaw, while nothing hurts in the gap without a mark of its own.
+(b) A FREEZE ALONE. READ: Enemy.stunUntil is written by the weapons' freeze and freezeFrom beside frozenUntil
+    with the same tick, and by a stun; a root, a push and Chill do not write it. So the clause reads the
+    Freeze itself (Enemy.shown, `frozen`, as the step before left him) on every tick that held him from the
+    Orbit's end; under a root, a push or Chill nothing holds him and the tell must begin on the tick the Orbit
+    ends, as before. The tell must begin on the FIRST tick he is free: `toBe(o.free)`.
+    MEASURED (git diff by full shas, main 48c727d8 to 5286a4ae): src/sim/enemies/elites/play.ts is the same
+    file on both; of src/sim/weapons/frame.ts 24 lines in and 12 out, none that names stunUntil or frozenUntil.
+(c) THE FAILING TEST FIRST: main's text on 5286a4ae, alone at 0.75, 3:36:26 to 3:37:50 AM: 1 failed of 23,
+    l.412, "expected 262 to be 240".
+(d) THE RIDES: see below; at 1.00 the file is red in four tests that are not the turn's.
+(e) THIS ENTRY names it a clause turned; so do the file's head and the commit's message.
+THE CAUSE (D en125, 2:21:42 AM; my probe of Dec 11 on the movers' src 60c9dc4c, D en74 item 7, STATED; the
+lords' builder's probe of Dec 13 on his join a42c22c12990ba797c440446e4d76c387c7c34f5, tick for tick the
+same, STATED): LA7.8, seed 20261202, STAY: the Orbit told at 168, struck at 225, its mark to end at 240; on
+tick 239 the knight's longbow lays a Freeze on him (stunUntil 262); the elites' hold keeps his act the
+Orbit's strike to 262; on 262 the Snap is told. MEASURED on 5286a4ae by the controls' own words: 168, 240, 262.
+THE TEXT: offered by floor reader 5 (2:23:47 AM; 641 lines, md5 58c6cd4759bc62f03e78f4d54858eb3f): his `free`,
+his two expects, his floor. Bettered by me on his three points: the Freeze read itself (`frozen`); the head's
+lines on the cause turned to the measures above; `free` read against the hold (the clock moves at the top of
+a world tick, the hold reads tick < stunUntil before the weapons fire: the same reading). Floor reader 9's
+read ahead (3:45:54 AM): no line against it; "1 of 23" made "1 failed of 23"; teeth asked for the three new
+expects. 674 lines, md5 447710b92b8faeaa1e13b1767ef68816.
+MEASURED on 5286a4ae with the text laid and not added (h1.sh, hc.sh, chain7.sh, m1.sh; K1's GO for each):
+- AT 0.75, the file alone, 3:54:25 to 3:55:50 AM: 24 of 24; its own count: 7 Snaps told on the tick the Orbit
+  ended, 1 on the first tick he was free of a Freeze that stood on it.
+- tests/sim/enemies/freeze-mark-last-tick.test.ts alone: 17 of 17 at 0.75 (3:55:50 AM).
+- the type check, NARROW: exit 1, 197 lines, md5 728f04a0f4f4c09d1cd92f9938caf418, byte for byte as before.
+- THE TEETH, three controls, each ONE word of the test's own text turned on disk, the file ridden alone at
+  0.75 and laid back (3:56:17 to 4:00:34 AM), each 1 failed of 24 at its own line: `free` read one tick late,
+  l.477 ("expected 262 to be 263"); FROZEN reading the status root, l.479 ("showed no Freeze: expected false
+  to be true"); the floor's filter keeping only the Snaps told after the end, l.491 ("0 were told on the tick
+  the Orbit ended"). No line of src was turned for a control.
+- AT 1.00, each ride over a settings file turned by hand (the ONE row field_zoom_start of
+  src/data/settings.json on disk in /tmp/wtmain; the data builder's yes by path of 3:42:49 and 4:08:46 AM; laid
+  back by git restore each time, the blob ddd3431b26526c368eff96c562504ef650b9426a before and after, never
+  added; his word of 4:16:30 AM lets these counts stand in this record):
+  THE TURNED TEXT, 4:00:41 to 4:06:02 AM: 4 failed of 24. MAIN'S TEXT on the same head (the file laid back by
+  git restore, ridden, the turned text laid again), 4:09:01 to 4:14:34 AM: 4 failed of 23. THE SAME FOUR, the
+  same words and figures, all of the describe "the knight who stands in the band (BAND) and the knight who
+  rides past the reach (PAST), LA7.6": seed 20261203 BAND (no Orbit: "expected +0 to be 1"); "BAND: the band
+  harms" ("expected 0 to be greater than 0"); seed 20261202 PAST ("expected 2.3885662925817686 to be greater
+  than 3.42"); seed 20261203 PAST ("expected +0 to be 1"). The turn's diff touches no line of that describe.
+  GREEN at 1.00: the turned clause, its floor, and the old clause too (no Freeze falls on that tick at that
+  view). tests/sim/enemies/freeze-mark-last-tick.test.ts at 1.00: 17 of 17 (4:14:34 AM).
+  Main's own tree at that view, measured by floor reader 10, and the cause: (8) and (9).
+  WHAT BECAME OF IT: (8) and (9). The commit is NOT in this head: by the lead's pr288 it lies straight over main.
+
+### (8) THE HUNTSMAN COMMIT: ce0d54e37e00c20cedab2bc56bad9019ee3c96fa, agent/enemies-huntsman-turn, straight over main
+
+THE LEAD'S WORDS, in their order. pr284 (4:16 AM): "THE PICK. Make the ONE commit as written"; (d) of ld222 (3)
+is the ride of the turned clause, green at both views, and the whole file green at 1.00 was not asked; the four
+named by test in the close, the record and the hand-in; nothing of the describe BAND and PAST turned, skipped
+or marked. pr287 (4:31 AM), after K1's ride of main: three of my four are main's own at the full view, the
+fourth is red on my tree alone; the cause is mine to read, "By reads first; a ride only on K1s line"; "THE
+COMMIT ENTERS NO LIST BEFORE THAT LINE". My line (D en127, 4:32:29 AM): the fourth is red on my tree with main's
+own text laid, so the tree under the commit turns it; my pick, the commit once straight over main as a head of
+its own. pr288 (4:34 AM): "MY WORD: YOUR PICK"; ld222 (3)'s "in his one head over the movers" gives way for
+where the commit lies; the lords' builder writes no second text and takes it by a merge; my mover head takes
+it by a merge of my own when it next moves; "THAT HEAD [5286a4ae] ENTERS NO LIST WHILE THE FOURTH IS RED AND
+ITS CAUSE UNNAMED".
+MAIN AT THE FULL VIEW (floor reader 10, 4:26 AM, on K1's line and the lead's yes; his measure, STATED to me):
+tests/lands/la7/huntsman-snap.test.ts on 48c727d8 over a settings file turned by hand: 23 tests, 3 failed,
+l.539 ("expected +0 to be 1"), l.568 ("expected 3.3851573822550107 to be greater than 3.42"), l.566 ("expected
++0 to be 1"); NO red at l.560.
+THE COMMIT (h4.sh, 56 lines, md5 a990cd9d01441713a882369abdc61b3b, read whole by K1, his GO 4:41:55 AM; ridden
+once, 4:44:03 AM, exit 0). No tree laid or switched: the one text written as a blob, an index of its own in
+scratch read from main's tree and proved to write main's tree back, the one path set, write-tree --missing-ok,
+commit-tree, the new local name set because it did not stand. MEASURED: one parent
+48c727d8190b75617725200e34f229c76987478a; tree cfccd27a595bf1787507d9c82b6ee5a7d8125c17 (main's
+61fe4d76629bb1b3ed6bf8811f2735630602ceff); ONE path, M tests/lands/la7/huntsman-snap.test.ts, 85 in, 9 out, 598
+lines to 674, blob f4b669f3a589020f4c197fe74dbb052a9444b07c to 84d535e51489d90c8228b2487f9290b4b1d1f16f, md5 of
+the text 447710b92b8faeaa1e13b1767ef68816; writer and committer Brandon Church; the trailer once and last; the
+name's reflog one line. Seven hunks, none in the describe BAND and PAST (l.607 to l.654 of the new text, 76
+lower, word for word): the head comment with the one import that gains the type ShownStatus; the constant
+FROZEN; two fields of the interface Orbit; three in the function ride, which read his stunUntil and his shown
+status as the step before left them and steer nothing; the STAY describe. READ on main itself: its
+src/sim/contract/types.ts holds SHOWN_STATUSES and ShownStatus (l.722, l.723), Enemy.stunUntil (l.824) and
+Enemy.shown (l.905). The scratch index was 11,696,640 B (K1 gave the room for the one run) and was removed by
+its whole path right after.
+THE FAILING TEST FIRST STANDS ON THE MOVERS, said plainly: main's text is red at l.412 on 5286a4ae (1 failed
+of 23, "expected 262 to be 240") and is not known red there on main at either view. Over main alone the commit
+cures no red of main: it is the turn the movers and the lords' join need, laid where both take it by a merge.
+PASSED by floor reader 9 for K1, 04:51:30 AM, on my close of 4:46:06 AM (ten texts). His five things named,
+none a bar: nothing was run on ce0d54e3 or on a tree of main with it at either view; the words of the reds at
+the full view reached him by my close and not by the logs; new l.476 has no control of its own and owes none;
+this record entry was owed; pr288 (4) stands.
+PUSHED once on K1's YES of 4:52:45 AM by the three calls (4:53 AM): the name answered nothing at origin right
+before; push exit 0, "* [new branch]"; read back ce0d54e37e00c20cedab2bc56bad9019ee3c96fa on
+refs/heads/agent/enemies-huntsman-turn; K1 read it back at origin too (4:55:52 AM). The sha went to the lead
+(D en129, 4:51:39 AM), the lords' builder and K1.
+NOT RUN, by name: any ride or type check on ce0d54e3 or on a tree of main with it (K1 holds the ONE ride of
+pr287 (2), that file at the full view on a tree of main with the commit alone on it, after the rides of the
+tenth; at 0.75 on main with the turned text no ride is ordered); the whole type check; npm test; npm run build;
+the three checks of the skips. MANIFEST not moved; no stored ride moved; no skip, todo or expected fail new.
+
+### (9) THE FOUR REDS AT THE FULL VIEW: by test, and their cause as far as it is read
+
+All of the describe "the knight who stands in the band (BAND) and the knight who rides past the reach (PAST),
+LA7.6". Lines are main's text / the turned text. Every ride of mine at the full view was ridden over a
+settings file turned by hand, or (the probes) with the zoom given by the ride itself.
+- T1 "seed 20261203, BAND: the Orbit lands on him once (he is hurt once, by the card's class, or his charged
+  shield turns that one hit), and no Snap is told to a knight outside the hollow", l.539 / l.615, "expected +0
+  to be 1": red on main and on 5286a4ae.
+- T2 "seed 20261202, PAST: "ride clean past 3.10 L": the Orbit does not hurt him and no Snap is told", l.568 /
+  l.644: on main "expected 3.3851573822550107 to be greater than 3.42", on 5286a4ae "expected
+  2.3885662925817686 to be greater than 3.42".
+- T3 "seed 20261203, PAST: "ride clean past 3.10 L": the Orbit does not hurt him and no Snap is told", l.566 /
+  l.642, "expected +0 to be 1": red on main and on 5286a4ae.
+- T4, THE FOURTH, "BAND: the band harms: on a ride of these seeds the Orbit's one hit is a hurt of the card's
+  class, turned by no shield", l.560 / l.636, "expected 0 to be greater than 0": GREEN on main, RED on 5286a4ae
+  with main's text and with the turned text alike.
+At 0.75 all four are green on 5286a4ae (the file 24 of 24).
+THE CAUSE, read by two probe rides ON 5286a4ae, NOT main (K1's yes for each; p1.sh 4:50:54 to 4:52:09 AM, p2.sh
+4:55:55 to 4:57:08 AM, exit 0 each; one test file of my folder laid from scratch, ridden alone, taken out by its
+whole path, never committed; the zoom given by RunStart.fieldZoomStart 1, a row of field_zoom_start_choices, so
+no setting was turned; logs md5 e83928998426daf2ed2c8d1cd47aaca1 and 660638fa26f3ed457ebfd6a98d600187). A
+PROBE'S FIGURES ARE STATED until a test holds them; the one a test holds is T2's 2.3885662925817686.
+- The view: 13.50 L square at 0.75, 18.00 L square at 1; the map's bounds -18 to 18.
+- Seed 20261203 at 1: NO ORBIT IS TOLD. In 2,700 ticks he tells three Glamour Spear-Vaults, each begun 4.0 to
+  4.2 L from the knight; the knight is within 3.10 L of him for 30 ticks, every one inside the Vault's own
+  strike and recovery, none with him free; the least he comes is 2.080 L; the boss's warning withdraws him on
+  tick 2701. The card's When (game-plan/ENEMIES-elites.md l.450, "Rider within 3.10 L after Glamour Spear-Vault
+  or while Spear-Vault is on cooldown") never holds. At 0.75 the same seed is told its Orbit 208 ticks after
+  he comes, the knight 0.842 L from its middle.
+- Seed 20261202 at 1: the Orbit is told on tick 2598, the knight at 12.217,-17.314, 1.931 L from its middle
+  (12.729,-15.452) and 0.326 L from the map's north wall (solid #13); the line outward from the boots runs
+  into the wall; the knight steers full and stands against it at the strike (gap 0.000), 2.389 L from the
+  middle on the PAST ride and 2.294 L on the BAND ride. On the BAND ride the one hit is turned by his charged
+  shield (hits 0, block 1); on the PAST ride the same.
+- So T1 and T3: no Orbit to ask the case of. T2: no ground to ride out on. T4: one seed without an Orbit, the
+  other's hit turned, so no ride of the two shows a hurt; why the shield stands charged there on the movers
+  and not on main is NOT READ.
+THE KIND, as I read it and named it to the lead (D en130, 4:57:43 AM): the bed's rides no longer meet the case
+at the full view; NO FAULT OF THE FOE SEEN. NOT READ: main's own three (same tests and expects; T2's figure
+differs, so another place); other levels at that view. MY PICK, not built before the lead's word: the describe
+asks its case of the rides that meet it, each ride that does not is counted and said, and a floor keeps the
+case alive at the setting's own view; one commit of that one file over ce0d54e3, the three reds first.
+UNTIL THE LEAD'S WORD nothing of the four is turned, skipped or marked, and 5286a4ae enters no list.
+
+### (10) The kiter, the three still not green of the 123, and what else passed this stretch
+
+- tests/lands/la2/level-1-kiter.test.ts alone on 5286a4ae at 0.75 under a bound of 2,700 s (chain6.sh, K1's GO
+  4:15:54 AM): EXIT 0, 4:16:02 to 4:43:31 AM, 1,649 s, 116 of 116 (chain6.out md5
+  a13a5f91eb17e11f67376d527e9d745c). The red of the chain of 123 was my bound's (900 s), not the file's. The
+  head's text of that path is blob bf36e4ee6fae21b98c71902dcd2b82f522583c2b (348 lines); main's is blob
+  065e132d33b30e32dbeca4bc3867cbf5823cf5f9, another text (floor reader 9 asked: the elites' builder's ride of
+  that name counts 13); which tip of my row brought mine is NOT READ.
+- So three of the 123 stay not green on 5286a4ae at 0.75: tests/tools/skips-rows.test.ts (2 of 8, the narrow
+  tree); tests/lands/la5/elite-cards.test.ts (1 of 56, l.705, cause NOT READ); tests/sim/integration/
+  stub-beside-real.test.ts (6 of 134, the contract builder's, cured beside his bb9f9b5b).
+- For floor reader 10's ride I gave the path, the two lines of the row and the two ids of
+  src/data/settings.json (ddd3431b26526c368eff96c562504ef650b9426a, ab763e8d332cea8de19f2b0353a4a1d572b17708).
+- The lead's pb129 (4:42 AM): helper Pack Flankers beyond the wall of a locked ring are a FAULT; the contract
+  builder writes the failing test (a new file under tests/sim/enemies) and the cure in
+  src/sim/enemies/index.ts, I read it once before his commit and take the commit by a merge of my own. My YES
+  BY PATH for both (D en128, 4:42:35 AM), with what I would have in it: the clip in goal() where the flanker's
+  point is made, the wall read by ringWall of ./hand.ts, his own def.radius, no number typed, a PICK naming
+  pb129 (2). His text has not reached me at this entry's hour.
+- The lead's fr5zo (4:19 AM) and K1 (4:20:55 AM): the ONE join of main's tip into floor reader 5's line (rows
+  O3149, O3234) is laid on my seat in the round after the tenth; I close each knot of a Land 7 text, floor
+  reader 5 each knot of a bed. Nothing of it is begun.
+
+### (11) Where the pieces stand at this entry
+
+| piece | head | at origin | read by | state |
+|---|---|---|---|---|
+| (A) the non-movers | fccf97ced30ee9714dbf4e017358824882c6da60 | agent/enemies-tenth | floor reader 9 | handed, D en123 |
+| the Huntsman turn | ce0d54e37e00c20cedab2bc56bad9019ee3c96fa | agent/enemies-huntsman-turn | floor reader 9, PASSED 04:51:30 AM | sha given (D en129); K1's one ride owed |
+| (B) the movers | 5286a4ae9dbc8c6f354f92a921e4b3d38870d6e9 and this entry over it | not pushed | not closed | ENTERS NO LIST: the fourth red, the lead's word on its cause owed |
+NOT DONE: the close and the hand-in of (B); its merge of ce0d54e3 and of the contract builder's flanker cure;
+the 78 files at 1.00 (the data builder's yes of 1:48 AM stands, unused); O3536, O3521; the tier 66091cc9 stays
+out of main (kp127 (8)); 42a8b133 and row O3234 are floor reader 5's line.
+MY PICKS of this stretch: the commit straight over main as a head of its own (the lead's pr288: taken); the
+name agent/enemies-huntsman-turn (K1: "THE NAME IS RIGHT"); the kind of the four's cause (put to the lead).
+
+### (12) The lead's pr290 (4:59 AM), as this entry was closed
+
+(1) the commit stands, measured by him at the source: ahead 1, behind 0. (2) K1's ONE ride is widened to the
+one file at BOTH views on a tree of main with the commit alone: at the full view the fourth asked green and
+the three named red; at 0.75 the file whole asked green; so read, a NO MOVER by lb240p. (3) the kind is taken
+as I gave it, STATED. (4) MY PICK STANDS, mine to build: ONE commit of that one file over ce0d54e3, read by
+floor readers 5 and 9, under four bounds: (a) the reds it turns are main's three, read on main by one probe
+ride on a tree of main with ce0d54e3 on K1's yes, the record saying of each what it shows there; (b) the
+floor is a number in the file for each view, met by the bed's own seeds, and where a view gives fewer rides
+that meet the case the file takes more seeds, never a lower floor; (c) every ride that does not meet the case
+is counted and said; (d) teeth shown once by a control: the Orbit's harm turned off turns the narrowed clause
+red. (5) why the shield stands charged on the movers is owed by a read, ONE line; until then 5286a4ae enters
+no list. NOT BEGUN at this entry: (4) and (5).
+
 ## Dec 12, 2026, 11:56 PM MT. The keeper's PICK 2000: O3536 read, the PICK comments handed (D en116), O2916's left handed (D en117), the 16 waits read
 
 Labels: MEASURED is a ride or a read of this seat named with its tree; STATED is a read or a word of another
