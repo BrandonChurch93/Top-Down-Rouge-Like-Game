@@ -72,7 +72,7 @@
 //   the row's first marching step until the row has passed the knight (`rowAhead`, `writeGuards`; the
 //   keeper's row O3453).
 import { TAU } from '../../core/math';
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
+import { bossHelperCap, cueNumberOfBody, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById, shapeBox } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, DataId, Enemy, HazardFigure, HazardMark, HazardShape, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
@@ -81,7 +81,7 @@ import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { bodyIdOf, rad } from './kit';
 import { angleTo, dist, footingOf, freeSpot, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, spendButLying, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
-import { addPart, entryKeyBegins, fadePart, isTick, keepEntryMarks, laneBox, seamsOf, tellEntryMarks } from './role';
+import { addPart, entryKeyBeginsFor, entryKeyOfBody, fadePart, isTick, keepEntryMarks, laneBox, seamsOf, tellEntryMarks } from './role';
 import type { Footing, Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 import { committedOf } from './role';
 
@@ -2277,11 +2277,17 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
      * key. The Drowned Bell-Captain's boot suction (the map of the shared entry sound, coverage.tsv: "Drowned
      * Bell-Captain (LA3) with boot suction at entry key 2"; the keeper's row O3345, the lead's ruling of Dec
      * 12, 2026, 8:20 AM MT, "ONCE, ON ITS KEY"): once, on the first tick of its key, for the body the data
-     * keys the cue to and for no other (beats.ts, sayMoment). The land's signature is asked after, and says
-     * the moments its own card's sounds name by a key (beat.ts, BeatSeams.entry).
+     * keys the cue to and for no other (beats.ts, sayMoment). The data holds this cue's key BY THE BODY and
+     * none for the cue alone (the keeper's row O3496: another body plays the same cue at a key of its own
+     * entry), so the key is read by the body (role.ts, entryKeyOfBody and entryKeyBeginsFor, through the
+     * data's door cueNumberOfBody). A Warlord the table names no key for has no such moment and is not
+     * asked: the read by the cue alone stopped every Warlord's entry aloud on such a table (the lead's
+     * ruling lb240z of Dec 13, 2026, 9:01 AM MT). The land's signature is asked after, and says the moments
+     * its own card's sounds name by a key (beat.ts, BeatSeams.entry).
      */
     entry(state, ctx, fight, body) {
-      if (entryKeyBegins(ctx, BOOT_SUCTION, state.clock.tick, warlordOwn(fight).from)) sayMoment(ctx, body, BOOT_SUCTION);
+      const keyed = entryKeyOfBody(BOOT_SUCTION, body.body, cueNumberOfBody) > 0;
+      if (keyed && entryKeyBeginsFor(ctx, BOOT_SUCTION, body.body, state.clock.tick, warlordOwn(fight).from, cueNumberOfBody)) sayMoment(ctx, body, BOOT_SUCTION);
       seamsFor(state)?.entry?.(state, ctx, fight, body);
     },
 
