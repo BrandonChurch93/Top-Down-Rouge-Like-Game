@@ -2,6 +2,57 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 13, 2026, 2:11 PM MT (clock read): THE REST OF ROW O2136, BY READS AND SINGLE TESTS (the lead's sh3br of 1:51 PM MT): THE KNIGHT'S PICTURE UNDER THE ROW OF STATUS MARKS IS MEASURED WITH THE REAL CAMERA IN ALL FOUR WINDOWS; A FIND WIDER THAN ROW O2148
+
+HEAD before this: a19ae232df50d5ca528f7f2ab56d3d6733ec91fc. Three paths: a new test of mine, `tests/ui/status-row-over-knight.test.ts`; seven lines added to `tests/tools/skips.list.ts` (the tools' builder's YES BY PATH of 2:08:17 PM MT, lines added only); this entry. No file of src, no layout, no stored ride, no MANIFEST.json moved.
+
+THE FIND, in plain words (MEASURED by the new file; a ride alone, 2:10:01 to 2:10:34 PM MT: 2 passed, 1 expected fail, exit 0): the row of status marks hangs under the strip the camera is told (the lead's ruling of Dec 8, 3:46 PM MT), so the camera does not keep the knight clear of it. The plan's SCREENS-run.md l.993 says of a boss's bar "Never covers the knight". Where a ring locks near the map's LEFT wall, the camera holds at that wall, the ring stands left of the window's middle, and at the top of the ring's floor his picture's top stands under the row:
+- a boss's ring of the standard size (the kinds bar, dread, twin), on the computer, the iPad and the sideways phone: by the row's WHOLE height (26.5, 35.0, 52.5 px), under the FIRST mark's place of five, and with no top wall near: the left wall alone does it. A walled map is the plan's level 3, 6 and 9 of a land (GAME-PLAN-systems.md l.441, l.444, l.447), not level 1.
+- a lord's ring and the Runner's: clear on the computer and the iPad at every place measured; 17.0 px on the sideways phone, and only at the top wall.
+- the upright phone: 8.1 to 8.6 px in every kind, only at the top wall, from the second place of five. This is row O2148; my sheet of Dec 9 said about 6 px for the one kind it looked at.
+- far from every wall (so on the Open Field too), only the sideways phone's standard ring, which the window holds at its cap: 15.8 to 20.3 px, and only under the FIFTH place of five. STATED, my judgement, not a test: no player meets this in the first ten minutes, since all five statuses must stand on one boss at once.
+
+HOW IT IS MEASURED: no browser. The real rider and field on the Walled Courtyard; each window of config/showcase.json with the top strip of each kind of bar as src/ui/hud-top.ts tells the camera; the knight stands at 17 places from the left wall to the middle, at three from the top wall (at it, the ring's whole reach from it, the middle); the ring locks where the boss's own rule (ringSpot, src/sim/boss/index.ts) puts it; he is then stood at the highest place of the floor at 33 ways across it and the camera comes to rest (every one of the 33,660 stands rested). His picture is the setting rider_picture_reach_up_L above his place and his body's breadth across, the least it can be; the row is the room of five as src/ui/status-row.ts lays it. Text 100 only.
+
+THE TABLE (px of the window; "lock" is where he stood when the ring locked, in L from the left wall / from the top wall, for the deepest stand):
+
+| window | kind | row's height | stands under the row | deepest | lock | first place of five over him | deepest far from the top wall | deepest in the map's middle | first place there |
+|---|---|---|---|---|---|---|---|---|---|
+| wide | bar | 26.5 | 83 of 1683 | 26.5 | 9.18 / 0.36 | 1 | 26.5 | 0.0 | none |
+| wide | dread (held) | 26.5 | 102 of 1683 | 26.5 | 9.18 / 0.36 | 1 | 26.5 | 0.0 | none |
+| wide | captioned | 26.0 | 0 of 1683 | 0.0 | 0.36 / 0.36 | none | 0.0 | 0.0 | none |
+| wide | runner | 26.0 | 0 of 1683 | 0.0 | 0.36 / 0.36 | none | 0.0 | 0.0 | none |
+| wide | twin (held) | 26.5 | 102 of 1683 | 26.5 | 9.18 / 0.36 | 1 | 26.5 | 0.0 | none |
+| ipad | bar | 35.0 | 123 of 1683 | 35.0 | 0.36 / 18.00 | 1 | 35.0 | 0.0 | none |
+| ipad | dread | 35.0 | 140 of 1683 | 35.0 | 6.98 / 0.36 | 1 | 35.0 | 0.0 | none |
+| ipad | captioned | 35.0 | 0 of 1683 | 0.0 | 0.36 / 0.36 | none | 0.0 | 0.0 | none |
+| ipad | runner | 35.0 | 0 of 1683 | 0.0 | 0.36 / 0.36 | none | 0.0 | 0.0 | none |
+| ipad | twin | 35.0 | 155 of 1683 | 35.0 | 0.36 / 18.00 | 1 | 35.0 | 0.0 | none |
+| phoneUpright | bar | 52.5 | 126 of 1683 | 8.1 | 0.36 / 0.36 | 2 | 0.0 | 0.0 | none |
+| phoneUpright | dread | 52.5 | 126 of 1683 | 8.1 | 0.36 / 0.36 | 2 | 0.0 | 0.0 | none |
+| phoneUpright | captioned | 53.0 | 147 of 1683 | 8.6 | 0.36 / 0.36 | 2 | 0.0 | 0.0 | none |
+| phoneUpright | runner | 53.0 | 157 of 1683 | 8.6 | 0.36 / 0.36 | 2 | 0.0 | 0.0 | none |
+| phoneUpright | twin | 53.0 | 128 of 1683 | 8.6 | 0.36 / 0.36 | 2 | 0.0 | 0.0 | none |
+| phoneSideways | bar (held) | 52.5 | 198 of 1683 | 52.5 | 9.18 / 18.00 | 1 | 52.5 | 15.8 | 5 |
+| phoneSideways | dread (held) | 52.5 | 198 of 1683 | 52.5 | 9.18 / 18.00 | 1 | 52.5 | 18.8 | 5 |
+| phoneSideways | captioned | 52.5 | 60 of 1683 | 17.0 | 0.36 / 0.36 | 1 | 0.0 | 0.0 | none |
+| phoneSideways | runner | 52.5 | 75 of 1683 | 17.0 | 0.36 / 0.36 | 1 | 0.0 | 0.0 | none |
+| phoneSideways | twin (held) | 52.5 | 198 of 1683 | 52.5 | 9.18 / 0.36 | 1 | 52.5 | 20.3 | 5 |
+
+THE THREE CLAUSES of the file: (1) the measure stands on real ground: every stand rests, and in every window and kind he stands across the row's room; (2) far from every wall, in a ring the window does not hold at its cap, his picture is clear of the row (passes; a guard against the fault spreading); (3) `it.fails` EXPECTED FAIL O2148: at no place of a ring's floor does his picture stand under the row. Its row in tests/tools/skips.list.ts names me as who answers and O2148 as what lifts it. With `G3_TABLE` set in the shell the first clause prints the table above.
+
+O2136'S OTHER FINDS OF DEC 9 AGAINST TODAY'S WORKING COPY:
+- How far the row reaches under the strip: STALE on the computer. It was 17.5 to 18 px; with the meter (O2170, on my line, not main) it is 26.0 to 26.5 px. iPad 35, phones 52.5 to 53: as the sheet said. MEASURED by the new file.
+- An edge marker never covers the row: STANDS, held by tests/ui/status-row-bar.test.ts l.236 (24 passed on this head's parent, 1:26 PM MT).
+- No row while no boss stands (the warning, the level cleared), and a body that is gone shows nothing: STANDS, held by the same file, l.154 and l.174. So the row lies over him only in a fight.
+- The row lies under a lord's pill, a Runner's line and the twins' second bar, never over them: STANDS, held by the same file, l.99, for each kind of bar: the room of five stands "under the foot of the kind's block"; l.86 holds that foot as the number the camera is told.
+- The marks are drawn over a foe that stands under them, and the row is on no plate: STATED by read, as on Dec 9; no test holds either and no ruling orders either.
+- UNKNOWN still: Text 125 and 150 (the row's foot moves with the strip; not measured); the true painted breadth of his picture (the body's breadth is the least); what a player sees on a real device.
+
+PICK (SCREENS-run.md l.993, "Never covers the knight"; the lead's ruling of Dec 8, 3:46 PM MT, the strip "does not grow by the row"): I cure nothing. The find widens O2148, whose ruling is the lead's and says who owns the cure. My pick for that ruling: the row stays where it hangs, and a mark whose place lies over his picture is drawn under him, as the border's marker already goes under the row; it needs no change of the camera and no jolt when a status lands. To undo this commit: take the test file, the seven lines of the skips list and this entry out.
+
+NOT RUN on this tree: the whole list, the build, the page check, any stills. Known reds of the line as in the entry below (57, last whole measure on a35b44f1).
+
 ## Dec 13, 2026, 1:28 PM MT (clock read): THE METER'S TWO TESTS TAKE THE METER'S NAMES BY PLAIN IMPORT AND THE NAMES FILE GOES OUT (the weakness I named in the meter's record); ROW O794 CLOSED BY THE LEAD; FLOOR READER 5'S TWO SMALL THINGS ON ITS MEASURE; WHERE O2967 AND O1540 STAND (tests alone moved; no code of the game)
 
 WHAT THIS SHA HOLDS, four paths: `tests/ui/status-row-meter.test.ts` (5 lines in, 7 out), `tests/ui/status-row-bar.test.ts` (1 in, 2 out), `tests/ui/status-row-meter-names.ts` REMOVED (28 lines), and this entry. No file of src, no layout, no stored ride, no MANIFEST.json moved. No expectation of either test is moved: the import lines alone, and in the meter's test the two type names `MeterRow` and `MeterMark` of the names file give way to the module's own `Row` and `Mark`.
