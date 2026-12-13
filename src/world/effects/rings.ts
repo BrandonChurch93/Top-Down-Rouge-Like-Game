@@ -117,8 +117,18 @@ export const RINGS = {
    * paint a glint holds its green over any ground, and by the lead's rule of flashing the paint stays: a rider
    * with flashing off still sees his heal. The motes stay light, small dust on a body.
    */
-  heal: { piece: 'spark', count: 7, stagger: 0.35, across: 0.6, spread: 1.3, from: 0.3, to: 1.4, rise: 1.2, alpha: 1, tint: 0x38ffb0 },
-  healGlints: { piece: 'pickup', count: 3, stagger: 0.45, across: 1.3, spread: 1, from: 0.5, to: 1.9, rise: 0.7, alpha: 1, tint: 0x38ffb0, paint: true },
+  /**
+   * NO POINT OF IT OVER HIS COLLAR EITHER (O2821; tests/world/effects/heal-points.test.ts). Pick (1) above held
+   * the MIDDLE of every piece under his collar. A piece is laid about its middle, so its paint stands over it: the
+   * upper points of the highest glint stood about 3.16 of his radius over his place and the highest mote 2.88, his
+   * collar 2.62, and they crossed his helm. PICKS, mine, by Rule 24, a working look: the glints are born between
+   * 0.6 and 1.45 and rise 0.5 (before: 0.5, 1.9, 0.7); the motes are born up to 1.05 (before: 1.4), their rise
+   * kept. So the highest paint of each stands about 2.5 over his place, and the lowest edge of each still stands
+   * over his place, on him and not on the floor. Counts, sizes, spread and tint are kept: the cure drops nothing
+   * and shrinks nothing, it lowers.
+   */
+  heal: { piece: 'spark', count: 7, stagger: 0.35, across: 0.6, spread: 1.3, from: 0.3, to: 1.05, rise: 1.2, alpha: 1, tint: 0x38ffb0 },
+  healGlints: { piece: 'pickup', count: 3, stagger: 0.45, across: 1.3, spread: 1, from: 0.6, to: 1.45, rise: 0.5, alpha: 1, tint: 0x38ffb0, paint: true },
   level: { piece: 'spark', count: 14, stagger: 0.5, across: 0.8, spread: 1.6, from: 0.6, to: 3.2, rise: 1.8, alpha: 1, tint: 0xffffff },
   revive: { piece: 'spark', count: 18, stagger: 0.6, across: 0.9, spread: 1.8, from: 0.4, to: 3.2, rise: 2, alpha: 1, tint: 0xffffff },
   /**
