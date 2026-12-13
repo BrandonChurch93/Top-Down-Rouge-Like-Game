@@ -101,6 +101,56 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3560, AFTER THE PASS: THE HEAD IS AT ORIGIN (7607ba2a); THE SCENE BUILDER'S YES FOR THE TWO PLACES OF THE DEATH; NO HOOK WAS PASSED OVER; TWO LINE NUMBERS OF THE RECORD BELOW SET RIGHT (4:22 AM MT, Dec 13, 2026)
+
+**Where it stands.** 7607ba2aeab4d443e17adb40e0f2281444203c9b, PASSED by floor reader 9 for K1 at 4:19:45 AM MT with
+no condition; pushed once on K1's line of 4:20:13 AM to the new name `agent/boss-o3560-lost`, read back by
+ls-remote at 4:20:25 AM (origin's `agent/boss-2-rows` unmoved at 39db74ac, `agent/boss-o3532-senders` unmoved at
+a0e2756e). A MOVER BY KIND: the round after the tenth, the stored rides made anew once (pr272 (5), pr285).
+
+**pr272 (3), how it was met (floor reader 9's NOT YET PASSED of 4:17:05 AM; the lead's pr285 of 4:18 AM).** The
+record below names four places of the scene builder's files as REACHED under the pose.
+- (a) THE LIVING ITEM, src/scenes/level/model.ts l.4994 and src/scenes/level/body-box.ts l.140: COVERED by the
+  lead's WHY (A), his pr285 (a): "They are the reader the way was made for ... No yes is owed for those two".
+- (b) THE DEATH, src/scenes/level/bodies.ts l.739 to l.741 and src/scenes/level/model.ts l.4542: "NOT COVERED
+  ... the scene builders yes first". THE SCENE BUILDER'S YES, whole (his mail stamped 4:18 AM MT): "ROW O3560,
+  the two places of the death (pr285 (b)): YES, as they stand, no line turned. READ on my tree (7859a4b4; my
+  line numbers): src/scenes/level/bodies.ts l.753 to l.756 keeps the act's since, until and card of a body of
+  the fight; l.713 hands them to the dead body; src/scenes/level/model.ts l.4701 to l.4705 lays them on the
+  dead item beside diedIn. In src/scenes/level that kept until is READ NOWHERE (7 places name it, all carry
+  it). How long a dead body is listed is its own end, the death's tick plus the form's ticks (bodies.ts l.711),
+  not that until: NOTHING WAITS on the tick the keg would have dropped. The scene makes no sound. The dead item
+  says the same three values its living item said at its last tick, as ct46 and ct47 ask, so its painter goes
+  on from the picture at the blow. LIMIT, said plainly: what the giants' painter draws for a dead item whose
+  diedIn is `lost` is his file (src/world/bodies/big/big.ts l.648 to l.671), not read to its end by me and no
+  picture seen; his word stands for that. The living two places are the lead's by pr285 (a)."
+- THE LIMIT is named to the giants' painter (4:20 AM): a Badger killed inside the hunt leaves a dead item
+  that says `lost` with the tick the keg would have dropped; what his file draws for it was read to its end
+  by nobody and no picture seen. It is part of the LOOK the row owes. UNKNOWN until he answers.
+- src/contracts/world.ts l.400, l.401 reads not wholly so under such a pose (floor reader 9's (iii)): the
+  contract builder's, to turn or to leave; named to him (4:20 AM). It holds nothing (pr285).
+
+**The commit 7607ba2a was made with `--no-verify`. NO hook was passed over** (MEASURED, three reads on my seat at
+4:18 AM MT: `git config --get core.hooksPath` exit 1, nothing set; the hooks folder of my store holds 14 files,
+every one a `.sample`; the tree holds no `.husky` folder and package.json names no hook tool). K1's line of
+4:19:14 AM: "MEASURED by me on mains tree 48c727d8, a read: no hook folder of any kind in the tree, and its
+package file names no hook tool. With your three reads on your seat: the word passed over NO hook, and no
+check was dropped by it." Nothing more was ridden for it. The word is left off my commits from now.
+
+**Set right in the record below, in its place (floor reader 9's (i) and (ii)).** The last expect of
+tests/sim/boss/bombardier-la1-hunt-act.test.ts is l.181, not l.180 (a comment): turned at two places. The list
+of TEETH NOT SHOWN now names l.130 and l.166 and the ground expects (l.101, l.117, l.142, l.148, l.150, l.157,
+l.160, l.163, l.177, l.178, l.182) too. SHOWN stay l.165 and l.129 of that file and l.65 of pose-until.test.ts.
+Floor reader 9 found no line of his that asks a PICK mark in tests/sim/boss/warlord-ride.ts: none is owed.
+
+**SLIPS, MINE.** One rg over the whole of src and tests (3:39 AM), against my own rule; it wrote nothing; said to
+K1. The `--no-verify` above.
+
+**Told at the hand-in (4:20 AM MT):** K1 (the read back), the lead, the boss builder (his file turned by his two
+yeses; the new test's import of src/scenes/level/kinds; two of his nine files are no paths of this tree), the
+weapons helper, the contract builder, the scene builder, the giants' painter, the keeper (row O3583 and his
+LOT AZX of 2:33 AM).
+
 ## J2: O3560 (R163), MOVER BY KIND: THE POWDER-BADGER'S FIGHT SAYS `lost` WHILE HE HUNTS THE RIDER, AND HIS ACT ENDS ON THE TICK THE KEG DROPS (WAY (A), THE LEAD'S pr272). A FAILING TEST FIRST. (4:11 AM MT, Dec 13, 2026)
 
 **The head.** Local name `agent/boss-o3560-lost`, three commits over origin's `agent/boss-2-rows` 39db74ac9448681a4cec7fa513b3e9b231da498e:
@@ -206,7 +256,7 @@ the singed paw's stand: while the fight's pose is `lost` the act's `until` is th
 state and first tick the phase's (l.165, l.166); on every other tick the act's `until` is the phase's
 (l.129, l.130); no first tick of a tell carries the word (l.119); the ticks of the hunt are those from the
 loss to the last before the drop and no other (l.162); the case of the row, a hunt in a tell whose own end
-lies before the drop, is met (l.170, l.180).
+lies before the drop, is met (l.170, l.181).
 THE CONTROLS, on floor reader 9's lines of 3:44:07 AM and 3:46:17 AM, J's file turned in my tree by the editor and laid back
 by cp (cmp 0, md5 c611b2ca7d449085c233a4b834bc2503, the status as before), each ride one file alone:
 - l.4777 of index.ts as before the cure (`until: bag.until,`): bombardier-la1-hunt-act 1 failed of 1 at
@@ -218,7 +268,8 @@ by cp (cmp 0, md5 c611b2ca7d449085c233a4b834bc2503, the status as before), each 
   pose "windup": no such pose stands, the act ends with the phase: expected 240 to be 276" (3:47:14 AM); green
   again after the laying back (3:47:26 AM).
 TEETH NOT SHOWN: l.119 (the first tick of a tell), l.123 to l.125 (the three readers of the scene: a control
-would turn kinds.ts, the scene builder's), l.162, l.170 and l.180; the turned expect l.180 of
+would turn kinds.ts, the scene builder's), l.130, l.162, l.166, l.170 and l.181; the ground expects l.101,
+l.117, l.142, l.148, l.150, l.157, l.160, l.163, l.177, l.178, l.182; the turned expect l.180 of
 bombardier-la1-lost-pose.test.ts; the two new expects of bombardier-blasted-pose.test.ts.
 The test imports src/scenes/level/kinds into tests/sim/boss (MEASURED by rg: three other files of the folder
 import from src/scenes already, bombardier-la8.test.ts that same file): a seat with narrowed lines that rides the WHOLE of tests/sim/boss must hold that path
