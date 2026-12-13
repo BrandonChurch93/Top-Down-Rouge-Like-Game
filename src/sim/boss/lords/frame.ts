@@ -1775,14 +1775,23 @@ function finish(c: CardCtx): void {
  *   module as a silent removal: no beat of a helper removed and no departure, since no rule of a fight ended
  *   it. The props sink without their moment and the marks end without their beat for the same reason: these
  *   are no ends of a card, the fight they stood in is no more.
- * - (l.38, "old-phase damage over time on the lord") Bleed and Burn end on him as at a gate (the weapons'
- *   endDots; absent = nothing ends): he starts at full health.
- * - A Freeze written before the take-up is not held in the fight made anew (`unheld` is the weapons'
- *   `stunUntil` as saved; the key stays the weapons' own).
+ * - (D5, the lead's ruling ld219 of Dec 12, 2026, 11:25 PM MT, the keeper's row O3533: "a lord started anew
+ *   at a take-up carries NO status of the old fight") He carries what his body is born with in lordWarning:
+ *   an empty bag, no slow, no hold, nothing shown (LORD_TAKE_UP_DROPS_STATUS, below). With the switch off, as
+ *   before the ruling: Bleed and Burn end on him as at a gate (l.38, "old-phase damage over time on the
+ *   lord"; the weapons' endDots; absent = nothing ends), a Freeze written before the take-up is not held in
+ *   the fight made anew (`unheld` is the weapons' `stunUntil` as saved), and the rest of the bag is kept.
+ * - (D4, the lead's ld219) `open` is written false with no event said: see the line.
  * - What is owed to CONTRACT 3 (`owed`, seam.ts) stays as saved: it was earned.
  * - No elite is withdrawn again (lordWarning's one call stands behind the save), and the lock of the ring
  *   writes its tick in the stats' bossStartTicks once more, as each lock does.
  */
+/**
+ * The switch of D5 (the keeper's row O3533; see lordResumed): a lord made anew at a take-up carries no status
+ * of the old fight. False: the take-up as it stood before the ruling.
+ */
+export const LORD_TAKE_UP_DROPS_STATUS: boolean = true;
+
 export function lordResumed(state: State, ctx: Ctx): void {
   const fight = state.boss;
   if (!isLordFight(fight) || fight.stage === 'dead') return;
@@ -1802,6 +1811,26 @@ export function lordResumed(state: State, ctx: Ctx): void {
   for (const prop of was.props) if (prop.barrier !== undefined) ctx.modules.field.lower?.(state, ctx, prop.barrier, SOLID_PROP_END);
   holdMend(c, false);
   ctx.modules.weapons.endDots?.(state, ctx, body.id);
+  // D5 (the lead's ruling ld219 of Dec 12, 2026, 11:25 PM MT, on H4, GAME-PLAN-exact-rules.md l.125: "a lord
+  // started anew at a take-up carries NO status of the old fight ... A slow, a chill, a burn or a freeze of
+  // the fight that is made anew is not kept, and a burn would bite a lord the rule sets at full health").
+  // BEFORE THE RULING the take-up ended his Bleed and his Burn alone (endDots, above) and kept the rest: a
+  // Chill, a Rot, a Shock and a slow ran on through the warning replayed, the hold of a Freeze stood on the
+  // body, and he showed every one of them, a Bleed and a Burn ended too (MEASURED Dec 12, 2026,
+  // tests/sim/boss/lords/resumed-status.test.ts: 112 red of 136).
+  // PICK (the plan names no status at a take-up; the ruling names the end and not the hand): the frame lays
+  // the four fields as it lays them at his birth in lordWarning (status {}, slowMult 1, stunUntil 0, nothing
+  // shown), on the body it owns. The bag is the weapons' own by the contract (types.ts, Enemy.status), and
+  // their one door on it, endDots, ends a Bleed and a Burn and nothing else; this door runs outside every
+  // step, so no loop of theirs stands over the bag. A word of the weapons that empties a body's bag would be
+  // the other road, the contract builder's and the weapons builder's to lay: then it is called here.
+  // What the knight carries is not touched. To undo: LORD_TAKE_UP_DROPS_STATUS false.
+  if (LORD_TAKE_UP_DROPS_STATUS) {
+    body.status = {};
+    body.slowMult = 1;
+    body.stunUntil = 0;
+    delete body.shown;
+  }
 
   // "replay its full warning" (H4): as lordWarning lays it, on the body that stands.
   state.clock.held = 'warning';
@@ -1859,6 +1888,11 @@ export function lordResumed(state: State, ctx: Ctx): void {
   fight.warningUntil = own.until;
   fight.clearAt = own.clearAt;
   fight.ring = ring;
+  // PICK (D4 of floor reader 7's second reading; the lead's ld219 of Dec 12, 2026, 11:25 PM MT: "YES as
+  // built, no false is owed"): a fight saved while he stood open is made anew shut, and no `bossOpen` false
+  // is said for it. H4 (GAME-PLAN-exact-rules.md l.125) starts the same boss anew, "not its recorded tell":
+  // the stretch of open belonged to the fight that is no more, and the plan names no event of a take-up.
+  // Inside a live fight the event is said at each change (setOpen); this line goes past it on purpose.
   fight.open = false;
   fight.openUntil = 0;
   showsFight(state, ctx);

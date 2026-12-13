@@ -319,14 +319,20 @@ describe('O158, the lords: a fight in progress taken up from the store is made a
     expect(f.state).toEqual(once);
   });
 
-  it('a Freeze the weapons wrote on him before the take-up is not held in the fight made anew: with a stun on him that outlasts the warning, the fight rides from the lock to his second tell as the fresh one rides', () => {
+  // TURNED with D5 (the lead's ruling ld219 of Dec 12, 2026, 11:25 PM MT: "a lord started anew at a take-up
+  // carries NO status of the old fight"). Before the ruling this test held the pick that the stun stood on
+  // the body as the weapons wrote it and was only not held; now the hold itself goes with the old fight.
+  // Each status by the weapons' own words, in the real loop: resumed-status.test.ts.
+  it('a Freeze the weapons wrote on him before the take-up goes with the old fight (D5): with a stun on him that outlasts the warning, no hold stands on him after the take-up, and the fight rides from the lock to his second tell as the fresh one rides', () => {
     const { f, c } = deep();
     // A length of the test's own: the length the helpers of these tests ride a lord for at most.
     const long = f.ctx.ticks(f.data.number('lord_level_length_s'));
     c.body.stunUntil = f.state.clock.tick + long;
+    // The ground: the hold stands at the save.
+    expect(lordBody(f).stunUntil).toBeGreaterThan(f.state.clock.tick);
     takeUp(f);
-    // The weapons' key is theirs and stands as they wrote it.
-    expect(lordBody(f).stunUntil).toBe(c.body.stunUntil);
+    // No hold of the old fight stands on him.
+    expect(lordBody(f).stunUntil).toBeLessThanOrEqual(f.state.clock.tick);
     const g = fresh(f);
     const locks = (x: LordFixture): number => until(x, () => x.state.boss!.stage === FIGHT, 'the ring locks');
     expect(locks(f)).toBe(locks(g));
@@ -338,8 +344,6 @@ describe('O158, the lords: a fight in progress taken up from the store is made a
       if (tell && !told) tells += 1;
       told = tell;
       if (tells === 2) break;
-      // The ground made: the stun still stands while the two are laid side by side.
-      expect(lordBody(f).stunUntil).toBeGreaterThan(f.state.clock.tick);
       tick(f);
       tick(g);
       // A limit of the test's own: the second tell comes within the length the stun was laid for.
