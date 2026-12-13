@@ -199,7 +199,6 @@ hand	B323	Hollow Herald (LA7): herald_standard_crack	attackBeat	enemy_la7_hollow
 hand	B323	Hollow Herald (LA7): herald_standard_crack	bossBeat	enemy_la7_hollow_herald|B323
 hand	B373	Smoke-Chain Bearer (LA8): censer_swing_whoosh	attackBeat	enemy_la8_smoke_chain_bearer|Keg Lob|tell
 hand	B373	Smoke-Chain Bearer (LA8): censer_swing_whoosh	bossBeat	enemy_la8_smoke_chain_bearer|B373
-hand	B403	Treasury Chariot (LA8): rail_clank	ringLocked	Treasury Chariot
 hand	B403	Treasury Chariot (LA8): rail_clank	bossBeat	enemy_la8_treasury_chariot|B403
 hand	B430	family coin_spill: the Runner spills coins at each fifth of health	bossBeat	*|coins
 hand	B430	family coin_spill: the Runner spills coins at each fifth of health	bossBeat	enemy_la7_hob_horse_thief|B430

@@ -5,6 +5,13 @@
 // two things a pair: the key in the view of the cues' numbers, and a line of the sound triggers keyed by the
 // card's body and the cue. The seven pairs are the row's (a) to (g); every key and every body is read from the
 // plan's map and the made data, none is typed here.
+//
+// Row O3582 (Dec 13, 2026), A CLAUSE TURNED. The fourth clause asked of every one of the seven a line beside its
+// entry line. B403 held one such line, at the lock of its ring, and the plan plays B403 at "Entry key 4, and each
+// time it rolls back onto a rail after Leap the Rail" (game-plan/sound/cues.tsv, the row of B403), not at the lock:
+// a fight asked the cue twice in one entry. That line is out of the data (tests/data/entry-prop-not-at-lock.test.ts
+// holds it out), so B403 stands on its entry line alone. The clause now asks that of B403, exactly, and asks the
+// other six what it asked; every fault is told, not the first alone.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -26,6 +33,8 @@ const SEVEN: [string, string][] = [
   ['B226', 'Icebound Mortarman (LA5)'],
   ['B373', 'Smoke-Chain Bearer (LA8)'],
 ];
+// The one of the seven whose line beside its entry line was at the lock of its ring (row O3582): it holds none now.
+const ON_ITS_ENTRY_LINE_ALONE = 'B403';
 
 type Entry = { id: string; land: string; name: string };
 const entries = Object.values(views.bestiaryWords.entries as unknown as Record<string, Entry>);
@@ -76,10 +85,13 @@ describe('a sound a boss card draws at an entry key: the key and the line of its
     expect(lacking).toEqual([]);
   }, READS_MADE_DATA_MS);
 
-  it('keeps beside it the lines the cue had: the entry line stands with them, not in their place', () => {
+  it('keeps beside it the lines the cue had, not in their place; B403, whose one line was at the lock, stands alone', () => {
+    const faults: string[] = [];
     for (const [cue] of SEVEN) {
-      const all = soundTriggerLines(cue as SoundCueId);
-      expect(all.length - entryLines(cue).length, cue).toBeGreaterThan(0);
+      const beside = soundTriggerLines(cue as SoundCueId).length - entryLines(cue).length;
+      const alone = cue === ON_ITS_ENTRY_LINE_ALONE;
+      if (alone ? beside !== 0 : beside <= 0) faults.push(`${cue}: ${beside} beside its entry line`);
     }
+    expect(faults).toEqual([]);
   }, READS_MADE_DATA_MS);
 });
