@@ -58,7 +58,8 @@ T0 = "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagsto
 # To hold the page-maker's limit, TODAY's whole still, the cut at the ring's line and the plate before as the tool
 # gave it are then left off as well: all three stand on the fifth sheet, and the ward's end at the ring's line is the
 # same round cut for every plate. Shown whole beside the take is the picture the tool was handed (the record's
-# "handed").
+# "handed"). WHERE A RECORD NAMES NO "handed", the tool was handed the plate before itself, bytes untouched: it is
+# then shown whole as the tool gave it, and the page's words say so (take 6 on; take 5's words stay as they were).
 
 
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -160,7 +161,9 @@ def build(n):
                f"(the game's own painter, iPad, {round(px_l, 2)} px a L). The lord ({', '.join(drawn)}) and the knight ({pw.KNIGHT_KEY}) are the game's kept pictures, drawn by the rider's rigdraw.py at the first sheet's places. "
                "NO SHADOW of a body is drawn and the ward's end at the stakes is the ring's line itself: a round cut, not a painted edge. "
                + (f"THE PLATE BEFORE ({tr['the_look']['label']}) is laid by the same lines and shown beside the take's, the whole still and each px twice (PICK 3 of the script). "
-                  "NOT shown here: the plate before's middle at 100 percent (it stands on the plate before's own sheet); TODAY's still, the cut at the ring's line and the plate before as the tool gave it (they stand on the fifth sheet); today's cuts at 100 percent (on the first sheet, PICK 2)." if look_is_plate else
+                  + ("NOT shown here: the plate before's middle at 100 percent (it stands on the plate before's own sheet); TODAY's still, the cut at the ring's line and the plate before as the tool gave it (they stand on the fifth sheet); today's cuts at 100 percent (on the first sheet, PICK 2)." if 'handed' in tr else
+                     "NOT shown here: the plate before's middle at 100 percent (it stands on the plate before's own sheet); TODAY's still and the cut at the ring's line (they stand on the fifth sheet); today's cuts at 100 percent (on the first sheet, PICK 2). "
+                     "SHOWN: the plate before as the tool gave it, whole: it is itself the first picture the tool was handed.") if look_is_plate else
                   "TODAY's two cuts at 100 percent (the ring's middle, the ring's line) are NOT shown here: they stand px for px on the first sheet (PICK 2 of the script).")),
               ('MEASURED BY THIS SCRIPT', f"ASSERTED: the take, the pictures passed in, the look and the prompt are the files the record names; the still on disk is the still its record names and its ring is the settings' radius, locked; "
                "outside the ring's line every px of the view is the still's but under a body; inside it, clear of a body, every px is the plate's as brought to the square; the approved cut is the approved picture px for px. "

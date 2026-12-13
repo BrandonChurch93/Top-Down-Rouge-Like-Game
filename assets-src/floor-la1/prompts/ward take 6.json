@@ -1,0 +1,41 @@
+{
+ "take": 6,
+ "kind": "the ward alone",
+ "what_this_is": "the record of the ward's take 6 (the ward alone, a plate of flags), written by me after the call; read by assets-src/floor-la1/proof_ward_plate.py",
+ "row": "O1565, fault (10)",
+ "file": "original/ward_look_t6.png",
+ "bytes": 2827396,
+ "sha256": "2fc9b9ee868301e4fea1c400a3df69d7eba97687b4c1c18a352ee6c79fbad604",
+ "the_files_own_stamp": "Dec 13, 2026, 9:58:20 AM MT (by stat, read at 9:58:28 AM MT)",
+ "made": "Dec 13, 2026, 9:57 to 9:58 AM MT, by the workspace's picture tool, generate_image, model gpt_image_2_6_sunburst named in the call, 1:1 and an opaque ground asked, ONE call, ONE try, inside the lead's grant of 12 takes (fb105 (3): \"A take inside its twelve is your own pick with your deputys read (pr247) and needs no word of mine.\"), on K1's YES of 9:57:04 AM MT given through floor reader 2 (\"FLOORS, take 6: the one call of the picture tool on the standing bound.\"); the prompt read whole by floor reader 2 as a draft (9:54:36 AM MT, no line against), laid with the draft's bytes; the sheet of take 5 had gone to the lead at 9:44 AM MT.",
+ "prompt": "prompts/prompt ward take 6.txt",
+ "the_prompts_sha256": "638e6a01ba48d548620eeed3c9ae981df602c476e52447fa8e0860fdf99aa3e1",
+ "turned": "A NEW PROMPT, AND THE FIRST PICTURE IS TAKE 5 ITSELF, bytes untouched (no script between). The prompt names take 5's two faults to the tool (faces brushed in soft streaks that all run one way; many flags long and narrow, so that the court looks like a floor of wooden boards) and asks: the same court at the same size, the long seams where they are and in the same two slants; every flag more than twice as long as wide cut across by one or two cross seams, set unlike from row to row; the face of every flag one even matt tone from rim to rim with no streaks, the wear at the rims (chips, nicks, worn edges) as on the slabs of the approved bridge; greyer and less pink than take 5; no small cells; no sheen; moss in the joints alone; the paving alone to the four edges.",
+ "passed_in": [
+  {
+   "file": "original/ward_look_t5.png",
+   "sha256": "1139d7718a865bc3ed62410714ffaa6ee7a54419a4f63394b0b267921dadedeb",
+   "what": "the ward's take 5 itself, bytes untouched (the sixth sheet's plate): a working look, not approved"
+  },
+  {
+   "file": "prompts/ward take 1 input approved bridge and path - 836x470.png",
+   "sha256": "c9f4183c918b2dc960d56116b5d7e5f1a467398f6a4d5062ac91cc5daa296fc2",
+   "what": "a cut of the approved picture, key LA1, its px untouched; as with takes 1 to 5"
+  }
+ ],
+ "the_look": {
+  "file": "original/ward_look_t5.png",
+  "sha256": "1139d7718a865bc3ed62410714ffaa6ee7a54419a4f63394b0b267921dadedeb",
+  "kind": "the ward alone",
+  "short": "TAKE 5",
+  "label": "The ward's take 5 (the sixth sheet's), the plate before, as the tool was handed it. NOT APPROVED."
+ },
+ "sheet": "seventh sheet",
+ "name": "the ward's take 6, the ward alone, laid by script in the ring under the game's own lord and knight, beside take 5 and the approved picture",
+ "title": "THE WARD'S TAKE 6, THE WARD ALONE, LAID BY SCRIPT INSIDE THE RING UNDER THE GAME'S OWN LORD AND KNIGHT, beside take 5 and the approved picture",
+ "what": "Take 5 (the sixth sheet) had no cells and no sheen, but laid in the ring its flags read to floor reader 2's eye as long pale planks more than as stone (my own eye at the time read stone slabs; on his word and a second look I see the planks too): long and narrow, all one slant, clean edged, each face brushed in soft streaks along its length; and cleaner and pinker than the small grey chipped slabs of the approved picture. For this take the tool was handed take 5 itself and asked for the same court as old worn stone: the long flags cut across into slabs, every face one even matt tone, the wear at the rims, a greyer stone. This sheet lays BOTH plates, take 5 and take 6, by the same lines inside the same locked ring under the same kept lord and knight, side by side. Judged by me; floor reader 2 opens the take whole before the run.",
+ "takes": "The ward: 6 made (take 1 on the second sheet, take 2 on the third, take 3 on the fourth, take 4 on the fifth, take 5 on the sixth, this one), 6 kept as working looks, 0 approved (tripwire 12 a piece).",
+ "the_ward_takes_made": 6,
+ "faults": "ward-take6-sheet-faults.txt",
+ "sheets_record": "ward-take6-sheet.json"
+}
