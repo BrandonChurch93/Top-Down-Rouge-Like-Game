@@ -1,5 +1,58 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 206: NO MOVER BY ITSELF (THE HEAD IS A MOVER BY O2979, J 188 AND J 194 UNDER IT, AND HOLDS J 205'S RED WITHOUT ITS CURE). A CORRECTION OF J 205; TWO PAIRS MORE HELD BY MY OWN GREEN TEST (ROWS O3379, O3469)
+
+WRITTEN 12:28 AM MT, Dec 13, 2026 (clock read 12:27:50 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
+fd2ad65b75edfa3d83f5ee3f29c6e799d42d309c (J 205, local, NOT at origin, NOT passed), which lies over
+82e048b5721a29841304800223eee09c15d7311d (at origin). NOT over the tree 02dfdff035c829feb1a1b9021385ca3a125d15e6.
+
+### THE CORRECTION, first (floor reader 9's word of 12:26:40 AM; my fault, named to him 12:26 AM)
+
+J 205 says, under "NOT SHOWN RED, NOT HELD, NOT RUN": "NOT RUN: the whole list; any other file". THAT IS NOT TRUE AS
+WRITTEN, and my close of 12:24 AM said the same. Five other files WERE ridden in that stretch, as J 205's own list
+of the six rows says. MEASURED, each alone by S3, on 82e048b5721a29841304800223eee09c15d7311d's tree, before the new
+file was laid, Dec 13 (the hours are the logs' own file times):
+
+- tests/sim/boss/warning-gate.test.ts, 12:17:54 AM, exit 0, 3 of 3.
+- tests/sim/boss/helpers-inside.test.ts, 12:18:03 AM, exit 0, 3 of 3.
+- tests/sim/boss/giant-lane-front.test.ts, 12:18:14 AM, exit 0, 25 of 25.
+- tests/data/sound-triggers.test.ts, 12:18:52 AM, exit 0, 41 of 41.
+- tests/sim/boss/frame-entry-key-sounds-every-land.test.ts, 12:19:09 AM, exit 0, 21 of 21.
+
+What J 205's line should read: NOT RUN: the whole list; any file but those five and the new one; the browser; the
+stills. J 205's text is left as it was committed (no amend); this record stands over it.
+
+### Two pairs more: tests/sim/boss/entry-first-key-holds-the-spawn-line.test.ts (mine, +22 -6 lines)
+
+MY OWN PICK (rule 24), asked by nobody: my sheet of the keeper's PICK 2086 named two sounds of my own bodies as
+"held by no test of mine". They are held now, as the eight of O3489 are, by the list TWO of that file:
+
+- row O3379, the Drowned Colossus's stone wade: game-plan/sound/coverage.tsv l.1707 "Drowned Colossus (LA3) with
+  stone wade at entry key 1 (line 18) ..."; game-plan/SOUND.md l.1965 names it under B447, the steps of the Mire.
+- row O3469, the Giant Frost Draugr's heavy snow crunch: coverage.tsv l.1703 "Giant Frost Draugr (LA5) with heavy
+  snow crunch at entry key 1 (line 175)"; SOUND.md l.1967 names it under B449, the steps of the Frostpeak snow.
+
+The plan asks each sound; the sender is built already (the cue's line of the body's birth in
+src/data/sound-triggers.json, asked by the sound's own counter on the tick the ring locks). No code is turned.
+
+NOT SHOWN RED, by name (idle13): the two new tests, "(C) B447, Drowned Colossus (LA3)" and "(C) B449, Giant Frost
+Draugr (LA5)", were green on their first ride; nothing was built for them, so no red could come first.
+
+MEASURED on fd2ad65b75edfa3d83f5ee3f29c6e799d42d309c's tree with the file turned, alone, niced, --fsModuleCache=false:
+
+- the file: exit 0, 12 of 12 (ten before). The Colossus: ten rides (LA3.3, LA3.5, LA3.7, LA3.8, LA3.10, two seeds),
+  each asked on [0] from the lock, entry 60 ticks. The Draugr: two rides (LA5.1, two seeds), each asked on [0],
+  entry 45 ticks. Low 2,267 MB.
+- the type check alone: 0. `node tools/skips.mjs --check` alone: PASS.
+
+NOT RUN in this record's stretch: any other file; the whole list; the browser; the stills. The red of J 205 was
+not ridden anew: its file is not turned.
+
+To undo the pick: the list TWO and the two titles of the file's describes.
+
+Files of another hand touched: NONE.
+
+
 ## J 205: A RED WITHOUT ITS CURE (IT RIDES IN NO ROUND BY ITSELF; THE HEAD IS A MOVER BY O2979, J 188 AND J 194 UNDER IT). ROW O3344: THE FAILING TEST OF THE GIANT GARGOYLE HOUND'S CHAIN AT ITS ENTRY KEY IS LAID; THE KEEPER'S SIX ROWS ANSWERED AS BUILT
 
 WRITTEN 12:24 AM MT, Dec 13, 2026 (clock read 12:24:04 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over

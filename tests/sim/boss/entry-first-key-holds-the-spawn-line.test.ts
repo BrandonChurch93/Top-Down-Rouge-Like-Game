@@ -38,6 +38,14 @@
 //   PICK 3 (asked): what the sound's own counter fires for the rules' events of a tick (SoundCounter.event),
 //       as that file reads it. A looping cue is asked once where its loop begins.
 //
+// TWO MORE, ADDED Dec 13, 2026 (the bosses builder's PICK, said to the keeper in his sheet of PICK 2086 as "held
+// by no test of mine"): the Drowned Colossus's stone wade (row O3379) and the Giant Frost Draugr's heavy snow
+// crunch (row O3469), both a family's steps the map sets on the first entry key (game-plan/sound/coverage.tsv,
+// "Drowned Colossus (LA3) with stone wade at entry key 1 (line 18) ..." and "Giant Frost Draugr (LA5) with
+// heavy snow crunch at entry key 1 (line 175)"; game-plan/SOUND.md, the table of the families, names the
+// two under the steps of the Mire and of the Frostpeak snow). They are held as the eight are, by the list TWO.
+// PICK: the cue of each is typed by its id, as PICK 1 has it. To undo: the list TWO.
+//
 // NOT HELD: that the sound is heard, its loudness or its end; the later keys of these cards (the Marshal of
 // Ruin's banner shaft at key 2, the Eye-Wheel's two at key 2); a pair whose key is not the first (the
 // Drowned Bell-Captain, the Hollow Herald: they stay in the sound owner's list).
@@ -70,6 +78,14 @@ const EIGHT: readonly { card: string; cue: string }[] = [
   { card: 'Giant Brazen Eye-Wheel', cue: 'B415' },
 ];
 
+/** The two more of the bosses builder's own bodies (rows O3379, O3469): the same reading, the same typing. */
+const TWO: readonly { card: string; cue: string }[] = [
+  { card: 'Drowned Colossus', cue: 'B447' },
+  { card: 'Giant Frost Draugr', cue: 'B449' },
+];
+/** Every pair held. */
+const HELD: readonly { card: string; cue: string }[] = [...EIGHT, ...TWO];
+
 const PLAN = join(__dirname, '..', '..', '..', 'game-plan');
 const BOSSES = readFileSync(join(PLAN, 'ENEMIES-bosses.md'), 'utf8');
 /** The map of the shared entry sound: the first field of each of its lines. */
@@ -95,13 +111,13 @@ interface Where {
   /** PICK 2: the ticks of the entry of its body in its land. */
   entry: number;
 }
-/** Every fight of every land's levels whose card is one of the eight. */
+/** Every fight of every land's levels whose card is one of the pairs held. */
 const FIGHTS: Where[] = data.tables.levels.flatMap((land) => {
   const kit = kitOf(data, land.number);
   return land.levels.flatMap((row) => {
     const level = levelId({ land: land.number, level: row.level });
     return data.level(level).fights.flatMap((f, fight): Where[] => {
-      if (!EIGHT.some((p) => p.card === f.card)) return [];
+      if (!HELD.some((p) => p.card === f.card)) return [];
       const r = f.row as { strongerForm?: boolean; giantOf?: string[]; role?: string };
       const entryS = kindOf(r) === 'giant' ? kit.giant.entryS : kit.breaker.entryS;
       return [{ code: String(land.code), level, fight, atS: f.atS, card: f.card, strong: r.strongerForm === true, entry: ticksOf(entryS) }];
@@ -122,14 +138,14 @@ function mapKeys(text: string): number[] {
   });
 }
 
-/** One of the eight: its card, its cue, its head on the map, and the keys the map sets a sound on for it. */
+/** One of the pairs held: its card, its cue, its head on the map, and the keys the map sets a sound on for it. */
 interface Pair {
   card: string;
   cue: string;
   head: string;
   keys: number[];
 }
-const PAIRS: Pair[] = EIGHT.map((p) => {
+const PAIRS: Pair[] = HELD.map((p) => {
   const code = FIGHTS.find((w) => w.card === p.card)?.code ?? '';
   const head = `${p.card} (${code})`;
   return { card: p.card, cue: p.cue, head, keys: MAP.filter((text) => text.startsWith(head) && text.includes(MAP_WORDS)).flatMap(mapKeys) };
@@ -190,7 +206,7 @@ const nameOf = (r: Ride): string => `${r.w.card} (${r.w.code})${r.w.strong ? ', 
 /** The ticks of an entry on which the cue was asked, each tick once. */
 const inEntry = (r: Ride): number[] => [...new Set(r.asked.filter((at) => at < r.w.entry))];
 
-describe('the plan\'s words of the eight pairs whose sound lies on the first entry key (O3489)', () => {
+describe('the plan\'s words of the pairs whose sound lies on the first entry key (the eight of O3489; the two of O3379 and O3469)', () => {
   it('(A) the map writes each card with a sound at its first entry key; the sound list holds the cue; each card has a fight', () => {
     expect(BOSSES).toContain(`Entry: each entry key is held \`boss_entry_key_s\` = ${KEY_S} s`);
     console.info(`[the first entry key holds the spawn line] ${PAIRS.map((p) => `${p.head}: ${p.cue}, the map's keys ${p.keys.join(', ')}`).join('; ')}; ${FIGHTS.length} fights`);
@@ -205,7 +221,7 @@ describe('the plan\'s words of the eight pairs whose sound lies on the first ent
   });
 });
 
-describe('the entries of the eight on the real loop', () => {
+describe('the entries of the pairs held, on the real loop', () => {
   it('(B) not idle: in every ride the ring locks, the body stands in the fight from that tick, and the entry is ridden through', () => {
     expect(RIDES.length).toBe(FIGHTS.length * BED_SEEDS.length);
     expect(RIDES.length).toBeGreaterThan(0);
