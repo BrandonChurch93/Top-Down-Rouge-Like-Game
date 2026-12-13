@@ -176,10 +176,14 @@ const BODYS: Wanted = (p) => p.once && p.attack !== RULE;
  * (Hazard.again)"): the knight of clauses (13) to (17). On these levels it is the pool a named elite leaves in
  * its wake (game-plan/ENEMIES-elites.md l.177, "Graze once per rider overlap"). Told by the contract's word
  * `once` alone, so that no name of a card is typed here; clause (13) prints the names it met.
+ * PICK (game-plan/ENEMIES-elites.md l.177 names the wake and its one Graze an overlap, and no word of the
+ * state that tells such a pool): it is told by the contract's `once`, false, and by nothing of its maker. A
+ * pick of this test's alone: it bounds what clauses (13) to (17) ask and moves no rule. To undo: name the
+ * makers' cards here and tell the pool by its attack.
  */
 const STAYS: Wanted = (p) => !p.once;
 
-/** The radius of his body that a hit is read at (GAME-PLAN-settings.md, `rider_hurt_radius_L`). */
+/** The radius of his body that a hit is read at (game-plan/BALANCE-feel.md l.188, `rider_hurt_radius_L`). */
 const HURT = settingNumber('rider_hurt_radius_L');
 
 /** How far his centre is from the middle of a round pool; null for a shape that is no circle. */
@@ -199,6 +203,11 @@ function standsIn(state: State, h: Hazard): boolean {
  * wide, so no step of his on that tick reaches it and the overlap he had with it, if any, is over (types.ts,
  * H3: "armed again when the rider has left it"). A reckoning of the test's that errs to the far side: a
  * knight nearer than that is said to be neither in it nor clear of it.
+ * PICK (game-plan/GAME-PLAN-exact-rules.md l.95, G2, "before it can harm again", and ENEMIES-elites.md l.177,
+ * "Graze once per rider overlap", do not say whether an overlap that began before his fall is the same
+ * overlap after his rise): clause (16) asks its hit only of a pool he was clear of after his rise, and of a
+ * pool he never left it asks none. A pick of this test's alone: it bounds what (16) asks and moves no rule.
+ * To undo: ask the hit of every pool of a fall that stays (drop the list `held` of staysHarm).
  */
 function clearOf(state: State, h: Hazard): boolean {
   const far = farOf(state, h);
