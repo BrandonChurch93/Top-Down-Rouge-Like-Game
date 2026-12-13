@@ -16,7 +16,7 @@ import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { Focus } from '../../src/app/inputs/intents';
 import { firstRideStart } from '../../src/sim/index';
-import { ROOMED } from '../../src/ui/binders/g2/banner-room';
+import { ROOMED, ROOMED_WHERE_BARE } from '../../src/ui/binders/g2/banner-room';
 import { OFFERS, SAYS } from '../../src/ui/binders/save_notices';
 import type { Control } from '../../src/ui/compose';
 import { words } from '../../src/ui/words';
@@ -221,14 +221,20 @@ describe('a view of Main under the save\'s banner: where it is laid the view los
         // (game-plan/GAME-PLAN-settings.md l.314: "matching visual layout ... into the content list or grid, then
         // into the primary action bar"), so of such a view the rows of the list are asked in the calm view's order
         // among themselves and the controls outside it likewise: every control still, each as live; and the rows of
-        // each list stand together among the view's controls, on whatever view is so formed. That the rows stand
-        // before the bar is asked of the Upgrades by tests/ui/binders/upgrades-room.test.ts, clause 7: a second view
-        // formed anew wants that clause of its own. A CLAUSE TURNED (pr238): before, the one order of the calm view
-        // was asked of every view.
+        // each list stand together among the view's controls. That the rows stand before the bar is asked of the
+        // Upgrades by tests/ui/binders/upgrades-room.test.ts, clause 7: a second view formed anew wants that clause
+        // of its own. A CLAUSE TURNED (pr238): before, the one order of the calm view was asked of every view.
+        // IT IS STILL ASKED OF EVERY VIEW THAT KEEPS IT, and of every view that holds each control in a list or in
+        // none as with no trouble. A list that only begins to scroll under the banner (the World Map's realm, which
+        // gives the banner its room so) gives its controls a list too, and such a view keeps the calm order: it is
+        // asked the whole of it (MEASURED Dec 13, 2026 by a made case: the wide World Map took the halves before
+        // this stood). The halves are for a view that keeps not the calm order and holds a control so changed, and
+        // its screen is then one the page composes anew in the room (`ROOMED_WHERE_BARE`, the page's own list).
         const was = controls(calm.core);
         const told = (list: readonly Control[]): string[] => list.map((c) => `${c.id} ${c.enabled}`);
         const rowed = new Set(own.filter((c) => c.list !== undefined).map((c) => c.id));
-        const formed = was.some((c) => (c.list !== undefined) !== rowed.has(c.id));
+        const formed = JSON.stringify(told(own)) !== JSON.stringify(told(was)) && was.some((c) => (c.list !== undefined) !== rowed.has(c.id));
+        if (formed) expect(ROOMED_WHERE_BARE as readonly string[], `${window} ${screen}: a view in another order than with no trouble is composed anew in the room`).toContain(screen);
         for (const inList of formed ? [true, false] : [null]) {
           const of = (list: readonly Control[]): Control[] => list.filter((c) => inList === null || rowed.has(c.id) === inList);
           expect(told(of(own)), `${window} ${screen}`).toEqual(told(of(was)));
