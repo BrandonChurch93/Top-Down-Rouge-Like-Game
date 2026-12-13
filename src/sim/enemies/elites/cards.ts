@@ -89,7 +89,9 @@ export interface Mark {
   /**
    * It asks its own way out on the tick it is laid, with the marks of its act that say the same, and is not
    * laid without one ("re-checking `EscapeGap` ...; if route check fails, the shockwave finishes cleanly
-   * without splinters", l.309); the card's first asking leaves it out.
+   * without splinters", l.309); the card's first asking leaves it out, of the way out and of the window
+   * (../play `askedOf`, `inFull`). Two say it: the Jarl's splinters and a veteran Countess's Closing Rim Echo
+   * (l.479, "a separately warned ... ring ... verifying `EscapeGap`"; the keeper's row O3108).
    */
   asks?: boolean;
   /**
@@ -1426,10 +1428,24 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // fade is the picture's.
     // PICK (l.479 "0.20 s after S1"; l.475 "S1 stops the silver armillary hoop ... as the 1.40 L marked disk
     // pulses"): S1 is the pulse, the strike's first tick, and the echo is laid that long after it. To undo: `lay`.
+    // THE ECHO HOLDS BACK ITSELF ALONE (the keeper's row O3108; the lead's el51 of Dec 11, 2026, 6:45 AM MT:
+    // "by the letter of l.479 the Closing Rim Echo is a tell of its own, 0.20 s after S1, and by behaviours l.37
+    // a tell whose form is not whole in the window does not begin: the ring holds back ITSELF ALONE, the disk
+    // plays on its own room (l.472); held back, she goes to her Recovery (l.476)"). The ring is "separately
+    // warned" and ends "verifying `EscapeGap` 2.1 L" (l.479): it asks for itself (`asks`), so the card's first
+    // asking, of the window and of the way out, reads the disk alone, and the ring is asked on the tick its own
+    // tell would begin: the window by ../play `hiddenLate`, the way out by ../play `tend`. Before this the ring
+    // was asked with the disk on the card's first tick, and where the ring alone lacked its room the Countess
+    // laid no Snare at all.
+    // PICK (l.479 says when the ring is locked and not when its room is read; ENEMIES-behaviours.md l.39 "delay
+    // the later attack, or cancel it before showing any mark or wind-up"): the ring is asked once, on the tick
+    // it would be laid, and a ring refused there is cancelled and not delayed: no mark of it is shown, the card
+    // goes on to its end and her Recovery is the card's own (l.476), as the Jarl's shockwave "finishes cleanly
+    // without splinters" (l.309). To undo: `asks` on the echo's mark.
     const t = trimOf(h);
     const echo: Mark[] = t ? [mark({
       // "0.14 s active Graze pulse clipped at walls" (l.479): the key, shadowed from the ring's own middle.
-      form: 'donut', cls: trimCls(h, t), clip: WALLS, from: 'strike', lay: ticks(t.n('trimAfter_s')), tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')),
+      form: 'donut', cls: trimCls(h, t), clip: WALLS, asks: true, from: 'strike', lay: ticks(t.n('trimAfter_s')), tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')),
       make: (l) => ({ shape: { kind: 'ring', x: l.ox + l.ux * n('ahead_L'), y: l.oy + l.uy * n('ahead_L'), rInner: t.n('trimInner_L'), rOuter: t.n('trimOuter_L') }, motion: STAND }),
     })] : [];
     add({
