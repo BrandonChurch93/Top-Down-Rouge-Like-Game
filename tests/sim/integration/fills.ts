@@ -40,6 +40,15 @@ export function newFillFacts(): FillFacts {
  */
 export const NO_END_FACT = 'a barrier with no end';
 
+/**
+ * The name, in `written`, of the ticks on which TWO barriers with no end of one maker (`ownerId`) and one
+ * kind (`what`) stood together (row O1991, "a second barrier where one should stand"; the keeper's PICK
+ * 1835 (1) of Dec 12, 2026). A count and no fault: how many of a kind a maker stands at once is its
+ * card's, and no word of the contract and no row of the data says it. A ride whose maker has one such
+ * thing by the plan reads the count as none (no-end-ride.ts). barrier-two-of-one.test.ts holds the count.
+ */
+export const TWO_OF_ONE_FACT = 'two barriers with no end of one maker and one kind';
+
 const NEW_EVENTS: readonly string[] = CONTRACT_3_EVENTS;
 
 function whole(n: number): boolean {
@@ -146,6 +155,18 @@ export function fillFaults(events: readonly SimEvent[], state: State, worldTick:
   if (barriers.length > 0) {
     bump(facts.written, 'field.barriers');
     if (barriers.some((barrier) => barrier.until === Number.MAX_SAFE_INTEGER)) bump(facts.written, NO_END_FACT);
+    // TWO_OF_ONE_FACT: a barrier with no end that names its maker and says its kind, beside another of the
+    // same maker and kind. One that names no maker is S2's own fault below; one that says no kind is not
+    // known for the same thing twice. To undo: these lines and the name above.
+    const kinds = new Set<string>();
+    let twice = false;
+    for (const barrier of barriers) {
+      if (barrier.until !== Number.MAX_SAFE_INTEGER || barrier.ownerId === undefined || barrier.what === undefined) continue;
+      const kind = `${barrier.ownerId} ${barrier.what}`;
+      if (kinds.has(kind)) twice = true;
+      kinds.add(kind);
+    }
+    if (twice) bump(facts.written, TWO_OF_ONE_FACT);
     const ids = new Set<number>();
     for (const barrier of barriers) {
       if (barrier.class !== 'barrier') faults.push(`the barrier ${barrier.id} is of the class ${String(barrier.class)}`);

@@ -17,14 +17,19 @@
 // the maker left the field within the ride; a barrier with no end stood on a tick of the ride (the watch's
 // own count, NO_END_FACT of fills.ts: without it the ride would ask nothing of S2); the bed's guards find
 // no fault at any tick, S2 among them.
+// AND, where the plan gives the maker ONE such thing (the caller says so, with the plan's line): no tick of
+// the ride saw two barriers with no end of one maker and one kind stand together (the watch's count,
+// TWO_OF_ONE_FACT of fills.ts; row O1991, "a second barrier where one should stand", the keeper's PICK
+// 1835 (1) of Dec 12, 2026). Not asked of a maker whose card gives it many (the mirrors).
 // NOT HELD: the other levels of the same maker and its stronger form; the second seed; the data's own
-// start of the view; a ride that is not kept alive; a second barrier where one should stand.
+// start of the view; a ride that is not kept alive; a second barrier where one should stand for a maker
+// of many.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { NO_TICK, ZOOM_NONE, levelId, ticksOf } from '../../../src/sim/index';
 import type { LevelId, RunStart } from '../../../src/sim/index';
 import { BED_SEEDS, FightRider, bedRun, data, start } from './bed';
 import type { BedRun } from './bed';
-import { NO_END_FACT } from './fills';
+import { NO_END_FACT, TWO_OF_ONE_FACT } from './fills';
 import { BED_MS } from './limits';
 
 /** Counts of the tests, no number of the game. */
@@ -49,9 +54,9 @@ function firstLevelOf(card: string): { id: LevelId; fight: number } | null {
 
 /**
  * The tests of the fighter's ride of the first level where the body of the card `card` fights: a maker of a
- * barrier with no end.
+ * barrier with no end. `one`: the plan gives this maker one such thing, never two at once.
  */
-export function noEndRide(card: string): void {
+export function noEndRide(card: string, one = false): void {
   const at = firstLevelOf(card);
   if (at === null) throw new Error(`no level of the data holds a fight of the card ${card}`);
   const { id, fight } = at;
@@ -64,7 +69,7 @@ export function noEndRide(card: string): void {
 
     beforeAll(() => {
       run = bedRun(`the fighter on ${id}, where ${card} fights, seed ${SEED}, a view of 1`, SEED, new FightRider(), { start: START, capSteps: cap });
-      console.log(`  the fighter on ${id} (${card}, the fight ${fight} of ${level.fights.length}): ${run.steps} steps of a cap of ${cap}, the end ${run.file.end?.route ?? 'none'} on the world's tick ${run.file.end?.tick ?? 'none'}; kills on ${run.facts.boss.killTicks.join(', ') || 'none'}; a barrier with no end stood on ${run.facts.fills.written[NO_END_FACT] ?? NONE} ticks; ${run.faultCount} faults of the bed`);
+      console.log(`  the fighter on ${id} (${card}, the fight ${fight} of ${level.fights.length}): ${run.steps} steps of a cap of ${cap}, the end ${run.file.end?.route ?? 'none'} on the world's tick ${run.file.end?.tick ?? 'none'}; kills on ${run.facts.boss.killTicks.join(', ') || 'none'}; a barrier with no end stood on ${run.facts.fills.written[NO_END_FACT] ?? NONE} ticks, two of one maker and one kind on ${run.facts.fills.written[TWO_OF_ONE_FACT] ?? NONE}; ${run.faultCount} faults of the bed`);
     }, BED_MS);
 
     it('the ride ends by a Clear before the cap', () => {
@@ -82,6 +87,13 @@ export function noEndRide(card: string): void {
     it('a barrier with no end stood on a tick of the ride: the guard S2 had a thing to watch', () => {
       expect(run.facts.fills.written[NO_END_FACT] ?? NONE).toBeGreaterThan(NONE);
     });
+
+    // A plain `if`, no skipped place: a maker of many has no such test at all.
+    if (one) {
+      it(`no tick of the ride saw two barriers with no end of one maker and one kind: ${card} has one`, () => {
+        expect(run.facts.fills.written[TWO_OF_ONE_FACT] ?? NONE).toBe(NONE);
+      });
+    }
 
     it('the bed\'s guards find no fault at any tick of the ride, S2 among them', () => {
       expect(run.faults, `${id}: ${run.faultCount} faults`).toEqual([]);
