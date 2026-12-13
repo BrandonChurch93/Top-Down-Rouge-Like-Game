@@ -267,4 +267,11 @@ describe('the reveal painting of Mount won for land 1, one working take laid by 
     expect(words.title).toMatch(/NOT APPROVED/);
     expect(words.faults.length).toBeGreaterThan(0);
   });
+
+  // The prober's word of Dec 12, 2026, 9:46 PM MT, on floor reader 2's naming: "turn those lines into a stop that
+  // removes nothing". A run that gives the sheet another name stops; the former sheet is taken out by a hand, on a line.
+  it('the script removes no file', () => {
+    const script = read(`${AT}/reveal.py`).toString('utf8');
+    expect(script).not.toMatch(/os\.remove|os\.unlink|rmtree|os\.rmdir/);
+  });
 });
