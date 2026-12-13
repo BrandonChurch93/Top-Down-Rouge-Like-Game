@@ -8,6 +8,75 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 12:08 PM MT, ROW O3758: THE HALF-FROZEN PACK'S RECORD: ITS WINDOWS AND ITS SEED HELD TO THE HOUSE'S, NOT BY NAME ALONE (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: cac7dde6977346452b29b33ec9c00525a0b294b8 (row O3756 and its entry, below) was
+pushed at 12:02:34 to 12:02:37 PM MT (my clock) to agent/world-bodies-o1607 (6ddd432a to cac7dde6, MEASURED by
+ls-remote before and after in the script's print, the AFTER line read by me against the sha) on K1's YES by
+name (11:59:17 by his clock) and floor reader 2's own line (12:02:06 by his clock); K1 read it back at
+12:03:19 PM by his clock. The lead has it as bod267, the keeper by its full sha.
+
+SLIPS, mine, three, nothing undone; each told as said:
+1. THE COUNT OF THE CASES. My looked-for, written before the first ride, said "4 of 4, the file has four
+   cases". The file has SIX: I counted from a part print and not from the whole file, which I had read whole
+   before I named the find. The old text's ride (6 of 6) showed it: a read not as written, so a STOP, told to K1 first
+   (12:03:30 PM, my clock) and to floor reader 2 (12:03:46 PM); the looked-for written anew with the true
+   counts and read by him before any other call; the old text's ride stands and was not made again. Floor
+   reader 2 said his own miss beside mine (12:04:25 by his clock): he had passed the four without counting.
+   WHAT I DO NOW: the cases of a file are counted by a search of the whole file before a count is written.
+2. THE NEW TEXT LAID TOO SOON. In the call that printed the old text's row I laid the new text by cp before
+   I had read the row against the looked-for. It is my own file and K1 let it lie (12:04:01 by his clock);
+   but a row is read against its looked-for in a step of its own before the next thing is laid.
+3. A WRAPPER LINE THAT COUNTED THE WRONG FILE. Around the type check's script my call wrote a second line,
+   "lines 1": it counted the lines of the file that held the script's own print (one line, the script's),
+   not the compiler's print, which held none (0 lines, 0 bytes; the script's own line reads "lines 0").
+   It went to floor reader 2 in the list of the rows' lines and stood against the message's "0 lines": his
+   line against (12:07:04 by his clock), NOT CLEARED until I sent him the print itself and the list with the
+   script's own line in its place. The message was right and no byte of it was turned. The compiler's count
+   is read from the script's own line and I write no second count beside it.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+ROW O3758 (12:01 PM by his clock): tests/world/bodies/ice-half.test.ts, read whole (l.1 to l.99). The record
+assets-src/body-ice/proof/half-measures.json was held to the order's two windows by their NAMES alone (the
+keys 'wide' and 'phoneUpright'); its own width, height and seed stood in the file's type and were read by no
+line: a record made at other sizes or on another seed passed.
+THE CURE, a test alone, two new expects and the const they read: l.27 reads config/showcase.json by name (as
+hold-end.test.ts reads its windows; no size and no seed is typed); l.60, each window's width and height are
+the house's for that name; l.61, each window's seed is the house's. No source of the game, no record and no
+file of another seat is turned; config/showcase.json is read, never bent.
+
+THE COMMIT: 04bff5151161c7b47d52b5692cbb0f5b94a80385 over cac7dde6, one path, 5 lines in and none out, no expect
+out; the texts, the bent copies, the runner and both looked-for texts read by floor reader 2 (12:01:21 by his
+clock, in part, as he said himself; whole at 12:04:25, before calls 2 to 5), the message and the staged list
+CLEARED by him (12:08:22 by his clock) after one line against was lifted (slip 3); his PASS of the commit is
+asked with this entry.
+
+MEASURED, Dec 13, 2026, MT (my clock), the file ONE call alone each time, niced, --fsModuleCache=false, node 0
+before each, free room 3,716 MB throughout; five calls, each once:
+- OLD, the text as it lay (603e10ff…): 6 of 6 (12:03:14 to 12:03:15 PM).
+- GREEN, the new text (5d97983f…): 6 of 6 (12:04:54 to 12:04:55 PM).
+- TWO CONTROLS, each a copy of the RECORD with ONE number turned: the record, NOT the code. It is a made file
+  of this seat (made by assets-src/body-ice/half-proof.py); the copy was laid over by cp for the one ride and
+  laid back by its sum (731e46cb…) in the same step, never staged, the record not made anew; K1's yes on such
+  a control came through floor reader 2 (11:59:48 by K1's clock). Each RED in one clause, ONE AssertionError
+  and no other kind of error, 1 failed and 5 passed, at the line written before its ride and at no other:
+  cA (l.17 of the record, the wide window's width one more) at l.60, "wide: expected [ 1921, 1080 ] to deeply
+  equal [ 1920, 1080 ]" (12:05:17 to 12:05:18 PM); cB (l.178 of the record, the upright phone's seed one
+  more) at l.61 (12:05:31 to 12:05:32 PM). The status read by me before and after each: the test file alone.
+- The type check once, alone, after the last turn: exit 0, 0 lines (12:05:45 to 12:06:00 PM).
+NOT SEEN RED, of the two new expects: the height (either window); the wide window's seed; the upright phone's
+width. They stand in the clauses the controls made red and were turned by no control.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and
+held.test.ts (bod235); the controls on the OLD text (that the old text passes them is STATED by reading).
+ONE THING SEEN: the tool's notice of stopped background processes came on a step of reads alone before the
+first control (sums, free room, the count of node, the status; all printed whole). No ride and no git was
+ended by it; node 0 and git 0 after. Said to K1 and floor reader 2 in the end line.
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): NOTHING IS LAID and no test of it is
+committed before the lead's word on the effects painter's sheet. Not come by this entry. The effects painter
+asked a read of me (11:59:54 by his clock): which stored ride brings the Ironclad Captain. Answered: UNKNOWN to
+me; STATED from this file's older entries, he is LA1.1's first elite slot, due at the first of elite_times_s.
+
 ## Dec 13, 2026, 11:55 AM MT, ROW O3756: A LONG HOLD'S END: AN ORDINARY FREEZE UNDER REDUCE MOTION, AND THE ICE'S PIECES COUNTED THERE (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
 
 BEFORE THIS ROW, owed to this file: 6ddd432a72924b9b13590c3a14a9bd4b6d7c2ccd (row O3753, the entry below) was
