@@ -4755,6 +4755,7 @@ function keepMarks(state: State, fight: BossFight, own: BossOwn): void {
  * no end: its `until` is the tick its inherited slot closes.
  * A role's bag carries its card's code (role.ts, LoopOwn.card): the frame reads it, and '' where its builder
  * writes none. A role's bag may say a pose of its own (LoopOwn.pose): the fight shows it in the phase's place.
+ * Where the bag says that pose's end too (LoopOwn.poseUntil), the act's `until` is that end while the pose stands (O3560).
  */
 function showFight(state: State, ctx: Ctx, fight: BossFight): void {
   const own = bossOwn(fight);

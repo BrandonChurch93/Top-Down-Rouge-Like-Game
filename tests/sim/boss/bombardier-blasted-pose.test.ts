@@ -146,5 +146,10 @@ describe('the word of the Bombardier\'s own blast on the real loop (O1558; ENEMI
     expect(seen.said).toBeGreaterThan(0);
     // And a stand that is no stun of its own blast, which says the phase.
     expect(seen.beats).toBeGreaterThan(0);
+    // And a hunt of Hold Still whose end is another tick than its phase's (the row O3560; asked by floor
+    // reader 9 on Dec 13, 2026, 2:44 AM MT: the ticks of a hunt were printed and nothing was asked of their
+    // count): met, or the lines of the act's end above ask nothing of a pose with an end of its own.
+    expect(seen.hunts).toBeGreaterThan(0);
+    expect(seen.ends).toBeGreaterThan(0);
   }, REAL_RIDE_MS);
 });

@@ -101,6 +101,213 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3560 (R163), MOVER BY KIND: THE POWDER-BADGER'S FIGHT SAYS `lost` WHILE HE HUNTS THE RIDER, AND HIS ACT ENDS ON THE TICK THE KEG DROPS (WAY (A), THE LEAD'S pr272). A FAILING TEST FIRST. (4:11 AM MT, Dec 13, 2026)
+
+**The head.** Local name `agent/boss-o3560-lost`, three commits over origin's `agent/boss-2-rows` 39db74ac9448681a4cec7fa513b3e9b231da498e:
+the red 21641cf9ccafc8bfad1691ecc5614c11dad2cb30 (one new test file, no file of src), the cure
+c0486b9b699649ba896d325dc4fdaf7e9c97f5d2, and the commit that holds this record (the contract's clause, the
+test of the lead's condition (4), one comment line of the frame). No commit amended. It is NOT joined with
+main and NOT with the senders' head a0e2756e (below): the lead's br223 and pr268 (3), "a mover ... The two
+meet later on the data builders line for the renewal".
+
+**What was wrong (the giants' painter, kit/REQUESTS.md R163, Dec 5; MEASURED by him on his tree, Dec 13).**
+The card, game-plan/boss-cards/LA1-borderland-keep.md l.93 and l.94: a rider who has stood still for
+`badger.still_s` before a throw of the Keg Lob is lost; "No ring is drawn and no keg flies. It holds the lit
+keg, sniffing, until the fuse burns its paw: it yelps, drops the keg". The painter painted that hunt in keys
+of its own (src/world/bodies/big/badger.ts, the clip `hunt`, played under the word `lost`). No state of the
+game said the word: the bag said the Keg Lob's `tell` and `strike` through the hunt, so a player who stood
+still saw a throw. And once the word was said, the clip, which is keyed back from the item's `until`, ended
+on the TELL's end and sprang back, since the hunt outlasts the tell.
+
+**What the head does.**
+| file | whose | what |
+| --- | --- | --- |
+| src/sim/boss/role.ts (+12) | mine | `LoopOwn.poseUntil`: the tick the stretch of `pose` ends, where the role knows it. No rule reads it. |
+| src/sim/boss/bombardier.ts (+48, -6) | mine | the seam `BombardierSeams.pose` (a land's word while a tell or a strike runs); `sayPose` says it and its end; `poseEnd` (a PICK, below). |
+| src/sim/boss/bombardier-la1.ts (+11) | the weapons helper's, his YES BY PATH of 2:17 AM MT: "those two things and nothing else: the const LOST = 'lost' beside the cue names ... and the one answer pose(_state, fight) in the seams of holdStill() after `recovers`" | the word, from the tick he loses the rider until the keg drops. |
+| src/sim/boss/index.ts (+5, -2) | the boss builder's (J), his two YESES BY PATH (2:17:12 AM and 3:42:33 AM MT, the second quoted whole below) | showFight: the act's `until` is the pose's end where the bag says a pose AND its end, else the phase's; the comment over it; one line more in the head comment. `playingOf` is not turned. |
+| src/sim/contract/types.ts (5 comment lines for 5) | the contract builder's, his YES BY PATH of 2:50 AM MT, terms (a) to (d) | the clause of EnemyAct: "Where a boss's role says a pose with an end of its own (R163; boss/role.ts, LoopOwn.poseUntil), `state` and `since` stay the state's own and `until` alone is that pose's end while it stands." |
+| tests/sim/boss/bombardier-la1-lost-pose.test.ts (new) | mine | THE RED FIRST: the role with the Keep's signature, five tests. |
+| tests/sim/boss/pose-until.test.ts (new) | mine | the frame's line with a word of the test, four cases. |
+| tests/sim/boss/bombardier-la1-hunt-act.test.ts (new) | mine | the lead's condition (4): the frame and the Badger, every tick. |
+| tests/sim/boss/bombardier-blasted-pose.test.ts | mine | the real loop turned to the new truth; since this record's commit it asks that a hunt with an end of its own was met (floor reader 9's (3) of 2:44 AM). |
+
+**J's second yes, whole (3:42:33 AM MT).** "YES BY PATH, row O3560: src/sim/boss/index.ts, the head comment of
+showFight, ONE new comment line right after the line " * writes none. A role's bag may say a pose of its own
+(LoopOwn.pose): the fight shows it in the phase's place." (READ on my tree
+1e07191e8e8bc7cd082a9756e254cfaa90846120 at l.5050; your l.4757), letter for letter as you wrote it: * Where
+the bag says that pose's end too (LoopOwn.poseUntil), the act's `until` is that end while the pose stands
+(O3560). No line of code and no other line of the file by this yes; my yes of 2:17:12 AM for the line at the
+act stands beside it. You name the file in your hand-in as mine, turned by my yes (bb30). I lay nothing on
+showFight or its head comment meanwhile." His first yes I hold in my notes as the one line of showFight "as
+you wrote it" with the comment over it; its whole sentence is in his mail of 2:17:12 AM, not copied here:
+STATED.
+
+**THE LEAD'S WAY (A), pr272 of 2:47 AM MT, a working pick of his, with its undo.** "WHY (A): the act is written
+for the scenes enemy item (Contract 3); the pick that stands on main already reads since and until as those
+of the pose now running; the scene makes the items until from the act, so the painters clip runs with no new
+door." "UNDO: way (B), a field poseUntil beside pose on the fight, read by the scene." His five conditions:
+1. THE CLAUSE in types.ts: the contract builder's yes by path, 2:50 AM. His terms kept: (a) my five lines
+   l.726 to l.730 gave the md5 of his old5.txt, 5fe56dd8ee7071a96d15ee4a013efdde, before, and are his
+   new5.txt after, letter for letter (cmp 0, md5 97fd95708e9ba134bd4e1df67427a54d); (b) no line added or
+   removed (2,465 lines before and after; numstat 5 and 5); (c) no stop was owed; (d) no other line.
+2. THE LINE OF showFight: turned in the cure (c0486b9b) on J's first yes; the head comment's one line more on
+   his second, so that no written line stays untrue.
+3. THE SEARCH, below: no reader that draws a tell by its part played is reached under the pose. No STOP.
+4. THE TEST, below, its control red.
+5. A MOVER BY KIND (the fight's pose and the body's act are state): it rides with the movers; the stored rides
+   are made anew once (pb117). No stored ride and no MANIFEST is touched by these commits; none was measured.
+
+**CONDITION (3): WHO READS THE ACT'S `until` (ONE search, MEASURED on this tree by rg, 3:35 to 3:44 AM MT; the
+contract builder's list of 2:50 AM checked at the source, line numbers as on MY tree).** The frame writes the
+turned end on ONE body, the fight's own (`enemyById(state, fight.enemyId)`, showFight), and only while a
+role's bag says a pose and its end: today the Powder-Badger's `lost` alone (the one answer of the seam `pose`
+in src/sim/boss; `blasted` says no end, the Runner's three words none).
+- src/scenes/level/model.ts l.4994, `it.until = act.until`: REACHED. It is the reader the row is for. The
+  item's state there is the fight's pose (l.5014), `lost`, so no tell is drawn by its part played.
+- model.ts l.5008, `windShare(act.state, act.since, act.until, ...)`, the wind-up a stand-in shows by code (the
+  contract builder's "a reader that draws by the part played"): NOT REACHED. It stands under WIND_UP_FORMS
+  (kinds.ts l.1001: regular, elite, namedElite). HELD by tests/sim/boss/bombardier-la1-hunt-act.test.ts on
+  every tick of the hunt: the body's form is none of them.
+- model.ts l.5094 and l.5096, the item `swing` of a close strike: NOT REACHED. Under SWING_FORMS (kinds.ts
+  l.1159: regular). HELD by the same test.
+- model.ts l.7203, `barPoseRise` (asked at l.3111 and l.3120 by `barRise`, which is called at l.5171 alone):
+  NOT REACHED. l.5141 passes over every body whose bar stands at the top (`barAtTopShows`, kinds.ts l.1175).
+  HELD by the same test.
+- src/scenes/level/body-box.ts l.140: REACHED. The same item made anew for the body's box, with the fight's
+  pose as its state (l.144), as model.ts makes it. It draws nothing.
+- src/scenes/level/bodies.ts l.739 to l.741 (`did.until`, kept for the death) and model.ts l.4542 (the dead
+  item's `until` beside `diedIn`): REACHED if he dies in the hunt. The dead item then carries the living
+  item's word and its two ticks, as its comment asks ("so that its painter goes on from the picture the body
+  showed at the blow"): `lost`, no tell. My first pattern (`act.until`) did not find this one (the act is
+  named `did` there); a second search of every `.act` outside src/sim found it. NOT in the contract builder's list.
+- Readers of the act that read no `until`: gate-leaving.ts l.176, l.177; bodies.ts l.395, l.763, l.764,
+  l.799 to l.802; model.ts l.7033 (`winds`); src/ui/slots-thin.ts l.105; bots/levels-ride.ts l.425, l.430.
+- src/sound: no file reads a body's act. src/app, src/packs: `core.act` and `pages.act` are the app's own.
+- THE PAINTERS (src/world) read the ITEM's `until`. The Badger's: big/big.ts `posed`, l.490 on. A tell, a
+  strike or a recovery is drawn by its part played only where the item's state is one of them (l.492;
+  `extraTellOf`, l.447; badger.ts l.261 the throws, l.277 the barrel): under `lost` none is reached, and the
+  part's own clip `hunt` is played key by key to `until` (l.496 on; badger.ts l.239). That is the cure.
+- The dev pages and the measure tools (src/**/dev/**): they print or measure; none is in the game.
+- INSIDE src/sim, for the clause of the bare tell beat: index.ts l.4888, `playingOf`, hands the act's end to
+  beats.ts `sayAct` (l.311), which says it once, on the first tick of a tell of a card that lays no mark. The
+  word and its end never stand on that tick (bombardier.ts `poseEnd`: none while `tick <= own.from`). HELD by
+  bombardier-la1-lost-pose.test.ts l.176 and by the new test (l.119).
+- 17 ride tests of tests/sim/integration read the act's `until` (the contract builder's count, STATED; not
+  searched by me): they ride with the movers.
+- src/contracts/world.ts l.400, l.401 ("`stateSince` and `until`: the first tick of the body's `act` state and
+  the tick it ends") points at the act; the clause now stands at the act. Named to the contract builder in
+  one line; his file, not turned.
+
+**CONDITION (4): THE TEST, tests/sim/boss/bombardier-la1-hunt-act.test.ts.** The boss's own module on the
+boss's fixture (the roles' table as the game lays it), the Badger's first fight of land 1, a rider who rides
+through the first throw and stands before each later one. On EVERY tick from the role's first to the end of
+the singed paw's stand: while the fight's pose is `lost` the act's `until` is the tick the keg drops, its
+state and first tick the phase's (l.165, l.166); on every other tick the act's `until` is the phase's
+(l.129, l.130); no first tick of a tell carries the word (l.119); the ticks of the hunt are those from the
+loss to the last before the drop and no other (l.162); the case of the row, a hunt in a tell whose own end
+lies before the drop, is met (l.170, l.180).
+THE CONTROLS, on floor reader 9's lines of 3:44:07 AM and 3:46:17 AM, J's file turned in my tree by the editor and laid back
+by cp (cmp 0, md5 c611b2ca7d449085c233a4b834bc2503, the status as before), each ride one file alone:
+- l.4777 of index.ts as before the cure (`until: bag.until,`): bombardier-la1-hunt-act 1 failed of 1 at
+  l.165, "the throw 1, tick 300, the phase "tell": the act ends on the tick the keg drops, 357: expected 348
+  to be 357" (3:44:51 AM); pose-until 1 failed of 1 at l.65, "a pose with its end: the act ends with the
+  pose: expected 306 to be 486" (3:45:00 AM). Both green again after (3:45:14, 3:45:22 AM).
+- l.4777's last word turned to the phase's first tick (`: bag.from,`), so that a bag with NO pose's end is given
+  a wrong end: bombardier-la1-hunt-act 1 failed of 1 at l.129, "the throw 1, tick 241, the phase "windup", the
+  pose "windup": no such pose stands, the act ends with the phase: expected 240 to be 276" (3:47:14 AM); green
+  again after the laying back (3:47:26 AM).
+TEETH NOT SHOWN: l.119 (the first tick of a tell), l.123 to l.125 (the three readers of the scene: a control
+would turn kinds.ts, the scene builder's), l.162, l.170 and l.180; the turned expect l.180 of
+bombardier-la1-lost-pose.test.ts; the two new expects of bombardier-blasted-pose.test.ts.
+The test imports src/scenes/level/kinds into tests/sim/boss (MEASURED by rg: three other files of the folder
+import from src/scenes already, bombardier-la8.test.ts that same file): a seat with narrowed lines that rides the WHOLE of tests/sim/boss must hold that path
+(floor reader 9's (3) of 3:44 AM; said to the boss builder).
+
+**MEASURED** (each file alone, niced 15, the bin by its path, `--fsModuleCache=false`, nothing beside):
+- THE RED FIRST, on 21641cf9: bombardier-la1-lost-pose 3 failed of 5, at l.131 (the word through the hunt),
+  l.170 (the tick the keg drops), l.249 (the word before a Rise again); 2:18:57 AM.
+- On c0486b9b, 2:25:20 to 2:41:11 AM: bombardier-la1-lost-pose 5 of 5; pose-until 1 of 1;
+  bombardier-blasted-pose 1 of 1; bombardier 75 of 75; bombardier-la1 15 of 15; hold-still-reader 6 of 6;
+  roles-wired 42 of 42; entry-key-moments 34 of 34; and seven of the boss builder's nine: pose 11 of 11, beats
+  38 of 38, land-rule-ask 75 of 75, land-rule-real 2 of 2, giant-flanker 23 of 23, warlord-guards-turns 36 of
+  36, lords/lord-act 37 of 37.
+- On the tree of THIS commit (c0486b9b and its four paths of src and tests; the record is the fifth):
+  `tsc --noEmit` exit 0 (3:47:38 to 3:48:00 AM, after the last change of src); `node tools/skips.mjs --check`
+  exit 0 (183 places, 183 rows); bombardier-la1-hunt-act 1 of 1 (4:11:02 AM); bombardier-blasted-pose 1 of 1
+  (4:11:11 AM), its own line: "1555 ticks of the fight, 3 blasts of its own caught it ... 24 ticks of a hunt of
+  Hold Still, 24 of them with an end of its own".
+- THE WHOLE of tests/sim/boss on that tree (my rule br193), on K1's line of 3:49:25 AM, by his script, ONE try,
+  nothing beside it, 3:49:32 to 4:10:23 AM: Test Files 491 passed, 5 skipped (496); Tests 8285 passed, 12
+  expected fail, 157 skipped, 6 todo (8460); failed 0; vitest's Duration 1248.17 s; lowest free 2,413 MiB,
+  2,478 MiB after. The five skipped files are the measure files.
+
+**PICKS: 1, at its line.** src/sim/boss/bombardier.ts, `poseEnd`: LA1-borderland-keep.md l.94 names the end
+of the one word a land says today and no rule for a word's end; a land's word said in a tell or a strike
+ends when the attack's strike ends (in the tell of a Keg Lob whose later kegs were cancelled: the later of
+the tell's end and the last drawn ring's). To undo: give null there, and the act's end is the phase's as
+before. The lead's way (A) is his own working pick (above), not counted here.
+
+**What a player sees (one sheet).** In the Borderland Keep, both forms of the Powder-Badger: stop the horse
+for `badger.still_s` so that a LATER keg of a Keg Lob finds you standing. Before: the Badger went on through
+the poses of a throw though no keg flew, then yelped. Now, with the giants' painter's part: from the tick he
+loses you he holds the lit keg and hunts, ears swinging, the fuse burning down key by key, and the last key,
+the stub, stands on the tick the keg drops and he yelps. The rules do not change: the same ticks, the same
+opening, no blast. A rider lost at the FIRST throw sees no hunt: he loses him and drops the keg on one tick.
+A LOOK IS OWED (the lead's ld3o; br222's kind: with the round's sample): not looked at by me; the painter
+rides tests/world/bodies/big/badger-lost.test.ts (his) on this head.
+
+**NOT RUN.** The build; the page check; the stored rides (none measured: MOVER BY KIND until measured); any
+test outside tests/sim/boss; the painter's test; tests/sim/boss/giant-trot-clank.test.ts and
+giant-trot-clank-real.test.ts (two of the boss builder's nine: no path of this tree, VOID here).
+**The data set and MANIFEST: not moved.**
+
+## J2: O3532, THE ROLES' SENDERS OF SEVEN SOUNDS AT THEIR ENTRY KEYS: A HEAD OF ITS OWN, a0e2756e, ONE COMMIT OVER THE DATA BUILDER'S 906a834c. A MOVER, WITH THE RENEWAL. THIS SECTION IS THE RECORD OWED FOR IT (THE KEEPER'S ROW O3583). (4:11 AM MT, Dec 13, 2026)
+
+**The head.** `agent/boss-o3532-senders` = a0e2756e1cce55af1c61f7ce1fcf4d1e911168a9, ONE commit over the data builder's head 906a834c326cc8f8a58f8f6b92cba701da8a94f9 alone (the lead's pr268, the second road: no join on my seat). PASSED by floor reader 9 for K1 at 3:29:32 AM; pushed once on K1's line at 3:30 AM, read back by ls-remote. It is NOT under this report's own line: the two meet on the data builder's line for the renewal. This section is laid here, and not in that head, so that the report keeps one history.
+
+**What it holds.** The data of 906a834c names a line of the cue with its key for seven sounds the plan's map writes at an entry key of a role's card (game-plan/sound/coverage.tsv; game-plan/SOUND.md l.150). Each is said once under the cue's own id for its body, on the first tick of the key its row names, by the signature's seam `entry` (role.ts `entryKeyBegins`, beats.ts `sayMoment`). No number of the game is typed: the seven are ids of cues, each named with its row.
+
+| file | whose | the sound, its key |
+| --- | --- | --- |
+| src/sim/boss/runner.ts | mine | `sayEntryCoins`: the ONE place of the family's coin_spill (B430) at an entry key |
+| src/sim/boss/runner-la7.ts | SIGNS B's, mine to mend | the Hob says its coins by `sayEntryCoins`; nothing said differs |
+| src/sim/boss/runner-la1.ts | mine | the Fox: coin_spill key 1, boar_hoof_skid (B057) key 2 |
+| src/sim/boss/warlord-la1.ts | mine | the Warchief: warchief_stamp (B047) key 3 |
+| src/sim/boss/warlord-la6.ts | SIGNS B's, mine to mend | the Marshal: iron banner shaft slam (B262) key 2 |
+| src/sim/boss/runner-la8.ts | SIGNS B's, mine to mend | the Chariot: rail_clank (B403) key 4 |
+| src/sim/boss/bombardier-la8.ts | SIGNS B's, mine to mend | the Bearer: censer_swing_whoosh (B373) key 2 |
+| src/sim/boss/bombardier-la5.ts | SIGNS A's, her yes by path 2:46:27 AM | the Mortarman: stone mortar thump (B226) key 2 |
+
+Two test files of mine: tests/sim/boss/entry-key-sounds-ride.test.ts (six names leave its OWED list, R47 and R53; 9 stay) and tests/sim/boss/runner.test.ts (the coin spill's word is the one word of its cue that is no cue's id; a spill does not say the entry's word).
+
+**Why `sayEntryCoins` lies in runner.ts.** The Hob (land 7) and the Fox (land 1) both say the family's coins at an entry key. A cue is named at ONE place of the folder (tests/sim/boss/beats.test.ts, the one-place test), so the id moved from runner-la7.ts to the role's file and both signatures call it. No pick: the plan is not silent here.
+
+**MEASURED on the tree 7d8c69eaf44127737251de71467cad52ac031598** (each file alone, niced, the bin by its path, `--fsModuleCache=false`, exits read):
+- THE RED FIRST: tests/sim/boss/entry-key-moments.test.ts on the bare 906a834c, 2:43:12 AM: exit 1, 14 failed of 42. After the senders, 2:49:34 AM: 42 of 42.
+- tests/sound/owed.test.ts 133 of 133; pairing 9 of 9; pairing-anew 12 of 12; links 10 of 10.
+- tsc --noEmit exit 0 (2:58:51 AM); `node tools/skips.mjs --check` exit 0; tests/tools/skips.test.ts 17 of 17.
+- tests/sim/boss/beats.test.ts 38 of 38; entry-key-sounds-ride 20 passed and 9 expected fail of 29; runner 87 and 1 todo.
+- THE WHOLE of tests/sim/boss on K1's line of 3:03:51 AM, his script unchanged, once, nothing beside: 3:03:55 to 3:25:33 AM, exit 0; 487 files: 482 passed, 5 skipped (the five `*.measure.test.ts`, by their word); 8,260 tests passed, 9 expected fail, 157 skipped, 7 todo, 0 failed; lowest free 2,412 MiB.
+
+**Two reds on the way, cured inside the one commit.**
+1. entry-key-sounds-ride.test.ts, 2:51:45 AM, exit 1: six of its `it.fails` came true. Their names are out of OWED.
+2. runner.test.ts l.1469, 2:56:07 AM, exit 1, 1 of 88: "the moments of enemy_la1_fox_plunder_rider named /loses a fifth of its health/: expected [ 'coins', 'B430' ] to have a length of 1 but got 2". The data of 906a834c keys two words to the Fox for the coin cue. That the bare 906a834c is red there is STATED from reading (the helper reads the data alone); it was not ridden bare.
+
+**A fault found, not mine to cure (named to the lead, the keeper, the data builder).** THE CHARIOT: on this head B403 is asked TWICE in its entry: MEASURED by a probe copy of entry-key-sounds-ride.test.ts (ridden once, taken out, never committed): "B403 asked on [0 by ringLocked, 45 by bossBeat] of the entry, for tick 45 once". The sender asks it at its key; the sound's own road still asks it at the lock. A player hears the clank twice until the ask at the lock goes. Land 8: no first-ten fault. The test keeps the Chariot OWED for it.
+
+**What a player hears (one sheet).** In the entry of these seven fights, in both forms, one sound more at the key pose the card draws: the Fox's coins as it rides in and its boar's hooves skidding a quarter second later; the Warchief's banner pole stamped at his third pose; the Mortarman's mortar thumped down at his second; the Marshal's banner shaft slammed at his second; the Chariot's wheel dropping onto its rail at its fourth; the Bearer's censer swung at his second. Nothing else of a fight moves: no coin is spilled, no standard planted, no shell thrown, no rail entered by these.
+
+**TEETH NOT SHOWN.** The new clause of runner.test.ts (a spill never says the entry's word). Which 14 of entry-key-moments were red is in /tmp only.
+
+**NOT DONE.** The strike of the "sender" words of tests/sound/entry-keys.json (cm253): that file is no path of 906a834c or of this line. B447 stays out (the renewal). B020, B108, B363: the keeper's row O3543. B322: O3490.
+
+**NOT RUN.** The build, the page check, the stored rides, any test outside tests/sim/boss but the sound files and tests/tools/skips.test.ts named above. **A MOVER, with the renewal** (pb123): an entry says one moment more (the Fox two). The data set and MANIFEST: not touched by my commit.
+
+**PICKS: 0.**
+
+**Where it stands (the lead's lb240p (4) of 3:39 AM MT, STATED by him).** a0e2756e "enters list two as the last of (7) NOW; if list two is closed it rides the round after"; in the place of the sound owner's own line stand my measure of tests/sound/owed.test.ts (133 of 133), floor reader 9's PASSED of 3:29:32 AM and the owner's word of 3:35:46 AM. The Chariot's double ask is the sound owner's row O3582. This record was owed with the next commit of my own line (floor reader 9's (4) of 3:29:32 AM): it is this one; the head a0e2756e itself holds no record.
+
 ## J2: O3041, SWEEP 21 OF THE GIANT'S SET: 41 CHANGES, 38 CAUGHT, 3 STAND; ONE IS A HOLE AND IS NOW HELD BY A NEW TEST (THE WALLS' CLIP IN A BOSS'S WAY-OUT CHECK). A WRONG LINE OF SWEEP 20'S RECORD SET RIGHT: THE CATCHERS' NAMES. O577'S RULING NAMED AT THE EXPECT; A STALE TODO OUT
 
 Signed J2, Dec 13, 2026, clock read 2:06:07 AM MT. No file of `src` changed. Not a mover: test files, one

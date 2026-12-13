@@ -723,11 +723,11 @@ export const SHOWN_STATUSES = ['bleed', 'burn', 'chill', 'frozen', 'rot', 'shock
 export type ShownStatus = (typeof SHOWN_STATUSES)[number];
 
 /**
- * Contract 3 (E15; kit/REQUESTS.md, R7): what a body's attack card does now, for the scene's enemy item.
- * `state`: 'move' (no attack), then 'tell', 'strike', 'recover'; a card with several strikes reads tell,
- * strike, recover again with the same card. `since` is the first tick of that state and `until` the tick it
- * ends (the shifted one for a held body). `card` is the code Hazard.card holds. `dir` is the locked bearing
- * of the attack, a unit vector. A Burrower under the ground and a Flier aloft are poses (EnemyPose), not states.
+ * Contract 3 (E15; kit/REQUESTS.md, R7): what a body's attack card does now, for the scene's enemy item. `state`: 'move' (no attack), then 'tell',
+ * 'strike', 'recover'; a card with several strikes reads tell, strike, recover again with the same card. `since` is the first tick of that state
+ * and `until` the tick it ends (the shifted one for a held body). Where a boss's role says a pose with an end of its own (R163; boss/role.ts,
+ * LoopOwn.poseUntil), `state` and `since` stay the state's own and `until` alone is that pose's end while it stands. `card` is the code Hazard.card
+ * holds. `dir` is the locked bearing of the attack, a unit vector. A Burrower under the ground and a Flier aloft are poses (EnemyPose), not states.
  */
 export interface EnemyAct {
   state: 'move' | 'tell' | 'strike' | 'recover';
