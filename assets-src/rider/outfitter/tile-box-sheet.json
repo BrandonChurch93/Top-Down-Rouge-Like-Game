@@ -1,0 +1,45 @@
+{
+ "what": "THE OUTFITTER, EIGHTH PIECE: one box a tab. Every look of the armours', the dyes' and the horse cloths' tab that is cut stands on the one canvas of the fifth piece, and its tile's cut is one box of that canvas, the same for every look of its tab, taken from the look's own file at the file's pixels. WORKING LOOKS, NOT APPROVED, bound nowhere.",
+ "standing": "NOT APPROVED, a working laying and working cuts. By the lead's kp130 (1) of Dec 13, 2026, 5:51 AM MT a tile shows ONE BOX of the figure and the room shows the whole rider: one box a tab, the same for every look of that tab, cut from the one canvas, cut by the script, nothing painted, no take. The looks of the one canvas are rows of the approved list; every other look here is a cut of a Round picture that holds NO ROW of the approved list, a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved and named to Brandon in a status.",
+ "tabs": [
+  {
+   "tab": "armours",
+   "group": "Store and Outfitter / Armour",
+   "records": ["armours-unlisted.json"],
+   "shows": "the helm, its crest and the shoulders",
+   "box": [0.349, 0.0, 0.341, 0.456],
+   "aRow": 9,
+   "title": "THE OUTFITTER, EIGHTH PIECE, THE ARMOURS: every armour's tile shows ONE BOX of the one canvas, the helm and the shoulders, the same box for all. A WORKING SHEET, NOT APPROVED.",
+   "says": "WHAT IS SHOWN: for each of the four windows, first every armour's cut laid whole on its tile, as the sheets before this one laid it, then the same tiles with the tab's ONE BOX of the one canvas: the helm, its crest and the shoulders. The room over the plinth is not changed and shows the whole rider. The nine armours of the one canvas are rows of the approved list and keep their place there; the nine of Round 4 hold no row and are set on the canvas by this script, by their horses. Nothing is painted and no take is made: a tile's cut is its look's own pixels. Bound nowhere: on a tile the game draws a plain plate today.",
+   "ends": "LEFT: the tab's first look on the one canvas at the canvas's own pixels, the box in yellow. RIGHT: all the looks of the tab laid over one another there: what is sharp is alike in all, what is blurred differs.",
+   "faults": "(1) EMPTY OR UNFINISHED AREA, the gravest, on every tile in every window: the box is set by the tallest crest, so over most helms a third to a half of the tile is bare ground and the helm lies in the tile's lower half; on the computer's tile a helm is some 15 px high. (2) VISIBLE SEAM OR EDGE: the box's foot cuts every rider through the breastplate and the lance, and its left side cuts the cape and, on the armours with wide shoulders or a fur collar, the rear shoulder; a tile reads as a piece cut from a larger picture and not as a bust drawn for it. (3) DOES NOT MATCH from tile to tile: the looks are set by their horses and the riders sit and lean differently, so the helm does not stand at one spot: from tile to tile it moves by some tens of the canvas's pixels (the last picture shows it as the blur about the head), and the eye meets more than the look turning. (4) ONE THING READS AS ANOTHER, at the computer's tile: the red plume and the red cape are the same in most of the eighteen and lie in the same corner; a look with no tall crest (armour_raven_knight) is told by its helm's outline alone. NOT SEEN: the tiles in the page with its plates, names and prices; a tile owned, worn or locked.",
+   "file": "The armours' tiles as one box of the one canvas, the helm and the shoulders, before beside as cut, in the four windows at true size, a working sheet not approved"
+  },
+  {
+   "tab": "dyes",
+   "group": "Store and Outfitter / Dyes",
+   "records": ["dyes-colours.json", "dyes-finishes.json", "dyes-prize.json"],
+   "shows": "the rider from the helm's crown to the knee, where the plate is largest",
+   "box": [0.340, 0.188, 0.337, 0.452],
+   "aRow": 12,
+   "title": "THE OUTFITTER, EIGHTH PIECE, THE DYES: every dye's tile shows ONE BOX of the one canvas, the rider from the helm's crown to the knee, the same box for all. A WORKING SHEET, NOT APPROVED.",
+   "says": "WHAT IS SHOWN: for each of the four windows, first every dye's cut laid whole on its tile, as the sheets before this one laid it, then the same tiles with the tab's ONE BOX of the one canvas: the rider from the helm's crown to the knee, where the plate, the one thing a dye colours, is largest. The box is the painter's pick, by the lead's leave (kp130 (1): for a dye the box is yours to pick). The room over the plinth is not changed and shows the whole rider. The ten dyes of the one canvas are rows of the approved list and keep their place there; the thirteen of Round 4 hold no row and are set on the canvas by this script, by their horses. The three prize dyes wear the crimson cloak, as worn until Brandon's word; their matching cloaks stand on no tile. Nothing is painted and no take is made. Bound nowhere: on a tile the game draws a plain plate today.",
+   "ends": "LEFT: the tab's first look on the one canvas at the canvas's own pixels, the box in yellow. RIGHT: all the looks of the tab laid over one another there: what is sharp is alike in all, what is blurred differs.",
+   "faults": "(1) ONE THING READS AS ANOTHER, the gravest, less than when the cut lay whole and not gone: about half of every tile is still the same in all twenty-three, the red cape behind the rider, the red cloth and the brown horse under him, so a tile is half one picture; and the pale plates stand near one another on the computer's tile: Steel, Frost, Damascus steel and Weathered stone are told by a trim or a grain alone, Holy and Pale bone by a tone alone. (2) VISIBLE SEAM OR EDGE: the box's top cuts the plume, whose red stub over the helm reads as a stray mark; its foot cuts the rider below the knee; its sides cut the cape and the lance: a tile reads as a piece cut from a larger picture. (3) BLURRY WHERE IT SHOULD BE SHARP, the prize dyes on the computer's tile: the Galaxy dye's stars read as a speckle and not as stars; the Obsidian Ember's amber seams are seen, thin. (4) DOES NOT MATCH from tile to tile: the looks are set by their horses, so between the ten of the one canvas and the thirteen of Round 4 the rider's place moves by a few of the canvas's pixels. NOT SEEN: the tiles in the page with its plates, names and prices; a matching cloak on a tile.",
+   "file": "The dyes' tiles as one box of the one canvas, the rider from helm to knee, before beside as cut, in the four windows at true size, a working sheet not approved"
+  },
+  {
+   "tab": "horse-cloth",
+   "group": "Store and Outfitter / Horse Cloth",
+   "records": ["horse-cloth.json"],
+   "shows": "the flank: the cloth's rear panel, its emblem and its hem",
+   "box": [0.286, 0.458, 0.262, 0.352],
+   "aRow": 6,
+   "title": "THE OUTFITTER, EIGHTH PIECE, THE HORSE CLOTHS: every cloth's tile shows ONE BOX of the one canvas, the flank, the same box for all. A WORKING SHEET, NOT APPROVED.",
+   "says": "WHAT IS SHOWN: for each of the four windows, first every cloth's cut laid whole on its tile, as the sheet before this one laid it, then the same tiles with the tab's ONE BOX of the one canvas: the flank, with the cloth's rear panel, its emblem and its hem. The room over the plinth is not changed and shows the whole rider. All six cloths are figures of one Round picture, CO8, which holds no row of the approved list; they are set on the canvas by this script, by their horses, at their files' own size. The box is not smaller than the largest tile's side: a cut at its file's own size is laid whole and never larger than its file. Nothing is painted and no take is made. Bound nowhere: on a tile the game draws a plain plate today.",
+   "ends": "LEFT: the tab's first look on the one canvas at the canvas's own pixels, the box in yellow. RIGHT: all the looks of the tab laid over one another there: what is sharp is alike in all, what is blurred differs.",
+   "faults": "(1) ONE THING READS AS ANOTHER, the gravest, on every tile in every window: the rider's plated leg and the saddle's skirt stand in the middle of the tile and hide a third of the cloth, so a tile reads as a greave before it reads as a cloth; the leg is the same in all six. (2) VISIBLE SEAM OR EDGE: the box cuts the leg at the thigh; the corner of the crimson cape lies in the tile's top left as a red shape of nothing; the cloth's front panel is cut by the tile's right edge. (3) EMPTY OR UNFINISHED AREA: the foot of the tile is the horse's belly and forelegs, brown on this tab's brown ground, held by their dark outline alone. (4) DOES NOT MATCH from tile to tile, in what is shown: horse_cloth_crimson_sunbursts shows its emblem on the rear panel; the other five show a band of their pattern over the hem and a plain field above it. NOT SEEN: the tiles in the page with its plates, names and prices.",
+   "file": "The horse cloths' tiles as one box of the one canvas, the flank, before beside as cut, in the four windows at true size, a working sheet not approved"
+  }
+ ]
+}
