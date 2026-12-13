@@ -25,6 +25,16 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 REL = os.path.relpath(HERE, ROOT)
@@ -234,12 +244,12 @@ def main():
     out = os.path.join(HERE, 'proof'); os.makedirs(out, exist_ok=True)
     for old in os.listdir(out):
         if old.startswith(WHAT):
-            os.remove(os.path.join(out, old))
+            _removes_nothing(os.path.join(out, old))
     name = f'{WHAT} - {sheet.width}x{sheet.height}.jpg'
     sheet.save(os.path.join(out, name), quality=pick['quality'])
     size = os.path.getsize(os.path.join(out, name))
     if size > pick['most']:
-        os.remove(os.path.join(out, name)); stop(f"{name}: {size} B is over the proof's limit")
+        _removes_nothing(os.path.join(out, name)); stop(f"{name}: {size} B is over the proof's limit")
     record = {
         'before': pick['before'], 'paintIsCoverOver': paint_over, 'pxPerL': wide,
         'coin': {'frame': coins['frame'], 'edge': coins['edge'], 'anchor': coins['anchor'], 'laidAt': 'the nearest whole px of the canvas',

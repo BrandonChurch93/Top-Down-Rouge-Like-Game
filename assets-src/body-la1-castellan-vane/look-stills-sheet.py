@@ -48,6 +48,22 @@ import glob, importlib.util, io, json, os, shutil, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
+def _removes_nothing_by_git(*words):
+    """THIS SCRIPT TURNS NO FILE OF THE TREE BY GIT (the prober's rules of the seats; the lead's knp10 (2)): where it
+    called git to lay files back, it now stops and names the call. A COARSE STOP: turned finer when it is next needed."""
+    raise SystemExit('this script turns no file by git: it would have called git ' + ' '.join(str(w) for w in words[:3]) + ' ...; that is done by hand, by the seat\'s keeper\'s word')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 REL = os.path.relpath(HERE, ROOT)
@@ -118,7 +134,7 @@ def lay():
     trial = said(); was = trial['was']
     if differ(): stop(f'the folder differs from HEAD before it is laid: {differ()[:5]}')
     if cured(was) != named(trial): stop(f'the clips name {named(trial)}; git names {cured(was)}')
-    git('restore', f'--source={was}', '--worktree', '--', *[f'{REL}/{m}' for m in MADE])
+    _removes_nothing_by_git('restore', f'--source={was}', '--worktree', '--', *[f'{REL}/{m}' for m in MADE])
     moved = sorted(os.path.basename(p)[:-4] for p in differ() if p.startswith(f'{REL}/keys/') and p.endswith('.png'))
     if moved != named(trial): stop(f'laid, the keys that differ from HEAD are {moved}')
     keep = os.path.join(ROOT, STILLS, 'frames-was'); os.makedirs(keep, exist_ok=True)
@@ -127,7 +143,7 @@ def lay():
 
 
 def back():
-    git('restore', '--source=HEAD', '--worktree', '--', *[f'{REL}/{m}' for m in MADE])
+    _removes_nothing_by_git('restore', '--source=HEAD', '--worktree', '--', *[f'{REL}/{m}' for m in MADE])
     if differ(): stop(f'the folder still differs from HEAD: {differ()[:5]}')
     print('back: nothing of keys.json, keys/, edge/, flash/, part.json, marks.json differs from HEAD')
 
@@ -164,7 +180,7 @@ def main(which='look'):
     out = os.path.join(HERE, 'proof'); os.makedirs(out, exist_ok=True)
     # the sheets this set laid before go; a set of the open recovery removes its own windows' alone (the sets share the name's beginning)
     for begin in ([name_of] if not gasp else [f'{name_of}, {w}' for w in WIN.values()]):
-        for old in glob.glob(os.path.join(out, glob.escape(begin) + '*')): os.remove(old)
+        for old in glob.glob(os.path.join(out, glob.escape(begin) + '*')): _removes_nothing(old)
     record = dict(made_by='look-stills-sheet.py' + ('' if which == 'look' else ' ' + which), stillsBy=the['by'], clipsOf=the['clips'], was=was_rev, tree=tree, cured=cut_keys if not gasp else named(clipset), notStilled={}, windows={}, sheets=[])
 
     def save(sheet):

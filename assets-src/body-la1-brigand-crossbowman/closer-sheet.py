@@ -26,6 +26,16 @@ import hashlib, importlib.util, io, json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 spec = importlib.util.spec_from_file_location('look_sheet', os.path.join(HERE, 'look-sheet.py'))
@@ -151,7 +161,7 @@ def main():
         os.makedirs(folder, exist_ok=True)
         for old in os.listdir(folder):
             if old.startswith(f'Dusk Knight - {sheet["what"]} - '):
-                os.remove(os.path.join(folder, old))
+                _removes_nothing(os.path.join(folder, old))
         open(os.path.join(folder, name), 'wb').write(buf.getvalue())
         rec.update({'file': name, 'bytes': buf.tell(), 'sha256': hashlib.sha256(buf.getvalue()).hexdigest(), 'sideL': SIDE_L, 'upL': UP_L, 'downL': DOWN_L, 'big': BIG, 'quality': LS.QUALITY, 'head': words['head']})
         with open(os.path.join(folder, 'closer-sheet.json'), 'w') as o:

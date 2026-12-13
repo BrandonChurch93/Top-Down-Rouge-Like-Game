@@ -15,6 +15,16 @@ under `most` bytes and the sheet under the proof's limit.
 import json, os, subprocess, sys, tempfile, shutil
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..'))
 HERE = os.path.join(ROOT, 'assets-src/mount-destrier')
 CUTS = os.path.join(ROOT, 'out/work/rider/sweep-film/cuts')
@@ -132,7 +142,7 @@ y += 4
 for line in sprobe_lines: d.text((M, y), line, font=font(11), fill=DIM); y += 14
 sname = f"Dusk Knight - Holy stage 3, the sweep's beat AS BUILT beside ONE OFFER, at rest and whole, upright phone - {SW}x{SH}.jpg"
 for old in os.listdir(os.path.join(HERE, 'proof')):
-    if old.startswith("Dusk Knight - Holy stage 3, the sweep's beat AS BUILT beside ONE OFFER"): os.remove(os.path.join(HERE, 'proof', old))
+    if old.startswith("Dusk Knight - Holy stage 3, the sweep's beat AS BUILT beside ONE OFFER"): _removes_nothing(os.path.join(HERE, 'proof', old))
 sheet.save(os.path.join(HERE, 'proof', sname), quality=92)
 sbytes = os.path.getsize(os.path.join(HERE, 'proof', sname))
 if sbytes >= PROOF_MOST: sys.exit(f'the sheet is {sbytes} bytes')

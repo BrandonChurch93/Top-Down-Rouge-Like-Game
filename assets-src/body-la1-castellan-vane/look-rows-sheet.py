@@ -32,6 +32,16 @@ import glob, importlib.util, io, json, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 _s = importlib.util.spec_from_file_location('look_sheet', os.path.join(ROOT, 'assets-src/body-la1-warhorn-herald/look-sheet.py'))
@@ -240,10 +250,10 @@ def main():
     out = os.path.join(HERE, 'proof'); os.makedirs(out, exist_ok=True)
     what = "Castellan Vane Phase III, the thrust's tell 1 slid to its old boots and the open recovery's black horn taken out, as it was and as cut, wide window at 100 and 300 percent"
     name = f"Dusk Knight - {what} - {wide}x{high}.jpg"
-    for old in glob.glob(os.path.join(out, f"Dusk Knight - {what} - *")): os.remove(old)
+    for old in glob.glob(os.path.join(out, f"Dusk Knight - {what} - *")): _removes_nothing(old)
     s.save(os.path.join(out, name), quality=LS.QUALITY, optimize=True, progressive=True)
     size = os.path.getsize(os.path.join(out, name))
-    if size > LS.MOST: os.remove(os.path.join(out, name)); stop(f'{name} is over the proof\'s limit ({size} B)')
+    if size > LS.MOST: _removes_nothing(os.path.join(out, name)); stop(f'{name} is over the proof\'s limit ({size} B)')
     rec = dict(made_by='look-rows-sheet.py', was=WAS, tree=tree, window='wide', pxPerL=per, keyToGame=round(f, 3), ground=list(GROUND),
                boots=dict(what='columns the key\'s lowest rows stand off the boots of the key before its head was retaken, as it was and as cut; the test holds the cut', rows=rows, keys=boots),
                slid=slid, takenOutPx={n: index[n]['takenOutPx'] for n in taken}, changed=changed, gameStills='NOT RUN: they wait for the pack', sheet=dict(file=name, bytes=size))

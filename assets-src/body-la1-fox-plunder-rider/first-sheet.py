@@ -21,6 +21,16 @@ import glob, importlib.util, json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 spec = importlib.util.spec_from_file_location('look_sheet', os.path.join(ROOT, 'assets-src/body-la1-warhorn-herald/look-sheet.py'))
@@ -144,7 +154,7 @@ def main():
         what3 = look['allWhat'].format(window=fl['short'])
         name3 = f"Dusk Knight - {what3} on main {main_sha} - {s3.width}x{s3.height}.jpg"
         os.makedirs(os.path.join(HERE, 'proof'), exist_ok=True)
-        for old in glob.glob(os.path.join(HERE, 'proof', f"Dusk Knight - {what3} on main *")): os.remove(old)
+        for old in glob.glob(os.path.join(HERE, 'proof', f"Dusk Knight - {what3} on main *")): _removes_nothing(old)
         s3.save(os.path.join(HERE, 'proof', name3), quality=LS.QUALITY)
         if os.path.getsize(os.path.join(HERE, 'proof', name3)) > LS.MOST: stop(f'{name3} is over the proof\'s limit')
         wrec['allSheet'] = dict(file=name3, bytes=os.path.getsize(os.path.join(HERE, 'proof', name3)))
@@ -173,7 +183,7 @@ def main():
     for l in foot: d.text((M, y), l, font=f_s, fill=(210, 210, 210)); y += 20
     out = os.path.join(HERE, 'proof'); os.makedirs(out, exist_ok=True)
     name = f"Dusk Knight - {look['what']} on main {main_sha} - {wide}x{high}.jpg"
-    for old in glob.glob(os.path.join(out, f"Dusk Knight - {look['what']} on main *")): os.remove(old)
+    for old in glob.glob(os.path.join(out, f"Dusk Knight - {look['what']} on main *")): _removes_nothing(old)
     s.save(os.path.join(out, name), quality=LS.QUALITY)
     size = os.path.getsize(os.path.join(out, name))
     if size > LS.MOST: stop(f'{name}: {size} B is over the proof\'s limit')
@@ -189,7 +199,7 @@ def main():
     s2.paste((120, 120, 120), (M, y, M + approved.width, y + approved.height)); s2.paste(approved, (M, y), approved)
     for i, l in enumerate(LS.wrap(probe, LS.STATUS, f_s, s2.width - 3 * M - approved.width)): d.text((M * 2 + approved.width, y + i * 20), l, font=f_s, fill=(210, 210, 210))
     name2 = f"Dusk Knight - {look['takesWhat']} - {s2.width}x{s2.height}.jpg"
-    for old in glob.glob(os.path.join(out, f"Dusk Knight - {look['takesWhat']} - *")): os.remove(old)
+    for old in glob.glob(os.path.join(out, f"Dusk Knight - {look['takesWhat']} - *")): _removes_nothing(old)
     s2.save(os.path.join(out, name2), quality=LS.QUALITY)
     if os.path.getsize(os.path.join(out, name2)) > LS.MOST: stop(f'{name2} is over the proof\'s limit')
     rec['takesSheet'] = dict(file=name2, bytes=os.path.getsize(os.path.join(out, name2)))

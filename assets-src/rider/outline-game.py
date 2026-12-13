@@ -25,6 +25,16 @@ import json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 PROOF = os.path.join(HERE, 'proof')
@@ -180,7 +190,7 @@ for line in foot:
 name = f'Dusk Knight - The knight in the game with the dark edge alone beside the same with the pale line, halt and gallop on the palest and the darkest place of land 1, four windows at 100 percent - {W}x{H}.jpg'
 for old in os.listdir(PROOF):
     if old.startswith('Dusk Knight - The knight in the game with the dark edge alone beside'):
-        os.remove(os.path.join(PROOF, old))
+        _removes_nothing(os.path.join(PROOF, old))
 quality = QUALITY
 while True:
     sheet.save(os.path.join(PROOF, name), quality=quality, subsampling=0)

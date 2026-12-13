@@ -27,6 +27,16 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 RIDER = os.path.join(ROOT, 'assets-src', 'rider')
@@ -213,7 +223,7 @@ def wrap(text, f, width):
 
 for old in os.listdir(os.path.join(HERE, 'proof')):
     if old.startswith(HEAD):
-        os.remove(os.path.join(HERE, 'proof', old))
+        _removes_nothing(os.path.join(HERE, 'proof', old))
 t, n = M['times'], len(M['columns'])
 for wkey in M['windows']:
     w = facts['windows'][wkey]
@@ -276,7 +286,7 @@ for wkey in M['windows']:
     path = os.path.join(HERE, 'proof', name)
     sheet.save(path, quality=QUALITY)
     if os.path.getsize(path) >= MOST:
-        os.remove(path)
+        _removes_nothing(path)
         sys.exit(f'NOT PROVEN: the sheet of {wkey} is {MOST} B or more')
     facts['sheets'].append(dict(file='proof/' + name, bytes=os.path.getsize(path), quality=QUALITY))
     print(name, os.path.getsize(path))

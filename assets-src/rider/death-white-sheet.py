@@ -35,6 +35,16 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 WORK = os.path.join(ROOT, 'out', 'work', 'rider', 'death-white')
@@ -282,7 +292,7 @@ def sheet():
     sh.save(out, quality=QUALITY, optimize=True, progressive=True)
     size = os.path.getsize(out)
     if size > MOST:
-        os.remove(out)
+        _removes_nothing(out)
         stop(f'the sheet is {size} B, over {MOST}')
     record = dict(sheet=os.path.relpath(out, ROOT), bytes=size, sha256=hashlib.sha256(open(out, 'rb').read()).hexdigest(), share=json.load(open(os.path.join(PICS, 'palest.pictures.json')))['share'],
                   floorPicture=dict(step=f['fact']['step'], sha256=f['fact']['sha256'], pxPerL=f['p']), rides=[g for g, _, _, _ in got])

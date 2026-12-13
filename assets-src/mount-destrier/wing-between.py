@@ -32,6 +32,16 @@ import copy, hashlib, json, os, shutil, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
@@ -112,7 +122,7 @@ if MODE == 'packs':
             m = measures[s][k]
             if m['onTheHeadPx'] or m['onTheForelegsPx'] or m['shadeUnderTheFloorPx'] or m['shadeOffTheHorsePx']:
                 sys.exit(f'NOT PROVEN: {s} on {k}: on the head, on the forelegs, its shade under the horse\'s tone or off the horse')
-    shutil.rmtree(OUT, ignore_errors=True)
+    _removes_nothing(OUT, ignore_errors=True)
     os.makedirs(os.path.join(OUT, 'frames'))
     more = {}
     for s in M['pieces']:
@@ -241,10 +251,10 @@ facts['films'] = dict(note='NOT COMMITTED (scratch under out/work/rider/film/; t
                       window=A['window'], pxPerL=A['pxPerL'], outsideTheBeatMostPixelsThatDiffer=noise, outsideTheBeatMostLevelsOff=off, inTheBeatLeastPixelsApart=least, picturesASecond=A['picturesASecond'], treeData=A['treeData'], beat=beat, ways={})
 for old in os.listdir(film_dir):
     if old.startswith("Dusk Knight - The wing's beat at the gallop with"):
-        os.remove(os.path.join(film_dir, old))
+        _removes_nothing(os.path.join(film_dir, old))
 for way, order in M['ways'].items():
     tmp = os.path.join(OUT, f'film-{way}')
-    shutil.rmtree(tmp, ignore_errors=True)
+    _removes_nothing(tmp, ignore_errors=True)
     os.makedirs(tmp)
     ticks = {}
     for i, p in enumerate(A['pictures']):
@@ -263,7 +273,7 @@ for way, order in M['ways'].items():
                           '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', str(pick['crf']), '-movflags', '+faststart', os.path.join(film_dir, name)], capture_output=True, text=True)
     if run.returncode != 0:
         sys.exit('NOT PROVEN: ffmpeg: ' + run.stderr[-600:])
-    shutil.rmtree(tmp)
+    _removes_nothing(tmp)
     size_b = os.path.getsize(os.path.join(film_dir, name))
     if size_b >= pick['most']:
         sys.exit(f'NOT PROVEN: the film is {size_b} bytes')
@@ -355,12 +365,12 @@ proof = os.path.join(HERE, 'proof')
 PREFIX = 'Dusk Knight - The two pictures between half open and spread'
 for old in os.listdir(proof):
     if old.startswith(PREFIX):
-        os.remove(os.path.join(proof, old))
+        _removes_nothing(os.path.join(proof, old))
 name = f"{PREFIX}, PROOFS drawn by the game, true size and {S['times'] * 100} percent, wide screen - {sheet.width}x{sheet.height}.jpg"
 sheet.save(os.path.join(proof, name), quality=92)
 size_b = os.path.getsize(os.path.join(proof, name))
 if size_b >= 3_000_000:
-    os.remove(os.path.join(proof, name))
+    _removes_nothing(os.path.join(proof, name))
     sys.exit(f'NOT PROVEN: the sheet is {size_b} B')
 facts['sheet'] = dict(file='proof/' + name, bytes=size_b, quality=92, tick=p['tick'], key=p['key'])
 json.dump(facts, open(os.path.join(HERE, 'proof', 'wing-between.json'), 'w'), indent=1)

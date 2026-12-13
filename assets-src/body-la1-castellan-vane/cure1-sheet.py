@@ -33,6 +33,16 @@ import contextlib, glob, importlib.util, io, json, os, shutil, statistics, sys, 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
@@ -111,7 +121,7 @@ def trial_cut(spec, sheets):
             if n in TELL: continue
             if not np.array_equal(a, np.asarray(Image.open(os.path.join(HERE, 'keys', n + '.png')).convert('RGBA'))): stop(f'the trial moved {n}, a key of another sheet')
             same += 1
-            os.remove(os.path.join(tmp, 'keys', n + '.png'))
+            _removes_nothing(os.path.join(tmp, 'keys', n + '.png'))
         der = load('derive', os.path.join(HERE, 'derive.py')); der.HERE = tmp
         with contextlib.redirect_stdout(said): der.main()
         keys = {n: Image.open(os.path.join(tmp, 'keys', n + '.png')).convert('RGBA').copy() for n in TELL}
@@ -246,10 +256,10 @@ def main():
     out = os.path.join(HERE, 'proof'); os.makedirs(out, exist_ok=True)
     what = "Castellan Vane Phase I, the sweep's tell as it is and cut smaller by code by the helm's measure, a trial, wide window at 100 and 300 percent"
     name = f"Dusk Knight - {what} - {wide}x{high}.jpg"
-    for old in glob.glob(os.path.join(out, f"Dusk Knight - {what} - *")): os.remove(old)
+    for old in glob.glob(os.path.join(out, f"Dusk Knight - {what} - *")): _removes_nothing(old)
     s.save(os.path.join(out, name), quality=LS.QUALITY, optimize=True, progressive=True)
     size = os.path.getsize(os.path.join(out, name))
-    if size > LS.MOST: os.remove(os.path.join(out, name)); stop(f'{name} is over the proof\'s limit ({size} B)')
+    if size > LS.MOST: _removes_nothing(os.path.join(out, name)); stop(f'{name} is over the proof\'s limit ({size} B)')
     rec = dict(made_by='cure1-sheet.py', trial=True, tree=tree, window=WINDOW, pxPerL=round(per, 3), keyToGame=round(f, 5), clip=CLIP, tell=TELL, cellPx=[cw, ch],
                measure=dict(what="the helm's box of heads.json (my eye, STATED), px of the game [width, height]; a key's share is the root of width over the middle's times height over the middle's", phase=PHASE, countedKeys=counted, middle=middle, keys=helm),
                sheets=sheets,

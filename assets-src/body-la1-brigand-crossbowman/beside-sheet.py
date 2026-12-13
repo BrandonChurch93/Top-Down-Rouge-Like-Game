@@ -27,6 +27,16 @@ import glob, io, json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ROOT, 'out/work/bodies-q4/beside')
@@ -249,7 +259,7 @@ def sheet(short, tree):
     os.makedirs(PROOF, exist_ok=True)
     lead = f'Dusk Knight - {words["name"]}'
     for old in os.listdir(PROOF):
-        if old.startswith(lead): os.remove(os.path.join(PROOF, old))
+        if old.startswith(lead): _removes_nothing(os.path.join(PROOF, old))
     path = os.path.join(PROOF, f'{lead} on main {short} - {W}x{H}.jpg')
     size_b, q = jpeg(im, path)
     record['sheet'] = dict(file=os.path.basename(path), bytes=size_b, quality=q)

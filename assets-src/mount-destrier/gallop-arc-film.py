@@ -19,6 +19,16 @@ differ); the film is under `most` bytes and the sheet under the proof's limit.
 import json, os, subprocess, sys, tempfile, shutil
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..'))
 HERE = os.path.join(ROOT, 'assets-src/mount-destrier')
 pick = json.load(open(os.path.join(HERE, 'gallop-arc-film.json')))
@@ -105,7 +115,7 @@ try:
         os.makedirs(os.path.join(tmp, sub))
         for n, t in enumerate(ticks): frame(t, speed).save(os.path.join(tmp, sub, f'{n:05d}.png'))
     for old in os.listdir(FILM):
-        if old.endswith('.mp4') and f', {WINDOW} - ' in old: os.remove(os.path.join(FILM, old))
+        if old.endswith('.mp4') and f', {WINDOW} - ' in old: _removes_nothing(os.path.join(FILM, old))
     name = f"Dusk Knight - Holy stage 3, {WHAT}, drawn by the game at true size, {WINDOW} - {W}x{H}.mp4"
     out = os.path.join(FILM, name)
     run = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(hz), '-i', os.path.join(tmp, 'a', '%05d.png'), '-framerate', f'{hz}/{slow}', '-i', os.path.join(tmp, 'b', '%05d.png'),
@@ -152,7 +162,7 @@ for f in fact['floors']:
 y += 4
 for i, line in enumerate(slines): d.text((M, y), line, font=font(11 if i < len(slines) - len(sstatus) else 10), fill=DIM); y += 14
 for old in os.listdir(os.path.join(HERE, 'proof')):
-    if old.startswith(f"Dusk Knight - Holy stage 3, {WHAT}") and f', {WINDOW} - ' in old: os.remove(os.path.join(HERE, 'proof', old))
+    if old.startswith(f"Dusk Knight - Holy stage 3, {WHAT}") and f', {WINDOW} - ' in old: _removes_nothing(os.path.join(HERE, 'proof', old))
 sname = f"Dusk Knight - Holy stage 3, {WHAT}, at rest and whole key by key, {WINDOW} - {SW}x{SH}.jpg"
 sheet.save(os.path.join(HERE, 'proof', sname), quality=92)
 sbytes = os.path.getsize(os.path.join(HERE, 'proof', sname))

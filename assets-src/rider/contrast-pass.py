@@ -27,6 +27,16 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
@@ -311,7 +321,7 @@ def main():
     d.text((4, sheet.height - label + 4), f'Rows: no edge, no shadow; edge and shadow as built; the same in grey; below, three of them at {big}00 %. Rig {RIG_PX:.0f} px tall ({PLAN_AT}). Under each: the {PCT:.0f}th percentile before to after; the pass is {PASS}:1. First gallop key; contrast.json holds every key.', font=font, fill=(255, 255, 255))
     name = f'Dusk Knight - Rider edge contrast on nine floor patches of LA1 - {sheet.width}x{sheet.height}.png'
     for old in glob.glob(os.path.join(PROOF, 'Dusk Knight - Rider edge contrast*.png')):
-        os.remove(old)
+        _removes_nothing(old)
     sheet.save(os.path.join(PROOF, name))
     print(name)
     print(json.dumps(result['summary']))
