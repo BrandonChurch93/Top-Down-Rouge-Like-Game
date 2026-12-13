@@ -11,8 +11,8 @@
  "picks": {
   "enemy_la1_brigand_quarrelmaster": {
    "part": "body-la1-brigand-quarrelmaster",
-   "frame": "open-1",
-   "why": "PICK: the part is painted in layers, the standing keys are \"the body under it has no bow and no arms\" (assets-src/body-la1-brigand-quarrelmaster/layers.json, `why`); a whole key of his is \"the death and the opening are cut as whole keys with the bow baked in\" (assets-src/body-la1-brigand-quarrelmaster/RECIPE.md l.54), and of those two the opening's first"
+   "frame": "open-2",
+   "why": "PICK: the part is painted in layers, the standing keys are \"the body under it has no bow and no arms\" (assets-src/body-la1-brigand-quarrelmaster/layers.json, `why`); a whole key of his is \"the death and the opening are cut as whole keys with the bow baked in\" (assets-src/body-la1-brigand-quarrelmaster/RECIPE.md l.54), and of those two the opening's second: his hand lies on the crank in it, where the first shows a hooked lever over his hood (the lead's wsb226 of Dec 12, 2026: another key is the sheets' builder's to pick). The bow stands on its nose in both keys: the reader's finding stays open, his bow held level is a layer, and a picture laid of layers is a look row for after the look sample"
   },
   "enemy_la1_carrion_crow_swarm": {
    "part": "body-la1-carrion-crow-swarm",

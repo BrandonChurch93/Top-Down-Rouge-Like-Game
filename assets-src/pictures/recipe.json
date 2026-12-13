@@ -98,9 +98,9 @@
   {
    "id": "enemy_land1_brigand_quarrelmaster",
    "name": "picture.enemy_la1_brigand_quarrelmaster",
-   "what": "the Bestiary's picture of enemy_la1_brigand_quarrelmaster: the frame open-1 of body-la1-brigand-quarrelmaster (keys/open-1.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
+   "what": "the Bestiary's picture of enemy_la1_brigand_quarrelmaster: the frame open-2 of body-la1-brigand-quarrelmaster (keys/open-2.png), cut to the body's own bounds, its own pixels untouched; made by pipeline/art/tiles.mjs, never by hand",
    "picture": "assets-src/pictures/tiles/enemy_land1_brigand_quarrelmaster.png",
-   "sha256": "9e0ea847a625282d24aa73fbf612f9f14a99b4cccbd27ee00ae9e56c4cb2234d",
+   "sha256": "fb9dbeadbe46608eb2e0e4146fff67806edeec0aeb432679f2a7b529e7d2dd69",
    "made": "assets-src/pictures/tiles.json",
    "from": [
     "assets-src/body-la1-brigand-quarrelmaster/original/t1_open.png"

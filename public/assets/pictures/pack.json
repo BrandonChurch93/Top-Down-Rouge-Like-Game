@@ -3,14 +3,14 @@
  "part": "pictures",
  "note": "The menus' pictures: single pictures a screen of the menus places by the `name` on its row of `sheets[]`, made by pipeline/art/pictures.mjs inside npm run art from assets-src/pictures/recipe.json; never by hand. Each is its picture whole, at its own size; nothing is cut, scaled or repainted. `frames{}` traces each to its originals (tools/marks.mjs); `pictures{}` holds the sha256 of the PNG each was read from.",
  "sources": {
-  "assets-src/pictures/recipe.json": "ef5bd1646eb6fb9f58791ff215d74df67a6db3404a3e21d069b29313ee5057e3"
+  "assets-src/pictures/recipe.json": "faf066f73abbbe96090ce9b1f3dfa600f018a39b2ec0e7eb0b7ba4d161a1addf"
  },
  "pictures": {
   "assets-src/pictures/tiles/enemy_land1_battering_rammer.png": "28804ef588a0c7efe0a4c803e9b7880ff559c44eba00a99c7d4973b6285c4901",
   "assets-src/pictures/tiles/enemy_land1_battlement_gargoyle.png": "a407be53d755672eca4cc3f6f0c7235c6e4660a4bcbb85ab4d6cdc30132b24da",
   "assets-src/pictures/tiles/enemy_land1_boar_raider.png": "2418cb9778414a8075a5933d853edabe83188af6ab704b3d14e5f516956da8e9",
   "assets-src/pictures/tiles/enemy_land1_brigand_crossbowman.png": "4b3b679be799aacb8b709011d756fa1964538e118d4acbb86e13d75ac1b1a340",
-  "assets-src/pictures/tiles/enemy_land1_brigand_quarrelmaster.png": "9e0ea847a625282d24aa73fbf612f9f14a99b4cccbd27ee00ae9e56c4cb2234d",
+  "assets-src/pictures/tiles/enemy_land1_brigand_quarrelmaster.png": "fb9dbeadbe46608eb2e0e4146fff67806edeec0aeb432679f2a7b529e7d2dd69",
   "assets-src/pictures/tiles/enemy_land1_camp_looter.png": "aa2795895f972b1d98e9dafcd44a6f5248e3696868b839acefe4b30caf55c688",
   "assets-src/pictures/tiles/enemy_land1_carrion_crow_swarm.png": "48a79d6393b8fed695d9dc18f799e9b3c5170987ead9b870798ae48fd8f056c9",
   "assets-src/pictures/tiles/enemy_land1_castellan_vane.png": "9c84f6e3d5fa502b543cd4c5a62346d1996bb6dba76c15ea4a7f217aa0947c28",
@@ -113,10 +113,10 @@
   {
    "file": "enemy_land1_brigand_quarrelmaster.webp",
    "name": "picture.enemy_la1_brigand_quarrelmaster",
-   "width": 430,
-   "height": 482,
-   "bytes": 93798,
-   "sha256": "5141d87fcd505d30e757a5665346eca52c4fcb24abb513946fd12a90f268ae44",
+   "width": 407,
+   "height": 419,
+   "bytes": 83946,
+   "sha256": "cad82b2be31452e1e2346eaaf28f909ad98a96dc009cd836c2a78bd8fe821bd3",
    "lossy": 90,
    "method": 4,
    "hold": "menus"
@@ -512,5 +512,5 @@
    ]
   }
  },
- "memoryBytes": 26163156
+ "memoryBytes": 26016248
 }
