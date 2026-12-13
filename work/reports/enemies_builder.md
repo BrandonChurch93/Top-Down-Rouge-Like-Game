@@ -1,5 +1,152 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 12, 2026, 10:37 PM MT. D en105 to D en110: the evening's heads, O3479 half A, O3475, the rows that wait
+
+Labels: MEASURED is a ride or a read of this seat named with its tree; STATED is a read or a word of another
+seat; UNKNOWN is said so. A figure of a ride below was read alone, niced, at 0.75 and at 1.00, but a control,
+which was ridden at 0.75 alone; the views of O3479's ride over the code before its cure are not in my notes.
+
+### Heads at origin (each by its full sha, read back after its push)
+
+| name | full sha | what | hand-in |
+|---|---|---|---|
+| agent/enemies-holds | a9e12269703d0023561d2d4cc2894a30baf44909 | the holds, over main 02dfdff035c829feb1a1b9021385ca3a125d15e6 | D en106 |
+| agent/enemies-event-size | e66bedf39288439d7a0a15e7a80b310dd0ed6026 | the counter cure of O1041, test code alone | D en105 |
+| agent/enemies-resumed | 25ddbd9ddf7c4f4ef7bbce7b810164a4927942b4 | O158, taken by the lead | earlier |
+| agent/enemies-facing | d193df4c389c20545139d90c1b929d8ffb079f6d | O3479 half A (fc518cf8d90a7f6a5980b15241df6e9d9b973771, D en109, 10:06:15 PM) and O3475 over it | D en110, 10:32:25 PM |
+| agent/enemies-o559-reserve | 2bbba845eaa811b3df7a6688900deee5a0400974 | this record's name before this entry | |
+
+LOCAL ONLY, not handed: agent/enemies-huntsman-floor 42a8b133; agent/enemies-tier 66091cc9 (the tier, en35/36,
+held apart by the lead's word); on agent/enemies-facing one commit over d193df4c,
+c05328310edd15102588165d965e5876d70f3f0e (the reader's two remarks, below), its close with floor reader 9.
+
+### O3479, half A (the lead's en108, B): a facing another hand told on a body stands until that hand takes it away
+
+- 5b697c040aadafb29ffa60cde0ce49bf35143a61 the failing test; e758eec1891c1a64eb1d4857f115f942df2ce444 the
+  cure; fc518cf8d90a7f6a5980b15241df6e9d9b973771 clauses 10 and 11 (the ground of the cure: the keys of a body
+  are written in the enemies' move alone). Tree 87c2845a17a9b25e536910f226cec73c181ed888.
+- MEASURED on fc518cf8: tests/sim/enemies/told-facing-kept.test.ts 11 passed in both views; over the code
+  before the cure 4 failed (2, 3, 6, 8) | 7 passed; a control of clauses 10 and 11 ridden red (2 failed). The
+  file prints what it rode: 16 land rides and 8 fights, 100,714 moves, 3,231,251 body-ticks, 907 bodies gone.
+- PASSED by floor reader 9 at 10:05:24 PM with the GO for the new name; pushed, read back.
+- A MOVER. NOT FINISHED ALONE: it lands only with the boss builder's pause for the length of the entry
+  (his 5b4974f5834b7c1cb06c04d949d6d7cc02f49247 on agent/boss_builder-o3030-one, STATED by his mail of
+  10:15 PM), in one round or not at all. My answer to his question of 9:48 PM: his pause ends ONE tick later
+  than the tick his beat takes the facing away, since the enemies' move runs before his beat; the lead took
+  that as a working pick (bb113 (7)). The test on the two joined (her guards never step backward) is his.
+- floor reader 9's ask on toldNoted, answered at 9:46:24 PM: (1) the writers reached from damage, push, kill,
+  remove, a land rule and the clean-up were NOT READ to their end then, a probe only; (2) and (3) READ.
+  Clauses 10 and 11 were written to hold (1) by a ride instead of a read.
+- KNOWN RED of the line, not of this head: tests/sim/integration/stored-rides.test.ts at 0.75, "checkpoints
+  of replays/la1-1-death.json: expected [ ...(22) ] to deeply equal [ ...(43) ]"; the same with the cure and
+  without it. At 1.00 the file skips its two tests.
+
+### O3475 (the keeper, behind O3479): a crow flock not launched at the save is warned again whole and sweeps once
+
+- AT ORIGIN on agent/enemies-facing, PASSED by floor reader 9 at 10:31:45 PM, pushed forward over fc518cf8
+  and read back, handed as D en110: 23c01764c5eca49a16bacf905a4eb2cb20a4275e (the failing tests first: A
+  tests/sim/director/resumed-flock.test.ts, M tests/sim/enemies/resumed.test.ts) and
+  d193df4c389c20545139d90c1b929d8ffb079f6d (the cure: src/sim/enemies/crow.ts, src/sim/director/sweep.ts,
+  src/sim/director/index.ts). O158's head 25ddbd9d is not changed.
+- WHAT STOOD: O158 let every crow of a sweep rest and leave at a take-up, launched or not, so a sweep told
+  and saved before its launch was never flown.
+- THE CURE: a flock is the crows of one birth tick. If a body of it stood in its strike or past it at the
+  save, the flock was launched and all of it rests and leaves (O158, kept). If none did, the body's bag is
+  left new with the word `flockKept`; the director's door does not move such a body and draws no number for
+  it, and says the sweep again on the next tick the events run; the flock forms again where it stands and
+  its first body marks the same lane for a whole warning.
+- MEASURED: RED FIRST on 23c01764: resumed.test.ts 2 failed (12, 13) | 13 passed; resumed-flock.test.ts 3
+  failed (1, 2, 3) | 3 passed. GREEN on d193df4c: those two 15 and 6; tests/sim/director/resumed.test.ts 7;
+  tests/sim/loop/resume-ride.test.ts 8; told-facing-kept 11; crow 11; crow-act-until 8; crow-root-push 6;
+  director's sweep 13, flock-place 11, crossing 14, events 11; integration/crow-sweep-ride 61. tsc NARROW
+  (the tree is cut by its sparse lines) 174 lines, md5 f1c9092f37958e49375cc3057f87fd05, the same text as on
+  fc518cf8, before the cure and with it. NOT RUN: the whole list, the build, every other file.
+- AN EXPECT OF MY OWN TURNED: clause 9 of tests/sim/enemies/resumed.test.ts stood on a flock in its warning
+  and held what the row overturns; it stands on a launched flock now.
+- PICKS (marked in crow.ts): (a) the flock stands where it formed, outside its edge, and is not put on a
+  drawn place; its lane is locked on the view of the tick it is marked on (exact-rules l.125, H4, speaks of
+  the waves; ENEMIES-behaviours.md l.114). To undo: ask the director for a new plan of the flock in its
+  door. (b) A lone crow not launched whose launched fellows are all gone at the save is a flock of one, not
+  launched. To undo: a word of the sweep kept in each body's bag at its launch. Beside them, by the read of
+  the code and no test of its own: lastEvent is not moved and the sweep is not counted a second time in its
+  wave block.
+- A MOVER by its state after a take-up (places, draws of spawn.place, the event said again). Stored rides:
+  no stored ride takes a save up, STATED from the contract's word of the door; not measured by a ride.
+- WHAT A PLAYER SEES: he leaves the game while the tan lane of a crow sweep is still being told. When he
+  comes back the crows wait outside the same edge, the lane is told again from its start, for its whole
+  warning, and the flock crosses once. Before, the crows left without ever crossing. A sweep that was already
+  in the air when he left does not come a second time.
+- THE READER'S REMARKS, taken in c05328310edd15102588165d965e5876d70f3f0e (LOCAL, not passed at this
+  writing): (3) the Tell's line of ENEMIES-behaviours.md is l.115, not l.116, in the new file's head and in
+  one comment of crow.ts; (6) the one word stands in two files under two names (KEPT_FLOCK, SWEEP_KEPT)
+  and clause 6 of resumed-flock.test.ts lays them side by side. MEASURED: resumed-flock 7 passed, crow 11
+  passed, both views; a control with the director's word turned, 4 failed (1, 2, 3, 6) | 3 passed, taken
+  back. Not seen red by its nature and said so: 9 as turned, 14 twice, and 0, 4, 5 of the new file.
+- K1's WORD of 10:34:11 PM, through floor reader 9: the stored rides are owed anew once after main has
+  moved; the red of stored-rides.test.ts at 0.75 is of that lot and he carries it by name; "Until it reads
+  green the enemies head rides in no round."
+
+### Rows under me that wait, and on whom
+
+- O3495 (the keeper, 9:56 PM; H4, the field's clearing a second time after a take-up of a boss's fight). My
+  read of the calls: right, the row is not withdrawn. The contract builder's door is at origin, STATED by his
+  mail of 10:09 PM: 53fd4b19014bbaf96c530dae5dda0c2abeedd91d on agent/contract-o158-one,
+  `BossFight.clearedBefore`, reader `clearedBeforeOf`. MY LINE when built: fieldClears gives false first
+  where clearedBeforeOf(state.boss) is true. MY PICK: the red on a fight that says the key by hand, over his
+  head alone. It comes AFTER the one head of the enemies (the lead's wb105, STATED by the contract builder).
+  Nothing fetched, nothing built. UNKNOWN: whether anything arises with no body in the first second.
+  My word to the keeper of 10:01:50 PM ("true from the first tick of a warning told cleared") is WITHDRAWN
+  for the letter of H4 ("Do not run field clearing ... a second time") and the door's own line; told to him
+  at 10:33:37 PM. STATED by the contract builder (10:33 PM): the boss's clause that writes the key is at
+  origin, agent/contract-o3495-boss bc5a25b5be7344ea71083d3feb798cbf1b578b0a; the contract holds two keys of
+  one name, and mine is BossFight.clearedBefore, not state.meta.start.clearedBefore.
+- O862 (the keeper's ask of 10:31 PM: which body is the one over, 151 against the phone's ordinary cap on
+  LA7.10 sideways). ANSWERED at 10:33:37 PM: the director is mine; by a test or a ride of mine it is
+  UNKNOWN, no test of mine rides that level in that window. Held beside it: tests/sim/director/run.test.ts
+  l.67 and l.174 to l.180 (LA1.1, the computer's row: the bodies of owner 'enemies' never pass the ordinary
+  cap with no event body on the field; not ridden today); the read of src/sim/director/index.ts l.205 to
+  l.209 and l.256 to l.258 (STATED); the measure of which body is the riders builder's ("150 of form
+  regular and 1 of form boss", in the row itself).
+- O3497 (the keeper, 9:59 PM; the scene builder's list of 10:22 PM): one call is named to me,
+  src/sim/enemies/ridges.ts l.280. ANSWERED at 10:23:44 PM, STATED from the read at 02dfdff0: it ends one
+  crest of a ridge cut short, not a row; the plan names no sinking for it (ENEMIES-behaviours.md l.565 is
+  the ridge's own end, which this call does not make); flat stands, no word, no test. By my brief the file is
+  the lords builder's.
+- THE ONE HEAD (the lead's pr230 (3)): a9e12269 (the holds), e66bedf3 (the counter cure) and the movers
+  (25ddbd9d, fc518cf8, and O3475 when passed) come as ONE head by merges, laid over the main of the ninth
+  when the lead names it, the judges ridden there, on my deputy's lines. NOT MADE. Waits on: the lead's
+  naming of that main, and by K1's word above on the stored rides reading green there.
+- NOT TO BE BUILT before the lead's word, standing: siteFree and the mark of a boss in its tell; the helper
+  Splitter's Small Child's form; O2333's cure; the tier; O925's rest. Not mine: O827.
+- The elites builder's read of 10:12 PM (O158, the elites' hand at a take-up): his `anew` in
+  src/sim/enemies/elites/play.ts copies `adds` and `shown` of the old bag; no line of mine asked. UNTIL it
+  lands an elite taken up may call a batch over its liveAdds and begins no card in a lesson's beat: STATED
+  by him from his read, no test holds it.
+
+### Standing words taken in this stretch
+
+- The lead's pr228: K1 has deputies; floor reader 9 is mine and reads my closes. pr230 (3): one head a seat.
+  en108: the told facing holds for the entry; nobody walks backward.
+- Named in my notes and not written out here, because this seat holds no more of them than their names: the
+  lead's en103; floor reader 1's cut-cause notes; the keeper's rows O2916, O2704, O35 and the lent O969.
+  They are UNKNOWN to this record until read again from the mail.
+
+### Faults of my own in the scratch, told to K1 after each (S10)
+
+- A control ride of clauses 10 and 11 wrote a log of 21,713,521 B into /tmp/zk2, over the folder's bound of
+  5,000,000 B: removed by its whole path, the strays capped at 12 named cases in the test thereafter.
+- Removed by whole path at 10:12 PM, files of my own writing: /tmp/zk2/j-oids.txt, j-in.txt, j-bc.txt and
+  index-cure.ts (its text stands in fc518cf8, md5 c57ad7f904843570556df98a53473138 read before).
+- A ride script names its log by the file's base name: the director's resumed.test.ts wrote over the log of
+  the enemies' file of the same name; the enemies' file was ridden again under another tag before the close.
+
+### The seat at this writing
+
+/tmp/wtmain: agent/enemies-facing, HEAD c05328310edd15102588165d965e5876d70f3f0e, 30 sparse lines, status
+clean but node_modules. /tmp/wtm: this name, switched from agent/enemies-event-size at 10:35 PM on K1's YES
+of 10:34:11 PM (exit 0, no lacking object). Free disk 3,396 MB. NOT RUN by me in this stretch: the whole
+list, the build, tests/ui/carry.test.ts, tests/ui/carried-blanks.test.ts.
+
 ## Dec 12, 2026, 8:30 PM (clock read 8:30:15) MT. D en101 and en102: O158, THE TWO DOORS OF A TAKE-UP FROM THE STORE (exact-rules l.119 H1, l.125 H4), failing tests first; and what came between 6:04 PM and now
 
 Every tree is named by its full sha. MANIFEST NOT MOVED. No stored ride made by me. No new skip, todo or expected
