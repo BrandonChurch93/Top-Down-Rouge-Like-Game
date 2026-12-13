@@ -29,11 +29,22 @@ const CHIP = 'hud_status_chip_pt';
  * THE SIZE OF A MARK'S CHIP, ONE NUMBER IN ONE PLACE FOR EACH WINDOW (the lead's ruling of Dec 8, 2026, 3:44 AM
  * MT: "The row is built at the number of the PLAN in every window ... the size is ONE number in ONE place for
  * each window, and 24 on the computer must be a change of that one line"): in the units of the family's layout
- * (pt on the touch families, px on the computer), the plan's number in every family. The room and every mark
+ * (pt on the touch families, px on the computer), the plan's number in every touch family; the computer's is
+ * the PICK at its line (sh3bm). The room and every mark
  * follow this line; the top strip does not grow by the row (O2008C).
  */
 const CHIP_UNITS: Record<Family, () => number> = {
-  computer: () => settingNumber(CHIP), // THE ONE LINE of the computer: 24 there is a change of this line and of no other
+  // PICK sh3bm (row O2170; the lead's ruling of Dec 13, 2026, 8:32 AM MT, on the sheets of the built page, where at
+  // the plan's 16 px one pip of Chill and two were not told apart at true size: "the row under a boss bar is drawn
+  // at 24 px on the computer, by the ONE line CHIP_UNITS.computer of src/ui/status-row.ts and no other line, as the
+  // greater of hud_status_chip_pt and status_icon_plain_min_px, so that no new word and no new number enters the
+  // data"; the marks painter's word of 8:33:17 AM MT: yes, the floor of his own rule 2 (b) of kit/addenda/050 for
+  // a plain foe's mark). THE LETTER IT LEAVES: rule 3 of kit/addenda/050, "The row under a boss's bar keeps
+  // `hud_status_chip_pt`", and the plan's size of a chip on the computer (game-plan/BALANCE-feel.md l.162). A
+  // WORKING SIZE until Brandon has seen it (rule 8 of that addendum keeps his word over it). The floor is read in
+  // the computer's own units, as the chip is. To undo: the line as it stood,
+  // `computer: () => settingNumber(CHIP),`, and the clause of tests/ui/status-row.test.ts that holds the greater.
+  computer: () => Math.max(settingNumber(CHIP), settingNumber('status_icon_plain_min_px')), // THE ONE LINE of the computer
   ipad: () => settingNumber(CHIP),
   upright_phone: () => settingNumber(CHIP),
   sideways_phone: () => settingNumber(CHIP),
