@@ -51,13 +51,16 @@ import { firstHit, placeFree, solidsOf, wholeOf } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, Json, State, Tick, Vec } from '../contract/index';
 import { kitCardNumber } from '../../data/index';
 import { sayMoment } from './beats';
-import { dist, laySignOwn, signOwn, unitOf } from './role';
+import { dist, entryKeyBegins, laySignOwn, signOwn, unitOf } from './role';
 import type { Signature } from './role';
 import { runnerOwn } from './runner';
 import type { RunnerSeams } from './runner';
 
 /** The key of fight.own this signature keeps its state under. */
 export const BRAMBLE_CUTOFF_KEY = 'runner.la2';
+
+/** The straps of the carried shrine (game-plan/sound/cues.tsv, `shrine straps`), as the Hart's entry says them: the cue's id, no measure. */
+const STRAPS = 'B108';
 
 export type CutoffOwn = {
   /** The wall is live from this tick until that one; both 0 before the first link. */
@@ -149,6 +152,18 @@ export function brambleCutoff(): Signature<RunnerSeams> {
       begin(_state, _ctx, fight) {
         const own: CutoffOwn & Record<string, Json> = { from: 0, until: 0, hinge: false, end: null, gap: null };
         laySignOwn(fight, BRAMBLE_CUTOFF_KEY, own);
+      },
+
+      /**
+       * The straps of its entry (the map of the shared entry sound, game-plan/sound/coverage.tsv: "Reliquary
+       * Hart (LA2) [its own] with shrine straps at entry key 2 (line 153)"; game-plan/SOUND.md l.150: "A prop
+       * that a card's Entry line draws sounds at entry, with its key pose, whether or not the same sound is a
+       * tell later"): said once, on the first tick of its key. The stronger form's alone: the cue's own row
+       * of cues.tsv opens "Dread form", and the plain Hart swings no shrine. The sound alone: no bramble
+       * grows by it, no link is made, nothing is laid.
+       */
+      entry(state, ctx, fight, body) {
+        if (runnerOwn(fight).strong && entryKeyBegins(ctx, STRAPS, state.clock.tick, runnerOwn(fight).from)) sayMoment(ctx, body, STRAPS);
       },
 
       /**
