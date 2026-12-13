@@ -1665,7 +1665,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // THE TWO ROADS IN THIS ORDER (the lead's sa130 (2), the least join): the Codex's three are paged above and
     // never come here; every other screen with no plinth is paged here.
     const places = stale || composed === null || core.fading() !== null ? null : pagedAt(i, taken, composed.scrolls, composed.items, scrollAt);
-    if (places !== null) { scrollAt = places; refresh(); }
+    // THE READER'S MARK CARRIED TO THIS ROAD (the lead's sa130 (2), sa132 (3): "a press that follows a page first
+    // turns the list to the focus and changes nothing by that press"): the screen is marked as paged here as
+    // `pageBy` marks it, so the next arrow or confirm is asked of `shownFirst` above. To undo: the mark out.
+    if (places !== null) { scrollAt = places; refresh(); paged = core.screen().id; }
   }
   /** Stand the list of the screen a page on (`intent`, above); nothing where no list is longer than its box. */
   function pageBy(step: 1 | -1): void {
