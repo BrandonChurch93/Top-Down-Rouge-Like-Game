@@ -3,7 +3,11 @@
 (row O244 of work/OWED.md; the lead's fb78 and fb79 of Dec 12, 2026: "one lords ring drawn twice from the tree ..., once
 without the ring and once with it, on the pack of today, said on the leaf to be a WORKING LOOK and naming its pack").
 
-  python3 -B assets-src/floor-la1/proof_lord_ring.py <the folder of the stills> <the full sha the maker was told> <the full sha of the head laid at the ride>
+  python3 -B assets-src/floor-la1/proof_lord_ring.py <the folder of the stills> <the full sha the maker was told> <the full sha of the head laid at the ride> [<the window>]
+
+THE WINDOW is the iPad's where none is named (the first sheet, the lead's fb79). Another window (the lead's fb87 of
+Dec 12, 2026: "one pair of the same kind on an upright phone") is named by its name in config/showcase.json: its
+pictures, its record and its two texts carry the window in their names, and the iPad's are not touched.
 
 THE STILLS ARE THE DEV PAGE'S PICTURE OF THE BUILD'S OWN SCENE (tests/world/floors/dev/lord-ring-still.mjs: the real
 rules ridden to a lord's standing wall, the page from the source, the pack as it lies under public/assets/ on the seat),
@@ -31,7 +35,8 @@ MARK = "a lord's locked ring without and with the ring"
 FILE_MARK = "one lords locked ring without and with the ring"   # the files' names: no apostrophe, no comma
 RECORD = 'lord-ring-sheet.json'
 FACTS = 'FACTS-lord-ring-top.json'
-WINDOW = 'ipad'
+WINDOW = 'ipad'                   # the window where none is named
+SAID = {'ipad': '', 'phoneUpright': ' on the upright phone', 'phoneSideways': ' on the phone held sideways', 'wide': ' in the wide window'}   # a window's words in a title and a file's name
 CELL = 24                         # px: two px that differ and lie in touching cells of this side are one place
 EDGE = 14                         # px of the field round a place
 TIMES = 4                         # the enlarged panels: each px laid so many times each way
@@ -75,10 +80,14 @@ def places(a, b):
 
 def main():
     stills_dir, tree, head = sys.argv[1], sys.argv[2], sys.argv[3]
+    window = sys.argv[4] if len(sys.argv) > 4 else WINDOW
+    assert window in SAID, ('a window this script has no words for', window)
+    tail, own = SAID[window], ('' if window == WINDOW else '-' + window)
+    file_mark = FILE_MARK + tail
     assert len(tree) == 40 and len(head) == 40, 'two full shas: the tree the maker was told, the head laid at the ride'
     facts = json.load(open(os.path.join(stills_dir, FACTS)))
     assert facts['tree'] == tree, ('FACTS names another tree', facts['tree'])
-    s = next(x for x in facts['stills'] if x['window'] == WINDOW)
+    s = next(x for x in facts['stills'] if x['window'] == window)
     assert s['theSameBytesWhenDrawnWithTheRingAgain'] and s['theTwoDiffer'], 'the stills are not a pair'
     pics = {}
     for word in ('without', 'with'):
@@ -102,6 +111,7 @@ def main():
         assert p['begins_outside_the_rings_line_by_L'] < OVER_L, ('the two stills differ at a place far outside the ring', p)
     outside = [(n + 1, p) for n, p in enumerate(found) if p['begins_outside_the_rings_line_by_L'] > 0]
     below = round(max(cy + rpx - H, 0) / per, 2)
+    past = {'left': round(max(rpx - cx, 0) / per, 2), 'right': round(max(cx + rpx - W, 0) / per, 2), 'upper': round(max(rpx - cy, 0) / per, 2)}
     box = (max(0, int(cx - rpx) - 40), max(0, int(cy - rpx) - 40), min(W, int(cx + rpx) + 40), min(H, int(cy + rpx) + 40))
 
     def plan(word):
@@ -150,16 +160,22 @@ def main():
     text_w = max(sum(c.width for _, c, _ in r) + 14 * (len(r) - 1) for _, rs in blocks for r in rs)
     for heading, _ in blocks: assert probe.textlength(heading, font=p35.p25.font(23, True)) <= text_w, ('a heading runs off the sheet', heading, text_w)
     proof = os.environ.get('LORD_RING_OUT') or os.path.join(HERE, 'proof')
-    lying = sorted(f for f in os.listdir(proof) if FILE_MARK in f)
+    lying = sorted(f for f in os.listdir(proof) if f.startswith(f"Dusk Knight - Working - {file_mark} - "))
     if lying: sys.exit('pictures of this sheet lie in the folder already and this script removes nothing: take them out by their whole paths first: ' + '; '.join(lying))
-    fault = open(os.path.join(proof, 'lord-ring-faults.txt')).read().strip()
-    saw = open(os.path.join(proof, 'lord-ring-seen.txt')).read().strip()
+    fault = open(os.path.join(proof, f'lord-ring-faults{own}.txt')).read().strip()
+    saw = open(os.path.join(proof, f'lord-ring-seen{own}.txt')).read().strip()
     numbers = {'made_by': 'assets-src/floor-la1/proof_lord_ring.py', 'the_tree_the_maker_was_told': tree, 'the_head_laid_at_the_ride': head, 'the_grounds_item_at_the_painter': s['theGroundsItemAtThePainter'], 'the_lords_row': s['theLordsRow'],
                'the_fight': {k: s['fight'][k] for k in ('stage', 'phase', 'card', 'step', 'ended')}, 'kept_alive': s['keptAlive'], 'way': facts['way'], 'the_tree_was_said_by': facts['treeSaidBy'], 'the_floors_files_as_served': facts['served'], 'the_stills_were_made_by': facts['made'],
-               'the_pack': facts['pack'], 'seed': facts['seed'], 'level': s['level'], 'browser': facts['browser'], 'drawing': facts['drawing'], 'window': WINDOW, 'size': [W, H], 'tick': s['tick'],
+               'the_pack': facts['pack'], 'seed': facts['seed'], 'level': s['level'], 'browser': facts['browser'], 'drawing': facts['drawing'], 'window': window, 'size': [W, H], 'tick': s['tick'],
                'the_wall_has_stood_ticks': s['wallStoodTicks'], 'ring': ring, 'view': v, 'px_per_L': round(per, 4), 'the_rings_middle_px': [round(cx, 1), round(cy, 1)], 'the_rings_radius_px': round(rpx, 1),
                'stills': s['stills'], 'pictures_fewer_with_the_ring': s['picturesFewerWithTheRing'], 'cell_px': CELL, 'edge_px': EDGE, 'times': TIMES, 'places_where_the_two_differ': found,
                'px_that_differ': sum(p['px_that_differ'] for p in found), 'over_L': OVER_L, 'places_that_begin_outside_the_rings_line': [n for n, _ in outside], 'the_ring_runs_below_the_still_by_L': below, 'pages': []}
+    if any(past.values()): numbers['the_ring_runs_past_the_stills_other_edges_by_L'] = past
+    if window != WINDOW:
+        first = json.load(open(os.path.join(HERE, 'proof', RECORD)))
+        assert first['the_floors_files_as_served'] == facts['served'], ("the floor's files are not the files of the iPad's ride", first['the_floors_files_as_served'], facts['served'])
+        assert first['the_pack']['sha256'] == facts['pack']['sha256'], ("the pack is not the pack of the iPad's ride", first['the_pack'], facts['pack'])
+        numbers['the_first_sheets_window_and_tick'] = [first['window'], first['tick']]
     out_said = ('Begin outside the line: ' + '; '.join(f"place {n}, {q['px_that_differ']} px, {q['begins_outside_the_rings_line_by_L']} L outside" for n, q in outside) + '. ') if outside else 'None begins outside the line. '
     at = s['theGroundsItemAtThePainter']
     legend = [
@@ -168,23 +184,26 @@ def main():
          "Its undo is the narrower reading: the small stones alone. ONE LORD'S RING DRAWN TWICE AT ONE TICK FROM ONE TREE: WITHOUT is the floor as it lies while no ring is locked (the before); WITH is what the game draws while the ring is locked (the after). "
          "THE QUESTION OF THIS SHEET: with the small stones and the flowers gone from inside the wall, does the ring's ground read as a cleared place, or as a floor with holes in it?"),
         ('WHICH TREE AND WHICH PACK', f"THE TREE: the maker was told {tree} by its call, which types no git. THE HEAD LAID AT THE RIDE was {head}"
-         + ("" if head == tree else f", which is {tree} and ONE new test file over it that the ride does not read (tests/world/floors/reading-key-tufts.test.ts)")
-         + ", WITH TWO DEV FILES UNCOMMITTED OVER IT at the ride (tests/world/floors/dev/block.ts, three functions more: groundRing, groundWatch, groundSaw; tests/world/floors/dev/lord-ring-still.mjs, new). "
-         f"The floor's three files as the ride served them, sha256: {'; '.join(f'{k} {val}' for k, val in facts['served'].items())}. "
+         + (("" if head == tree else f", which is {tree} and ONE new test file over it that the ride does not read (tests/world/floors/reading-key-tufts.test.ts)")
+            + ", WITH TWO DEV FILES UNCOMMITTED OVER IT at the ride (tests/world/floors/dev/block.ts, three functions more: groundRing, groundWatch, groundSaw; tests/world/floors/dev/lord-ring-still.mjs, new). " if window == WINDOW else
+            f", with nothing uncommitted (STATED by the builder: git status read before the ride and after it, no line). It is the head that holds the iPad's sheet: over {tree} it moves no file of src/ (STATED by the builder from git's list of the paths between the two). "
+            f"MEASURED here: the floor's three files were served with the same sha256 as at the iPad's ride, and the pack's record is the same ({RECORD} of the iPad's sheet, read beside this one). ")
+         + f"The floor's three files as the ride served them, sha256: {'; '.join(f'{k} {val}' for k, val in facts['served'].items())}. "
          f"THE PACK IS THE PACK OF TODAY ON THIS SEAT, NOT THE SHEETS' NEXT PACK: {facts['pack']['folder']} as it lay, asked at {facts['pack']['asked']}; its record {facts['pack']['record']}, sha256 {facts['pack']['sha256']}. "
          "It holds no joint of row O2869: the paving in these stills is the paving before that row's cut. "
          "THE BEFORE IS NOT A RIDE OF THE COMMIT BEFORE THE CURE: it is the no-ring drawing of the same tree, which tests/world/floors/lord-ring-tufts.test.ts holds in its first clause to be the floor as the commit 4c02921ce5b378504ca09a0538bee3ea18a66bf6 laid it."),
         ('WHICH PIECE IS A TAKE AND WHICH IS BY SCRIPT', "NO TAKE WAS MADE FOR THIS SHEET: takes made 0, kept 0. The grass, the paving, the stones, the flowers, the wall, the knight and the lord are generated pictures as the game holds them. "
          "THIS SHEET DRAWS NOTHING: every panel is a cut of a still, and the pink boxes and their numbers on the small plans are the script's."),
-        ('MEASURED BY THIS SCRIPT, AND WHAT IT DID NOT MEASURE', f"The stills were made by `{facts['made']}`: the page from the source, no built site; drawing: {facts['drawing']}, browser {facts['browser']}; seed {facts['seed']}, level {s['level']} (the lord's level of the first land by the data), the window {WINDOW}, {W} by {H} px. "
+        ('MEASURED BY THIS SCRIPT, AND WHAT IT DID NOT MEASURE', f"The stills were made by `{facts['made']}`: the page from the source, no built site; drawing: {facts['drawing']}, browser {facts['browser']}; seed {facts['seed']}, level {s['level']} (the lord's level of the first land by the data), the window {window}, {W} by {H} px. "
          f"AT THE PICTURE (the rules' own state): tick {s['tick']}; the ring locked, its middle at {ring['x']}, {ring['y']} L, its radius {ring['r']} L; the wall has stood {s['wallStoodTicks']} ticks; {round(per, 3)} px a length. "
          f"The maker drew WITH, WITHOUT and WITH again at that one tick: the first and the third are the same bytes (asserted by the maker), so the two stills differ by the ring alone. "
          f"WITH holds {s['picturesFewerWithTheRing']} pictures fewer than WITHOUT. The two stills differ in {sum(p['px_that_differ'] for p in found)} px, gathered into {len(found)} places; none begins farther outside the ring's line than {OVER_L} L, the script's own bound (asserted; a tuft is taken when its BOX reaches inside the ring: src/world/floors/layout.ts, inRing). "
          + out_said
          + f"WHAT THE SCENE HANDED THE PAINTER at that tick (the maker's watch of the game's own painter): the ring {json.dumps(at['item']['ring'])}; the rules' role \"{at['role']}\", stage \"{at['stage']}\", locked {str(at['locked']).lower()}. "
          + f"THE FIGHT: {s['fight']['stage']}, phase {s['fight']['phase']}, card {s['fight']['card']}, step {s['fight']['step']}; the level's two fights before it ended {json.dumps(s['fight']['ended'])}; the lord's row of the level's data: {json.dumps(s['theLordsRow'])}. "
-         + (f"THE STILL DOES NOT HOLD THE WHOLE RING: the view follows the knight, and the ring's lowest {below} L lie below the still's lower edge. " if below else "The whole ring lies in the still. ")
-         +          "NOT MEASURED: how the ring reads in motion; any other lord, level or seed; the phone's windows; the closer view a level starts in on another window."),
+         + (f"THE STILL DOES NOT HOLD THE WHOLE RING: the view follows the knight, and the ring's lowest {below} L lie below the still's lower edge. " if below else ("" if any(past.values()) else "The whole ring lies in the still. "))
+         + (("THE STILL DOES NOT HOLD THE WHOLE RING: " if not below else "ALSO: ") + "the ring runs past the still's " + '; '.join(f"{k} edge by {val} L" for k, val in past.items() if val) + ". " if any(past.values()) else "")
+         +          "NOT MEASURED: how the ring reads in motion; any other lord, level or seed; " + ("the phone's windows" if window == WINDOW else "the other windows but the iPad's, which has a sheet of its own") + "; the closer view a level starts in on another window."),
         ('THE MARGINS', f"TRUE SIZE is the stills' own px, nothing resized. An enlarged panel lays each px {TIMES} by {TIMES}, not smoothed. The small plans are made smaller and say the place alone. "
          "The two whole stills lie beside this sheet as JPGs at the stills' own px. ONE tick of ONE ride of ONE lord on ONE level; the knight is kept alive by the rules' own test switch and steered by the page's rider, so where he and the lord stand is the ride's, not a player's. "
          "The drawing is the browser's software drawing, as every still of this build; a phone's own chip may smooth a little differently: UNKNOWN."),
@@ -193,15 +212,15 @@ def main():
     under = ("WORKING pictures, not approved: what Brandon has not seen is not approved. A WORKING LOOK of a working pick. "
              "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.")
     p35.OUT = proof
-    title = f"Dusk Knight - Working - {MARK}, one tick drawn twice on the pack of today"
-    p35.page(title, under, legend, blocks, f"Dusk Knight - Working - {FILE_MARK}", numbers)
+    title = f"Dusk Knight - Working - {MARK}{tail}, one tick drawn twice on the pack of today"
+    p35.page(title, under, legend, blocks, f"Dusk Knight - Working - {file_mark}", numbers)
     numbers['the_whole_stills'] = {}
     for word in ('without', 'with'):
-        whole = f"Dusk Knight - Working - {FILE_MARK} - the whole still {word.upper()} the ring - {W}x{H}.jpg"
+        whole = f"Dusk Knight - Working - {file_mark} - the whole still {word.upper()} the ring - {W}x{H}.jpg"
         pics[word].save(os.path.join(p35.OUT, whole), quality=WHOLE_Q, subsampling=0)
         assert os.path.getsize(os.path.join(p35.OUT, whole)) < 3_000_000, 'a whole still is too heavy for a proof picture'
         numbers['the_whole_stills'][word] = {'file': whole, 'of': s['stills'][word]['file'], 'jpeg_quality': WHOLE_Q, 'bytes': os.path.getsize(os.path.join(p35.OUT, whole))}
-    json.dump(numbers, open(os.path.join(p35.OUT, RECORD), 'w'), indent=1)
+    json.dump(numbers, open(os.path.join(p35.OUT, RECORD if window == WINDOW else f'lord-ring-sheet{own}.json'), 'w'), indent=1)
     print(json.dumps({k: val for k, val in numbers.items() if k not in ('stills', 'view')}, indent=1))
 
 
