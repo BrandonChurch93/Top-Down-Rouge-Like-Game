@@ -78,13 +78,13 @@
 // A BROWSER STANDS BEHIND THIS FILE. No build is asked. Where no browser is found the measure and the row are
 // SKIPPED BY NAME, never green, and the plain test of the Title is red. The stills are this file's own: drawn
 // before the tests, removed after them.
-import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { LAYOUTS, TITLE_RIDER, TITLE_RIDER_AT } from '../../../pipeline/art/ui_kit.mjs';
 import { findBrowser } from '../../../tools/browser.mjs';
+import { drawBy, kept } from './drawn.mjs';
 import { FAMILY, ROOT, WINDOWS, WITHIN_PX } from './lay_measure.mjs';
 // THE RULE ITSELF (his paint, his place, what is read of a cell) is the code of rider_foot.mjs since KIT 183, moved
 // there letter for letter so that ui_kit.rider_foot.test.ts holds each clause of it on stills made by hand, with no
@@ -178,14 +178,9 @@ const standing = (dir: string): { stills: number; bytes: number } => readdirSync
 const row = (JSON.parse(readFileSync(join(ROOT, 'public/assets/ui/kit/register.json'), 'utf8')) as { parts: Record<string, { on_painting?: Record<string, { hooves: number }> }> }).parts[TITLE_RIDER as string];
 const hoovesOf = (window: string): number => row?.on_painting?.[FAMILIES[window]!]?.hooves ?? NaN;
 
-const draw = (args: string[]): Promise<void> => new Promise((resolve, reject) => {
-  const run = spawn(process.execPath, [TOOL, '--source', ...args], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
-  let said = '';
-  run.stdout.on('data', (d: Buffer) => { said += d.toString(); });
-  run.stderr.on('data', (d: Buffer) => { said += d.toString(); });
-  run.on('error', reject);
-  run.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`stills.mjs ${args.join(' ')} ended with ${code}: ${said.split('\n').slice(-6).join(' | ')}`))));
-});
+/** One run of the stills tool by the kit's helper (KIT 202; tests/world/kit/drawn.mjs, KIT 190: the run this file
+ * wrote by its own hand until then is the one of the helper, word for word). */
+const draw = drawBy(TOOL, ROOT) as (args: string[]) => Promise<void>;
 
 const fileOf = (kind: string, c: Asked, end: string): string => join(DIR, kind, `${c.moment}_${c.window}${c.text === '' ? '' : `_${c.text}`}${end}`);
 const still = (kind: string, c: Asked): Still => {
@@ -213,7 +208,6 @@ describe('row O1615: the Title\'s rider stands on the ground of the painting, on
   const control: { window: string; still: Read; lifted: Read }[] = [];
   /** What stood in the folder, a reading a group, in the order drawn (KIT 184). */
   const held: Held[] = [];
-  let broke: unknown = null;
 
   /** The controls of a still whose boxes cross the rows between his foot as seen and the foot of his place. */
   const drawnOver = (c: Asked, foot: number, place: Place): string => {
@@ -224,7 +218,15 @@ describe('row O1615: the Title\'s rider stands on the ground of the painting, on
     return hit.length === 0 ? 'no control of the still crosses those rows: a plate, a tile or a panel' : hit.map((k) => `${k.id} (rows ${round(k.y)} to ${round(k.y + k.height)})`).join(', ');
   };
 
-  beforeAll(async () => {
+  // KIT 202 (the lead's kt110 (6)): the draw's fault is KEPT by the kit's keeper and thrown by every row of this
+  // describe, so that it stands in the json reporter too. Before, a fault was kept by this file's own hand and
+  // thrown by the rows that read a still.
+  // PICK (the kit builder's, a WORKING pick, KIT 202; no line of the plan, of an addendum or of a ruling says what
+  // a test of the kit does with its stills where its draw fell): THE FOLDER OF THE STILLS IS REMOVED WHETHER THE
+  // DRAW HELD OR FELL, by the `finally` of this draw, as the file's own catch and the removal after it did before:
+  // the keeper must be given the fault, so the catch is out. TO UNDO: take the `finally` out and lay the removal
+  // after the draw's loop; where the draw fell the folder then stays until the file's afterAll removes it.
+  const drawn = kept(async () => {
     if (!browser) return;
     try {
       for (const size of SIZES) for (const group of groupsAt(size)) {
@@ -276,9 +278,9 @@ describe('row O1615: the Title\'s rider stands on the ground of the painting, on
       }
       cells.sort(asTold);
       hidden.sort(asTold);
-    } catch (e) { broke = e; }
-    rmSync(DIR, { recursive: true, force: true });
-  }, DRAWS_MS);
+    } finally { rmSync(DIR, { recursive: true, force: true }); }
+  });
+  beforeAll(drawn.before, DRAWS_MS);
 
   afterAll(() => rmSync(DIR, { recursive: true, force: true }));
 
@@ -294,7 +296,12 @@ describe('row O1615: the Title\'s rider stands on the ground of the painting, on
     ...cells.filter((c) => c.hangs || c.covered).map((c) => `${word(c)} ${label(c)}: ${c.says}`),
   ].join('\n');
 
+  // PICK (the kit builder's, a WORKING pick, KIT 202): THE ROW BELOW ASKS THE KEEPER FIRST, though it reads no
+  // still and asked nothing of the draw before: every row of this describe is red where the draw fell, and the
+  // holding test (ui_kit.draw_said.test.ts) counts it of every row. TO UNDO: take the row's first line out; the
+  // holding test is then red at its count of the rows.
   it('his row says where his hooves stand in each family\'s painting, and carried layouts of each family hold his layer on the Title and beyond it', () => {
+    drawn.said();
     for (const window of WINDOWS as string[]) {
       const hooves = hoovesOf(window);
       expect(Number.isFinite(hooves) && hooves > 0 && hooves < 1, `${TITLE_RIDER as string}: on_painting.${FAMILIES[window]!}.hooves`).toBe(true);
@@ -305,7 +312,7 @@ describe('row O1615: the Title\'s rider stands on the ground of the painting, on
   });
 
   (browser ? it : it.skip)(`O1615 is measured in the ${ASKED.length} cells that hold his layer: his paint is found on the Title in each window, and every cell is either read or shows none of it`, () => {
-    if (broke) throw broke;
+    drawn.said();
     console.log(told());
     expect(cells.length + hidden.length).toBe(ASKED.length);
     for (const window of WINDOWS as string[]) expect(cells.filter((c) => c.window === window && onTitle(c)).length, `${window}\n${table()}`).toBeGreaterThan(0);
@@ -321,7 +328,7 @@ describe('row O1615: the Title\'s rider stands on the ground of the painting, on
   // KIT 184: THE HOLD OF DISK. Plain: with no browser nothing is drawn and nothing is held, and that is read.
   it('at no time the folder of the stills holds more than one group of one window\'s cells, with him and without, and never more than the named bytes (with no browser nothing is drawn and nothing is held)', () => {
     if (!browser) { expect(held).toEqual([]); expect(existsSync(DIR)).toBe(false); return; }
-    if (broke) throw broke;
+    drawn.said();
     const mb = (n: number): string => (n / 1e6).toFixed(1);
     const of = (h: Held): string => `Text ${h.text === '' ? 'as the page opens' : h.text}, ${h.window}, ${h.cells} cells: ${h.stills} stills, ${mb(h.bytes)} MB`;
     console.log([
@@ -340,7 +347,7 @@ describe('row O1615: the Title\'s rider stands on the ground of the painting, on
 
   (browser ? it : it.skip)(`O1615 holds: in no cell his hooves are seen more than ${WITHIN} px over the place his row gives them unless he stands on his pin with something drawn over them`, () => {
     // Nothing here can fail but the rule: the measure is green in the test above, on the same stills.
-    if (broke) throw broke;
+    drawn.said();
     expect(cells.filter((c) => c.hangs).map(label), table()).toEqual([]);
   });
 
@@ -348,7 +355,7 @@ describe('row O1615: the Title\'s rider stands on the ground of the painting, on
   // where no browser stands (no skip without a row of tests/tools/skips.list.ts).
   it(`O1615, the Title itself: on no moment of the screen \`${TITLE}\`, in no window, his foot is seen more than ${WITHIN} px over the place of his hooves`, () => {
     if (!browser) throw new Error('no browser is found on this host (tools/browser.mjs): the rider is not measured on the painted still, and his stand on the Title is not held');
-    if (broke) throw broke;
+    drawn.said();
     const own = cells.filter(onTitle);
     for (const window of WINDOWS as string[]) expect(own.filter((c) => c.window === window).length, `${window}\n${table()}`).toBeGreaterThan(0);
     expect(own.filter((c) => c.over > WITHIN).map(label), table()).toEqual([]);
