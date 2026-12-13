@@ -1,0 +1,36 @@
+{
+ "record": "dyes-finishes.json",
+ "cuts": "dyes-finishes",
+ "group": "Store and Outfitter / Dyes",
+ "layout": "src/ui/layouts/outfitter/tab_dyes_{family}.json",
+ "kind": "dyes",
+ "what": "The Outfitter, seventh piece, its third lot, the second of its three parts: the four finishes of the Round pictures CO12-1 to CO12-4, which hold no row of the approved list, each the one figure of its Round picture, cut whole at its own pixels and laid in the two rooms of the Outfitter's dyes tab in the four windows.",
+ "standing": "references/approved/APPROVED.tsv holds no row for these Round pictures: its CO keys are CO1 to CO4, and these dyes of Round 4 are CO12. They are cut as WORKING looks by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, each shown as not approved, and are named to Brandon in a status.",
+ "sheets": [
+  {
+   "key": "CO12-1",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO12-1 - Clean - 1515x1038.png",
+   "blob": "a5e3fef14cd81c1b3f1d153797439e3708afb74d"
+  },
+  {
+   "key": "CO12-2",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO12-2 - Clean - 1515x1038.png",
+   "blob": "9aef320c19358ce232eda209b290b3f3bb6a842f"
+  },
+  {
+   "key": "CO12-3",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO12-3 - Clean - 1515x1038.png",
+   "blob": "f11e6346989d51c3388030fca5045a86af522d76"
+  },
+  {
+   "key": "CO12-4",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO12-4 - Clean - 1515x1038.png",
+   "blob": "378b8b2f069dc6e2b4643656c69287a3e13d229f"
+  }
+ ],
+ "aRow": 2,
+ "title": "THE OUTFITTER, SEVENTH PIECE, THIRD LOT, THE SECOND OF THREE SHEETS: the four finishes of CO12 of Round 4, each a Round picture of its own which holds NO ROW OF THE APPROVED LIST, cut by a script and laid in the two rooms of the Outfitter's dyes tab in the four windows. A WORKING SHEET, NOT APPROVED.",
+ "says": "WHAT THIS IS: each is the one figure of its own Round picture, the WHOLE rider in that finish with his lance, his red cape, his red plume and the horse in its red cloth, every pixel as the Round picture has it, cut by its own alpha; nothing is painted and no take is made. Each is laid whole, as the game lays a picture whole today (in the middle of its room, never larger than its file), in the room over the plinth and on a tile, in each window at 100 percent. It is BOUND NOWHERE: the game draws a plain plate in both rooms today. The names are the catalogue's (game-plan/GAME-PLAN-catalogue.md l.79 to l.82). THE DYES OF ROUND 4 ARE THREE SHEETS, a words file each: the six dyes of CO11, this one (CO12-1 to CO12-4: verdigris copper, patterned Damascus steel, hammered bronze, weathered stone), and the three prize dyes of CO13 with their pairs of cloaks. The dyes of CO3 and CO4 are rows of the approved list and are the third piece's cuts, on its own sheets.",
+ "faults": "(1) ONE THING READS AS ANOTHER, the gravest, on a tile in every window: a finish turns the plate of the rider's armour and nothing else, and the armour is a small part of the figure; the red cape, the red plume, the lance, the horse and its red cloth are the same in all four and fill the tile, so four tiles read as one red rider four times. The four finishes are muted metal and stone and stand nearer to each other than the plain dyes do: on the computer's tile Verdigris copper reads as a pale grey-green rider, Patterned Damascus steel as a grey-blue one, Weathered stone as a white one, and Hammered bronze as a brown rider on a brown horse on this tab's brown ground, the least told of the four. Verdigris copper and Weathered stone are told from each other only side by side. What makes each finish what it is (the oxide patches, the water-grain bands, the dents, the veins) is seen in the room and on no tile of any window. What the eye meets first on every tile is the red cape. Also, in the rooms and on the tiles seen: the horse and its tail are brown and the ground of this tab is brown, so the horse's legs and tail are held by their dark outline alone. (2) DOES NOT MATCH: there is no approved picture of these finishes to match (CO12 holds no row of the approved list); each is at the gallop, lance couched and cape streaming, over a plinth that stands still; and each is laid by its own box, not on the one canvas of the approved armours and the dyes of CO3 and CO4, so in this one tab, from an approved finish to one of these, the same rider stands at another size and another place (not seen side by side here). Against the catalogue's lines, in the computer's room and on the armour's back half at 100 percent of the Round picture: Verdigris copper reads as jade-green plate with copper-brown patches and copper edges, the green the larger part, where its line says aged copper with large jade patches; Patterned Damascus steel reads as its line says, bands of grey and silver, and carries a gold edge its line does not name; Hammered bronze reads as its line says, dents and a lighter rubbed edge; Weathered stone reads as pale plate with dark flecks and slate trim, as its line says, its veins faint. (3) VISIBLE SEAM OR EDGE: the lance's point and the cape's tail are the two ends of a cut and stand against the room's two sides with no air in the computer's room, for all four; the plume stands near the room's top; a hard edge on a plain ground and no shade under the hooves; no edge of a cut's box and no haze was seen on the brown fill at 100 percent; not looked at on a light ground. (4) FLICKER OR POP between the four: none seen. The four cuts are of nearly one size (the spreads are in each window's line) and by the painter's eye the horse stands at one place from finish to finish in the computer's room. (5) BLURRY: none seen; no cut is drawn larger than its file. NOT JUDGED: how they stand on the plinth itself and under the page's plates, which are not drawn here; a finish under another armour, banner or horse cloth, which no picture shows. SEEN BY THE PAINTER, on the look made from these words before the faults were written: the tiles of the four windows and the four rooms of the computer's window at 100 percent, the right ends of the windows' lines, the look whole much reduced; and before it the four Round pictures whole at half their pixels and the back half of each armour at 100 percent. NOT SEEN: the rooms of the iPad's and the two phones' windows at 100 percent (the same cuts, drawn a little smaller or larger), and the sheet itself before its run. WHAT THE PAINTER WOULD DO NEXT, not done here: give the tile ONE BOX of the figure by the lead's kp130 (1), for a dye the rider's body from helm to greave, so that the finish fills the tile and the cape does not; lay these on the one canvas of the approved armours and the dyes, which cures the step of (2).",
+ "file": "The four finishes of CO12 of Round 4, Round pictures with no row of the approved list, cut by a script and laid in the Outfitter's two rooms in the four windows, a working sheet not approved"
+}

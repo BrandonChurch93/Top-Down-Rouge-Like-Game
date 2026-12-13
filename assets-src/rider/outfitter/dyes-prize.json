@@ -1,0 +1,898 @@
+{
+ "what": "The Outfitter, seventh piece, its third lot, the third of its three parts: the three prize dyes, each of two Round pictures of CO13 (the crimson cloak and the matching cloak), which hold no row of the approved list, each picture the one figure of its Round picture, cut whole at its own pixels; the crimson cloak is the look, laid in the two rooms of the Outfitter's dyes tab in the four windows, and the matching cloak is cut beside it and laid in the room over the plinth beside it.",
+ "row": "O1723",
+ "status": "WORKING CUTS ON A WORKING SHEET, NOT APPROVED AS LAID. The Round pictures hold NO ROW of the approved list: references/approved/APPROVED.tsv holds no row for these Round pictures: its CO keys are CO1 to CO4, and these dyes of Round 4 are CO13. They are cut as WORKING looks by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, each shown as not approved, and are named to Brandon in a status.",
+ "takes": 0,
+ "bound": "nowhere: neither the kit's register nor the menus' pack names a cut; the layouts name `art/cache/<id>.webp` and the game draws a plain plate there",
+ "pack": "none: the script lays nothing in a pack and writes nothing under public/",
+ "words": "dyes-prize-sheet.json",
+ "group": "Store and Outfitter / Dyes",
+ "rules": {
+  "whole": "src/ui/art-fill.ts wholeOf over src/ui/art-size.ts artSize",
+  "figure": "cut.py figures: a pixel is seen at an alpha of 8 or more of a byte; seen shapes nearer than 6 px are one; under 0.25 of the largest, none",
+  "source": "a Round picture is taken by its blob's id, the git id of its bytes, as the words file names it: it is no row of the approved list",
+  "seenSide": "the side of the square of a cut's seen pixels as drawn in a room: its scale there times the root of the pixels seen; the spread of a window is the largest side over the least, in the room over the plinth and on a tile"
+ },
+ "sources": [
+  {
+   "key": "CO13-1",
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO13-1 - Clean - 1515x1038.png",
+   "blob": "855adb1182a50e173d591928ebb29e5214e8d162",
+   "sha256": "4748979fdb6d110a6c57ac096e06289092bf905c84b7fd6f0a957c55ea091eb4",
+   "bytes": 1447127,
+   "px": [
+    1515,
+    1038
+   ],
+   "figures": 1,
+   "cut": 1,
+   "notCut": [],
+   "shapesThatAreNoFigure": [],
+   "pixelsOfHaze": 26981,
+   "pixelsSeen": 648137
+  },
+  {
+   "key": "CO13-2",
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO13-2 - Clean - 1515x1038.png",
+   "blob": "a597c245a954f9063e7a8102b7bb46177750abf7",
+   "sha256": "2db4d9045bdbaf139072c12a32696f084f4b9944bc50bdcd89474b38069a74a8",
+   "bytes": 1410308,
+   "px": [
+    1515,
+    1038
+   ],
+   "figures": 1,
+   "cut": 1,
+   "notCut": [],
+   "shapesThatAreNoFigure": [],
+   "pixelsOfHaze": 22519,
+   "pixelsSeen": 631415
+  },
+  {
+   "key": "CO13-3",
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO13-3 - Clean - 1515x1038.png",
+   "blob": "48c0f89bb136c766eaa69bd6d83a972b21f2b1fb",
+   "sha256": "4731074ef8732fe30af67fb637fe5f7f410ed880de9d24d82dbf4b6b9262fa0f",
+   "bytes": 1438339,
+   "px": [
+    1515,
+    1038
+   ],
+   "figures": 1,
+   "cut": 1,
+   "notCut": [],
+   "shapesThatAreNoFigure": [],
+   "pixelsOfHaze": 25024,
+   "pixelsSeen": 647010
+  },
+  {
+   "key": "CO13-4",
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO13-4 - Clean - 1515x1038.png",
+   "blob": "66d30c577c61c10e2dbfb54394c216a6ec95715a",
+   "sha256": "0d3f7a84324e4ebd538a34753a310e2e0aec68f93948c03676ea0a31e32a0434",
+   "bytes": 1364917,
+   "px": [
+    1515,
+    1038
+   ],
+   "figures": 1,
+   "cut": 1,
+   "notCut": [],
+   "shapesThatAreNoFigure": [],
+   "pixelsOfHaze": 20006,
+   "pixelsSeen": 635185
+  },
+  {
+   "key": "CO13-5",
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO13-5 - Clean - 1515x1038.png",
+   "blob": "f962deeb7efbd321be11576ee6194d89edd31d10",
+   "sha256": "8879091f90bec294e031561e6e27e6f69350c9df31952a2b0e3df4a0a1cff023",
+   "bytes": 1359690,
+   "px": [
+    1515,
+    1038
+   ],
+   "figures": 1,
+   "cut": 1,
+   "notCut": [],
+   "shapesThatAreNoFigure": [],
+   "pixelsOfHaze": 23639,
+   "pixelsSeen": 646666
+  },
+  {
+   "key": "CO13-6",
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO13-6 - Clean - 1515x1038.png",
+   "blob": "9f11a4c76fc26c01b3143a8d63b11274627ee54c",
+   "sha256": "faf226b78e34dcc855051fd5b447e2db744a4594c0a1117401af6485be2e9196",
+   "bytes": 1410122,
+   "px": [
+    1515,
+    1038
+   ],
+   "figures": 1,
+   "cut": 1,
+   "notCut": [],
+   "shapesThatAreNoFigure": [],
+   "pixelsOfHaze": 25130,
+   "pixelsSeen": 631082
+  }
+ ],
+ "order": [
+  "dye_galaxy",
+  "dye_many_coloured",
+  "dye_obsidian_ember"
+ ],
+ "cuts": {
+  "dye_galaxy": {
+   "id": "dye_galaxy",
+   "name": "Galaxy dye",
+   "look": "Midnight blue enamel, a turquoise sweep and small white stars.",
+   "sheet": "CO13-1",
+   "figure": 1,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    1,
+    0,
+    1505,
+    1017
+   ],
+   "px": [
+    1505,
+    1017
+   ],
+   "seenPx": 648137,
+   "layoutPicture": "art/cache/dye_galaxy.webp",
+   "file": "dyes-prize/dye_galaxy.png",
+   "bytes": 1433944,
+   "sha256": "64f0c4ebc2196ed2d4a9d78c04527f68527764927423650a82273613cdb5d0ff"
+  },
+  "dye_many_coloured": {
+   "id": "dye_many_coloured",
+   "name": "Many-coloured dye",
+   "look": "Jewel-coloured plate blocks edged in black enamel.",
+   "sheet": "CO13-3",
+   "figure": 1,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    6,
+    0,
+    1501,
+    1016
+   ],
+   "px": [
+    1501,
+    1016
+   ],
+   "seenPx": 647010,
+   "layoutPicture": "art/cache/dye_many_coloured.webp",
+   "file": "dyes-prize/dye_many_coloured.png",
+   "bytes": 1427305,
+   "sha256": "e7bf4f329328c2432bb2e63252d021d2f48677cd2ee3683b23a03f28158a1fd8"
+  },
+  "dye_obsidian_ember": {
+   "id": "dye_obsidian_ember",
+   "name": "Obsidian Ember dye",
+   "look": "Charcoal-obsidian with narrow amber seams.",
+   "sheet": "CO13-5",
+   "figure": 1,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    0,
+    0,
+    1512,
+    1015
+   ],
+   "px": [
+    1512,
+    1015
+   ],
+   "seenPx": 646666,
+   "layoutPicture": "art/cache/dye_obsidian_ember.webp",
+   "file": "dyes-prize/dye_obsidian_ember.png",
+   "bytes": 1347467,
+   "sha256": "6a2e4ac3e954e1d5afd75c28d5786548209714bc776345c86c9c527cccf61007"
+  }
+ },
+ "notCut": [
+  {
+   "id": "dye_default",
+   "name": "Original Colours",
+   "picture": "KN1-1 on base; selected armour otherwise",
+   "row": "KN1-1",
+   "why": "its picture is a row of the approved list and no Round picture of this piece",
+   "layoutPicture": "art/cache/knight.webp"
+  },
+  {
+   "id": "dye_steel",
+   "name": "Steel dye",
+   "picture": "CO3-1",
+   "row": "CO3",
+   "why": "its picture is a row of the approved list and is cut by that row in another piece of the Outfitter, not here",
+   "layoutPicture": "art/cache/dye_steel.webp"
+  },
+  {
+   "id": "dye_fire",
+   "name": "Fire dye",
+   "picture": "CO3-2",
+   "row": "CO3",
+   "why": "its picture is a row of the approved list and is cut by that row in another piece of the Outfitter, not here",
+   "layoutPicture": "art/cache/dye_fire.webp"
+  },
+  {
+   "id": "dye_frost",
+   "name": "Frost dye",
+   "picture": "CO3-3",
+   "row": "CO3",
+   "why": "its picture is a row of the approved list and is cut by that row in another piece of the Outfitter, not here",
+   "layoutPicture": "art/cache/dye_frost.webp"
+  },
+  {
+   "id": "dye_storm",
+   "name": "Storm dye",
+   "picture": "CO3-4",
+   "row": "CO3",
+   "why": "its picture is a row of the approved list and is cut by that row in another piece of the Outfitter, not here",
+   "layoutPicture": "art/cache/dye_storm.webp"
+  },
+  {
+   "id": "dye_holy",
+   "name": "Holy dye",
+   "picture": "CO3-5",
+   "row": "CO3",
+   "why": "its picture is a row of the approved list and is cut by that row in another piece of the Outfitter, not here",
+   "layoutPicture": "art/cache/dye_holy.webp"
+  },
+  {
+   "id": "dye_blight",
+   "name": "Blight dye",
+   "picture": "CO3-6",
+   "row": "CO3",
+   "why": "its picture is a row of the approved list and is cut by that row in another piece of the Outfitter, not here",
+   "layoutPicture": "art/cache/dye_blight.webp"
+  },
+  {
+   "id": "dye_azure_and_gold",
+   "name": "Azure and gold",
+   "picture": "CO11-1",
+   "row": null,
+   "why": "its Picture names a Round picture that is none of this words file",
+   "layoutPicture": "art/cache/dye_azure_and_gold.webp"
+  },
+  {
+   "id": "dye_forest_green_and_silver",
+   "name": "Forest green and silver",
+   "picture": "CO11-2",
+   "row": null,
+   "why": "its Picture names a Round picture that is none of this words file",
+   "layoutPicture": "art/cache/dye_forest_green_and_silver.webp"
+  },
+  {
+   "id": "dye_sand_and_turquoise",
+   "name": "Sand and turquoise",
+   "picture": "CO11-3",
+   "row": null,
+   "why": "its Picture names a Round picture that is none of this words file",
+   "layoutPicture": "art/cache/dye_sand_and_turquoise.webp"
+  },
+  {
+   "id": "dye_royal_purple_and_silver",
+   "name": "Royal purple and silver",
+   "picture": "CO11-4",
+   "row": null,
+   "why": "its Picture names a Round picture that is none of this words file",
+   "layoutPicture": "art/cache/dye_royal_purple_and_silver.webp"
+  },
+  {
+   "id": "dye_tarnished",
+   "name": "Tarnished finish",
+   "picture": "CO4-1",
+   "row": "CO4",
+   "why": "its picture is a row of the approved list and is cut by that row in another piece of the Outfitter, not here",
+   "layoutPicture": "art/cache/dye_tarnished.webp"
+  },
+  {
+   "id": "dye_gilded",
+   "name": "Gilded finish",
+   "picture": "CO4-2",
+   "row": "CO4",
+   "why": "its picture is a row of the approved list and is cut by that row in another piece of the Outfitter, not here",
+   "layoutPicture": "art/cache/dye_gilded.webp"
+  },
+  {
+   "id": "dye_blackened",
+   "name": "Blackened finish",
+   "picture": "CO4-3",
+   "row": "CO4",
+   "why": "its picture is a row of the approved list and is cut by that row in another piece of the Outfitter, not here",
+   "layoutPicture": "art/cache/dye_blackened.webp"
+  },
+  {
+   "id": "dye_pale_bone",
+   "name": "Pale bone finish",
+   "picture": "CO4-4",
+   "row": "CO4",
+   "why": "its picture is a row of the approved list and is cut by that row in another piece of the Outfitter, not here",
+   "layoutPicture": "art/cache/dye_pale_bone.webp"
+  },
+  {
+   "id": "dye_yellow_and_black",
+   "name": "Yellow and black",
+   "picture": "CO11-5",
+   "row": null,
+   "why": "its Picture names a Round picture that is none of this words file",
+   "layoutPicture": "art/cache/dye_yellow_and_black.webp"
+  },
+  {
+   "id": "dye_black_and_white",
+   "name": "Black and white dye, quartered",
+   "picture": "CO11-6",
+   "row": null,
+   "why": "its Picture names a Round picture that is none of this words file",
+   "layoutPicture": "art/cache/dye_black_and_white.webp"
+  },
+  {
+   "id": "dye_verdigris_copper",
+   "name": "Verdigris copper",
+   "picture": "CO12-1",
+   "row": null,
+   "why": "its Picture names a Round picture that is none of this words file",
+   "layoutPicture": "art/cache/dye_verdigris_copper.webp"
+  },
+  {
+   "id": "dye_damascus_steel",
+   "name": "Patterned Damascus steel",
+   "picture": "CO12-2",
+   "row": null,
+   "why": "its Picture names a Round picture that is none of this words file",
+   "layoutPicture": "art/cache/dye_damascus_steel.webp"
+  },
+  {
+   "id": "dye_hammered_bronze",
+   "name": "Hammered bronze",
+   "picture": "CO12-3",
+   "row": null,
+   "why": "its Picture names a Round picture that is none of this words file",
+   "layoutPicture": "art/cache/dye_hammered_bronze.webp"
+  },
+  {
+   "id": "dye_weathered_stone",
+   "name": "Weathered stone",
+   "picture": "CO12-4",
+   "row": null,
+   "why": "its Picture names a Round picture that is none of this words file",
+   "layoutPicture": "art/cache/dye_weathered_stone.webp"
+  }
+ ],
+ "windows": {
+  "computer": {
+   "layout": "src/ui/layouts/outfitter/tab_dyes_computer.json",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "pxPerPt": 1,
+   "previewRoomPx": [
+    152.5,
+    276.0,
+    570.0,
+    390.5
+   ],
+   "tileRoomPx": [
+    102.5,
+    102.5
+   ],
+   "seenSideSpread": 1.0076,
+   "tileSeenSideSpread": 1.0076,
+   "laid": {
+    "dye_galaxy": {
+     "previewPx": [
+      152.5,
+      278.662,
+      570.0,
+      385.1761
+     ],
+     "previewScale": 0.3787,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 304.9101,
+     "tilePx": [
+      0.0,
+      16.6179,
+      102.5,
+      69.2641
+     ],
+     "tileScale": 0.0681,
+     "tileSeenSidePx": 54.8303
+    },
+    "dye_many_coloured": {
+     "previewPx": [
+      152.5,
+      278.3386,
+      570.0,
+      385.8228
+     ],
+     "previewScale": 0.3797,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 305.4567,
+     "tilePx": [
+      0.0,
+      16.5598,
+      102.5,
+      69.3804
+     ],
+     "tileScale": 0.0683,
+     "tileSeenSidePx": 54.9286
+    },
+    "dye_obsidian_ember": {
+     "previewPx": [
+      152.5,
+      279.9306,
+      570.0,
+      382.6389
+     ],
+     "previewScale": 0.377,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 303.1538,
+     "tilePx": [
+      0.0,
+      16.8461,
+      102.5,
+      68.8079
+     ],
+     "tileScale": 0.0678,
+     "tileSeenSidePx": 54.5145
+    }
+   },
+   "besideLaid": {
+    "dye_galaxy-matching-cloak": {
+     "previewPx": [
+      152.5,
+      280.1726,
+      570.0,
+      382.1548
+     ],
+     "previewScale": 0.3803
+    },
+    "dye_many_coloured-matching-cloak": {
+     "previewPx": [
+      152.5,
+      282.1361,
+      570.0,
+      378.2278
+     ],
+     "previewScale": 0.3797
+    },
+    "dye_obsidian_ember-matching-cloak": {
+     "previewPx": [
+      152.5,
+      276.958,
+      570.0,
+      388.584
+     ],
+     "previewScale": 0.3844
+    }
+   }
+  },
+  "ipad": {
+   "layout": "src/ui/layouts/outfitter/tab_dyes_ipad.json",
+   "windowPx": [
+    2048,
+    1536
+   ],
+   "pxPerPt": 2,
+   "previewRoomPx": [
+    181.0,
+    444.0,
+    555.0,
+    380.0
+   ],
+   "tileRoomPx": [
+    132.0,
+    132.0
+   ],
+   "seenSideSpread": 1.0076,
+   "tileSeenSideSpread": 1.0076,
+   "laid": {
+    "dye_galaxy": {
+     "previewPx": [
+      181.0,
+      446.4801,
+      555.0,
+      375.0399
+     ],
+     "previewScale": 0.3688,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 296.8861,
+     "tilePx": [
+      0.0,
+      21.4007,
+      132.0,
+      89.1987
+     ],
+     "tileScale": 0.0877,
+     "tileSeenSidePx": 70.6108
+    },
+    "dye_many_coloured": {
+     "previewPx": [
+      181.0,
+      446.1652,
+      555.0,
+      375.6696
+     ],
+     "previewScale": 0.3698,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 297.4184,
+     "tilePx": [
+      0.0,
+      21.3258,
+      132.0,
+      89.3484
+     ],
+     "tileScale": 0.0879,
+     "tileSeenSidePx": 70.7373
+    },
+    "dye_obsidian_ember": {
+     "previewPx": [
+      181.0,
+      447.7153,
+      555.0,
+      372.5694
+     ],
+     "previewScale": 0.3671,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 295.1761,
+     "tilePx": [
+      0.0,
+      21.6944,
+      132.0,
+      88.6111
+     ],
+     "tileScale": 0.0873,
+     "tileSeenSidePx": 70.204
+    }
+   },
+   "besideLaid": {
+    "dye_galaxy-matching-cloak": {
+     "previewPx": [
+      181.0,
+      447.951,
+      555.0,
+      372.0981
+     ],
+     "previewScale": 0.3702
+    },
+    "dye_many_coloured-matching-cloak": {
+     "previewPx": [
+      181.0,
+      449.8628,
+      555.0,
+      368.2745
+     ],
+     "previewScale": 0.3698
+    },
+    "dye_obsidian_ember-matching-cloak": {
+     "previewPx": [
+      181.0,
+      444.821,
+      555.0,
+      378.3581
+     ],
+     "previewScale": 0.3742
+    }
+   }
+  },
+  "sideways_phone": {
+   "layout": "src/ui/layouts/outfitter/tab_dyes_sideways_phone.json",
+   "windowPx": [
+    2556,
+    1179
+   ],
+   "pxPerPt": 3,
+   "previewRoomPx": [
+    385.5,
+    429.0,
+    613.5,
+    420.0
+   ],
+   "tileRoomPx": [
+    159.0,
+    151.5
+   ],
+   "seenSideSpread": 1.0076,
+   "tileSeenSideSpread": 1.0076,
+   "laid": {
+    "dye_galaxy": {
+     "previewPx": [
+      385.5,
+      431.7145,
+      613.5,
+      414.5711
+     ],
+     "previewScale": 0.4076,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 328.1795,
+     "tilePx": [
+      0.0,
+      22.0281,
+      159.0,
+      107.4439
+     ],
+     "tileScale": 0.1056,
+     "tileSeenSidePx": 85.0539
+    },
+    "dye_many_coloured": {
+     "previewPx": [
+      385.5,
+      431.3664,
+      613.5,
+      415.2672
+     ],
+     "previewScale": 0.4087,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 328.7679,
+     "tilePx": [
+      0.0,
+      21.9379,
+      159.0,
+      107.6243
+     ],
+     "tileScale": 0.1059,
+     "tileSeenSidePx": 85.2063
+    },
+    "dye_obsidian_ember": {
+     "previewPx": [
+      385.5,
+      433.0799,
+      613.5,
+      411.8403
+     ],
+     "previewScale": 0.4058,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 326.2893,
+     "tilePx": [
+      0.0,
+      22.3819,
+      159.0,
+      106.7361
+     ],
+     "tileScale": 0.1052,
+     "tileSeenSidePx": 84.564
+    }
+   },
+   "besideLaid": {
+    "dye_galaxy-matching-cloak": {
+     "previewPx": [
+      385.5,
+      433.3404,
+      613.5,
+      411.3192
+     ],
+     "previewScale": 0.4093
+    },
+    "dye_many_coloured-matching-cloak": {
+     "previewPx": [
+      385.5,
+      435.4537,
+      613.5,
+      407.0926
+     ],
+     "previewScale": 0.4087
+    },
+    "dye_obsidian_ember-matching-cloak": {
+     "previewPx": [
+      385.5,
+      429.8805,
+      613.5,
+      418.239
+     ],
+     "previewScale": 0.4137
+    }
+   }
+  },
+  "upright_phone": {
+   "layout": "src/ui/layouts/outfitter/tab_dyes_upright_phone.json",
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "pxPerPt": 3,
+   "previewRoomPx": [
+    336.0,
+    420.0,
+    504.0,
+    345.0
+   ],
+   "tileRoomPx": [
+    156.0,
+    156.0
+   ],
+   "seenSideSpread": 1.0076,
+   "tileSeenSideSpread": 1.0076,
+   "laid": {
+    "dye_galaxy": {
+     "previewPx": [
+      336.0,
+      422.2116,
+      504.0,
+      340.5767
+     ],
+     "previewScale": 0.3349,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 269.6047,
+     "tilePx": [
+      0.0,
+      25.2917,
+      156.0,
+      105.4166
+     ],
+     "tileScale": 0.1037,
+     "tileSeenSidePx": 83.4491
+    },
+    "dye_many_coloured": {
+     "previewPx": [
+      336.0,
+      421.9257,
+      504.0,
+      341.1486
+     ],
+     "previewScale": 0.3358,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 270.088,
+     "tilePx": [
+      0.0,
+      25.2032,
+      156.0,
+      105.5936
+     ],
+     "tileScale": 0.1039,
+     "tileSeenSidePx": 83.5987
+    },
+    "dye_obsidian_ember": {
+     "previewPx": [
+      336.0,
+      423.3333,
+      504.0,
+      338.3333
+     ],
+     "previewScale": 0.3333,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 268.0518,
+     "tilePx": [
+      0.0,
+      25.6389,
+      156.0,
+      104.7222
+     ],
+     "tileScale": 0.1032,
+     "tileSeenSidePx": 82.9684
+    }
+   },
+   "besideLaid": {
+    "dye_galaxy-matching-cloak": {
+     "previewPx": [
+      336.0,
+      423.5474,
+      504.0,
+      337.9053
+     ],
+     "previewScale": 0.3362
+    },
+    "dye_many_coloured-matching-cloak": {
+     "previewPx": [
+      336.0,
+      425.2835,
+      504.0,
+      334.433
+     ],
+     "previewScale": 0.3358
+    },
+    "dye_obsidian_ember-matching-cloak": {
+     "previewPx": [
+      336.0,
+      420.705,
+      504.0,
+      343.59
+     ],
+     "previewScale": 0.3399
+    }
+   }
+  }
+ },
+ "sheet": {
+  "file": "../proof/Dusk Knight - The three prize dyes of CO13 of Round 4 as three pairs of cloaks, Round pictures with no row of the approved list, cut by a script and laid in the Outfitter's rooms in the four windows, a working sheet not approved - 1586x9534.jpg",
+  "bytes": 2812933,
+  "sha256": "5db1def7d11502f99d6dc31b29bfe5f57e0663d2f30fefc8c81efe411a126e31",
+  "quality": 84
+ },
+ "beside": {
+  "dye_galaxy-matching-cloak": {
+   "id": "dye_galaxy-matching-cloak",
+   "of": "dye_galaxy",
+   "shows": "matching cloak",
+   "name": "Galaxy dye",
+   "sheet": "CO13-2",
+   "figure": 1,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    0,
+    0,
+    1499,
+    1005
+   ],
+   "px": [
+    1499,
+    1005
+   ],
+   "seenPx": 631415,
+   "layoutPicture": null,
+   "file": "dyes-prize/dye_galaxy-matching-cloak.png",
+   "bytes": 1390887,
+   "sha256": "1f878109494c57f5b4cb329a51baee58300890d82e879352f87aed82dad94741"
+  },
+  "dye_many_coloured-matching-cloak": {
+   "id": "dye_many_coloured-matching-cloak",
+   "of": "dye_many_coloured",
+   "shows": "matching cloak",
+   "name": "Many-coloured dye",
+   "sheet": "CO13-4",
+   "figure": 1,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    11,
+    0,
+    1501,
+    996
+   ],
+   "px": [
+    1501,
+    996
+   ],
+   "seenPx": 635185,
+   "layoutPicture": null,
+   "file": "dyes-prize/dye_many_coloured-matching-cloak.png",
+   "bytes": 1342347,
+   "sha256": "92b25ccd97b1916708bdfea50fd0770f340c16350dc81ad2a2a1a6c56c21c081"
+  },
+  "dye_obsidian_ember-matching-cloak": {
+   "id": "dye_obsidian_ember-matching-cloak",
+   "of": "dye_obsidian_ember",
+   "shows": "matching cloak",
+   "name": "Obsidian Ember dye",
+   "sheet": "CO13-6",
+   "figure": 1,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    15,
+    0,
+    1483,
+    1011
+   ],
+   "px": [
+    1483,
+    1011
+   ],
+   "seenPx": 631082,
+   "layoutPicture": null,
+   "file": "dyes-prize/dye_obsidian_ember-matching-cloak.png",
+   "bytes": 1379120,
+   "sha256": "2fdd3169b6d2e19f93b6aba916faa3c4bdef8dfacc6805d0411491c93411e0fa"
+  }
+ }
+}

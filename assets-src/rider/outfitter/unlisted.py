@@ -37,6 +37,15 @@ A ROUND PICTURE THAT IS ONE LOOK (the second lot, the armours of Round 4): where
 `<sheet>-<n>` whole (CO9-3; the catalogue's `CO9-1 take 2` is the key CO9-1 and the file of that take), the store
 holds one file for that one look. It must hold ONE figure, which is the look; its file's name must hold the
 catalogue's `Picture` whole; two rows of the catalogue naming it, or another count of figures, is a stop.
+A LOOK OF SEVERAL ROUND PICTURES (the third lot, the prize dyes): where the catalogue's `Picture` names several, a
+part each (`CO13-1 crimson cloak; CO13-2 matching cloak`), game-plan/GAME-PLAN-catalogue.md l.58 says they are two
+reference tiles and not two items, both shown in preview, the crimson-cloak look worn by default, the choice
+Brandon's. The lead's kp130 (2) of Dec 13, 2026, 5:51 AM MT: "the crimson cloak is the looks picture in the tile and
+the room, and the matching cloak is cut beside it under its own name and bound nowhere"; on the sheet they stand "as
+three pairs, crimson beside matching, in the room at true size". So the look is cut from its FIRST picture, and each
+other picture is cut BESIDE it (the record's `beside`), named `<the look's id>-<what its part shows>`, asked by no
+room of the layout; on the sheet it is laid in the room over the plinth right after its look. Every picture of such
+a look must be a key of the words file, and each file's name must hold its own figure: else a stop.
 
 THE ROOMS are the carried layouts' (the words file's `layout`): the box named `preview art <id>` over the plinth and
 the box `look <name> picture` on a tile, in each window's own pixels (src/data/ui/rules.json, `shapes`). A cut is laid
@@ -129,11 +138,23 @@ def main():
         if key in rows:
             stop(f'{APPROVED} holds a row {key}: that Round picture is cut by its row, by cut.py or dyes.py, and not here')
 
-    wanted, not_cut, whole_raw = {}, [], {}
+    wanted, not_cut, whole_raw, beside_of = {}, [], {}, {}
     for item in group['order']:
         raw, name = group['items'][item][COLUMN]['raw'], group['items'][item]['Shown name']['raw']
         m = re.match(r'([A-Z]+\d+)-(\d+)', raw)
-        if m and m[0] in keys:                       # a Round picture that is one look: its one figure
+        heads = [re.fullmatch(r'([A-Z]+\d+-\d+) (.+)', p) for p in raw.split('; ')]
+        if len(heads) > 1 and all(heads) and any(h[1] in keys for h in heads):    # a look of several Round pictures: worn in its first, the others beside it
+            for n, h in enumerate(heads):
+                if h[1] not in keys:
+                    stop(f'{item} names {h[1]} among the pictures of its look, and that is no key of the words')
+                if h[1] in wanted or h[1] in beside_of:
+                    stop(f'the catalogue names {h[1]} for two looks, and it is one look by its key')
+                whole_raw[h[1]] = h[1]               # its file names its own figure
+                if n == 0:
+                    wanted[h[1]] = {1: item}
+                else:
+                    beside_of[h[1]] = (item, h[2])
+        elif m and m[0] in keys:                     # a Round picture that is one look: its one figure
             if m[0] in wanted:
                 stop(f'the catalogue names {m[0]} for two looks, and it is one look by its key')
             wanted[m[0]] = {1: item}
@@ -146,7 +167,7 @@ def main():
             why = NO_FIGURE if not m else NOT_OF if row is None else BY_ROW if own else NOT_ASKED
             not_cut.append(dict(id=item, name=name, picture=raw, row=row, why=why, layoutPicture=asked.get(name)))
 
-    sources, cuts, pictures, files, opened = [], {}, {}, {}, {}
+    sources, cuts, pictures, files, opened, beside = [], {}, {}, {}, {}, {}
     for s in words['sheets']:
         key = s['key']
         path = os.path.join(a.src, os.path.basename(s['file']))
@@ -163,8 +184,8 @@ def main():
             stop(f'{s["file"]} does not name the catalogue\'s Picture {whole_raw[key]} whole')
         haze = np.asarray(im.getchannel('A'))
         sources.append(dict(key=key, approvedRow=None, standing=NO_ROW, file=s['file'], blob=s['blob'], sha256=sha(path), bytes=os.path.getsize(path),
-                            px=list(im.size), figures=len(order), cut=len(wanted.get(key, {})),
-                            notCut=[n for n in range(1, len(order) + 1) if n not in wanted.get(key, {})],
+                            px=list(im.size), figures=len(order), cut=len(wanted.get(key, {})) + (1 if key in beside_of else 0),
+                            notCut=[n for n in range(1, len(order) + 1) if n not in wanted.get(key, {}) and key not in beside_of],
                             shapesThatAreNoFigure=[dict(boxPx=f['box'], pixels=f['area']) for f in small],
                             pixelsOfHaze=int(((haze > 0) & (haze < SEEN)).sum()), pixelsSeen=int((haze >= SEEN).sum())))
         for n, item in sorted(wanted.get(key, {}).items()):
@@ -177,6 +198,15 @@ def main():
             cuts[item] = dict(id=item, name=name, look=group['items'][item]['Look']['raw'], sheet=key, figure=n, approvedRow=None, standing=NO_ROW,
                               boxPx=order[n - 1]['box'], px=list(pic.size), seenPx=int((np.asarray(pic.getchannel('A')) >= SEEN).sum()),
                               layoutPicture=asked.get(name), file=f'{CUTS}/{item}.png', bytes=len(body), sha256=hashlib.sha256(body).hexdigest())
+        if key in beside_of:                         # another picture of a look: its one figure, cut beside the look, asked by no room
+            item, shows = beside_of[key]
+            pic = cut_of(im, marks, solid, order[0])
+            body = png_of(pic)
+            bid = f'{item}-{shows.replace(" ", "-")}'
+            pictures[bid], files[bid] = pic, body
+            beside[bid] = dict(id=bid, of=item, shows=shows, name=group['items'][item]['Shown name']['raw'], sheet=key, figure=1, approvedRow=None, standing=NO_ROW,
+                               boxPx=order[0]['box'], px=list(pic.size), seenPx=int((np.asarray(pic.getchannel('A')) >= SEEN).sum()),
+                               layoutPicture=None, file=f'{CUTS}/{bid}.png', bytes=len(body), sha256=hashlib.sha256(body).hexdigest())
     items = [i for i in group['order'] if i in cuts]
     if not items:
         stop(f'the catalogue names no look of {GROUP} in ' + ', '.join(keys))
@@ -201,6 +231,12 @@ def main():
         sides, small = sorted(l['seenSidePx'] for l in laid.values()), sorted(l['tileSeenSidePx'] for l in laid.values())
         windows[fam] = dict(layout=rel, windowPx=[v * by for v in shapes[fam]['pt']], pxPerPt=by, previewRoomPx=rnd(room), tileRoomPx=rnd(tile[2:]),
                             seenSideSpread=rnd(sides[-1] / sides[0]), tileSeenSideSpread=rnd(small[-1] / small[0]), laid=laid)
+        if beside:                                   # a cut beside its look, laid in the room over the plinth as its look is; no tile holds it
+            windows[fam]['besideLaid'] = {}
+            for bid in beside:
+                size = beside[bid]['px']
+                p = whole_of(room, size)
+                windows[fam]['besideLaid'][bid] = dict(previewPx=rnd(p), previewScale=rnd(p[2] / size[0]))
 
     out_name, sheet_rec = None, None
     if a.sheet or a.look:
@@ -221,7 +257,9 @@ def main():
         for fam in families:
             w = windows[fam]
             r = w['previewRoomPx']
-            pre = [on(r[2:], [w['laid'][i]['previewPx'][0] - r[0], w['laid'][i]['previewPx'][1] - r[1]] + w['laid'][i]['previewPx'][2:], pictures[i]) for i in items]
+            at = {**w['laid'], **w.get('besideLaid', {})}
+            shown = [j for i in items for j in [i] + [b for b in beside if beside[b]['of'] == i]]     # each look and, right after it, the cuts beside it
+            pre = [on(r[2:], [at[j]['previewPx'][0] - r[0], at[j]['previewPx'][1] - r[1]] + at[j]['previewPx'][2:], pictures[j]) for j in shown]
             til = [on(w['tileRoomPx'], w['laid'][i]['tilePx'], pictures[i]) for i in items]
             sc = sorted(w['laid'][i]['previewScale'] for i in items)
             ts = sorted(w['laid'][i]['tileScale'] for i in items)
@@ -244,6 +282,8 @@ def main():
                 + (f'. NOT CUT, {len(not_cut)} of the catalogue\'s {len(group["order"])} {KIND}: '
                    + '; '.join(f'{sum(1 for n in not_cut if n["why"] == why)} since {why} ({", ".join(n["name"] + " " + n["picture"].split(" ")[0] for n in not_cut if n["why"] == why)})' for why in reasons)
                    if not_cut else f'. Every one of the catalogue\'s {len(group["order"])} {KIND} is cut')
+                + ('. CUT BESIDE ITS LOOK by the lead\'s kp130 (2), bound nowhere, on no tile; in each room over the plinth below a look stands first, as worn, and right after it the cut beside it: '
+                   + ', '.join(f'{b["name"]}, {b["shows"]} ({b["sheet"]}, {b["px"][0]}x{b["px"][1]} px, {b["seenPx"]} pixels seen)' for b in beside.values()) if beside else '')
                 + '. Yellow edge: the room. The ground is the tile\'s own fill of the layout; the plinth, the plates and the words of the page are not drawn.')
         head = [(f_t, words['title']), (f_b, MAKE.STATUS), (f_b, 'NO ROW OF THE APPROVED LIST: ' + words['standing']), (f_b, words['says']), (f_s, auto),
                 (f_b, 'WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md): ' + words['faults'])]
@@ -300,8 +340,8 @@ def main():
         sheet_rec = json.load(open(os.path.join(HERE, RECORD))).get('sheet') if os.path.exists(os.path.join(HERE, RECORD)) else None
 
     os.makedirs(os.path.join(HERE, CUTS), exist_ok=True)
-    for item in items:
-        with open(os.path.join(HERE, cuts[item]['file']), 'wb') as fh:
+    for item in items + list(beside):
+        with open(os.path.join(HERE, (cuts.get(item) or beside[item])['file']), 'wb') as fh:
             fh.write(files[item])
     record = dict(
         what=words['what'],
@@ -322,10 +362,12 @@ def main():
         windows=windows,
         sheet=sheet_rec,
     )
+    if beside:                                       # the record of a tab with no such look keeps its form
+        record['beside'] = beside
     with open(os.path.join(HERE, RECORD), 'w') as fh:
         json.dump(record, fh, indent=1)
         fh.write('\n')
-    print(f'{RECORD} written: {len(items)} cuts, {len(not_cut)} {KIND} not cut' + (f'; the sheet {out_name}, {sheet_rec["bytes"]} B at quality {sheet_rec["quality"]}' if a.sheet else ''))
+    print(f'{RECORD} written: {len(items)} cuts, {len(beside)} cut beside a look, {len(not_cut)} {KIND} not cut' + (f'; the sheet {out_name}, {sheet_rec["bytes"]} B at quality {sheet_rec["quality"]}' if a.sheet else ''))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,46 @@
+{
+ "record": "dyes-prize.json",
+ "cuts": "dyes-prize",
+ "group": "Store and Outfitter / Dyes",
+ "layout": "src/ui/layouts/outfitter/tab_dyes_{family}.json",
+ "kind": "dyes",
+ "what": "The Outfitter, seventh piece, its third lot, the third of its three parts: the three prize dyes, each of two Round pictures of CO13 (the crimson cloak and the matching cloak), which hold no row of the approved list, each picture the one figure of its Round picture, cut whole at its own pixels; the crimson cloak is the look, laid in the two rooms of the Outfitter's dyes tab in the four windows, and the matching cloak is cut beside it and laid in the room over the plinth beside it.",
+ "standing": "references/approved/APPROVED.tsv holds no row for these Round pictures: its CO keys are CO1 to CO4, and these dyes of Round 4 are CO13. They are cut as WORKING looks by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, each shown as not approved, and are named to Brandon in a status.",
+ "sheets": [
+  {
+   "key": "CO13-1",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO13-1 - Clean - 1515x1038.png",
+   "blob": "855adb1182a50e173d591928ebb29e5214e8d162"
+  },
+  {
+   "key": "CO13-2",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO13-2 - Clean - 1515x1038.png",
+   "blob": "a597c245a954f9063e7a8102b7bb46177750abf7"
+  },
+  {
+   "key": "CO13-3",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO13-3 - Clean - 1515x1038.png",
+   "blob": "48c0f89bb136c766eaa69bd6d83a972b21f2b1fb"
+  },
+  {
+   "key": "CO13-4",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO13-4 - Clean - 1515x1038.png",
+   "blob": "66d30c577c61c10e2dbfb54394c216a6ec95715a"
+  },
+  {
+   "key": "CO13-5",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO13-5 - Clean - 1515x1038.png",
+   "blob": "f962deeb7efbd321be11576ee6194d89edd31d10"
+  },
+  {
+   "key": "CO13-6",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO13-6 - Clean - 1515x1038.png",
+   "blob": "9f11a4c76fc26c01b3143a8d63b11274627ee54c"
+  }
+ ],
+ "aRow": 2,
+ "title": "THE OUTFITTER, SEVENTH PIECE, THIRD LOT, THE THIRD OF THREE SHEETS: the three prize dyes of CO13 of Round 4 AS THREE PAIRS, the crimson cloak beside the matching cloak, each a Round picture of its own which holds NO ROW OF THE APPROVED LIST, cut by a script and laid in the rooms of the Outfitter's dyes tab in the four windows. A WORKING SHEET, NOT APPROVED. THE CHOICE OF THE CLOAK IS BRANDON'S.",
+ "says": "WHAT THIS IS: each is the one figure of its own Round picture, the WHOLE rider in that dye with his lance, his cape, his red plume and the horse in its red cloth, every pixel as the Round picture has it, cut by its own alpha; nothing is painted and no take is made. THE PAIRS: the catalogue names two Round pictures for each prize dye, the first with the crimson cloak every other dye is shown with, the second with a matching cloak in the dye's own colours (game-plan/GAME-PLAN-catalogue.md l.83 to l.85). The plan (the same file, l.58): the two are reference tiles and not two items; both are shown in preview; the crimson-cloak look is worn by default; Brandon picks whether to use the matching cloak after seeing both; neither changes the plume, the horse cloth or the armour's outline. The lead's kp130 (2) of Dec 13, 2026, 5:51 AM MT: the crimson cloak is the look's picture in the tile and the room, the matching cloak is cut beside it under its own name and bound nowhere, and they stand here as three pairs in the room at true size. So in each window's room over the plinth a ROW IS A PAIR: left the crimson cloak, the look as worn; right the matching cloak. The tiles show the crimson cloak alone. UNTIL BRANDON'S WORD THE CRIMSON IS WORN. Each is laid whole, as the game lays a picture whole today (in the middle of its room, never larger than its file), in each window at 100 percent. All are BOUND NOWHERE: the game draws a plain plate in both rooms today. THE DYES OF ROUND 4 ARE THREE SHEETS, a words file each: the six dyes of CO11, the four finishes of CO12, and this one.",
+ "faults": "(1) ONE THING READS AS ANOTHER, the gravest, on a tile in every window, where the crimson cloak is worn: a dye turns the plate of the rider's armour and nothing else, and the armour is a small part of the figure; the red cape, the red plume, the lance, the horse and its red cloth are the same in all three and fill the tile. On the computer's tile the Galaxy dye reads as a blue rider and is not told from Azure and gold of the first sheet (no star is seen below the room's size); the Many-coloured dye reads as a green rider with a yellow helm; the Obsidian Ember dye reads as a dark rider, its amber seams not seen. So the three prizes, earned and not bought, are no more told on a tile than a plain dye is. Also, in the rooms and on the tiles seen: the horse and its tail are brown and the ground of this tab is brown, so the horse's legs and tail are held by their dark outline alone. FOR BRANDON'S CHOICE, what a fresh eye would meet in the pairs: the matching cloak turns the largest shape of the figure, so in the room a rider in a matching cloak is told from every other dye at once; whether a tile would tell it is NOT SEEN, since by kp130 (2) no tile wears it. Under a matching cloak the red plume and the red horse cloth stay, as the plan says they do, so a blue or a charcoal cloak flies over a red cloth and under a red plume; the gold sunburst stays on all six cloaks. The Obsidian Ember's matching cloak is charcoal on this tab's brown ground, the least contrast of the six, and is held by the amber line along its edge. The crimson cloak keeps a prize dye of one family with every other dye. (2) DOES NOT MATCH: there is no approved picture of these dyes to match (CO13 holds no row of the approved list); each is at the gallop, lance couched and cape streaming, over a plinth that stands still; and each is laid by its own box, not on the one canvas of the approved armours and the dyes of CO3 and CO4, so in this one tab, from an approved dye to one of these, the same rider stands at another size and another place (not seen side by side here). Against the catalogue's lines, in the computer's room and on the armour's back half at 100 percent of the Round picture: the Galaxy dye reads as its line says, midnight blue with a turquoise sweep and small white stars; the Many-coloured dye reads as blocks of teal, green, blue and yellow with silver and gold edges, and the black enamel edging of its line is not told from the figure's own dark outline; the Obsidian Ember dye reads as its line says, charcoal with narrow amber seams. The matching cloaks, which the catalogue names and does not describe: the Galaxy's is midnight blue with a turquoise sweep and stars; the Many-coloured's is three bands, yellow, teal and blue; the Obsidian Ember's is charcoal with an amber line along its edge. (3) VISIBLE SEAM OR EDGE: the lance's point and the cape's tail are the two ends of a cut and stand against the room's two sides with no air in the computer's room, for all six; the plume stands near the room's top; a hard edge on a plain ground and no shade under the hooves; no edge of a cut's box and no haze was seen on the brown fill at 100 percent; not looked at on a light ground. (4) FLICKER OR POP between the two of a pair and between the three: none seen. The six cuts are of nearly one size (the spreads of the three looks are in each window's line; the cuts beside them are not in those spreads) and by the painter's eye the horse stands at one place in all six rooms of the computer's window, so from the crimson to the matching only the cloak turns. (5) BLURRY: none seen; no cut is drawn larger than its file. NOT JUDGED: how they stand on the plinth itself and under the page's plates, which are not drawn here; how the game would show two pictures of one look in preview, which no layout holds today; a prize dye under another armour, banner or horse cloth, which no picture shows. SEEN BY THE PAINTER, on the look made from these words before the faults were written: the tiles of the four windows and the three pairs in the six rooms of the computer's window at 100 percent, the right ends of the windows' lines, the look whole much reduced; and before it the six Round pictures whole at half their pixels and the back half of each armour with its cloak at 100 percent. NOT SEEN: the rooms of the iPad's and the two phones' windows at 100 percent (the same cuts, drawn a little smaller or larger), and the sheet itself before its run. WHAT THE PAINTER WOULD DO NEXT, not done here: give the tile ONE BOX of the figure by the lead's kp130 (1), for a dye the rider's body from helm to greave; lay these on the one canvas of the approved armours and the dyes, which cures the step of (2); on Brandon's word for the matching cloaks, bind them where he says.",
+ "file": "The three prize dyes of CO13 of Round 4 as three pairs of cloaks, Round pictures with no row of the approved list, cut by a script and laid in the Outfitter's rooms in the four windows, a working sheet not approved"
+}

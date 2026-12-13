@@ -1,0 +1,46 @@
+{
+ "record": "dyes-colours.json",
+ "cuts": "dyes-colours",
+ "group": "Store and Outfitter / Dyes",
+ "layout": "src/ui/layouts/outfitter/tab_dyes_{family}.json",
+ "kind": "dyes",
+ "what": "The Outfitter, seventh piece, its third lot, the first of its three parts: the six dyes of the Round pictures CO11-1 to CO11-6, which hold no row of the approved list, each the one figure of its Round picture, cut whole at its own pixels and laid in the two rooms of the Outfitter's dyes tab in the four windows.",
+ "standing": "references/approved/APPROVED.tsv holds no row for these Round pictures: its CO keys are CO1 to CO4, and these dyes of Round 4 are CO11. They are cut as WORKING looks by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, each shown as not approved, and are named to Brandon in a status.",
+ "sheets": [
+  {
+   "key": "CO11-1",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO11-1 - Clean - 1515x1038.png",
+   "blob": "1be0b79a0765a98ed99423165804500ee042fe16"
+  },
+  {
+   "key": "CO11-2",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO11-2 - Clean - 1515x1038.png",
+   "blob": "5115a6c04eff4c2a5c59ed25422bc3ee27a81a33"
+  },
+  {
+   "key": "CO11-3",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO11-3 - Clean - 1515x1038.png",
+   "blob": "80991fe62fb27aa6591fa251e96b48af5b550ce1"
+  },
+  {
+   "key": "CO11-4",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO11-4 - Clean - 1515x1038.png",
+   "blob": "57ed4623d0631c9fda120da491ff5085b6763248"
+  },
+  {
+   "key": "CO11-5",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO11-5 - Clean - 1515x1038.png",
+   "blob": "6dd8e3edd23c8d960080da0f468d5ea5c045e4e3"
+  },
+  {
+   "key": "CO11-6",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO11-6 - Clean - 1515x1038.png",
+   "blob": "81fb6d5ae19e19cc5787097ca22f3e15cf16ad2a"
+  }
+ ],
+ "aRow": 3,
+ "title": "THE OUTFITTER, SEVENTH PIECE, THIRD LOT, THE FIRST OF THREE SHEETS: the six dyes of CO11 of Round 4, each a Round picture of its own which holds NO ROW OF THE APPROVED LIST, cut by a script and laid in the two rooms of the Outfitter's dyes tab in the four windows. A WORKING SHEET, NOT APPROVED.",
+ "says": "WHAT THIS IS: each is the one figure of its own Round picture, the WHOLE rider in that dye with his lance, his red cape, his red plume and the horse in its red cloth, every pixel as the Round picture has it, cut by its own alpha; nothing is painted and no take is made. Each is laid whole, as the game lays a picture whole today (in the middle of its room, never larger than its file), in the room over the plinth and on a tile, in each window at 100 percent. It is BOUND NOWHERE: the game draws a plain plate in both rooms today. The names are the catalogue's (game-plan/GAME-PLAN-catalogue.md l.69 to l.72, l.77 and l.78). THE DYES OF ROUND 4 ARE THREE SHEETS, a words file each: this one (CO11-1 to CO11-6: four plain pairs of colours and the two patterned dyes), the four finishes of CO12, and the three prize dyes of CO13 with their pairs of cloaks. The dyes of CO3 and CO4 are rows of the approved list and are the third piece's cuts, on its own sheets.",
+ "faults": "(1) ONE THING READS AS ANOTHER, the gravest, on a tile in every window: a dye turns the plate of the rider's armour and nothing else, and the armour is a small part of the figure; the red cape, the red plume, the lance, the horse and its red cloth are the same in all six and fill the tile, so six tiles in a row read as one red rider six times with a spot of another colour at its middle. The six are told apart by that spot's colour alone, on every tile seen: blue, green, pale sand, purple, yellow, white. The second colour of each name (the gold, the silver, the turquoise, the black rim, the black quarters) is not seen on the computer's tile and is a hint on the phones' and the iPad's. Nearest to each other: Azure and gold beside Royal purple and silver (a blue beside a blue-violet), and Sand and turquoise beside the Black and white (both a pale rider). What the eye meets first on every tile is the red cape. Also, in the rooms and on the tiles seen: the horse and its tail are brown and the ground of this tab is brown, so the horse's legs and tail are held by their dark outline alone. (2) DOES NOT MATCH: there is no approved picture of these dyes to match (CO11 holds no row of the approved list); each is at the gallop, lance couched and cape streaming, over a plinth that stands still; and each is laid by its own box, not on the one canvas of the approved armours and the dyes of CO3 and CO4, so in this one tab, from an approved dye to one of these, the same rider stands at another size and another place (not seen side by side here). Against the catalogue's lines, in the computer's room and on the armour's back half at 100 percent of the Round picture: Azure and gold, Forest green and silver, Sand and turquoise and Royal purple and silver read as their lines say, the sand's turquoise trim the broadest edge of the six; Yellow and black reads as yellow plate with a broad black rim, as its line says, and carries a painted shine like the other five, so that it is matte is not told; the Black and white reads as white plate with black parts at the helm and the legs, its quarters not counted and its reversed trim not told by the painter's eye, and its helm's edge reads as gold. (3) VISIBLE SEAM OR EDGE: the lance's point and the cape's tail are the two ends of a cut and stand against the room's two sides with no air in the computer's room, for all six; the plume stands near the room's top; a hard edge on a plain ground and no shade under the hooves; no edge of a cut's box and no haze was seen on the brown fill at 100 percent; not looked at on a light ground. (4) FLICKER OR POP between the six: none seen. The six cuts are of nearly one size (the spreads are in each window's line) and by the painter's eye the horse stands at one place from dye to dye in the computer's room, so from tile to tile and from room to room only the plate's colour turns. (5) BLURRY: none seen; no cut is drawn larger than its file. NOT JUDGED: how they stand on the plinth itself and under the page's plates, which are not drawn here; a dye under another armour, banner or horse cloth, which no picture shows. SEEN BY THE PAINTER, on the look made from these words before the faults were written: the tiles of the four windows and the six rooms of the computer's window at 100 percent, the right ends of the windows' lines, the look whole much reduced; and before it the six Round pictures whole at half their pixels and the back half of each armour at 100 percent. NOT SEEN: the rooms of the iPad's and the two phones' windows at 100 percent (the same cuts, drawn a little smaller or larger), and the sheet itself before its run. WHAT THE PAINTER WOULD DO NEXT, not done here: give the tile ONE BOX of the figure by the lead's kp130 (1), for a dye the rider's body from helm to greave, so that the dye fills the tile and the cape does not; lay these on the one canvas of the approved armours and the dyes, which cures the step of (2).",
+ "file": "The six dyes of CO11 of Round 4, Round pictures with no row of the approved list, cut by a script and laid in the Outfitter's two rooms in the four windows, a working sheet not approved"
+}
