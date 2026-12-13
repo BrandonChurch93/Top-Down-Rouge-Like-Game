@@ -44,11 +44,20 @@
 //       each value of the plan's row;
 //   (6) at each value, a press of FALL on every step inside that guard ends no run (he lies, the prompt
 //       stands, the charge is whole), and the same press on the first step past it ends the run by his
-//       death: the half of the harm that ends the run (floor reader 7's reading of Dec 13, 2026).
+//       death: the half of the harm that ends the run (floor reader 7's reading of Dec 13, 2026);
+//   (7) a value changed while a prompt STANDS open does not move that prompt's guard: the rules hold the
+//       new number (so the next prompt would be guarded by it), the standing prompt keeps the word it
+//       opened with, a press inside it is still refused and the first press past it raises him. The
+//       contract's own word for the hand and the chest is the ground (src/sim/contract/inputs.ts, the input
+//       `options`: "a hand, a reroll, a refill or a chest's decision that begins after it is guarded by
+//       it"); the prompt is read the same way, by the same input and with no Pause over it. At each value
+//       of the plan's row. (My own piece by rule 24 (6), the keeper's yes of Dec 13, 2026, 12:08 AM MT.)
 //
 // NOT HELD HERE: the hand's and the chest's guards (tests/sim/cards/, tests/sim/chests/player-delay.test.ts,
-// their owners'); the look of the buttons (the two files named above); a value changed while a prompt
-// stands (the guard is laid when the prompt opens: no line says a standing one is laid anew, and none is).
+// their owners'); the look of the buttons (the two files named above); the guard a Resume or a ride taken up
+// lays anew on a prompt that stands open (the contract's `guardAnew`; the keeper's row O3540, the contract
+// builder's); the teeth of clause (7), which lie in the loop's taking of the input `options` and in no file
+// of the rider (it is seen green alone).
 //
 // None of these is a clause of the view: each is ridden at the data's own start of the view and at a view
 // of 1 BY NAME (ZOOM_NONE). No number of the game is typed here: the values are the plan's own row (read
@@ -177,6 +186,29 @@ describe('row O3164: the Revive prompt\'s guard is the greater of the data\'s nu
           expect(ended(report.events)).toEqual([DEATH]);
           expect(state.run.end?.route).toBe(DEATH);
           expect(state.rider.reviveLeft).toBe(CHARGES);
+        });
+
+        it(`(7) ${told}, chosen while the prompt stands: that prompt's guard does not move`, () => {
+          const sim = ride(seed, view, null);
+          const state = sim.state;
+          sim.step();
+          const { gate, inputFrom } = fall(sim);
+          expect(inputFrom - gate).toBe(guardOf(null));
+          const report = sim.step([changed(seconds)]);
+          expect(report.worldTick).toBe(false);
+          // The rules hold the new number, and the standing prompt keeps the word it opened with.
+          expect(state.options?.cardInputDelayS).toBe(seconds);
+          expect(state.run.overlay).toEqual({ kind: 'revive', inputFrom });
+          while (state.run.gateTick < inputFrom) {
+            const waited = sim.step([RISE]);
+            expect(has(waited.events, 'revived')).toBe(false);
+            expect(state.run.overlay).toEqual({ kind: 'revive', inputFrom });
+            expect(state.rider.reviveLeft).toBe(CHARGES);
+          }
+          const risen = sim.step([RISE]);
+          expect(has(risen.events, 'revived')).toBe(true);
+          expect(state.rider.hp).toBeGreaterThan(NONE);
+          expect(state.run.overlay).toBeNull();
         });
 
         it(`(5) ${told}, chosen inside the run: the next prompt that opens holds it`, () => {
