@@ -89,7 +89,7 @@ import { ensureBuilt, launch, pngBytes, record, serveDist } from './browser.mjs'
 import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { REPLAY_DIR, checkFile, committedReplays, differenceWords, knownWords, openRules, readReplay, replayFaults } from './lib/replay-run.mjs';
 import { refuseDataOnDisk } from './lib/judged-data.mjs';
-import { windowsAsked } from './lib/game-page.mjs';
+import { NOT_OWN_FAMILY, deviceWindow, laidOf, windowsAsked } from './lib/game-page.mjs';
 import { keptAlive, recordRide, windowStart } from './lib/judged-ride.mjs';
 import { headlessHashes, writeWindow } from './views.mjs';
 
@@ -819,6 +819,43 @@ export function frameWindow(window) {
 }
 
 /**
+ * Whether the browser of a real-frames leg gives the page a finger: where the window's device has one, or the
+ * leg's input is the finger (the page takes a touch only from a browser that has touch).
+ * @param {{ touch?: boolean }} window
+ * @param {string} input
+ */
+export function frameTouch(window, input) {
+  return window.touch === true || input === 'touch';
+}
+
+/**
+ * What a real-frames leg says of the window the page laid (the keeper's row O3484: "print in every log the
+ * family and the scale the page laid; a ride whose family is not the named window's own stops with a word").
+ * The plain address reads its window from the browser and lays a family by its points and its touch alone, so
+ * what the page laid is READ (laidOf, tools/lib/game-page.mjs) and held against the window's own family, the
+ * data's (deviceWindow). `text`: how the leg opened the window, the family and the scale the page laid, the
+ * window's own family: in the leg's line and its record, always. `fault`: null on the window's own family;
+ * else the words the leg stops with, before its Ride is pressed.
+ * PICK (the row names "the named window's own" family, and no window by a finger its device has not): the
+ * own family is the WINDOW's for every input. The pair wide-touch, which no leg rides unless --pairs names
+ * it, gives the computer's window a finger, and the window rule lays a touch window as no computer
+ * (src/core/window.ts): such a leg stops with the word, as a leg of any other pair would. TO UNDO: reckon the
+ * own family by window and input here, and hold it in tests/capture/playproof-laid.test.ts.
+ * @param {{ name: string, width: number, height: number, touch?: boolean, deviceScale?: number }} window
+ * @param {string} input
+ * @param {{ family: string | null, scale: number | null } | null | undefined} laid
+ * @returns {{ own: string, ok: boolean, text: string, fault: string | null }}
+ */
+export function frameLaid(window, input, laid) {
+  const own = deviceWindow(window.name).family;
+  const opened = frameWindow(window);
+  const family = laid?.family ?? null;
+  const ok = family === own;
+  const text = `opened at ${opened.viewport.width} by ${opened.viewport.height} points at ${opened.deviceScaleFactor} px a point, ${frameTouch(window, input) ? 'touch' : 'no touch'}; the page laid the family ${family} at scale ${laid?.scale ?? null}; the window's own family is ${own}`;
+  return { own, ok, text, fault: ok ? null : `${NOT_OWN_FAMILY}: the page laid the family ${family} and the window's own is ${own}; the leg is not ridden and nothing of it is measured` };
+}
+
+/**
  * The pairs a run of the legs alone rides (--frames with no --gate): the leg's two, or each pair --pairs names,
  * in the grid's order. Under --gate the leg stays with its two pairs.
  * @param {string | null | undefined} asked the word of --pairs, a list by commas
@@ -904,6 +941,7 @@ export function framesVerdict({ pauses, inputs, steps, hz, stallMs, stuck = fals
   const named = [];
   const notLeft = 'Resume, pressed more than once by the device, did not leave Pause by the span\'s end';
   if (stuck) (software ? named : faults).push(notLeft);
+  // A leg already stopped by a fault (others) is not also told that its span saw nothing: `faults` holds it.
   if (first.length === 0 && faults.length === 0 && steps < hz) (software && counted.length > 0 && steps > 0 ? named : faults).push(`the span did not hold the ride's first second (${steps} steps of ${hz}): the leg saw nothing`);
   return { red: first.length + faults.length > 0, known: first.length > 0 && faults.length === 0, faults: [...first, ...faults], counted, named, unsent, firstSecond: software ? FIRST_SECOND.notJudged : FIRST_SECOND.judged };
 }
@@ -926,7 +964,7 @@ export function framesLine(leg, joins) {
   const word = !leg.red ? framesGreen(leg.software === true) : joins ? 'RED' : leg.known ? 'red, the known pause' : 'red';
   const s = (ms) => (ms / 1000).toFixed(1);
   const rode = leg.frames === undefined ? '' : `: ${leg.steps} steps in ${leg.frames} frames over ${s(leg.rodeMs)} s (longest ${Math.round(leg.longestMs)} ms, ${leg.overStall} over the stall's ${Math.round(leg.stallMs)} ms), ${s(leg.pausedMs)} s of them in Pause; ${leg.counted.length} Pause(s) laid right after a frame over the stall length and pressed on${leg.counted.length ? ` (${leg.counted.map((p) => `${s(p.atMs)} s, step ${p.step}${p.early ? ', in the first second' : ''}, the frame ${Math.round(p.frameMs)} ms`).join('; ')})` : ''}, Resume pressed ${leg.resumes ?? 0} time(s) by the device; the rules' inputs the proof did not send: focusLost ${leg.unsent.focusLost}, pause ${leg.unsent.pause}`;
-  return `playproof: FRAMES ${word}  ${leg.pair}  the plain address by the page's own frames, Ride by the ${leg.input}, nothing sent for ${leg.spanS} s${leg.throttle ? ` (under the browser's CPU throttle of ${leg.throttle})` : ''}${rode}${leg.faults.length ? ` | ${leg.faults.join('; ')}` : ''}${leg.software ? ` | the first-second rule ${FIRST_SECOND.notJudged}; what the card's frames' length made is counted and named, not red${leg.named?.length ? ` (${leg.named.join('; ')})` : ''}` : ''}${leg.red && !joins ? ` | a named step: this tree does not hold the cure (${REAL_FRAMES.cure}), and the gate is not failed by it` : ''}`;
+  return `playproof: FRAMES ${word}  ${leg.pair}  ${leg.lay ?? 'what the page laid was NOT READ'}; the plain address by the page's own frames, Ride by the ${leg.input}, nothing sent for ${leg.spanS} s${leg.throttle ? ` (under the browser's CPU throttle of ${leg.throttle})` : ''}${rode}${leg.faults.length ? ` | ${leg.faults.join('; ')}` : ''}${leg.software ? ` | the first-second rule ${FIRST_SECOND.notJudged}; what the card's frames' length made is counted and named, not red${leg.named?.length ? ` (${leg.named.join('; ')})` : ''}` : ''}${leg.red && !joins ? ` | a named step: this tree does not hold the cure (${REAL_FRAMES.cure}), and the gate is not failed by it` : ''}`;
 }
 
 // ----------------------------------------------------------------------------------------------------------
@@ -1735,7 +1773,7 @@ async function realFrames(browser, baseUrl, window, input, rules, dir, { holder 
   const opened = frameWindow(window);
   const leg = { pair, window: window.name, input, opened, spanS: REAL_FRAMES.spanS, stallMs, hz, software, ...(throttle === null ? {} : { throttle }) };
   const context = await browser.newContext({
-    ...opened, hasTouch: window.touch || input === 'touch',
+    ...opened, hasTouch: frameTouch(window, input),
     colorScheme: 'dark', reducedMotion: 'no-preference',
   });
   const outside = [];
@@ -1774,6 +1812,11 @@ async function realFrames(browser, baseUrl, window, input, rules, dir, { holder 
     await page.evaluate(() => window.showcase.ready);
     leg.drive = await page.evaluate(() => window.showcase.info().drive ?? null);
     if (leg.drive !== 'clock') throw new Error(`the plain address is driven by "${leg.drive}", not by the page's own clock`);
+    // What the page laid (row O3484): read, said in the leg's line and its record, and the leg stops here on another family than the window's own.
+    leg.laid = await laidOf(page);
+    const lay = frameLaid(window, input, leg.laid);
+    leg.lay = lay.text;
+    if (!lay.ok) throw new Error(lay.fault);
     const cdp = await context.newCDPSession(page);
     // --throttle RATE: the browser's own CPU throttle (the page's thread RATE times slower), from before the Ride is pressed.
     if (throttle !== null) await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle });
