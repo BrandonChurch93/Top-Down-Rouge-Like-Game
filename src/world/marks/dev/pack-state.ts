@@ -6,6 +6,7 @@ import { levels, settingNumber } from '../../../data/index';
 import { addEnemy, addHazard, buildData, fieldZoomChoices, levelId, makeFixture, parseLevelId, shapeBox, shapeHoled, viewOf } from '../../../sim/contract/index';
 import type { AnyShape, DamageClass, Enemy, EnemyForm, Hazard, HazardShape, State } from '../../../sim/contract/index';
 import { landCodeOf } from '../../../scenes/level/lands';
+import { eliteClass, eliteNumber, radians } from '../../../sim/enemies/elites/index';
 import { PACK, barPlaces, denseCone, densePlaces, holedPlaces, holedStrip, packLane, packPlaces, packRing, thinPlaces } from './pack-places';
 import type { CapName } from './pack-places';
 import { slabBoard, slabCard } from './slabs';
@@ -28,6 +29,9 @@ import { PREVIEW_LAY, crossCardOf, layPreview, type PreviewWhich } from './previ
 import { chaseModules, layStatusChase, type ChaseCast } from './status-chase';
 import { STATUS_BAR, layStatus, layStatusClose, layStatusSpots, layStatusWalk } from './status-lay';
 import QUAKE from './quake-strip.json';
+
+/** The card of the lay `cleave`, by its heading in the data (the elites' hand reads it so). */
+const CLEAVE = 'Heavy Cleave, Ironclad Captain';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -91,7 +95,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'quake' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'snag' | 'edge' | 'status' | 'toll' | 'preview';
+  lay?: 'pair' | 'dense' | 'cleave' | 'thin' | 'bar' | 'holed' | 'quake' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'snag' | 'edge' | 'status' | 'toll' | 'preview';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -486,6 +490,21 @@ export function packState(asked: Asked, aspect: number): PackState {
         if (near) cone.ownerId = near.id;
       }
     }
+  } else if (asked.lay === 'cleave') {
+    // A LARGER CONE (the keeper's row O2649, cell 1: the growing fill of a cone; the dense cone above is the
+    // land's smallest). The card is the Ironclad Captain's Heavy Cleave (game-plan/ENEMIES-elites.md l.32 on;
+    // the keeper's sheet names it among the first level's cones): its reach, its breadth and its class are
+    // the data's, read by the names the elites' hand reads them by (src/sim/enemies/elites/cards.ts,
+    // coneCard), and held equal to the rules' own cone by tests/world/marks/cleave-lay.test.ts.
+    // PICK (O2649's line of the plan words the look and not which cone a dev page shows; no line says where a
+    // dev page lays one): this card, laid as the dense cone is laid, about the pack's middle and pointing up
+    // the screen, at the page's own moment, nobody's (ownerId -1) and with no body. To undo: take this branch
+    // and the word `cleave` of the lays out, and the test file with them.
+    const c = at[0]!;
+    const cls = eliteClass(CLEAVE);
+    if (cls === null) throw new Error(`The card "${CLEAVE}" names no class`);
+    const reach = eliteNumber(CLEAVE, 'reach_L');
+    lay({ kind: 'sector', x: c.x, y: c.y + reach / 2, rInner: 0, rOuter: reach, dir: -Math.PI / 2, halfAngle: radians(eliteNumber(CLEAVE, 'cone_deg')) / 2 }, cls, 'cleave cone');
   } else if (asked.lay === 'every') {
     // The cap of bodies where the densest pack stands, and of each body one mark: the land's smallest (the
     // Raking Pair's cone, a Graze as above), laid about its maker's own place as the dense cone is laid
