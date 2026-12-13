@@ -1,0 +1,282 @@
+{
+ "record": "fight-dyes.json",
+ "of": "dyes-prize.json",
+ "what": "ONE WORKING SHEET for Brandon's choice of the prize dyes' cloak (the lead's kp131 of Dec 13, 2026, 6:57 AM MT): the three prize dyes of CO13 of Round 4 at the game's own size in a fight, the crimson cloak beside the matching cloak, with the knight as the game draws him today beside them, in eight scenes of a crowd of Land 1. By a script; no take; bound nowhere; in no pack.",
+ "standing": "A WORKING SHEET, NOT APPROVED, asked by the lead's kp131 of Dec 13, 2026, 6:57 AM MT for Brandon's choice. references/approved/APPROVED.tsv holds no row for the Round pictures of these dyes (CO13 of Round 4); they are cut as WORKING looks by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT and shown as not approved. Each figure with a cloak is the painter's cut of its Round picture reduced by the script and laid over a still of the game; the game draws none of them. Bound nowhere, in no pack. UNTIL BRANDON'S WORD THE CRIMSON IS WORN (kp130).",
+ "title": "THE THREE PRIZE DYES AT THE GAME'S OWN SIZE IN A FIGHT: the crimson cloak beside the matching cloak, with the knight as the game draws him today beside them. A WORKING SHEET, NOT APPROVED. THE CHOICE OF THE CLOAK IS BRANDON'S.",
+ "says": "HOW TO READ IT: a row is a scene, one step of one ride of the game in one window. In a row the FIRST panel is the game's own still, the knight as he is drawn today with what he wears; the six after it are THE SAME STILL WITH THE RIDER PAINTED BY NOTHING and one cut laid in his place: the Galaxy dye with the crimson cloak, then with its matching cloak; the Many-coloured dye, the two; the Obsidian Ember dye, the two. Every panel is the same box of the window at 100 percent of the window's own pixels: what a player's screen of that size shows, pixel for pixel. THE FIGURES ARE NOT THE GAME'S: each is the one figure of its Round picture (the whole rider in that dye with his lance, his cape, his red plume and the horse in its red cloth), cut by its own alpha and reduced by the script to the size the game draws the knight at in that view; nothing is painted and no take is made. THE SCENES, asked by the lead: on the computer (1920x1080) at the closer start and at the widest view the field gives, and on the upright phone (1179x2556); each in a crowd of Land 1 on the palest and on the darkest ground; and the rider inside a danger mark, on the computer and on the phone. THE STILLS are the effects painter's, made for this sheet by the game's own stills tool on Land 1, level 5: sixteen, two a scene; they lie in no tree, each is named in the record by its bytes and its sha256. Under the rows, ONE WINDOW WHOLE at 100 percent: scene (b) with the Obsidian Ember dye's matching cloak, the charcoal on the darkest floor, which is the lead's doubt.",
+ "faults": "SEEN ON THIS SHEET AT 100 PERCENT, the painter's own eye, no second reviewer yet. FOR THE CHOICE: (1) ONE THING READS AS ANOTHER, the gravest: WITH THE CRIMSON CLOAK THE THREE PRIZE DYES ARE ONE RED RIDER. At the game's size the armour a dye turns is a patch some thirty to fifty pixels high between a red cape, a red plume and a red horse cloth that are the same in all three: the Galaxy dye reads as a blue rider, the Many-coloured as a green rider with a yellow helm, the Obsidian Ember as a black one; no star, no block of colour and no amber seam is seen in any window, and the Galaxy dye is not told from a plain blue dye. WITH THE MATCHING CLOAK the largest shape of the figure turns and the three are told from one another and from every plain dye at once, at the widest view too. (2) THE LEAD'S DOUBT, the charcoal cloak on the darkest floor: on the grounds of these rides he IS FOUND, in the panels and in the whole window: the charcoal is the darkest large shape on the pale paving, and the red plume, the red horse cloth and the gold sunburst hold him. BUT IT IS NOT ANSWERED FOR A DARK FLOOR: the darkest ground these rides met is paving of a light of 141 of 255, five under the palest; no still here holds a floor near the charcoal's own dark. And ONE THING READS AS ANOTHER: the foes of Land 1 in these scenes are dark brown and grey, and the charcoal rider is of their dark, where the crimson cloak is of no foe's colour; in the whole window a glance takes the red before it takes him. (3) IN A DANGER MARK, rows (g) and (h): the mark turns the ground red, and the crimson cloak is red on red there, held by its dark outline and its gold star alone, while the blue, the many-coloured and the charcoal cloaks stand clear of the mark. (4) The Galaxy dye's matching cloak is of the blue of the gems that lie on the field (rows (b), (c)). OF THE MAKING, what misleads if not said: (5) DOES NOT MATCH the game: A FIGURE WITH A CLOAK IS ONE STILL POSE of a Round picture at the gallop, cape streaming, with no shadow under the horse (it floats on the ground), no look of the Holy line and no white line about it (the game's own knight wears the Holy line's look in seven rows, by the stills tool's word, and a thick white line about him in rows (a) and (h)); by its streaming cape it is wider than the knight as drawn (its shape lies over his by 0.53 to 0.70). (6) PARTS PASS THROUGH EACH OTHER: a cut is laid OVER all that the still shows: where the game's own still has foes over the knight (row (g) three, row (h) one), a burst or a mark's tint over him, the cut hides them, so in the two mark rows a figure is easier found here than the game would give; the knight's bar and the drops that ride about him stay where the game drew them. (7) The stills hold no interface: no bar of a run, no button and no number lies over the field. (8) The palest and the darkest ground are OF THAT RIDE among its crowded steps and are close: 146 against 141 of 255 on the computer at the closer start, 145 against 141 at the widest view and on the phone. (9) The rides are not stored rides: the dev page's rider, kept alive by the test switch, steered at the nearest bodies; row (a) holds the thinnest crowd. (10) The cuts' size and place are measured once, in row (d), by their shape over his, and carried to the other rows by the pixels to an L: a cut stands within a few pixels of the knight, not on him to the pixel. (11) A panel holds a part of the crowd about him, not the window; ONE window alone is shown whole, with one cloak. (12) BLURRY WHERE IT SHOULD BE SHARP: the sheet is a JPEG held under 3 MB, so every panel is a little softer than the game.",
+ "file": "The three prize dyes at the size of the game in a fight, crimson cloak beside matching cloak, eight scenes of Land 1, cuts reduced by a script, a working sheet not approved",
+ "panelPx": [
+  340,
+  300
+ ],
+ "fitIn": "d",
+ "whole": [
+  {
+   "scene": "b",
+   "looks": [
+    "dye_obsidian_ember-matching-cloak"
+   ],
+   "says": "THE WHOLE WINDOW OF SCENE (b), 1920x1080 at 100 percent: the computer at the closer start on the darkest ground, the Obsidian Ember dye with its matching cloak (the charcoal) laid in the knight's place. The lead's doubt: is he found?"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "a",
+   "window": "wide",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "view": "the closer start",
+   "ground": "palest",
+   "dangerMark": false,
+   "level": "Land 1, level 5 (the stills tool's word --level 1.5)",
+   "ride": "NOT a stored ride: the dev page's own rider on Land 1, level 5, seed 20261202, the computer's row of the foes' cap, kept alive by the contract's test switch, the field's zoom at the start 0.75, from step 300 steered at the bodies nearest him (the effects painter's facts, STATED)",
+   "step": 1800,
+   "zoom": 0.7506360675758192,
+   "pxPerL": 106.57628037826663,
+   "knightPx": [
+    971,
+    589
+   ],
+   "floorLight": 146,
+   "foesOverHim": 0,
+   "wears": "holy1 steel1",
+   "says": "ON THE COMPUTER AT THE CLOSER START, ON THE PALEST GROUND of that ride's crowded steps (the floor's light 146 of 255): step 1800; 5 foes within 3 L of him, at least one in every quarter, none over him; the thinnest ring of the eight.",
+   "asDrawn": {
+    "file": "level-wide-t1800-painted.png",
+    "sha256": "dd379fe9c496ef2aeaedaa97a84363f56d8bdeb885989d1eea98055ddf076212"
+   },
+   "riderOff": {
+    "file": "level-wide-t1800-painted.png",
+    "sha256": "9af3a31e392654b0f40009039359dcaf64cb7cdfec14a336eb1c25a7105d9be0"
+   }
+  },
+  {
+   "id": "b",
+   "window": "wide",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "view": "the closer start",
+   "ground": "darkest",
+   "dangerMark": false,
+   "level": "Land 1, level 5 (the stills tool's word --level 1.5)",
+   "ride": "NOT a stored ride: the dev page's own rider on Land 1, level 5, seed 20261202, the computer's row of the foes' cap, kept alive by the contract's test switch, the field's zoom at the start 0.75, from step 300 steered at the bodies nearest him (the effects painter's facts, STATED)",
+   "step": 2960,
+   "zoom": 0.755261385138446,
+   "pxPerL": 105.9235935719596,
+   "knightPx": [
+    958,
+    577
+   ],
+   "floorLight": 141,
+   "foesOverHim": 0,
+   "wears": "holy1 steel1",
+   "says": "ON THE COMPUTER AT THE CLOSER START, ON THE DARKEST GROUND of that ride's crowded steps (the floor's light 141 of 255): step 2960; 8 foes within 3 L, none over him. THE LEAD'S DOUBT, the charcoal cloak on the darkest floor, is the last panel of this row and the whole window under the rows.",
+   "asDrawn": {
+    "file": "level-wide-t2960-painted.png",
+    "sha256": "5b28364975af9ad720afce17c7836f8b48fa59ec57b5ec5dd62902bd287f692c"
+   },
+   "riderOff": {
+    "file": "level-wide-t2960-painted.png",
+    "sha256": "69042fee25562eeeadeddde7eff36e04a25b5f0af296c4aa8100dd9845bb74b7"
+   }
+  },
+  {
+   "id": "c",
+   "window": "wide",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "view": "the widest view",
+   "ground": "palest",
+   "dangerMark": false,
+   "level": "Land 1, level 5 (the stills tool's word --level 1.5)",
+   "ride": "NOT a stored ride: the dev page's own rider on Land 1, level 5, seed 20261202, the computer's row of the foes' cap, kept alive by the contract's test switch, the field's zoom at the start 1, from step 300 steered at the bodies nearest him (the effects painter's facts, STATED)",
+   "step": 5500,
+   "zoom": 1,
+   "pxPerL": 80,
+   "knightPx": [
+    947,
+    567
+   ],
+   "floorLight": 145,
+   "foesOverHim": 0,
+   "wears": "holy2 steel2",
+   "says": "ON THE COMPUTER AT THE WIDEST VIEW THE FIELD GIVES, ON THE PALEST GROUND of that ride's crowded steps (the floor's light 145 of 255): step 5500; 6 foes within 3 L, none over him.",
+   "asDrawn": {
+    "file": "level-wide-t5500-painted.png",
+    "sha256": "24e23bf76c760408c9b2afb0c1fd99a92696a1479712655e87574c00a1208738"
+   },
+   "riderOff": {
+    "file": "level-wide-t5500-painted.png",
+    "sha256": "6fd8ce37c0a9dc367170a1dc8d61162675ae685341b6b1925c766ca03c6c852e"
+   }
+  },
+  {
+   "id": "d",
+   "window": "wide",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "view": "the widest view",
+   "ground": "darkest",
+   "dangerMark": false,
+   "level": "Land 1, level 5 (the stills tool's word --level 1.5)",
+   "ride": "NOT a stored ride: the dev page's own rider on Land 1, level 5, seed 20261202, the computer's row of the foes' cap, kept alive by the contract's test switch, the field's zoom at the start 1, from step 300 steered at the bodies nearest him (the effects painter's facts, STATED)",
+   "step": 380,
+   "zoom": 1,
+   "pxPerL": 80,
+   "knightPx": [
+    963,
+    612
+   ],
+   "floorLight": 141,
+   "foesOverHim": 0,
+   "wears": "steel1",
+   "says": "ON THE COMPUTER AT THE WIDEST VIEW THE FIELD GIVES, ON THE DARKEST GROUND of that ride's crowded steps (the floor's light 141 of 255): step 380; 7 foes within 3 L, none over him. The one scene in which he wears no look of the Holy line: the cuts' size and place are measured here.",
+   "asDrawn": {
+    "file": "level-wide-t380-painted.png",
+    "sha256": "8f99fe816a8bb2ed08b78980a2b1170e6f3830b56e9e60c3c4e9c888353abad3"
+   },
+   "riderOff": {
+    "file": "level-wide-t380-painted.png",
+    "sha256": "3d3ca371210d306ae90ac4f0f96b9cb400a33404eb71bafc66d4c2b35e2ce3b3"
+   }
+  },
+  {
+   "id": "e",
+   "window": "phoneUpright",
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "view": "the closer start",
+   "ground": "palest",
+   "dangerMark": false,
+   "level": "Land 1, level 5 (the stills tool's word --level 1.5)",
+   "ride": "NOT a stored ride: the dev page's own rider on Land 1, level 5, seed 20261202, the computer's row of the foes' cap, kept alive by the contract's test switch, the field's zoom at the start 0.75, from step 300 steered at the bodies nearest him (the effects painter's facts, STATED)",
+   "step": 8740,
+   "zoom": 0.8272114123715615,
+   "pxPerL": 116.58651075973843,
+   "knightPx": [
+    576,
+    1214
+   ],
+   "floorLight": 145,
+   "foesOverHim": 0,
+   "wears": "holy2 steel2",
+   "says": "ON THE UPRIGHT PHONE, ON THE PALEST GROUND of that ride's crowded steps (the floor's light 145 of 255): step 8740; 8 foes within 3 L, none over him.",
+   "asDrawn": {
+    "file": "level-phoneUpright-t8740-painted.png",
+    "sha256": "865e1df2b01b2dedb97618cd49944003e70d1b89a2ad4736440f29385a183ba0"
+   },
+   "riderOff": {
+    "file": "level-phoneUpright-t8740-painted.png",
+    "sha256": "275a0aa169d6fa6dacf8ee8bab3455ec79e4fb1dcc8fde62b29549ae0efef8cc"
+   }
+  },
+  {
+   "id": "f",
+   "window": "phoneUpright",
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "view": "the closer start",
+   "ground": "darkest",
+   "dangerMark": false,
+   "level": "Land 1, level 5 (the stills tool's word --level 1.5)",
+   "ride": "NOT a stored ride: the dev page's own rider on Land 1, level 5, seed 20261202, the computer's row of the foes' cap, kept alive by the contract's test switch, the field's zoom at the start 0.75, from step 300 steered at the bodies nearest him (the effects painter's facts, STATED)",
+   "step": 7860,
+   "zoom": 0.812539169041319,
+   "pxPerL": 118.69174546111175,
+   "knightPx": [
+    591,
+    1192
+   ],
+   "floorLight": 141,
+   "foesOverHim": 0,
+   "wears": "holy2 steel2",
+   "says": "ON THE UPRIGHT PHONE, ON THE DARKEST GROUND of that ride's crowded steps (the floor's light 141 of 255): step 7860; 10 foes within 3 L, none over him.",
+   "asDrawn": {
+    "file": "level-phoneUpright-t7860-painted.png",
+    "sha256": "f484165151bbff6a4cb7d905c078738d8b89312a242c185a11e20977a511377b"
+   },
+   "riderOff": {
+    "file": "level-phoneUpright-t7860-painted.png",
+    "sha256": "9921b655e4ab6441a17241b157bf32477f488f7a9e78bb9330beb8c0ab2dd93c"
+   }
+  },
+  {
+   "id": "g",
+   "window": "wide",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "view": "the closer start",
+   "ground": "in a danger mark",
+   "dangerMark": true,
+   "level": "Land 1, level 5 (the stills tool's word --level 1.5)",
+   "ride": "NOT a stored ride: the dev page's own rider on Land 1, level 5, seed 20261202, the computer's row of the foes' cap, kept alive by the contract's test switch, the field's zoom at the start 0.75, from step 300 steered at the bodies nearest him (the effects painter's facts, STATED)",
+   "step": 7220,
+   "zoom": 0.8024631500139464,
+   "pxPerL": 99.69305132405101,
+   "knightPx": [
+    956,
+    580
+   ],
+   "floorLight": 137,
+   "foesOverHim": 3,
+   "wears": "holy2 steel2",
+   "says": "ON THE COMPUTER AT THE CLOSER START, THE RIDER INSIDE A DANGER MARK while it is shown (the state's capsule.Graze under him; the floor's light 137 of 255): step 7220; 11 foes within 3 L, THREE OF THEM OVER HIM in the game's own still.",
+   "asDrawn": {
+    "file": "level-wide-t7220-painted.png",
+    "sha256": "38ce3fc475ad49ae639ca1ae5df446acb3fa768cefab92ce916f0817978c45a9"
+   },
+   "riderOff": {
+    "file": "level-wide-t7220-painted.png",
+    "sha256": "80df5c58a107f4f4bcfb8aafbd06e96d457a4fc089c5ed09f525b9bd5cd057b4"
+   }
+  },
+  {
+   "id": "h",
+   "window": "phoneUpright",
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "view": "the closer start",
+   "ground": "in a danger mark",
+   "dangerMark": true,
+   "level": "Land 1, level 5 (the stills tool's word --level 1.5)",
+   "ride": "NOT a stored ride: the dev page's own rider on Land 1, level 5, seed 20261202, the computer's row of the foes' cap, kept alive by the contract's test switch, the field's zoom at the start 0.75, from step 300 steered at the bodies nearest him (the effects painter's facts, STATED)",
+   "step": 7220,
+   "zoom": 0.8024631500139464,
+   "pxPerL": 120.18208216459455,
+   "knightPx": [
+    590,
+    1398
+   ],
+   "floorLight": 138,
+   "foesOverHim": 1,
+   "wears": "holy2 steel2",
+   "says": "ON THE UPRIGHT PHONE, THE RIDER INSIDE A DANGER MARK while it is shown (the state's capsule.Graze under him; the floor's light 138 of 255): step 7220; 9 foes within 3 L, ONE OF THEM OVER HIM in the game's own still.",
+   "asDrawn": {
+    "file": "level-phoneUpright-t7220-painted.png",
+    "sha256": "40d8197358abc3c56ced2cb6ae040777244ced84af84c43ac0caade816f09332"
+   },
+   "riderOff": {
+    "file": "level-phoneUpright-t7220-painted.png",
+    "sha256": "6a372ebf2dad638d7c8abab7a903ca9ddcd23a2717dc7c2c5e5728322a63a310"
+   }
+  }
+ ]
+}

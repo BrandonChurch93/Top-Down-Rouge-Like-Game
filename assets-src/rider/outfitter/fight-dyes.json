@@ -1,0 +1,1315 @@
+{
+ "what": "ONE WORKING SHEET for Brandon's choice of the prize dyes' cloak (the lead's kp131 of Dec 13, 2026, 6:57 AM MT): the three prize dyes of CO13 of Round 4 at the game's own size in a fight, the crimson cloak beside the matching cloak, with the knight as the game draws him today beside them, in eight scenes of a crowd of Land 1. By a script; no take; bound nowhere; in no pack.",
+ "status": "A WORKING SHEET, NOT APPROVED. A WORKING SHEET, NOT APPROVED, asked by the lead's kp131 of Dec 13, 2026, 6:57 AM MT for Brandon's choice. references/approved/APPROVED.tsv holds no row for the Round pictures of these dyes (CO13 of Round 4); they are cut as WORKING looks by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT and shown as not approved. Each figure with a cloak is the painter's cut of its Round picture reduced by the script and laid over a still of the game; the game draws none of them. Bound nowhere, in no pack. UNTIL BRANDON'S WORD THE CRIMSON IS WORN (kp130).",
+ "takes": 0,
+ "bound": "nowhere: no cut of a prize dye is named by the kit's register, by a pack or by the rider's rig; the game draws the knight as it did",
+ "pack": "none: the script lays nothing in a pack and writes nothing under public/",
+ "words": "fight-dyes-sheet.json",
+ "of": [
+  {
+   "file": "dyes-prize.json",
+   "sha256": "0cf4e67dacd5f1b77278009d58c819dd96b8f2997150904ecd936372f6b03d64"
+  }
+ ],
+ "rules": {
+  "leastOfAByte": 12,
+  "joinPx": 6,
+  "seen": 8,
+  "sought": [
+   0.8,
+   0.84,
+   0.88,
+   0.92,
+   0.96,
+   1.0,
+   1.04,
+   1.08,
+   1.12,
+   1.16,
+   1.2
+  ],
+  "solid": 0.5,
+  "knight": "the largest shape in which the two stills of a pair differ by leastOfAByte or more in a colour; differing pixels nearer than joinPx are one shape",
+  "set": "ONCE, in the scene fitIn: a cut's seen box, reduced by LANCZOS at each scale sought around the one at which it is as high as the knight's box, as it stands and mirrored, moved to where its shape (a pixel at solid of full cover or more) and the knight's lie most over one another; overlap is the pixels of both over the pixels of either",
+  "carried": "in every other scene: the fit's scale times the scene's pxPerL over the fit scene's; the cut's corner as far from the scene's knightPx as in the fit scene by the same share; turned the way (as in the fit scene, or mirrored about the knight's point) its shape lies more over his",
+  "panel": "one box of the window about the middle of the knight's box, kept within the window, at the window's own pixels"
+ },
+ "panelPx": [
+  340,
+  300
+ ],
+ "fitIn": "d",
+ "order": [
+  "dye_galaxy",
+  "dye_galaxy-matching-cloak",
+  "dye_many_coloured",
+  "dye_many_coloured-matching-cloak",
+  "dye_obsidian_ember",
+  "dye_obsidian_ember-matching-cloak"
+ ],
+ "scenes": {
+  "a": {
+   "window": "wide",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "view": "the closer start",
+   "ground": "palest",
+   "dangerMark": false,
+   "level": "Land 1, level 5 (the stills tool's word --level 1.5)",
+   "ride": "NOT a stored ride: the dev page's own rider on Land 1, level 5, seed 20261202, the computer's row of the foes' cap, kept alive by the contract's test switch, the field's zoom at the start 0.75, from step 300 steered at the bodies nearest him (the effects painter's facts, STATED)",
+   "step": 1800,
+   "zoom": 0.7506360675758192,
+   "pxPerL": 106.57628037826663,
+   "knightPx": [
+    971,
+    589
+   ],
+   "floorLight": 146,
+   "foesOverHim": 0,
+   "wears": "holy1 steel1",
+   "asDrawn": {
+    "file": "level-wide-t1800-painted.png",
+    "bytes": 5500890,
+    "sha256": "dd379fe9c496ef2aeaedaa97a84363f56d8bdeb885989d1eea98055ddf076212"
+   },
+   "riderOff": {
+    "file": "level-wide-t1800-painted.png",
+    "bytes": 5488274,
+    "sha256": "9af3a31e392654b0f40009039359dcaf64cb7cdfec14a336eb1c25a7105d9be0"
+   },
+   "knightBoxPx": [
+    861,
+    436,
+    202,
+    160
+   ],
+   "differsPx": 16534,
+   "differsOutsidePx": 0,
+   "panelPx": [
+    792,
+    366,
+    340,
+    300
+   ],
+   "looks": {
+    "dye_galaxy": {
+     "file": "dyes-prize/dye_galaxy.png",
+     "sha256": "64f0c4ebc2196ed2d4a9d78c04527f68527764927423650a82273613cdb5d0ff",
+     "cloak": "crimson cloak",
+     "scale": 0.1409,
+     "level": 0.1409,
+     "mirrored": true,
+     "atPx": [
+      872,
+      440
+     ],
+     "sizePx": [
+      212,
+      143
+     ],
+     "overlap": 0.6669,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_galaxy-matching-cloak": {
+     "file": "dyes-prize/dye_galaxy-matching-cloak.png",
+     "sha256": "1f878109494c57f5b4cb329a51baee58300890d82e879352f87aed82dad94741",
+     "cloak": "matching cloak",
+     "scale": 0.1427,
+     "level": 0.1427,
+     "mirrored": true,
+     "atPx": [
+      870,
+      440
+     ],
+     "sizePx": [
+      214,
+      143
+     ],
+     "overlap": 0.6734,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_many_coloured": {
+     "file": "dyes-prize/dye_many_coloured.png",
+     "sha256": "e7bf4f329328c2432bb2e63252d021d2f48677cd2ee3683b23a03f28158a1fd8",
+     "cloak": "crimson cloak",
+     "scale": 0.1411,
+     "level": 0.1411,
+     "mirrored": true,
+     "atPx": [
+      871,
+      441
+     ],
+     "sizePx": [
+      212,
+      143
+     ],
+     "overlap": 0.6661,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_many_coloured-matching-cloak": {
+     "file": "dyes-prize/dye_many_coloured-matching-cloak.png",
+     "sha256": "92b25ccd97b1916708bdfea50fd0770f340c16350dc81ad2a2a1a6c56c21c081",
+     "cloak": "matching cloak",
+     "scale": 0.144,
+     "level": 0.144,
+     "mirrored": true,
+     "atPx": [
+      871,
+      441
+     ],
+     "sizePx": [
+      216,
+      143
+     ],
+     "overlap": 0.6704,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_obsidian_ember": {
+     "file": "dyes-prize/dye_obsidian_ember.png",
+     "sha256": "6a2e4ac3e954e1d5afd75c28d5786548209714bc776345c86c9c527cccf61007",
+     "cloak": "crimson cloak",
+     "scale": 0.1412,
+     "level": 0.1412,
+     "mirrored": true,
+     "atPx": [
+      870,
+      440
+     ],
+     "sizePx": [
+      214,
+      143
+     ],
+     "overlap": 0.6693,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_obsidian_ember-matching-cloak": {
+     "file": "dyes-prize/dye_obsidian_ember-matching-cloak.png",
+     "sha256": "2fdd3169b6d2e19f93b6aba916faa3c4bdef8dfacc6805d0411491c93411e0fa",
+     "cloak": "matching cloak",
+     "scale": 0.1419,
+     "level": 0.1419,
+     "mirrored": true,
+     "atPx": [
+      872,
+      441
+     ],
+     "sizePx": [
+      210,
+      143
+     ],
+     "overlap": 0.6633,
+     "atTheEdgeOfTheSearch": false
+    }
+   }
+  },
+  "b": {
+   "window": "wide",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "view": "the closer start",
+   "ground": "darkest",
+   "dangerMark": false,
+   "level": "Land 1, level 5 (the stills tool's word --level 1.5)",
+   "ride": "NOT a stored ride: the dev page's own rider on Land 1, level 5, seed 20261202, the computer's row of the foes' cap, kept alive by the contract's test switch, the field's zoom at the start 0.75, from step 300 steered at the bodies nearest him (the effects painter's facts, STATED)",
+   "step": 2960,
+   "zoom": 0.755261385138446,
+   "pxPerL": 105.9235935719596,
+   "knightPx": [
+    958,
+    577
+   ],
+   "floorLight": 141,
+   "foesOverHim": 0,
+   "wears": "holy1 steel1",
+   "asDrawn": {
+    "file": "level-wide-t2960-painted.png",
+    "bytes": 5472739,
+    "sha256": "5b28364975af9ad720afce17c7836f8b48fa59ec57b5ec5dd62902bd287f692c"
+   },
+   "riderOff": {
+    "file": "level-wide-t2960-painted.png",
+    "bytes": 5466511,
+    "sha256": "69042fee25562eeeadeddde7eff36e04a25b5f0af296c4aa8100dd9845bb74b7"
+   },
+   "knightBoxPx": [
+    861,
+    441,
+    198,
+    155
+   ],
+   "differsPx": 13296,
+   "differsOutsidePx": 0,
+   "panelPx": [
+    790,
+    368,
+    340,
+    300
+   ],
+   "looks": {
+    "dye_galaxy": {
+     "file": "dyes-prize/dye_galaxy.png",
+     "sha256": "64f0c4ebc2196ed2d4a9d78c04527f68527764927423650a82273613cdb5d0ff",
+     "cloak": "crimson cloak",
+     "scale": 0.1401,
+     "level": 0.1401,
+     "mirrored": false,
+     "atPx": [
+      845,
+      429
+     ],
+     "sizePx": [
+      211,
+      142
+     ],
+     "overlap": 0.5422,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_galaxy-matching-cloak": {
+     "file": "dyes-prize/dye_galaxy-matching-cloak.png",
+     "sha256": "1f878109494c57f5b4cb329a51baee58300890d82e879352f87aed82dad94741",
+     "cloak": "matching cloak",
+     "scale": 0.1418,
+     "level": 0.1418,
+     "mirrored": false,
+     "atPx": [
+      846,
+      429
+     ],
+     "sizePx": [
+      213,
+      143
+     ],
+     "overlap": 0.5489,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_many_coloured": {
+     "file": "dyes-prize/dye_many_coloured.png",
+     "sha256": "e7bf4f329328c2432bb2e63252d021d2f48677cd2ee3683b23a03f28158a1fd8",
+     "cloak": "crimson cloak",
+     "scale": 0.1402,
+     "level": 0.1402,
+     "mirrored": false,
+     "atPx": [
+      847,
+      430
+     ],
+     "sizePx": [
+      210,
+      142
+     ],
+     "overlap": 0.5474,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_many_coloured-matching-cloak": {
+     "file": "dyes-prize/dye_many_coloured-matching-cloak.png",
+     "sha256": "92b25ccd97b1916708bdfea50fd0770f340c16350dc81ad2a2a1a6c56c21c081",
+     "cloak": "matching cloak",
+     "scale": 0.1431,
+     "level": 0.1431,
+     "mirrored": false,
+     "atPx": [
+      842,
+      430
+     ],
+     "sizePx": [
+      215,
+      143
+     ],
+     "overlap": 0.5487,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_obsidian_ember": {
+     "file": "dyes-prize/dye_obsidian_ember.png",
+     "sha256": "6a2e4ac3e954e1d5afd75c28d5786548209714bc776345c86c9c527cccf61007",
+     "cloak": "crimson cloak",
+     "scale": 0.1403,
+     "level": 0.1403,
+     "mirrored": false,
+     "atPx": [
+      847,
+      429
+     ],
+     "sizePx": [
+      212,
+      142
+     ],
+     "overlap": 0.5452,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_obsidian_ember-matching-cloak": {
+     "file": "dyes-prize/dye_obsidian_ember-matching-cloak.png",
+     "sha256": "2fdd3169b6d2e19f93b6aba916faa3c4bdef8dfacc6805d0411491c93411e0fa",
+     "cloak": "matching cloak",
+     "scale": 0.141,
+     "level": 0.141,
+     "mirrored": false,
+     "atPx": [
+      847,
+      430
+     ],
+     "sizePx": [
+      209,
+      143
+     ],
+     "overlap": 0.5504,
+     "atTheEdgeOfTheSearch": false
+    }
+   }
+  },
+  "c": {
+   "window": "wide",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "view": "the widest view",
+   "ground": "palest",
+   "dangerMark": false,
+   "level": "Land 1, level 5 (the stills tool's word --level 1.5)",
+   "ride": "NOT a stored ride: the dev page's own rider on Land 1, level 5, seed 20261202, the computer's row of the foes' cap, kept alive by the contract's test switch, the field's zoom at the start 1, from step 300 steered at the bodies nearest him (the effects painter's facts, STATED)",
+   "step": 5500,
+   "zoom": 1,
+   "pxPerL": 80,
+   "knightPx": [
+    947,
+    567
+   ],
+   "floorLight": 145,
+   "foesOverHim": 0,
+   "wears": "holy2 steel2",
+   "asDrawn": {
+    "file": "level-wide-t5500-painted.png",
+    "bytes": 5685831,
+    "sha256": "24e23bf76c760408c9b2afb0c1fd99a92696a1479712655e87574c00a1208738"
+   },
+   "riderOff": {
+    "file": "level-wide-t5500-painted.png",
+    "bytes": 5680650,
+    "sha256": "6fd8ce37c0a9dc367170a1dc8d61162675ae685341b6b1925c766ca03c6c852e"
+   },
+   "knightBoxPx": [
+    866,
+    464,
+    150,
+    117
+   ],
+   "differsPx": 7667,
+   "differsOutsidePx": 0,
+   "panelPx": [
+    771,
+    372,
+    340,
+    300
+   ],
+   "looks": {
+    "dye_galaxy": {
+     "file": "dyes-prize/dye_galaxy.png",
+     "sha256": "64f0c4ebc2196ed2d4a9d78c04527f68527764927423650a82273613cdb5d0ff",
+     "cloak": "crimson cloak",
+     "scale": 0.1058,
+     "level": 0.1058,
+     "mirrored": true,
+     "atPx": [
+      873,
+      455
+     ],
+     "sizePx": [
+      159,
+      108
+     ],
+     "overlap": 0.546,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_galaxy-matching-cloak": {
+     "file": "dyes-prize/dye_galaxy-matching-cloak.png",
+     "sha256": "1f878109494c57f5b4cb329a51baee58300890d82e879352f87aed82dad94741",
+     "cloak": "matching cloak",
+     "scale": 0.1071,
+     "level": 0.1071,
+     "mirrored": true,
+     "atPx": [
+      871,
+      455
+     ],
+     "sizePx": [
+      161,
+      108
+     ],
+     "overlap": 0.5452,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_many_coloured": {
+     "file": "dyes-prize/dye_many_coloured.png",
+     "sha256": "e7bf4f329328c2432bb2e63252d021d2f48677cd2ee3683b23a03f28158a1fd8",
+     "cloak": "crimson cloak",
+     "scale": 0.1059,
+     "level": 0.1059,
+     "mirrored": true,
+     "atPx": [
+      872,
+      456
+     ],
+     "sizePx": [
+      159,
+      108
+     ],
+     "overlap": 0.5531,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_many_coloured-matching-cloak": {
+     "file": "dyes-prize/dye_many_coloured-matching-cloak.png",
+     "sha256": "92b25ccd97b1916708bdfea50fd0770f340c16350dc81ad2a2a1a6c56c21c081",
+     "cloak": "matching cloak",
+     "scale": 0.1081,
+     "level": 0.1081,
+     "mirrored": true,
+     "atPx": [
+      872,
+      456
+     ],
+     "sizePx": [
+      162,
+      108
+     ],
+     "overlap": 0.5509,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_obsidian_ember": {
+     "file": "dyes-prize/dye_obsidian_ember.png",
+     "sha256": "6a2e4ac3e954e1d5afd75c28d5786548209714bc776345c86c9c527cccf61007",
+     "cloak": "crimson cloak",
+     "scale": 0.106,
+     "level": 0.106,
+     "mirrored": true,
+     "atPx": [
+      871,
+      455
+     ],
+     "sizePx": [
+      160,
+      108
+     ],
+     "overlap": 0.5502,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_obsidian_ember-matching-cloak": {
+     "file": "dyes-prize/dye_obsidian_ember-matching-cloak.png",
+     "sha256": "2fdd3169b6d2e19f93b6aba916faa3c4bdef8dfacc6805d0411491c93411e0fa",
+     "cloak": "matching cloak",
+     "scale": 0.1065,
+     "level": 0.1065,
+     "mirrored": true,
+     "atPx": [
+      873,
+      456
+     ],
+     "sizePx": [
+      158,
+      108
+     ],
+     "overlap": 0.5513,
+     "atTheEdgeOfTheSearch": false
+    }
+   }
+  },
+  "d": {
+   "window": "wide",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "view": "the widest view",
+   "ground": "darkest",
+   "dangerMark": false,
+   "level": "Land 1, level 5 (the stills tool's word --level 1.5)",
+   "ride": "NOT a stored ride: the dev page's own rider on Land 1, level 5, seed 20261202, the computer's row of the foes' cap, kept alive by the contract's test switch, the field's zoom at the start 1, from step 300 steered at the bodies nearest him (the effects painter's facts, STATED)",
+   "step": 380,
+   "zoom": 1,
+   "pxPerL": 80,
+   "knightPx": [
+    963,
+    612
+   ],
+   "floorLight": 141,
+   "foesOverHim": 0,
+   "wears": "steel1",
+   "asDrawn": {
+    "file": "level-wide-t380-painted.png",
+    "bytes": 5738380,
+    "sha256": "8f99fe816a8bb2ed08b78980a2b1170e6f3830b56e9e60c3c4e9c888353abad3"
+   },
+   "riderOff": {
+    "file": "level-wide-t380-painted.png",
+    "bytes": 5734160,
+    "sha256": "3d3ca371210d306ae90ac4f0f96b9cb400a33404eb71bafc66d4c2b35e2ce3b3"
+   },
+   "knightBoxPx": [
+    886,
+    499,
+    146,
+    117
+   ],
+   "differsPx": 7562,
+   "differsOutsidePx": 0,
+   "panelPx": [
+    789,
+    407,
+    340,
+    300
+   ],
+   "looks": {
+    "dye_galaxy": {
+     "file": "dyes-prize/dye_galaxy.png",
+     "sha256": "64f0c4ebc2196ed2d4a9d78c04527f68527764927423650a82273613cdb5d0ff",
+     "cloak": "crimson cloak",
+     "scale": 0.1058,
+     "level": 0.115,
+     "mirrored": true,
+     "atPx": [
+      889,
+      500
+     ],
+     "sizePx": [
+      159,
+      108
+     ],
+     "overlap": 0.6567,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_galaxy-matching-cloak": {
+     "file": "dyes-prize/dye_galaxy-matching-cloak.png",
+     "sha256": "1f878109494c57f5b4cb329a51baee58300890d82e879352f87aed82dad94741",
+     "cloak": "matching cloak",
+     "scale": 0.1071,
+     "level": 0.1164,
+     "mirrored": true,
+     "atPx": [
+      887,
+      500
+     ],
+     "sizePx": [
+      161,
+      108
+     ],
+     "overlap": 0.6566,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_many_coloured": {
+     "file": "dyes-prize/dye_many_coloured.png",
+     "sha256": "e7bf4f329328c2432bb2e63252d021d2f48677cd2ee3683b23a03f28158a1fd8",
+     "cloak": "crimson cloak",
+     "scale": 0.1059,
+     "level": 0.1152,
+     "mirrored": true,
+     "atPx": [
+      888,
+      501
+     ],
+     "sizePx": [
+      159,
+      108
+     ],
+     "overlap": 0.663,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_many_coloured-matching-cloak": {
+     "file": "dyes-prize/dye_many_coloured-matching-cloak.png",
+     "sha256": "92b25ccd97b1916708bdfea50fd0770f340c16350dc81ad2a2a1a6c56c21c081",
+     "cloak": "matching cloak",
+     "scale": 0.1081,
+     "level": 0.1175,
+     "mirrored": true,
+     "atPx": [
+      888,
+      501
+     ],
+     "sizePx": [
+      162,
+      108
+     ],
+     "overlap": 0.6598,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_obsidian_ember": {
+     "file": "dyes-prize/dye_obsidian_ember.png",
+     "sha256": "6a2e4ac3e954e1d5afd75c28d5786548209714bc776345c86c9c527cccf61007",
+     "cloak": "crimson cloak",
+     "scale": 0.106,
+     "level": 0.1153,
+     "mirrored": true,
+     "atPx": [
+      887,
+      500
+     ],
+     "sizePx": [
+      160,
+      108
+     ],
+     "overlap": 0.6601,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_obsidian_ember-matching-cloak": {
+     "file": "dyes-prize/dye_obsidian_ember-matching-cloak.png",
+     "sha256": "2fdd3169b6d2e19f93b6aba916faa3c4bdef8dfacc6805d0411491c93411e0fa",
+     "cloak": "matching cloak",
+     "scale": 0.1065,
+     "level": 0.1157,
+     "mirrored": true,
+     "atPx": [
+      889,
+      501
+     ],
+     "sizePx": [
+      158,
+      108
+     ],
+     "overlap": 0.6565,
+     "atTheEdgeOfTheSearch": false
+    }
+   }
+  },
+  "e": {
+   "window": "phoneUpright",
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "view": "the closer start",
+   "ground": "palest",
+   "dangerMark": false,
+   "level": "Land 1, level 5 (the stills tool's word --level 1.5)",
+   "ride": "NOT a stored ride: the dev page's own rider on Land 1, level 5, seed 20261202, the computer's row of the foes' cap, kept alive by the contract's test switch, the field's zoom at the start 0.75, from step 300 steered at the bodies nearest him (the effects painter's facts, STATED)",
+   "step": 8740,
+   "zoom": 0.8272114123715615,
+   "pxPerL": 116.58651075973843,
+   "knightPx": [
+    576,
+    1214
+   ],
+   "floorLight": 145,
+   "foesOverHim": 0,
+   "wears": "holy2 steel2",
+   "asDrawn": {
+    "file": "level-phoneUpright-t8740-painted.png",
+    "bytes": 7922436,
+    "sha256": "865e1df2b01b2dedb97618cd49944003e70d1b89a2ad4736440f29385a183ba0"
+   },
+   "riderOff": {
+    "file": "level-phoneUpright-t8740-painted.png",
+    "bytes": 7914249,
+    "sha256": "275a0aa169d6fa6dacf8ee8bab3455ec79e4fb1dcc8fde62b29549ae0efef8cc"
+   },
+   "knightBoxPx": [
+    467,
+    1048,
+    218,
+    170
+   ],
+   "differsPx": 16129,
+   "differsOutsidePx": 0,
+   "panelPx": [
+    406,
+    983,
+    340,
+    300
+   ],
+   "looks": {
+    "dye_galaxy": {
+     "file": "dyes-prize/dye_galaxy.png",
+     "sha256": "64f0c4ebc2196ed2d4a9d78c04527f68527764927423650a82273613cdb5d0ff",
+     "cloak": "crimson cloak",
+     "scale": 0.1542,
+     "level": 0.1542,
+     "mirrored": false,
+     "atPx": [
+      452,
+      1051
+     ],
+     "sizePx": [
+      232,
+      157
+     ],
+     "overlap": 0.7006,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_galaxy-matching-cloak": {
+     "file": "dyes-prize/dye_galaxy-matching-cloak.png",
+     "sha256": "1f878109494c57f5b4cb329a51baee58300890d82e879352f87aed82dad94741",
+     "cloak": "matching cloak",
+     "scale": 0.1561,
+     "level": 0.1561,
+     "mirrored": false,
+     "atPx": [
+      453,
+      1051
+     ],
+     "sizePx": [
+      234,
+      157
+     ],
+     "overlap": 0.7036,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_many_coloured": {
+     "file": "dyes-prize/dye_many_coloured.png",
+     "sha256": "e7bf4f329328c2432bb2e63252d021d2f48677cd2ee3683b23a03f28158a1fd8",
+     "cloak": "crimson cloak",
+     "scale": 0.1543,
+     "level": 0.1543,
+     "mirrored": false,
+     "atPx": [
+      453,
+      1052
+     ],
+     "sizePx": [
+      232,
+      157
+     ],
+     "overlap": 0.694,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_many_coloured-matching-cloak": {
+     "file": "dyes-prize/dye_many_coloured-matching-cloak.png",
+     "sha256": "92b25ccd97b1916708bdfea50fd0770f340c16350dc81ad2a2a1a6c56c21c081",
+     "cloak": "matching cloak",
+     "scale": 0.1575,
+     "level": 0.1575,
+     "mirrored": false,
+     "atPx": [
+      449,
+      1052
+     ],
+     "sizePx": [
+      236,
+      157
+     ],
+     "overlap": 0.6984,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_obsidian_ember": {
+     "file": "dyes-prize/dye_obsidian_ember.png",
+     "sha256": "6a2e4ac3e954e1d5afd75c28d5786548209714bc776345c86c9c527cccf61007",
+     "cloak": "crimson cloak",
+     "scale": 0.1545,
+     "level": 0.1545,
+     "mirrored": false,
+     "atPx": [
+      453,
+      1051
+     ],
+     "sizePx": [
+      234,
+      157
+     ],
+     "overlap": 0.7032,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_obsidian_ember-matching-cloak": {
+     "file": "dyes-prize/dye_obsidian_ember-matching-cloak.png",
+     "sha256": "2fdd3169b6d2e19f93b6aba916faa3c4bdef8dfacc6805d0411491c93411e0fa",
+     "cloak": "matching cloak",
+     "scale": 0.1552,
+     "level": 0.1552,
+     "mirrored": false,
+     "atPx": [
+      454,
+      1052
+     ],
+     "sizePx": [
+      230,
+      157
+     ],
+     "overlap": 0.7013,
+     "atTheEdgeOfTheSearch": false
+    }
+   }
+  },
+  "f": {
+   "window": "phoneUpright",
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "view": "the closer start",
+   "ground": "darkest",
+   "dangerMark": false,
+   "level": "Land 1, level 5 (the stills tool's word --level 1.5)",
+   "ride": "NOT a stored ride: the dev page's own rider on Land 1, level 5, seed 20261202, the computer's row of the foes' cap, kept alive by the contract's test switch, the field's zoom at the start 0.75, from step 300 steered at the bodies nearest him (the effects painter's facts, STATED)",
+   "step": 7860,
+   "zoom": 0.812539169041319,
+   "pxPerL": 118.69174546111175,
+   "knightPx": [
+    591,
+    1192
+   ],
+   "floorLight": 141,
+   "foesOverHim": 0,
+   "wears": "holy2 steel2",
+   "asDrawn": {
+    "file": "level-phoneUpright-t7860-painted.png",
+    "bytes": 7851818,
+    "sha256": "f484165151bbff6a4cb7d905c078738d8b89312a242c185a11e20977a511377b"
+   },
+   "riderOff": {
+    "file": "level-phoneUpright-t7860-painted.png",
+    "bytes": 7844342,
+    "sha256": "9921b655e4ab6441a17241b157bf32477f488f7a9e78bb9330beb8c0ab2dd93c"
+   },
+   "knightBoxPx": [
+    481,
+    1041,
+    222,
+    173
+   ],
+   "differsPx": 16706,
+   "differsOutsidePx": 0,
+   "panelPx": [
+    422,
+    977,
+    340,
+    300
+   ],
+   "looks": {
+    "dye_galaxy": {
+     "file": "dyes-prize/dye_galaxy.png",
+     "sha256": "64f0c4ebc2196ed2d4a9d78c04527f68527764927423650a82273613cdb5d0ff",
+     "cloak": "crimson cloak",
+     "scale": 0.157,
+     "level": 0.157,
+     "mirrored": false,
+     "atPx": [
+      465,
+      1026
+     ],
+     "sizePx": [
+      236,
+      160
+     ],
+     "overlap": 0.5386,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_galaxy-matching-cloak": {
+     "file": "dyes-prize/dye_galaxy-matching-cloak.png",
+     "sha256": "1f878109494c57f5b4cb329a51baee58300890d82e879352f87aed82dad94741",
+     "cloak": "matching cloak",
+     "scale": 0.1589,
+     "level": 0.1589,
+     "mirrored": false,
+     "atPx": [
+      466,
+      1026
+     ],
+     "sizePx": [
+      238,
+      160
+     ],
+     "overlap": 0.539,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_many_coloured": {
+     "file": "dyes-prize/dye_many_coloured.png",
+     "sha256": "e7bf4f329328c2432bb2e63252d021d2f48677cd2ee3683b23a03f28158a1fd8",
+     "cloak": "crimson cloak",
+     "scale": 0.1571,
+     "level": 0.1571,
+     "mirrored": false,
+     "atPx": [
+      466,
+      1027
+     ],
+     "sizePx": [
+      236,
+      160
+     ],
+     "overlap": 0.5424,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_many_coloured-matching-cloak": {
+     "file": "dyes-prize/dye_many_coloured-matching-cloak.png",
+     "sha256": "92b25ccd97b1916708bdfea50fd0770f340c16350dc81ad2a2a1a6c56c21c081",
+     "cloak": "matching cloak",
+     "scale": 0.1604,
+     "level": 0.1604,
+     "mirrored": false,
+     "atPx": [
+      461,
+      1027
+     ],
+     "sizePx": [
+      241,
+      160
+     ],
+     "overlap": 0.5415,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_obsidian_ember": {
+     "file": "dyes-prize/dye_obsidian_ember.png",
+     "sha256": "6a2e4ac3e954e1d5afd75c28d5786548209714bc776345c86c9c527cccf61007",
+     "cloak": "crimson cloak",
+     "scale": 0.1573,
+     "level": 0.1573,
+     "mirrored": false,
+     "atPx": [
+      466,
+      1026
+     ],
+     "sizePx": [
+      238,
+      160
+     ],
+     "overlap": 0.5378,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_obsidian_ember-matching-cloak": {
+     "file": "dyes-prize/dye_obsidian_ember-matching-cloak.png",
+     "sha256": "2fdd3169b6d2e19f93b6aba916faa3c4bdef8dfacc6805d0411491c93411e0fa",
+     "cloak": "matching cloak",
+     "scale": 0.158,
+     "level": 0.158,
+     "mirrored": false,
+     "atPx": [
+      467,
+      1027
+     ],
+     "sizePx": [
+      234,
+      160
+     ],
+     "overlap": 0.5444,
+     "atTheEdgeOfTheSearch": false
+    }
+   }
+  },
+  "g": {
+   "window": "wide",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "view": "the closer start",
+   "ground": "in a danger mark",
+   "dangerMark": true,
+   "level": "Land 1, level 5 (the stills tool's word --level 1.5)",
+   "ride": "NOT a stored ride: the dev page's own rider on Land 1, level 5, seed 20261202, the computer's row of the foes' cap, kept alive by the contract's test switch, the field's zoom at the start 0.75, from step 300 steered at the bodies nearest him (the effects painter's facts, STATED)",
+   "step": 7220,
+   "zoom": 0.8024631500139464,
+   "pxPerL": 99.69305132405101,
+   "knightPx": [
+    956,
+    580
+   ],
+   "floorLight": 137,
+   "foesOverHim": 3,
+   "wears": "holy2 steel2",
+   "asDrawn": {
+    "file": "level-wide-t7220-painted.png",
+    "bytes": 5404229,
+    "sha256": "38ce3fc475ad49ae639ca1ae5df446acb3fa768cefab92ce916f0817978c45a9"
+   },
+   "riderOff": {
+    "file": "level-wide-t7220-painted.png",
+    "bytes": 5399698,
+    "sha256": "80df5c58a107f4f4bcfb8aafbd06e96d457a4fc089c5ed09f525b9bd5cd057b4"
+   },
+   "knightBoxPx": [
+    871,
+    449,
+    185,
+    145
+   ],
+   "differsPx": 11056,
+   "differsOutsidePx": 0,
+   "panelPx": [
+    793,
+    371,
+    340,
+    300
+   ],
+   "looks": {
+    "dye_galaxy": {
+     "file": "dyes-prize/dye_galaxy.png",
+     "sha256": "64f0c4ebc2196ed2d4a9d78c04527f68527764927423650a82273613cdb5d0ff",
+     "cloak": "crimson cloak",
+     "scale": 0.1318,
+     "level": 0.1318,
+     "mirrored": false,
+     "atPx": [
+      850,
+      440
+     ],
+     "sizePx": [
+      198,
+      134
+     ],
+     "overlap": 0.5292,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_galaxy-matching-cloak": {
+     "file": "dyes-prize/dye_galaxy-matching-cloak.png",
+     "sha256": "1f878109494c57f5b4cb329a51baee58300890d82e879352f87aed82dad94741",
+     "cloak": "matching cloak",
+     "scale": 0.1335,
+     "level": 0.1335,
+     "mirrored": false,
+     "atPx": [
+      851,
+      440
+     ],
+     "sizePx": [
+      200,
+      134
+     ],
+     "overlap": 0.5372,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_many_coloured": {
+     "file": "dyes-prize/dye_many_coloured.png",
+     "sha256": "e7bf4f329328c2432bb2e63252d021d2f48677cd2ee3683b23a03f28158a1fd8",
+     "cloak": "crimson cloak",
+     "scale": 0.132,
+     "level": 0.132,
+     "mirrored": false,
+     "atPx": [
+      851,
+      442
+     ],
+     "sizePx": [
+      198,
+      134
+     ],
+     "overlap": 0.5402,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_many_coloured-matching-cloak": {
+     "file": "dyes-prize/dye_many_coloured-matching-cloak.png",
+     "sha256": "92b25ccd97b1916708bdfea50fd0770f340c16350dc81ad2a2a1a6c56c21c081",
+     "cloak": "matching cloak",
+     "scale": 0.1347,
+     "level": 0.1347,
+     "mirrored": false,
+     "atPx": [
+      847,
+      442
+     ],
+     "sizePx": [
+      202,
+      134
+     ],
+     "overlap": 0.5413,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_obsidian_ember": {
+     "file": "dyes-prize/dye_obsidian_ember.png",
+     "sha256": "6a2e4ac3e954e1d5afd75c28d5786548209714bc776345c86c9c527cccf61007",
+     "cloak": "crimson cloak",
+     "scale": 0.1321,
+     "level": 0.1321,
+     "mirrored": false,
+     "atPx": [
+      851,
+      440
+     ],
+     "sizePx": [
+      200,
+      134
+     ],
+     "overlap": 0.5325,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_obsidian_ember-matching-cloak": {
+     "file": "dyes-prize/dye_obsidian_ember-matching-cloak.png",
+     "sha256": "2fdd3169b6d2e19f93b6aba916faa3c4bdef8dfacc6805d0411491c93411e0fa",
+     "cloak": "matching cloak",
+     "scale": 0.1327,
+     "level": 0.1327,
+     "mirrored": false,
+     "atPx": [
+      851,
+      442
+     ],
+     "sizePx": [
+      197,
+      134
+     ],
+     "overlap": 0.5397,
+     "atTheEdgeOfTheSearch": false
+    }
+   }
+  },
+  "h": {
+   "window": "phoneUpright",
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "view": "the closer start",
+   "ground": "in a danger mark",
+   "dangerMark": true,
+   "level": "Land 1, level 5 (the stills tool's word --level 1.5)",
+   "ride": "NOT a stored ride: the dev page's own rider on Land 1, level 5, seed 20261202, the computer's row of the foes' cap, kept alive by the contract's test switch, the field's zoom at the start 0.75, from step 300 steered at the bodies nearest him (the effects painter's facts, STATED)",
+   "step": 7220,
+   "zoom": 0.8024631500139464,
+   "pxPerL": 120.18208216459455,
+   "knightPx": [
+    590,
+    1398
+   ],
+   "floorLight": 138,
+   "foesOverHim": 1,
+   "wears": "holy2 steel2",
+   "asDrawn": {
+    "file": "level-phoneUpright-t7220-painted.png",
+    "bytes": 7628515,
+    "sha256": "40d8197358abc3c56ced2cb6ae040777244ced84af84c43ac0caade816f09332"
+   },
+   "riderOff": {
+    "file": "level-phoneUpright-t7220-painted.png",
+    "bytes": 7616390,
+    "sha256": "6a372ebf2dad638d7c8abab7a903ca9ddcd23a2717dc7c2c5e5728322a63a310"
+   },
+   "knightBoxPx": [
+    466,
+    1237,
+    233,
+    179
+   ],
+   "differsPx": 22512,
+   "differsOutsidePx": 3,
+   "panelPx": [
+    412,
+    1176,
+    340,
+    300
+   ],
+   "looks": {
+    "dye_galaxy": {
+     "file": "dyes-prize/dye_galaxy.png",
+     "sha256": "64f0c4ebc2196ed2d4a9d78c04527f68527764927423650a82273613cdb5d0ff",
+     "cloak": "crimson cloak",
+     "scale": 0.1589,
+     "level": 0.1589,
+     "mirrored": false,
+     "atPx": [
+      462,
+      1230
+     ],
+     "sizePx": [
+      239,
+      162
+     ],
+     "overlap": 0.5854,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_galaxy-matching-cloak": {
+     "file": "dyes-prize/dye_galaxy-matching-cloak.png",
+     "sha256": "1f878109494c57f5b4cb329a51baee58300890d82e879352f87aed82dad94741",
+     "cloak": "matching cloak",
+     "scale": 0.1609,
+     "level": 0.1609,
+     "mirrored": false,
+     "atPx": [
+      463,
+      1230
+     ],
+     "sizePx": [
+      241,
+      162
+     ],
+     "overlap": 0.5736,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_many_coloured": {
+     "file": "dyes-prize/dye_many_coloured.png",
+     "sha256": "e7bf4f329328c2432bb2e63252d021d2f48677cd2ee3683b23a03f28158a1fd8",
+     "cloak": "crimson cloak",
+     "scale": 0.1591,
+     "level": 0.1591,
+     "mirrored": false,
+     "atPx": [
+      464,
+      1231
+     ],
+     "sizePx": [
+      239,
+      162
+     ],
+     "overlap": 0.5883,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_many_coloured-matching-cloak": {
+     "file": "dyes-prize/dye_many_coloured-matching-cloak.png",
+     "sha256": "92b25ccd97b1916708bdfea50fd0770f340c16350dc81ad2a2a1a6c56c21c081",
+     "cloak": "matching cloak",
+     "scale": 0.1624,
+     "level": 0.1624,
+     "mirrored": false,
+     "atPx": [
+      459,
+      1231
+     ],
+     "sizePx": [
+      244,
+      162
+     ],
+     "overlap": 0.5895,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_obsidian_ember": {
+     "file": "dyes-prize/dye_obsidian_ember.png",
+     "sha256": "6a2e4ac3e954e1d5afd75c28d5786548209714bc776345c86c9c527cccf61007",
+     "cloak": "crimson cloak",
+     "scale": 0.1592,
+     "level": 0.1592,
+     "mirrored": false,
+     "atPx": [
+      463,
+      1230
+     ],
+     "sizePx": [
+      241,
+      162
+     ],
+     "overlap": 0.581,
+     "atTheEdgeOfTheSearch": false
+    },
+    "dye_obsidian_ember-matching-cloak": {
+     "file": "dyes-prize/dye_obsidian_ember-matching-cloak.png",
+     "sha256": "2fdd3169b6d2e19f93b6aba916faa3c4bdef8dfacc6805d0411491c93411e0fa",
+     "cloak": "matching cloak",
+     "scale": 0.16,
+     "level": 0.16,
+     "mirrored": false,
+     "atPx": [
+      464,
+      1231
+     ],
+     "sizePx": [
+      237,
+      162
+     ],
+     "overlap": 0.5837,
+     "atTheEdgeOfTheSearch": false
+    }
+   }
+  }
+ },
+ "whole": [
+  {
+   "scene": "b",
+   "looks": [
+    "dye_obsidian_ember-matching-cloak"
+   ],
+   "says": "THE WHOLE WINDOW OF SCENE (b), 1920x1080 at 100 percent: the computer at the closer start on the darkest ground, the Obsidian Ember dye with its matching cloak (the charcoal) laid in the knight's place. The lead's doubt: is he found?"
+  }
+ ],
+ "sheet": {
+  "file": "../proof/Dusk Knight - The three prize dyes at the size of the game in a fight, crimson cloak beside matching cloak, eight scenes of Land 1, cuts reduced by a script, a working sheet not approved - 2572x5018.jpg",
+  "bytes": 2849854,
+  "sha256": "39e99d9fa60f17a663a64a0d65dc1a5b6d20be584b2e6e390eb9ccd97101d7be",
+  "quality": 72
+ }
+}
