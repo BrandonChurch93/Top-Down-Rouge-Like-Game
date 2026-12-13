@@ -41,14 +41,14 @@ const DANGER: readonly string[] = DANGER_MARK_KINDS;
 const NEUTRAL: readonly string[] = NEUTRAL_MARK_KINDS;
 const WORDS: readonly string[] = HAZARD_MARK_KINDS;
 
-/** A fan in its tell from the rider's place, a body long and a quarter turn wide, with a mark of the word given. */
+/** A fan in its tell from the rider's place, a body long and a quarter turn wide, with a mark of the word given. Its attack is one name under every word: the word is the mark's alone. */
 function lay(state: State, word: string, effect?: HazardEffect): Hazard {
   const f = makeFixture();
   const at = state.rider.pos;
   const tick = state.clock.tick;
   const shape = { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: BODY, dir: 0, halfAngle: HALF } as const;
   const h = addHazard(state, {
-    ownerId: -1, owner: 'boss', attack: word, class: 'Hit', phase: 'tell', shape, liveAt: tick + f.ctx.ticks(BODY), endAt: tick + f.ctx.ticks(BODY),
+    ownerId: -1, owner: 'boss', attack: 'laid', class: 'Hit', phase: 'tell', shape, liveAt: tick + f.ctx.ticks(BODY), endAt: tick + f.ctx.ticks(BODY),
     once: true, own: {},
   });
   h.mark = { kind: word as HazardMarkKind, shape, from: tick };

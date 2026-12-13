@@ -46,12 +46,12 @@ function shapesAt(state: State): { box: MarkShape; capsule: MarkShape; circle: M
   };
 }
 
-/** A hazard in its tell with a mark of the word and the shape given, laid by the owner given. */
+/** A hazard in its tell with a mark of the word and the shape given, laid by the owner given. Its attack is one name under every word: the word is the mark's alone. */
 function lay(state: State, word: string, shape: MarkShape, owner: Hazard['owner'] = 'boss'): Hazard {
   const f = makeFixture();
   const tick = state.clock.tick;
   const h = addHazard(state, {
-    ownerId: -1, owner, attack: word, class: 'Heavy', phase: 'tell', shape: shapesAt(state).capsule as Hazard['shape'],
+    ownerId: -1, owner, attack: 'laid', class: 'Heavy', phase: 'tell', shape: shapesAt(state).capsule as Hazard['shape'],
     liveAt: tick + f.ctx.ticks(BODY), endAt: tick + f.ctx.ticks(BODY), once: true, own: {},
   });
   h.mark = { kind: word as HazardMarkKind, shape, from: tick };

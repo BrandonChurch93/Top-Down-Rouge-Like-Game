@@ -34,14 +34,14 @@ const WORDS: readonly string[] = HAZARD_MARK_KINDS;
 const TYPES = 'src/sim/contract/types.ts';
 const PLAN = 'game-plan/ENEMIES-behaviours.md';
 
-/** A round mark in its tell at the rider's place, a body wide, with a mark of the word given. */
+/** A round mark in its tell at the rider's place, a body wide, with a mark of the word given. Its attack is one name under every word: the word is the mark's alone. */
 function lay(state: State, word: string, effect?: HazardEffect): Hazard {
   const f = makeFixture();
   const at = state.rider.pos;
   const tick = state.clock.tick;
   const shape = { kind: 'circle', x: at.x, y: at.y, r: BODY } as const;
   const h = addHazard(state, {
-    ownerId: -ONCE, owner: 'enemies', attack: word, class: 'Hit', phase: 'tell', shape, liveAt: tick + f.ctx.ticks(BODY), endAt: tick + f.ctx.ticks(BODY),
+    ownerId: -ONCE, owner: 'enemies', attack: 'laid', class: 'Hit', phase: 'tell', shape, liveAt: tick + f.ctx.ticks(BODY), endAt: tick + f.ctx.ticks(BODY),
     once: true, own: {},
   });
   h.mark = { kind: word as HazardMarkKind, shape, from: tick };
