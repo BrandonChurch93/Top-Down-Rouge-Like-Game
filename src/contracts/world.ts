@@ -1171,6 +1171,27 @@ export interface WorldItem {
    */
   readonly path?: readonly { readonly x: number; readonly y: number }[] | undefined;
   /**
+   * The roots under the horse at the Hollow Sentinel's seam (the keeper's row O3450; the scene
+   * builder's picks of Dec 12, 2026, 7:31 PM MT; the marks painter's yes on the name and the shape,
+   * 7:35 PM MT; game-plan/boss-cards/LA2-blackwood-weald.md l.33). On a warning whose `look` is the
+   * seam's alone (src/sim/boss/breaker-la2.ts, SEAM_KIND), from the first tick its `state` says
+   * 'crossed': one list of places or two, in L of the world. `roots[0]` is the first root, the
+   * rider's places since the `stateSince` of 'crossed'; `roots[1]` is the second root, his places
+   * since the `stateSince` of 'returned', and absent until that state. In each list the oldest place
+   * is first. The growing list is `roots[0]` while the state is 'crossed' and `roots[1]` after: its
+   * last place is the rider's place on this picture. From the return `roots[0]` stands and grows no
+   * more: its last place is the rider's at that `stateSince`, the first of `roots[1]`. The scene
+   * keeps the places itself (the rules hold no track of him: the seam's own state keeps its
+   * crossings alone) and begins them anew at a take-up of a stored run. A place is kept only at a
+   * step of `rider_body_radius_L` from the one kept before it, so the lists are bounded by the
+   * scene's step. They end with the item, at its `until`. Absent before the first crossing and on
+   * every other look. A list of fewer than two places: the painter lays nothing for it.
+   * No builder of the scene lists it yet and no painter reads it yet. It is not `path`: that is the
+   * places a body will stand on, as the rules hold them; these are places the rider has stood on, as
+   * the scene saw them.
+   */
+  readonly roots?: readonly (readonly { readonly x: number; readonly y: number }[])[] | undefined;
+  /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
    * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's
    * phases are further pictures inside an entry"). Absent: 1, the body's first picture. A regular: 2 on a
