@@ -24,6 +24,8 @@ export const bannerBeside = (status: SaveStatus): Banner | undefined => BANNER_O
  * launch, and a store that did not answer (that one is the storage's banner by the save's own standing).
  * PICK (the plan names two views, "too new, or broken"): an older save that no migrator brings to this build
  * is told by the save as one that does not read, and has the view of the broken one.
+ * To undo: a word of its own in `LocalAccount` (./save/saves) where `readAccount` finds no migrator
+ * (./save/account), and its row below.
  */
 const UNREAD_OF: Readonly<Partial<Record<LocalAccount, Trouble>>> = { newer: 'newer', invalid: 'damaged' };
 export const unreadOf = (local: LocalAccount): Trouble | null => UNREAD_OF[local] ?? null;

@@ -724,6 +724,9 @@ export function createCore(options: CoreOptions): Core {
    * of its trouble, and the Title comes after one of the view's three offers (`recoveryPress`). Null for a
    * store the page reads, and where this window's family holds no layout of the view: the page then stands on
    * the Title, under the banner of `troubleNow`.
+   * PICK (game-plan/SCREENS-menus.md l.550 names the view and no window whose family holds no layout of it):
+   * the Title under the storage banner there. To undo: lay the view in every family, and take the test of
+   * `layoutMoments` out of the function below.
    * THE VIEW IS THE PAGE'S THAT HOLDS THE PROFILE (the keeper's row O3130): on a page that reads only it gives
    * way to the Title before it is shown (`viewSettled`, where the pick is written).
    */
@@ -1177,6 +1180,8 @@ export function createCore(options: CoreOptions): Core {
    * answers that the store is held and writes nothing; Export code, the banner's and the Settings', hands the
    * account the page plays in memory (l.131, H7: "the in-memory account snapshot"), and what can be read of the
    * store is the view's own EXPORT CODE at the next launch, for the store is as it was.
+   * To undo: refuse the Retry in `offered` where `unreadNow()` names a trouble, and hand there, in `exportOf`,
+   * what `saves.readableExport()` gives in place of the account in memory.
    */
   const troubleNow = (): Banner | undefined => (saves === null || recovering() ? undefined : unreadNow() !== null ? bannerBeside(saves.status()) : bannerOf(saves.status()));
   /**
@@ -1288,6 +1293,8 @@ export function createCore(options: CoreOptions): Core {
    * PICKS (the ruling names neither): the answer stands while the view does, over the Delete it opened and back
    * (the Settings' line stays over the next press too); a copy told while the page stands elsewhere, the Delete
    * among it, is not said on the view. A view that stands anew has answered nothing (`viewSettled`, `openLive`).
+   * To undo: null `answered` where the view's press opens the Delete (`recoveryPress`), and take the test of
+   * `menu.id === RECOVERY` out of `exported`.
    */
   let answered: string | null = null;
   /**
