@@ -15,6 +15,10 @@
 // A lord is ridden in the lords' own fixture (tests/sim/boss/lords/helpers.ts: the real lords' module, a stub
 // for every other), from his entrance through one whole loop of every phase (the lead's cm257 of Dec 12, 2026,
 // 11:16 PM MT: "the 155 lines of the eight lords, held through the frame of the lords").
+// A body the data names as a level's file body (src/sim/director/file.ts, fileBody) is ridden once more on the
+// waves' own bed (tests/sim/director/driver.ts: the real director and the real enemies' module), where the
+// director sends its file and writes the file's word (the keeper's row O3537; the lead's kp123 of Dec 12, 2026,
+// 11:29 PM MT, (2): "his bed reaches them or they stay listed by name as owed").
 //
 // tests/sound/owed-moves.json lists the silent lines, by body. A line outside the list that is silent fails:
 // a sender was dropped. A listed line that sounds fails too: the list is lowered in the rev that brings the
@@ -32,13 +36,22 @@
 //  - THE RIDES: a body alone in the enemies' bed, not the real loop: a plain ride of the loop turns on its
 //    luck (tests/sound/deaf.test.ts says so of its own), and a list that turns on luck can not only fall.
 //    To undo: the list of plans.
+//  - A KNIGHT WHO TRAILS (O3537; game-plan/ENEMIES-behaviours.md l.492, the Back Kick, as src/sim/enemies/plunderer.ts
+//    quotes it: "the rider trails within its range and behind the flee bearing"): one plan sets the knight behind
+//    the body before each tick, on the line from where he stood to it, his place and his place before both, as
+//    tests/sim/enemies/handbed.ts sets a rider. The plan says no bearing of the body: behind is the far side of
+//    the body from where the knight stood. To undo: one line of plansOf.
+//  - THE FILE (O3537; ENEMIES-behaviours.md l.605 to l.609, Geometric Formation): the bracket's tell wants a file
+//    with the file's word in its bodies' bags. The word is written by the director and by no hand of this file:
+//    the ride is the waves' bed at the first and the last level of the body's land, where the data names it the
+//    file body there, from the level's first tick until a body bears the word (the level's length the bound) and
+//    the ride's seconds on. Every event of that ride is heard as the body's. To undo: rideFile and its one call.
 //  - THE LORDS: held in this file and this list, each a body ridden by its own test. A lord's body is read from
 //    the data with no ride: his name by the table of the levels, his body by the catalogue (bodyIdOf), as his
 //    frame finds it (src/sim/boss/lords/frame.ts, the body of the lord's Enemy). His ride is the lords' fixture,
 //    as tests/sim/boss/lords/plays.ts walks a fight (marksOfAFight). To undo: rideLord and one filter.
 //  - WHAT A SILENT LINE MEANS: no ride of this file asked for it. Its sender is not there, or its line names
-//    an attack its body does not send, or no plan here reaches its act (a knight who trails a body that flees,
-//    a land's rule that wants its own ground). The list does not say which.
+//    an attack its body does not send, or no plan here reaches its act. The list does not say which.
 //
 // NOT HELD HERE, said so that the list is not read for more than it holds:
 //  - A LORD'S BEAT THAT NO LINE NAMES (the keeper's row O3513, the lead's to rule): the frame says a recovery
@@ -55,7 +68,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../src/data/index';
 import { bodyIdOf } from '../../src/sim/boss/kit';
 import { lordOf } from '../../src/sim/boss/lords/index';
-import { taughtBodies } from '../../src/sim/director/index';
+import { FILE_KEY, fileBody, taughtBodies } from '../../src/sim/director/index';
 import { bodyDef, enemies } from '../../src/sim/enemies/index';
 import { levelId } from '../../src/sim/index';
 import type { EnemyForm, LevelId, SimEvent } from '../../src/sim/index';
@@ -64,6 +77,7 @@ import type { Pair, TriggerName } from '../../src/sound/index';
 import { readerOf } from '../../src/sound/match';
 import type { Lines } from '../../src/sound/match';
 import { enter, lordFixture, own, toPhase, until } from '../sim/boss/lords/helpers';
+import { makeBed as wavesBed } from '../sim/director/driver';
 import { VIEW_OF_ONE, cardOf, makeBed, nearOf } from '../sim/enemies/driver';
 import { BED_SEEDS, data } from '../sim/integration/bed';
 import { middleBosses } from './bosses';
@@ -95,20 +109,22 @@ const ONE_FAULT = 1;
  * THE RIDES' OWN MEASURES, none a number of the game: how long a ride lasts, in seconds; how far the far
  * rides stand, in times the near distance of the body's first card; the near distance of a body whose cards
  * name none, and how far a companion stands to each side, in the field's own unit; the part of a ride after
- * which the body is killed; the heading a body is put with in the ride that gives one.
+ * which the body is killed; the heading a body is put with in the ride that gives one; the part of the near
+ * distance at which the knight who trails is set behind the body.
  */
 const RIDE_S = 30;
 const FAR: readonly number[] = [3, 8];
 const NO_NEAR = 1;
 const BESIDE = 1;
 const HALF = 0.5;
+const TRAIL = 0.5;
 const HEADING = { x: 1, y: 0 };
 /** The forms a body of the rosters is ridden in: the regular's and the two elite forms'. */
 const FORMS: readonly EnemyForm[] = ['regular', 'elite', 'namedElite'];
 /** A lord's phases are counted from one (tests/sim/boss/lords/helpers.ts, toPhase: "(from 1)"). */
 const FIRST_PHASE = 1;
 /** The first weapon of the fixture's start deals the blow that kills. */
-type Way = 'stands' | 'killed at the half' | 'killed in its first tell' | 'with two beside it' | 'put with a heading';
+type Way = 'stands' | 'killed at the half' | 'killed in its first tell' | 'with two beside it' | 'put with a heading' | 'trailed by the knight';
 interface Plan { d: number; way: Way }
 
 interface Line { name: string; cue: string; pair: Pair; body: string; beat: string }
@@ -206,6 +222,7 @@ function plansOf(nears: readonly number[]): Plan[] {
     { d: near, way: 'with two beside it' },
     { d: near * FAR[0]!, way: 'with two beside it' },
     { d: near, way: 'put with a heading' },
+    { d: near, way: 'trailed by the knight' },
   ];
 }
 
@@ -252,6 +269,25 @@ function rideLord(land: number, heard: Heard): void {
   heard.rides += 1;
 }
 
+/**
+ * The ride of a file: the waves' own bed at a level whose data names a file body, from the level's first tick
+ * until a body bears the file's word, and the ride's seconds on. The director writes the word.
+ */
+function rideFile(level: LevelId, heard: Heard): void {
+  rideBegun();
+  const bed = wavesBed({ start: { level }, seed: BED_SEEDS[0] });
+  const memory = newMemory(bed.state.meta.start);
+  const sent = (): boolean => bed.state.enemies.some((e) => e.ai[FILE_KEY] !== undefined);
+  let left = bed.sim.ctx.ticks(data.level(level).lengthS);
+  while (left > 0 && bed.state.run.end === null && !sent()) {
+    bed.steps(1);
+    left -= 1;
+  }
+  bed.steps(bed.sim.ctx.ticks(RIDE_S));
+  hearFrom(bed.events, 0, memory, heard);
+  heard.rides += 1;
+}
+
 function ride(body: string, form: EnemyForm, level: LevelId, plan: Plan, heard: Heard): void {
   rideBegun();
   const bed = makeBed(BED_SEEDS[0], VIEW_OF_ONE, level);
@@ -274,8 +310,21 @@ function ride(body: string, form: EnemyForm, level: LevelId, plan: Plan, heard: 
   };
   const total = bed.ctx.ticks(RIDE_S);
   const half = Math.floor(total * HALF);
+  // The knight who trails: set behind the body, on the line from where he stood to it.
+  const trail = (): void => {
+    if (e.gone) return;
+    const rider = bed.state.rider;
+    const dx = e.pos.x - rider.pos.x;
+    const dy = e.pos.y - rider.pos.y;
+    const len = Math.hypot(dx, dy);
+    const way = len > 0 ? { x: dx / len, y: dy / len } : HEADING;
+    const back = plan.d * TRAIL;
+    rider.pos = { x: e.pos.x - way.x * back, y: e.pos.y - way.y * back };
+    rider.prev = { x: rider.pos.x, y: rider.pos.y };
+  };
   hear();
   for (let t = 0; t < total; t += 1) {
+    if (plan.way === 'trailed by the knight') trail();
     if (plan.way === 'killed at the half' && t === half) kill();
     if (plan.way === 'killed in its first tell' && e.act?.state === 'tell') kill();
     bed.step();
@@ -284,7 +333,7 @@ function ride(body: string, form: EnemyForm, level: LevelId, plan: Plan, heard: 
   heard.rides += 1;
 }
 
-/** Every ride of one body: a lord's one ride; of a body of the rosters its forms, the first and the last level of its land, the plans. */
+/** Every ride of one body: a lord's one ride; of a body of the rosters its forms, the first and the last level of its land, the plans, and the file's ride where the data names it a file body. */
 function rideBody(body: string): Heard {
   const heard: Heard = { asked: new Set(), askedStruck: new Set(), rides: 0, refused: [] };
   const lord = LORDS.get(body);
@@ -306,6 +355,7 @@ function rideBody(body: string): Heard {
     }
     for (const level of ends) for (const plan of plansOf(nears)) ride(body, form, level, plan, heard);
   }
+  for (const level of ends) if (fileBody(data, data.level(level))?.id === body) rideFile(level, heard);
   return heard;
 }
 
