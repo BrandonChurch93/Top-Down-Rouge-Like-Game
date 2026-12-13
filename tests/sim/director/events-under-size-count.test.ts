@@ -8,35 +8,28 @@
 // part of it. This file counts how often the pick was met in the rides that are stored.
 //
 // A MEASURE, NO RULE. Nothing of the figure is held: what this file PRINTS is the measure (the lines that
-// begin `EVENT-SIZE`); what it HOLDS is that the stored rides are found, that each ride it plays is the stored
-// ride (of this tree's data set, played from its file on the real loop with every real module, its last
-// checkpoint equal to the file's), that the counter read an event in the rides together, and that the counter
-// is no yes-sayer of its own columns (below).
+// begin `EVENT-SIZE`). WHAT IT HOLDS, and no more:
+//   - the stored rides are found, and a ride named by the word is one of this tree's data set;
+//   - every kind has a size in the data, its low end one body or more and not above its high end;
+//   - each ride it plays is the stored ride: of this tree's data set, played from its file on the real loop
+//     with every real module, its last checkpoint equal to the file's;
+//   - no size told is none or above the high end of its kind;
+//   - with the word `all`, that every ride of this tree's data set was played and that the rides told an
+//     event between them. With no word, or with rides named, this last holds nothing: it is passed over.
+// WHAT IT DOES NOT HOLD: that the counter counts rightly. That is held on made rides whose answer is known,
+// in tests/sim/director/event-size-counter.test.ts. The four orders of the columns (toldUnder <= told,
+// bornNone <= bornUnder <= landed, cut <= landed) cannot fail by the counter's making and are not asked here.
 //
-// WHAT IS COUNTED, kind by kind (the director's three: EVENT_KINDS), on every step of a ride:
-//   told       the events of the kind that were told (`eventStarted` of the kind);
-//   toldUnder  of them, told with a size under the low end (`ev_<kind>_size`, "from"): the room under the
-//              event's cap was less than the size drawn. For an event that waits for its landing the size is
-//              its entry's in the director's own list (Pending.size); for a flock that forms at once (a
-//              stampede on a level that has met the flock) it is the bodies of the form `event` born on that
-//              step;
-//   landed     the events of the kind that landed (an entry gone from the list on or after its tick, Pending.at);
-//   bornUnder  of them, landed with fewer bodies of the form `event` born on that step than the low end;
-//   bornNone   of `bornUnder`, with none;
-//   cut        of `landed`, with fewer bodies born than the size told (the cap was asked again at the landing);
-//   dropped    the events of the kind whose entry left the list before its tick (the director's dropPending: a
-//              warning taken back, no body born); an entry dropped on the very tick it would land reads as
-//              landed with none born, which the state cannot tell apart.
-// So toldUnder <= told, bornNone <= bornUnder <= landed, cut <= landed, kind by kind (held).
-// A step on which bodies of the form `event` were born for more than one cause (two landings, or a landing
-// and a flock) is counted `mixed` and none of its landings stands in bornUnder, bornNone or cut: the bodies
-// cannot be told apart by what the state holds.
+// WHAT IS COUNTED, kind by kind (the director's three: EVENT_KINDS), on every step of a ride: the columns
+// told, toldUnder, landed, bornUnder, bornNone, cut, dropped and mixed, each as the counter's file says it
+// (tests/sim/director/event-size-counter.ts). `cut` is a landing with fewer bodies born than the size told:
+// the counter reads that they were fewer and not why.
 // PICK (the lead's line says "born under the low end" and not whether the size told or the bodies landed is
 // meant): both are printed, each in its own column. To undo: one column.
 //
 // WHICH RIDES. With no word: none. With the word, every one of this tree's data set, or the ones named:
-//   EVENT_SIZE_RIDES=all npx vitest run tests/sim/director/events-under-size-count.test.ts
-//   EVENT_SIZE_RIDES=judged/a.json,replays/b.json npx vitest run tests/sim/director/events-under-size-count.test.ts
+//   EVENT_SIZE_RIDES=all node_modules/.bin/vitest run tests/sim/director/events-under-size-count.test.ts
+//   EVENT_SIZE_RIDES=judged/a.json,replays/b.json node_modules/.bin/vitest run tests/sim/director/events-under-size-count.test.ts
 // A ride of another data set is named in a line of its own and not played: it is no proof of the ride that
 // was recorded (src/sim/loop/replay.ts, ReplayDataSetError).
 // PICK (the lead's line asks one figure, and names no test that a whole run must ride): with no word no ride
@@ -53,10 +46,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { ReplayDataSetError } from '../../../src/sim/contract/index';
-import type { InputEvent, ReplayFile, State } from '../../../src/sim/contract/index';
+import type { InputEvent, ReplayFile } from '../../../src/sim/contract/index';
 import { EVENT_KINDS } from '../../../src/sim/director/index';
 import { buildModules, createSim, refuseReplay } from '../../../src/sim/index';
 import { data } from '../integration/bed';
+import { add, blank, makeCounter, words } from './event-size-counter';
+import type { Kind, Tally } from './event-size-counter';
 
 const ROOT = path.resolve(__dirname, '../../..');
 const FOLDERS = ['replays', 'judged'];
@@ -70,13 +65,7 @@ const EVERY = 'all';
 const READ_LIST_MS = 60_000;
 const STORED_RIDE_MS = 900_000;
 
-type Kind = (typeof EVENT_KINDS)[number];
 interface Stored { name: string; file: ReplayFile; here: boolean }
-interface Count { told: number; toldUnder: number; landed: number; bornUnder: number; bornNone: number; cut: number; dropped: number; mixed: number }
-type Tally = Record<Kind, Count>;
-/** What this file reads of an entry of the director's own list (src/sim/director/index.ts, Pending). */
-interface Entry { kind: Kind; at: number; size: number }
-
 /** Whether a file is a ride of this tree's data set; any other refusal of the loop's (another format) is thrown on. */
 function ofThisDataSet(file: ReplayFile): boolean {
   try {
@@ -102,25 +91,10 @@ const asked = (process.env[WORD] ?? '').split(',').map((s) => s.trim()).filter((
 /** The rides this run plays: every one of this data set, the ones named, or none. */
 const rides: Stored[] = asked.includes(EVERY) ? here : here.filter((s) => asked.includes(s.name));
 
-const none = (): Count => ({ told: 0, toldUnder: 0, landed: 0, bornUnder: 0, bornNone: 0, cut: 0, dropped: 0, mixed: 0 });
-const COLUMNS = Object.keys(none()) as (keyof Count)[];
-const blank = (): Tally => Object.fromEntries(EVENT_KINDS.map((k) => [k, none()])) as Tally;
-function add(into: Tally, from: Tally): void {
-  for (const kind of EVENT_KINDS) for (const k of COLUMNS) into[kind][k] += from[kind][k];
-}
-const words = (c: Count): string => COLUMNS.map((k) => `${k} ${c[k]}`).join(', ');
-
 /** The low end and the high end of a kind's size, read from the data (BALANCE.md l.325 to l.327). */
 function sizeOf(kind: Kind): { from: number; to: number } {
   return data.tables.settings[`ev_${kind}_size`]!.value as { from: number; to: number };
 }
-
-/** The entries of the director's own list of events between their warning and their landing. */
-function entries(state: State): Entry[] {
-  const own = state.director.own as unknown as { pending: Entry[] };
-  return own.pending.map((p) => ({ kind: p.kind, at: p.at, size: p.size }));
-}
-const same = (a: Entry, b: Entry): boolean => a.kind === b.kind && a.at === b.at;
 
 interface Played { tally: Tally; equal: boolean; steps: number; sizes: Record<Kind, number[]> }
 
@@ -133,57 +107,12 @@ function play(file: ReplayFile): Played {
     else list.push(input);
   }
   const sim = createSim(file.start, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
-  const tally = blank();
-  const sizes = Object.fromEntries(EVENT_KINDS.map((k) => [k, [] as number[]])) as Record<Kind, number[]>;
-  const seen = new Set<number>();
-  let before = entries(sim.state);
+  const counter = makeCounter(sim.state, (kind) => sizeOf(kind).from);
   for (let played = 0; played < file.steps; played += 1) {
     const report = sim.step(byTick.get(played) ?? []);
-    const after = entries(sim.state);
-    // The bodies of the form `event` that this step brought.
-    let born = 0;
-    for (const e of sim.state.enemies) {
-      if (e.form !== 'event' || seen.has(e.id)) continue;
-      seen.add(e.id);
-      born += 1;
-    }
-    // The entries this step added (told, waiting for their landing) and the ones it took away: landed where
-    // their tick has come (the loop moves the clock before the modules step, src/sim/loop/sim.ts, so the tick
-    // read here is the one the director read), dropped where it has not.
-    const tick = sim.state.clock.tick;
-    const added = after.filter((a) => !before.some((b) => same(a, b)));
-    const left = before.filter((b) => !after.some((a) => same(a, b)));
-    const landed = left.filter((p) => p.at <= tick);
-    for (const p of left) if (p.at > tick) tally[p.kind].dropped += 1;
-    // The kinds told on this step with no entry added: a flock that formed at once.
-    const flocks: Kind[] = [];
-    for (const ev of report.events) {
-      if (ev.type !== 'eventStarted') continue;
-      const kind = EVENT_KINDS.find((k) => k === ev.kind);
-      if (kind === undefined) continue;
-      tally[kind].told += 1;
-      const entry = added.find((a) => a.kind === kind);
-      if (entry === undefined) flocks.push(kind);
-      else {
-        sizes[kind].push(entry.size);
-        if (entry.size < sizeOf(kind).from) tally[kind].toldUnder += 1;
-      }
-    }
-    const causes = landed.length + flocks.length;
-    for (const kind of flocks) {
-      if (causes > 1) { tally[kind].mixed += 1; continue; }
-      sizes[kind].push(born);
-      if (born < sizeOf(kind).from) tally[kind].toldUnder += 1;
-    }
-    for (const p of landed) {
-      tally[p.kind].landed += 1;
-      if (causes > 1) { tally[p.kind].mixed += 1; continue; }
-      if (born < sizeOf(p.kind).from) tally[p.kind].bornUnder += 1;
-      if (born === 0) tally[p.kind].bornNone += 1;
-      if (born < p.size) tally[p.kind].cut += 1;
-    }
-    before = after;
+    counter.step(sim.state, report.events);
   }
+  const { tally, sizes } = counter;
   const last = sim.state.log.checkpoints.at(-1);
   const kept = file.checkpoints.at(-1);
   return { tally, equal: last !== undefined && kept !== undefined && last.hash === kept.hash, steps: file.steps, sizes };
@@ -231,11 +160,6 @@ describe('O1041, a measure: the events of the stored rides told or born under th
     print(`${name}, ${p.steps} steps`, p.tally, p.sizes);
     expect(p.equal, 'the last checkpoint of the ride played against the file\'s').toBe(true);
     for (const kind of EVENT_KINDS) {
-      const c = p.tally[kind];
-      expect(c.toldUnder, `${kind}: told under the low end, of the told`).toBeLessThanOrEqual(c.told);
-      expect(c.bornUnder, `${kind}: born under the low end, of the landed`).toBeLessThanOrEqual(c.landed);
-      expect(c.bornNone, `${kind}: born none, of the born under`).toBeLessThanOrEqual(c.bornUnder);
-      expect(c.cut, `${kind}: cut at the landing, of the landed`).toBeLessThanOrEqual(c.landed);
       // A size told is never above the high end of the kind, and never none: the pick's own words.
       for (const size of p.sizes[kind]) {
         expect(size, `${kind}: a size told`).toBeGreaterThan(0);
