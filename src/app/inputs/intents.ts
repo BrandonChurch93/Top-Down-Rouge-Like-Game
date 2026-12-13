@@ -541,13 +541,29 @@ export class Focus {
     // A tab of the Codex takes the place of another (`SHELLS`): the Codex stands on, nothing was left.
     if (shellOf(screen.id) === shellOf(from)) return;
     const at = opened.map((o) => o.screen).lastIndexOf(screen.id);
+    // The press that opened this screen and is kept for it, where one did.
+    const opener = (fresh || BY_STEP.includes(screen.id)) && pressed !== null && pressed.screen === from && (pressed.id !== BACK || pressed.stood === true)
+      && (RETURNS_TO_ROW.includes(from) || RETURNS_TO_OPENER.includes(screen.id)) ? { screen: pressed.screen, id: pressed.id, into: screen.id } : null;
     if (at >= 0) {
       const last = opened[at]!;
-      if (at === opened.length - 1 && shellOf(from) === shellOf(last.into)) { this.id = last.id; this.screen = screen.id; }
-      this.opened = opened.slice(0, at);
-    } else if ((fresh || BY_STEP.includes(screen.id)) && pressed !== null && pressed.screen === from && (pressed.id !== BACK || pressed.stood === true)
-      && (RETURNS_TO_ROW.includes(from) || RETURNS_TO_OPENER.includes(screen.id))) {
-      this.opened = [...opened, { screen: pressed.screen, id: pressed.id, into: screen.id }];
+      if (at === opened.length - 1 && shellOf(from) === shellOf(last.into)) { this.id = last.id; this.screen = screen.id; this.opened = opened.slice(0, at); }
+      // A SCREEN THAT ONCE OPENED ANOTHER STANDS AGAIN BY A PRESS THAT IS KEPT (the keeper's row O3185, floor
+      // reader 3's find and his tests/app/credits-focus-after-finale.test.ts; game-plan/GAME-PLAN-settings.md
+      // l.71, of the Credits: "When opened from Settings, Back returns to that caller"; l.316; game-plan/
+      // GAME-PLAN-exact-rules.md l.153, I4: "Settings | Title, Main or Pause | Returns to the exact opener").
+      // After the finale the Credits' `WORLD MAP` is kept as the map's opener; the map closes onto Main, never
+      // onto the Credits, and that line lies on. The gear and the row `CREDITS` of the Settings are kept over
+      // it; then the Credits stand again, by that row. They were read as a screen come to by another road:
+      // the old line and all kept after it were dropped, the gear's with them, and the row's own press was
+      // not kept at all, so Back twice left the focus on the first tab and then on LEVEL SELECT. But the press
+      // that opened this screen now is a press that is kept: the road to here is the one the lines after the
+      // old one tell. What this screen opened before is dropped alone, and the press is kept as any opener.
+      // Without such a press the screen is new, as before, and what was kept from it on is dropped.
+      // To undo: this line out.
+      else if (opener !== null) this.opened = [...opened.filter((o) => o.screen !== screen.id), opener];
+      else this.opened = opened.slice(0, at);
+    } else if (opener !== null) {
+      this.opened = [...opened, opener];
     } else if (screen.id === PAUSE && HAND.includes(from) && this.screen === from && this.id !== null) {
       // THE FOCUS ON AN OPEN HAND STANDS THROUGH THE PAUSE OF A TURN OF THE WINDOW (game-plan/rulings/LR515.md
       // (h), l.21: "the game's own Pause shows in the new layout and the player resumes ... nothing lost on an
