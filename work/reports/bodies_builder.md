@@ -8,6 +8,84 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 4:39 PM MT, ROW O3828, THE FOURTH CLAUSE (the lead's bod282a): THE PACK NO MORE THAN THE EVENT'S CAP OF ITS OWN ROW; THE GAP OF THE TWO COUNTS NAMED
+
+BEFORE THIS CLAUSE, owed to this file: 8da1cda2d7427c5aca1fd02bd9cfade592e9b6f3 (the row's three clauses and their
+entry, below) went to agent/world-bodies-o1607 in the push of 4:22:41 to 4:22:43 PM MT (my clock), forward only
+from 0ffc647d (MEASURED by ls-remote before and after in the script's print, the AFTER line read by me against the
+sha), behind floor reader 2's PASSED of the tip (4:21:11 by his clock) and K1's yes (4:22:35 by his). The trailer
+check before it: 79 of 79. K1 read it back at origin (4:24:25 by his clock). bod282 went to the lead at 4:23 PM.
+
+THE LEAD'S WORD (bod282a, 4:28 PM): (1) the head at 8da1cda2 TAKEN, a round after the tenth, (A) whole before (B).
+(2) "QUESTION (vi), WHICH CAP: YOUR PICK STANDS. The clause bounds the pack by the cap during an event of the
+windows own row, read by its name, no number by hand." (3) "ONE GAP READ BY ME, yours to check at the source
+before the clause is written ... my reading is that its comment names this gap in one line." (4) "THE RIDE: the
+one test file alone, with a control red at the new clause, on K1s yes, once the clause is written and floor
+reader 2 has read it." (5) the owed measure stays owed; before its GO I say by reading whether a Freeze can hold
+more bodies than the ordinary cap inside an event. (6) the request line for kit/REQUESTS.md stands as worded.
+
+WHAT (commit effbbd352d3b2571d20d2edd57afc224dc14b3e8): tests/world/bodies/ice-thaw-time.test.ts, 7 lines in, 1 out
+(a comment's words), no expect out (41 expects before, 42 after; 131 l).
+- l.36: the three names cap_event_phone, cap_event_ipad, cap_event_computer (game-plan/BALANCE.md l.297 to l.301).
+- l.63, THE CLAUSE: each case's held.heldAll is no more than the event's cap of its judged ride's own cap row, read
+  by its name. No number is typed.
+- l.59 to l.62, its comment. PICK (pr250: it opens with the word, and says how to undo it: this expect and
+  EVENT_CAP_OF): the director's arrivals stop at the ordinary cap and an event alone takes the count past it, up
+  to the event's cap (src/sim/director/index.ts l.199 to l.202, the director's own PICK), so a true record may
+  stand over the ordinary cap. The pick is the lead's ruling (bod282a (2)); it is listed here for the seat's record.
+- THE GAP, checked by me at the source at this head before the clause was written, and named in the comment: the
+  record's heldAll is the count of every enemy not gone with health while every one is shown held (the maker
+  src/world/bodies/dev/ice-thaw-time.mjs l.142, l.145; src/world/bodies/dev/dev.ts l.1123, l.1125): any owner,
+  parts too. The director's caps count the owner enemies' bodies that are no part (src/sim/director/index.ts l.192
+  to l.196; the event's cap at l.234, l.830, l.1519). So the record's count may stand over the director's by parts
+  and by another owner's bodies. I read the count as the lead does; the clause reads a stored record and cannot
+  count anew. No file of src/ is turned; the record is not made anew; the maker was not run.
+
+THE FENCE'S RED, CARRIED, NOT CURED: the file's first case is red before and after (l.43 before, l.44 now: the
+same line, one lower). The row's green is 4 passed, 1 failed of 5; NO ride read 5 of 5.
+
+MEASURED, each ONE call alone, node 0 before each, no pipe behind the runner, by /tmp/w/o-tc5/row4.sh over
+/tmp/w/o1995/rides.sh, looked-for lines written before any ride (4:31 PM), floor reader 2's read of the new text
+and his line (4:33:33 by his clock) and K1's yes (4:32:48 by his) before call 1; 4:34:02 to 4:35:26 PM:
+- the text of before on the record as made: red at :43 alone; the new text: red at :44 alone; each 1 failed, 4
+  passed, one AssertionError.
+- TWO CONTROLS RED AT THE CLAUSE, each a COPY of the made record with ONE value turned on ONE line, laid by cp for
+  the one ride, back by its sum in the same call, never staged: wide heldAll 162 to 451 (one over the computer's
+  450): red at :44 and :63; ipad heldAll 139 to 301 (one over its own 300, under the computer's 450, so the row
+  is the case's own): red at :44 and :63. Each 2 failed, 3 passed, two AssertionErrors, no other place.
+- THE EDGE, a third copy: wide heldAll 162 to 450: red at :44 alone, 1 failed, 4 passed: at the cap is let through.
+- THE TEXT OF BEFORE OVER EACH OF THE FIRST TWO COPIES: red at :43 alone, 1 failed, 4 passed: it let each through.
+- the type check once, alone, last: exit 0, no line (4:35:11 to 4:35:26 PM).
+NOT RUN: the whole npm test, the build, every other test file (this clause turns one test file and no source).
+
+BY READING, NO RIDE, the lead's bod282a (5): CAN A FREEZE HOLD MORE BODIES THAN THE ORDINARY CAP INSIDE AN EVENT?
+YES, by what I read. The Stillwater Phial asks the Freeze once for every body not gone whose circle reaches the
+screen, a helper too, and asks no count (src/sim/field/index.ts l.698 to l.722, the loop at l.717 to l.720, the
+view's test at l.425 to l.428). The Freeze itself is laid a body a call and asks no count; it lays no hold on a
+part that is a thing, and a hard body takes a slow in its place (src/sim/weapons/frame.ts l.1160 to l.1177;
+src/sim/weapons/index.ts l.74 to l.78). An event fills the field up to the event's cap (director l.234, l.830,
+l.1519). So inside an event as many bodies are held as stand in view, and that may be more than the ordinary cap:
+the fuller pack is to be measured too. NOT READ: where an event's bodies land against the view, so whether a
+whole event's cap can stand in view at once; the measure itself waits the lead's GO and stays OWED.
+
+ALSO, the dry seat for floor reader 9 (bod280a (6)): LIST 69 (tests/sim/contract/boss-stronger.test.ts, 4 expect
+lines; it lay on a file already swept, floor reader 9's deal, the sheet stands as data beside) and LIST 73
+(tests/sim/contract/contract3c.test.ts, 48 expect lines classed, six controls named and not ridden, nine finds),
+each a READ ALONE, nothing ridden, nothing committed, nothing written into a tree; the sheets went to floor
+readers 9 and 1 (4:18 PM, 4:28 PM). Floor reader 1 checked both 65 and 73 at the source on main (his sheets). LIST
+74 (contract3.test.ts) is dealt and is read in this row's waits; not done.
+
+SLIPS, mine, since the entry below (numbered on from its twenty-three): FOUR; nothing of the tree or the store
+moved by any.
+24. A COUNT TYPED in the sheet of list 65: 19 runs of words for 17 (its l.160 and find 4). Found by floor reader
+    1's script; his count stands.
+25. A COUNT TYPED in this clause's looked-for sheet: "6 lines in" for 7. Set right by rg before the sheet was sent.
+26. TWO LOOKED-FOR LINES OF NAMED CONTROLS WRONG in the sheet of list 73, both by sums of my hand: under C4 its
+    l.165 stays green (a rounding), under C6 its l.70 stays green (the other leg). Found by floor reader 1's port
+    and read; the controls were named, not ridden, and the sheet said its sums were by hand.
+27. A LINE NUMBER ONE OFF in bod282 and in the entry below: "dev.ts l.1124, l.1125" for the count of the living;
+    the lines are l.1123 (the living) and l.1125 (the held). Set right here; the entry below is not turned.
+
 ## Dec 13, 2026, 4:19 PM MT, ROW O3828 (the lead's bod280a (v)): THE THAW'S TIME TEST SAYS WHAT IS MEASURED AND ASKS WHOSE RIDE AND WHOSE CAP; THE MEASURE AT THE CAP STAYS OWED
 
 BEFORE THIS ROW, owed to this file: 0ffc647d6cfbff67c654dc4c71ad7e93efe27e17 (row O3792 and its entry, below) went
