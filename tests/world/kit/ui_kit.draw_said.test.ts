@@ -38,13 +38,18 @@ const READS_MS = 60_000;
  * together here, so that this file does not hold them itself). */
 const OWN_SPAWN = ['spawn(process.execPath,', '[TOOL'].join(' ');
 /**
+ * A ROW THAT MAY WAIT ASKS PLAINLY WHILE IT DOES NOT WAIT (KIT 199): the line right over each
+ * `if (drawn.fell()) return;` is `if (<a word, or not that word>) drawn.said();`. Without it such a row, while it
+ * is a plain test, would return at once where the draw fell and read green.
+ */
+const ASKS_WHILE_PLAIN = /^\s+if \(!?[A-Za-z]+\) drawn\.said\(\);\n\s+if \(drawn\.fell\(\)\) return;$/gm;
+/**
  * THE FILES THAT STILL DRAW BY THEIR OWN HAND and so say nothing in the json reporter where their draw ends at
  * once. A NAMED LIST, held here so it cannot grow unseen; each goes off it with a ride of its own (each starts the
  * browser). ui_kit.lay.test.ts is not on it.
  */
 const WAITING = [
   'ui_kit.lot_O1615.test.ts',
-  'ui_kit.lot_O1794.test.ts',
   'ui_kit.page_strips.test.ts',
   'ui_kit.stills_alone.test.ts',
 ];
@@ -56,6 +61,7 @@ const WAITING = [
 const TURNED: { file: string; opens: string; waits: number }[] = [
   { file: 'ui_kit.lot_O1922.test.ts', opens: 'describe(\'row O1922:', waits: 0 }, // KIT 197
   { file: 'ui_kit.lot_O1921.test.ts', opens: 'describe(\'row O1921:', waits: 1 }, // KIT 198: the row that holds the rule waits where OPEN is true
+  { file: 'ui_kit.lot_O1794.test.ts', opens: 'describe(\'row O1794, what is left:', waits: 1 }, // KIT 199: the rule's row of each of its rows waits where that row is open
 ];
 
 type Row = { status: string; title: string; failureMessages: string[] };
@@ -115,6 +121,7 @@ describe('a draw that ends at once says why in the json reporter (KIT 190)', { t
     expect(rows.length).toBeGreaterThan(0);
     expect(plain.length, 'rows that throw the kept fault first').toBeGreaterThan(0);
     expect(waits.length, 'the rows that may wait as an expected fail return at once where the draw fell').toBe(1);
+    expect((body.match(ASKS_WHILE_PLAIN) ?? []).length, 'a row that may wait asks plainly, right over its return, while it does not wait').toBe(waits.length);
     expect(plain.length + waits.length, `${rows.length} rows open in the describe that draws`).toBe(rows.length);
   });
 
@@ -169,6 +176,7 @@ describe('a draw that ends at once says why in the json reporter (KIT 190)', { t
       const waits = body.match(/^\s+if \(drawn\.fell\(\)\) return;$/gm) ?? [];
       expect(rows.length, path).toBeGreaterThan(0);
       expect(waits.length, `${path}: the rows that may wait as an expected fail`).toBe(mayWait);
+      expect((body.match(ASKS_WHILE_PLAIN) ?? []).length, `${path}: a row that may wait asks plainly, right over its return, while it does not wait`).toBe(waits.length);
       expect(plain.length + waits.length, `${path}: ${rows.length} rows open in the describe that draws`).toBe(rows.length);
     }
   });
