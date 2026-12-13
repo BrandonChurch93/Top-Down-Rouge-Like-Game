@@ -81,12 +81,11 @@ import { partKeys } from '../plan';
 import { paintedAs } from '../../plan';
 import { proseNumber } from '../../../../data/views';
 import { RING_WALL } from '../../../floors/look';
-import { CRANK_WIND_KEY, crankSpins, crankWindOwn } from '../../../../sim/boss/marksman-la1';
 import { crankWindTicks } from '../../../effects/crank';
 import { STRONGER_PICTURE } from '../big';
 import { drawnSide } from '../painter';
-import { momentFromRules } from './rules-word';
-import type { FightSaid } from './rules-word';
+import { aimOfRules, eliteMomentFromRules, eliteSaidOf, fightSaidOf, momentFromRules, spinOfRules, wayOfRules } from './rules-word';
+import type { EliteSaid, FightSaid } from './rules-word';
 import type { BigClips } from '../big';
 import type { PartName } from '../plan';
 
@@ -194,20 +193,14 @@ async function load(base: string, more: readonly string[] = [], standing?: reado
   return { named, big, entered: packs.enter.filter((n) => entered(n)), absent: [...packs.absent] };
 }
 
-/** The frame's phase while a role fights (the probe of Dec 5, 2026 on LA1.4: `fight role` from the entry's end on). */
-const ROLE_PHASE = 'role';
-/** The fight's own state of the rules, as plain data. */
+/**
+ * The fight's own state of the rules, as plain data: the fight and its body's act as the state holds them,
+ * handed to ./rules-word.ts (fightSaidOf), which says a role's fight in the item's words.
+ */
 function own(): FightSaid | null {
   const fight = calls.gameState()?.boss ?? null;
   if (fight === null) return null;
-  const o = fight.own as { phase?: string; until?: number; attack?: string; loop?: number; step?: number; rose?: boolean };
-  // A fight of a role (src/sim/boss/role.ts: the frame's phase is then this one word and the role's bag lies under
-  // its own key): said in the words the scene's item carries, the fight's pose (B11) and the body's own act (E15).
-  if (o.phase === ROLE_PHASE) {
-    const act = calls.gameState()?.enemies.find((x) => x.id === fight.enemyId)?.act;
-    return { enemyId: fight.enemyId, stage: fight.stage, phase: fight.pose ?? '', until: act?.until ?? 0, attack: act?.card ?? '', loop: o.loop ?? 0, step: o.step ?? 0, rose: false };
-  }
-  return { enemyId: fight.enemyId, stage: fight.stage, phase: o.phase ?? '', until: o.until ?? 0, attack: o.attack ?? '', loop: o.loop ?? 0, step: o.step ?? 0, rose: o.rose === true };
+  return fightSaidOf(fight, calls.gameState()?.enemies.find((x) => x.id === fight.enemyId)?.act);
 }
 
 /**
@@ -218,9 +211,7 @@ function own(): FightSaid | null {
  * game shows at play.
  */
 function wayFromRules<M extends { way?: number | undefined }>(at: M, item: WorldItem): M {
-  if (at.way !== undefined || item.deadAt !== undefined) return at;
-  const v = calls.gameState()?.enemies.find((x) => x.id === item.id)?.vel;
-  return v && (v.x !== 0 || v.y !== 0) ? { ...at, way: Math.atan2(v.y, v.x) } : at;
+  return wayOfRules(at, calls.gameState()?.enemies.find((x) => x.id === item.id)?.vel, item.deadAt !== undefined);
 }
 
 /**
@@ -251,9 +242,8 @@ function fromRules(item: WorldItem): BigMoment {
  * clockwise with y down, not mirrored by `facing`; 0 where there is no aim). The tree's scene writes none yet.
  */
 function aimFromRules(item: WorldItem): WorldItem {
-  const e = calls.gameState()?.enemies.find((x) => x.id === item.id);
-  const d = e?.act?.dir;
-  return d && (d.x !== 0 || d.y !== 0) ? { ...item, angle: Math.atan2(d.y, d.x) } : item;
+  const angle = aimOfRules(calls.gameState()?.enemies.find((x) => x.id === item.id)?.act?.dir);
+  return angle === undefined ? item : { ...item, angle };
 }
 
 /**
@@ -265,9 +255,9 @@ function aimFromRules(item: WorldItem): WorldItem {
  * already says a count the scene's own word stands.
  */
 function spinFromRules(item: WorldItem): WorldItem {
-  const fight = calls.gameState()?.boss ?? null;
-  if ((item as { spin?: unknown }).spin !== undefined || fight === null || fight.enemyId !== item.id || fight.own[CRANK_WIND_KEY] === undefined || !crankSpins(fight)) return item;
-  SPUN = crankWindOwn(fight).left;
+  const left = spinOfRules((item as { spin?: unknown }).spin, calls.gameState()?.boss ?? null, item.id);
+  if (left === undefined) return item;
+  SPUN = left;
   return { ...item, spin: SPUN } as WorldItem;
 }
 /** The count the page last handed (`spinFromRules`), for painted(); null on an item it handed none. */
@@ -278,20 +268,17 @@ let SPUN: number | null = null;
  * state, the tick it ends, its card's place. The bag's pause after a strike (`pivot`, `chain`) is a recovery to
  * the eye, as the hand itself says it to the module; `idle` is the walk.
  */
-function aiOf(id: number): { st: string; until: number; card: number } | null {
+function aiOf(id: number): EliteSaid | null {
   const e = calls.gameState()?.enemies.find((x) => x.id === id);
-  const bag = (e as { ai?: { elite?: { st?: unknown; until?: unknown; card?: unknown } } } | undefined)?.ai?.elite;
-  if (!bag || typeof bag.st !== 'string' || typeof bag.until !== 'number' || typeof bag.card !== 'number') return null;
-  const st = bag.st === 'idle' ? 'move' : bag.st === 'pivot' || bag.st === 'chain' ? 'recover' : bag.st;
-  return { st, until: bag.until, card: bag.card };
+  return eliteSaidOf((e as { ai?: { elite?: unknown } } | undefined)?.ai?.elite);
 }
 
 /** The moment of an elite as the rules say it: what the scene's item is asked to carry (R19). */
 function eliteFromRules(item: WorldItem): EliteMoment {
   // (`hold(false)`: no word of a hold, an elite as he was drawn before he stood held, for a sheet of before beside after)
-  const said = wayFromRules(eliteMomentOf(item), item), at = HOLD ? said : { ...said, held: false }, ai = aiOf(item.id);
-  if (ai === null || item.deadAt !== undefined) return at;
-  return { ...at, state: ai.st, until: ai.until, card: ai.card < 0 ? undefined : ai.card };
+  // (the item's death is the moment's own: ../elite.ts, eliteMomentOf hands `deadAt` on as it stands)
+  const said = wayFromRules(eliteMomentOf(item), item), at = HOLD ? said : { ...said, held: false };
+  return eliteMomentFromRules(at, aiOf(item.id));
 }
 
 /**
