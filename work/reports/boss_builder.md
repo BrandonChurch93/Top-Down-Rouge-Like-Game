@@ -1,5 +1,69 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 209: A RED, NO MOVER (A TEST ALONE). ROW O2594, THE MADE CASE: A HELPER ASKED ON THE RING'S WALL WHERE A SOLID OF THE FIELD STANDS IS BORN OFF THE WALL, AND CAN BE BORN NEARER THE RIDER THAN THE CLEARANCE OF l.108
+
+WRITTEN 12:54 AM MT, Dec 13, 2026 (clock read 12:54:12 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
+0003e519eb13ab4e54d51420594c700ff12d657b (J 208, at origin since 12:50 AM, PASSED by floor reader 9 at 12:50:04 AM).
+NOT over 48c727d8190b75617725200e34f229c76987478a. The head stays a MOVER by the rows under it.
+
+### The keeper's order (12:31 AM), (2): "a made case that shows where he is born, held as a test; the cure only if it changes no rule, else one line to the lead"
+
+READ first: the row (work/OWED.md l.2719); game-plan/ENEMIES-bosses.md l.108 ("Helpers enter at least 2 L from the
+rider through the ring wall or on an entry mark"); game-plan/ENEMIES-behaviours.md l.29 ("Skip blocked or unsafe
+points"); my helperOn and entryOf (src/sim/boss/index.ts l.3630, l.3672); the enemies' spawn
+(src/sim/enemies/index.ts l.2744: a ground body is borne at the field's freePlace of the place asked);
+tests/lands/la3/level.ts l.58 to l.69, where the lands' tests name that place "A FOURTH PLACE" by the owner's yes.
+kit/addenda FIRST: no paper names where a helper is born (READ by the word helper: 005, 007, 008, 010, 017).
+
+### The new test: tests/sim/boss/helper-wall-point-on-solid.test.ts (mine, 180 lines, md5 4709c20a68614b2b3bff69b01c40e23a)
+
+The boss's fixture in its ring, the REAL spawn of the enemies laid over the stub's, a field of the test's own with
+one round post, one Swarmer asked of the frame (FRAME.helper) at the wall's point farthest from the boss.
+
+MEASURED on 0003e519eb13ab4e54d51420594c700ff12d657b's tree with the file laid, alone, niced, --fsModuleCache=false,
+twice the same (wallpt-1, wallpt-red-2): exit 1, 3 passed, 1 failed of 4. Low 2,278 MB.
+
+1. GREEN, a guard: no post, he is asked and born on the wall's point, the clearance or more from the rider.
+2. GREEN, HOW IT STANDS: a post with its middle outside the wall: the frame asks him at the wall's point all the
+   same; the spawn bears him at the field's free place of it: INSIDE THE RING, OFF THE WALL, against the post.
+3. GREEN, HOW IT STANDS: a post with its middle inside the wall: he is born OUTSIDE THE RING, off the wall.
+4. RED, THE PLAN'S OWN LINE: the case of clause 2 with the rider on the line to the wall's point, just the
+   clearance from it: "how far from the rider he is born: expected 1.7000009999999994 to be greater than or
+   equal to 2". The frame asks the clearance of the place it asks, the field moves the birth toward the rider,
+   and nobody asks the clearance of the place he is born at.
+
+So the row's case is shown (clauses 2 and 3), and under it A FAULT BY THE PLAN'S WORDS (clause 4), latent: it
+wants a solid on the wall's point and the rider within the clearance and a body and a half of it.
+
+Type check alone: 0. `node tools/skips.mjs --check` alone: PASS.
+
+### The cure, next commit: clause 4 alone
+
+The clearance is asked of the place he will be born at. That builds no rule: it is l.108's own. NOT BUILT, and not
+mine to build without the lead's word: the other reading of the row, that the boss asks a wall point that is free
+(a walk round the wall): it is a new rule, and the lands' tests name the fourth place as it stands.
+
+### OWED AND PAID HERE: the controls of J 207's file (K1's rule of 12:35 AM), four rides under S3 on 0003e519…'s tree, one line turned and laid back each, in no commit, EACH RED AS LOOKED FOR
+
+- control-a1 (the frame's `lingers` answers no): exit 1, 40 failed, 5 passed; every (A) red at the test's l.143.
+- control-a2 (the frame's rest spends a tell alone): exit 1, 40 failed, 5 passed; every (A) red at l.142.
+- control-a3 (the death clears a tell alone): exit 1, 2 failed, 43 passed; the death's two clauses red at l.222.
+- control-a4 (the test's l.87 turned: the Giants left out): exit 1, 1 failed, 20 passed of 21; "there are bodies
+  to ride" red at l.130.
+So of tests/sim/boss/rise-again-every-frame-body.test.ts NOT SHOWN RED is nothing.
+
+A WORD OF J 207 SET RIGHT (floor reader 9's remark, 12:50 AM): its message says "1,200 ticks past their end". The
+measure rode 1,200 ticks on from the rise at tick 609; the lines' end was tick 624. So: live 1,185 ticks past
+their end.
+
+### NOT SHOWN RED, NOT RUN
+
+- NOT SHOWN RED: clauses 1, 2 and 3 of the new file (green on their first ride): one control each is owed.
+- NOT RUN: any file but the new one; the whole list; the real loop; bots; browser; stills.
+- Files of another hand touched: NONE. The test reads src/sim/enemies/index.ts (`enemies.spawn`), the enemies'
+  builder's, and turns nothing of it.
+
+
 ## J 208: NO MOVER BY ITSELF, BY A READ (NO STORED RIDE WALKS LAND 4; THE HEAD IS A MOVER BY O2979, J 188 AND J 194 UNDER IT, AND HOLDS J 205'S RED). ROW O3182, THE CURE OF J 207's RED: AT A RISE AGAIN THE SCORPION SPENDS THE LINES OF ITS VENOM SPRAY, IN THEIR FILL OR IN THEIR FIRE
 
 WRITTEN 12:44 AM MT, Dec 13, 2026 (clock read 12:43:48 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
