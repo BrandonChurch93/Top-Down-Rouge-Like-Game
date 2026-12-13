@@ -15,10 +15,12 @@
 // was run across itself. The mark is what is painted on the ground, so the chevron stands where the paint comes in.
 //
 // Pure: a hazard, the view and the composed marker's form in; a place on the border or the chevrons out. No
-// Pixi, no page, no clock. The form, the border and the placing are src/ui/edge-marker.ts's own.
-import { cos, hypot, sin } from '../core/math';
-import { proseNumber } from '../data/index';
+// Pixi, no page; of time, the step of the game's own clock alone, handed (the chevrons' beat, at the file's
+// end). The form, the border and the placing are src/ui/edge-marker.ts's own.
+import { cos, hypot, sin, TAU } from '../core/math';
+import { proseNumber, views } from '../data/index';
 import type { BoxShape, Hazard, State } from '../sim/contract/index';
+import { ticksOf } from '../sim/contract/ticks';
 import { borderSpan, CHEVRON, entryOf, hudSafe, isChevronPart, OPPOSITE, place } from './edge-marker';
 import type { SafeRect, Side } from './edge-marker';
 import type { LayoutElement } from './layouts';
@@ -200,6 +202,8 @@ export function chevronsBeside(chevrons: readonly LayoutElement[], marker: Layou
 
 /** The name of the one part of a chevron in the kit's look: an arrow, so `isChevronPart` keeps it where a chevron is laid again. */
 export const CHEVRON_PICTURE = 'attack-entry chevrons arrow';
+/** The kit's row of the attack-entry chevrons' picture (public/assets/ui/kit/register.json), by its name: what `dangerOnBorder` asks of the rows the page hands it. */
+export const CHEVRON_KIT_ROW = 'icon.chevrons.danger';
 const QUARTER = 90; // degrees: a unit of the turn
 const FULL = 360; // degrees: a whole turn
 
@@ -216,17 +220,19 @@ const FULL = 360; // degrees: a whole turn
  *
  * `part` and `row` are HANDED: the name of the kit's row and the row itself as the page's register holds it
  * (undefined where the kit of this page has no such cut: then the list is given back as it was, the stand-in).
- * This file names no row of the kit: pipeline/art/ui_kit.mjs holds the danger chevrons on NOT_DRAWN_YET "until
- * the HUD's painter lays the chevron from this picture", and tests/world/kit/ui_kit.let_go.test.ts holds that
- * no file under src names it; who lays it names it, with the kit builder's child.
+ * WHO LAYS IT (the keeper's row O1371, the cure of Dec 11, 2026): src/ui/border-danger.ts `dangerOnBorder`,
+ * where the page's chevrons are laid, with the kit's rows the page hands it and the row's name below
+ * (CHEVRON_KIT_ROW). pipeline/art/ui_kit.mjs held the danger chevrons on NOT_DRAWN_YET "until the HUD's
+ * painter lays the chevron from this picture", and tests/world/kit/ui_kit.let_go.test.ts holds that no file
+ * under src names a row of that list: the name stands here with the kit builder's child, which takes it off.
  *
  * THE TURN: the composed guide arrow is cut pointing up and the kit's chevrons pointing right (the register's
  * picture, looked at), a quarter turn on; so the picture's turn is the stand-in's arrow's less a quarter. The
  * painter turns a part about the middle of its box (src/ui/compose.ts, THE TURN, O1280), so on a quarter the
  * box is given lying: the picture keeps its shape and, once turned, stands inside the room.
- * NOT BUILT, said: THE PULSE. The plan says "pulsing" and names no rate, no depth and no curve; no setting of
- * src/data names one; this file holds no clock. A WORKING LOOK under the guard: the picture is "not approved"
- * in the register (the look sample rule). To undo: lay the list as it is handed.
+ * THE PULSE is laid apart, on the chevron whole, in either look (`chevronsBeating` below). A WORKING LOOK
+ * under the guard: the picture is "not approved" in the register (the look sample rule). To undo: lay the
+ * list as it is handed.
  */
 export function chevronsInKitLook(chevrons: readonly LayoutElement[], part: string, row: { size: readonly [number, number] } | undefined): LayoutElement[] {
   if (row === undefined || !(row.size[0] > 0) || !(row.size[1] > 0)) return [...chevrons];
@@ -244,4 +250,68 @@ export function chevronsInKitLook(chevrons: readonly LayoutElement[], part: stri
     const [w, h] = [pw * scale, ph * scale];
     return { ...chevron, children: [{ name: CHEVRON_PICTURE, box: [mw / HALF - w / HALF, mh / HALF - h / HALF, w, h], part, rotate: turn }] };
   });
+}
+
+/**
+ * THE THREE FIGURES OF THE CHEVRONS' BEAT. game-plan/BALANCE-feel.md l.127 says "pulsing" and names no rate,
+ * and no setting of src/data holds one. THE LEAD'S WORKING PICK (his sc80 of Dec 11, 2026, 8:02 PM MT): "one
+ * beat a second; the strength breathes between full and about two thirds by a smooth curve ...; with Flashing
+ * reduced half that depth (between full and about five sixths); with Flashing off it stands steady at full
+ * strength". WHERE THEY LIE (his sc81 of 8:21 PM MT): "Three named values in src/ui/lane-entry.ts, with sc80
+ * quoted beside them as a working pick; the test reads them by name; the keeper gives a row for their move to
+ * a setting." The beat may be tuned between 0.8 and 1.2 s (sc80); it stands at his own figure, not tuned.
+ * To undo: when the plan holds the line, read the three from the setting in `chevronPulse` and drop these.
+ */
+export const CHEVRON_BEAT_S = 1; // seconds: "one beat a second"
+const THIRDS = 3; // the parts of a whole the lead counts the low in
+const SIXTHS = 6; // and the low with Flashing reduced
+export const CHEVRON_LOW = (THIRDS - 1) / THIRDS; // of full: "about two thirds"
+export const CHEVRON_LOW_REDUCED = (SIXTHS - 1) / SIXTHS; // of full: "about five sixths", half the depth
+
+/** The beat of the chevrons: its length in seconds, and the strength at its low (full is one) with Flashing on and with Flashing reduced. */
+export interface ChevronPulse { beatS: number; low: number; lowReduced: number }
+/** The one reader of the beat's figures: what lays the beat, and the test, ask here. */
+export function chevronPulse(): ChevronPulse {
+  return { beatS: CHEVRON_BEAT_S, low: CHEVRON_LOW, lowReduced: CHEVRON_LOW_REDUCED };
+}
+
+/**
+ * THE STRENGTH OF THE CHEVRONS AT A STEP OF THE GAME'S CLOCK (row O1371; game-plan/BALANCE-feel.md l.127:
+ * "pulsing"; the lead's sc80: "the strength breathes between full and about two thirds by a smooth curve,
+ * with no change of size or place; with Flashing reduced half that depth ...; with Flashing off it stands
+ * steady at full strength ... The beat is read off the games clock, so that a stored ride draws the same
+ * picture at the same step"; game-plan/GAME-PLAN-settings.md l.36: "`reduced` caps luminance pulses ...;
+ * `off` removes all flashes and uses steady outlines").
+ *
+ * `tick` is the state's own (Clock.tick); nothing else of time is read, so one step gives one strength on
+ * every machine, and a game that holds its clock (a hand, a chest, Pause) holds the beat. `flashing` is the
+ * word the app tells (src/app/core.ts `flashing()`: reduced under Reduce Motion where the player's was on), one
+ * of views.hitFlashMostPerS.order: the first down to `low`, the second down to `lowReduced`, any other word
+ * and no word at all steady at full.
+ * PICKS (the lead gives the ends and "a smooth curve"): the curve is one whole cosine over the beat, full at
+ * the beat's first step, lowest at its middle; the beat is counted from the clock's nought, so every chevron
+ * on the screen beats together and a lane told later joins the beat as it stands. To undo: another curve here.
+ */
+export function chevronStrength(tick: number, flashing: string | undefined): number {
+  const FULL = 1; // a whole strength
+  const HALF = 2; // a cosine runs from one to less one: half of that is the share of the depth
+  const words = views.hitFlashMostPerS.order as readonly string[];
+  const { beatS, low, lowReduced } = chevronPulse();
+  const least = flashing === words[0] ? low : flashing === words[1] ? lowReduced : FULL;
+  const beat = ticksOf(beatS);
+  if (!(least < FULL) || !(beat > 1)) return FULL;
+  const at = ((tick % beat) + beat) % beat;
+  if (at === 0) return FULL;
+  return FULL - ((FULL - least) * (FULL - cos((TAU * at) / beat))) / HALF;
+}
+
+/**
+ * The chevrons of a list at a strength (the layout's own `opacity`, which the painter lays on a thing and all
+ * it holds: src/ui/compose.ts): the chevron whole, the kit's picture or the stand-in alike; no box, no part
+ * and no name is touched, and what is no chevron is given back as it was. At full strength the list is given
+ * back as it was handed.
+ */
+export function chevronsBeating(chevrons: readonly LayoutElement[], strength: number): LayoutElement[] {
+  if (!(strength < 1)) return [...chevrons];
+  return chevrons.map((chevron) => (chevronSide(chevron) === undefined ? chevron : { ...chevron, opacity: (chevron.opacity ?? 1) * strength }));
 }

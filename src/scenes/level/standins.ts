@@ -18,7 +18,7 @@ const OF_EVERY_LEVEL: readonly SceneStandIn[] = [
   { id: 'level.rider', what: 'the knight on his mount: a pale mount seen from the side, 1 L from rump to muzzle: a long barrel, a rising neck with a mane, a head with an ear, a tail, four legs apart with hooves, a rider with a blue cape, a helm and a lance, each mass on a dark rim, over a white ground ring of separated dashes, facing left or right', endsWhen: `${FALLBACK_WORD}: ended by the painted knight and mount of src/world/rider, laid in every level wherever the shared pack stands; this line is drawn only where that pack does not stand` },
   { id: 'level.enemy', what: 'each enemy body: one of five silhouettes by its role in the bestiary (upright with tusks, low with wings, round with a shield, wide with a club, a plain disc for roles of later lands), at the radius the rules give it, each mass on a dark rim so that two bodies side by side stay two, with a contact shadow; through a tell the rules write on a regular or an elite the body is drawn back along the locked aim off its shadow, a point in the colour of a warning growing ahead of it over the rider, and at the strike it is let go ahead of its place', endsWhen: `the painted body of each enemy; ${PAINTED}` },
   { id: 'level.enemy.form', what: 'the mark of a form under the body: a gold ring and three points for an elite, two rings and a banner for a named elite, an orange ring of six spikes for a giant, two violet rings of ten spikes for a boss (pale blue while it is open), a thin ring for a helper, a dashed ring for an event body', endsWhen: `the painted elite, giant and boss forms; ${PAINTED}` },
-  { id: 'level.enemy.health', what: 'the health mark over an elite, a named elite, a giant and a boss: a dark bar with the share left', endsWhen: 'the painted health mark of the interface kit; the boss bar itself is the screens\' and is no part of this' },
+  { id: 'level.enemy.health', what: 'the health mark over an elite, a named elite, a giant and a boss: a dark bar with the share left', endsWhen: `${FALLBACK_WORD}: ended by the painted health mark of the field's painter (src/world/marks), laid wherever the shared pack stands; the scene's bar is kept for a page that holds no pack. The boss bar itself is the screens' and is no part of this` },
   { id: 'level.enemy.flash', what: 'a body hit a moment ago, drawn white (its own colours a little thinner where the flashes are reduced, as if not hit where they are off); a slowed body\'s blue ring of separated dashes; a stunned body\'s dashed mark; a frozen body\'s pale block over it, in the stun mark\'s place; an untargetable body drawn faint; a gold carrier\'s dot', endsWhen: `the painted bodies (the hit flash and the faint untargetable body are the body's painter's, from WorldItem.flags), and a painter of each status mark: the kind \`status\`, the looks \`slowed\`, \`stunned\`, \`gold\` and \`frozen\`, one item a fact right after its body (kit/REQUESTS.md R62). A look with no painter is laid by this stand-in, over a painted body too; ${PAINTED}` },
   { id: 'level.elite.going', what: 'an elite going off at a boss\'s warning: his body and form mark with no health mark, standing a moment, then going straight to the nearest edge of the view, with two gold points ahead of him the way he goes; the rules have taken him off the field already and nothing can hit him. The same two gold points for an elite that comes on through an edge of the view (a first arrival, a re-entry from far behind, a return after a middle boss), the way he comes: just inside that edge while he is outside it, then ahead of his body until his arrival is done', endsWhen: `the painted elite withdrawal, its gold departure cue (the kind \`ring\`, the look \`going\`) and the gold cue of an arrival (the look \`coming\`); ${PAINTED}` },
   { id: 'level.hazard', what: 'a hit shape of an enemy or a boss by its shape (circle, capsule, sector, ring) in two readings: the tell (a faint whole shape and a fill that grows as the tell runs) and the strike (the whole shape, bright), coloured by damage class', endsWhen: `${FALLBACK_WORD}: ended by the ground marks and strikes of src/world/marks in every level, which ask no pack and are named before any pack: in the game this line is laid nowhere; it is drawn only where no painter of the world is named (a test, a bare page)` },
@@ -71,6 +71,13 @@ export const STAND_INS: readonly SceneStandIn[] = /* @__PURE__ */ (() => [...OF_
  * THE WEAPONS' TRACE (the keeper's row O2752, Dec 10, 2026; tests/scenes/level/weapon-trace-fallback.test.ts):
  * level.weapon.trace with them, held by the same test: the effects' painters name a painter for every weapon's
  * shape and for the trace (src/world/effects/index.ts, installEffects; WAITS_ON_A_LOOK is empty).
+ * THE HEALTH MARK (the keeper's row O534, Dec 11, 2026; tests/scenes/level/health-fallback.test.ts):
+ * level.enemy.health with them, held by the same test: the field's painter is named for the kind `health` in
+ * every look and form wherever the shared pack stands (src/world/marks/index.ts, installField). PICK: a
+ * fallback kept, not a stand-in left, as level.ground is by the lead's ruling of Dec 6, 2026
+ * (pipeline/parts.mjs, THE FALLBACKS): the scene's bar is drawn only where no pack is held, a test or a bare
+ * page. The marks' painter was asked on Dec 11, 2026, 4:34 PM MT. To undo: the id off this list and the word
+ * off its line, and the register's key back by its own command.
  */
 export const FALLBACKS: readonly string[] = [
   'level.ground',
@@ -85,6 +92,7 @@ export const FALLBACKS: readonly string[] = [
   'level.burst',
   'level.ring',
   'level.number',
+  'level.enemy.health',
 ];
 
 /**

@@ -46,7 +46,7 @@ import { hasBar } from './standard-bar';
 import { BEAT_STRIKE, HAUL_BOSS, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
 import { hoofDustBorn } from './hoof-dust';
-import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
+import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, stripStandingL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { BODY_SLIVER_SHARE, blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, shownShare, standTop, standsOver, stepGive, strengthsAt, topsOf } from './give-way';
 import type { GiveWay } from './give-way';
 import { ENTRY_LIVE, ENTRY_TELL, ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
@@ -62,9 +62,11 @@ import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, musterRowSlot, musterSide, musterWay } from './muster-band';
 import { NO_FADES, PatchFades } from './patch-fades';
 import { arenaBandL } from './kinds';
+import { isSpentStone, stoneSpentTicks } from './kinds';
 import { reachesBand } from './wall-solids';
 import type { WallSolid } from './wall-solids';
 import { FIGURE_FORM, FIGURE_ID, figureFacing, figureLook, figureRadius, figureStrength, lordFiguresOf, rowFiguresOf } from './row-figures';
+import { OUTRIDER_KIND, OUTRIDER_RIBBON, OUTRIDER_SNAP, forkOf, snapShare } from './outrider';
 import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
 import type { CutPiece } from './wall-clip';
 import { statusRowLook, statusRowStacks } from './status-row';
@@ -664,6 +666,8 @@ export class SceneModel {
    */
   private readonly shapesSeen = new Map<number, SeenShape>();
   private readonly shapeKept = ticksOf(SHAPE_KEPT_S);
+  /** The ticks a spent Rune Stone is listed on (kinds.ts, stoneSpentTicks). */
+  private readonly stoneSpent = stoneSpentTicks();
   /** The longest whole life of a short show of the rules, in ticks (kinds.ts, shortShowTicks). */
   private readonly shortShow = shortShowTicks();
   /**
@@ -762,6 +766,8 @@ export class SceneModel {
     if (isShapeKeptItsLife(it.look, it.shape) && it.state === SHAPE_LIVE && it.stateSince !== undefined && it.until !== undefined) {
       return Math.max(0, it.until - it.stateSince + 1);
     }
+    // A spent Rune Stone is kept the time of its own cue (kinds.ts, STONE_SPENT_CUE; row O2866).
+    if (isSpentStone(it.look, it.shape)) return this.stoneSpent;
     return isLineFlash(it) ? this.life.burst - 1 : this.shapeKept;
   }
   /**
@@ -1026,6 +1032,8 @@ export class SceneModel {
   private readonly stoodNumbers: StoodNumber[] = [];
   /** The numbers a newborn met on its way up (stackNumbers: "that stack"). */
   private readonly metNumbers: StoodNumber[] = [];
+  /** The group a number born would step beside (stackNumbers): those it met, and those that stand by the same bodies. */
+  private readonly groupNumbers: StoodNumber[] = [];
   /** The item a number is measured with by the stack: never listed. */
   private readonly numberProbe: DrawItem = blankItem();
   /** The box of a number about its own place as it is laid, measured by the stack. */
@@ -1589,8 +1597,10 @@ export class SceneModel {
    * MT, on the mapper's row O893: "a figure's place is kept under the top interface's lower edge by the
    * hudTop you already read"): where the highest part of the figure as laid would stand over the edge, the
    * item's place is moved down by what it lacks, at every picture of its rise, and never sideways. The edge
-   * is the one the coming cue is held by (list(), `top`): the view of this picture less the strip the rules
-   * hold (State.view.base.hudTop times the zoom that stands), without the shake.
+   * is the foot of the boss's block: the view of this picture less the strip the rules hold
+   * (State.view.base.hudTop times the zoom that stands), without the shake. It is the one the coming cue is
+   * held by where a block hangs; in the field the cue reads the row alone (row O592; kinds.ts,
+   * stripStandingL) and a figure keeps this edge, the order's own word, the deeper of the two.
    * PICK (game-plan/BALANCE-feel.md l.153 to l.161 give a figure its floors and no place on the screen; the
    * order names the edge and no more), two readings, each the one easiest to undo:
    *  - a blow that landed OVER THE VIEW'S TOP, outside the picture, keeps its figure there: it is not drawn
@@ -2020,7 +2030,8 @@ export class SceneModel {
     for (const e of state.enemies) {
       if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
       const c = this.comings.get(e.id);
-      const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
+      // The strip is the one that stands on the screen now (row O592; kinds.ts, stripStandingL).
+      const top = v.y - v.h / 2 + stripStandingL(state) * v.zoom;
       const inField = Math.abs(e.pos.x - v.x) - v.w / 2 - e.radius < 0 && e.pos.y + e.radius > top && e.pos.y - e.radius < v.y + v.h / 2;
       if (e.onScreenTick < 0) {
         // Not yet on screen for the rules: a coming begun, or going on. Some of his box in the field
@@ -2333,11 +2344,15 @@ export class SceneModel {
         const byEnemy = e.source === HIT_BY_ENEMY;
         const slot = byEnemy ? -1 : state.build.weapons.findIndex((w) => w.item === e.weapon);
         if (!byEnemy && !tickOfStatus) this.add('trace', String(slot < 0 ? 0 : slot), e.tick + this.stoodBefore, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
-        // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below); of a blast no
-        // way from the knight (kinds.ts, NO_BLOW_ANGLE).
+        // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below). A foe's blow
+        // comes from the place its event names (src/sim/contract/events.ts, enemyHit, `from`; kit/REQUESTS.md
+        // R113): the way from that place to the struck place. Where it names none, or names the struck place
+        // itself, there is no side to tell: the one way of kinds.ts, NO_BLOW_ANGLE, never the way from the
+        // knight, who dealt nothing.
         if (!tickOfStatus) {
           const spark = this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
-          spark.angle = byEnemy ? NO_BLOW_ANGLE : blowAngle(state, e.pos.x, e.pos.y);
+          const cameFrom = byEnemy && e.from !== undefined && (e.from.x !== e.pos.x || e.from.y !== e.pos.y) ? e.from : null;
+          spark.angle = cameFrom ? Math.atan2(e.pos.y - cameFrom.y, e.pos.x - cameFrom.x) : byEnemy ? NO_BLOW_ANGLE : blowAngle(state, e.pos.x, e.pos.y);
           // The spark names the body it struck: its form in `form` and its radius in `size2`, as of this step,
           // stamped here and never read from the body again (the lead's ruling of Dec 5, 2026, 2:58 AM MT: "the
           // struck body's FORM and its RADIUS ... as of the event's step, stamped when the item is made, not the
@@ -2595,8 +2610,9 @@ export class SceneModel {
     const v = state.view;
     const left = e.pos.x - (v.x - v.w / 2);
     const right = v.x + v.w / 2 - e.pos.x;
-    // The top is the strip's foot (the lead's ruling of Dec 9, 2026, 5:46 AM MT: tick(), THE FIELD).
-    const up = e.pos.y - (v.y - v.h / 2 + v.base.hudTop * v.zoom);
+    // The top is the strip's foot (the lead's ruling of Dec 9, 2026, 5:46 AM MT: tick(), THE FIELD), of
+    // the strip that stands on the screen now (row O592; kinds.ts, stripStandingL).
+    const up = e.pos.y - (v.y - v.h / 2 + stripStandingL(state) * v.zoom);
     const down = v.y + v.h / 2 - e.pos.y;
     let least = left;
     let dx = 1;
@@ -2811,6 +2827,14 @@ export class SceneModel {
    *      the oldest PLAIN one; the new one itself where it is the only plain one (it is never listed).
    *  (e) Where a step up would bring its top over the strip's edge at any moment of its rise, it is laid
    *      beside instead: at the height it has, its box the ruling's pixels from the outermost box it met.
+   *  THE ROW BESIDE FOLLOWS THE RULE OF THE STACK (the lead's ruling of Dec 12, 2026, 8:04 PM MT, on the
+   *  keeper's row O2146, the sideways phone, whose middle has no room under the strip for a stack's steps:
+   *  "at most NUMBER_STEPS_MOST steps ..., and the oldest is let go when one more is born, as in the other
+   *  three windows. If steps up and steps beside can mix in one group, the count is of the group"): where
+   *  the next step would be a step beside and the group it would join is already a whole stack (more than
+   *  NUMBER_STEPS_MOST), the cap of (b) falls at once, with (d): the oldest of the group lets go and the
+   *  new one begins again at its own place. MEASURED before this line stood: a fourth number stood beside
+   *  three, since the steps of its own walk alone were counted.
    * PICKS (the ruling names none of these; each is the reading easiest to undo):
    *  - "half faded" is read from what is laid: the strongest part of the number at this tick is laid at
    *    NUMBER_HALF_FADED of the strongest at its birth, or under. To undo: the line of `strength`.
@@ -2829,6 +2853,12 @@ export class SceneModel {
    *    from what is laid at the birth and at the last tick of its life, and carried to the life's end in
    *    proportion); a step beside counts as a step; to the right, to the left where the right would leave
    *    the view. To undo: `side`.
+   *  - the group that is counted is the numbers the new one MET on its way and every number that stands by
+   *    a body one of those stands by (Effect.anchor: "a stack moves as one"), so a number beside a stack of
+   *    three it met two of is the fourth of that group. Counted where it would step beside, in every window
+   *    (the row is one thing; the ruling's own words name the sideways phone, where it showed). A walk of
+   *    steps up alone is counted by its steps as before, so no stack of the three windows of Phase 1 moves.
+   *    To undo: the lines of `of` in stackNumbers.
    *  - the room is kept in L as it was at the birth: a zoom that moves within a number's life moves the room
    *    with it. To undo: keep ox, oy in points and turn them to L at each picture.
    *  - the step beside its own body's health mark (keepUnder, O1633) is judged at each picture and is not
@@ -2914,12 +2944,28 @@ export class SceneModel {
           any = true;
         }
         if (!any) break;
-        if (steps >= NUMBER_STEPS_MOST) {
+        const up = top - clear - y1;
+        const climbs = y0 + up - rises >= edge;
+        // The cap of the steps (b). And the cap of the group, where the next step is a step beside (the
+        // row): the numbers it met on its way and every number that stands by a body one of them stands by.
+        let of = met;
+        if (steps < NUMBER_STEPS_MOST && !climbs) {
+          const group = this.groupNumbers;
+          group.length = 0;
+          for (const s of met) group.push(s);
+          for (let i = 0; i < count; i++) {
+            const s = stood[i]!;
+            if (s.gone || s.fx.anchor < 0 || met.includes(s)) continue;
+            for (const m of met) if (m.fx.anchor === s.fx.anchor) { group.push(s); break; }
+          }
+          if (group.length > NUMBER_STEPS_MOST) of = group;
+        }
+        if (steps >= NUMBER_STEPS_MOST || of !== met) {
           // The cap: one of that stack lets go at once. The oldest; a plain one where big and plain contest.
           let mixed = false;
-          for (const s of met) if (((s.fx.flags & FLAG.big) !== 0) !== big) mixed = true;
+          for (const s of of) if (((s.fx.flags & FLAG.big) !== 0) !== big) mixed = true;
           let out: StoodNumber | null = null;
-          for (const s of met) {
+          for (const s of of) {
             if (mixed && (s.fx.flags & FLAG.big) !== 0) continue;
             if (!out || s.fx.born < out.fx.born || (s.fx.born === out.fx.born && s.fx.id < out.fx.id)) out = s;
           }
@@ -2944,8 +2990,7 @@ export class SceneModel {
           met.length = 0;
           continue;
         }
-        const up = top - clear - y1;
-        if (y0 + up - rises >= edge) {
+        if (climbs) {
           fx.oy = y + up - fx.y;
         } else {
           // The side is taken once for a number: a second step beside goes on the same way, never back.
@@ -3469,6 +3514,63 @@ export class SceneModel {
       it.t = h.liveAt > began ? clamp01((now + a - began) / (h.liveAt - began)) : 0;
       it.stateSince = began;
       it.until = h.liveAt;
+      if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
+    }
+  }
+
+  /**
+   * The Outriders of the Khan's fork (outrider.ts): for each id the fork's bag names, a ribbon where its body
+   * lives (OUTRIDER_RIBBON: its ground point between two ticks, its radius, the standard's foot, how taut) or
+   * a snap where it fell and the scene still lists its body (OUTRIDER_SNAP: where it fell, its radius, the
+   * foot, the share of the body's listing spent). Each only where a painter of its look answers. Not listed
+   * where the whole of it lies off the picture, nor where the standard has no foot (held up, and no Khan).
+   */
+  private outriders(state: State, fight: BossFight, now: number, a: number, seen: (x: number, y: number, size: number) => boolean): void {
+    const ribbons = lookFor(OUTRIDER_KIND, OUTRIDER_RIBBON, '') !== null;
+    const snaps = lookFor(OUTRIDER_KIND, OUTRIDER_SNAP, '') !== null;
+    if (!ribbons && !snaps) return;
+    const fork = forkOf(fight, now, a);
+    if (fork === null) return;
+    let fx = fork.x;
+    let fy = fork.y;
+    if (!fork.planted) {
+      const khan = enemyById(state, fight.enemyId);
+      if (!khan || khan.gone) return;
+      fx = lerp(khan.prev.x, khan.pos.x, a);
+      fy = lerp(khan.prev.y, khan.pos.y, a);
+    }
+    for (const id of fork.riders) {
+      if (typeof id !== 'number') continue;
+      const e = enemyById(state, id);
+      let x: number;
+      let y: number;
+      let size: number;
+      let t: number;
+      let look: string;
+      if (e && !e.gone) {
+        if (!ribbons) continue;
+        x = lerp(e.prev.x, e.pos.x, a);
+        y = lerp(e.prev.y, e.pos.y, a);
+        size = e.radius;
+        t = fork.taut;
+        look = OUTRIDER_RIBBON;
+      } else {
+        if (!snaps) continue;
+        let d: DeadBody | undefined;
+        for (const dead of this.moments.dead) if (dead.id === id) d = dead;
+        if (!d || now + a >= d.until) continue;
+        x = d.x;
+        y = d.y;
+        size = d.radius;
+        t = snapShare(d.at, d.until, now, a);
+        look = OUTRIDER_SNAP;
+      }
+      if (!seen((x + fx) / 2, (y + fy) / 2, Math.hypot(fx - x, fy - y) / 2 + size)) continue;
+      const it = this.item(OUTRIDER_KIND, id, x, y, size);
+      it.look = look;
+      it.x2 = fx;
+      it.y2 = fy;
+      it.t = t;
       if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
     }
   }
@@ -4265,6 +4367,12 @@ export class SceneModel {
     // PICK (the contract and the card name no place among the floor's own things): where the Fox's dust
     // lies, under every danger mark, as ground of the floor itself. To undo: move this one line.
     if (fight) this.fightGrounds(fight);
+    // The Outriders' pennants, their gold ribbons to the Khan's standard, and a ribbon's snap (outrider.ts;
+    // the keeper's row O3222; card LA4 l.157, l.160: harmless).
+    // PICK (the knight's painter's words: "over the ground, UNDER every danger mark and under the bodies"; no
+    // place is named among the floor's own things): right over the fight's neutral grounds, so the sand's
+    // trail lies under the ribbon and every mark over it. To undo: move this one line.
+    if (fight) this.outriders(state, fight, now, a, seen);
     // A line's splash at a death (kit/REQUESTS.md R108; the lead's mail of Dec 4, 2026, 11:16 AM MT: the
     // Rot's splash at a rotted body's death "is listed UNDER the living bodies and OVER the floor"): the
     // death's burst that says a mutation line (isSplash), here on the floor.
@@ -5534,7 +5642,9 @@ export class SceneModel {
       // it. To undo: `top` back to the view's own edge.
       // THIS PICK ENDED for the second place with the lead's ruling of Dec 9, 2026, 4:55 AM MT (it "stood
       // for want of that line and ends here"): the plan names the rectangle (ON THE PLAN'S BORDER, below).
-      const top = cam.y - halfH + state.view.base.hudTop * state.view.zoom;
+      // WHICH STRIP (row O592; kinds.ts, stripStandingL): the one that stands on the screen now, the row
+      // alone in the field and the boss's block where one hangs, as the field of tick() reads it.
+      const top = cam.y - halfH + stripStandingL(state) * state.view.zoom;
       // ACROSS HIS WAY (the lead's ruling of Dec 9, 2026, 2:52 AM MT, on a still of the built page where
       // the cue of an elite who came on at a corner stood half out through the side edge: "the place of
       // the cue across the line he comes on is held to the view as its place along that line is, so that
