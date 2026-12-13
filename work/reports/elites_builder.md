@@ -15,6 +15,439 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 160: O3387 (the Frost Horn and a roll of the thumb, the red head); the knot head on my seat; my ONE head for the tenth, agent/elites-one-head-tenth 51ae9213: a red of the rest classed, a clause turned by the lead's el172 (PICKS 2)
+
+Written 4:47 AM, Dec 13, 2026, free disk 6,380 MB. This record is a commit of this ONE path over 397af362
+(agent/elites-o2449), made without a laid tree on K1's line; the heads it speaks of stand each on its own name.
+The first part (the Frost Horn) holds facts to 12:44 AM; the parts below the line of dashes were added after.
+
+THE ROW. O3387 of the keeper's list: with the Frost Horn in hand, a roll of the thumb at a let-go swings
+the shown cone and its gust. The lead's el69 (Dec 12, 2026, 11:05 PM MT): "addendum 051 (Dec 8, the later)
+stands for the Frost Horn as for the Lance"; "THE RULE FOR THE HORN: it takes the way once, on the first
+tick of its tell, and keeps it for the tell and the gust of that attack; its place still follows the knight
+on every tick (l.131, Follows the knight: yes). A plain turn in the wind-up or the hit span turns that gust
+no more than a roll does." His ruling of Dec 7 held by tests/sim/weapons/facing_step.test.ts l.322 is
+withdrawn for the Horn by that mail; that block turns in the head of the cure, by the weapons' builder.
+
+THE RED HEAD, at origin: agent/elites-o3387-red = 5adbd7d8af3b85d6da78e13af477ac466dea68fe (read back
+11:24:29 PM), ONE commit over main 02dfdff035c829feb1a1b9021385ca3a125d15e6, tree
+343211f7dcc8ce2d60a1e57149c7b10a4cf9f8f3, ONE path added: tests/sim/weapons/horn_roll_ride.test.ts (358 in,
+0 out, md5 dca09656865cf1c3a4d1b2ead187b5b1). The folder is the weapons' builder's: his YES by path at
+11:02 PM on the lead's word, his YES ON THE TEXT at 23:14:48 MT with one change of words (l.10 and l.11
+quote no figure of the plan's row), made. PASSED by floor reader 9 at 11:23:02 PM; the new name given by K1
+at 11:24:06 PM; the push ONCE, 11:24:26 PM to 11:24:29 PM, exit 0, no force.
+
+MEASURED, the file alone at its own path on main's tree (laid two-tree by K1's line, 11:17:29 PM to
+11:17:31 PM), niced, --fsModuleCache=false, ride horn.r1, 11:17:39 PM to 11:19:16 PM, exit 1 BY INTENT: 1
+file, 20 tests, 10 passed, 10 failed, 0 skipped; the same ten at the data's own start and at BED_VIEW:
+- RED, each on its own count of ticks a view: a tell born before the roll keeps the ride's way (96 stray);
+  its gust, born inside the roll (176); a plain turn in the wind-up or the hit span (1,056); a tell born in
+  the roll keeps the roll's way past the let-go (784); its gust, born after the let-go (1,200).
+- GREEN on main: the rides are whole and every roll real (376 rides a view); a tell born in a roll takes the
+  roll's way on its first tick; every shape born after that gust is the straight twin's (320 shapes); the
+  place follows the knight; the bed's guards find no fault.
+- The rides of a view take 46.8 s and 45.6 s, in the view's first test, under RIDE_MS by name (240,000 ms).
+- tsc --noEmit exit 0 and node tools/skips.mjs --check exit 0 (184 rows), 11:19:16 PM to 11:19:32 PM.
+- The same text but for four lines of its head was ridden first as a draft in my own folder, in no index, on
+  ec68f2c9 (ride horn.d1, 11:09:11 PM to 11:10:47 PM, exit 1): the same 10 and 10.
+NOT RUN: the whole test, a folder, the build. NOT HELD by the file, named in its head: which foes a gust
+strikes; the evolved form; the Lance and the Unbroken Charge; a real thumb.
+A REMARK of floor reader 9, true: the five clauses green on main are shown red by no ride; no control of
+them was laid at this head.
+
+TWO PROBES before the ruling, in my own folder, in no index, moved out after: horn.p1 (11:00:12 PM to
+11:01:05 PM, exit 0, 1 of 1) and horn.p2 (11:04:00 PM to 11:07:09 PM, exit 0, 4 of 4). The Horn's figures
+of p1 are those the file now holds. STATED still, held by no test: the evolved Horn counts as the base Horn;
+the Knight's Lance and the Unbroken Charge turn a tell born before a roll, and its cut, with the roll (96 of
+96 tell ticks and 176 of 176 cut ticks a view). In the lifts of a tell born in a roll the probe's key did
+not find the cut of the Lance and of the Charge (80 a view): UNKNOWN, a fault of the probe's key or of the
+weapon, not probed further. Given to the weapons' builder and the keeper for row O3378.
+
+A SLIP OF MINE, 10:48 PM: a read at GitHub beyond the push of S6 without K1's line. Said to K1 at 10:56 PM;
+his word of 10:57 PM: calls at GitHub beyond the push of S6 are his to give. None since without his line.
+
+LOTS RETURNED: ASS (taken back by the keeper 10:56 PM) and ATO (lent 10:59 PM, withdrawn 11:00 PM: built at
+27debcd5 and 01b286ad). Rows read against tree and mails and found not lendable in this hour: O3286 and
+O3287 (the boss' roles builder: NO, built), O3006 (the lords' builder: NO, measured, no fault), O3357,
+O3059, O2704, O1379, O1748, O2689, O2693, O3081. O925, the keeper's ask of 11:18 PM: READ on main, the
+widened rule is held by tests/sim/enemies/elites/sweep-edges.test.ts l.6454, its work on the field by
+tests/sim/enemies/elites/cards-window.test.ts l.300, l.648, l.771; not ridden by me in this hour.
+
+----------------------------------------------------------------------------------------------------------------
+
+THE BRINGING OF THE CURE (the lead's wb107, Dec 12, 11:16 PM: "your patches and your message, laid unchanged and
+ridden on the seat of the elites builder over his red head; the red measured first on that seat, then the cure").
+The weapons' builder's four whole files and his message reached me at 12:04:44 AM, Dec 13. md5 and blob of each
+read equal as he said them, as they reached me, as laid, and in the commit: src/sim/weapons/frost_horn.ts
+41e74b2d267cda7db527d16582f70132; tests/sim/weapons/facing_step.test.ts 80da328d977ceeddb7d37e7e4eb85d71;
+tests/sim/weapons/frost_horn_clauses.test.ts 1d3df4c0c0250472e3d2ebf903c60d02;
+tests/sim/weapons/frost_horn_way_kept.test.ts ffc18cc5c6c6cc265e27046012b8fff8 (new); the message
+5a3fc95d69c1add20069412a763166fc.
+MEASURED on my seat, HEAD 5adbd7d8, each file alone, niced, --fsModuleCache=false:
+- RED FIRST, his three tests over main's frost_horn.ts (blob dd3aeeb5), 12:06:08 AM to 12:06:19 AM, each exit 1:
+  facing_step 18 failed of 100; frost_horn_clauses 6 of 234; frost_horn_way_kept 18 of 54.
+- WITH THE CURE, 12:06:43 AM to 12:08:38 AM, each exit 0: 100 of 100; 234 of 234; 54 of 54; my bed
+  horn_roll_ride.test.ts 20 of 20; frost_horn.test.ts 47 of 47.
+- His list of 34 files, the other 29 each alone, 12:09:10 AM to 12:27:31 AM: 26 exit 0, 1,845 tests passed, 0
+  failed, 0 skipped. THREE DID NOT BEGIN (exit 1, no test run): tests/world/effects/keys.test.ts,
+  maelstrom.test.ts, mutations.test.ts: "there is no file assets-src/.../pieces/*.png". READ: the three read the
+  pictures of eight parts of assets-src (62 files); my sparse rules lay only its json; 43 of the 62 stand in my
+  store and 19 lack (assets-src/fx-trail/pieces). NOT RUN FOR THE TREE (K1): neither red nor green is said of them.
+- tsc --noEmit exit 0 and node tools/skips.mjs --check exit 0, once, 12:27:31 AM to 12:27:47 AM.
+THE CURE'S COMMIT: 947830a48017179b4b456c563168fb9731e36ba6, ONE parent 5adbd7d8, tree
+e5f9d6b1844151de8cb075fea9638c791453cfda, 12:28:07 AM, no amend; numstat 23/6, 104/6, 19/11, 315/0. PASSED by
+floor reader 9 at 12:35:03 AM; pushed forward over agent/elites-o3387-red on K1's line of 12:34:52 AM, 12:35:24 AM
+to 12:35:27 AM, one try, no force, read back 947830a4. A MOVER, STATED by its message: every stored ride in which
+the knight carries the Frost Horn. The lead's pr249 (4): it stays its own head, held out by K1 until its three
+files of tests/world/effects are ridden on a tree with the pictures. PICKS of mine in it: none.
+THREE PROOFS of my bed over the cure, 12:28:18 AM to 12:33:09 AM, frost_horn.ts turned in the tree by the weapons'
+builder's yes by path, never committed, put back from the head each time (sum read back): each exit 1, 18 passed
+and 2 failed of 20, the two being ONE clause at both views: the place kept from the tell's first tick fails
+"Follows the knight" alone; a way other than the first never let go fails "back on the kept way" alone; the way
+taken once for the whole ride fails "takes the roll's way" alone. So three of the five clauses that were green on
+main have a control now; "the rides are whole" and "the bed's guards" have none.
+A FAULT OF MY ROAD, found by its stop: a file written and put back byte-equal leaves the index's stat words stale;
+status under GIT_OPTIONAL_LOCKS=0 does not renew them and read-tree -m then refuses ("not uptodate", exit 128,
+12:36:08 AM; HEAD not moved, nothing mended). The laying script now renews them first (update-index --refresh,
+then two guards), by K1's yes of 12:37:38 AM.
+TWO SLIPS OF MINE in this hour: three mails stamped 12:35 AM were sent before that minute (the clock read
+12:33:22 AM before and 12:34:37 AM after); corrected to each at once. The push of the cure ran on K1's own line
+and the reader's PASSED (12:35:24 AM to 12:35:27 AM), before the reader's GO of 12:35:41 AM reached me; said to
+him plainly.
+
+THE LEAD'S idle23 (Dec 12, 11:36 PM), TWO PIECES.
+(1) H4 (game-plan/GAME-PLAN-exact-rules.md l.125), a take-up keeps the encounter cursor so that no dead elite comes
+back; row O158. No test by name held that sentence on the head of O158. ONE test:
+tests/sim/enemies/elites/take-up-elite.test.ts (229 lines, md5 3eee0f13f2390a0e263b0807ab986410), on the ONE head
+of O158, agent/contract-o158-one, commit db2a2ae850ffb030b4a62e554b20d485da889cc8, laid there by the contract
+builder. STATED by the contract builder's mails, not ridden on my seat: alone on his tree, 11:53:18 PM to
+11:54:13 PM, exit 0, 5 passed. PASSED on the text by floor reader 9, 11:57:49 PM, with ONE REMARK that stands:
+"clause 2 (the living elite ...) has NO control and was seen red by no ride: it is a holding clause". A second
+control is written in scratch and NOT RIDDEN (it needs the head of O158).
+(2) THE PICK COMMENTS. The rule of tools/picks.mjs l.11 to l.13. Twelve readings that stood in this record alone,
+in a test's title or in words the tool does not read are now marks the tool reads, each with the line it rests on
+and its way to undo: src/sim/enemies/elites/cards.ts 3 (forward-left of a summon's site, ENEMIES-elites.md l.74
+and l.349; the Belly Belch's "closes inside 1.80 L", l.185; the Cardinal Bastion March's axis, l.507, moved from
+the test); src/sim/enemies/elites/play.ts 3 (a link run out leaves the list in the hand's tick, l.57; the
+Blizzard Caller's "closes inside 2.00 L", l.331; every hazard goes with a body that leaves, a loosed shot too);
+tests/sim/enemies/elites/sweep-edges.test.ts 5; tests/sim/enemies/elites/far-return-real-loop.test.ts 1 (l.18).
+The tool's count in the four files: 86 before, 97 after. COMMENTS ALONE, MEASURED: the parsed tree of each of the
+four files is the same before and after (rolldown parseAst, places and comments left out); a control with one
+figure changed differs. COMMIT 903562a13a34277a9d6c5f991a5075a00616456e over ec68f2c9 (agent/elites-o1738), tree
+724c59bf62eaabeb7ca0ef289d2f717056e1d970, 12:40:54 AM; 44 lines in, 8 out. MEASURED over it, each file alone:
+sweep-edges 385 of 385; far-return-real-loop 8 of 8; summon-of-the-data 4 of 4; names-of-the-data 3 of 3; reads 5
+of 5; all exit 0, 12:38:16 AM to 12:40:07 AM; tsc 0 and the skips' check 0. NOT RUN: the other files of the
+folder, the whole test, the build.
+A MEND, found by floor reader 9 on his read (12:44:43 AM): the message of 903562a1 says each of the twelve marks
+carries its way to undo, and eleven did; the mark of sweep-edges.test.ts l.2195 had none. ONE commit on top,
+comments alone, no amend: 37a93f650b96042ac7daaa79ca45694dd6456156, tree 8d2d61ddda87791760b5dc339bd4fb41a2b79de2,
+12:47:44 AM, 5 lines in, 2 out: that way to undo; and by his remark the mark of play.ts l.2468 names
+game-plan/ENEMIES-bosses.md l.72 for the withdrawn half ("Enemy shots and harmful ground marks still on screen
+vanish"); the killed half rests on no line and stays a working pick. The parsed trees the same, 2 of 2. MEASURED
+over it: sweep-edges 385 of 385, far-return-real-loop 8 of 8, exit 0; tsc 0; the skips' check 0. The reader
+found no line of the plan against any of the twelve (pr247 (1)).
+NOT MARKED, with the reason: tests/sim/enemies/elites/second-card-real-loop.test.ts l.23 and l.43 (a test's
+choice of level, no reading of a rule); lane-chevrons.test.ts l.16 (it points at the mark of play.ts); the tests'
+own counts; `rallyUntil`; lines of history.
+PASSED by floor reader 9, both commits, 12:50:04 AM. THE PUSH, ONCE, forward over the old name, no force,
+12:50:08 AM to 12:50:11 AM: agent/elites-o1738 read ec68f2c97684f1fa5d460927d6ab64e947ed5c68 before, git's line
+"ec68f2c97..37a93f650", read back 37a93f650b96042ac7daaa79ca45694dd6456156; free 6,491 MB before and after. Mailed
+to the lead as el162 (12:50 AM).
+
+THE THREE FILES OF tests/world/effects ON THE HORN'S HEAD, with the pictures (K1's line of 12:54:10 AM, Dec 13). The
+seat laid back to 947830a48017179b4b456c563168fb9731e36ba6 (12:55:04 AM to 12:55:06 AM); ONE fetch of the 19 blobs
+of assets-src/fx-trail/pieces my store lacked (12:55:11 AM to 12:55:12 AM, exit 0, one pack of 574,677 B, 575,735 B
+of blobs); 16 lines added to my sparse rules (pieces/ and original/ of fx-rot, fx-pulse, fx-frost, fx-censer,
+fx-curse, fx-horn, fx-bulwark, fx-trail; 18 lines to 34; 89 of 89 files on disk, each its blob; free 6,490 MB to
+6,467 MB). MEASURED, each file alone, niced, exit 0, 0 failed, 0 skipped: keys.test.ts 32 of 32 (12:55:26 AM to
+12:55:32 AM); maelstrom.test.ts 22 of 22 (to 12:55:37 AM); mutations.test.ts 28 of 28 (to 12:55:42 AM). With them the
+list of the 29 files that name the weapon is 29 of 29 exit 0 on that head. Mailed as el164.
+
+ROW O3541, WORDS GIVEN FOR A FILE OF THE LORDS' FOLDER (the lead's ct142 (2), Dec 13, 2026, 1:00 AM MT: "the elites
+builder gives the line and the words of the files head by path"). The contract builder's red on the rides line
+2e4c1a5be51f91ce54aba392a624b75e1cbb9499, STATED by his mail of 1:00:11 AM: tests/lands/la5/elite-cards.test.ts,
+"the Caller, her band", 1 failed of 56, "expected 0.05000000000000091 to be less than or equal to
+0.030001000000000003". The game is not turned (ct142). The watch's `pressers` is widened by a held body of any
+weight; the line is the contract builder's, byte for byte. MY TEXT for the file whole: 902 lines, md5
+24d26982e7a720c5c966557df9ec6b8b, blob 696150cca1a2c44342bea90263dbea8e898c71b1, over blob
+7fced303514ba3789df7e832dd15c7242c493444; 27 lines in, 3 out: a block of 14 lines at the head, the Step's words, 10
+lines over `pressers` and the one line of code. Given to the contract builder with my YES BY PATH at 1:03 AM; he
+lays it as ONE commit on his seat and rides it red then green; floor reader 9 reads.
+PICK, named here by the lead's pr250: at new l.201 of that file, a held body of any weight is counted among the
+bodies that may have parted him. ENEMIES-behaviours.md l.26 and BALANCE-build.md l.94 (LR80) do not say who yields
+where the held body is the lighter; it rests on the lead's ct65 (a) and ct142. To undo: the clause
+`|| o.stunUntil > state.clock.tick` out of `pressers` again. A SECOND PICK: the names of the two tests "in the
+crowd" and one label still say "of his weight or more"; the head block says they hold the held body too.
+MEASURED by me, reads alone: the parsed tree of my text is the same as the file with that one line alone changed
+(8,627 nodes) and differs from the file before; tools/picks.mjs reads 1 mark before and 2 after; the quotes of the
+plan and of `separate` (src/sim/enemies/index.ts on 2e4c1a5b, blob f3ad41a4, l.2273, l.2274, l.2281, l.2328) read
+word for word. NOT RIDDEN by me: my seat stood on a tree without the enemies' builder's ec6494e1.
+
+THE KNOT HEAD (the lead's pr249 (4)), THE FETCH. A first try, 12:56:24 AM, stopped by its own look, exit 4: the name
+agent/contract-o158-one read c68070644c18190b0881186360f294a88c5eadb8 at origin, not the tip K1 had named; nothing
+was fetched. The second, on K1's word that the tip read at origin, ONCE, 1:04:23 AM to 1:04:27 AM, exit 0: the tip
+bb9f9b5beb24ce2018b5565372f3bbe22466df98; two fetches (packs 391 to 393; 388,877 B and 990,196 B); of the tip's
+81,122 paths 14,390 lie inside my sparse rules; the store lacked 35 of 13,382 ids and lacks 0 after; free 6,467 MB
+to 6,453 MB.
+Row O3541 LAID by the contract builder, STATED by his mail of 1:16 AM: my file whole, byte for byte, ONE commit
+eb4fd3854ed70f6abcb8f79f6e2e2d733a2897fb over 2e4c1a5b, at origin as agent/contract-o3541-pressers; PASSED by
+floor reader 9 at 1:16:04 AM; alone on his seat red 1 failed of 56 before, 56 of 56 with it. Of my head block the
+tick, the two numbers, the level and the red's words are his measure; "a body lighter than she" is READ (506 has
+radius 0.24 and the watch's filter by weight did not count it). UNKNOWN, named in the reader's PASSED: whether a
+module that steps after the enemies in a tick ever lowers a body's stunUntil.
+
+THE KNOT HEAD MADE ON MY SEAT (K1's GO of 1:09:50 AM; the weapons builder's ORDER.md and five texts; my script
+knot.v1.sh, 302 lines, md5 71a339c68b9505b518b85a8742063752, read whole by K1 and by the weapons builder). Seven
+words, each once, each exit 0, no stop, 1:09:59 AM to 1:19:19 AM:
+- lay: two-tree from 947830a4 to the foot bb9f9b5beb24ce2018b5565372f3bbe22466df98; 155 paths written.
+- join1: the Lance f47051a0, no clash: de756cfed8111436907e533061d7a90a70150d70, tree d564178d0f4ad6c22e80bcf984a7adb4a0a283cc.
+- join2: the Horn 947830a4, ONE clash, tests/sim/weapons/facing_step.test.ts, laid whole from the weapons builder's
+  blob ee295313: 4cf8b63a4ad484deb6048a81b0a9446f08b139ff, tree 6f0c651567c478b808781ea681db1b885c0cae7b; tsc twice, 0 and 0.
+- c3: tests/sim/weapons/resumed.test.ts RED FIRST (1 of 11, clause (4), 10 strays: 5 ": facing", 5 ": way"), laid
+  (blob 0416764d), 11 of 11: 75cb4e61c478fc968a025ca0dde6e0412af0e1e3, tree 6569ef1d5736f7541bf2bd0397776521f6953d37.
+  A slip of my script: its count line of the strays' keys read 0 and 0 by a wrong pattern; the ten were read in the log.
+- c4: tests/sim/integration/charge-roll-ride.test.ts RED FIRST (2 of 4), three paths laid, 4 of 4, 114 of 114, 6 of
+  6: 1b6e1be244e302082a31b002402a8c14ea8d3536, tree bd2dc0178874e49e860c438f1739908babdb4540.
+- rides on 1b6e1be2, ten files each alone, exit 0, 0 failed, 0 skipped (1:13:08 AM to 1:16:10 AM): facing_step 114,
+  knight_lance_way_kept 33, unbroken_charge_way_kept 6, frost_horn_way_kept 54, frost_horn_clauses 234,
+  unbroken_charge_clauses 37, horn_roll_ride 20 (1:13:28 AM to 1:15:04 AM), lance-roll-ride 5, charge-roll-ride 4,
+  resumed 11; tsc 0; the skips' check 0.
+- outs, each cure out once and put back, eleven rides, each exit 1: the Lance out 18 of 114, 8 of 33, 3 of 5; the
+  Charge out 3 of 114, 1 of 6, 2 of 4; the Horn out 18 of 114, 18 of 54, 6 of 234, 10 of 20 (horn_roll_ride); the
+  foot's resumed.test.ts 1 of 11.
+NOT RUN at that hour: the rides at a view of 1.00; the whole test; a folder; the build. Not pushed by me.
+
+THE SECOND CONTROL OF THE H4 TEST, RIDDEN ONCE (K1's yes): on 1b6e1be2, the scratch text (259 lines, md5
+5609ce7e38a8fe97e7c31b59be3d36c8, blob 3adfae3ea65ca29696df96864ba7a8754c326323; 31 in, 1 out over blob 43503127)
+laid in no index over tests/sim/enemies/elites/take-up-elite.test.ts, alone, niced, 1:20:25 AM to 1:21:21 AM, exit
+0, 6 passed of 6; put back by its blob, status 0 lines. Not yet a commit.
+
+THE KNOT HEAD AT A VIEW OF 1.00 (the weapons builder's view1.sh, 68 lines, md5 9a2bea24ddb77e2969f5e2fe46f1b08d; the
+data's builder's yes by path, STATED by the weapons builder's mail; floor reader 9's GO of 1:22:33 AM), ONCE on
+1b6e1be244e302082a31b002402a8c14ea8d3536, 1:22:39 AM to 1:25:26 AM, exit 0. A made data file turned by hand on disk
+for the ride, the tree of no head; MANIFEST and provenance not made to match: src/data/settings.json l.2812,
+`"value": 0.75` to `"value": 1` (blob ddd3431b26526c368eff96c562504ef650b9426a before, 7b905f40aebf1d1d7f981d08f39a89ba2aa4278e
+while turned), put back by the script's trap and read again: ddd3431b, status 0 lines. MEASURED, nine files each
+alone, each exit 0, no word "failed" or "skipped" in a log: facing_step 114, knight_lance_way_kept 33,
+unbroken_charge_way_kept 6, frost_horn_way_kept 54, horn_roll_ride 20 (1:22:53 AM to 1:24:32 AM), lance-roll-ride 5,
+charge-roll-ride 4, frost_horn_clauses 234, resumed 11. NOT RUN at 1.00: unbroken_charge_clauses.test.ts.
+
+THE KNOT HEAD PASSED AND PUSHED. Floor reader 9 passed 1b6e1be244e302082a31b002402a8c14ea8d3536 at 1:26:33 AM, with
+five things named and no bar: the teeth not shown for 5 of the 6 cases of unbroken_charge_way_kept.test.ts; that
+unbroken_charge_clauses.test.ts was not ridden at 1.00; my slip of the count line; no reflog sent; the contract
+builder's yes cited by its hour. K1 gave the name, new: agent/weapons-lance-horn-one. The push ONCE (push.knot.sh, md5
+3f06211850c516297b62166bde1561f2), 1:26:57 AM to 1:27:01 AM: the name read EMPTY at origin before, push exit 0, read
+back 1b6e1be244e302082a31b002402a8c14ea8d3536, free 6,450 MB before and after. The lead's wb112 (1:32 AM): the knot
+head stands, a MOVER, in the second part of the tenth, laid after the contract builder's ONE head bb9f9b5b. The texts
+of that head are the weapons builder's; the seat, the script and the rides are mine.
+
+THE SECOND CONTROL OF THE H4 TEST, WHERE IT WENT. Main 48c727d8 holds no tests/sim/enemies/elites/take-up-elite.test.ts
+(it came with O158), so the control could not ride in my ONE head. The lead's el168 (3): YES on the contract builder's
+YES BY PATH, given by him at 1:33 AM. The file whole and a diff of 60 lines (md5 1e7f0e0172cbe2f07325be18f2623b6c)
+over blob 43503127 went to him at 1:33:47 AM. STATED by his mail of 1:39 AM: laid whole (blob
+3adfae3ea65ca29696df96864ba7a8754c326323, 31 in, 1 out) as ONE commit 2dcd16f9bc6e1ef2b6a458c42c02d6c37a2a9647 over
+aac2b10c, at origin agent/contract-o3540-guard since 1:39:19 AM; the file alone 6 of 6 and the whole type check 0 on
+his seat; PASSED by floor reader 9, who named one thing: the control's teeth (red with the healing line struck) are
+STATED by me and ridden by nobody. That is so: I did not ride it in that form.
+
+MY ONE HEAD FOR THE TENTH (the lead's lb239, pr247 (5), el67, el168 (4)): the four heads agent/elites-o1738,
+agent/elites-o3067, agent/elites-o2998 and agent/elites-o3108 joined over the ninth's main
+48c727d8190b75617725200e34f229c76987478a by merges of my own, on my own seat.
+- THE FETCH (tenth.fetch.v1.sh, 68 lines, md5 54d713c0ef5b0b360d2d9dba19b81ef9, K1's GO of 1:26:37 AM), ONCE, 1:27:15
+  AM to 1:27:19 AM, exit 0: main read 48c727d8 at origin; two fetches, each exit 0 (packs 393 to 395; 793,119 B and
+  4,129,811 B); of main's 81,370 paths 14,541 lie inside my sparse rules; the store lacked 7 of 13,538 ids and lacks 0
+  after; free 6,450 MB to 6,433 MB.
+- READ DRY before a byte moved, in a scratch store under /tmp: each of the four has ONE merge base with main,
+  02dfdff035c829feb1a1b9021385ca3a125d15e6; each join clean; the four trees as below.
+- THE SCRIPT tenth.v1.sh (160 lines, md5 ad583c2d8bf6f258de74bb00a348bdf5), read whole by K1 (GO 1:33:04 AM) and by
+  floor reader 9 (1:34:04 AM, eight things named for K1's line, none a bar). K1's bounds of 1:35:24 AM: the lists not
+  begun under 4,000 MB free, read by my own eyes; a ride past 900 s is not killed by hand.
+- lay, ONCE, 1:33:21 AM to 1:33:38 AM, exit 0: two-tree from 1b6e1be2 to main; package.json and package-lock.json the
+  same blobs; 629 paths differ, 448 written inside my rules, lacking 0; the index's tree
+  61fe4d76629bb1b3ed6bf8811f2735630602ceff; HEAD loose at 48c727d8.
+- joins, ONCE, 1:34:01 AM to 1:34:37 AM, exit 0; each with no clash, no path laid by hand, the staged list that head's
+  own paths, the commit's tree equal to write-tree before it and to the dry tree, two parents, the trailer once:
+  1. e5bd0b03e8039ef93b1f8e9470a7e6920b22aa5d: main and 37a93f650b96042ac7daaa79ca45694dd6456156 (O1738), tree
+     2244286a1759cfc67d9b26ea7b498c47d48af3b9, 14 paths, 259 in, 50 out against its first parent.
+  2. 34c1c2f564a846d1899e5896ba15744f448febd3: it and e5b5370cd180cea0644a1b5b8ecedfaa70a1ff38 (O3067), tree
+     4f524ed028edee8e3c837debb6a493fb4b78f716, 4 paths, 355 in, 24 out.
+  3. 816d261a2d6596b6ac2d4690b3ad818e554a157b: it and ef42a90536a68bca1b5e16b55cabba6c996273e1 (O2998), tree
+     343370f4cb48b8a117fd845b64bceb2b04c4d21b, 2 paths, 89 in, 4 out.
+  4. d831a0b19c52fd7cf928c7ea210394ff488ce5a3: it and 10b6fbe8ac2bce2c7b68878ab1e65f36e435f77e (O3108), tree
+     b56baf4767159945d090cd2aa45c3b9123f09176, 2 paths, 182 in, 2 out.
+  The type check twice on d831a0b1: 1:34:07 AM to 1:34:22 AM, exit 0; 1:34:23 AM to 1:34:37 AM, exit 0.
+- AGAINST MAIN: 23 commits ahead, 0 behind; 19 paths, 885 in, 80 out: src/sim/enemies/elites/cards.ts and play.ts,
+  thirteen tests and the helpers bed.ts and looks.ts of tests/sim/enemies/elites, and three outside my folders, each
+  as its own head brought it: src/sim/contract/types.ts, tests/sim/contract/mark-aura-words.test.ts (O1738) and
+  tests/lands/la8/judicator-ride.test.ts (O3067). No path of src/data differs: src/data/MANIFEST.json not moved.
+- rides, ONCE, 1:35:17 AM to 1:40:49 AM, exit 0, 6,426 MB free at its head: the 14 test files the four heads touch,
+  each alone, niced, --fsModuleCache=false: 14 files, 527 tests, 527 passed, 0 failed, 0 skipped: judicator-ride 63
+  (1:35:17 AM to 1:38:21 AM), mark-aura-words 10, alpha-dire-wolf 3, aura-words 9, boss-warning-first-tick 2,
+  boss-warning-halt 4, chime-caller 18, coven-mire-witch 4, far-return-real-loop 8 (1:38:43 AM to 1:39:58 AM),
+  ironclad-captain 4, snare-echo-alone 6, standard-cooldown-held 3, sun-priestess 8, sweep-edges 385. Then tsc
+  --noEmit exit 0 and node tools/skips.mjs --check exit 0, 1:40:33 AM to 1:40:49 AM.
+- PASSED by floor reader 9 at 1:42:53 AM (d831a0b19c52fd7cf928c7ea210394ff488ce5a3; the tips of O3067 and O2998 passed
+  by K1's word, STATED; the record's place: no line against). PUSHED ONCE to the NEW name agent/elites-one-head-tenth
+  (push.tenth.sh, md5 ec6e484d60731a13b67e4db4e9f5c2f6, K1's word of 2:00:45 AM: beside the rest), 2:02:01 AM to
+  2:02:05 AM, exit 0, read back d831a0b1; read by K1 himself at 2:03:23 AM. The lead told in el169 (2:02 AM).
+
+A RED IN THE REST, AND A CLAUSE TURNED (the lead's el172, Dec 13, 2026, 2:20 AM MT).
+- THE REST: the other 93 test files of my folders (23 of tests/lands/la2, the giant's file, 69 of
+  tests/sim/enemies/elites), each alone on d831a0b1, word `rest 1` of tenth.v1.sh, begun 1:41:51 AM. Files 1 to 15
+  each exit 0. File 16, tests/lands/la2/level-7-kiter.test.ts, 2:12:58 AM to 2:16:00 AM, exit 1: 11 tests, 9 passed,
+  2 FAILED: "the ride ends by a Clear before the cap" and "every fight of the level's own row began, and each ended
+  by a kill or by the escape of a boss whose card is a Runner's ...". Not a time limit (the ride took 176.9 s). The
+  ride's own line: 72000 steps of a cap of 72000, the end none; 3 fights begun on 12780, 35448, 48541; 1 killed on
+  22668; the Reliquary Hart got away on 37561; 1093 kills. The word stopped by its own look, exit 7: 77 files not
+  ridden. Nothing mended. Told to K1 and floor reader 9 at 2:18 AM and to the lead (el170, el171).
+- READ before a ride: main 48c727d8 differs from the ninth's third cut 70f9d326 (on which the whole test held this
+  file green: 71939 steps, a Clear on the world's tick 71839, the third fight ended by a kill on 71767, 1124 kills)
+  in 7 paths, none under src, tests or the package files. Under src my four joins change three files.
+- THE WALK (class.v1.sh, 104 lines, md5 341f70d4f145fc3943f571d109f74c43; K1's YES of 2:20:27 AM, his bound: a ride
+  past 600 s is a stop said to him), ONCE, 2:20:34 AM to 2:29:46 AM, exit 0: the seat laid two-tree to each tree in
+  turn and the ONE file ridden alone: main 48c727d8, 2:20:38 AM to 2:23:38 AM, 11 of 11 (71939 steps); join 1
+  e5bd0b03, 2:23:42 AM to 2:26:44 AM, 11 of 11 (the same line); join 2 34c1c2f5, 2:26:47 AM to 2:29:44 AM, exit 1, 2
+  failed of 11 (72000 steps, the same two clauses). Join 3 not ridden. The seat laid back to d831a0b1, status 0
+  lines. Floor reader 1 rode the file alone on main on his own seat by K1's line: 11 of 11 (STATED, his mail of
+  2:23:04 AM). THE CLASS, MEASURED: main is green; the mover is my cure of the keeper's row O3067 (e5b5370c:
+  src/sim/enemies/elites/play.ts, 68 in, 1 out: every living elite halts and its marks end on the tick a fight's
+  warning falls due, game-plan/ENEMIES-elites.md l.19). On main this kiter ended 61 steps under his cap. At which
+  tick the two rides part: UNKNOWN, not probed; their lines are equal to the third fight's start.
+- THE FIGHTER'S RIDE of the level, tests/lands/la2/level-7-ride.test.ts, alone on d831a0b1 (K1's leave S3), 2:30:24
+  AM to 2:32:49 AM, exit 0, 11 of 11: a Clear on step 46177 of the cap of 72000 (the world's tick 45451). On main:
+  not ridden by me (see THE ONE FACT below).
+- THE LEAD'S el172: the head HELD OUT of his lists until classed; my question (level-7-kiter in the bed's form
+  with `ends` false) YES ON TERMS; the cap not raised; his (4): "A form that still asks the three clauses wherever
+  a ride so marked does end, and asks nothing where it ran to the cap, drops no check and cannot flap at the caps
+  edge." Floor reader 9 (2:32:39 AM): take it; the title says the condition; level-6-kiter is turned with it; a
+  control for the teeth.
+- THE COMMIT, ONE over the ONE head: 51ae921372c749ca3c0000a6d11e675e3d5a28ba, parent d831a0b1, tree
+  d3bd52b536bf3817be22ff636c30814389aef310, 2:48:48 AM, four paths of tests/lands/la2: ends-form.test.ts (new, 66
+  lines), level.ts (35 in, 9 out), level-7-kiter.test.ts (18 in, 1 out), level-6-kiter.test.ts (5 in, 2 out, its
+  comment alone). Against main: 24 ahead, 0 behind, 23 paths. A SLIP OF MINE: the write-tree was not read before
+  the commit; read after, it is the commit's tree, and the four blobs are those each ride wrote down before it.
+- A CLAUSE TURNED, by the lead's word for it. WHAT IT ASKED: the three clauses of the level's end (a Clear before
+  the cap; every fight begun and ended; every chest opened collected and every recipe made) were asked of the
+  kiter's ride of LA2.7 always; a ride marked `ends` false (the kiter's of LA2.6 alone) was asked none of them,
+  ended or not. WHAT IT ASKS NOW: a ride so marked is asked each of the three whole where it ended before the cap,
+  and nothing where it ran to the cap (level.ts, endHeld; the title of such a clause opens "where the ride ends
+  before the cap: "; the test's own line says when nothing was asked); the kiter's ride of LA2.7 takes the mark.
+  THE TWO ENDS: step 71939 of 72000 on the third cut 70f9d326 and on main; the cap of 72000 on my head. WHAT STAYS
+  ASKED of both kiters either way: the bed's guards, the waves, the gold runner, the land's rule (D6, D3, D4), each
+  file's signatures; and of the fighter's ride of every level, the three clauses, always.
+- MEASURED on the commit's blobs, each alone, niced, --fsModuleCache=false: tsc --noEmit 2:35:30 AM to 2:35:46 AM,
+  exit 0; ends-form.test.ts 2:35:58 AM, 4 of 4; level-7-kiter 2:36:03 AM to 2:39:03 AM, 11 of 11 (THE CASE RIDDEN:
+  ran to the cap; nothing asked by the three); level-6-kiter 2:39:04 AM to 2:42:20 AM, 10 of 10, where it had 7 of
+  7 at 2:07 AM (THE CASE RIDDEN: ended, 71254 steps of 72000, a Clear on the world's tick 70730; the three asked);
+  level-7-ride 2:42:20 AM to 2:44:45 AM, 11 of 11 (step 46177); node tools/skips.mjs --check exit 0 (184 places,
+  184 rows). THE CONTROL (floor reader 9's ask; on no line of K1's own, taken under S3 and S4 and told after): one
+  sign of the first clause turned in level.ts on disk alone, level-6-kiter alone, 2:44:50 AM to 2:48:02 AM: exit
+  1, 1 failed of 10, at that clause; level.ts put back by a copy, its hash 8a9d6680 before and after.
+- PASSED by floor reader 9 at 2:54:26 AM (51ae921372c749ca3c0000a6d11e675e3d5a28ba), three things named: the 20
+  other files of Land 2 not ridden on this level.ts; this record owed; the control's leave K1's to say.
+- PUSHED ONCE, ONE commit forward on the standing name agent/elites-one-head-tenth (push.fwd2.sh, md5
+  091d89b42c9d78c88b4c8d71724db167, the word alone, K1's line of 2:53:34 AM, in the gap after the weapons builder's
+  list), 3:36:17 AM to 3:36:20 AM, exit 0: the name read d831a0b19c52fd7cf928c7ea210394ff488ce5a3 at origin before,
+  read back 51ae921372c749ca3c0000a6d11e675e3d5a28ba; free 6,412 MB before and after.
+- THE LEAD'S el173 (2:55 AM): the head stays HELD OUT until three things are in: the push; the 20 other files of
+  tests/lands/la2 ridden on this level.ts (his ground, in my words: level.ts is the bed of every ride of that land
+  and 35 lines of it moved, so four files alone do not bring the head into a list); and this record.
+
+THE KNOT'S TREE RIDDEN ON MY SEAT (the weapons builder's lists; the texts and the class of a red are his). The lead's
+wb112 (4) asked the three lists and the one file at 1.00 ridden before the renewal on a seat K1 names. back.v1.sh
+(md5 4474c7eae0394bd745ed51653014b7aa), on K1's lines:
+- lay, 2:53:46 AM to 2:54:11 AM, exit 0: the seat laid two-tree from d831a0b1 to
+  1b6e1be244e302082a31b002402a8c14ea8d3536 (651 paths differ, 319 written, none lacking), status 0 lines.
+- list all, ONCE, 2:54:18 AM to 3:35:34 AM, exit 0, at a view of 0.75: 101 files, each alone, niced,
+  --fsModuleCache=false; the seven names void on that tree by the lead's wb112a (3) named and not ridden. 5,328
+  tests: 5,325 passed, 3 failed, 0 skipped; 98 files green, 3 RED, each told at once to the weapons builder, K1 and
+  floor reader 9, nothing cut, nothing mended, none classed by me:
+  (1) tests/scenes/level/show-stands.test.ts, 2:54:48 AM to 2:55:09 AM, 1 failed of 5: "the ride holds that many
+      stands that open on a shape with life left: expected 4 to be 6" (l.257). Why: UNKNOWN.
+  (2) tests/sim/weapons/steel_pulse_loop.test.ts, 3:17:51 AM to 3:33:41 AM (950 s; past 900 s said to K1 at 3:32:54
+      AM, not killed), 1 failed of 12: l.620, "expected 0 to be greater than 0" (no body of the hand's two rides of
+      LA2.10 stopped at the ring's wall); not a time limit (that test took 252.6 s). Its blob on the knot's tree is
+      main's own, eeca95966d60284685e322cbd7648c256f336f98. Why: UNKNOWN.
+  (3) tests/world/rider/lance.test.ts, 3:35:29 AM to 3:35:33 AM, 1 failed of 11: ENOENT of
+      assets-src/rider/keys/knight.png. MEASURED, a fault of MY SEAT and not of the tree: the tree holds the path
+      (blob 89bb186c4283795db0ba4f6e2e56ea80644c8eda, in my store), my sparse rules do not lay it. That one test
+      is NOT RIDDEN on my seat.
+  Free 6,412 MB at its end; the scratch folder 4,460 KB.
+- view, ONCE, 3:38:15 AM to 3:38:19 AM, exit 0: the ONE line of the row field_zoom_start in src/data/settings.json
+  (l.2812) turned on disk alone from 0.75 to 1, by the data builder's YES BY PATH (his five bounds; my ask sent
+  1:50 AM) and K1's line of 3:37:58 AM; tests/sim/weapons/unbroken_charge_clauses.test.ts alone at that view: 37 of
+  37; the file put back from HEAD's blob at the end: ddd3431b26526c368eff96c562504ef650b9426a before and after,
+  status 0 lines. No index, no commit, no other row; no test of the data, no stored ride and no sheet was made on
+  that state.
+- THE ONE PICTURE. The red (3) was my seat's: K1 named the file NOT RUN for the tree and gave the cure of the seat on
+  his own lines: pic.v2.sh (45 lines, md5 e6b2264df9b5fa7e8640839d641b0ad7; a first text that wrote the rules file
+  by hand he refused: "nothing is written into a store by hand"), ONCE, 3:46:23 AM to 3:46:30 AM: the ONE rule
+  /assets-src/rider/keys/knight.png by `git sparse-checkout add` (rules 34 to 35 lines, paths left out 66,732 to
+  66,731 of 81,128; the picture 522,215 bytes, hash 89bb186c as looked for; status 0 lines), then
+  tests/world/rider/lance.test.ts alone on the knot's tree, 3:46:25 AM to 3:46:29 AM: 11 of 11. So of the 101 on
+  that tree: 99 files green, 2 red. The rule stays on my seat.
+
+THE SEAT LAID HOME AND THE REST ON THE ONE HEAD (rest.v2.sh, 101 lines, md5 33eb9d35acd6fa36d6f31036a2786d7f, each
+word on K1's own line):
+- home, 3:46:47 AM to 3:47:24 AM, exit 0: two-tree from 1b6e1be2 to 51ae921372c749ca3c0000a6d11e675e3d5a28ba (651
+  paths differ, 470 written, none lacking); the index's tree d3bd52b536bf3817be22ff636c30814389aef310, status 0
+  lines, free 6,402 MB.
+- rest 1, ONCE, 3:48:16 AM to 4:13:15 AM, exit 0, NO RED: 76 files, each alone, niced, --fsModuleCache=false: 3,160
+  tests, 3,159 passed, 0 failed, 1 skipped (tests/sim/enemies/elites/glamour-pair.test.ts, one side of its
+  describe.runIf pair, rows l.872 and l.873 of tests/tools/skips.list.ts; standing). Of Land 2 on the new level.ts:
+  level-8-ride 9 of 9, level-9-kiter 9 of 9, level-9-ride 9 of 9, relic-stag-chase 2 of 2, relic-stag-left-behind 3
+  of 3, relic-stag-purse 2 of 2; tests/sim/boss/giant-death-land-rule-la6-la8.test.ts 10 of 10; the 69 files of
+  tests/sim/enemies/elites not ridden before on this head, all green. Lowest free disk 6,367 MB (my watch, 4:08 AM);
+  status 0 lines after.
+- again 1, ONCE, 4:14:02 AM to 4:42:01 AM, exit 0, NO RED: the 14 files of tests/lands/la2 not yet ridden on this
+  level.ts, each alone, niced, --fsModuleCache=false: 124 tests, 124 passed, 0 failed, 0 skipped:
+  antler-rush-chevrons 1, burst-sign 7, finds-app-save 3, level-1-kiter 13, level-1-ride 9, level-10-ride 11 (the
+  longest, 4:20:57 AM to 4:25:03 AM), level-2-kiter 9, level-2-ride 10, level-3-kiter 10, level-3-ride 12,
+  level-4-ride 10, level-5-kiter 9, level-5-ride 11, level-6-ride 9. Lowest free disk 6,367 MB (my watch; 6,383 MB
+  at each ride's end); status 0 lines after; HEAD 51ae9213 as before; the scratch folder 3,353 kB.
+- SO the lead's el173 (1) (b) is whole: the 20 other files of tests/lands/la2 (6 in rest 1, 14 in again 1) are
+  green on this level.ts, 158 tests of 158; no red came of them, nothing was turned.
+
+THE TWO PICKS OF THIS HEAD, each marked at the line it governs by a comment whose sentence opens with the word PICK
+(the lead's pr250; work/PICKS.md is not written by me):
+- PICK 1, tests/lands/la2/level.ts l.141, `endHeld`: a ride marked `ends` false is asked each of the three clauses
+  of the level's end whole where it ended before the cap, and nothing where it ran to the cap, said on the test's
+  own line. It rests on the lead's el172 (3) and (4); the cap and the kiter are the bed's own (tests/lands/la2/ride.ts
+  l.10, l.30: "a bound, not a figure of a rule"), so no line of the plan is of that rider's end before it. To undo:
+  `if (ends) it(holds, held, BED_MS)` for the body of `ended` in landLevel; endHeld, its title's words and
+  ends-form.test.ts go.
+- PICK 2, tests/lands/la2/level-7-kiter.test.ts l.61, the call `landLevel(SEVENTH, {}, 'kiter', false)`: the kiter's
+  ride of LA2.7 takes the mark. It rests on the lead's el172 (3): "level-7-kiter in the form with ends false: YES ON
+  TERMS", "THE CAP IS NOT RAISED". To undo: take the fourth word out of that call.
+Read by floor reader 9 against the plan and the lead's rulings: PASSED at 2:54:26 AM, no line against.
+
+THE ONE FACT OF el172 (5), only where a ride printed it: the fighter's Clear of LA2.7 on my head is on step 46177 of
+the cap of 72000 (the world's tick 45451), two rides: on d831a0b1 at 2:30 AM and on the commit's blobs at 2:42 AM.
+On main as it stands: UNKNOWN, no ride was made for it. The one stored line main's files hold of that ride is an
+old one, work/reports/land-2.md l.272 (the same blob on main and on my head; written 7:18 PM Dec 9, of one ride
+on that day's head, STATED there): "LA2.7        12.39 min", the ride's whole length to its end; at the step rate
+(sim_step_hz, read by name) that is 44,604 steps, and my head's ride is 12.83 min by its steps, 12.63 min by the
+world's tick: 1,573 or 847 steps over that old line. Which head since Dec 9 moved it: UNKNOWN. The kiter's line
+of the same table (l.273, 19.86 min, 71,496 steps) stands at 71939 steps on main today, so the rides of this
+level have moved since Dec 9 before my head. One line of this went to the riders builder (the lead's el172
+(5)); nothing is held for it.
+
+NOT RUN on 51ae9213 by me: the whole `npm test`, `npm run build`, any stored ride or judged sheet, any test outside
+my folders but the two my four heads brought with them (tests/lands/la8/judicator-ride.test.ts and
+tests/sim/contract/mark-aura-words.test.ts, ridden 1:35 AM to 1:38 AM on d831a0b1, not again after the
+commit). RIDDEN on it, each file alone: 94 files: the 4 of the commit's own rides (ends-form, level-7-kiter,
+level-6-kiter, level-7-ride), the 76 of rest 1, the 14 of again 1; that is all 24 of tests/lands/la2, the giant's
+file and 69 of the 81 of tests/sim/enemies/elites. The other 12 of that folder (the 12 of the list of 14 above)
+rode on d831a0b1, 1:38 AM to 1:40 AM, and not again: the commit turns four paths of tests/lands/la2 alone, and
+no test outside that folder reads a file of it (READ: a grep of the imports under tests/, all 4,588 files of it
+laid on my seat). tsc --noEmit and node tools/skips.mjs --check on the commit's blobs before it was made, not
+after (no file moved since). src/data/MANIFEST.json not moved.
+THE HEAD IS A MOVER by kind (the cure of O3067 under the elites, which moved the kiter's ride of LA2.7 from step
+71939 to the cap): the stored rides are the one renewal's, not mine.
+NOT WRITTEN by this head or this record: work/reports/land-2.md (the record of Land 2 says nothing yet of the
+clause turned; the lead's el173 (1) (c) asks the lines in this file, and I put them here alone); work/PICKS.md
+(the lead's at the landing).
+
 ## ELITES 159: el60's two heads, O3067, O2998, O3108, my parts of the ninth's whole test, O1738 (each of four rallies writes its own word of the aura's family), the reading of O158
 
 Written 10:35 PM, Dec 12, 2026, free disk 6,515 MB. This record is a commit of this ONE path over 33d3dc0e
