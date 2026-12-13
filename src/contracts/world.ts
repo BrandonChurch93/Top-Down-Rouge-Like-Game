@@ -40,8 +40,11 @@ export interface WorldFlags {
    * A body held: by a stun, or by a Freeze. On a DEAD body's item (kit/REQUESTS.md R105, the bodies'
    * builder's ask; the lead's mails of Dec 4, 2026, 9:28 AM, 11:07 AM and 1:09 PM MT): kept where the body
    * showed 'frozen' (src/sim/contract/types.ts, Enemy.shown) at the last tick the scene saw it alive, so
-   * that its painter plays the death in ice; a body that died free, one whose Freeze ended before its last
-   * living tick, and one a plain stun held carry no such bit when dead.
+   * that its painter CAN tell a death in the ice by it; a body that died free, one whose Freeze ended before
+   * its last living tick, and one a plain stun held carry no such bit when dead.
+   * AS BUILT (the lead's gp244 of Dec 13, 2026): no painter plays a death in the ice today; the ice leaves at
+   * the death's first step (src/world/bodies/regular.ts, frozenOf: "A dead body is not frozen."). A working
+   * look until the look sample.
    */
   readonly stunned: 2;
   readonly slowed: 4;

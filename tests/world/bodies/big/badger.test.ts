@@ -10,6 +10,7 @@ import { bombardierKit } from '../../../../src/sim/boss/bombardier';
 import { buildData } from '../../../../src/sim/contract/data';
 import { ticksOf } from '../../../../src/sim/contract/ticks';
 import { FLAG } from '../../../../src/world/index';
+import { GLASS } from '../../../../src/world/bodies/ice';
 import { drawnLengthL, edgeAndShadow } from '../../../../src/world/bodies/plan';
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
@@ -277,7 +278,11 @@ describe('the Powder-Badger\'s painter', () => {
     for (let now = T0; now < T0 + Math.ceil(clips.move.ticks); now++) expect(lay(item({ state: 'rest', stateSince: T0, until: T0 + 500, speed: 1 }), now)).toBe(4);
     for (let now = T0; now < T0 + clips.flinch.ticks; now++) expect(lay(item({ state: 'rest', stateSince: T0, until: T0 + 500, hitAt: T0 }), now)).toBe(4);
     for (let now = 0; now < times.deathHitstop + clips.deathKeys * times.deathKey; now++) expect(lay(item({ deadAt: 0 }), now)).toBe(4);
-    for (const name of asked) expect(held.has(name), name).toBe(true);
+    // TURNED on Dec 13, 2026 (row O3647, ./giants-in-ice.test.ts): beside his own frames the painter asks its book at
+    // every draw whether it holds the pieces of the painted ice (src/world/bodies/ice.ts, glassStands; so the
+    // bodies' painter of a regular asks it, src/world/bodies/regular.ts): they are the ice's part's, no key of his
+    const ofIce = (name: string): boolean => name.startsWith(`${GLASS.part}/`);
+    for (const name of asked) expect(held.has(name) || ofIce(name), name).toBe(true);
     const painted = part.frames.map((f) => f.name).filter((n) => !n.startsWith('edge-'));
     for (const k of painted) expect(asked.has(`${P}/${k}`), k).toBe(true);
   }, FILE_MS);

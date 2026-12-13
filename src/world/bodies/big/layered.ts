@@ -18,7 +18,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { settingNumber } from '../../../data/index';
 import { FLAG } from '../../index';
-import { noteBody } from '../ice';
+import { glassStands, holdEndAt, iceOverMark, iceTint, iceVeil, layIce, noteBody } from '../ice';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
@@ -271,11 +271,24 @@ export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (it
     }
     // the height alone takes the squash, about the feet; the lean turns the picture about the feet
     const tall = 1 + pose.squash, rot = pose.tilt * item.facing;
+    // HELD IN THE PAINTED ICE, HE STANDS IN IT, as bigPainter stands a body (./painter.ts, `within`, with its
+    // reasons and its reading of the bit; the lead's gp244 of Dec 13, 2026): the ice's half under him here, after
+    // his shadow, round the box of his body's own key; the veil and the ice's other half below. On a book that
+    // holds no piece of the ice nothing is laid here and the scene's `frozen` item lays the crystal whole.
+    // Before Dec 13, 2026 no ice was laid here (tests/world/bodies/big/giants-in-ice.test.ts). A working look
+    // until the look sample. To undo: `within` false.
+    const [cx, cy, w, h] = boxOf(f, item, scale, tall);
+    const stunned = (item.flags & FLAG.stunned) !== 0;
+    const within = stunned && item.deadAt === undefined && glassStands(frames);
+    const aft = item.facing < 0 ? 1 : -1;
+    const end = within ? holdEndAt(item.heldSince, item.heldUntil, now, (item.flags & FLAG.reduceMotion) !== 0) : null;
+    if (within) layIce(sink, cx, cy, w, h, item.id, alpha, 'under', frames, aft, end);
     const lays: { name: string; x: number; y: number; rot: number; tall: number; f: NonNullable<ReturnType<FrameBook>> }[] = [];
     const put = (name: string, x: number, y: number, r: number, high: number, shaped: boolean): void => {
       const g = frames(`${body.part}/${name}`);
       if (!g) return;
-      sink.picture(`${body.part}/${name}`, x, y, g.wL * scale * item.facing, g.hL * scale * high, r, WHITE, alpha, g.ax, g.ay);
+      // a key of his own shape that holds its dark edge is drawn, held in the painted ice, in the ice's colour (./painter.ts, inIce)
+      sink.picture(`${body.part}/${name}`, x, y, g.wL * scale * item.facing, g.hL * scale * high, r, shaped && within && g.baked === true ? iceTint() : WHITE, alpha, g.ax, g.ay);
       if (shaped) lays.push({ name, x, y, rot: r, tall: high, f: g });
     };
     put(laid.body, item.x, item.y, rot, tall, true);
@@ -309,10 +322,19 @@ export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (it
     }
     // the spray its death ends in, over the body, as bigPainter lays it (./painter.ts, deathSprayOf): about the body's own key
     if (spray) spray(item, sink, pose, f, scale, tall);
-    // A stunned body tells the box of the key it stands in (ice.ts, noteBody), as bigPainter does: the body's own key.
-    if ((item.flags & FLAG.stunned) !== 0) {
-      const [cx, cy, w, h] = boxOf(f, item, scale, tall);
-      noteBody(sink, item.id, cx, cy, w, h, alpha);
+    // He tells the box of the key he stands in (ice.ts, noteBody), as bigPainter does and with its reasons: the
+    // body's own key; stunned as before, `held`; on a book that holds the painted pieces free too, and `within`.
+    if (stunned || glassStands(frames)) noteBody(sink, item.id, cx, cy, w, h, alpha, stunned, glassStands(frames));
+    if (within) {
+      // the veil on his own shape, the body's and the weapon's as a hit lays them (above), then the ice's other
+      // half: as bigPainter lays both (./painter.ts, with its PICK of where the veil lies)
+      const overMark = glassStands(frames) && iceOverMark(sink, frames, cx, cy, w, h, item.id);
+      const veil = iceVeil(frames, overMark);
+      for (const p of lays) {
+        if (p.f.baked !== true) layShape(sink, frames, body.part, p.name, p.f, (g) => [g.wL * scale * item.facing, g.hL * scale * p.tall], p.x, p.y, p.rot, veil.rgb, veil.alpha * alpha);
+        else if (overMark) sink.picture(`${body.part}/${p.name}`, p.x, p.y, p.f.wL * scale * item.facing, p.f.hL * scale * p.tall, p.rot, iceTint(), veil.alpha * alpha, p.f.ax, p.f.ay, true);
+      }
+      layIce(sink, cx, cy, w, h, item.id, alpha, 'over', frames, aft, end);
     }
   };
   // what the body lays over its own item (LayeredBody.over): made once here, asked after the body's own pictures

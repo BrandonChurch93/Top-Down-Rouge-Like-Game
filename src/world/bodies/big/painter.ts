@@ -9,7 +9,7 @@ import { settingNumber } from '../../../data/index';
 // which the door reads after this folder, and the built page then stops at its start (tests/world/bodies/big/ring.test.ts)
 import { bigDeathSpray } from '../../effects/big';
 import { FLAG } from '../../index';
-import { noteBody } from '../ice';
+import { glassStands, holdEndAt, iceOverMark, iceTint, iceVeil, layIce, noteBody } from '../ice';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
@@ -118,6 +118,55 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     if (shadow) {
       sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * body.shadowShare * scale, shadow.hL * body.shadowShare * scale, 0, look.shadowRgb, look.shadowAlpha * alpha, shadow.ax, shadow.ay);
     }
+    // the height alone takes the squash, about the feet; the lean turns the picture about the feet
+    const tall = 1 + pose.squash, rot = pose.tilt * item.facing;
+    const ease = pose.ease, under = ease ? frames(`${body.part}/${ease.frame}`) : undefined;
+    // A second layer over the first (BigPose.over): hung on the same feet and moved down the picture's own space,
+    // so squashed and leaned about the feet with the key under it.
+    const over = pose.over, top = over ? frames(`${body.part}/${over.frame}`) : undefined;
+    const down = over ? over.dy * scale * tall : 0;
+    // THE BOX OF THE KEY IT STANDS IN (boxOf, below), which the ice is laid round and which is told at the end
+    let [cx, cy, w, h] = boxOf(f, item, scale, tall);
+    if (over && top) {
+      // two layers: the one box that holds both keys
+      const [ux, uy, uw, uh] = boxOf(top, item, scale, tall);
+      const x0 = Math.min(cx - w / 2, ux - uw / 2), x1 = Math.max(cx + w / 2, ux + uw / 2);
+      const y0 = Math.min(cy - h / 2, uy + down - uh / 2), y1 = Math.max(cy + h / 2, uy + down + uh / 2);
+      [cx, cy, w, h] = [(x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0];
+    }
+    if (ease && under) {
+      // through an ease: the one box that holds the key before and this pose's key
+      const [ux, uy, uw, uh] = boxOf(under, item, scale, 1 + ease.squash);
+      const x0 = Math.min(cx - w / 2, ux - uw / 2), x1 = Math.max(cx + w / 2, ux + uw / 2);
+      const y0 = Math.min(cy - h / 2, uy - uh / 2), y1 = Math.max(cy + h / 2, uy + uh / 2);
+      [cx, cy, w, h] = [(x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0];
+    }
+    // HELD IN THE PAINTED ICE, IT STANDS IN IT (../ice.ts l.22 to l.30: "a cluster BEHIND the body, seen through; the
+    // body under the pale wash of its own shape (the veil, on every held body); one or two thin panes before its
+    // sides, never over the face; an uneven row of three shards before its feet"; the lead's gp244 of Dec 13, 2026:
+    // "the painted ice laid whole over a giant or a boss, cluster before him and no veil, stands against a written
+    // ruling"), as the bodies' painter stands a regular (../regular.ts, `within`) and ./elite.ts a named elite:
+    // the ice's half under it here, after its shadow and under all that is its own; then the veil and the ice's
+    // other half, below. Round the box of the key it stands in, the first pane on the side its back is on, and in
+    // a long hold's last ordinary Freeze's length as its telling says (ice.ts, holdEndAt: the item's `heldSince`
+    // and `heldUntil`, and its bit of Reduce Motion).
+    // HELD: the bit of a stun on a living body's item. No rule but the weapons' Freeze writes a hold on a giant
+    // or a boss (READ on Dec 13, 2026: Enemy.stunUntil is written by the two Freezes of src/sim/weapons/frame.ts
+    // and, beside them, on a HELPER alone, src/sim/boss/lords/frame.ts, cutHelper, and src/sim/boss/
+    // bombardier-la4.ts; no body drawn here is of that form; a Wall Stun is a phase of the fight and writes none),
+    // as the bodies' painter reads the bit of every form but a helper's (../regular.ts, frozenOf: "A dead body is
+    // not frozen.").
+    // THE ICE OF CODE STAYS (gp244: "The code ice stays as ice.ts l.20 writes it (a body with no rim wears the whole
+    // crystal)"): on a book that holds no piece of the ice nothing is laid here, and the scene's `frozen` item
+    // right after the body lays the crystal whole round the box told below.
+    // Before Dec 13, 2026 no ice was laid here on either book: the scene's item laid the painted pieces WHOLE over
+    // the body, the cluster before it and no veil on it (tests/world/bodies/big/giants-in-ice.test.ts).
+    // A working look until the look sample. To undo: `within` false.
+    const stunned = (item.flags & FLAG.stunned) !== 0;
+    const within = stunned && item.deadAt === undefined && glassStands(frames);
+    const aft = item.facing < 0 ? 1 : -1;
+    const end = within ? holdEndAt(item.heldSince, item.heldUntil, now, (item.flags & FLAG.reduceMotion) !== 0) : null;
+    if (within) layIce(sink, cx, cy, w, h, item.id, alpha, 'under', frames, aft, end);
     if (back) back(item, sink, pose, scale, alpha);
     // THE EASE OUT OF THE OPENING'S KEY (BigPose.ease; ./big.ts, BigClips.openEase): the key before and its edge
     // WHOLE beneath, as it was last drawn, so that the body stays solid and no ground shows through it; this
@@ -125,7 +174,6 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     // the pose's key whole, as built. It reads no word of the player's Flashing and no bit of Reduce Motion: an
     // ease of colour is neither a flash nor a motion (game-plan/GAME-PLAN-settings.md l.36 and its section 2,
     // whose calm forms are themselves fades; game-plan/ENEMIES-animation.md l.102: "Body keys ... still play").
-    const ease = pose.ease, under = ease ? frames(`${body.part}/${ease.frame}`) : undefined;
     if (ease && under) {
       const was = 1 + ease.squash, turned = ease.tilt * item.facing;
       sink.picture(`${body.part}/${ease.frame}`, item.x, item.y, under.wL * scale * item.facing, under.hL * scale * was, turned, WHITE, alpha, under.ax, under.ay);
@@ -133,18 +181,18 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
       if (rim) sink.picture(`${body.part}/edge-${ease.frame}`, item.x, item.y, rim.wL * scale * item.facing, rim.hL * scale * was, turned, WHITE, alpha, rim.ax, rim.ay);
     }
     const own = ease && under ? alpha * ease.grown : alpha;
-    // the height alone takes the squash, about the feet; the lean turns the picture about the feet
-    const tall = 1 + pose.squash, rot = pose.tilt * item.facing;
-    sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, own, f.ax, f.ay);
+    // A KEY THAT HOLDS ITS DARK EDGE is drawn, held in the painted ice, in the ice's colour and wears no veil
+    // (../regular.ts, THE VEIL OF A BAKED BODY, the lead's ruling of Dec 6, 2026, 6:58 AM MT: "the veil laid so that
+    // the edge stays dark"; FrameFacts.baked, the sheets' word of the frame). No part drawn here is baked on Dec
+    // 13, 2026; one baked later keeps its edge.
+    const inIce = (g: { readonly baked?: boolean }): number => (within && g.baked === true ? iceTint() : WHITE);
+    sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, inIce(f), own, f.ax, f.ay);
     const edge = frames(`${body.part}/edge-${pose.frame}`);
     if (edge) sink.picture(`${body.part}/edge-${pose.frame}`, item.x, item.y, edge.wL * scale * item.facing, edge.hL * scale * tall, rot, WHITE, own, edge.ax, edge.ay);
-    // A second layer over the first (BigPose.over): its key and its dark edge, hung on the same feet and moved
-    // down the picture's own space, so squashed and leaned about the feet with the key under it.
-    const over = pose.over, top = over ? frames(`${body.part}/${over.frame}`) : undefined;
-    const down = over ? over.dy * scale * tall : 0;
+    // The second layer over the first (BigPose.over, above): its key and its dark edge.
     const ox = item.x - down * Math.sin(pose.tilt) * item.facing, oy = item.y + down * Math.cos(pose.tilt);
     if (over && top) {
-      sink.picture(`${body.part}/${over.frame}`, ox, oy, top.wL * scale * item.facing, top.hL * scale * tall, rot, WHITE, alpha, top.ax, top.ay);
+      sink.picture(`${body.part}/${over.frame}`, ox, oy, top.wL * scale * item.facing, top.hL * scale * tall, rot, inIce(top), alpha, top.ax, top.ay);
       const rim = frames(`${body.part}/edge-${over.frame}`);
       if (rim) sink.picture(`${body.part}/edge-${over.frame}`, ox, oy, rim.wL * scale * item.facing, rim.hL * scale * tall, rot, WHITE, alpha, rim.ax, rim.ay);
     }
@@ -170,26 +218,35 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     if (front) front(item, sink, pose, scale, alpha);
     // the spray its death ends in (deathSprayOf below), over the body
     if (spray) spray(item, sink, pose, f, scale, tall);
-    // A stunned body tells the box of the key it stands in (src/world/bodies/ice.ts, noteBody), so that the
-    // scene's `frozen` item right after it lays the ice block round the body as drawn, not round its disc. No
-    // ice is laid here: a stunned boss or elite is not always frozen (the Wall Stun), and the scene knows.
-    if ((item.flags & FLAG.stunned) !== 0) {
-      let [cx, cy, w, h] = boxOf(f, item, scale, tall);
+    // IT TELLS THE BOX OF THE KEY IT STANDS IN (src/world/bodies/ice.ts, noteBody). Stunned, as before, `held`:
+    // the scene's `frozen` item right after it finds the body it is of, and lays the ice of code whole round this
+    // box where none was laid here. On a book that holds the painted pieces, FREE too and `within` (this painter
+    // stands a held body IN its ice): the scene's `thawed` item (ice.ts, thawMarkOf) lays the thaw round this box
+    // and, under Reduce Motion, fades the half that stood over the body alone (noteBody: "what stood behind the
+    // body would step before it"); a body told free is to the `frozen` item as one no painter told of.
+    // On a book of code a free body tells nothing, as before Dec 13, 2026: its thaw falls round the disc of the
+    // item (ice.ts, thawMarkOf, the bodies builder's PICK, "a body whose painter tells a held body alone"; the
+    // thaw under the ice of code is not this seat's to move: floor reader 2, Dec 13, 2026, 7:31 AM MT).
+    if (stunned || glassStands(frames)) noteBody(sink, item.id, cx, cy, w, h, alpha, stunned, glassStands(frames));
+    if (within) {
+      // The veil on its own shape: the shape of every key it shows, as a hit lays it (above), at the wash's
+      // strength, whole over a danger mark where the cluster gives way (ice.ts, iceVeil, iceOverMark). A key that
+      // holds its edge wears the ice's colour in the veil's place (above) and, over a danger mark alone, is laid
+      // once more there, added (../regular.ts, THE FIFTH WAY). An ease is a dead body's (./big.ts, BigPose.ease)
+      // and a dead body wears no ice: no key before is shown here.
+      // PICK (ice.ts names "the body under the pale wash of its own shape"; no line says where the wash lies
+      // against what a body carries): the veil is laid after all that is the body's own, what it holds before
+      // it too, and on the shape of its keys alone; what it carries behind or before it (BigBody.behind, before)
+      // wears none and stands under the panes with it. To undo: the veil before `front`.
+      const overMark = glassStands(frames) && iceOverMark(sink, frames, cx, cy, w, h, item.id);
+      const veil = iceVeil(frames, overMark);
+      if (f.baked !== true) layShape(sink, frames, body.part, pose.frame, f, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], item.x, item.y, rot, veil.rgb, veil.alpha * own);
+      else if (overMark) sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, iceTint(), veil.alpha * own, f.ax, f.ay, true);
       if (over && top) {
-        // two layers: the one box that holds both keys
-        const [ux, uy, uw, uh] = boxOf(top, item, scale, tall);
-        const x0 = Math.min(cx - w / 2, ux - uw / 2), x1 = Math.max(cx + w / 2, ux + uw / 2);
-        const y0 = Math.min(cy - h / 2, uy + down - uh / 2), y1 = Math.max(cy + h / 2, uy + down + uh / 2);
-        [cx, cy, w, h] = [(x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0];
+        if (top.baked !== true) layShape(sink, frames, body.part, over.frame, top, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], ox, oy, rot, veil.rgb, veil.alpha * alpha);
+        else if (overMark) sink.picture(`${body.part}/${over.frame}`, ox, oy, top.wL * scale * item.facing, top.hL * scale * tall, rot, iceTint(), veil.alpha * alpha, top.ax, top.ay, true);
       }
-      if (ease && under) {
-        // through an ease: the one box that holds the key before and this pose's key
-        const [ux, uy, uw, uh] = boxOf(under, item, scale, 1 + ease.squash);
-        const x0 = Math.min(cx - w / 2, ux - uw / 2), x1 = Math.max(cx + w / 2, ux + uw / 2);
-        const y0 = Math.min(cy - h / 2, uy - uh / 2), y1 = Math.max(cy + h / 2, uy + uh / 2);
-        [cx, cy, w, h] = [(x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0];
-      }
-      noteBody(sink, item.id, cx, cy, w, h, alpha);
+      layIce(sink, cx, cy, w, h, item.id, alpha, 'over', frames, aft, end);
     }
   };
 }

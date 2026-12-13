@@ -21,8 +21,16 @@
 // the screen's clock in ./big.ts: 22 failed (the 21 giants and the Ogre, the freeze); the same in ./badger.ts,
 // ./warchief.ts and ./fox.ts: 3 failed (those three); the same in layeredPoseAt of ./layered.ts: 1 failed (the
 // Quarrelmaster).
-// Needs no picture and no pack: a book of the test's own answers every frame. Every tick is read by name from the
-// body's clips; a number typed here is the test's own asking, no number of the game.
+// Needs no picture and no pack: a book of the test's own answers every frame of a body. Every tick is read by name
+// from the body's clips; a number typed here is the test's own asking, no number of the game.
+// TURNED on Dec 13, 2026 (row O3647, ./giants-in-ice.test.ts): the book answers NO PIECE OF THE PAINTED ICE. Since
+// that day a LIVING giant or boss held on a book that holds the ice's pieces is laid IN the painted ice (the ice's
+// half under it, the veil on its shape, the half over it) and a dead one wears none (the lead's gp244: "the ice
+// leaves at the deaths first step"; asked by giants-in-ice.test.ts, its case (6)). On the book that answered every
+// name, the pieces' too, clause (2) read red at all 26 bodies, 7:56:53 AM MT (MEASURED; its cause READ in
+// ./painter.ts and ./layered.ts, not measured apart: the ice and the veil of the living one). It asks the body's
+// own key, recoil and flinch: on this book the painter lays no ice of either body (the ice of code is the scene's
+// item's), as on every book before that day, and the clause asks what it asked.
 import { describe, expect, it } from 'vitest';
 import type { FrameBook, FrameFacts } from '../../../../src/world/bodies/regular';
 import { LINES } from '../../../../src/world/bodies/big/index';
@@ -39,11 +47,12 @@ import { quarrelmasterBody } from '../../../../src/world/bodies/big/quarrelmaste
 import { STANDARD_PART } from '../../../../src/world/bodies/big/standard';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
 import { FLAG } from '../../../../src/world/index';
+import { GLASS } from '../../../../src/world/bodies/ice';
 import type { BigClips } from '../../../../src/world/bodies/big/big';
 
-/** A frame of the test: every picture of every part, and the shadow, answer it. */
+/** A frame of the test: every picture of every part, and the shadow, answer it; no piece of the painted ice does (the head of this file, TURNED). */
 const FACTS: FrameFacts = { wL: 2, hL: 3, ax: 0.5, ay: 0.875 };
-const book: FrameBook = () => FACTS;
+const book: FrameBook = (name) => (name.startsWith(`${GLASS.part}/`) ? null : FACTS);
 
 /** What the rules held a body in when it was felled: the words its item said of a state, with the ticks the state lasts and how far in it was. */
 interface Held { readonly name: string; readonly state: string | undefined; readonly card: string | undefined; readonly ticks: number; readonly into: number; readonly bits: number }

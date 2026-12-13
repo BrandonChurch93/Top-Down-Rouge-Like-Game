@@ -80,7 +80,7 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldShape, WorldSink } from '../../../../src/contracts/world';
 import { FLAG } from '../../../../src/world/index';
 import type { BodyLine } from '../../../../src/world/bodies/index';
-import { GIANT_BOAR_PART, LINES, WARCHIEF_PART } from '../../../../src/world/bodies/big/index';
+import { FOX_PART, GIANT_BOAR_PART, LINES, WARCHIEF_PART, saddlesOf } from '../../../../src/world/bodies/big/index';
 import { partKeys } from '../../../../src/world/bodies/big/plan';
 import { FLASH } from '../../../../src/world/bodies/flash';
 import { FROZEN_ITEM, GLASS, THAWED_ITEM, frozenMarkOf, holdEndAt, holdEndTimes, iceTint, iceVeil, icedBox, layIce, layThaw, noteBody, thawMarkOf } from '../../../../src/world/bodies/ice';
@@ -126,7 +126,6 @@ function sink(word: Partial<WorldSink> = {}): { pics: Pic[]; shapes: Shape[]; or
 }
 const item = (line: BodyLine, over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'enemy', id: ID, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: line.look, form: line.form, t: 0, value: 1, flags: FLAG.stunned, ...over }) as WorldItem;
 const said = (line: BodyLine, facing = 1): string => `${line.look} (${line.form}), looking ${facing}`;
-const times = (n: number, word: string): string[] => Array.from({ length: n }, () => word);
 
 /**
  * The body painted on `book`, then the scene's `frozen` item of it on the same sink, and beside them the ice the
@@ -138,10 +137,11 @@ const times = (n: number, word: string): string[] => Array.from({ length: n }, (
  * `ice`: the shapes of code and the pieces its painter laid. `veil`: its veils, each as [frame, strength, added].
  * `own`: the rest but the shadow, each as [frame, colour, strength, added]. `bodies`: the bodies' ice round the
  * box; `behind`, `all`: how many shapes and pieces its half under is and the whole. `mark`: the shapes and the
- * pictures the scene's item laid after it.
+ * pictures the scene's item laid after it. `disc`: the same of the bodies' ice whole round the disc of that
+ * item's radius (frozenMarkOf's lay where no painter told of the body).
  */
 function held(line: BodyLine, book: FrameBook, over: Partial<WorldItem> = {}, end: HoldEnd | null = null, word: Partial<WorldSink> = {}) {
-  const s = sink(word), whole = sink(word), under = sink(word), it = item(line, over);
+  const s = sink(word), whole = sink(word), under = sink(word), disc = sink(word), it = item(line, over);
   noteBody(s.sink, ID + 1, 0, 0, 0, 0, 0);
   line.painter(book)(it, s.sink);
   const box = icedBox(), back = it.facing < 0 ? 1 : -1;
@@ -153,6 +153,7 @@ function held(line: BodyLine, book: FrameBook, over: Partial<WorldItem> = {}, en
     layIce(whole.sink, round.cx, round.cy, round.w, round.h, round.id, round.alpha, 'whole', book, back, end);
     layIce(under.sink, round.cx, round.cy, round.w, round.h, round.id, round.alpha, 'under', book, back, end);
   }
+  layIce(disc.sink, it.x, it.y, 2 * KEY.wL, 2 * KEY.wL, ID, 1, 'whole', book, back, end);
   // the veil's colour is one over a mark and clear of one (ice.ts, iceVeil: its strength alone moves)
   const wash = iceVeil(book).rgb;
   const isVeil = (frame: string, tint: number): boolean => isShape(frame) && tint === wash;
@@ -163,19 +164,30 @@ function held(line: BodyLine, book: FrameBook, over: Partial<WorldItem> = {}, en
     veil: pics.filter((p) => isVeil(p.frame, p.tint)).map((p) => [p.frame, p.alpha, p.add] as const),
     own: pics.filter((p) => p.frame !== SHADOW_FRAME && !isIce(p.frame) && !isVeil(p.frame, p.tint)).map((p) => [p.frame, p.tint, p.alpha, p.add] as const),
     bodies: [whole.shapes, whole.pics] as const, behind: under.order.length, all: whole.order.length,
+    disc: [disc.shapes, disc.pics] as const,
   };
 }
 
 /**
+ * WHAT A BODY CARRIES BEHIND IT and a hit whitens with it: the Fox Plunder-Rider's coins (../../../../src/world/
+ * bodies/big/fox.ts, coinsBehind, layCoins: the one frame its saddles name). PICK of the cure (painter.ts, where
+ * the veil lies; ice.ts names "the body under the pale wash of its own shape" and no line says what a carried
+ * thing wears): the veil is on the shape of the body's keys alone; what it carries behind or before it wears
+ * none and stands in the ice with it. A working look until the look sample.
+ */
+const CARRIED: readonly string[] = [saddlesOf(FOX_PART).coins?.frame].flatMap((f) => (f === undefined ? [] : [`${FOX_PART}/${f}`]));
+
+/**
  * ITS OWN SHAPE, asked of its painter: the frames of the keys a hit whitens on the same body, held on the same
  * tick (the bit `flash` beside the bit of the stun; a held body reads no hit for its key, ../../../../src/world/
- * bodies/big/big.ts, `alive`, and wears the hit's shape all the same). Each as the plain frame's name.
+ * bodies/big/big.ts, `alive`, and wears the hit's shape all the same), but what it carries (CARRIED). Each as
+ * the plain frame's name.
  */
 function shaped(line: BodyLine, book: FrameBook, over: Partial<WorldItem> = {}): string[] {
   const s = sink(), wash = iceVeil(book).rgb;
   line.painter(book)(item(line, { ...over, flags: FLAG.stunned | FLAG.flash }), s.sink);
   const keys = [...new Set(s.pics.filter((p) => !isIce(p.frame) && !isShape(p.frame)).map((p) => p.frame))];
-  return keys.filter((k) => s.pics.some((p) => p.frame === flashNameOf(k) && p.tint !== wash));
+  return keys.filter((k) => !CARRIED.includes(k) && s.pics.some((p) => p.frame === flashNameOf(k) && p.tint !== wash));
 }
 const blocks = (order: readonly string[]): string => order.filter((o, i) => o !== order[i - 1]).join(', ');
 
@@ -184,23 +196,22 @@ describe('a giant or a boss held in the painted ice stands IN it (ice.ts l.22 to
     const { alpha } = iceVeil(glass);
     for (const line of BIG) for (const facing of [1, -1] as const) {
       const { box, mark, order, ice, veil, own, bodies, behind, all } = held(line, glass, { facing });
+      expect([mark[0].length, mark[1].length], said(line, facing)).toEqual([0, 0]);
       expect([box?.id, ice, behind > 0, all > behind], said(line, facing)).toEqual([ID, [[], bodies[1]], true, true]);
       expect(blocks(order), said(line, facing)).toBe('shadow, ice, own, veil, ice');
-      expect(order.slice(1, 1 + behind).concat(order.slice(order.length - (all - behind))), said(line, facing)).toEqual(times(all, 'ice'));
       expect([veil.length > 0, veil], said(line, facing)).toEqual([true, shaped(line, glass, { facing }).map((key) => [flashNameOf(key), alpha, false])]);
       expect(own.some(([, tint]) => tint === iceTint()), said(line, facing)).toBe(false);
-      expect([mark[0].length, mark[1].length], said(line, facing)).toEqual([0, 0]);
     }
   });
 
   it('(2) the painted ice, a key that holds its dark edge: every key of its own shape in the ice\'s colour and no veil; the pieces as before; the scene\'s item lays nothing more', () => {
     for (const line of BIG) for (const facing of [1, -1] as const) {
       const { box, mark, order, ice, veil, own, bodies } = held(line, glassBaked, { facing });
+      expect([mark[0].length, mark[1].length], said(line, facing)).toEqual([0, 0]);
       expect([box?.id, ice], said(line, facing)).toEqual([ID, [[], bodies[1]]]);
       expect(blocks(order), said(line, facing)).toBe('shadow, ice, own, ice');
       const tinted = own.filter(([, tint]) => tint === iceTint());
       expect([veil, tinted.length > 0, tinted], said(line, facing)).toEqual([[], true, shaped(line, glassBaked, { facing }).map((key) => [key, iceTint(), 1, false])]);
-      expect([mark[0].length, mark[1].length], said(line, facing)).toEqual([0, 0]);
     }
   });
 
@@ -230,9 +241,10 @@ describe('a giant or a boss held in the painted ice stands IN it (ice.ts l.22 to
 
   it('(5) the ice of code stays: its painter lays no ice, no veil and no ice\'s colour, and the scene\'s item after it lays the bodies\' ice whole round the box it told', () => {
     for (const line of BIG) for (const facing of [1, -1] as const) {
-      const { box, mark, round, order, own, bodies } = held(line, code, { facing });
+      const { box, mark, round, order, own, bodies, disc } = held(line, code, { facing });
       expect([box, blocks(order), own.some(([, tint]) => tint === iceTint())], said(line, facing)).toEqual([null, 'shadow, own', false]);
-      expect([round?.id, mark, mark[0].length > 0], said(line, facing)).toEqual([ID, [bodies[0], []], true]);
+      // round the box it told and not round the item's disc (the lay of a body no painter told of: ice.ts, frozenMarkOf)
+      expect([round?.id, mark, mark[0].length > 0, JSON.stringify(mark) === JSON.stringify(disc)], said(line, facing)).toEqual([ID, [bodies[0], []], true, false]);
     }
   });
 

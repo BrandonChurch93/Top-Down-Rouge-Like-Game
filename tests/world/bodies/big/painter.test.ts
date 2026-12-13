@@ -142,7 +142,12 @@ describe('the painter of a big painted body', () => {
     expect(hitAt(undefined, T + tint.ticks + 1)).toMatchObject({ tint: hitPulseRgb() });
   });
 
-  it('lays no ice itself and tells a stunned body\'s box, so that the scene\'s frozen item lays the ice round the body as drawn', () => {
+  it('on a book that holds no piece of the painted ice it lays no ice itself and tells a stunned body\'s box, so that the scene\'s frozen item lays the ice round the body as drawn', () => {
+    // THE ICE OF CODE (ice.ts l.20: a body with no rim wears the whole crystal). Since Dec 13, 2026 the painter
+    // stands a held body IN the painted ice where its book holds the pieces (./giants-in-ice.test.ts, row O3647);
+    // the books of this file answer every name, the pieces' too, so this case reads them through a book that
+    // holds none: as built before that day, and as the game is on a pack without the pieces.
+    const noIce = (book: FrameBook): FrameBook => (name) => (name.startsWith(`${iceModule.GLASS.part}/`) ? null : book(name));
     type Shape = { shape: string; x: number; y: number; sx: number; sy: number };
     type Laid = { cx: number; cy: number; w: number };
     // Where the ice lies, not the shapes of its look: the bodies' own word of the box the ice was laid round
@@ -160,7 +165,7 @@ describe('the painter of a big painted body', () => {
       const s = sink(9), shapes: Shape[] = [];
       const it9 = item({ id, size: body.radiusL, flags });
       // the painter's own sink throws at any shape: a painted body lays none, stunned or not
-      bigPainter(body, every)(it9, s.sink);
+      bigPainter(body, noIce(every))(it9, s.sink);
       frozenMark({ ...it9, kind: 'status', look: 'frozen', form: '' } as unknown as WorldItem, { ...s.sink, add: (shape: string, x: number, y: number, sx: number, sy: number) => { shapes.push({ shape, x, y, sx, sy }); } } as WorldSink);
       expect(shapes.length).toBeGreaterThan(0);
       return { ice: laidOf(shapes), key: s.laid[1]! };
@@ -175,7 +180,7 @@ describe('the painter of a big painted body', () => {
     const side = (facing: 1 | -1) => {
       const s = sink(9), shapes: Shape[] = [];
       const it9 = item({ id: 43, size: body.radiusL, flags: FLAG.stunned, facing });
-      bigPainter(body, off)(it9, s.sink);
+      bigPainter(body, noIce(off))(it9, s.sink);
       frozenMark({ ...it9, kind: 'status', look: 'frozen', form: '' } as unknown as WorldItem, { ...s.sink, add: (shape: string, x: number, y: number, sx: number, sy: number) => { shapes.push({ shape, x, y, sx, sy }); } } as WorldSink);
       return laidOf(shapes).cx;
     };
@@ -219,12 +224,15 @@ describe('the painter of a big painted body', () => {
       paint(item({ state, until: 130, card, flags: FLAG.flash, hitAt: now % 2 ? 0 : undefined }), s.sink);
       expect(s.laid.length, `${state} at ${now}`).toBe(4);
     }
-    // alive it asks only for frames its part holds
-    for (const name of asked) expect(held.has(name), name).toBe(true);
+    // alive it asks only for frames its part holds and, since Dec 13, 2026 (row O3647), for the pieces of the painted
+    // ice: whether its book holds them is asked at every draw (src/world/bodies/ice.ts, glassStands; so the bodies'
+    // painter of a regular asks it, src/world/bodies/regular.ts), and they are the ice's part's, no key of this body
+    const ofIce = (name: string): boolean => name.startsWith(`${iceModule.GLASS.part}/`);
+    for (const name of asked) expect(held.has(name) || ofIce(name), name).toBe(true);
     for (let now = 0; now < 60; now++) { const s = worded(now); paint(item({ deadAt: 0, flags: FLAG.flash }), s.sink); expect(s.laid.length).toBe(4); }
     // dead, beside its own: the pieces of the spray its death ends in, which are the effects' part's and are asked
     // of the book by the effects' own painter (./death-spray.test.ts; this book holds none, so none is laid here)
-    const beside = [...asked].filter((name) => !held.has(name));
+    const beside = [...asked].filter((name) => !held.has(name) && !ofIce(name));
     expect(beside.length).toBeGreaterThan(0);
     for (const name of beside) expect(name.startsWith(`${SPRAY_PART}/`), name).toBe(true);
     // and every painted key is one a state shows
