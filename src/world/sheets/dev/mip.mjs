@@ -3,7 +3,7 @@
 // boss's camera zooms out (`boss_camera_max_zoom_out` of src/data, read by the page). For each of the four,
 // STEPS pictures of the same tick with the draw's alpha stepping from 0 toward 1: the bodies move by parts
 // of a pixel between two pictures. mip.py takes the numbers and lays the proof sheet.
-//   node src/world/sheets/dev/mip.mjs [--base /assets/] [--packs common,la1] [--seed 20261202] [--at 30] [--out pipeline/art/proof]
+//   node src/world/sheets/dev/mip.mjs [--base /assets/] [--packs common,la1] [--seed 20261202] [--at 30] [--out out/work/sheets/proof]
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
@@ -13,7 +13,8 @@ import { launch, pngBytes } from '../../../../tools/browser.mjs';
 const a = args();
 const cfg = config();
 const { width, height } = cfg.windows.wide;
-const OUT = typeof a.out === 'string' ? a.out : 'pipeline/art/proof';
+// no folder typed: under out/work/ (git leaves it out); the committed proofs are made again only by a typed `--out pipeline/art/proof`
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/sheets/proof';
 const WORK = 'out/work/sheets/mip';
 const seed = typeof a.seed === 'string' ? Number(a.seed) : 20261202;
 const second = typeof a.at === 'string' ? Number(a.at) : 30;

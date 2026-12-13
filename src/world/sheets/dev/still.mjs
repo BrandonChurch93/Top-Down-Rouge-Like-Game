@@ -1,6 +1,6 @@
 // The proof of the sheets: the test pack (pipeline/art/test-part, pictures made by code) packed and drawn
 // through the register of src/world/ on the sheets' dev page, at the four windows of config/showcase.json.
-//   node src/world/sheets/dev/still.mjs                the stills into pipeline/art/proof/, the facts beside them: the
+//   node src/world/sheets/dev/still.mjs                the stills into out/work/sheets/proof/, the facts beside them: the
 //                                                      sheets' own page, and the REAL level (level.html: the scene of the
 //                                                      build on a run of the real rules) with the test pack entered
 //   --seed 20261202 --at 30                            the run's seed and the second of its clock the level is stilled at
@@ -21,7 +21,8 @@ const names = typeof a.windows === 'string' ? a.windows.split(',') : Object.keys
 for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`sheets still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
 const format = a.format === 'png' ? 'png' : 'webp';
 const PACK_OUT = 'out/work/pack-test';
-const OUT = typeof a.out === 'string' ? a.out : 'pipeline/art/proof';
+// no folder typed: under out/work/ (git leaves it out); the committed proofs are made again only by a typed `--out pipeline/art/proof`
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/sheets/proof';
 const PAGE = '/src/world/sheets/dev/index.html';
 const LEVEL = '/src/world/sheets/dev/level.html';
 const seed = typeof a.seed === 'string' ? Number(a.seed) : 20261202;

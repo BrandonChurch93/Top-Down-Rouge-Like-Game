@@ -4,7 +4,7 @@
 // packer: with no word, with "repeat": true, "x" and "y". The real loader loads the pack on a page, each frame
 // is laid once, larger than its pixels, and axis.py reads the outermost drawn pixels of its four sides from
 // the still: a side that repeats carries the far side's colour, a side that is held does not.
-//   node src/world/sheets/dev/axis.mjs            the look into pipeline/art/proof/ (a proof sheet, JPEG of quality 92)
+//   node src/world/sheets/dev/axis.mjs            the look into out/work/sheets/proof/ (a proof sheet, JPEG of quality 92)
 //   --times 6 --out <dir>
 //   --glass       a SEE-THROUGH run (the floors' ask of Dec 4, 2026, 2:40 AM MT): the picture's top half is
 //                 half see-through paint, its bottom half clear; packed alone with no word, "x" and "y" in a
@@ -21,7 +21,8 @@ import { buildAll, writeAll } from '../../../../pipeline/art/pack.mjs';
 import { encodePng } from '../../../../pipeline/art/lib/png.mjs';
 
 const a = args();
-const OUT = typeof a.out === 'string' ? a.out : 'pipeline/art/proof';
+// no folder typed: under out/work/ (git leaves it out); the committed proofs are made again only by a typed `--out pipeline/art/proof`
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/sheets/proof';
 const TIMES = typeof a.times === 'string' ? Number(a.times) : 6;
 const WORK = 'out/work/sheets/axis';
 const PAGE = '/src/world/sheets/dev/axis.html';

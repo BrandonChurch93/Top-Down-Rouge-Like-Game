@@ -10,7 +10,7 @@
 //                                             at the border laid;
 //   no border against the laid border         pixels MUST differ by more than the floor, or this proof could
 //                                             not see a seam.
-//   node src/world/sheets/dev/border.mjs [--windows wide,ipad] [--seed 20261202] [--at 30] [--out pipeline/art/proof]
+//   node src/world/sheets/dev/border.mjs [--windows wide,ipad] [--seed 20261202] [--at 30] [--out out/work/sheets/proof]
 // The facts go to <out>/border.json; the stills stay in out/work/border/ and are not kept. border.py lays the
 // one sheet a reader looks at. The page is served by the pinned Vite from the source, with no build.
 import { spawnSync } from 'node:child_process';
@@ -25,7 +25,8 @@ const a = args();
 const cfg = config();
 const names = typeof a.windows === 'string' ? a.windows.split(',') : Object.keys(cfg.windows).filter((n) => cfg.windows[n] && typeof cfg.windows[n] === 'object');
 for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`border: there is no window "${n}" in config/showcase.json`); process.exit(1); }
-const OUT = typeof a.out === 'string' ? a.out : 'pipeline/art/proof';
+// no folder typed: under out/work/ (git leaves it out); the committed proofs are made again only by a typed `--out pipeline/art/proof`
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/sheets/proof';
 const WORK = 'out/work/border';
 const LEVEL = '/src/world/sheets/dev/level.html';
 const seed = typeof a.seed === 'string' ? Number(a.seed) : 20261202;

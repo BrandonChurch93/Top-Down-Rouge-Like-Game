@@ -9,7 +9,7 @@
 //   --act 0              which of the card's acts on the ride (0 the first)
 //   --ticks 900          the most ticks ridden after the act's first before it gives up
 //   --radii 5 --times 2  the cut: a square of this many of the body's radii a side, drawn this many times larger
-//   --window wide --base /assets/ --out pipeline/art/proof
+//   --window wide --base /assets/ --out out/work/sheets/proof
 // Exit 0 only when EVERY such key of the pack was laid by the body's painter on the ride and no checkpoint of
 // the file was missed; the keys never laid are named. It reads no clock and no random number of its own.
 import { spawnSync } from 'node:child_process';
@@ -31,7 +31,8 @@ const nth = num(a.act, 0), most = num(a.ticks, 900), radii = num(a.radii, 5), ti
 const replay = { path: need('replay') };
 replay.text = readFileSync(at(replay.path));
 const file = JSON.parse(replay.text.toString('utf8'));
-const OUT = typeof a.out === 'string' ? a.out : 'pipeline/art/proof';
+// no folder typed: under out/work/ (git leaves it out); the committed proofs are made again only by a typed `--out pipeline/art/proof`
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/sheets/proof';
 const packBase = typeof a.base === 'string' ? a.base : '/assets/';
 const PAGE = '/src/world/sheets/dev/tell.html';
 const ALPHA = 0.5;

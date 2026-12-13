@@ -1,7 +1,7 @@
 // The pair of a painted piece: one tick of the real level (level.html: the build's scene on a run of the real
 // rules) stilled twice, first with nothing entered (every thing a stand-in), then with the packs entered, so
 // that the painters named for them draw through the seam. Nothing else differs between the two pictures.
-//   node src/world/sheets/dev/painted.mjs --what "Boar Raider"       the pair at the wide window into pipeline/art/proof/
+//   node src/world/sheets/dev/painted.mjs --what "Boar Raider"       the pair at the wide window into out/work/sheets/proof/
 //   --packs common,la1     the packs entered (default: those the painted bodies name)
 //   --base /assets/        where the packs lie as the page sees them (default: public/assets/, what the game loads)
 //   --door                 the app's way in (R8): `install(base)` and the door's `enter` of the run's level, floor and
@@ -23,7 +23,8 @@ const name = typeof a.window === 'string' ? a.window : 'wide';
 if (!cfg.windows[name] || typeof cfg.windows[name] !== 'object') { console.error(`painted: there is no window "${name}" in config/showcase.json`); process.exit(1); }
 const { width, height } = cfg.windows[name];
 const what = typeof a.what === 'string' ? a.what : 'painted';
-const OUT = typeof a.out === 'string' ? a.out : 'pipeline/art/proof';
+// no folder typed: under out/work/ (git leaves it out); the committed proofs are made again only by a typed `--out pipeline/art/proof`
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/sheets/proof';
 const LEVEL = '/src/world/sheets/dev/level.html';
 const seed = typeof a.seed === 'string' ? Number(a.seed) : 20261202;
 const second = typeof a.at === 'string' ? Number(a.at) : 30;

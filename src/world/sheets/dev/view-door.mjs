@@ -2,7 +2,7 @@
 // build and reads its canvas; the painted world comes into that page by the app's door alone (R8: the app calls
 // `install()` of src/world/index.ts at boot and the door's `enter` at a level's start). This script asks the
 // page what its door did, and then runs `npm run view` itself and keeps its still as the proof.
-//   node src/world/sheets/dev/view-door.mjs [--replay <file>] [--seed <the config's>] [--second 30] [--out pipeline/art/proof]
+//   node src/world/sheets/dev/view-door.mjs [--replay <file>] [--seed <the config's>] [--second 30] [--out out/work/sheets/proof]
 //   --joined "<words>"   the tree it ran in when that is not a pushed rev (a scratch join of two branches), kept in the record
 // The replay: the one named, or the first of replays/. When the rules refuse it (it is of another data set), a
 // run is started in the page from that file's `start` on the seed given, with no input, stepped until the
@@ -19,7 +19,8 @@ import { isRefusal, openRules, readReplay } from '../../../../tools/lib/replay-r
 
 const a = args();
 const cfg = config();
-const OUT = typeof a.out === 'string' ? a.out : 'pipeline/art/proof';
+// no folder typed: under out/work/ (git leaves it out); the committed proofs are made again only by a typed `--out pipeline/art/proof`
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/sheets/proof';
 const WORK = 'out/work/sheets/view-door';
 const WINDOW = 'wide';
 const seed = typeof a.seed === 'string' ? Number(a.seed) : cfg.seed;

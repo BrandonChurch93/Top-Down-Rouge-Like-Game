@@ -2,7 +2,7 @@
 // a side as a device that draws no more would answer (WebGL's MAX_TEXTURE_SIZE), the door is asked for the
 // run's level, and the land whose sheet is over that side must be refused by name with no byte of its sheets
 // asked for, the level left on its stand-ins. Then the device is asked anew and the same door stands whole.
-//   node src/world/sheets/dev/side.mjs               the still of the held device into pipeline/art/proof/
+//   node src/world/sheets/dev/side.mjs               the still of the held device into out/work/sheets/proof/
 //   --side <px>     the side the loader is held to (default: half the plan's largest sheet, pipeline/art/pack.mjs
 //                   MAX_SIDE: what WebGL 2 promises and no more)
 //   --box x,y,x2,y2 the box of the look at 400 percent (default: where the two stills differ most)
@@ -22,7 +22,8 @@ const cfg = config();
 const name = typeof a.window === 'string' ? a.window : 'wide';
 if (!cfg.windows[name] || typeof cfg.windows[name] !== 'object') { console.error(`side: there is no window "${name}" in config/showcase.json`); process.exit(1); }
 const { width, height } = cfg.windows[name];
-const OUT = typeof a.out === 'string' ? a.out : 'pipeline/art/proof';
+// no folder typed: under out/work/ (git leaves it out); the committed proofs are made again only by a typed `--out pipeline/art/proof`
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/sheets/proof';
 const WORK = 'out/work/sheets/side';
 const LEVEL = '/src/world/sheets/dev/level.html';
 const seed = typeof a.seed === 'string' ? Number(a.seed) : 20261202;
