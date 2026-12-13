@@ -2,6 +2,46 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Row O3795: the count of a boss's flinch keys carried by the data, a view of the prose read from LR108 (the lead's pb148); the red first; A MOVER (Dec 13, 2026, 2:27 PM MT, clock read)
+
+THE HEAD: two commits on agent/pipeline_builder-o3795-flinch-keys over my head of row O3767, 8093b6594f8bfd67eb15e1a1d8c1fbd171b844c9 (at origin as agent/pipeline_builder-o3767-one-line-by-a-key; NOT under main). The first holds tests/data/flinch-keys.test.ts alone, RED (3 of 4). The second is the cure: ONE row of pipeline/views.where.tsv, the four made files the maker moved, and this section. No file of src beside the made data. No file of pipeline/lib was opened (pb148 (3) gave the leave; the row did not ask it).
+
+THE ROW (the keeper's, rev 328): the count of baked keys of the Fox's flinch was carried by no row of the data (tests/world/bodies/big/fox.test.ts). MEASURED at the source before the build:
+- the plan writes the sentence that sets `boss_flinch_s` and the count of its keys in two places: game-plan/LEAD-RULINGS.md l.165 (LR108) and game-plan/ENEMIES-bosses.md l.228; the provenance of the setting names the second as its file and the first, with game-plan/BALANCE.md l.1087 (the table, which holds no sentence), under `also`;
+- the card of the Runner of LA1 (game-plan/boss-cards/LA1-borderland-keep.md, the line `- Flinch:` under its heading) numbers its poses from one on.
+
+THE CURE: the row of key boss_flinch_keys, laid by a script after the row of key giant_entry_s, beside the keys of the entry which are read from the same file in the same way; the count is read by the maker from the word of the plan and typed nowhere by hand (pb148 (2)). The where file: 150 to 151 lines.
+
+THE MAKER, run ONCE by me on the prober's YES by sum (2:14:33 PM), 2:14:41 to 2:14:57 PM, maker exit 0, check exit 0. It moved four made files and no fifth, read by me before the commit:
+- src/data/views.json, 6 0: the one entry; src/data/views.ts, 1 0: the one name;
+- src/data/provenance/views.json, 183 177: six lines for the entry; the 177 other pairs are each the same line with its line of the where file one higher (rows 32 to 150 of the file as it was), counted by script, none else;
+- src/data/MANIFEST.json, 6 6: proseValues 202 to 203, the provenanceHash, the sums of the three files, and the dataSetHash, d8355af4b847942a97e78bcc4a09e21e238975d002438b3afc5a1c498ef43756 to f4246c11ba9febe683edbb49445d80673fbe0905a26d45399fe642a951bc9278.
+- THE PROBER'S POINT on the maker's script (his word of 2:14:33 PM), said here as he asked: since the one word of that script carries both settings (gc.auto, maintenance.auto) on every call, the two reads of those settings at its lines 17 and 18 answer from the word itself and prove nothing of the stored config.
+
+SO THIS HEAD IS A MOVER: MANIFEST.json and the dataSetHash move. No stored ride is made anew for it and no stored file turned by hand; it is named to no round and lands with the ONE renewal, on the lead's GO, after main moves (pb148 (1), pb110, pb117). Lying over the line of rows O3464 and O3767, it lands after that line or is laid again at the renewal by the maker, never by hand.
+
+THE TEST, four clauses, no count typed (the two places are the ones the setting's provenance names; the word of the count is read from the plan's sentence; the card is found by its land and role in the data's cards):
+- the data carries the count as a whole number read from the prose; the words it read stand on the line its provenance names; that line is a place where the plan sets the time, with the data's time; the words hold the word of the sentence's count;
+- every other place where the plan writes the sentence gives the same count and the same time, and lies in another file;
+- the card of the body the row names numbers as many poses of its flinch, from one on;
+- two made controls in memory: another word of the count in a place is told apart (and a line without the word is no sentence); a pose less or more on the card is told apart.
+
+WHAT WAS RIDDEN, MEASURED, in the clone at 8093b6594f8bfd67eb15e1a1d8c1fbd171b844c9 with the files laid, each ride alone, niced, by the bin, --fsModuleCache=false:
+- RED, before the row: the new test 2:11:58 to 2:12:07 PM, exit 1, 3 failed, 1 passed (l.84, l.101, l.116); tsc --noEmit exit 0;
+- GREEN, after the maker: the new test 2:15:13 to 2:15:19 PM, exit 0, 4 passed of 4; tsc --noEmit 2:15:20 to 2:15:51 PM, exit 0, 0 lines;
+- A LIST of 72 files under tests (the files that read the views' where file, the views' provenance, the manifest's counts or the hash of the data set, found by search; the new test among them), on the prober's YES by sum, 2:18:35 to 2:22:55 PM: 72 of 72 exit 0, 382 tests passed;
+- A LIST of 48 node test files of pipeline/tests found by the same search, each alone by node --test, on his YES by sum, 2:23:08 to 2:24:05 PM: 48 of 48 exit 0, 237 tests pass. pipeline/tests/soundtriggers.test.mjs is not in it and was not ridden;
+- THREE MADE CONTROLS ON DISK, on his YES by sum, 2:26:22 to 2:26:32 PM, each ONE line of ONE made file of mine turned in scratch by a script (the number read, one more or less, typed nowhere), never staged, the maker not run, MANIFEST.json not turned, the file laid back from its copy and held to its sum before the next: (A) the count in src/data/views.json: 1 failed, 3 passed (the third clause, l.120); (B) the plan's line in src/data/provenance/views.json: 2 failed, 2 passed (the first, l.91; the second, l.104); (C) the ruling's line of the time in src/data/provenance/settings.json: 3 failed, 1 passed (the first, l.93; the second, l.104; the fourth, l.126). Each of the four clauses is so shown red by a file on disk. Each read was as said before the ride.
+
+WHAT WAS NOT RIDDEN, said plainly:
+- the whole list of tests over this head; nothing on main or the cut; no stored ride;
+- REDS THIS HEAD CARRIES WITHOUT A CURE, the three of its parent, measured on the tree of 944b62132acbbaef29cafefd8047d85d637f9a0e by the list of row O3464 and NOT ridden again here: tests/sim/boss/giant-rest-clink-own-key.test.ts 2 of 4 (the cure is cut over 8093b6594f8bfd67eb15e1a1d8c1fbd171b844c9 by the boss roles builder, the lead's br226), tests/sound/owed.test.ts 1 of 133, tests/data/food-in-play.test.ts 1 of 3 (its cure stands in the head of row O3766, which does not lie under this one). None is in the list of 72.
+- what the test does NOT hold: that a body's baked keys number the count (the painter's test holds that, by `proseNumber` of the new name once he reads it); any body but the row's. COUNTED and not judged, for the keeper: of the cards under game-plan/boss-cards, 27 lines of the form `- Flinch:` (9 each on LA1, LA7, LA8) number three poses each; 8 lines on LA4 word two poses (`- Flinch (key poses): 2 poses.`); 31 lines beginning `- Flinch` on LA2 to LA6 are of other forms and were not counted further.
+
+ROW O3796 (the keeper's, rev 328), closed with the keeper and not owed (his word of 2:04 PM): no road of the data is laid for the share of the stronger Badger's wind-up; the code marks the split as its own pick (src/world/bodies/big/badger.ts), and work/PICKS.md is no source of the data (pb85).
+
+OWED TO THIS ENTRY FROM ROW O3767 (floor reader 5, 1:30:50 PM, before his PASSED of 1:33:00 PM): a second made control on disk, after the commit: one line of my made file src/data/sound-triggers.json turned in scratch by a script (B247's second line set to go by its cue's own id; the word read from the file), the test tests/data/one-line-by-a-key.test.ts alone 1:31:52 to 1:31:55 PM: 3 failed of 3 (l.95, l.114, l.132), the file laid back at its sum, never staged. The head 8093b6594f8bfd67eb15e1a1d8c1fbd171b844c9 was pushed 1:33:53 to 1:34:00 PM on the prober's YES by sum.
+
 ## Row O3767: B247 named by a test as the ONE line of a named body that goes by a key (the lead's pb136 (4)); a made control first (Dec 13, 2026, 1:26 PM MT, clock read)
 
 THE HEAD: one commit on agent/pipeline_builder-o3767-one-line-by-a-key over my head of row O3464, 944b62132acbbaef29cafefd8047d85d637f9a0e (at origin as agent/pipeline_builder-o3464-clink-key; NOT under main). Two paths: tests/data/one-line-by-a-key.test.ts, new, and this section. No file of src, no made file, no file of pipeline; src/data/MANIFEST.json does not move; NOT A MOVER.

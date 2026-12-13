@@ -29,6 +29,7 @@ boss_entry_keys	LEAD-RULINGS.md	so a boss's <w> keys take
 boss_entry_s	LEAD-RULINGS.md	keys take <n> s and a giant's	
 giant_entry_keys	LEAD-RULINGS.md	s and a giant's <w> take	
 giant_entry_s	LEAD-RULINGS.md	and a giant's <_> take <n> s	
+boss_flinch_keys	LEAD-RULINGS.md	over its <w> keys	
 heavy_regular_push_share	BALANCE-build.md	| Heavy regular |<cells>| <n> x requested distance |	setting:elite_push_root_share
 named_elite_push_share_moving	BALANCE-build.md	| Named elite |<cells>| <n> x while moving;	
 named_elite_push_share_named_recovery	BALANCE-build.md	| Named elite |<cells>; <n> x in a named recovery;	setting:elite_push_root_share

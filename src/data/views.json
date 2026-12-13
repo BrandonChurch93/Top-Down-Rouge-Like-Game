@@ -13927,6 +13927,12 @@
       "unit": "s",
       "value": 1
     },
+    "boss_flinch_keys": {
+      "raw": "over its three keys",
+      "readFromProse": true,
+      "unit": "",
+      "value": 3
+    },
     "boss_warning_field_clears_at_s": {
       "raw": "At 1.0 s: the field clears",
       "readFromProse": true,
