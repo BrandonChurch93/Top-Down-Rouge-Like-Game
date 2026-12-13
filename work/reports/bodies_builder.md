@@ -8,6 +8,47 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 10:09 AM MT, ROW O3709: A HELD BODY'S SHAPES ARE COUNTED WHATEVER THEIR COLOUR (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: 6bc93d54c9bade3ff0da76be4b35a53c4ec77569 (row O3708, the entry below) was
+pushed on K1's YES of 9:53:30 AM MT at 9:53:49 to 9:53:51 AM to agent/world-bodies-o1607 (e314ffb2 to 6bc93d54,
+MEASURED by ls-remote before at 9:53:48 and after at 9:53:51) by the script floor reader 2 had read whole
+(/tmp/w/o-hit/push.sh), and handed to the lead as bod257. The lead's answer to it is not in hand.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (ii)):
+tests/world/bodies/baked.test.ts found a held body's wash BY THE ICE'S COLOUR (washOf, l.86; the filter of the
+plain body's wash over a mark, old l.133), and of a held baked elite's shapes it asked only that there are more
+than none (old l.105): a shape laid beside them in any other colour was seen by no clause.
+
+THE COMMIT: be48044ad9a0bcc6fb45bd1ed33261b2661f8862 over 6bc93d54, one path, 10 lines in and none out. Three new expects: l.96 (a held body
+whose edge is a frame of its own lays ONE shape, its wash); l.113 (a held baked elite lays the shapes the same
+elite lays not held, each in its colour, at its opacity, laid as that one is laid, and not one more); l.143 (the
+plain body under a sink that tells of marks: the wash is its one shape). No source of the game is turned.
+
+MEASURED, Dec 13, 2026, MT, the file ONE call alone each time, niced, --fsModuleCache=false, node 0 before; the
+sums of the three scripts read before the row (row.sh 685095ef…, rides.sh aafcc822…, tsc.sh 50880581…):
+- THE GROUND, the OLD text on this tree: 33 of 33 (10:00:53 to 10:01:31 AM). What was UNKNOWN before the row (the
+  entry below) is so answered: the file is green here, its clause of the pack against the ledger's record too.
+- GREEN, the new text: 33 of 33 (10:01:57 to 10:02:32 AM).
+- THREE CONTROLS: ONE LINE added before l.430 of a copy of src/world/bodies/regular.ts, which lays a second shape
+  of the held body in a colour one bit off the ice's; laid over by cp and back by its sum after each. cA (a held
+  body with its edge a frame of its own, the sink without markOver), cB (a held baked body with lines by code),
+  cC (as cA, the sink with markOver). Each RED in one clause, ONE AssertionError, 1 failed and 32 passed, at the
+  line written before the first ride and at no other: cA l.96 (10:02:36 to 10:03:12 AM); cB l.113 (10:03:17 to
+  10:03:52); cC l.143 (10:03:57 to 10:04:32).
+- The type check once, alone, after the last turn: exit 0, 0 lines (10:07:27 to 10:07:41 AM).
+- The lowest free disk 3,731 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the three controls on the OLD text (that the old text passes them is STATED by reading).
+NOT HELD BY A CONTROL: l.143 in the loop's second turn (over a mark): the loop ends at its first red, so cC shows
+the turn clear of a mark alone; the green ride is the only measure of the other.
+MY OWN SLIP, said: I named five rides and left the type check out of the count; it was named after the five, and
+rode on K1's own YES and floor reader 2's word on its script, not before.
+
+NEXT of the sweep, NOT BEGUN and not yet a row: tests/world/bodies/frozen.test.ts finds pictures by their colour
+in two cases (l.468 on, l.559 on); it is NOT READ WHOLE, so whether a clause there lets a second shape pass is
+UNKNOWN. It is read whole before it is named to the keeper.
+
 ## Dec 13, 2026, 9:49 AM MT, ROW O3708: A HIT IS ONE FLASH PICTURE, READ OF ALL OF THEM (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
 
 BEFORE THIS ROW, owed to this file: e314ffb28305cf43e77eaaf1143005f970c743db (rows O3706 and O3707, the entry
