@@ -25,7 +25,7 @@ import { grain } from '../../src/ui/hand-face';
 import { COMMITTED, frameIn } from '../../src/ui/kit-register';
 import { widths, wordWidth } from '../../src/ui/own-words';
 import partEdges from '../../src/ui/part-edges.json';
-import { capsOf } from '../../src/ui/strip-words';
+import { capsOf, inkRow } from '../../src/ui/strip-words';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { pinnedRect } from '../../src/ui/window-rule';
 import type { Pin } from '../../src/ui/window-rule';
@@ -533,12 +533,17 @@ describe('the Level up hand is laid by its script, by the boxes of the plan (add
         asked += 1;
         const high = capsOf(item.sizePx, item.weight)!;
         const line = item.sizePx * Math.max(item.lineHeight, 1);
-        // A word of one line set by its capitals: their middle at the middle of its box, less its lift. Else the painter's own place (`lineBox`, `wordPlace`).
+        // A word of one line set by its capitals: their middle at the middle of its box, less its lift, ON A WHOLE PIXEL as
+        // the painter lays it (src/ui/strip-words.ts `inkRow`, by which src/ui/paint.ts `wordSpot` puts such a word; the
+        // model's canvas has its baseline on its first row and is drawn at its own size). Else the painter's own place
+        // (`lineBox`, `wordPlace`). Before the lead's ruling sa160 (4) of Dec 13, 2026 (row O3640) this line reckoned the
+        // row unrounded, and the capitals' top below as a part of a row.
         const base = item.caps === true
-          ? item.rect.y + item.rect.height / HALVES + high / HALVES - (item.lift ?? 0)
+          ? inkRow(item.rect, high, 0, 1) - (item.lift ?? 0)
           : paint.wordPlace(item.rect, 'left', item.valign, 0, paint.lineBox(line, 1, { ascent: 0, content: line }, { rise: Math.round((face.rise * item.sizePx) / unit), fall: Math.round((face.fall * item.sizePx) / unit), unit }), 1).y;
         // In the file's points: by the ground, which the composer lays at its own box.
-        const top = shade.y + (base - high - ground.rect.y) / lay.pxPerUnit;
+        // The capitals' first WHOLE row of ink: the page paints on whole rows, and a row their top only enters is not theirs.
+        const top = shade.y + (Math.ceil(base - high) - ground.rect.y) / lay.pxPerUnit;
         const upper = top - foot(pill);
         const lower = Math.min(...counts.map((b) => b.y)) - Math.max(...cards.map(foot));
         if (Math.abs(upper - lower) > inputs.rule.within_pt) off.push(`${window}, ${h.name}: ${upper.toFixed(2)} pt above, ${lower.toFixed(2)} pt below`);
