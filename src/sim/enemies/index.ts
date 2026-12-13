@@ -8,7 +8,7 @@
 // ./frame.ts): the module keeps such a body (its place, its motion between attacks, the push, the guard, the
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { GATE_PASSER, addEnemy, addHazard, crossingAt, enemyById, firstHit, fliersSolids, hitGuarded, hitKindTold, hudOverGround, insideBounds, lessonOf, moveRound, noteDeparture, pausedAt, promisedBodies, ringGapAt, sentTo, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wayForward, wholeOf } from '../contract/index';
+import { GATE_PASSER, addEnemy, addHazard, clearedBeforeOf, crossingAt, enemyById, firstHit, fliersSolids, hitGuarded, hitKindTold, hudOverGround, insideBounds, lessonOf, moveRound, noteDeparture, pausedAt, promisedBodies, ringGapAt, sentTo, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wayForward, wholeOf } from '../contract/index';
 import type { AnyShape, BoxShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Solid, SolidHit, SpawnRequest, State, ToldBlow, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
@@ -737,9 +737,16 @@ function settlePlace(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand 
  * every hazard on the field at it): this is not asked in a lord's warning, which the contract tells by the
  * body that stands from its first tick (BossFight.enemyId, "-1 during the warning ... in a lord's warning it
  * is not -1").
+ * NOT A SECOND TIME (GAME-PLAN-exact-rules.md l.125, H4: "On resuming live play, replay its full warning ...
+ * Do not run field clearing or pay warning loot a second time"): where the fight says its field was cleared
+ * before (the contract's BossFight.clearedBefore, read by clearedBeforeOf of cleared.ts; the boss writes it
+ * where a take-up makes the fight anew) this is asked first and nothing of the four clearings runs, on the
+ * counted tick and on a told one alike.
  */
 function fieldClears(state: State, ctx: Ctx): boolean {
   const fight = state.boss;
+  // A warning laid anew at a take-up, its field cleared before the save, owes no clearing (O3495).
+  if (clearedBeforeOf(fight)) return false;
   if (!fight || fight.stage !== 'warning' || fight.enemyId >= 0) return false;
   const told = (fight as { clearAt?: number }).clearAt;
   if (told !== undefined) return state.clock.tick >= told;
