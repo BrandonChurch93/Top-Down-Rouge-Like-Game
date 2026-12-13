@@ -2,6 +2,20 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 13, 2026, 3:38 AM MT (clock read): ROW O384's REST (QUARRELMASTER in the iPad's entry head): the gap to the grid's panel measured anew on three stills: 11 pt, not 9; one sheet of the grown panel for Brandon's eye
+
+Taken by my own pick as the next open row of my unit (the lead's rule 24 (6)); no code moved, no PICK. What the row left open, by the keeper's line: "Brandon has not seen the grown panel" and "the gap 9 where the file has 14 not measured anew on a still".
+
+MEASURED, the test alone on the laid tree 7f339a44648a5d4dc5cd888711280dbaed30d3f6 (3:30:33 to 3:31:00 AM, niced, nothing beside; the head e657ff4d over it moves `tests/ui/paint-slot-empty.test.ts` and this record alone, so it was not ridden again): `tests/ui/binders/codex_bestiary.test.ts` exit 0, 35 passed. It prints for `enemy_la1_brigand_quarrelmaster` on the iPad at Text 1, 1.25 and 1.5 alike: "the panel 326 wide as composed, 329 now; the padding left 15.5; the word's ink 2.27 clear of the band; the gap to the grid's panel 14 as composed, 11 now". Its line 395 holds the gap at `S.pad_s` or more (my PICK of the row, as it stood).
+
+MEASURED, ONE browser run of `tests/ui/stills/reach3.mjs` on the laid tree e657ff4d6d077d4e906596dae3ac922650a33e1a (K1's line through floor reader 5, 3:34:18 AM; alone; begun after 3:35:11, the log's last write 3:35:36 AM; exit 0; the word FAULTS 0 times in its 3 lines; free 4,019 MB before, 3,898 MB after, /dev/shm 0 MB, chrome 0 after). A narrowed tree: approved pictures NOT CHECKED, 172 of 172 not laid. Three stills of `codex_bestiary/entry` in the iPad's judged window at Text 100, 125 and 150, each with the list of what was laid beside it (the tool's own .json: kind, box in px, part, words).
+
+READ from the three lists (a script of mine in scratch, no test; so STATED until a test holds it, and the test above holds the same figure): in each of the three the grid's panel ends at px 1288 and the entry's panel begins at px 1310: 22 px, at the iPad's px a pt read from `src/data/ui/rules.json` 11 pt; the entry's panel 658 px, 329 pt wide. THE ROW's "9" IS OLD: the gap is 11 where the carried file has 14, on the stills as in the test; the three points are the panel's growth toward the grid for the word.
+
+LOOKED AT (the three stills and one sheet cut alike from them, the cuts proved to differ pair by pair before the sheet was written: 285,067, 355,334 and 192,542 px differ): the word QUARRELMASTER stands whole inside the panel's frame at all three sizes, its ink clear of the band on both sides; no rivet or stud under it; the panel's left edge clear of the grid's panel. ONE THING OF THE LOOK I name and do not cure, for it is the carried file's and no binder's: the head's rule lies inside the head's two-line box as the carried file lays it, so under a name of two lines the rule's line stands 8 px (4 pt) under the ink of the second line (read per row of the still at Text 100: the ink's last full row px 1226, the rule's line px 1235 to 1237); a name of one line does not show it. The sheet goes to the lead for Brandon; the stills are not committed.
+
+NOT RUN: tests/ui and tests/app whole, the build, the page check. MANIFEST.json and the stored rides not moved. STILL OPEN of the row: Brandon's own eye on the grown panel (the sheet is sent, his word is his).
+
 ## Dec 13, 2026, 3:27 AM MT (clock read): ROW O500's REST (`slot | filled`, the state with no look): a filled slot is told from an empty one by what the carried file lays; SEEN in a browser in 25 files and HELD by a test over every carried file; the head bffaabfa WAITS WITH THE CAPS HEAD (the lead's lb240n)
 
 THE PUSH BEFORE THIS: bffaabfadf7f9995516bd28945a72a682af7dc3e (row O753, the entry below) PASSED by floor reader 5 at 3:09:52 AM and pushed forward only to agent/screens-3-over-main9-keep, 3:09:58 to 3:10:02 AM, read back; the working name stays at c1ff7840.
