@@ -50,6 +50,12 @@ export function coinsOf(name, index, sets, perPx, frames) {
  * Carried key for key and in that order (./fox.ts, layRing, lays one of each). A part that names none has none.
  * It stops on a ring the body could not lay: no list of keys, a key named twice, a list that is not the named
  * set key for key, a key the part holds no frame or no edge of.
+ * PICK (game-plan/boss-cards/LA1-borderland-keep.md l.165, "4, a short spray and a ring of coins, fading", names a
+ * ring and no list of it; the lead's ruling above rules the look and no stop; ./fox.ts, layRing, stops on none of
+ * these: it lays the ring of the one coin, a key twice, or a coin bare): the maker stops on each, for it runs once,
+ * at the join, on the painter's own files, where a wrong list should stop loudly and not give a quietly different
+ * ring; and the order is the look (a coin's place on the oval is its place in the list), so two orders in one part
+ * are a fault. To undo any stop: its line off ringOf; for the order alone, the set compared as a set.
  */
 function ringOf(name, c, sets, frames) {
   if (c.ring === undefined) return {};

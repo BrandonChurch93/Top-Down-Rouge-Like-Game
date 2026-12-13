@@ -154,6 +154,24 @@ describe('the ring of the Fox Plunder-Rider\'s death, of its painted coins', () 
     }
   });
 
+  // The clause above holds the oval and its even turn for a body laid to either side, and the oval's places are
+  // their own mirror but for the sway: it does not hold WHICH coin lies where. This one does: the ring is mirrored
+  // with the body, about the feet, coin for coin.
+  it('lays each named coin of a body laid to the left at the mirror, about the feet, of its place on a body laid to the right, in the same order', () => {
+    const right = item({ deadAt: 0, facing: 1 }), left = item({ deadAt: 0, facing: -1 });
+    for (const now of lastTicks(right)) {
+      const r = ringIn(lays(paint, right, now)), l = ringIn(lays(paint, left, now));
+      expect(r, `at ${now}`).toHaveLength(RING.length);
+      // the same coins, behind and before the wreck, each half from the farthest to the nearest, as to the right
+      expect(l.map((c) => c.name), `at ${now}`).toEqual(r.map((c) => c.name));
+      for (let k = 0; k < r.length; k++) {
+        const c = r[k]!, m = l[k]!;
+        expect(m.x - X, `${c.name} at ${now}`).toBeCloseTo(-(c.x - X), 9);
+        expect(m.y, `${c.name} at ${now}`).toBe(c.y);
+      }
+    }
+  });
+
   it('lays no coin of the ring at any other moment: not through the freeze of the blow, on no earlier key of the fall, on no living body', () => {
     const fall = item({ deadAt: 0 });
     let other = 0;
