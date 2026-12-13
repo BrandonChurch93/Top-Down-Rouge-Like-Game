@@ -37,6 +37,7 @@ import { createSaves, memoryDoor } from '../../src/app/save/index';
 import type { Saves } from '../../src/app/save/index';
 import type { RunStart } from '../../src/sim/index';
 import { RIDE_OUT } from '../../src/ui/binders/loadout';
+import { WITH_RECORD } from '../../src/ui/binders/main_menu';
 import { WINDOWS } from '../ui/binders/screens3_helpers';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { composed, quietField, SEED, windowOf } from './helpers';
@@ -96,15 +97,15 @@ function pause(core: Core): void {
   if (core.state()!.run.pause === null) { expect(core.act('pause')).toBe('input'); core.step(); }
   expect(core.screen().id).toBe('pause');
 }
-/** The ride on hand saved and left: Main stands with its card. */
-async function saveAndLeave(at: Page): Promise<void> {
+/** The ride on hand saved and left: Main stands with its card, and with the record of the open level where a ride of it has ended (`record`; row O3220). */
+async function saveAndLeave(at: Page, record = false): Promise<void> {
   const { core, saves } = at;
   pause(core);
   await settled(saves);
   press(core, LEAVE); core.step();
   press(core, SAVE_AND_LEAVE);
   await settled(saves); core.step();
-  expect(core.screen()).toEqual({ id: MAIN, moment: 'saved' });
+  expect(core.screen()).toEqual({ id: MAIN, moment: record ? `saved${WITH_RECORD}` : 'saved' });
 }
 /** At Main: Upgrades, the first kind of rank and the first single purchase bought, and Main again. */
 async function buyRankAndSingle(at: Page): Promise<void> {
@@ -171,7 +172,8 @@ describe.each(WINDOWS)('%s: a Restart of a saved ride taken up begins a ride of 
     press(core, RIDE_OUT); core.step();
     const own = boughtIn(core);
     expect(own, 'the ride begins with what was bought').toEqual(ofAccount(saves));
-    await saveAndLeave(at);
+    // A first ride was ended from the Pause: the save keeps a record of the open level.
+    await saveAndLeave(at, true);
     // REFUND at Main, over the saved ride.
     press(core, TO_UPGRADES); press(core, REFUND); press(core, REFUND_YES);
     await settled(saves);

@@ -14,13 +14,16 @@
 // look. tests/ui/binders/g3-pointed-rules.test.ts reads from those binders, on their own files, which rules
 // they leave by code, and holds a copy to the same: the day one of them lays its rule that test turns red, and
 // the cure is to take the name out here (the whole file goes when the set is empty).
+// THE SET IS EMPTY TODAY (Dec 12, 2026; the keeper's row O2373, this one line lent to the second helper by the
+// third's word of 6:23 PM MT): the Title's binder lays the rule under the game's name from the kit as Main's
+// does (src/ui/binders/title.ts), so no screen leaves a copied rule by code and a copy is laid as its own is.
 // Pure: no canvas, no state.
 import { each } from './bind';
 import type { LayoutElement } from './layouts';
 import { layPointedRules } from './pointed-rule';
 
 /** The pointed rules of other screens that files of mine carry a copy of, by the name the files give them. */
-export const COPIED_RULES: ReadonlySet<string> = new Set(['lettering divider']);
+export const COPIED_RULES: ReadonlySet<string> = new Set<string>();
 
 /**
  * Every stand-in of the pointed rule in a tree is laid as the kit's three parts (src/ui/pointed-rule.ts), but a

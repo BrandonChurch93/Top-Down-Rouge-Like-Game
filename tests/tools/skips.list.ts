@@ -704,6 +704,30 @@
 // tests/app/old-tab-pause.test.ts is a plain test and its row is out: the key legend's pair of a control the
 // app refuses is not drawn. One place, one test.
 //
+// ADDED (Dec 11, 2026, floor reader 8, on agent/floor_reader_8-o3019 over the scaffold builder's 42bdfe3a, by
+// the keeper's row O3019 and the app builder's yes of 12:42 AM MT): 2 places new, the two `it.fails` of
+// tests/app/banner-over-head.test.ts (the save's banner lies over the head word of the Victory on both phones
+// and of the Pause on the sideways phone, and over the prompt's crest in every window; the banner's law is
+// ruled to stay, the lead's sb43). The first place is three tests, the second eight: the name is made for each
+// screen and window it stands on. THE OWNER, by screens helper 2's own word (Dec 11, 2026, 12:46 AM MT): the
+// tests of the Pause are his (the binders of the Pause and of the prompts' lines); for the Victory "G2 or G3,
+// to be read on the red" (screens helper 2 or 3). The room under the banner takes the marks and the rows out.
+//
+// LIFTED (Dec 11, 2026, 5:43 AM MT, screens helper 2, in the sha of the cure of rows O3033 and O2870 (b) and of the
+// Pause's half of O3019: the Pause under a trouble is laid from a file composed with the room under the banner,
+// src/ui/binders/g2/banner-room.ts and pipeline/compose/banner_room.py; by floor reader 8's yes of 4:56 AM MT):
+// the `it.fails` of tests/app/banner-over-frame.test.ts is a plain test and its row is out. One place, eight
+// tests. Of tests/app/banner-over-head.test.ts the two places STAY, each for the Victory alone now (the first two
+// tests, the second four): on the Pause both clauses are plain tests. The Victory's (and the place of
+// tests/app/banner-over-victory-frame.test.ts, row O3042) are screens helper 2's next piece.
+//
+// LIFTED (Dec 11, 2026, screens helper 2, in the sha of the cure of row O3042 and of the Victory's half of O3019:
+// the Victory and the Defeat under a trouble are laid from files composed with the room under the banner,
+// src/ui/binders/g2/banner-room.ts `ROOMED`, pipeline/compose/moments/victory.py and defeat.py; by floor reader
+// 8's yes of 12:20 PM MT): the two `it.fails` of tests/app/banner-over-head.test.ts and the one of
+// tests/app/banner-over-victory-frame.test.ts are plain tests and their three rows are out. Three places,
+// fourteen tests (two, four and eight).
+//
 // ADDED (Dec 11, 2026, the kit's builder, KIT 170, with the tools builder's yes of 8:51 PM MT): 3 places new, of
 // tests/world/kit/ui_kit.lot_O1615.test.ts (the keeper's row O1615, a fault of the first ten minutes: the Title's
 // rider hangs clear of the ground on the Main menu of both phones and the iPad). The expected fail is the row
@@ -803,8 +827,6 @@
 export const KEPT = [
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'scaffold_builder', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.other_tab!)}" stands with "${words(TAKE_OVER)}" (kept), and on every screen Main opens there', owner: 'scaffold_builder', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
-  { file: 'tests/app/banner-over-frame.test.ts', how: 'it.fails', name: '${window}: under "${words(SAYS[trouble]!)}": OWED (row O3033): the banner stands outside the panel: its plate meets no piece of the panel\'s frame', owner: 'screens_app_builder', lifts: 'row O3033, with row O3019: the room under the banner is owed by the composer of the Pause\'s panel (the lead\'s sb43 and fr8r192; rule BN, SCREENS-menus.md l.511); the cure takes the mark and the row out in its sha' },
-  { file: 'tests/app/banner-over-victory-frame.test.ts', how: 'it.fails', name: '${window}: under "${words(SAYS[trouble]!)}": OWED (row O3042): the banner stands outside the panel: its plate meets no piece of the Victory\'s frame', owner: 'screens_app_builder', lifts: 'row O3042, beside rows O3033 and O3019: the room under the banner is owed by the composer of the Victory\'s panel (the lead\'s sb43; rule BN, SCREENS-menus.md l.511); the cure takes the mark and the row out in its sha' },
   { file: 'tests/app/first-hand-lesson-windows.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2673 (${no}. ${cell}: ${owed}): ${title}', owner: 'screens_app_builder', lifts: 'O2747 of the mappers\' list (KNOWN-ITEMS l.89 cannot hold by the shift alone: the cells the shift of O2673 cannot hold; the lead\'s ruling of Dec 10, 2026, 11:08 AM MT): a cell is lifted when the hand\'s composing gives the room (the composing of level_up.py carried into the build, not ordered) or when the planning carries a file that holds the plate (teach_second_hand_* with a tools\' plate); its name then goes out of OWED in the test, and this row with the last of them' },
   { file: 'tests/app/hand-moment/stage.test.ts', how: 'it.todo', name: 'the words\\\' own box of the built screen, read off the layouts of addendum 037 rule 8 in the four windows at Text 100 and 150: they do not exist yet (the cards\\\' face waits for Brandon\\\'s letter)', owner: 'screens_app_builder', lifts: 'UNKNOWN' },
   { file: 'tests/app/locked-seal-focus.test.ts', how: 'it.fails', name: 'OWED 3 (row O3099), ${window}: a pointer\'s press of a locked seal, the pointer having led all the way or the keys having led to the Land view: the focus the keys take up stands on that seal', owner: 'screens_app_builder', lifts: 'O3099 (the pointer: a press by a pointer does not move the focus; src/app/inputs/intents.ts `Focus.press` or src/app/game.ts, the owner\'s to choose)' },

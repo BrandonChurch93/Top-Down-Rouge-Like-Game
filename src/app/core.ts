@@ -34,6 +34,8 @@ import type { ScreenNow } from '../ui/flow';
 import { keptEndsAt, keptWorthSaying } from '../ui/kept-notice';
 import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
 import type { RunUiFacts } from '../ui/run-moments';
+import { keptOf, settledBetween } from '../ui/binders/g2/settled';
+import type { SettledUi } from '../ui/binders/g2/settled';
 import { barKindAhead, barMemoAtStart, barOwedNow, layView, viewInputOf, windowView } from '../ui/hud-top';
 import type { BarKind, BarMemo } from '../ui/hud-top';
 import { changeAsksPause, layoutWindow, layoutWindowAs, textScales } from '../ui/window-rule';
@@ -2231,23 +2233,13 @@ export function createCore(options: CoreOptions): Core {
   /** The Settings' view: every value the store holds, what the device asks of motion, and the save's trouble as it stands now (the Save status row says it; O2771). */
   const settingsView = (): SettingsView & SaveScopeView => ({ ...settingsViewOf(store.settings(), { values: {}, calm: deviceCalm }), save: troubleNow(), scope: scopeNow() });
   /**
-   * Reduce Motion, while active, "defaults `flashing` to `reduced` (if player had `on`; keeps `off` if player chose
-   * `off`)" (game-plan/GAME-PLAN-settings.md l.94).
-   * PICK (the same line; it does not say what Flashing is when Reduce Motion ends, nor whether the player may
-   * set it on again meanwhile): the value itself is set once, when Reduce Motion becomes active, and is the
-   * player's to change after; it is not set back when Reduce Motion ends.
-   */
-  let calmWas = false;
-  function calmFlashing(): void {
-    const calm = optionsNow().reduceMotion, row = settingRow(FLASHING);
-    if (calm && !calmWas && row !== null && row.kind === 'choice' && choiceAt(row, store.setting(FLASHING)) === 0) store.setSetting(FLASHING, row.choices[1]!);
-    calmWas = calm;
-  }
-  calmFlashing();
-  /**
    * The word of `flashing` for the scene (the lead's order of Dec 3, 2026, 12:10 PM MT; game-plan/GAME-PLAN-settings.md
    * l.36, l.96; agreed with the scene agent, 12:14 PM MT: "the player's own of on/reduced/off, but reduced while
    * Reduce Motion is active and the player's is not off"). The words are the row's own choices, in the plan's order.
+   * RULED (the lead's fr7q of Dec 10, 2026, 8:51 PM MT, row O2936: "the saved choice returns when Reduce Motion
+   * ends"): the store keeps the player's own choice throughout and nothing is written to it when Reduce Motion
+   * begins or ends; the scene is told the reduced word here meanwhile, and the row shows it
+   * (src/ui/binders/settings.ts, `FLASH`).
    */
   function flashingWord(): string {
     const own = String(store.setting(FLASHING)), row = settingRow(FLASHING);
@@ -2257,7 +2249,6 @@ export function createCore(options: CoreOptions): Core {
   /** One value of the Settings set: the Text size by its own road (a run that stands is told), the others in the store. */
   function setSetting(name: string, value: string | number): void {
     if (name === TEXT_SIZE) core.setTextSize(Number(value)); else store.setSetting(name, value);
-    calmFlashing();
   }
 
   /** The moments of the Settings this window's family has a layout of. */
@@ -3651,7 +3642,11 @@ export function createCore(options: CoreOptions): Core {
     // it go before the save's pass is written, so the store never holds it; a saved ride abandoned (`settleKept`)
     // hands none, and so does a core not given the word (CoreOptions.resultLeftOpen): its ride's record goes with
     // the settlement, as before.
-    void saves.settle({ ...end, ...(options.resultLeftOpen === true ? { state } : {}), also: (draft, receipt) => { end.also?.(draft, receipt); settledRun = receipt.run_id; } });
+    // OWED O1789 (GAME-PLAN-systems.md l.531, a deed's count "as a line on Results when it moves"): what this
+    // settlement moved is told apart of the account before its writes and after them, and laid on the ride's
+    // view for the Results (src/ui/binders/g2/settled.ts). PICK (no line asks it of a page with no save, the
+    // block above, nor of a page loaded anew on an ended ride): neither says a line. To undo: the two takes here.
+    void saves.settle({ ...end, ...(options.resultLeftOpen === true ? { state } : {}), also: (draft, receipt) => { const before = keptOf(draft); end.also?.(draft, receipt); settledRun = receipt.run_id; (ui as SettledUi).settled = settledBetween(before, keptOf(draft)); } });
   }
 
   function afterEnd(route: string, banked: number): void {
@@ -3853,9 +3848,9 @@ export function createCore(options: CoreOptions): Core {
       if (sim !== null && sim.state.run.end === null && !halted) held.push(viewInput());
     },
     options: () => optionsNow(),
-    setReduceMotion(word) { store.setReduceMotionWord(word); calmFlashing(); },
+    setReduceMotion(word) { store.setReduceMotionWord(word); },
     setQuickChests(on) { store.setQuickChests(on); },
-    setDeviceReduceMotion(on) { deviceCalm = on; calmFlashing(); },
+    setDeviceReduceMotion(on) { deviceCalm = on; },
     flashing: () => flashingWord(),
     startRun(start, seed, capRow, buildCommit) { begin(start, seed, capRow, buildCommit); },
     rideAt(level, keptAlive = false) { ride(false, { type: DEED.ride, level, ...firstRideStart(data).loadout }, keptAlive); },
@@ -3976,6 +3971,18 @@ export function createCore(options: CoreOptions): Core {
     exported(made) {
       // On the view of a save this build cannot read the copy of what could be read is said on the view (`answered`).
       if (made && menu.id === RECOVERY && saves !== null && saves.readableExport() !== null) answered = RECOVERY_ANSWER.made;
+      // OVER A PAUSED RIDE (GAME-PLAN-settings.md l.68: Export is "Allowed from Title, Main and Pause"; rulings/LR508.md
+      // (g) and (h); floor reader 3's failing test, tests/app/export-tip-over-pause.test.ts): the line stands on the
+      // paused group's own form with the tip, where the Save group shown is the paused one and the family holds
+      // that form (the planning's name, or the build's with its mark). Nowhere else: a family without it and a
+      // save under a trouble's banner copy and say nothing, as before, and the form outside a run is never shown
+      // over a ride (Import and Delete would go live there).
+      if (made && menu.id === SETTINGS && aside) {
+        const paused = `${SETTINGS_SAVE.slice(GROUP.length)}${FROM_PAUSE}`;
+        const form = formOfSave({ kept: true, copied: true, paused: true }, settingsHeld());
+        if (troubleNow() === undefined && menu.moment === paused && menu.moment === settingsMoment(SETTINGS_SAVE) && form !== null) menu = at(SETTINGS, form);
+        return;
+      }
       if (!made || menu.id !== SETTINGS || aside) return;
       // The line stands on the Save group as it is shown outside a run: the form composed with the tip for how
       // the save stands (the second screens' helper's forms hold the line of no ride, a banner and the tip

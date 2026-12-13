@@ -1010,7 +1010,13 @@
       },
       "from": "assets-src/ui-kit/original/redraw/banner.save.plate.png",
       "asked_by": [
+        "victory",
+        "defeat",
+        "pause",
+        "end_run_confirm",
+        "leave_prompt",
         "main_menu",
+        "restart_confirm",
         "save_notices",
         "settings",
         "title"
@@ -1159,7 +1165,8 @@
       },
       "from": "assets-src/ui-kit/original/bar.boss.notch.notch.webp",
       "asked_by": [
-        "hud"
+        "hud",
+        "defeat"
       ],
       "hold": "run"
     },
@@ -2019,14 +2026,14 @@
     "button.seat": {
       "file": "kit/button.seat.webp",
       "size": [
-        241,
-        236
+        337,
+        330
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 241,
-        "h": 236
+        "w": 337,
+        "h": 330
       },
       "kind": "piece",
       "status": "not approved",
@@ -2156,7 +2163,10 @@
       },
       "default_state": "iron",
       "asked_by": [
-        "chest"
+        "chest",
+        "victory",
+        "defeat",
+        "pause"
       ],
       "hold": "run"
     },
@@ -5907,8 +5917,14 @@
       },
       "from": "assets-src/ui-kit/original/takes/icon_warning_t1.png",
       "asked_by": [
+        "victory",
+        "defeat",
+        "pause",
+        "end_run_confirm",
         "import_save",
+        "leave_prompt",
         "main_menu",
+        "restart_confirm",
         "resume_panel",
         "save_notices",
         "settings",

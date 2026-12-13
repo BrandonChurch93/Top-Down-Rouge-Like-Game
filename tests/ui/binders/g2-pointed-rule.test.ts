@@ -7,8 +7,9 @@
 // The carried files hold the pointed rule's stand-in in two forms: an element of the kit's first `divider`
 // (its row says `fault`), and a holder of two hairlines by code with a diamond of `pips` between them.
 // THE MENUS (the keeper's row O2373: thirty screens still laid the rule by code; the lead's ruling s2p: "each
-// binder calls it once"): the twelve menus of MENUS below are held with the four, each file bound as the road
-// binds a file with no view told. The Title is not among them yet: its binder is moved by an unlanded head.
+// binder calls it once"): the menus of MENUS below are held with the four, each file bound as the road binds a
+// file with no view told. The Title is among them: the rule under the game's name is Main's own, and it is the
+// kit's on both.
 // Held here, on every carried file of the screens G2 binds, bound as the page binds it:
 //   1. NO STAND-IN IS LEFT: no element names the part `divider`, and no holder is two hairlines and a diamond.
 //   2. EACH IS THE KIT'S THREE PARTS in the rule's own box: an arm from the box's left end to the star, the
@@ -35,6 +36,7 @@ import { bind as bindResults, screens as resultScreens } from '../../../src/ui/b
 import { bind as bindSettings, screens as settingsScreens } from '../../../src/ui/binders/settings';
 import * as stable from '../../../src/ui/binders/stable';
 import * as store from '../../../src/ui/binders/store';
+import * as title from '../../../src/ui/binders/title';
 import * as upgrades from '../../../src/ui/binders/upgrades';
 import * as worldMap from '../../../src/ui/binders/world_map';
 import { freshRunUi } from '../../../src/ui/flow';
@@ -60,7 +62,7 @@ const HAIR = 1e-3;
 const SHOWN = 12;
 
 /** The menus whose binders lay the rule (row O2373), each bound as the road binds a file with no view told. */
-const MENUS: readonly BinderModule[] = [buyConfirm, landView, loadout, mainMenu, mountWon, outfitter, refundConfirm, remapKeys, stable, store, upgrades, worldMap];
+const MENUS: readonly BinderModule[] = [buyConfirm, landView, loadout, mainMenu, mountWon, outfitter, refundConfirm, remapKeys, stable, store, title, upgrades, worldMap];
 
 const isFaulty = (el: LayoutElement): boolean => el.part === FAULTY;
 const isLine = (el: LayoutElement): boolean => el.fill !== undefined && el.part === undefined && kids(el).length === 0 && el.text === undefined && el.text_key === undefined;

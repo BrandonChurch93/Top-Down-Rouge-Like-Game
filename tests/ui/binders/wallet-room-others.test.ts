@@ -16,9 +16,11 @@
 // CURED for two, and held: the Abandon prompt and the Resume panel call `walleted`. A wallet of one digit up to
 // the digits of the most a wallet keeps (the data's `wallet_gold_max`) is drawn at the size of its row in every
 // carried file, the pill's right edge where the file has it (the pick of wallet.ts), and the grown pill meets
-// no word and no control it did not meet as composed, but in the two places wallet-room holds as owed for the
-// ten: the header's title on the upright phone and Main's lettering on the sideways phone (the stand-in of a
-// painting owed). OWED, one expected fail: it meets nothing at all.
+// no word and no control it did not meet as composed, but in the one place wallet-room holds as owed for the
+// ten: Main's lettering on the sideways phone (the stand-in of a painting owed; the row waits on Main's
+// painting). The header's title on the upright phone is held with the rest (the keeper's row O3360, the lead's
+// kp90 of Dec 12, 2026: ruling 62 drawn for the upright phone alone, the pill on a line of its own under the
+// header where the title and the pill do not hold one line). OWED, one expected fail: it meets nothing at all.
 // OWED for two until the cure of Dec 10, 2026 (src/ui/codex-head.ts; the two tests turned with it, see the
 // foot of this file), each then an expected fail: the Armoury and the Bestiary. MEASURED
 // with the same wrap laid on them and taken off again (Dec 10, 2026, in no head): the gold is then drawn at its
@@ -169,9 +171,8 @@ function walk(screen: Screen): Seen {
 
 /** The binders cured here (their `bind` wrapped in `walleted`), and those whose cure is their owner's pick. */
 const CURED = ['abandon_confirm', 'resume_panel'] as const satisfies readonly Screen[];
-/** The two places where a grown pill meets what stands beside it, as wallet-room holds them for the ten (OWED: the head of this file). */
+/** The one place where a grown pill meets what stands beside it, as wallet-room holds it for the ten (OWED: the head of this file). */
 const OWED: readonly { family: (typeof FAMILIES)[number]; on: string }[] = [
-  { family: FAMILIES.find((family) => family.startsWith('upright'))!, on: 'screen title' },
   { family: FAMILIES.find((family) => family.startsWith('sideways'))!, on: 'lettering word' },
 ];
 const owed = (meet: Meet): boolean => OWED.some((o) => o.family === meet.family && o.on === meet.on);
@@ -200,15 +201,15 @@ describe('the wallet on the Abandon prompt, the Resume panel, the Armoury and th
     expect(moved).toEqual([]);
     expect(narrow).toEqual([]);
   });
-  it('on the Abandon prompt and the Resume panel the grown pill meets no word and no control it did not meet as composed, but for the header\'s title on the upright phone and Main\'s lettering on the sideways phone', () => {
+  it('on the Abandon prompt and the Resume panel the grown pill meets no word and no control it did not meet as composed, but for Main\'s lettering on the sideways phone', () => {
     const meets = CURED.flatMap((screen) => walk(screen).meets);
     const [known, other] = [meets.filter(owed), meets.filter((meet) => !owed(meet))];
     const least: Record<string, number> = {};
     for (const meet of known) { const k = `${meet.at.split('/')[0]} ${meet.family} ${meet.on}`; least[k] = Math.min(least[k] ?? meet.digits, meet.digits); }
-    console.log(`wallets of the Abandon prompt and the Resume panel: ${meets.length} meet a word or a control: ${known.length} in the two places owed (the fewest digits: ${Object.entries(least).map(([k, n]) => `${k}: ${n}`).join(', ')}), ${other.length} elsewhere${other.length > 0 ? `; the first: ${other.slice(0, 4).map((meet) => meet.at).join(' | ')}` : ''}`);
+    console.log(`wallets of the Abandon prompt and the Resume panel: ${meets.length} meet a word or a control: ${known.length} in the one place owed (the fewest digits: ${Object.entries(least).map(([k, n]) => `${k}: ${n}`).join(', ')}), ${other.length} elsewhere${other.length > 0 ? `; the first: ${other.slice(0, 4).map((meet) => meet.at).join(' | ')}` : ''}`);
     expect(other.map((meet) => meet.at)).toEqual([]);
   });
-  // OWED (the head of this file): the day the two places are cured this turns, and the test above takes its place.
+  // OWED (the head of this file): the day the place is cured this turns, and the test above takes its place.
   it.fails('OWED: on the Abandon prompt and the Resume panel the grown pill meets no word and no control at all', () => {
     expect(CURED.flatMap((screen) => walk(screen).meets).map((meet) => meet.at)).toEqual([]);
   });

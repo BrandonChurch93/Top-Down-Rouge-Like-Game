@@ -1,5 +1,5 @@
 {
- "screen": "End the run confirm, end_run_confirm",
+ "screen": "End the run confirm, end_run_confirm_legend_cancel_not_approved",
  "screen_id": "UI26",
  "shape": "computer",
  "text_scale": 1.0,
@@ -1840,7 +1840,7 @@
      "scales": true
     },
     {
-     "name": "legend RESUME",
+     "name": "legend CANCEL",
      "box": [
       68.5,
       0.0,
@@ -1851,7 +1851,7 @@
      "size": 26,
      "scales": true,
      "align": "left",
-     "text_key": "run.pause.resume"
+     "text_key": "run.pause.leave_cancel"
     },
     {
      "name": "cap Enter",
