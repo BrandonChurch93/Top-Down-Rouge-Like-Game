@@ -1,0 +1,58 @@
+{
+ "take": 8,
+ "kind": "the ward alone",
+ "what_this_is": "the record of the ward's take 8 (the ward alone, a plate of flags, its courses level), written by me after the call; read by assets-src/floor-la1/proof_ward_plate.py",
+ "row": "O1565, fault (10)",
+ "file": "original/ward_look_t8.png",
+ "bytes": 3335608,
+ "sha256": "31ab90e03bed7b663544232473c4c9a99e3bd12eef4746b29211975a36000068",
+ "the_files_own_stamp": "Dec 13, 2026, 11:52:19 AM MT (by stat, read at 11:52:29 AM MT)",
+ "made": "Dec 13, 2026, 11:51 to 11:52 AM MT, by the workspace's picture tool, generate_image, model gpt_image_2_6_sunburst named in the call, 1:1 and an opaque ground asked, ONE call, ONE try, inside the lead's grant of 12 takes (fb105 (3); his fb107 (6): \"take 8 is yours by fb105 (3) with floor reader 2s read\"), on K1's bound given through floor reader 2 (\"GO on K1s bound of 11:50:33: ONCE, alone, not under 2,400 MB\"); the prompt and the script of the first picture read whole by floor reader 2 as drafts (11:43:24 AM MT, \"NO LINE AGAINST\"), laid with the drafts' bytes; the first picture, made by ONE run of that script (11:46 AM MT), seen whole by him before the call (11:49:15 AM MT). THE TOOL LAID THE FILE AS ward_look_t8.png.png, since I named it with its ending (a slip of mine); it was given its name by one mv on floor reader 2's GO (11:53:13 AM MT), the bytes untouched, the sha256 read before and after.",
+ "prompt": "prompts/prompt ward take 8.txt",
+ "the_prompts_sha256": "873875638d38301e0e108e3f480d90846d580199d03d3acdb72f1f3f872c422e",
+ "turned": "A NEW PROMPT AND A NEW FIRST PICTURE, on the lead's fb107 (11:23 AM MT): \"THE COURSES LIE LEVEL. ... the slant is dropped for the ward. The ward is a built court of its own inside the stakes; the lands loose lots keep their lie outside it.\" Take 7 taught that the tool keeps what it is handed closely. So the tool was handed a guide laid by script of TAKE 6's OWN SLABS (assets-src/floor-la1/ward_take8_input.py; its record is prompts/ward take 8 input.json): take 6 at its own size sheared by one linear map so that its seams lie level and upright; its slabs found one by one (108 in the pool); a court of level courses drawn by the seed, 38 courses of 25 to 44 px, 965 places of 27 to 74 px, the middle slab 54.4 by 32.8 px (2.5 times smaller than in take 6), every upright joint clear of those of the course above, ONE COURSE JOINT ON THE LEVEL DIAMETER THROUGH THE RING'S MIDDLE (rows 801 and 802 of the plate, 0.11 px from it; the ring's middle is not the plate's, it is read from the ward's input record); each place filled with one of take 6's slabs. ONE THING TURNED IN COLOUR BY THE SCRIPT (its PICK 6, on floor reader 2's word): a dark lower side along each slab, its own px times 0.55. Six working picks, each with its undo at its line. Asked of the tool in words: to keep the courses, the joints and the size of the guide; a floor of flagstones, not a wall of bricks; no two slabs alike; a dark lower side, rough, not stepped; no pale line all round, no pillow; mottled faces; thin dark joints with a little grass and moss; a pale grey-tan as the approved path's slabs; nothing but slabs to the four edges. The script needs scipy (1.18.1 on the seat, named to K1) beside numpy and Pillow.",
+ "passed_in": [
+  {
+   "file": "prompts/ward take 8 input take 6 slabs laid in level courses - 1254x1254.jpg",
+   "sha256": "0f03268888ac170b57c59adaab3bca555b78735ec9d67e4974eb2ffba73cb33b",
+   "what": "a court of level courses laid by script of the ward's take 6's own slabs: a picture shown to the tool, not a picture of the game"
+  },
+  {
+   "file": "prompts/ward take 1 input approved bridge and path - 836x470.png",
+   "sha256": "c9f4183c918b2dc960d56116b5d7e5f1a467398f6a4d5062ac91cc5daa296fc2",
+   "what": "a cut of the approved picture, key LA1, its px untouched; as with takes 1 to 7"
+  }
+ ],
+ "handed": {
+  "file": "prompts/ward take 8 input take 6 slabs laid in level courses - 1254x1254.jpg",
+  "sha256": "0f03268888ac170b57c59adaab3bca555b78735ec9d67e4974eb2ffba73cb33b",
+  "record": "prompts/ward take 8 input.json",
+  "label": "What the tool was handed first: take 6's own slabs laid in level courses by script. Not a picture of the game. NOT APPROVED."
+ },
+ "the_look": {
+  "file": "original/ward_look_t6.png",
+  "sha256": "2fc9b9ee868301e4fea1c400a3df69d7eba97687b4c1c18a352ee6c79fbad604",
+  "kind": "the ward alone",
+  "short": "TAKE 6",
+  "label": "The ward's take 6 (the seventh sheet's), the plate whose slabs the guide is laid of and the better stone by the lead's eye; take 7 (the eighth sheet's) is the plate before in time. NOT APPROVED.",
+  "sheet": "the seventh sheet"
+ },
+ "level": "The lead's fb107 (Dec 13, 2026, 11:23 AM MT): (1) \"THE COURSES LIE LEVEL.\"; (2) \"ONE WISH with it, no bound: a course joint on or near the level diameter through the middle; say on the sheet how far the nearest level seam lies from it.\"; (3) \"the knight on his horse about two slabs long, not three to four, and no slab as wide as he is long\". THE HORSE ALONE, without cloak and lance, is about 102 px of the still from tail to nose BY MY EYE on the knight's picture drawn alone at three times (STATED, measured by no script): about 91 px of the plate, about 1.7 of the guide's middle slabs.",
+ "sheet": "ninth sheet",
+ "name": "the ward's take 8, level courses, laid by script in the ring under the game's own lord and knight, beside take 6 and the approved picture",
+ "title": "THE WARD'S TAKE 8, LEVEL COURSES, LAID BY SCRIPT INSIDE THE RING UNDER THE GAME'S OWN LORD AND KNIGHT, beside take 6 and the approved picture",
+ "what": "Take 7 (the eighth sheet) held the size and the thin joints and lost the stone; the lead's eye on it (fb107, 11:23 AM MT): \"TAKE 6 STAYS THE BETTER STONE.\" and, on my question, \"THE COURSES LIE LEVEL.\" For this take a court of level courses was laid by script of take 6's own slabs, a course joint on the level diameter through the ring's middle, and the tool was asked to paint over that guide ONE court of old flagstones: level courses, upright joints broken from course to course, a dark lower side to each slab, thin worn rims, mottled faces. This sheet lays BOTH plates, take 6 and take 8, by the same lines inside the same locked ring under the same kept lord and knight, side by side, on its second page, and shows there, as fb107 (5) asks, the ring's line where a lot of the land's own slabs lies close outside the stakes. Judged by me; floor reader 2 opened the take whole before the run.",
+ "takes": "The ward: 8 made (take 1 on the second sheet, take 2 on the third, take 3 on the fourth, take 4 on the fifth, take 5 on the sixth, take 6 on the seventh, take 7 on the eighth, this one), 8 kept as working looks, 0 approved (tripwire 12 a piece).",
+ "the_ward_takes_made": 8,
+ "faults": "ward-take8-sheet-faults.txt",
+ "sheets_record": "ward-take8-sheet.json",
+ "two_pages": {
+  "why": "AS THE EIGHTH SHEET: one page of all the blocks would weigh more than the page-maker's limit (assets-src/walls-la1/proof35.py l.327, 3,000,000 B; the eighth sheet's one page came to 3,466,343 B at its first run and wrote nothing). The limit is not turned; nothing is left off and no picture is made smaller: PAGE 1 holds the legend, the approved cut, and what the tool was handed and gave; PAGE 2 holds both plates laid by script inside the ring (the whole stills, the ring's middle at 100 percent, each px twice) and the ring's line beside the land's own lot.",
+  "blocks_on_the_first": 2,
+  "names": [
+   "page 1 of 2, the ward's take 8, level courses, what was asked, what the tool was handed and gave and my faults, beside the approved picture",
+   "page 2 of 2, the ward's take 8, level courses, laid by script in the ring under the game's own lord and knight, beside take 6"
+  ],
+  "second": "PAGE 2 OF 2 of the ninth sheet: THE WARD'S TAKE 6 AND TAKE 8, BOTH LAID BY SCRIPT inside the ring's line under the game's own kept lord and knight; last, THE RING'S LINE AT ITS RIGHT with a lot of the land's own slabs close outside the stakes (the lead's fb107 (5): whether the two lies jar there). What the take is, how it was made, how it is laid, what is asserted and measured (the level seams and the knight's length with it), the approved picture and MY LIST OF FAULTS stand on page 1 and are not said again here. WORKING, NOT APPROVED. Nothing of it is in the game: the game draws no ward."
+ }
+}

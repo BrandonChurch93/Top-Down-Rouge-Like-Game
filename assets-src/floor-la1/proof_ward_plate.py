@@ -69,6 +69,19 @@ T0 = "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagsto
 # 3,466,343 B at its first run (Dec 13, 2026, 10:46 AM MT), over the page-maker's limit (proof35.py l.327), and that
 # run stopped there, nothing written under proof/. Each page is weighed in the scratch folder first, as one page is.
 # The limit is not turned and the page-maker's quality is not turned. A record without the key makes one page as before.
+# PICK 5 (mine, a working pick; undo: take the key "level" out of the take's record): WHERE A TAKE'S RECORD NAMES
+# "level" (the lead's fb107 of Dec 13, 2026, 11:23 AM MT: the ward's courses lie level), THREE THINGS MORE, each
+# WRITTEN, NOT ASSERTED. (a) THE PLATE'S LEVEL SEAMS ARE MEASURED: a px is a seam px by ward_take7_input.py's own sieve
+# (its seams(), DARKER and BREADTH_TAKE, taken from it, not typed again); a level seam is a run of rows in each of
+# which at least LEVEL_SHARE of the px are seam px, and its place is the run's middle (where a slab has a dark lower
+# side, that side counts into the run of the joint under it); the page says how many were found and how far the
+# nearest lies from the level diameter through the ring's middle (fb107 (2)). (b) THE KNIGHT'S LENGTH IS MEASURED: the
+# breadth of the box of the px of alpha OPAQUE and over of his kept picture, drawn alone by the rider's rigdraw.py at
+# the page's own place and px a L, the cloak and the lance with it; the page says how many of the guide's middle slabs
+# that is and how long the guide's longest slab is against it (fb107 (3); the guide's figures are its record's).
+# (c) ONE CUT MORE, each px twice: RIM, the ring's line at its right, where a lot of the land's own slabs lies close
+# outside the stakes, so that it is seen whether the two lies jar there (fb107 (5)). Not numbers of the game.
+LEVEL_SHARE, OPAQUE, RIM = 0.5, 128, (1290, 690, 1942, 1000)
 
 
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -145,6 +158,40 @@ def build(n):
                 (0, 0, plate.width // 10, plate.height // 10), (plate.width - plate.width // 10, 0, plate.width, plate.height // 10),
                 (0, plate.height - plate.height // 10, plate.width // 10, plate.height), (plate.width - plate.width // 10, plate.height - plate.height // 10, plate.width, plate.height))],
             'the_lords_keys_drawn': drawn, 'the_knights_key': pw.KNIGHT_KEY, 'the_bodies_stand_at_L_from_the_rings_middle': {'lord': list(pw.LORD_AT), 'knight': list(pw.KNIGHT_AT)}}
+    level = tr.get('level'); level_words = None                                    # PICK 5
+    if level:
+        t7 = load('ward_take7_input')                                              # for its sieve alone: its main is NOT called
+        rows = np.flatnonzero(t7.seams(np.asarray(plate).astype(np.float64), t7.BREADTH_TAKE).mean(axis=1) >= LEVEL_SHARE); runs = []
+        for y in rows:
+            if runs and y == runs[-1][1] + 1: runs[-1][1] = int(y)
+            else: runs.append([int(y), int(y)])
+        seams_y = [(a + b + 1) / 2 for a, b in runs]                               # a row r holds y from r to r + 1
+        dia = (mid[1] - box[1]) / share[1]; near = min(seams_y, key=lambda y: abs(y - dia)) if seams_y else None
+        highs = [round(b - a, 1) for a, b in zip(seams_y[:-1], seams_y[1:])]
+        alone = Image.new('RGBA', today.size, (0, 0, 0, 0))
+        pw.rigdraw.rig(alone, (mid[0] + pw.KNIGHT_AT[0] * px_l, mid[1] + pw.KNIGHT_AT[1] * px_l), px_l, pw.KNIGHT_KEY)
+        kb = Image.fromarray(((np.asarray(alone)[..., 3] >= OPAQUE) * 255).astype(np.uint8)).getbbox(); long_px = kb[2] - kb[0]
+        guide = json.load(open(os.path.join(HERE, tr['handed']['record']), encoding='utf-8'))['first']
+        assert guide['sha256'] == tr['handed']['sha256'], "the guide's record is of another picture than the one handed"
+        g_mid = guide['the_middle_slab_of_the_court_px_breadth_and_height'][0]; g_long = guide['slab_lengths_px_least_and_most_with_the_joint'][1]
+        made['level'] = {'a_level_seam_is_a_run_of_rows_with_this_share_of_seam_px': LEVEL_SHARE, 'the_sieve': 'assets-src/floor-la1/ward_take7_input.py, seams(), DARKER and BREADTH_TAKE',
+                         'level_seams_found': len(seams_y), 'their_places_y_of_the_plate': seams_y, 'the_level_diameter_through_the_rings_middle_y_of_the_plate': round(dia, 2),
+                         'the_nearest_level_seam_y': near, 'it_lies_from_the_diameter_px_of_the_plate': None if near is None else round(abs(near - dia), 2),
+                         'it_lies_from_the_diameter_px_of_the_still': None if near is None else round(abs(near - dia) * share[1], 2),
+                         'it_lies_from_the_diameter_L': None if near is None else round(abs(near - dia) * share[1] / px_l, 3),
+                         'course_heights_between_the_seams_found_px_least_and_most': [min(highs), max(highs)] if highs else None,
+                         'the_knights_box_of_px_of_alpha_this_and_over': OPAQUE, 'the_knights_box': list(kb), 'the_knights_length_px_of_the_still': long_px,
+                         'the_knights_length_px_of_the_plate': round(long_px / share[0], 1), 'the_guides_record': 'assets-src/floor-la1/' + tr['handed']['record'],
+                         'the_guides_middle_slab_px_of_the_plate': g_mid, 'the_knight_is_this_many_of_them_long': round(long_px / share[0] / g_mid, 2),
+                         'the_guides_longest_slab_px_of_the_plate': g_long, 'it_is_this_share_of_the_knights_length': round(g_long * share[0] / long_px, 2), 'RIM': list(RIM)}
+        lv = made['level']
+        level_words = (f"{level} LEVEL SEAMS FOUND on the plate as the tool gave it: {len(seams_y)} (a level seam is a run of rows in each of which at least {LEVEL_SHARE} of the px are seam px by ward_take7_input.py's sieve; its place is the run's middle). "
+                       + (f"The level diameter through the ring's middle lies at y {dia:.1f} of the plate. THE NEAREST LEVEL SEAM LIES AT y {near:.1f}: {lv['it_lies_from_the_diameter_px_of_the_plate']} px of the plate from it, "
+                          f"{lv['it_lies_from_the_diameter_px_of_the_still']} px of the still, {lv['it_lies_from_the_diameter_L']} L. " if seams_y else "NONE FOUND: no level seam can be set against the level diameter. ")
+                       + (f"The courses between the seams found are {min(highs)} to {max(highs)} px of the plate high. " if highs else "")
+                       + f"THE KNIGHT'S LENGTH, by the box of the px of alpha {OPAQUE} and over of his kept picture ({pw.KNIGHT_KEY}) drawn alone, the cloak and the lance with it: {long_px} px of the still, {lv['the_knights_length_px_of_the_plate']} px of the plate. "
+                       f"The guide's middle slab is {g_mid} px of the plate long (its record): he is {lv['the_knight_is_this_many_of_them_long']} of them long; the guide's longest slab is {g_long} px, {lv['it_is_this_share_of_the_knights_length']} of his length. "
+                       "WRITTEN, NOT ASSERTED. NOT MEASURED: a slab's size on the take itself; whether an upright joint runs on through two courses; the horse alone without cloak and lance.")
     whole = lambda im: im.resize((WHOLE_WIDE, round(im.height * WHOLE_WIDE / im.width)), Image.LANCZOS)
     def px_twice(v, cut=TWICE):
         c = v.crop(cut); return c.resize((c.width * 2, c.height * 2), Image.NEAREST)
@@ -183,6 +230,7 @@ def build(n):
                f"of the whole plate {made['mean_colour_of_the_whole_plate']}; of its four corners {made['mean_colour_of_the_plates_four_corners_a_tenth_of_its_side_each']}. "
                "NOT MEASURED: a flag's size; whether the plate's flags are the look's flags; whether a seam helps to judge a lane; whether a warning, a strike, a pickup or a number reads on these flags; "
                "the ward without the ring; other windows than the iPad; the closer view; how the game would lay it (no file of src moves before the look sample)."),
+              *([('THE LEVEL COURSES, MEASURED BY THIS SCRIPT (PICK 5)', level_words)] if level else []),
               ('TAKES', tr['takes']),
               ('SEEN ON THIS PAGE, AND MY PICKS', faults or 'NOT YET WRITTEN.')]
     blocks_look = [("THE APPROVED PICTURE (key LA1), px untouched: the cut that was passed in", [[("Approved by Brandon: the bridge, the path of slabs to it and the meadow.", second, [])]]),
@@ -203,7 +251,9 @@ def build(n):
                        (f"TAKE {n} LAID BY SCRIPT inside the ring's line, the game's own lord and knight over it.", whole(view), [])]]) if look_is_plate else None,
                     ("100 PERCENT, THE MIDDLE OF THE RING", [[(f"TAKE {n} LAID BY SCRIPT, the first sheet's rows and columns; the game's own kept bodies.", view.crop(CLOSE), [])]]),
                     ("EACH PX TWICE: THE SAME FLAGS' PLACE BETWEEN THE LORD AND THE KNIGHT",
-                     [[(f"{before} LAID BY SCRIPT.", px_twice(view0, half), []), (f"TAKE {n} LAID BY SCRIPT, the same rows and columns.", px_twice(view, half), [])]]) if look_is_plate else None]
+                     [[(f"{before} LAID BY SCRIPT.", px_twice(view0, half), []), (f"TAKE {n} LAID BY SCRIPT, the same rows and columns.", px_twice(view, half), [])]]) if look_is_plate else None,
+                    ("EACH PX TWICE: THE RING'S LINE AT ITS RIGHT, A LOT OF THE LAND'S OWN SLABS CLOSE OUTSIDE",
+                     [[(f"TAKE {n} LAID BY SCRIPT inside the ring's line; right of the stakes the land's own lot of slabs, as the game draws it.", px_twice(view, RIM), [])]]) if level else None]
     blocks = [b for b in blocks_plate if b] if look_is_plate else blocks_look
     two = tr.get('two_pages')                                                      # PICK 4
     if two:
@@ -220,7 +270,8 @@ def build(n):
                'the_approved_picture': {'file': pw.APPROVED, 'sha256': sha(appr_raw), 'cut': bx},
                'made': made,
                'picks': {'from': 'assets-src/floor-la1/proof_ward.py', 'CLOSE': list(CLOSE), 'EDGE': list(EDGE), 'TWICE': list(TWICE), 'INSIDE_PX': INSIDE_PX, 'WHOLE_WIDE': WHOLE_WIDE,
-                         'LORD_AT': list(pw.LORD_AT), 'LORD_KEY': pw.LORD_KEY, 'KNIGHT_AT': list(pw.KNIGHT_AT), 'KNIGHT_KEY': pw.KNIGHT_KEY}, 'pages': []}
+                         'LORD_AT': list(pw.LORD_AT), 'LORD_KEY': pw.LORD_KEY, 'KNIGHT_AT': list(pw.KNIGHT_AT), 'KNIGHT_KEY': pw.KNIGHT_KEY,
+                         **({'LEVEL_SHARE': LEVEL_SHARE, 'OPAQUE': OPAQUE, 'RIM': list(RIM)} if level else {})}, 'pages': []}
     if two: numbers['two_pages'] = two
     return {'title': title, 'under': under_t, 'legend': legend, 'blocks': blocks, 'name': name, 'numbers': numbers, 'faults': faults, 'record': tr['sheets_record'], 'two': two}
 

@@ -1,0 +1,99 @@
+{
+ "what": "the first picture passed in with the ward's take 8: a court of level courses laid by script of take 6's own slabs, a picture shown to the tool, not a picture of the game",
+ "row": "O1565, fault (10)",
+ "first": {
+  "file": "ward take 8 input take 6 slabs laid in level courses - 1254x1254.jpg",
+  "bytes": 931529,
+  "sha256": "0f03268888ac170b57c59adaab3bca555b78735ec9d67e4974eb2ffba73cb33b",
+  "px": [
+   1254,
+   1254
+  ],
+  "jpeg_quality": 95,
+  "made_of": "assets-src/floor-la1/original/ward_look_t6.png",
+  "its_sha256": "2fc9b9ee868301e4fea1c400a3df69d7eba97687b4c1c18a352ee6c79fbad604",
+  "its_mode_as_given": "RGB",
+  "by": "the take as RGB, at its own size, one linear map of the plane about the middle (the_map) that turns its seams from [40.0, 156.5] degrees clockwise from level to [90.0, 180.0], each px the mean of 2 x 2 px of the take; its slabs found as patches of px that are no seam; a court of level courses drawn by the seed 20261202; each place filled with one slab of the pool brought to the place's size by LANCZOS; the joints 2 px wide in the middle colour of the take's seam px; along each slab's lower edge a band of its own px made darker, each px times 0.55; no other colour turned",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "the_lie_of_the_take_read_from": "assets-src/floor-la1/prompts/ward take 7 input.json",
+  "the_map": [
+   [
+    0.718251,
+    -0.855978
+   ],
+   [
+    0.445562,
+    1.024723
+   ]
+  ],
+  "the_sheared_take_px": [
+   1975,
+   1844
+  ],
+  "patches_found": 367,
+  "slabs_in_the_pool": 108,
+  "the_middle_slab_of_the_take_px_breadth_and_height": [
+   136.0,
+   82.0
+  ],
+  "smaller": 2.5,
+  "the_middle_slab_of_the_court_px_breadth_and_height": [
+   54.4,
+   32.8
+  ],
+  "courses": 38,
+  "course_heights_px_least_and_most": [
+   25,
+   44
+  ],
+  "places": 965,
+  "slab_lengths_px_least_and_most_with_the_joint": [
+   27,
+   74
+  ],
+  "the_rings_middle_read_from": "assets-src/floor-la1/prompts/ward take 1 input.json",
+  "the_rings_middle_in_this_picture_px": [
+   627.0,
+   802.11
+  ],
+  "a_course_joint_lies_on_the_rows": [
+   801,
+   802
+  ],
+  "the_joints_line_is_y": 802,
+  "it_lies_this_many_px_from_the_level_line_through_the_rings_middle": 0.11,
+  "the_joints_colour": [
+   126,
+   101,
+   57
+  ],
+  "the_dark_lower_side_px_least_and_most": [
+   2,
+   6
+  ],
+  "a_slab_of_the_pool_lies_this_often_least_and_most": [
+   0,
+   23
+  ],
+  "mean_colour_of_the_take": [
+   191.2,
+   161.4,
+   128.6
+  ],
+  "mean_colour_of_this_picture": [
+   179.0,
+   150.6,
+   119.6
+  ]
+ },
+ "picks": {
+  "1": "the cross joints turned to 90.0 degrees clockwise from level, the long seams to 180.0",
+  "2": "a seam px is darker by 10 of 255 than the mean of 61 px round it; a slab of the pool lies whole inside the sheared take, fills 0.8 of its box and is between 0.55 and 1.8 times the middle slab both ways",
+  "3": "the middle slab 2.5 times smaller than in take 6, both ways",
+  "4": "a course is 0.75 to 1.35 of the middle height, a slab 0.65 to 1.25 of the middle breadth; upright joints at least 9 px from those of the course above",
+  "5": "joints 2 px wide; a slab drawn from the 6 of nearest shape; the mean of 2 x 2 px; LANCZOS; a JPEG of quality 95",
+  "6": "the dark lower side laid by the script: a band 3 to 5 px high, a px up or down in runs of 3 to 9 px, each px times 0.55"
+ }
+}
