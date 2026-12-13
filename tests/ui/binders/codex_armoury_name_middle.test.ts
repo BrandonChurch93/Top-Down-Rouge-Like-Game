@@ -14,12 +14,15 @@
 // pixels are the kit's to measure on its stills (its row (n), by its own cells).
 // No word and no number of the game is typed here.
 import '../fit/limit-files';
+import { readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { each, named } from '../../../src/ui/bind';
 import { armouryMoment, bind, chosenIn, entries, foundWeapons, isMet, sectionOf, show, shownView } from '../../../src/ui/binders/codex_armoury';
 import type { ArmouryView } from '../../../src/ui/binders/codex_armoury';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import { NAME_SCREENS, namesOnMiddle } from '../../../src/ui/name-middle';
 import { widths } from '../../../src/ui/own-words';
 import { composed, linesOf, ready, type Word } from '../warning-walk';
 import { everyFile, said } from './screens3_helpers';
@@ -31,6 +34,10 @@ await ready();
 const NAME_MS = 240_000;
 const SCREEN = 'codex_armoury';
 const NAME = 'entry name';
+/** The pane the name stands in, as the files name it. */
+const DETAIL = 'detail';
+/** The folder of every screen's carried files. */
+const LAYOUTS = fileURLToPath(new URL('../../../src/ui/layouts/', import.meta.url));
 /** How many faults a red test shows of all it found. */
 const SHOWN = 8;
 /** What a test found, as it is shown: how many, and the first of them. */
@@ -108,5 +115,52 @@ describe('the Armoury: the name of the entry shown stands on the middle of its b
     expect(found(faults)).toEqual(NONE);
     // The file itself is as the carry has it after it was composed.
     for (const { file } of files) expect([...each(file.elements)].find((el) => el.name === NAME)?.valign, `${file.shape} ${file.text_scale}`).toBe('bottom');
+  }, NAME_MS);
+
+  // THE COMPOSER'S PASS TOUCHES NOTHING ELSE (the app builder's terms for the two lines in his src/ui/compose.ts, Dec 12,
+  // 2026, 7:32 PM MT: "every file but codex_armoury's comes back the SAME object, never a copy ...; the file given is
+  // never changed").
+  it('the composer\'s pass gives every file of another screen back as the same object, changes no file given, and on a file of the tab copies the way to the name alone', () => {
+    let others = 0;
+    const copied: string[] = [];
+    for (const screen of readdirSync(LAYOUTS, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()) {
+      if (NAME_SCREENS.has(screen)) continue;
+      for (const { moment, family, size, file } of everyFile(screen)) {
+        others += 1;
+        if (namesOnMiddle(file) !== file) copied.push(`${screen} ${moment} ${family}${size}`);
+      }
+    }
+    expect(others).toBeGreaterThan(0);
+    expect(found(copied)).toEqual(NONE);
+    expect([...NAME_SCREENS]).toContain(SCREEN);
+    const faults: string[] = [];
+    for (const { moment, family, size, file } of files) {
+      const at = `${moment} ${family}${size}`;
+      const before = structuredClone(file);
+      const told = namesOnMiddle(file);
+      expect(file, at).toEqual(before);
+      if (told === file) { faults.push(`${at}: not told again`); continue; }
+      // A second pass over what the first told finds nothing to do: the same object.
+      if (namesOnMiddle(told) !== told) faults.push(`${at}: told twice, copied twice`);
+      // Every piece is the file's own but those on the way to the name; the name differs by its `valign` alone.
+      const walk = (was: LayoutElement[], now: LayoutElement[], inside: boolean): void => {
+        if (was.length !== now.length) { faults.push(`${at}: a list of another length`); return; }
+        was.forEach((el, i) => {
+          const twin = now[i]!;
+          if (twin === el) return;
+          if (inside && el.name === NAME) {
+            const { valign: gone, ...rest } = el;
+            if (gone === undefined || twin.valign !== undefined || JSON.stringify(rest) !== JSON.stringify(twin)) faults.push(`${at}: the name differs by more than its valign`);
+            return;
+          }
+          const { children: kids, ...rest } = el;
+          const { children: twins, ...other } = twin;
+          if (kids === undefined || twins === undefined || JSON.stringify(rest) !== JSON.stringify(other)) { faults.push(`${at}: "${el.name}" is copied and is not on the way to the name`); return; }
+          walk(kids, twins, inside || el.name === DETAIL);
+        });
+      };
+      walk(file.elements, told.elements, false);
+    }
+    expect(found(faults)).toEqual(NONE);
   }, NAME_MS);
 });
