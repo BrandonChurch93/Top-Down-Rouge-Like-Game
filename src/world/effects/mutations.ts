@@ -1447,12 +1447,25 @@ export const FROST = {
    * outline reads on your sheet").
    */
   most: 0.45,
-  /** The breath is its front alone on the tick it is laid and its whole key from this share of its shown life. */
-  outBy: 0.35,
+  /**
+   * The breath is its front alone on the tick it is laid and its whole key from this share of its shown life; until then the whole
+   * key comes in under the front EVENLY, by the share of that time gone.
+   * PICK of the effects painter (ROW O1147, the lead's fx195a of Dec 13, 2026, 3:05 PM MT: the pop is a fault whose cure is code; no
+   * line of the plan names a pace for the breath's paint): 0.4, evenly. Until Dec 13 it was 0.35 by the cube of what was left, and
+   * over the scene's kept ticks the cone went from next to nothing on the rules' tick to 0.86 of the most one tick later (MEASURED:
+   * tests/world/effects/keys.test.ts, NO POP). To undo: 0.35 here and, in frostBreath, `most * (1 - u * u * u)` with
+   * `u = 1 - clamp01(t / FROST.outBy)` in the place of `most * (t / FROST.outBy)`.
+   */
+  outBy: 0.4,
   /** From this share of its life the near part goes, from the knight outward. */
   tailFrom: 0.5,
-  /** At the end of its life the breath has lost this share of its opacity. */
-  fade: 0.5,
+  /**
+   * At the end of its life the breath has lost this share of its opacity.
+   * PICK of the effects painter (ROW O1147, the same word of the lead): 0.8, so the last picture, the far part alone, is a fifth of
+   * the most and what goes out after it is little. Until Dec 13 it was 0.5: the far part stood at half the most on its last tick
+   * and was gone on the next. To undo: 0.5.
+   */
+  fade: 0.8,
 } as const;
 
 /** A stage of the frost line as the data names it: the breath's whole angle in degrees and its length in L (index.ts, frostStagesOfTheData). */
@@ -1470,7 +1483,10 @@ export const FROST_PLACES: { readonly madeBy: string; readonly muzzleL: readonly
  * The frost line's breath from its keys (the part fx-frost). It reads: x, y = the cone's point (the knight);
  * size = its length; angle = its direction; arc = its HALF angle, in radians; t = the share of its shown life;
  * x2, y2 = THE MUZZLE'S POINT in the picture where the scene names one (another place than x, y), else the
- * knight's place (the scene of today), and then the muzzle of the keys is taken (`FROST_PLACES`).
+ * knight's place, and then the muzzle of the keys is taken (`FROST_PLACES`). The scene names it (src/scenes/level/model.ts,
+ * the rider's `aimAt(..., 'muzzle')`: the painted muzzle turned about his middle to the breath's way); where that point does
+ * not stand over the cone's upper side there is NO FALL (below), so the breath a player sees then begins where the cone's own
+ * keys begin: at the rider's body's round (ROW O1147, cut.py: one more plume from the cone's point).
  * `stages`: the stages of the data, for each of which cut.py made four keys named by the stage's angle: the
  * whole key, its front (the near part), its tail (the far part), and the fall.
  * THE CONE (the hit shape, which stays the rules': BUILD-57, point 8): the keys of the stage whose angle is
@@ -1519,8 +1535,8 @@ export function frostBreath(book: FrameBook, settings: SettingsOf, stages: reado
     const late = clamp01((t - FROST.tailFrom) / (1 - FROST.tailFrom));
     // the opacity meant where the breath is whole, and the whole key's share of it
     const most = FROST.most * bright * (1 - FROST.fade * late);
-    const u = 1 - clamp01(t / FROST.outBy);
-    const under = t < FROST.outBy ? most * (1 - u * u * u) : most * (1 - late);
+    // evenly (ROW O1147; the PICK is marked at FROST.outBy)
+    const under = t < FROST.outBy ? most * (t / FROST.outBy) : most * (1 - late);
     // the picture over it: what is wanting for the two as one to be `most`
     const second = under < most ? (most - under) / (1 - under) : 0;
     const lay = (name: string, f: { wL: number; hL: number; ax: number; ay: number }, alpha: number): void => {

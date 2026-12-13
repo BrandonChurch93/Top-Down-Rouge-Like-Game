@@ -186,6 +186,8 @@ describe('the three parts of the keys', () => {
     // The test's own two bars. NEAR: a tenth of an L past the round (the keys of before began 0.6 to 0.75 L from the knight, the round
     // being rider_body_radius_L). WANDER: 0.08 L across (the sides of the keys of before, cut along a ruled line, wandered by 0.02 to 0.04 L,
     // which is the picture's own light and dark at that line).
+    // PICK of the effects painter, the two bars NEAR and WANDER (no line of the plan names a bar for the breath's paint; a working look's,
+    // under the lead's fx20). To undo: the two constants below.
     const NEAR = 0.1, WANDER = 0.08;
     const rows = frostMeasured.rows as unknown as { deg: number; side: string; beginsOnTheMiddleL?: number; sideWanderL?: number[] }[];
     expect(rows.length).toBe(2 * frostStagesOfTheData().length);
@@ -705,6 +707,8 @@ describe('the frost line\'s breath, from its keys', () => {
   });
   it('ROW O1147, NO POP (the lead\'s fx195a, Dec 13, 2026, 3:05 PM MT): on an item of the scene\'s kept time the breath comes and goes by steps. What is SEEN of the cone on a tick is the opacity of its pictures as one, each weighed by the share of the whole key\'s paint its own key holds, as a share of FROST.most. From nothing to its first picture, from each listed tick to the next and from its last picture to nothing it changes by at most STEP; its last picture is at most LAST; and on one tick at least it is whole, at the most', () => {
     // The test's own two bars: no step over half the most; the last picture a quarter of the most or less.
+    // PICK of the effects painter, the two bars STEP and LAST (no line of the plan names a pace for the breath's paint; a working look's,
+    // under the lead's fx20). To undo: the two constants below.
     const STEP = 0.5, LAST = 0.25;
     // the scene's kept time, as the R94 clause below lays it: listed from the rules' tick to six ticks after it (src/scenes/level/kinds.ts, SHAPE_KEPT_S, at the rules' pace)
     const FROM = 300, UNTIL = 306;
