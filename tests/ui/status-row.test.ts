@@ -17,7 +17,7 @@ import {
   ROW_LOOK, rowElements, rowFootPx, rowTopPx, shapesOf,
 } from '../../src/ui/status-row';
 import type { MarkShapes, Row, RowKind } from '../../src/ui/status-row';
-import { FAMILIES, layoutWindow, pinnedRect } from '../../src/ui/window-rule';
+import { FAMILIES, layoutWindow, pinnedRect, TOUCH_FAMILIES } from '../../src/ui/window-rule';
 import type { Pin, WindowLayout } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
 import { STATUS_MARK, STATUS_MARK_LOOKS, STATUS_PIP, statusPictureBox, statusPipMost } from '../../src/world/marks/status';
@@ -61,9 +61,18 @@ describe('the row of status marks under a boss\'s bar: what it is laid from', ()
     expect(ROW_LOOK.outline).toBe(cssOf(STATUS_MARK.outline));
   });
 
-  it('the chip is the plan\'s number in every family, and its whole pixels in each window', () => {
-    for (const family of FAMILIES) expect(chipUnits(family)).toBe(settingNumber('hud_status_chip_pt'));
-    for (const [, lay] of lays()) expect(chipPx(lay)).toBe(Math.round(settingNumber('hud_status_chip_pt') * lay.pxPerUnit));
+  // THE SIZE ON THE COMPUTER (row O2170; the lead's ruling sh3bm of Dec 13, 2026, 8:32 AM MT, on the sheets of the
+  // built page: "the row under a boss bar is drawn at 24 px on the computer ... as the greater of hud_status_chip_pt
+  // and status_icon_plain_min_px, so that no new word and no new number enters the data. The iPad and both phones
+  // keep the number of the plan"; the marks painter's yes by path of 8:33:17 AM MT for the size alone). Both
+  // settings are read by name here, as in the row.
+  it('the chip is the plan\'s number in every touch family and, on the computer, the greater of it and the plain size of a mark; its whole pixels in each window', () => {
+    const plan = settingNumber('hud_status_chip_pt');
+    const greater = Math.max(plan, settingNumber('status_icon_plain_min_px'));
+    for (const family of TOUCH_FAMILIES) expect(chipUnits(family), family).toBe(plan);
+    expect(chipUnits('computer')).toBe(greater);
+    expect(lays().map(([, lay]) => lay.family).sort()).toEqual([...FAMILIES].sort());
+    for (const [name, lay] of lays()) expect(chipPx(lay), name).toBe(Math.round((lay.family === 'computer' ? greater : plan) * lay.pxPerUnit));
   });
 
   it('the five are drawn at one scale, the longest side of any of them as long as the chip', () => {
