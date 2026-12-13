@@ -1,5 +1,78 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 196: NO MOVER BY ITSELF (A FAILING TEST ALONE; THE HEAD IS A MOVER BY J 188 AND J 194 UNDER IT). O3512, THE RED: A SOLID TAKEN OFF THAT GOES ON IS TOLD 'lowered'
+
+WRITTEN 10:42 PM MT, Dec 12, 2026 (clock read 10:42:06 PM). Branch `agent/boss_builder-o3030-one`, ONE commit
+over 76b2b5bb766f87f1135db11a4744e6a8c3f30993 (J 195, PASSED by floor reader 9 at 10:27:53 PM, at origin, read
+back 10:28 PM). Never rebased, never forced, no join. No file of src is touched: ONE new test file of my own
+folder and this record.
+
+### O3512 (the keeper's PICK 1825, 10:36 PM; the contract builder's word, 10:38:50 PM)
+
+The fault I named in O3497 (10:23 PM) was READ as a fault by the scene builder (src/scenes/level/
+gone-barriers.ts l.190 to l.209 on 62ec54b5, STATED by the keeper): at src/sim/boss/breaker-la7.ts l.108 (the
+Boggart takes its stone up) and src/sim/boss/breaker-la8.ts l.247 (the knight pushes a lying drum) field.lower
+is called with no word, so the end is told 'lowered' and a spent stone or drum is drawn where the thing stood
+while it is carried or rolls on.
+
+The contract builder's word (STATED, READ by him on 53fd4b19, nothing run): "YES, say 'moved'" at both calls;
+types.ts grounds 'moved' on "NOTHING ENDED: the owner takes the solid off because the thing goes on", and its
+own example "a lying drum pushed, that rolls on" is l.247, raised by nobody in that tick; "so a thing carried
+and raised later or not at all stands under the word". The event is still sent once, with `how` 'moved'. He
+owes a widening of the clause's words in his own files after the ninth; "your cure does not wait on it".
+
+THE RED: tests/sim/boss/breaker-carried-solid-moved.test.ts (new, 198 lines, the boss's fixture, the one
+event the stub field tells of each solid read by its number):
+- (A) the stone taken up as the opening ends: ONE end, 'moved';
+- (B) the stone taken up at a Rise again: ONE end, 'moved';
+- (C) the drum pushed: ONE end, 'moved';
+- (D) twice, the stone and a lying drum as their boss dies: ONE end, 'lowered'.
+
+MEASURED on 76b2b5bb with the file laid, alone (log moved-red-1, 10:40 PM, lowest 2,299 MB): 3 failed, 2 passed
+of 5, exit 1. (A), (B) and (C) each fail on ONE line, "expected [ 'lowered' ] to deeply equal [ 'moved' ]"
+(l.112, l.125, l.188); (D) passes twice. tsc 0 lines (log tsc-moved-1).
+
+MY PICK IN IT, a working pick (rule 24), clause (D): `hauled` of breaker-la7.ts is called from three seams,
+`looped`, `rose` and `over`. In `over` the fight ends and "what the boss made leaves the field with it"
+(ENEMIES-bosses.md l.111): the stone ENDS, it does not go on, so the word 'moved' ("NOTHING ENDED") is not
+said there and the end stays 'lowered', as a lying drum's does at breaker-la8.ts l.362 and the disk's at
+breaker-la3.ts l.221. The contract builder's word names "l.108 (the stone taken up)"; that the dying
+Boggart's stone is not under it is my reading. To undo: say 'moved' in `over` too and turn clause (D).
+
+NO MOVER: a test alone. The cure (the next commit) turns the word of one event; no state of the sim is
+written otherwise, and src/sim/loop/replay.ts reads no event (READ): by my reading it moves no stored ride.
+
+### WHAT ELSE THIS STRETCH (10:28 PM to 10:42 PM), nothing of it committed before this
+
+- O3495 AT ORIGIN, STATED by the contract builder (10:33:33 PM): agent/contract-o3495-boss =
+  bc5a25b5be7344ea71083d3feb798cbf1b578b0a (tree 3437429509dce06d67f4849cd9950f396b199ce4), the red
+  9439f11951615f831d1354bc3419a1fb1fdc1640 under it, the door 53fd4b19 under that; PASSED by floor reader 9 at
+  10:33:14 PM. His measures, STATED: the red 9 failed 7 passed of 16; with the cure 16 of 16; resumed 17 of 17;
+  writers-named 6 of 6; cleared-before 7 of 7; resume-ride 8 of 8; fight-rider 5 of 5; tsc 0. Made from my two
+  texts by the patch way (J 195); my YES to floor reader 9 at 10:32 PM. None of it is in my store.
+- The keeper's PICK 1723 (YES as I read it), PICK 1789 (O2911: nothing wanted of me), O3497 taken (my fault
+  to look at became O3512), O3030's foot line stands.
+- The keeper's dealt rows, each against 76b2b5bb (ancestors MEASURED by merge-base --is-ancestor; rides
+  MEASURED on my tree, each file alone): O3143 and O3293 carry it; O3132 closes under main on
+  tests/sim/boss/wayout-real-reader.test.ts 2 of 2; tests/sim/boss/helpers-inside.test.ts 3 of 3.
+- The keeper's PICK 1814, taken by him as PICK 1825: O3182 with O3173 (cd99542b6bff3f6fea3bb6649084c8e69ef8e64f
+  an ancestor; breaker-la6-seam-edges.test.ts 11 of 11, breaker-la6.test.ts 22 of 22), O3298
+  (9b492a15e72babbe6b051523a25108e92bea7931 an ancestor; its failing test was Land 7's, NOT RIDDEN here), O3177
+  (its test laid by 43deb358eea5ec15923724545b6da27668db9749; six-rides.test.ts 9 passed, 26 skipped of 35),
+  O3219 (9076a2449d54377cb56765e58c54f7a5cbcb5e8d an ancestor, not ridden now), O3351
+  (400f863ab3aed117cf75c41d94d0c02c2bf8d9f5 an ancestor, not ridden now): FIVE carry the head and close under
+  main. O3059 is NOT under it: its test stands on agent/boss_builder-o3059 =
+  2e6ba7aef68d745d0d62da26e1cf42739fd0d7af and reads SHOWER_FLIES, which the one head does not hold; its join
+  of de8389056d0ec41c04eef238419c90910e1b428e's line goes to the lead by the keeper; I begin nothing on it.
+- The pair's ONE test (the lead's bb113 (7)): it STANDS, tests/sim/boss/warlord-la2-guards-stand-at-entry.test.ts
+  clause (E); its ride on the two joined is owed at the join.
+- O3459, the keeper's one line: NO, READ. The Siege-Breaker Ogre of Level 1 of Land 1 is the plain form
+  (src/data/levels.json l.165 to l.173, strongerForm false); the Twin Charge is the stronger form's place alone
+  (src/sim/boss/index.ts l.5229, l.3440, l.3421) and B019 is said at one place, index.ts l.3363, in its second
+  run: B019 sounds first at Level 5 of Land 1 ("10:00 Breaker+", levels.json l.369).
+
+NOT RUN: the whole list, the build, the page, the stills; any file but those named.
+
 ## J 195: NO MOVER BY ITSELF (A RECORD ALONE; THE HEAD IS A MOVER BY J 188 AND J 194 UNDER IT). THE CONTROL OF O3489 BY NAME, O3495 BY THE PATCH WAY, O3497 ANSWERED
 
 WRITTEN 10:26 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o3030-one`, ONE commit over
