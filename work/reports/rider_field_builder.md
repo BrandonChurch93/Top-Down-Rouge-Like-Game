@@ -1,3 +1,91 @@
+## Dec 13, 2026, 3:32 AM MT: ROW O3498, ITS REST: THE VENOM TOAD'S OWN POOL AT A FALL AND A RISE, BY NAME: NO MOVER
+
+A NEW NAME, agent/rider-rise-pool-toad, over 9515303ce5862a55cca8eb2aba885a5ce6ff5f99 (my barrel head, at origin
+since 2:55:40 AM after floor reader 9's PASSED of 2:55:30 AM; taken by the lead into list two (4), lb240h). ONE
+commit: tests/sim/rider/rise-pool-ride.test.ts (21/0) and this record. No file of src moves: no rule, no ride of
+the game, no stored ride and not src/data/MANIFEST.json. It is a head of its own and not over the local O2980
+head, so that it does not wait on the data builder (rule 24 (3), one head a piece).
+
+1. THE ROW (the keeper's mail of 2:34 AM, his pick and my yes of 2:37 AM): what the lead's pr266 (3) left of row
+   O3498 is "NOT MET by any ride: a ride of the rules with a Venom Toad's own pool (src/sim/enemies/
+   skirmisher.ts, Land 3) at a fall and a rise", "a test alone beside tests/sim/rider/rise-pool-ride.test.ts".
+
+2. THE FINDING, MEASURED: IT WAS MET ALREADY AND HELD BY NO NAME. The clauses (8) to (11) of that file ride every
+   level of the land of the rule 'Lingering Bile' (that land is Land 3) and tell their pool by what it is NOT
+   (it lands once, it is none of the land's rule). The pools they meet at a fall with life left carry ONE name
+   at each view, 'Acid Glob and Puddle', the Venom Toad's card: the failing line of the turned ride A below
+   prints "the pools met: Acid Glob and Puddle" at the data's own start and at ZOOM_NONE alike. They are two
+   pools a view: LA3.7 and LA3.10 at the data's own start, LA3.2 and LA3.10 at ZOOM_NONE (the failing lines of
+   the turned ride B). So (9), (10) and (11), which read every pool met, were asked of a Toad's own pool all
+   along; no clause said so, and a change of beds or seeds could have dropped the Toad unseen.
+   (That (9) to (11) read every pool met is STATED, from their text; the names and the levels are MEASURED.)
+
+3. WHAT IS LAID: clause (18), once a view, in the same describe as (8) (a clause there and not a file beside it,
+   so that it reads the rides (8) makes and costs no ride of its own; the keeper's "a test alone beside" is met
+   in its sense, said to him). It asks (a) that one pool at least of those met at (8) carries the name of the
+   card, TOADS_CARD, and (b) that each such pool was laid in a level of the land the card names, TOADS_LAND.
+   Both names are the plan's own words (game-plan/ENEMIES-behaviours.md l.261 "LA3 Venom Toad uses Acid Glob and
+   Puddle", l.263 the card's heading, l.771 "Skirmisher LA3 | Acid Glob and Puddle"), held as named consts
+   beside RULE, which is held the same way. No number is typed.
+
+4. NO PICK IN IT, and why I say so: the plan gives the line for each name. What the plan does not give is that a
+   hazard carries its card's name as `attack`: that is the enemies builder's code (skirmisher.ts, ACID and
+   poolsFollow), read here as it stands, no line of his touched or asked. If he renames it, (18) goes red and
+   its message lists the names that were met. Told to him in one line at the close.
+
+5. NO FAILING TEST FIRST, and why: there is no cure. The clause was green on its first ride (finding 2). Its
+   TEETH are shown instead by two turned rides, the file restored after each (md5 read):
+   A. TOADS_CARD turned to a name no pool carries: exit 1, 2 failed | 32 skipped; both views fail at (a).
+   B. TOADS_LAND turned to 'LA4': exit 1, 2 failed | 32 skipped; both views fail at (b), naming the pools.
+
+6. MEASURED (each alone, niced, under the flag, --fsModuleCache=false, the bin by its path; nothing beside it;
+   disk 10,380 MB free before and after each, the bound 8,000):
+   - whole type check, on b4da1a8c with the clause: exit 0, 3:00:48 to 3:01:17 AM;
+   - the file whole, on b4da1a8c with the clause: exit 0, 34 passed, 3:01:27 to 3:11:40 AM;
+   - turned ride A (on b4da1a8c), by the pattern "row O3498": exit 1, 2 failed | 32 skipped, 3:12:00 to 3:16:14 AM;
+   - the switch to this name (K1's yes of 3:13:14 AM; 0 ids lacking of 4 paths read): exit 0, 3:16:31 AM;
+   - whole type check ON THIS TREE: exit 0, 3:16:38 to 3:17:05 AM;
+   - turned ride B ON THIS TREE, the same pattern: exit 1, 2 failed | 32 skipped, 3:17:09 to 3:21:29 AM;
+   - the file whole ON THIS TREE, as committed (md5 c8b59fd7f057b32be4c8a1de2d9755c6): exit 0, 34 passed, none
+     failed, none skipped, 3:21:39 to 3:31:50 AM.
+   NOT RUN: npm test whole, npm run build, tools/skips.mjs --check, tools/picks.mjs --check, any other test
+   file, the stored rides, the bots, the play proof. 32 clauses became 34; no clause of another moved.
+
+7. WHAT A PLAYER SEES: nothing new. It holds what he has: in the marsh of Land 3, a knight who falls beside a
+   Venom Toad's acid puddle and rises again finds that puddle as it lay, is not hurt by it inside his safety,
+   and takes its one hit only once that safety is over and he still stands in it.
+
+8. OTHER THINGS SINCE THE ENTRY BELOW, so that this record is whole:
+   - 2:55:30 AM floor reader 9 PASSED 9515303c; pushed 2:55:40 AM, read back; rf137 to the lead (both heads).
+     His named things, no bar, NOT DONE and open here: (i) teeth not shown for clauses (1) and (12) of
+     food-barrel-far and (34), (35) of food-held-ride; (ii) no control beyond red-first for the barrel cure;
+     (iii) his (a) to (c) of e5bfadde; (iv) the scratch-log slip (closed by K1, 2:54:48 AM).
+   - The lead's lb240h (2:55 AM): 9515303c is in list two (4); the stored ride that names food is made anew
+     ONCE by him on the finished cut, none by me. His rf126 (2:58 AM): my laying pick stands for that head; that
+     today's laying spends about half of the plan's food where no player meets it is, by HIS pick, a fault to
+     cure in a LATER round. The keeper makes one row, mine: (a) MEASURE FIRST, no cure (by rider, level form and
+     both views, how many breakables laid come inside the window before they are removed or the ride ends, food
+     and standard apart; and how often the rider who reads the screen ends a level with the limit full);
+     (b) then at most three offers in words, the first to weigh being laying ahead of his ride by his heading;
+     each a MOVER, NONE BUILT before the lead's word; (c) then the failing test first. rf125 (6)(b): the rule is
+     kept (plan l.118, l.132). NOT BEGUN: it has no number yet.
+   - ROW O2980 with O3021, NOT FINISHED, LOCAL ONLY on agent/rider-field-o2980-first-defeat: 0a495bd7c4918130
+     c02a7c9e48b1bb18c124fb4f, the join of the contract builder's cb27ab96 over 9515303c (K1's yes and his lock
+     word GIT_OPTIONAL_LOCKS=0, 2:54:48 and 2:55:50 AM; exit 0, 2:56:18 AM; three paths, none mine), and
+     b4da1a8c869d3002be6db457cc6017930a0a586f, the riders builder's four lines in bots/riders.ts as a commit
+     named his (his yes by path; K1's one exception for a path under bots/). MEASURED there: tsc exit 0 after
+     each (2:56:26 to 2:56:54, 2:57:20 to 2:57:49 AM); tests/sim/contract/start-defeated-before.test.ts exit 0,
+     6 passed (2:59:00 to 2:59:04 AM). PASSED by floor reader 9 at 2:59:44 AM as a reading, with (i) no test
+     ridden on the joined tree (since done, the line before) and (ii) the PICK mark of the riders builder names
+     kp127 (7) where my message names rf124 (2). The riders builder, 3:04 AM: kp127 (7) is the mail HE holds
+     and his mark stays; rf124 (2) is the lead's mail to ME with the same rule; both are named here beside each
+     other and no word changes. The lead's lb240i (4) and K1's line of 3:03:51 AM: that head rides in no round
+     and is not pushed until the row is whole. What it waits on: the data builder's head with the setting
+     `first_defeat_least_gold` (addendum 060), asked for at 2:59 AM, not yet named to me. The red test and the
+     cure are drafted in scratch, NOT RUN and NOT APPLIED.
+   - MY SLIP: the 30-minute push. From 2:55:40 AM no push was made until this head's: the one local head was
+     held back by the lead's own word, and this one waited on its rides and its PASSED.
+
 ## Dec 13, 2026, 2:51 AM MT: ROW O3546, THE BARREL LEFT FAR BEHIND (92fa3e53 red, ef54ea18 the cure): A MOVER
 
 A NEW NAME, agent/rider-field-o3546-barrel, over e5bfadded79b7ad0c778441e1738f801045bd6d0 (my head
