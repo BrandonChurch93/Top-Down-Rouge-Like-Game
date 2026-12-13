@@ -11,8 +11,9 @@
 //
 // assets-src/ui-kit/head_soft/make.py makes the picture by code alone, of no take, and writes cut.json beside it.
 // A WORKING PICTURE, NOT APPROVED. Held of it:
-//   - THE RECORD IS THE FOLDER: the cut is a file beside cut.json of the size, the bytes and the sha256 it says; every
-//     picture of the folder is that cut; the record says it is not approved;
+//   - THE RECORD IS THE FOLDER: the cut is a file beside cut.json of the size, the bytes and the sha256 it says; the
+//     pictures of the folder are the record's cuts and no other (TURNED in KIT 196: the same maker makes the shade
+//     behind the hint beside it, ui_kit.hint_soft.test.ts); the record says it is not approved;
 //   - ONE FLAT INK: every px bears the dark that lies under the heading's own letters (src/data/ui/styles.json: the
 //     `base` of the treatment the style `title` names), and the record says that ink;
 //   - IT FALLS TO NOTHING ON ITS FOUR SIDES AND SAYS NO BLEED: nothing is drawn on its outermost lines, so the plate
@@ -50,6 +51,8 @@ const FOLDER = `${SRC}/head_soft`;
 const CUT = `${FOLDER}/cut.json`;
 /** The row the picture is made for. */
 const NAME = 'plate.heading.soft';
+/** The cut the same maker makes beside it (KIT 196, ui_kit.hint_soft.test.ts). */
+const BESIDE = 'plate.hint.soft';
 const MOMENT = 'kit/addenda/037-level-up-is-a-moment.md';
 const MARGIN = 'kit/addenda/038-level-up-keeps-one-margin.md';
 /** The windows the game is shown or recorded in: the four judged, the stores' and the film's (the trim's own list). */
@@ -107,17 +110,17 @@ function letters(): Map<string, number> {
 }
 
 describe('the soft dark plate of the heading of Level up, a working picture (KIT 194, O3522)', { timeout: READS_MS }, () => {
-  it('the record is the folder: the cut is the file it says, every picture of the folder is that cut, and it is not approved', () => {
+  it('the record is the folder: the cut is the file it says, the pictures of the folder are the record\'s cuts, and it is not approved', () => {
     const record = cuts();
     expect(record.status).toBe('not approved');
-    expect(Object.keys(record.cuts)).toEqual([NAME]);
+    expect(Object.keys(record.cuts).sort()).toEqual([NAME, BESIDE].sort());
     const c = cut();
     const bytes = bytesOf(c);
     expect(bytes.length, `${c.file}: its bytes`).toBe(c.bytes);
     expect(createHash('sha256').update(bytes).digest('hex'), `${c.file}: its sha256`).toBe(c.sha256);
     const p = picture(c);
     expect([p.width, p.height], `${c.file}: its size`).toEqual(c.size);
-    expect(readdirSync(join(ROOT, FOLDER)).filter((f) => f.endsWith('.png')), 'the pictures of the folder').toEqual([c.file]);
+    expect(readdirSync(join(ROOT, FOLDER)).filter((f) => f.endsWith('.png')).sort(), 'the pictures of the folder').toEqual(Object.values(record.cuts).map((r) => r.file).sort());
   });
 
   it('is one flat ink, the dark under the heading\'s own letters, on every px', () => {
