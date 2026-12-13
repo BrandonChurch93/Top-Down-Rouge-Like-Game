@@ -8,6 +8,43 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 9:49 AM MT, ROW O3708: A HIT IS ONE FLASH PICTURE, READ OF ALL OF THEM (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: e314ffb28305cf43e77eaaf1143005f970c743db (rows O3706 and O3707, the entry
+below) was pushed on K1's YES of 9:45:34 AM MT at 9:45:50 to 9:45:53 AM to agent/world-bodies-o1607 (96b9e025 to
+e314ffb2, MEASURED by ls-remote before at 9:45:50 and after at 9:45:53) by a script floor reader 2 had read whole
+(/tmp/w/o-hit/push.sh), and handed to the lead as bod255. The lead's answer to it is not in hand.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (ii)):
+tests/world/bodies/reduced-hit.test.ts, hitOf, handed back the FIRST flash picture a hit body lays (`laid.find`):
+a second flash picture laid beside it, under on or under reduced, passed the first case unseen.
+
+THE COMMIT: 23e16be9ab19401dd378b7e5a1b24ae25670db7f over e314ffb2, one path, 14 lines in and 3 out. A new shapesOf hands back every flash
+picture in the order laid; hitOf is its first, so every old expect reads what it read; two new expects in the
+first case: l.131 (with Flashing on the list holds the one picture), l.134 (under reduced the same). No source of
+the game is turned.
+
+MEASURED, Dec 13, 2026, MT, the file ONE call alone each time, niced, --fsModuleCache=false, node 0 before; the
+sums of the three scripts read before the row (row.sh cf8a73ac…, rides.sh aafcc822…, tsc.sh 50880581…):
+- GREEN: 3 of 3 (9:46:24 to 9:46:29 AM).
+- TWO CONTROLS: ONE CALL added on one line of a copy of src/world/bodies/regular.ts, which lays the hit's own
+  picture a second time; laid over by cp and back by its sum after each. c1 l.402 (the whole white with Flashing
+  on), c2 l.406 (the tint under reduced). Each RED in one clause, ONE AssertionError, at the line written before
+  the first ride and at no other: c1 l.131 (1 failed, 2 passed; 9:46:34 to 9:46:39 AM); c2 l.134 (1 failed, 2
+  passed; 9:46:44 to 9:46:49).
+- The type check once, alone, after the last turn: exit 0, 0 lines (9:46:53 to 9:47:07 AM).
+- The lowest free disk 3,733 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the two controls on the OLD text (that the old text passes them is STATED by reading).
+NOT HELD BY A CONTROL: the giant's half of l.131 and l.134 (the second body of the two, painted by
+src/world/bodies/big/painter.ts, the giants painter's: no copy of his file was bent); the green ride is its only
+measure.
+
+NEXT of the sweep, NOT BEGUN: the keeper's O3709 (tests/world/bodies/baked.test.ts, washOf l.86 and the filter of
+l.133 keep the ice's colour alone). UNKNOWN before it: whether that file is green on this tree as it stands (its
+clause of the pack against the ledger's record was red on 0f11c6cf, the sheets builder's word of 2:55 AM); the old
+text rides once first, named.
+
 ## Dec 13, 2026, 9:37 AM MT, ROWS O3706 AND O3707: A HIT LAYS ITS PULSE AND NOTHING ELSE, ASKED OF EVERY COLOUR (TESTS ALONE; NOTHING OF THE BUILT GAME TURNED)
 
 BEFORE THESE ROWS, owed to this file: 96b9e025622e15e3827e48d48ebe707469f6de50 (row O3691, the entry below) was
