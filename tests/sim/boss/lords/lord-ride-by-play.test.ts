@@ -67,9 +67,20 @@
 // camera (src/sim/rider/index.ts: ringFit of the ring as it stands), so every zoom is held between the fits
 // of his ring as it stood, and to the one zoom where his ring never changed (MEASURED Dec 13, 2026, on the
 // iPad: the first clause, written for one zoom, was red there). Not held: the pace of the zoom's way from
-// one fit to the next. Whether that knight brings a later land's lord
-// down inside the ride's patience is asked by clause (3) and bent by nothing here: a ride that does not end
-// clear is a red, told with its last turn.
+// one fit to the next.
+//
+// THE PATIENCE OF A RIDE BY PLAY (row O3624; turned Dec 13, 2026, by the lead's ruling ld223 of that day,
+// 6:17 AM MT: "the patience becomes the guard of a ride that stands still (her health not fallen and no step
+// turned for one levels length), the tests clock limit stays"). The rider of these rides is a stand-in kept
+// alive: the first ride's knight with what he takes on the way, steered by this file's kite, which rides him
+// off the lord. He does about a twentieth of the harm the plan reckons with (game-plan/BALANCE.md l.58,
+// "Lord kill time", each land's kill target; MEASURED Dec 13, 2026, on the seventh land's lord in the wide
+// window: five sixths of her health in forty-one minutes of her fight; in her second phase the kite's round
+// was twice her loop, so that he left each end as she walked up to him and never rode nearer to her than
+// three L). So the length of a ride is no measure of the fight: the kill time is the riders' to measure, not
+// this file's. What clause (3) asks stands: a ride that does not end clear is a red, told with its last
+// turn. A ride that stands still is given up and is such a red; the test's clock limit (WHOLE_RIDE_MS)
+// stands over every ride.
 //
 // THE TEXT SIZES (the same row, "the text sizes other than the first are not ridden"). The first land's lord
 // is ridden by THE SHORT RIDE at each Text size of the window rule after the first (src/ui/window-rule.ts
@@ -290,8 +301,19 @@ function ride(name: string, byPlay: boolean, of?: LordLevel, pct?: number): Rode
     bands: { beyond: tally(), under: tally(), clear: tally(), astride: tally() }, underByPhase: new Map(), astrideOutOfSafe: tally(), astrideInSafe: tally(),
     way: 0, offBar: 0, faults: [], hands: 0, steps: 0, end: 'not ended',
   };
-  // The most steps the ride may take: the lord's level twice over, and his fight as long again. A limit of the test.
+  // The most steps the ride may take to the lord's warning (and the short ride in all): the lord's level four
+  // times over. A limit of the test.
   const patience = Math.ceil(settingNumber('lord_level_length_s') / stepSeconds()) * (HALF + HALF);
+  // THE GUARD OF A RIDE THAT STANDS STILL (ld223, as the file's head tells it): from the lord's warning the
+  // ride is given up when, for as many steps as his level is long, his health has not fallen and no turn of
+  // his fight was written.
+  // PICK (ld223 says "her health not fallen and no step turned for one levels length" and is silent on what
+  // a step turned is and on the way to her): a step turned is a turn of his stage or his phase, as `turns`
+  // writes them; before his warning the limit above stands as it stood. To undo: `still` to the limit above
+  // and the loop's bound to `rode.steps < patience` alone.
+  const still = Math.ceil(settingNumber('lord_level_length_s') / stepSeconds());
+  let low = Infinity;
+  let movedAt = 0;
   const note = (t: Tally, tick: number, marker: LayoutElement | null, safe: boolean): void => {
     t.steps += 1;
     if (t.first < 0) t.first = tick;
@@ -318,7 +340,7 @@ function ride(name: string, byPlay: boolean, of?: LordLevel, pct?: number): Rode
   let shortLeft = -1;
   let hadBoss = -1;
   let stood: { x: number; y: number } | null = null;
-  for (; rode.steps < patience; rode.steps++) {
+  for (; rode.warningAt < 0 || !byPlay ? rode.steps < patience : rode.steps - movedAt < still; rode.steps++) {
     const before = core.state()!;
     if (before.run.end !== null) { rode.end = String(before.run.end.route); break; }
     if (before.run.overlay !== null) {
@@ -370,6 +392,7 @@ function ride(name: string, byPlay: boolean, of?: LordLevel, pct?: number): Rode
     if (key !== last) {
       last = key;
       rode.turns.push({ stage: fight.stage, phase: fight.phase ?? 1, tick, hp: lord?.hp ?? 0, maxHp: lord?.maxHp ?? 0 });
+      movedAt = rode.steps;
       if (fight.stage === 'warning' && rode.warningAt < 0) rode.warningAt = tick;
       if (fight.stage === 'fight' && rode.lockAt < 0) {
         rode.lockAt = tick; rode.lockBase = { ...state.view.base }; rode.lockZoom = state.view.zoom;
@@ -378,6 +401,7 @@ function ride(name: string, byPlay: boolean, of?: LordLevel, pct?: number): Rode
     }
     if (fight.stage === 'dead') { if (!byPlay) break; continue; }
     if (fight.stage === 'warning' || lord === undefined || lord.gone) continue;
+    if (lord.hp < low) { low = lord.hp; movedAt = rode.steps; }
     rode.zooms.add(state.view.zoom);
     if (fight.ring !== undefined && fight.ring !== null) rode.fits.add(ringFit(core.data, state.view.base, fight.ring.r).zoom);
     if (stood !== null) rode.way += Math.hypot(lord.pos.x - stood.x, lord.pos.y - stood.y);
