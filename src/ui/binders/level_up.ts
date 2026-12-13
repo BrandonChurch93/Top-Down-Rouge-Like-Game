@@ -25,6 +25,7 @@ import { LINES } from './stable';
 import { handDetail, handPane, handStrip } from './hand-detail';
 import { handNames } from './g2/hand-names';
 import { layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
+import { layBuildRows } from './first-hand-rows';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
 import { HAND_STANDARD } from '../flow';
@@ -1106,7 +1107,10 @@ function bindHand(elements: LayoutElement[], { state, file, ui, flashing, siblin
   // hold none; it stands again on the next hand that lays no plate over it"): the strip, with the frame the
   // file lays it in, where a plate laid on this frame meets it. To undo: these two lines.
   const under = underLesson(elements, plates, stripOf(elements));
-  if (under !== null) under.hidden = true;
+  // LINES LENT BY G, Dec 12, 2026, 8:35 PM MT, row O3449: where the strip is not drawn, the hand shows of the
+  // build what the lessons' own file shows, the HUD's rows at their place (the third screens helper's
+  // ./first-hand-rows.ts, PICK J98; addendum 037, rule 6). To undo: the call.
+  if (under !== null) { under.hidden = true; layBuildRows(elements, under, file, state, ui); }
   // THE DETAIL ON DEMAND (rule 4; the second screens helper's src/ui/binders/hand-detail.ts, his word of
   // 1:16 PM MT): the sheet over the card or the caption over the tool the finger has rested on, laid last.
   // Null or absent: nothing changes.

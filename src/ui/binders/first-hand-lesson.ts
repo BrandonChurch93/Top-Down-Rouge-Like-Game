@@ -186,6 +186,18 @@ export function firstHandLesson(state: State, ui: RunUi): LessonNow | null {
   return lessonNow(state, { ...factsOf([], ui), firstHandHoldsTools: true });
 }
 
+/**
+ * THE LESSONS' OWN FILE OF THE LESSON DUE ON THE HAND THAT STANDS, of the family and the Text size of the hand's
+ * file as carried (`file`); null where no lesson is due (`firstHandLesson`) or where the file is not on hand
+ * (`fileOf`). For the third screens helper's ./first-hand-rows.ts (row O3449; the one export lent by the screens
+ * and app builder, Dec 12, 2026, 8:35 PM MT): what the lessons' file shows of the build where the hand under a
+ * plate draws no strip. Nothing is changed here.
+ */
+export function lessonFileOn(file: LayoutFile, state: State, ui: RunUi): LayoutFile | null {
+  const due = firstHandLesson(state, ui);
+  return due === null ? null : fileOf(LESSONS, due.moment, file.shape, pctOf(file.text_scale));
+}
+
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const footOf = (box: readonly number[]): number => box[Y]! + box[H]!;
 /** The place of an element's own list in its file: the element's box moved by `within`, the place of the list that holds it. */

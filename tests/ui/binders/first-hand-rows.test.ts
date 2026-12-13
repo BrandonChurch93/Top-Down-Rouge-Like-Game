@@ -16,7 +16,7 @@
 //   2. a hand that draws no strip under a plate shows the rows its lesson's own file holds (THE RED CLAUSE);
 //   3. each row at the place its lesson's file gives it, which is the place of the HUD's own files;
 //   4. each row says what the HUD's own binder says of that slot for the same ride;
-//   5. no row meets a shown piece of the hand;
+//   5. no row meets a shown piece of the hand; where one would, none is laid (all the rows or none);
 //   6. the build is never shown twice: no row beside a strip that is drawn, no row twice;
 //   7. with no lesson facts of the app every hand is as it was.
 // No number of the game and no word of it is typed: the rows, their places and what they say are the files'
@@ -42,6 +42,9 @@ const ROW = /^(weapon|relic) slot \d+$/;
 const STRIP = 'build strip';
 /** The modes of a hand (src/ui/flow.ts `RunUi.handMode`): the choice, and the two pick steps. */
 const MODES: readonly RunUi['handMode'][] = ['pick', 'hold', 'banish'];
+/** The pieces of a hand's title, as its files name them; and the files of the two pick steps. */
+const TITLE = /^title banner /;
+const PICK_STEP = /^hand_pick_/;
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const meet = (a: readonly number[], b: readonly number[]): boolean => a[X]! < b[X]! + b[W]! && b[X]! < a[X]! + a[W]! && a[Y]! < b[Y]! + b[H]! && b[Y]! < a[Y]! + a[H]!;
 /** The boxes of a shown element and of what it holds, each in the window's own measure. */
@@ -57,6 +60,7 @@ const said = (thing: unknown): string => JSON.stringify(thing) ?? '';
 /** One carried file of the hand, bound once: what it shows of the build. */
 interface Case {
   at: string;
+  family: string;
   /** The rows the hand's file itself carries. */
   own: string[];
   /** The rows shown after the bind, as bound. */
@@ -70,6 +74,8 @@ interface Case {
   hud: Map<string, LayoutElement>;
   /** The names of the shown pieces of the hand, over its dim, that a shown row meets. */
   met: string[];
+  /** The names of the shown pieces of the hand, over its dim, that a row of the lessons' file would meet at its file's place. */
+  wouldMeet: string[];
 }
 
 const LESSONS = carried(LESSON_SCREENS[0]);
@@ -92,16 +98,19 @@ function caseOf(of: Carried, state: State, ui: RunUi, word: string): Case {
   const rows = rowsOf(elements);
   const dim = elements.findIndex((el) => el.dim !== undefined);
   const pieces = elements.slice(dim + 1).filter((el) => !ROW.test(el.name));
-  const met = pieces.filter((el) => boxesOf(el).some((box) => rows.some((row) => meet(row.box!, box)))).map((el) => el.name);
+  const meets = (list: readonly LayoutElement[]): string[] => pieces.filter((el) => boxesOf(el).some((box) => list.some((row) => meet(row.box!, box)))).map((el) => el.name);
+  const taught = lesson === undefined ? [] : lesson.file.elements.filter((el) => ROW.test(el.name));
   return {
     at: `${of.name} ${word}`,
+    family: of.family,
     own: of.file.elements.filter((el) => ROW.test(el.name)).map((el) => el.name),
     rows,
     strip: strip !== undefined,
     stripDrawn: strip !== undefined && strip.hidden !== true && holder?.hidden !== true,
-    taught: lesson === undefined ? [] : lesson.file.elements.filter((el) => ROW.test(el.name)),
+    taught,
     hud,
-    met,
+    met: meets(rows),
+    wouldMeet: meets(taught),
   };
 }
 
@@ -110,8 +119,10 @@ describe('the build on a hand that draws no strip under a lesson\'s plate (O3449
   let taught: Case[];
   /** With no lesson facts: every file and mode. */
   let bare: Case[];
-  /** The cases the row is about: the file lays a strip, the bind does not draw it, the lesson's file holds rows. */
+  /** The cases the row is about: the file lays a strip, the bind does not draw it, the lesson's file holds rows that stand clear of the hand. */
   let owed: Case[];
+  /** The same, but a row of the lessons' file would meet a piece the hand shows: none is owed there (all the rows or none). */
+  let lapped: Case[];
   beforeAll(() => {
     const core = makeCore();
     toHand(core);
@@ -127,14 +138,17 @@ describe('the build on a hand that draws no strip under a lesson\'s plate (O3449
         bare.push(caseOf(of, state, { ...none, handMode } as RunUi, `${handMode}, no lesson facts`));
       }
     }
-    owed = taught.filter((c) => c.strip && !c.stripDrawn && c.taught.length > 0);
+    owed = taught.filter((c) => c.strip && !c.stripDrawn && c.taught.length > 0 && c.wouldMeet.length === 0);
+    lapped = taught.filter((c) => c.strip && !c.stripDrawn && c.taught.length > 0 && c.wouldMeet.length > 0);
   }, RIDES_LOOP_MS);
 
   it('1. the files this test stands on: hands that draw no strip under a plate, of them some whose lesson\'s own file holds the HUD\'s rows and some whose file holds none; every such file a HUD\'s file beside it', () => {
     const hidden = taught.filter((c) => c.strip && !c.stripDrawn);
     expect(hidden.length).toBeGreaterThan(0);
     expect(owed.length).toBeGreaterThan(0);
-    expect(hidden.length).toBeGreaterThan(owed.length);
+    expect(hidden.length).toBeGreaterThan(owed.length + lapped.length);
+    // Every family whose lessons' file holds the rows has hands on which they stand clear.
+    expect(new Set(owed.map((c) => c.family))).toEqual(new Set([...owed, ...lapped].map((c) => c.family)));
     expect(owed.filter((c) => c.taught.some((row) => !c.hud.has(row.name))).map((c) => c.at)).toEqual([]);
     // With no lesson facts no plate is laid, and no strip is taken.
     expect(bare.filter((c) => c.strip && !c.stripDrawn).map((c) => c.at)).toEqual([]);
@@ -161,10 +175,14 @@ describe('the build on a hand that draws no strip under a lesson\'s plate (O3449
     expect(laid.every((c) => c.rows.some((row) => (row.children ?? []).length > 0))).toBe(true);
   }, RIDES_LOOP_MS);
 
-  it('5. no row meets a shown piece of the hand over its dim: no card, no tag, no tool, no plate, no word', () => {
+  it('5. no row meets a shown piece of the hand over its dim: no card, no tag, no tool, no plate, no word; where a row would, none is laid: all the rows or none', () => {
     const laid = owed.filter((c) => c.rows.length > 0);
     expect(laid.length).toBeGreaterThan(0);
-    expect(laid.filter((c) => c.met.length > 0).map((c) => `${c.at}: ${c.met.join(', ')}`)).toEqual([]);
+    expect(taught.filter((c) => c.met.length > 0).map((c) => `${c.at}: ${c.met.join(', ')}`)).toEqual([]);
+    expect(lapped.filter((c) => c.rows.length > 0).map((c) => `${c.at}: ${c.rows.length} rows over ${c.wouldMeet.join(', ')}`)).toEqual([]);
+    // KNOWN, as the files are carried: what laps is a pick step's wider plate and its words, on no hand of the choice itself.
+    expect([...new Set(lapped.flatMap((c) => c.wouldMeet))].filter((name) => !TITLE.test(name))).toEqual([]);
+    expect(lapped.filter((c) => !PICK_STEP.test(c.at)).map((c) => c.at)).toEqual([]);
   }, RIDES_LOOP_MS);
 
   it('6. the build is never shown twice (rule 6: "not drawn a second time"): beside a strip that is drawn, and on a hand whose lesson\'s file holds no rows, the rows are the hand\'s own file\'s and no other; no row stands twice', () => {
