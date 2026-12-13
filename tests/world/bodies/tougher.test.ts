@@ -10,6 +10,16 @@
 // picture, and the first picture's keys for an item without one, of a picture it holds no part for, of a form the pack
 // names no further picture for, and where the book holds no frame of the further part ("A painter that has no further
 // picture of a body draws its first"). No number of the game is typed here.
+// PICK (the mapper's row O1815; game-plan/ENEMIES-rosters.md l.23, DR-4, and game-plan/LEAD-RULINGS.md l.255, LR198,
+// gate (2): the plan measures how a tougher regular stands off its land's floor by its own tool, and asks no lift of
+// a painted form that clears that gate): the darks of the tougher Brigand Crossbowman are NOT lifted by a script; his
+// keys are drawn as his painter laid them. By that gate his keys AS CUT read 82.9 to 87.9 percent, over the plan's
+// line of it (assets-src/body-la1-brigand-crossbowman-tougher/gates.json, his painter's make.py with the plan's tool:
+// his measure, read by me; tests/world/rider/bodies-tougher.test.ts holds that record to the keys as they lie). On the
+// frames as packed and baked the gate is not measured: UNKNOWN. Reason beside it: no painted look is judged before
+// the look sample is approved, and the part's folder is the knight's painter's. TO UNDO: the trial of two strengths
+// (its sheet and record at cd7e8d3567646250a415cd4c56bd87d242d6333a, on no main) becomes one step of that part's
+// recipe by its owner, and this comment goes.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';

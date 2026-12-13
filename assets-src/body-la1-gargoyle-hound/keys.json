@@ -31,9 +31,14 @@
    "arrival-2",
    "arrival-3"
   ],
-  "t4_windup.png": [
+  "t12_windup.png": [
    "cal",
    "windup-1",
+   "unused",
+   "unused"
+  ],
+  "t17_windup.png": [
+   "cal",
    "windup-2",
    "windup-3"
   ],
