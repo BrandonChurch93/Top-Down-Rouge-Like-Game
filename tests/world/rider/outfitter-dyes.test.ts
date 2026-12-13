@@ -9,8 +9,10 @@
 // WHAT IS HELD: the record says what it is (no take, working cuts, not approved as laid, bound nowhere, in no
 // pack); each Round picture cut is a row of the approved list, by its blob, its sha256 and its bytes; the cuts are
 // the catalogue's dyes whose `Picture` names a figure of those pictures, each by its picture and its figure, no two
-// of one figure; every dye of the catalogue is cut or named as not cut, and none is left uncut whose Round picture
-// is a row of the approved list; each cut is the file the record names, byte for byte, of the size of its box, and
+// of one figure; every dye of the catalogue is cut or named as not cut, and each dye not cut carries its true
+// reason (its Round picture has no row of the approved list, or its picture is a row that is no Round picture of
+// this piece and whose tile asks no picture of its own: Original Colours, the knight's own); each cut is the
+// file the record names, byte for byte, of the size of its box, and
 // its box lies in its Round picture; a cut names the picture its tile asks of the layout; neither the kit's
 // register nor the menus' pack names a cut; in each of the four windows the room over the plinth and the tile's
 // picture are the layout's boxes in the window's pixels; a cut is laid in each as the game lays a picture whole
@@ -65,6 +67,8 @@ const ASKED_TAIL = '.webp';
 const FIGURE = /^([A-Z]+\d+)-(\d+)/;
 /** The record's word of a dye left uncut for want of a row of the approved list. */
 const NO_ROW = 'its Round picture has no row of the approved list';
+/** The record's word of a dye left uncut whose picture is a row of the approved list and no Round picture of this piece. */
+const NOT_ASKED = 'its picture is a row of the approved list and no Round picture of this piece';
 /** A picture at its file's own size. */
 const WHOLE = 1;
 
@@ -83,7 +87,7 @@ interface Rules { shapes: Record<string, { pt: [number, number]; px_per_pt: numb
 interface Catalogue { groups: Record<string, { order: string[]; items: Record<string, Record<string, { raw: string }>> }> }
 interface Source { key: string; tier: string; file: string; blob: string; sha256: string; bytes: number; px: [number, number]; figures: number; cut: number; notCut: number[] }
 interface Cut { id: string; name: string; sheet: string; figure: number; boxPx: Box; px: [number, number]; seenPx: number; layoutPicture: string | null; file: string; bytes: number; sha256: string }
-interface NotCut { id: string; name: string; picture: string; why: string; layoutPicture: string | null }
+interface NotCut { id: string; name: string; picture: string; row: string | null; why: string; layoutPicture: string | null }
 interface Laid { previewPx: Box; previewScale: number; previewShareOfRoom: number; seenSidePx: number; tilePx: Box; tileScale: number; tileSeenSidePx: number }
 interface Window { layout: string; windowPx: [number, number]; pxPerPt: number; previewRoomPx: Box; tileRoomPx: [number, number]; seenSideSpread: number; tileSeenSideSpread: number; laid: Record<string, Laid> }
 interface Record_ {
@@ -217,15 +221,23 @@ describe('the Outfitter\'s dyes of approved Round pictures, cut by a script: wor
     for (const n of r.notCut) expect(n.picture).toBe(group?.items[n.id]?.Picture?.raw);
   });
 
-  it('no dye is left uncut whose Round picture is a row of the approved list', () => {
+  it('a dye not cut carries its true reason: no row of the approved list, or a row that is no Round picture of this piece and whose tile asks no picture of its own', () => {
     const r = record();
     const rows = approved();
+    const sheets = words().sheets;
     expect(r.order.length).toBeGreaterThan(0);
     for (const n of r.notCut) {
       const m = FIGURE.exec(n.picture);
       expect(m, n.id).not.toBeNull();
-      expect(rows[(m as RegExpExecArray)[1] as string], n.id).toBeUndefined();
-      expect(n.why).toBe(NO_ROW);
+      const [whole, key] = m as unknown as [string, string];
+      // the approved list keys a picture alone (CO3) or a picture and its figure together (the knight's own)
+      const row = rows[whole] !== undefined ? whole : rows[key] !== undefined ? key : null;
+      expect(n.row, n.id).toBe(row);
+      expect(n.why, n.id).toBe(row === null ? NO_ROW : NOT_ASKED);
+      if (row !== null) {
+        expect(sheets, n.id).not.toContain(key);
+        expect(n.layoutPicture, n.id).not.toBe(`${ASKED_HEAD}${n.id}${ASKED_TAIL}`);
+      }
     }
   });
 
