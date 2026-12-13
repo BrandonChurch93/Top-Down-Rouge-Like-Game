@@ -20,8 +20,10 @@
  *      body comes to the place beyond it, on no step in the prop, on no step farther than the length, each
  *      step's answer the share it went. (That it went round is not held apart: a body that comes to the
  *      place and was on no step in the prop went round it.)
- *   5. A body that flies walks straight over the same prop (BALANCE-feel.md l.326, l.332).
- *   6. The wall of a locked ring (ENEMIES-bosses.md l.84) ends the step of a body that stood whole inside it,
+ *   5. A place IN a prop (it cannot open): the body walks straight at it and stands against the prop, on no
+ *      step in it; a step that went nowhere says 0.
+ *   6. A body that flies walks straight over the same prop (BALANCE-feel.md l.326, l.332).
+ *   7. The wall of a locked ring (ENEMIES-bosses.md l.84) ends the step of a body that stood whole inside it,
  *      as it ends a stride of the module's own (the lead's pb131); with no ring the same step goes whole.
  * WHAT IS NOT HELD: any hand's use of the word (the elites builder's, row O3136); the crowd's room; the
  * knight in the way; the body's speed told and its facing, which are the caller's.
@@ -86,7 +88,11 @@ function rest(e: Enemy): unknown {
   return copy;
 }
 
-/** A prop three body radii wide in the body's line toward the greater x, a body's radius of free ground before it, and the place as far beyond it. */
+/**
+ * A prop three body radii wide in the body's line toward the greater x, a body's radius of free ground before
+ * it, and the place as far beyond it and half a stride more: the straight way is no whole count of strides,
+ * so its last step is one cut short at the place.
+ */
 function propAhead(s: Scene): { prop: Solid; to: Vec; way: number } {
   const r = s.e.radius;
   const wide = r + r + r;
@@ -94,7 +100,8 @@ function propAhead(s: Scene): { prop: Solid; to: Vec; way: number } {
   const prop: Solid = { id: 1, class: PROP, shape: solidCircle(s.e.pos.x + off, s.e.pos.y, wide) };
   s.bed.state.field.solids = [prop];
   // The straight way, and half the round of the prop at the body's own distance: no walk round it is longer.
-  return { prop, to: { x: s.e.pos.x + off + off, y: s.e.pos.y }, way: off + off + Math.PI * (wide + r) };
+  const straight = off + off + s.len * HALF;
+  return { prop, to: { x: s.e.pos.x + straight, y: s.e.pos.y }, way: straight + Math.PI * (wide + r) };
 }
 
 describe('Host.walk: one step of a walk to a place, round a solid as the module walks (row O3765)', () => {
@@ -168,6 +175,23 @@ describe('Host.walk: one step of a walk to a place, round a solid as the module 
     expect(deepest, 'on no step the body\'s circle in the prop').toBeGreaterThanOrEqual(-ROUNDING);
     expect(longest, 'no step longer than the length').toBeLessThanOrEqual(s.len + ROUNDING);
     expect(wrong, 'steps whose answer is not the share of the length they went').toBe(0);
+  }, RIDE_LIMIT_MS);
+
+  it('a place in a prop: the body comes as near as the prop lets it, on no step in it, and stands there', () => {
+    const s = scene();
+    const { prop } = propAhead(s);
+    const mid = { x: prop.shape.x, y: prop.shape.y };
+    // The steps of the straight way to the prop's middle: more than the way to its edge has, so the last ones stand.
+    const steps = Math.ceil(from(s.e.pos, mid) / s.len);
+    let deepest = Infinity;
+    let last = Infinity;
+    for (let n = 0; n < steps; n++) {
+      last = s.host.walk!(s.e, mid, s.len);
+      deepest = Math.min(deepest, solidGap(prop.shape, s.e.pos.x, s.e.pos.y, s.e.radius));
+    }
+    expect(deepest, 'on no step the body\'s circle in the prop').toBeGreaterThanOrEqual(-ROUNDING);
+    expect(solidGap(prop.shape, s.e.pos.x, s.e.pos.y, s.e.radius), 'it stands against the prop').toBeLessThanOrEqual(ROUNDING);
+    expect(last, 'its last step went nowhere and says 0').toBeLessThanOrEqual(ROUNDING);
   }, RIDE_LIMIT_MS);
 
   it('a body that flies walks straight over the prop', () => {
