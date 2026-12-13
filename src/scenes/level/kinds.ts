@@ -1642,6 +1642,60 @@ export function shuffleDustTicks(): number {
  */
 export const RING_HOOF_DUST = 'hoofDust';
 /**
+ * THE MOTH'S DUST CLOUD (the keeper's row O338; the effects' painter's ask of Dec 12, 2026, 11:56 PM MT, row
+ * O3531, set right Dec 13, 12:38 AM MT; game-plan/boss-cards/LA7-moonlit-glade.md l.137, "a soft grey dust
+ * cloud hangs where the ring was for `deathshead.cloud_life_s` = 3.0 s", l.138, "Then it fans the cloud away
+ * with its wings", l.140, "the cloud never moves, never slows the knight, and never hides a mark"):
+ * THE ITEM: kind `ring`, look `dustCloud`, a look of its own on the kind (a painter is named for it by
+ * ('ring', RING_DUST_CLOUD)); one for each cloud the rules keep (src/sim/boss/skylord-la7.ts, DustOwn.clouds).
+ *  - WHILE IT HANGS: `state` the word `hangs`; `id` its own, held for the cloud's whole time; `x`, `y` its
+ *    middle and `size` its radius, never moved; `stateSince` the tick it burst; `t` the share gone of
+ *    `deathshead.cloud_life_s`, 1 at the most; `until` the tick it drifts away at.
+ *  - WHILE THE MOTH IS LOST AT IT: the same item with NO `until`. The rules hold that cloud past its time,
+ *    "until the Moth fans it away" (skylord-la7.ts, the PICK at `tick`): its end is not known, and `t`
+ *    stands at 1 once its time has run.
+ *  - FANNED AWAY: `state` the word `fanned`, the same `id`, `x`, `y` and `size`; `stateSince` the tick the
+ *    rules took it out (the tick they say the moment of the cue `moth_wings_fan`, B317); `angle` the way
+ *    from the Moth's middle to the cloud's middle on that tick, in radians as atan2(dy, dx) on the state's
+ *    ground, with `size2` WAY_TOLD (WAY_NOT_TOLD and `angle` 0 where the state holds no body of the fight
+ *    on that tick); `t` the share gone of that cue's length in the data's sound list; then dropped.
+ *  - A cloud whose time ran is dropped on the tick the rules take it out; no item tells that end (`t` came
+ *    to 1 and `until` named the tick).
+ *  - `flags`: the bit of Reduce motion while the option is on, as every ring but the two dusts above (the
+ *    painter's word of 12:38 AM MT: "under Reduce Motion still puffs, a soft coming and going").
+ *  - WHERE: over the floor and what lies flat on it, under every danger mark, shadow, missile, body and the
+ *    knight (l.140; the todo of tests/sim/boss/skylord-la7.test.ts, "any mark inside the cloud is drawn on
+ *    top of the haze").
+ *  - WITH NO PAINTER OF THE LOOK BY A LINE OF ITS OWN NOTHING IS LISTED, as a fight's grounds are asked
+ *    (model.ts, fightGrounds; the lead's word of Dec 8, 2026, 5:37 AM MT: "do not build a stand-in look").
+ * THE PICKS OF THE ITEM (the card and the ask name none of these; each with its undo, each marked here):
+ *  PICK (a). HOW LONG THE FANNED ITEM IS LISTED (l.138 gives the fan no length; the painter asks "its END told
+ *      (life or fan `moth_wings_fan`...)"): the length of the cue B317 in the data's sound list, as the
+ *      shuffle dust takes its step's cue. To undo: dustFanTicks().
+ *  PICK (b). THE WAY OF THE FAN in `angle` (the ask: "bearing in `angle`", of nothing named): from the Moth to the
+ *      cloud, the way its wings blow the dust. To undo: the one line of model.ts at the fan.
+ *  PICK (c). THE END BY ITS TIME IS NO ITEM (the ask leaves "a state or own item" to the scene): the hanging item
+ *      says its end before it comes (`until`, `t`), so nothing is listed after it. To undo: an effect at
+ *      the drop, as the fan's.
+ *  PICK (d). THE LOST CLOUD SAYS NO `until` (no line names how a painter knows a cloud is held past its time):
+ *      absent, not a tick that has gone by. To undo: the one condition of model.ts, dustCloudsHang.
+ *  PICK (e). AMONG THE FLOOR'S OWN THINGS (no line orders it with a splash, the Level Up ring or the two dusts):
+ *      after them, before the knight's weapons' shapes that lie under the marks, which are marks of his
+ *      and so "on top of the haze". To undo: move the two lines of model.ts, list.
+ */
+export const RING_DUST_CLOUD = 'dustCloud';
+export const DUST_CLOUD_HANGS = 'hangs';
+export const DUST_CLOUD_FANNED = 'fanned';
+export const DUST_FAN_CUE = 'B317' satisfies SoundCueId;
+/** How many ticks a cloud of the Moth's dust hangs: `deathshead.cloud_life_s` (the rules reckon its end the same way, skylord-la7.ts, landed). */
+export function dustCloudTicks(): number {
+  return ticksOf(settingNumber('deathshead.cloud_life_s'));
+}
+/** How many ticks a fanned cloud is listed: the length of the fan's cue in the data's sound list (PICK (a)). */
+export function dustFanTicks(): number {
+  return ticksOf(Number(soundCues[DUST_FAN_CUE].length_s));
+}
+/**
  * WHETHER `angle` TELLS A WAY, in `size2` of a ring of the look `stoneBounce` (src/contracts/world.ts, the
  * sentence at that look: "`size2` 1 where `angle` is told, `size2` 0 and `angle` 0 where it is not. So a
  * painter reads `size2` before `angle`"): the contract's two words, no number of the game.
