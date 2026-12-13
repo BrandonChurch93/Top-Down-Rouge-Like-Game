@@ -262,7 +262,8 @@ export interface Lord {
   /**
    * Every tick of the fight, after a landed strike is noted and before the step under way is asked whether it
    * has run out: what a lord keeps beside his cards (figures and marks that outlive a card; a strike held by
-   * moving own.until while its own condition waits).
+   * moving own.until while its own condition waits). On a tick a Freeze holds him it is called after the hold
+   * has moved the end of his step (frozen), so own.until is the end as it stands at the tick's end (row O3672).
    */
   tend?(c: CardCtx): void;
   /**
@@ -2058,8 +2059,15 @@ function moveLord(state: State, ctx: Ctx): void {
 
   noteLanded(c);
   tendHelpers(c);
+  // The hold is read before the lord tends (row O3672): a held tick moves the end of his step on by one
+  // (frozen), and what a lord pins to that end must be pinned to the end as it stands after the hold (the
+  // Queen's copies, queen.ts, tend: "a copy stands to its card's recovery's end"; the contract's
+  // BossFigure: "`since` and `until` its first tick and the tick it ends"). Tended first, her copies said a
+  // tick one short on every held tick of her recovery. On a tick that is not held the order changes
+  // nothing: frozen then writes `unheld` alone, which no tend reads.
+  const held = frozen(c);
   c.lord.tend?.(c);
-  if (frozen(c)) {
+  if (held) {
     body.vel.x = 0;
     body.vel.y = 0;
     return;
