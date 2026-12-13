@@ -12,6 +12,8 @@
 // never one group on another; what was MEASURED for it stands at each pick below and in
 // assets-src/floor-la1/RECIPE.md (floor pass 5), read by assets-src/floor-la1/look_measure.py.
 
+import { settingNumber } from '../../data/settings';
+
 /**
  * THE LAY OF THE BASE: the side of the tile as it is laid, as a share of the side it was painted for (frames.json,
  * `tileL`: its pixels at the sharpest window's pixels a L when the whole field is in view).
@@ -380,14 +382,14 @@ export const WALL_LOOK = {
  * colours); a gate is laid over it in the same two colours, read by name, so that it belongs to the wall in
  * every land and is never the colour of a hurt. Flat on the ground as the band is: it hides no body.
  *
- *  - `widthL`: PICK, ONE NAME: `runner_ring_gate_width_L` = 2.7 L, the clear way between the two posts,
- *    measured straight across at the wall's inner face. The plan gives a ring's gate no width (BUILD-57, 1 (b);
- *    game-plan/BALANCE-feel.md l.307 is the walls' gate). Why 2.7: a Boss is drawn 1.85 L long
- *    (BALANCE-feel.md l.241) and bodies are drawn sideways whichever way they ride, so the Runner's picture
- *    fills 1.85 L of the gap as it passes; the boss's builder's sweep puts it up to 0.42 L to the side of the
- *    gate's point where a medium solid stands by (BUILD-57, 1 (c)): 1.85 + 2 x 0.42 = 2.69. A test holds the
- *    width over the plan's drawn length and hurt circle of a Boss, read from the data. It stands HERE until the
- *    data holds the name (asked of the lead in one line); the rules' lock needs the same number.
+ *  - `widthL`: ONE NAME OF THE DATA, `runner_ring_gate_width_L`, read here by `widthName` (kit/addenda/058,
+ *    rule 2: "The look of the gate and the rules' lock of the ring read the one name and type no figure"): the
+ *    clear way between the two posts, measured straight across at the wall's inner face. The plan gives a
+ *    ring's gate no width (BUILD-57, 1 (b); game-plan/BALANCE-feel.md l.307 is the walls' gate); the figure is
+ *    this painter's pick, and the addendum keeps it with its grounds (rule 3: "a working figure and no word of
+ *    Brandon"). NO FIGURE IS TYPED HERE since Dec 13, 2026 (row O3535, the lead's pb120; held by
+ *    tests/world/floors/ring-gate-width-named.test.ts). A test holds the width over the plan's drawn length
+ *    and hurt circle of a Boss, read from the data.
  *  - `post`: a post at each end of the gap: `alongL` wide along the wall, reaching `overL` past the band on
  *    both sides; dark with a pale core (`coreShare` of its sides) and a pale rim `rimL` wide. By eye: the
  *    heaviest thing of the gate, so the gap's two ends are told on any floor (the dark holds on a pale floor,
@@ -402,7 +404,7 @@ export const WALL_LOOK = {
  */
 export const RING_GATE = {
   widthName: 'runner_ring_gate_width_L',
-  widthL: 2.7,
+  widthL: settingNumber('runner_ring_gate_width_L'),
   post: { alongL: 0.36, overL: 0.14, rimL: 0.035, coreShare: 0.5 },
   sill: { overL: 0.06, open: 0xa9a394, openAlpha: 0.9 },
   bars: { count: 7, share: 0.3, railL: 0.07 },
