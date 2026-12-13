@@ -48,6 +48,14 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS, hookTimeout: RIDE_LIMIT_MS });
 /** The cases' folder and the settings their run takes, from the repo's top. */
 const CASES = 'tests/tools/modules-watch';
 const CASES_SETTINGS = `${CASES}/cases.config.ts`;
+/** The command of the cases' run, but for the file its report goes to: every other word of the run stands in its settings. */
+const CASES_COMMAND = ['vitest', 'run', '--config', CASES_SETTINGS, '--reporter=json'];
+/** What the cases' run is told beside its command: the runner's own words to its workers are not this child's, it is a run of its own. */
+const casesEnv = (): Record<string, string | undefined> => {
+  const env: Record<string, string | undefined> = { ...process.env };
+  for (const key of Object.keys(env)) if (key.startsWith('VITEST')) delete env[key];
+  return env;
+};
 
 describe('the guard of the modules\' watches: its plain functions', () => {
   const one = (): unknown => 1;
@@ -174,11 +182,8 @@ describe('the guard of the modules\' watches at work, on test files that lay wat
   beforeAll(async () => {
     dir = mkdtempSync(join(tmpdir(), 'modules-watch-'));
     const file = join(dir, 'report.json');
-    const env: Record<string, string | undefined> = { ...process.env };
-    // The runner's own words to its workers are not this child's: it is a run of its own.
-    for (const key of Object.keys(env)) if (key.startsWith('VITEST')) delete env[key];
     await new Promise<void>((done) => {
-      execFile('npx', ['vitest', 'run', '--config', CASES_SETTINGS, '--reporter=json', `--outputFile=${file}`], { cwd: ROOT, env, maxBuffer: 16 * 1024 * 1024 }, (error, stdout, stderr) => {
+      execFile('npx', [...CASES_COMMAND, `--outputFile=${file}`], { cwd: ROOT, env: casesEnv(), maxBuffer: 16 * 1024 * 1024 }, (error, stdout, stderr) => {
         code = error ? (typeof error.code === 'number' ? error.code : null) : 0;
         out = `${stdout}\n${stderr}`;
         done();
@@ -344,6 +349,14 @@ describe('the guard of the modules\' watches, read by the runner before every te
     expect(casesSettings.test.hookTimeout).toBeGreaterThanOrEqual(READ_LIMIT_MS);
     // The whole ride of the cases keeps its own bound above one case's.
     expect(RIDE_LIMIT_MS).toBeGreaterThan(casesSettings.test.testTimeout);
+  });
+
+  it('writes no module cache from the cases\' run: the settings turn it off, and nothing on the command or in the run\'s words turns it on again', () => {
+    // FOUND Dec 12, 2026, 2:26 PM MT (floor reader 10): the cases' run wrote node_modules/.vitest-cache on a ride
+    // that was told to keep it still. The words of the run this file stands in never reach the cases' run.
+    expect(casesSettings.test.fsModuleCache).toBe(false);
+    expect(CASES_COMMAND.filter((word) => word.toLowerCase().includes('modulecache'))).toEqual([]);
+    expect(Object.keys(casesEnv()).filter((key) => key.startsWith('VITEST'))).toEqual([]);
   });
 
   it('keeps its cases out of the whole run: none of them ends as a test file does', () => {
