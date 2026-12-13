@@ -88,8 +88,19 @@ vi.setConfig({ testTimeout: REAL_RIDE_MS });
  * the seed 18 on, which met no such lock any more. The same scan on the cut's own files, the 30 seeds from
  * the bed's first, each ridden beside its twin with every line of the clause asked: the lock is turned at
  * 0, 4, 23 and 29 on. Taken: 4 on, which turns before those movers and after them. No clause is moved.
+ * NEW AGAIN (Dec 12, 2026, 9:31 to 9:36 PM MT; the roles' builder, on the bosses' builder's loan of this one
+ * constant and its comment by name, his yes of 9:27 PM MT; the keeper's row O3453): the cure of O3453
+ * (5bc856a0: the Warlord's guards keep off the knight from the Muster Line's tell until its row has passed
+ * him, ENEMIES-bosses.md l.485) moves the ride of every stronger Warlord from its first marched Muster Line
+ * with living guards; the ride of the seed 4 on met no such lock any more. The same scan on that head, the
+ * 30 seeds from the bed's first, each ridden beside its twin with every line of the clause asked: the lock
+ * is turned at 3, 15, 19, 24, 27 and 29 on; 23 seeds meet no lock, and one (28 on) differs first where the
+ * real fight tells no Muster Line. Taken: 29 on, which turned on the cut of the eighth round and turns after
+ * this mover. No clause is moved. THE OWNER'S OWN LINE holds a newer text of this file with another seed
+ * (his word of 9:27 PM MT): where the two lines meet, this constant is not picked by hand; the scan is
+ * ridden once more on the joined tree and its seed written there.
  */
-const MUSTER_SEEDS_ON = 4;
+const MUSTER_SEEDS_ON = 29;
 
 /** The bed of the Reave's clause: the state of a ride the real fight reached, and the inputs of its next step (the header says whose). */
 interface ReaveBed { level: LevelId; fight: number; seed: number; inputs: InputBody[]; state: State }
