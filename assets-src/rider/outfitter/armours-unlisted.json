@@ -70,12 +70,132 @@
    "shapesThatAreNoFigure": [],
    "pixelsOfHaze": 25574,
    "pixelsSeen": 637536
+  },
+  {
+   "key": "CO9-4",
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO9-4 - Clean - 1515x1038.png",
+   "blob": "3c34374b2d807317ac6890751d35ce4a2e5939b2",
+   "sha256": "ffde81fa3ddf5dc6cb533e411026aa26a21cca12819714fade8dfd485e82fe7e",
+   "bytes": 1368532,
+   "px": [
+    1515,
+    1038
+   ],
+   "figures": 1,
+   "cut": 1,
+   "notCut": [],
+   "shapesThatAreNoFigure": [],
+   "pixelsOfHaze": 27252,
+   "pixelsSeen": 614257
+  },
+  {
+   "key": "CO9-5",
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO9-5 - Clean - 1515x1038.png",
+   "blob": "4232bee98783cd1638ded9989b2e5a184f35e52c",
+   "sha256": "53814d4962e1f117af8ad7ad81e30e9bc4f48c28d2eebecaef3e319b0e9d4a7e",
+   "bytes": 1430367,
+   "px": [
+    1515,
+    1038
+   ],
+   "figures": 1,
+   "cut": 1,
+   "notCut": [],
+   "shapesThatAreNoFigure": [],
+   "pixelsOfHaze": 25498,
+   "pixelsSeen": 638760
+  },
+  {
+   "key": "CO9-6",
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO9-6 - Clean - 1515x1038.png",
+   "blob": "a397870d6461b93505886f3e70f3e91468d6e143",
+   "sha256": "590da90978acb1f684fd2b54c9468caae4ecc959a95540996e9e18551e6b34b0",
+   "bytes": 1367335,
+   "px": [
+    1515,
+    1038
+   ],
+   "figures": 1,
+   "cut": 1,
+   "notCut": [],
+   "shapesThatAreNoFigure": [],
+   "pixelsOfHaze": 24095,
+   "pixelsSeen": 605368
+  },
+  {
+   "key": "CO10-1",
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO10-1 - Clean - 1515x1038.png",
+   "blob": "0f3f726fe06799afec9d8278393ab81d93ee0e4d",
+   "sha256": "a9c32b9d89685bf8a64ec524ac1f7967b84665b0ea23ca0779b824429e38f42b",
+   "bytes": 1531065,
+   "px": [
+    1515,
+    1038
+   ],
+   "figures": 1,
+   "cut": 1,
+   "notCut": [],
+   "shapesThatAreNoFigure": [],
+   "pixelsOfHaze": 28483,
+   "pixelsSeen": 635532
+  },
+  {
+   "key": "CO10-2",
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO10-2 - Clean - 1515x1038.png",
+   "blob": "4550eaac23b653fceb1eedbf9eda5e68793f6b0a",
+   "sha256": "6fffd3df40ef769e197fc469427b69da64b619a9380466377cabe0224b8cf3dc",
+   "bytes": 1428021,
+   "px": [
+    1515,
+    1038
+   ],
+   "figures": 1,
+   "cut": 1,
+   "notCut": [],
+   "shapesThatAreNoFigure": [],
+   "pixelsOfHaze": 24798,
+   "pixelsSeen": 600277
+  },
+  {
+   "key": "CO10-3",
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO10-3 - Clean - 1515x1038.png",
+   "blob": "eeec7eba659be332d1b79ebdb95c28873039bc59",
+   "sha256": "ddff6857b1c5d24434174a64dd94d7b8c2d3b781eb05edab5ed2a72183d8032a",
+   "bytes": 1382738,
+   "px": [
+    1515,
+    1038
+   ],
+   "figures": 1,
+   "cut": 1,
+   "notCut": [],
+   "shapesThatAreNoFigure": [],
+   "pixelsOfHaze": 25375,
+   "pixelsSeen": 600884
   }
  ],
  "order": [
+  "armour_fae_court",
   "armour_winged_lancer",
   "armour_tourney_champion",
-  "armour_lion_knight"
+  "armour_lion_knight",
+  "armour_raven_knight",
+  "armour_old_legion",
+  "armour_dragonslayer",
+  "armour_sunward_paladin",
+  "armour_gravewarden"
  ],
  "cuts": {
   "armour_tourney_champion": {
@@ -149,6 +269,150 @@
    "file": "armours-unlisted/armour_lion_knight.png",
    "bytes": 1419947,
    "sha256": "9e0bfaa05cc76a3c2cefe25b0a41a429ba11abfdee149198a0324bc072afa331"
+  },
+  "armour_raven_knight": {
+   "id": "armour_raven_knight",
+   "name": "Raven Knight",
+   "look": "Beaked blue-black visor, narrow stepped shoulders.",
+   "sheet": "CO9-4",
+   "figure": 1,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    3,
+    88,
+    1507,
+    875
+   ],
+   "px": [
+    1507,
+    875
+   ],
+   "seenPx": 614257,
+   "layoutPicture": "art/cache/armour_raven_knight.webp",
+   "file": "armours-unlisted/armour_raven_knight.png",
+   "bytes": 1346276,
+   "sha256": "27a8a8588a8483f59620def00913aad8bbd0895fe5b1a1cb088336db3e3abae0"
+  },
+  "armour_old_legion": {
+   "id": "armour_old_legion",
+   "name": "Old Legion",
+   "look": "Square transverse brush crest and broad overlapping pewter bands.",
+   "sheet": "CO9-5",
+   "figure": 1,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    11,
+    23,
+    1493,
+    972
+   ],
+   "px": [
+    1493,
+    972
+   ],
+   "seenPx": 638760,
+   "layoutPicture": "art/cache/armour_old_legion.webp",
+   "file": "armours-unlisted/armour_old_legion.png",
+   "bytes": 1412092,
+   "sha256": "eea8192a2a5713568085bf42cb4711679fdcedcc81727372aab64ef7456cd07d"
+  },
+  "armour_fae_court": {
+   "id": "armour_fae_court",
+   "name": "Fae Court",
+   "look": "Seed-shell helm, curled jade petal shoulders and long split cloak.",
+   "sheet": "CO9-6",
+   "figure": 1,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    5,
+    59,
+    1508,
+    895
+   ],
+   "px": [
+    1508,
+    895
+   ],
+   "seenPx": 605368,
+   "layoutPicture": "art/cache/armour_fae_court.webp",
+   "file": "armours-unlisted/armour_fae_court.png",
+   "bytes": 1347470,
+   "sha256": "f247c55b12e68c3f8bbeaf17a1cfbba1ae3681df742391f7d56794bb94fb71aa"
+  },
+  "armour_dragonslayer": {
+   "id": "armour_dragonslayer",
+   "name": "Dragonslayer",
+   "look": "Fossil-ivory dragon jaw with three teeth over a dark shoulder.",
+   "sheet": "CO10-1",
+   "figure": 1,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    0,
+    0,
+    1515,
+    996
+   ],
+   "px": [
+    1515,
+    996
+   ],
+   "seenPx": 635532,
+   "layoutPicture": "art/cache/armour_dragonslayer.webp",
+   "file": "armours-unlisted/armour_dragonslayer.png",
+   "bytes": 1513050,
+   "sha256": "993d3f4ca9152127298731068848fb41ed2e4bcbc072a64646f1c5277ae5da31"
+  },
+  "armour_sunward_paladin": {
+   "id": "armour_sunward_paladin",
+   "name": "Sunward Paladin",
+   "look": "Broad linked fan of gilded sun rays behind a closed silver helm.",
+   "sheet": "CO10-2",
+   "figure": 1,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    31,
+    16,
+    1447,
+    952
+   ],
+   "px": [
+    1447,
+    952
+   ],
+   "seenPx": 600277,
+   "layoutPicture": "art/cache/armour_sunward_paladin.webp",
+   "file": "armours-unlisted/armour_sunward_paladin.png",
+   "bytes": 1405438,
+   "sha256": "45534e3556f40358374caecc28199cde6b9d6ba71517e162950981e402fdb76b"
+  },
+  "armour_gravewarden": {
+   "id": "armour_gravewarden",
+   "name": "Gravewarden",
+   "look": "Black hood and one box lantern hung from a crooked back pole.",
+   "sheet": "CO10-3",
+   "figure": 1,
+   "approvedRow": null,
+   "standing": "no row of the approved list: a WORKING look by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, shown as not approved",
+   "boxPx": [
+    10,
+    17,
+    1490,
+    974
+   ],
+   "px": [
+    1490,
+    974
+   ],
+   "seenPx": 600884,
+   "layoutPicture": "art/cache/armour_gravewarden.webp",
+   "file": "armours-unlisted/armour_gravewarden.png",
+   "bytes": 1365206,
+   "sha256": "274fabead450e652e3c93da43e4943abfd95c7cc97ec0fb5b1da90be8684db3a"
   }
  },
  "notCut": [
@@ -209,30 +473,6 @@
    "layoutPicture": "art/cache/armour_ashen_citadel.webp"
   },
   {
-   "id": "armour_fae_court",
-   "name": "Fae Court",
-   "picture": "CO9-6",
-   "row": null,
-   "why": "its Picture names a Round picture that is none of this words file",
-   "layoutPicture": "art/cache/armour_fae_court.webp"
-  },
-  {
-   "id": "armour_raven_knight",
-   "name": "Raven Knight",
-   "picture": "CO9-4",
-   "row": null,
-   "why": "its Picture names a Round picture that is none of this words file",
-   "layoutPicture": "art/cache/armour_raven_knight.webp"
-  },
-  {
-   "id": "armour_old_legion",
-   "name": "Old Legion",
-   "picture": "CO9-5",
-   "row": null,
-   "why": "its Picture names a Round picture that is none of this words file",
-   "layoutPicture": "art/cache/armour_old_legion.webp"
-  },
-  {
    "id": "armour_winged_helm",
    "name": "Winged Helm",
    "picture": "CO2-1",
@@ -255,30 +495,6 @@
    "row": "CO2",
    "why": "its picture is a row of the approved list and is cut by that row in another piece of the Outfitter, not here",
    "layoutPicture": "art/cache/armour_crowned_marshal.webp"
-  },
-  {
-   "id": "armour_dragonslayer",
-   "name": "Dragonslayer",
-   "picture": "CO10-1",
-   "row": null,
-   "why": "its Picture names a Round picture that is none of this words file",
-   "layoutPicture": "art/cache/armour_dragonslayer.webp"
-  },
-  {
-   "id": "armour_sunward_paladin",
-   "name": "Sunward Paladin",
-   "picture": "CO10-2",
-   "row": null,
-   "why": "its Picture names a Round picture that is none of this words file",
-   "layoutPicture": "art/cache/armour_sunward_paladin.webp"
-  },
-  {
-   "id": "armour_gravewarden",
-   "name": "Gravewarden",
-   "picture": "CO10-3",
-   "row": null,
-   "why": "its Picture names a Round picture that is none of this words file",
-   "layoutPicture": "art/cache/armour_gravewarden.webp"
   }
  ],
  "windows": {
@@ -299,9 +515,28 @@
     71.0,
     71.0
    ],
-   "seenSideSpread": 1.021,
-   "tileSeenSideSpread": 1.021,
+   "seenSideSpread": 1.0378,
+   "tileSeenSideSpread": 1.0378,
    "laid": {
+    "armour_fae_court": {
+     "previewPx": [
+      149.0,
+      315.8765,
+      577.5,
+      342.747
+     ],
+     "previewScale": 0.383,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 297.9617,
+     "tilePx": [
+      0.0,
+      14.4307,
+      71.0,
+      42.1386
+     ],
+     "tileScale": 0.0471,
+     "tileSeenSidePx": 36.6325
+    },
     "armour_winged_lancer": {
      "previewPx": [
       149.0,
@@ -358,6 +593,101 @@
      ],
      "tileScale": 0.0469,
      "tileSeenSidePx": 37.4195
+    },
+    "armour_raven_knight": {
+     "previewPx": [
+      149.0,
+      319.5949,
+      577.5,
+      335.3102
+     ],
+     "previewScale": 0.3832,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 300.3404,
+     "tilePx": [
+      0.0,
+      14.8879,
+      71.0,
+      41.2243
+     ],
+     "tileScale": 0.0471,
+     "tileSeenSidePx": 36.925
+    },
+    "armour_old_legion": {
+     "previewPx": [
+      149.0,
+      299.2627,
+      577.5,
+      375.9745
+     ],
+     "previewScale": 0.3868,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 309.1442,
+     "tilePx": [
+      0.0,
+      12.3881,
+      71.0,
+      46.2237
+     ],
+     "tileScale": 0.0476,
+     "tileSeenSidePx": 38.0073
+    },
+    "armour_dragonslayer": {
+     "previewPx": [
+      149.0,
+      297.4183,
+      577.5,
+      379.6634
+     ],
+     "previewScale": 0.3812,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 303.8842,
+     "tilePx": [
+      0.0,
+      12.1614,
+      71.0,
+      46.6772
+     ],
+     "tileScale": 0.0469,
+     "tileSeenSidePx": 37.3607
+    },
+    "armour_sunward_paladin": {
+     "previewPx": [
+      149.0,
+      297.2776,
+      577.5,
+      379.9447
+     ],
+     "previewScale": 0.3991,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 309.2141,
+     "tilePx": [
+      0.0,
+      12.1441,
+      71.0,
+      46.7118
+     ],
+     "tileScale": 0.0491,
+     "tileSeenSidePx": 38.0159
+    },
+    "armour_gravewarden": {
+     "previewPx": [
+      149.0,
+      298.4966,
+      577.5,
+      377.5067
+     ],
+     "previewScale": 0.3876,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 300.4423,
+     "tilePx": [
+      0.0,
+      12.294,
+      71.0,
+      46.4121
+     ],
+     "tileScale": 0.0477,
+     "tileSeenSidePx": 36.9375
     }
    }
   },
@@ -378,9 +708,28 @@
     132.0,
     132.0
    ],
-   "seenSideSpread": 1.021,
-   "tileSeenSideSpread": 1.021,
+   "seenSideSpread": 1.0378,
+   "tileSeenSideSpread": 1.0378,
    "laid": {
+    "armour_fae_court": {
+     "previewPx": [
+      178.0,
+      482.7261,
+      562.0,
+      333.5477
+     ],
+     "previewScale": 0.3727,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 289.9644,
+     "tilePx": [
+      0.0,
+      26.8289,
+      132.0,
+      78.3422
+     ],
+     "tileScale": 0.0875,
+     "tileSeenSidePx": 68.1055
+    },
     "armour_winged_lancer": {
      "previewPx": [
       178.0,
@@ -437,6 +786,101 @@
      ],
      "tileScale": 0.0871,
      "tileSeenSidePx": 69.5687
+    },
+    "armour_raven_knight": {
+     "previewPx": [
+      178.0,
+      486.3447,
+      562.0,
+      326.3106
+     ],
+     "previewScale": 0.3729,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 292.2793,
+     "tilePx": [
+      0.0,
+      27.6788,
+      132.0,
+      76.6423
+     ],
+     "tileScale": 0.0876,
+     "tileSeenSidePx": 68.6492
+    },
+    "armour_old_legion": {
+     "previewPx": [
+      178.0,
+      466.5583,
+      562.0,
+      365.8835
+     ],
+     "previewScale": 0.3764,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 300.8468,
+     "tilePx": [
+      0.0,
+      23.0315,
+      132.0,
+      85.937
+     ],
+     "tileScale": 0.0884,
+     "tileSeenSidePx": 70.6615
+    },
+    "armour_dragonslayer": {
+     "previewPx": [
+      178.0,
+      464.7634,
+      562.0,
+      369.4733
+     ],
+     "previewScale": 0.371,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 295.728,
+     "tilePx": [
+      0.0,
+      22.6099,
+      132.0,
+      86.7802
+     ],
+     "tileScale": 0.0871,
+     "tileSeenSidePx": 69.4592
+    },
+    "armour_sunward_paladin": {
+     "previewPx": [
+      178.0,
+      464.6265,
+      562.0,
+      369.7471
+     ],
+     "previewScale": 0.3884,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 300.9149,
+     "tilePx": [
+      0.0,
+      22.5777,
+      132.0,
+      86.8445
+     ],
+     "tileScale": 0.0912,
+     "tileSeenSidePx": 70.6775
+    },
+    "armour_gravewarden": {
+     "previewPx": [
+      178.0,
+      465.8128,
+      562.0,
+      367.3745
+     ],
+     "previewScale": 0.3772,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 292.3785,
+     "tilePx": [
+      0.0,
+      22.8564,
+      132.0,
+      86.2872
+     ],
+     "tileScale": 0.0886,
+     "tileSeenSidePx": 68.6725
     }
    }
   },
@@ -457,9 +901,28 @@
     159.0,
     151.5
    ],
-   "seenSideSpread": 1.021,
-   "tileSeenSideSpread": 1.021,
+   "seenSideSpread": 1.0378,
+   "tileSeenSideSpread": 1.0378,
    "laid": {
+    "armour_fae_court": {
+     "previewPx": [
+      381.0,
+      472.7178,
+      621.0,
+      368.5643
+     ],
+     "previewScale": 0.4118,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 320.4055,
+     "tilePx": [
+      0.0,
+      28.5666,
+      159.0,
+      94.3667
+     ],
+     "tileScale": 0.1054,
+     "tileSeenSidePx": 82.0362
+    },
     "armour_winged_lancer": {
      "previewPx": [
       381.0,
@@ -516,6 +979,101 @@
      ],
      "tileScale": 0.105,
      "tileSeenSidePx": 83.7986
+    },
+    "armour_raven_knight": {
+     "previewPx": [
+      381.0,
+      476.7163,
+      621.0,
+      360.5674
+     ],
+     "previewScale": 0.4121,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 322.9635,
+     "tilePx": [
+      0.0,
+      29.5904,
+      159.0,
+      92.3192
+     ],
+     "tileScale": 0.1055,
+     "tileSeenSidePx": 82.6911
+    },
+    "armour_old_legion": {
+     "previewPx": [
+      381.0,
+      454.8526,
+      621.0,
+      404.2947
+     ],
+     "previewScale": 0.4159,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 332.4303,
+     "tilePx": [
+      0.0,
+      23.9925,
+      159.0,
+      103.5151
+     ],
+     "tileScale": 0.1065,
+     "tileSeenSidePx": 85.115
+    },
+    "armour_dragonslayer": {
+     "previewPx": [
+      381.0,
+      452.8693,
+      621.0,
+      408.2614
+     ],
+     "previewScale": 0.4099,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 326.7741,
+     "tilePx": [
+      0.0,
+      23.4847,
+      159.0,
+      104.5307
+     ],
+     "tileScale": 0.105,
+     "tileSeenSidePx": 83.6668
+    },
+    "armour_sunward_paladin": {
+     "previewPx": [
+      381.0,
+      452.718,
+      621.0,
+      408.5639
+     ],
+     "previewScale": 0.4292,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 332.5056,
+     "tilePx": [
+      0.0,
+      23.4459,
+      159.0,
+      104.6082
+     ],
+     "tileScale": 0.1099,
+     "tileSeenSidePx": 85.1343
+    },
+    "armour_gravewarden": {
+     "previewPx": [
+      381.0,
+      454.0289,
+      621.0,
+      405.9423
+     ],
+     "previewScale": 0.4168,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 323.073,
+     "tilePx": [
+      0.0,
+      23.7815,
+      159.0,
+      103.9369
+     ],
+     "tileScale": 0.1067,
+     "tileSeenSidePx": 82.7192
     }
    }
   },
@@ -536,9 +1094,28 @@
     156.0,
     156.0
    ],
-   "seenSideSpread": 1.021,
-   "tileSeenSideSpread": 1.021,
+   "seenSideSpread": 1.0378,
+   "tileSeenSideSpread": 1.0378,
    "laid": {
+    "armour_fae_court": {
+     "previewPx": [
+      333.0,
+      455.712,
+      511.5,
+      303.5759
+     ],
+     "previewScale": 0.3392,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 263.9089,
+     "tilePx": [
+      0.0,
+      31.7069,
+      156.0,
+      92.5862
+     ],
+     "tileScale": 0.1034,
+     "tileSeenSidePx": 80.4883
+    },
     "armour_winged_lancer": {
      "previewPx": [
       333.0,
@@ -595,14 +1172,109 @@
      ],
      "tileScale": 0.103,
      "tileSeenSidePx": 82.2175
+    },
+    "armour_raven_knight": {
+     "previewPx": [
+      333.0,
+      459.0055,
+      511.5,
+      296.9891
+     ],
+     "previewScale": 0.3394,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 266.0158,
+     "tilePx": [
+      0.0,
+      32.7113,
+      156.0,
+      90.5773
+     ],
+     "tileScale": 0.1035,
+     "tileSeenSidePx": 81.1309
+    },
+    "armour_old_legion": {
+     "previewPx": [
+      333.0,
+      440.997,
+      511.5,
+      333.006
+     ],
+     "previewScale": 0.3426,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 273.8134,
+     "tilePx": [
+      0.0,
+      27.219,
+      156.0,
+      101.562
+     ],
+     "tileScale": 0.1045,
+     "tileSeenSidePx": 83.5091
+    },
+    "armour_dragonslayer": {
+     "previewPx": [
+      333.0,
+      439.3634,
+      511.5,
+      336.2733
+     ],
+     "previewScale": 0.3376,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 269.1545,
+     "tilePx": [
+      0.0,
+      26.7208,
+      156.0,
+      102.5584
+     ],
+     "tileScale": 0.103,
+     "tileSeenSidePx": 82.0882
+    },
+    "armour_sunward_paladin": {
+     "previewPx": [
+      333.0,
+      439.2388,
+      511.5,
+      336.5225
+     ],
+     "previewScale": 0.3535,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 273.8754,
+     "tilePx": [
+      0.0,
+      26.6828,
+      156.0,
+      102.6344
+     ],
+     "tileScale": 0.1078,
+     "tileSeenSidePx": 83.528
+    },
+    "armour_gravewarden": {
+     "previewPx": [
+      333.0,
+      440.3185,
+      511.5,
+      334.3631
+     ],
+     "previewScale": 0.3433,
+     "previewShareOfRoom": 1.0,
+     "seenSidePx": 266.106,
+     "tilePx": [
+      0.0,
+      27.0121,
+      156.0,
+      101.9758
+     ],
+     "tileScale": 0.1047,
+     "tileSeenSidePx": 81.1584
     }
    }
   }
  },
  "sheet": {
-  "file": "../proof/Dusk Knight - Armours of Round 4, Round pictures with no row of the approved list, cut by a script and laid in the Outfitter's two rooms in the four windows, a working sheet not approved - 2367x3759.jpg",
-  "bytes": 2143156,
-  "sha256": "74ab169648b103705b1a5c924226faa704aa3e146be93e1b8fed022f0672e36a",
-  "quality": 92
+  "file": "../proof/Dusk Knight - The nine armours of Round 4, Round pictures with no row of the approved list, cut by a script and laid in the Outfitter's two rooms in the four windows, a working sheet not approved - 2367x9511.jpg",
+  "bytes": 2921309,
+  "sha256": "7a75b3672ecaa5ff0c97a0595121ee7da1a9b3709ac13679ee3a27155e1c4277",
+  "quality": 76
  }
 }
