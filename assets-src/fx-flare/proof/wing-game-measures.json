@@ -1,0 +1,398 @@
+{
+ "row": "O2121",
+ "tree": "72976a71acae14fc003f0daf5adffd226713b59b",
+ "drawn": "Dec 13, 2026, 6:48 to 6:59 AM MT, before the commit, on its files as they stand in it",
+ "theJobToldFirst": "drawn before the three figures of the strength were raised (WING_LIGHT: tipShare, the feather's paint and light); every other job on the tree named",
+ "window": "wide 1920x1080 (one cell: the upright phone 1179x2556)",
+ "level": "1.5, the palest paving",
+ "seed": 20261202,
+ "whatIsNotOfTheGame": "the dev page tells the scene one sweep and hands the rider's painter the stage; in the jobs told, reduced, left and phone the page hands the game's painter the box with his facing and his way and at the place of the first picture it was drawn in (dev.ts, wingsTold), as the scene's builder is to list it; the job built is the game as it lists the sweep today",
+ "aPxCountsAsLightFromStepsOf255": 8,
+ "pxPerL_statedByTheStill": 106.66666666666667,
+ "theSweepsTick_readFromThePictures": 524,
+ "theLightsLifeInPictures_readFromThePictures": 7,
+ "theStandInsWord_notRead": [
+  {
+   "key": "9007199254740990:524",
+   "x": -1.0309901643925596,
+   "y": 0.09974279489214422,
+   "x2": -0.8675757338884987,
+   "y2": 0.9134968879098282,
+   "facing": 1,
+   "angle": -0.19817956596129707,
+   "tick": 524,
+   "since": 524
+  },
+  {
+   "key": "9007199254740989:524",
+   "x": -1.3578190254006817,
+   "y": -1.5277653911432236,
+   "x2": -1.5212334559047427,
+   "y2": -2.3415194841609077,
+   "facing": 1,
+   "angle": -0.19817956596129707,
+   "tick": 524,
+   "since": 524
+  }
+ ],
+ "underReduced_thePicturesWithPaint": [
+  525,
+  526,
+  527,
+  528
+ ],
+ "pictures": [
+  {
+   "tick": 523,
+   "stepAfterTheSweep": -1,
+   "pxUnlike": {
+    "theLookAndItsTwin": 0,
+    "theLookAndAsBuilt": 0,
+    "onAndReduced": 0,
+    "asBuiltAndTheTwin": 0,
+    "reducedAndTheTwin": 0
+   },
+   "lightPx": 0,
+   "strongestStepOf255": 0,
+   "meanLiftStepsOf255": 0.0,
+   "asFirstLaid": {
+    "pxUnlikeTheLook": 0,
+    "lightPx": 0,
+    "meanLiftStepsOf255": 0.0
+   },
+   "asBuilt": {
+    "lightPx": 0,
+    "meanLiftStepsOf255": 0.0
+   },
+   "reducedLightPx": 0,
+   "reducedStrongestStepOf255": 0
+  },
+  {
+   "tick": 524,
+   "stepAfterTheSweep": 0,
+   "pxUnlike": {
+    "theLookAndItsTwin": 12052,
+    "theLookAndAsBuilt": 12376,
+    "onAndReduced": 12052,
+    "asBuiltAndTheTwin": 3333,
+    "reducedAndTheTwin": 0
+   },
+   "lightPx": 8007,
+   "strongestStepOf255": 146,
+   "meanLiftStepsOf255": 44.3,
+   "asFirstLaid": {
+    "pxUnlikeTheLook": 9996,
+    "lightPx": 7199,
+    "meanLiftStepsOf255": 34.6
+   },
+   "asBuilt": {
+    "lightPx": 2326,
+    "meanLiftStepsOf255": 65.2
+   },
+   "reducedLightPx": 0,
+   "reducedStrongestStepOf255": 0
+  },
+  {
+   "tick": 525,
+   "stepAfterTheSweep": 1,
+   "pxUnlike": {
+    "theLookAndItsTwin": 20553,
+    "theLookAndAsBuilt": 22247,
+    "onAndReduced": 24811,
+    "asBuiltAndTheTwin": 7702,
+    "reducedAndTheTwin": 20171
+   },
+   "lightPx": 13592,
+   "strongestStepOf255": 158,
+   "meanLiftStepsOf255": 43.0,
+   "asFirstLaid": {
+    "pxUnlikeTheLook": 16500,
+    "lightPx": 12133,
+    "meanLiftStepsOf255": 33.1
+   },
+   "asBuilt": {
+    "lightPx": 5447,
+    "meanLiftStepsOf255": 58.2
+   },
+   "reducedLightPx": 9684,
+   "reducedStrongestStepOf255": 53
+  },
+  {
+   "tick": 526,
+   "stepAfterTheSweep": 2,
+   "pxUnlike": {
+    "theLookAndItsTwin": 22022,
+    "theLookAndAsBuilt": 24401,
+    "onAndReduced": 25741,
+    "asBuiltAndTheTwin": 7743,
+    "reducedAndTheTwin": 20357
+   },
+   "lightPx": 14428,
+   "strongestStepOf255": 154,
+   "meanLiftStepsOf255": 43.1,
+   "asFirstLaid": {
+    "pxUnlikeTheLook": 17473,
+    "lightPx": 12958,
+    "meanLiftStepsOf255": 33.3
+   },
+   "asBuilt": {
+    "lightPx": 5452,
+    "meanLiftStepsOf255": 58.1
+   },
+   "reducedLightPx": 9573,
+   "reducedStrongestStepOf255": 53
+  },
+  {
+   "tick": 527,
+   "stepAfterTheSweep": 3,
+   "pxUnlike": {
+    "theLookAndItsTwin": 22515,
+    "theLookAndAsBuilt": 27908,
+    "onAndReduced": 26032,
+    "asBuiltAndTheTwin": 11766,
+    "reducedAndTheTwin": 20426
+   },
+   "lightPx": 14381,
+   "strongestStepOf255": 151,
+   "meanLiftStepsOf255": 40.5,
+   "asFirstLaid": {
+    "pxUnlikeTheLook": 18194,
+    "lightPx": 12955,
+    "meanLiftStepsOf255": 31.7
+   },
+   "asBuilt": {
+    "lightPx": 8279,
+    "meanLiftStepsOf255": 62.8
+   },
+   "reducedLightPx": 8899,
+   "reducedStrongestStepOf255": 47
+  },
+  {
+   "tick": 528,
+   "stepAfterTheSweep": 4,
+   "pxUnlike": {
+    "theLookAndItsTwin": 22377,
+    "theLookAndAsBuilt": 29243,
+    "onAndReduced": 25422,
+    "asBuiltAndTheTwin": 11820,
+    "reducedAndTheTwin": 19159
+   },
+   "lightPx": 13894,
+   "strongestStepOf255": 136,
+   "meanLiftStepsOf255": 34.3,
+   "asFirstLaid": {
+    "pxUnlikeTheLook": 17530,
+    "lightPx": 12221,
+    "meanLiftStepsOf255": 26.9
+   },
+   "asBuilt": {
+    "lightPx": 8298,
+    "meanLiftStepsOf255": 62.3
+   },
+   "reducedLightPx": 5189,
+   "reducedStrongestStepOf255": 37
+  },
+  {
+   "tick": 529,
+   "stepAfterTheSweep": 5,
+   "pxUnlike": {
+    "theLookAndItsTwin": 21248,
+    "theLookAndAsBuilt": 29850,
+    "onAndReduced": 21248,
+    "asBuiltAndTheTwin": 11783,
+    "reducedAndTheTwin": 0
+   },
+   "lightPx": 12663,
+   "strongestStepOf255": 101,
+   "meanLiftStepsOf255": 25.9,
+   "asFirstLaid": {
+    "pxUnlikeTheLook": 16360,
+    "lightPx": 10542,
+    "meanLiftStepsOf255": 20.5
+   },
+   "asBuilt": {
+    "lightPx": 8182,
+    "meanLiftStepsOf255": 57.7
+   },
+   "reducedLightPx": 0,
+   "reducedStrongestStepOf255": 0
+  },
+  {
+   "tick": 530,
+   "stepAfterTheSweep": 6,
+   "pxUnlike": {
+    "theLookAndItsTwin": 17648,
+    "theLookAndAsBuilt": 27644,
+    "onAndReduced": 17648,
+    "asBuiltAndTheTwin": 11442,
+    "reducedAndTheTwin": 0
+   },
+   "lightPx": 8910,
+   "strongestStepOf255": 58,
+   "meanLiftStepsOf255": 16.5,
+   "asFirstLaid": {
+    "pxUnlikeTheLook": 12804,
+    "lightPx": 6054,
+    "meanLiftStepsOf255": 13.9
+   },
+   "asBuilt": {
+    "lightPx": 7793,
+    "meanLiftStepsOf255": 46.1
+   },
+   "reducedLightPx": 0,
+   "reducedStrongestStepOf255": 0
+  },
+  {
+   "tick": 531,
+   "stepAfterTheSweep": 7,
+   "pxUnlike": {
+    "theLookAndItsTwin": 0,
+    "theLookAndAsBuilt": 10944,
+    "onAndReduced": 0,
+    "asBuiltAndTheTwin": 10944,
+    "reducedAndTheTwin": 0
+   },
+   "lightPx": 0,
+   "strongestStepOf255": 0,
+   "meanLiftStepsOf255": 0.0,
+   "asFirstLaid": {
+    "pxUnlikeTheLook": 0,
+    "lightPx": 0,
+    "meanLiftStepsOf255": 0.0
+   },
+   "asBuilt": {
+    "lightPx": 7118,
+    "meanLiftStepsOf255": 33.4
+   },
+   "reducedLightPx": 0,
+   "reducedStrongestStepOf255": 0
+  },
+  {
+   "tick": 532,
+   "stepAfterTheSweep": 8,
+   "pxUnlike": {
+    "theLookAndItsTwin": 0,
+    "theLookAndAsBuilt": 10827,
+    "onAndReduced": 0,
+    "asBuiltAndTheTwin": 10827,
+    "reducedAndTheTwin": 0
+   },
+   "lightPx": 0,
+   "strongestStepOf255": 0,
+   "meanLiftStepsOf255": 0.0,
+   "asFirstLaid": {
+    "pxUnlikeTheLook": 0,
+    "lightPx": 0,
+    "meanLiftStepsOf255": 0.0
+   },
+   "asBuilt": {
+    "lightPx": 7015,
+    "meanLiftStepsOf255": 32.1
+   },
+   "reducedLightPx": 0,
+   "reducedStrongestStepOf255": 0
+  }
+ ],
+ "theRootAtTheDrawnWing_onTheSweepsTick": {
+  "theDrawnWingsPx": 1011,
+  "theDrawnWingsMiddleInTheWindow": [
+   933.5,
+   547.0
+  ],
+  "pxOfFloorBetweenTheLightAndTheWing_0wanted": 0,
+  "theLightsMiddleFromTheDrawnWingsMiddlePx": [
+   8.6,
+   67.8
+  ]
+ },
+ "hisRear": {
+  "said": "how far the light's middle lies behind his point along his rear on the ground, px (over 0 wanted); his rear: the paving's move in the window (from the pictures) less his own point's (STATED by the still)",
+  "ridingRight": {
+   "tick": 527,
+   "hisRearInTheWindow": [
+    -0.989,
+    0.151
+   ],
+   "theLightsMiddleBehindHimPx": 42.0
+  },
+  "ridingLeft": {
+   "tick": 878,
+   "hisRearInTheWindow": [
+    0.71,
+    0.704
+   ],
+   "theLightsMiddleBehindHimPx": 20.0,
+   "ticks": [
+    875,
+    876,
+    877,
+    878
+   ]
+  }
+ },
+ "theLightLiesOnTheGround": {
+  "fromTick": 527,
+  "toTick": 529,
+  "thePavingMovedPx": [
+   -14,
+   2
+  ],
+  "theLightMovedPx": [
+   -14,
+   2
+  ],
+  "hisPointMovedPx_statedByTheStill": [
+   -0.0,
+   -0.1
+  ],
+  "offsetPx_0wanted": [
+   0,
+   0
+  ],
+  "thePavingsSquares": [
+   [
+    0,
+    0,
+    256,
+    256
+   ],
+   [
+    1664,
+    0,
+    256,
+    256
+   ]
+  ]
+ },
+ "theFarthestLightFromHisPointOfTheSweepsTick": {
+  "px": 177.3,
+  "L": 1.662,
+  "onTick": 527,
+  "theFarEndOfTheRulesBoxFromHisPlace_L_statedByThePage": 1.66
+ },
+ "thePavingUnderTheLight_whereItStandsWhole": {
+  "tick": 527,
+  "meanLuminanceOf255": 139.6,
+  "theLightsMeanLiftStepsOf255": 40.5,
+  "px": 14381,
+  "asFirstLaidMeanLiftStepsOf255": 31.7,
+  "theLookAsBuiltMeanLiftStepsOf255": 62.8
+ },
+ "theSheet": "laid in 256 colours: whole it weighed over the cap of a proof",
+ "sheet": {
+  "file": "Dusk Knight - the light of the wing sweep, a working look - 1920x2395.png",
+  "bytes": 2605553,
+  "px": [
+   1920,
+   2395
+  ],
+  "ticksShown": [
+   524,
+   525,
+   526,
+   528,
+   530,
+   531
+  ]
+ }
+}
