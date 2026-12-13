@@ -513,7 +513,7 @@ export const GIT_READERS = [
   { file: 'pipeline/mutation-pictures.mjs', calls: 1, held: ['mutation-planning'] },
   { file: 'pipeline/parts.mjs', calls: 2, held: ['parts'] },
   { file: 'pipeline/tests/helpers.mjs', calls: 2, held: ['sources'] },
-  { file: 'src/packs/carry.mjs', not: BY_HAND },
+  { file: 'src/packs/carry.mjs', not: 'a builder\'s own script, run by hand: no script of package.json starts it, and the one file under tests/ that starts it (tests/packs/carry-rev.test.ts, row O3592) starts a COPY of it in a store of that test\'s own making under the machine\'s temp folder, with no remote and no promisor, where it reads the commits the test made: nothing of this clone' },
   // The twelve files of the first chest's lesson (four families, three Text sizes) lie under the folder of
   // the row `layouts`, in teach_captions/: one line that calls, for a file the tree does not hold.
   { file: 'src/ui/carry-first-chest-lesson.mjs', calls: 1, held: ['layouts'] },
@@ -531,6 +531,7 @@ export const GIT_READERS = [
   { file: 'src/world/sheets/dev/closer.py', not: BY_HAND },
   { file: 'tests/app/save/old-build-check.mjs', not: BY_HAND },
   { file: 'tests/data/mutation-pictures.test.ts', calls: 1, held: ['mutation-planning'] },
+  { file: 'tests/packs/carry-rev.test.ts', not: 'a test of src/packs/carry.mjs (row O3592): its own calls of git are init, add, commit, rev-parse and update-ref in a store of its own making under the machine\'s temp folder (no remote, no promisor, GIT_NO_LAZY_FETCH set); the three lines the walk finds are expects of the words the script prints ("read from ... by git show"), and what the copy of the script reads there are the test\'s own two commits' },
   { file: 'tests/tools/gate-keys.test.ts', not: 'a test of M15\'s search: it calls git in a repo and clones of its own making under the machine\'s temp folder, and reads texts of its own' },
   { file: 'tests/tools/git-hold.test.ts', not: OWN_REPO },
   { file: 'tests/tools/git-reads.test.ts', not: OWN_REPO },

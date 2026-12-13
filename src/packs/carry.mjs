@@ -5,7 +5,7 @@
 // (the `packs_` moments of `settings`), game-plan/PACKS.md section 2 (the layouts, rows LR517, LR500, LR508). They stand here and not under src/ui/layouts/, whose files every build takes:
 // a build with `packs` off holds none of them (PACKS.md section 2).
 // The source is research/round7/compose/layouts/. Where that folder is not checked out (a sparse clone),
-// each file is read from the commit by `git show <rev>:<path>`; the rev is origin/main unless --rev names one.
+// each file is read from the commit by `git show <rev>:<path>`; the rev is HEAD, the head under test, unless --rev names one.
 // --check carries nothing and exits 1 when a copy differs from its source or is missing.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -21,7 +21,7 @@ const WHOLE = ['packs', 'pack_page'];
 const BY_HEAD = { main_menu: 'packs_', settings: 'packs_' };
 const check = process.argv.includes('--check');
 const revAt = process.argv.indexOf('--rev');
-const rev = revAt > 0 ? process.argv[revAt + 1] : 'origin/main';
+const rev = revAt > 0 ? process.argv[revAt + 1] : 'HEAD';
 const git = (args) => execFileSync('git', args, { cwd: root, maxBuffer: 2 ** 28 });
 const sha = (buf) => createHash('sha256').update(buf).digest('hex');
 const onDisk = existsSync(join(root, SOURCE));
