@@ -1,0 +1,66 @@
+{
+  "note": "The lines of an attack's beat (cue, trigger, key; the elite forms' lines at the rate marked so) of each body of the rosters that is no middle boss's, that no ride of tests/sound/owed-moves.test.ts asked for when this list was made: its sender is not there, or the line names an attack its body does not send, or no ride of that file reaches its act. The list may only fall. Made by SOUND_MOVES_WRITE=1; not written by hand.",
+  "bodies": {
+    "enemy_la8_marble_acolyte": [
+      "E096 attackBeat enemy_la8_marble_acolyte|Geometric Formation|tell"
+    ],
+    "enemy_la5_snow_stalker": [
+      "E094 attackBeat enemy_la5_snow_stalker|Shatter Shards|strike"
+    ],
+    "enemy_la6_hellhound": [
+      "E095 attackBeat enemy_la6_hellhound|Cinder Fall|strike"
+    ],
+    "enemy_la6_obsidian_knight": [
+      "E095 attackBeat enemy_la6_obsidian_knight|Cinder Fall|strike"
+    ],
+    "enemy_la6_iron_juggernaut": [
+      "E095 attackBeat enemy_la6_iron_juggernaut|Cinder Fall|strike"
+    ],
+    "enemy_la5_rime_javelineer": [
+      "E094 attackBeat enemy_la5_rime_javelineer|Shatter Shards|strike"
+    ],
+    "enemy_la5_shatter_wisp": [
+      "E094 attackBeat enemy_la5_shatter_wisp|Shatter Shards|strike"
+    ],
+    "enemy_la7_ring_weaver": [
+      "E080 attackBeat enemy_la7_ring_weaver|Raise|strike",
+      "at the rate: E080 attackBeat enemy_la7_ring_weaver|Rank Raise|strike"
+    ],
+    "enemy_la1_ironclad_captain": [
+      "at the rate: E086 attackBeat enemy_la1_ironclad_captain|Marching Rally|strike"
+    ],
+    "enemy_la3_coven_mire_witch": [
+      "at the rate: E086 attackBeat enemy_la3_coven_mire_witch|Marching Rally|strike"
+    ],
+    "enemy_la4_sun_priestess": [
+      "at the rate: E086 attackBeat enemy_la4_sun_priestess|Marching Rally|strike"
+    ],
+    "enemy_la8_chime_caller": [
+      "at the rate: E086 attackBeat enemy_la8_chime_caller|Marching Rally|strike"
+    ],
+    "enemy_la1_camp_looter": [
+      "E092 attackBeat enemy_la1_camp_looter|Back Kick|tell",
+      "E093 attackBeat enemy_la1_camp_looter|Back Kick|strike"
+    ],
+    "enemy_la2_relic_stag": [
+      "E092 attackBeat enemy_la2_relic_stag|Back Kick|tell",
+      "E093 attackBeat enemy_la2_relic_stag|Back Kick|strike"
+    ],
+    "enemy_la3_sunken_peddler": [
+      "E092 attackBeat enemy_la3_sunken_peddler|Back Kick|tell",
+      "E093 attackBeat enemy_la3_sunken_peddler|Back Kick|strike"
+    ],
+    "enemy_la7_gilded_hob": [
+      "E092 attackBeat enemy_la7_gilded_hob|Back Kick|tell",
+      "E093 attackBeat enemy_la7_gilded_hob|Back Kick|strike"
+    ],
+    "any body": [
+      "A056 attackBeat *|Lingering Bile|tell",
+      "A057 attackBeat *|Lingering Bile|strike",
+      "A059 attackBeat *|Sand Ridges|recovery",
+      "A060 attackBeat *|Shatter Shards|tell",
+      "A061 attackBeat *|Cinder Fall|tell",
+      "A062 attackBeat *|Fae Glamour|strike"
+    ]
+  }
+}
