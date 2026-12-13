@@ -144,8 +144,13 @@ describe('the names of the layouts\' scripts', () => {
 });
 
 describe('the game\'s own build', () => {
-  /** In the machine's memory folder where it has one (a build is 100 MB of files and more), else the system's own. */
-  const BUILT = mkdtempSync(join(existsSync('/dev/shm') ? '/dev/shm' : tmpdir(), 'dusk-knight-scripts-'));
+  /**
+   * The build's folder: in the machine's memory folder where it has one (a build is 100 MB of files and more), else
+   * the system's own. MADE IN `beforeAll`, NOT AS THE FILE IS READ: where a filter leaves no clause of this build to
+   * run, the runner runs no hook of it, so a folder made as the file is read is left behind, empty (MEASURED Dec 13,
+   * 2026: a ride of this file under a filter left one, and more of them lay on the seat, each empty).
+   */
+  let BUILT = '';
   let files: string[] = [];
   const code = new Map<string, string>();
   /** The scripts a script's own first lines ask for (`import ... from "./x.js"` and `import "./x.js"`), by file name. */
@@ -153,6 +158,7 @@ describe('the game\'s own build', () => {
   beforeAll(async () => {
     const env = { ...process.env };
     delete env.NODE_ENV;
+    BUILT = mkdtempSync(join(existsSync('/dev/shm') ? '/dev/shm' : tmpdir(), 'dusk-knight-scripts-'));
     // `--bypass-lock`: vite refuses a build beside a build of the same project ("Found another Vite build process"), and
     // tests/page/icon.test.ts builds too; with the word this build neither looks for a lock nor leaves one (MEASURED Dec 6,
     // 12:16 PM MT: that file refused beside this one in one run of the list). Each build has an outDir of its own.
@@ -160,7 +166,7 @@ describe('the game\'s own build', () => {
     files = readdirSync(join(BUILT, 'assets')).filter((f) => f.endsWith('.js'));
     for (const file of files) code.set(file, readFileSync(join(BUILT, 'assets', file), 'utf8'));
   }, BUILD_MS);
-  afterAll(() => rmSync(BUILT, { recursive: true, force: true }));
+  afterAll(() => { if (BUILT !== '') rmSync(BUILT, { recursive: true, force: true }); });
 
   it('1. no script is over the most a script may be', () => {
     expect(files.length).toBeGreaterThan(0);
