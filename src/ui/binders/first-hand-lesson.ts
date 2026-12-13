@@ -125,7 +125,8 @@ import { pctOf } from '../chest-extras';
 import { takesPress } from '../compose';
 import type { RunUi } from '../flow';
 import type { RunUiFacts } from '../run-moments';
-import { isFace } from '../hand-face';
+import { isFace, lessonInHint, sayInHint } from '../hand-face';
+import type { HintLesson } from '../hand-face';
 import { heldLayout, laidLayout, layoutPath } from '../layouts';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { textScales } from '../window-rule';
@@ -366,7 +367,8 @@ const inPickStep = (ui: RunUi): boolean => ui.handMode === 'hold' || ui.handMode
 
 /**
  * The lessons whose plates are laid on the hand that stands, for the app, which draws nothing: the same answer
- * as the binder's (`layFirstHandLesson`), read from the same two carried files. `screen` is the run's own
+ * as the binder's (`layFirstHandLesson`), read from the same two carried files; on a hand a script has laid, the
+ * ONE lesson said in the hint's place (`layLessonInHint`), read from the laid file. `screen` is the run's own
  * (src/ui/flow.ts `runScreen`), `family` and `textPct` the window's. None where no hand's own screen stands
  * (PICK H3: the Banish prompt), where no lesson is due, where a file is not on hand (PICK H2), or while a pick
  * step is open (PICK H13: no plate is drawn there).
@@ -374,19 +376,43 @@ const inPickStep = (ui: RunUi): boolean => ui.handMode === 'hold' || ui.handMode
 export function handLessonLaid(state: State, ui: RunUi, screen: { id: string; moment: string | null }, family: Family, textPct: number): string[] {
   const due = firstHandLesson(state, ui);
   if (due === null || screen.id !== HAND_SCREEN || screen.moment === null || inPickStep(ui)) return [];
-  return keysOf(planOn(due, fileOf(HAND_SCREEN, screen.moment, family, textPct), family, textPct).plates, due);
+  const hand = fileOf(HAND_SCREEN, screen.moment, family, textPct);
+  // On a laid hand the lesson laid is the one said in the hint's place (`layLessonInHint`), and no other.
+  if (hand !== null && isLaid(hand.elements)) return [hintLesson(due, hand.elements, hand)].flatMap((said) => (said === null ? [] : [said.key]));
+  return keysOf(planOn(due, hand, family, textPct).plates, due);
+}
+/** Whether a hand's list is laid by a script (src/ui/hand-face.ts `isFace`: today the phone held on its side). */
+const isLaid = (elements: readonly LayoutElement[]): boolean => handCards(elements).some(isFace);
+/** The ONE lesson of a laid hand, in the hint's place (src/ui/hand-face.ts `lessonInHint`): the first of those due. Null on a hand as carried. */
+const hintLesson = (due: LessonNow | null, elements: readonly LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>): HintLesson | null =>
+  due === null || !isLaid(elements) ? null : lessonInHint(due.keys[0], elements, file);
+/**
+ * SAY THE LESSON OF A LAID HAND IN THE HINT'S PLACE (the lead's sa153 of Dec 13, 2026, 6:26 AM MT, (1) to (4); the
+ * keeper's row O3640; kit/addenda/037-level-up-is-a-moment.md l.141, rule 15): ONE lesson a hand, the first of
+ * those due on the cards this frame draws (`lessonOfCardsDrawn`: the cards going out keep their hand's lesson),
+ * said by the hint itself where it fits (src/ui/hand-face.ts `lessonInHint`); the hint says its own words on
+ * every other hand. Called by the hand's binder on every frame, on the list being bound. Nothing in a pick step
+ * (PICK H13), on a hand as carried, or where no lesson is due. Returns the key said, or null.
+ * Written by the screens app builder on the writer's yes by path (floor reader 1, Dec 13, 2026).
+ * To undo: this function and its call out; `handLessonLaid` loses its line of a laid hand.
+ */
+export function layLessonInHint(elements: LayoutElement[], file: LayoutFile, state: State, ui: RunUi): string | null {
+  const said = inPickStep(ui) ? null : hintLesson(lessonOfCardsDrawn(state, ui), elements, file);
+  if (said === null) return null;
+  sayInHint(elements, said);
+  return said.key;
 }
 /** The plan of a lesson due on a hand's file of a family at a Text size: the lessons' two files are read as PICK H2 says. */
 function planOn(due: LessonNow, hand: Pick<LayoutFile, 'elements'> | null, family: Family, textPct: number): HandLessonPlan {
-  // A NAMED GAP, the keeper's row O3640 (the lead's sa153 (5) of Dec 13, 2026, 6:26 AM MT): on a hand a script has
-  // laid (src/ui/hand-face.ts `isFace`: today the phone held on its side) NO lesson's plate is laid and the hand is
-  // not moved: the carried plate was composed for the carried hand and would lie over the laid hand's head and the
-  // HUD's row. Nothing is marked as read there, so the lessons stay due. The lesson of a laid hand stands in the
-  // hint's place (sa153 (1) to (4); kit/addenda/037-level-up-is-a-moment.md l.141, rule 15): the next head over
-  // this one. Under the Banish prompt the hand is the prompt's own list, whose cards are laid faces too.
+  // ON A LAID HAND NO PLATE (the keeper's row O3640; the lead's sa153 of Dec 13, 2026, 6:26 AM MT): on a hand a
+  // script has laid (src/ui/hand-face.ts `isFace`: today the phone held on its side) NO lesson's plate is laid and
+  // the hand is not moved: the carried plate was composed for the carried hand and would lie over the laid hand's
+  // head and the HUD's row. The lesson of a laid hand stands in the hint's place (sa153 (1) to (4);
+  // kit/addenda/037-level-up-is-a-moment.md l.141, rule 15): `layLessonInHint` says it and `handLessonLaid` names
+  // it. Under the Banish prompt the hand is the prompt's own list, whose cards are laid faces too.
   // Written by the screens app builder on the writer's yes by path (floor reader 1, Dec 13, 2026, 6:40 AM MT).
   // To undo: this line and the import of `isFace` out.
-  if (hand !== null && handCards(hand.elements).some(isFace)) return NO_PLAN;
+  if (hand !== null && isLaid(hand.elements)) return NO_PLAN;
   return handLessonPlan(due, hand, fileOf(LESSONS, due.moment, family, textPct), fileOf(LESSONS, due.moment, family, firstPct()));
 }
 

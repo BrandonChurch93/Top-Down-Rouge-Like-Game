@@ -279,3 +279,45 @@ export function layHeadPill(elements: readonly LayoutElement[], file: Pick<Layou
   const [wide, middle] = [x, word.box[X]! + word.box[WIDTH]! / HALVES];
   pill.box = pill.box.map((v, i) => (i === X ? grain(middle - wide / HALVES) : i === WIDTH ? grain(wide) : v));
 }
+
+/** The hint of a laid hand and the shade under it, by the script's names (src/ui/lay-hand.mjs), and the hint's own words. */
+const HINT = 'hint';
+const HINT_SHADE = 'hint shade';
+const HINT_KEY = 'run.card.hint_read_all';
+
+/** A lesson that stands in the hint's place of a laid hand: its words' key, the hint, where it begins and how wide it is with its shade. */
+export interface HintLesson { key: string; hint: LayoutElement; x: number; width: number }
+
+/**
+ * THE LESSON OF A LAID HAND STANDS IN THE HINT'S PLACE (the lead's sa153 of Dec 13, 2026, 6:26 AM MT, (1) to (4);
+ * the keeper's row O3640; kit/addenda/037-level-up-is-a-moment.md l.141, rule 15: "The hint and the first hand's
+ * teaching caption share one place and never stand together: the lesson, when one is due, stands there").
+ * `key` is the ONE lesson due on the hand, `elements` the hand's list, `file` its family and Text size. The
+ * answer: the lesson said by the hint itself, in the hint's style and size, about the hint's own middle. Null
+ * where no lesson is due, where the list lays no hint that says the hint's own words (in a pick step the step's
+ * words stand there, src/ui/lay-hand.mjs), where the widths are not on hand, or where the lesson does not fit.
+ * IT FITS where its words on one line are no wider than the box the script laid for the hint: the place the
+ * script made clear of everything else, which the lesson never leaves (sa153: "a lesson that does not fit there
+ * is not laid").
+ * PICK (the hint's look, sa153; no line of the plan says how wide the shade stands under other words than the
+ * hint's): THE SHADE HUGS A SHORTER LESSON: as wide as the lesson's words and the padding the script gave the
+ * hint's own words, never wider than the script's box. To undo: `width` is `hint.box[WIDTH]`.
+ * Nothing is changed here.
+ */
+export function lessonInHint(key: string | undefined, elements: readonly LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>): HintLesson | null {
+  const hint = elements.find((el) => el.name === HINT && el.text_key === HINT_KEY);
+  if (key === undefined || hint?.box === undefined) return null;
+  const [own, said] = [wordWidth(hint, file), wordWidth(hint, file, words(key))];
+  if (own === null || said === null || said > hint.box[WIDTH]!) return null;
+  const width = Math.min(hint.box[WIDTH]!, grain(said + hint.box[WIDTH]! - own));
+  return { key, hint, x: grain(hint.box[X]! + (hint.box[WIDTH]! - width) / HALVES), width };
+}
+
+/** Say a lesson in the hint's place of the list being bound (`lessonInHint` of that list): the hint says it, and the hint and its shade take its width. */
+export function sayInHint(elements: readonly LayoutElement[], lesson: HintLesson): void {
+  for (const el of elements) {
+    if (el.box === undefined || (el !== lesson.hint && el.name !== HINT_SHADE)) continue;
+    el.box = el.box.map((v, i) => (i === X ? lesson.x : i === WIDTH ? lesson.width : v));
+  }
+  lesson.hint.text_key = lesson.key;
+}

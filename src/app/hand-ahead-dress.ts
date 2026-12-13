@@ -13,11 +13,13 @@
 //  (B) THE FIRST HAND'S LESSONS (src/ui/binders/first-hand-lesson.ts, row O1054): the plates' words were in no
 //      file laid ahead (2 on the wide window, 1 on each phone).
 // Pure: no Pixi, no page, no clock. tests/app/hand-ahead-dress.test.ts rides it against the first hand.
+import { handCards } from '../ui/binders/hand-parts';
 import { ribbonTags } from '../ui/binders/level_up';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, factsOf, platesOf, screens as LESSON_SCREENS, show } from '../ui/binders/teach_captions';
 import type { GivenFacts, LessonNow } from '../ui/binders/teach_captions';
 import { takesPress } from '../ui/compose';
 import type { RunUi } from '../ui/flow';
+import { isFace, lessonInHint, sayInHint } from '../ui/hand-face';
 import { RANK_WORDS } from '../ui/hand-moment';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { aheadFile } from './hand-ahead';
@@ -73,7 +75,19 @@ function lessonPlates(due: LessonNow, lesson: LayoutFile): LayoutElement[] {
 export function handAheadFile(file: LayoutFile, ui: RunUi, lessons: (moment: string) => LayoutFile | null): LayoutFile {
   const ahead = ribbonTags(aheadFile(file, (el) => takesPress(el) || RANK_WORDS.test(el.name)));
   const due = lessonAhead(ui);
-  const lesson = due === null ? null : lessons(due.moment);
-  if (due === null || lesson === null) return ahead;
+  if (due === null) return ahead;
+  // ON A HAND A SCRIPT HAS LAID THE LESSON STANDS IN THE HINT'S PLACE (the lead's sa153 of Dec 13, 2026, 6:26 AM MT;
+  // the keeper's row O3640; src/ui/binders/first-hand-lesson.ts `layLessonInHint`): no plate is laid there, so none
+  // is laid ahead; the hint is laid ahead once more, saying the ONE lesson the first hand says, where it fits
+  // (src/ui/hand-face.ts `lessonInHint`). To undo: this arm out, and the three names it imports.
+  if (handCards(file.elements).some(isFace)) {
+    const said = lessonInHint(due.keys[0], ahead.elements, ahead);
+    if (said === null) return ahead;
+    const hint = structuredClone(said.hint);
+    sayInHint([hint], { ...said, hint });
+    return { ...ahead, elements: [...ahead.elements, hint] };
+  }
+  const lesson = lessons(due.moment);
+  if (lesson === null) return ahead;
   return { ...ahead, elements: [...ahead.elements, ...lessonPlates(due, lesson)] };
 }

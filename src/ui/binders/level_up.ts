@@ -26,7 +26,7 @@ import { ITEMS, itemOf, kindOf } from './store';
 import { handDetail, handPane, handStrip } from './hand-detail';
 import { handNames } from './g2/hand-names';
 import { bindFace, faceParts, isFace, laidTool, layHeadPill } from '../hand-face';
-import { layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
+import { layFirstHandLesson, layLessonInHint, lowerHandForLesson, underLesson } from './first-hand-lesson';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
 import { HAND_STANDARD } from '../flow';
@@ -1086,6 +1086,10 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // src/ui/binders/first-hand-lesson.ts `handLessonPlan`): the cards are moved as one, their size kept, before
   // one is bound, on every frame of a hand whose lesson is due; the plate neither moves nor shrinks.
   lowerHandForLesson(elements, file, state, ui);
+  // ON A LAID HAND THE LESSON STANDS IN THE HINT'S PLACE (the lead's sa153 of Dec 13, 2026, 6:26 AM MT; the keeper's
+  // row O3640; kit/addenda/037-level-up-is-a-moment.md l.141, rule 15): the hint of the list says the ONE lesson due
+  // on the cards this frame draws, on every frame of that hand, before a card is bound. To undo: this line out.
+  layLessonInHint(elements, file, state, ui);
   const cards = [...each(elements)].filter(isCard);
   layOneOpen(elements, cards, (ui as RunUiFacts).handOpen);
   // The form of a card on this shape, from the cards of the file as it stands.
