@@ -1,5 +1,91 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 220: NO MOVER (ONE TEST FILE AND THIS RECORD; NO LINE OF THE RULES). THE KEEPER'S LIST OF 2:31 AM (3), ITS FIRST TWO FILES: CONTROLS FOR ring-gate AND ringspot-wall-solids; ONE CLAUSE HAD NO TEETH UNDER FOUR AIMS, SHOWN RED UNDER THE FIFTH; ITS WAIT SET RIGHT
+
+WRITTEN 2:58 AM MT, Dec 13, 2026 (clock read). Branch `agent/boss_builder-o3030-one`, one commit over
+11b3afbd1dbbfd538a630e0a7be04f638b3e6572 (J 219). Never rebased, never forced, no amend. NO MOVER: a test
+alone, no line of src, no stored ride, MANIFEST not touched.
+
+### WHAT IS IN THE COMMIT
+
+- `tests/sim/boss/ringspot-wall-solids.test.ts` (mine): +2, -1, in its fifth clause ("through the fight's
+  own lock"). The wait read `ring !== undefined && ring !== null` under the words 'the ring locks'. READ:
+  the ring stands from the warning's first tick, unlocked (ring-gate.test.ts l.82 reads it at "tick 1 of
+  the warning"), so the wait ended before any lock. It now waits for `ring?.locked === true`, with one
+  comment line. No expect is added, turned or taken out. md5 before bae0837b12439ff6c163336c69938ec9
+  (185 lines), after a8c3c31b1a0c7242750848ddc1f4de8f (186 lines).
+- This record.
+
+### THE RIDES (each alone by node_modules/.bin/vitest with --fsModuleCache=false, niced, nothing beside it)
+
+Tree: 11b3afbd1dbbfd538a630e0a7be04f638b3e6572 with the one turn named at each line. Controls under floor
+reader 9's line of 1:51:03 AM ("ONE control at a time, the test file alone, niced, not begun under 1,900
+MB ... the file laid back and its sum read back after, and the red it gives told as it came") and K1's
+of 12:35:03 AM (by floor reader 9). In no commit. After each: the turned file laid back, its md5 read back.
+
+`tests/sim/boss/ring-gate.test.ts` (33 clauses; not changed; in this lot NOT ridden without a turn), one line of `src/sim/boss/index.ts` turned
+each time, laid back to md5 749f35761bfb55bbb2b4bd24cd445465:
+
+| control | hours | the turn | exit | result | low |
+|---|---|---|---|---|---|
+| g1 | 2:49:41 to 2:49:47 AM | l.5391 `gate: atan2(0, own.side)` to `-own.side` | 1 | 32 failed, 1 passed of 33, at the test's l.75 "expected -1 to be close to 1": AS LOOKED FOR | 2,267 MB |
+| g2 | 2:50:03 to 2:50:09 AM | l.800 `entryPlace(state, ctx, ring, own.side, size.bodyR)` to `-own.side` | 1 | 32 failed of 33 at l.97 ("expected 10.8 to be less than 0.001"): AS LOOKED FOR | 2,261 MB |
+| g3 | 2:50:26 to 2:50:32 AM | l.5101 after `ring.y = spot.y;` the line `ring.gate = atan2(0, state.rider.facing);` | 1 | 32 failed of 33 at l.82 "tick 1 of the warning: expected 3.141592653589793 to be +0": AS LOOKED FOR | 2,260 MB |
+
+`tests/sim/boss/ringspot-wall-solids.test.ts` (5 clauses):
+
+| ride | hours | the turn | exit | result | low |
+|---|---|---|---|---|---|
+| w1 | 2:51:44 to 2:51:50 AM | the test's l.85, the wall of x1 laid inside its bound (`x: b.x1 + half` to `x: b.x1 - DEPTH`) | 1 | 3 failed, 2 passed of 5: clauses 2 and 3 at l.131, clause 4 at l.155. CLAUSE 5 GREEN, looked for red: NOT AS LOOKED FOR | 2,266 MB |
+| w2 | 2:52:15 to 2:52:21 AM | the test's l.87, the wall of y1 the same way (`y: b.y1 + half` to `y: b.y1 - DEPTH`) | 1 | the same three red; CLAUSE 5 GREEN: NOT AS LOOKED FOR | 2,260 MB |
+| w3 | 2:52:47 to 2:52:53 AM | l.85 again, deeper (`x: b.x1 - BAND - DEPTH`) | 1 | the same three red; CLAUSE 5 GREEN: NOT AS LOOKED FOR | 2,259 MB |
+| cured 1 | 2:53:27 to 2:53:33 AM | none: the file with the wait set right (a8c3c31b) | 0 | 5 passed of 5 | 2,260 MB |
+| w4 | 2:53:44 to 2:53:50 AM | w3's turn on the file with the wait set right | 1 | the same three red; CLAUSE 5 GREEN: NOT AS LOOKED FOR | 2,261 MB |
+| probe | 2:54:54 to 2:55:00 AM | w3's turn and one console.log of the two rings of clause 5 | 1 | the same three red; the print is under WHY below | 2,259 MB |
+| w6 | 2:56:00 to 2:56:06 AM | `src/sim/boss/index.ts` l.718 (lockOf): `bandL: proseNumber('boss_arena_band_L')` to `bandL: -proseNumber('boss_arena_band_L')` | 1 | 1 failed, 4 passed of 5: CLAUSE 5 ALONE at l.180, "Walled Courtyard LA1.3: expected { x: 12, y: +0, r: 6 } to deeply equal { x: 12.4, y: +0, r: 6 }": AS AIMED | 2,260 MB |
+| type check | 2:56:18 to 2:56:42 AM | none (`node_modules/.bin/tsc --noEmit -p .`) | 0 | no line | 2,266 MB |
+| cured 2 | 2:56:51 to 2:56:57 AM | none: the file as committed (a8c3c31b) | 0 | 5 passed of 5 | 2,266 MB |
+
+By the lead's bb120 (3) w1 to w4 count for clauses 2, 3 and 4 and NOT for clause 5; w6 is the control of
+clause 5.
+
+### WHY FOUR AIMS MISSED CLAUSE 5
+
+MEASURED by the probe's print and by w6 on the tree above: the two places of the ring. READ in ringSpot
+and pocketProps (index.ts l.343, l.424), not measured: the sliver and the count of pockets.
+
+The knight of clause 5 stands his body, the band and one grain from the wall. On the Walled Courtyard
+(LA1.3) the ring's middle can then lie only in a sliver half an L wide beside the wall. A wall laid as a
+solid from end to end of the map crosses the ring at every spot of that sliver, so every spot counts one
+pocket, and the search keeps the nearest: the same spot as with no wall (the print: the ring at x 11.6
+with the wall in the list and without). So no wall moved by the test can turn the clause red; that is the
+rule (addendum 007 rule 4, the fewest pockets, the nearest of those), not a fault of the rule. What the
+clause does guard is the fight's own ground: the band lockOf hands to ringSpot. Turned there (w6), the
+ring with no wall locks at x 12.4, into the wall's edge, and with the walls in the state's list it slides
+to x 12: red.
+
+The wait set right did not give the clause its teeth (w4 was green with it): it is laid because the
+clause's own words say "the ring locks", and the knight does not move, so the place is the same.
+
+### NOT SHOWN RED (by name)
+
+- ring-gate.test.ts: clause 1 (the data holds giants, roles and stronger forms); l.71 (stage 'warning');
+  l.74 (typeof number); l.76 (the sine near nothing); l.87 ("the warning ends"); l.89 (the ticks are the
+  warning's length); l.92 to l.94 (stage 'fight', locked, the gate at the lock).
+- ringspot-wall-solids.test.ts: clause 1 (l.108, l.111); the ground expects l.133 (`slid`), l.157
+  (`moved`) and l.184 (`near`).
+
+### NOT RUN
+
+The whole list; any file but the two named above; `node tools/skips.mjs --check` (no skip is touched;
+last PASS on 11b3afbd's tree before its commit, J 219); `node tools/picks.mjs`; `node tools/clock.mjs`.
+
+### WHAT COMES NEXT ON THE LIST
+
+entry-first-key-holds-the-spawn-line.test.ts (B); giant-helper-child.test.ts clause 1; the soft expects of
+sinkhole-two-disks.test.ts; then breaker-la8.test.ts (O679's three), escape-gems.test.ts l.124,
+field-walls.test.ts and the files of part B.
+
 ## J 219: NO MOVER (ONE TEST FILE AND THIS RECORD; NO LINE OF THE RULES). ROW O3282's WAIT: THE MEND OF J 165 (6513ac11) LAID ON MY ONE LINE, THE SAME 27 LINES; TWO CONTROLS RED AS LOOKED FOR. AND THREE READINGS FOR THE KEEPER
 
 WRITTEN 2:48 AM MT, Dec 13, 2026 (clock read). Branch `agent/boss_builder-o3030-one`, one commit over
