@@ -5,6 +5,18 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O2899: THE DEV TOOLS OF THE SCENE NAME THE MAIN BY HAND (the keeper's row O2899; written Sunday Dec 13, 2026, 1:05 AM MT by the machine's clock)
+
+- WHAT WAS WRONG: three tools of src/scenes/level/dev/ asked git for the name `origin/main` to say in their pictures' names and facts which main the tree stands on: aim-stills.mjs, ground-textures.mjs (both with no way to name it by hand) and line-wall.mjs (where no `--main` was given). A clone that fetches no branch name holds a stale `origin/main` (the words of eight other tools at their `--main`), so the name they wrote was not the main the tree stands on.
+- THE CURE: the three read `--main` as the eight do; where no hand names it the word is `unnamed`. aim-stills.mjs 3 in 3 out, ground-textures.mjs 3 in 3 out (each loses its import of the git call, its only use), line-wall.mjs 4 in 2 out. No other tool is touched.
+- A FAILING TEST FIRST, commit d65e69b625a4dd1f1d4c126675a22a9efd322d97: tests/scenes/level/dev-main-named.test.ts (49 lines, 2 cases) reads the text of every tool of the folder. Red: 2 failed of 2; 41 tools read, 3 type origin/main (aim-stills.mjs, ground-textures.mjs, line-wall.mjs); 17 tools hold a main, 2 do not read --main (aim-stills.mjs, ground-textures.mjs). A first wording of the second case took turn-strip.mjs for deaf (it reads the main by `need('main')`); the case was set right before the red commit.
+- MEASURED with the cure: the test file alone, 2 passed (41 tools read, 0 type origin/main; 17 hold a main, 0 do not read --main). `node --check` of each of the three tools: exit 0.
+- NOT RUN: the three tools themselves (a stills run asks 2,400 MB free; 1,957 MB were free), the whole test list, the whole type check, lint, the build.
+- MANIFEST, the stored rides, pictures: none moved; three tools of the builders and one test file.
+- PICKS: none (the word `unnamed` and the reading of `--main` are the eight other tools' own).
+- WHAT A PLAYER SEES: nothing.
+
+
 ## O338: THE MOTH'S DUST CLOUD IS AN ITEM OF THE PICTURE (the keeper's row O338; the effects painter's ask, row O3531; the lead's sm113; written Sunday Dec 13, 2026, 1:00 AM MT by the machine's clock)
 
 - WHAT: one item for each cloud the rules keep, kind `ring`, look `dustCloud` (src/scenes/level/kinds.ts, RING_DUST_CLOUD and the words over it; src/scenes/level/dust-cloud.ts, new; src/scenes/level/model.ts, the tick, the method dustCloudsHang and two lines of list). While it hangs: state `hangs`, its own id held, x, y, size, stateSince the tick it burst, t the share of its life gone, until the tick it drifts away at. While the Moth is lost at it: the same with no until. Fanned away: state `fanned`, the same id, stateSince the fan's tick, angle the way from the Moth to it with size2 WAY_TOLD, for the length of the cue B317. Flags: the bit of Reduce motion while the option is on.
