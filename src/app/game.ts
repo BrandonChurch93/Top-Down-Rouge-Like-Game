@@ -42,7 +42,7 @@ import { asksOf, committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint'
 import type { Handed } from '../ui/paint';
 import { comingPictures } from '../ui/coming-pictures';
 import { iconWidth } from '../ui/beside';
-import { kinOf, wellOf } from '../ui/kit-register';
+import { kinOf, pageRows, wellOf } from '../ui/kit-register';
 import type { Piece } from '../ui/kit-register';
 import { nameOf, words } from '../ui/words';
 import { referenceWindow } from '../ui/window-rule';
@@ -403,7 +403,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // kit whole before its `ready`, so "a still taken after it shows the kit as it will stay" holds as before.
   const twoParts = !driven;
   // `dev.itemsAtHand` (src/app/mode.ts `GameAsk.itemsAtHand`): the switch of the item pictures; unsaid, paint's own word.
-  const kit = dev.itemsAtHand === true ? committedKit(() => core.layout().family, twoParts, true) : committedKit(() => core.layout().family, twoParts);
+  // THE PAGE'S PAINTINGS (src/ui/paint.ts `ScreenTeller`; the keeper's row O3483, the lead's ruling kt110 (4) of
+  // Dec 12, 2026): the kit is told the screen that stands, so a row held by its page is fetched while a screen
+  // of its list stands and let go when it is left; `world.holds` tells it again where the page's rows change.
+  const kit = dev.itemsAtHand === true ? committedKit(() => core.layout().family, twoParts, true, null, () => core.screen().id) : committedKit(() => core.layout().family, twoParts, undefined, null, () => core.screen().id);
+  /** The rows the screen that stands lays by the word of its page, as one word (`world.holds`); worked out once a screen. */
+  let pagedOn: string | null = null;
+  let pagedWord = '';
+  const pagedNow = (): string => {
+    const id = core.screen().id;
+    if (id !== pagedOn) { pagedOn = id; pagedWord = pageRows(kit.register, id).join('\n'); }
+    return pagedWord;
+  };
   /** True while the rest of a kit in two parts comes: a menu is laid on its own pictures, ahead of the rest. */
   const early = (): boolean => twoParts && kit.whole?.() === false;
   // THE SHARED PACK (src/app/world.ts `WorldDoor.common`): a driven page asks for it at boot, as before the word;
@@ -1067,7 +1078,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // plate waits on no file after a fault (O1168). Nothing waits for it here.
     else plateForm();
     const time = timeOf(kit.register, riding !== null, core.screen().id);
-    const coming = time === 'run' ? world.holds(kit, time, rideList ?? (rideList = ridePictures(riding!)), core.layout().family) : world.holds(kit, time, undefined, core.layout().family);
+    const coming = time === 'run' ? world.holds(kit, time, rideList ?? (rideList = ridePictures(riding!)), core.layout().family, pagedNow()) : world.holds(kit, time, undefined, core.layout().family, pagedNow());
     if (coming !== null) { pending.add(coming); void coming.finally(() => pending.delete(coming)); }
     // THE KIT IN TWO PARTS (`kitHolds`): while the rest of the kit comes a menu is not held back for the whole of
     // it (the menus told at boot are answered when the kit is whole): it is laid on its own pictures, below.
