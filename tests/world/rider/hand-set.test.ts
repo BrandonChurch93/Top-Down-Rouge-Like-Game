@@ -26,9 +26,10 @@ describe('what hangs on the ride of wing-sweep-ride.mjs says that the ride is no
   });
 
   it('the ride\'s maker writes the facts line (playersRide false) and what the ride was handed', () => {
-    const maker = read('wing-sweep-ride.mjs');
-    expect(maker).toMatch(/playersRide: false/);
-    expect(maker).toMatch(/handed: \{/);
+    // held to the ONE written line that makes the facts the script writes (a note in its head that says the same holds nothing)
+    const facts = read('wing-sweep-ride.mjs').split('\n').find((line) => line.trimStart().startsWith('const facts = {')) ?? 'no line that makes the facts';
+    expect(facts).toMatch(/playersRide: false/);
+    expect(facts).toMatch(/handed: \{/);
   });
 
   it('names every script of the folder that reads the ride\'s facts: a new one is red until it is listed', () => {
@@ -48,7 +49,7 @@ describe('what hangs on the ride of wing-sweep-ride.mjs says that the ride is no
     }
   });
 
-  it('each sheet stands under the name and with the bytes its record gives, its title laid anew with the first words first and its stills left as they were', () => {
+  it('each sheet stands under the name and with the bytes its record gives; its record says its title was laid anew with the first words first and its stills left as they were (the record\'s word by hand-set.py\'s own measure: no still is read here)', () => {
     for (const record of records) for (const keys of record.sheets) {
       const sheet = at(json(record.file), keys);
       const where = `${record.file} ${keys.join('.')}`;
