@@ -10,8 +10,7 @@ import { stepHz as rulesHz, ticksOf } from '../../../../src/sim/contract/ticks';
 import { bodyDef } from '../../../../src/sim/enemies/bodies';
 import { cardsOfElite } from '../../../../src/sim/enemies/elites/index';
 import { FLAG } from '../../../../src/world/index';
-import { ICE, frozenMark } from '../../../../src/world/bodies/ice';
-import * as iceModule from '../../../../src/world/bodies/ice';
+import { icedBox } from '../../../../src/world/bodies/ice';
 import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteRim, reducedHitTint, stepHz, veteranRing } from '../../../../src/world/bodies/plan';
 import { SHADOW_FRAME, veteranBit } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
@@ -241,50 +240,27 @@ describe('the Captain\'s painter', () => {
     expect(hitAt(undefined, T + tint.ticks + 1)).toMatchObject({ tint: hitPulseRgb() });
   });
 
-  it('lays no ice itself and tells a stunned body\'s box, so that the scene\'s frozen item lays the ice round the body as drawn', () => {
-    type Shape = { shape: string; x: number; y: number; sx: number; sy: number };
-    type Laid = { cx: number; cy: number; w: number };
-    // Where the ice lies, not the shapes of its look: the bodies' own word of the box the ice was laid round
-    // (`icedBox()`, the told key's box with no margin; the disc of a body that told nothing), where the ice's module
-    // says it. On a tree whose ice is the one block and says no box, the block itself: its middle, its width
-    // without the ice's margin.
-    const icedBox = (iceModule as unknown as { icedBox?: () => Laid | null }).icedBox;
-    const grow = 1 + 2 * ICE.pad;
-    const laidOf = (shapes: Shape[]): Laid => {
-      if (icedBox) { const b = icedBox(); expect(b).not.toBeNull(); return b!; }
-      expect(shapes[0]!.shape).toBe('box');
-      return { cx: shapes[0]!.x, cy: shapes[0]!.y, w: shapes[0]!.sx / grow };
+  it('held, lays his ice himself round the box of the key he stands in: its middle the key\'s middle, its width the key\'s, mirrored with him', () => {
+    // Where the ice lies, not the shapes of its look: the bodies' own word of the box the ice was laid round last
+    // (src/world/bodies/ice.ts, icedBox), read right after his own painter.
+    // Until Dec 13, 2026 this case held that he laid no ice and that the scene's `frozen` item laid it round the box
+    // he told: whole, over him and his rim. The order he wears it in, that the scene's item lays nothing more and
+    // that free he wears none are held by ./elite-in-ice.test.ts; what that item does round a body no painter told
+    // of is the bodies' own (tests/world/bodies/frozen.test.ts).
+    const near = (n: number): number => Number(n.toFixed(9));
+    const held = (id: number, book: FrameBook, facing: 1 | -1 = 1) => {
+      const s = sink(9);
+      // the painter's own sink throws at any shape: on a book that holds the ice's pieces he lays pictures alone
+      elitePainter(body, book)(item({ id, size: body.radiusL, flags: FLAG.stunned, facing }), s.sink);
+      // his key: the first picture of his own part
+      return { box: icedBox(), key: s.laid.find((l) => l.frame.startsWith(`${P}/`))! };
     };
-    const frozen = (flags: number, id: number) => {
-      const s = sink(9), shapes: Shape[] = [];
-      const it9 = item({ id, size: body.radiusL, flags });
-      // the painter's own sink throws at any shape: a painted body lays none, stunned or not
-      elitePainter(body, every)(it9, s.sink);
-      frozenMark({ ...it9, kind: 'status', look: 'frozen', form: '' } as unknown as WorldItem, { ...s.sink, add: (shape: string, x: number, y: number, sx: number, sy: number) => { shapes.push({ shape, x, y, sx, sy }); } } as WorldSink);
-      expect(shapes.length).toBeGreaterThan(0);
-      return { ice: laidOf(shapes), key: s.laid[1]! };
-    };
-    // stunned: the ice's middle is the middle of the key (wL 1, hL 2, feet at 0.9 of its height) and it lies round the key's width
-    const told = frozen(FLAG.stunned, 41);
-    expect(told.ice.cx).toBeCloseTo(3, 12);
-    expect(told.ice.cy).toBeCloseTo(4 + (0.5 - 0.9) * Math.abs(told.key.sy), 12);
-    expect(told.ice.w).toBeCloseTo(Math.abs(told.key.sx), 12);
+    // the key of the book `every`: wL 1, hL 2, its feet at 0.9 of its height
+    const { box, key } = held(41, every);
+    expect([box?.id, near(box?.cx ?? NaN), near(box?.cy ?? NaN), near(box?.w ?? NaN)]).toEqual([41, 3, near(4 + (0.5 - 0.9) * Math.abs(key.sy)), near(Math.abs(key.sx))]);
     // mirrored, a key whose feet are not under its middle: the ice's middle goes to the other side
     const off: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.25, ay: 0.9 });
-    const side = (facing: 1 | -1) => {
-      const s = sink(9), shapes: Shape[] = [];
-      const it9 = item({ id: 43, size: body.radiusL, flags: FLAG.stunned, facing });
-      elitePainter(body, off)(it9, s.sink);
-      frozenMark({ ...it9, kind: 'status', look: 'frozen', form: '' } as unknown as WorldItem, { ...s.sink, add: (shape: string, x: number, y: number, sx: number, sy: number) => { shapes.push({ shape, x, y, sx, sy }); } } as WorldSink);
-      return laidOf(shapes).cx;
-    };
-    expect(side(1)).toBeCloseTo(3 + 0.25, 12);
-    expect(side(-1)).toBeCloseTo(3 - 0.25, 12);
-    // not stunned: the painter tells nothing and the scene's item falls back on the disc of the rules
-    const untold = frozen(0, 42);
-    expect(untold.ice.cx).toBeCloseTo(3, 12);
-    expect(untold.ice.cy).toBeCloseTo(4, 12);
-    expect(untold.ice.w).toBeCloseTo(2 * body.radiusL, 12);
+    expect([1, -1].map((facing) => near(held(43, off, facing as 1 | -1).box?.cx ?? NaN))).toEqual([3 + 0.25, 3 - 0.25]);
   });
 
   it('mirrors by the facing, scales with a body the rules made larger, and lays nothing without the key\'s frame', () => {

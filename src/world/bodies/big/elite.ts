@@ -17,7 +17,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/worl
 import { FLAG } from '../../index';
 import type { Clip } from '../clip';
 import { easeInOut, easeOut, keyAt, tellLoad } from '../clip';
-import { noteBody } from '../ice';
+import { glassStands, holdEndAt, iceOverMark, iceTint, iceVeil, layIce, noteBody } from '../ice';
 import type { CodeMotion } from '../plan';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook, Line } from '../regular';
@@ -354,6 +354,18 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
     }
     // the height alone takes the squash, about the feet; the lean turns the picture about the feet
     const tall = 1 + pose.squash, rot = pose.tilt * item.facing;
+    // HELD, HE STANDS IN HIS ICE as the bodies' painter stands a body that wears a rim (../ice.ts l.14 to l.19, the
+    // lead's hold of Dec 4, 2026, 7:39 AM MT, work/lead/ledger-dec3.txt l.1173: "an elites rim ... stay readable
+    // through it"; ../regular.ts, `within`): the ice's half under him here, after his shadow; then his ring, his
+    // key and his rim; then the veil and the ice's other half, below. Round the box of the key he stands in, the
+    // first pane on the side his back is on, and in a long hold's last ordinary Freeze's length as its telling
+    // says (ice.ts, holdEndAt: the item's `heldSince` and `heldUntil`, and its bit of Reduce Motion).
+    // Before Dec 13, 2026 no ice was laid here and the scene's `frozen` item laid it whole OVER him and his rim.
+    const iced = at.held === true;
+    const [cx, cy, w, h] = boxOf(f, item, scale, tall);
+    const back = item.facing < 0 ? 1 : -1;
+    const end = iced ? holdEndAt(item.heldSince, item.heldUntil, now, (item.flags & FLAG.reduceMotion) !== 0) : null;
+    if (iced) layIce(sink, cx, cy, w, h, item.id, alpha, 'under', frames, back, end);
     const lay = (name: string, tint: number, a: number, x = item.x, y = item.y): void => {
       const over = frames(name);
       if (over) sink.picture(name, x, y, over.wL * scale * item.facing, over.hL * scale * tall, rot, tint, a, over.ax, over.ay);
@@ -387,7 +399,10 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
         }
       }
     }
-    sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, alpha, f.ax, f.ay);
+    // A KEY THAT HOLDS ITS DARK EDGE is drawn, held, in the ice's colour and wears no veil (../regular.ts, THE VEIL
+    // OF A BAKED BODY, the lead's ruling of Dec 6, 2026, 6:58 AM MT: "the veil laid so that the edge stays dark").
+    const tinted = iced && f.baked === true;
+    sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, tinted ? iceTint() : WHITE, alpha, f.ax, f.ay);
     // THE BAKED EDGE (FrameFacts.baked, the sheets' word of the part): the key holds its dark edge, the body is
     // ONE picture and no `edge-` frame is asked of the book (the pack holds none of a baked part).
     if (f.baked !== true) lay(`${body.part}/edge-${pose.frame}`, WHITE, alpha);
@@ -400,11 +415,22 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
       if (hit === 'white') shape(pulse, alpha);
       else if (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks)) shape(tint.rgb, alpha * tint.alpha);
     }
-    // A stunned elite tells the box of the key he stands in (src/world/bodies/ice.ts, noteBody): the scene's
-    // `frozen` item right after him lays the ice block round it. No ice is laid here.
-    if ((item.flags & FLAG.stunned) !== 0) {
-      const [cx, cy, w, h] = boxOf(f, item, scale, tall);
-      noteBody(sink, item.id, cx, cy, w, h, alpha);
+    // A stunned elite tells the box of the key he stands in (src/world/bodies/ice.ts, noteBody), so that the
+    // scene's `frozen` item right after him finds the body it is of. Held, he has laid the ice's half under him
+    // above and lays the rest here, so that item lays nothing more: the veil over his own shape (a key with its
+    // edge in it wears the ice's colour in the veil's place and, over a danger mark alone, is laid once more
+    // there, added: regular.ts, THE FIFTH WAY), then the ice's half over him.
+    // PICK (ice.ts l.14 to l.19 names "the rim and the body, then the ice's VEIL over the body's own shape"; a
+    // regular's rim lies under its body, his is painted and lies over his key): the veil is laid after his rim
+    // as after a regular's; it is his key's shape, and his rim stands from the dark edge's outer side outward
+    // (assets-src/body-la1-ironclad-captain/derive.py), outside that shape. To undo: the veil before the rim.
+    if ((item.flags & FLAG.stunned) !== 0) noteBody(sink, item.id, cx, cy, w, h, alpha);
+    if (iced) {
+      const overMark = glassStands(frames) && iceOverMark(sink, frames, cx, cy, w, h, item.id);
+      const veil = iceVeil(frames, overMark);
+      if (!tinted) shape(veil.rgb, veil.alpha * alpha);
+      else if (overMark) sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, iceTint(), veil.alpha * alpha, f.ax, f.ay, true);
+      layIce(sink, cx, cy, w, h, item.id, alpha, 'over', frames, back, end);
     }
   };
 }

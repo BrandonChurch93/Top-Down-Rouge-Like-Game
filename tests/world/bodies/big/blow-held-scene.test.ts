@@ -28,7 +28,11 @@
 // the scene with the step's. On every tick the list is asked twice, at the tick and half a tick on; each time
 // his item is painted by the line on a sink that reads his key (its frame, its height as laid and its lean)
 // and the shapes laid at his own place by `shapeOf` (the hit's flash: elite.ts, elitePainter, the item's bit
-// `flash`; the veteran's ring is laid beside his place and is not read).
+// `flash`; the veteran's ring is laid beside his place and is not read). THE ICE'S VEIL IS NOT READ: since
+// Dec 13, 2026 (ELITE-IN-ICE) a held named elite lays his ice himself, and its veil is one more shape of his
+// key at his place on every held asking (./elite-in-ice.test.ts holds it and its order); it is told from the
+// flash by its colour, the bodies' own word of it (src/world/bodies/ice.ts, iceVeil), and left out. Before
+// that mend this file read every shape at his place as the flash and was red on the cured painter.
 //
 // WHAT IS HELD, of each of the three blows:
 //  (1) the blow lands and the scene says it of a held body: the rules deal it and do not kill him, they tell ONE
@@ -38,9 +42,9 @@
 //      lays ONE key at one height and one lean, and tick for tick what it lays is what it lays on the ride
 //      with the Freeze and no blow;
 //  (3) THE FLASH STILL SHOWS (the PICK; l.175, he "still takes damage"): the held askings on which the line
-//      lays a shape at his place are the held askings on which his item wears the flash's bit, the blow's own
-//      askings among them, and on each of them the shape is of the key he stands in; on the ride with no blow
-//      there is none.
+//      lays a shape at his place that is not the ice's veil are the held askings on which his item wears the
+//      flash's bit, the blow's own askings among them, and on each of them the shape is of the key he stands
+//      in; on the ride with no blow there is none.
 // WHAT IT DOES NOT HOLD: THE THAW AFTER SUCH A BLOW. No written line names it and no caller needs it, so it is
 // not asked (the deputy's word of Dec 13, 2026). MEASURED on a probe of Dec 13, 2026 (the Ironclad Captain and
 // the Houndmaster, plain, on this loop): the item keeps `hitAt` and its clock runs on under the hold (as
@@ -53,7 +57,9 @@
 // that kills him held (./death-word-stands.test.ts and its kin hold a death); a blow on a body held in a card
 // (the Freeze here falls where the ride brings him, in a card or between two, and no state is asked); how long
 // the flash's bit stands (the scene's); the flash's colour and its look under `flashing` reduced or off
-// (./flash.test.ts); the ice; a size; the look on a built page.
+// (./flash.test.ts); the ice, and how the flash reads under the veil laid after it; A FLASH IN THE VEIL'S OWN
+// COLOUR (the reader would leave it out with the veil: the two colours are two settings of the data, and with
+// the data of Dec 13, 2026 the flashed askings are read, so they differ); a size; the look on a built page.
 // No number of the game is typed: every length is read from the ride, the clip or the body by name.
 import { afterEach, describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
@@ -66,6 +72,7 @@ import { captainBody } from '../../../../src/world/bodies/big/captain';
 import type { EliteBody } from '../../../../src/world/bodies/big/elite';
 import { houndmasterBody } from '../../../../src/world/bodies/big/houndmaster';
 import { LINES } from '../../../../src/world/bodies/big/index';
+import { iceVeil } from '../../../../src/world/bodies/ice';
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { half } from '../../../sim/enemies/elites/bed';
@@ -113,6 +120,8 @@ describe('a blow on a named elite while he is held, on the real loop, as the sce
   for (const { name, body } of ELITES) for (const { what, veteran, from } of RIDES) {
     it(`${name}, ${what}: struck on the first, the middle and the last tick of the weapons' Freeze, his item says the hit, he stands in the one key with no recoil, and the flash is laid`, { timeout: REAL_LOOP_MS }, () => {
       const { clips, part, id: look } = body();
+      // the colour of the ice's veil, the bodies' own word: a shape of that colour at his place is his ice, not a flash
+      const veil = iceVeil().rgb;
       const cards = cardsOfElite((s) => probe.ctx.ticks(s), probe.data.stepHz, name, veteran);
       const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
       /**
@@ -167,7 +176,9 @@ describe('a blow on a named elite while he is held, on the real loop, as the sce
               picture: (frame: string, _x: number, _y: number, _sx: number, sy: number, rot: number) => {
                 if (frame.startsWith(`${part}/`) && !BESIDE.some((b) => frame.includes(b))) keys.push(`${frame.slice(part.length + 1)}, as high as ${sy}, leaning ${rot}`);
               },
-              shapeOf: (frame: string, x: number, y: number) => { if (first && x === first.x && y === first.y) at.push(frame.slice(part.length + 1)); },
+              shapeOf: (frame: string, x: number, y: number, _sx: number, _sy: number, _rot: number, colour: number) => {
+                if (first && x === first.x && y === first.y && colour !== veil) at.push(frame.slice(part.length + 1));
+              },
             } as unknown as WorldSink;
             for (const it of his) line(it as unknown as WorldItem, sink);
             says.push([first !== undefined && (first.flags & FLAG.stunned) !== 0, first !== undefined && (first.flags & FLAG.flash) !== 0, first?.hitAt]);
