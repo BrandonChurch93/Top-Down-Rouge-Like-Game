@@ -40,7 +40,7 @@ type Laid = { frame: string; tint: number; alpha: number };
  * hit's shape, and with it the lines an elite wears round its body, which are laid of the same shape in their own
  * colours (regular.ts, eliteLines): told from the hit by `ofHit`.
  */
-function hitOf(paint: WorldPainter, look: string, form: string, flashing: string | undefined): Laid[] {
+function hitOf(paint: WorldPainter, look: string, form: string, flashing: string | undefined, flags: number = FLAG.flash): Laid[] {
   const laid: Laid[] = [];
   // the sink has the word `shapeOf`: a made flash is written down under its flash frame's name (./made.ts)
   const sink = withWord({
@@ -48,10 +48,18 @@ function hitOf(paint: WorldPainter, look: string, form: string, flashing: string
     picture: (frame: string, _x: number, _y: number, _sx: number, _sy: number, _rot: number, tint: number, alpha: number) => { laid.push({ frame, tint, alpha }); },
     ...(flashing === undefined ? {} : { flashing }),
   } as unknown as WorldSink);
-  paint({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 1, size2: 0, angle: 0, arc: 0, facing: 1, look, form, t: 0, value: 1, flags: FLAG.flash } as WorldItem, sink);
+  paint({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 1, size2: 0, angle: 0, arc: 0, facing: 1, look, form, t: 0, value: 1, flags } as WorldItem, sink);
   return laid.filter((l) => l.frame.includes('/flash-'));
 }
 const of = (line: BodyLine, flashing: string | undefined): Laid[] => hitOf(line.painter(every), line.look, line.form, flashing);
+/**
+ * The flash pictures the same line lays of the same body NOT hit (no flash flag): an elite's lines round it, and whatever else a painter lays of
+ * a shape. The hit may add to them pictures of the pulse's colour alone, and under off none: `ofHit` sees that colour alone, so a flash picture
+ * of another colour laid by a hit would pass it unseen (the elites builder's find of Dec 13, 2026, as the O1914 case of frozen.test.ts, O3687).
+ */
+const unhit = (line: BodyLine): Laid[] => hitOf(line.painter(every), line.look, line.form, undefined, 0);
+/** The layers that are not of the pulse's colour: under any word of Flashing they are the body's own, those it lays when it is not hit. */
+const notOfHit = (laid: Laid[]): Laid[] => laid.filter((l) => l.tint !== PULSE);
 /** The layers that are the hit's: the shape in the pulse's colour (whole under on, capped under reduced). A line round an elite is in a colour of its own. */
 const ofHit = (laid: Laid[]): Laid[] => laid.filter((l) => l.tint === PULSE);
 const name = (line: BodyLine): string => `${line.look} as ${line.form}`;
@@ -107,6 +115,7 @@ describe('THE HIT ON A BOSS AND ON A GIANT, A CAPPED PULSE WITH FLASHING ON (pla
       const reduced = of(line, FLASHING_REDUCED);
       // the test says something of this line: its painter lays a hit's shape for this item
       expect(ofHit(reduced).length, name(line)).toBeGreaterThan(0);
+      expect(notOfHit(reduced), name(line)).toEqual(unhit(line));
       for (const on of [undefined, ON]) {
         const laid = of(line, on);
         expect(laid, name(line)).toEqual(reduced);
@@ -117,6 +126,7 @@ describe('THE HIT ON A BOSS AND ON A GIANT, A CAPPED PULSE WITH FLASHING ON (pla
         }
       }
       expect(ofHit(of(line, FLASHING_OFF)), name(line)).toEqual([]);
+      expect(of(line, FLASHING_OFF), name(line)).toEqual(unhit(line));
     }
   });
 
@@ -125,6 +135,7 @@ describe('THE HIT ON A BOSS AND ON A GIANT, A CAPPED PULSE WITH FLASHING ON (pla
     for (const line of others) {
       const reduced = of(line, FLASHING_REDUCED);
       expect(ofHit(reduced).length, name(line)).toBeGreaterThan(0);
+      expect(notOfHit(reduced), name(line)).toEqual(unhit(line));
       for (const on of [undefined, ON]) {
         const laid = of(line, on);
         // the same layers in the same order, an elite's lines among them unchanged
@@ -136,6 +147,8 @@ describe('THE HIT ON A BOSS AND ON A GIANT, A CAPPED PULSE WITH FLASHING ON (pla
           expect(l.alpha, name(line)).toBeGreaterThan(reduced[n]!.alpha);
         });
       }
+      // under off no hit at all on these lines either: the body lays what it lays when it is not hit
+      expect(of(line, FLASHING_OFF), name(line)).toEqual(unhit(line));
     }
   });
 
