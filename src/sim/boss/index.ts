@@ -2047,6 +2047,9 @@ function quakeGap(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Ki
  * In the frame's kits one maker lays such a floor today: the Cracked Step Plates of Land 6 (breaker-la6.ts).
  * A mark in its tell, a strike that lands once, and one that stays without that clock (a lane that is run)
  * are none.
+ * PICK (the ruling's "the clock of lingering ground" names no word of a mark; J 156): the clock is read off
+ * the mark, `again` with an `every`. "Live and stays" alone would keep an attack in flight, a Charge's run
+ * lane. To undo: a word of the signature's own that names its floor, asked by the frame.
  */
 function lingers(h: Hazard): boolean {
   return h.phase === 'live' && !h.once && typeof h.again === 'object';
@@ -3565,6 +3568,11 @@ function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   // The giant calls its own regular kind: the land's body of the behaviour it is the giant of.
   const behaviour = row.giantOf?.[0];
   if (behaviour === undefined) return;
+  // PICK (ENEMIES-bosses.md l.107, "Live limits (`boss_helper_cap`)", does not say whether a helper's child
+  // is counted; kit/addenda/017-the-bodies-a-cap-counts.md names it UNKNOWN; the keeper's row O966): every
+  // living body of form 'helper' is counted, a helper's child with it, as the enemies bear one
+  // (ENEMIES-behaviours.md l.699, "including anything those helpers spawn"). To undo: count the bodies this
+  // giant's own calls bore, and no child of theirs.
   let live = 0;
   for (const e of state.enemies) if (e.form === 'helper' && !e.gone) live += 1;
   let room = kit.giant.helperCap - live;
@@ -3934,8 +3942,11 @@ function earns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
  * follows on it (nextPhase: a Wall Stun, the loop's opening): its land's signature is asked whether it owes
  * the rider an opening it could not give while the Breaker stood open (breaker.ts, BreakerSeams.owing; land
  * 5: Two-Head Quarrel, breaker-la5.ts; the lead's ruling bb26 of Dec 10, 2026). An answer opens it for the
- * seconds given from this tick, ONE stretch of open with the stand that ended (shuts, setOpen). Its facing
- * stays as that stand left it. Gives true when it opened on this tick.
+ * seconds given from this tick, ONE stretch of open with the stand that ended (shuts, setOpen). Gives true
+ * when it opened on this tick.
+ * PICK (the ruling bb26 names when the hold pays and no facing; J 119): through an opening paid this way the
+ * Breaker keeps the facing of the stand that ended; it does not turn to the rider first, as it does at a
+ * rest. To undo: turn it in `owes`.
  */
 function owes(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
   if (bossOwn(fight).kind !== 'breaker') return false;
@@ -3960,8 +3971,11 @@ function stunOf(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { sign: 
  * A stunned boss's marks not yet live are cleared, in whatever place of the loop the stun finds it; a mark
  * already striking finishes (ENEMIES-bosses.md l.161, which names no tell; the lead's ruling of Dec 11, 2026,
  * 7:54 AM MT, the keeper's row O3140: "The code that clears them in a tell alone is narrower than the plan,
- * and the plan stands"). The boss's own marks alone: no mark of another owner. Called at both doors of a
- * stun: `stuns`, and the stun that waited out the first run of a Twin Charge (nextPhase, 'strike').
+ * and the plan stands"). Called at both doors of a stun: `stuns`, and the stun that waited out the first run
+ * of a Twin Charge (nextPhase, 'strike').
+ * PICK (l.161 says "its marks" and names neither a helper's mark nor another boss's; J 146): the boss's own
+ * marks alone are spent, by the owner and by its id; a mark of another owner stands. To undo: drop the owner
+ * test in the one loop.
  */
 function clearTold(state: State, boss: Enemy): void {
   for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === boss.id && h.phase === 'tell') h.phase = 'spent';
@@ -4750,8 +4764,13 @@ export const FALL_HOLDS_HANDS: boolean = true;
  * and the data and writes nothing. The fight's own record is gone with the kill (state.boss is null), so
  * the tick is read where `die` wrote it: the last of state.stats.bossKillTicks.
  * NOT TOUCHED (the same ruling): a Runner that got away (its place in the list holds no tick), and the last
- * boss and a lord, whose kill clears the level: the clock is held 'cleared' from that tick and the run no
+ * boss of a level, whose kill clears the level: the clock is held 'cleared' from that tick and the run no
  * longer live, and no hand opens from Clear on (exact-rules F4).
+ * A LORD, AS BUILT (the lead's bb118 (2) of Dec 12, 2026, 11:27 PM MT: it stays as built and this comment
+ * says what the code does): the lords' frame writes the tick of a lord's lock into the same list
+ * (src/sim/boss/lords/frame.ts, where it says 'victoryLocked') and holds the clock 'cleared' only at his
+ * death's end (`finish`). So from a lord's lock this says true as well, for the same count of ticks or
+ * until his death ends, whichever comes first: it does not tell a lord from a middle boss.
  */
 export function falling(state: State, ctx: Ctx): boolean {
   if (!FALL_HOLDS_HANDS) return false;
@@ -5202,6 +5221,14 @@ const GAIT_WORD: Record<Gait, MoveGait> = { slow: 'Slow', walk: 'Walk', run: 'Ru
  * sound up to a loop's share off the hoof shown. To undo: give the loop the picture's start.
  * PICK (the cue's "softer"): the event holds no loudness; the fight's pose is 'rest' on the tick of a clink
  * and of a step of the rest, by which the sound may tell them. To undo: nothing of the rules'.
+ * PICK (the cue names "every step of the trot" and no gait; J 187): the gait of the pose is the kit's
+ * `giantGait`, the speed class of the giant's regular; the picture reads the gait of the regular's row of the
+ * roster, and no test holds the two reads against each other. To undo: read the roster's word here.
+ * PICK (the card's l.204, rest pose 2, names the clink and no rest the body walks through; J 187): the clink
+ * waits for a tick the body stands on; where it walks through the rest the trot shows and it steps. To undo:
+ * `if` in the place of `else if`.
+ * PICK (no line names the step on which the walk in ends; J 187): a tick that begins in the entry and ends in
+ * the approach is no step: the last step of the walk in is the entry's. To undo: ask `walks(own.phase)` alone.
  */
 function sayTrot(state: State, ctx: Ctx, fight: BossFight, was: { pos: Vec; phase: BossPhase } | null): void {
   const own = bossOwn(fight);
