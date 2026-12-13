@@ -164,6 +164,19 @@ describe('a ride loaded by the capture\'s door', () => {
 //      black pictures are the page's own frames of that time (tests/capture/first-pictures-page-check.mjs,
 //      THE SIGHT: each of them `entering`); so a still shot after the tick has left its start is of the land.
 //      A check that presses the door and keeps a picture and gives no such ride is red.
+//   3. A WAIT ON THE CLOCK IS NOT A WAIT ON THE RIDE (floor reader 5's read of Dec 13, 2026, 8:13 AM MT: the
+//      made page counted its waits, one moment each, so a check that waited by time alone as often as the
+//      land took moments, and then shot, was green; on a real page a land slower than those waits gives the
+//      black picture). Each ride is therefore ridden ON TWO LANDS: on a land of the short count, and on a
+//      land that takes EVERY WAIT of that first ride after RIDE, a timed wait or a look of the page's own
+//      wait, and the short count more (floor reader 5's second read, 8:33 AM MT: a wait through the page's
+//      own wait on a count of looks is no wait on the ride either). No run of waits of any length reaches
+//      that; only a ride that looks at the ride's own state does. The page's own waits look on for as long
+//      as its land takes, so a wait on the state always arrives; a wait of the page that RUNS OUT is a
+//      fault of the ride (the made page does not answer it, so the ride is not held by it). The short land
+//      is ridden a second time: a ride that is not the same twice on the same land (one that counts its
+//      waits by the machine's clock) has no count to be held to, and is red for that. A ride that asks the
+//      page over and over with no wait between is refused by the page.
 describe('the recorders of this unit', () => {
   const text = (path: string): string => readFileSync(join(ROOT, path), 'utf8');
   /** A call of the tool's door in a file's code: the name with an opening bracket after it. */
@@ -181,7 +194,7 @@ describe('the recorders of this unit', () => {
     expect(callers([...lent, ...libs, ...own])).toEqual([]);
   });
 
-  /** The made page's own counts, no number of the game: the moments its land takes to come in after RIDE, the tick at which its first hand stands, and how often a wait looks again before it says the thing did not come. */
+  /** The made page's own counts, no number of the game: the moments its land takes to come in after RIDE on the short ride, the tick at which its first hand stands, and how often a wait looks again, past the moments of its land, before it says the thing did not come. */
   const ENTERS_AFTER = 3;
   const HAND_AT = 4;
   const LOOKS = 64;
@@ -198,16 +211,22 @@ describe('the recorders of this unit', () => {
   /** The bytes the made page gives for a still: the same each time, so a screen of it is at rest at once. */
   const STILL = Buffer.from('a still of the page of words');
 
+  /** What the made page says to a ride that asks it over and over with no wait between: more often than its waits look. */
+  const ASKED_ON = 'the page of words: asked over and over with no wait between';
+
   /**
    * A page of words that answers as the game's page does (`window.game`: screen, controls, the tool's door,
    * state) AND WHOSE LAND ENTERS FIRST: after RIDE it takes ENTERS_AFTER moments before its ride takes a step,
-   * as the app's loop does. A moment passes at every wait of the page. It keeps what each shot was taken at.
+   * as the app's loop does. A moment passes at every wait of the page. It keeps what each shot was taken at,
+   * and counts the waits by time alone (`timed`), the waits of its own that ran out (`ranOut`) and what it is
+   * asked between two waits (`asked`). The moments its land takes are given (`entersAfter`).
    */
-  function pageOfALand() {
-    const ride = { at: TITLE as string, pressed: false, moments: 0, tick: 0 };
+  function pageOfALand(entersAfter: number = ENTERS_AFTER) {
+    const ride = { at: TITLE as string, pressed: false, moments: 0, tick: 0, timed: 0, ranOut: 0, asked: 0 };
     const shots: Shot[] = [];
-    const entering = (): boolean => ride.pressed && ride.moments < ENTERS_AFTER;
+    const entering = (): boolean => ride.pressed && ride.moments < entersAfter;
     const pass = (): void => {
+      ride.asked = 0;
       if (!ride.pressed) return;
       ride.moments += 1;
       if (entering()) return;
@@ -229,17 +248,22 @@ describe('the recorders of this unit', () => {
       return STILL;
     };
     const page = {
-      evaluate: async (fn: (given: unknown) => unknown, given?: unknown) => fn(given),
+      evaluate: async (fn: (given: unknown) => unknown, given?: unknown) => {
+        ride.asked += 1;
+        if (ride.asked > LOOKS + entersAfter) throw new Error(ASKED_ON);
+        return fn(given);
+      },
       waitForFunction: async (fn: (given: unknown) => unknown, given?: unknown) => {
-        for (let look = 0; look < LOOKS; look++) { if (fn(given)) return; pass(); }
+        for (let look = 0; look < LOOKS + entersAfter; look++) { if (fn(given)) return; pass(); }
+        ride.ranOut += 1;
         throw new Error('the page of words: not so');
       },
-      waitForTimeout: async () => { pass(); },
+      waitForTimeout: async () => { ride.timed += 1; pass(); },
       keyboard: { down: async () => undefined, up: async () => undefined },
       screenshot: shoot,
     };
     (globalThis as { window?: unknown }).window = { game };
-    return { page, shots, ride, press: () => press(RIDE), shoot };
+    return { page, shots, ride, entersAfter, press: () => press(RIDE), shoot };
   }
   /** The test's own folder under the ignored out/work/, for the still a check keeps; taken out when the file ends. */
   mkdirSync(join(ROOT, 'out', 'work'), { recursive: true });
@@ -255,8 +279,47 @@ describe('the recorders of this unit', () => {
    * (no caller keeps a picture), which those two checks then fail.
    */
   const SHOOTS_ON = 'shootsOn';
+  /** A check's own ride: handed a page, where to say and where to keep. */
+  type Rides = (page: ReturnType<typeof pageOfALand>['page'], with_: { say: (line: string) => void; out: string }) => Promise<unknown>;
 
-  it('keep no picture of a ride before its first step: the pattern finds the calls that stand; a check that presses the tool\'s door and keeps a picture or a file gives its own ride, is ridden on a page whose land enters first, and shoots none before the first step', async () => {
+  /** What a ride on the made page is faulted for: the three clauses a keeper is held to, a wait of the page run out, a ride not the same twice; and on the land of which count. */
+  const EARLY = 'a still of the ride before its first step';
+  const NO_RIDE = 'RIDE was not pressed, or the land did not come in';
+  const NO_STILL = 'no still of the ride';
+  const RAN_OUT = 'a wait of the page ran out: the made page does not answer this ride';
+  const NOT_THE_SAME = 'not the same ride twice on the same land: its waits or its stills differ';
+  type Fault = { fault: string; entersAfter: number };
+
+  /**
+   * A check's ride HELD TO THE LAND: ridden on two lands, each time on a made page of its own, and faulted for
+   * every clause it breaks on either. The first land takes the short count of moments, and is ridden a second
+   * time: the two rides of it must make the same waits and the same stills. The second takes EVERY WAIT OF THE
+   * FIRST RIDE AFTER RIDE, TIMED OR A LOOK OF THE PAGE'S OWN WAIT, AND THE SHORT COUNT MORE: a ride that waits by
+   * time alone, or on a thing that is not the ride, however often, has not reached the land's end when it
+   * shoots there; a ride that looks at the ride's own state has.
+   */
+  async function heldToTheLand(rides: Rides): Promise<Fault[]> {
+    const ridden = async (entersAfter: number) => {
+      const made = pageOfALand(entersAfter);
+      await rides(made.page, { say: () => undefined, out: SCRATCH });
+      return made;
+    };
+    const short = await ridden(ENTERS_AFTER);
+    const again = await ridden(ENTERS_AFTER);
+    const long = await ridden(short.ride.moments + ENTERS_AFTER);
+    const faults: Fault[] = [];
+    if (again.ride.moments !== short.ride.moments || again.ride.timed !== short.ride.timed || again.shots.length !== short.shots.length) faults.push({ fault: NOT_THE_SAME, entersAfter: ENTERS_AFTER });
+    for (const made of [short, long]) {
+      const { entersAfter } = made;
+      if (early(made.shots).length > 0) faults.push({ fault: EARLY, entersAfter });
+      if (!(made.ride.pressed && made.ride.moments >= entersAfter)) faults.push({ fault: NO_RIDE, entersAfter });
+      if (!made.shots.some((shot) => shot.pressed)) faults.push({ fault: NO_STILL, entersAfter });
+      if (made.ride.ranOut > 0) faults.push({ fault: RAN_OUT, entersAfter });
+    }
+    return faults;
+  }
+
+  it('keep no picture of a ride before its first step: the pattern finds the calls that stand; a check that presses the tool\'s door and keeps a picture or a file gives its own ride, is ridden on two lands of a page whose land enters first, and shoots none before the first step', async () => {
     const checks = readdirSync(join(ROOT, 'tests', 'capture')).filter((name) => /\.(mjs|ts)$/.test(name)).map((name) => `tests/capture/${name}`).sort();
     const found = callers(checks);
     expect(found.length).toBeGreaterThan(0);
@@ -268,12 +331,85 @@ describe('the recorders of this unit', () => {
       const check = await import(pathToFileURL(join(ROOT, path)).href) as Record<string, unknown>;
       const rides = check[SHOOTS_ON];
       expect(typeof rides, `${path} presses the tool's door and keeps a picture or a file: it gives its own ride, ${SHOOTS_ON}`).toBe('function');
-      const made = pageOfALand();
-      await (rides as (page: unknown, with_: { say: (line: string) => void; out: string }) => Promise<unknown>)(made.page, { say: () => undefined, out: SCRATCH });
-      expect(early(made.shots), `${path}: stills of a ride before its first step`).toEqual([]);
-      expect(made.ride.pressed && made.ride.moments >= ENTERS_AFTER, `${path}: RIDE was pressed and the land came in`).toBe(true);
-      expect(made.shots.some((shot) => shot.pressed), `${path}: a still of the ride`).toBe(true);
+      expect(await heldToTheLand(rides as Rides), `${path}: its ride on the made page: no still before the first step, RIDE pressed and the land come in, a still of the ride, on both lands`).toEqual([]);
     }
+  });
+
+  /** The made page's game as a ride of this file reaches it: by the page's window, as a check does. */
+  const game = () => (globalThis as unknown as { window: { game: { state: () => { clock: { tick: number } } | null } & Record<string, (id: string) => unknown> } }).window.game;
+  /** Whether the ride has taken a step, asked of the page's own state. */
+  const stepped = (): boolean => (game().state()?.clock.tick ?? 0) > 0;
+  const presses = (page: Parameters<Rides>[0], id: string): Promise<unknown> => page.evaluate(() => game()[DOOR]!(id));
+  const waitsOnTheRide = (page: Parameters<Rides>[0]): Promise<unknown> => page.waitForFunction(stepped);
+  /** MADE RIDES of this file's own, for the teeth: each presses and shoots as a check would, on the page handed. */
+  const shootsAtOnce: Rides = async (page) => { await presses(page, RIDE); await page.screenshot(); await waitsOnTheRide(page); };
+  const shootsAfterTimedWaits = (run: number): Rides => async (page) => {
+    await presses(page, RIDE);
+    for (let wait = 0; wait < run; wait++) await page.waitForTimeout();
+    await page.screenshot();
+    await waitsOnTheRide(page);
+  };
+  const pressesAnother: Rides = async (page) => { await presses(page, `${RIDE}, not so`); await page.screenshot(); };
+  const shootsTheTitleAlone: Rides = async (page) => { await page.screenshot(); await presses(page, RIDE); await waitsOnTheRide(page); };
+  const waitsOnTheRideAndShoots: Rides = async (page) => { await presses(page, RIDE); await waitsOnTheRide(page); await page.screenshot(); };
+  const looksItself: Rides = async (page) => {
+    await presses(page, RIDE);
+    while (!(await page.evaluate(stepped))) await page.waitForTimeout();
+    await page.screenshot();
+  };
+  /** A ride that waits through the page's own wait on a thing that is not the ride: a count of its looks. */
+  const waitsOnACountOfLooks = (count: number): Rides => async (page) => {
+    let looks = 0;
+    await presses(page, RIDE);
+    await page.waitForFunction(() => { looks += 1; return looks > count; });
+    await page.screenshot();
+    await waitsOnTheRide(page);
+  };
+  /** A ride that lets a wait of the page run out, says nothing of it, and shoots. */
+  const letsAWaitRunOut: Rides = async (page) => {
+    await presses(page, RIDE);
+    await page.waitForFunction(() => false).then(() => undefined, () => undefined);
+    await page.screenshot();
+  };
+  /** A ride that asks the page for the ride's step over and over, with no wait between. */
+  const asksWithNoWait: Rides = async (page) => {
+    await presses(page, RIDE);
+    while (!(await page.evaluate(stepped))) { /* asks again at once */ }
+    await page.screenshot();
+  };
+  /** A ride that is not the same twice: it waits by time alone once more each time it is ridden, then waits on the ride. */
+  const waitsOnceMoreEachTime = (): Rides => {
+    let ridden = 0;
+    return async (page) => {
+      ridden += 1;
+      await presses(page, RIDE);
+      for (let wait = 0; wait < ridden; wait++) await page.waitForTimeout();
+      await waitsOnTheRide(page);
+      await page.screenshot();
+    };
+  };
+
+  it('the case has a tooth for each clause, each a made ride of this file: a still shot at once after RIDE is early on both lands; a ride that presses another control began none and kept no still of one; a ride that shoots the Title alone kept no still of the ride; a ride that lets a wait of the page run out is told so', async () => {
+    /** The faults on the short land, then the same on the second land, which takes the given moments. */
+    const onBoth = (faults: readonly string[], second: number): Fault[] => [ENTERS_AFTER, second].flatMap((entersAfter) => faults.map((fault) => ({ fault, entersAfter })));
+    expect(await heldToTheLand(shootsAtOnce)).toEqual(onBoth([EARLY], ENTERS_AFTER + ENTERS_AFTER));
+    expect(await heldToTheLand(pressesAnother)).toEqual(onBoth([NO_RIDE, NO_STILL], ENTERS_AFTER));
+    expect(await heldToTheLand(shootsTheTitleAlone)).toEqual(onBoth([NO_STILL], ENTERS_AFTER + ENTERS_AFTER));
+    expect(await heldToTheLand(letsAWaitRunOut)).toEqual(onBoth([RAN_OUT], LOOKS + ENTERS_AFTER + ENTERS_AFTER));
+  });
+
+  it('a wait on the clock is told from a wait on the ride\'s first step: a still after a run of timed waits alone, of any length, is early on the second land, which takes that run and more, and so is a still after a wait of the page on a count of its looks; a ride that looks at the ride\'s own state is held on both; a ride that asks with no wait between is refused', async () => {
+    for (const run of [ENTERS_AFTER, HAND_AT, LOOKS]) {
+      expect(await heldToTheLand(shootsAfterTimedWaits(run)), `a run of ${run} timed waits, then a still`).toEqual([{ fault: EARLY, entersAfter: run + ENTERS_AFTER }]);
+    }
+    expect(await heldToTheLand(waitsOnACountOfLooks(ENTERS_AFTER)), 'a wait of the page on a count of its looks, then a still').toEqual([{ fault: EARLY, entersAfter: ENTERS_AFTER + ENTERS_AFTER }]);
+    expect(await heldToTheLand(waitsOnTheRideAndShoots)).toEqual([]);
+    expect(await heldToTheLand(looksItself)).toEqual([]);
+    await expect(heldToTheLand(asksWithNoWait)).rejects.toThrow(ASKED_ON);
+  });
+
+  it('a ride that is not the same twice on the same land is told so: one that waits by time alone once more each time it is ridden', async () => {
+    expect(await heldToTheLand(waitsOnceMoreEachTime())).toEqual([{ fault: NOT_THE_SAME, entersAfter: ENTERS_AFTER }]);
   });
 
   it('the made page has a tooth: a shot right after the tool\'s door, the land still coming in, is read as a still before the ride\'s first step', async () => {
