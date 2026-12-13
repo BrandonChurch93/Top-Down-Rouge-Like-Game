@@ -191,6 +191,21 @@ function bed0(state: State, first: Enemy, count: number): Enemy[] {
   return Array.from({ length: count }, (_, i) => ({ ...structuredClone(first), id: over + 1 + i }));
 }
 
+/**
+ * (d): the stack's three from the oldest, then the new one (true: a big hit); and the body whose number is
+ * let go. The test's own table, no number of the game.
+ */
+const CONTESTS: readonly (readonly [readonly boolean[], number])[] = [
+  [[true, false, true, true], 1],
+  [[true, true, true, false], 3],
+  [[true, false, false, false], 1],
+  [[false, true, false, true], 0],
+  [[false, false, false, false], 0],
+  [[true, true, true, true], 0],
+];
+/** How many times over a whole group is born after the first, in the cases of the row beside. The test's own framing. */
+const ROUNDS = 2;
+
 /** No two numbers of a picture meet. */
 function noneMeet(seen: Map<number, Seen>, at: string): void {
   const all = [...seen.entries()];
@@ -313,27 +328,89 @@ function cases(): void {
     }
   }, TEST_MS);
 
-  it('O2146, A MEASURE and no ruling: in the sideways phone\'s middle a stack has no room under the strip for its steps: every number stands, fewer steps up are taken than the ruling allows, and each of the others is laid BESIDE the one before it, at its height and at the ruling\'s room', () => {
-    const count = NUMBER_STEPS_MOST + 2;
+  it('O2146, THE CAP OF THE ROW BESIDE (the lead, Dec 12, 2026, 8:04 PM MT): in the sideways phone\'s middle a stack has no room under the strip for its steps and numbers are laid BESIDE; steps up and steps beside are counted together, so a group is the ruling\'s stack of three at most; one more: the OLDEST lets go at once and the new one takes its own place; and so for every one more', () => {
+    // The lead's word, scene225: "in the sideways phone the row beside follows the rule of the stack: at most
+    // NUMBER_STEPS_MOST steps ..., and the oldest is let go when one more is born, as in the other three
+    // windows. If steps up and steps beside can mix in one group, the count is of the group." And: "The
+    // count of 0 pairs lying on one another stays the bar."
+    const group = NUMBER_STEPS_MOST + 1;
+    const count = group * ROUNDS + 1;
     const b = bed(SIDEWAYS, count, FAR);
-    for (let i = 0; i < count; i++) b.step([i]);
-    const s = b.seen();
-    // None is let go: the cap of the ruling's (b) counts steps up, and the row beside is no step.
-    expect(s.size).toBe(count);
-    expect(b.model.numbersLetGo).toBe(0);
-    noneMeet(s, SIDEWAYS);
     let up = 0;
     let beside = 0;
-    for (let i = 1; i < count; i++) {
+    for (let i = 0; i < group; i++) {
+      b.step([i]);
+      const s = b.seen();
+      expect(s.size, `${i + 1} numbers`).toBe(i + 1);
+      noneMeet(s, `${SIDEWAYS}, ${i + 1} numbers`);
+      if (i === 0) continue;
       const [before, n] = [s.get(i - 1)!, s.get(i)!];
       if (Math.abs(before.box.y0 - n.box.y1 - b.clear) < NEAR && Math.abs(n.item.x - n.body.pos.x) < NEAR) up++;
       if (Math.abs(n.box.y0 - before.box.y0) < NEAR && Math.abs(n.box.x0 - before.box.x1 - b.clear) < NEAR) beside++;
     }
-    // THE MEASURE: every number after the first is the one or the other; the stack stops short of its cap.
-    // To turn when the lead rules on the row beside (its room, its length).
-    expect(up + beside).toBe(count - 1);
-    expect(up).toBeLessThan(NUMBER_STEPS_MOST);
-    expect(beside).toBeGreaterThan(up);
+    // Under the cap none is let go; every number after the first is a step up or a step beside, and the
+    // middle of this window is where a step beside is taken (no room for the ruling's steps up).
+    expect(b.model.numbersLetGo, 'under the cap').toBe(0);
+    expect(up + beside, 'each a step up or a step beside').toBe(group - 1);
+    expect(beside, 'a step beside is taken').toBeGreaterThan(0);
+    // One more, and one more: the group never holds more than the ruling's stack, the oldest is the one
+    // let go, one for each number born, and none lies on another.
+    for (let i = group; i < count; i++) {
+      b.step([i]);
+      const s = b.seen();
+      const at = `${SIDEWAYS}, the number ${i} born`;
+      expect([...s.keys()].sort((x, y) => x - y), `${at}: the oldest is gone at once, the youngest stand`).toEqual(Array.from({ length: group }, (_, k) => i - group + 1 + k));
+      expect(b.model.numbersLetGo, at).toBe(i - group + 1);
+      noneMeet(s, at);
+      for (const [k, n] of s) expect(n.box.y0, `${at}: the number ${k} under the strip's edge`).toBeGreaterThanOrEqual(b.edge - NEAR);
+      // The first one more takes the lowest free place: its own, where the oldest stood.
+      if (i === group) expect([s.get(i)!.item.x, s.get(i)!.item.y], at).toEqual([s.get(i)!.body.pos.x, s.get(i)!.body.pos.y]);
+    }
+  }, TEST_MS);
+
+  it('O2146, THE CAP OF THE ROW BESIDE, (d): in the sideways phone\'s middle, where a big hit and a plain hit contest a place at the cap, a PLAIN one is let go, as in a stack', () => {
+    for (const [bigs, gone] of CONTESTS) {
+      const at = `${SIDEWAYS}, the middle, ${bigs.map((x) => (x ? 'big' : 'plain')).join(', ')}`;
+      const b = bed(SIDEWAYS, bigs.length, FAR);
+      bigs.forEach((big, i) => b.step([i], [big]));
+      const s = b.seen();
+      expect([...s.keys()].sort((x, y) => x - y), at).toEqual(bigs.map((_, i) => i).filter((i) => i !== gone));
+      for (const [i, n] of s) expect(n.big, `${at}: the number ${i}`).toBe(bigs[i]);
+      expect(b.model.numbersLetGo, at).toBe(1);
+      noneMeet(s, at);
+    }
+  }, TEST_MS);
+
+  it('O2146, THE CAP OF THE ROW BESIDE, under the strip in every window: numbers born one a tick over near bodies right under the strip stand in a ROW, the ruling\'s three at most; one more: the OLDEST lets go at once; none lies on another, none over the strip\'s edge', () => {
+    const group = NUMBER_STEPS_MOST + 1;
+    for (const key of WINDOWS) {
+      // The bodies stand as in (e): a number at its own place stays under the edge for its whole rise, by
+      // half its height, and one a step higher would not.
+      const probe = bed(key, 1, FAR);
+      probe.step([0]);
+      const birth = probe.seen().get(0)!;
+      const over = birth.body.pos.y - birth.box.y0;
+      const tall = birth.box.y1 - birth.box.y0;
+      let top = birth.box.y0;
+      for (let n = probe.seen().get(0); n; n = probe.seen().get(0)) { top = Math.min(top, n.box.y0); probe.step(); }
+      const under = (over + (birth.box.y0 - top) + tall / 2) / birth.body.radius;
+      const count = group * ROUNDS + 1;
+      const b = bed(key, count, under);
+      for (let i = 0; i < count; i++) {
+        b.step([i]);
+        const s = b.seen();
+        const at = `${key}, under the strip, the number ${i} born`;
+        const first = Math.max(0, i - group + 1);
+        expect([...s.keys()].sort((x, y) => x - y), `${at}: the youngest ${group} at most stand`).toEqual(Array.from({ length: i - first + 1 }, (_, k) => first + k));
+        expect(b.model.numbersLetGo, at).toBe(first);
+        noneMeet(s, at);
+        for (const [k, n] of s) {
+          expect(n.box.y0, `${at}: the number ${k} under the strip's edge`).toBeGreaterThanOrEqual(b.edge - NEAR);
+          // In a row: no number is lifted over its own body's height.
+          expect(Math.abs(n.item.y - n.body.pos.y), `${at}: the number ${k} at its own height`).toBeLessThan(NEAR);
+        }
+      }
+    }
   }, TEST_MS);
 
   it('(a) a number that is half faded is met by nothing: one born a tick before that is laid above it, one born then at its own place', () => {
@@ -403,15 +480,6 @@ function cases(): void {
   }, TEST_MS);
 
   it('(d) where a big hit and a plain hit contest a place at the cap, a PLAIN one is let go: the oldest plain of the stack, the new one where it is the only plain', () => {
-    // The stack's three from the oldest, then the new one (true: a big hit); and the body whose number is let go.
-    const CONTESTS: readonly (readonly [readonly boolean[], number])[] = [
-      [[true, false, true, true], 1],
-      [[true, true, true, false], 3],
-      [[true, false, false, false], 1],
-      [[false, true, false, true], 0],
-      [[false, false, false, false], 0],
-      [[true, true, true, true], 0],
-    ];
     for (const key of WINDOWS) for (const [bigs, gone] of CONTESTS) {
       const at = `${key}, ${bigs.map((x) => (x ? 'big' : 'plain')).join(', ')}`;
       const b = bed(key, bigs.length, roomy(key));
