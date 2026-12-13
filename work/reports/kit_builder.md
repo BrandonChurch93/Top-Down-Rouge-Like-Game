@@ -7,6 +7,57 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 194, THE SOFT DARK PLATE OF THE HEADING OF LEVEL UP: ONE WORKING PICTURE MADE BY CODE ALONE, NOT APPROVED, BOUND IN NO ROW AND CUT INTO NO PACK (the keeper's row O3522; the lead's kt114, kt115, sm108 F4 (c), kp120 (2); written Dec 13, 2026, 3:31 AM MT, clock read)
+
+ONE HEAD, local name `agent/world-kit-tenth`, over `4b91a57bcc73fe900ca59843d5427df4b70bd91f` (what origin holds of that name, read back 3:04:09 AM MT; over main `48c727d8190b75617725200e34f229c76987478a`):
+- `84c413c6c73d83c33c55edde5fa813a8a9565b5b`, THE FAILING TEST ALONE: `tests/world/kit/ui_kit.head_soft.test.ts`, 232 lines new. RED ON ITS OWN TREE, 3:15:47 AM: 8 failed of 8, exit 1, each at the absence of `assets-src/ui-kit/head_soft/cut.json`. tsc exit 0 with it.
+- `fc77bed4d36d22d16b699f528da917887c088a92`, THE CURE: `assets-src/ui-kit/head_soft/make.py` (229 lines), `head_soft/cut.json` (46), `head_soft/plate.heading.soft.png` (310 x 256, 5,667 B, sha256 `af4398ee9d6ffc559183ef39e73037b12821d62775ba5f6af6dab5557839409d`), `assets-src/ui-kit/proof_head_soft.py` (210) and its sheet, and the test turned 9 lines for 9 (below).
+- this record with `assets-src/ui-kit/RECIPE.md` (KIT 194, 26 lines) and one row of `ASSETS.md`.
+
+WHAT THE PICTURE IS: one flat ink `#1b0e02`, 65 percent in its middle (alpha 166), falling to nothing on its four sides (152 px across inside each cap, 51 px down), a plate of three slices (caps 153 and 153, a run of 4), no bleed, as high as the letters of LEVEL UP in the largest window the game is shown or recorded in (255.12 px in 3840 x 2160, rounded up). How and why: `assets-src/ui-kit/RECIPE.md`, KIT 194.
+
+THE BOX IS THE LAYOUT'S. READ from `dac23683439792655fdcdffcd6e3089116d30374` (`agent/screens-page-join`), 26 blobs into scratch by `git cat-file` under the flag: in all 24 laid files of the hand on the phone held sideways `head plate` is [307.6, 22, 236.8, 37.9] pt and `head word` [307.6, 16.9, 236.8, 44]. MEASURED by the sheet's script on `hand_standard_sideways_phone.json` (blob `2ff6c7a91cec1684072789cfcdc463f4dfa0c369`): 47.6 pt clear of the health bar, 21.6 pt clear of the gold plate, the middle 0.0 pt off the window's. The other three windows: laid on no head I hold, UNKNOWN.
+
+PICKS (pr250: each marked in `assets-src/ui-kit/head_soft/make.py` by a sentence that opens with PICK, names the silent line and says how to undo it; named here and in the mail of the piece). All five are looks or follow from one, working picks until the look sample of the round stands (pr247 (3)):
+- the picture is as high as the letters are large (no line of 037 or 038 gives the plate a height);
+- a window is read by the sketch whose shape is nearest its own (as KIT 192 reads the round tools);
+- the ink is the dark under the heading's own letters, `src/data/ui/styles.json` treatments.gold.base, read (037 l.60 names no colour);
+- as strong in its middle as the shade behind the hint, 65 percent, read off `kit/addenda/038-level-up-keeps-one-margin.md` l.44 (037 l.60 names no strength);
+- it falls away over 3 fifths of its height across and 1 fifth down (no line gives a measure of "soft").
+NOT A PICK OF MINE: the box, its pad and its room (the screens app builder's `src/ui/lay-hand.mjs` and its inputs).
+
+A FAULT OF MINE, said: the test's first commit `84c413c6…` did not name the limit on its describe line. FOUND by `tests/world/kit/ui_kit.test.ts` alone on the cure's files before their commit, 3:20:35 to 3:21:06 AM: exit 1, 1 failed | 27 passed | 1 expected fail ('every suite of the kit's other test files names the same limit, and no test of them one of its own'). Named to the prober and to floor reader 2 at 3:21:24 AM, nothing cured before the deputy's GO of 3:23:03 AM. The turn rides in `fc77bed4…`, named there with its old and new reading; 38 expects before and after. `ui_kit.test.ts` is therefore RED in that one test on the tree of `84c413c6…` (by reading: that tree was not ridden with it).
+
+MEASURED, Dec 13, 2026, each alone, niced, nothing beside it, chrome 0 before, `--fsModuleCache=false` for a test file, the bin by its path:
+- on the tree of `fc77bed4…` before its commit: `tests/world/kit/ui_kit.head_soft.test.ts`, 3:23:36 AM, 8 passed (8), exit 0; `tests/world/kit/ui_kit.test.ts`, 3:23:44 to 3:24:16 AM, 28 passed | 1 expected fail (29), exit 0; `node_modules/.bin/tsc --noEmit`, 3:24:22 to 3:24:42 AM, exit 0, 0 lines; `node tools/skips.mjs --check`, 3:24:47 AM, exit 0, PASS, 181 rows; `python3 assets-src/ui-kit/head_soft/make.py --check`, exit 0.
+- with the row of `ASSETS.md` laid: `tests/data/assets-rows.test.ts`, 3:30:17 AM, 3 passed (3), exit 0.
+
+EVERY CLAUSE SEEN RED AT ITS OWN EXPECT: eight controls on `fc77bed4…`, floor reader 2's GO of 3:28:03 AM, each its own command (`/tmp/k11c/run.sh`, md5 `ccc6df69d09385d2a9d93f9511afa48b`): ONE wrong line or ONE wrong px laid over ONE tracked file, `tests/world/kit/ui_kit.head_soft.test.ts` ridden alone, the file laid back by `cp` from scratch; md5 before = after each time, status 0 lines after each; every ride exit 1.
+| control | file, md5 whole / broken | the wrong line | begun | the clause aimed at, its expect | other reds of the ride |
+|---|---|---|---|---|---|
+| c1 | `head_soft/cut.json` aa6f7f63… / a6b935ad… | status "approved" | 3:28:53 | clause 1: expected 'approved' to be 'not approved' | none (1 failed, 7 passed) |
+| c2 | `head_soft/plate.heading.soft.png` 4cf2dd92… / 37085523… | the px 155,128 in 0,0,0 | 3:29:00 | clause 2: 'the px of another colour', px 39835 | clause 1 (its bytes 5684 for 5667) |
+| c3 | the png / 7ee8ae5b… | the px 0,0 at alpha 9 | 3:29:08 | clause 3: 'the strongest px on each outermost line', left 9, top 9 | clause 1 (bytes), clause 4 (fainter at 1,0 and 0,1), clause 6 (not the same from both ends) |
+| c4 | the png / d0428b2d… | the px 40,128 from alpha 28 to 0 | 3:29:14 | clause 4: 'where the plate grows fainter toward its middle' | clause 1 (bytes), clause 6 (not the same from both ends) |
+| c5 | `head_soft/cut.json` / 273d560e… | strength 0.6 | 3:29:21 | clause 5: expected 0.6 to be 0.65 | none |
+| c6 | the png / 8ead8099… | the px 156,128 of the run from 166 to 165 | 3:29:28 | clause 6: 'the columns of the run that are not the cap's last', column 156 at row 128 | clause 1 (bytes), clause 4 (fainter down at 156,128) |
+| c7 | `trim/asked.json` 9a1feb7f… / e937aff5… | one window more, "7680 x 4320" | 3:29:36 | clause 7: 'the letters in 7680 x 4320: 510.241 px', expected 256 to be greater than or equal | none |
+| c8 | `binds.json` f0abb6f6… / 553331f2… | one key more, "_control": "plate.heading.soft" | 3:29:43 | clause 8: 'assets-src/ui-kit/binds.json names plate.heading.soft', expected true to be false | none |
+NOT SEEN RED BY ITSELF, the expects of a clause other than the one a control stops at: of clause 1 the sha256, the size and the folder's pictures (its bytes were red four times); of clause 2 the ink's word in the record; of clause 3 the bleed's word; of clause 4 the two steepest steps and the fall's four expects; of clause 5 the alpha, the middle px and the strongest px; of clause 6 the kind, the caps, the run and the sum of the width (its two expects on the px were both red); of clause 7 the judged windows among those read, the cut at the largest and the record's largest window and px; of clause 8 the folder's name in binds.json and the register's two.
+
+NOT DONE: no row of `binds.json`, of `kit.json` or of the register, nothing under `public/assets/ui`, no line of `pipeline/art/ui_kit.mjs`; no pack, no ledger of picture memory (nothing of the pack moves). The rays and the sparks. The shade behind the hint.
+FORECAST, not measured: bound and cut into the pack as it stands, the picture is 310 x 256 x 4 = 317,440 B of px in the window that holds it, and its file is 5,667 B as PNG (WebP not made).
+NOT RUN, by name: the whole `npm test`; every other file of `tests/world/kit` (so the list of 76, `ui_kit.lay.test.ts`, `ui_kit.lot_O1615.test.ts`); every test outside `tests/world/kit` but `tests/data/assets-rows.test.ts`; the build; every page check; the stills tool; `npm run marks` (void on this seat's tree); `node pipeline/art/ui_kit.mjs --check` and the other makes (no file they read moved: the folder `head_soft/` is named by no bind).
+
+SET RIGHT IN THE RECORD OF KIT 193 BELOW (floor reader 2, 3:01:12 AM): its NOT RUN says "every test outside `tests/world/kit` but the three named"; FOUR were ridden: `tests/tools/skips.test.ts`, `tests/world/sheets/kit-base-when.test.ts`, `tests/ui/paint-title.test.ts` (twice) and `tests/ui/binders/codex_bestiary.test.ts`.
+
+AFTER KIT 193, said against myself where it was a slip:
+- `4b91a57bcc73fe900ca59843d5427df4b70bd91f` (the record of KIT 193) PASSED by floor reader 2 at 3:01:12 AM; pushed on the prober's line, read back by `git ls-remote` 3:04:09 AM: `agent/world-kit-tenth` = `4b91a57b…`.
+- SLIP 1: the fetch of `fe508f465adfdf308a0e2083baac1732ac14b5c6` was begun at 3:01:55 AM on an older GO without naming it anew. SLIP 2: one `git ls-remote` at 3:02:44 AM outside a push, unasked. Both told to the prober and the deputy; the prober, 3:04:55 AM: "taken, no harm; each run is named first from here."
+- THE THREE FETCHES, each exit 0, one try, by full sha, free 6,433 MB before and after but for the last (6,432): `fe508f46…`, 3:01:55 AM, a pack of 175,417 B; `dac23683439792655fdcdffcd6e3089116d30374`, 3:05:21 AM, 21,398 B; 26 blobs by id, 3:06:47 AM, 20,251 B, lacking 26 before and 0 after. Packs 1,164 to 1,167.
+- THE SECOND SCREENS HELPER'S O3467 (his mails of 3:02 to 3:08 AM, STATED by him): his head `cb1da24d2c58b057b2b97cc9610b987fd866a472` holds `9e67e1ab…` AND my old KIT 185 (`51373c4e…`, `600659c0…`); his makers moved four files of mine on that tree (register.json, pack.json, BASE-TABLE.md, ICONS-OWED.md), no picture; trim `--check` exit 0 there. MEASURED by me: `51373c4e…` lies under neither `9e67e1ab…`, `48c727d8…` nor `4b91a57b…`. Sent to the lead 3:07:42 AM with my pick; his word is awaited.
+
+
 ## KIT 193, THE ONE HEAD FOR THE TENTH: MAIN `48c727d8190b75617725200e34f229c76987478a` JOINED INTO THE KIT'S LINE BY A MERGE, THE LEDGER OF PICTURE MEMORY MADE ANEW (291.80 MB OF 300), THE FORGE'S RED TEST TAKEN OUT UNTIL ITS CURE; KIT 185 NOT MADE ON THIS HEAD (the lead's kt117 (4), kt118, kt119; written Dec 13, 2026, 2:59 AM MT, clock read)
 
 THE NAME: `agent/world-kit-tenth`, new at origin since 1:55 AM MT at `b61cf833b167e8bccc732865a76c480348d9c595` (read back by `git ls-remote`). `agent/world-kit-forge` stays at `f06a53bedee8f6b15a0821b46a08314d965c346a`, unmoved, the forge's red test in (kt118 (a)). Three commits over main `48c727d8190b75617725200e34f229c76987478a` (read 1:16 AM MT, pr162), each PASSED by floor reader 2 before the next, and this record over them:
