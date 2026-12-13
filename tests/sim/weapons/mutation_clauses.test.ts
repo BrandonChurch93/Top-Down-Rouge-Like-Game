@@ -442,6 +442,44 @@ describe('mutation.ts l.299 to l.331: the Steel line (BALANCE-build.md l.146 to 
     expect(beats(fx, 'steel').length).toBe(A_TICK);
   });
 
+  // GUARD (the keeper's row O3584, G7; the sweep's change 112 of l.358 turned no test red, and the row O3573
+  // classed it on a reading): the capsule of a pushed body is said when every line is through, of the push
+  // that stands on the body then. LAID BY HAND, a thing no build of the game reaches: nothing of the game takes
+  // a push off a body within the tick of the lines, so the bed's own pushShare takes the first body's push off
+  // it when the second body is asked. The premise: the same bed left alone shows a capsule a body.
+  it('l.358: a body the pulse pushed whose push no longer stands when the lines are through gets no capsule; the body beside it keeps its own', () => {
+    /** The whole of a push, as a share: no number of the game. */
+    const WHOLE = 1;
+    const [plain, taken] = [false, true].map((takes) => {
+      const fx = line('steel', LAST);
+      const d = (radius! * power(fx.state).G) * HALF;
+      const [first, second] = [placed(fx, d), placed(fx, NONE, d)];
+      run(fx, A_TICK);
+      const asked: number[] = [];
+      fx.modules.enemies.pushShare = (_state, _ctx, e) => {
+        if (takes && asked.length === A_TICK) delete first!.status['push'];
+        asked.push(e.id);
+        return WHOLE;
+      };
+      hurt(fx);
+      // Ridden inside an expect: a tick that throws on the push that is gone is red here.
+      expect(() => run(fx, A_TICK)).not.toThrow();
+      expect(asked).toEqual([first!.id, second!.id]);
+      expect(pushed(first!) > NONE).toBe(!takes);
+      expect(pushed(second!)).toBeGreaterThan(NONE);
+      const ends = shown(fx, 'steel').flatMap((s) => (s.shape.kind === 'capsule' ? [{ x: s.shape.x1, y: s.shape.y1 }] : []));
+      // Each capsule ends where its body's push puts it: on this bed no solid and no ring clips a push.
+      // Near is a hair of the bodies' own distance from the knight.
+      const endOf = (e: Enemy) => {
+        const push = (e.status['push'] ?? { x: NONE, y: NONE }) as { x: number; y: number };
+        return ends.filter((p) => Math.hypot(p.x - e.pos.x - push.x, p.y - e.pos.y - push.y) < HAIR * d).length;
+      };
+      return [ends.length, endOf(first!), endOf(second!)];
+    });
+    expect(plain).toEqual([TWICE, A_TICK, A_TICK]);
+    expect(taken).toEqual([A_TICK, NONE, A_TICK]);
+  });
+
   it('l.320: the pulse comes again on the tick its cooldown ends and not a tick before', () => {
     const fx = line('steel', LAST);
     const near = placed(fx, (radius! * power(fx.state).G) * HALF);
@@ -546,6 +584,33 @@ describe('mutation.ts l.273 to l.284: the push of the lines on one body, "a 1 s 
     const rows = foe.status['mutPush'] as unknown as [number, number][];
     expect(rows.map((r) => r[1])).toEqual([capL]);
     expect(rows.map((r) => fx.state.clock.tick - r[0] <= second(fx))).toEqual([true]);
+  });
+
+  // GUARD (the keeper's row O3584; the sweep's change 88 of l.281 turned no test red, and the row O3573 classed
+  // it on a reading): by l.273 to l.284 a body is left with no row only where a request is granted nothing
+  // and no row stands on it, and the data's cap is over nought (the premise). LAID BY HAND, a thing no build
+  // of the game reaches: the cap's push is laid at nought in memory for the one tick of the pulse and put back.
+  it('l.281: a request granted nothing on a body with no row leaves no list on the body, and no push', () => {
+    const [slow, , freezeS] = tuple('mutation_cc_cap');
+    expect(capL).toBeGreaterThan(NONE);
+    const fx = line('steel', LAST);
+    const near = placed(fx, (radius! * power(fx.state).G) * HALF);
+    run(fx, A_TICK);
+    hurt(fx);
+    fx.ctx.takeEvents();
+    const row = (settings as Record<string, { value: unknown }>)['mutation_cc_cap']!;
+    const kept = row.value;
+    row.value = [slow!, NONE, freezeS!];
+    try {
+      run(fx, A_TICK);
+    } finally {
+      row.value = kept;
+    }
+    expect(tuple('mutation_cc_cap')[1]).toBe(capL);
+    // The pulse came on that tick (its beat) with the body in its circle.
+    expect(beats(fx, 'steel').length).toBe(A_TICK);
+    expect(pushed(near)).toBe(NONE);
+    expect('mutPush' in near.status).toBe(false);
   });
 });
 
