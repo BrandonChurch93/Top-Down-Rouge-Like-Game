@@ -5,6 +5,30 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O2878: A HOLDING TEST: THE BLOOD LIES UNDER THE THUNDER BELL'S BOLT, THE HIT FIGURE OVER IT (the keeper's LOT AIV of Dec 12, 6:11 PM MT; written Saturday Dec 12, 2026, 6:24 PM MT)
+
+Over main 02dfdff035c829feb1a1b9021385ca3a125d15e6 (tree 96936bf2063fac71f997e80711d4142ae7f3422b), straight, no join.
+TEST cd5eac85f86b429e92635598f822f83412c49a27. No red and no cure: what the row asks stands at that sha; no line of src moved.
+
+- STATED, what was read at that sha: the blood is the spark of a hit and the burst of a death (the spray is the burst's own picture). Both lie with the body since SPARKS_LIE.withBody (src/scenes/level/kinds.ts l.2214), under the shapes under the knight; the bolt is one of those (BELL_LOOK, kinds.ts l.1403). The hit figure stays on top (tests/scenes/level/spark-with-body.test.ts l.183). No test of that sha named a spark or a burst against the bolt (tests/scenes/level/under-knight-shapes.test.ts l.30 names the bolt's circle against the bodies and their marks).
+- MEASURED, tests/scenes/level/bolt-over-blood.test.ts (new, 126 lines, 28 tests), alone, niced, once on 02dfdff0 (6:20 PM MT): exit 0, 28 passed of 28. In each of the three windows, the struck foe up the screen from the knight, beside him and down the screen: the foe lives (the spark under the bolt, the bolt under the knight, the figure over the bolt); the foe dies (the spark and the burst under the bolt, the figure over it); a red control (under SPARKS_LIE.onTop the same spark and burst are listed over the bolt, as the painter saw them); and once, the bolt's circle is of the shapes under the knight.
+- MEASURED the types, NARROW (the new test and what it reaches, not the project): exit 0, 0 errors, 1315 files read, 395 of the tree, 2 of tests.
+- NOT RUN: npx tsc --noEmit of the whole project; every other test file; npm run build; the page; the pipeline, the packer, paint.
+- NOT SEEN: no still and no strip of the bolt was made; the order is read from the scene's list alone.
+- MANIFEST not moved; no stored ride moved, none stored; no picture.
+
+PICKS (each with its undo):
+1. A holding test and no cure: the order the row asks stands by an earlier ruling, and no test named it against the bolt. Undo: remove the file.
+2. The hit figure stays over the bolt: a player reads it; no line of the plan orders a figure against a weapon's shape. Undo: none here, nothing is built; the order is model.ts's.
+3. The struck foe three of its own radii from the knight, at three places: clear of him, on each side of his height in the list. Undo: the consts APART and PLACES.
+4. O2877 (a Rune Stone over the knight's facing mark reads as a spear's head): nothing built. The mark lies on the floor under every body by the lead's ruling of Dec 5, 2026, 10:08 PM MT; to lay it over a stone or hide it under one breaks that ruling. It is a look of two pictures meeting and waits on the look sample. Said to the lead Dec 12, 6:18 PM MT. Undo: none.
+5. O1427 with O1553, read at that sha, nothing run: a stale cell. A raised barrier is listed and held by tests/scenes/level/barrier.test.ts (l.56, l.89, l.110, l.138, l.173), its barrier raised with the owner 'boss' (l.40). No test rides the Hart's own wall through the scene; none built. Undo: none.
+
+SET RIGHT HERE, a word of mine in another entry:
+- The entry "O3080 JOINED AND NAMED; ANSWERS GIVEN ON ROWS" (Dec 11, 2026, 3:54 PM MT; l.299 of this record on agent/scene-one-head d29394d443ecb71b136ebf915e3dcd2ccf958cd2) says "The scene lists no item of blood; the order of sparks over the bolt is not re-read." That was loose: the blood is the scene's items `spark` and `burst`, and their order against the bolt is read and held above.
+
+WHAT A PLAYER SEES (STATED from the test, no still made, no page): nothing new. Where the Thunder Bell's bolt strikes a foe, the blood of the hit and of the death is under the bolt and the figure of the hit is over it, as before.
+
 ## MAIN e6621f0f (THE SEVENTH) JOINED INTO O2577'S LINE (the lead's sc82; written Friday Dec 11, 2026, 10:30 PM MT)
 
 - WHAT: one merge of main e6621f0fdf6f2c4562263d43346b18fddb1ead77 into a new line cut at c5348b6107f1ae5b7fe68f8f41a4af14585486ef (agent/scene-clock-box, which stays as named). No rebase, no force. By the prober's road: main by its full sha, then the 289 lacking ids of my 122 lines by one fetch; a watcher beside each.
