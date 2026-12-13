@@ -45,7 +45,7 @@ import type { BarKind } from '../../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { BED_SEEDS } from '../integration/bed';
 import { holdBites } from './camera-hold-bed';
-import { knightReach } from './knight-reach';
+import { knightReach, outlineReach } from './knight-reach';
 import { MADE } from './knight-room';
 import { TEST_LIMIT_MS } from './ride-limit';
 
@@ -70,6 +70,18 @@ const TEXT_PCT = textScales()[0]! * PER_CENT;
 /** The painted knight's reach above his pivot, in L, from the painter and the pack: as he rides, after a hit, in the fall of the death moment. */
 const KNIGHT = knightReach();
 const REACH = KNIGHT.plain;
+/** How far the hurt's outline stands above his own edge, in L, from the painter (./knight-reach.ts). */
+const OUTLINE = outlineReach();
+/**
+ * THE ONE CHANGE LEFT AS BUILT AFTER A HIT (the lead's ruling rf147 of Dec 13, 2026, 3:18 PM MT, on row O3728 of
+ * the keeper's list: "LEFT AS BUILT WITH THE REASON ... a limit of the same kind" as rule 5 of
+ * kit/addenda/018-the-knights-room-above-a-ring.md; "l.392 names that ONE change and holds it bounded ...: the
+ * outlines width at most, fewer steps than the ease ...; every other change, window and start that passes the
+ * room stays red"): the window of config/showcase.json held upright, from the bar to the runner's strip, at
+ * the row of the list that shows the window itself (ZOOM_NONE). Said as (5) says its changes.
+ */
+const LEFT = { window: 'phoneUpright', from: 'bar', to: 'runner' } as const satisfies { window: string; from: BarKind; to: BarKind };
+const LEFT_AFTER_A_HIT = `${LEFT.window} ${LEFT.from} to ${LEFT.to}, a start of ${ZOOM_NONE}`;
 
 /** The plan's level of a map shape (GAME-PLAN-systems.md, How the ten levels differ). */
 const levelOf = (shape: string): number => {
@@ -357,7 +369,7 @@ describe('the held edge eases to the strip\'s new foot (LA1.3, the showcase\'s w
       // Held at the top wall with no change he is clear in that moment too: there is room over it.
       const room = OVER + BODY - reach;
       expect(room).toBeGreaterThan(0);
-      const past: { at: string; own: boolean; start: number | undefined; upright: boolean }[] = [];
+      const past: { at: string; own: boolean; start: number | undefined; upright: boolean; least: number; over: number }[] = [];
       for (const start of [undefined, ...VALUES]) {
         for (const p of PAIRS) {
           const at = `${p.w.name} ${p.from} to ${p.to}, a start of ${start ?? 'the data\'s own'}`;
@@ -377,7 +389,7 @@ describe('the held edge eases to the strip\'s new foot (LA1.3, the showcase\'s w
             expect(least, at).toBeGreaterThanOrEqual(-SMALL);
             continue;
           }
-          past.push({ at, own: OWN.includes(p), start, upright: p.w.views[p.from].w < p.w.views[p.from].h });
+          past.push({ at, own: OWN.includes(p), start, upright: p.w.views[p.from].w < p.w.views[p.from].h, least, over });
           expect(least, at).toBeLessThan(-SMALL);
           expect(least, at).toBeGreaterThanOrEqual(-(deeper - room) - SMALL);
           expect(over, at).toBeGreaterThan(0);
@@ -387,9 +399,21 @@ describe('the held edge eases to the strip\'s new foot (LA1.3, the showcase\'s w
       // The bed: there is such a change. At the data's own start every one is of a window taller than wide.
       expect(past.length).toBeGreaterThan(0);
       expect(past.filter((x) => x.start === undefined && !x.upright).map((x) => x.at)).toEqual([]);
-      // After a hit no change that the level itself tells is such a one, at any start. In the fall one is
-      // (this builder's record of Dec 10, 2026: left as built, with the reason), so nothing is held of it here.
-      if (ownClear) expect(past.filter((x) => x.own).map((x) => x.at)).toEqual([]);
+      // After a hit ONE change that the level itself tells is such a one, `LEFT_AFTER_A_HIT` above, and no
+      // other at any start: since the measure counts the hurt's outline (row O3728; the lead's ruling of Dec 4,
+      // 2026, 8:19 AM MT: the painted knight is "his body, his mount, the outline, the gold light on his body")
+      // his paint after a hit stands the outline higher. It is left as built with the reason, and held: over
+      // the line by no more than the outline stands above his own edge, on fewer steps than the ease has. In
+      // the fall one is (this builder's record of Dec 10, 2026: left as built, with the reason), so nothing is
+      // held of it here.
+      if (ownClear) {
+        const own = past.filter((x) => x.own);
+        expect(own.map((x) => x.at)).toEqual([LEFT_AFTER_A_HIT]);
+        for (const x of own) {
+          expect(-x.least, x.at).toBeLessThanOrEqual(OUTLINE);
+          expect(x.over, x.at).toBeLessThan(EASE);
+        }
+      }
     });
   }
 

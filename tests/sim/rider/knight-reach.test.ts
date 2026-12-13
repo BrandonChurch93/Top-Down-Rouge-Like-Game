@@ -18,7 +18,7 @@ import { ticksOf } from '../../../src/sim/contract/index';
 import { FLAG } from '../../../src/world/index';
 import { HOLY, SHADOW_FRAME, riderPainter, riderPlan } from '../../../src/world/rider/index';
 import rig from '../../../src/world/rider/rig.json';
-import { aboutHim, knightReach, packFrames, reachOf, reachSink } from './knight-reach';
+import { HOLY_STAGES, aboutHim, knightReach, outlineReach, packFrames, reachOf, reachSink } from './knight-reach';
 import { TEST_LIMIT_MS } from './ride-limit';
 
 vi.setConfig({ testTimeout: TEST_LIMIT_MS });
@@ -225,9 +225,32 @@ describe('ROW O3728: the measure of the painted knight rides the Holy stages the
     expect(hit.up).toBeGreaterThan(reachOf({ speed: 0 }, 0).up);
   });
 
+  it('the outline\'s own reach is what the white shapes add to his pictures on the tick of a hit, and the reach after a hit holds it', () => {
+    const hit: Partial<WorldItem> = { speed: 0, hitAt: 0, endAt: hitTicks };
+    const bare = reachOf(hit, 0, undefined, aboutHim, false);
+    const whole = reachOf(hit, 0);
+    // Under a sink that makes no shape the painter lays his pictures alone: as many as with no hit told.
+    expect(bare.laid).toBe(reachOf({ speed: 0 }, 0).laid);
+    expect(whole.laid).toBeGreaterThan(bare.laid);
+    expect(outlineReach()).toBeGreaterThan(0);
+    expect(outlineReach()).toBeGreaterThanOrEqual(whole.up - bare.up);
+    // The reach after a hit stands above his plain reach by the outline or more (the throw beside it).
+    expect(WITH_LIST.hit - WITH_LIST.plain).toBeGreaterThanOrEqual(outlineReach());
+  });
+
   it('with the Holy looks and the outline the reaches still stand in their order, and no moment is empty', () => {
     expect(WITH_LIST.live).toBeGreaterThanOrEqual(WITH_LIST.hit);
     expect(WITH_LIST.most).toBeGreaterThanOrEqual(WITH_LIST.fall);
     expect(WITH_LIST.empty).toBe(0);
+  });
+
+  it('the measure tells the looks it painted and their reach: every stage of the rig, his plain reach or more, and under the greatest', () => {
+    expect(HOLY_STAGES).toEqual([...STAGES].sort((a, b) => a - b));
+    expect(WITH_LIST.looks).toBe(STAGES.length);
+    expect(WITH_LIST.holy).toBeGreaterThanOrEqual(WITH_LIST.plain);
+    expect(WITH_LIST.holyFall).toBeGreaterThanOrEqual(WITH_LIST.fall);
+    expect(WITH_LIST.live).toBeGreaterThanOrEqual(WITH_LIST.holy);
+    expect(WITH_LIST.most).toBeGreaterThanOrEqual(WITH_LIST.holyFall);
+    expect(SHADOW_ALONE.looks).toBe(WITH_LIST.looks);
   });
 });

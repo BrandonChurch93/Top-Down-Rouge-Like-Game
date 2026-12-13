@@ -1,3 +1,126 @@
+## Dec 13, 2026, 3:29 PM MT: ROW O3728, THE MEASURE OF THE PAINTED KNIGHT RIDES THE HOLY STAGES AND COUNTS THE HURT'S OUTLINE; ONE CHANGE AFTER A HIT LEFT AS BUILT AND BOUNDED (rf147); TESTS ALONE; MANIFEST NOT MOVED
+
+The keeper's row O3728 (rev 326): "THE MEASURE OF THE PAINTED KNIGHT RIDES NO HOLY STAGE ... the three frames the
+painter lays from a holy stage on are counted by no measure either way ... WHAT IS OWED: its owner's pick: a
+moment of the measure at a raised stage, a failing test first, or one line that says why none is owed". My pick in
+the cell: a moment of the measure at each Holy stage the painter's rig names, a failing test first, tests alone.
+Base: main 48c727d8190b75617725200e34f229c76987478a. Nothing of src/ is turned: no rule and no pixel moves.
+src/data/MANIFEST.json and the stored rides: NOT MOVED. (The record of row O2980's landing, 3:03 PM, stands on
+its own name, agent/rider-field-o2980-first-defeat at 23be657c1ab57a33294442daecfe57ac9bb2be55, and is not in this
+file on this base.)
+
+1. THE HEAD (agent/rider-knight-reach-holy, local until the reader's PASSED and K1's line), two commits:
+   - 6360298d64d157fe538b4971c5f21cc61c5ada02, the failing test first: tests/sim/rider/knight-reach.test.ts alone.
+   - this commit, the cure: tests/sim/rider/knight-reach.ts, its test, tests/sim/rider/camera-foot-ease.test.ts
+     (the clause the truer measure turned red, bounded by the lead's ruling rf147), and this record.
+
+2. TWO GAPS, NOT ONE. (a) The row's: the helper painted the look '' alone, so the 19 frames of the wing (stage
+   `wing.fromStage` of src/world/rider/rig.json) and the far wing, the raised wing and the rayed ring (stage
+   `wing.raised.fromStage`) were laid in no moment. (b) Found on the way: the helper's sink had no `shapeOf`
+   (src/contracts/world.ts: "Absent: this sink cannot make it (a sink that measures ...), and it is then laid NO
+   flash that the draw can make"), so the hurt's outline, which the painter lays by that word alone since the flash
+   frames left the pack (the lead's ruling of Dec 4, 2026, 11:12 PM MT, as the contract quotes it), was in no
+   reach, against the ruling of Dec 4, 8:19 AM MT ("The first count of BUILD-39 1 (j) is of the painted knight:
+   his body, his mount, the outline, the gold light on his body"). STATED, a sum on the kit's own words:
+   kit/addenda/018 rule 5 has his picture after a hit "0.22 L higher than the setting"; the helper with the
+   outline reads 1.61975697447 less rider_picture_reach_up_L (1.4 in the data), 0.22 to two places; without it
+   0.16. So the kit's
+   measure counted the outline and the helper had lost it.
+
+3. THE CURE, in the helper (tests/sim/rider/knight-reach.ts).
+   - `HOLY_STAGES`, `holyLook`: the stages the rig names, none typed. knightReach paints every moment again at
+     each of those looks with the wings' own words (WorldItem.sweepAt, gaitFrom): the sweep at its middle tick on
+     every tick of the round and once through its cue; the swing between the gaits on its first tick and once
+     through its length; the hit, the rise and the fall there. It tells `holy`, `holyFall`, `looks`; `live` and
+     `most` take them in.
+   - The sink takes a white shape the draw makes of a frame as the picture of that frame (the same place, size,
+     turn and anchor, by the contract's words). `reachSink` and `reachOf` take `shapes` (false: his pictures
+     alone), and `outlineReach()` tells how far the outline stands above his own edge on the tick of a hit.
+   - The corner sum of a box is written as the least of its two u and the least of its two v, summed in the same
+     order: the same bits (addition is monotone), read so by the figures of (4).
+
+4. THE FIGURES, a probe's of mine (STATED until a test holds them; no test types them): before, on main's helper
+   (2:34 PM): plain 1.376990036568, hit 1.556990036568, aura 1.376990036568, fall 1.71627840575244, 65,798
+   moments, about 0.8 s a call. With the cure (3:12:20 PM): plain, aura and fall the same to the last digit; hit
+   1.61975697447; holy 1.61975697447 (the hit's: the wings, the ring and the sweep stand nowhere above his own
+   edge); holyFall = fall; most = fall, unchanged; 236,134 moments, 10.3 s a call. Pictures and shapes laid on the
+   tick of a hit, standing: 130 at the plain look, 155 and 205 at the two Holy looks (10, 11 and 13 pictures
+   without a hit). THE COST: five files call the helper (its own test twice); each call about 9.5 s more.
+
+5. THE FINDING AND THE LEAD'S RULING. With the outline counted, tests/sim/rider/camera-foot-ease.test.ts (5)
+   "his paint after a hit" was red by itself (3:14:15 PM, EXIT 1, 1 failed of 81, l.392): of the changes the
+   level itself tells, one passes the room over that paint: "phoneUpright bar to runner, a start of 1". Mailed to
+   the lead before any cure (rf145, 3:16 PM), with kit/addenda/016 rule 7 ("0 wanted"), the ruling of 8:19 AM and
+   kit/addenda/018 rule 5. HIS RULING rf147, 3:18 PM: "(a), LEFT AS BUILT WITH THE REASON ... a limit of the same
+   kind. So no rule of the camera moves and (b) is not taken; (c) is refused, the outline stays counted", on four
+   conditions, held so:
+   (i) THE PROBE RIDE (K1's line, 3:18:47 to 3:19:15 PM, print lines in my own file, in no head, laid back):
+       that change: the room over his paint 0.24024302552999988 L, the strip told deeper by
+       0.2640327722200979 L; OVER THE LINE BY 0.023692681144208194 L AT THE MOST, ON 16 STEPS of the ease's 90
+       (0.27 s of 1.5 s). In pixels of the upright phone (1179 by 2556; a sum of mine, STATED: the window's width
+       over the root of view_area_L2 times its aspect, 96.44 px a length at 1.00): 2.28 px. The outline itself
+       stands 0.0628 L (6.06 px there) above his own edge. Among the changes the level does NOT tell, 19 pass
+       the room after a hit at some start (the upright phone alone; the deepest "bar to dread" at 1.00, 0.38 L
+       on 51 steps): they were so before in kind, and the clause holds each bounded by what is past the room.
+   (ii) THE CLAUSE: `LEFT_AFTER_A_HIT` names the one change by the window's key in config/showcase.json, the two
+       kinds of bar and ZOOM_NONE; the list of the level's own changes that pass the room must equal it alone
+       (any other change, window or start is red); for it: over by no more than `outlineReach()`, on fewer steps
+       than the ease has. No number is typed.
+   (iii) No stop was owed: less than the outline's width, fewer steps than the ease, no second case.
+   (iv) One head; the three camera files ridden on its text, each alone (6. below).
+   NO MARK of the first ten minutes (the lead: "your reading stands unless floor reader 9 reads it otherwise").
+   The limit's line of kit text is the lead's pen (rf147 (2)).
+
+6. MEASURED, each ride once, alone, niced, under the flag, --fsModuleCache=false, the bin by its path, my seat.
+   - THE FAILING TEST FIRST, on 6360298d: tests/sim/rider/knight-reach.test.ts, 3:10:23 to 3:10:29 PM, EXIT 1,
+     18 tests, 15 passed, 3 FAILED, 0 skipped: "the Holy stage 2: every frame the painter lays for that look and
+     for no plain one is laid in a moment of the measure" (19 frames unlaid); "the Holy stage 3: ..." (3 unlaid);
+     "after a hit the white shapes the draw makes of his layers are counted with his pictures, and the outline
+     stands above his own edge" (10 counted, 130 laid).
+   - THE SECOND RED, the finding: camera-foot-ease.test.ts with the first text of the cure, 3:14:15 to 3:14:43
+     PM, EXIT 1, 1 failed of 81 (5. above). That is the failing test first of the bounded clause.
+   - ON THE TEXT OF THIS COMMIT: knight-reach.test.ts 3:23:15 to 3:23:40 PM, EXIT 0, 20 passed;
+     camera-foot-ease.test.ts 3:23:40 to 3:24:08 PM, EXIT 0, 81 passed; 0 failed, 0 skipped in both.
+   - THE THREE CAMERA FILES OF rf147 (iv), on the same text, K1's list of 3 (his line 3:27:03 PM), each alone:
+     camera-knight-clear.test.ts 3:27:28 to 3:27:51 PM, EXIT 0, 78 passed; camera-tray.test.ts 3:27:57 to 3:28:19
+     PM, EXIT 0, 47 passed; camera-tray-windows.test.ts 3:28:26 to 3:29:08 PM, EXIT 0, 173 passed; 0 failed and
+     0 skipped in each. The sums of the six files read before the three and equal after; the status equal.
+   - TEETH of the new bound: a made case in my own file, in no head (the outline 90 times thinner): 3:24:20 to
+     3:24:47 PM, EXIT 1, 1 failed of 81 at l.413: "phoneUpright bar to runner, a start of 1: expected
+     0.023692681144208194 to be less than or equal to 0.0006978198859748744". The list's expect (l.411) was red
+     at the old wanted list in the second red above. NOT SHOWN: a red of `x.over < EASE` (l.414) on a made case.
+   - The whole type check: with the failing test laid 3:09:51 to 3:10:09 PM exit 0; with the text of this commit
+     3:22:48 to 3:23:05 PM exit 0. No narrow type check was made.
+   NOT RUN: npm test whole, the build, the bots, the play proof, every file not named.
+
+7. PICKS (mine, inside my piece; none a PICK mark in code, none of work/PICKS.md).
+   - The stages painted are the two the rig names, not every stage a look could tell: the painter tells no
+     others apart (a stage under `wing.fromStage` lays the plain pictures; a higher one wears the last cut). To
+     undo: a stage more in `HOLY_STAGES`.
+   - A shape is taken as its frame's whole box, as a picture is: the helper's one way, on the safe side.
+   - The second gap is cured in this head and not in one of its own: the helper is one text and the failing test
+     holds both. Named to the keeper with the head.
+   - No moment is cut to save time (4.): a measure that paints less would say less. To undo, if the cost is
+     ruled too high: paint the Holy looks' hit on the first tick alone.
+   - `LEFT` types three names (a window's key and two kinds of bar): the lead's "names that ONE change".
+
+8. WHAT A PLAYER SEES: nothing new. The limit that stood and is now said: on a phone held upright, with the field
+   view at 1.00, held at the top wall, struck in the 1.5 s in which the top strip grows from the boss's bar to
+   the runner's strip, the thin white outline of the hit lies up to 2.3 px under the strip's new foot for about
+   a quarter of a second.
+
+9. SLIPS OF THIS STRETCH. The first ride of K1's list of four had begun (3:14:15 PM) before his line "the push
+   first" (3:14:26 PM) reached me: the push was made after it, between two rides, on his word. An rg with no
+   bound printed some 180 lines I did not need (no harm, no file touched). The stamp "3:07 PM" of my ask to K1
+   for the join of 95d9bff0 was typed before the clock was read (it read 3:06:37 PM after).
+
+10. NOT DONE. The close of this head to floor reader 9 and its push (K1's, with the new name). Row O3574 (c): the
+    cure stays uncommitted until the tenth has landed (ct157 (3)); the Fan clause's red on my base with the cure
+    is a NAMED OPEN LINE of that row. The probe ride of row O3816 on my seat is K1's to give (the elites
+    builder's probe text, play.probe4.ts, md5 6600b24c917e6ac9d8acaf4587ce4507, reached me 3:27:49 PM). The
+    comment of the constant in tests/bots/first-defeat-pays.test.ts (MEASURED to STATED for the search's
+    counts): with my next head of that file (rf147 (3)).
+
 ## Dec 11, 2026, 8:39 PM MT: ROW O3224, THE RIDER KEEPS NO MINUS ZERO: NO STORED RIDE MOVES BY IT (THE ELEVEN OF O1949 BELOW STAND AS THEY STOOD); MANIFEST NOT MOVED
 
 THE HEAD: agent/rider-no-minus-zero, three commits over 79e77589 (the joined food head below, main c8fa7029
