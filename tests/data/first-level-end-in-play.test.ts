@@ -61,13 +61,23 @@
 //
 // THE BED: the game's own first start (`firstRideStart`), kept alive (CONTRACT 3, RunStart.keptAlive: a test
 // rider's start: this knight would have fallen many times over, and the beats are what is asked, not his
-// life), the real modules. He gives no steer and his weapons cut what comes to him; an overlay is answered
-// as the test bed's rider does (tests/sim/integration/bed.ts, EveryTickRider). One seed, the test's own: a
-// whole level is some forty thousand ticks.
+// life), the real modules. He stands and his weapons cut what comes to him; an overlay is answered as the
+// test bed's rider does (tests/sim/integration/bed.ts, EveryTickRider). One seed, the test's own: a whole
+// level is some forty thousand ticks.
+//
+// HIS ONE STEER (tests/data/step-to-chest.ts; row O969, ruled yes: a chase ends at touch, so a felled
+// elite's chest lies a body's radius off a knight who stands, and he rides over none): while an elite's
+// chest lies closed on the ground he rides straight at it. PICK: a fight's chest he leaves where it fell.
+// Why: the clauses of a chest opened in play then have the elites' chests to ask, and the clause of a
+// chest left closed at the clear (exact rules D9) has the fight's; a knight who rode at every chest would
+// leave that clause nothing. To undo: the `wanted` of the ride. The later run's ride goes to its first
+// chest opened, whoever dropped it.
 //
 // NOT held here, MEASURED on Dec 7, 2026 and printed by the test: how long each fight takes a knight who
 // stands (the giant about 25 s; the last boss 92 s on this seed), the gold banked (1,056 on this seed), the
-// cards and the chests he opens. A knight who steers. What a screen shows. SEEN, not judged: the event that
+// cards and the chests he opens (with the steer at a chest, Dec 10, 2026: five chests of six opened, 1,060
+// gold before the ruling of row O969 and 1,065 after it). A knight who steers otherwise. What a screen
+// shows. SEEN, not judged: the event that
 // was due on the first fight's own time starts on the tick the boss dies, inside the breath after a boss
 // (`post_boss_dip_s`, which the plan lays on the minimum and the flow, not on events).
 // No number of the game is typed.
@@ -86,6 +96,7 @@ import { HealthWatch, askHealth, healthTold } from './health-asked';
 import type { Born } from './health-asked';
 import { askHits, hitsTold } from './hits-asked';
 import { KnightWatch, askKnight, knightTold } from './knight-asked';
+import { standOrStepToChest } from './step-to-chest';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit. This runs the game's own loop.
 const RUNS_THE_LOOP_MS = 240_000;
@@ -170,7 +181,7 @@ describe('the first level comes to its end where the data says, in play', () => 
       const open = state.run.overlay !== null;
       const tickBefore = state.clock.tick;
       const safeBefore = state.rider.safetyUntil;
-      const report = sim.step(state.run.overlay !== null ? answers.inputs(state) : [{ type: 'steer', x: 0, y: 0 }]);
+      const report = sim.step(state.run.overlay !== null ? answers.inputs(state) : [standOrStepToChest(state, (chest) => chest.source === OF_ELITE)]);
       let gave = false;
       for (const e of report.events) {
         events.push({ e, wave: state.clock.wave });
@@ -293,7 +304,7 @@ describe('the first level comes to its end where the data says, in play', () => 
     let opened: Of<'chestOpened'> | null = null;
     const cap = ticksOf(level.lengthS) * 3;
     for (let steps = 0; state.run.end === null && opened === null && steps < cap; steps += 1) {
-      const report = sim.step(state.run.overlay !== null ? answers.inputs(state) : [{ type: 'steer', x: 0, y: 0 }]);
+      const report = sim.step(state.run.overlay !== null ? answers.inputs(state) : [standOrStepToChest(state)]);
       for (const e of report.events) {
         if (e.type === 'chestDropped') {
           const chest = state.field.chests.find((c) => c.id === e.id);
@@ -329,11 +340,26 @@ describe('the first level comes to its end where the data says, in play', () => 
     expect(hands.length).toBeGreaterThan(early);
     expect(hands.map((h) => h.e.handNo)).toEqual(hands.map((_, i) => i + 1));
     // A level earned in live play opens its hand on its own tick (a hand stops the world's clock); the levels
-    // of the Clear open none (exact rules F4, l.85).
+    // of the Clear open none (exact rules F4, l.85). But one earned in the fall of a middle boss opens its hand
+    // on the tick the fall ends (the keeper's row O3029; the lead's ruling of Dec 11, 2026, 1:06 AM MT: "No hand
+    // opens during the ... steps of his death; a level earned in them ... opens its hand on the step the fall
+    // ends"). The fall: from the tick of a `bossKilled` that is not `last`, for the ticks of
+    // boss_death_hitstop_s and boss_death_fall_s together (game-plan/ENEMIES-bosses.md l.223). The kill's own
+    // tick is inside it; the tick it ends is outside, and a level earned on that tick opens its hand there as
+    // any other.
     const clear = of(events, 'bossKilled').find((k) => k.e.last)!.e.tick;
     const earned = of(events, 'levelEarned');
     const live = earned.filter((l) => l.e.tick < clear);
-    expect(hands.map((h) => h.e.tick)).toEqual(live.map((l) => l.e.tick));
+    const fall = ticksOf(settingNumber('boss_death_hitstop_s') + settingNumber('boss_death_fall_s'));
+    const falls = of(events, 'bossKilled').filter((k) => !k.e.last).map((k) => k.e.tick);
+    const opensOn = (tick: number): number => {
+      const killed = falls.find((k) => tick >= k && tick < k + fall);
+      return killed === undefined ? tick : killed + fall;
+    };
+    expect(hands.map((h) => h.e.tick)).toEqual(live.map((l) => opensOn(l.e.tick)));
+    // Neither arm is empty on this ride: a level of it is earned in a fall, and one outside every fall.
+    expect(live.filter((l) => opensOn(l.e.tick) !== l.e.tick).length).toBeGreaterThan(0);
+    expect(live.filter((l) => opensOn(l.e.tick) === l.e.tick).length).toBeGreaterThan(0);
     // Each hand is closed once, by a pick or a skip, before the next one opens.
     const order = events.filter((s) => s.e.type === 'handOpened' || s.e.type === 'handPicked' || s.e.type === 'handSkipped').map((s) => s.e.type === 'handOpened');
     expect(order.every((opened, i) => opened === (i % 2 === 0))).toBe(true);
@@ -482,15 +508,18 @@ describe('the first level comes to its end where the data says, in play', () => 
     // Of use: the list is no flat one and no straight one (the curve's last part bends it).
     const steps = needs.slice(1).map((need, i) => need - needs[i]!);
     expect(new Set(steps).size).toBeGreaterThan(1);
-  });
+  }, RUNS_THE_LOOP_MS);
 
   it('lays for each body he kills a gem of its own setting, and makes or loses no experience on the ground', () => {
-    const { gems } = ride();
+    const { gems, events } = ride();
     // Every step is asked by tests/data/gems-asked.ts (askGems), which says at its head what is asked of each kind of step.
     const tally = askGems(gems);
     expect(tally.exact).toBeGreaterThan(0);
     expect(tally.settlingSteps).toBeGreaterThan(0);
     expect(tally.settled).toBeCloseTo(0, 6);
+    // Every death of a boss that is not the level's last is asked its shower of gems (row O2979), and there is one.
+    expect(tally.showers.length).toBe(of(events, 'bossKilled').filter((k) => !k.e.last).length);
+    expect(tally.showers.length).toBeGreaterThan(0);
     console.log(`first level whole, seed ${SEED}: the gems: ${gemsTold(tally)}`);
   }, RUNS_THE_LOOP_MS);
 

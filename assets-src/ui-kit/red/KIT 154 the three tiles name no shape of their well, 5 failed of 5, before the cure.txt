@@ -1,0 +1,99 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.tile_wells.test.ts (5 tests | 5 failed) 14ms
+   ❯ the three tiles say the shape of their well, with its slanted corners (5)
+     × builds with no fault; each of the three names the shape of its well, a file the kit ships, of the tile's own size, every px of it whole or clear 9ms
+     × the shape's bounds are the row's own well, the record's: the box a composer reads does not move 1ms
+     × the four corners are cut: the corner px of the well's box are clear, the first and the last row are shorter at both ends than the middle one, and every row is one run with no hole 1ms
+     × the shape lies under the rim in the corners too: no px of it is nearer to the tile's outside than the rim is thick where it is thinnest on a straight side, less one px 1ms
+     × the register as it ships under public/ says the same, and the three shapes lie in the pack 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.tile_wells.test.ts > the three tiles say the shape of their well, with its slanted corners > builds with no fault; each of the three names the shape of its well, a file the kit ships, of the tile's own size, every px of it whole or clear
+AssertionError: well.art: the row names no shape of its well (`well_mask`): expected 'undefined' to be 'string' // Object.is equality
+
+Expected: "string"
+Received: "undefined"
+
+ ❯ tests/world/kit/ui_kit.tile_wells.test.ts:68:100
+     66|       const row = cut.register.parts[name];
+     67|       expect(row, name).toBeDefined();
+     68|       expect(typeof row!.well_mask, `${name}: the row names no shape o…
+       |                                                                                                    ^
+     69|       expect(cut.files.has(row!.well_mask!), `${name}: ${row!.well_mas…
+     70|       const { shape } = read(name);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.tile_wells.test.ts > the three tiles say the shape of their well, with its slanted corners > the shape's bounds are the row's own well, the record's: the box a composer reads does not move
+AssertionError: well.art: the row names no shape of its well (`well_mask`): expected 'undefined' to be 'string' // Object.is equality
+
+Expected: "string"
+Received: "undefined"
+
+ ❯ tests/world/kit/ui_kit.tile_wells.test.ts:84:100
+     82|     for (const name of TILES) {
+     83|       const row = cut.register.parts[name];
+     84|       expect(typeof row?.well_mask, `${name}: the row names no shape o…
+       |                                                                                                    ^
+     85|       const { w, h, well } = read(name);
+     86|       let [x0, y0, x1, y1] = [w, h, -1, -1];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.tile_wells.test.ts > the three tiles say the shape of their well, with its slanted corners > the four corners are cut: the corner px of the well's box are clear, the first and the last row are shorter at both ends than the middle one, and every row is one run with no hole
+AssertionError: well.art: the row names no shape of its well (`well_mask`): expected 'undefined' to be 'string' // Object.is equality
+
+Expected: "string"
+Received: "undefined"
+
+ ❯ tests/world/kit/ui_kit.tile_wells.test.ts:96:100
+     94|     for (const name of TILES) {
+     95|       const row = cut.register.parts[name];
+     96|       expect(typeof row?.well_mask, `${name}: the row names no shape o…
+       |                                                                                                    ^
+     97|       const { w, h, well } = read(name);
+     98|       const [left, top, right, bottom] = row!.well as [number, number,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.tile_wells.test.ts > the three tiles say the shape of their well, with its slanted corners > the shape lies under the rim in the corners too: no px of it is nearer to the tile's outside than the rim is thick where it is thinnest on a straight side, less one px
+AssertionError: well.art: the row names no shape of its well (`well_mask`): expected 'undefined' to be 'string' // Object.is equality
+
+Expected: "string"
+Received: "undefined"
+
+ ❯ tests/world/kit/ui_kit.tile_wells.test.ts:121:100
+    119|     for (const name of TILES) {
+    120|       const row = cut.register.parts[name];
+    121|       expect(typeof row?.well_mask, `${name}: the row names no shape o…
+       |                                                                                                    ^
+    122|       const { w, h, well, painted } = read(name);
+    123|       // The rim's thickness on its thinnest straight side is the leas…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.tile_wells.test.ts > the three tiles say the shape of their well, with its slanted corners > the register as it ships under public/ says the same, and the three shapes lie in the pack
+AssertionError: well.art: the row names no shape of its well (`well_mask`): expected 'undefined' to be 'string' // Object.is equality
+
+Expected: "string"
+Received: "undefined"
+
+ ❯ tests/world/kit/ui_kit.tile_wells.test.ts:144:122
+    142|   it('the register as it ships under public/ says the same, and the th…
+    143|     for (const name of TILES) {
+    144|       expect(typeof made.register.parts[name]?.well_mask, `${name}: th…
+       |                                                                                                                          ^
+    145|       expect(shipped[name], `${name} (run pipeline/art/ui_kit.mjs)`).t…
+    146|       expect(existsSync(join(ROOT, 'public/assets/ui', shipped[name]!.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  06:03:12
+   Duration  5.15s (import 99%, transform 1%)
+

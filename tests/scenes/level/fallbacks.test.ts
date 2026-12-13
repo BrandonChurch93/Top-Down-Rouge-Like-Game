@@ -78,15 +78,15 @@ const NO_PACK: readonly string[] = (list as { FALLBACKS_NO_PACK?: readonly strin
  * for the fallbacks, as the shots did (the effects' painter's yes of Dec 9, 2026, 3:10 PM MT: his line of
  * src/world/effects/index.ts names a painter for every shot of every look).
  *
- * The weapons' trace (level.weapon.trace) is the second, from the join 932aadc73663e2912df2035289db7c95cc6d1c49
+ * The weapons' trace (level.weapon.trace) was the second, from the join 932aadc73663e2912df2035289db7c95cc6d1c49
  * on (the landing builder's lb66 of Dec 10, 2026, 11:24 AM MT): the effects' painter's line there names a painter
  * for the two fusions that waited on a look (stormward_snares, frostfire_maelstrom; on main 57b00891
  * src/world/effects/index.ts, WAITS_ON_A_LOOK), so every case of the id has a painter where the shared pack
- * stands. MEASURED on main: those two cases alone stay open; at the join: none. It is held here because that
- * round takes no line of src; it leaves this list for FALLBACKS of standins.ts in the scene's next head over
- * the main that holds the join.
+ * stands. MEASURED on main: those two cases alone stay open; at the join: none. It was held here because that
+ * round took no line of src; it has left this list for FALLBACKS of standins.ts (the keeper's row O2752, Dec 10,
+ * 2026; tests/scenes/level/weapon-trace-fallback.test.ts holds it there).
  */
-const NOT_YET_SAID: readonly string[] = ['level.enemy.health', 'level.weapon.trace'];
+const NOT_YET_SAID: readonly string[] = ['level.enemy.health'];
 /** The rows the field's painters are named for (src/world/marks/index.ts, installField): they are named on the register itself. */
 const FIELD_ROWS: readonly WorldKind[] = ['number', 'health'];
 

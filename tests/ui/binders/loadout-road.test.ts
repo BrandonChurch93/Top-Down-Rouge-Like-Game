@@ -17,7 +17,7 @@ import { DEED, OPENS } from '../../../src/ui/binders/g2/deeds';
 import { ABANDON, RIDE_SCREEN, firstRide, rideDeed } from '../../../src/ui/binders/g2/ride';
 import { TURN, turnStepDeg } from '../../../src/ui/binders/g2/turn';
 import { nameOf, words } from '../../../src/ui/words';
-import { FAMILIES, boundOf, carried, look, plain, pressable, said, unanswered, G2_READS_FILES_MS } from './g2-kit';
+import { FAMILIES, boundOf, carried, look, plain, pressable, ruled, said, unanswered, G2_READS_FILES_MS } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
@@ -68,7 +68,7 @@ describe('the Loadout shown from a view of the road', () => {
     for (const of of FILES) {
       expect(tilesOf(of.file.elements, 'starter').map(starterOn), of.name).toEqual(STARTERS);
       expect(tilesOf(of.file.elements, 'mount').map(mountOn), of.name).toEqual(MOUNTS.map((m) => m.id));
-      expect(look(boundOf(bind, SCREEN, of, viewOn(of.file.elements))), of.name).toEqual(look(of.file.elements));
+      expect(look(boundOf(bind, SCREEN, of, viewOn(of.file.elements))), of.name).toEqual(look(ruled(of.file.elements)));
     }
   });
   it('a starter owned and not equipped says Owned on the line of Equipped, with no price; the one equipped moves with the pick; the others keep their price', () => {

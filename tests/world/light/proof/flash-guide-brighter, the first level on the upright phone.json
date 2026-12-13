@@ -1,0 +1,80 @@
+{
+ "notTheMethods": "No figure of the one method (the effects painter's, row O3022; the lead's fb48). Made before the share of the tick was a term of the method, on films of tests/world/light/dev/light-film.mjs that drew each step at the share 0.5 of the tick (the film tool's start then, said in no fact of those films), where the method's share is 0. A reading of this seat's own script over an older head of the method's tool and its reduced numbers of such films. Kept by the lead's fb51 (question 11): its figures hold beside the other records so marked and beside no figure of the method. The method's figures stand in: flash-guide at the share 0, the effects painter's window of level 5 on the computer, with two lights up to the painting.json; flash-guide at the share 0, the effects painter's window of the first level on the computer, with two lights up to the painting.json.",
+ "made": "python3 tests/world/light/dev/flash-guide-brighter.py --tool out/work/flash/assets-src/fx-flare/flash_guide_487.py --folder guide-upright --window phoneUpright --word nolight --times 1,1.1,1.2,1.3,1.4 --of the first level on the upright phone",
+ "word": "nolight",
+ "window": "phoneUpright",
+ "safeArea_px": 196416,
+ "times": {
+  "1.0": {
+   "10 css px": {
+    "pxOverInOneSecond": 36900,
+    "withinOneField_px": 36000,
+    "shareOfTheSafeArea": 0.183,
+    "largeTransitions": 0
+   },
+   "20 css px": {
+    "pxOverInOneSecond": 25200,
+    "withinOneField_px": 25200,
+    "shareOfTheSafeArea": 0.128,
+    "largeTransitions": 0
+   }
+  },
+  "1.1": {
+   "10 css px": {
+    "pxOverInOneSecond": 44100,
+    "withinOneField_px": 43200,
+    "shareOfTheSafeArea": 0.22,
+    "largeTransitions": 0
+   },
+   "20 css px": {
+    "pxOverInOneSecond": 25200,
+    "withinOneField_px": 25200,
+    "shareOfTheSafeArea": 0.128,
+    "largeTransitions": 0
+   }
+  },
+  "1.2": {
+   "10 css px": {
+    "pxOverInOneSecond": 52200,
+    "withinOneField_px": 51300,
+    "shareOfTheSafeArea": 0.261,
+    "largeTransitions": 0
+   },
+   "20 css px": {
+    "pxOverInOneSecond": 25200,
+    "withinOneField_px": 25200,
+    "shareOfTheSafeArea": 0.128,
+    "largeTransitions": 0
+   }
+  },
+  "1.3": {
+   "10 css px": {
+    "pxOverInOneSecond": 60300,
+    "withinOneField_px": 59400,
+    "shareOfTheSafeArea": 0.302,
+    "largeTransitions": 0
+   },
+   "20 css px": {
+    "pxOverInOneSecond": 25200,
+    "withinOneField_px": 25200,
+    "shareOfTheSafeArea": 0.128,
+    "largeTransitions": 0
+   }
+  },
+  "1.4": {
+   "10 css px": {
+    "pxOverInOneSecond": 68400,
+    "withinOneField_px": 65700,
+    "shareOfTheSafeArea": 0.334,
+    "largeTransitions": 0
+   },
+   "20 css px": {
+    "pxOverInOneSecond": 28800,
+    "withinOneField_px": 28800,
+    "shareOfTheSafeArea": 0.147,
+    "largeTransitions": 0
+   }
+  }
+ },
+ "label": "STATED: a probe of this seat on the tool's reduced numbers of the film with no light; no picture of the game is so bright; counted by the tool's own count."
+}

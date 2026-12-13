@@ -1,0 +1,189 @@
+{
+ "note": "Written by `python3 assets-src/ui-kit/flags/make.py`; never by hand. The eight lord flags of the World Map (KIT 142, O1425), WORKING PICTURES, NOT APPROVED: each cut by code from one take, its alpha alone set. Files of this folder and no row of the kit: no layout names them. Of each piece: `land`, `emblem` (the plan's words, game-plan/SCREENS-menus.md l.499, a PROPOSAL), its sha256, bytes and size, `pole` (the first and last column of the pole and its last row, in the piece's px), `cloth` (x, y, width, height of the cloth with its arm) and `cloth_across` (the cloth's own width in px).",
+ "take": "original/takes/flags_lords_t1.png",
+ "take_sha256": "7be15eadc889c77e95d66954e15f23b796c472000245e178a17bebfbc4aef87f",
+ "model": "gpt_image_2_6_flare",
+ "status": "not approved",
+ "size": [
+  327,
+  439
+ ],
+ "pieces": {
+  "flag.lord.LA1.png": {
+   "land": "LA1",
+   "emblem": "white tower on blue-brass",
+   "size": [
+    327,
+    439
+   ],
+   "pole": [
+    22,
+    45,
+    437
+   ],
+   "cloth": [
+    70,
+    38,
+    257,
+    297
+   ],
+   "cloth_across": 241,
+   "sha256": "04bc8a5cff75a4233d8e00907655c4417bfa55f32f233d0f9a82700f72158cbb",
+   "bytes": 145151
+  },
+  "flag.lord.LA2.png": {
+   "land": "LA2",
+   "emblem": "bone stag antlers on moss-bronze",
+   "size": [
+    327,
+    439
+   ],
+   "pole": [
+    22,
+    44,
+    437
+   ],
+   "cloth": [
+    68,
+    38,
+    258,
+    296
+   ],
+   "cloth_across": 237,
+   "sha256": "7dfb5143d764d3d6f752aca4fc8c397cea7f3d06d77f5212fc3eb8d369e2a5a4",
+   "bytes": 133972
+  },
+  "flag.lord.LA3.png": {
+   "land": "LA3",
+   "emblem": "rusted two-fluke anchor on green-bronze",
+   "size": [
+    327,
+    439
+   ],
+   "pole": [
+    22,
+    45,
+    437
+   ],
+   "cloth": [
+    70,
+    38,
+    257,
+    294
+   ],
+   "cloth_across": 239,
+   "sha256": "44d7d26134f910aec10affd5c4b93700942b54321f82a69b304b652c838d9648",
+   "bytes": 135208
+  },
+  "flag.lord.LA4.png": {
+   "land": "LA4",
+   "emblem": "gold-turquoise split crown mask on sand-ochre",
+   "size": [
+    327,
+    439
+   ],
+   "pole": [
+    22,
+    45,
+    437
+   ],
+   "cloth": [
+    70,
+    38,
+    257,
+    297
+   ],
+   "cloth_across": 242,
+   "sha256": "b2f84f454c364ef42accf7d678b4f6a1ac2876d8c99cf5aa38eae15ed4c187f3",
+   "bytes": 145925
+  },
+  "flag.lord.LA8.png": {
+   "land": "LA8",
+   "emblem": "aged-gold double halo and stone wing on marble white-grey",
+   "size": [
+    327,
+    439
+   ],
+   "pole": [
+    22,
+    45,
+    438
+   ],
+   "cloth": [
+    70,
+    39,
+    257,
+    301
+   ],
+   "cloth_across": 243,
+   "sha256": "4bfdfbddd6ba4d7df1bd42934499937b3a100ecc6d5ea7a943e403ed3dd9b586",
+   "bytes": 173539
+  },
+  "flag.lord.LA7.png": {
+   "land": "LA7",
+   "emblem": "silver-birch split crown on bruised teal",
+   "size": [
+    327,
+    439
+   ],
+   "pole": [
+    22,
+    45,
+    438
+   ],
+   "cloth": [
+    70,
+    39,
+    257,
+    298
+   ],
+   "cloth_across": 244,
+   "sha256": "f4e9ec92351037fe3aff2db7291ca3919ce6030e730204afddef7f6db5b72cf8",
+   "bytes": 143451
+  },
+  "flag.lord.LA6.png": {
+   "land": "LA6",
+   "emblem": "spiked iron censer on blackened steel",
+   "size": [
+    327,
+    439
+   ],
+   "pole": [
+    22,
+    45,
+    438
+   ],
+   "cloth": [
+    70,
+    39,
+    257,
+    296
+   ],
+   "cloth_across": 240,
+   "sha256": "bfef5ff462d238d6e12a2a72a1dd67a0a9fca91a89eabeec7aa0c3bb235319f7",
+   "bytes": 141330
+  },
+  "flag.lord.LA5.png": {
+   "land": "LA5",
+   "emblem": "ice-spire crown on frost blue",
+   "size": [
+    327,
+    439
+   ],
+   "pole": [
+    22,
+    45,
+    437
+   ],
+   "cloth": [
+    70,
+    38,
+    257,
+    297
+   ],
+   "cloth_across": 243,
+   "sha256": "ea13c0eeffdb4b77389515dc86326f93f4431c3b5214072fce1f0a79a0a41d1b",
+   "bytes": 145012
+  }
+ }
+}

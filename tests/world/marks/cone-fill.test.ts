@@ -69,6 +69,12 @@ const CORE = n.palette.core;
 const under = n.outsetL - w.dark - w.pale / 2;
 /** What the head's line hides behind the head: its pale breadth and its dark surround (paint.ts, front). */
 const hide = w.pale + w.surround;
+/**
+ * What the head's line hides AS IT IS LAID (O2708's find, floor reader 2's head-line-laid.test.ts): the dark
+ * is laid in straight pieces whose ends stand off the circle by up to an eighth of the line's whole width
+ * (shapes.ts, arcLine), and the painter takes that off what a strip's end may be deep (paint.ts, front).
+ */
+const hideLaid = hide - (w.pale + w.surround * 2) / 8;
 
 interface Cone { readonly r: number; readonly hole: number; readonly half: number; readonly dir: number; readonly x: number; readonly y: number; readonly ring?: true }
 // The test's own. A small cone of the size the Ring's pieces have on level 5 of Land 7 (MEASURED in the stored
@@ -310,8 +316,9 @@ describe("the growing fill of a cone with a hole: one box a side where its end l
       for (const t of SHARES) {
         const head = headOf(c, t);
         // One box's end is as deep behind the head as the head is farther out than the box's far corner is along the side.
+        // Hidden: under the line as laid, not under the true circle's (between the two a side is strips still).
         const reach = Math.sqrt(Math.max(0, head * head - under * under));
-        if (!(head - reach < hide - 1e-6) || !(reach > c.hole + 1e-6) || !(head < c.r - 1e-6)) continue;
+        if (!(head - reach < hideLaid - 1e-6) || !(reach > c.hole + 1e-6) || !(head < c.r - 1e-6)) continue;
         asked++;
         const boxes = core(laid(row(c, t))).filter((p) => p.shape === 'box');
         expect(boxes.length, `share ${t.toFixed(3)}`).toBe(2);

@@ -209,6 +209,19 @@ function own(): { enemyId: number; stage: string; phase: string; until: number; 
 }
 
 /**
+ * The way a body moves as the rules say it, in the word the scene's item is to carry (`moveAngle`, ../way.ts:
+ * the scene builder's head f0f09717e4cf76df1a84a5121887577da8f49dbb writes it as atan2 of the body's velocity,
+ * absent while it stands and on a dead body). Where the item says a way, the scene's own word stands. ON A TREE
+ * WHOSE SCENE WRITES NONE a picture made so shows the painter with the rules' way, and is no claim of what the
+ * game shows at play.
+ */
+function wayFromRules<M extends { way?: number | undefined }>(at: M, item: WorldItem): M {
+  if (at.way !== undefined || item.deadAt !== undefined) return at;
+  const v = calls.gameState()?.enemies.find((x) => x.id === item.id)?.vel;
+  return v && (v.x !== 0 || v.y !== 0) ? { ...at, way: Math.atan2(v.y, v.x) } : at;
+}
+
+/**
  * Whether the page hands the painter the hold's word (the item's bit of a stun). `hold(false)`: a held body is
  * drawn as before the ruling of Dec 6, 2026, 7:48 AM MT ("A HELD GIANT HOLDS HIS KEY"), for a sheet of before
  * beside after. The game's own painter always reads the bit.
@@ -229,7 +242,7 @@ function hold(on: boolean): boolean {
  * "the painter's to reckon" (src/contracts/world.ts).
  */
 function fromRules(item: WorldItem): BigMoment {
-  const said = bigMomentOf(item, FLAG.open, FLAG.stunned), at = HOLD ? said : { ...said, held: false }, f = own();
+  const said = wayFromRules(bigMomentOf(item, FLAG.open, FLAG.stunned), item), at = HOLD ? said : { ...said, held: false }, f = own();
   // a layered body reads the scene's own item (state, since, until, card): the page adds the aim alone (aimFromRules)
   if (layered(GIANT)) return at;
   if (f === null || f.stage !== 'fight' || f.enemyId !== item.id || item.deadAt !== undefined) return at;
@@ -280,7 +293,7 @@ function aiOf(id: number): { st: string; until: number; card: number } | null {
 /** The moment of an elite as the rules say it: what the scene's item is asked to carry (R19). */
 function eliteFromRules(item: WorldItem): EliteMoment {
   // (`hold(false)`: no word of a hold, an elite as he was drawn before he stood held, for a sheet of before beside after)
-  const said = eliteMomentOf(item), at = HOLD ? said : { ...said, held: false }, ai = aiOf(item.id);
+  const said = wayFromRules(eliteMomentOf(item), item), at = HOLD ? said : { ...said, held: false }, ai = aiOf(item.id);
   if (ai === null || item.deadAt !== undefined) return at;
   return { ...at, state: ai.st, until: ai.until, card: ai.card < 0 ? undefined : ai.card };
 }

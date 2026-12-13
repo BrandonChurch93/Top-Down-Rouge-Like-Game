@@ -337,6 +337,12 @@ function toFirst(pack: string, st: Staging): void {
   st.atOnce = true;
 }
 
+/** Whether a staged group that was asked for (`ask`: a sight, the turn, the way back) is still on its way. */
+function onItsWay(st: Staging): boolean {
+  for (const groups of [st.plan.early, st.plan.late]) for (const group of groups) if (owedOf(st.here.groups.get(group)?.[0])?.coming === true) return true;
+  return false;
+}
+
 /**
  * ONE PICTURE OF A STAGED LEVEL (the door's `tend`): the stage is read from the state, the work that is due
  * is done where the rules of the stages allow it, and the sheets that are due on the card now are given back.
@@ -381,7 +387,14 @@ function tendStage(pack: string, st: Staging, state: State, atRest: boolean): re
   // rest is drawn and shown, and the sheets go in the next one: the screen that stands still is the rested one.
   const shown = st.rested;
   st.rested = stands && atRest;
-  if (st.fresh.size === 0) return NO_SHEETS;
+  if (st.fresh.size === 0) {
+    // THE WORD "DUE AT ONCE" IS FOR WHAT WAS BROUGHT. Where nothing is fresh and no staged group is on its way
+    // (a way back that found the middle groups standing, a sight whose sheets did not come), the word is taken
+    // back: left standing, it sent the last fight's sheets in the first picture they stood in, under a screen
+    // that had not come to rest (tests/world/sheets/staged.test.ts, the word "due at once").
+    if (st.atOnce && !onItsWay(st)) st.atOnce = false;
+    return NO_SHEETS;
+  }
   // ALL IN ONE PICTURE: under a screen that stands at rest and was shown so (no step is taken there and no film
   // of it runs), for the lord at the gate, and for what an `enter` or a sight brought (the net: no picture missing)
   if (st.atOnce || lordHere || (stands && atRest && shown)) {
@@ -542,14 +555,18 @@ function bring(pack: string, here: Standing, level: string, shown: readonly Show
   if (st !== null && plan !== null) {
     st.leaving.clear();
     if (!after) for (const group of plan.early) st.leaving.add(group);
-    // what this enter brings is due on the card at the next `tend`, before the ride's first step is drawn
-    st.atOnce = true;
   }
+  // WHAT THIS ENTER BRINGS is due on the card at the first `tend` after its answer, before the ride's first step
+  // is drawn: the word is said at the answer. Where the enter brought nothing (the played game's own order, null
+  // at the press and the ride's state at the beginning; a Retry before the turn) that `tend` takes it back
+  // (`tendStage`): the word would stand through the ride and send the last fight's sheets before their screen rests.
+  const mine = st;
+  const brought = (): void => { if (mine !== null) mine.atOnce = true; };
   const named = (group: string) => (e: unknown): void => { fault(`${pack}/${group}: ${e instanceof Error ? e.message : String(e)}`); };
   // every staged group's files are kept packed (held already where the level stood: nothing is asked)
   const keeps = plan === null || typeof here.loaded.keep !== 'function' ? [] : [...plan.early, ...plan.late].filter((g) => here.groups.has(g) && !here.loaded.keeps(g)).map((group) => here.loaded.keep(group, tally).then(() => undefined, named(group)));
   const lacking = want.filter((g) => here.groups.has(g) && !here.loaded.has(g));
-  if (lacking.length === 0 && keeps.length === 0) return Promise.resolve(true);
+  if (lacking.length === 0 && keeps.length === 0) { brought(); return Promise.resolve(true); }
   return Promise.all([...keeps, ...lacking.map((group) => here.loaded.add(group, tally).then((stood) => {
     if (stood && standing.get(pack) === here) arrive(here, group);
   }, (e: unknown) => {
@@ -557,7 +574,7 @@ function bring(pack: string, here: Standing, level: string, shown: readonly Show
     const o = owedOf(here.groups.get(group)?.[0]);
     if (o && o.wait === 0) o.wait = ASK_AGAIN_AFTER;
     named(group)(e);
-  }))]).then(() => standing.get(pack) === here);
+  }))]).then(() => { brought(); return standing.get(pack) === here; });
 }
 
 /** Release a pack: its painters leave the register (the stand-ins show again), its textures are freed. */

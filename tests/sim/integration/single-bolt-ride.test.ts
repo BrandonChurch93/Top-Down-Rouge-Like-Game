@@ -48,7 +48,11 @@
 //     class is the roster's word of the body's damage, and the damage is that class's of the level;
 //   l.246, "stopped at ... rider impact": a shot that is seen no more before the step its end names,
 //     with its shooter standing and no rise of the knight, left on a step that raised
-//     state.stats.hitsTaken;
+//     state.stats.hitsTaken, or on a step on which his shield turned a hit of its shooter's of that name
+//     (the lead's word of Dec 10, 2026, 11:02 AM MT: "a hit that the shield turns into 0 is a landed hit
+//     of 0"; and of 11:18 AM MT: no count of a landed hit goes with a block). The shield is seen at one
+//     door of the real modules, the weapons' `block`, which calls the real one, hands its answer on and
+//     writes nothing;
 //   l.246, "0.14 s": the strike says the card's time likewise, and the recovery begins on the step it
 //     names;
 //   l.247, "0.54 s": the recovery likewise, and a body that came out of it alive left it on the step it
@@ -70,7 +74,10 @@
 // the knight's shield turned (the Iron Bulwark's block) is not spent; it flies on through him and lands
 // its hit on the next step. The clause that sees it, "on no step is a shot seen live with its piece over
 // the circle the knight is hurt in while he stands under no safety", is red on a ride of these and
-// stands outside the tree until a round takes a cure.
+// stands outside the tree until a round takes a cure. Under the cure a turned bolt leaves on the step of
+// its block, which raises no count: the clause of the rider impact takes that step (the rider's
+// builder's word of Dec 10, 2026, 12:28 PM MT, who met it red under his lines); before the cure no bolt
+// leaves so, and the count is printed.
 // NOT HELD HERE: "with a visible free line", "No shots through a wall", "stopped at first wall" (no shot
 // of these rides met a wall: the count is printed); l.238, the walk of the role ("retreat at Run
 // directly away or sidestep", "strafe with assigned side by arrival order"); "Standard knockback"; that
@@ -87,8 +94,8 @@
 import { describe, expect, it } from 'vitest';
 import { hypot } from '../../../src/core/math';
 import { behaviourAttackNumber, catalogue, rosters } from '../../../src/data/index';
-import { NO_TICK, ZOOM_NONE, lessonOf, levelId, ticksOf } from '../../../src/sim/index';
-import type { InputBody, RunStart, State } from '../../../src/sim/index';
+import { NO_TICK, ZOOM_NONE, buildModules, lessonOf, levelId, ticksOf } from '../../../src/sim/index';
+import type { InputBody, Modules, RunStart, State } from '../../../src/sim/index';
 import { BED_SEEDS, EveryTickRider, StandRider, bedRun, data, start } from './bed';
 import type { BedRider } from './bed';
 import { rideLimit } from './limits';
@@ -304,11 +311,36 @@ const RIDERS: readonly (readonly [string, (seed: number) => BedRider])[] = [
   ['rides as the bed\'s kiter', (seed) => new EveryTickRider(seed)],
 ];
 
-/** The rides: each rider on each seed of the bed. */
+/** A hit his shield turned: the step, the body it names and the attack's name. */
+interface Turned { tick: number; from: number; attack: string }
+/** The real modules behind one door, the weapons' `block`: every hit it turned is written down, its answer handed on. */
+function shielded(): { modules: Modules; turned: Turned[] } {
+  const real = buildModules();
+  const turned: Turned[] = [];
+  const realBlock = real.weapons.block;
+  if (realBlock === undefined) return { modules: real, turned };
+  return {
+    modules: {
+      ...real,
+      weapons: {
+        ...real.weapons,
+        block(state, ctx, hit) {
+          const did = realBlock(state, ctx, hit);
+          if (did) turned.push({ tick: state.clock.tick, from: hit.from, attack: hit.attack });
+          return did;
+        },
+      },
+    },
+    turned,
+  };
+}
+
+/** The rides: each rider on each seed of the bed, the shield behind its door. */
 const RIDES = RIDERS.flatMap(([how, make]) => BED_SEEDS.map((seed) => {
   const watcher = new Watcher(make(seed));
-  const run = bedRun(`the Brigand Crossbowman's Single Bolt on ${ID}, he ${how}, seed ${seed}`, seed, watcher, { start: START, capSteps: WATCH });
-  return { how, seed, watcher, run };
+  const shield = shielded();
+  const run = bedRun(`the Brigand Crossbowman's Single Bolt on ${ID}, he ${how}, seed ${seed}`, seed, watcher, { start: START, capSteps: WATCH, modules: shield.modules });
+  return { how, seed, watcher, run, turned: shield.turned };
 }));
 
 describe('the plan\'s words of the Single Bolt', () => {
@@ -330,7 +362,7 @@ describe('the plan\'s words of the Single Bolt', () => {
   });
 });
 
-describe.each(RIDES)(`the Single Bolts of ${ID} beside a knight who $how, seed $seed`, ({ how, watcher, run }) => {
+describe.each(RIDES)(`the Single Bolts of ${ID} beside a knight who $how, seed $seed`, ({ how, watcher, run, turned: turnedHits }) => {
   const bolts = watcher.bolts;
   const shots = watcher.shots;
   const struck = bolts.filter((c) => of(c, 'strike').length > NONE);
@@ -349,6 +381,8 @@ describe.each(RIDES)(`the Single Bolts of ${ID} beside a knight who $how, seed $
   /** The shots that were seen to leave, and of them those that left before the step their end names. */
   const left = shots.filter((s) => s.left !== NO_TICK);
   const early = left.filter((s) => s.left < s.endAt);
+  /** Whether his shield turned a hit of the shot's shooter, of the card's attack, on the step the shot was seen no more after. */
+  const shieldTurned = (s: Shot): boolean => turnedHits.some((b) => b.from === s.by && b.attack === ATTACK && b.tick === s.left);
   /** A shot's way on a step. */
   const wayOf = (r: Flight): Pair | null => way(r.from, r.to);
 
@@ -370,7 +404,7 @@ describe.each(RIDES)(`the Single Bolts of ${ID} beside a knight who $how, seed $
     const moved = (st: string): number => bolts.filter((c) => c.rows.some((r, i) => i > NONE && r.st === st && (r.pos[NONE] !== c.rows[i - ONCE]!.pos[NONE] || r.pos[ONCE] !== c.rows[i - ONCE]!.pos[ONCE]))).length;
     /** The Single Bolts whose knight stood, at the release, off the way taken on the first step of the wind-up. */
     const turned = struck.filter((c) => !oneWay(way(c.rows[NONE]!.pos, c.knight), way(of(c, 'strike')[NONE]!.pos, c.knightAtRelease ?? c.knight))).length;
-    console.log(`  he ${how}: ${bolts.length} Single Bolts, ${struck.length} to a strike, ${recovered.length} to a recovery, ${out.length} out of it alive, ${again.length} with a next one; ${shots.length} shots, ${left.filter((s) => s.left === s.endAt).length} to the end of their time, ${early.length} not, ${landed} of those on a step he took a hit with the shooter standing, ${early.filter((s) => !s.maker).length} with the shooter gone; the most bodies in a Single Bolt at once ${watcher.most}; wind-ups begun in a lesson's beat ${bolts.filter((c) => c.beat).length}; the body moved in ${moved('tell')} wind-ups, ${moved('strike')} strikes and ${moved('recover')} recoveries; ${turned} with the knight off the first way at the release; steps held ${watcher.held}`);
+    console.log(`  he ${how}: ${bolts.length} Single Bolts, ${struck.length} to a strike, ${recovered.length} to a recovery, ${out.length} out of it alive, ${again.length} with a next one; ${shots.length} shots, ${left.filter((s) => s.left === s.endAt).length} to the end of their time, ${early.length} not, ${landed} of those on a step he took a hit with the shooter standing, ${early.filter((s) => s.maker && shieldTurned(s)).length} on a step his shield turned a hit of the shooter's (the shield turned ${turnedHits.length} hits in all), ${early.filter((s) => !s.maker).length} with the shooter gone; the most bodies in a Single Bolt at once ${watcher.most}; wind-ups begun in a lesson's beat ${bolts.filter((c) => c.beat).length}; the body moved in ${moved('tell')} wind-ups, ${moved('strike')} strikes and ${moved('recover')} recoveries; ${turned} with the knight off the first way at the release; steps held ${watcher.held}`);
   });
 
   it('l.242, "Only in `FireBand`": on the first step of a wind-up the body stands no nearer the knight than the band\'s near edge and no further than its far edge', () => {
@@ -468,8 +502,8 @@ describe.each(RIDES)(`the Single Bolts of ${ID} beside a knight who $how, seed $
     expect(said).toBe('');
   });
 
-  it('l.246, "stopped at ... rider impact": a shot seen no more before the step its end names, its shooter standing and no rise of the knight, left on a step that raised the hits he took', () => {
-    const said = firstSaid(early.map((s) => (s.hit || !s.maker || s.rises[NONE] !== s.rises[ONCE] ? '' : `the shot ${s.id} of the body ${s.by}, its end ${s.endAt}, was seen no more on the step ${s.left}, its shooter standing, and the knight took no hit on that step`)));
+  it('l.246, "stopped at ... rider impact": a shot seen no more before the step its end names, its shooter standing and no rise of the knight, left on a step that raised the hits he took or on which his shield turned a hit of its shooter\'s', () => {
+    const said = firstSaid(early.map((s) => (s.hit || shieldTurned(s) || !s.maker || s.rises[NONE] !== s.rises[ONCE] ? '' : `the shot ${s.id} of the body ${s.by}, its end ${s.endAt}, was seen no more on the step ${s.left}, its shooter standing, and on that step the knight took no hit and his shield turned none of its shooter's`)));
     expect(said).toBe('');
   });
 

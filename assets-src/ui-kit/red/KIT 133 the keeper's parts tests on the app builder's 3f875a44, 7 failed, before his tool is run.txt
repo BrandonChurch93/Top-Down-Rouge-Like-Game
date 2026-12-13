@@ -1,0 +1,223 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/tools/parts-lands.test.ts (9 tests | 1 failed) 461ms
+   ❯ the parts register and a state by land (9)
+     ✓ reads the scene's own list by land: a land's code a line, the ids of that land 5ms
+     ✓ refuses a land the data does not name, an id that is no line of the scene, a fallback of every land, and an id named in every land 4ms
+     ✓ reads FALLBACKS itself, and no list whose name only begins with that word 1ms
+     ✓ says the state a part has in a land: its state by land where it holds one, its own state elsewhere 0ms
+     ✓ counts the parts by state in a land: the register's own count, moved by the parts that hold a state of that land 7ms
+     ✓ keeps a state by land when the register is made again, counts the part by its own state, and drops what says no more than that state 106ms
+     × moves a state by land by --state alone, named part by named land, and refuses a land, a kind or a state it does not know 297ms
+     ✓ counts every line of the scene's list a fallback in its land, and holds no state by land the list does not name 12ms
+     ✓ says them under a heading of their own in the printed head, each with its lands; and says nothing where there is none 26ms
+ ❯ tests/tools/parts.test.ts (19 tests | 3 failed) 1366ms
+   ❯ parts/PARTS.json beside the data (13)
+     × holds, for every kind that is registered, as many parts as the sources hold 20ms
+     ✓ leaves no row of the table of kit/03-METHOD.md without parts, and puts every part in one row and a unit of that row 57ms
+     ✓ names the scene's stand-ins as the scene itself does (src/scenes/level/parts.ts) 0ms
+     ✓ counts the music once: every music line of the data is a cue, and the heard things are the cues 17ms
+     ✓ marks the first level's parts: the first land's floor, bodies of that land, the knight and a mount, starting weapons 2ms
+     ✓ marks the screens a first run meets by the list of parts/FIRST-RUN.json, each with its stand-in lines, and no screen that nobody proves 17ms
+     ✓ writes the first run's list by --first-run alone, and refuses a screen or a way it does not know 746ms
+     ✓ reads the two files of the weapons alike: the catalogue and src/data/weapons.json name the same weapons and fusions 0ms
+     ✓ reads the mutation stages from the data's own table `mutations`, a stage a part, and the cards' names stand for the same stages 3ms
+     × is what the script gives now from the sources (the committed file is not stale), part by part 45ms
+     ✓ gives every part an id of its own within its kind, a unit of the config, and one of the three states 72ms
+     ✓ puts every land's bodies, attacks and ground in that land's unit, and every land has some 4ms
+     ✓ reads as many stand-in lines out of STAND-INS.md as the file itself counts 2ms
+   ❯ the rules of the register (6)
+     ✓ removes nothing: a part the sources no longer name keeps its line, marked gone 37ms
+     ✓ never moves a state: a new part is a stand-in, a part that is there keeps the state it has 59ms
+     ✓ holds that rule beside an owner's table of struck lines: the first table an owner writes turns it not red 40ms
+     × moves a state by --state alone, part by named part, and refuses a part or a state it does not know 213ms
+     ✓ strikes a kind in one line: with `on: false` the kind registers nothing and the other kinds stand 15ms
+     ✓ takes a part's file from the list of files and hashes it; refuses a unit the config does not name 12ms
+ ❯ tests/tools/parts-struck.test.ts (7 tests | 2 failed) 462ms
+   ❯ the parts register and the screens' stand-in lines struck by their owners (7)
+     ✓ the kind enters by its one line, which names the folder of the owners' tables and this test 5ms
+     ✓ reads a file an owner, a line an id: built with the test that holds it, or gone with its reason 1ms
+     ✓ stops on a line that is not whole, and says which 2ms
+     ✓ the register reads the state from the table and from nothing else, and research/ is not touched 120ms
+     × the committed register says of each line what the committed tables say, and counts with them what the stand-ins' file counts 12ms
+     ✓ --state does not move a part of this kind, and says where its line is written 140ms
+     × the printed head says the struck lines by number, apart from the stand-ins left 180ms
+ ✓ tests/tools/parts-painted.test.ts (8 tests) 223ms
+ ✓ tests/tools/parts-attacks.test.ts (4 tests) 557ms
+   ✓ the parts register and the painted attacks (4)
+     ✓ the rule says no where one clip of the three is not held, where the body is a stand-in, and where the table names none 393ms
+ ✓ tests/tools/parts-fallbacks.test.ts (6 tests) 62ms
+ ❯ tests/tools/parts-rule.test.ts (10 tests | 1 failed) 706ms
+   ❯ the parts register and the one rule (10)
+     ✓ a kind enters by one line that names its table, and each kind this file rules has its line 4ms
+     × counts no part a stand-in that the rule holds built 10ms
+     ✓ counts no part built that the rule does not hold 1ms
+     ✓ an icon's picture builds the icon alone: no relic is built by it, and no weapon, evolved form or fusion without its effect on the field 9ms
+     ✓ a weapon has no picture of its own: it is built when its effect on the field and its icon are built, and by neither alone 167ms
+     ✓ an evolved form and a fusion have no picture of their own: each is built when its effect on the field and its icon are built, and by neither alone 146ms
+     ✓ the icons' map holds one line an icon of each class it maps, by the kit's own words, and every row it names is a row of the register 30ms
+     ✓ the rule says no where the table names nothing, and says why 0ms
+     ✓ the count says of itself which kinds no rule holds yet, by name and number, and no live part is in neither 160ms
+     ✓ the sound cues and the film stand under a heading of their own, waiting on Brandon: not ruled, not said "not ruled", none built 176ms
+ ✓ tests/tools/parts-ground.test.ts (4 tests) 25ms
+ ✓ tests/tools/parts-screens.test.ts (6 tests) 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/tools/parts-lands.test.ts > the parts register and a state by land > moves a state by land by --state alone, named part by named land, and refuses a land, a kind or a state it does not know
+AssertionError: expected { built: 313, 'stand-in': 1980, …(1) } to deeply equal { built: 298, 'stand-in': 2001, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "built": 298,
++   "built": 313,
+    "fallback": 11,
+-   "stand-in": 2001,
++   "stand-in": 1980,
+  }
+
+ ❯ tests/tools/parts-lands.test.ts:153:90
+    151|       expect(partOf().by_land).toEqual({ [first]: FALLBACK_STATE });
+    152|       expect(partOf().state).toBe(STAND_IN);
+    153|       expect((JSON.parse(readFileSync(out, 'utf8')) as typeof register…
+       |                                                                                          ^
+    154|       // refused, and the register stands as it stood
+    155|       const other = live.find((p) => p.kind !== FALLBACK_KIND && p.sta…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/tools/parts-rule.test.ts > the parts register and the one rule > counts no part a stand-in that the rule holds built
+AssertionError: 6 built by the rule and counted a stand-in. Run: npm run parts -- --state weapon:plague_mire=built fusion:cathedral_of_dawn=built fusion:comet_flail=built weapon_effect:plague_mire=built weapon_effect:cathedral_of_dawn=built weapon_effect:comet_flail=built: expected [ 'weapon:plague_mire', …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "weapon:plague_mire",
++   "fusion:cathedral_of_dawn",
++   "fusion:comet_flail",
++   "weapon_effect:plague_mire",
++   "weapon_effect:cathedral_of_dawn",
++   "weapon_effect:comet_flail",
++ ]
+
+ ❯ tests/tools/parts-rule.test.ts:224:105
+    222|   it('counts no part a stand-in that the rule holds built', () => {
+    223|     const owed = mine.filter((p) => p.state === 'stand-in' && says.get…
+    224|     expect(owed, `${owed.length} built by the rule and counted a stand…
+       |                                                                                                         ^
+    225|   });
+    226|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/tools/parts-struck.test.ts > the parts register and the screens' stand-in lines struck by their owners > the committed register says of each line what the committed tables say, and counts with them what the stand-ins' file counts
+AssertionError: chest.283. Run: npm run parts: expected 'stand-in' to be 'built' // Object.is equality
+
+Expected: "built"
+Received: "stand-in"
+
+ ❯ tests/tools/parts-struck.test.ts:156:54
+    154|       if (says.get(p.id) === 'gone') { expect(p.gone, `${p.id} is said…
+    155|       expect(p.gone, p.id).toBeUndefined();
+    156|       expect(p.state, `${p.id}. Run: npm run parts`).toBe(says.get(p.i…
+       |                                                      ^
+    157|     }
+    158|     // every line the stand-ins' file counts is a line of the register…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/tools/parts-struck.test.ts > the parts register and the screens' stand-in lines struck by their owners > the printed head says the struck lines by number, apart from the stand-ins left
+AssertionError: expected 'parts: STRUCK BY THEIR OWNERS (the sc…' to contain '186 left'
+
+Expected: "186 left"
+Received: "parts: STRUCK BY THEIR OWNERS (the screens' stand-in lines; their state is read from parts/struck/<owner>.tsv alone): 15 built, each with the test that holds it; 6 no stand-in in the game, each with its reason; 165 left a stand-in; files: parts/struck/screens_helper_2.tsv"
+
+ ❯ tests/tools/parts-struck.test.ts:183:20
+    181|     expect(own[0]).toContain(`${lines.filter((l) => l.says === 'built'…
+    182|     expect(own[0]).toContain(`${lines.filter((l) => l.says === 'gone')…
+    183|     expect(own[0]).toContain(`${mine.filter((p) => !p.gone && p.state …
+       |                    ^
+    184|     expect(printed.find((l) => l.includes('NOT RULED YET')) ?? '').not…
+    185|   }, 60 * 1000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/tools/parts.test.ts > parts/PARTS.json beside the data > holds, for every kind that is registered, as many parts as the sources hold
+AssertionError: the kind screen_stand_in: expected { kind: 'screen_stand_in', …(2) } to deeply equal { kind: 'screen_stand_in', …(2) }
+
+- Expected
++ Received
+
+  {
+    "data": 180,
+    "kind": "screen_stand_in",
+-   "register": 180,
++   "register": 186,
+  }
+
+ ❯ tests/tools/parts.test.ts:122:66
+    120|     const count = (kind: string) => (kind === 'pickup' || kind === 'fi…
+    121|     const table = on.map((kind) => ({ kind, register: byKind(kind).len…
+    122|     for (const row of table) expect(row, `the kind ${row.kind}`).toEqu…
+       |                                                                  ^
+    123|     // the pickups and the chests on the field are the rows of one tab…
+    124|     expect(byKind('pickup').length + byKind('field_chest').length).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/tools/parts.test.ts > parts/PARTS.json beside the data > is what the script gives now from the sources (the committed file is not stale), part by part
+AssertionError: expected [ 'screen_stand_in:chest.286', …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "screen_stand_in:chest.286",
++   "screen_stand_in:settings.171",
++   "screen_stand_in:victory.105",
++   "screen_stand_in:chest.287",
++   "screen_stand_in:defeat.99",
++   "screen_stand_in:victory.104",
++ ]
+
+ ❯ tests/tools/parts.test.ts:253:26
+    251|     const record = compare(register, fresh);
+    252|     expect(record.missing).toEqual([]);
+    253|     expect(record.extra).toEqual([]);
+       |                          ^
+    254|     expect(record.badState).toEqual([]);
+    255|     expect(record.register.byKind).toEqual(record.data.byKind);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/tools/parts.test.ts > the rules of the register > moves a state by --state alone, part by named part, and refuses a part or a state it does not know
+AssertionError: expected 314 to be 299 // Object.is equality
+
+- Expected
++ Received
+
+- 299
++ 314
+
+ ❯ tests/tools/parts.test.ts:367:43
+    365|       const moved = JSON.parse(readFileSync(out, 'utf8'));
+    366|       expect(moved.parts[at].state).toBe('built');
+    367|       expect(moved.counts.by_state.built).toBe(builtBefore + 1);
+       |                                           ^
+    368|       expect(moved.parts.length).toBe(parts.length);
+    369|       expect(run(`${first.kind}:no_such_part=built`).status).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  4 failed | 5 passed (9)
+      Tests  7 failed | 66 passed (73)
+   Start at  12:34:38
+   Duration  11.74s (import 46%, transform 33%, tests 20%)
+

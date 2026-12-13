@@ -23,9 +23,8 @@ import { takesPress } from '../../src/ui/compose';
 import { HAND_STANDARD } from '../../src/ui/flow';
 import { RANK_WORDS } from '../../src/ui/hand-moment';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
+import { READS_FILES_MS } from '../ui/fit/patience';
 
-/** A test that reads carried files: its own limit (the lead's three rules). */
-const READS_FILES_MS = 60_000;
 const FOLDER = join('src', 'ui', 'layouts', HAND_STANDARD.id);
 const NAMES = readdirSync(FOLDER).filter((name) => name.startsWith(`${HAND_STANDARD.moment}_`) && name.endsWith('.json')).sort();
 const read = (name: string): LayoutFile => JSON.parse(readFileSync(join(FOLDER, name), 'utf8')) as LayoutFile;
@@ -82,8 +81,11 @@ describe('the file laid ahead of the hand holds no sample number', () => {
   }, READS_FILES_MS);
 
   it('the page keeps what this test keeps: a control\'s own word and a card\'s rank words', () => {
+    // The page lays the hand's file ahead through src/app/hand-ahead-dress.ts (row O2086), which keeps them.
     const page = readFileSync(join('src', 'app', 'game.ts'), 'utf8');
-    expect(page).toContain('aheadFile(file, (el) => takesPress(el) || RANK_WORDS.test(el.name))');
+    expect(page).toContain('compose(handAheadFile(file, ');
+    const dress = readFileSync(join('src', 'app', 'hand-ahead-dress.ts'), 'utf8');
+    expect(dress).toContain('aheadFile(file, (el) => takesPress(el) || RANK_WORDS.test(el.name))');
   }, READS_FILES_MS);
 
   it('a number is a number or a word that holds a figure; a name holds none', () => {
@@ -93,7 +95,7 @@ describe('the file laid ahead of the hand holds no sample number', () => {
     expect(numbered({ vars: { a: 'War Barding' } })).toBe(false);
     expect(numbered({ vars: {} })).toBe(false);
     expect(numbered({})).toBe(false);
-  });
+  }, READS_FILES_MS);
 
   it('a word that hangs on a thing\'s name alone stands, with its values as carried (a card\'s foot)', () => {
     for (const name of NAMES) {

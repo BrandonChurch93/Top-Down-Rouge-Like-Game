@@ -41,6 +41,8 @@ import type { SweepWhich } from './sweep-lay';
 import { teethHanded, teethOver } from './teeth-hand';
 import { teethCardOf } from './teeth-lay';
 import { tollHanded, tollOver } from './toll-hand';
+import { previewRuns, previewsHanded, previewOver } from './preview-hand';
+import { PREVIEW_LAY, crossCardOf, lightCardOf } from './preview-lay';
 import { tollCardOf, tollTicks } from './toll-lay';
 import { sparkOver, sparksHanded } from './spark-hand';
 import { shareOf } from '../../../scenes/level/model';
@@ -171,6 +173,9 @@ function load(asked: Asked, line: RimLine | null = null, how: LineAsk = {}): { l
   scene.setReduceMotion(asked.lay === 'teeth' && asked.wired === true && asked.reduce === true);
   // The card of The Toll Returns by hand (dev/toll-hand.ts): asked of the lay `toll` alone, and not with `word` false.
   tollOver(asked.lay === 'toll' && asked.word !== false, asked.reduce === true);
+  // A preview's dashes by hand (dev/preview-hand.ts): asked of the lay `preview` alone, and not with `word`
+  // false: the hazards whose printed footprint says a preview (HazardMark.preview), by their ids.
+  previewOver(asked.lay === 'preview' && asked.word !== false ? new Set(state.hazards.filter((h) => h.mark?.preview === true).map((h) => h.id)) : null);
   // The spark's cure by hand (dev/spark-hand.ts): asked of the lay `spark` alone, with `cure`.
   sparkOver(asked.lay === 'spark' && asked.cure ? asked.cure : null);
   // The five status marks by hand (dev/status-hand.ts): asked of the lay `status` alone.
@@ -283,6 +288,13 @@ const packDev = {
   gustsHanded,
   /** How many lanes the page handed the painter with the chevrons' word since it began (dev/chevron-hand.ts). */
   chevronsHanded,
+  /** How many marks the page laid as a preview's dashes since it began, and their runs since the last load (dev/preview-hand.ts). */
+  previewsHanded,
+  previewRuns,
+  /** The figures the lay `preview` is set by (dev/preview-lay.ts), for the sheet's crops: the lay's own, the paint's outset, the plan's dash and gap, the lane's width and the refuge's radius, in L. */
+  previewLay(): { turn: number; edge: number; rider: number; outsetL: number; dashL: number; gapL: number; wideL: number; refugeL: number } {
+    return { ...PREVIEW_LAY, outsetL: settingNumber('mark_paint_outset_L'), dashL: settingNumber('mark_preview_dash_L'), gapL: settingNumber('mark_preview_gap_L'), wideL: crossCardOf().wideL, refugeL: lightCardOf().refugeR };
+  },
   /** The Rallying Roar's times by the data's names, for the clip of its gust: the rules' ticks in a second, and how many its tell and its strike last (dev/gust-lay.ts lays them so). */
   roarTicks(): { hz: number; tell: number; strike: number; settle: number; share: number } {
     const hz = settingNumber('sim_step_hz');

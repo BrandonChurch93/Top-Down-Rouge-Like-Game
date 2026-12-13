@@ -1,0 +1,585 @@
+{
+  "from": "pieces/trail.png",
+  "fromSha256": "91d08bf8efef95af7dc096b0579d37dd43ddc32546815bac682eed7e42b0b0f9",
+  "frame": [
+    255,
+    340
+  ],
+  "seamRow": 170,
+  "endShare": 3,
+  "endPx": 85,
+  "fanDeg": 22.5,
+  "pieces": {
+    "soft-a": {
+      "file": "pieces/soft-a.png",
+      "size": [
+        255,
+        340
+      ],
+      "paintedColumns": [
+        0,
+        255
+      ],
+      "paintedRows": [
+        28,
+        295
+      ],
+      "sha256": "eb5aca9c848adb6a29e71cfa3ecbd64ff5a2c33605245a0c6ef33fd11199635f"
+    },
+    "soft-b": {
+      "file": "pieces/soft-b.png",
+      "size": [
+        255,
+        340
+      ],
+      "paintedColumns": [
+        0,
+        255
+      ],
+      "paintedRows": [
+        28,
+        295
+      ],
+      "sha256": "6efc3e72110cde7a409587ae8bb956056ef26dfa42edaffcf62540db89ce16a7"
+    },
+    "soft-ab": {
+      "file": "pieces/soft-ab.png",
+      "size": [
+        255,
+        340
+      ],
+      "paintedColumns": [
+        0,
+        255
+      ],
+      "paintedRows": [
+        28,
+        295
+      ],
+      "sha256": "02bd2b8ec1b8426e01b18df849daa6e865b93f8baa2e8f663c62d7c64a676caa"
+    },
+    "mend-a": {
+      "file": "pieces/mend-a.png",
+      "size": [
+        255,
+        340
+      ],
+      "paintedColumns": [
+        0,
+        255
+      ],
+      "paintedRows": [
+        28,
+        295
+      ],
+      "sha256": "35ebc7d3acbed23a35626bca87e0ad32fa8ed63bc3a050fdb345605b5048f47f"
+    },
+    "mend-b": {
+      "file": "pieces/mend-b.png",
+      "size": [
+        255,
+        340
+      ],
+      "paintedColumns": [
+        0,
+        255
+      ],
+      "paintedRows": [
+        28,
+        295
+      ],
+      "sha256": "c4ef0b6ff24ae44a6218db026afd9472e1480241e5726b9def90d90ee7be87e1"
+    },
+    "side-a": {
+      "file": "pieces/side-a.png",
+      "size": [
+        142,
+        142
+      ],
+      "paintedColumns": [
+        0,
+        142
+      ],
+      "paintedRows": [
+        9,
+        142
+      ],
+      "sha256": "420806afe05d42dc778a3ba4c84c8813f64af44ac652067f8103ccf69928bd6f",
+      "columnsOfTrail": [
+        56,
+        198
+      ],
+      "rowsOfTrail": [
+        28,
+        170
+      ],
+      "anchor": [
+        0,
+        142
+      ]
+    },
+    "tri-a": {
+      "file": "pieces/tri-a.png",
+      "size": [
+        142,
+        142
+      ],
+      "paintedColumns": [
+        4,
+        142
+      ],
+      "paintedRows": [
+        16,
+        142
+      ],
+      "sha256": "a5ecf13511e034082189df6f4f2703c4ef4cd68b126b1b77e84db7d3c118140c",
+      "columnsOfTrail": [
+        56,
+        198
+      ],
+      "rowsOfTrail": [
+        28,
+        170
+      ],
+      "anchor": [
+        0,
+        142
+      ]
+    },
+    "fan-a": {
+      "file": "pieces/fan-a.png",
+      "size": [
+        61,
+        142
+      ],
+      "paintedColumns": [
+        0,
+        43
+      ],
+      "paintedRows": [
+        16,
+        138
+      ],
+      "sha256": "7b8ab5e02c0d71c136e29b58209573d80a0c3d3d705d6e91921060488940b95b",
+      "columnsOfTrail": [
+        97,
+        158
+      ],
+      "rowsOfTrail": [
+        28,
+        170
+      ],
+      "anchor": [
+        0,
+        142
+      ],
+      "high": 142
+    },
+    "side-a-thin": {
+      "file": "pieces/side-a-thin.png",
+      "size": [
+        36,
+        142
+      ],
+      "paintedColumns": [
+        0,
+        36
+      ],
+      "paintedRows": [
+        16,
+        142
+      ],
+      "sha256": "827d92e729b341344b6418e385c49a4595bebc0fc9ce4b1fe4135dc40e614690",
+      "columnsOfTrail": [
+        109,
+        145
+      ],
+      "rowsOfTrail": [
+        28,
+        170
+      ],
+      "anchor": [
+        0,
+        142
+      ]
+    },
+    "side-a-slim": {
+      "file": "pieces/side-a-slim.png",
+      "size": [
+        18,
+        142
+      ],
+      "paintedColumns": [
+        0,
+        18
+      ],
+      "paintedRows": [
+        16,
+        142
+      ],
+      "sha256": "969f2f91dff64249ab8682830a436cb60579e4e590cdfa7b7222efdc1c1b1b3e",
+      "columnsOfTrail": [
+        118,
+        136
+      ],
+      "rowsOfTrail": [
+        28,
+        170
+      ],
+      "anchor": [
+        0,
+        142
+      ]
+    },
+    "tri-a-thin": {
+      "file": "pieces/tri-a-thin.png",
+      "size": [
+        36,
+        142
+      ],
+      "paintedColumns": [
+        2,
+        36
+      ],
+      "paintedRows": [
+        43,
+        142
+      ],
+      "sha256": "b831ae4881700ab4c2c111164ecd3ec7f13fe968ba595b2003004a79886931b1",
+      "columnsOfTrail": [
+        109,
+        145
+      ],
+      "rowsOfTrail": [
+        28,
+        170
+      ],
+      "anchor": [
+        0,
+        142
+      ]
+    },
+    "fan-a-thin": {
+      "file": "pieces/fan-a-thin.png",
+      "size": [
+        17,
+        142
+      ],
+      "paintedColumns": [
+        0,
+        15
+      ],
+      "paintedRows": [
+        16,
+        123
+      ],
+      "sha256": "439d377cfc3b95a98181663bd6b7f6e9b57b15c108032c9b53bc4409b784463d",
+      "columnsOfTrail": [
+        119,
+        136
+      ],
+      "rowsOfTrail": [
+        28,
+        170
+      ],
+      "anchor": [
+        0,
+        142
+      ],
+      "high": 142
+    },
+    "side-b": {
+      "file": "pieces/side-b.png",
+      "size": [
+        125,
+        125
+      ],
+      "paintedColumns": [
+        0,
+        125
+      ],
+      "paintedRows": [
+        0,
+        125
+      ],
+      "sha256": "1044f51e9cf36c48611443ebb9866117e6324348f0d3d76f318e89576580c099",
+      "columnsOfTrail": [
+        65,
+        190
+      ],
+      "rowsOfTrail": [
+        170,
+        295
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "tri-b": {
+      "file": "pieces/tri-b.png",
+      "size": [
+        125,
+        125
+      ],
+      "paintedColumns": [
+        4,
+        125
+      ],
+      "paintedRows": [
+        0,
+        120
+      ],
+      "sha256": "45b9f9631a29a2c5a32d3cf5ca67f1bc862f2379645f9ae6809400c892e0f0a6",
+      "columnsOfTrail": [
+        65,
+        190
+      ],
+      "rowsOfTrail": [
+        170,
+        295
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "fan-b": {
+      "file": "pieces/fan-b.png",
+      "size": [
+        54,
+        125
+      ],
+      "paintedColumns": [
+        0,
+        49
+      ],
+      "paintedRows": [
+        4,
+        122
+      ],
+      "sha256": "77ff74123808f15147eed37ce4aedbe78ed3e37012e1094318fd0fe1c85df5f6",
+      "columnsOfTrail": [
+        100,
+        154
+      ],
+      "rowsOfTrail": [
+        170,
+        295
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "high": 125
+    },
+    "side-b-thin": {
+      "file": "pieces/side-b-thin.png",
+      "size": [
+        32,
+        125
+      ],
+      "paintedColumns": [
+        0,
+        32
+      ],
+      "paintedRows": [
+        0,
+        122
+      ],
+      "sha256": "a728c1a9d606375c6b015f8838cad7ce7032c4d45407c5eccd77f01c445cdaf2",
+      "columnsOfTrail": [
+        111,
+        143
+      ],
+      "rowsOfTrail": [
+        170,
+        295
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "side-b-slim": {
+      "file": "pieces/side-b-slim.png",
+      "size": [
+        16,
+        125
+      ],
+      "paintedColumns": [
+        0,
+        16
+      ],
+      "paintedRows": [
+        0,
+        119
+      ],
+      "sha256": "60f2aa8ff5b42e65b72b107de7d0f62c9de297f698e5e08d161b1d11c920a103",
+      "columnsOfTrail": [
+        119,
+        135
+      ],
+      "rowsOfTrail": [
+        170,
+        295
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "tri-b-thin": {
+      "file": "pieces/tri-b-thin.png",
+      "size": [
+        32,
+        125
+      ],
+      "paintedColumns": [
+        2,
+        32
+      ],
+      "paintedRows": [
+        0,
+        114
+      ],
+      "sha256": "1ed2f1dd7b7ec060f2c55a7cf15226f1a226eabe827d868c9454a44fc397b72f",
+      "columnsOfTrail": [
+        111,
+        143
+      ],
+      "rowsOfTrail": [
+        170,
+        295
+      ],
+      "anchor": [
+        0,
+        0
+      ]
+    },
+    "fan-b-thin": {
+      "file": "pieces/fan-b-thin.png",
+      "size": [
+        15,
+        125
+      ],
+      "paintedColumns": [
+        0,
+        14
+      ],
+      "paintedRows": [
+        19,
+        118
+      ],
+      "sha256": "3d679aed07eb0ad05d0ab20f19fc73053520480aed3809edc6ee430f724a79b8",
+      "columnsOfTrail": [
+        120,
+        135
+      ],
+      "rowsOfTrail": [
+        170,
+        295
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "high": 125
+    }
+  },
+  "softAndMendAreNoMoreThanTheTrail": true,
+  "mendLowered": {
+    "rounds": 6,
+    "mend-a": {
+      "px": 386,
+      "most": 16,
+      "share": 0.0008
+    },
+    "mend-b": {
+      "px": 448,
+      "most": 24,
+      "share": 0.0008
+    }
+  },
+  "overOnThePack255ths": 1,
+  "box": [
+    0,
+    28,
+    255,
+    295
+  ],
+  "keptForTheBox": [
+    {
+      "px": [
+        10,
+        28
+      ],
+      "trail": 77,
+      "softA": [
+        77,
+        76
+      ],
+      "softB": [
+        0,
+        2
+      ]
+    },
+    {
+      "px": [
+        178,
+        294
+      ],
+      "trail": 174,
+      "softA": [
+        0,
+        2
+      ],
+      "softB": [
+        174,
+        173
+      ]
+    },
+    {
+      "px": [
+        0,
+        40
+      ],
+      "trail": 255,
+      "softA": [
+        255,
+        254
+      ],
+      "softB": [
+        0,
+        2
+      ]
+    },
+    {
+      "px": [
+        254,
+        113
+      ],
+      "trail": 255,
+      "softA": [
+        0,
+        2
+      ],
+      "softB": [
+        255,
+        254
+      ]
+    }
+  ],
+  "softKeeps": {
+    "soft-a": 0.8203,
+    "soft-b": 0.8061,
+    "soft-ab": 0.6265
+  },
+  "thinBy": 4,
+  "slimBy": 8,
+  "triZeroPx": 2.5,
+  "triRampPx": 2.0,
+  "fanFadePx": 2.0,
+  "fanTipPx": 2.0,
+  "topOfATurnsPiece": 240
+}

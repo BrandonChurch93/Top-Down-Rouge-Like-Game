@@ -184,14 +184,14 @@ describe('Twin Charge (card B4)', () => {
     const length = n('breaker.charge.length_L');
     expect(h.phase).toBe('tell');
     // The lane is the card's rectangle, from the Ogre's front (the ruling BUILD-36); the shape it is told by
-    // lies in it, its two round ends drawn in by its half width (lane.ts, a STAND-IN).
+    // is that rectangle, the contract's box (lane.ts, laneTold; the row O779).
     const lane = laneOf(h);
     const want = { x0: from.x + hurt, y0: from.y, x1: from.x + hurt + length, y1: from.y, r: hurt };
     for (const k of ['x0', 'y0', 'x1', 'y1', 'r'] as const) expect(lane[k]).toBeCloseTo(want[k]);
-    expect(h.shape.kind).toBe('capsule');
-    if (h.shape.kind !== 'capsule') return;
-    const drawn = { x0: want.x0 + hurt, y0: want.y0, x1: want.x1 - hurt, y1: want.y1, r: hurt };
-    for (const k of ['x0', 'y0', 'x1', 'y1', 'r'] as const) expect(h.shape[k]).toBeCloseTo(drawn[k]);
+    expect(h.shape.kind).toBe('box');
+    if (h.shape.kind !== 'box') return;
+    const drawn = { x: (want.x0 + want.x1) / 2, y: (want.y0 + want.y1) / 2, hx: (want.x1 - want.x0) / 2, hy: (want.y1 - want.y0) / 2, w: hurt };
+    for (const k of ['x', 'y', 'hx', 'hy', 'w'] as const) expect(h.shape[k]).toBeCloseTo(drawn[k]);
     // The first loop of the fight tells longer (l.146); never shorter than B1's tell (l.292).
     const tell = n('breaker.twin.tell_s') + n('boss_first_loop_extra_tell_s');
     expect(h.liveAt - f.state.clock.tick).toBe(f.ctx.ticks(tell));

@@ -1,0 +1,708 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_motion_wear.py sheet",
+ "tree": "cfa9d764721e3490f8f7a2ba2d5199f4dd5e731a",
+ "the_stills_tree": "cfa9d764721e3490f8f7a2ba2d5199f4dd5e731a",
+ "main": "main 57b00891",
+ "the_datas_start_of_the_view": 0.75,
+ "seed": 20261202,
+ "the_pieces_in_use_bounded_sha256": {
+  "wear_a": "02be83fbd86e9b12962985d0a6a639344bc75486e0d0f42988b54fe11bf2f995",
+  "wear_b": "dc30bb0cfbc3a97ede84aea181108f1ec125c3f55569025b1f15de7af72270a8",
+  "wear_c": "f4720029a62e6f6058e1ba0a90544b9fcf767a350b7042537fa4bc34bfd9619f",
+  "wear_d": "041addf5214606f608784db8ab6bd042293defb287a1554e74fb05db51b4dc2a",
+  "wear_e": "44eb9a16750c3bfe32d20606df72c63c47d36cf2f20b2b8a857df79dbd79427c"
+ },
+ "the_mild_pieces_as_they_were_sha256": {
+  "wear_a": "d5cb16560892010ee596f160398ea76af109bdf4fe9f46e5ebbffadaefd9de9f",
+  "wear_b": "119c97f738dca920297ff8d93065e0d2e38f0fd395d66abe5a821f6b25db0233",
+  "wear_c": "e6b702313708dded30cde0aa399ed4dede25652a691a700ad28262ec8312c657",
+  "wear_d": "a85652b449ebf69eb459ebe5072847292f27a3e3c65974d70730fbc7340f7c81",
+  "wear_e": "0442a7b3a5d7da0f0062061b2e19eaccd0b82dfaf4f74eabaf50a53973ab32ea"
+ },
+ "the_step": {
+  "blur_px": 1.2,
+  "times": 0.9,
+  "dark_reach_px": 1
+ },
+ "only_the_five_pieces_of_wear_differ_the_tile_is_the_bounded_one_in_both_runs": true,
+ "views": {
+  "whole": {
+   "ipad": {
+    "px_a_L": 98.534,
+    "ticks": [
+     60,
+     61,
+     62,
+     63,
+     64,
+     65
+    ],
+    "the_view_moves_a_step_px": [
+     [
+      0.0,
+      -6.582
+     ],
+     [
+      0.0,
+      -6.581
+     ],
+     [
+      0.0,
+      -6.58
+     ],
+     [
+      0.0,
+      -6.579
+     ],
+     [
+      0.0,
+      -6.578
+     ]
+    ],
+    "the_box_at_the_first_step": [
+     220,
+     1140,
+     680,
+     1440
+    ],
+    "px_of_the_box": 138000,
+    "worn_px_of_the_followed_ground": 52934,
+    "px_of_the_box_that_differ_each_step": [
+     32470,
+     32541,
+     32517,
+     32659,
+     32582,
+     32736
+    ],
+    "mean_step_on_the_worn_px": {
+     "mild": 7.604,
+     "bound": 7.228,
+     "bound_times_mild": 0.951
+    },
+    "mean_change_of_a_worn_px_between_two_steps": {
+     "mild_each_pair": [
+      3.882,
+      5.12,
+      3.662,
+      4.959,
+      3.671
+     ],
+     "bound_each_pair": [
+      3.614,
+      4.759,
+      3.392,
+      4.621,
+      3.428
+     ],
+     "mild": 4.259,
+     "bound": 3.963,
+     "bound_times_mild": 0.931
+    },
+    "mean_change_of_a_px_of_the_whole_box": {
+     "mild": 4.395,
+     "bound": 4.282
+    },
+    "spread_of_a_worn_px_over_all_steps": {
+     "mild": 2.279,
+     "bound": 2.121
+    },
+    "cuts": {
+     "mild": [
+      {
+       "file": "out/work/floors/mw2-kept/mild-whole-ipad-step1.png",
+       "sha256": "19d5e0ba88c5cc18e20d81a87834c70a5d9f462f4a0d15bc4dba0004b86ced38",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-whole-ipad-step2.png",
+       "sha256": "b273fd7f769ecdcab452b3c56e4c2f0bf4ff2db325603a8df95d7c83b11983f9",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-whole-ipad-step3.png",
+       "sha256": "c5fcd544573ec5e01f710dbd697c96d61cef4ad86679e072ed31da7a67a759c0",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-whole-ipad-step4.png",
+       "sha256": "3abc052e7057e4909e5c970b047a1bbcfb26c8aedba847705eb3631f38de3d8c",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-whole-ipad-step5.png",
+       "sha256": "9ce1c0f3b8aa9a14c2c38fa163aa1f901d594dd5ae0c52b08b378945012cb1df",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-whole-ipad-step6.png",
+       "sha256": "3b00de84a10cf0c064ef66a8fb10159907f23eefe1f11be0ea5157384d654a0e",
+       "step": 6,
+       "tick": 65
+      }
+     ],
+     "bound": [
+      {
+       "file": "out/work/floors/mw2-kept/bound-whole-ipad-step1.png",
+       "sha256": "d0f1ccec5475d3272548a8c8ece3ec952446ccc836faf40f7b1a9d6812c4fbde",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-whole-ipad-step2.png",
+       "sha256": "0a30788a8e3cb8898eb5e23cc2baf523823d9e48c8f615fcdd576c41e9f7881b",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-whole-ipad-step3.png",
+       "sha256": "03998fb12f889c05177bc28b6efd08e157b7e6bc48df70f71c57e2860f2e9d30",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-whole-ipad-step4.png",
+       "sha256": "96980a07aa584952a1c316cf160e9bf8ea3c941a8443e74f8f354c4ba478bb6a",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-whole-ipad-step5.png",
+       "sha256": "b10700eccfcaef94eb06e689e2b2dd73bd5bf404c015dddd229acff9e32bdce3",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-whole-ipad-step6.png",
+       "sha256": "a0200845910cafc838cd86e394f4dbb521745478c2a5ae344c7a02f9d7057b36",
+       "step": 6,
+       "tick": 65
+      }
+     ]
+    },
+    "the_worn_px": {
+     "file": "out/work/floors/mw2-kept/worn-whole-ipad.png",
+     "sha256": "dcd65834b09f98904ea6c0f89a57571cc9e5db241a713b028c4c6616109b43f1"
+    }
+   },
+   "phoneSideways": {
+    "px_a_L": 96.442,
+    "ticks": [
+     60,
+     61,
+     62,
+     63,
+     64,
+     65
+    ],
+    "the_view_moves_a_step_px": [
+     [
+      0.0,
+      -6.442
+     ],
+     [
+      0.0,
+      -6.441
+     ],
+     [
+      0.0,
+      -6.44
+     ],
+     [
+      0.0,
+      -6.439
+     ],
+     [
+      0.0,
+      -6.438
+     ]
+    ],
+    "the_box_at_the_first_step": [
+     1520,
+     600,
+     1980,
+     900
+    ],
+    "px_of_the_box": 138000,
+    "worn_px_of_the_followed_ground": 51623,
+    "px_of_the_box_that_differ_each_step": [
+     31974,
+     32204,
+     32060,
+     32035,
+     31947,
+     32071
+    ],
+    "mean_step_on_the_worn_px": {
+     "mild": 7.729,
+     "bound": 7.369,
+     "bound_times_mild": 0.953
+    },
+    "mean_change_of_a_worn_px_between_two_steps": {
+     "mild_each_pair": [
+      3.889,
+      4.892,
+      3.891,
+      4.897,
+      3.89
+     ],
+     "bound_each_pair": [
+      3.656,
+      4.601,
+      3.656,
+      4.607,
+      3.656
+     ],
+     "mild": 4.292,
+     "bound": 4.035,
+     "bound_times_mild": 0.94
+    },
+    "mean_change_of_a_px_of_the_whole_box": {
+     "mild": 4.688,
+     "bound": 4.592
+    },
+    "spread_of_a_worn_px_over_all_steps": {
+     "mild": 2.195,
+     "bound": 2.064
+    },
+    "cuts": {
+     "mild": [
+      {
+       "file": "out/work/floors/mw2-kept/mild-whole-phoneSideways-step1.png",
+       "sha256": "5cd9f34c882d2ae784abc46d847c11d6920cd7e8a885872716579538d2987986",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-whole-phoneSideways-step2.png",
+       "sha256": "f6b496204c079b7e867239068b9372bf6e093e8d373e0cfa87119ec124f4f881",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-whole-phoneSideways-step3.png",
+       "sha256": "56c9c8cefebf96fb4c6680f33c816b691f6d4d7d0dbd49e07a36c5e893368f01",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-whole-phoneSideways-step4.png",
+       "sha256": "49dadffa24858df4807252c801380a08234c1cfa3eb8612cb65b78ce29221db3",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-whole-phoneSideways-step5.png",
+       "sha256": "a99ab9617fd2f597d6af87b9ab84136c9cfa6490a8b5ab20afb218f1c729003e",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-whole-phoneSideways-step6.png",
+       "sha256": "70dbcfaf1a1ea368a35530eb437e994f45cc10263fdc0fd0a983fcfce0bffa8a",
+       "step": 6,
+       "tick": 65
+      }
+     ],
+     "bound": [
+      {
+       "file": "out/work/floors/mw2-kept/bound-whole-phoneSideways-step1.png",
+       "sha256": "15d5c71ce37ab4832c65d46eb570b4c6d3fd285d25ea048b50c5fa5ecdeb9832",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-whole-phoneSideways-step2.png",
+       "sha256": "f843b3185bb3ce5a90dfe170b2891bf376b11012c1f4fa883514d71f368a6c1b",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-whole-phoneSideways-step3.png",
+       "sha256": "6be0322cc29f5c0035d9f778fbf5e9d087d0ad916d3c523325794468c7bce38d",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-whole-phoneSideways-step4.png",
+       "sha256": "65eccfe84a099def956f538d317cf7a374d1ed1498e57110c49157e41a637d18",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-whole-phoneSideways-step5.png",
+       "sha256": "78db8e91684ed707bccafe429ae254f72527c7b42fb003d2f045c59734e191b0",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-whole-phoneSideways-step6.png",
+       "sha256": "179b7e8a90169355bc67853e0774d6ebca89edc140307b3ab3c7b00fcdd1ce3f",
+       "step": 6,
+       "tick": 65
+      }
+     ]
+    },
+    "the_worn_px": {
+     "file": "out/work/floors/mw2-kept/worn-whole-phoneSideways.png",
+     "sha256": "16ad21a6eac6e129f3df50e534dcd05060271809e75df387f3ab2c47e704213c"
+    }
+   }
+  },
+  "closer": {
+   "ipad": {
+    "px_a_L": 131.379,
+    "ticks": [
+     60,
+     61,
+     62,
+     63,
+     64,
+     65
+    ],
+    "the_view_moves_a_step_px": [
+     [
+      0.0,
+      -8.762
+     ],
+     [
+      0.0,
+      -8.762
+     ],
+     [
+      0.0,
+      -8.761
+     ],
+     [
+      0.0,
+      -8.761
+     ],
+     [
+      0.0,
+      -8.761
+     ]
+    ],
+    "the_box_at_the_first_step": [
+     1380,
+     860,
+     1840,
+     1160
+    ],
+    "px_of_the_box": 138000,
+    "worn_px_of_the_followed_ground": 59842,
+    "px_of_the_box_that_differ_each_step": [
+     39163,
+     39214,
+     39311,
+     39009,
+     39350,
+     39151
+    ],
+    "mean_step_on_the_worn_px": {
+     "mild": 6.147,
+     "bound": 5.825,
+     "bound_times_mild": 0.948
+    },
+    "mean_change_of_a_worn_px_between_two_steps": {
+     "mild_each_pair": [
+      1.753,
+      1.419,
+      4.913,
+      1.75,
+      1.683
+     ],
+     "bound_each_pair": [
+      1.644,
+      1.307,
+      4.598,
+      1.639,
+      1.58
+     ],
+     "mild": 2.304,
+     "bound": 2.154,
+     "bound_times_mild": 0.935
+    },
+    "mean_change_of_a_px_of_the_whole_box": {
+     "mild": 2.507,
+     "bound": 2.442
+    },
+    "spread_of_a_worn_px_over_all_steps": {
+     "mild": 1.679,
+     "bound": 1.572
+    },
+    "cuts": {
+     "mild": [
+      {
+       "file": "out/work/floors/mw2-kept/mild-closer-ipad-step1.png",
+       "sha256": "5370bd63b89430b7968f4e629b072bb6f855c833c6952ea471b7eced7cba73c6",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-closer-ipad-step2.png",
+       "sha256": "f7bb426c70f446162cb7b9e63bdf88daeb8081494a642d7a14e965a0d69fbb31",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-closer-ipad-step3.png",
+       "sha256": "e2218e33d09d56e19832f65eeb85ea4de7ef54cb3b263bc3209fd6a7de5a7971",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-closer-ipad-step4.png",
+       "sha256": "8431e86e994cab655c69daf6c7ec681207952993cd7016b1d98f501d52cdbaf2",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-closer-ipad-step5.png",
+       "sha256": "fbe6528e1d32ffc41a363bf9b55276e78fab17af18d500e0c1480c49e44270b0",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-closer-ipad-step6.png",
+       "sha256": "a87bb3024f1777739ca5a842613c8baf4e360e807f0c4dc5666d1012596180c0",
+       "step": 6,
+       "tick": 65
+      }
+     ],
+     "bound": [
+      {
+       "file": "out/work/floors/mw2-kept/bound-closer-ipad-step1.png",
+       "sha256": "4259d03eef86ecb387dd05ee945b17743dc86f43e9786ac25b4fb7c10c372c93",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-closer-ipad-step2.png",
+       "sha256": "94e25e4e230859b419c0a7bf1f8a1b754260083b6b6f06140089a1719d3124c3",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-closer-ipad-step3.png",
+       "sha256": "3a3ea9093cc5587284696776522cbfd94da5158911df6d199589754e46b947ba",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-closer-ipad-step4.png",
+       "sha256": "0f34983e17f4493bac022c7fd036db8bd6750cc189629cc1df540987d7293b76",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-closer-ipad-step5.png",
+       "sha256": "b56e676b01621e78b2552ac9c4e7dc7a32ade1a8c8b333a4bf5ce957165cd806",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-closer-ipad-step6.png",
+       "sha256": "19f97d3620b662f2e7da01171b383340d7c0cada26a8f44f15efe757ee5073c9",
+       "step": 6,
+       "tick": 65
+      }
+     ]
+    },
+    "the_worn_px": {
+     "file": "out/work/floors/mw2-kept/worn-closer-ipad.png",
+     "sha256": "73d84d6f3f53e70429f887cba329deeb30f4708ae169eacd74c2dcecb67a1487"
+    }
+   },
+   "phoneSideways": {
+    "px_a_L": 128.589,
+    "ticks": [
+     60,
+     61,
+     62,
+     63,
+     64,
+     65
+    ],
+    "the_view_moves_a_step_px": [
+     [
+      0.0,
+      -8.576
+     ],
+     [
+      0.0,
+      -8.575
+     ],
+     [
+      0.0,
+      -8.575
+     ],
+     [
+      0.0,
+      -8.575
+     ],
+     [
+      0.0,
+      -8.575
+     ]
+    ],
+    "the_box_at_the_first_step": [
+     1640,
+     660,
+     2100,
+     960
+    ],
+    "px_of_the_box": 138000,
+    "worn_px_of_the_followed_ground": 60232,
+    "px_of_the_box_that_differ_each_step": [
+     39064,
+     38971,
+     39067,
+     39066,
+     39016,
+     39033
+    ],
+    "mean_step_on_the_worn_px": {
+     "mild": 6.055,
+     "bound": 5.718,
+     "bound_times_mild": 0.944
+    },
+    "mean_change_of_a_worn_px_between_two_steps": {
+     "mild_each_pair": [
+      2.916,
+      3.8,
+      2.841,
+      3.915,
+      2.959
+     ],
+     "bound_each_pair": [
+      2.725,
+      3.548,
+      2.642,
+      3.651,
+      2.758
+     ],
+     "mild": 3.286,
+     "bound": 3.065,
+     "bound_times_mild": 0.933
+    },
+    "mean_change_of_a_px_of_the_whole_box": {
+     "mild": 3.562,
+     "bound": 3.465
+    },
+    "spread_of_a_worn_px_over_all_steps": {
+     "mild": 1.725,
+     "bound": 1.611
+    },
+    "cuts": {
+     "mild": [
+      {
+       "file": "out/work/floors/mw2-kept/mild-closer-phoneSideways-step1.png",
+       "sha256": "2dab8279364e20ee8c331b076bb34352db16306fe9f7737d3b4e0d8bdd83b72b",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-closer-phoneSideways-step2.png",
+       "sha256": "37062fc107df27401e28ef69a5e99a841868d5f9cdd1c37b6891114966d94191",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-closer-phoneSideways-step3.png",
+       "sha256": "b4b5aa04084c8dc8f0ea7d69fa28ccd6b2e0d9401aeb223bcf07f438b7f03746",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-closer-phoneSideways-step4.png",
+       "sha256": "3304c044f936bda3855f1205a9315bbb81481c43359ebac919f4ee5bcbb76e72",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-closer-phoneSideways-step5.png",
+       "sha256": "32dc4859a2af94a97c06149d11031ecc6654e5047792eedf26cba26ef9859e13",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/mw2-kept/mild-closer-phoneSideways-step6.png",
+       "sha256": "129721d38f9eff065721b9033625c692df0e7759bc4658978cda0060e4626341",
+       "step": 6,
+       "tick": 65
+      }
+     ],
+     "bound": [
+      {
+       "file": "out/work/floors/mw2-kept/bound-closer-phoneSideways-step1.png",
+       "sha256": "3362666750bb2d1a591a89e15056eab532c5708a323f2f3421f21b09ee40d2cd",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-closer-phoneSideways-step2.png",
+       "sha256": "e975c46fcf5232331e7102f4570c9d7910470c6a91f0cb0b9a45abc5f8915bd5",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-closer-phoneSideways-step3.png",
+       "sha256": "2ae1a8fd5fac7f79af6fdb1e19b8d656decacba4f4da7ddcb29358e6c51fad46",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-closer-phoneSideways-step4.png",
+       "sha256": "50705387e4dd3f4245466e93ea9625fbc1b271e010c8126d4eb064dd2f0408da",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-closer-phoneSideways-step5.png",
+       "sha256": "db49f31c1b71bcb245c14c08f7507bccd8ba57a168d8cb2ceb7c9e34aad64609",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/mw2-kept/bound-closer-phoneSideways-step6.png",
+       "sha256": "6c9b1f7c63b529f97c35f68f6e94b6769901c582c78f95704d9fcee269a65cf0",
+       "step": 6,
+       "tick": 65
+      }
+     ]
+    },
+    "the_worn_px": {
+     "file": "out/work/floors/mw2-kept/worn-closer-phoneSideways.png",
+     "sha256": "a03672af6f1c85fac81e22a7f422471c7fb1e397d3ebe790adc0c41684bba1f6"
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The worn earth with the bounded step of sharpening while the view moves, beside the mild step as it was, LA1.3, step by step, the other two windows, page 1 of 2, the iPad, main 57b00891 - 990x5833.jpg",
+   "bytes": 2054935,
+   "quality": 92,
+   "size": [
+    990,
+    5833
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The worn earth with the bounded step of sharpening while the view moves, beside the mild step as it was, LA1.3, step by step, the other two windows, page 2 of 2, the sideways phone, main 57b00891 - 990x5881.jpg",
+   "bytes": 2098847,
+   "quality": 92,
+   "size": [
+    990,
+    5881
+   ]
+  }
+ ],
+ "fault": "A sheet of stills is not motion: a shimmer only a moving eye meets stays UNKNOWN until Brandon rides it. The measure is of the worn px the bound changed, not of every px of worn earth, and the box holds grass, paving and stones besides. The worn earth is still soft beside the grass at the closer start (it is painted coarser than it is drawn there), with the bound a little more so than with the mild step. One ride, six steps, straight up the screen; no turn, no slow glide. Drawn by the machine's software, not by a device's chip. The 300 percent panels are a little narrower than the others, and the picture of the worn px stands alone in its row.",
+ "seen": "My own reading, not a ruling. As on the first sheet: the two rows read alike at true size at both views in both windows; at 300 percent the bounded earth has a little less dark grain and no new speck; the pictures of the change light up at the same places, the bounded one a little more faintly. By the measure a worn px changes between two steps with the bound a little less than with the mild step in every pair. So what the first sheet says holds in all four windows."
+}

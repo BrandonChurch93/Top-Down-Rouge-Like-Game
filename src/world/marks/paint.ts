@@ -17,7 +17,7 @@ import { RING_GATE } from '../floors/look';
 import { healthHalfWideL } from './field';
 import { boxFade } from './box-fade';
 import { fadedLine, recorded, type Ground } from './edge-fade';
-import { allOf, bandsOf, boxHole, cutParts, cutSink, cutting, equalSided, holeOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
+import { allOf, bandsOf, boxHole, cutParts, cutSink, cutting, equalSided, holeOf, keepOf, lessOf, right, sideLines, sidesOf, type Cutter } from './hole';
 import type { MarkKind } from './seam';
 import { laneChevrons, type ChevronAsk } from './chevrons';
 import { laneTrack } from './track';
@@ -33,7 +33,7 @@ import { beamFront, beamHolds, beamPad, beamPart, beamStrike, sweepAsk, sweepFro
 import { gust } from './gust';
 import { grain, trail } from './trail';
 import { wallsOf } from './wall-cut';
-import { arcLine, fill, kite, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Bands, type Card, type Lay } from './shapes';
+import { arcLine, arcOff, fill, gapNear, gapReach, gapTurn, holeGap, kite, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Bands, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
 const HALF = Math.PI / 2;
@@ -1131,15 +1131,39 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   // to the grown apex, a kite. Where the head stands short of the grown apex the notch is closed as far as the
   // head stands, and the fill is the whole circle: the notch's own fan beside the card's. From the grown apex
   // on, the kite whole, as `fill` lays it, so the strike's fill finds it where it lies.
-  const notch = build === 'closing' && from === 0 && under > 0 ? Math.PI - card.half : 0;
+  // A closing wedge with a hole (shapes.ts, holeGap; the keeper's row O2707): its gap is no notch from the
+  // apex: it is shut about the hole's two corners. Its pieces short of where the sides' strips are whole
+  // (gapNear) are laid as far as the head stands: whole, the strike's own pieces, once the head has passed
+  // them all; before that the part of them inside the head's circle, whose round is straight pieces that
+  // lie off it by no more than a cut's round rim may (numbers.ts, STRIP.rimOff): under the head's line.
+  const gap = card.kind === 'wedge' && build === 'closing' ? holeGap(card, under) : null;
+  if (gap && card.kind === 'wedge') {
+    if (r >= gapReach(card, under, gap)) gapNear(core, card, under, gap);
+    else {
+      const tol = Math.min(w.pale * STRIP.rimOff, r / 2);
+      const step = 2 * Math.acos(1 - tol / r);
+      const count = Math.max(1, Math.ceil((2 * gap.b) / step));
+      const lines: [number, number, number][] = [];
+      for (let k = 0; k < count; k++) {
+        const a = card.dir + Math.PI - gap.b + ((k + 0.5) * 2 * gap.b) / count;
+        lines.push([Math.cos(a), Math.sin(a), Math.cos(a) * card.x + Math.sin(a) * card.y + r * Math.cos(gap.b / count)]);
+      }
+      gapNear(layer(cutSink(sink, keepOf(lines), tol), n.palette.core, n.coreStrength), card, under, gap);
+    }
+  }
+  const notch = build === 'closing' && !gap && from === 0 && under > 0 ? Math.PI - card.half : 0;
   const shut = notch > 0 && r * Math.sin(notch) < under;
   if (shut) core('sector', card.x, card.y, r, r, card.dir + Math.PI, notch, 0);
   else if (notch > 0) kite(core, card.x, card.y, card.dir, notch, under);
-  roundGlow(card, r, from, !shut, sink, n, w);
+  // Over such a gap the brightening is whole rings where the gap is shut: from where the two corners' rounds
+  // meet toward the point (the point itself where the growth shuts the hole) to where they, or the two
+  // sides' strips, part again.
+  const foot = gap && card.kind === 'wedge' ? card.hole * Math.cos(gap.b) : 0;
+  roundGlow(card, r, from, !shut, sink, n, w, gap ? [Math.max(0, foot - gap.deep), gap.meets ? under / Math.sin(gap.b) : foot + gap.deep] : null);
   // The part of each grown side the fill has reached: a box that ends inside the fill's circle; and the two
   // round corners a side ends with (shapes.ts, fill): at the hole, where the cone has one, and beyond the rim.
   const reach = Math.min(card.r, Math.sqrt(Math.max(0, r * r - under * under)));
-  const start = build === 'band' ? card.hole : under / Math.tan(Math.PI - card.half);
+  const start = build === 'band' ? card.hole : gap ? gap.from : under / Math.tan(Math.PI - card.half);
   if (under > 0 && card.r > start) {
     // One box's end stands bare behind the head's line where the head is near the middle: there a side is
     // laid in strips along it, every strip as long as the fill's circle lets it be and so broad that its
@@ -1147,7 +1171,10 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     // deep). One strip is the one box. Where a strip ends on a round corner the head has not passed whole,
     // it ends inside the round, and the strips are so many that their steps lie under the inner half of the
     // mark's own pale edge line (edgeLines), which is laid over them.
-    const hide = line + w.surround;
+    // What the line hides is reckoned AS THE LINE IS LAID: its dark is straight pieces whose ends stand off
+    // the circle (shapes.ts, arcOff), so toward a piece's ends the dark's inner edge lies farther out than the
+    // true circle's, and a strip's end as deep as the true circle allows stood bare there (O2708's find).
+    const hide = Math.max(0, line + w.surround - arcOff(r - line / 2, around));
     const room = r > hide ? r * r - (r - hide) * (r - hide) : r * r;
     const byHead = Math.min(END_SLICES, Math.max(1, Math.ceil((under * under) / room)));
     const lap = Math.min(under, line / 2);
@@ -1164,8 +1191,9 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     const rimOn = r > card.r;
     const rimWhole = r >= card.r + under;
     // Beside a closed notch the sides begin where the head has passed the grown apex (the kite above).
-    const sides = build === 'band' || reach > start;
-    const strips = build === 'band' || notch > 0 ? byHead : 1;
+    // Beside such a gap they begin with the head, strip by strip: its pieces short of them are laid above.
+    const sides = build === 'band' || gap !== null || reach > start;
+    const strips = build === 'band' || notch > 0 || gap ? byHead : 1;
     for (const side of [-1, 1] as const) {
       const e = card.dir + side * card.half;
       const ux = Math.cos(e);
@@ -1210,7 +1238,10 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   if (short > 0) wide = Math.min(wide, Math.sqrt(Math.max(0, under * under - short * short)));
   // A notch that is closed where the line stands, however near the apex: the line runs the whole circle.
   const more = wide > 0 && mid > wide ? Math.asin(wide / mid) : notch > 0 && wide > 0 ? Math.PI : 0;
-  const half = Math.min(Math.PI, card.half + more);
+  // Over such a gap: as far round as the shape reaches where the line's two edges and its middle stand, and
+  // the whole circle where the gap is shut at all three.
+  const turn = gap ? Math.min(gapTurn(card, under, mid - around / 2), gapTurn(card, under, mid), gapTurn(card, under, mid + around / 2)) : 0;
+  const half = gap ? (turn >= gap.b ? Math.PI : card.half + turn) : Math.min(Math.PI, card.half + more);
   arcLine(dark, card.x, card.y, mid, card.dir - half, card.dir + half, around);
   arcLine(pale, card.x, card.y, mid, card.dir - half, card.dir + half, line);
 }
@@ -1220,8 +1251,9 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
  * line, side by side and never one on another, whose strength rises evenly to `glowMost` at the head. Every
  * ring's inner radius is one fixed share of its outer and the next ring starts there, so the rings of every
  * mark at every tick are one made shape. A ring that would reach into the hole is left out.
+ * Beside a wedge's grown sides there is none, but across a gap that is painted shut (`wedge` false; `shut`).
  */
-function roundGlow(card: Exclude<Card, { kind: 'lane' }>, r: number, from: number, wedge: boolean, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+function roundGlow(card: Exclude<Card, { kind: 'lane' }>, r: number, from: number, wedge: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, shut: readonly [number, number] | null = null): void {
   if (!(n.glowMost > 0)) return;
   let outer = r - w.pale - w.surround;
   const inner = share(Math.pow(1 - n.glowShare, 1 / GLOW_STEPS));
@@ -1229,7 +1261,8 @@ function roundGlow(card: Exclude<Card, { kind: 'lane' }>, r: number, from: numbe
   for (let i = 0; i < GLOW_STEPS; i++) {
     if (!(outer * inner >= from) || !(outer > 0)) return;
     const lay = layer(sink, n.palette.bright, (n.glowMost * (GLOW_STEPS - i)) / GLOW_STEPS);
-    if (wedge && card.kind === 'wedge') lay('sector', card.x, card.y, outer, outer, card.dir, card.half, inner);
+    // `shut`: a wedge's gap is painted shut between these two radii: a ring that lies between them is whole.
+    if (wedge && card.kind === 'wedge' && !(shut && outer * inner >= shut[0] && outer <= shut[1])) lay('sector', card.x, card.y, outer, outer, card.dir, card.half, inner);
     else lay('annulus', card.x, card.y, outer, outer, 0, inner);
     outer *= inner;
   }

@@ -34,6 +34,7 @@
 // 3. A RIDE WHOSE LAYOUTS DO NOT COME AT ITS PRESS does not begin: the page answers the core as for a land
 //    that did not load (src/app/game.ts `asksLand`; the plate's words: "This land could not be loaded. Nothing
 //    is lost.").
+import { HAND_ROOM_FORMS, handRoomPct } from '../ui/binders/first-hand-lesson';
 import { CHEST_SOURCE, CHEVRON_SOURCE } from '../ui/edge-marker';
 import { RUN_SCREENS } from '../ui/flow';
 import { PLATE_FORM } from '../ui/land-refused';
@@ -65,6 +66,22 @@ export function rideForms(family: Family, textPct: number): readonly (readonly [
 }
 /** The lists made, by family and Text size: the files of the built game do not change while the page stands. */
 const lists = new Map<string, readonly (readonly [string, string])[]>();
+/**
+ * THE ROOM OF TEXT 100 (row O2673; PICK H6 of src/ui/binders/first-hand-lesson.ts, the owner's word of Dec 10,
+ * 2026, 11:09 AM MT: "the page holds teach_first_hand_* and teach_second_hand_* of Text 100 beside its own
+ * size's"): the layouts a ride holds beside those of its own Text size, each as [id, moment], all of the Text
+ * size `handRoomPct()`. None where the ride's own size is that size (they are among `rideForms` already), and
+ * none that the family does not carry.
+ */
+export function roomForms(family: Family, textPct: number): readonly (readonly [string, string])[] {
+  const first = handRoomPct();
+  if (textPct === first) return [];
+  const carried = rideForms(family, first);
+  return HAND_ROOM_FORMS.filter(([id, moment]) => carried.some(([i, m]) => i === id && m === moment));
+}
+/** Everything a ride holds for a family at a Text size, each as [id, moment, Text size]: its own size's, then the room's. */
+const heldForms = (family: Family, textPct: number): readonly (readonly [string, string, number])[] =>
+  [...rideForms(family, textPct).map(([id, moment]) => [id, moment, textPct] as const), ...roomForms(family, textPct).map(([id, moment]) => [id, moment, handRoomPct()] as const)];
 
 /** PICK 1: the pictures waited after a first failure, and the most waited after any. */
 export const FIRST_WAIT = 30;
@@ -102,6 +119,17 @@ export interface Forms {
   tally(family: Family, textPct: number): { asked: number; come: number };
   /** A picture of the page has passed: the clocks of the files that did not come run. */
   picture(): void;
+  /**
+   * A layout DID NOT COME (row O1494 (C)): it is not held, it is not on its way, and its last asking failed, so it
+   * waits on its clock. False for a layout never asked for, one on its way, and one held.
+   */
+  owed(id: string, moment: string, family: Family, textPct: number): boolean;
+  /**
+   * A PRESS OF THE PLAYER ASKS AGAIN (row O1494 (C); the plate's TRY AGAIN): the clocks of the files that did not
+   * come are not waited for, so each is asked for at its next asking. Their count of failures stays: one that
+   * fails again waits twice as long, as before. Nothing is asked here, and nothing on its way is touched.
+   */
+  again(): void;
 }
 
 interface Ask { coming: Promise<boolean> | null; tries: number; left: number }
@@ -144,7 +172,7 @@ export function formsOf(given: Partial<FormsIo> = {}): Forms {
       return false;
     };
     let coming = read(TABLE, tableHeld);
-    for (const [id, moment] of rideForms(family, textPct)) coming = read(layoutPath(id, moment, family, textPct), io.loaded(id, moment, family, textPct) !== null) || coming;
+    for (const [id, moment, pct] of heldForms(family, textPct)) coming = read(layoutPath(id, moment, family, pct), io.loaded(id, moment, family, pct) !== null) || coming;
     return coming ? 'coming' : owed ? 'owed' : 'held';
   }
 
@@ -156,9 +184,9 @@ export function formsOf(given: Partial<FormsIo> = {}): Forms {
     },
     hold(family, textPct, now = false) {
       const coming: Promise<boolean>[] = [];
-      for (const [id, moment] of rideForms(family, textPct)) {
-        if (io.loaded(id, moment, family, textPct) !== null) continue;
-        const one = askForm(id, moment, family, textPct, now);
+      for (const [id, moment, pct] of heldForms(family, textPct)) {
+        if (io.loaded(id, moment, family, pct) !== null) continue;
+        const one = askForm(id, moment, family, pct, now);
         if (one !== null) coming.push(one);
       }
       const table = askTable(now);
@@ -169,12 +197,20 @@ export function formsOf(given: Partial<FormsIo> = {}): Forms {
     },
     state,
     tally(family, textPct) {
-      const forms = rideForms(family, textPct);
-      const held = forms.filter(([id, moment]) => io.loaded(id, moment, family, textPct) !== null).length;
+      const forms = heldForms(family, textPct);
+      const held = forms.filter(([id, moment, pct]) => io.loaded(id, moment, family, pct) !== null).length;
       return { asked: forms.length + 1, come: held + (tableHeld ? 1 : 0) };
     },
     picture() {
       for (const at of asks.values()) if (at.coming === null && at.left > 0) at.left -= 1;
+    },
+    owed(id, moment, family, textPct) {
+      if (io.loaded(id, moment, family, textPct) !== null) return false;
+      const at = asks.get(layoutPath(id, moment, family, textPct));
+      return at !== undefined && at.coming === null && at.tries > 0;
+    },
+    again() {
+      for (const at of asks.values()) if (at.coming === null) at.left = 0;
     },
   };
 }

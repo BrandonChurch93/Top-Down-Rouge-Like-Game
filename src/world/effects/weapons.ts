@@ -56,6 +56,8 @@ export interface ShapePainters {
   arrow(): WorldPainter;
   fireballBlast(settings: SettingsOf): WorldPainter;
   fireballFlight(settings: SettingsOf): WorldPainter;
+  /** Wildfire Volley's burst, the evolved Cinder Hatchets' circle of one tick (hatchets.ts, hatchetBurst). */
+  hatchetBurst(settings: SettingsOf): WorldPainter;
   horn(settings: SettingsOf): WorldPainter;
   bulwark(settings: SettingsOf): WorldPainter;
   bell(settings: SettingsOf): WorldPainter;
@@ -63,8 +65,11 @@ export interface ShapePainters {
   curse(settings: SettingsOf): WorldPainter;
   /** The Unbroken Charge's wave (unbroken.ts): it reads what is left of its shape's light itself. */
   unbrokenWave(settings: SettingsOf): WorldPainter;
-  /** The Pyre Nova's ring of flame (pyre.ts): it reads what is left of its shape's light itself. */
-  pyre(settings: SettingsOf): WorldPainter;
+  /**
+   * The Pyre Nova's ring of flame (pyre.ts): it reads what is left of its shape's light itself. `twice` (R192): the ring of a look the scene lists
+   * twice, laid in two halves by the contract's word `over`; absent, the ring whole.
+   */
+  pyre(settings: SettingsOf, twice?: boolean): WorldPainter;
   /** The Rune Stones' stone in flight (stones.ts): it reads what is left of its shape itself. */
   stone(): WorldPainter;
   /** The Cinder Hatchets' hatchet in flight (hatchets.ts): it reads what is left of its shape itself. */
@@ -295,6 +300,36 @@ function lanceOf(thrust: WorldPainter, burst: WorldPainter, facts: ShapeFacts): 
 }
 
 /**
+ * The Cinder Hatchets: a capsule is a hatchet in flight (hatchets.ts). A circle is WILDFIRE VOLLEY'S BURST, the
+ * evolved form's (game-plan/BALANCE-weapons.md l.379: "each hatchet bursts at its last hit"; l.393, its radius;
+ * game-plan/SOUND.md l.290, the beat `burst`): the rules lay it for one tick (src/sim/weapons/cinder_hatchets.ts,
+ * burst) and the scene lists it on for its own short time with `endAt` and `keptUntil`. Until Dec 10, 2026 the
+ * line laid nothing on it: a hit and its sound with nothing to see.
+ * PICK (the plan names no picture and no time for it; no take): the burst is laid OF THE FIREBALL'S OWN TWO
+ * PICTURES, its blast and its ring of embers, by a painter of the burst's own (hatchets.ts, hatchetBurst):
+ * Wildfire is fire, the hatchet's tongue is the Fireball's ball already, and the common pack holds the frames
+ * for this weapon (held-by.json, `fx-fireball`). Until the lead's fx92 the Fireball's own painter laid it.
+ * PICK (its life): `t` is the ticks since the circle was laid over the ticks from there to `keptUntil`, both
+ * ends counted; on its one tick of the rules, where the scene says no `keptUntil` yet, that is 0. So it lives
+ * exactly as long as the scene lists it, by the item's own words: no time of the game is typed here, and it is
+ * never whole on the tick it leaves. Before the tick it was laid, after `keptUntil`, and where the circle says
+ * no tick it was laid: nothing. Not in the plan's list of what a danger mark holds down (l.1208).
+ * Its reach (the lead's fx90) and its end and its ring (fx92) are the painter's own (hatchets.ts).
+ */
+function hatchetsOf(flight: WorldPainter, burst: WorldPainter): WorldPainter {
+  return (item, sink): void => {
+    if (item.shape === 'capsule') { flight(item, sink); return; }
+    if (item.shape !== 'circle') return;
+    const laid = item.stateSince;
+    if (laid === undefined) return;
+    const now = sink.now ?? laid;
+    const last = item.keptUntil ?? laid;
+    if (now < laid || now > last) return;
+    burst({ ...item, t: (now - laid) / (last - laid + 1) }, sink);
+  };
+}
+
+/**
  * The Blight Curse: one capsule of radius 0 for each strike of a curse (a cast's first strike, each jump, each
  * return, each strike of a Pestilence burst), from where it leaves to the body struck, on the tick of the
  * strike alone (STATED by the weapons' builder, mail of Dec 3, 2026, 9:39 AM MT, from origin/agent/weapons
@@ -438,16 +473,18 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // THE PYRE NOVA (game-plan/BALANCE-weapons.md l.426: "A ring of flame grows from the knight and pushes."; the
     // lead's order of Dec 6, 2026, 12:30 AM MT): a ring at the knight, its band the band that hits on this tick,
     // for the ring's growth; then it goes out where it ended (pyre.ts). The rules lay no shape for its wind-up.
-    { look: 'pyre_nova', painter: notTell(only('ring', of.pyre(settings))) },
+    // R192: the scene lists this ring twice (the contract's word `over` on the second), the far half under the bodies and the knight, the near half over them.
+    { look: 'pyre_nova', painter: notTell(only('ring', of.pyre(settings, true))) },
     // THE RUNE STONES (game-plan/BALANCE-weapons.md l.703; the lead's order of Dec 6, 2026, 12:30 AM MT): a circle
     // a stone in flight, for as long as the rules list it: the stone lifted over the shadow that is its hit
     // (stones.ts). Not light, and not in the plan's list of what a danger mark holds down (l.1208).
     { look: 'rune_stones', painter: only('circle', of.stone()) },
     // THE CINDER HATCHETS (game-plan/BALANCE-weapons.md l.379; the lead's ruling of Dec 6, 2026, 4:30 AM MT): a
     // capsule a hatchet in flight, from where it was to where it is, for as long as the rules list it: the
-    // hatchet born at the saddle, its tongue and its sparks, over the shadow that is its hit (hatchets.ts). The
-    // evolved form's burst (a circle of one tick) is laid by no painter yet.
-    { look: 'cinder_hatchets', painter: only('capsule', of.hatchet()) },
+    // hatchet born at the saddle, its tongue and its sparks, over the shadow that is its hit (hatchets.ts). A
+    // circle is Wildfire Volley's burst where an evolved hatchet ends (l.379, l.393): its flame and its ring
+    // riding out, of the Fireball's two pictures, for as long as the scene lists the circle (hatchetsOf).
+    { look: 'cinder_hatchets', painter: hatchetsOf(of.hatchet(), of.hatchetBurst(settings)) },
     // THE RIME GLAIVE (game-plan/BALANCE-weapons.md l.527; the lead's ruling of Dec 6, 2026, 4:30 AM MT): a circle
     // the glaive in flight, out and back, over the shadow that is its hit; its trace out and its chips back where
     // the scene tells its way (glaive.ts).

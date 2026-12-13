@@ -1,0 +1,221 @@
+{
+ "leaf": "Dusk Knight - The chain of the censer hauled back, a stand-in on the dev page, level 1 and Land 8, aab3f2e0 - main 57b00891 - 2412x2401.jpg",
+ "bytes": 2287799,
+ "head": "aab3f2e0dfee00b0d3974c54af94f822a1ecaaee",
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "stills": {
+  "chain-wide": {
+   "bare": "chain-wide-t900-bare.png",
+   "chain": "chain-wide-t900-chain.png"
+  },
+  "chain-phone": {
+   "bare": "chain-phoneUpright-t900-bare.png",
+   "chain": "chain-phoneUpright-t900-chain.png"
+  },
+  "chain-la8": {
+   "bare": "chain-wide-t240-bare.png",
+   "chain": "chain-wide-t240-chain.png"
+  }
+ },
+ "how": "the dev page (src/world/effects/dev/dev.ts, chainView; still.mjs --chain): stand-in shots shown to the scene in a copy of the state, each laid as one chain by the game's painter; read back from the drawn picture against its bare twin",
+ "measured": [
+  {
+   "tag": "no-censer",
+   "window": "wide",
+   "level": "1.1 (the page's first ride)",
+   "tick": 900,
+   "pxPerL": 106.67,
+   "upright": false,
+   "pixels that differ": 44482,
+   "pixels that differ away from every chain laid": 0,
+   "root end px (drawn, laid, offset)": [
+    1067.0,
+    1066.67,
+    0.33
+   ],
+   "censer end px (drawn, laid, offset)": [
+    1547.0,
+    1546.67,
+    0.33
+   ],
+   "middle px across (drawn, laid, offset)": [
+    220.0,
+    220,
+    0.0
+   ],
+   "long px (drawn, laid)": [
+    480.0,
+    480
+   ],
+   "breadth of the bare line px (drawn: the median column, laid)": [
+    4.0,
+    3.31
+   ],
+   "breadth of a flat link px (drawn: the tallest column, laid)": [
+    8,
+    8.83
+   ],
+   "open holes (drawn, flat links by the law)": [
+    19,
+    19
+   ],
+   "read from so far of the censer px (a censer stands on its end)": 0.0,
+   "hole long px (least, most; laid)": [
+    6,
+    7,
+    6.62
+   ],
+   "from link to link px (least, most; laid)": [
+    24.0,
+    24.5,
+    24.29
+   ],
+   "first link from the censer end px (drawn, laid)": [
+    12.5,
+    12.14
+   ],
+   "colour of the bare line on its middle (median rgb)": [
+    20,
+    21,
+    22
+   ],
+   "rows the chain covers": [
+    216,
+    224
+   ]
+  },
+  {
+   "tag": "down",
+   "window": "phoneUpright",
+   "level": "1.1 (the page's first ride)",
+   "tick": 900,
+   "pxPerL": 128.59,
+   "upright": true,
+   "pixels that differ": 36941,
+   "pixels that differ away from every chain laid": 0,
+   "root end px (drawn, laid, offset)": [
+    1149.0,
+    1149.41,
+    -0.41
+   ],
+   "censer end px (drawn, laid, offset)": "a censer stands on it: not read",
+   "middle px across (drawn, laid, offset)": [
+    280.99,
+    280.89,
+    0.1
+   ],
+   "long px (drawn, laid)": "a censer stands on it: not read",
+   "breadth of the bare line px (drawn: the median column, laid)": [
+    4.0,
+    3.99
+   ],
+   "breadth of a flat link px (drawn: the tallest column, laid)": [
+    9,
+    10.65
+   ],
+   "open holes (drawn, flat links by the law)": [
+    14,
+    14
+   ],
+   "read from so far of the censer px (a censer stands on its end)": 117.12,
+   "hole long px (least, most; laid)": [
+    7,
+    8,
+    7.99
+   ],
+   "from link to link px (least, most; laid)": [
+    29.0,
+    30.0,
+    29.28
+   ],
+   "first link from the censer end px (drawn, laid)": "not read",
+   "colour of the bare line on its middle (median rgb)": [
+    20,
+    21,
+    22
+   ],
+   "rows the chain covers": [
+    276,
+    286
+   ]
+  },
+  {
+   "tag": "no-censer",
+   "window": "wide",
+   "level": "8.1",
+   "tick": 240,
+   "pxPerL": 106.67,
+   "upright": false,
+   "pixels that differ": 12026,
+   "pixels that differ away from every chain laid": 0,
+   "root end px (drawn, laid, offset)": [
+    1067.0,
+    1066.67,
+    0.33
+   ],
+   "censer end px (drawn, laid, offset)": [
+    1547.0,
+    1546.67,
+    0.33
+   ],
+   "middle px across (drawn, laid, offset)": [
+    220.0,
+    220,
+    0.0
+   ],
+   "long px (drawn, laid)": [
+    480.0,
+    480
+   ],
+   "breadth of the bare line px (drawn: the median column, laid)": [
+    4.0,
+    3.31
+   ],
+   "breadth of a flat link px (drawn: the tallest column, laid)": [
+    8,
+    8.83
+   ],
+   "open holes (drawn, flat links by the law)": [
+    19,
+    19
+   ],
+   "read from so far of the censer px (a censer stands on its end)": 0.0,
+   "hole long px (least, most; laid)": [
+    6,
+    7,
+    6.62
+   ],
+   "from link to link px (least, most; laid)": [
+    24.0,
+    24.5,
+    24.29
+   ],
+   "first link from the censer end px (drawn, laid)": [
+    12.5,
+    12.14
+   ],
+   "colour of the bare line on its middle (median rgb)": [
+    20,
+    21,
+    22
+   ],
+   "rows the chain covers": [
+    216,
+    224
+   ]
+  }
+ ],
+ "room px": 1.5,
+ "faults": [
+  "1. FLAT OR PLASTIC MATERIAL: the chain is one flat dark with no light on the iron and no shade on the ground under it; over a painted floor it reads as ink drawn on the picture, not as iron lying on the grass.",
+  "2. ONE THING READS AS ANOTHER, at a glance: at 100 percent on the computer a hole is about 3 by 6 pixels; close up it is a chain, at a glance a thin beaded line (the plan asks a thin dark line). On a dark floor or a smaller scale the holes may close; not tried on the iPad or the sideways phone.",
+  "3. VISIBLE EDGE: the rings are hard stepped at 300 percent, the slanted ones most; at 100 percent it does not show to me.",
+  "4. PARTS PASS THROUGH EACH OTHER, on this stand-in only: the slanted chain lies OVER a foe (the stand-in shot's layer); in the game the scene lays it on the ground under the bodies. Not shown here, so not proven.",
+  "5. EMPTY OR UNFINISHED: both ends are bare. At the censer the chain runs to its ground point under the keg (the censer has no picture of its own yet); at his end it stops on his ground point, the plan says from his hand: his body will stand over it, not shown.",
+  "6. MOTION NOT SEEN: no film. That the links come back with the censer and the chain shortens at his hand is held by the test alone (haulchain.test.ts), not seen moving.",
+  "7. DOES NOT MATCH THE APPROVED PICTURE: there is none of Land 8 nor of the chain; the lane's mark in the danger colour is not under it here, so the dark on that colour is not shown.",
+  "MY PICK: it stays as built, a working look under the guard; the iron's light and the ground shade (1) after the look sample is approved, by code first. No picture gets a number."
+ ],
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1."
+}

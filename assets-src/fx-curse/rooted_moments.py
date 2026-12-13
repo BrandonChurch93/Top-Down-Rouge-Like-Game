@@ -45,6 +45,11 @@ WAYS = {'right': 0, 'down': 90, 'left': 180, 'up': -90}
 LINES = ('capsule', 'sector', 'box')
 
 
+def is_whole_turn(kind, entry):
+    """A sector whose half angle is half a turn: a cut all about him."""
+    return kind == 'sector' and entry['shape']['halfAngle'] >= math.pi - 1e-9
+
+
 def turn(a, b):
     d = (a - b + 180) % 360 - 180
     return abs(d)
@@ -100,16 +105,19 @@ def main():
             jumps.append(entry)
     for (form, kind), entries in sorted(by.items()):
         entries.sort(key=lambda e: e['laid'])
+        # a cut that is a WHOLE TURN has no way (the rules still write a direction into it): it is never taken as one of the four
+        # ways, or a ride whose first whole turn is written "up" would show the turn in the cell of the way up (LA1.3 on the iPad did)
+        ways = [e for e in entries if not is_whole_turn(kind, e)] or entries
         for name, angle in WAYS.items():
-            pick = next((e for e in entries if turn(e['way'], angle) <= NEAR and e['reach'] > 0), None) \
-                or next((e for e in entries if turn(e['way'], angle) <= WIDE and e['reach'] > 0), None) \
-                or min(entries, key=lambda e: turn(e['way'], angle))
+            pick = next((e for e in ways if turn(e['way'], angle) <= NEAR and e['reach'] > 0), None) \
+                or next((e for e in ways if turn(e['way'], angle) <= WIDE and e['reach'] > 0), None) \
+                or min(ways, key=lambda e: turn(e['way'], angle))
             moments.append({**pick, 'asked': name, 'off': round(turn(pick['way'], angle), 1)})
     if '--turns' in sys.argv:
         # A CUT THAT IS A WHOLE TURN (the Crimson Oath, game-plan/GAME-PLAN-systems.md l.144: "every third cut is a full circle"): the
         # rules list it as a sector whose half angle is half a turn; it has no way, so the four ways never ask for it. The first of each form.
         for (form, kind), entries in sorted(by.items()):
-            whole = next((e for e in entries if kind == 'sector' and e['shape']['halfAngle'] >= math.pi - 1e-9), None)
+            whole = next((e for e in entries if is_whole_turn(kind, e)), None)
             if whole is not None:
                 moments.append({**whole, 'asked': 'turn', 'off': None})
     if '--balls' in sys.argv:

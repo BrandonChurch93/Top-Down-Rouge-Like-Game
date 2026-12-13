@@ -30,6 +30,25 @@ export const FOOT_RAMP_STEP_OF_RADIUS = 1 / 4;
 export const END_RAMP_STEPS = 2;
 
 /**
+ * THE SLIVER (the mapper's row O1264; the lead's sc167 of Dec 10, 2026, 4:45 AM MT, point 5: "a body of which
+ * only a sliver shows counts as hidden and the solid gives way. The measure is yours: ONE named number on the
+ * draw side, a share of the bodys drawn pixels; no number of the rules moves"): the share of a body's picture
+ * that may show beside a standing solid or over its top and the body still counts as hidden, so that the
+ * solid gives way to it (model.ts, bodyHidden; shownShare below).
+ * FIXED BY THE LEAD from the sheet of Dec 10, 5:29 AM MT (sc168 of 5:43 AM MT, point 1: "MY WORD ON THE
+ * NUMBER: 0.45 ... at 0.25 the stone stands whole over a foe of whom 432 of 2,732 painted pixels show, a
+ * sliver of his back, and a player does not read him; at 0.45 it gives way for him; at 0.65 it would give
+ * way also where 1,250 of 2,745 show, which thins the stones too often"). Before it, nothing: the letter of
+ * the ruling of Dec 4, 2026, 2:18 PM MT, point 3 ("only when NO part of its picture shows"). A model takes
+ * another for a test and a dev page's sheet (SceneModel.bodySliverShare).
+ * PICK (the scene holds no outline of a body's picture): the share is reckoned on the body's picture as the
+ * scene takes it, a box (model.ts, bodyBox), not on its painted pixels; a mane or a horn that shows is a
+ * smaller share of the pixels than of the box. To undo: an outline of the body from its painter.
+ * The scene's own drawing rule, no number of the game.
+ */
+export const BODY_SLIVER_SHARE = 0.45;
+
+/**
  * What a standing solid keeps to give way by.
  * The picture is cut across in `n` columns from `left`, each `width` wide: one for a round solid, which gives
  * way whole across; for a long one (a capsule) as many as its picture is wide in its own radius.
@@ -45,13 +64,16 @@ export interface GiveWay {
   /** Whether a painter lays a picture for it: a stand-in is its foot alone and never gives way. */
   painted: boolean;
   /**
-   * How many pictures its painter lays for it: the last is the solid itself, those before it lie on the
-   * ground under it (a painted shadow) and are neither cut nor thinned (measure.ts, turnedBoxOf: a PICK).
+   * How many pictures its painter lays for it. Which of them stand each frame's own word says
+   * (src/contracts/world.ts, FrameStand.lies; measure.ts, turnedBoxOf); of those that say nothing the last
+   * is the solid itself, and those before it lie on the ground under it (a painted shadow) and are neither
+   * cut nor thinned (a PICK there).
    */
   pictures: number;
   /**
-   * How many of those pictures, the first ones, lie on the ground and are neither cut nor thinned: all but the
-   * last, or none where every picture stands (a raised row: model.ts, decideGives, allStand).
+   * Of the pictures that say nothing: how many, counted from the first picture laid, lie on the ground and
+   * are neither cut nor thinned: all but the last, or none where every picture stands (a raised row:
+   * model.ts, decideGives, allStand). A picture whose frame says its word is read by the word (table.ts, cutBy).
    */
   flat: number;
   /**
@@ -71,13 +93,25 @@ export interface GiveWay {
    * What stands of the solid, as far as the scene can tell it from the rules' ground shape and the measured
    * picture: from `footLeft` to `footRight` (the reach of its ground shape across the frame), and over each
    * column's foot as high as `high`: how far the picture's top stands over the highest top of the foot.
-   * PICK (the scene knows a picture's box and not its outline; src/contracts/world.ts gives none): the solid
-   * is taken as its ground shape raised by that height, so the clear corners of a picture's box, beside the
-   * solid and over the low end of a wall painted askew, hide nothing and give way to nothing.
+   * PICK, for a picture that says no tops (`strips` 0; the scene then knows a picture's box and not its
+   * outline): the solid is taken as its ground shape raised by that height, so the clear corners of a
+   * picture's box, beside the solid and over the low end of a wall painted askew, hide nothing and give way
+   * to nothing.
    */
   footLeft: number;
   footRight: number;
   high: number;
+  /**
+   * THE PAINTED TOPS (the mapper's row O1261; src/contracts/world.ts, FrameStand.top), where the solid's one
+   * standing picture says them (measure.ts, TurnedBox.top): `strips` equal strips across the picture's box
+   * from `x0` to `x1`, and for each the y in the frame where the paint that hides begins (`y1` where the
+   * strip holds none). The solid is then no more than is painted of it, strip by strip, and `high` is not
+   * read. 0 strips: the pack says none, and the pick above stands.
+   * `columnTop`: for each column, the highest of the tops of the strips it reaches into.
+   */
+  strips: number;
+  stripTop: number[];
+  columnTop: number[];
   /** For each column, the y of the foot's top (footTop): the picture from there down is never thinned. */
   line: number[];
   /**
@@ -108,7 +142,7 @@ export interface GiveWay {
 export type GivePart = 'under' | 'over';
 
 export function blankGive(id: number): GiveWay {
-  return { id, tick: -1, painted: false, pictures: 0, flat: 0, px: 0, py: 0, rot: 0, cos: 1, sin: 0, x0: 0, y0: 0, x1: 0, y1: 0, left: 0, width: 0, n: 0, r: 0, footLeft: 0, footRight: 0, high: 0, line: [], lossBefore: [], lossNow: [], overBefore: [], overNow: [], under: [], over: [], gives: false, covers: false };
+  return { id, tick: -1, painted: false, pictures: 0, flat: 0, px: 0, py: 0, rot: 0, cos: 1, sin: 0, x0: 0, y0: 0, x1: 0, y1: 0, left: 0, width: 0, n: 0, r: 0, footLeft: 0, footRight: 0, high: 0, strips: 0, stripTop: [], columnTop: [], line: [], lossBefore: [], lossNow: [], overBefore: [], overNow: [], under: [], over: [], gives: false, covers: false };
 }
 
 /** Sets the frame of `g`: the ground turned by `rot` about (px, py). */
@@ -210,9 +244,93 @@ export function columnsOf(g: GiveWay, shape: SolidShape): boolean {
   return changed;
 }
 
-/** The top of what stands of the solid in the column `c`: the foot's top there less the solid's height, never over the picture's top. */
+/**
+ * Sets the painted tops of `g` from the list its one standing picture's frame says (FrameStand.top: shares of
+ * the frame's height counted down from its top row, left to right; `mirror`: the picture is laid left to
+ * right, and the list runs from the box's right side). `top` null or empty: none, and `g` is read by its
+ * height (`high`). Called after columnsOf, whose box and columns it reads.
+ */
+export function topsOf(g: GiveWay, top: readonly number[] | null, mirror: boolean): void {
+  const k = top ? top.length : 0;
+  g.strips = k;
+  if (!top || k === 0) return;
+  const tall = g.y1 - g.y0;
+  g.stripTop.length = k;
+  for (let i = 0; i < k; i++) {
+    const share = top[mirror ? k - 1 - i : i]!;
+    g.stripTop[i] = g.y0 + (share < 0 ? 0 : share > 1 ? 1 : share) * tall;
+  }
+  g.columnTop.length = g.n;
+  for (let c = 0; c < g.n; c++) g.columnTop[c] = topAcross(g, g.left + c * g.width, g.left + (c + 1) * g.width, false);
+}
+
+/**
+ * The painted top of `g` from `xa` to `xb` of its frame, of the strips that stretch reaches into: the highest
+ * of them (the least y), or with `lowest` the lowest (the greatest y: nothing shows over it anywhere from
+ * `xa` to `xb`). `y1`, the picture's foot, where the stretch reaches no strip. For a solid with strips alone.
+ */
+export function topAcross(g: GiveWay, xa: number, xb: number, lowest: boolean): number {
+  const wide = (g.x1 - g.x0) / g.strips;
+  if (!(wide > 0) || xb <= g.x0 || xa >= g.x1) return g.y1;
+  let from = Math.floor((xa - g.x0) / wide);
+  let to = Math.ceil((xb - g.x0) / wide) - 1;
+  if (from < 0) from = 0;
+  if (to > g.strips - 1) to = g.strips - 1;
+  let top = g.stripTop[from]!;
+  for (let i = from + 1; i <= to; i++) {
+    const t = g.stripTop[i]!;
+    if (lowest ? t > top : t < top) top = t;
+  }
+  return top;
+}
+
+/**
+ * The top of what stands of the solid in the column `c`: the highest painted top of the column where the
+ * picture says its tops (topsOf); else the foot's top there less the solid's height, never over the
+ * picture's top.
+ */
 export function standTop(g: GiveWay, c: number): number {
-  return Math.max(g.y0, g.line[c]! - g.high);
+  return g.strips > 0 ? g.columnTop[c]! : Math.max(g.y0, g.line[c]! - g.high);
+}
+
+/**
+ * The share of the box from (x0, y0) to (x1, y1) of the frame of `g` (a body's picture, model.ts bodyBox)
+ * that SHOWS: the part of it beside the two sides of what stands of the solid (footLeft, footRight), over the
+ * top of what stands in each strip it lies under (the painted tops where the picture says them, else the
+ * columns' standTop) and under the picture's foot. 1 where no part of the box lies between the two sides: such
+ * a body is behind nothing. Each part is counted once, by its width and its height.
+ */
+export function shownShare(g: GiveWay, x0: number, y0: number, x1: number, y1: number): number {
+  const wide = x1 - x0;
+  const tall = y1 - y0;
+  if (!(wide > 0) || !(tall > 0)) return 1;
+  const xa = Math.max(x0, g.footLeft);
+  const xb = Math.min(x1, g.footRight);
+  if (xb <= xa) return 1;
+  // Beside the two sides, the whole height of it.
+  let shown = (Math.max(0, xa - x0) + Math.max(0, x1 - xb)) * tall;
+  // Under the picture's foot.
+  const under = Math.min(tall, Math.max(0, y1 - Math.max(g.y1, y0)));
+  const strips = g.strips > 0;
+  const k = strips ? g.strips : g.n;
+  const first = strips ? g.x0 : g.left;
+  const w = strips ? (g.x1 - g.x0) / g.strips : g.width;
+  if (k <= 0 || !(w > 0)) return (shown + (xb - xa) * tall) / (wide * tall);
+  // Between the sides and outside every strip: nothing stands there.
+  shown += (Math.max(0, Math.min(xb, first) - xa) + Math.max(0, xb - Math.max(xa, first + k * w))) * tall;
+  let from = Math.floor((xa - first) / w);
+  let to = Math.ceil((xb - first) / w) - 1;
+  if (from < 0) from = 0;
+  if (to > k - 1) to = k - 1;
+  for (let i = from; i <= to; i++) {
+    const a = Math.max(xa, first + i * w);
+    const b = Math.min(xb, first + (i + 1) * w);
+    if (b <= a) continue;
+    const top = strips ? g.stripTop[i]! : standTop(g, i);
+    const over = Math.min(tall, Math.max(0, top - y0));
+    shown += (b - a) * Math.min(tall, over + under);
+  }
+  return shown / (wide * tall);
 }
 
 /** Whether anything of the solid stands over its foot in the column `c`: a column that is all foot gives way to nothing (ruling (1)). */

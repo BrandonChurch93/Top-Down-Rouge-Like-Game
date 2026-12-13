@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import {
   checkFile, comparePlay, differenceWords, isRefusal, openRules, pictureRates, playFile, replayFaults, sameEnd,
 } from '../../tools/lib/replay-run.mjs';

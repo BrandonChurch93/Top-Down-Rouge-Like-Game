@@ -36,7 +36,7 @@ const PACKED = new Map<string, FrameFacts>();
 for (const part of new Set(Object.values(STATUS_PIECES).map((p) => p.split('/')[0]!))) {
   const read = readPart(join(ROOT, 'assets-src', part)) as { part: unknown; faults: string[] };
   if (read.faults.length) throw new Error(read.faults.join('; '));
-  for (const f of (buildPart(read.part, sharpest()) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames) PACKED.set(f.key, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay });
+  for (const f of (buildPart(read.part, sharpest().pxPerL) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames) PACKED.set(f.key, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay });
 }
 const book: FrameBook = (name) => PACKED.get(name) ?? null;
 const FACTS = statusFacts();

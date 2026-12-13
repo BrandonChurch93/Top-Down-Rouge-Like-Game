@@ -49,7 +49,7 @@
  * Reads the item and the sink's step; changes nothing; no clock of the wall, no dice.
  */
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import { flareLaid } from './flare';
+import { flareShare, paintUnder } from './flare';
 import { HORN_PART } from './open';
 import { ringLeft } from './pyre';
 import type { FrameBook, SettingsOf } from './steel';
@@ -118,7 +118,7 @@ export function iceRing(book: FrameBook, settings: SettingsOf): WorldPainter {
     const born = clamp01((outer / high - ICE.birth.from) / (ICE.birth.whole - ICE.birth.from));
     const strength = born * left * bright;
     if (!(strength > 0)) return;
-    const lit = flareLaid(sink);
+    const lightShare = flareShare(sink);
     const whole = 1 / (1 - ICE.feather);
     const reach = ICE.bodyTop * high;
     // a chord's paint over its side: the ends lie over each other, and the wedge between two chords is closed out in the frost
@@ -140,10 +140,11 @@ export function iceRing(book: FrameBook, settings: SettingsOf): WorldPainter {
         const flip = Math.floor(i / NAMES.length) % 2 === 0 ? 1 : -1;
         const tall = Math.max(high * ICE.heights[i % ICE.heights.length]!, least);
         // the picture's length along the ring, its upper side (the shards) away from the knight
-        sink.picture(name, x, y, flip * long, tall, th + Math.PI / 2, WHITE, alpha * ICE.body, fr.ax, fr.ay, false);
+        sink.picture(name, x, y, flip * long, tall, th + Math.PI / 2, WHITE, paintUnder(alpha * ICE.body, alpha * ICE.glow, lightShare), fr.ax, fr.ay, false);
         // the glint: the halves of two feathered ends meet on the joint and add up to one light along the ring
         // (not laid under `flashing` reduced or off: flare.ts; the paint above closes the ring by itself)
-        if (lit) sink.picture(name, x, y, flip * Math.min(Math.max(side * whole, shortest), long), tall, th + Math.PI / 2, WHITE, alpha * ICE.glow, fr.ax, fr.ay, true);
+        // (with `on` at its share, the paint above raised by what it gave up: flare.ts, FLARE)
+        if (lightShare > 0) sink.picture(name, x, y, flip * Math.min(Math.max(side * whole, shortest), long), tall, th + Math.PI / 2, WHITE, alpha * ICE.glow * lightShare, fr.ax, fr.ay, true);
       }
     }
   };
@@ -203,7 +204,8 @@ export function iceShatter(book: FrameBook, settings: SettingsOf, iconL: number)
     const high = Math.min(SHATTER.tall * iconL, f.hL);
     const long = (f.wL / f.hL) * high * SHATTER.narrow;
     const turn = (((item.id * APART) % 1) + 1) % 1 * TURN;
-    const glint = flareLaid(sink) ? ICE.glow * (1 - clamp01(t / SHATTER.glintGone)) * bright : 0;
+    const lightShare = flareShare(sink);
+    const glint = lightShare > 0 ? ICE.glow * (1 - clamp01(t / SHATTER.glintGone)) * bright : 0;
     for (let i = 0; i < SHATTER.chords; i++) {
       const th = turn + (i * TURN) / SHATTER.chords;
       const x = item.x + Math.cos(th) * r, y = item.y + Math.sin(th) * r;
@@ -211,9 +213,9 @@ export function iceShatter(book: FrameBook, settings: SettingsOf, iconL: number)
       const flip = Math.floor(i / NAMES.length) % 2 === 0 ? 1 : -1;
       const tall = high * (SHATTER.low + (1 - SHATTER.low) * ((i * APART) % 1));
       // the picture's foot toward the foe, its upper side (the shards) away from it: as the ring's chords stand to the knight
-      sink.picture(name, x, y, flip * long, tall, th + Math.PI / 2, WHITE, left * bright * ICE.body, fr.ax, fr.ay, false);
-      // (not laid under `flashing` reduced or off: flare.ts; the paint above stays as it is)
-      if (glint > 0) sink.picture(name, x, y, flip * long, tall, th + Math.PI / 2, WHITE, glint, fr.ax, fr.ay, true);
+      sink.picture(name, x, y, flip * long, tall, th + Math.PI / 2, WHITE, paintUnder(left * bright * ICE.body, glint, lightShare), fr.ax, fr.ay, false);
+      // (not laid under `flashing` reduced or off: flare.ts; the paint above stays as it is there; with `on` the glint at its share and the paint raised by what it gave up)
+      if (glint > 0) sink.picture(name, x, y, flip * long, tall, th + Math.PI / 2, WHITE, glint * lightShare, fr.ax, fr.ay, true);
     }
   };
 }

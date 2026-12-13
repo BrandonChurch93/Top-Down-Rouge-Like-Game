@@ -27,6 +27,8 @@ const clips = body.clips;
 const kit = runnerKit(buildData(), landOf(body.id));
 const T0 = 1000;
 const TURN = 2 * Math.PI;
+/** A way down the screen and to the right, an eighth of a turn: the ride leans by it (O2633; the test's own). */
+const WAY = TURN / 8;
 const dead = settingNumber('enemy_mirror_deadzone_share');
 const flick = attackOf(clips, 'R2')!, caltrop = attackOf(clips, 'R1')!, gore = attackOf(clips, 'R3')!;
 const at = (over: Partial<BigMoment> = {}): BigMoment => ({ id: 0, open: false, speed: kit.runLs, ...over });
@@ -82,7 +84,8 @@ describe('O1840: the big bodies\' painter lays both of his layers, their edges, 
   held.add(SHADOW_FRAME);
   // a key whose anchor is off its middle, so that a mirrored box and an unmirrored one differ
   const book: FrameBook = (name) => (held.has(name) ? { wL: 1, hL: 2, ax: 0.3, ay: 0.9 } : null);
-  const paint = bigPainter(body, book);
+  // the body's two layers alone: his loose coins behind him are held by fox-coins.test.ts, the side among it
+  const paint = bigPainter({ ...body, behind: undefined }, book);
   const item = (over: Record<string, unknown>): WorldItem => ({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: body.id, form: 'boss', t: 0, value: 1, flags: FLAG.flash, speed: kit.runLs, ...over } as WorldItem);
   interface Call { name: string; x: number; y: number; w: number; rot: number }
   const laid = (it: WorldItem, now: number): Call[] => {
@@ -101,16 +104,18 @@ describe('O1840: the big bodies\' painter lays both of his layers, their edges, 
         // not hit (the walk's lean whole), and hit on this very tick (the code's recoil leans the key back)
         for (const facing of aimed(angle) === 0 ? [1, -1] : [aimed(angle)]) for (const hitAt of [undefined, now]) {
           const want = aimed(angle) === 0 ? facing : -aimed(angle);
-          const p = pose({ ...state(word, 'R2', ticks), hitAt }, now);
+          // he rides down the screen, so that the ride leans (O2633: a ride that says no way is upright)
+          const p = pose({ ...state(word, 'R2', ticks), hitAt, way: WAY }, now);
           if (hitAt === undefined) expect(p.tilt).not.toBe(0);
-          const calls = laid(item({ state: word, stateSince: T0, until: T0 + ticks, card: 'R2', angle, facing, hitAt }), now);
+          const calls = laid(item({ state: word, stateSince: T0, until: T0 + ticks, card: 'R2', angle, facing, hitAt, moveAngle: WAY }), now);
           // the shadow; the boar, its edge; the fox, his edge; the two shapes of the hit
           expect(calls.map((c) => c.name)).toEqual([SHADOW_FRAME, `${P}/${p.frame}`, `${P}/edge-${p.frame}`, `${P}/${p.over!.frame}`, `${P}/edge-${p.over!.frame}`, `${P}/${p.frame}`, `${P}/${p.over!.frame}`]);
           for (const c of calls.slice(1)) expect(Math.sign(c.w), `${word} aim ${angle} facing ${facing}: ${c.name}`).toBe(want);
           const [, under, , over] = calls;
           // the lean of the gallop is into the way he rides, and the fox hangs on the boar's feet on that side
           expect(under!.rot).toBeCloseTo(p.tilt * want, 12);
-          expect(over!.x).toBeCloseTo(3 - p.over!.dy * Math.sin(p.tilt) * want, 12);
+          // (the saddle's way down is squashed with the key under it: a hit on a leaning ride lowers both)
+          expect(over!.x).toBeCloseTo(3 - p.over!.dy * (1 + p.squash) * Math.sin(p.tilt) * want, 12);
           seen += 1;
         }
       }

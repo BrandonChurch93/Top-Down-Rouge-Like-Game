@@ -1,0 +1,106 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.grounds.test.ts (5 tests | 4 failed) 15ms
+   ❯ the grounds: the painting of each land the menus' pack does not hold, for the screens that lay it large (O2803) (5)
+     × ships a copy of each for the World Map: the approved key picture whole, as large as the largest draw of a realm's ground in the named family and no larger, a piece held with the menus, its file naming no land 9ms
+     × is waited for by the screens whose carried files lay a realm's ground, no more and no fewer 2ms
+     × holds in the folder the whole of each: the approved key picture at its own size, no side over the setting, its bytes in the record 1ms
+     × holds in the folder what the script writes and nothing else 1ms
+     ✓ ships the whole of each land as a row `ground.<code>` that carries its land's word, loaded one land at a time: WAITS on the word `land` of a pack's row (kit/REQUESTS.md) 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.grounds.test.ts > the grounds: the painting of each land the menus' pack does not hold, for the screens that lay it large (O2803) > ships a copy of each for the World Map: the approved key picture whole, as large as the largest draw of a realm's ground in the named family and no larger, a piece held with the menus, its file naming no land
+AssertionError: expected '' to be 'computer' // Object.is equality
+
+- Expected
++ Received
+
+- computer
+
+ ❯ tests/world/kit/ui_kit.grounds.test.ts:142:31
+    140|     const hashes = approved();
+    141|     const lands = said().map.lands;
+    142|     expect(said().map.family).toBe(FAMILY);
+       |                               ^
+    143|     for (const code of owed) {
+    144|       const name = `${MAP}${code}`;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.grounds.test.ts > the grounds: the painting of each land the menus' pack does not hold, for the screens that lay it large (O2803) > is waited for by the screens whose carried files lay a realm's ground, no more and no fewer
+AssertionError: map.LA2: expected [] to deeply equal [ 'world_map' ]
+
+- Expected
++ Received
+
+- [
+-   "world_map",
+- ]
++ []
+
+ ❯ tests/world/kit/ui_kit.grounds.test.ts:190:61
+    188|     for (const code of owed) {
+    189|       const name = `${MAP}${code}`;
+    190|       expect([...(laid[name]?.screens ?? [])].sort(), name).toEqual(wa…
+       |                                                             ^
+    191|       expect([...(parts[name]?.awaited_by ?? parts[name]?.asked_by ?? …
+    192|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.grounds.test.ts > the grounds: the painting of each land the menus' pack does not hold, for the screens that lay it large (O2803) > holds in the folder the whole of each: the approved key picture at its own size, no side over the setting, its bytes in the record
+AssertionError: ground.LA2.webp: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.grounds.test.ts:201:26
+    199|       const name = `${WHOLE}${code}${SHIPS_AS}`;
+    200|       const land = lands[name];
+    201|       expect(land, name).toBeDefined();
+       |                          ^
+    202|       expect(land!.take_from, name).toBe(`${APPROVED}${basename(land!.…
+    203|       expect(basename(land!.take), name).toContain(` ${code} `);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.grounds.test.ts > the grounds: the painting of each land the menus' pack does not hold, for the screens that lay it large (O2803) > holds in the folder what the script writes and nothing else
+AssertionError: expected [] to deeply equal [ 'ground.LA2.webp', …(15) ]
+
+- Expected
++ Received
+
+- [
+-   "ground.LA2.webp",
+-   "ground.LA3.webp",
+-   "ground.LA4.webp",
+-   "ground.LA5.webp",
+-   "ground.LA6.webp",
+-   "ground.LA7.webp",
+-   "ground.LA8.webp",
+-   "grounds.json",
+-   "make.py",
+-   "map.LA2.webp",
+-   "map.LA3.webp",
+-   "map.LA4.webp",
+-   "map.LA5.webp",
+-   "map.LA6.webp",
+-   "map.LA7.webp",
+-   "map.LA8.webp",
+- ]
++ []
+
+ ❯ tests/world/kit/ui_kit.grounds.test.ts:221:60
+    219|   it('holds in the folder what the script writes and nothing else', ()…
+    220|     const files = owed.flatMap((code) => [`${MAP}${code}${SHIPS_AS}`, …
+    221|     expect(existsSync(dir) ? readdirSync(dir).sort() : []).toEqual([RE…
+       |                                                            ^
+    222|     expect(Object.keys(said().map.lands).sort()).toEqual(owed.map((cod…
+    223|     expect(Object.keys(said().whole.lands).sort()).toEqual(owed.map((c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 expected fail (5)
+   Start at  21:21:10
+   Duration  4.28s (import 93%, transform 7%)
+

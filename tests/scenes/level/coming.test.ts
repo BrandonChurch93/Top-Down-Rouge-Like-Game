@@ -158,10 +158,14 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
             if (['enemy', 'health', 'rider', 'shot', 'shape'].includes(o.kind) || (o.kind === 'ring' && o.look === RING_GOING)) expect(i, o.kind).toBeLessThan(at);
             if (o.kind === 'number') expect(i, o.kind).toBeGreaterThan(at);
           }
-          // Farther out than the rules bring him on by more than his body's own allowance, he is not the scene's to point at.
-          putOut(state, e, edge, Math.max(v.w, v.h));
-          state.clock.tick++;
+          // Left behind farther out than the rules brought him on by more than his body's own allowance, he is not
+          // the scene's to point at. He goes there by a step of his own (where he was is said, as the rules say
+          // it of a move): set there by the rules he would be laid anew, and a cue is owed from where they lay
+          // him (tests/scenes/level/coming-laid-far.test.ts).
+          const off = Math.max(v.w, v.h);
+          walk(state, e, -INTO[edge].dx * off, -INTO[edge].dy * off);
           model.tick(state, []);
+          expect(e.onScreenTick).toBeLessThan(0);
           expect(cues(model, state)).toEqual([]);
           // And listed again where he is back at the margin.
           putOut(state, e, edge);

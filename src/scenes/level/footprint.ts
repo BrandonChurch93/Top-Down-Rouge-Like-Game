@@ -59,7 +59,19 @@ const SAME_LINE_HAIR = 1e-6;
  */
 export function isWholeLine(h: Hazard): boolean {
   const m = h.mark;
-  if (m === undefined || h.shape.kind !== 'capsule') return false;
+  if (m === undefined) return false;
+  // A BOX THAT HURTS (a lord's lane since the keeper's row O823, src/sim/boss/lords/geometry.ts, laneBox and
+  // head; lent to the lords' builder by the scene's builder, Dec 10, 2026, 8:59 PM MT): it is the whole told
+  // line where it is the told box itself, its middle, its half length and its width the same, either end first.
+  if (h.shape.kind === 'box') {
+    const told = wholeOf(m.shape);
+    if (told.kind !== 'box') return false;
+    const b = h.shape;
+    const far = (ax: number, ay: number, bx: number, by: number): number => Math.hypot(ax - bx, ay - by);
+    const sameHalf = far(told.hx, told.hy, b.hx, b.hy) <= SAME_LINE_HAIR || far(told.hx, told.hy, -b.hx, -b.hy) <= SAME_LINE_HAIR;
+    return sameHalf && far(told.x, told.y, b.x, b.y) <= SAME_LINE_HAIR && Math.abs(told.w - b.w) <= SAME_LINE_HAIR;
+  }
+  if (h.shape.kind !== 'capsule') return false;
   const lane = laneOf(m.shape);
   if (lane === null) return false;
   const s = h.shape;
@@ -102,7 +114,17 @@ export function printedOf(h: Hazard): HazardMark | null {
  * plan's one hole is a strip of floor, LA7-gloaming-glade.md l.53), so it is listed on the ground.
  */
 export function isShot(h: Hazard): boolean {
-  if (h.phase !== 'live' || !h.once || h.shape.kind !== 'capsule') return false;
+  if (h.phase !== 'live' || !h.once) return false;
+  // A BOX (the lead's ruling of Dec 10, 2026, 8:58 PM MT: "a lord's travelling front hurts and is not listed
+  // as a shot", a true fault; game-plan/ENEMIES-lords.md l.188 "Only its moving front hits", l.667 "only the
+  // moving head ... hurts"): a box stands and is ground, but for the one case a capsule has too: under a
+  // printed footprint of the kinds of GROUND_AND_SHOT, where it is not its whole told line, it is the front
+  // that travels and is listed over the bodies as well. A box with no mark, or under any other, is no missile.
+  if (h.shape.kind === 'box') {
+    const told = printedOf(h);
+    return told !== null && GROUND_AND_SHOT.includes(told.kind) && !isWholeLine(h);
+  }
+  if (h.shape.kind !== 'capsule') return false;
   if (h.mark !== undefined && h.mark.kind === 'none') return false;
   const m = printedOf(h);
   return m === null || (GROUND_AND_SHOT.includes(m.kind) && !isWholeLine(h));

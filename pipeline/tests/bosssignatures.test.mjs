@@ -81,3 +81,12 @@ test('boss signatures: the reader stops by name', () => {
   fails((a) => { a.where = [...rows, rows[1]].join('\n') + '\n'; }, /stands on two rows/);
   fails((a) => { a.where = rows.slice(0, -1).join('\n') + '\n'; }, /no row says the header/);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('boss signatures: a row of the where file with no first cell or no second, and a cell that opens with its colon, each stop the reader by their own name', () => {
+  const rows = whereText.split('\n').filter((l) => l !== '');
+  const [, words] = rows[1].split('\t');
+  fails((a) => { a.where = [rows[0], `\t${words}`, ...rows.slice(2)].join('\n') + '\n'; }, /a row needs/);
+  fails((a) => { a.where = [rows[0], `${rows[1].split('\t')[0]}\t`, ...rows.slice(2)].join('\n') + '\n'; }, /a row needs/);
+  fails((a) => { const c = a.lands[0].bosses[0][cells.signature]; c.raw = c.raw.slice(c.raw.indexOf(': ')); }, /no longer reads "<name>: <words>"/);
+});

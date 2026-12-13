@@ -45,7 +45,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { hostOf } from './lib/gate-host.mjs';
 import { PACKS } from './packs.mjs';
-import { commandOf, leftOf, PRE_PUSH, testFilesOf, verdictOf } from './pre-push.mjs';
+import { asMarkedOf, commandOf, leftOf, PRE_PUSH, testFilesOf, verdictOf } from './pre-push.mjs';
 
 /** The step's own names. `named` is how many loose paths a line names before it says how many more. */
 export const AFTER_PUSH = {
@@ -196,6 +196,19 @@ export function proofOf(m) {
 }
 
 /**
+ * What the step says of one ride when all have ridden: the lines of its verdict but the last, each naming
+ * the folder, and then the folder's seconds with `passed` or `red:` and the reason. Among them stand the
+ * tests that failed as marked, counted apart from the passed and named (`verdictOf` of tools/pre-push.mjs).
+ * @param {{ folder: string, seconds: number, verdict: { ok: boolean, lines: string[] } }} ride @returns {string[]}
+ */
+export function saidOf(ride) {
+  const lines = ride.verdict.lines.slice(0, -1).map((l) => (l.includes(ride.folder) ? l : `${ride.folder}: ${l}`));
+  const why = (ride.verdict.lines.at(-1) ?? '').replace(/^REFUSED: /, '').replace(/: no push$/, '').replace(/; no push$/, '');
+  lines.push(`${ride.folder}: rode ${ride.seconds} s; ${ride.verdict.ok ? 'passed' : `red: ${why}`}`);
+  return lines;
+}
+
+/**
  * The last line of a ride. @param {{ folder: string, seconds: number, verdict: { ok: boolean, lines: string[] } }[]} rides
  * @param {{ ok: boolean, line: string } | null} [proof] the proof build's end (proofOf), null where it did not ride
  * @param {{ ok: boolean } | null} [left] the end of the tests the quick check leaves, null where they did not ride
@@ -320,7 +333,7 @@ export function main(argv) {
     } catch (e) {
       fault ??= `the report ${reportPath}: ${e instanceof Error ? e.message : String(e)}`;
     }
-    return { folder, seconds, verdict: verdictOf({ folder: under, code: run.status, report, root, onDisk: testFilesOf(root, folder) ?? [], fault }) };
+    return { folder, seconds, verdict: verdictOf({ folder: under, code: run.status, report, root, onDisk: testFilesOf(root, folder) ?? [], fault, ...asMarkedOf(reportPath, root) }) };
   });
   // The tests the quick check leaves, as one run of their own over those files.
   let left = null;
@@ -339,7 +352,7 @@ export function main(argv) {
     } catch (e) {
       fault ??= `the report ${reportPath}: ${e instanceof Error ? e.message : String(e)}`;
     }
-    left = { folder: name, seconds, verdict: verdictOf({ folder: name, files: leftFiles, code: run.status, report, root, onDisk: leftFiles, fault }) };
+    left = { folder: name, seconds, verdict: verdictOf({ folder: name, files: leftFiles, code: run.status, report, root, onDisk: leftFiles, fault, ...asMarkedOf(reportPath, root) }) };
   }
   // The proof build of the packs, last: the command the gate's M13 calls, held to its exit code and its record.
   let proof = null;
@@ -356,11 +369,7 @@ export function main(argv) {
   const ended = new Date();
   rmSync(dir, { recursive: true, force: true });
   say(`began ${hourOf(began)}, ended ${hourOf(ended)} (${Math.round((ended.getTime() - began.getTime()) / 1000)} s), on ${head}`);
-  for (const ride of [...rides, ...(left === null ? [] : [left])]) {
-    for (const l of ride.verdict.lines.slice(0, -1)) say(l.includes(ride.folder) ? l : `${ride.folder}: ${l}`);
-    const why = (ride.verdict.lines.at(-1) ?? '').replace(/^REFUSED: /, '').replace(/: no push$/, '').replace(/; no push$/, '');
-    say(`${ride.folder}: rode ${ride.seconds} s; ${ride.verdict.ok ? 'passed' : `red: ${why}`}`);
-  }
+  for (const ride of [...rides, ...(left === null ? [] : [left])]) for (const l of saidOf(ride)) say(l);
   if (proof !== null) say(proof.line);
   const closing = closingOf(rides, proof, left === null ? null : { ok: left.verdict.ok });
   say(closing.last);

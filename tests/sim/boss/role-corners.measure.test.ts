@@ -19,6 +19,11 @@
  * read and not typed: the rider's hurt radius (a rider whose middle stands that near what hurts is hit) and
  * the paint's outset (the marks' painter lays the rectangle grown by it: src/world/marks/numbers.ts).
  *
+ * SINCE THE KEEPER'S ROW O783 (Dec 10, 2026) what is told and what hurts of those five cards is the card's
+ * rectangle itself, the contract's box (role.ts, bandOn; held by tests/sim/boss/role-band-box.test.ts): the
+ * measure reads a box as it reads a capsule (its half width for the radius, its own four corners for the
+ * band's rectangle) and says nought for the corners. W4 is a capsule still and is measured as before.
+ *
  * OF W4, MUSTER LINE: its two told sides against the ring's wall (how far each reaches beyond it, in any way
  * and along the march; how far the rectangle the paint lays about a capsule does), a grid of places laid
  * over the ring's floor and beyond it on the first tell (is every place of the floor beside the aisle told,
@@ -49,7 +54,7 @@ import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { unitOf } from '../../../src/sim/boss/role';
 // The scene's own list of a picture, read and not changed (as tests/scenes/level/stampede.test.ts reads it).
 import { SceneModel } from '../../../src/scenes/level/model';
-import { inside, rideTo, roleFixture, tick } from './role-helpers';
+import { awayFrom, inside, rideTo, roleFixture, tick } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 const ASKED = process.env['LANE_CORNERS'] === '1';
@@ -133,20 +138,24 @@ function ride(f: RoleFixture, attack: string, chase = 0): Corners {
       if (h.owner !== 'boss' || h.attack !== attack || h.phase === 'spent') continue;
       const shape = wholeOf(h.shape);
       const mark = h.mark?.shape;
-      if (shape.kind !== 'capsule' || !mark || mark.kind !== 'box') continue;
+      if ((shape.kind !== 'capsule' && shape.kind !== 'box') || !mark || mark.kind !== 'box') continue;
+      // A box's half width stands where a capsule's radius does; how far a place lies from either is the
+      // helpers' own reader (role-helpers.ts, awayFrom: 0 or less inside it).
+      const half = shape.kind === 'box' ? shape.w : shape.r;
+      const away = (p: Vec): number => (shape.kind === 'box' ? Math.max(0, awayFrom(shape, p)) : awayOf(shape, p));
       if (!seen.has(h.id)) {
         seen.add(h.id);
         c.hazards += 1;
       }
       if (h.phase === 'live') {
         c.liveTicks += 1;
-        widen(c.liveR, shape.r);
-        // The leading band's own rectangle is the one that holds what hurts (role.ts, bandOn).
-        for (const p of holdingCorners(shape)) widen(c.liveCorner, awayOf(shape, p));
+        widen(c.liveR, half);
+        // The leading band's own rectangle: the box itself, or the one that holds a capsule that hurts.
+        for (const p of shape.kind === 'box' ? boxCorners(shape) : holdingCorners(shape)) widen(c.liveCorner, away(p));
       } else {
         c.toldTicks += 1;
-        widen(c.toldR, shape.r);
-        for (const p of boxCorners(mark)) widen(c.toldCorner, awayOf(shape, p));
+        widen(c.toldR, half);
+        for (const p of boxCorners(mark)) widen(c.toldCorner, away(p));
       }
     }
   }

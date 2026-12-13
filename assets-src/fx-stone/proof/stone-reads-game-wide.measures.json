@@ -1,0 +1,414 @@
+{
+ "window": "wide",
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "before": {
+  "commit": "c42cdde542946cac36731cb6b3e7e4ded01e1c72",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 3:32 PM MT",
+  "window": "wide",
+  "starter": "rune_stones"
+ },
+ "after": {
+  "commit": "f3485723a72f63e30f444966c1b307789f5b7e4d",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 3:34 PM MT",
+  "window": "wide",
+  "starter": "rune_stones"
+ },
+ "filesOfSrcThatDiffer": [
+  "src/world/effects/stones.ts"
+ ],
+ "starter": "rune_stones",
+ "cut": [
+  930,
+  200,
+  1320,
+  730
+ ],
+ "room": 3,
+ "picks": {
+  "before": {
+   "bits": 3,
+   "bitOfHit": 0.8,
+   "gapOfHit": 0.48,
+   "fromStone": 0.85,
+   "thin": 0.6,
+   "share": 0.6666666666666666,
+   "low": 0.5
+  },
+  "after": {
+   "bits": 3,
+   "bitOfHit": 1.0,
+   "gapOfHit": 0.4,
+   "fromStone": 0.85,
+   "thin": 1.0,
+   "share": 0.6666666666666666,
+   "low": 0.5
+  }
+ },
+ "traceAsLaidPx": {
+  "before": {
+   "reach": 104.71,
+   "wide": 5.41
+  },
+  "after": {
+   "reach": 116.44,
+   "wide": 11.26
+  }
+ },
+ "liftPx": 20.27,
+ "widestAcrossPx": 12.21,
+ "farthestBehindPx": 117.06,
+ "cells": [
+  {
+   "tick": 1200,
+   "theWindowsMoveOverTheGroundPx": [
+    1.335,
+    6.994
+   ],
+   "pxThatDiffer": 1802,
+   "boxOfWhatDiffers": [
+    974,
+    216,
+    1303,
+    646
+   ],
+   "pxPerL": 106.66666666666667,
+   "stones": [
+    {
+     "placePx": [
+      1146.27,
+      310.24
+     ],
+     "drawnMiddlePx": [
+      1146.27,
+      289.97
+     ],
+     "lastStepPx": 12.44,
+     "wayDeg": 141.33,
+     "acrossPx": 12.1,
+     "farthestBehindPx": 116.28
+    },
+    {
+     "placePx": [
+      1189.61,
+      384.95
+     ],
+     "drawnMiddlePx": [
+      1189.61,
+      364.69
+     ],
+     "lastStepPx": 12.44,
+     "wayDeg": 166.64,
+     "acrossPx": 11.93,
+     "farthestBehindPx": 115.98
+    },
+    {
+     "placePx": [
+      1024.06,
+      679.94
+     ],
+     "drawnMiddlePx": [
+      1024.06,
+      659.67
+     ],
+     "lastStepPx": 12.44,
+     "wayDeg": 65.36,
+     "acrossPx": 12.01,
+     "farthestBehindPx": 117.0
+    }
+   ]
+  },
+  {
+   "tick": 1201,
+   "theWindowsMoveOverTheGroundPx": [
+    1.25,
+    7.009
+   ],
+   "pxThatDiffer": 1799,
+   "boxOfWhatDiffers": [
+    978,
+    217,
+    1290,
+    650
+   ],
+   "pxPerL": 106.66666666666667,
+   "stones": [
+    {
+     "placePx": [
+      1135.31,
+      311.01
+     ],
+     "drawnMiddlePx": [
+      1135.31,
+      290.74
+     ],
+     "lastStepPx": 12.44,
+     "wayDeg": 141.33,
+     "acrossPx": 12.09,
+     "farthestBehindPx": 116.26
+    },
+    {
+     "placePx": [
+      1176.25,
+      380.82
+     ],
+     "drawnMiddlePx": [
+      1176.25,
+      360.55
+     ],
+     "lastStepPx": 12.44,
+     "wayDeg": 166.64,
+     "acrossPx": 12.0,
+     "farthestBehindPx": 116.07
+    },
+    {
+     "placePx": [
+      1027.99,
+      684.24
+     ],
+     "drawnMiddlePx": [
+      1027.99,
+      663.98
+     ],
+     "lastStepPx": 12.44,
+     "wayDeg": 65.36,
+     "acrossPx": 11.83,
+     "farthestBehindPx": 116.75
+    }
+   ]
+  },
+  {
+   "tick": 1202,
+   "theWindowsMoveOverTheGroundPx": [
+    1.172,
+    7.023
+   ],
+   "pxThatDiffer": 1795,
+   "boxOfWhatDiffers": [
+    982,
+    218,
+    1276,
+    654
+   ],
+   "pxPerL": 106.66666666666667,
+   "stones": [
+    {
+     "placePx": [
+      1124.42,
+      311.76
+     ],
+     "drawnMiddlePx": [
+      1124.42,
+      291.49
+     ],
+     "lastStepPx": 12.44,
+     "wayDeg": 141.33,
+     "acrossPx": 11.63,
+     "farthestBehindPx": 116.02
+    },
+    {
+     "placePx": [
+      1162.97,
+      376.67
+     ],
+     "drawnMiddlePx": [
+      1162.97,
+      356.4
+     ],
+     "lastStepPx": 12.44,
+     "wayDeg": 166.64,
+     "acrossPx": 12.02,
+     "farthestBehindPx": 115.56
+    },
+    {
+     "placePx": [
+      1032.01,
+      688.53
+     ],
+     "drawnMiddlePx": [
+      1032.01,
+      668.26
+     ],
+     "lastStepPx": 12.44,
+     "wayDeg": 65.36,
+     "acrossPx": 12.2,
+     "farthestBehindPx": 117.02
+    }
+   ]
+  },
+  {
+   "tick": 1203,
+   "theWindowsMoveOverTheGroundPx": [
+    1.086,
+    7.037
+   ],
+   "pxThatDiffer": 1198,
+   "boxOfWhatDiffers": [
+    986,
+    323,
+    1263,
+    659
+   ],
+   "pxPerL": 106.66666666666667,
+   "stones": [
+    {
+     "placePx": [
+      1149.78,
+      372.51
+     ],
+     "drawnMiddlePx": [
+      1149.78,
+      352.24
+     ],
+     "lastStepPx": 12.44,
+     "wayDeg": 166.64,
+     "acrossPx": 12.02,
+     "farthestBehindPx": 115.71
+    },
+    {
+     "placePx": [
+      1036.11,
+      692.8
+     ],
+     "drawnMiddlePx": [
+      1036.11,
+      672.54
+     ],
+     "lastStepPx": 12.44,
+     "wayDeg": 65.36,
+     "acrossPx": 12.01,
+     "farthestBehindPx": 116.9
+    },
+    {
+     "placePx": [
+      1113.62,
+      312.5
+     ],
+     "drawnMiddlePx": [
+      1113.62,
+      292.23
+     ],
+     "how": "at a corner or let go: the round of the reach about it"
+    }
+   ]
+  },
+  {
+   "tick": 1204,
+   "theWindowsMoveOverTheGroundPx": [
+    1.008,
+    7.048
+   ],
+   "pxThatDiffer": 1204,
+   "boxOfWhatDiffers": [
+    990,
+    318,
+    1250,
+    663
+   ],
+   "pxPerL": 106.66666666666667,
+   "stones": [
+    {
+     "placePx": [
+      1136.66,
+      368.34
+     ],
+     "drawnMiddlePx": [
+      1136.66,
+      348.07
+     ],
+     "lastStepPx": 12.44,
+     "wayDeg": 166.65,
+     "acrossPx": 12.14,
+     "farthestBehindPx": 115.79
+    },
+    {
+     "placePx": [
+      1040.3,
+      697.07
+     ],
+     "drawnMiddlePx": [
+      1040.3,
+      676.8
+     ],
+     "lastStepPx": 12.44,
+     "wayDeg": 65.36,
+     "acrossPx": 12.01,
+     "farthestBehindPx": 116.72
+    },
+    {
+     "placePx": [
+      1112.61,
+      305.45
+     ],
+     "drawnMiddlePx": [
+      1112.61,
+      285.18
+     ],
+     "how": "at a corner or let go: the round of the reach about it"
+    }
+   ]
+  },
+  {
+   "tick": 1205,
+   "theWindowsMoveOverTheGroundPx": [
+    0.922,
+    7.06
+   ],
+   "pxThatDiffer": 1199,
+   "boxOfWhatDiffers": [
+    994,
+    314,
+    1237,
+    668
+   ],
+   "pxPerL": 106.66666666666667,
+   "stones": [
+    {
+     "placePx": [
+      1123.63,
+      364.15
+     ],
+     "drawnMiddlePx": [
+      1123.63,
+      343.88
+     ],
+     "lastStepPx": 12.44,
+     "wayDeg": 166.65,
+     "acrossPx": 12.21,
+     "farthestBehindPx": 115.77
+    },
+    {
+     "placePx": [
+      1044.56,
+      701.32
+     ],
+     "drawnMiddlePx": [
+      1044.56,
+      681.05
+     ],
+     "lastStepPx": 12.44,
+     "wayDeg": 65.36,
+     "acrossPx": 11.96,
+     "farthestBehindPx": 117.06
+    },
+    {
+     "placePx": [
+      1111.68,
+      298.39
+     ],
+     "drawnMiddlePx": [
+      1111.68,
+      278.12
+     ],
+     "how": "at a corner or let go: the round of the reach about it"
+    }
+   ]
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The Rune Stone trace, in the game, before and after, six ticks on end, level 1 from tick 1200, the computer, c42cdde5 and f3485723 - main 57b00891 - 2412x1851.jpg",
+  "bytes": 2088622
+ },
+ "faults": "(1) ONE THING READS AS ANOTHER: the stone itself is as it was, a small round blue thing no larger than a gem; with the trace it reads as a thing in flight, but three short dashes on a line can also read as an aiming line. (2) FLICKER OR POP, MOTION: the three lengths are one picture each and ride stiff behind the stone; whether they crackle or stand like a drawn line is NOT SEEN, no picture in motion was made. (3) A stone that has struck and is let go fades where it stands with no trace (as before). (4) PARTS PASS THROUGH EACH OTHER: the lower stone's trace runs across the knight's bar and past the horse's hooves; the order of the layers is the scene's. (5) FLAT: the trace throws no light on the grass. (6) DOES NOT MATCH THE APPROVED PICTURE: NOT SET BESIDE the approved WE3-4 on this leaf."
+}

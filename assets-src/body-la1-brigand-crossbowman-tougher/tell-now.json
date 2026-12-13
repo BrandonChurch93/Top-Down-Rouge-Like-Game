@@ -1,0 +1,42 @@
+{
+ "note": "PICKS of the sheet `the tougher Brigand Crossbowman's tell as this tree draws it, with the sight glint laid` (the regular's tell-now.mjs and tell-now.py run with `--part body-la1-brigand-crossbowman-tougher`; owed since Dec 10, 2026 as `the glint's still on the tougher Crossbowman`, the lead's kp47 of Dec 11, 2026 and the painter's Q15): a sheet's picks, no number of the game, NOTHING READ BY THE GAME. Every word is the regular's (assets-src/body-la1-brigand-crossbowman/tell-now.json, its note tells each) but these: `who`: how the sheet calls him. `replay`: A LIST, every stored ride of this tree on a level of the tougher tier of his land (src/world/sheets/levels.ts: a regular is listed in the picture TOUGHER from the setting `tier2_from_level` on; which arrivals come tougher is the clock's, src/sim/director/tier.ts), the longest first, each played as it is stored; a window takes the first of them that shows him so and the record names the rides played through without (MEASURED Dec 11, 2026, 5:53 AM MT: the first of the list, alone, showed no such hold in the wide screen in its whole length). `key`: the pack's name of the last key of the tougher form's wind-up. `from`: the ride's first step (where he first stands in it is not known before the ride; the first step found is told). `limit`: the steps of the longest ride of the list, so a search ends with its ride.",
+ "who": "tougher Brigand Crossbowman",
+ "windows": [
+  "wide",
+  "ipad",
+  "phoneUpright",
+  "phoneSideways"
+ ],
+ "replay": [
+  "judged/la1-10-all-seed-20261203-ipad.json",
+  "judged/la1-8-none-seed-20261204-wide.json",
+  "judged/la1-8-none-seed-20261203-ipad.json",
+  "judged/la1-8-none-seed-20261203-phone-upright.json",
+  "judged/la1-8-none-seed-20261205-phone-sideways.json"
+ ],
+ "key": "body-la1-brigand-crossbowman-tougher/windup-3",
+ "from": 0,
+ "limit": 61298,
+ "edgePx": 60,
+ "mostSteps": 60,
+ "sameL": 0.3,
+ "boxL": [
+  -1.3,
+  -1.5,
+  1.3,
+  0.6
+ ],
+ "nearL": 0.3,
+ "headL": 0.1,
+ "big": 3,
+ "quality": 92,
+ "paper": "18161C",
+ "ink": "E8E2D4",
+ "title": 30,
+ "type": 20,
+ "small": 15,
+ "line": 28,
+ "pad": 12,
+ "gap": 6,
+ "most": 3000000
+}

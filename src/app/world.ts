@@ -6,13 +6,19 @@
 // The shape is the one the owner of src/world/index.ts mailed (Q1, Dec 3, 2026): `install(base?)` gives a door
 // with `ready`, `enter(level)`, `leave(level)` and `faults()`; enter never rejects; twice is one load.
 import type { Texture } from 'pixi.js';
+import { settingNumber } from '../data/index';
 import { asksOver } from '../ui/kit-register';
 import type { Hold, KitRegister } from '../ui/kit-register';
 import { levelLooks } from '../scenes/level/level-looks';
 import type { State } from '../sim/contract/index';
 import { lostOverLive } from '../ui/flow';
 import type { RunUi } from '../ui/flow';
+import type { LayoutElement } from '../ui/layouts';
+import type { BarFrame, ListedBar, Shown } from '../ui/small-bar-part';
+import { pinnedRect } from '../ui/window-rule';
+import type { Family, Pin, WindowLayout } from '../ui/window-rule';
 import * as world from '../world/index';
+import { FIELD_UNIT_SETTING, HEALTH_FRAMES } from '../world/marks/field';
 
 /**
  * A body a level can show, as the scene will say it on a body's item: the look, the form and the picture
@@ -197,6 +203,41 @@ export interface TakesFieldHalted { setFieldHalted?(on: boolean): void }
 export function tellFieldHalted(scene: TakesFieldHalted, state: State | null, ui: Pick<RunUi, 'controllerLost'>): void {
   scene.setFieldHalted?.(state !== null && lostOverLive(state, ui));
 }
+/** A box of the window as the scene's door takes it (src/contracts/level-scene.ts `setCovered`): the canvas's device pixels, from the window's top left. */
+export interface CoveredBox { x: number; y: number; w: number; h: number }
+/** The part of a scene that takes the boxes the page covers the field with (src/contracts/level-scene.ts `setCovered`). Absent on a scene that holds nothing from under a box. */
+export interface TakesCovered { setCovered?(figures: readonly CoveredBox[] | null, standing?: readonly CoveredBox[] | null): void }
+/** The name of the run's clock's part in the layouts of the screens over a ride (src/ui/layouts: at each file's top level, its words the key `run.hud.clock`). */
+export const RUN_CLOCK = 'clock';
+/**
+ * THE BOX OF THE RUN'S CLOCK, TOLD TO THE SCENE BEFORE EACH DRAWING (the keeper's row O2577; the lead's pm171 of
+ * Dec 10, 2026, 1:51 AM MT: "on the sideways phone at the fields top the runs clock is drawn across the upper
+ * gates spikes of land 1 ... it is the interfaces place, not the walls"; src/contracts/level-scene.ts
+ * `setCovered`: "`standing`, the boxes under which it draws its standing pictures thin (the run's clock ...)",
+ * "in the canvas's device pixels, as `resize` has them", "Told by the page (src/app/) at a frame"; lent to the
+ * scene's builder by the app's builder, Dec 11, 2026, 8:40 PM and 8:48 PM MT).
+ * `laid`: the screen as the page last laid it, with the family it was laid for (src/app/game.ts `laidNow`);
+ * `lay`: the window's layout. The clock is the laid part named RUN_CLOCK at the list's top level, and its box
+ * is where the window's rule places it (src/ui/window-rule.ts `pinnedRect`, which the composer places a pinned
+ * part by), handed as the second list. The box is taken back (null) where no screen is laid, where the screen
+ * laid shows no such part with a box and a pin, and where the screen was laid for another family than the
+ * window's (a phone turned: the page lays the screen again steps later). A scene without the door is told nothing.
+ * PICK (the door says "the run's clock" and names no part): THE CLOCK'S OWN BOX ALONE, not its two flourishes
+ * beside it. Why: the row is of the numerals on the spikes; the flourishes are small and stand lower. To undo:
+ * hand the flourishes' boxes with it.
+ * PICK (the door takes two lists in one call): THE FIRST LIST IS HANDED null, AS IT STOOD: no file of the page
+ * tells the figures' boxes (the keeper's row O893 (iii), not this row), and null "takes a list back", which
+ * for a list never told changes nothing. To undo: hand the banner's boxes here when that row is built.
+ * PICK: TOLD AT EVERY PICTURE, as `tellFieldHalted` is: the scene keeps the word through reset(), and the same
+ * word told again changes nothing in it. To undo: tell at a change of the screen alone.
+ */
+export function tellCovered(scene: TakesCovered, laid: { laid: { elements: readonly LayoutElement[] }; family: Family } | null, lay: WindowLayout): void {
+  const clock = laid === null || laid.family !== lay.family ? undefined : laid.laid.elements.find((el) => el.name === RUN_CLOCK && el.box !== undefined && el.pin !== undefined);
+  if (clock === undefined) { scene.setCovered?.(null, null); return; }
+  const [x, y, width, height] = clock.box as [number, number, number, number];
+  const rect = pinnedRect(lay, { x, y, width, height }, clock.pin as Pin);
+  scene.setCovered?.(null, [{ x: rect.x, y: rect.y, w: rect.width, h: rect.height }]);
+}
 /**
  * The part of a scene that takes the player's Guide arrows (the level's view, `setGuideArrows`; the scene agent's
  * mail of Dec 3, 2026, 11:11 PM MT: on until it is called, standing through reset(); the lead's order of 11:33 PM
@@ -212,6 +253,25 @@ export interface TakesGuideArrows { setGuideArrows?(on: boolean): void }
 export interface NamesCued { cuedBodies?(): readonly number[] }
 /** The elites the scene cues now, copied: the scene's list is its own and is used again by its next tick. */
 export const cuedOf = (scene: NamesCued): number[] => [...(scene.cuedBodies?.() ?? [])];
+/**
+ * The part of a scene that hands the small health bars its last picture listed and that picture's camera (the
+ * level's view, `listedBars` and `pictureCamera`; the keeper's row O1829: the edge marker gives way to its own
+ * body's bar, src/ui/small-bar-part.ts). Absent on a scene before those doors: then no bar is a part and the
+ * marks stand as they stood.
+ */
+export interface ListsBars { listedBars?(): readonly ListedBar[]; pictureCamera?(): Shown | null }
+/** What src/ui/small-bar-part.ts `smallBarParts` is handed of the scene and of the bars' painter. */
+export interface BarsSeen { readonly bars: readonly ListedBar[]; readonly track: BarFrame | null; readonly unitL: number; readonly cam: Shown }
+/**
+ * The bars of the scene's last picture, the bar's frame and the part's unit as their painter reads them
+ * (src/world/marks/field.ts), and the picture's camera; null where the scene has no such door or no picture yet.
+ */
+export function barsSeen(scene: ListsBars): BarsSeen | null {
+  const cam = scene.pictureCamera?.() ?? null;
+  const bars = scene.listedBars?.();
+  if (cam === null || bars === undefined) return null;
+  return { bars, track: world.frameInfo(HEALTH_FRAMES.track), unitL: settingNumber(FIELD_UNIT_SETTING), cam };
+}
 
 /**
  * The part of the screens' kit that holds its pictures by the time (src/ui/paint.ts `Kit.hold`): `run` where a
@@ -500,10 +560,20 @@ export class WorldBoot {
     this.sendEach(due);
   }
 
-  /** The door is asked for a level's land, by a ride that begins (`begin`) or by a press (`ask`); the same level again asks nothing. */
+  /**
+   * The door is asked for a level's land, by a ride that begins (`begin`) or by a press (`ask`); the same level again asks nothing.
+   * ANOTHER LEVEL OF THE LAND THAT STANDS IS ENTERED WITH NO LEAVE BETWEEN (row O1562 of work/OWED.md, the third
+   * screens' helper's: "Between two levels of one land the land's base pictures are decoded again: the app
+   * leaves a level before it enters the next"). The door's own `enter` brings a land that stands to another of
+   * its levels: what the level adds is loaded, what it drops is let go, the rest stays
+   * (tests/world/sheets/groups.test.ts); its `leave` lets the whole land go, and the enter after it decoded
+   * the base again. The land of a level is the world's own word for it (src/world/index.ts `packOf`), so no
+   * name is cut apart here. A level of another land leaves the land before, as it did; the level's end
+   * (`drop`) leaves the level that stands, once.
+   */
   private enter(level: string, ride: State | null = null): Promise<boolean> {
     if (this.level === level && this.waiting !== null) return this.waiting;
-    if (this.level !== null) this.door.leave(this.level);
+    if (this.level !== null && world.packOf(this.level) !== world.packOf(level)) this.door.leave(this.level);
     this.level = level;
     this.stands = false;
     this.laid = false;

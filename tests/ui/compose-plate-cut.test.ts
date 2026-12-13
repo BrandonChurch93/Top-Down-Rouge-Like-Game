@@ -18,6 +18,8 @@ import { nameOf, words } from '../../src/ui/words';
 const PARTS = 4;
 const NEAR = 6; // digits a place in the window is held to
 const INK = '#ffffff';
+/** The two sides of an edge a border lies on, half on each: a count, not a number of the game. */
+const SIDES = 2;
 function composed(file: LayoutFile, family: Family) {
   const ref = referenceSize(family);
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
@@ -57,11 +59,16 @@ describe('a plain plate cut by a pane', () => {
         // The box as laid: its border and its corners stand where they stood, out of sight past the pane's foot.
         expect(kept.rect.height).toBeCloseTo(h * k, NEAR);
         expect(kept.clip).toBeDefined();
-        expect(kept.clip!.y).toBeCloseTo(kept.rect.y, NEAR);
-        expect(kept.clip!.height).toBeCloseTo(part * k, NEAR);
-        expect(kept.clip!.x).toBeCloseTo(kept.rect.x, NEAR);
-        expect(kept.clip!.width).toBeCloseTo(kept.rect.width, NEAR);
+        // The part in sight ends at the pane's foot. On the sides the pane does not cut it reaches as far as the
+        // plate is drawn: its box, and for the bordered one the half of the border that lies outside the box
+        // (tests/ui/plate-cut-border.test.ts holds it on the painter).
+        const out = kept.stroke !== null ? kept.strokeW / SIDES : 0;
+        expect(kept.clip!.y).toBeCloseTo(kept.rect.y - out, NEAR);
+        expect(kept.clip!.y + kept.clip!.height).toBeCloseTo(kept.rect.y + part * k, NEAR);
+        expect(kept.clip!.x).toBeCloseTo(kept.rect.x - out, NEAR);
+        expect(kept.clip!.width).toBeCloseTo(kept.rect.width + out + out, NEAR);
       }
+      expect(bordered.strokeW).toBeGreaterThan(0);
       expect(bare.rect.height).toBeCloseTo(part * k, NEAR);
       expect(bare.clip).toBeUndefined();
       expect(whole.rect.height).toBeCloseTo(part * k, NEAR);

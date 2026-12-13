@@ -120,7 +120,7 @@ const lineOf = (h: Hazard) => h.shape as Extract<Shape, { kind: 'capsule' }>;
 const bearingOf = (h: Hazard) => bearing({ x: lineOf(h).x0, y: lineOf(h).y0 }, { x: lineOf(h).x1, y: lineOf(h).y1 });
 /**
  * A line's two ends, from the sceptre to the wall: the two rims of the capsule it is told as (role.ts,
- * bandOn: the capsule is as wide as the card and drawn in at both ends by its own radius; BUILD-36).
+ * boltOn: the capsule is as wide as the card and drawn in at both ends by its own radius; BUILD-36).
  */
 const startOf = (h: Hazard): Vec => at({ x: lineOf(h).x0, y: lineOf(h).y0 }, bearingOf(h), -lineOf(h).r);
 const endOf = (h: Hazard): Vec => at({ x: lineOf(h).x1, y: lineOf(h).y1 }, bearingOf(h), lineOf(h).r);

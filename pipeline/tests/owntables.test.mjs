@@ -321,3 +321,149 @@ test('settings: a name and its value in one pair of code marks is a setting wher
   const both = readSettingOccurrences(md(`Words \`${name} = ${raw}\`.\n\nThe value: \`${name}\` = ${raw}.`)).occurrences;
   assert.deepEqual(both.map((o) => o.line), [3]);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026): the stops of the
+// reader that the plan and the where file as they stand never meet. A made-up plan of one file and a made-up
+// where file, read by the reader itself; no word of the game is typed in them.
+const madeUp = (() => {
+  const HEAD = whereText.split('\n')[0].split('\t');
+  const lines = [
+    '# Top', // 1
+    '## Things', // 2
+    'lead words `s_a` and `s_none`', // 3
+    '', // 4
+    '| Thing | Stage 1 | Stage 2 | Cost |', // 5
+    '|---|---|---|---|', // 6
+    '| Alpha (note) | one: first words | two: second words | `s_b` LA1 |', // 7
+    '| Beta | uno: w: x | dos: y | 4 |', // 8
+    '', // 9
+    '## More', // 10
+    '- a bullet', // 11
+    'words', // 12
+    '- another `s_a`', // 13
+    '## About', // 14
+    '', // 15
+    '| Thing | Note | Stage 9 |', // 16
+    '|---|---|---|', // 17
+    '| Beta | n2 | k: v |', // 18
+    '| Alpha | n1 LA2 `s_a` | k: v |', // 19
+    '', // 20
+    '## Bare', // 21
+    'words only', // 22
+    '## Group', // 23
+    '### G one', // 24
+    '', // 25
+    '| Item | Shown name |', // 26
+    '|---|---|', // 27
+    '| a_x | Ax Name |', // 28
+    '| b_x | Twin |', // 29
+    '| c_x | Twin |', // 30
+    '', // 31
+    '### G two', // 32
+    '', // 33
+    '| Item | Other |', // 34
+    '|---|---|', // 35
+    '| d_x | y |', // 36
+    '', // 37
+    '## Joins', // 38
+    '', // 39
+    '| Item | J |', // 40
+    '|---|---|', // 41
+    '| a_x | j1 |', // 42
+    '| Ax Name | j2 |', // 43
+    '', // 44
+    '## Twins', // 45
+    '', // 46
+    '| Item | J |', // 47
+    '|---|---|', // 48
+    '| Twin | j |', // 49
+    '', // 50
+    '## Last', // 51
+    '- the last line', // 52
+  ];
+  const strings = Object.fromEntries(['alpha_one', 'alpha_two', 'beta_uno', 'beta_dos'].flatMap((id) => [[`k.${id}.name`, id.split('_')[1]], [`k.${id}.line`, 'x']]).concat([['j.alpha', 'x'], ['j.beta', 'x']]));
+  const row = (o) => HEAD.map((h) => o[h] ?? '').join('\t');
+  const things = { table: 'things', part: 'rows', plan_file: 'p.md', heading: 'Things', first_column: 'Thing', id: 'slug', text_keys: 'k.<id>.name=name, k.<id>.line', settings_of: 'Things', bullets_of: 'More', stage_columns: 'Stage <n>', stage_id: '<row>_<stage>' };
+  const about = { table: 'things', part: 'about', plan_file: 'p.md', heading: 'About', first_column: 'Thing', id: 'slug' };
+  const read = (rows, o = {}) => readOwnTables(new Map([['plan/p.md', parseMd((o.lines ?? lines).join('\n'))]]), 'plan', { s_a: {}, s_b: {} }, o.strings ?? strings, { path: 'w.tsv', text: [o.head ?? HEAD.join('\t'), ...rows.map(row)].join('\n') + '\n' });
+  const fails = (rows, re, o) => assert.throws(() => read(rows, o), (e) => e instanceof TableError && re.test(e.message), String(re));
+  return { HEAD, lines, strings, things, about, read, fails };
+})();
+
+test('own tables: the reader on a made-up plan: the rows, their stages and text keys, the settings and bullets of a section to its last line, and a second table joined row by row', () => {
+  const { things, about, read } = madeUp;
+  const r = read([things, about]);
+  const t = r.values.tables.things, p = r.provenance.things;
+  assert.deepEqual(r.values.order, ['things']);
+  assert.deepEqual(r.names, ['things']);
+  assert.deepEqual(r.counts, { tables: 1, rows: 2, joinedRows: 2, stages: 4, textKeys: 8, byTable: { things: 2 } });
+  assert.deepEqual([t.file, t.heading, t.header, t.order], ['plan/p.md', ['Things'], ['Thing', 'Stage 1', 'Stage 2', 'Cost'], ['alpha', 'beta']]);
+  // a row: its name, its cells but the first and the stages, the settings and lands of its line and of the line joined to it
+  assert.equal(t.rows.alpha.name, 'Alpha (note)');
+  assert.deepEqual(Object.keys(t.rows.alpha.cells), ['Cost']);
+  assert.equal(t.rows.alpha.cells.Cost.raw, '`s_b` LA1');
+  assert.deepEqual(t.rows.alpha.settings, ['s_b', 's_a']);
+  assert.deepEqual(t.rows.alpha.lands, ['LA1', 'LA2']);
+  assert.deepEqual(t.rows.beta.settings, []);
+  // the stages: the name before the first colon, the words after it, the id by the rule, the keys of the text file
+  assert.deepEqual(t.rows.alpha.stages, [
+    { stage: 1, id: 'alpha_one', name: 'one', words: 'first words', textKeys: ['k.alpha_one.name', 'k.alpha_one.line'] },
+    { stage: 2, id: 'alpha_two', name: 'two', words: 'second words', textKeys: ['k.alpha_two.name', 'k.alpha_two.line'] },
+  ]);
+  assert.deepEqual(t.rows.beta.stages.map((s) => [s.id, s.name, s.words]), [['beta_uno', 'uno', 'w: x'], ['beta_dos', 'dos', 'y']]);
+  // the section's settings from its heading to the line above the next, the bullets of another section
+  assert.deepEqual(t.sectionSettings, ['s_a', 's_b']);
+  assert.deepEqual(p.sectionSettings, { file: 'plan/p.md', heading: 'Things', line: 2, endLine: 9 });
+  assert.deepEqual(t.bullets, ['a bullet', 'another `s_a`']);
+  assert.deepEqual(p.bullets, { file: 'plan/p.md', heading: 'More', lines: [11, 13] });
+  assert.deepEqual([p.where, p.headerLines, p.lines], [{ file: 'w.tsv', line: 2 }, [5], { alpha: 7, beta: 8 }]);
+  // the joined part
+  assert.deepEqual([t.rows.alpha.parts.about.name, Object.keys(t.rows.alpha.parts.about.cells), t.rows.alpha.parts.about.cells.Note.raw], ['Alpha', ['Note', 'Stage 9'], 'n1 LA2 `s_a`']);
+  assert.deepEqual([t.parts.about.heading, t.parts.about.header], [['About'], ['Thing', 'Note', 'Stage 9']]);
+  assert.deepEqual([p.parts.about.where.line, p.parts.about.headerLines, p.parts.about.lines], [3, [16], { beta: 18, alpha: 19 }]);
+  // a section that is the last of its file ends at the file's last line, and its bullet there is read
+  const last = read([{ ...things, bullets_of: 'Last' }]);
+  assert.deepEqual([last.values.tables.things.bullets, last.provenance.things.bullets.lines], [['the last line'], [52]]);
+  // tables of one kind laid end to end under a heading: each row with its group
+  const wild = read([{ table: 'items', part: 'rows', plan_file: 'p.md', heading: 'Group/*', first_column: 'Item', id: 'cell' }], { lines: madeUp.lines.map((l) => (l === '| Item | Other |' ? '| Item | Shown name |' : l)) });
+  assert.deepEqual([wild.values.tables.items.order, wild.values.tables.items.groups, wild.values.tables.items.rows.d_x.group, wild.values.tables.items.heading], [['a_x', 'b_x', 'c_x', 'd_x'], ['G one', 'G two'], 'G two', ['Group']]);
+});
+
+test('own tables: the reader on a made-up plan stops by name', () => {
+  const { HEAD, lines, strings, things, about, fails } = madeUp;
+  const bare = { table: 'things', part: 'rows', plan_file: 'p.md', heading: 'Things', first_column: 'Thing', id: 'slug' };
+  // the header of the where file
+  fails([things], /^w\.tsv: the header must be /, { head: HEAD.slice(0, -1).join('\t') });
+  fails([things], /^w\.tsv: the header must be /, { head: [...HEAD, 'x'].join('\t') });
+  // each of the six cells a row needs, empty in turn
+  for (const k of ['table', 'part', 'plan_file', 'heading', 'first_column', 'id']) fails([{ ...bare, [k]: '' }], /^w\.tsv line 2: table, part, plan_file, heading, first_column and id are needed$/);
+  // a plan file that is not read
+  fails([{ ...bare, plan_file: 'none.md' }], /^w\.tsv line 2: the plan file plan\/none\.md is not read$/);
+  // a heading of the settings or the bullets that stands nowhere, or twice
+  fails([{ ...bare, settings_of: 'Nowhere' }], /^w\.tsv line 2: 0 headings read "Nowhere"; one is needed$/);
+  fails([{ ...bare, bullets_of: 'More' }], /^w\.tsv line 2: 2 headings read "More"; one is needed$/, { lines: [...lines, '## More', '- x'] });
+  // a section with no bullet
+  fails([{ ...bare, bullets_of: 'Bare' }], /^w\.tsv line 2: no bullet stands under "Bare"$/);
+  // a string that is not the plan's name of its row, and a check the reader does not know
+  fails([things], /^w\.tsv line 2: plan\/p\.md line 7: the string of k\.alpha_two\.name is "other" and the plan's row names "two"; the two are one name$/, { strings: { ...strings, 'k.alpha_two.name': 'other' } });
+  fails([{ ...things, text_keys: 'k.<id>.name=same' }], /^w\.tsv line 2: plan\/p\.md line 7: "k\.<id>\.name=same" asks a check this reader does not know/);
+  // tables laid end to end that do not have one header
+  fails([{ table: 'items', part: 'rows', plan_file: 'p.md', heading: 'Group/*', first_column: 'Item', id: 'cell' }], /^w\.tsv line 2: the tables under "Group\/\*" do not have one header \(plan\/p\.md line 34\)$/);
+  // stage columns the header does not hold, and a stage cell that is no name and words
+  fails([{ ...bare, stage_columns: 'Step <n>' }], /^w\.tsv line 2: no column of the header reads "Step <n>"$/);
+  fails([{ ...bare, stage_columns: 'Stage <n>' }], /^w\.tsv line 2: plan\/p\.md line 8, column "Stage 2": the cell is not "<name>: <words>"$/, { lines: lines.map((l) => l.replace('dos: y', 'dos y')) });
+  // no row with an id
+  fails([{ ...bare, only: 'Gamma' }], /^w\.tsv line 2: the table of plan\/p\.md under "Things" gives no row with an id by the rule "slug"$/);
+  // the rows of a table twice, and a joined part before the rows
+  fails([bare, bare], /^w\.tsv line 3: the table things has two rows of the part "rows"$/);
+  fails([about], /^w\.tsv line 2: the part "about" stands before the rows of things$/);
+  // a joined part reads its cells only: each other cell in turn
+  for (const more of [{ only: 'A' }, { settings_of: 'Things' }, { bullets_of: 'More' }, { stage_columns: 'Stage <n>' }, { text_keys: 'j.<id>' }]) fails([bare, { ...about, ...more }], /^w\.tsv line 3: a joined part reads its cells only$/);
+  // a row that two rows of the first table answer to joins no one row; two rows that join one row
+  const items = { table: 'items', part: 'rows', plan_file: 'p.md', heading: 'G one', first_column: 'Item', id: 'cell' };
+  fails([items, { ...items, part: 'twins', heading: 'Twins', id: 'slug' }], /^w\.tsv line 3: the row "Twin" \(plan\/p\.md line 49\) joins no one row of items$/);
+  fails([items, { ...items, part: 'joins', heading: 'Joins', id: 'slug' }], /^w\.tsv line 3: two rows of plan\/p\.md join the row a_x of items$/);
+  // rows of the first table left with no row of the second: one, and several
+  fails([bare, about], /^w\.tsv line 3: the row alpha of things has no row in the table of plan\/p\.md under "About"$/, { lines: lines.filter((l) => !l.startsWith('| Alpha | n1')) });
+  fails([items, { ...items, part: 'joins', heading: 'Joins', id: 'slug' }], /^w\.tsv line 3: the rows b_x, c_x of items have no row in the table of plan\/p\.md under "Joins"$/, { lines: lines.filter((l) => !l.startsWith('| Ax Name |')) });
+});

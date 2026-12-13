@@ -13,7 +13,15 @@
 //   2. a mark seen live: its blast came;
 //   3. a mark taken off in its tell before its live tick: no blast, though a hit of another's is counted;
 //   4. a mark that leaves the list on its live tick with no hit counted (its maker took it off): no blast;
-//   5. a mark that still stands in its tell: no blast.
+//   5. a mark that still stands in its tell: no blast;
+//   6. a mark the Iron Bulwark turned into 0 on its first live tick is never seen live, no hit is counted,
+//      and its blast came (THE RULINGS of the lead, Dec 10, 2026, 9:53 and 11:02 AM MT, rows O2717 and
+//      O2720: "a hit that the shield turns into 0 is a landed hit of 0 and starts safety_after_hit_s and
+//      contact_damage_interval_s"; "a shot of one hit that the Iron Bulwark blocks is spent as on a landed
+//      hit"). MEASURED by the rider's builder on his 44d9a601 (2:50 PM MT that day): the lob laid on tick
+//      48014 of the kiter's ride of the third level, "3 rings of 3, its last never seen live: its clouds:
+//      expected 1 to be +0". The rider's part is played as his 44d9a601 has it (src/sim/rider/index.ts,
+//      startClocks: the clock of safety set, no count of a landed hit).
 // No test of this file is about the view: the bed is laid at the view of 1 by name. The mark's times and
 // its size are the lob's own, read from the kit by name; no number of the game is typed.
 import { describe, expect, it } from 'vitest';
@@ -55,15 +63,21 @@ function laid(): Laid {
 /**
  * One tick as the loop has it for this mark: the watcher reads, the clock steps, the enemies' move turns
  * the mark's phase, the rider's part (`lands`: a live `once` mark that lands is spent by his own word and
- * the hit is counted, src/sim/rider/index.ts takeHits; `other`: a hit of another's is counted), the clean-up.
+ * the hit is counted, src/sim/rider/index.ts takeHits; `turned`: a live `once` mark the Iron Bulwark turns
+ * into 0 is spent by the same word, the clock of safety is started and no hit is counted; `other`: a hit of
+ * another's is counted), the clean-up.
  */
-function tick(l: Laid, part: { lands?: boolean; other?: boolean } = {}): void {
+function tick(l: Laid, part: { lands?: boolean; turned?: boolean; other?: boolean } = {}): void {
   l.watcher.inputs(l.bed.state);
   l.bed.state.clock.tick += ONE;
   l.bed.ctx.modules.enemies.move(l.bed.state, l.bed.ctx);
   if (part.lands === true && l.mark.phase === 'live') {
     spend(l.mark);
     l.bed.state.stats.hitsTaken += ONE;
+  }
+  if (part.turned === true && l.mark.phase === 'live') {
+    spend(l.mark);
+    l.bed.state.rider.safetyUntil = l.bed.state.clock.tick + ticksOf(data.number('safety_after_hit_s'));
   }
   if (part.other === true) l.bed.state.stats.hitsTaken += ONE;
   l.bed.ctx.modules.enemies.cleanUp(l.bed.state, l.bed.ctx);
@@ -134,6 +148,7 @@ describe('the sign that a mark\'s blast came, by what the watcher saw (LA2-black
     const seen = l.seen();
     expect(seen.leftTick).toBe(l.mark.liveAt);
     expect(seen.leftHits).toBe(seen.lastHits);
+    expect(seen.leftSafe, 'no clock of safety started over that step').toBe(seen.lastSafe);
     expect(burstSeen(seen)).toBe(false);
   });
 
@@ -143,5 +158,21 @@ describe('the sign that a mark\'s blast came, by what the watcher saw (LA2-black
     l.watcher.inputs(l.bed.state);
     expect(l.seen().leftTick).toBe(NO_TICK);
     expect(burstSeen(l.seen())).toBe(false);
+  });
+
+  it('a mark the Iron Bulwark turned into 0 on its first live tick is never seen live, no hit is counted, and its blast came (the lead\'s rulings O2717 and O2720)', { timeout: PACK_MS }, () => {
+    const l = laid();
+    toLastTell(l);
+    tick(l, { turned: true });
+    l.watcher.inputs(l.bed.state);
+    const seen = l.seen();
+    expect(l.bed.state.hazards.some((h) => h.id === l.mark.id), 'spent in the step it turned live, and cleaned').toBe(false);
+    expect(seen.liveSeen, 'the watcher never saw it live').toBe(NO_TICK);
+    expect(seen.lastPhase).toBe('tell');
+    expect(seen.lastTick).toBe(l.mark.liveAt - ONE);
+    expect(seen.leftTick, 'gone on the read of its live tick').toBe(l.mark.liveAt);
+    expect(seen.leftHits, 'no hit of the rider\'s counted over that step').toBe(seen.lastHits);
+    expect(seen.leftSafe, 'the clock of safety started over that step').toBeGreaterThan(seen.lastSafe);
+    expect(burstSeen(seen), 'its blast came').toBe(true);
   });
 });

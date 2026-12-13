@@ -42,7 +42,7 @@ const KEYS = Array.from({ length: SWING.keys }, (_, i) => i + 1);
 const PACKED = (() => {
   const read = readPart(join(ROOT, 'assets-src', PART)) as { part: unknown; faults: string[] };
   if (read.faults.length) throw new Error(read.faults.join('; '));
-  const frames = (buildPart(read.part, sharpest()) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames;
+  const frames = (buildPart(read.part, sharpest().pxPerL) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames;
   return new Map(frames.map((f) => [f.key, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay }]));
 })();
 const book: FrameBook = (name) => PACKED.get(name) ?? null;

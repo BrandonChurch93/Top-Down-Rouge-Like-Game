@@ -11,6 +11,10 @@ import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { relative } from 'node:path';
 import { at } from '../lib.mjs';
 import { openTs } from '../load-ts.mjs';
+import { DATA_DIR, dataFound, refuseDataOnDisk } from './judged-data.mjs';
+
+// The data as it lies on disk beside the MANIFEST's (row O2013), for those who load a ride through this file.
+export { DATA_DIR, NOT_JUDGED, ReplayDataOnDiskError, dataFound, dataOnDisk, isNotJudged, notJudgedWhy, refuseDataOnDisk } from './judged-data.mjs';
 
 export const RULES = 'src/sim/index.ts';
 export const REPLAY_DIR = 'replays';
@@ -22,7 +26,10 @@ export const REPLAY_DIRS = [REPLAY_DIR, JUDGED_DIR];
 /**
  * Opens the rules. Gives `sim` (everything src/sim/index.ts exports: buildModules, createSim, frame,
  * frameRules, refuseReplay, hashState ...), the data, `load(file)` for another TypeScript module of the repo
- * (a registry of test doubles) and close().
+ * (a registry of test doubles) and close(); and `dataOnDisk`, what was found of the data's files as they lay
+ * on disk when the rules read them, beside the ones the MANIFEST names (tools/lib/judged-data.mjs, dataFound).
+ * Opening does not refuse a turned disk: a measure that plays no stored ride may open the rules on one. The
+ * playing of a ride does (playFile).
  */
 export async function openRules() {
   const ts = await openTs();
@@ -31,7 +38,7 @@ export async function openRules() {
     for (const call of ['buildModules', 'buildData', 'createSim', 'frame', 'frameRules', 'refuseReplay']) {
       if (typeof sim[call] !== 'function') throw new Error(`${RULES} exports no ${call}().`);
     }
-    return { sim, data: sim.buildData(), load: (file) => ts.load(file), close: () => ts.close() };
+    return { sim, data: sim.buildData(), dataOnDisk: dataFound(), load: (file) => ts.load(file), close: () => ts.close() };
   } catch (e) {
     await ts.close();
     throw e;
@@ -122,6 +129,11 @@ function inputsByTick(file) {
  * Plays a replay file from its start to its last step. Without `fps`: one step after another. With `fps`:
  * as a page drawing that many pictures a second would, each picture's length given to the loop's accumulator,
  * which says how many steps it runs. Refuses by name (ReplayFormatError, ReplayDataSetError) before a step.
+ * Before those two it refuses, by the name ReplayDataOnDiskError and with the words NOT JUDGED, where a file of
+ * the data set is other bytes on disk than the MANIFEST names (row O2013): the loop's refusal reads the
+ * MANIFEST's hash and does not see a turned file, and the ride would be played on another data set than the
+ * one it names. What was found is the rules' own (`rules.dataOnDisk`, openRules) or, for rules made by hand
+ * without it, read here.
  * `modules`: a function giving another registry than the game's (the doubles of a test); the game's when not given.
  * @param {object} rules
  * @param {object} file
@@ -131,7 +143,9 @@ export function playFile(rules, file, options = {}) {
   const fps = options.fps ?? null;
   const modules = options.modules ?? null;
   const { sim, data } = rules;
-  // The format first: a file of another format may not even hold the other fields.
+  // The data on disk before all: on a turned disk no ride is judged, whatever the file holds.
+  refuseDataOnDisk(rules.dataOnDisk ?? DATA_DIR);
+  // Then the format: a file of another format may not even hold the other fields.
   sim.refuseReplay(file, data);
   const faults = replayFaults(file);
   if (faults.length) throw new Error(`This replay is not played: ${faults.join('; ')}.`);

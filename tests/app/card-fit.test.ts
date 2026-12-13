@@ -9,6 +9,7 @@ import showcase from '../../config/showcase.json';
 import { rankCards, relics, settingNumber, weapons } from '../../src/data/index';
 import { fallbackCard } from '../../src/sim/cards/hand';
 import type { HandCard, State } from '../../src/sim/contract/index';
+import { PANE } from '../../src/ui/binders/hand-detail';
 import { bound } from '../../src/ui/bound';
 import type { LayoutElement } from '../../src/ui/layouts';
 import type { RunUi } from '../../src/ui/flow';
@@ -31,7 +32,8 @@ const right = (el: LayoutElement): number => el.box![X]! + el.box![WIDTH]!;
 
 function cardsOf(elements: LayoutElement[]): LayoutElement[] {
   const out: LayoutElement[] = [];
-  const walk = (el: LayoutElement): void => { if (el.role === 'row' && el.name.startsWith('card ')) out.push(el); for (const k of kidsOf(el)) walk(k); };
+  // A whole choice laid a second time, beside its list, is no card of the hand: the hand names it as a pane (src/ui/binders/hand-detail.ts, `PANE`; the keeper's row O2768).
+  const walk = (el: LayoutElement): void => { if (el.role === 'row' && el.name.startsWith('card ') && el.name !== PANE) out.push(el); for (const k of kidsOf(el)) walk(k); };
   for (const el of elements) walk(el);
   return out;
 }

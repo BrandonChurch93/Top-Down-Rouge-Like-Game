@@ -1,0 +1,304 @@
+{
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "commit": "30a6145d0615f950251663f3fbea436a25e249ec",
+ "made": "Dec 10, 2026, 11:19 PM MT",
+ "seenFrom": 9,
+ "allowPx": 2.0,
+ "filmsNotCommitted": [
+  {
+   "name": "Dusk Knight - Wildfire Volley's burst alone at both sizes, true speed 3 times, then a quarter of the speed, a stand-in on the dev page, the computer, 30a6145d - main 57b00891 - 1920x1080.mp4",
+   "bytes": 2854080,
+   "seconds": 10.83,
+   "pictures": 650,
+   "picturesASecond": 60,
+   "kbitASecondAsked": 2126,
+   "part": "alone",
+   "order": "true speed 3 times, then a quarter of the speed",
+   "blackBetweenTwoShowingsS": 0.5,
+   "itsPxAboutEachBurstAloneAgainstThePicturesOwn_meanOf255": {
+    "true": {
+     "boxes": 42,
+     "mean": 11.67,
+     "worst": 14.05
+    },
+    "quarter": {
+     "boxes": 14,
+     "mean": 11.58,
+     "worst": 13.21
+    }
+   }
+  },
+  {
+   "name": "Dusk Knight - Wildfire Volley's burst in a real fight, a quarter of the speed, a stand-in on the dev page, the computer, 30a6145d - main 57b00891 - 1920x1080.mp4",
+   "bytes": 2894809,
+   "seconds": 12.0,
+   "pictures": 720,
+   "picturesASecond": 60,
+   "kbitASecondAsked": 1920,
+   "part": "fight",
+   "order": "a quarter of the speed",
+   "blackBetweenTwoShowingsS": 0.5,
+   "itsPxAboutEachBurstAloneAgainstThePicturesOwn_meanOf255": {
+    "quarter": {
+     "boxes": 35,
+     "mean": 10.6,
+     "worst": 12.34
+    }
+   }
+  },
+  {
+   "name": "Dusk Knight - Wildfire Volley's burst in a real fight, true speed, a stand-in on the dev page, the computer, 30a6145d - main 57b00891 - 1920x1080.mp4",
+   "bytes": 2739590,
+   "seconds": 3.0,
+   "pictures": 180,
+   "picturesASecond": 60,
+   "kbitASecondAsked": 7680,
+   "part": "fight",
+   "order": "true speed",
+   "blackBetweenTwoShowingsS": 0.5,
+   "itsPxAboutEachBurstAloneAgainstThePicturesOwn_meanOf255": {
+    "true": {
+     "boxes": 35,
+     "mean": 8.88,
+     "worst": 10.6
+    }
+   }
+  }
+ ],
+ "strips": [
+  {
+   "name": "Dusk Knight - Wildfire Volley's burst alone with no Area, eight ticks in a row from the left above, a stand-in on the dev page, the computer, 30a6145d - main 57b00891 - 1772x764.png",
+   "bytes": 2449122,
+   "part": "alone",
+   "ticks": [
+    1269,
+    1276
+   ],
+   "cutOfTheWindow_xywh": [
+    676,
+    315,
+    440,
+    380
+   ],
+   "ownPixels": true,
+   "from": "the part without loss, not the film",
+   "tilesWithACircleListedInTheCut": [
+    1270,
+    1271,
+    1272,
+    1273,
+    1274,
+    1275,
+    1276
+   ],
+   "noTwoTilesEqualPixelForPixel": true,
+   "pxDifferingBetweenATileAndTheNext": [
+    167167,
+    26851,
+    165507,
+    167083,
+    165501,
+    165504,
+    165546
+   ]
+  },
+  {
+   "name": "Dusk Knight - Wildfire Volley's burst alone at the cap of Area, eight ticks in a row from the left above, a stand-in on the dev page, the computer, 30a6145d - main 57b00891 - 1772x764.png",
+   "bytes": 2510408,
+   "part": "alone",
+   "ticks": [
+    1309,
+    1316
+   ],
+   "cutOfTheWindow_xywh": [
+    851,
+    284,
+    440,
+    380
+   ],
+   "ownPixels": true,
+   "from": "the part without loss, not the film",
+   "tilesWithACircleListedInTheCut": [
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316
+   ],
+   "noTwoTilesEqualPixelForPixel": true,
+   "pxDifferingBetweenATileAndTheNext": [
+    167160,
+    35401,
+    166773,
+    165690,
+    165674,
+    165577,
+    166753
+   ]
+  },
+  {
+   "name": "Dusk Knight - Wildfire Volley's burst in a real fight, eight ticks in a row from the left above, a stand-in on the dev page, the computer, 30a6145d - main 57b00891 - 1772x764.png",
+   "bytes": 2694634,
+   "part": "fight",
+   "ticks": [
+    2741,
+    2748
+   ],
+   "cutOfTheWindow_xywh": [
+    620,
+    220,
+    440,
+    380
+   ],
+   "ownPixels": true,
+   "from": "the part without loss, not the film",
+   "tilesWithACircleListedInTheCut": [
+    2742,
+    2743,
+    2744,
+    2745,
+    2746,
+    2747,
+    2748
+   ],
+   "noTwoTilesEqualPixelForPixel": true,
+   "pxDifferingBetweenATileAndTheNext": [
+    164613,
+    163088,
+    162365,
+    165347,
+    161825,
+    167065,
+    167159
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "part": "alone",
+   "window": "wide",
+   "width": 1920,
+   "height": 1080,
+   "commit": "30a6145d0615f950251663f3fbea436a25e249ec",
+   "made": "Dec 10, 2026, 11:19 PM MT",
+   "seed": 20261202,
+   "by": "the dev page: the rules' circle of one tick at the nearest living body (dev.ts, flashHere); nobody is hurt",
+   "ticks": [
+    1255,
+    1334
+   ],
+   "pictures": 80,
+   "ticksASecond": 60,
+   "picturesWithACircleListedThatDifferFromTheTwin": 14,
+   "picturesWithNoneListedEqualPixelForPixel": 66,
+   "pxDifferingFartherThanFarRadiiFromEveryCircle": 0,
+   "far": 1.5,
+   "burstsLaidInTheFilm": 2,
+   "burstsHeldWhole": 2,
+   "ticksEachIsListed": 7,
+   "burstsReadAlone": 2,
+   "offsetsPxOfThePaintsMiddleOnTheTickLaid_0Wanted": [
+    [
+     -0.66,
+     0.26
+    ],
+    [
+     0.84,
+     -1.11
+    ]
+   ],
+   "farthestPaintOverTheCirclesRadius": [
+    0.412,
+    0.946
+   ],
+   "lays": [
+    {
+     "tick": 1270,
+     "what": "hatchetBurst"
+    },
+    {
+     "tick": 1310,
+     "what": "hatchetBurstWide"
+    }
+   ],
+   "fight": null,
+   "bodiesListedLeastAndMost": [
+    19,
+    22
+   ]
+  },
+  {
+   "part": "fight",
+   "window": "wide",
+   "width": 1920,
+   "height": 1080,
+   "commit": "30a6145d0615f950251663f3fbea436a25e249ec",
+   "made": "Dec 10, 2026, 11:19 PM MT",
+   "seed": 20261202,
+   "by": "the dev page: the rules' circle of one tick where each of the ride's own hatchets ended that had hit a body (dev.ts, burstsRide); the base row's volley of the first rank, not the evolved row's; the burst hurts nobody",
+   "ticks": [
+    2700,
+    2879
+   ],
+   "pictures": 180,
+   "ticksASecond": 60,
+   "picturesWithACircleListedThatDifferFromTheTwin": 32,
+   "picturesWithNoneListedEqualPixelForPixel": 148,
+   "pxDifferingFartherThanFarRadiiFromEveryCircle": 0,
+   "far": 1.5,
+   "burstsLaidInTheFilm": 7,
+   "burstsHeldWhole": 7,
+   "ticksEachIsListed": 7,
+   "burstsReadAlone": 5,
+   "offsetsPxOfThePaintsMiddleOnTheTickLaid_0Wanted": [
+    [
+     -0.75,
+     -0.14
+    ],
+    [
+     0.18,
+     -0.15
+    ],
+    [
+     0.15,
+     -0.16
+    ],
+    [
+     0.19,
+     0.06
+    ],
+    [
+     -0.68,
+     0.25
+    ]
+   ],
+   "farthestPaintOverTheCirclesRadius": [
+    0.407,
+    0.947
+   ],
+   "lays": [],
+   "fight": {
+    "area": 1,
+    "hitsOfHatchetsThrownAndEndedOnOneStepNotFollowed": 0,
+    "burstsThePageLaid": 7,
+    "ofThemOnAHitOfThatStep": 2,
+    "ofThemWholeInTheView": 7,
+    "ticks": [
+     2742,
+     2742,
+     2802,
+     2802,
+     2850,
+     2858,
+     2862
+    ]
+   },
+   "bodiesListedLeastAndMost": [
+    7,
+    13
+   ]
+  }
+ ]
+}

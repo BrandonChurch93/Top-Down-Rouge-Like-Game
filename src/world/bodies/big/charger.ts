@@ -95,5 +95,7 @@ export function chargerGiantBody(part: PartName = GIANT_RAMMER_PART): BigBody {
     times,
     motion: codeMotionOfBig(),
   };
-  return { id, part, clips, radiusL: g.bodyR, shadowShare: giantShadowShare(id) };
+  // the Giant Battering Rammer alone of this family: his card's last death key is "a short spray, fading" (game-plan/
+  // boss-cards/LA1-borderland-keep.md l.219); the others' cards name elements that are not painted
+  return { id, part, clips, radiusL: g.bodyR, shadowShare: giantShadowShare(id), spray: part === GIANT_RAMMER_PART ? true : undefined };
 }

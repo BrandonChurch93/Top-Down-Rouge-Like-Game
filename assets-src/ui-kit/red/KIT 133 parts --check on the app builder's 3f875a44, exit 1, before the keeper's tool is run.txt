@@ -1,0 +1,53 @@
+parts: by kind, the register beside the sources (parts/PARTS.json beside src/data/, references/kit/kit_parts.json, research/round7/compose/STAND-INS.md and src/scenes/level/standins.ts):
+parts:   body               176   176  equal
+parts:   attack              87    87  equal
+parts:   land_ground          8     8  equal
+parts:   weapon              18    18  equal
+parts:   evolved_form        18    18  equal
+parts:   fusion               6     6  equal
+parts:   weapon_effect       42    42  equal
+parts:   relic               12    12  equal
+parts:   pickup               6     6  equal
+parts:   field_chest          2     2  equal
+parts:   status               6     6  equal
+parts:   mount                9     9  equal
+parts:   mutation_stage      18    18  equal
+parts:   armour              19    19  equal
+parts:   dye                 24    24  equal
+parts:   horse_cloth          6     6  equal
+parts:   banner              13    13  equal
+parts:   card_frame           7     7  equal
+parts:   screen              47    47  equal
+parts:   screen_stand_in    186   180  DIFFERS
+parts:   kit_piece           64    64  equal
+parts:   icon               147   147  equal
+parts:   scene_stand_in      32    32  equal
+parts:   sound_cue         1356  1356  equal
+parts:   film                 1     1  equal
+parts:   total             2310  2304  DIFFERS
+parts: by row of the table of kit/03-METHOD.md, the parts of the register in each:
+parts:       9  has parts  The shared look: light and colour over the field, the coded outline pair and contact shadow, the paint of the marks, the hit effects and the camera
+parts:      79  has parts  The first level of Borderland Keep: its floor, the bodies of that level, the knight and the horse, the starting weapons, the screens a first run meets
+parts:      20  has parts  The floor and the props of a land
+parts:     268  has parts  The bodies of a land and their motion: regular enemies, elites, giants, bosses, the lord
+parts:      72  has parts  The knight, the mounts, the armour looks and dyes
+parts:      18  has parts  The mutation lines and their stages
+parts:      85  has parts  The weapons, their evolved forms, the fusions, and their effects
+parts:      30  has parts  Relics, pickups, chests on the field, statuses
+parts:     153  has parts  The screens of a run
+parts:     151  has parts  The menu screens
+parts:     147  has parts  Icons
+parts:    1356  has parts  Sound events
+parts:       1  has parts  The showcase film
+parts: RULED (a part of these kinds is built by its rule alone, each held by its test): body, attack, land_ground, mount, weapon_effect, kit_piece, screen, icon, weapon, evolved_form, fusion, screen_stand_in
+parts: of a screen, BUILT here means "every listed piece is a painted piece of the pack" and no more (parts/SCREENS.md)
+parts: THE SCREENS, THREE NUMBERS, never one sum, of 47 screens. ONE, built: 46. TWO, not built by by-code rows not judged final alone: 0 (none); the rows: none. THREE, not built otherwise: 1 (app_icon: no file of it lists a piece).
+parts: NOT RULED YET, 11 kinds, 134 parts: no rule says what builds them, so each stands a stand-in whatever is painted, and none is to be read as built or as owed: relic 12, pickup 6, field_chest 2, status 6, mutation_stage 18, armour 19, dye 24, horse_cloth 6, banner 13, card_frame 7, scene_stand_in 21
+parts: WAITS ON BRANDON, 2 kinds, 1357 parts: no builder owes a rule for these, so none is to be read as built, as owed or as not ruled: sound_cue 1356 (the audio he picks for the game, and his leave to spend the credits that make a sound), film 1 (his leave for the final render of the film)
+parts: FALLBACKS, 11 of the parts (src/scenes/level/standins.ts, FALLBACKS): each is kept and marked, is drawn only where the painted piece that answers for it does not stand, and is never counted among the stand-ins left; each with the reason it is kept: scene_stand_in:level.ground: ended by the painted floor of LA1 (src/world/floors), which lays the ground of every level of the first land wherever its pack stands; this line is drawn only where that pack does not stand; scene_stand_in:level.rider: ended by the painted knight and mount of src/world/rider, laid in every level wherever the shared pack stands; this line is drawn only where that pack does not stand; scene_stand_in:level.hazard: ended by the ground marks and strikes of src/world/marks in every level, which ask no pack and are named before any pack: in the game this line is laid nowhere; it is drawn only where no painter of the world is named (a test, a bare page); scene_stand_in:level.warning: ended by the warning marks of the events of src/world/marks in every level, which ask no pack and are named before any pack: in the game this line is laid nowhere; it is drawn only where no painter of the world is named (a test, a bare page); scene_stand_in:level.arena: ended by the arena ring of src/world/marks in every fight, which ask no pack and are named before any pack: in the game this line is laid nowhere; it is drawn only where no painter of the world is named (a test, a bare page); scene_stand_in:level.shot: ended by the painted shots of src/world/effects, which names a painter for every shot of every look, laid in every level wherever the shared pack stands; this line is drawn only where that pack does not stand; scene_stand_in:level.weapon.spark: ended by the painted hit effects of src/world/effects, laid at every hit wherever the shared pack stands; this line is drawn only where that pack does not stand; scene_stand_in:level.guard.spark: ended by the painted shield spark of src/world/effects, laid at every halved hit wherever the shared pack stands; this line is drawn only where that pack does not stand; scene_stand_in:level.burst: ended by the painted death effects of src/world/effects, laid for every body of every land wherever the shared pack stands; this line is drawn only where that pack does not stand; scene_stand_in:level.ring: ended by the painted pickup, chest, heal, revive, level and dust effects of src/world/effects, laid in every level wherever the shared pack stands; this line is drawn only where that pack does not stand; scene_stand_in:level.number: ended by the painted digits of the interface kit (src/world/marks, the field), laid in every level wherever the shared pack stands; this line is drawn only where that pack does not stand
+parts: FALLBACKS BY LAND, 9 of the parts (src/scenes/level/standins.ts, FALLBACKS_BY_LAND): each is a stand-in left while any land lays it by code, and is counted so, once; in the lands named here a painter lays it wherever that land's pack stands, and there it is a fallback: scene_stand_in:level.prop: LA1; scene_stand_in:level.gem: LA1; scene_stand_in:level.coin: LA1; scene_stand_in:level.pickup: LA1; scene_stand_in:level.chest: LA1; scene_stand_in:level.enemy: LA1; scene_stand_in:level.enemy.form: LA1; scene_stand_in:level.enemy.flash: LA1; scene_stand_in:level.elite.going: LA1; the parts by state in LA1: built 298, stand-in 1992, fallback 20
+parts: STRUCK BY THEIR OWNERS (the screens' stand-in lines; their state is read from parts/struck/<owner>.tsv alone): 0 built, each with the test that holds it; 6 no stand-in in the game, each with its reason; 186 left a stand-in; files: parts/struck/screens_helper_2.tsv
+parts: by state: built 298, stand-in 2001, fallback 11; lines kept of parts the data no longer names: 27
+parts: bodies a pack of public/assets paints: 34; counted a stand-in among them and free to move: 0; held a stand-in by another owner's test: 0
+parts: record out/work/parts/check.json
+parts: FAIL: 6 parts the register holds, not marked gone, that the data does not name (first: screen_stand_in:chest.286). Run: npm run parts

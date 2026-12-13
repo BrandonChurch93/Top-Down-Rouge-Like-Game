@@ -22,6 +22,9 @@ function composed(file: LayoutFile, family: Family) {
   return { lay, made: compose(file, lay, { overScene: false, words, nameOf, deviceScale: win.deviceScale }) };
 }
 
+/** The two sides of an edge a border lies on, half on each: a count, not a number of the game. */
+const SIDES = 2;
+
 describe('a word kept in a window that cuts', () => {
   for (const family of FAMILIES) {
     it(`${family}: past the window's foot or its side it carries the part in sight; whole in the window it carries none`, () => {
@@ -70,7 +73,11 @@ describe('a word kept in a window that cuts', () => {
       for (const item of made.items) {
         if (item.clip === undefined) continue;
         carrying += 1;
-        const r = item.rect;
+        // A plain plate with a border is drawn half its border's width outside its box (the painter strokes it
+        // across the edge), and on a side the window leaves whole its part in sight reaches that far (O876's
+        // border half, tests/ui/plate-cut-border.test.ts): its box is asked as it is drawn.
+        const out = item.kind === 'rect' && item.piece === undefined && item.stroke !== null && item.strokeW > 0 ? item.strokeW / SIDES : 0;
+        const r = { x: item.rect.x - out, y: item.rect.y - out, width: item.rect.width + out + out, height: item.rect.height + out + out };
         const c = item.clip;
         const where = `${screen}/${name}`;
         // The part in sight lies in the item's own box and is less than the whole of it.

@@ -13,6 +13,7 @@ const copy = (v) => JSON.parse(JSON.stringify(v));
 const made = (o = {}) => readRelicTagFills(o.cardLines ?? cardLines, o.strings ?? strings, o.textProv ?? textProv, o.lines ?? planLines, o.settings ?? settings);
 const stops = (o, re) => assert.throws(() => made(o), (e) => e instanceof RelicTagFillsError && re.test(e.message));
 const lineOf = (key) => prov.tags[key].line;
+const cellsOfLine = (line) => line.split('|').slice(1, -1).map((c) => c.trim());
 const withLine = (n, f) => planLines.map((l, i) => (i === n - 1 ? f(l) : l));
 /** The plan with the cell of a tag changed, and the text's own record of the cell changed with it. */
 const withCell = (key, f) => {
@@ -104,4 +105,35 @@ test('relic tag fills: the reader stops by name when a cell, its table, the text
   { const s = copy(settings), n = view.tags[changeKey].setting; s[n].value = [...s[n].value, s[n].value.at(-1)]; stops({ settings: s }, /ranks, the tags before it/); }
   // no tag line at all
   stops({ cardLines: { order: [], relics: {} } }, /have no tag line/);
+});
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('relic tag fills: a key at line 0, the column as the first of its table, a step setting with no ranks, a change setting that is no list or holds one entry that is no number stop the read by name; a change at the last rank and values written with no figure before the point are read', () => {
+  { const p = copy(textProv); p[stepKey].line = 0; stops({ textProv: p }, /has no plan file and line$/); }
+  // the column as the first cell of the header is a column (the cell it then reads is the key's own, not the text's record)
+  const first = cellsOfLine(planLines[prov.line - 1])[0];
+  stops({ lines: withLine(prov.line, (l) => l.replace(`| ${COLUMN} |`, `| ${COLUMN} now |`).replace(`| ${first} |`, `| ${COLUMN} |`)) }, /the two differ$/);
+  stops({ lines: withLine(prov.line, (l) => l.replace(`| ${first} |`, `| ${COLUMN} |`)) }, /holds more than one column/);
+  // a step: the setting's ranks gone, or one string in their place
+  { const s = copy(settings), n = view.tags[stepKey].setting; s[n].raw = null; stops({ settings: s }, /is no value a rank/); }
+  { const s = copy(settings), n = view.tags[stepKey].setting; s[n].raw = String(Object.values(s[n].raw)[0]); stops({ settings: s }, /is no value a rank/); }
+  // a change: the setting's value no list, or a list with one entry that is no number
+  { const s = copy(settings), n = view.tags[changeKey].setting; s[n].value = s[n].value[0]; stops({ settings: s }, /is no list of numbers/); }
+  { const s = copy(settings), n = view.tags[changeKey].setting; s[n].value[0] = String(s[n].value[0]); stops({ settings: s }, /is no list of numbers/); }
+  // a change at the last rank alone: the list level but for its last entry, which rises as the plan's own change does
+  {
+    const s = copy(settings), n = view.tags[changeKey].setting, list = settings[n].value, at = view.tags[changeKey].steps.findIndex((v) => v !== 0), figure = view.tags[changeKey].steps[at];
+    s[n].value = list.map((_, i) => (i === list.length - 1 ? list[at] : list[at - 1]));
+    const last = made({ settings: s, ...withCell(changeKey, (c) => c.replace(/= .* \(`/, () => `= ${figure} at rank ${list.length} (\``)) }).value.tags[changeKey];
+    assert.deepEqual(last.steps, list.map((_, i) => (i === list.length - 1 ? figure : 0)));
+  }
+  // values under one, written with no figure before the point
+  {
+    const s = copy(settings), n = view.tags[stepKey].setting, columns = Object.keys(s[n].raw), figure = view.tags[stepKey].steps[0];
+    const scale = 10 ** String(Math.ceil(figure * columns.length)).length;
+    columns.forEach((c, i) => { s[n].raw[c] = String(((i + 1) * figure) / scale).replace(/^0\./, '.'); });
+    assert.ok(columns.every((c) => s[n].raw[c].startsWith('.')), 'every value opens with the point');
+    const small = made({ settings: s, ...withCell(stepKey, (c) => c.replace(`= ${figure} `, `= ${figure / scale} `)) }).value.tags[stepKey];
+    assert.deepEqual(small.steps, view.tags[stepKey].steps.map(() => figure / scale));
+  }
 });

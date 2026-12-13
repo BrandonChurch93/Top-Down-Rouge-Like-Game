@@ -103,6 +103,15 @@ function reach(h: Hazard, x: number, y: number): number {
   const s = h.shape;
   if (s.kind === 'circle') return Math.hypot(s.x - x, s.y - y) + s.r + OUTSET;
   if (s.kind === 'capsule') return Math.max(Math.hypot(s.x0 - x, s.y0 - y), Math.hypot(s.x1 - x, s.y1 - y)) + s.r + OUTSET;
+  if (s.kind === 'box') {
+    // A lane that hurts as its card's rectangle (the boss roles' row O783): its farthest corner.
+    const half = Math.hypot(s.hx, s.hy);
+    const nx = half > 0 ? -s.hy / half : 0;
+    const ny = half > 0 ? s.hx / half : 0;
+    let far = 0;
+    for (const a of [-1, 1]) for (const b of [-1, 1]) far = Math.max(far, Math.hypot(s.x + a * s.hx + b * nx * s.w - x, s.y + a * s.hy + b * ny * s.w - y));
+    return far + OUTSET;
+  }
   throw new Error(`a mark of the Bombardier's of a shape this test does not read: ${s.kind}`);
 }
 

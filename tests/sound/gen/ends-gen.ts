@@ -128,10 +128,18 @@ function endsOfLine(cue: string, start: Pair): Pair[] {
     ];
     // The travel of a rolled thing, the march of a file: the attack's own end (asked of CONTRACT 3, ask 5n).
     case 'attackBeat': return [pair('attackBeat', first, parts[1]!, CUT_AT_LOCK.includes(cue) ? 'lock' : 'end'), pair('lastGone.body', first), RUN_ENDS];
-    // A burrower under the ground comes up (the beat `surface` of rev 18, V2).
+    // A burrower under the ground comes up (the beats `under` and `surface` of rev 18, V2).
+    // PICK (game-plan/sound/cues.tsv l.158, l.223 to l.225, E032 and E097 to E099: "A burrower travels under the
+    // ground", one loop a kind of ground with `takes` 1; game-plan/SOUND.md l.419 names one burrower and no count):
+    // of several bodies of one kind under the ground at once the loop sounds from the first of them under to the
+    // last of them up, or gone while under, and no one body's coming up ends it while another is under (the
+    // map's row O2680: an end at each body's own `surface` cut the loop under the others, 38 times on one ride of
+    // LA2.5). The trigger `lastUp.body` is the sound's, told from the rules' events as `lastGone.body` is
+    // (src/sound/signals.ts); the data's view holds the same line (the data agent's 1f14cfb3). To undo: this line
+    // back to the body's own `surface`, here and in the data's view.
     case 'enemyBeat':
       if (parts[1] !== 'under') break;
-      return [pair('enemyBeat', first, 'surface'), pair('lastGone.body', first), RUN_ENDS];
+      return [pair('lastUp.body', first), pair('lastGone.body', first), RUN_ENDS];
     // "it stops when input stops" (l.248).
     case 'riderMoved.mount': return [pair('riderMoved', 'stopped'), RUN_ENDS];
     // "All the time the weapon is carried" (l.282): until it evolves or is fused away.

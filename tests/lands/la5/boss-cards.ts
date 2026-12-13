@@ -86,10 +86,39 @@ export const lengthOf = (a: Act): number => a.until - a.since;
 type Capsule = Extract<HazardShape, { kind: 'capsule' }>;
 type Circle = Extract<HazardShape, { kind: 'circle' }>;
 type Sector = Extract<HazardShape, { kind: 'sector' }>;
+/**
+ * A lane's line: a capsule as it is, and the contract's box (the card's rectangle a lane hurts by) read as
+ * the capsule that lies in it, its two round ends drawn in by its half width, or laid across it where it is
+ * shorter than it is wide. No other shape is a line.
+ */
+export function laneLine(shape: HazardShape): Capsule | null {
+  if (shape.kind === 'capsule') return shape;
+  if (shape.kind !== 'box') return null;
+  const half = Math.hypot(shape.hx, shape.hy);
+  if (!(half > 0)) return { kind: 'capsule', x0: shape.x, y0: shape.y, x1: shape.x, y1: shape.y, r: 0 };
+  const ux = shape.hx / half;
+  const uy = shape.hy / half;
+  if (half >= shape.w) {
+    const reach = half - shape.w;
+    return { kind: 'capsule', x0: shape.x - ux * reach, y0: shape.y - uy * reach, x1: shape.x + ux * reach, y1: shape.y + uy * reach, r: shape.w };
+  }
+  const reach = shape.w - half;
+  return { kind: 'capsule', x0: shape.x + uy * reach, y0: shape.y - ux * reach, x1: shape.x - uy * reach, y1: shape.y + ux * reach, r: half };
+}
 export function capsule(m: Mark): Capsule {
-  if (m.shape.kind !== 'capsule') throw new Error(`${m.attack}: a ${m.shape.kind}, no line`);
+  const line = laneLine(m.shape);
+  if (!line) throw new Error(`${m.attack}: a ${m.shape.kind}, no line`);
+  return line;
+}
+type Box = Extract<HazardShape, { kind: 'box' }>;
+/** A lane that hurts as its card's rectangle (the boss roles' row O783): what hurts is the contract's box. */
+export function boxOf(m: Mark): Box {
+  if (m.shape.kind !== 'box') throw new Error(`${m.attack}: a ${m.shape.kind}, no rectangle`);
   return m.shape;
 }
+/** The two ends of a box's middle line, and the way it runs in degrees. */
+const endsOf = (b: Box): [Vec, Vec] => [{ x: b.x - b.hx, y: b.y - b.hy }, { x: b.x + b.hx, y: b.y + b.hy }];
+const wayOfBox = (b: Box): number => deg(Math.atan2(b.hy, b.hx));
 function circle(m: Mark): Circle {
   if (m.shape.kind !== 'circle') throw new Error(`${m.attack}: a ${m.shape.kind}, no ring`);
   return m.shape;
@@ -103,6 +132,29 @@ export const reachOf = (c: Capsule): number => Math.hypot(c.x1 - c.x0, c.y1 - c.
 
 /** A line of a card as it was laid: where it begins, the way it runs (in degrees, and as a unit), how long and how wide it is. */
 export interface Line { from: Vec; u: Vec; bearing: number; long: number; wide: number }
+/**
+ * A lane read ALONG ITS AIM, however short: the contract's box runs the way of its half vector from its near
+ * end to its far end, `w` half its width (src/sim/contract/state.ts, shapeBox: "a lane from where it starts
+ * to where it ends"); a capsule runs from its first end to its second, its round ends counted in. A lane a
+ * solid cut shorter than it is wide is a lane all the same (tests/sim/boss/charge-short-lane.test.ts: a lane
+ * of the front that hurts and more "is told with its clipped length"), which `laneLine` above lays across.
+ * Null for a shape that has no way: no box and no capsule, or one of no length.
+ */
+export function laneRun(shape: HazardShape): Line | null {
+  if (shape.kind === 'box') {
+    const half = Math.hypot(shape.hx, shape.hy);
+    if (!(half > 0)) return null;
+    const u = { x: shape.hx / half, y: shape.hy / half };
+    return { from: { x: shape.x - shape.hx, y: shape.y - shape.hy }, u, bearing: deg(Math.atan2(u.y, u.x)), long: 2 * half, wide: 2 * shape.w };
+  }
+  if (shape.kind === 'capsule') {
+    const reach = Math.hypot(shape.x1 - shape.x0, shape.y1 - shape.y0);
+    if (!(reach > 0)) return null;
+    const u = { x: (shape.x1 - shape.x0) / reach, y: (shape.y1 - shape.y0) / reach };
+    return { from: { x: shape.x0 - u.x * shape.r, y: shape.y0 - u.y * shape.r }, u, bearing: deg(Math.atan2(u.y, u.x)), long: reach + 2 * shape.r, wide: 2 * shape.r };
+  }
+  return null;
+}
 /**
  * The line a mark stands in for, read back from its capsule by the stand-in's own rule (src/sim/boss/role.ts,
  * bandOn): a line at least as long as it is wide lies along its capsule, the capsule's rims on its two ends;
@@ -276,10 +328,11 @@ function markClause(card: string, row: Row): ((f: Fight, casts: Cast[]) => void)
         expect(lanes.length, `${row.attack}: the lanes of one cast`).toBeLessThanOrEqual(twice ? 2 : 1);
         if (whole(c)) expect(lanes.length, `${row.attack}: a cast played out shows its lane`).toBeGreaterThanOrEqual(1);
         for (const m of lanes) {
-          // The lane is the drawn box; what hurts is a capsule inside it, no wider (a lane a wall cuts
-          // shorter than it is wide is hurt by a smaller round).
+          // The lane is the drawn box; what hurts lies inside it, no wider: a rectangle where the role lays
+          // the lane (the boss roles' row O783: a lane hurts as its card's rectangle, to its corners), a
+          // capsule where the frame lays it (src/sim/boss/lane.ts, the Breaker's charge: the stand-in still).
           expect(m.box!.w, `${row.attack}: half the drawn lane's width`).toBeCloseTo(wide / 2, 6);
-          expect(capsule(m).r, `${row.attack}: half the width of what hurts in the lane`).toBeLessThanOrEqual(wide / 2 + SLACK);
+          expect(m.shape.kind === 'box' ? m.shape.w : capsule(m).r, `${row.attack}: half the width of what hurts in the lane`).toBeLessThanOrEqual(wide / 2 + SLACK);
           // l.153: "a mark that would pass the ring wall, a map wall or a solid block is drawn only up to it".
           expect(2 * Math.hypot(m.box!.hx, m.box!.hy), `${row.attack}: the drawn lane's length`).toBeLessThanOrEqual(long + SLACK);
         }
@@ -305,11 +358,11 @@ function markClause(card: string, row: Row): ((f: Fight, casts: Cast[]) => void)
         expect(c.marks.length, `${row.attack}: the lanes of one cast`).toBeLessThanOrEqual(twice ? 2 : 1);
         if (whole(c)) expect(c.marks.length, `${row.attack}: a cast played out shows ${twice ? 'both lanes' : 'its lane'}`).toBe(twice ? 2 : 1);
         for (const m of c.marks) {
-          const s = capsule(m);
+          const s = boxOf(m);
           expect(m.kind, `${row.attack}: a Stampede lane`).toBe('stampede');
-          expect(s.r, `${row.attack}: half the lane's width`).toBeCloseTo(wide / 2, 6);
+          expect(s.w, `${row.attack}: half the lane's width`).toBeCloseTo(wide / 2, 6);
           // "wall to wall": each end of the lane's middle line stands within the lane's half width of the wall.
-          for (const end of [{ x: s.x0, y: s.y0 }, { x: s.x1, y: s.y1 }]) {
+          for (const end of endsOf(s)) {
             const short = f.ring!.r - dist(end, f.ring!);
             expect(short, `${row.attack}: an end's distance short of the ring's wall`).toBeGreaterThanOrEqual(-SLACK);
             expect(short, `${row.attack}: an end's distance short of the ring's wall`).toBeLessThanOrEqual(wide / 2 + SLACK);
@@ -318,7 +371,7 @@ function markClause(card: string, row: Row): ((f: Fight, casts: Cast[]) => void)
         if (twice && c.marks.length === 2) {
           const [a, b] = c.marks as [Mark, Mark];
           // "in an X": the two cross. "non-overlapping tells": the second's tell begins when the first's has ended.
-          expect(Math.abs(Math.sin(rad(turn(bearingOf(capsule(a)), bearingOf(capsule(b)))))), `${row.attack}: the lanes cross`).toBeGreaterThan(SLACK);
+          expect(Math.abs(Math.sin(rad(turn(wayOfBox(boxOf(a)), wayOfBox(boxOf(b)))))), `${row.attack}: the lanes cross`).toBeGreaterThan(SLACK);
           expect(told(b), `${row.attack}: the second lane's tell begins after the first's`).toBeGreaterThanOrEqual(a.liveAt);
           expect(b.preview || b.at >= a.liveAt, `${row.attack}: the second lane, seen before its tell, is a preview`).toBe(true);
         }
@@ -399,11 +452,32 @@ function markClause(card: string, row: Row): ((f: Fight, casts: Cast[]) => void)
     const plus = maybe(/in a plus shape[^;]* at (\d+(?:\.\d+)?) L/, cell);
     const fromCentre = maybe(/\((\d+(?:\.\d+)?) L from its centre/, cell);
     const behind = /behind the sled/.test(cell);
+    // "In a line behind it, touching rim to rim" (game-plan/ENEMIES-bosses.md l.557): the rings of such a row
+    // stand in one line from the sled, a ring's width from middle to middle.
+    const line = behind && count > 1 && !plus;
     return (f, casts) => {
       let full = 0;
       for (const c of casts) {
         expect(c.marks.length, `${row.attack}: the rings of one cast`).toBeLessThanOrEqual(count);
         if (c.marks.length === count) full += 1;
+        if (line && c.marks.length > 0) {
+          const shown = c.marks.map(circle).sort((a, b) => dist(a, c.first.pos) - dist(b, c.first.pos));
+          for (let i = 1; i < shown.length; i += 1) expect(dist(shown[i]!, shown[i - 1]!), `${row.attack}: the rings of the line, rim to rim`).toBeCloseTo(radius * 2, 6);
+          if (shown.length < count) {
+            // A ring that lies wholly beyond the ring's wall is not laid (l.154). The rings shown are the
+            // line's nearest, so the next of the line is the nearest of those the cast does not show.
+            const last = shown[shown.length - 1]!;
+            const from = shown[shown.length - 2];
+            if (from) {
+              const next = { x: last.x + (last.x - from.x), y: last.y + (last.y - from.y) };
+              expect(dist(next, f.ring!), `${row.attack}: a cast of ${shown.length} rings: the next ring of its line, from the middle of the ring's wall`).toBeGreaterThanOrEqual(f.ring!.r + radius - SLACK);
+            } else {
+              // One ring shows no line. Wherever the line runs, its next ring stands a ring's width from this
+              // one, and lies wholly beyond the wall only where this one reaches the wall.
+              expect(dist(last, f.ring!), `${row.attack}: a cast of one ring: the ring, from the middle of the ring's wall`).toBeGreaterThanOrEqual(f.ring!.r - radius - SLACK);
+            }
+          }
+        }
         for (const m of c.marks) {
           expect(circle(m).r, `${row.attack}: a ring's radius`).toBeCloseTo(radius, 6);
           if (patch) expect(m.endAt - m.liveAt, `${row.attack}: the patch's time`).toBe(T(Number(patch[0])));
@@ -436,7 +510,14 @@ function markClause(card: string, row: Row): ((f: Fight, casts: Cast[]) => void)
       }
       // A ring that would stand beyond a wall is not laid (l.153) and a later mark that fails its way-out
       // check is cancelled with those after it (l.156): a cast may show fewer; the ride shows a whole one.
-      if (casts.length > 0) expect(full, `${row.attack}: the casts that show every ring of the cell`).toBeGreaterThan(0);
+      // A line behind the sled is held ring by ring above instead, and its ride is asked for no whole cast:
+      // what a ride shows is the ride's, not the card's. MEASURED Dec 12, 2026 on the enemies builder's src
+      // 92312eb6 with the view turned (`field_zoom_start` 1.00): the ride of LA5.7 shows three casts, of
+      // three, four and four rings, each beside the wall with its next ring wholly beyond it. The whole cast
+      // by itself, whatever a ride shows, is tests/sim/boss/runner.test.ts: "is the first of the loop, played
+      // when the rider is behind it within the card's range: the card's count of Landing rings of its radius
+      // in a line behind it, rim to rim, for the card's time, locked while the run goes on".
+      if (casts.length > 0 && !line) expect(full, `${row.attack}: the casts that show every ring of the cell`).toBeGreaterThan(0);
     };
   }
   const entry = maybe(/(\d+) dashed grey entry marks >=(\d+(?:\.\d+)?) L from rider/, cell);
@@ -475,18 +556,25 @@ function groupBy<V>(list: V[], key: (v: V) => number): V[][] {
   return [...map.values()];
 }
 
-/** The way the boss rode over the ticks before this one, in degrees; null where it stood. */
-function headingAt(f: Fight, tick: number): number | null {
-  const now = tockAt(f, tick);
-  for (let back = 1; back <= STRIDES; back += 1) {
-    const then = tockAt(f, tick - back);
+/**
+ * The way the sled points as this tick begins, in degrees: its last stride BEFORE the tick, a stand looked
+ * through; null where it never rode, or where the fight does not hold the tick.
+ * Why not the stride of the tick itself: a card locks its marks on the tell's first tick, behind the sled as
+ * it stands then, and the step of that same tick may go another way (game-plan/ENEMIES-bosses.md l.581, "the
+ * opening (1.5 s), then it turns and runs"; ./sled-heading.test.ts holds this reading on made fights).
+ * PICK (l.556 "in a line behind it" names no heading for a sled that stands): a sled that stands points the
+ * way it last rode.
+ */
+export function headingAt(f: Fight, tick: number): number | null {
+  if (!tockAt(f, tick)) return null;
+  for (let t = tick - 1; ; t -= 1) {
+    const now = tockAt(f, t);
+    const then = tockAt(f, t - 1);
     if (!now || !then) return null;
     if (dist(now.boss, then.boss) > STRIDE_SEEN) return deg(Math.atan2(now.boss.y - then.boss.y, now.boss.x - then.boss.x));
   }
-  return null;
 }
-/** The watch's own: how many ticks back a heading is looked for, and the least way that counts as riding. */
-const STRIDES = 6;
+/** The watch's own: the least way that counts as riding. */
 const STRIDE_SEEN = 1e-3;
 /** A heading read from a stride lags a sled that turns: so many degrees are let go. */
 const HEADING_SLACK = 1;
@@ -556,7 +644,16 @@ function rowClauses(card: string, row: Row, stronger: boolean): Clause[] {
         if (row.runsOn) {
           // "continues running": no recovery, and the sled rides on through the act that follows.
           expect(a.state, `${row.attack}: no recovery`).toBe('move');
-          const [from, to] = [tockAt(f, a.since), tockAt(f, a.until)];
+          // A signature's cue that takes the card's place at its end is no recovery of the card ("Triggers
+          // come before rests", game-plan/ENEMIES-bosses.md l.161): the pose there is the beat's, and whether
+          // the body rides in it is the signature's to say (Cut Loose makes its ring where the sled stands;
+          // the cue's own clauses hold it). So nothing is asked of the way ridden in a beat.
+          if (tockAt(f, a.at)?.pose === 'beat') continue;
+          // An act that names no end runs until another takes its place (the ride for the gate, when the
+          // escape time ran out as the card ended): its way is read to the tick the next act is first seen,
+          // or to the fight's last tick.
+          const end = a.until > a.since ? a.until : f.acts[f.acts.indexOf(a) + 1]?.at ?? f.ticks.at(-1)?.tick ?? a.until;
+          const [from, to] = [tockAt(f, a.since), tockAt(f, end)];
           if (from && to && !a.moved) expect(dist(from.boss, to.boss), `${row.attack}: the way ridden after it`).toBeGreaterThan(STRIDE_SEEN);
           continue;
         }
@@ -805,8 +902,9 @@ function mortarmanClauses(): Clause[] {
       name: 'ENEMIES-bosses.md l.362: where his own blast stuns him (bombardier.self_blast_stun_s, open), he stood inside that blast\'s ring',
       hold: (f) => {
         for (const a of openActs(f, num('bombardier.self_blast_stun_s'))) {
-          const at = tockAt(f, a.since) ?? tockAt(f, a.at)!;
-          const hurt = bossMarks(f).filter((m) => m.shape.kind === 'circle' && m.card !== null && m.liveAt <= a.since && m.endAt >= a.since - 1);
+          // O3012: from the tick the stun first stood (`began`): a weapon's Freeze moves its `since` on (boss-watch.ts).
+          const at = tockAt(f, a.began) ?? tockAt(f, a.at)!;
+          const hurt = bossMarks(f).filter((m) => m.shape.kind === 'circle' && m.card !== null && m.liveAt <= a.began && m.endAt >= a.began - 1);
           const inside = hurt.some((m) => dist(circle(m), at.boss) <= circle(m).r + num('enemy_boss_hurt_radius_L') + SLACK);
           expect(inside, `at the self-blast stun of tick ${a.at} he stands inside a ring of his that is bursting`).toBe(true);
         }
@@ -985,7 +1083,9 @@ function sledClauses(): Clause[] {
         const c = cue(f);
         if (!c) return;
         const stall = f.acts[f.acts.indexOf(c) + 1]!;
-        expect([stall.since, lengthOf(stall), stall.open], 'the stall').toEqual([c.until, T(num('sled.cut_loose_open_s')), true]);
+        // Where the stall began is its first word (`began`): a stun that falls in the stall holds its clock
+        // and moves both its ends on (boss-watch.ts, `moved`), so `since` is no longer where it began.
+        expect([stall.began, lengthOf(stall), stall.open], 'the stall').toEqual([c.until, T(num('sled.cut_loose_open_s')), true]);
         const next = f.acts[f.acts.indexOf(stall) + 1];
         if (next) expect(next.since, 'the act after the stall begins at its end').toBeGreaterThanOrEqual(stall.until);
       },
@@ -999,6 +1099,10 @@ function sledClauses(): Clause[] {
         for (let i = 1; i < f.ticks.length; i += 1) {
           const [a, b] = [f.ticks[i - 1]!, f.ticks[i]!];
           if (b.tick <= c.until || b.tick - a.tick !== 1) continue;
+          // "Poles the sled ... at Walk speed" is the sled's ride between its cards. The travel of a card's own
+          // strike (Sled-Horn Ram down its Charge lane) goes at the card's pace (game-plan/ENEMIES-bosses.md
+          // l.154, "Its travel time is the clipped length divided by the card's pace") and is no Sprint burst.
+          if (b.act === 'strike') continue;
           expect(dist(a.boss, b.boss), `the sled's stride at tick ${b.tick}`).toBeLessThanOrEqual(walk + SLACK);
         }
         expect(f.beats.filter((b) => b.at >= c.since && b.moment === 'sprint').length, 'the sprints after the cut').toBe(0);
@@ -1131,8 +1235,18 @@ export function rideFiles(): string[] {
   return readdirSync(__dirname).filter((n) => /^boss-cards-ride-\d+\.test\.ts$/.test(n)).sort();
 }
 
-/** The tests of one ride: the level at this place of `ridesOfLand`, ridden once, every clause of its fights. */
-export function bossCardsRide(place: number): void {
+/**
+ * A clause a ride file flags as expected to fail, in the house form: the `it.fails` is written in the ride file
+ * itself, where tools/skips.mjs finds it, with its row in tests/tools/skips.list.ts. `clause` is read against
+ * the test's whole title; `run` makes the test in the clause's place, with the clause's own hold.
+ */
+export interface Flagged { clause: RegExp; run: (title: string, hold: () => void) => void }
+
+/**
+ * The tests of one ride: the level at this place of `ridesOfLand`, ridden once, every clause of its fights.
+ * A flag must meet one test of the ride and no more: one that meets none, or two, is no flag, and the file is red.
+ */
+export function bossCardsRide(place: number, flagged: Flagged[] = []): void {
   const ride = ridesOfLand()[place];
   if (!ride) {
     it(`the land's rides hold a ride at place ${place}`, () => { expect.fail(`ridesOfLand() holds ${ridesOfLand().length} rides: this file rides nothing`); });
@@ -1141,6 +1255,7 @@ export function bossCardsRide(place: number): void {
   describe(`LAND ${LAND}, the boss cards on a ride of ${ride.level}`, () => {
     let fights: Fight[] = [];
     beforeAll(() => { fights = watchBosses(ride.level, LAND, ride.last); }, RIDE_LIMIT_MS);
+    const met = new Map<Flagged, string[]>();
     for (const asked of ride.fights) {
       const fightOf = (): Fight => {
         const f = fights.find((x) => x.fight === asked.place);
@@ -1148,7 +1263,20 @@ export function bossCardsRide(place: number): void {
         expect([f.card, f.dread], 'the fight is the card\'s, in the form the level names').toEqual([cardsOfLand[asked.card]!.name, asked.stronger]);
         return f;
       };
-      for (const clause of clausesOf(asked.card, asked.stronger)) it(`${asked.body}: ${clause.name}`, () => clause.hold(fightOf()));
+      for (const clause of clausesOf(asked.card, asked.stronger)) {
+        const title = `${asked.body}: ${clause.name}`;
+        const hold = (): void => clause.hold(fightOf());
+        const flag = flagged.find((x) => x.clause.test(title));
+        if (!flag) it(title, hold);
+        else {
+          met.set(flag, [...(met.get(flag) ?? []), title]);
+          flag.run(title, hold);
+        }
+      }
+    }
+    for (const flag of flagged) {
+      const titles = met.get(flag) ?? [];
+      if (titles.length !== 1) throw new Error(`The flag ${flag.clause} of the ride of ${ride.level} meets ${titles.length} of its tests, where a flag meets one${titles.map((t) => `\n  ${t}`).join('')}`);
     }
   });
 }

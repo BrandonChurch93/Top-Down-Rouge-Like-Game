@@ -131,9 +131,14 @@ describe('field.hitProp: a hit\'s shape that reaches a breakable prop (the contr
     const broken: Broken[] = [];
     const fx = weaponFixture('frost_horn', 1, 'base', { modules: { field: fieldOf(broken) } });
     const near = fx.state.build.derived.pickupRadius;
+    // The premise: a body that far ahead stands inside the cone's length (frost_horn.ts l.27, the row's first rank).
+    expect(near).toBeLessThan(settingNumbers('w_horn_length_L')[0]!);
     const ahead = propAt(fx, still(fx, forward(fx).x * near, 0));
     const back = propAt(fx, still(fx, -forward(fx).x * near, 0));
-    for (let t = 0; fx.hits.length === 0; t++) run(fx, 1);
+    // Ridden until the first hit lands, and no longer than the level (the bound of the loop above).
+    const most = fx.ctx.ticks(fx.data.level(fx.state.meta.start.level).lengthS);
+    for (let t = 0; t < most && fx.hits.length === 0; t++) run(fx, 1);
+    expect(fx.hits.length).toBeGreaterThan(0);
     expect(broken.some((b) => b.id === ahead)).toBe(true);
     expect(broken.some((b) => b.id === back)).toBe(false);
   });
@@ -142,7 +147,10 @@ describe('field.hitProp: a hit\'s shape that reaches a breakable prop (the contr
     const broken: Broken[] = [];
     const fx = weaponFixture('censer', 1, 'base', { modules: { field: fieldOf(broken) } });
     still(fx, 0, 0);
-    for (let t = 0; fx.hits.length === 0; t++) run(fx, 1);
+    // Ridden until the first hit lands, and no longer than the level (the bound of the loops above).
+    const most = fx.ctx.ticks(fx.data.level(fx.state.meta.start.level).lengthS);
+    for (let t = 0; t < most && fx.hits.length === 0; t++) run(fx, 1);
+    expect(fx.hits.length).toBeGreaterThan(0);
     expect(broken).toEqual([]);
   });
 });

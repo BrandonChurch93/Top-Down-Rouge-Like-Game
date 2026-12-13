@@ -9,9 +9,18 @@
 // that a hit of a wave's body does not turn a hit of the card away (src/sim/rider/index.ts, ruling O13:
 // "safetyUntil turns away every hit"; MEASURED in the report, LAND-7 6). What is read is then the card alone.
 //
+// HIS SHIELD (the Iron Bulwark, which the levels given put in his build): THE LEAD'S RULING of Dec 10, 2026, rows
+// O2717 and O2720 (game-plan/ENEMIES-behaviours.md l.246, l.257; game-plan/BALANCE-weapons.md l.572), as the
+// rider and field's builder mailed it to this land at 2:49 PM MT: "a hit the Iron Bulwark turns into 0 is a
+// landed hit of 0: the shot or the cast's marks are spent as on a landed hit". Such a hit sends no riderHit, so
+// a ride that reads a card's hurts alone would read a lunge or a pulse the shield turned as one that missed.
+// The shield is therefore seen at ONE DOOR of the real modules, the weapons' `block` (the contract builder's way
+// in tests/sim/integration/single-bolt-ride.test.ts): the door calls the real one, hands its answer on and
+// writes down each hit it turned. Nothing of the ride moves by it.
+//
 // No number of the game is typed here: each is asked of the data by its name.
 import { hudOverGround, levelId, ticksOf } from '../../../src/sim/contract/index';
-import type { DataId, InputBody, LevelId, State } from '../../../src/sim/contract/index';
+import type { DataId, InputBody, LevelId, Modules, RiderHit, State } from '../../../src/sim/contract/index';
 import { eliteSlots } from '../../../src/sim/director/plan-of-level';
 import { STEER_GRID, buildModules, createSim } from '../../../src/sim/index';
 import type { Sim } from '../../../src/sim/index';
@@ -91,18 +100,61 @@ export interface Begun {
   bed: AwayRider;
   /** The level's own length in ticks: no ride goes on past it. */
   cap: number;
+  /** Every hit his shield turned, in the ride's order: what a step adds to it are that step's. */
+  turned: Turned[];
 }
+
+/** A hit his shield turned (the Iron Bulwark's block): the body it names, the attack's name on its card, its class. */
+export interface Turned {
+  from: number;
+  attack: string;
+  cls: RiderHit['class'];
+}
+
+/** The real modules behind one door, the weapons' `block`: every hit it turned is written down, its answer handed on. */
+function shielded(): { modules: Modules; turned: Turned[] } {
+  const real = buildModules();
+  const turned: Turned[] = [];
+  const realBlock = real.weapons.block;
+  if (realBlock === undefined) return { modules: real, turned };
+  return {
+    modules: {
+      ...real,
+      weapons: {
+        ...real.weapons,
+        block(state, ctx, hit) {
+          const did = realBlock(state, ctx, hit);
+          if (did) turned.push({ from: hit.from, attack: hit.attack, cls: hit.class });
+          return did;
+        },
+      },
+    },
+    turned,
+  };
+}
+
+/**
+ * How often a part of a card landed on him: its hurts; or, where it did not hurt him, one where his shield
+ * turned it (the ruling above: a landed hit of 0, spent as a landed hit is).
+ * PICK (the ruling says what the rules do, not how this land's rides count; game-plan/BALANCE-weapons.md l.572):
+ * a turn is counted only where no hurt of the same part stands, so the count is the same on a tree where a
+ * turned hit still lies on and hurts a step later (main before the cure of O2717) as on the cured one. What
+ * holds that a turned hit is spent is the rider's own test (tests/sim/rider/block-spends.test.ts, on the
+ * cure's line), not this land's. To undo: `hurts + turned`.
+ */
+export const landed = (hurts: number, turned: number): number => (hurts > 0 ? hurts : Math.sign(turned));
 
 export function begin(at: Meeting, seed: number, win?: Window): Begun {
   const row = data.level(at.level);
+  const shield = shielded();
   const sim = win === undefined
-    ? createSim({ ...start, level: at.level, firstRun: false }, seed, CAP_ROW, buildModules())
-    : createSim({ ...start, level: at.level, firstRun: false, view: { ...win.view } }, seed, win.capRow, buildModules());
+    ? createSim({ ...start, level: at.level, firstRun: false }, seed, CAP_ROW, shield.modules)
+    : createSim({ ...start, level: at.level, firstRun: false, view: { ...win.view } }, seed, win.capRow, shield.modules);
   for (let i = 0; i < LEVELS; i += 1) sim.modules.cards.gainXp(sim.state, sim.ctx, sim.modules.cards.xpForNextLevel(sim.state, sim.ctx), 'test');
   // The wave's clock is put one tick before the slot and the fights before it are marked done (ride-suite.ts's hand).
   sim.state.fightsDone = row.fights.map((_, i) => i).filter((i) => row.fights[i]!.atS < at.atS);
   sim.state.clock.wave = ticksOf(at.atS) - 1;
-  return { sim, bed: new AwayRider(seed, 'far'), cap: ticksOf(row.lengthS) };
+  return { sim, bed: new AwayRider(seed, 'far'), cap: ticksOf(row.lengthS), turned: shield.turned };
 }
 
 /** THE TEST'S HANDS before a tick: his health filled, no safety standing, the elite's health filled (`id` under 0: not come). */

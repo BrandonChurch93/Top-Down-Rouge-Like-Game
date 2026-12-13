@@ -50,8 +50,12 @@
 //   (kit/addenda/007, rule 5). The lead's ruling of Dec 4, 2026, 10:11 PM MT (`toGate`, below): where the
 //   gate farthest from the knight is shut so and the other is not, the other unbars; where both are shut
 //   the farthest unbars and the ride ends on the nearest free place to it (role.ts, freeSpot). The gates
-//   stay at the top and the bottom of the ring (LR277); the question once put to the manager here, whether a
-//   Bridge's gates go left and right, is not open under that ruling.
+//   stay at the top and the bottom of the ring (LR277), but for one place, by the lead's bb59 of Dec 10,
+//   2026, 10:39 PM MT (the keeper's row O2683, a working pick of his): "where no spot the lock may take has
+//   a top or a bottom gate to leave by without a pocket more for the knight, the two gates lie left and
+//   right. Everywhere else LR277 stands to the letter". The lock says so (index.ts, ringSides), by writing
+//   `ring.gates` at the ring's left and right on its tick; this role reads the gates' places off that word
+//   and keeps it (`runnerGates`, `runnerGatePoints`, `sayGates`). Built by the boss' builder, lent by name.
 //   A gate that opens onto a wall (the lead's br168 of Dec 10, 2026): a ring at rule 5's limit beside a wall
 //   of its map leaves the band's width behind that gate; such a gate, with no room for the Runner's whole
 //   body beyond the band, is blind and gives way to a gate that is neither shut nor blind
@@ -63,12 +67,12 @@ import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, runnerLand, runnerStrongerSpill } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { addHazard } from '../contract/index';
-import type { AnyShape, BarrierWhat, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { sayMoment } from './beats';
 import { rad } from './kit';
-import { angleTo, boltMark, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, boltMark, boltTold, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Flight, Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -212,8 +216,21 @@ function ofLandCard(data: SimData, land: number, ending: string): number {
  * drawn as barred gaps in the wall"), as the contract's `ring.gates` holds them: each at its angle from the
  * ring's centre, the top of the screen first (where y is least). `open` names the one that unbarred, if any.
  */
-export function runnerGates(open: 'top' | 'bottom' | null = null): { dir: number; open: boolean }[] {
+export function runnerGates(open: 'top' | 'bottom' | null = null, sides = false): { dir: number; open: boolean }[] {
+  // The lead's bb59: the two at the ring's left and right, the left first (where x is least), under the same two names.
+  if (sides) return [{ dir: TAU / 2, open: open === 'top' }, { dir: 0, open: open === 'bottom' }];
   return [{ dir: -TAU / 4 + 0, open: open === 'top' }, { dir: TAU / 4, open: open === 'bottom' }];
+}
+
+/**
+ * Do a ring's gates lie left and right (the lead's bb59 of Dec 10, 2026; index.ts, ringSides): true where
+ * the contract's list holds the two angles `runnerGates` says for the sides. A ring with no list, or with
+ * the top and the bottom, has them as the card does (LR277).
+ */
+export function runnerGatesTurned(gates: readonly { dir: number }[] | undefined): boolean {
+  if (gates === undefined) return false;
+  const sides = runnerGates(null, true);
+  return gates.length === sides.length && gates.every((g, k) => g.dir === sides[k]!.dir);
 }
 
 
@@ -261,8 +278,13 @@ const LAST_SECONDS = /* @__PURE__ */ (() => momentCount(LAST, 'lastSeconds'))();
 /**
  * The two gates' points on the ring's wall (l.540): the top of the screen is where y is least. These are
  * the very places the Runner's own state holds as its gate.
+ * WHERE THE RING'S GATES LIE LEFT AND RIGHT (the lead's bb59; `runnerGatesTurned` of the ring's own list):
+ * the key `top` holds the LEFT point (where x is least) and the key `bottom` the RIGHT one, the first and
+ * the second of `ring.gates` as `top` and `bottom` are where they are not turned. A ring with no list (a
+ * place asked of before a lock) has the top and the bottom, bit for bit as before.
  */
-export function runnerGatePoints(ring: Ring): { top: Vec; bottom: Vec } {
+export function runnerGatePoints(ring: Ring & { gates?: readonly { dir: number }[] }): { top: Vec; bottom: Vec } {
+  if (runnerGatesTurned(ring.gates)) return { top: { x: ring.x - ring.r, y: ring.y }, bottom: { x: ring.x + ring.r, y: ring.y } };
   return { top: { x: ring.x, y: ring.y - ring.r }, bottom: { x: ring.x, y: ring.y + ring.r } };
 }
 
@@ -360,8 +382,10 @@ function sayFight(ctx: Ctx, fight: BossFight, own: { gate: { x: number; y: numbe
 function sayGates(fight: BossFight, gate: { x: number; y: number } | null): void {
   const ring = fight.ring;
   if (!ring) return;
-  const open = gate === null ? null : gate.y < ring.y ? 'top' : 'bottom';
-  const gates = runnerGates(open);
+  // Turned gates (the lead's bb59) are kept as the lock wrote them: the first is the left one, where x is least.
+  const turned = runnerGatesTurned(ring.gates);
+  const open = gate === null ? null : (turned ? gate.x < ring.x : gate.y < ring.y) ? 'top' : 'bottom';
+  const gates = runnerGates(open, turned);
   const now = ring.gates;
   if (!now || now.length !== gates.length || now.some((g, k) => g.dir !== gates[k]!.dir || g.open !== gates[k]!.open)) ring.gates = gates;
 }
@@ -815,11 +839,11 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       const length = toFirstWall(state.field.bounds ?? null, ring, from, a);
       knives.push({ x0: from.x + 0, y0: from.y + 0, x1: from.x + d.x * length + 0, y1: from.y + d.y * length + 0, length });
     }
-    // A knife's line as it is told and checked: as wide as the card, past neither of its ends (BUILD-36; the
-    // STAND-IN of role.ts, bandOn). No box in a mark: a Bolt's track is painted with round ends (LR490 l.45).
+    // A knife's line as it is told and checked: as wide as the card, past neither of its ends (BUILD-36;
+    // role.ts, boltOn). No box, told or in a mark: a Bolt's track is painted with round ends (LR490 l.45).
     // Each knife says its line as its printed footprint, a Bolt line ("three Bolt lines in a fan", l.568; the
     // keeper's row O2442; role.ts, boltMark, has the why): a thing of the mark's own, from this tick.
-    const marks: Shape[] = knives.map((l) => laneTold(l, k2.wideL));
+    const marks: Shape[] = knives.map((l) => boltTold(l, k2.wideL));
     const tellS = tellSeconds(ctx.data, own, k2.tellS);
     // The knives lock together and are checked as one mark: "the gaps between them are too tight to count as
     // a way out" (l.572; LR471 (3) point 2).
@@ -942,10 +966,9 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
    * Card R3, Wheel and Gore (l.575 to l.583): it plants its feet and wheels round; a Charge lane of the
    * card's width and length from the front edge of its body toward the rider, drawn only up to the ring wall
    * (l.153, l.154).
-   * PICK (l.578 "Charge lane 1.4 L wide and 5 L long" names no shape of its ends): a capsule whose round
-   * ends lie inside the lane's length, so that the mark is no longer than the card's lane. It is the
-   * STAND-IN of role.ts (bandOn, laneTold) until every reader takes a box; the card's rectangle rides in
-   * the hazard's mark as a box for the paint (laneBox; BUILD-36 1 (e)).
+   * What is told and checked is the card's rectangle, square at its ends and no longer than the card's lane
+   * (l.578 "Charge lane 1.4 L wide and 5 L long"; role.ts, laneTold: the contract's box, the keeper's row
+   * O783); the same rectangle rides in the hazard's mark for the paint (laneBox; BUILD-36 1 (e)).
    */
   function startGore(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const kit = kitFor(state, ctx);
@@ -959,8 +982,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     // The lane is drawn up to the ring wall or a solid block, and the boar stops there (l.154).
     const length = toSolid(footingOf(state), body.pos, u.x, u.y, body.hurtRadius, body.radius, Math.min(g.longL, toRingWall(ring, from, aim)));
     const lane: Line = { x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0, length };
-    // The lane as it is told and checked: the STAND-IN of role.ts (bandOn), past neither end of the card.
-    const mark: Shape = laneTold(lane, g.wideL);
+    // The lane as it is told and checked: the card's rectangle (role.ts, laneTold), past neither end of the card.
+    const mark: BoxShape = laneTold(lane, g.wideL);
     const tellS = tellSeconds(ctx.data, own, g.tellS);
     if (!frame.wayOut(state, ctx, fight, rider, tellS, [mark])) return plainInstead(state, ctx, fight, body);
     // The land's signature may lay a ring at the lane's end (RunnerSeams.landing): lane and ring are one

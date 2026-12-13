@@ -3,8 +3,10 @@
 // See src/ui/bind.ts for a binder's shape.
 import { NO_VALUE, byKey, count, named, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
-import type { LayoutElement } from '../layouts';
+import type { LayoutElement, LayoutFile } from '../layouts';
+import { over, wordWidth } from '../own-words';
 import { saveBCode } from './fixtures/account';
+import { viewIn } from './g2/view';
 import type { CodeFacts } from './fixtures/account';
 import { levels } from '../../data/index';
 import type { Step } from '../road';
@@ -89,12 +91,55 @@ export function show(elements: LayoutElement[], view: ImportView): void {
 }
 
 /**
- * Until the app holds the box's state and the save reads a code: the entry view shows the file's own sample,
- * and the preview shows the code of Save B. PICK (research/round7/compose/list/SCREENS-menus.md l.101, "The
- * pasted code is Save B"; game-plan/SCREENS-menus.md l.547).
+ * The words of the box for a code longer than its room. A save's code is one word of over a thousand letters,
+ * and the page breaks a line at a space alone: laid whole it would stand on one line far out of its box.
+ * PICK (rule 24 (1), Dec 10, 2026; game-plan/GAME-PLAN-text.md l.34, "never smaller type, an ellipsis, an
+ * overlap"; game-plan/SCREENS-menus.md l.547 names the box and no look of a long code in it): THE BOX DRAWS THE
+ * CODE FROM ITS FIRST LETTER, broken letter by letter at the width of its room, on as many lines as it is
+ * composed for; what follows is not drawn. The view keeps the whole code, and CONTINUE reads the view.
+ * Reason: the box is composed for so many lines and the player's eye needs the code's beginning to know its
+ * paste took; a mark of more to come would be an ellipsis, and a box that scrolls is a control the plan does
+ * not name.
+ * Before the table of widths has come nothing can be measured: the box then draws as many letters as its
+ * file's own sample has, which stand in it, and the app lays the screen again when the table is there
+ * (src/ui/own-words.ts `widthsOwed`).
  */
-export const bind: Binder = (elements) => {
-  show(elements, viewOf(elements, saveBCode()));
+export function boxLines(box: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, code: string, sample: number): string[] {
+  const room = box.box?.[BOX_W];
+  const wide = (line: string): number | null => wordWidth(box, file, line);
+  if (room === undefined || code === '' || wide(code[0]!) === null) return [code.slice(0, Math.max(sample, 1))];
+  const lines: string[] = [];
+  let at = 0;
+  while (at < code.length && lines.length < (box.lines ?? 1)) {
+    // The longest run from here that the room takes: at least one letter, so a room narrower than a letter still ends.
+    let [low, high] = [1, code.length - at];
+    while (low < high) {
+      const mid = Math.ceil((low + high) / HALVES);
+      if (over(wide(code.slice(at, at + mid))!, room)) high = mid - 1; else low = mid;
+    }
+    lines.push(code.slice(at, at + low));
+    at += low;
+  }
+  return lines;
+}
+const BOX_W = 2;
+const HALVES = 2;
+/** A line's end in the words of a box: the page draws each line on its own. */
+export const LINE_END = '\n';
+
+/**
+ * The view the road holds (BindContext.view: the player's code in the box, the save's answer to CONTINUE; the
+ * scaffold builder's rows of src/app/roads.ts, O355), laid over the file; the box's words broken for a code
+ * longer than its room (`boxLines`). With no view (a screen shown from outside, a test of the file) the entry
+ * view shows the file's own sample and the preview the code of Save B (research/round7/compose/list/
+ * SCREENS-menus.md l.101, "The pasted code is Save B"; game-plan/SCREENS-menus.md l.547).
+ */
+export const bind: Binder = (elements, ctx) => {
+  const sample = named(elements, BOX_WORDS)?.text?.length ?? 0;
+  const given = viewIn<ImportView>(ctx);
+  show(elements, given ?? viewOf(elements, saveBCode()));
+  const words = named(elements, BOX_WORDS);
+  if (given !== undefined && given.pasted !== '' && words !== null) setText(words, boxLines(words, ctx.file, given.pasted, sample).join(LINE_END));
   // Every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts: arm, star, arm
   // mirrored in the rule's own box), after the view.
   layPointedRules(elements);

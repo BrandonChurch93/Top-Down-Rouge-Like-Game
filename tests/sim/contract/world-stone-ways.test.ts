@@ -134,11 +134,31 @@ describe('(C) WorldItem.shape: a flown circle says how far it has flown since it
     expect(words).toMatch(/WeaponShape\.sinceTurn/);
   });
 
-  it('0 says not told or nought, the trace is then drawn as before the word, and a circle of no flight carries 0', () => {
+  // RESTATED Dec 10, 2026 (the lead's ct75 of 5:07 PM MT, on the effects' painter's ask of his hand-in
+  // ec18a4e1): one number said both "not told" and "nought", and on the one step where an edge sets the
+  // stone on itself the rules say nought, so the whole trace lay against the move of that set. Each has its
+  // own now: 0 is nought and lays no trace; below 0 is not told and is drawn as before the word.
+  it('on a flown circle `arc` 0 says nought, the tick of a turn or of the release, and no trace is laid behind it on that tick', () => {
     const words = clauseFrom(sentenceOver('shape?: string | undefined;'), /on a flown circle arc/);
-    expect(words).toMatch(/arc 0: not told or nought/);
+    expect(words).toMatch(/arc 0 on a flown circle: nought, the tick of a turn or of the release/);
+    expect(words).toMatch(/no trace is laid behind it on that tick/);
+    expect(words).not.toMatch(/not told or nought/);
+  });
+
+  it('on a flown circle `arc` below 0 says not told, the trace is then drawn as before the word, and a circle of no flight carries 0', () => {
+    const words = clauseFrom(sentenceOver('shape?: string | undefined;'), /on a flown circle arc/);
+    expect(words).toMatch(/arc below 0 on a flown circle: not told/);
     expect(words).toMatch(/the trace is then drawn as before the word/);
-    expect(words).toMatch(/as on a circle of no flight/);
+    expect(words).toMatch(/a circle of no flight carries 0 in arc, as before the word/);
+  });
+
+  it('an item that says not told is an item of the contract as it stands: `arc` is a number and no new key (held by tsc)', () => {
+    const below = -1;
+    const stone: WorldItem = {
+      kind: 'shape', id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 1, size2: 1, angle: 0, arc: below, facing: 1,
+      look: STONES, form: 'base', t: 0, value: 0, flags: 0, shape: 'circle',
+    };
+    expect(stone.arc).toBeLessThan(0);
   });
 
   it('the sentence stands after the clause of the last move, which is not moved', () => {

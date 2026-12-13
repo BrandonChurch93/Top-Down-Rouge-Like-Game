@@ -1414,37 +1414,35 @@ export function stepBody(ctx: Ctx, body: Enemy, move: () => void): void {
 export interface LaneLine { x0: number; y0: number; x1: number; y1: number; length: number }
 
 /**
- * STAND-IN (BUILD-36 1 (e), second form; the lead's words of Dec 3, 2026, 5:25 and 5:27 PM MT: "what hurts,
- * what is told and what the way-out asks is a capsule as wide as the lane, drawn in at both ends so it
- * reaches past neither end of the card (the four corners short)"): the part of a lane from `back` to `front`
- * along it, as wide as the lane, cut at the lane's own two ends. The plan's shape is the rectangle ("nothing
- * of a lane hurts beyond its card's rectangle"; GAME-PLAN-settings.md l.133); the contract's box replaces
- * this capsule when the lead mails that every reader takes a box. Until then the card's rectangle rides in
- * the hazard's mark as a box for the paint (`laneBox`).
- * PICK (ENEMIES-bosses.md l.155 "a band as wide as the lane" names no shape, and no reader of a hazard's
- * shape takes a box yet): a capsule that lies inside the rectangle. Where the part is at least as long as
- * the lane is wide it lies along the lane with the lane's half width as its radius, its two rims on the
- * part's two ends; a shorter part lies across the lane with half its length as its radius.
+ * The part of a lane from `back` to `front` along it, as wide as the lane, cut at the lane's own two ends:
+ * the card's rectangle, corners and all, as the contract's box (ENEMIES-bosses.md l.155, "a band as wide as
+ * the lane"; GAME-PLAN-settings.md l.133, the hit tests "the card's shape"; types.ts, BoxShape: "a lane as
+ * the plan draws it"). It is what hurts, what is told and what the way-out asks of a lane.
+ * Until Dec 10, 2026 this was a STAND-IN, a capsule drawn in at both ends with its four corners short
+ * (BUILD-36 1 (e); the lead's words of Dec 3, 2026, 5:25 and 5:27 PM MT), kept until every reader of a
+ * hazard's shape took a box (tests/sim/integration/box-readers.test.ts; the keeper's row O783, the lead's
+ * YES of Dec 10, 2026, 7:54 AM MT). A Bolt line is no lane and keeps its round ends: `boltOn`.
+ * PICK (types.ts, BoxShape: a box whose half length is nought "has no normal, and so no way for its width
+ * to lie", and is read as its middle point alone): a part with depth carries its half length along the
+ * lane, as the mark's box does (`laneBox`), so that a whole lane as told is the mark's very box; a part
+ * with no depth (a band on the tick its front stands on the lane's start) carries the lane's half width as
+ * its half length and no width, the line across the lane, as the capsule before it did. To undo: the one
+ * branch.
  */
-export function bandOn(lane: LaneLine, wide: number, back: number, front: number): Shape {
+export function bandOn(lane: LaneLine, wide: number, back: number, front: number): BoxShape {
   const ux = lane.length > 0 ? (lane.x1 - lane.x0) / lane.length : 1;
   const uy = lane.length > 0 ? (lane.y1 - lane.y0) / lane.length : 0;
   // Nothing of it behind the lane's start or beyond its end.
   const to = Math.min(Math.max(front, 0), lane.length);
   const from = Math.min(Math.max(back, 0), to);
-  const deep = to - from;
-  const fx = lane.x0 + ux * to;
-  const fy = lane.y0 + uy * to;
   const half = wide / 2;
-  if (deep >= wide) {
-    // Along the lane: the caps' rims are the part's front and back.
-    return { kind: 'capsule', x0: fx - ux * (deep - half) + 0, y0: fy - uy * (deep - half) + 0, x1: fx - ux * half + 0, y1: fy - uy * half + 0, r: half };
-  }
-  const r = deep / 2;
-  const cx = fx - ux * r;
-  const cy = fy - uy * r;
-  const side = Math.max(0, half - r);
-  return { kind: 'capsule', x0: cx + uy * side + 0, y0: cy - ux * side + 0, x1: cx - uy * side + 0, y1: cy + ux * side + 0, r };
+  // The lane's own far end where the part reaches it, so that the whole lane is the mark's very box.
+  const ex = to === lane.length ? lane.x1 : lane.x0 + ux * to;
+  const ey = to === lane.length ? lane.y1 : lane.y0 + uy * to;
+  if (to > from) return shapeBox(lane.x0 + ux * from + 0, lane.y0 + uy * from + 0, ex + 0, ey + 0, half);
+  const cx = ex;
+  const cy = ey;
+  return shapeBox(cx + uy * half + 0, cy - ux * half + 0, cx - uy * half + 0, cy + ux * half + 0, 0);
 }
 
 /**
@@ -1454,13 +1452,60 @@ export function bandOn(lane: LaneLine, wide: number, back: number, front: number
  * hurts behind the card's near end (BUILD-36; the lead's word of Dec 3, 2026, 5:25 PM MT: "the band is cut
  * at the lane's start ... its depth, its width and its place at the front are otherwise untouched").
  */
-export function leadingBand(lane: LaneLine, wide: number, deep: number, front: number): Shape {
+export function leadingBand(lane: LaneLine, wide: number, deep: number, front: number): BoxShape {
   return bandOn(lane, wide, front - deep, front);
 }
 
-/** A whole lane as it is told and as the way-out check asks it: the STAND-IN of `bandOn`, end to end. */
-export function laneTold(lane: LaneLine, wide: number): Shape {
+/** A whole lane as it is told and as the way-out check asks it: the card's rectangle, end to end (the mark's own box, `laneBox`). */
+export function laneTold(lane: LaneLine, wide: number): BoxShape {
   return bandOn(lane, wide, 0, lane.length);
+}
+
+/**
+ * What a thing that rolls a lane hurts on a tick (the Sky-Lord's drum, LA4-scorched-wastes.md l.123: "rolling
+ * drum travel pose along the attached 3.0 L lane"): the part it went through since the last tick, from `was`
+ * to `is` along the lane, with half its width before and behind it as its body, and nothing of it behind
+ * the lane's start or beyond its end. A lane's part: the box.
+ */
+export function rolledPart(lane: LaneLine, wide: number, was: number, is: number): BoxShape {
+  return bandOn(lane, wide, was - wide / 2, is + wide / 2);
+}
+
+/**
+ * The part of a Bolt line from `back` to `front` along it: the path the shot's disc sweeps
+ * (GAME-PLAN-settings.md l.146: "A Bolt line's footprint is the path swept by the shot's disk"; l.154: "The
+ * track's two ends are round, a half circle of the track's width"), a capsule as wide as the line that
+ * reaches past neither end of the line (the lead's words of Dec 3, 2026, 5:25 and 5:27 PM MT: "drawn in at
+ * both ends so it reaches past neither end of the card").
+ * PICK (ENEMIES-bosses.md l.156 "a shot covers its whole line" names no shape of a part shorter than the
+ * line is wide): where the part is at least as long as the line is wide the capsule lies along the line
+ * with the line's half width as its radius, its two rims on the part's two ends; a shorter part lies
+ * across the line with half its length as its radius.
+ */
+export function boltOn(lane: LaneLine, wide: number, back: number, front: number): Shape {
+  const ux = lane.length > 0 ? (lane.x1 - lane.x0) / lane.length : 1;
+  const uy = lane.length > 0 ? (lane.y1 - lane.y0) / lane.length : 0;
+  // Nothing of it behind the line's start or beyond its end.
+  const to = Math.min(Math.max(front, 0), lane.length);
+  const from = Math.min(Math.max(back, 0), to);
+  const deep = to - from;
+  const fx = lane.x0 + ux * to;
+  const fy = lane.y0 + uy * to;
+  const half = wide / 2;
+  if (deep >= wide) {
+    // Along the line: the caps' rims are the part's front and back.
+    return { kind: 'capsule', x0: fx - ux * (deep - half) + 0, y0: fy - uy * (deep - half) + 0, x1: fx - ux * half + 0, y1: fy - uy * half + 0, r: half };
+  }
+  const r = deep / 2;
+  const cx = fx - ux * r;
+  const cy = fy - uy * r;
+  const side = Math.max(0, half - r);
+  return { kind: 'capsule', x0: cx + uy * side + 0, y0: cy - ux * side + 0, x1: cx - uy * side + 0, y1: cy + ux * side + 0, r };
+}
+
+/** A whole Bolt line as it is told and as the way-out check asks it: `boltOn`, end to end. */
+export function boltTold(lane: LaneLine, wide: number): Shape {
+  return boltOn(lane, wide, 0, lane.length);
 }
 
 /**
@@ -1481,17 +1526,18 @@ export function boltMark(told: Shape, from: Tick): HazardMark {
 }
 
 /**
- * What a thing that flies or rolls a line hurts on a tick: the part it went through since the last tick,
- * from `was` to `is` along the line, with half its width before and behind it as its body, and nothing of it
- * behind the line's start or beyond its end (the STAND-IN of `bandOn`).
+ * What a shot that flies a Bolt line hurts on a tick: the part it went through since the last tick, from
+ * `was` to `is` along the line, with half its width before and behind it as its body, and nothing of it
+ * behind the line's start or beyond its end (`boltOn`).
  */
 export function flownPart(lane: LaneLine, wide: number, was: number, is: number): Shape {
-  return bandOn(lane, wide, was - wide / 2, is + wide / 2);
+  return boltOn(lane, wide, was - wide / 2, is + wide / 2);
 }
 
 /**
  * The card's rectangle of a lane, for the paint: a box from the lane's start to its end, as wide as the
- * card (contract 3, H1; shapeBox). It rides in the hazard's mark while what hurts is the STAND-IN.
+ * card (contract 3, H1; shapeBox). It rides in the hazard's mark; what is told of the lane is the same box
+ * (`laneTold`) and what hurts is a part of it (`leadingBand`, `rolledPart`).
  */
 export function laneBox(lane: LaneLine, wide: number): BoxShape {
   return shapeBox(lane.x0, lane.y0, lane.x1, lane.y1, wide / 2);

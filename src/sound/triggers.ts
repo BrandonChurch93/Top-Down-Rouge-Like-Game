@@ -78,6 +78,9 @@ export const TRIGGERS = {
   // --- the end of a loop, told from today's events (src/sound/signals.ts counts the bodies alive) ----
   'lastGone.body': rules('enemyKilled', 'body'),
   'lastGone.form': rules('enemyKilled', 'form'),
+  // The last body of a kind that was under the ground is up, or gone while under: told from `enemyBeat` and
+  // `enemyKilled`, two events, so it names none (src/sound/signals.ts keeps the bodies under; the map's row O2680).
+  'lastUp.body': starts('body'),
   weaponLaidDown: starts('weapon'),
   // --- the run's start (RunStart: no event of the rules says a run began) --------------------------
   runBegins: starts(),

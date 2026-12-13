@@ -1,0 +1,389 @@
+{
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "commit": "057532baf18ab0379430325e93a139c86b45e64b",
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "method": {
+  "blockPx": 60,
+  "turnOfRelativeLuminance": 0.1,
+  "aFlashIsTwoTurns": true,
+  "stepsInASecond_byName_sim_step_hz": 60,
+  "overSoManyInASecond_theWebGuides": 3,
+  "theWebGuidesAreaPxAt1024x768_notScaled": 21824,
+  "reachPxOfAnItemAboutABlocksMiddle": 45,
+  "as": "the floors' builder's way (FB40), written anew; whatFlashed is by geometry on the scene's own list, not by a twin"
+ },
+ "words": {
+  "on": {
+   "replay": "judged/la1-1-none-seed-20261203-phone-upright.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "window": [
+    1179,
+    2556
+   ],
+   "steps": [
+    30000,
+    30179
+   ],
+   "ticks": [
+    29183,
+    29362
+   ],
+   "pictures": 180,
+   "flashing": "on",
+   "sceneReduce": false,
+   "pxPerL": 96.44169222903548,
+   "mostFlashesOfABlockInAnyOneSecond": 5,
+   "pxOfBlocksWithThreeOrMoreInAnySecond": 122400,
+   "pxOfBlocksWithMoreThanThreeInAnySecond": 54000,
+   "mostPxWithMoreThanThreeInOneAndTheSameSecond": 36000,
+   "thatSecondBeginsAtStep": 30097,
+   "mostPxWithThreeOrMoreInOneAndTheSameSecond": 72000,
+   "shareOfTheWindow_moreThanThreeInAnySecond": 0.0179,
+   "theBlocksOverTheCount_rowAndColumn": [
+    [
+     17,
+     7,
+     5
+    ],
+    [
+     18,
+     11,
+     4
+    ],
+    [
+     18,
+     12,
+     5
+    ],
+    [
+     19,
+     11,
+     4
+    ],
+    [
+     19,
+     12,
+     4
+    ],
+    [
+     20,
+     6,
+     4
+    ],
+    [
+     20,
+     12,
+     5
+    ],
+    [
+     21,
+     7,
+     4
+    ],
+    [
+     21,
+     11,
+     4
+    ],
+    [
+     21,
+     12,
+     5
+    ],
+    [
+     22,
+     7,
+     4
+    ],
+    [
+     22,
+     9,
+     5
+    ],
+    [
+     22,
+     10,
+     5
+    ],
+    [
+     22,
+     11,
+     5
+    ],
+    [
+     23,
+     9,
+     5
+    ]
+   ],
+   "turnsOfTheBlocksOverTheCount": 261,
+   "atThoseTurns_itemsThatCameOrWent": {
+    "number": 16,
+    "shape comet_flail (circle)": 14,
+    "spark": 14,
+    "shape mutation_fire (capsule)": 13,
+    "gem tier0": 13,
+    "burst enemy_la1_gargoyle_hound": 11,
+    "burst enemy_la1_boar_raider": 10,
+    "enemy enemy_la1_gargoyle_hound": 6,
+    "status shock": 5,
+    "shape thunder_bell (circle)": 5,
+    "enemy enemy_la1_boar_raider": 4,
+    "shape mutation_blight (circle)": 3,
+    "ring gem": 3,
+    "status burn rot": 2,
+    "solid medium": 1,
+    "shape mutation_storm (capsule)": 1,
+    "status rot": 1
+   },
+   "atThoseTurns_weaponsShapesThatStoodThrough": {
+    "shape greatsword (sector)": 261,
+    "shape mutation_fire (capsule)": 78,
+    "shape comet_flail (circle)": 63,
+    "shape mutation_blight (circle)": 36,
+    "shape thunder_bell (circle)": 9,
+    "shape knight_lance (capsule)": 5,
+    "shape mutation_storm (capsule)": 1
+   },
+   "atThoseTurns_nothingListedCameWentOrStood": 0,
+   "effectsListedInTheStretch_picturesTimesItems": {
+    "shape mutation_fire (capsule)": 2232,
+    "burst enemy_la1_boar_raider": 1016,
+    "spark": 652,
+    "ring gem": 611,
+    "shape greatsword (sector)": 423,
+    "shape comet_flail (circle)": 397,
+    "burst enemy_la1_gargoyle_hound": 351,
+    "trace 2": 210,
+    "shape thunder_bell (circle)": 180,
+    "trace 1": 139,
+    "shape knight_lance (capsule)": 88,
+    "trace 0": 84,
+    "ring heal": 59,
+    "shape mutation_blight (circle)": 36,
+    "shape mutation_storm (capsule)": 21
+   },
+   "meanRelativeLuminanceOfThePicture_leastAndMost": [
+    0.2159,
+    0.23
+   ],
+   "largestMoveOfThePicturesMeanInOneStep": 0.0068
+  },
+  "reduced": {
+   "replay": "judged/la1-1-none-seed-20261203-phone-upright.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "window": [
+    1179,
+    2556
+   ],
+   "steps": [
+    30000,
+    30179
+   ],
+   "ticks": [
+    29183,
+    29362
+   ],
+   "pictures": 180,
+   "flashing": "reduced",
+   "sceneReduce": false,
+   "pxPerL": 96.44169222903548,
+   "mostFlashesOfABlockInAnyOneSecond": 4,
+   "pxOfBlocksWithThreeOrMoreInAnySecond": 75600,
+   "pxOfBlocksWithMoreThanThreeInAnySecond": 21600,
+   "mostPxWithMoreThanThreeInOneAndTheSameSecond": 7200,
+   "thatSecondBeginsAtStep": 30066,
+   "mostPxWithThreeOrMoreInOneAndTheSameSecond": 36000,
+   "shareOfTheWindow_moreThanThreeInAnySecond": 0.0072,
+   "theBlocksOverTheCount_rowAndColumn": [
+    [
+     18,
+     12,
+     4
+    ],
+    [
+     19,
+     12,
+     4
+    ],
+    [
+     20,
+     6,
+     4
+    ],
+    [
+     20,
+     12,
+     4
+    ],
+    [
+     22,
+     9,
+     4
+    ],
+    [
+     22,
+     11,
+     4
+    ]
+   ],
+   "turnsOfTheBlocksOverTheCount": 87,
+   "atThoseTurns_itemsThatCameOrWent": {
+    "gem tier0": 5,
+    "spark": 5,
+    "shape comet_flail (circle)": 5,
+    "burst enemy_la1_gargoyle_hound": 3,
+    "shape mutation_fire (capsule)": 2,
+    "number": 2,
+    "enemy enemy_la1_gargoyle_hound": 2,
+    "status burn rot": 1,
+    "burst enemy_la1_boar_raider": 1
+   },
+   "atThoseTurns_weaponsShapesThatStoodThrough": {
+    "shape greatsword (sector)": 87,
+    "shape comet_flail (circle)": 26,
+    "shape mutation_fire (capsule)": 21,
+    "shape mutation_blight (circle)": 10,
+    "shape thunder_bell (circle)": 3,
+    "shape knight_lance (capsule)": 1
+   },
+   "atThoseTurns_nothingListedCameWentOrStood": 0,
+   "effectsListedInTheStretch_picturesTimesItems": {
+    "shape mutation_fire (capsule)": 2232,
+    "burst enemy_la1_boar_raider": 1016,
+    "spark": 652,
+    "ring gem": 611,
+    "shape greatsword (sector)": 423,
+    "shape comet_flail (circle)": 397,
+    "burst enemy_la1_gargoyle_hound": 351,
+    "trace 2": 210,
+    "shape thunder_bell (circle)": 180,
+    "trace 1": 139,
+    "shape knight_lance (capsule)": 88,
+    "trace 0": 84,
+    "ring heal": 59,
+    "shape mutation_blight (circle)": 36,
+    "shape mutation_storm (capsule)": 21
+   },
+   "meanRelativeLuminanceOfThePicture_leastAndMost": [
+    0.2158,
+    0.2253
+   ],
+   "largestMoveOfThePicturesMeanInOneStep": 0.0064,
+   "againstOn": {
+    "picturesEqualPixelForPixel": 0,
+    "picturesThatDiffer": 180,
+    "largestMoveOfABlocksValue": 0.4095,
+    "blocksTimesPicturesMovedATenthOrMore": 868
+   }
+  },
+  "off": {
+   "replay": "judged/la1-1-none-seed-20261203-phone-upright.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "window": [
+    1179,
+    2556
+   ],
+   "steps": [
+    30000,
+    30179
+   ],
+   "ticks": [
+    29183,
+    29362
+   ],
+   "pictures": 180,
+   "flashing": "off",
+   "sceneReduce": false,
+   "pxPerL": 96.44169222903548,
+   "mostFlashesOfABlockInAnyOneSecond": 4,
+   "pxOfBlocksWithThreeOrMoreInAnySecond": 75600,
+   "pxOfBlocksWithMoreThanThreeInAnySecond": 21600,
+   "mostPxWithMoreThanThreeInOneAndTheSameSecond": 7200,
+   "thatSecondBeginsAtStep": 30066,
+   "mostPxWithThreeOrMoreInOneAndTheSameSecond": 36000,
+   "shareOfTheWindow_moreThanThreeInAnySecond": 0.0072,
+   "theBlocksOverTheCount_rowAndColumn": [
+    [
+     18,
+     12,
+     4
+    ],
+    [
+     19,
+     12,
+     4
+    ],
+    [
+     20,
+     6,
+     4
+    ],
+    [
+     20,
+     12,
+     4
+    ],
+    [
+     22,
+     9,
+     4
+    ],
+    [
+     22,
+     11,
+     4
+    ]
+   ],
+   "turnsOfTheBlocksOverTheCount": 84,
+   "atThoseTurns_itemsThatCameOrWent": {
+    "shape comet_flail (circle)": 6,
+    "gem tier0": 5,
+    "spark": 4,
+    "number": 3,
+    "burst enemy_la1_gargoyle_hound": 3,
+    "shape mutation_fire (capsule)": 2,
+    "enemy enemy_la1_gargoyle_hound": 2,
+    "status burn rot": 1,
+    "burst enemy_la1_boar_raider": 1
+   },
+   "atThoseTurns_weaponsShapesThatStoodThrough": {
+    "shape greatsword (sector)": 84,
+    "shape comet_flail (circle)": 24,
+    "shape mutation_fire (capsule)": 20,
+    "shape mutation_blight (circle)": 8,
+    "shape thunder_bell (circle)": 2,
+    "shape knight_lance (capsule)": 1
+   },
+   "atThoseTurns_nothingListedCameWentOrStood": 0,
+   "effectsListedInTheStretch_picturesTimesItems": {
+    "shape mutation_fire (capsule)": 2232,
+    "burst enemy_la1_boar_raider": 1016,
+    "spark": 652,
+    "ring gem": 611,
+    "shape greatsword (sector)": 423,
+    "shape comet_flail (circle)": 397,
+    "burst enemy_la1_gargoyle_hound": 351,
+    "trace 2": 210,
+    "shape thunder_bell (circle)": 180,
+    "trace 1": 139,
+    "shape knight_lance (capsule)": 88,
+    "trace 0": 84,
+    "ring heal": 59,
+    "shape mutation_blight (circle)": 36,
+    "shape mutation_storm (capsule)": 21
+   },
+   "meanRelativeLuminanceOfThePicture_leastAndMost": [
+    0.2158,
+    0.2245
+   ],
+   "largestMoveOfThePicturesMeanInOneStep": 0.0064,
+   "againstOn": {
+    "picturesEqualPixelForPixel": 0,
+    "picturesThatDiffer": 180,
+    "largestMoveOfABlocksValue": 0.4266,
+    "blocksTimesPicturesMovedATenthOrMore": 979
+   }
+  }
+ }
+}

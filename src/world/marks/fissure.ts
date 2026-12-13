@@ -123,7 +123,10 @@ export function laneFissure(card: Extract<Card, { kind: 'lane' }>, p: number, co
     // The bend at this stretch's far end: the outer corner, between the two stretches' flat ends, filled flat.
     const [nx, ny] = ways[i + 1]!;
     const turnTo = wx * ny - wy * nx;
-    if (turnTo === 0) continue;
+    // No room across (row O2830): every place lies on the lane's middle line, so the crack is one straight
+    // line and has no bend. Asked of `across` and not of the turn: on a lane askew the stretches' ways are
+    // reckoned in the picture and differ by a rounding, which is no bend.
+    if (turnTo === 0 || !(across > 0)) continue;
     const side = turnTo > 0 ? -1 : 1;
     // The two outer corners stand half a line from the bend, square to each stretch; the triangle's middle
     // line runs from between them to the bend.

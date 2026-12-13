@@ -52,8 +52,10 @@
    "bytes": 20449
   },
   "focus_trap_sideways_phone_t150.json": {
-   "sha256": "fadb50d7b2248f1df1b4fbc18437d464da4cb9a7d7176bedb7aac754535115ef",
-   "bytes": 20247
+   "sha256": "18c37192a3d18dea5c9fa10d0a25b546e38089f8b2f90249054015873ae8ef4f",
+   "bytes": 20245,
+   "notApproved": true,
+   "inPlaceOf": "focus_trap_seal_clear_not_approved_sideways_phone_t150.json"
   },
   "focus_trap_upright_phone.json": {
    "sha256": "357e0d557ebd92b349ead4b7de951e4e007fc3c0c6764c36a990abcd885b0c3a",
@@ -96,12 +98,16 @@
    "bytes": 27997
   },
   "found_weapon_over_loadout_sideways_phone_t125.json": {
-   "sha256": "dfb5c695c609cd96ba1b9106869229254a1c0032f4564029cbc6997d7db3914b",
-   "bytes": 29662
+   "sha256": "2061acbdf0707602527356a519ab28ca02753d3719b206ccec434aac9b5b6a5d",
+   "bytes": 29772,
+   "notApproved": true,
+   "inPlaceOf": "found_weapon_over_loadout_seal_clear_not_approved_sideways_phone_t125.json"
   },
   "found_weapon_over_loadout_sideways_phone_t150.json": {
-   "sha256": "47f1c2286926ee4e75fdcc3dcef4d347ef066a1e2624ceb4cd16c9a5f5fb43b0",
-   "bytes": 29791
+   "sha256": "1fa23149c78710a87f040eac98b3d4d1a2e29eb045d3b7a08f95127462aa0179",
+   "bytes": 29757,
+   "notApproved": true,
+   "inPlaceOf": "found_weapon_over_loadout_seal_clear_not_approved_sideways_phone_t150.json"
   },
   "found_weapon_over_loadout_upright_phone.json": {
    "sha256": "86b836c22b09b62e6142d525b1229a39c1f6e5aed3d6bd2c2e8a223f9d7719c0",
@@ -148,8 +154,10 @@
    "bytes": 18881
   },
   "found_weapon_over_store_sideways_phone_t150.json": {
-   "sha256": "92c7cceafe98f4e1ab6b5e2840d10095fdc8a6de3740aa1a1c9d9b0707ab6e86",
-   "bytes": 18900
+   "sha256": "d73024e87769ff2e1205f0caae90e9763208869b1e83b5d309d312c7d62f3acd",
+   "bytes": 18908,
+   "notApproved": true,
+   "inPlaceOf": "found_weapon_over_store_seal_clear_not_approved_sideways_phone_t150.json"
   },
   "found_weapon_over_store_upright_phone.json": {
    "sha256": "f22807462b88086b2ebc8cc0c89987c70cdf180ac6c3903a6b1e8fc20ff3eb1b",
@@ -476,16 +484,20 @@
    "bytes": 33398
   },
   "single_purchase_sideways_phone.json": {
-   "sha256": "abe1723c0828f646d3a4058c22e3015864622ffdb31e14e30292b7c34790a991",
-   "bytes": 33328
+   "sha256": "a82a150b38923d2b847c3ceb643df6cb2fbcfbc38e507193d4141f0998129f0a",
+   "bytes": 33438,
+   "notApproved": true,
+   "inPlaceOf": "single_purchase_seal_clear_not_approved_sideways_phone.json"
   },
   "single_purchase_sideways_phone_t125.json": {
    "sha256": "059f422ea83942838bfcab519d5d3889645601ddbb49243dab37f54f00f0a0a2",
    "bytes": 33141
   },
   "single_purchase_sideways_phone_t150.json": {
-   "sha256": "69f51f297f9f3298bb876315c20df098484506009d175fd7829ba60a955a622f",
-   "bytes": 33382
+   "sha256": "2d868ce39763d92345c05da5b52d79569fae582368dfb6549534ffd2d3c1bc02",
+   "bytes": 32867,
+   "notApproved": true,
+   "inPlaceOf": "single_purchase_seal_clear_not_approved_sideways_phone_t150.json"
   },
   "single_purchase_upright_phone.json": {
    "sha256": "a2b9337e2ead47fc823d61003310b4ca5e44f73d68cc6e268b3a26cdcf00bc8a",
@@ -568,16 +580,20 @@
    "bytes": 35094
   },
   "upgrade_rank_ipad_t150.json": {
-   "sha256": "ddff7da885be87e9017fb8c933ed66ff6a9a7e9ea3ae50b1dcbda3c3a26e4562",
-   "bytes": 35158
+   "sha256": "dc9039c2d64bd368a15042a7ebb46d5e1ee390771d1f9b647d86c23c4e76f1ed",
+   "bytes": 35223,
+   "notApproved": true,
+   "inPlaceOf": "upgrade_rank_seal_clear_not_approved_ipad_t150.json"
   },
   "upgrade_rank_sideways_phone.json": {
    "sha256": "f6b01625416a863fc77bb199ca6531f4bbbd12f34741c815a94a188f899d03e3",
    "bytes": 35635
   },
   "upgrade_rank_sideways_phone_t125.json": {
-   "sha256": "13a2d4c3bbee5a4b93920c4c13e1e71d637da0b902ab6e3f865267aadfde3945",
-   "bytes": 35221
+   "sha256": "02fa3c12f27fdda5b5bf1b39a2a657235a901beb7989128c5757da752473ebe8",
+   "bytes": 35314,
+   "notApproved": true,
+   "inPlaceOf": "upgrade_rank_seal_clear_not_approved_sideways_phone_t125.json"
   },
   "upgrade_rank_sideways_phone_t150.json": {
    "sha256": "2a5c6bf5fe686cd6994bd67b280cbc52f962a8a3a6433152bb774b11661f4b8f",

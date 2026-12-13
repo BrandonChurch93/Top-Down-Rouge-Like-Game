@@ -1,0 +1,20 @@
+{
+ "what": "The picks of coins-sheet.py, the sheet that sets every key that lost its loose coins beside the same key before, and beside the same key with the layer's one coin laid where the index says its coins hung. Every line is a PICK of the knight's painter (Dec 10, 2026), of the sheet alone: none is a number of the game.",
+ "before": "cc2101c74ecc241bd2182daad92f697ac3adf24d",
+ "beforeHow": "The sha whose keys are the before: the head this change stands on. The script reads its pictures by `git show`, so the before is the committed file and no copy.",
+ "sizesFrom": "proof/clips-sheet-death-record.json",
+ "sizesHow": "The px a L of the wide window is read from the record of the death's own sheet (its `windows`, `pxPerL`), which a ride of the game wrote; it is not typed here.",
+ "across": 4,
+ "acrossHow": "So many keys in a row of the sheet, each with its three stills.",
+ "close": ["rider-ride-1", "rider-rest-1", "headoff-4", "death-1"],
+ "closeHow": "The keys shown once more, close: the coin's own key (the laid coin is the painted one), a key of two coins, the key whose two coins touched and went as one piece, the key whose lower coin carries a faint smear.",
+ "big": 4,
+ "bigHow": "The close stills: the wide window's pixels at this many times, nearest pixel.",
+ "closeMarginL": 0.2,
+ "closeHow2": "The close stills are cut to the before's loose paint with this margin, in L.",
+ "ground": [74, 96, 62],
+ "groundHow": "A flat green of the sheet. It is NOT land 1's floor: the game's pack holds the old keys until the sheets' builder packs again, and the laying of the coins is the giants' painter's, not built on this tree.",
+ "marginL": 0.1,
+ "quality": 92,
+ "most": 3000000
+}

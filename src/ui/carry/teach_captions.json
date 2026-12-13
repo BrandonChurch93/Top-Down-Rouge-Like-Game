@@ -4,7 +4,9 @@
   "source": "pipeline/compose/layouts",
   "moments": [
    "teach_ride_controller_not_approved",
-   "teach_ride_keys_not_approved"
+   "teach_ride_keys_not_approved",
+   "teach_ride_mouse_hold_not_approved",
+   "teach_ride_mouse_point_not_approved"
   ]
  },
  "moments": [
@@ -346,6 +348,51 @@
    "sha256": "487ebb5ccca74189ad8f2ba110f713a8790aa6f0371485b53d555c5f48e90a54",
    "bytes": 15722
   },
+  "teach_ride_mouse_hold_not_approved_ipad.json": {
+   "sha256": "4f1378e5f4a7d8c2b156867af72e52441a88cbfad98c58a6d8893140b3b19218",
+   "bytes": 15687,
+   "notApproved": true
+  },
+  "teach_ride_mouse_hold_not_approved_ipad_t125.json": {
+   "sha256": "2c56445e12864ab83e28177da7a208677f0b52259bc18a3620e8f36c010232cd",
+   "bytes": 15688,
+   "notApproved": true
+  },
+  "teach_ride_mouse_hold_not_approved_ipad_t150.json": {
+   "sha256": "627a904267eaa78ea1ed912d515cdf4e85e8679e7dbff3811a3e9acdd919d507",
+   "bytes": 15690,
+   "notApproved": true
+  },
+  "teach_ride_mouse_hold_not_approved_sideways_phone.json": {
+   "sha256": "120821aae242e93f8fa3ed70737e30c9e9ad81c4d6a56ff6f2d04bedb1b4911f",
+   "bytes": 15672,
+   "notApproved": true
+  },
+  "teach_ride_mouse_hold_not_approved_sideways_phone_t125.json": {
+   "sha256": "ae322ecd0ca5f6a7ee0188496aa7b6c48d943d436bb2af602ef8d4dfba0185fb",
+   "bytes": 15673,
+   "notApproved": true
+  },
+  "teach_ride_mouse_hold_not_approved_sideways_phone_t150.json": {
+   "sha256": "d814db65247bd18218ba89bc9f7f9e1557955162523cc1615c1cddf3874275ce",
+   "bytes": 15675,
+   "notApproved": true
+  },
+  "teach_ride_mouse_hold_not_approved_upright_phone.json": {
+   "sha256": "99f293fcaf881c22e54005927952552e72f3615e09895c0a2b73648e745d5a00",
+   "bytes": 14231,
+   "notApproved": true
+  },
+  "teach_ride_mouse_hold_not_approved_upright_phone_t125.json": {
+   "sha256": "1a85989e990ef0e65261f4e42f7cb3b05fc1e36137d6387c37ff76f8e1f554aa",
+   "bytes": 14232,
+   "notApproved": true
+  },
+  "teach_ride_mouse_hold_not_approved_upright_phone_t150.json": {
+   "sha256": "ebc77b7390c05bb1e1c700cc03d3cc2be0769f6feeb28e01f4329a384b21999d",
+   "bytes": 14234,
+   "notApproved": true
+  },
   "teach_ride_mouse_point_computer.json": {
    "sha256": "1c23bf5748d9ba3874301c5131cd0ef9b37cdce5fc51f6f6e5e33e9903d2e97f",
    "bytes": 15741
@@ -357,6 +404,51 @@
   "teach_ride_mouse_point_computer_t150.json": {
    "sha256": "136ad8ba2b7ac90b4a6033b871589561f59a433cd4871a9e5d13afdfeadbb857",
    "bytes": 15744
+  },
+  "teach_ride_mouse_point_not_approved_ipad.json": {
+   "sha256": "e0f6e28d9b13d6248518b71c6800c679d3a4ca5a333a66ad609bfd6dac9b1cc0",
+   "bytes": 15709,
+   "notApproved": true
+  },
+  "teach_ride_mouse_point_not_approved_ipad_t125.json": {
+   "sha256": "9c693e21e0f99a3cb34af9d39c670b31d471dd88684c0729420d351afbcf86e2",
+   "bytes": 15710,
+   "notApproved": true
+  },
+  "teach_ride_mouse_point_not_approved_ipad_t150.json": {
+   "sha256": "1df5d474d6775b83110a7e742ed15a7178a810c1c0811614379857f4d8d4c136",
+   "bytes": 15712,
+   "notApproved": true
+  },
+  "teach_ride_mouse_point_not_approved_sideways_phone.json": {
+   "sha256": "2dc3b489d3a522ecb385275a531cd146511987f52321666f8cc30a1a912bc675",
+   "bytes": 15694,
+   "notApproved": true
+  },
+  "teach_ride_mouse_point_not_approved_sideways_phone_t125.json": {
+   "sha256": "caae36d056601d4efb3f301c42fee816540050130efdbc244952bb76a9a4c7cd",
+   "bytes": 15695,
+   "notApproved": true
+  },
+  "teach_ride_mouse_point_not_approved_sideways_phone_t150.json": {
+   "sha256": "776cc6073b354d9ad11151ecc2c09f550a8973984af4a4ac05011fe64a27175d",
+   "bytes": 15697,
+   "notApproved": true
+  },
+  "teach_ride_mouse_point_not_approved_upright_phone.json": {
+   "sha256": "985e23417df9d904dafcfecbfcd1ff73cf70b231ce27409fff962017995271f3",
+   "bytes": 14253,
+   "notApproved": true
+  },
+  "teach_ride_mouse_point_not_approved_upright_phone_t125.json": {
+   "sha256": "2ee9f58386d36b3adc8e6580b2d9ba4e91f57952197980fc7cbd16cfda041072",
+   "bytes": 14254,
+   "notApproved": true
+  },
+  "teach_ride_mouse_point_not_approved_upright_phone_t150.json": {
+   "sha256": "1a4b7a24c8aad811765c4517ed707772ce9a7b9105e8931d504e6938fb931e72",
+   "bytes": 14256,
+   "notApproved": true
   },
   "teach_ride_sideways_phone.json": {
    "sha256": "3eb1d364c3e01c15f57a03805908c622e194ec57837c546694b3ffa5ea76e3ee",

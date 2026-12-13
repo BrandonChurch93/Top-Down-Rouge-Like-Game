@@ -1,7 +1,6 @@
 kind	cue	name	value	plan_line
 word		end	end	
 word		lock	lock	
-word		surface	surface	
 word		under	under	
 word		stopped	stopped	
 word		loopWord	loop	

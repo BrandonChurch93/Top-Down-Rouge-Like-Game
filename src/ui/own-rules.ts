@@ -20,7 +20,7 @@ import type { LayoutElement } from './layouts';
 import { layPointedRules } from './pointed-rule';
 
 /** The pointed rules of other screens that files of mine carry a copy of, by the name the files give them. */
-export const COPIED_RULES: ReadonlySet<string> = new Set(['head rider rule', 'head starter group rule', 'head mount group rule', 'lettering divider']);
+export const COPIED_RULES: ReadonlySet<string> = new Set(['lettering divider']);
 
 /**
  * Every stand-in of the pointed rule in a tree is laid as the kit's three parts (src/ui/pointed-rule.ts), but a

@@ -1,0 +1,192 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.stills_alone.test.ts (1 test | 1 failed) 31703ms
+   ❯ the stills tool draws a moment the same, whatever was drawn before it (1)
+     × a moment asked after another of its screen is the same still as that moment asked alone 31692ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.stills_alone.test.ts > the stills tool draws a moment the same, whatever was drawn before it > a moment asked after another of its screen is the same still as that moment asked alone
+AssertionError: the controls of world_map/fully_open in the window phoneUpright, asked after world_map/focus_land and asked alone (the place "realm (the painted map, edge to edge)"): expected '{\n "family": "upright_phone",\n "con…' to be '{\n "family": "upright_phone",\n "con…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -2,134 +2,134 @@
+   "family": "upright_phone",
+   "controls": [
+    {
+     "id": "plaque_la1",
+     "x": 198,
+-    "y": -2625,
++    "y": -1446,
+     "width": 783,
+     "height": 168,
+     "enabled": false
+    },
+    {
+     "id": "flag_la1",
+     "x": 234,
+-    "y": -2433,
++    "y": -1254,
+     "width": 156,
+     "height": 156,
+     "enabled": false
+    },
+    {
+     "id": "plaque_la2",
+     "x": 198,
+-    "y": -2049,
++    "y": -870,
+     "width": 783,
+     "height": 168,
+     "enabled": false
+    },
+    {
+     "id": "flag_la2",
+     "x": 234,
+-    "y": -1857,
++    "y": -678,
+     "width": 156,
+     "height": 156,
+     "enabled": false
+    },
+    {
+     "id": "plaque_la3",
+     "x": 198,
+-    "y": -1473,
++    "y": -294,
+     "width": 783,
+     "height": 168,
+     "enabled": false
+    },
+    {
+     "id": "flag_la3",
+     "x": 234,
+-    "y": -1281,
++    "y": -102,
+     "width": 156,
+     "height": 156,
+     "enabled": false
+    },
+    {
+     "id": "plaque_la4",
+     "x": 198,
+-    "y": -897,
++    "y": 282,
+     "width": 783,
+     "height": 168,
+     "enabled": false
+    },
+    {
+     "id": "flag_la4",
+     "x": 234,
+-    "y": -705,
++    "y": 474,
+     "width": 156,
+     "height": 156,
+-    "enabled": false
++    "enabled": true
+    },
+    {
+     "id": "plaque_la5",
+     "x": 198,
+-    "y": -321,
++    "y": 858,
+     "width": 783,
+     "height": 168,
+-    "enabled": false
++    "enabled": true
+    },
+    {
+     "id": "flag_la5",
+     "x": 234,
+-    "y": -129,
++    "y": 1050,
+     "width": 156,
+     "height": 156,
+-    "enabled": false
++    "enabled": true
+    },
+    {
+     "id": "plaque_la6",
+     "x": 198,
+-    "y": 255,
++    "y": 1434,
+     "width": 783,
+     "height": 168,
+-    "enabled": false
++    "enabled": true
+    },
+    {
+     "id": "flag_la6",
+     "x": 234,
+-    "y": 456,
++    "y": 1626,
+     "width": 156,
+-    "height": 147,
++    "height": 156,
+     "enabled": true
+    },
+    {
+     "id": "plaque_la7",
+     "x": 198,
+-    "y": 831,
++    "y": 2010,
+     "width": 783,
+     "height": 168,
+-    "enabled": true
++    "enabled": false
+    },
+    {
+     "id": "flag_la7",
+     "x": 234,
+-    "y": 1023,
++    "y": 2202,
+     "width": 156,
+     "height": 156,
+-    "enabled": true
++    "enabled": false
+    },
+    {
+     "id": "plaque_la8",
+     "x": 198,
+-    "y": 1407,
++    "y": 2586,
+     "width": 783,
+     "height": 168,
+-    "enabled": true
++    "enabled": false
+    },
+    {
+     "id": "flag_la8",
+     "x": 234,
+-    "y": 1599,
++    "y": 2778,
+     "width": 156,
+     "height": 156,
+-    "enabled": true
++    "enabled": false
+    },
+    {
+     "id": "back",
+     "x": 48,
+     "y": 252,
+
+ ❯ tests/world/kit/ui_kit.stills_alone.test.ts:100:56
+     98|     expect(existsSync(still(after)) && existsSync(still(alone)), 'the …
+     99|     const said = `${screen}/${second} in the window ${window}, asked a…
+    100|     expect(controls(after), `the controls of ${said}`).toBe(controls(a…
+       |                                                        ^
+    101|     expect(readFileSync(still(after)).equals(readFileSync(still(alone)…
+    102|   }, RIDES_MS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  22:09:22
+   Duration  32.39s (tests 98%, import 1%)
+

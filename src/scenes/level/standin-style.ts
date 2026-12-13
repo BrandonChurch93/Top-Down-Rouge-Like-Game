@@ -105,7 +105,13 @@ export const ALPHA = {
   down: 0.4,
   tellEdge: 0.9,
   tellFill: 0.3,
-  tellGrow: 0.35,
+  /**
+   * The fill that grows as a tell runs, over the faint fill: together they weigh 0.475 on the grown part, and
+   * two such washes, the most a pixel carries (mark_overlap_wash_cap), 0.724, under one strike (row O407;
+   * game-plan/GAME-PLAN-settings.md l.167; tests/scenes/level/standin-tell-grow-counted.test.ts holds it by
+   * the numbers themselves). Until Dec 10, 2026: 0.35 (0.545 together, two 0.793: over a strike).
+   */
+  tellGrow: 0.25,
   strike: 0.75,
   arena: 0.85,
   /** The ring's band at its whole strength; in the boss's warning it is drawn at the plan's share of it (kinds.ts, arenaWarningShare). */

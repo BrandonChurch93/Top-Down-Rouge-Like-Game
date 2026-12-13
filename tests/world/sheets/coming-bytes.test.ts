@@ -44,6 +44,10 @@ const loads: { url: string; go(): void }[] = [];
 const fetched: string[] = [];
 /** Where true the land's list names no bytes of its sheets (a list made by another hand). */
 let bare = false;
+/** A sheet of the land whose bytes the list does not name, the others named (a list written half). */
+let bareOf: string | null = null;
+/** A sheet of the land whose bytes the list names so (a number that is no count of bytes, or no number). */
+let odd: { file: string; bytes: unknown } | null = null;
 
 vi.mock('pixi.js', () => ({
   Assets: {
@@ -65,7 +69,7 @@ afterEach(async () => {
   for (const p of pipes.values()) p.end();
   await settle();
   leave('la1'); leave(SHARED); holdSide(null); vi.unstubAllGlobals();
-  pipes.clear(); fetched.length = 0; bare = false;
+  pipes.clear(); fetched.length = 0; bare = false; bareOf = null; odd = null;
 });
 
 const LAND = 'LA1';
@@ -85,7 +89,7 @@ const LATE = 60;
 const KIT = 10;
 
 const frame = (sheet: number) => ({ sheet, x: 0, y: 0, w: 8, h: 8, wL: 1, hL: 1, ax: 0.5, ay: 0.5 });
-const sheet = (file: string, bytes: number, more: object = {}) => ({ file, width: 8, height: 8, ...(bare ? {} : { bytes }), sha256: '', ...more });
+const sheet = (file: string, bytes: number, more: object = {}) => ({ file, width: 8, height: 8, ...(bare || file === bareOf ? {} : { bytes: file === odd?.file ? odd.bytes : bytes }), sha256: '', ...more });
 const look = (id: string, part: string) => ({ kind: 'enemy', look: id, form: 'regular', part, sets: { walk: [`${part}/one`] } });
 const MEMORY = 8 * 8 * 4;
 const land = () => ({
@@ -370,5 +374,134 @@ describe('the bytes come as the net brings them where the level was warmed', () 
       }
     }
     expect(said[said.length - 1]).toEqual({ asked: 6, come: 6, askedBytes: KIT + BASE + GROUP + LATE, comeBytes: KIT + BASE + GROUP + LATE });
+  });
+});
+
+/**
+ * THE SWEEP OF THE DOOR (sh38, Dec 11, 2026): rules of the count that no clause held. Each clause below was written
+ * for changes of src/world/index.ts that stood against every test of the door, one line changed at a time.
+ */
+describe('the sweep of the door: whose count a level reads', () => {
+  /** The folder of these clauses: what the clauses above asked for ahead is no file of it (the loader keeps what came ahead by the address). */
+  const OWN = '/sweep/';
+  const listsAsked = (): number => fetched.filter((url) => url.endsWith('la1/pack.json')).length;
+
+  it('an enter that joins a land\'s load after a sheet of it came counts what had not come, from nothing', async () => {
+    page();
+    const door = install(OWN, [SHARED, 'la1']);
+    await door.ready;
+    holdLoads = true;
+    const run = door.enter(FIRST_LEVEL);
+    await settle();
+    await decoded('land-0.webp');
+    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 3, come: 2, askedBytes: BASE + GROUP, comeBytes: BASE });
+    // the level is entered again while its group's sheet is on its way: the bar begins anew, at what is still to come
+    const again = door.enter(FIRST_LEVEL);
+    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 1, come: 0, askedBytes: GROUP, comeBytes: 0 });
+    await decoded('land-1.webp');
+    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 1, come: 1, askedBytes: GROUP, comeBytes: GROUP });
+    await expect(Promise.all([run, again])).resolves.toEqual([true, true]);
+  });
+
+  it('a warming is of the level warmed last and not entered since: the enter of another level ends its count', async () => {
+    page();
+    const door = install(OWN, [SHARED, 'la1']);
+    await door.ready;
+    door.warm!(LATER_LEVEL);
+    await settle();
+    expect(door.coming!(LATER_LEVEL)).toEqual({ asked: 0, come: 0, askedBytes: BASE + GROUP + LATE, comeBytes: 0 });
+    await expect(door.enter(FIRST_LEVEL)).resolves.toBe(true);
+    expect(door.coming!(LATER_LEVEL)).toEqual(UNKNOWN);
+  });
+
+  it('the leave of the warmed level\'s land ends the warming\'s count, and the leave of another land does not', async () => {
+    page();
+    const door = install(OWN, [SHARED, 'la1']);
+    await door.ready;
+    door.warm!(FIRST_LEVEL);
+    await settle();
+    const said = { asked: 0, come: 0, askedBytes: BASE + GROUP, comeBytes: 0 };
+    expect(door.coming!(FIRST_LEVEL)).toEqual(said);
+    door.leave('LA2.1');
+    expect(door.coming!(FIRST_LEVEL)).toEqual(said);
+    door.leave(LATER_LEVEL);
+    expect(door.coming!(FIRST_LEVEL)).toEqual(UNKNOWN);
+  });
+
+  it('the warming\'s list is let go at the enter: a warming after the leave asks for the land\'s list anew', async () => {
+    page();
+    const door = install(OWN, [SHARED, 'la1']);
+    await door.ready;
+    door.warm!(FIRST_LEVEL);
+    await settle();
+    door.warm!(LATER_LEVEL);
+    await settle();
+    // two warmings of one land: one list
+    expect(listsAsked()).toBe(1);
+    await expect(door.enter(FIRST_LEVEL)).resolves.toBe(true);
+    const entered = listsAsked();
+    door.leave(FIRST_LEVEL);
+    door.warm!(FIRST_LEVEL);
+    await settle();
+    expect(listsAsked()).toBe(entered + 1);
+  });
+
+  it('a list that names the bytes of one sheet and not of another says null of the warming, never a part', async () => {
+    page();
+    bareOf = 'land-2.webp';
+    const door = install(OWN, [SHARED, 'la1']);
+    await door.ready;
+    door.warm!(LATER_LEVEL);
+    await settle();
+    expect(door.coming!(LATER_LEVEL)).toEqual(UNKNOWN);
+    // the level whose sheets are all named is said whole
+    door.warm!(FIRST_LEVEL);
+    await settle();
+    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 0, come: 0, askedBytes: BASE + GROUP, comeBytes: 0 });
+  });
+
+  it('the bytes of a sheet are a whole number over nothing: any other word of the list is no bytes, and the warming says null', async () => {
+    for (const bytes of [0, -GROUP, GROUP + 0.5, String(GROUP), null]) {
+      page();
+      odd = { file: 'land-1.webp', bytes };
+      const door = install(OWN, [SHARED, 'la1']);
+      await door.ready;
+      door.warm!(FIRST_LEVEL);
+      await settle();
+      expect(door.coming!(FIRST_LEVEL), String(bytes)).toEqual(UNKNOWN);
+      door.leave(FIRST_LEVEL);
+    }
+    // the smallest count of bytes is said
+    page();
+    odd = { file: 'land-1.webp', bytes: 1 };
+    const door = install(OWN, [SHARED, 'la1']);
+    await door.ready;
+    door.warm!(FIRST_LEVEL);
+    await settle();
+    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 0, come: 0, askedBytes: BASE + 1, comeBytes: 0 });
+  });
+
+  it('a warming of the next level of a land that stands counts the sheets that level lacks, and no sheet that stands', async () => {
+    page();
+    const door = install(OWN, [SHARED, 'la1']);
+    await expect(door.enter(FIRST_LEVEL)).resolves.toBe(true);
+    const before = fetched.length;
+    door.warm!(LATER_LEVEL);
+    expect(door.coming!(LATER_LEVEL)).toEqual({ asked: 0, come: 0, askedBytes: LATE, comeBytes: 0 });
+    expect(fetched.slice(before)).toEqual([`${OWN}la1/land-2.webp`]);
+    await push('land-2.webp', 25);
+    expect(door.coming!(LATER_LEVEL)).toEqual({ asked: 0, come: 0, askedBytes: LATE, comeBytes: 25 });
+    // the level entered keeps its own count
+    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 5, come: 5, askedBytes: KIT + BASE + GROUP, comeBytes: KIT + BASE + GROUP });
+  });
+
+  it('a warming of a level the data does not hold, of a land that stands, asks for nothing and says nothing', async () => {
+    page();
+    const door = install(OWN, [SHARED, 'la1']);
+    await expect(door.enter(FIRST_LEVEL)).resolves.toBe(true);
+    const before = fetched.length;
+    expect(() => door.warm!(`${LAND}.99`)).not.toThrow();
+    expect(fetched.length).toBe(before);
+    expect(door.coming!(`${LAND}.99`)).toEqual(UNKNOWN);
   });
 });

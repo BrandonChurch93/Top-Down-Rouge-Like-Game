@@ -70,3 +70,14 @@ test('runnerLands: the reader stops by name', () => {
   fails((a) => { delete a.settings[`${e[view.role]}.${view.names[0]}`]; }, /the plan holds no setting/);
   fails((a) => { a.settings[`${e[view.role]}.${view.names[0]}`].kind = 'text'; }, /is no number/);
 });
+
+// The place a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('runnerLands: the boss of the role is found where it stands first on its land card', () => {
+  const land = view.order.find((l) => bossCards[l].length > 1), e = view.byLand[land];
+  assert.ok(land, 'a land card holds two bosses');
+  const i = bossCards[land].findIndex((b) => b.name === e.boss);
+  const firstOf = (list) => [list[i], ...list.filter((_, j) => j !== i)];
+  const r = readRunnerLands({ ...bossCards, [land]: firstOf(bossCards[land]) }, { ...bossProv, [land]: firstOf(bossProv[land]) }, settings, settingsProv, { file: bossesFile, lines: bossesLines });
+  assert.deepEqual(r.value, view);
+  assert.deepEqual(r.provenance, prov);
+});

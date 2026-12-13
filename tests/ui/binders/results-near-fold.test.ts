@@ -174,4 +174,61 @@ describe('the thing the foot of a window cuts by a little stands whole at rest',
     expect(families.size).toBeGreaterThan(1);
     expect(faults.slice(0, SHOWN)).toEqual([]);
   }, G2_READS_FILES_MS);
+
+  // ROW O1822 (mine by rule 24; my fault of Dec 6 on my own sheets: "two lines of gold a line apart"; floor
+  // reader 2's red of it, tests/ui/binders/results-gold-apart.test.ts, by his own measure). THE CAUSE: where the
+  // foot hides a line that cannot stand whole in the window, the room left went under the things in sight alike
+  // (LR494 (2)(h)), and with two lines in sight the one room between them took half of it.
+  // MY PICK (rule 24; no line rules how far two lines of words may stand apart): a room between two lines of
+  // gold grows to half the upper line at most; the room over the first thing in sight shares with the others,
+  // so what the lines cannot take stands alike over the first and under the last, and the lines in sight stand
+  // in the middle of their window. A room the carried file itself lays wider stays as it is laid.
+  it('WHERE THE FOOT HIDES A LINE, two lines of gold whole in sight stand half a line apart at most, and what they leave stands alike over the first and under the last (O1822)', () => {
+    const faults: string[] = [];
+    const families = new Set<string>();
+    let rooms = 0;
+    let most = 0;
+    let alike = 0;
+    const gold = (l: Line): boolean => !l.row && l.names.some((n) => /^line /.test(n));
+    for (const b of bound()) for (const s of b.composed.scrolls) {
+      const pane = paneOf(b, s.name);
+      const room = pane.box![3]!;
+      const now = linesIn(pane);
+      const seen = now.filter((l) => l.foot <= room + HAIR);
+      if (seen.length === now.length || seen.length === 0) continue;
+      const as = [...each(b.composedAs[0]!)].find((el) => el.name === s.name && isPane(el));
+      const was = as === undefined ? [] : linesIn(as);
+      const wasOf = (l: Line): Line | undefined => was.find((w) => w.names[0] === l.names[0]);
+      const at = `${b.at}: ${s.name}`;
+      let full = false;
+      for (let i = 0; i + 1 < seen.length; i++) {
+        const [up, low] = [seen[i]!, seen[i + 1]!];
+        if (!gold(up) || !gold(low)) continue;
+        rooms++;
+        families.add(b.family);
+        const [wasUp, wasLow] = [wasOf(up), wasOf(low)];
+        const laid = wasUp === undefined || wasLow === undefined ? 0 : wasLow.top - wasUp.foot;
+        const half = Math.floor((up.foot - up.top) / HALF * HALF) / HALF;
+        const gap = low.top - up.foot;
+        if (gap > Math.max(half, laid) + HAIR) faults.push(`${at}: under ${up.names[0]!} ${gap.toFixed(1)} units of room, half its line is ${half.toFixed(1)}, the carried file lays ${laid.toFixed(1)}`);
+        if (gap > laid + HAIR && Math.abs(gap - half) <= HAIR) full = true;
+      }
+      if (!full) continue;
+      most++;
+      // The witness of where the first thing stood: the carried file, where the binder lays its window by it
+      // (not a ring's, not two columns laid anew in one), and the last thing in sight a line of words.
+      const first = wasOf(seen[0]!);
+      const last = seen[seen.length - 1]!;
+      if (b.composedAs.length > 1 || first === undefined || last.row || was.some((l, i) => i > 0 && l.top < was[i - 1]!.foot - HAIR)) continue;
+      alike++;
+      const [over, under] = [seen[0]!.top - first.top, room - last.foot];
+      if (Math.abs(over - under) > HALF / HALF + HAIR) faults.push(`${at}: ${over.toFixed(1)} units more over ${seen[0]!.names[0]!}, ${under.toFixed(1)} under ${last.names[0]!}`);
+    }
+    console.log(`lines of gold where the foot hides a line: ${rooms} rooms between two whole in sight in ${families.size} families; ${most} windows where a room stands at half its line; ${alike} of them witnessed by the carried file for the room over and under; ${faults.length} faults`);
+    expect(rooms).toBeGreaterThan(0);
+    expect(families.size).toBeGreaterThan(1);
+    expect(most).toBeGreaterThan(0);
+    expect(alike).toBeGreaterThan(0);
+    expect(faults.slice(0, SHOWN)).toEqual([]);
+  }, G2_READS_FILES_MS);
 });

@@ -1,0 +1,454 @@
+{
+ "_note": "Named text styles, lettering treatments, effects and the states made by code. A layout gives the size; the style gives the face, the weight and the treatment. Change the two font files here to change the face of every screen. Values of the states are PROPOSAL start values (LR-K2 (2)); the build tunes them.",
+ "fonts": {
+  "display": {
+   "file": "fonts/Vollkorn-wght.ttf",
+   "weights": "400 900"
+  },
+  "text": {
+   "file": "fonts/NotoSans-var.ttf",
+   "weights": "100 900"
+  }
+ },
+ "_g2r13_note": "RULINGS-G2 G2R-13 Part 1 point 6 (Nov 30, 2026): one voice. Every style is on 'display' (Vollkorn), weight 700; running text of more than one line takes 'text' (500, on a dark ground) or 'ink_running' (600, on parchment; judged on the first renders). The 'text' font file (Noto Sans) stays only behind the display face, for a character Vollkorn lacks ('fallback_face'). Ink on parchment is rgb(28, 20, 12).",
+ "fallback_face": true,
+ "features": "'lnum','tnum'",
+ "styles": {
+  "title": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "gold",
+   "tracking_em": 0.01,
+   "scales": false
+  },
+  "title_red": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "red",
+   "tracking_em": 0.01,
+   "scales": false
+  },
+  "heading": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "cream",
+   "tracking_em": 0.01,
+   "scales": false
+  },
+  "item_name": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "gold"
+  },
+  "button_on_gold": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "cut_in",
+   "tracking_em": 0.02,
+   "scales": false
+  },
+  "button_on_iron": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "cream",
+   "tracking_em": 0.02,
+   "scales": false
+  },
+  "button_on_danger": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "white",
+   "tracking_em": 0.02,
+   "scales": false
+  },
+  "tab_selected": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "cut_in",
+   "tracking_em": 0.02,
+   "scales": false
+  },
+  "tab_unselected": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "grey",
+   "tracking_em": 0.02,
+   "scales": false
+  },
+  "number": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "light"
+  },
+  "number_gold": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "gold_plain"
+  },
+  "number_ink": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "ink"
+  },
+  "label": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "light"
+  },
+  "small": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "light"
+  },
+  "small_dim": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "dim"
+  },
+  "small_bold": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "light"
+  },
+  "small_gold": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "gold_plain"
+  },
+  "small_good": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "good"
+  },
+  "small_danger": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "danger"
+  },
+  "small_cyan": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "cyan"
+  },
+  "ink_name": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "ink"
+  },
+  "ink_text": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "ink"
+  },
+  "ink_tag": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "ink_soft",
+   "tracking_em": 0.03
+  },
+  "ink_danger": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "ink_danger"
+  },
+  "ink_good": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "ink_good"
+  },
+  "button_on_warn": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "cream",
+   "tracking_em": 0.02,
+   "scales": false
+  },
+  "text": {
+   "font": "display",
+   "weight": 500,
+   "treatment": "light"
+  },
+  "ink_running": {
+   "font": "display",
+   "weight": 600,
+   "treatment": "ink"
+  },
+  "badge_gold": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "badge_gold"
+  },
+  "hud_clock_outline": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "outline"
+  },
+  "hud_count_outline": {
+   "font": "display",
+   "weight": 700,
+   "treatment": "outline_gold"
+  }
+ },
+ "treatments": {
+  "gold": {
+   "base": "#1b0e02",
+   "base_stroke_em": 0.05,
+   "base_dy_em": 0.035,
+   "base_shadow": "0 .04em .04em rgba(0,0,0,.9)",
+   "edge": "#fff7cf",
+   "edge_dy_em": -0.018,
+   "fill": "linear-gradient(180deg,#ffeb9c 10%,#ffcf4f 34%,#f4a51f 55%,#cf790c 76%,#93520a 96%)"
+  },
+  "red": {
+   "base": "#1a0403",
+   "base_stroke_em": 0.05,
+   "base_dy_em": 0.035,
+   "base_shadow": "0 .04em .04em rgba(0,0,0,.9)",
+   "edge": "#ffd9cc",
+   "edge_dy_em": -0.018,
+   "fill": "linear-gradient(180deg,#ff9c86 10%,#f0553f 40%,#cf2f25 65%,#8f1a16 96%)"
+  },
+  "cream": {
+   "base": "#0c0906",
+   "base_stroke_em": 0.09,
+   "base_dy_em": 0.05,
+   "base_shadow": "0 .05em .05em rgba(0,0,0,.85)",
+   "edge": "#ffffff",
+   "edge_dy_em": -0.022,
+   "fill": "linear-gradient(180deg,#fbf4de 15%,#ecdcb6 55%,#c7ae7e 95%)"
+  },
+  "grey": {
+   "base": "#0c0906",
+   "base_stroke_em": 0.09,
+   "base_dy_em": 0.05,
+   "base_shadow": "0 .05em .05em rgba(0,0,0,.85)",
+   "edge": "#f1eee6",
+   "edge_dy_em": -0.022,
+   "fill": "linear-gradient(180deg,#d6d1c5 15%,#aaa497 60%,#807a6e 95%)"
+  },
+  "cut_in": {
+   "base": "rgba(255,240,180,.75)",
+   "base_dy_em": 0.045,
+   "edge": "rgba(70,32,0,.6)",
+   "edge_dy_em": -0.03,
+   "fill": "linear-gradient(180deg,#2e1b07 5%,#1a1005 55%,#100a03 95%)"
+  },
+  "light": {
+   "color": "#f4ecd8",
+   "shadow": "0 1px 1px #000"
+  },
+  "dim": {
+   "color": "#d9d0bd",
+   "shadow": "0 1px 1px #000"
+  },
+  "gold_plain": {
+   "color": "#f6c95a",
+   "shadow": "0 1px 1px #000"
+  },
+  "good": {
+   "color": "#9ad977",
+   "shadow": "0 1px 1px #000"
+  },
+  "danger": {
+   "color": "#ff9d8c",
+   "shadow": "0 1px 1px #000"
+  },
+  "cyan": {
+   "color": "#86e4f1",
+   "shadow": "0 1px 1px #000"
+  },
+  "ink": {
+   "color": "#070100",
+   "_note": "Dec 1, 2026 (G2R-13 Part 2, order 2; asked by the layout library builder 12:02 AM MT): the paintings' ink is (4,0,0) to (7,1,0) (MEASURED by the lead). Was #1c140c."
+  },
+  "ink_soft": {
+   "color": "#4a3018"
+  },
+  "ink_danger": {
+   "color": "#7a1410"
+  },
+  "ink_good": {
+   "color": "#1f5a1c"
+  },
+  "disabled": {
+   "color": "#b9b1a1",
+   "shadow": "0 1px 1px #000"
+  },
+  "white": {
+   "base": "#0c0906",
+   "base_stroke_em": 0.09,
+   "base_dy_em": 0.05,
+   "base_shadow": "0 .05em .05em rgba(0,0,0,.85)",
+   "edge": "#ffffff",
+   "edge_dy_em": -0.022,
+   "fill": "linear-gradient(180deg,#ffffff 20%,#ffffff 60%,#f1ece2 95%)"
+  },
+  "badge_gold": {
+   "color": "#faf13e",
+   "shadow": "0 1px 1px #000",
+   "_note": "Dec 1, 2026: the painted gold word on a dark badge. The Level up writer MEASURED `Mutation` (251,240,62) and `Evolve Ready` (249,242,62); this is the middle."
+  },
+  "outline": {
+   "base": "#0c0906",
+   "base_stroke_em": 0.12,
+   "base_dy_em": 0,
+   "edge": "#ffffff",
+   "edge_dy_em": -0.022,
+   "fill": "linear-gradient(180deg,#fbf4de 15%,#ecdcb6 55%,#c7ae7e 95%)",
+   "halo": true,
+   "_note": "Dec 1, 2026 (P2-15, hud 3): cream numerals with a dark outline all round and no plate. \"halo\": the outline is the letters' own ground for the contrast check (rules.json halo_min_em). Width: 0.12 em in all, 0.06 em outside the letter (the HUD writer MEASURED 0.05 to 0.057 em outside on UI57-4_m2, UI57-2_m2, UI57-1_m2, 1:44 AM MT; its PROPOSAL 0.12). Colour: the cream treatment's base, #0c0906 (the HUD writer MEASURED the painted dark at a median of #130e00, core about #050200)."
+  },
+  "outline_gold": {
+   "base": "#0c0906",
+   "base_stroke_em": 0.12,
+   "base_dy_em": 0,
+   "edge": "#f6c95a",
+   "edge_dy_em": 0,
+   "fill": "linear-gradient(180deg,#f6c95a,#f6c95a)",
+   "halo": true,
+   "_note": "Dec 1, 2026 (P2C-23 (b); asked by the HUD writer, 2:22 AM MT): the outlined numeral in gold, for the count of level-ups waiting on the seal's face. The outline is the treatment `outline`'s own (0.12 em in all, #0c0906, \"halo\"). PROPOSAL of the tool builder: the face is the flat gold of `small_gold` and `number_gold`, #f6c95a, with no highlight (at 12 pt a gradient is two or three px high)."
+  }
+ },
+ "effects": {
+  "glow_gold": "brightness(1.14) saturate(1.2) drop-shadow(0 0 .7px rgba(255,238,170,1)) drop-shadow(0 0 2.5px rgba(255,196,70,.95)) drop-shadow(0 0 8px rgba(255,140,20,.6))",
+  "glow_gold_soft": "brightness(1.08) saturate(1.1) drop-shadow(0 0 .7px rgba(255,238,170,1)) drop-shadow(0 0 2.2px rgba(255,196,70,.9)) drop-shadow(0 0 7px rgba(255,140,20,.5))",
+  "glow_cyan": "drop-shadow(0 0 .7px rgba(200,250,255,1)) drop-shadow(0 0 2.5px rgba(90,220,240,.95)) drop-shadow(0 0 8px rgba(30,160,200,.6))",
+  "glow_red": "drop-shadow(0 0 .7px rgba(255,200,190,1)) drop-shadow(0 0 2.5px rgba(240,80,60,.95)) drop-shadow(0 0 8px rgba(200,30,20,.6))",
+  "plate_shadow": "drop-shadow(0 1.5px 1.5px rgba(0,0,0,.75))",
+  "panel_shadow": "drop-shadow(0 3px 6px rgba(0,0,0,.8))",
+  "none": ""
+ },
+ "states": {
+  "_note": "LR-K2 (2). 'whole': the filter also takes the label and the children. 'label': the treatment the label is drawn in. 'glow': false turns the part's glow off.",
+  "_glow_outside": "RULINGS-G2 G2R-2 point 5 (Nov 30, 2026). 'glow_outside': true on a state with a filter: when the part is also selected, or the element asks for a glow, the glow is drawn at full strength outside this state's filter; the filter greys the content only (the part, its floor, its label and its children). The focus ring is outside the filter as before.",
+  "pressed": {
+   "filter": "brightness(.88)",
+   "dy": 1,
+   "glow": false,
+   "whole": true
+  },
+  "disabled": {
+   "filter": "grayscale(.8) brightness(.5)",
+   "glow": false,
+   "label": "disabled"
+  },
+  "locked": {
+   "filter": "grayscale(.8) brightness(.5)",
+   "glow": false,
+   "label": "disabled",
+   "padlock": true,
+   "glow_outside": true
+  },
+  "used up": {
+   "filter": "grayscale(.8) brightness(.5)",
+   "glow": false,
+   "label": "disabled"
+  },
+  "dimmed": {
+   "filter": "brightness(.5) saturate(.8)",
+   "glow": false,
+   "whole": true
+  },
+  "selected": {
+   "effect": "glow_gold_soft"
+  },
+  "held": {
+   "effect": "glow_gold_soft"
+  },
+  "ready": {
+   "effect": "glow_gold"
+  },
+  "armed": {
+   "effect": "glow_red"
+  },
+  "error": {
+   "effect": "glow_red"
+  },
+  "listening": {
+   "effect": "glow_cyan"
+  },
+  "owned": {},
+  "at end": {
+   "opacity": 0.35
+  },
+  "focused": {
+   "ring": true
+  },
+  "filled": {},
+  "empty": {
+   "filter": "brightness(.55) saturate(.6)",
+   "glow": false
+  },
+  "ahead": {
+   "filter": "grayscale(1) brightness(0.94)",
+   "_note": "RULINGS-G2 P2C-67 (c) (4:57 AM MT, Dec 1, 2026): the dash ahead on the land's route is the travelled dash through this filter. The kit's travelled dash is rgb(244, 177, 7) (MEASURED by proof/check_p2c47.py), and through 1.23 it is rgb(220, 220, 220) (MEASURED by the same proof, line C1); painted ahead: cool white (220, 219, 221) (THIRD-LIST T8, MEASURED by the comparer). P2C-47 point 2's 0.94 is void: it started from the cream (249, 234, 196), which is not the kit's dash. Since 12:10 PM MT, Dec 1, 2026 (the lead's decision, to be written as P2C-145 (a), a PROPOSAL of Project Planner): 0.94, the number of P2C-47 point 2. P2C-67 (c)'s 1.23 is withdrawn with the first, orange dash: the dash that landed with the redraw is the cream one, rgb(251, 237, 181) (MEASURED by proof/check_p2c47.py, line C1), through 1.23 it drew white 255 and through 0.94 it is rgb(222, 222, 222) (MEASURED by the same line)."
+  },
+  "lag ghost": {
+   "filter": "saturate(.35) brightness(1.5)",
+   "opacity": 0.6
+  },
+  "low pulse": {
+   "effect": "glow_red"
+  },
+  "gain flash": {
+   "filter": "brightness(1.45)"
+  },
+  "paused stripes": {
+   "stripes": true
+  },
+  "arrow at end": {},
+  "arrow pressed": {}
+ },
+ "focus_ring": {
+  "gold": "#ffd76a",
+  "gold_w": 3,
+  "dark": "#120b03",
+  "dark_w": 1,
+  "offset": 3,
+  "radius": 5
+ },
+ "_dim_layer_note": "RULINGS-G2 G2R-13 point 34 and corrections, point 16: no blur anywhere. 'dim_layer' (\"dim\": true): behind a prompt or a panel over a menu, black 60%. 'dim_layer_play' (\"dim\": \"play\"): over live play (Level up, Chest, Evolve, Pause), black 75% (MEASURED by the upright run measurer, corrections point 16). 'dim_layer_panel' (\"dim\": \"panel\"): behind a prompt over a run panel (the Banish prompt over the hand), black 45% (corrections, point 15, answer 7). The word after \"dim\" is the end of the key's name: a new layer needs a new key here and nothing in compose.py.",
+ "dim_layer": {
+  "color": "rgba(0,0,0,.6)",
+  "blur": 0
+ },
+ "dim_layer_play": {
+  "color": "rgba(0,0,0,.75)",
+  "blur": 0
+ },
+ "dim_layer_panel": {
+  "color": "rgba(0,0,0,.45)",
+  "blur": 0
+ },
+ "dim_layer_victory": {
+  "color": "rgba(0,0,0,.5)",
+  "blur": 0,
+  "_note": "P2-14 (victory_dim): Victory's ground, the field sharp under black of about 50%."
+ },
+ "scrollbar": {
+  "track": "rgba(6,5,3,.88)",
+  "thumb": "linear-gradient(90deg,#f8d98a,#d39a2c 60%,#a66f14)",
+  "min_thumb": 24
+ },
+ "inner_shadow": "rgba(0,0,0,.62)",
+ "icon_colors": {
+  "light": "#f1e3bd",
+  "dark": "#23150a"
+ },
+ "icon_filters": {
+  "_note": "P2C-47 point 3 (Dec 1, 2026). A named treatment of an icon, asked by an element with \"icon_filter\": \"<name>\"; drawn by code as a CSS filter on the icon's own picture. 'dim': the grey coin stack before Gold lost on Defeat (THIRD-LIST T10), fitted by the tool builder to the crop lead/kit-redraw/order_crops/icon.coin_stack.dim.webp (gold row against grey row).",
+  "dim": "grayscale(.9) brightness(.75)"
+ },
+ "hl_color": "#f6c95a",
+ "emblem": {
+  "_note": "KIT-RULINGS-2 KG7: the crest seal is painted blank and its emblem is laid by code as a press: the icon's shape in a darker crimson with a thin light edge on its lower right. Every value here is a PROPOSAL start value (the ruling gives no numbers); the build tunes them. of_seal: the emblem's size as a part of the seal's width. darken: the wax colour times this is the press colour. alpha: how solid the press is. edge_light: how far the edge goes from the wax colour to white. edge_alpha: how solid the edge is. edge_of_size: the edge's width as a part of the emblem's size.",
+  "of_seal": 0.56,
+  "darken": 0.62,
+  "alpha": 0.9,
+  "edge_light": 0.45,
+  "edge_alpha": 0.75,
+  "edge_of_size": 0.03,
+  "wax_ratio": 2.6,
+  "_wax_ratio": "RULINGS-G2 G2R-2 point 7 (Nov 30, 2026): how the seal is found. Wax is a pixel whose red is at least this many times its green and its blue; the seal is the largest circle that lies wholly in wax. PROPOSAL (tool builder): 1.7 took the red shade of the kit's gold leaves for wax (proof/check_seal.py)."
+ }
+}

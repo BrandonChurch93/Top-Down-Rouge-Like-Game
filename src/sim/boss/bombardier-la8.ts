@@ -27,12 +27,22 @@
 // he waits); his wait through the haul (`before`); the Lattice's rings on the compass (`rings`, below); the
 // called Acolytes' file (`calls` and `called`, below). It moves nobody, and writes nothing of the knight's.
 //
-// THE HAUL-BACK'S SHAPE is a CAPSULE, the kind the role tells the Censer Bowl's own lane as (bombardier.ts,
-// startRoll; role.ts, laneTold) and every reader reads: no box (the lead's rule of Dec 3, 2026, 9:02 PM MT).
-// tests/sim/boss/bombardier-la8.test.ts holds the rider's reader and the marks' painter to the same shape.
-// The card's rectangle for the paint (the bowl's hazard carries it in its `mark`, role.ts laneBox) is not
-// laid here, and no `mark` is asked of the role (beat.ts, Ground.mark): the haul-back is drawn from the
-// capsule itself, which the marks' painter reads as a lane (the test above holds it).
+// THE HAUL-BACK'S SHAPE is a BOX, the card's rectangle, the kind the role tells the Censer Bowl's own lane
+// as (bombardier.ts, startRoll; role.ts, laneTold; the keeper's row O783): one shape for the rider's reader
+// and for the picture (the lead's rule of Dec 3, 2026, 9:02 PM MT), and live, what hurts is a part of that
+// rectangle, the censer's leading band (role.ts, leadingBand).
+// THE HAUL-BACK'S PRINT (l.107, the mark: "then the same lane refills back toward him for the haul-back";
+// l.113 "the censer is hauled back along the lane"; the lead's order of Dec 10, 2026, 1:44 PM MT): the
+// answer asks the role for the print of a lane (beat.ts, Ground.mark), so the hazard carries the whole lane
+// in its `mark` from the tick it is laid, through its tell and through the haul, while its shape is cut to
+// the leading band. tests/sim/boss/bombardier-la8.test.ts holds the rider's reader and the marks' painter
+// to the same shape, and the picture of the haul to the lane left ahead of the censer.
+// PICK (game-plan/ENEMIES-animation.md l.93, "The part of the lane behind the leading body is cleared as it
+// passes, the part ahead stays", is written of a travelling body; the card's l.107 and l.113 do not say how
+// the lane is cut behind the hauled censer; the lead left the manner to this file): the print is of the
+// family `lane`, which the scene clears behind what hurts and keeps ahead of it
+// (src/scenes/level/footprint.ts, CUT_BEHIND), so the lane still to be struck, between the censer and
+// his hand, stays drawn. To undo: leave `mark` out of the answer of `burst`.
 //
 // The sounds (l.117; game-plan/sound/cues.tsv): B376 `chain_haul_creak` ("warning (tell) of Snag the
 // Chain") is asked by the tell of a mark of this name: the boss's module says it of the haul-back's hazard
@@ -332,7 +342,7 @@ export function snagTheChain(): Signature<BombardierSeams> {
        * "after the Censer Bowl bursts at the lane's end ... the lane refills from its far end back toward him
        * for `chainbearer.haul_tell_s`" (l.112); "the censer is hauled back along the lane at Run and its
        * leading edge hurts (Hit)" (l.113). The lane is the bowl's own, as the role keeps it (its two ends and
-       * its length), and so is the mark: the same capsule, said from the far end toward him. The class is the
+       * its length), and so is the mark: the same rectangle, said from the far end toward him. The class is the
        * rolling censer's own (card Bo2: "it hurts what it touches (Hit)").
        * PICK (l.113 "its leading edge hurts (Hit)" names no count): one hit, as a thing that passes gives.
        */
@@ -358,6 +368,7 @@ export function snagTheChain(): Signature<BombardierSeams> {
           once: true,
           // The bowl's lane as the role tells it (role.ts, laneTold), turned round: from its far end toward him.
           marks: [laneTold({ x0: lane.x1, y0: lane.y1, x1: lane.x0, y1: lane.y0, length: lane.length }, kit.roll.wideL)],
+          mark: 'lane',
           travels: { from: { x: lane.x1 + 0, y: lane.y1 + 0 }, to: { x: lane.x0 + 0, y: lane.y0 + 0 }, wideL: kit.roll.wideL },
         };
       },

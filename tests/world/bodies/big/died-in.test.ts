@@ -44,7 +44,7 @@ import { heavyGiantBody, GIANT_GOLEM_PART, GIANT_KNIGHT_PART } from '../../../..
 import { chargerGiantBody, GIANT_RAMMER_PART, GIANT_RAM_PART, GIANT_LANCER_PART, GIANT_JUGGERNAUT_PART } from '../../../../src/world/bodies/big/charger';
 import { ogreBody } from '../../../../src/world/bodies/big/ogre';
 import { badgerBody } from '../../../../src/world/bodies/big/badger';
-import { warchiefBody } from '../../../../src/world/bodies/big/warchief';
+import { PLAIN, WARCHIEF_PART, warchiefBody } from '../../../../src/world/bodies/big/warchief';
 import { foxBody, FOX_PART } from '../../../../src/world/bodies/big/fox';
 import { quarrelmasterBody } from '../../../../src/world/bodies/big/quarrelmaster';
 
@@ -94,15 +94,24 @@ describe('the word is read off the dead item', () => {
 
 describe('a big body killed in the tell, the strike or the recovery of a card, its dead item saying the word, the card and the clock', () => {
   it.each(BODIES)('%s holds through the freeze the pose it showed alive on that tick', (_part, b) => {
-    let seen = 0;
+    let seen = 0, held = 0;
     for (const [word, card, ticks, died] of blows(b)) {
       const alive = b.pose(living(word, card, ticks, died), died);
+      // THE WARCHIEF IN A KEY THAT HOLDS THE STANDARD (the Roar's and the Muster Line's tell and strike): the dead
+      // hold nothing, so that word is not read and he shows the death of before (src/world/bodies/big/warchief.ts,
+      // poseAt, THE DEAD HOLD NOTHING; Dec 10, 2026; tests/world/bodies/big/death-word-stands.test.ts).
+      const clip = alive.frame.slice(0, alive.frame.lastIndexOf('-'));
+      const inHands = b.part === WARCHIEF_PART && (clip in PLAIN || Object.values(PLAIN).includes(clip));
+      if (inHands) held += 1;
       for (let now = died; now < died + b.clips.times.deathHitstop; now++) {
-        expect(bared(b.pose(dead(word, card, ticks, died), now)), `${word} ${card}, died ${died}, tick ${now}`).toEqual(bared(alive));
+        expect(bared(b.pose(dead(word, card, ticks, died), now)), `${word} ${card}, died ${died}, tick ${now}`).toEqual(bared(inHands ? b.pose(bare(died), now) : alive));
         seen += 1;
       }
     }
     expect(seen).toBeGreaterThan(0);
+    // red control of the clause above: it is met on the Warchief and on no other, and not on all his blows
+    expect(held > 0, b.part).toBe(b.part === WARCHIEF_PART);
+    if (b.part === WARCHIEF_PART) expect(held).toBeLessThan([...blows(b)].length);
   });
 
   it.each(GIANTS.map((b) => [b.part, b] as const))('%s red control: the dead item that says no word shows no key of the card through the freeze, as before', (_part, b) => {

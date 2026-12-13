@@ -10,8 +10,8 @@
 // regular Cut-in lane 1.50 L by 0.52 L and 0.26 s travel, Hit ... hold the second wolf through the first
 // wolf's whole ordinary recovery". Never (l.143): "no overlap or attack with a clipped warning".
 // Held on the marks the watcher saw in her fight, each number read from the data and the Cut-in's card by its
-// name: every lane is the boss's mark and a wolf's making (a helper of the Pack Flanker's role), a Hit, a
-// capsule of the Cut-in's length and width, told the card's time or that and the first loop's extra (none
+// name: every lane is the boss's mark and a wolf's making (a helper of the Pack Flanker's role), a Hit, the
+// contract's box of the Cut-in's length and width (its card's rectangle), told the card's time or that and the first loop's extra (none
 // with the extra after one without), live the Cut-in's travel; a count is of no more lanes than the card's
 // wolves, and a lane of a count is laid no sooner than the end of the lane before it and that wolf's
 // ordinary recovery.
@@ -28,7 +28,8 @@ import { data } from '../../sim/integration/bed';
 import { BED_MS, rideLimit } from '../../sim/integration/limits';
 import { landLevel, rideOf } from './level';
 import { land } from './ride';
-import { BOSS, EPS, NONE, ONE, TWICE, fightOf, isLane, sets, spine, tellsInOrder } from './signs';
+import type { SeenHazard } from './ride';
+import { BOSS, EPS, NONE, ONE, TWICE, fightOf, sets, tellsInOrder } from './signs';
 
 rideLimit();
 
@@ -48,6 +49,17 @@ const CUT_IN = 'Cut-in, Pack Flanker';
 const HELPER = 'helper';
 const HIT = 'Hit';
 const RIDER = 'kiter';
+/**
+ * The contract's box (src/sim/contract/types.ts, BoxShape): its middle, its half length as a vector along its
+ * way, its half width. A lane of the count is told by it, its card's rectangle (ENEMIES-behaviours.md l.135;
+ * the manager's BUILD-36, "nothing of a lane hurts beyond its card's rectangle"): a capsule stood here until
+ * the cure of the bosses' builder's tests/sim/boss/warlord-la2-lane-box.test.ts, and this pin moved with it.
+ */
+type Box = { kind: 'box'; x: number; y: number; hx: number; hy: number; w: number };
+type BoxLane = SeenHazard & { shape: Box };
+const isBoxLane = (h: SeenHazard): h is BoxLane => (h.shape as { kind?: string }).kind === 'box';
+/** A box's length, from the middle of one short side to the middle of the other. */
+const lengthOf = (b: Box): number => TWICE * Math.hypot(b.hx, b.hy);
 
 describe('the plan against the kiter\'s ride of the sixth level: the Wolfmother Thane\'s Broken Hunt Count', () => {
   it('every lane is a wolf\'s plain Cut-in lane, a Hit, told the card\'s time and live the Cut-in\'s travel; a count is of no more lanes than the card\'s wolves, each after the end and the ordinary recovery of the one before it', () => {
@@ -61,17 +73,17 @@ describe('the plan against the kiter\'s ride of the sixth level: the Wolfmother 
     const recovery = ticksOf(enemyCardNumber(CUT_IN, 'Recovery', 'time_s'));
     const lanes = hers.inside.filter((h) => h.attack === BROKEN_HUNT_COUNT);
     expect(lanes.length, `she drew her ${BROKEN_HUNT_COUNT} on this ride`).toBeGreaterThan(NONE);
-    expect(lanes.every(isLane), 'every lane is told by a capsule').toBe(true);
-    for (const lane of lanes.filter(isLane)) {
+    expect(lanes.every(isBoxLane), 'every lane is told by its card\'s rectangle, the contract\'s box').toBe(true);
+    for (const lane of lanes.filter(isBoxLane)) {
       expect(lane.owner, `the lane laid on tick ${lane.tick}: whose mark`).toBe(BOSS);
       expect([lane.makerForm, lane.makerRole], `the lane laid on tick ${lane.tick}: its maker's form and role`).toEqual([HELPER, WOLF]);
       expect(lane.class, `the lane laid on tick ${lane.tick}: its class`).toBe(HIT);
-      expect(Math.abs(spine(lane.shape) - enemyCardNumber(CUT_IN, 'Strike', 'long_L')), `the lane laid on tick ${lane.tick}: its length against the Cut-in's`).toBeLessThanOrEqual(EPS);
-      expect(Math.abs(TWICE * lane.shape.r - enemyCardNumber(CUT_IN, 'Strike', 'wide_L')), `the lane laid on tick ${lane.tick}: its width against the Cut-in's`).toBeLessThanOrEqual(EPS);
+      expect(Math.abs(lengthOf(lane.shape) - enemyCardNumber(CUT_IN, 'Strike', 'long_L')), `the lane laid on tick ${lane.tick}: its length against the Cut-in's`).toBeLessThanOrEqual(EPS);
+      expect(Math.abs(TWICE * lane.shape.w - enemyCardNumber(CUT_IN, 'Strike', 'wide_L')), `the lane laid on tick ${lane.tick}: its width against the Cut-in's`).toBeLessThanOrEqual(EPS);
       expect(lane.endAt - lane.liveAt, `the lane laid on tick ${lane.tick}: the ticks it is live`).toBe(travel);
     }
     // A count: the lanes laid no further apart than a lane's own tell with the first loop's extra, its travel and the wolf's recovery.
-    const counts = sets(lanes.filter(isLane), long + travel + recovery);
+    const counts = sets(lanes.filter(isBoxLane), long + travel + recovery);
     for (const count of counts) {
       expect(count.length, `the count begun on tick ${count[NONE]!.tick}: its lanes against the card's wolves`).toBeLessThanOrEqual(most);
       count.forEach((lane, i) => {

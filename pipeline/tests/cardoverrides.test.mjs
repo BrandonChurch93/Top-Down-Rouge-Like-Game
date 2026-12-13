@@ -131,3 +131,16 @@ test('card overrides: the reader stops by name when a cell, a kit card, a body o
   const none = run((a) => setCell(a, r, words.overrides, `${words.none[0].toUpperCase()}${words.none.slice(1)}. Words after it`));
   assert.ok(!Object.values(none.value.pairs).some((p) => p.land === r.land && p.shown === r.card.name && p.attack === r.row[words.attack].raw));
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('card overrides: a row of the where file with no first cell or no second or told twice, a table with no column of the attack or the kit card, and a row with no cell each stop the reader by their own name', () => {
+  const r = firstPair(), rows = whereText.split('\n').filter((l) => l !== '');
+  const [what, said] = rows[1].split('\t');
+  fails((a) => { a.where = [rows[0], `\t${said}`, ...rows.slice(2)].join('\n') + '\n'; }, /a row needs/);
+  fails((a) => { a.where = [rows[0], `${what}\t`, ...rows.slice(2)].join('\n') + '\n'; }, /a row needs/);
+  fails((a) => { a.where = [...rows, rows[1]].join('\n') + '\n'; }, new RegExp(`${what} stands on two rows`));
+  for (const w of ['attack', 'kit card']) {
+    fails((a) => { const t = a.cards[r.land][r.i].tables[r.t]; t.header = t.header.filter((h) => h !== words[w]); }, new RegExp(`has "${words.overrides}" and no "${words[w]}"`));
+  }
+  fails((a) => { delete a.cards[r.land][r.i].tables[r.t].rows[r.j][words.overrides]; }, new RegExp(`line ${r.line}: the row holds no cell "${words.overrides}"`));
+});

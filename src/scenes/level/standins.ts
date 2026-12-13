@@ -33,7 +33,7 @@ const OF_EVERY_LEVEL: readonly SceneStandIn[] = [
   { id: 'level.solid.medium', what: 'a Medium solid prop (a tower, a shrine, a boulder): the same stone disc at its larger radius, with a ring on its top', endsWhen: `the painted props of the land's prop sheet; ${PAINTED}` },
   { id: 'level.solid.long', what: 'a Long solid prop (a ruined wall, a fallen log): a stone capsule along its spine to the depth the rules hold, with a dark line along its top. With it, drawn as one: the wall of a walled map (a Walled Courtyard, a Bridge), laid from state.field.bounds along each bound and outside its inner face, as deep as a window can show past the face (the depth of the top strip more on the top side, half the surplus where the window is larger than the map) and one such stretch more, whether or not the field lays the walls as solids (a wall of the field on such a map is not drawn a second time); and a solid of the class wall where the state holds no bounds; and a gate in a wall (a solid of the class gate): that wall with a dark opening on its middle, escape_gate_width_L along the wall and the solid\'s depth across, and pale bars across the opening', endsWhen: `the painted props of the land's prop sheet; ${PAINTED}` },
   { id: 'level.prop', what: 'breakable props: a crate with two boards (standard), a barrel with the haunch\'s mark (food)', endsWhen: `the painted breakables of LA1; ${PAINTED}` },
-  { id: 'level.weapon.trace', what: 'a weapon\'s hit as the events give it: a short fading line from the rider\'s place to the hit, coloured by the weapon\'s slot. With it, the place a weapon hits as the rules\' list of shapes holds it (a circle, a lane, a sector, a ring, a box), in the same colour, where the weapons write that list: a shape that lies on the ground (a trail, a smoke) washed faint over its whole area, under the bodies; every other shape by a thin line along its edge alone, with no fill, over the bodies. The two stand for every weapon\'s swing, shot and area', endsWhen: `the painted weapon effects; ${PAINTED}` },
+  { id: 'level.weapon.trace', what: 'a weapon\'s hit as the events give it: a short fading line from the rider\'s place to the hit, coloured by the weapon\'s slot. With it, the place a weapon hits as the rules\' list of shapes holds it (a circle, a lane, a sector, a ring, a box), in the same colour, where the weapons write that list: a shape that lies on the ground (a trail, a smoke) washed faint over its whole area, under the bodies; every other shape by a thin line along its edge alone, with no fill, over the bodies. The two stand for every weapon\'s swing, shot and area', endsWhen: `${FALLBACK_WORD}: ended by the painted weapon effects of src/world/effects, laid wherever a painter answers the weapon's look; this line is drawn only where none answers` },
   { id: 'level.weapon.spark', what: 'a small white cross at the place of each hit on an enemy; at a hit that took the Smite bonus (the look `smite`, kit/REQUESTS.md R76) the cross and an upright cross over it, pale gold', endsWhen: `${FALLBACK_WORD}: ended by the painted hit effects of src/world/effects, laid at every hit wherever the shared pack stands; this line is drawn only where that pack does not stand` },
   { id: 'level.guard.spark', what: 'a shield spark at a hit a guard halved: a small steel-blue upright cross in a ring of separated dashes, in place of the white cross and of the body\'s flash', endsWhen: `${FALLBACK_WORD}: ended by the painted shield spark of src/world/effects, laid at every halved hit wherever the shared pack stands; this line is drawn only where that pack does not stand` },
   { id: 'level.burst', what: 'a ring of separated dashes that opens and fades where an enemy died', endsWhen: `${FALLBACK_WORD}: ended by the painted death effects of src/world/effects, laid for every body of every land wherever the shared pack stands; this line is drawn only where that pack does not stand` },
@@ -68,6 +68,9 @@ export const STAND_INS: readonly SceneStandIn[] = /* @__PURE__ */ (() => [...OF_
  * THE SHOTS (the effects' painter's yes of Dec 9, 2026, 3:10 PM MT: his line of src/world/effects/index.ts
  * names a painter for every shot of every look; the keeper's lend of the register's row, 3:10 PM): level.shot
  * with them, held by the same test.
+ * THE WEAPONS' TRACE (the keeper's row O2752, Dec 10, 2026; tests/scenes/level/weapon-trace-fallback.test.ts):
+ * level.weapon.trace with them, held by the same test: the effects' painters name a painter for every weapon's
+ * shape and for the trace (src/world/effects/index.ts, installEffects; WAITS_ON_A_LOOK is empty).
  */
 export const FALLBACKS: readonly string[] = [
   'level.ground',
@@ -76,6 +79,7 @@ export const FALLBACKS: readonly string[] = [
   'level.warning',
   'level.arena',
   'level.shot',
+  'level.weapon.trace',
   'level.weapon.spark',
   'level.guard.spark',
   'level.burst',

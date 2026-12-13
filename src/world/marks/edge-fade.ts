@@ -118,6 +118,11 @@
 // colour lies under a faded line there either (law 8). A stroke narrower than the band reaches further into
 // the join than the band's piece does (the pale line's two sides meet nearer the wedge than the dark one's):
 // what it reaches beyond the band's piece is laid with the join, at the join's strength.
+// SEVERAL JOINS, AND ROUND SIDES (row O2707: a cone wider than a half turn with a hole lays two closed lines,
+// each with its own kite, and one of the two joins two ROUND pieces): the triangles that touch are one join,
+// each join has its own two ends, its own gap and its own strength; a round piece of a narrower stroke may
+// reach beyond the band's at a join as a straight one does, and what it reaches is laid the same way: with
+// a whole join on the stroke's own corners, with a faded one as a sector at the join's strength.
 //
 // Every number here is geometry's own: no size of the game is typed.
 import type { LaidBox, WorldShape, WorldSink } from '../../contracts/world';
@@ -183,7 +188,7 @@ function less(a: Across, b: Across, near: number): Across | null | false {
   return false;
 }
 
-/** How a stroke's piece lies on the band's: its breadth in the band's frame, and how far it reaches beyond the band's first end and its last (a bar alone may). */
+/** How a stroke's piece lies on the band's: its breadth in the band's frame, and how far it reaches beyond the band's first end and its last (along a bar a length, round a ring's part an angle). */
 interface Lies { readonly over: Across; readonly beyond: readonly [number, number] }
 
 /** How a stroke's piece lies on the band's piece, or null where it is no piece of that one (or ends short of it). */
@@ -191,8 +196,11 @@ function acrossOf(band: EdgePiece, p: EdgePiece | null): Lies | null {
   if (!p || p.kind !== band.kind) return null;
   if (band.kind === 'arc' && p.kind === 'arc') {
     const near = band.outer * NEAR;
-    if (Math.hypot(p.x - band.x, p.y - band.y) > near || Math.abs(p.from - band.from) > NEAR || Math.abs(p.to - band.to) > NEAR) return null;
-    return { over: [p.inner, p.outer], beyond: [0, 0] };
+    if (Math.hypot(p.x - band.x, p.y - band.y) > near) return null;
+    const b0 = band.from - p.from;
+    const b1 = p.to - band.to;
+    if (b0 < -NEAR || b1 < -NEAR) return null;
+    return { over: [p.inner, p.outer], beyond: [b0 > NEAR ? b0 : 0, b1 > NEAR ? b1 : 0] };
   }
   if (band.kind === 'bar' && p.kind === 'bar') {
     const near = band.len * NEAR;
@@ -483,7 +491,11 @@ function boxOn(sink: WorldSink, shape: 'box' | 'fade', run: Run, t0: number, t1:
  * One run of a fade: the strength `s0` at its first end and `s1` at its last, even between. Through a sink
  * that cuts so near, flat steps; else one `fade`, over a flat box where its weaker end is not nothing.
  */
-function fadeOn(sink: WorldSink, run: Run, over: Across, colour: number, s0: number, s1: number, steps: number): void {
+function fadeOn(sink: WorldSink, run: Run, over: Across, colour: number, at0: number, at1: number, steps: number): void {
+  // A strength reckoned along a run may come a hair over the whole by rounding (1 + 2e-14 measured at a
+  // ramp's end on a round side's steps, MARKS 237): no part is laid over the whole strength.
+  const s0 = Math.min(1, at0);
+  const s1 = Math.min(1, at1);
   const lo = Math.min(s0, s1);
   const hi = Math.max(s0, s1);
   if (!(hi > SAME)) return;
@@ -553,28 +565,49 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
       placeOf.push(i);
     } else joinAt.push(i);
   });
-  // THE JOIN: every shape that is no piece is a `tri`, and all of them join the two ends that lie on them.
-  let joint: Joint | null = null;
+  // THE JOINS: every shape that is no piece is a `tri`; the triangles that touch are one join, and each join
+  // joins the two ends that lie on it. An end lies on one join at most.
+  const joints: Joint[] = [];
+  const jointOf = new Map<number, number>();
   if (joinAt.length > 0) {
     if (joinAt.some((i) => band[i]!.shape !== 'tri')) return false;
     const tris = joinAt.map((i) => cornersOf(band[i]!));
-    const on: number[] = [];
-    pieces.forEach((p, i) => {
-      if (p.kind === 'arc' && p.to - p.from >= TURN - SAME) return;
-      const near = (p.kind === 'arc' ? p.outer - p.inner : p.wide) / 4;
-      for (const end of [0, 1] as const) {
-        const [x, y] = endAt(p, end);
-        if (tris.some((t) => offTri(t, x, y) < near)) on.push(i * 2 + end);
-      }
-    });
-    if (on.length !== 2 || (on[0]! >> 1) === (on[1]! >> 1)) return false;
-    // The join's gap: how far its triangles lie from the nearest box (nothing where one meets them).
-    let gap = Infinity;
-    for (const b of ask.boxes) for (const t of tris) gap = Math.min(gap, triOff(t, b));
-    joint = { a: on[0]!, b: on[1]!, taken: ask.boxes.some((b) => tris.some((t) => triMeets(t, b))), gap };
+    const sizes = tris.map((t) => Math.max(...t.map((c, j) => Math.hypot(c[0] - t[(j + 1) % t.length]![0], c[1] - t[(j + 1) % t.length]![1]))));
+    const touch = (a: number, b: number): boolean => tris[a]!.some(([x, y]) => offTri(tris[b]!, x, y) <= Math.max(sizes[a]!, sizes[b]!) * NEAR);
+    const of = tris.map((_, j) => j);
+    const top = (j: number): number => {
+      while (of[j] !== j) j = of[j]!;
+      return j;
+    };
+    for (let a = 0; a < tris.length; a++) for (let b = a + 1; b < tris.length; b++) if (touch(a, b) || touch(b, a)) of[top(b)] = top(a);
+    const taken = new Set<number>();
+    for (let first = 0; first < tris.length; first++) {
+      if (top(first) !== first) continue;
+      const mine = tris.filter((_, j) => top(j) === first);
+      const on: number[] = [];
+      pieces.forEach((p, i) => {
+        if (p.kind === 'arc' && p.to - p.from >= TURN - SAME) return;
+        const near = (p.kind === 'arc' ? p.outer - p.inner : p.wide) / 4;
+        for (const end of [0, 1] as const) {
+          const [x, y] = endAt(p, end);
+          if (mine.some((t) => offTri(t, x, y) < near)) on.push(i * 2 + end);
+        }
+      });
+      if (on.length !== 2 || (on[0]! >> 1) === (on[1]! >> 1) || on.some((e) => taken.has(e))) return false;
+      for (const e of on) taken.add(e);
+      // The join's gap: how far its triangles lie from the nearest box (nothing where one meets them).
+      let gap = Infinity;
+      for (const b of ask.boxes) for (const t of mine) gap = Math.min(gap, triOff(t, b));
+      tris.forEach((_, j) => {
+        if (top(j) === first) jointOf.set(joinAt[j]!, joints.length);
+      });
+      joints.push({ a: on[0]!, b: on[1]!, taken: ask.boxes.some((b) => mine.some((t) => triMeets(t, b))), gap });
+    }
   }
-  /** Whether an end of a piece lies on the join. */
-  const joins = (i: number, end: 0 | 1): boolean => joint !== null && (joint.a === i * 2 + end || joint.b === i * 2 + end);
+  /** The join an end of a piece lies on, by its number; -1: none. */
+  const joinOn = (e: number): number => joints.findIndex((j) => j.a === e || j.b === e);
+  /** Whether an end of a piece lies on a join. */
+  const joins = (i: number, end: 0 | 1): boolean => joinOn(i * 2 + end) >= 0;
   // Of every stroke and every piece: its breadth where it is whole, where it fades (less the later strokes),
   // and how far it reaches beyond the band's piece into the join.
   const whole: (Across | null)[][] = [];
@@ -607,9 +640,9 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
     }
     faded.push(mine);
   }
-  const ends = edgeEnds(pieces, ask.boxes, ask.length, ask.pad, joint ? [joint] : []);
+  const ends = edgeEnds(pieces, ask.boxes, ask.length, ask.pad, joints);
   const raw = (s: FadeStroke, l: Laid): void => sink.add(l.shape, l.x, l.y, l.sx, l.sy, l.rot, s.colour, 1, l.p0, l.p1);
-  if (ends.every((e) => e.cut.length === 0) && !(joint && joint.taken)) {
+  if (ends.every((e) => e.cut.length === 0) && !joints.some((j) => j.taken)) {
     for (const s of strokes) for (const l of s.laid) raw(s, l);
     return true;
   }
@@ -622,28 +655,35 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
     for (const [a, b] of mine.cut) if (last ? b >= len : a <= 0) return 0;
     return 1;
   };
-  // The join's one strength: nothing where a box takes it.
-  const joined = joint ? (joint.taken ? 0 : Math.min(strengthAt(joint.a), strengthAt(joint.b))) : 1;
-  const joinWhole = joined >= 1 - SAME;
+  // Each join's one strength: nothing where a box takes it.
+  const joined = joints.map((j) => (j.taken ? 0 : Math.min(strengthAt(j.a), strengthAt(j.b))));
+  const joinWhole = joined.map((strength) => strength >= 1 - SAME);
   // A faded join: of every stroke its bare shapes, and what it reaches beyond the band's pieces, at the one strength.
-  if (joint && !joinWhole && joined > SAME) {
+  joints.forEach((joint, j) => {
+    const strength = joined[j]!;
+    if (joinWhole[j] || !(strength > SAME)) return;
     for (let k = 0; k < strokes.length; k++) {
       const s = strokes[k]!;
       for (const i of joinAt) {
+        if (jointOf.get(i) !== j) continue;
         const l = (s.bare ?? s.laid)[i]!;
-        sink.add(l.shape, l.x, l.y, l.sx, l.sy, l.rot, s.colour, joined, l.p0, l.p1);
+        sink.add(l.shape, l.x, l.y, l.sx, l.sy, l.rot, s.colour, strength, l.p0, l.p1);
       }
       for (const e of [joint.a, joint.b]) {
         const i = e >> 1;
         const p = pieces[i]!;
         const far = beyond[k]![i]![e & 1]!;
         const over = faded[k]![i];
-        if (!(far > 0) || !over || p.kind !== 'bar') continue;
-        if ((e & 1) === 1) boxOn(sink, 'box', barRun(p, 0, p.len), p.len, p.len + far, over, s.colour, joined);
-        else boxOn(sink, 'box', barRun(p, 0, p.len), -far, 0, over, s.colour, joined);
+        if (!(far > 0) || !over) continue;
+        if (p.kind === 'arc') {
+          // Round the ring's part: a sector of the stroke's bare breadth, from the band's end to the stroke's own.
+          const from = (e & 1) === 1 ? p.to : p.from - far;
+          sink.add('sector', p.x, p.y, over[1], over[1], from + far / 2, s.colour, strength, far / 2, over[0] / over[1]);
+        } else if ((e & 1) === 1) boxOn(sink, 'box', barRun(p, 0, p.len), p.len, p.len + far, over, s.colour, strength);
+        else boxOn(sink, 'box', barRun(p, 0, p.len), -far, 0, over, s.colour, strength);
       }
     }
-  }
+  });
   const pieceAt = new Map(placeOf.map((at, i) => [at, i]));
   /** Spans in their order, those that meet as one. */
   const merged = (spans: Span[]): Span[] => {
@@ -984,7 +1024,7 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
       const l = s.laid[at]!;
       const i = pieceAt.get(at);
       if (i === undefined) {
-        if (joinWhole) raw(s, l);
+        if (joinWhole[jointOf.get(at)!]) raw(s, l);
         continue;
       }
       const p = pieces[i]!;
@@ -997,8 +1037,8 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
       const closed = p.kind === 'arc' && p.to - p.from >= TURN - SAME;
       // What the stroke reaches beyond the band's piece into a whole join: laid with the stretch that ends
       // there, or by itself where a fade ends there at the whole strength.
-      const far0 = joinWhole && joins(i, 0) ? beyond[k]![i]![0] : 0;
-      const far1 = joinWhole && joins(i, 1) ? beyond[k]![i]![1] : 0;
+      const far0 = joinWhole[joinOn(i * 2)] ? beyond[k]![i]![0] : 0;
+      const far1 = joinWhole[joinOn(i * 2 + 1)] ? beyond[k]![i]![1] : 0;
       const left = leftOf(ends[i]!.cut, len, closed);
       // A whole stretch of a cut STRAIGHT piece: as broad as its piece came (`stretch`; the file's head, A
       // WHOLE STRETCH OF A CUT STRAIGHT PIECE). A straight box on a ring's own side: inside the bare part
@@ -1010,6 +1050,11 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
         if (far1 > 0 && !(left.length > 0 && left[left.length - 1]![1] >= len)) boxOn(sink, 'box', barRun(p, 0, len), len, len + far1, stretch, s.colour, 1);
       }
       const layer = layerOf(k, at);
+      // Round a ring's part the same, on the stroke's own corners: with the stretch that ends there (below), or by itself.
+      if (p.kind === 'arc' && layer) {
+        if (far0 > 0 && !(left.length > 0 && left[0]![0] <= 0)) layer.lay(p.from - far0, p.from, false, true, wholeAbove(k, at, p.from - far0, p.from, false, true), false);
+        if (far1 > 0 && !(left.length > 0 && left[left.length - 1]![1] >= len)) layer.lay(p.to, p.to + far1, true, false, wholeAbove(k, at, p.to, p.to + far1, true, false), false);
+      }
       for (const [a, b] of left) {
         // An end of the stretch that is no end of the piece lies at a fade's strong end.
         const out0 = a > 0 || closed;
@@ -1020,8 +1065,8 @@ export function fadedLine(sink: WorldSink, band: readonly Laid[], strokes: reado
         }
         const mid = (p.outer + p.inner) / 2;
         const bend = bendOf(p.outer, ask.pad);
-        const A = p.from + a / mid;
-        const B = p.from + b / mid;
+        const A = p.from + a / mid - (a <= 0 && !closed ? far0 : 0);
+        const B = p.from + b / mid + (b >= len && !closed ? far1 : 0);
         if (layer) {
           layer.lay(A, B, out0, out1, wholeAbove(k, at, A, B, out0, out1), false);
           continue;

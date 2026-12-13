@@ -2,10 +2,10 @@
 //
 // THE PLAN: game-plan/ENEMIES-elites.md, the Strike line of each summoning card: "... as the clamped batch (1 to
 // 3 Gargoyle Hounds) bursts out ...", "... raises Fodder Gargoyle Hounds at Run speed ...", "... S3 Redcap feet
-// settle (Fodder, Walk, 0.60 s `ChildGrace`, zero drops) ...". The elites find the child's health class and gait
-// today by a marked pick of their own and bear the child's name in their code (src/sim/enemies/elites/words.ts:
-// "no view of the data names these words, so they stand here, alone, until one does ... To undo: a key of the
-// data's view for the word"). This is that view.
+// settle (Fodder, Walk, 0.60 s `ChildGrace`, zero drops) ...". The elites once found the child's health class
+// and gait by a marked pick of their own and bore the child's name in their code, "until" a view of the data
+// named the words. This is that view, and the elites read it now (src/sim/enemies/elites/reads.ts,
+// `eliteSummon`; cards.ts takes the child of a clamped batch from it).
 //
 // WHAT IS ASKED, each read here anew from the plan's own line:
 //   1. every card whose Strike line says "the clamped batch (" has an entry and no other card has one;

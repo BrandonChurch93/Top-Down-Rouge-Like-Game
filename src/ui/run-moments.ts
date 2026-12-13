@@ -2,7 +2,7 @@
 // post_revive): whether the plain HUD is what stands, and the few facts the rules' state does not hold and
 // the app must keep. Pure: no page, no clock of the machine.
 import type { SimEvent, State, Tick } from '../sim/contract/index';
-import type { LessonFacts } from './binders/teach_captions';
+import type { LessonFacts, LessonNow } from './binders/teach_captions';
 import type { HandMomentNow } from './hand-moment';
 import type { RunUi } from './flow';
 
@@ -60,6 +60,16 @@ export interface RunFacts {
    */
   handMoment?: HandMomentNow | null;
   /**
+   * THE LESSON OF THE HAND THE GOING CARDS COME FROM (row O2751; the screens and app builder's PICK of Dec 10,
+   * 2026, 12:59 PM MT: "the frame's facts carry it"): said only on a frame whose `handMoment.before` is laid
+   * (a choice, a swap): the first hand's lesson that was due on the hand those cards stood on, as it stood on
+   * the rules' last step with that hand (null: none was due). In a chain the rules hold the next hand already
+   * and the lessons of the hand before are the account's, so the state cannot say it. The app's alone
+   * (src/app/core.ts `handShows`). Absent: the binder reads the lesson of the hand the state holds
+   * (src/ui/binders/first-hand-lesson.ts `lowerHandForLesson`). To undo: this line and the app's two.
+   */
+  handLessonBefore?: LessonNow | null;
+  /**
    * A RESULTS SCREEN RISES (kit/addenda/043): how far the coming of Defeat or Victory is on this step, as
    * shares of time gone, none to the whole and not eased: `dim` of `results_dim_s` (the ground between the
    * field and the panel), `panel` of `results_panel_s` (the panel and all laid with it); under Reduce motion
@@ -87,6 +97,32 @@ export interface RunFacts {
    * screens helper's binder.
    */
   handFocus?: { card: number } | { tool: string } | null;
+  /**
+   * THE OPEN CHOICE OF THE HAND (research/round7/compose/look/level_up/RULES.md l.87, ruling 10: "The first
+   * choice is open when the hand arrives. A tap on a closed choice opens it; a tap on the open one takes it (in
+   * a pick step: picks it); with a controller or keys, moving the focus opens and confirm takes"; the lead's
+   * cm192 of Dec 10, 2026, 7:34 PM MT): the visible place of the choice that is open, in the count of
+   * `handFocus`, of the cards laid (the hand before it through a choice). The app's alone (src/app/core.ts
+   * `handOpens`): no state of the rules, in no save. Kept while a hand's cards are laid on a shape at a Text
+   * size whose hand is one open (src/app/hand-open.ts `oneOpenAt`: the two phones past the first Text size and
+   * the iPad at the last); read where the hand's file lays a list and a pane (src/ui/binders/hand-detail.ts
+   * `handPane`: the rim and the pane follow it). Null or absent: no hand is laid or the hand is not one open,
+   * the rim stands where the file lays it and a tap takes a card at once.
+   */
+  handOpen?: number | null;
+  /**
+   * THE HAND'S PLACE IN ITS CHAIN (the keeper's row O3228; the lead's ruling sa107 of Dec 11, 2026, 5:22 PM MT:
+   * "a chain of three reads 1 of 3, 2 of 3, 3 of 3"; game-plan/GAME-PLAN-text.md l.138, `run.card.queue`, "Hand
+   * number in a chain and chain length."): `from` is the number of the hand the rules hold among the hands of
+   * its chain, `to` the chain's length. A chain is the hands that follow one another with no riding between:
+   * it begins at a hand that opens while none stood, counts that hand and those the rules still owe, grows
+   * where a level more is earned while it stands, and ends when no hand is held, none is owed and the frame
+   * lays no hand that went before. The app's alone (src/app/core.ts `handChains`): the rules keep the hands
+   * still owed and each hand's number in the ride, not where a chain began; in no save. Null or absent: no
+   * chain is known (no hand since the ride began or was taken up; a bind with no app behind it), and the
+   * hand's binder counts the hand on show the first of those still owed.
+   */
+  handChain?: { from: number; to: number } | null;
   /**
    * THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS (the lead's ruling of Dec 6, 2026, 10:23 PM MT: "CANCEL the cap
    * of Back always, BANISH the cap of the confirm key only in focus"; game-plan/SCREENS-run.md l.1050 to l.1051;

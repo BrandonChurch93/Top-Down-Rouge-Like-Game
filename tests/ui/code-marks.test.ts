@@ -1,6 +1,7 @@
 // The two marks the plan's face does not hold (the lead's ruling of Dec 3, 2026, 1:52 AM MT, on the caps `cap ✕`
 // and `cap ○` of remap_keys' controller_caps_playstation files): the composer draws each by code in its cap's
 // box, never as a word of a face that lacks it. The marks are the face table's own list (`missing`).
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { CODE_MARKS, compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';

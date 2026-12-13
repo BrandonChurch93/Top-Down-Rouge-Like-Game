@@ -3,6 +3,7 @@
 // compared byte for byte (`node tools/determinism.mjs --stills-only`). Here the leg's own reading, with no
 // browser: which step of a ride is drawn, in which window, and what two pictures prove.
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { REPLAY_DIR, committedReplays, readReplay } from '../../tools/lib/replay-run.mjs';

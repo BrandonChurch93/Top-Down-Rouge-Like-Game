@@ -17,6 +17,7 @@
 //   ui.marks        as before: the two marks are drawn by code (src/ui/compose.ts CODE_MARKS);
 //   app.xp, world.pack, ui.kit.file as before, by the facts given.
 // No number of the game and no word of it is typed here.
+import '../ui/fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import type { SceneStandIn } from '../../src/contracts/level-scene';
 import { COMMITTED } from '../../src/ui/kit-register';

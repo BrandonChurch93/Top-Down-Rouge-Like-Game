@@ -215,9 +215,10 @@ export interface Ground {
  *    as boss_leading_edge_L, cut at the lane's start (l.155).
  *  - 'shot': a shot: the part of its line it flew through since the last tick hurts, half its width before
  *    and behind it (l.156).
- * What hurts is the STAND-IN of role.ts (bandOn): a capsule as wide as the lane that reaches past neither
- * end of it. No box is laid, as a hazard or as a print: the rider and the picture read the one shape (the
- * lead's rule of Dec 3, 2026, 9:02 PM MT).
+ * What hurts reaches past neither end of the lane. A thing that rolls hurts a part of its lane's rectangle,
+ * the contract's box (role.ts, leadingBand; the keeper's row O783); a shot hurts the path its disc sweeps,
+ * round at its ends (role.ts, flownPart). No second shape is laid as a print: the rider and the picture
+ * read the one shape (the lead's rule of Dec 3, 2026, 9:02 PM MT).
  */
 export interface Travel {
   from: Vec;

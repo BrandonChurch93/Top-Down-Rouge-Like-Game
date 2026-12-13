@@ -4,6 +4,7 @@
 // rows made for the test.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { DASH, FIELD_STAND_IN, FIXTURE_NOTE, LAYOUTS, MADE_UP, NOT_IN_PLAN, PLACEHOLDER, againstPlan, composedScreens, layoutFile, layoutNames, madeUpCounts, madeUpKinds, madeUpOf, planScreens, stillsWord, walkSteps } from '../../tools/lib/walk-list.mjs';
 import { contactSheet, flatStills, stateWords } from '../../tools/walk.mjs';
 import { windowNames } from '../../tools/lib/game-page.mjs';

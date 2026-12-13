@@ -1,0 +1,43 @@
+KIT 139, THE RED BEFORE THE CURE: npx vitest run tests/world/kit/ui_kit.land_badges.test.ts, alone on this machine, on 4fe860c0488b8023944f7364fd59cebab24ee197 with the new clause in the tree, start and end by the clock: 1:36:27 PM 1:36:32 PM MT, Dec 10, 2026. The runner's own print, its colour codes taken out, nothing else changed:
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+stdout | tests/world/kit/ui_kit.land_badges.test.ts > the six land badges of the found weapons: snare, mire, hatchet, glaive, ray, falcon > holds no two of the six alike at a glance: in the room of the marks no pair differs by less than a half of what the middle pair differs by
+O2050, the six at their own px (71 x 72), the room of the marks 1831 px; every pair, the most alike first: hatchet+glaive 8.97 %; mire+falcon 20.43 %; ray+falcon 20.66 %; mire+ray 22.91 %; hatchet+ray 26.24 %; glaive+ray 28.56 %; hatchet+falcon 32.41 %; snare+mire 32.45 %; glaive+falcon 32.47 %; snare+ray 32.90 %; mire+glaive 35.00 %; mire+hatchet 36.77 %; snare+falcon 39.90 %; snare+hatchet 42.19 %; snare+glaive 43.52 %; the middle pair snare+mire
+
+ ❯ tests/world/kit/ui_kit.land_badges.test.ts (7 tests | 1 failed) 47ms
+   ❯ the six land badges of the found weapons: snare, mire, hatchet, glaive, ray, falcon (7)
+     ✓ builds with no fault; each is a row of its own by the name the lead ruled, a piece, not approved, traced to the flame badge whose coin it stands on, laid by the Land view by code, let go at a land's load 4ms
+     ✓ cuts each to the size of the flame badge px for px, with no well and no bleed 11ms
+     ✓ ships each as the piece of assets-src/ui-kit/badges by the sha256 of that folder's index, of the weapon the lead named for its land 1ms
+     ✓ stands each on the flame badge's own coin: no px past the field is another's, a dark shape stands on the field and none of it past the field 9ms
+     ✓ holds eight badges that are eight pictures: no two of the six and the two that stand are alike 0ms
+     × holds no two of the six alike at a glance: in the room of the marks no pair differs by less than a half of what the middle pair differs by 16ms
+     ✓ is in the pack as committed, each as it is built, a lossless WebP of the piece like the two that stand 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.land_badges.test.ts > the six land badges of the found weapons: snare, mire, hatchet, glaive, ray, falcon > holds no two of the six alike at a glance: in the room of the marks no pair differs by less than a half of what the middle pair differs by
+AssertionError: pairs of the six alike at a glance: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "hatchet+glaive: 8.97 %, under a half of the middle pair's 32.45 % (snare+mire)",
++ ]
+
+ ❯ tests/world/kit/ui_kit.land_badges.test.ts:225:57
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  20:36:29
+   Duration  3.13s (import 96%, transform 2%, tests 2%)
+
+EXIT 1

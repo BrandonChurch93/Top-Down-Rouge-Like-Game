@@ -19,6 +19,7 @@ import { weaponLines } from '../../../src/world/effects/index';
 import { ICE, MAELSTROM_ICE, MAELSTROM_LOOK, MAELSTROM_SHATTER, SHATTER, iceShatter } from '../../../src/world/effects/maelstrom';
 import { HORN_PART } from '../../../src/world/effects/open';
 import type { FrameBook } from '../../../src/world/effects/steel';
+import { expectPaintStays } from './flare-pairs';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
@@ -42,7 +43,7 @@ const HALVES = [`${HORN_PART}/front-a`, `${HORN_PART}/front-b`];
 function framesOf(part: string): Map<string, { wL: number; hL: number; ax: number; ay: number }> {
   const read = readPart(join(ROOT, 'assets-src', part)) as { part: unknown; faults: string[] };
   if (read.faults.length) throw new Error(read.faults.join('; '));
-  const frames = (buildPart(read.part, sharpest()) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames;
+  const frames = (buildPart(read.part, sharpest().pxPerL) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames;
   return new Map(frames.map((f) => [f.key, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay }]));
 }
 const HORN_FRAMES = framesOf(HORN_PART);
@@ -57,6 +58,8 @@ const line = (b: FrameBook = book) => {
   if (!l) throw new Error('no line for the Frostfire Maelstrom');
   return l.painter;
 };
+/** The sink's word under which a blow's light is not laid and its paint stands at its own strength (flare.ts). */
+const ALONE = { flashing: 'reduced' } as Partial<WorldSink>;
 const lay = (it: WorldItem, now = 420, over: Partial<WorldSink> = {}, b: FrameBook = book): Laid[] => { const s = sink(now, over); line(b)(it, s.sink); return s.laid; };
 const paint = (l: Laid[]): Laid[] => l.filter((p) => !p.add);
 const light = (l: Laid[]): Laid[] => l.filter((p) => p.add);
@@ -146,7 +149,8 @@ describe('the shatter of the Frostfire Maelstrom: a small burst of the Horn\'s o
   });
 
   it('it goes out: whole until SHATTER.fadeFrom of its life, weaker at every later share, and nothing is laid at its end or past it', () => {
-    const strength = (t: number): number => Math.max(0, ...paint(lay(shatter(t))).map((p) => p.alpha));
+    // the paint's own strength, read where the light is not laid: with `on` the paint under its glint is raised and held at 1 (flare.ts, FLARE; the clause of the glint below)
+    const strength = (t: number): number => Math.max(0, ...paint(lay(shatter(t), 420, ALONE)).map((p) => p.alpha));
     expect(strength(0)).toBeCloseTo(ICE.body, 9);
     expect(strength(SHATTER.fadeFrom)).toBeCloseTo(ICE.body, 9);
     const late = STEPS.filter((t) => t > SHATTER.fadeFrom && t < 1);
@@ -161,16 +165,26 @@ describe('the shatter of the Frostfire Maelstrom: a small burst of the Horn\'s o
     expect(light(on).length).toBe(SHATTER.chords);
     for (const g of light(on)) expect(g.alpha).toBeLessThan(paint(on)[0]!.alpha);
     expect(lay(shatter(0.1))).toEqual(on);
-    for (const word of ['reduced', 'off']) expect(lay(shatter(0.1), 420, { flashing: word } as Partial<WorldSink>), word).toEqual(paint(on));
+    for (const word of ['reduced', 'off']) {
+      const got = lay(shatter(0.1), 420, { flashing: word } as Partial<WorldSink>);
+      expect(light(got), word).toEqual([]);
+      // the paint stays at its strength; with `on` the paint under the glint is raised from it by what the glint gave up (flare.ts, FLARE)
+      expectPaintStays(on, got, word);
+    }
     expect(light(lay(shatter(SHATTER.glintGone))).length).toBe(0);
     expect(paint(lay(shatter(SHATTER.glintGone))).length).toBe(SHATTER.chords);
   });
 
   it('the player\'s brightness dims all of it and none of it shows at none', () => {
-    const at = (brightness: number): Laid[] => { const s = sink(420); iceShatter(book, () => ({ blood: true, brightness }), ICON)(shatter(0.2), s.sink); return s.laid; };
+    const at = (brightness: number, over: Partial<WorldSink> = {}): Laid[] => { const s = sink(420, over); iceShatter(book, () => ({ blood: true, brightness }), ICON)(shatter(0.2), s.sink); return s.laid; };
     const whole = at(1), half = at(0.5);
     expect(half.length).toBe(whole.length);
-    half.forEach((p, i) => expect(p.alpha).toBeCloseTo(whole[i]!.alpha / 2, 9));
+    // the light halves; the paint alone (the light not laid) halves; the paint under the half light is raised from that half, held at 1 (flare.ts, FLARE)
+    half.forEach((p, i) => { if (p.add) expect(p.alpha).toBeCloseTo(whole[i]!.alpha / 2, 9); });
+    const wholeAlone = at(1, ALONE), halfAlone = at(0.5, ALONE);
+    expect(wholeAlone.length).toBeGreaterThan(0);
+    halfAlone.forEach((p, i) => expect(p.alpha).toBeCloseTo(wholeAlone[i]!.alpha / 2, 9));
+    expectPaintStays(half, halfAlone, 'half');
     expect(at(0)).toEqual([]);
   });
 

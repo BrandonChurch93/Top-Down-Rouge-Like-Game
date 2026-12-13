@@ -9,8 +9,9 @@ drawn THROUGH the knight or his horse. One sheet at true size, computer and upri
       --verdicts assets-src/fx-curse/rooted_verdicts.json --main 817cc4b7 --head <sha> --out assets-src/fx-curse/proof
 
   More leaves of the same sweep (the forms and the windows the first sheet did not reach), the list left out:
-      --cells <dir>[,<dir>] --windows ipad,phoneSideways --no-list --tag "<words of the title and the file's name>"
+      --cells <dir>[,<dir>] --windows ipad,phoneSideways (or one window alone) --no-list --tag "<words of the title and the file's name>"
       --page "<what page the cells are of, where it is not the head's own>" --kinds-of <sha> --record <name>.json
+      --floor "<words of the level>" where the level's standing words (FLOOR) are not true of this leaf's rides
   A cell whose moment is a whole turn (rooted_moments.py --turns) stands in a row of its own, in the larger cell.
 
 THE LIST is every id of src/data/weapons.json (18 weapons, each plain and evolved, and 6 fusions), and for each
@@ -205,7 +206,7 @@ def main():
 
     ordered = sorted(rows, key=order_of)
     cell = 320
-    width = LABEL + 8 * (cell + GAP) + 3 * GAP + 16
+    width = LABEL + 4 * len(WINDOWS) * (cell + GAP) + 3 * GAP + 16    # one window alone (--windows ipad): a leaf of four cells in the breadth
     probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
     small = ImageFont.truetype(FONT, 15)
     word = ImageFont.truetype(FONT, 18)
@@ -237,7 +238,8 @@ def main():
         stands = (weapon, look_kind) in pairs
         text = [(f'{shown} ({weapon}), {form}' if group == 'weapons' else f'{shown} ({weapon}), a fusion', INK, bold)]
         what = 'a JUMP of the thread from foe to foe (not rooted at him)' if kind == 'jump' else 'its cone grown to a WHOLE TURN about him (a sector whose half angle is the half turn), in the larger cell' if kind == 'turn' else 'the fireball it hurls and its blast (a circle, a tell and then live), where he stands within it' if kind == 'blast' else f'its {KIND_WORDS[kind]}'
-        for line in wrap(what + f', {FLOOR[level]}', word, LABEL - 28):
+        floor = arg('--floor') if '--floor' in sys.argv else FLOOR[level]    # --floor "<words>": where the level's standing words are not true of this leaf's rides
+        for line in wrap(what + f', {floor}', word, LABEL - 28):
             text.append((line, DIM, word))
         text.append((f"THROUGH HIM (the eye's): {v['through'].upper()}", YES if v['through'].lower().startswith('yes') else NO, bold))
         for line in wrap(v['faults'], word, LABEL - 28):
@@ -304,13 +306,15 @@ def main():
 
     for n, group in enumerate(leaves, start=2 if with_list else 1):
         lines = [('ONE ROW A WEAPON, A FORM AND A KIND OF SHAPE; in each window four cells: the shape running from him TO THE RIGHT, DOWN THE SCREEN, TO THE LEFT and UP THE SCREEN '
-                  f"(the earliest of the ride within 15 degrees of that way, else within 35, else the nearest, its turn said under the cell). Left four: {WINDOW_WORDS[WINDOWS[0]].split(' (')[0].lower()}, {sizes[WINDOWS[0]]}. "
-                  f"Right four: {WINDOW_WORDS[WINDOWS[1]].split(' (')[0].lower()}, {sizes[WINDOWS[1]]}.", INK)] + common
+                  f"(the earliest of the ride within 15 degrees of that way, else within 35, else the nearest, its turn said under the cell). "
+                  + (f"Left four: {WINDOW_WORDS[WINDOWS[0]].split(' (')[0].lower()}, {sizes[WINDOWS[0]]}. Right four: {WINDOW_WORDS[WINDOWS[1]].split(' (')[0].lower()}, {sizes[WINDOWS[1]]}."
+                     if len(WINDOWS) > 1 else f"The four: {WINDOW_WORDS[WINDOWS[0]].split(' (')[0].lower().replace('ipad', 'iPad')}, {sizes[WINDOWS[0]]}."), INK)] + common
         hl, hf, hh = head_of(lines, width, 19, 25, 64)
         tall = hh + sum(b[2] + 2 * GAP for b in group) + 40
         leaf = Image.new('RGB', (width, tall), GROUND)
         d = ImageDraw.Draw(leaf)
-        d.text((16, 14), f'DUSK KNIGHT. THE SHAPES ROOTED AT THE KNIGHT, IN THE GAME{title_tag} (leaf {n} of {total})', font=ImageFont.truetype(BOLD, 28), fill=INK)
+        title = f'DUSK KNIGHT. THE SHAPES ROOTED AT THE KNIGHT, IN THE GAME{title_tag} (leaf {n} of {total})'
+        d.text((16, 14), title, font=fit_text(d, title, BOLD, 28, width - 32), fill=INK)
         for text, ink, yy in hl:
             d.text((16, yy), text, font=hf, fill=ink)
         y = hh

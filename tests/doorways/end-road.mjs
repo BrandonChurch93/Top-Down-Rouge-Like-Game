@@ -37,3 +37,23 @@ export const RESUME = 'run.pause.resume';
  * (tests/doorways/stand-in-roads.mjs; row O2440).
  */
 export const FALL = Object.freeze(['reviveLeft', 'hp']);
+/**
+ * THE DEFEAT SCREEN'S OTHER WAY OUT (row O732; the lead's ruling of Dec 10, 2026, 3:24 PM MT, (a): "measure the
+ * Upgrades anew in tests/doorways/stand-in-check.mjs"): the press on FALL_ON that opens a screen over the ended
+ * ride, that screen, and its own press back to FALL_ON. The stand-in check's ride that falls goes aside by it
+ * before it is left (tests/doorways/stand-in-roads.mjs); stand-in-roads.test.ts walks it on the core.
+ */
+export const FALL_ASIDE = Object.freeze({ press: Object.freeze([FALL_ON, 'run.result.upgrades']), on: 'upgrades', back: Object.freeze(['upgrades', 'back']) });
+/**
+ * A WIN BY THE CHECK'S OWN HAND, for a check that only wants the screen after a won ride to stand on ((b) of the
+ * same ruling: "a screen after a WON ride, with a win by the checks own hand, as my ruling of Dec 9, 3:57 AM
+ * gave it for the death"): the field of the ride's clock, and the word laid into it, that the rules write
+ * themselves when the last boss of a level dies (src/sim/contract/types.ts, `ClockHold`; src/sim/boss). The
+ * rules begin the clear in their next step (src/sim/loop/sim.ts, step 8), settle, and end the ride by the
+ * route of a win. The field and the word are named; no number is typed. The stand-in check's fourth ride is
+ * won so (tests/doorways/stand-in-roads.mjs).
+ */
+export const WIN = Object.freeze({ field: 'held', word: 'cleared' });
+/** The screen a WON ride ends on, and its way back to the menu (the screen and its control). */
+export const WON_ON = 'victory';
+export const WON_BACK = Object.freeze([[WON_ON, 'run.result.main_menu']]);

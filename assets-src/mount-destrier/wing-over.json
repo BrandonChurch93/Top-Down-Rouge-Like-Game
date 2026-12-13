@@ -1,0 +1,17 @@
+{
+ "note": "PICKS of the sheets `Holy stage 3, the laid wing that reads as a pale skirt, one offer beside today's` (halt-gallop-halt.mjs --wingover, wing-over.py; the lead's order of Dec 10, 2026, 11:56 PM MT: `then one offer for the laid wing that reads as a pale skirt`). A SHEET'S PICKS, NOTHING READ BY THE GAME: the offer is handed to the knight's painter by the proof page alone (src/world/rider/index.ts, `Proof.wingOver`, WingOver). `offer.ease`: A PICK OF THE PAINTER, Brandon's to move: the near wing is laid once more over the cape at the share it is not yet raised, to this power (1: evenly with the swing; more: it is gone sooner). The ride is the ride of the sheet `from the halt to the gallop to the halt` (halt-gallop-halt.json: its windows, its rounds, its rest, its box and its clearance are read from there and typed nowhere here). `before`, `after`: the ticks cut before he stands and after the swing is over. `row`: the cells laid in one line of the sheet. The rest is the sheet's paper.",
+ "offer": { "ease": 1 },
+ "before": 2,
+ "after": 2,
+ "row": 13,
+ "quality": 92,
+ "paper": "18161C",
+ "ink": "E8E2D4",
+ "title": 28,
+ "type": 18,
+ "small": 14,
+ "line": 26,
+ "pad": 12,
+ "gap": 6,
+ "most": 3000000
+}

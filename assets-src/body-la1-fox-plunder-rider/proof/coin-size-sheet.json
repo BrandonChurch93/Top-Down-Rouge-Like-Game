@@ -1,0 +1,503 @@
+{
+ "before": "cc2101c74ecc241bd2182daad92f697ac3adf24d",
+ "pack": "public/assets/la1/pack.json",
+ "packPxPerL": 98.534446,
+ "packPxACanvasPx": 0.349882,
+ "coin": {
+  "frame": "coin-1",
+  "solidPx": [
+   24,
+   23
+  ],
+  "ofThePack": [
+   8.4,
+   8.05
+  ],
+  "packFrame": [
+   9,
+   9
+  ]
+ },
+ "painted": {
+  "keys": 28,
+  "pieces": 41,
+  "ofOneCoin": 39,
+  "smallest": {
+   "key": "rider-rest-2",
+   "px": [
+    20,
+    17
+   ],
+   "solid": 276,
+   "coinsOfIt": 1,
+   "ofThePack": [
+    7.0,
+    5.95
+   ]
+  },
+  "largest": {
+   "key": "death-1",
+   "px": [
+    29,
+    31
+   ],
+   "solid": 717,
+   "coinsOfIt": 1,
+   "ofThePack": [
+    10.15,
+    10.85
+   ]
+  },
+  "leastRound": {
+   "key": "rider-rest-2",
+   "px": [
+    20,
+    17
+   ],
+   "solid": 276,
+   "coinsOfIt": 1,
+   "ofThePack": [
+    7.0,
+    5.95
+   ]
+  },
+  "longerSideOfThePackToTheWholePx": {
+   "7": 4,
+   "8": 26,
+   "9": 6,
+   "10": 2,
+   "11": 1
+  },
+  "theLaidCoins": 8,
+  "withinOnePxOfIt": 36,
+  "every": [
+   {
+    "key": "rider-rest-1",
+    "px": [
+     20,
+     18
+    ],
+    "solid": 281,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-rest-1",
+    "px": [
+     21,
+     22
+    ],
+    "solid": 350,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-rest-2",
+    "px": [
+     20,
+     17
+    ],
+    "solid": 276,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-rest-2",
+    "px": [
+     20,
+     20
+    ],
+    "solid": 310,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-caltrop-tell-1",
+    "px": [
+     22,
+     24
+    ],
+    "solid": 394,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-caltrop-tell-2",
+    "px": [
+     23,
+     22
+    ],
+    "solid": 396,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-caltrop-tell-3",
+    "px": [
+     23,
+     23
+    ],
+    "solid": 411,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-caltrop-strike-1",
+    "px": [
+     23,
+     23
+    ],
+    "solid": 401,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-caltrop-recovery-1",
+    "px": [
+     23,
+     22
+    ],
+    "solid": 386,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-knife-tell-1",
+    "px": [
+     22,
+     19
+    ],
+    "solid": 323,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-knife-tell-1",
+    "px": [
+     22,
+     24
+    ],
+    "solid": 396,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-knife-strike-1",
+    "px": [
+     23,
+     20
+    ],
+    "solid": 351,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-knife-strike-1",
+    "px": [
+     22,
+     24
+    ],
+    "solid": 419,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-knife-recovery-1",
+    "px": [
+     22,
+     20
+    ],
+    "solid": 338,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-knife-recovery-1",
+    "px": [
+     22,
+     24
+    ],
+    "solid": 409,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-caltrop-recovery-2",
+    "px": [
+     22,
+     23
+    ],
+    "solid": 392,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-caltrop-recovery-3",
+    "px": [
+     21,
+     20
+    ],
+    "solid": 332,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-caltrop-recovery-3",
+    "px": [
+     22,
+     20
+    ],
+    "solid": 344,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-knife-recovery-2",
+    "px": [
+     22,
+     20
+    ],
+    "solid": 363,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-knife-recovery-2",
+    "px": [
+     22,
+     23
+    ],
+    "solid": 388,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-knife-recovery-3",
+    "px": [
+     23,
+     22
+    ],
+    "solid": 402,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-ride-1",
+    "px": [
+     24,
+     23
+    ],
+    "solid": 417,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "rider-ride-2",
+    "px": [
+     24,
+     22
+    ],
+    "solid": 402,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "gore-tell-1",
+    "px": [
+     24,
+     22
+    ],
+    "solid": 404,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "gore-tell-2",
+    "px": [
+     24,
+     23
+    ],
+    "solid": 454,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "gore-tell-3",
+    "px": [
+     22,
+     21
+    ],
+    "solid": 384,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "gore-recovery-1",
+    "px": [
+     24,
+     23
+    ],
+    "solid": 433,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "gore-recovery-2",
+    "px": [
+     24,
+     24
+    ],
+    "solid": 455,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "gore-recovery-2",
+    "px": [
+     24,
+     23
+    ],
+    "solid": 448,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "gore-recovery-3",
+    "px": [
+     24,
+     23
+    ],
+    "solid": 443,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "headoff-1",
+    "px": [
+     27,
+     27
+    ],
+    "solid": 579,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "headoff-1",
+    "px": [
+     43,
+     52
+    ],
+    "solid": 923,
+    "coinsOfIt": 2
+   },
+   {
+    "key": "headoff-2",
+    "px": [
+     28,
+     27
+    ],
+    "solid": 581,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "headoff-2",
+    "px": [
+     26,
+     26
+    ],
+    "solid": 550,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "headoff-2",
+    "px": [
+     27,
+     26
+    ],
+    "solid": 535,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "headoff-4",
+    "px": [
+     36,
+     58
+    ],
+    "solid": 1072,
+    "coinsOfIt": 2
+   },
+   {
+    "key": "entry-2",
+    "px": [
+     27,
+     26
+    ],
+    "solid": 548,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "entry-2",
+    "px": [
+     26,
+     25
+    ],
+    "solid": 516,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "entry-4",
+    "px": [
+     26,
+     25
+    ],
+    "solid": 501,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "death-1",
+    "px": [
+     29,
+     30
+    ],
+    "solid": 690,
+    "coinsOfIt": 1
+   },
+   {
+    "key": "death-1",
+    "px": [
+     29,
+     31
+    ],
+    "solid": 717,
+    "coinsOfIt": 1
+   }
+  ]
+ },
+ "keysDrawn": {
+  "rider-rest-1": {
+   "pxThatDifferAtThePacksSize": 282
+  },
+  "rider-knife-tell-1": {
+   "pxThatDifferAtThePacksSize": 271
+  },
+  "gore-recovery-2": {
+   "pxThatDifferAtThePacksSize": 235
+  },
+  "headoff-1": {
+   "pxThatDifferAtThePacksSize": 463
+  },
+  "entry-2": {
+   "pxThatDifferAtThePacksSize": 312
+  },
+  "death-1": {
+   "pxThatDifferAtThePacksSize": 425
+  }
+ },
+ "stills": {
+  "wide": {
+   "file": "out/work/scene/fox/Dusk Knight - the Fox's dust trail before his Head Off - LA1.3 tick 241 wide - main 567ee9a4 agent/knight-gallop-arc-2 6d0a9933 - 1920x1080.png",
+   "sha256": "4be5858767980cb2a9d3463d97bd22da4b2c9e2184d860e2bc96c5f26ce70b86",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  "ipad": {
+   "file": "out/work/scene/fox/Dusk Knight - the Fox's dust trail before his Head Off - LA1.3 tick 241 ipad - main 567ee9a4 agent/knight-gallop-arc-2 6d0a9933 - 2048x1536.png",
+   "sha256": "b542990fba644c445ebf7eb8fac4e4ca5185cf60839a7a59e87b4548b26cfa05",
+   "size": [
+    2048,
+    1536
+   ]
+  },
+  "phoneUpright": null,
+  "phoneSideways": {
+   "file": "out/work/scene/fox/Dusk Knight - the Fox's dust trail before his Head Off - LA1.3 tick 241 phoneSideways - main 567ee9a4 agent/knight-gallop-arc-2 6d0a9933 - 2556x1179.png",
+   "sha256": "85ff112ef196c96cb1700ec4e45ab6c0387159029138d6084fe7bf137f35125e",
+   "size": [
+    2556,
+    1179
+   ]
+  }
+ },
+ "notDrawn": [
+  "phoneUpright"
+ ],
+ "stillsBy": "src/scenes/level/dev/fox-trail-still.mjs --window <window>, unchanged; scratch under out/, not committed",
+ "drawnBy": "the stills: the game itself; the keys: this script on a flat ground, not the game",
+ "sheet": {
+  "file": "Dusk Knight - The Fox Plunder-Rider, the one laid coin at the size of the game beside the painted coins - 2636x1502.jpg",
+  "bytes": 920573,
+  "sha256": "ed52e4c327cb21caa73f811697275651af0b5df7de980a8e024e193b7c5bf221"
+ },
+ "quality": 92
+}

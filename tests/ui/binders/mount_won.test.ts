@@ -11,7 +11,7 @@ import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
 import * as road from '../../../src/ui/binders/mount_won';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
-import { pressable, unanswered, G2_READS_FILES_MS } from './g2-kit';
+import { pressable, ruled, unanswered, G2_READS_FILES_MS } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
@@ -49,7 +49,7 @@ describe('the binder of Mount won', () => {
       const elements = boundOf(file);
       expect(said(named(elements, 'mount name word')!)).toBe(caps(mount));
       // The composed words are the data's own: the binder changes nothing a file already says rightly.
-      expect(elements).toEqual(file.elements);
+      expect(elements).toEqual(ruled(file.elements));
       expect(find(elements, (el) => el.name.startsWith('scene: land painting '))!.name.endsWith(` ${landOfMount(mount)}`)).toBe(true);
     }
   });

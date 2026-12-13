@@ -17,7 +17,11 @@ export interface Kept {
   /** The look worn of each kind, by the kind (the catalogue heading's last words). */
   look: Readonly<Account['look']>;
   loadout: Account['loadout'];
-  records: { achievements: Readonly<Account['records']['achievements']> };
+  /**
+   * `bestiary`: the save's tally of each kind met, by its id (row O2687, asked by the third screens' helper for
+   * the Codex). Optional: an account told without it, as every fixture of these screens is, stays whole.
+   */
+  records: { achievements: Readonly<Account['records']['achievements']>; bestiary?: Readonly<Account['records']['bestiary']> };
   ranks: Readonly<Account['ranks']>;
   purchases: Readonly<Account['purchases']>;
   /** The settled runs, by run id, each with the level ridden as the rules name it (the land's code, a full stop, the level) and the mount it awarded (empty: none). */

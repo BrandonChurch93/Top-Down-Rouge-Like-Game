@@ -225,17 +225,24 @@ describe('BUILD-36: nothing of a lane hurts beyond its card\'s rectangle', () =>
   // line, at both ends. THIS CHANGES MY WORD of 5:25 PM under BUILD-36 (the capsule drawn in at both ends):
   // as built it was wrong against l.522". Before it this row held that no part of the band lay beyond the
   // round wall, the band's round end touching the wall from inside, so the row hurt short of the wall on
-  // its middle line and a guard near the wall stood clear of it. Now it holds: the band's tips on its
-  // middle line lie no farther out than the wall on that line, and its two ends' middles lie inside the
-  // wall; the round end's corners beside the middle line lie beyond the wall, where no body stands.
-  // BUILD-36 (one), "nothing hurts beyond the row where a body can stand", is held place by place in
-  // tests/sim/boss/warlord-muster-row.test.ts (clause 4), with the tip ON the wall (clause 3).
-  it('W4 Muster Line: the row hurts from the aisle\'s edge to the ring\'s wall on its middle line and no farther, nothing in the aisle', () => {
+  // its middle line and a guard near the wall stood clear of it.
+  // TURNED AGAIN by the lead's order br196 of Dec 11, 2026, 7:54 AM MT (the keeper's row O2045; l.524 "The
+  // row hurts (Hit) along its whole length"): "the Muster row is laid as a box from the aisle's edge to the
+  // wall". A box that holds the row's whole floor ends square, and its far end's middle lies beyond the
+  // round wall wherever the row's middle line is not its longest. Now this row holds: the band is a box
+  // across the march; its far end lies no farther out than the round wall on the row's line nearest the
+  // ring's middle, where its floor is longest, and that end's corner on that line lies on the wall, not
+  // beyond it; its near end lies on the aisle's edge and no nearer the gap's middle; it is the card's depth
+  // deep. The rest of the far end lies beyond the round wall, where no body stands. BUILD-36 (one),
+  // "nothing hurts beyond the row where a body can stand", is held place by place in
+  // tests/sim/boss/warlord-muster-row.test.ts (clause 4), and the row's whole floor in its clause 6.
+  it('W4 Muster Line: the row hurts from the aisle\'s edge to the ring\'s wall on its longest line and no farther, nothing in the aisle', () => {
     const f = roleFixture<WarlordKit>(warlord, 'Warlord', true);
     const ring = f.fight.ring!;
     let live = 0;
     let beyond = -Infinity;
-    let endsOut = -Infinity;
+    let cornerOut = -Infinity;
+    let cornerIn = -Infinity;
     let intoAisle = -Infinity;
     let deepest = 0;
     let points = 0;
@@ -246,35 +253,45 @@ describe('BUILD-36: nothing of a lane hurts beyond its card\'s rectangle', () =>
       const own = warlordOwn(f.fight);
       const u = unitOf(own.aim);
       for (const h of f.state.hazards) {
-        if (h.owner !== 'boss' || h.attack !== f.kit.muster.name || h.phase !== 'live' || h.shape.kind !== 'capsule') continue;
-        live += 1;
+        if (h.owner !== 'boss' || h.attack !== f.kit.muster.name || h.phase !== 'live') continue;
         const s = h.shape;
-        for (const p of [{ x: s.x0, y: s.y0 }, { x: s.x1, y: s.y1 }]) {
-          const dx = p.x - ring.x;
-          const dy = p.y - ring.y;
-          // Across the march, from the ring's middle (to the march's left or right alike: the distance from the gap's middle counts).
-          const across = dx * u.y - dy * u.x;
-          // Along the march, and the wall on that line across it: how far the band's tip on its middle
-          // line lies beyond that wall.
-          const along = dx * u.x + dy * u.y;
-          const out = Math.abs(across) + s.r - Math.sqrt(Math.max(0, ring.r * ring.r - along * along));
+        // Across the march from the ring's middle (to the march's left or right alike), and along it.
+        const acrossOf = (p: { x: number; y: number }): number => (p.x - ring.x) * u.y - (p.y - ring.y) * u.x;
+        const alongOf = (p: { x: number; y: number }): number => (p.x - ring.x) * u.x + (p.y - ring.y) * u.y;
+        if (s.kind === 'capsule') {
           // A side with no floor between the aisle's edge and the wall on this tick is a point without
           // size, at or beyond the wall: it lies on no floor and covers none (warlord.ts, rowOf).
-          if (s.r > 0) {
-            beyond = Math.max(beyond, out);
-            endsOut = Math.max(endsOut, Math.sqrt(dx * dx + dy * dy) - ring.r);
-          } else {
-            points += 1;
-            onFloor = Math.max(onFloor, -out);
-          }
-          intoAisle = Math.max(intoAisle, f.kit.muster.gapL / 2 - (Math.abs(across - own.gap) - s.r));
+          expect(s.r, 'a capsule of the row is the point of a side with no floor').toBe(0);
+          points += 1;
+          const at = { x: s.x0, y: s.y0 };
+          onFloor = Math.max(onFloor, Math.sqrt(Math.max(0, ring.r * ring.r - alongOf(at) * alongOf(at))) - Math.abs(acrossOf(at)));
+          continue;
         }
-        deepest = Math.max(deepest, 2 * s.r);
+        expect(s.kind, 'the row on a side with floor').toBe('box');
+        if (s.kind !== 'box') continue;
+        live += 1;
+        // The wall on the row's line nearest the ring's middle: where its floor between the walls is longest.
+        const line = alongOf(s);
+        const inner = Math.min(Math.max(0, line - s.w), line + s.w);
+        const widest = Math.sqrt(Math.max(0, ring.r * ring.r - inner * inner));
+        const ends = [{ x: s.x - s.hx, y: s.y - s.hy }, { x: s.x + s.hx, y: s.y + s.hy }];
+        for (const p of ends) {
+          // It lies across the march, and no end farther out than the wall on that line.
+          expect(alongOf(p)).toBeCloseTo(line, 9);
+          beyond = Math.max(beyond, Math.abs(acrossOf(p)) - widest);
+          intoAisle = Math.max(intoAisle, f.kit.muster.gapL / 2 - Math.abs(acrossOf(p) - own.gap));
+        }
+        // The far end's corner on that line: on the round wall, neither beyond it nor short of it.
+        const corner = Math.sqrt(inner * inner + acrossOf(ends[1]!) * acrossOf(ends[1]!)) - ring.r;
+        cornerOut = Math.max(cornerOut, corner);
+        cornerIn = Math.max(cornerIn, -corner);
+        deepest = Math.max(deepest, 2 * s.w);
       }
     }
     expect(live).toBeGreaterThan(0);
-    expect(beyond, 'a tip of the band on its middle line, beyond the wall on that line').toBeLessThanOrEqual(NEAR);
-    expect(endsOut, 'an end\'s middle beyond the round wall').toBeLessThanOrEqual(NEAR);
+    expect(beyond, 'an end of the band beyond the wall on the row\'s line nearest the ring\'s middle').toBeLessThanOrEqual(NEAR);
+    expect(cornerOut, 'the far end\'s corner on that line, beyond the round wall').toBeLessThanOrEqual(NEAR);
+    expect(cornerIn, 'the far end\'s corner on that line, short of the round wall').toBeLessThanOrEqual(NEAR);
     if (points > 0) expect(onFloor).toBeLessThanOrEqual(NEAR);
     expect(intoAisle).toBeLessThanOrEqual(NEAR);
     // Mid ring the row is as deep as the card says, and nowhere deeper.

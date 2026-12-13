@@ -527,6 +527,74 @@ describe('the command', () => {
     expect(result.text).toContain("## Rows of the model's way");
   }, LOOP_MS);
 
+  it('--seed-from rides each rider\'s seeds from the one named in place of the model\'s first, and the table\'s head says them (row O2938)', () => {
+    const from = readModelSeeds(modelText).value.from;
+    // A first seed past every seed the gate rides.
+    const other = from + GATE_SEEDS;
+    expect(parseArgs(['--level', LEVEL_ID, '--seeds', '2', '--seed-from', String(other)])).toEqual({ level: LEVEL_ID, seeds: 2, riders: [...RIDER_NAMES], modelWay: false, out: null, check: false, seedFrom: other });
+    expect(parseArgs(['--level', LEVEL_ID, '--seed-from', String(from)]).seedFrom).toBe(from);
+    // Absent unless asked: the words of every ride before it read as they did.
+    expect('seedFrom' in parseArgs(['--level', LEVEL_ID, '--seeds', '2'])).toBe(false);
+    expect('seedFrom' in parseArgs([])).toBe(false);
+    for (const bad of ['x', `-${other}`, `${other}.5`, `0${other}`]) expect(() => parseArgs(['--level', LEVEL_ID, '--seed-from', bad]), bad).toThrow(/--seed-from takes a whole number/);
+    expect(() => parseArgs(['--level', LEVEL_ID, '--seed-from'])).toThrow(/needs a value/);
+    // It names no level of its own, and it is no ride of a committed table.
+    expect(() => parseArgs(['--seed-from', String(other)])).toThrow(/--level is needed/);
+    expect(() => parseArgs(['--level', LEVEL_ID, '--seed-from', String(other), '--check'])).toThrow(/does not go with --check/);
+
+    const ridden = (words: string[]) => {
+      const { made, written } = io();
+      const seen: number[] = [];
+      const result = runCommand(parseArgs(words), api((start, seed, capRow, d) => {
+        seen.push(seed);
+        return new DoubleSim(start, seed, capRow, script('clear'), d);
+      }), made, 'abc');
+      return { result, written, seen };
+    };
+    const base = ['--level', LEVEL_ID, '--seeds', '2', '--rider', 'none'];
+    const moved = ridden([...base, '--seed-from', String(other)]);
+    expect(moved.result.failures).toEqual([]);
+    expect(moved.seen).toEqual([other, other + 1]);
+    expect(moved.result.rides.map((r) => r.seed)).toEqual([other, other + 1]);
+    for (const seed of [other, other + 1]) expect((JSON.parse(moved.written.get(replayPath(LEVEL_ID, 'none', false, seed))!) as { seed: number }).seed).toBe(seed);
+    expect(moved.written.has(replayPath(LEVEL_ID, 'none', false, from))).toBe(false);
+    expect(moved.result.text).toContain(`2 seeds a rider (seeds ${other} to ${other + 1})`);
+    // Without the word the rides are of the model's seeds, as before, and the two tables differ in the seeds they name.
+    const plain = ridden(base);
+    expect(plain.seen).toEqual([from, from + 1]);
+    expect(plain.result.text).toContain(`2 seeds a rider (seeds ${from} to ${from + 1})`);
+    expect(plain.result.text).not.toContain(`seeds ${other} to`);
+    // Named as the model's own first seed, the word moves nothing.
+    expect(ridden([...base, '--seed-from', String(from)]).result.text).toBe(plain.result.text);
+  }, LOOP_MS);
+
+  it('says of each ride that reached an end its wave clock and the gold it banked, and of a ride that threw neither (row O2964)', () => {
+    const sims: DoubleSim[] = [];
+    // The made-up run banks gold by its seed (`script`), so the two rides differ in it.
+    const result = runCommand(parseArgs(['--level', LEVEL_ID, '--seeds', '2', '--rider', 'none']), api((start, seed, capRow, d) => {
+      const made = new DoubleSim(start, seed, capRow, script(seed % 2 === 0 ? 'clear' : 'death'), d);
+      sims.push(made);
+      return made;
+    }), io().made, 'abc');
+    expect(result.failures).toEqual([]);
+    expect(result.rides.length).toBe(sims.length);
+    result.rides.forEach((ride, i) => {
+      const state = sims[i]!.state;
+      expect(ride.waveS).toBe(state.clock.wave / hz);
+      expect(ride.waveS).toBeGreaterThan(0);
+      expect(ride.goldBanked).toBe(state.run.end!.bankedGold);
+    });
+    expect(result.rides[0]!.goldBanked).not.toBe(result.rides[1]!.goldBanked);
+    // The record the gate reads carries them, a ride a line as before.
+    const record = JSON.parse(runRecordOf(result, { commit: 'c', tree: 't', dataHash: data.hash, table: tablePath(LEVEL_ID) })) as { rides: { waveS?: number; goldBanked?: number }[] };
+    expect(record.rides.map((r) => [r.waveS, r.goldBanked])).toEqual(result.rides.map((r) => [r.waveS, r.goldBanked]));
+    const broken = runCommand(parseArgs(['--level', LEVEL_ID, '--seeds', '1', '--rider', 'none']), api(() => {
+      throw new Error('a made-up fault');
+    }), io().made);
+    expect('waveS' in broken.rides[0]!).toBe(false);
+    expect('goldBanked' in broken.rides[0]!).toBe(false);
+  }, LOOP_MS);
+
   it('fails only when a run did not reach an end without error, and still prints the others', () => {
     const { made } = io();
     const from = readModelSeeds(modelText).value.from;

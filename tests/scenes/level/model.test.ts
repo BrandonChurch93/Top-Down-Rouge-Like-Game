@@ -5,6 +5,7 @@ import type { DamageClass, SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
 import { BOSS_HIT_FORMS, ENEMY_FORMS, deathBurstTicks, FLAG, FLASHING, HAZARD_SHAPES, ITEM_KINDS, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem, HitFacts, ItemKind } from '../../../src/scenes/level/kinds';
+import { isKegLook } from '../../../src/scenes/level/kegs';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
 import { DRAW_TABLE, rowOf, standInCases } from '../../../src/scenes/level/table';
@@ -75,8 +76,13 @@ describe('the model of a level\'s scene', () => {
         expect(all.indexOf(ring)).toBeGreaterThan(all.findIndex((it) => it.kind === 'ground'));
         expect(all.indexOf(ring)).toBeLessThan(all.findIndex((it) => it.kind === 'hazard' || it.kind === 'warning'));
       }
+      // A foe's spark and the burst of its death are laid apart too, with the body they are of (the lead's
+      // fx57, row (b), of Dec 10, 2026, 7:06 AM MT; spark-with-body.test.ts holds their place): here they lie
+      // before the knight.
+      const withBody = all.filter((it) => it.kind === 'spark' || (it.kind === 'burst' && it.state === undefined && !isKegLook(it.look)));
+      for (const mark of withBody) expect(all.indexOf(mark), mark.kind).toBeLessThan(all.findIndex(isKnight));
       // A mark's second item, its pale line, is listed apart as well (R123; mark-line.test.ts holds its place).
-      const list = all.filter((it) => !it.windPart && !takes.includes(it) && !grounded.includes(it) && it.line !== true);
+      const list = all.filter((it) => !it.windPart && !takes.includes(it) && !grounded.includes(it) && !withBody.includes(it) && it.line !== true);
       expect(list[0]!.kind).toBe('ground');
       for (let i = 1; i < list.length; i++) expect(LAYER[list[i]!.kind]).toBeGreaterThanOrEqual(LAYER[list[i - 1]!.kind]);
       const bodies = list.filter((it) => it.kind === 'enemy');
@@ -88,7 +94,7 @@ describe('the model of a level\'s scene', () => {
         expect(winds(q) > winds(p) || (winds(q) === winds(p) && (q.y > p.y || (q.y === p.y && q.id > p.id)))).toBe(true);
       }
       // Every kind the scene knows is in the demo state: none is left undrawn by the stills.
-      expect(new Set(list.map((it) => it.kind))).toEqual(new Set(ITEM_KINDS));
+      expect(new Set([...list, ...withBody].map((it) => it.kind))).toEqual(new Set(ITEM_KINDS));
       expect(list.filter(isKnight).length).toBe(1);
       expect(bodies.length).toBe(dev.state.enemies.length);
     }
@@ -254,7 +260,8 @@ describe('the model of a level\'s scene', () => {
     model.tick(dev.state, [{ type: 'enemyHit', tick, id: plain.id, weapon, amount, crit: false, pos: { ...plain.pos } }]);
     const list = copy(model.list(dev.state, 0));
     expect(list.find((it) => it.kind === 'enemy' && it.id === plain.id)!.flags & FLAG.flash).toBe(FLAG.flash);
-    expect(list.filter((it) => it.kind === 'trace' || it.kind === 'spark').map((it) => it.kind)).toEqual(['trace', 'spark']);
+    // One of each; the spark lies with its body and the trace on top (spark-with-body.test.ts).
+    expect(list.filter((it) => it.kind === 'trace' || it.kind === 'spark').map((it) => it.kind).sort()).toEqual(['spark', 'trace']);
     expect(list.find((it) => it.kind === 'spark')!.look).toBe('');
     expect(SPARK_LOOKS).toEqual(['', SPARK_GUARD, SPARK_SMITE]);
 
@@ -278,7 +285,7 @@ describe('the model of a level\'s scene', () => {
     guardModel.tick(dev.state, [guardedHit]);
     const guardList = copy(guardModel.list(dev.state, 0));
     expect(guardList.find((it) => it.kind === 'enemy' && it.id === plain.id)!.flags & FLAG.flash).toBe(0);
-    expect(guardList.filter((it) => it.kind === 'trace' || it.kind === 'spark').map((it) => it.kind)).toEqual(['trace', 'spark']);
+    expect(guardList.filter((it) => it.kind === 'trace' || it.kind === 'spark').map((it) => it.kind).sort()).toEqual(['spark', 'trace']);
     expect(guardList.find((it) => it.kind === 'spark')!.look).toBe(SPARK_GUARD);
     // The two sparks are two pictures: the shield's has a ring, the plain one has none.
     const shapes = (it: DrawItem): string[] => { const out: string[] = []; rowOf(it.kind).parts(it, { add: (shape) => { out.push(shape); } }); return out; };

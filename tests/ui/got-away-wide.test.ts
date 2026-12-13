@@ -79,8 +79,10 @@ interface Laid {
   wide: number; line: number; caps: number; studEnd: number; fileAir: number; over: number;
   /** A unit of the file in px. */
   unit: number;
-  /** The fewest lines the record's breaker makes of the sentence in a room of so many units. */
+  /** The fewest lines the record's breaker makes of the sentence in a room of so many units, with a hyphened name whole. */
   count: (room: number) => number;
+  /** Whether the breaker's lines of the sentence in a room of so many units part a word after its hyphen. */
+  parts: (room: number) => boolean;
   /** Against the file composed with its own sample, item by item: how far down the bar stands, and how many items but the plate, its words, its studs and the bar's own moved. */
   barDown: number; others: number;
 }
@@ -179,21 +181,24 @@ beforeAll(async () => {
         const under = now.word.caps === true && told.length === 1 ? linePx / HALF + caps / HALF - (now.word.lift ?? 0)
           : baseUnder(linePx, { rise: Math.round((LINE.rise * sizePx * block.fit) / unit), fall: Math.round((LINE.fall * sizePx * block.fit) / unit), unit });
         const blockTop = mid(now.word.rect).y - (linePx * told.length) / HALF;
-        const count = (room: number): number => {
-          if (measure(said, size) <= room + SUM) return 1;
-          for (let k = HALF; k <= said.length; k += 1) {
-            const got = linesTold({ ...word, box: [0, 0, room, k * line], lines: k, break: 'sentence', vars: { [slot[0]!]: feed ?? String(word.vars![slot[0]!]) } } as LayoutElement, file, said);
-            if (got !== null && got.length <= k && got.every((l) => measure(l, size) <= room + SUM)) return got.length;
-          }
-          return Number.POSITIVE_INFINITY;
+        // The fewest lines WITH A HYPHENED NAME WHOLE (game-plan/rulings/LR496.md (4), P2C-194 (c), (e): "no hyphened name parted", "A hyphened word of a name
+        // stays whole where the name has a space to break at, so a first word may stand alone over the name"): the breaker is told as many lines as the sentence
+        // has words, the most it can take broken at its spaces, so it may take the line more that keeps the name whole. The breaker judges, not this count: a name
+        // of one hyphened word alone, with no space to break at, parts in it as before and its lines are taken as they are.
+        const toldIn = (room: number): string[] | null => {
+          const most = Math.max(HALF, said.split(' ').length);
+          const got = linesTold({ ...word, box: [0, 0, room, most * line], lines: most, break: 'sentence', vars: { [slot[0]!]: feed ?? String(word.vars![slot[0]!]) } } as LayoutElement, file, said);
+          return got !== null && got.length <= most && got.every((l) => measure(l, size) <= room + SUM) ? got : null;
         };
+        const count = (room: number): number => (measure(said, size) <= room + SUM ? 1 : toldIn(room)?.length ?? Number.POSITIVE_INFINITY);
+        const parts = (room: number): boolean => measure(said, size) > room + SUM && (toldIn(room) ?? []).slice(0, -1).some((l) => l.endsWith('-'));
         laid.push({
           file: `${screen}/${name}`, shape: file.shape, name: said, sample: feed === null, lines: told.length, fit: block.fit,
           plate: now.plate.rect, bar: now.bar.rect, room: now.word.rect, studs: now.studs.map((s) => s.rect),
           inkLeft: Math.min(...inks.map((k) => k.left)), inkRight: Math.max(...inks.map((k) => k.right)),
           inkTop: blockTop + under - caps, inkFoot: blockTop + linePx * (told.length - 1) + under,
           wide: measure(said, size), line, caps: capsOf(size, now.word.weight) ?? 0, studEnd, fileAir: word.box[0] - studEnd, over: Math.floor((plate.box[3] - fileLines * line) / GRID + SUM) * GRID,
-          unit, count,
+          unit, count, parts,
           barDown: now.bar.rect.y - own.bar.rect.y,
           others: items.length !== ownItems.length ? Number.NaN : items.filter((it, i) => !now.own.has(i) && !own.own.has(i) && (Math.abs(it.rect.x - ownItems[i]!.rect.x) > SUM_PX || Math.abs(it.rect.y - ownItems[i]!.rect.y) > SUM_PX)).length,
         });
@@ -244,7 +249,7 @@ describe('the got-away notice and its plate: the plate runs with the sentence, a
     expect(few(off)).toEqual(few([]));
   }, AWAY_MS);
 
-  it('a wider sentence stands on a plate as wide as the bar, over the bar, on the fewest lines the record\'s breaker makes of it at its full size', () => {
+  it('a wider sentence stands on a plate as wide as the bar, over the bar, on the fewest lines the record\'s breaker makes of it at its full size with a hyphened name whole', () => {
     const wider = laid.filter((l) => oneWide(l) > l.bar.width / l.unit + SUM);
     console.log(`got-away-wide: sentences on a plate as wide as the bar, by window: ${[...new Set(laid.map((l) => l.shape))].map((s) => `${s} ${new Set(wider.filter((l) => l.shape === s).map((l) => l.name)).size} of ${new Set(laid.filter((l) => l.shape === s).map((l) => l.name)).size}`).join(', ')}; lines drawn, by count: ${[...new Set(wider.map((l) => l.lines))].sort().map((n) => `${n}: ${wider.filter((l) => l.lines === n).length}`).join(', ')}`);
     expect(new Set(wider.map((l) => l.shape)).size).toBe(new Set(laid.map((l) => l.shape)).size);
@@ -253,11 +258,13 @@ describe('the got-away notice and its plate: the plate runs with the sentence, a
     expect(few(off)).toEqual(few([]));
   }, AWAY_MS);
 
-  it('the words\' room begins a capital\'s height from each stud\'s end; nearer, and never nearer than the carry sets a stud, only where that air would cost a line more', () => {
+  it('the words\' room begins a capital\'s height from each stud\'s end; nearer, and never nearer than the carry sets a stud, only where that air would cost a line more or would part a name the nearer room keeps with a hyphened name whole', () => {
     const near = laid.filter((l) => air(l) < l.caps - GRID - SUM);
     console.log(`got-away-wide: sentences with the studs nearer than a capital's height: ${near.length} of ${laid.length}, ${near.filter((l) => l.sample).length} of them the files' own samples`);
     const off = laid.filter((l) => Math.abs((right(l.plate) - right(l.room)) - (l.room.x - l.plate.x)) > SUM_PX
-      || (air(l) < l.caps - GRID - SUM && !(air(l) >= (NEAR[PART]?.[l.shape] ?? Number.NaN) - SUM && l.count(fullRoom(l)) > l.lines)))
+      || (air(l) < l.caps - GRID - SUM && !(air(l) >= (NEAR[PART]?.[l.shape] ?? Number.NaN) - SUM && (l.count(fullRoom(l)) > l.lines
+        // The air goes first (LR496.md (4), P2C-194 (e): "The air goes first; a line is added only where that does not mend it"): on no more lines, where the full room parts a name after its hyphen and the room drawn does not.
+        || (l.count(fullRoom(l)) === l.lines && l.parts(fullRoom(l)) && !l.parts(l.room.width / l.unit))))))
       .map((l) => `${l.file} ${l.name}: the stud's end ${px(air(l))} from the words for a capital of ${px(l.caps)}, on ${l.lines} lines for ${l.count(fullRoom(l))} with that air; the room ${px((l.room.x - l.plate.x) / l.unit)} and ${px((right(l.plate) - right(l.room)) / l.unit)} from the plate's ends`);
     expect(few(off)).toEqual(few([]));
   }, AWAY_MS);

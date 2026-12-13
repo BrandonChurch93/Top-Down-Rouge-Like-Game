@@ -136,6 +136,13 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
   /** By container: whether a word of it is hidden by a thing drawn over it (what is left is then not the whole of what it carries). */
   const hidden = new Set();
   const lose = (cont, t, under = false) => { if (cont !== null) { lost.set(cont[0], [...(lost.get(cont[0]) ?? []), t.rect]); if (under) hidden.add(cont[0]); } };
+  // THE THINGS THAT CARRY A WORD OF THEIR OWN: for every word, the last thing drawn before it that holds the middle of its room (a tooltip's plate under
+  // the tooltip's word), as the measure in the page takes the thing a word stands on (tests/ui/words-middle-inpage.js).
+  const carriers = new Set();
+  items.forEach((w, i) => {
+    if (w.kind !== 'text' || (w.alpha ?? 1) <= 0) return;
+    for (let q = i - 1; q >= 0; q -= 1) if (seen(items[q]) && holds(items[q].rect, w.rect.x + w.rect.width / HALF, w.rect.y + w.rect.height / HALF)) { carriers.add(q); break; }
+  });
   for (const k of inks) {
     const n = k.n; const t = items[n]; const tr = t.rect;
     now = false;
@@ -169,6 +176,15 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     const covers = items.slice(n + 1).filter((c) => seen(c) && area(c.rect) >= base && (holds(c.rect, mx, my) || meets(c.rect, ir)));
     const shade = (c) => !c.piece && (c.fill?.alpha ?? 0) * (c.alpha ?? 1) < 1 && within(tr, c.rect);
     if (covers.some((c) => !shade(c))) { lose(cont, t, true); count('under a thing drawn over them'); continue; }
+    // A SMALLER THING DRAWN AFTER THE WORD THAT CARRIES A WORD OF ITS OWN (a tooltip over the row it tells of; floor reader 9's measure of Dec 10, 2026: the
+    // row "Save status" of Settings' Save read 6.8 px low on the sideways phone as the road shows it, by the ink of the tip "Save code copied." inside the
+    // row's room): it is no part of the word's plate. Where it meets the word's ink as read, or the ink ends at its edge, the ink is not the word's alone or
+    // the word is hidden in part: set aside. Clear of the ink, in the word's room alone, it hides nothing (the measure leaves the later word's ink out).
+    // A thing as large as the word's container or larger is the clause above's, by its own measure (it holds the word's middle or meets its ink), not this one's.
+    if (k.ink) {
+      const near = { x: ir.x - ONE_PX, y: ir.y - ONE_PX, width: ir.width + HALF * ONE_PX, height: ir.height + HALF * ONE_PX };
+      if ([...carriers].some((q) => q > n && area(items[q].rect) < base && !shade(items[q]) && meets(items[q].rect, near))) { lose(cont, t, true); count('under a thing drawn over them'); continue; }
+    }
     // What is drawn after a shade lies on the shade, not on the word's container: where it meets the word's ink the word is hidden in part, and set aside.
     const shaded = covers.length > 0 ? items.indexOf(covers[0]) : -1;
     now = shaded >= 0;

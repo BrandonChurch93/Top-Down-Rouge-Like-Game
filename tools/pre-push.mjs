@@ -24,6 +24,8 @@
 //   node tools/pre-push.mjs --data-moves         the same, for a round that means to move the data set: a
 //                                                moved data set is then said and let by, and the last line
 //                                                prints the word
+//   node tools/pre-push.mjs --trailers           the trailers alone, no ride: seconds, for the moment
+//                                                before a push
 //
 // WHAT IT DOES: it rides each folder in a run of its own, one after the other, by the runner of the tests,
 // niced, with the runner's own print passed through, and reads each run's report by name. A red folder does
@@ -34,6 +36,13 @@
 // refused and why; the host (free disk, what rode beside); and PASS or REFUSED as its last line, a REFUSED
 // of several folders naming each folder that refused. Before the host's line it says the data set, EQUAL or
 // MOVED, and a guard that rode over a minute is named as no guard (said, not refused).
+//
+// THE TRAILERS (row O2899; the lead's ruling by mail, Dec 10, 2026, 9:58 PM MT, tb194 (4): "the trailer
+// check is typed against the full sha of main, read from GitHub by its one ref, and the line of the step
+// before a push is yours to build"): the call with no folder named also reads main from the remote by its
+// one ref and holds every commit of the head over that sha to rule 3, the trailer once and as the last
+// line (tools/lib/trailers.mjs). It says one line of it after the data set. The check as it was typed by
+// hand, `git log origin/main..HEAD`, read a ref that a seat which fetches main by its full sha never moves.
 //
 // WHAT IT LEAVES (the lead's yes by mail, Dec 7, 2026, 5:23 AM MT: "build-same out of the quick check into
 // the step after a push: YES if the whole npm test still rides it"): the files of PRE_PUSH.left are not
@@ -47,6 +56,8 @@
 //   - a folder named holds no test file, or the list of the guards is not read or names a file that does
 //     not stand (no run is started then);
 //   - the data set moved under a stored ride and `--data-moves` was not given, or the data set was not read;
+//   - a commit of the head over main does not end with the trailer once, or main or the commits were not
+//     read (the remote did not answer, or this clone does not hold the main it names);
 //   - a test that did not run says in its own words that this host could not ride it (the lead's ruling of
 //     Dec 6, 2026, 3:48 AM MT: "an unfit host never turns a step green"; tools/lib/gate-host.mjs).
 // It pushes nothing, writes nothing in the repo and changes no file: the push is its caller's.
@@ -55,9 +66,11 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { AS_MARKED_ENDING, asMarkedPathOf } from './lib/as-marked-reporter.mjs';
 import { boundOf, hostOf, NOT_MEASURED, redsOf } from './lib/gate-host.mjs';
 import { testsOf } from './lib/gate2.mjs';
+import { readTrailers } from './lib/trailers.mjs';
 
 /**
  * The folders the step rides where none is named, in their order (`folder` is the first, the tools' own),
@@ -80,18 +93,48 @@ export const PRE_PUSH = {
    * `why` the case. A row is a file under tests/ still: the whole run of the tests rides it.
    */
   left: [
-    { file: 'tests/tools/build-same.test.ts', reads: 'build', why: 'one test that bundles the site twice, 40.9 s of the 73 s of tests/tools (MEASURED on b83a273d); only what the bundle takes in can move it' },
+    { file: 'tests/tools/build-same.test.ts', reads: 'build', why: 'the tests that bundle the site (twice for a linked node_modules; twice more for a caller that carries NODE_ENV, row O2896), 40.9 s of the 73 s of tests/tools when it was the first alone (MEASURED on b83a273d); only what the bundle takes in can move it' },
   ],
+  /**
+   * The tests that failed as marked (`it.fails`): the reporter that lists them, from the repo's root, how its
+   * list ends after the path of the report by name, and how many of them a line names before it says "and N
+   * more". A working value of this tool; no number of the game.
+   */
+  asMarked: { reporter: 'tools/lib/as-marked-reporter.mjs', ending: AS_MARKED_ENDING, named: 3 },
   /** Where the head names its data set, the folders of the stored rides, and the word that lets a move by. */
   manifest: 'src/data/MANIFEST.json',
   stored: ['replays', 'judged'],
   moves: '--data-moves',
+  /** The word that reads the trailers alone (row O2899). */
+  trailers: '--trailers',
 };
 
 /** What a guard reads: the words a row of the kept list may say. */
 export const READS = ['tree', 'record', 'register', 'stored rides', 'build'];
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/** The reporter of the tests failed as marked, by its whole path: the runner takes a reporter of a file so. */
+const AS_MARKED_REPORTER = fileURLToPath(new URL(`../${PRE_PUSH.asMarked.reporter}`, import.meta.url));
+
+/**
+ * The tests of a run that failed as marked, read from the list the reporter wrote beside the report by
+ * name: each with its file from the repo's root and its titles. Where the list is not read `asMarked` is
+ * null and `asMarkedFault` says why. Nothing is run.
+ * @param {string} reportPath @param {string} root
+ * @returns {{ asMarked: { file: string, titles: string[] }[] | null, asMarkedFault: string | null }}
+ */
+export function asMarkedOf(reportPath, root) {
+  const path = asMarkedPathOf(reportPath);
+  const front = root.endsWith('/') ? root : `${root}/`;
+  try {
+    const rows = JSON.parse(readFileSync(path, 'utf8')).asMarked;
+    if (!Array.isArray(rows) || !rows.every((r) => typeof r?.file === 'string' && Array.isArray(r?.titles))) return { asMarked: null, asMarkedFault: `the list ${path} holds no list of tests` };
+    return { asMarked: rows.map((r) => ({ file: r.file.startsWith(front) ? r.file.slice(front.length) : r.file, titles: r.titles.map(String) })), asMarkedFault: null };
+  } catch (e) {
+    return { asMarked: null, asMarkedFault: `the list ${path}: ${e instanceof Error ? e.message.split('\n')[0] : String(e)}` };
+  }
+}
 
 /**
  * The line the step rides: the runner of the tests over one folder, niced, with its own print and a report
@@ -105,7 +148,7 @@ export function commandOf(folder, reportPath, files, left) {
   const without = (left ?? []).flatMap((file) => ['--exclude', file]);
   return {
     program: 'nice',
-    args: ['npx', 'vitest', 'run', ...over, ...without, '--reporter=default', '--reporter=json', `--outputFile.json=${reportPath}`],
+    args: ['npx', 'vitest', 'run', ...over, ...without, '--reporter=default', '--reporter=json', `--outputFile.json=${reportPath}`, `--reporter=${AS_MARKED_REPORTER}`],
     words: `nice npx vitest run ${[...over, ...without].join(' ')}`,
   };
 }
@@ -145,11 +188,18 @@ export function testFilesOf(root, folder) {
  * step also refuses where the report was not read, holds no test, or lacks a test file that stands under
  * the folder, so that a green line is never said of tests that did not ride. Easy to undo: the three
  * refusals so marked below.
- * @param {{ folder: string, files?: string[], left?: string[], code: number | null, report: any, root: string, onDisk: string[], fault?: string | null }} m
+ * The tests that failed as marked (`it.fails`; the report by name calls them passed) are counted apart from
+ * the passed and named, where the caller gives them (`asMarkedOf`): the first line then holds their count
+ * between the passed and the failed, and a line of its own names them. Where none failed as marked the lines
+ * read to the letter as they did; where the caller says the list was not read (null), a line says so and
+ * they stand among the passed. Neither line refuses anything.
+ * @param {{ folder: string, files?: string[], left?: string[], code: number | null, report: any, root: string, onDisk: string[], fault?: string | null, asMarked?: { file: string, titles: string[] }[] | null, asMarkedFault?: string | null }} m
  *   `left` the files of the folder the run was without (leftOf): named in a line, and not held against it;
+ *   `asMarked` the tests that failed as marked, their files from the repo's root (not given: not asked);
  *   `files` the files the run was over where it was not a folder's (the guards); `code` the runner's exit code (null: it did not start or was killed); `report` its parsed JSON report or
  *   null; `onDisk` the test files under the folder; `fault` what kept the run or its report from being read
- * @returns {{ ok: boolean, counts: { files: number, filesFailed: number, tests: number, passed: number, failed: number, skipped: number, todo: number } | null, lines: string[] }}
+ * @returns {{ ok: boolean, counts: { files: number, filesFailed: number, tests: number, passed: number, failed: number, skipped: number, todo: number } | null, lines: string[], asMarked?: { file: string, titles: string[] }[] | null }}
+ *   `asMarked` those of the list that the report holds as passed, in the report's order (null: not read)
  */
 export function verdictOf(m) {
   const left = m.left ?? [];
@@ -160,22 +210,35 @@ export function verdictOf(m) {
     return { ok: false, counts: null, lines: [`${head}; no report by name`, `REFUSED: no report of the tests was read${m.fault ? ` (${m.fault})` : ''}: no push`] };
   }
   const tests = testsOf(m.report, m.root);
+  // A test of the list counts apart only where the report holds it as passed: by its file and its titles.
+  const keyOf = (t) => JSON.stringify([t.file, t.titles]);
+  const listed = new Set((m.asMarked ?? []).map(keyOf));
+  const marked = tests.filter((t) => t.status === 'passed' && listed.has(keyOf(t))).map((t) => ({ file: t.file, titles: t.titles }));
+  const asMarked = m.asMarked === undefined ? undefined : m.asMarked === null ? null : marked;
+  const said = m.folder.replace(/\/+$/, '');
   const files = m.report.testResults;
   const of = (status) => tests.filter((t) => t.status === status).length;
   const counts = {
     files: files.length,
     filesFailed: files.filter((f) => f.status === 'failed').length,
     tests: tests.length,
-    passed: of('passed'),
+    passed: of('passed') - marked.length,
     failed: of('failed'),
     skipped: 0,
     todo: of('todo'),
   };
-  counts.skipped = counts.tests - counts.passed - counts.failed - counts.todo;
+  counts.skipped = counts.tests - counts.passed - marked.length - counts.failed - counts.todo;
   const lines = [
     `${head}; ${plural(counts.files, 'file')} (${counts.files - counts.filesFailed} passed, ${counts.filesFailed} failed); ` +
-      `${plural(counts.tests, 'test')}: ${counts.passed} passed, ${counts.failed} failed, ${counts.skipped} skipped, ${counts.todo} todo`,
+      `${plural(counts.tests, 'test')}: ${counts.passed} passed, ${marked.length > 0 ? `${marked.length} failed as marked (it.fails), ` : ''}${counts.failed} failed, ${counts.skipped} skipped, ${counts.todo} todo`,
   ];
+  if (marked.length > 0) {
+    const names = marked.slice(0, PRE_PUSH.asMarked.named).map((t) => `${t.file} > ${t.titles.join(' > ')}`);
+    lines.push(`${said}: ${plural(marked.length, 'test')} failed as marked (it.fails), counted apart from the passed: ` +
+      `${names.join('; ')}${marked.length > names.length ? ` and ${marked.length - names.length} more` : ''}`);
+  } else if (asMarked === null) {
+    lines.push(`${said}: the tests that failed as marked (it.fails) were NOT READ apart${m.asMarkedFault ? ` (${m.asMarkedFault})` : ''}: they stand among the passed`);
+  }
   if (left.length > 0) {
     lines.push(`${m.folder}: ${plural(left.length, 'test file')} left to the step after a push, not ridden here (${left.join(', ')}): ` +
       `node tools/after-push.mjs <main> --ride rides ${left.length === 1 ? 'it' : 'them'}`);
@@ -193,7 +256,7 @@ export function verdictOf(m) {
   const front = m.root.endsWith('/') ? m.root : `${m.root}/`;
   const rode = new Set(files.map((f) => (String(f.name).startsWith(front) ? String(f.name).slice(front.length) : String(f.name))));
   const lacking = (m.onDisk ?? []).filter((f) => !rode.has(f) && !left.includes(f));
-  const refuse = (words) => { lines.push(`REFUSED: ${words}`); return { ok: false, counts, lines }; };
+  const refuse = (words) => { lines.push(`REFUSED: ${words}`); return { ok: false, counts, lines, ...(asMarked === undefined ? {} : { asMarked }) }; };
   if (reds.length > 0) return refuse(`${plural(reds.length, 'red')} in ${line}, exit code ${m.code ?? 'none'}: no push`);
   if (m.code !== 0) return refuse(`the run ended with exit code ${m.code ?? 'none'} and its report names no red${m.fault ? ` (${m.fault})` : ''}: read its print; no push`);
   // (a refusal of the reading marked above this function)
@@ -202,7 +265,7 @@ export function verdictOf(m) {
   if (lacking.length > 0) return refuse(`${plural(lacking.length, 'test file')} of ${m.folder} did not ride (${lacking.join(', ')}): no push`);
   if (bound.state === NOT_MEASURED) return refuse(`${NOT_MEASURED}: a test that did not run says this host could not ride it, which is no pass: no push`);
   lines.push('PASS: the push may go');
-  return { ok: true, counts, lines };
+  return { ok: true, counts, lines, ...(asMarked === undefined ? {} : { asMarked }) };
 }
 
 /**
@@ -322,16 +385,20 @@ export function dataLineOf(d) {
 }
 
 /**
- * The words after the script's name: folders of tests, and the one word that lets a moved data set by.
- * @param {string[]} argv @returns {{ folders: string[], moves: boolean, fault: string | null }}
+ * The words after the script's name: folders of tests, the word that lets a moved data set by, and the
+ * word that reads the trailers alone (it stands alone: no folder and no other word beside it).
+ * @param {string[]} argv @returns {{ folders: string[], moves: boolean, trailers: boolean, fault: string | null }}
  */
 export function wordsOf(argv) {
-  const dashed = argv.filter((word) => word.startsWith('-') && word !== PRE_PUSH.moves);
+  const dashed = argv.filter((word) => word.startsWith('-') && word !== PRE_PUSH.moves && word !== PRE_PUSH.trailers);
   const folders = [...new Set(argv.filter((word) => !word.startsWith('-')).map((word) => word.replace(/\/+$/, '')))];
+  const trailers = argv.includes(PRE_PUSH.trailers);
   const fault = dashed.length > 0
-    ? `the step takes folders of tests named from the repo's root and the one word ${PRE_PUSH.moves} (node tools/pre-push.mjs [${PRE_PUSH.moves}] [folder ...]), not ${dashed.join(' ')}`
-    : null;
-  return { folders, moves: argv.includes(PRE_PUSH.moves), fault };
+    ? `the step takes folders of tests named from the repo's root and the words ${PRE_PUSH.moves} and ${PRE_PUSH.trailers} (node tools/pre-push.mjs [${PRE_PUSH.moves}] [folder ...], or node tools/pre-push.mjs ${PRE_PUSH.trailers}), not ${dashed.join(' ')}`
+    : trailers && argv.length > 1
+      ? `${PRE_PUSH.trailers} reads the trailers alone (node tools/pre-push.mjs ${PRE_PUSH.trailers}), with no folder and no other word`
+      : null;
+  return { folders, moves: argv.includes(PRE_PUSH.moves), trailers, fault };
 }
 
 /**
@@ -343,13 +410,16 @@ export function wordsOf(argv) {
  * nothing is no leave to push. Easy to undo: the line of 'NOT READ' below.
  * @param {{ ok: boolean, lines: string[] }} joined what `joinedOf` gave
  * @param {{ state: string, rides: number, words?: string }} data what `dataLineOf` gave @param {boolean} moves
+ * @param {{ ok: boolean, reason: string | null }} [trailers] what `readTrailers` gave, where the call read
+ *   them (the call with no folder named); a call that names its folders gives none
  * @returns {{ ok: boolean, last: string }}
  */
-export function closingOf(joined, data, moves) {
+export function closingOf(joined, data, moves, trailers) {
   const reasons = [];
   if (!joined.ok) reasons.push((joined.lines.at(-1) ?? '').replace(/^REFUSED: /, '').replace(/: no push$/, ''));
   if (data.state === 'NOT READ') reasons.push('the data set was not read');
   if (data.state === 'MOVED' && !moves) reasons.push(`the data set moved under ${plural(data.rides, 'stored ride')} (${PRE_PUSH.moves} lets by a round that means it)`);
+  if (trailers && !trailers.ok) reasons.push(trailers.reason ?? 'the trailers were not read');
   if (reasons.length > 0) return { ok: false, last: `REFUSED: ${reasons.join('; ')}: no push` };
   return {
     ok: true,
@@ -397,6 +467,19 @@ export async function main(argv) {
   if (asked.fault) {
     say(`REFUSED: ${asked.fault}: no push`);
     return 1;
+  }
+  /** Git in the repo, with its status and both prints: what the reader of the trailers is handed. */
+  const gitRun = (args, env = {}) => {
+    const r = spawnSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, ...env } });
+    return { status: r.status, stdout: r.stdout ?? '', stderr: r.stderr ?? (r.error ? r.error.message : '') };
+  };
+  if (asked.trailers) {
+    const head = gitRun(['rev-parse', 'HEAD']);
+    const read = readTrailers(gitRun);
+    say(`${hourOf(new Date())}, on ${head.status === 0 ? head.stdout.trim() : 'a head NOT READ'}: the trailers alone, no ride`);
+    say(read.line);
+    say(read.ok ? 'PASS: every commit of the head over main ends with the trailer once (the trailers alone: no test rode)' : `REFUSED: ${read.reason}: no push`);
+    return read.ok ? 0 : 1;
   }
   // PICK (the lead's ruling by mail of Dec 6, 2026, 6:34 PM MT, "the guards as a third run", does not say
   // whether a call that names its folders rides them): the guards ride on the call with no folder named,
@@ -453,19 +536,25 @@ export async function main(argv) {
     } catch (e) {
       fault ??= `the report ${reportPath}: ${e instanceof Error ? e.message : String(e)}`;
     }
-    return { folder, seconds, verdict: (files ? guardsVerdictOf : verdictOf)({ folder, files, left, code: r.status, report, root, onDisk, fault }) };
+    return { folder, seconds, verdict: (files ? guardsVerdictOf : verdictOf)({ folder, files, left, code: r.status, report, root, onDisk, fault, ...asMarkedOf(reportPath, root) }) };
   });
   const ended = new Date();
   rmSync(dir, { recursive: true, force: true });
   const joined = joinedOf(rides);
   const data = dataLineOf(dataSetOf(root));
-  const closing = closingOf(joined, data, asked.moves);
+  // PICK (tb194 (4) names the line of the step; it does not say on which call): the trailers are read on
+  // the call with no folder named, the one made before a push, after its rides so that the main named is
+  // the remote's at the end; a call with folders named reads none (its rides are a builder's own, and a
+  // test starts it so) and says so in a line. Easy to undo: read them on every call.
+  const trailers = whole ? readTrailers(gitRun) : undefined;
+  const closing = closingOf(joined, data, asked.moves, trailers);
   say(`began ${hourOf(began)}, ended ${hourOf(ended)} (${Math.round((ended.getTime() - began.getTime()) / 1000)} s), on ${sha}` +
     `${changed === null ? ', the working tree NOT READ' : changed === 0 ? ', the working tree clean' : `, with ${plural(changed, 'path')} of the working tree changed or new: the run is of this tree, not of the head alone`}`);
   for (const l of joined.lines.slice(0, -1)) say(l);
   if (whole && guards.length === 0) say(`${PRE_PUSH.guardsName}: ${PRE_PUSH.guards} holds no row: none ridden`);
   if (!whole) say(`a ride of the folders named: the guards of ${PRE_PUSH.guards} are not ridden`);
   say(data.words);
+  say(trailers ? trailers.line : `a ride of the folders named: the trailers are not read (node tools/pre-push.mjs ${PRE_PUSH.trailers} reads them alone)`);
   const beside = !host.beside
     ? 'what rode beside was NOT READ'
     : host.beside.length === 0

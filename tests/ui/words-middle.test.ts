@@ -225,6 +225,38 @@ describe('the verdict of a word on its container', () => {
   }, LIMIT_MS);
 });
 
+// A TOOLTIP OVER A ROW (floor reader 9's measure of Dec 10, 2026, 10:35 AM MT, Settings' Save with "Save code copied." shown, the sideways phone as the
+// road shows it: the row "Save status" read 6.8 px low with its words in the middle; the ink the measure took for the row's was the tip's own word, inside
+// the row's room). A thing drawn after a word that carries a word of its own is no part of the word's plate, however small: where it meets the word's ink
+// as read, that ink is not the word's alone, or the word is hidden in part.
+describe('the verdict of a word under a smaller thing drawn after it that carries a word of its own', () => {
+  const plate = piece(PLATE, BOX);
+  const abc = word('ABC', MIDDLE - BODY / 2, MIDDLE + BODY / 2);
+  /** A tip: a thing smaller than the plate, drawn after the plate's word, and its own word in its middle. */
+  const tip = (x: number) => {
+    const box = { x, y: MIDDLE, width: 80, height: 40 };
+    return [piece(PLATE, box), word('TIP', box.y + box.height / 2 - BODY / 2, box.y + box.height / 2 + BODY / 2, 0, box.x + 10, box.width - 20)] as const;
+  };
+  it('a word whose ink a thing drawn after it meets, where that thing carries a word of its own, is set aside as under a thing drawn over it, though the thing is smaller than its container', () => {
+    const { rows, aside } = rowsOf([plate, abc, ...tip(abc.ink.ink[0]! + 40)]);
+    expect(rows.filter((r) => r.text === 'ABC' && r.judged)).toEqual([]);
+    expect(aside['under a thing drawn over them']).toBe(1);
+  }, LIMIT_MS);
+  it('the same thing clear of the word\'s ink, in its room alone, leaves the word judged as any other', () => {
+    const { rows, aside } = rowsOf([plate, abc, ...tip(abc.ink.ink[2]! + 2)]);
+    expect(rows.filter((r) => r.text === 'ABC' && r.judged).map((r) => r.off)).toEqual([false]);
+    expect(aside['under a thing drawn over them'] ?? 0).toBe(0);
+  }, LIMIT_MS);
+  it('a smaller thing over the word\'s ink that carries no word of its own (a picture of the plate) leaves the word judged', () => {
+    const { rows } = rowsOf([plate, abc, piece(PICTURE, { x: abc.ink.ink[0]! + 40, y: MIDDLE, width: 80, height: 40 })]);
+    expect(rows.filter((r) => r.text === 'ABC' && r.judged).length).toBe(1);
+  }, LIMIT_MS);
+  it('a word that ends at the edge of such a thing is set aside too: what is read of it may not be the whole', () => {
+    const { rows } = rowsOf([plate, abc, ...tip(abc.ink.ink[2]!)]);
+    expect(rows.filter((r) => r.text === 'ABC' && r.judged)).toEqual([]);
+  }, LIMIT_MS);
+});
+
 // A CONTAINER WHOSE OWN END IS HIDDEN (the keeper's row O2522, found by the second screens helper with this check: on the upright phone the price of the
 // selected row behind a prompt read 5 px low where the prompt's frame lies over the row's foot, and 0 on the look whose prompt ends clear of the row;
 // the same row box, the same ink). A word read by the paint alone, in the room a picture leaves, was read to the thing that hides the face's end.

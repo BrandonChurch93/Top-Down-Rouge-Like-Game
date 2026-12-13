@@ -165,10 +165,22 @@ function play(role: RoleName, land: number, strong: boolean, codes: string[]): P
 interface Row { role: RoleName; land: number; card: BossAttackCard; laid: Map<string, Laid> }
 const ROWS: Row[] = [];
 
-/** The shape a hazard has for each of the plan's terms of a mark (the contract's shapes, types.ts). */
+/**
+ * The shape a hazard has for each of the plan's terms of a mark (the contract's shapes, types.ts). A lane is
+ * its card's rectangle, the contract's box (role.ts, bandOn; the keeper's row O783); a Bolt line is the path
+ * its shot's disc sweeps, round at its ends, a capsule (role.ts, boltOn).
+ */
 const SHAPE_OF: Record<string, string> = {
-  'Bolt line': 'capsule', 'Charge lane': 'capsule', 'Stampede lane': 'capsule', 'Landing ring': 'circle', 'Shockwave ring': 'ring', Cone: 'sector',
+  'Bolt line': 'capsule', 'Charge lane': 'box', 'Stampede lane': 'box', 'Landing ring': 'circle', 'Shockwave ring': 'ring', Cone: 'sector',
 };
+/**
+ * The one card whose lane is no box yet: the Warlord's Muster Line (W4). Its sides and its rows are a strip
+ * cut by the round wall, "a shape the contract's keeper has not given", told and laid as a capsule by the
+ * lead's ruling of Dec 8, 2026, 6:12 AM MT (warlord.ts, sidesOf and the row's band: a STAND-IN of its own,
+ * not `bandOn`). It is named here so that no other card's lane may be a capsule unseen.
+ */
+const SHAPE_OF_CARD: Record<string, Record<string, string>> = { W4: { 'Stampede lane': 'capsule' } };
+const shapeOf = (code: string, mark: string): string | undefined => SHAPE_OF_CARD[code]?.[mark] ?? SHAPE_OF[mark];
 
 /**
  * The rows of pipeline/GROUND-MARKS.tsv that are this file's to play, as the mapper laid them (its word of
@@ -219,7 +231,7 @@ describe('M9: every card of the Marksman, the Bombardier, the Skylord, the Warlo
             expect(got!.marks, `${code} ${a.name}: a mark`).toBeGreaterThan(0);
             expect(got!.before, `${code} ${a.name}: before the hit`).toBe(true);
             // Each mark the line names lies there in its shape, and no other.
-            expect([...got!.kinds].sort(), `${code} ${a.name}: ${named.join(', ')}`).toEqual([...new Set(named.map((m) => SHAPE_OF[m]))].sort());
+            expect([...got!.kinds].sort(), `${code} ${a.name}: ${named.join(', ')}`).toEqual([...new Set(named.map((m) => shapeOf(code, m)))].sort());
           } else {
             expect(got!.marks, `${code} ${a.name}: no mark`).toBe(0);
           }

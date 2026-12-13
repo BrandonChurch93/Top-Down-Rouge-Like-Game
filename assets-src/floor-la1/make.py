@@ -236,7 +236,10 @@ def build():
     assert firm.shape == soft.shape and sharpen.repeats(soft, step['blur_px'], step['times']), 'the sharpened tile does not repeat as the tile did'
     sharp_read = {'base': {'fine_step': {'before': round(sharpen.fine_step(soft), 3), 'after': round(sharpen.fine_step(firm), 3)},
                            'mean_rgb': {'before': [round(float(v), 2) for v in soft.reshape(-1, 3).mean(0)], 'after': [round(float(v), 2) for v in firm.reshape(-1, 3).mean(0)]},
-                           'px_that_differ': int((firm != soft).any(-1).sum()), 'repeats_by_itself': True}}
+                           'px_that_differ': int((firm != soft).any(-1).sum()), 'repeats_by_itself': True,
+                           # the dark side of the step is bounded (sharpen.py, O2763): read back from the two pictures, and 0 or no tile is written
+                           'px_darker_than_the_plain_round_them': sharpen.darker_than_plain(soft, firm)}}
+    assert sharp_read['base']['px_darker_than_the_plain_round_them'] == 0, 'the sharpened tile holds px darker than the plain tile round them'
     base = Image.fromarray(firm, 'RGB')
     files['base.png'] = png_bytes(base)
     tile_l = base.width / px_per_l
@@ -316,7 +319,9 @@ def build():
         firm = sharpen.wear_sharpened(soft, step['blur_px'], step['times'])
         assert firm.shape == soft.shape and (firm[..., 3] == soft[..., 3]).all(), (name, 'the see-through part of the wear was touched')
         sharp_read[name] = {'fine_step': {'before': round(sharpen.fine_step(soft), 3), 'after': round(sharpen.fine_step(firm), 3)}, 'see_through_part_equal_to_the_byte': True,
-                            'px_seen': int((soft[..., 3] > 0).sum()), 'px_seen_whose_colour_differs': int(((firm[..., :3] != soft[..., :3]).any(-1) & (soft[..., 3] > 0)).sum())}
+                            'px_seen': int((soft[..., 3] > 0).sum()), 'px_seen_whose_colour_differs': int(((firm[..., :3] != soft[..., :3]).any(-1) & (soft[..., 3] > 0)).sum()),
+                            'px_darker_than_the_plain_round_them': sharpen.darker_than_plain(soft[..., :3], firm[..., :3], 'nearest', soft[..., 3] > 0)}
+        assert sharp_read[name]['px_darker_than_the_plain_round_them'] == 0, (name, 'the sharpened piece holds px darker than the plain piece round them')
         out = Image.fromarray(firm, 'RGBA'); came[name] = 'original/floor_earth_t7.png'
         files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
     for name in sorted(n for n in sizes if n != 'base'):
@@ -362,7 +367,9 @@ def build():
         'base_join': {'overlap_px': BASE_OVERLAP_PX, 'cols': join_cols, 'rows': join_rows},
         # The step of sharpening (sharpen.py): which step, what it lies on (the tile; the colour of the five pieces of wear) and what was read of each
         # before and after it. A WORKING LOOK UNDER THE GUARD (the lead, Dec 9, 2026, 4:37 PM MT), not approved. tests/world/floors/sharp.test.ts reads the files.
-        'sharp': {'by': 'assets-src/floor-la1/sharpen.py', 'step': sharpen.IN_USE, 'blur_px': step['blur_px'], 'times': step['times'], 'on': sorted(sharp_read), 'read': sharp_read},
+        'sharp': {'by': 'assets-src/floor-la1/sharpen.py', 'step': sharpen.IN_USE, 'blur_px': step['blur_px'], 'times': step['times'], 'on': sorted(sharp_read), 'read': sharp_read,
+                  # O2763, Dec 10, 2026: no px darker than the darkest px of the plain picture `reach_px` round it (sharpen.py, dark_bound); tests/world/floors/sharp-dark-side.test.ts
+                  'dark_side': 'bounded', 'dark_reach_px': sharpen.REACH_PX},
     }
     out = {os.path.join(HERE, n): b for n, b in files.items()}
     out[os.path.join(HERE, 'part.json')] = (json.dumps(part, indent=2) + '\n').encode()

@@ -10,7 +10,7 @@
 // prompt by writing the contract's own overlay; `case=resort` moves the wave clock to the last resort's hour.
 //
 //   DIST=/dev/shm/staged SHOWCASE_BROWSER=/opt/pplx-chromium/chrome node tests/world/sheets/dev/staged-probe.mjs \
-//     window=<wide|phoneUpright|ipad|phoneSideways> case=<pause|prompt|hand|chest|retry|resort> [switch=on|off] [line=on|off] [leave=all|one] [rest=page|always] [runs=1] [json=FILE] [strip=DIR]
+//     window=<wide|phoneUpright|ipad|phoneSideways> case=<pause|prompt|hand|chest|retry|resort> [again=N] [switch=on|off] [line=on|off] [leave=all|one] [rest=page|always] [runs=1] [json=FILE] [strip=DIR]
 //
 //   case=pause    the Pause is raised by Escape. (The door does no work under the Pause since the lead's ruling of
 //                 Dec 8, 2026, 12:30 AM MT: this case now waits for a turn that does not come.) Then Escape again.
@@ -31,6 +31,12 @@
 //                 then the lord's fight is waited for and the pictures about its first step are read.
 //   rest=page     under a hand or the Treasure show the sending waits for the page's word that the screen rests
 //                 (the hand's input opened, the show past its reveal); rest=always: sent as soon as decoded.
+//   again=N       THE PLAYED ORDER BEFORE THE TURN: after its first step the level is begun again N times by
+//                 `game.startRun` (the route of Retry: the page enters the door again with the new ride's state
+//                 and no leave, src/app/world.ts `renew`). An enter that brings nothing: the order in which the
+//                 word "due at once" stood through the ride (the cure of Dec 11, 2026, src/world/index.ts `tendStage`).
+//   SINCE Dec 11, 2026 the dev build puts in none of the app's lines (they stand in src/app themselves), so
+//   `line=off` and `rest=always` steer nothing any more: the page's own lines are what is measured.
 // MEASURED in the page by performance.now(), a stamp a picture (a requestAnimationFrame loop of the probe's
 // own) with the rules' tick, the Pause, the screen, what stands and what is owed to the card at it: THE LONGEST
 // PICTURE of each part, and WHETHER THE GAME'S OWN PAUSE WAS RAISED (the 0.50 s stall rule, src/app/core.ts
@@ -52,6 +58,8 @@ const SWITCH = arg('switch', 'on');
 const LINE = arg('line', 'on');
 const LEAVE = arg('leave', 'all');
 const RUNS = Number(arg('runs', '1'));
+/** `again=N`: the level is begun again N times before the turn (the played order of a Retry: entered again, no leave). */
+const AGAIN = Number(arg('again', '0'));
 const OUT = arg('json');
 /** `strip=DIR`: pictures of the page are taken all through the screen and written there with their stamps (a strip across the long picture is laid from them). */
 const STRIP = arg('strip');
@@ -163,6 +171,11 @@ try {
     if (begun.fault || begun.plan === null) { console.log(`staged-probe: run ${run}: ${JSON.stringify(begun).slice(0, 400)}; faults ${JSON.stringify(faults)}`); await context.close(); continue; }
     const loadFiles = asked.length, loadBytes = asked.reduce((n, a) => n + a.bytes, 0);
     const row = { window: WINDOW, case: CASE, switch: sw, run, hand: 'fightsDone written by the probe', loadMs: r1(begun.ms), loadFiles, loadBytes, atStart: { lateStandsKept: begun.late, earlyStandsKept: begun.early, resortAt: begun.plan.resortAt, dueAt: begun.plan.dueAt } };
+    if (AGAIN > 0) {
+      row.again = [];
+      for (let i = 0; i < AGAIN; i += 1) { await page.waitForTimeout(1500); const a = await begin(); row.again.push(a.fault ? { fault: a.fault } : { toFirstStepMs: r1(a.ms), tick: a.tick }); }
+      row.hand += `; the level begun again ${AGAIN} time(s) by game.startRun before the turn (the route of Retry)`;
+    }
     await page.waitForTimeout(SETTLE_MS);
     const over = () => page.evaluate(() => { const st = window.game.core.state(); const p = window.__staged.plan('la1'); for (let i = 0; i < p.last; i += 1) if (!st.fightsDone.includes(i)) st.fightsDone.push(i); return [...st.fightsDone]; });
     /** The turn under a screen that stands from `t0`: waited for, then read from the stamps. */
@@ -236,7 +249,8 @@ try {
       row.under = await turn(t0);
       row.underState = await state();
       row.overlayUnder = await page.evaluate(() => { const o = window.game.core.state().run.overlay; return o ? { kind: o.kind, stage: o.stage ?? null } : null; });
-      row.sendings = ((await page.evaluate(() => window.__sent)) ?? []).map((x) => [r1(x[0] - t0), x[1], x[2], x[3], x[4]]);
+      // each sending: [ms after the screen stood, the rules' tick, sheets, a screen stood, the Pause stood, the page's word that the screen rests, the sheets]
+      row.sendings = ((await page.evaluate(() => window.__sent)) ?? []).map((x) => [r1(x[0] - t0), x[1], x[2], x[3], x[4], x[6] ?? null, x[5] ?? '']);
       { const sentAt = row.sendings.length > 0 ? row.sendings[row.sendings.length - 1][0] : null; const g = sentAt === null ? null : row.under.gaps.find((x) => x[0] >= sentAt - 1) ?? null; row.long = g ? { ms: g[1], fromMs: r1(g[0] - g[1]), toMs: g[0] } : null; }
       if (shooting) {
         await page.waitForTimeout(600);
@@ -316,6 +330,7 @@ try {
         row.lord = { hand: 'the wave clock written to 60 ticks before the lord\'s hour', fightStoodAtMs: r1(lord - t2), sheetsStoodSentAtMs: sent ? r1(sent[0] - t2) : null, sentAfterTheHourWasMoved: (((await page.evaluate(() => window.__sent)) ?? []).filter((x) => x[0] > t2)).length, around: part(frames, lord - 200, lord + 1500), state: await state() };
       } else row.lord = { fault: 'the lord\'s fight did not stand in the probe\'s wait', state: await state() };
     }
+    row.log = ((await page.evaluate(() => window.__log)) ?? []).map((x) => [r1(x[0]), ...x.slice(1)]);
     row.faults = faults;
     rows.push(row);
     const brief = { screen: row.screen, rest: row.rest, sending: row.sending, lord: row.lord && { around: row.lord.around, sentAfter: row.lord.sentAfterTheHourWasMoved }, under: row.under && { turned: row.under.turned, turnMs: row.under.turnMs, leftAtMs: row.under.leftAtMs, sentAtMs: row.under.sentAtMs, sentIn: row.under.sentIn, longest: row.under.longest, files: row.under.askedOfServer.length }, sendings: row.sendings, long: row.long, gaps: row.under?.gaps, overlayUnder: row.overlayUnder, strip: row.strip && { shots: row.strip.shots }, closedByKeys: row.closedByKeys, pauseRaisedOver: row.pauseRaisedOver, pauseRaisedAfter: row.pauseRaisedAfter, after: row.after && { longest: row.after.longest, tick: row.after.state.tick, paused: row.after.state.paused, selfPause: row.after.state.selfPause }, retry: row.retry && { line: row.retry.line, toFirstStepMs: row.retry.toFirstStepMs, waited: row.retry.picturesWithTheLandWaitedFor, stoodAt: row.retry.firstStageStoodAndSentAtMs, before: row.retry.beforeFirstStep.longest, after: row.retry.afterFirstStep.longest, pauseRaised: row.retry.pauseRaised, selfPause: row.retry.state.selfPause, files: row.retry.askedOfServer.length, at: row.retry.atFirstStep }, leaving: row.leaving && { way: row.leaving.way, allLeftAtMs: row.leaving.allLeftAtMs, toDecodedMs: row.leaving.toDecodedMs, leavingLongest: row.leaving.leavingPictures.longest, longest: row.leaving.toDecoded.longest, paused: row.leaving.state.paused, files: row.leaving.askedOfServer.length }, lord: row.lord && { fightStoodAtMs: row.lord.fightStoodAtMs, sheetsSentAtMs: row.lord.sheetsSentAtMs, longest: row.lord.around?.longest, askedLate: row.lord.state?.askedLate, fault: row.lord.fault }, faults };

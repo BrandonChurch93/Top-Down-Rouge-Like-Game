@@ -1,0 +1,34 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.owed.test.ts (3 tests | 1 failed) 9684ms
+   ❯ the icons the list names and no row draws (O1755): the list first (3)
+     ✓ has a pick for each icon with no row, and for no other 11ms
+     × is whole by its own script: no layout and no code asks one of them, every asked name has a row, the table is fresh 9669ms
+     ✓ names every one of them in the table, with its pick 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.owed.test.ts > the icons the list names and no row draws (O1755): the list first > is whole by its own script: no layout and no code asks one of them, every asked name has a row, the table is fresh
+AssertionError: FAULT: assets-src/ui-kit/owed/ICONS-OWED.md is not what the tree gives now
+owed icons: 1 faults
+: expected 'owed icons: 1 faults' to be 'owed icons: whole' // Object.is equality
+
+Expected: "owed icons: whole"
+Received: "owed icons: 1 faults"
+
+ ❯ tests/world/kit/ui_kit.owed.test.ts:77:75
+     75|   it('is whole by its own script: no layout and no code asks one of th…
+     76|     const ran = spawnSync('python3', [join(ROOT, SRC, OWED, SCRIPT), '…
+     77|     expect(ran.stdout.trim().split('\n').at(-1), ran.stdout + ran.stde…
+       |                                                                           ^
+     78|     expect(ran.status, ran.stdout + ran.stderr).toBe(0);
+     79|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  12:57:48
+   Duration  9.95s (tests 99%)

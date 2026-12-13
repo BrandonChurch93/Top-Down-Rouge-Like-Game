@@ -5,7 +5,7 @@
 // tests/sound/owed.json holds the lines of the rules that no ride asks for. A line of an `app.` trigger or of a
 // `scene.` trigger is asked for by no ride at all: the rules do not send it. The app's core sends it, by a call
 // of the sitting's count (src/sound/session.ts): `app(move, key)` for a move of the app, `scene(signals)` for
-// what the level's scene hands out (`takeSignals()`). So this file reads the calls.
+// what the level's scene hands out (`takeSignals()`). So this file reads the calls, and the app's own account.
 //
 // THE READ. Every .ts and .tsx file under src/ outside src/sound is read as text (no file of another owner is
 // moved). A call of the app is `.app('<move>')` or `.app('<move>', <key>)`: the move is the trigger's name after
@@ -13,11 +13,25 @@
 // is taken as any key of that move. A call of the scene is `.scene(` with `takeSignals()` in its brackets: the
 // scene's keys are told only when it runs, so one such call is taken as every line of the scene.
 //
+// THE APP'S ACCOUNT (the map's row O2760: the core sends most lines of the app by no `.app(` at all, but through
+// the app's map of its presses, deeds and screens, src/app/sound-signals.ts, handed `sounds.signal`; read as the
+// text `.app(` alone, the list named 81 lines of the app as sent by no call though the core sent them). A line
+// of the app is called too where the app's own account names it as sent: `linesSentHere()` (the map's) and
+// `SENT_BY_THE_CORE` (the core's own words), each by the line's name, the trigger, a space, the key. The proof
+// that the core does send what its account names is a test of the app's (src/sound/lines.ts, its head):
+// tests/app/sound-lines.test.ts rides the real core down its roads and names what stays unsent; tests/app/
+// sound-signals.test.ts holds that every line is sent by the map, sent by the core, or named as not sent yet.
+// THE RIDE HERE is a short one, the tie of the account to the core on this side: the real core, handed a count
+// that keeps what it is sent, made and stepped once; what it sends is named by the account and is not listed.
+//
 // PICK (the plan names no way to hold a call of the app to the pairing; game-plan/SOUND.md section 5.3 names the
-// triggers only): a read of the source, not a ride of the app. It is the reading easiest to undo: a ride of the
-// app's core that counts what the sitting was asked would take this file's place and the list would stand.
+// triggers only): a read of the source and of the app's account, with one short ride, not the app's roads ridden
+// again (88 s alone on main 567ee9a4, Dec 11, 2026). It is the reading easiest to undo: a ride of the app's
+// roads that counts what the sitting was asked would take the read's place and the list would stand.
 // WHAT IT DOES NOT HOLD: a move handed to `.app(` in a name and not in a string is not seen, so its lines would
-// stay listed though they are sent; a call that is written and never reached counts as a sender.
+// stay listed though they are sent; a call that is written and never reached counts as a sender; and a line the
+// account names as sent that no road of the core reaches counts as sent (tests/app/sound-lines.test.ts names
+// those, each with why: on main 567ee9a4 `app.resultsLine won` and `app.screen ending`).
 //
 // The list is made with
 //   SOUND_CALLS_WRITE=1 npx vitest run tests/sound/callers.test.ts
@@ -26,15 +40,19 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { ANY, CUE_IDS, TRIGGER_NAMES, pairing, sourceOf } from '../../src/sound/index';
-import type { Pair, TriggerSource } from '../../src/sound/index';
+import { createCore } from '../../src/app/core';
+import { SENT_BY_THE_CORE, linesSentHere } from '../../src/app/sound-signals';
+import { ANY, CUE_IDS, SoundSession, TRIGGER_NAMES, linesFrom, pairing, sourceOf, unsent } from '../../src/sound/index';
+import type { Pair, Signal, TriggerSource } from '../../src/sound/index';
+import { referenceSize, referenceWindow } from '../../src/ui/window-rule';
 import { ROOT } from './gen/pairing-gen';
 import { SOUND_TEST_LIMIT_MS } from './limits';
+import { BED_SEEDS } from './ride';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 const LIST_FILE = join(import.meta.dirname, 'owed-calls.json');
-const NOTE = 'The lines of the pairing (cue, trigger, key) of a trigger of the app or of the scene that no call under src/ outside src/sound sent when this list was made: `app` by a call .app(move, key) of the sitting\'s count, `scene` by a call .scene(...takeSignals()). Read from the source by tests/sound/callers.test.ts, not ridden. Made by SOUND_CALLS_WRITE=1 npx vitest run tests/sound/callers.test.ts, never by hand; the lists may only fall.';
+const NOTE = 'The lines of the pairing (cue, trigger, key) of a trigger of the app or of the scene that no call under src/ outside src/sound sent when this list was made: `app` by a call .app(move, key) of the sitting\'s count or by the app\'s own account of what it sends (src/app/sound-signals.ts: linesSentHere, SENT_BY_THE_CORE), `scene` by a call .scene(...takeSignals()). Read from the source and from that account by tests/sound/callers.test.ts; the app\'s roads are ridden by tests/app/sound-lines.test.ts, not here. Made by SOUND_CALLS_WRITE=1 npx vitest run tests/sound/callers.test.ts, never by hand; the lists may only fall.';
 
 const SRC = join(ROOT, 'src');
 const OWN = join(SRC, 'sound');
@@ -58,15 +76,18 @@ function sourcesUnder(dir: string): Source[] {
 }
 
 interface AppCall { file: string; move: string; /** The key as written, or null where it is told only when the app runs. */ key: string | null }
-interface Calls { app: AppCall[]; scene: string[] }
+interface Calls { app: AppCall[]; scene: string[]; /** The lines the app's account names as sent, each by its name: the trigger, a space, the key. */ said: string[] }
 
 const APP_CALL = /\.app\(\s*(['"`])([A-Za-z]+)\1\s*(?:,\s*([^)]*?))?\s*\)/g;
 const KEY_AS_WRITTEN = /^(['"`])([^'"`]*)\1$/;
 const SCENE_CALL = /\.scene\([^)]*takeSignals\(\)/g;
 
-/** The calls the sources hold: of the app (a move that is a trigger of the app), of the scene. */
-function callsIn(sources: readonly Source[]): Calls {
-  const calls: Calls = { app: [], scene: [] };
+/** A line's name, as the app's account writes it (src/app/sound-signals.ts, lineName): the trigger, a space, the key. */
+const nameOf = (pair: { trigger: string; key: string }): string => `${pair.trigger} ${pair.key}`;
+
+/** The calls the sources hold: of the app (a move that is a trigger of the app), of the scene; and what an account of the app names as sent. */
+function callsIn(sources: readonly Source[], said: readonly string[] = []): Calls {
+  const calls: Calls = { app: [], scene: [], said: [...said] };
   for (const { file, text } of sources) {
     for (const found of text.matchAll(APP_CALL)) {
       const move = found[2]!;
@@ -81,10 +102,13 @@ function callsIn(sources: readonly Source[]): Calls {
 }
 
 const lineOf = (cue: string, pair: Pair) => `${cue} ${pair.trigger} ${pair.key}`;
+/** A key no line of the pairing has: a word of the red controls. */
+const NO_KEY = 'noSuchKey';
 
 /** Is a line of the pairing sent by one of the calls. */
 function called(pair: Pair, calls: Calls): boolean {
   if (sourceOf(pair.trigger) === 'scene') return calls.scene.length > 0;
+  if (calls.said.includes(nameOf(pair))) return true;
   return calls.app.some((call) => APP_PREFIX + call.move === pair.trigger && (call.key === null || pair.key === ANY || call.key === pair.key));
 }
 
@@ -97,7 +121,9 @@ const uncalled = (calls: Calls): Record<Caller, string[]> =>
   Object.fromEntries(CALLERS.map((caller) => [caller, linesOf(caller).filter(({ pair }) => !called(pair, calls)).map(({ line }) => line)])) as Record<Caller, string[]>;
 
 const sources = sourcesUnder(SRC);
-const calls = callsIn(sources);
+/** The app's own account of what it sends: the map's lines and the core's own words. */
+const ACCOUNT = [...new Set([...linesSentHere(), ...SENT_BY_THE_CORE])];
+const calls = callsIn(sources, ACCOUNT);
 const owedNow = uncalled(calls);
 
 type Lists = Record<Caller, string[]>;
@@ -113,7 +139,7 @@ describe('the calls of the app and of the scene, read from the source', () => {
     expect(calls.app.length, 'no call of the app is found: the read has lost its sender').toBeGreaterThan(0);
     for (const call of calls.app) expect(sourceOf(TRIGGER_NAMES.find((name) => name === APP_PREFIX + call.move)!), call.file).toBe('app');
     const said = new Set(calls.app.map((call) => `${call.move}${call.key === '' ? '' : call.key === null ? ' (a key told at run time)' : ` ${call.key}`}`));
-    console.log(`sound calls: ${sources.length} files of src read; ${calls.app.length} calls of the app in ${new Set(calls.app.map((call) => call.file)).size} files (${[...said].join(', ')}); ${calls.scene.length} calls of the scene`);
+    console.log(`sound calls: ${sources.length} files of src read; ${calls.app.length} calls of the app in ${new Set(calls.app.map((call) => call.file)).size} files (${[...said].join(', ')}); ${calls.said.length} lines named as sent by the app's account; ${calls.scene.length} calls of the scene`);
   });
 
   it('red control: a call written makes its lines called, and no other; a key told at run time takes every key of its move', () => {
@@ -141,6 +167,71 @@ describe('the calls of the app and of the scene, read from the source', () => {
     expect(scene.scene).toEqual([]);
     expect(scene.app).toEqual(none.app);
   });
+
+  it('the app\'s account names lines of the app in the pairing, and no other word', () => {
+    const names = linesFrom('app').map(nameOf);
+    expect(ACCOUNT.length).toBeGreaterThan(0);
+    for (const name of ACCOUNT) expect(names, 'a line the account names as sent is no line of the app in the pairing or the ends').toContain(name);
+  });
+
+  it('red control: a line the account names as sent is called by its name, under every cue of that name, and no other', () => {
+    const none = uncalled(callsIn([]));
+    const app = linesOf('app');
+    /** A name of two lines: two cues fire on one trigger and key. */
+    const shared = app.find(({ line, pair }) => app.some((other) => other.line !== line && nameOf(other.pair) === nameOf(pair)));
+    expect(shared, 'no two cues of the app share a trigger and a key').toBeDefined();
+    const sameName = app.filter(({ pair }) => nameOf(pair) === nameOf(shared!.pair)).map(({ line }) => line);
+    const one = uncalled(callsIn([], [nameOf(shared!.pair)]));
+    expect(none.app.filter((line) => !one.app.includes(line))).toEqual(sameName);
+    expect(sameName.length).toBeLessThan(app.length);
+    expect(one.scene).toEqual(none.scene);
+    // A name that is no line of the pairing calls nothing.
+    expect(uncalled(callsIn([], [`${shared!.pair.trigger} ${NO_KEY}`]))).toEqual(none);
+  });
+});
+
+/** A count of the sound that keeps what it was sent: the one the real core is handed (`CoreOptions.sounds`). */
+class Heard extends SoundSession {
+  readonly sent: Signal[] = [];
+  override signal(signal: Signal): ReturnType<SoundSession['signal']> {
+    this.sent.push(signal);
+    return super.signal(signal);
+  }
+}
+
+/** The lines of the app that a signal sent fits (src/sound/lines.ts, `unsent`: the others), each as the list writes it and by its name. */
+function fitted(sent: readonly Signal[]): { line: string; name: string }[] {
+  const left = new Set(unsent('app', sent).map(nameOf));
+  return linesOf('app').filter(({ pair }) => !left.has(nameOf(pair))).map(({ line, pair }) => ({ line, name: nameOf(pair) }));
+}
+
+describe('the real core, heard (the map\'s row O2760): what it sends does not wait on a call', () => {
+  // The core is made as tests/sound/session.test.ts makes it, and stepped once: the Title stands, and the core
+  // tells the sound of it. Nothing is played: the count is the sitting's, no engine is made.
+  const ref = referenceSize('computer');
+  const heard = new Heard();
+  const core = createCore({ window: referenceWindow('wide', { width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt }), seed: BED_SEEDS[0]!, sounds: heard });
+  core.step();
+
+  it('the core made and stepped once sends a line of the app, and every signal it sends is a line of the app', () => {
+    expect(heard.sent.length).toBeGreaterThan(0);
+    for (const signal of heard.sent) expect(sourceOf(signal.trigger), `${signal.trigger} ${signal.key}`).toBe('app');
+    expect(fitted(heard.sent).length).toBeGreaterThan(0);
+    expect(unsent('app', heard.sent).length).toBeLessThan(linesFrom('app').length);
+  });
+
+  it('every line the core sent is named as sent by the app\'s account', () => {
+    for (const { name } of fitted(heard.sent)) expect(ACCOUNT, name).toContain(name);
+  });
+
+  // Under the switch the list is written anew further down: it is read against the ride in the run after.
+  if (!process.env.SOUND_CALLS_WRITE) {
+    it('no line the core sent is listed as waiting on a call', () => {
+      const listed = readLists();
+      const faults = fitted(heard.sent).map(({ line }) => line).filter((line) => listed.app.includes(line));
+      expect(faults, `lines tests/sound/owed-calls.json lists as sent by no call, sent by the real core here:\n${faults.join('\n')}\n`).toEqual([]);
+    });
+  }
 });
 
 describe('the lines that wait on a call of the app or of the scene, as an owed list that only falls', () => {

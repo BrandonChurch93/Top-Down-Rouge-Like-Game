@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=stick | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn | only=net | only=parts]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=stick | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn | only=net | only=parts | only=cut]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -119,7 +119,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'stick' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' || only === 'press' || only === 'taken' || only === 'parts' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'stick' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' || only === 'press' || only === 'taken' || only === 'parts' || only === 'cut' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -205,8 +205,9 @@ try {
       return { first, calm: g.reduceMotion(), seen };
     });
     say(flash.seen.length > 1 && flash.seen.every(([asked, got]) => asked === got) && flash.seen.at(-1)[1] === flash.first, `${name}: the scene is told each change of the flashing: ${JSON.stringify(flash)}`);
-    // The setting Guide arrows changed in the live page: a scene that has the part (setGuideArrows) takes each word at
-    // the next drawing and the first again; one that has none is told nothing, and the door's report says so (null).
+    // The setting Guide arrows changed in the live page: the level's own scene has the part (setGuideArrows) and
+    // takes each word at the next drawing and the first again. STRICT (row O920, gap (a), the elites builder's
+    // reading of Dec 10, 2026, 2:05 AM MT): a scene with no such part passes no more.
     const arrows = await page.evaluate(async () => {
       const g = window.game;
       const first = g.guideArrows();
@@ -217,8 +218,7 @@ try {
       return { first, atBoot, seen };
     });
     const arrowsTold = arrows.atBoot === arrows.first && arrows.seen.every(([asked, got]) => asked === got);
-    const arrowsBare = arrows.atBoot === null && arrows.seen.every(([, got]) => got === null);
-    say(arrowsTold || arrowsBare, `${name}: the scene is told each change of the Guide arrows${arrowsBare ? ' (OWED: this scene has no setGuideArrows yet, nothing told)' : ''}: ${JSON.stringify(arrows)}`);
+    say(arrowsTold, `${name}: the scene is told each change of the Guide arrows: ${JSON.stringify(arrows)}`);
     // THE FIVE DISPLAY DOORS (src/app/display-doors.ts; the lead's order of Dec 5, 2026, 11:56 PM MT): Damage
     // numbers, Screen shake, Effect brightness, Blood and the Health bar under the mount, each set as the Settings
     // set it (the store's own way) to every value its row can take and to its first again: a scene that has the
@@ -251,6 +251,29 @@ try {
       const bare = door.atBoot === null && door.seen.every(([, , got]) => got === null);
       say(told || bare, `${name}: the scene is told each change of ${door.setting} (${door.member})${bare ? ' (OWED: this scene has no such door yet, nothing told)' : ''}: ${JSON.stringify(door)}`);
     }
+    // THE SCREEN SHAKE BY THE GAME'S OWN CALL (the capture's builder's ask of Dec 10, 2026, 2:00 AM MT, a want of
+    // the floors' builder: a stills maker draws a ride with the shake off): `setScreenShake(pct)` on the app's Game
+    // writes the setting as a player's row does, so the store holds each value its row can take and the scene has
+    // taken it at the next drawing (a scene with no such door is told nothing, as the display doors' line above says).
+    const shake = await page.evaluate(async () => {
+      const g = window.game;
+      if (typeof g.setScreenShake !== 'function') return null;
+      const door = g.displayDoors().find((d) => d.member === 'setScreenShake');
+      const first = g.core.store.setting(door.setting);
+      const seen = [];
+      for (const value of [...door.values.filter((v) => v !== first), first]) {
+        g.setScreenShake(value);
+        await g.draw();
+        seen.push([value, g.core.store.setting(door.setting), g.displayDoors().find((d) => d.setting === door.setting).told]);
+      }
+      return { first, seen };
+    });
+    say(shake !== null && shake.seen.length > 1 && shake.seen.at(-1)[1] === shake.first && shake.seen.every(([value, stored, told]) => stored === value && (told === value || told === null)), `${name}: the Game's own call sets the screen shake as a player's row does, each value of its row and the first again: ${JSON.stringify(shake)}`);
+    // THE EDGE CUES OF THE FRAME LAST LAID (row O920; the door the elites builder's tests/app/cued-page-check.mjs
+    // reads): the bodies the scene cues as the app read them for that frame, and the names of the gold markers
+    // the app laid at the border for it. The door stands and answers two lists; what they hold is his check's.
+    const cues = await page.evaluate(async () => { const g = window.game; if (typeof g.edgeCues !== 'function') return null; await g.draw(); return g.edgeCues(); });
+    say(cues !== null && Array.isArray(cues.cued) && Array.isArray(cues.markers), `${name}: the door of the edge cues answers the scene's cued bodies and the gold markers laid: ${JSON.stringify(cues)}`);
     // The level's land was entered before its scene was drawn; with no pack on disk it answers false and the scene shows its stand-ins.
     say(!hand.fault && hand.world.level === hand.level && hand.world.entering === false && hand.world.faults.length === 0 && (hand.world.painted || packs.length === 0), `${name}: the painted world in the run: ${JSON.stringify(hand.world)}; packs of the built site [${packs.join(', ')}]`);
     await still(page, `${name}--live--hand`);
@@ -592,7 +615,12 @@ try {
     await page.keyboard.up('KeyD');
     say(again.screen === 'hud' && again.count === underPauseUp.count + 1 && again.last.x > 0 && hidden.count === again.count + 1 && hidden.last.x === 0 && hidden.last.y === 0 && seen.screen === 'hud' && seen.count === hidden.count, `devices: resumed, the key pressed again steers; the page hidden, the held key steers no more: ${JSON.stringify({ again, hidden, seen })}`);
 
-    // The finger: on the stick it steers on the ride; no steer leaves the app while a hand shows; still down, it steers when the ride comes back.
+    // The finger: on the stick it steers on the ride; no steer leaves the app while a hand shows; still down when
+    // the ride comes back, the stick is anew where it rests and steers nothing, and slid back to where it first
+    // landed it leans that way (rows O1874, O1929: the lead's pick of Dec 6, 2026, 6:48 PM MT, "it anchors the
+    // stick anew where it rests"; src/app/inputs/touch.ts `anew`; tests/app/stick-anew-check.mjs holds it whole).
+    // Until the cure of those rows this part held the stick's middle kept through the hand (the lean of before the
+    // hand steered again at once); floor reader 10's whole run on 1bfb3ea9 met that reading red, Dec 10, 9:45 AM MT.
     const finger = (type, id, at) => run(({ type, id, at }) => {
       const canvas = document.getElementById('stage');
       const r = canvas.getBoundingClientRect();
@@ -618,12 +646,15 @@ try {
     const moved = await lastSteer();
     await run(() => { window.game.pressControl('card:0'); window.game.advance(3); });
     const resumed = await lastSteer();
-    await finger('pointerup', FIRST, LEAN);
+    await finger('pointermove', FIRST, LAND);
+    await run(() => window.game.advance(2));
+    const slidBack = await lastSteer();
+    await finger('pointerup', FIRST, LAND);
     await run(() => window.game.advance(2));
     const lifted = await lastSteer();
     say(leaning.last.x > 0 && opened.screen === 'level_up' && opened.count === leaning.count + 1 && opened.last.x === 0 && opened.last.y === 0 && moved.count === opened.count
-      && resumed.screen !== 'level_up' && resumed.count === opened.count + 1 && resumed.last.x === leaning.last.x && lifted.count === resumed.count + 1 && lifted.last.x === 0,
-      `devices: the finger on the stick through a hand: no steer off the ride, the steer again when the ride comes back: ${JSON.stringify({ leaning, opened, moved, resumed, lifted })}`);
+      && resumed.screen !== 'level_up' && resumed.count === opened.count && slidBack.count === resumed.count + 1 && slidBack.last.x < 0 && lifted.count === slidBack.count + 1 && lifted.last.x === 0 && lifted.last.y === 0,
+      `devices: the finger on the stick through a hand: no steer off the ride; the ride back, the finger at rest steers nothing (the stick anew where it rests, O1874); slid back to its first landing it leans that way; lifted, it stops: ${JSON.stringify({ leaning, opened, moved, resumed, slidBack, lifted })}`);
     // A finger that went down on a control never becomes the stick.
     await run(async () => { await window.game.draw(); });
     await finger('pointerdown', SECOND, zone.pause);
@@ -1026,6 +1057,97 @@ try {
       await p.context.close();
     }
   }
+  // WHAT A LIST'S WINDOW CUTS STAYS CUT ON THE CANVAS (the kit builder's sight of Dec 10, 2026, 6:09 AM MT, on
+  // the head 3f875a44: the Achievements of the Codex on the computer and the iPad stood with its rows over the
+  // header and the tabs, out of the pane; game-plan/LEAD-RULINGS.md LR363: "a list longer than its box scrolls"
+  // inside that box). The composing was whole and no test of it could see the fault: the library drew the rows
+  // after the first bar's fill straight on the canvas (src/ui/paint.ts, `mendTargets`). So this part reads the
+  // canvas itself. In each window, on the first moment of each screen that carries a list which moves up and
+  // down and is longer than its box (the page's door `lists()`): the canvas is read, the wheel is turned over
+  // the list's middle by half the list's height, and the canvas is read again. Above the list's top and under
+  // its foot, in the rows of the canvas no list of the screen stands in, NO PIXEL MAY DIFFER: what moves with a
+  // list is inside its window. A list's rows here are its box and one soft end's length over and under it (the
+  // page's door names the length, `soft`): at an end that cuts nothing the painter's mask reaches that far, so
+  // that the glow of a lit row and a row's shadow stand whole past the box (src/ui/paint.ts `endBands`); MEASURED
+  // on the upright phone, Upgrades at its top: the lit first row's glow stands 21 px over the list's box. The canvas is read twice before the wheel as well: a page that does not stand
+  // still there (a part that plays) is a NOTE and is not judged. No number of the game is typed: the boxes
+  // are the page's.
+  if (only === null || only === 'cut') {
+    const oneWindow = process.argv.find((a) => a.startsWith('window='))?.slice('window='.length) ?? null;
+    const oneScreen = process.argv.find((a) => a.startsWith('screen='))?.slice('screen='.length) ?? null;
+    for (const [name] of windows.filter(([n]) => oneWindow === null || n === oneWindow)) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+      await page.evaluate(async () => { await window.showcase.ready; });
+      /** The canvas as drawn now, the lists of the screen laid, and where the canvas stands on the page. */
+      const read = async () => {
+        const got = await page.evaluate(async () => {
+          await window.game.draw();
+          const c = document.getElementById('stage');
+          const r = c.getBoundingClientRect();
+          return { lists: window.game.lists(), url: c.toDataURL('image/png'), left: r.left, top: r.top, kx: r.width / c.width, ky: r.height / c.height };
+        });
+        return { ...got, picture: decodePng(new Uint8Array(Buffer.from(got.url.split(',')[1], 'base64'))) };
+      };
+      /** The rows of the canvas no list of the screen stands in (a list's box and its soft end's reach, grown to whole pixels), and the pixels of them that differ between two readings. */
+      const differ = (a, b, lists) => {
+        if (a.picture.width !== b.picture.width || a.picture.height !== b.picture.height) return { rows: 0, pixels: -1, first: null };
+        const { width, height, data } = a.picture;
+        // The soft end's length the page names of a list a thing of which is cut (`soft`), the longest of them.
+        const reach = Math.max(0, ...lists.map((l) => l.soft ?? 0));
+        let rows = 0;
+        let pixels = 0;
+        let first = null;
+        for (let y = 0; y < height; y += 1) {
+          if (lists.some((l) => y >= Math.floor(l.y - reach) && y < Math.ceil(l.y + l.height + reach))) continue;
+          rows += 1;
+          for (let x = 0; x < width; x += 1) {
+            const i = (y * width + x) * 4;
+            if (data[i] === b.picture.data[i] && data[i + 1] === b.picture.data[i + 1] && data[i + 2] === b.picture.data[i + 2] && data[i + 3] === b.picture.data[i + 3]) continue;
+            pixels += 1;
+            if (first === null) first = { x, y };
+          }
+        }
+        return { rows, pixels, first };
+      };
+      const moments = await page.evaluate(() => window.game.moments());
+      const done = new Set();
+      let judged = 0;
+      for (const m of moments) {
+        const [id, moment] = m.split('/');
+        if (done.has(id) || (oneScreen !== null && id !== oneScreen)) continue;
+        const ok = await page.evaluate(([i, mo]) => { try { window.game.openScreen(i, mo); return window.game.screen().id === i; } catch { return false; } }, [id, moment]);
+        if (!ok) continue;
+        const rest = await read();
+        const list = rest.lists.find((l) => l.axis === 'y' && l.over > 0) ?? null;
+        if (list === null) continue;
+        done.add(id);
+        const again = await read();
+        const still = differ(rest, again, rest.lists);
+        if (still.pixels !== 0) { console.log(`page-check: NOTE  ${name}: cut: ${m} does not stand still before the wheel (${still.pixels} pixels differ outside its lists): not judged`); continue; }
+        // The pointer rests at the canvas's corner at both readings and stands over the list only to turn the
+        // wheel: what a pointer lights as it rests on a row (and what a screen says of the row it rests on) is
+        // then the same in both.
+        await page.mouse.move(rest.left, rest.top);
+        const hovered = await read();
+        await page.mouse.move(rest.left + (list.x + list.width / 2) * rest.kx, rest.top + (list.y + list.height / 2) * rest.ky);
+        await page.mouse.wheel(0, (list.height / 2) * rest.ky);
+        await page.mouse.move(rest.left, rest.top);
+        const turned = await read();
+        const now = turned.lists.find((l) => l.name === list.name) ?? null;
+        if (now === null || now.at === list.at) { console.log(`page-check: NOTE  ${name}: cut: ${m}: the wheel did not move the list ${list.name}: not judged`); continue; }
+        const past = differ(hovered, turned, [...hovered.lists, ...turned.lists]);
+        judged += 1;
+        if (stills && past.pixels !== 0) for (const [word, got] of [['before', hovered], ['after', turned]]) writeFileSync(`${out}/cut--${name}--${id}--${moment}--${word}.png`, Buffer.from(got.url.split(',')[1], 'base64'));
+        say(past.pixels === 0 && faults.length === 0, `${name}: cut: ${m}: the list ${list.name} wheeled from ${list.at} to ${now.at}: outside the rows of its lists (${[...hovered.lists, ...turned.lists].map((l) => `${l.name} ${l.axis} ${Math.round(l.x)},${Math.round(l.y)} ${Math.round(l.width)}x${Math.round(l.height)} soft ${l.soft === undefined ? 'none' : Math.round(l.soft)}`).filter((w, i, all) => all.indexOf(w) === i).join('; ')}; ${past.rows} rows of the canvas) ${past.pixels} pixels differ${past.first === null ? '' : `, the first at ${past.first.x}, ${past.first.y}`}${faults.length ? `; faults: ${faults.join('; ').slice(0, 200)}` : ''}`);
+      }
+      say(judged > 0, `${name}: cut: ${judged} screens with a list longer than its box were wheeled and judged`);
+      await context.close();
+    }
+  }
   // The scroll bar (LEAD-RULINGS.md l.391, LR304: "on touch it shows the place only and the list is dragged, and
   // with a mouse the bar itself is dragged"): on a live screen with a list that scrolls, the thumb is found by
   // the page's door `lists()` (src/app/list-boxes.ts, the lead's row O2251), then dragged by a mouse, the track
@@ -1392,9 +1514,15 @@ try {
 
   // The World Map by the keyboard, the wheel and a drag on the built page, in each window (the lead's order of
   // Dec 3, 2026, 3:34 PM MT; tests/app/map-focus.test.ts walks it by the composer): the page's list holds each
-  // control once; each arrow, pressed once for each control, stands on every one of them, and the control in
-  // focus is in sight (on the phones the map is moved to it: game-plan/SCREENS-menus.md l.517); a wheel and a
-  // drag on the map's ground move the map where it is more than its window, and nothing where it is whole.
+  // control once; the arrows walk the LANDS and the land in focus is in sight (on the phones the map is moved to
+  // it: game-plan/SCREENS-menus.md l.517); a wheel and a drag on the map's ground move the map where it is more
+  // than its window, and nothing where it is whole.
+  // THE ARROWS' RULE NOW (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT, (a): "With keys or a controller
+  // the focus moves over the lands and the land in focus is the land picked ... the stops clamp, no wrap; the ring
+  // lies on plaques alone. My YES of Dec 3, 4:12 PM ... is withdrawn"; the owner's pick of the order, held by
+  // tests/app/map-focus.test.ts: Right and Down come to the next land of the page's list, Left and Up to the one
+  // before, and at the last and the first land a step that way is nothing). Until Dec 12, 2026 this part held the
+  // rule withdrawn (each arrow, pressed once for each control, stood on every control once, ENTER and Back too).
   if (only === null || only === 'map') {
     for (const [name] of windows) {
       const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
@@ -1411,24 +1539,33 @@ try {
         return { at: g.screen().id, all: g.controls().map((c) => ({ ...c })), size: [g.layout().widthPx, g.layout().heightPx] };
       });
       const listed = await open();
-      const live = listed.all.filter((c) => c.enabled).map((c) => c.id);
       const all = listed.all.map((c) => c.id);
       const lands = [...new Set(all.filter((id) => id.startsWith('menu.map.land.')))];
       const away = listed.all.filter((c) => !c.enabled && c.id.startsWith('menu.map.land.')).map((c) => c.id.split('.').pop());
       say(listed.at === 'world_map' && new Set(all).size === all.length && lands.length > 0 && all.includes('menu.map.enter'),
         `${name}: map: the page's list holds each control once: ${all.length} rows, ${new Set(all).size} ids, ${lands.length} lands, out of sight at first: ${away.length === 0 ? 'none' : away.join(' ')}`);
-      const stops = [...new Set([...live, ...lands])];
-      for (const code of ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp']) {
+      // Each arrow pressed once for each land, from where the focus stands: the lands it is to come to are told
+      // from the page's own list (the next land, or the one before, resting at the end), never typed.
+      const short = (id) => String(id).split('.').pop();
+      const walked = new Set();
+      for (const [code, way] of [['ArrowRight', 1], ['ArrowLeft', -1], ['ArrowDown', 1], ['ArrowUp', -1]]) {
+        // Where no key has moved the focus yet it stands on the land picked (the page's door `placed`).
+        const from = await page.evaluate(async (ids) => { const g = window.game; await g.draw(); const on = ids.indexOf(g.focus()); return on >= 0 ? on : ids.findIndex((id) => g.placed(id)?.picked === true); }, lands);
+        const due = lands.map((_, n) => lands[Math.min(lands.length - 1, Math.max(0, from + way * (n + 1)))]);
         const stood = [];
         let hidden = 0;
-        for (let n = 0; n < stops.length; n++) {
+        for (let n = 0; n < lands.length; n++) {
           await page.keyboard.press(code);
           const on = await page.evaluate(async () => { const g = window.game; await g.draw(); const id = g.focus(); return { id, seen: g.controls().some((c) => c.id === id && c.enabled) }; });
           stood.push(on.id);
+          walked.add(on.id);
           if (!on.seen) hidden += 1;
         }
-        say([...stood].sort().join() === [...stops].sort().join() && hidden === 0, `${name}: map: ${code} pressed ${stops.length} times stands on every control once, each in sight (${hidden} not): ${stood.map((id) => String(id).split('.').pop()).join(' ')}`);
+        say(from >= 0 && stood.join() === due.join() && hidden === 0,
+          `${name}: map: ${code} pressed ${lands.length} times from ${from < 0 ? 'no land' : short(lands[from])} comes to the ${way > 0 ? 'next land' : 'land before'} each time and rests at the ${way > 0 ? 'last' : 'first'}, each in sight (${hidden} not): ${stood.map(short).join(' ')}`);
       }
+      say(lands.every((id) => walked.has(id)) && [...walked].every((id) => lands.includes(id)),
+        `${name}: map: the arrows together stood on every land and on nothing else (the ring on plaques alone): ${[...walked].map(short).sort().join(' ')}`);
       // The wheel and a drag, each from the map as it opens: where the first land stands after.
       const first = lands[0];
       const where = () => page.evaluate(async (id) => { const g = window.game; await g.draw(); const c = g.controls().find((c) => c.id === id); return c === undefined ? null : { x: Math.round(c.x), y: Math.round(c.y), enabled: c.enabled }; }, first);
@@ -2842,14 +2979,26 @@ try {
         });
         // Each land as a player reaches it: the arrows bring the focus to its plaque (on the phones the map is
         // moved to it), the plaque is in sight, a tap chooses it, and ENTER takes a press or does not.
+        // THE ARROWS' RULE NOW (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT, (a), as in the map's part
+        // above): the focus moves over the lands, the stops clamp, no wrap. So a land is looked for where the
+        // focus stands before an arrow is pressed for it (the land picked as the map opens is reached by no arrow:
+        // the page's door `placed`), and each land after it by Right. Until Dec 12, 2026 an arrow was pressed
+        // first, the rule withdrawn, under which the first land came round again.
         const PLAQUE = 'menu.map.land.';
         const plaques = (lands.all ?? []).filter((id) => id.startsWith(PLAQUE));
         lands.lands = [];
+        const stands = (id) => at2.run(async ([plaque, land]) => {
+          const g = window.game;
+          await g.draw();
+          const on = g.focus();
+          const here = typeof on === 'string' && on.startsWith(land) ? on === plaque : g.placed(plaque)?.picked === true;
+          return here && g.controls().some((c) => c.id === plaque && c.enabled);
+        }, [id, PLAQUE]);
         for (const id of plaques) {
-          let seen = false;
+          let seen = (await stands(id)) === true;
           for (let n = 0; n < (lands.all ?? []).length && !seen; n++) {
             await at2.page.keyboard.press('ArrowRight');
-            seen = await at2.run(async (plaque) => { const g = window.game; await g.draw(); return g.focus() === plaque && g.controls().some((c) => c.id === plaque && c.enabled); }, id);
+            seen = (await stands(id)) === true;
           }
           const enter = await at2.run(async (plaque) => { const g = window.game; g.pressControl(plaque); await g.draw(); return g.controls().some((c) => c.id === 'menu.map.enter' && c.enabled); }, id);
           lands.lands.push({ code: id.slice(PLAQUE.length), seen, enter: enter === true });
@@ -2859,7 +3008,7 @@ try {
         const opened = (lands.lands ?? []).filter((l) => l.enter).map((l) => l.code);
         const wanted = (lands.lands ?? []).filter((l) => listed.includes(l.code.toLowerCase())).map((l) => l.code);
         say(lands.main === 'main_menu' && lands.map === 'world_map' && wanted.length > 0 && JSON.stringify(opened) === JSON.stringify(wanted) && opened.length < (lands.lands ?? []).length && (lands.lands ?? []).every((l) => l.seen),
-          `${name}: review: MAIN MENU leads a fresh save to Main and LEVEL SELECT to the World Map; every land's plaque comes in sight by the arrows; ENTER takes a press on the lands whose pack is on the list (${wanted.join(', ')}) and on no other: ${JSON.stringify(lands).slice(0, 700)}`);
+          `${name}: review: MAIN MENU leads a fresh save to Main and LEVEL SELECT to the World Map; every land's plaque comes in sight, the land picked as the map opens and each land after it by the arrows; ENTER takes a press on the lands whose pack is on the list (${wanted.join(', ')}) and on no other: ${JSON.stringify(lands).slice(0, 700)}`);
         // The last land that opens, its last level: START opens the Loadout, RIDE OUT rides that level.
         const last = opened[opened.length - 1] ?? null;
         const rode = last === null ? { fault: 'no land opens' } : await at2.run(async (code) => {

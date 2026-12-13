@@ -1,0 +1,88 @@
+KIT 158: the measure of rows (u), (v) and (x) (tests/world/kit/lay_measure.mjs, `plateHolds`, `tails`) gives a word with no tail the room of the deepest tail among the row's cells whose stills lie in the folder, of every window, and keeps the first figure it reads. THE RED BEFORE THE CURE.
+`npx vitest run tests/world/kit/ui_kit.lay_share.test.ts`, 4:52 AM MT, Dec 11, 2026, on f29f78791b9d4453d8699ddc380d979aba659594 with that new test file alone added in the working tree (the commit after f29f7879 holds it). Nothing else ran beside it.
+4 failed, 1 passed. The three on made stills: measured a window at a time, the second window is given the first window's tail (the iPad's name a room of 11 rows where its own window's tail is 15, and the other way about); with both windows in the folder each is given the deeper of the two. The fourth: the rules of rows (u), (v), (x) do not say whose tail the room is. The cure is in lay_measure.mjs: the share is read among the row's cells of the cell's own window and Text size.
+
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.lay_share.test.ts (5 tests | 4 failed) 441ms
+   ❯ rows (u), (v), (x): a tail's room is the deepest tail of the cell's own window, on made stills (KIT 158) (5)
+     ✓ the made stills: the deeper tail is deeper, a round foot is no tail, and the plain face has no row to spare for the shallow tail's room 2ms
+     × a window at a time, the computer first, as the lay test draws them: the iPad's name is given the iPad's tail, not the computer's kept 205ms
+     × a window at a time, the iPad first: the computer's name is given the computer's tail and holds 111ms
+     × both windows in the folder at once: each name is given its own window's tail, in either order 117ms
+     × the rows of the table that give a tail's room say in their rule whose tail it is 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.lay_share.test.ts > rows (u), (v), (x): a tail's room is the deepest tail of the cell's own window, on made stills (KIT 158) > a window at a time, the computer first, as the lay test draws them: the iPad's name is given the iPad's tail, not the computer's kept
+AssertionError: expected '1 line; the capital from y63, the let…' to contain 'a tail\'s room of 15;'
+
+Expected: "a tail's room of 15;"
+Received: "1 line; the capital from y63, the letters stand on y92, a tail of 1 rows and a tail's room of 11; the lit flat face y61..105 (45 rows): 2 rows clear over the capital, 2 rows clear under a tail's room; 2 are asked of each: the plate holds its word"
+
+ ❯ tests/world/kit/ui_kit.lay_share.test.ts:124:25
+    122|     lay(['ipad']);
+    123|     const second = said('ipad');
+    124|     expect(second.says).toContain(room(DEEP));
+       |                         ^
+    125|     expect(second.off, second.says).toBeLessThan(0);
+    126|     expect(second.says).toContain(`the face is ${MORE} rows too low fo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.lay_share.test.ts > rows (u), (v), (x): a tail's room is the deepest tail of the cell's own window, on made stills (KIT 158) > a window at a time, the iPad first: the computer's name is given the computer's tail and holds
+AssertionError: expected '1 line; the capital from y63, the let…' to contain 'a tail\'s room of 11;'
+
+Expected: "a tail's room of 11;"
+Received: "1 line; the capital from y63, the letters stand on y92, a tail of 1 rows and a tail's room of 15; the lit flat face y61..105 (45 rows): 2 rows clear over the capital, 2 rows of a tail's room under the face's foot; 2 are asked of each: the face is 4 rows too low for its word"
+
+ ❯ tests/world/kit/ui_kit.lay_share.test.ts:134:25
+    132|     lay(['wide']);
+    133|     const second = said('wide');
+    134|     expect(second.says).toContain(room(SHALLOW));
+       |                         ^
+    135|     expect(second.off, second.says).toBeGreaterThanOrEqual(0);
+    136|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.lay_share.test.ts > rows (u), (v), (x): a tail's room is the deepest tail of the cell's own window, on made stills (KIT 158) > both windows in the folder at once: each name is given its own window's tail, in either order
+AssertionError: wide, measured in the order wide, ipad: expected '1 line; the capital from y63, the let…' to contain 'a tail\'s room of 11;'
+
+Expected: "a tail's room of 11;"
+Received: "1 line; the capital from y63, the letters stand on y92, a tail of 1 rows and a tail's room of 15; the lit flat face y61..105 (45 rows): 2 rows clear over the capital, 2 rows of a tail's room under the face's foot; 2 are asked of each: the face is 4 rows too low for its word"
+
+ ❯ tests/world/kit/ui_kit.lay_share.test.ts:142:117
+    140|     for (const order of [WINDOWS, [...WINDOWS].reverse()]) {
+    141|       holds = plateHolds((cell) => cell.name, () => CELLS);
+    142|       for (const window of order) expect(said(window).says, `${window}…
+       |                                                                                                                     ^
+    143|     }
+    144|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.lay_share.test.ts > rows (u), (v), (x): a tail's room is the deepest tail of the cell's own window, on made stills (KIT 158) > the rows of the table that give a tail's room say in their rule whose tail it is
+AssertionError: u: expected '2 rows of the lit flat face clear ove…' to contain 'the deepest tail of the cell\'s own w…'
+
+Expected: "the deepest tail of the cell's own window"
+Received: "2 rows of the lit flat face clear over the capital and as many under a tail's room, in the five moments and the four windows"
+
+ ❯ tests/world/kit/ui_kit.lay_share.test.ts:149:49
+    147|     const rows = (measure.ROWS as { row: string; rule: string }[]).fil…
+    148|     expect(rows.map((r) => r.row)).toEqual(['u', 'v', 'x']);
+    149|     for (const r of rows) expect(r.rule, r.row).toContain('the deepest…
+       |                                                 ^
+    150|   });
+    151| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  11:52:57
+   Duration  715ms (tests 80%, import 10%, transform 9%, worker 1%)
+

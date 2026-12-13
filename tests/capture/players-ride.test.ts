@@ -9,6 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { playersRide, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { JUDGED_DIR, REPLAY_DIR, committedReplays, playFile } from '../../tools/lib/replay-run.mjs';
 import * as bots from '../../bots/index';

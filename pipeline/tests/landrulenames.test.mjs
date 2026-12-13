@@ -69,3 +69,17 @@ test('land rule names: a row that no longer gives a run of keys, a second row th
   // a land whose number is not the one its code ends in
   fails({ of: lands.map((l) => (l.code === first.land ? { ...l, number: l.number + 100 } : l)) }, /is the land number/);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('land rule names: a land with no code, a row that names two blanks, a string with no line in the record, and a run of one land', () => {
+  const first = view.byLand[view.order[0]];
+  fails({ of: lands.map((l) => (l.code === first.land ? { number: l.number } : l)) }, /of the data has no code/);
+  const own = blanks().find((b) => b.name === view.blank);
+  const is = (re) => (e) => e instanceof LandRuleNameError && re.test(e.message);
+  assert.throws(() => readLandRuleNames([...blanks(), { ...own, name: `${own.name}_again` }], text.strings, whereOf, lands), is(/the row names 2 blanks/));
+  assert.throws(() => readLandRuleNames(blanks(), text.strings, (key) => (key === first.key ? undefined : whereOf(key)), lands), is(/has no file and line in the record of the text/));
+  // a run that ends where it begins is a run of one land, and is read
+  const one = made({ over: { [view.blank]: view.run.replace(/(\d+)`$/, () => `${first.number}\``) } });
+  assert.deepEqual(one.value.order, [first.land]);
+  assert.deepEqual(one.value.byLand[first.land], first);
+});

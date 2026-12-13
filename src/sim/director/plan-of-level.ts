@@ -353,6 +353,12 @@ export interface LiveNow {
   flock: boolean;
   /** The row's last quiet seconds run (l.668). */
   quiet: boolean;
+  /**
+   * The knight has no way out on this tick (l.39, "Keep a way out"; l.645, "An optional slot with no safe
+   * eligible body stays empty"): the rider's own answer, asked by the director's step and never measured
+   * here. Absent is false: a tick nobody asked of stands as one with a way out.
+   */
+  noWayOut?: boolean;
 }
 
 /** Nothing of it: the shares stand as the minute's plan gives them. */
@@ -380,13 +386,22 @@ export const LIVE_NONE: LiveNow = { lessonBeat: false, eventLesson: false, gold:
  *    and the slot returns when the event ends". The event does not wait for a block with room. The bodies
  *    of that slot already on the field are not touched (l.645, "Previously living bodies retain their
  *    scripts").
+ *  - l.645 ("An optional slot with no safe eligible body stays empty"), as the lead ruled it on Dec 10, 2026,
+ *    8:47 AM MT (the mapper's row O827, its fourth clause): "SAFE there is the plans own Keep a way out (l.39,
+ *    with D5 and D9 by l.33 for what a safe route has to prove) as built, asked when an optional slot is
+ *    resolved; no new rule and no new number; an optional slot with no safe eligible body stays empty
+ *    (l.645)": each slot the row writes as optional, while the knight has no way out (`live.noWayOut`). It
+ *    stands before the flock's clause, so a slot it empties has made the flock's room.
  *
  * PICK (l.658 says "after the lesson beat" and names no beat): no beat of a lesson runs, whichever lesson's.
  * To undo: drop the line of `afterLessonBeat`.
- * PICK (l.661, "if it has a safe exit", and l.645, "no safe eligible body", l.667, "subject to the safe gap":
- * the plan gives no test of "safe" a slot could be asked): nothing more is asked of the event than that it is
- * in play, and nothing of an optional slot than the rule of its roles. To undo: a test here, when the plan
- * names one.
+ * PICK (l.661, "if it has a safe exit", and l.667, "subject to the safe gap": the plan gives no test of
+ * "safe" an event's slot could be asked): nothing more is asked of the event than that it is in play. To
+ * undo: a test here, when the plan names one.
+ * PICK (the ruling of l.645, "asked when an optional slot is resolved", names no time): the slot is resolved
+ * on each tick's shares, as every clause above is, so it is empty while no way out stands and returns on the
+ * tick one does; the bodies it sent before are not touched (l.645, "Previously living bodies retain their
+ * scripts"). To undo: ask once at the minute's change in the director's step and keep the answer in its bag.
  * PICK (l.661, "the last occupied non-Swarmer slot"): the last slot of the minute that holds a body and a
  * share and whose role is not the Swarmer's.
  * PICK (l.649 and the ruling say "a minute whose slots already fill the blocks count" and not which slots
@@ -419,12 +434,29 @@ export function liveShares(plan: MinutePlan, live: LiveNow): number[] {
       : plan.slots.reduce((last, s, i) => (s.role !== LESSON_COMPANION ? i : last), -1);
     if (at >= 0) weights[at] = 0;
   }
+  if (live.noWayOut === true) for (const at of optionalSlots(plan)) weights[at] = 0;
   if (live.flock && weights.filter((w) => w > 0).length + roleCaps().eventRolePlaces > plan.roleCap) {
     const at = flockSlot(plan, row, weights);
     if (at >= 0) weights[at] = 0;
   }
   const sum = weights.reduce((a, b) => a + b, 0);
   return weights.map((w) => (sum > 0 ? w / sum : 0));
+}
+
+/** The slots of `plan.slots` the minute's row writes as optional (l.645), by their place in the plan. */
+function optionalSlots(plan: MinutePlan): number[] {
+  const row = plan.row;
+  if (row === null) return [];
+  return plan.slots.map((s, i) => (row.slots[s.nth - 1]?.optional === true ? i : -1)).filter((i) => i >= 0);
+}
+
+/**
+ * Whether an optional slot of the minute sends on a tick of these shares (./index.ts asks the rider's way out
+ * only where one does: a minute with none, and a tick another clause already holds it at nought, ask
+ * nothing).
+ */
+export function optionalSends(plan: MinutePlan, shares: readonly number[]): boolean {
+  return optionalSlots(plan).some((at) => (shares[at] ?? 0) > 0);
 }
 
 /**

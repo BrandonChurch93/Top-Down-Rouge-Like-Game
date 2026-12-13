@@ -1,0 +1,255 @@
+{
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "tool": "assets-src/fx-flare/flash_guide.py",
+ "sources": {
+  "W": "https://www.w3.org/TR/WCAG22/ (2.3.1; general flash and red flash thresholds; relative luminance)",
+  "U": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+  "G": "https://www.w3.org/WAI/WCAG22/Techniques/general/G176"
+ },
+ "terms": {
+  "changeOfRelativeLuminance": 0.1,
+  "theDarkerStateBelow": 0.8,
+  "flashesInASecondOver": 3,
+  "fieldCssPx": [
+   341,
+   256
+  ],
+  "shareOfTheField": 0.25,
+  "safeAreaCssPx2": 21824,
+  "saturatedRedShare": 0.8,
+  "redDifferenceInTheUcsDiagramOver": 0.2,
+  "blockCssPx": 10,
+  "stretchSteps": 180,
+  "stepsInASecond_byName_sim_step_hz": 60
+ },
+ "window": "phoneSideways",
+ "main": null,
+ "head": "8bceeb8ed4626d73cd32b632a3b2806433aee2d5",
+ "words": {
+  "on": {
+   "replay": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "flashing": "on",
+   "sceneReduce": false,
+   "pictures": 180,
+   "steps": [
+    48787,
+    48966
+   ],
+   "ticks": [
+    47819,
+    47998
+   ],
+   "windowPx": [
+    2556,
+    1179
+   ],
+   "deviceScale": 3,
+   "blockPx": 30,
+   "fieldPx": [
+    1023,
+    768
+   ],
+   "safeAreaPx": 196416,
+   "mostFlashesOfABlockInAOneSecondPeriod": 5,
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 9000,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 6300,
+    "thatWithinOneField_px": 6300,
+    "thatWithinOneField_cssPx2": 700,
+    "shareOfTheSafeArea": 0.032,
+    "thatSecondBeginsAtStep": 48844,
+    "over": false
+   },
+   "byTheMoment": {
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 22500,
+    "thatInCssPx2": 2500,
+    "shareOfTheSafeArea": 0.115,
+    "largeTransitions": 0,
+    "mostLargeFlashesInAOneSecondPeriod": 0,
+    "over": false
+   },
+   "red": {
+    "blockStatesOfSaturatedRed": 19,
+    "mostPxOfSaturatedRedOnOnePicture": 4112,
+    "redTransitions": 0,
+    "mostRedFlashesOfABlockInAOneSecondPeriod": 0,
+    "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
+    "thatWithinOneField_px": 0,
+    "shareOfTheSafeArea": 0.0,
+    "over": false
+   },
+   "atCoarserBlocks": {
+    "20 css px": {
+     "mostFlashes": 3,
+     "pxOverInOneSecond": 0,
+     "withinOneField_px": 0,
+     "largeTransitions": 0
+    },
+    "60 css px": {
+     "mostFlashes": 2,
+     "pxOverInOneSecond": 0,
+     "withinOneField_px": 0,
+     "largeTransitions": 0
+    }
+   },
+   "overTheGuidesBar": false,
+   "byTheScreenAndTheEye": {
+    "mmPerPx_fromThePlan": 0.0553,
+    "planLine": "game-plan/BALANCE-feel.md l.60",
+    "theWholeAreaOfTheWorstSecond_mm2": 19.3,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 58
+   }
+  },
+  "reduced": {
+   "replay": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "flashing": "reduced",
+   "sceneReduce": false,
+   "pictures": 180,
+   "steps": [
+    48787,
+    48966
+   ],
+   "ticks": [
+    47819,
+    47998
+   ],
+   "windowPx": [
+    2556,
+    1179
+   ],
+   "deviceScale": 3,
+   "blockPx": 30,
+   "fieldPx": [
+    1023,
+    768
+   ],
+   "safeAreaPx": 196416,
+   "mostFlashesOfABlockInAOneSecondPeriod": 5,
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 2700,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 1800,
+    "thatWithinOneField_px": 1800,
+    "thatWithinOneField_cssPx2": 200,
+    "shareOfTheSafeArea": 0.009,
+    "thatSecondBeginsAtStep": 48835,
+    "over": false
+   },
+   "byTheMoment": {
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 22500,
+    "thatInCssPx2": 2500,
+    "shareOfTheSafeArea": 0.115,
+    "largeTransitions": 0,
+    "mostLargeFlashesInAOneSecondPeriod": 0,
+    "over": false
+   },
+   "red": {
+    "blockStatesOfSaturatedRed": 19,
+    "mostPxOfSaturatedRedOnOnePicture": 4201,
+    "redTransitions": 0,
+    "mostRedFlashesOfABlockInAOneSecondPeriod": 0,
+    "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
+    "thatWithinOneField_px": 0,
+    "shareOfTheSafeArea": 0.0,
+    "over": false
+   },
+   "atCoarserBlocks": {
+    "20 css px": {
+     "mostFlashes": 2,
+     "pxOverInOneSecond": 0,
+     "withinOneField_px": 0,
+     "largeTransitions": 0
+    },
+    "60 css px": {
+     "mostFlashes": 2,
+     "pxOverInOneSecond": 0,
+     "withinOneField_px": 0,
+     "largeTransitions": 0
+    }
+   },
+   "overTheGuidesBar": false,
+   "byTheScreenAndTheEye": {
+    "mmPerPx_fromThePlan": 0.0553,
+    "planLine": "game-plan/BALANCE-feel.md l.60",
+    "theWholeAreaOfTheWorstSecond_mm2": 5.5,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 31
+   }
+  },
+  "off": {
+   "replay": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "flashing": "off",
+   "sceneReduce": false,
+   "pictures": 180,
+   "steps": [
+    48787,
+    48966
+   ],
+   "ticks": [
+    47819,
+    47998
+   ],
+   "windowPx": [
+    2556,
+    1179
+   ],
+   "deviceScale": 3,
+   "blockPx": 30,
+   "fieldPx": [
+    1023,
+    768
+   ],
+   "safeAreaPx": 196416,
+   "mostFlashesOfABlockInAOneSecondPeriod": 5,
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 2700,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 1800,
+    "thatWithinOneField_px": 1800,
+    "thatWithinOneField_cssPx2": 200,
+    "shareOfTheSafeArea": 0.009,
+    "thatSecondBeginsAtStep": 48835,
+    "over": false
+   },
+   "byTheMoment": {
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 18000,
+    "thatInCssPx2": 2000,
+    "shareOfTheSafeArea": 0.092,
+    "largeTransitions": 0,
+    "mostLargeFlashesInAOneSecondPeriod": 0,
+    "over": false
+   },
+   "red": {
+    "blockStatesOfSaturatedRed": 19,
+    "mostPxOfSaturatedRedOnOnePicture": 3943,
+    "redTransitions": 0,
+    "mostRedFlashesOfABlockInAOneSecondPeriod": 0,
+    "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
+    "thatWithinOneField_px": 0,
+    "shareOfTheSafeArea": 0.0,
+    "over": false
+   },
+   "atCoarserBlocks": {
+    "20 css px": {
+     "mostFlashes": 2,
+     "pxOverInOneSecond": 0,
+     "withinOneField_px": 0,
+     "largeTransitions": 0
+    },
+    "60 css px": {
+     "mostFlashes": 2,
+     "pxOverInOneSecond": 0,
+     "withinOneField_px": 0,
+     "largeTransitions": 0
+    }
+   },
+   "overTheGuidesBar": false,
+   "byTheScreenAndTheEye": {
+    "mmPerPx_fromThePlan": 0.0553,
+    "planLine": "game-plan/BALANCE-feel.md l.60",
+    "theWholeAreaOfTheWorstSecond_mm2": 5.5,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 31
+   }
+  }
+ }
+}

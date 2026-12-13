@@ -1,0 +1,708 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_motion_wear.py sheet",
+ "tree": "cfa9d764721e3490f8f7a2ba2d5199f4dd5e731a",
+ "the_stills_tree": "cfa9d764721e3490f8f7a2ba2d5199f4dd5e731a",
+ "main": "main 57b00891",
+ "the_datas_start_of_the_view": 0.75,
+ "seed": 20261202,
+ "the_pieces_in_use_bounded_sha256": {
+  "wear_a": "02be83fbd86e9b12962985d0a6a639344bc75486e0d0f42988b54fe11bf2f995",
+  "wear_b": "dc30bb0cfbc3a97ede84aea181108f1ec125c3f55569025b1f15de7af72270a8",
+  "wear_c": "f4720029a62e6f6058e1ba0a90544b9fcf767a350b7042537fa4bc34bfd9619f",
+  "wear_d": "041addf5214606f608784db8ab6bd042293defb287a1554e74fb05db51b4dc2a",
+  "wear_e": "44eb9a16750c3bfe32d20606df72c63c47d36cf2f20b2b8a857df79dbd79427c"
+ },
+ "the_mild_pieces_as_they_were_sha256": {
+  "wear_a": "d5cb16560892010ee596f160398ea76af109bdf4fe9f46e5ebbffadaefd9de9f",
+  "wear_b": "119c97f738dca920297ff8d93065e0d2e38f0fd395d66abe5a821f6b25db0233",
+  "wear_c": "e6b702313708dded30cde0aa399ed4dede25652a691a700ad28262ec8312c657",
+  "wear_d": "a85652b449ebf69eb459ebe5072847292f27a3e3c65974d70730fbc7340f7c81",
+  "wear_e": "0442a7b3a5d7da0f0062061b2e19eaccd0b82dfaf4f74eabaf50a53973ab32ea"
+ },
+ "the_step": {
+  "blur_px": 1.2,
+  "times": 0.9,
+  "dark_reach_px": 1
+ },
+ "only_the_five_pieces_of_wear_differ_the_tile_is_the_bounded_one_in_both_runs": true,
+ "views": {
+  "whole": {
+   "wide": {
+    "px_a_L": 80.0,
+    "ticks": [
+     60,
+     61,
+     62,
+     63,
+     64,
+     65
+    ],
+    "the_view_moves_a_step_px": [
+     [
+      0.0,
+      -5.344
+     ],
+     [
+      0.0,
+      -5.343
+     ],
+     [
+      0.0,
+      -5.342
+     ],
+     [
+      0.0,
+      -5.341
+     ],
+     [
+      0.0,
+      -5.341
+     ]
+    ],
+    "the_box_at_the_first_step": [
+     1200,
+     520,
+     1660,
+     820
+    ],
+    "px_of_the_box": 138000,
+    "worn_px_of_the_followed_ground": 44527,
+    "px_of_the_box_that_differ_each_step": [
+     27173,
+     27007,
+     27081,
+     27184,
+     27122,
+     27120
+    ],
+    "mean_step_on_the_worn_px": {
+     "mild": 9.003,
+     "bound": 8.625,
+     "bound_times_mild": 0.958
+    },
+    "mean_change_of_a_worn_px_between_two_steps": {
+     "mild_each_pair": [
+      3.609,
+      6.537,
+      3.594,
+      3.785,
+      6.691
+     ],
+     "bound_each_pair": [
+      3.402,
+      6.177,
+      3.388,
+      3.561,
+      6.32
+     ],
+     "mild": 4.843,
+     "bound": 4.57,
+     "bound_times_mild": 0.944
+    },
+    "mean_change_of_a_px_of_the_whole_box": {
+     "mild": 5.339,
+     "bound": 5.251
+    },
+    "spread_of_a_worn_px_over_all_steps": {
+     "mild": 2.865,
+     "bound": 2.703
+    },
+    "cuts": {
+     "mild": [
+      {
+       "file": "out/work/floors/mw-kept/mild-whole-wide-step1.png",
+       "sha256": "fcfff7bb61a37890960329d3cecfc6d9c241eef51a11d5bf1d2344570d1354e7",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-whole-wide-step2.png",
+       "sha256": "75e1a00ac15a600f5c0d7d50fa57e98e526f43efda8a30d09bd984ef5f954a60",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-whole-wide-step3.png",
+       "sha256": "ebef0a19f30485b09318875134e6c762a274e0b65c86223bcdf484c28e7cb274",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-whole-wide-step4.png",
+       "sha256": "5ef81a9bc8d3c0e2ff50d2a0a203a50f64fa11c91230d738b7de752b30725d53",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-whole-wide-step5.png",
+       "sha256": "372afb6f3af3c54941ae3c36e9041324a914be1eb3dfb28ce59b02e8faba49c1",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-whole-wide-step6.png",
+       "sha256": "e970ebeb3ea2969340282ae28b6d3976d6a4923fee193c779fa204bdeef8ac47",
+       "step": 6,
+       "tick": 65
+      }
+     ],
+     "bound": [
+      {
+       "file": "out/work/floors/mw-kept/bound-whole-wide-step1.png",
+       "sha256": "7a4d39e559c1ac62da9ffa27cfc258c0ea287e52887d2bfdca9f57f2b42133c2",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-whole-wide-step2.png",
+       "sha256": "e022bdb49137c688fca06ba50c62d6399442e510771f41249b56b9ce94955276",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-whole-wide-step3.png",
+       "sha256": "3a727a12b23d58f138d0690cbe93b4e9aa8152a59a6ca394807a677afdd1e698",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-whole-wide-step4.png",
+       "sha256": "907e697a32e1561bb664b280f883d6530abafc3470300a8a60b710c392ac1a75",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-whole-wide-step5.png",
+       "sha256": "8f02d2864305c1c3928c413d51fe7f5e8e7333d9073cdf9b2f3612a7cf2dc18b",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-whole-wide-step6.png",
+       "sha256": "638e2c469b4f58e695aebe6f379ec31eaa217335dac3d24fd9593010a09e0713",
+       "step": 6,
+       "tick": 65
+      }
+     ]
+    },
+    "the_worn_px": {
+     "file": "out/work/floors/mw-kept/worn-whole-wide.png",
+     "sha256": "e0112b0d58d3a488a43101206e4569d39f211ec1ef1cf3259747709971c2f74c"
+    }
+   },
+   "phoneUpright": {
+    "px_a_L": 96.442,
+    "ticks": [
+     60,
+     61,
+     62,
+     63,
+     64,
+     65
+    ],
+    "the_view_moves_a_step_px": [
+     [
+      0.0,
+      -6.442
+     ],
+     [
+      0.0,
+      -6.441
+     ],
+     [
+      0.0,
+      -6.44
+     ],
+     [
+      0.0,
+      -6.439
+     ],
+     [
+      0.0,
+      -6.438
+     ]
+    ],
+    "the_box_at_the_first_step": [
+     440,
+     240,
+     900,
+     540
+    ],
+    "px_of_the_box": 138000,
+    "worn_px_of_the_followed_ground": 61827,
+    "px_of_the_box_that_differ_each_step": [
+     39346,
+     39317,
+     39433,
+     39362,
+     39326,
+     39415
+    ],
+    "mean_step_on_the_worn_px": {
+     "mild": 7.49,
+     "bound": 7.095,
+     "bound_times_mild": 0.947
+    },
+    "mean_change_of_a_worn_px_between_two_steps": {
+     "mild_each_pair": [
+      4.006,
+      4.915,
+      3.935,
+      4.946,
+      3.935
+     ],
+     "bound_each_pair": [
+      3.713,
+      4.568,
+      3.653,
+      4.596,
+      3.649
+     ],
+     "mild": 4.347,
+     "bound": 4.036,
+     "bound_times_mild": 0.928
+    },
+    "mean_change_of_a_px_of_the_whole_box": {
+     "mild": 4.777,
+     "bound": 4.638
+    },
+    "spread_of_a_worn_px_over_all_steps": {
+     "mild": 2.22,
+     "bound": 2.062
+    },
+    "cuts": {
+     "mild": [
+      {
+       "file": "out/work/floors/mw-kept/mild-whole-phoneUpright-step1.png",
+       "sha256": "b45365c6436adc2448794e6c3b9940566730d18e945d566d9eb018b2ada85fc6",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-whole-phoneUpright-step2.png",
+       "sha256": "6d1d02acd85597df84efd2f41351e05df19a383a1e07c6f720e80d7ccfbf0324",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-whole-phoneUpright-step3.png",
+       "sha256": "c0d54a8a13b1b4cd75dc46026d8bcf5fcfea10f2d50504a69c37e5f65ce47f85",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-whole-phoneUpright-step4.png",
+       "sha256": "1452cd1d22a82048fd355c7a73d99f88b65e9e8e2e69a8ba507385a7cecd461d",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-whole-phoneUpright-step5.png",
+       "sha256": "7daa950d4a5c831ecf1e1a304fe66310c13f3cf22986c3ea9bd2f44b266c5d83",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-whole-phoneUpright-step6.png",
+       "sha256": "0ea06b6f3b29ae2737b860c2f5c012441e33489d988f8cbab1443deff7887f48",
+       "step": 6,
+       "tick": 65
+      }
+     ],
+     "bound": [
+      {
+       "file": "out/work/floors/mw-kept/bound-whole-phoneUpright-step1.png",
+       "sha256": "6d3a94c7c503a19d5343fcc68726cbad5400c6b53febcfb5ee784345fbcdc5a3",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-whole-phoneUpright-step2.png",
+       "sha256": "a5097bf0aea1a6e3d9dae52bb9af11a83d4cdb8ba1482cd6421a67020394d68a",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-whole-phoneUpright-step3.png",
+       "sha256": "e5188ecb164d11e755753df241717c21c767db74a7fde2b723ae060754cfcf78",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-whole-phoneUpright-step4.png",
+       "sha256": "0d8c716e1d17d8a711a24ee0866819e5f8dba35f465fa5e31d51442941617524",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-whole-phoneUpright-step5.png",
+       "sha256": "72bbc7cbd1cac6a578fd8c9b70d5bbf7badedaf2c016e7f79488607f3085a91d",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-whole-phoneUpright-step6.png",
+       "sha256": "bc51523654ef2ae1404a64c718cefbc90ee267d4f4c6099946d1739ee34869d9",
+       "step": 6,
+       "tick": 65
+      }
+     ]
+    },
+    "the_worn_px": {
+     "file": "out/work/floors/mw-kept/worn-whole-phoneUpright.png",
+     "sha256": "5dbbd05bdd5030cd23229625893726553ce489bc820b8601a5df1126464af24b"
+    }
+   }
+  },
+  "closer": {
+   "wide": {
+    "px_a_L": 106.667,
+    "ticks": [
+     60,
+     61,
+     62,
+     63,
+     64,
+     65
+    ],
+    "the_view_moves_a_step_px": [
+     [
+      0.0,
+      -7.114
+     ],
+     [
+      0.0,
+      -7.113
+     ],
+     [
+      0.0,
+      -7.113
+     ],
+     [
+      0.0,
+      -7.113
+     ],
+     [
+      0.0,
+      -7.113
+     ]
+    ],
+    "the_box_at_the_first_step": [
+     1200,
+     520,
+     1660,
+     820
+    ],
+    "px_of_the_box": 138000,
+    "worn_px_of_the_followed_ground": 59644,
+    "px_of_the_box_that_differ_each_step": [
+     36448,
+     36635,
+     36571,
+     36632,
+     36418,
+     36497
+    ],
+    "mean_step_on_the_worn_px": {
+     "mild": 7.083,
+     "bound": 6.74,
+     "bound_times_mild": 0.952
+    },
+    "mean_change_of_a_worn_px_between_two_steps": {
+     "mild_each_pair": [
+      1.064,
+      0.776,
+      1.051,
+      1.015,
+      6.713
+     ],
+     "bound_each_pair": [
+      1.0,
+      0.732,
+      0.989,
+      0.958,
+      6.341
+     ],
+     "mild": 2.124,
+     "bound": 2.004,
+     "bound_times_mild": 0.944
+    },
+    "mean_change_of_a_px_of_the_whole_box": {
+     "mild": 2.288,
+     "bound": 2.237
+    },
+    "spread_of_a_worn_px_over_all_steps": {
+     "mild": 2.334,
+     "bound": 2.2
+    },
+    "cuts": {
+     "mild": [
+      {
+       "file": "out/work/floors/mw-kept/mild-closer-wide-step1.png",
+       "sha256": "707908109a545cb9203e3570c4f1abca1618a9353fccc6caa16f6488c446d6b5",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-closer-wide-step2.png",
+       "sha256": "192d6c358a19daf9fb35c886aa1fd59931d849bd235dc1b81e6ed2223756052a",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-closer-wide-step3.png",
+       "sha256": "7fc9ec4a5fec423a6be05063cd4bf37cec830680eaff4608fa9dabe63751d8ec",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-closer-wide-step4.png",
+       "sha256": "c9e43980dd276a29cc51c7b98941ee307af4441d62795545fd4147535db9625b",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-closer-wide-step5.png",
+       "sha256": "0f819465ca94b5d3517abce1c9c5bdbe3093894ef0dd03a53aa07390a8c6c4c4",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-closer-wide-step6.png",
+       "sha256": "17d8635fe84654684019c5019a4519b34a5a9ce562ff81d77bc5025aeda08d07",
+       "step": 6,
+       "tick": 65
+      }
+     ],
+     "bound": [
+      {
+       "file": "out/work/floors/mw-kept/bound-closer-wide-step1.png",
+       "sha256": "ef6de7a5a247b9abf097952046d4ad8ebbf1b5e2b6b838c74aaa843ec6ab403f",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-closer-wide-step2.png",
+       "sha256": "205a545e9be9a2cb36cd1572252c6e151a92b785f3dba31195573e2efb3cf96d",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-closer-wide-step3.png",
+       "sha256": "b5739529d56d9d0689b49c4ddbb6f41bfebdda5c4075af9abf99a2f96e119f3a",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-closer-wide-step4.png",
+       "sha256": "222f43e0ebc60c8d08445530f2b2fdc9c61b0c8af56a59ec081df321ceca30ef",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-closer-wide-step5.png",
+       "sha256": "e3c45f1417b3b89d47e724b94336dcadffaf78027dc331def49ef3d18b911c53",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-closer-wide-step6.png",
+       "sha256": "611e4d1f8c18dc5da7b8c8742192b5fbd7a16226db17238dd03c00a14bc5f0ed",
+       "step": 6,
+       "tick": 65
+      }
+     ]
+    },
+    "the_worn_px": {
+     "file": "out/work/floors/mw-kept/worn-closer-wide.png",
+     "sha256": "65d57e8a754644da76ce7cd873350557708fef2be0da86b6cbd5c52a58f92fa4"
+    }
+   },
+   "phoneUpright": {
+    "px_a_L": 128.589,
+    "ticks": [
+     60,
+     61,
+     62,
+     63,
+     64,
+     65
+    ],
+    "the_view_moves_a_step_px": [
+     [
+      0.0,
+      -8.576
+     ],
+     [
+      0.0,
+      -8.575
+     ],
+     [
+      0.0,
+      -8.575
+     ],
+     [
+      0.0,
+      -8.575
+     ],
+     [
+      0.0,
+      -8.575
+     ]
+    ],
+    "the_box_at_the_first_step": [
+     480,
+     80,
+     940,
+     380
+    ],
+    "px_of_the_box": 138000,
+    "worn_px_of_the_followed_ground": 53457,
+    "px_of_the_box_that_differ_each_step": [
+     35302,
+     35188,
+     35206,
+     35193,
+     35117,
+     35164
+    ],
+    "mean_step_on_the_worn_px": {
+     "mild": 5.859,
+     "bound": 5.513,
+     "bound_times_mild": 0.941
+    },
+    "mean_change_of_a_worn_px_between_two_steps": {
+     "mild_each_pair": [
+      2.799,
+      3.892,
+      3.009,
+      3.896,
+      2.937
+     ],
+     "bound_each_pair": [
+      2.577,
+      3.595,
+      2.774,
+      3.588,
+      2.71
+     ],
+     "mild": 3.307,
+     "bound": 3.049,
+     "bound_times_mild": 0.922
+    },
+    "mean_change_of_a_px_of_the_whole_box": {
+     "mild": 3.61,
+     "bound": 3.51
+    },
+    "spread_of_a_worn_px_over_all_steps": {
+     "mild": 1.724,
+     "bound": 1.591
+    },
+    "cuts": {
+     "mild": [
+      {
+       "file": "out/work/floors/mw-kept/mild-closer-phoneUpright-step1.png",
+       "sha256": "ed3bbc94ba7365303b5eb76e0927f0065d512ae2f5f66ff4513b9171a84398a5",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-closer-phoneUpright-step2.png",
+       "sha256": "4c66221c4f1a9f8e743dda6f6fe0764b05635d4dab620530724bcfbf3868916a",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-closer-phoneUpright-step3.png",
+       "sha256": "8e40c00b43c78f8d17f7d31ef0a510dfc030d96ff331d0955ee247aee439f5ef",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-closer-phoneUpright-step4.png",
+       "sha256": "f6b4e36d98fb94c76d1d094c5c183e7458b4479b574b76ed73b76056e9e462f8",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-closer-phoneUpright-step5.png",
+       "sha256": "acd3ea5ed44beb5e2489024bf823450670d0a271ab6d98c1bd803338aa7bf6a4",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/mw-kept/mild-closer-phoneUpright-step6.png",
+       "sha256": "af874e8eb4f7aff5b48a68995d60ea593fd44770ece11f824b98fec769756c08",
+       "step": 6,
+       "tick": 65
+      }
+     ],
+     "bound": [
+      {
+       "file": "out/work/floors/mw-kept/bound-closer-phoneUpright-step1.png",
+       "sha256": "3df1b19a340eec0a5bbe5283a7f092f6cf89687b751af180d9918d9ec599aaaa",
+       "step": 1,
+       "tick": 60
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-closer-phoneUpright-step2.png",
+       "sha256": "ebe0062d1dced72d35b87d9cb38366e6930435b45545c8284768055f19a516fd",
+       "step": 2,
+       "tick": 61
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-closer-phoneUpright-step3.png",
+       "sha256": "857ed42d20738d5603758fcf7de58957b75640b9d3ba85695ef2a63dd162c8fc",
+       "step": 3,
+       "tick": 62
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-closer-phoneUpright-step4.png",
+       "sha256": "a2dbf537c07671d4f7c17173817edf5cf500d7ee2afeb3350dc06bd0db32acb8",
+       "step": 4,
+       "tick": 63
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-closer-phoneUpright-step5.png",
+       "sha256": "3f134caa4e3803325d70981dddffe9faa564ae53fa0feb982d7e85b0e4dc0b5b",
+       "step": 5,
+       "tick": 64
+      },
+      {
+       "file": "out/work/floors/mw-kept/bound-closer-phoneUpright-step6.png",
+       "sha256": "4b45fc67c7b7a2f42da5fd5a55e6e3ad8c426e205b24e47e66d697770c150e39",
+       "step": 6,
+       "tick": 65
+      }
+     ]
+    },
+    "the_worn_px": {
+     "file": "out/work/floors/mw-kept/worn-closer-phoneUpright.png",
+     "sha256": "e2bf3ce3882c4050eca8f47c137432ca22ebe0543ed489642e7be866383836d9"
+    }
+   }
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The worn earth with the bounded step of sharpening while the view moves, beside the mild step as it was, LA1.3, step by step, page 1 of 2, the computer, main 57b00891 - 990x5858.jpg",
+   "bytes": 2085146,
+   "quality": 92,
+   "size": [
+    990,
+    5858
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - The worn earth with the bounded step of sharpening while the view moves, beside the mild step as it was, LA1.3, step by step, page 2 of 2, the upright phone, main 57b00891 - 990x5858.jpg",
+   "bytes": 2085920,
+   "quality": 92,
+   "size": [
+    990,
+    5858
+   ]
+  }
+ ],
+ "fault": "A sheet of stills is not motion: a shimmer only a moving eye meets stays UNKNOWN until Brandon rides it. The measure is of the worn px the bound changed, not of every px of worn earth, and the box holds grass, paving and stones besides. The worn earth is still soft beside the grass at the closer start (it is painted coarser than it is drawn there), with the bound a little more so than with the mild step. One ride, six steps, straight up the screen; no turn, no slow glide. Drawn by the machine's software, not by a device's chip. The 300 percent panels are a little narrower than the others, and the picture of the worn px stands alone in its row.",
+ "seen": "My own reading, not a ruling. The two rows read alike at true size at both views; at 300 percent the bounded earth has a little less dark grain between its blades and no new speck. In the pictures of the change the two panels light up at the same places, the bounded one a little more faintly; the brightest lines are the rims of the paving, the same in both and not sharpened. By the measure a worn px changes between two steps with the bound a little less than with the mild step in every pair. So the worn earth shimmers no more with the bound than it did."
+}

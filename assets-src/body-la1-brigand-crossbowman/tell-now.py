@@ -28,11 +28,17 @@ import sys
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-PART = 'assets-src/body-la1-brigand-crossbowman'
+REGULAR = 'body-la1-brigand-crossbowman'
+# `--part <a part's folder>` (Dec 11, 2026, for the tougher form): the picks, the points, the keys' rule and the proof
+# folder are that part's, the cuts those of the driver run with the same word. Without it all is the regular's.
+NAME = sys.argv[sys.argv.index('--part') + 1] if '--part' in sys.argv[1:] else REGULAR
+PART = f'assets-src/{NAME}'
 PICK = json.load(open(os.path.join(ROOT, f'{PART}/tell-now.json')))
 POINTS = json.load(open(os.path.join(ROOT, f'{PART}/release.json')))
 KEYS = json.load(open(os.path.join(ROOT, f'{PART}/keys.json')))
-CUTS = 'out/work/crossbowman/tell-now'
+CUTS = 'out/work/crossbowman/tell-now' if NAME == REGULAR else f'out/work/crossbowman/tell-now-{NAME}'
+# How the sheet calls him: a word of the part's picks (`who`), the regular's name without it.
+WHO = PICK.get('who', 'Brigand Crossbowman')
 PROOF = f'{PART}/proof'
 AFTER = '--after' in sys.argv[1:]
 RECORD = f'{PROOF}/tell-after.json' if AFTER else f'{PROOF}/tell-now.json'
@@ -112,7 +118,12 @@ def main():
                           'shapesByCodeAtHisSight': len(shapes), 'picturesAtHisSight': names, 'nearestFoeByTheRules': s['key']['foe']})
         if AFTER and not facts[-1]['shapesByCodeAtHisSight']:
             raise SystemExit(f'{win["window"]}: --after, and no shape laid by code meets the square round his sight\'s place on the last step of the key: this tree lays no glint there')
-        if not all(f['redOfHisQuarrelHeadWithinHeadLOfHisSight'] for f in facts[-1:]):
+        # THE PLACE IS PROVED AGAINST HIS QUARREL on the sheet without the glint alone. With --after the red is TOLD and
+        # stops nothing (MEASURED Dec 11, 2026, on the tree that lays the glint: from the step the shapes are laid on
+        # no red of his quarrel's head is left by the place in the computer's and the iPad's window; and a hit's flash
+        # or another weapon's light may lie over him on any step of a ride with every weapon).
+        ref = None if AFTER else facts[-1]
+        if ref and not ref['redOfHisQuarrelHeadWithinHeadLOfHisSight']:
             raise SystemExit(f'{win["window"]}: on the last step no pixel of the quarrel head\'s red lies within {PICK["headL"]} L of his sight\'s place: the place of release.json does not lie by his quarrel in the game\'s picture')
         shown = [steps[0], steps[len(steps) // 2], steps[-1]] if len(steps) >= 3 else steps
         pictures = [Image.open(at(f'{CUTS}/{s["png"]}')).convert('RGB') for s in shown]
@@ -120,23 +131,30 @@ def main():
         if any(px == 0 for px in apart):
             raise SystemExit(f'{win["window"]}: two of the stills set side by side are the same picture: the sheet would set a thing beside itself')
         last = facts[-1]
-        told.append({'window': win['window'], 'name': win['name'], 'width': win['width'], 'height': win['height'], 'level': win['level'], 'field': win['field'], 'sameData': win['sameData'],
+        told.append({'window': win['window'], 'name': win['name'], 'width': win['width'], 'height': win['height'], 'replay': win.get('replay', ride['replay']), 'ridesWithoutSuchAHold': win.get('ridesWithoutSuchAHold', []), 'level': win['level'], 'field': win['field'], 'sameData': win['sameData'],
                      'pxPerL': steps[0]['cut']['pxPerL'], 'cut': {'w': steps[0]['cut']['w'], 'h': steps[0]['cut']['h']}, 'stepsTheKeyIsLaidOn': [s['step'] for s in steps],
-                     'standIns': win['standIns'], 'releaseKeyLaidAtHisPlaceOnTheStepAfter': win['releaseKey'], 'holdsPassedOverThatDidNotComeToHisShot': win.get('passed', []), 'stillsShown': [s['step'] for s in shown], 'pixelsThatDifferBetweenTheStillsShown': apart, 'steps': facts})
+                     'standIns': win['standIns'], 'releaseKeyLaidAtHisPlaceOnTheStepAfter': win['releaseKey'], 'holdsPassedOverThatDidNotComeToHisShot': win.get('passed', []), 'thePlaceProvedOnStep': ref['step'] if ref else None, 'stillsShown': [s['step'] for s in shown], 'pixelsThatDifferBetweenTheStillsShown': apart, 'steps': facts})
         what = ['the first', 'the middle', 'the last'][:len(shown)]
         by_step = {f['step']: f['shapesByCodeAtHisSight'] for f in facts}
-        cells = [(p, [f'step {s["step"]}, {w}', f'{len(s["laid"])} laid in the cut', f'{by_step[s["step"]]} shapes by code at his sight' if AFTER else 'no shape by code at his sight']) for p, s, w in zip(pictures, shown, what)]
+        # a cut of a window that shows more ground a pixel is narrower than the long words: the short words then
+        fit = lambda picture, long, short: long if probe.textlength(long, font=f_small) <= picture.width else short
+        cells = [(p, [f'step {s["step"]}, {w}', f'{len(s["laid"])} laid in the cut', fit(p, f'{by_step[s["step"]]} shapes by code at his sight', f'{by_step[s["step"]]} by code at his sight') if AFTER else 'no shape by code at his sight']) for p, s, w in zip(pictures, shown, what)]
         passed = win.get('passed', [])
         over = f'; passed over, {len(passed)} earlier holds that did not come to his shot' if passed else ''
-        rows.append((f'{win["name"].upper()}, {win["width"]}x{win["height"]}, {steps[0]["cut"]["pxPerL"]:.1f} px a L: the key laid on {len(steps)} steps, {steps[0]["step"]} to {steps[-1]["step"]}, then his release key{over}; at true size, and the last step {big} times',
+        its = f' ({os.path.basename(win["replay"])}, {win["level"]})' if isinstance(ride['replay'], list) else ''
+        rows.append((f'{win["name"].upper()}, {win["width"]}x{win["height"]}, {steps[0]["cut"]["pxPerL"]:.1f} px a L{its}: the key laid on {len(steps)} steps, {steps[0]["step"]} to {steps[-1]["step"]}, then his release key{over}; at true size, and the last step {big} times',
                      cells, pictures[-1], (last['sightOnTheCutPx'][0], last['sightOnTheCutPx'][1])))
     head_l = PICK['headL']
     lasts = [t['steps'][-1] for t in told]
-    spread = (f'{min(f["itsMiddleBehindTheSightPx"] for f in lasts)} to {max(f["itsMiddleBehindTheSightPx"] for f in lasts)} px behind and '
-              f'{min(f["itsMiddleAboveTheSightPx"] for f in lasts)} to {max(f["itsMiddleAboveTheSightPx"] for f in lasts)} px above')
+    spread = '' if AFTER else (f'{min(f["itsMiddleBehindTheSightPx"] for f in lasts)} to {max(f["itsMiddleBehindTheSightPx"] for f in lasts)} px behind and '
+                               f'{min(f["itsMiddleAboveTheSightPx"] for f in lasts)} to {max(f["itsMiddleAboveTheSightPx"] for f in lasts)} px above')
+    red = ', '.join(f'{t["name"]} {t["steps"][0]["redOfHisQuarrelHeadWithinHeadLOfHisSight"]} and {t["steps"][-1]["redOfHisQuarrelHeadWithinHeadLOfHisSight"]}' for t in told)
+    code = ', '.join(f'{t["name"]} {t["steps"][0]["shapesByCodeAtHisSight"]} and {t["steps"][-1]["shapesByCodeAtHisSight"]}' for t in told)
     head = [
         'Every cell is ONE STEP OF THE GAME, cut from the game\'s own picture round the kneeling Crossbowman: at true size a pixel of the game is a pixel of this sheet.',
-        f'BY THE RULES AND THE SCENE: the stored ride {os.path.basename(ride["replay"])} as it is stored ({ride["windows"][0]["level"]}), stepped until the game itself lays `{key}`,',
+        (f'BY THE RULES AND THE SCENE: a window the first of the picks\' {len(ride["replay"])} stored rides that shows him so (named in its row), as it is stored, stepped until the game itself lays `{key}`,'
+         if isinstance(ride['replay'], list) else
+         f'BY THE RULES AND THE SCENE: the stored ride {os.path.basename(ride["replay"])} as it is stored ({ride["windows"][0]["level"]}), stepped until the game itself lays `{key}`,'),
         'the last key of his wind-up (the plan\'s W3), whole on the picture, in a hold that comes to his shot (his release key laid at his place on the step after). No tick is typed.',
         'THE PLAN (game-plan/ENEMIES-behaviours.md l.246): `W3 holds the straight aiming silhouette, sight glint at the origin`; (ENEMIES-rosters.md l.69) for a regular',
         ('`no ground mark ..., the wind-up is the warning`. THIS TREE LAYS SHAPES BY CODE AT HIS SIGHT (the function `sightGlint`, src/world/effects/shots.ts, lays six); whose they are is the tree\'s to say.'
@@ -145,12 +163,18 @@ def main():
          if AFTER else 'PROVED BY THE SCRIPT on every step shown and not shown: NO SHAPE LAID BY CODE meets the square round his sight\'s place (release.json); the record names what does.'),
         'W3 IS ONE KEY HELD: the three stills of a row differ by the ground that moves under the view and by what passes him; the script proves that they differ and says in how many pixels.',
         f'THE TWO SMALL MARKS outside the enlarged cell, above it and left of it, point at his sight\'s place; nothing is drawn on the game\'s picture. ',
+    ] + ([
+        f'THE PLACE WAS PROVED AGAINST HIS BARE QUARREL on the regular\'s sheet without the glint ({REGULAR}/proof/tell-now.json); here the red of his quarrel\'s head is TOLD, and stops nothing.',
+        f'MEASURED, a window, on the FIRST step of the key and on the LAST: shapes by code at his sight: {code};',
+        f'pixels of his quarrel head\'s red (keys.json, dangerCue) within {head_l} L of the place: {red}. A ride with every weapon: a hit\'s flash or a weapon\'s light may lie over him.',
+    ] if AFTER else [
         f'PROVED on the last step of each window: red of his quarrel\'s head lies within {head_l} L of that place laid unturned; MEASURED there, its middle lies {spread} it:',
         'the game leans his key back in the wind-up (src/world/bodies/clip.ts, the wind-up\'s `tilt`), so a glint laid at the place must take the same turn about his feet.',
+    ]) + [
         f'The pack: the game\'s own ({ride["base"]}). The browser: {ride["browser"]}, drawn by {ride["drawing"]}.',
     ]
     foot = [STATUS]
-    title = 'Dusk Knight: the Brigand Crossbowman\'s tell as this tree draws it, the last key of his wind-up, SHAPES BY CODE LAID AT HIS SIGHT' if AFTER else 'Dusk Knight: the Brigand Crossbowman\'s tell as the game draws it today, the last key of his wind-up, NO SIGHT GLINT LAID'
+    title = f'Dusk Knight: the {WHO}\'s tell as this tree draws it, the last key of his wind-up, SHAPES BY CODE LAID AT HIS SIGHT' if AFTER else f'Dusk Knight: the {WHO}\'s tell as the game draws it today, the last key of his wind-up, NO SIGHT GLINT LAID'
     mark = 2 * gap
     widths = [sum(p.width for p, _ in cells) + len(cells) * gap + mark + big_p.width * big for _, cells, big_p, _ in rows]
     text_w = max([probe.textlength(t, font=f_text) for t in head + foot] + [probe.textlength(r[0], font=f_bold) for r in rows])
@@ -186,8 +210,9 @@ def main():
     for t in foot:
         draw.text((pad, y), t, font=f_text, fill=INK)
         y += line
-    stem = ('Dusk Knight - Brigand Crossbowman, his tell as this tree draws it, the last key of his wind-up with the sight glint laid, the four windows' if AFTER
-            else 'Dusk Knight - Brigand Crossbowman, his tell as the game draws it today, the last key of his wind-up with no sight glint laid, the four windows')
+    which = 'the four windows' if len(told) == 4 else ', '.join(t['name'] for t in told)
+    stem = (f'Dusk Knight - {WHO}, his tell as this tree draws it, the last key of his wind-up with the sight glint laid, {which}' if AFTER
+            else f'Dusk Knight - {WHO}, his tell as the game draws it today, the last key of his wind-up with no sight glint laid, {which}')
     os.makedirs(at(PROOF), exist_ok=True)
     for old in os.listdir(at(PROOF)):
         if old.startswith(stem + ' - '):

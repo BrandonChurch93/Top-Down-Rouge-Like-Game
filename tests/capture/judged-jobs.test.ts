@@ -6,6 +6,7 @@
 // names it), and the command's refusals. That a set made with `--jobs` is the set made without is MEASURED on
 // the command itself and said in the builder's record: it rides for many minutes and is no test's work.
 import { afterAll, describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';

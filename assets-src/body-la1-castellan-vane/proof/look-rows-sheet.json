@@ -1,0 +1,43 @@
+{
+ "made_by": "look-rows-sheet.py",
+ "was": "e05f08e5bd896a0ca2a1eeeb5dff61b712e0af53",
+ "tree": "the working tree of agent/knight-gallop-arc-2 over e05f08e5",
+ "window": "wide",
+ "pxPerL": 80.0,
+ "keyToGame": 0.289,
+ "ground": [
+  104,
+  98,
+  92
+ ],
+ "boots": {
+  "what": "columns the key's lowest rows stand off the boots of the key before its head was retaken, as it was and as cut; the test holds the cut",
+  "rows": 64,
+  "keys": {
+   "p3-v2-tell-1": {
+    "was": 6,
+    "cut": 0
+   },
+   "p3-v2-tell-2": {
+    "was": 0,
+    "cut": 0
+   }
+  }
+ },
+ "slid": {
+  "p3-v2-tell-1": 6,
+  "p3-v2-tell-2": 0
+ },
+ "takenOutPx": {
+  "p3-v2-recopen-1": 299
+ },
+ "changed": [
+  "p3-v2-tell-1",
+  "p3-v2-recopen-1"
+ ],
+ "gameStills": "NOT RUN: they wait for the pack",
+ "sheet": {
+  "file": "Dusk Knight - Castellan Vane Phase III, the thrust's tell 1 slid to its old boots and the open recovery's black horn taken out, as it was and as cut, wide window at 100 and 300 percent - 3230x3526.jpg",
+  "bytes": 1358981
+ }
+}

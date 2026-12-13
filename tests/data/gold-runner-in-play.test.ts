@@ -57,7 +57,7 @@ describe('the gold runner first comes where the data says, in play', () => {
     expect(goldRunner(data, home)).toBeNull();
     expect(goldRunner(data, data.level(levelId({ land: home.land, level: lesson! - 1 })))).toBeNull();
     expect(goldRunner(data, data.level(levelId({ land: home.land, level: lesson! })))).not.toBeNull();
-  });
+  }, RUNS_THE_LOOP_MS);
 
   it('comes once, with the wave clock on his first time or within ev_min_gap_s after it, no nearer the event before, and is the level\'s gold runner', () => {
     const start = { ...firstRideStart(data), level: levelId({ land: home.land, level: lesson! }), keptAlive: true } as RunStart;

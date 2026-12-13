@@ -1142,7 +1142,7 @@
   "body-la1-fox-plunder-rider": {
    "look": "enemy_la1_fox_plunder_rider",
    "form": "boss",
-   "frames": 108,
+   "frames": 110,
    "topPx": 624,
    "topFrame": "edge-rider-knife-tell-3",
    "sidePx": 323,
@@ -1157,7 +1157,7 @@
     "rider-caltrop-tell-3": [[1.885509, 0.78119]],
     "rider-caltrop-strike-1": [[1.864203, 0.752783], [1.857102, 0.759885]],
     "rider-caltrop-recovery-1": [[1.860653, 0.731478]],
-    "rider-knife-tell-1": [[1.935221, 0.735029]],
+    "rider-knife-tell-1": [[1.935221, 0.731478]],
     "rider-knife-strike-1": [[1.871305, 0.727927]],
     "rider-knife-recovery-1": [[1.871305, 0.724376]],
     "rider-caltrop-recovery-2": [[1.881958, 0.731478]],
@@ -1176,6 +1176,7 @@
     "move-6": [[1.260557, 0.98714]],
     "move-7": [[1.267658, 0.866411]],
     "move-8": [[1.253455, 0.891267]],
+    "coin-1": [[1.328023, 0.717274]],
     "gore-tell-1": [[1.750576, 0.90547]],
     "gore-tell-2": [[1.711516, 0.813148]],
     "gore-tell-3": [[1.558829, 0.90547]],
@@ -1193,7 +1194,7 @@
     "open-2": [[1.739923, 0.877063]],
     "open-1": [[1.729271, 0.877063]],
     "entry-1": [[1.764779, 1.143378]],
-    "entry-2": [[1.676008, 0.86286]],
+    "entry-2": [[1.676008, 0.855758]],
     "entry-3": [[1.835797, 0.94453]],
     "entry-4": [[1.68666, 0.816699]],
     "flinch-3": [[2.09856, 0.877063]],
@@ -1203,9 +1204,9 @@
     "death-1": [[1.729271, 0.930326]],
     "death-2": [[2.027543, 1.146929]],
     "death-3": [[2.034645, 1.02975]],
-    "death-4": [[1.349328, 1.0262]]
+    "death-4": [[1.114971, 1.0262]]
    },
-   "framesSha256": "301aa3c9821dde7c1b31f81d72c3e7ab07572c110c62e3027ac922394ac7ffb4"
+   "framesSha256": "ec21fa426e1552422008bbf47ae84a8d206802ae26e2e523ac548f08c7b6cf6f"
   },
   "body-la7-giant-redcap-cutthroat": {
    "look": "enemy_la7_giant_redcap_cutthroat",

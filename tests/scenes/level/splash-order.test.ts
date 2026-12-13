@@ -1,8 +1,10 @@
 // Where a line's splash at a death lies in the list (kit/REQUESTS.md R108; the lead's mail of Dec 4, 2026,
 // 11:16 AM MT: the Rot's splash at a rotted body's death "is listed UNDER the living bodies and OVER the
 // floor"). The splash is the death's burst that says a mutation line in `state` (burst-line.test.ts): it lies
-// on the floor, under every danger mark, every body and the knight; a burst that says no line is over them
-// all, as before. Every place is read from the run; no number of the game is typed.
+// on the floor, under every danger mark, every body and the knight; a burst that says no line lies with the
+// bodies, by the place of its death (the lead's fx57, row (b), of Dec 10, 2026, 7:06 AM MT;
+// spark-with-body.test.ts): over the danger marks on the ground and under the knight. Until that order it lay
+// over them all. Every place is read from the run; no number of the game is typed.
 import { describe, expect, it } from 'vitest';
 import { addHazard, ticksOf } from '../../../src/sim/contract/index';
 import type { SimEvent, WeaponShape } from '../../../src/sim/contract/index';
@@ -22,7 +24,7 @@ const UNDER: readonly ItemKind[] = ['ground'];
 const OVER: readonly ItemKind[] = ['warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'status', 'health', 'shot'];
 
 describe('a line\'s splash at a death in the list (R108)', () => {
-  it('the burst that says a line lies over the floor and under every danger mark, every body and the knight; a burst that says none is over every body and the knight (RED CONTROL), on one run', () => {
+  it('the burst that says a line lies over the floor and under every danger mark, every body and the knight; a burst that says none lies with the bodies, over the danger marks on the ground and under the knight (the other sort), on one run', () => {
     const run = madeRun();
     const model = new SceneModel();
     const state = run.dev.state;
@@ -61,8 +63,10 @@ describe('a line\'s splash at a death in the list (R108)', () => {
         } else {
           plain++;
           expect(b.state).toBeUndefined();
-          for (const it of list) if (it.kind === 'enemy' || it.kind === 'hazard') expect(list.indexOf(it), it.kind).toBeLessThan(at);
-          expect(knight).toBeLessThan(at);
+          // Since the lead's fx57, row (b), of Dec 10, 2026, 7:06 AM MT, it lies with the bodies, by the place
+          // of the death (spark-with-body.test.ts): over every danger mark on the ground, under the knight.
+          for (const it of list) if (it.kind === 'hazard' && it.edges !== true && it.line !== true) expect(list.indexOf(it), it.kind).toBeLessThan(at);
+          expect(knight).toBeGreaterThan(at);
         }
       }
     }

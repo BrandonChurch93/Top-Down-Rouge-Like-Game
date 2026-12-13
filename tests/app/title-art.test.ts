@@ -69,8 +69,10 @@ describe('the painting and the rider are laid where the register holds them', ()
     expect(new Set(titles.map((held) => held.file.shape))).toEqual(new Set(FAMILIES));
   }, READS_FILES_MS);
 
-  it('the place becomes the row of the file\'s family in its own box, its placeholder look and words gone; the layer becomes the rider\'s row in its own box; nothing else moves', () => {
+  it('the place becomes the row of the file\'s family in its own box, its placeholder look and words gone; the layer becomes the rider\'s row on his one place of the painting, the same box in every file of a family (O1615); nothing else moves', () => {
     expect(PLACED.length).toBeGreaterThan(NONE);
+    // The rider's box as laid, by family: pinned to the painting, it is one box a family whatever box the file carries.
+    const pinned = new Map<string, Set<string>>();
     for (const { name, file } of PLACED) {
       const before = structuredClone(file);
       const laid = withPaintings(file, yes);
@@ -82,10 +84,15 @@ describe('the painting and the rider are laid where the register holds them', ()
           const { fill: _fill, stroke: _stroke, stroke_w: _width, children: _words, ...kept } = was;
           expect(now, name).toEqual({ ...kept, part: paintingOf(file.shape) });
           expect(was.fill, name).toBeDefined();
-        } else if (isRider(was)) expect(now, name).toEqual({ ...was, part: RIDER_ROW });
-        else expect(now, name).toBe(was);
+        } else if (isRider(was)) {
+          expect(now, name).toEqual({ ...was, box: now.box, part: RIDER_ROW });
+          expect(now.box?.length, name).toBe(was.box?.length);
+          pinned.set(file.shape, (pinned.get(file.shape) ?? new Set<string>()).add(JSON.stringify(now.box)));
+        } else expect(now, name).toBe(was);
       });
     }
+    expect([...pinned.keys()].sort()).toEqual([...FAMILIES].sort());
+    for (const [family, boxes] of pinned) expect(boxes.size, family).toBe([family].length);
   }, READS_FILES_MS);
 
   it('a register with no such row leaves the file as it is, the same file; with one of the two the other stays as composed', () => {
@@ -96,7 +103,8 @@ describe('the painting and the rider are laid where the register holds them', ()
       const onlyRider = withPaintings(file, (part) => part === RIDER_ROW);
       file.elements.forEach((was, i) => {
         if (isPlace(was)) { expect(onlyPainting.elements[i]!.part, name).toBe(painting); expect(onlyRider.elements[i], name).toBe(was); }
-        else if (isRider(was)) { expect(onlyPainting.elements[i], name).toBe(was); expect(onlyRider.elements[i]!.part, name).toBe(RIDER_ROW); }
+        // The rider with no painting laid keeps the file's own box: he is pinned to a painting that is laid (O1615).
+        else if (isRider(was)) { expect(onlyPainting.elements[i], name).toBe(was); expect(onlyRider.elements[i], name).toEqual({ ...was, part: RIDER_ROW }); }
       });
       // A painting of another family is not this file's.
       for (const other of FAMILIES) if (other !== file.shape) expect(withPaintings(file, (part) => part === paintingOf(other)), name).toBe(file);

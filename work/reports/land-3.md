@@ -4,6 +4,49 @@ The team of Land 3 is the agent /root/boss_roles_builder (woken as such by the l
 Dec 9, 2026). Its line: agent/land-3. Newest on top. A figure is MEASURED where a named command or test
 gave it, STATED where a probe of mine gave it (no probe is committed), UNKNOWN where nothing did.
 
+## LAND-3 r9: D6 is lifted by its cure, on the join of the fifth round (8:11 PM MT, Dec 10, 2026)
+
+ONE commit of tests alone and this record, ONE child of aab567c12d10895effef722df300c27f1e3c8214 (the
+commit of tests the landing builder named as the parent, over the join of the fifth round
+afdbda1a85a53b47ba82e147de19854bdfb04c4f). By R47 and R53, the lead's br175 ("one commit of tests alone,
+yours, over the join that holds both") and br182 ("The D6 turn ... is yours alone"), and the landing
+builder's mails of 7:43 and 8:01 PM MT. No file of `src/` is changed: no stored ride and no MANIFEST can
+move by it; none was replayed. PICKS: none.
+
+**What D6 was**: a Warlord's Call to Arms told an entry mark on the ring's wall where a solid of the
+field stands, and the guard of that mark was born at the field's nearest free place beside it
+(ENEMIES-bosses.md l.108; ENEMIES-behaviours.md l.29); the fourth, the sixth and the tenth level of the
+land rode onto it. **The cure** is J2's ea3ee94d (`src/sim/boss/warlord.ts`, `entryMarks`;
+`tests/sim/boss/warlord-marks-free.test.ts`), which the join holds (MEASURED: `git merge-base
+--is-ancestor ea3ee94d afdbda1a` exit 0).
+
+**THE FAILING TEST FIRST** (MEASURED on afdbda1a as it lay, alone, 7:46 to 7:51 PM MT): the three files
+`tests/lands/la3/level-4-ride`, `level-6-ride` and `level-10-ride`: 3 files, 45 passed, 3 failed, 0
+skipped; the three reds are the `it.fails` of EXPECTED FAIL D6, each "Error: Expect test to fail"; the
+test beside it passed on all three. The landing builder MEASURED the same on afdbda1a with aab567c1 (his
+mail of 8:01 PM MT: 1 red of 15, 1 of 15, 1 of 18).
+
+**What the commit holds**:
+- `tests/lands/la3/level.ts`: `HELPERS_OWED` and the `owed` arm are out (the `it.fails` and the test that
+  stood beside it); the helpers' clause is asked whole on every level of the land, as before the mark.
+  The head words say what D6 was and where it was cured. `besideCoveredMark` and the `beside` of
+  `helpersHeld` stay as a reading for a red of the clause to come.
+- `tests/tools/skips.list.ts`: the row of D6 is out, with a line of TAKEN OUT above the list.
+
+**MEASURED on this tree before this record was added** (alone, 8:02 to 8:11 PM MT): `tsc --noEmit` exit 0;
+`tests/lands/la3` whole: 15 files, 168 passed, 0 failed, 0 skipped (on each of the three levels the mark and
+the test beside it give way to the one plain test: 14, 14 and 17 tests where 15, 15 and 18 stood); `node
+tools/skips.mjs --check` exit 0 (169 places, 169 rows; afdbda1a held 171, MEASURED there at 7:46 PM MT, of
+which aab567c1 lifts one of its own). The same turn on afdbda1a alone, before the parent
+was named anew: 15 files, 168 passed, 0 failed, 0 skipped (7:52 to 8:01 PM MT).
+
+**NOT RUN**: the whole `npm test` (the lead's T51), the build, the bots; nothing outside
+`tests/lands/la3` but `tsc` and the skips' check.
+
+**SEEN BESIDE IT, not mine to turn**: in `tests/tools/skips.list.ts` the words of the comment ADDED for
+D6 (and the stretch of the history about Land 8's D1 to D6 above them) stand twice, a knot of an older
+join; they are history and count nothing. One line to the keeper.
+
 ## LAND-3 r8: one stretch of open says its word once, ridden on the real loop in every fight of the five roles of the land (2:45 AM MT, Dec 10, 2026)
 
 The lead's ld3p (1:08 AM MT, Dec 10): "Go on by your own picks: the doubles of bossOpen in the Bombardier and

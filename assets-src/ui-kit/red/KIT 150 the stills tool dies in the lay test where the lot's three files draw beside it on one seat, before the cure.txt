@@ -1,0 +1,48 @@
+MEASURED Dec 10, 2026, on 4cbc29e60cbcd736b92fc3ecfed6386cf36ae44a (the lot's three files merged under the kit's line), alone on the seat:
+npx vitest run tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts tests/data/assets-rows.test.ts tests/tools/skips.test.ts
+start 8:27:53 PM MT, end 8:48:35 PM MT, exit 1. While it ran: load average 50.08 on 4 cores, 7,529 of 7,957 MB of memory used, eight runs of tests/world/kit/stills.mjs at one time (uptime, free -m, ps at 8:44 PM MT).
+
+5: ✓ tests/world/kit/ui_kit.lot_O1794.test.ts (10 tests) 309737ms
+160: ✓ tests/world/kit/ui_kit.lay_middle.test.ts (6 tests) 642ms
+182: ❯ tests/world/kit/ui_kit.lay.test.ts (46 tests | 45 skipped) 1017095ms
+220:     ↓ (w) 2 rows of the lit flat face clear over the capital and as many under a tail's room; a name with no tail by its middle, the two alike within 2; at Text 100 and 150: holds in every cell
+257: ✓ tests/world/kit/ui_kit.lot_O1921.test.ts (4 tests) 511484ms
+274: ✓ tests/world/kit/ui_kit.lot_O1922.test.ts (4 tests) 630097ms
+278: FAIL  tests/world/kit/ui_kit.lay.test.ts > the page's own faults of lay, measured on the painted still (KIT 53)
+280: ❯ ChildProcess.<anonymous> tests/world/kit/ui_kit.lay.test.ts:154:62
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.lay.test.ts > the page's own faults of lay, measured on the painted still (KIT 53)
+Error: stills.mjs --windows phoneUpright --cells /home/user/workspace/dusk-knight/out/work/tests/lay/cells.json --out /home/user/workspace/dusk-knight/out/work/tests/lay/words hud/hud_wave land_view/level_open upgrades/forge_save_a loadout/save_a victory/victory_first_clear defeat/defeat_standard upgrades/first_defeat_buy settings/group_sound end_run_confirm/end_run_confirm boss_bar/bar_dread boss_bar/bar_giant level_up/hand_standard level_up/hand_pick_banish codex_armoury/early boss_bar/bar_runner_escaping boss_bar/bar_level_clear boss_bar/bar_twin chest/chest_peak_one chest/chest_peak_three chest/chest_summary_no_redraw chest/chest_overflow boss_bar/bar_lord_guarded ended with 1:   log: [], |   name: 'Error' | } |  | Node.js v20.20.2 | 
+ ❯ ChildProcess.<anonymous> tests/world/kit/ui_kit.lay.test.ts:154:62
+    152|   run.stderr.on('data', (d: Buffer) => { said += d.toString(); });
+    153|   run.on('error', reject);
+    154|   run.on('close', (code) => (code === 0 ? resolve() : reject(new Error…
+       |                                                              ^
+    155| });
+    156|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 67 passed (68)
+      Tests  431 passed | 5 expected fail | 45 skipped (481)
+   Start at  03:27:57
+   Duration  1238.18s (tests 87%, import 13%)
+
+THE TURN'S OWN TEST, before its module was written (npx vitest run tests/world/kit/ui_kit.stills_turn.test.ts):
+     21| import { ROOT } from '../../../pipeline/art/ui_kit.mjs';
+     22| import { TURNS, TURN_DIR, takeTurn } from './stills_turn.mjs';
+       | ^
+     23|
+     24| /** Every test here reads a carried file or a folder of its own: the n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  03:54:02
+   Duration  315ms (worker 99%, environment 1%)
+

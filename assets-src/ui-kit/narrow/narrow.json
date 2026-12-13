@@ -29,6 +29,40 @@
         "plate.stat"
       ]
     },
+    "original/redraw/bar.bestlord.track.track.png": {
+      "file": "narrow/bar.bestlord.track.track.png",
+      "sha256": "3e98092d189fa18eb4b090bb9dbda079fcac0f2a762c3b819544ec12b58ba21e",
+      "size": [
+        2048,
+        95
+      ],
+      "of": "original/redraw/bar.bestlord.track.track.png",
+      "of_sha256": "54d0a19bda05f5b7124e9210fbac3b12abe619ab21bbcf8706490e546dbdc069",
+      "from": [
+        2076,
+        95
+      ],
+      "by": 28,
+      "ends": [
+        66,
+        51
+      ],
+      "run": [
+        1959,
+        1931
+      ],
+      "rows": [
+        "bar.bestlord.track"
+      ],
+      "masks": {
+        "bar.bestlord.track": {
+          "file": "narrow/bar.bestlord.track.well.png",
+          "sha256": "83d09f271c194cd44fce7eae8dacf86b529df054289f76de9d0286ea1012bd22",
+          "of": "wells/bar.bestlord.track.well.png",
+          "of_sha256": "7c74bb24adcdbbd4cbcc14b2467a7d8d541c5807d368f39acf6b07982d1cdaba"
+        }
+      }
+    },
     "original/redraw/bar.boss.track.track.png": {
       "file": "narrow/bar.boss.track.track.png",
       "sha256": "2fadeb86570a9e98b9993e32ebeb455796af83e9c80eba0c3c6de51293222072",

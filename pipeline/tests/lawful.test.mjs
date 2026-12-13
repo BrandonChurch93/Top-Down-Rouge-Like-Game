@@ -207,3 +207,55 @@ test('lawful: every line of the kit cards\' table names a number a kit card hold
   refuses(() => checkLawfulCards(kit, numbers, readLawfulCards(head + line({ card: one.card + one.card }))), /the plan holds no kit card/);
   refuses(() => checkLawfulCards(kit, numbers, readLawfulCards(head + line({ field: one.field + one.field }))), /has no field/);
 });
+
+// The same table against made-up cards (the names and numbers here are of no card of the game): a row that
+// lacks a column, bears one too many, or leaves one empty stops the reader by the column's own name; a number
+// that is no number, or is past every number, is refused under every rule, though a rule alone would let it by.
+test('lawful: a row of the kit cards\' table with a column lost, added or empty stops the reader by name; what is no number or without end is refused under every rule', () => {
+  const head = LAWFUL_CARDS_HEADER.join('\t') + '\n', cells = ['Zz9', 'Made', 'thing', 'at least 1', 'why', 'who', 'a date'];
+  assert.deepEqual(readLawfulCards(head + cells.join('\t') + '\n'), [{ card: 'Zz9', field: 'Made', name: 'thing', rule: 'at least 1', why: 'why', ruled_by: 'who', date: 'a date', word: 'at least', bound: 1, tsvLine: 2 }]);
+  refuses(() => readLawfulCards(head + cells.slice(0, -1).join('\t') + '\n', 'made.tsv'), new RegExp(`^made\\.tsv:2: ${cells.length - 1} columns, ${cells.length} wanted$`));
+  refuses(() => readLawfulCards(head + [...cells, 'more'].join('\t') + '\n', 'made.tsv'), new RegExp(`^made\\.tsv:2: ${cells.length + 1} columns, ${cells.length} wanted$`));
+  LAWFUL_CARDS_HEADER.forEach((h, i) => refuses(() => readLawfulCards(head + cells.map((c, j) => (j === i ? '' : c)).join('\t') + '\n', 'made.tsv'), new RegExp(`^made\\.tsv:2: the column ${h} is empty$`)));
+  // every rule, with the number kept in each of the two places in turn
+  for (const word of Object.keys(LAWFUL_RULES)) {
+    const [r] = readLawfulCards(head + cells.map((c, j) => (j === 3 ? `${word} 1` : c)).join('\t') + '\n', 'made.tsv');
+    const ok = [0, 1, 2].find((v) => LAWFUL_RULES[word](v, r.bound));
+    for (const place of ['view', 'named']) {
+      const lay = (v) => [{ file: 'made.md', cards: { Zz9: { fields: { Made: { named: place === 'named' ? { thing: v } : {} } } } } }, { cards: place === 'view' ? { Zz9: { numbers: { 'Made.thing': v } } } : {} }];
+      assert.equal(checkLawfulCards(...lay(ok), [r], 'made.tsv'), 1, `${word}, ${place}`);
+      for (const v of [Infinity, -Infinity, NaN, String(ok), null, [ok]]) {
+        refuses(() => checkLawfulCards(...lay(v), [r], 'made.tsv'), new RegExp(`^made\\.tsv:2: the kit card Zz9, Made, thing = .* is not lawful \\(made\\.md, the ${place === 'view' ? 'view kitNumbers' : 'card\'s named measures'}\\): it must be ${word} 1\\. why \\(who, a date\\)$`));
+      }
+    }
+  }
+});
+
+// The settings' table against made-up settings (no name or number here is of the game): a line is of a number
+// or of a list of numbers and of nothing else, and a setting with no record of where it stands is gone.
+test('lawful: a setting that is no number and no list of numbers, in its kind or in what it holds, holds no number by name; one with no record of its place is gone by name', () => {
+  const head = LAWFUL_HEADER.join('\t') + '\n';
+  const [r] = readLawful(head + LAWFUL_HEADER.map((h) => (h === 'setting' ? 'made_thing' : h === 'rule' ? 'at least 1' : h)).join('\t') + '\n', 'made.tsv');
+  const prov = { made_thing: { file: 'made.md', line: 3 } };
+  const held = (s, p = prov) => checkLawful({ made_thing: { parsed: true, ...s } }, p, [r], 'made.tsv');
+  assert.equal(held({ kind: 'number', value: 1 }), 1);
+  assert.equal(held({ kind: 'list', of: 'number', value: [1, 2] }), 1);
+  const none = (s, kind = s.kind) => refuses(() => held(s), new RegExp(`^made\\.tsv:2: the setting made_thing holds no number \\(kind ${kind}\\); the rule "at least 1" is of a number or of a list of numbers$`));
+  none({ kind: 'number', value: '1' });
+  none({ kind: 'number', value: [1] });
+  none({ kind: 'text', value: 1 });
+  none({ kind: 'text', of: 'number', value: [1] });
+  none({ kind: 'list', of: 'text', value: [1, 2] });
+  none({ kind: 'list', of: 'number', value: 1 });
+  none({ kind: 'list', of: 'number', value: [1, '2'] });
+  none({ kind: 'list', of: 'number', value: ['1', 2] });
+  none({ kind: 'list', of: 'number', value: [] });
+  none({ kind: 'number', value: 1, parsed: false });
+  // gone: the setting, or the record of its place, or both
+  const gone = /^made\.tsv:2: the setting made_thing is gone from the data \(no setting of that name is read from the plan\)$/;
+  refuses(() => held({ kind: 'number', value: 1 }, {}), gone);
+  refuses(() => checkLawful({}, prov, [r], 'made.tsv'), gone);
+  refuses(() => checkLawful({}, {}, [r], 'made.tsv'), gone);
+  // a number of a list that breaks the rule is told with the whole list and the place
+  refuses(() => held({ kind: 'list', of: 'number', value: [1, 0] }), /^made\.tsv:2: made_thing = \[1,0\] is not lawful \(made\.md:3\): it must be at least 1\. why \(ruled_by, date\)$/);
+});

@@ -5,8 +5,9 @@
 //     controls that are wrong, each named a fault;
 //  2. every level of the first land on the real field: an Open Field hands no gate on; a walled level whose
 //     field hands gates on has them as the contract words them.
-// OWED (the field's rev, B's, in the gate's trial): on the tree this was written on the field hands NO gate
-// on. Until it does, row 2 holds only that no level has a solid of class 'gate' without a gate handed on.
+// THE OWED LIST IS CLOSED (Dec 11, 2026): the field's rev has landed, and every walled level of the first land
+// hands gates on (game-plan/BALANCE-feel.md l.307, LR71: "Walled Courtyard and Bridge place permanent NPC-only
+// barred perimeter gates"). A walled level that hands none on is a fault here.
 // No number of the game is typed: every length is a setting or is read from the state.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
@@ -89,6 +90,7 @@ describe('the gate: the real field, every level of the first land', () => {
   const land = data.level(start.level).land;
   const ids: LevelId[] = data.tables.levels.find((l) => l.number === land)!.levels.map((l) => levelId({ land, level: l.level }));
   const handed: LevelId[] = [];
+  const walled: LevelId[] = [];
 
   it('an Open Field hands no gate on; a level whose field hands gates on has them as the contract words them; no gate is laid unsaid', () => {
     expect(ids.length).toBeGreaterThan(1);
@@ -105,9 +107,11 @@ describe('the gate: the real field, every level of the first land', () => {
         expect([gates.length, laid.length], `${id}, an Open Field`).toEqual([0, 0]);
         continue;
       }
+      walled.push(id);
       // Asked again, the same list: the key is pure.
       expect(gatesNear(state, ctx, state.rider.pos, span), id).toEqual(gates);
       if (gates.length === 0) {
+        // No gate handed on: a fault of the clause below, which names the level; here, that none is laid unsaid.
         expect(laid.map((s) => s.id), `${id}: a solid of class gate with no gate handed on`).toEqual([]);
         continue;
       }
@@ -122,8 +126,12 @@ describe('the gate: the real field, every level of the first land', () => {
       const named = (s: Solid): boolean => gatesNear(state, ctx, state.rider.pos, span + WIDTH + s.shape.r + s.shape.r).some((g) => g.solid === s.id);
       expect(laid.filter((s) => !named(s)).map((s) => s.id), `${id}: a solid of class gate that no gate names`).toEqual([]);
     }
-    console.log(`GATES: handed on by the field on ${handed.length === 0 ? 'no level yet (OWED, the field\'s rev)' : handed.join(' ')}`);
+    console.log(`GATES: handed on by the field on ${handed.length === 0 ? 'no level' : handed.join(' ')} | walled ${walled.join(' ')}`);
   });
 
-  it.todo("when the gate's rev has landed: a walled level that hands no gate on is a fault here (the owed list is closed)");
+  it('the owed list is closed: a walled level that hands no gate on is a fault, and the first land has walled levels', () => {
+    // Read after the clause above, which fills the two lists from the real field of each level.
+    expect(walled.length).toBeGreaterThan(0);
+    expect(walled.filter((id) => !handed.includes(id)), 'walled levels whose field hands no gate on').toEqual([]);
+  });
 });

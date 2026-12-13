@@ -18,6 +18,29 @@ const OUT = 'src/world/bodies/big/saddles.json';
 /** The parts painted as a rider over a mount. */
 export const PARTS = ['body-la1-fox-plunder-rider'];
 
+/**
+ * THE LOOSE COINS OF A PART, where its painter cut them out of its keys and left one coin and each key's places
+ * (the Fox Plunder-Rider: the part's keys/index.json, `coins` at its top and on every key; O1497 of work/OWED.md).
+ * `frame`: the one coin's key; `at`: for each key that hangs coins, where each coin's middle lies from the part's
+ * ground point, `[out, down]` in L of the picture's own space, `out` above 0 toward the side the key faces and
+ * `down` above 0 down the screen. A key that keeps its painted spray hangs none and may name none.
+ */
+function coinsOf(name, dir, sets, perPx) {
+  const file = join(dir, 'keys', 'index.json');
+  if (!existsSync(file)) return {};
+  const index = JSON.parse(readFileSync(file, 'utf8')), c = index.coins;
+  if (c === undefined) return {};
+  if (!Array.isArray(sets[c.set]) || !sets[c.set].includes(c.frame)) throw new Error(`saddles: ${name} holds no key ${c.frame} of a set ${c.set} for its coins`);
+  const at = {};
+  for (const [key, said] of Object.entries(index.keys)) {
+    if (!Array.isArray(said.coins)) throw new Error(`saddles: ${name}: the key ${key} does not say its coins`);
+    if (said.coins.length < 1) continue;
+    if (c.keptPainted.includes(key)) throw new Error(`saddles: ${name}: the key ${key} keeps its painted spray and names coins to hang over it`);
+    at[key] = said.coins.map(([x, y]) => [x * perPx, y * perPx]);
+  }
+  return { coins: { frame: c.frame, at } };
+}
+
 export function read(root = ROOT) {
   const parts = {};
   for (const name of PARTS) {
@@ -40,10 +63,10 @@ export function read(root = ROOT) {
       down[key] = (at[1] - layers.seat[1]) * perPx;
     }
     for (const nth of layers.ridePlay) if (!sets[ride].includes(`${ride}-${nth}`)) throw new Error(`saddles: ${name} plays a riding key ${nth} it does not hold`);
-    parts[name] = { rider: layers.over, mount: layers.under, ride: layers.ridePlay.map((nth) => `${ride}-${nth}`), down };
+    parts[name] = { rider: layers.over, mount: layers.under, ride: layers.ridePlay.map((nth) => `${ride}-${nth}`), down, ...coinsOf(name, dir, sets, perPx) };
   }
   return {
-    note: 'MADE BY src/world/bodies/big/saddles.mjs from assets-src/<part>/layers.json and part.json. Never edit by hand. `down`: how far the rider layer is laid from the mount key\'s feet, in L of the picture\'s own space, above 0 down the screen.',
+    note: 'MADE BY src/world/bodies/big/saddles.mjs from assets-src/<part>/layers.json, part.json and keys/index.json. Never edit by hand. `down`: how far the rider layer is laid from the mount key\'s feet, in L of the picture\'s own space, above 0 down the screen. `coins`: the one coin\'s key and, for each key that hangs loose coins, each coin\'s middle from the part\'s ground point, [out, down] in L, out above 0 toward the side the key faces.',
     parts,
   };
 }

@@ -9,17 +9,19 @@
 // STAND-IN: every part here wears stand-in art (table.ts, standins.ts).
 import { AlphaFilter, Container, DOMAdapter, Graphics, Rectangle, RenderContainer, State as DrawState, STENCIL_MODES, Texture } from 'pixi.js';
 import type { GraphicsContext, Renderer, WebGLRenderer } from 'pixi.js';
-import type { LevelScene, SceneDiagnostic, SceneStandIn } from '../../contracts/level-scene';
+import type { LevelLight, LevelLightView, LevelScene, SceneDiagnostic, SceneStandIn } from '../../contracts/level-scene';
 import type { CapRowName, SimEvent, State } from '../../sim/contract/index';
 import { SceneModel, shareOf } from './model';
+import type { Camera, ListedBar, WindowBox } from './model';
 import type { PropSignal } from './prop-sounds';
 import { makeDynamicShape, makeStaticShapes } from './shapes';
 import { STAND_INS } from './standins';
 import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { layItem, standInIdsLeft } from './table';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
-import { frame as worldFrame, lookFor } from '../../world/index';
+import { frame as worldFrame, frameInfo, lookFor } from '../../world/index';
 import { endGateTick, isKnight, shotLiftL, groundAlphaMax, groundShownAt, groundUnderSmokeAt, isGroundShape, isSmokeLook, listedInMarkShare, markWashCap, smokeAlphaMax, smokeInMarkShare, smokeShownAt, MARK_OVERLAP_PAINT } from './kinds';
+import { EDGED_KINDS, LIGHT_CLASS, MARK_KINDS, litColour, litPlus } from './kinds';
 import type { DrawItem } from './kinds';
 import type { GroundRect, HiddenDanger } from './hidden-mark';
 import { WashGate, WASH_TURN } from './wash';
@@ -40,6 +42,16 @@ export const WARM_PICTURE = 'warm';
 export const WARM_CAP = 'warm cap';
 /** How far that picture lies clear of the canvas's first corner, in pixels of the canvas. A measure of the card, no number of the game. */
 const WARM_CLEAR_PX = 1;
+/** The label of the box that draws the stencil's states before a ride's first step (LevelView, warmth). */
+export const WARM_STENCIL = 'warm stencil';
+/**
+ * Where that box's parts lie, in pixels of the canvas from its first corner: their middle, clear of the
+ * corner by more than their whole size, and their size. No number of the game.
+ */
+const WARM_AT_PX = -8;
+const WARM_SIDE_PX = 2;
+/** The warm box is laid (to undo the cure of row O2716: false). */
+const STENCIL_WARM = true;
 
 /**
  * Whether the engine can be given a canvas here (its adapter's own door, which a filter's program is made
@@ -231,6 +243,10 @@ const RIDER_ROW = 0;
  */
 export const DYNAMIC_SHAPES_KEPT = 96;
 const WHITE = 0xffffff;
+/** The scene's views by name (src/contracts/level-scene.ts, SceneDiagnostic). */
+const VIEWS: readonly SceneDiagnostic[] = ['none', 'standins', 'albedo', 'light', 'marks', 'edges'];
+/** Whether the light is shown in a view: in the game, over the flagged stand-ins, and alone. */
+const lightShownIn = (view: SceneDiagnostic): boolean => view === 'none' || view === 'standins' || view === 'light';
 
 /**
  * A part's colour with the flag colour laid over it: the two multiplied, channel by channel, as a tint lies
@@ -436,6 +452,12 @@ export class LevelView implements LevelScene {
    * 13: this one word). The game sets it nowhere.
    */
   lineCut = true;
+  /**
+   * Whether that cut takes a standing solid's picture strip by strip where its frame says its tops
+   * (FrameStand.top; stood-cut.ts, `standing`; the keeper's row O1620), and not by its whole box. ON; for a
+   * dev page's still with and without, and the cure's undo (this one word). The game sets it nowhere.
+   */
+  lineTops = true;
   private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; shapeOf: NonNullable<PictureSink['shapeOf']>; part: NonNullable<PictureSink['part']>; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean; markOver: (x0: number, y0: number, x1: number, y1: number) => boolean; laidBox: NonNullable<PictureSink['laidBox']>; riderBox: NonNullable<PictureSink['riderBox']>; coverBox: NonNullable<PictureSink['coverBox']> } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
@@ -482,6 +504,82 @@ export class LevelView implements LevelScene {
   /** True while a painter of src/world/ lays its parts: they are no stand-in and wear no flag. */
   private painting = false;
   private readonly onPainter = (on: boolean): void => { this.painting = on; };
+  /**
+   * The light pass (kit/REQUESTS.md R2; src/contracts/level-scene.ts, LevelLight), or null: none, and the
+   * picture is laid as it is without one. The state and the share of the picture being drawn, for its
+   * `begin` (null outside draw()); the view it is handed; the tint of the item being laid.
+   */
+  private light: LevelLight | null = null;
+  private litState: State | null = null;
+  private litAlpha = 0;
+  private readonly lightView: LevelLightView = { x: 0, y: 0, w: 0, h: 0, pxPerL: 1, widthPx: 0, heightPx: 0, shakeL: 0 };
+  private lit = WHITE;
+  /** True in the view `light`: a part is laid in the light's tint alone, and not in its own colour times it. */
+  private litFlat = false;
+  /** The sink of an item the light reaches: the picture's own, each part's colour taken through the item's tint. Made at the first such item. */
+  private litSinkMade: LevelView['sink'] | null = null;
+  /** The light a weapon adds to the item being laid, 0xRRGGBB (LevelLight.more); 0: none. */
+  private litMore = 0;
+  /**
+   * The added laying of a picture is no second picture of its item: while it is laid, no box of a body, of a
+   * cover or of the knight and no standing solid's stretch is noted twice. The words that were on, as bits.
+   */
+  private hush(): number {
+    const held = (this.bodyLaying ? 1 : 0) | (this.riderLaying ? 2 : 0) | (this.coverLaying ? 4 : 0) | (this.solidLaying ? 8 : 0);
+    this.bodyLaying = false;
+    this.riderLaying = false;
+    this.coverLaying = false;
+    this.solidLaying = false;
+    return held;
+  }
+  private unhush(held: number): void {
+    this.bodyLaying = (held & 1) !== 0;
+    this.riderLaying = (held & 2) !== 0;
+    this.coverLaying = (held & 4) !== 0;
+    this.solidLaying = (held & 8) !== 0;
+  }
+  private litSink(): LevelView['sink'] {
+    if (this.litSinkMade) return this.litSinkMade;
+    const s = this.sink;
+    // In the view `light` a part is laid in the tint and the added light together (kinds.ts, litPlus).
+    const of = (colour: number): number => (this.litFlat ? litPlus(this.lit, this.litMore) : litColour(colour, this.lit));
+    // THE LIGHT A WEAPON ADDS (src/contracts/level-scene.ts, LevelLight.more): a picture is laid once more
+    // right over itself, added, in its own colour times the answer, at its own strength. PICK (the light's
+    // owner's words were "lays that item's parts once more, right over the item and under the next"): each
+    // picture right over ITSELF and not the whole item again, since laid after the whole item the hidden
+    // share of an under picture (the horse under the knight) would light the picture that covers it. To
+    // undo: lay the item a second time through a sink that adds. A picture that is itself laid added (a
+    // glow) is not laid again, nor is a flat shape (`add`, `wash`: a stand-in's, or a painter's coded
+    // shadow), which has no added blend; not in the view `light`, whose parts are flat shapes.
+    const again = (add: boolean | undefined): boolean => this.litMore !== 0 && add !== true && !this.litFlat;
+    // The picture's measures and its moment are read through to the picture's own sink, as it holds them now.
+    const sink = Object.create(s) as LevelView['sink'];
+    sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => s.add(shape, x, y, sx, sy, rot, of(colour), alpha, p0, p1);
+    sink.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => s.wash(shape, x, y, sx, sy, rot, of(colour), alpha, p0, p1);
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
+      s.picture(frame, x, y, sx, sy, rot, of(tint), alpha, ax, ay, add, cutFoot);
+      if (!again(add)) return;
+      const held = this.hush();
+      s.picture(frame, x, y, sx, sy, rot, litColour(tint, this.litMore), alpha, ax, ay, true, cutFoot);
+      this.unhush(held);
+    };
+    sink.shapeOf = (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add) => {
+      s.shapeOf(frame, x, y, sx, sy, rot, of(rgb), alpha, ax, ay, add);
+      if (!again(add)) return;
+      const held = this.hush();
+      s.shapeOf(frame, x, y, sx, sy, rot, litColour(rgb, this.litMore), alpha, ax, ay, true);
+      this.unhush(held);
+    };
+    sink.part = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot) => {
+      s.part(frame, x, y, sx, sy, rot, of(tint), alpha, ax, ay, add, x0, y0, x1, y1, cutFoot);
+      if (!again(add)) return;
+      const held = this.hush();
+      s.part(frame, x, y, sx, sy, rot, litColour(tint, this.litMore), alpha, ax, ay, true, x0, y0, x1, y1, cutFoot);
+      this.unhush(held);
+    };
+    this.litSinkMade = sink;
+    return sink;
+  }
 
   /**
    * NO WAIT INSIDE A RIDE (R134, the lead's order of Dec 5, 2026, 12:51 AM MT: "that program is made before
@@ -523,6 +621,34 @@ export class LevelView implements LevelScene {
    * steps on (the driven drive) has it made in the one picture of its next step.
    */
   private readonly warmCap = new Container();
+  /**
+   * THE SAME for what a ride's first mark asks of the card (row O2716; the lead's sc174 of Dec 10, 2026,
+   * 9:50 AM MT). MEASURED on the built page of 9d46a69b, the software card, the wide window, the stored ride
+   * la1-1-all-seed-0: the picture of step 5770 stood 559.9 ms among neighbours of 330 to 390, and 376.6 ms
+   * where one picture of step 5775 had been drawn on the page before the ride was loaded anew (the cap's
+   * texture was made anew in it all the same). First said to the card in that picture: the dim's bit written
+   * and read (dim.ts), the wash's gate (wash.ts), a texture of the cap with its stencil (ground-cap.ts), the
+   * blend that adds, the ramp of the shape `fade`.
+   * THE WAY: a layer of the scene's own kind, laid by the view's own hands (dimTurn, part, sprite, groundOf,
+   * the cap's aim), so the words said to the card are the ones a picture says: the bit written under a part,
+   * a run laid twice (a shape, the ramp, a flat picture, a picture that adds), the gate turned for a first
+   * mark, a second and shut, and the same in a layer of ground looks drawn into a cap's own texture. Every
+   * part lies clear of the canvas's first corner, as the flat picture does (warm): on no pixel of it, at
+   * whole strength (a box of strength none is not drawn at all: the engine runs no turn in it; MEASURED so,
+   * 526.2 ms). The cap's texture stands on the pixel of the cap (warmCap; a cap's texture stands only on
+   * the canvas, ground-cap.ts, aim): no part of the layer lies on it, so its picture lays an empty texture.
+   * The bit and the count are cleared by the layer's own last turns.
+   * WITH IT the scene's turns leave the card's front face alone (layBelieved): the layer is drawn with one
+   * face, and a ride's draws must be drawn with the same. MEASURED, five runs each, the picture of step 5770
+   * over the middle one of its 18 neighbours: neither 208.8 to 246.1 ms; this layer alone 121.8 to 233.9
+   * (six runs, its parts on the canvas in a faint box); the face alone 115.2 to 195.2; both 9.1 to 54.0.
+   * Shown with the pixel of the cap, in the pictures before a ride's
+   * first step and after a lost drawing context, and laid once each time it is shown.
+   * PICK (hand-made rows of the model's list would have to follow model.ts and every painter by hand): no
+   * row is laid; the view's own hands are. To undo: STENCIL_WARM false.
+   */
+  private readonly warmth = makeLayer();
+  private readonly warmGround = new GroundCap();
   /** The count of contexts the pipe was told of when the last picture was laid (contextsTold). */
   private contextsSeen = contextsTold();
   /** The one texture the ground looks of the tick's own picture are drawn into, and its three nodes (ground-cap.ts). */
@@ -547,6 +673,9 @@ export class LevelView implements LevelScene {
     // a filter there, as the cap of the ground looks is made at a ground look alone.
     if (canMakeACanvas()) this.warmCap.filters = [new AlphaFilter({ alpha: 0, resolution: 'inherit', antialias: 'inherit' })];
     this.root.addChild(this.warmCap);
+    this.warmth.box.label = WARM_STENCIL;
+    this.warmth.box.visible = false;
+    this.root.addChild(this.warmth.box);
     // The frame of a diagnostic view stays the scene's last child, over all.
     this.root.addChild(this.frame);
   }
@@ -569,6 +698,8 @@ export class LevelView implements LevelScene {
     else delete this.sink.numbersPt;
     // A picture before a cut was laid for the old canvas: it is let go.
     if (this.ghostOf >= 0) this.dropGhost();
+    // The warm layer is laid anew on the new canvas by the next picture that shows it (warmth).
+    if (this.warmth.box.visible) this.dropWarm();
     this.pxPerPt = pxPerPt;
     this.width = widthPx;
     this.height = heightPx;
@@ -580,6 +711,18 @@ export class LevelView implements LevelScene {
   /** Reduce motion on or off: the zoom's ease to a ring and back is a cut (model.ts, setReduceMotion). */
   setReduceMotion(on: boolean): void {
     this.model.setReduceMotion(on);
+  }
+
+  /**
+   * The boxes of the window a damage figure is kept under, as the app names them (model.ts, setCovered; the
+   * screens' app builder's door of Dec 10, 2026, 4:50 AM MT; the mapper's row O893): in the pixels resize
+   * is told, from the window's top left. Null or an empty list: none. The app's word; it stands through
+   * reset(). No line of the contract names it yet: the app asks whether the scene has it.
+   * `standing`: the boxes under which what stands at the edge of a walled map is drawn thin (the run's
+   * clock while the HUD shows it; the mapper's row O2577), in the same pixels; null or left out: none.
+   */
+  setCovered(figures: readonly WindowBox[] | null, standing: readonly WindowBox[] | null = null): void {
+    this.model.setCovered(figures, standing);
   }
 
   /**
@@ -641,6 +784,7 @@ export class LevelView implements LevelScene {
   setQuality(word: string | null): void {
     if (word === null) delete this.sink.quality;
     else this.sink.quality = word;
+    this.light?.setWords?.({ quality: word });
   }
 
   /**
@@ -657,6 +801,7 @@ export class LevelView implements LevelScene {
     if (pct === null) delete this.sink.brightnessPct;
     else if (!(pct >= 0)) throw new Error(`The brightness of the effects is 0 or more hundredths, got ${pct}`);
     else this.sink.brightnessPct = pct;
+    this.light?.setWords?.({ brightnessPct: pct });
   }
 
   /**
@@ -687,6 +832,7 @@ export class LevelView implements LevelScene {
     this.model.setFlashing(word);
     if (word === null) delete this.sink.flashing;
     else this.sink.flashing = word;
+    this.light?.setWords?.({ flashing: word });
   }
 
   /**
@@ -786,6 +932,18 @@ export class LevelView implements LevelScene {
   }
 
   /**
+   * The share of a body's picture that may show beside a standing solid and the body still counts as hidden
+   * (model.ts, SceneModel.bodySliverShare; give-way.ts, BODY_SLIVER_SHARE; row O1264): for a dev page's
+   * sheet of two or three shares; the game sets it nowhere.
+   */
+  get bodySliverShare(): number {
+    return this.model.bodySliverShare;
+  }
+  set bodySliverShare(share: number) {
+    this.model.bodySliverShare = share;
+  }
+
+  /**
    * The box on the ground, in L, about every picture the last draw() laid for the body with the id `id` (the
    * id of its item of the kind enemy, a body's own id of the rules), in the tick's picture; null where it
    * laid none for it (the body is gone, off the view, or a stand-in's shapes). What `sink.laidBox` answers a
@@ -853,6 +1011,25 @@ export class LevelView implements LevelScene {
     return this.model.hiddenDangers();
   }
 
+  /**
+   * The small health bars of the living bodies the last picture listed (model.ts, listedBars): the body's
+   * id, the bar's middle and the body's radius, in L. For the app, whose edge marker gives way to its own
+   * body's bar (the keeper's row O1829). The scene's own, used again by its next picture: copy what you keep.
+   */
+  listedBars(): readonly ListedBar[] {
+    return this.model.listedBars();
+  }
+
+  /**
+   * The camera of the last picture, its middle and its size in L, or null before a first picture and after
+   * reset() (model.ts, pictureCamera). A place on the ground stands in the window at the window's middle
+   * plus its distance from the camera's middle times the larger of width / w and height / h (lay), moved and
+   * rolled by `shake()` about the picture's middle where a shake runs.
+   */
+  pictureCamera(): Readonly<Camera> | null {
+    return this.model.pictureCamera();
+  }
+
   /** Where the interface is drawn over the window, in shares of it, or null (model.ts, setDrawnOver; kit/addenda/041, rule 3). */
   setDrawnOver(rects: readonly GroundRect[] | null): void {
     this.model.setDrawnOver(rects);
@@ -880,6 +1057,11 @@ export class LevelView implements LevelScene {
     // The shapes made for their numbers are let go only while no picture before a cut holds them, and only
     // the ones the last picture did not ask for.
     if (this.dynamic.size > DYNAMIC_SHAPES_KEPT && this.ghostOf < 0) this.dropUnaskedShapes();
+    // The stencil's states: laid when the pixel of the cap is shown, let go when it is hidden (warmth).
+    if (STENCIL_WARM && this.warmCap.visible !== this.warmth.box.visible) {
+      if (this.warmCap.visible) this.layWarm();
+      else this.dropWarm();
+    }
     this.asked.clear();
     // The moment of this picture for a painter: the tick and the share between two ticks, and no clock.
     // A world that stands is drawn at the end of its last tick, `now` with its bodies (model.ts, shareOf; the
@@ -912,9 +1094,13 @@ export class LevelView implements LevelScene {
     // pixels): the rules' own word of it, the row the window rule chose at the run's start and kept to
     // its end (src/sim/contract/types.ts, CapRow), the same three words. To undo: a word handed by the app.
     this.sink.capRow = state.meta.capRow.name;
+    // The light of this picture is begun as each of its lists is laid (lay), from this state and share.
+    this.litState = state;
+    this.litAlpha = alpha;
     this.fade(state, alpha);
     const list = this.model.list(state, alpha);
     this.lay(this.world, list);
+    this.litState = null;
     // What ownMarks answers from: this picture's list, who laid its marks, and the container as it was set.
     const box = this.world.box;
     this.own.picture(state, list, box.scale.x, box.pivot.x, box.pivot.y, box.rotation, box.position.x, box.position.y);
@@ -959,6 +1145,8 @@ export class LevelView implements LevelScene {
     const g = this.ghost;
     g.box.cacheAsTexture(false);
     g.box.visible = false;
+    // The light's node of the picture before the cut leaves with it (LevelLight.nodeBefore).
+    if (this.light && this.light.nodeBefore.parent === g.box) g.box.removeChild(this.light.nodeBefore);
     this.hide(g, 0);
     g.shown = 0;
     g.pictures = 0;
@@ -997,6 +1185,22 @@ export class LevelView implements LevelScene {
     layer.washed = false;
     layer.grounded = false;
     layer.smoked = false;
+    // The light pass (R2) of the tick's own picture and of the picture before a cut: begun before the first
+    // item is laid, with the view the box was just set to. No light for the warm layer, nor outside draw().
+    const view = this.diagnostic;
+    const light = this.litState && (layer === this.world || layer === this.ghost) ? this.light : null;
+    const lightNode = light ? (layer === this.ghost ? light.nodeBefore : light.node) : null;
+    if (light) {
+      const v = this.lightView;
+      v.x = cam.x; v.y = cam.y; v.w = cam.w; v.h = cam.h;
+      v.pxPerL = k; v.widthPx = this.width; v.heightPx = this.height; v.shakeL = shake.amplitudeL;
+      light.begin(this.litState!, this.litAlpha, v, layer === this.ghost);
+    }
+    // Whether the light's tints are asked: in the game and in the view of the light alone.
+    const asks = light !== null && lightShownIn(view);
+    // The views that show a share of the picture alone: what is not of the share is not laid.
+    const apart = view === 'light' || view === 'marks' || view === 'edges';
+    let lightPlaced = false;
     this.washItem = -1;
     this.marks = 0;
     this.washNumber = 0;
@@ -1021,12 +1225,31 @@ export class LevelView implements LevelScene {
     // PICK (R88 names the picture; the picture before a cut, shown for the cross-fade's `cut_fade_s` under
     // Reduce motion, is a second picture over it that goes out): the dim is laid in the tick's own picture
     // alone; in the fading one the listed looks are whole. To undo: drop the layer's check.
-    const dims = inMarkDim && layer === this.world && holdsMark(list);
+    // Nor in a view that shows a share of the picture alone: the marks or the listed looks are not laid there.
+    const dims = inMarkDim && layer === this.world && !apart && holdsMark(list);
     this.dimMarks = list;
     // The smoke's own layer (SMOKE_LAYER) stands in the tick's own picture alone, with the cap and the dim on.
     const smokes = groundCapped && inMarkDim && layer === this.world;
     for (let i = 0; i < list.length; i++) {
       const it = list[i]!;
+      const lightClass = LIGHT_CLASS[it.kind];
+      // The light's node stands right over the ground and under all else (placeLight).
+      if (lightNode && !lightPlaced && it.kind !== 'ground') {
+        this.placeLight(layer, lightNode);
+        lightPlaced = true;
+      }
+      // The views `marks`, `edges` and `light` (kit/04-LOOK.md l.211 to l.218): the danger marks' rows alone;
+      // the bodies and the knight alone; what the light reaches alone.
+      if (apart && (view === 'marks' ? !MARK_KINDS.includes(it.kind) : view === 'edges' ? !EDGED_KINDS.includes(it.kind) : lightClass === 'after')) continue;
+      // The item's tint: asked once, at its place, by its kind. The ground is lit by the light's node over
+      // it, and an item after the light is not changed by it (kit/03-METHOD.md l.152): neither is asked.
+      const reached = asks && lightClass !== 'after' && it.kind !== 'ground';
+      this.lit = reached ? light!.at(it.x, it.y, it.kind) : WHITE;
+      // The light a weapon adds (LevelLight.more): asked right after the tint, with the same words; a
+      // light with no such line adds nothing.
+      this.litMore = reached && light!.more ? light!.more(it.x, it.y, it.kind) & WHITE : 0;
+      this.litFlat = view === 'light';
+      const sink = this.litFlat || this.lit !== WHITE || this.litMore !== 0 ? this.litSink() : this.sink;
       // A run of listed things that follow each other in one layer is laid twice, about the dim's bit.
       const ground = isGroundLook(it);
       const listed = dims && thins(it);
@@ -1050,7 +1273,8 @@ export class LevelView implements LevelScene {
       else this.into = layer;
       if (listed && !this.run) this.beginRun(layer, where);
       // A mark's line is laid less what the standing solids laid before it (stood-cut.ts).
-      layItem(it, it.line === true && this.lineCut ? this.stood.lineSink(this.sink) : this.sink, this.onPainter);
+      // In the view `light` every thing is its row's shape, in the light's tint.
+      layItem(it, it.line === true && this.lineCut ? this.stood.lineSink(sink) : sink, this.onPainter, this.litFlat);
       // A maker's item has laid: its kept box grows by the pictures of this picture, about the body's place.
       if (grown && this.bodyLaying && grown.has(it.id)) {
         const box = this.laid.of(it.id);
@@ -1058,6 +1282,11 @@ export class LevelView implements LevelScene {
       }
     }
     if (this.run) this.endRun();
+    this.into = layer;
+    if (lightNode && !lightPlaced) this.placeLight(layer, lightNode);
+    this.lit = WHITE;
+    this.litMore = 0;
+    this.litFlat = false;
     this.bodyLaying = false;
     this.riderLaying = false;
     this.coverLaying = false;
@@ -1133,6 +1362,23 @@ export class LevelView implements LevelScene {
   }
 
   /**
+   * The light's node in a picture's box (R2; LevelLight.node): right after the last child of the place of
+   * the order the list has come to, which is the ground's last part where the list begins with the ground,
+   * so that it lies over the ground alone and under all that is laid after. The scene never fills it. It
+   * moves among the children only when that place is another than the picture before's. The ground looks'
+   * layer, where it opens at the same place, stands after it (groundOf: right before the next place's shape).
+   */
+  private placeLight(layer: Layer, node: Container): void {
+    const box = layer.box;
+    const at = layer.used;
+    const last = at > 0 ? (layer.pics[at - 1] ?? layer.parts[at - 1]!) : null;
+    const want = last ? box.getChildIndex(last) + 1 : 0;
+    if (node.parent === box && box.children[want] === node) return;
+    if (node.parent) node.parent.removeChild(node);
+    box.addChildAt(node, last ? box.getChildIndex(last) + 1 : 0);
+  }
+
+  /**
    * The ground looks' layer of a picture's layer (GROUND_LAYER), opened at the first ground look of the
    * picture: it is put among the box's children at the place of the order the list has come to, right
    * before the shape of the next place, so that it lies over all that was laid before it and under all that
@@ -1149,6 +1395,7 @@ export class LevelView implements LevelScene {
       // The tick's own picture: into the scene's one texture (ground-cap.ts), sized and aimed when the
       // picture is laid (lay's end). The picture before a cut, drawn once into its own cache: the engine's filter.
       if (layer === this.world) ground.own = this.groundCap;
+      else if (layer === this.warmth) ground.own = this.warmGround;
       else ground.cap = new AlphaFilter({ alpha: groundShownAt(), resolution: 'inherit', antialias: 'inherit' });
       ground.head = this.makeTurn();
       layer.ground = ground;
@@ -1279,6 +1526,76 @@ export class LevelView implements LevelScene {
    * cast lies twice there. The model lists the marks by the tick they go live (model.ts, the marks' order):
    * the patches of a cast that go live in one tick follow each other.
    */
+  /** The parts a run may hold, each by its own way to the card: a shape, the ramp, a flat picture, a picture that adds. */
+  private warmRun(): void {
+    this.part('box', WARM_AT_PX, WARM_AT_PX, WARM_SIDE_PX, WARM_SIDE_PX, 0, WHITE, 1, 0, 0, 0);
+    this.part('fade', WARM_AT_PX, WARM_AT_PX, WARM_SIDE_PX, WARM_SIDE_PX, 0, WHITE, 1, 0, 0, 0);
+    for (const add of [false, true]) {
+      for (const flat of [true, false]) {
+        const pic = this.sprite(Texture.WHITE, 1, add, false);
+        pic.flat = flat;
+        pic.anchor.set(0.5, 0.5);
+        pic.position.set(WARM_AT_PX, WARM_AT_PX);
+        pic.scale.set(WARM_SIDE_PX / Texture.WHITE.width, WARM_SIDE_PX / Texture.WHITE.height);
+        pic.rotation = 0;
+        pic.tint = WHITE;
+      }
+    }
+  }
+
+  /** The turns of the dim about one part and one run, in the layer the view lays into. */
+  private warmDim(): void {
+    this.dimTurn('write');
+    this.part('box', WARM_AT_PX, WARM_AT_PX, WARM_SIDE_PX, WARM_SIDE_PX, 0, WHITE, 1, 0, 0, 0);
+    this.dimTurn('written');
+    this.dimTurn('out');
+    this.warmRun();
+    this.dimTurn('in');
+    this.warmRun();
+    this.dimTurn('off');
+  }
+
+  /** The warm layer is laid (warmth): once, when it is shown. */
+  private layWarm(): void {
+    const layer = this.warmth;
+    layer.box.visible = true;
+    layer.used = 0;
+    layer.pictures = 0;
+    layer.gate = 0;
+    layer.washed = false;
+    layer.grounded = false;
+    layer.smoked = false;
+    this.into = layer;
+    this.warmDim();
+    // The wash's gate: a first mark, a second (the cap is read at the gate, wash.ts), and a part that is none.
+    for (const mark of [1, 2, 0]) this.part('box', WARM_AT_PX, WARM_AT_PX, WARM_SIDE_PX, WARM_SIDE_PX, 0, WHITE, 1, 0, 0, mark);
+    // The same turns in a layer of ground looks, drawn into a cap's own texture.
+    const ground = this.groundOf(layer);
+    this.into = ground;
+    this.warmDim();
+    this.dimTurn('clear');
+    this.into = layer;
+    this.dimTurn('clear');
+    if (layer.tail) layer.tail.node.visible = layer.washed;
+    this.hide(layer, layer.used);
+    layer.shown = layer.used;
+    this.hide(ground, ground.used);
+    ground.shown = ground.used;
+    ground.box.visible = ground.used > 0;
+    // The texture's place is the pixel of the cap, on the canvas; the layer's parts lie clear of it.
+    if (!groundCapped || !this.warmGround.aim(this.warmCap, layer.box, this.root, this.width, this.height, groundShownAt())) {
+      this.warmGround.drop();
+      ground.box.visible = false;
+    }
+    this.into = this.world;
+  }
+
+  /** Nothing of the warm layer is drawn, and its texture is let go. */
+  private dropWarm(): void {
+    this.warmth.box.visible = false;
+    this.warmGround.drop();
+  }
+
   private washMark(): number {
     if (MARK_OVERLAP_PAINT !== 'stacked') throw new Error(`The scene has no rule for mark_overlap_paint "${MARK_OVERLAP_PAINT}"`);
     if (this.washItem !== this.item) {
@@ -1358,9 +1675,24 @@ export class LevelView implements LevelScene {
       if (!gate.open) return;
       gate.after(gl);
     }
+    this.layBelieved(pixi);
+  }
+
+  /**
+   * What a turn of the scene's own moved on the card is laid again as the engine believes it: the stencil
+   * (the engine forgets the comparison it last set), the depth's test and the depth's mask (wash.ts moves
+   * them; dim.ts moves the stencil alone). NOT the engine's whole state (forceState), row O2716: that lays
+   * the card's front face to the bound target's too, which the engine itself leaves as it is while nothing
+   * is culled (GlStateSystem, onRenderTargetChange); so after a turn in a cap's texture every draw up to the
+   * next turn on the canvas ran with the other face, and the software card makes its way of drawing anew for
+   * each face (MEASURED: four draws of 29 to 40 ms at a ride's first mark that the warm layer, drawn with
+   * the one face, did not spare). Nothing of the scene culls: the face shows on no pixel.
+   */
+  private layBelieved(pixi: WebGLRenderer): void {
     pixi.stencil.resetState();
     this.believed.data = pixi.state.stateId;
-    pixi.state.forceState(this.believed);
+    pixi.state.setDepthTest(this.believed.depthTest);
+    pixi.state.setDepthMask(this.believed.depthMask);
   }
 
   private part(shape: ShapeName, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0: number, p1: number, mark: number): void {
@@ -1606,9 +1938,7 @@ export class LevelView implements LevelScene {
     const mode = (targets.getGpuRenderTarget(targets.renderTarget) as { stencilMode?: STENCIL_MODES }).stencilMode;
     const held = mode !== undefined && mode !== STENCIL_MODES.DISABLED && mode !== STENCIL_MODES.NONE;
     if (!turnDim(gl, turn.mode, held)) return;
-    pixi.stencil.resetState();
-    this.believed.data = pixi.state.stateId;
-    pixi.state.forceState(this.believed);
+    this.layBelieved(pixi);
   }
 
   /** What ownMarks answers from (own-marks.ts): the last picture's marks and who laid them. */
@@ -1684,7 +2014,11 @@ export class LevelView implements LevelScene {
       if (this.coverLaying) this.cover.note(this.coverId, this.item, x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot);
       if (this.bodyLaying) this.laid.note(this.bodyId, this.item, x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot);
       else if (this.riderLaying) this.riderLaid.note(RIDER_ROW, this.item, x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot);
-      else if (this.solidLaying && !add) this.stood.picture(x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot, alpha);
+      else if (this.solidLaying && !add) {
+        const top = this.topsOf(name);
+        if (top) this.stood.standing(x, y, rot, alpha, kx, ky, px, py, u0, v0, u1, v1, u0, v0, u1, v1, top);
+        else this.stood.picture(x, y, (u0 - px) * kx, (v0 - py) * ky, (u1 - px) * kx, (v1 - py) * ky, rot, alpha);
+      }
     }
     pic.position.set(x, y);
     // The whole frame at the width and the height asked, in L, whatever its pixels; a negative one mirrors.
@@ -1834,7 +2168,11 @@ export class LevelView implements LevelScene {
     if (this.coverLaying) this.cover.note(this.coverId, this.item, x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot);
     if (this.bodyLaying) this.laid.note(this.bodyId, this.item, x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot);
     else if (this.riderLaying) this.riderLaid.note(RIDER_ROW, this.item, x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot);
-    else if (this.solidLaying && !add) this.stood.picture(x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot, alpha);
+    else if (this.solidLaying && !add) {
+      const top = this.topsOf(name);
+      if (top) this.stood.standing(x, y, rot, alpha, kx, ky, px, py, tx, ty, tx + tw, ty + th, u0, v0, u1, v1, top);
+      else this.stood.picture(x, y, ox, oy, (u1 - px) * kx, (v1 - py) * ky, rot, alpha);
+    }
     if (rot === 0) pic.position.set(x + ox, y + oy);
     else {
       const c = Math.cos(rot);
@@ -1844,6 +2182,16 @@ export class LevelView implements LevelScene {
     pic.scale.set(kx, ky);
     pic.rotation = rot;
     pic.tint = tint;
+  }
+
+  /**
+   * The tops a standing frame says of itself (FrameStand.top), for the cut of a mark's line; null where the
+   * frame says none, lies flat or says nothing, or the switch `lineTops` is off: its whole box is taken.
+   */
+  private topsOf(name: string): readonly number[] | null {
+    if (!this.lineTops) return null;
+    const info = frameInfo(name);
+    return info !== null && info.lies === 'stands' && info.top !== undefined && info.top.length > 0 ? info.top : null;
   }
 
   private dynamicShape(shape: DynamicShape, p0: number, p1: number): GraphicsContext {
@@ -1875,9 +2223,32 @@ export class LevelView implements LevelScene {
   }
 
   setDiagnostic(name: SceneDiagnostic): void {
-    if (name !== 'none' && name !== 'standins') throw new Error(`The scene has no diagnostic view "${String(name)}": its views are none, standins`);
+    if (!VIEWS.includes(name)) throw new Error(`The scene has no diagnostic view "${String(name)}": its views are ${VIEWS.join(', ')}`);
     this.diagnostic = name;
+    // The light is hidden in the views that show the picture before it or a share of it with no light on it.
+    if (this.light) this.light.setShown(lightShownIn(name));
     this.drawFrame();
+  }
+
+  /**
+   * The light pass, or null for none (R2; src/contracts/level-scene.ts, LevelLight). The nodes of the one
+   * before leave the pictures; the new one is told whether the view in hand shows it.
+   */
+  setLight(light: LevelLight | null): void {
+    if (this.light === light) return;
+    this.dropLightNodes();
+    this.light = light;
+    if (!light) return;
+    light.setShown(lightShownIn(this.diagnostic));
+    // The player's three words as they stand (LevelLight.setWords): null for one never said.
+    light.setWords?.({ brightnessPct: this.sink.brightnessPct ?? null, flashing: this.sink.flashing ?? null, quality: this.sink.quality ?? null });
+  }
+
+  /** The light's nodes are the light's own: taken out of the pictures, never destroyed here. */
+  private dropLightNodes(): void {
+    const light = this.light;
+    if (!light) return;
+    for (const node of [light.node, light.nodeBefore]) if (node.parent === this.world.box || node.parent === this.ghost.box) node.parent.removeChild(node);
   }
 
   /** In the `standins` view the whole picture is stand-in art: a frame in the flag colour says so at the canvas's edge. */
@@ -1948,8 +2319,11 @@ export class LevelView implements LevelScene {
   destroy(): void {
     if (this.destroyed) return;
     this.destroyed = true;
+    this.dropLightNodes();
+    this.light = null;
     this.groundCap.drop();
     this.smokeCap.drop();
+    this.warmGround.drop();
     this.root.destroy({ children: true });
     // The places' own textures (piece): windows on the packs' sheets, which are not this view's to destroy.
     for (const own of [this.world, this.ghost]) for (const layer of layersOf(own)) for (const cut of layer.cuts) if (cut) cut.destroy(false);

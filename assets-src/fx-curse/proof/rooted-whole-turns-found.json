@@ -1,0 +1,117 @@
+{
+ "what": "the Crimson Oath's cells of a way on the leaves of 5:34 and 6:16 AM, Dec 10, 2026, each with the half angle the rules gave its shape (read from the moments those leaves were made of); a half angle of the half turn is a whole turn",
+ "cells": [
+  {
+   "ride": "greatsword-la1-1-ipad",
+   "asked": "right",
+   "step": 36924,
+   "halfAngle": 1.090830782496456,
+   "wholeTurn": false
+  },
+  {
+   "ride": "greatsword-la1-1-ipad",
+   "asked": "down",
+   "step": 36632,
+   "halfAngle": 1.090830782496456,
+   "wholeTurn": false
+  },
+  {
+   "ride": "greatsword-la1-1-ipad",
+   "asked": "left",
+   "step": 36876,
+   "halfAngle": 3.141592653589793,
+   "wholeTurn": true
+  },
+  {
+   "ride": "greatsword-la1-1-ipad",
+   "asked": "up",
+   "step": 36855,
+   "halfAngle": 1.090830782496456,
+   "wholeTurn": false
+  },
+  {
+   "ride": "greatsword-la1-1-phoneUpright",
+   "asked": "right",
+   "step": 37922,
+   "halfAngle": 1.090830782496456,
+   "wholeTurn": false
+  },
+  {
+   "ride": "greatsword-la1-1-phoneUpright",
+   "asked": "down",
+   "step": 38060,
+   "halfAngle": 1.090830782496456,
+   "wholeTurn": false
+  },
+  {
+   "ride": "greatsword-la1-1-phoneUpright",
+   "asked": "left",
+   "step": 38012,
+   "halfAngle": 3.141592653589793,
+   "wholeTurn": true
+  },
+  {
+   "ride": "greatsword-la1-1-phoneUpright",
+   "asked": "up",
+   "step": 37906,
+   "halfAngle": 1.090830782496456,
+   "wholeTurn": false
+  },
+  {
+   "ride": "greatsword-la1-3-phoneUpright",
+   "asked": "right",
+   "step": 27923,
+   "halfAngle": 1.090830782496456,
+   "wholeTurn": false
+  },
+  {
+   "ride": "greatsword-la1-3-phoneUpright",
+   "asked": "down",
+   "step": 27944,
+   "halfAngle": 3.141592653589793,
+   "wholeTurn": true
+  },
+  {
+   "ride": "greatsword-la1-3-phoneUpright",
+   "asked": "left",
+   "step": 27769,
+   "halfAngle": 1.090830782496456,
+   "wholeTurn": false
+  },
+  {
+   "ride": "greatsword-la1-3-phoneUpright",
+   "asked": "up",
+   "step": 27854,
+   "halfAngle": 1.090830782496456,
+   "wholeTurn": false
+  },
+  {
+   "ride": "greatsword-la1-3-wide",
+   "asked": "right",
+   "step": 29293,
+   "halfAngle": 1.090830782496456,
+   "wholeTurn": false
+  },
+  {
+   "ride": "greatsword-la1-3-wide",
+   "asked": "down",
+   "step": 29654,
+   "halfAngle": 1.090830782496456,
+   "wholeTurn": false
+  },
+  {
+   "ride": "greatsword-la1-3-wide",
+   "asked": "left",
+   "step": 29399,
+   "halfAngle": 3.141592653589793,
+   "wholeTurn": true
+  },
+  {
+   "ride": "greatsword-la1-3-wide",
+   "asked": "up",
+   "step": 29258,
+   "halfAngle": 1.090830782496456,
+   "wholeTurn": false
+  }
+ ]
+}

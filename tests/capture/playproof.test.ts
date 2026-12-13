@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { ANSWER_KINDS, GATE_PHASES, INPUTS, LANDS_FILE, LANDS_OUT, LANDS_RECORD, OUT, ROUTES_ASKED, SEAM, WINDOWS, answersTaken, chestOwnPress, landLine, landRides, landsPlace, axesOf, firstLaunchInput, liveRiderEntry, focusFollower, gateLine, gatePairs, gateRecord, keysOf, padScript, riderDir, routesOf, sideArgs, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
 import * as policy from '../../bots/policy';
 import { Focus } from '../../src/app/inputs/intents';

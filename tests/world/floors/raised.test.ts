@@ -228,6 +228,18 @@ describe('the pike row of land 1: clumps side by side on the row\'s spine, one r
     expect(gone('spent', 303)).toEqual([]);
   });
 
+  // R181 (the contract builder's ba538c8dd447da2027c09fda4e6d9bbe3ef01b55, src/contracts/world.ts, "THE WORDS OF AN END";
+  // the scene builder's mail of Dec 10, 2026, 10:26 PM MT, his follower c8a29dfe5c0de2078b9ac185402c4568f1094b07):
+  // a row whose end the rules tell 'sunk' is the kept item that sinks where it stood, with `state` 'sunk'.
+  it('plays the same sinking of a row whose end is told sunk (R181): at every tick of it what a row told shattered lays, and nothing after', () => {
+    const gone = (state: string, now: number): Laid[] => laidFor(paintRaised, raised(ROW.x, ROW.y, ROW.r, ROW.hx, ROW.hy, { brokenAt: 300, t: 0.1, state }), now);
+    for (let now = 300; now <= 300 + PIKE_SINK_TICKS; now++) expect(gone('sunk', now)).toEqual(gone('shattered', now));
+    expect(gone('sunk', 300).length).toBe(2 * COUNT);
+    expect(gone('sunk', 300 + PIKE_SINK_TICKS)).toEqual([]);
+    // no pack: gone, nothing is left of it, as of every row
+    expect(laidFor(paintRaised, raised(ROW.x, ROW.y, ROW.r, ROW.hx, ROW.hy, { brokenAt: 300, t: 0.1, state: 'sunk' }), 301, false)).toEqual([]);
+  });
+
   it('leaves no row unseen where the pack holds none of the pikes\' frames: a plain flat row by shapes over the solid, and no band', () => {
     const item = raised(ROW.x, ROW.y, ROW.r, ROW.hx, ROW.hy, { since: 0, until: 400 });
     const laid = laidFor(paintRaised, item, 200, false);
@@ -356,7 +368,9 @@ describe('the fallen block of land 1: one chunk that fell, whole, cracked, then 
   it('gone, lies flat with no shadow: shattered as chunks, then stones, then grit; spent or taken as stones, then grit; and fades at the end', { timeout: READ_MS }, () => {
     const gone = (state: string, t: number): Laid[] => laidFor(paintRaised, raised(at.x, at.y, R, 0, 0, { brokenAt: 300, t, state }), 300 + t * 30);
     const [chunks, stones, grit] = FALLEN_BLOCK.heaps;
-    const seen: Record<string, string[]> = { shattered: [], spent: [], taken: [] };
+    // 'sunk' (R181): a round block so told did not break, so no chunks: drawn as one whose time ran out. A PICK of the
+    // floors (src/sim/contract/types.ts, BARRIER_ENDS: 'shattered' "ONLY where the plan's word for that end is a break").
+    const seen: Record<string, string[]> = { shattered: [], spent: [], taken: [], sunk: [] };
     for (const state of Object.keys(seen)) {
       let before = 2;
       for (let i = 0; i < 100; i++) {
@@ -379,6 +393,7 @@ describe('the fallen block of land 1: one chunk that fell, whole, cracked, then 
     expect(seen.shattered).toEqual([chunks, stones, grit]);
     expect(seen.spent).toEqual([stones, grit]);
     expect(seen.taken).toEqual([stones, grit]);
+    expect(seen.sunk).toEqual([stones, grit]);
   });
 
   it('leaves no block unseen where the pack holds none of its pictures: a plain round by shapes over the solid', () => {

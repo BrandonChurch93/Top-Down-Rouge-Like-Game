@@ -40,9 +40,12 @@ export function readRecipe(root = ROOT) {
   let recipe = null;
   try { recipe = JSON.parse(readFileSync(join(root, PICTURES.recipe), 'utf8')); } catch (e) { return { recipe: null, faults: [`${PICTURES.recipe}: ${e.message}`] }; }
   const say = (t) => faults.push(`${PICTURES.recipe}: ${t}`);
+  // a file that reads as JSON and is no { } (nothing, a number, a word, a list) is no recipe: said so, and none handed on
+  if (recipe === null || typeof recipe !== 'object' || Array.isArray(recipe)) return { recipe: null, faults: [`${PICTURES.recipe}: holds no recipe (a { } with its \`pictures\`)`] };
   if (!Array.isArray(recipe.pictures) || !recipe.pictures.length) say('`pictures` names no picture');
   const ids = new Set(), names = new Set();
-  for (const p of recipe.pictures ?? []) {
+  for (const p of Array.isArray(recipe.pictures) ? recipe.pictures : []) {
+    if (p === null || typeof p !== 'object') { say(`a picture is no { } of its own (${JSON.stringify(p)})`); continue; }
     if (typeof p.id !== 'string' || !/^[a-z0-9_]+$/.test(p.id)) { say(`a picture's id is not small letters, digits and _ (${JSON.stringify(p.id)})`); continue; }
     if (ids.has(p.id)) say(`${p.id} stands twice`);
     ids.add(p.id);
@@ -119,7 +122,8 @@ export function writePictures(out, built) {
 export function checkPictures({ root = ROOT, out = join(root, PICTURES.out) } = {}) {
   const { recipe, faults } = readRecipe(root);
   const done = (files = 0, bytes = 0) => ({ faults, files, bytes });
-  if (!recipe) return done();
+  // a recipe with a fault is said and nothing is checked by it (as nothing is made of it, `buildPictures`)
+  if (!recipe || faults.length) return done();
   const where = PICTURES.out;
   let json;
   try { json = JSON.parse(readFileSync(join(out, PICTURES.json), 'utf8')); } catch { faults.push(`${where}/${PICTURES.json} is not there or cannot be read; run npm run art`); return done(); }

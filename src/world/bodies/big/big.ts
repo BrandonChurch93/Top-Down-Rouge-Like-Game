@@ -16,6 +16,7 @@ import type { Clip } from '../clip';
 import { easeInOut, easeOut, keyAt, tellLoad } from '../clip';
 import type { CodeMotion } from '../plan';
 import type { BigTimes } from './plan';
+import { leanOf, wayOf } from './way';
 
 /** The three clips of one attack of a fight, with its times in ticks as the rules count them. */
 export interface BigAttack {
@@ -217,6 +218,12 @@ export interface BigMoment {
   readonly since?: number | undefined;
   readonly hitAt?: number | undefined;
   readonly speed?: number | undefined;
+  /**
+   * The way the body moves this tick (the item's `moveAngle`: ./way.ts), in radians as `angle` is, a quarter
+   * turn down the screen, not mirrored by the side. Absent: it stands, or the caller says none. A walk and a
+   * ride lean by it (./way.ts, leanOf); nothing else reads it.
+   */
+  readonly way?: number | undefined;
   readonly deadAt?: number | undefined;
   /** The body is open (the scene's flag `open`). */
   readonly open: boolean;
@@ -263,7 +270,7 @@ export function bigMomentOf(item: WorldItem, openFlag: number, heldFlag = 0): Bi
     first: more.first === true,
     stateSince: typeof more.stateSince === 'number' ? more.stateSince : undefined,
     run: typeof more.run === 'number' ? more.run : undefined,
-    since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt,
+    since: item.since, hitAt: item.hitAt, speed: item.speed, way: wayOf(item), deadAt: item.deadAt,
     open: (item.flags & openFlag) !== 0,
     picture: item.picture,
     // a caller that names no bit of a hold asks none (the Captain of ../battlement.ts): its body plays as before
@@ -412,6 +419,16 @@ function recoilAt(clips: BigClips, at: BigMoment, now: number): number {
   return t >= 0 && t < clips.flinch.ticks ? 1 - easeOut(t / clips.flinch.ticks) : 0;
 }
 
+/**
+ * A walking or riding pose thrown back by a hit leans no farther back than its walk leans (`most`, the walk's
+ * share of the tilt limit, in radians): going up the screen the head is lifted already (./way.ts), and the
+ * recoil lifts it on only to that share, so the pose lies under the row of its key (./top.ts, keyMotion: a
+ * walk's lean) as it did when every walk leaned forward.
+ */
+export function walkKept(pose: BigPose, most: number): BigPose {
+  return pose.tilt < -most ? { ...pose, tilt: -most } : pose;
+}
+
 /** A pose of a clip the fight's script or a card plays, with a hit's recoil added by code, inside the limits. */
 export function recoiled(clips: BigClips, pose: BigPose, at: BigMoment, now: number): BigPose {
   const back = recoilAt(clips, at, now);
@@ -527,14 +544,16 @@ function posed(clips: BigClips, at: BigMoment, now: number, still: boolean): Big
     const t = state === 'rest' && left !== undefined ? (((c.ticks - left) % c.ticks) + c.ticks) % c.ticks : clock(c.ticks);
     return recoiled(clips, { frame: `rest-${keyAt(c, t) + 1}`, clip: 'rest', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 }, at, now);
   }
-  // the walk: two bobs to a stride of two steps, leaning where it goes
+  // the walk: two bobs to a stride of two steps, leaning where it goes: up or down the screen by the share of
+  // its way that goes there, upright on a level way and where it says no way (./way.ts)
+  const lean = tilt * WALK_LEAN_SHARE, leant = lean * leanOf(at.way);
   const pace = clips.pace;
   if (pace && (at.speed === undefined || at.speed <= pace.maxLs)) {
     const c = pace.clip, t = clock(c.ticks), shown = keyAt(c, t), key = pace.keys?.[shown] ?? shown;
-    return recoiled(clips, { frame: `${pace.prefix}-${key + 1}`, clip: pace.prefix, key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 }, at, now);
+    return walkKept(recoiled(clips, { frame: `${pace.prefix}-${key + 1}`, clip: pace.prefix, key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: leant, alpha: 1 }, at, now), lean);
   }
   const c = clips.move, t = clock(c.ticks);
-  return recoiled(clips, { frame: `move-${keyAt(c, t) + 1}`, clip: 'move', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 }, at, now);
+  return walkKept(recoiled(clips, { frame: `move-${keyAt(c, t) + 1}`, clip: 'move', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: leant, alpha: 1 }, at, now), lean);
 }
 
 /** The ticks a dead big body is drawn: the hitstop and the fall and fade. */
@@ -557,6 +576,15 @@ export function deathShares(clips: Pick<BigClips, 'times' | 'deathKeys'>): reado
   const times = clips.times, n = Math.max(clips.deathKeys, 1);
   const stand = Math.min(times.deathKey, times.deathFall / n);
   return [stand, n * stand < times.deathFall ? n * stand : (n - 1) * stand];
+}
+
+/**
+ * The ticks from a big body's death to the tick its last death key begins to fade: the hitstop, then the fall up
+ * to that key's fade (deathShares). At that tick the key is still laid whole; it is paler from the next and gone
+ * at deathTicks. What the scene reads to list what a dead body leaves (./index.ts, bigDeathFadeTicks).
+ */
+export function deathFadeFrom(clips: Pick<BigClips, 'times' | 'deathKeys'>): number {
+  return clips.times.deathHitstop + deathShares(clips)[1];
 }
 
 /**
@@ -627,10 +655,37 @@ function blowOf(clips: BigClips, at: BigMoment): { readonly was: BigMoment; read
  * ABSENT-SAFE: an item that says no `diedIn` (every item until the scene lays it) is the moment of before.
  * KNOWN LIMIT: a body killed walking shows the flinch's key at the blow, as before: the walk's key is chosen by the
  * speed, and a dead item says speed 0.
+ * NOT READ (the cure of Dec 10, 2026, in the function): a word of the opening's key on a dead item without the bit.
  * To undo: `state: at.state` alone.
  */
 export function blowMoment(at: BigMoment): BigMoment {
-  return { ...at, deadAt: undefined, state: at.state ?? at.diedIn };
+  // A WORD OF THE OPENING'S KEY (STATES: opening, open, wallStun, wrongFoot) IS READ ONLY WHERE THE DEAD ITEM SAYS
+  // THE BIT. RULED by the lead on Dec 8, 2026, 4:45 AM MT: "The scene keeps the bit for the death only where the
+  // living items state on its last step alive was the word opening ... A death in an open recovery or a wall stun
+  // is the death of before ... falls from the first picture with no openings key in the freeze." FOUND on the
+  // landing builder's dry cut of Dec 10, 2026, 5:59 PM MT, the first tree with the scene's `diedIn` and this
+  // code together: the freeze of a death in the Ogre's wall stun or wrong foot held the opening's key
+  // (tests/world/bodies/big/death-in-opening.test.ts l.260; tests/world/bodies/big/death-word-stands.test.ts).
+  // Without the bit such a word is not read and the moment says no state: the death of before. A tell, a strike,
+  // a recovery, a walk and a rest are read as they were. To undo: `word` is `at.diedIn` alone.
+  const word = at.diedIn !== undefined && STATES[at.diedIn] === 'open' && !at.open ? undefined : at.diedIn;
+  return { ...at, deadAt: undefined, state: at.state ?? word };
+}
+
+/**
+ * The share of the life of the spray a death ends in (src/world/effects/big.ts, bigDeathSpray; the card's last
+ * death key: "a short spray, fading"), `t` ticks after the blow: nothing before the last painted key begins to
+ * fade, 0 on that tick, 1 from the fall's end. PICK (the effects painter's word of Dec 10, 2026, 5:49 AM MT: "t =
+ * the share of the spray's life (0 at the start of your key 4, 1 at its end)"; agreed with him on Dec 3 as "after
+ * deathHitstop + deathKeys * deathKey, for the rest of deathFall"; deathShares above is both: a body of fewer
+ * keys than the fall holds key times fades its last through what is left, a body whose keys fill the fall fades
+ * it through its own share): the spray lives as long as the last key fades, so the wreck pales under it and both
+ * are gone on the same tick. To undo: this function and its one call (./painter.ts).
+ */
+export function deathSprayShare(clips: Pick<BigClips, 'times' | 'deathKeys'>, t: number): number | undefined {
+  const fall = clips.times.deathFall, from = deathShares(clips)[1], u = t - clips.times.deathHitstop;
+  if (u < from || !(fall > from)) return undefined;
+  return Math.min((u - from) / (fall - from), 1);
 }
 
 /** The pose of a big body at the moment `now` (ticks of the rules, with the share between two ticks). */

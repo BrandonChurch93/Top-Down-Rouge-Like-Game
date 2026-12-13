@@ -18,6 +18,10 @@
 // bed's rider that keeps far from the boss (tests/sim/integration/bed.ts, AwayRider; the bed of
 // tests/scenes/level/ring-fell.test.ts, word for word), over the bed's seeds until one lets the Runner get
 // away; ONE SceneModel is ticked with every step's state and events from the first step on.
+// THE CURE (the scene's builder, Dec 10, 2026; src/scenes/level/gate-leaving.ts, startBoss; the plan's
+// game-plan/ENEMIES-bosses.md l.543, "it rides through the gate and is gone"): the scene draws him on from
+// where he stood, straight out of his ring, in the pose he left in, thinning, until the whole of him is past
+// the ring's line. The second test is lifted; the third rides on to the end of his way.
 // No number of the game is typed.
 import { describe, expect, it } from 'vitest';
 import { ticksOf } from '../../../src/sim/contract/index';
@@ -49,6 +53,12 @@ interface Escape {
   after: DrawItem | undefined;
   /** Whether the rules still hold him on their list at the step he got away. */
   listedByTheRules: boolean;
+  /** The scene's item of him at each step after the one he got away, while it lists him (copies), and whether it let him go inside the ride. */
+  later: DrawItem[];
+  letGo: boolean;
+  /** The place the event bossEscaped names, and the scene's item of him at that step's end (alpha 1), a copy. */
+  pos: { x: number; y: number };
+  afterWhole: DrawItem | undefined;
 }
 
 /** The scene's item of the body `id`, where the list holds one. */
@@ -90,15 +100,32 @@ function escape(): Escape | null {
       if (!events.some((e) => e.type === 'bossEscaped')) continue;
       over = true;
       if (stood.tick !== tick - 1) continue;
-      const after = bodyOf(model.list(state, 0), stood.id);
+      // A copy: the scene's list is its own and is written anew at the next call.
+      const listed = bodyOf(model.list(state, 0), stood.id);
+      const after = listed ? copy([listed])[0] : undefined;
+      const whole = bodyOf(model.list(state, 1), stood.id);
+      const afterWhole = whole ? copy([whole])[0] : undefined;
+      const said = events.find((e) => e.type === 'bossEscaped');
+      const pos = said && said.type === 'bossEscaped' ? { x: said.pos.x, y: said.pos.y } : { x: stood.x, y: stood.y };
+      // The steps after it, to the end of his way: the scene's item of him at each, while it lists him.
+      const later: DrawItem[] = [];
+      let letGo = false;
+      for (let more = steps + 1; more < cap && state.run.end === null && !letGo; more += 1) {
+        state.rider.hp = state.rider.maxHp;
+        model.tick(state, sim.step(rider.inputs(state)).events);
+        const item = bodyOf(model.list(state, 0), stood.id);
+        if (item) later.push(copy([item])[0]!);
+        else letGo = true;
+      }
       read = {
         what: `${where.level} seed ${seed}, the escape at tick ${tick}`,
         id: stood.id, body: stood.body, x: stood.x, y: stood.y, radius: stood.radius, ring: stood.ring,
         walled: state.field.bounds !== undefined && state.field.bounds !== null,
         events: events.map((e) => ({ ...e })),
         before: stood.before,
-        after: after ? copy([after])[0] : undefined,
+        after,
         listedByTheRules: state.enemies.some((e) => e.id === stood!.id && !e.gone),
+        later, letGo, pos, afterWhole,
       };
     }
     if (read !== null) break;
@@ -125,13 +152,61 @@ describe("a boss's Runner at the step he gets away through his ring's gate, on t
     expect(e!.before, `${e!.what}: the scene listed him at the step before (he stood in the picture)`).toBeDefined();
   }, RIDE_MS);
 
-  // TO LIFT IT (the scene's builder's, whose model.ts is; his word says what the picture does at that step):
-  // write `it` for `it.fails` once the scene draws the Runner on from where he stood.
-  it.fails('EXPECTED FAIL (the cure is scene_builder\'s, src/scenes/level/model.ts; O1082\'s order read for the boss\'s Runner: "he is drawn until he has crossed the threshold"): at the step he gets away the scene still lists him, going off', () => {
+  it('LIFTED (the cure: src/scenes/level/gate-leaving.ts, startBoss; O1082\'s order read for the boss\'s Runner: "he is drawn until he has crossed the threshold"): at the step he gets away the scene still lists him, going off', () => {
     const e = escape();
     expect(e, 'a ride of the bed in which the Runner gets away').not.toBeNull();
     expect(e!.before, `${e!.what}: listed the step before`).toBeDefined();
     expect(e!.after, `${e!.what}: listed at the step he got away`).toBeDefined();
     expect(e!.after!.flags & FLAG.leaving, `${e!.what}: with the flag of a body going off`).toBe(FLAG.leaving);
+  }, RIDE_MS);
+
+  it('he is drawn on straight out of his ring from where he stood, in the look, the form and the pose he left in, thinning step by step, until his middle is past the ring\'s line; then the scene lets him go', () => {
+    const e = escape();
+    expect(e, 'a ride of the bed in which the Runner gets away').not.toBeNull();
+    const { before, after, later, ring } = e!;
+    expect(before).toBeDefined();
+    expect(after).toBeDefined();
+    expect(later.length, `${e!.what}: listed on after the step he got away`).toBeGreaterThan(0);
+    expect(e!.letGo, `${e!.what}: let go inside the ride`).toBe(true);
+    const far = (it: DrawItem): number => Math.hypot(it.x - ring.x, it.y - ring.y);
+    // The way out: from the ring's middle through the place the event names.
+    const { pos, afterWhole } = e!;
+    const ux = (pos.x - ring.x) / Math.hypot(pos.x - ring.x, pos.y - ring.y);
+    const uy = (pos.y - ring.y) / Math.hypot(pos.x - ring.x, pos.y - ring.y);
+    // At the end of the step he got away he stands at the event's place, whole. (Where in that step the
+    // picture stands between his place before and that one is the picture's share, model.ts shareOf: a
+    // closed gate of the game holds it; the keeper's two places are held by gate-leaving.test.ts.)
+    expect(after!.t).toBe(0);
+    expect(afterWhole, 'listed at the end of that step').toBeDefined();
+    expect(afterWhole!.x).toBeCloseTo(pos.x, 9);
+    expect(afterWhole!.y).toBeCloseTo(pos.y, 9);
+    expect(afterWhole!.t).toBe(0);
+    let last = afterWhole!;
+    for (const it of [after!, afterWhole!, ...later]) {
+      expect(it.look, 'his look').toBe(before!.look);
+      expect(it.form, 'his form').toBe(before!.form);
+      expect(it.state, 'his pose').toBe(before!.state);
+      expect(it.size, 'his size').toBe(before!.size);
+      expect(it.flags & FLAG.leaving).toBe(FLAG.leaving);
+      expect(it.thins, 'the scene thins him by the share of his way that is spent').toBe(it.t);
+      expect(Math.cos(it.angle)).toBeCloseTo(ux, 9);
+      expect(Math.sin(it.angle)).toBeCloseTo(uy, 9);
+      // On the line of his way, from the event's place on: no step aside.
+      if (it !== after) expect((it.x - ring.x) * uy - (it.y - ring.y) * ux).toBeCloseTo(0, 9);
+      // The later ones are read at the start of each step (alpha 0): the first of them stands where that
+      // step's end left him, each further one is farther out and thinner.
+      if (it === later[0]) {
+        expect(far(it)).toBeCloseTo(far(afterWhole!), 9);
+        expect(it.t).toBe(0);
+      } else if (it !== after && it !== afterWhole) {
+        expect(far(it), 'farther out at every step').toBeGreaterThan(far(last));
+        expect(it.t, 'thinner at every step').toBeGreaterThan(last.t!);
+      }
+      expect(it.t).toBeLessThan(1);
+      last = it;
+    }
+    // The end: his middle past the ring's line, and less than one radius past it (the whole of him across at the step he is let go).
+    expect(far(last)).toBeGreaterThan(ring.r);
+    expect(far(last)).toBeLessThan(ring.r + e!.radius);
   }, RIDE_MS);
 });

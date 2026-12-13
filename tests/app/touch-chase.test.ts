@@ -8,6 +8,7 @@
 //
 // A finger is dragged along a line by small moves, as a screen hands them. Every expectation is asked of the
 // plan's own line, of the settings and of the stick's own names. Nothing of the game is typed here.
+import '../ui/fit/limit-files';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as touch from '../../src/app/inputs/touch';

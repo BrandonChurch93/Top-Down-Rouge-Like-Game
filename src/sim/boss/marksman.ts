@@ -40,7 +40,7 @@ import { beats, beatsOwn, sameShape } from './beat';
 import { PIECE_OF, sayMoment } from './beats';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
 import { rad } from './kit';
-import { angleTo, boltMark, dist, fleeStep, flownPart, footingOf, held, laneTold, holdOnGround, layOwn, lingering, noRound, ownOf, roundSolids, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, boltMark, boltTold, dist, fleeStep, flownPart, footingOf, held, holdOnGround, layOwn, lingering, noRound, ownOf, roundSolids, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
 import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -344,15 +344,15 @@ function orderOf(own: MarksmanOwn): MarksmanVolley[] {
 
 /**
  * A bolt's line as it is told and as the way-out check asks it: as wide as the card, from the bow to the
- * wall and past neither (BUILD-36; the STAND-IN of role.ts, bandOn). It carries no box in a mark: a Bolt's
- * track is painted with round ends (rulings/LR490.md l.45).
+ * wall and past neither (BUILD-36; role.ts, boltOn: the path the shot's disc sweeps). It carries no box, told
+ * or in a mark: a Bolt's track is painted with round ends (rulings/LR490.md l.45).
  * A bolt of one line says this capsule as its printed footprint (role.ts, boltMark; the keeper's row O2442).
  */
-const capsule = (b: Bolt, wideL: number): Shape => laneTold(lineOf(b), wideL);
+const capsule = (b: Bolt, wideL: number): Shape => boltTold(lineOf(b), wideL);
 
 /**
  * A piece of a bent bolt as a lane of its own: its line, reaching `lead` past its first end and `trail`
- * past its last. Told and flown through `bandOn`, which draws a lane in by half its width at both ends, a
+ * past its last. Told and flown through `boltOn`, which draws a line in by half its width at both ends, a
  * piece that reaches half the width past a joint has its round end's middle ON the joint: the pieces of a
  * bolt join with no gap and no notch, and at the bolt's own two ends (no reach) nothing is past the bow's
  * mouth or the wall (BUILD-36).
@@ -435,7 +435,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     // What is told of each line: a whole bolt's capsule; a piece's reaches to its joints (pieceLine).
     const half = card.wideL / 2;
     const told: Shape[] = [];
-    for (const bolt of bolts) bolt.forEach((k, i) => told.push(bolt.length === 1 ? capsule(lines[k]!, card.wideL) : laneTold(pieceLine(lines[k]!, i > 0 ? half : 0, i < bolt.length - 1 ? half : 0), card.wideL)));
+    for (const bolt of bolts) bolt.forEach((k, i) => told.push(bolt.length === 1 ? capsule(lines[k]!, card.wideL) : boltTold(pieceLine(lines[k]!, i > 0 ? half : 0, i < bolt.length - 1 ? half : 0), card.wideL)));
     const marks: AnyShape[] = [...told];
     // What hurts is checked, and a neutral mark that tells ground to come there (`lands`).
     for (const m of also) if (m.class !== null || m.lands === true) marks.push(m.shape);
@@ -565,8 +565,8 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
           hazard.phase = 'live';
           // "a shot covers its whole line in the card's strike time" (l.156): it hurts where it is on this
           // tick, the part of its line it flew through since the last (as the Runner's knives).
-          // Nothing of it hurts behind the bow's end of the line or beyond its far end (BUILD-36; the
-          // STAND-IN of role.ts, flownPart).
+          // Nothing of it hurts behind the bow's end of the line or beyond its far end (BUILD-36; role.ts,
+          // flownPart: a Bolt line's part, round at its ends).
           const line = lineOf(s);
           const span = Math.max(1, s.endAt - s.liveAt);
           // T49 (src/sim/contract/types.ts, Hazard.mouth and Hazard.flown): the bolt's mouth, the place it

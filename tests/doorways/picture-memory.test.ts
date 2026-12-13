@@ -91,7 +91,9 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     expect(over.faults.length, 'the peak at the danger line is refused').toBe(1);
   }, READ_MS);
 
-  it('M12.8: the peak is the base and the heaviest of the menus and each land, the hold read from the pack\'s field', () => {
+  // SINCE DEC 10, 2026 (the lead's ruling of 2:39 PM MT, pr44; tests/doorways/menus-side.test.ts): the peak the danger
+  // line judges is the LANDS' side; the menus' sum by rule is a told line, judged by its played row.
+  it('M12.8: the peak is the base and the heaviest land, the menus\' sum by rule is told beside it, the hold read from the pack\'s field', () => {
     // The tree as it stands: every picture counted with the menus is one its pack marks so, and no other.
     const m = measure();
     const marked = holdsOf(resolve(root, SHIPS));
@@ -109,30 +111,34 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     for (const r of m.rows) expect(r.kept, r.file).toBe(KEPT.includes(r.group) ? lying(r.file) : 0);
     expect(m.keptBytes).toBe(m.rows.filter((r) => KEPT.includes(r.group)).reduce((n, r) => n + lying(r.file), 0));
     // The page's own textures (the lead's ruling of Dec 4, 2026, 12:37 PM MT): the record the played check wrote
-    // stands in the tree, and the peak counts beside the menus what the page makes with the menus shown and
-    // beside a land what it makes in a ride.
+    // stands in the tree, and the menus' sum counts what the page makes with the menus shown, the peak (a
+    // land's) what it makes in a ride.
     expect(m.page, `${PAGE_RECORD} stands (node tests/doorways/picture-memory-check.mjs --write makes it)`).not.toBeNull();
     expect(m.page).toEqual(pageRow(JSON.parse(readFileSync(resolve(root, PAGE_RECORD), 'utf8'))));
     const [shown, ride] = PAGE_STATES.map((state) => m.page![state as 'shown' | 'ride'].bytes) as [number, number];
-    expect(m.peakBytes).toBe(bytesOf(BASE) + bytesOf(OVER) + bytesOf(ASKED) + m.keptBytes + Math.max(bytesOf(MENUS) + shown, ...codes.map((code) => bytesOf(code) + ride)));
+    expect(m.peakBytes).toBe(bytesOf(BASE) + bytesOf(OVER) + bytesOf(ASKED) + m.keptBytes + Math.max(...codes.map((code) => bytesOf(code))) + ride);
+    expect(m.menusBytes).toBe(bytesOf(BASE) + bytesOf(OVER) + bytesOf(ASKED) + m.keptBytes + bytesOf(MENUS) + shown);
 
-    // The sums: the menus and a land are never held together, so the heavier of them stands beside the base.
+    // The sums: the menus and a land are never held together; each stands beside the base on its own side.
     const [first, second] = codes as [string, string];
     const row = (group: string, file: string, bytes: number, hold: string | null = null) => ({ group, file, width: 1, height: 1, bytes, hold });
     const third = Math.floor(plan.dangerBytes / 3);
     const menusHeaviest = sum([row(BASE, 'kit.png', third, RUN), row(BASE, 'old.png', 1), row(MENUS, 'road.png', third + 2, MENUS), row(first, 'a.png', third), row(second, 'b.png', third + 1)], plan, codes);
     expect(menusHeaviest.faults).toEqual([]);
-    expect(menusHeaviest.peakBytes).toBe(third + 1 + third + 2);
-    expect(menusHeaviest.peakWith).toBe(MENUS);
-    expect(menusHeaviest.peakLand).toBeNull();
+    expect(menusHeaviest.peakBytes, 'the menus are the heavier: the peak is still the heaviest land\'s').toBe(third + 1 + third + 1);
+    expect(menusHeaviest.peakWith).toBe(second);
+    expect(menusHeaviest.peakLand).toBe(second);
+    expect(menusHeaviest.menusBytes).toBe(third + 1 + third + 2);
     const landHeaviest = sum([row(BASE, 'kit.png', third, RUN), row(MENUS, 'road.png', third, MENUS), row(first, 'a.png', third + 1)], plan, codes);
     expect(landHeaviest.faults, 'the menus and a land, each under the line beside the base, are never loaded together').toEqual([]);
     expect(landHeaviest.peakBytes).toBe(third + third + 1);
     expect(landHeaviest.peakWith).toBe(first);
     const over = sum([row(BASE, 'kit.png', third, RUN), row(MENUS, 'road.png', plan.dangerBytes - third, MENUS)], plan, codes);
-    expect(over.faults.length, 'the base and the menus at the danger line are refused').toBe(1);
+    expect(over.faults, 'the base and the menus at the danger line by rule: told, the played row judges that side').toEqual([]);
+    expect(over.menusBytes).toBe(plan.dangerBytes);
     expect(ledgerText(menusHeaviest)).toContain(`# sum\t${MENUS}\t1 files`);
-    expect(ledgerText(menusHeaviest)).toContain('# peak\tthe base and the menus\t');
+    expect(ledgerText(menusHeaviest)).toContain(`# peak\tthe base and ${second}\t`);
+    expect(ledgerText(menusHeaviest)).toContain(`# ${MENUS}\tthe base and the menus\t`);
 
     // The kept bytes stand beside a land too, where the menus' pictures do not; a kept byte of a row that is not
     // of the menus is not counted.
@@ -152,7 +158,7 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     expect(keptOver.faults[0]).toContain('kept bytes');
   }, READ_MS);
 
-  it('M12.8: a picture marked over or asked is let go while a ride goes and can stand beside a land: the peak counts it beside the heavier of the menus and a land, and the kept bytes of their files', () => {
+  it('M12.8: a picture marked over or asked is let go while a ride goes and can stand beside a land: the peak counts it beside the heaviest land, the menus\' sum beside the menus, and each the kept bytes of their files', () => {
     expect(HOLDS).toEqual([RUN, OVER, MENUS, ASKED]);
     expect(KEPT).toEqual([MENUS, OVER, ASKED]);
     const [first, second] = codes as [string, string];
@@ -165,10 +171,11 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     // The kept bytes: of the menus' file and of the files marked over and asked (nothing is asked of the network twice).
     expect(m.keptBytes).toBe(2 + 3 + 11);
     expect(m.peakBytes).toBe(third + 5 + 7 + (2 + 3 + 11) + third + 1);
-    // Beside the menus too, where they are the heavier.
+    // Beside the menus too, on their side.
     const menusHeavier = sum([row(BASE, 'kit.png', third, RUN), row(OVER, 'defeat.png', 5, OVER, 3), row(ASKED, 'sword.png', 7, ASKED), row(MENUS, 'road.png', third + 2, MENUS, 2), row(first, 'a.png', third + 1)], plan, codes);
-    expect(menusHeavier.peakWith).toBe(MENUS);
-    expect(menusHeavier.peakBytes).toBe(third + 5 + 7 + (2 + 3) + third + 2);
+    expect(menusHeavier.peakWith).toBe(first);
+    expect(menusHeavier.peakBytes).toBe(third + 5 + 7 + (2 + 3) + third + 1);
+    expect(menusHeavier.menusBytes).toBe(third + 5 + 7 + (2 + 3) + third + 2);
     expect(ledgerText(menusHeavier)).not.toContain(`# kept\tthe files marked ${ASKED}`);
     const text = ledgerText(m);
     expect(text).toContain(`# sum\t${OVER}\t1 files`);
@@ -209,7 +216,7 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     }
   }, READ_MS);
 
-  it('M12.8: the textures the page makes itself stand in the peak, as the played check measured them: with the menus what it makes while they are shown, with a land what it makes in a ride', () => {
+  it('M12.8: the textures the page makes itself stand in the sums, as the played check measured them: in the menus\' sum what it makes while they are shown, in the peak (a land\'s) what it makes in a ride', () => {
     const [first, second] = codes as [string, string];
     const row = (group: string, file: string, bytes: number, hold: string | null = null) => ({ group, file, width: 1, height: 1, bytes, hold });
     const third = Math.floor(plan.dangerBytes / 3);
@@ -226,11 +233,14 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     expect(withPage.peakWith).toBe(first);
     expect(withPage.pageBytes).toBe(4);
     expect(withPage.peakBytes).toBe(third + third + 1 + 4);
-    // What the page makes can turn the heavier side: the menus, lighter by a byte, stand at the peak by their words.
+    expect(withPage.menusBytes, 'the menus\' side carries what the page makes while they are shown').toBe(third + third + 3);
+    // What the page makes with the menus shown makes their side the heavier: the peak stays the land's.
     const wordy = sum(rows, plan, codes, pageRow({ windows: { narrow: { shown: 9, ride: 2 } } }));
-    expect(wordy.peakWith).toBe(MENUS);
-    expect(wordy.pageBytes).toBe(9);
-    expect(wordy.peakBytes).toBe(third + third + 9);
+    expect(wordy.peakWith).toBe(first);
+    expect(wordy.pageBytes).toBe(2);
+    expect(wordy.peakBytes).toBe(third + third + 1 + 2);
+    expect(wordy.menusBytes).toBe(third + third + 9);
+    expect(wordy.menusPageBytes).toBe(9);
     // Beside the pictures marked over and asked, which stand with either side: the page's row is one part more.
     const marked = sum([...rows, row(OVER, 'defeat.png', 5, OVER), row(ASKED, 'sword.png', 7, ASKED)], plan, codes, page);
     expect(marked.peakBytes).toBe(third + 5 + 7 + third + 1 + 4);

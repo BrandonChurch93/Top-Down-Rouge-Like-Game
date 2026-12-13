@@ -9,8 +9,17 @@
 // file (tests/ui/fit/limit-files.ts), none stands on vitest's own.
 import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { layoutWindow, referenceSize, TOUCH_FAMILIES } from '../../src/ui/window-rule';
-import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, said, lineOfSaid, SAID_LETTERS, driverNote, softwareCard, AROUND, middle, aroundOf, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, leastOf, smallOf, SMALL_SIDE, sortOf, tailOf, wordsOf, wordsShown, type Asked, type Made, type Seen, type Sent } from './programs-made.mjs';
+import { levels } from '../../src/data/index';
+import { packOf } from '../../src/world/index';
+import { ASSETS } from '../../src/world/sheets/load';
+import { groupsOf, levelAfter } from '../../src/world/sheets/levels';
+import type { PackJson } from '../../src/world/sheets/pack';
+import { READS_FILES_MS } from './fit/patience';
+import * as guard from './programs-made.mjs';
+import { BYTES, DOT_BYTES, EMPTY, FILE, FIRST_STEP, KEEP, MEGABYTE, TAIL_LETTERS, WORDS, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, newWords, recorder, TEST, ASK, STORE, FRAME, lineOfFirst, lineOfAsks, judgeFirsts, said, lineOfSaid, SAID_LETTERS, driverNote, softwareCard, AROUND, middle, aroundOf, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, leastOf, smallOf, SMALL_SIDE, sortOf, tailOf, wordsOf, wordsShown, type Asked, type First, type Made, type Seen, type Sent } from './programs-made.mjs';
 
 /** A stand-in of the card: its three calls answer what they were given, and count. */
 function card(): { scope: Record<string, unknown>; gl: Record<string, (...a: unknown[]) => unknown>; calls: string[] } {
@@ -518,4 +527,402 @@ describe('the card\'s own notes and its name', () => {
     expect(softwareCard('ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)')).toBe(false);
     expect(softwareCard(null)).toBe(false);
   });
+});
+
+// THE FETCH AHEAD (the lead's ruling of Dec 10, 2026, 9:53 AM MT, on the seven sheets floor reader 10 met inside
+// the first level's ride under the judged net: "no fault, it is the fetch ahead ordered Dec 5 ... the files of
+// the next levels groups (levelAfter) are allowed inside a ride; your file, yours to write, failing first on a
+// file that is of neither level"). The door asks the net, inside a level, for the sheets of the groups the next
+// level shows and this one does not (src/world/index.ts, `ahead`; src/world/sheets/load.ts, `fetchAhead`: asked
+// and left to the browser's store, nothing decoded, nothing for the card). Those files are told; every other
+// file asked inside the ride is the fault it was. The packs, sheets and groups below are made up.
+describe('the files fetched ahead of the next level, inside a ride', () => {
+  const sheets = [{ file: 'p9-0.webp' }, { file: 'p9-1.webp', group: 'one' }, { file: 'p9-2.webp', group: 'two' }, { file: 'p9-3.webp', group: 'two' }, { file: 'p9-4.webp', group: 'three' }];
+  const at = (path: string): string => `http://127.0.0.1:4000/${path}`;
+  const dir = `${guard.ASSETS_DIR}/p9/`;
+
+  it('the files allowed are the sheets of the groups the next level shows and this one does not, under the pack\'s folder', () => {
+    expect(guard.aheadFiles('p9', sheets, ['one'], ['one', 'two'])).toEqual([`${dir}p9-2.webp`, `${dir}p9-3.webp`]);
+  });
+
+  it('a sheet of no group (the pack\'s base) is never one of them', () => {
+    expect(guard.aheadFiles('p9', sheets, [], ['one', 'two', 'three'])).not.toContain(`${dir}p9-0.webp`);
+  });
+
+  it('a level with no level after it (null), or a pack with no groups (null), allows none', () => {
+    expect(guard.aheadFiles('p9', sheets, ['one'], null)).toEqual([]);
+    expect(guard.aheadFiles('p9', sheets, null, null)).toEqual([]);
+  });
+
+  it('a level that loads its pack whole (its own groups null) leaves nothing to fetch ahead: none', () => {
+    expect(guard.aheadFiles('p9', sheets, null, ['one', 'two'])).toEqual([]);
+  });
+
+  it('a file of the next level\'s groups asked inside the ride is fetched ahead: told, no fault', () => {
+    const row = asked(FIRST_STEP + 3, at(`${dir}p9-2.webp`));
+    expect(guard.aheadOf([row], guard.aheadFiles('p9', sheets, ['one'], ['two']))).toEqual({ ahead: [row], faults: [] });
+  });
+
+  it('a file that is of neither level asked inside the ride is a fault: another group\'s sheet, another pack\'s, a layout', () => {
+    const rows = [asked(FIRST_STEP + 3, at(`${dir}p9-4.webp`)), asked(FIRST_STEP + 4, at(`${guard.ASSETS_DIR}/q1/p9-2.webp`)), asked(FIRST_STEP + 5, at('layouts/one.json'))];
+    expect(guard.aheadOf(rows, guard.aheadFiles('p9', sheets, ['one'], ['two']))).toEqual({ ahead: [], faults: rows });
+  });
+
+  it('a file of the ride\'s own level asked inside the ride is a fault still, where the next level shows its group too', () => {
+    const row = asked(FIRST_STEP + 3, at(`${dir}p9-1.webp`));
+    expect(guard.aheadOf([row], guard.aheadFiles('p9', sheets, ['one'], ['one', 'two']))).toEqual({ ahead: [], faults: [row] });
+  });
+
+  it('the pack\'s base asked inside the ride is a fault still', () => {
+    const row = asked(FIRST_STEP + 3, at(`${dir}p9-0.webp`));
+    expect(guard.aheadOf([row], guard.aheadFiles('p9', sheets, [], ['one', 'two', 'three']))).toEqual({ ahead: [], faults: [row] });
+  });
+
+  it('a file is known by its whole path under the page\'s address: the same name in another folder is no file fetched ahead', () => {
+    const row = asked(FIRST_STEP + 3, at(`other/${dir}p9-2.webp`));
+    expect(guard.aheadOf([row], guard.aheadFiles('p9', sheets, [], ['two'])).faults).toEqual([row]);
+  });
+
+  it('the pack\'s folder of a level is the one the world\'s door names, for every level of the data', () => {
+    const all = levels.flatMap((land) => land.levels.map((l) => `${land.code}.${l.level}`));
+    expect(all.length).toBeGreaterThan(0);
+    for (const level of all) expect(guard.packOfLevel(level)).toBe(packOf(level));
+  });
+
+  it('the folder of the packs is the world\'s own', () => {
+    expect(`./${guard.ASSETS_DIR}/`).toBe(ASSETS);
+  });
+
+  it('by the data and the first land\'s pack: every level with a level after it allows sheets of the pack that carry a group, and none of its own groups', () => {
+    const code = levels[0].code as string;
+    const pack = guard.packOfLevel(code);
+    const json = JSON.parse(readFileSync(resolve(process.cwd(), 'public', guard.ASSETS_DIR, pack, 'pack.json'), 'utf8')) as PackJson;
+    let some = 0;
+    for (const l of levels[0].levels) {
+      const level = `${code}.${l.level}`;
+      const next = levelAfter(level);
+      const own = groupsOf(json, level);
+      const allowed = guard.aheadFiles(pack, json.sheets, own, next === null ? null : groupsOf(json, next));
+      if (next === null) { expect(allowed).toEqual([]); continue; }
+      some += allowed.length;
+      for (const path of allowed) {
+        const sheet = json.sheets.find((s) => `${guard.ASSETS_DIR}/${pack}/${s.file}` === path);
+        expect(sheet?.group, path).toBeDefined();
+        expect(own ?? [], path).not.toContain(sheet?.group);
+      }
+    }
+    expect(some).toBeGreaterThan(0);
+  });
+});
+
+// THE FIRST TELLING MARK OF A PAGE (the lead's order of Dec 10, 2026, 9:50 AM MT: "widen your guard with a clause for
+// a first drawing"; floor reader 10's reading of 11:33 AM MT, on the software card: the long picture of the first
+// ride's step 5770 links no program, so the guard of the programs is blind to it; it is the first picture in which
+// the scene turns on the stencil's test, and in it the card builds its stores of depth and stencil and a frame; paid
+// once a page, whatever the mark's form). The recorder keeps what the card does for the first time: a test turned
+// on, a store built, a frame made. The stand-in below is made up; its names are the card's own.
+describe('the firsts of the card: a test turned on, a store built, a frame made', () => {
+  const ONE_TEST = 11;
+  const OTHER_TEST = 12;
+  const NO_NAME = 99;
+  const FORM = 21;
+  function firstCard(): { seen: Seen; context: () => Record<string, (...a: unknown[]) => unknown> } {
+    class Context {
+      STENCIL_TEST = ONE_TEST;
+      BLEND = OTHER_TEST;
+      DEPTH24_STENCIL8 = FORM;
+      enable(cap: number): string { return `on ${cap}`; }
+      renderbufferStorage(...a: unknown[]): number { return a.length; }
+      renderbufferStorageMultisample(...a: unknown[]): number { return a.length; }
+      createFramebuffer(): string { return 'a frame'; }
+    }
+    const scope: Record<string, unknown> = { WebGL2RenderingContext: Context };
+    recorder(scope, KEEP);
+    return { seen: scope[KEEP] as Seen, context: () => new Context() as unknown as Record<string, (...a: unknown[]) => unknown> };
+  }
+
+  it('keeps a test of the card at its first turning on: its name as the card names it, the step and the screen told last', () => {
+    const { seen, context } = firstCard();
+    const gl = context();
+    gl.enable(OTHER_TEST);
+    seen.step = 7;
+    seen.screen = 'b';
+    gl.enable(ONE_TEST);
+    expect(seen.firsts).toEqual([
+      { step: 0, ended: false, screen: null, kind: TEST, what: 'BLEND' },
+      { step: 7, ended: false, screen: 'b', kind: TEST, what: 'STENCIL_TEST' },
+    ]);
+  });
+
+  it('a test turned on again is no first: kept once', () => {
+    const { seen, context } = firstCard();
+    const gl = context();
+    gl.enable(ONE_TEST);
+    seen.step = 7;
+    gl.enable(ONE_TEST);
+    expect(seen.firsts.map((row) => row.step)).toEqual([0]);
+  });
+
+  it('another context of the page turns its tests on for the first time itself', () => {
+    const { seen, context } = firstCard();
+    context().enable(ONE_TEST);
+    seen.step = 7;
+    context().enable(ONE_TEST);
+    expect(seen.firsts.map((row) => row.step)).toEqual([0, 7]);
+  });
+
+  it('a test the card has no name for is kept by its number', () => {
+    const { seen, context } = firstCard();
+    context().enable(NO_NAME);
+    expect(seen.firsts.map((row) => row.what)).toEqual([String(NO_NAME)]);
+  });
+
+  it('keeps every store built: its form as the card names it and its size, a store built anew again', () => {
+    const { seen, context } = firstCard();
+    const gl = context();
+    gl.renderbufferStorage(0, FORM, 6, 5);
+    seen.step = 7;
+    gl.renderbufferStorage(0, FORM, 8, 4);
+    expect(seen.firsts).toEqual([
+      { step: 0, ended: false, screen: null, kind: STORE, what: 'DEPTH24_STENCIL8, 6 by 5' },
+      { step: 7, ended: false, screen: null, kind: STORE, what: 'DEPTH24_STENCIL8, 8 by 4' },
+    ]);
+  });
+
+  it('keeps a store built of many samples the same', () => {
+    const { seen, context } = firstCard();
+    context().renderbufferStorageMultisample(0, 4, FORM, 6, 5);
+    expect(seen.firsts).toEqual([{ step: 0, ended: false, screen: null, kind: STORE, what: 'DEPTH24_STENCIL8, 6 by 5' }]);
+  });
+
+  it('keeps every frame made', () => {
+    const { seen, context } = firstCard();
+    const gl = context();
+    gl.createFramebuffer();
+    seen.step = 7;
+    gl.createFramebuffer();
+    expect(seen.firsts.map((row) => [row.step, row.kind])).toEqual([[0, FRAME], [7, FRAME]]);
+  });
+
+  it('the card still gets every call and the page every answer', () => {
+    const { context } = firstCard();
+    const gl = context();
+    expect(gl.enable(ONE_TEST)).toBe(`on ${ONE_TEST}`);
+    expect(gl.renderbufferStorage(0, FORM, 6, 5)).toBe(4);
+    expect(gl.renderbufferStorageMultisample(0, 4, FORM, 6, 5)).toBe(5);
+    expect(gl.createFramebuffer()).toBe('a frame');
+  });
+
+  it('a first at the ride\'s first step or after it is inside the ride; before it, the page\'s start and the load; after the end, told', () => {
+    const row = (step: number, ended = false): First => ({ step, ended, screen: 'a', kind: TEST, what: 'STENCIL_TEST' });
+    const rows = [row(0), row(FIRST_STEP), row(FIRST_STEP + 5), row(FIRST_STEP + 6, true)];
+    expect(sortOf(rows)).toEqual({ before: [rows[0]], inside: [rows[1], rows[2]], after: [rows[3]] });
+  });
+
+  // THE CLAUSE (my pick by rule 24, measured on the page Dec 10, 2026, the first ride to its step 6000, the wide
+  // window's small copy, the software card: each of the two long pictures, 205 ms at step 1 and 255 ms at step 5770
+  // against 10 and 15.5 ms round them, holds a test turned on for the first time; the frames made and stores built
+  // beside them come at every first showing of a screen and as the hud's bars grow, in pictures of 13 to 58 ms
+  // against 10 to 19): a test first turned on inside the ride is the fault; a store built or a frame made is told.
+  it('inside the ride a test first turned on is a fault; a store built and a frame made are told as built', () => {
+    const row = (step: number, kind: string, ended = false): First => ({ step, ended, screen: 'a', kind, what: '' });
+    const rows = [row(0, TEST), row(0, FRAME), row(FIRST_STEP, TEST), row(FIRST_STEP, STORE), row(FIRST_STEP + 5, FRAME), row(FIRST_STEP + 6, TEST, true)];
+    expect(judgeFirsts(rows)).toEqual({ before: [rows[0], rows[1]], faults: [rows[2]], built: [rows[3], rows[4]], after: [rows[5]], blind: false });
+  });
+
+  it('no first kept before the ride: the recorder saw nothing of the card, and the list proves nothing', () => {
+    expect(judgeFirsts([]).blind).toBe(true);
+    expect(judgeFirsts([{ step: FIRST_STEP, ended: false, screen: 'a', kind: TEST, what: '' }]).blind).toBe(true);
+  });
+
+  it('a first is told by its step, its screen and what the card did', () => {
+    const at = { step: 7, ended: false, screen: 'b' };
+    expect(lineOfFirst({ ...at, kind: TEST, what: 'STENCIL_TEST' })).toBe('step 7, screen b: the card\'s test STENCIL_TEST turned on for the first time');
+    expect(lineOfFirst({ ...at, kind: STORE, what: 'DEPTH24_STENCIL8, 6 by 5' })).toBe('step 7, screen b: a store of the card built (DEPTH24_STENCIL8, 6 by 5)');
+    expect(lineOfFirst({ ...at, kind: FRAME, what: '' })).toBe('step 7, screen b: a frame of the card made');
+  });
+});
+
+// THE WIDENING OF THE FIRSTS (G3's row lent to floor reader 10 with his yes, Dec 10, 2026, 1:12 PM MT: "a second kind
+// of first beside TEST: a QUESTION OF THE CARD FIRST ASKED, the first call in its context of a call that sets how
+// the card tests or writes ... with arguments not asked before ... A clause that judges a cause, not a time").
+// WHY (floor reader 10's reading of 1:10 PM MT, the software card, the stored ride la1-5-all-seed-0 in the wide
+// window's and the upright phone's small copies): the stencil's test is turned on at the ride's first step, and the
+// long picture of its step 7400 (447 and 411 ms against 37 and 33) turns no test on: it is the first picture in
+// which the scene writes the dim's bit, and the card is asked there, for the first time, to keep one bit of the
+// stencil apart, to pass every dot and to put the bit in its place. A clause that keeps the turning on of a test
+// alone passes that picture by.
+// The stand-in below is made up, its numbers too; its names are the card's own.
+describe('the firsts of the card: a question of the card first asked', () => {
+  const STENCIL = 11;
+  const DEPTH = 12;
+  const EVERY_DOT = 31;
+  const SAME = 32;
+  const LEAVE = 41;
+  const PUT = 42;
+  const NEARER = 51;
+  const FACE = 61;
+  const NO_NAME = 99;
+  /** The step, inside a ride, of the first telling mark of a made-up page. */
+  const MARK = FIRST_STEP + 6;
+  /** Every bit of the stencil, and the one bit the dim keeps: made up, as wide as a stencil of eight bits. */
+  const ALL_BITS = 255;
+  const ONE_BIT = 128;
+  function askingCard(): { seen: Seen; gl: Record<string, (...a: unknown[]) => unknown>; context: () => Record<string, (...a: unknown[]) => unknown> } {
+    class Context {
+      STENCIL_TEST = STENCIL;
+      DEPTH_TEST = DEPTH;
+      ALWAYS = EVERY_DOT;
+      EQUAL = SAME;
+      KEEP = LEAVE;
+      REPLACE = PUT;
+      LESS = NEARER;
+      FRONT = FACE;
+      enable(cap: number): string { return `on ${cap}`; }
+      stencilFunc(...a: unknown[]): number { return a.length; }
+      stencilFuncSeparate(...a: unknown[]): number { return a.length; }
+      stencilOp(...a: unknown[]): number { return a.length; }
+      stencilOpSeparate(...a: unknown[]): number { return a.length; }
+      stencilMask(...a: unknown[]): number { return a.length; }
+      stencilMaskSeparate(...a: unknown[]): number { return a.length; }
+      clearStencil(...a: unknown[]): number { return a.length; }
+      depthFunc(...a: unknown[]): number { return a.length; }
+      depthRange(...a: unknown[]): number { return a.length; }
+      blendFunc(...a: unknown[]): number { return a.length; }
+    }
+    const scope: Record<string, unknown> = { WebGL2RenderingContext: Context };
+    recorder(scope, KEEP);
+    const context = (): Record<string, (...a: unknown[]) => unknown> => new Context() as unknown as Record<string, (...a: unknown[]) => unknown>;
+    return { seen: scope[KEEP] as Seen, gl: context(), context };
+  }
+  /** A mask of a screen, as a page draws one from its start: the test on, dots that are the same pass, nothing is put. */
+  const mask = (gl: Record<string, (...a: unknown[]) => unknown>): void => {
+    gl.enable(STENCIL);
+    gl.stencilMask(ALL_BITS);
+    gl.stencilFunc(SAME, 0, ALL_BITS);
+    gl.stencilOp(LEAVE, LEAVE, LEAVE);
+  };
+  /** The dim's bit written: one bit kept apart, every dot passes, the bit is put. */
+  const dimBit = (gl: Record<string, (...a: unknown[]) => unknown>): void => {
+    gl.enable(STENCIL);
+    gl.stencilMask(ONE_BIT);
+    gl.stencilFunc(EVERY_DOT, ONE_BIT, ONE_BIT);
+    gl.stencilOp(PUT, PUT, PUT);
+  };
+  const stepsOf = (rows: readonly First[]): number[] => [...new Set(rows.map((row) => row.step))];
+
+  it('the test on since before the ride, the dim\'s bit first asked inside it: a fault at the step of that picture, though no test is turned on there', () => {
+    const { seen, gl } = askingCard();
+    mask(gl);
+    seen.step = MARK;
+    seen.screen = 'a';
+    mask(gl);
+    dimBit(gl);
+    expect(stepsOf(judgeFirsts(seen.firsts).faults)).toEqual([MARK]);
+  }, READS_FILES_MS);
+
+  it('a test first turned on inside the ride is a fault still: at the ride\'s first step, and at the step of the first telling mark', () => {
+    const { seen, gl } = askingCard();
+    seen.step = FIRST_STEP;
+    seen.screen = 'a';
+    mask(gl);
+    seen.step = MARK;
+    gl.enable(DEPTH);
+    gl.depthFunc(NEARER);
+    dimBit(gl);
+    expect(stepsOf(judgeFirsts(seen.firsts).faults)).toEqual([FIRST_STEP, MARK]);
+  }, READS_FILES_MS);
+
+  it('keeps a question at its first asking: the call and its arguments, the card\'s words by their names and the page\'s numbers as numbers, the step and the screen told last', () => {
+    const { seen, gl } = askingCard();
+    gl.stencilFunc(SAME, 0, ALL_BITS);
+    seen.step = MARK;
+    seen.screen = 'b';
+    gl.stencilOp(PUT, LEAVE, PUT);
+    gl.stencilMask(ONE_BIT);
+    gl.depthFunc(NEARER);
+    expect(seen.firsts).toEqual([
+      { step: 0, ended: false, screen: null, kind: ASK, what: `stencilFunc(EQUAL, 0, ${ALL_BITS})` },
+      { step: MARK, ended: false, screen: 'b', kind: ASK, what: 'stencilOp(REPLACE, KEEP, REPLACE)' },
+      { step: MARK, ended: false, screen: 'b', kind: ASK, what: `stencilMask(${ONE_BIT})` },
+      { step: MARK, ended: false, screen: 'b', kind: ASK, what: 'depthFunc(LESS)' },
+    ]);
+  }, READS_FILES_MS);
+
+  it('a question asked again with the same arguments is no first; with other arguments it is one', () => {
+    const { seen, gl } = askingCard();
+    gl.stencilFunc(SAME, 0, ALL_BITS);
+    seen.step = MARK;
+    gl.stencilFunc(SAME, 0, ALL_BITS);
+    gl.stencilFunc(SAME, 1, ALL_BITS);
+    gl.stencilFunc(SAME, 1, ALL_BITS);
+    expect(seen.firsts.map((row) => [row.step, row.what])).toEqual([[0, `stencilFunc(EQUAL, 0, ${ALL_BITS})`], [MARK, `stencilFunc(EQUAL, 1, ${ALL_BITS})`]]);
+  }, READS_FILES_MS);
+
+  it('another context of the page asks its questions for the first time itself', () => {
+    const { seen, context } = askingCard();
+    context().stencilMask(ONE_BIT);
+    seen.step = MARK;
+    context().stencilMask(ONE_BIT);
+    expect(seen.firsts.map((row) => row.step)).toEqual([0, MARK]);
+  }, READS_FILES_MS);
+
+  it('a number of the page\'s that is also the number of a word of the card stays a number; a word the card has no name for is kept by its number', () => {
+    const { seen, gl } = askingCard();
+    gl.stencilFunc(SAME, EVERY_DOT, SAME);
+    gl.stencilMask(LEAVE);
+    gl.depthFunc(NO_NAME);
+    expect(seen.firsts.map((row) => row.what)).toEqual([`stencilFunc(EQUAL, ${EVERY_DOT}, ${SAME})`, `stencilMask(${LEAVE})`, `depthFunc(${NO_NAME})`]);
+  }, READS_FILES_MS);
+
+  it('the forms that name a face, and the clearing value of the stencil, are questions too: the face and the words by their names', () => {
+    const { seen, gl } = askingCard();
+    gl.stencilFuncSeparate(FACE, EVERY_DOT, ONE_BIT, ONE_BIT);
+    gl.stencilOpSeparate(FACE, LEAVE, LEAVE, PUT);
+    gl.stencilMaskSeparate(FACE, ONE_BIT);
+    gl.clearStencil(0);
+    expect(seen.firsts.map((row) => [row.kind, row.what])).toEqual([
+      [ASK, `stencilFuncSeparate(FRONT, ALWAYS, ${ONE_BIT}, ${ONE_BIT})`],
+      [ASK, 'stencilOpSeparate(FRONT, KEEP, KEEP, REPLACE)'],
+      [ASK, `stencilMaskSeparate(FRONT, ${ONE_BIT})`],
+      [ASK, 'clearStencil(0)'],
+    ]);
+  }, READS_FILES_MS);
+
+  // LEFT OUT BY THE DATA (floor reader 10's table of 1:20 PM MT, 8 rides-and-windows on the software card): the
+  // range of the depth is first asked with a new depth of the gate in pictures that are not long, and the way of
+  // blending at the ninth step of every ride, never in a long picture. Neither is a question the recorder keeps.
+  it('a call that sets the range of the depth or the way of blending is no question: nothing is kept', () => {
+    const { seen, gl } = askingCard();
+    gl.depthRange(0, 1);
+    gl.blendFunc(1, 1);
+    expect(seen.firsts).toEqual([]);
+  }, READS_FILES_MS);
+
+  it('the card still gets every question and the page every answer', () => {
+    const { gl } = askingCard();
+    expect([gl.stencilFunc(SAME, 0, ALL_BITS), gl.stencilFuncSeparate(FACE, SAME, 0, ALL_BITS), gl.stencilOp(LEAVE, LEAVE, PUT), gl.stencilOpSeparate(FACE, LEAVE, LEAVE, PUT)]).toEqual([3, 4, 3, 4]);
+    expect([gl.stencilMask(ONE_BIT), gl.stencilMaskSeparate(FACE, ONE_BIT), gl.clearStencil(0), gl.depthFunc(NEARER), gl.depthRange(0, 1)]).toEqual([1, 2, 1, 1, 2]);
+  }, READS_FILES_MS);
+
+  it('a page whose card has none of these calls is left as it is', () => {
+    class Bare { enable(cap: number): string { return `on ${cap}`; } }
+    const scope: Record<string, unknown> = { WebGL2RenderingContext: Bare };
+    recorder(scope, KEEP);
+    const questions = ['stencilFunc', 'stencilFuncSeparate', 'stencilOp', 'stencilOpSeparate', 'stencilMask', 'stencilMaskSeparate', 'clearStencil', 'depthFunc'];
+    expect(questions.filter((call) => call in Bare.prototype)).toEqual([]);
+  }, READS_FILES_MS);
+
+  it('inside the ride a question first asked is a fault as a test first turned on is; before the ride\'s first step it is none, after its end it is told', () => {
+    const row = (step: number, kind: string, ended = false): First => ({ step, ended, screen: 'a', kind, what: '' });
+    const rows = [row(0, ASK), row(0, TEST), row(FIRST_STEP, ASK), row(FIRST_STEP, STORE), row(MARK, TEST), row(MARK, ASK), row(MARK, FRAME), row(MARK + 1, ASK, true)];
+    expect(judgeFirsts(rows)).toEqual({ before: [rows[0], rows[1]], faults: [rows[2], rows[4], rows[5]], built: [rows[3], rows[6]], after: [rows[7]], blind: false });
+  }, READS_FILES_MS);
+
+  it('a question is told by its step, its screen and what the card was asked; the questions of one picture in one line, counted', () => {
+    const at = { step: MARK, ended: false, screen: 'b', kind: ASK };
+    expect(lineOfFirst({ ...at, what: 'depthFunc(LESS)' })).toBe(`step ${MARK}, screen b: the card asked depthFunc(LESS) for the first time`);
+    expect(lineOfAsks([{ ...at, what: 'depthFunc(LESS)' }])).toBe(`step ${MARK}, screen b: 1 question of the card asked for the first time: depthFunc(LESS)`);
+    expect(lineOfAsks([{ ...at, what: `stencilMask(${ONE_BIT})` }, { ...at, what: 'depthFunc(LESS)' }])).toBe(`step ${MARK}, screen b: 2 questions of the card asked for the first time: stencilMask(${ONE_BIT}); depthFunc(LESS)`);
+  }, READS_FILES_MS);
 });

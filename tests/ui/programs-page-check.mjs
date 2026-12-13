@@ -42,13 +42,20 @@
 //   --steps   how many steps of the ride; without it the whole ride
 //   --every   a picture every so many steps; without it every step, as a player's page draws
 //   --net     `judged`: a file asked of the net inside the ride is a fault; without it, or `told`, it is told
+//             (the files of the next level's groups, fetched ahead, are told either way and are no fault)
+//   --firsts  `judged`: a test of the card turned on for the first time inside the ride, and a question of the card
+//             asked for the first time inside it (how it tests a dot against the stencil and the depth, which
+//             bits of the stencil it writes: the first telling mark of a page), is a fault; without it, or `told`,
+//             it is told with its picture's time (the time is told, never judged). The stores built and the
+//             frames made inside the ride are told either way, a step a line
 // It is a command, not a test of `npm test`: that has neither a built page nor a browser. What needs no page
 // (the recorder, the judge, the naming) is tests/ui/programs-made.mjs, held by tests/ui/programs-made.test.ts.
 // Last line: `programs: PASS` or `programs: FAIL`; exit code 0 only on PASS.
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { FILE, KEEP, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, recorder, said, lineOfSaid, smallOf, sortOf, wordsShown, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, driverNote, softwareCard, leastOf, SMALL_SIDE } from './programs-made.mjs';
+import { openTs } from '../../tools/load-ts.mjs';
+import { FILE, KEEP, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, recorder, said, lineOfSaid, smallOf, sortOf, wordsShown, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, driverNote, softwareCard, leastOf, SMALL_SIDE, ASSETS_DIR, aheadFiles, aheadOf, packOfLevel, lineOfFirst, lineOfAsks, judgeFirsts, TEST, ASK, STORE } from './programs-made.mjs';
 
 // The command's own numbers (none of the game's).
 const arg = (name, otherwise) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? otherwise;
@@ -56,11 +63,13 @@ const SIDE = Number(arg('side', String(SMALL_SIDE)));
 const EVERY = Math.max(1, Number(arg('every', '1')));
 const STEPS = arg('steps', null) === null ? null : Number(arg('steps', '0'));
 const NET_JUDGED = arg('net', 'told') === 'judged';
+const FIRSTS_JUDGED = arg('firsts', 'told') === 'judged';
 const GPU = process.argv.includes('--gpu');
 const CHUNK = 1000;
 const AFTER_END = 3;
 const REPLAYS = 'replays';
 const ENDING = '.json';
+const PACK_LIST = 'pack.json';
 
 const windows = Object.entries(config().windows).filter(([, w]) => typeof w === 'object');
 const asked = arg('window', windows[0][0]);
@@ -77,6 +86,22 @@ const PATH = arg('file', null);
 const RIDE = PATH ?? arg('ride', rides[0]);
 // The page takes a ride by its name under its own replays/, or as the file's object.
 const GIVEN = PATH === null ? RIDE : JSON.parse(readFileSync(at(PATH), 'utf8'));
+// THE FILES FETCHED AHEAD (the lead's ruling of Dec 10, 2026, 9:53 AM MT): inside a level the door asks the net for the
+// sheets of the groups the next level shows and this one does not (src/world/index.ts `ahead`); those files, by the
+// ride's own level and the built page's own pack, are told inside a ride and are no fault. Every other file is.
+const LEVEL = (PATH === null ? JSON.parse(readFileSync(at('dist', REPLAYS, `${RIDE}${ENDING}`), 'utf8')) : GIVEN).start?.level ?? null;
+const AHEAD = await (async () => {
+  if (typeof LEVEL !== 'string') return [];
+  const pack = packOfLevel(LEVEL);
+  if (!existsSync(at('dist', ASSETS_DIR, pack, PACK_LIST))) return [];
+  const json = JSON.parse(readFileSync(at('dist', ASSETS_DIR, pack, PACK_LIST), 'utf8'));
+  const ts = await openTs();
+  try {
+    const { groupsOf, levelAfter } = await ts.load('src/world/sheets/levels.ts');
+    const next = levelAfter(LEVEL);
+    return aheadFiles(pack, json.sheets, groupsOf(json, LEVEL), next === null ? null : groupsOf(json, next));
+  } finally { await ts.close(); }
+})();
 const site = await serveDist();
 const { browser, version, drawing } = await launch({ gpu: GPU });
 // The card as the browser itself names it, asked on an empty page of its own (no context of the game's is touched).
@@ -93,6 +118,7 @@ const card = await (async () => {
 })();
 tell(`the card as the browser names it: ${card ?? 'none (the browser gave no drawing context)'}; drawing asked for: ${drawing}`);
 if (GPU && softwareCard(card)) tell('--gpu was asked for and the browser gave a SOFTWARE card: this machine has no other; every time below is the software card\'s');
+tell(`the ride's own level ${LEVEL ?? 'unnamed'}: ${AHEAD.length} file${AHEAD.length === 1 ? '' : 's'} of the next level's groups may be fetched ahead inside it`);
 tell(`the built page of dist/, ${version ?? 'the machine\'s browser'}; the ride ${RIDE}; a picture every ${EVERY === 1 ? 'step' : `${EVERY} steps`}; the window's small copy ${SIDE} px the longer side`);
 
 async function ride(name) {
@@ -179,7 +205,7 @@ async function ride(name) {
       tell(`${name}: step ${now.step} of ${want}, ${now.pictures} pictures, ${Math.round((Date.now() - from) / 1000)} s`);
     }
     when = 'at the ride\'s end or after it';
-    const { list, sends, asks, times } = await page.evaluate((keep) => ({ list: window[keep].list, sends: window[keep].sends, asks: window[keep].asks, times: window[keep].times ?? [] }), KEEP);
+    const { list, sends, asks, firsts, times } = await page.evaluate((keep) => ({ list: window[keep].list, sends: window[keep].sends, asks: window[keep].asks, firsts: window[keep].firsts, times: window[keep].times ?? [] }), KEEP);
     const judged = judge(list);
     const files = sortOf(sends.filter((row) => row.kind === FILE));
     const net = sortOf(asks);
@@ -211,8 +237,42 @@ async function ride(name) {
     say(files.inside.length === 0, `${name}: ${files.inside.length === 0 ? 'no texture from a picture file is sent to the card inside the ride' : `${files.inside.length} texture${files.inside.length === 1 ? '' : 's'} from picture files, ${megabytes(bytesOf(files.inside))}, sent to the card inside the ride`}`);
     // Told, and a fault only where the net is judged (--net=judged).
     const sayNet = (ok, text) => (NET_JUDGED ? say(ok, text) : tell(`${text}${ok ? '' : ' (TOLD, NOT JUDGED: --net=judged makes it a fault)'}`));
-    for (const row of net.inside) sayNet(false, `${name}: ASKED OF THE NET INSIDE THE RIDE: ${lineOfAsk(row)}`);
-    sayNet(net.inside.length === 0, `${name}: ${net.inside.length === 0 ? 'no file is asked of the net inside the ride' : `${net.inside.length} file${net.inside.length === 1 ? '' : 's'}, ${bytesOf(net.inside)} bytes, asked of the net inside the ride`}`);
+    const { ahead, faults: strays } = aheadOf(net.inside, AHEAD);
+    for (const row of ahead) tell(`${name}: fetched ahead of the next level inside the ride (allowed): ${lineOfAsk(row)}`);
+    for (const row of strays) sayNet(false, `${name}: ASKED OF THE NET INSIDE THE RIDE: ${lineOfAsk(row)}`);
+    const letBy = ahead.length === 0 ? '' : ` but the ${ahead.length} of the next level's groups fetched ahead, ${bytesOf(ahead)} bytes`;
+    sayNet(strays.length === 0, `${name}: ${strays.length === 0 ? `no file is asked of the net inside the ride${letBy}` : `${strays.length} file${strays.length === 1 ? '' : 's'}, ${bytesOf(strays)} bytes, asked of the net inside the ride${letBy}`}`);
+    // THE FIRST TELLING MARK OF A PAGE (the lead's order of Dec 10, 2026, 9:50 AM MT; floor reader 10's reading of 11:33 AM MT):
+    // what the card does for the first time inside the ride, with the picture that did it. Told, and a fault only
+    // where the firsts are judged (--firsts=judged): the scene's cure (its warming before the first step) is not on main.
+    const first = judgeFirsts(firsts);
+    const sayFirst = (ok, text) => (FIRSTS_JUDGED ? say(ok, text) : tell(`${text}${ok ? '' : ' (TOLD, NOT JUDGED: --firsts=judged makes it a fault)'}`));
+    say(!first.blind, `${name}: the recorder saw the card's firsts: ${first.before.length} before the ride's first step${first.blind ? ' (none: the count below proves nothing)' : ''}`);
+    const turnedOn = first.faults.filter((row) => row.kind === TEST);
+    const firstAsked = first.faults.filter((row) => row.kind === ASK);
+    for (const row of turnedOn) {
+      sayFirst(false, `${name}: A TEST OF THE CARD FIRST TURNED ON INSIDE THE RIDE: ${lineOfFirst(row)}`);
+      const timed = timeAt(times, row.step);
+      if (timed !== null) tell(`${name}: the picture of that first: ${lineOfTimeAt(timed)}`);
+    }
+    // The questions first asked inside the ride, a step a line (a picture that writes the dim's bit or opens the
+    // wash's gate for the first time asks a handful at once): the cause is the fault, the picture's time is told.
+    const askedAt = [...new Set(firstAsked.map((row) => row.step))];
+    for (const step of askedAt) {
+      sayFirst(false, `${name}: A QUESTION OF THE CARD FIRST ASKED INSIDE THE RIDE: ${lineOfAsks(firstAsked.filter((row) => row.step === step))}`);
+      const timed = timeAt(times, step);
+      if (timed !== null) tell(`${name}: the picture of those questions: ${lineOfTimeAt(timed)}`);
+    }
+    // What was built inside the ride, a step a line: how many frames and stores, and the picture that built them.
+    for (const step of [...new Set(first.built.map((row) => row.step))]) {
+      const rows = first.built.filter((row) => row.step === step);
+      const stores = rows.filter((row) => row.kind === STORE);
+      const timed = timeAt(times, step);
+      tell(`${name}: built inside the ride at step ${step}, screen ${rows[0].screen}: ${rows.length - stores.length} frame${rows.length - stores.length === 1 ? '' : 's'}, ${stores.length} store${stores.length === 1 ? '' : 's'}${stores.length === 0 ? '' : ` (${stores.map((row) => row.what).join('; ')})`}${timed === null ? '' : `; ${lineOfTimeAt(timed)}`}`);
+    }
+    for (const row of first.after) tell(`${name}: after the ride's end: ${lineOfFirst(row)}`);
+    sayFirst(turnedOn.length === 0, `${name}: ${turnedOn.length === 0 ? 'no test of the card is turned on for the first time inside the ride' : `${turnedOn.length} test${turnedOn.length === 1 ? '' : 's'} of the card first turned on inside the ride`}`);
+    sayFirst(firstAsked.length === 0, `${name}: ${firstAsked.length === 0 ? 'no question of the card is asked for the first time inside the ride' : `${firstAsked.length} question${firstAsked.length === 1 ? '' : 's'} of the card first asked inside the ride, in ${askedAt.length} picture${askedAt.length === 1 ? '' : 's'}`}`);
     for (const p of judged.inside) {
       say(false, `${name}: MADE INSIDE THE RIDE: ${lineOf(list, list.indexOf(p))}`);
       const timed = timeAt(times, p.step);

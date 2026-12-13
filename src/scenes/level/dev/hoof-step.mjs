@@ -29,6 +29,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
+import { lineWord } from './still-asks.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
 
 // The kind of the stills (the script reads no picture). Kept as a word of its own: tests/scenes/level/standins.test.ts
@@ -62,6 +63,8 @@ const plan = JSON.parse(readFileSync(at('src/scenes/test/plan-values.json'), 'ut
 const main = typeof a.main === 'string' ? a.main : 'unnamed';
 const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim().slice(0, 8);
 const branch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+// The line's name as a word of a file's name (still-asks.mjs, lineWord).
+const line = lineWord(branch);
 
 if (SCRATCH) {
   // The sheets' format is named by its word alone (the packer writes PNG with Node alone: pipeline/art/pack.mjs).
@@ -160,7 +163,7 @@ try {
       const bytes = pngBytes(shot.cut);
       const w = (shot.box[2] - shot.box[0]) * TIMES;
       const h = (shot.box[3] - shot.box[1]) * TIMES;
-      const file = `${OUT}/HAND-SET - Dusk Knight - the Badger's hoof dust - step ${String(n).padStart(2, '0')} ${n > RIDE ? 'stood' : 'ridden'} ${lays ? 'dust drawn' : gone ? 'a kick listed, its paint gone by the painter\'s ruled share' : now.kicks > 0 ? 'a kick listed and NOT drawn' : 'no kick listed'} - ${got.level} tick ${now.tick} ${name} cut at ${TIMES * 100} percent - ${PACK_WORD} - main ${main} ${branch} ${head} - ${w}x${h}.${STILL_KIND}`;
+      const file = `${OUT}/HAND-SET - Dusk Knight - the Badger's hoof dust - step ${String(n).padStart(2, '0')} ${n > RIDE ? 'stood' : 'ridden'} ${lays ? 'dust drawn' : gone ? 'a kick listed, its paint gone by the painter\'s ruled share' : now.kicks > 0 ? 'a kick listed and NOT drawn' : 'no kick listed'} - ${got.level} tick ${now.tick} ${name} cut at ${TIMES * 100} percent - ${PACK_WORD} - main ${main} ${line} ${head} - ${w}x${h}.${STILL_KIND}`;
       writeFileSync(at(file), bytes);
       facts.push({ handSet: HAND_SET, pack: PACK_WORD, file, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length, window: name, width: w, height: h, seed, percent: TIMES * 100, cutBox: shot.box, proof: shot.listed, proofStandIn: shot.standIn, step: n, hudTopShare: share, ...now, drawing, browser: version, main, branch, head });
     }
