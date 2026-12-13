@@ -92,6 +92,7 @@ describe('the items\' recipe held to its form: a word for each thing it lacks', 
     ['an alpha as a word', { alpha_over: '8' }, '`alpha_over` is no whole number'],
     ['no status', { status: undefined }, '`status` says nothing'],
     ['an empty status', { status: '' }, '`status` says nothing'],
+    ['a status that is no word', { status: 7 }, '`status` says nothing'],
   ] as [string, Record<string, unknown>, string][])('%s', (_, change, said) => {
     const root = rootOf(recipeOf([LEFT], change));
     expect((readRecipe(root) as { faults: string[] }).faults).toContain(word(said));
@@ -112,7 +113,10 @@ describe('the items\' recipe held to its form: a word for each thing it lacks', 
     ['an original outside original/', item('left', null, { original: 'made.png' }), 'left: `original` is no file under original/'],
     ['no original', item('left', null, { original: undefined }), 'left: `original` is no file under original/'],
     ['no picture it came from', item('left', null, { from: '' }), 'left: `from` names no picture'],
+    ['a picture it came from that is no word', item('left', null, { from: 7 }), 'left: `from` names no picture'],
     ['a sum too short', item('left', null, { sha256: sha(PNG).slice(1) }), 'left: `sha256` is no sum'],
+    ['a sum one sign too long', item('left', null, { sha256: `${sha(PNG)}0` }), 'left: `sha256` is no sum'],
+    ['a sum that is no word but a list of one', item('left', null, { sha256: [sha(PNG)] }), 'left: `sha256` is no sum'],
     ['a sum in capitals', item('left', null, { sha256: sha(PNG).toUpperCase() }), 'left: `sha256` is no sum'],
     ['no sum', item('left', null, { sha256: undefined }), 'left: `sha256` is no sum'],
     ['a box of three', item('left', [2, 2, 16]), 'left: `box` is neither null nor [x, y, w, h] in whole px'],
@@ -123,6 +127,7 @@ describe('the items\' recipe held to its form: a word for each thing it lacks', 
     ['a box with no join', item('left', [2, 2, 16, 16], { join: undefined }), 'left: a box asks a `join` in whole px'],
     ['a box with a join of a part', item('left', [2, 2, 16, 16], { join: 1.5 }), 'left: a box asks a `join` in whole px'],
     ['no status', item('left', null, { status: undefined }), 'left: `status` says nothing'],
+    ['a status that is no word', item('left', null, { status: 7 }), 'left: `status` says nothing'],
   ] as [string, Item, string][])('an item with %s', (_, bad, said) => {
     const { faults } = readRecipe(rootOf(recipeOf([bad, WHOLE]))) as { faults: string[] };
     expect(faults).toEqual([word(said)]);
