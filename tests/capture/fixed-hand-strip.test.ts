@@ -30,10 +30,20 @@
 //    hand's rest;
 //  - A CORE TOLD NOTHING, ridden by the rules to its first hand: no piece of the centre is drawn, and what stays
 //    is what stays under the live hand at rest;
-//  - the test is no empty one: the moments are found, and the files of at least one window hold a centre.
+//  - the test is no empty one: the moments are found, and the files of at least one window hold a centre;
+//  - NO ROAD THAT DRAWS GOES AROUND `bound` (the lead's cap98 of Dec 12, 2026, 8:58 PM MT: "the rule lives in
+//    src/ui/bound.ts, where every road that draws goes through. ONE TERM, in the same head: one clause in one
+//    of your two files that fails if a road that draws calls handParts around bound (a read of the sources for
+//    a bare call outside bound.ts and the tests is enough)"). READ of every source of src/, its comments taken
+//    out: `handParts` is called by the hand's binder alone (and stands in its own file); the binders' list is
+//    read by src/ui/bound.ts alone; and no source takes the hand's binder by name (`bind`, or `handFits`, its
+//    door "for the tests and the measures") from the binder's file. SEEN FAILING ONCE, each of the three, on a
+//    scratch file of src/capture/ laid and taken out again (said in the commit of the cure).
 // No number of the game is typed: the windows are the showcase's, the screens the binder's, the moments and the
 // Text sizes the layouts', the hands of the rides are reached by the rules.
 import '../ui/fit/limit-loop';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
@@ -153,5 +163,41 @@ describe('one rule on every road: a Level Up hand at rest shows no piece pinned 
 
   it('the files hold a centre of the top strip in at least one window: the cells above were of something', () => {
     expect(held).toBeGreaterThan(0);
+  });
+
+  it('no road that draws goes around bound: handParts is called by the hand\'s binder alone, the binders\' list is read by bound alone, and no source takes the hand\'s binder by name', () => {
+    const SRC = join(import.meta.dirname, '..', '..', 'src');
+    /** The hand's drawer, the hand's binder, and the one door of every binder, as the sources name them. */
+    const DRAWER = 'ui/binders/hand-parts.ts';
+    const BINDER = 'ui/binders/level_up.ts';
+    const DOOR = 'ui/bound.ts';
+    const files = readdirSync(SRC, { recursive: true, encoding: 'utf8' }).map((name) => name.split('\\').join('/')).filter((name) => name.endsWith('.ts')).sort();
+    /** A source with its comments taken out (a block, then the rest of a line; a `//` after a colon is an address, kept). */
+    const code = (name: string): string => readFileSync(join(SRC, name), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+    const faults: string[] = [];
+    let calls = 0;
+    let doors = 0;
+    for (const name of files) {
+      const text = code(name);
+      if (/\bhandParts\s*\(/.test(text)) {
+        if (name === DRAWER || name === BINDER) calls += 1;
+        else faults.push(`${name} calls handParts: a hand is drawn by the hand's binder alone, through bound`);
+      }
+      if (/\bBINDERS\b/.test(text)) {
+        if (name === DOOR) doors += 1;
+        else faults.push(`${name} reads the binders' list: a binder is called by bound alone`);
+      }
+      if (name === BINDER) continue;
+      for (const taken of text.matchAll(/import\s+(?:type\s+)?(\*\s+as\s+\w+|\{[^}]*\})\s+from\s+'([^']*)'/g)) {
+        const from = taken[2]!;
+        if (!(from.endsWith('binders/level_up') || (name.startsWith('ui/binders/') && from.endsWith('/level_up')))) continue;
+        const what = taken[1]!;
+        const named = what.startsWith('*') ? ['*'] : what.slice(1, -1).split(',').map((part) => part.trim().split(/\s+as\s+/)[0]!.replace(/^type\s+/, '')).filter((part) => part !== '');
+        for (const part of named) if (part === '*' || part === 'bind' || part === 'handFits') faults.push(`${name} takes ${part} of the hand's binder: the page binds by bound`);
+      }
+    }
+    expect(faults).toEqual([]);
+    // The read was of something: the drawer's own file and the binder's call were found, and the door holds the list.
+    expect([calls, doors]).toEqual([[DRAWER, BINDER].length, [DOOR].length]);
   });
 });
