@@ -56,6 +56,8 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { REDUCE_MOTION_BIT, SWEEP, chevronStep, paintNumbers } from '../../../src/world/marks/numbers';
 import { hazard, widths } from '../../../src/world/marks/paint';
+import type { Lay } from '../../../src/world/marks/shapes';
+import { sweepAsk, sweepStrike } from '../../../src/world/marks/sweep';
 import { item, outside, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
 
@@ -981,7 +983,15 @@ describe("a swept cone's strike (the lead's row of Dec 6, 2026, 3:15 AM MT)", ()
     it(`${name}: a part that is none, or that does not begin at the side the blade enters at, is laid as the strike without the word; a number that is none never throws`, () => {
       const plain = laid(row(c, 1, undefined, { form: 'live' })).map(key);
       const from = c.dir - c.half;
-      for (const part of [undefined, null, 7, {}, { angle: Number.NaN, arc: 0.2 }, { angle: from + 0.2, arc: Number.NaN }, { angle: from + 0.2, arc: -1 }, { angle: c.dir + c.half - 0.2, arc: 0.2 }, { angle: 'a', arc: 'b' }]) {
+      // TURNED Dec 13, 2026 (rows O2686, O2699: the sweep of sweep.ts, group 7): the entry of an arc of -1,
+      // from `from + 0.2` to `from - 1`. Why: 1.2 rad off the entering side it was turned away by the line
+      // that asks where a part begins, so a copy that let an arc under nought by (n 606) passed every test.
+      // PICK (the contract asks of a live part "a half angle over nought", src/sim/contract/README.md,
+      // sweepStrays, and no line says where a part that has none lies; floor reader 2's read of Dec 13, 2026,
+      // 11:16 AM MT on the sheet of group 7, E3: no line against): it is handed so that it begins AT the
+      // entering side, so the line that reads the part must turn it away. To undo: `from - 1` back to
+      // `from + 0.2`.
+      for (const part of [undefined, null, 7, {}, { angle: Number.NaN, arc: 0.2 }, { angle: from + 0.2, arc: Number.NaN }, { angle: from - 1, arc: -1 }, { angle: c.dir + c.half - 0.2, arc: 0.2 }, { angle: 'a', arc: 'b' }]) {
         let got: string[] = [];
         expect(() => { got = laid(struck(c, WITH, 1, 3, { part })).map(key); }).not.toThrow();
         expect(got, JSON.stringify(part ?? null)).toEqual(plain);
@@ -991,6 +1001,44 @@ describe("a swept cone's strike (the lead's row of Dec 6, 2026, 3:15 AM MT)", ()
       expect(over).toEqual(laid(struck(c, WITH, 1, OF - 1)).map(key));
     });
   }
+
+  it('a part handed whole turns round from the fan is laid as the same part', () => {
+    // The contract (src/sim/contract/README.md, sweepStrays): the live part lies "inside the whole fan (the
+    // angles read round the circle)", so a maker may hand the part's angle whole turns from the fan's. Found
+    // by the sweep of sweep.ts, group 7 (n 739 to n 746): the head's wedge held it
+    // (sweep-head-strike.test.ts), the fill of the part crossed did not.
+    const tick = 3;
+    for (const c of Object.values(CONES)) {
+      const arc = (2 * c.half * (tick + 1)) / OF / 2;
+      for (const [word, turn] of WAYS) {
+        const same = laid(struck(c, word, turn, tick)).map(key);
+        for (const turns of [-3, -1, 1, 2]) {
+          const part = { angle: c.dir + turn * (arc - c.half) + turns * Math.PI * 2, arc };
+          expect(laid(struck(c, word, turn, tick, { part })).map(key), `"${word}", ${turns} turns`).toEqual(same);
+        }
+      }
+    }
+  });
+
+  it('a strike that keeps the fill and is handed no layer for the part crossed lays the rest alone', () => {
+    // The caller (paint.ts, front) makes no such layer where the rest stands at the part's strength already
+    // (numbers.ts, sweepLiveOver: 0): the look `plan`, where the core's strength and the stroke's are one
+    // number. Asked of sweepStrike itself. Found by the sweep of sweep.ts, group 7 (n 775).
+    const ask = sweepAsk(named(WITH, SWEEP.asKept), false);
+    if (ask === null) throw new Error('kept is no word of the sweep');
+    const into = (list: string[]): Lay => (...a) => { list.push(a.join(' ')); };
+    for (const c of Object.values(CONES)) {
+      const card = { kind: 'wedge' as const, ...c };
+      const arc = (c.half * 4) / OF;
+      const part = { angle: c.dir + arc - c.half, arc };
+      const rest: string[] = [];
+      sweepStrike(card, part, into(rest), under, w, ask, undefined, into([]));
+      const alone: string[] = [];
+      let got: unknown;
+      try { got = { ok: sweepStrike(card, part, into(alone), under, w, ask), laid: alone }; } catch (e) { got = String(e); }
+      expect(got).toEqual({ ok: true, laid: rest });
+    }
+  });
 });
 
 describe("a swept cone's edge: Reduce Motion, the strike, and the marks that are no such cone", () => {
