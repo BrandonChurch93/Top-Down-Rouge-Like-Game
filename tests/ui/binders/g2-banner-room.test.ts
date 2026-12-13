@@ -46,7 +46,7 @@ import { describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { createCore } from '../../../src/app/core';
 import type { Core } from '../../../src/app/core';
-import { BANNER_FORM, LEGEND_CANCEL, LEGEND_RESUME, ROOMED, roomUnderBanner, roomedMoment } from '../../../src/ui/binders/g2/banner-room';
+import { BANNER_FORM, LEGEND_CANCEL, LEGEND_RESUME, ROOMED, roomUnderBanner, roomedMoment, underTrouble } from '../../../src/ui/binders/g2/banner-room';
 import { BANNERS } from '../../../src/ui/binders/g2/trouble';
 import type { Banner } from '../../../src/ui/binders/g2/trouble';
 import { bind as bindPause, screens as PAUSE_SCREENS } from '../../../src/ui/binders/pause';
@@ -212,17 +212,21 @@ describe('the room under the save\'s banner on the Pause, the prompts over it, t
     const none = (): LayoutFile | null => null;
     // No trouble: the calm file, its own siblings, and nothing asked.
     const calm = roomUnderBanner(sample.screen, sample.calm.file, sample.calm.moment, null, sibling);
-    expect([calm.file, calm.sibling, asked.length]).toEqual([sample.calm.file, sibling, NONE]);
+    expect([calm.file, calm.sibling, asked.length, underTrouble(calm.sibling), underTrouble(undefined)]).toEqual([sample.calm.file, sibling, NONE, false, false]);
     // Another screen than those of `ROOMED`: the same, whatever its files are named.
     for (const trouble of BANNERS) {
       const elsewhere = roomUnderBanner(HUD, sample.calm.file, sample.calm.moment, trouble, sibling);
-      expect([elsewhere.file, elsewhere.sibling, asked.length]).toEqual([sample.calm.file, sibling, NONE]);
+      expect([elsewhere.file, asked.length]).toEqual([sample.calm.file, NONE]);
+      // Its siblings answer as the page's and are this file's own: a binder knows by them that a trouble stands (row O3360).
+      expect([underTrouble(elsewhere.sibling), underTrouble(sibling), elsewhere.sibling(OTHER)]).toEqual([true, false, calmForm]);
+      asked.length = NONE;
     }
     // No file with the room (not carried, or not come yet): the calm file.
     expect(roomUnderBanner(sample.screen, sample.calm.file, sample.calm.moment, sample.trouble, none).file).toBe(sample.calm.file);
     // The file with the room, and the sibling of the same room; a sibling with no such file is the calm one.
     const roomed = roomUnderBanner(sample.screen, sample.calm.file, sample.calm.moment, sample.trouble, sibling);
     expect(roomed.file).toBe(sample.file);
+    expect(underTrouble(roomed.sibling)).toBe(true);
     expect(roomed.sibling(OTHER)).toBe(other.file);
     const lone = roomUnderBanner(sample.screen, sample.calm.file, sample.calm.moment, sample.trouble, (m) => (m === other.moment ? null : sibling(m)));
     expect(lone.sibling(OTHER)).toBe(calmForm);

@@ -15,17 +15,29 @@
 //     two pieces meet that did not, and a list that travels still holds its smallest row whole;
 //   a pill that stays on the title's line moves nothing but the header's own (the title and the rule under it);
 //   on the three other windows nothing moves but the pill.
+// UNDER A TROUBLE OF THE SAVE THE PILL TAKES NO LINE (the pick of src/ui/binders/g2/banner-room.ts,
+// `underTrouble`): the banner of rule BN is laid under the header after the binder by its own law
+// (src/ui/save-banner.ts) and the list under the header gives it the room; the banner outranks the pill's
+// line. Held as the page binds a screen under a trouble: the view is the one the hand lays with no line, and
+// the banner's law lays its banner wherever it lays it on the file as composed, in the same box.
+// The hand is asked for the line here on every screen's files. The binders that ask it are those wrapped in
+// `walleted`; the Codex's three (src/ui/codex-head.ts, the third helper's) call the hand with no line and are
+// as they were.
 // No number of the game is typed: the amounts are the test's own digits, the widest of the face, and the
 // wallet's most is read by name.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { count, each } from '../../../src/ui/bind';
-import { isWallet, walletRoom } from '../../../src/ui/binders/g2/wallet';
+import { isWallet, walletRoom, walleted } from '../../../src/ui/binders/g2/wallet';
+import { roomUnderBanner } from '../../../src/ui/binders/g2/banner-room';
+import { BANNERS } from '../../../src/ui/binders/g2/trouble';
 import type { LayoutElement } from '../../../src/ui/layouts';
+import { bannerForm, standBanner } from '../../../src/ui/save-banner';
 import { widths, wordWidth } from '../../../src/ui/own-words';
 import { screenFolders } from '../fit/walk';
-import { FAMILIES, G2_READS_FILES_MS, carried } from './g2-kit';
+import { FAMILIES, G2_READS_FILES_MS, carried, contextOf } from './g2-kit';
+import type { Carried } from './g2-kit';
 
 const DIGITS = '0123456789';
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
@@ -54,12 +66,14 @@ const walletsOf = (elements: LayoutElement[]): LayoutElement[] => [...each(eleme
 /** Every box of a list of elements, the children's after their holder's. */
 const boxesOf = (elements: LayoutElement[]): (Box | undefined)[] => [...each(elements)].map((el) => el.box);
 
-interface Seen { files: number; laid: number; taken: Record<string, number>; least: Record<string, number>; kept: number; faults: string[]; others: string[] }
+/** A file with the pill on a line of its own, for the banner's test: its screen, the file, the gold as the pill says it, the elements as the hand laid them. */
+interface Lined { at: string; screen: string; of: Carried; gold: string; elements: LayoutElement[] }
+interface Seen { files: number; laid: number; taken: Record<string, number>; least: Record<string, number>; kept: number; faults: string[]; others: string[]; lined: Lined[] }
 let seen: Seen | null = null;
 /** Every carried file with a wallet in sight, the hand laid on it for a wallet of each count of digits: read once. */
 function walk(): Seen {
   if (seen !== null) return seen;
-  const out: Seen = { files: 0, laid: 0, taken: {}, least: {}, kept: 0, faults: [], others: [] };
+  const out: Seen = { files: 0, laid: 0, taken: {}, least: {}, kept: 0, faults: [], others: [], lined: [] };
   const digitsMost = String(MOST).length;
   for (const screen of screenFolders()) for (const of of carried(screen)) {
     const file = of.file;
@@ -71,7 +85,7 @@ function walk(): Seen {
       const gold = Math.min(MOST, Number(wide === DIGITS[0] ? DIGITS[1] + wide.repeat(digits - 1) : wide.repeat(digits)));
       const at = `${screen}/${of.name}: ${count(gold)}`;
       const elements = structuredClone(file.elements);
-      const fit = walletRoom(elements, file);
+      const fit = walletRoom(elements, file, true);
       for (const pill of walletsOf(elements)) pill.text = count(gold);
       fit();
       out.laid += 1;
@@ -95,6 +109,7 @@ function walk(): Seen {
       const key = `${screen}${of.size}`;
       out.taken[key] = (out.taken[key] ?? 0) + 1;
       out.least[key] = Math.min(out.least[key] ?? digits, digits);
+      out.lined.push({ at, screen, of, gold: count(gold), elements });
       // The pill's list as composed and as laid, piece by piece; a prompt's dim and what is laid after it stand over the view.
       const first = down[0]!;
       const list = elements.includes(first.el) ? elements : null;
@@ -157,6 +172,42 @@ describe('the wallet\'s pill on a line of its own under the header (O3360)', () 
     expect(files).toBeGreaterThan(0);
     expect(sum).toBeGreaterThan(0);
     expect(kept).toBeGreaterThan(0);
+    expect(faults).toEqual([]);
+  }, G2_READS_FILES_MS);
+
+  it('under a trouble of the save the pill takes no line of its own: bound as the page binds a screen under a trouble, the header is the one the hand lays with no line and nothing under it moves, and the banner\'s law lays its banner wherever it lays it on the file as composed, in the same box', () => {
+    const { lined } = walk();
+    const faults: string[] = [];
+    let [asked, under, lost] = [0, 0, 0];
+    const lay = (pills: LayoutElement[], gold: string): void => { for (const pill of walletsOf(pills)) pill.text = gold; };
+    for (const { at, screen, of, gold, elements: withLine } of lined) for (const trouble of BANNERS) {
+      const file = of.file;
+      const from = bannerForm(trouble);
+      if (from === null) continue;
+      const form = carried(from.id).find((held) => held.moment === from.moment && held.family === file.shape && held.file.text_scale === file.text_scale)?.file;
+      if (form === undefined) { faults.push(`${at}: no form of the banner of ${trouble}`); continue; }
+      asked += 1;
+      // The page's way (src/app/game.ts): the file and the siblings of the room under the banner, then the binder.
+      const room = roomUnderBanner(screen, file, of.moment, trouble, () => null);
+      const elements = structuredClone(room.file.elements);
+      walleted((bound) => lay(bound, gold))(elements, { ...contextOf(screen, of, elements), sibling: room.sibling });
+      // The hand with no line: the header as it stood before the ruling was drawn.
+      const plain = structuredClone(file.elements);
+      const fit = walletRoom(plain, file, false);
+      lay(plain, gold);
+      fit();
+      if (JSON.stringify(elements) !== JSON.stringify(plain)) faults.push(`${at} under ${trouble}: the view is not the one the hand lays with no line`);
+      const [was, now, lineTaken] = [standBanner(file, trouble, form), standBanner({ ...file, elements }, trouble, form), standBanner({ ...file, elements: withLine }, trouble, form)];
+      if (was.how === 'under') under += 1;
+      if (was.how === 'under' && lineTaken.how !== 'under') lost += 1;
+      if (now.how !== was.how) { faults.push(`${at} under ${trouble}: the banner is laid ${now.how}, on the file as composed ${was.how}`); continue; }
+      if (now.how !== 'under') continue;
+      const [banner, composed] = [now.file.elements[now.file.elements.length - 1]!, was.file.elements[was.file.elements.length - 1]!];
+      if (!same(banner.box, composed.box)) faults.push(`${at} under ${trouble}: the banner at ${banner.box!.join(' ')}, on the file as composed at ${composed.box!.join(' ')}`);
+    }
+    console.log(`the pill's own line under a trouble of the save: ${asked} of a file, a gold whose pill takes a line of its own and a banner; the banner's law lays ${under} of them under the header, and ${lost} of those it would not lay had the pill its line; ${faults.length} faults${faults.length > 0 ? `; the first: ${faults.slice(0, 6).join(' | ')}` : ''}`);
+    expect(asked).toBeGreaterThan(0);
+    expect(under).toBeGreaterThan(0);
     expect(faults).toEqual([]);
   }, G2_READS_FILES_MS);
 

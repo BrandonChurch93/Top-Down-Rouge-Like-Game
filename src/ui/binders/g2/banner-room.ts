@@ -72,15 +72,37 @@ export interface Roomed { file: LayoutFile; sibling: (moment: string) => LayoutF
 /**
  * The file a screen is laid from under a trouble, and its siblings: the calm file and its siblings where no
  * trouble stands, where the screen is not one of `ROOMED`, and where no file with the room is carried for the
- * moment (`sibling` then answers null; the banner's law lays the banner on the calm file as before). A sibling
+ * moment (`sibling` then answers null; the banner's law lays the banner on the calm file as before). Under a
+ * trouble the siblings handed answer as the page's and are this file's own (`underTrouble`, below). A sibling
  * asked for by the binder is the one composed with the same room, where there is one, so that a row taken
  * from another moment's file is the row of the panel as it stands under the banner.
  * `sibling` is the page's own (src/app/game.ts): null where the screen holds no such moment or while its file
  * has not come; the page lays the screen again when it has.
  */
 export function roomUnderBanner(screen: string, file: LayoutFile, moment: string | null, trouble: Banner | null, sibling: (moment: string) => LayoutFile | null): Roomed {
-  if (trouble === null || !(ROOMED as readonly string[]).includes(screen)) return { file, sibling };
+  if (trouble === null) return { file, sibling };
+  if (!(ROOMED as readonly string[]).includes(screen)) return { file, sibling: troubled(sibling) };
   const held = sibling(roomedMoment(moment ?? screen, trouble));
-  if (held === null) return { file, sibling };
-  return { file: held, sibling: (from) => sibling(roomedMoment(from, trouble)) ?? sibling(from) };
+  if (held === null) return { file, sibling: troubled(sibling) };
+  return { file: held, sibling: troubled((from) => sibling(roomedMoment(from, trouble)) ?? sibling(from)) };
 }
+
+/**
+ * A BINDER IS TOLD THAT A TROUBLE STANDS BY THE SIBLINGS IT IS GIVEN (the keeper's row O3360). The banner's law
+ * (src/ui/save-banner.ts, way 2) lays the banner under a view's header after the binder, and the list under
+ * the header gives it the room; a binder that has taken the same room for a thing of its own (the wallet's pill
+ * on a line of its own under the header, ./wallet.ts) leaves the law none, and the banner is then not laid
+ * (MEASURED Dec 12, 2026, tests/ui/binders/wallet-own-line.test.ts before this stood: 110 of 253 of a file, a
+ * gold and a trouble on the upright phone). PICK: the banner of rule BN outranks; under a trouble the binder
+ * keeps that room. A binder's context names no trouble (src/ui/bind.ts is the app builder's), and the one thing
+ * this file hands the page for the binder beside the file is `sibling`: under a trouble it is this file's own,
+ * answering as the page's does, and `underTrouble` knows it. The page's own `sibling` is never marked.
+ */
+const TROUBLED = new WeakSet<(moment: string) => LayoutFile | null>();
+function troubled(sibling: (moment: string) => LayoutFile | null): (moment: string) => LayoutFile | null {
+  const own = (moment: string): LayoutFile | null => sibling(moment);
+  TROUBLED.add(own);
+  return own;
+}
+/** Whether a binder's `sibling` is the one handed under a trouble of the save (`roomUnderBanner`): the banner's law will lay a banner after it. */
+export const underTrouble = (sibling: ((moment: string) => LayoutFile | null) | undefined): boolean => sibling !== undefined && TROUBLED.has(sibling);

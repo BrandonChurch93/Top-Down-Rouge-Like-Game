@@ -4,6 +4,95 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O3360: THE WALLET'S PILL ON A LINE OF ITS OWN UNDER THE HEADER, THE UPRIGHT PHONE ALONE (ruling 62 as the lead's kp90 drew it; Dec 12, 2026 MT; every stamp a clock read, this block written 10:13:46 PM)
+
+Three commits over 1741987a5cd72a3f338c0222d12b798ac0da85e1 (at origin as agent/screens-2-one-head): the two reds
+fd9ded102303aae9016725e5482c2638a74341ba and b647ed52184c8b714142e6f1c4465c426554d240, then the cure (its sha in
+the mail; it holds this block). MEASURED is a ride of mine, one file alone, on the tree named; STATED a file or mail.
+
+### What a player sees
+On the upright phone, where the account's gold makes the pill wider than the room its title has beside it, the
+pill no longer lies on the title: it stands on a line of its own under the header, at its right edge as before,
+and the title stands on the header's middle. The list under the header begins lower by the pill's height and the
+space the view keeps under its header and is shorter by as much; the dock under the list stays where it was;
+nothing ends lower than the view did. Over a prompt (Buy, Refund, Abandon) the pill's twin stands on the same
+line. The three other windows: nothing but the pill's width moves, as before. While a trouble of the save stands
+(its banner under the header) the header is as it was before: see PICK 6.
+THE PAGE'S LOOK IS UNKNOWN until a still: no browser run stands in this piece yet (it needs my deputy's line).
+
+### The reds (each ridden red alone before the cure; tsc 0 lines on both)
+- fd9ded10: tests/ui/binders/wallet-room.test.ts 1 failed of 5 (43 meetings, all Upgrades upright, "wallet" on
+  "screen title") and wallet-room-others.test.ts 1 failed of 8 (3 on the Abandon prompt): the two `it.fails`
+  that held the meetings as owed are turned to plain clauses that allow none. The owed list at l.212 of
+  wallet-room-others.test.ts is floor reader 9's clause: turned by me, said to him in one line.
+- b647ed52: new tests/ui/binders/wallet-own-line.test.ts, 1 failed of 2 ("0 take a line").
+- The clause "under a trouble" of that file came with the cure and not red before it: it reads `underTrouble`,
+  which did not stand, so it could not be laid red and type-clean. Said, not hidden.
+
+### The cure (4 paths, all mine)
+src/ui/binders/g2/wallet.ts, src/ui/binders/g2/banner-room.ts, tests/ui/binders/wallet-own-line.test.ts (the
+trouble clause, the hand asked with its line), tests/ui/binders/g2-banner-room.test.ts (one clause: `underTrouble`).
+
+### PICKS (each with its plan line and its reason; said to the keeper)
+1. WHEN the pill takes a line (ruling 62, RULES.md of upgrades l.103): when the title is wider than the room
+   between Back and the pill less the file's own margins. It is the sum the header already stood on (the
+   composer's own: "the library's header", RULES.md l.18 and l.31), so no new measure is made.
+2. WHERE it stands: under the header's foot by the space the view itself keeps under its header, its right edge
+   kept, a twin above a prompt's dim on the same line. The title then stands on the header's middle with its rule
+   as wide as the room the pill left.
+3. WHO gives the room: the list under the header, by the sum of the save's banner under a header
+   (src/ui/save-banner.ts way 2, the scaffold builder's; the sum stands again in my file, his is not touched).
+   Two picks NOT as his sum, each with its undo named in the code: the list keeps its SMALLEST row whole (the
+   banner keeps the tallest and stays away where it cannot; the pill has no other place than on the title), and
+   the dock begins at the foot of the FIRST list (so two lists one over the other give the line once).
+4. Where no list stands under the header, or it has not the height: nothing moves and the header is as before
+   (met). Counted in the test's print, not hidden.
+5. A header with no plate (the Loadout's, on the ground): the same sum; its margin, which no rule of the file
+   gives, is the space the view keeps under its header. A plate that does not hold the pill (the World Map's) is
+   another header and is not laid here.
+6. UNDER A TROUBLE OF THE SAVE THE PILL TAKES NO LINE (rule BN's banner outranks). MEASURED before the pick
+   stood: of 648 of a file, a gold and a banner the banner's law lays 253 under the header, and 110 of those it
+   would not lay had the pill taken the list's room first. The binder is told by the `sibling` the page hands it
+   (banner-room.ts marks its own; src/ui/bind.ts, the app builder's, is not touched). Said to the lead in
+   g2s200 with the other way open.
+7. `walletRoom(elements, file, line = false)`: a caller that names no line takes none. The Codex's head
+   (src/ui/codex-head.ts, G3's) calls it so and is unchanged (codex-head.test.ts 25 of 25); the line is his to ask.
+
+### MEASURED on the cure's tree (one file a call, nothing beside it; tsc 0 lines; node tools/skips.mjs --check PASS, 182 rows)
+35 files, each exit 0: wallet-own-line 3; g2-banner-room 15; codex-head 25; wallet-room 4 and 1 expected fail;
+wallet-room-others 7 and 1 expected fail; upgrades 15; upgrades-stack 3; loadout 7; store 17; stable 29;
+outfitter 35; buy_confirm 15; refund_confirm 8; abandon_confirm 8; resume_panel 18; world_map 15; land_view 6;
+main_menu 20; g2-view 10; turned-pieces 53; save-banner 23; tests/app banner-laid 17, leave-banner 24,
+banner-over-head 24, banner-over-frame 16, banner-over-victory-frame 16, legend-pair-roads 21, old-tab-pause 29;
+codex_armoury 37; codex_bestiary 35; codex_achievements 11; g2-legend-under-prompt 3; g2-pause-stats-caps 4;
+results-deed-lines 20; results-won-rooms 10.
+NOT RIDDEN: the whole `npm test` and `npm run build` (a whole run and a build are my deputy's to give).
+Held by wallet-own-line.test.ts (its own print): 2,626 files with a wallet, 18,382 wallets laid; on the upright
+phone 324 of a file and a gold take the line when the hand is asked (20 of them the Codex's at Text 150, which
+its binders do not ask); 4,261 hold the title's line; 0 faults. By screen and Text size, from the fewest digits:
+upgrades 30 from 5, upgrades_t125 32 from 4, upgrades_t150 33 from 3; loadout_t125 11 from 7, loadout_t150 33
+from 5; store_t150 31 from 7; stable_t125 13 from 7, stable_t150 26 from 6; outfitter_t125 20 from 6,
+outfitter_t150 30 from 5; buy_confirm 4 from 5, _t125 6 from 6, _t150 17 from 5; refund_confirm 6 from 5, _t125
+4 from 6, _t150 4 from 6; abandon_confirm_t125 1 from 7, _t150 3 from 5.
+wallet-room.test.ts: meetings elsewhere 0 (43 before), right edges moved 0.
+MANIFEST: src/data/MANIFEST.json not moved. Stored rides: none moved, none stored. No carried layout moved.
+
+### NOT DONE
+- Under a trouble of the save the pill still lies on the title (PICK 6).
+- The Codex's three tabs at Text 150 with 7 digits (G3's head): as they were.
+- Carried files whose sample already holds a smaller title (the composer's KNOWN fault, RULES.md l.180) are
+  untouched; on Upgrades at Text 150 that smaller title then stands together with the pill's line.
+- Upgrades at Text 150 after the line: the list is shorter than its tallest row by some 6 units (PICK 3); that
+  row is read by the list's travel.
+- The stills of the four windows: not made (see above).
+
+### MY MISSES in this piece
+1. I turned src/ui/codex-head.ts and tests/ui/binders/codex-head.test.ts before reading whose they are (G3's);
+   both restored to HEAD by path, nothing of it committed; PICK 7 came of it.
+2. Two rides alive together for some seconds near 9:51 PM (turned-pieces and save-banner): both void, both ridden
+   again alone.
+3. One git read without GIT_NO_LAZY_FETCH near 9:28 PM (a read; it wrote nothing).
+
 ## THE ONE HEAD d541f004 (the keeper's PICK 1656): THE KIT'S SEAT CUT AND THE SCAFFOLD BUILDER'S O3195 JOINED UNDER IT; O2373 (THE TITLE'S POINTED RULE); THE NPX MISS; O3360 AND O3465 MEASURED, NOTHING OF THEM BUILT (Dec 12, 2026 MT; every stamp a clock read)
 
 Trees by their full sha. MEASURED is a ride or a read of mine on the tree named; STATED a mail or a file.
