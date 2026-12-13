@@ -199,6 +199,33 @@ function behaviourAttack(words: string): string {
   return begun.length === 1 ? begun[0]! : words;
 }
 
+/**
+ * The attack of a body that has a card of its own among the behaviours' cards: a heading whose words after the
+ * comma are a land and the shown name of one body ("Fairy-ring Raise, LA7 Ring-Weaver"). A body sends each beat
+ * under the attack of the card it plays (src/sim/enemies/index.ts: the heading before its comma), so a member of a
+ * cue that has such a card is keyed by that card's attack, not by the attack the cue's row names for its behaviour
+ * (game-plan/SOUND.md, E080: "Raise, strike", with the Ring-Weaver among its five). A body with two such cards
+ * has none here: which it plays is then not the heading's to say. Row O3527; the data's view holds the same rule
+ * (tests/data/own-card-sound-keys.test.ts).
+ *
+ * PICK (game-plan/ENEMIES-rosters.md l.767, the body's entry: "Attack on this body", one attack, the land's ritual
+ * of the behaviour's card; game-plan/ENEMIES-behaviours.md l.386, that card's own heading): a body with
+ * ONE card of its own has EVERY line of that branch keyed by that card, also a line of a cue whose row names
+ * another attack. True of the data today: one line of the made pairing turns by it. A body that later sends a
+ * role's attack beside its own card's would be keyed wrong by it, and the sound owner's net would show it:
+ * tests/sound/owed-moves.test.ts (on his own head when this was written, not yet in this tree) fails for a held
+ * line no ride asks. To undo: read the card by the cue's attack.
+ */
+const OWN_CARD_ATTACK: ReadonlyMap<string, string> = (() => {
+  const cards = new Map<string, string[]>();
+  for (const card of BEHAVIOUR_CARDS) {
+    const who = /^LA(\d+) (.+)$/.exec(card.who);
+    const body = who ? bodyOf(who[2]!, Number(who[1])) : undefined;
+    if (body) cards.set(body.id, [...(cards.get(body.id) ?? []), card.name]);
+  }
+  return new Map([...cards].filter(([, names]) => names.length === 1).map(([body, names]) => [body, names[0]!]));
+})();
+
 /** The names a boss's beat may carry: the kit's cards, the bosses' own attacks, their signatures, the behaviours' cards. */
 const BOSS_ATTACK_NAMES = new Set<string>([
   ...KIT_NAMES,
@@ -541,7 +568,7 @@ export function makePairing(): Made {
         const attack = behaviourAttack(said);
         const beat = BEAT_BY_HAND[id] ?? beatOf(name.slice(said.length));
         if (beat === 'other') loose.push(id);
-        out = each('attackBeat', orAny(memberBodies(id)), [attack, beat]);
+        out = orAny(memberBodies(id)).map((body) => pair('attackBeat', key(body, OWN_CARD_ATTACK.get(body) ?? attack, beat)));
       }
     } else if (group === 'L') {
       const named = ELITE_NAME.exec(name);
