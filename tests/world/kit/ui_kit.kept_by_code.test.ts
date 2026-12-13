@@ -66,6 +66,9 @@ describe('the five rows the lead keeps by code say so in the register, in the wo
       const row = byCode[name];
       expect(row, `${name}: no row by code`).toBeDefined();
       expect(FINAL, `${name}: status ${row.status}`).toContain(row.status);
+      // THE KEPT WORD ITSELF (KIT 204): the clause above is green for ANY final word; a row kept by code that said
+      // `passed` would say another word than the ruling's (pipeline/art/ui_kit.mjs l.1440, "THE FORM"; the lead's kt5).
+      expect(row.status, `${name}: the kept word`).toBe(KEPT_BY_CODE?.status);
       expect(row.ruled, name).toBe(KEPT_BY_CODE?.ruled);
       expect(row.record_status, name).toBe(taken[name].status);
     }
@@ -109,6 +112,9 @@ describe('the two glyphs the lead keeps by code say so in the register under the
       expect(row, `${name}: no row by code`).toBeDefined();
       expect(row.kind, name).toBe('glyph');
       expect(FINAL, `${name}: status ${row.status}`).toContain(row.status);
+      // THE KEPT WORD ITSELF (KIT 204), as for the five: the lead's kt29 keeps the two "as the five", "not called
+      // finished before the look sample is approved"; `passed` is another word than the ruling's.
+      expect(row.status, `${name}: the kept word`).toBe(KEPT_GLYPHS?.status);
       expect(row.ruled, name).toBe(KEPT_GLYPHS?.ruled);
       expect(typeof taken[name].status, `${name}: the record's word`).toBe('string');
       expect(row.record_status, name).toBe(taken[name].status);
