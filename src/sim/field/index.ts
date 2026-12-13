@@ -229,6 +229,13 @@ function placeGem(state: State, ctx: Ctx, pos: Vec, xp: number): number | null {
  * of a share that flies and joins a gem at the cap of gem_merge_over): THE GEM JOINED FLIES, with all the XP
  * it held before, from wherever it lies (BALANCE.md l.369: "gems that all fly to him"). A player sees it: a
  * large gem far off comes to him with the shower. To undo: `place` pulls the id only where the gem is new.
+ * PICK (BALANCE.md l.369 and the contract's word give the flight no end of its own): a flying gem follows
+ * him until it lands, the Clear settles it or the run ends; no time and no reach ends it (BALANCE-feel.md
+ * l.194: the pull "always overtakes" the knight, "so magnetized gems never orbit behind him"). To undo: an
+ * age or a reach past which step 9 takes the id out of flyGems, and the gem lies.
+ * PICK (no number of the plan names a speed for it; the contract's words are "as the Rallying Horn pulls a
+ * gem in view"): its speed is the pull's own (pullSpeed, the pull's two numbers of BALANCE-feel.md l.194),
+ * none of its own. To undo: another speed for an id of this door, where step 9 moves it.
  */
 function pullGem(state: State, id: number): void {
   const own = ownOf(state);
@@ -1090,6 +1097,11 @@ export const field: BuiltField = {
     if (state.run.phase !== 'live') return;
     // A gem is merged where it is placed, so the ground never holds more than gem_merge_over. This pass
     // holds the same for a list another hand has filled: the newest gems join by the same rule.
+    // PICK (the contract's `flies` is a word of `place`, src/sim/contract/modules.ts, GroundThing; no line
+    // says what this pass does with a gem in flight): the word is read at `place` alone. A flying gem taken
+    // off and laid anew here lies, or joins a gem that lies, and is not pulled again. No hand of the game
+    // fills the list past the cap (`place` holds the cap itself), so it is no path of play; no test holds
+    // it. To undo: pullGem on the id placeGem gives, where the gem taken off stood in flyGems.
     const f = state.field;
     const cap = ctx.data.number('gem_merge_over');
     while (f.gems.length > cap) {

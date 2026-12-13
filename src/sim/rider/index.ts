@@ -782,6 +782,17 @@ function camera(state: State, ctx: Ctx, rides = true): void {
  * R96): the rectangle that stands on the map's middle line where it is larger than the map and the overscan
  * on both sides is the one under the same foot, the tray's where there is one. To undo: hand the strip's
  * foot to the middle line alone.
+ * PICK (BALANCE-feel.md l.175, "the camera clamps so the outer wall stops at camera_wall_overscan_L ... inside
+ * the screen edge", and l.172, the rest position, do not say which of the two rules where his rest place by
+ * itself keeps the wall nearer the foot than the overscan; kit/addenda/016-the-hold-under-the-strip.md, rule
+ * 1, says "the camera stops"): THE HOLD IS A LIMIT and no place of its own. The rectangle is moved only where
+ * his rest place would show more past a wall than the overscan (`least`, `most`); where it shows less the
+ * camera rests on him and the hold does not bite. So it is in a low window at a close row of the field's
+ * view (the sideways phone at the closest row of field_zoom_start_choices, under a captioned or a twin bar):
+ * a player sees less past the top wall there, never more, and no part of him is under the foot. Rows O3205,
+ * O3206 and O3215 of the keeper's list; a working pick by the lead's mail of Dec 12, 2026, 10:58 PM MT. To
+ * undo: none is built; the other reading lays `at` on `least` wherever he rides within the hold's reach of a
+ * top wall, and moves the camera off his rest place toward the wall.
  */
 function heldAtEdge(ctx: Ctx, at: number, span: number, lo: number | null, hi: number | null, strip = 0): number {
   const over = ctx.data.number('camera_wall_overscan_L');
@@ -816,6 +827,23 @@ function heldAtEdge(ctx: Ctx, at: number, span: number, lo: number | null, hi: n
  * is left of the way: his body is clear of it while the change is no more than the overscan, his paint as he
  * rides while it is no more than the overscan and his body less his paint's reach (tests/sim/rider/
  * camera-foot-ease.test.ts).
+ * PICK (the order eases "the held edge" and names no window the hold does not bite in; BALANCE-feel.md l.172
+ * beside l.175, the pick of heldAtEdge): the eased foot is a limit as the hold is. Through a change the
+ * rectangle stands at the lower of two places, the hold's under the eased foot and his rest place's. Where
+ * his rest place is the lower under both feet the change moves nothing he sees; where it is the lower under
+ * one of them the camera leaves it, or comes to rest on it, by no step greater than the ease's own. To undo:
+ * with the pick of heldAtEdge alone; nothing of this function moves.
+ * PICK (the order's "no step may move the held camera more than the rider's own fastest step does" and R96,
+ * no part of the painted knight under the top interface, cannot both hold for a foot told deeper than the
+ * room over his paint, and neither says which gives way): THE STEP'S LIMIT IS KEPT. Where a foot is told
+ * deeper than that room his paint lies over the told foot's line for a part of the ease: by no more than
+ * what is past the room, and for less than the ease's time. The room over his paint after a hit and in the
+ * fall of the death moment is less than as he rides, so a foot told deeper passes those sooner. LEFT AS
+ * BUILT (row O1393 of the keeper's list; this builder's records of Dec 5 and Dec 10, 2026): the rules ease
+ * from the step the foot is told and cannot know when the app draws the deeper bar.
+ * tests/sim/rider/camera-foot-ease.test.ts, clause (5), holds both bounds and names the changes past the
+ * room. To undo or cure: the app shows the deeper bar the ease's time after it tells it; or the hold stands
+ * deeper by his paint's reach (camera_wall_overscan_L is the plan's, l.175).
  */
 function heldFoot(state: State, cam: CameraOwn, easeTicks: number, still: boolean): number {
   const base = state.view.base;
