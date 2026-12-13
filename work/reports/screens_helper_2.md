@@ -4,6 +4,87 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O3467, the turned clause narrowed: tests/app/banner-laid.test.ts (written 4:55:07 AM Dec 13, 2026, a clock read)
+
+A CLAUSE TURNED, and turned anew (the lead's pr238 (e)). The commit: a0e7452f1d587aab6ea45fc7240f58213a011b27
+(tree f2b71d578f721d5ac877ea42d91ea27708604399), ONE path, +12 -6, on top of
+c503a3d9752872ea241a45a9d7c33c024958dc2b; no amend. The file is the scaffold builder's: his yes by path on its
+sums (4:43:46 AM MT; 263 lines, md5 7aca04365148b5611a37a0d387273382, id
+907545a41bb728d12d01931d6174b1af775564cd). LOCAL when this was written: no push before floor reader 5's PASSED.
+
+### My fault
+
+- The clause as I turned it in e28372b193f74d46696c072a005c504f5775b5c7 took its new path on every view that
+  holds, under the banner, a control in a list that stood in none with no trouble. I claimed that was the
+  computer's Upgrades alone and had not measured it. It was not: a list that only begins to scroll under the
+  banner (the World Map's realm, src/ui/binders/g2/map-banner.ts) gives its controls a list too, so the wide
+  World Map was asked the two halves where the one whole order was asked before, with no rule behind it: short
+  of pr238 (a) and (b). Found by a made case (B of the old text, red on "wide world_map", MEASURED), named at
+  once as a stop to K1 and floor reader 5; e28372b1 and c503a3d9 were never pushed.
+
+### What the clause asked and asks (pr238 (e))
+
+- ON MAIN (text 0289e782e0c920f8d7414d88ccac2aebf2779f4b) and before the turn: of every view Main opens, under
+  the banner, its own controls each as live in the ONE order of the view with no trouble.
+- ON e28372b1: the two halves (the rows of the lists; the controls outside them) and the rows of each list
+  standing together, of every view that holds a control changed between a list and none; the one order of the
+  rest.
+- NOW: the one whole order of every view that keeps it AND of every view that holds each control in a list or in
+  none as with no trouble. A view that keeps it not and holds a control so changed is asked first that its
+  screen is one the page composes anew in the room (ROOMED_WHERE_BARE of src/ui/binders/g2/banner-room.ts, the
+  list the page itself lays by: the Upgrades alone); then the halves and the rows standing together.
+- (a) the ground is as before: game-plan/GAME-PLAN-settings.md l.314 (the list or grid, then the primary action
+  bar); rule BN, game-plan/SCREENS-menus.md l.511. (b) the view on the new path is asked of each half what its
+  neighbours are asked of the whole, and that its rows stand together.
+
+### Its teeth (pr238 (c)): made cases, MEASURED on the tree of c503a3d9
+
+Each ONE scratch copy under tests/app (zz-banner-laid-made...), turned in one place, ridden once alone with
+--fsModuleCache=false on floor reader 5's GO, taken out by its whole path after; none is in a commit (the
+scaffold builder's and the apps builder's yes by path). Each exit 1 with 1 failed and 16 passed of 17 but P.
+
+- B of the OLD text (id e0de5fd05120133b2c0879a88184bfda2aa135cf): red "wide world_map: the rows of realm (the
+  painted map, edge to edge) stand together". The fault. A of the old text (id
+  1f5832c274e278ca770c6bb69aa74051ab044ca2): red at the halves, wide upgrades.
+- C (id 5ecb7de23d2ca969312b4c88788909abfde26765), a view so changed that is no screen composed anew: red at the
+  new asking, "wide world_map: a view in another order than with no trouble is composed anew in the room:
+  expected [ 'upgrades' ] to include 'world_map'".
+- A (id af11de0f24c59342ab27acfb72baff29a0d34732), two rows of the list changed about: red at the halves, wide
+  upgrades.
+- B (id 81cb2c3bec0d93a659e155f72282e86b116f76c0), a control from after the rows moved between two: one red,
+  "wide upgrades: the rows of upgrades list stand together".
+- P (id 0b1b528247dc08054243fbb20ca2488206064a6e), a print and no change: exit 0, 17 passed (17), ONE line,
+  "ON THE NEW PATH: wide upgrades". So ONE view of all that Main opens takes the new path (MEASURED).
+
+### MEASURED on the tree of a0e7452f (each file alone, --fsModuleCache=false, lacking ids 0 of 24,256)
+
+- (d) tests/app/banner-laid.test.ts before the commit, on the laid tree: 17 passed (17), exit 0, 27.24 s, no
+  print. tsc --noEmit: exit 0, 0 lines.
+- After the commit: tests/app/limits.test.ts 1 (1); tests/ui/limits.test.ts 5 (5); tests/ui/limits3.test.ts
+  2 (2); tests/ui/binders/g2-limits.test.ts 2 (2); tests/tools/seams-ledger.test.ts 8 (8);
+  tests/tools/skips.test.ts 16 (16); node tools/skips.mjs --check exit 0, PASS, 182 rows;
+  tests/tools/picks.test.ts 24 (24); tests/tools/picks-unnamed.test.ts 24 (24);
+  tests/ui/binders/upgrades-room.test.ts 15 (15). Every one exit 0, none failed, none skipped.
+- NOT RIDDEN by me: the whole npm test, any folder or list, the build, the page check (K1's);
+  tests/ui/patience.test.ts and tests/capture/data-on-disk.test.ts (they wait on K1's word).
+
+### PICKS
+
+- PICK (working, pr247 (1), read by floor reader 5 at 4:50:34 AM MT and found as I read it): NO RED COMMIT goes
+  before a0e7452f. The bar asks a failing test first for a cure; here no line of src is cured, what was at fault
+  is the clause itself, and its failing cases are the scratch copies above, which may not enter a commit. To
+  undo: lay made case B of the old text as a commit before it on a new head. The plan is silent on a test's own
+  fault; the ruling it rests on is pr238 (c), "its teeth are shown by made cases".
+
+### Said as owed
+
+- Clause 7 of tests/ui/binders/upgrades-room.test.ts lets the header's own controls stand anywhere among the
+  rows: it asks that no control BUT the header's own stands before a row of the list. The order of the rows
+  among themselves and of the controls outside them among themselves it asks of every control.
+- The Store's probe for row O3561 (a scratch script, ended by me after 2,034 s on K1's leave): NO VERDICT, its
+  figures STATED and held by no test. Under a page-wide banner the planning's Store module lays most moments of
+  the sideways phone and refuses 4 of 32 at the first Text size, 9 of 32 at the second, 15 of 32 at the third.
+
 ## O3467: the computer's Upgrades composed in the room under the save's banner (written 3:56:47 AM Dec 13, 2026, a clock read)
 
 Row O3467 is mine by the keeper's order of 1:17 AM Dec 13 (kp80), the lead's sb94 (5)(c), way 1: a composed form.
