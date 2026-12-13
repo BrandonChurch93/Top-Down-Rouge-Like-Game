@@ -5,6 +5,29 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O893, THE PAGE'S HALF: THE PAGE HANDS THE SCENE THE BOX OF THE BOSS WARNING'S BANNER (the app builder's lend of Dec 12, 2:34 PM MT; written Saturday Dec 12, 2026, 3:57 PM MT)
+
+Over main 02dfdff035c829feb1a1b9021385ca3a125d15e6 (tree 96936bf2063fac71f997e80711d4142ae7f3422b), straight, no join.
+RED a2d184a0520e96adae92f70f0b7438a98778d3e0, CURE d27318822d5acae397d526711800164d7680ca31.
+
+- STATED, the fault as read: src/app/world.ts tellCovered handed the first list of setCovered null at every screen, so the scene's cure of the figures under the banner (tests/scenes/level/figure-under-banner.test.ts) had no box to work on.
+- MEASURED the red, tests/app/warning-banner-box-handed.test.ts (new, 165 lines, 13 tests), twice on 02dfdff0: exit 1, 9 failed and 4 passed both times; the 4 passed are the CONTROL of each window.
+- THE CURE: src/app/world.ts alone, the lent call: the name WARNING_BANNER (l.213); tellCovered (l.246) tells each list by its own part, the one call at l.257. Numstat 26 8.
+- MEASURED with the cure, each alone, niced, once: warning-banner-box-handed 13 of 13; tests/app/clock-box-handed 14 of 14; tests/app/clock-box-told-to-scene 3 of 3; tests/scenes/level/figure-under-banner 6 of 6; tests/sim/integration/level-scene-covered 5 of 5; tests/scenes/level/standing-under-clock 4 of 4 (on the cure commit).
+- MEASURED the types, NARROW (the new test and tests/app/clock-box-handed.test.ts and what they reach, not the project): 0 errors, 1554 files read, 632 of the tree; on the red and on the cure alike.
+- NOT RUN: npx tsc --noEmit of the whole project; every other test file; npm run build; the page; the pipeline, the packer, paint.
+- UNKNOWN: whether another test holds the old null of the first list (a search of that tree's src and tests gave 700 error lines for blobs this seat does not hold). Not seen on a page or in a built game.
+- MANIFEST not moved; no stored ride moved (the door is of the window, not of the rules); no picture.
+
+WHICH HALF: this closes the page telling the scene the banner's box. The other half of the row, where the banner ends against the bar that replaces it, is the app builder's (agent/screens-o893-red 6123cfcf10a3f5102f91bb7e43fc892227e95944, tests/ui/warning-in-slot.test.ts) and is not touched.
+
+PICKS (each with its undo):
+1. The banner's own plate alone, not the name and the kind word laid on it: the scene keeps a figure under a box's foot, and the plate is what hides a figure. Undo: hand the words' boxes with it.
+2. A banner a binder has hidden is not handed: what is not laid covers nothing; the clock's finding stays as it stood. Undo: drop the word hidden from the banner's finding.
+3. The part is found by its name on whatever screen is laid, so the two lessons that lay it (src/ui/layouts/teach_captions) are told too; the test walks the warning's own screen alone. Undo: name the warning's screen in the finding.
+
+WHAT A PLAYER SEES (STATED from the tests, no still made, no page): at a boss's warning a damage figure that would stand under the banner is drawn under its lower edge instead; with no warning up, as before.
+
 ## O2865: A STONE OF THE RUNE STONES IS LISTED UNDER THE KNIGHT AND SO UNDER HIS BAR (the keeper's list, my own pick by rule 24 (6); written Saturday Dec 12, 2026, 3:25 PM MT)
 
 Over main 02dfdff035c829feb1a1b9021385ca3a125d15e6 (tree 96936bf2063fac71f997e80711d4142ae7f3422b), straight, no join.
