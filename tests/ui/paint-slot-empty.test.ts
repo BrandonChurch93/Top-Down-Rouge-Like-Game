@@ -98,12 +98,28 @@ function composedFault(file: LayoutFile): string | null {
   return weaker > empty ? `${weaker} plates laid weaker than every filled one, ${empty} empty slots in the file` : null;
 }
 
-/** A copy of a file with its first slot of a kind turned. */
-function turned(file: LayoutFile, pick: (el: LayoutElement) => boolean, turn: (el: LayoutElement) => void): LayoutFile {
+/**
+ * Files as composed, each in its own window: those that lay no empty slot's plate weaker than every filled
+ * one's, by name; and of the others, how many lay every empty slot, how many fewer, and the plates in all.
+ */
+function weakerLaid(files: readonly { label: string; file: LayoutFile }[]): { none: string[]; every: number; fewer: number; plates: number } {
+  const told = { none: [] as string[], every: 0, fewer: 0, plates: 0 };
+  for (const { label, file } of files) {
+    const { weaker } = composedPlates(file);
+    told.plates += weaker;
+    if (weaker === slotsOf(file).empty.length) told.every += 1;
+    else if (weaker > 0) told.fewer += 1;
+    else told.none.push(label);
+  }
+  return told;
+}
+
+/** A copy of a file with its first slot of a kind turned, or with every one of them (`all`). */
+function turned(file: LayoutFile, pick: (el: LayoutElement) => boolean, turn: (el: LayoutElement) => void, all = false): LayoutFile {
   const copy = JSON.parse(JSON.stringify(file)) as LayoutFile;
-  const found = everyElement(copy).find(({ el }) => el.part === PART && pick(el));
-  if (found === undefined) throw new Error('The file holds no such slot.');
-  turn(found.el);
+  const found = everyElement(copy).filter(({ el }) => el.part === PART && pick(el));
+  if (found.length === 0) throw new Error('The file holds no such slot.');
+  for (const { el } of all ? found : found.slice(0, [file].length)) turn(el);
   return copy;
 }
 const isFilled = (el: LayoutElement): boolean => el.state === STATE;
@@ -152,17 +168,9 @@ describe('a filled slot is told from an empty one by what the carried file lays,
 
   it('as composed in its own window, every such file lays the plate of an empty slot, weaker than every filled one\'s', () => {
     const files = carried().filter((one) => one.screen !== SWATCH && one.filled.length > 0 && one.empty.length > 0);
-    const counts = { files: files.length, 'with every empty slot laid': 0, 'with fewer laid': 0, plates: 0 };
-    const none: string[] = [];
-    for (const one of files) {
-      const { weaker } = composedPlates(one.file);
-      counts.plates += weaker;
-      if (weaker === one.empty.length) counts['with every empty slot laid'] += 1;
-      else if (weaker > 0) counts['with fewer laid'] += 1;
-      else none.push(`${one.screen}/${one.name}`);
-    }
-    console.log(`paint-slot-empty: ${tally(counts)}; with none laid ${none.length}`);
-    expect(none).toEqual([]);
+    const told = weakerLaid(files.map((one) => ({ label: `${one.screen}/${one.name}`, file: one.file })));
+    console.log(`paint-slot-empty: ${tally({ files: files.length, 'with every empty slot laid': told.every, 'with fewer laid': told.fewer, plates: told.plates })}; with none laid ${told.none.length}`);
+    expect(told.none).toEqual([]);
   }, COMPOSES_FILES_MS);
 
   it('a made file whose filled slot holds nothing is named', () => {
@@ -185,5 +193,12 @@ describe('a filled slot is told from an empty one by what the carried file lays,
     const { file } = both();
     const made = turned(file, isEmpty, (el) => { delete el.opacity; });
     expect([composedFault(file), composedFault(made) === null]).toEqual([null, false]);
+  });
+
+  it('a made file whose every empty slot lost its opacity is named as laying none, and the file as carried is not', () => {
+    const { file } = both();
+    const made = turned(file, isEmpty, (el) => { delete el.opacity; }, true);
+    const [CARRIED, MADE] = ['as carried', 'made'];
+    expect(weakerLaid([{ label: CARRIED, file }, { label: MADE, file: made }]).none).toEqual([MADE]);
   });
 });
