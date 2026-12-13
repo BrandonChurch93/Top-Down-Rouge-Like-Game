@@ -164,6 +164,12 @@ describe("a helper's tell and an event body's tell are warned as a regular's is,
     // them: over e6621f0f the ride held three (Hook 1, Cut-in 2), over 02dfdff0 it is cleared with two (Hook
     // 1, Cut-in 1; measured Dec 12, 2026, 11:10 PM MT, the count this ride prints). So the case asks that
     // there is one at the least, as it asks of the regulars below, and holds every one found to its tell.
+    // WHAT TOOK THE THIRD (measured Dec 13, 2026, 12:03 to 12:06 AM MT: with either switch false the ride
+    // holds three again): the commit de838905, where a middle boss's payment flies as a shower (row O2979,
+    // game-plan/BALANCE.md l.369) and his fall holds every hand and chest (row O3029), the two together.
+    // TURNED BY A WORKING PICK of the lead: row O3029, his bb64 of Dec 11, 2026, 1:06 AM MT and his bb66 of
+    // 1:24 AM MT (src/sim/boss/index.ts, FALL_HOLDS_HANDS; his pr246 (4) of Dec 13, 2026, 12:30 AM MT). If
+    // that pick falls at a play review, this clause is turned back.
     // PICK: more than none, not ENOUGH (a count of the test's own that the ride may not reach). To undo:
     // `toBeGreaterThanOrEqual(ENOUGH)`.
     expect(seen(strikes, EVENT), 'strikes of bodies of an event on the ride, their tell in the picture').toBeGreaterThan(0);

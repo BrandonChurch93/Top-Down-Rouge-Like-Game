@@ -5,6 +5,21 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O665: THE CLAUSE IS TURNED BY A WORKING PICK (row O3029, the lead's bb64 and bb66 of Dec 11, 2026; his pr246 (4) of Dec 13, 12:30 AM MT; written Sunday Dec 13, 2026, 12:35 AM MT by the machine's clock)
+
+- THE CLAUSE: tests/scenes/level/helper-tell-warned.test.ts l.175, `toBeGreaterThan(0)` where `toBeGreaterThanOrEqual(ENOUGH)` stood (turned by 091dbf889eb9183779f0a41be1ae27427c3c6433). It is TURNED BY A WORKING PICK of the lead and is turned back if that pick falls at a play review. Undo: the old word, as the test's own PICK says.
+- THE PICK (pr246 (4): "the fall of a middle boss is seen whole: no hand opens inside it, and a chest touched inside it opens on the step the fall ends, before any queued hand"): the lead's bb64 of Dec 11, 2026, 1:06 AM MT and bb66 of 1:24 AM MT, the keeper's row O3029; in the code at src/sim/boss/index.ts l.4488 to l.4496 (FALL_HOLDS_HANDS). With the plan's shower (row O2979, game-plan/BALANCE.md l.369) it took the third strike: the entry below (the commit de8389056d0ec41c04eef238419c90910e1b428e, measured).
+- pr238 (a), read by floor reader 2 by file and line (Dec 13, 12:31:22 AM MT, his words, STATED here): the pick is written at src/sim/boss/index.ts l.4487 to l.4494 and as the row at work/OWED.md l.2728; no line of game-plan/ or of the addenda says otherwise.
+- pr238 (b): the turned clause asks of the strikes it lets through all it asks of their neighbours: l.177 `holds(strikes, what)` is not moved, the same call as the helpers' case l.158; a tell before the strike, never shorter than a regular's, a warning in the picture.
+- pr238 (c), the made cases, a failing test first: the old clause was the failing test on be6fdca6b8eaa673d82cf7360d1b18e1a9cef44f (expected 2 to be greater than or equal to 3); a fault made by hand in the turned text read red as looked for (Dec 12, 11:26:43 PM MT; /tmp/onehead4/htw/fault.diff) and was laid back.
+- pr238 (d), the ride on the new path, MEASURED green: 2 of 2 passed on be6fdca6 with the turned text (Dec 12, 11:24:37 PM MT); again on f23af6a5430d611142f4052a870bc5543bd546d2 with the comment of this commit laid, alone, ended 12:34:49 AM MT: 2 passed, exit 0.
+- pr238 (e), NAMED: the test's comment l.167 to l.172 names the commit, the rows, the pick's dates and the word TURNED BY A WORKING PICK; this entry; and THE PICK MARK is laid at src/sim/boss/index.ts l.4488: the one word `PICK:` at the opening of that comment's sentence ("The" made "the"), a comment alone, no line of code, the undo line as it stands. THAT FILE IS THE BOSS BUILDER'S: his YES of Dec 13, 12:32:55 AM MT ("your head sets the one word PICK ... I do not lay it in a head of mine"). work/PICKS.md is not written by me (the lead's, at a landing).
+- A SLIP OF MINE, not amended: the message of the commit f23af6a5430d611142f4052a870bc5543bd546d2 (O3517's cure) holds ONE line of 112 letters, its third, over the bar of 110. I ran the gate and the commit in one step and did not stop on the gate's 1. The gate rides in a step of its own before a commit from here on.
+- NOT RUN: every other test file; the whole type check; a build; the page. No type is touched by this commit (two comments and the record).
+- MANIFEST, public/assets, replays: not touched. No stored ride moves: a comment in src/sim/boss/index.ts, no line of code.
+- PICKS: none new of mine. The lead's working pick is marked where it governs.
+- WHAT A PLAYER SEES: nothing by this commit.
+
 ## O3517: THE DAMAGE NUMBERS LIE UNDER A FOE'S MISSILE (the lead's scene231 and kp124; the keeper's row O3517; written Sunday Dec 13, 2026, 12:31 AM MT by the machine's clock)
 
 - THE RULING (the lead's scene231, Dec 12, 2026, 10:37 PM MT): "the damage numbers are of the field and lie UNDER a foes missile, since a number over a shot hides a thing that can hurt; the gold cue of an elite stays over it, as an edge marker of the HUD." The plan's line it is read from: game-plan/BALANCE-feel.md l.205. It turns half (i) of the ruling of 9:57 PM in the entry of O3480 (ii) below, where the numbers stayed over the shots.

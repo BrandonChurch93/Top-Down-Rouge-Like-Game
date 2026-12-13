@@ -4485,7 +4485,7 @@ export const SHOWER_FLIES: boolean = true;
 const GOT_AWAY: Tick = -1;
 
 /**
- * The switch of the lead's ruling of Dec 11, 2026, 1:06 AM MT (bb64, his working pick by rule 24): "THE FALL
+ * PICK: the switch of the lead's ruling of Dec 11, 2026, 1:06 AM MT (bb64, his working pick by rule 24): "THE FALL
  * OF A MIDDLE BOSS IS SEEN WHOLE. No hand opens during the 67 steps of his death; a level earned in them, by
  * the shower or by any other gem, opens its hand on the step the fall ends." And his bb66 of 1:24 AM MT, the
  * same working pick: "a chest touched inside the fall of a middle boss does not open inside it. It is queued
