@@ -48,8 +48,10 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS, hookTimeout: RIDE_LIMIT_MS });
 /** The cases' folder and the settings their run takes, from the repo's top. */
 const CASES = 'tests/tools/modules-watch';
 const CASES_SETTINGS = `${CASES}/cases.config.ts`;
-/** The command of the cases' run, but for the file its report goes to: every other word of the run stands in its settings. */
-const CASES_COMMAND = ['vitest', 'run', '--config', CASES_SETTINGS, '--reporter=json'];
+/** The runner's bin by its path, from the repo's top: the cases' run is started by it and never through npx (the prober's rule, Dec 13, 2026, 2:39:08 AM MT; held by tests/tools/starts-by-bin.test.ts). */
+const RUNNER_BIN = 'node_modules/.bin/vitest';
+/** The words of the cases' run after its bin, but for the file its report goes to: every other word of the run stands in its settings. */
+const CASES_COMMAND = ['run', '--config', CASES_SETTINGS, '--reporter=json'];
 /** What the cases' run is told beside its command: the runner's own words to its workers are not this child's, it is a run of its own. */
 const casesEnv = (): Record<string, string | undefined> => {
   const env: Record<string, string | undefined> = { ...process.env };
@@ -183,7 +185,7 @@ describe('the guard of the modules\' watches at work, on test files that lay wat
     dir = mkdtempSync(join(tmpdir(), 'modules-watch-'));
     const file = join(dir, 'report.json');
     await new Promise<void>((done) => {
-      execFile('npx', [...CASES_COMMAND, `--outputFile=${file}`], { cwd: ROOT, env: casesEnv(), maxBuffer: 16 * 1024 * 1024 }, (error, stdout, stderr) => {
+      execFile(at(RUNNER_BIN), [...CASES_COMMAND, `--outputFile=${file}`], { cwd: ROOT, env: casesEnv(), maxBuffer: 16 * 1024 * 1024 }, (error, stdout, stderr) => {
         code = error ? (typeof error.code === 'number' ? error.code : null) : 0;
         out = `${stdout}\n${stderr}`;
         done();
