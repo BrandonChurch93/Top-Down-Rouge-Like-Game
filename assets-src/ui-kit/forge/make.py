@@ -21,7 +21,13 @@ The windows are read from config/showcase.json `windows`; no size of the game is
 picture alone: which take a window is cut from and where its box lies in that take (`at`: the share of the take's
 spare width or height that is left before the box; 0.5 is the middle, 0 the top or the left), each a PICK of the
 kit's builder. The cuts are WebP (`quality`, `method`: of the file alone, a PICK, as the Title's cuts).
-trial.json holds the four as rows for the kit's trial of the painter (tests/world/kit/stills.mjs --trial).
+THE SMALL FORGE ART OF THE DETAIL CARD (the lead's kt110 (3): "ONE working take is allowed after the forges sheet,
+shown beside the detail card in two windows, bound nowhere and cut into no pack"): the carried layouts of Upgrades
+hold it as a stand-in on the detail card of two families (`CARD_AT`), and no drawing of the plan holds it. Its cut
+is one box of its take, of the stand-in's own shape and at the px the page draws the stand-in (read from the
+layout named in `CARDS`: the box of the stand-in times the family's px to a pt, src/data/ui/rules.json; a part of
+a px rounded up), so the page draws it once to once; the take holds more px than that and is reduced, never enlarged.
+trial.json holds the four, and the card's two, as rows for the kit's trial of the painter (tests/world/kit/stills.mjs --trial).
 Needs Pillow with WebP. Reads no clock and no random number.
 """
 import io, json, os, re, sys
@@ -60,6 +66,15 @@ CUTS = {
     'phoneSideways': {'take': 'forge_sideways_t2.png', 'at': (0.5, 0.5)},
 }
 NAMES = {'wide': 'wide', 'ipad': 'ipad', 'phoneUpright': 'upright', 'phoneSideways': 'sideways'}
+# The detail card's small forge art: its take, the stand-in's name in the carried layouts (the words before the px),
+# and of each family that holds it one carried layout that does (the stand-in's box is read there, never typed).
+CARD_TAKE = 'forge_card_t1.png'
+CARD_AT = 'PLACEHOLDER ART OWED: forge art'
+CARDS = {
+    'ipad': 'src/ui/layouts/upgrades/focus_row_buy_ipad.json',
+    'computer': 'src/ui/layouts/upgrades/focus_row_buy_computer_t125.json',
+}
+SHAPES = json.load(open(os.path.join(ROOT, 'src', 'data', 'ui', 'rules.json')))['shapes']
 
 
 def least(side):
@@ -88,14 +103,53 @@ def cut(window):
     return buf.getvalue(), asked, (x0, y0, bw, bh), max(w / asked[0], h / asked[1])
 
 
+def stand_in(layout):
+    """The px of the card's stand-in in a carried layout: its box times its family's px to a pt."""
+    doc = json.load(open(os.path.join(ROOT, layout)))
+    found = []
+
+    def walk(o):
+        if isinstance(o, list):
+            for x in o:
+                walk(x)
+        elif isinstance(o, dict):
+            if isinstance(o.get('name'), str) and o['name'].startswith(CARD_AT) and isinstance(o.get('box'), list):
+                found.append(o['box'])
+            for v in o.values():
+                walk(v)
+
+    walk(doc)
+    if len(found) != 1:
+        sys.exit(f'{layout}: the stand-in `{CARD_AT}` is looked for once and stands {len(found)} times')
+    by = SHAPES[doc['shape']]['px_per_pt']
+    return found[0][2] * by, found[0][3] * by
+
+
+def card(family):
+    """The card's cut of a family: its bytes, its size, the box of the take, and how many times the page draws it."""
+    w, h = stand_in(CARDS[family])
+    asked = (-int(-w // 1), -int(-h // 1))
+    take = Image.open(os.path.join(TAKES, CARD_TAKE)).convert('RGB')
+    tw, th = take.size
+    bw, bh = (tw, round(tw * h / w)) if tw * h <= th * w else (round(th * w / h), th)
+    if bw < asked[0] or bh < asked[1]:
+        sys.exit(f'{CARD_TAKE}: its box of the stand-in\'s shape is {bw} x {bh} px, fewer than the {asked[0]} x {asked[1]} px the page draws: no take is enlarged here')
+    x0, y0 = round((tw - bw) / 2), round((th - bh) / 2)
+    made = take.crop((x0, y0, x0 + bw, y0 + bh)).resize(asked, Image.LANCZOS)
+    buf = io.BytesIO()
+    made.save(buf, 'WEBP', quality=QUALITY, method=METHOD)
+    return buf.getvalue(), asked, (x0, y0, bw, bh), max(w / asked[0], h / asked[1])
+
+
 def main():
     check = '--check' in sys.argv
     wrong = 0
     parts = {}
     enlarged = {}
-    for window in CUTS:
-        data, size, box, times = cut(window)
-        name = f'art.forge.{NAMES[window]}'
+    jobs = [(f'art.forge.{NAMES[w]}', (lambda w=w: cut(w)), CUTS[w]['take'], f'{WINDOWS[w]["width"]} x {WINDOWS[w]["height"]} (the bar {BAR})') for w in CUTS]
+    jobs += [(f'art.forge_card.{f}', (lambda f=f: card(f)), CARD_TAKE, f'the stand-in of {CARDS[f]}') for f in CARDS]
+    for name, make, take_name, where in jobs:
+        data, size, box, times = make()
         path = os.path.join(HERE, name + '.webp')
         rel = os.path.relpath(path, ROOT)
         parts[name] = {'file': f'trial/{name}.webp', 'size': list(size), 'frame': {'x': 0, 'y': 0, 'w': size[0], 'h': size[1]}, 'kind': 'piece', 'status': 'not approved', 'from': rel}
@@ -106,8 +160,8 @@ def main():
             print(f'{"ok   " if same else "WRONG"} {rel}')
         else:
             open(path, 'wb').write(data)
-            print(f'{rel}: {size[0]} x {size[1]}, {len(data)} B; box {box[2]} x {box[3]} at ({box[0]}, {box[1]}) of {CUTS[window]["take"]}; the page draws it {times:.3f} times in {WINDOWS[window]["width"]} x {WINDOWS[window]["height"]} (the bar {BAR})')
-    trial = json.dumps({'note': 'The forge behind Upgrades, four cuts, WORKING PICTURES, NOT APPROVED: the rows of the kit\'s trial of the painter (tests/world/kit/stills.mjs --trial), by which the working sheet is made. Bound in no row of the kit and cut into no pack (the lead\'s kt110 and kt111 of Dec 12, 2026); the rows to come are art.forge.<family>, one a family, as art.ending.<family> stands. `times`: how many times the page enlarges the cut in its judged window (the most of across and down). No register of the game. Written by forge/make.py.', 'times': enlarged, 'parts': parts}, indent=2) + '\n'
+            print(f'{rel}: {size[0]} x {size[1]}, {len(data)} B; box {box[2]} x {box[3]} at ({box[0]}, {box[1]}) of {take_name}; the page draws it {times:.3f} times in {where}')
+    trial = json.dumps({'note': 'The forge behind Upgrades, four cuts, and the small forge art of its detail card, two cuts (art.forge_card.<family>), WORKING PICTURES, NOT APPROVED: the rows of the kit\'s trial of the painter (tests/world/kit/stills.mjs --trial), by which the working sheet is made. Bound in no row of the kit and cut into no pack (the lead\'s kt110 and kt111 of Dec 12, 2026); the rows to come are art.forge.<family>, one a family, as art.ending.<family> stands. `times`: how many times the page enlarges the cut in its judged window (the most of across and down). No register of the game. Written by forge/make.py.', 'times': enlarged, 'parts': parts}, indent=2) + '\n'
     tpath = os.path.join(HERE, 'trial.json')
     if check:
         same = os.path.exists(tpath) and open(tpath).read() == trial
