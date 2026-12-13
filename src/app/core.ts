@@ -702,6 +702,8 @@ export function createCore(options: CoreOptions): Core {
   // STAND-IN (src/app/standins/modules.ts): while the registry's cards are the stub, a hand opens by the app's own few lines.
   const modules = options.modules ?? ((): Modules => withStandInXp(buildModules()));
   const rules: FrameRules = frameRules(data, frameStallPauseS());
+  /** The same loop with no stall rule: a picture of any length runs the loop's capped steps (`frame`, row O3473). */
+  const steady: FrameRules = { ...rules, pauseOnStall: false };
   let win = options.window;
   let lay = layoutWindow(win);
   let sim: Sim | null = null;
@@ -3939,7 +3941,22 @@ export function createCore(options: CoreOptions): Core {
       // frame that opens a Pause counts nothing of it. PICK: the length is the hand's own guard, READ of the data:
       // its start value, never the player's row of the Settings (the lead's sa98: the deaf moment does not follow it).
       deaf.pictured(frameS, data.number('card_input_delay_s'));
-      const f = frame(carry, frameS, rules);
+      // NO CLIFF AT THE STALL LENGTH UNDER A MOMENT OF THE APP (row O3473; the lead's sp3 and sp4 of Dec 12, 2026:
+      // "while a hand, a chest's show or a prompt stands over the ride, a picture over the stall length runs the
+      // cap of steps ... NOTHING ELSE MOVES"; sp4 A: the hand's moment, the chest's show, the reveal of a change,
+      // the death moment and the rest after a window change, ONE RULE in ONE place; his pr273 of Dec 13, 2026,
+      // way (c), corrects the fifth: the rest after a window change "goes OUT of the row and stays wholly as
+      // built", one step and the Pause by the player's switch). THE RULE IS FOR THE FOUR. As built a stalled picture
+      // ran ONE step there (below: "its Pause is taken by one step"), where a picture just under the stall
+      // length ran the cap: on a seat that draws slower than the stall length the cards rose, the chest played
+      // and the knight lay several times as long. THE RULE: where no Pause and no lost controller's prompt
+      // stands, and a screen of the rules stands over the ride (`run.overlay`: a hand, a chest with its reveal,
+      // a prompt) or the death moment counts, a picture over the stall length is read by the loop with no stall
+      // rule: the capped steps, and nothing told.
+      // What a stall is for the sparing below stays the loop's own word of this picture (`asRuled.stalled`).
+      const moment = sim.state.run.pause === null && ui.controllerLost !== true && (sim.state.run.overlay !== null || (ui.deathMomentLeft ?? 0) > 0);
+      const asRuled = frame(carry, frameS, rules);
+      const f = asRuled.stalled && moment ? frame(carry, frameS, steady) : asRuled;
       carry = f.carry;
       // A stalled frame is a focus lost (game-plan/BALANCE-feel.md l.412; the contract's c453fd49): Pause by the
       // player's switch, and the checkpoint `pause`. The page out of sight is `away`'s, not this.
@@ -3973,7 +3990,7 @@ export function createCore(options: CoreOptions): Core {
       // Resume; its ride goes on at the pace the rules give a long frame.
       const under = standsUnder(sim.state) || ui.controllerLost === true;
       const spared = under || stoodUnder;
-      stoodUnder = under || (stoodUnder && f.stalled);
+      stoodUnder = under || (stoodUnder && asRuled.stalled);
       const told = f.stalled && !spared && focusLost();
       // A stalled frame runs no tick; its Pause is taken by one step so that the screen shows it.
       const ticks = f.stalled ? 1 : f.ticks;
