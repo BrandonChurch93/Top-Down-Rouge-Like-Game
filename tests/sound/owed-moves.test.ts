@@ -77,6 +77,8 @@ const BEAT_AT = PARTS.indexOf('beat');
 const LOW = 'at the rate: ';
 /** The name of the list of the lines keyed to every body. */
 const EVERY = 'any body';
+/** One made fault in, one fault told: the count of the red control of behind(). */
+const ONE_FAULT = 1;
 
 /**
  * THE RIDES' OWN MEASURES, none a number of the game: how long a ride lasts, in seconds; how far the far
@@ -278,6 +280,29 @@ const lists = once((): List[] => {
   return [...BODIES.map((body) => listOf(body, body, ridden.get(body)!)), listOf(EVERY, ANY, any)];
 });
 
+/** The words of the three ways a list is behind: this file's own. */
+const NO_LIST = 'no ridden body';
+const ASKED_NOW = 'is asked for now';
+const NOT_HELD = 'is no held line now';
+/** A name no list bears: the made name of the red control of behind(). */
+const NO_BODY = 'no body of the rosters';
+/** Where a list is behind the rides: a list of no ridden body, a listed line that is asked for, a listed line that is no line of its body. */
+function behind(owed: Readonly<Record<string, readonly string[]>>, all: readonly List[]): string[] {
+  const faults: string[] = [];
+  for (const [name, lines] of Object.entries(owed)) {
+    const list = all.find((one) => one.name === name);
+    if (!list) {
+      faults.push(`${name}: ${NO_LIST}. Remove its list from tests/sound/owed-moves.json.`);
+      continue;
+    }
+    for (const line of lines) {
+      if (list.silent.includes(line)) continue;
+      faults.push(`${name}: ${line} ${list.lines.includes(line) ? ASKED_NOW : NOT_HELD}. Remove it from tests/sound/owed-moves.json.`);
+    }
+  }
+  return faults;
+}
+
 const readOwed = (): Record<string, string[]> => (existsSync(OWED_FILE) ? (JSON.parse(readFileSync(OWED_FILE, 'utf8')) as { bodies: Record<string, string[]> }).bodies : {});
 
 describe('the bodies of the rosters that are no middle boss\'s, each ridden alone by a test of its own (the map\'s row O1556)', () => {
@@ -330,6 +355,31 @@ describe('the lines of an attack\'s beat of those bodies', () => {
 });
 
 describe('the lines of the rosters\' bodies that nothing asks for, as an owed list that only falls', () => {
+  // Floor reader 9's remark of Dec 12, 2026, 11:12:14 PM MT: the clause of the listed line that sounds "was shown
+  // red by no ride and has no control". Fed the list the rides make, not the file's: it says the same whether
+  // the file is behind or not.
+  it('red control: the list the rides make is behind in nothing, and made behind in each of three ways it is told of that one', () => {
+    const all = lists();
+    const made: Record<string, readonly string[]> = Object.fromEntries(all.filter((one) => one.silent.length > 0).map((one) => [one.name, one.silent]));
+    expect(behind(made, all)).toEqual([]);
+    const sounds = all.find((one) => one.lines.some((line) => !one.silent.includes(line)));
+    const other = all.find((one) => one !== sounds && one.lines.length > 0);
+    if (!sounds || !other) throw new Error('No list holds a line that a ride asks for, or there is one list alone: the control has nothing to make.');
+    const asked = sounds.lines.find((line) => !sounds.silent.includes(line))!;
+    const strange = other.lines[0]!;
+    const cases: readonly (readonly [string, string, string, string])[] = [
+      [sounds.name, asked, ASKED_NOW, asked],
+      [sounds.name, strange, NOT_HELD, strange],
+      [NO_BODY, asked, NO_LIST, NO_BODY],
+    ];
+    for (const [name, line, word, thing] of cases) {
+      const faults = behind({ ...made, [name]: [...(made[name] ?? []), line] }, all);
+      expect(faults.length, `${name}: ${line}: ${faults.join('; ')}`).toBe(ONE_FAULT);
+      expect(faults[0]).toContain(word);
+      expect(faults[0]).toContain(thing);
+    }
+  });
+
   if (process.env.SOUND_MOVES_WRITE) {
     it('writes tests/sound/owed-moves.json anew, and only lower', () => {
       const out: Record<string, string[]> = {};
@@ -354,19 +404,7 @@ describe('the lines of the rosters\' bodies that nothing asks for, as an owed li
   });
 
   it('no listed line sounds, and each is a line of its body: the list is lowered in the rev that brings the sender', () => {
-    const owed = readOwed();
-    const faults: string[] = [];
-    for (const [name, lines] of Object.entries(owed)) {
-      const list = lists().find((one) => one.name === name);
-      if (!list) {
-        faults.push(`${name}: no ridden body. Remove its list from tests/sound/owed-moves.json.`);
-        continue;
-      }
-      for (const line of lines) {
-        if (list.silent.includes(line)) continue;
-        faults.push(list.lines.includes(line) ? `${name}: ${line} is asked for now. Remove it from tests/sound/owed-moves.json.` : `${name}: ${line} is no held line now. Remove it from tests/sound/owed-moves.json.`);
-      }
-    }
+    const faults = behind(readOwed(), lists());
     expect(faults, `the owed list is behind (SOUND_MOVES_WRITE=1 lowers it):\n${faults.join('\n')}\n`).toEqual([]);
   });
 
