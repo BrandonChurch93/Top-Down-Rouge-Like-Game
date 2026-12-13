@@ -10,6 +10,7 @@ import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
 import { FAMILIES, TEXT_SIZES, calmOf, carried, laid, roomOf, said, sayings, storeOn, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
+import type { Carried } from './g2-kit';
 import * as road from '../../../src/ui/binders/store';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { OPENS } from '../../../src/ui/binders/g2/deeds';
@@ -21,14 +22,32 @@ vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 /** The planning's files: the build's own moments (BUILT in the name) are read apart, from where they are laid. */
 const FILES = carried('store').filter((f) => !f.moment.endsWith(BUILT));
 /**
- * The build's own moments as composed with no trouble. A form composed once more for the room under a notice of the
- * saves (row O3561, the sideways phone; its name is `roomedMoment`'s) is a moment's other room and no moment of its
- * own: it is asked by tests/ui/binders/store-column.test.ts, bound as the page binds it, and below where a file
- * with no preview is counted. The medallion's walk below asks the rooms too: nothing of it turns with the room.
+ * The build's own files (LAID), those composed with no trouble (CALM) and the rooms (ROOMS). A form composed once
+ * more for the room under a notice of the saves (row O3561, the sideways phone) is a moment's other room and no
+ * moment of its own: src/ui/binders/g2/banner-room.ts l.70-89, `roomedMoment` and `roomOfMoment` (the keeper's row
+ * O3331: "The room a moment's name says it was composed for"), and l.94-104 `roomUnderBanner` ("The file a screen
+ * is laid from under a trouble"), which src/app/game.ts l.1163 asks with the calm moment; tests/ui/binders/g2-kit.ts
+ * l.81-94 (`roomOf`, `calmOf`: "The calm moment a carried file is of"). So the page never asks a room by its own
+ * name. Below, LAID and HELD stand where they stood, the rooms in them, but in THREE asks that cannot hold of a
+ * room and are made of CALM and CALM_HELD: that a moment is laid in every window and at every Text size (a room is
+ * laid where the calm file leaves the banner no room); that every moment held is asked for by a state (a room's
+ * name is asked for by none: the page asks the calm one); and the count of the files with no preview (a room holds
+ * none where its calm file holds none). In their stead a room is asked to be the other room of ONE file in its
+ * window and Text size, to read as the account that file reads as, and to hold its preview where that file does.
+ * tests/ui/binders/store-column.test.ts asks the rooms bound as the page binds them.
  */
-const ALL_LAID = laid('store');
-const LAID = ALL_LAID.filter((f) => roomOf(f.moment) === null);
+const LAID = laid('store');
+const CALM = LAID.filter((f) => roomOf(f.moment) === null);
+const ROOMS = LAID.filter((f) => roomOf(f.moment) !== null);
+/** A moment's name less the mark of the build's own: a room's name holds its calm moment's so (`roomedMoment` ends a name once). */
+const stem = (moment: string): string => (moment.endsWith(BUILT) ? moment.slice([].length, -BUILT.length) : moment);
+/** The files a room is the other room of: the same moment, window and Text size, with no trouble. One, as asked below. */
+const calmFilesOf = (room: Carried): Carried[] => [...FILES, ...CALM].filter((f) => stem(f.moment) === calmOf(room.moment) && f.family === room.family && f.size === room.size);
+/** The rooms whose preview is not where their calm file's is: a room holds no preview only where its calm file holds none. */
+const previewsApart = (rooms: readonly Carried[]): string[] => rooms.filter((room) => calmFilesOf(room).some((calm) => road.previewOn(room.file.elements) !== road.previewOn(calm.file.elements))).map((room) => room.name);
+/** The moments the screen holds of the build's own, the rooms' among them, as before the rooms were laid; and those with no trouble. */
 const HELD = [...new Set(LAID.map((f) => f.moment))];
+const CALM_HELD = [...new Set(CALM.map((f) => f.moment))];
 const MOMENTS = [...new Set(FILES.map((f) => f.moment))];
 const KEY = 'menu.store.';
 const GROUP = 'Store and Outfitter / ';
@@ -46,7 +65,7 @@ const fileOf = (moment: string, family: string = FAMILIES[0], size: string = TEX
 describe('the binder of the Store', () => {
   it('the thing picked stands in its medallion: a whole picture of an item that is an element of its own, in no panel, is told to the painter by the item\'s file, in every file as bound', () => {
     let places = [].length;
-    for (const of of ALL_LAID) {
+    for (const of of LAID) {
       const alone = shown(of.file, viewOn(of.file.elements)).filter((el) => el.hidden !== true && artOn(el) !== null);
       expect(artsTold(of.file, alone), of.name).toEqual(alone.map(artOn));
       places += alone.length;
@@ -179,17 +198,38 @@ describe('the binder of the Store', () => {
   });
 
   it('on the other tabs a thing without BUY takes the build\'s moment of its form (not approved) where the screen holds it, and its foot says why', () => {
-    expect(HELD.length).toBeGreaterThan([].length);
-    for (const moment of HELD) {
+    expect(CALM_HELD.length).toBeGreaterThan([].length);
+    for (const moment of CALM_HELD) {
       expect(moment.endsWith(BUILT), moment).toBe(true);
       expect(MOMENTS, moment).not.toContain(moment);
       for (const family of FAMILIES) for (const size of TEXT_SIZES) expect(LAID.some((f) => f.moment === moment && f.family === family && f.size === size), `${moment} ${family} ${size}`).toBe(true);
     }
+    // A room is named as the build's own, is unknown to the planning, and is the other room of ONE file.
+    expect(ROOMS.length).toBeGreaterThan([].length);
+    for (const room of ROOMS) {
+      expect(room.moment.endsWith(BUILT), room.name).toBe(true);
+      expect(MOMENTS, room.name).not.toContain(room.moment);
+      expect(calmFilesOf(room).map((f) => f.name), room.name).toHaveLength([room].length);
+    }
+    // The teeth of the two asks made of a room in the stead of the two that cannot hold of it, by made cases: a room
+    // of a window that no file is of has no calm file; and the reading tells accounts apart, some room reading another
+    // account than the first room's calm file reads.
+    const [first] = ROOMS;
+    expect(calmFilesOf({ ...first!, family: BUILT })).toEqual([]);
+    const read = JSON.stringify(viewOn(calmFilesOf(first!)[[].length]!.file.elements));
+    expect(ROOMS.some((room) => JSON.stringify(viewOn(room.file.elements)) !== read)).toBe(true);
     // Each laid file is the binder's showing of the account read off it, and that account asks for it.
-    for (const { name, moment, file } of LAID) {
+    for (const of of LAID) {
+      const { name, moment, file } = of;
       const view = viewOn(file.elements);
-      expect(ownOf(view), name).toBe(moment);
-      expect(momentOf(view, HELD), name).toBe(moment);
+      if (roomOf(moment) === null) {
+        expect(ownOf(view), name).toBe(moment);
+        expect(momentOf(view, HELD), name).toBe(moment);
+      } else {
+        // A room reads as the account its calm file reads as: what that file is asked of its moment holds of the room.
+        const [calm] = calmFilesOf(of);
+        expect(view, name).toEqual(viewOn(calm!.file.elements));
+      }
       expect(MOMENTS, name).toContain(momentOf(view));
       const out = shown(file, view);
       expect(sayings(uncontrolled(out)), name).toEqual(sayings(file.elements));
@@ -224,7 +264,7 @@ describe('the binder of the Store', () => {
           expect(momentOf(view, HELD.filter((m) => m !== own)), at).toBe(momentOf(view));
           asked.add(own);
           const picked = pickedOf(view)!;
-          for (const { name, file } of LAID.filter((f) => f.moment === own)) {
+          for (const { name, file } of LAID.filter((f) => f.moment === own || (roomOf(f.moment) !== null && calmFilesOf(f).some((calm) => calm.moment === own)))) {
             const out = shown(file, view);
             const texts = live(out).map(said);
             const buy = buyOn(out), sells = form === 'short';
@@ -244,7 +284,7 @@ describe('the binder of the Store', () => {
       }
     }
     // No moment is laid that no state asks for.
-    expect([...asked].sort()).toEqual([...HELD].sort());
+    expect([...asked].sort()).toEqual([...CALM_HELD].sort());
     // A thing with BUY alive, and every thing of the lands' tab, asks for none of them.
     for (const { name, file } of FILES) { const view = viewOn(file.elements); if (ownOf(view) === null) expect(momentOf(view, HELD), name).toBe(momentOf(view)); }
   });
@@ -398,13 +438,15 @@ describe('where the Store previews a thing', () => {
       if (where === null) { expect(name.includes(BUILT), name).toBe(true); expect(named(file.elements, 'why no action 2'), name).not.toBeNull(); }
       else expect(where, name).toBe(places.find((p) => p.tab === road.tabOn(file.elements))!.where);
     }
-    expect(LAID.filter((f) => road.previewOn(f.file.elements) === null).map((f) => `${f.family}${f.size}`)).toEqual([`${FAMILIES.at(-1)}${TEXT_SIZES.at(-1)}`]);
-    // A room under a notice holds no preview only where its calm file holds none: the same moment, window and Text size.
-    // (A room's name holds its calm moment's less the mark of the build's own, `roomedMoment`: both are read so.)
-    const stem = (moment: string): string => { const calm = calmOf(moment); return calm.endsWith(BUILT) ? calm.slice([].length, -BUILT.length) : calm; };
-    const bare = (list: typeof files): string[] => [...new Set(list.filter((f) => road.previewOn(f.file.elements) === null).map((f) => `${stem(f.moment)} ${f.family}${f.size}`))];
-    expect(bare(files)).toEqual(bare(files.filter((f) => roomOf(f.moment) === null)));
-    expect(bare(files)).toHaveLength([files].length);
+    expect(CALM.filter((f) => road.previewOn(f.file.elements) === null).map((f) => `${f.family}${f.size}`)).toEqual([`${FAMILIES.at(-1)}${TEXT_SIZES.at(-1)}`]);
+    // A room under a notice holds its preview where its calm file holds it, and none only where that file holds none.
+    expect(previewsApart(ROOMS)).toEqual([]);
+    // The tooth of that ask, a made case: a room that holds a preview, the preview's pieces taken out of it, is told.
+    const whole = ROOMS.find((room) => road.previewOn(room.file.elements) !== null)!;
+    const less = (els: LayoutElement[]): LayoutElement[] => els.filter((el) => road.previewOn([{ ...el, children: [] }]) === null).map((el) => (el.children === undefined ? el : { ...el, children: less(el.children) }));
+    const made: Carried = { ...whole, file: { ...whole.file, elements: less(whole.file.elements) } };
+    expect(road.previewOn(made.file.elements)).toBeNull();
+    expect(previewsApart([made])).toEqual([made.name]);
     // Every tab is composed, so no place above is unproven.
     expect([...new Set(files.map((f) => road.tabOn(f.file.elements)))].sort()).toEqual([...road.TABS].sort());
   });
