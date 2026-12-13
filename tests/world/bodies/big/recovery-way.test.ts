@@ -46,8 +46,9 @@ const travels = (a: BigAttack): boolean => (a as BigAttack & { readonly travels?
 
 /** Each body, and the cards of it whose strike travels (by the card's first name). */
 const BODIES: [string, BigBody, string[]][] = [
-  ['the Giant Hellhound', flankerGiantBody(GIANT_HELLHOUND_PART), ['pounce']],
-  ['the Giant Gargoyle Hound', flankerGiantBody(), ['cutin']],
+  // a Flanker holds both cards, and both move him
+  ['the Giant Hellhound', flankerGiantBody(GIANT_HELLHOUND_PART), ['cutin', 'pounce']],
+  ['the Giant Gargoyle Hound', flankerGiantBody(), ['cutin', 'pounce']],
   ['the Giant Battering Rammer', chargerGiantBody(), ['ram']],
   // his Charge travels, but a Breaker in a recovery turns to face the rider (src/sim/boss/index.ts, `earns`): his
   // aim there is not the Charge's lane, and a tilt that followed the rider would sway. He says none.
