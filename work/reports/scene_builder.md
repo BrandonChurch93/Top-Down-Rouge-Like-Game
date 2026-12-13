@@ -5,6 +5,13 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## TWO STALE WORDS SET RIGHT (owed since Dec 12; written Sunday Dec 13, 2026, 1:07 AM MT by the machine's clock)
+
+- src/scenes/level/lord-props.ts l.16 said of the Queen's false figures "NOT DONE: the figures are not drawn by the scene". They are listed (src/scenes/level/model.ts, list, THE FALSE FIGURES OF A LORD; row-figures.ts, lordFiguresOf; row O760). The comment says so now: 2 lines in, 1 out. No line of code moved.
+- tests/scenes/level/helper-ride.test.ts l.3 named the tool dev/helper-ride.mjs; the folder holds helper-ride-page.mjs (MEASURED: a listing of src/scenes/level/dev/). 1 line in, 1 out, a comment.
+- MEASURED: tests/scenes/level/helper-ride.test.ts alone, 3 passed. NOT RUN: all else. MANIFEST, rides, pictures: none moved (two comments). PICKS: none. A player sees nothing.
+
+
 ## O2899: THE DEV TOOLS OF THE SCENE NAME THE MAIN BY HAND (the keeper's row O2899; written Sunday Dec 13, 2026, 1:05 AM MT by the machine's clock)
 
 - WHAT WAS WRONG: three tools of src/scenes/level/dev/ asked git for the name `origin/main` to say in their pictures' names and facts which main the tree stands on: aim-stills.mjs, ground-textures.mjs (both with no way to name it by hand) and line-wall.mjs (where no `--main` was given). A clone that fetches no branch name holds a stale `origin/main` (the words of eight other tools at their `--main`), so the name they wrote was not the main the tree stands on.
