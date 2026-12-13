@@ -198,8 +198,13 @@ const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid:
   // MEASURED: which of the lines that moved between the two trees lays it otherwise (src/world/bodies/big/big.ts,
   // layered.ts and way.ts, the giants painter's; src/world/bodies/dev/dev.ts and still.mjs, the judge's page). The
   // measure that parts it is named in work/reports/bodies_builder.md (Dec 12, 2026) and rides on the lead's word.
+  // ON THE SHEETS BUILDER'S PACKED HEAD 389f0fad (the giants painter's O3439 packed over the join 417b9af9; the
+  // judge's one run of Dec 12, 2026, 10:34 to 11:03 PM MT, on his seat by this painter's leave) the sideways phone's
+  // figure is 1.98 where it stood at 1.95: the same place (1001, 444), the same solid, the same still; the upright
+  // phone's row and every other row stand to the digit. MEASURED by that run's record; this painter has not run the
+  // judge on that tree. NOT MEASURED: which line of O3439 moved it. Both rows stay under the gate and stay OPEN (O3363).
   { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.88', px: [312, 1133], solid: 'small 5', still: 'over-small' },
-  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneSideways', p10: '1.95', px: [1001, 444], solid: 'small 5', still: 'over-small' },
+  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneSideways', p10: '1.98', px: [1001, 444], solid: 'small 5', still: 'over-small' },
 ];
 const NAMED_TOUCHING: string[] = NAMED_TOUCHING_AT.map((n) => n.at);
 const judge = (existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : null) as Judge | null;
