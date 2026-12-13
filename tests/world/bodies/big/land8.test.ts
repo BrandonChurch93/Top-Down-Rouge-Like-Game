@@ -152,7 +152,8 @@ describe('land 8\'s three giants are the bodies of the data, on the rules\' kit 
 describe('the opening painted breathing in and breathing out', () => {
   for (const body of [acolyte, wheel, lancer]) {
     it(`shows the breath in while the code draws the ${body.id} taller and the breath out while it sinks, half a breath each`, () => {
-      expect(clipsOf(body)['open']).toBe(2);
+      // no count of the opening's keys is typed (O3752): the code names `open-1` and `open-2` and no other (big.ts, the state
+      // `open`), the second where a body holds more than one; a part with a third key fails this file's last clause
       expect(body.clips.openKeys).toBe(clipsOf(body)['open']);
       const poses = Array.from({ length: UNTIL }, (_, now) => bigPoseAt(body.clips, at({ state: 'opening', until: LONG }), now));
       expect(new Set(poses.map((p) => p.frame))).toEqual(new Set(['open-1', 'open-2']));
@@ -180,7 +181,7 @@ describe('the opening painted breathing in and breathing out', () => {
   }
 
   it('red control: a body painted with one opening key holds it, and a body told it has one shows one', () => {
-    expect(clipsOf(rammer)['open']).toBe(1);
+    // no count is typed (O3752): a body that held a second key would show it in the line below, as the three of the clause above do
     expect(new Set(Array.from({ length: UNTIL }, (_, now) => bigPoseAt(rammer.clips, at({ state: 'opening', until: LONG }), now).frame))).toEqual(new Set(['open-1']));
     expect(new Set(Array.from({ length: UNTIL }, (_, now) => bigPoseAt({ ...lancer.clips, openKeys: undefined }, at({ state: 'opening', until: LONG }), now).frame))).toEqual(new Set(['open-1']));
   });

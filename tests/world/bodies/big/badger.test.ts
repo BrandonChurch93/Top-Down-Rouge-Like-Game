@@ -197,25 +197,26 @@ describe('the stands: Hold Still and a blast of his own', () => {
     }
   });
 
-  it('hunts for a rider he has lost under a word of its own: he listens, sniffs left, sniffs right, and the fuse is a stub on the tick the keg drops', () => {
+  it('hunts for a rider he has lost under a word of its own: every key of the hunt in its order, each as long as the others, the last one held as the keg drops', () => {
     const c = clips.own!.lost!;
     // the rules' own length of it: lost a gap after a throw, the keg dropped when that throw's ring has burst
     const hunt = ticksOf(kit.lob.tellS) + Math.max(1, ticksOf(kit.lob.strikeS)) - gap;
     expect(hunt).toBeGreaterThanOrEqual(keys.hunt!);
     expect(c.prefix).toBe('hunt');
     expect(c.clip.ticks).toBe(hunt);
-    expect(keys.hunt).toBe(3);
+    // no count of the hunt's keys is typed (O3752): the card orders the poses of Hold Still in a line of its own (LA1-borderland-keep.md
+    // l.97) that the data does not carry; the keys are the part's, read by `named`
     const m = at({ state: 'lost', card: 'Bo1', stateSince: T0, until: T0 + hunt });
     expect(shown(m, T0, T0 + hunt)).toEqual(named('hunt'));
     // evenly, and no key shorter than the others by more than a tick
     const stood = named('hunt').map((f) => Array.from({ length: hunt }, (_, k) => pose(m, T0 + k).frame).filter((x) => x === f).length);
     expect(Math.max(...stood) - Math.min(...stood)).toBeLessThanOrEqual(1);
-    expect(pose(m, T0 + hunt - 1).frame).toBe('hunt-3');
+    expect(pose(m, T0 + hunt - 1).frame).toBe(named('hunt').at(-1));
     // a longer hunt (the first loop's longer tell) holds the first key for the more and ends the same
     const long = at({ state: 'lost', card: 'Bo1', stateSince: T0, until: T0 + hunt + times.extraTell });
     expect(shown(long, T0, T0 + hunt + times.extraTell)).toEqual(named('hunt'));
     expect(pose(long, T0 + times.extraTell).frame).toBe('hunt-1');
-    expect(pose(long, T0 + hunt + times.extraTell - 1).frame).toBe('hunt-3');
+    expect(pose(long, T0 + hunt + times.extraTell - 1).frame).toBe(named('hunt').at(-1));
     // by the tick it ends alone: the tick it began moves nothing
     for (let k = 0; k < hunt; k++) expect(pose({ ...m, stateSince: T0 - 7 }, T0 + k).frame).toBe(pose(m, T0 + k).frame);
   });

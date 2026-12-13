@@ -138,7 +138,8 @@ describe('land 5\'s three giants are the bodies of the data, on the rules\' kit 
 describe('the opening painted breathing in and breathing out', () => {
   for (const body of [draugr, stalker, ram]) {
     it(`shows the breath in while the code draws the ${body.id} taller and the breath out while it sinks, half a breath each`, () => {
-      expect(clipsOf(body)['open']).toBe(2);
+      // no count of the opening's keys is typed (O3752): the code names `open-1` and `open-2` and no other (big.ts, the state
+      // `open`), the second where a body holds more than one; a part with a third key fails this file's last clause
       expect(body.clips.openKeys).toBe(clipsOf(body)['open']);
       const poses = Array.from({ length: UNTIL }, (_, now) => bigPoseAt(body.clips, at({ state: 'opening', until: LONG }), now));
       expect(new Set(poses.map((p) => p.frame))).toEqual(new Set(['open-1', 'open-2']));
@@ -166,7 +167,7 @@ describe('the opening painted breathing in and breathing out', () => {
   }
 
   it('red control: a body painted with one opening key holds it, and a body told it has one shows one', () => {
-    expect(clipsOf(rammer)['open']).toBe(1);
+    // no count is typed (O3752): a body that held a second key would show it in the line below, as the three of the clause above do
     expect(new Set(Array.from({ length: UNTIL }, (_, now) => bigPoseAt(rammer.clips, at({ state: 'opening', until: LONG }), now).frame))).toEqual(new Set(['open-1']));
     expect(new Set(Array.from({ length: UNTIL }, (_, now) => bigPoseAt({ ...ram.clips, openKeys: undefined }, at({ state: 'opening', until: LONG }), now).frame))).toEqual(new Set(['open-1']));
   });
@@ -179,10 +180,11 @@ describe('the Giant Snow Stalker\'s Pounce Chain', () => {
   // the card, LA5-frostpeak-pass.md l.195: the strike's poses are "2 per pounce", the travel and then the impact
   const LUNGE = ['pounce-travel-1', 'pounce-strike-1'];
 
-  it('paints one travel key and one impact, used in every lane, and a landing key of its own', () => {
-    expect(keys['pounce-strike']).toBe(1);
-    expect(keys['pounce-travel']).toBe(1);
-    expect(keys['pounce-crouch']).toBe(1);
+  it('paints fewer impacts than the card has lanes: one run of frames serves every lane, with a start for the impact and for each travel key', () => {
+    // no count of a key is typed (O3752): a second travel key would stand in a lunge of the next clause, and with none the part
+    // has no run of frames of its own (the line of `strikeFrames`); a second landing key would never be shown (this file's last
+    // clause), and with none the crouch shows a key of another clip (the crouch's clause)
+    // nor of the impact: with as many as the card has lanes, or with a run of frames more than one, a line below is red
     expect(g.pounce.lanes).toBeGreaterThan(keys['pounce-strike']!);
     expect(pounce.strikeFrames!.length).toBe(1);
     expect(pounce.strike.starts.length).toBe(1 + keys['pounce-travel']!);
