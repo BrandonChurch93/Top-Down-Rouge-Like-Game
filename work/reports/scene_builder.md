@@ -5,6 +5,61 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O2797: A STAMP OF THE FIRE TRAIL SAYS ITS JOINED ENDS AND ITS NUMBER IN ITS RUN (the keeper's row O2797; the effects painter's ask of Dec 13, 4:50 AM MT; the lead's ruling scene239 of 5:15 AM MT; written Sunday Dec 13, 6:29 AM MT)
+
+- THE LACK: a stamp of the Fire trail (the look `mutation_fire`, the shape `capsule`) said nothing of its neighbours, so a painter could not tell which end of a stamp meets the next, nor which stamp of its run it is.
+- THE RULING (scene239): two optional words on the item, `joined` (none, near, far, both; near is the end toward the stamp laid before it) and `nth` (from 0 at the first stamp of an unbroken run; a stop begins a new run at 0); given by the scene from what the rules show; no rule turns; absent on every item that is no stamp; `nth` does not change while its stamp lives; `joined` says what stands at the step of the picture. src/contracts/world.ts is the lead's file, lent by his yes by path for these two words alone.
+- THE CURE, three files (115 lines in, 3 out):
+  - src/contracts/world.ts (28 in, 0 out; file id 0429c26dbb4c766569a44184c616cc905bb2bb63 to 18003e723162610bf93ab9aaede9ceda266bdf78): `joined` and `nth` at the end of the item, each under a doc comment that names the row, the ask, the ruling, its reader and its undo.
+  - src/scenes/level/kinds.ts (25 in, 1 out; 57329e269cae3c70327b4ba3bb842faf38c382d3 to de0e951114249bc3566091bbc81716d94c405df5): DrawItem.joined and DrawItem.nth, the type TrailJoin, the two words in the blank item, TRAIL_STAMP and isTrailStamp.
+  - src/scenes/level/model.ts (62 in, 2 out; 1fa76b18105f21fadd3f6aa284a62967d96f5c40 to 7939d231a11a138391cc7882abe68a94ad078382): countStamp (l.781) counts a stamp once, on the tick the scene first sees it (called at l.2295): one more than the stamp that ends where it begins, else 0; stampWords (l.804) says the number and the ends on each listing (called at l.5956 and l.6016): an end is joined where its neighbour was listed by the rules on the picture's tick.
+- PICKS, each marked at its line with its undo:
+  - model.ts l.777: a later stamp that begins where it ends, or that begins on no stamp's end, begins a run at 0 (the ruling names neither case; the rules lay neither while the knight travels). To undo: the line of the return in countStamp, and the test of the two places in its loop.
+  - model.ts l.800: a stamp the scene lists a short time after its end (SHAPE_KEPT_S) keeps its number and says its ends by the same word, and it is no neighbour that stands (the ruling says nothing of it). To undo: the call in the loop of the kept shapes (l.6016).
+- THE TEST, tests/scenes/level/trail-joined-nth.test.ts (NEW, 264 lines, seven tests, expects on 26 lines; file id 277186bd28940b6d56974b1f4f2fdc2aedf9cbfa; its path stands in the sparse lines of the second tree, the 167th, laid by tree2-more16.sh on K1's yes of 5:55:26 AM MT). T1 an unbroken run; T2 a stop; T3 the oldest stamp runs out; T4 every tick of a ride with a stop in it; T5 and T7 by a made list; T6 the contract's two words.
+- NOT HELD, said in the test's header (l.24): a scene told only some of the ticks; a trail of another weapon (the rules lay none).
+- MEASURED, each ride ONE, alone, niced, on the second tree at 46f68ae143be044b473dd543b8e47062efe557d9:
+  - RED FIRST, the test laid, the cure not: ended 6:06:11 AM MT, 10 s, exit 1, low 2007 MB: 7 failed of 7; first red T1 l.169, T2 l.180, T3 l.193, T4 l.201, T5 l.226, T6 l.240, T7 l.259, as looked for.
+  - THE CURE laid: ended 6:06:44 AM MT, 11 s, 7 of 7, low 2003 MB.
+  - THE NARROW TYPES, /tmp/o2797/types13.sh (floor reader 2's GO of 6:07:14 AM MT), once: 6:08:10 to 6:08:18 AM MT, 1 fault, in the control, elsewhere 0; 1395 files read.
+  - 28 CONTROLS, the count named to floor reader 2 and by him to K1 before the first (K1's yes 6:10:34 AM MT), ONE turn each, 19 of the cure (14 of model.ts, 2 of kinds.ts, 3 of world.ts) and 9 of the test, 6:11:05 to 6:17:54 AM MT (the ends), 10 or 11 s each, lows 1998 to 2007 MB, the four files back at their ids after each. 28 of 28 as looked for; the reds, by the plan written before:
+    - A (model l.788: a later stamp takes the number of the one before it, not one more): T1 l.171, T2 l.180, T3 l.193, T4 l.201, T5 l.226, T6 green, T7 l.259.
+    - B (model l.784: a stamp that begins where it ends is looked up as every other): T1 green, T2 green, T3 green, T4 green, T5 green, T6 green, T7 l.259.
+    - C (model l.786: a shape that is no stamp may be the one before a stamp): T1 green, T2 green, T3 green, T4 green, T5 l.226, T6 green, T7 green.
+    - D (model l.787: the two places are not compared, the newest stamp is the one before): T1 green, T2 green, T3 green, T4 green, T5 green, T6 green, T7 l.259.
+    - E (model l.789: the stamp before is not kept): T1 l.171, T2 l.180, T3 l.193, T4 l.201, T5 l.226, T6 green, T7 l.259.
+    - F (model l.792: the stamp after is not kept): T1 l.171, T2 l.180, T3 l.193, T4 l.201, T5 l.226, T6 green, T7 l.259.
+    - G (model l.809: the near end stays joined to a stamp that has left the rules' list): T1 green, T2 green, T3 l.193, T4 l.201, T5 green, T6 green, T7 green.
+    - H (model l.810: the far end stays joined to a stamp that has left the rules' list): T1 green, T2 green, T3 green, T4 green, T5 green, T6 green, T7 l.261.
+    - J (model l.812: a stamp joined at both ends says near): T1 l.173, T2 green, T3 l.194, T4 l.201, T5 l.226, T6 green, T7 green.
+    - K (model l.2295: a stamp is counted anew on every tick): T1 green, T2 green, T3 green, T4 l.201, T5 green, T6 green, T7 green.
+    - M (kinds l.2201: a capsule of any look is a stamp): T1 green, T2 green, T3 green, T4 green, T5 l.224, T6 green, T7 green.
+    - N (model l.806: a shape that is no stamp says a number and no joined): T1 green, T2 green, T3 green, T4 green, T5 l.225, T6 green, T7 green.
+    - O (kinds l.2201: every shape of the trail's look is a stamp): T1 green, T2 green, T3 green, T4 green, T5 l.224, T6 green, T7 green.
+    - P (model l.3993: an item made anew keeps the two words of the item before it): T1 green, T2 green, T3 green, T4 green, T5 l.232, T6 green, T7 green.
+    - R (model l.5956: a stamp of the rules' list says no word): T1 l.169, T2 l.180, T3 l.193, T4 l.201, T5 l.226, T6 green, T7 l.259.
+    - S (model l.6016: a stamp listed after its end says no word): T1 green, T2 green, T3 l.196, T4 green, T5 green, T6 green, T7 l.262.
+    - T (world l.1252: the word joined has three values): T1 green, T2 green, T3 green, T4 green, T5 green, T6 l.240, T7 green.
+    - U (world l.1263: the word nth without the undefined beside it): T1 green, T2 green, T3 green, T4 green, T5 green, T6 l.240, T7 green.
+    - V (world l.1251: an empty line between the sentence and the word joined): T1 green, T2 green, T3 green, T4 green, T5 green, T6 l.243, T7 green.
+    - X1 (test l.245: another ruling's name looked for): T1 green, T2 green, T3 green, T4 green, T5 green, T6 l.245, T7 green.
+    - X2 (test l.246: another word for the undo looked for): T1 green, T2 green, T3 green, T4 green, T5 green, T6 l.246, T7 green.
+    - X3 (test l.179: the knight rides on where he stood, until a stamp is laid): T1 green, T2 l.179, T3 green, T4 green, T5 green, T6 green, T7 green.
+    - X4 (test l.191: the second stamp looked for as the one that ran out): T1 green, T2 green, T3 l.191, T4 green, T5 green, T6 green, T7 green.
+    - X5 (test l.208: three runs looked for): T1 green, T2 green, T3 green, T4 l.208, T5 green, T6 green, T7 green.
+    - X6 (test l.209: two stamps looked for in the first run): T1 green, T2 green, T3 green, T4 l.209, T5 green, T6 green, T7 green.
+    - X7 (test l.223: one made shape looked for among the others): T1 green, T2 green, T3 green, T4 green, T5 l.223, T6 green, T7 green.
+    - X8 (test l.184: the second stamp of the second run looked for as its third): T1 green, T2 l.184, T3 green, T4 green, T5 green, T6 green, T7 green.
+    - X9 (test l.182: the first stamp after the stop looked for as a second): T1 green, T2 l.182, T3 green, T4 green, T5 green, T6 green, T7 green.
+  - Each of the 26 lines with an expect is the first red of at least one control.
+  - MY NEIGHBOURS after the cure (floor reader 2's GO of 6:21:05 AM MT on K1's yes), eleven, each once, alone, 6:22:13 to 6:24:55 AM MT (the ends), lows 1998 to 2020 MB, no tracked file moved. TEN GREEN as counted, 43 tests: tests/scenes/level/ rune-stones 6, weapon-shapes 7, stone-spent-kept 5, stone-under-knight 3, under-knight-shapes 3, shot-over-shapes 3, starter-wind-up 6, stone-newborn-from-knight 3, fight-grounds 2, held-ticks 5.
+  - THE ELEVENTH, tests/sim/contract/world-held.test.ts: its first ride (ended 6:24:55 AM MT) 1 failed and 4 passed of 5, a STOP told to K1, floor reader 2 and the lead at 6:25 AM MT: at l.123 through its read at l.50, ENOENT, kit/addenda/025-the-thaw-and-two-rules-for-a-mark.md, a file tracked at the head and not in the second tree (outside its 167 sparse lines): the bed's red, not the cure's; K1 names that ride void for that one test. Nothing cured. On K1's yes of 6:28:18 AM MT for the text (/tmp/o2797/tree2-more17.sh), once, 6:28:23 to 6:28:34 AM MT: ONE sparse line more for that one file (168 lines, md5 72dae469b52be71d7e4385ee7bf307e1), laid by git under the flag, its id 8b1d07c830e9126d5b5b91793ecd5dcb9930523e as the tree's, the status the same six lines before and after. Then world-held once more, alone: ended 6:28:59 AM MT, 6 s, 5 of 5, low 2020 MB.
+- SLIPS: (1) Dec 13, 5:26 AM MT: a git grep of mine on the head named src AND tests (my own rule: src alone). (2) A time typed unread in my journal, mended 5:48 AM MT. (3) The line of scene241 at this record's foot lay uncommitted in the tree through the rides; it lands with this head. (4) types13.sh failed on my own check at its first writing; the text ridden is the one of md5 9948f51f6d6142c1171cd543403b04cc. (5) I named "111 lines in" to floor reader 2; the count is 115 in, 3 out, said to him at 6:06 AM MT. (6) 5:55 AM MT: the words I keep out of my own command lines stood in a pgrep of mine, said to K1.
+- MANIFEST and the stored rides: NOT MOVED, STATED: no rule, no data and no ride is touched (the staged list: the three files, the new test, this record). THE STORED PICTURES: UNKNOWN whether one moves (no still on my seat); no painter reads the words yet, so none is looked for to move; a MOVER by the lead's word (scene239 (5)), a round after the tenth.
+- NOT RUN: the whole test list, the pipeline, the type check of the project, any still, the other tests of tests/scenes/level beyond those named, tests/world, tests/ui.
+- OWED BY OTHERS: the effects painter reads the two words in his own head, after this one lies (scene239 (4)).
+- WHAT A PLAYER SEES: nothing yet. The Fire trail is drawn as before until its painter reads the words; then its stamps can be drawn as one unbroken line with two ends, and a pattern can run along it.
+
 ## O2876: A NEWBORN RUNE STONE COMES FROM THE KNIGHT'S PLACE (the keeper's row O2876; the effects painter's ask of Dec 13, 4:45 AM MT; the weapons builder's word of 4:42 AM MT; written Sunday Dec 13, 2026, 5:20 AM MT by the machine's clock)
 
 - THE FAULT: the scene knew no place before for a shape it sees for the first time, so the pictures of a stone's first tick all stood one step off the knight and the stone said no step (`angle` 0, `size2` 0). The rules need no change (the weapons builder): on the tick the wind-up ends the stone is made at the knight's place and flies its first step in that tick; its `from` names that tick and its `sinceTurn` is that step.
@@ -10859,3 +10914,4 @@ and `attackBeat`.
 The shake slider's setter; a word for "this hazard is a warning"; the ring's gap as named fields; a boss's
 entry marks; a weapon's swing; the tick a tell starts; an enemy's facing; the sizes of ground things; `pos`
 on eliteWithdrawn; the ring's would-be spot through the warning (J, same field, coming).
+- Dec 13, 5:42 AM MT, scene241: the step at the fall of my turn of 5:40 AM was row O2797, the scratch folder /tmp/o2797 (cure.py, cure.diff, the test text, check), the act WRITING: the texts for floor reader 2 before anything is laid. Nothing laid in the tree, nothing ridden, nothing mailed. Which line I was writing I cannot read back.

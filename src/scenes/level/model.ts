@@ -65,6 +65,7 @@ import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, must
 import { NO_FADES, PatchFades } from './patch-fades';
 import { arenaBandL } from './kinds';
 import { isSpentStone, stoneSpentTicks } from './kinds';
+import { isTrailStamp } from './kinds';
 import { TELL_OVER_ITS_MAKER, isTellUnderItsMaker } from './kinds';
 import { reachesBand } from './wall-solids';
 import type { WallSolid } from './wall-solids';
@@ -764,6 +765,51 @@ export class SceneModel {
   /** True for a shape of the rules that is a box of a sweep, where the row lists the light in its place. */
   private isSweptBox(id: number): boolean {
     return this.wingLit() && this.wing.swept.has(id);
+  }
+  /**
+   * A STAMP OF A TRAIL IS COUNTED ONCE, ON THE TICK THE SCENE FIRST SEES IT (row O2797; the lead's ruling
+   * scene239 (2) and (3) (c): "counted from 0 at the first stamp of an unbroken run; a stop begins a new run
+   * at 0"; it "does not change while its stamp lives"). From the shapes alone (src/sim/weapons/mutation.ts,
+   * fire): the first stamp of a run begins where it ends; every later one begins, to the number, where the
+   * stamp before it ended. The stamp before it is the newest stamp the scene holds that ends there; this
+   * one is its `after` and that one this one's `before`. The rules count a shape's id on and give none
+   * twice (src/sim/weapons/frame.ts, writeShapes), so an id kept here names that stamp or none.
+   * PICK (the ruling names no case of a later stamp that begins where it ends, nor of one that begins on no
+   * stamp's end; the rules lay neither while the knight travels): each begins a run. To undo: the line of the
+   * return below, and the test of the two places in the loop.
+   */
+  private countStamp(id: number, stamp: SeenShape): void {
+    const it = stamp.item;
+    stamp.nth = 0;
+    if (it.x === it.x2 && it.y === it.y2) return;
+    for (const [other, seen] of this.shapesSeen) {
+      if (other === id || seen.nth === NO_STAMP) continue;
+      if (seen.item.x2 !== it.x || seen.item.y2 !== it.y) continue;
+      stamp.nth = seen.nth + 1;
+      stamp.before = other;
+    }
+    const before = this.shapesSeen.get(stamp.before);
+    if (before !== undefined) before.after = id;
+  }
+  /**
+   * THE TWO WORDS OF A TRAIL'S STAMP, AT EVERY LISTING OF IT (row O2797; kinds.ts, DrawItem.joined, nth; the
+   * lead's ruling scene239 (3) (d): `joined` "says what stands at the step of the picture; an end whose
+   * neighbour has run out is no longer joined"): its number as counted (countStamp), and an end joined where
+   * the neighbour of that end is in the rules' list on the picture's tick. Nothing on an item that is no
+   * stamp, nor on a stamp the scene was told no tick of.
+   * PICK (the ruling says nothing of a stamp the scene lists a short time after its end, SHAPE_KEPT_S): it
+   * keeps its number and says its ends by the same word, and it is no neighbour that stands. To undo: the
+   * call in the loop of the kept shapes (shapes).
+   */
+  private stampWords(it: DrawItem, id: number, now: number): void {
+    const stamp = this.shapesSeen.get(id);
+    if (stamp === undefined || stamp.nth === NO_STAMP) return;
+    const before = this.shapesSeen.get(stamp.before);
+    const after = this.shapesSeen.get(stamp.after);
+    const near = before !== undefined && before.tick === now;
+    const far = after !== undefined && after.tick === now;
+    it.nth = stamp.nth;
+    it.joined = near ? (far ? 'both' : 'near') : far ? 'far' : 'none';
   }
   private keptAfter(it: DrawItem): number {
     // The Charge's shield is not kept on (kinds.ts, CHARGE_ARMED): it ends on the first tick the rules list it no more.
@@ -2236,14 +2282,17 @@ export class SceneModel {
       let seen = this.shapesSeen.get(sh.id);
       const follows = seen !== undefined && seen.tick === now - 1;
       const again = seen !== undefined && seen.tick === now;
+      const first = seen === undefined;
       if (!seen) {
-        seen = { tick: now, dx: 0, dy: 0, sense: 1, item: blankItem(), until: sh.until, show: false, runs: false, base: 0, left: -1 };
+        seen = { tick: now, dx: 0, dy: 0, sense: 1, item: blankItem(), until: sh.until, show: false, runs: false, base: 0, left: -1, nth: NO_STAMP, before: NO_STAMP, after: NO_STAMP };
         this.shapesSeen.set(sh.id, seen);
       }
       const it = seen.item;
       const px = it.x;
       const py = it.y;
       shapeInto(it, sh);
+      // A stamp of a trail is counted once, on the tick the scene first sees it (row O2797).
+      if (first && isTrailStamp(it.look, it.shape)) this.countStamp(sh.id, seen);
       {
         // A short show of the rules (shapes): its end is told and its whole life is short. WHETHER IT RUNS
         // OUT on the scene's clock where the world stands is the word of kinds.ts (SHOW_RUNS_OUT_WHEN; the
@@ -3941,7 +3990,7 @@ export class SceneModel {
     it.speed = undefined; it.moveAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
     it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.path = undefined; it.roots = undefined; it.by = undefined;
-    it.pose = undefined; it.poseSince = undefined; it.spin = undefined;
+    it.pose = undefined; it.poseSince = undefined; it.spin = undefined; it.joined = undefined; it.nth = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
     // lead's row of Dec 5, 2026, 4:11 PM MT, MARKS 27), as on the rider's item and on every spark and ring.
@@ -5904,6 +5953,7 @@ export class SceneModel {
       if (ended && now - (sh.until - off) > this.keptAfter(seen!.item)) continue;
       const it = this.item('shape', sh.id, 0, 0, 0);
       shapeInto(it, sh);
+      this.stampWords(it, sh.id, now);
       if (kept) {
         // Between two ticks, as the knight it follows is: back by the share of its last move not yet shown.
         const back = 1 - a;
@@ -5963,6 +6013,7 @@ export class SceneModel {
       it.look = from.look; it.form = from.form; it.value = from.value; it.shape = from.shape;
       // The weapon's word of which of its shapes it is, kept as it was last said (WorldItem.what).
       it.what = from.what;
+      this.stampWords(it, id, now);
       it.state = from.state;
       it.stateSince = from.stateSince === undefined ? undefined : from.stateSince - off;
       it.until = from.until === undefined ? undefined : from.until - off;
@@ -7245,7 +7296,16 @@ interface SeenShape {
   until: number; show: boolean; runs: boolean;
   /** What the world had stood, in the gate's ticks, when its show's clock began; and when it left the rules' list, -1 while it is in it. */
   base: number; left: number;
+  /**
+   * A stamp of a trail (kinds.ts, TRAIL_STAMP; row O2797): its number in its unbroken run, and the ids of the
+   * stamp laid before it and of the one laid after it in that run; NO_STAMP each where there is none, and
+   * all three on a shape that is no stamp (SceneModel.countStamp).
+   */
+  nth: number; before: number; after: number;
 }
+
+/** No stamp, and no number of a stamp (SeenShape.nth, before, after): the rules count a shape's id from one (src/sim/weapons/frame.ts, writeShapes). */
+const NO_STAMP = -1;
 
 /** 1 for a regular or an elite in its tell or its strike (Enemy.act), 0 for every other body: the bodies' order (list). */
 /**

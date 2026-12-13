@@ -1233,6 +1233,34 @@ export interface WorldItem {
    * the edge it stands on. Absent on both in a state that has no bounds.
    */
   readonly bounds?: { readonly x0: number | null; readonly y0: number | null; readonly x1: number | null; readonly y1: number | null } | undefined;
+  /**
+   * kind shape, a stamp of a trail: the Fire line's, the look `mutation_fire` with the shape `capsule` (the
+   * keeper's row O2797, the effects' painter's ask of Dec 13, 2026, 4:50 AM MT; the lead's ruling scene239
+   * of 5:15 AM MT, his yes by path for this word and `nth` alone). Which of the stamp's two ends is joined
+   * to a neighbour of its own unbroken run that the rules list on the picture's tick: `near` the end toward
+   * the stamp laid before it (the item's `x`, `y`), `far` the end toward the stamp laid after it (`x2`,
+   * `y2`), `both`, `none`. It says what stands at the step of the picture: an end whose neighbour has run
+   * out is no longer joined (scene239 (3) (d)), though the scene may list that neighbour a short time more.
+   * Given by the scene from the shapes the rules list (a stamp begins where the one before it ended; the
+   * first of a run begins where it ends: src/sim/weapons/mutation.ts, fire). No rule reads it, no stored
+   * ride moves by it. Read by the effects' painter; a reader reads it and never writes it.
+   * Absent: every item that is no stamp of a trail, and a stamp of a picture whose tick the scene was not
+   * told; a painter that reads none draws as before the word.
+   * To undo: this word and its carry taken out (src/scenes/level/kinds.ts, DrawItem.joined; model.ts,
+   * stampWords).
+   */
+  readonly joined?: 'none' | 'near' | 'far' | 'both' | undefined;
+  /**
+   * kind shape, a stamp of a trail, beside `joined` (the same row and ask; the lead's ruling scene239 (2):
+   * "nth, not row"): the stamp's number in its unbroken run, counted from 0 at the run's first stamp; a
+   * stop begins a new run at 0. It does not change while the stamp is listed: when older stamps run out
+   * the rest are NOT counted anew (scene239 (3) (c)). Counted by the scene once, on the tick it first sees
+   * the stamp (model.ts, countStamp). No rule reads it, no stored ride moves by it. Read by the effects'
+   * painter; a reader reads it and never writes it. Absent where `joined` is.
+   * To undo: this word and its carry taken out (src/scenes/level/kinds.ts, DrawItem.nth; model.ts,
+   * countStamp, stampWords).
+   */
+  readonly nth?: number | undefined;
 }
 
 /**
