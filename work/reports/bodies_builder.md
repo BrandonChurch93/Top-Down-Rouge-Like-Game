@@ -8,6 +8,70 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 11:37 AM MT, ROW O3753: THE BOX OF A DEATH: NULL IS ASKED AS NULL WHILE NO PACK IS ENTERED (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: 6aec3c7ca912377101e372097fe257438bfb465e (row O3747, the entry below) was
+pushed at 11:29:07 to 11:29:09 AM MT (my clock) to agent/world-bodies-o1607 (cb1261e8 to 6aec3c7c, MEASURED by
+ls-remote before and after in the script's print, the AFTER line read by me against the sha) by the new push
+file (push2.sh, 894de95f…, read whole by K1 and by floor reader 2 before it rode) on K1's YES (11:28:14 by his
+clock) and floor reader 2's own GO (11:28:44 by his clock); K1 read it back at 11:29:52 AM by his clock. Handed
+to the lead as bod265. The keeper (11:32 AM by his clock): row O3747 is held at that sha.
+
+SLIPS, mine, three, nothing undone; each told as said:
+- In my mail to floor reader 2 with this row's texts I wrote that the looked-for note was written 11:30 AM;
+  the note itself says 11:31:01 AM (its own clock read). Written from memory, not read from the file. Set right
+  to him in a second mail at once; no byte behind it changed.
+- I read the fields of my own record assets-src/body-ice/proof/half-measures.json by ONE python call (a read,
+  it wrote nothing, exit 0, no ride alive): python is for the picture looks and the named makers alone, and I
+  did not ask first. Told to K1 in one line; his word (11:33:19 AM by his clock): taken for the record.
+- The close script's print still cuts the zone of the two ident lines (the fault named in the entry below): it
+  is not turned inside a row. For this row the two lines were read whole out of the close's own head file
+  beside the print (+0000 both). Its cure is drafted in my scratch and goes whole to floor reader 2 before it
+  rides, after this row.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+row O3753: tests/world/bodies/death-box.test.ts, the last case. Its title says deathBoxL "is null ... while
+the pack is not entered" (the written line: src/world/bodies/index.ts l.192 to l.193); its clause for that
+(l.58) asked only that the answer is NOT UNDEFINED: a box of nothing in place of null passed.
+
+THE COMMIT: 12217779a8651c113a9c372837666399af0e45fb over 6aec3c7c, one path, 2 lines in and none out, no expect
+out. ONE new expect: l.60, asked of the register's own book (the default) with no pack entered, the answer is
+null. No source of the game is turned.
+
+MEASURED, Dec 13, 2026, MT (my clock), the file ONE call alone each time, niced, --fsModuleCache=false, node 0
+before; the sums of the three scripts read before each row (row.sh 2989eb01…, rides.sh aafcc822…, tsc.sh
+50880581…):
+- OLD, the text as it lay: 4 of 4 (11:33:59 to 11:34:03 AM).
+- GREEN, the new text: 4 of 4 (11:34:19 to 11:34:23 AM).
+- ONE CONTROL, ONE line added to a copy of src/world/bodies/index.ts, laid over by cp and back by its sum after
+  the ride: cA (asked of the register's own book and finding no frame, deathBoxL answers a box of nothing) RED
+  at l.60 and at no other, ONE AssertionError, 1 failed and 3 passed, at the line written before the first ride
+  (11:34:34 to 11:34:39 AM).
+- The type check once, alone, after the last turn: exit 0, 0 lines (11:34:54 to 11:35:09 AM); its line kept in
+  a file of my scratch this time.
+- The lowest free disk 3,720 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the control on the OLD text (that the old text passes it is STATED by reading).
+NOT HELD BY A CONTROL: nothing of the new expect; it is one clause and has its own control. The old l.58 stays
+beside it (no expect out); it asks nothing the new line does not.
+WHY THE GREEN IS GREEN, STATED by reading: the default book is the frameInfo of src/world/sheets/pack.ts (Q1's,
+read only), which answers null where no pack held has the frame; this test file enters no pack.
+
+READ OF THE FILES in the sweep, each WHOLE: death-box.test.ts l.1 to l.62 (this find); flash-laid.test.ts l.1
+to l.171 (no find: the fourth case's words "in the tint's colour and opacity" are asked of a sink with the
+word by reduced-hit.test.ts l.129 to l.135); ice-half.test.ts l.1 to l.99 and hold-end.test.ts l.1 to l.234.
+SEEN in the last two, NOT YET NAMED to the keeper, each STATED by reading and no control ridden; they come as
+the next rows, one at a time:
+- hold-end.test.ts: an ordinary Freeze is asked to tell nothing with motion alone (the second case and the
+  case of the painted body in an ordinary Freeze), so one that told under Reduce Motion would pass; the case
+  "under Reduce Motion no piece of the ice moves" runs over a list of pieces whose length is asked nowhere, so
+  a told long hold that laid no ice there would pass.
+- ice-half.test.ts: the record's two windows are held by their names alone; their sizes and the seed stand in
+  the record's type and are asked by no clause.
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): as the entry below says; NOTHING IS LAID and
+no test of it is committed before the lead's word on the effects painter's sheet. Not come by this entry.
+
 ## Dec 13, 2026, 11:25 AM MT, ROW O3747: THE THAW OF THE ICE OF CODE: A SHARD'S FACE IS ASKED ITS TONE, ITS SHARDS ARE COUNTED AS IT THAWS (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
 
 BEFORE THIS ROW, owed to this file: cb1261e8cc09b5b6cbfd3f3aa5be1cbf797e519c (row O3738, the entry below) was
