@@ -281,6 +281,29 @@ export function sayMarks(state: State, ctx: Ctx, mem: BeatsOwn, silent: readonly
 }
 
 /**
+ * The tell of a mark the land's rule laid for the fight's body (the cue B114 of game-plan/sound/cues.tsv:
+ * "tell of a Briar Snag (0.60 s): after a completed Giant Hook, a root patch uncurls on the floor at the tip
+ * of the fan"; the lead's word of Dec 12, 2026, 6:45 PM MT: "B114: the boss builder (J)"). Such a mark is
+ * the enemies' (src/sim/enemies/lands/la2.ts, laySnag: owner 'enemies', its ownerId the giant's), so the
+ * look above never sees it, and the enemies say a card's stage and no rule's mark. The frame calls this
+ * where it has told the rule of an end (index.ts, ruleEnded), with the ids of the hazards that stood before
+ * the telling: each hazard laid since, of the enemies', for this body, in its tell, says one 'tell' under
+ * its own name, as a mark of the boss says it (the mark, its place read whole, the tick it goes live).
+ * PICK (the data keys the giant's cue to its own body, `enemy_la2_giant_briar_thrall|Briar Snags|tell`, and
+ * the land's cue to every body, `*|Briar Snags|tell`, A055: "Each time an enemy of the land starts the land
+ * rule"; the lead's word names B114 alone): said where the data keys a line to THIS body, the mark's name
+ * and the tell, and not by a line of every body, which is the enemies' to send for their own and would
+ * send for every giant that carries a rule. To undo: ask keyedBeat in its place.
+ */
+export function sayRuleTells(state: State, ctx: Ctx, body: { id: number; body: DataId }, stood: ReadonlySet<number>): void {
+  for (const h of state.hazards) {
+    if (stood.has(h.id) || h.owner !== 'enemies' || h.ownerId !== body.id || h.phase !== 'tell') continue;
+    if (!BEATS.has(body.body + SOUND_KEY_JOIN + h.attack + SOUND_KEY_JOIN + 'tell')) continue;
+    ctx.emit({ type: 'attackBeat', id: body.id, hazard: h.id, body: body.body, attack: h.attack, class: classOf(h), beat: 'tell', pos: placeOf(wholeOf(h.shape)), liveAt: h.liveAt });
+  }
+}
+
+/**
  * The look at what the body plays: the 'recovery' of every card, once an attack, and the 'tell' and the
  * 'strike' of a card that lays no mark. A new attack begins with a tell or a strike of another card, or of
  * the same card after its recovery; a phase of no attack between a recovery's two parts (a stun laid over

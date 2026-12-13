@@ -11,7 +11,7 @@ import { addEnemy, addHazard, clippedAt, enemyById, firstHit, hitGuarded, hitKin
 import { landMult, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { AnyShape, Barrier, BossFight, BossModule, Bounds, BoxShape, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardMark, HazardShape, LaidShape, LandRuleStart, PickupKind, Shape, Solid, SolidHit, SolidShape, State, Tick, ToldBlow, Vec } from '../contract/index';
-import { PIECE_OF, beatsBegin, kitCodeOf, kitNameOf, sayAct, sayChain, sayMarks, sayMoment } from './beats';
+import { PIECE_OF, beatsBegin, kitCodeOf, kitNameOf, sayAct, sayChain, sayMarks, sayMoment, sayRuleTells } from './beats';
 import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
@@ -2721,7 +2721,11 @@ function ruleEnded(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     const fan = fanOf(boss, move, kit, own.aim);
     at = { x: fan.x + dir.x * fan.rOuter, y: fan.y + dir.y * fan.rOuter };
   }
+  // The tell of a mark the rule lays for the body in this telling is the boss's to say (beats.ts, sayRuleTells).
+  const stood = new Set<number>();
+  for (const h of state.hazards) stood.add(h.id);
   ctx.modules.enemies.landRuleEnded(state, ctx, boss, { at, dir, card: attackOf(kit, move).code, blocked });
+  sayRuleTells(state, ctx, boss, stood);
 }
 
 /**
