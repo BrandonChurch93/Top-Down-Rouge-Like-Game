@@ -157,7 +157,7 @@ export function laneRun(shape: HazardShape): Line | null {
 }
 /**
  * The line a mark stands in for, read back from its capsule by the stand-in's own rule (src/sim/boss/role.ts,
- * bandOn): a line at least as long as it is wide lies along its capsule, the capsule's rims on its two ends;
+ * boltOn): a line at least as long as it is wide lies along its capsule, the capsule's rims on its two ends;
  * a line the wall cut SHORTER than its width lies ACROSS its capsule, half its length the capsule's radius.
  * `wide` is the width the card names for the line: it tells the two apart.
  */
@@ -390,9 +390,12 @@ function markClause(card: string, row: Row): ((f: Fight, casts: Cast[]) => void)
       for (const c of casts) {
         expect(c.marks.length, `${row.attack}: the lines of one cast`).toBeLessThanOrEqual(count);
         if (c.marks.length === count) full += 1;
-        for (const m of c.marks) if (wide) expect(capsule(m).r, `${row.attack}: half a line's width`).toBeCloseTo(Number(wide[0]) / 2, 6);
+        // A line is read back from its stand-in (lineOf), as a shard's is: one the wall cut shorter than its width lies
+        // across its capsule, and the capsule's own radius and way are then half its length and a quarter turn off
+        // (seen on the real loop, the steered ride of LA5.7 on the riders' head: a Rime Bead cut to less than its width).
+        for (const m of c.marks) if (wide) expect(lineOf(m, Number(wide[0])).wide / 2, `${row.attack}: half a line's width`).toBeCloseTo(Number(wide[0]) / 2, 6);
         if (!fan || c.marks.length !== count) continue;
-        const ways = c.marks.map((m) => bearingOf(capsule(m)));
+        const ways = c.marks.map((m) => (wide ? lineOf(m, Number(wide[0])).bearing : bearingOf(capsule(m))));
         const steps = ways.slice(1).map((w, i) => Math.abs(turn(ways[i]!, w)));
         if (slots) {
           // "12 even slots, 2 neighbouring slots left empty as the one gap" (the kit, ENEMIES-bosses.md l.349:
@@ -778,6 +781,9 @@ function frostbowClauses(): Clause[] {
   const shards = (f: Fight): Mark[] => bossMarks(f).filter((m) => m.attack === RICOCHET);
   /** The arrows whose flight ended on this tick: the lines of the two rows the card names (the first two). */
   const arrows = (f: Fight, tick: number): Mark[] => bossMarks(f).filter((m) => (m.card === rows[0]!.code || m.card === rows[1]!.code) && m.endAt === tick);
+  /** An arrow's line, read back by the width its own row's Mark cell names (lineOf): the wall may have cut it shorter than that. */
+  const arrowLine = (m: Mark): Line => lineOf(m, Number(first(/(\d+(?:\.\d+)?) L wide/, rows.find((r) => r.code === m.card)!.mark, 'width of a line')[0]));
+  const farEnd = (l: Line): Vec => ({ x: l.from.x + l.u.x * l.long, y: l.from.y + l.u.y * l.long });
   return [
     {
       name: 'l.54: where an arrow of Frost Fan or Rime Bead ends, two Bolt lines light up from its end, frostbow.shard_angle_deg off the incoming line back into the ring',
@@ -787,10 +793,10 @@ function frostbowClauses(): Clause[] {
           // A shard's line is read back from its stand-in (lineOf): one the wall cut shorter than its width lies across it.
           const lines = pair.map((m) => lineOf(m, num('frostbow.shard_width_L')));
           const a = lines[0]!;
-          const arrow = arrows(f, pair[0]!.at).map(capsule).find((s) => dist({ x: s.x1, y: s.y1 }, a.from) <= 2 * s.r + SLACK);
+          const arrow = arrows(f, pair[0]!.at).map(arrowLine).find((l) => dist(farEnd(l), a.from) <= l.wide + SLACK);
           expect(arrow, `the arrow of M1 or M2 that ended where the pair lit up (tick ${pair[0]!.at})`).toBeDefined();
           for (const l of lines) expect(dist(a.from, l.from), 'the shards of one impact begin at one place, the wall impact').toBeLessThanOrEqual(SLACK);
-          const back = bearingOf(arrow!) + TURN / 2;
+          const back = arrow!.bearing + TURN / 2;
           const offs = lines.map((l) => turn(back, l.bearing)).sort((x, y) => x - y);
           const wanted = [-num('frostbow.shard_angle_deg'), num('frostbow.shard_angle_deg')];
           if (lines.length === 2) {

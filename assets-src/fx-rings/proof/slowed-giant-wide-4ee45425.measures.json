@@ -1,0 +1,177 @@
+{
+ "window": "wide",
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "page": {
+  "commit": "4ee45425b6ed2d5717ecc17058e2f64fde5b848b",
+  "trackedOrNewFilesChanged": 0,
+  "made": "Dec 11, 2026, 6:46 PM MT"
+ },
+ "made": "Dec 11, 2026, 6:43 PM MT",
+ "seed": 20261202,
+ "level": "1.1",
+ "pxPerL": 80,
+ "standIn": "the dev page: the living big body nearest the knight shown as slowed in a copy of the state (dev.ts, slowHere) and one stand-in hit handed to the scene (sparkHere); not of a ride, nothing of it in the game",
+ "sectors": 36,
+ "ticks": [
+  {
+   "tick": 18480,
+   "act": "move",
+   "shareOfTheAct": 0.56,
+   "body": "enemy_la1_giant_boar_raider",
+   "pxOfTheMark": 1142,
+   "boxInTheWindowPx": [
+    1185,
+    405,
+    1243,
+    464
+   ],
+   "boxPx": [
+    58,
+    59
+   ],
+   "weight": 234.5,
+   "greatestChangeOf765": 492,
+   "sectorsThatHoldIt": 33,
+   "ofSectors": 36,
+   "offsetFromHisGroundPointPx": [
+    -0.3,
+    0.2
+   ],
+   "groundPointStatedPx": [
+    1214.3,
+    434.3
+   ],
+   "hisRadiusStatedPx": 48,
+   "widthOverHisCircle": 0.604
+  },
+  {
+   "tick": 18510,
+   "act": "tell",
+   "shareOfTheAct": 0.14,
+   "body": "enemy_la1_giant_boar_raider",
+   "pxOfTheMark": 1195,
+   "boxInTheWindowPx": [
+    1214,
+    463,
+    1272,
+    520
+   ],
+   "boxPx": [
+    58,
+    57
+   ],
+   "weight": 233.4,
+   "greatestChangeOf765": 448,
+   "sectorsThatHoldIt": 36,
+   "ofSectors": 36,
+   "offsetFromHisGroundPointPx": [
+    0.1,
+    0.1
+   ],
+   "groundPointStatedPx": [
+    1242.9,
+    491.4
+   ],
+   "hisRadiusStatedPx": 48,
+   "widthOverHisCircle": 0.604
+  },
+  {
+   "tick": 18540,
+   "act": "tell",
+   "shareOfTheAct": 0.59,
+   "body": "enemy_la1_giant_boar_raider",
+   "pxOfTheMark": 1215,
+   "boxInTheWindowPx": [
+    1214,
+    463,
+    1272,
+    520
+   ],
+   "boxPx": [
+    58,
+    57
+   ],
+   "weight": 229.8,
+   "greatestChangeOf765": 431,
+   "sectorsThatHoldIt": 36,
+   "ofSectors": 36,
+   "offsetFromHisGroundPointPx": [
+    0.1,
+    0.1
+   ],
+   "groundPointStatedPx": [
+    1242.9,
+    491.4
+   ],
+   "hisRadiusStatedPx": 48,
+   "widthOverHisCircle": 0.604
+  },
+  {
+   "tick": 18570,
+   "act": "strike",
+   "shareOfTheAct": 0.1,
+   "body": "enemy_la1_giant_boar_raider",
+   "pxOfTheMark": 1233,
+   "boxInTheWindowPx": [
+    1214,
+    462,
+    1272,
+    521
+   ],
+   "boxPx": [
+    58,
+    59
+   ],
+   "weight": 269.2,
+   "greatestChangeOf765": 440,
+   "sectorsThatHoldIt": 36,
+   "ofSectors": 36,
+   "offsetFromHisGroundPointPx": [
+    0.1,
+    0.1
+   ],
+   "groundPointStatedPx": [
+    1242.9,
+    491.4
+   ],
+   "hisRadiusStatedPx": 48,
+   "widthOverHisCircle": 0.604
+  },
+  {
+   "tick": 18600,
+   "act": "recover",
+   "shareOfTheAct": 0.08,
+   "body": "enemy_la1_giant_boar_raider",
+   "pxOfTheMark": 1133,
+   "boxInTheWindowPx": [
+    1213,
+    461,
+    1269,
+    519
+   ],
+   "boxPx": [
+    56,
+    58
+   ],
+   "weight": 221.9,
+   "greatestChangeOf765": 456,
+   "sectorsThatHoldIt": 33,
+   "ofSectors": 36,
+   "offsetFromHisGroundPointPx": [
+    -1.9,
+    -1.4
+   ],
+   "groundPointStatedPx": [
+    1242.9,
+    491.4
+   ],
+   "hisRadiusStatedPx": 48,
+   "widthOverHisCircle": 0.583
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The slowed mark under the giant as he moves, tells, strikes and recovers, with it and without, a stand-in on the dev page, Borderland Keep level 1, the computer, the page of 4ee45425 - main c8fa7029 - 2292x2235.png",
+  "bytes": 2416775
+ },
+ "faults": "THE ANSWER FIRST: YES, IT SHOWS. In every act measured the ring lies whole or nearly whole on the ground before his boots (it is found in 33 to 36 of 36 slices of its round); only its upper arc goes under his feet. What a fresh eye would fault is not that it is hidden: (1) ONE THING READS AS ANOTHER: it is a thin pale ring about three fifths as wide as his circle, on the ground and not on him. On grass it reads as a ring of water or a pickup's glint he happens to stand on. Inside his own red mark, in the tell and the strike, it sits near the mark's middle like the bull of a target and reads as a part of the mark, not as a state of his. Nothing on the giant himself changes, so nothing says HE is slowed. (2) FLAT OR UNFINISHED: at 4 times it is a hairline with a faint frost fringe; over the red of the mark its pale blue goes grey-white and loses the cold that names it. (3) NOT SEEN HERE: the ring in motion, in a crowd, under the knight's own lights, and on a boss or a lord, whose bodies are larger still. MY PICK: nothing cured before the look sample (the guard). After it, on my list: a slow on a big body wants a sign that reads as his (frost at his heels and legs, or a cold rim on the body); the body's own tint is the bodies' painter's, so that goes to the lead as a question with this leaf, not built by me."
+}

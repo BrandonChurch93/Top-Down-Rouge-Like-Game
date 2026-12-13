@@ -1,3 +1,272 @@
+## Dec 12, 2026, 1:04 PM MT. O3226's join on the built page: the whole page check at 9c700d50
+
+MEASURED on the page built from 9c700d50 (72f47541 and the record over it; 12:04 to 1:04 PM MT; logs in scratch
+/tmp/t60/tips/wp4/): build 0; hostcheck PASS; THE WHOLE PAGE CHECK 922 PASS, 0 FAIL, exit 0 (43 STALLS said);
+hand-show 14 PASS, hand-page 12, hand-finger 24, the lock tip's hover 5, the plinth's turn 112, the wheel's rest 5,
+the Pause by keys 28, each exit 0 at its first ride.
+NOT MEASURED: a dim tool with its reason on the built page (the first hand of the ride the checks take holds no
+dim tool; V1's test holds the line under Node, 6 of 6). NOT RUN: the quick list, npm test, tests/capture.
+
+## Dec 12, 2026, 12:03 PM MT. O3226 joined (V1's cure of the dim tool's reason); O2775 measured, its head HELD for the lead's word
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED by either head.
+
+O3226, on agent/screens-o3226:
+- 72f47541: V1's 7aec80aa merged over cd93cf02 (his red b996d8a7, tests/app/dim-tool-says-why-in-helpers-place.test.ts;
+  his cure in my src/ui/binders/level_up.ts and one `export` in src/ui/binders/hand-detail.ts, lent by the keeper's
+  lot). One knot, the import lines of level_up.ts: both sides kept, by hand. READ by me before it was laid.
+- MEASURED on 72f47541 (11:21 to 11:27 AM): type check 0; the 60 test files that name the hand's binder, the detail,
+  the tools or the lessons, in one list: 60 green, 831 passed, 7 expected fail, 2 skipped; his test 6 of 6.
+- NOT RUN on it yet: the build, the whole page check (owed before it is named for a round).
+
+O2775 (the FALLEN panel over the ring round the fallen rider), on agent/screens-o2775, a branch of its own over 72f47541:
+- 9507792d: floor reader 9's e42cca75 merged (his red deab789c, tests/app/revive-panel-clear.test.ts; his function
+  `reviveClear` in src/ui/revive-patch.ts with tests/ui/revive-clear.test.ts; the page did not lay it).
+- 7ad5fe5a: the page lays it (one line of src/app/game.ts, marked PICK with its undo; the same in
+  tests/app/helpers.ts so a test composes as the page does) and tests/app/revive-clear-figures.test.ts (new, mine).
+- THE RED BEFORE: 1 failed of 17 (the sideways phone). AFTER: 17 of 17; with the figures test and
+  revive-patch-follows: 4 files, 25 of 25. Type check 0.
+- THE FIGURES, MEASURED, the ride at rest, each window at Text 100, 125 and 150 (the same at the three sizes but
+  where said). The ring's box is the carried stand-in ring grown by the view's measure (1.33 in every window).
+
+| window | ring's box, px a side | panel to the ring BEFORE | AFTER | block moved | plate's rim against the safe box AFTER | words and controls to the safe box AFTER |
+|---|---|---|---|---|---|---|
+| wide | 366.67 | 10.67 px clear | the same | 0 | 48 px inside | 76 px |
+| ipad | 453.33 | 20.33 px clear | the same | 0 | 28 px inside | 68 px |
+| phoneUpright | 442 | 197.68, 164.68, 131.68 px clear | the same | 0 | at it (0 px) | 57 px |
+| phoneSideways | 442 | 47 px INTO it (0.11 of its side) | 0 px: edge on edge | 47 px (15.67 pt) | PASSES it by 47 px (15.67 pt) | 10 px (3.33 pt) |
+
+  On the sideways phone the moved plate still stands 130 px from the window's right edge (the safe box's band there
+  is 177 px).
+- WHAT THE FIGURES SAY: on the sideways phone no cover of the ring and the plate inside the safe box cannot both
+  hold with the panel as composed: the plate stood AT the safe box's edge and reached 47 px into the ring. The
+  function moves the block by what the words and the controls allow (57 px of room; 47 needed), so the words and
+  the buttons stay inside the safe box and only the plate's rim passes it.
+- LR153 ASKS MORE THAN NO COVER: "its inner edge 1 L clear of the rider's ring; the ring is drawn on every shape,
+  3 L across". By that word 1 L on the ride is a third of the ring's box: 122.2 px wide, 151.1 px ipad, 147.3 px
+  on the phones (COMPUTED from the measured box, not measured by a test). The panel stands that clear only on the
+  upright phone at Text 100 and 125; wide, ipad, the upright phone at 150 and the sideways phone do not. The
+  function gives 0 px clear, not 1 L: 1 L on the sideways phone would need the block moved 194.3 px, and the words
+  have 57.
+- THE WAYS, none picked by me: (A) as 7ad5fe5a lays it: no cover, the rim 47 px past the safe box, words and
+  buttons inside; (B) the panel keeps its place and covers 47 px of the ring's box; (C) a narrower panel or another
+  place for it on the sideways phone: the composed files' work, not a binder's.
+- THE NEAR LIST on 9507792d plus the cure (11:30 to 11:59 AM; every test file that names revive, FALLEN or
+  controller_lost, 304 files, far wider than the piece): 281 green, 1 skipped, 22 red, 5,110 tests passed. The 22:
+  20 files of tests/world and tests/tools/keys-laid.test.ts, each by a file of assets-src/ that this seat does not
+  hold (ENOENT; the seat is sparse); tests/ui/hand-pictures-played.test.ts, 2 of 14 ("the ride is of this tree's
+  data": the stored rides' cause, sa109). No red in tests/app; none other in tests/ui.
+- NOT RUN: the build, any page check, the quick list, npm test. NOT FOR A ROUND before the lead's word.
+
+LENT ROWS READ AND ANSWERED this hour: O3063 (the data's builder's 7a03a065: the diff of core.ts and store.ts READ,
+reads right, NOT ridden by me); O3081 (his shape by `RunFacts`, as `promptCaps`: YES; to be proved against
+72f47541); the second helper's three knots with 02dfdff0 (YES to each; not laid, K1 holds it).
+
+## Dec 12, 2026, 11:19 AM MT. O2673 with O2747 (first ten minutes): a lesson of the hand no longer comes for a part of an entrance; O3038 joined and ridden
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED.
+
+THE HEAD: agent/screens-o2673, over e1f744ba (the tip handed in at 9:49 AM). Its commits, in order:
+- 10f64c46: floor reader 3's red merged (0b734f8b, tests/app/tools-lesson-entrance-only.test.ts). On this line before
+  the cure: 20 failed, 6 passed, as he measured on e6621f0f.
+- 0460b3f2: THE CURE. src/ui/bind.ts, src/ui/bound.ts, src/ui/binders/level_up.ts, one comment of
+  src/ui/binders/first-hand-lesson.ts.
+- 5fb1e4b1: the Land 8 builder's O3038 merged (4ca5118d: her red a30c8be6, then src/app/places-under.ts and nine
+  lines of src/app/game.ts). Clean. READ by me before it was laid.
+- 9eb808fe: floor reader 1's page check of O3038 merged (d0855015, tests/app/prompt-place-check.mjs). Tests alone.
+- 7a1e1183: my page check of the Pause by keys tries Esc again (below).
+
+O2673, O2747. WHAT A PLAYER MET: on a hand whose shape does not hold a lesson's plate, the plate stood through the
+first steps of the hand's entrance and was gone before the cards took a press; the account never marked it, so it
+came again for a part of a second on every hand of the ride.
+THE CAUSE, as floor reader 3 read it and the keeper's order placed it (in the showing, not in the marking): the
+hand's binder asked for the plates on the COPY BEING BOUND. bound() gives a binder `file: copy`, and `copy.elements`
+is the very list the binder changes; by the line that lays the plates that list holds the frame's parts: a card the
+entrance has not lit takes no press, a card that rises stands elsewhere. So a plate that meets a card at rest met
+none in the entrance. The app asks the carried file (`handLessonLaid`) and so marked nothing.
+THE CURE: bound() gives every binder the file AS CARRIED beside the copy (`BindContext.carried`, absent where a test
+binds by hand, then `file` is read as carried), and the hand's binder lays the plates by it. The page and the app
+now read one file, the same on every step of a hand. Nothing of the marking (src/app/core.ts) is changed: the keeper
+named core.ts l.833 to l.837; READ, it marks what `handLessonLaid` names, which was right. No other binder reads
+the new field. To undo: `file` in the place of `carried ?? file` in level_up.ts.
+THE TABLE AFTER (the test's own print, 12 rows): a lesson is read on every step of its hand (1 to 109 of 109) and
+marked, or on none and not marked. 26 of 26.
+WHAT IT DOES NOT CURE, SAID PLAINLY: where the carried files have no room for a plate, the lesson now never stands,
+where before it flashed. On a first ride the first card's lesson does not stand at Text 150 on the computer and the
+upright phone, nor at Text 125 and 150 on the sideways phone; the tools' lesson stands only on the computer at Text
+100 (first hand), the iPad at Text 150 and the sideways phone at Text 100 (second hand). Those are the cells that
+tests/app/first-hand-lesson-windows.test.ts names EXPECTED FAIL O2673 with their shortfalls: the room is the
+composed files', which no builder edits by hand. The row is NOT closed by this cure: its other half is the files'.
+PICK: when in an entrance a plate comes is not ruled (the red says so); it stands from the hand's first step, whole,
+as it did on the hands that held it.
+
+O3038 (the Land 8 builder's cure, in my files on my lend). READ: `placesAs` is pure; the Buy prompt's places are kept
+while it stands and given back when the moment it was opened over stands again; any other moment begins at its top;
+a place past a list's end is held by the composer's own bound. Her PICK: the Buy prompt alone of the six modals of
+settings l.316. Her test 10 of 10 on this head.
+
+MEASURED ON 9eb808fe, alone and niced (7a1e1183 turns one page check's road and no file of src):
+- the type check exit 0; `npm run build` exit 0; hostcheck PASS.
+- 143 test files near the two cures in one list, 9:55 to 10:07 AM (every file that reads the lessons, the hand's
+  binder or bound()): 142 green; tests/app/small-bar-ride.test.ts 4 failed of 6, "the data's hash is the file's":
+  one of the five files of the stored rides' one cause (sa109), not of this piece. 1,767 passed, 22 expected fail.
+- THE WHOLE `node tests/app/page-check.mjs`, 10:12 to 11:04 AM MT: 922 PASS, 0 FAIL, exit 0; 43 lines STALLS.
+- floor reader 1's prompt-place check, four windows: 16 PASS, 0 FAIL. On the sideways phone the Loadout's list
+  stood at 313.5 of 624 when the tile was pressed and stands at 313.5 after CANCEL, the tile whole in its window
+  and live. The computer and the iPad lay the starters on the page itself; the upright phone's list stood at 0.
+- hand-show 14 PASS, hand-page 12 PASS, hand-finger 24 PASS, main-lock-tip-hover 5 PASS, plinth-turn 112 PASS,
+  wheel-rest 5 PASS: each exit 0, no FAIL.
+- the Pause by keys: 28 PASS, 0 FAIL on its second ride. ITS FIRST RIDE FAILED IN ONE WINDOW, BY THE CHECK'S OWN
+  ROAD: on the computer, the first window, straight after the whole page check, the Pause was not reached (the ride
+  began, the Pause did not stand in four minutes); alone it passed. READ: the check presses Esc unless the Pause
+  stands, and a page that pauses itself between the reading and the key rides on at the key. Turned (7a1e1183): Esc
+  is tried again, a few times, and the bed's line says how often; all four windows took one press.
+  A CORRECTION to the block below: the upright phone's list is 2,097 px longer than its window after Esc; the
+  2,164.5 written there was a page that had paused itself (its line stands under the head on that phone and the
+  list gives the room, src/ui/binders/pause.ts). READ, not ridden again on the old build.
+SEEN: /tmp stills of the hand at rest on the computer (the tools' lesson on its plate between the cards and the
+tools, on no card and no button) and of the Loadout after CANCEL on the sideways phone (the starters' row in view).
+No still is committed.
+NOT RUN: the quick list, the whole npm test, tests/capture, lists-finger, codex-chips.
+
+READ FOR OTHERS, NOT JOINED YET: the scaffold builder's O3226 (7aec80aa: a dim tool says why in its helper's
+place; level_up.ts and the word `export` in hand-detail.ts). The cure reads right. It meets my level_up.ts in one
+place (a conflict by merge-tree); joined and ridden in the next piece.
+LENT SINCE THE LAST BLOCK: O3081, O3063, O2835, O2941, O2902, O2762 as cure lots (the keeper's ask of 10:19 AM);
+tests/app/list-jumps-page-check.mjs may stand in my folder (floor reader 7, O3186).
+
+## Dec 12, 2026, 9:50 AM MT. ONE PIECE OVER 0f5cbebb: four merges (O3102, O3261, O3238, O3262), the Pause ridden by keys on the built page, O3350's test
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED.
+
+THE HEAD: agent/screens-o3350 (16 commits over 0f5cbebb, the tip handed in at 7:08 AM). Each merge is one merge
+commit, the lower heads kept as branches: agent/screens-o3102 f244289e, agent/screens-o3261 c459332c,
+agent/screens-o3238 495d3ffb, agent/screens-o3262 ea3d8c75. ONLY THE TIP IS HANDED IN: c459332c alone is red (below).
+- O3102: floor reader 7's 4e39b3e345e6cbb33ca393ec49223ca295dfb901 (card=told; src/app/game.ts, main.ts, mode.ts,
+  tests/app/card-told.test.ts). Clean.
+- O3261: the scaffold builder's 6b3382fdba6457724363ec7ec3740307dfc9ffcd (the Land level in focus is the level
+  picked; a Confirm on the seal of an open level starts it). src/app/inputs/intents.ts joined BY HAND, three places,
+  both sides kept: the imports; my `read`, `mapStops`, `mapStep` beside his `sealIn`, `pickInFocus`; the last line
+  of the focus step, which rests the focus and then picks.
+  ITS FOLLOW, d7bc9a24: tests/app/loadout-back-returns-to-start.test.ts (floor reader 8's, in my folder), case (2),
+  picked a level by a Confirm on its seal and then pressed START. Under O3261 that Confirm starts the level, so 7 of
+  14 failed on the merge. TURNED, no expect weakened: a level started by a Confirm on its seal, Back: the Land view
+  stands on that level, the focus on that seal (the control pressed, the ruling of Dec 4, (2)), one Confirm more
+  opens the same Loadout. 14 of 14.
+- O3238: the scaffold builder's 311aa2148d5178e63951c97b9569bd3b3408f195 (the Pause's list paged by the plan's Page
+  up and Page down). The import line of src/app/game.ts joined by hand (`pagedAt`). THE THREE PICKS AS RULED in sa124,
+  working picks, marked in src/app/inputs/lists.ts: (i) the plan's one action pages where no plinth stands; (ii) down
+  the first list not at its end, up the last not at its top; (iii) whole rows and one cut row (LR363). Undo: `pagedAt`
+  answers null. OPEN OFFER, NOT BUILT: the keyboard's own PageUp and PageDown stay with the Codex alone (l.296).
+- O3262: the scaffold builder's db98ed0fd2f2e606e3d1ce3d578cfdf168633e51 (the hand's equipped card wears its frame).
+  Clean.
+- O3350, e42f884b: tests/app/level-light-laid.test.ts, new. It reads tests/world/light/the-offer.json and the files
+  of src/app: green while no light is offered and none is laid; red if one is offered without the call, or laid
+  without the offer. The two seekers' form is floor reader 7's. The row stays HELD ON THE OFFER; no call is laid.
+- 64cd5496: tests/app/pause-keys-page-check.mjs, new: the ride sa124 asked for.
+
+THE PAUSE BY KEYS ON THE BUILT PAGE (sa124), MEASURED on the built page of the tip, a player's page (mode=live),
+Ride, the build filled to its slots (12 rows), the Pause by Esc, the browser's own keyboard: 28 PASS, 0 FAIL, exit 0.
+- the list is longer than its window in all four windows (over, in px: wide 1288.5, ipad 1570, upright phone 2164.5,
+  sideways phone 2757);
+- `]` brings it to its end in 3, 2, 3 and 8 presses, each press further; `[` back to its top in as many;
+- the keys never leave the Pause's Build tab; the keyboard's own PageDown and PageUp move nothing; nothing thrown.
+NOT HELD by it: the length of a page (the test under Node holds it), the second keys of l.295, the controller.
+NOT DONE: the check ridden on a page without the rule (it asks that the list moves, so such a page fails it by its
+form; not measured).
+
+MEASURED ON THE TIP, alone and niced:
+- the type check exit 0; `npm run build` exit 0; `npm run hostcheck -- --no-build` PASS.
+- 87 files near the four merges in one list (every file that imports the taker or the lists, the merges' own, the
+  hand's, tests/mode.test.ts): 86 green and the Loadout's Back file 7 red, then turned: 14 of 14 alone. In all 1,811
+  clauses, 4 of them expected fails. tests/app/import-save-takes-a-code.test.ts alone: 5 of 5.
+- THE WHOLE `node tests/app/page-check.mjs`, 7:47 to 8:39 AM: 922 PASS, 0 FAIL, exit 0; 43 lines STALLS, as before.
+- main-lock-tip-hover, hand-page, hand-finger, hand-show, plinth-turn, wheel-rest page checks: each exit 0.
+- A RED THAT IS NOT OF THIS PIECE, FOUND BY THE WAY: `node tests/app/lists-finger-page-check.mjs`, the Settings'
+  sliders by a finger. SLIDE fails in the three touched windows: a finger slid from one place of the groove to
+  another lifts one step short of what a tap at that place sets (from 20: 75 where the tap set 80). On the tip: 2 of
+  8 sliders hold on the iPad, 2 of 7 on the upright phone, 0 of 5 on the sideways phone. MEASURED THE SAME ON
+  0f5cbebb's own build (sideways phone, the sliders' part: 0 of 5), so it stands under this piece. It was 5 of 5 on
+  the sideways phone when the check was laid (02b016e3, Dec 11, 2:24 AM, STATED from that commit). Where it turned:
+  UNKNOWN. Named to the keeper for a row. TAP holds everywhere. The check's part B (the map's and the Store's lists)
+  and codex-chips: STOPPED by me after 50 minutes, NOT MEASURED.
+NOT RUN: the quick list, the whole npm test, tests/capture, the whole page check on the lower heads apart.
+
+READ AND RIDDEN FOR OTHERS: floor reader 7's red of O3242 (2be99d41, tests/app/main-lock-tip-closes-at-the-gear) is
+12 of 12 on this tip, ridden as a visitor and not laid: the cure is O3181's line in `openSettings`.
+
+PICKS CARRIED TO THE LEAD: O1634 (the scaffold builder stopped before any build): by
+research/round7/compose/look/level_up/RULES.md l.58 and l.84 the upright phone centres the PAIR, words and counter,
+and the 18 carried files do, 0.0 pt off; the words alone stand 44 to 56 pt left of the seal. (A) the plan stands, no
+file of src changes, the red 998f78a3 rides in no round, one green test of the pair's middle; (B) the words under the
+seal with a hand owed, against l.84. His pick and mine: (A).
+
+LENT THIS STRETCH: G2, the rig of tests/app/banner-over-head.test.ts (his ca0f2639); the Land 8 builder, O3038 in
+src/app/game.ts and the new src/app/places-under.ts (her 4ca5118d, to be joined and read by me), and src/ui/bind.ts
+for O3201; the keeper's lots O3306, O3291, O3242 (now stopped), O3226, O3201, O3186, O2762 on the term that my file
+at 0f5cbebb is read first. NOT LENT: O3240, O3225, O3190, O3189, O3110.
+
+NEXT, in this order: O2673 with O2747 (first ten minutes; floor reader 3's red 0b734f8b); O3038's join; O2775; the
+strip's undo.
+
+## Dec 12, 2026, 7:07 AM MT. THREE PIECES STACKED, ONE WHOLE PAGE CHECK AT THE TIP: the lock tip (a66bc1f2), O3316 (e2c6cbc5), O3065 (8c45cc30)
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED by any of the three.
+
+THE STACK, each head one piece over the one under it, the lowest over d01fd2ed (the map's page check, handed in 5:27 AM):
+- THE LOCK TIP, agent/screens-lock-tip a66bc1f24d384b8fb4081701b64c61e2abf4d293: 7ac1213f joined with d01fd2ed by one
+  merge (14 commits over d01fd2ed). No line of src since 9ea454c7.
+- O3316, agent/screens-o3316 e2c6cbc5fc45b2697330efbc0a5ed5f1d604f593: 993ff0cf joined with a66bc1f2 by one merge (5
+  over it); the cure is 35076ea490511c8274dfd419b3ab8c39763329d7 (src/ui/binders/level_up.ts `layLower`, `tagWidth`).
+- O3065, agent/screens-o3065 8c45cc3000e667ff286760fffd6c999bab113ed9 (3 over e2c6cbc5): the scaffold builder's red
+  49bf7623404a558164968082070a3a0161a85059 joined by one merge (5b5e16dd), then the cure.
+
+O3065, WHAT A PLAYER MET: a save with nothing new in the Store opened the Resume panel, or the Abandon confirm, and
+the copy of the menu behind it wore the gold NEW on STORE, which Main itself did not wear. THE CURE: the road
+(src/app/roads.ts) hands the two views whether the Store holds a new thing (`fresh`), and the Resume panel's `show`
+takes the badge off the copy where it does not, by Main's own `clearBadge`. LENT LINES: the second screens' helper's
+(4:37 AM): src/ui/binders/main_menu.ts, the word `export` before `clearBadge`; the third's (4:37 and 4:42 AM):
+src/ui/binders/resume_panel.ts (the field `fresh`, the one call in `show`, and, beyond his letter and lent after by
+his mail of 6:13 AM, the import line and the interface laid on several lines) and src/ui/binders/abandon_confirm.ts
+(the field, handed on). His word kept: the two files name each other inside functions only.
+MEASURED on the cure's tree, each file alone: tests/app/save/resume-new-mark.test.ts 8 failed of 12 on 5b5e16dd, 12 of
+12 on the cure; the type check exit 0; 41 files near it (every file the two helpers named among them), each exit 0,
+436 clauses, 0 failed.
+
+MEASURED ON 8c45cc30, built here, alone and niced, 6:09 to 7:06 AM MT:
+- `npm run build` exit 0 (the type check in it); `npm run hostcheck -- --no-build` PASS.
+- THE WHOLE `node tests/app/page-check.mjs`, 6:10 to 7:02 AM: 922 PASS, 0 FAIL, exit 0. 43 lines STALLS are said and
+  are no FAIL, as on d01fd2ed. No clause dropped or turned since d01fd2ed's 922.
+- `node tests/app/main-lock-tip-hover-check.mjs`: ALL PASS. `node tests/app/hand-page-check.mjs`: PASS.
+  `node tests/app/hand-finger-check.mjs`: PASS. `node tests/app/hand-show-check.mjs`: PASS, and its still of the first
+  hand on the computer LOOKED AT by me (three cards whole, every line inside its card, the four tools and their
+  captions): in no commit.
+MEASURED EARLIER, on the heads before their merges (the merges bring page-check.mjs and this record alone to them):
+O3316, on the cure 35076ea4: tests/lands/la8/level1-hand-words-box.test.ts 61 failed of 96 before, 96 of 96 after; 126
+files of the hand, 125 green and tests/app/card-lines-smaller.test.ts 2 failed of 14 (its HELD table's two rows the
+cure moved), turned, and then the two files together 110 of 110. The lock tip: as the blocks of 1:47 AM and 3:16 AM
+below say (lock-tip-under-a-rest 72 of 72, the readers' three files 104 of 104, the two focus files 152 of 152).
+
+NOT RUN: the whole page check on a66bc1f2 and on e2c6cbc5 apart (one whole check, at the tip that holds all three);
+the quick list; the whole `npm test`; 116 more files near O3316; tests/capture. NOT MEASURED: the lock tip's hover
+under a true storage banner; O3065 on the built page by eye (the page check's parts do not open a Resume panel over a
+menu that wears NEW); the phones' first hand by a still of this head.
+
+PICKS. O3316: `tagWidth` rounds up. O3065: none. THE LEAD'S RULING sa124 (6:20 AM) ON ROW O3238, the scaffold
+builder's cure 311aa2148d5178e63951c97b9569bd3b3408f195 in my files (not in this head): WORKING PICKS, all three as
+he has them: (i) the plan's one action, Turn plinth left / Page up and Turn plinth right / Page down
+(GAME-PLAN-settings.md l.264, l.265), pages the list of a screen that shows no plinth; (ii) down the first list not at
+its end, up the last not at its top; (iii) a page is whole rows and one cut row (LEAD-RULINGS.md l.486, LR363).
+AN OPEN OFFER, NOT BUILT: the keyboard's own PageUp and PageDown page the Pause too (today l.296 gives them to the
+Codex alone). It rides in no round before I ride the built page on the Pause by keys in the four windows.
+
+READ AND SAID THIS STRETCH (others' heads in my files, none in this head, none run by me): O3261 6b3382fd YES; O3238
+311aa214 YES to the code; O3262 db98ed0f YES (a name told, no picture: a player sees nothing new); O2960's two test
+lines lent to the contract builder, c0627707 READ in its bytes; O1789 81a0b32b YES. O3350 (the level's light): HELD
+ON THE OFFER by the lead's sa123 (7); floor reader 7's file is held and not laid; its form at landing reads
+tests/world/light/the-offer.json. The strip in the guard: I undo my pick (the lead's leaning, sa123 (3)), failing
+test first, on the first head of mine that holds the guard.
+
 ## Dec 12, 2026, 4:34 AM MT. THE WHOLE PAGE CHECK ON d5d3993d: 4 FAIL, THE REVIEW DOOR'S WALK OF THE MAP; TURNED HERE, on agent/screens-map-check over d5d3993d
 
 src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ is touched: tests/app/page-check.mjs alone.
@@ -25,6 +294,31 @@ on nothing else); the review part 35 stood, 35 stand, 4 turned (the walk, one a 
 
 NOT RUN: the whole page check on this head (begun after this commit; said by mail when it ends); the whole npm
 test; the quick list.
+## Dec 12, 2026, 3:16 AM MT. THE LOCK TIP'S LINE AND THE WHOLE PAGE CHECK: the check's locks part opens Main as the road names it, on agent/screens-lock-tip over 9ea454c7
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED. No file of src/ is touched since 9ea454c7:
+tests/app/page-check.mjs alone (the map part by the merge of d5d3993d, the locks part here).
+
+WHAT I FOUND, MEASURED on the built page of 9ea454c7: the page check's part "a locked door of Main takes the
+pointer and shows its own lock tip" FAILED in the wide and the ipad windows (PASS on a5003e5a). THE CAUSE, by a
+probe of the seat (the moment after the move, the press and the lift, and the controls under the pointer): the
+part opened Main on the first composed moment of the list, `cannot_save_new_not_approved` (a Main under the
+storage banner; this page's core is under no banner). The mouse comes to STABLE, the tip opens under its rest
+(O3256) as the plain `locked_row_tooltip`, whose doors lie where a Main without the banner holds them; in the
+wide and ipad files no control is under the pointer any more, so the press falls beside the door and puts the
+tip away ("any tap puts it away"). On the phones the door stays under the pointer and the press keeps the tip.
+NOT A FAULT A PLAYER MEETS, BY READING: under a true storage banner the road names the banner's own tip files
+(main_menu.ts `listed`: cannot_save_tooltip..._not_approved), composed beside the banner's Main. NOT MEASURED:
+a hover on a door under a true storage banner on the built page.
+
+THE TURN: the part opens Main on `early_locked` where the window holds it (the moment the road itself names
+for a Main with no ride, no banner and no tip), else the first as before. Then the pointer comes to the door,
+the tip opens under its rest, the press keeps it (my first pick of src/app/lock-tip.ts), and the next door's
+tip opens in its turn.
+
+MEASURED on this head's built page, each alone: only=locks 12 PASS, 0 FAIL (2 FAIL before); only=map 36 PASS,
+0 FAIL; tests/app/main-lock-tip-hover-check.mjs ALL PASS. THE WHOLE PAGE CHECK: run on the head of
+agent/screens-o3316 that holds this line (the next block), alone.
 
 ## Dec 12, 2026, 3:11 AM MT. THE PAGE CHECK'S MAP PART TURNED TO THE RULED FOCUS (fr7za), on agent/screens-map-check over the eighth's a5003e5a
 
@@ -46,6 +340,46 @@ NOT RUN: the whole page check on this head; tsc (no .ts file moves); the lists.
 
 MY MISS, said plainly: the map cut and the lock tip line were handed in with only=live, taken and refused of
 the page check run, never the whole of it. The whole page check runs alone before each hand-in from here.
+## Dec 12, 2026, 1:47 AM MT. MAIN'S LOCK TIP UNDER A REST (rows O3256, O3232, O3181), on agent/screens-lock-tip over the eighth's a5003e5a
+
+src/data/MANIFEST.json and the stored rides: NOT MOVED.
+
+WHAT A PLAYER SEES. On Main a mouse resting on a locked door opens its tip, and the tip leaves when the mouse
+leaves; a tap opens it too and then it stays under a leaving mouse; the keys' focus opens it and it leaves
+with the focus. Going to the Settings by the gear shuts the tip. The click after a rest meets a laid screen.
+
+THE LINE (over 8fcf9460, then a5003e5a by one merge each): a9d6d4c7 (merge of the scaffold's d36fe73a, O3130's
+second finding, src/app/save/saves.ts and its test: rides under this line) ; 1a9d7808 the readers' four red
+files as they stood ; b55a9a99 the cure ; 4f58d31a Main's forms with a tip open asked ahead ; e69dc12c RED, a
+tip put away was still held "by a rest alone" (8 of 64) ; 9865c834 CURE (a second fault red 16 of 72 before) ;
+9418e47d the merge of a5003e5a (tests alone). Files of src: src/app/lock-tip.ts, core.ts, inputs/intents.ts,
+game.ts; and saves.ts by the scaffold's merge.
+
+MEASURED
+- On 9865c834 (the same src as the head; the merge after moves tests and this file alone): tsc 0; build 0;
+  hostcheck PASS; tests/app/main-lock-tip-hover-check.mjs ALL PASS (5; 2 FAIL before the cure);
+  notice-tap-check PASS in every window (65 PASS lines; wide three times; FAIL 5 on wide at e9b522c6);
+  menu-turn, window-throw, hand-page, hidden-page, old-steer, the page check live, taken and refused,
+  boot-mark, layouts-map: each exit 0; the readers' three files 104 of 104 (88 failed before); my
+  lock-tip-under-a-rest 72 of 72; floor reader 7's two focus files with it 152 of 152.
+- On the head 9418e47d: tsc 0; THE WHOLE of tests/app, tests/ui and tests/tools/skips.test.ts, niced, alone
+  (level-up-show left out as the script leaves it): 819 files, 814 passed, 1 skipped, 4 FAILED; 10,845 tests
+  passed, 18 failed, 55 expected fail; 3,130 s.
+- THE FOUR RED FILES, 18 tests, ONE CAUSE, not this piece's: tests/app/small-bar-ride (4), tests/ui/ride-list
+  (6), tests/ui/words-made (6), tests/ui/hand-pictures-played (2): each stops at "the data's hash is the
+  file's": the stored rides of this line are not of its data until the record is made anew at the landing
+  (the capture builder's 6fdf1393 and 85546db6). By git no file of src/data, judged/ or replays/ differs
+  between a5003e5a and the head. NOT RUN: those four on a5003e5a alone.
+
+PICKS (each one line to undo, in src/app/lock-tip.ts or at `actInMenu`)
+1. A held press keeps a tip the rest opened. 2. A tip the rest opened leaves with its rest; one a tap opened
+stays under a leaving mouse. 3. No tip by rest beside the packs' notice. 4. O3181: Main left by its gear with
+the tip shut, the receipt and the notice kept. 5. A press ends what the rests kept of a tip. 6. A rest is
+heard only where a press would reach Main's road (not under a plate, a wait for a land, a fixed page, a
+playback, a ride on hand).
+
+NOT MEASURED: the first show on a slowed line; the hover in windows other than wide; the whole npm test (the
+folders above only); the quick list as such.
 
 ## Dec 12, 2026, 12:52 AM MT. O2949 UNDER THE CONTRACT'S B (O3188): the test waits the fresh guard out (the test alone), on agent/screens-join-8 over 8cbd6044
 

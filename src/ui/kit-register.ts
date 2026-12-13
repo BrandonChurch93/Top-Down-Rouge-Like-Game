@@ -541,7 +541,12 @@ export const COMMITTED_FAULTS: readonly string[] = read.faults;
  * the box (the thumb of a list's scroll bar, which scrolls down: src/ui/compose.ts `scrollBar`; the look
  * sample's settings.173). Without it a turned part is read lying down, as its row says.
  */
-export interface Piece { part: string; state?: string; pt: number; unit?: number; slice_pt?: number; floor?: string | false; upright?: true }
+/**
+ * `wears`: the bought look the element says its part wears, by the look's data id (src/ui/layouts.ts
+ * `LayoutElement.wears`; row O3262). Told and not drawn: `rowOf` and `lay` do not read it, and the part's own
+ * row draws as before, until the kit holds the looks' pictures.
+ */
+export interface Piece { part: string; state?: string; pt: number; unit?: number; slice_pt?: number; floor?: string | false; upright?: true; wears?: string }
 
 /**
  * How a part is put on the canvas. `slices`: the picture cut at `cut`, drawn `width` by `height` of its own

@@ -28,6 +28,15 @@
 //                                                      chest, as the judged rider does.
 //                                                      Nothing of the judged list is read or written: no view
 //                                                      is set, no seed is passed over, a ride is kept as it ends
+//   node tools/judged.mjs --names                     no ride: every text file git holds is read for the name
+//                                                      of a stored ride the tree does not hold, and what is
+//                                                      found is held against tests/capture/removed-rides.list.json
+//                                                      (tools/lib/judged-names.mjs); exit 1 names each file the
+//                                                      list lacks and each row that stands no longer. A file a
+//                                                      narrowed tree does not lay is read from git's own store,
+//                                                      nothing fetched; one the store lacks is said NOT READ
+//   node tools/judged.mjs --names --write             the same reading, and the list written by it: after a set
+//                                                      that stores rides under other names, and after a cure
 //   --seed N        the first seed tried (default: `seed` of the config); with --ride, the one seed ridden
 //   --tries N       how many seeds are tried before the command gives up (default below); a view whose line of
 //                   the plan holds a count of its own (`apart`, `tries`) is tried that many seeds, whatever N
@@ -57,6 +66,7 @@ import { CLIP_ROUTES, CONFIG, configWindows, kindOf, roadLacks, ROUTE_LEVEL_SECO
 import { ROUTE_PAGE_NEEDS, routeWalk, writeWindow } from './views.mjs';
 import { JUDGED_DIR, REPLAY_DIRS, checkFile, differenceWords, knownWords, openRules } from './lib/replay-run.mjs';
 import { refuseDataOnDisk } from './lib/judged-data.mjs';
+import { NAMES_LIST, NAMES_WRITE, namesOf, namesWords } from './lib/judged-names.mjs';
 import { findMoment } from './lib/judged-find.mjs';
 import { childHand, jobsOf, ridePool } from './lib/judged-jobs.mjs';
 import { BOTS, chestShowOf, dropMeasures, endScreen, fallMeasures, firstChestFault, firstMomentOf, flashMeasures, momentsOf, keptAlive, pictureMeasures, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
@@ -440,7 +450,8 @@ export const isScreenRule = (rule) => rule === FIRST_SCREEN || screenOfRule(rule
 /**
  * The rule of a clip of a route (tools/lib/views-read.mjs, CLIP_ROUTES): `route:returning`. Its view is no
  * moment of a ride: the built page is pressed on by a finger from the route's first screen into a level
- * (tools/views.mjs, routeClip), from the seed the set begins with and for the unit's clip length.
+ * (tools/views.mjs, routeClip), for the unit's clip length, from the seed of the ride a view names for the
+ * level the route enters (routeSeedOf), or from the seed the set begins with where no view names one.
  */
 export const ROUTE_RULE = 'route:';
 /** The route a rule names, or null for a rule of another kind. */
@@ -594,9 +605,40 @@ export function routeRideOf(row, level, named) {
   return named.find((path) => typeof path === 'string' && path.slice(path.lastIndexOf('/') + 1) === name) ?? null;
 }
 
+/**
+ * The seed a route's clip enters its level on: the seed of the judged ride of that level, in the clip's window,
+ * by the unit's rider, that a view of a ride names; the lowest where the views name several, whatever their
+ * order; `start` where no view names one.
+ * PICK (the lead's word of Dec 12, 2026, 7:38 AM MT, cap82, on the keeper's row O3312: "the clip takes the
+ * upright ride of Level 1 of Land 1 that the set holds, with its tape"; the lowest of several is this tool's
+ * own pick, since a set passes over seeds from its first and the lowest is the one nearest it): the clip rode
+ * the seed the set begins with before, and stood unsteered once the rides of its level were stored on later
+ * seeds. To undo: give `start` back in the set's rows of a route and take the seed's line out of routeFault.
+ * @param {{ unit: string, window: string }} row
+ * @param {string} level the level the route enters on the built page
+ * @param {string[]} named the paths of the replays the views of a ride name
+ * @param {number | null} start the seed where no view names a ride of the level
+ * @returns {number | null}
+ */
+export function routeSeedOf(row, level, named, start) {
+  const [head, tail] = replayName(level, planOf(row.unit).rider, '\n', row.window).split('\n');
+  let lowest = null;
+  for (const path of named) {
+    if (typeof path !== 'string') continue;
+    const name = path.slice(path.lastIndexOf('/') + 1);
+    if (name.length <= head.length + tail.length || !name.startsWith(head) || !name.endsWith(tail)) continue;
+    const digits = name.slice(head.length, name.length - tail.length);
+    if (!/^[0-9]+$/.test(digits)) continue;
+    const seed = Number(digits);
+    if (replayName(level, planOf(row.unit).rider, seed, row.window) !== name) continue;
+    if (lowest === null || seed < lowest) lowest = seed;
+  }
+  return lowest ?? start;
+}
+
 /** What the set says of the ride of a route's level: the ride by its path, or that nothing steers the level and why. */
 export const routeRideWords = (f) => (typeof f.ride === 'string'
-  ? `its level ${f.level} is ridden by the tape of ${f.ride}`
+  ? `its level ${f.level} is entered on the seed ${f.seed} of the ride the views name for it in ${f.window}, and ridden by the tape of ${f.ride}`
   : `its level ${f.level} is steered by no ride: no view of a ride names one of ${f.level} in ${f.window} on the seed ${f.seed}`);
 
 /** The paths of the replays the views of a config name (`replay`), in the config's order; `except`: units left out. */
@@ -611,8 +653,9 @@ export function ridesNamed(cfg, except = []) {
 
 /**
  * The page's walk held against a clip of a route: null where the built page passes every screen the plan names,
- * in the plan's order, enters a level on the config's seed, that level the one the config holds, and the config
- * holds for that level the ride the rule gives (routeRideOf: a ride where a view names one, else none); else the words.
+ * in the plan's order, enters a level on the config's seed, that level the one the config holds, that seed the
+ * one the rule gives (routeSeedOf: the seed of the ride a view names for the level), and the config holds for
+ * that level the ride the rule gives (routeRideOf: a ride where a view names one, else none); else the words.
  * @param {{ unit: string, window: string | null, route: string | null, seed: number | null, level?: string | null, ride?: string | null, passes: string[] }} view routeViews()
  * @param {{ walked: string[], level: string | null, seed: number | null }} stands tools/views.mjs, routeWalk
  * @param {string[]} [named] the paths of the replays the views of a ride name (ridesNamed)
@@ -627,6 +670,9 @@ export function routeFault(view, stands, named = []) {
   if (stands.seed !== view.seed) return `the route ${view.route} in ${view.window} enters ${stands.level} on the seed ${stands.seed}, and the config holds the seed ${view.seed}`;
   // The level the config holds for the clip (routeViews; the set's own row holds none yet and writes the page's).
   if (view.level !== undefined && view.level !== stands.level) return `the route ${view.route} in ${view.window} enters ${stands.level}, and the config holds ${view.level === null ? 'no level' : `the level ${view.level}`} for it; set ${view.unit} again`;
+  // The seed the rule gives (routeSeedOf): the seed of the ride a view names for that level in the clip's window.
+  const seed = routeSeedOf(view, stands.level, named, view.seed);
+  if (seed !== view.seed) return `the route ${view.route} in ${view.window} enters ${stands.level}: the views name a ride of ${stands.level} in ${view.window} on the seed ${seed}, and the config holds the seed ${view.seed} for the clip, on which no ride steers its level; set ${view.unit} again`;
   const held = view.ride ?? null;
   const ride = routeRideOf(view, stands.level, named);
   if (held !== ride) {
@@ -1071,16 +1117,29 @@ async function ride(units, cfg, rules, ask) {
       found[unit][view] = { window: windows[unit][view], rule, ...(await pageScreen(windows[unit][view], cfg, id === null ? null : { id, moment: firstMomentOf(io, id) })) };
     }
   }
-  // The clips of a route: the window by its rule, the seed the set begins with (PICK: a route rides no stored
-  // ride, so no seed is passed over for it; to undo, give it the one seed of the rides), the unit's clip length;
-  // and the route walked once on the built page, which must pass the screens the plan names and enter a level.
+  // The clips of a route: the window by its rule, the unit's clip length, and the route walked on the built page,
+  // which must pass the screens the plan names and enter a level. Its seed is the seed of the ride a view names
+  // for that level in the clip's window (routeSeedOf: of the rides of this set first, then of the replays the
+  // views of the units not set now name), so the tape of that ride steers the level; where no view names one
+  // it is the seed the set begins with. The level is learnt by a walk on the set's first seed; the walk is made
+  // again on the ride's seed where that is another, and must enter the same level.
   for (const unit of units) {
     for (const [view, rule] of Object.entries(planOf(unit).views)) {
       if (!isRouteRule(rule)) continue;
       const row = { unit, view, rule, route: routeOfRule(rule), window: routeWindowOf(unit, cfg, takesFingerIn(cfg)), seed: ask.seed, lengthSeconds: planOf(unit).clipSeconds, passes: [...(planOf(unit).passes?.[view] ?? [])] };
-      const [stands] = await pageRoutes([{ window: row.window, route: row.route, seed: row.seed }], cfg);
-      const fault = routeFault(row, stands);
+      let [stands] = await pageRoutes([{ window: row.window, route: row.route, seed: row.seed }], cfg);
+      let fault = routeFault(row, stands);
       if (fault !== null) throw new Error(`${unit} ${view} (${rule}): ${fault}`);
+      const named = [...rides.map((r) => r.name), ...ridesNamed(cfg, units)];
+      const seed = routeSeedOf(row, stands.level, named, ask.seed);
+      if (seed !== row.seed) {
+        const first = stands.level;
+        row.seed = seed;
+        [stands] = await pageRoutes([{ window: row.window, route: row.route, seed: row.seed }], cfg);
+        fault = routeFault(row, stands);
+        if (fault !== null) throw new Error(`${unit} ${view} (${rule}): ${fault}`);
+        if (stands.level !== first) throw new Error(`${unit} ${view} (${rule}): the route enters ${first} on the seed ${ask.seed} and ${stands.level} on the seed ${seed} of the ride the views name for ${first}`);
+      }
       found[unit][view] = { window: row.window, rule, route: row.route, seed: row.seed, lengthSeconds: row.lengthSeconds, walked: stands.walked, level: stands.level };
     }
   }
@@ -1150,6 +1209,24 @@ export function apartWords(unit, found) {
  */
 export function ruledWords(unit) {
   return Object.entries(planOf(unit)?.ruled ?? {}).map(([name, r]) => ` By ${r.said}, ${name} ${r.moved}; the move is logged as that ruling's.`).join('');
+}
+
+/**
+ * What a unit's note says of its views that stand by a road (tools/lib/views-read.mjs, roadLacks): the set
+ * keeps each as the config holds it (viewsSet) and the check walks it, so the note, written anew at each
+ * setting, says which they are: each by its screen, the ride its save is made by and how that ride is left
+ * where the road names them, and the count of its presses. Nothing for a unit with no such view.
+ * @param {Record<string, object | null>} views the unit's views as the config holds them once set
+ */
+export function roadWords(views) {
+  const held = Object.entries(views ?? {}).filter(([, v]) => v && typeof v === 'object' && v.road && typeof v.road === 'object' && !Array.isArray(v.road));
+  if (held.length === 0) return '';
+  const one = ([name, v]) => {
+    const presses = Array.isArray(v.road.presses) ? v.road.presses.length : 0;
+    const save = typeof v.road.ridden === 'string' ? `on a save made by riding ${v.road.ridden} on the page${typeof v.road.left === 'string' ? `, the ride left ${v.road.left}` : ' to its end'}, ` : '';
+    return `${name} on ${v.screen}${typeof v.moment === 'string' ? `/${v.moment}` : ''} (${save}${presses} press${presses === 1 ? '' : 'es'} from the Title of the route ${v.road.route})`;
+  };
+  return ` Met by the presses of a road, as a player meets the screen, kept by the set as the config holds ${held.length === 1 ? 'it' : 'them'} and walked by \`node tools/judged.mjs --check\`: ${held.map(one).join('; ')}.`;
 }
 
 /** A unit's views as the config holds them once set: the table's words kept, the values found, `waitsOn` gone. */
@@ -1296,15 +1373,87 @@ export function readme(rides, found, hz, buildCommit, dataHash, kept = new Map()
   return lines.join('\n');
 }
 
-/** The replays of `folder` that the views of a config name, as their replay or as the ride of a route's level: the file names, sorted. */
+/**
+ * The replays of `folder` that the views of a config name, as their replay, as the ride of a route's level or as
+ * the ride a road's save is made by (`road.ridden`): the file names, sorted. A ride a road names is a ride the
+ * folder owes the check (screenViews: "the config's road names the ride ..., and there is no such file"), so the
+ * set does not take it out from under its road.
+ */
 export function replaysNamed(cfg, folder) {
   const out = new Set();
   for (const unit of Object.values(cfg.units ?? {})) {
     for (const view of Object.values(unit?.views ?? {})) {
-      for (const path of [view?.replay, view?.ride]) if (typeof path === 'string' && path.startsWith(`${folder}/`)) out.add(path.slice(folder.length + 1));
+      for (const path of [view?.replay, view?.ride, view?.road?.ridden]) if (typeof path === 'string' && path.startsWith(`${folder}/`)) out.add(path.slice(folder.length + 1));
     }
   }
   return [...out].sort();
+}
+
+/** A replay's file name with its seed taken out: the same for two rides of one level, one rider and one window (replayName). */
+const seedless = (name) => name.replace(/-seed-\d+-/, '-seed--');
+
+/**
+ * THE RIDE OF A ROAD'S SAVE WHEN THE FOLDER IS SET AGAIN. A view the config holds by a road is kept as it stands
+ * by the set (viewsSet), and its road may name the ride its save is made by, a file of the folder. Where the set
+ * passes a seed over, that file is ridden under no name any longer and no view's `replay` names it: the eighth
+ * round's set (Dec 11, 2026, on the cut 13e37adf) took judged/la1-1-none-seed-20261202-ipad.json out from under
+ * four roads of screens-menus and said PASS over a config whose check then refused them.
+ *
+ * PICK (the capture builder's own, Dec 12, 2026; rule 24 (1); no ruling names the ride of a road after a seed is
+ * passed over): a road whose ride left the folder rides, of the rides of this set, one of the same level, rider
+ * and window (the file's name but for its seed) that ENDS AS THE ROAD'S RIDE DID (a save after a death is another
+ * save than one after a clear), the lowest seed first: with the one seed in every window that is the one seed's
+ * ride. Where the road's ride is no file any longer its end is not known and is not asked. Where no ride of the
+ * set stands in its place the road and its file are left as they are and the set ends NOT HELD (roadLostWords),
+ * never PASS. The check walks every road on the built page and holds the screen and the moment it reaches
+ * (pageRoads), so a ride taken here that leaves another save is a red there. To undo: take the call out of the
+ * set; the roads are then moved by hand as they were in the eighth round.
+ *
+ * It moves nothing: it says what moves (followRoads does it).
+ * @param {object} cfg the config, the units of this set already set
+ * @param {string} folder the folder of the set's rides
+ * @param {{ name: string, seed: number, replay: { end?: { route?: string } } }[]} rides the rides of this set
+ * @param {(path: string) => (object | null)} fileOf the replay at a path as it lies, or null where there is none
+ * @returns {{ moved: { unit: string, view: string, from: string, to: string, ended: string | null }[], lost: { unit: string, view: string, from: string, ended: string | null, passed: string[] }[] }}
+ */
+export function roadRidesSet(cfg, folder, rides, fileOf) {
+  const moved = [];
+  const lost = [];
+  const named = [];
+  for (const unit of Object.values(cfg.units ?? {})) {
+    for (const view of Object.values(unit?.views ?? {})) for (const path of [view?.replay, view?.ride]) if (typeof path === 'string') named.push(path);
+  }
+  const bySeed = [...rides].sort((a, b) => a.seed - b.seed);
+  for (const [unit, u] of Object.entries(cfg.units ?? {})) {
+    for (const [view, v] of Object.entries(u?.views ?? {})) {
+      const from = v?.road?.ridden;
+      if (typeof from !== 'string' || !from.startsWith(`${folder}/`)) continue;
+      const name = from.slice(folder.length + 1);
+      if (named.includes(from) || rides.some((r) => r.name === name)) continue;
+      const ended = fileOf(from)?.end?.route ?? null;
+      const alike = bySeed.filter((r) => seedless(r.name) === seedless(name));
+      const taken = alike.find((r) => ended === null || r.replay?.end?.route === ended);
+      if (taken) moved.push({ unit, view, from, to: `${folder}/${taken.name}`, ended });
+      else lost.push({ unit, view, from, ended, passed: alike.map((r) => `${folder}/${r.name}`) });
+    }
+  }
+  return { moved, lost };
+}
+
+/** What the set says of a road it moved: in the unit's note (followRoads) and on its own line. */
+export const roadMovedWords = (m) => `The road of ${m.view} rides ${m.to} in the place of ${m.from}, which left the folder with its seed: the same level, rider and window, ${m.ended === null ? 'its end not asked (the end of the ride that left is not known: it is no file any longer)' : `ending as that ride did (${m.ended})`}.`;
+
+/** What the set says of a road whose ride left with none in its place: the reason the set does not end PASS. */
+export const roadLostWords = (l) => `NOT HELD: the road of ${l.unit} ${l.view} names ${l.from}, which no view names and this set did not ride, and no ride of this set stands in its place (the same level, rider and window${l.ended === null ? '' : `, ending as it did: ${l.ended}`})${l.passed.length ? `; passed: ${l.passed.join(', ')}` : ''}. The road and its file are left as they are: name a ride in the config's road by hand, then run \`node tools/judged.mjs --check\`.`;
+
+/** The moves of roadRidesSet done in the config: each road rides its new file, and its unit's note says so. */
+export function followRoads(cfg, moved) {
+  for (const m of moved) {
+    const unit = cfg.units[m.unit];
+    const view = unit.views[m.view];
+    unit.views[m.view] = { ...view, road: { ...view.road, ridden: m.to } };
+    unit.viewsNote = `${typeof unit.viewsNote === 'string' ? `${unit.viewsNote} ` : ''}${roadMovedWords(m)}`;
+  }
 }
 
 async function set(a) {
@@ -1348,7 +1497,7 @@ async function set(a) {
       const earlier = Object.values(before).filter((v) => v && typeof v.replay === 'string').map((v) => was.get(v.replay)).filter(Boolean);
       const moved = Object.values(before).some((v) => v && typeof v.replay === 'string') ? movedWords(before, views, earlier, { dataHash: rules.data.hash, buildCommit }) : '';
       cfg.units[unit].views = views;
-      cfg.units[unit].viewsNote = `Set ${mt()} on the data set ${rules.data.hash.slice(0, 12)} by \`node tools/judged.mjs --set ${unit}\`${moved === '' ? '' : `, recorded again: ${moved}`}.${apartWords(unit, made.found[unit])}${ruledWords(unit)}${Object.entries(made.found[unit]).filter(([, f]) => isRouteRule(f.rule)).map(([name, f]) => ` Of ${name}, the route ${f.route}: ${routeRideWords(f)}.`).join('')} First values: they may move until the unit's first round, not after.`;
+      cfg.units[unit].viewsNote = `Set ${mt()} on the data set ${rules.data.hash.slice(0, 12)} by \`node tools/judged.mjs --set ${unit}\`${moved === '' ? '' : `, recorded again: ${moved}`}.${apartWords(unit, made.found[unit])}${ruledWords(unit)}${Object.entries(made.found[unit]).filter(([, f]) => isRouteRule(f.rule)).map(([name, f]) => ` Of ${name}, the route ${f.route}: ${routeRideWords(f)}.`).join('')}${roadWords(views)} First values: they may move until the unit's first round, not after.`;
       if (moved !== '') console.log(`judged:   ${unit}, recorded again: ${moved}`);
       for (const [name, f] of Object.entries(made.found[unit])) {
         console.log(`judged:   ${unit} ${name} (${f.window}): ${isRouteRule(f.rule) ? `the route ${f.route} from seed ${f.seed} for ${f.lengthSeconds} s: the built page passes ${f.walked.join(', ')} and enters ${f.level}; ${routeRideWords(f)}` : isScreenRule(f.rule) ? `the screen ${f.screen}${f.moment === null ? '' : `/${f.moment}`}` : `second ${f.second} (step ${f.step}) of seed ${f.seed}: ${f.words}`}`);
@@ -1358,6 +1507,12 @@ async function set(a) {
         writeFileSync(at(trial, `${unit}.json`), `${JSON.stringify(views, null, 2)}\n`);
       }
     }
+    // The roads whose ride left with its seed ride the ride of this set that stands in its place (roadRidesSet):
+    // before the folder is read for what the views name. A trial writes into a folder no road names.
+    const roads = roadRidesSet(cfg, folder, made.rides, (path) => (existsSync(at(path)) ? readJson(path) : null));
+    followRoads(cfg, roads.moved);
+    for (const m of roads.moved) console.log(`judged:   ${m.unit}: ${roadMovedWords(m)}`);
+    for (const l of roads.lost) console.log(`judged:   ${roadLostWords(l)}`);
     // The folder after this run: the replays the config's views name, each with its line; the rest go.
     const readmeFile = trial === null ? README : `${trial}/README.md`;
     const named = replaysNamed(cfg, folder);
@@ -1374,7 +1529,14 @@ async function set(a) {
       console.log(`judged:   ${folder}/${file}: no view names it any longer, taken out`);
     }
     if (trial === null) writeFileSync(at(CONFIG), `${JSON.stringify(cfg, null, 2)}\n`);
-    console.log(`judged: PASS  ${units.length} units set from ${made.rides.length} rides; ${trial === null ? `${CONFIG}, ${README} and ${FOLDER}/ are written: read them, then commit them` : `the views are ${units.map((u) => `${trial}/${u}.json`).join(', ')}`}`);
+    const written = trial === null ? `${CONFIG}, ${README} and ${FOLDER}/ are written` : `the views are ${units.map((u) => `${trial}/${u}.json`).join(', ')}`;
+    if (roads.lost.length > 0) {
+      // A road names a ride that left with none in its place: the files are written, so that the rides are not
+      // lost, and the set is no PASS: its config is one the check refuses.
+      console.log(`judged: FAIL  ${units.length} units set from ${made.rides.length} rides, and ${roads.lost.length} ${roads.lost.length === 1 ? 'road names' : 'roads name'} a ride that left with none in its place (NOT HELD above); ${written}: commit nothing before each such road is named a ride`);
+      return 1;
+    }
+    console.log(`judged: PASS  ${units.length} units set from ${made.rides.length} rides; ${written}${trial === null ? ': read them, then commit them' : ''}`);
     return 0;
   } finally {
     pool?.close();
@@ -1649,7 +1811,34 @@ async function rideLevels(a) {
   }
 }
 
-export const WORDS = { set: 'value', trial: 'value', seed: 'value', tries: 'value', jobs: 'value', check: 'alone', ride: 'value', rider: 'value', window: 'value', out: 'value', 'ride-hand': 'alone' };
+/**
+ * `--names`: the files that name a stored ride the tree does not hold, read against their list; with `--write`
+ * the list is written by the reading (the lead's word of Dec 12, 2026, 7:38 AM MT: "one list of every file
+ * that still names a removed ride, and a test that holds it"). It rides nothing and reads no data of the game.
+ * @param {boolean} write
+ * @returns {number} the exit code
+ */
+export function names(write) {
+  const read = namesOf(at('.'));
+  if (read === null) throw new Error('git does not answer for the files of the repo: the names are NOT READ, and nothing is said of the list.');
+  const said = namesWords(read);
+  if (write) {
+    writeFileSync(at(NAMES_LIST), read.written);
+    console.log(`judged: PASS  ${NAMES_LIST} is written: ${said}; read it, then commit it`);
+    return 0;
+  }
+  for (const fault of read.faults) console.log(`judged: FAIL  ${fault}`);
+  if (read.faults.length) {
+    console.log(`judged: FAIL  ${read.faults.length} fault${read.faults.length === 1 ? '' : 's'} between the tree and ${NAMES_LIST}: ${said}`);
+    return 1;
+  }
+  console.log(`judged: PASS  ${NAMES_LIST} holds them: ${said}`);
+  return 0;
+}
+
+export const WORDS = { set: 'value', trial: 'value', seed: 'value', tries: 'value', jobs: 'value', check: 'alone', ride: 'value', rider: 'value', window: 'value', out: 'value', 'ride-hand': 'alone', names: 'alone', write: 'alone' };
+/** The words that go with `--names`: it, and `--write`. */
+const NAMES_WORDS = ['names', 'write'];
 /** The words that go with `--ride`: the rider, the windows, the seed and the folder. */
 const RIDE_WORDS = ['ride', 'rider', 'window', 'seed', 'out'];
 /** The words that go with `--check`: it alone (a check reads the repo's own config and replays, no trial's). */
@@ -1660,6 +1849,13 @@ export async function main(a = args()) {
   // Before anything is ridden, read or written: a word that is not the command's is refused (tools/lib/
   // replay-run.mjs, knownWords). A mistyped `--trial` was once nothing said, and the set went into the repo.
   knownWords(a, WORDS, { tool: 'node tools/judged.mjs', head: 'tools/judged.mjs' });
+  // The names of removed rides are read from the repo's text and no data of the game: before the data's check.
+  if (a.names !== undefined) {
+    const more = Object.keys(a).filter((word) => word !== '_' && !NAMES_WORDS.includes(word));
+    if (more.length) throw new Error(`--names goes with --write alone, and --${more.join(', --')} was given: it reads the repo's text files and the list, and rides nothing.`);
+    return names(a.write !== undefined);
+  }
+  if (a.write !== undefined) throw new Error(`--write goes with --names alone (\`${NAMES_WRITE}\`): a set writes by itself.`);
   // Then, before a ride is played, drawn or stored: the data on disk is the data set the MANIFEST names, or
   // the command ends here with NOT JUDGED (row O2013; tools/lib/judged-data.mjs).
   refuseDataOnDisk();
@@ -1686,7 +1882,7 @@ export async function main(a = args()) {
     jobsOf(a.jobs);
     return set(a);
   }
-  throw new Error(`Usage: node tools/judged.mjs --set <unit>[,<unit>]|all [--trial <dir>] [--seed N] [--tries N] [--jobs N] | --check | --ride <level>[,<level>] --rider <name> [--window <w>[,<w>]] [--seed N] [--out <dir>]   (units with a plan: ${Object.keys(PLAN).join(', ')})`);
+  throw new Error(`Usage: node tools/judged.mjs --set <unit>[,<unit>]|all [--trial <dir>] [--seed N] [--tries N] [--jobs N] | --check | --names [--write] | --ride <level>[,<level>] --rider <name> [--window <w>[,<w>]] [--seed N] [--out <dir>]   (units with a plan: ${Object.keys(PLAN).join(', ')})`);
 }
 
 if (process.argv[1] && at(process.argv[1]) === at('tools/judged.mjs')) {
