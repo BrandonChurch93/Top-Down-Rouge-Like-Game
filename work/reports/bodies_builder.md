@@ -8,6 +8,146 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 6:23 AM MT, R142: THE WORKING SHEET OF THE RALLYING ROAR'S HASTE ON A GUARD, A SOFT GLOW TWO WAYS (NOTHING BUILT; SHOWN, NOT APPROVED); ROW O1914: ONE CASE MORE IN frozen.test.ts (BORN GREEN, THREE CONTROLS); THE PUSH OF bb1a00cc (lines added only in this commit)
+
+WHAT THE BRANCH HOLDS NEW, seven commits over bb1a00cc67bff3d170a4f86eda3f8e93d5c423b1 (handed as bod248; pushed
+5:01:17 AM, f764cb3f to bb1a00cc on agent/world-bodies-o1607, MEASURED by ls-remote before and after):
+1. 7ff278b1c5ec7c60712fbaa2dd754410682edcad: tests/world/bodies/haste-glow.test.ts, new, 199 lines, nine clauses,
+   THE FAILING TEST FIRST: red 9 of 9 at 5:15 AM (no record stood).
+2. 2b5d4c3e36c822c8ff1916db35396ad8856bdc58: the lever, nothing of the build: src/world/bodies/dev/dev.ts (a still
+   of three bodies with a glow laid under one), src/world/bodies/dev/haste-glow-still.mjs (the stills),
+   assets-src/body-common/haste-glow-proof.py (the maker of the sheet and the record). tsc 5:21:05 to 5:21:21 AM
+   exit 0.
+3. 4c38f198992e335c35d31b5c9de1e9dfd4c8be6c: ONE turn of the look (COVER 1/5 in the stills script) and the sheet's
+   second size at 200 percent (ZOOM 2 in the maker).
+4. bd31714f1905d3a2639bef4d1d4d238cdb56b7ce: ROW O1914, tests/world/bodies/frozen.test.ts, 66 lines added.
+5. 5c94fbf1d3e18bdfe6f22726dada764d07716388: assets-src/body-common/haste-glow-faults.txt, what a fresh eye
+   faults, 4 lines.
+6. 76f55a70d624e62f9733f3cd474875a508ff9ff1: the record assets-src/body-common/proof/haste-glow.json and the
+   sheet in four files.
+7. This entry, the report alone.
+
+R142 (the lead's pr289 of 4:59 AM: "R142s condition stands: a sheet first, a hasted guard beside an elite with its
+gold rim and a plain guard, a soft glow that breathes, not a crisp line. BODIES BUILDER: that sheet needs no word
+of the contract and may be made NOW by a script; a WORKING look, shown, not approved."). The plan:
+game-plan/ENEMIES-bosses.md l.502, "Every guard it passes takes a pale gold rim glow (an on-body buff cue, to be
+drawn; never the danger colour)".
+
+PICK (WORKING, P1 to P7, read by floor reader 2 as my deputy with no line against it; the lead's pr247. THE
+STAMP: my notes say 5:05:56 AM, STATED, I cannot show that mail; the deputy's own notes hold his read of the test
+at 5:12:40 AM and of P5 and P7 at 5:15:18 AM, and those two hold. Every pick is marked PICK in
+src/world/bodies/dev/haste-glow-still.mjs and listed in the record):
+- WHO: the Boar Raider as a helper, plain and hasted, and its elite with the gold rim. It is the smallest of the
+  Keep's three guards (src/sim/boss/warlord.ts l.107 to l.115; each part.json l.7: Boar Raider 0.55 L, Gargoyle
+  Hound 0.7 L, Ogre-Knight 1.05 L), so the glow is shown where it has the least body to sit on.
+- HOW: the body's own white shape, the shape the elite's rim is made of, laid under the body 12 times round in
+  each of 4 rounds of growing reach, 48 shapes, no blur and no filter; whole strength 0.75; COVER 1/5.
+- COLOUR: halfway between `elite_rim_gold_rgb` #D9A441 and `veteran_ring_light_rgb` #F2EBDD: #E6C88F.
+- TWO WAYS: NARROW 6 device px past the body's dark edge, WIDE 12.
+- THE BREATH: three in the haste's 5 s (`warlord.roar_haste_s`), 100 ticks each, between half and the whole;
+  shown at ticks 0, 25 and 50.
+- WHERE: the four windows, on the palest and the darkest cut of the floor (out/work/bodies/judge-floors/
+  floors.json, sha256 0f22763bfb1322c99f1f7ec3a18ea83fc461b572855260aeafd430d0087f5f8c).
+UNDO: the five files of proof/, the faults text, the two scripts, the lever's lines in dev.ts and the test go;
+nothing of the game changes, for nothing of it was turned.
+
+THE SHEET (JPEG at 92, each under 3,000,000 B; the same four files go with the mail bod249):
+in assets-src/body-common/proof/, each named "Dusk Knight - WORKING PICTURE NOT APPROVED - The Rallying Roar's haste
+on a guard, a soft glow two ways (nothing built), part N of 4, <window> at 100 and 200 percent, main e6621f0f -
+WxH.jpg":
+- part 1 of 4, wide, 1418x3599, 2,036,988 B
+- part 2 of 4, iPad, 1682x4027, 2,483,380 B
+- part 3 of 4, upright phone, 1654x3981, 2,511,139 B
+- part 4 of 4, sideways phone, 1654x3981, 2,491,270 B
+Each shows, for the narrow and the wide way on the palest and the darkest floor: the plain guard, the hasted
+guard and the elite at the breath's lowest, middle and highest at 100 percent, the lowest and the highest at 200
+percent; and the two ways and the rim alone on flat black. The record: proof/haste-glow.json (21,458 B).
+Status line, as on each sheet: Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of
+the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+MEASURED by the maker, held by the test (tests/world/bodies/haste-glow.test.ts):
+- never the danger colour: the glow stands 73 and 72 (dE76) from the danger's stroke and fill; 0 px in the
+  danger's window.
+- soft, not crisp: the steepest fall of strength in one pixel is 0.28 to 0.45 for the elite's rim, 0.19 for the
+  narrow way, 0.10 for the wide; the reach 4, 6 and 12 px.
+- it breathes: the three shown strengths differ, lowest under middle under highest.
+- 0 px of the plain guard's and of the elite's sides change with the glow.
+MEASURED, the test file alone (by the bin, the cache off, niced), on the five files and 5c94fbf1: green 6:18:31 to
+6:18:36 AM, exit 0, 1 file, 9 passed of 9, 0 failed, 0 skipped. Red first 9 of 9 at 7ff278b1, but of the missing
+record alone; so FIVE CONTROLS (the deputy's ask), each one word turned in a copy of the record laid over it by cp
+and laid back by its sum, each 1 failed (that clause alone, at the line named), 8 passed of 9:
+- C1 6:20:06 to 6:20:10 AM, one sign of a source's sum: red at l.88.
+- C2 6:20:17 to 6:20:21 AM, the glow's colour one step off: red at l.113.
+- C3 6:20:28 to 6:20:33 AM, one place with 1 px in the danger's window: red at l.132.
+- C4 6:20:38 to 6:20:43 AM, the narrow way's steepest fall the rim's own: red at l.157.
+- C5 6:20:49 to 6:20:54 AM, the breath's low another: red at l.172.
+WHAT THE TEST DOES NOT HOLD: that the glow READS. It holds what the record says of colour, softness, breath and
+sides; the eye's faults are below.
+
+WHAT A FRESH EYE FAULTS (mine, after the look at all four windows at full size; kinds of kit/FAULTS.md l.7; no
+number; the same words stand on the sheet):
+- NARROW: at the breath's lowest the hasted guard is not told from the plain one at 100 percent; at its highest it
+  reads as a thin pale line, a second outline, close to the crisp line that was not asked for and to a veteran's
+  pale ring (one thing reads as another); on the pale paving it sinks toward the floor.
+- WIDE: told at the middle and the highest, a soft haze and no line; faint at the lowest; it lies on the floor
+  round the body (LR328 (3), game-plan/LEAD-RULINGS.md l.415: "Glow and light sit on a thing or a body, never on
+  the bare floor") and washes out the guard's ground shadow.
+- BOTH: cream or warm white on the grass, not gold; the shape's rounds step at 200 percent (visible seam or edge);
+  nothing moves on a sheet, so the breath itself is not judged; a larger guard is not shown.
+- OF THE SHEET ITSELF (its layout, not the look): the rows' labels and pictures stand flush at the left edge while
+  the legend has a margin; the 200 percent pictures are cut close round the three bodies. Not mended.
+NO LOOK IS JUDGED OR CALLED FINISHED (the lead's b5). ONE turn of the look was made (COVER, because the first
+stills read too weak: the glow hardly told at all); what remains is said and not tuned.
+
+approved pictures NOT CHECKED (the tree is narrowed). Software drawing (SwiftShader), Chromium 159.0.8154.6.
+
+HOW IT CAME, with every stop:
+- stills, first try, after the deputy's GO of 5:24:03 AM: exit 124, ended by MY bound of 600 s, nothing written
+  (the packer is the script's first step and runs some 570 s niced). Second try, bound 1,500 s, 5:37:23 to
+  5:46:56 AM, exit 0, 573 s.
+- the maker, first try, 5:48 AM: exit 1, a sheet of 3,120,512 B over the limit of 3,000,000 B at 300 percent. The
+  limit was not raised (K1); the second size became 200 percent.
+- third stills run after the turn, 5:58:35 to 6:08:21 AM, exit 0, 586 s, 97 files, 15,715,393 B. The maker's
+  second try 6:08:37 to 6:08:40 AM, exit 0.
+- the faults text committed (5c94fbf1), then the maker's last run, 6:15:52 to 6:15:56 AM, exit 0: it removed the
+  four sheets of its second try (named by whole path to the deputy first) and wrote the four above with the fault
+  lines in the legend, and the record. The record's tree word names 5c94fbf1, the tree the maker ran on.
+- The stills are those of the third run, on 4c38f198; commits 4 and 5 turn a test and a text, no drawing code.
+
+ROW O1914 (the lead's kp129 of 5:23 AM: "ONE case more in tests/world/bodies/frozen.test.ts, the hit under
+Flashing reduced on a held body as settings l.97 has it, its tooth shown by a control, tests alone, a NO MOVER,
+read by floor reader 2"). One `it` in the describe of the ice, 66 lines: a Boar Raider held by the ice and hit,
+by the word of sink.flashing (game-plan/GAME-PLAN-settings.md l.97, l.36): with no word and at the setting's start
+the white shape whole; reduced, one shape in the pulse's colour at the capped strength, laid over and not added,
+no more than half of on's, the same as a free body's, gone after the tint's own ticks; off, none; the ice the
+same whatever the word; a held elite the same under its veil. BORN GREEN: the painter lays the hit after the key,
+held or not (src/world/bodies/regular.ts l.400 to l.408). THE ROW DOES NOT OPEN AGAIN AS A FAULT.
+MEASURED, the file alone each time: three controls, each one turn of regular.ts l.401 laid in by cp and laid back
+(its sum read each time), each 1 failed (the new case alone), 25 passed of 26: C1 5:52:14 to 5:52:18 AM (reduced
+lays the white whole), C2 5:52:24 to 5:52:28 AM (reduced lays nothing), C3 5:52:34 to 5:52:38 AM (off lays the
+tint). Green 5:52:44 to 5:52:48 AM, exit 0, 26 of 26. tsc once, alone, 6:11:01 to 6:11:16 AM, exit 0, no line.
+
+SLIPS, mine, each told when it was seen:
+- one `git add` of the O1808 round without the two -c words (K1's rule since: every git that writes carries both).
+- the first close's message sum was read from `%B`; the deputy's form is cat-file after the first empty line.
+- the stills' first bound of 600 s (above).
+- THE CLOCK: floors.json was written 04:59:18 UTC, which is Dec 12, 9:59:18 PM MT; I first read it as MT. The
+  machine's clock and its file times are UTC.
+- python outside S8 and the named makers: a syntax check (`ast.parse`), a no-op `-c` at 6:11 AM, and three reads
+  of the record's words (6:10 and 6:16 AM); none wrote a file.
+- one read of git's file list piped into a grep that ends at its first line (6:13 AM), near K1's "pipe no git
+  into head".
+
+NOT DONE: nothing of the haste is built: `hasteUntil?: Tick` on the enemy item is the contract builder's (O3597,
+the lead's YES, later), then the rim is mine. Not shown: the banner's glow beside the haste (l.502), the Gargoyle
+Hound and the Ogre-Knight as guards, motion.
+NOT RUN: the whole npm test; every test file but the two named; the build; tests/ui/carry.test.ts and
+carried-blanks.test.ts (never on this seat).
+KNOWN RED, not mine to cure now: tests/world/bodies/boss-flash.test.ts l.42 (the lead's pr271: the known, ruled
+state until the renewal of the 23 stored rides).
+WAITING: the lead's GO for the renewal (since 2:41 AM); the contract builder's word (O3597); the scene builder's
+arrival-held word (pr293).
+
 ## Dec 13, 2026, 4:57 AM MT, ROW O1808: A TEST THAT NAMES THE TAKES THE REGULAR OGRE-KNIGHT'S THREE WIND-UP KEYS ARE OF (BORN GREEN, 14 CONTROLS, ONE GUARD); THE PUSH OF f764cb3f; THE KEEPER'S PICK 2537 (lines added only in this commit; the test is the commit before it)
 
 WHAT THE BRANCH HOLDS NEW, two commits over f764cb3f58af4e01940952f9ede510daf4bec70b:
