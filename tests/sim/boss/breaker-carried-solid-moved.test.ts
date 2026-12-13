@@ -18,10 +18,19 @@
 //   (A) the stone taken up as the opening ends: 'moved';
 //   (B) the stone taken up at a Rise again: 'moved';
 //   (C) the drum pushed: 'moved';
-//   (D) PICK (the contract's word is grounded on "NOTHING ENDED"; ENEMIES-bosses.md l.111, what the boss made
-//       leaves the field with it): where the fight ENDS, the stone and a lying drum END with their boss, so
-//       their end is told with no word, 'lowered', as before. To undo: say 'moved' in the seam `over` too,
-//       and turn this clause.
+//   (D) where the fight ENDS the stone and a lying drum END with their boss: no 'moved' there (the contract
+//       builder's word of Dec 12, 2026, 10:53 PM MT: "'moved' stands only where nothing ended; at the Boggart's
+//       death the stone ends"). WHICH word of an end is the plan's own word for that end (R181):
+//       - the stone: 'sunk'. The Boggart's death (boss-cards/LA7-gloaming-glade.md l.43): "leaving the stone
+//         club to sink into the moss and vanish". PICK (the line is worded of the stone that slips from its
+//         hand; of a stone that stands planted as it dies no other line speaks): the planted stone ends by
+//         the same word. To undo: no word in the seam `over`, and 'lowered' here.
+//       - a lying drum: 'lowered', no word. The Titan's death (boss-cards/LA8-dawnreach-terrace.md l.46)
+//         names the column's drums, "the column drops and its drums roll apart", and no end of a drum that
+//         lies on the floor. PICK (no line of the plan says that a signature's solid leaves the field with
+//         its boss; ENEMIES-bosses.md l.111 says it of helpers alone, "When the boss dies its helpers fade
+//         with it, as ash"; src/sim/boss/breaker-la8.ts, the seam `over`, takes the drums off): it ends
+//         with no word of its own. To undo: the word in that seam and here.
 // What the field does with the word is the field's and the contract's stub's; their own tests hold it.
 // No number of the game is typed here: every length is read from the settings or the kit's own marks.
 import { describe, expect, it, vi } from 'vitest';
@@ -43,9 +52,10 @@ vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 type Ended = Extract<SimEvent, { type: 'barrierEnded' }>;
 
-/** The words of the contract, held by tsc: the word of a thing that goes on, and the word of no word. */
+/** The words of the contract, held by tsc: the word of a thing that goes on, the word of no word, and the word of a sinking. */
 const MOVED: BarrierEndHow = 'moved';
 const LOWERED: BarrierEndHow = 'lowered';
+const SUNK: BarrierEndHow = 'sunk';
 
 // Stages of the tests, no numbers of the game: shares of a length.
 const HALF = 2;
@@ -125,12 +135,12 @@ describe('O3512, the Standing Stone of land 7: taken up, it goes on in the Bogga
     expect(endsOf(f, id).map((e) => e.how)).toEqual([MOVED]);
   });
 
-  it('(D) as the Boggart dies the stone ENDS with it: ONE end, told with no word of the owner\'s (\'lowered\')', () => {
+  it('(D) as the Boggart dies the stone ENDS with it: ONE end, told by the card\'s own word for it, a sinking (\'sunk\')', () => {
     const f = breaker(SIGN.land);
     const id = planted(f);
     expect(hit(f, bossBody(f).hp * HALF).killed).toBe(true);
     expect(f.state.field.barriers ?? []).toHaveLength(0);
-    expect(endsOf(f, id).map((e) => e.how)).toEqual([LOWERED]);
+    expect(endsOf(f, id).map((e) => e.how)).toEqual([SUNK]);
   });
 });
 

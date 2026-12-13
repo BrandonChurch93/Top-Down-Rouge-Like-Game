@@ -1,5 +1,44 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 199: NO MOVER BY ITSELF (A TEST TURNED ALONE; THE HEAD IS A MOVER BY J 188 AND J 194 UNDER IT). O3512, A SECOND RED: THE STONE AT THE BOGGART'S DEATH IS TOLD 'lowered', AND THE CARD SAYS IT SINKS
+
+WRITTEN 10:57 PM MT, Dec 12, 2026 (clock read 10:57:00 PM). Branch `agent/boss_builder-o3030-one`, ONE commit
+over 7c5afe5228d470ff3b60429b5edb27c4f42e8718 (J 198, PASSED by floor reader 9 at 10:54:34 PM, at origin, read
+back 10:54 PM). Never rebased, never forced, no join. No file of src is touched: my own test of J 196 is
+turned in one clause, and this record.
+
+The contract builder (10:53:34 PM), on my reading of the seam `over`: "my clause will NOT read otherwise.
+'moved' stands only where nothing ended; at the Boggart's death the stone ends, so no 'moved' there. Which
+word of an end it is stays yours by R181 (... the plan's own word for that end); READ for your pick,
+game-plan/boss-cards/LA7-gloaming-glade.md l.43: 'leaving the stone club to sink into the moss and vanish'."
+
+READ by me on my tree, the whole line: "Death: 1, it sits down heavily, the stone slipping from its hand;
+2, the crown's glow goes out cap by cap; 3, it slumps forward over its knees; 4, its bark hide crumbles into
+moss-dust and drifting spores that fade over 1.0 s, leaving the stone club to sink into the moss and vanish."
+R181 (src/sim/contract/types.ts): "'sunk': where the plan's word for that end is a sinking (it sinks, they
+sink)". So my pick of J 196 ('lowered' at the Boggart's death) stood on no line of the plan while a line of
+the card words that end: IT IS TURNED. The lead's bb115 logged the pick for PICKS.md "at the landing" and
+ruled nothing on it; he is told in my mail of this lot.
+
+MY PICK NOW, working (rule 24), marked in the test's head: the card's line is worded of the stone that slips
+from the Boggart's hand; of a stone that stands PLANTED as it dies no other line speaks; the planted stone
+ends by the same word, 'sunk'. To undo: no word in the seam `over`, and 'lowered' in clause (D).
+The lying drum at the Titan's death keeps 'lowered': boss-cards/LA8-dawnreach-terrace.md l.46 names the
+column's drums ("the column drops and its drums roll apart") and no end of a drum that lies on the floor.
+
+tests/sim/boss/breaker-carried-solid-moved.test.ts (+16, -6; 208 lines): clause (D) of the stone asks 'sunk';
+the head of the file words (D) anew and says truly what ENEMIES-bosses.md l.111 says (helpers alone), which
+mends the loose cite the deputy named (J 198, remark (2)).
+
+MEASURED on 7c5afe52 with the test turned, alone (log sunk-red-1, 10:56 PM): 1 failed, 4 passed of 5, exit 1:
+the stone's (D), "expected [ 'lowered' ] to deeply equal [ 'sunk' ]" (l.143). tsc 0 lines (log tsc-sunk-1).
+
+K1's word of 10:56:06 PM, by floor reader 9: the head 72c71461 "is a mover by rows under it, and the leads
+bb115 keeps its own reading NOT MEASURED until the one renewal; it rides in no round before the stored rides
+are made anew"; "the hour of his O3059 join I name after main has moved".
+
+NOT RUN: the whole list, the build, the page, the stills, any stored ride.
+
 ## J 198: NO MOVER BY ITSELF (A RECORD ALONE; THE HEAD IS A MOVER BY J 188 AND J 194 UNDER IT). O3512 AT ORIGIN; THE DEPUTY'S THREE REMARKS; CLAUSE (D) SEEN RED IN A CONTROL; O3059'S WORD
 
 WRITTEN 10:52 PM MT, Dec 12, 2026 (clock read 10:52:06 PM). Branch `agent/boss_builder-o3030-one`, ONE commit
