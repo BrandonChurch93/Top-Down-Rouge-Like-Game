@@ -50,6 +50,10 @@ export const POCKET_NEVER = NO_TICK;
  * The stated cap of a run, in calls of step(): twice the level's length. A run that reaches it has not ended
  * by a named end (a boss no weapon can kill holds the wave clock for ever); the bed says so and holds the
  * run's ticks to the same rules.
+ * PICK (row O2420 of work/OWED.md; no line of the plan names the bed's riders or their cap; the riders'
+ * builder's reading, work/reports/riders_builder.md, RIDERS-BI, section 3): neither the kiter nor this cap
+ * changes. The kiter is the bed's watcher of the rules at every tick and no measure of a level; a level's
+ * end is ridden by the fighter. To undo: a kiter who closes on a boss in its ring, in this file.
  */
 export const CAP_STEPS = 2 * ticksOf(level.lengthS);
 
