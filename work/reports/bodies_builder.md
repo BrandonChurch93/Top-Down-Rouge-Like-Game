@@ -8,6 +8,142 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 1:45 PM MT, ROW O3785: A DEATH IN THE ICE MEASURED: THE TWO TICKS OF THE DEATH ARE ASKED; THE THIRTEEN READ; O3706 c3 SET RIGHT (TESTS ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: 6b63b7106548358f6ed916d054d854d134976238 (row O3779, its entry and the
+correcting entry, below) was pushed at 1:23:34 to 1:23:36 PM MT (my clock) to agent/world-bodies-o1607 (0719ae11
+to 6b63b710, MEASURED by ls-remote before and after in the script's print, the AFTER line read by me against
+the sha) behind floor reader 2's PASSED of the tip and his own line (1:23:03 by his clock), under the standing
+leave; K1 read it back at 1:25:34 PM by his clock. The lead has it as bod274, the keeper by its full sha.
+
+SLIPS, mine, since the entry below: FOUR; nothing of the tree or the store touched by any.
+1. ONE CALL SENT CUT OFF. A call of mine that wrote notes through an open heredoc left my seat cut off in its
+   middle: three half lines went into a notes file under /tmp. I set the file right from a copy of its lines
+   before them and wrote the row anew; the stray copy stays where it lies (nothing is removed without K1's line).
+   What I do now: a call is read to its last line before it is sent, and a note goes in by a closed, quoted text.
+2. A PRINT OF MINE MISREAD FOR A MOMENT. A ride of the old text under a control showed in its status the record
+   alone and not the test; I took that for a moment for a lay that had not happened. It was right: the old text
+   is the head's own blob, so the test shows in no status line. Checked by one read of the blob before I went
+   on. What I do now: a status a ride saw and a status read live are each printed under their own name.
+3. A CLOCK WRITTEN AND NOT READ. Two mails of mine (to floor reader 2 and to K1) and one note said "clock read
+   1:44 PM"; I had not read the clock for them: it was about 1:38 (the looked-for's own clock, 1:37:45, was
+   read by the command). K1 named it by his own clock (1:40:06). No measure and no hour of this file stood on
+   it. What I do now: the clock is read by the command in the same call that writes a time, every mail.
+4. A LINE'S NUMBER ONE OFF, in my looked-for lines of the true control (this entry): I named the old text's line of
+   the lists "old l.130" (the comment's line); it is old l.131. Floor reader 2 read it right before the rides.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+ROW O3785 (1:26 PM by his clock): tests/world/bodies/ice-come.test.ts, read whole (l.1 to l.94, 5 cases by a
+search of the whole file). The fifth case's title says the body is "held and living on the tick before it,
+dead on it". Its walk asked of every tick THAT IS THERE its rules by its k and its number; no line asked that
+the tick before the death (k -1) or the death's own tick (k 0) is in the dying strip: a record whose dying
+strip has neither was green.
+THE CURE, a test alone, in that case, before the walk: TWO new expects under two lines of comment (l.88: a tick
+k -1 is in the strip; l.89: a tick k 0 is in the strip; the window in each line). 4 lines in, none out; no
+expect out; the case count stays 5. No source of the game, no byte of the record and no file of another seat
+is turned.
+
+THE COMMIT: 652831fdc27e5a1f8821a254a086a0beb13419e2 over 6b63b710, one path, 4 lines in and none out. The new
+text, the two controls, the old text under each and the looked-for lines were read whole by floor reader 2
+before the rides, his GO (1:26:02 by his clock); K1's yes for the seven calls, the two copies of the made
+record and the old text's lay named to him (1:25:57 by his clock); the end line of the seven and the message
+read by floor reader 2 (1:30:02 by his clock), the staged list CLEARED (1:31:34 by his clock), his PASSED of
+the commit, 1:32:52 by his clock.
+
+MEASURED, Dec 13, 2026, MT (my clock), the file ONE call alone each time, niced, --fsModuleCache=false, node 0
+before each, free room 3,705 MB throughout; seven calls, each once, each as written before it rode:
+- OLD, the text as it lay (981c1ee4…): 5 of 5 (1:26:36 to 1:26:37 PM).
+- GREEN, the new text (a940c5a7…): 5 of 5 (1:26:48 to 1:26:50 PM).
+- TWO CONTROLS, one a clause: EACH TURNED A COPY OF A RECORD AND NO CODE OF THE GAME. The record is a made file
+  of a maker (assets-src/body-ice/proof/come-measures.json, come-proof.py over a browser's measure). Each
+  control is a copy of it with ONE tick's OBJECT out of the wide window's dying strip (8 lines out, none in; no
+  k turned, so that no old line of the walk is broken by it); laid over the record by cp for the one ride and
+  the record laid back by its sum (6091a1c8…) in the same step by the runner; never staged; the maker not run.
+  cA, the tick k -1 out: the new text RED at l.88 and at no other (1:26:58 to 1:27:00 PM).
+  cB, the tick k 0 out: the new text RED at l.89 and at no other (1:27:10 to 1:27:12 PM).
+  Each in one clause, ONE AssertionError (wide: expected false to be true) and no other kind of error, 1 failed
+  and 4 passed, at the line written before its ride.
+- THE OLD TEXT UNDER EACH CONTROL, RIDDEN (the lesson of the correcting entry below): the old text laid over
+  the test by cp for the one ride beside the copy, the new text and the record laid back by their sums in the
+  same step, never staged. Under cA: 5 of 5 (1:27:20 to 1:27:22 PM). Under cB: 5 of 5 (1:28:03 to 1:28:04 PM).
+  So it is MEASURED, not stated, that the old text let such a record through.
+- The type check once, alone, after the last turn: exit 0, the compiler wrote no line (1:28:13 to 1:28:28 PM).
+  The status before the first call: clean; after the last: the test file alone.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and
+held.test.ts (bod235); the maker and its browser's measure.
+NOT SEEN RED: the phone's dying strip without one of the two ticks (the same lines, the walk's second turn;
+STATED by reading).
+NOT ASKED by the new lines: that the strip has one tick k -1 and one k 0 and no second.
+
+THE THIRTEEN EARLIER ENTRIES, READ ROW BY ROW (owed by the correcting entry below, which called their words "the
+control(s) on the OLD text (that the old text passes ...) is STATED by reading" UNKNOWN). Reading alone, in my
+kept copies in scratch, no ride and no git; each old text read against each of its controls. THE RULE I READ
+BY: where the cure is a NEW CASE, the control's own ride measured the old cases (its "passed" count is theirs);
+where it is a line INSIDE an old case, the lines after it were masked by the throw, and those I read one by
+one against the turned line.
+ 1. O3774 (ice-mark-proof): TRUE BY READING (the turned lay stands by its name in no old line; 5 old cases green).
+ 2. O3770 (ice-mark): TRUE BY READING (the turned word stands in no old line).
+ 3. O3762 (flash-out): TRUE, MEASURED by the control's own ride (a new case; the eleven old cases green under it).
+ 4. O3758 (ice-half): TRUE BY READING (the turned words stand in the old text's type line alone).
+ 5. O3756 (hold-end): NOT KNOWN BY READING ALONE. The controls turn copies of source and the new expects stand
+    inside two old cases; the nine other cases are MEASURED green; whether a masked old line would be red is
+    not to be had from the test's text. It stays UNKNOWN here; it would take one ride of the old text under
+    each of its four controls, named first with its count. NOT ASKED YET.
+ 6. O3753 (death-box): TRUE BY READING (one old call alone reaches the turned line, and it asks "not undefined").
+ 7. O3747 (thaw): TRUE BY READING (three controls; the masked lines ask a face's colour against another lay's
+    face, walk an empty list, or ask a count that is none).
+ 8. O3738 (painter): TRUE BY READING (three controls; the masked lines ask the gold half, the key, the opacity
+    and the greatest reach, none of them moved by the one more).
+ 9. O3731 (glass): TRUE BY READING (two controls; the masked lines ask the ice's told box and the ice's pieces
+    after the wash, both moved alike).
+10. O3725 (frozen): TRUE BY READING (the two masked lines find the rim by its two colours and ask the told box).
+11. O3709 (baked): TRUE BY READING (three controls; the masked lines lay a tinted body, a body not held, or ask
+    the shapes in the ice's colour alone).
+12. O3708 (reduced-hit): TRUE BY READING (every old expect read the FIRST flash picture alone; each control's
+    second is the first once more).
+13. O3707 (boss-hit-door), all four controls: TRUE BY READING (every old expect went through a reader that kept
+    the pulse's colour alone). O3706 (boss-hit-cap): c1, c2, c4 TRUE BY READING; c3 FALSE BY READING, below.
+
+THE ONE FOUND FALSE: ROW O3706 (boss-hit-cap.test.ts), ITS CONTROL c3. THE FALSE LINE, MINE, by its words: the
+entry of O3706 with O3707 below says under NOT RUN "the four controls on the OLD texts (that the old texts pass
+them is STATED by reading)". For the cap's c3 that is FALSE BY READING. c3 (regular.ts l.406) lays its one shape
+more beside the tint, so under REDUCED alone; a regular under ON lays the white (l.402) and no more. The old
+text's own line (old l.131, now l.142: the frames and colours of EVERY flash picture under on against those
+under reduced) has one picture more under reduced than under on: the old text would have been red on c3 too
+(by reading; NOT ridden). So c3 did not show that the old text was thin. What stands of that row: the new line
+l.138 is red under c3 (MEASURED then, 9:34 AM), so it has its tooth; the three other new lines and the door's
+four are as the entry says. What was false is only that the old text let c3 through.
+THE TRUE CONTROL, RIDDEN NOW (no amend; nothing of the tree is turned by it): cT, a copy of
+src/world/bodies/regular.ts (30975d58…) with ONE line in after l.407, inside the hit's block after both ways
+of the hit: wherever a hit is laid, one flash shape more at the body's place, a bit off the pulse's colour,
+at the body's opacity: under on AND under reduced alike. A copy of SOURCE of my own folder, no made record;
+laid over the source by cp for the one ride and laid back by its sum in the same step by the runner, never
+staged, no type check over it. The texts, the runner and the looked-for lines (their clock 1:37:45 PM, mine)
+read by floor reader 2 before a call rode (1:43:29 by his clock); K1's yes for the two calls and the old
+text's lay (1:40:06 by his clock). TWO CALLS, each once, ONE call alone, niced, --fsModuleCache=false, node 0
+before each, each as written before it rode:
+- T1, the PRESENT text (44193ab7…, 7 cases) over cT: RED at l.138 and at no other (1:44:06 to 1:44:11 PM): ONE
+  AssertionError, 1 failed and 6 passed.
+- T2, THE OLD TEXT (901c219a…, the text before row O3706, laid over the test by cp for this one ride, the
+  present text laid back by its sum) over cT: 7 of 7 (1:44:20 to 1:44:24 PM).
+So it is now MEASURED that the old text was green on a hit that lays a shape of another colour under on and
+under reduced alike, and that the line l.138 catches it.
+NOT RUN for this: the old text under c3 (its red is by reading); the door's test under cT; the type check (no
+.ts of the tree turned).
+
+STILL HELD, seen in files read whole and not taken yet, each a row of its own before anything is laid:
+- tests/world/bodies/ice-phial.test.ts (211 l, 11 cases), the keeper's ROW O3790: three thin teeth (a real case's window by
+  its name; the count of pictures timed, asked of the caps alone; the trial's touchedPx). Its texts are with
+  floor reader 2, the find with the keeper, K1's yes for its nine calls had (1:43:32 by his clock). NEXT.
+- tests/world/bodies/ice-thaw-time.test.ts (103 l, 5 cases) and tests/world/bodies/ice-turn-proof.test.ts (93 l,
+  5 cases): read whole, things weighed in each, not named as finds yet.
+- tests/world/bodies/ice-offers.test.ts (123 l), its last case (no file shown read by its walker): WEIGHED AND
+  NOT TAKEN, a working pick of mine: the walker throws where src/ is not there, and that it read no file can be
+  shown by no control without turning the test's own walker.
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): NOTHING IS LAID and no test of it is
+committed before the lead's word on the effects painter's sheet. Not come by this entry.
+
 ## Dec 13, 2026, 1:18 PM MT, ROW O3779, A CORRECTION: A LINE OF ITS COMMIT AND OF ITS ENTRY WAS FALSE; THE TRUE CONTROL MEASURED (A TEXT ALONE)
 
 NOTHING OF ROW O3779 WAS PUSHED BEFORE THIS ENTRY. The two commits below it stand as they were made (no
