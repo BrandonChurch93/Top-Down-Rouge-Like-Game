@@ -6,9 +6,14 @@
 // weapons' status bag, which no other module reads, so the word is the weapons' as `freeze` is. The
 // contract holds the word and its sentence; the weapons fill it and the lords call it. No number of the game
 // is typed: the id here is one no body of the fixture carries (a body unknown is passed by).
+// A SECOND CALLER (row O3587; the lead's pr279 of Dec 13, 2026, 3:39 AM MT): the lords' frame at the take-up of a
+// lord's fight, where a lord started anew carries no status of the old fight. The last clause holds, with the
+// real weapons, that a second call changes nothing the first left; the body's hit points are the data's.
 import { describe, expect, it } from 'vitest';
-import { hashState, makeFixture, stubModules, stubWeapons } from '../../../src/sim/contract/index';
+import { settingNumber } from '../../../src/data/index';
+import { hashState, makeFixture, sharedStatus, stubModules, stubWeapons } from '../../../src/sim/contract/index';
 import type { Ctx, State, WeaponsModule } from '../../../src/sim/contract/index';
+import { weapons } from '../../../src/sim/weapons/index';
 import { readLimit } from '../integration/limits';
 
 readLimit();
@@ -42,5 +47,21 @@ describe('WeaponsModule.endDots: a lord\'s gate ends the Bleed and the Burn on i
     const id = idOfNone(state);
     ctx.modules.weapons.endDots?.(state, ctx, id);
     expect(ended).toEqual([id]);
+  });
+
+  it('called a second time on the same body, with the real weapons, changes nothing the first left and tells nothing (row O3587; the lead\'s pr279 of Dec 13, 2026)', () => {
+    const f = makeFixture({ modules: { weapons } });
+    const e = f.modules.enemies.spawn(f.state, f.ctx, { body: 'none', form: 'regular', pos: f.state.rider.pos, hpMult: settingNumber('revive_health'), hp: null, slot: -1 });
+    sharedStatus(e).burning = true;
+    const before = JSON.stringify(f.state);
+    f.ctx.modules.weapons.endDots!(f.state, f.ctx, e.id);
+    const first = JSON.stringify(f.state);
+    const told = f.ctx.events.length;
+    // The control: the first call did leave something: the shared key of the Burn went with it.
+    expect(first).not.toBe(before);
+    expect(sharedStatus(e).burning).toBeUndefined();
+    f.ctx.modules.weapons.endDots!(f.state, f.ctx, e.id);
+    expect(JSON.stringify(f.state)).toBe(first);
+    expect(f.ctx.events.length).toBe(told);
   });
 });
