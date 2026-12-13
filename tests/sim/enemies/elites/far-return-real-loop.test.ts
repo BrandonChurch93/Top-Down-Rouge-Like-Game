@@ -28,13 +28,15 @@
 // own words; ../elite-top.test.ts), and is brought back again and again, never having come on screen.
 // Stopped one grace after the last of RETURNS of them.
 //
-// A FAR RETURN, as this file reads one (the rules send no event of it): a step before which his circle lay
+// PICK (ENEMIES-elites.md l.18 says "it re-enters" and names no sign of it; the rules send no event of it):
+// A FAR RETURN, as this file reads one, is a step before which his circle lay
 // farther past the view's edge than the margin and after which it lies no farther than the margin, he
 // himself set by that step at least the margin less the spawn margin (no gait walks that in a step: it
 // is the least the rules' own setting moves him, from past `despawn_far_margin_L` to `spawn_ring_margin_L`).
 // It is read so, and not by his first tick on screen going back to none, because one the knight rides on
 // from is brought back again before he was ever on screen (MEASURED here: a first draft that read the
-// tick alone saw one return of the Captain where the rules made one every six seconds).
+// tick alone saw one return of the Captain where the rules made one every six seconds). To undo: the
+// reading of a return in the ride below ("A FAR RETURN (the header's reading)").
 //
 // HELD, at each far return of the watched elite:
 //   - no event of that step names him (said in the log, and held: the scene has to read the body);

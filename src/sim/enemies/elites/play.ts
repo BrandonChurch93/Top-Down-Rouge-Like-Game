@@ -1093,9 +1093,11 @@ function snap(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, cut?: readonly En
  * "whoever laid it"): were a body left on it past its link, a link the War Banner of his land lays on that body
  * afterwards would be read as his, and his next Recovery would say a snap that cuts nothing (l.57, "active
  * Shield-Wall Rally links snap immediately"; the lead's line el52 of Dec 11, 2026, 3:50 PM MT).
- * Asked in the hand's own tick, before any body thinks, and not in his think: a held body does not think while
- * its links run on, and a Banner that thinks before him on the tick his link ends would link the body first.
- * A rally links only a body with no link, so none lays one between the end of his and this.
+ * PICK (l.57 says the links "snap immediately" and names no tick on which a link that ran out leaves his
+ * list; work/reports/elites_builder.md, ELITES 136, PICK 1): asked in the hand's own tick, before any body
+ * thinks, and not in his think: a held body does not think while its links run on, and a Banner that thinks
+ * before him on the tick his link ends would link the body first. A rally links only a body with no link, so
+ * none lays one between the end of his and this. To undo: the one line of `tick` that asks it, and `shed`.
  */
 function shed(state: State, bag: EliteBag): void {
   bag.rallied = bag.rallied.filter((id) => {
@@ -1944,6 +1946,10 @@ function keepBand(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
     end = least;
     pursues = true;
   }
+  // PICK (l.331, "retreats at Slow if rider closes inside 2.00 L", says not whether a rider AT that length is
+  // inside): he is not, `<` of `begin` below, for a band and for a least range alike. The Belly Belch's
+  // "closes inside 1.80 L" (l.185) is read the other way (./cards.ts). A place a rider stands on for no
+  // time. To undo: the sign.
   if (d >= end) bag.back = false;
   else if (d < begin) bag.back = true;
   if (bag.back) {
@@ -2459,6 +2465,12 @@ export const elites: Hand = {
     if (cards.length === 0) return;
     const bag = bagOf(e, cards.length);
     const tick = state.clock.tick;
+    // PICK (the frame's `leave`, ../frame.ts, "spend its hazards and links", names no kind; ENEMIES-elites.md
+    // l.20 has "shots already loosed fly on" through a Freeze and no line names a loosed shot whose elite is
+    // killed or withdraws; ENEMIES-behaviours.md l.269, "Shooter death does not cancel a warned released
+    // glob", is said of the Toad alone): every hazard of his list goes with a body that leaves, killed or
+    // withdrawn, a shot already loosed too, as the module spends a regular's (../index.ts, `spendHazards`).
+    // To undo: pass by a `loosed` one here, and the module's own.
     for (const rec of bag.hz) {
       const h = hazardOf(state, rec.id);
       if (h) h.phase = 'spent';

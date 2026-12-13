@@ -527,6 +527,8 @@ function turn(ux: number, uy: number, a: number): Vec {
  * PICK (ENEMIES-elites.md l.74 "to left, right and forward-left of his boots": the plan gives no sign): left
  * is the bearing turned against atan2's sense, so on a ground whose y runs down the screen it is the body's
  * own left. To undo: swap LEFT and RIGHT.
+ * PICK (l.74 and l.349 say "forward-left" of a site and name no angle): as far ahead as to the left, halfway
+ * between AHEAD and LEFT. To undo: FORWARD_LEFT.
  */
 const AHEAD = 0;
 const LEFT = -PI / 2;
@@ -1035,6 +1037,10 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       // ("while Stampede is on cooldown" as the lead ruled the word, `Card.after`: after the first card). With no
       // Stampede ever made and none that may begin, "the rest of its own When" is the nearer ring (`Card.instead`):
       // the wider one counts from a Stampede's Recovery (`fresh`), and there was none.
+      // PICK (l.185, "closes inside 1.80 L", says not whether a rider AT that length is inside): he is, `<=`
+      // of near_L below, as the card's other ring is read. The Blizzard Caller's "closes inside 2.00 L"
+      // (l.331) is read the other way (./play.ts, `keepBand`). A place a rider stands on for no time. To
+      // undo: the sign.
       after: 0, instead: true,
       when: (look) => ((look.fresh === 0 && look.d <= n('range_L')) || look.d <= n('near_L') ? look.lock() : null),
     });
@@ -1462,6 +1468,10 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       // l.507: in range and within axis_L of one of the four cardinal axes from his boots; the march runs down that axis.
       // l.502, "Marches straight onto an unblocked terrace inlay line": his arrival is this card once made, for
       // the Cross that comes after it (`Card.arrives`, the lead's ruling). Its own cooldown is not begun by it.
+      // PICK (l.507 names "one of the four terrace cardinal axes" and none for a rider within the width of
+      // two, which he is only on a diagonal of the boots): the axis he is farther down; level on two, the one
+      // that comes first in CARDINALS, going round from the ground's +x through +y. To undo: `along > far`
+      // below. Held by ./sweep-edges.test.ts ("stands on two of the Judicator's axes at once").
       arrives: true,
       when: (look) => {
         if (!inRange(h, look)) return null;
