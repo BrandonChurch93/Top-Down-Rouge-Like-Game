@@ -58,8 +58,12 @@ function loopRide(row: BossRow, rider: LoopRider): BossRide {
     state.rider.hp = state.rider.maxHp;
     all.push(...sim.step(rider === 'standing' ? STAND : away.inputs(state)).events);
     const fight = state.boss;
+    // The level's next fight has begun (this one ended inside the played time): what follows is not this row's.
+    if (fight !== null && fight.fight !== row.fight) break;
     const body = fight !== null && fight.stage === 'fight' ? state.enemies.find((e) => e.id === fight.enemyId && !e.gone) : undefined;
     if (!body) continue;
+    // One fight has one body: an id that changed inside it would drop the earlier body's events unseen, so it is said.
+    if (id !== null && id !== body.id) throw new Error(`${row.card}: the fight's body changed its id inside a ride on the real loop`);
     id = body.id;
     out.body = body.body;
     out.fought += 1;
