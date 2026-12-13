@@ -115,3 +115,19 @@ The order (the lead, Dec 4, 2026, 1:14 PM MT): "THE PULSE: take 2 KEPT in the of
 - THE SHEET, two parts: `proof/Dusk Knight - The steel pulse from the keys of take 2 as built four parted blades and the streaks by the bodies stills of the game on the new rides upright phone and wide 100 and 200 percent part N of 2`, by `assets-src/fx-frost/keys2_proof.py` (one script for both sheets). THE STILLS ARE OF THE ROUND'S TRIAL (anew at 3:10 PM MT, Dec 4, 2026): `agent/world-effects` holding trial/t41 19c2c122 by a merge, on that trial's stored rides (`judged/`, seed 20261202), where the scene keeps a line's circle of one tick the burst's life less its own tick (R91, R94): THE PULSE IS LISTED 18 TICKS (0.3 s) and the painter counts its life by them; a bundle (a capsule) is kept the scene's short time, 6 ticks. MEASURED by the script on the drawn stills, each against the same tick with nothing laid (`proof/keys2-pulse-measured.json`), 12 stills (+2, +5, +12): every pair differs; on the eight stills with no bundle listed four empty wedges, the least 29 degrees (in bins of one degree); on the four with bundles the directions under a bundle are counted as painted (46 to 66 degrees of the round), and 3, 3, 3 and 2 wedges are proved empty, the least 24 degrees; the farthest paint from 0.1 px inside the front to 0.4 px beyond it (0 or under wanted; the script allows the scaling's 3 px); a bundle seen by every body inside the radius while it is listed (4 bodies, +2 and +5), its paint within 1.8 px of the end it was laid with; over the knight (a box of his body's round wide and three of it tall) 0 to 2,031 px changed: the known fault.
 
 WHAT A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md; no number until the comparison sets exist). 1. ORDER: blades over the knight, bundles over their bodies (the known fault). 2. A bundle by a body the rule does not push; on the dev page a bundle points at a body that stands still. 3. MOTION: seen 0.3 s where the scene names its kept time (an eighth of a second where it names none), a bundle a tenth: four blades open once and the bundles are a blink. 4. LEGIBILITY: at the first tick the blades are small and near the horse. 5. On the palest floor the white is weak (170 to 199 of 255). MY PICK: the keys stand as built.
+
+## The pulse in motion, Dec 11, 2026, 9:05 PM MT: every tick of one pulse as the game draws it, four leaves (row O1147, e-pulse of the look sample's list)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+What it is: the game's own stills of a ride that reaches the Steel line's third stage by itself, read by `assets-src/fx-frost/line_strip.py --line steel` (the recipe of that script: assets-src/fx-frost/RECIPE.md, its last section). Nothing of the game moves; no take.
+
+How to make it again (one job at a time; read the free disk first):
+1. The ride (not stored): `node assets-src/fx-falcon/falcon_ride.mjs --weapon greatsword --look mutation_steel --name greatsword-steel --level LA1.1 --window <wide|phoneUpright> --kept --dangers --until 60000 --out out/work/lines/rides` (seed 20261202; about a minute and a half).
+2. The pick: `python3 assets-src/fx-frost/line_strip.py pick <the ride's .scan.json> --line steel --stage 3 --out out/work/lines/steel3-<window>/moments.json`.
+3. The stills, on a clean tree, with the look and without (`--muteshapes mutation_steel`), as in the frost's recipe.
+4. The leaves: `python3 assets-src/fx-frost/line_strip.py sheet --dir lines/steel3-<window> --main <main's sha> --of 2 --leaf <1|2> --faults "<what a fresh eye would fault>"`.
+
+The measures and the faults: `work/reports/effects_painter.md`, the entry of this time.

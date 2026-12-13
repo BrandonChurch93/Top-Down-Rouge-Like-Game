@@ -321,11 +321,15 @@ def main():
     ap.add_argument('--head', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--allow-unread', action='store_true')
+    ap.add_argument('--jobs', type=int, default=2)   # page jobs at once: 1 where the seat's line is one job at a time
+    ap.add_argument('--stem', default='pennant-in-game')   # the measures file's name: a second making on a later main takes a name of its own
     a = ap.parse_args()
     p = picks()
     out = os.path.join(ROOT, a.out) if not os.path.isabs(a.out) else a.out
     os.makedirs(out, exist_ok=True)
-    stem = 'pennant-in-game'
+    stem = a.stem
+    if os.path.exists(os.path.join(out, f'{stem}.measures.json')):
+        raise SystemExit(f'pennant sheet: {stem}.measures.json stands in {a.out}: a proof that stands is never written over (--stem <another name>)')
     records, pages = [], {}
     jobs = []
     for f in sorted(glob.glob(os.path.join(ROOT, a.scan, '*.rallies.json'))):
@@ -343,7 +347,7 @@ def main():
             return json.load(open(vj))
         return views(job['scan']['replay'], job['window'], job['steps'], job['folder'])
     # two page jobs at a time at most (the lead's line on still jobs)
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=max(1, min(2, a.jobs))) as pool:
         all_views = list(pool.map(drawn, jobs))
     for job, v in zip(jobs, all_views):
         scan, level, window, got, tried, steps, tag = (job[k] for k in ('scan', 'level', 'window', 'got', 'tried', 'steps', 'tag'))
@@ -486,6 +490,9 @@ def main():
         tmp = os.path.join(out, '_leaf.jpg')
         q = save_under(im, tmp)
         name = f"Dusk Knight - {what} - main {a.main} - {W}x{H}.jpg"
+        if os.path.exists(os.path.join(out, name)):
+            os.remove(tmp)
+            raise SystemExit(f'pennant sheet: {name} stands: a leaf that stands is never written over')
         os.replace(tmp, os.path.join(out, name))
         back = Image.open(os.path.join(out, name))
         if back.size != (W, H):

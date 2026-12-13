@@ -40,7 +40,7 @@ import { beats, beatsOwn, sameShape } from './beat';
 import { PIECE_OF, sayMoment } from './beats';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
 import { rad } from './kit';
-import { angleTo, boltMark, boltTold, dist, fleeStep, flownPart, footingOf, held, holdOnGround, layOwn, lingering, noRound, ownOf, roundSolids, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, boltMark, boltTold, dist, fleeStep, flownPart, footingOf, held, holdOnGround, layOwn, lingering, lyingOf, noRound, ownOf, roundSolids, sayCaltrops, seamsOf, setOpen, spendButLying, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
 import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 import { committedOf } from './role';
 
@@ -1181,6 +1181,15 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       seamsFor(state)?.begin?.(state, ctx, fight, body);
     },
 
+    /**
+     * A tick of the entry (role.ts, `entry`; ENEMIES-bosses.md l.227): the kit itself says nothing on an entry
+     * key; the land's signature is asked, and says the moments its card's sounds name by one (beat.ts,
+     * BeatSeams.entry).
+     */
+    entry(state, ctx, fight, body) {
+      seamsFor(state)?.entry?.(state, ctx, fight, body);
+    },
+
     move(state, ctx, fight, body) {
       const own = marksmanOwn(fight);
       const tick = state.clock.tick;
@@ -1209,19 +1218,23 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     },
 
     /**
-     * A Rise again (LR34; l.196): its marks are spent, an opening closes, it rests for the seconds given and
-     * starts its loop again from the first attack, with plain tells.
+     * A Rise again (LR34; l.196): its marks are spent and the ground that lies stays (row O3173), an opening
+     * closes, it rests for the seconds given and starts its loop again from the first attack, with plain tells.
      */
     rest(state, ctx, fight, body, seconds) {
       const own = marksmanOwn(fight);
       const tick = state.clock.tick;
       if (own.phase === 'start') return;
-      for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
+      // What lies stays (l.196 "Lingering pools, clouds and caltrop patches stay"; role.ts, lyingOf): a Fall Back's
+      // caltrops that lie live, on their own clock as before, and a signature's ground that stays; caltrops still
+      // in their tell are marks and go.
+      const stays = [...lyingOf(state, own.patches.map((p) => p.id)), ...bt.lying(state, fight)];
+      spendButLying(state, body, stays);
       own.shots = [];
       own.also = [];
       own.neutral = [];
       if (own.told !== undefined) own.told = [];
-      own.patches = [];
+      own.patches = own.patches.filter((p) => stays.includes(p.id));
       own.burst.cancelled = true;
       own.fellBack = false;
       own.noFall = false;

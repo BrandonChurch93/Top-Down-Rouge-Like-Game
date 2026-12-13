@@ -74,12 +74,50 @@
 // WHAT THIS FILE DOES NOT HOLD, said so: the plan's second condition of the Snap, the "clean outward exit
 // past 1.60 L" that "passes `EscapeGap`", is the elites' hand's own test of the way out (hasRoom of
 // src/sim/enemies/elites/play.ts), which no word of the contract lets a test read. So this file holds that a
-// Snap is told only to a knight in the hollow, on the tick the Orbit ends, and what it is where it is told;
+// Snap is told only to a knight in the hollow, on the tick the Orbit ends or, where a hold stands on him on
+// that tick, on the first tick he is free of it (below), and what it is where it is told;
 // that it is told to SOME knight who stays (the trim lives); and it counts the Orbits after which none was
 // told. Which of the hand's tests refused those is in the report (LAND-7 8: MEASURED by a probe not in this
 // sha), not here.
 // A hold of his (a stun of the knight's weapons) slides a mark's ticks (the elites' `hold`; the keeper's row
 // of the question, LAND-7 6): a mark is read as it stands each tick, and its tell as it was laid.
+//
+// A FREEZE ON THE TICK THE ORBIT ENDS: A CLAUSE TURNED (Dec 13, 2026; the lead's ld222 (3), his en75 (4) of
+// Dec 11 and his pr238; the text offered by floor reader 5, bettered and laid by the enemies' builder).
+// WHAT IT ASKED BEFORE: every Snap is told on the very tick its Orbit ends. WHAT IT ASKS NOW: every Snap is
+// told on the first tick at or after the Orbit's end on which no hold stands on him (`free`, read each tick
+// from Enemy.stunUntil as the step before left it, which is what his own move reads: the weapons fire after
+// the enemies move, src/sim/contract/steps.ts), which IS the tick the Orbit ends wherever no hold stands on
+// it; never before the end, and no later than that first free tick; and where it is a later tick than the
+// Orbit's end, every tick that held him from the end on was A FREEZE's (`frozen`: he showed the status
+// `frozen`, Enemy.shown, which the weapons write each tick from the Freeze itself, as the step before left
+// him). A root, a push and Chill write no Enemy.stunUntil: under them `free` is the tick the Orbit ends and
+// the clause asks what it asked before. And, a test of its own, THE FLOOR: one Snap at least is told on the
+// very tick its Orbit ends, so the plain case is never held by Freezes alone.
+// THE RULE IT RESTS ON (game-plan/ENEMIES-elites.md l.20): "Freeze lasts 0.50x (`boss_freeze_resistance`)
+// and pauses the elite, all its clocks, and its marks in place until thaw"; a root "stops travel only (tells
+// run on". The lead's en75 (2) of Dec 11, 2026, 8:02 PM MT: a Freeze laid on the last tick before a mark's
+// end lets the mark end as laid, and the held act waits for the thaw, provided nothing hurts in that gap
+// without a mark of its own (held by tests/sim/enemies/freeze-mark-last-tick.test.ts). No line of the card
+// (l.450 to l.457) says that a frozen Huntsman tells; "after S4" (l.457) names no tick.
+// PICK (no line of the plan names the tick of a tell that a Freeze keeps from beginning): the first tick he
+// is free, and no later, as the lead's ld222 (3)(b) has it. To undo: the two expects of `free` and of
+// `frozen` for the one `toBe(o.ended)`, and the FLOOR's test.
+// THE CAUSE, READ (the enemies' builder, by a probe of each tick, Dec 11, 2026, on the movers' src 60c9dc4c;
+// work/reports/enemies_builder.md, D en74 item 7): LA7.8, seed 20261202, STAY: the Orbit told at tick 168,
+// struck at 225, its mark to end at 240; on tick 239 the knight's own longbow lays a Freeze on him
+// (Enemy.stunUntil 262); the elites' `hold` (src/sim/enemies/elites/play.ts) keeps his act the Orbit's
+// strike through every tick to 262, the mark goes out at 240 as laid, and at 262 his act is the Snap's tell.
+// The same, tick for tick, by the lords' builder's probe of Dec 13 on his join
+// a42c22c12990ba797c440446e4d76c387c7c34f5 (his measure, STATED here). On main
+// 48c727d8190b75617725200e34f229c76987478a this file's text of main read 23 of 23 (floor reader 1, STATED):
+// the rides of main lay no Freeze on an Orbit's last tick; the movers move the rides. Whether a line of the
+// hold differs between main and the movers is NOT READ here. WHERE THE OLD CLAUSE WAS RED: on the enemies'
+// one head for the tenth, 5286a4ae9dbc8c6f354f92a921e4b3d38870d6e9 (main with the movers; MEASURED Dec 13,
+// 3:37 AM MT: 1 failed of 23, l.412, 262 against 240), and on the lords' builder's join
+// 13390620fad172e5313db4fc1101d8d49c7d485c (his measure, STATED): the same two figures.
+// Of the Snaps it now lets through it asks all it asks of the others: the trim's fresh tell and strike, and
+// the disk whole in the window.
 //
 // THE CONTROL: the STAY knight on the land's first level under the veteran's that holds him. He is plain
 // there, and no Snap is told after an Orbit that ends with the knight in the hollow.
@@ -87,7 +125,7 @@
 // No number of the game is typed here: each time and length is asked of the data by its name.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { ticksOf } from '../../../src/sim/contract/index';
-import type { Enemy, InputBody, LevelId, SimEvent, State, Vec, WeaponBeat } from '../../../src/sim/contract/index';
+import type { Enemy, InputBody, LevelId, ShownStatus, SimEvent, State, Vec, WeaponBeat } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/bodies';
 import { eliteClass, eliteNumber, eliteTrimOf } from '../../../src/sim/enemies/elites/reads';
 import { data } from '../../sim/integration/bed';
@@ -105,6 +143,8 @@ const WALLS = 'walls';
 
 /** The beat a shield tells when it turns a hit (src/sim/contract/events.ts, WEAPON_BEATS; BALANCE-weapons.md l.572). */
 const BLOCK: WeaponBeat = 'block';
+/** The status a frozen body shows (src/sim/contract/types.ts, SHOWN_STATUSES, E14): written by the weapons each tick from the Freeze itself. */
+const FROZEN: ShownStatus = 'frozen';
 
 const ELITE = 'Huntsman of the Glade';
 const ORBIT = `Chain-Snare Orbit, ${ELITE}`;
@@ -182,6 +222,13 @@ interface Orbit {
   /** How far he was from the boots on the Orbit's first live tick, and on its last. */
   atStrike: number | null;
   atEnd: number | null;
+  /**
+   * The first tick at or after the Orbit's end on which he lived and was not held (a freeze, a stun:
+   * Enemy.stunUntil as it stood when he moved that tick); null where the ride ended before one.
+   */
+  free: number | null;
+  /** Of the ticks from the Orbit's end on which a hold stood on him: whether on each he showed the status `frozen` (Enemy.shown, as the step before left it), so the hold was a Freeze; null where no tick held him. */
+  frozen: boolean | null;
   /** On the Orbit's last live tick: whether the Huntsman lived, how far the knight was from him, whether the Snap's disk would lie whole in the window. */
   lived: boolean | null;
   toHim: number | null;
@@ -244,6 +291,10 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
   const out: Ride = { seed, level: at.level, way, steps: 0, arrived: -1, veteran: false, orbits: [], classes: [], hits: [], stray: 0, tells: {}, view: '', withdrawn: null, marksLeft: 0, warned: null, marksAfter: 0, last: 0 };
   const seen = new Set<number>();
   let id = -1;
+  /** His Enemy.stunUntil as the step before left it: what his own move reads this tick (the weapons fire after it, contract/steps.ts). */
+  let heldTo = 0;
+  /** Whether he showed `frozen` as the step before left him. */
+  let wasFrozen = false;
   while (state.run.end === null && out.steps < cap) {
     hands(state, id);
     const last = out.orbits[out.orbits.length - 1];
@@ -299,7 +350,7 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
         out.orbits.push({
           hz: h.id, slid: 0, told: tick, tell: h.liveAt - tick, live: h.endAt - h.liveAt, boots: him === undefined ? null : Math.hypot(him.pos.x - h.shape.x, him.pos.y - h.shape.y), struck: h.liveAt, ended: h.endAt, x: h.shape.x, y: h.shape.y, rInner: h.shape.rInner, rOuter: h.shape.rOuter, cls: h.class, clip: h.clip ?? null,
           from: { x: knight.x, y: knight.y }, far: Math.hypot(knight.x - h.shape.x, knight.y - h.shape.y),
-          atStrike: null, atEnd: null, lived: null, toHim: null, whole: null, snap: null, byOrbit: 0, bySnap: 0, gone: null, turned: 0,
+          atStrike: null, atEnd: null, free: null, frozen: null, lived: null, toHim: null, whole: null, snap: null, byOrbit: 0, bySnap: 0, gone: null, turned: 0,
         });
       } else if (h.shape.kind === 'circle') {
         const of = out.orbits[out.orbits.length - 1];
@@ -327,10 +378,18 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
         if (events.some((e) => e.type === 'weaponFired' && e.beat === BLOCK) && !out.hits.includes(tick)) now.turned = 1;
       }
       if (now.snap !== null && tick === now.snap.liveAt) now.snap.at = Math.hypot(knight.x - now.snap.x, knight.y - now.snap.y);
+      if (now.free === null && him !== undefined && tick >= now.ended) {
+        if (tick >= heldTo) now.free = tick;
+        else now.frozen = (now.frozen ?? true) && wasFrozen;
+      }
       if (out.orbits.length >= TIMES && tick >= spanEnd(now)) break;
     }
     // A ride ends on the tick he is gone; the CUT ride goes on to the tick its Snap's span would have been over (above).
     if (him === undefined && (way !== 'cut' || now === undefined || now.snap === null)) break;
+    if (him !== undefined) {
+      heldTo = him.stunUntil;
+      wasFrozen = (him.shown ?? []).includes(FROZEN);
+    }
   }
   out.marksLeft = state.hazards.filter((h) => h.ownerId === id && h.card === ORBIT).length;
   // PICK (game-plan/ENEMIES-elites.md l.19 says "the instant" the warning begins; no line says whether a mark
@@ -406,13 +465,30 @@ describe(`the veteran Huntsman's Inward Chain Snap on the real loop, ${VETERANS.
       }
     });
 
-    it('a Snap is told on the tick the Orbit ends ("after S4"), with the trim\'s fresh tell and strike, whole in the window', () => {
-      for (const o of orbitsOf(veterans('stay'))) {
-        if (o.snap === null) continue;
-        expect(o.snap.told).toBe(o.ended);
-        expect({ tell: o.snap.tell, live: o.snap.live }).toEqual({ tell: SNAP_TELL, live: SNAP_LIVE });
-        expect(o.whole).toBe(true);
+    it('a Snap is told on the tick the Orbit ends ("after S4"), or where a Freeze holds him on that tick on the first tick he is free of it and no later (l.20), with the trim\'s fresh tell and strike, whole in the window', () => {
+      let onEnd = 0;
+      let afterHold = 0;
+      for (const r of veterans('stay')) {
+        for (const o of r.orbits) {
+          if (o.snap === null) continue;
+          const at = `${r.level} seed ${r.seed}, the Orbit of tick ${o.told} that ended on ${o.ended}`;
+          // Never before the Orbit's end, and on the first tick from it on which no hold stood on him: no later.
+          expect(o.snap.told, at).toBeGreaterThanOrEqual(o.ended);
+          expect(o.snap.told, at).toBe(o.free);
+          // A later tick than the Orbit's end is let through under a Freeze alone: each tick that held him showed `frozen`.
+          if (o.snap.told !== o.ended) expect(o.frozen, `${at}: the Snap was told on ${o.snap.told}, and a tick held him from the end on that showed no Freeze`).toBe(true);
+          if (o.snap.told === o.ended) onEnd += 1; else afterHold += 1;
+          expect({ tell: o.snap.tell, live: o.snap.live }, at).toEqual({ tell: SNAP_TELL, live: SNAP_LIVE });
+          expect(o.whole, at).toBe(true);
+        }
       }
+      if (SAY) console.log(`  the Snaps of the knight who stays: ${onEnd} told on the tick the Orbit ended, ${afterHold} on the first tick he was free of a Freeze that stood on it`);
+    });
+
+    it('THE FLOOR of the plain case: one Snap at least is told on the very tick its Orbit ends', () => {
+      const told = orbitsOf(veterans('stay')).filter((o) => o.snap !== null);
+      const onEnd = told.filter((o) => o.snap!.told === o.ended).length;
+      expect(onEnd, `of ${told.length} Snaps told, ${onEnd} were told on the tick the Orbit ended`).toBeGreaterThan(0);
     });
 
     it('a Snap is a solid disk of the trim\'s radius round the boots the Orbit was round ("stationary feet"), of the trim\'s class, clipped by nothing', () => {

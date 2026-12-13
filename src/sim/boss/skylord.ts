@@ -43,7 +43,7 @@ import { sayChain, sayKeyedBeat, sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { atan2 } from '../../core/math';
-import { angleTo, chord, dist, held, holdInRing, inBounds, laneBox, laneTold, layOwn, leadingBand, ownOf, ownShape, rolledPart, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
+import { angleTo, chord, dist, held, holdInRing, inBounds, laneBox, laneTold, layOwn, leadingBand, ownOf, ownShape, rolledPart, setOpen, spendButLying, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
 import { addPart, cueTicks, entryKeyBegins, fadePart, fallBegins, isTick, keepEntryMarks, sayFall, seamsOf, tellEntryMarks } from './role';
 import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Signature } from './role';
 import { committedOf } from './role';
@@ -70,6 +70,8 @@ const ENTRY_SCREAM = 'B179';
 const DRUM_ROLL = 'B182';
 /** The Death's-Head Moth's eye-spots blink (LA7), the stronger form's. */
 const EYES = 'B319';
+/** The Death's-Head Moth's dry squeak on its entry (LA7), both forms'. */
+const SQUEAK = 'B315';
 
 /**
  * The Death's-Head Moth's eye-spots blink (game-plan/sound/cues.tsv, moth_eyes_blink: "Dread form look, not
@@ -1660,13 +1662,17 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
      * A tick of the entry (role.ts, `entry`): the moments the plan names by an entry key. "third entry pose,
      * after the glide down: wings flare and the bird screams" (game-plan/sound/cues.tsv, the Great Roc's
      * entry scream; LA4-scorched-wastes.md l.114); the Moth's eye-spots on its "Entry key 3", the stronger
-     * form's alone. Each on the first tick of its key.
+     * form's alone; the Moth's squeak, "also Entry key 4 (line 123 `a dry squeak`)" (cues.tsv, moth_squeak;
+     * the map of the shared entry sound, coverage.tsv: "moth_squeak at entry key 4"), both forms'. Each on the
+     * first tick of its key. The land's signature is asked after (beat.ts, BeatSeams.entry).
      */
     entry(state, ctx, fight, body) {
       const own = skylordOwn(fight);
       const tick = state.clock.tick;
       if (entryKeyBegins(ctx, ENTRY_SCREAM, tick, own.from)) sayMoment(ctx, body, ENTRY_SCREAM);
       if (entryKeyBegins(ctx, EYES, tick, own.from)) skylordBlink(ctx, fight, body);
+      if (entryKeyBegins(ctx, SQUEAK, tick, own.from)) sayMoment(ctx, body, SQUEAK);
+      seamsFor(state)?.entry?.(state, ctx, fight, body);
     },
 
     move(state, ctx, fight, body) {
@@ -1708,7 +1714,9 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       const own = skylordOwn(fight);
       const tick = state.clock.tick;
       if (own.phase === 'start') return;
-      for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
+      // What lies stays (l.196 "Lingering pools, clouds and caltrop patches stay"; role.ts, lyingOf): a signature's ground
+      // that stays (beat.ts, `lying`); the role's own hazards are attacks in flight and marks, and go.
+      spendButLying(state, body, bt.lying(state, fight));
       // A drum that rolls halts where it is, a fallen block as the others ("its fallen blocks stay"); the
       // lane of a block that has not landed is gone with the other marks.
       haltRoll(state, ctx, fight, body);

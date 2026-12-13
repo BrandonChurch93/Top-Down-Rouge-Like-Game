@@ -76,7 +76,7 @@ import { groundAt, hideGround, showGround } from './grounds';
 import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { bodyIdOf, rad } from './kit';
-import { angleTo, dist, footingOf, freeSpot, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
+import { angleTo, dist, footingOf, freeSpot, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, spendButLying, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
 import { addPart, fadePart, isTick, keepEntryMarks, laneBox, seamsOf, tellEntryMarks } from './role';
 import type { Footing, Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 import { committedOf } from './role';
@@ -2025,6 +2025,10 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * no further, which held nothing at that step: a sent guard began its cards on the way (MEASURED in the
    * real loop, tests/sim/boss/warlord-sent-ride.test.ts, red before). On the tick the Warlord leaves its
    * beats the hold is written no more, so the guards' step after that tick is free.
+   * A beat that says `guardsHold` (Beat.guardsHold) runs the same hold with no place: MEASURED before it
+   * (tests/sim/boss/warlord-la2-count-others-hold.test.ts, the signs' builder's, red first, row O3338): in
+   * a beat that named no place only the turn stood, and the guard whose turn it was began its card inside
+   * the Broken Hunt Count.
    */
   function sendGuards(state: State, own: WarlordOwn): void {
     if (own.phase !== 'beat') {
@@ -2033,7 +2037,10 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     }
     const to = own.inter?.guardsTo ?? null;
     if (to) own.guardsTo = { x: to.x, y: to.y };
-    if (own.guardsTo) own.guardsHeldUntil = Math.max(own.guardsHeldUntil, state.clock.tick + AHEAD + AHEAD);
+    // A beat that holds the guards off (Beat.guardsHold; LA2-blackwood-weald.md l.141 "Other guards hold
+    // off"): the same hold, tick for tick, with no place and no walk. It stands while that beat is under
+    // way: a beat that follows it and does not say the word leaves the guards' next step free.
+    if (own.guardsTo || own.inter?.guardsHold === true) own.guardsHeldUntil = Math.max(own.guardsHeldUntil, state.clock.tick + AHEAD + AHEAD);
   }
 
   /** What the body does in its phase on this tick. */
@@ -2209,6 +2216,15 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       if (place) warlordOwn(fight).place = { x: place.x, y: place.y };
     },
 
+    /**
+     * A tick of the entry (role.ts, `entry`; ENEMIES-bosses.md l.227): the kit itself says nothing on an entry
+     * key; the land's signature is asked, and says the moments its card's sounds name by one (beat.ts,
+     * BeatSeams.entry).
+     */
+    entry(state, ctx, fight, body) {
+      seamsFor(state)?.entry?.(state, ctx, fight, body);
+    },
+
     move(state, ctx, fight, body) {
       const own = warlordOwn(fight);
       const tick = state.clock.tick;
@@ -2268,7 +2284,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       // its own stands to be spent.
       if (own.phase === 'toPlace') return;
       const heaving = own.phase === 'raise';
-      for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
+      // What lies stays (l.196 "Lingering pools, clouds and caltrop patches stay"; role.ts, lyingOf): a signature's ground
+      // that stays (beat.ts, `lying`); the role's own hazards are attacks in flight and marks, and go.
+      spendButLying(state, body, bt.lying(state, fight));
       own.hazards = [];
       own.gust = 0;
       own.passed = [];

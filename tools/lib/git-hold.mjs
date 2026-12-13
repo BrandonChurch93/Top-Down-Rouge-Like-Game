@@ -545,6 +545,10 @@ export const GIT_READERS = [
   { file: 'tools/known-items.mjs', not: 'the call stands in its command line (`main`), which no test and no step starts: the tests ride its functions on texts of their own' },
   { file: 'tools/lib/gate-keys.mjs', not: 'M15\'s own search: it asks git which blobs the clone holds and reads those alone (`cat-file --batch-check`, then `--batch`, each with GIT_NO_LAZY_FETCH=1); what the clone lacks it fetches by name in the first minutes or says NOT SEARCHED, and fetches nothing by the way' },
   { file: 'tools/lib/git-hold.mjs', not: 'the holder itself: it asks git which blobs the clone lacks and lays what the clone holds, and fetches nothing by the way' },
+  // The walk of the names of removed rides (the capture builder's, his 5582420c; the lead's lb238 (1) of
+  // Dec 12, 2026, 10:07 PM MT): one line that calls, in `storeTexts`. READ in the file at 70f9d326, and the
+  // same by its builder's line of 10:11 PM MT.
+  { file: 'tools/lib/judged-names.mjs', not: 'the names of removed rides (`node tools/judged.mjs --names`, by hand, and tests/capture/removed-rides.test.ts in npm test): it asks git\'s store for the texts of the text files of the index that a narrowed tree does not lay, by the blobs\' own ids from `ls-files -s` (`cat-file --batch`, one call, with GIT_NO_LAZY_FETCH=1), and makes no call at all where every such file lies on the disk; a blob the clone lacks is left out, its file is said NOT READ on this seat and its row of the list is carried: it fetches nothing by the way and goes red for no blob a clone lacks' },
   { file: 'tools/marks.mjs', calls: 2, held: ['marks'] },
   // The built page opened for a head that moves a read (the lead's row of mail tb174, Dec 10, 2026): the call
   // stands in `main`, past its refusal, which is all a test starts of it.

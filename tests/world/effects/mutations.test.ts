@@ -205,6 +205,13 @@ describe("the fire line's trail", () => {
 // game-plan/BALANCE-weapons.md l.1211: ground effects "never draw above this opacity anywhere, so a ground
 // danger mark under them reads". The lead's ruling of Dec 3, 2026, 9:02 AM MT: two stamps of the trail that
 // lie on each other hold the cap together, as one.
+// WHO HOLDS IT (the keeper's row O2740; the lead's word of Dec 12, 2026, 6:20 AM MT: "the cure ... with the cap left
+// to the scene's layer, your cap clause read through the layer"): until that cure the painter held it alone, a stamp
+// giving way across its whole width to every picture laid before it, and where a stamp ran beside another or came
+// out from under its thin flames the ground lay bare. The scene shows every ground look once, in one layer, at the
+// plan's most (kit/REQUESTS.md R70, on main since Dec 3, 2026; src/scenes/level/view.ts, GROUND_LAYER). So now a stamp
+// gives way to the stamps it JOINS alone, band to band; over every other length it is laid whole, and the layer holds
+// the cap. These clauses read both: what the painter lays alone (`drawnAt`) and what the game shows (`shownAt`).
 describe("the trail's stamps are capped as one", () => {
   const capped = trailFire(book, bright, CAP, STAMP, BAND);
   // THE CONTROL: the same painter with the cap as one switched off, every stamp laid whole as if alone
@@ -232,34 +239,49 @@ describe("the trail's stamps are capped as one", () => {
     }
     return 1 - clear + light;
   }
+  /**
+   * THE READING AS THE GAME SHOWS IT: the same places and pictures, laid as the scene lays a part in the ground looks'
+   * one layer (src/scenes/level/view.ts: "the part's strength over the most the layer is shown at",
+   * `alpha = Math.min(1, alpha / layer.most)`), paint over paint and the lights added, nothing over the whole of a
+   * texture, and the layer shown once at the most (ground-cap.ts). The layer itself is the scene's and its own tests
+   * hold it; this is its rule, read on what this painter lays.
+   */
+  function shownAt(laid: readonly Laid[], px: number, py: number): number {
+    return CAP * Math.min(1, drawnAt(laid.map((p) => ({ ...p, alpha: Math.min(1, p.alpha / CAP) })), px, py));
+  }
   /** The most drawn at any place of a grid laid over everything of a picture, a quarter of the band apart and finer. */
-  function mostDrawn(laid: readonly Laid[], step = w / 8): { most: number; x: number; y: number } {
+  function mostDrawn(laid: readonly Laid[], step = w / 8, read: (laid: readonly Laid[], px: number, py: number) => number = drawnAt): { most: number; x: number; y: number } {
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     for (const p of laid) { const r = Math.abs(p.sx) + p.sy; x0 = Math.min(x0, p.x - r); x1 = Math.max(x1, p.x + r); y0 = Math.min(y0, p.y - r); y1 = Math.max(y1, p.y + r); }
     const best = { most: 0, x: 0, y: 0 };
     for (let y = y0; y <= y1; y += step) for (let x = x0; x <= x1; x += step) {
-      const d = drawnAt(laid, x + step / 3, y + step / 7);
+      const d = read(laid, x + step / 3, y + step / 7);
       if (d > best.most) { best.most = d; best.x = x + step / 3; best.y = y + step / 7; }
     }
     return best;
   }
-  /** The assertion the game's painter must hold and the control must fail. */
+  /** The assertion the control must fail: what is laid, read alone with no layer over it, holds the cap. */
   const holdsTheCap = (laid: readonly Laid[], px: number, py: number): void => { expect(drawnAt(laid, px, py)).toBeLessThanOrEqual(CAP + 1e-12); };
+  /** The assertion the game must hold: shown through the scene's layer the place holds the cap. */
+  const shownHoldsTheCap = (laid: readonly Laid[], px: number, py: number): void => { expect(shownAt(laid, px, py)).toBeLessThanOrEqual(CAP + 1e-12); };
 
   // two fresh stamps that cross at right angles, at the middle of each: the place they share
   const crossing = (): WorldItem[] => [stampOf(0, 0, 4 * w, 0), stampOf(2 * w, -2 * w, 2 * w, 2 * w)];
   const SHARED: [number, number] = [2 * w + w / 9, w / 11];
 
-  it('at a place two stamps share, the opacity drawn is the cap and no more', () => {
+  it('at a place two stamps that cross share, the game shows the cap and no more; each stamp is laid whole, and what is laid there is over the cap without the layer', () => {
     const laid = picture(capped, crossing(), 100);
-    holdsTheCap(laid, ...SHARED);
-    expect(drawnAt(laid, ...SHARED)).toBeCloseTo(1 - (1 - CAP * TRAIL.body) + CAP * TRAIL.glow, 12);
-    // the stamp laid first lies there whole; the second is laid in two lengths, one to each side of it
-    expect(laid.length).toBe(6);
-    expect(laid.slice(0, 2).map((p) => Math.abs(p.sx))).toEqual([4 * w, 4 * w]);
-    for (const p of laid.slice(2)) expect(Math.abs(p.sx)).toBeLessThan(2 * w);
-    // and away from the shared place each stamp is as strong as it is alone
+    shownHoldsTheCap(laid, ...SHARED);
+    expect(shownAt(laid, ...SHARED)).toBeCloseTo(CAP, 12);
+    // neither joins the other: each lies there whole, its paint and its light, as the control lays it
+    expect(laid.length).toBe(4);
+    expect(laid.map((p) => Math.abs(p.sx))).toEqual([4 * w, 4 * w, 4 * w, 4 * w]);
+    expect(laid).toEqual(picture(alone, crossing(), 100));
+    // so the cap there is the layer's to hold: read alone, what is laid passes it
+    expect(drawnAt(laid, ...SHARED)).toBeGreaterThan(CAP);
+    // and away from the shared place each stamp is as strong as it is alone, and shown at the cap
     expect(drawnAt(laid, w / 2, w / 11)).toBeCloseTo(drawnAt(laid, 2 * w + w / 9, -1.5 * w), 12);
+    expect(shownAt(laid, w / 2, w / 11)).toBeCloseTo(CAP, 12);
   });
   it.fails('THE CONTROL: with every stamp laid whole the same reading at the same place is over the cap, and the same assertion is red', () => {
     holdsTheCap(picture(alone, crossing(), 100), ...SHARED);
@@ -270,22 +292,27 @@ describe("the trail's stamps are capped as one", () => {
     // each stamp's light at its share with Flashing on, its paint raised by what the light gave up (flare.ts, FLARE)
     expect(d).toBeCloseTo(1 - (1 - raised(CAP * TRAIL.body, CAP * TRAIL.glow)) ** 2 + 2 * CAP * TRAIL.glow * FLARE.share, 12);
   });
-  it('fresh fire over embers lays what it is over them: together they are the fresh fire alone, as one', () => {
+  it('fresh fire over embers: each is laid whole; the game shows them together at the cap and no more, and no weaker than the fresh fire alone', () => {
     const [old, fresh] = [stampOf(0, 0, 4 * w, 0, { t: 1 }), stampOf(2 * w, -2 * w, 2 * w, 2 * w, { t: 0 })];
     const laid = picture(capped, [old!, fresh!], 100);
-    const there = laid.filter((p) => drawnAt([{ ...p, add: true }], ...SHARED) > 0);
-    expect(there.reduce((a, p) => a + p.alpha, 0)).toBeCloseTo(CAP, 12);
-    expect(laid.length).toBe(8); // the embers whole, the fresh stamp in three lengths
-    holdsTheCap(laid, ...SHARED);
+    expect(laid.length).toBe(4); // the embers whole, the fresh stamp whole
+    shownHoldsTheCap(laid, ...SHARED);
+    expect(shownAt(laid, ...SHARED)).toBeGreaterThanOrEqual(shownAt(picture(capped, [fresh!], 100), ...SHARED) - 1e-12);
+    // the embers alone are shown under the cap (TRAIL.endTo), so the two together are told from the embers
+    expect(shownAt(picture(capped, [old!], 100), ...SHARED)).toBeLessThan(shownAt(laid, ...SHARED));
     expect(drawnAt(picture(alone, [old!, fresh!], 100), ...SHARED)).toBeGreaterThan(CAP);
   });
-  it('a stamp that lies wholly on one as strong lays nothing; on a weaker one, the rest', () => {
+  it('a stamp that lies wholly on another is laid whole over it, as strong or weaker; the game shows no place of the two over the cap', () => {
     const a = stampOf(0, 0, 4 * w, 0), b = stampOf(0, 0, 4 * w, 0);
-    expect(picture(capped, [a, b], 100).length).toBe(2);
+    const twice = picture(capped, [a, b], 100);
+    expect(twice.length).toBe(4);
+    expect(mostDrawn(twice, w / 8, shownAt).most).toBeLessThanOrEqual(CAP + 1e-12);
     const weak = stampOf(0, 0, 4 * w, 0, { t: 1 }), strong = stampOf(0, 0, 4 * w, 0, { t: 0 });
     const laid = picture(capped, [weak, strong], 100);
-    expect(laid.reduce((s, p) => s + p.alpha, 0)).toBeCloseTo(CAP, 12);
-    expect(mostDrawn(laid).most).toBeLessThanOrEqual(CAP + 1e-12);
+    expect(laid.length).toBe(4);
+    expect(mostDrawn(laid, w / 8, shownAt).most).toBeLessThanOrEqual(CAP + 1e-12);
+    // read alone, with no layer over them, the two are over the cap: the layer is what holds it
+    expect(mostDrawn(laid).most).toBeGreaterThan(CAP);
   });
   it('along a straight run nothing is cut: the stamps meet at an edge and share no place', () => {
     const line = [0, 1, 2, 3].map((i) => stampOf(i * 3 * w, 0, (i + 1) * 3 * w, 0));
@@ -293,7 +320,7 @@ describe("the trail's stamps are capped as one", () => {
     const slant = [0, 1, 2, 3].map((i) => stampOf(i * 3 * w, i * 2 * w, (i + 1) * 3 * w, (i + 1) * 2 * w));
     expect(picture(capped, slant, 100).length).toBe(8);
   });
-  it('round a turn, round a loop and over any run of stamps no place of a grid is over the cap, at any stage and brightness; the control is', () => {
+  it('round a turn, round a loop and over any run of stamps the game shows no place of a grid over the cap, at any stage and brightness; read alone with no layer over it every run is over it', () => {
     const runs: WorldItem[][] = [];
     // a turn of every sharpness
     for (const deg of [10, 25, 50, 90, 135, 170]) {
@@ -313,20 +340,26 @@ describe("the trail's stamps are capped as one", () => {
       for (let i = 0; i < 12; i++) { const a = next() * Math.PI * 2, d = (0.5 + 2 * next()) * w; const nx = x + Math.cos(a) * d, ny = y + Math.sin(a) * d; run2.push(stampOf(x, y, nx, ny, { t: next() })); x = nx; y = ny; }
       runs.push(run2);
     }
-    let controlOver = 0;
+    let controlOver = 0, aloneOver = 0;
     for (const items of runs) {
       for (const stage of STAGES) {
         const size = settingNumbers(stage)[0]! / 2;
         const sized = items.map((it) => ({ ...it, size }));
-        const got = mostDrawn(picture(capped, sized, 100));
+        const laid = picture(capped, sized, 100);
+        const got = mostDrawn(laid, w / 8, shownAt);
         expect(got.most, `${stage} at ${got.x}, ${got.y}`).toBeLessThanOrEqual(CAP + 1e-12);
+        if (mostDrawn(laid).most > CAP + 1e-9) aloneOver++;
         if (mostDrawn(picture(alone, sized, 100)).most > CAP + 1e-9) controlOver++;
       }
+      // at half brightness a stamp alone is shown at half the cap, and stamps on each other never over the cap
       const dim = trailFire(book, () => ({ blood: true, brightness: 0.5 }), CAP, STAMP, BAND);
-      expect(mostDrawn(picture(dim, items, 100)).most).toBeLessThanOrEqual(CAP * 0.5 + 1e-12);
+      expect(mostDrawn(picture(dim, items, 100), w / 8, shownAt).most).toBeLessThanOrEqual(CAP + 1e-12);
+      expect(shownAt(picture(dim, [items[0]!], 100), (items[0]!.x + items[0]!.x2) / 2, (items[0]!.y + items[0]!.y2) / 2)).toBeLessThanOrEqual(CAP * 0.5 + 1e-12);
     }
-    // every one of these runs shares a place somewhere: without the cap as one each is over it
+    // every one of these runs shares a place somewhere: read alone, with no layer over it, each is over the cap,
+    // laid by the game's painter or by the control
     expect(controlOver).toBe(runs.length * STAGES.length);
+    expect(aloneOver).toBe(runs.length * STAGES.length);
   });
   it('a picture forgets the one before: the same list painted again, at the same moment or a later one, is laid the same', () => {
     const items = crossing();
@@ -345,8 +378,8 @@ describe("the trail's stamps are capped as one", () => {
     // and the line of the register, built once, holds the cap over the scene's own items
     const line = mutationLines(book).find((l) => l.look === MUTATION_FIRE)!.painter;
     const laid = picture(line, crossing(), 100);
-    holdsTheCap(laid, ...SHARED);
-    expect(laid.length).toBe(6);
+    shownHoldsTheCap(laid, ...SHARED);
+    expect(laid.length).toBe(4);
   });
 });
 

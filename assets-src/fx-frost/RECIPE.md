@@ -130,3 +130,21 @@ ASKED: the lead, 4:00 PM MT, "the crowd stills". NOTHING BUILT: no picture, no k
 - THE SHEET, three parts: `proof/Dusk Knight - The frost breath stage 3 and the steel pulse in a crowd as built stills of the game upright phone and wide 100 and 200 percent part N of 3`, by `python3 assets-src/fx-frost/keys2_proof.py <stills> "<the tree>" crowd` with the words of `crowd_words.json`. MEASURED by the script on the drawn stills before it wrote (`proof/crowd-measured.json`), 24 pairs: every pair differs; the breath's paint 0 px outside the sector beyond the fall, its nearest pixel 0.2 to 3.7 px from the muzzle it was given (0 wanted); the pulse's paint 0 px beyond the radius; the bodies in the shape and the mean change on them against the open floor, row by row; under the breath the step from a dark edge to the mid tones beside it is left at 0.57 to 0.98 of the step with nothing laid.
 
 WHAT A FRESH EYE WOULD FAULT (the kinds of kit/FAULTS.md; no number): the sheet's last row, word for word from `crowd_words.json`. MY PICK: both looks stand at 0.45 over a crowd; looked at again when the pale line has gone from the bodies and when a ride reaches the Steel line with the scene's order and R114.
+
+## The breath in motion, Dec 11, 2026, 8:38 PM MT: every tick of one breath as the game draws it, two leaves (row O1147, e-frost of the look sample's list)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.
+
+What it is: `line_strip.py`, a reader of the game's own stills for a line of the mount's mutations (`--line frost` here; `--line steel` is the pulse's, its leaves go to assets-src/fx-pulse/proof). Nothing of the game moves; no take.
+
+How to make it again (one job at a time; read the free disk first):
+1. The ride (not stored): `node assets-src/fx-falcon/falcon_ride.mjs --weapon longbow --look mutation_frost --name longbow-frost --level LA1.1 --window <wide|phoneUpright> --kept --dangers --until 14000 --out out/work/lines/rides` (seed 20261202).
+2. The pick: `python3 assets-src/fx-frost/line_strip.py pick out/work/lines/rides/longbow-frost-la1-1-<window>-seed-20261202-none-kept-until-14000.scan.json --line frost --stage 1 --out out/work/lines/frost1-<window>/moments.json`.
+3. The stills, on a clean tree, with the look and without: the dev page's `still.mjs --replay <the ride> --windows <window> --tick <first> --more <the others> --packed public/assets --out out/work/lines/frost1-<window>/with`, and the same with `--muteshapes mutation_frost` into `without`.
+4. The leaf: `python3 assets-src/fx-frost/line_strip.py sheet --dir lines/frost1-<window> --main <main's sha> --faults "<what a fresh eye would fault>"` (`--look` first for a trial that writes beside the stills). It dies if a still is a stand-in's, of another ride or not drawn at the start of its tick, if a pixel differs outside the cut, or if the last tick still differs from its twin.
+
+PICKS of the script (its own lines at 8cb43770): BEFORE, AFTER, PAD, TIMES, SMALL, PER, ROOM, KNIGHT, POINTS (the block under the imports). SEEN, EDGE, NEAR are `assets-src/fx-hunt/cap_states.py`'s. The shape, its reach and its angle are the scan's; the kept time is read by name (src/scenes/level/kinds.ts SHAPE_KEPT_S; standin-style.ts LIFE_S.burst for a circle); the step rate is `sim_step_hz` of src/data/settings.json. No number of the game is typed.
+
+The measures and the faults: `work/reports/effects_painter.md`, the entry of this time.
