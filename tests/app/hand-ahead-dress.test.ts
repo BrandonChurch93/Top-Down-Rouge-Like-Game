@@ -29,7 +29,7 @@ import { HAND_STANDARD } from '../../src/ui/flow';
 import type { LayoutFile } from '../../src/ui/layouts';
 import { textScales } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
-import { composed, layoutFile, makeCore, stepTo, toHand, WINDOW_NAMES } from './helpers';
+import { composed, layoutFile, makeCore, servedLaid, stepTo, toHand, WINDOW_NAMES } from './helpers';
 
 type Paint = typeof import('../../src/ui/paint');
 let paint: Paint;
@@ -91,8 +91,13 @@ describe('the lessons of the first hand are laid ahead', () => {
     const core = makeCore(window);
     toHand(core);
     const lessons = handWords(core, LESSON_WORDS);
-    // A new account's first hand lays the first card's lesson in every window.
-    expect(lessons.some((item) => item.text === words(FIRST_CARD))).toBe(true);
+    // A new account's first hand lays the first card's lesson in every window whose hand is a carried file.
+    // A NAMED GAP, the keeper's row O3640 (the lead's sa153 (5) of Dec 13, 2026, 6:26 AM MT): on a hand a script
+    // has laid (served by the page's door on the phone held on its side) no lesson is laid yet
+    // (src/ui/binders/first-hand-lesson.ts `planOn`, the gap's line); it stands in the hint's place by the next
+    // head (sa153 (1) to (4)). Asked as it stands, so the head that lays it turns this line with its cure.
+    // To undo: `true` for every window again.
+    expect(lessons.some((item) => item.text === words(FIRST_CARD)), servedLaid(core) ? 'a laid hand: the named gap O3640' : 'a carried hand').toBe(!servedLaid(core));
     const ahead = new Set(labels(wordsOf(laid)));
     expect(labels(lessons).filter((label) => !ahead.has(label))).toEqual([]);
   });

@@ -21,6 +21,7 @@ import type { HandCard, State } from '../../src/sim/contract/index';
 import { factsOf } from '../../src/sim/weapons/recipes';
 import { bound } from '../../src/ui/bound';
 import type { RunUi } from '../../src/ui/flow';
+import { isFace } from '../../src/ui/hand-face';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { needOf, widths } from '../../src/ui/own-words';
 import { FAMILIES, textScales } from '../../src/ui/window-rule';
@@ -37,6 +38,8 @@ const [X, Y, WIDTH, HEIGHT] = [0, 1, 2, 3] as const;
 
 const kidsOf = (el: LayoutElement): LayoutElement[] => el.children ?? [];
 const shown = (el: LayoutElement): boolean => el.hidden !== true && el.box !== undefined;
+/** Every piece of a card, however deep. */
+const partsOf = (el: LayoutElement): LayoutElement[] => kidsOf(el).flatMap((k) => [k, ...partsOf(k)]);
 const end = (el: LayoutElement): number => el.box![Y]! + el.box![HEIGHT]!;
 const right = (el: LayoutElement): number => el.box![X]! + el.box![WIDTH]!;
 const crosses = (a: LayoutElement, b: LayoutElement): boolean => a.box![X]! < right(b) - HAIR && b.box![X]! < right(a) - HAIR && a.box![Y]! < end(b) - HAIR && b.box![Y]! < end(a) - HAIR;
@@ -111,6 +114,33 @@ describe('a weapon\'s card shows the element the rules hold for it; a relic\'s c
       for (const moment of MOMENTS) {
         const file = layoutFile('level_up', moment, family, scale);
         const samples = cardsOf(file.elements);
+        const hand = (cards: HandCard[]): LayoutElement[] => { setHand(state, cards); return cardsOf(bound('level_up', file, state, ui, true).elements); };
+        // A HAND A SCRIPT HAS LAID (src/ui/laid/level_up/, served by the page's door on the phone held on its side:
+        // the lead's cm260 of Dec 13, 2026). A CLAUSE TURNED for such a hand alone, by the plan's later line:
+        // kit/addenda/037-level-up-is-a-moment.md l.130, rule 4: the face holds "Its kind in one word", and
+        // "Everything else a card says today stands on demand and nowhere else: [...] the element". BEFORE: a
+        // weapon's card of every hand's file was asked a pill of its element. NOW: a card that is a laid face is
+        // asked to hold NO piece of an element, a weapon's in every place as a relic's and a Supplies card's, and
+        // to stay the face the script laid; every carried file is asked all it was. Where a finger finds the
+        // element of such a card: tests/app/laid-hand-element-on-demand.test.ts (the sheet over the card).
+        // To undo: this branch out.
+        if (samples.some(isFace)) {
+          expect(samples.every(isFace), `${moment}: every card of a laid hand is a face`).toBe(true);
+          const asked: [string, HandCard[]][] = [
+            ...weaponIds.map((id): [string, HandCard[]] => [id, samples.map(() => cardOf('weapon', id))]),
+            ['relic', samples.map(() => relic)],
+            ['supplies', [fallbackCard('heal'), fallbackCard('gold')]],
+          ];
+          for (const [what, cards] of asked) hand(cards).forEach((card, place) => {
+            if (cards[place] === undefined) return;
+            seen += 1;
+            const where = `${moment} place ${place + 1} ${what}`;
+            if (!isFace(card)) found.push(`${where}: the card is no longer the face the script laid`);
+            const says = partsOf(card).filter((k) => shown(k) && (/ kind$/.test(k.name) || k.text_key?.startsWith(KEY) === true));
+            if (says.length > 0) found.push(`${where}: the face holds ${says.length} pieces of an element (${says.map((k) => k.name).join(', ')})`);
+          });
+          continue;
+        }
         const withPill = samples.map(headOf).filter((h) => h.pill !== undefined && h.name !== undefined);
         const plain = samples.map(headOf).filter((h) => h.pill === undefined && h.name !== undefined && h.rankWords !== undefined);
         // The file itself shows both heads, so the form of each is the file's own.
@@ -119,7 +149,6 @@ describe('a weapon\'s card shows the element the rules hold for it; a relic\'s c
         // The form of a place: its own card's where that holds a pill, else the form of the file's card with a pill
         // whose name is set as the place's (a file of the iPad at 150% holds rows and an open choice's pane).
         const stackedAt = (place: number): boolean => { const own = headOf(samples[place]!); return under(own.pill !== undefined ? own : withPill.find((h) => h.name!.align === own.name?.align) ?? withPill[0]!); };
-        const hand = (cards: HandCard[]): LayoutElement[] => { setHand(state, cards); return cardsOf(bound('level_up', file, state, ui, true).elements); };
 
         for (const id of weaponIds) {
           const key = `${KEY}${factsOf(id)!.element.toLowerCase()}`;

@@ -36,6 +36,7 @@ import { pctOf } from '../../src/ui/chest-extras';
 import { compose } from '../../src/ui/compose';
 import { formMoment } from '../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
+import { isFace } from '../../src/ui/hand-face';
 import { textScales } from '../../src/ui/window-rule';
 import { hasWords, nameOf, words } from '../../src/ui/words';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
@@ -53,6 +54,8 @@ const keyOf = (id: string): string => `${KEY}${factsOf(id)!.element.toLowerCase(
 
 const kidsOf = (el: LayoutElement): LayoutElement[] => el.children ?? [];
 const shown = (el: LayoutElement): boolean => el.hidden !== true && el.box !== undefined;
+/** Every piece of a card, however deep. */
+const partsOf = (el: LayoutElement): LayoutElement[] => kidsOf(el).flatMap((k) => [k, ...partsOf(k)]);
 /**
  * The cards a bound file shows: a row whose name begins as a card's (tests/app/card-element.test.ts `cardsOf`;
  * src/ui/binders/level_up.ts `isCard`), and not hidden: a file may lay more cards than a hand deals (the iPad at
@@ -152,8 +155,24 @@ describe('the Banish confirm: the pill of a weapon\'s card says the element the 
           // AS BOUND: every card under the panel, one pill, the rules' key, no sample's word.
           const cards = cardsOf(file.elements);
           if (cards.length !== places) found.push(`${where}: ${cards.length} cards under the confirm, ${places} dealt`);
+          // A HAND A SCRIPT HAS LAID under the prompt (src/ui/laid/banish_confirm/, served by the page's door on the
+          // phone held on its side: the lead's cm260 of Dec 13, 2026). A CLAUSE TURNED for such a hand alone, by
+          // the plan's later line: kit/addenda/037-level-up-is-a-moment.md l.130, rule 4: the face holds "Its kind
+          // in one word", and "Everything else a card says today stands on demand and nowhere else: [...] the
+          // element". BEFORE: every card under the confirm was asked one pill of the weapon's element, and the
+          // element's word drawn once a card. NOW: a card that is a laid face is asked to hold NO piece of an
+          // element, and the page to draw no element's word; every carried file is asked all it was. Where a
+          // finger finds the element of such a card: tests/app/laid-hand-element-on-demand.test.ts.
+          // To undo: `faces` out, here and below.
+          const faces = cards.length > 0 && cards.every(isFace);
+          if (cards.some(isFace) !== faces) found.push(`${where}: laid faces and carried cards stand in one hand`);
           cards.forEach((card, at) => {
             seen += 1;
+            if (faces) {
+              const says = partsOf(card).filter((k) => shown(k) && (/ kind$/.test(k.name) || k.text_key?.startsWith(KEY) === true));
+              if (says.length > 0) found.push(`${where}: card ${at + 1}: the face holds ${says.length} pieces of an element (${says.map((k) => k.name).join(', ')})`);
+              return;
+            }
             const pills = pillsOf(card);
             if (pills.length !== 1) { found.push(`${where}: card ${at + 1} holds ${pills.length} pills of an element`); return; }
             const pill = pills[0]!;
@@ -166,8 +185,8 @@ describe('the Banish confirm: the pill of a weapon\'s card says the element the 
           const ownWord = drawn.filter((text) => text === said).length;
           // The whole choice beside the list (`PANE`) says its row's card again, its element with it where it shows a pill of one.
           const again = panesOf(file.elements).filter((pane) => pillsOf(pane).length > 0).length;
-          if (ownWord !== places + again) found.push(`${where}: "${said}" is drawn ${ownWord} times, ${places} cards stand${again > 0 ? ` and ${again} said again whole` : ''}`);
-          if (drawn.length !== ownWord) found.push(`${where}: another element's word is drawn: ${[...new Set(drawn.filter((text) => text !== said))].join(', ')}`);
+          if (faces ? drawn.length > 0 : ownWord !== places + again) found.push(faces ? `${where}: an element's word is drawn over laid faces: ${[...new Set(drawn)].join(', ')}` : `${where}: "${said}" is drawn ${ownWord} times, ${places} cards stand${again > 0 ? ` and ${again} said again whole` : ''}`);
+          if (!faces && drawn.length !== ownWord) found.push(`${where}: another element's word is drawn: ${[...new Set(drawn.filter((text) => text !== said))].join(', ')}`);
         }
 
         core.act(CANCEL);
