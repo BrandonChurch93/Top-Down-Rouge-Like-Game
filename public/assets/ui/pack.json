@@ -412,10 +412,10 @@
       "hold": "run"
     },
     {
-      "file": "kit/badge.iron.webp",
-      "bytes": 4036,
-      "sha256": "9364c925510bf1b995e8e018208fd9bb4a6cad5f75942685c956ee40d64b9d1b",
-      "hold": "menus"
+      "file": "kit/badge.iron.png",
+      "bytes": 6248,
+      "sha256": "7d208433265bc00f0cbac9e0a4a02520db87d2e594ef89420ea13ea6feaa3344",
+      "hold": "run"
     },
     {
       "file": "kit/banner.danger.png",
@@ -1757,8 +1757,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 433163,
-      "sha256": "e08743d0ecd531e13793bf29f80f65100093994ddb3521194114456a448b8554"
+      "bytes": 433255,
+      "sha256": "e0168a36bd4544616a0596e191bf15ef898d8956b22f3567ace3e63ef180dcfe"
     },
     {
       "file": "kit/ribbon.card.png",

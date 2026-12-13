@@ -751,7 +751,7 @@
       "hold": "menus"
     },
     "badge": {
-      "file": "kit/badge.iron.webp",
+      "file": "kit/badge.iron.png",
       "size": [
         79,
         72
@@ -826,7 +826,7 @@
         "outfitter",
         "stable"
       ],
-      "hold": "menus"
+      "hold": "run"
     },
     "badge.count": {
       "file": "kit/badge.count.webp",
@@ -909,7 +909,7 @@
       "hold": "run"
     },
     "badge.iron": {
-      "file": "kit/badge.iron.webp",
+      "file": "kit/badge.iron.png",
       "size": [
         79,
         72
@@ -968,7 +968,12 @@
         "says": "made of 1151 x 1061 px at 79 x 72: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/takes/badge_tick_t1.png",
-      "hold": "menus"
+      "asked_by": [],
+      "awaited_by": [
+        "level_up",
+        "banish_confirm"
+      ],
+      "hold": "run"
     },
     "banner.danger": {
       "file": "kit/banner.danger.png",
