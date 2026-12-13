@@ -4,4 +4,4 @@
 import { vi } from 'vitest';
 import { RIDES_LOOP_MS } from './patience';
 
-vi.setConfig({ testTimeout: RIDES_LOOP_MS });
+vi.setConfig({ testTimeout: RIDES_LOOP_MS, hookTimeout: RIDES_LOOP_MS });

@@ -4,4 +4,4 @@
 import { vi } from 'vitest';
 import { READS_FILES_MS } from './patience';
 
-vi.setConfig({ testTimeout: READS_FILES_MS });
+vi.setConfig({ testTimeout: READS_FILES_MS, hookTimeout: READS_FILES_MS });
