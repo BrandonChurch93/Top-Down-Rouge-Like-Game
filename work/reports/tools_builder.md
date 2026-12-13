@@ -1,5 +1,235 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## ROW O3282 ANSWERED ON THE TWELFTH f5fad1cc1e2be18f7f0d084c981e49b991ca338c: THE WHOLE TEST LIST IN PARTS, THE GUARD ON: SIX FILES IN sim AND NO SEVENTH, 50 FILES OF tests/world/kit UNKNOWN; THE EIGHTEENTH RECORD PUSHED; KNOTS UNTIED AND YES BY PATH FOR OTHER SEATS; MY SLIPS
+
+Every hour read by `TZ=America/Boise date`, all of Dec 13. Every ride alone, niced, the flag in its shell, `--fsModuleCache=false`, nothing beside it on the seat, on my list of 26 lines (md5 f4229a06), each on the prober's line. No commit of a head in this entry: the twelfth stands at origin as pushed, NOT FOR MAIN before the three mends. NOTHING IS CALLED GREEN HERE: `npm test` as one run and `npm run build` are NOT RUN; nothing was cured on the seat.
+
+### 1. THE ANSWER (MEASURED; mailed to the lead 8:36:55 AM, one figure put right 8:37:12 AM)
+- Three rides of the list in parts: chain 1, 2:44:24 to 5:27:14 AM, fifteen parts and world ended at its cut; chain 2, 5:37:47 to 8:29:48 AM, twelve parts of sim and eight of world, a folder a run; one ride more of tests/world/bodies/, 8:33:03 to 8:33:59 AM. The three results stand whole in sections 2 to 4, as mailed to the prober, floor reader 5 and the keeper.
+- THE GUARD'S MESSAGE "O3282:" STANDS IN 38 TESTS OF SIX FILES, ALL IN sim, AND IN NO SEVENTH: tests/sim/director/elite-return-gap.test.ts 2 of 4; tests/sim/enemies/formation.giant.loop.test.ts 3 of 4; tests/sim/boss/escape-gems-ride.test.ts 2 of 6; tests/sim/boss/lords/way-out.test.ts 4 of 15, gate-dots.test.ts 11 of 12, shove.test.ts 16 of 99. The same six and the same 38 as each alone at 2:27 to 2:31 AM (the eighteenth entry, section 2). 0 lines in every other part ridden.
+- NOT COVERED, UNKNOWN: 50 of the 70 files of tests/world/kit. Both times the part that holds the kit was ended by the chain at a fall of 300 MB: its stills files write under out/work/tests (section 3, its part 4).
+- THE REDS THAT ARE NOT THE GUARD'S, by kind. NOT RUN FOR THE TREE (the red names a file my list does not lay): chain 1 two files; sim one file; world 131 files (floors 14, sheets 8, rider 36, effects 29, bodies 44), of which 49 tests of bodies and 8 of sheets are so by my read of the test's line, STATED. OF A STORED RIDE not of this tree's data: chain 1 seven files, world one (tests/world/light/light-ride.test.ts). CAUSE UNKNOWN: tests/capture/removed-rides.test.ts 1 of 19; tests/world/bodies/flash-out.test.ts 1 of 6 (its fault's words not printed); the two red at the kit's cut (ui_kit.redrawn 1 of 13, ui_kit.hands 2 of 8).
+- The count of test files on my list is 3,805 (top 8, core 2, page 6, packs 10, doorways 31, bots 44, sound 44, capture 51, tools 65, lands 146, data 157, scenes 294, app 413, ui 439, world 653, sim 1,442). The eighteenth entry says "3,802": a slip of my adding, put right here.
+
+### 2. CHAIN 1, WHOLE AS MAILED (RESULT-CHAIN.md, 53 lines, md5 35c1b28d…)
+#### THE TEST LIST OF f5fad1cc1e2be18f7f0d084c981e49b991ca338c IN PARTS, THE GUARD OF THE MODULES' WATCHES ON (row O3282)
+
+On my list of 26 lines (md5 f4229a06). ONE start, detached, nothing beside it, on the prober's GO of 2:43:49 AM, Dec 13: /tmp/g/tw/chain12.sh (md5 e7d7615d354706ab735fabd86a0ce7f0) with /tmp/g/tw/cap2.py (md5 ee30b131d1e770735bf1de23364ff314). Each part: setsid nice -n 10 node_modules/.bin/vitest run tests/<folder>/ --fsModuleCache=false --reporter=default. Every figure below is MEASURED, read from the chain's own log and each part's kept lines. NOTHING IS CALLED GREEN BY IT; no gate; nothing cured on the seat.
+
+CHAIN BEGINS 2:44:24 AM, free 7,209 MB, /dev/shm 3,713,821 B (free 3,976 MB), unmoved after every part.
+CHAIN ENDS 5:27:14 AM: the part world was ENDED WHOLE BY THE CHAIN at 1,583 s, "a fall of 300 MB from the begin (7209)"; free 6,890 MB; status 0 lines, HEAD the sha. THE PART sim (1,442 test files) WAS NOT BEGUN.
+
+LINES WITH THE GUARD'S MESSAGE "O3282:" IN THE FIFTEEN PARTS: 0.
+
+| part | test files | exit | s | end | files failed, passed | tests | free at end MB |
+|---|---|---|---|---|---|---|---|
+| top (tests/*.test.ts) | 8 | 0 | 5 | 2:44:29 AM | 0, 8 | 64 passed (64) | 7,209 |
+| core | 2 | 0 | 10 | 2:44:40 AM | 0, 2 | 76 passed (76) | 7,209 |
+| page | 6 | 0 | 25 | 2:45:05 AM | 0, 6 | 111 passed (111) | 7,209 |
+| packs | 10 | 0 | 30 | 2:45:36 AM | 0, 10 | 59 passed (59) | 7,209 |
+| doorways | 31 | 0 | 30 | 2:46:06 AM | 0, 31 | 240 passed (240) | 7,209 |
+| bots | 44 | 1 | 306 | 2:51:13 AM | 1, 43 | 1 failed, 500 passed (501) | 7,209 |
+| sound | 44 | 0 | 316 | 2:56:29 AM | 0, 44 | 692 passed (692) | 7,209 |
+| capture | 51 | 1 | 502 | 3:04:51 AM | 2, 49 | 33 failed, 886 passed, 8 skipped (927) | 7,209 |
+| tools | 65 | 0 | 111 | 3:06:42 AM | 0, 65 | 1,127 passed, 7 expected fail (1,134) | 7,206 |
+| lands | 146 | 0 | 2,454 | 3:47:36 AM | 0, 146 | 3,220 passed, 2 expected fail (3,222) | 7,208 |
+| data | 157 | 1 | 321 | 3:52:58 AM | 2, 155 | 7 failed, 975 passed (982) | 7,172 |
+| scenes | 294 | 1 | 793 | 4:06:11 AM | 1, 293 | 1 failed, 1,748 passed, 3 skipped (1,752) | 7,172 |
+| app | 413 | 1 | 1,411 | 4:29:42 AM | 1, 412 | 5 failed, 6,726 passed, 44 expected fail, 1 todo (6,776) | 7,172 |
+| ui | 439 | 1 | 1,868 | 5:00:50 AM | 3, 435, 1 skipped | 14 failed, 4,443 passed, 12 expected fail, 8 skipped (4,477) | 7,129 |
+| world | 653 | 143 | 1,583 | 5:27:14 AM | ENDED: at the cut 262 file lines green, 77 red; no closing count | UNKNOWN | 6,890 |
+| sim | 1,442 | NOT BEGUN | | | | | |
+
+THE RED FILES OF THE FOURTEEN PARTS THAT ENDED BY THEMSELVES: TEN, none by the guard's message.
+NOT RUN FOR THE TREE (the red names a path my list does not lay), 2:
+- tests/data/mutation-pictures.test.ts, 6 of 16: "Command failed: git hash-object -- assets-src/mutations/original/Rouge lite Game - Round 4 MU5-4 - Clean - 1448x1086.png ..." (the originals are not on my list).
+- tests/data/weapon-mark-colour-in-play.test.ts, 1 of 2: "ENOENT: no such file or directory, open '.../assets-src/fx-bell/pieces/bolt.png'".
+OF A STORED RIDE THAT IS NOT OF THIS TREE'S DATA (by the red's own words; whether main reads the same is NOT MEASURED by me), 7:
+- tests/bots/courtier-ride.test.ts, 1 of 4: "is the ride this tree's rider rides: his inputs to the end of her fight are the file's", l.139.
+- tests/capture/players-ride.test.ts, 32 of 35: "refused (ReplayDataSetError): This re…" (cut by the runner), l.59 to l.166, and every stored ride of replays/ and judged/ "passes the guard, played whole".
+- tests/scenes/level/sliver-ride.test.ts, 1 of 1: the stored ride of land 1 that ends in a death, l.69.
+- tests/app/small-bar-ride.test.ts, 5 of 7: "the data's hash is the file's: expected false to be true", l.229; l.251 (the prober's STORED KIND).
+- tests/ui/hand-pictures-played.test.ts, 2 of 14 (l.206); tests/ui/words-made.test.ts, 6 of 6 (l.118); tests/ui/ride-list.test.ts, 6 of 30 (l.192): each "expected 'bfd6a73f2a82a5a624b765465db4d13acfcf1…' to be 'd80155b58700ba2f52243ff717e38b78db807…'" on "is of this tree's data".
+CAUSE UNKNOWN, 1:
+- tests/capture/removed-rides.test.ts, 1 of 19: "the list of this repo > holds every file that names a stored ride the tree does not hold, and no other, as the tool writes it", "expected [ …(10) ] to deeply equal []", l.190.
+
+THE PART world, ENDED: 77 red file lines at the cut, 26 of them "(0 test)" (the file did not load), the other 51 with failed tests (the largest: tests/world/bodies/big/top.test.ts 108 of 222, big/flash.test.ts 65 of 94, big/keys.test.ts 53 of 158). The runner prints a failure's words at a run's end, which did not come: the cause of each is UNKNOWN. STATED: my list lays no picture of assets-src but the few it names. 0 lines with the guard's message up to the cut.
+
+NAMED BESIDE THE PART tools (the prober, 2:39:08 AM): tests/tools/modules-watch.test.ts starts its cases by npx; it turns to the bin by its path in my next head.
+RIDDEN INSIDE THE PART ui, by the chain and not by a leave of their own: tests/ui/carry.test.ts and tests/ui/carried-blanks.test.ts; no red line names either.
+WHAT IT DOES NOT SAY: nothing of the part sim, where the six files red by the guard lie (MEASURED each alone, 2:27 to 2:31 AM: 38 tests of 140), and nothing of the files of world past the cut.
+
+WHERE THE 319 MB LIE (reads alone on the prober's YES of 5:28:39 AM, 5:28 to 5:30 AM; nothing removed). The machine's own clock is UTC; the hours here are turned to Mountain Time by 7.
+- 172 MB: out/work/tests/lot_O1615 in the clone, 152 files, written 5:25 to 5:27 AM: cells.json and two built pages (bare/ and with/, each with a .vite folder and a folder a screen). Written by tests/world/kit/ui_kit.lot_O1615.test.ts (the one test file that names that folder), which also opened a browser: /tmp/org.chromium.Chromium.COwmCf and .OEHiiM, both made 5:25:54 AM, 60 B each. What that folder held BEFORE the part: UNKNOWN, so the part's own share of the 172 may be less.
+- 67 MB: /tmp/Yl2uVb9q0-hPCzncgCbVe, 1,650 files under ssr/, each named by a sum, written 5:00:52 AM, the first second of the part world: the runner's own made modules, left there because the part was ended. THREE OLDER OF THE SAME KIND stand in /tmp from before the chain: /tmp/vTV5MSXrxha513qjI2sSE 40 MB (Dec 12, 7:29 PM), /tmp/cYWGpfbwEPws-0iTn4paq 44 MB (Dec 12, 7:35 PM), /tmp/3fK1LBtubPOMc_e-7vKhx 39 MB (Dec 12, 8:36 PM); whose rides left them: UNKNOWN.
+- 75 MB: node_modules/.vitest-cache in the clone (99 MB in all, 2,613 files), 2,293 files new since the chain began: 34.0 MB in 1,031 files in the one minute 3:52 AM (the last minute of the part data), 41.0 MB in 1,252 files from 4:30 to 4:39 AM (the first ten minutes of the part ui), 0.1 MB in 10 files at 3:05 and 3:06 AM (the part tools). Every part carried --fsModuleCache=false; which test files write there all the same: UNKNOWN.
+- That is 314 of the 319; the other 5: UNKNOWN.
+- NOT GROWN: /tmp/g 58 MB in all; out/ 1,156 MB in all (out/work/playproof 609, out/work/tests 172, out/work/packs 161, out/work/dist-review 157); dist/ 159 MB, nothing in it newer than the chain's begin; node_modules/.cache 1 MB; node_modules/.vite 7 MB; node_modules/.vite-temp 2 MB; /dev/shm unmoved.
+
+### 3. CHAIN 2, WHOLE AS MAILED 8:32:27 AM (RESULT-CHAIN-B.md, 67 lines, md5 8caebe0d8fc9b7ab2d3d8c73460e9dcd)
+What it says of the 30 files of world-bodies "CAUSE NOT READ" is read since: section 4.
+
+#### THE TWO PARTS LEFT OF THE TEST LIST OF f5fad1cc1e2be18f7f0d084c981e49b991ca338c: sim AND world, A FOLDER A RUN, THE GUARD OF THE MODULES' WATCHES ON (row O3282)
+
+On my list of 26 lines (md5 f4229a06). ONE start, detached, nothing beside it, on the prober's GO of 5:37:34 AM, Dec 13: /tmp/g/tw/chain12b.sh (md5 500a5057c52ea0726c59066ff9b9890d) with /tmp/g/tw/cap2b.py. Each part: setsid nice -n 10 node_modules/.bin/vitest run tests/<folder>/ --fsModuleCache=false --reporter=default; the begin read anew at each part; a part ended at a fall of 300 MB from its own begin or under 3,400 MB free. Every figure MEASURED from the chain's log (43 lines, md5 ae09342ad58dcb55dce379222fbbb5f6) and the red lines it kept, but where a line says STATED or UNKNOWN. Nothing is called green by this file and nothing was cured on the seat.
+
+CHAIN BEGINS 5:37:47 AM, free 7,079 MB, /dev/shm 3,713,821 B (free 3,976 MB), unmoved after every part.
+CHAIN OVER 8:29:48 AM: the last part, world-kit, was ENDED WHOLE BY THE CHAIN at 466 s, "a fall of 300 MB from the part's own begin (7077)"; free 6,783 MB; status 0 lines, HEAD the sha.
+
+##### 1. ROW O3282'S ANSWER
+THE GUARD'S MESSAGE "O3282:" STANDS IN 38 LINES, ALL IN sim, IN SIX FILES, AND IN NO SEVENTH; 0 lines in the seven parts of world (the kit part ended at 20 of its 70 files), 0 in the fifteen parts of the first chain (top, core, page, packs, doorways, bots, sound, capture, tools, lands, data, scenes, app, ui; world there ended at its cut).
+- tests/sim/director/elite-return-gap.test.ts 2 of 4; tests/sim/enemies/formation.giant.loop.test.ts 3 of 4 (the enemies' mend 637c51a8).
+- tests/sim/boss/escape-gems-ride.test.ts 2 of 6 (the bosses' mend, under main when 11b3afbd is).
+- tests/sim/boss/lords/way-out.test.ts 4 of 15, gate-dots.test.ts 11 of 12, shove.test.ts 16 of 99 (the lords' 0cfc9a6b).
+The same six, the same 38 tests, as ridden each alone at 2:27 to 2:31 AM. NOT COVERED: the 50 files of tests/world/kit the chain did not end, and the files of the first chain's world part past its cut that this chain's world parts ride anew (they are covered here, but for kit).
+
+##### 2. THE TWENTY PARTS
+| part | test files | exit | s | end | files | tests | guard lines | free at end MB |
+|---|---|---|---|---|---|---|---|---|
+| sim-director | 47 | 1 | 457 | 5:45:24 AM | 1 failed, 46 passed | 2 failed, 604 passed, 1 skipped (607) | 2 | 7,079 |
+| sim-enemies | 242 | 1 | 667 | 5:56:31 AM | 1 failed, 241 passed | 3 failed, 6,863 passed, 1 skipped, 1 todo (6,868) | 3 | 7,079 |
+| sim-boss | 487 | 1 | 1,390 | 6:19:42 AM | 4 failed, 478 passed, 5 skipped | 33 failed, 8,207 passed, 15 expected fail, 157 skipped, 7 todo (8,419) | 33 | 7,079 |
+| sim-chests | 13 | 0 | 10 | 6:19:52 AM | 13 passed | 110 passed (110) | 0 | 7,079 |
+| sim-loop | 15 | 0 | 10 | 6:20:03 AM | 15 passed | 166 passed (166) | 0 | 7,079 |
+| sim-weapons-sweep | 19 | 0 | 10 | 6:20:13 AM | 19 passed | 213 passed (213) | 0 | 7,078 |
+| sim-cards | 24 | 1 | 20 | 6:20:33 AM | 1 failed, 23 passed | 4 failed, 600 passed (604) | 0 | 7,078 |
+| sim-field | 58 | 0 | 603 | 6:30:36 AM | 58 passed | 771 passed (771) | 0 | 7,078 |
+| sim-rider | 101 | 0 | 1,084 | 6:48:40 AM | 101 passed | 2,336 passed, 1 expected fail (2,337) | 0 | 7,078 |
+| sim-contract | 135 | 0 | 25 | 6:49:05 AM | 135 passed | 971 passed (971) | 0 | 7,078 |
+| sim-integration | 137 | 0 | 2,982 | 7:38:47 AM | 136 passed, 1 skipped | 2,202 passed, 8 expected fail, 122 skipped (2,332) | 0 | 7,078 |
+| sim-weapons | 164 | 0 | 1,189 | 7:58:36 AM | 164 passed | 6,625 passed, 1 skipped (6,626) | 0 | 7,078 |
+| world-light | 5 | 1 | 10 | 7:58:46 AM | 1 failed, 4 passed | 1 failed, 41 passed (42) | 0 | 7,078 |
+| world-floors | 39 | 1 | 346 | 8:04:33 AM | 14 failed, 25 passed | 79 failed, 355 passed, 2 expected fail (436) | 0 | 7,078 |
+| world-sheets | 53 | 1 | 256 | 8:08:49 AM | 8 failed, 45 passed | 25 failed, 1,027 passed (1,052) | 0 | 7,078 |
+| world-rider | 64 | 1 | 35 | 8:09:24 AM | 36 failed, 28 passed | 72 failed, 531 passed (603) | 0 | 7,078 |
+| world-effects | 83 | 1 | 71 | 8:10:35 AM | 29 failed, 54 passed | 1 failed, 765 passed, 5 expected fail (771) | 0 | 7,078 |
+| world-bodies | 129 | 1 | 55 | 8:11:30 AM | 45 failed, 84 passed | 386 failed, 1,950 passed, 61 skipped (2,397) | 0 | 7,077 |
+| world-marks | 210 | 0 | 632 | 8:22:02 AM | 210 passed | 4,550 passed (4,550) | 0 | 7,077 |
+| world-kit | 70 | 143 | 466 | 8:29:48 AM | ENDED: at the cut 18 file lines green, 2 red; no closing count | UNKNOWN | 0 | 6,783 |
+
+sim in all: 1,442 test files in twelve parts, 8,447 s; 7 files failed; tests 42 failed, 29,668 passed. world, the six parts that ended by themselves and world-marks: 583 test files, 1,405 s; 133 files failed; tests 564 failed, 9,219 passed.
+
+##### 3. THE RED FILES THAT ARE NOT THE GUARD'S
+sim, 1, NOT RUN FOR THE TREE: tests/sim/cards/outside-rides.test.ts, 4 of 53: "assets-src/mount-destrier/wing-sweep-ride.mjs is gone", "assets-src/rider/death-white.mjs is gone" (my list lays no script of assets-src).
+
+world, apart from the reds, NOT RUN FOR THE TREE (the red names a file of assets-src my list does not lay: a picture, a proof sheet, a script), 100 files with every error read, and one more in part:
+- world-floors, 14 of 14 red files, 79 tests: ring-wall 18 of 20, floor 3 of 32, stand 3 of 4, raised 24 of 29, walls 4 of 25, sharp 5 of 6, props 5 of 11, solids 3 of 10, ring-wall-side-gates 4 of 5, wall-foot 3 of 4, block-shadow 1 of 1, paving-cut-end 3 of 3, sharp-dark-side 1 of 2, status-line 2 of 3. 78 name the file in the error; 1 (status-line l.45) is the list of the three scripts it names, not laid.
+- world-sheets, 8 of 8, 25 tests: items 6 of 23, status-mark-words 1 of 31, pack-command 1 of 20, pictures 7 of 11, status-marks 4 of 8, status-pip 4 of 6, held 1 of 3, passed 1 of 3. 17 name a file not laid in the error or under it (13 by ENOENT or by name, 3 a command on a file of assets-src that failed, 1 an ENOENT in the printed difference); 8 are the pack's own check of the sources come out with faults (held l.83 and passed l.37 with 11,828 each, items l.290 with 66 and l.189, pictures l.101 with 10, status-marks l.83 with 5, status-pip l.73 with 1, pack-command l.324 the check's NOTE line): STATED from the test lines, the faults' own words were not printed.
+- world-rider, 36 of 36, 72 tests and 6 files that did not load (vane-every-key, vane-open-stills, outline, vane-rec-stills, bodies-pale-line, plinth). Of the 72: 57 name a file not laid, 8 a proof sheet or page not there, 7 a count or list of such files come out empty (bodies-baked l.49 twice and l.70 twice, aura l.461, wing l.213, hand-set l.36).
+- world-effects, 29 of 29: 28 files did not load, each on "assets-src/fx-<name>/part.json: the frame <x>: there is no file ..." (27) or an ENOENT of assets-src/fx-censer (1); 1 test, sheet-tools.test.ts l.20, its list of the tools under assets-src/fx-* empty.
+- world-bodies, 13 of 45 with every error read, 52 tests: baked 14, keys 22, flash-made 7, one each of boss-flash, crest-stays, crowd-edge, giant-hit, heavy, held-strip, ice-come, ice-half, ice-turn-proof; reduced-hit did not load. And IN PART outline-guard.test.ts, the first of its 2: a list of 1,309 "not read (ENOENT ...)". (In my line to the prober of 8:12:33 AM these stood as "14 files"; outline-guard is the fourteenth, read in part.)
+
+world, THE REDS, OF A STORED RIDE THAT IS NOT OF THIS TREE'S DATA, 1: tests/world/light/light-ride.test.ts, 1 of 1: "replays/la1-1-death.json is not played as stored" (l.120).
+
+world, CAUSE UNKNOWN OR NOT READ (the 133 red files of world are 100 and 1 in part above, 1 of a stored ride, 1 flash-out and 30 not read):
+- tests/world/bodies/flash-out.test.ts, 1 of 6, l.122: "expected [ Array(1) ] to deeply equal []", the faults of the part.json files under assets-src; its one fault's words not printed.
+- world-bodies, 30 red files, 331 failed tests, and the second of outline-guard's two: CAUSE NOT READ. A FAULT OF MY FILTER: it kept 250,000 B of red lines a part, and that list filled them; the 45 file lines and the 386 test names are kept, the errors' words for 54 tests alone. The print held 2,906 lines with ENOENT. The largest: big/top 108 of 222, big/flash 65 of 94, big/keys 53 of 158, big/tops-every-part 32 of 33, outline-judge 15 of 25. One ride more of the folder with the filter turned is asked of the prober (his yes in kind, 8:17:19 AM).
+- world-kit, ended: ui_kit.redrawn.test.ts 1 of 13 and ui_kit.hands.test.ts 2 of 8 at the cut, each "where python3 with Pillow answers", errors not printed; the other 50 files not ended.
+
+##### 4. WHERE THE 294 MB OF THE KIT PART LIE (reads alone, 8:29 to 8:31 AM; nothing removed)
+- out/work/tests in the clone 438 MB, was 172: lot_O1615 335 (was 172; tests/world/kit/ui_kit.lot_O1615.test.ts), lay 77 (new, 8:28 AM; ui_kit.lay.test.ts), lot_O1794 27 (new, 8:26 AM; ui_kit.lot_O1794.test.ts).
+- /tmp/O_8N8UJCAImu6z5SYkHvS, 29 MB, the ended part's runner folder, made 8:22:04 AM.
+- Not of this chain: twelve older runner folders in /tmp (Dec 3 to Dec 11, 17 MB together), 12 empty browser folders.
+
+##### 5. NAMED
+- tests/tools/modules-watch.test.ts (the guard's own cases) starts its cases by npx; it rode in the first chain's part tools; it turns to the bin by its path in my next head.
+- Beside the chain, on the seat: reads alone, scratch files, one `node --check` of a scratch file at 6:21 AM (the prober, 6:22:32 AM: no slip), mails. No ride, no git but reads under the flag.
+- My slips: the figures of my world-rider line of 8:10:04 AM (put right 8:10:35 AM); a removal word in a start line at about 8:13 AM (`rm -f` of a path that did not exist: nothing removed).
+- NOT RUN still: npm test as one run; the build; any page ride.
+
+### 4. THE ONE RIDE MORE OF tests/world/bodies/, WHOLE AS MAILED 8:36:27 AM (RESULT-CHAIN-C.md, 64 lines, md5 19c3dda9e03f33162b483112d99ded47)
+#### THE ONE RIDE MORE OF tests/world/bodies/ ON f5fad1cc1e2be18f7f0d084c981e49b991ca338c, THE FILTER TURNED: EVERY RED BY FILE AND TEST
+
+On my list of 26 lines (md5 f4229a06). The prober's YES of 8:32:34 AM, Dec 13 ("ONCE, alone, by the two sums of the scripts read right before"): /tmp/g/tw/chain12c.sh md5 27cb6ee6cf1b57e2d504fd0709a0290e, /tmp/g/tw/cap3.py md5 5f928dbb112150839138c4c4adf24b95, read at 8:33:03 AM. ONE start, detached, niced, the flag in its shell, nothing beside it. MEASURED from the ride's log (4 lines, md5 044e30d6e2e5d5e7d7cc2dbfa5798032) and its kept red lines (222,580 B, under the bound of 1,500,000 B: nothing cut this time), but where a line says STATED. Nothing is called green and nothing was cured.
+
+BEGUN 8:33:03 AM, free 6,811 MB. OVER 8:33:59 AM: exit 1, 56 s, free 6,811 MB, /dev/shm 3,713,821 B unmoved, status 0 lines, HEAD the sha.
+Test Files 45 failed | 84 passed (129). Tests 386 failed | 1950 passed | 61 skipped (2397). The same counts as the chain's part of 8:11:30 AM. Lines with the guard's O3282: 0. Print 8,664 lines, 1,186,328 B, 2,906 lines with ENOENT.
+
+##### THE 45 RED FILES: ALL NOT RUN FOR THE TREE BUT ONE TEST WHOSE WORDS WERE NOT PRINTED
+- 1 file did not load: reduced-hit.test.ts l.43, ENOENT of assets-src/body-common/differ.py.
+- 386 failed tests in 44 files:
+  - 336 name in the error itself a file under assets-src that my list does not lay: 287 by "ENOENT: no such file or directory" (282 open, 5 scandir), 49 a picture, a proof sheet or a table by its name ("keys/move-N.png: expected false to be true" 26, "baked/..." 11, three timeline tables "is not there", four proof sheets by their names, five more pictures or paths by name: 26 + 11 + 3 + 4 + 5).
+  - 49 more are of the same cause by a read of the test's line and of my tree (STATED, my own probe; no test holds it): 41 a check that a file of assets-src is there, the file not laid (big/flash l.258 32, big/standard 2, boss-flash, crowd-edge, giant-hit, ice-come, ice-half, ice-turn-proof, tougher 1 each: each path read by me as not there); 5 a count or a list of such files come out empty (big/flash l.84 "expected +0 to be 1188", big/pale-line l.52, heavy l.47, rammer-line l.84, two-lines l.94); 1 that names the file in other words (big/keys l.180); 2 of outline-guard (l.63 and l.69), each a list of 1,309 entries, the first printed as "not read (ENOENT ...)".
+  - 1, flash-out.test.ts l.122, "expected [ Array(1) ] to deeply equal []": the one fault's words NOT PRINTED by the runner. STATED: the test's l.99 counts a flash frame whose pictures cannot be read as one the draw can make ("catch { made = true; }"), five part.json of my tree name flash frames (the four elites of land 1 and mount-destrier), and no png of those five folders is laid (0 each, read). So of the same cause most likely; UNKNOWN until it rides on a whole tree.
+- NOT A FAULT OF THE GAME SHOWN BY ANY OF THE 45, and none shown to be free of one: a tree that lays assets-src whole is where these files say anything.
+
+| file of tests/world/bodies/ | tests | failed | the error names a file not laid | other |
+|---|---|---|---|---|
+| reduced-hit.test.ts | 0 | did not load | 1 | 0 |
+| baked.test.ts | 28 | 14 | 14 | 0 |
+| boss-flash.test.ts | 6 | 1 | 0 | 1: l.43, the proof sheet it names: not laid (STATED) |
+| crest-stays.test.ts | 6 | 1 | 1 | 0 |
+| crowd-edge.test.ts | 4 | 1 | 0 | 1: l.27, assets-src/body-common/edge-thin-trial.py: not laid (STATED) |
+| flash-made.test.ts | 9 | 7 | 7 | 0 |
+| flash-out.test.ts | 6 | 1 | 0 | 1: l.122, ONE fault, its words not printed: see below |
+| giant-hit.test.ts | 4 | 1 | 0 | 1: l.56, the proof sheet: not laid (STATED) |
+| heavy.test.ts | 19 | 1 | 0 | 1: l.47, the count of the keys pictures of the part comes out {} (STATED) |
+| held-strip.test.ts | 7 | 1 | 1 | 0 |
+| ice-come.test.ts | 5 | 1 | 0 | 1: l.39, the proof sheet of the wide window: not laid (STATED) |
+| ice-half.test.ts | 6 | 1 | 0 | 1: l.38, the proof sheet: not laid (STATED) |
+| ice-turn-proof.test.ts | 5 | 1 | 0 | 1: l.84, the proof sheet: not laid (STATED) |
+| keys.test.ts | 91 | 22 | 22 | 0 |
+| outline-guard.test.ts | 7 | 2 | 0 | 2: l.63 and l.69, each a list of 1,309; the first printed as "<file>: not read (ENOENT ...)" |
+| outline-judge.test.ts | 25 | 15 | 15 | 0 |
+| pale-line.test.ts | 6 | 5 | 5 | 0 |
+| rammer-line.test.ts | 9 | 1 | 0 | 1: l.84, the count of the keys pictures comes out {} (STATED) |
+| rookery.test.ts | 11 | 2 | 2 | 0 |
+| sweep.test.ts | 30 | 2 | 2 | 0 |
+| timeline.test.ts | 18 | 3 | 3 | 0 |
+| tougher-level.test.ts | 8 | 1 | 1 | 0 |
+| tougher-states.test.ts | 16 | 1 | 1 | 0 |
+| tougher.test.ts | 11 | 1 | 0 | 1: l.132, the proof sheet: not laid (STATED) |
+| two-lines.test.ts | 18 | 1 | 0 | 1: l.94, the count of the keys pictures comes out {} (STATED) |
+| warm-hit.test.ts | 6 | 1 | 1 | 0 |
+| big/badger-keg.test.ts | 6 | 3 | 3 | 0 |
+| big/carried.test.ts | 27 | 2 | 2 | 0 |
+| big/crank-down.test.ts | 4 | 3 | 3 | 0 |
+| big/crank-knuckle.test.ts | 4 | 3 | 3 | 0 |
+| big/crank-shaft.test.ts | 4 | 4 | 4 | 0 |
+| big/crank-wind.test.ts | 10 | 1 | 1 | 0 |
+| big/flash.test.ts | 94 | 65 | 32 | 33: 32 at l.258, flash/<key>.png of the part (STATED), and l.84, the files read 0 of 1,188 |
+| big/great-barrel.test.ts | 6 | 2 | 2 | 0 |
+| big/houndmaster.test.ts | 6 | 4 | 4 | 0 |
+| big/keys.test.ts | 158 | 53 | 52 | 1: l.180, "keys: body-la1-giant-boar-raider holds no file flash/move-1.png" |
+| big/pale-line.test.ts | 2 | 1 | 0 | 1: l.52, the list of the parts with an edge folder lacks the five named (STATED) |
+| big/prepared.test.ts | 7 | 4 | 4 | 0 |
+| big/quarrelmaster.test.ts | 26 | 6 | 6 | 0 |
+| big/regular.test.ts | 6 | 3 | 3 | 0 |
+| big/standard.test.ts | 33 | 2 | 0 | 2: l.116 and l.232, keys/<key>.png of the part (STATED) |
+| big/stronger.test.ts | 7 | 1 | 1 | 0 |
+| big/top.test.ts | 222 | 108 | 108 | 0 |
+| big/tops-every-part.test.ts | 33 | 32 | 32 | 0 |
+| big/warchief-stronger.test.ts | 11 | 1 | 1 | 0 |
+
+The column sums: the error names a file 337 (336 tests and the 1 file not loaded), other 50, failed tests 386.
+
+### 5. THE DISK AND WHAT WENT OUT (each by its one whole path on the prober's line, nothing of the runner alive, df before and after)
+- After chain 1, on his word of 5:32:58 AM, by /tmp/g/whole12/untmp.sh at 5:33:07 AM: /tmp/Yl2uVb9q0-hPCzncgCbVe (the ended part's runner folder) and the three older of its kind, /tmp/vTV5MSXrxha513qjI2sSE, /tmp/cYWGpfbwEPws-0iTn4paq, /tmp/3fK1LBtubPOMc_e-7vKhx. df 6,890 MB before, 7,078 MB after (from my mail of that hour; the script's print is not kept).
+- After chain 2, on his yes of 8:32:34 AM, by /tmp/g/whole12b/untmp2.sh at 8:32:56 AM: /tmp/O_8N8UJCAImu6z5SYkHvS, read right before at 27,915,514 B, 699 files, only ssr in it. df 6,783 MB before, 6,811 MB after.
+- My own scratch index of the eighteenth record commit, /tmp/g/close18/idx (11,036,319 B), out by /tmp/g/close18/unidx.sh right after the commit was made (S10): it stood for some seconds in a folder bound at 5,000,000 B. Named to the prober then. The nineteenth's index is laid outside a bounded folder or goes out at once.
+- STANDING, not removed: out/work/tests in the clone at 438 MB (lot_O1615 335, lay 77, lot_O1794 27), node_modules/.vitest-cache, twelve older runner folders in /tmp (Dec 3 to Dec 11, 17 MB together), 12 empty browser folders. Free at this writing 6,811 MB.
+
+### 6. THE EIGHTEENTH RECORD COMMIT
+- 92a25ac108213742536179867e8022b86881c51e, over 68f1a161c216da66e1622ea92c547a9f394fa77c: made 2:44:10 to 2:44:12 AM by /tmp/g/close18/rec-eighteen.sh (blob cc570c76d82238fb6391f4ad78f0518307d3ef10, 6,869 lines; one path, 52 lines in, none out; both idents Brandon's; the trailer once and last; no update-ref; the clone's HEAD, index and status the same after). PUSHED by /tmp/g/close18/push-rec18.sh, the push's begin 5:37:38 AM, ls-remote after, 5:37:43 AM, the sha. The hours of the prober's YES TO MAKE and GO and of floor reader 2's PASSED are not in my scratch: STATED that each came before its step, from my own notes.
+
+### 7. MY SLIPS OF THIS STRETCH, each named to the prober or the lead at its hour
+- "3,802" test files for 3,805 (section 1).
+- The scratch index over its folder's bound (section 5).
+- THE FILTER'S BOUND: /tmp/g/tw/cap2b.py kept 250,000 B of red lines a part; one list of 1,309 lines filled them in world-bodies, so the errors of 30 files were not kept. Cured in scratch (cap3.py keeps less of a printed difference; the chain's bound 1,500,000 B for one part), both diffs read whole by the prober, the folder ridden once more (section 4).
+- Three figures typed before a second count: my world-rider line of 8:10:04 AM (61, 17, 9, 5; right: 57 by a file's name, 8 a proof sheet or page, 7 an empty count or list; put right 8:10:35 AM); world-sheets split 18 and 7 at 8:09:03 AM (right: 17 and 8; put right 8:32:27 AM); "132 files" of world NOT RUN FOR THE TREE to the lead at 8:36:55 AM (right: 131; put right 8:37:12 AM). And "14 files" of world-bodies read at 8:12:33 AM were 13 read whole and outline-guard in part.
+- A removal word in a start line at about 8:13 AM (`rm -f` of a path that did not exist): nothing removed; named to the prober, who noted it.
+- NO SLIP by the prober's word of 6:22:32 AM: one `node --check` of a scratch file beside chain 2 at 6:21 AM ("it is no ride and no git").
+
+### 8. OTHER SEATS, MY FILES
+- tests/tools/skips.list.ts, KNOTS UNTIED FOR THE LANDING BUILDER'S JOINS, each by a script on scratch copies of his marked file, parsed by `node --check`, sent with YES BY PATH for that one join: (1) the boss line b59b5c9c into 0b5a593f: 1,036 lines, md5 32c1acba5b1df00ccd8e6c53856aefa5, 180 rows, sent 6:21 AM; laid by him as 14919fefdb52c9ab57340c0cc5f5c5356d3c9fef, by his word `skips --check` PASS 180 rows and tests/tools/skips.test.ts 17 of 17 (STATED). The boss builder, 6:31 AM: no line against it. (2) the contract line 4d9badb3f8c9d267e0bf66cc3a431ee3cecaaffa into 14919fef, three knots: 1,054 lines, md5 167cd1d76eb09b01f2ccb3ae0adaa673, 180 rows, sent 7:43:28 AM; its result on the join NOT HEARD at this writing. A third, the kit's tip 7244c1da1714795320ab91737affa3f197a0a189, is named ahead by him. And named to me before its join, 8:37:21 AM, with NO knot in my file: the roles head 39db74ac9448681a4cec7fa513b3e9b231da498e into the cut at 2df440baa5b81f98b5e009a9941d5fe0ff7c33ca, my list woven by git to 1,053 lines (md5 d971048a…), 0 lines missing of either side by his check; `skips --check` and tests/tools/skips.test.ts ride on his joined tree before the commit (STATED, his word).
+- YES BY PATH GIVEN: the third screens helper, two rows (tests/ui/binders/codex_bestiary_lands.test.ts, codex_bestiary_pairs.test.ts; how 'ctx.skip') and one comment paragraph in tests/tools/skips.list.ts, 7:09 AM, resent whole to the prober and floor reader 5 at 7:47:50 AM; by his word pushed at ad047d934e639bc25a64f17344ab496e4fd4aed1, `skips --check` PASS 185 rows (STATED); his head lacks tests/tools/skips-owners.test.ts. The second screens helper, parts/SCREENS.md made anew by its maker (row O3561), 7:37 AM, as far as it is mine (the folder is the keeper's by the lead's pr305 (8)); his commit c206d56a727a0148d81a23e0bba509d9b0c50a64. The contract builder (row O3592), road (a), 8:21 AM, confirmed by the lead's ct150: TWO LINES of GIT_READERS in tools/lib/git-hold.mjs for tests/packs/carry-rev.test.ts, my words in a file of 851 B, md5 76ba718159f11f0b9a82910c450bdf2f; by his word they lie at l.516 and l.534 of 2a89a3f5828cd82716fc42870ed45e102b726a76 (agent/contract-o3592-carry-rev), tests/tools/git-reads.test.ts 44 of 44 and git-hold.test.ts 11 of 11, PASSED by floor reader 9 (STATED). WHERE MY TWELFTH MEETS IT AT A CUT (it turns tools/lib/git-hold.mjs elsewhere): my side but for his two lines, every row kept.
+- The standing yes on tests/tools/skips.list.ts stands as it was: the line "// UNKNOWN, " once; a red of `skips --check`, skips.test.ts or skips-owners.test.ts comes to me.
+
+### 9. NOT DONE, NEXT
+- THE THIRTEENTH HEAD: tests/tools/modules-watch.test.ts starts its cases by npx (the prober, 2:39:08 AM: the bin by its path "for a test that starts a tool"). A failing test first as its own commit (tests/tools/starts-by-bin.test.ts, drafted), then the cure. STATED, not turned and not mine alone to turn: tools start their runs by npx too (tools/pre-push.mjs l.151, tools/lib/quarters.mjs l.110, tools/gate.mjs l.132 to 133, tools/packs.mjs l.82, each pinned by a test); tests/tools/parts-screens.test.ts l.142 and l.193 hold "npx vitest run" as text, l.142 printed into parts/SCREENS.md (the keeper's).
+- My dated note in tests/tools/skips.list.ts beside the lords builder's line turns when the lords' join lands.
+- PICKS: none new.
+
 ## THE TWELFTH, agent/tools-twelfth-watch f5fad1cc1e2be18f7f0d084c981e49b991ca338c: THE GUARD OF THE MODULES' WATCHES (the keeper's row O3282) JOINED ONTO THE ELEVENTH AND THE TENTH; PASSED AND PUSHED; NOT FOR MAIN BEFORE THREE MENDS OF OTHER SEATS; THE SEVENTEENTH RECORD PUSHED; THE OLD SCRATCH BROUGHT UNDER ITS BOUND; A CLOCK SLIP OF MINE
 
 Every hour read by `TZ=America/Boise date` but the one named in section 6. Every ride alone, niced, `--fsModuleCache=false` on the vitest rides, nothing beside it on the seat, on my list of 26 lines (md5 f4229a06). All of Dec 13.
