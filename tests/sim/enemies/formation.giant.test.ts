@@ -11,7 +11,7 @@ import { addEnemy, addHazard, shapeBox, solidCircle } from '../../../src/sim/con
 import type { DataId, Enemy, Hazard, Vec } from '../../../src/sim/contract/index';
 import { proseNumber } from '../../../src/data/index';
 import { hostOf } from '../../../src/sim/enemies/index';
-import { BRACKET, formation, formationInPlay, formationMeasures, gridPart, inPattern, parallelLancers } from '../../../src/sim/enemies/formation';
+import { BRACKET, GRID_AXES, fileGait, fileRelease, formation, formationInPlay, formationMeasures, gridPart, inPattern, parallelLancers } from '../../../src/sim/enemies/formation';
 import { ruleCap } from '../../../src/sim/enemies/landrule';
 import { rulesAim, rulesEnded } from '../../../src/sim/enemies/rules';
 import { makeBed } from './driver';
@@ -134,15 +134,55 @@ function onRow(share = 0.5): Vec {
   return { x: (r.lo + r.hi) / 2, y: formationMeasures().ramSide * share };
 }
 
+/**
+ * The Giant Marble Acolyte's entrance (game-plan/boss-cards/LA8-dawnreach-terrace.md l.220; the lead's ruling
+ * of Dec 13, 2026, on the map's row O3141: the card "stands as written and is OWED"; the contract's word
+ * EnemiesModule.landRuleArrival, handed on to LandRule.arrival): the boss's question of one tick.
+ */
+const arrival = (bed: Bed, e: Enemy): boolean => formation.arrival!(bed.state, bed.ctx, hostOf(bed.state, bed.ctx), e);
+
+/** A tick more for a giant in its entrance: the rule's own tick, then the boss's question. */
+function asked(bed: Bed, e: Enemy): boolean {
+  e.prev = { ...e.pos };
+  ruleTick(bed);
+  return arrival(bed, e);
+}
+
+/** The ticks of the arrival grace, by the data's name. */
+const graceTicks = (bed: Bed): number => bed.ctx.ticks(bed.data.number('arrival_grace_s'));
+
+/**
+ * A Giant Marble Acolyte born on the rider's row of the grid, `free` strides of its march at the file's gait
+ * outside the file's release length along the axis `axis` leads away on: only its march brings it near.
+ */
+function entering(bed: Bed, free = graceTicks(bed) * 2, axis: Vec = GRID_AXES[0]!): Enemy {
+  const e = giant(bed, ACOLYTE, { x: axis.x * fileRelease(), y: axis.y * fileRelease() });
+  const stride = hostOf(bed.state, bed.ctx).stride(e, fileGait());
+  e.pos = { x: e.pos.x + axis.x * stride * free, y: e.pos.y + axis.y * stride * free };
+  e.prev = { ...e.pos };
+  return e;
+}
+
+/** The brackets of the rule that stand. */
+const brackets = (bed: Bed): Hazard[] => bed.state.hazards.filter((h) => h.own['hand'] === BRACKET && h.phase !== 'spent');
+
 describe('Geometric Formation on the giants of LA8: who carries it', () => {
   it('the Giant Dawn Lancer has the Lancer\'s part of the grid (ENEMIES-bosses.md l.612)', () => {
     const bed = bedOn();
     expect(gridPart(bed.ctx, giant(bed, LANCER, onRow()))).toBe('ram');
   });
 
-  it('the Giant Marble Acolyte has no part at its attack: a file is the waves\' own (l.605, "the waves\' rostered column budget")', () => {
+  it('the Giant Marble Acolyte has the file\'s part while the rule holds it in its entrance, and none before the rule\'s first answer or after it is let go (the boss card of LA8, l.220)', () => {
     const bed = bedOn();
+    // One that stands on a row of the grid and was never asked of: no part, as before the entrance was built.
     expect(gridPart(bed.ctx, giant(bed, ACOLYTE, onRow()))).toBe(null);
+    const e = entering(bed);
+    expect(gridPart(bed.ctx, e)).toBe(null);
+    expect(arrival(bed, e)).toBe(true);
+    expect(gridPart(bed.ctx, e)).toBe('file');
+    e.hp -= 1;
+    expect(asked(bed, e)).toBe(false);
+    expect(gridPart(bed.ctx, e)).toBe(null);
   });
 
   it('a giant of another rule has no part of the grid (l.612)', () => {
@@ -474,16 +514,194 @@ describe('Geometric Formation on the giants of LA8: the Giant Marble Acolyte', (
     expect(aim(bed, e, HOOK, plain)).toBe(plain);
   });
 
-  it('no bracket is laid for it and nothing is written in its bag', () => {
+  it('at its Giant Hook alone the rule lays no bracket for it and writes nothing in its bag: the entrance is asked by its own word', () => {
     const bed = bedOn();
     const e = giant(bed, ACOLYTE, onRow());
     aim(bed, e, HOOK);
-    for (let i = 0; i < bed.ctx.ticks(bed.data.number('arrival_grace_s')) + 1; i++) {
+    for (let i = 0; i < graceTicks(bed) + 1; i++) {
       e.prev = { ...e.pos };
       bed.step();
     }
     expect(bed.state.hazards.filter((h) => h.own['hand'] === BRACKET)).toHaveLength(0);
     expect(Object.keys(e.ai)).toEqual([]);
+  });
+});
+
+describe('Geometric Formation on the giants of LA8: the Giant Marble Acolyte\'s entrance (the boss card of LA8, l.220)', () => {
+  it('the rule holds it from the tick of its birth: true at the first asking, and its note is the one key of the giant\'s bag', () => {
+    const bed = bedOn();
+    const e = entering(bed);
+    expect(arrival(bed, e)).toBe(true);
+    expect(Object.keys(e.ai)).toEqual(['formation']);
+  });
+
+  it('"It enters as a file under the neutral broken ivory file bracket for its full ... arrival grace": one bracket from the rule\'s next tick until the grace is over, and none after', () => {
+    const bed = bedOn();
+    const e = entering(bed);
+    const grace = graceTicks(bed);
+    arrival(bed, e);
+    for (let i = 1; i < grace; i++) {
+      expect(asked(bed, e)).toBe(true);
+      expect(brackets(bed)).toHaveLength(1);
+    }
+    expect(asked(bed, e)).toBe(true);
+    expect(brackets(bed)).toHaveLength(0);
+    expect(asked(bed, e)).toBe(true);
+    expect(brackets(bed)).toHaveLength(0);
+  });
+
+  it('"marches at Walk straight along the grid bearing with no attack": a stride of the file\'s gait a tick down the floor axis that leads to the rider, and no card begun', () => {
+    const bed = bedOn();
+    for (const axis of GRID_AXES) {
+      const e = entering(bed, graceTicks(bed) * 2, axis);
+      const stride = hostOf(bed.state, bed.ctx).stride(e, fileGait());
+      const from = { ...e.pos };
+      expect(arrival(bed, e)).toBe(true);
+      expect(e.pos.x - from.x).toBeCloseTo(-axis.x * stride, 9);
+      expect(e.pos.y - from.y).toBeCloseTo(-axis.y * stride, 9);
+      expect(stride).toBeGreaterThan(0);
+      expect(e.act).toBeUndefined();
+      e.hp -= 1;
+      asked(bed, e);
+    }
+  });
+
+  it('"Its file counts in `LandRule.GeometricFormationCap`": one of the rule\'s count while it marches, none once it is let go', () => {
+    const bed = bedOn();
+    const before = formationInPlay(bed.state);
+    const e = entering(bed);
+    arrival(bed, e);
+    expect(formationInPlay(bed.state)).toBe(before + 1);
+    expect(asked(bed, e)).toBe(true);
+    expect(formationInPlay(bed.state)).toBe(before + 1);
+    e.hp -= 1;
+    expect(asked(bed, e)).toBe(false);
+    expect(formationInPlay(bed.state)).toBe(before);
+  });
+
+  it('no place of the cap is free: the rule answers false at the first asking, lays no bracket and moves it by nothing (l.220, "with the card\'s caps")', () => {
+    const bed = bedOn();
+    const cap = ruleCap(bed.state, bed.ctx, CAP);
+    for (let i = 0; i < cap; i++) expect(arrival(bed, entering(bed, graceTicks(bed) * (2 + i), GRID_AXES[i % GRID_AXES.length]!))).toBe(true);
+    expect(formationInPlay(bed.state)).toBe(cap);
+    const e = entering(bed, graceTicks(bed) * (3 + cap), GRID_AXES[cap % GRID_AXES.length]!);
+    const from = { ...e.pos };
+    expect(arrival(bed, e)).toBe(false);
+    expect(e.pos).toEqual(from);
+    expect(gridPart(bed.ctx, e)).toBe(null);
+    ruleTick(bed);
+    expect(brackets(bed)).toHaveLength(cap);
+    expect(formationInPlay(bed.state)).toBe(cap);
+  });
+
+  it('in a lesson\'s beat no second file marches (l.220, "with the card\'s caps, timing and lesson handling"; l.612): with a file in play the rule answers false at the first asking; with none in play, and out of a lesson, it holds the giant', () => {
+    for (const [lesson, other] of [[true, true], [true, false], [false, true]] as const) {
+      const bed = bedOn();
+      // A place of the cap is free beside the one file: what denies the giant here is the lesson alone.
+      expect(ruleCap(bed.state, bed.ctx, CAP)).toBeGreaterThan(1);
+      if (other) expect(arrival(bed, entering(bed, graceTicks(bed) * 2, GRID_AXES[1 % GRID_AXES.length]!))).toBe(true);
+      expect(formationInPlay(bed.state)).toBe(other ? 1 : 0);
+      if (lesson) bed.state.director.own['lessonUntil'] = Number.MAX_SAFE_INTEGER;
+      const e = entering(bed, graceTicks(bed) * 3);
+      const from = { ...e.pos };
+      const held = !(lesson && other);
+      expect(arrival(bed, e)).toBe(held);
+      expect(gridPart(bed.ctx, e)).toBe(held ? 'file' : null);
+      if (!held) expect(e.pos).toEqual(from);
+      expect(formationInPlay(bed.state)).toBe((other ? 1 : 0) + (held ? 1 : 0));
+      // The first false is for good: the lesson over, it is not taken after all.
+      delete bed.state.director.own['lessonUntil'];
+      expect(asked(bed, e)).toBe(held);
+    }
+  });
+
+  it('"is released to its loop within 2.00 L of the rider": false from the tick it stands within the file\'s release length, and the first false is for good', () => {
+    const bed = bedOn();
+    const free = graceTicks(bed);
+    const e = entering(bed, free);
+    const rider = bed.state.rider.pos;
+    expect(arrival(bed, e)).toBe(true);
+    let held = 1;
+    while (held < free * 2 && asked(bed, e)) held += 1;
+    expect(held).toBeGreaterThan(1);
+    expect(held).toBeLessThan(free * 2);
+    expect(Math.hypot(e.pos.x - rider.x, e.pos.y - rider.y)).toBeLessThanOrEqual(fileRelease());
+    expect(brackets(bed)).toHaveLength(0);
+    // Far again, unhurt and free of foot: the word's first false ended it for this body.
+    e.pos = { x: rider.x + fileRelease() * 2, y: rider.y };
+    const from = { ...e.pos };
+    expect(asked(bed, e)).toBe(false);
+    expect(asked(bed, e)).toBe(false);
+    expect(e.pos).toEqual(from);
+  });
+
+  it('born within the release length of the rider it is never held: false at the first asking', () => {
+    const bed = bedOn();
+    const e = giant(bed, ACOLYTE, { x: fileRelease() / 2, y: 0 });
+    const from = { ...e.pos };
+    expect(arrival(bed, e)).toBe(false);
+    expect(e.pos).toEqual(from);
+    expect(asked(bed, e)).toBe(false);
+    expect(brackets(bed)).toHaveLength(0);
+  });
+
+  it('"when it is hit": false from the rule\'s next answer after its health fell, its bracket gone', () => {
+    const bed = bedOn();
+    const e = entering(bed);
+    arrival(bed, e);
+    expect(asked(bed, e)).toBe(true);
+    expect(brackets(bed)).toHaveLength(1);
+    e.hp -= 1;
+    expect(asked(bed, e)).toBe(false);
+    expect(brackets(bed)).toHaveLength(0);
+    expect(asked(bed, e)).toBe(false);
+  });
+
+  it('"or when its footing is blocked": a solid across its march stops it short, and the rule holds it no longer from the next tick', () => {
+    const bed = bedOn();
+    const e = entering(bed);
+    const stride = hostOf(bed.state, bed.ctx).stride(e, fileGait());
+    const r = e.radius / 4;
+    bed.state.field.solids = [{ id: 0, class: 'small', shape: solidCircle(e.pos.x - e.radius - r - stride / 2, e.pos.y, r) }];
+    const from = { ...e.pos };
+    expect(arrival(bed, e)).toBe(true);
+    expect(from.x - e.pos.x).toBeLessThan(stride);
+    expect(asked(bed, e)).toBe(false);
+    expect(brackets(bed)).toHaveLength(0);
+  });
+
+  it('another giant of the land, and the Giant Marble Acolyte on a land without the rule, are not held: false, and nothing written', () => {
+    const bed = bedOn();
+    const lancer = giant(bed, LANCER, { x: fileRelease() * 2, y: 0 });
+    expect(arrival(bed, lancer)).toBe(false);
+    expect(lancer.ai).toEqual({});
+    const off = bedOn();
+    off.state.meta.level = { ...off.state.meta.level, land: HOUND_LAND };
+    const e = entering(off);
+    const from = { ...e.pos };
+    expect(arrival(off, e)).toBe(false);
+    expect(e.ai).toEqual({});
+    expect(e.pos).toEqual(from);
+  });
+
+  // PICK (l.220 says "when it is hit" and names no tick; this test asks a thing the plan's line does not
+  // spell: that the answer is false on the very asking after the hit, with no tick of the rule between). It
+  // rests on a caller: in a step the enemies move before the boss (src/sim/loop/sim.ts), the rules' tick
+  // runs before the bodies think (src/sim/enemies/index.ts, move), and the blast of a live Sapper of the
+  // land, laid in its `think`, hands its blow to the boss's bodies in its disk that are `targetable`
+  // (src/sim/enemies/sapper.ts, blastBodies); a giant is born `targetable` (src/sim/boss/index.ts,
+  // startFight) and the rule does not turn that. To undo: this test out.
+  it('hit by a Sapper\'s blast after the rule\'s tick of a step and before the boss\'s question (src/sim/enemies/sapper.ts): false on that very asking, with no tick of the rule between', () => {
+    const bed = bedOn();
+    const e = entering(bed);
+    expect(arrival(bed, e)).toBe(true);
+    expect(asked(bed, e)).toBe(true);
+    expect(brackets(bed)).toHaveLength(1);
+    expect(e.targetable).toBe(true);
+    e.hp -= 1;
+    expect(arrival(bed, e)).toBe(false);
+    expect(gridPart(bed.ctx, e)).toBe(null);
+    expect(brackets(bed)).toHaveLength(0);
   });
 });
 
