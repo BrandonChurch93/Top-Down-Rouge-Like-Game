@@ -3,6 +3,113 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-CU, Dec 13, 2026, 6:05 to 7:17 AM MT: THE KEEPER'S THREE OF 4:13 AM (HIS PICK 2519): ROW O3362 (THE SEVEN LEVELS ON EIGHT SEEDS, THE RIDE p22) AND ROW O2647 (WHAT THE COUNT OF ATTACKS SAYS OF THE DEATHS ON THE FIFTH LEVEL OF LANDS 2 AND 3, THE RIDES p23 AND p21) MEASURED; ROW O3381 WAITS ON TWO RIDES NAMED. WITH THEM THE READ OF LA5.10 FOR FLOOR READER 10 (THE RIDE p26). A REPORT ALONE
+
+No code moved, no number turned, no lever pulled or proposed, no row closed by me. RIDES_WITH is empty; no stored ride, no table of bots/out/, no record of bots/records/ and no MANIFEST moved; nothing of a ride is in a tree. The lead's main 48c727d8190b75617725200e34f229c76987478a is NOT held on this seat: every table of these rides that speaks of main speaks of the eighth main 02dfdff035c829feb1a1b9021385ca3a125d15e6 its tree holds, and that sentence is void for 48c727d8. Every figure below is of data bfd6a73f2a82a5a624b765465db4d13acfcf172e4d946427bf8ec866d407f4d6, the data of the eighth, and not of main's d80155b5 (the lead's pr295). The harm these rows count is that of a test rider who is blind to a wind-up with no mark: no line below is of a player.
+
+### 0. One thing put right in RIDERS-CT (floor reader 9, 6:14:54 AM MT), by lines added
+
+The head of RIDERS-CT's section 2 says its table is as the campaign printed it. Its figures are. Its second column is not the campaign's: the campaign prints there the rides counted (8 of 8 in every row), and RIDERS-CT prints the clears of the first attempt, read by me from the same record. And the row RIDERS-CT calls "All ten" is the campaign's "All levels ridden". RIDERS-CT stands as it was written.
+
+### 1. What was ridden (MEASURED), each alone on 7bf8f7cab6975a83472eb7a88fa6ecd843b39e77 in /tmp/t85/cut, each on the prober's yes, by make.sh (md5 fd20025cba444ec433578aa0a8d50f5a) and watch.sh (b0c4aa7e6cbf0f33ddf7ba8e2f663606), status `?? node_modules` alone before and after
+
+| Ride | The command | BEGAN | END | Exit | Its own seconds | Lowest free disk | What it left (untracked, md5) |
+|---|---|---|---|---|---|---|---|
+| p26 | `bash /tmp/t98/run5.sh` (the scratch probe /tmp/t98/probe5.mjs, md5 2ea3717d8001d8b8c6c1bcd4569e0805, in no commit; its difference from the probe of LA4.10 read by floor reader 9 at 6:05:42 AM, no line against) | 6:05:49 AM | 6:14:13 AM | 0 | 504 by the two clocks | 2,033 MB of 9 reads | /tmp/t98/out5/share-0..3.json (292,720 B 315eb893c59798cd4b58bbbcbac9450b; 275,250 B d91eebf8dffa6c6a64fb02eb5b24b931; 254,077 B 3aa9223833d8d92524cb3686056925dc; 281,290 B 5fd493152b1156221e992b9197265bd3) |
+| p22 | `nice timeout 3600 node bots/levels.mjs --levels LA1.7,LA2.7,LA3.3,LA4.2,LA5.5,LA6.3,LA8.3 --windows wide --seeds 8 --jobs 4 --out out/work/bots/o3362-levels-7x8.md` | 6:16:15 AM | 6:39:30 AM | 0 | 1,391.0 | 2,032 MB of 24 reads | out/work/bots/o3362-levels-7x8.md (24,389 B, 00ab3de8a30611b2ac4642ce479b9cf7), levels-part.json (275,291 B, af0eef61c9562a5bd69a295eefa62bfc) |
+| p23 | `nice timeout 4500 node bots/campaign.mjs --land 2 --to LA2.5 --seeds 8 --jobs 4 --after bots/records/campaign-la1-bfd6a73f-2026-12-12.json --out out/work/bots/campaign/own-la2-to5.md` | 6:40:15 AM | 7:14:03 AM | 0 | 2,024.5 | 2,032 MB of 34 reads | out/work/bots/campaign/own-la2-to5.md (9,299 B, 93582e39d8e7621ef004872b7ae3ba3f), campaign.json (141,755 B, ca5ed6649c822b3c23583e33c7453e47) |
+
+- No call at GitHub was refused in p22 or p23 (no 407 and no tunnel word in either log); p26 made none. The lines "fatal: Not a valid commit name 48c727d8…" of the two logs are the tools' local look for main, which this seat does not hold.
+- A FAULT OF MINE IN THE ORDER, said to the prober at 6:16 AM: p22 began one minute before the end line of p26 was sent to him, against his word of 4:19:36 AM. p26 had ended and nothing rode beside p22; he wrote it down, no harm measured (his line of 6:16:58 AM). p23 began after p22's end line was sent.
+- Two pushes on the prober's lines, each three calls alone, each read back by him: 7bf8f7cab6975a83472eb7a88fa6ecd843b39e77 onto agent/riders-haunch (6:04:07 to 6:04:18 AM) and 58b7b22dbdb31b9f2d7f10aad4368cd209b6b69a onto agent/riders-t62 (6:15:43 to 6:15:54 AM; before it 9f09660b87c7fd373781717d43e2457ef4d8ef9d).
+- Copies and readers in scratch, in no commit: /tmp/t98/p22-levels-7x8.md, p22-levels-part.json, p22r.mjs and p22r.txt, p22-vs-p9.diff; p23-own-la2-to5.md, p23-campaign.json, p23-kills.txt, p23-sums5.txt, p23-sums-all.txt; the readers /tmp/t97/k3/kills.mjs and sums.mjs of RIDERS-CT.
+
+### 2. ROW O3362: the seven levels whose fights won turned, by the mended rider on eight seeds (p22), MEASURED
+
+What the row asks and where it stood. The row says "the table without the mend on the same data is not run". For the seven levels that turned it WAS run on Dec 12, for seed 0 in all four windows, by the rider of the cut: RIDERS-CH below (28 rides: the rider of the cut won 60 of 80 fights, the mended rider 64 of 80; "the mend is not what lets more runners away"). The keeper's line of 4:13 AM names that pick of mine as still to ride; the row's words are older than RIDERS-CH. What RIDERS-CH could not say is whether ONE seed reads these levels as more seeds do. p22 is that, for the mended rider: the same seven levels, the wide window (the table's own line), seeds 0 to 7.
+
+- The rider and the rules of p22 are those of the head: `git diff --numstat 94079a64fceda9c7b2c8eb54a83a65d3ca8cea56 HEAD -- src bots` names five files of bots/ (README.md, campaign-ride.ts, command.ts, levels-ride.ts, table.ts), no path of src/ and not bots/policy.ts.
+- 56 of 56 rides reach the level's own end (clear at 10:00), 0 throw. Fights won 140 of 160; a runner got away in 20 (the table's own count: bossKilled 140, bossEscaped 20). No ride loses two.
+
+| Level | Fights won of fights warned, 8 seeds | Runners that got away | The seeds that lose one | Seed 0 (the table's line) |
+|---|---|---|---|---|
+| LA1.7 | 22 of 24 | 2 | 0, 5 | 2 of 3 |
+| LA2.7 | 18 of 24 | 6 | 0, 1, 2, 3, 5, 7 | 2 of 3 |
+| LA3.3 | 22 of 24 | 2 | 0, 2 | 2 of 3 |
+| LA4.2 | 13 of 16 | 3 | 0, 5, 7 | 1 of 2 |
+| LA5.5 | 22 of 24 | 2 | 0, 2 | 2 of 3 |
+| LA6.3 | 20 of 24 | 4 | 0, 2, 6, 7 | 2 of 3 |
+| LA8.3 | 23 of 24 | 1 | 7 | 3 of 3 |
+| All seven | 140 of 160 | 20 | | 14 of 20 |
+
+- THE ONE SEED OF THE TABLE READS THESE LEVELS HARDER THAN EIGHT SEEDS DO. Seed 0 loses a fight in 6 of the 7 levels; the eight seeds lose one in 20 of 56 rides (35.7%). By seed, the levels of the seven in which a runner gets away: seed 0 six, seed 1 one, seed 2 four, seed 3 one, seed 4 none, seed 5 three, seed 6 one, seed 7 four. That is what a pick by seed 0 must show (the seven were picked BECAUSE seed 0 turned in them), and it is no finding on the levels: it says that "a fight not won in 18 levels", read on one seed, is not a count of levels that lose a fight. Only LA2.7 loses one on most seeds (6 of 8); LA1.7, LA3.3 and LA5.5 on 2 of 8, LA8.3 on 1 of 8.
+- The fight not won is the same one wherever one is lost: the second fight of the level in 17 of the 20 (the record's fight 1), the first in the 3 of LA4.2 (fight 0), as RIDERS-CH read on seed 0.
+- THE RIDE REPEATS TO THE ROW. The same command was ridden on Dec 12, 10:37:39 to 10:59:57 PM MT, on 94079a64fceda9c7b2c8eb54a83a65d3ca8cea56 (my ride p9, exit 0, 1,334.7 s; its figures were in no record till now; its table out/work/bots/o3381-new.md, 22,443 B). `diff` of that table against p22's: 2 lines of prose differ and 14 lines are new (the line on the rider's blindness, the line on the Marksman's fight, the stand count of row O1042), and NO row of a level, a cue or an event differs: seed 0's ticks 44,196, 42,935, 43,259, 40,636, 46,660, 42,624, 43,023 in both, bossKilled 140 and bossEscaped 20 in both.
+- Beside the rider of the cut (RIDERS-CH, seed 0, wide): five of the seven levels read the same with both riders; LA4.2 (2 of 2 with the rider of the cut, 1 of 2 mended) and LA5.5 (3 of 3, 2 of 3) differ, as RIDERS-CH has it, and RIDERS-CH shows them turn the other way in other windows.
+- The stand count the new table carries (row O1042): 56 rides counted, 0 with a long stay, the longest stay 293 ticks (LA3.3, seed 0), 302,532 ticks in a locked ring.
+- WHAT STILL LACKS, and is asked: the same 56 rides by the rider of the cut (bots/policy.ts blob febc809a8e081ca42adcba814c35fd6097faa45a laid for the ride), about 23 minutes. Asked of the prober at 6:16 AM inside the one laying he gave for p25; his answer comes when p24 has ended. Until then, whether the mend moves the eight-seed sum is UNKNOWN; on seed 0 over four windows it did not let more runners away (RIDERS-CH).
+- The row stays the lead's. I close nothing.
+
+### 3. ROW O2647: the expected rider's deaths on the fifth level of lands 2 and 3, by the count of attacks (p23 and p21), MEASURED
+
+What these rides are and are not. The row's deaths were ONE seed a level and window, the rider started with the gold of the MODEL's arrival, on data 1a474400 (RIDERS-BN, Dec 10). These are the riders' OWN campaign on data bfd6a73f: he arrives with the gold he banked himself (LA2.5: 20,180.7 banked, 15 ranks, 13,860 spent; LA3.5: 40,103.5 banked, 21 ranks, 29,060 spent), eight seeds, the first attempt. So they do not ride the row's start again; they say what the count of attacks reads where he dies on those two levels. p23 is the stored record's ride for ride: 5 levels, 12 attempts, 96 rides, 96 of 96 equal to bots/records/campaign-la2-bfd6a73f-2026-12-12.json (seed, end, steps, gold banked, kills, run level); p21 was equal to the record of land 3 the same way (RIDERS-CT 1).
+
+- First attempts: LA2.5 clears 4 of 8 (50%, 95% 21.5 to 78.5; the model's 98%); LA3.5 clears 6 of 8 (75%, 95% 40.9 to 92.9; the model's 90%). The intervals are wide: eight rides a level.
+
+| Level, seed | The end, s of the wave clock | Fights met | Run level | Contact: met, reacted, landed | Tell: met, reacted, landed | Boss: met, reacted, landed |
+|---|---|---|---|---|---|---|
+| LA2.5, 0 | clear, 600.0 | 3 | 27 | 518, 406, 19 | 225, 200, 0 | 55, 49, 3 |
+| LA2.5, 1 | DEATH, 180.7 | 0 | 12 | 240, 187, 15 | 12, 12, 0 | 0, 0, 0 |
+| LA2.5, 2 | DEATH, 234.0 | 1 | 12 | 106, 85, 17 | 20, 18, 0 | 61, 53, 1 |
+| LA2.5, 3 | DEATH, 163.0 | 0 | 12 | 271, 213, 21 | 16, 10, 4 | 0, 0, 0 |
+| LA2.5, 4 | clear, 600.0 | 3 | 33 | 514, 404, 15 | 284, 238, 2 | 38, 34, 1 |
+| LA2.5, 5 | DEATH, 194.4 | 0 | 9 | 89, 70, 14 | 10, 7, 0 | 0, 0, 0 |
+| LA2.5, 6 | clear, 600.0 | 3 | 33 | 448, 365, 10 | 233, 196, 1 | 38, 33, 2 |
+| LA2.5, 7 | clear, 600.0 | 3 | 28 | 405, 328, 10 | 228, 200, 0 | 91, 85, 3 |
+| LA3.5, 0 | clear, 600.0 | 3 | 27 | 523, 424, 14 | 209, 178, 3 | 51, 41, 4 |
+| LA3.5, 1 | clear, 600.0 | 3 | 33 | 788, 630, 27 | 290, 239, 3 | 36, 32, 5 |
+| LA3.5, 2 | DEATH, 210.0 | 1 | 8 | 119, 99, 18 | 19, 15, 1 | 30, 24, 6 |
+| LA3.5, 3 | clear, 600.0 | 3 | 37 | 430, 337, 15 | 294, 245, 2 | 31, 25, 1 |
+| LA3.5, 4 | clear, 600.0 | 3 | 34 | 436, 338, 20 | 249, 207, 3 | 31, 28, 2 |
+| LA3.5, 5 | DEATH, 348.7 | 1 | 17 | 270, 220, 29 | 63, 53, 2 | 18, 13, 4 |
+| LA3.5, 6 | clear, 600.0 | 3 | 34 | 500, 402, 10 | 208, 182, 1 | 36, 34, 1 |
+| LA3.5, 7 | clear, 600.0 | 3 | 28 | 527, 435, 39 | 232, 195, 1 | 56, 51, 7 |
+
+The rides that died beside the rides that cleared (a minute is one of the wave clock, which holds in a boss's warning and in his fight):
+
+| Level | The rides | Minutes | Contact: met a minute, reacted, landed a minute, really avoided | Tell: the same | Boss: the same | All hits a minute |
+|---|---|---|---|---|---|---|
+| LA2.5 | died, 4 | 12.9 | 54.9, 78.6%, 5.21 (67 hits), 90.5% | 4.5, 81.0%, 0.31 (4 hits), 93.1% | 4.7, 86.9%, 0.08 (1 hit), 98.4% | 5.60 (72 hits) |
+| LA2.5 | cleared, 4 | 40.0 | 47.1, 79.7%, 1.35 (54 hits), 97.1% | 24.3, 86.0%, 0.08 (3 hits), 99.7% | 5.6, 90.5%, 0.23 (9 hits), 95.9% | 1.65 (66 hits) |
+| LA3.5 | died, 2 | 9.3 | 41.8, 82.0%, 5.05 (47 hits), 87.9% | 8.8, 82.9%, 0.32 (3 hits), 96.3% | 5.2, 77.1%, 1.07 (10 hits), 79.2% | 6.44 (60 hits) |
+| LA3.5 | cleared, 6 | 60.0 | 53.4, 80.1%, 2.08 (125 hits), 96.1% | 24.7, 84.1%, 0.22 (13 hits), 99.1% | 4.0, 87.6%, 0.33 (20 hits), 91.7% | 2.63 (158 hits) |
+
+WHAT THE COUNT SAYS KILLS HIM, and what it cannot say:
+
+- ON LA2.5 HE DIES EARLY, IN THE FIELD, OF THE TOUCH OF BODIES. All four deaths fall between 163.0 and 234.0 s of the wave clock, at run level 9 to 12 (the rides that clear end at 27 to 33). Three of the four met no fight at all (no attack of a boss met); the fourth met one and took ONE hit of a boss. Of the 72 hits that landed on the four, 67 are contact (93.1%), 4 a tell, 1 a boss's.
+- ON LA3.5 THE TOUCH LEADS AND THE FIRST BOSS ADDS. Two deaths, at 210.0 and 348.7 s, run level 8 and 17, each with one fight met. Of 60 hits, 47 are contact (78.3%), 10 a boss's (16.7%), 3 a tell. Seed 2's clock reads 210.0 s exactly with one fight met and 6 hits of a boss landed of 30 met: the wave clock holds in a boss's warning and fight, so he died with the clock held.
+- IT IS NOT THAT MORE COMES AT HIM, AND NOT THAT HE REACTS LESS. The touches met a minute are near in the rides that die and the rides that clear (LA2.5: 54.9 against 47.1; LA3.5: 41.8 against 53.4), and so is the share he reacted to in time (78.6% against 79.7%; 82.0% against 80.1%; the model's share 0.80). What differs is what lands after: 5.21 touches a minute against 1.35 on LA2.5 (3.9 times), 5.05 against 2.08 on LA3.5 (2.4 times); really avoided 90.5% against 97.1% and 87.9% against 96.1%.
+- WHICH KIND IS WHICH (STATED, read in bots/play.ts l.217 to l.219, a PICK of mine under ruling O10): a hit whose attack is `contact` is the touch of a body; every other hit is a boss's if a boss or a boss's attack made it, a tell else. So a regular's strike with a wind-up and no mark, the thing this rider is blind to, is counted a TELL, not a touch: the blindness does not make the touches. The tells that landed on the dead are 4 and 3.
+- WHAT THE COUNT CANNOT SAY: it counts hits, not the health each took, and not the hit that killed. By count it is the touch; by health it is UNKNOWN. Nor does it say why a touch lands on these rides and not on those: the low run level at the death (9 to 12 on LA2.5) is beside it in the table and may be cause or company. No cause is claimed.
+- THE NEXT RIDE THAT WOULD SAY IT, not ridden, to be asked of the prober: the step-by-step probe of p26's kind on the six first attempts that died (LA2.5 seeds 1, 2, 3, 5; LA3.5 seeds 2, 5): the health lost by kind, the last hit, what stood near him, what he held. About four minutes, scratch alone.
+- The row stays the lead's. No number is turned and no lever named.
+
+### 4. ROW O3381: where it stands (reads alone; no ride of it yet)
+
+- The first attempts of LA1.5 to LA1.9 in the four records of land 1 (MEASURED by /tmp/t97/k3/first.mjs over the records): 18 of 40 (data 13368c2d, gold after LA1.10 14,858.3, 38 attempts), 20 of 40 (1a474400; 14,766.1; 33), 22 of 40 (d04f2961, ridden on 57ac3ff0952c3caeea3d45fdefa589a46b833374; 14,327.3; 32; its record is untracked on my seat and in no commit), 27 of 40 (bfd6a73f, ridden on 5403845b10b1a04e760aa3bb43589e58f073572e; 13,882.1; 31). Forty rides a record: the 95% intervals of neighbours overlap.
+- What moved between the last two (MEASURED by `git diff --numstat`): in the code of bots/ one file, bots/policy.ts (31 added, 4 removed: the mend of row O3326); in src/sim and src/data 32 files (1,296 added, 189 removed). bots/policy.ts of 5403845b against the head's differs by 1 line added and 1 removed (the rider's note alone).
+- THE TWO RIDES THAT PART THE RIDER FROM THE DATA, both given by the prober at 4:19:36 AM and neither begun: p24, the campaign of land 1 on the head (about 111 minutes; with the count of attacks by level and kind the stored record lacks), and p25, the same with the rider of the cut laid over bots/policy.ts for the ride and laid back after. Until both have ended the cause stays UNKNOWN. The old end of the row (03130800350acc999add71bd21c6c931269d353c) waits the prober's line: "not now".
+
+### 5. The read of LA5.10 for floor reader 10 (p26), MEASURED
+
+- Asked by floor reader 10 at 5:02 and 5:07 AM (seed 0; floor reader 9's four asks: what he holds when the lord's fight begins, how long it lasts, how the lord's health falls, the hits he takes by kind). My pick, the lead's pr295 confirming: the probe rides on my seat, since his tree holds another data set, and each text names the data it was ridden on.
+- The probe rode the eight first attempts of LA5.10 again as bots/campaign-ride.ts starts them (108,000.5 gold banked before the level) and read the state after each step: "same as stored: true" EIGHT of eight against bots/records/campaign-la5-bfd6a73f-2026-12-13.json; steps by seed 0 to 7: 79,495, 67,604, 73,970, 67,569, 70,749, 77,756, 71,838, 81,459, every one a clear.
+- Sent to him at 6:17 AM: LA5.10-eight-first-attempts.txt (197 lines, 28,059 B, md5 a63591f11b8c487dc703077a79376166: the reader's prints under a head of 16 lines) and LA5.10-seed0-steps.json (16,332 lines, 252,057 B, md5 0bde270a90969433612d1df70838e258). He proved both sums on his seat and sent his read to floor reader 9 (his line of 6:21:27 AM). I judge nothing in them and no figure of them is typed here: they are his to read.
+
+### 6. NOT RUN
+
+The whole npm test; tools/skips.mjs --check; tools/picks.mjs; tests/tools/skips.test.ts; any test file since 4:12 AM; the type check since 4:07 AM (no file a test or the compiler reads moved since: this head moves one path, this report); any build, browser or stills run; anything on main 48c727d8 or on data d80155b5; p24 and p25; the seven levels by the rider of the cut on eight seeds; the probe of the six deaths; lands 1, 4 and 5 and levels LA2.6 to LA2.10 with the count of attacks; the campaign of lands 6 to 8; the twelve starts of row O3021; levels 6 to 10 over the tiers head; the mend of the PICK marks.
+
 ## RIDERS-CT, Dec 13, 2026, 4:15 to 6:10 AM MT: THE MEASURE OF ROW O3436 ON LAND 3 (THE RIDE p21): ATTACKS MET A MINUTE AND THE SHARE REALLY AVOIDED, BY KIND, BESIDE THE MODEL'S. A REPORT ALONE
 
 The keeper's order of 2:31 AM MT (my ONE measure) on the ground of RIDERS-CS 3. No code moved, no number turned, no lever pulled or proposed, no row closed by me. RIDES_WITH is empty; no stored ride, no table of bots/out/, no record of bots/records/ and no MANIFEST moved; nothing of the ride is in a tree. The lead's main 48c727d8190b75617725200e34f229c76987478a is NOT held on this seat and its data is another: by the lead's pr295 (5:41 AM, MEASURED by him at the source) main's data set begins d80155b5 and is the NEWER; every figure below is of data bfd6a73f, the data of the eighth main 02dfdff035c829feb1a1b9021385ca3a125d15e6. The harm these rows count is that of a test rider who is blind to a wind-up with no mark.
