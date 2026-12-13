@@ -5,8 +5,8 @@
 // the lead's kp125 (4): from the death step the rules hold no barrier of the boss's making.
 // game-plan/boss-cards/LA3-blighted-mire.md l.33: the disk "remains fixed for `colossus.sinkhole.life_s`".
 //
-// THE ASK. src/sim/boss/breaker-la3.ts keeps ONE id of ONE disk (sinkholeOwn(fight).solid, written by `struck`
-// and lowered by `over`). If a second Overhead Smash could lay a disk while the first still stood, the second
+// THE ASK, as it was asked. src/sim/boss/breaker-la3.ts kept ONE id of ONE disk (sinkholeOwn(fight).solid,
+// written by `struck` and lowered by `over`). If a second Overhead Smash could lay a disk while the first still stood, the second
 // id would stand in the first's place and the first disk would be out of the death's clearing and stay in the
 // rules until its own end. The lead: "first a test that asks it (two Smashes inside the life of the first,
 // then the death, the list asked on the step AFTER the death step); if it cannot happen, the test says so and
@@ -32,7 +32,9 @@
 // disk is laid and the knight in it for a part of its life: the Rise again's rest, the land's rest in the
 // Charge's place, the loop's own rest, then the Smash's tell and strike. So two disks cannot stand at once AS
 // THE DATA STANDS, by 0.62 s. A change of the data that closes that (a longer life of the disk, a shorter
-// rest) turns this file red, and then the frame's one id is one too few: src/sim/boss/breaker-la3.ts, `over`.
+// rest) turns the first group of this file red. The death's clearing holds on that day too: since the cure of
+// Dec 13, 2026 the frame keeps the id of every disk that still stands (src/sim/boss/breaker-la3.ts, `struck`
+// and `over`, the PICK mark there), and the second group asks it.
 //
 // THE DAY IT CAN (the second group; the lead's bb119 (2) of Dec 13, 2026, 1:41 AM MT: the cure before that day
 // is the seat's pick, "a failing test first (your control with the life of the disk doubled, as a value the
@@ -206,7 +208,7 @@ describe('Bellside Sinkhole, ENEMIES-bosses.md l.161: can two disks stand at onc
           r.laid.forEach((t, i) => expect(r.ends[i]! - t, `disk ${i + 1}: its life`).toBe(life(f)));
           // CANNOT HAPPEN AS BUILT, on these rides: one disk at most on every tick ...
           expect(r.most, 'the most disks after any one tick').toBe(1);
-          // ... and the next is laid after the end of the one before it, so the one id the frame keeps is enough.
+          // ... and the next is laid after the end of the one before it, so no earlier disk stands as the next is laid.
           gaps.forEach((g, i) => expect(g, `from disk ${i + 1} to disk ${i + SECOND}`).toBeGreaterThan(life(f)));
         });
       }

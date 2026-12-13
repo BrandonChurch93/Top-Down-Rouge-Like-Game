@@ -57,6 +57,11 @@ export type SinkholeOwn = {
    */
   solid?: number;
   until: number;
+  /**
+   * The disks laid before that one that still stood as it was laid, each with the field's id and the tick it
+   * ends; absent with none, and so in every fight where each disk has ended before the next is laid.
+   */
+  earlier?: { solid: number; until: number }[];
 };
 
 export function sinkholeOwn(fight: BossFight): SinkholeOwn {
@@ -168,6 +173,17 @@ export function bellsideSinkhole(): BreakerSignature {
         // "When it ends, a harmless solid disk ... remains fixed for `colossus.sinkhole.life_s`" (l.33). The
         // field lays it and takes it off (the contract's S1); a knight or a body that stands in it as it is
         // laid passes it until he is once clear (l.35 "no sudden hole at the rider's feet").
+        // PICK (ENEMIES-bosses.md l.161, "When a boss dies, everything it made is cleared at once", names every
+        // thing and not the last one; the lead's bb119 (2) of Dec 13, 2026, 1:41 AM MT leaves it to this seat):
+        // the frame keeps the id of every disk that still stands, not of the last alone, so that a disk laid
+        // while an earlier one stands does not hide it from the death. As the data stands the next disk is
+        // laid after the one before has ended (tests/sim/boss/sinkhole-two-disks.test.ts), and then nothing is
+        // kept here. To undo: take out the four lines under this comment and the loop over `earlier` in `over`.
+        const tick = state.clock.tick;
+        const stand = (own.earlier ?? []).filter((disk) => tick < disk.until);
+        if (own.solid !== undefined && tick < own.until) stand.push({ solid: own.solid, until: own.until });
+        if (stand.length > 0) own.earlier = stand;
+        else delete own.earlier;
         own.until = state.clock.tick + ctx.ticks(ctx.data.number('colossus.sinkhole.life_s'));
         const laid = ctx.modules.field.raise?.(state, ctx, {
           shape: solidCircle(own.x, own.y, own.r), until: own.until, owner: 'boss', ownerId: boss.id, passUntilClear: true, what: 'disk',
@@ -220,6 +236,10 @@ export function bellsideSinkhole(): BreakerSignature {
       // no end of the disk, and "cleared" is no sinking and no break, so R181's default stands.
       over(state, ctx, fight) {
         const own = sinkholeOwn(fight);
+        for (const disk of own.earlier ?? []) {
+          if (state.clock.tick < disk.until) ctx.modules.field.lower?.(state, ctx, disk.solid);
+        }
+        delete own.earlier;
         if (own.solid !== undefined && state.clock.tick < own.until) ctx.modules.field.lower?.(state, ctx, own.solid);
         delete own.solid;
         own.shown = false;

@@ -1,5 +1,74 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 214: MOVER BY THE RULE (A FILE UNDER src/sim THAT A STORED RIDE MAY WALK; THE LEAD'S bb120 (2)). THE CURE OF THE SINKHOLE'S ONE ID: THE FRAME KEEPS THE ID OF EVERY DISK THAT STILL STANDS, AND THE DEATH CLEARS THEM ALL
+
+WRITTEN 1:52 AM MT, Dec 13, 2026 (clock read 1:52:00 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
+5a4c8915da751a1a0a257eaba6b972dc1a0eb1af (J 213, the failing test, local), which is one over
+d69f2ac7d3834a58a1c0fc98aa7415f2ca334e79 (at origin). NOT over 48c727d8190b75617725200e34f229c76987478a.
+
+### Whose word
+
+The lead's bb119 (2), 1:41 AM MT: the cure "IS YOUR PICK inside your piece with floor reader 9 (pr247 (1))". The
+lead's bb120 (2), 1:50 AM MT: "A MOVER BY THE RULE, YES. ... it lands only with a renewal ... NO replay measure
+is ordered of you now: the renewal of the round measures it once, on the cut."
+
+### The cure (src/sim/boss/breaker-la3.ts, mine; 20 lines in, 0 out; 249 lines)
+
+- `SinkholeOwn` gains `earlier?`: the disks laid before the last that still stood as it was laid, each with the
+  field's id and the tick it ends. Absent with none.
+- `struck`: before the new disk is laid, the earlier ones that have ended are dropped and the last one, if it
+  still stands, is kept. With none standing the key is absent.
+- `over`: every earlier disk that still stands is lowered, then the last, as before.
+
+THE PICK, marked at the line it governs (l.176, a comment whose sentence opens with PICK, beside
+ENEMIES-bosses.md l.161 "When a boss dies, everything it made is cleared at once"). Undo: take out the four
+lines under that comment in `struck` and the loop over `earlier` in `over`.
+
+WHETHER A STORED RIDE MOVES. By the code the fight's bag differs from before only in a fight where a disk is laid
+while an earlier one stands. J 211 MEASURED that in none of its 36 rides as the data stands (least gap 4.62 s
+against a life of 4.00 s). NOT MEASURED by replay; no stored ride was replayed on this seat. The lead rules it a
+mover; the renewal of the round measures it.
+
+### The test (tests/sim/boss/sinkhole-two-disks.test.ts; 6 lines in, 4 out, comments only; 280 lines)
+
+The head text and one comment no longer say that the frame keeps one id. No clause changed.
+
+### MEASURED on this commit's tree (each file alone, niced, --fsModuleCache=false, nothing beside it)
+
+- tests/sim/boss/sinkhole-two-disks.test.ts (day-green-1): 42 passed of 42, exit 0, 3.50 s. The two red of J 213
+  are green.
+- tests/sim/boss/breaker-la3.test.ts (la3-214-1): 19 passed of 19, exit 0.
+- tests/sim/boss/bellside-sinkhole-can-do.test.ts (cando-214-1): 21 passed of 21, exit 0.
+- tests/sim/boss/barrier-id-real-field.test.ts (realid-214-1): 13 passed of 13, exit 0.
+- Type check alone (tsc-214-1): exit 0. `node tools/skips.mjs --check` (skips-214-1): PASS, exit 0.
+- Lowest free disk in any of them 2,263 MB.
+
+### CONTROLS (one line of the cure turned each time, in no commit; the file laid back, its sum read back)
+
+- c1, `over` lowers no earlier disk: 2 failed of 42, clause 1 of both forms, "on the death step: expected
+  [ { id: -1, class: 'barrier', …(8) } ] to deeply equal []". AS LOOKED FOR.
+- c2, the earlier disk lowered as the next is laid: 4 failed of 42, both clauses of both forms, "the rides in
+  which two disks stood at the death: expected 0 to be greater than 0" and "the rides in which two disks stood:
+  expected 0 to be greater than 0". AS LOOKED FOR.
+- c3, one line added to `recovering` that lowers every earlier disk: 4 failed of 42 with the SAME red as c2. NOT
+  THE RED LOOKED FOR (I aimed at clause 2's "before the earlier disk's end"). It counts for nothing. Named as a
+  STOP to floor reader 9 and K1 at 1:49:50 AM; his GO at 1:50:33 AM. My reading, STATED: the frame calls
+  `recovering` on the strike's own tick, after `struck`.
+- c4, c3 aimed again (the same line, only from the tick after the strike): 2 failed of 42, clause 2 of both
+  forms, "in the disk for 2 of 8 parts: tick 823, before the earlier disk's end at 1025: expected 1 to be 2".
+  AS LOOKED FOR.
+
+### TEETH NOT SHOWN, by name
+
+- Clause 1: "on the step after the death step".
+- Clause 2: "on the earlier disk's last tick" (the list of ends equal to the later disk's alone), and that the
+  later disk ends after the earlier.
+- Both clauses: that the ride laid two disks, and that the hit killed.
+
+### NOT RUN
+
+Every file but the four named; the whole list; no build; no stored ride replayed.
+
 ## J 213: NO MOVER BY ITSELF (ONE TEST FILE AND THIS RECORD; NO LINE OF THE RULES). THE RED BEFORE THE CURE OF THE SINKHOLE'S ONE ID: WITH THE DISK'S LIFE DOUBLED BY THE TEST, A DISK STANDS ON THE FIELD AFTER THE COLOSSUS DIES
 
 WRITTEN 1:47 AM MT, Dec 13, 2026 (clock read 1:46:57 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
