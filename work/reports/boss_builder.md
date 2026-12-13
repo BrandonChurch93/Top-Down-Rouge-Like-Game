@@ -1,5 +1,107 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 189: A MOVER (THE HEAD, BY J 188 UNDER IT: EVERY FIGHT A BOSS'S WARNING COMES BEFORE; THIS COMMIT IS A TEST AND A RECORD ALONE). O3177's TEST LAID INTO MY ONE LINE; AND TWO WORDS OF J 188 SET RIGHT
+
+WRITTEN 9:31 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o3030-one` (local), ONE commit over
+6464c0deb72665817e3a2b6443a4ad3652241942 (J 188, at origin under that name since 9:05 PM on floor reader 9's
+PASSED of 9:05:17 PM; git's own line " * [new branch]  6464c0de... -> agent/boss_builder-o3030-one", read
+back by ls-remote). Never rebased, never forced, no join.
+
+### WHY
+
+The keeper's PICK 1674 (9:24 PM) named O3182, O3293, O3351, and five more by my own pick. Read at 9:26 PM
+(git merge-base --is-ancestor by full sha, MEASURED): seven stand built under 6464c0de, O3132 has its holding
+test green there (J 187), and ONE DID NOT LIE UNDER MY ONE HEAD: O3177, whose cure
+d5b80bbb80ce2aed913f8a7b746b17631ef7ef22 (J 162, at origin as `agent/boss_builder-o3177`, one commit over
+03c17d88af54e21e779f8bac6ba41261ab6cbcc7, which is under 6464c0de) turns `tests/sim/boss/six-rides.test.ts`
+and its own record alone. The lead's pr230 (3): what I build comes as ONE head. The keeper's yes to this step,
+9:28 PM.
+
+### WHAT
+
+- `tests/sim/boss/six-rides.test.ts` (mine): d5b80bbb's blob to the letter,
+  30a039bc9590e65bafbcc18eed306a92b996cc6a, 463 lines (was 60161f3f884da24abd1ba96620fb571d32d52220, the
+  same on 03c17d88 and on 6464c0de, so nothing of my line since is lost). Laid by `git show` of that one
+  path into the file; no join: the two records would knot. What it does is J 162's, on d5b80bbb: the one
+  ride of every npm test tries seeds from the scout's first pick on, a size of the test at most, until one
+  whose lock rule 2 slides, and holds the lock and the seam on every seed tried. No src file moves.
+- This record. J 162's own text is NOT carried here; it lies on d5b80bbb.
+
+### MEASURED on this tree (each alone, niced, `node_modules/.bin/vitest run --fsModuleCache=false`, logs in /tmp/q18/lot18/stills/)
+
+- BEFORE, 6464c0de as it lay: `tests/sim/boss/six-rides.test.ts` 9 passed, 26 skipped (35), exit 0, 28.73 s
+  (six-before.log, md5 3c7526813f6b328f51c72255c097be4e; df low 2,290 MB). So the pinned seed was green on
+  this tree: NOT a red cured here, a test of mine brought into the line.
+- AFTER, with the blob laid: 9 passed, 26 skipped (35), exit 0, 27.89 s (six-after.log, md5
+  f230a60ed733094272b526d87991f7a9; df low 2,290 MB).
+- `node_modules/.bin/tsc --noEmit -p .`: 0 lines, exit 0 (tsc-1.log). `node tools/skips.mjs --check`: PASS,
+  169 rows, exit 0 (skips-1.log).
+- NOT RUN: the 26 rides of SIX_RIDES=1, any other file, the whole of tests/sim/boss, the whole test list,
+  the build, any stored ride.
+
+### TWO WORDS OF J 188 SET RIGHT (floor reader 9's remarks of 9:05:17 PM)
+
+1. "ring-gate's count is 33 here; 8c674ccc's own message says 35": THERE ARE NO TWO CASES. MEASURED BY READ
+   at 9:20 PM (git ls-tree by full sha): the test (blob 04c978c76957ccf796fe7522db971465026122c8),
+   `src/data/levels.json` (bf5d9d9d825ca90d47882676de8f2e46f852c35d), `src/data/levels.ts` (53f3abef...)
+   and `src/data/index.ts` (6eabbe89...) are the same blobs on a7b42134388d54b33fbf26abdbfc43569dee9c06, on
+   8c674cccdb2f12a8c5fc8333064bf0709df0deeb and on 6464c0de. The test makes one test on the data and one a
+   kind of arrival a facing; the kinds are 16 (four giants; Breaker, Marksman, Runner, Bombardier, Skylord,
+   Warlord, each plain and stronger): 33 on each tree. The "35 tests, 34 red first" of a7b42134's message,
+   a message of mine, is a WRONG FIGURE; where it came from is UNKNOWN. Not amended. Not ridden on
+   8c674ccc's own tree (not laid here).
+2. J 188 l.29, "df 2,263 MB before each": not exact. The lows of the eight rides, by their .low files, were
+   2,263, 2,257, 2,256, 2,234, 2,234, 2,250, 2,251 and 2,256 MB.
+
+### SAID SINCE J 188, each in its own mail (the clock read before each)
+
+- The keeper's PICK 1667. (1) O2979, STATED: its holding tests are six files of tests/sim/boss on
+  de8389056d0ec41c04eef238419c90910e1b428e (not on this line). (2) O969 (lent, the enemies'), MEASURED on
+  6464c0de: YES, the stop at touch stands (`src/sim/enemies/index.ts` l.1609, l.1685 to l.1690);
+  chase-touch.test.ts 10 of 10, elite-boar-reach.test.ts 5 of 5; no file written. (3) O3476 (lent, the
+  app's), MEASURED on 6464c0de under Node by a scratch test of three clauses (not committed; md5
+  fd01dde37863ecb3382cb4d28c4554f8, given to the app's builder at 9:28 PM): with the keys the last device a
+  held key steers from the first live step; a card taken by click leaves the steer at rest: it closes into
+  O3400 (the lead's kp105 (2)).
+- The lead's bb112 (3): the Giant Gloam Hound stands only in LA7.2 fight 1 and the Giant Glacial Ram only
+  in LA5.4; no stored ride starts in either level (READ of the data, no ride played).
+- `tests/sound/owed.test.ts`: my seat and the sound owner's agree, 1 failed, 132 passed (133), the six LA7
+  lines; not ridden on 6464c0de or on this head.
+- A `git log -S` under the flag stopped at 9:08 PM on a blob my store lacks; nothing fetched; named to K1;
+  his word of 9:12 PM: held UNKNOWN, no pickaxe on this seat.
+- Four dead scratch files of o3059 removed by whole path on K1's YES of 9:17 PM: 2,261 to 2,306 MB.
+- O158 (the contract builder's local ONE head 0773870eceea92dcb6523039d6bd2e2b86c1a55a, my two patches in
+  it): floor reader 5 asked whether `takenUp` meets a fight at break or dying. STATED by read of 6464c0de:
+  no; the boss module writes warning, fight and dead alone, the lords' seam writes the other two for a
+  lord's fight alone. He PASSED the head as a local reading at 9:19:53 PM. OWED BY ME in my next patch to
+  resumed.test.ts: the words for its two bare figures (his remark C).
+- O476 (the Loose Drum): what the state holds named to the contract builder at 9:13 PM; his drafted word
+  (FightDrums, with `id` and `since` added) answered at 9:30 PM: both right for me. Nothing built yet.
+- The keeper's PICK 1674 and five more: O3182 as O3173 cd99542b6bff3f6fea3bb6649084c8e69ef8e64f; O3293
+  d180f96d84937a080d793a753d88d79f1e6ccb78; O3351 400f863ab3aed117cf75c41d94d0c02c2bf8d9f5; O3219
+  9076a2449d54377cb56765e58c54f7a5cbcb5e8d; O3298 9b492a15e72babbe6b051523a25108e92bea7931; O3143
+  b9c557db2c5457ec0b56cbf82556784733f450e7: all under 6464c0de. O3177: this head.
+- A LOAN to the roles' builder, my yes of 9:27 PM: the one constant MUSTER_SEEDS_ON and its comment of
+  `tests/sim/boss/wayout-real-reader.test.ts`, on his head 5bc856a0 (his cure of O3453). On this line l.93
+  reads 5 (blob 1a0f7ee06ac056ab81e8a8a74e416f193a17c053), on his tree 4: where the two meet the line knots
+  and the scan is run anew on the joined tree.
+
+### FOUND FOR THE STILLS OF THE ENTRY MARKER (the lead's bb112 (1); nothing drawn yet)
+
+- MEASURED at 9:22 PM by a scratch test ridden alone (sides-1.log, 23 skipped of 23, exit 0; the file taken
+  out again): EVERY ONE OF THE 23 STORED RIDES IS OF ANOTHER DATA SET than this line's (their dataHash
+  c21d8cf6..., this tree's MANIFEST 66622fdc...). So `tools/view.mjs --replay` refuses each on this tree: no
+  still of the marker can come from a stored ride before the renewal.
+- STATED by read: the rules tell the right or the left for a giant or a role (`src/sim/boss/index.ts`,
+  `gate: atan2(0, own.side)`, the side the knight faces at the warning's first tick), the top for a lord
+  (`src/sim/boss/lords/geometry.ts`, gateAngle), and THE FOOT NEVER: no rule lays a gate there. A still of
+  the marker at the foot can only be of a gate laid by hand.
+
+### OPEN
+
+The four stills (above); `tests/sound/owed.test.ts` 133 of 133 on the ONE head of the renewal; the lead's
+rule on the stored rides at the renewal. In no round by itself.
+
 ## J 188: A MOVER (EVERY FIGHT A BOSS'S WARNING COMES BEFORE). THE KEEPER'S ROW O3030 JOINED INTO MY ONE LINE; AND THREE WORDS OF J 187 SET RIGHT
 
 WRITTEN 8:58 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o3030-one` (local), two commits over
