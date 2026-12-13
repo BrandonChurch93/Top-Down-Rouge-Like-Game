@@ -19,12 +19,16 @@ export interface CodeTaker { screen(): { id: string }; view(): unknown; paste(te
 export interface Pasted { getData(kind: string): string }
 /** The clipboard as a browser gives it to a page (`navigator.clipboard`): a browser may give none, or one that cannot be read. */
 export interface ClipReader { readText?: () => Promise<string> }
+/** What a copy on the page bears away, as the browser's event does (`ClipboardEvent.clipboardData`). */
+export interface Copied { setData(kind: string, words: string): void }
 /** A key as the browser tells it down (`KeyboardEvent`): its place on the board and the two keys that make a chord of it. */
 export interface KeyDown { code: string; ctrlKey: boolean; metaKey: boolean }
 /** The kind of a paste's words that the box takes: plain words. */
 export const PLAIN_WORDS = 'text/plain';
 /** The key of a paste, by its place on the board: with Ctrl, or with the Mac's Command, it is the browser's paste. */
 export const PASTE_KEY = 'KeyV';
+/** The key of a copy, by its place on the board: with Ctrl, or with the Mac's Command, it is the browser's copy. */
+export const COPY_KEY = 'KeyC';
 
 /** True while the box of Import Save takes words: the screen stands, and its preview does not (`Core.paste` takes none then: what IMPORT brings is what was shown). */
 export function boxTakes(core: CodeTaker): boolean {
@@ -85,4 +89,48 @@ export function boxPressed(core: CodeTaker, control: string, clip: ClipReader | 
   let asked: Promise<string>;
   try { asked = clip.readText(); } catch { return none; }
   return Promise.resolve(asked).then((text) => { const words = wordsOf(text); return words !== null && core.paste(words); }, () => false);
+}
+
+/**
+ * The words the box of Import Save holds while it takes words, or null: no such screen, the preview, or an
+ * empty box.
+ */
+function boxWords(core: CodeTaker): string | null {
+  if (!boxTakes(core)) return null;
+  return wordsOf((core.view() as Partial<ImportView> | null | undefined)?.pasted);
+}
+
+/**
+ * "SELECTED, TO BE COPIED BY HAND" (row O795; the lead's kp135 (10) of Dec 13, 2026, 11:34 AM MT: "where the
+ * browser refuses the copy of an Export, the code is laid in the paste box of Import, selected, to be copied
+ * by hand"; the lay is the core's, src/app/core.ts `refused`). A copy on the page (the browser's `copy`, sent
+ * by its keys; by its menu too, STATED and not ridden) bears the box's words WHOLE while the box holds words.
+ * True where it did; false, and the copy left the browser's, on every other screen, while the preview stands,
+ * over an empty box, and for an event that bears nothing.
+ * PICK (the pick says "selected" and the view of Import Save has no word for it; the kit has no form of a
+ * selection and none is drawn): the box is one whole thing to a copy, so what a hand copies is the whole code,
+ * which is what "selected" gives a hand. It holds for words a paste laid there too. THE UNDO: this function
+ * answers false and `copyKeys` false; the code then stands in the box to be read off by eye.
+ * NOT DONE, a named gap: a finger has no copy on a page of canvas; where a phone's browser refuses the copy, the
+ * code stands in the box and cannot be taken from it.
+ * NOT CURED, a second named gap, THE PRESS OF THE BOX OVER A LAID CODE (`boxPressed`, above): a press of the box
+ * asks the clipboard for words, as before, and what comes is laid IN PLACE of what stood (`Core.paste`). Where a
+ * browser refuses the write and gives the read, the hand that presses the box to take the code has the code
+ * taken out and the clipboard's old words laid there; the code comes again by CANCEL and Export. Whether such
+ * a browser is met is UNKNOWN; no test holds the press of the box over a laid code.
+ */
+export function copyHeard(core: CodeTaker, data: Copied | null | undefined): boolean {
+  const words = boxWords(core);
+  if (words === null || data === null || data === undefined) return false;
+  data.setData(PLAIN_WORDS, words);
+  return true;
+}
+
+/**
+ * True where a key told down is the browser's copy and the box holds words: the page then takes the key for
+ * nothing and stops nothing of it, so that the browser sends its copy to `copyHeard` (a key the page stops
+ * brings none). Everywhere else the key is the page's as it was.
+ */
+export function copyKeys(core: CodeTaker, key: KeyDown): boolean {
+  return key.code === COPY_KEY && (key.ctrlKey || key.metaKey) && boxWords(core) !== null;
 }

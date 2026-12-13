@@ -474,8 +474,11 @@ export interface Core {
    * The page's answer to an Export (onExport): the code was laid on the clipboard, or the browser refused. A copy
    * made shows the Save group with its line "Save code copied." (game-plan/GAME-PLAN-text.md l.383,
    * `menu.save.export_done`, "After Export"; GAME-PLAN-settings.md l.68, "Generates and copies the portable
-   * account code"), while the Settings still stand on that group. A copy refused shows nothing yet (NOT DONE:
-   * what the player sees then is the manager's to say, BUILD-32B 1 (i)).
+   * account code"), while the Settings still stand on that group.
+   * A COPY REFUSED (row O795; the lead's kp135 (10) of Dec 13, 2026, 11:34 AM MT, "MY PICK, logged, to undo by
+   * taking the lay out": "where the browser refuses the copy of an Export, the code is laid in the paste box of
+   * Import, selected, to be copied by hand; the line Save code copied. is shown only where the copy was made; no
+   * new word"): Import Save opens with the code in its box, not yet read, the Settings its way back (`refused`).
    * On the view of a save this build cannot read a copy made is said on the view (the keeper's row O3134;
    * `answered`, where the rule and its picks are written).
    */
@@ -1289,7 +1292,8 @@ export function createCore(options: CoreOptions): Core {
    * shows where it is handed none, and the answer beside it; src/ui/view-answer.ts lays it).
    * WHERE NOTHING OF THE STORE READS the sentence stands at the press: no code is made (`recoveryPress`).
    * WHERE A CODE WAS MADE the line stands when the page says the copy was made (`exported`), and not at the
-   * press: "Save code copied." is said of a copy, as on the Settings. A copy refused shows nothing, there as here.
+   * press: "Save code copied." is said of a copy, as on the Settings. A copy refused shows nothing there (on
+   * the Settings its code is laid in the box of Import Save, `refused`).
    * PICKS (the ruling names neither): the answer stands while the view does, over the Delete it opened and back
    * (the Settings' line stays over the next press too); a copy told while the page stands elsewhere, the Delete
    * among it, is not said on the view. A view that stands anew has answered nothing (`viewSettled`, `openLive`).
@@ -1297,6 +1301,15 @@ export function createCore(options: CoreOptions): Core {
    * `menu.id === RECOVERY` out of `exported`.
    */
   let answered: string | null = null;
+  /**
+   * THE CODE OF THE SETTINGS' OWN EXPORT, held from its press until the page answers (`exported`), null else: a
+   * copy the browser refuses is laid in the box of Import Save (`refused`).
+   * PICK (kp135 (10) says "an Export" and names no door of the three): the Settings' own row alone holds one,
+   * where Import stands beside it; the banner's Export code and EXPORT CODE of the view of a save this build
+   * cannot read hold none, and a copy refused there shows nothing, as before. To undo: hand `true` to `offered`
+   * at the banner's press too.
+   */
+  let exportHeld: string | null = null;
   /**
    * WHERE THE VIEW STANDS AND WHERE IT GIVES WAY, read whenever the menus are shown (`sync`).
    * IT GIVES WAY ON A PAGE THAT READS ONLY, at the launch and whenever the profile goes to another page: the
@@ -2001,7 +2014,7 @@ export function createCore(options: CoreOptions): Core {
    * A banner's offer, asked of the save (exact-rules l.129, H6; l.131, H7). The save answers later; the banner
    * goes when the save's standing changes (`sync`). False for a deed that is none of a banner's.
    */
-  function offered(deed: Deed): boolean {
+  function offered(deed: Deed, own = false): boolean {
     if (saves === null) return false;
     if (deed.type === NOTICE_DEED.retry) {
       // A Retry that finds another page holding the profile makes the page read only on that profile (fault 3a;
@@ -2030,10 +2043,29 @@ export function createCore(options: CoreOptions): Core {
       // holds and not how it is handed over): the code is given to the page, which lays it on the clipboard.
       const code = exportOf();
       if (code === null) return false;
+      // Held before the page is told: a page with no clipboard answers within this call (src/app/game.ts).
+      exportHeld = own ? code : null;
       core.onExport?.(code);
       return true;
     }
     return false;
+  }
+  /**
+   * A COPY THE BROWSER REFUSED (row O795, the lead's kp135 (10), quoted at `Core.exported`): the code of the
+   * Settings' own Export is laid in the box of Import Save as a paste lays one (`laidIn`: not yet read, no line,
+   * no preview), the Settings its way back as from the Import row. "Selected, to be copied by hand" is the
+   * page's: the view has no word for it (src/app/code-hand.ts, `copyHeard`).
+   * PICK (kp135 (10) names no place; game-plan/GAME-PLAN-settings.md l.69 dims Import over a paused run): the
+   * code is laid only where the Import row itself opens, on the Settings outside a run on a page that does not
+   * read only; elsewhere a copy refused shows nothing, as before. To undo the pick: drop the three tests after
+   * `menu.id !== SETTINGS`. To undo the lay: this function answers nothing.
+   */
+  function refused(code: string): void {
+    if (menu.id !== SETTINGS || aside || sim !== null || readsOnly()) return;
+    const road = roads[CODE_SCREEN];
+    if (road === undefined) return;
+    const view = laidIn(seen(CODE_SCREEN, road, undefined) as ImportView, code);
+    if (view !== null) openTo(CODE_SCREEN, view, true, undefined);
   }
   /**
    * A PRESS ON THE VIEW OF A SAVE THIS BUILD CANNOT READ (`recoveryView`; exact rules l.186: "`EXPORT CODE`,
@@ -2875,7 +2907,7 @@ export function createCore(options: CoreOptions): Core {
       // (exact-rules l.131, H7: "Settings says what is available and can export the in-memory account snapshot";
       // l.133, H8). A page that reads only exports nothing (l.129, H6) but the temporary progress it holds
       // (`exportOf`), and a page with no save has no code.
-      if (control === SETTINGS_EXPORT) return offered({ type: NOTICE_DEED.exportCode }) ? 'screen' : 'none';
+      if (control === SETTINGS_EXPORT) return offered({ type: NOTICE_DEED.exportCode }, true) ? 'screen' : 'none';
       // A page that reads only shows the settings and changes none (l.129, H6: "can view the last saved menu and settings read-only").
       if (readsOnly()) return 'none';
       // A row of the list: its binder answers the press with the one value to set, and the screen stays.
@@ -3944,6 +3976,9 @@ export function createCore(options: CoreOptions): Core {
     exported(made) {
       // On the view of a save this build cannot read the copy of what could be read is said on the view (`answered`).
       if (made && menu.id === RECOVERY && saves !== null && saves.readableExport() !== null) answered = RECOVERY_ANSWER.made;
+      const held = exportHeld;
+      exportHeld = null;
+      if (!made && held !== null) refused(held);
       if (!made || menu.id !== SETTINGS || aside) return;
       // The line stands on the Save group as it is shown outside a run: the form composed with the tip for how
       // the save stands (the second screens' helper's forms hold the line of no ride, a banner and the tip

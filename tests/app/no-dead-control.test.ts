@@ -9,11 +9,13 @@
 // dead (ComposeOptions.shut). What the walks reached is printed, not typed. No number of the game is typed here.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
+import { CODE_SCREEN } from '../../src/app/code-in';
 import { createCore, SETTINGS_TAB } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { NOT_IN_RUN } from '../../src/app/roads';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import type { SaveStatus, Saves } from '../../src/app/save/index';
+import { CANCEL } from '../../src/ui/binders/import_save';
 import { EARNED } from '../../src/ui/binders/main_menu';
 import { OFFERS } from '../../src/ui/binders/save_notices';
 import { settingControl } from '../../src/ui/binders/settings';
@@ -211,14 +213,21 @@ describe('the Settings\' own Export (H7, H8)', () => {
   }
   // game-plan/GAME-PLAN-settings.md l.68 (Export code "copies the portable account code"); GAME-PLAN-text.md l.383
   // (`menu.save.export_done`, "After Export"). The line is shown when the page says the copy was made, and only then.
-  it('a copy the page made shows the line of the text plan on the Save group; a copy refused shows none; the group\'s tab clears it', async () => {
+  // A CLAUSE TURNED (row O795; the lead's kp135 (10) of Dec 13, 2026, 11:34 AM MT: "where the browser refuses the
+  // copy of an Export, the code is laid in the paste box of Import, selected, to be copied by hand; the line Save
+  // code copied. is shown only where the copy was made; no new word"; src/app/core.ts `refused`). BEFORE: a copy
+  // refused left the Save group as it stood. NOW: Import Save stands, and its CANCEL leads back to the group, bare.
+  it('a copy the page made shows the line of the text plan on the Save group; a copy refused shows none and lays the code in Import\'s box; the group\'s tab clears it', async () => {
     const said = (core: Core): boolean => composed(core).items.some((item) => item.kind === 'text' && item.text === words(EXPORT_DONE));
     const { core } = await page(await profile(), 'saved');
     toSave(core);
     const group = core.screen().moment;
     core.onExport = () => core.exported(false);
     expect(core.act(EXPORT)).toBe('screen');
-    expect(core.screen().moment, 'a copy refused').toBe(group);
+    expect(core.screen().id, 'a copy refused: Import Save stands').toBe(CODE_SCREEN);
+    expect(said(core)).toBe(false);
+    expect(core.act(CANCEL)).toBe('screen');
+    expect(core.screen().moment, 'back from the box: the group as it stood').toBe(group);
     expect(said(core)).toBe(false);
     core.onExport = () => core.exported(true);
     expect(core.act(EXPORT)).toBe('screen');

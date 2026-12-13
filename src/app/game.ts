@@ -74,7 +74,7 @@ import { createDoorways } from './doorways/index';
 import { HeardSession, createSoundDoor } from './sound-door';
 import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
-import { asksAtLift, boxPressed, pasteHeard, pasteKeys } from './code-hand';
+import { asksAtLift, boxPressed, copyHeard, copyKeys, pasteHeard, pasteKeys } from './code-hand';
 import { Focus, listens, oneEach, pageList, pageStep, pagedTo, shownFirst, stickStep, tabbed, takeIntent } from './inputs/intents';
 import { WHEEL_REST_S, alongOf, barDragged, carriedFrom, barPressed, caughtOn, dragged, openedAt, pagedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, travelOf, wheelReader, wheeled } from './inputs/lists';
 import { reasonPress, tipOverPage } from './paused-reason';
@@ -369,8 +369,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     roleOf: (id) => roleAmong(composed?.controls ?? [], id),
     ...(saves === undefined ? {} : { saves }), ...(dev.review === undefined ? {} : { review: dev.review }),
   });
-  // PICK (src/app/core.ts, `offered`): Export code lays the code on the clipboard, where the page has one; a page without says nothing.
-  // The page's answer goes back to the road: the line "Save code copied." is shown when the copy was made, and only then.
+  // PICK (src/app/core.ts, `offered`): Export code lays the code on the clipboard, where the page has one.
+  // The page's answer goes back to the road: the line "Save code copied." is shown when the copy was made, and only then;
+  // a copy refused, and a page with no clipboard, lay the Settings' own code in the box of Import Save (row O795, `refused`).
   core.onExport = (code) => {
     const copy = navigator.clipboard?.writeText(code);
     if (copy === undefined) core.exported(false); else void copy.then(() => core.exported(true), () => core.exported(false));
@@ -1947,6 +1948,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!keysThere) { keysThere = true; core.setAttached({ keyboard: true }); }
     // Ctrl+V while the box of Import Save takes words is the browser's own: its paste comes to `onPaste` (src/app/code-hand.ts).
     if (pasteKeys(core, e)) return;
+    // Ctrl+C while that box holds words is the browser's own too: its copy comes to `onCopy` (row O795).
+    if (copyKeys(core, e)) return;
     const g = ground();
     // A steering key is held on every screen and sent only on the ride (steerFromKeys).
     const held = keys.press(e.code, core.bindings());
@@ -1964,6 +1967,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const onPaste = caught((e: ClipboardEvent): void => {
     if (!core.pressed()) return;
     if (pasteHeard(core, e.clipboardData)) e.preventDefault();
+  });
+  /**
+   * The browser's copy on the page: it bears the words of the box of Import Save while the box holds some (row
+   * O795, the lead's kp135 (10): the code of an Export the browser would not copy stands there "selected, to be
+   * copied by hand"; src/app/code-hand.ts `copyHeard`).
+   */
+  const onCopy = caught((e: ClipboardEvent): void => {
+    if (!core.pressed()) return;
+    if (copyHeard(core, e.clipboardData)) e.preventDefault();
   });
   const toCanvas = (e: MouseEvent): { x: number; y: number } => {
     const r = canvas.getBoundingClientRect();
@@ -2490,6 +2502,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', onBlur);
     window.addEventListener('paste', onPaste);
+    window.addEventListener('copy', onCopy);
     canvas.addEventListener('pointerdown', onPointerDown);
     canvas.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('pointermove', onPointerMove);
@@ -2706,6 +2719,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onBlur);
       window.removeEventListener('paste', onPaste);
+      window.removeEventListener('copy', onCopy);
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('wheel', onWheel);
       window.removeEventListener('pointermove', onPointerMove);
