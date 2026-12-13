@@ -145,7 +145,9 @@ function layTags(card: LayoutElement, keys: readonly string[], file: Pick<Layout
   const tags = keys.map((key) => tagOf(key, file, from)).filter((tag): tag is LayoutElement => tag?.box !== undefined);
   if (tags.length === 0 || card.box === undefined) return;
   const gap = picks.tag_gap_pt;
-  let x = (card.box[WIDTH]! - sum(tags.map((tag) => tag.box![WIDTH]!)) - (tags.length - 1) * gap) / HALVES;
+  // The row's beginning is laid to the grain ONCE, and every tag after it steps from there: two tags stand the
+  // inputs' gap apart to the hair (each laid to the grain alone, a pair stood a grain more apart: tests/app/card-ribbon.test.ts).
+  let x = grain((card.box[WIDTH]! - sum(tags.map((tag) => tag.box![WIDTH]!)) - (tags.length - 1) * gap) / HALVES);
   for (const tag of tags) {
     const at = x;
     tag.box = tag.box!.map((v, i) => (i === X ? grain(at) : v));
