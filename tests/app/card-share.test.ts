@@ -33,13 +33,14 @@ import { factsOf } from '../../src/sim/weapons/recipes';
 import * as level from '../../src/ui/binders/level_up';
 import { LINES } from '../../src/ui/binders/stable';
 import { partnerLine } from '../../src/ui/card-lines';
+import { isFace } from '../../src/ui/hand-face';
 import type { BindContext } from '../../src/ui/bind';
 import type { RunUi } from '../../src/ui/flow';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { widths } from '../../src/ui/own-words';
 import { FAMILIES, textScales } from '../../src/ui/window-rule';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
-import { layoutFile, makeCore, toHand } from './helpers';
+import { carriedFile, layoutFile, makeCore, toHand } from './helpers';
 
 /** A state whose build is its own, to place picks in: `place` writes the build alone (src/sim/cards/hand.ts). */
 const copyOf = (state: State): State => ({ ...state, build: structuredClone(state.build) });
@@ -129,6 +130,8 @@ describe('where a card\'s lines are set smaller, they are set at the largest sha
       const found: string[] = [];
       const tally = (smaller[`${family} at ${scale}`] ??= { cards: 0, of: 0, least: WHOLE, which: '' });
       let seen = 0;
+      /** The cards walked on files a script has laid. */
+      let faces = 0;
       /** A hand laid on a moment's file, each of its cards judged. */
       const walk = (moment: string, hand: HandCard[], told: CardTold): void => {
           const file = layoutFile('level_up', moment, family, scale);
@@ -137,6 +140,12 @@ describe('where a card\'s lines are set smaller, they are set at the largest sha
           overlay.cards = hand;
           const copy = { ...file, elements: structuredClone(file.elements) };
           const fits = door.handFits!(copy.elements, { screen: 'level_up', state, ui, file: copy }, () => told);
+          // A FILE A SCRIPT HAS LAID (src/ui/laid/level_up/, the phone held on its side; the lead's cm260 of Dec 13,
+          // 2026): a laid face is fitted by no share. The script lays its ONE line at its own size and nothing on it
+          // is set smaller (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4; the lead's sa150), so the
+          // fitting's door answers nothing there and no share is judged. (Turned under the lead's pr238: before,
+          // a share was asked of every card of every file.)
+          if (file.elements.some(isFace)) { expect(fits, `${moment}: a laid face is fitted by no share`).toEqual([]); faces += hand.length; return; }
           expect(fits.length).toBe(hand.length);
           fits.forEach((fit, place) => {
             const c = hand[place]!;
@@ -159,7 +168,8 @@ describe('where a card\'s lines are set smaller, they are set at the largest sha
       // The supplies, which bear no partner's line: alone, and beside an item in each place.
       walk(SUPPLIES_MOMENT, supplies, tellings(supplies[0]!)[0]!);
       for (const c of every) for (const hand of [[c, ...supplies], [supplies[0]!, c, supplies[1]!], [...supplies, c]]) walk(MOMENTS[0]!, hand, tellings(supplies[0]!)[0]!);
-      expect(seen).toBeGreaterThan(every.length);
+      expect(faces === 0 || seen === 0, `the files of ${family} at ${scale} are laid for some moments and carried for others: ${faces} cards on laid files, ${seen} on carried`).toBe(true);
+      if (faces > 0) expect(faces).toBeGreaterThan(every.length); else expect(seen).toBeGreaterThan(every.length);
       if (found.length > 0) console.log(`card-share: ${family} at ${scale}: ${found.length} of ${seen} cards laid are not at the largest share that holds; the first: ${found[0]}`);
       expect(found.length, found.slice(0, MOMENTS.length).join('\n')).toBe(0);
     }, WALK_MS);
@@ -176,8 +186,12 @@ describe('where a card\'s lines are set smaller, they are set at the largest sha
     const overlay = state.run.overlay;
     if (overlay === null || overlay.kind !== 'hand') throw new Error('The overlay is not a hand.');
     let beside = 0;
+    // THE CARRIED FILES are asked here, by name: the feet stand beside the body in the carried hand of the phone
+    // held on its side alone, and that hand is served from the script's laid files since the lead's cm260 of
+    // Dec 13, 2026. What is held is what the binder's rise does with that carried form while its lines and those
+    // files stand; no page shows it. The clause goes with them when they are retired.
     for (const family of FAMILIES) for (const scale of textScales()) for (const moment of MOMENTS) {
-      const file = layoutFile('level_up', moment, family, scale);
+      const file = carriedFile('level_up', moment, family, scale);
       const samples = cardsOf(file.elements).map((card) => {
         const body = (card.children ?? []).filter((k) => / (stat \d+|description)$/.test(k.name) && k.box !== undefined);
         const rule = (card.children ?? []).find((k) => / foot rule$/.test(k.name));

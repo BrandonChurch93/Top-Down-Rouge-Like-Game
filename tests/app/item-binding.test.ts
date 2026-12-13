@@ -13,6 +13,7 @@ import { chosenIn, controlOf, entries, screens as CODEX, tilesOf } from '../../s
 import { emptyKept } from '../../src/ui/binders/g2/account';
 import { EARNED } from '../../src/ui/binders/main_menu';
 import { partnerItems } from '../../src/ui/card-lines';
+import { isFace } from '../../src/ui/hand-face';
 import { itemAddress, itemOf, shownItem } from '../../src/ui/item-art';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { textScales } from '../../src/ui/window-rule';
@@ -46,16 +47,23 @@ const SLOT = /^(weapon|relic) slot \d+$/;
 /** The strip of the build over a hand's cards: its slots are its children. */
 const STRIP = 'build strip';
 const CARD = /^card /;
-const FOOT_PICTURE = / foot \d+ picture \d+$/;
+/** A partner's small picture: at the foot of a carried card; beside the well of a card a script has laid (`<own> evo N`, src/ui/hand-face.ts). */
+const FOOT_PICTURE = / foot \d+ picture \d+$| evo \d+$/;
 
-/** What a hand shows: each card's own picture and its foot's, and the strip's slots. */
+/**
+ * What a hand shows: each card's own picture and its partners', and the strip's slots. A HAND A SCRIPT HAS LAID
+ * (src/ui/laid/level_up/, served by the page's door on the phone held on its side: the lead's cm260 of Dec 13,
+ * 2026) lays no strip of its own: the build's rows are the HUD's own slots, lit over the dim (kit/addenda/037,
+ * l.78 and l.132, rule 6; tests/ui/lay-hand.test.ts), and what is carried is asked of them. All that is asked of a carried hand is
+ * asked of a laid one.
+ */
 function handShows(core: Core): { cards: string[][]; feet: string[][]; strip: string[] } {
   const { laid } = files(core);
   const cards = shown(laid.elements, (el) => el.role === 'row' && CARD.test(el.name));
   return {
     cards: cards.map((card) => kids(card).filter((k) => k.hidden !== true && !FOOT_PICTURE.test(k.name)).flatMap(itemsIn)),
     feet: cards.map((card) => kids(card).filter((k) => k.hidden !== true && FOOT_PICTURE.test(k.name)).flatMap(itemsIn)),
-    strip: shown(laid.elements, (el) => el.name === STRIP).flatMap(itemsIn),
+    strip: shown(laid.elements, (el) => (cards.some(isFace) ? SLOT.test(el.name) : el.name === STRIP)).flatMap(itemsIn),
   };
 }
 function handOwes(core: Core): { cards: string[][]; feet: string[][]; strip: string[] } {

@@ -11,11 +11,12 @@ import { fallbackCard } from '../../src/sim/cards/hand';
 import type { HandCard, State } from '../../src/sim/contract/index';
 import { PANE } from '../../src/ui/binders/hand-detail';
 import { bound } from '../../src/ui/bound';
+import { isFace } from '../../src/ui/hand-face';
 import type { LayoutElement } from '../../src/ui/layouts';
 import type { RunUi } from '../../src/ui/flow';
 import { FAMILIES, textScales } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
-import { WINDOW_NAMES, composed, layoutFile, makeCore, toHand } from './helpers';
+import { WINDOW_NAMES, composed, layoutFile, makeCore, servedLaid, toHand } from './helpers';
 
 /** The moments a live hand is shown at (src/ui/flow.ts), and what kind of hand each takes. */
 const ITEM_MOMENTS = ['hand_standard', 'hand_pick_hold', 'hand_pick_banish', 'hand_tools_used_up'];
@@ -123,6 +124,12 @@ describe('a card of a live hand holds what it shows', () => {
 describe('the tags over a card of a live hand', () => {
   const { state, ui, base } = openHand();
   const tagsOf = (card: LayoutElement): LayoutElement[] => kidsOf(card).filter((k) => k.name.startsWith('badge ') && shown(k)).sort((a, b) => a.box![X]! - b.box![X]!);
+  // A CARD A SCRIPT HAS LAID (src/ui/laid/level_up/, the phone held on its side; the lead's cm260 of Dec 13, 2026):
+  // kit/addenda/037-level-up-is-a-moment.md l.130, rule 4: "Its tags on the top edge, only those that matter:
+  // `Found`, `Evolve Ready`, `Mutation`, `Held`, `New` [...] Its kind in one word." So there what the card is
+  // stands ONCE on the face, as its kind's word, and is no tag; the tags that matter follow the same order.
+  // (Turned under the lead's pr238: before, the kind was asked as the first tag of every card of every file.)
+  const kindOf = (card: LayoutElement): LayoutElement[] => kidsOf(card).filter((k) => / kind word$/.test(k.name) && shown(k));
   const item = everyCard(base).find((c) => c.kind === 'relic')!;
   const carried: HandCard = { ...item, rank: settingNumber('rank_cap'), isNew: false };
   const hand: HandCard[] = [{ ...item, held: true }, carried, { ...carried, held: true }];
@@ -141,15 +148,27 @@ describe('the tags over a card of a live hand', () => {
       const samples = cardsOf(file.elements);
       hand.forEach((_, i) => {
         const tags = tagsOf(cards[i]!);
-        expect(tags.map((t) => t.text_key)).toEqual(want[i]);
+        const laid = isFace(samples[i]!);
+        if (laid) {
+          const [what, ...matter] = want[i]!;
+          expect(kindOf(cards[i]!).map((k) => k.text_key)).toEqual([what]);
+          // No word of the sample's stays on the kind's word either: it is said by its key alone.
+          for (const kind of kindOf(cards[i]!)) expect(kind.text).toBeUndefined();
+          expect(tags.map((t) => t.text_key)).toEqual(matter);
+        } else expect(tags.map((t) => t.text_key)).toEqual(want[i]);
         // No word of the sample's stays on a tag.
         for (const tag of tags) expect(tag.text).toBeUndefined();
         // The tags stand side by side, none on another.
         tags.forEach((tag, at) => { const next = tags[at + 1]; if (next !== undefined) expect(right(tag)).toBeLessThanOrEqual(next.box![X]! + HAIR); });
-        // The row's middle is the middle of the row the file draws over that card.
+        // The row's middle is the middle of the row the file draws over that card. A laid card's row, which may
+        // hold no tag of the sample's, stands about the card's own middle, as the script lays a row of tags
+        // (src/ui/lay-hand.mjs l.309 to l.312: "The tags on the top edge, in one row, centred on the card") and
+        // as the binder lays the card's own (src/ui/hand-face.ts `layTags`: "the row's middle on the card's"),
+        // each box to the script's grain of a tenth of a point.
         const sample = tagsOf(samples[i]!);
         const middle = (row: LayoutElement[]): number => (row[0]!.box![X]! + right(row[row.length - 1]!)) / 2;
-        expect(middle(tags)).toBeCloseTo(middle(sample));
+        if (!laid) expect(middle(tags)).toBeCloseTo(middle(sample));
+        else if (tags.length > 0) expect(middle(tags)).toBeCloseTo(cards[i]!.box![WIDTH]! / 2, 0);
       });
     });
   }
@@ -158,7 +177,11 @@ describe('the tags over a card of a live hand', () => {
     setHand(state, [fallbackCard('heal'), fallbackCard('gold')]);
     for (const family of FAMILIES) {
       const cards = cardsOf(bound('level_up', layoutFile('level_up', FALLBACK_MOMENT, family), state, ui, true).elements);
-      for (const card of cards.filter((c) => c.hidden !== true)) expect(tagsOf(card).map((t) => t.text_key)).toEqual(['run.card.fallback_badge']);
+      for (const card of cards.filter((c) => c.hidden !== true)) {
+        // A laid card: its one word stands on the face as its kind's, and it bears no tag (037 l.130, as above).
+        if (isFace(card)) { expect(kindOf(card).map((k) => [k.text_key, k.text])).toEqual([['run.card.fallback_badge', undefined]]); expect(tagsOf(card)).toEqual([]); }
+        else expect(tagsOf(card).map((t) => t.text_key)).toEqual(['run.card.fallback_badge']);
+      }
     }
   });
 });
@@ -170,7 +193,10 @@ describe('the ring of the focus and the tags of a card', () => {
     it(`${window}: a card's tags are told as standing over its edge, a button has none`, () => {
       const core = makeCore(window);
       toHand(core);
-      const { controls } = composed(core);
+      const { controls, items } = composed(core);
+      // A hand a script has laid (the phone held on its side): the kind's word stands on the face, inside the
+      // card, and is no tag over its edge (037 l.130, as above); the tags that matter stand over the edge.
+      const laid = servedLaid(core);
       const cards = controls.filter((c) => c.id.startsWith('card:'));
       expect(cards.length).toBeGreaterThan(0);
       const overlay = core.state()!.run.overlay;
@@ -179,7 +205,12 @@ describe('the ring of the focus and the tags of a card', () => {
         const card = overlay.cards[i]!;
         const fallback = card.kind === 'heal' || card.kind === 'gold';
         const texts = control.over.flatMap((part) => (part.kind === 'text' ? [part.text] : []));
-        expect(texts).toContain(words(fallback ? 'run.card.fallback_badge' : `run.card.badge_${card.kind}`));
+        const what = words(fallback ? 'run.card.fallback_badge' : `run.card.badge_${card.kind}`);
+        if (laid) {
+          const face = control.drawn;
+          expect(texts).not.toContain(what);
+          expect(items.filter((it) => it.kind === 'text' && it.text === what && it.rect.x >= face.x && it.rect.y >= face.y && it.rect.x + it.rect.width <= face.x + face.width && it.rect.y + it.rect.height <= face.y + face.height).length).toBe(1);
+        } else expect(texts).toContain(what);
         if (card.isNew && !fallback) expect(texts).toContain(words('run.card.badge_new'));
         // Each word of a tag has its pill under it, and every part told crosses the card's edge.
         expect(control.over.filter((part) => part.kind !== 'text').length).toBeGreaterThanOrEqual(texts.length);

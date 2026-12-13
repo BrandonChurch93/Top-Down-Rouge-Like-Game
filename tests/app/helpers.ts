@@ -19,6 +19,7 @@ import { faultView, RIDE_STOPPED } from '../../src/ui/fault-plate';
 import { NO_RIDE_MOMENT, noRideView } from '../../src/app/fault-no-ride';
 import type { RunUi, ScreenNow } from '../../src/ui/flow';
 import { LAND_REFUSED, PLATE_FORM, plateView } from '../../src/ui/land-refused';
+import { laidLayout, layoutPath } from '../../src/ui/layouts';
 import type { LayoutFile } from '../../src/ui/layouts';
 import { revivePatch } from '../../src/ui/revive-patch';
 import { underSaveBanner } from '../../src/ui/save-banner';
@@ -34,6 +35,15 @@ export const makeCore = (window = 'wide', seed = SEED, modules?: () => Modules, 
 /** The registry with no foe on the field: the enemies, the director and the boss are the contract's stubs, every other module the real one. The one way a test rides a whole level to its Clear. */
 export const quietField = (): Modules => ({ ...buildModules(), enemies: stubEnemies, director: stubDirector, boss: stubBoss });
 
+/**
+ * Whether the screen a core shows is served from a file a script has laid (src/ui/laid/; the page's door,
+ * src/ui/layouts.ts `laidLayout`): the Level up hand on the phone held on its side (the lead's cm260 of Dec 13,
+ * 2026). A test that holds a rule of the carried card asks this where addendum 037 changes the rule for a laid face.
+ */
+export function servedLaid(core: Core): boolean {
+  const screen = core.screen();
+  return screen.moment !== null && laidLayout(layoutPath(screen.id, screen.moment, core.layout().family, core.store.textSizePct())) !== null;
+}
 /** A carried layout, at the first Text size unless one is named (1.25, 1.5: as the file's own `text_scale`). */
 export function layoutFile(id: string, moment: string, family: string, textScale: number = textScales()[0]!): LayoutFile {
   const tail = textScale === textScales()[0] ? '' : `_t${pctOf(textScale)}`;
@@ -41,7 +51,16 @@ export function layoutFile(id: string, moment: string, family: string, textScale
   // is laid (src/ui/laid/), the carried file otherwise. tests/app/hand-laid-door.test.ts holds the two together.
   const name = `${id}/${moment}_${family}${tail}.json`;
   const laid = new URL(`../../src/ui/laid/${name}`, import.meta.url);
-  return JSON.parse(readFileSync(existsSync(laid) ? laid : new URL(`../../src/ui/layouts/${name}`, import.meta.url), 'utf8')) as LayoutFile;
+  return existsSync(laid) ? JSON.parse(readFileSync(laid, 'utf8')) as LayoutFile : carriedFile(id, moment, family, textScale);
+}
+/**
+ * The CARRIED file of that name (src/ui/layouts/), whether or not a script has laid one over it. Where one is laid
+ * no page serves the carried file: a test asks it only to hold what a binder does with the carried form while its
+ * lines stand, and says so at its call.
+ */
+export function carriedFile(id: string, moment: string, family: string, textScale: number = textScales()[0]!): LayoutFile {
+  const tail = textScale === textScales()[0] ? '' : `_t${pctOf(textScale)}`;
+  return JSON.parse(readFileSync(new URL(`../../src/ui/layouts/${id}/${moment}_${family}${tail}.json`, import.meta.url), 'utf8')) as LayoutFile;
 }
 
 /** The screen showing, composed as the page composes it. */

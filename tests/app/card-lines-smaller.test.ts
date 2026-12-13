@@ -37,6 +37,9 @@ import type { CardTold } from '../../src/sim/cards/told';
 import type { HandCard, State } from '../../src/sim/contract/index';
 import { factsOf } from '../../src/sim/weapons/recipes';
 import { handFits } from '../../src/ui/binders/level_up';
+import { bound } from '../../src/ui/bound';
+import { isFace } from '../../src/ui/hand-face';
+import type { LayoutElement } from '../../src/ui/layouts';
 import { LINES } from '../../src/ui/binders/stable';
 import type { RunUi } from '../../src/ui/flow';
 import { widths } from '../../src/ui/own-words';
@@ -48,6 +51,8 @@ import { layoutFile, makeCore, toHand } from './helpers';
 const MOMENTS = ['hand_standard', 'hand_pick_hold', 'hand_pick_banish', 'hand_tools_used_up', 'hand_held_card'];
 /** The moment of a hand of supplies alone. */
 const SUPPLIES_MOMENT = 'hand_fallback_only';
+/** The end of the name of the ONE line of a card a script has laid (src/ui/hand-face.ts). */
+const LINE = / line$/;
 /** The whole of a line's size; and the first of a count that begins at one (a rank, a place, a stage). */
 const WHOLE = 1;
 /** The time a window's walk may take, in ms: it lays every card in every place of every moment; the first rides the real loop to its hand. */
@@ -68,6 +73,12 @@ interface Counts { plain: number; mount: number; risen: number }
  * file's hand). WHY: the cure of row O3316 in src/ui/binders/level_up.ts (a body line is laid with the lines the
  * face's own widths break its words into, and the tag of a word the file draws nowhere is as wide as its word
  * needs); which of the two sets Heal smaller is NOT MEASURED.
+ * MOVED, Dec 13, 2026 (the door's head, the lead's cm260): `sideways_phone at 1` from 47, 84 and 0 to none. WHY:
+ * the hand of the phone held on its side is served from the files a script has laid (src/ui/laid/level_up/), and
+ * a laid face is fitted by no share: the script lays its ONE line at its own size and nothing on it is set smaller
+ * (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4; the lead's sa150: nothing is shrunk under a floor). The
+ * walk reads which files are laid (`isFace`), holds that the fitting's door answers nothing there, and counts no
+ * card of them. The carried files of that shape are served by no page now and are no longer walked.
  */
 const HELD: Record<string, Counts> = {
   'computer at 1': { plain: 0, mount: 4, risen: 56 },
@@ -79,7 +90,7 @@ const HELD: Record<string, Counts> = {
   'upright_phone at 1': { plain: 20, mount: 13, risen: 93 },
   'upright_phone at 1.25': { plain: 2, mount: 0, risen: 0 },
   'upright_phone at 1.5': { plain: 1, mount: 2, risen: 0 },
-  'sideways_phone at 1': { plain: 47, mount: 84, risen: 0 },
+  'sideways_phone at 1': { plain: 0, mount: 0, risen: 0 },
   'sideways_phone at 1.25': { plain: 0, mount: 0, risen: 0 },
   'sideways_phone at 1.5': { plain: 0, mount: 0, risen: 0 },
 };
@@ -148,6 +159,8 @@ describe('row O291: on which cards, windows and Text sizes a hand\'s lines are s
     it(`${key}: the cards set smaller with no line of the mount, only under one, and held whole only by the foot rule's rise are as many as the table holds`, () => {
       const seen = new Map<string, Seen>();
       let laid = 0;
+      /** The cards walked on files a script has laid. */
+      let faces = 0;
       /** A hand laid on a moment's file, each of its cards read through the fitting's door. */
       const walk = (moment: string, hand: HandCard[], told: CardTold): void => {
         const file = layoutFile('level_up', moment, family, scale);
@@ -156,6 +169,19 @@ describe('row O291: on which cards, windows and Text sizes a hand\'s lines are s
         overlay.cards = hand;
         const copy = { ...file, elements: structuredClone(file.elements) };
         const fits = handFits(copy.elements, { screen: 'level_up', state, ui, file: copy }, () => told);
+        // A file a script has laid: no card of it is fitted, so none is set smaller and none is counted.
+        if (file.elements.some(isFace)) {
+          expect(fits, `${moment}: a laid face is fitted by no share`).toEqual([]);
+          // THE ONE LINE AT THE SCRIPT'S SIZE: as the page binds the file, the line of every card stands at a size
+          // the script laid a line of that file at, and at no other.
+          const lineSizes = (elements: readonly LayoutElement[]): (number | undefined)[] => elements.filter(isFace).flatMap((card) => (card.children ?? []).filter((kid) => LINE.test(kid.name)).map((kid) => kid.size));
+          const own = lineSizes(file.elements);
+          const drawn = lineSizes(bound('level_up', file, state, ui, true).elements);
+          expect(drawn, `${moment}: the lines of the laid cards as bound`).not.toEqual([]);
+          for (const size of drawn) expect(own, `${moment}: a laid card's line stands at ${size}, the script lays ${[...new Set(own)].join(', ')}`).toContain(size);
+          faces += hand.length;
+          return;
+        }
         expect(fits.length).toBe(hand.length);
         fits.forEach((fit, at) => {
           const c = hand[at]!;
@@ -178,7 +204,9 @@ describe('row O291: on which cards, windows and Text sizes a hand\'s lines are s
       const none = tellings(supplies[0]!)[0]!;
       walk(SUPPLIES_MOMENT, supplies, none);
       for (const c of every) for (const hand of [[c, ...supplies], [supplies[0]!, c, supplies[1]!], [...supplies, c]]) walk(MOMENTS[0]!, hand, none);
-      expect(seen.size).toBe(every.length + supplies.length);
+      // Every card is seen where a carried file was walked; where every file walked is laid, none.
+      expect(faces === 0 || laid === 0, `the files of ${key} are laid for some moments and carried for others: ${faces} cards on laid files, ${laid} on carried`).toBe(true);
+      expect(seen.size).toBe(faces > 0 ? 0 : every.length + supplies.length);
 
       const plain = [...seen].filter(([, s]) => s.plain < WHOLE);
       const mount = [...seen].filter(([, s]) => s.plain >= WHOLE && s.mount < WHOLE);

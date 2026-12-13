@@ -17,6 +17,12 @@
 // the box of the element's pill crosses the box of no tag of its card.
 // NOT HELD HERE: how much air stands between them (said in the test's line, not judged), and the word's fit on
 // the pill (the row O2831).
+// A HAND A SCRIPT HAS LAID (src/ui/laid/level_up/, the phone held on its side; the lead's cm260 of Dec 13, 2026),
+// turned under the lead's pr238. Before: every shape at every Text size had to show a pill and a tag over it.
+// Now: where every card of a shape's files is a laid face, NO element's pill stands on a face at all, and that
+// is what is held there: kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, names what a face bears (tags,
+// kind, icon, name, pips, ONE line) and ends "Everything else a card says today stands on demand and nowhere
+// else". Which files are laid is read off the file (`isFace`), never typed; every other shape is held as before.
 // No item, word, size or place is typed here.
 import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
@@ -24,6 +30,7 @@ import { weapons } from '../../src/data/index';
 import type { HandCard, State } from '../../src/sim/contract/index';
 import { bound } from '../../src/ui/bound';
 import type { RunUi } from '../../src/ui/flow';
+import { isFace } from '../../src/ui/hand-face';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { FAMILIES, textScales } from '../../src/ui/window-rule';
 import { layoutFile, makeCore, SEED, toHand } from '../app/helpers';
@@ -38,6 +45,8 @@ const MOMENTS = ['hand_standard', 'hand_pick_hold', 'hand_pick_banish', 'hand_to
 const [X, Y, WIDTH, HEIGHT] = [0, 1, 2, 3] as const;
 const HAIR = 1 / 100;
 const NONE = 0;
+/** How many rules hold a shape's moments in one ride: they are all laid or all carried (the test's own count, no number of the game). */
+const ONE_RULE = 1;
 
 const kidsOf = (el: LayoutElement): LayoutElement[] => el.children ?? [];
 const shown = (el: LayoutElement): boolean => el.hidden !== true && el.box !== undefined;
@@ -114,10 +123,13 @@ describe('the element\'s pill lies under no tag of its card, in every hand of ev
       let pills = NONE;
       let tags = NONE;
       let least = Infinity;
+      let faces = NONE;
+      let carried = NONE;
       for (const moment of MOMENTS) {
         const file = layoutFile('level_up', moment, family, scale);
         const places = cardsOf(file.elements).length;
         expect(places, `${moment}: the file's cards`).toBeGreaterThan(NONE);
+        if (cardsOf(file.elements).every(isFace)) faces += 1; else carried += 1;
         for (const id of ids) {
           const overlay = state.run.overlay;
           if (overlay === null || overlay.kind !== 'hand') throw new Error('The overlay is not a hand.');
@@ -131,8 +143,10 @@ describe('the element\'s pill lies under no tag of its card, in every hand of ev
       }
       const kinds = [...new Set(found)];
       console.log(`  ${family} at ${scale}: ${pills} pills read against ${tags} tags; the least air under a tag ${Number.isFinite(least) ? least : 'none over a pill'}; ${found.length} crossings of ${kinds.length} kinds${kinds.length > NONE ? `; the first: ${found[NONE]}` : ''}`);
-      expect(pills).toBeGreaterThan(NONE);
-      expect(tags).toBeGreaterThan(NONE);
+      // A shape is laid in all its moments or in none: one rule a ride.
+      expect([faces, carried].filter((n) => n > NONE).length, 'laid moments beside carried ones').toBe(ONE_RULE);
+      if (carried === NONE) expect(pills, 'a laid face bears no element\'s pill (037 l.130)').toBe(NONE);
+      else { expect(pills).toBeGreaterThan(NONE); expect(tags).toBeGreaterThan(NONE); }
       expect(kinds).toEqual([]);
     });
   }
