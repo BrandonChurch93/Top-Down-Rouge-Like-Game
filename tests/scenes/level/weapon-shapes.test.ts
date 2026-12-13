@@ -145,8 +145,10 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
             if (UNDER.includes(it.kind) && it.line !== true) expect(i, it.kind).toBeLessThan(at(trail.id));
             if (OVER.includes(it.kind)) {
               expect(i, it.kind).toBeGreaterThan(at(smoke.id));
-              // Every other shape stays over the bodies, the knight and the shots.
-              expect(i, it.kind).toBeLessThan(at(cut.id));
+              // Every other shape stays over the bodies and the knight; a shot lies over it (the lead's
+              // ruling of Dec 12, 2026, 9:12 PM MT, scene227 (i)).
+              if (it.kind === 'shot') expect(i, it.kind).toBeGreaterThan(at(cut.id));
+              else expect(i, it.kind).toBeLessThan(at(cut.id));
             }
           }
         }
