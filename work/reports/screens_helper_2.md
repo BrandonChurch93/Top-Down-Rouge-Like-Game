@@ -4,6 +4,126 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O3253: a row of the Pause's build stood a line too high (written 1:13:30 AM Dec 13, 2026, a clock read)
+
+Row O3253 is mine by the keeper's word of 10:59 PM Dec 12 and bears the first-ten-minutes mark. Three commits over
+49683ce7a8e61d1488caf7be22532194816e8094, local, not at origin when this is written:
+RED aece6de0816cdde084b24a5acb82ed2a2280d9c3 (one new test), CURE c4599180604e212851ede6ff369cadc27454e1b3 (one
+new file of src/ui/binders/g2 and five lines of src/ui/binders/pause.ts), and this record. The chain is NOT over
+48c727d8: it rides as it stands (K1, 12:38 AM).
+
+### The fault and its cause (MEASURED by the test and its probe, 1:04 AM)
+
+- 12 files of the Pause's build, 504 looks (each weapon at its rank cap with its relic, each evolved form, each
+  fusion), 936 rows, 1,584 shown lines of own words (a name, a partner's line). The page's breaker tells the lines
+  of all 1,584. The browser's count (src/ui/own-words.ts `needOf`) and the page's stand apart on ONE:
+  `pause_build_computer.json`, the evolved censer's name `Thurible of Judgement`: the browser 2 lines, the page 1.
+  Its box stood 101 high where one line needs 50.5: the row a line too high.
+- THE CAUSE: the breaker pairs the last two words with a no-break space before it breaks (src/ui/line-break.ts
+  `glue`) and hands the page the line with a plain space again (`plain`). By the faces' table at the name's size the
+  name is 450.67 wide with the plain space and 447.34 paired; its box is 448. `needOf` reads the plain words: two
+  lines. The breaker reads the pair: one. By probes of the stretch before (taken out of the test before its
+  commit and not ridden again): the same name told at box widths 448 and 449 is one line, at 446 and under two
+  (`Thurible` / `of Judgement`); `linesFallen` at 448 gives `Thurible of` / `Judgement`.
+- THE PAGE draws that one line with the plain space, 2.67 wider than its box; the painter makes a line smaller
+  until its room holds it (src/ui/paint.ts l.2989, read): by my sum 448 of 450.67, under one part in a hundred.
+  That is so before and after this cure. NOT cured here and not mine: see "named to others".
+
+### The cure
+
+- `src/ui/binders/g2/told-room.ts` `toldRoom(row, line, file)`: where a shown line's box stands at the browser's
+  count and the breaker tells another count, the box takes the height of the lines the page draws; what begins at
+  its foot or under it in the row moves by the difference; the row's box closes or opens by as much. Nothing moves
+  where the counts are one, where the breaker tells nothing, or where the box does not stand at the browser's count.
+- `src/ui/binders/pause.ts` `bindBuildList`: calls it for every line of own words of every row right after
+  `growOwnWords`, before the rows are laid one under the other and before `rowLines`. `bindPrompt` not touched.
+- No word, no size, no file of a layout, no line of the breaker or of own-words.ts is touched.
+
+### PICK O3253-1 (a working pick, pr247; its mark stands in the head of told-room.ts)
+
+THE BOX FOLLOWS THE LINES THE PAGE DRAWS. The plan names the lines of a row of the build (game-plan/SCREENS-run.md
+l.764) and the glue (game-plan/rulings/LR512.md (6)) and is silent on which count a row's box follows where the
+browser's count and the breaker's stand apart. Reason: a row is as high as its own words, and its words are the
+lines a player sees. It holds whichever way the breaker's owner rules the pair: if the breaker told two lines,
+`toldRoom` moves nothing. TO UNDO: take the call of `toldRoom` out of `bindBuildList`.
+
+### The test, tests/ui/binders/pause-name-told.test.ts (new, mine)
+
+- The bed: every file read, lines read of a look ready, evolved and fused, some told by the breaker.
+- 1. the box of every line is as high as the lines the page draws. RED at aece6de0 by this alone (1 of 1,584).
+- 2. no line the page draws is wider than its box AS THE BREAKER MEASURED IT (the last line by the lesser of its
+  plain and its paired measure, every other line by its plain one). Green at the red and at the cure: a guard.
+- SAID PLAINLY: my first draft of clause 2, never committed, asked the plain measure and was red on the same line
+  by 2.67. I shaped it to the breaker's measure BEFORE the red's commit, because that 2.67 is not cured by a
+  binder and the painter holds the line in its room. The plain figure is not dropped: the bed logs every line whose
+  plain measure passes its box (1 of 1,584, this one, by 2.67).
+
+### MEASURED (each file alone, --fsModuleCache=false, niced; lacking ids 0 read before the red's ride and before the first two of the cure's; nothing beside a ride)
+
+| tree | file | result |
+|---|---|---|
+| aece6de0 (red) | tests/ui/binders/pause-name-told.test.ts | exit 1: 1 failed (clause 1), 2 passed |
+| aece6de0 (red) | tsc --noEmit, alone | exit 0, 0 lines |
+| c4599180 (cure) | tests/ui/binders/pause-name-told.test.ts | 3 passed of 3; the name's box 50.5 high |
+| c4599180 | tests/ui/binders/pause.test.ts | 5 of 5 |
+| c4599180 | tests/ui/binders/pause-row-lines.test.ts | 4 of 4 |
+| c4599180 | tests/ui/binders/pause-final-form-rows.test.ts (E's, read only) | 5 of 5; its log: 0 of 288 rows NOT JUDGED |
+| c4599180 | tests/ui/binders/pause-fused-row.test.ts | 5 of 5 |
+| c4599180 | tests/ui/binders/pause-lines-beds.test.ts | 4 of 4 |
+| c4599180 | tests/ui/binders/row-lines-one-line.test.ts | 1 of 1 |
+| c4599180 | tests/ui/binders/pause-stalled.test.ts | 3 of 3 |
+| c4599180 | tests/ui/binders/pause-stat-lines.test.ts | 3 of 3 |
+| c4599180 | tests/ui/binders/pause-chest-luck-row.test.ts | 4 of 4 |
+| c4599180 | tests/app/pause-final-form-name.test.ts | 17 of 17 |
+| c4599180 | tsc --noEmit, alone | exit 0, 0 lines |
+
+On the cure: 11 files, 54 passed, 0 failed, 0 skipped. What E's test logged of NOT JUDGED rows before the cure was
+not ridden on this chain: NOT RUN.
+
+### NOT RUN, NOT DONE
+
+- The whole `npm test`, the build, the page check, the six gates, the kit's tests: NOT RUN (no carry and no
+  layout moved; MANIFEST not moved; whether a stored ride moves is K1's to measure on the cut).
+- The other files of tests/ that name the Pause's binder or its build and were not ridden on the cure: tests/app/core, flow, inputs, kept-prompt,
+  legend-pair-shut, phone-back-word, sound-signals, turn-keeps-hand-focus; tests/ui/binders/g2-banner-room,
+  g2-legend-under-prompt, g2-pointed-rule, g2-prompt-lines, gold-words-bound, prompt-and-head-in-box,
+  prompt-over-head; tests/ui/save-banner; tests/doorways/picture-memory; tests/packs/wired-door;
+  tests/tools/gate2. tests/ui/ride-list.test.ts and words-made.test.ts: NOT RUN (K1's rule).
+- NO SHEET: a stills run needs a new line of K1 and none was asked for one row of one file. WHAT A PLAYER SEES, in
+  words: on the computer at the first Text size, with the Censer evolved, the build's row `Thurible of Judgement`
+  was a line (50.5 units) taller than a row whose name takes one line, its words in the middle of that height; it
+  is now as high as its words. The name stands on one line, as before.
+
+### Named to others
+
+- TO G3 (line-break.ts is his): the pair changes the count of lines here (two by the plain words, one paired),
+  where LR512 (6) says of the glue "the word before comes down with it, and the line count never changes"; and the
+  page draws the paired line with a plain space, 2.67 over its room. His to judge; no file of his touched.
+- TO THE LEAD, his question of g2s196 (3) (the iPad at Text 150, the fourth column of lands cut and a bar under):
+  IT IS THE FILE'S, NOT THE BANNER'S. MEASURED by reading: all six `*_ipad_t150.json` of src/ui/layouts/world_map
+  say the lands' window is 976 wide and travels sideways over 1,078 (`content_w`; the painted map 1,126 in 1,024);
+  the six at Text 125 and the six at Text 100 name no `content_w`. My head moves no file of that folder since
+  02dfdff035c829feb1a1b9021385ca3a125d15e6 (diff by name: 0 paths), and map-banner.ts writes `content_h` alone,
+  never `content_w`. Whether 48c727d8 holds the same files is UNKNOWN (not in my store). No still shows it without
+  a banner: my calm stills are at Text 100 only. And by the weakness said under the stills below, panels 10 and 11
+  stand where the shot before left the list, not at rest.
+
+### The scratch, by K1's line of 12:57:17 AM (S10)
+
+Removed, each by its whole path: the three listings, the dev server's cache folder, the id lists and their
+answers, the twin of the sheet. /tmp/o3331: 224,588,733 B before, 173,315,494 B after; free 3,404 MB before, 3,453
+MB after. The two older folders, read: `/tmp/o3331/try` holds 480 files of victory layouts, 15,624,311 B, written
+7:19 to 7:22 AM Dec 12 (422 the same as my tree's, 58 other, none absent from it); `/tmp/o3331/probe` holds 84
+files `victory_first_clear_won_<n>_...`, 2,846,240 B, written 5:20 to 5:21 AM Dec 12, none of them in my tree.
+Both are makes of a probe of an older row, no record of a ride or a still. They stay until K1's line.
+
+### One thing of the machine, said at once
+
+After the call that made the cure's commit the harness wrote that it "stopped background processes this command
+left running". Read right after: no git, node or vitest process alive, no lock in .git, no hook, status 0 lines,
+`git write-tree` = `HEAD^{tree}` (108fc114570e59d01d9b86a8364feb5a338144a3), `git fsck --connectivity-only HEAD`
+exit 0 (dangling objects only: 116 blobs, 19 commits, 130 trees). What the process was is UNKNOWN.
+
 ## O3465, AFTER THE DEPUTY'S READ: the third turned place turned back, three controls, the stills (written 12:46:59 AM Dec 13, 2026, a clock read)
 
 Floor reader 5 read the close of the three commits below at 12:32:56 AM and did not pass it on two things: the cure
