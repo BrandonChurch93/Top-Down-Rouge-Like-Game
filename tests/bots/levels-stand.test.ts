@@ -8,6 +8,7 @@
 // the double moves no rider, so he stands where the test lays him.
 import { describe, expect, it } from 'vitest';
 import * as simIndex from '../../src/sim/index';
+import { ticksAtRate } from '../../src/sim/contract/index';
 import type { CapRowName, RunStart, SimData, State } from '../../src/sim/contract/index';
 import type { SimApi } from '../../bots/command';
 import { MODEL_FILE, readModelSeeds } from '../../bots/plan';
@@ -50,12 +51,12 @@ const THERE: Place = { x: 2 * WITHIN_L, y: 0 };
 const riding = (t: number): Place => ({ x: 0, y: 2 * WITHIN_L * (t + 1) });
 
 /** One ride of a made-up run: the ring as `locked` says at each tick, the rider where `place` lays him. */
-function ridden(place: (t: number) => Place, locked: (t: number) => boolean | null): { ride: LevelRide; stand: Stand | undefined; text: string } {
+function ridden(place: (t: number) => Place, locked: (t: number) => boolean | null, run: { data: SimData; ticks: number } = { data, ticks: TICKS }): { ride: LevelRide; stand: Stand | undefined; text: string } {
   const made: SimApi = {
-    buildData: simIndex.buildData, buildModules: simIndex.buildModules, viewOf: simIndex.viewOf, EVENT_TYPES: simIndex.EVENT_TYPES,
+    buildData: () => run.data, buildModules: simIndex.buildModules, viewOf: simIndex.viewOf, EVENT_TYPES: simIndex.EVENT_TYPES,
     stubModules: simIndex.stubModules, MODULE_NAMES: simIndex.MODULE_NAMES,
     createSim: (start: RunStart, seed: number, capRow: CapRowName, _modules: unknown, options?: { data?: SimData }) => new DoubleSim(start, seed, capRow, {
-      ticks: TICKS,
+      ticks: run.ticks,
       route: 'clear',
       each(state: State) {
         const t = state.clock.tick;
@@ -70,11 +71,11 @@ function ridden(place: (t: number) => Place, locked: (t: number) => boolean | nu
   };
   const ride = levelRide(levelsSetup(made, { read }, LEVELS_RIDER, undefined, 'abc1234', rule), first, window, seedFrom);
   const said = JSON.parse(JSON.stringify(ride)) as { stand?: Stand };
-  return { ride, stand: said.stand, text: tableOf([ride]) };
+  return { ride, stand: said.stand, text: tableOf([ride], run.data) };
 }
 
-const tableOf = (rides: LevelRide[]): string =>
-  printLevels({ rides, levels: [first], windows: [window], data, rider: LEVELS_RIDER, seedFrom, seeds: 1, buildCommit: '', rules: '', eventTypes: [], windowRule: rule });
+const tableOf = (rides: LevelRide[], of: SimData = data): string =>
+  printLevels({ rides, levels: [first], windows: [window], data: of, rider: LEVELS_RIDER, seedFrom, seeds: 1, buildCommit: '', rules: '', eventTypes: [], windowRule: rule });
 
 /** The ring locks after the first second and stays locked. */
 const lockedAfter = (t: number): boolean | null => (t < BEFORE ? null : true);
@@ -137,5 +138,24 @@ describe("the locked ring's stand count in the levels' ride (row O1042)", () => 
     const lines = tableOf([old]).split('\n');
     expect(lines.filter((l) => l === HEAD)).toHaveLength(1);
     expect(lines).toContain(bar([window.name, 1, 0, '-', '-', '-', '-', '-']));
+  }, LOOP_MS);
+
+  // Floor reader 9's word on the cure (Dec 13, 2026): a long stay is counted at the tick the run EQUALS the long
+  // time in ticks, so a rate that makes no whole number of them would count no stay as long, and say nothing.
+  it("turns the long time to whole ticks by the rules' own rounding (LR86, src/sim/contract/ticks.ts): at a rate that makes no whole number of them a long stay is still counted, and never one shorter than written", () => {
+    // At the data's own rate the rounding is the record's count.
+    expect(ticksAtRate(LONG_S, hz)).toBe(LONG);
+    // A made-up rate, no number of the game: a quarter of a tick a second over the data's.
+    const odd = hz + 1 / 4;
+    expect(Number.isInteger(LONG_S * odd)).toBe(false);
+    const long = ticksAtRate(LONG_S, odd);
+    expect(long - 1).toBeLessThan(LONG_S * odd);
+    const run = { data: { ...data, stepHz: odd }, ticks: BEFORE + long + 2 * hz };
+    const stood = ridden(stands(long), lockedAfter, run);
+    expect(stood.ride.thrown).toBeNull();
+    expect(stood.stand).toEqual({ longest: long, long: 1, locked: run.ticks - BEFORE });
+    expect(stood.text).toContain(`${LONG_S} s (${long} ticks)`);
+    // One tick short of the rounded time is no long stay.
+    expect(ridden(stands(long - 1), lockedAfter, run).stand).toEqual({ longest: long - 1, long: 0, locked: run.ticks - BEFORE });
   }, LOOP_MS);
 });
