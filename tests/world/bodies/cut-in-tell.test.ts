@@ -50,6 +50,24 @@ describe('ROW O443: the Gargoyle Hound\'s Cut-in is told by its crouch', () => {
     expect(held.length).toBeGreaterThan(0);
   });
 
+  // THE LEAD'S MEASURE (bod231 of Dec 12, 2026, 7:09 PM MT): "A key that is lower and as long is a crouch. A key that
+  // is smaller both along and up is a shrink, and a shrink in a wind-up is a fault". PICK (mine; no line of the plan
+  // gives "as long" a measure): as long is no shorter, nose to tail tip, than the shortest key of the Hound's own
+  // walk; lower is lower than the lowest key of that walk, and no key of the wind-up taller than the key before it.
+  it('a crouch and no shrink: every wind-up key is lower than the walk\'s lowest key and as long as its shortest', () => {
+    const named = (clip: string): number[][] => Object.entries(keys).filter(([k]) => k.startsWith(`${clip}-`)).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true })).map(([, k]) => k.box);
+    const steps = named('move'), coil = named('windup');
+    expect(steps.length).toBeGreaterThan(0);
+    expect(coil.length).toBe(tell.starts.length);
+    const shortest = Math.min(...steps.map((b) => b[2]!)), lowest = Math.min(...steps.map((b) => b[3]!));
+    console.log(`O443 CROUCH OR SHRINK: the walk's keys ${steps.map((b) => `${b[2]} long, ${b[3]} tall`).join('; ')}; the wind-up's ${coil.map((b) => `${b[2]} long, ${b[3]} tall`).join('; ')} (px of the key's canvas)`);
+    coil.forEach((b, i) => {
+      expect(b[2]!, `windup-${i + 1} is shorter than the walk's shortest key: a shrink`).toBeGreaterThanOrEqual(shortest);
+      expect(b[3]!, `windup-${i + 1} is no lower than the walk's lowest key`).toBeLessThan(lowest);
+      if (i > 0) expect(b[3]!, `windup-${i + 1} stands taller than the key before it`).toBeLessThanOrEqual(coil[i - 1]![3]!);
+    });
+  });
+
   for (const [name, w] of Object.entries(windows).filter(([, x]) => typeof x.width === 'number')) {
     it(`${name}: the wound-up Hound stands lower under its walk's lowest step than that walk rises and falls`, () => {
       const px = pxPerL(w);
