@@ -62,6 +62,7 @@ import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, musterRowSlot, musterSide, musterWay } from './muster-band';
 import { NO_FADES, PatchFades } from './patch-fades';
 import { arenaBandL } from './kinds';
+import { isSpentStone, stoneSpentTicks } from './kinds';
 import { reachesBand } from './wall-solids';
 import type { WallSolid } from './wall-solids';
 import { FIGURE_FORM, FIGURE_ID, figureFacing, figureLook, figureRadius, figureStrength, lordFiguresOf, rowFiguresOf } from './row-figures';
@@ -664,6 +665,8 @@ export class SceneModel {
    */
   private readonly shapesSeen = new Map<number, SeenShape>();
   private readonly shapeKept = ticksOf(SHAPE_KEPT_S);
+  /** The ticks a spent Rune Stone is listed on (kinds.ts, stoneSpentTicks). */
+  private readonly stoneSpent = stoneSpentTicks();
   /** The longest whole life of a short show of the rules, in ticks (kinds.ts, shortShowTicks). */
   private readonly shortShow = shortShowTicks();
   /**
@@ -762,6 +765,8 @@ export class SceneModel {
     if (isShapeKeptItsLife(it.look, it.shape) && it.state === SHAPE_LIVE && it.stateSince !== undefined && it.until !== undefined) {
       return Math.max(0, it.until - it.stateSince + 1);
     }
+    // A spent Rune Stone is kept the time of its own cue (kinds.ts, STONE_SPENT_CUE; row O2866).
+    if (isSpentStone(it.look, it.shape)) return this.stoneSpent;
     return isLineFlash(it) ? this.life.burst - 1 : this.shapeKept;
   }
   /**

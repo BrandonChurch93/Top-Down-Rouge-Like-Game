@@ -1537,6 +1537,32 @@ export const RUNE_STONES_BOUNCE = 'bounce' satisfies WeaponBeat;
 export const RING_STONE_BOUNCE = 'stoneBounce';
 
 /**
+ * A RUNE STONE THAT IS SPENT IS LISTED ON FOR THE TIME OF ITS OWN CUE (row O2866 of the keeper's list, "A RUNE
+ * STONE LET GO FADES WHERE IT STANDS WITH NO TRACE"; the effects' painter's ask of Dec 12, 2026, 6:17 PM MT: "a
+ * circle of the look `rune_stones` that the rules list no more is listed on, with `endAt` and `keptUntil` as
+ * now, for the ticks of the plan's own time of a stone spent, read by name from src/data ..., in place of the
+ * scene's short time SHAPE_KEPT_S"). The plan's sound of a stone's end is "A small stone crumbling to grit: a
+ * soft dry crunch and a short sift of sand" (game-plan/sound/cues.tsv, the cue named here); its picture was
+ * listed the scene's short time (kit/FAULTS.md: picture and sound out of step). The painter reads the kept
+ * time off the item (`keptUntil` less `endAt`) and types none; no new word is on the item.
+ * PICK (rule 24; the plan names no other time for a stone's end): the length of the cue the data lays on the
+ * weapon's beat `end` (src/data/sound-triggers.json; RUNE_STONES_END), as the shuffle dust reads its step's
+ * cue (SHUFFLE_STEP_CUE). To undo: the one line of model.ts, keptAfter.
+ * PICK (the ask names the look `rune_stones` alone; the data lays the same cue on the evolved stones' end): the
+ * circle of this look alone; every other shape is kept as it was. To undo: isSpentStone.
+ */
+export const RUNE_STONES_END = 'end' satisfies WeaponBeat;
+export const STONE_SPENT_CUE = 'W040' satisfies SoundCueId;
+/** How many ticks a spent stone is listed on: the length of its cue in the data's sound list. */
+export function stoneSpentTicks(): number {
+  return ticksOf(Number(soundCues[STONE_SPENT_CUE].length_s));
+}
+/** True for a weapon's shape that is a Rune Stone: the circle of the stones' look (STONE_SPENT_CUE). */
+export function isSpentStone(look: string, shape: string | undefined): boolean {
+  return look === RUNE_STONES_LOOK && shape === 'circle';
+}
+
+/**
  * THE OGRE'S SHUFFLE DUST (the effects' painter's row of Dec 7, 2026, 7:10 AM MT, by the lead's rulings of
  * 5:57 AM and 6:47 AM MT: "under the marks and under the bodies"; card game-plan/boss-cards/
  * LA1-borderland-keep.md l.37: "It turns to face the rider on heavy shuffle steps, one step for every 30
