@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """assets-src/floor-la1/make.py: the floor's files, made from the tool's own files in original/.
 
-  python3 assets-src/floor-la1/make.py            writes base.png, the decals, part.json and
-                                                  src/world/floors/frames.json
+  python3 assets-src/floor-la1/make.py            writes base.png, the decals, part.json,
+                                                  src/world/floors/frames.json (the RECORD: the tests and
+                                                  the scripts read it) and src/world/floors/frames.game.json
+                                                  (what the game imports: only what the lay reads; row O3454)
   python3 assets-src/floor-la1/make.py --check    writes nothing; exit 0 only when all of them are as
                                                   this script makes them from original/ today
 
@@ -21,6 +23,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 FRAMES_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'frames.json')
+GAME_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'frames.game.json')
 SOLIDS_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'solids.json')
 sys.path.insert(0, HERE)
 from solids import WAITING, build_solids, repeat  # noqa: E402 (the three solid props: solids.py beside this file; the pillars' repeat)
@@ -213,6 +216,33 @@ def png_bytes(im):
 
 def sha(b): return hashlib.sha256(b).hexdigest()
 
+def game_of(meta):
+    """What the game imports of the record (row O3454 of the keeper's list; the lead's fb90 of Dec 12, 2026: the
+    page's first load carried the whole record). Only what src/world/floors/layout.ts reads, each thing said once:
+    the part, the pack, the tile's side, the colour under it; each frame's two sides in L as [wide, high]; the lots'
+    two steps and their row, each picture of a lot as [frame, x, y] in L from the lot's middle. A picture's sides
+    are its frame's (asserted here), so they are not said again. tests/world/floors/frames-first-load.test.ts
+    holds this file to the record and to its bound in bytes."""
+    frames = meta['frames']
+    for lot in meta['lots']['row']:
+        for q in lot['parts']: assert (q['wL'], q['hL']) == (frames[q['frame']]['wL'], frames[q['frame']]['hL']), ("a lot's picture is not drawn at its frame's sides", lot['group'], q)
+    return {'made_by': meta['made_by'], 'part': meta['part'], 'pack': meta['pack'], 'tileL': meta['tileL'], 'under': meta['under'],
+            'frames': {name: [f['wL'], f['hL']] for name, f in frames.items()},
+            'lots': {'step': meta['lots']['step'],
+                     'row': [{'group': l['group'], 'pieces': l['pieces'], 'slabs': l['slabs'], 'paintL2': l['paintL2'], 'wL': l['wL'], 'hL': l['hL'],
+                              'parts': [[q['frame'], q['xL'], q['yL']] for q in l['parts']]} for l in meta['lots']['row']]}}
+
+def game_bytes(meta):
+    """The game's file as it is written: no space (the page's build carries its bytes), the frames on one line and
+    a lot a line, so that a change of one lot reads as one line."""
+    game = game_of(meta)
+    tight = lambda v: json.dumps(v, separators=(',', ':'))  # noqa: E731
+    head = ','.join(f'{tight(k)}:{tight(game[k])}' for k in ('made_by', 'part', 'pack', 'tileL', 'under'))
+    rows = ',\n'.join(tight(l) for l in game['lots']['row'])
+    text = '{' + head + ',\n"frames":' + tight(game['frames']) + ',\n"lots":{"step":' + tight(game['lots']['step']) + ',"row":[\n' + rows + '\n]}}\n'
+    assert json.loads(text) == game, "the game's file does not read back as it was made"
+    return text.encode()
+
 def build():
     px_per_l, windows = sharpest()
     files = {}
@@ -377,6 +407,7 @@ def build():
     out = {os.path.join(HERE, n): b for n, b in files.items()}
     out[os.path.join(HERE, 'part.json')] = (json.dumps(part, indent=2) + '\n').encode()
     out[FRAMES_JSON] = (json.dumps(meta, indent=2) + '\n').encode()
+    out[GAME_JSON] = game_bytes(meta)
     out[SOLIDS_JSON] = (json.dumps({'made_by': 'assets-src/floor-la1/make.py (solids.py); do not edit by hand', 'pack': part['pack'], 'pxPerL': round(px_per_l, 6), 'solids': [r for r in solid_rows if r['class'] not in WAITING], 'waiting': [r for r in solid_rows if r['class'] in WAITING],
                                    # THE PILLARS' REPEAT (solids.py, offer_pillars.py): each bloom of each picture of the pillar, kept or toned; how a bloom's colour is read
                                    'blooms': solid_blooms, 'blooms_read': repeat.READ}, indent=2) + '\n').encode()

@@ -13,7 +13,12 @@ import { mix32 } from '../../core/rng';
 import { settingNumber } from '../../data/settings';
 import { courtyardPillars } from '../../data/views';
 import { planPoint } from '../../sim/contract/ground';
-import meta from './frames.json';
+// What the lay reads of the floor's frames, and no more (row O3454 of the keeper's list; the lead's fb90 of Dec 12,
+// 2026): frames.game.json, made by assets-src/floor-la1/make.py from the same figures as the RECORD frames.json.
+// The record (each file's sha256, the originals, the joins, the lots' pick and groups) is the tests' and the
+// scripts' and is imported by no code of the game: the page's first load carried all of it while it was
+// (tests/world/floors/frames-first-load.test.ts).
+import meta from './frames.game.json';
 import { BASE_LAY, DECALS, DECK, KEEP, type DecalKind } from './look';
 import made from './solids.json';
 
@@ -38,14 +43,21 @@ export const PAINTED_L = meta.tileL;
 export const TILE_L = PAINTED_L * BASE_LAY.side;
 /** The mean colour of the base, laid as one box under the tiles. */
 export const UNDER = parseInt(meta.under.slice(1), 16);
-const SIZES = meta.frames as Readonly<Record<string, { readonly wL: number; readonly hL: number }>>;
+/** Each frame's two sides in L (frames.game.json, `frames`: a frame's [wide, high]). */
+const SIZES: Readonly<Record<string, { readonly wL: number; readonly hL: number }>> = Object.fromEntries(
+  Object.entries(meta.frames as unknown as Readonly<Record<string, readonly [number, number]>>).map(([name, [wL, hL]]) => [name, { wL, hL }]));
 
 /** One picture of a lot: its frame, its size as drawn and where its middle lies from the lot's, in L. */
 interface LotPart { readonly frame: string; readonly wL: number; readonly hL: number; readonly xL: number; readonly yL: number }
 /** One lot of a group's pieces (assets-src/floor-la1/pieces.py): its group, which of its pieces, its slabs, its box in L and its pictures. */
 export interface Lot { readonly group: string; readonly pieces: readonly number[]; readonly slabs: number; readonly paintL2: number; readonly wL: number; readonly hL: number; readonly parts: readonly LotPart[] }
-/** The lots in their row, and the row's two steps a cell along x and along y (frames.json, `lots`: made by script). */
-export const LOTS: readonly Lot[] = meta.lots.row;
+/** A lot as the game's file says it: each picture as [frame, x, y] in L; a picture's sides are its frame's, said once in `frames`. */
+type MadeLot = Omit<Lot, 'parts'> & { readonly parts: readonly (readonly [string, number, number])[] };
+/** The lots in their row, and the row's two steps a cell along x and along y (frames.game.json, `lots`: made by script). */
+export const LOTS: readonly Lot[] = (meta.lots.row as unknown as readonly MadeLot[]).map((lot) => ({
+  ...lot,
+  parts: lot.parts.map(([frame, xL, yL]) => ({ frame, wL: SIZES[frame]!.wL, hL: SIZES[frame]!.hL, xL, yL })),
+}));
 const LOT_STEP: readonly number[] = meta.lots.step;
 /** The widest and the highest lot, in L: how far a lot's box can reach. */
 const LOT_WIDE = Math.max(...LOTS.map((l) => l.wL));

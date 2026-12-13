@@ -13,7 +13,10 @@
 // src/world/floors/frames.game.json, which holds only what the lay reads, said once: the part, the pack, the
 // tile's side, the colour under it, each frame's two sides in L, and the lots' row with each picture's frame and
 // place (a picture's sides are its frame's, so they are not said again).
-// RED TODAY in its first three clauses: layout.ts imports the record, and the game's file is not there.
+// RED on the commit that laid this file (deea11537a6bd8f02957a1aaadc514861d17402e) in its first three clauses:
+// layout.ts imported the record, and the game's file was not there. CURED by the commit after it: make.py writes
+// the game's file (game_of, game_bytes), layout.ts imports it and builds its lots' pictures from it. MEASURED here
+// (`FRAMES_LOAD=say` prints it): written with no space the record is 129,773 B and the game's file 45,333 B.
 // The fourth is the bed, green before and after: what the layout knows of the lots and the frames is the record's.
 // It is not about the view and lays no bed in the field. It types no number of the game: its two bounds are its
 // own, named below.
