@@ -397,6 +397,47 @@ const WHOLE_CUT_LARGER: readonly { id: string; layout: RegExp }[] = [
   { id: 'pyre_nova', layout: /^buy_confirm\/found_weapon_over_loadout_upright_phone_t150\.json$/ },
   { id: 'rune_stones', layout: /^buy_confirm\/found_weapon_over_loadout_upright_phone_t150\.json$/ },
 ];
+/**
+ * The asks of the Loadout's found forms on the upright phone at Text size 150 whose box is larger than the item's
+ * file, NAMED BY THE LEAD for the tenth round (his lb258 and lb259 of Dec 13, 2026, 1:26 and 1:27 PM MT): the
+ * planning's tall found tile, the same box the case names under buy_confirm since Dec 6. Each is named by its item
+ * and its layout, none by a folder. The rule of the drawing stands whole: each is drawn at its file's own size in
+ * the middle of its box, never larger. A WORKING ENTRY, THE LOOK OWED: the second screens helper's sheet for the
+ * lead's eye, a row of the keeper's for a round after the tenth; then the lead rules whether these forms give way
+ * or the entry stands. First the items whose file was scaled down, then those whose file is its whole cut. A row
+ * that no layout asks any more is stale and reads red.
+ */
+const FOUND_FORMS_LARGER: readonly { id: string; file: string }[] = [
+  { id: 'cinder_hatchets', file: 'loadout/found_1_not_approved_upright_phone_t150.json' },
+  { id: 'cinder_hatchets', file: 'loadout/found_2_not_approved_upright_phone_t150.json' },
+  { id: 'cinder_hatchets', file: 'loadout/found_3_not_approved_upright_phone_t150.json' },
+  { id: 'cinder_hatchets', file: 'loadout/found_4_not_approved_upright_phone_t150.json' },
+  { id: 'cinder_hatchets', file: 'loadout/found_5_not_approved_upright_phone_t150.json' },
+  { id: 'cinder_hatchets', file: 'loadout/found_6_not_approved_upright_phone_t150.json' },
+  { id: 'cinder_hatchets', file: 'loadout/found_7_not_approved_upright_phone_t150.json' },
+  { id: 'cinder_hatchets', file: 'loadout/found_8_not_approved_upright_phone_t150.json' },
+  { id: 'plague_mire', file: 'loadout/found_6_not_approved_upright_phone_t150.json' },
+  { id: 'plague_mire', file: 'loadout/found_7_not_approved_upright_phone_t150.json' },
+  { id: 'plague_mire', file: 'loadout/found_8_not_approved_upright_phone_t150.json' },
+  { id: 'rime_glaive', file: 'loadout/found_7_not_approved_upright_phone_t150.json' },
+  { id: 'rime_glaive', file: 'loadout/found_8_not_approved_upright_phone_t150.json' },
+  { id: 'saints_ray', file: 'loadout/found_3_not_approved_upright_phone_t150.json' },
+  { id: 'saints_ray', file: 'loadout/found_4_not_approved_upright_phone_t150.json' },
+  { id: 'saints_ray', file: 'loadout/found_5_not_approved_upright_phone_t150.json' },
+  { id: 'saints_ray', file: 'loadout/found_6_not_approved_upright_phone_t150.json' },
+  { id: 'saints_ray', file: 'loadout/found_7_not_approved_upright_phone_t150.json' },
+  { id: 'saints_ray', file: 'loadout/found_8_not_approved_upright_phone_t150.json' },
+  { id: 'rune_stones', file: 'loadout/found_4_not_approved_upright_phone_t150.json' },
+  { id: 'rune_stones', file: 'loadout/found_5_not_approved_upright_phone_t150.json' },
+  { id: 'rune_stones', file: 'loadout/found_6_not_approved_upright_phone_t150.json' },
+  { id: 'rune_stones', file: 'loadout/found_7_not_approved_upright_phone_t150.json' },
+  { id: 'rune_stones', file: 'loadout/found_8_not_approved_upright_phone_t150.json' },
+  { id: 'iron_snares', file: 'loadout/found_5_not_approved_upright_phone_t150.json' },
+  { id: 'iron_snares', file: 'loadout/found_6_not_approved_upright_phone_t150.json' },
+  { id: 'iron_snares', file: 'loadout/found_7_not_approved_upright_phone_t150.json' },
+  { id: 'iron_snares', file: 'loadout/found_8_not_approved_upright_phone_t150.json' },
+  { id: 'pyre_nova', file: 'loadout/found_8_not_approved_upright_phone_t150.json' },
+];
 
 describe('the item icons: what the screens ask', () => {
   type Element = { box?: number[]; picture?: string; fit?: string; [k: string]: unknown };
@@ -504,17 +545,21 @@ describe('the item icons: what the screens ask', () => {
     expect(tooLarge(2)).toEqual([]);
   });
 
-  it('names every box that is larger than its file: the chest\'s burst and the fourteen whose file is its whole cut (a new one is the lead\'s to rule)', () => {
+  it('names every box that is larger than its file: the chest\'s burst, the fourteen whose file is its whole cut and the Loadout\'s found forms the lead named on Dec 13, 2026 (a new one is the lead\'s to rule)', () => {
     const larger = drawn(1).filter((d) => Math.min(d.box.width / d.file.width, d.box.height / d.file.height) > 1 + EPS_PX);
     const scaledDown = (id: string): boolean => {
       const item = recipe.items.find((i) => i.id === id)!;
       return item.box === null || Math.max(item.box[2], item.box[3]) > recipe.max.px;
     };
-    // a file that was scaled down holds fewer pixels than its cut: the chest's burst alone asks more of one
-    expect(larger.filter((d) => scaledDown(d.a.id) && !RULED_LARGER.test(d.a.file)).map((d) => `${d.a.file}: ${d.a.id}`)).toEqual([]);
-    // a file that is its whole cut is all there is: the layouts that ask more of one, MEASURED on Dec 6, 2026
+    /** Whether the lead named this ask of a found form of the Loadout: by its item and its layout, both whole. */
+    const found = (d: (typeof larger)[number]): boolean => FOUND_FORMS_LARGER.some((n) => n.id === d.a.id && n.file === d.a.file);
+    // a file that was scaled down holds fewer pixels than its cut: the chest's burst and the named found forms alone ask more of one
+    expect(larger.filter((d) => scaledDown(d.a.id) && !RULED_LARGER.test(d.a.file) && !found(d)).map((d) => `${d.a.file}: ${d.a.id}`)).toEqual([]);
+    // a file that is its whole cut is all there is: the layouts that ask more of one, MEASURED on Dec 6, 2026, and the named found forms
     const whole = larger.filter((d) => !scaledDown(d.a.id));
-    expect(whole.filter((d) => !WHOLE_CUT_LARGER.some((w) => w.id === d.a.id && w.layout.test(d.a.file))).map((d) => `${d.a.file}: ${d.a.id}`)).toEqual([]);
+    expect(whole.filter((d) => !found(d) && !WHOLE_CUT_LARGER.some((w) => w.id === d.a.id && w.layout.test(d.a.file))).map((d) => `${d.a.file}: ${d.a.id}`)).toEqual([]);
     for (const w of WHOLE_CUT_LARGER) expect(whole.some((d) => w.id === d.a.id && w.layout.test(d.a.file)), `${w.id}: the row is stale`).toBe(true);
+    // a named found form that no layout asks larger than its file any more is a stale row
+    expect(FOUND_FORMS_LARGER.filter((n) => !larger.some((d) => n.id === d.a.id && n.file === d.a.file)).map((n) => `${n.file}: ${n.id}`)).toEqual([]);
   });
 });
