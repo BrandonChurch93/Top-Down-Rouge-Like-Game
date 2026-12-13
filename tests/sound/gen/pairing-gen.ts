@@ -508,7 +508,11 @@ export function makePairing(): Made {
     }
     return [...new Set(out)];
   };
-  const memberCards = (cue: string): string[] => [...new Set((members.get(cue) ?? []).map((r) => r.thing.replace(/\s*\(LA\d+.*$/, '')))];
+  // A member's card (row O3488): the card itself with its land in brackets ("Giant Jackal Raider (LA4)"), or, where the
+  // map writes the sound's own name first, the card inside the brackets before its land (game-plan/sound/coverage.tsv
+  // l.2261 to l.2265, "la4_scorpion_entry_rumble (Giant Dune Scorpion, LA4)"): the lock of a ring sends the card.
+  const cardOf = (thing: string): string => /\(([^(),]+), LA\d+\)$/.exec(thing)?.[1] ?? thing.replace(/\s*\(LA\d+.*$/, '');
+  const memberCards = (cue: string): string[] => [...new Set((members.get(cue) ?? []).map((r) => cardOf(r.thing)))];
   const memberWeapons = (cue: string): string[] => [...new Set((members.get(cue) ?? []).map((m) => m.thing).filter((t) => WEAPON_IDS.has(t)))];
   const each = (trigger: TriggerName, keys: string[], rest: string[] = []): Pair[] => keys.map((k) => pair(trigger, key(k, ...rest)));
   const orAny = (keys: string[]) => (keys.length > 0 ? keys : [ANY]);

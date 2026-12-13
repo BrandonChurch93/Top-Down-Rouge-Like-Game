@@ -219,6 +219,11 @@ hand	B420	Giant Dawn Lancer (LA8): lancer_stamp	attackBeat	enemy_la8_giant_dawn_
 hand	B420	Giant Dawn Lancer (LA8): lancer_stamp	bossBeat	enemy_la8_giant_dawn_lancer|B420
 hand	B430	family coin_spill: the Runner spills coins at each fifth of health	bossBeat	*|coins
 hand	B430	family coin_spill: the Runner spills coins at each fifth of health	bossBeat	enemy_la7_hob_horse_thief|B430
+hand	B436	family entry_LA4: a body breaks into the ring through the wall of whirling sand	ringLocked	Giant Dune Scorpion
+hand	B436	family entry_LA4: a body breaks into the ring through the wall of whirling sand	ringLocked	Jackal Sun-Archer
+hand	B436	family entry_LA4: a body breaks into the ring through the wall of whirling sand	ringLocked	Cinder Dung-Roller
+hand	B436	family entry_LA4: a body breaks into the ring through the wall of whirling sand	ringLocked	Giant Sand Skitterer
+hand	B436	family entry_LA4: a body breaks into the ring through the wall of whirling sand	ringLocked	Giant Sandstone Golem
 hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la1_giant_gargoyle_hound|B441
 hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la2_giant_dire_wolf|B441
 hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la4_giant_jackal_raider|B441

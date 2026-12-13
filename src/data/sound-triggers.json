@@ -3787,23 +3787,23 @@
     ],
     "B436": [
       {
-        "key": "la4_scorpion_entry_rumble (Giant Dune Scorpion, LA4)",
+        "key": "Giant Dune Scorpion",
         "trigger": "ringLocked"
       },
       {
-        "key": "la4_sunarcher_entry_vault (Jackal Sun-Archer, LA4)",
+        "key": "Jackal Sun-Archer",
         "trigger": "ringLocked"
       },
       {
-        "key": "la4_dungroller_entry_roll (Cinder Dung-Roller, LA4)",
+        "key": "Cinder Dung-Roller",
         "trigger": "ringLocked"
       },
       {
-        "key": "la4_gskitterer_entry_clack (Giant Sand Skitterer, LA4)",
+        "key": "Giant Sand Skitterer",
         "trigger": "ringLocked"
       },
       {
-        "key": "la4_ggolem_entry_stomp (Giant Sandstone Golem, LA4)",
+        "key": "Giant Sandstone Golem",
         "trigger": "ringLocked"
       }
     ],
