@@ -5,7 +5,7 @@
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
 import { fieldZoomStep } from './field-zoom';
-import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, fieldZoomStart, harmlessAt, hitPlace, hudFoot, isRegenHeld, markFamilyOf, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
+import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, fieldZoomStart, harmlessAt, hitPlace, hudFoot, isRegenHeld, markFamilyOf, optionNumber, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
 import { hurts, isSpent, mayLand, ofSpentGroup, overlapClock, slowShare, spend, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
 import type { Bounds, Ctx, DamageClass, Enemy, Hazard, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
@@ -1976,11 +1976,22 @@ function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitRes
   return { landed: true, taken, waived: false };
 }
 
-/** The count of gate ticks an answer to the revive prompt is refused for. */
-function promptGuard(ctx: Ctx): number {
+/** The count of gate ticks an answer to the revive prompt is refused for, laid when the prompt opens. */
+function promptGuard(state: State, ctx: Ctx): number {
   // PICK (game-plan/GAME-PLAN-exact-rules.md l.123, H3: "with fresh input guard"): the plan names no guard
-  // of its own for the revive prompt; the guard of a hand, card_input_delay_s, is used.
-  return ctx.ticks(ctx.data.number('card_input_delay_s'));
+  // of its own for the revive prompt; the guard of a hand, card_input_delay_s, is used
+  // (game-plan/STORES.md l.637: "the input guard of the card hands applies, so a press meant for the fight
+  // starts nothing").
+  // PICK (game-plan/GAME-PLAN-settings.md l.58, the player's row "Card input delay", whose choices go down
+  // to nothing; l.18, "Every setting takes effect immediately without restarting a run"): no line says what
+  // the prompt's guard is where the player set the hand's under the data's number. The greater of the two
+  // is taken, the lead's working pick (his rf72 of Dec 11, 2026; the keeper's row O3164): a longer row is
+  // the longer guard at his fall too, and a shorter one, or none, never lets the press of the fight spend
+  // or throw away a charge (l.637). The player's number is read by the contract's one reader of it. To
+  // undo: return the ticks of `chosen` alone (the row rules), or of `least` alone (the row is the hand's).
+  const least = ctx.data.number('card_input_delay_s');
+  const chosen = optionNumber(state, ctx.data, 'cardInputDelayS');
+  return ctx.ticks(Math.max(least, chosen));
 }
 
 /**
@@ -2607,7 +2618,7 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     delete r.carry;
     if (r.reviveLeft > 0) {
       // Exact-rules G1: freeze and show Rise again or Fall. Nothing is settled and no gold is taken.
-      state.run.overlay = { kind: 'revive', inputFrom: state.run.gateTick + promptGuard(ctx) };
+      state.run.overlay = { kind: 'revive', inputFrom: state.run.gateTick + promptGuard(state, ctx) };
       ctx.emit({ type: 'revivePrompt' });
       ctx.checkpoint('revivePrompt');
       return;
