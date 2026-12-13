@@ -44,8 +44,9 @@ type Built = { faults: string[]; warnings: string[]; parts: unknown[]; target: {
 type Single = { faults: string[]; json: PackJson | null; files: Map<string, Uint8Array>; facts: { bytes: number }[] };
 type Ran = { status: number | null; out: string; err: string };
 
-const root = realpathSync(mkdtempSync(join(tmpdir(), 'pack-bare-')));
-afterAll(() => { rmSync(root, { recursive: true, force: true }); });
+/** The made root, made as `beforeAll` begins and not as the file is read (why: tiles-words.test.ts, WORK). */
+let root = '';
+afterAll(() => { if (root !== '') rmSync(root, { recursive: true, force: true }); });
 const lay = (rel: string, bytes: Uint8Array | string): void => { mkdirSync(dirname(join(root, rel)), { recursive: true }); writeFileSync(join(root, rel), bytes); };
 
 /** A script and every script it takes in by a path of its own, each copied to the same place under the made root. */
@@ -104,6 +105,7 @@ const built = (): { r: Built; items: Single; pictures: Single } => ({
 const word = (n: number): string => (n ? `${n} faults` : 'whole');
 
 beforeAll(() => {
+  root = realpathSync(mkdtempSync(join(tmpdir(), 'pack-bare-')));
   takeIn(SCRIPT);
   cpSync(join(ROOT, TEST_PART), join(root, SRC), { recursive: true });
   for (const f of ['config/showcase.json', 'src/data/settings.json']) lay(f, readFileSync(join(ROOT, f)));

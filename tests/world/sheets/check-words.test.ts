@@ -20,17 +20,18 @@ type Frame = { sheet: number; x: number; y: number; w: number; h: number };
 type PackJson = { packer: unknown; sheets: Sheet[]; frames: Record<string, Frame>; sources: Record<string, string>; originals?: Record<string, string>; held?: unknown[] };
 type Checked = { faults: string[]; notes: string[]; parts: number; packs: number; sheets: number; frames: number; bytes: number; read: { files: number; bytes: number } };
 
-const root = realpathSync(mkdtempSync(join(tmpdir(), 'check-words-')));
-const keep = realpathSync(mkdtempSync(join(tmpdir(), 'check-words-keep-')));
-afterAll(() => { rmSync(root, { recursive: true, force: true }); rmSync(keep, { recursive: true, force: true }); });
-const SRC = join(root, 'assets-src');
-const OUT = join(root, 'public/assets');
-const LIST = join(root, 'packs.json');
-const HELD = join(root, 'pipeline/art/held.json');
-const CONFIG = join(root, 'config/showcase.json');
+/** The test's two folders and the paths in them, made as `beforeAll` begins and not as the file is read (why: tiles-words.test.ts, WORK). */
+let root = '';
+let keep = '';
+afterAll(() => { for (const dir of [root, keep]) if (dir !== '') rmSync(dir, { recursive: true, force: true }); });
+let SRC = '';
+let OUT = '';
+let LIST = '';
+let HELD = '';
+let CONFIG = '';
 const PACK = 'test';
 const DIR = `public/assets/${PACK}`;
-const JSON_FILE = join(OUT, PACK, 'pack.json');
+let JSON_FILE = '';
 const ORIGINAL = 'assets-src/test-body/original/take.png';
 
 const put = (file: string, data: string | Uint8Array): void => { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, data); };
@@ -49,6 +50,14 @@ const manifest = (part: string, change: (m: Record<string, unknown>) => void): v
 const held = (rows: Record<string, unknown>): void => put(HELD, JSON.stringify({ held: [], ...rows }));
 
 beforeAll(() => {
+  root = realpathSync(mkdtempSync(join(tmpdir(), 'check-words-')));
+  keep = realpathSync(mkdtempSync(join(tmpdir(), 'check-words-keep-')));
+  SRC = join(root, 'assets-src');
+  OUT = join(root, 'public/assets');
+  LIST = join(root, 'packs.json');
+  HELD = join(root, 'pipeline/art/held.json');
+  CONFIG = join(root, 'config/showcase.json');
+  JSON_FILE = join(OUT, PACK, 'pack.json');
   put(CONFIG, readFileSync(join(ROOT, 'config/showcase.json')));
   put(join(root, 'src/data/settings.json'), readFileSync(join(ROOT, 'src/data/settings.json')));
   for (const part of ['test-body', 'test-floor']) cpSync(join(ROOT, 'pipeline/art/test-part', part), join(SRC, part), { recursive: true });

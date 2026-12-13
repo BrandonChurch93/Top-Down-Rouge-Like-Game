@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { blank } from '../../../pipeline/art/lib/image.mjs';
 import { encodePng } from '../../../pipeline/art/lib/png.mjs';
 import { decodeWebp, encodeWebp, encodeWebpAlpha, encodeWebpLossy } from '../../../pipeline/art/lib/webp.mjs';
@@ -20,8 +20,10 @@ import { HOLD_FIELD, MENUS } from '../../../src/app/doorways/picture-memory.mjs'
 /** The limit of a clause that writes WebP files: python3 is started for each. A limit of the machine's time. */
 const SLOW_MS = 120_000;
 
-const WORK = mkdtempSync(join(tmpdir(), 'dusk-knight-pictures-clear-'));
-afterAll(() => rmSync(WORK, { recursive: true, force: true }));
+/** The test's own folder, made as `beforeAll` begins and not as the file is read (why: tiles-words.test.ts, WORK). */
+let WORK = '';
+beforeAll(() => { WORK = mkdtempSync(join(tmpdir(), 'dusk-knight-pictures-clear-')); });
+afterAll(() => { if (WORK !== '') rmSync(WORK, { recursive: true, force: true }); });
 const sha = (bytes: Uint8Array | string): string => createHash('sha256').update(bytes).digest('hex');
 
 type Picture = { width: number; height: number; data: Uint8Array };

@@ -569,13 +569,18 @@ describe('the list made at the build', () => {
 
 describe('the build of a small made page', () => {
   /** The made page: a mark as index.html types it, an entry over a file it imports and one it asks for later, which asks for one more that no first line loads; a kit of one face and three pictures. */
-  const MADE = mkdtempSync(join(tmpdir(), 'dusk-knight-boot-list-'));
-  const BUILT = join(MADE, 'dist');
-  const BUILT_TWO = join(MADE, 'dist-two');
-  const KIT = join(MADE, 'public', 'assets', 'ui');
+  let MADE = '';
+  let BUILT = '';
+  let BUILT_TWO = '';
+  let KIT = '';
   const typedMark = markOf(text(PAGE))!;
   let page = '';
   beforeAll(async () => {
+    // the folder is made as the hook begins and not as the file is read (why: tests/world/sheets/tiles-words.test.ts, WORK)
+    MADE = mkdtempSync(join(tmpdir(), 'dusk-knight-boot-list-'));
+    BUILT = join(MADE, 'dist');
+    BUILT_TWO = join(MADE, 'dist-two');
+    KIT = join(MADE, 'public', 'assets', 'ui');
     mkdirSync(join(KIT, 'kit'), { recursive: true });
     mkdirSync(join(KIT, 'fonts'), { recursive: true });
     writeFileSync(join(MADE, PAGE), `<!doctype html><html><head><title>made</title></head><body>${typedMark}<script type="module" src="./main.js"></script></body></html>\n`);
@@ -610,7 +615,7 @@ describe('the build of a small made page', () => {
     expect(two).toContain(JSON.stringify(BUILT_TWO));
     await run(process.execPath, ['--input-type=module', '-e', two], { cwd: ROOT, env, encoding: 'utf8', maxBuffer: 1 << 24 });
   }, BUILD_MS);
-  afterAll(() => rmSync(MADE, { recursive: true, force: true }));
+  afterAll(() => { if (MADE !== '') rmSync(MADE, { recursive: true, force: true }); });
 
   it('built with a second page beside it, the list is made for the games page\'s entry and the second page gets none', () => {
     const games = readFileSync(join(BUILT_TWO, PAGE), 'utf8');
@@ -700,8 +705,8 @@ describe('the plugin at the end of a build of one page and of two (the proof bui
    * The lead's order of Dec 7, 2026, 4:56 AM MT: `npm run packs` builds index.html and the packs page together,
    * the plugin threw "the build has 2 entries", and the proof build had been red since the plugin came.
    */
-  const DIR = mkdtempSync(join(tmpdir(), 'dusk-knight-boot-two-'));
-  const PUBLIC = join(DIR, 'public');
+  let DIR = '';
+  let PUBLIC = '';
   const typedMark = markOf(text(PAGE))!;
   type Made = { type: 'chunk'; fileName: string; code: string; imports: string[]; dynamicImports: string[]; isEntry: boolean } | { type: 'asset'; fileName: string; source: string };
   const chunk = (fileName: string, code: string, imports: string[] = [], dynamicImports: string[] = [], isEntry = false): Made => ({ type: 'chunk', fileName, code, imports, dynamicImports, isEntry });
@@ -740,13 +745,16 @@ describe('the plugin at the end of a build of one page and of two (the proof bui
     return Object.keys(listOf(word!.replace(/&#39;/g, "'").replace(/&amp;/g, '&'))!.first);
   };
   beforeAll(() => {
+    // the folder is made as the hook begins and not as the file is read (why: tests/world/sheets/tiles-words.test.ts, WORK)
+    DIR = mkdtempSync(join(tmpdir(), 'dusk-knight-boot-two-'));
+    PUBLIC = join(DIR, 'public');
     mkdirSync(join(PUBLIC, 'assets', 'ui', 'kit'), { recursive: true });
     mkdirSync(join(PUBLIC, 'assets', 'ui', 'fonts'), { recursive: true });
     writeFileSync(join(PUBLIC, 'assets', 'ui', 'fonts', 'face.ttf'), 'f'.repeat(77));
     writeFileSync(join(PUBLIC, 'assets', 'ui', 'kit', 'wide.webp'), 'w'.repeat(500));
     writeFileSync(join(PUBLIC, 'assets', 'ui', 'kit', 'register.json'), JSON.stringify({ fonts: { display: { file: 'fonts/face.ttf' } }, parts: { 'art.wide': { file: 'kit/wide.webp', asked_by: [FIRST] } } }));
   });
-  afterAll(() => rmSync(DIR, { recursive: true, force: true }));
+  afterAll(() => { if (DIR !== '') rmSync(DIR, { recursive: true, force: true }); });
 
   it('a build of one page: the page is written as the list\'s makers make it from the one entry, byte for byte', () => {
     const made = end(lay('one', ONE), ONE);

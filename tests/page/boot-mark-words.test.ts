@@ -9,12 +9,14 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { beyondOf, bootList, entryOf, faceOf, FIRST, firstOf, listInto, LIST_WORD } from '../../pipeline/art/boot-list.mjs';
 import { listOf } from '../../src/app/boot-mark';
 
-const DIR = mkdtempSync(join(tmpdir(), 'dusk-knight-boot-words-'));
-afterAll(() => rmSync(DIR, { recursive: true, force: true }));
+/** The test's own folder, made as `beforeAll` begins and not as the file is read (why: tests/world/sheets/tiles-words.test.ts, WORK). */
+let DIR = '';
+beforeAll(() => { DIR = mkdtempSync(join(tmpdir(), 'dusk-knight-boot-words-')); });
+afterAll(() => { if (DIR !== '') rmSync(DIR, { recursive: true, force: true }); });
 
 /** The kit's folder under the page's and its register in it, as the makers read them (boot-list.mjs `KIT`, `REGISTER`). */
 const KIT = 'assets/ui/';

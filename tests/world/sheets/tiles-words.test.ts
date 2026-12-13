@@ -10,13 +10,20 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { blank } from '../../../pipeline/art/lib/image.mjs';
 import { decodePng, encodePng } from '../../../pipeline/art/lib/png.mjs';
 import { ROOT, TILES, buildTiles, checkTiles, writeTiles } from '../../../pipeline/art/tiles.mjs';
 
-const WORK = mkdtempSync(join(tmpdir(), 'dusk-knight-tiles-words-'));
-afterAll(() => rmSync(WORK, { recursive: true, force: true }));
+/**
+ * The test's own folder. MADE AS `beforeAll` BEGINS, NOT AS THE FILE IS READ: where no clause of a file runs (a
+ * filter passes every one over) the runner runs no hook of the file, and a folder made as the file is read is
+ * left behind (MEASURED Dec 13, 2026 on this file under a filter no clause answers: one folder more in the
+ * temp folder after the ride; made here, none).
+ */
+let WORK = '';
+beforeAll(() => { WORK = mkdtempSync(join(tmpdir(), 'dusk-knight-tiles-words-')); });
+afterAll(() => { if (WORK !== '') rmSync(WORK, { recursive: true, force: true }); });
 const sha = (bytes: Uint8Array | string): string => createHash('sha256').update(bytes).digest('hex');
 
 type Img = { width: number; height: number; data: Uint8Array };

@@ -12,14 +12,14 @@
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { afterAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { ROOT, buildAll, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import { blank } from '../../../pipeline/art/lib/image.mjs';
 import { encodePng } from '../../../pipeline/art/lib/png.mjs';
 
-/** The time limit of every test of this file (the lead's rule of Dec 4, 1:22 AM MT: at least 60,000 ms for a test that reads a pack). */
+/** The time limit of every test of this file and of its making, now a hook's work (the lead's rule of Dec 4, 1:22 AM MT: at least 60,000 ms for a test that reads a pack). */
 const FILE_LIMIT_MS = 60_000;
-vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
 
 type Picture = { width: number; height: number; data: Uint8Array };
 type Packed = { key: string; img: Picture; wL: number; hL: number; ax: number; ay: number };
@@ -27,14 +27,17 @@ type Built = { frames: Packed[]; pxPerL: number };
 type Read = { part: Record<string, unknown> | null; faults: string[] };
 
 const CHANNELS = ['red', 'green', 'blue', 'alpha'];
-const root = realpathSync(mkdtempSync(join(tmpdir(), 'pack-refuses-target-')));
-afterAll(() => { rmSync(root, { recursive: true, force: true }); });
+/** The made root, made as `beforeAll` begins and not as the file is read (why: tiles-words.test.ts, WORK). */
+let root = '';
+afterAll(() => { if (root !== '') rmSync(root, { recursive: true, force: true }); });
 const put = (file: string, data: string | Uint8Array): void => { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, data); };
-put(join(root, 'config/showcase.json'), readFileSync(join(ROOT, 'config/showcase.json')));
-put(join(root, 'src/data/settings.json'), readFileSync(join(ROOT, 'src/data/settings.json')));
 
-/** What sharpest() answers: an object, the pixels for 1 L in it by the name pxPerL. */
-const ANSWER = sharpest(root) as { pxPerL: number };
+/**
+ * What sharpest() answers: an object, the pixels for 1 L in it by the name pxPerL. Asked of the game's own tree
+ * as the file is read, for the clauses' names hold it; the made root holds the game's two files byte for byte,
+ * and the first clause holds that it answers the same.
+ */
+const ANSWER = sharpest(ROOT) as { pxPerL: number };
 
 // the test's picture: W by H, painted whole
 const W = 40;
@@ -44,11 +47,18 @@ const painted = (): Uint8Array => {
   for (let p = 0; p < W * H; p++) img.data.set([200, 100, 50, 255], p * CHANNELS.length);
   return encodePng(img) as Uint8Array;
 };
-const SRC = join(root, 'assets-src');
+let SRC = '';
 const FOLDER = 'made-part';
-put(join(SRC, FOLDER, 'part.json'), JSON.stringify({ part: FOLDER, pack: 't', made: 'code', size: { px: ANSWER.pxPerL, L: 1, pick: 'the test\'s: one source pixel a packed pixel' }, alpha: 'asis', frames: [{ name: 'p', file: 'p.png' }] }));
-put(join(SRC, FOLDER, 'p.png'), painted());
-const read = readPart(join(SRC, FOLDER), root) as Read;
+let read: Read;
+beforeAll(() => {
+  root = realpathSync(mkdtempSync(join(tmpdir(), 'pack-refuses-target-')));
+  put(join(root, 'config/showcase.json'), readFileSync(join(ROOT, 'config/showcase.json')));
+  put(join(root, 'src/data/settings.json'), readFileSync(join(ROOT, 'src/data/settings.json')));
+  SRC = join(root, 'assets-src');
+  put(join(SRC, FOLDER, 'part.json'), JSON.stringify({ part: FOLDER, pack: 't', made: 'code', size: { px: ANSWER.pxPerL, L: 1, pick: 'the test\'s: one source pixel a packed pixel' }, alpha: 'asis', frames: [{ name: 'p', file: 'p.png' }] }));
+  put(join(SRC, FOLDER, 'p.png'), painted());
+  read = readPart(join(SRC, FOLDER), root) as Read;
+});
 const build = (target: unknown): Built => (buildPart as (part: unknown, target: unknown, root: string) => Built)(read.part, target, root);
 
 /** Every target that is no number above 0, each with the words the refusal says of it. */
@@ -69,6 +79,8 @@ describe('the target buildPart is handed', () => {
   it('the made part reads whole, and what sharpest() answers is an object that holds a number above 0', () => {
     expect(read.faults).toEqual([]);
     expect(read.part).not.toBeNull();
+    // the made root answers as the game's own tree does
+    expect(sharpest(root)).toEqual(ANSWER);
     expect(typeof ANSWER).toBe('object');
     expect(Number.isFinite(ANSWER.pxPerL)).toBe(true);
     expect(ANSWER.pxPerL).toBeGreaterThan(0);

@@ -9,14 +9,14 @@
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { afterAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { MAX_SIDE, ROOT, buildAll, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import { blank, cleanAlpha } from '../../../pipeline/art/lib/image.mjs';
 import { encodePng } from '../../../pipeline/art/lib/png.mjs';
 
-/** The time limit of every test of this file (the lead's rule of Dec 4, 1:22 AM MT: at least 60,000 ms for a test that reads a pack). */
+/** The time limit of every test of this file and of its making, now a hook's work (the lead's rule of Dec 4, 1:22 AM MT: at least 60,000 ms for a test that reads a pack). */
 const FILE_LIMIT_MS = 60_000;
-vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
 
 type Picture = { width: number; height: number; data: Uint8Array };
 type Packed = { key: string; img: Picture; wL: number; hL: number; ax: number; ay: number };
@@ -28,16 +28,22 @@ type PackJson = { sheets: Sheet[]; frames: Record<string, { sheet: number; w: nu
 const CHANNELS = ['red', 'green', 'blue', 'alpha'];
 const ALPHA = CHANNELS.indexOf('alpha');
 const FULL = 255;
-const root = realpathSync(mkdtempSync(join(tmpdir(), 'build-part-')));
-afterAll(() => { rmSync(root, { recursive: true, force: true }); });
+/** The made root, made as `beforeAll` begins and not as the file is read (why: tiles-words.test.ts, WORK). */
+let root = '';
+afterAll(() => { if (root !== '') rmSync(root, { recursive: true, force: true }); });
 const put = (file: string, data: string | Uint8Array): void => { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, data); };
-put(join(root, 'config/showcase.json'), readFileSync(join(ROOT, 'config/showcase.json')));
-put(join(root, 'src/data/settings.json'), readFileSync(join(ROOT, 'src/data/settings.json')));
 
-/** The pixels for 1 L the pack cuts at: every made part holds as many, so a frame is packed pixel for pixel. */
-const TARGET = (sharpest(root) as { pxPerL: number }).pxPerL;
-const SIZE = { px: TARGET, L: 1, pick: 'the test\'s: one source pixel a packed pixel' };
-const SRC = join(root, 'assets-src');
+/** The pixels for 1 L the pack cuts at: every made part holds as many, so a frame is packed pixel for pixel. Read from the made root, once it is made. */
+let TARGET = Number.NaN;
+const size = (): { px: number; L: number; pick: string } => ({ px: TARGET, L: 1, pick: 'the test\'s: one source pixel a packed pixel' });
+let SRC = '';
+beforeAll(() => {
+  root = realpathSync(mkdtempSync(join(tmpdir(), 'build-part-')));
+  put(join(root, 'config/showcase.json'), readFileSync(join(ROOT, 'config/showcase.json')));
+  put(join(root, 'src/data/settings.json'), readFileSync(join(ROOT, 'src/data/settings.json')));
+  TARGET = (sharpest(root) as { pxPerL: number }).pxPerL;
+  SRC = join(root, 'assets-src');
+});
 const PACK = 't';
 
 // the test's own colour and its own alpha, between the two ends of the cleaning
@@ -53,7 +59,7 @@ const png = (img: Picture): Uint8Array => encodePng(img) as Uint8Array;
 const alphas = (img: Picture): number[] => Array.from({ length: img.width * img.height }, (_, p) => img.data[p * CHANNELS.length + ALPHA]!);
 const colours = (img: Picture): number[][] => Array.from({ length: img.width * img.height }, (_, p) => [...img.data.slice(p * CHANNELS.length, p * CHANNELS.length + ALPHA)]);
 const part = (folder: string, manifest: Record<string, unknown>): Read => {
-  put(join(SRC, folder, 'part.json'), JSON.stringify({ part: folder, pack: PACK, size: SIZE, ...manifest }));
+  put(join(SRC, folder, 'part.json'), JSON.stringify({ part: folder, pack: PACK, size: size(), ...manifest }));
   return readPart(join(SRC, folder), root) as Read;
 };
 const build = (read: Read, target: number = TARGET): Built => (buildPart as (part: unknown, target: number, root: string) => Built)(read.part, target, root);
@@ -61,35 +67,51 @@ const build = (read: Read, target: number = TARGET): Built => (buildPart as (par
 // A PART THAT SAYS NOTHING OF ITS ALPHA (it is cleaned) and one that says "asis": one frame, painted whole, faint
 const W = 40;
 const H = 30;
-put(join(SRC, 'faint-clean', 'p.png'), png(picture(W, H, [[0, 0, W, H]], FAINT)));
-put(join(SRC, 'faint-asis', 'p.png'), png(picture(W, H, [[0, 0, W, H]], FAINT)));
-const faintClean = part('faint-clean', { made: 'code', frames: [{ name: 'p', file: 'p.png' }] });
-const faintAsis = part('faint-asis', { made: 'code', alpha: 'asis', frames: [{ name: 'p', file: 'p.png' }] });
+let faintClean: Read;
+let faintAsis: Read;
+beforeAll(() => {
+  put(join(SRC, 'faint-clean', 'p.png'), png(picture(W, H, [[0, 0, W, H]], FAINT)));
+  put(join(SRC, 'faint-asis', 'p.png'), png(picture(W, H, [[0, 0, W, H]], FAINT)));
+  faintClean = part('faint-clean', { made: 'code', frames: [{ name: 'p', file: 'p.png' }] });
+  faintAsis = part('faint-asis', { made: 'code', alpha: 'asis', frames: [{ name: 'p', file: 'p.png' }] });
+});
 /** What the cleaning makes of the faint alpha, by the packer's own cleaning of one pixel. */
 const CLEANED = (cleanAlpha(picture(1, 1, [[0, 0, 1, 1]], FAINT)) as Picture).data[ALPHA]!;
 
 // AN OPAQUE FRAME, alone, of a part that cleans: its file is as faint
-put(join(SRC, 'opaque-part', 'tile.png'), png(picture(W, H, [[0, 0, W, H]], FAINT)));
-const opaque = part('opaque-part', { made: 'code', frames: [{ name: 'tile', file: 'tile.png', alone: true, opaque: true }] });
+let opaque: Read;
+beforeAll(() => {
+  put(join(SRC, 'opaque-part', 'tile.png'), png(picture(W, H, [[0, 0, W, H]], FAINT)));
+  opaque = part('opaque-part', { made: 'code', frames: [{ name: 'tile', file: 'tile.png', alone: true, opaque: true }] });
+});
 
 // A SHEET OF CELLS, two columns by two rows, the same box in every cell, the anchor a point of the cell
 const CELL = 20;
 const BOX: [number, number, number, number] = [5, 4, 15, 12];
 const GRID = { cols: 2, rows: 2 };
 const cells = Array.from({ length: GRID.cols * GRID.rows }, (_, i) => [i % GRID.cols, Math.floor(i / GRID.cols)] as const);
-put(join(SRC, 'sheet-part', 'turn.png'), png(picture(GRID.cols * CELL, GRID.rows * CELL, cells.map(([cx, cy]) => [BOX[0] + cx * CELL, BOX[1] + cy * CELL, BOX[2] + cx * CELL, BOX[3] + cy * CELL]), FULL)));
 // the anchor: the middle of the box, in the pixels of a cell
 const ANCHOR = [(BOX[0] + BOX[2]) / 2, (BOX[1] + BOX[3]) / 2];
-const sheet = part('sheet-part', { made: 'code', alpha: 'asis', anchor: ANCHOR, frames: [{ name: 'turn', sheet: 'turn.png', grid: `${GRID.cols}x${GRID.rows}` }] });
+let sheet: Read;
+beforeAll(() => {
+  put(join(SRC, 'sheet-part', 'turn.png'), png(picture(GRID.cols * CELL, GRID.rows * CELL, cells.map(([cx, cy]) => [BOX[0] + cx * CELL, BOX[1] + cy * CELL, BOX[2] + cx * CELL, BOX[3] + cy * CELL]), FULL)));
+  sheet = part('sheet-part', { made: 'code', alpha: 'asis', anchor: ANCHOR, frames: [{ name: 'turn', sheet: 'turn.png', grid: `${GRID.cols}x${GRID.rows}` }] });
+});
 
 // A FRAME ALONE OF THE PACKER'S SIDE: as high as a sheet may be and a pixel wide, and as wide and a pixel high
-put(join(SRC, 'side-part', 'high.png'), png(picture(1, MAX_SIDE as number, [[0, 0, 1, MAX_SIDE as number]], FULL)));
-put(join(SRC, 'side-part', 'wide.png'), png(picture(MAX_SIDE as number, 1, [[0, 0, MAX_SIDE as number, 1]], FULL)));
-const side = part('side-part', { made: 'code', frames: [{ name: 'high', file: 'high.png', alone: true, opaque: true }, { name: 'wide', file: 'wide.png', alone: true, opaque: true }] });
+let side: Read;
+beforeAll(() => {
+  put(join(SRC, 'side-part', 'high.png'), png(picture(1, MAX_SIDE as number, [[0, 0, 1, MAX_SIDE as number]], FULL)));
+  put(join(SRC, 'side-part', 'wide.png'), png(picture(MAX_SIDE as number, 1, [[0, 0, MAX_SIDE as number, 1]], FULL)));
+  side = part('side-part', { made: 'code', frames: [{ name: 'high', file: 'high.png', alone: true, opaque: true }, { name: 'wide', file: 'wide.png', alone: true, opaque: true }] });
+});
 
 // A PART WITH REFERENCES, its frames and their references written against the order of their names
-for (const file of ['z.png', 'a.png', 'original/z-take.png', 'original/a-take.png']) put(join(SRC, 'ref-part', file), png(picture(W, H, [[0, 0, W, H]], FULL)));
-const refs = part('ref-part', { frames: [{ name: 'z', file: 'z.png', from: 'original/z-take.png' }, { name: 'a', file: 'a.png', from: 'original/a-take.png' }] });
+let refs: Read;
+beforeAll(() => {
+  for (const file of ['z.png', 'a.png', 'original/z-take.png', 'original/a-take.png']) put(join(SRC, 'ref-part', file), png(picture(W, H, [[0, 0, W, H]], FULL)));
+  refs = part('ref-part', { frames: [{ name: 'z', file: 'z.png', from: 'original/z-take.png' }, { name: 'a', file: 'a.png', from: 'original/a-take.png' }] });
+});
 
 describe('the frames of one part', () => {
   it('the made parts read whole', () => {
@@ -145,7 +167,9 @@ describe('the frames of one part', () => {
 });
 
 describe('the pack of the made parts', () => {
-  const built = buildAll({ src: SRC, format: 'png', root }) as { faults: string[]; packs: Map<string, { files: Map<string, Uint8Array>; json: PackJson }> };
+  /** The pack of the made parts, built as the hook runs: the parts are made by the hooks above. */
+  let built: { faults: string[]; packs: Map<string, { files: Map<string, Uint8Array>; json: PackJson }> };
+  beforeAll(() => { built = buildAll({ src: SRC, format: 'png', root }) as { faults: string[]; packs: Map<string, { files: Map<string, Uint8Array>; json: PackJson }> }; });
 
   it('builds with no fault; a frame alone of the packer\'s side, by its height or by its width, is a sheet of its own', () => {
     expect(built.faults).toEqual([]);

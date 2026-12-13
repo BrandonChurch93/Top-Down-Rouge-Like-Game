@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { MAX_SIDE, PLAN_SIDE, ROOT, SHARED_ALWAYS, SHARED_GROUPS, closeView, cutOf, sharedGroupsOf, sharpest, startOf } from '../../../pipeline/art/pack.mjs';
 
 type Sharp = { name: string; pxPerL: number; windows: Record<string, number> };
@@ -204,12 +204,17 @@ describe('the table of the shared pack\'s groups, as it is read', () => {
 describe('a number the packer reads by name as it starts (the sheets\' two sides)', () => {
   // The packer reads its numbers from ITS OWN tree as it is loaded, so the clause loads a copy of it: the packer's
   // scripts and the three files of the picture ledger they read from, in a tree of the test's with the game's data.
-  const copy = realpathSync(mkdtempSync(join(tmpdir(), 'pack-named-')));
-  made.push(copy);
-  for (const file of ['pack.mjs', 'items.mjs', 'pictures.mjs']) cpSync(join(ROOT, 'pipeline/art', file), join(copy, 'pipeline/art', file), { recursive: true });
-  cpSync(join(ROOT, 'pipeline/art/lib'), join(copy, 'pipeline/art/lib'), { recursive: true });
-  for (const file of readdirSync(join(ROOT, 'src/app/doorways'))) if (file.endsWith('.mjs')) cpSync(join(ROOT, 'src/app/doorways', file), join(copy, 'src/app/doorways', file), { recursive: true });
-  const SETTINGS = join(copy, 'src/data/settings.json');
+  // the copy is made as the hook begins and not as the file is read (why: tiles-words.test.ts, WORK)
+  let copy = '';
+  let SETTINGS = '';
+  beforeAll(() => {
+    copy = realpathSync(mkdtempSync(join(tmpdir(), 'pack-named-')));
+    made.push(copy);
+    for (const file of ['pack.mjs', 'items.mjs', 'pictures.mjs']) cpSync(join(ROOT, 'pipeline/art', file), join(copy, 'pipeline/art', file), { recursive: true });
+    cpSync(join(ROOT, 'pipeline/art/lib'), join(copy, 'pipeline/art/lib'), { recursive: true });
+    for (const file of readdirSync(join(ROOT, 'src/app/doorways'))) if (file.endsWith('.mjs')) cpSync(join(ROOT, 'src/app/doorways', file), join(copy, 'src/app/doorways', file), { recursive: true });
+    SETTINGS = join(copy, 'src/data/settings.json');
+  });
   const game = JSON.parse(readFileSync(join(ROOT, 'src/data/settings.json'), 'utf8')) as Record<string, Record<string, unknown>>;
   /** Load the copy with the data changed: what it says of its two sides, or the word it stops on. */
   const loaded = (change: (s: Record<string, Record<string, unknown> | undefined>) => void): { status: number | null; out: string; err: string } => {

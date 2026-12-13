@@ -7,15 +7,15 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { afterAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { MAX_SIDE, PACKER, PAD, ROOT, buildAll, checkAll, sharpest, writeAll } from '../../../pipeline/art/pack.mjs';
 import { blank } from '../../../pipeline/art/lib/image.mjs';
 import { encodePng } from '../../../pipeline/art/lib/png.mjs';
 import { webpEncoder } from '../../../pipeline/art/lib/webp.mjs';
 
-/** The time limit of every test of this file (the lead's rule of Dec 4, 1:22 AM MT: at least 60,000 ms for a test that reads a pack). */
+/** The time limit of every test of this file and of its making, now a hook's work (the lead's rule of Dec 4, 1:22 AM MT: at least 60,000 ms for a test that reads a pack). */
 const FILE_LIMIT_MS = 60_000;
-vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+vi.setConfig({ testTimeout: FILE_LIMIT_MS, hookTimeout: FILE_LIMIT_MS });
 
 type Sheet = { file: string; width: number; height: number; bytes: number; sha256: string; lossy?: number; repeat?: unknown; group?: string };
 type Frame = { sheet: number; x: number; y: number; w: number; h: number; wL: number; hL: number; ax: number; ay: number; lies?: string; top?: number[] };
@@ -24,13 +24,18 @@ type Built = { packs: Map<string, { files: Map<string, Uint8Array>; json: PackJs
 type Box = [number, number, number, number];
 type Part = [name: string, manifest: Record<string, unknown>, files: Record<string, string | Uint8Array>];
 
-const root = realpathSync(mkdtempSync(join(tmpdir(), 'build-words-')));
-afterAll(() => { rmSync(root, { recursive: true, force: true }); });
+/** The made root, made as `beforeAll` begins and not as the file is read (why: tiles-words.test.ts, WORK). */
+let root = '';
+afterAll(() => { if (root !== '') rmSync(root, { recursive: true, force: true }); });
 const put = (file: string, data: string | Uint8Array): void => { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, data); };
-put(join(root, 'config/showcase.json'), readFileSync(join(ROOT, 'config/showcase.json')));
-put(join(root, 'src/data/settings.json'), readFileSync(join(ROOT, 'src/data/settings.json')));
-/** One source pixel a packed pixel: the part's px a L is the pack's own. */
-const PX_PER_L = (sharpest(root) as { pxPerL: number }).pxPerL;
+/** One source pixel a packed pixel: the part's px a L is the pack's own. Read from the made root, once it is made. */
+let PX_PER_L = Number.NaN;
+beforeAll(() => {
+  root = realpathSync(mkdtempSync(join(tmpdir(), 'build-words-')));
+  put(join(root, 'config/showcase.json'), readFileSync(join(ROOT, 'config/showcase.json')));
+  put(join(root, 'src/data/settings.json'), readFileSync(join(ROOT, 'src/data/settings.json')));
+  PX_PER_L = (sharpest(root) as { pxPerL: number }).pxPerL;
+});
 
 /** A picture of the test's: clear, with the boxes painted whole. */
 const pic = (width: number, height: number, boxes: Box[] = []): Uint8Array => {
