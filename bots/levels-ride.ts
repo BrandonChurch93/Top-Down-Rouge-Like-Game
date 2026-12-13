@@ -361,13 +361,15 @@ export interface LevelRide {
   /** The most bodies on screen (within the view, by their radius) at the end of any call of step(). */
   mostOnScreen: number;
   /**
-   * The most enemies alive beside each cap: `ordinary` at a step's end with no body of an event alive, `event`
-   * at one with such a body alive. Null for a kind the ride never saw.
+   * The most enemies alive beside each cap, at the end of a step judged under that cap (`capKindAt`): `event`
+   * at a step with a body of an event alive and at one with what an event left standing over the ordinary
+   * cap, `ordinary` at every other. Null for a kind the ride never saw.
    * PICK (kit/07-QUALITY-BAR.md, M6, "the count of enemies alive never passes the cap ..., ordinary or event";
    * game-plan/BALANCE.md l.297 names "Cap during an event" and no state tells an event is on): every enemy
    * alive is counted, whoever owns it, and an event is on while a body of the form `event` lives. The
    * director's own count stands beside it in `mostDirector`, and the director's count is the one judged
-   * (`capHolds`, the manager's BUILD-41B, 2 (b)).
+   * (`capHolds`, the manager's BUILD-41B, 2 (b)). Which cap a step with no such body alive is judged under
+   * is the lead's ruling mp236, at `capKindAt`.
    */
   most: Record<CapKind, number | null>;
   /**
@@ -488,7 +490,7 @@ export interface AliveCount extends Beside {
   alive: number;
   /** The director's count: the bodies of owner `enemies` that are no part. `alive` is this and the two of Beside. */
   director: number;
-  /** The cap the state stands under: the event's while a body of the form `event` lives. */
+  /** The event's while a body of the form `event` lives, the ordinary else. The cap a step is judged under is `capKindAt`'s. */
   kind: CapKind;
   /** The bodies within the view, by their radius. */
   onScreen: number;
@@ -511,6 +513,87 @@ export function aliveCount(state: State): AliveCount {
   return out;
 }
 
+/** What a ride keeps from step to step to say which cap a step is judged under (`capKindAt`). */
+export interface CapWatch {
+  /** The ids of the director's bodies seen alive at the end of a step. */
+  seen: Set<number>;
+  /** True when a body of an event was alive at the end of the step before. */
+  eventBefore: boolean;
+  /** The births promised at the end of the step before, when that step read them. */
+  promised: number;
+  /** Of them, those that stood promised while a body of an event was alive and are not yet born. */
+  owed: number;
+  /** True while what stands over the ordinary cap is what an event left, with the births promised beside it. */
+  left: boolean;
+}
+export const capWatch = (): CapWatch => ({ seen: new Set(), eventBefore: false, promised: 0, owed: 0, left: false });
+
+/**
+ * The cap the step that ended in `state` is judged under. Call it once at the end of every step, in order:
+ * it keeps in `watch` what the next step is judged by. `promisedBirths` is the contract's word for the births
+ * the casters have told and not yet laid (src/sim/contract/modules.ts, EnemiesModule.promisedBirths); it is
+ * asked only while a body of an event is alive and while a birth promised beside one is still owed.
+ *
+ * PICK (the lead's ruling mp236 of Dec 12, 2026, 11:26 PM MT, logged as his own pick, where the plan gives no
+ * line for the bodies that stand over the ordinary cap when an event's last body has died: game-plan/BALANCE.md
+ * l.295 to l.301 and l.309, game-plan/ENEMIES-behaviours.md l.340; kit/07-QUALITY-BAR.md, M6): "AS BUILT
+ * STANDS. (a) No body is taken off the field at the end of an event; the count falls by the knight's kills
+ * alone. (b) With no event body alive nothing new is laid over the ordinary cap: no arrival of the director
+ * and no child of a cast, save a birth promised under a shown warning while the event stood ... (c) The count
+ * never passes the event's cap." So, on the director's count:
+ *   - a body of an event alive: the event's cap;
+ *   - none alive and the count within the ordinary cap: the ordinary cap;
+ *   - none alive and the count over the ordinary cap: the event's cap while it is what an event left, with
+ *     the births promised beside it, for (a) lets it stand and (c) still binds it; but the ORDINARY cap, and
+ *     so a FAIL of it, from a step that laid a new body over the ordinary cap that no promise covers (b), and
+ *     on until the count is within the ordinary cap again. A count over the ordinary cap that no event left
+ *     is judged under the ordinary cap, as before.
+ * The readings of this file's own, each the easiest to undo:
+ *   - a body is new at the step its id is first seen alive at;
+ *   - a promise covers a new body that names a parent, one for each birth by which the promised count fell at
+ *     that step, and no more than stood promised at the last step with a body of an event alive. The word
+ *     gives a count and no caster: a promise that leaves with its dead caster at the very step another cast's
+ *     unpromised child is laid over the cap would cover that child. No ride has shown it;
+ *   - the step at which the event's last body died is judged with the event: what was laid at that step was
+ *     laid on a tick the event stood at the start of, and a step's end cannot tell the order within it.
+ * To undo: return `now.kind`, the reading before (a step with no body of an event alive under the ordinary cap).
+ */
+export function capKindAt(state: State, now: AliveCount, watch: CapWatch, promisedBirths: (state: State) => number): CapKind {
+  let fresh = 0;
+  let children = 0;
+  for (const e of state.enemies) {
+    if (e.gone || e.owner === BOSS_OWNER || e.form === PART_FORM || watch.seen.has(e.id)) continue;
+    watch.seen.add(e.id);
+    fresh++;
+    if (e.parent !== undefined) children++;
+  }
+  const eventBefore = watch.eventBefore;
+  watch.eventBefore = now.kind === 'event';
+  if (now.kind === 'event') {
+    watch.promised = promisedBirths(state);
+    watch.owed = watch.promised;
+    watch.left = true;
+    return 'event';
+  }
+  // No body of an event is alive. The births promised beside one that came at this step, if any is still owed.
+  let covered = 0;
+  if (watch.owed > 0) {
+    const promised = promisedBirths(state);
+    covered = Math.min(children, Math.max(0, watch.promised - promised), watch.owed);
+    watch.owed = Math.min(watch.owed - covered, promised);
+    watch.promised = promised;
+  }
+  const over = now.director - state.meta.capRow.ordinary;
+  if (over <= 0) {
+    watch.left = false;
+    return 'ordinary';
+  }
+  if (eventBefore) return 'event';
+  if (Math.min(fresh, over) > covered) watch.left = false;
+  else if (covered > 0) watch.left = true;
+  return watch.left ? 'event' : 'ordinary';
+}
+
 /**
  * Ride one level in one window on one seed: the ride of a level with or without a cell of the model. It
  * never throws: what the rules, the rider or the start throw is kept in `thrown`.
@@ -531,8 +614,12 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
     // starts with it as the level's loan, so the first hand offers it by the rules' own guarantee and he takes it
     // there (Mind.holds). To undo: no loan, and the weapon in RunStart.poolUnlocks; then a later hand gives it.
     const start: RunStart = { ...riderStartOfLand(planRiderOf(setup.rider), { level, view: barView.start, modelWay: false, data }, setup.read ?? noRead), ...(kept ? { keptAlive: true } : {}), ...(holds !== undefined ? { loan: holds } : {}) };
-    const made = sim.createSim(structuredClone(start), seed, window.capRow, sim.buildModules(), { data, buildCommit: setup.buildCommit ?? '' });
+    const modules = sim.buildModules();
+    const made = sim.createSim(structuredClone(start), seed, window.capRow, modules, { data, buildCommit: setup.buildCommit ?? '' });
     run = made;
+    // The cap each step is judged under (capKindAt): absent, the word of the promised births is 0, as the contract says.
+    const watch = capWatch();
+    const promisedBirths = (state: State): number => modules.enemies.promisedBirths?.(state) ?? 0;
     const heard = setup.cues?.open(start);
     const count = (cues: readonly string[]) => {
       for (const cue of cues) ride.cues[cue] = (ride.cues[cue] ?? 0) + 1;
@@ -593,6 +680,7 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
           }
         }
         const now = aliveCount(state);
+        const kind = capKindAt(state, now, watch, promisedBirths);
         const beside: Beside = { ofBoss: now.ofBoss, parts: now.parts };
         if (now.alive > ride.mostAlive) {
           ride.mostAlive = now.alive;
@@ -600,11 +688,11 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
           ride.mostAliveBeside = beside;
         }
         if (now.onScreen > ride.mostOnScreen) ride.mostOnScreen = now.onScreen;
-        if (now.alive > (ride.most[now.kind] ?? -1)) {
-          ride.most[now.kind] = now.alive;
-          ride.beside[now.kind] = beside;
+        if (now.alive > (ride.most[kind] ?? -1)) {
+          ride.most[kind] = now.alive;
+          ride.beside[kind] = beside;
         }
-        if (now.director > (ride.mostDirector[now.kind] ?? -1)) ride.mostDirector[now.kind] = now.director;
+        if (now.director > (ride.mostDirector[kind] ?? -1)) ride.mostDirector[kind] = now.director;
         return out;
       },
       replay: () => made.replay(),
@@ -1028,7 +1116,7 @@ export function printLevels(input: LevelsTableInput): string {
   }
   out.push(
     '',
-    "By cap row, each cap beside the two highest counts under it (ordinary: at a step with no body of an event alive; event: at a step with one alive). Every body alive is the kit's letter (kit/07-QUALITY-BAR.md, M6); the director's count is the bodies of owner `enemies` that are no part, the count the director stops its arrivals by. The director's count is the one judged (the manager's BUILD-41B, 2 (b)): within its cap it holds, over it is a FAIL; every body alive is printed beside it and judged by no line:",
+    "By cap row, each cap beside the two highest counts under it (event: at a step with a body of an event alive, and at one with none alive while what the event left still stands over the ordinary cap, for no body is taken off the field at an event's end; ordinary: at every other step, and at one that laid a new body over the ordinary cap with no body of an event alive, but for a birth a cast had promised beside one: the lead's ruling mp236). Every body alive is the kit's letter (kit/07-QUALITY-BAR.md, M6); the director's count is the bodies of owner `enemies` that are no part, the count the director stops its arrivals by. The director's count is the one judged (the manager's BUILD-41B, 2 (b)): within its cap it holds, over it is a FAIL; every body alive is printed beside it and judged by no line:",
     '',
   );
   const lineHeads = ['Cap row', 'Cap', 'Its number', 'Every body alive, highest', 'On level, window', 'Of them of owner boss', "The director's count, highest", 'On level, window', 'Holds'];
