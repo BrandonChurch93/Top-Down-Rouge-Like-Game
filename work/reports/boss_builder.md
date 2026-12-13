@@ -1,5 +1,80 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 215: NO MOVER BY ITSELF (ONE TEST FILE AND THIS RECORD; NO LINE OF THE RULES). ROW O3554: THE TEETH NOT SHOWN OF J 211 AND J 214, EACH SHOWN RED BY A CONTROL OF ONE LINE; THE KEEPER'S FIVE ROWS LIE BUILT
+
+WRITTEN 2:05 AM MT, Dec 13, 2026 (clock read 2:05:59 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
+a859971d9a08aad56ed3baf2edf63d83507c8164 (J 214, at origin since 1:55:52 AM, read back). The head is a MOVER by
+J 214 and the rows under it. NOT over 48c727d8190b75617725200e34f229c76987478a.
+
+### Two things of J 214 named by floor reader 9 (1:55:35 AM), set right here
+
+- (b) tests/sim/boss/barrier-sides-six-signatures.test.ts names `sinkholeOwn` and was NOT RUN for J 214. MEASURED
+  on a859971d's tree after the push (sides-214-1, ended 1:56:07 AM): 4 passed of 4, exit 0.
+- (c) J 214 gives no hours of its rides. By the logs' own stamps (MT): day-green-1 1:48:19 AM; tsc-214-1 1:48:55;
+  c1 1:49:08; c2 1:49:20; c3 1:49:40; breaker-la3.test.ts 1:50:42; bellside-sinkhole-can-do.test.ts 1:51:04;
+  barrier-id-real-field.test.ts 1:51:30; c4 1:51:43; skips-214-1 1:52:00. The three files and c4 rode after
+  floor reader 9's GO of 1:50:33 AM; the commit is stamped 1:52:26 AM.
+
+### The keeper's rows of 1:58 AM: all five BUILT under a859971d (told him 2:00 AM, one line a row)
+
+Each sha READ an ancestor of a859971d (`git merge-base --is-ancestor`, exit 0). Each ride MEASURED on a859971d's
+tree, the file alone, between 1:59 AM and 2:00 AM:
+
+- O3143: b9c557db2c5457ec0b56cbf82556784733f450e7. tests/sim/boss/helpers-inside.test.ts 3 of 3.
+- O3298: 9b492a15e72babbe6b051523a25108e92bea7931. tests/data/sound-triggers.test.ts 41 of 41.
+- O3219: 9076a2449d54377cb56765e58c54f7a5cbcb5e8d. tests/sim/boss/giant-lane-front.test.ts 25 of 25.
+- O3059: 7685c1d71091a22b64ea4f9a74d11b4f47ada496, joined by 11616fc6f8f0cc0f63d176ef4698f9083954026a.
+  tests/sim/boss/middle-boss-shower-run-end.test.ts 6 of 6.
+- O3293: d180f96d84937a080d793a753d88d79f1e6ccb78. The same ride as O3298.
+
+UNKNOWN on this seat: whether any lies under 48c727d8 (not in my store; nothing fetched).
+
+### ROW O3554 (the keeper, 1:58 AM: "The teeth not shown of J 211 and J 214 are ROW O3554 from now, yours")
+
+THE TEST (tests/sim/boss/sinkhole-two-disks.test.ts, mine; 19 lines in, 10 out; 289 lines). No clause added, none
+taken out, 42 tests as before. Where a clause asks two things one after the other, the later ones are now asked
+with `expect.soft`, so each is asked whether or not the one before it held and a fault shows at every line it
+breaks. The killing hit is one helper, `slain`, for both death clauses.
+
+MEASURED on this commit's tree (soft-1; the file alone, niced, --fsModuleCache=false): 42 passed of 42, exit 0.
+Type check alone (tsc-215-1): exit 0. `node tools/skips.mjs --check` (skips-215-1): PASS, exit 0.
+
+CONTROLS, 2:02 AM to 2:04 AM, each ONE line turned, in no commit, the file laid back and its sum read back
+(test 755eed4fdeb0998645058036b441784b, src 8ad4533701a2abb61dfae476f77393be). Each red AS LOOKED FOR:
+
+- k1, the test's Rise again rests no time (the turn of J 211's d3): 8 failed of 42. "from disk 1 to disk 2:
+  expected 158 to be greater than 240" beside "the most disks after any one tick: expected 2 to be 1". SHOWN:
+  J 211's "the next is laid after the life of the one before".
+- k2, `over` does not lower the last disk: 4 failed of 42, the death clauses of both groups and both forms. "on
+  the step after the death step: expected [ { id: -2, class: 'barrier', …(8) } ] to deeply equal []" beside "on
+  the death step". SHOWN: "on the step after the death step" of J 211 and of J 214, as an expect.
+- k3, `recovering` lowers the LAST disk from the tick after the strike: 2 failed of 42, clause 2 of both forms. "on
+  the earlier disk's last tick: expected [] to deeply equal [ 1302 ]" beside "before the earlier disk's end".
+  SHOWN: "on the earlier disk's last tick".
+- k4, `struck` lays no disk: 42 failed of 42, 10.56 s. "the disks this ride laid: expected 0 to be greater than
+  or equal to 2" and "in the disk for ... parts: expected +0 to be 2". SHOWN: that the ride laid two disks.
+- k5, the test's hit is half the health and not twice: 4 failed of 42, the death clauses. "the hit killed:
+  expected false to be true". SHOWN: that the hit killed.
+- k6, the test reads the two ends the wrong way round: 2 failed of 42, clause 2. "expected 1025 to be greater
+  than 1302". SHOWN: that the later disk ends after the earlier. A guard of the test's own reading: no turn of
+  the rules reaches it, so a turn of the test showed it.
+
+### STILL NOT SHOWN, by name
+
+- "on the step after the death step" BY ITSELF, with the death step green. In k2 it is red beside the death
+  step, by the same cause. I know no one line of the frame that leaves the death step clean and the next foul.
+
+### A THING SEEN IN k3, named, not built
+
+With the last disk lowered one tick after it was laid, the FIRST group stayed green: it reads each disk's end
+from the field's `until` at the laying and does not watch the disk stand. That a disk stands its whole life
+(LA3-blighted-mire.md l.33) is not asked by this file for the last disk. tests/sim/boss/breaker-la3.test.ts
+l.132 has a clause by that title; whether it watches every tick is NOT READ.
+
+### NOT RUN
+
+Every file but those named; the whole list; no build; no stored ride replayed.
+
 ## J 214: MOVER BY THE RULE (A FILE UNDER src/sim THAT A STORED RIDE MAY WALK; THE LEAD'S bb120 (2)). THE CURE OF THE SINKHOLE'S ONE ID: THE FRAME KEEPS THE ID OF EVERY DISK THAT STILL STANDS, AND THE DEATH CLEARS THEM ALL
 
 WRITTEN 1:52 AM MT, Dec 13, 2026 (clock read 1:52:00 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over

@@ -43,6 +43,10 @@
 // is laid, and the field holds no barrier on the death step nor on the step after it (l.161); and where it
 // lives on, the earlier disk stands to its own end and no longer, and the later one after it (LA3 l.33).
 //
+// EACH BY ITSELF (the keeper's row O3554: the expects that had not been shown red). Where a clause asks two
+// things one after the other, each is asked whether or not the one before it held (`expect.soft`), so that a
+// fault shows at every line it breaks and not at the first alone.
+//
 // NOT ASKED: every other way of riding (a knight has more than these); the real field (the fixture's is the
 // stub's, held beside the real one by tests/sim/integration/stub-beside-real.test.ts); the real loop.
 // Every number of the game is read by name; the sizes of the rides are the test's.
@@ -180,6 +184,11 @@ function ride(f: BossFixture, stay: number, rises: boolean, count: number): Ride
   return r;
 }
 
+/** The Colossus hit for more than the health it has: true when that hit killed it. */
+function slain(f: BossFixture): boolean {
+  return hit(f, bossBody(f).hp * SECOND).killed;
+}
+
 /**
  * The fixture's data with the disk's life the test's own, LONGER times the data's: a condition the test lays
  * (the lead's bb119 (2) of Dec 13, 2026, 1:41 AM MT: "the life of the disk doubled, as a value the test lays").
@@ -207,9 +216,9 @@ describe('Bellside Sinkhole, ENEMIES-bosses.md l.161: can two disks stand at onc
           expect(r.laid.length, 'the disks this ride laid').toBeGreaterThanOrEqual(SECOND);
           r.laid.forEach((t, i) => expect(r.ends[i]! - t, `disk ${i + 1}: its life`).toBe(life(f)));
           // CANNOT HAPPEN AS BUILT, on these rides: one disk at most on every tick ...
-          expect(r.most, 'the most disks after any one tick').toBe(1);
+          expect.soft(r.most, 'the most disks after any one tick').toBe(1);
           // ... and the next is laid after the end of the one before it, so no earlier disk stands as the next is laid.
-          gaps.forEach((g, i) => expect(g, `from disk ${i + 1} to disk ${i + SECOND}`).toBeGreaterThan(life(f)));
+          gaps.forEach((g, i) => expect.soft(g, `from disk ${i + 1} to disk ${i + SECOND}`).toBeGreaterThan(life(f)));
         });
       }
     }
@@ -224,10 +233,10 @@ describe('Bellside Sinkhole, ENEMIES-bosses.md l.161: can two disks stand at onc
           const r = ride(f, stay, rises, SECOND);
           expect(r.laid.length, what).toBe(SECOND);
           expect(disks(f).length, `${what}: the second disk stands`).toBe(1);
-          expect(hit(f, bossBody(f).hp * SECOND).killed, what).toBe(true);
-          expect(barriers(f), `${what}: on the death step`).toEqual([]);
+          expect(slain(f), `${what}: the hit killed`).toBe(true);
+          expect.soft(barriers(f), `${what}: on the death step`).toEqual([]);
           tick(f);
-          expect(barriers(f), `${what}: on the step after the death step`).toEqual([]);
+          expect.soft(barriers(f), `${what}: on the step after the death step`).toEqual([]);
         }
       }
     });
@@ -245,10 +254,10 @@ describe('Bellside Sinkhole, ENEMIES-bosses.md l.161, the day two disks can stan
         const r = ride(f, stay, true, SECOND);
         expect(r.laid.length, what).toBe(SECOND);
         if (disks(f).length === SECOND) two += 1;
-        expect(hit(f, bossBody(f).hp * SECOND).killed, what).toBe(true);
-        expect(barriers(f), `${what}: on the death step`).toEqual([]);
+        expect(slain(f), `${what}: the hit killed`).toBe(true);
+        expect.soft(barriers(f), `${what}: on the death step`).toEqual([]);
         tick(f);
-        expect(barriers(f), `${what}: on the step after the death step`).toEqual([]);
+        expect.soft(barriers(f), `${what}: on the step after the death step`).toEqual([]);
       }
       // The clause asked: in one of its rides at least, two disks stood as the Colossus died.
       expect(two, 'the rides in which two disks stood at the death').toBeGreaterThan(0);
@@ -269,10 +278,10 @@ describe('Bellside Sinkhole, ENEMIES-bosses.md l.161, the day two disks can stan
         // To the earlier disk's end both stand; from it on, the later alone.
         while (f.state.clock.tick < first - 1) {
           tick(f);
-          expect(disks(f).length, `${what}: tick ${f.state.clock.tick}, before the earlier disk's end at ${first}`).toBe(SECOND);
+          expect.soft(disks(f).length, `${what}: tick ${f.state.clock.tick}, before the earlier disk's end at ${first}`).toBe(SECOND);
         }
         tick(f);
-        expect(disks(f).map((d) => d.until), `${what}: on the earlier disk's last tick`).toEqual([second]);
+        expect.soft(disks(f).map((d) => d.until), `${what}: on the earlier disk's last tick`).toEqual([second]);
       }
       expect(two, 'the rides in which two disks stood').toBeGreaterThan(0);
     });
