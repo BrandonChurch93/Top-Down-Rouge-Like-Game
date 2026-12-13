@@ -3,6 +3,124 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-CI, Dec 12, 2026: THE RIDERS' OWN CAMPAIGN OF LAND 4 (the lead's rb48 (3), 7:25 PM MT), ridden on 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa (data bfd6a73f, 8 rides an attempt), 7:44:32 to 9:13:26 PM MT. A REPORT ALONE
+
+No number is turned, no mark is added, no row is closed by me, no lever is pulled or proposed. RIDES_WITH is empty; no stored ride, no table of bots/out/ and no MANIFEST moved. The harm these rows count is that of a test rider who is blind to a wind-up with no mark (the lead's ruling of Dec 6, 2026, 3:56 PM MT); the table says so in its head. The new record of the ride lies UNTRACKED in /tmp/t85/cut and is not in this commit: the prober's p7 holds it until his line and the lead's word.
+
+### 1. What was ridden, and on what (MEASURED unless marked)
+
+- The tree: 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa in /tmp/t85/cut (read by `git rev-parse HEAD` at 9:13 PM): the rules and the rider of 35c1fbed03aa02d103a072154c17961d0c152420, on which lands 2 and 3 were ridden, with the two records of RIDERS-CE and their rows of bots/README.md over it and nothing else. The table's own head: "build 53f5d2b58. The tree holds main 02dfdff035c829feb1a1b9021385ca3a125d15e6", data set bfd6a73f2a82a5a624b765465db4d13acfcf172e4d946427bf8ec866d407f4d6.
+- `nice node bots/campaign.mjs --land 4 --seeds 8 --jobs 4 --keep 2026-12-12 --after bots/records/campaign-la3-bfd6a73f-2026-12-12.json --out out/work/bots/campaign/own-la4.md`, alone, on the prober's GO p7 of 7:44:24 PM, by /tmp/t93/make.sh (md5 fd20025cba444ec433578aa0a8d50f5a) with the watcher /tmp/t93/watch.sh (md5 b0c4aa7e6cbf0f33ddf7ba8e2f663606; a kill under 1,700 MB; none came): BEGAN 7:44:32 PM free 1,838 MB, exit 0, 5,331.7 s, END 9:13:26 PM free 1,838 MB; 1,838 MB at each of 89 minute reads; 22 attempts, 176 rides.
+- What it wrote: bots/records/campaign-la4-bfd6a73f-2026-12-12.json (227,326 B, md5 c1892d76c8e8005dceb937a62259ffd4; untracked) and, ignored by git, out/work/bots/campaign/own-la4.md (10,239 B, md5 325fa5d83099dd29a48bcf4813d9da08) and campaign.json. `git status --porcelain` before: `?? node_modules`; after: that and the record. Nothing removed.
+- The land is come to with the 54,832.2 gold the same chain banked by the end of land 3, not with the model's 59,155.
+- NOT BUILT: NO LEVEL. All ten levels of Land 4 rode through the loop of the rules to an end in every one of the 176 rides (exit 0, no ride failed). One sentence of the plan that reaches four of its levels is not built and has its row and its owner: game-plan/ENEMIES-bosses.md l.485, "none may cut off the rider's way out" (row O3453, the boss roles builder by the lead's bb110 (4)); the Sand-Khan of the Jackals, a Warlord, is a fight of LA4.4 and LA4.6 (7:00) and, in its stronger form, of LA4.8 (7:00) and LA4.9 (10:00) (src/data/levels.json, STATED by reading).
+
+### 2. The four lands of the chain (the bands are game-plan/BALANCE.md l.45 to l.48; the model is research/round8/model/balance_model_corrected_output.txt l.11 to l.14)
+
+| Land | Tree | Began | Ended | Exit | Wall time, s | Ranks on arrival (the model) | Levels 5 to 9, first attempts together | Word | Gold banked after level 10 | The model, corrected copy | Riders against the model | Attempts |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 5403845b | 8:36:15 AM | 10:27:28 AM | 0 | 6,670.5 | 0 (0) | 67.5% (27 of 40 rides, 95% 52.0 to 79.9) | met | 13,882.1 | 15,584 | 89.1% | 31 |
+| 2 | 35c1fbed | 1:35:27 PM | 3:33:51 PM | 0 | 7,092.6 | 13 (14) | 50% (20 of 40 rides, 95% 35.2 to 64.8) | at the edge | 31,908.2 | 34,412 | 92.7% | 36 |
+| 3 | 35c1fbed | 3:37:35 PM | 5:21:10 PM | 0 | 6,210.9 | 19 (20) | 40% (16 of 40 rides, 95% 26.3 to 55.4) | at the edge | 54,832.2 | 59,155 | 92.7% | 33 |
+| 4 | 53f5d2b5 | 7:44:32 PM | 9:13:26 PM | 0 | 5,331.7 | 24 (25) | 72.5% (29 of 40 rides, 95% 57.2 to 83.9) | met | 80,828.0 | 87,749 | 92.1% | 22 |
+
+Land 4 (the table's head: build 53f5d2b58, "The tree holds main 02dfdff035c829feb1a1b9021385ca3a125d15e6", data bfd6a73f):
+
+| Level | Gold banked on arrival | Ranks on arrival | Revive | First attempt: clears | The model's first attempt, corrected copy | The plan's line, expected rider | Word | Attempts ridden | Share still stuck |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LA4.1 | 54832.2 | 24 | no | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 95%; the plan's file: 100% | 90% or more (l.45) | at the edge | 2 | 0% |
+| LA4.2 | 57163.1 | 25 | no | 100% (8 of 8 rides, 95% 67.6 to 100) | 100% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA4.3 | 59618.6 | 25 | no | 75% (6 of 8 rides, 95% 40.9 to 92.9) | 95% | 80 to 100% (l.46) | at the edge | 2 | 0% |
+| LA4.4 | 62055.9 | 26 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 98%; the plan's file: 100% | 80 to 100% (l.46) | met | 1 | 0% |
+| LA4.5 | 64554.8 | 26 | owned | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 85% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 2 | 0% |
+| LA4.6 | 66769.3 | 27 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 92%; the plan's file: 88% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 1 | 0% |
+| LA4.7 | 69332.6 | 27 | owned | 87.5% (7 of 8 rides, 95% 52.9 to 97.8) | 72% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 2 | 0% |
+| LA4.8 | 71512.4 | 28 | owned | 62.5% (5 of 8 rides, 95% 30.6 to 86.3) | 65%; the plan's file: 70% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 4 | 0.9% |
+| LA4.9 | 74033.8 | 28 | owned | 25% (2 of 8 rides, 95% 7.1 to 59.1) | 57% | 55 to 85% for the land mean of levels 5 to 9 (l.47) | reported beside the land mean | 6 | 0.3% |
+| LA4.10 | 77163.1 | 29 | owned | 100% (8 of 8 rides, 95% 67.6 to 100) | 45% | 25 to 50%, with the Revive owned from land 4 (LR47); lands 4 to 8 are tuned for its owner (LR87) (l.48) | not met | 1 | 0% |
+
+Gold banked after LA4.10: 80828.0.
+
+Clear rate, levels 5 to 9 (game-plan/BALANCE.md l.47), the levels ridden of them (LA4.5, LA4.6, LA4.7, LA4.8, LA4.9), first attempts together: 72.5% (29 of 40 rides, 95% 57.2 to 83.9); the plan: 55 to 85% for the land mean of levels 5 to 9 (LR88); single levels are reported beside it, and level 9 of lands 6 to 8 is a play-test item: met.
+
+These rows count harm of the rider's own steering in the fight of a Marksman: LA4.3 at 3:30 (Jackal Sun-Archer), LA4.5 at 7:00 (Jackal Sun-Archer), LA4.7 at 10:00 (Jackal Sun-Archer), LA4.9 at 7:00 (Jackal Sun-Archer).
+
+The table above is the first ten columns of out/work/bots/campaign/own-la4.md, cut by /tmp/t94/tab.mjs (md5 00dbdcaa150dcc18c7b9aa919c61a93a), which gives back RIDERS-CE's table of land 3 line for line from own-la3.md (diff empty, read between 8:20 and 8:37 PM).
+
+### 3. What turned, read against the older ride (MEASURED from the two records by /tmp/t94/cmp4.mjs and ends4.mjs; the cause of every turn is UNKNOWN)
+
+The older ride: Dec 10, data 13368c2d, commit a986615222edcf8fcfb56b3456fa4199605fcbef, main 57b00891 (RIDERS-BT; bots/records/campaign-la4-13368c2d-2026-12-10.json). Between it and today the data, the rules and the rider all moved, so no turn below is any one mend's by this measure. No ride of land 4 exists on data d04f2961.
+
+| | Dec 10 | Today |
+| --- | --- | --- |
+| Land 4, levels 5 to 9, first attempts | 21 of 40 (52.5%, 95% 37.5 to 67.1) | 29 of 40 (72.5%, 95% 57.2 to 83.9) |
+| Land 4, all ten levels, first attempts | 59 of 80 | 66 of 80 |
+| By level, first attempt, of 8 | 8, 8, 8, 8, 4, 8, 7, 1, 1, 6 | 7, 8, 6, 8, 7, 8, 7, 5, 2, 8 |
+| Attempts by level | 1, 1, 1, 1, 3, 1, 2, 7, 8, 3 (28) | 2, 1, 2, 1, 2, 1, 2, 4, 6, 1 (22) |
+| Ranks at the land's door (the model 25) | 25 | 24 |
+| The Revive owned from | LA4.3 | LA4.4 |
+| Gold banked on arrival | 56,610.7 | 54,832.2 |
+| Gold banked after LA4.10 (the model 87,749) | 83,906.2 (95.6%) | 80,828.0 (92.1%) |
+| Gold the land adds | 27,295.5 | 25,995.8 |
+| Lands 1 to 4, levels 5 to 9 together | 84 of 160 | 92 of 160 |
+| Lands 1 to 4, all ten levels together | 218 of 320 | 227 of 320 |
+
+In one line: land 4 reads "met" for its levels 5 to 9 (29 of 40) where lands 2 and 3 of the same chain read "at the edge" (20 and 16 of 40); it is the first land he rides with the second life, owned from LA4.4.
+
+What stands out, said and not smoothed:
+
+- LA4.10, the lord's level, is cleared by 8 of 8 on the first attempt (95% 67.6 to 100) where the plan's line is 25 to 50% with the Revive owned (l.48) and the model's 45%: "not met", on the side of too easy, and the lower end of the interval is over the top of the band. It was 6 of 8 on Dec 10. With LA3.10 (8 of 8 today, RIDERS-CE) that is two lords' levels running that every ride of the first attempt clears. The four lords of today's chain: LA1.10 4 of 8, LA2.10 5 of 8, LA3.10 8 of 8, LA4.10 8 of 8. The eight rides of LA4.10 come to its three fights at run level 13 to 17, 22 to 29 and 29 to 42. Why the lord falls is not measured for land 4 (RIDERS-BX read one such ride of land 3 step by step, on other data).
+- LA4.9 is the land's hard level: 2 of 8 on the first attempt (95% 7.1 to 59.1; the model 57%, inside the interval by its edge), 6 attempts; 1 of 8 and 8 attempts on Dec 10. LA4.8: 5 of 8, 4 attempts (1 of 8 and 7 on Dec 10).
+- LA4.1 reads "at the edge" of 90% or more (7 of 8; 8 of 8 on Dec 10) and LA4.3 "at the edge" of 80 to 100% (6 of 8; 8 of 8 on Dec 10): one death and two.
+- He comes to LA4.1 with 24 ranks where the model comes with 25: one rank behind at the land's door, as at lands 2 and 3 today. He banks 92.1% of the model's gold by the land's end (92.7% at lands 2 and 3), and owns the Revive one level later than on Dec 10.
+- RECKONED, not measured: the model's own five rates of levels 5 to 9 (85, 92, 72, 65, 57) have a mean of 74.2%; the riders' 72.5% is beside it.
+
+What 8 rides can show: the land mean of levels 5 to 9 overlaps between Dec 10 and today (37.5 to 67.1 against 57.2 to 83.9), so the turn of the land is not shown by these rides. What stands clear of its interval: LA4.10 against the plan's band. No row here is a fault a player would meet in the first ten minutes.
+
+### 4. Where the rides ended (MEASURED from the record by /tmp/t94/where.mjs, all 22 attempts; the reading of a held clock is STATED)
+
+A ride whose wave clock stands at exactly a fight's time at its death is read as dead in that fight: the wave clock stands still from a boss's warning to the end of its fight (as the rides of LA3.8 showed step by step, RIDERS-CG). The record holds no more of a death than its clock; whether the second life was spent before it is NOT in the record: UNKNOWN.
+
+| Level | Rides | Cleared | Dead on the field: before 3:30; 3:30 to 7:00; 7:00 to 10:00 | Dead with the clock held: at 3:30; at 7:00; at 10:00 |
+| --- | --- | --- | --- | --- |
+| LA4.1 | 16 | 15 | 1; 0; 0 | 0; 0; 0 |
+| LA4.2 | 8 | 8 | | |
+| LA4.3 | 16 | 14 | 1; 0; 0 | 0; 1 (Cinder Dung-Roller, Bombardier); 0 |
+| LA4.4 | 8 | 8 | | |
+| LA4.5 | 16 | 15 | 0; 1; 0 | 0; 0; 0 |
+| LA4.6 | 8 | 8 | | |
+| LA4.7 | 16 | 15 | 0; 1; 0 | 0; 0; 0 |
+| LA4.8 | 32 | 22 | 1; 4; 1 | 2 (Dread Giant Dune Scorpion, Breaker); 2 (Dread Sand-Khan of the Jackals, Warlord); 0 |
+| LA4.9 | 48 | 27 | 3; 7; 4 | 3 (Dread Great Roc, Skylord); 2 (Dread Jackal Sun-Archer, Marksman); 2 (Dread Sand-Khan of the Jackals, Warlord) |
+| LA4.10 | 8 | 8 | | |
+| Land 4 | 176 | 140 | 6; 13; 5 (24) | 5; 5; 2 (12) |
+| Land 3, the same reader | 264 | 166 | 31; 33; 2 (66) | 30; 1; 1 (32) |
+
+- Two of three deaths of land 4 fall on the field (24 of 36), as in land 3 (66 of 98). In land 3 the fight at 3:30 took 30 of the 32 deaths in a fight; in land 4 no one fight does: 5, 5 and 2.
+- LA4.9's first attempt, the six deaths: seeds 3 and 4 on the field at 122.7 s and 158.9 s (run level 9 and 10), seeds 5, 2 and 7 on the field at 267.9, 280.2 and 328.9 s after the first fight was won, seed 0 on the field at 537.7 s after two. None of the six died in a fight. A rider who owns the second life and 28 ranks dead at 2:03 of the wave clock is not what I expected; what killed him there is NOT measured. The measure that would say it is the reader of RIDERS-CG over LA4.9's first attempt (8 rides, about four minutes, alone): not ridden, not ordered.
+- Four deaths of the land fell with the clock held at a Warlord's fight (LA4.8 two, LA4.9 two), the kind of row O3453; whether a guard in the Muster Line's gap is in them was not read.
+
+### 5. For row O3453 (the boss roles builder's ask of 8:16 PM MT): WHEN the guards' harm of RIDERS-CG fell (MEASURED, a second read of p5's output by /tmp/t94/when.mjs, no new ride)
+
+The 18 hits of LA3.8's first fight that fell in the runs in which he does not steer (226.7 health; RIDERS-CG 1 (c)), placed against the Muster Line's own clock in the state:
+
+- BY WHAT: a Mire Troll guard (form `helper`) alone: 12 hits of its touch (the Troll 0 to 0.66 L off his middle, on him in 5) and 6 of its card Shield Shove (0.95 to 1.17 L off).
+- WHEN: 17 of 18 fell in the MARCH (between the row going live and its end), 1 touch one step after the row ended, none in the tell. All 6 Shoves began their own tell in the march, 42, 43, 49, 70, 103 and 137 steps after the row went live, and struck 47 to 95 steps later.
+- The plainest, seed 5: the row's tell in the state at step 15,019, live at 15,025, ended 15,250; he stands at (186.86, -3.94) for 207 steps; Troll no. 493 begins the Shove at 15,074 and hits at 15,125, then its touch at 15,177, 15,207, 15,237 and 15,267: dead.
+- So the rides show what the builder read in src/sim/boss/warlord.ts: the guards' hold and their keep of 2 L end with the Muster Line's TELL, and through the march a guard is free to begin a card on a rider who may not leave the gap. Sent to him at 8:20 PM MT with the 18 lines. No stored file of that ride exists; none is made without the lead's word.
+
+### 6. The keeper's three of 7:41 PM MT (PICK 1622): what stands (my picks inside my piece, by the lead's kp84 (2))
+
+- O3381 (which commit turns the table of levels), with what O3362 leaves UNKNOWN: PICK, no cut in halves yet. RECKONED: 51 against 66 runners got away of 896 is a spread of about 1.4 times between two tables whose rides are one seed a window; O3362 showed five of seven table-line turns stand without the mend. Before any halving the two ENDS are ridden alone with more seeds (the seven levels, 8 seeds, the wide window, 56 rides an end, about 25 minutes each; the old end is the tree of 031308003 with its own rider, laid on a deputy's line). If the two ends do not differ over 8 seeds there is no commit to find. Not ridden yet: it rides behind O3021.
+- O3021 (the second measure of O2980, what a first defeat pays): the first measure (RIDERS-BU: 69 / 77 / 210 banked by a death at the first boss's warning, 9 of 10 under 160) is STALE: it is of main caf5e0f39584da7758476ae93e2bed3e05424660, data 5193a76820d3. What stands of today's data: the record campaign-la1-bfd6a73f, LA1.1 first attempt, seeds 1 and 3 die at 223.0 s and 147.5 s and bank 63 and 18. The second measure is the same twelve starts (LA1.1, rider none, seeds 0 to 11) on 53f5d2b5 by the driver of RIDERS-BU (/tmp/t76/ride.mjs; its four setting names and the call of runCommand read to stand on this tree between 8:06 and 8:20 PM); nothing holds it but a line for the ride. Asked of my deputy after this record.
+- O1042 (the locked ring's count): SPENT, as said to the keeper at 7:42 PM. Its measure (RIDERS-BJ section 2, Dec 9: the four rides where the old rider stood longest hold no stay of 600 ticks; the other 316 NOT RUN) is of a tree and a rider since turned: STALE on every tree but that day's. Beside it, MEASURED tonight on 53f5d2b5 from p5's output (/tmp/t94/still.mjs): in the 8 rides of LA3.8 the reader holds 52 runs of half a second or more without steering inside a fight, the longest 273 steps (seed 6, 4.6 s); none reaches 600. That is not the old measure (a stay within half a length of one place, steering or not) and not the 320 rides; the whole count is not ridden and I ask no ride for it.
+
+### 7. What was not run, and the picks of this record
+
+NOT RUN: the whole npm test; any test file (no code moved); tsc; tools/skips.mjs --check; tools/picks.mjs; any browser or stills run; lands 5 to 8 of the chain; a reader over any ride of land 4; the O3021 and O3381 rides.
+
+PICKS OF THIS RECORD: (a) the chain's row of land 4 names the tree 53f5d2b5 it was ridden on, not 35c1fbed, though the rules are the same (easiest to undo: one cell); (b) "dead in a fight" is read from the held clock alone, and said so, since the record holds no more; (c) no row of bots/README.md and no record is committed here: the prober's p7 holds the record.
+
 ## RIDERS-CH, Dec 12, 2026: ROW O3362, THE SEVEN LEVELS WHOSE FIGHTS WON TURNED, RIDDEN BY THE RIDER AS IT STOOD BEFORE THE MEND (the keeper's order of 7:15 PM MT). A REPORT ONLY. Ridden on 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa with bots/policy.ts of the cut 13e37adf6c3c4b579e45169c0d83296da99a8092 laid for the ride and laid back after (7:26:01 to 7:37:42 PM MT)
 
 No number is turned, no row is closed by me, no lever is pulled. RIDES_WITH is empty. No table of bots/out/, no record of bots/records/, no stored ride and no MANIFEST moved; nothing of the ride is committed but these lines. The test rider of this table, `kept-alive`, is no rider of the plan (bots/levels-ride.ts l.53 to l.66): a hit lands on him and he is kept from dying. The test rider is blind to a wind-up with no mark.
