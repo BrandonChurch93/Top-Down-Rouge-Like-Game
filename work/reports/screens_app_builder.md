@@ -1,3 +1,108 @@
+## Dec 13, 2026, 12:47 AM MT. THE LAYOUT OF RULE 8: the Level up hand laid by a script, the phone held on its side first (sa145, sm108)
+
+Branch agent/screens-small-bars, over 4bd8e213c772022065b4145f8cd9b4208fde177c. src/data/MANIFEST.json and the
+stored rides: NOT MOVED. Three commits: the failing test by boxes with the plan's figures (e5257d4ac2763d73702933f51402726b46de14dc), the script
+and the 24 files it lays (241f1588f723a41c9ef3730598ae6cde23608036), this record.
+NOT RUN on this head: the quick list, the whole test, the build, the hostcheck, any page check, any still.
+
+### WHAT A PLAYER SEES
+
+NOTHING NEW YET ON THE PAGE. This head holds the script, the 24 files it lays for the phone held on its side
+(8 moments of the hand, each at Text 100, 125 and 150) and the test that asks them by boxes. The page still
+draws the carried files of src/ui/layouts/level_up/. The join of the laid files into the page is the next
+piece, after the first still has been read by the lead.
+
+What a laid file holds, top to bottom: LEVEL UP in letters of 44 pt on a soft dark plate, the small pill with
+the level and the count of level ups left, the hint on its shade, three cards in a row in the middle of the
+window, four tools at the bottom with no line of words under them. Gold, kills and Pause stand where the HUD
+has them, dimmed, touched by no piece of the hand; the XP bar at its place; the build's rows lit over the dim.
+
+### THE FIGURES (MEASURED by `node src/ui/lay-hand.mjs --fit`, window 852 by 393 pt)
+
+- One margin: 24 pt (the bottom inset 20 of rules.json plus 4, by 038 l.42; the plan's own case names an inset
+  of 21 and a margin of 25). The ink of LEVEL UP 24 under the top, the tools' rim 24 over the bottom.
+- Text 100: cards 196 by 169.4 (the plan's 171 made shorter by the guard of 038 l.43), the tags' top 121.0
+  against the guard 121.0, both gaps 18.6.
+- Text 125: cards 196 by 171, the tags' top 122.8, both gaps 13.3.
+- Text 150: cards 196 by 179.6 where a card needs it (a hand with shorter words: 171), the tags' top 121.1,
+  both gaps 4.5 (8.8). All 24 files fit in height; the cards keep their width of 196 at every Text size.
+- Tools 48 by 48, 16 apart; a count plate 20 across on the rim, up and to the right; Skip's plate on their line.
+
+### WHAT DOES NOT FIT AS THE PLAN DRAWS IT (figures for the lead)
+
+THE HINT AT TEXT 150. Its letters are 376.4 pt wide (by src/ui/face-widths.json; the same figure as the
+measure of 038 l.56), with its shade 406.4. In the middle of the window the shade would begin at x 222.8 and
+the letters at x 237.8; the build's rows end at x 237 and stand from y 55 to y 119; the shade stands from
+y 87.1 to y 112.6. In the middle the shade would lie 14.2 pt on the rows and the letters 1.2 pt nearer than
+the 2 pt of clear. The widest shade that stands in the middle and clears the rows by 2 pt is 374 pt. Two
+lines do not fit in height (the cards need 179.6 and the gaps are 4.5). At Text 100 (270.9 wide) and Text 125
+(338.7 wide) the line stands in the middle and clears.
+PICK taken (marked in the script and in the test, with its undo): at Text 150 the hint starts 2 pt to the
+right of the rows (x 239) and is 16.2 pt off the middle. Nothing is set smaller.
+
+THIS PICK IS WITH THE LEAD (pr247 (2) (c)): floor reader 5 passed picks 2 to 5 below and did not pass this one
+alone, for three lines stand near it: 038 l.21 ("a second line is allowed at 150%", written of the word on a
+card), 038 rule 3 (c) ("never moved off centre to make room", written of the height) and 037 rule 8 ("What
+does not fit comes to the lead as figures"). It stands in the head as a working pick meanwhile.
+
+### NOT HELD BY THE TEST (both the app's builder's, owed with the join into the page)
+
+- Rule 3 (a) of 038 is held at the reference inset of rules.json alone. The home bar's case of 038 l.42 and
+  rule 11 (the inset a device reports: 21 giving 25 and 25) is not held here.
+- The hint is laid in every moment, whatever the last input was (037 rule 15: on a hand where a finger was
+  the last input; rule 8: the detail strip in its place with keys or a controller).
+
+### THE MEASURE OF FIT OF DEC 5 STANDS (MEASURED 12:16 AM)
+
+src/data/catalogue.json, relics.json and weapons.json are byte for byte what they were on Dec 5; the words
+under card.* and run.card.* went from 190 keys to 192, none changed; the ranked cards are the same 72. No
+name, tag or line of today is longer than that measure knew.
+
+### STAND-INS, said in every file under `proposals`
+
+- The four tools are the kit's small button at 48 by 48 pt with its count badge, not the round tool of row
+  O3525 (SHEET-TOOLS.md).
+- The plate behind LEVEL UP and the shade behind the hint are plain fills, not painted.
+- A partner's small icon carries no mark EVO: the game has no such word (said to the keeper).
+- The field under the hand is the stand-in of the carried file; the HUD's clock stands in the file as the HUD
+  has it.
+
+### PICKS (each marked at its line with its undo; read by floor reader 5 against 037 and 038)
+
+1. The hint at Text 150 starts 2 pt right of the build's rows where its line in the middle would lie on a row
+   (038 l.43 "never covered"; l.29 is silent on its place across). Undo: `hintX` is `mid` alone.
+2. The margin is never less than the window's own bottom margin of rules.json. Undo: drop that term.
+3. In a pick step of Hold or Banish the step's own words stand in the hint's place; the heading stays
+   LEVEL UP. Undo: the hint's key in every moment.
+4. The small measures under `picks` of src/ui/lay-hand.inputs.json (pads, pips, a partner's icon, the leading
+   of a card's line, the two plain fills). Undo: the figure there, and the script lays every file anew.
+5. The tag's rise of 7.5 pt of the computer (038 l.35) is taken for every window. Undo: its figure.
+
+### THE TEST AND ITS TEETH (MEASURED, each ride alone)
+
+tests/ui/lay-hand.test.ts, 11 clauses: the files are what the script lays; F1; the rows lit over the dim; the
+guard of the tags; 038 rule 3 (a); rule 3 (b) and (c) with the order top to bottom and the hint's place; the
+plate behind LEVEL UP (sm108 F4 (c): at most 276 wide, 2 pt clear of the health bar and the gold plate); the
+floors of LR125 (48 by 48 pt, 11 pt); the cards' width, row and words; the tools with no caption and their
+count plates; the page's composer lays every card and tool as a control at its box.
+- RED: the test and the figures alone, without the script and its files: exit 1, 11 failed of 11, by its own expects.
+- GREEN: exit 0, 11 of 11. The type check: exit 0.
+- Control 1 (ten laid files spoiled, one for a clause): exit 1, 11 failed of 11, each by its own spoil.
+- Control 2 (the hint of Text 150 put back in the middle): exit 1, 3 failed, 8 passed: the hint's clause and
+  the rows' clause among them. After each control the script laid the files anew, md5 as before.
+
+### NAMED FOR ANOTHER ROW'S OWNER (nothing of it in this head)
+
+At G3's join over the ninth's main, src/app/game.ts: the world's card is told `!driven || dev.cardTold === true`
+(row O3102), the kit's card `!driven` alone (row O1871). Whether a driven page that names `dev.cardTold` lets
+the kit close its bitmaps too is open: no test of either row asks it. For O3102's owner to say.
+
+### OWED NEXT
+
+The first still of the phone held on its side (tests/ui/laid-hand-still.mjs, written, not run: a still run is
+K1's line); the fit of three groups of the plate on demand at Text 150; the computer and the upright phone;
+the iPad as the computer scaled; the join into the page; then O3473.
+
 ## Dec 13, 2026, 12:24 AM MT. ROW O3507: no caption under a tool of the Level up hand at rest; A CLAUSE TURNED (pr238)
 
 Branch agent/screens-small-bars, over ce418e25faa76b970645332a09554d3af3f35018. src/data/MANIFEST.json and the
