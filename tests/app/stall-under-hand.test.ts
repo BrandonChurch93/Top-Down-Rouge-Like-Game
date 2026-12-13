@@ -14,10 +14,13 @@ import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { frameStallPauseS } from '../../src/data/index';
+import { stepHz } from '../../src/sim/index';
 import { flagWords } from '../../src/ui/settings-rows';
 import { makeCore, quietField, SEED, toHand, toDefeat } from './helpers';
 
 const SWITCH = 'pause_on_focus_loss';
+/** One step: a count, not a number of the game. */
+const ONE_STEP = 1;
 const [ON] = flagWords();
 /** Longer than the stall by the stall itself: the rules ask a frame longer than it (src/sim/loop/accumulator.ts). */
 const stall = (): number => frameStallPauseS() + frameStallPauseS();
@@ -31,7 +34,7 @@ function page(modules?: typeof quietField): Core {
 }
 
 describe('a frame that stalls while the run stands under a hand', () => {
-  it('raises no Pause: the hand stands as it stood and takes its one step, however often the frame stalls', () => {
+  it('raises no Pause: the hand stands as it stood and takes the loop\'s capped steps, however often the frame stalls', () => {
     const core = page();
     toHand(core);
     const hand = core.state()!.run.overlay;
@@ -42,8 +45,21 @@ describe('a frame that stalls while the run stands under a hand', () => {
     expect(core.state()!.run.pause).toBeNull();
     expect(core.screen().id).toBe('level_up');
     expect(core.state()!.run.overlay).toEqual(hand);
-    // The stalled frame is still one step of the app (the screen is laid anew), and no more than one.
-    expect(core.state()!.run.gateTick).toBe(tick + 1);
+    // A CLAUSE TURNED under pr238 (row O3473; the lead's sp3 and sp4 of Dec 12, 2026: "while a hand, a chest's
+    // show or a prompt stands over the ride, a picture over the stall length runs the cap of steps ... NOTHING
+    // ELSE MOVES"). BEFORE: "still one step of the app ..., and no more than one" (the gate's tick one on),
+    // which the row of Dec 5 above does not say: it says that no Pause is raised. NOW: the stalled picture
+    // takes the steps that a picture just under the stall length takes on a twin page at the same hand (the
+    // loop's capped steps, read of that ride and typed nowhere; "just" is one step of the rules' clock), and
+    // after them all the clause asks what it asked after the one: no Pause, the same screen, the same hand.
+    const twin = page();
+    toHand(twin);
+    const from = twin.state()!.run.gateTick;
+    twin.frame(frameStallPauseS() - ONE_STEP / stepHz());
+    const capped = twin.state()!.run.gateTick - from;
+    expect(twin.state()!.run.pause).toBeNull();
+    expect(capped, 'a picture just under the stall length takes more than one step').toBeGreaterThan(ONE_STEP);
+    expect(core.state()!.run.gateTick, `the stalled picture takes the capped steps (${capped})`).toBe(tick + capped);
     // Again and again: never a Pause.
     core.frame(stall());
     core.frame(stall());
