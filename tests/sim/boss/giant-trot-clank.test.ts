@@ -105,6 +105,16 @@ function step(f: BossFixture, ride: () => void): Did {
   return { tick: f.state.clock.tick, phase: own(f).phase, moved: b.pos.x !== was.x || b.pos.y !== was.y, said: said.length > 0, since: b.act?.since ?? 0, until: b.act?.until ?? 0 };
 }
 
+/**
+ * Ask `ends` until it says yes, as the fixture's `until` but with NO tick of its own: `ends` takes each tick
+ * itself, read (step), so that no tick goes by unread. Throws if it never ends (the fixture's own limit).
+ */
+function each(f: BossFixture, ends: () => boolean, what: string): void {
+  const limit = f.ctx.ticks(f.data.number('level_length_s'));
+  for (let i = 0; i < limit; i++) if (ends()) return;
+  throw new Error(`never reached: ${what}`);
+}
+
 /** The giant walking up for LOOPS loops of its trot, the rider kept out of every range. */
 function walkUp(f: BossFixture): Did[] {
   const far = (): void => keep(f, OUT_OF_RANGE * farEnd(f));
@@ -153,7 +163,7 @@ describe(`the cue ${CUE}: the iron cuffs of the giant clank on the steps of its 
     const f = giant(true);
     const heard = (): number => f.ctx.events.filter((e) => e.type === 'bossBeat' && e.moment === MOMENT).length;
     // The body walks in: no step of the trot.
-    until(f, () => {
+    each(f, () => {
       if (own(f).phase !== 'entry') return true;
       expect(step(f, () => keep(f, OUT_OF_RANGE * farEnd(f))).said, `said in the entry, tick ${f.state.clock.tick}`).toBe(false);
       return false;
@@ -165,7 +175,7 @@ describe(`the cue ${CUE}: the iron cuffs of the giant clank on the steps of its 
       return own(f).phase === 'tell';
     }, 'a tell begins');
     const phases: string[] = [];
-    until(f, () => {
+    each(f, () => {
       if (own(f).phase === 'rest') return true;
       if (!phases.includes(own(f).phase)) phases.push(own(f).phase);
       const d = step(f, () => undefined);
@@ -186,7 +196,7 @@ describe(`the cue ${CUE}: the iron cuffs of the giant clank on the steps of its 
     // The rider on the body's own place: it has no room to walk, and stands.
     const on = (): void => rideTo(f, { ...bossBody(f).pos });
     const did: Did[] = [];
-    until(f, () => {
+    each(f, () => {
       if (own(f).phase !== 'rest') return true;
       const d = step(f, on);
       if (d.phase === 'rest') did.push(d);

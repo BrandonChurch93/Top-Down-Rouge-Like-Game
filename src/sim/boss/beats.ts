@@ -72,6 +72,11 @@ export type BeatsOwn = {
    * that its end is said once. Absent where none stands, and for a body the data pairs no fading with.
    */
   copy?: number;
+  /**
+   * Set once the cuffs of a giant have clinked in the rest now running (index.ts, sayTrot); absent outside a
+   * rest, before the clink, and for a body the data pairs no such clank with.
+   */
+  clinked?: true;
 };
 
 export function beatsBegin(): BeatsOwn {

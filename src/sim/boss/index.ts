@@ -8,13 +8,13 @@
 // Every number is read in kit.ts; this file holds none.
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { addEnemy, addHazard, clippedAt, enemyById, firstHit, hitGuarded, hitKindTold, hitOrigin, isHoled, moveRound, noteDeparture, placeFree, seenSpent, shapeBox, shapeHoled, solidCircle, solidGap, solidNormal, solidsOf, touchesHoled, wholeOf } from '../contract/index';
-import { landMult, proseNumber } from '../../data/index';
-import type { SettingName } from '../../data/index';
+import { landMult, proseNumber, regularMovePoseRatePerS } from '../../data/index';
+import type { MoveGait, SettingName } from '../../data/index';
 import type { AnyShape, Barrier, BossFight, BossModule, Bounds, BoxShape, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardMark, HazardShape, LaidShape, LandRuleStart, PickupKind, Shape, Solid, SolidHit, SolidShape, State, Tick, ToldBlow, Vec } from '../contract/index';
 import { PIECE_OF, beatsBegin, keyedMoment, kitCodeOf, kitNameOf, sayAct, sayChain, sayMarks, sayMoment, sayRuleTells } from './beats';
 import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
-import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
+import type { AttackTimes, BossKind, Gait, GiantOf, Kit, LungeLane } from './kit';
 import type { Interlude } from './beat';
 import { laneBox, laneKept, laneTold } from './lane';
 import type { Lane } from './lane';
@@ -5099,6 +5099,67 @@ function sayCopy(state: State, ctx: Ctx, mem: BeatsOwn): void {
 }
 
 /**
+ * The iron fetlock cuffs of the Giant Glacial Ram clank (LA5, B247: game-plan/sound/cues.tsv, a should,
+ * "every step of the trot (a step sound); softer in rest pose 2"; boss-cards/LA5-frostpeak-pass.md l.201, a
+ * "mountain trot that makes the iron fetlock cuffs clank ... on every step", l.204, rest pose 2: "iron cuffs
+ * clinking softly"). Said in `sayTrot`.
+ */
+const FETLOCK = 'B247';
+
+/**
+ * The keys of a giant's trot in the order they show, a loop, each as long as a pose of the walk of its
+ * regular, and the ones on whose first step the hooves strike; the poses of its rest, evenly spread over the
+ * rest, and the one on whose first step the cuffs clink. The giants' painter's words of Dec 12, 2026, 7:31 PM
+ * MT, by the names of his keys (src/world/bodies/big; the rules read no file of the world): names, no number.
+ */
+const TROT_KEYS: readonly string[] = ['move-1', 'move-2', 'move-3'];
+const TROT_STRIKES: readonly string[] = ['move-1', 'move-3'];
+const REST_POSES: readonly string[] = ['rest-1', 'rest-2'];
+const REST_CLINK = 'rest-2';
+
+/** The plan's word of a gait a giant goes at, as the cell of the walk's pose rates writes it (the data's regularMovePoseRatePerS). */
+const GAIT_WORD: Record<Gait, MoveGait> = { slow: 'Slow', walk: 'Walk', run: 'Run' };
+
+/**
+ * The steps of a giant's trot and the clink of its rest, said for the body the data pairs `FETLOCK` with
+ * (beats.ts, keyedMoment); every other fight returns at the first lines. `was` is where the body stood and
+ * the phase it was in before the frame's step of this tick.
+ * A STEP: the body walks where the frame walks a giant, in its 'approach' and in its 'rest' (walk,
+ * giveGround); on a tick it moved there, the moment is said where the trot's loop comes to a key the hooves
+ * strike on. The tick must begin and end in such a phase: the last step of the walk in is the entry's. A pose is a second's steps over the poses a second of a walk at the giant's gait (kit.ts,
+ * giantGait: "the speed class of its regular").
+ * THE CLINK: once a rest, on the first tick at or past the share of the rest from which `REST_CLINK` shows,
+ * on which the body stood (where it walks, the trot shows and steps). `BeatsOwn.clinked` keeps it once, since
+ * a freeze moves the rest's clocks on (holdClocks).
+ * PICK (the picture's clock of a loop is not in the state: it stands apart by the body's number, phased of
+ * src/world/bodies/big): the loop is counted on the sim's own clock, the same for every body, so a step may
+ * sound up to a loop's share off the hoof shown. To undo: give the loop the picture's start.
+ * PICK (the cue's "softer"): the event holds no loudness; the fight's pose is 'rest' on the tick of a clink
+ * and of a step of the rest, by which the sound may tell them. To undo: nothing of the rules'.
+ */
+function sayTrot(state: State, ctx: Ctx, fight: BossFight, was: { pos: Vec; phase: BossPhase } | null): void {
+  const own = bossOwn(fight);
+  const mem = own.beats;
+  if (mem === undefined || own.kind !== 'giant' || own.giant === '' || fight.stage !== 'fight' || was === null) return;
+  const body = enemyById(state, fight.enemyId);
+  if (!body || body.gone || !keyedMoment(body.body, FETLOCK)) return;
+  if (own.phase !== 'rest') delete mem.clinked;
+  const walks = (phase: BossPhase): boolean => phase === 'approach' || phase === 'rest';
+  if (!walks(own.phase) || !walks(was.phase)) return;
+  const tick = state.clock.tick;
+  let says = false;
+  if (body.pos.x !== was.pos.x || body.pos.y !== was.pos.y) {
+    const pose = ctx.data.stepHz / regularMovePoseRatePerS(GAIT_WORD[kitFor(state, ctx).giantGait[own.giant]]);
+    const key = (t: number): string => TROT_KEYS[Math.floor(t / pose) % TROT_KEYS.length]!;
+    says = key(tick) !== key(tick - 1) && TROT_STRIKES.includes(key(tick));
+  } else if (own.phase === 'rest' && !mem.clinked && REST_POSES.length * (tick - own.since) >= REST_POSES.indexOf(REST_CLINK) * (own.until - own.since)) {
+    mem.clinked = true;
+    says = true;
+  }
+  if (says) sayMoment(ctx, body, FETLOCK);
+}
+
+/**
  * One look of the sender, round a step of the module: the marks, and after the frame's own step what the
  * body plays. `hit` is what an end found at this look is said as (beats.ts): true before a step, where
  * another module's step ended the mark; false after it.
@@ -5399,10 +5460,14 @@ export const boss: BossModule = {
   move(state, ctx) {
     const fight = state.boss;
     if (fight) sayFight(state, ctx, fight, true, false);
+    const walker = fight && fight.stage === 'fight' ? enemyById(state, fight.enemyId) : undefined;
+    const was = fight && walker ? { pos: { x: walker.pos.x, y: walker.pos.y }, phase: bossOwn(fight).phase } : null;
     unsaid.move(state, ctx);
     // A fight the step itself ended (a Runner that got away) says the ends of its marks still.
     if (fight && state.boss !== fight) sayFight(state, ctx, fight, false, false);
     if (state.boss) sayFight(state, ctx, state.boss, false, true);
+    // The steps of a trot (sayTrot): what the body did in the frame's step of this tick.
+    if (state.boss && state.boss === fight) sayTrot(state, ctx, fight, was);
   },
 
   damage(state, ctx, enemy, hit): EnemyHitResult {
