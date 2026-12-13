@@ -129,21 +129,49 @@ export function rideOf(place: number, rider: LandRider = 'fighter'): LandRide {
   return ride;
 }
 
+/** The first words of the title of a clause of the level's end on a ride that may run to the cap (`ends` false). */
+export const WHERE_IT_ENDS = 'where the ride ends before the cap: ';
+
+/**
+ * The body of the test of a clause of the level's end. Of a rider who ends his level (`ends`) the clause is
+ * asked, always: a ride of his that ran to the cap is red by it. Of a rider who may not, the clause is asked
+ * whole where his ride did end before the cap, and nothing is asked where it ran to the cap (`unasked` then
+ * says so on the test's own line): the mark hides no clause on the day a ride so marked ends again, and no
+ * ride flaps at the cap's edge.
+ * PICK (the lead's el172 of Dec 13, 2026, 2:20 AM MT, (3) and (4): "A form that still asks the three clauses
+ * wherever a ride so marked does end, and asks nothing where it ran to the cap, drops no check and cannot
+ * flap at the caps edge"; the cap is the bed's own, ride.ts: "a bound, not a figure of a rule", and the
+ * rider who turns from every body is the bed's own too, so no line of the plan is of his end before it):
+ * until this head a ride marked `ends` false was asked none of the three, ended or not. To undo:
+ * `if (ends) it(holds, held, BED_MS)` for the body of `ended` in landLevel, and this function, its title's
+ * words and its test (ends-form.test.ts) go.
+ */
+export function endHeld(ends: boolean, capped: () => boolean, held: () => void, unasked: () => void): () => void {
+  return () => {
+    if (ends || !capped()) held();
+    else unasked();
+  };
+}
+
 /**
  * The tests of a ride of one level of the data's second land, by its place in the land's list.
  * `carried`: the differences of the land's rule (D3, D4, D6) this level's ride shows today, each with the
  * level file's own `it.fails` that carries it until its owner's cure. `rider`: the bed's fighter, or the
  * bed's kiter (ride.ts) for the ride that draws what a body keeps for a rider at a distance; the clauses are
- * the same for both. `ends`: false for a ride of the kiter that is MEASURED not to end its level before the
- * cap (he turns from every body, so on some levels he kills too little): the three clauses of the level's
- * end are then not made, and the bed's guards and the land's rule are held on the ride to the cap. The
- * level's end is held on the fighter's ride of every level, always.
+ * the same for both. `ends`: false for a ride of the kiter that is MEASURED to run to the cap or to end
+ * its level at the cap's edge (he turns from every body, so on some levels he kills too little): the three
+ * clauses of the level's end are then asked whole where the ride did end before the cap and ask nothing
+ * where it ran to the cap (`endHeld`; each such clause says so in its title, and the ride's own line says
+ * which of the two was ridden), and the bed's guards and the land's rule are held on the ride either way.
+ * The level's end is held on the fighter's ride of every level, always.
  */
 export function landLevel(place: number, carried: Carried = {}, rider: LandRider = 'fighter', ends = true): void {
   const level = levelAt(place);
-  /** A clause of the level's end: asked of a rider who ends the level, and of no other (`ends`). */
+  let ride: LandRide;
+  /** A clause of the level's end: asked always of a rider who ends the level; of one who may not, where his ride ended (`ends`, `endHeld`). */
   const ended = (holds: string, held: () => void): void => {
-    if (ends) it(holds, held, BED_MS);
+    const unasked = (): void => console.log(`  ${level.id}: the ${rider}'s ride ran to its cap, so nothing is asked of it by: ${holds}`);
+    it(ends ? holds : `${WHERE_IT_ENDS}${holds}`, endHeld(ends, () => ride.run.capped, held, unasked), BED_MS);
   };
   /** The test of a clause of the land's rule: the level file's expected fail where its ride shows the difference, else a plain test. */
   const clause = (d: keyof typeof HOLDS, held: () => void): void => {
@@ -152,9 +180,7 @@ export function landLevel(place: number, carried: Carried = {}, rider: LandRider
     else carry(held);
   };
 
-  describe(`the ${rider}'s ride of ${level.id}: ${ends ? 'the whole level' : 'the level to the cap, not to its end,'} on the real modules, kept alive, a view of 1`, () => {
-    let ride: LandRide;
-
+  describe(`the ${rider}'s ride of ${level.id}: ${ends ? 'the whole level' : 'the level to its end or to the cap,'} on the real modules, kept alive, a view of 1`, () => {
     beforeAll(() => {
       ride = rideOf(place, rider);
     }, BED_MS);
