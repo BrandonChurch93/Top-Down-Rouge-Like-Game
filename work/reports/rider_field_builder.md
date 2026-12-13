@@ -1,3 +1,114 @@
+## Dec 12, 2026, 9:41 PM MT: ROW O3361, FIRST HALF: A POOL THAT GRAZES ONCE LIES THROUGH A RISE (A FAULT FOUND, RED FIRST, CURED); NO STORED RIDE OF judged/ MOVES (STATED); MANIFEST NOT MOVED
+
+THE HEAD: agent/rider-rise-pool (a local name until its close is passed), over main
+02dfdff035c829feb1a1b9021385ca3a125d15e6, read 9:14 PM:
+- 495369acb18407e964b1638793ab1ebd323c8441: the failing test alone, tests/sim/rider/rise-pool-ride.test.ts.
+- 6a25412989d6245eeb522f38fcd1dc77e0e0a762: the cure, src/sim/rider/index.ts, the rise (+28 −2).
+- this entry, its own commit.
+
+THE ROW (the keeper's PICK 1649, second row): "rides that meet a shot in flight, a pool and a chest at a
+knight's fall, so that the two clauses of G2 of the Exact Rules rest on the real loop and not on stubs alone".
+The shot and the chest are ridden on agent/rider-rise-hand (d43375ee, not in main). This piece is the pool.
+
+THE FINDING. game-plan/GAME-PLAN-exact-rules.md l.95, G2: "Clear every enemy projectile in flight and all
+active tells or marks; existing pools keep their remaining lives and are harmless to the rider during
+`revive_safety_s`. Reinstate a surviving pool's edge marker before it can harm again."
+game-plan/ENEMIES-bosses.md l.196: "Lingering pools, clouds and caltrop patches stay but cannot hurt during the
+safety window." The rise spent every hazard in its tell and every live hazard that is `once`. A pool that
+lands once is `once` too (the contract's types.ts at 'patch': "a patch that lands once (`once` true: a pool,
+a bile)"), so it went off the field with the shots. The makers of such a pool, by reading: the Lingering Bile
+of Land 3 (src/sim/enemies/lands/la3.ts, in every level of the land) and the pool a glob leaves
+(src/sim/enemies/skirmisher.ts). The stage tests of the rise (./rise.test.ts, ./life.test.ts) laid a pool
+with `once: false`, and the rides of the rise met pools with an `effect` alone, so nothing held this kind.
+The lead's rf122 of 9:09 PM: "A live pool that grazes once and is taken off the field at a rise is A FAULT ...
+a live thing whose mark is lingering ground is kept; one still in its tell is cleared as now".
+
+THE CURE: in the rise a hazard in its tell is spent as before; a live `once` hazard is spent unless its mark
+is of the family of lingering ground (the contract's markFamilyOf, 'patch'). No other line: the rider's own
+safety already turns every hit away while it stands, and a hit turned away spends no hazard, so the kept
+pool can graze him once after the safety and is then off the field (G2, "before it can harm again";
+ENEMIES-behaviours.md l.553, "Graze once on the first eligible overlap").
+
+THE TEST (one file, 14 tests: 7 clauses at the data's own start of the view and at a view of 1 by name):
+40 rides of the real loop with every real module, all ten levels of the land whose rule the plan's text
+names Lingering Bile, both seeds of the bed, the Revive owned. Its knight rides at the bodies until one
+more hit would fell him, keeps off while no pool that can hurt lies live, rides in again when one does,
+falls, rises, and stands in the pool. (1) the modules; (2) the meeting; (3) the pool lies after his rise as
+it lay (phase, ticks, raw, shape, mark); (4) and on every world tick to its own end, on none past it;
+(5) nothing lands and no health falls inside the safety, and a hit of a once-pool he stands in is met and
+turned away; (6) a once-pool that outlives the safety with him in it lands its one hit at or after the
+safety's end and is off the field by it; (7) a pool in its tell at his fall is cleared.
+
+MEASURED (each file alone, niced, nothing beside it, the flag set, --fsModuleCache=false, the clone's 20
+sparse lines md5 2180a99b439ce84c0967a84b2d33970f, no settings row turned):
+- RED on 02dfdff0 with the file laid, 9:24:59 to 9:27:11 PM: exit 1, 14 tests, 8 failed, 6 passed: clauses 3,
+  4, 5, 6 red at both views; 1, 2, 7 green. 7 pools of 7 falls off the field after the rise at the data's own
+  start, 8 of 8 at the view of 1, each a Lingering Bile.
+- GREEN with the cure, 9:27:48 to 9:29:56 PM: exit 0, 14 passed.
+- Neighbours on the cured tree, each exit 0, none failed, 9:32:34 to 9:39:24 PM: tests/sim/rider/
+  rise.test.ts 7, life.test.ts 12, seen-spent.test.ts 8, start-safe.test.ts 33, held-strike.test.ts 13,
+  words.test.ts 21, hits-ride.test.ts 61; tests/sim/enemies/ lingering-bile.test.ts 18, toad.test.ts 13,
+  toad-lesson-pool.test.ts 8, toad-pool-place.test.ts 3, skirmisher.test.ts 13; tests/lands/la3/
+  giant-leech-bile.test.ts 3, first-meetings.test.ts 9; tests/lands/la7/revive-rest.test.ts 102;
+  tests/sim/boss/ rest.test.ts 10, breaker-la6.test.ts 23; tests/app/revive-patch-follows.test.ts 4;
+  tests/data/revive-in-play.test.ts 24; tests/engine-math.test.ts 15; tests/tools/ picks-unnamed.test.ts 24,
+  import-rings.test.ts 16; tests/no-clock.test.ts 3.
+- tsc --noEmit -p ., whole: exit 0 on the red's tree (9:30:06 to 9:30:26 PM) and on the cure's (9:30:50 to
+  9:31:15 PM).
+- node tools/skips.mjs --check, 9:40 PM: exit 0, PASS, 184 rows.
+
+STATED (this row's probes, on scratch copies of the test, no test holds the figures):
+- On a6778e02's tree, 8:50 to 9:09 PM, three probes at the data's own start: a knight who only kites fell
+  beside no pool that can hurt in 20 rides; the knight of this test fell beside a live Lingering Bile in 8 of
+  20, and the pool was off the field after each rise.
+- On 02dfdff0, 9:22:19 to 9:24:30 PM, before the cure: at the data's own start 7 of 20 knights fell beside a
+  live once-pool (LA3.1 both seeds, LA3.3 seed 20261202, LA3.4 both, LA3.7 seed 20261202, LA3.10 seed
+  20261202); at the view of 1, 8 of 20 (LA3.1 seed 20261203, LA3.2 both, LA3.4 seed 20261203, LA3.7 both,
+  LA3.10 both), and one more, LA3.1 seed 20261202, beside a pool that STAYS (Acid Stampede, `once` false):
+  that one lay through his rise before the cure, he stood in it on 6 world ticks of the safety and every hit
+  met there was turned away. So the rise was right for a pool that stays and wrong for one that lands once.
+- Every knight of the 40 falls and rises once (clause 2 holds this).
+
+A PICK OF MINE (1, in the test's head): G2 names no level; the rides are the levels of the land whose rule is
+named Lingering Bile, because the plan lays a pool that can hurt in each of them. To undo: other levels in
+`rides`. No new PICK in src: what is kept is the lead's word (rf122).
+A CHANGE OF THE TEST BEFORE ITS FIRST COMMIT, said so that the red is read right: clause (5)'s witness was
+first any pool of his fall, and the pool that stays made it green at the view of 1 before the cure; it is
+now a pool that lands once, the kind the rise spent, and is red at both views before the cure.
+
+STORED RIDES. STATED, by reading and by no replay: none of judged/ moves. Its 17 rides are each of Land 1
+and none holds an input of the Revive's prompt, so none reaches the rise; one (la1-10-all) owns the Revive
+and never falls. UNKNOWN: the tables of riders under tests/lands/*/rides (figures of a rides tool; not read
+for this, not ridden). MANIFEST: not moved.
+
+THE LEAD'S THIRD POINT, "Reinstate a surviving pool's edge marker before it can harm again":
+- In the state it is HELD, MEASURED by clause (3): the rise moves nothing of a kept pool, its `mark` among it
+  (the whole of phase, ticks, raw, shape and mark is compared as one text before and after his answer), so
+  the state has no marker to reinstate.
+- In the picture, STATED by reading and held by no test: the scene lists every hazard that is not spent anew
+  from the state on each picture (src/scenes/level/model.ts l.3313 and l.4239; src/scenes/level/footprint.ts
+  isGround), and its `revived` case (model.ts l.2445) touches no mark, so a kept pool's mark is listed on
+  every picture through the rise. Whether the marks' painter (src/world/marks/paint.ts, edgesOf) lays the
+  rim's lines of such a pool inside the safety and after it is UNKNOWN: not read to its end, not ridden.
+  Before this cure no once-pool outlived a rise, so no picture test could have met one.
+- So a row for the keeper: a picture test of a once-pool kept through a rise, its mark and its edges on
+  every picture to its end; the owner by the file is the scene builder (model.ts), with the marks' painter
+  for paint.ts.
+
+NOT RUN: the whole npm test, npm run build, node tools/picks.mjs --check, the play proof, any stored ride,
+any bots ride, any picture. What is not run on the joined head stays owed on the cut of its round.
+UNKNOWN: whether a pool of a glob (skirmisher.ts) is met at a fall on the real loop; no ride of this file
+looks for one, and the cure reads the mark and not the maker.
+
+WHAT A PLAYER SEES. Before: a knight who fell in the bog beside a pool of bile and rose again saw the pool
+vanish with the bolts. Now: the bolts and the warnings go, the pool lies on to its own end, he can stand
+in it unhurt for the time of his safety (`revive_safety_s`), and if he still stands in it when the safety ends it
+grazes him once and is gone.
+
+ROOM ROUND (K1, 9:16 PM): on his YES of 9:19:02 PM four dead folders with no store were removed by their
+whole paths between two rides (/tmp/o-box/side2, /tmp/o-box/shadow, /tmp/o-box/aside, and dist in my clone):
+free disk 9,846 MB before, 10,420 MB after.
+
 ## Dec 11, 2026, 8:39 PM MT: ROW O3224, THE RIDER KEEPS NO MINUS ZERO: NO STORED RIDE MOVES BY IT (THE ELEVEN OF O1949 BELOW STAND AS THEY STOOD); MANIFEST NOT MOVED
 
 THE HEAD: agent/rider-no-minus-zero, three commits over 79e77589 (the joined food head below, main c8fa7029
