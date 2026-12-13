@@ -26,7 +26,7 @@
 // lead's term (b)); the seven other mounts' moments and Text 125 and 150 (the same two rows, the same layout's
 // frame; not drawn here); the picture record (pipeline/PICTURE-MEMORY.tsv is made at the join, kt88 (2)).
 // No test of this file is skipped: where no browser is found, or no python3 with Pillow, the test that needs it is RED.
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -34,6 +34,7 @@ import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import * as kitScript from '../../../pipeline/art/ui_kit.mjs';
 import { stripBoxes } from '../../../src/ui/kit-register';
 import { findBrowser } from '../../../tools/browser.mjs';
+import { answerBy, kept } from './drawn.mjs';
 import { WINDOWS } from './lay_measure.mjs';
 
 /** Every test of part one reads the built kit and decodes pictures: the named limit of a test that does (the lead's rule of Dec 4, 2026). */
@@ -188,14 +189,9 @@ describe('the two page pictures ship as the strips of their band (KIT 181; R210 
 const browser = (() => { try { return findBrowser() as { path: string; from: string }; } catch { return null; } })();
 const DIR = join(ROOT, 'out', 'work', 'tests', 'page_strips');
 const TOOL = join('tests', 'world', 'kit', 'stills.mjs');
-const draw = (args: string[]): Promise<string> => new Promise((resolve, reject) => {
-  const run = spawn(process.execPath, [TOOL, '--source', ...args], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
-  let said = '';
-  run.stdout.on('data', (d: Buffer) => { said += d.toString(); });
-  run.stderr.on('data', (d: Buffer) => { said += d.toString(); });
-  run.on('error', reject);
-  run.on('close', (code) => (code === 0 ? resolve(said) : reject(new Error(`stills.mjs ${args.join(' ')} ended with ${code}: ${said.split('\n').slice(-6).join(' | ')}`))));
-});
+/** One run of the stills tool by the kit's helper (KIT 201; tests/world/kit/drawn.mjs): it resolves with all the
+ * tool said, which the second row reads, and rejects with the tool's code and its last lines. */
+const draw = answerBy(TOOL, ROOT) as (args: string[]) => Promise<string>;
 type Still = { width: number; height: number; data: Uint8Array };
 const still = (kind: string, moment: string, window: string): Still => {
   const path = join(DIR, kind, `${moment}_${window}.png`);
@@ -207,40 +203,42 @@ const apart = (a: Still, b: Still, i: number): number => Math.max(Math.abs(a.dat
 const FRAMED = ['wide', 'ipad'];
 
 describe('the two page pictures drawn from their packs against the same drawn whole, in the four judged windows (the lead\'s term (a), kt90)', { timeout: READS_MS }, () => {
-  let broke: unknown = null;
   let answered = '';
 
-  beforeAll(async () => {
+  // KIT 201 (the lead's kt110 (6)): the draw's fault is KEPT by the kit's keeper and thrown by every row of this
+  // describe, so that it stands in the json reporter too. Before, a fault was kept by this file's own hand and
+  // thrown by the rows that read a still.
+  const drawn = kept(async () => {
     if (!browser) return;
-    try {
-      for (const name of TWO) if (!isSides(rowOf(name)?.strips)) throw new Error(`${name}: the row carries no \`strips\`: the kit ships the picture whole, and there is nothing to hold against it`);
-      rmSync(DIR, { recursive: true, force: true });
-      mkdirSync(DIR, { recursive: true });
-      // The two rows answered WHOLE: the register's own rows without `strips`, their files the whole pictures.
-      const lossless = (JSON.parse(readFileSync(join(ROOT, SRC, LOSSLESS), 'utf8')) as { files: Record<string, { ships: string; file: string }> }).files;
-      const parts = Object.fromEntries(TWO.map((name) => {
-        const { strips: _strips, ...row } = rowOf(name);
-        return [name, { ...row, from: `${SRC}/${Object.values(lossless).find((r) => r.ships === row.file)!.file}` }];
-      }));
-      const rows = join(DIR, 'whole.json');
-      writeFileSync(rows, JSON.stringify({ parts }));
-      // One run after another: no seat draws two at a time.
-      await draw(['--out', join(DIR, 'packs'), ...MOMENTS]);
-      answered = await draw(['--rows', rows, '--out', join(DIR, 'whole'), ...MOMENTS]);
-      await draw(['--without', TWO.join(','), '--windows', FRAMED.join(','), '--out', join(DIR, 'none'), ...MOMENTS]);
-    } catch (e) { broke = e; }
-  }, DRAWS_MS);
+    for (const name of TWO) if (!isSides(rowOf(name)?.strips)) throw new Error(`${name}: the row carries no \`strips\`: the kit ships the picture whole, and there is nothing to hold against it`);
+    rmSync(DIR, { recursive: true, force: true });
+    mkdirSync(DIR, { recursive: true });
+    // The two rows answered WHOLE: the register's own rows without `strips`, their files the whole pictures.
+    const lossless = (JSON.parse(readFileSync(join(ROOT, SRC, LOSSLESS), 'utf8')) as { files: Record<string, { ships: string; file: string }> }).files;
+    const parts = Object.fromEntries(TWO.map((name) => {
+      const { strips: _strips, ...row } = rowOf(name);
+      return [name, { ...row, from: `${SRC}/${Object.values(lossless).find((r) => r.ships === row.file)!.file}` }];
+    }));
+    const rows = join(DIR, 'whole.json');
+    writeFileSync(rows, JSON.stringify({ parts }));
+    // One run after another: no seat draws two at a time.
+    await draw(['--out', join(DIR, 'packs'), ...MOMENTS]);
+    answered = await draw(['--rows', rows, '--out', join(DIR, 'whole'), ...MOMENTS]);
+    await draw(['--without', TWO.join(','), '--windows', FRAMED.join(','), '--out', join(DIR, 'none'), ...MOMENTS]);
+  });
+  beforeAll(drawn.before, DRAWS_MS);
 
   afterAll(() => rmSync(DIR, { recursive: true, force: true }));
 
   it('the lead\'s figure stands for each of the four judged windows, and the page frame is laid in two of them', () => {
+    drawn.said();
     expect(Object.keys(MOST).sort()).toEqual([...(WINDOWS as string[])].sort());
     for (const window of FRAMED) expect(WINDOWS as string[]).toContain(window);
   });
 
   it('the stills are drawn: the kit as it ships, the two rows answered whole from the kit\'s own whole pictures, and the page frame left out', () => {
     if (!browser) throw new Error('no browser is found on this host (tools/browser.mjs): the two page pictures are not drawn, and the lead\'s term (a) is not held');
-    if (broke) throw broke;
+    drawn.said();
     expect(answered).toMatch(/their files answered [1-9][0-9]* times from the trial's own bytes/);
     for (const moment of MOMENTS) {
       for (const window of WINDOWS as string[]) for (const kind of ['packs', 'whole']) expect(existsSync(join(DIR, kind, `${moment}_${window}.png`)), `${kind} ${moment} ${window}`).toBe(true);
@@ -251,7 +249,7 @@ describe('the two page pictures drawn from their packs against the same drawn wh
   for (const window of WINDOWS as string[]) {
     it(`${window}: no px drawn from the packs differs from the same drawn whole by more than ${MOST[window]} of 255, and none outside the band of the page picture`, () => {
       if (!browser) throw new Error('no browser is found on this host (tools/browser.mjs): the two page pictures are not drawn');
-      if (broke) throw broke;
+      drawn.said();
       for (const moment of MOMENTS) {
         const packs = still('packs', moment, window);
         const whole = still('whole', moment, window);
