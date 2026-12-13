@@ -10,7 +10,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, views } from '../../src/data/index';
 import type { ProseValueName } from '../../src/data/index';
 import { BUDGET_NAMES, BUDGET_WAITS, CUE_IDS, CUT_CUES, LOOP_CUES, SoundEngine, factsOf, isLoop, planBudget } from '../../src/sound/index';
-import type { ContextLike, GainLike, SoundBudget, SourceLike } from '../../src/sound/index';
+import type { BudgetNumber, ContextLike, GainLike, SoundBudget, SourceLike } from '../../src/sound/index';
 import { SOUND_TEST_LIMIT_MS } from './limits';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
@@ -27,9 +27,11 @@ const NOW_S = 12;
 const LONG_S = 5;
 
 const prose = views.prose as unknown as Record<string, { unit: string; value?: number } | undefined>;
-const fields = Object.keys(BUDGET_NAMES) as (keyof SoundBudget)[];
+const fields = Object.keys(BUDGET_NAMES) as BudgetNumber[];
+/** The one thing of the budget that is no number: the gap of game-plan/SOUND.md l.152, held or not (tests/sound/flinch-gap.test.ts). */
+const THE_GAP = 'flinchGap' satisfies keyof SoundBudget;
 /** The number of the plan a thing of the budget is read from, in seconds where it is a time. */
-const planned = (field: keyof SoundBudget): number => {
+const planned = (field: BudgetNumber): number => {
   const name = BUDGET_NAMES[field];
   const value = proseNumber(name);
   return prose[name]!.unit === UNIT_MS ? value / MS_OF_A_SECOND : value;
@@ -83,7 +85,8 @@ const once = CUE_IDS.filter((cue) => !isLoop(cue) && !CUT_CUES.includes(cue));
 describe('the plan\'s budget of the sounds, read by name', () => {
   it('holds every thing of the budget, each the number of the plan under its name, a time in seconds', () => {
     const budget = planBudget();
-    expect(Object.keys(budget).sort()).toEqual([...fields].sort());
+    expect(Object.keys(budget).sort()).toEqual([...fields, THE_GAP].sort());
+    expect(budget[THE_GAP]).toBe(true);
     for (const field of fields) expect(budget[field], `${field}: ${BUDGET_NAMES[field]}`).toBe(planned(field));
     console.log(`sound budget of the plan: ${fields.map((field) => `${field} ${budget[field]} (${BUDGET_NAMES[field]})`).join('; ')}`);
   });

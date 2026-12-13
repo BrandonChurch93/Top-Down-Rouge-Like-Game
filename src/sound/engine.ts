@@ -268,15 +268,18 @@ export class SoundEngine {
     return [effectVoices, sameWeapon, sameEnemy, sameInterface, hitVoices, mountEffects].some((cap) => cap !== undefined);
   }
 
-  /** True where the budget holds a time between two voices of a cue: the window of one play, the gem ticks a second. */
+  /** True where the budget holds a time between two voices of a cue: the window of one play, the gem ticks a second, the gap of l.152. */
   private get timed(): boolean {
-    return this.budget.onceWindowS !== undefined || this.budget.gemTicksPerS !== undefined;
+    return this.budget.onceWindowS !== undefined || this.budget.gemTicksPerS !== undefined || this.budget.flinchGap === true;
   }
 
   /**
    * True for a firing that comes too soon after the last voice of its cue: inside the window of one play ("one
    * play for an attack inside 0.05 s however many bodies it strikes", game-plan/SOUND.md l.166), or, for a gem
-   * tick, sooner than the budget's ticks a second allow ("held to about ten a second", l.170).
+   * tick, sooner than the budget's ticks a second allow ("held to about ten a second", l.170), or, for a sound
+   * that is not on every flinch, sooner than its gap ("It does not play on every flinch: the build sets the
+   * shortest gap between two plays", l.152; src/sound/budget.ts, CueFacts.spareS). Each counts from the last
+   * voice of the cue that started: a firing refused moves nothing on.
    */
   // PICK (l.166 says the window "for every hit and status row"; the engine is fired cue by cue and a second voice
   // of any one sound inside the window is the same sound twice at once): the window holds every cue played once,
@@ -288,8 +291,9 @@ export class SoundEngine {
     const before = this.last.get(cue);
     if (now === undefined || before === undefined) return false;
     const since = now - before;
-    const { onceWindowS, gemTicksPerS } = this.budget;
+    const { onceWindowS, gemTicksPerS, flinchGap } = this.budget;
     if (onceWindowS !== undefined && since < onceWindowS) return true;
+    if (flinchGap === true && facts.spareS !== null && since < facts.spareS) return true;
     return facts.gem && gemTicksPerS !== undefined && since * gemTicksPerS < ONE_TICK;
   }
 

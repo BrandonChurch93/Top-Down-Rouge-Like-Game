@@ -35,7 +35,16 @@ export interface SoundBudget {
   gemTicksPerS?: number;
   /** "About three mount effects sound at once" (l.170): how many. */
   mountEffects?: number;
+  /**
+   * "It does not play on every flinch: the build sets the shortest gap between two plays and tunes it at the play
+   * stop" (l.152): true where that gap is held. The gap is no number of the budget: it is the sound's own length
+   * (CueFacts.spareS, and the PICK there).
+   */
+  flinchGap?: boolean;
 }
+
+/** The things of the budget that are numbers of the plan: every one but the gap of l.152, which is held or not. */
+export type BudgetNumber = Exclude<keyof SoundBudget, 'flinchGap'>;
 
 /**
  * The name of the plan's value each thing of the budget is read by: the values of the plan's prose the data holds
@@ -55,7 +64,7 @@ export const BUDGET_NAMES = {
   onceWindowS: 'sound_attack_once_window_s',
   gemTicksPerS: 'sound_gem_ticks_per_s_max',
   mountEffects: 'sound_mount_effects_max',
-} as const satisfies Record<keyof SoundBudget, ProseValueName>;
+} as const satisfies Record<BudgetNumber, ProseValueName>;
 
 /**
  * The values of the plan for the sound that no rule of the sound reads yet: the fade of the sounds of skipped
@@ -74,8 +83,9 @@ const UNIT_MS = 'ms';
  * handed in seconds, which the audio context counts in: the data turns no unit.
  */
 export function planBudget(): SoundBudget {
-  const budget: SoundBudget = {};
-  for (const [field, name] of Object.entries(BUDGET_NAMES) as [keyof SoundBudget, ProseValueName][]) {
+  // The gap of l.152 is the plan's and is held; it reads no number (CueFacts.spareS).
+  const budget: SoundBudget = { flinchGap: true };
+  for (const [field, name] of Object.entries(BUDGET_NAMES) as [BudgetNumber, ProseValueName][]) {
     const value = proseNumber(name);
     budget[field] = (views.prose[name] as { unit: string }).unit === UNIT_MS ? value / MS_PER_S : value;
   }
@@ -141,6 +151,16 @@ const FLOOD_WORDS = 'flood of gems';
 const GEM_KIND = 'gem';
 /** The trigger of a gem that is large or merged: only a gem has a size. */
 const GEM_SIZE_TRIGGER = 'pickupCollected.size';
+/** The columns of a row's own words of when it plays, and of its length in seconds. */
+const WHEN_COLUMN = 'plays_when';
+const LENGTH_COLUMN = 'length_s';
+// PICK (l.152 says "A sound that a card's Flinch pose names ... does not play on every flinch" and names no row of
+// the list; the rows it added say of themselves "not on every flinch", game-plan/sound/cues.tsv l.921 to l.930, and
+// the lords' rows of effort and flinch "not on every hit", e.g. l.1018): a row is held to the gap where its own
+// words of when it plays hold these, in any case of letters, and is told by no id. The rows that say "each time
+// the body flinches" (Land 4's four) and the coffer's lid ("Flinch key 3") do not say so and are not held. To
+// undo: the line of `spareS` in factsOf.
+const SPARE_WORDS = 'not on every';
 
 /** What a cue is to the budget. */
 export interface CueFacts {
@@ -160,6 +180,15 @@ export interface CueFacts {
   mount: boolean;
   /** True for the flood of gems (l.170). */
   flood: boolean;
+  /**
+   * The shortest gap between two plays of a row that says it does not play on every flinch, or every hit (l.152),
+   * in seconds; null for every other cue.
+   */
+  // PICK (l.152: "the build sets the shortest gap between two plays and tunes it at the play stop"; the plan names
+  // no number and the data holds no setting for it, and no number of the game is typed here): the gap is the
+  // sound's own length, the list's column `length_s`: such a sound does not begin again while its last play still
+  // sounds. To undo: a setting the lead names, read by the budget as its other numbers, in place of this field.
+  spareS: number | null;
 }
 
 const cueRows = soundCues as Readonly<Record<string, Record<string, string | number | null> | undefined>>;
@@ -199,6 +228,7 @@ export function factsOf(cue: string): CueFacts {
     gem: (pairing[cue] ?? []).some((pair) => pair.trigger === GEM_SIZE_TRIGGER || (pair.trigger === 'pickupCollected' && pair.key === GEM_KIND)),
     mount: letter === MOUNT_GROUP && !isLoop(cue) && !hurt,
     flood: !music && String(cueRows[cue]?.[NAME_COLUMN] ?? '').toLowerCase().includes(FLOOD_WORDS),
+    spareS: String(cueRows[cue]?.[WHEN_COLUMN] ?? '').toLowerCase().includes(SPARE_WORDS) ? Number(cueRows[cue]?.[LENGTH_COLUMN]) : null,
   };
   known.set(cue, facts);
   return facts;
