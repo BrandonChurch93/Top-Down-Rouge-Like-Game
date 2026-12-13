@@ -28,7 +28,7 @@ import type { ClipName } from '../../../src/world/bodies/clip';
 /** The window's sides in L at no zoom with the HUD's strip, as the rules hold them (State.view.base). */
 type Base = { w: number; h: number; hudTop: number };
 /** One still: its sum, its tick, the body and its place in px of the window, the px a L drawn, the window's own px a L, the rules' zoom and how many ticks it has stood, the fight. */
-type Still = { sha256: string; tick: number; id: number; look: string; form: string; px: number; py: number; radiusPx: number; pxPerL: number; basePxPerL: number; zoom: number; stood: number; key: string; clear: { weaponShapes: number; hazards: number; hit: boolean; entryMarks: number }; card: string; fight: number; lord: number; base: Base; paintedInView: number };
+type Still = { sha256: string; tick: number; id: number; look: string; form: string; px: number; py: number; radiusPx: number; pxPerL: number; basePxPerL: number; zoom: number; stood: number; key: string; clear: { weaponShapes: number; hazards: number; hit: boolean; entryMarks: number; lately: number }; card: string; fight: number; lord: number; base: Base; paintedInView: number };
 type Window = { width: number; height: number; part: string; drawnL: number; game: { painted: { rider: boolean; spark: boolean } }; field: Still & { ring: null }; ring: Still & { ring: { px: number; py: number; rPx: number; r: number } }; drawnPx: { field: number; ring: number }; ringShareOfField: number };
 const RECORD = 'assets-src/body-common/proof/ring-zoom.json';
 const M = (existsSync(resolve(RECORD)) ? JSON.parse(readFileSync(resolve(RECORD), 'utf8')) : null) as null | {
@@ -53,7 +53,8 @@ const WALKING: ClipName = 'move';
  * THE GAME'S OWN PAINTERS (the knight, his weapons, a hit's spark: dev.ts, gameOn), not by the scene's stand-ins. Clear: no shape of
  * a weapon of the knight and no hazard's on the body, no hit on it in the ride, no entry mark of a call standing (stills run B of
  * Dec 13, 2026, 7:22 AM MT caught a field's body under the knight's weapon and every ring's helper at its entry mark). Undo: the
- * clause THE BODY STANDS CLEAR, and `clear` and `game` out of the record.
+ * clause THE BODY STANDS CLEAR, and `clear` and `game` out of the record. LATELY: the painters' spark, drops and fan outlast the hit and
+ * the shape (stills run C, 7:43 AM MT: a field's body under a neighbour's hit), so the looker remembers them for its steady time.
  */
 const SUM = /^[0-9a-f]{64}$/;
 const sumOf = (path: string): string => createHash('sha256').update(readFileSync(resolve(path))).digest('hex');
@@ -128,9 +129,9 @@ describe('A BODY INSIDE A RING\'S ZOOM BESIDE THE SAME BODY IN THE FIELD, THE GA
     }
   });
 
-  it('THE BODY STANDS CLEAR AND THE WORLD ABOUT IT IS THE GAME\'S OWN: on neither still does a shape of a weapon of the knight or a hazard\'s touch the body, it was not hit in the ride, and no entry mark of a call stands; the knight and a hit\'s spark are laid by the game\'s painters, not by the scene\'s stand-ins', () => {
+  it('THE BODY STANDS CLEAR AND THE WORLD ABOUT IT IS THE GAME\'S OWN: on neither still does a shape of a weapon of the knight or a hazard\'s touch the body, it was not hit in the ride, no entry mark of a call stands, and nothing of a weapon or of a hit fell on its place within the steady time; the knight and a hit\'s spark are laid by the game\'s painters, not by the scene\'s stand-ins', () => {
     // each count is of things that must not be: none. No number of the game.
-    const NONE = { weaponShapes: 0, hazards: 0, hit: false, entryMarks: 0 };
+    const NONE = { weaponShapes: 0, hazards: 0, hit: false, entryMarks: 0, lately: 0 };
     for (const name of WINDOWS) {
       const w = M!.windows[name]!;
       expect(w.game?.painted, `${name}: the game's own painters`).toMatchObject({ rider: true, spark: true });
