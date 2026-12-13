@@ -372,6 +372,14 @@ describe.each(TABS)('the Outfitter\'s looks of Round pictures with no row of the
     }
   });
 
+  // THE SECOND LOT WHOLE (the nine armours of Round 4): a tab is not done while a look of its group waits on a Round
+  // picture its words do not hold. Red on the tree that cut three of the nine; green when the words hold all nine.
+  it('no look of the tab is left not cut because its Round picture is none of the words\': every Round picture the catalogue names for the tab is cut here or by its row of the approved list', () => {
+    const r = record(tab);
+    expect(r.order.length).toBeGreaterThan(0);
+    expect(r.notCut.filter((n) => n.why === NOT_OF).map((n) => n.id)).toEqual([]);
+  });
+
   it('a cut names the picture its tile asks of the layout in every window: the name a binder would lay it under', () => {
     const r = record(tab);
     expect(Object.keys(r.windows).length).toBeGreaterThan(0);
