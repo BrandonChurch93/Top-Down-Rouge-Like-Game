@@ -137,8 +137,17 @@ vi.setConfig({ testTimeout: REAL_RIDE_MS });
  * this mover. No clause is moved. THE OWNER'S OWN LINE holds a newer text of this file with another seed
  * (his word of 9:27 PM MT): where the two lines meet, this constant is not picked by hand; the scan is
  * ridden once more on the joined tree and its seed written there.
+ * RIDDEN ONCE MORE ON THE JOINED TREE, AS THAT LINE ASKS (the cut of the tenth round at 48c610d2, which holds
+ * the bosses' builder's b232b997 and the roles' builder's 5084c267 by one merge; Dec 13, 2026, 10:25 to
+ * 10:26 AM MT; the lead's lb240s (3), as above). Not by the scan's script, for the reason given above: ONE
+ * ride of this file alone, begun at 0 on, by the landing builder on his seat; the search rode the seeds
+ * upward and printed what each met. At 0, 1, 2, 3, 4 and 5 on the two fights never differed in the 18000
+ * ticks of the fight: no lock is turned there. At 6 on both tell the Muster Line on the tick the two first
+ * differ. The seeds after 6 on were not ridden. Taken: 6 on, the lowest seed at which the Muster comes about
+ * on this tree; it is the number found on the join of the contract line, found anew here and not carried
+ * over. No clause is moved.
  */
-const MUSTER_SEEDS_ON = 0;
+const MUSTER_SEEDS_ON = 6;
 /**
  * The seeds the Muster's clause may try: the size of the search that found its seed (the 30 seeds from the
  * bed's first), tried from MUSTER_SEEDS_ON on and round again. A size of the test, no number of the game.
