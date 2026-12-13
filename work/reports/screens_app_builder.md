@@ -1,3 +1,429 @@
+## Dec 13, 2026, 2:14 PM MT. THE HEAD b49432c390363c94e7243d557d75fe0fff0e9d16 STANDS AT ORIGIN agent/screens-hand-laid
+
+PUSHED at 2:14 PM MT on K1's yes of 2:14:00 PM, once, forward only: before 255fb52589bf9b039b7151f19abbccca26ce4f74,
+after b49432c390363c94e7243d557d75fe0fff0e9d16 (read back), 25 commits, no merge, trailer check 0. Handed in to
+the lead by its full sha at 2:14:55 PM (row O3640) with one cut of the hint under the pill at Text 100 and 125.
+A push to my own name, NOT LANDED: its place in a round is behind the kit builder's KIT 203 (the lead's kt122).
+src/data/MANIFEST.json and the stored rides do NOT move (MEASURED: no path of src/data in the 25).
+The carried files of src/ui/layouts, kit_parts.json, styles.json and assets-src do NOT move (MEASURED by the list
+of the 60 paths the 25 change; 20 of them under src/ui/laid). The sheets builder has the name (2:14:27 PM).
+
+EVERY ONE OF THE 25 STANDS UNDER A PASSED ON TEXTS, a pass of texts and no leave to land:
+ - the six of step 2 (2934435b, 6298104b, 8c54f5a5, d64334b4, 2c8f454b, 8a487508): floor reader 5, 2:13:30 PM,
+   never read before that hour;
+ - A to E (800fbf11 to fdd367fb): floor reader 5, 1:58:45 PM;
+ - G to K: floor reader 8, 9:53:07 AM; L 11:09:19 AM, M 11:09:27 AM, N 11:24:38 AM; P and Q 12:06:20 PM; R and S
+   1:00:00 PM; T and U 1:53:14 PM, no condition left at 1:59:20 PM.
+A SLIP of mine, said: at 1:54 PM I asked K1's yes for the push while sixteen of the 25 had no reader's line; K1
+asked whose PASSED each stood on, I counted nine from my notes and said so, and the push waited on the sixteen.
+
+REDS THE HEAD CARRIES, by file and count: tests/ui/paint-hold-ride.test.ts, 2 failed of 18, on the list ridden
+over K at 9:57 AM (it waits on KIT 203). NO LIST WAS RIDDEN AFTER K: L to U are held by files ridden alone.
+NOT RUN on U: the whole npm test, the quick list, build, hostcheck, the whole page check.
+The sections under this one say each piece, newest on top: T and U; row O3780 (another head, 2df4fd78, at origin
+agent/screens-watch-o3780); R and S; P and Q; L, M and N; G to K; the door's head with the six and A to E.
+
+## O3640, THE TEST IS WHAT WAS WRONG (the lead's sa160 (4) of 1:12 PM and sa161 of 1:52 PM MT, Dec 13): commits T and U over S
+
+Tests alone, one path, tests/ui/lay-hand.test.ts; nothing of src moves. src/data/MANIFEST.json and the stored
+rides do NOT move. Read by floor reader 8: PASSED ON TEXTS of T and U, 1:53:14 PM MT, no condition left (1:59:20 PM).
+T d5dd56f84d9dbccbcf4eaa20a56029ac6a017122 (RED BY INTENT; 9 lines in, 4 out): the clause of rule 3 (b) reckons the
+capitals' row as the painter lays it on a whole pixel (src/ui/strip-words.ts `inkRow`). MEASURED alone on T: 1
+failed, 16 passed; seven files of the phone on its side at Text 150, "5.63 pt above, 4.40 pt below".
+U b49432c390363c94e7243d557d75fe0fff0e9d16 (GREEN; 48 in, 2 out): the lower gap is reckoned from the foot of the
+frame's own PAINT, read off the kit's picture (card.frame.default.png, its middle column) and not typed.
+MEASURED alone on U: 17 passed of 17. Type check exit 0 on the text before one clause of a comment turned.
+
+PICK (the lead's sa161 (2): it stands): THE FOOT OF THE FRAME'S OWN PAINT IS ITS DARK EDGE, paint to paint, the
+edge in. Marked at `paintFoot` with its undo.
+WHAT THE CLAUSE DOES NOT HOLD (sa161 (3)), the three sets of figures, MEASURED, how far the two gaps of rule 3 (b)
+lie apart at Text 100, 125 and 150 on the phone held on its side:
+ - by the dark edge counted as paint (one row, 0.43 pt): 0.23, 0.59, 0.81 apart. GREEN at the three.
+ - by the last row an eye tells (two rows, 0.85 pt): Text 125 is 11.33 over 12.36, more than the rule's 1 pt apart.
+ - by the gold (three rows, 1.28 pt): 1.08 and 1.45 apart at Text 100 and 125 (18.80 over 19.88, 11.33 over 12.78).
+The edge (0,0,0) and the row under it (3,3,1) lie within four of 255 of the field's (4,3,1): what an eye takes
+for the card's foot lies higher, and by it the two gaps are up to 1.45 pt apart (the gold at Text 125). No
+second clause and no new number holds that; the comment at the clause says it.
+NOT RECKONED: a card lower than its two corners, which `lay` draws at a smaller scale (not sought through every
+window).
+THE FAINT LAYER floor reader 8 saw on the first card's still (three of 255): (7,4,2) over the field's (4,3,1),
+in the plain still too: the ride's own picture under the hand's dark shade. No sheet.
+THE LOOK at Text 100 and 125 (sa161 (4)): one cut at true size from the stills held (1:57 AM MT; the two laid
+files have not moved since 1:49 AM), scratch, in no commit.
+NOT RUN: every other file, the whole npm test, the quick list, build, hostcheck, the page check, a new still.
+
+## Row O3780 (the lead's lb257): THE WATCH OF THE THREE FIRST-LESSON FILES GIVES GROUND. Tests alone; handed in 1:50 PM MT, Dec 13
+
+ONE head on a name of its own, NOT on this branch: 2df4fd783746d999406d6f08816d5f4799ed7737, one commit over the
+tip of the cut 557254eb237a4a972c96e5d799a9699cd2bff68c (trial/t70), tree d4dff699925156df1f936105fc6fcc9e5b082ab7;
+at origin agent/screens-watch-o3780 (pushed 1:43 PM MT, exit 0, read back equal). Read by floor reader 5: PASSED,
+1:36:29 PM. src/data/MANIFEST.json and the stored rides do NOT move; nothing of src moves.
+FOUR PATHS: tests/app/next-hand.ts (new, 80 lines, blob 8ffeab6e755b73383680aab965f7c83152b6c774) and three calls
+in each of tests/app/first-hand-lesson.test.ts, first-hand-lesson-windows.test.ts and
+tools-lesson-entrance-only.test.ts (3 lines in, none out, each). No expect out, bent or loosened; the counts
+26, 49 and 74 are kept.
+THE WAY, a PICK marked in tests/app/next-hand.ts (the lead's lb257 (5): it stands; undo: its three calls and the
+file): the second hand is owed by the test's own hand (`oweHand`), as tests/app/hand-chain-counter.test.ts lays
+its hands: the level is laid, not earned; no rider that moves, no health held. It answers false in silence on an
+ended ride or a page that is no hand, and throws only for a living ride.
+MEASURED on my seat (the tree of S, whose enemies are those of before the laying, so no proof of lb257 (4)):
+tools-lesson-entrance-only 26 of 26, first-hand-lesson 74 of 74, type check exit 0; a probe in scratch: on the
+four windows at the three Text sizes, with and without the counted Level Up moment, `oweHand` laid a level in 24
+of 24 and the next hand stood one step after; three falls laid answered false.
+STATED by the landing builder and K1: the head joined in the cut at 748555bb960b5ef1569e5377bdd5fd74cf728ba0, the
+three files 26, 49 and 74 green there, the six rides of lb257 (4) green. NOT RUN by me: those six, the windows
+file anywhere, the quick list, the whole npm test, build, hostcheck.
+TWO STOPS OF MINE on the way, for the next seat that commits in a blobless store: a commit without a laid tree
+needs `git write-tree --missing-ok` (51 blobs of the tip are not held here), and a push needs the commit origin
+tells for its nearest name to stand in the store (one fetch of one sha more, a guard in the script).
+
+## O3640, THE CLEAR GIVES, NOT THE TAILS (the lead's sa159 of 12:38 PM MT, Dec 13): commits R and S over Q
+
+R 325fb145bbef0b950d8c7d9dc09791f9b321f8fb (red first), S 2f992533905574ac4113537d89175b95bcf0730f (the cure). Read
+by floor reader 8: PASSED ON TEXTS of R and S, 1:00:00 PM MT, Dec 13.
+
+FOUND on the stills of 11:58 AM (of the tree that became Q): the page did NOT hold rule 3 (b) at the phone on its
+side, Text 150: the hint's capitals 6.8 pt under the pill, the count plates 4.4 pt under the cards. CAUSE, READ:
+src/ui/strip-words.ts `capsOnPlates`, its last pass, sets a word alone on its ground with its capitals on the
+ground's middle; Q's ground gave at its top and not at its foot. Q's test reckoned the gap from the hint's BOX
+and did not see it. The section under this one says "4.4 pt above, 4.4 pt below" for Q: TRUE OF THE FILE, NOT OF
+THE PAGE.
+MY FIRST CURE (the tails give, 1.7 pt of tail under the ground; texts to floor reader 8 at 12:32 PM) was never
+committed: the lead ruled sa159, the clear gives. CORRECTIONS of my own lines: my 12:32:36 PM line to the lead
+said the tail shows on "seven hands"; five hands' words carry a tail (the two pick prompts carry none). My
+11:32:44 AM figures (3.2 / 4.4 / 5.1) were of the tree before Q.
+R (the red test alone) and S (code, inputs and 12 laid files): see their messages. AS LAID (pt): resting hands'
+ground [239, 90.9, 384.7, 19.5] round 4.7, capitals 5.3 under the pill, plates 4.4 under the cards, clear 1.2
+(the lead reckoned 1.3), the tail on the ground's foot, words 5.3 right of the middle.
+PICKS: the lead's working pick (sa159 (1); the look ruled on the sheet); mine in it: the hint goes down by
+`within_pt` less the file's grain (lay-hand.mjs at `drop`; undo: without `- GRAIN`); the ends' pick of Q
+(`hintRound`) stands and gives round 4.7 there. A CLAUSE TURNED by sa159 (1): part (4) of the hint clause reads
+`>= 0`. The inputs gain hint.rim_clear_least_pt 1 (his "never under 1 pt").
+READ OFF THE STILLS: the ground's fill is (9, 7, 4) over the dim field's (4, 3, 1): it hardly reads there.
+
+## THE HINT'S PLACE OF THE LAID HAND AT TEXT 150 (the lead's sa157 of 11:27 AM and sa158 of 11:33 AM MT, Dec 13)
+
+Two commits over N 4cab1358: P 6a76b7867ebd61cef27e29a4c0f33d5c1628d4f2 (the red tests alone) and Q
+9f62c125e048045a4dda30fac752c0db8cdef235 (the cure), read by floor reader 8 (GO on texts, 12:02 PM MT; PASSED ON
+TEXTS of P and Q, 12:06:20 PM). src/data/MANIFEST.json and the stored rides do NOT move.
+
+WHAT A PLAYER SAW (MEASURED on the stills of 11:16 AM and in the files): on the phone held on its side at Text
+150 the dark ground under the hint lay 2.7 pt (8 px) ON the gold rim of the pill, and the hint and each lesson
+stood 16.2 pt (49 px) right of the page's middle.
+WHAT A PLAYER SEES NOW (MEASURED in the files; the stills of 11:58 AM are in no commit, and what they showed
+against rule 3 (b) is the section over this one): the ground ends 2 pt under the pill's rim; one line, nothing smaller; the hint 3.6 pt right of the middle (6.1 pt on a hand of heal and
+gold alone); "Choose a weapon or relic" on the middle with its whole ground; the tools' lesson 4.3 pt right.
+At Text 100 and 125 no file moves. Rule 3 (b) of 038 at Text 150: 4.4 pt above, 4.4 pt below (6.9 and 6.9 on
+the hand of heal and gold alone), held by tests/ui/lay-hand.test.ts within 1 pt.
+
+THE LEAD'S RULING (sa158): WAY 1. One line; the ground keeps 2 pt off the build's rows; its side padding gives
+down to its top padding; the words stand right of the middle by what that forces and no more.
+
+A FIGURE OF MINE PUT RIGHT. My line of 11:32:44 AM gave 3.2 pt for the padding and 4.4 pt and 5.1 pt for the
+offsets. I had read the pill's rim 3.4 pt inside its box (that is where its dark face ends). The pill's picture
+is painted to the foot of its box (src/ui/part-edges.json `paint` [0,0,0,0]; the still's row 268 of 269). By
+the rule as ruled the figures are 2.4 pt, 3.6 pt and 4.3 pt.
+
+TWO CLAUSES TURNED (pr238), each named as turned in its file:
+- tests/ui/lay-hand.test.ts: the clause that held the script's own pick (the hint right of the rows with its
+  whole padding) is out of "038 rule 3 (b) and (c)"; the clause "the hint stands on the page's middle ..."
+  stands in its place. RED first: 1 failed of 15 ("the ground's edge at 89.4, the pill's rim at 89.7").
+- tests/ui/hand-hint-lesson.test.ts: a lesson stood about the hint's own middle, never wider than the script's
+  box; now it stands as the hint stands. Teeth by made cases. RED first: 4 failed of 7.
+
+PICKS (mine; each marked PICK at its line with its undo):
+1. src/ui/lay-hand.mjs: the padding is measured to the INK of the letters, not to the hint's box (from the
+   box it is under nought at Text 150). Undo: `inkOver` is `hintTop - shadeTop`.
+2. src/ui/lay-hand.mjs: the ground's foot stays where the plan's padding has it. Undo: at `shadeFoot`.
+3. src/ui/lay-hand.mjs: the ground's round ends give where the padding has given (8.3 for 10.4), so that no
+   letter stands over the rim. Undo: `hintRound` is `half`.
+   (Floor reader 8's T2: the undo of 2 as first written does not stand at Text 150, a tail under the ground;
+   said at the line with the choice that stands.)
+4. src/ui/hand-face.ts (it stood): the shade hugs the lesson. Undo there.
+5. src/ui/hand-face.ts (it stood UNMARKED, found by floor reader 8, T1): a lesson's ground begins no further
+   left than the hint's, pressed or not; at Text 100 and 125 the tools' lesson so keeps about half a point less
+   than the plan's padding a side (RECKONED by him, not run). Undo: `left`.
+FOR THE LEAD'S EYE (floor reader 8's E1 to E5, his sheet WORD-PQ-fr8.md, md5 1e596acc73cdeb5f6eaa19530c7f737f):
+the top edge 0.2 pt under the hint's box; capitals 2.35 pt over the ground's middle where no tail; ends of 8.3
+with 4.2 pt of straight side on the resting hands; THE FIRST CARD'S LESSON STANDS ON ENDS CUT FOR THE HINT
+(8.3) though it keeps its whole padding: against my own words at pick 3, NOT CURED here; four places across.
+KEPT FOR THE NEXT TOUCH (his N1 to N3): no tooth on the other side of pick 3; no clause holds the ground's
+foot; the weight typed a second time (`HINT_WEIGHT`), and a list with no dim lays no lesson without a word.
+THE LEAD'S PICKS at their lines: sa157 (3) (ii); sa157 (3) (i) as amended by sa158 (2).
+
+MEASURED, each file alone, all exit 0 with the cure: tests/ui/lay-hand.test.ts 15; tests/ui/hand-hint-lesson
+.test.ts 7; tests/app/laid-hand-lesson-in-hint-place.test.ts 7; tests/ui/lay-prompt.test.ts 2; tests/app/
+first-hand-lesson-windows.test.ts 32 passed, 17 expected fail (as before); tests/app/hand-ahead-dress.test.ts
+10; tests/ui/binders/first-hand-lesson.test.ts 45; tests/app/hand-laid-door.test.ts 4; tests/app/hand-laid-
+says.test.ts 16; tests/ui/element-pill-clear-of-tags.test.ts 14; tests/app/laid-hand-element-on-demand.test.ts
+4; tests/app/banish-pill-element.test.ts 13; tests/app/card-ribbon.test.ts 14; tests/app/card-fit.test.ts 29.
+The type check exit 0. node src/ui/lay-hand.mjs --check and node src/ui/lay-prompt.mjs --check: 24 and 12
+files, 0 not as laid.
+NOT RUN: the whole list, the quick list, the build, the hostcheck, the page check. NOT MEASURED: the other
+windows (the phone on its side is the one family a script lays).
+
+## O3640, THE LESSON STANDS IN THE HINT'S PLACE OF A LAID HAND (the lead's sa153): commits L, M and N over K
+
+L b8f08db67b703f5d1c864e5b44403e1094e7d498 (RED), M dbb7f493db3f18fb6a760d60ca6a5ed408df1153 (the cure), N
+4cab1358b162b299ebd4c4821b38ba257878dbb0 (the still tool). Read by floor reader 8: PASSED ON TEXTS, L 11:09:19 AM,
+M 11:09:27 AM, N 11:24:38 AM MT, Dec 13. src/data/MANIFEST.json and the stored rides do NOT move.
+Below, first the text the reader had BEFORE the commits (10:57 AM), then what came after his word.
+
+Apps builder, Dec 13, 2026, 10:57 AM MT. Nothing committed, nothing pushed. Row O3640 (the lead's sa153 (1) to (4)):
+on a hand a script has laid the lesson stands in the HINT'S place, one lesson a hand.
+The tree as ONE patch: /tmp/t60/tips/join/patch/lesson-head.patch, md5 24e1052031cf1c74360d86c6e2290cf7, 534 lines,
+seven files (two new).
+
+### The plan and the ruling
+- kit/addenda/037-level-up-is-a-moment.md l.141, rule 15: "The hint and the first hand's teaching caption share
+  one place and never stand together: the lesson, when one is due, stands there."
+- sa153: in the hint's place, in the hint's look and size; ONE lesson a hand (the first card's on the first hand,
+  the tools' on the next, the hint after); "a lesson that does not fit there is not laid and is named with its figure".
+
+### What was found, MEASURED (units of the file; the same in all six resting moments)
+| Text | the hint's box | the hint's own words | "Choose a weapon or relic" | "Reroll, Banish and Hold use charges. Skip is free." |
+|---|---|---|---|---|
+| 100 | 270.9 | 250.93 | 127.42 | 251.82 |
+| 125 | 338.7 | 313.66 | 159.28 | 314.78 |
+| 150 | 406.4 | 376.40 | 191.13 | 377.73 |
+Both lessons fit the script's box in all 18 resting files: NO cell is named as not fitting. The tools' lesson is
+about one unit wider than the hint's own words, so it stands in the script's box with a little less padding
+(at Text 150: 14.3 a side for 15). The six files of a pick step hold the step's words in the hint: no lesson there.
+A first rule of mine (the shade within the cards' span) refused the tools' lesson on hand_fallback_only at Text
+150 (the script's own hint reaches past the two cards there, 645.4 against 630): given up before any yes was used.
+
+### The cure
+- src/ui/hand-face.ts (mine): `lessonInHint(key, elements, file)` pure; `sayInHint(elements, lesson)`.
+  PICK at its line: the shade hugs a shorter lesson, never wider than the script's box. Undo: `width` is the hint's own.
+- src/ui/binders/first-hand-lesson.ts (floor reader 1's): his YES BY PATH AND BY SUM, 10:50:39 AM MT, for the text
+  md5 004917421f1c52580fe81583b61498a9 (the diff 81f66c5d7edb5cf4869b022489db3fd1, 74 lines); his yes of 10:48:30
+  for 2f3d1cbc was given up with the first rule.
+- src/ui/binders/level_up.ts (mine): one call beside `lowerHandForLesson`.
+- src/app/hand-ahead-dress.ts (mine): on a laid hand no plate laid ahead; the hint laid ahead saying the lesson.
+
+### Red first, MEASURED alone with the cure out of src (src as ec14fbca), then the cure laid back by its sums
+- tests/app/laid-hand-lesson-in-hint-place.test.ts: 6 failed, 1 passed.
+- tests/app/hand-ahead-dress.test.ts (the gap's clause turned BACK to `true` for every window): 1 failed, 9 passed.
+### Green with the cure, MEASURED, each file alone
+laid-hand-lesson-in-hint-place 7 | hand-ahead-dress 10 | tests/ui/hand-hint-lesson 6 | tests/ui/binders/first-hand-lesson 45 |
+tests/app/first-hand-lesson 74 | first-hand-pick-step-caption 49 | tools-lesson-entrance-only 26 |
+tests/lands/la8/hand-one-open-lesson-plate 14 | hand-ahead-file 10 | hand-ahead 6 | tsc exit 0 (on the whole cure).
+Control of tests/ui/hand-hint-lesson (the fit's clause out of `lessonInHint`, laid back by its sum): 1 failed, 5 passed.
+NOT RUN: any list, the build, the page check, the stills (Text 100 and 150, sa153: K1's line, asked after the commits).
+
+### Named, not hidden
+1. Both app tests now await the table of widths (`widths()`), as tests/app/card-ribbon.test.ts does. Before the table
+   has come a measure answers null, the lesson is not laid and not marked, and the hand is laid again when it comes
+   (src/ui/own-words.ts). NOT MEASURED on a page.
+2. Floor reader 1's word: on a frame that draws the cards before (a chain) the hint keeps the going hand's lesson
+   while the app names the open hand's as laid. No test here rides a chain.
+3. The hint's own turn on a third hand is not ridden (the still knight is defeated before it).
+4. A slip of mine, told to K1: three rides typed in one call near 10:51 AM; my guard refused two, one rode alone.
+
+### The commits, each by commit.sh (md5 9440d4749e50cca025a42bee2d8d69e4, unchanged), one call each
+| | paths (md5) | numstat (md5) | message (md5, lines) |
+|---|---|---|---|
+| L RED | tests/app/hand-ahead-dress.test.ts, tests/app/laid-hand-lesson-in-hint-place.test.ts (835713a6278be18e73cc66fbd0cbca71) | 8/7, 169/0 (4b6b384208ce88c1c19601d29c89da47) | msg/L.txt 37ac94f8bf3f81f327eb0bc7181e3bed, 17 |
+| M cure | src/app/hand-ahead-dress.ts, src/ui/binders/first-hand-lesson.ts, src/ui/binders/level_up.ts, src/ui/hand-face.ts, tests/ui/hand-hint-lesson.test.ts (507305b19a615f324a9105880fb71e3b) | 16/2, 36/10, 5/1, 42/0, 123/0 (f2c71b5ba1912ab9abfdc19789963277) | msg/M.txt 802f238c47cd9c11cf8396316d5ed0b2, 32 |
+L on ec14fbca5785e9bf56acb939e8260b6b82d282d8; M on L. tsc at L alone: NOT RUN (the two tests import only what stands).
+This head stands OVER the door's head, which is red in tests/ui/paint-hold-ride.test.ts until KIT 203: no push asked.
+
+### After the reader's word
+AFTER THE READER'S WORD (floor reader 8, WORD-2680, md5 ccbe4894f798edcb347283452b7968f6, 11:05:55 AM MT, by the
+keeper's PICK 2680; floor reader 5, held, lets it stand as his). TEXTS ALONE were read by him, no tree, no ride.
+- L COMMITTED on his GO: b8f08db67b703f5d1c864e5b44403e1094e7d498 (parent ec14fbca, tree cbfdd58a, 8/7 and 169/0).
+- M COMMITTED on his GO WITH TWO THINGS and K1's YES by the sum of floor reader 1's file (11:01:03 AM):
+  dbb7f493db3f18fb6a760d60ca6a5ed408df1153 (parent L, tree aef8b540, 16/2, 36/10, 5/1, 42/0, 123/0). The blob of
+  src/ui/binders/first-hand-lesson.ts at M is 23674aeed1b7e3f8e31c298528ad196b5fb1e0a5, floor reader 1's own figure.
+  Its message is M.txt ba0fd05b22e777b628ba47dd56a377b1 (37 lines): thing (ii), three sentences beside KNOWN.
+- THING (i), THE HINT WHATEVER THE LAST INPUT: READ: the script lays the hint in every laid file with no clause of
+  a device (src/ui/lay-hand.mjs l.267, l.280; 24 files, 0 hidden) and no line of src/ui or src/app hides it by
+  the last input. MEASURED by one ride of a scratch turn of L's test (the device told by core.setRideDevice: keys,
+  controller, mouse_hold, mouse_point, each over the 6 cells): 24 of 24 lesson cells passed; the one red of that
+  ride the scratch's own; the test laid back by git restore to 14142d27; log lesson/devices.scratch.log f54cc926.
+  A SLIP, floor reader 5's word of 11:09:12 AM: a tracked file turned and ridden in its place is named to K1
+  BEFORE the ride (his word of 6:23:42 AM); I told it after. No hold was laid.
+- ONE RIDE MORE: tests/app/first-hand-lesson-windows.test.ts alone with the cure: 32 passed, 17 expected fail.
+  Whether the 17 stood before the cure: NOT MEASURED.
+- A FIND, sent to the keeper for a row, not of this head: the plan gives the hint's own words to "a hand where a
+  finger was the last input" (037 l.141); as built they stand on every laid hand.
+- THE READER'S LINES 3 TO 8, kept here: (3) the fit lets the padding go to nought: a lesson as wide as the box is
+  laid; no such cell stands today; for the lead's eye at the stills. (4) Under the Banish prompt: whether the
+  prompt's list holds a hint that says its own words, and whether the prompt is a pick step: NOT READ by him, NOT
+  MEASURED by me. (5) L's new test's head says "A FAILING TEST ALONE" and names a file that came with M: to turn
+  at the next touch; `FIRST` stands for the count of one in `toBe(FIRST)`. (6) The hint's weight and colour on the
+  lesson are asked by no test: they are the hint's by the making. (7) The chain, as KNOWN. (8) The diff of floor
+  reader 1's file by its sum was not checked by him; the yeses are by the text's sum.
+- THE STILLS (sa153: Text 100 and 150): ONE run on K1's line of 11:13:40 AM and floor reader 2's turn of 11:15:01
+  AM, lesson/still.sh 9f7c0861: exit 0, 133 s, four stills (2556 by 1179, hand_standard, the phone held on its
+  side), page faults 0: Text 100 first card 3d255990, Text 100 tools f28217fc, Text 150 first card 2c406589, Text
+  150 tools 6c63f3ca; copies in /tmp/t60/tips/join/lesson/stills/; log 7612e775. In no commit. READ by my eye, all
+  four: one line, in the hint's place, clear of the banner and of the tags. Sent to floor reader 8 at 11:18:21 AM.
+- THE STILL TOOL'S TURN (commit N, asked of floor reader 8 at 11:18:21 AM): tests/ui/laid-hand-still.mjs 7b666359
+  (8/3), tests/ui/laid-hand-still.entry.ts 89bf4d83 (15/1); patch 6eaaf89b; N.txt 9867be3d (21 lines).
+- N COMMITTED on floor reader 8's GO of 11:23:20 AM (his sheet WORD-2680-N-fr8.md ce86133a): the still tool,
+  4cab1358b162b299ebd4c4821b38ba257878dbb0 (parent M, tree 0112dd21, 15/1 and 8/3). For its next touch, his N1 to
+  N3: a lesson that does not stand is counted under "pictures not loaded" with no reason shown; the keys are not
+  trimmed at the comma; two keys of one last word write one still.
+- THE STILLS READ BY FLOOR READER 8 and sent to the lead at 11:23:44 AM with his E1 to E3 (Text 150 alone, true
+  pixels): E1 the shade begins 2 under the banner's gold rim (44 at Text 100); E2 its middle stands 48 right of
+  the page's middle; E3 in the tools' still it begins 7 right of the carried row. The laid file's box, the
+  script's (src/ui/lay-hand.mjs), not this head's: named to the keeper for a row.
+
+## THE DOOR'S CURES ON A LAID FACE (rule 4 of addendum 037): commits G to K over E, 9:51 AM MT, Dec 13
+
+Five local commits by commit.sh, one call each, read by floor reader 8 by the keeper's PICK 2661: PASSED ON TEXTS,
+9:53:07 AM. src/data/MANIFEST.json and the stored rides do NOT move.
+G d38c091351c6bff4bf3aa22c974b301c518e9494 (RED): on a laid hand the sheet over a card says its element and its
+  rank's words (037 l.130); tests/app/held-tag, laid-hand-element-on-demand (new), tests/ui/element-pill-fits.
+H 622cb3211d4e3a7bcf2e6a3441d2dfc80991771e, its cure: src/ui/binders/hand-detail.ts, 9 in 4 out (the second
+  screens helper's file, on his yes by path: the element's lines 9:16:06 AM, the rank's 9:31:08 AM): the sheet
+  over a laid face says New or the rank and the element.
+I 2511e3e4d4fbd263ad1e40ec6c9bc4ac27b34567 (RED): two tags of a laid face stand the inputs' gap apart
+  (tests/app/card-ribbon.test.ts).
+J 30ba53200a5cf0df944cfe304e0926418c3b7969, its cure: src/ui/hand-face.ts, the tags step from one beginning laid to
+  the grain.
+K ec14fbca5785e9bf56acb939e8260b6b82d282d8: four clauses TURNED for a laid face (the lead's pr238), each by rule 4
+  of 037 or the named gap O3640: tests/app/banish-pill-element, card-element, hand-ahead-dress, hand-lines; each
+  turn says its file and line in its message.
+THE LIST after them (the fourth list ride, on K1's yes of 9:57:04 AM, ended 10:36:50 AM): exit 1, 2,361 s; files 1
+failed, 468 passed, 1 skipped of 470; tests 2 failed, 6,500 passed, 55 expected fail, 3 skipped, 1 todo of
+6,561. THE ONE RED FILE: tests/ui/paint-hold-ride.test.ts, 2 tests on the phone held on its side, which waits on
+the kit builder's KIT 203 (the lead's kt122: the door's head goes to a round behind it). NO LIST WAS RIDDEN
+AFTER K: L to U are held by files ridden alone.
+See the messages of G to K for the rides of each, every one a file alone on the tree as it stood.
+
+## Dec 13, 2026, 8:12 AM (written), filled 2:15 PM MT. THE DOOR'S HEAD (the lead's cm260): THE LAID HAND STANDS BEHIND THE PAGE'S DOOR, STEP 2
+
+Branch agent/screens-small-bars locally, over 255fb52589bf9b039b7151f19abbccca26ce4f74 (step 1; origin's
+agent/screens-hand-laid stood there until the push of 2:14 PM, Dec 13). src/data/MANIFEST.json and the stored rides: NOT MOVED.
+The commits, oldest first: 2934435b, 6298104bc14d2c2a1d1c58d7888510f7f590855b (the door and the turn of
+tests/app/hand-open, red by intent), 8c54f5a5 (RED: the prompt's laid files), d64334b4, 2c8f454b,
+8a487508ceace89f9303a3ae622f97e353df79fe, then the five of this step, each local on floor reader 5's GO:
+800fbf11b0def8d5536199d933e482b944843f9d (A), 662cf6eb395e7062e20035f4a09744db9943de40 (B),
+87239c73b8cb0d89eaa6f8055cc0bb05299080c3 (C), efd4ff011575627ac295020ea7bbc1a2124bc03b (D),
+fdd367fb08c58f0ea1e889a5043c5991ac9e757a (E). This entry was written at E; the commit that holds it stands over U: G to U lie
+between.
+
+### WHAT A PLAYER SEES
+On the phone held on its side, at Text 100, 125 and 150, the Level up hand is the hand a script has laid
+(src/ui/laid/level_up/, 24 files): three cards side by side, each a face (its tags, its kind in one word, its
+picture with its partners' small pictures, its name, five pips, ONE line), and a tap on a card takes at once:
+no choice has to be opened first. The Banish prompt stands over that same hand (src/ui/laid/banish_confirm/,
+12 files), not over the carried one. On every other shape nothing moves.
+NOT THERE YET, THREE ROWS AT THE KEEPER: O3640 (below), O3661 (tests that still hold the carried sideways
+hand no page serves), O3662 (the prompt's faults read off the still, below).
+A NAMED GAP (row O3640, the lead's sa153 (5)): on a laid hand the first hand's lesson is not
+laid at all; it comes in the hint's place with the next head (sa153 (1) to (4), (6)).
+The one still (in no commit): the Banish prompt over the laid hand at Text 150, the laid file drawn with the
+sample's words by tests/ui/laid-hand-still.mjs; 168 items, 10 controls, page faults 0, pictures not loaded 0.
+READ off that still by floor reader 5 (7:35:19 AM) and off its file by me, NOT CURED in this head, row O3662:
+the prompt stands 84 pt LEFT of the page's middle (panel 161.5 to 522.5 of 852 pt), the carried file's own
+place, kept as carried by cm260 (src/ui/lay-prompt.mjs), while the laid hand under it is centred; the laid
+hand's tools show under the prompt (Skip and its pill past the panel's right edge, the three others with
+their feet on the panel's foot); the frame's crest lies over LEVEL UP's foot (panel top 61.5, the word's foot
+60.9); the file lays the prompt's shade (black 45%, src/data/ui/styles.json `dim_layer_panel`) over the whole
+hand, how dark the cards stand on the picture NOT MEASURED; the third card's one sentence stands in two lines.
+STAND-INS on it, said by the tool: the four tools are the kit's small button, not the round tool; the plate
+behind LEVEL UP and the shade behind the hint are plain fills; a partner's small icon carries no mark EVO.
+
+### THE TURNED TESTS (the lead's pr238), each BEFORE and NOW, each MEASURED alone on this head's tree
+The one cause: the page serves the phone held on its side from the laid files, and each test asked of every
+shape what the carried form draws. Which files are laid is READ in every turn (`isFace` of src/ui/hand-face.ts
+or `laidLayout` of src/ui/layouts.ts), never typed. The rule: kit/addenda/037-level-up-is-a-moment.md l.130,
+rule 4 ("Everything else a card says today stands on demand and nowhere else"). First reds: the list ride of
+5:52 AM on 6298104b, 14 files failed | 130 passed.
+1. tests/app/item-binding.test.ts. BEFORE: partners' pictures by ` foot N picture N`; the build read off
+   `build strip`. NOW: also ` evo N`; on a hand of faces the build is read off the HUD's slots (037 l.78 and
+   l.132, rule 6). 9 of 9.
+2. tests/app/hand-rank-row.test.ts. BEFORE: the change's words on one line in every place of every window.
+   NOW: on a laid face the words stand on no card; the pips number the data's rank cap and the filled ones the
+   card's rank; carried as before. The word of a NEW card is not asked absent there, because rule 4 names `New`
+   among the tags a face bears on its top edge, while "`New` or `Rank {from} to {to}`" as the change's line
+   stands on demand: so only the change's words of an owned card are held off the face. 13 of 13.
+3. tests/app/card-lines-smaller.test.ts. A TYPED FIGURE MOVED: the HELD row `sideways_phone at 1`, BEFORE 47
+   plain, 84 mount, 0 risen; NOW 0, 0, 0, with its MOVED note. A laid file: `handFits` answers nothing, and as
+   the page binds it each card's line stands at a size the script laid a line of that file at (made case: the
+   line halved in src/ui/hand-face.ts, 3 failed | 11 passed, put back by md5). 14 of 14.
+4. tests/app/card-share.test.ts. BEFORE: a share judged on every card of every file; the feet clause read the
+   served sideways file. NOW: a laid file is fitted by no share; the feet clause reads the CARRIED file by name.
+   A KNOWN GAP, row O3661: that carried form is served by no page. 16 of 16.
+5. tests/app/card-fit.test.ts. BEFORE: the kind was the first tag of every card. NOW, laid: the kind's key once
+   as the face's kind word, no word of the sample's on it; the tags are the rest of the list, their row about
+   the card's middle (src/ui/lay-hand.mjs l.309 to l.312; src/ui/hand-face.ts `layTags`); a fallback its word as
+   the kind and no tag. Carried word for word as before. 29 of 29.
+6. tests/ui/element-pill-clear-of-tags.test.ts (first written by floor reader 2, 68a01b55; his YES by
+   path 7:34:22 AM). BEFORE:
+   every shape must show a pill and a tag over it. NOW: a shape whose files are all laid shows no element's
+   pill on a face; a shape is laid in all its moments or none. 14 of 14.
+7. tests/app/first-hand-lesson-windows.test.ts, THE NAMED GAP O3640. BEFORE: phoneSideways clauses 1 and 2 held
+   at Text 100 and were expected fails at 125 and 150. NOW: all six cells are expected fails. The six carry
+   O3640 inside a name that opens EXPECTED FAIL O2673, and tests/tools/skips.list.ts (the tools builder's, not
+   touched) files them under O2673: `node tools/skips.mjs --check` exit 0, 184 places, 184 rows.
+   32 passed | 17 expected fail (before 34 | 15).
+8. tests/ui/binders/first-hand-lesson.test.ts, floor reader 1's, on his YES of 6:40:12 AM. BEFORE: clause 2
+   held the carried file of every hand. NOW: where the page's door gives a laid file, clause 2 holds that file:
+   not moved, no plate, the app's door empty, a fourth reason "gap". 45 of 45.
+9. tests/app/hand-open-after-the-first.test.ts (row O2924, the sheets builder's red test, laid and turned; his
+   read of the turned lines 7:33:33 AM, no NO). BEFORE: the two forms of the open choice among the served
+   shapes. NOW: among the served and the gone together; a form is served at all; every gone shape's hand is
+   all laid faces. RED 1 failed | 6 passed (the iPad at Text 150, "the app says no choice open"); 7 of 7 with
+   the cure.
+tests/app/helpers.ts: `servedLaid(core)`, `carriedFile(...)`; `layoutFile` asks through the page's door.
+
+### THE CURES
+src/app/core.ts `handOpens` (O2924): the open choice is told anew where the hand is the same but none is open.
+So the page that left, taken up again under a hand, opens the FIRST choice, as a page opened again does. Which
+choice stands open after a Pause or a resume is not asked by the test: that is its writer's marked PICK at the
+test's head (the sheets builder's; ruling 10 names neither).
+src/ui/binders/first-hand-lesson.ts, floor reader 1's, on his yeses of 6:20:32 and 6:40:12 AM: `fileOf` asks
+`laidLayout` first; `planOn` answers no plan where the hand holds a laid face (the gap O3640; its undo is
+said at the line). Failing first: tests/app/first-hand-lesson-strip.test.ts, 3 failed | 22 passed before,
+25 of 25 now.
+THE FIVE CONTROLS of tests/app/hand-open.test.ts (the core math builder's), each alone, the files put back by
+md5: (a) 2 failed | 11 passed at l.240; (b) 2 failed | 11 passed at l.206; (c) 10 failed | 3 passed, first
+l.210; (d) 1 failed | 12 passed at l.209, `laidShapes.size` TEETH NOT SHOWN; (e) 9 failed | 4 passed, first
+l.213. With nothing moved: 13 of 13.
+A MADE CASE of 5:36 AM: `layStack` taken out, tests/app/hand-laid-says exit 1, 3 failed | 13 passed; put back.
+G2's hunk in src/ui/binders/hand-parts.ts (his YES 6:29:41 AM; MEASURED by him: 0 carried top pieces named
+`head `): place 2 narrowed to the laid hand alone, after tests/ui/hand-flight came 3 red.
+
+### PICKS OF THIS HEAD
+PICK W5 (src/ui/binders/hand-parts.ts, in G2's file by his yes of 6:29 AM): 037 l.60 and l.61 are silent on
+when the plate behind LEVEL UP and the pill under it come; the head's pieces take the words' light with no
+drop. Undo: `HEAD_NAME` and its lines out; the loop is PICK W4 again.
+The sheets builder's PICK in tests/app/hand-open-after-the-first.test.ts: which choice is open after a Pause or
+a resume is not asked (ruling 10 names neither).
+The gap's line in first-hand-lesson.ts (sa153 (5)); undo: the one line out, with the lesson's head.
+
+### MEASURED, NOT MEASURED
+MEASURED alone on the tree: the type check exit 0; tests/app/limits 1 of 1; tests/ui/limits 5 of 5;
+tests/app/hand-open 13 of 13; tests/app/first-hand-lesson 74 of 74; node tools/skips.mjs --check exit 0;
+tests/app/tools-lesson-entrance-only 26 of 26. Every file named in this entry was ridden again alone on the
+tree of the whole head between 7:17 and 7:57 AM, after its own last line was written.
+THE LISTS ON E fdd367fb (each on K1's yes, once): THE HEAD AT E WAS NOT GREEN.
+The second list (145 files, 8:12 AM): exit 1: tests/app/banish-pill-element 3 failed of 13, hand-ahead-dress 1
+failed of 10; tests/app/card-element (outside that list) 3 failed of 13 alone.
+The third list (324 files that name a window, 8:32 AM): exit 1, 1,576 s; files 6 failed, 317 passed, 1 skipped;
+tests 16 failed, 4,217 passed, 31 expected fail, 3 skipped. Its reds: card-element 3, tests/ui/paint-hold-ride 2
+(a real fault: the laid hand and the prompt ask a picture the ride let go), card-ribbon 3,
+tests/ui/element-pill-fits 3, hand-lines 1, held-tag 4. Their cures are G to K (the section above this one);
+paint-hold-ride waits on KIT 203.
+FLOOR READER 5'S WORD of 2:13:30 PM, at his read of the six of step 2 (never read before; PASSED ON TEXTS each):
+the message of 8a487508 does not say that ELEVEN OF THE THIRTEEN FILES named red in 6298104b STAY RED ON IT. They
+did; hand-frame and hand-show alone were cured there. The eleven (tests/app: card-fit, card-share,
+card-lines-smaller, first-hand-lesson, first-hand-lesson-windows, first-hand-lesson-strip,
+tools-lesson-entrance-only, hand-rank-row, item-binding, prompt-shade-whole; tests/ui/element-pill-clear-of-tags)
+were cured in A to E: MEASURED, each passed on the list ridden on E at 8:12 AM. The fourteenth red file of the
+5:52 AM list was tests/app/hand-open.test.ts, the turn red by intent in 6298104b itself.
+tests/ui/paint-hold-ride.test.ts is NOT one of the thirteen: it was in neither of those two lists and came red
+first on the third (8:32 AM).
+NOT MEASURED: the build, the hostcheck, the page check, the approved pictures (a narrowed tree).
+NOT RUN: the whole npm test.
+A SLIP, told to K1 at 7:31:36 AM and logged by him: the one stills run rode twice on a yes for once.
+TWO OWNER NOTES OF MINE WERE WRONG and are set right: src/app/hand-open.ts is the core math builder's;
+tests/ui/element-pill-clear-of-tags.test.ts was first written by floor reader 2. And the failing test of the
+gap's line is tests/app/first-hand-lesson-strip.test.ts (my packet of 7:33 said tests/ui).
 ## Dec 13, 2026, 5:29 AM MT. THE JOIN OF THE LAID LEVEL UP HAND, STEP 1: THE BINDER SAYS THE PLAYER'S OWN HAND ON A LAID FILE
 
 Branch agent/screens-small-bars locally, over ae827ff03585e7995e0e4fd3fa836c9a79443c63 (O3571, handed in);
