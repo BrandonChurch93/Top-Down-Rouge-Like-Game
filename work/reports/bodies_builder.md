@@ -8,6 +8,43 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 10:22 AM MT, ROW O3725: A FROZEN ELITE'S SHAPES ARE ITS RIM, THE HIT AND THE VEIL, COUNTED (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: c642fd3329b2fe4b7cb32a6b2949d687e0569450 (row O3709, the entry below) was
+pushed on K1's YES of 10:14:11 AM MT at 10:14:19 to 10:14:21 AM to agent/world-bodies-o1607 (6bc93d54 to
+c642fd33, MEASURED by ls-remote before at 10:14:18 and after at 10:14:21) by the script floor reader 2 had read
+whole (/tmp/w/o-hit/push.sh), and handed to the lead as bod258. The lead's answer to it is not in hand.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (ii)), the keeper's row
+O3725: tests/world/bodies/frozen.test.ts, the case HOLD 2 (a frozen elite keeps its gold rim readable), found the
+rim's lines BY THEIR TWO COLOURS, took the veil as the last picture and the hit as the one before it: a shape of
+any other colour laid among the rim's lines, before the hit, was seen by no clause of the case.
+
+THE COMMIT: 086eda3dc2d4c9690e8e315b56d5958b74896651 over c642fd33, one path, 3 lines in and none out. ONE new expect, l.481: the shapes laid
+over the crystal's see-through parts are the rim's lines, the hit and the veil, counted, and not one more. No
+source of the game is turned.
+
+MEASURED, Dec 13, 2026, MT, the file ONE call alone each time, niced, --fsModuleCache=false, node 0 before; the
+sums of the three scripts read before the row (row.sh 2958fa63…, rides.sh aafcc822…, tsc.sh 50880581…):
+- GREEN, the new text: 26 of 26 (10:20:26 to 10:20:30 AM).
+- ONE CONTROL, c1: ONE line added after l.379 of a copy of src/world/bodies/regular.ts, which lays for a frozen
+  body one shape more beside each line of its rim, in a colour one bit off that line's; laid over by cp and back
+  by its sum after the ride. RED in one clause, ONE AssertionError (a length of 26 asked, 28 got), 1 failed and
+  25 passed, at the line written before the first ride and at no other: l.481 (10:20:35 to 10:20:39 AM).
+- The type check once, alone, after the last turn: exit 0, 0 lines (10:20:45 to 10:21:00 AM).
+- The lowest free disk 3,729 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the old text of this file in this row (its green here is STATED from the record: the blobs
+of frozen.test.ts and of regular.ts are the same at 51dbeac2, row O3687, and here, MEASURED by rev-parse; it rode
+green there, 26 of 26, 8:59:20 to 8:59:25 AM); the control on the OLD text (STATED by reading).
+NOT HELD BY A CONTROL: nothing of the new expect; it is one clause and c1 is its control.
+READ OF THAT FILE in the sweep: l.440 to l.579 whole; l.1 to l.439 by a search for pictures found by their colour
+alone (none found), NOT READ WHOLE.
+
+NEXT of the sweep, NOT BEGUN and not yet a row: tests/world/bodies/glass.test.ts finds a rim's gold by its colour
+(l.268); it is NOT READ WHOLE, so whether a clause there lets a second shape pass is UNKNOWN. It is read whole
+before it is named to the keeper.
+
 ## Dec 13, 2026, 10:09 AM MT, ROW O3709: A HELD BODY'S SHAPES ARE COUNTED WHATEVER THEIR COLOUR (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
 
 BEFORE THIS ROW, owed to this file: 6bc93d54c9bade3ff0da76be4b35a53c4ec77569 (row O3708, the entry below) was
