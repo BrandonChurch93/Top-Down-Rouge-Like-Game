@@ -1,3 +1,140 @@
+## Dec 12, 2026, 8:12 PM MT: A LORD'S DEATH IS SEEN ON THE SIDEWAYS WINDOWS TOO (row O3274 of the keeper's list): RED 5b463b20, CURE c480a905, agent/rider-lord-sideways. NOT A MOVER. AND THE KNOT OF THE NINTH AT food-held-ride, UNTIED
+
+ROW O3274 OF THE KEEPER'S LIST, the cure mine (the keeper's mail of 4:33 PM MT, his pick 823, the camera's
+owner). The lead's word as the keeper gave it (fr10zj, 4:09 PM MT): "O3274: YES, one rule ... O3245: under
+Reduce Motion the plain step": the upright phone's rule of row O3245 (ENEMIES-lords.md l.847) holds on the
+three sideways windows too, the same camera cure.
+
+### THE HEAD: agent/rider-lord-sideways (a new name) over 9efca79b8df903153305a1045073a0d830e34c05 (agent/rider-lord-seen, this record's last head; cut from c8fa7029d88c70e47457b27133c6221084672c38; NOT over e6621f0fdf6f2c4562263d43346b18fddb1ead77, NOT over 02dfdff035c829feb1a1b9021385ca3a125d15e6, which my store does not hold), TWO COMMITS
+- THE RED 5b463b20873e9b25c558827f5b2ab8913e3b318e (tree b89a7d20644382cca7fe8da1dee80a64d1c38735): M
+  tests/sim/rider/lord-death-seen.test.ts, +40 -22 (blob 0a24350caafa610e108b780182b3698e878c2091, 337 lines,
+  137 tests). Clauses (1) to (4), (6) and (7) ride every window of config/showcase.json in place of the upright
+  ones alone; clause (5) is turned round (below).
+- THE CURE c480a905f502ab9d3ca5388df20b4d786235eb7e (parent the red, tree
+  0196ddefd8939688740b6da1f543cf7bf2bc5700): M src/sim/rider/lord-seen.ts, +17 -12 (blob
+  7d993e60c01446a19466828ef1d7a86033dfa35a): the step asked a window taller than wide (`base.h > base.w`) and
+  reads no shape of a window now; M src/sim/rider/index.ts, +7 -6, the comment at the call, no code (blob
+  7f66f44e3c88195c238c3218f53258781cd70770).
+- Identity of both: Brandon Church, the noreply address, author and committer. The trailer once and last in
+  each. Each made on the prober's rule of the hour (the red on his YES TO MAKE, the cure by his standing leave
+  S5 of 6:36 PM MT, its close sent to him with the texts).
+- PUSHED on the prober's PASSED at 8:11:33 PM MT, the name new at origin (0 lines by ls-remote before), read
+  back by ls-remote: c480a905f502ab9d3ca5388df20b4d786235eb7e refs/heads/agent/rider-lord-sideways. Trailer
+  check 9efca79b..c480a905: 2 commits, none empty; origin/main (my store's old 6315bbcc)..c480a905: 7,146
+  lines, none empty. Handed to the lead as rf119 at 8:12 PM MT and named to the keeper. OWED before it is
+  named for a list (the prober, 8:11 PM): the dry join with 02dfdff0, then on the joined tree the four red
+  files each alone and floor reader 10's a013db0e.
+
+### MY PICKS inside my piece (rule 24 (1)), each with its reason
+1. BUILT NOW, OVER 9efca79b, and not after the join with the main the ninth leaves: the cure is two lines of
+   src/sim/rider/lord-seen.ts, a file that O3245's cure (ceeddcae) made and that e6621f0f does not hold. A
+   head over e6621f0f would have had to carry O3245 again. The join with main then takes O3265, O3245 and
+   O3274 at once.
+2. CLAUSE (5) TURNED ROUND, not taken out: it held that the windows not upright are as built (the keeper's
+   word of Dec 11, 8:21 PM MT). Under the ruling it asks the opposite on every way that lays him out of the
+   HUD-clear rectangle at the hit, and is red if no way lays him out of it (so it cannot pass empty).
+3. "UNDER REDUCE MOTION THE PLAIN STEP" READ AS THE STEP CUT, no ease, both ways, as built for O3245
+   (BALANCE-feel.md l.178, "a gentle opacity cross-fade or step cut"; ENEMIES-lords.md l.848, "No pulse, shake
+   or zoom"). Marked in lord-seen.ts, the file's count of marks stays 5, one worded anew. To undo: `still`
+   taken out of the two shares. ASKED of the lead with this pick in the hand-in.
+4. FLOOR READER 10's RED OF THE ROW IN THE REAL LOOP (a013db0efda255fe85c66d79c8896b964ef936cd,
+   tests/sim/integration/lord-death-seen-sideways.test.ts) IS NOT LAID AND NOT RIDDEN here: this line does
+   not hold it, and a file of another owner laid by hand is forbidden (the prober's rule B). Its text was
+   read by one API call on his line (203 lines, blob 85d78268, kept in scratch, in no tree). It rides at the
+   join.
+
+### MEASURED (the main clone, 20 sparse lines md5 2180a99b439ce84c0967a84b2d33970f, a wide tree; no settings row turned; each alone; the flag GIT_NO_LAZY_FETCH set; --fsModuleCache=false; Dec 12 MT)
+| what | on | from | to | exit | read |
+|---|---|---|---|---|---|
+| s1, tests/sim/rider/lord-death-seen.test.ts | 9efca79b + the test laid | 4:51:49 PM | 4:51:58 PM | 1 | 137 tests: 90 failed, 47 passed, 6.72 s: clauses (1), (3), (4), (5), (6), (7) on wide, ipad, phoneSideways under each of the five kinds of bar |
+| whole tsc --noEmit | the same | 4:52:20 PM | 4:53:10 PM | 0 | no line |
+| s2, the same file | 5b463b20 + the cure laid | 4:56:27 PM | 4:56:42 PM | 0 | 137 passed, 0 failed, 10.10 s |
+| s3, tests/sim/rider whole | the same | 4:56:55 PM | 5:12:56 PM | 0 | 101 files; 2,309 passed, 1 expected fail, 0 failed; 956.54 s |
+| whole tsc --noEmit | the same | 5:13:07 PM | 5:13:30 PM | 0 | no line |
+| plan-values --check | the same (run.sh, 5:18:02 PM on) | 5:18:02 PM | | 0 | |
+| tools/replay.mjs | the same | | 5:35:15 PM | 1 | "12 of 23 replays equal"; the record equal to ceeddcae's field for field but `made` |
+| tests/sim/field, tests/sim/contract, no-clock, engine-math, tools/picks, picks-unnamed, skips | the same | | 5:44:13 PM | 0 | 187 files; 1,777 passed; 533.89 s |
+| picks --check | the same | | | 1 | 10 picks of my own folders not in the lead's file; the same ten as on ceeddcae, line numbers alone moved |
+| skips --check | the same | | | 0 | 170 rows, PASS |
+| npm run build | the same | | 5:45:22 PM | 0 | dist/ 1,037 files, 155.54 MiB |
+| tools/replay.mjs, O1949's one line of src/sim/field/index.ts turned back on disk | the same, that one line | | 6:03:14 PM | 1 | "22 of 23": the one judged/la1-10-all-seed-20261203-ipad, checkpoint 187 of 189 (O3265's move); the record equal to ceeddcae's field for field but `made`; the line restored, hash 9fcb87cc equal to HEAD's |
+| the wide list: tests/sim/integration, tests/sim/boss, tests/lands, tests/scenes/level and 24 files more | the same | 6:03:14 PM | 7:59:02 PM | 1 | 4 files failed, 968 passed, 5 skipped (977); 5 tests failed, 13,114 passed, 9 expected fail, 179 skipped, 11 todo; 6,943.59 s; lowest free 9,817 MB |
+
+THE FIVE RED OF THE WIDE LIST, red on this line, in files of other owners, none of the rider's or the field's;
+the same names, places and assertion lines are red on ceeddcae (the same list, Dec 11; the two logs' red
+lines sorted, 17 a side, differ in nothing), so the cure adds none and takes none away. What they read on
+02dfdff0 is UNKNOWN here (the prober: floor reader 6 read elite-cards 56 of 56 green there).
+1. tests/lands/la5/elite-cards.test.ts l.430, Glacial Cleave: "expected 2.1634841460425256 to be close to 2.3".
+2. tests/lands/la5/elite-cards.test.ts l.637, the Caller: "steps inside the retreat that did not back off:
+   expected 41 to be +0".
+3. tests/lands/la5/frostbow-rebound.test.ts l.181, O2527: "the shard 690 reached him on tick 13760 ...".
+4. tests/lands/look/weapon-shapes-under-the-knight-in-ten-minutes.test.ts l.198: "cathedral_of_dawn box:
+   expected null not to be null".
+5. tests/world/bodies/tougher-states.test.ts l.311: a .jpg it names, "expected false to be true".
+
+### MOVER OR NOT (the keeper's question): NOT A MOVER of any stored ride against its base, by the measure above
+With the cure laid, the 23 stored rides play as they play on ceeddcae: the same 12 equal and the same 11
+not, to the hash; with O1949's line turned back the same 22 equal, and the one that is not is the ride
+O3265 already moved, at the same checkpoint with the same played hash. MANIFEST is not moved. What the
+ride judged/la1-10-all-seed-20261203-ipad would show of O3274 by itself cannot be told apart on this line:
+O3265 moves it from the same lord's death on.
+
+### NOT RUN, UNKNOWN
+NOT RUN: `npm test` as one command (its parts were ridden apart, tests/ui and the rest of tests/ not at
+all on this head); the play proof; any ride of bots; floor reader 10's sideways test; anything on 02dfdff0.
+UNKNOWN: every count above on a tree that holds 02dfdff0.
+
+### WHAT A PLAYER SEES
+On the wide window, the sideways phone and the iPad, as on the upright phone since O3245: a lord killed where
+the window does not show him whole no longer dies half off the screen. From the final hit the camera pans, with
+no jump, so that his whole picture stands under the top strip from his second death pose to his last, then
+pans back to the knight over the same time for the settle. Where he stands whole already nothing moves. Under
+Reduce motion both ways are a cut.
+
+### BESIDE IT, THE SAME EVENING: THE KNOT OF THE NINTH AT tests/sim/field/food-held-ride.test.ts, UNTIED BY ME
+The landing builder (6:12 PM MT): my head 4a82c03b92fcb420b90deae7c64f7af17d3552ba (agent/field-food-show-rows)
+knots with the ninth's cut at its one path, two knots (the header, clause (29)). The file is mine. I sent the
+file WHOLE at 6:24 PM: 674 lines, md5 08cc6a8b4b2a500b9d8b0e5aa9f57c3b, blob 94c4d09753be7b48ddd100de46d443e003df523c,
+made from his marked file (677 lines, md5 a20e1c467ec8499e5af2522c278d7a33) and read against three blobs my
+store holds: the cut's 4c50de5e, the head's c4d363b6, the base e6621f0f's a5fc8987.
+MY PICKS in it, each with its reason:
+1. THE HEADER: the cut's 32 lines whole (parts four and five); the head's showing row by row after them as
+   THE SIXTH PART, under a sentence that it was measured over e6621f0f, a tree without O1949 (its
+   src/sim/field/index.ts, blob 6a18e7ce, read: no "> 0" on the food's line) and without O2979 and O3029, so
+   that parts four and five are the later word at the stored row. The head's line "no opportunity is skipped
+   on either seed" is no longer true on the cut and could not stand unworded.
+2. CLAUSE (29): the head's body, then the cut's loop over skipped(sees) whole. TWO EXPECTS OF THE BASE ARE NOT
+   IN IT, each by one side's own turning: "the same count of breakables laid for both" (the head took it out:
+   a skipped odd opportunity lays him one fewer) and the head's "a whole ride leaves one standing" (the cut
+   moved it to (32) under the ruling of O1949; as the head wrote it, it would be red on the cut's second
+   seed).
+3. ONE CHANGE OUTSIDE THE KNOTS: clause (33) looks for its ride among those that come to the level's last
+   opportunity (`r.dues.length === LAST`), since the head's (29) allows a ride that stands in a fight. A
+   ride that ends early for another cause is still red, at (28) and (29).
+MEASURES of it. Mine: the head alone, tests/sim/field/food-held-ride.test.ts on 4a82c03b (/tmp/rf-main
+detached there on the prober's line, 25 sparse lines md5 29cdeff494e37d61502cce1133c6ac70, blob c4d363b6, no
+row turned, the flag set, alone, node_modules/.bin/vitest by the lead's rule of 7:37 PM), 7:59:33 to 8:08:36
+PM MT: exit 0, 37 passed, 0 failed, 540.31 s (the lead's order rf113). STATED to me by floor reader 10
+(8:03 PM): the joined blob alone on a32528f495f3ce19d81f1b5d17824cbc5b216776, exit 0, 41 of 41, 538 s; and
+before it 5 failed of 41 ((24), (26), (29), (30), (31)) inside 574 files side by side on c99e962d, another
+tree, with the boss's c8c80272 that the lead put out at 7:44 PM, on a ride killed before it wrote its
+messages. Four of those five clauses stand in the joined blob byte for byte as in main's own. The cause of
+the five: UNKNOWN (c8c80272's movers or the kill); a limit of time alone does not explain it (each clause
+has LEVEL_LIMIT_MS of its own, the whole file took 500,991 ms there).
+NOT MEASURED by me: the joined blob on any tree (my seat holds no tree of the cut). OPEN ROW OF MINE, after
+the ninth lands: the joined file at the four rows of the view on the landed tree, the row turned on disk.
+
+### TAKEN, NOT BEGUN: O158, THE SEVENTH CLAUSE (the contract builder's mail of 6:48 PM MT; the lead's ct131)
+"A status on the knight is dropped at a take-up from the store": `rider.resumed` and `field.resumed`, on a
+head of my own over his 2a936579c9e6b1841db1837f16546f7027b4df8e, a failing test first, after one fetch on
+the prober's line. First reading, STATED, on my own tree: the rider's own bag holds no key called a status;
+what stands on the knight between ticks is the post-hit grace, the contact clock, the hazards' words he
+remembers, his bumps, a boss's carry and the camera's eases.
+
+### READS MADE BESIDE THE WIDE RIDE (said to the prober; his standing leave S1)
+git cat-file -p of four blobs my store holds, two rev-parse of e6621f0f:PATH, hash-object without -w, and
+python, awk, sed and grep over scratch and over my own finished logs. No ride, no tsc, no laying beside it.
+
 ## Dec 12, 2026, 4:41 PM MT: A HAND THAT WAITS AT A KNIGHT'S FALL, ON THE REAL LOOP (row O3361 of the keeper's list, rev 312, its second half; exact-rules G1, G2 with F1; rule 24 (6)). TESTS ALONE, NO SRC. NO FAULT OF THE GAME IN MY PIECE. AND: THE RIDES OF TODAY RIDDEN WITH THE FLAG UNSET, NAMED.
 
 WHY THIS PIECE. The chest half of row O3361 (the entry below, e8708538) said of the queued hand: NOT HELD, no
