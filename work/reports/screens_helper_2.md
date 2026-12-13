@@ -4,6 +4,39 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O3360, SINCE THE CURE: THE HEAD AT ORIGIN, TWO OWNERS' YESES FOR ONE PATH OF THE FIRST RED, THE LISTS RIDDEN (Dec 12, 2026 MT; this block written 10:51:51 PM Dec 12, 2026, a clock read)
+
+- AT ORIGIN: dbbbf33d4c27e906f685f20963efb25f09839ad2 = refs/heads/agent/screens-2-o3360-pill-line (a new name), pushed
+  once at 10:40 PM on floor reader 5's PASSED (10:37:23 PM, the three patches read whole by him) and K1's YES for
+  the name (10:39:57 PM, passed on by floor reader 5); read back by ls-remote, equal.
+- ANOTHER OWNER'S FILE IN THE FIRST RED, said here because the yeses came after the commit and no amend is made:
+  fd9ded102303aae9016725e5482c2638a74341ba turns tests/ui/binders/wallet-room-others.test.ts, 9 lines in and 8 out
+  (one entry out of the OWED list, the upright phone's 'screen title'; the title and the print of the plain clause
+  above the it.fails; comment lines of the head; the it.fails clause, its name and body NOT turned; no expect
+  widened). The file is of floor reader 9's hand (row O69); its it.fails row of the kept list names G3 today
+  (tests/tools/skips.list.ts l.39, l.890). I turned it BEFORE asking: my miss; asked after, on floor reader 5's word.
+  G3, 10:28:30 PM: YES by that path as far as the row is his, on three terms (the it.fails not turned; no expect
+  widened; the 9 in and 8 out and his yes named in a commit's message: met by this commit, taken by him 10:31 PM).
+  Floor reader 9, 10:33:33 PM: YES by path for the file as it stands in fd9ded10 (blob
+  fb7df1b4c3695aa50d240f05a2291c4ea5f088ee), on his own reading of the diff whole (49 lines, md5
+  223145a50c12a45eacd587a5cb202d05); for that path alone; the rides mine.
+- FLOOR READER 5's REMARK ON THE SECOND RED, kept as he said it: in b647ed52 the detail clauses after a pill leaves
+  its line, and the clause of the other windows, were green at the red (the red was the sum above nought alone):
+  NOT PROVEN TO FAIL.
+- MEASURED on dbbbf33d, the lists K1 gave in place of the whole run (10:20:58 and 10:23:54 PM; each one call, alone,
+  under a watcher, --fsModuleCache=false, lacking ids read 0 before each; /dev/shm 0 MB before and after each):
+  the folder tests/ui/binders whole: 193 files passed of 193 (1,354 tests passed, 6 expected fails), exit 0, 490 s;
+  the test files directly in tests/ui, 263 of the 265, in three lists cut by stored times:
+    a 87 files: 87 passed (951 tests), exit 0, 503 s;
+    b 88 files: 88 passed (1,282 tests passed, 6 expected fails, 3 skipped), exit 0, 305 s;
+    c 88 files: 87 passed, 1 skipped (963 tests passed, 3 skipped; tests/ui/boxed-plates.test.ts skips whole), exit 0, 308 s.
+  NOT RUN, on K1's STOP of 10:34:11 PM: tests/ui/ride-list.test.ts and tests/ui/words-made.test.ts ("two of the nine
+  named reds of the third cut, and by the leads word a named red takes no ride alone").
+  NOT RUN: the whole npm test (no seat runs it tonight); tests/app but the seven files named in the block below.
+  Lowest free read in any of the four: 3,309 MB.
+- NOT YET: the build and the browser run for the sheet (each on floor reader 5's line, by K1's bounds).
+- MY MISS 4: one `npm pkg get scripts` at 10:21 PM (a read) wrote one log of 809 B into ~/.npm/_logs; named to K1, left.
+
 ## O3360: THE WALLET'S PILL ON A LINE OF ITS OWN UNDER THE HEADER, THE UPRIGHT PHONE ALONE (ruling 62 as the lead's kp90 drew it; Dec 12, 2026 MT; every stamp a clock read, this block written 10:13:46 PM)
 
 Three commits over 1741987a5cd72a3f338c0222d12b798ac0da85e1 (at origin as agent/screens-2-one-head): the two reds
