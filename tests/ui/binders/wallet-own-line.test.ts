@@ -13,6 +13,11 @@
 //     space the view keeps under its header), or lower by it and shorter by it (a list that travels, and a
 //     frame that holds one); nothing ends lower than the view did, nothing of a prompt over the view moves, no
 //     two pieces meet that did not, and a list that travels still holds its smallest row whole;
+//   the ground of the view (a piece marked `bleed`: the stall's backdrop of the Stable, the turned preview's of
+//     the Loadout, the Outfitter and the Store) goes with the view: a ground that stood in a piece of the view
+//     stands in it where it did, and one that stood in none is where the dock is, or lower by the step, as a
+//     piece of the view is (SEEN Dec 12, 2026 on the stills of the Stable at Text 125 and 150: the stall moved
+//     down for the pill's line and its backdrop stayed, a band behind the pill and over it);
 //   a pill that stays on the title's line moves nothing but the header's own (the title and the rule under it);
 //   on the three other windows nothing moves but the pill.
 // UNDER A TROUBLE OF THE SAVE THE PILL TAKES NO LINE (the pick of src/ui/binders/g2/banner-room.ts,
@@ -58,6 +63,7 @@ const end = (box: Box): number => box[X]! + box[W]!;
 const middle = (box: Box): number => box[X]! + box[W]! / HALF;
 const lapsDown = (a: Box, b: Box): boolean => a[Y]! < foot(b) - NEAR && b[Y]! < foot(a) - NEAR;
 const meets = (a: Box, b: Box): boolean => a[X]! < end(b) - NEAR && b[X]! < end(a) - NEAR && lapsDown(a, b);
+const holdsBox = (outer: Box, inner: Box): boolean => inner[X]! >= outer[X]! - NEAR && inner[Y]! >= outer[Y]! - NEAR && end(inner) <= end(outer) + NEAR && foot(inner) <= foot(outer) + NEAR;
 const same = (a: Box | undefined, b: Box | undefined): boolean => (a === undefined || b === undefined ? a === b : a.every((n, i) => Math.abs(n - b[i]!) < NEAR));
 const inSight = (el: LayoutElement): boolean => el.box !== undefined && el.hidden !== true;
 const isDim = (el: LayoutElement): boolean => el.dim !== undefined && el.dim !== false;
@@ -68,12 +74,12 @@ const boxesOf = (elements: LayoutElement[]): (Box | undefined)[] => [...each(ele
 
 /** A file with the pill on a line of its own, for the banner's test: its screen, the file, the gold as the pill says it, the elements as the hand laid them. */
 interface Lined { at: string; screen: string; of: Carried; gold: string; elements: LayoutElement[] }
-interface Seen { files: number; laid: number; taken: Record<string, number>; least: Record<string, number>; kept: number; faults: string[]; others: string[]; lined: Lined[] }
+interface Seen { files: number; laid: number; taken: Record<string, number>; least: Record<string, number>; kept: number; grounds: { held: number; free: number }; faults: string[]; others: string[]; lined: Lined[] }
 let seen: Seen | null = null;
 /** Every carried file with a wallet in sight, the hand laid on it for a wallet of each count of digits: read once. */
 function walk(): Seen {
   if (seen !== null) return seen;
-  const out: Seen = { files: 0, laid: 0, taken: {}, least: {}, kept: 0, faults: [], others: [], lined: [] };
+  const out: Seen = { files: 0, laid: 0, taken: {}, least: {}, kept: 0, grounds: { held: 0, free: 0 }, faults: [], others: [], lined: [] };
   const digitsMost = String(MOST).length;
   for (const screen of screenFolders()) for (const of of carried(screen)) {
     const file = of.file;
@@ -152,6 +158,22 @@ function walk(): Seen {
         if (inWas.some((box, i) => !same(box, inNow[i]))) fault(`a piece laid in "${p.now.name}" moved in it`);
       }
       if (gave === 0) fault('no piece of the view is shorter for the pill\'s line');
+      // The ground of the view goes with the view. The dock begins at the foot of the first list as composed (the hand's pick).
+      const dock = Math.min(...body.filter((p) => p.was.clip === 'y').map((p) => foot(p.was.box!)));
+      for (const g of pair) {
+        if (g.over || !inSight(g.was) || isDim(g.was) || !isGround(g.was) || g.was.box![Y]! < lineFoot - NEAR) continue;
+        const [a, b] = [g.was.box!, g.now.box!];
+        const holder = body.find((p) => holdsBox(p.was.box!, a));
+        if (holder === undefined) {
+          out.grounds.free += 1;
+          const right = a[Y]! >= dock - NEAR ? same(a, b) : same([a[X]!, a[Y]! + step, a[W]!, a[H]!], b) || same([a[X]!, a[Y]! + step, a[W]!, a[H]! - step], b);
+          if (!right) fault(`the ground "${g.now.name}" stands at ${b.join(' ')}, composed at ${a.join(' ')}, the step ${step}, the dock from ${dock}`);
+          continue;
+        }
+        out.grounds.held += 1;
+        const [ha, hb] = [holder.was.box!, holder.now.box!];
+        if (Math.abs(b[X]! - hb[X]! - (a[X]! - ha[X]!)) > NEAR || Math.abs(b[Y]! - hb[Y]! - (a[Y]! - ha[Y]!)) > NEAR || !holdsBox(hb, b)) fault(`the ground "${g.now.name}" stands at ${b.join(' ')} and "${holder.now.name}", in which it stood, at ${hb.join(' ')}`);
+      }
       for (const [i, p] of body.entries()) for (const q of body.slice(0, i)) if (!meets(p.was.box!, q.was.box!) && meets(p.now.box!, q.now.box!)) fault(`"${p.now.name}" meets "${q.now.name}"`);
       for (const p of pair) if (p.over && !isWallet(p.now) && !same(p.now.box, p.was.box)) fault(`"${p.now.name}" of the prompt over the view moved`);
       // The pill and its twin stand on no piece of the view or of a prompt over it that they did not stand on as composed.
@@ -166,9 +188,9 @@ describe('the wallet\'s pill on a line of its own under the header (O3360)', () 
   beforeAll(async () => { await widths(); });
 
   it('on the upright phone a pill that leaves the title\'s line stands under it on nothing of the view, the title on the header\'s middle, and the view under the header gives the line: a step lower, the list shorter, the dock where it was, nothing lower than the view ended', () => {
-    const { files, laid, taken, least, kept, faults } = walk();
+    const { files, laid, taken, least, kept, grounds, faults } = walk();
     const sum = Object.values(taken).reduce((a, b) => a + b, 0);
-    console.log(`the pill's own line: ${files} files with a wallet, ${laid} wallets laid; on the upright phone ${sum} take a line of their own (by screen and Text size, from the fewest digits: ${Object.keys(taken).sort().map((k) => `${k}: ${taken[k]} from ${least[k]}`).join(', ')}), ${kept} hold the title's line; ${faults.length} faults${faults.length > 0 ? `; the first: ${faults.slice(0, 6).join(' | ')}` : ''}`);
+    console.log(`the pill's own line: ${files} files with a wallet, ${laid} wallets laid; on the upright phone ${sum} take a line of their own (by screen and Text size, from the fewest digits: ${Object.keys(taken).sort().map((k) => `${k}: ${taken[k]} from ${least[k]}`).join(', ')}), ${kept} hold the title's line; of the ground under those lines ${grounds.held} pieces stood in a piece of the view and ${grounds.free} in none; ${faults.length} faults${faults.length > 0 ? `; the first: ${faults.slice(0, 6).join(' | ')}` : ''}`);
     expect(files).toBeGreaterThan(0);
     expect(sum).toBeGreaterThan(0);
     expect(kept).toBeGreaterThan(0);
