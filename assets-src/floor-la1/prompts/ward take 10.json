@@ -1,0 +1,59 @@
+{
+ "take": 10,
+ "kind": "the ward alone",
+ "what_this_is": "the record of the ward's take 10 (the ward alone, a plate of flags, level flags with no course running through), written by me after the call; read by assets-src/floor-la1/proof_ward_plate.py",
+ "row": "O1565, fault (10)",
+ "file": "original/ward_look_t10.png",
+ "bytes": 3121530,
+ "sha256": "7225fe384953e52e12d984809622fdf68852a6d97219855b7782b7def8022b66",
+ "the_files_own_stamp": "Dec 13, 2026, 2:02:54 PM MT (by stat, read at 2:03:02 PM MT)",
+ "made": "Dec 13, 2026, 2:02 PM MT, by the workspace's picture tool, generate_image, model gpt_image_2_6_sunburst named in the call, 1:1 and an opaque ground asked, inside the lead's grant of 12 takes (fb105 (3)) and on his fb108 of 1:14 PM MT ((1): \"YOUR QUESTION, RULED: YES.\"). TWO CALLS, ONE PICTURE: the first call (1:57:10 PM MT) failed on the tool's own line (its answer: \"h2 protocol error: error reading a body from connection\") and gave no file; the second (2:02:13 PM MT), the same in every letter, on floor reader 2's new word (1:59:42 PM MT: \"ONE call more, the same in every letter\"), gave this picture; no third. The prompt and the script of the first picture were read whole by floor reader 2 as drafts and their turns by his own diff (the script 1:40:16 PM MT: \"NO LINE AGAINST\"; the prompt 1:49:41 PM MT: \"CLEAR; no line against\"), and laid with the drafts' bytes (cmp). The first picture was made by ONE run of that script (1:54:42 PM MT) on K1's word; floor reader 2 opened it whole before the call (1:55:45 PM MT). The name was given to the tool without its ending; the tool laid the file under its name, no mv.",
+ "prompt": "prompts/prompt ward take 10.txt",
+ "the_prompts_sha256": "a13081456fe63a03d69b319c2a73051b79d77e66002d73d420dc3a507a612a38",
+ "turned": "A NEW FIRST PICTURE AND A NEW PROMPT, on the lead's fb108: my working picks (fb105 (3)), seven in assets-src/floor-la1/ward_take10_input.py, each with its undo at its line (its record: prompts/ward take 10 input.json; the figures here are read from it). It takes ward_take8_input.py's shear, sieve, joints and dark shade and turns THE COURT. (1) A net of cells of 12 px. (2) LARGE FLAGS ALONE, each broader than high: 408 flags touch the picture, 60 to 96 px broad and 36 to 72 high, the middle one 84 by 60 px, none over 96 px (0.75 of the knight's 128.1 px). (3) NO COURSE AND NO SHAFT: the court is WOVEN of a large flag and a lesser one, so that every joint runs along two flags and ends against a flag; then 1208 of 20000 slides of a joint by one cell were kept. The longest level joint is 168 px, the longest upright 120 px (my first draft laid each flag into the first free place and left an upright joint of 594 px: not taken). (4) THE JOINT BY THE RING'S LEVEL LINE IS WEIGHED, NOT LAID (see PICK 6's entry). (5) The pale line of take 6's slabs is cut off at their sides and foot. (6) The dark lower side is thinner, 1 to 4 px. (7) GREEN IS LAID IN THE GUIDE: 114 tufts in corners of joints, in the middle colour [93, 108, 42] of the green px of the approved cut. THE PROMPT is new in its eight points: level but no courses; short upright joints; large flags alone, with this guide's counts; \"THIS IS THE GROUND, SEEN FROM ABOVE; IT IS NOT A WALL\"; a thin dark line at the foot and no pale line at the sides and foot; the faces as take 9's point 6, word for word but \"flag\" for \"slab\" (the lead's fb108: \"Keep that stone.\"); the green \"ONLY IN THE CORNERS\"; the colour as take 9's. The script needs scipy beside numpy and Pillow, as ward_take8_input.py does.",
+ "passed_in": [
+  {
+   "file": "prompts/ward take 10 input take 6 slabs laid level with no course running through - 1254x1254.jpg",
+   "sha256": "4347f04d81b6e30e3252a6d29987b916889396f71f8c8f0ca6b2b71d96967eef",
+   "what": "a court of level flags with no course running through, laid by script of the ward's take 6's own slabs: a picture shown to the tool, not a picture of the game"
+  },
+  {
+   "file": "prompts/ward take 1 input approved bridge and path - 836x470.png",
+   "sha256": "c9f4183c918b2dc960d56116b5d7e5f1a467398f6a4d5062ac91cc5daa296fc2",
+   "what": "a cut of the approved picture, key LA1, its px untouched; as with takes 1 to 9"
+  }
+ ],
+ "handed": {
+  "file": "prompts/ward take 10 input take 6 slabs laid level with no course running through - 1254x1254.jpg",
+  "sha256": "4347f04d81b6e30e3252a6d29987b916889396f71f8c8f0ca6b2b71d96967eef",
+  "record": "prompts/ward take 10 input.json",
+  "label": "What the tool was handed first: take 6's own slabs laid by script as level flags with no course running through. Not a picture of the game. NOT APPROVED."
+ },
+ "the_look": {
+  "file": "original/ward_look_t9.png",
+  "sha256": "57e3d31dfd1f2597379b09a0c3dbb003c7b9af50dcb233f935779e3cc4a464b8",
+  "kind": "the ward alone",
+  "short": "TAKE 9",
+  "label": "The ward's take 9 (the tenth sheet's), the plate before: by the lead's eye (fb108) the best stone yet, and laid in the ring a wall of dressed stone seen from the front; take 6, the floor by his eye, stands beside it on the tenth sheet. NOT APPROVED.",
+  "sheet": "the tenth sheet"
+ },
+ "level": "The lead's fb108 (Dec 13, 2026, 1:14 PM MT), (1): \"Take 10 keeps the slabs LEVEL and lets NO COURSE RUN THROUGH: large flags alone, each wider than high, a level joint ending against a higher flag after two or three slabs, as you word it. My fb107 (1) is taken back as far as it asked for courses; what stays of it: the slabs lie level, and the lands slant stays outside the stakes.\" SO NO COURSE IS LOOKED FOR HERE: a level seam by the measure below is a row of the plate that is seam over half its breadth or more, a course running through; NONE FOUND is what this take was asked for.",
+ "line": "The lead's fb108 (2): \"the level joint is worth most on the two OUTER parts of the level line; over the middle gap it may break against a higher flag. Say on the sheet, by your script, over what share of the line left and right of the middle a level joint lies within half a flag of it.\" IN THE GUIDE THE JOINT IS WEIGHED, NOT LAID (PICK 4 of ward_take10_input.py): where no course runs through, no joint can lie on that line from the gap to the rim; of the weave's places the script takes the one where the level joints lie best by the line and keeps no slide that makes it worse. ON ITS NET the guide's script measured a level joint ON the line over 0.343 of the left outer part and 0.318 of the right, within one cell (12 px) of it over 0.971 and 0.866, and over the gap none on it (0.0). WITHIN HALF A FLAG a level joint lies nearly everywhere in a court of such flags, by their height alone: the measure asked for says little here; the cut at the foot of page 2 shows the line itself.",
+ "sheet": "eleventh sheet",
+ "name": "the ward's take 10, no courses, laid by script in the ring under the game's own lord and knight, beside take 9 and the approved picture",
+ "title": "THE WARD'S TAKE 10, LEVEL FLAGS WITH NO COURSE RUNNING THROUGH, LAID BY SCRIPT INSIDE THE RING UNDER THE GAME'S OWN LORD AND KNIGHT, beside take 9 and the approved picture",
+ "what": "Takes 8 and 9 lay in level courses, and laid in the ring both read as a wall (the lead's fb108 on the tenth sheet: \"laid in the ring take 9 reads as a wall of dressed stone seen from the front, and take 6 as a floor. What makes the wall, to my eye, is two things: the courses running through from rim to rim, and many small blocks of like height. THE STONE ITSELF IS THE BEST YET\"). For this take the court was laid by script of take 6's own slabs as LEVEL FLAGS WITH NO COURSE RUNNING THROUGH (large flags alone, each broader than high, every joint ending against a flag), and the tool was asked to paint over that guide ONE court of old flagstones seen from above, with take 9's stone. This sheet lays BOTH plates, take 9 and take 10, by the same lines inside the same locked ring under the same kept lord and knight, side by side, on its second page, and shows there the ring's line at its right beside the land's own lot and THE RING'S LEVEL LINE FROM RIM TO RIM (fb108 (2): the lords builder reads that line for his Pike Wall). Take 6 is not shown again: it stands on the seventh and the tenth sheet. Judged by me; floor reader 2 opened the take whole before the run.",
+ "takes": "The ward: 10 made (take 1 on the second sheet, take 2 on the third, take 3 on the fourth, take 4 on the fifth, take 5 on the sixth, take 6 on the seventh, take 7 on the eighth, take 8 on the ninth, take 9 on the tenth, this one), 10 kept as working looks, 0 approved (tripwire 12 a piece). For this take the tool was called twice; the first call gave no picture and is no take.",
+ "the_ward_takes_made": 10,
+ "faults": "ward-take10-sheet-faults.txt",
+ "sheets_record": "ward-take10-sheet.json",
+ "two_pages": {
+  "why": "AS THE EIGHTH, NINTH AND TENTH SHEETS: one page of all the blocks would weigh more than the page-maker's limit (assets-src/walls-la1/proof35.py l.327, 3,000,000 B; the eighth sheet's one page came to 3,466,343 B at its first run and wrote nothing). The limit is not turned; nothing is left off and no picture is made smaller: PAGE 1 holds the legend, the approved cut, and what the tool was handed and gave; PAGE 2 holds both plates laid by script inside the ring (the whole stills, the ring's middle at 100 percent, each px twice) the ring's line beside the land's own lot and the ring's level line from rim to rim.",
+  "blocks_on_the_first": 2,
+  "names": [
+   "page 1 of 2, the ward's take 10, no courses, what was asked, what the tool was handed and gave and my faults, beside the approved picture",
+   "page 2 of 2, the ward's take 10, no courses, laid by script in the ring under the game's own lord and knight, beside take 9"
+  ],
+  "second": "PAGE 2 OF 2 of the eleventh sheet: THE WARD'S TAKE 9 AND TAKE 10, BOTH LAID BY SCRIPT inside the ring's line under the game's own kept lord and knight; then THE RING'S LINE AT ITS RIGHT with a lot of the land's own slabs close outside the stakes (the lead's fb107 (5)); last, THE RING'S LEVEL LINE FROM RIM TO RIM at 100 percent (his fb108 (2): where the Pike Wall's rows would break through). What the take is, how it was made, how it is laid, what is asserted and measured, the approved picture and MY LIST OF FAULTS stand on page 1 and are not said again here. WORKING, NOT APPROVED. Nothing of it is in the game: the game draws no ward."
+ }
+}

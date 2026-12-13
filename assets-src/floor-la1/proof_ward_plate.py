@@ -82,6 +82,19 @@ T0 = "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagsto
 # (c) ONE CUT MORE, each px twice: RIM, the ring's line at its right, where a lot of the land's own slabs lies close
 # outside the stakes, so that it is seen whether the two lies jar there (fb107 (5)). Not numbers of the game.
 LEVEL_SHARE, OPAQUE, RIM = 0.5, 128, (1290, 690, 1942, 1000)
+# PICK 6 (mine, a working pick; undo: take the key "line" out of the take's record): WHERE A TAKE'S RECORD NAMES
+# "line" (the lead's fb108 (2) of Dec 13, 2026, 1:14 PM MT: "Say on the sheet, by your script, over what share of the
+# line left and right of the middle a level joint lies within half a flag of it."), TWO THINGS MORE, each WRITTEN,
+# NOT ASSERTED. (a) THE PLATE'S LEVEL JOINTS BY THE RING'S LEVEL LINE ARE MEASURED on the plate as the tool gave it: a
+# px is a seam px by ward_take7_input.py's sieve, as in PICK 5; it is a LEVEL-JOINT px where it lies in a level run of
+# seam px at least one cell of the guide long (the guide's record: an upright joint is thinner than that); a px
+# column of the ring's level diameter HOLDS a level joint where a level-joint px lies in it within half a flag of the
+# level line (half a flag is the guide's record's). The page says the share of the px columns that hold one, left
+# and right of the ring's middle, on the two outer parts from the Pike Wall's gap to the rim and over the gap (the
+# gap is the guide's record's, which read it from the plan), and beside each the guide's own share as its script
+# measured it on its net. (b) ONE CUT MORE at 100 percent: the ring's level line from rim to rim, LINE_BAND px of the
+# still over and under it, the line at the cut's middle height; nothing is drawn on it. Not numbers of the game.
+LINE_BAND = 90
 
 
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -192,6 +205,34 @@ def build(n):
                        + f"THE KNIGHT'S LENGTH, by the box of the px of alpha {OPAQUE} and over of his kept picture ({pw.KNIGHT_KEY}) drawn alone, the cloak and the lance with it: {long_px} px of the still, {lv['the_knights_length_px_of_the_plate']} px of the plate. "
                        f"The guide's middle slab is {g_mid} px of the plate long (its record): he is {lv['the_knight_is_this_many_of_them_long']} of them long; the guide's longest slab is {g_long} px, {lv['it_is_this_share_of_the_knights_length']} of his length. "
                        "WRITTEN, NOT ASSERTED. NOT MEASURED: a slab's size on the take itself; whether an upright joint runs on through two courses; the horse alone without cloak and lance.")
+    line = tr.get('line'); line_words = None                                      # PICK 6
+    if line:
+        assert level, 'PICK 6 stands on PICK 5: a record that names "line" names "level" too'
+        seam = t7.seams(np.asarray(plate).astype(np.float64), t7.BREADTH_TAKE); joints = np.zeros_like(seam)
+        for y, across in enumerate(seam):                                          # the level runs of seam px at least a cell of the guide long
+            ends = np.flatnonzero(np.diff(np.concatenate(([0], across.astype(np.int8), [0]))))
+            for a, b in zip(ends[::2], ends[1::2]):
+                if b - a >= guide['a_cell_px']: joints[y, a:b] = True
+        cxp, radp, halfp, gapp = (mid[0] - box[0]) / share[0], rad_px / share[0], guide['half_a_flag_px'], guide['the_gap_in_this_picture_px']
+        holds = joints[max(int(np.ceil(dia - halfp - .5)), 0):int(np.floor(dia + halfp - .5)) + 1].any(axis=0)   # a row r holds y from r to r + 1: its middle within half a flag of the line
+        xs = np.arange(max(int(np.ceil(cxp - radp)), 0), min(int(np.floor(cxp + radp)) + 1, plate.width))       # the px columns of the ring's level diameter
+        parts = {'left_of_the_middle': xs + .5 < cxp, 'right_of_the_middle': xs + .5 >= cxp,
+                 'left_outer_part_from_the_gap_to_the_rim': xs + .5 <= cxp - gapp / 2, 'right_outer_part_from_the_gap_to_the_rim': xs + .5 >= cxp + gapp / 2,
+                 'the_gap': np.abs(xs + .5 - cxp) < gapp / 2}
+        gs = guide['shares_of_the_rings_level_diameter_measured_on_the_net_px_column_by_px_column']
+        got = {k: {'px_columns': int(v.sum()), 'the_plates_share_that_holds_a_level_joint_within_half_a_flag_of_the_line': round(float(holds[xs][v].mean()), 3),
+                   'the_guides_share_on_its_net': gs[k]['a_level_joint_within_half_a_flag_of_it'], 'the_guides_share_with_a_joint_on_the_line_itself': gs[k]['a_level_joint_on_the_line']} for k, v in parts.items()}
+        made['line'] = {'a_level_joint_px_is': "a seam px by ward_take7_input.py's sieve that lies in a level run of seam px at least a cell of the guide long", 'a_cell_of_the_guide_px': guide['a_cell_px'],
+                        'half_a_flag_px_of_the_plate': halfp, 'the_pike_walls_gap_px_of_the_plate': gapp, 'the_gap_read_by_the_guides_script_from': guide['the_pike_walls_gap_read_from'], 'the_gap_L': guide['the_pike_walls_gap_L'],
+                        'the_rings_middle_x_and_radius_px_of_the_plate': [round(cxp, 2), round(radp, 1)], 'the_level_line_y_of_the_plate': round(dia, 2), 'shares': got, 'LINE_BAND': LINE_BAND}
+        say = lambda k: (f"{got[k]['the_plates_share_that_holds_a_level_joint_within_half_a_flag_of_the_line']} of {got[k]['px_columns']} px columns "
+                         f"(the guide on its net: {got[k]['the_guides_share_on_its_net']} within half a flag, {got[k]['the_guides_share_with_a_joint_on_the_line_itself']} on the line itself)")
+        line_words = (f"{line} MEASURED ON THE PLATE AS THE TOOL GAVE IT: a level-joint px is a seam px (ward_take7_input.py's sieve) in a level run of seam px at least {guide['a_cell_px']} px long, a cell of the guide; "
+                      f"a px column of the ring's level diameter holds a level joint where such a px lies in it within half a flag ({halfp} px of the plate, the guide's record) of the level line, y {dia:.1f} of the plate. "
+                      f"THE SHARE OF THE PX COLUMNS THAT HOLD ONE: LEFT of the ring's middle {say('left_of_the_middle')}; RIGHT of it {say('right_of_the_middle')}. "
+                      f"The Pike Wall's gap ({guide['the_pike_walls_gap_L']} L, read by the guide's script from {guide['the_pike_walls_gap_read_from']}) is {gapp} px of the plate: "
+                      f"ON THE LEFT OUTER PART, from the gap to the rim, {say('left_outer_part_from_the_gap_to_the_rim')}; ON THE RIGHT OUTER PART {say('right_outer_part_from_the_gap_to_the_rim')}; OVER THE GAP {say('the_gap')}. "
+                      "WRITTEN, NOT ASSERTED. NOT MEASURED: whether a joint found is one joint or the dark lower side of a flag beside a joint; a joint under a body is counted as it lies on the plate, the bodies are not on the plate.")
     whole = lambda im: im.resize((WHOLE_WIDE, round(im.height * WHOLE_WIDE / im.width)), Image.LANCZOS)
     def px_twice(v, cut=TWICE):
         c = v.crop(cut); return c.resize((c.width * 2, c.height * 2), Image.NEAREST)
@@ -231,6 +272,7 @@ def build(n):
                "NOT MEASURED: a flag's size; whether the plate's flags are the look's flags; whether a seam helps to judge a lane; whether a warning, a strike, a pickup or a number reads on these flags; "
                "the ward without the ring; other windows than the iPad; the closer view; how the game would lay it (no file of src moves before the look sample)."),
               *([('THE LEVEL COURSES, MEASURED BY THIS SCRIPT (PICK 5)', level_words)] if level else []),
+              *([("THE JOINT BY THE RING'S LEVEL LINE, MEASURED BY THIS SCRIPT (PICK 6)", line_words)] if line else []),
               ('TAKES', tr['takes']),
               ('SEEN ON THIS PAGE, AND MY PICKS', faults or 'NOT YET WRITTEN.')]
     blocks_look = [("THE APPROVED PICTURE (key LA1), px untouched: the cut that was passed in", [[("Approved by Brandon: the bridge, the path of slabs to it and the meadow.", second, [])]]),
@@ -253,7 +295,10 @@ def build(n):
                     ("EACH PX TWICE: THE SAME FLAGS' PLACE BETWEEN THE LORD AND THE KNIGHT",
                      [[(f"{before} LAID BY SCRIPT.", px_twice(view0, half), []), (f"TAKE {n} LAID BY SCRIPT, the same rows and columns.", px_twice(view, half), [])]]) if look_is_plate else None,
                     ("EACH PX TWICE: THE RING'S LINE AT ITS RIGHT, A LOT OF THE LAND'S OWN SLABS CLOSE OUTSIDE",
-                     [[(f"TAKE {n} LAID BY SCRIPT inside the ring's line; right of the stakes the land's own lot of slabs, as the game draws it.", px_twice(view, RIM), [])]]) if level else None]
+                     [[(f"TAKE {n} LAID BY SCRIPT inside the ring's line; right of the stakes the land's own lot of slabs, as the game draws it.", px_twice(view, RIM), [])]]) if level else None,
+                    ("100 PERCENT, THE RING'S LEVEL LINE FROM RIM TO RIM",
+                     [[(f"TAKE {n} LAID BY SCRIPT: the level line through the ring's middle lies at the middle height of this cut, from its left end to its right; nothing is drawn on it.",
+                        view.crop((int(mid[0] - rad_px), int(mid[1]) - LINE_BAND, int(mid[0] + rad_px) + 1, int(mid[1]) + LINE_BAND + 1)), [])]]) if line else None]
     blocks = [b for b in blocks_plate if b] if look_is_plate else blocks_look
     two = tr.get('two_pages')                                                      # PICK 4
     if two:
@@ -271,7 +316,7 @@ def build(n):
                'made': made,
                'picks': {'from': 'assets-src/floor-la1/proof_ward.py', 'CLOSE': list(CLOSE), 'EDGE': list(EDGE), 'TWICE': list(TWICE), 'INSIDE_PX': INSIDE_PX, 'WHOLE_WIDE': WHOLE_WIDE,
                          'LORD_AT': list(pw.LORD_AT), 'LORD_KEY': pw.LORD_KEY, 'KNIGHT_AT': list(pw.KNIGHT_AT), 'KNIGHT_KEY': pw.KNIGHT_KEY,
-                         **({'LEVEL_SHARE': LEVEL_SHARE, 'OPAQUE': OPAQUE, 'RIM': list(RIM)} if level else {})}, 'pages': []}
+                         **({'LEVEL_SHARE': LEVEL_SHARE, 'OPAQUE': OPAQUE, 'RIM': list(RIM)} if level else {}), **({'LINE_BAND': LINE_BAND} if line else {})}, 'pages': []}
     if two: numbers['two_pages'] = two
     return {'title': title, 'under': under_t, 'legend': legend, 'blocks': blocks, 'name': name, 'numbers': numbers, 'faults': faults, 'record': tr['sheets_record'], 'two': two}
 
