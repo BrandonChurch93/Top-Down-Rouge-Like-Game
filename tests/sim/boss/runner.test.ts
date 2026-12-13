@@ -11,7 +11,7 @@ const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, levels, runnerLand, runnerStrongerSpill } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
-import { solidCircle, solidGap } from '../../../src/sim/contract/index';
+import { DANGER_MARK_KINDS, solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { Shape, Solid, Vec } from '../../../src/sim/contract/index';
 import { runner, runnerGates, runnerOwn } from '../../../src/sim/boss/runner';
 import type { GoreLane, LandingMark, RunnerKit, RunnerSeams } from '../../../src/sim/boss/runner';
@@ -28,6 +28,8 @@ const signed = (seams: RunnerSeams): F =>
 /** A time of this test's own for what a signature answers, in seconds: no number of the game. */
 const LIFE = 1 / 4;
 const own = (f: F) => runnerOwn(f.fight);
+/** The word a patch of lingering ground prints (src/sim/contract/types.ts, DANGER_MARK_KINDS): the keeper's row O1467. */
+const PATCH = 'patch';
 const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name);
 /** The extra of a first loop's tell (l.146). */
 const extra = (f: F) => n(f, 'boss_first_loop_extra_tell_s');
@@ -185,6 +187,42 @@ describe('card R1, Caltrop Spill (l.553 to l.562)', () => {
     tick(f);
     for (const id of ids) expect(hazardById(f, id).phase).toBe('spent');
     expect(own(f).patches).toHaveLength(0);
+  });
+
+  // The keeper's row O1467 (the lead's br211 of Dec 12, 2026: "the mark of kind patch on the two caltrop
+  // patches"): the marks' painter paints a patch "only where a live round item's `mark` says `patch`", and
+  // the caltrops said no word, so they were drawn "as the SAME generic live circle". The word is its maker's
+  // to write (src/sim/contract/types.ts, DANGER_MARK_KINDS, 'patch': "lingering ground, printed as a disc";
+  // "Patches that are ONE hit share Hazard.group, and the scene hands a painter those discs together").
+  it('O1467: each caltrop of a spill prints the word of lingering ground, its own ring from the tick its tell begins to its end, and the rings of one spill are one cast', () => {
+    for (const strong of [false, true]) {
+      const f = fixture(strong);
+      toCaltrop(f);
+      const told = f.state.clock.tick;
+      const ids = [...own(f).hazards];
+      expect(ids.length).toBeGreaterThan(1);
+      const printed = ids.map((id) => {
+        const h = hazardById(f, id);
+        expect(DANGER_MARK_KINDS).toContain(PATCH);
+        expect(h.mark?.kind, `the word of the caltrop ${id}`).toBe(PATCH);
+        // The print is the ring that hurts, a thing of the mark's own (no shape shared with what hurts).
+        expect(h.mark?.shape).toEqual(h.shape);
+        expect(h.mark?.shape).not.toBe(h.shape);
+        expect(h.mark?.from).toBe(told);
+        expect(h.mark?.preview).toBeUndefined();
+        // One spill is one cast: "one Graze at most once a second, on one shared clock" (l.158).
+        expect(h.group).toBe(ids[0]);
+        return structuredClone(h.mark);
+      });
+      // The word stands while they lie, as it was written.
+      const endAt = hazardById(f, ids[0]!).endAt;
+      park(f);
+      until(f, () => f.state.clock.tick === endAt - 1, 'the last tick of the patches');
+      ids.forEach((id, k) => {
+        expect(hazardById(f, id).phase).toBe('live');
+        expect(hazardById(f, id).mark).toEqual(printed[k]);
+      });
+    }
   });
 
   it('is not played while the rider is beyond its range: the Runner flees on at the loop\'s place', () => {

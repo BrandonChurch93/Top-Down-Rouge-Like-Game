@@ -124,8 +124,21 @@ vi.setConfig({ testTimeout: REAL_RIDE_MS });
  * moved the ride of 0 on off its lock was not read). At 6 on both tell the Muster Line on the tick the two
  * first differ. The seeds after 6 on were not ridden. Taken: 6 on, the lowest seed at which the Muster comes
  * about on this tree. No clause is moved.
+ * FROM THE ROLES' BUILDER'S LINE (39db74ac), laid here at the join of that line into the cut, after the
+ * paragraphs above though it is older than the last two; his own words, whole:
+ * NEW AGAIN (Dec 12, 2026, 9:31 to 9:36 PM MT; the roles' builder, on the bosses' builder's loan of this one
+ * constant and its comment by name, his yes of 9:27 PM MT; the keeper's row O3453): the cure of O3453
+ * (5bc856a0: the Warlord's guards keep off the knight from the Muster Line's tell until its row has passed
+ * him, ENEMIES-bosses.md l.485) moves the ride of every stronger Warlord from its first marched Muster Line
+ * with living guards; the ride of the seed 4 on met no such lock any more. The same scan on that head, the
+ * 30 seeds from the bed's first, each ridden beside its twin with every line of the clause asked: the lock
+ * is turned at 3, 15, 19, 24, 27 and 29 on; 23 seeds meet no lock, and one (28 on) differs first where the
+ * real fight tells no Muster Line. Taken: 29 on, which turned on the cut of the eighth round and turns after
+ * this mover. No clause is moved. THE OWNER'S OWN LINE holds a newer text of this file with another seed
+ * (his word of 9:27 PM MT): where the two lines meet, this constant is not picked by hand; the scan is
+ * ridden once more on the joined tree and its seed written there.
  */
-const MUSTER_SEEDS_ON = 6;
+const MUSTER_SEEDS_ON = 0;
 /**
  * The seeds the Muster's clause may try: the size of the search that found its seed (the 30 seeds from the
  * bed's first), tried from MUSTER_SEEDS_ON on and round again. A size of the test, no number of the game.

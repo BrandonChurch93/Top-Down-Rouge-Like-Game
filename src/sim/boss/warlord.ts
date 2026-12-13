@@ -65,8 +65,12 @@
 //   `Enemy.stunUntil`) is passed over, as a card under way and for the turn: its card runs on at the thaw
 //   (BALANCE-build.md l.94, LR80), beside a card begun in the freeze if there is one, and no third begins
 //   beside two. The plan names no order of the turns: the bag's is the role's own.
-//   The end of l.485, "and none may cut off the rider's way out", is not built: the plan names no measure
-//   of a way cut off.
+//   The end of l.485, "and none may cut off the rider's way out": where a guard's own card would begin, the
+//   guards' owner asks the rider's reader (the regulars' rule, ENEMIES-behaviours.md l.39; the lead's ruling
+//   of Dec 7, 2026, 10:10 AM MT; tests/sim/boss/warlord-guards-way-out.test.ts), and the role builds nothing
+//   for it. What the role itself holds is the way out its own card shows: the aisle of the Muster Line, from
+//   the row's first marching step until the row has passed the knight (`rowAhead`, `writeGuards`; the
+//   keeper's row O3453).
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById, shapeBox } from '../contract/index';
@@ -77,7 +81,7 @@ import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { bodyIdOf, rad } from './kit';
 import { angleTo, dist, footingOf, freeSpot, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, spendButLying, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
-import { addPart, fadePart, isTick, keepEntryMarks, laneBox, seamsOf, tellEntryMarks } from './role';
+import { addPart, entryKeyBegins, fadePart, isTick, keepEntryMarks, laneBox, seamsOf, tellEntryMarks } from './role';
 import type { Footing, Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 import { committedOf } from './role';
 
@@ -103,6 +107,8 @@ const TOADSTOOLS = 'B324';
 const HORN_LONG = 'B321';
 /** The Drowned Bell-Captain's marching splashes (LA3): the row of the stronger form's added attack marches. */
 const SPLASHES = 'B148';
+/** The Drowned Bell-Captain's boots pull out of the Mire on its entry (LA3; the family's heavy steps), both forms'. */
+const BOOT_SUCTION = 'B447';
 
 /**
  * The guards, by the roster's word for the behaviour of each (l.477 "Keep: two Ogre-Knights, two Boar
@@ -121,8 +127,9 @@ const GUARDS = ['Swarmer', 'Pack Flanker', 'Heavy Shieldbearer'];
  * tick is read by the rider's hits on the same tick and by the guard's own walk and its cards on the tick
  * after. So a touch that is to be harmless on this tick names the tick after it (`Enemy.harmlessUntil`: "a
  * tick ahead"), and a hold that is to stand at the guard's next step names the tick after that step.
+ * Told out of the file, so that a signature that writes such a word of its own names this one (O3479).
  */
-const AHEAD = 1;
+export const AHEAD = 1;
 
 export type WarlordAttack = 'call' | 'roar' | 'reave' | 'muster';
 
@@ -457,7 +464,12 @@ export type WarlordOwn = LoopOwn & BeatsOwn & {
   trails: { shapes: HazardShape[]; from: Tick; until: Tick; grounds?: number[] } | null;
   /** The guards whose banner glow a stagger took (Stagger.noGlow), while the stagger's stand lasts. */
   noGlow: number[];
-  /** The guards a stagger paused, and the tick each pause ends (Stagger.hold). */
+  /**
+   * The guards a stagger paused, and the tick each pause ends (Stagger.hold).
+   * A LEAVE GIVEN BY NAME (Dec 12, 2026, 10:09 PM MT; the keeper's row O3479): land 2's signature
+   * (warlord-la2.ts) writes this one key of the role's bag from its seams `tick`, `called` and `beat`, to
+   * stand a guard still at its entry. No other signature writes a key of this bag (beat.ts, BeatSeams.tick).
+   */
   paused: { id: number; until: Tick }[];
   /** True from a stagger that asked it (Stagger.noHaste) to the end of the attack that follows it. */
   noHaste: boolean;
@@ -1956,6 +1968,43 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   }
 
   /**
+   * Whether the Muster Line still stands between the knight and the far wall (card W4; l.485 "none may cut
+   * off the rider's way out"; the keeper's row O3453): true through the Muster Line's tell, and in its
+   * strike for as long as the row's back has not passed the knight's ground point along the march. While it
+   * is true the guards are held as in a tell of the Warlord's own (`writeGuards`): they keep their distance
+   * from him, their touch deals nothing, and none begins a card. The aisle is the one way out the card
+   * shows (l.522 "one clear aisle", l.527 "What the rider does: ride to the gap"), and until the row has
+   * passed him he cannot leave it. Before this the guards walked onto him there and began cards on him:
+   * STATED by the riders' builder of LA3.8 (his mail of Dec 12, 2026, 8:20 PM MT: 18 hits by guards on a
+   * knight in the aisle, 12 by touch and 6 by a Shield Shove begun while the row marched, none in the
+   * tell); MEASURED in tests/sim/boss/warlord-way-out-march.test.ts, red first (the still knight of the
+   * bed's two rides of LA3.8 touched by a guard before the row had passed him, cards begun on him there).
+   * Behind the row the floor is clear (l.524 "Behind the row the mark clears as the row passes"): he rides
+   * where he will and the guards are free again. A card a guard had under way runs out, as in a tell (the
+   * lead's ruling of Dec 7, 2026, 3:11 AM MT: BEGIN NO ATTACK).
+   * PICK (ENEMIES-bosses.md l.485 names no measure of a way cut off, and holds the guards off "During the
+   * Warlord's own tells" by name): the hold of the tell lasts on into the Muster Line's strike until the
+   * row's back has passed the knight's ground point, and no longer; the other strikes are as before. The
+   * hold also refuses the step of the row's first marching tick, which the tell's own hold leaves free.
+   * The other reading, the whole march to its end, would hold the guards off a knight who already rides
+   * free behind the row. Wrong toward the plain reading of l.485 (tells alone) this eases the stronger
+   * Warlord for the length of a march at most. To undo: the lines of `writeGuards` that ask `rowAhead`.
+   * The row's place is reckoned as the strike lays it (`act`, the phase `strike`): nothing is kept in the
+   * bag for it.
+   */
+  function rowAhead(state: State, fight: BossFight, kit: WarlordKit, own: WarlordOwn): boolean {
+    if (own.attack !== 'muster' || !fight.ring) return false;
+    if (own.phase === 'tell') return true;
+    if (own.phase !== 'strike') return false;
+    const ring = fight.ring;
+    const share = (state.clock.tick - own.from + 1) / Math.max(1, own.until - own.from);
+    const back = rowReach(fight, kit, -ring.r + (ring.r + ring.r) * share).from;
+    const u = unitOf(own.aim);
+    const k = state.rider.pos;
+    return (k.x - ring.x) * u.x + (k.y - ring.y) * u.y >= back;
+  }
+
+  /**
    * What the Warlord writes on its living guards, last thing on a tick (CONTRACT 3, E7 (b) and (c)).
    * `holdAttackUntil` (l.485 "During the Warlord's own tells, guards ... do not attack"): the latest of the
    * hold of its own tells and its beats' walks, a stagger's pause and a beat's grace, and, on every guard
@@ -1971,7 +2020,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * on every tick the sending stands; `pausedUntil`, the tick the bag says a stagger's pause ends
    * (Stagger.hold; LA4-scorched-wastes.md l.158). In a tell of the Warlord's own with no beat's sending the
    * place is the guard's keep from the knight (`keepPlace`; l.485), with the same harmless touch, on every
-   * tick of the tell. Each is deleted, never nulled, when what it says stands no
+   * tick of the tell; and so on every tick of the Muster Line's strike on which its row has not passed the
+   * knight (`rowAhead`), with the hold run tick for tick as a beat's sending runs it (`sendGuards`).
+   * Each is deleted, never nulled, when what it says stands no
    * more, and with `off`. Only the Warlord's own guards are written: a helper of another's is left as it is.
    */
   function writeGuards(state: State, ctx: Ctx, fight: BossFight, off: boolean): void {
@@ -1980,8 +2031,13 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     const tick = state.clock.tick;
     const glows = !off && own.planted && !own.toppled && own.phase !== 'opening' && kit.bannerL !== null;
     const to = off ? null : own.guardsTo;
-    // The keep of its own tells (l.485): where the hold of a tell stands and no beat sends the guards.
-    const keepL = off || to !== null || own.phase !== 'tell' ? null : kit.guardKeepL;
+    // The Muster Line's row has not passed the knight (`rowAhead`): the hold runs on, tick for tick, to the
+    // tick after the guards' next step (AHEAD twice, as `sendGuards` has it), before the turn is asked.
+    const ahead = !off && rowAhead(state, fight, kit, own);
+    if (ahead) own.guardsHeldUntil = Math.max(own.guardsHeldUntil, tick + AHEAD + AHEAD);
+    // The keep of its own tells (l.485): where the hold of a tell stands and no beat sends the guards; and
+    // of the Muster Line's march while its row has not passed the knight.
+    const keepL = off || to !== null || (own.phase !== 'tell' && !ahead) ? null : kit.guardKeepL;
     const footing = keepL === null ? null : footingOf(state);
     // The turn (l.485 "Only one guard attack is allowed at a time"): see the doc above.
     const free = off ? null : turnOf(state, own);
@@ -2217,11 +2273,15 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     },
 
     /**
-     * A tick of the entry (role.ts, `entry`; ENEMIES-bosses.md l.227): the kit itself says nothing on an entry
-     * key; the land's signature is asked, and says the moments its card's sounds name by one (beat.ts,
-     * BeatSeams.entry).
+     * A tick of the entry (role.ts, `entry`; ENEMIES-bosses.md l.227): the moments the plan names by an entry
+     * key. The Drowned Bell-Captain's boot suction (the map of the shared entry sound, coverage.tsv: "Drowned
+     * Bell-Captain (LA3) with boot suction at entry key 2"; the keeper's row O3345, the lead's ruling of Dec
+     * 12, 2026, 8:20 AM MT, "ONCE, ON ITS KEY"): once, on the first tick of its key, for the body the data
+     * keys the cue to and for no other (beats.ts, sayMoment). The land's signature is asked after, and says
+     * the moments its own card's sounds name by a key (beat.ts, BeatSeams.entry).
      */
     entry(state, ctx, fight, body) {
+      if (entryKeyBegins(ctx, BOOT_SUCTION, state.clock.tick, warlordOwn(fight).from)) sayMoment(ctx, body, BOOT_SUCTION);
       seamsFor(state)?.entry?.(state, ctx, fight, body);
     },
 

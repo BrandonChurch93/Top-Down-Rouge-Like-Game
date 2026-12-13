@@ -78,7 +78,7 @@ import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { sayMoment } from './beats';
 import { rad } from './kit';
-import { angleTo, boltMark, boltTold, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, lyingOf, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, spendButLying, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, boltMark, boltTold, dist, entryKeyBegins, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, lyingOf, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, spendButLying, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Flight, Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 import { committedOf, takeKept } from './role';
 
@@ -271,6 +271,8 @@ const POUCHES = 'B559';
 const PURSE = 'B660';
 /** The Gold-Thief passes the gate (LA4). */
 const THROUGH = 'B201';
+/** The Treasury Chariot's wheel drops onto its rail on its entry (LA8), both forms'. */
+const RAIL_CLANK = 'B403';
 /** The seconds of the bar's end in which it ticks ("last five seconds"): the number the data names in the cue's row (views.cueNumbers). */
 const LAST_SECONDS = /* @__PURE__ */ (() => momentCount(LAST, 'lastSeconds'))();
 
@@ -829,10 +831,18 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const liveAt = tell(state, ctx, own, 'caltrop', tellS);
     const endAt = liveAt + Math.max(1, ctx.ticks(seams?.patchLifeS?.(state, ctx, fight) ?? c.lifeS));
     const raw = frame.raw(state, ctx, c.class);
+    // The word of each caltrop's footprint is its maker's to write (the keeper's row O1467; the contract's
+    // types.ts, DANGER_MARK_KINDS, 'patch': "lingering ground, printed as a disc"): the ring itself, a thing of
+    // the mark's own, from the tick its tell begins. The marks' painter paints a patch only where the word
+    // stands; without it the caltrops were the generic live circle.
     const patches = marks.map((shape) =>
-      addHazard(state, { ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {} }),
+      addHazard(state, {
+        ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {},
+        mark: { kind: 'patch', shape: { ...shape }, from: state.clock.tick },
+      }),
     );
-    // The patches of one spill are lingering ground on one shared clock (l.158).
+    // The patches of one spill are lingering ground on one shared clock (l.158): one cast, which the scene
+    // hands a painter together (Hazard.group).
     lingering(ctx, patches);
     own.hazards = patches.map((h) => h.id);
   }
@@ -1549,11 +1559,16 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     },
 
     /**
-     * A tick of the entry (role.ts, `entry`; ENEMIES-bosses.md l.227): the kit itself says nothing on an entry
-     * key; the land's signature is asked, and says the moments its card's sounds name by one (beat.ts,
-     * BeatSeams.entry).
+     * A tick of the entry (role.ts, `entry`; ENEMIES-bosses.md l.227): the moments the plan names by an entry
+     * key. The Treasury Chariot's rail clank ("Entry key 4", game-plan/sound/cues.tsv, rail_clank; the map of
+     * the shared entry sound, coverage.tsv: "Treasury Chariot (LA8) with rail_clank at entry key 4"; the
+     * keeper's row O3345, the lead's ruling of Dec 12, 2026, 8:20 AM MT, "ONCE, ON ITS KEY"): once, on the
+     * first tick of its key, for the body the data keys the cue to and for no other (beats.ts, sayMoment).
+     * The land's signature is asked after, and says the moments its own card's sounds name by a key
+     * (beat.ts, BeatSeams.entry).
      */
     entry(state, ctx, fight, body) {
+      if (entryKeyBegins(ctx, RAIL_CLANK, state.clock.tick, runnerOwn(fight).from)) sayMoment(ctx, body, RAIL_CLANK);
       seamsFor(state)?.entry?.(state, ctx, fight, body);
     },
 
