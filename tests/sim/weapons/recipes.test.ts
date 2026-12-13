@@ -1,8 +1,9 @@
 // The recipes of the weapons (ruling O5: the ten evolved forms and the two fusions of the pool): what is
 // ready, what a made recipe leaves in the build, the first evolution's tick, the mutation stage by element.
 // Every id and number is read from the data.
-import { describe, expect, it } from 'vitest';
-import { catalogue, fusions, settingNumber } from '../../../src/data/index';
+import { describe, expect, it, vi } from 'vitest';
+import { catalogue, fusions, proseNumber, settingNumber, settings } from '../../../src/data/index';
+import type { Setting } from '../../../src/data/index';
 import { makeFixture } from '../../../src/sim/contract/index';
 import type { Fixture } from '../../../src/sim/contract/index';
 import { weapons } from '../../../src/sim/weapons/index';
@@ -10,7 +11,25 @@ import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
 import { BED_VIEW } from './helper';
 
+/** This file's time limit, a named number of milliseconds of its own (the rule of T37, point 1): a bed, not the real loop. */
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
+
 const cap = settingNumber('rank_cap');
+/** The three stages and the rank of the second, by the data's own names (BALANCE-build.md l.140; recipes.ts l.84 to l.87). */
+const CARRIED = proseNumber('mutation_carried_stage');
+const RANKED = proseNumber('mutation_ranked_stage');
+const FINAL = proseNumber('mutation_final_stage');
+const RANKED_AT = proseNumber('mutation_ranked_stage_rank');
+/** Every rank under `rank`, the nearest first, down to the first rank a slot can hold: a count, no number of the game. */
+const ranksUnder = (rank: number): number[] => Array.from({ length: rank - 1 }, (_, i) => rank - 1 - i);
+/** The rank a relic is first held at: the lowest column "Rank <n>" of its own row of the data. */
+function firstRankOf(relic: string): number {
+  const row = (settings as Record<string, Setting | undefined>)[relic]!.value as Record<string, unknown>;
+  const ranks = Object.keys(row).filter((name) => name.startsWith('Rank ')).map((name) => Number(name.slice('Rank '.length)));
+  expect(ranks.length).toBeGreaterThan(0);
+  return Math.min(...ranks);
+}
 const pool = catalogue['Armoury and build IDs']!.order.filter((id) => WEAPONS[id] !== undefined);
 const reachable = Object.keys(fusions).filter((id) => WEAPONS[id] !== undefined);
 
@@ -36,13 +55,13 @@ describe('the pool and its recipes', () => {
     const f = factsOf(id)!;
     it(`${id}: ready at the rank cap with ${f.relic}, and not before; made, the slot is the evolved form`, () => {
       const under = carrying([id], cap - 1);
-      under.state.build.relics = [{ item: f.relic, rank: 1, form: 'base', since: 0, own: {} }];
+      under.state.build.relics = [{ item: f.relic, rank: firstRankOf(f.relic), form: 'base', since: 0, own: {} }];
       expect(weapons.readyRecipes(under.state, under.ctx)).toEqual([]);
       const bare = carrying([id], cap);
       expect(weapons.readyRecipes(bare.state, bare.ctx)).toEqual([]);
 
       const fx = carrying([id], cap);
-      fx.state.build.relics = [{ item: f.relic, rank: 1, form: 'base', since: 0, own: {} }];
+      fx.state.build.relics = [{ item: f.relic, rank: firstRankOf(f.relic), form: 'base', since: 0, own: {} }];
       const ready = weapons.readyRecipes(fx.state, fx.ctx);
       expect(ready).toEqual([{ into: f.evolvedId, kind: 'evolve', from: [id, f.relic] }]);
       fx.state.clock.tick = fx.ctx.ticks(cap);
@@ -78,31 +97,36 @@ describe('the pool and its recipes', () => {
     });
   }
 
-  it('a recipe that is not ready is refused', () => {
-    const fx = carrying([pool[0]!], 1);
-    expect(() => weapons.applyRecipe(fx.state, fx.ctx, { into: factsOf(pool[0]!)!.evolvedId, kind: 'evolve', from: [pool[0]!] })).toThrow();
+  it('a recipe that is not ready is refused, at every rank under the cap', () => {
+    for (const rank of ranksUnder(cap)) {
+      const fx = carrying([pool[0]!], rank);
+      expect(() => weapons.applyRecipe(fx.state, fx.ctx, { into: factsOf(pool[0]!)!.evolvedId, kind: 'evolve', from: [pool[0]!] })).toThrow();
+    }
   });
 });
 
-// The stages are told by their order (1 carried, 2 ranked, 3 evolved or fused: BALANCE-build.md l.138): names, no numbers of the game.
+// The stages and the second stage's rank are the data's (BALANCE-build.md l.140), read by name above.
 describe('the mutation stage by element', () => {
   const id = pool[0]!;
   const f = factsOf(id)!;
 
-  it('is 1 when a weapon of the element is carried, 2 at the middle rank, 3 when it evolves, and never falls', () => {
-    const fx = carrying([id], 1);
-    expect(fx.state.build.mutation[f.element]).toBe(1);
-    fx.state.build.weapons[0]!.rank = Math.ceil(cap / 2);
+  it('is the carried stage at every rank under the second stage\'s rank, the ranked stage at that rank, the last when it evolves, and never falls', () => {
+    const under = ranksUnder(RANKED_AT);
+    expect(under.length).toBeGreaterThan(0);
+    for (const rank of under) expect(carrying([id], rank).state.build.mutation[f.element]).toBe(CARRIED);
+    const fx = carrying([id], under[0]!);
+    expect(fx.state.build.mutation[f.element]).toBe(CARRIED);
+    fx.state.build.weapons[0]!.rank = RANKED_AT;
     weapons.rebuild(fx.state, fx.ctx);
-    expect(fx.state.build.mutation[f.element]).toBe(2);
-    expect(fx.ctx.takeEvents().some((e) => e.type === 'mutationStage' && e.element === f.element && e.stage === 2)).toBe(true);
+    expect(fx.state.build.mutation[f.element]).toBe(RANKED);
+    expect(fx.ctx.takeEvents().some((e) => e.type === 'mutationStage' && e.element === f.element && e.stage === RANKED)).toBe(true);
     fx.state.build.weapons[0]!.rank = cap;
-    fx.state.build.relics = [{ item: f.relic, rank: 1, form: 'base', since: 0, own: {} }];
+    fx.state.build.relics = [{ item: f.relic, rank: firstRankOf(f.relic), form: 'base', since: 0, own: {} }];
     weapons.applyRecipe(fx.state, fx.ctx, weapons.readyRecipes(fx.state, fx.ctx)[0]!);
-    expect(fx.state.build.mutation[f.element]).toBe(3);
+    expect(fx.state.build.mutation[f.element]).toBe(FINAL);
     fx.state.build.weapons = [];
     weapons.rebuild(fx.state, fx.ctx);
-    expect(fx.state.build.mutation[f.element]).toBe(3);
+    expect(fx.state.build.mutation[f.element]).toBe(FINAL);
   });
 
   for (const fusion of reachable) {
@@ -110,7 +134,7 @@ describe('the mutation stage by element', () => {
       const parents = fusions[fusion]!.parents;
       const fx = carrying(parents, cap);
       weapons.applyRecipe(fx.state, fx.ctx, weapons.readyRecipes(fx.state, fx.ctx)[0]!);
-      for (const p of parents) expect(fx.state.build.mutation[factsOf(p)!.element]).toBe(3);
+      for (const p of parents) expect(fx.state.build.mutation[factsOf(p)!.element]).toBe(FINAL);
     });
   }
 });
