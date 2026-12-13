@@ -1,1 +1,4 @@
-{}
+{
+  "B247": [{"trigger":"bossBeat","key":"enemy_la5_giant_glacial_ram|B247"}],
+  "B283": [{"trigger":"attackBeat","key":"enemy_la7_briar_boggart|Overhead Smash|strike"}]
+}
