@@ -14,6 +14,13 @@ Run: python3 assets-src/body-la1-houndmaster/derive.py
                    neither hides the other; a frame of its own, so the code can bring it in and let it go dark.
                    Its widths are the rulings' device pixels of the upright phone, brought to this part's own
                    pixels by the plan's pixels a L of that phone: on the phone it is the rulings' width.
+                   NO RIM IN A HOLE NARROWER THAN ITS TWO SIDES (row O3374, Dec 12, 2026): the rim is a
+                   line ROUND the body. Where the key's shape encloses a hole so narrow that the gold of one
+                   side meets the gold of the other with no clear place past the dark line (a collar's ring,
+                   the gap of two leashes, a sliver at an arm), no rim is laid in that hole and the hole stays
+                   open; the code lays this frame OVER the key and its edge, so nothing else would hide it.
+                   A hole wide enough to hold a clear place keeps its rim, and so does a notch open to the
+                   outside. The rule is the one tests/world/bodies/big/rim-holes.test.ts counts by.
 
 No number is typed here: the widths, the colours and the contour's alpha are read from
 src/world/bodies/plan-lines.json and src/world/bodies/big/plan-lines.json (each made from game-plan/ by its
@@ -72,6 +79,38 @@ def pack_clears():
     return int(found.group(1))
 
 
+def no_rim_in_narrow_holes(m, rm, level, gold, rim_dark):
+    """Clears the rim from every hole of the key narrower than the rim's two sides (row O3374), and says how many.
+
+    `m` is the key's shape (its alpha from the plan's contour share), `rm` the rim as laid. By the rule
+    tests/world/bodies/big/rim-holes.test.ts counts by, with no distance worked out: a hole is a group of pixels
+    the key does not cover, joined by their sides, that reaches no side of the canvas; its gold, the pixels where
+    the rim stands (from the same share) nearer its gold than its dark line; a place past the rim, a pixel of the
+    hole with no rim on it that does not reach the key through rim-less pixels (the rim begins a little off the
+    key, at the dark edge's outer side: that strip is no clear place). A hole with gold and no place past it holds
+    no rim at all after this."""
+    sides = ndimage.generate_binary_structure(2, 1)
+    holes, count = ndimage.label(~m, structure=sides)
+    outside = np.zeros(count + 1, bool)
+    for line in (holes[0], holes[-1], holes[:, 0], holes[:, -1]):
+        outside[line] = True
+    laid = rm[..., 3] >= level
+    colour = rm[..., :3].astype(float)
+    is_gold = ~m & laid & (np.abs(colour - gold).sum(-1) < np.abs(colour - rim_dark).sum(-1))
+    bare = ~m & ~laid
+    strips, strip_count = ndimage.label(bare, structure=sides)
+    margin = np.zeros(strip_count + 1, bool)
+    margin[strips[bare & ndimage.binary_dilation(m, structure=sides)]] = True
+    past = bare & ~margin[strips]
+    with_gold, with_past = np.zeros(count + 1, bool), np.zeros(count + 1, bool)
+    with_gold[holes[is_gold]] = True
+    with_past[holes[past]] = True
+    narrow = with_gold & ~with_past & ~outside
+    narrow[0] = False
+    rm[narrow[holes]] = 0
+    return int(narrow.sum())
+
+
 def main():
     inside = value('edge_dark_inside_L') * PX_PER_L
     outside = (value('edge_dark_L') - value('edge_dark_inside_L')) * PX_PER_L
@@ -88,6 +127,7 @@ def main():
     for sub in ('edge', 'flash', 'rim'):
         os.makedirs(os.path.join(HERE, sub), exist_ok=True)
     names = sorted(n[:-4] for n in os.listdir(os.path.join(HERE, 'keys')) if n.endswith('.png'))
+    opened = 0
     for name in names:
         im = np.array(Image.open(os.path.join(HERE, 'keys', name + '.png')).convert('RGBA'))
         a = im[..., 3].astype(float)
@@ -114,6 +154,7 @@ def main():
         rm[..., :3] = np.round((gold * cg[..., None] + rim_dark * ck[..., None]) / wr).astype(np.uint8)
         rm[..., 3] = np.round(np.clip(cg + ck, 0, 1) * 255).astype(np.uint8)
         rm[rm[..., 3] <= clears] = 0
+        opened += no_rim_in_narrow_holes(m, rm, level, gold, rim_dark)
         if rm[0].any() or rm[-1].any() or rm[:, 0].any() or rm[:, -1].any():
             raise SystemExit(f'{name}: the rim touches the canvas; the canvas of keys.json is too small')
         Image.fromarray(rm, 'RGBA').save(os.path.join(HERE, 'rim', name + '.png'), optimize=True)
@@ -123,7 +164,7 @@ def main():
         fl[fl[..., 3] == 0] = 0
         Image.fromarray(fl, 'RGBA').save(os.path.join(HERE, 'flash', name + '.png'), optimize=True)
     trail(names)
-    print(f'{len(names)} keys: edge/, flash/ and rim/ written (rim {gold_w:.2f} px gold and {rim_dark_w:.2f} px dark; edge {outside:.2f} px outside, {inside:.2f} inside, {ivory:.2f} ivory at {PX_PER_L:.1f} px a L, the pale line at strength {pale_share})')
+    print(f'{len(names)} keys: edge/, flash/ and rim/ written, no rim laid in {opened} narrow holes (rim {gold_w:.2f} px gold and {rim_dark_w:.2f} px dark; edge {outside:.2f} px outside, {inside:.2f} inside, {ivory:.2f} ivory at {PX_PER_L:.1f} px a L, the pale line at strength {pale_share})')
 
 
 def trail(names):
