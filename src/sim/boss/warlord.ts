@@ -27,7 +27,8 @@
 //   gust's radius stand in this role's bag for the scene.
 // - The haste of a guard the gust passed (l.502) [the rally's link, speed only; types.ts, E7 (a): "it has
 //   no field here"]: the guards hasted and the tick each haste ends stand in the bag (`hasted`); this role
-//   moves no guard, so nothing here makes one faster.
+//   moves no guard, so nothing here makes one faster. Since row O3603 the tick alone is also written on
+//   the guard, for its picture (`Enemy.hasteUntil`; `writeGuards`); the speed step has no field still.
 // WRITTEN ON THE GUARDS since CONTRACT 3 (E7; `writeGuards`, last thing on every tick):
 // - `Enemy.takenMult` (l.477): a guard inside `warlord.banner_radius_L` of the planted, standing banner takes
 //   the damage less `warlord.banner_guard_share`; not in the Warlord's opening (l.483), not while a stagger
@@ -1973,6 +1974,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * place is the guard's keep from the knight (`keepPlace`; l.485), with the same harmless touch, on every
    * tick of the tell. Each is deleted, never nulled, when what it says stands no
    * more, and with `off`. Only the Warlord's own guards are written: a helper of another's is left as it is.
+   * Since row O3603 one word more, after the guards' loop and wider than it: `hasteUntil` (l.502), on every
+   * helper, as the gust itself hastes every helper its front passes; see there.
    */
   function writeGuards(state: State, ctx: Ctx, fight: BossFight, off: boolean): void {
     const kit = kitFor(state, ctx);
@@ -2013,6 +2016,17 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       const pause = off ? undefined : own.paused.find((p) => p.id === g.id && p.until > tick);
       if (pause) e.pausedUntil = pause.until;
       else if (e.pausedUntil !== undefined) delete e.pausedUntil;
+    }
+    // O3603 (R142; types.ts, `hasteUntil`; l.502 "Every guard it passes takes a pale gold rim glow"): the
+    // word follows the bag (`hasted`), on every helper, as the gust hastes every helper its front passes
+    // (`act`, the Roar's strike): the tick the bag says its haste ends; a haste started again writes the one
+    // tick anew. Deleted, never nulled and never a 0, where the bag holds no haste of it (`tidy` forgets a
+    // haste that ran out and a guard that fell), and with `off`.
+    for (const e of state.enemies) {
+      if (e.form !== 'helper') continue;
+      const haste = off ? undefined : own.hasted.find((h) => h.id === e.id);
+      if (haste) e.hasteUntil = haste.until;
+      else if (e.hasteUntil !== undefined) delete e.hasteUntil;
     }
   }
 
