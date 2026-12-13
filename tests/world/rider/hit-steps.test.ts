@@ -32,7 +32,7 @@ interface Cell { step: number; afterHit: number; tick: number; key: string | nul
 interface Row { flashing: string; flashingBy: string; cells: Cell[] }
 interface Win { window: string; width: number; height: number; hitStep: number; rows: Row[]; sheet: { file: string; bytes: number; percent: number } }
 interface Rec { status: string; quality: number; colourName: string; colourRead: string; flashTicks: number; before: number; after: number; replay: string; windows: Win[] }
-interface Pick { windows: string[]; flashing: string[]; before: number; after: number }
+interface Pick { windows: string[]; flashing: string[]; before: number; after: number; replay?: string }
 
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(join(...path), 'utf8')) as T;
 const record = (): Rec => json<Rec>(DIR, 'proof', 'hit-steps.json');
@@ -134,6 +134,17 @@ describe("the knight's flash at a hit, step by step in the game's own stills", (
       if (row.flashing === 'on') expect(row.flashingBy, w.window).toBe('none asked');
       else expect(row.flashingBy, `${w.window} ${row.flashing}`).not.toBe('none asked');
     }
+  });
+
+  // The mapper's row O369, the lead's kp106 (3) of Dec 12, 2026, 9:17 PM MT: the row closes on this file ridden on
+  // main "with ONE clause that holds the replays name". WRITTEN RED FIRST: the picks named no ride until this clause.
+  it("the ride of the record is the one the picks name, a stored ride of the game's own that lies in replays/", () => {
+    const named = pick().replay;
+    expect(named).toBeDefined();
+    expect(record().replay).toBe(named);
+    expect(named?.startsWith('replays/')).toBe(true);
+    expect(existsSync(join(ROOT, named ?? ''))).toBe(true);
+    expect(statSync(join(ROOT, named ?? '')).isFile()).toBe(true);
   });
 
   it("the sheets lie in the folder under the proofs' most bytes, at 100 percent, each named with its size", () => {
