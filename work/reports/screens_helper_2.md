@@ -4,6 +4,89 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O3360, A FAULT OF MY OWN SEEN ON THE STILLS AND CURED: THE GROUND GOES WITH THE VIEW (Dec 12, 2026 MT; this block written 11:44:40 PM Dec 12, 2026, a clock read)
+
+Two commits over f6f374ccc8e13d89d67d12be7f6d8aa0003a2328 (the head the lead holds out of every round, g2s195): the
+red d55749abcaf9eaccd62f6324eb529f5f635aead9 and the cure 19aec7f532afbc5d9b5c36065e5b4655ef20e9a6; this block is
+the third. MEASURED is a ride of mine on the tree named; STATED a file or mail; nothing here is a whole run.
+
+### What a player saw, and sees now
+On the upright phone, in the Stable (at Text 125 from a gold of seven digits, at 150 from six), the stall
+moved down for the pill's line and the stall's purple backdrop stayed where it was composed: a band behind the pill
+and over the stall's top, and the stall's foot bare. Now the backdrop goes down with its stall and lies inside
+its frame as at Text 100. The same law holds the turned previews' grounds of the Loadout, the Outfitter and the
+Store and a ground of the Bestiary: by the test (below), not by a still (the moments my stills show hold no ground
+under the line: their stills are equal by md5 before and after).
+
+### The red and the cure
+- RED d55749ab, one path, tests/ui/binders/wallet-own-line.test.ts (26 in, 4 out): the test left the ground
+  (pieces marked `bleed`) out of the view as the hand did, so it rode green on the fault. One clause more: a ground
+  that stood in a piece of the view stands in it where it did; one that stood in none is where it was from the dock
+  on, or lower by the step. Ridden alone on that tree: 1 failed, 2 passed of 3; 52 faults (Stable 39, Outfitter 5,
+  Loadout 4, Bestiary 3, Store 1); tsc 0 lines.
+- CURE 19aec7f5, one path, src/ui/binders/g2/wallet.ts (19 in, 3 out): a ground that begins under the header moves
+  by the same sum as the view; a docked one stays; one that is a list or holds one gets shorter; it ends no lower
+  than the piece of the view it stood in.
+- PICK 8 (ruling 62; RULES.md of upgrades l.103, as picks 1 to 7 of the block below): A GROUND REFUSES NOTHING. The
+  pieces of the view say whether the line can be given, as before, so no pill that took its line loses it: 324 take
+  a line and 4,261 hold the title's line, both as before the cure (the test's own print). Undo: the loop over
+  `under(list, line, true)` in `giveLine`.
+
+### MEASURED on 19aec7f5 (each file alone, --fsModuleCache=false, niced, nothing beside it; tsc alone)
+- tsc --noEmit: exit 0, 0 lines.
+- 35 test files, each alone: 35 passed, 603 tests passed, 2 expected fails (wallet-room.test.ts and
+  wallet-room-others.test.ts, one each, as before), 0 failed, 0 skipped; lowest free read 3,407 MB. The files:
+  tests/ui/binders: wallet-own-line, wallet-room, wallet-room-others, g2-banner-room, g2-legend-under-prompt,
+  g2-pause-stats-caps, g2-view, stable, loadout, outfitter, store, upgrades, upgrades-stack, buy_confirm,
+  refund_confirm, abandon_confirm, codex-head, codex_achievements, codex_armoury, codex_bestiary, land_view,
+  main_menu, results-deed-lines, results-won-rooms, resume_panel, world_map; tests/ui: save-banner, turned-pieces;
+  tests/app: banner-laid, banner-over-frame, banner-over-head, banner-over-victory-frame, leave-banner,
+  legend-pair-roads, old-tab-pause.
+- Lacking ids of the laid tree: 0 of 24,175, read once before these 35 rides (not right before each, and with
+  no clock read at it: my miss). An earlier round of the same rides, on the cure's text before one local name
+  was renamed, is not counted here.
+- NOT RUN on this head: the whole npm test; the folder tests/ui/binders whole and tests/ui (ridden on dbbbf33d, the
+  block below); tests/ui/ride-list.test.ts and words-made.test.ts (named reds, K1's STOP); tests/world/kit and
+  tests/tools/parts-screens.test.ts (no carry moves: no file under src/ui/layouts or src/ui/carry is turned).
+- MANIFEST: src/data/MANIFEST.json not moved. Stored rides: none moved, none stored.
+
+### THE BUILD (K1's YES of 10:56:51 PM, once, on f6f374cc)
+node tools/build.mjs by /tmp/o3331/o3360/build.sh: exit 0, 25 s, dist of 1,117 files and 187,575,665 bytes, the
+tree's status 0 lines after. NOT RUN again on 19aec7f5 (one path of src/ui turned since).
+CORRECTION of the block below (its line "NOT YET: the build and the browser run ... each on floor reader 5's line"):
+the build and the browser lines are K1's, passed through floor reader 5.
+
+### THE STILLS (three runs, each once on K1's line passed by floor reader 5; the upright phone, 13 stills a run)
+To be kept beside them wherever they are shown, floor reader 5's words of 11:04:03 PM: "The page of these stills is
+a TURNED page: two swaps of src/app/core.ts in memory ... they show where the pill lies with gold given, not what a
+press on the road does; and say that the first run showed nothing by your scripts fault." And the lead's line:
+approved pictures NOT CHECKED, 172 of 172 not laid.
+- First run (stills.sh, on f6f374cc): exit 0; every wallet read "–" and no pill took a line: MY SCRIPT'S FAULT
+  (`openLive` lays no view, and a page with a save reads the save's account).
+- Second run (stills2.sh md5 0635518a7b30f35ff263bc8e4a05a885, stills2.mjs md5 8557fb07082cd2e2107177a3f38ce365, on
+  f6f374cc): node exit 0, 101 s, browsers 0 after. The gold is the wallet's most, read by name from src/data
+  (wallet_gold_max), given in memory; the wallet reads it in all 13. The pill took its line on 8 (Upgrades at Text
+  100, 125, 150; Loadout 125, 150; Store 150; Stable 125, 150) and held the title's on 5 (Loadout 100, Store 100
+  and 125, Stable 100, Upgrades under the save's banner). The fault above was seen on this run.
+- Third run (stills3.sh md5 adedc597bcded687aafd976bcd057627: the second's with four lines turned, the page script
+  the same, on 19aec7f5): node exit 0, 102 s, lowest free 3,429 MB, browsers 0 after, /dev/shm 0 MB. Of the 13, two
+  differ from the second run by md5, stable-t125 and stable-t150; eleven are equal.
+- The sheets (scratch, not committed): /tmp/o3331/o3360/sheet-stable-ba.png (the Stable at 125 and 150, before and
+  after) and sheet-o3360-after.png (the 13 of the third run).
+- The three other windows: NO STILL (the pill takes no line there; the tests hold that nothing but its width moves).
+
+### SEEN ON THE SHEET AND NOT CURED (mine to name; none hides a control)
+1. Upgrades under the save's banner, Text 100, a gold of seven digits: the title stands flush against the pill
+   and against Back (PICK 6: under a trouble the header is as before this piece, so the title has the room the
+   pill leaves it and no more). A player whose save cannot be written and whose gold is long sees a cramped
+   header; nothing is hidden. To lay the banner under the pill's line reaches into src/ui/save-banner.ts (the
+   scaffold builder's): not in this piece.
+2. Upgrades at Text 150: the title is composed smaller than at 100 and 125 (the file's own box and size) and stays
+   so when the pill has left its line. PICK: left as composed; the composer's rule for it (RULES.md of upgrades)
+   is not laid in this clone and I did not ask a fetch for a remark.
+3. With the line given the list under it is shorter by the step: in the Stable at Text 125 and 150 the mutation
+   preview lies under the fold, in the Loadout at 150 the mount's name is cut by the list's foot until scrolled.
+
 ## O3360, SINCE THE CURE: THE HEAD AT ORIGIN, TWO OWNERS' YESES FOR ONE PATH OF THE FIRST RED, THE LISTS RIDDEN (Dec 12, 2026 MT; this block written 10:51:51 PM Dec 12, 2026, a clock read)
 
 - AT ORIGIN: dbbbf33d4c27e906f685f20963efb25f09839ad2 = refs/heads/agent/screens-2-o3360-pill-line (a new name), pushed
