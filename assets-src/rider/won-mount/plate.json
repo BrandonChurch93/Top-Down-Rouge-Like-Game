@@ -1,0 +1,324 @@
+{
+ "what": "The plate of the second reveal take of Mount won, land 1: made by a script, it marks where and how large the figure stands on the painting, so that one painting gives each of the four windows a piece with the figure whole in the mount's room.",
+ "row": "O1727",
+ "status": "A PLATE FOR THE MODEL'S EYE, MADE BY A SCRIPT: NO PICTURE OF THE GAME, not approved, no take. The lead's knp10 (1): one second take, no third before Brandon or the lead has spoken.",
+ "bound": "nowhere: neither the kit's register nor a pack names the plate",
+ "pack": "none: the script lays nothing in a pack and writes nothing under public/",
+ "rules": {
+  "piece": "plate.py piece_of",
+  "largest": "plate.py largest",
+  "fill": "src/ui/art-fill.ts fillOf (the Title's painting over its place)"
+ },
+ "mount": {
+  "id": "mount_giant_boar",
+  "land": "LA1"
+ },
+ "painting": {
+  "px": [
+   2400,
+   1792
+  ],
+  "sizeOf": "assets-src/rider/original/t16_won_mount_reveal.png"
+ },
+ "cut": {
+  "file": "public/assets/ui/kit/picture.mount_giant_boar.webp",
+  "sha256": "0d577018f433fffba87a4b62333a617a251c28d337696a8278f1650a85a3d10d",
+  "px": [
+   522,
+   409
+  ]
+ },
+ "picks": {
+  "spare": 0.1,
+  "ground": 0.3333333333333333,
+  "sky": [
+   170,
+   182,
+   214
+  ],
+  "meadow": [
+   122,
+   150,
+   86
+  ]
+ },
+ "largest": {
+  "boxPx": [
+   707.862258528,
+   762.758064516,
+   754,
+   590.777777778
+  ],
+  "mayStandPx": {
+   "left": [
+    618.0,
+    810.976525822
+   ],
+   "top": [
+    685.342960289,
+    823.0
+   ]
+  }
+ },
+ "figure": {
+  "boxPx": [
+   714,
+   754,
+   678,
+   531
+  ],
+  "groundLinePx": 1108,
+  "shares": {
+   "left": 0.2975,
+   "right": 0.58,
+   "top": 0.420758929,
+   "bottom": 0.717075893,
+   "width": 0.2825,
+   "height": 0.296316964,
+   "groundLine": 0.618303571
+  }
+ },
+ "windows": {
+  "computer": {
+   "layout": "src/ui/layouts/mount_won/giant_boar_computer.json",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "pxPerPt": 1,
+   "placePx": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "roomPx": [
+    618.0,
+    253.5,
+    684.5,
+    536.5
+   ],
+   "title": {
+    "layout": "src/ui/layouts/title/first_ride_cannot_save_computer.json",
+    "part": "art.title.computer",
+    "placePx": [
+     0.0,
+     0.0,
+     1920.0,
+     1080.0
+    ],
+    "filePx": [
+     1920,
+     1080
+    ],
+    "drawnUp": 1.0
+   },
+   "mostDrawnUp": 1,
+   "coverScale": 0.8,
+   "scale": 1,
+   "cutPx": [
+    92.75,
+    497.75,
+    1920.0,
+    1080.0
+   ],
+   "drawnPx": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "figurePx": [
+    621.25,
+    256.25,
+    678,
+    531
+   ],
+   "shareOfTheRoomsFit": 0.990504018
+  },
+  "ipad": {
+   "layout": "src/ui/layouts/mount_won/giant_boar_ipad.json",
+   "windowPx": [
+    2048,
+    1536
+   ],
+   "pxPerPt": 2,
+   "placePx": [
+    0.0,
+    0.0,
+    2048.0,
+    1536.0
+   ],
+   "roomPx": [
+    571.0,
+    388.0,
+    906.0,
+    710.0
+   ],
+   "title": {
+    "layout": "src/ui/layouts/title/first_ride_cannot_save_ipad.json",
+    "part": "art.title.ipad",
+    "placePx": [
+     0.0,
+     0.0,
+     2048.0,
+     1536.0
+    ],
+    "filePx": [
+     2048,
+     1536
+    ],
+    "drawnUp": 1.0
+   },
+   "mostDrawnUp": 1,
+   "coverScale": 0.857142857,
+   "scale": 1,
+   "cutPx": [
+    29.0,
+    256.0,
+    2048.0,
+    1536.0
+   ],
+   "drawnPx": [
+    0.0,
+    0.0,
+    2048.0,
+    1536.0
+   ],
+   "figurePx": [
+    685.0,
+    498.0,
+    678,
+    531
+   ],
+   "shareOfTheRoomsFit": 0.748344371
+  },
+  "sideways_phone": {
+   "layout": "src/ui/layouts/mount_won/giant_boar_sideways_phone.json",
+   "windowPx": [
+    2556,
+    1179
+   ],
+   "pxPerPt": 3,
+   "placePx": [
+    0.0,
+    0.0,
+    2556.0,
+    1179.0
+   ],
+   "roomPx": [
+    177.0,
+    133.5,
+    1242.0,
+    973.5
+   ],
+   "title": {
+    "layout": "src/ui/layouts/title/first_ride_cannot_save_sideways_phone.json",
+    "part": "art.title.sideways_phone",
+    "placePx": [
+     0.0,
+     0.0,
+     2556.0,
+     1179.0
+    ],
+    "filePx": [
+     2048,
+     945
+    ],
+    "drawnUp": 1.248046875
+   },
+   "mostDrawnUp": 1.248046875,
+   "coverScale": 1.065,
+   "scale": 1.248046875,
+   "cutPx": [
+    352.0,
+    522.523474178,
+    2048.0,
+    944.676056338
+   ],
+   "drawnPx": [
+    0.0,
+    0.0,
+    2556.0,
+    1179.0
+   ],
+   "figurePx": [
+    451.79296875,
+    288.893554687,
+    846.17578125,
+    662.712890625
+   ],
+   "shareOfTheRoomsFit": 0.681300951
+  },
+  "upright_phone": {
+   "layout": "src/ui/layouts/mount_won/giant_boar_upright_phone.json",
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "pxPerPt": 3,
+   "placePx": [
+    150.0,
+    475.5,
+    879.0,
+    1515.0
+   ],
+   "roomPx": [
+    174.0,
+    1315.5,
+    831.0,
+    651.0
+   ],
+   "title": {
+    "layout": "src/ui/layouts/title/first_ride_cannot_save_upright_phone.json",
+    "part": "art.title.upright_phone",
+    "placePx": [
+     0.0,
+     0.0,
+     1179.0,
+     2556.0
+    ],
+    "filePx": [
+     945,
+     2048
+    ],
+    "drawnUp": 1.248046875
+   },
+   "mostDrawnUp": 1.248046875,
+   "coverScale": 0.845424107,
+   "scale": 1.225663717,
+   "cutPx": [
+    694.418772563,
+    68.586642599,
+    717.162454874,
+    1236.064981949
+   ],
+   "drawnPx": [
+    150.0,
+    475.5,
+    879.0,
+    1515.0
+   ],
+   "figurePx": [
+    174.0,
+    1315.586283186,
+    831.0,
+    650.827433628
+   ],
+   "shareOfTheRoomsFit": 1.0
+  }
+ },
+ "plate": {
+  "file": "plate.png",
+  "px": [
+   2400,
+   1792
+  ],
+  "bytes": 402908,
+  "sha256": "e875d8d58dbe9ad7d6fc65f75a88ddf8557159b2d77d48cfc87d48d835d2be65"
+ },
+ "words": {
+  "file": "assets-src/rider/prompts/t17_won_mount_reveal.txt",
+  "sha256": "3ae70743742439079b320a590d90064d7cc584a1b9b9941df3f403c7b70e92e9"
+ }
+}
