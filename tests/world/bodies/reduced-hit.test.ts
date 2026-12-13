@@ -45,8 +45,12 @@ const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 1 });
 const BOAR = PAINTED[0]!;
 
 type Laid = { frame: string; tint: number; alpha: number; add: boolean };
-/** What a painter lays as the hit's shape under a word of `flashing`: its colour and opacity, or nothing. */
-function hitOf(paint: (item: WorldItem, sink: WorldSink) => void, look: string, form: string, flashing: string | undefined): Laid | undefined {
+/**
+ * Every flash picture a painter lays of a hit body under a word of `flashing`, in the order laid: the colour and the opacity of each. `hitOf`
+ * below hands back the first alone, so a second flash picture laid by a hit would pass it unseen (found by reading in the lead's sweep of the
+ * seat's own tests, row O3708): the first case asks it of these.
+ */
+function shapesOf(paint: (item: WorldItem, sink: WorldSink) => void, look: string, form: string, flashing: string | undefined): Laid[] {
   const laid: Laid[] = [];
   // the sink has the word `shapeOf`: a made flash is written down under its flash frame's name (./made.ts)
   const sink = withWord({
@@ -55,7 +59,11 @@ function hitOf(paint: (item: WorldItem, sink: WorldSink) => void, look: string, 
     ...(flashing === undefined ? {} : { flashing }),
   } as unknown as WorldSink);
   paint({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look, form, t: 0, value: 1, flags: FLAG.flash } as WorldItem, sink);
-  return laid.find((l) => l.frame.includes('/flash-'));
+  return laid.filter((l) => l.frame.includes('/flash-'));
+}
+/** What a painter lays as the hit's shape under a word of `flashing`: its colour and opacity, or nothing. */
+function hitOf(paint: (item: WorldItem, sink: WorldSink) => void, look: string, form: string, flashing: string | undefined): Laid | undefined {
+  return shapesOf(paint, look, form, flashing)[0];
 }
 
 /** A picture scaled down by whole-area means of its premultiplied channels (a box filter), to `share` of its size. */
@@ -119,8 +127,11 @@ describe('a hit under Flashing reduced: a capped pulse in on\'s colour, seen on 
     for (const b of BODIES) {
       const on = hitOf(b.paint, b.look, b.form, undefined), reduced = hitOf(b.paint, b.look, b.form, FLASHING_REDUCED);
       expect(on, b.name).toMatchObject({ tint: PULSE, alpha: 1 });
+      // the hit's shape is ONE picture: no second flash picture beside it, under on as under reduced
+      expect(shapesOf(b.paint, b.look, b.form, undefined), b.name).toEqual([on]);
       expect(reduced, b.name).toMatchObject({ tint: on!.tint, alpha: tint.alpha, add: false });
       expect(reduced!.frame, b.name).toBe(on!.frame);
+      expect(shapesOf(b.paint, b.look, b.form, FLASHING_REDUCED), b.name).toEqual([reduced]);
       expect(reduced!.alpha, b.name).toBeLessThanOrEqual(CAP * on!.alpha);
       expect(hitOf(b.paint, b.look, b.form, FLASHING_OFF), b.name).toBeUndefined();
     }
