@@ -34,6 +34,13 @@
 // THE DATA STANDS, by 0.62 s. A change of the data that closes that (a longer life of the disk, a shorter
 // rest) turns this file red, and then the frame's one id is one too few: src/sim/boss/breaker-la3.ts, `over`.
 //
+// THE DAY IT CAN (the second group; the lead's bb119 (2) of Dec 13, 2026, 1:41 AM MT: the cure before that day
+// is the seat's pick, "a failing test first (your control with the life of the disk doubled, as a value the
+// test lays, shows the red)"). The test lays the disk's life longer than the data's, so that the second disk
+// of the rides with a Rise again is laid while the first stands. HELD: the Colossus dies on the tick the second
+// is laid, and the field holds no barrier on the death step nor on the step after it (l.161); and where it
+// lives on, the earlier disk stands to its own end and no longer, and the later one after it (LA3 l.33).
+//
 // NOT ASKED: every other way of riding (a knight has more than these); the real field (the fixture's is the
 // stub's, held beside the real one by tests/sim/integration/stub-beside-real.test.ts); the real loop.
 // Every number of the game is read by name; the sizes of the rides are the test's.
@@ -60,6 +67,10 @@ const DISK: BarrierWhat = 'disk';
 const DISKS_A_RIDE = 3;
 /** The death's ride ends on its second disk: a size of the test. */
 const SECOND = 2;
+/** The data's name of the disk's life. */
+const LIFE = 'colossus.sinkhole.life_s';
+/** For the day two disks can stand: the disk's life the test lays, so many times the data's. A size of the test. */
+const LONGER = 2;
 
 type Form = 'plain' | 'stronger';
 const FORMS: readonly Form[] = ['plain', 'stronger'];
@@ -167,6 +178,16 @@ function ride(f: BossFixture, stay: number, rises: boolean, count: number): Ride
   return r;
 }
 
+/**
+ * The fixture's data with the disk's life the test's own, LONGER times the data's: a condition the test lays
+ * (the lead's bb119 (2) of Dec 13, 2026, 1:41 AM MT: "the life of the disk doubled, as a value the test lays").
+ * The fixture's own reader (`f.data`) stays the data's, so `life` above stays the data's life.
+ */
+function longerLife(f: BossFixture): void {
+  const real = f.ctx.data;
+  (f.ctx as { data: typeof real }).data = { ...real, number: (asked) => (asked === LIFE ? real.number(asked) * LONGER : real.number(asked)) };
+}
+
 const seconds = (f: BossFixture, ticks: number): string => (ticks / f.ctx.ticks(1)).toFixed(2);
 
 describe('Bellside Sinkhole, ENEMIES-bosses.md l.161: can two disks stand at once? (the lead\'s kp126 (2))', () => {
@@ -207,6 +228,51 @@ describe('Bellside Sinkhole, ENEMIES-bosses.md l.161: can two disks stand at onc
           expect(barriers(f), `${what}: on the step after the death step`).toEqual([]);
         }
       }
+    });
+  }
+});
+
+describe('Bellside Sinkhole, ENEMIES-bosses.md l.161, the day two disks can stand (the disk\'s life laid by the test, longer than the data\'s)', () => {
+  for (const form of FORMS) {
+    it(`the ${form} Colossus, a Rise again on the tick the first disk is laid, the death on the tick the second is: the field holds no barrier on the death step nor on the step after it`, () => {
+      let two = 0;
+      for (const stay of STAYS) {
+        const what = `in the disk for ${stay} of ${PARTS} parts`;
+        const f = colossus(form);
+        longerLife(f);
+        const r = ride(f, stay, true, SECOND);
+        expect(r.laid.length, what).toBe(SECOND);
+        if (disks(f).length === SECOND) two += 1;
+        expect(hit(f, bossBody(f).hp * SECOND).killed, what).toBe(true);
+        expect(barriers(f), `${what}: on the death step`).toEqual([]);
+        tick(f);
+        expect(barriers(f), `${what}: on the step after the death step`).toEqual([]);
+      }
+      // The clause asked: in one of its rides at least, two disks stood as the Colossus died.
+      expect(two, 'the rides in which two disks stood at the death').toBeGreaterThan(0);
+    });
+
+    it(`the ${form} Colossus lives on: the earlier disk stands to its own end and no longer, and the later one after it (LA3-blighted-mire.md l.33)`, () => {
+      let two = 0;
+      for (const stay of STAYS) {
+        const what = `in the disk for ${stay} of ${PARTS} parts`;
+        const f = colossus(form);
+        longerLife(f);
+        const r = ride(f, stay, true, SECOND);
+        expect(r.laid.length, what).toBe(SECOND);
+        if (disks(f).length < SECOND) continue;
+        two += 1;
+        const [first, second] = [r.ends[0]!, r.ends[1]!];
+        expect(second, what).toBeGreaterThan(first);
+        // To the earlier disk's end both stand; from it on, the later alone.
+        while (f.state.clock.tick < first - 1) {
+          tick(f);
+          expect(disks(f).length, `${what}: tick ${f.state.clock.tick}, before the earlier disk's end at ${first}`).toBe(SECOND);
+        }
+        tick(f);
+        expect(disks(f).map((d) => d.until), `${what}: on the earlier disk's last tick`).toEqual([second]);
+      }
+      expect(two, 'the rides in which two disks stood').toBeGreaterThan(0);
     });
   }
 });

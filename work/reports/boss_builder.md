@@ -1,5 +1,59 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 213: NO MOVER BY ITSELF (ONE TEST FILE AND THIS RECORD; NO LINE OF THE RULES). THE RED BEFORE THE CURE OF THE SINKHOLE'S ONE ID: WITH THE DISK'S LIFE DOUBLED BY THE TEST, A DISK STANDS ON THE FIELD AFTER THE COLOSSUS DIES
+
+WRITTEN 1:47 AM MT, Dec 13, 2026 (clock read 1:46:57 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
+d69f2ac7d3834a58a1c0fc98aa7415f2ca334e79 (J 212, at origin since 1:45 AM, read back). NOT over
+48c727d8190b75617725200e34f229c76987478a.
+
+### Two faults of J 212, named by floor reader 9 (1:45:16 AM), set right here
+
+- (a) J 212 says "the 24: 905 s together". NOT SO. 904.82 s is the whole file, 35 tests; the 24 rides sum to
+  875.7 s by the log's own 24 lines.
+- (b) J 212 quotes the kept list's row as ending at "by SIX_RIDES=1'". The quote was cut without its mark: the
+  row goes on "(the head of the file says so)".
+
+### Whose word
+
+The lead's bb119 (2), 1:41 AM MT: "THE CURE BEFORE THAT DAY (the frame keeps every id it laid) IS YOUR PICK inside
+your piece with floor reader 9 (pr247 (1)). ... If you make it: a failing test first (your control with the life
+of the disk doubled, as a value the test lays, shows the red), ONE head, and say whether it moves a stored ride."
+I MAKE IT. This commit is the failing test alone; the cure is the next commit.
+
+### The test (tests/sim/boss/sinkhole-two-disks.test.ts, mine; 66 lines in, 0 out; 278 lines)
+
+A second group, "the day two disks can stand (the disk's life laid by the test, longer than the data's)". The
+test lays the life as the data's own times its own LONGER (2), through the fixture's reader of the data (the way
+of tests/sim/boss/warlord-la1.test.ts l.65); no figure of the game is typed. Four clauses, two a form:
+
+1. "a Rise again on the tick the first disk is laid, the death on the tick the second is: the field holds no
+   barrier on the death step nor on the step after it" (ENEMIES-bosses.md l.161). For each of the 9 stays; it
+   also asks that two disks stood at the death in one ride at least.
+2. "lives on: the earlier disk stands to its own end and no longer, and the later one after it"
+   (LA3-blighted-mire.md l.33).
+
+### MEASURED on this commit's tree (day-red-2; the file alone, niced, --fsModuleCache=false, nothing beside it)
+
+- 42 tests: 40 passed, 2 FAILED, exit 1, 3.12 s. Low disk 2,274 MB.
+- THE RED, both forms, clause 1: "AssertionError: in the disk for 2 of 8 parts: on the death step: expected
+  [ { id: -1, class: 'barrier', …(8) } ] to deeply equal []". The frame's one id is the later disk's; the death
+  lowers that one and the earlier disk stays.
+- Clause 2 is GREEN before the cure (the field ends a disk at its own end, the frame has no hand in it). It has
+  shown no teeth yet: its control is owed and rides with the cure.
+- The 38 clauses of J 211 pass as before.
+- Type check alone (tsc-213-1): exit 0. `node tools/skips.mjs --check` (skips-213-1): PASS, exit 0.
+- day-red-1 (the same clauses before the head text was written): 2 failed, 40 passed, the same red.
+
+### NOT SHOWN RED, by name
+
+- Clause 1's expects behind the first: "on the step after the death step", and "the rides in which two disks
+  stood at the death" greater than 0.
+- Clause 2 whole (see above).
+
+### NOT RUN
+
+Every other file; the whole list; no build; no stored ride replayed.
+
 ## J 212: NO MOVER BY ITSELF (A TEST'S HEAD TEXT AND THIS RECORD; NO LINE OF THE RULES, NO LINE OF A TEST'S CODE). ROW O3177: THE 26 SKIPPED OF tests/sim/boss/six-rides.test.ts WAIT ON ONE WORD OF THE ASKER, AND ON NOBODY; RIDDEN ANEW, 35 OF 35
 
 WRITTEN 1:43 AM MT, Dec 13, 2026 (clock read 1:42:32 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
