@@ -4,6 +4,14 @@
   close(<part folder>, <the narrow_gaps of the regular's derive.py>)      (called by a tougher part's make.py, after
                                                   its edge/ is made and before crest.py and bake.py read it)
 
+NOT FOR A BODY WITH A MADE RIM, AND THAT IS NO FAULT (RULED by the lead as a working pick: gp230, Dec 12, 2026, 5:46 PM
+MT). On body-la1-houndmaster and body-la1-ironclad-captain, the giants painter's, the rim is a picture laid OVER the
+key and its edge (src/world/bodies/big/elite.ts, elitePainter), so a closed edge would hide no gold there. Their made
+rim lays nothing in a hole narrower than the rim's two sides and the hole STAYS OPEN: their edge/ is not closed and
+this script is not called on them. The difference from the rule below (a rim by code closes such a hole dark) is
+accepted by the lead. STATED by the giants painter, not in this tree: his test tests/world/bodies/big/rim-holes.test.ts
+and his two derive.py hold it.
+
 The elite rim is the body's own shape laid round it in the rim's dark and then in its gold
 (src/world/bodies/regular.ts, RIM_ROUND; game-plan/LEAD-RULINGS.md l.232), so its two lines stand inside every hole
 of the body too. Where a hole is so narrow that the two lines reach every pixel of it, no floor is left in it and it
