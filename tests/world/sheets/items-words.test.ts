@@ -236,6 +236,59 @@ describe('the rule that cuts one item out of a picture of many: a piece is kept 
     const gotOver = cut(over, [0, 0, 3, 4], 0, OVER);
     expect([gotOver.kept, gotOver.pieces, gotOver.cleared]).toEqual([0, 0, 2 * 2]);
   });
+
+  /** Single px of paint on a clear ground, each a piece of its own until a join ties it to another. */
+  const dots = (w: number, h: number, at: number[][]): Picture => {
+    const img = blank(w, h) as Picture;
+    for (const [x, y] of at) img.data.set([90, 90, 90, 255], (y! * w + x!) * 4);
+    return img;
+  };
+  const said = (got: Cut): number[] => [got.kept, got.pieces, got.cleared];
+  const [W, H] = [12, 8];
+  const ALL = [0, 0, W, H];
+  /** The same picture turned half round: what was the left side's is the right side's, what was above is under. */
+  const turned = (at: number[][]): number[][] => at.map(([x, y]) => [W - 1 - x!, H - 1 - y!]);
+
+  it('grows the paint up and down as it does to the sides: two px of one column, two clear px between them, are one piece at a join of one px', () => {
+    const column = [[1, 1], [1, 4]];
+    expect(said(cut(dots(W, H, column), ALL, 0, OVER))).toEqual([2, 2, 0]);
+    expect(said(cut(dots(W, H, column), ALL, 1, OVER))).toEqual([2, 1, 0]);
+  });
+
+  it('parts the paint by its sides, whichever way a piece runs: back to the left under its first px, and up again at its far end', () => {
+    // a hook: down from its first px, then to the left
+    expect(said(cut(dots(W, H, [[2, 0], [2, 1], [1, 1]]), ALL, 0, OVER))).toEqual([3, 1, 0]);
+    // a cup: down, along, and up again to a px that lies before the cup's floor in the picture's order
+    expect(said(cut(dots(W, H, [[0, 0], [0, 1], [1, 1], [2, 1], [2, 0]]), ALL, 0, OVER))).toEqual([5, 1, 0]);
+  });
+
+  it('holds the last px of a row and the first px of the next for no neighbours, in the parting', () => {
+    // one px at the end of a row, one at the start of the next: two pieces
+    const pair = [[W - 1, 1], [0, 2]];
+    expect(said(cut(dots(W, H, pair), ALL, 0, OVER))).toEqual([2, 2, 0]);
+    // a piece down the first column, reached from above, and a px at the end of the row over its foot
+    const beside = [[0, 0], [0, 1], [0, 2], [W - 1, 1]];
+    expect(said(cut(dots(W, H, beside), ALL, 0, OVER))).toEqual([4, 2, 0]);
+    expect(said(cut(dots(W, H, turned(pair)), ALL, 0, OVER))).toEqual([2, 2, 0]);
+    expect(said(cut(dots(W, H, turned(beside)), ALL, 0, OVER))).toEqual([4, 2, 0]);
+  });
+
+  it('holds them for no neighbours in the join either: paint at a row\'s end grows nothing at the start of the next, so it ties no two pieces there', () => {
+    // P at the end of a row; R and Q near the start of rows under it, a corner apart once each is grown by two
+    // px, so that no side joins them. A px grown from P across the picture's edge would lie between the two and
+    // tie them.
+    const three = [[W - 1, 1], [3, 2], [0, 5]];
+    expect(said(cut(dots(W, H, three), ALL, 2, OVER))).toEqual([3, 3, 0]);
+    // the box that holds Q alone keeps Q: nothing ties it to R outside
+    expect(said(cut(dots(W, H, three), [0, 4, 3, 3], 2, OVER))).toEqual([1, 1, 0]);
+    expect(said(cut(dots(W, H, turned(three)), ALL, 2, OVER))).toEqual([3, 3, 0]);
+    expect(said(cut(dots(W, H, turned(three)), [W - 3, 1, 3, 3], 2, OVER))).toEqual([1, 1, 0]);
+  });
+
+  it('measures a piece by its paint, not by the join grown round it: the box that is the piece\'s own keeps it at a join of one px', () => {
+    const one = dots(W, H, [[1, 1], [2, 1], [1, 2], [2, 2]]);
+    expect(said(cut(one, [1, 1, 2, 2], 1, OVER))).toEqual([2 * 2, 1, 0]);
+  });
 });
 
 type Sheet = { file: string; width: number; height: number; bytes: number; sha256: string } & Record<string, unknown>;
