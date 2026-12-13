@@ -11,7 +11,7 @@ import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
-import { FAMILIES, TEXT_SIZES, carried, forgeOn, laid, plain, said, sayings, storeOn, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
+import { FAMILIES, TEXT_SIZES, carried, forgeLaid, forgeOn, laid, plain, said, sayings, storeOn, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
 import * as road from '../../../src/ui/binders/buy_confirm';
 import { FOUND_TAB, LORD_TAB, newSaveView as newStore } from '../../../src/ui/binders/store';
 import { newSaveView as newForge, rankOf } from '../../../src/ui/binders/upgrades';
@@ -66,7 +66,9 @@ describe('the binder of Buy confirm', () => {
     for (const { name, moment, file } of FILES) {
       const view = viewOn(file.elements);
       const out = shown(file, view);
-      expect(sayings(uncontrolled(out)), name).toEqual(sayings(file.elements));
+      // (A CLAUSE TURNED, pr238, by the lead's ruling kp146, row O2143: the forge's list under the prompt as
+      // tests/ui/binders/g2-kit.ts `forgeLaid` lays it; before: the file as it is. A file over the Store holds no such list.)
+      expect(sayings(uncontrolled(out)), name).toEqual(sayings(forgeLaid(file.elements)));
       expect(out.map((el) => el.box), name).toEqual(file.elements.map((el) => el.box));
       // The file's own moment is the view's (the ring's moment tells no purchase of its own).
       expect(MOMENTS, name).toContain(momentOf(view));

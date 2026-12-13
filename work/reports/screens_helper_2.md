@@ -4,6 +4,77 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## ROW O2143, ONE LAYING IN ONE LIST OF UPGRADES; FOUR ASKS TURNED (pr238); PICKS O2143-1, -2, -3 (4:22:36 PM Dec 13, 2026 MT, clock read)
+
+Over head 53318720718bb241983cab24579cb69b937047c9. The stamp is the clock at the entry's writing; the work
+before it ran from the lead's g2s248a (5) (4:00 PM) on. Six files and this one: tests/ui/binders/
+upgrades-one-laying.test.ts (new, 156 lines, 5 clauses), src/ui/binders/g2/one-laying.ts (new, 78 lines),
+src/ui/binders/upgrades.ts (+11), tests/ui/binders/g2-kit.ts (+41), tests/ui/binders/upgrades.test.ts (+9 -5),
+tests/ui/binders/buy_confirm.test.ts (+4 -2). TWO commits: the test alone, red by intent; the cure, the four
+turned asks and this entry over it. No file under src/ui/layouts is touched and no line of kit/REQUESTS.md.
+
+- THE RULING (the lead's kp146, 3:29 PM, as I hold it from his mail): "MY RULING, kind (c) ...: ONE LAYING IN
+  ONE LIST. Where one ranked row of a list of Upgrades has no room on one line, every ranked row of that list
+  takes the name over pips and price (floor reader 8s words). The plannings files under src/ui/layouts are not
+  touched and no line of kit/REQUESTS.md is written: the binder lays it." And: "To undo by taking the lay out."
+- WHAT FLOOR READER 8 READ AND DID NOT (his line of 4:02:30 PM, on his tree 567ee9a4 of Dec 11, not read by him
+  on main): seven files of src/ui/layouts/upgrades, each `_computer_t150.json`: first_defeat_buy,
+  list_scrolled, maxed_and_owned, refund_none, short_none_bought_not_approved,
+  single_none_bought_not_approved, single_owned_not_approved. He measured no overrun: "So your failing test
+  should ask one laying a list, not a width of mine."
+- THE FIXTURE (STATED by my read /tmp/g2bb/mixed-names.py, which finds a row by the names the computer's files
+  give its cells and so read 48 of the 144 files of Upgrades): SEVEN files lay one list two ways, and they are
+  floor reader 8's seven by name; 41 lay every list it read one way. Under the prompt of Buy Confirm the same
+  list is laid two ways on ONE file, single_purchase_computer_t150.json; on no file of Refund Confirm. The
+  test asks no count: its clause 1 holds that such files stand and are all of one window; its clause 2 holds
+  one laying on EVERY file the game shows, found by the kinds' own keys.
+- THE FAILING TEST FIRST, MEASURED over the head's tree with the test alone: 1 file failed; 2 failed, 3 passed.
+  Clause 2 red (first_defeat_buy_computer_t150.json: up_damage, up_area, up_mount_speed, up_gold lay the name
+  beside), clause 3 red (the name not over); clauses 1, 4, 5 green. As I said before the ride. That ride was on
+  the test's text before ONE comment (over `cellsOf`, saying whose the word in a pip's `state` is; floor
+  reader 5's word of 4:17:36 PM): then l.101 and l.113, now l.105 and l.117. Not ridden red again.
+- THE CURE. src/ui/binders/g2/one-laying.ts (`nameOver`, `layOne`): in each list (the ranked rows under one
+  holder) where one row lays its name over and another does not, each that does not takes the box, `align` and
+  `lines` of the list's first name-over row for its name, its pip holders and its end cell. What a row says,
+  its size and its place in the list are not touched; a list of one laying is not touched.
+  src/ui/binders/upgrades.ts `show` calls it (l.248) before the stack is laid.
+- PICKS, each a comment at its line in one-laying.ts, all silent in kp146: O2143-1 (l.55): a list the file lays
+  two ways is read as the list where a row had no room; no width is asked. O2143-2 (l.58): the rows laid anew
+  take the places of the list's FIRST name-over row. O2143-3 (l.67): a row whose pips are held otherwise than
+  the model's is left as laid. To undo: the call out of `show` (the third: its own line out).
+- A CLAUSE TURNED (pr238), FOUR ASKS, ONE CAUSE: the ruling. I hold pr238 by its pattern from this record, not
+  by its text. With the cure and before the turn, MEASURED: upgrades.test.ts 3 failed, buy_confirm.test.ts 1
+  failed. Each ask held that the binder leaves a file's ranked rows as the file lays them; the ruling moves
+  that, and only on a file that lays one list two ways. The kit's one new word, tests/ui/binders/g2-kit.ts
+  `forgeLaid` (l.93), is the file as the ruling lays it in the kit's own words (it does not read
+  one-laying.ts); on a file of one laying it gives what `stackLaid` gives.
+
+  | the ask, its line now | asked before | asks now | red before the turn on |
+  |---|---|---|---|
+  | upgrades.test.ts l.97 | bound (controls off) deep-equals stackLaid(file) | deep-equals forgeLaid(file) | first_defeat_buy_computer_t150.json (old l.95) |
+  | upgrades.test.ts l.153 | sayings(bound) equals sayings(file) | equals sayings(forgeLaid(file)) | single_owned_not_approved_computer_t150.json (old l.150) |
+  | upgrades.test.ts l.208 | sayings(file A as B's account) equals sayings(file B) | equals sayings(forgeLaid(file B)) | first_defeat_buy as refund_none, computer_t150 (old l.204) |
+  | buy_confirm.test.ts l.71 | sayings(bound) equals sayings(file) | equals sayings(forgeLaid(file)) | single_purchase_computer_t150.json (old l.69) |
+
+  WHY `sayings` moved though it reads no box: a row laid anew takes how its end cell stands in its box from
+  the model (`align` left for right, no `lines` for 2; STATED by my probe; upgrades.test.ts l.97 holds the
+  whole of it now). NOT TURNED: the like ask of buy_confirm.test.ts l.143 (the Store's moments; not red).
+- A MADE CONTROL for clauses 3 and 5, on floor reader 5's GO of 4:17:36 PM, run once (/tmp/g2bb/ctl/turn.py):
+  one-laying.ts turned in the tree alone so that every place it gives stands right by the box's own height;
+  type check 0; MEASURED 2 failed, 3 passed: clause 3 ("the name's box 160.5 11 348.5 56.5 is not 104 11 348.5
+  56.5") and clause 5 ("160.5 11 348.5 56.5 in 0 0 472.5 148"), clauses 1, 2, 4 green, as said beforehand;
+  the file laid back by its sum; never staged. NOT SHOWN TO BITE: clause 1 (the fixture) and clause 4 (a list
+  of one laying keeps its boxes).
+- MEASURED AT THE TEXTS OF THIS HEAD, each file alone by vitest (niced, --fsModuleCache=false), type check 0
+  before: upgrades-one-laying 5 passed; upgrades.test.ts 15; buy_confirm.test.ts 15. With the cure and the
+  turn, before the comments of this head's last step (comments alone moved since): refund_confirm 8;
+  data-tables 9; g2-road 5; g2-view 10; tests/ui/words-middle.test.ts 137; g2-row-ink 4; stable-tag 13. With
+  the cure, before the kit's new word: upgrades-stack 3; refund-amount-at-bound 6; gold-words-bound 5;
+  g2-pointed-rule 3; wallet-room 4 passed and 1 expected fail. None skipped.
+- NOT RUN by me: every other test file (others outside tests/ui/binders read Upgrades as bound), the whole
+  test, the build, the page check, and THE SHEET BEFORE AND AFTER the ruling asks (the computer at Text size
+  150): K1's line and THE TURN.
+
 ## ROW O3821, THE STORE'S BINDER HALF: WHAT ENDS A THING'S NEW WHERE IT WAS NOT TAPPED (3:53:59 PM Dec 13, 2026 MT, clock read)
 
 Over head 3c3db5b9d98520339dad19e13f6e4d0c25e3cef6. The stamp is the clock at the entry's writing; the work

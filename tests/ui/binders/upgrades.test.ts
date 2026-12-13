@@ -14,7 +14,7 @@ import { words } from '../../../src/ui/words';
 import * as road from '../../../src/ui/binders/upgrades';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { OPENS } from '../../../src/ui/binders/g2/deeds';
-import { g2Patience, pressable, stackLaid, unanswered, G2_READS_FILES_MS } from './g2-kit';
+import { forgeLaid, g2Patience, pressable, unanswered, G2_READS_FILES_MS } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
@@ -91,8 +91,10 @@ describe('the binder of Upgrades', () => {
     for (const { name, moment, file } of every()) {
       const view = viewOn(file.elements);
       const elements = shown(file, view);
-      // Every box is the file's but that of a price under its pips (tests/ui/binders/g2-kit.ts `stackLaid`).
-      expect(uncontrolled(elements), name).toEqual(stackLaid(file.elements));
+      // Every box is the file's but that of a price under its pips, and but the places of the ranked rows of a
+      // list the file lays two ways, each laid with its name over (A CLAUSE TURNED, pr238, by the lead's ruling
+      // kp146, row O2143: tests/ui/binders/g2-kit.ts `forgeLaid`; before: `stackLaid`, the stack alone).
+      expect(uncontrolled(elements), name).toEqual(forgeLaid(file.elements));
       expect([...each(file.elements)].some((el) => el.control !== undefined)).toBe(false);
       // What is pressed: each row picks its kind or single, BUY buys, REFUND asks.
       expect(rowsOf(elements).map((r) => r.row.control)).toEqual([...KINDS.map((k) => k.id), ...SINGLES].map(rowControl));
@@ -147,7 +149,8 @@ describe('the binder of Upgrades', () => {
         expect(momentOf(view, held.filter((m) => m !== moment)), name).toBe(momentOf(view));
         // The binder leaves the file saying what it was composed to say.
         const out = shown(file, view);
-        expect(sayings(uncontrolled(out)), name).toEqual(sayings(uncontrolled(file.elements)));
+        // (A CLAUSE TURNED, pr238, by the lead's ruling kp146, row O2143: the file as `forgeLaid` lays it; before: the file as it is.)
+        expect(sayings(uncontrolled(out)), name).toEqual(sayings(uncontrolled(forgeLaid(file.elements))));
         const buy = find(out, (el) => el.role === 'primary'), refund = find(out, (el) => el.role === 'secondary')!;
         const none = spent(view) === [].length;
         expect(refund.state === undefined, name).toBe(!none);
@@ -201,7 +204,8 @@ describe('the binder of Upgrades', () => {
         const names = (els: LayoutElement[]): string[] => [...each(els)].map((el) => el.name.replace(/ (price|count|state)$/, ''));
         // Only where the two files hold the same pieces: the binder says words, it adds no piece.
         if (JSON.stringify(names(from.file.elements)) !== JSON.stringify(names(to.elements))) continue;
-        expect(sayings(uncontrolled(shown(from.file, view))), `${from.name} as ${toName}`).toEqual(sayings(to.elements));
+        // (A CLAUSE TURNED, pr238, by the lead's ruling kp146, row O2143: the other file as `forgeLaid` lays it; before: as it is.)
+        expect(sayings(uncontrolled(shown(from.file, view))), `${from.name} as ${toName}`).toEqual(sayings(forgeLaid(to.elements)));
         held++;
       }
     }

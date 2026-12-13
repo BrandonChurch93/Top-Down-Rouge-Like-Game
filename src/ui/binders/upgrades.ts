@@ -12,6 +12,8 @@ import type { LayoutElement } from '../layouts';
 import { hasWords } from '../words';
 import type { Step } from '../road';
 import { headed, layStack } from './g2/row-ink';
+import { layOne } from './g2/one-laying';
+import type { Ranked } from './g2/one-laying';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 import type { Kept } from './g2/account';
@@ -235,6 +237,15 @@ export function show(elements: LayoutElement[], view: ForgeView): void {
   const none = spent(view) === 0;
   setLive(find(elements, (el) => el.role === 'secondary' && el.text_key === REFUND), !none);
   for (const el of keyed(`${KEY}refund_none`)) { if (none) delete el.hidden; else el.hidden = true; }
+  // ONE LAYING IN ONE LIST (the map's row O2143; the lead's kp146; ./g2/one-laying.ts): where a list lays one
+  // ranked row with its name over its pips and its price, every ranked row of that list is laid so. Before the
+  // stack, which is for a price that stands under its pips. To undo: take these lines out.
+  const ranked: Ranked[] = [];
+  for (const { row, id } of rows) {
+    const name = kids(row).find((k) => k.text_key === `${KEY}${id}`), end = endCell(row);
+    if (isKind(id) && name !== undefined && end !== null) ranked.push({ row, name, end });
+  }
+  layOne(elements, ranked);
   // A price under its pips stands in the middle of the room the pips leave it (./g2/row-ink.ts): after the rows say what they hold.
   layStack(elements);
 }

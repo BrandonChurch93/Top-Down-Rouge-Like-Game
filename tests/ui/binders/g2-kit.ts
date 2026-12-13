@@ -80,6 +80,47 @@ export const uncontrolled = (elements: LayoutElement[]): LayoutElement[] => { co
  */
 export const ruled = (elements: LayoutElement[]): LayoutElement[] => { const copy = structuredClone(elements); layPointedRules(copy); return copy; };
 export const stackLaid = (elements: LayoutElement[]): LayoutElement[] => { const copy = structuredClone(elements); layStack(copy); return copy; };
+/**
+ * A file that shows the forge's list, AS THE LEAD'S RULING LAYS IT (the map's row O2143; kp146 of Dec 13, 2026,
+ * 3:29 PM MT, "ONE LAYING IN ONE LIST ... every ranked row of that list takes the name over pips and price ...
+ * the binder lays it"), in the kit's own words and by none of the binder's laying (src/ui/binders/g2/
+ * one-laying.ts is not read here): in each list (the rows of the kinds under one holder) that lays one row with
+ * the foot of its name at or above the top of its pips and of its end cell and another row not so, every row
+ * not so has the box, the `align` and the `lines` of the first such row's name, of each thing that holds its
+ * pips, and of its end cell. Then the stack (`stackLaid`). A file whose lists take one laying comes back as
+ * `stackLaid` gives it. tests/ui/binders/upgrades-one-laying.test.ts holds the laying by its own reading.
+ */
+export function forgeLaid(elements: LayoutElement[]): LayoutElement[] {
+  const copy = structuredClone(elements);
+  const all = [...each(copy)];
+  interface Cells { name: LayoutElement; pips: LayoutElement[]; end: LayoutElement }
+  const lists = new Map<LayoutElement | undefined, Cells[]>();
+  for (const { row, id } of rowsOf(copy)) {
+    const name = kids(row).find((k) => k.text_key?.endsWith(`.${id}`) === true), end = endCell(row);
+    if (!isKind(id) || name === undefined || end === null) continue;
+    const holder = all.find((el) => kids(el).includes(row));
+    lists.set(holder, [...(lists.get(holder) ?? []), { name, pips: kids(row).filter((k) => [...each([k])].some((p) => p.part === 'pips')), end }]);
+  }
+  const hair = 1e-6;
+  const topOf = (el: LayoutElement): number => el.box![1]!, footOf = (el: LayoutElement): number => el.box![1]! + el.box![3]!;
+  const over = (r: Cells): boolean => [...r.pips, r.end].every((el) => footOf(r.name) <= topOf(el) + hair);
+  const place = (to: LayoutElement, from: LayoutElement): void => {
+    to.box = structuredClone(from.box!);
+    if (from.align === undefined) delete to.align; else to.align = from.align;
+    if (from.lines === undefined) delete to.lines; else to.lines = from.lines;
+  };
+  for (const list of lists.values()) {
+    const model = list.find(over);
+    if (model === undefined) continue;
+    for (const r of list.filter((c) => !over(c))) {
+      place(r.name, model.name);
+      r.pips.forEach((p, i) => place(p, model.pips[i]!));
+      place(r.end, model.end);
+    }
+  }
+  layStack(copy);
+  return copy;
+}
 const MEASURES = new Set(['box', 'scroll', 'content_h', 'size', 'focus']);
 /** A tree without the composer's own measures and the app's ring: what is left is what a binder says. */
 export const sayings = (elements: LayoutElement[]): unknown => JSON.parse(JSON.stringify(elements, (k, v: unknown) => (MEASURES.has(k) ? undefined : v)));
