@@ -1,8 +1,10 @@
-// The Title's reducer and its binder that lays nothing. Every expectation is read from the data, from the
-// rules' own first ride or from the layouts as carried.
+// The Title's reducer and its binder that lays the kit's pointed rule and nothing else. Every expectation is
+// read from the data, from the rules' own first ride or from the layouts as carried.
 import { describe, expect, it, vi } from 'vitest';
 import { buildData, firstRideStart } from '../../../src/sim/contract/index';
+import { each, kids } from '../../../src/ui/bind';
 import { BINDERS } from '../../../src/ui/bound';
+import type { LayoutElement } from '../../../src/ui/layouts';
 import { HELD, MAIN_MENU, RIDE, STORAGE, bind, momentOf, press, screens, viewOf } from '../../../src/ui/binders/title';
 import type { TitleView } from '../../../src/ui/binders/title';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
@@ -38,18 +40,36 @@ const DEAD: Record<string, string> = {
   ...Object.fromEntries(BANNERS.flatMap((b) => OFFERS[b]).map((id) => [id, 'an offer of a banner: the notices\' reducer takes it (src/ui/binders/save_notices.ts), held by the test of the banners below'])),
 };
 
+/** The kit's names: the first divider (its row says `fault`), which stands in for the pointed rule, and the rule's arm and star. */
+const [STAND_IN, ARM, STAR] = ['divider', 'divider.arm', 'divider.star'] as const;
+const standsIn = (el: LayoutElement): boolean => el.part === STAND_IN;
+const isPointed = (el: LayoutElement): boolean => kids(el).some((k) => k.part === ARM || k.part === STAR);
+/** A tree with every pointed rule emptied, the stand-in and the kit's alike: its name and its box stay. */
+function ruleless(elements: LayoutElement[]): LayoutElement[] {
+  const copy = structuredClone(elements);
+  for (const el of each(copy)) if (standsIn(el) || isPointed(el)) { delete el.part; delete el.children; }
+  return copy;
+}
+
 describe('the binder of the Title', () => {
-  it('is found by its file and lays nothing: every file stands as composed, with a view and with none', () => {
+  it('is found by its file and lays the pointed rule alone: every file stands as composed but for its rule, in its own box, with a view and with none', () => {
     for (const id of screens) expect(BINDERS[id]).toBe(bind);
     expect(FILES.length).toBeGreaterThan(NONE);
     expect(Object.keys(VIEWS).sort()).toEqual([...new Set(FILES.map((f) => f.moment))].sort());
+    let rules = NONE;
     for (const of of FILES) {
-      expect(boundOf(bind, SCREEN, of), of.name).toEqual(of.file.elements);
-      expect(boundOf(bind, SCREEN, of, VIEWS[of.moment]), of.name).toEqual(of.file.elements);
+      const was = [...each(of.file.elements)].filter(standsIn).length;
+      rules += was;
+      for (const bound of [boundOf(bind, SCREEN, of), boundOf(bind, SCREEN, of, VIEWS[of.moment])]) {
+        expect(ruleless(bound), of.name).toEqual(ruleless(of.file.elements));
+        expect([...each(bound)].filter(standsIn), of.name).toEqual([]);
+        expect([...each(bound)].filter(isPointed), of.name).toHaveLength(was);
+      }
     }
+    expect(rules).toBeGreaterThan(NONE);
   });
   it('loads nothing of the rules: the binder and what it reads import the data and the road only', () => {
-    const read = ['src/ui/binders/title.ts', 'src/ui/binders/g2/ride.ts', 'src/ui/binders/g2/deeds.ts', 'src/ui/binders/g2/account.ts', 'src/ui/binders/g2/trouble.ts'];
+    const read = ['src/ui/binders/title.ts', 'src/ui/binders/g2/pointed.ts', 'src/ui/pointed-rule.ts', 'src/ui/binders/g2/ride.ts', 'src/ui/binders/g2/deeds.ts', 'src/ui/binders/g2/account.ts', 'src/ui/binders/g2/trouble.ts'];
     for (const path of read) expect(importsOf(path).filter((from) => from.includes('/sim/') || from.includes('/app/')), path).toEqual([]);
   });
   it('the first ride is the rules\' own: its level, its starter and its mount', () => {
