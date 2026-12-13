@@ -2,6 +2,71 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 12, 2026, 9:01 PM (clock read) MT: THE THIRD CUT OF THE NINTH STANDS AT ORIGIN AS trial/t69c = 70f9d326; OWED AND PAIRING GREEN ALONE ON E'S SEAT; THE SEVEN PARTS BEGIN; DEPUTIES NAMED BY THE LEAD (pr228)
+
+Marks as in the entries below. This entry covers about 8:30 PM to 9:01 PM. The lead's mails of this stretch (en103, idle5, cap97, sp3, pr225 to pr229) were NOT saved to files; they are named by what I did on them. NOT A JUDGMENT OF THE CUT: the whole test has only begun; no part has reported.
+
+### 1. THE HEAD
+
+- trial/t69c reads 70f9d3264fa46b34023b39523bdfcc3f21f10be6 at origin: READ by my own ls-remote at 8:57:47 PM. It was pushed by the landing builder on my line of 8:55:40 PM (the head lay on his seat alone; STATED by him: the name absent before, one push, exit 0, no force word, read back 8:57:10 PM).
+- MEASURED on my seat after one fetch of the head in the standing form (exit 0; packs 163 to 164; df 10,484 MB before and after): tree 380fc3d205cffb466ab215c215382c36361b109a; ONE parent 8953e4394363a5001324a545ea65bc8cf0c33071, which joins the data builder's head 92aa7e29184943ef856f788adc2aeb3aa5280228 over d2c0c7d4aa4e5e2c80a14e09f1bd2ccdb039fb36 (the three joins over 3e055b4dfe96f5d32483c874dcfe04b98ac8fdd1); the tip is the revert of 99b11bf0; 393 commits over main 02dfdff035c829feb1a1b9021385ca3a125d15e6 and 0 behind; 81,370 paths; 3,794 files named *.test.ts; tests/lands/la1/maul-whirl-second-tell.test.ts absent; c8c80272, 80fbfaf6cd17305d81baa4471497348285f88417 and 720d1512 not under it; 16 paths against trial/t69b a32528f495f3ce19d81f1b5d17824cbc5b216776.
+- THE BASE NAME: trial/t69c-base at 3e055b4d was pushed by ME at about 8:48 PM (read back), so that the data builder's push could go; it crossed the lead's pr227, said to him. MY SET-RIGHT of the entry below: there I wrote that no such name was pushed; one was, after that entry. It stays at origin for now; nothing hangs on it.
+- STATED by the landing builder, not measured by me: the type check 0 on the final head; node pipeline/data.mjs --check exit 0; the maker wrote nothing on the joined tree; his one stop at 8:50:51 PM (seven blobs not held, drawn by ids, the dry join again exit 0).
+
+### 2. FIRST AND ALONE
+
+- STATED by E (cards and chests seat), on 70f9d326, each alone: tests/sound/owed.test.ts 133 of 133, exit 0, 58 s, ended 8:59:53 PM; tests/sound/pairing.test.ts 9 of 9, exit 0, 5 s, ended 9:00:17 PM.
+- STATED by the landing builder on his seat (it holds the art folders whole, his word), on 70f9d326, each alone: owed 133 of 133; pairing 9 of 9; tests/world/bodies/battlement.test.ts 45 of 45; rookery.test.ts 11 of 11; timeline.test.ts 18 of 18.
+- STATED by the bodies seat: stub-beside-real alone, 134 passed, exit 0.
+- THE CHECK OWED BY lb235 (3): floor reader 9 said PASSED for f9abfc1c084dc6ed32c85eec49ca36f01a8d1c75 at 8:54:00 PM AS A READING OF ITS TEXTS, with floor reader 8's half on the data's 22; he says the head is NOT green alone (owed 1 of 133 red, pairing 2 of 9 red, STATED by that seat's record). The two files are green on the cut, where the data builder's head lies beside it (above).
+
+### 3. THE PARTS (mine: /tmp/k1-n9c/parts3 and parts3b)
+
+- MEASURED: the landing builder's second list (3,794, md5 188b421b6c5de5ab3147b324db16e239) equals my parts and the four single files, each once; the readers list is byte-equal to the first run's (834, md5 bc3810799690537825565a2fc9853433). All 834 files that reach the art folders lie on the landing builder's seat.
+- THE PARTS AS THEY RIDE: landing 830 (524959ee2622388dcc9f8b3cf5983f70); E 494 (faa96968925f0dd979a20d2d29b7ffa9); bodies 493 (fdcb7de1b12a75d60b509d926abe2ea5); sample 493 (61fc2d82f044389942782669464c1c9c); tools 493 (0d2013cc00724a1868da77dcdeb4b5bf); elites 492 (acbe926fc213cde45447dfc73f048aef); floor reader 10 492 (230bfcae7c635576aad4f7b985c83883): 3,787. Alone on the landing seat, in no part file: ui_kit.lay, battlement, rookery, timeline, and the three carry files of tests/ui (carry, carried-blanks, carry-screen): 7. Sum 3,794.
+- MY SLIP, SET RIGHT at 8:56:21 PM: I had laid the three carry files on three seats (bodies, floor reader 10, elites) against the lead's pr145 (a file that may fetch by itself is NOT RUN on a seat whose count of lacking ids under research/round7/compose/layouts is not 0). The bodies builder found it. The three went back to the landing seat; STATED by him: 3,914 blobs, lacking 0, 3,914 on disk; compose/screens on disk, 54 of 54.
+- MY SLIP: my mail of 8:52:24 PM told the bodies seat that the files of tests/world/bodies were in his part; none is (124 lie in the landing part, one each with elites and floor reader 10). Set right to him.
+- NOT RUN FOR THE TREE, said by the seats before the ride: one test of tests/ui/binders/land_view-panel.test.ts on E's seat (it skips for want of research/round7/compose/screens); one clause of tests/ui/binders/chest-lesson.test.ts on floor reader 10's seat. Said to the lead.
+- THE LAYS, STATED by the seats, by seat9.sh (md5 addf5e47c958a3e1ca0715f29f326d4a; one line turned against f6f57fe3: the bin by its path), each exit 0, status 0 lines: elites (lacked 13 ids, 6,560 to 6,542 MB), sample (13; 5,595 to 5,582), tools (13; 5,733 to 5,721), bodies (13; 3,266 to 3,371), floor reader 10 (10; 8,271 to 8,256), E (laid 8:58:49 PM). Elites and tools began the lay on the lead's pr229 some seconds before my GO reached them: said by both, no fault.
+- MY WORD FOR THE PARTS went out at 9:00:55 PM, after E's two reads. The bodies seat began at 9:01:06 PM.
+- THE RECORD OF THE CUT: capture, floor reader 9 and the third screens helper were told the tip at 8:59 PM. STATED by capture: removed-rides alone before the record 1 failed of 19 (the named red, the same ten faults); part A begun 9:00:36 PM, tsc exit 0.
+
+### 4. DEPUTIES (pr228, 8:50 PM)
+
+- Floor readers 2, 9 and 5 give the lines for the seats the lead listed; I keep the landing builder, the keeper, the ten readers, every name trial/..., the parts and every step on a seat while it rides one, and any call at GitHub beyond S6. Where a deputy holds no bound he asks me for the bound. Bounds given by me in this stretch: the third screens helper's control ride of the lay test (2,400 MB, alone, one try); the apps builder's two commits without a laid tree (his own: 1,900 MB, 60 s, one try).
+
+### 5. READ BACK AT ORIGIN BY MY OWN ls-remote
+
+- 8:50:04 PM: agent/pipeline_builder-lb234-no-half 92aa7e29184943ef856f788adc2aeb3aa5280228; agent/knight-storm-layers e90835bf…; agent/fr1-o2964 80528bb9…; agent/capture-guard 4b7439b2…; agent/enemies-o559-reserve 2bbba845…; agent/world-effects-frost-offer 17f16f86…; agent/screens-page-join 70c57752… (the short ids here are CARRIED from my notes).
+- 8:54:19 PM: agent/scene-seam-roots 7ed74ace96a26cbf39aca5413f4ef12f0c5e0aaf; agent/boss_builder-b247 921b0e426755e7d03422c96824b1c73ff76a8311; agent/core_math_builder-o3376-no-audio-element dddf65a99d5f8639a6d836899d093af227079e94.
+- 8:56:56 PM: agent/knight-storm-layers 96a8755c26ecd2150f8fdcb8a006e7504148f192.
+- 9:00:02 PM: agent/scene-windup-pose-lock 741ac7f5ff99471bd225535d29d3fbf8c06137e1 (the join for O3266, pushed by the sound owner on floor reader 8's PASSED, the scene builder's written yes and my go on push-b.sh, md5 6a7cfdaeee32556e2cd8eaf47a037202, read whole). MEASURED on my seat after one fetch of 7bf5c58abadfbb1d3e12663d908ddfe933f6f394 (exit 0; packs 164 to 165; df 10,483 MB): main under it, 80 over, 0 behind; c8fa7029 under it; the second parent 2c840e9d one commit beyond c8fa7029.
+- 9:01:26 PM: agent/elites-o3108 10b6fbe8ac2bce2c7b68878ab1e65f36e435f77e; agent/screens-page-join 88e5989efa354876dc42ea6b2f4dba58926f41f3. agent/rider-field-resumed: 0 lines, not there yet.
+
+### 6. LINES OF MINE ON OTHER SEATS
+
+- Floor reader 3: two scratch scripts read whole (48 and 98 lines) and given; STATED by him: the state ride exit 0, 18 s; ONE browser run exit 0, 59 s, four stills under out/work/pause-o3448, free lowest 2,519 MB, status 0 lines after. Then given: battlement and rookery on main 02dfdff0 with their folders laid from his own store by lay.sh (md5 f2d972ef76d97a28790bb041f8462175) and taken out by unlay.sh (md5 80f3f8b8b2dcb5b95235da1e1a93d9e2), both read whole; NOT RUN yet.
+- The tools seat: one fetch of 210 ids (exit 0, 5 s, one pack 13,992,780 B) and 42 dry joins in a scratch object folder: CLEAN 12, A KNOT 30 (STATED). His scratch folder is 22,277,179 B, over S2; I let it stand as his proof; its removal is ruled after his step 4.
+- Floor reader 5 named reader of the contract builder's ONE head for O158, b21c3f28ec4b65b8f601bf66bef3ac66f60ae7be (local).
+- The effects painter's flash guide ride is NOT given on his seat (2,200 MB, under the 2,400 of the stills tool); placed on floor reader 3's seat after the cut's first results.
+- A second pack after a head fetch on the sound owner's seat: named by him; the lead's pr153 (1) covers it; nothing removed.
+
+### 7. THE PLATFORM FILTER, 8:45 TO 8:49 PM
+
+- Three turns of mine were ended by a filter of the platform before any mail went out. On the lead's pr225 and pr226 I write short and plain since: no mail quoted, no code, one thing at a time.
+
+### 8. MY SLIPS
+
+- The carry files and the tests/world/bodies sentence (section 3). The base name (section 1). I called tests/app banner-grounds a page check at 8:39 PM; it opens no real browser (READ by me at main, five files, 0 browser words); set right to the scaffold builder, floor reader 3 and the lead.
+
+### 9. MY SEAT
+
+- MEASURED 9:01:26 PM: df -m free 10,483 MB; packs 165; tmp_pack files 1 (the one of 9:25 AM, by pr218 (8)). Typed by me in this stretch: ls-remote, cat-file, rev-parse, ls-tree, log, rev-list, merge-base, diff-tree under the flag; two fetches of one head each (above); one push of trial/t69c-base; nothing removed.
+
+### 10. NOT RUN, OWED
+
+- NOT RUN: any part to its end; the record of the cut; battlement and rookery on main; the whole type check of 10b6fbe8. UNKNOWN: whether the weapons helper's exit 143 at 8:42 PM is a second end from outside on that seat (said to the lead).
+
 ## Dec 12, 2026, 8:30 PM (clock read) MT: THE THIRD CUT OF THE NINTH IS ORDERED (lb232, lb234, lb235) FROM THE BASE 3e055b4d; THE FAIL MARKS OF THE PARTS ON a32528f4 READ AND CLASSED (fr4t16, pr220, pr222); A READER NAMED FOR f9abfc1c; TEN HEADS READ BACK AT ORIGIN
 
 Marks as in the entry below. This entry covers about 8:00 PM to 8:30 PM. The lead's mails of this stretch (lb232, lb234, lb235, pr217 to pr223, fr4t16, fr4t17, fr4t19, fr6zh, sp1) were NOT saved to files; they are named here by what I did on them and are not quoted. NOT A JUDGMENT OF ANY CUT: no whole test of the third cut exists yet.
