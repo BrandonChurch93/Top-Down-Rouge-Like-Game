@@ -3,6 +3,73 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-CY, Dec 13, 2026, 11:56 AM to 1:10 PM MT: ROW O3381 (THE LEAD'S idle128 (b)), ONE RIDE THAT PARTS THE DATA FROM THE REST (THE RIDE p29, SIX PARTS): THE DATA MOVED ALONE OVER THE TREE OF DEC 11, AND 48 OF 48 FIRST ATTEMPTS CAME THE SAME AS STORED. THE NEWER DATA DID NOT TURN LAND 1. WITH IT THE ONE LINE OF rf127 (3)(d). A REPORT ALONE
+
+No code moved, no number turned, no lever pulled or proposed, no row closed by me. RIDES_WITH is empty; nothing of a ride is in a tree. The lead's main 48c727d8190b75617725200e34f229c76987478a is NOT held on this seat, and no sentence of a table on main stands by this record. The harm counted in every table of mine is that of a TEST RIDER WHO IS BLIND TO A WIND-UP WITH NO MARK.
+
+### 1. The cut I chose (the lead: "the riders the same, one of the two moved alone; how you cut it is yours")
+
+- What stood (RIDERS-CV, section 6): the rider before the mend (bots/policy.ts febc809a8e081ca42adcba814c35fd6097faa45a) cleared 22 of the 40 first attempts of LA1.5 to LA1.9 in the stored record of Dec 11 (bots/records/campaign-la1-d04f2961-2026-12-11.json, untracked, md5 6510711d01f75ab049fa11bd7d41ba53: commit 57ac3ff0952c3caeea3d45fdefa589a46b833374, data d04f2961) and 26 of 40 on 7bf8f7cab6975a83472eb7a88fa6ecd843b39e77 with the data bfd6a73f (p25). Between the two, the data and everything else moved together.
+- MEASURED by reads (no fetch, no tree laid, none switched): /tmp/t69/wt, HEAD a091a3db8b16132987cc20c6efdeb886262c0933, differs from 57ac3ff0… in ONE path, this report (`git diff --name-status --no-renames`: one line), and 57ac3ff0… is its ancestor: its src, bots and tools are the tree the record of Dec 11 was ridden on. `git diff --name-status` over src/data between 57ac3ff0… and 7bf8f7cab… names seven files (MANIFEST.json, text.json, text.ts, views.json, views.ts, provenance/text.json, provenance/views.json); /tmp/t69/wt held HEAD's seven by id, /tmp/t85/cut held 7bf8f7cab's seven by id.
+- THE CUT: THE DATA MOVED ALONE. The seven newer data files laid by cp over /tmp/t69/wt (A MADE CASE on the terms of the lead's ct148: another owner's files, K1's line, a low line to the pipeline builder at the laying; never staged, never committed, nothing pushed, laid back by `git restore --worktree` with every id read), and SIX FIRST ATTEMPTS ridden there as the campaign's own command asks a share of an attempt (`node bots/campaign.mjs --land 1 --seeds 8 --play LEVEL --attempt 0 --banked B [--rode-before] --part i/4`: the words of bots/campaign.mjs l.106 at 57ac3ff0…; --rode-before for every level but LA1.1, as rideCampaign of bots/campaign-ride.ts l.341 to 346 has it): LA1.1, and LA1.5 to LA1.9, the forty rides the row counts. The gold banked before each attempt was READ FROM THE STORED RECORD's bankedBefore by the script; none was typed.
+- The other cut (the newer tree with the older data) was not taken: it would repeat p25 and its red at LA1.9, attempt 3, seed 18.
+
+### 2. The ride, MEASURED
+
+- Scripts, read whole by floor reader 9 (no line against, 12:18:55 PM, with one line named: section 4) and by the prober (YES 12:11:28 PM, standing on floor reader 9's word): lay8.sh 9b0f39a9af5a0b448c5a9e220785e30e, run8.sh 38a2858177d31e2d347f823b4f3e4039, back8.sh 1f9715d800a41c256faebd1b6d9751c5, cmp8.mjs 781655ba7602b56864928b485567ca22. The first forms of the three shell files (18478faa…, a0ed0453…, 9c517089…) were turned by the prober's three words of 12:08:16 PM: both flags exported (GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0) and both -c words (gc.auto=0, maintenance.auto=false) on every git; NO FOUR SHARES SIDE BY SIDE (the lead's bar on two runs at one time): one level a call, its four shares ONE AFTER ANOTHER; the low line to the data's owner. Each ride is its own run from its own seed (bots/campaign.mjs l.16 to 18), so the outcome by seed is that of four side by side.
+- The laying: lay8.sh, exit 0, 12:19:01 to 12:19:03 PM: seven ids read before, seven laid as looked for (print /tmp/t99/out8-lay.txt, 0c961684b43742ba960ac43b157a613b).
+- Six parts, each `bash /tmp/t93/make.sh NAME -- timeout 1500 bash /tmp/t99/run8.sh LEVEL` (make.sh fd20025cba444ec433578aa0a8d50f5a, watch.sh b0c4aa7e6cbf0f33ddf7ba8e2f663606), niced, alone, once, EACH EXIT 0 AND NONE BY THE LIMIT; free disk 2,019 MB at every one of the watcher's 52 reads. make.sh logs the head of /tmp/t85/cut (7bf8f7cab…), which is NOT the tree of this ride: run8.sh prints its own first, and each part's print reads "tree of the ride: /tmp/t69/wt, HEAD a091a3db8…, bots/policy.ts febc809a…; the data set the tree now names: bfd6a73f2a82a5a624b765465db4d13acfcf172e4d946427bf8ec866d407f4d6".
+
+| Part | Level | Began to ended (PM) | Gold banked before (read from the stored record) | The four shares, md5 of them in order (bytes) |
+|---|---|---|---|---|
+| p29a | LA1.1 | 12:19:10 to 12:25:45 | 0 | d5b48a1e776896660702d5f5fb45fc77 (3,319) |
+| p29b | LA1.5 | 12:25:54 to 12:35:00 | 5193.1875 | 00865e5b374346d313f4cbcced724c96 (4,876) |
+| p29c | LA1.6 | 12:35:11 to 12:44:08 | 6736.21875 | d0843f858480a3041267c1abcb8e3951 (4,219) |
+| p29d | LA1.7 | 12:44:14 to 12:56:59 | 8100.0234375 | 5bedf99829c9a9a9675fb9ce4051b979 (4,746) |
+| p29e | LA1.8 | 12:57:09 to 1:05:16 | 9276.4140625 | 5fbdf6808ca923465862ce37da9d089c (3,598) |
+| p29f | LA1.9 | 1:05:23 to 1:09:13 | 10857.843453407288 | ded0e198574e3fb79a3d9539f0e78a0d (1,878) |
+
+- 24 shares, each ended 0 and was copied to /tmp/t99/out8; every .err of a share is empty (0 B).
+- The reader, alone, after the last part: `node /tmp/t99/cmp8.mjs /tmp/t69/wt/bots/records/campaign-la1-d04f2961-2026-12-11.json /tmp/t99/out8`, EXIT 0 (print /tmp/t99/cmp8.txt, 27af90afc7c109ae649e14931f78c5f2). It holds each ride against the stored one by seed in every key the stored ride holds (seed, route, cleared, goldBanked, steps, waveS, runLevel, kills, fights). Before the ride I tried it on shares cut from the stored record with two rides turned by me (a gold sum and a clear): it named both and exited 2; the 24 files of that try were removed by whole path (df 2,019 MB before and after).
+- The laying back, ALWAYS: back8.sh, exit 0, 1:09:25 to 1:09:26 PM: seven ids back as HEAD holds them, "status after = status before: true" (the four untracked: the two records of Dec 11, node_modules, tmp/); HEAD of /tmp/t69/wt a091a3db8… as before (print /tmp/t99/out8-back.txt, 74e8d6ccf4692c8b709ab2c37e1c8b08). Free disk 2,017 MB after it (2,019 before: the restore wrote seven files). The cut's status `?? node_modules` alone, before and after.
+
+### 3. What came, MEASURED: ALL SAME AS STORED: true
+
+| Level, first attempt | Cleared now, of 8 | Cleared in the stored record, of 8 | The same as stored, rides of 8 | p25, the same rider on 7bf8f7cab… with the same newer data: gold banked before; cleared of 8 (its log) |
+|---|---|---|---|---|
+| LA1.1 | 6 | 6 | 8 | 0; 6 |
+| LA1.5 | 6 | 6 | 8 | 4964; 7 |
+| LA1.6 | 5 | 5 | 8 | 6422; 6 |
+| LA1.7 | 7 | 7 | 8 | 7726; 6 |
+| LA1.8 | 3 | 3 | 8 | 8833; 2 |
+| LA1.9 | 1 | 1 | 8 | 10523; 5 |
+| LA1.5 to LA1.9 together | 22 of 40 | 22 of 40 | 40 of 40 | 26 of 40 |
+
+48 of 48 rides the same as stored in every stored key. No ride came other than stored.
+
+### 4. THE READING, and its bounds
+
+- THE NEWER DATA (the seven files, d04f2961 to bfd6a73f) MOVED NONE OF THESE 48 FIRST ATTEMPTS: with the rider and every other file as on Dec 11, the newer data gives the stored rides to the last key. So the turn of row O3381 (22 of 40 to 26 of 40 by the same rider) is NOT the data's: it lies in what else moved between 57ac3ff0… and 7bf8f7cab…. By `git diff --raw --no-renames` between the two that is 2,270 paths (693 turned, 1,553 new, 24 gone; 330 of src, 21 of tools, 14 of bots, the rest tests, assets-src, pipeline and others), 26 of them under src/sim and src/core. WHICH of them turned it is NOT SEARCHED, by the lead's word (idle128 (b): "left to the tuning of Phase 3, as O1411 is").
+- It agrees with the read of RIDERS-CX, section 6: the four data files that are not provenance or the manifest gained lines alone, and the two new numbers are read by src/sim/enemies/formation.ts for a card of LA8 alone.
+- Where the two campaigns part first, from the stored record and p25's log: after LA1.1's first attempt the stored record banks 912.625 a ride and p25 goes to the second attempt with 904 (its log's rounded word), both 6 clears of 8. So the same rider's first attempt of LA1.1 already rides otherwise on the newer tree, and this ride shows the data does not do it (LA1.1: 8 of 8 the same as stored).
+- BOUNDS, said and not hidden. (a) It is 48 first attempts, each asked with the stored gold: no attempt past the first was ridden, and it is no proof for them. (b) p25's 26 of 40 are first attempts come to with p25's own gold (the fifth column), not the stored: the two campaigns part from LA1.1 on, so the 22 and the 26 differ by the rides AND by the gold the earlier rides banked; both lie after the tree. (c) Floor reader 9's line of 12:18:55 PM, asked by the prober too: where a ride comes other than stored, "the data moved it" stands only if this same tree with the older data gives the stored ride for that seed. No ride came other than stored, so it is not called on: NOT SHOWN, and not needed for this reading. That the tree of Dec 11 repeats its record on this machine today is shown by these 48 rides themselves, under the newer data. (d) The build commit the rides were made with is a091a3db8…, not 57ac3ff0…: it reaches no stored key (48 of 48 the same). (e) The tree ridden is a091a3db8…'s, which is 57ac3ff0…'s but for one path, this report, with the seven data files laid over; "main" names nothing here.
+
+### 5. The one line of rf127 (3)(d), for the lead's lb253 (4), sent 12:36:02 PM (reads alone, beside p29c)
+
+- NO BAND OF MY TABLE IS FOR THE GOLD OF A LEVEL. MEASURED by reads on 7bf8f7cab…: the table bands twelve measures (bots/plan.ts l.70 to 72, blob cc9016296f648628370488754cfcf9fedf9bb999), each a row of game-plan/BALANCE.md l.43 to l.61 (blob 38780764184a2c09311f5c0c3b516a4f1232a5a7), and none names gold. Gold stands in the table as a reading with no band and no verdict ("Gold banked (ruling O4)", bots/table.ts l.223 to 241 and l.577, blob 50570075e43b00aa59200324b2ee27c4934ef013). Near it in the plan and no band: BALANCE.md l.396 and the table of typical banked gold at l.416.
+- UNKNOWN, named to him: gold reaches banded rows through the campaign (what a level banks buys the ranks of the next first attempt). The rider and field builder's figures of rf141 are STATED to me, not ridden by me; his cure is at no origin.
+- The lead's rf129 (1), 12:39 PM: rf127 (3)(d) is CLOSED by that line and (A) stands. OWED BY ME from it: when the cure of O3574 rides in a round after the tenth, the table is made anew on it, and if a band of a first attempt parts there, ONE line to the lead.
+
+### 6. Also in this stretch
+
+- 11:59:43 AM: floor reader 9 PASSED a091a3db8… (RIDERS-CX). The prober's YES for its push named "both flags exported"; my records held one. I STOPPED and asked (12:05:54 PM); his word 12:07:19 PM: the second is GIT_OPTIONAL_LOCKS=0, beside GIT_NO_LAZY_FETCH=1, on every git, with both -c words. Pushed once, forward, 12:07:24 to 12:07:34 PM (ls-remote before a55cf5a73…, after a091a3db8…), read back by him 12:08:38 PM; handed in to the lead and given to the keeper for row O3749 in one line. BOTH FLAGS AND BOTH -c WORDS ARE MY FORM FOR EVERY GIT FROM HERE.
+- Floor reader 9's word on my pick (pr247): (i) the failing test for F1 as its own commit, tests alone, PASSED as a pick, after (b); (ii) THE CURE in bots/policy.ts goes to the lead first (pr247 (2)(d): a turned rider parts the head from every stored ride and table). I WRITE NO LINE OF THE CURE BEFORE THE LEAD'S WORD.
+- The scratch stayed under its bound through the reads for the cut and the ride: 4,715,322 B of 5,000,000 after the ride (read). Files of my own reads removed by whole path in this stretch, df read before and after each time: five lists of the two trees' differences (11:57 AM, 2,018 to 2,019 MB) and the 24 files of the reader's try.
+
+### 7. NOT RUN
+
+The whole npm test; tools/skips.mjs --check; tools/picks.mjs; any test file; the type check; any build, browser or stills run; anything on main 48c727d8 or on the data d80155b5; any attempt of land 1 past the first, and LA1.2 to LA1.4 and LA1.10, with the data moved alone; the same tree with the older data again (the stored record stands for it); the other cut (the newer tree with the older data); which file of the 2,270 turned land 1; the failing test for F1 and every cure of F1, F2, F3; everything RIDERS-CX, section 8, names beside these.
+
 ## RIDERS-CX, Dec 13, 2026, 11:24 to 11:55 AM MT: ROW O3749 (THE LEAD'S idle128 (a)), THE PROBE OF THE ALPHA DIRE WOLF ON LA2.5 (THE RIDE p28): THE THREE DEATHS ARE A FAULT OF THE RIDER. THE ALPHA WALKS SLOWER THAN HE RIDES; HE STANDS BESIDE IT BY HIS OWN GOAL, AND ONCE TOUCHED HE TURNS AT EVERY OTHER THOUGHT AND COMES NOWHERE. A REPORT ALONE
 
 No code moved, no number turned, no lever pulled or proposed, no row closed by me. RIDES_WITH is empty; nothing of a ride is in a tree. The lead's main 48c727d8190b75617725200e34f229c76987478a is NOT held on this seat, and no sentence of a table on main stands by this record: the ride is on 7bf8f7cab6975a83472eb7a88fa6ecd843b39e77 and the data set bfd6a73f2a82a5a624b765465db4d13acfcf172e4d946427bf8ec866d407f4d6, the data of the eighth, and not on main's newer d80155b5. The harm counted is that of a TEST RIDER WHO IS BLIND TO A WIND-UP WITH NO MARK; no line below is of a player, and none is the land's own hardness.
