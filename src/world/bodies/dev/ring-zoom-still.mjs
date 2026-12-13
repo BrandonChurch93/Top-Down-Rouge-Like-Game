@@ -76,7 +76,10 @@ try {
     await page.goto(`${base}/src/world/bodies/dev/index.html`);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 120000 });
     await page.evaluate(() => window.bodiesDev.load());
-    await page.evaluate(() => { window.bodiesDev.floorOn(); window.bodiesDev.marksOn(); });
+    // the game's own painted floor, marks and painters, once a page and before the ride (dev.ts: floorOn, marksOn, gameOn): the knight,
+    // his weapons and a hit's spark are what the game lays, not the scene's stand-ins; what they draw reads the state and changes nothing
+    const game = await page.evaluate(() => { window.bodiesDev.floorOn(); window.bodiesDev.marksOn(); return window.bodiesDev.gameOn(); });
+    if (!game.painted.rider || !game.painted.spark) { failed = true; console.error(`bodies ring zoom: ${name}: the game's painters of the knight or of a hit's spark do not stand (${JSON.stringify(game)})`); }
     const hz = await page.evaluate(() => window.bodiesDev.setting('sim_step_hz'));
     steadyTicks = STEADY_S * hz;
     const start = () => page.evaluate(([s, r, l, rider]) => { window.bodiesDev.ride(rider); window.bodiesDev.startRun(r, s, true, null, l); window.bodiesDev.paint('on'); }, [seed, row, level, RIDER]);
@@ -94,7 +97,8 @@ try {
     // body the fight calls is not known before the ride; then the same ride anew for a body of the same part before any fight: the
     // first that stands so AT THE RING'S OWN KEY, the same frame both sides (which tick and which zoom, the record says). The ring's
     // body is one in its walk, never in its arrival (the page's looker, dev.ts rideToZoomBody: a helper is in its arrival, on its
-    // mark at the ring's edge, at the tick the fight calls it). Undo: the field's still alone
+    // mark at the ring's edge, at the tick the fight calls it), and in both places one that stands clear: no weapon's shape and no
+    // hazard's on it, not hit in the ride, no entry mark of a call standing (the looker says each: `clear`). Undo: the field's still alone
     // of any part (no `part` handed to the page).
     await start();
     const ring = await still('ring', null, null);
@@ -108,7 +112,7 @@ try {
     else {
       // the body's drawn length in L, as its painter holds it (dev.ts, bodies)
       const drawnL = await page.evaluate((p) => window.bodiesDev.bodies.find((b) => b.part === p).drawnL, ring.part);
-      windows[name] = { width, height, capRow: row, drawnL, ring, field };
+      windows[name] = { width, height, capRow: row, drawnL, game, ring, field };
       console.log(`bodies ring zoom: ${name}  ring: tick ${ring.tick}, ${ring.part}, ${ring.pxPerL.toFixed(2)} px a L, zoom ${ring.zoom}; field: tick ${field.tick}, ${field.pxPerL.toFixed(2)} px a L, zoom ${field.zoom}`);
     }
     if (errors.length) { failed = true; console.error(`bodies ring zoom: the page said: ${errors.join(' | ')}`); }

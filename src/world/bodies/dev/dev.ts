@@ -43,6 +43,7 @@ import type { FrameBook, FrameFacts } from '../regular';
 import { catalogue, enemyAttackNumber } from '../../../data/index';
 import type { EnemyAttackCard } from '../../../data/index';
 import { ticksOf } from '../../../sim/contract/ticks';
+import { entryMarksOf } from '../../../sim/contract/state';
 import { ANY, enter, entered, frame, frameInfo, lookFor, paint as worldPaint, register, unregister } from '../../index';
 import { installField, installMarks } from '../../marks/index';
 import { installEffects } from '../../effects/index';
@@ -922,6 +923,10 @@ function rideToHeldHit(seconds: number, part: string, form: 'regular' | 'elite',
  * `key`: only a body whose painter laid this key at that tick (the field's still asks the ring's own key: the same
  * frame both sides). With no `key`: only a body in its walk (a key of the clip WALKING), never one in its arrival,
  * which a helper is at the tick the fight calls it, on its arrival's mark at the ring's edge.
+ * THE BODY STANDS CLEAR, in both places: no shape of a weapon of the knight (State.shapes) and no hazard's touches a
+ * circle of the body's drawn length about its place, and no hit has named it in this looker's ride (a hit's
+ * spark lies on a body after its tick); in a ring, no entry mark of a call stands in the state
+ * (entryMarksOf: the helpers step in at the marks, by the palisade). What was found says each of these (`clear`).
  * At most `seconds` more of the rules' clock. What was found: the body's place in L and in px of the window,
  * the px a L drawn, the window's px a L with no zoom and the zoom (zoomOf), how long the zoom has stood, the
  * key its painter laid, the fight's card, its place in the level's list, its body, its ring in px and in L,
@@ -929,21 +934,25 @@ function rideToHeldHit(seconds: number, part: string, form: 'regular' | 'elite',
  * reads), and how many painted regulars lie in the view; or null. The page looks: the rules are not touched, and a picture is
  * drawn only at a tick on which a body passes all of this (ring-zoom-still.mjs).
  */
-function rideToZoomBody(seconds: number, place: 'field' | 'ring', steady: number, part?: string, key?: string): { tick: number; clockS: number; id: number; look: string; form: string; part: string; x: number; y: number; px: number; py: number; radiusPx: number; pxPerL: number; basePxPerL: number; zoom: number; stood: number; key: string; card: string; fight: number; lord: number; ring: { px: number; py: number; rPx: number; r: number } | null; base: { w: number; h: number; hudTop: number }; paintedInView: number } | null {
+function rideToZoomBody(seconds: number, place: 'field' | 'ring', steady: number, part?: string, key?: string): { tick: number; clockS: number; id: number; look: string; form: string; part: string; x: number; y: number; px: number; py: number; radiusPx: number; pxPerL: number; basePxPerL: number; zoom: number; stood: number; key: string; card: string; fight: number; lord: number; ring: { px: number; py: number; rPx: number; r: number } | null; base: { w: number; h: number; hudTop: number }; paintedInView: number; clear: { weaponShapes: number; hazards: number; hit: boolean; entryMarks: number } } | null {
   const sim = need();
   const hz = settingNumber('sim_step_hz');
   const until = sim.state.clock.tick + seconds * hz;
   let zoomWas = sim.state.view.zoom, stood = 0;
+  const struck = new Set<number>();
   while (sim.state.clock.tick < until && sim.state.run.end === null) {
     const report = sim.step(inputs(sim.state, hz));
     scene.tick(sim.state, report.events);
     follow(sim.state);
+    for (const ev of report.events) if (ev.type === 'enemyHit') struck.add(ev.id);
     const st = sim.state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h), f = st.boss;
     stood = v.zoom === zoomWas ? stood + 1 : 0;
     zoomWas = v.zoom;
     if (stood < steady) continue;
     const ring = f !== null && f.stage === 'fight' && f.ring !== null && f.ring.locked ? f.ring : null;
     if (place === 'field' ? f !== null : ring === null) continue;
+    const marks = entryMarksOf(f);
+    if (ring !== null && marks !== null) continue;
     const lord = f === null ? undefined : st.enemies.find((e) => e.id === f.enemyId);
     const inside = (e: { pos: { x: number; y: number } }): boolean => Math.abs(e.pos.x - v.x) < (INSIDE * width) / k / 2 && Math.abs(e.pos.y - v.y) < (INSIDE * height) / k / 2;
     const clear = (e: { pos: { x: number; y: number } }, of: { pos: { x: number; y: number } }): boolean => Math.hypot(e.pos.x - of.pos.x, e.pos.y - of.pos.y) >= Math.min(v.w, v.h) * CLEAR;
@@ -951,6 +960,9 @@ function rideToZoomBody(seconds: number, place: 'field' | 'ring', steady: number
     for (const e of regulars) {
       const b = BODIES.find((x) => !x.elite && x.id === e.body && x.forms.includes(e.form))!;
       if (part !== undefined && b.part !== part) continue;
+      const reach = Math.max(e.radius, b.body.drawnL);
+      const under = st.shapes.filter((s) => shapeTouches(s.shape, e.pos, reach)).length, on = st.hazards.filter((s) => shapeTouches(s.shape, e.pos, reach)).length;
+      if (under > 0 || on > 0 || struck.has(e.id)) continue;
       if (!inside(e) || !clear(e, st.rider) || (lord !== undefined && !clear(e, lord))) continue;
       if (ring !== null && Math.hypot(e.pos.x - ring.x, e.pos.y - ring.y) > ring.r - e.radius) continue;
       show(0);
@@ -961,6 +973,7 @@ function rideToZoomBody(seconds: number, place: 'field' | 'ring', steady: number
       return {
         tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, x: e.pos.x, y: e.pos.y, ...px(e.pos.x, e.pos.y), radiusPx: e.radius * k, pxPerL: k, ...zoomOf(v), stood, key: h.key,
         card: f?.card ?? '', fight: f?.fight ?? -1, lord: f?.enemyId ?? -1, ring: ring === null ? null : { ...px(ring.x, ring.y), rPx: ring.r * k, r: ring.r }, base: { w: v.base.w, h: v.base.h, hudTop: v.base.hudTop }, paintedInView: regulars.filter(inside).length,
+        clear: { weaponShapes: under, hazards: on, hit: struck.has(e.id), entryMarks: marks === null ? 0 : marks.marks.length },
       };
     }
   }

@@ -112,9 +112,9 @@ def main():
         around = box_about(r['ring']['px'], r['ring']['py'], 2 * reach, 2 * reach, size)
         ringed = ims['ring'].crop(around)
         windows[name] = {
-            'width': w['width'], 'height': w['height'], 'capRow': w['capRow'], 'part': r['part'], 'drawnL': w['drawnL'],
-            'field': {k: f[k] for k in ('sha256', 'tick', 'clockS', 'id', 'look', 'form', 'px', 'py', 'radiusPx', 'pxPerL', 'basePxPerL', 'zoom', 'stood', 'key', 'card', 'fight', 'lord', 'ring', 'base', 'paintedInView')},
-            'ring': {k: r[k] for k in ('sha256', 'tick', 'clockS', 'id', 'look', 'form', 'px', 'py', 'radiusPx', 'pxPerL', 'basePxPerL', 'zoom', 'stood', 'key', 'card', 'fight', 'lord', 'ring', 'base', 'paintedInView')},
+            'width': w['width'], 'height': w['height'], 'capRow': w['capRow'], 'part': r['part'], 'drawnL': w['drawnL'], 'game': w['game'],
+            'field': {k: f[k] for k in ('sha256', 'tick', 'clockS', 'id', 'look', 'form', 'px', 'py', 'radiusPx', 'pxPerL', 'basePxPerL', 'zoom', 'stood', 'key', 'card', 'fight', 'lord', 'ring', 'base', 'paintedInView', 'clear')},
+            'ring': {k: r[k] for k in ('sha256', 'tick', 'clockS', 'id', 'look', 'form', 'px', 'py', 'radiusPx', 'pxPerL', 'basePxPerL', 'zoom', 'stood', 'key', 'card', 'fight', 'lord', 'ring', 'base', 'paintedInView', 'clear')},
             'drawnPx': {k: round(v, 2) for k, v in drawn.items()}, 'ringShareOfField': round(share, 4),
         }
         wide_px = 2 * side * ZOOM + P.PAD
