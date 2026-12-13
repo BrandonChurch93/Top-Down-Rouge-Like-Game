@@ -1,0 +1,424 @@
+{
+ "what": "The Outfitter's dyes, fourth piece: the cuts of the third piece on one canvas, each at the one scale of its Round picture and at one place, the horse at one size and one place under every dye, and one box of that canvas, the helm and the shoulders, for a tile.",
+ "row": "O1723",
+ "status": "A WORKING LAYING ON A WORKING SHEET, NOT APPROVED. The cuts are those of dyes.json, no pixel changed and no scaled picture written; the scale of a Round picture's cuts, where each stands on the canvas and the head's box are the painter's picks.",
+ "takes": 0,
+ "bound": "nowhere: neither the kit's register nor the menus' pack names a cut; no canvas picture and no head picture is written",
+ "pack": "none: the script lays nothing in a pack and writes nothing under public/",
+ "of": {
+  "file": "dyes.json",
+  "sha256": "ff94c587f0557fe19a2c2569091aa51cf0c513d9bdc73226f820495818ea72e8"
+ },
+ "rules": {
+  "whole": "src/ui/art-fill.ts wholeOf over src/ui/art-size.ts artSize",
+  "scale": "dyes-canvas.py scale_of: the cuts of the first dye's Round picture at their files' size; for another Round picture the one scale at which the sum over its cuts of the least difference is least, sought over the scales named here and then by steps of 0.005, 4 to each side, none over the file's size",
+  "place": "dyes-canvas.py nearest: the right edge and the foot on the first dye's, then moved whole to the least mean difference of the seen pixels' brightness over the lowest 0.5 of the first cut's own box, sought at one 4th of the size within 160 px each way and then at the size within 8 px of that place",
+  "bandOfFirst": 0.5,
+  "coarse": 4,
+  "farPx": 160,
+  "finePx": 8,
+  "scales": [
+   0.7,
+   0.72,
+   0.74,
+   0.76,
+   0.78,
+   0.8,
+   0.82,
+   0.84,
+   0.86,
+   0.88,
+   0.9,
+   0.92,
+   0.94,
+   0.96,
+   0.98,
+   1.0
+  ],
+  "stepOfScale": 0.005,
+  "stepsAround": 4
+ },
+ "first": "dye_steel",
+ "order": [
+  "dye_steel",
+  "dye_fire",
+  "dye_frost",
+  "dye_storm",
+  "dye_holy",
+  "dye_blight",
+  "dye_tarnished",
+  "dye_gilded",
+  "dye_blackened",
+  "dye_pale_bone"
+ ],
+ "scaleOf": {
+  "CO3": 1.0,
+  "CO4": 0.9
+ },
+ "canvasPx": [
+  630,
+  433
+ ],
+ "at": {
+  "dye_steel": {
+   "atPx": [
+    26,
+    7
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    525,
+    426
+   ],
+   "shiftPx": [
+    0,
+    0
+   ],
+   "difference": 0.0,
+   "differenceUnmoved": 0.0
+  },
+  "dye_fire": {
+   "atPx": [
+    29,
+    7
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    522,
+    424
+   ],
+   "shiftPx": [
+    0,
+    -2
+   ],
+   "difference": 9.416,
+   "differenceUnmoved": 12.1502
+  },
+  "dye_frost": {
+   "atPx": [
+    29,
+    7
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    521,
+    426
+   ],
+   "shiftPx": [
+    -1,
+    0
+   ],
+   "difference": 4.6464,
+   "differenceUnmoved": 6.7711
+  },
+  "dye_storm": {
+   "atPx": [
+    26,
+    6
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    525,
+    427
+   ],
+   "shiftPx": [
+    0,
+    0
+   ],
+   "difference": 4.2697,
+   "differenceUnmoved": 4.2697
+  },
+  "dye_holy": {
+   "atPx": [
+    29,
+    6
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    521,
+    425
+   ],
+   "shiftPx": [
+    -1,
+    -2
+   ],
+   "difference": 8.4084,
+   "differenceUnmoved": 11.7855
+  },
+  "dye_blight": {
+   "atPx": [
+    29,
+    6
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    521,
+    427
+   ],
+   "shiftPx": [
+    -1,
+    0
+   ],
+   "difference": 6.4884,
+   "differenceUnmoved": 6.6581
+  },
+  "dye_tarnished": {
+   "atPx": [
+    1,
+    0
+   ],
+   "scale": 0.9,
+   "sizePx": [
+    628,
+    422
+   ],
+   "shiftPx": [
+    78,
+    -11
+   ],
+   "difference": 13.2709,
+   "differenceUnmoved": 32.7025
+  },
+  "dye_gilded": {
+   "atPx": [
+    2,
+    0
+   ],
+   "scale": 0.9,
+   "sizePx": [
+    627,
+    420
+   ],
+   "shiftPx": [
+    78,
+    -13
+   ],
+   "difference": 12.7403,
+   "differenceUnmoved": 33.2684
+  },
+  "dye_blackened": {
+   "atPx": [
+    0,
+    2
+   ],
+   "scale": 0.9,
+   "sizePx": [
+    629,
+    419
+   ],
+   "shiftPx": [
+    78,
+    -12
+   ],
+   "difference": 13.5471,
+   "differenceUnmoved": 32.8991
+  },
+  "dye_pale_bone": {
+   "atPx": [
+    2,
+    2
+   ],
+   "scale": 0.9,
+   "sizePx": [
+    628,
+    419
+   ],
+   "shiftPx": [
+    79,
+    -12
+   ],
+   "difference": 12.5954,
+   "differenceUnmoved": 33.6729
+  }
+ },
+ "head": {
+  "share": [
+   0.42,
+   0.1,
+   0.3,
+   0.44
+  ],
+  "boxPx": [
+   265,
+   43,
+   189,
+   191
+  ]
+ },
+ "windows": {
+  "computer": {
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "previewRoomPx": [
+    152.5,
+    276.0,
+    570.0,
+    390.5
+   ],
+   "canvasPx": [
+    153.418,
+    276.0,
+    568.164,
+    390.5
+   ],
+   "canvasScale": 0.9018,
+   "cutScale": [
+    0.8117,
+    0.9018
+   ],
+   "tileRoomPx": [
+    102.5,
+    102.5
+   ],
+   "headPx": [
+    0.5366,
+    0.0,
+    101.4267,
+    102.5
+   ],
+   "headScale": 0.5366,
+   "headCutScale": [
+    0.483,
+    0.5366
+   ],
+   "wholeCutScale": [
+    0.1466,
+    0.1967
+   ]
+  },
+  "ipad": {
+   "windowPx": [
+    2048,
+    1536
+   ],
+   "previewRoomPx": [
+    181.0,
+    444.0,
+    555.0,
+    380.0
+   ],
+   "canvasPx": [
+    182.0566,
+    444.0,
+    552.8868,
+    380.0
+   ],
+   "canvasScale": 0.8776,
+   "cutScale": [
+    0.7898,
+    0.8776
+   ],
+   "tileRoomPx": [
+    132.0,
+    132.0
+   ],
+   "headPx": [
+    0.6911,
+    0.0,
+    130.6178,
+    132.0
+   ],
+   "headScale": 0.6911,
+   "headCutScale": [
+    0.622,
+    0.6911
+   ],
+   "wholeCutScale": [
+    0.1888,
+    0.2534
+   ]
+  },
+  "sideways_phone": {
+   "windowPx": [
+    2556,
+    1179
+   ],
+   "previewRoomPx": [
+    385.5,
+    429.0,
+    613.5,
+    420.0
+   ],
+   "canvasPx": [
+    386.7073,
+    429.0,
+    611.0855,
+    420.0
+   ],
+   "canvasScale": 0.97,
+   "cutScale": [
+    0.873,
+    0.97
+   ],
+   "tileRoomPx": [
+    159.0,
+    151.5
+   ],
+   "headPx": [
+    4.5432,
+    0.0,
+    149.9136,
+    151.5
+   ],
+   "headScale": 0.7932,
+   "headCutScale": [
+    0.7139,
+    0.7932
+   ],
+   "wholeCutScale": [
+    0.2275,
+    0.3052
+   ]
+  },
+  "upright_phone": {
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "previewRoomPx": [
+    336.0,
+    420.0,
+    504.0,
+    345.0
+   ],
+   "canvasPx": [
+    337.0185,
+    420.0,
+    501.963,
+    345.0
+   ],
+   "canvasScale": 0.7968,
+   "cutScale": [
+    0.7171,
+    0.7968
+   ],
+   "tileRoomPx": [
+    156.0,
+    156.0
+   ],
+   "headPx": [
+    0.8168,
+    0.0,
+    154.3665,
+    156.0
+   ],
+   "headScale": 0.8168,
+   "headCutScale": [
+    0.7351,
+    0.8168
+   ],
+   "wholeCutScale": [
+    0.2232,
+    0.2994
+   ]
+  }
+ },
+ "sheet": {
+  "file": "../proof/Dusk Knight - The ten dyes of CO3 and CO4 on one canvas in the room over the plinth and the head on a tile beside the whole cut, the four windows, a working sheet not approved - 3214x5594.jpg",
+  "bytes": 2727184,
+  "sha256": "d7bc7c11ae8dd5d704007b9a7d969e8144ffecbf6fc968a46966a658832d2089",
+  "quality": 80
+ }
+}

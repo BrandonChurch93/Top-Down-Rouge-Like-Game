@@ -51,10 +51,12 @@ const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 0.9 });
 const HITS = 5;
 /** The lead's rule of the list: a fault a player would meet in the first ten minutes outranks every other row. */
 const FIRST_TEN_S = 600;
-/** The stored rides of level 1 of land 1 in the upright phone that the tree holds, by their names
- * (judged/README.md: `<level>-<rider>-seed-<seed>-<window>.json`). A ride named by hand stands only as long as the
- * tree keeps it: main's ninth took twelve stored rides out of judged/, among them the one this file named until
- * Dec 13, 2026 (the sheets' builder's word of 1:26 AM MT that day, on his join). */
+/** PICK (the painter's, rule 24, this test's own; no number of the game): WHICH STORED RIDES THIS FILE RIDES: every
+ * stored ride of level 1 of land 1 in the upright phone that the tree holds, read from judged/ by the names
+ * judged/README.md lists. No line of the plan nor of kit/ says which stored rides a body's test rides (silent). A
+ * ride named by hand stands only as long as the tree keeps it: main's ninth took twelve stored rides out of judged/,
+ * among them the one this file named until Dec 13, 2026 (the sheets' builder's word of 1:26 AM MT that day, on his
+ * join). UNDO: name the rides by hand here again, as this file did until that day. */
 const HELD = readdirSync('judged').filter((f) => /^la1-1-none-seed-\d+-phone-upright\.json$/.test(f)).sort().map((f) => `judged/${f}`);
 /** The rides this file rides: all of them. */
 const RIDES: string[] = HELD;

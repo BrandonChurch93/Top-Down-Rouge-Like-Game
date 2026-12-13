@@ -26,6 +26,10 @@ over the plinth and the box `look <name> picture` on a tile, in each window's ow
 src/ui/art-size.ts; said again in ../won-mount/stage.py `whole_of`). The record names for each dye the picture its tile
 asks of the layout (`art/cache/<id>.webp`): the name a binder would lay a cut under; this script lays none.
 
+PICK (the painter's, rule 24, this working sheet's script alone; no number of the game): the measure below and how many
+dyes a row of the sheet holds (`aRow` of dyes-sheet.json). game-plan/GAME-PLAN-systems.md l.516 says the Outfitter
+shows the owned dye; the plan is silent on how a dye's picture is measured or laid on a working sheet. UNDO: the four
+fields named below go from the record and `aRow` from the words; the cuts stand.
 HOW LARGE THE RIDER IS DRAWN is measured, since the Round pictures do not draw their figures at one size: the side of
 the square of a cut's seen pixels, as drawn in the room over the plinth (`seenSidePx`) and on a tile
 (`tileSeenSidePx`), and in each window the largest of those sides over the least (`seenSideSpread`,
@@ -185,7 +189,7 @@ def main():
                     f'a cut drawn at {sc[0]:.2f} to {sc[-1]:.2f} of its file; the rider drawn up to {w["seenSideSpread"]:.2f} times as large in one dye as in another. '
                     f'THE TILE\'S PICTURE {round(w["tileRoomPx"][0])}x{round(w["tileRoomPx"][1])} px: a cut drawn at {ts[0]:.2f} to {ts[-1]:.2f} of its file; the rider up to {w["tileSeenSideSpread"]:.2f} times as large in one dye as in another.')
             bands.append((text, pre, til))
-        per = words['aRow']
+        per = words['aRow']                                                                # PICK: see the head of this file
         W = max(max(sum(im.width for im in pre[k:k + per]) + M * (min(per, len(pre) - k) + 1) for k in range(0, len(pre), per)) for _, pre, _ in bands)
         whole = []
         for key in words['sheets']:
