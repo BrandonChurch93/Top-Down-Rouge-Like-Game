@@ -24,6 +24,7 @@
 // often his capped tint may begin in a second with Flashing reduced (the ruling of the bodies' flashes names "a
 // body"; whether it binds the knight is the lead's word, asked); any ride but the one named.
 // No number of the game is typed here.
+import { readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
@@ -50,6 +51,13 @@ const HITS = 5;
 const FIRST_TEN_S = 600;
 /** The stored ride of level 1 of land 1 in the upright phone (judged/README.md). */
 const RIDE = 'judged/la1-1-none-seed-20261202-phone-upright.json';
+/** The stored rides of level 1 of land 1 in the upright phone that the tree holds, by their names
+ * (judged/README.md: `<level>-<rider>-seed-<seed>-<window>.json`). A ride named by hand stands only as long as the
+ * tree keeps it: main's ninth took twelve stored rides out of judged/, the one named above among them (the sheets'
+ * builder's word of Dec 13, 2026, 1:26 AM MT, on his join). */
+const HELD = readdirSync('judged').filter((f) => /^la1-1-none-seed-\d+-phone-upright\.json$/.test(f)).sort().map((f) => `judged/${f}`);
+/** The rides this file rides. */
+const RIDES: string[] = [RIDE];
 const WINDOW_OF: Record<string, string> = { computer: 'wide', ipad: 'ipad', phone: 'phoneUpright' };
 
 /** The rules' safety after a hit that is not the lord's, in ticks, as the rules count it. */
@@ -168,6 +176,10 @@ describe('the knight under a pack, a hit on the tick every safety ends: the scen
 });
 
 describe('the knight\'s hits in the first ten minutes of a stored ride of level 1 of land 1: the rules\' own ride', () => {
+  it('rides every stored ride of level 1 of land 1 in the upright phone that the tree holds, at least one, and names none by hand', () => {
+    expect(HELD.length, 'judged/ holds a stored ride of level 1 of land 1 in the upright phone').toBeGreaterThan(0);
+    expect(RIDES, 'the rides ridden against the rides judged/ holds').toEqual(HELD);
+  });
   it('is hit; no hit lands before the safety of the one before has ended; after every hit the flash lies on the flash\'s steps and no more, and the outline on every tick of that hit\'s safety', () => {
     const { file, sim, inputsAt } = storedRide(RIDE);
     const win = windowPx(WINDOW_OF[file.capRow]!);
