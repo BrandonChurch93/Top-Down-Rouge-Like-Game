@@ -1,0 +1,34 @@
+{
+ "what": "the first picture passed in with the ward's take 5: take 4 with its faces flattened by script, a picture shown to the tool, not a picture of the game",
+ "row": "O1565, fault (10)",
+ "first": {
+  "file": "ward take 5 input take 4 faces flattened - 1254x1254.jpg",
+  "bytes": 412941,
+  "sha256": "ff9cdcd8417933a83b7ec6f511cb0a1eba7d33b69afb76e782ecbc49e82b7f50",
+  "px": [
+   1254,
+   1254
+  ],
+  "jpeg_quality": 95,
+  "made_of": "assets-src/floor-la1/original/ward_look_t4.png",
+  "its_sha256": "a633cbc36e95bae89932764caac5026ddb8b95ade7891950dbeeca2b2e5be845",
+  "its_mode_as_given": "RGB",
+  "by": "PIL.ImageFilter.MedianFilter(size=9) on the take as RGB, no other change",
+  "pillow": "13.0.0",
+  "mean_colour_of_the_take": [
+   194.4,
+   155.2,
+   117.7
+  ],
+  "mean_colour_of_the_flattened": [
+   195.3,
+   155.0,
+   117.5
+  ],
+  "mean_difference_of_a_px_of_255": 10.63
+ },
+ "picks": {
+  "1": "the median over 9 px of the take",
+  "2": "a JPEG of quality 95"
+ }
+}

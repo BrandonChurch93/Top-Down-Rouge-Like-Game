@@ -48,8 +48,17 @@ T0 = "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagsto
 # the plate is made a little larger than one px of the still (the share is written on the page), which softens it a little.
 # PICK 2 (mine, a working pick; undo: lay the two cuts back and make the sheet two pages): TODAY's two cuts at 100
 # percent are not on the page. With them the page weighed 3,228,803 B at its first run (Dec 13, 2026, 8:48 AM MT),
-# over the page-maker's limit (proof.py's LIMIT_B), and that run stopped there, nothing written under proof/. Both
-# cuts stand px for px on the ward's first sheet; the whole still of today stays on this page beside the laid view.
+# over the page-maker's limit (assets-src/walls-la1/proof.py l.33, LIMIT_B, held at proof35.py l.327 as p25.LIMIT_B),
+# and that run stopped there, nothing written under proof/. Both cuts stand px for px on the ward's first sheet; the
+# whole still of today stays on that page beside the laid view.
+# PICK 3 (mine, a working pick; undo: the blocks of PICK 2's page for every take): WHERE THE PICTURE A TAKE WAS MADE
+# FROM IS ITSELF A PLATE (its record's the_look names kind "the ward alone"), the plate before is laid by the same
+# lines and the page shows BOTH laid: the whole still of each, and each px twice of each side by side at the same rows
+# and columns. The ring's middle at 100 percent is shown of the take alone: the plate before's stands on its own sheet.
+# To hold the page-maker's limit, TODAY's whole still, the cut at the ring's line and the plate before as the tool
+# gave it are then left off as well: all three stand on the fifth sheet, and the ward's end at the ring's line is the
+# same round cut for every plate. Shown whole beside the take is the picture the tool was handed (the record's
+# "handed").
 
 
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -67,6 +76,7 @@ def build(n):
     look_raw = open(os.path.join(HERE, tr['the_look']['file']), 'rb').read()
     assert sha(look_raw) == tr['the_look']['sha256'], ('the look is not the file named', tr['the_look']['file'])
     look = Image.open(io.BytesIO(look_raw)).convert('RGB')
+    look_is_plate = tr['the_look'].get('kind') == 'the ward alone'                 # PICK 3
     prompt_raw = open(os.path.join(HERE, tr['prompt']), 'rb').read()
     assert sha(prompt_raw) == tr['the_prompts_sha256'], 'the prompt on disk is not the prompt the record names'
     irec = json.load(open(os.path.join(HERE, INPUT_RECORD)))
@@ -86,8 +96,9 @@ def build(n):
     box = irec['first']['box_of_the_view']
     assert irec['first']['the_view_px'] == list(today.size) and irec['first']['the_rings_middle_px'] == list(mid) and irec['first']['the_rings_radius_px'] == rad_px, 'the input record is of another still'
     side = (box[2] - box[0], box[3] - box[1]); share = (side[0] / plate.width, side[1] / plate.height)
-    big = plate.resize(side, Image.LANCZOS)
-    lay = Image.new('RGB', today.size); lay.paste(big, (box[0], box[1]))
+    def brought(p):
+        full = Image.new('RGB', today.size); full.paste(p.resize(side, Image.LANCZOS), (box[0], box[1])); return full
+    lay = brought(plate)
     mask = Image.new('L', today.size, 0); r_in = rad_px - INSIDE_PX
     ImageDraw.Draw(mask).ellipse((mid[0] - r_in, mid[1] - r_in, mid[0] + r_in, mid[1] + r_in), fill=255)
     m = np.asarray(mask) > 0
@@ -96,10 +107,18 @@ def build(n):
     ground = Image.composite(lay, today, mask)
     assert (np.asarray(ground)[~m] == np.asarray(today)[~m]).all(), "outside the ring's line the view is not the still's px"
     body, drawn = pw.bodies(today.size, px_l, mid)
-    view = ground.convert('RGBA'); view.alpha_composite(body); view = view.convert('RGB')
+    def under_bodies(g):
+        v = g.convert('RGBA'); v.alpha_composite(body); return v.convert('RGB')
+    view = under_bodies(ground)
     clear = np.asarray(body)[..., 3] == 0
     assert (np.asarray(view)[~m & clear] == np.asarray(today)[~m & clear]).all()
     assert (np.asarray(view)[m & clear] == np.asarray(lay)[m & clear]).all(), "inside the ring's line, clear of a body, the view is not the plate's px"
+    lay0 = view0 = None
+    if look_is_plate:                                                             # the plate before, laid by the same lines
+        assert look.size == plate.size, ('the plate before is of another size', look.size, plate.size)
+        lay0 = brought(look); view0 = under_bodies(Image.composite(lay0, today, mask))
+        assert (np.asarray(view0)[~m & clear] == np.asarray(today)[~m & clear]).all()
+        assert (np.asarray(view0)[m & clear] == np.asarray(lay0)[m & clear]).all(), "inside the ring's line, clear of a body, the view before is not the plate before's px"
     # the look's flags inside its ring, by proof_ward_take.py's own lines of the ring in a take's px
     kx, ky = look.width / side[0], look.height / side[1]; cx, cy = (mid[0] - box[0]) * kx, (mid[1] - box[1]) * ky
     ly, lx = np.mgrid[0:look.height, 0:look.width]; inside_look = np.hypot((lx - cx) / kx, (ly - cy) / ky) < rad_px - pl.STAKES_PX
@@ -108,14 +127,19 @@ def build(n):
             'a_px_of_the_plate_is_this_many_px_of_the_still': [round(share[0], 4), round(share[1], 4)], 'laid_inside_the_rings_line_by_px': INSIDE_PX,
             'the_stills_px_a_L': round(px_l, 4), 'the_rings_radius_L': radius_l,
             'mean_colour_of_the_plate_inside_the_rings_line': mean(np.asarray(lay)[m].astype(np.int32)),
-            'mean_colour_of_the_look_inside_the_rings_line': mean(np.asarray(look).astype(np.int32)[inside_look]),
+            **({'mean_colour_of_the_plate_before_inside_the_rings_line': mean(np.asarray(lay0)[m].astype(np.int32)),
+                'mean_colour_of_the_whole_plate_before': mean(np.asarray(look).astype(np.int32).reshape(-1, 3))} if look_is_plate else
+               {'mean_colour_of_the_look_inside_the_rings_line': mean(np.asarray(look).astype(np.int32)[inside_look])}),
             'mean_colour_of_the_whole_plate': mean(np.asarray(plate).astype(np.int32).reshape(-1, 3)),
             'mean_colour_of_the_plates_four_corners_a_tenth_of_its_side_each': [mean(np.asarray(plate.crop(b)).astype(np.int32).reshape(-1, 3)) for b in (
                 (0, 0, plate.width // 10, plate.height // 10), (plate.width - plate.width // 10, 0, plate.width, plate.height // 10),
                 (0, plate.height - plate.height // 10, plate.width // 10, plate.height), (plate.width - plate.width // 10, plate.height - plate.height // 10, plate.width, plate.height))],
             'the_lords_keys_drawn': drawn, 'the_knights_key': pw.KNIGHT_KEY, 'the_bodies_stand_at_L_from_the_rings_middle': {'lord': list(pw.LORD_AT), 'knight': list(pw.KNIGHT_AT)}}
     whole = lambda im: im.resize((WHOLE_WIDE, round(im.height * WHOLE_WIDE / im.width)), Image.LANCZOS)
-    twice = view.crop(TWICE); twice = twice.resize((twice.width * 2, twice.height * 2), Image.NEAREST)
+    def px_twice(v, cut=TWICE):
+        c = v.crop(cut); return c.resize((c.width * 2, c.height * 2), Image.NEAREST)
+    twice = px_twice(view)
+    half = (TWICE[0], TWICE[1], TWICE[0] + WHOLE_WIDE // 2, TWICE[3])   # the left of the first sheet's cut, so that two stand side by side, each as wide as a whole still
     plan = open(os.path.join(ROOT, pw.PLAN), encoding='utf-8').read().split('\n')[pw.PLAN_LINE - 1]
     assert pw.PLAN_WORDS in plan, ('the plan has moved: its line of the arena is not where it was', pw.PLAN_LINE)
     arena = plan[plan.index('Sunlit'):plan.index(' Blue flags')] if 'Sunlit' in plan and ' Blue flags' in plan else plan
@@ -135,22 +159,39 @@ def build(n):
                f"a px of the plate becomes {round(share[0], 3)} px of the still, PICK 1 of the script) and laid inside the ring's line alone, {INSIDE_PX} px inside it, on proof_lord_ring.py's still WITH the ring "
                f"(the game's own painter, iPad, {round(px_l, 2)} px a L). The lord ({', '.join(drawn)}) and the knight ({pw.KNIGHT_KEY}) are the game's kept pictures, drawn by the rider's rigdraw.py at the first sheet's places. "
                "NO SHADOW of a body is drawn and the ward's end at the stakes is the ring's line itself: a round cut, not a painted edge. "
-               "TODAY's two cuts at 100 percent (the ring's middle, the ring's line) are NOT shown here: they stand px for px on the first sheet (PICK 2 of the script)."),
+               + (f"THE PLATE BEFORE ({tr['the_look']['label']}) is laid by the same lines and shown beside the take's, the whole still and each px twice (PICK 3 of the script). "
+                  "NOT shown here: the plate before's middle at 100 percent (it stands on the plate before's own sheet); TODAY's still, the cut at the ring's line and the plate before as the tool gave it (they stand on the fifth sheet); today's cuts at 100 percent (on the first sheet, PICK 2)." if look_is_plate else
+                  "TODAY's two cuts at 100 percent (the ring's middle, the ring's line) are NOT shown here: they stand px for px on the first sheet (PICK 2 of the script).")),
               ('MEASURED BY THIS SCRIPT', f"ASSERTED: the take, the pictures passed in, the look and the prompt are the files the record names; the still on disk is the still its record names and its ring is the settings' radius, locked; "
                "outside the ring's line every px of the view is the still's but under a body; inside it, clear of a body, every px is the plate's as brought to the square; the approved cut is the approved picture px for px. "
-               f"WRITTEN, NOT ASSERTED: the mean colour of the plate inside the ring's line is {made['mean_colour_of_the_plate_inside_the_rings_line']}; of the look inside its ring's line {made['mean_colour_of_the_look_inside_the_rings_line']}; "
+               f"WRITTEN, NOT ASSERTED: the mean colour of the plate inside the ring's line is {made['mean_colour_of_the_plate_inside_the_rings_line']}; "
+               + (f"of the plate before there {made['mean_colour_of_the_plate_before_inside_the_rings_line']}, of the whole plate before {made['mean_colour_of_the_whole_plate_before']}; " if look_is_plate else
+                  f"of the look inside its ring's line {made['mean_colour_of_the_look_inside_the_rings_line']}; ") +
                f"of the whole plate {made['mean_colour_of_the_whole_plate']}; of its four corners {made['mean_colour_of_the_plates_four_corners_a_tenth_of_its_side_each']}. "
                "NOT MEASURED: a flag's size; whether the plate's flags are the look's flags; whether a seam helps to judge a lane; whether a warning, a strike, a pickup or a number reads on these flags; "
                "the ward without the ring; other windows than the iPad; the closer view; how the game would lay it (no file of src moves before the look sample)."),
               ('TAKES', tr['takes']),
               ('SEEN ON THIS PAGE, AND MY PICKS', faults or 'NOT YET WRITTEN.')]
-    blocks = [("THE APPROVED PICTURE (key LA1), px untouched: the cut that was passed in", [[("Approved by Brandon: the bridge, the path of slabs to it and the meadow.", second, [])]]),
+    blocks_look = [("THE APPROVED PICTURE (key LA1), px untouched: the cut that was passed in", [[("Approved by Brandon: the bridge, the path of slabs to it and the meadow.", second, [])]]),
               (f"THE LOOK AND THE PLATE, each whole, {WHOLE_WIDE} px wide", [[(tr['the_look']['label'], whole(look), []), (f"The ward's take {n}: THE WARD ALONE, as the tool gave it. NOT APPROVED.", whole(plate), [])]]),
               (f"THE WHOLE STILL, each px of {WHOLE_WIDE} one of {today.width}",
                [[("TODAY: one lord's locked ring as the game draws it.", whole(today), []), (f"TAKE {n} LAID BY SCRIPT inside the ring's line, the game's own lord and knight over it.", whole(view), [])]]),
               ("100 PERCENT, THE MIDDLE OF THE RING", [[(f"TAKE {n} LAID BY SCRIPT, the first sheet's rows and columns; the game's own kept bodies.", view.crop(CLOSE), [])]]),
               ("100 PERCENT, THE RING'S LINE AT ITS UPPER LEFT", [[(f"TAKE {n} LAID BY SCRIPT: the ward ends at the ring's line, a round cut.", view.crop(EDGE), [])]]),
               ("EACH PX TWICE: THE FLAGS AND THEIR SEAMS BETWEEN THE LORD AND THE KNIGHT", [[(f"TAKE {n} LAID BY SCRIPT.", twice, [])]])]
+    before = tr['the_look'].get('short') or 'THE PLATE BEFORE'
+    handed = tr.get('handed') or tr['the_look']                                    # the first picture passed in, where it is not the plate before itself
+    assert handed['file'] in [p['file'] for p in tr['passed_in']] and handed['sha256'] == sha(open(os.path.join(HERE, handed['file']), 'rb').read()), ('the picture handed is not one passed in', handed['file'])
+    handed_pic = Image.open(os.path.join(HERE, handed['file'])).convert('RGB')
+    blocks_plate = [("THE APPROVED PICTURE (key LA1), px untouched: the cut that was passed in", [[("Approved by Brandon: the bridge, the path of slabs to it and the meadow.", second, [])]]),
+                    (f"WHAT THE TOOL WAS HANDED AND WHAT IT GAVE, each whole, {WHOLE_WIDE} px wide", [[(handed['label'], whole(handed_pic), []), (f"The ward's take {n}: THE WARD ALONE, as the tool gave it. NOT APPROVED.", whole(plate), [])]]),
+                    (f"THE WHOLE STILL, each px of {WHOLE_WIDE} one of {today.width}: BOTH PLATES LAID BY SCRIPT",
+                     [[(f"{before} LAID BY SCRIPT inside the ring's line, the game's own lord and knight over it.", whole(view0), []),
+                       (f"TAKE {n} LAID BY SCRIPT inside the ring's line, the game's own lord and knight over it.", whole(view), [])]]) if look_is_plate else None,
+                    ("100 PERCENT, THE MIDDLE OF THE RING", [[(f"TAKE {n} LAID BY SCRIPT, the first sheet's rows and columns; the game's own kept bodies.", view.crop(CLOSE), [])]]),
+                    ("EACH PX TWICE: THE SAME FLAGS' PLACE BETWEEN THE LORD AND THE KNIGHT",
+                     [[(f"{before} LAID BY SCRIPT.", px_twice(view0, half), []), (f"TAKE {n} LAID BY SCRIPT, the same rows and columns.", px_twice(view, half), [])]]) if look_is_plate else None]
+    blocks = [b for b in blocks_plate if b] if look_is_plate else blocks_look
     name = f"{T}, {tr['name']}"
     title = f"{T}: {tr['title']}"
     numbers = {'sheet': T, 'row': 'O1565 (10)', 'tree': here, 'takes_made_for_this_sheet': 1, 'the_ward_takes_made': tr['the_ward_takes_made'],

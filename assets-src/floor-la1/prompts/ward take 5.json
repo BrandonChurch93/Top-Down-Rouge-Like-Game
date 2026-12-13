@@ -1,0 +1,46 @@
+{
+ "take": 5,
+ "kind": "the ward alone",
+ "what_this_is": "the record of the ward's take 5 (the ward alone, a plate of flags), written by me after the call; read by assets-src/floor-la1/proof_ward_plate.py",
+ "row": "O1565, fault (10)",
+ "file": "original/ward_look_t5.png",
+ "bytes": 2392762,
+ "sha256": "1139d7718a865bc3ed62410714ffaa6ee7a54419a4f63394b0b267921dadedeb",
+ "the_files_own_stamp": "Dec 13, 2026, 9:20:36 AM MT (by stat, read at 9:20:43 AM MT)",
+ "made": "Dec 13, 2026, 9:19 to 9:20 AM MT, by the workspace's picture tool, generate_image, model gpt_image_2_6_sunburst named in the call, 1:1 and an opaque ground asked, ONE call, ONE try, inside the lead's grant of 12 takes (fb105 (3): \"A take inside its twelve is your own pick with your deputys read (pr247) and needs no word of mine.\"), on K1's YES of 9:14:20 AM MT given through floor reader 2 (\"The tools call after it: YES, ONCE, on the standing bound of the picture tool as each time.\"); the prompt read whole by floor reader 2 as a draft (9:11:00 AM MT, three clashes named, turned by me) and as the second draft (9:14:40 AM MT, no line against), laid with the second draft's bytes; the sheet of take 4 had gone to the lead at 9:00 AM MT.",
+ "prompt": "prompts/prompt ward take 5.txt",
+ "the_prompts_sha256": "8c5aac0159eb1ff075adb80dd17d032cbe5677d3dc6b5ad4ca00992a832dcc2f",
+ "turned": "A NEW PROMPT AND A NEW FIRST PICTURE: the tool was not handed take 4 itself but take 4 with its faces flattened by script (assets-src/floor-la1/ward_take5_input.py: a median over 9 px of the take, no other change; its record is prompts/ward take 5 input.json), so that the small cells of take 4's faces were gone from what the tool saw while every flag and seam stood where it stands on take 4. Asked: the same flags in the same places; the face of each flag one plain matt stone; paler and greyer than take 4; no small cells; no sheen and no pale glow in the middle of a flag; moss in the joints alone; the paving alone to the four edges.",
+ "passed_in": [
+  {
+   "file": "prompts/ward take 5 input take 4 faces flattened - 1254x1254.jpg",
+   "sha256": "ff9cdcd8417933a83b7ec6f511cb0a1eba7d33b69afb76e782ecbc49e82b7f50",
+   "what": "the ward's take 4 with its faces flattened by script (a median over 9 px): a picture shown to the tool, not a picture of the game"
+  },
+  {
+   "file": "prompts/ward take 1 input approved bridge and path - 836x470.png",
+   "sha256": "c9f4183c918b2dc960d56116b5d7e5f1a467398f6a4d5062ac91cc5daa296fc2",
+   "what": "a cut of the approved picture, key LA1, its px untouched; as with takes 1 to 4"
+  }
+ ],
+ "handed": {
+  "file": "prompts/ward take 5 input take 4 faces flattened - 1254x1254.jpg",
+  "sha256": "ff9cdcd8417933a83b7ec6f511cb0a1eba7d33b69afb76e782ecbc49e82b7f50",
+  "label": "What the tool was handed first: take 4 with its faces flattened by script (a median over 9 px). Not a picture of the game. NOT APPROVED."
+ },
+ "the_look": {
+  "file": "original/ward_look_t4.png",
+  "sha256": "a633cbc36e95bae89932764caac5026ddb8b95ade7891950dbeeca2b2e5be845",
+  "kind": "the ward alone",
+  "short": "TAKE 4",
+  "label": "The ward's take 4 (the fifth sheet's), the plate before. NOT APPROVED."
+ },
+ "sheet": "sixth sheet",
+ "name": "the ward's take 5, the ward alone, laid by script inside the ring under the game's own lord and knight, beside take 4 and the approved picture",
+ "title": "THE WARD'S TAKE 5, THE WARD ALONE, LAID BY SCRIPT INSIDE THE RING UNDER THE GAME'S OWN LORD AND KNIGHT, beside take 4 and the approved picture",
+ "what": "Take 4 was the first plate: the ward alone, laid by script inside the ring under the game's own bodies on the fifth sheet. Its first fault, by both eyes (floor reader 2's and mine), was the faces: crazed into small cells, a skin of small scales under both bodies at 100 percent and cobble cells at each px twice, with a pale sheen in the middle of each large flag. The words of take 4's prompt had not turned the cells. For this take the cells were taken out of take 4 by script before the tool saw it, and the tool was asked for the same flags with plain matt faces. This sheet lays BOTH plates, take 4 and take 5, by the same lines inside the same locked ring under the same kept lord and knight, side by side. Judged by me; floor reader 2 opens the take whole before the run.",
+ "takes": "The ward: 5 made (take 1 on the second sheet, take 2 on the third, take 3 on the fourth, take 4 on the fifth, this one), 5 kept as working looks, 0 approved (tripwire 12 a piece).",
+ "the_ward_takes_made": 5,
+ "faults": "ward-take5-sheet-faults.txt",
+ "sheets_record": "ward-take5-sheet.json"
+}

@@ -1,0 +1,180 @@
+{
+ "sheet": "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones, sixth sheet",
+ "row": "O1565 (10)",
+ "tree": "5657b201b341d3c098184794d897ceda3c2b5b58",
+ "takes_made_for_this_sheet": 1,
+ "the_ward_takes_made": 5,
+ "the_plan": {
+  "file": "game-plan/ENEMIES-lords.md",
+  "line": 53,
+  "the_arena": "Sunlit ward inside the broken gate. Flagstone seams help judge lanes; grass and whole pieces of rubble stay beyond the rim. No hidden spikes under grass."
+ },
+ "the_take": {
+  "take": 5,
+  "kind": "the ward alone",
+  "file": "assets-src/floor-la1/original/ward_look_t5.png",
+  "bytes": 2392762,
+  "sha256": "1139d7718a865bc3ed62410714ffaa6ee7a54419a4f63394b0b267921dadedeb",
+  "px": [
+   1254,
+   1254
+  ],
+  "mode": "RGB",
+  "made": "Dec 13, 2026, 9:19 to 9:20 AM MT, by the workspace's picture tool, generate_image, model gpt_image_2_6_sunburst named in the call, 1:1 and an opaque ground asked, ONE call, ONE try, inside the lead's grant of 12 takes (fb105 (3): \"A take inside its twelve is your own pick with your deputys read (pr247) and needs no word of mine.\"), on K1's YES of 9:14:20 AM MT given through floor reader 2 (\"The tools call after it: YES, ONCE, on the standing bound of the picture tool as each time.\"); the prompt read whole by floor reader 2 as a draft (9:11:00 AM MT, three clashes named, turned by me) and as the second draft (9:14:40 AM MT, no line against), laid with the second draft's bytes; the sheet of take 4 had gone to the lead at 9:00 AM MT.",
+  "prompt": "assets-src/floor-la1/prompts/prompt ward take 5.txt",
+  "the_prompts_sha256": "8c5aac0159eb1ff075adb80dd17d032cbe5677d3dc6b5ad4ca00992a832dcc2f",
+  "record": "assets-src/floor-la1/prompts/ward take 5.json"
+ },
+ "the_look": {
+  "file": "original/ward_look_t4.png",
+  "sha256": "a633cbc36e95bae89932764caac5026ddb8b95ade7891950dbeeca2b2e5be845",
+  "kind": "the ward alone",
+  "short": "TAKE 4",
+  "label": "The ward's take 4 (the fifth sheet's), the plate before. NOT APPROVED."
+ },
+ "the_still": {
+  "record": "assets-src/floor-la1/proof/lord-ring-sheet.json",
+  "file": "Dusk Knight - Working - one lords locked ring without and with the ring - the whole still WITH the ring - 2048x1536.jpg",
+  "bytes": 1769807,
+  "window": "ipad",
+  "size": [
+   2048,
+   1536
+  ]
+ },
+ "the_approved_picture": {
+  "file": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
+  "sha256": "cf5179cb4859f71e782269ed8f6b6c1e0a7bbea61c0ea6743a26c254bc3f98a0",
+  "cut": [
+   836,
+   0,
+   1672,
+   470
+  ]
+ },
+ "made": {
+  "the_plates_px": [
+   1254,
+   1254
+  ],
+  "the_plates_mode_as_given": "RGB",
+  "brought_to_px": [
+   1400,
+   1400
+  ],
+  "the_square_of_the_still": [
+   324,
+   136,
+   1724,
+   1536
+  ],
+  "a_px_of_the_plate_is_this_many_px_of_the_still": [
+   1.1164,
+   1.1164
+  ],
+  "laid_inside_the_rings_line_by_px": 3,
+  "the_stills_px_a_L": 78.8276,
+  "the_rings_radius_L": 8,
+  "mean_colour_of_the_plate_inside_the_rings_line": [
+   198.2,
+   163.6,
+   131.6
+  ],
+  "mean_colour_of_the_plate_before_inside_the_rings_line": [
+   196.2,
+   156.7,
+   119.4
+  ],
+  "mean_colour_of_the_whole_plate_before": [
+   194.4,
+   155.2,
+   117.7
+  ],
+  "mean_colour_of_the_whole_plate": [
+   197.6,
+   163.2,
+   130.6
+  ],
+  "mean_colour_of_the_plates_four_corners_a_tenth_of_its_side_each": [
+   [
+    198.1,
+    162.8,
+    130.8
+   ],
+   [
+    194.4,
+    160.4,
+    126.3
+   ],
+   [
+    196.4,
+    161.7,
+    129.9
+   ],
+   [
+    197.0,
+    162.6,
+    130.9
+   ]
+  ],
+  "the_lords_keys_drawn": [
+   "p1-guard-1",
+   "edge-p1-guard-1"
+  ],
+  "the_knights_key": "gallop-2",
+  "the_bodies_stand_at_L_from_the_rings_middle": {
+   "lord": [
+    0.0,
+    -2.6
+   ],
+   "knight": [
+    -2.6,
+    0.6
+   ]
+  }
+ },
+ "picks": {
+  "from": "assets-src/floor-la1/proof_ward.py",
+  "CLOSE": [
+   365,
+   600,
+   1683,
+   1140
+  ],
+  "EDGE": [
+   430,
+   395,
+   1082,
+   705
+  ],
+  "TWICE": [
+   700,
+   830,
+   1359,
+   1030
+  ],
+  "INSIDE_PX": 3,
+  "WHOLE_WIDE": 652,
+  "LORD_AT": [
+   0.0,
+   -2.6
+  ],
+  "LORD_KEY": "p1-guard-1",
+  "KNIGHT_AT": [
+   -2.6,
+   0.6
+  ],
+  "KNIGHT_KEY": "gallop-2"
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones, sixth sheet, the ward's take 5, the ward alone, laid by script inside the ring under the game's own lord and knight, beside take 4 and the approved picture - 1374x5573.jpg",
+   "bytes": 2578880,
+   "quality": 92,
+   "size": [
+    1374,
+    5573
+   ]
+  }
+ ]
+}
