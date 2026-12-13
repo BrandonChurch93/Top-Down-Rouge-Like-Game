@@ -1,5 +1,69 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 13, 7:02 AM MT: rev 320 frozen 6:40 AM, its store built, its page not yet made; rows O3640 to O3657 set aside; pr303, gp244, scene242, cap103, idle71, mp241 ledgered; picks 2613 to 2620; lots BKK to BLE dealt
+
+Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; no file of the game was touched; src/data/MANIFEST.json was not moved. Main is named by its full sha, 48c727d8190b75617725200e34f229c76987478a, as my ls-remote of 6:40 AM read it.
+
+### MEASURED by me in this stretch
+
+- The store of rev 320 (frozen at 6:40 AM): 3,629 rows, 1,502 open, 2,127 closed; 17 new rows (O3623 to O3639); no close; 17 wait cells written anew; one open row moved to another column (O2926); two owner cells set (O3434, O2926); no line unplaced. By my script, exit 0. The page is not made yet and nothing of rev 320 is pushed.
+- Each cell written anew was read against my ledger line of the lead mail it names before the store was built; three wordings of mine that no line held were taken out (on O1478, O2902, O2121).
+- The files sent with picks 2615 to 2620 are counted by script on the store of rev 319 (a576a7d0) and by wc; the md5 of every sheet I hold is the md5 its mail gave.
+- My store holds the commit of main 48c727d8 and not the file tests/lands/la4/sandkhan-outriders.test.ts: a failed check, not a no; the read was asked of floor reader 1 and came (and the lead read the same in mp241).
+- Each new row was numbered only after the store, the whole ledger and the reserved files were read by script under its words.
+
+### The lead's words of this stretch and what I do by them
+
+- pr303: the enemies builder's row of pb131 (3), O3613, takes his line, at rev 321.
+- gp244: two rows for the giants painter, O3647 and O3648, the second a comment alone.
+- scene242: O2121 takes the two names of the optional field lines, at rev 321.
+- cap103: a still that says phone is the phone's picture only where its window was opened by points at the device's own scale. The capture builder's sweep by reads came at 6:58 AM: rows O3653 (the note row of the hand that does not come to rest, what moves UNKNOWN), O3655 (tools/review.mjs), O3656 and O3657 (measures, checks and dev scripts whose case is not judged yet: first a reading).
+- idle71: the id the weapons builder asked was O3630. I had given it at 6:40 AM by a low mail to a seat at rest; sent again HIGH. Floor reader 6 takes BFT from floor reader 2 and BIY from floor reader 9; my pick 2615 stands behind them.
+- mp241: O2379: the lead measured the cure's head f74fc1d0 an ancestor of main and the test a plain one; floor reader 1's book holds one ride of the file on 48c727d8 with both tests passed. The row is read for a close at rev 321.
+
+### MY PICKS of this stretch that reach a row (each with its reason)
+
+- O3445 is lent to the capture builder under pr289 (4)(i) on the third screens helper's yes by path (one path, a new test file of his own, on main 48c727d8): the capture builder asked a row and floor reader 8's BJV read this one as the one fit to lend.
+- The lords builder's ledger of teeth on frame.ts is four rows (O3642 to O3645), by the kind of rule line and the six tests never red, so that each can close alone.
+- The weapons helper's note row O3646 is not owed: he asked a note row and no line of his says a cure is owed.
+- The second screens helper's two findings are rows of his own (O3651, O3652), no mark: by his own reading neither meets a player in the first ten minutes.
+- O3656 and O3657 stand under no owner named: the paths are of several seats and I have not read whose each is; not guessed.
+- No row closes at rev 320 though floor reader 7's BKB reads O3148 and O3339 as fit: I close on no sheet before the row is read whole against the close; that reading is dealt (LOT BLA).
+
+### MY FAULTS of this stretch
+
+- No letter copy was kept of my pick 2611 (the second of its kind after my mail of 9:38 PM, Dec 12); when its seat asked, it was sent again from the ledger line. From pick 2613 on every mail of mine is sent from a file kept in /tmp/o/out.
+- pr303, gp244, scene242, cap103, idle71 and mp241 are ledgered as my shortening; no letter copy of them was made.
+- A low mail to a seat at rest (the weapons builder, 6:40 AM), against idle50.
+- The arrow of my ledger line of the lead's sa153 named O2926, whose matter that mail does not hold (floor reader 7's BKC); said in the row's cell at rev 320.
+- Rev 320 froze at 6:40 AM and is not pushed at this record: the mails of the asking seats were ledgered and dealt first.
+
+### Seats and their next three (kp80)
+
+- Floor reader 1: BJA, BJB, BJC. Floor reader 3: BKW, BKX, BKY. Floor reader 4: BLC, BLD, BLE. Floor reader 5: BKQ, BKR, BKS, behind his passes. Floor reader 6: BFT, BIY, then BKN, BKO, BKP. Floor reader 7: BLA, BKZ, BLB. Floor reader 8: BKT, BKU, BKV. Floor reader 9: passes (BIW and BIX are in). Floor reader 10: BIZ parts 4 to 7. The sample mapper: BKG (BKE, BKF are in).
+- The capture builder: O3125 lot A on K1's line, O3077's one line, O3445 lent. The weapons builder: O3630. The apps builder: the door's head, O3640 its named gap. The lords builder: O3642 to O3645. The second screens helper: O3561, O3615, then O3651. The contract builder: O3597, built local, with floor reader 9.
+
+### NOT DONE
+
+- Rev 320: the page, the cut, the commit, the push and the hand-in.
+- Rev 321: rows O3640 to O3657; the lead's mails since 6:40 AM; the heads handed in since (the knight painter's aaf20ea4, the capture builder's e6bc7456, the weapons helper's 9fcd8890); the closes that LOT BLA and LOT BKZ will name; the mend of the cells that the readers' lots name.
+- O1708, my own row, is not read whole.
+
+### My picks and what I sent, as the ledger holds them (each pick with its reason; the plan line where one stands)
+
+- KEEPER, Dec 13 (clock read 6:42 AM MT in this call, before the mails that name it): ROWS SET ASIDE after the freeze of rev 320 (reserved320.txt; they enter at rev 321 unless the build has not begun on them): O3640 (the apps builder's NAMED GAP by sa153 (5)), O3641 (the elites builder's F9), O3642, O3643, O3644 (the lords' frame, rows without teeth, one row a part, MY PICK of the count: his own parting; reason: a row a line would lay rows by the tens for one file and one owner, and one row whole would hide which part is cured), O3645 (the six tests never red). The store was read under finality-clear and frame-sweep and the ledger under the words of each first. O3609's ask of the lords builder was ANSWERED at 6:03 AM (the line above of that hour): floor reader 5's line in BJJ that it is not yet answered does not stand. Next free row O3646.
+
+- KEEPER, Dec 13 (clock read 6:42 AM MT in a call before): SENT. HIGH to the apps builder: O3640. HIGH to the lords builder: O3642 to O3645, each his, reader floor reader 9, a failing test first, none cured inside the run; O3624 stays first of his reads. Low to floor reader 9 and to the elites builder (O3639, O3641). HIGH to floor reader 4: PICK 2613: LOT BKK (mend lines of floor reader 7's BKB), LOT BKL (of floor reader 8's BJW and floor reader 5's BJK), LOT BKM (of floor reader 3's BJH), the four sheets attached. Next pick 2614; next lot BKN.
+
+- KEEPER, Dec 13 (clock read 6:44 AM MT in a call before): O3646 set aside, a note row of the weapons helper's (the store and the ledger read under the names of the four changes first: nothing). Next free row O3647.
+
+- KEEPER, Dec 13 (clock read 6:48 AM MT in a call before): ROWS SET ASIDE (reserved320.txt, for rev 321) after the store and the ledger were read under their words: O3647 and O3648 (the giants painter's two by the lead's gp244: the painted ice over a giant or a boss; the comment over the bit stunned), O3649 and O3650 (the elites builder's F10 and F11). The lead's pr303: row O3613 takes his line at rev 321. The lead's scene242: row O2121 takes the two names at rev 321. Next free row O3651.
+
+- KEEPER, Dec 13 (clock read 6:48 AM MT in a call before): SENT. HIGH to the sample mapper: pick 2611's words again from this ledger's line (no letter copy of the mail kept: MY FAULT, the second of its kind today), with send/ROWS-marks-knight-open-319.txt for BKE. HIGH to the capture builder, PICK 2614, his next three: (1) lot A of his row O3125, the line asked of K1 by him; (2) row O3077's one line; (3) row O3445 LENT, not his before the third screens helper's YES BY PATH names the head. HIGH to the third screens helper: the ask of that yes, one line owed to me and the capture builder. Low to the giants painter (O3647, O3648) and the elites builder (O3649, O3650; his ten finds by row). Next pick 2615; next lot BKN.
+
+- KEEPER, Dec 13 (clock read 6:54 AM MT in a call before): SENT, each from a file of /tmp/o/out named m01 to m10 with _0654d13 (letter copies kept). (1) THE WEAPONS BUILDER, HIGH, by the lead's idle71: the id he asked is O3630 (O3631 beside it); MY FAULT: given at 6:40 AM by a low mail to a seat at rest; no line to the lead of its own (nothing holds the id; said in the hand-in of rev 320). (2) G2, low: his two findings are O3651 and O3652, set aside for rev 321, no mark. (3) THE CAPTURE BUILDER, HIGH: O3445 LENT on G3's yes by path of 6:51 AM, on main 48c727d8, the row whole attached, with G3's bounds; cap103 (2) first. (4) PICK 2615 (floor reader 6, behind BFT and BIY, as BJF against REV 11): LOT BKN the floors builder's, the giants painter's and the riders builder's 96; LOT BKO the rider-field builder's, the scaffold builder's and the data builder's 83; LOT BKP the core math builder's, the capture builder's, K1's and the contract builder's 95. (5) PICK 2616 (floor reader 5, texts alone): LOT BKQ the 13 rows set aside for rev 321 against the lines they name; LOT BKR the ten rows of his BJL against my ancestry file; LOT BKS O3400, O1870, O2437, O2911 whole. (6) PICK 2617 (floor reader 8, lending readings, rows whose cell reads nothing): LOT BKT the effects painter's and the enemies builder's 29; LOT BKU the rider-field builder's, the giants painter's and the data builder's 34; LOT BKV the contract builder's, the lords builder's, the scaffold builder's, the floors builder's and K1's 34. (7) PICK 2618 (floor reader 3, as BHF on 02dfdff0): LOT BKW the elites builder's, the lords builder's and the tools builder's 58; LOT BKX the rider-field builder's and the contract builder's 52; LOT BKY K1's and the floors builder's 57. (8) PICK 2619 (floor reader 7): LOT BKZ 30 close candidates in BKB's form; LOT BLA O3148, O3339, O1129, O3320 whole, first; LOT BLB 19 rows named since the freeze of rev 320, cells PROPOSED. (9) PICK 2620 (floor reader 4, mend lines): LOT BLC BJX and BJL; LOT BLD BJI and BKD; LOT BLE BKH, BKI, BKJ; the line he asked: BKK, BKL, BKM and BKA held and ledgered, md5 as his mails gave. (10) FLOOR READER 1, low: ONE READ asked, the named line of tests/lands/la4/sandkhan-outriders.test.ts in the tree of 48c727d8 (row O2379, floor reader 8's find; my store holds the commit and not the file: a failed check). Counts by script on the store of rev 319. Next pick 2621. Next lot BLF. Next free row O3653.
+
+
 ## Dec 13, 6:40 AM MT: rows O3630 to O3639 set aside; lb240r, lb240s, cm261, pr302, bod249a, sb109, idle66 ledgered; picks 2609 to 2612; lots BJY to BKJ dealt; rev 320 not yet frozen
 
 Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; no file of the game was touched; src/data/MANIFEST.json not moved. Where the word main stands with no sha it names 48c727d8190b75617725200e34f229c76987478a, as the lead measured it at the source at 6:30 AM (his sb109, STATED); my own last reading of it by ls-remote was at 6:26 AM.
