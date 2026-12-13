@@ -1,5 +1,51 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 13, 3:06 AM MT: picks 2429 to 2466, rows O3567 to O3574 set aside, the lead's pr270, pr272, pr273, fb101, idle37, idle38, rf126; lots BAR to BAZ and BBA to BBJ dealt; the sheets AZO, AZS, AZZ, BAB, BAE, BAG, BAK, BAN, BAS, BAT, BAU, BAX, BAY taken into the ledger; rev 316 NOT YET PUSHED
+
+Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; no file of the game was touched; src/data/MANIFEST.json is not moved. The word main with no sha beside it names nothing: main is 48c727d8190b75617725200e34f229c76987478a (the ninth landing, the lead's lb239, read by my `git ls-remote origin` at 12:30 AM MT, Dec 13); the old main is 02dfdff035c829feb1a1b9021385ca3a125d15e6.
+
+### MEASURED by me in this stretch
+
+- The store of rev 316 as it stands now, by script (made after floor reader 10's mail of 3:03 AM MT): 3,556 rows, 1,457 open, 2,099 closed; open by column: nothing 522, the lead 345, another owner 219, not owed 135, Brandon 130, the phase 106; sixteen closes; the mark of the first ten minutes on 78 open rows (60 by a line that says so, 18 by my reading). It is on no page yet.
+
+### The closes of rev 316 as they stand now (sixteen)
+
+- O3409, O3448, O3529, O3552 (they enter closed, each by the lead's word); O748, O1220, O577, O2332, O728 (the lead's word by its tag); O732, O695, O925, O783, O2923 (lines that were run on 02dfdff035c829feb1a1b9021385ca3a125d15e6; since then floor reader 1's LOT AWV and LOT AZZ rode files of each on 48c727d8190b75617725200e34f229c76987478a, said on each close with the files I do not find in either sheet); O2181 (a line run on 48c727d8190b75617725200e34f229c76987478a); O3316 (the lead's pr270 (a)).
+- O3012 IS TAKEN OUT OF THE CLOSES (pick 2464): its matter is the tests of tests/lands/la5 at a turned disk; floor reader 10 rode boss-cards-ride-1 so on 02dfdff035c829feb1a1b9021385ca3a125d15e6 at 2:58:44 AM MT, Dec 13: exit 1, 2 failed of 61. The fact is not as I took it; the row stays open.
+- O384 is not closed: the kit builder's ride of 2:58 AM (35 of 35, exit 0) is on b61cf833b167e8bccc732865a76c480348d9c595, a tree over 48c727d8190b75617725200e34f229c76987478a and not main's own; asked of the lead in the hand-in, my pick: it closes at rev 317 on that ride.
+- THE CLOSES NAMED IN MY NOTES OF THE ROUND AND NOT MADE (pick 2457): the rows of floor reader 7's LOT AXL whose last field is `no` rest on rides of 02dfdff035c829feb1a1b9021385ca3a125d15e6; floor reader 4's LOT BAY (3:05 AM) sets them against floor reader 1's rides on 48c727d8190b75617725200e34f229c76987478a: EVERY tied file ridden 18, SOME 15, NONE 37. They are read for a close at rev 317.
+
+### Errors of mine, set right
+- My mail to floor reader 4 called the rows of ROWS-bodies-open-316.txt whole; the WHAT cell was cut at 600 letters and twelve wait cells at 900 (his LOT BAX says so). The files I sent since (ROWS-BAG-60-whole-316.txt) are cut nowhere.
+- My close of O925 said NOT RIDDEN on 48c727d8190b75617725200e34f229c76987478a; floor reader 1's LOT AWV had ridden its four files there at 2:09 AM. Said on the close.
+- I wrote a close of O3012 on two green files while the row's own matter, the turned disk, stood NOT RIDDEN; the ride came red. Taken out before the push.
+- REV 316 IS OVERDUE: the mails of the hour took the time.
+
+### Seats that said they held no workable row, and what each got (the lead's idle37, idle38)
+- Floor reader 4: LOTS BAX, BAY, BAZ. The cards builder: the sheet of his tests never shown red, the teeth of the first, row O3255. Floor reader 3: BAU, BAV, BAW. The sample mapper: LOT BBA, the 60 rows of BAG whole. Floor reader 7: BBB, BBC, BBD. Floor reader 1: BBE, BBF, BBG. Floor reader 6: BBH, BBI, BBJ. The weapons builder: row O3573, his seventeen guards.
+
+### Rows set aside in this stretch (each read against the ledger of the round and my reserved file first; none is on a page yet)
+
+- O3574 | reserved Dec 13 (rf126 of 2:58 AM MT), FOR REV 317 | B rider_field_builder | WHERE A BREAKABLE IS LAID AGAINST THE KNIGHT'S RIDE: a row for a LATER round by the lead's rf126 (2) to (4), his words whole in the ledger line lead_0258d13_rf126: (a) MEASURE FIRST, no cure; (b) his offers in words, at most three, each a MOVER, none built before the lead's word; (c) then the failing test first; one line each for rf125 (6)(b) and (6)(a). | lead_0258d13_rf126
+
+### NOT DONE
+- Rev 316 itself (the store stands; its telling and its page are being made). At rev 317: every sheet since 2:12 AM, the owners' sortings, the PICK-mark sheets, the rows O3567 to O3574. Floor reader 5's next reading lot and floor reader 8's twelve rows whole are not yet sent.
+
+### My picks and what I sent, as the ledger holds them (each pick with its reason; the plan line where one stands)
+
+- SENT 2:42 AM (clock read 2:42 AM in the call of the push): HIGH to the scene builder (my fault said; the draft stands under O3480; +ROWS-scene-other-open-316.txt, his 51 other open rows; picks 2424, 2425); HIGH to fr9 (LOTS BAO the rider and field builder's 26, BAP the data builder's 27, BAQ the elites builder's 20 and the tools builder's 18 with the red of d831a0b1; the forge-art plate asked; +three row files); HIGH to the capture builder (+ROWS-capture-open-316.txt, his 25; his own sorting, the first workable his next, O3401 before the others for its mark; the PICK marks of src/capture and tools/playproof); low to G2 (ROW O3566 whole; pick 2404).
+
+- KEEPER 2:48 AM, Dec 13 (clock read 2:48 AM in a call before): PICK 2436 (fr7, who holds no row: LOT BAR: his measuring file for row O3566, the lock line in the land tip on a new save's World Map, as a text to G2, whose row it is, and to K1 for its ride; LOT BAS: a third reading, kit/addenda first, of the five rows where the sample mapper's BAH stands against fr8's AYU: O2457, O2745, O2746, O2880, O2814, both sheets sent whole; LOT BAT: the boss builder's sheet 3, the files not shown red, set against the rows of the list that name them, sheet sent whole; AZJ stays his when the sha of rev 316 comes). PICK 2437 (the capture builder's sorting taken, laid at rev 317: none of his 25 is workable on his seat; his next is the PICK marks he reads now: no row dealt). PICK 2438 (pr272: O3560 way (A), the lead's working pick: laid on the row at rev 317; rev 316 holds the row as set aside).
+
+- SENT 2:48 AM (clock read 2:48 AM in a call before): HIGH to fr7 (pick 2436: BAR, BAS, BAT; +x LOT-BAH-sample.md, LOT-AYU-fr8.md, BOSS-sheet-3-not-shown-red.md).
+
+- SENT 2:49 AM (clock read 2:49 AM in a call before): HIGH to G2: PICK 2440 (YES BY PATH for parts/SCREENS.md made anew by its own tool, committed alone in his head for O3467, as pick 811; PARTS.json untouched; layout-names files: owner UNKNOWN in my files, my reading the apps builder's by folder, ask him direct).
+
+- SENT 2:50 AM (clock read 2:50 AM in a call before): HIGH to the scaffold builder (pick 2442: O3571's failing test as a text; the draft of the mend of his marks; a sheet of tests/app/save never shown red); HIGH to the capture builder (pick 2443: no workable row; three readings of his own folder; O3570).
+
+- SENT 2:51 AM (clock read 2:51 AM in a call before): HIGH to the contract builder (pick 2447: the marks of src/sim/contract as O3572; never-shown-red of tests/sim/contract; his own sorting; the greens' list asked as a file for O3573).
+
+
 ## Dec 13, 2:42 AM MT: picks 2357 to 2428, rows O3560 to O3566 set aside, the lead's pr260, pr261, g2s197, idle33, pr263, idle34, pr264, wb127, pr265, idle35, pr266, pr268; lots AZZ, BAA to BAN dealt; the sheets AZT, AZU, AZV, AZK, AZL, AXX, AYU, AZW, AZX, AZY, AZQ (a) and (b), BAA and five owners' own sortings taken; REV 316 STILL NOT PUSHED
 
 Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; no file of the game was touched; src/data/MANIFEST.json is not moved. The word main with no sha beside it names nothing here: the ninth is 48c727d8190b75617725200e34f229c76987478a (the lead's lb239), the eighth 02dfdff035c829feb1a1b9021385ca3a125d15e6.
