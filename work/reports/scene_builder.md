@@ -5,6 +5,75 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+
+## MAIN e6621f0f (THE SEVENTH) JOINED INTO O1371'S PULSE LINE (the lead's sc82; written Friday Dec 11, 2026, 10:38 PM MT)
+
+- WHAT: one merge of main e6621f0fdf6f2c4562263d43346b18fddb1ead77 into a new line cut at ebefb26a5b5e4f1ede0b6bd5d420e0f3257c357c (agent/scene-lane-chevron-pulse, which stays as named; it holds agent/scene-lane-chevron 4f7a3ba4). No rebase, no force. Nothing fetched for it: every id of the draw inside my 122 lines was held.
+- MEASURED before the merge: one base, c8fa7029d88c70e47457b27133c6221084672c38; 6 commits on mine not on main, 282 on main not on mine; merge-tree named ONE clash, this file.
+- THE CLASH, settled by my hand: both sides' entries kept, newest on top (the two O1371 entries of 8:35 PM and 7:37 PM over main's entries of 1:26 PM and before). MEASURED: 0 lines of my side and 0 lines of main's side absent from the settled file.
+- src it moves against main: src/app/game.ts, src/ui/border-danger.ts, src/ui/lane-entry.ts; main moved none of the three since the base. src/app/game.ts is moved by O2577's join ea76da5f too: the two meet at the landing, not here.
+- MEASURED on the joined tree, each alone, niced: tests/app/lane-chevron-pulse.test.ts 18 of 18; tests/app/lane-chevron-kit-look-laid.test.ts 18 of 18; tests/app/lane-chevron-kit-look-on-page.test.ts 2 of 2; npx tsc --noEmit exit 0, 0 lines.
+- NOT RUN on the joined tree: every other test file, tests/world/kit/ui_kit.let_go.test.ts among them (red on this line alone until the kit's KIT 169 e96cdfc5 lies with it: the head lands only together with the kit's join, the lead's sc82); npm run build; the page; the pipeline, the packer, paint.
+- MANIFEST and the stored rides: not touched by this join's own hand; what main moved of them is main's.
+- PICK: this entry laid in the merge itself. Undo: revert the merge.
+
+## O1371, THE PULSE of the lane's entry chevrons (the lead's sc80, sc81; written Friday Dec 11, 2026, 8:35 PM MT, clock read)
+
+Branch lane-chevron-pulse over 4f7a3ba4 (agent/scene-lane-chevron, named, no further commit on it). RED 64cf19346ac32bae3d0ec59ef2f7aa49652b9811, CURE 3b6514f18e34b2d988b6c0575b818782063dca59.
+
+- STATED by the lead (sc80, 8:02 PM): one beat a second; the strength between full and about two thirds by a smooth curve, no change of size or place; Flashing reduced half that depth; Flashing off steady at full; read off the game's clock; tunable 0.8 to 1.2 s. (sc81, 8:21 PM): the three figures lie as named values in src/ui/lane-entry.ts; the strip is the marks painter's, I draw none; my table is taken.
+- STATED by the app's builder (8:10 PM): yes to one argument more in src/app/game.ts and to tests/app/lane-chevron-pulse.test.ts; no clock of the page; the figures not typed in the test.
+- BUILT: src/ui/lane-entry.ts CHEVRON_BEAT_S l.265, CHEVRON_LOW l.268, CHEVRON_LOW_REDUCED l.269, chevronPulse l.274, chevronStrength l.295, chevronsBeating l.314; src/ui/border-danger.ts dangerOnBorder l.88 (the word of Flashing handed last), l.93; src/app/game.ts l.1122 hands core.flashing().
+- MEASURED, each file alone, on my list of 122 lines (md5 ed67a0133a3ac766a8091c4f980ef6f4): the pulse file 10 failed, 8 passed on RED; 18 of 18 on CURE; 10 failed, 8 passed again with the cure off and the mended test. Ten more files exit 0: lane-chevron-kit-look-laid 18, lane-chevron-kit-look-on-page 2, flashing-word 3, gate-marks-meet 4, lane-chevron-ride 2, lord-marker-over-mark 18, small-bar-ride 6, tests/ui border-danger 12, boss-lane-chevron 16, chevron-at-marker 20. Type check alone: exit 0, 0 lines, on RED and on CURE.
+- NOT RUN: whole npm test, build, page check, the three files of tests/world/kit, any picture of the page, this head with the kit builder's KIT 169 (e96cdfc5483841e9215455f012741f1d62d5180f, STATED by him) under it.
+- MANIFEST, rides, pictures: not moved. The state is not written.
+
+THE BEAT, by the test's own reader (60 steps a beat; strength of full):
+
+| step | on | reduced | off |
+| --- | --- | --- | --- |
+| 0 | 1.0000 | 1.0000 | 1.0000 |
+| 5 | 0.9777 | 0.9888 | 1.0000 |
+| 10 | 0.9167 | 0.9583 | 1.0000 |
+| 15 | 0.8333 | 0.9167 | 1.0000 |
+| 20 | 0.7500 | 0.8750 | 1.0000 |
+| 25 | 0.6890 | 0.8445 | 1.0000 |
+| 30 | 0.6667 | 0.8333 | 1.0000 |
+| 35 | 0.6890 | 0.8445 | 1.0000 |
+| 40 | 0.7500 | 0.8750 | 1.0000 |
+| 45 | 0.8333 | 0.9167 | 1.0000 |
+| 50 | 0.9167 | 0.9583 | 1.0000 |
+| 55 | 0.9777 | 0.9888 | 1.0000 |
+| 60 | 1.0000 | 1.0000 | 1.0000 |
+
+PICKS, each with its undo:
+- The beat stands at the lead's one second, not tuned. Undo: CHEVRON_BEAT_S.
+- The curve is one whole cosine over the beat, full at the beat's first step, lowest at its middle (the lead: "a smooth curve"). Undo: chevronStrength.
+- The beat is counted from the clock's nought, not from a lane's telling: every chevron on the screen beats together. Undo: hand the lane's start.
+- The stand-in (no kit handed) beats as the kit's look does: the plan's word is of the chevrons, not of a picture. Undo: beat only after chevronsInKitLook.
+- No word handed, or a word that is neither on nor reduced: steady at full. Undo: hand no word.
+- The strength is the layout's own opacity on the chevron whole (src/ui/layouts.ts l.69), which the painter lays on a thing and all it holds.
+
+WHAT A PLAYER SEES: where a lord's lane comes in from off the screen, the chevron at the border fades to about two thirds and back once a second, in its place and size; with Flashing reduced, or under Reduce Motion, to about five sixths; with Flashing off it stands still. Under Pause, a hand or a chest the beat holds where it is. A working look, not approved.
+
+## O1371, A LENT ROW: the page lays a lane's entry chevron as the kit's picture (written Friday Dec 11, 2026, 7:37 PM MT, clock read)
+
+Lent by the app's builder (the lead's sa110), the keeper's CURE LOT O1371. One head over main c8fa7029: RED 6f09b0e0, CURE 9adbc2de.
+
+- MEASURED on c8fa7029: the look's reader `chevronsInKitLook` (src/ui/lane-entry.ts) had no caller; the page laid the stand-in, a dark plate with a pale arrow.
+- THE CURE: `dangerOnBorder` (src/ui/border-danger.ts) takes the kit's rows as a seventh thing handed and lays each entry chevron through the reader; the page's one call (src/app/game.ts) hands `kit.register.parts`. The row's name stands in src/ui/lane-entry.ts, `CHEVRON_KIT_ROW`.
+- MEASURED, each file alone: the two new files of tests/app 18 of 18 and 2 of 2 (on RED: 10 failed, 8 passed; 1 failed, 1 passed); seven more files that name what moved, 78 tests, all passed; tsc exit 0.
+- ONE RED THAT IS THE CURE'S: tests/world/kit/ui_kit.let_go.test.ts, no file under src names a row let go. The kit's builder takes the row off his list in a child on his own line (STATED by him, 7:01 PM MT); the two land together.
+- NOT RUN: the whole npm test, the build, the page check, the page in a browser.
+- PICKS: (1) the name in lane-entry.ts, so the page hands the rows alone; undo: hand the name. (2) no rows handed: the stand-in as it stood; every older caller holds. (3) the kit's look in the field as on the boss's screen (BALANCE-feel.md l.127, "Always on"); undo: lay the field's chevrons unpassed.
+- OPEN, the lead's: THE PULSE. BALANCE-feel.md l.127 says pulsing and names no rate, no depth, no curve; no setting holds one. Not built.
+- A working look, not approved (Partners guard); the look sample judges it.
+- WHAT A PLAYER SEES: where a lord's lane comes in from off the screen, the mark at the border is the kit's double chevron in the danger colour, pointing into the window, in the room the dark plate stood in; it does not pulse.
+
+Two words of LOT JD, laid here as owed (no build):
+- O491: my pick is that it is a look alone, for the look sample; undo: a ruling, then a failing test.
+- O533: my word to the keeper: the hole answers it (tests/scenes/level/holed.test.ts).
+
 ## O665: THE HELPERS' PAGE RIDE, A TOOL OF THE DEV PAGE; O333: A LOOK (rule 24 (6), the keeper's line of Dec 12, 12:24 AM; written Saturday Dec 12, 1:39 AM, 2026 MT)
 
 Main e6621f0fdf6f2c4562263d43346b18fddb1ead77 lies under this line. Local line helper-page-ride, cut from cbe54ddbf0751678757c345b7b48408b4444dd40 (agent/scene-helper-tell): RED 5574fc702657528e78ff32f85bad8bced52c76ec, CURE eba4aad46c756d950ddda10e7ddd01eafbdc9307, then this REPORT. Free 2402 MB at the writing.
