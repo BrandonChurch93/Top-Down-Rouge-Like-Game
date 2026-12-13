@@ -7,16 +7,26 @@
 // ledger and no other. NO script of package.json names a file of tests/app. The gate's own code names none: the
 // one page check its lists hold is the programs' guard, a file of tests/ui. The page's whole check
 // (tests/app/page-check.mjs) names others in its comments alone and starts none. No line of code of the walked
-// folders (the tests, the source, the pipeline, the tools, the riders) starts one. So every other check of the
-// folder is started by nothing in the tree: it rides by its owner's hand.
+// folders (the tests, the source, the pipeline, the tools, the riders) starts one by its name. So every other
+// check of the folder was started by nothing in the tree, and rode by its owner's hand alone.
 // WHAT THIS HOLDS: that answer, so that a check newly started by a tool, or one the ledger drops, is red here
-// until this file says so. WHO starts the checks that nothing starts, and WHEN, is a rule asked of the lead by
-// the keeper (his rev 323) and is not decided here: this file reddens on the day such a start lands, and is
-// then turned to hold the new answer (the two lists below).
+// until this file says so.
+// THE RULE SINCE (the lead's kp139, Dec 13, 2026, 12:50 PM MT, his pick, on the keeper's ask with his rev 323):
+// each check stays its owner's proof, and "SO THAT NONE IS DROPPED ... ONE STARTER, a script of package.json
+// that starts the checks of tests/app one after another, never two at once"; this file "turns, so that it asks
+// that every such file is started by the starter or by a tool it names". So it holds too: the starter
+// (tools/app-checks.mjs), asked for its list, names every check the folder holds, each once (it lists the
+// folder at its run: no list of names to go stale); and each check is started by the starter, the ledger's two
+// by the ledger besides. What the starter does with its list (one at a time, PASS, FAIL or NOT RUN, the three
+// counts) is held by tests/tools/app-checks.test.ts, and there too the one script of package.json that starts
+// it. This file asks NOTHING of package.json for the starter (the lead's tb236, 12:53 PM MT: "The failing test
+// asks nothing of package.json either way"); here the starter is started by its own name.
 // WHAT IT DOES NOT SEE: a start whose words stand on another line than the file's name (the reading goes line by
-// line); a path built at run time (a tool that lists the folder and runs what it finds); a file the clone has
-// not written out; a line of a comment; a run by hand. No name and no number of the game is typed: the paths
+// line); a path built at run time by any tool but the starter (a second tool that lists the folder and runs
+// what it finds); a file the clone has not written out; whether a check PASSES, which no test of this folder
+// rides (a browser and the built page: the first ride of the starter is the prober's, kp139 (3)); a line of a comment; a run by hand. No name and no number of the game is typed: the paths
 // are files of the tree and the ledger's own words.
+import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { PHASE2, ledgerCommands } from '../../tools/gate.mjs';
@@ -43,6 +53,10 @@ const SAID_TO_A_READER = [`${FOLDER}/review-plate-sheet.mjs > ${WHOLE}`];
 /** The gate's own code, and the two scripts of package.json that run the commands of the seams' ledger. */
 const GATE_CODE = ['tools/gate.mjs', 'tools/lib/gate2.mjs'];
 const RUN_THE_LEDGER = ['tools/gate.mjs', 'tools/seams.mjs'];
+/** THE STARTER (the lead's kp139 (2)): the tool, and the word that asks it for its list, one path a line in the
+ *  order it starts them, starting none. */
+const STARTER = 'tools/app-checks.mjs';
+const LIST_WORD = '--list';
 
 /** The starts of node:child_process, the word a command line starts a script by, and the running node's own path. */
 const STARTS = ['execFile', 'execFileSync', 'spawn', 'spawnSync', 'exec', 'execSync', 'fork'];
@@ -90,7 +104,7 @@ const checksOfTheTree = (): string[] =>
 const textOf = (file: string): string => readFileSync(at(file), 'utf8');
 const scriptsOfThePackage = (): Record<string, string> => (JSON.parse(textOf('package.json')) as { scripts?: Record<string, string> }).scripts ?? {};
 
-describe('the page checks of tests/app: which are started by a tool, and which by nothing', () => {
+describe('the page checks of tests/app: every one is started by the starter, and two by the seams\' ledger besides', () => {
   const checks = checksOfTheTree();
 
   it('the reading finds a start of a script in each form, and no line that only names, loads or copies it', () => {
@@ -145,6 +159,22 @@ describe('the page checks of tests/app: which are started by a tool, and which b
     for (const tool of RUN_THE_LEDGER) expect(scriptsHolding(scripts, [`${RUNNER} ${tool}`]).length, tool).toBeGreaterThan(0);
   });
 
+  it('the starter, asked for its list, names every check of the folder, each once: none is dropped', () => {
+    expect(existsSync(at(STARTER)), `${STARTER} is not in the tree`).toBe(true);
+    const asked = spawnSync(process.execPath, [at(STARTER), LIST_WORD], { cwd: at('.'), encoding: 'utf8' });
+    expect(asked.status, `${RUNNER} ${STARTER} ${LIST_WORD}: ${asked.stderr}`).toBe(0);
+    const listed = asked.stdout.split('\n').filter((line) => line.length > 0);
+    expect(new Set(listed).size).toBe(listed.length);
+    const dropped = checks.filter((check) => !listed.includes(check));
+    expect(dropped, `checks of ${FOLDER} the starter does not start:\n${dropped.join('\n')}`).toEqual([]);
+    // And it lists nothing else: every line is a check of the folder, in the order of their paths.
+    expect(listed).toEqual(checks);
+    // Every check is started by the starter or by a tool this file names; the ledger's two by both.
+    const by = (check: string): string[] => [...(listed.includes(check) ? [STARTER] : []), ...(BY_THE_LEDGER.includes(check) ? [SEAMS.ledger] : [])];
+    for (const check of checks) expect(by(check).length, `${check} is started by nothing`).toBeGreaterThan(0);
+    for (const check of BY_THE_LEDGER) expect(by(check)).toEqual([STARTER, SEAMS.ledger]);
+  });
+
   it('no script of package.json names a check of the folder, or the folder', () => {
     const scripts = scriptsOfThePackage();
     expect(Object.keys(scripts).length).toBeGreaterThan(0);
@@ -176,10 +206,10 @@ describe('the page checks of tests/app: which are started by a tool, and which b
     expect(found, `${WHOLE} names a check in its code: turn the answer of this file\n${found.join('\n')}`).toEqual([]);
   });
 
-  it('no line of code of the walked folders starts a check of the folder: every one the ledger does not name is started by nothing', () => {
+  it('no line of code of the walked folders starts a check of the folder by its name: the starter finds them at its run', () => {
     const files: string[] = codeOf(at('.'));
     expect(files.length).toBeGreaterThan(0);
-    for (const file of [...GATE_CODE, WHOLE, 'tools/seams.mjs']) expect(files, file).toContain(file);
+    for (const file of [...GATE_CODE, WHOLE, 'tools/seams.mjs', STARTER]) expect(files, file).toContain(file);
     const found: string[] = [];
     const said: string[] = [];
     for (const file of files) {
