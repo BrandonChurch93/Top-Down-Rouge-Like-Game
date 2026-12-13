@@ -40,6 +40,22 @@ export function ownPortServers(code: string): string[] {
   return [...code.matchAll(MIDDLE)].map((m) => m[0]).filter((words) => !/\bws:\s*false\b/.test(words));
 }
 
+/** A tool's code without its comment lines (a comment's example is not code). */
+const codeOf = (text: string): string => text.split('\n').filter((l) => !/^\s*(\/\/|#|\*)/.test(l)).join('\n');
+
+/** The folder a tool writes into where no `--out` is typed (the default of its `OUT`), or null where its code holds none. */
+export function untypedOut(code: string): string | null {
+  const m = /typeof a\.out === 'string' \? a\.out : '([^']+)'/.exec(code);
+  return m === null ? null : m[1];
+}
+
+/** Whether a tool's code makes the folder of its `--out` before the line that writes the record into it. */
+export function makesOutFirst(code: string): boolean {
+  const make = code.search(/mkdirSync\(dirname\(at\(a\.out\)\), \{ recursive: true \}\)/);
+  const write = code.search(/writeFileSync\(at\(a\.out\)/);
+  return make >= 0 && write >= 0 && make < write;
+}
+
 describe('the dev tools of the sheets', () => {
   it('open no Vite that takes a port of its own for a WebSocket nobody asked for', () => {
     const found: string[] = [];
@@ -64,5 +80,34 @@ describe('the dev tools of the sheets', () => {
     // the check bites: the one-command tool of the tell sheets names rides
     expect(named.filter((n) => n.tool === 'tells.mjs').length).toBeGreaterThan(0);
     expect(named.filter((n) => !n.there).map((n) => `${n.tool}: ${n.ride}`)).toEqual([]);
+  }, FILE_LIMIT_MS);
+
+  // The keeper's row O3375 and the lead's wsb211 (Dec 12, 2026, 4:09 PM MT): "tells.mjs and tell.mjs write by
+  // default under out/work/sheets, the tracked folder only on a typed --out". A tell sheet is of the ride it
+  // names and the landings make the rides anew: a run to look must not turn the committed proofs (the fault of
+  // Dec 12: seven rows through tells.mjs would have written over seven sheets of pipeline/art/proof).
+  it('make the tell sheets under out/work/ where no folder is typed', () => {
+    const tell = codeOf(readFileSync(join(DEV, 'tell.mjs'), 'utf8'));
+    const tells = codeOf(readFileSync(join(DEV, 'tells.mjs'), 'utf8'));
+    // the check bites: the words of the fault are read as the tracked folder
+    expect(untypedOut("const OUT = typeof a.out === 'string' ? a.out : 'pipeline/art/proof';")).toBe('pipeline/art/proof');
+    expect(untypedOut('const OUT = a.out;')).toBeNull();
+    // out/work/ is the folder .gitignore leaves out
+    expect(readFileSync(join(ROOT, '.gitignore'), 'utf8').split('\n')).toContain('out/work/');
+    expect(untypedOut(tell)).toMatch(/^out\/work\/sheets\//);
+    // the one command of all rows names no folder of its own and hands a typed one on to each row
+    expect(tells).not.toContain('pipeline/art/proof');
+    expect(tells).toContain("'--out'");
+  }, FILE_LIMIT_MS);
+
+  // The fault of Dec 12, 2026 (11:32 AM MT): acts.mjs played all 23 rides and fell at its last line, ENOENT,
+  // because the folder of its `--out` did not stand; the table was read from the run's own lines.
+  it('make the folder of a record before the rides are played', () => {
+    const acts = codeOf(readFileSync(join(DEV, 'acts.mjs'), 'utf8'));
+    // the check bites: a write alone is not enough, nor a folder made after it
+    expect(makesOutFirst("writeFileSync(at(a.out), '{}');")).toBe(false);
+    expect(makesOutFirst("writeFileSync(at(a.out), '{}'); mkdirSync(dirname(at(a.out)), { recursive: true });")).toBe(false);
+    expect(makesOutFirst("mkdirSync(dirname(at(a.out)), { recursive: true }); writeFileSync(at(a.out), '{}');")).toBe(true);
+    expect(makesOutFirst(acts)).toBe(true);
   }, FILE_LIMIT_MS);
 });
