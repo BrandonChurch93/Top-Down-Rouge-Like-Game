@@ -1,5 +1,106 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 207: A RED WITHOUT ITS CURE IN THIS COMMIT (THE CURE IS THE NEXT, J 208; THE HEAD IS A MOVER BY O2979, J 188 AND J 194 UNDER IT, AND HOLDS J 205'S RED). ROW O3182: A RISE AGAIN FOR EVERY BREAKER AND GIANT; THE VENOM SPRAY'S LINES IN THEIR FIRE ARE NOT SPENT
+
+WRITTEN 12:41 AM MT, Dec 13, 2026 (clock read 12:41:24 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
+5e90c11924b64a57aaa214db73bde37b8693e602 (J 206, at origin, read back 12:33 AM, PASSED by floor reader 9 at
+12:33:12 AM). NOT over 48c727d8190b75617725200e34f229c76987478a (the main of the ninth by K1's word of 12:36:13 AM;
+not in my store). ONE NEW FILE, a test in my own folder; no code turned in this commit.
+
+### What was asked
+
+The keeper, 12:31 AM, the first of three: "O3182: floor reader 3 (LOT AVD, on
+02dfdff035c829feb1a1b9021385ca3a125d15e6) read it built and green for the crack of Land 6 alone
+(breaker-la6.test.ts) and found NO TEST for another body's lingering ground at a rise again: the test for the other
+Breakers' and Giants' hazards, red or a guard as it falls."
+
+### The plan's lines, read first
+
+- game-plan/ENEMIES-bosses.md l.196: "At that moment every enemy attack in flight (bolts, kegs, dives, charges,
+  travelling bands) is removed, and every mark is cleared. Lingering pools, clouds and caltrop patches stay but
+  cannot hurt during the safety window."
+- game-plan/ENEMIES-bosses.md l.158: lingering ground is "one Graze at most once a second, on one shared clock".
+- game-plan/boss-cards/LA4-scorched-wastes.md l.42: "All eight Bolt lines fire together for 0.25 s (Hit each;
+  shared hit grace prevents double hits)."
+- The lead's ruling of Dec 11, 2:14 PM MT (row O3173): the floor on the clock of lingering ground stays; "attacks
+  in flight and marks alone are cleared".
+
+### READ in my tree: who of the frame lays a mark that lands again by a clock
+
+Two makers alone in the frame's files (src/sim/boss/index.ts and the eight breaker-la*.ts): the burning crack of
+Land 6 (breaker-la6.ts, the clock of lingering ground) and the eight lines of the Venom Spray of Land 4
+(breaker-la4.ts, `h.again = { every: fire }`, the clock of their shared hit). No Giant lays one. The roles' bodies
+are the roles builder's, not read here.
+
+### The test: tests/sim/boss/rise-again-every-frame-body.test.ts (new, 224 lines, md5 c2eb382097288d897ced32e2cf68ad1b)
+
+The boss's fixture, not the real loop.
+
+- (A) THE GUARD, 40 bodies: the first fight of each card of a Breaker or a Giant in each land, plain and stronger
+  apart. Each in its ring past its entry, with four marks of the test's own in the boss's name: ground on the clock
+  of lingering ground, a mark in its tell, an attack in flight that lands once, a strike that stays with no clock.
+  At the frame's rest the ground alone stays, with the end and the clock it had; the three are spent; the body rests.
+- (B) THE VENOM SPRAY IN ITS FIRE, plain and stronger: the lines land again by a clock that is not the clock of
+  lingering ground; at a Rise again each is spent and the Scorpion keeps none.
+- A control beside (B): the same lines in the same fire are spent as the Scorpion dies (l.161).
+
+MEASURED on 5e90c11924b64a57aaa214db73bde37b8693e602's tree with the file laid, alone, niced, --fsModuleCache=false:
+
+- the file: exit 1, 43 of 45 green. (A) green for all 40; the control green twice; (B) RED twice: "expected
+  [ Array(8) ] to deeply equal [ 'spent', ... ]", all eight received 'live'. Low 2,281 MB.
+- further, by one line of the test's own laid for ONE ride and taken out (no commit; the file's sum read back):
+  the rest at tick 609, the lines' end at tick 624, the rest's end at 729; 1,200 ticks on, all eight lines live
+  still, the Scorpion's own list of them empty. So the lines do not end at all after such a rise.
+- the type check alone: 0. `node tools/skips.mjs --check` alone: PASS.
+
+### THE FAULT, named to the lead 12:40 AM
+
+At a Rise again while the Venom Spray fires, its eight Bolt lines stay live and nothing ends them. READ, the cause:
+since row O3173 the frame's rest keeps a mark that is live, stays and lands again by a clock (`lingers`); the lines
+are such a mark for their shared hit; the Scorpion's `rose` empties its list of them, and its tick ends only the
+lines of that list. NOT SEEN on the real loop; no stored ride read. Who meets it: a knight felled by the spray who
+rises by the Revive, if the lines are in their fire at the rise.
+
+### K1's line on J 206 (by floor reader 9, 12:35:03 AM): TEETH NOT SHOWN for the two new clauses. THE CONTROLS:
+
+Three single rides of tests/sim/boss/entry-first-key-holds-the-spawn-line.test.ts alone on
+5e90c11924b64a57aaa214db73bde37b8693e602's tree, one line of my own test turned each, in no commit, the file laid
+back after each and its sum read back 93947543b628f3b6e4ec204d6dc7fb95. Each RED AS LOOKED FOR:
+
+1. the Colossus's pair typed with the cue B449: exit 1, 1 failed of 12, "(C) B449, Drowned Colossus (LA3)": the cue
+   holds no line of the birth of enemy_la3_drowned_colossus. Low 2,267 MB.
+2. the Draugr's pair typed with the cue B447: exit 1, 1 failed of 12, "(C) B447, Giant Frost Draugr (LA5)", the same
+   line for enemy_la5_giant_frost_draugr. Low 2,267 MB.
+3. mine, because 1 and 2 go red at the clause's first line: the askings of the two cards not counted: exit 1,
+   2 failed of 12, the two new clauses alone, "asked on [] from the lock" in all ten rides of the Colossus and both
+   of the Draugr; the eight older clauses green. Low 2,266 MB.
+
+Told to floor reader 9 and K1 at 12:36 AM with the logs and the three diffs.
+
+### Other words of this stretch
+
+- Pushed by S6 at 12:33 AM after the PASSED: "82e048b572..5e90c11924", read back the same.
+- The scene builder asked (12:31 AM) to set the one word PICK in the comment over FALL_HOLDS_HANDS in my
+  src/sim/boss/index.ts (the lead's pr246 (4)(iii)): YES given 12:32 AM, a comment alone; his head
+  4801ae4c92da26939f8eb505975881517ff96bed (local, STATED by him). The lead's pr249 (7): I lay nothing on those
+  lines in the same round.
+- K1, 12:36:13 AM: I fetch nothing and join nothing; my head rides as it stands at origin, a MOVER, in the second
+  part of the tenth; a knot comes to me by name.
+
+### PICKS of the file (rule 24; pr247 (1), for floor reader 9 to read), each with its undo
+
+- PICK 1: which bodies, the first fight of each card by the kit's `kindOf`. Undo: the list BODIES.
+- PICK 2: the made ground is what l.158 says of lingering ground and nothing of a card. Undo: `made`.
+- PICK 3: the Venom Spray's lines in their fire are an attack in flight, no lingering ground (the card's l.42;
+  "bolts" in l.196). Undo: the test (B) and the cure of J 208.
+
+### NOT RUN, NOT HELD
+
+- NOT RUN: any other file but the three control rides named above; the whole list; the real loop; the browser.
+- NOT HELD: the roles' bodies; the lords; that ground left lying cannot hurt in the safety window.
+- Files of another hand touched: NONE.
+
+
 ## J 206: NO MOVER BY ITSELF (THE HEAD IS A MOVER BY O2979, J 188 AND J 194 UNDER IT, AND HOLDS J 205'S RED WITHOUT ITS CURE). A CORRECTION OF J 205; TWO PAIRS MORE HELD BY MY OWN GREEN TEST (ROWS O3379, O3469)
 
 WRITTEN 12:28 AM MT, Dec 13, 2026 (clock read 12:27:50 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
