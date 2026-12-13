@@ -5054,6 +5054,12 @@ function layWarning(state: State, ctx: Ctx, index: number, again: Again | null):
     // The stronger form, said where the fight is made (the contract, BossFight.stronger: "Absent = the plain
     // form; never false"; ENEMIES-bosses.md l.202, l.96): the level's row says it.
     ...(own.strong ? { stronger: true as const } : {}),
+    // O3495, H4 (exact-rules l.125 "Do not run field clearing ... a second time"; the contract,
+    // BossFight.clearedBefore: "`true` or absent; it is never said `false`"): a take-up from the store made
+    // this fight anew after its field was cleared (takenUp), and whoever clears something of its own in a
+    // warning reads it here (cleared.ts, clearedBeforeOf); the boss's own word of it is own.cleared, above.
+    // Never in a warning of play: `again` is null there. To undo: this line.
+    ...(again?.cleared === true ? { clearedBefore: true as const } : {}),
     pose: '',
     ringShown: { x: own.ringShown.x, y: own.ringShown.y },
     ringShownOff: { x: own.ringShownOff.x, y: own.ringShownOff.y },

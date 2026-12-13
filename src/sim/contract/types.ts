@@ -2194,7 +2194,7 @@ export interface BossFight {
    * (`Resumable.resumed` of modules.ts) makes anew a fight whose field was cleared before the save. Never
    * in a warning of play: a fight of play is what it was, and no stored ride moves by the key. It stands to
    * the fight's end; a later take-up of the same fight writes it again.
-   * WRITER of BossFight.clearedBefore: none yet (`clearedBefore: true`).
+   * WRITER of BossFight.clearedBefore: `clearedBefore: true` in src/sim/boss/index.ts.
    * READ by whoever clears something of its own in the warning (the enemies: their shots, effects, broods
    * and blasts): while it stands nothing is cleared, whatever `clearAt` or a count back from
    * `warningUntil` says. Read it with clearedBeforeOf(fight) of cleared.ts; the guard is
