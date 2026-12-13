@@ -1,0 +1,2573 @@
+{
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "row": "O3531",
+ "what": "the Deathshead's dust cloud of its own puffs beside its first take, a working look",
+ "head": "b7fab7e091189852aa3634b2791b22718f15e947",
+ "theHeadLiesOver": "f7b43891c33bffe74cdc1dd50b8be1aa98ceb178",
+ "theMainThatStandsAtOrigin": "48c727d8190b75617725200e34f229c76987478a",
+ "howItLiesToTheHead": "is not held by this seat's store (git cat-file -e exit 128 and git merge-base --is-ancestor exit 128, 4:40:11 AM MT; no fetch on this seat by K1's line), so how it lies to the head is NOT MEASURED here",
+ "treeReadAt": "Dec 13, 2026, 4:40:11 AM MT",
+ "terms": {
+  "SEEN": 6,
+  "LEAST": 200,
+  "NEAR": 0.25,
+  "FAR": 1.6,
+  "CROP": 1.45,
+  "SAME": 0
+ },
+ "sheet": "Dusk Knight - the Deathsheads dust cloud of its own puffs beside its first take, a working look, row O3531, leaf 1 of 2 - 3832x2762.png",
+ "sheetBytes": 1941318,
+ "sheetMd5": "d67101c383cde2c9b57bd9affe0cdd3f",
+ "faults": "No number is given: the comparison sets do not exist. By the kinds of kit/FAULTS.md a fresh eye would fault, of the cloud of its own puffs: ONE THING READS AS ANOTHER: the cloud is a pale grey near white, and beside the white sweep of the knight's lance and a pale stone the two run together at the phone's size; it stands apart from his cream hoof dust, which the first take did not. VISIBLE SEAM OR EDGE: each puff is a knot of many small lobes and the tattered ones shed a speckle of small loose wisps, so the cloud's rim reads busy, as grain more than as a soft edge. BLURRY WHERE IT SHOULD BE SHARP: the puffs are painted soft, with no drawn line, beside bodies and stones that have one; laid at up to 1.7 of their own size they are softer still than the kept art. FLAT OR PLASTIC MATERIAL: the lit side of a puff is faint; at the size of play the cloud reads as one pale mass with a darker under side. EMPTY OR UNFINISHED AREA: the rim is still thinner than the middle (rim 0.50 to 0.66 of its ground against 0.64 to 0.96 in the middle, the computer and the upright phone); the cloud is near solid, so the ground under it is hidden whole, and a danger mark's fill, which the scene draws over it, tints it. MOTION THAT STUTTERS OR FLOATS, FLICKER OR POP: not judged, these are stills; the drift, the coming, the thinning and the fan want a clip. DOES NOT MATCH THE APPROVED PICTURE: no approved picture of it stands. NOT SHOWN: the six frames stand in no pack of the game; the page lists them in its own copy of the pack, cut by the pack's own script, so the game itself draws the first take until the sheets builder packs. The Glade's floor is one flat colour on this tree; no Moth stands on the page's ride (the tick is the Giant Redcap's fight); the layer is the Pyre ring's twin's, under the marks and the bodies, not the scene's own listing of O338. NOT PROVEN: of fan1, fan2 and two the PLACE is not asked (the record: placeAsked false); they are proven to differ from their twins and the ring neither bare nor full.",
+ "thePiecesInThePacksPixels": [
+  {
+   "name": "puff-1",
+   "size": [
+    130,
+    122
+   ],
+   "wL": 0.6125,
+   "hL": 0.575
+  },
+  {
+   "name": "puff-2",
+   "size": [
+    179,
+    115
+   ],
+   "wL": 0.8446428571428571,
+   "hL": 0.5428571428571428
+  },
+  {
+   "name": "puff-3",
+   "size": [
+    145,
+    136
+   ],
+   "wL": 0.6839285714285714,
+   "hL": 0.6410714285714286
+  },
+  {
+   "name": "puff-4",
+   "size": [
+    150,
+    125
+   ],
+   "wL": 0.7089285714285715,
+   "hL": 0.5910714285714286
+  },
+  {
+   "name": "puff-5",
+   "size": [
+    157,
+    135
+   ],
+   "wL": 0.7410714285714286,
+   "hL": 0.6357142857142857
+  },
+  {
+   "name": "puff-6",
+   "size": [
+    145,
+    126
+   ],
+   "wL": 0.6839285714285714,
+   "hL": 0.5946428571428571
+  }
+ ],
+ "cells": [
+  {
+   "label": "alone on the bare floor",
+   "theTwoStillsDifferPx": 45174,
+   "theTwoTwinsDifferPx": 0,
+   "first": {
+    "window": "wide",
+    "shot": "alone",
+    "dir": "out/work/cloud-o3531-p8",
+    "file": "cloudstand-wide-t19500-alone-game.png",
+    "twin": "cloudstand-wide-t19500-alone-twin.png",
+    "tick": 19500,
+    "size": [
+     1920,
+     1080
+    ],
+    "pxPerL": 80,
+    "ringMiddlePx": [
+     1188.84,
+     615.43
+    ],
+    "ringRadiusPx": 128,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "alone",
+     "clouds": [
+      {
+       "dx": -1.5,
+       "dy": 4.2,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": null
+    },
+    "puffs": [
+     18
+    ],
+    "dustPx": 39148,
+    "md5": {
+     "cloudstand-wide-t19500-alone-game.png": "981a5a14e8042b8ed273c0cc62d9300f",
+     "cloudstand-wide-t19500-alone-twin.png": "5bfcba366766fa9732322ccfd08ebb47"
+    },
+    "dustMiddlePx": [
+     1189.39,
+     626.39
+    ],
+    "offsetPx": 10.98,
+    "offsetOfRadius": 0.0858,
+    "furthestDustRadii": 1.262,
+    "shareOfDustOutsideTheRing": 0.0918,
+    "shareOfRingThatIsDust": 0.6908,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.6962,
+     "band": 0.792,
+     "rim": 0.584
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 62.46,
+     "most": 126
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 101.79,
+     "meanRGB": [
+      59.5,
+      114.8,
+      97.7
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 2.787,
+    "placeAsked": true
+   },
+   "own": {
+    "window": "wide",
+    "shot": "alone",
+    "dir": "out/work/puff-own-w1",
+    "file": "cloudstand-wide-t19500-alone-game.png",
+    "twin": "cloudstand-wide-t19500-alone-twin.png",
+    "tick": 19500,
+    "size": [
+     1920,
+     1080
+    ],
+    "pxPerL": 80,
+    "ringMiddlePx": [
+     1188.84,
+     615.43
+    ],
+    "ringRadiusPx": 128,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "alone",
+     "clouds": [
+      {
+       "dx": -1.5,
+       "dy": 4.2,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": null
+    },
+    "puffs": [
+     24
+    ],
+    "dustPx": 37582,
+    "md5": {
+     "cloudstand-wide-t19500-alone-game.png": "8b87c768c32561f1ee11241526973c3e",
+     "cloudstand-wide-t19500-alone-twin.png": "5bfcba366766fa9732322ccfd08ebb47"
+    },
+    "dustMiddlePx": [
+     1189.94,
+     619.76
+    ],
+    "offsetPx": 4.47,
+    "offsetOfRadius": 0.0349,
+    "furthestDustRadii": 1.198,
+    "shareOfDustOutsideTheRing": 0.076,
+    "shareOfRingThatIsDust": 0.6747,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.6932,
+     "band": 0.7133,
+     "rim": 0.6174
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 90.47,
+     "most": 164
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 101.79,
+     "meanRGB": [
+      59.5,
+      114.8,
+      97.7
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 2.787,
+    "placeAsked": true
+   }
+  },
+  {
+   "label": "the knight inside it",
+   "theTwoStillsDifferPx": 39539,
+   "theTwoTwinsDifferPx": 0,
+   "first": {
+    "window": "wide",
+    "shot": "inside",
+    "dir": "out/work/cloud-o3531-p8",
+    "file": "cloudstand-wide-t19500-inside-game.png",
+    "twin": "cloudstand-wide-t19500-inside-twin.png",
+    "tick": 19500,
+    "size": [
+     1920,
+     1080
+    ],
+    "pxPerL": 80,
+    "ringMiddlePx": [
+     1324.84,
+     287.43
+    ],
+    "ringRadiusPx": 128,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "inside",
+     "clouds": [
+      {
+       "dx": 0.2,
+       "dy": 0.1,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": null
+    },
+    "puffs": [
+     18
+    ],
+    "dustPx": 35590,
+    "md5": {
+     "cloudstand-wide-t19500-inside-game.png": "bb0feb37c8b4125331c39aa2234185c2",
+     "cloudstand-wide-t19500-inside-twin.png": "5bfcba366766fa9732322ccfd08ebb47"
+    },
+    "dustMiddlePx": [
+     1316.3,
+     315.18
+    ],
+    "offsetPx": 29.04,
+    "offsetOfRadius": 0.2269,
+    "furthestDustRadii": 1.262,
+    "shareOfDustOutsideTheRing": 0.0661,
+    "shareOfRingThatIsDust": 0.6458,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.7085,
+     "band": 0.741,
+     "rim": 0.4876
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 47.79,
+     "most": 126
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 125.61,
+     "meanRGB": [
+      109.2,
+      131.3,
+      117.9
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 0.14,
+    "placeAsked": true
+   },
+   "own": {
+    "window": "wide",
+    "shot": "inside",
+    "dir": "out/work/puff-own-w1",
+    "file": "cloudstand-wide-t19500-inside-game.png",
+    "twin": "cloudstand-wide-t19500-inside-twin.png",
+    "tick": 19500,
+    "size": [
+     1920,
+     1080
+    ],
+    "pxPerL": 80,
+    "ringMiddlePx": [
+     1324.84,
+     287.43
+    ],
+    "ringRadiusPx": 128,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "inside",
+     "clouds": [
+      {
+       "dx": 0.2,
+       "dy": 0.1,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": null
+    },
+    "puffs": [
+     24
+    ],
+    "dustPx": 37033,
+    "md5": {
+     "cloudstand-wide-t19500-inside-game.png": "231b4b05f788cd242dac9babbe4bf212",
+     "cloudstand-wide-t19500-inside-twin.png": "5bfcba366766fa9732322ccfd08ebb47"
+    },
+    "dustMiddlePx": [
+     1317.63,
+     308.83
+    ],
+    "offsetPx": 22.58,
+    "offsetOfRadius": 0.1764,
+    "furthestDustRadii": 1.198,
+    "shareOfDustOutsideTheRing": 0.0614,
+    "shareOfRingThatIsDust": 0.6754,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.7315,
+     "band": 0.6981,
+     "rim": 0.5965
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 64.21,
+     "most": 171
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 125.61,
+     "meanRGB": [
+      109.2,
+      131.3,
+      117.9
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 0.14,
+    "placeAsked": true
+   }
+  },
+  {
+   "label": "the knight outside it",
+   "theTwoStillsDifferPx": 48883,
+   "theTwoTwinsDifferPx": 0,
+   "first": {
+    "window": "wide",
+    "shot": "outside",
+    "dir": "out/work/cloud-o3531-p8",
+    "file": "cloudstand-wide-t19500-outside-game.png",
+    "twin": "cloudstand-wide-t19500-outside-twin.png",
+    "tick": 19500,
+    "size": [
+     1920,
+     1080
+    ],
+    "pxPerL": 80,
+    "ringMiddlePx": [
+     1124.84,
+     311.43
+    ],
+    "ringRadiusPx": 128,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "outside",
+     "clouds": [
+      {
+       "dx": -2.3,
+       "dy": 0.4,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": null
+    },
+    "puffs": [
+     18
+    ],
+    "dustPx": 42823,
+    "md5": {
+     "cloudstand-wide-t19500-outside-game.png": "04c46d3e8b6e26d69eb0d3f438e18c15",
+     "cloudstand-wide-t19500-outside-twin.png": "5bfcba366766fa9732322ccfd08ebb47"
+    },
+    "dustMiddlePx": [
+     1125.62,
+     317.79
+    ],
+    "offsetPx": 6.41,
+    "offsetOfRadius": 0.05,
+    "furthestDustRadii": 1.245,
+    "shareOfDustOutsideTheRing": 0.0683,
+    "shareOfRingThatIsDust": 0.7752,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.9442,
+     "band": 0.8435,
+     "rim": 0.5377
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 63.39,
+     "most": 126
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 99.48,
+     "meanRGB": [
+      59.6,
+      112.2,
+      91.1
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 1.459,
+    "placeAsked": true
+   },
+   "own": {
+    "window": "wide",
+    "shot": "outside",
+    "dir": "out/work/puff-own-w1",
+    "file": "cloudstand-wide-t19500-outside-game.png",
+    "twin": "cloudstand-wide-t19500-outside-twin.png",
+    "tick": 19500,
+    "size": [
+     1920,
+     1080
+    ],
+    "pxPerL": 80,
+    "ringMiddlePx": [
+     1124.84,
+     311.43
+    ],
+    "ringRadiusPx": 128,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "outside",
+     "clouds": [
+      {
+       "dx": -2.3,
+       "dy": 0.4,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": null
+    },
+    "puffs": [
+     24
+    ],
+    "dustPx": 42217,
+    "md5": {
+     "cloudstand-wide-t19500-outside-game.png": "0401ff0b9360f3e992618f6993157db1",
+     "cloudstand-wide-t19500-outside-twin.png": "5bfcba366766fa9732322ccfd08ebb47"
+    },
+    "dustMiddlePx": [
+     1125.89,
+     310.51
+    ],
+    "offsetPx": 1.4,
+    "offsetOfRadius": 0.0109,
+    "furthestDustRadii": 1.198,
+    "shareOfDustOutsideTheRing": 0.0638,
+    "shareOfRingThatIsDust": 0.7679,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.9432,
+     "band": 0.7551,
+     "rim": 0.6053
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 91.14,
+     "most": 165
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 99.48,
+     "meanRGB": [
+      59.6,
+      112.2,
+      91.1
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 1.459,
+    "placeAsked": true
+   }
+  },
+  {
+   "label": "a danger mark inside it",
+   "theTwoStillsDifferPx": 37676,
+   "theTwoTwinsDifferPx": 0,
+   "first": {
+    "window": "wide",
+    "shot": "marked",
+    "dir": "out/work/cloud-o3531-p8",
+    "file": "cloudstand-wide-t19500-marked-game.png",
+    "twin": "cloudstand-wide-t19500-marked-twin.png",
+    "tick": 19500,
+    "size": [
+     1920,
+     1080
+    ],
+    "pxPerL": 80,
+    "ringMiddlePx": [
+     1188.84,
+     615.43
+    ],
+    "ringRadiusPx": 128,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "marked",
+     "clouds": [
+      {
+       "dx": -1.5,
+       "dy": 4.2,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": {
+      "kind": "ring",
+      "dx": -0.2,
+      "dy": 4.9,
+      "share": 0.6
+     }
+    },
+    "puffs": [
+     18
+    ],
+    "dustPx": 34110,
+    "md5": {
+     "cloudstand-wide-t19500-marked-game.png": "19c844889de8cb0414e7a1753ade1384",
+     "cloudstand-wide-t19500-marked-twin.png": "63c71211f2c971f26b627ce2cec64ea1"
+    },
+    "dustMiddlePx": [
+     1183.11,
+     622.42
+    ],
+    "offsetPx": 9.04,
+    "offsetOfRadius": 0.0706,
+    "furthestDustRadii": 1.262,
+    "shareOfDustOutsideTheRing": 0.0684,
+    "shareOfRingThatIsDust": 0.6174,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.6307,
+     "band": 0.7335,
+     "rim": 0.4878
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 37.19,
+     "most": 86
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 98.67,
+     "meanRGB": [
+      117.3,
+      93.0,
+      99.6
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 2.787,
+    "placeAsked": true
+   },
+   "own": {
+    "window": "wide",
+    "shot": "marked",
+    "dir": "out/work/puff-own-w1",
+    "file": "cloudstand-wide-t19500-marked-game.png",
+    "twin": "cloudstand-wide-t19500-marked-twin.png",
+    "tick": 19500,
+    "size": [
+     1920,
+     1080
+    ],
+    "pxPerL": 80,
+    "ringMiddlePx": [
+     1188.84,
+     615.43
+    ],
+    "ringRadiusPx": 128,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "marked",
+     "clouds": [
+      {
+       "dx": -1.5,
+       "dy": 4.2,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": {
+      "kind": "ring",
+      "dx": -0.2,
+      "dy": 4.9,
+      "share": 0.6
+     }
+    },
+    "puffs": [
+     24
+    ],
+    "dustPx": 34984,
+    "md5": {
+     "cloudstand-wide-t19500-marked-game.png": "8f09fcbb3dca9481289f4b0b60f696f3",
+     "cloudstand-wide-t19500-marked-twin.png": "63c71211f2c971f26b627ce2cec64ea1"
+    },
+    "dustMiddlePx": [
+     1182.16,
+     615.15
+    ],
+    "offsetPx": 6.68,
+    "offsetOfRadius": 0.0522,
+    "furthestDustRadii": 1.198,
+    "shareOfDustOutsideTheRing": 0.0743,
+    "shareOfRingThatIsDust": 0.6292,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.643,
+     "band": 0.6741,
+     "rim": 0.5705
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 52.13,
+     "most": 125
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 98.67,
+     "meanRGB": [
+      117.3,
+      93.0,
+      99.6
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 2.787,
+    "placeAsked": true
+   }
+  },
+  {
+   "label": "at a pale stone",
+   "theTwoStillsDifferPx": 39114,
+   "theTwoTwinsDifferPx": 0,
+   "first": {
+    "window": "wide",
+    "shot": "stone",
+    "dir": "out/work/cloud-o3531-p8",
+    "file": "cloudstand-wide-t19500-stone-game.png",
+    "twin": "cloudstand-wide-t19500-stone-twin.png",
+    "tick": 19500,
+    "size": [
+     1920,
+     1080
+    ],
+    "pxPerL": 80,
+    "ringMiddlePx": [
+     1524.84,
+     967.43
+    ],
+    "ringRadiusPx": 128,
+    "wholeRingInThePicture": false,
+    "asked": {
+     "name": "stone",
+     "clouds": [
+      {
+       "dx": 2.7,
+       "dy": 8.6,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": null
+    },
+    "puffs": [
+     18
+    ],
+    "dustPx": 34242,
+    "md5": {
+     "cloudstand-wide-t19500-stone-game.png": "e12b5e12b72eaae10b122eb97e866f18",
+     "cloudstand-wide-t19500-stone-twin.png": "5bfcba366766fa9732322ccfd08ebb47"
+    },
+    "dustMiddlePx": [
+     1531.53,
+     949.0
+    ],
+    "offsetPx": 19.61,
+    "offsetOfRadius": 0.1532,
+    "furthestDustRadii": 1.262,
+    "shareOfDustOutsideTheRing": 0.1001,
+    "shareOfRingThatIsDust": 0.6137,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.6783,
+     "band": 0.649,
+     "rim": 0.5059
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 60.48,
+     "most": 124
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 104.18,
+     "meanRGB": [
+      75.8,
+      113.9,
+      91.0
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 5.634,
+    "placeAsked": true
+   },
+   "own": {
+    "window": "wide",
+    "shot": "stone",
+    "dir": "out/work/puff-own-w1",
+    "file": "cloudstand-wide-t19500-stone-game.png",
+    "twin": "cloudstand-wide-t19500-stone-twin.png",
+    "tick": 19500,
+    "size": [
+     1920,
+     1080
+    ],
+    "pxPerL": 80,
+    "ringMiddlePx": [
+     1524.84,
+     967.43
+    ],
+    "ringRadiusPx": 128,
+    "wholeRingInThePicture": false,
+    "asked": {
+     "name": "stone",
+     "clouds": [
+      {
+       "dx": 2.7,
+       "dy": 8.6,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": null
+    },
+    "puffs": [
+     24
+    ],
+    "dustPx": 32425,
+    "md5": {
+     "cloudstand-wide-t19500-stone-game.png": "bcf828319068291940c5cb8e7adc244d",
+     "cloudstand-wide-t19500-stone-twin.png": "5bfcba366766fa9732322ccfd08ebb47"
+    },
+    "dustMiddlePx": [
+     1529.96,
+     941.67
+    ],
+    "offsetPx": 26.26,
+    "offsetOfRadius": 0.2052,
+    "furthestDustRadii": 1.154,
+    "shareOfDustOutsideTheRing": 0.0592,
+    "shareOfRingThatIsDust": 0.6076,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.6762,
+     "band": 0.6006,
+     "rim": 0.541
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 93.14,
+     "most": 165
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 104.18,
+     "meanRGB": [
+      75.8,
+      113.9,
+      91.0
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 5.634,
+    "placeAsked": true
+   }
+  },
+  {
+   "label": "alone on the bare floor",
+   "theTwoStillsDifferPx": 73324,
+   "theTwoTwinsDifferPx": 0,
+   "first": {
+    "window": "phoneUpright",
+    "shot": "alone",
+    "dir": "out/work/cloud-o3531-p9",
+    "file": "cloudstand-phoneUpright-t19500-alone-game.png",
+    "twin": "cloudstand-phoneUpright-t19500-alone-twin.png",
+    "tick": 19500,
+    "size": [
+     1179,
+     2556
+    ],
+    "pxPerL": 96.44169222903548,
+    "ringMiddlePx": [
+     424.4,
+     1586.27
+    ],
+    "ringRadiusPx": 154.31,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "alone",
+     "clouds": [
+      {
+       "dx": -1.5,
+       "dy": 4.2,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": null
+    },
+    "puffs": [
+     18
+    ],
+    "dustPx": 64173,
+    "md5": {
+     "cloudstand-phoneUpright-t19500-alone-game.png": "46f2b3151973f82b7fd7fdd04d960c30",
+     "cloudstand-phoneUpright-t19500-alone-twin.png": "44afdff3446be60983452c24f4643da9"
+    },
+    "dustMiddlePx": [
+     425.38,
+     1597.66
+    ],
+    "offsetPx": 11.43,
+    "offsetOfRadius": 0.0741,
+    "furthestDustRadii": 1.263,
+    "shareOfDustOutsideTheRing": 0.0815,
+    "shareOfRingThatIsDust": 0.7878,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.8235,
+     "band": 0.9175,
+     "rim": 0.6227
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 64.26,
+     "most": 126
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 96.82,
+     "meanRGB": [
+      55.5,
+      109.9,
+      88.3
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 2.787,
+    "placeAsked": true
+   },
+   "own": {
+    "window": "phoneUpright",
+    "shot": "alone",
+    "dir": "out/work/puff-own-p1",
+    "file": "cloudstand-phoneUpright-t19500-alone-game.png",
+    "twin": "cloudstand-phoneUpright-t19500-alone-twin.png",
+    "tick": 19500,
+    "size": [
+     1179,
+     2556
+    ],
+    "pxPerL": 96.44169222903548,
+    "ringMiddlePx": [
+     424.4,
+     1586.27
+    ],
+    "ringRadiusPx": 154.31,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "alone",
+     "clouds": [
+      {
+       "dx": -1.5,
+       "dy": 4.2,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": null
+    },
+    "puffs": [
+     24
+    ],
+    "dustPx": 61712,
+    "md5": {
+     "cloudstand-phoneUpright-t19500-alone-game.png": "e8f5673eb3c94c779f99384a41fb25c8",
+     "cloudstand-phoneUpright-t19500-alone-twin.png": "44afdff3446be60983452c24f4643da9"
+    },
+    "dustMiddlePx": [
+     425.92,
+     1588.74
+    ],
+    "offsetPx": 2.9,
+    "offsetOfRadius": 0.0188,
+    "furthestDustRadii": 1.201,
+    "shareOfDustOutsideTheRing": 0.0681,
+    "shareOfRingThatIsDust": 0.7687,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.819,
+     "band": 0.8255,
+     "rim": 0.6617
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 92.28,
+     "most": 165
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 96.82,
+     "meanRGB": [
+      55.5,
+      109.9,
+      88.3
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 2.787,
+    "placeAsked": true
+   }
+  },
+  {
+   "label": "the knight inside it",
+   "theTwoStillsDifferPx": 57462,
+   "theTwoTwinsDifferPx": 0,
+   "first": {
+    "window": "phoneUpright",
+    "shot": "inside",
+    "dir": "out/work/cloud-o3531-p9",
+    "file": "cloudstand-phoneUpright-t19500-inside-game.png",
+    "twin": "cloudstand-phoneUpright-t19500-inside-twin.png",
+    "tick": 19500,
+    "size": [
+     1179,
+     2556
+    ],
+    "pxPerL": 96.44169222903548,
+    "ringMiddlePx": [
+     588.35,
+     1190.86
+    ],
+    "ringRadiusPx": 154.31,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "inside",
+     "clouds": [
+      {
+       "dx": 0.2,
+       "dy": 0.1,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": null
+    },
+    "puffs": [
+     18
+    ],
+    "dustPx": 51940,
+    "md5": {
+     "cloudstand-phoneUpright-t19500-inside-game.png": "7c7055309adc7593c07dc3ff1f049150",
+     "cloudstand-phoneUpright-t19500-inside-twin.png": "44afdff3446be60983452c24f4643da9"
+    },
+    "dustMiddlePx": [
+     578.23,
+     1224.14
+    ],
+    "offsetPx": 34.79,
+    "offsetOfRadius": 0.2255,
+    "furthestDustRadii": 1.263,
+    "shareOfDustOutsideTheRing": 0.0679,
+    "shareOfRingThatIsDust": 0.6473,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.709,
+     "band": 0.7421,
+     "rim": 0.4906
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 47.61,
+     "most": 126
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 125.66,
+     "meanRGB": [
+      109.1,
+      131.4,
+      118.0
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 0.14,
+    "placeAsked": true
+   },
+   "own": {
+    "window": "phoneUpright",
+    "shot": "inside",
+    "dir": "out/work/puff-own-p1",
+    "file": "cloudstand-phoneUpright-t19500-inside-game.png",
+    "twin": "cloudstand-phoneUpright-t19500-inside-twin.png",
+    "tick": 19500,
+    "size": [
+     1179,
+     2556
+    ],
+    "pxPerL": 96.44169222903548,
+    "ringMiddlePx": [
+     588.35,
+     1190.86
+    ],
+    "ringRadiusPx": 154.31,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "inside",
+     "clouds": [
+      {
+       "dx": 0.2,
+       "dy": 0.1,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": null
+    },
+    "puffs": [
+     24
+    ],
+    "dustPx": 53512,
+    "md5": {
+     "cloudstand-phoneUpright-t19500-inside-game.png": "ba2aed648531be5953fe89ffffa6238f",
+     "cloudstand-phoneUpright-t19500-inside-twin.png": "44afdff3446be60983452c24f4643da9"
+    },
+    "dustMiddlePx": [
+     580.21,
+     1216.53
+    ],
+    "offsetPx": 26.93,
+    "offsetOfRadius": 0.1745,
+    "furthestDustRadii": 1.197,
+    "shareOfDustOutsideTheRing": 0.0589,
+    "shareOfRingThatIsDust": 0.6733,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.7308,
+     "band": 0.6971,
+     "rim": 0.5918
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 64.31,
+     "most": 171
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 125.66,
+     "meanRGB": [
+      109.1,
+      131.4,
+      118.0
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 0.14,
+    "placeAsked": true
+   }
+  },
+  {
+   "label": "the knight outside it",
+   "theTwoStillsDifferPx": 68348,
+   "theTwoTwinsDifferPx": 0,
+   "first": {
+    "window": "phoneUpright",
+    "shot": "outside",
+    "dir": "out/work/cloud-o3531-p9",
+    "file": "cloudstand-phoneUpright-t19500-outside-game.png",
+    "twin": "cloudstand-phoneUpright-t19500-outside-twin.png",
+    "tick": 19500,
+    "size": [
+     1179,
+     2556
+    ],
+    "pxPerL": 96.44169222903548,
+    "ringMiddlePx": [
+     347.25,
+     1219.79
+    ],
+    "ringRadiusPx": 154.31,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "outside",
+     "clouds": [
+      {
+       "dx": -2.3,
+       "dy": 0.4,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": null
+    },
+    "puffs": [
+     18
+    ],
+    "dustPx": 60843,
+    "md5": {
+     "cloudstand-phoneUpright-t19500-outside-game.png": "4eabacc3075f183e21744b9950774891",
+     "cloudstand-phoneUpright-t19500-outside-twin.png": "44afdff3446be60983452c24f4643da9"
+    },
+    "dustMiddlePx": [
+     348.79,
+     1225.32
+    ],
+    "offsetPx": 5.74,
+    "offsetOfRadius": 0.0372,
+    "furthestDustRadii": 1.251,
+    "shareOfDustOutsideTheRing": 0.0683,
+    "shareOfRingThatIsDust": 0.7579,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.9594,
+     "band": 0.7887,
+     "rim": 0.5254
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 63.52,
+     "most": 126
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 101.52,
+     "meanRGB": [
+      61.9,
+      114.1,
+      93.9
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 1.459,
+    "placeAsked": true
+   },
+   "own": {
+    "window": "phoneUpright",
+    "shot": "outside",
+    "dir": "out/work/puff-own-p1",
+    "file": "cloudstand-phoneUpright-t19500-outside-game.png",
+    "twin": "cloudstand-phoneUpright-t19500-outside-twin.png",
+    "tick": 19500,
+    "size": [
+     1179,
+     2556
+    ],
+    "pxPerL": 96.44169222903548,
+    "ringMiddlePx": [
+     347.25,
+     1219.79
+    ],
+    "ringRadiusPx": 154.31,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "outside",
+     "clouds": [
+      {
+       "dx": -2.3,
+       "dy": 0.4,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": null
+    },
+    "puffs": [
+     24
+    ],
+    "dustPx": 59043,
+    "md5": {
+     "cloudstand-phoneUpright-t19500-outside-game.png": "b1c3d6f046d2ba23ae86845208e7de71",
+     "cloudstand-phoneUpright-t19500-outside-twin.png": "44afdff3446be60983452c24f4643da9"
+    },
+    "dustMiddlePx": [
+     350.05,
+     1216.57
+    ],
+    "offsetPx": 4.27,
+    "offsetOfRadius": 0.0277,
+    "furthestDustRadii": 1.198,
+    "shareOfDustOutsideTheRing": 0.0655,
+    "shareOfRingThatIsDust": 0.7377,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.9552,
+     "band": 0.7137,
+     "rim": 0.5441
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 91.81,
+     "most": 165
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 101.52,
+     "meanRGB": [
+      61.9,
+      114.1,
+      93.9
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 1.459,
+    "placeAsked": true
+   }
+  },
+  {
+   "label": "a danger mark inside it",
+   "theTwoStillsDifferPx": 61700,
+   "theTwoTwinsDifferPx": 0,
+   "first": {
+    "window": "phoneUpright",
+    "shot": "marked",
+    "dir": "out/work/cloud-o3531-p9",
+    "file": "cloudstand-phoneUpright-t19500-marked-game.png",
+    "twin": "cloudstand-phoneUpright-t19500-marked-twin.png",
+    "tick": 19500,
+    "size": [
+     1179,
+     2556
+    ],
+    "pxPerL": 96.44169222903548,
+    "ringMiddlePx": [
+     424.4,
+     1586.27
+    ],
+    "ringRadiusPx": 154.31,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "marked",
+     "clouds": [
+      {
+       "dx": -1.5,
+       "dy": 4.2,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": {
+      "kind": "ring",
+      "dx": -0.2,
+      "dy": 4.9,
+      "share": 0.6
+     }
+    },
+    "puffs": [
+     18
+    ],
+    "dustPx": 56439,
+    "md5": {
+     "cloudstand-phoneUpright-t19500-marked-game.png": "cc6b3689c6a3fe8f34926ec08819b595",
+     "cloudstand-phoneUpright-t19500-marked-twin.png": "6ca07ab70a2ffa83f9ba0a8b6528c747"
+    },
+    "dustMiddlePx": [
+     417.81,
+     1592.32
+    ],
+    "offsetPx": 8.95,
+    "offsetOfRadius": 0.058,
+    "furthestDustRadii": 1.263,
+    "shareOfDustOutsideTheRing": 0.06,
+    "shareOfRingThatIsDust": 0.7091,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.7538,
+     "band": 0.857,
+     "rim": 0.5167
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 37.98,
+     "most": 86
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 93.49,
+     "meanRGB": [
+      121.8,
+      85.4,
+      90.7
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 2.787,
+    "placeAsked": true
+   },
+   "own": {
+    "window": "phoneUpright",
+    "shot": "marked",
+    "dir": "out/work/puff-own-p1",
+    "file": "cloudstand-phoneUpright-t19500-marked-game.png",
+    "twin": "cloudstand-phoneUpright-t19500-marked-twin.png",
+    "tick": 19500,
+    "size": [
+     1179,
+     2556
+    ],
+    "pxPerL": 96.44169222903548,
+    "ringMiddlePx": [
+     424.4,
+     1586.27
+    ],
+    "ringRadiusPx": 154.31,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "marked",
+     "clouds": [
+      {
+       "dx": -1.5,
+       "dy": 4.2,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": {
+      "kind": "ring",
+      "dx": -0.2,
+      "dy": 4.9,
+      "share": 0.6
+     }
+    },
+    "puffs": [
+     24
+    ],
+    "dustPx": 57732,
+    "md5": {
+     "cloudstand-phoneUpright-t19500-marked-game.png": "939df945c5a8a20f1c40c04bdcca2690",
+     "cloudstand-phoneUpright-t19500-marked-twin.png": "6ca07ab70a2ffa83f9ba0a8b6528c747"
+    },
+    "dustMiddlePx": [
+     416.81,
+     1582.5
+    ],
+    "offsetPx": 8.47,
+    "offsetOfRadius": 0.0549,
+    "furthestDustRadii": 1.201,
+    "shareOfDustOutsideTheRing": 0.0663,
+    "shareOfRingThatIsDust": 0.7205,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.7661,
+     "band": 0.7836,
+     "rim": 0.6117
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 53.0,
+     "most": 126
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 93.49,
+     "meanRGB": [
+      121.8,
+      85.4,
+      90.7
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 2.787,
+    "placeAsked": true
+   }
+  },
+  {
+   "label": "at a pale stone",
+   "theTwoStillsDifferPx": 57980,
+   "theTwoTwinsDifferPx": 0,
+   "first": {
+    "window": "phoneUpright",
+    "shot": "stone",
+    "dir": "out/work/cloud-o3531-p9",
+    "file": "cloudstand-phoneUpright-t19500-stone-game.png",
+    "twin": "cloudstand-phoneUpright-t19500-stone-twin.png",
+    "tick": 19500,
+    "size": [
+     1179,
+     2556
+    ],
+    "pxPerL": 96.44169222903548,
+    "ringMiddlePx": [
+     829.46,
+     2010.61
+    ],
+    "ringRadiusPx": 154.31,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "stone",
+     "clouds": [
+      {
+       "dx": 2.7,
+       "dy": 8.6,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": null
+    },
+    "puffs": [
+     18
+    ],
+    "dustPx": 50924,
+    "md5": {
+     "cloudstand-phoneUpright-t19500-stone-game.png": "ff9f8efa2a7fbd3113099186ee453963",
+     "cloudstand-phoneUpright-t19500-stone-twin.png": "44afdff3446be60983452c24f4643da9"
+    },
+    "dustMiddlePx": [
+     834.46,
+     1989.91
+    ],
+    "offsetPx": 21.3,
+    "offsetOfRadius": 0.138,
+    "furthestDustRadii": 1.264,
+    "shareOfDustOutsideTheRing": 0.0973,
+    "shareOfRingThatIsDust": 0.6144,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.7191,
+     "band": 0.661,
+     "rim": 0.4634
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 61.11,
+     "most": 124
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 104.95,
+     "meanRGB": [
+      76.6,
+      114.7,
+      91.7
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 5.634,
+    "placeAsked": true
+   },
+   "own": {
+    "window": "phoneUpright",
+    "shot": "stone",
+    "dir": "out/work/puff-own-p1",
+    "file": "cloudstand-phoneUpright-t19500-stone-game.png",
+    "twin": "cloudstand-phoneUpright-t19500-stone-twin.png",
+    "tick": 19500,
+    "size": [
+     1179,
+     2556
+    ],
+    "pxPerL": 96.44169222903548,
+    "ringMiddlePx": [
+     829.46,
+     2010.61
+    ],
+    "ringRadiusPx": 154.31,
+    "wholeRingInThePicture": true,
+    "asked": {
+     "name": "stone",
+     "clouds": [
+      {
+       "dx": 2.7,
+       "dy": 8.6,
+       "t": 0.4,
+       "still": false,
+       "held": false
+      }
+     ],
+     "mark": null
+    },
+    "puffs": [
+     24
+    ],
+    "dustPx": 48262,
+    "md5": {
+     "cloudstand-phoneUpright-t19500-stone-game.png": "91ccb7d74271dba2a1dabf73c93dc502",
+     "cloudstand-phoneUpright-t19500-stone-twin.png": "44afdff3446be60983452c24f4643da9"
+    },
+    "dustMiddlePx": [
+     832.07,
+     1980.81
+    ],
+    "offsetPx": 29.92,
+    "offsetOfRadius": 0.1939,
+    "furthestDustRadii": 1.153,
+    "shareOfDustOutsideTheRing": 0.0564,
+    "shareOfRingThatIsDust": 0.6087,
+    "shareThatIsDustInThreeRoundsOfEqualGround": {
+     "middle": 0.7156,
+     "band": 0.6086,
+     "rim": 0.502
+    },
+    "aDustPxDiffersFromItsGroundByLevels": {
+     "mean": 93.22,
+     "most": 165
+    },
+    "groundUnderTheRingInTheTwin": {
+     "meanLuma": 104.95,
+     "meanRGB": [
+      76.6,
+      114.7,
+      91.7
+     ]
+    },
+    "knightFromTheRingsMiddleRadii": 5.634,
+    "placeAsked": true
+   }
+  }
+ ],
+ "alone": [
+  {
+   "label": "the iPad alone on the bare floor",
+   "window": "ipad",
+   "shot": "alone",
+   "dir": "out/work/puff-own-ipad",
+   "file": "cloudstand-ipad-t19500-alone-game.png",
+   "twin": "cloudstand-ipad-t19500-alone-twin.png",
+   "tick": 19500,
+   "size": [
+    2048,
+    1536
+   ],
+   "pxPerL": 98.53444594169613,
+   "ringMiddlePx": [
+    1306.06,
+    861.16
+   ],
+   "ringRadiusPx": 157.66,
+   "wholeRingInThePicture": true,
+   "asked": {
+    "name": "alone",
+    "clouds": [
+     {
+      "dx": -1.5,
+      "dy": 4.2,
+      "t": 0.4,
+      "still": false,
+      "held": false
+     }
+    ],
+    "mark": null
+   },
+   "puffs": [
+    24
+   ],
+   "dustPx": 63907,
+   "md5": {
+    "cloudstand-ipad-t19500-alone-game.png": "be0c39ce8dc1faa8fe9ccce4624cd76e",
+    "cloudstand-ipad-t19500-alone-twin.png": "1439864254c304e69fd4647f9a0faf10"
+   },
+   "dustMiddlePx": [
+    1306.63,
+    862.15
+   ],
+   "offsetPx": 1.14,
+   "offsetOfRadius": 0.0073,
+   "furthestDustRadii": 1.201,
+   "shareOfDustOutsideTheRing": 0.0688,
+   "shareOfRingThatIsDust": 0.7621,
+   "shareThatIsDustInThreeRoundsOfEqualGround": {
+    "middle": 0.81,
+    "band": 0.8118,
+    "rim": 0.6645
+   },
+   "aDustPxDiffersFromItsGroundByLevels": {
+    "mean": 91.82,
+    "most": 166
+   },
+   "groundUnderTheRingInTheTwin": {
+    "meanLuma": 97.08,
+    "meanRGB": [
+     55.7,
+     110.2,
+     88.6
+    ]
+   },
+   "knightFromTheRingsMiddleRadii": 2.787,
+   "placeAsked": true
+  },
+  {
+   "label": "the iPad the knight inside it",
+   "window": "ipad",
+   "shot": "inside",
+   "dir": "out/work/puff-own-ipad",
+   "file": "cloudstand-ipad-t19500-inside-game.png",
+   "twin": "cloudstand-ipad-t19500-inside-twin.png",
+   "tick": 19500,
+   "size": [
+    2048,
+    1536
+   ],
+   "pxPerL": 98.53444594169613,
+   "ringMiddlePx": [
+    1473.57,
+    457.17
+   ],
+   "ringRadiusPx": 157.66,
+   "wholeRingInThePicture": true,
+   "asked": {
+    "name": "inside",
+    "clouds": [
+     {
+      "dx": 0.2,
+      "dy": 0.1,
+      "t": 0.4,
+      "still": false,
+      "held": false
+     }
+    ],
+    "mark": null
+   },
+   "puffs": [
+    24
+   ],
+   "dustPx": 56545,
+   "md5": {
+    "cloudstand-ipad-t19500-inside-game.png": "aa72cbb6d866ec74b681d501da38b1d1",
+    "cloudstand-ipad-t19500-inside-twin.png": "1439864254c304e69fd4647f9a0faf10"
+   },
+   "dustMiddlePx": [
+    1466.75,
+    482.74
+   ],
+   "offsetPx": 26.47,
+   "offsetOfRadius": 0.1679,
+   "furthestDustRadii": 1.198,
+   "shareOfDustOutsideTheRing": 0.0646,
+   "shareOfRingThatIsDust": 0.6774,
+   "shareThatIsDustInThreeRoundsOfEqualGround": {
+    "middle": 0.7296,
+    "band": 0.697,
+    "rim": 0.6056
+   },
+   "aDustPxDiffersFromItsGroundByLevels": {
+    "mean": 63.63,
+    "most": 171
+   },
+   "groundUnderTheRingInTheTwin": {
+    "meanLuma": 126.04,
+    "meanRGB": [
+     109.7,
+     131.7,
+     118.2
+    ]
+   },
+   "knightFromTheRingsMiddleRadii": 0.14,
+   "placeAsked": true
+  },
+  {
+   "label": "the iPad the knight outside it",
+   "window": "ipad",
+   "shot": "outside",
+   "dir": "out/work/puff-own-ipad",
+   "file": "cloudstand-ipad-t19500-outside-game.png",
+   "twin": "cloudstand-ipad-t19500-outside-twin.png",
+   "tick": 19500,
+   "size": [
+    2048,
+    1536
+   ],
+   "pxPerL": 98.53444594169613,
+   "ringMiddlePx": [
+    1227.23,
+    486.73
+   ],
+   "ringRadiusPx": 157.66,
+   "wholeRingInThePicture": true,
+   "asked": {
+    "name": "outside",
+    "clouds": [
+     {
+      "dx": -2.3,
+      "dy": 0.4,
+      "t": 0.4,
+      "still": false,
+      "held": false
+     }
+    ],
+    "mark": null
+   },
+   "puffs": [
+    24
+   ],
+   "dustPx": 63345,
+   "md5": {
+    "cloudstand-ipad-t19500-outside-game.png": "95a2a6c2f99570cb10d44dbaaa49f3a5",
+    "cloudstand-ipad-t19500-outside-twin.png": "1439864254c304e69fd4647f9a0faf10"
+   },
+   "dustMiddlePx": [
+    1228.13,
+    485.01
+   ],
+   "offsetPx": 1.93,
+   "offsetOfRadius": 0.0123,
+   "furthestDustRadii": 1.199,
+   "shareOfDustOutsideTheRing": 0.0648,
+   "shareOfRingThatIsDust": 0.7587,
+   "shareThatIsDustInThreeRoundsOfEqualGround": {
+    "middle": 0.9213,
+    "band": 0.7584,
+    "rim": 0.5964
+   },
+   "aDustPxDiffersFromItsGroundByLevels": {
+    "mean": 91.23,
+    "most": 165
+   },
+   "groundUnderTheRingInTheTwin": {
+    "meanLuma": 99.9,
+    "meanRGB": [
+     59.7,
+     112.7,
+     92.1
+    ]
+   },
+   "knightFromTheRingsMiddleRadii": 1.459,
+   "placeAsked": true
+  },
+  {
+   "label": "the sideways phone alone on the bare floor",
+   "window": "phoneSideways",
+   "shot": "alone",
+   "dir": "out/work/puff-own-phoneSideways",
+   "file": "cloudstand-phoneSideways-t19500-alone-game.png",
+   "twin": "cloudstand-phoneSideways-t19500-alone-twin.png",
+   "tick": 19500,
+   "size": [
+    2556,
+    1179
+   ],
+   "pxPerL": 87.72321428571428,
+   "ringMiddlePx": [
+    1528.97,
+    672.26
+   ],
+   "ringRadiusPx": 140.36,
+   "wholeRingInThePicture": true,
+   "asked": {
+    "name": "alone",
+    "clouds": [
+     {
+      "dx": -1.5,
+      "dy": 4.2,
+      "t": 0.4,
+      "still": false,
+      "held": false
+     }
+    ],
+    "mark": null
+   },
+   "puffs": [
+    24
+   ],
+   "dustPx": 51789,
+   "md5": {
+    "cloudstand-phoneSideways-t19500-alone-game.png": "6e0cc448ca9f56ab3e34525fb87909ac",
+    "cloudstand-phoneSideways-t19500-alone-twin.png": "0752fcb68319b05a79277b2d3f9f5549"
+   },
+   "dustMiddlePx": [
+    1530.02,
+    672.51
+   ],
+   "offsetPx": 1.08,
+   "offsetOfRadius": 0.0077,
+   "furthestDustRadii": 1.2,
+   "shareOfDustOutsideTheRing": 0.0668,
+   "shareOfRingThatIsDust": 0.781,
+   "shareThatIsDustInThreeRoundsOfEqualGround": {
+    "middle": 0.8682,
+    "band": 0.8095,
+    "rim": 0.6652
+   },
+   "aDustPxDiffersFromItsGroundByLevels": {
+    "mean": 92.22,
+    "most": 165
+   },
+   "groundUnderTheRingInTheTwin": {
+    "meanLuma": 96.79,
+    "meanRGB": [
+     55.6,
+     109.9,
+     87.9
+    ]
+   },
+   "knightFromTheRingsMiddleRadii": 2.787,
+   "placeAsked": true
+  },
+  {
+   "label": "the sideways phone the knight inside it",
+   "window": "phoneSideways",
+   "shot": "inside",
+   "dir": "out/work/puff-own-phoneSideways",
+   "file": "cloudstand-phoneSideways-t19500-inside-game.png",
+   "twin": "cloudstand-phoneSideways-t19500-inside-twin.png",
+   "tick": 19500,
+   "size": [
+    2556,
+    1179
+   ],
+   "pxPerL": 87.72321428571428,
+   "ringMiddlePx": [
+    1678.1,
+    312.6
+   ],
+   "ringRadiusPx": 140.36,
+   "wholeRingInThePicture": true,
+   "asked": {
+    "name": "inside",
+    "clouds": [
+     {
+      "dx": 0.2,
+      "dy": 0.1,
+      "t": 0.4,
+      "still": false,
+      "held": false
+     }
+    ],
+    "mark": null
+   },
+   "puffs": [
+    24
+   ],
+   "dustPx": 44805,
+   "md5": {
+    "cloudstand-phoneSideways-t19500-inside-game.png": "5f4f576c13241ffac3fbe7cfe1df555e",
+    "cloudstand-phoneSideways-t19500-inside-twin.png": "0752fcb68319b05a79277b2d3f9f5549"
+   },
+   "dustMiddlePx": [
+    1669.62,
+    336.26
+   ],
+   "offsetPx": 25.13,
+   "offsetOfRadius": 0.1791,
+   "furthestDustRadii": 1.197,
+   "shareOfDustOutsideTheRing": 0.0658,
+   "shareOfRingThatIsDust": 0.6764,
+   "shareThatIsDustInThreeRoundsOfEqualGround": {
+    "middle": 0.7313,
+    "band": 0.6962,
+    "rim": 0.6016
+   },
+   "aDustPxDiffersFromItsGroundByLevels": {
+    "mean": 64.16,
+    "most": 172
+   },
+   "groundUnderTheRingInTheTwin": {
+    "meanLuma": 125.96,
+    "meanRGB": [
+     109.6,
+     131.6,
+     118.1
+    ]
+   },
+   "knightFromTheRingsMiddleRadii": 0.14,
+   "placeAsked": true
+  },
+  {
+   "label": "the sideways phone the knight outside it",
+   "window": "phoneSideways",
+   "shot": "outside",
+   "dir": "out/work/puff-own-phoneSideways",
+   "file": "cloudstand-phoneSideways-t19500-outside-game.png",
+   "twin": "cloudstand-phoneSideways-t19500-outside-twin.png",
+   "tick": 19500,
+   "size": [
+    2556,
+    1179
+   ],
+   "pxPerL": 87.72321428571428,
+   "ringMiddlePx": [
+    1458.79,
+    338.92
+   ],
+   "ringRadiusPx": 140.36,
+   "wholeRingInThePicture": true,
+   "asked": {
+    "name": "outside",
+    "clouds": [
+     {
+      "dx": -2.3,
+      "dy": 0.4,
+      "t": 0.4,
+      "still": false,
+      "held": false
+     }
+    ],
+    "mark": null
+   },
+   "puffs": [
+    24
+   ],
+   "dustPx": 51309,
+   "md5": {
+    "cloudstand-phoneSideways-t19500-outside-game.png": "8d19e40b99be1d86b1afa97873694fd1",
+    "cloudstand-phoneSideways-t19500-outside-twin.png": "0752fcb68319b05a79277b2d3f9f5549"
+   },
+   "dustMiddlePx": [
+    1459.56,
+    338.34
+   ],
+   "offsetPx": 0.96,
+   "offsetOfRadius": 0.0068,
+   "furthestDustRadii": 1.2,
+   "shareOfDustOutsideTheRing": 0.0636,
+   "shareOfRingThatIsDust": 0.7764,
+   "shareThatIsDustInThreeRoundsOfEqualGround": {
+    "middle": 0.9318,
+    "band": 0.7694,
+    "rim": 0.628
+   },
+   "aDustPxDiffersFromItsGroundByLevels": {
+    "mean": 90.92,
+    "most": 164
+   },
+   "groundUnderTheRingInTheTwin": {
+    "meanLuma": 99.36,
+    "meanRGB": [
+     59.6,
+     112.1,
+     90.6
+    ]
+   },
+   "knightFromTheRingsMiddleRadii": 1.459,
+   "placeAsked": true
+  }
+ ],
+ "strip": [
+  {
+   "window": "wide",
+   "shot": "young",
+   "dir": "out/work/puff-own-w1",
+   "file": "cloudstand-wide-t19500-young-game.png",
+   "twin": "cloudstand-wide-t19500-young-twin.png",
+   "tick": 19500,
+   "size": [
+    1920,
+    1080
+   ],
+   "pxPerL": 80,
+   "ringMiddlePx": [
+    1188.84,
+    615.43
+   ],
+   "ringRadiusPx": 128,
+   "wholeRingInThePicture": true,
+   "asked": {
+    "name": "young",
+    "clouds": [
+     {
+      "dx": -1.5,
+      "dy": 4.2,
+      "t": 0.05,
+      "still": false,
+      "held": false
+     }
+    ],
+    "mark": null
+   },
+   "puffs": [
+    20
+   ],
+   "dustPx": 21543,
+   "md5": {
+    "cloudstand-wide-t19500-young-game.png": "a488d67b34b142451d093ce83cbce77f",
+    "cloudstand-wide-t19500-young-twin.png": "5bfcba366766fa9732322ccfd08ebb47"
+   },
+   "dustMiddlePx": [
+    1191.21,
+    590.36
+   ],
+   "offsetPx": 25.18,
+   "offsetOfRadius": 0.1967,
+   "furthestDustRadii": 1.148,
+   "shareOfDustOutsideTheRing": 0.0688,
+   "shareOfRingThatIsDust": 0.3898,
+   "shareThatIsDustInThreeRoundsOfEqualGround": {
+    "middle": 0.5311,
+    "band": 0.362,
+    "rim": 0.2762
+   },
+   "aDustPxDiffersFromItsGroundByLevels": {
+    "mean": 38.92,
+    "most": 118
+   },
+   "groundUnderTheRingInTheTwin": {
+    "meanLuma": 101.79,
+    "meanRGB": [
+     59.5,
+     114.8,
+     97.7
+    ]
+   },
+   "knightFromTheRingsMiddleRadii": 2.787,
+   "placeAsked": true
+  },
+  {
+   "window": "wide",
+   "shot": "alone",
+   "dir": "out/work/puff-own-w1",
+   "file": "cloudstand-wide-t19500-alone-game.png",
+   "twin": "cloudstand-wide-t19500-alone-twin.png",
+   "tick": 19500,
+   "size": [
+    1920,
+    1080
+   ],
+   "pxPerL": 80,
+   "ringMiddlePx": [
+    1188.84,
+    615.43
+   ],
+   "ringRadiusPx": 128,
+   "wholeRingInThePicture": true,
+   "asked": {
+    "name": "alone",
+    "clouds": [
+     {
+      "dx": -1.5,
+      "dy": 4.2,
+      "t": 0.4,
+      "still": false,
+      "held": false
+     }
+    ],
+    "mark": null
+   },
+   "puffs": [
+    24
+   ],
+   "dustPx": 37582,
+   "md5": {
+    "cloudstand-wide-t19500-alone-game.png": "8b87c768c32561f1ee11241526973c3e",
+    "cloudstand-wide-t19500-alone-twin.png": "5bfcba366766fa9732322ccfd08ebb47"
+   },
+   "dustMiddlePx": [
+    1189.94,
+    619.76
+   ],
+   "offsetPx": 4.47,
+   "offsetOfRadius": 0.0349,
+   "furthestDustRadii": 1.198,
+   "shareOfDustOutsideTheRing": 0.076,
+   "shareOfRingThatIsDust": 0.6747,
+   "shareThatIsDustInThreeRoundsOfEqualGround": {
+    "middle": 0.6932,
+    "band": 0.7133,
+    "rim": 0.6174
+   },
+   "aDustPxDiffersFromItsGroundByLevels": {
+    "mean": 90.47,
+    "most": 164
+   },
+   "groundUnderTheRingInTheTwin": {
+    "meanLuma": 101.79,
+    "meanRGB": [
+     59.5,
+     114.8,
+     97.7
+    ]
+   },
+   "knightFromTheRingsMiddleRadii": 2.787,
+   "placeAsked": true
+  },
+  {
+   "window": "wide",
+   "shot": "late",
+   "dir": "out/work/puff-own-w1",
+   "file": "cloudstand-wide-t19500-late-game.png",
+   "twin": "cloudstand-wide-t19500-late-twin.png",
+   "tick": 19500,
+   "size": [
+    1920,
+    1080
+   ],
+   "pxPerL": 80,
+   "ringMiddlePx": [
+    1188.84,
+    615.43
+   ],
+   "ringRadiusPx": 128,
+   "wholeRingInThePicture": true,
+   "asked": {
+    "name": "late",
+    "clouds": [
+     {
+      "dx": -1.5,
+      "dy": 4.2,
+      "t": 0.8,
+      "still": false,
+      "held": false
+     }
+    ],
+    "mark": null
+   },
+   "puffs": [
+    24
+   ],
+   "dustPx": 38225,
+   "md5": {
+    "cloudstand-wide-t19500-late-game.png": "d015fc0fd2578841bd7aa968b9b698ad",
+    "cloudstand-wide-t19500-late-twin.png": "5bfcba366766fa9732322ccfd08ebb47"
+   },
+   "dustMiddlePx": [
+    1189.45,
+    617.54
+   ],
+   "offsetPx": 2.19,
+   "offsetOfRadius": 0.0171,
+   "furthestDustRadii": 1.376,
+   "shareOfDustOutsideTheRing": 0.1397,
+   "shareOfRingThatIsDust": 0.6389,
+   "shareThatIsDustInThreeRoundsOfEqualGround": {
+    "middle": 0.6854,
+    "band": 0.6856,
+    "rim": 0.5457
+   },
+   "aDustPxDiffersFromItsGroundByLevels": {
+    "mean": 73.98,
+    "most": 164
+   },
+   "groundUnderTheRingInTheTwin": {
+    "meanLuma": 101.79,
+    "meanRGB": [
+     59.5,
+     114.8,
+     97.7
+    ]
+   },
+   "knightFromTheRingsMiddleRadii": 2.787,
+   "placeAsked": true
+  },
+  {
+   "window": "wide",
+   "shot": "last",
+   "dir": "out/work/puff-own-w1",
+   "file": "cloudstand-wide-t19500-last-game.png",
+   "twin": "cloudstand-wide-t19500-last-twin.png",
+   "tick": 19500,
+   "size": [
+    1920,
+    1080
+   ],
+   "pxPerL": 80,
+   "ringMiddlePx": [
+    1188.84,
+    615.43
+   ],
+   "ringRadiusPx": 128,
+   "wholeRingInThePicture": true,
+   "asked": {
+    "name": "last",
+    "clouds": [
+     {
+      "dx": -1.5,
+      "dy": 4.2,
+      "t": 0.92,
+      "still": false,
+      "held": false
+     }
+    ],
+    "mark": null
+   },
+   "puffs": [
+    11
+   ],
+   "dustPx": 21709,
+   "md5": {
+    "cloudstand-wide-t19500-last-game.png": "74df7f7a972cdc0357b7a829d63f940d",
+    "cloudstand-wide-t19500-last-twin.png": "5bfcba366766fa9732322ccfd08ebb47"
+   },
+   "dustMiddlePx": [
+    1204.02,
+    614.25
+   ],
+   "offsetPx": 15.23,
+   "offsetOfRadius": 0.119,
+   "furthestDustRadii": 1.335,
+   "shareOfDustOutsideTheRing": 0.1826,
+   "shareOfRingThatIsDust": 0.3447,
+   "shareThatIsDustInThreeRoundsOfEqualGround": {
+    "middle": 0.481,
+    "band": 0.2806,
+    "rim": 0.2727
+   },
+   "aDustPxDiffersFromItsGroundByLevels": {
+    "mean": 25.62,
+    "most": 85
+   },
+   "groundUnderTheRingInTheTwin": {
+    "meanLuma": 101.79,
+    "meanRGB": [
+     59.5,
+     114.8,
+     97.7
+    ]
+   },
+   "knightFromTheRingsMiddleRadii": 2.787,
+   "placeAsked": true
+  },
+  {
+   "window": "wide",
+   "shot": "fan1",
+   "dir": "out/work/puff-own-w1",
+   "file": "cloudstand-wide-t19500-fan1-game.png",
+   "twin": "cloudstand-wide-t19500-fan1-twin.png",
+   "tick": 19500,
+   "size": [
+    1920,
+    1080
+   ],
+   "pxPerL": 80,
+   "ringMiddlePx": [
+    1188.84,
+    615.43
+   ],
+   "ringRadiusPx": 128,
+   "wholeRingInThePicture": true,
+   "asked": {
+    "name": "fan1",
+    "clouds": [
+     {
+      "dx": -1.5,
+      "dy": 4.2,
+      "t": 0.2,
+      "state": "fanned",
+      "angle": 0,
+      "still": false,
+      "held": false
+     }
+    ],
+    "mark": null
+   },
+   "puffs": [
+    24
+   ],
+   "dustPx": 30056,
+   "md5": {
+    "cloudstand-wide-t19500-fan1-game.png": "7075355d88de93589161f243aacb5fab",
+    "cloudstand-wide-t19500-fan1-twin.png": "5bfcba366766fa9732322ccfd08ebb47"
+   },
+   "dustMiddlePx": [
+    1212.86,
+    618.54
+   ],
+   "offsetPx": 24.23,
+   "offsetOfRadius": 0.1893,
+   "furthestDustRadii": 1.198,
+   "shareOfDustOutsideTheRing": 0.0727,
+   "shareOfRingThatIsDust": 0.5415,
+   "shareThatIsDustInThreeRoundsOfEqualGround": {
+    "middle": 0.6185,
+    "band": 0.5454,
+    "rim": 0.4606
+   },
+   "aDustPxDiffersFromItsGroundByLevels": {
+    "mean": 89.69,
+    "most": 165
+   },
+   "groundUnderTheRingInTheTwin": {
+    "meanLuma": 101.79,
+    "meanRGB": [
+     59.5,
+     114.8,
+     97.7
+    ]
+   },
+   "knightFromTheRingsMiddleRadii": 2.787,
+   "placeAsked": false
+  },
+  {
+   "window": "wide",
+   "shot": "fan2",
+   "dir": "out/work/puff-own-w1",
+   "file": "cloudstand-wide-t19500-fan2-game.png",
+   "twin": "cloudstand-wide-t19500-fan2-twin.png",
+   "tick": 19500,
+   "size": [
+    1920,
+    1080
+   ],
+   "pxPerL": 80,
+   "ringMiddlePx": [
+    1188.84,
+    615.43
+   ],
+   "ringRadiusPx": 128,
+   "wholeRingInThePicture": true,
+   "asked": {
+    "name": "fan2",
+    "clouds": [
+     {
+      "dx": -1.5,
+      "dy": 4.2,
+      "t": 0.5,
+      "state": "fanned",
+      "angle": 0,
+      "still": false,
+      "held": false
+     }
+    ],
+    "mark": null
+   },
+   "puffs": [
+    19
+   ],
+   "dustPx": 29746,
+   "md5": {
+    "cloudstand-wide-t19500-fan2-game.png": "dc180a2a3ad91379c68aff60182d8eaa",
+    "cloudstand-wide-t19500-fan2-twin.png": "5bfcba366766fa9732322ccfd08ebb47"
+   },
+   "dustMiddlePx": [
+    1261.47,
+    611.42
+   ],
+   "offsetPx": 72.74,
+   "offsetOfRadius": 0.5683,
+   "furthestDustRadii": 1.565,
+   "shareOfDustOutsideTheRing": 0.351,
+   "shareOfRingThatIsDust": 0.3751,
+   "shareThatIsDustInThreeRoundsOfEqualGround": {
+    "middle": 0.3186,
+    "band": 0.4199,
+    "rim": 0.3868
+   },
+   "aDustPxDiffersFromItsGroundByLevels": {
+    "mean": 67.68,
+    "most": 155
+   },
+   "groundUnderTheRingInTheTwin": {
+    "meanLuma": 101.79,
+    "meanRGB": [
+     59.5,
+     114.8,
+     97.7
+    ]
+   },
+   "knightFromTheRingsMiddleRadii": 2.787,
+   "placeAsked": false
+  },
+  {
+   "window": "wide",
+   "shot": "calm",
+   "dir": "out/work/puff-own-w1",
+   "file": "cloudstand-wide-t19500-calm-game.png",
+   "twin": "cloudstand-wide-t19500-calm-twin.png",
+   "tick": 19500,
+   "size": [
+    1920,
+    1080
+   ],
+   "pxPerL": 80,
+   "ringMiddlePx": [
+    1188.84,
+    615.43
+   ],
+   "ringRadiusPx": 128,
+   "wholeRingInThePicture": true,
+   "asked": {
+    "name": "calm",
+    "clouds": [
+     {
+      "dx": -1.5,
+      "dy": 4.2,
+      "t": 0.4,
+      "still": true,
+      "held": false
+     }
+    ],
+    "mark": null
+   },
+   "puffs": [
+    24
+   ],
+   "dustPx": 37956,
+   "md5": {
+    "cloudstand-wide-t19500-calm-game.png": "65a29cb35f7ad34f30199ad3a6f08cab",
+    "cloudstand-wide-t19500-calm-twin.png": "5bfcba366766fa9732322ccfd08ebb47"
+   },
+   "dustMiddlePx": [
+    1187.58,
+    616.28
+   ],
+   "offsetPx": 1.52,
+   "offsetOfRadius": 0.0119,
+   "furthestDustRadii": 1.169,
+   "shareOfDustOutsideTheRing": 0.0785,
+   "shareOfRingThatIsDust": 0.6796,
+   "shareThatIsDustInThreeRoundsOfEqualGround": {
+    "middle": 0.7049,
+    "band": 0.7511,
+    "rim": 0.5826
+   },
+   "aDustPxDiffersFromItsGroundByLevels": {
+    "mean": 89.88,
+    "most": 164
+   },
+   "groundUnderTheRingInTheTwin": {
+    "meanLuma": 101.79,
+    "meanRGB": [
+     59.5,
+     114.8,
+     97.7
+    ]
+   },
+   "knightFromTheRingsMiddleRadii": 2.787,
+   "placeAsked": true
+  },
+  {
+   "window": "wide",
+   "shot": "held",
+   "dir": "out/work/puff-own-w1",
+   "file": "cloudstand-wide-t19500-held-game.png",
+   "twin": "cloudstand-wide-t19500-held-twin.png",
+   "tick": 19500,
+   "size": [
+    1920,
+    1080
+   ],
+   "pxPerL": 80,
+   "ringMiddlePx": [
+    1188.84,
+    615.43
+   ],
+   "ringRadiusPx": 128,
+   "wholeRingInThePicture": true,
+   "asked": {
+    "name": "held",
+    "clouds": [
+     {
+      "dx": -1.5,
+      "dy": 4.2,
+      "t": 0.4,
+      "still": false,
+      "held": true
+     }
+    ],
+    "mark": null
+   },
+   "puffs": [
+    24
+   ],
+   "dustPx": 37582,
+   "md5": {
+    "cloudstand-wide-t19500-held-game.png": "8b87c768c32561f1ee11241526973c3e",
+    "cloudstand-wide-t19500-held-twin.png": "5bfcba366766fa9732322ccfd08ebb47"
+   },
+   "dustMiddlePx": [
+    1189.94,
+    619.76
+   ],
+   "offsetPx": 4.47,
+   "offsetOfRadius": 0.0349,
+   "furthestDustRadii": 1.198,
+   "shareOfDustOutsideTheRing": 0.076,
+   "shareOfRingThatIsDust": 0.6747,
+   "shareThatIsDustInThreeRoundsOfEqualGround": {
+    "middle": 0.6932,
+    "band": 0.7133,
+    "rim": 0.6174
+   },
+   "aDustPxDiffersFromItsGroundByLevels": {
+    "mean": 90.47,
+    "most": 164
+   },
+   "groundUnderTheRingInTheTwin": {
+    "meanLuma": 101.79,
+    "meanRGB": [
+     59.5,
+     114.8,
+     97.7
+    ]
+   },
+   "knightFromTheRingsMiddleRadii": 2.787,
+   "placeAsked": true
+  },
+  {
+   "window": "wide",
+   "shot": "two",
+   "dir": "out/work/puff-own-w1",
+   "file": "cloudstand-wide-t19500-two-game.png",
+   "twin": "cloudstand-wide-t19500-two-twin.png",
+   "tick": 19500,
+   "size": [
+    1920,
+    1080
+   ],
+   "pxPerL": 80,
+   "ringMiddlePx": [
+    1188.84,
+    615.43
+   ],
+   "ringRadiusPx": 128,
+   "wholeRingInThePicture": true,
+   "asked": {
+    "name": "two",
+    "clouds": [
+     {
+      "dx": -1.5,
+      "dy": 4.2,
+      "t": 0.4,
+      "still": false,
+      "held": false
+     },
+     {
+      "dx": 0.4,
+      "dy": 4.2,
+      "t": 0.4,
+      "still": false,
+      "held": false
+     }
+    ],
+    "mark": null
+   },
+   "puffs": [
+    24,
+    24
+   ],
+   "dustPx": 66993,
+   "md5": {
+    "cloudstand-wide-t19500-two-game.png": "4cba5923f8331f6855b2466b3eef11bc",
+    "cloudstand-wide-t19500-two-twin.png": "5bfcba366766fa9732322ccfd08ebb47"
+   },
+   "dustMiddlePx": [
+    1267.74,
+    613.73
+   ],
+   "offsetPx": 78.92,
+   "offsetOfRadius": 0.6166,
+   "furthestDustRadii": 2.293,
+   "shareOfDustOutsideTheRing": 0.4546,
+   "shareOfRingThatIsDust": 0.7099,
+   "shareThatIsDustInThreeRoundsOfEqualGround": {
+    "middle": 0.6944,
+    "band": 0.7415,
+    "rim": 0.6937
+   },
+   "aDustPxDiffersFromItsGroundByLevels": {
+    "mean": 92.15,
+    "most": 164
+   },
+   "groundUnderTheRingInTheTwin": {
+    "meanLuma": 101.79,
+    "meanRGB": [
+     59.5,
+     114.8,
+     97.7
+    ]
+   },
+   "knightFromTheRingsMiddleRadii": 2.787,
+   "placeAsked": false
+  }
+ ],
+ "leaves": [
+  {
+   "sheet": "Dusk Knight - the Deathsheads dust cloud of its own puffs beside its first take, a working look, row O3531, leaf 1 of 2 - 3832x2762.png",
+   "sheetBytes": 1941318,
+   "sheetMd5": "d67101c383cde2c9b57bd9affe0cdd3f",
+   "blocks": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "sheet": "Dusk Knight - the Deathsheads dust cloud of its own puffs beside its first take, a working look, row O3531, leaf 2 of 2 - 5388x2526.png",
+   "sheetBytes": 2557028,
+   "sheetMd5": "7079d4384cb4f7c9a5a5d8f02b7a847f",
+   "blocks": [
+    2,
+    3
+   ]
+  }
+ ]
+}

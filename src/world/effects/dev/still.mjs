@@ -107,7 +107,8 @@ if (typeof a.packed === 'string') {
         const name = `scratch-${part}-${piece.name}.png`;
         writeFileSync(at(`${OUT}/assets/${pack}/${name}`), bytes);
         json.sheets.push({ file: name, width: piece.size[0], height: piece.size[1], bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') });
-        json.frames[`${part}/${piece.name}`] = { sheet: json.sheets.length - 1, x: 0, y: 0, w: piece.size[0], h: piece.size[1], wL: piece.size[0] / json.pxPerL, hL: piece.size[1] / json.pxPerL, ax: piece.root_share[0], ay: piece.root_share[1], from: [from] };
+        // a piece that says its own `wL` and `hL` (assets-src/fx-steel/puff_scratch.mjs: a frame as the pack's own script cuts it, sharper than the pack's px a L) keeps them
+        json.frames[`${part}/${piece.name}`] = { sheet: json.sheets.length - 1, x: 0, y: 0, w: piece.size[0], h: piece.size[1], wL: piece.wL ?? piece.size[0] / json.pxPerL, hL: piece.hL ?? piece.size[1] / json.pxPerL, ax: piece.root_share[0], ay: piece.root_share[1], from: [from] };
       }
       writeFileSync(file, JSON.stringify(json));
       console.log(`effects still: ${index.pieces.length} scratch pieces of ${folder} listed in the copied pack ${pack} as ${part}/<name> (in no pack of the game)`);
@@ -1306,6 +1307,51 @@ try {
         console.log(`effects still: ${file}`);
       }
       writeFileSync(`${OUT}/duststand-${name}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick, off, ages, stills: facts }));
+      await w.context.close();
+    }
+  }
+  // STAND-IN CLOUDS OF THE DEATHSHEAD'S DUST, A FIRST SHEET'S STILLS, NOTHING OF IT IN THE GAME (dev.ts, withCloudStand, cloudStandHere; ../cloud.ts; the
+  // keeper's row O3531): --cloudstand 2400 --level 7.1 --cloudshots "alone=3.4,0,0.4;inside=0.3,0.2,0.4;marked=0.3,0.2,0.4@circle:0.3,0.2,0.5": at that tick
+  // of the page's ride, for each shot named, its clouds (each `dx,dy,t[,state[,angle[,still[,held]]]]`, a `-` for one left out, more than one joined by `+`; `dx`, `dy` in L off the rider)
+  // and after `@` a danger mark of the ride's own (dev.ts, markHere: kind:dx,dy,share). Two pictures a shot: THE GAME'S OWN PAINTER laid on the stand-ins,
+  // and its twin (the stand-ins painted by nothing, the mark standing in both). The bodies of the window are said with each shot.
+  if (typeof a.cloudstand === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const tick = Number(a.cloudstand);
+    const shots = String(a.cloudshots ?? 'alone=3,0,0.4').split(';').filter(Boolean).map((s) => {
+      const [name, rest] = s.split('=');
+      const [list, mark] = String(rest).split('@');
+      const clouds = list.split('+').map((c) => { const p = c.split(','); return { dx: Number(p[0]), dy: Number(p[1]), t: Number(p[2]), ...(p[3] && p[3] !== '-' ? { state: p[3] } : {}), ...(p[4] && p[4] !== '-' ? { angle: Number(p[4]) } : {}), still: p[5] === 'still', held: p[6] === 'held' }; });
+      const m = mark ? mark.split(':') : null, at = m ? m[1].split(',').map(Number) : null;
+      return { name, clouds, mark: m ? { kind: m[0], dx: at[0], dy: at[1], share: at[2] } : null };
+    });
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [tick]);
+      if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); await w.context.close(); continue; }
+      const facts = [];
+      for (const s of shots) {
+        const shot = await w.page.evaluate(([clouds, mark]) => {
+          const d = window.effectsDev;
+          d.show(1); // the scene's camera of this tick, before a place is read through it
+          let marked = null, markFault = null;
+          if (mark) { try { marked = d.markHere(mark.kind, mark.dx, mark.dy, mark.share); } catch (e) { markFault = String(e && e.message ? e.message : e); } } else d.markShown(false);
+          const stood = d.cloudStandHere(clouds, true);
+          const counts = d.show(1);
+          const url = d.png(1);
+          d.cloudStandHere(clouds, false);
+          const twin = d.png(1);
+          d.cloudStandHere(null);
+          d.markShown(false);
+          return { stood, marked, markFault, url, twin, unpainted: counts.unpainted, knight: d.riderNow(), bodies: d.bodies(), marksSeen: d.marksSeen().map((m) => m.kind) };
+        }, [s.clouds, s.mark]);
+        if (shot.markFault) { failed = true; console.error(`effects still: ${name}: ${s.name}: ${shot.markFault}`); }
+        const file = save(`cloudstand-${name}-t${got.tick}-${s.name}-game.png`, shot.url), twin = save(`cloudstand-${name}-t${got.tick}-${s.name}-twin.png`, shot.twin);
+        facts.push({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, pxPerL: got.pxPerL, shot: s.name, asked: s, file, twin, stood: shot.stood, marked: shot.marked, markFault: shot.markFault, unpainted: shot.unpainted, knight: shot.knight, bodies: shot.bodies, marksSeen: shot.marksSeen });
+        console.log(`effects still: ${file}`);
+      }
+      writeFileSync(`${OUT}/cloudstand-${name}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick, by: 'the dev page: stand-in clouds shown to the scene in a copy of the state, each laid by the GAME\'s painter (src/world/effects/cloud.ts; dev.ts, cloudStandHere); a danger mark, where one is named, is a copy of a mark the ride\'s own enemies laid (dev.ts, markHere); nothing of the rules\' state is written', shots: facts }));
       await w.context.close();
     }
   }
@@ -2552,6 +2598,10 @@ try {
       // --nocorner: the Rune Stone painted as with no word of its last corner (dev.ts, stonesNoCorner): the control of the cure of Dec 10, 2026, said in the still's facts
       const noCorner = a.nocorner === true || a.nocorner === 'true';
       if (noCorner) await w.page.evaluate(() => window.effectsDev.stonesNoCorner(true));
+      // --stoneend 1262:18[:still]: every Rune Stone the rules list on that tick is painted from the next tick on as let go on it and kept so many ticks, with the bit of
+      // Reduce motion where `still` (dev.ts, stonesEndAt): a stand-in for the scene's keep of a stone on the plan's time (the cue W040; the row O2866), said in the still's facts
+      const stoneEnd = typeof a.stoneend === 'string' ? a.stoneend.split(':') : null;
+      if (stoneEnd) await w.page.evaluate(([t, k, s]) => window.effectsDev.stonesEndAt(t, k, s), [Number(stoneEnd[0]), Number(stoneEnd[1]), stoneEnd[2] === 'still']);
       const sceneReduce = a.scenereduce === true || a.scenereduce === 'true';
       const flashing = typeof a.flashing === 'string' ? a.flashing : null;
       const stillRays = a.stillrays === true || a.stillrays === 'true';
@@ -2566,7 +2616,7 @@ try {
       // --block <tick>: on that tick of the ride the page hands the scene the Unbroken Charge's beat `block` (dev.ts, blockOn): the item is the scene's, the painter the game's own line; said in the still's facts
       const blockAt = typeof a.block === 'string' ? Number(a.block) : -1;
       if (blockAt >= 0) await w.page.evaluate(([t]) => window.effectsDev.blockOn(t), [blockAt]);
-      const motion = { ...(blockAt >= 0 ? { block: { tick: blockAt, by: 'the dev page: the beat `block` of the Unbroken Charge handed to the scene on that tick beside the rules\' own events (dev.ts, blockOn); the item is the scene\'s own and its painter the game\'s own line; the state of the rules is not written and the knight does not carry the fusion' } } : {}), ...(palette ? { markPalette: { word: palette, by: 'the dev page: the word handed to the scene as the app would hand it (src/scenes/level/view.ts, setMarkPalette); no line of the app hands it on this tree' } } : {}), ...(noRays ? { noRays: 'the dev page: the spark of the look smite painted by nothing, for a still to be laid beside the one with it' } : {}), ...(sceneReduce ? { sceneReduceMotion: true } : {}), ...(flashing ? { flashing } : {}), ...(stillRays ? { stillRays: 'the dev page: the bit of Reduce Motion on a copy of the item of each spark of the look smite, whatever the scene set; the scene itself lays the bit on every ring, spark and burst while its Reduce Motion is on (src/scenes/level/model.ts, STILLED, since T35): --scenereduce shows that' } : {}) };
+      const motion = { ...(stoneEnd ? { stonesEnd: { at: Number(stoneEnd[0]), kept: Number(stoneEnd[1]), reduceMotionBit: stoneEnd[2] === 'still', by: 'the dev page: every Rune Stone the rules list on tick `at` is painted from the next tick on as let go on it and kept `kept` ticks, by the game\'s own line on the item as it was on `at` (dev.ts, stonesEndAt); the rules fly the stone on, the state and the scene\'s list are not touched: NOT what the rules hold' } } : {}), ...(blockAt >= 0 ? { block: { tick: blockAt, by: 'the dev page: the beat `block` of the Unbroken Charge handed to the scene on that tick beside the rules\' own events (dev.ts, blockOn); the item is the scene\'s own and its painter the game\'s own line; the state of the rules is not written and the knight does not carry the fusion' } } : {}), ...(palette ? { markPalette: { word: palette, by: 'the dev page: the word handed to the scene as the app would hand it (src/scenes/level/view.ts, setMarkPalette); no line of the app hands it on this tree' } } : {}), ...(noRays ? { noRays: 'the dev page: the spark of the look smite painted by nothing, for a still to be laid beside the one with it' } : {}), ...(sceneReduce ? { sceneReduceMotion: true } : {}), ...(flashing ? { flashing } : {}), ...(stillRays ? { stillRays: 'the dev page: the bit of Reduce Motion on a copy of the item of each spark of the look smite, whatever the scene set; the scene itself lays the bit on every ring, spark and burst while its Reduce Motion is on (src/scenes/level/model.ts, STILLED, since T35): --scenereduce shows that' } : {}) };
       // --clock step: --tick counts the steps of the replay (tools/view.mjs counts so by default), not the world's ticks; the facts name both
       const got = await w.page.evaluate(([t, byStep]) => (byStep ? window.effectsDev.rideToStep(t) : window.effectsDev.rideToTick(t)), [tick, a.clock === 'step']);
       if (a.clock === 'step') console.log(`effects still: ${name}: step ${got.step} of the replay is world tick ${got.tick} (${got.end})`);
@@ -2576,10 +2626,19 @@ try {
       // --stun 2: the two living bodies of the window nearest the knight are shown to the scene as held, in a copy of the state (dev.ts, stunHere): said in the still's facts; the stills of --more show the rules' own state again
       const stunned = stun > 0 ? { ids: await w.page.evaluate(([n]) => window.effectsDev.stunHere(n), [stun]), by: 'the dev page, in a copy of the state: not of a ride' } : null;
       const bodies = await w.page.evaluate(() => window.effectsDev.bodies());
+      // --hiderider (for a sheet's measure alone): the knight's picture painted by nothing from here on (dev.ts, riderHidden), THE FIRST STILL OF THE JOB INCLUDED (the row O3506:
+      // before, the word was laid in the loop of the later stills alone and the still at --tick was drawn with him): said in the facts of this still and of every later one (`riderHidden`). The page's
+      // `paint` and the effects' own lines leave the knight's line as it stands (dev.ts, paint; index.ts, installEffects: no line of the rider), so he is painted by nothing in
+      // the still of the stand-ins too.
+      if (a.hiderider) await w.page.evaluate(() => window.effectsDev.riderHidden());
+      // --hide <looks> (for a sheet's twin alone) holds ON THE FIRST STILL OF THE JOB TOO (the row O3528: before, the word was laid in the loop of the later stills alone and the still
+      // at --tick was drawn with those shapes). It is laid INSIDE this draw, after the page's `paint(on)` and before the picture is shown, in each hand: `paint(on)` lays the effects'
+      // own lines anew (dev.ts, paint: installEffects), so a word laid before it would hide nothing. Said in the facts of this still (`hidden`), as the later stills say it.
+      const hideFirst = typeof a.hide === 'string' ? a.hide.split(',') : [];
       for (const mode of ['painted', 'standin']) {
-        const shot = await w.page.evaluate(([on]) => { window.effectsDev.paint(on); const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts, swings: window.effectsDev.placesOf('swing'), knight: window.effectsDev.placesOf('rider'), shapes: window.effectsDev.shapesListed() }; }, [mode === 'painted']);
+        const shot = await w.page.evaluate(([on, ls]) => { window.effectsDev.paint(on); for (const l of ls) window.effectsDev.blowHidden(l); const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts, swings: window.effectsDev.placesOf('swing'), knight: window.effectsDev.placesOf('rider'), shapes: window.effectsDev.shapesListed() }; }, [mode === 'painted', hideFirst]);
         const file = `${OUT}/level-${name}-t${tick}-${mode}${blood ? '' : '-blood-off'}${brightness === 100 ? '' : `-b${brightness}`}${quality === 'high' ? '' : `-${quality}`}.png`;
-        facts.push({ file, ...(veer ? { veer: { fromTick: veer[0], degreesALeg: veer[1], stampsALeg: veer[2], said: 'the dev page: its rider rides straight legs from that tick, each turned so from the leg before (dev.ts, veer): another ride than without' } } : {}), window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, quality, counts: shot.counts, swings: shot.swings, knight: shot.knight, shapes: shot.shapes, want, ...(noCorner ? { stonesNoCorner: 'the dev page: the Rune Stone handed `arc` below 0 (not told), as with no word of its last corner' } : {}), ...(muteShapes.length ? { mutedShapes: { looks: muteShapes, by: 'the dev page: the shapes of those looks painted by nothing, for a still to be laid beside the one with them' } } : {}), ...(mute.length ? { mutedRings: { looks: mute, by: 'the dev page: those rings painted by nothing, for a still to be laid beside the one with them' } } : {}), ...motion, ...(smites ? { smites: { mode: smites, by: 'the dev page, not the scene: the scene lists the look smite itself where the event says smite (src/scenes/level/model.ts), so `event` changes no picture; `big` and `all` are not the rules' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(stunned ? { stun: stunned } : {}), recent, inView: bodies, sha256: save(file, shot.url) });
+        facts.push({ file, ...(a.hiderider ? { riderHidden: true } : {}), ...(typeof a.hide === 'string' ? { hidden: { looks: a.hide.split(','), by: 'the dev page: the shapes of those looks painted by nothing, for a still to be laid beside the one with them' } } : {}), ...(veer ? { veer: { fromTick: veer[0], degreesALeg: veer[1], stampsALeg: veer[2], said: 'the dev page: its rider rides straight legs from that tick, each turned so from the leg before (dev.ts, veer): another ride than without' } } : {}), window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, quality, counts: shot.counts, swings: shot.swings, knight: shot.knight, shapes: shot.shapes, want, ...(noCorner ? { stonesNoCorner: 'the dev page: the Rune Stone handed `arc` below 0 (not told), as with no word of its last corner' } : {}), ...(muteShapes.length ? { mutedShapes: { looks: muteShapes, by: 'the dev page: the shapes of those looks painted by nothing, for a still to be laid beside the one with them' } } : {}), ...(mute.length ? { mutedRings: { looks: mute, by: 'the dev page: those rings painted by nothing, for a still to be laid beside the one with them' } } : {}), ...motion, ...(smites ? { smites: { mode: smites, by: 'the dev page, not the scene: the scene lists the look smite itself where the event says smite (src/scenes/level/model.ts), so `event` changes no picture; `big` and `all` are not the rules' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(stunned ? { stun: stunned } : {}), recent, inView: bodies, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${got.tick}, bodies ${got.enemies}, ${got.pxPerL.toFixed(2)} px a L; in the last half second: deaths ${recent.filter((d) => d.type === 'kill').length}, hits ${recent.filter((d) => d.type === 'hit').length}; stand-ins ${shot.counts.standIns}, pictures ${shot.counts.pictures}`);
       }
       await w.page.evaluate(() => { window.effectsDev.paint(true); window.effectsDev.stunHere(0); });
@@ -2657,10 +2716,10 @@ try {
           marksSaid = { laid: await w.page.evaluate(([ls]) => window.effectsDev.marksStand(ls), [list]), by: 'the dev page: stand-in danger marks in a copy of the state, standing where they were laid; they hurt nobody; not of a ride' };
         }
         // --hide mutation_holy,mutation_storm (for a sheet's twin alone): the shapes of those looks painted by nothing from here on (dev.ts, blowHidden), so that a still with them and
-        // a still without, the same tick at the same share of it, tell what their painter laid and where: said in the still's facts (`hidden`)
+        // a still without, the same tick at the same share of it, tell what their painter laid and where: said in the still's facts (`hidden`). The first still of the job
+        // lays it in its own draw (above, the row O3528); the tool calls `paint(true)` after that still, so it is laid here again for the later ones, as it always was
         if (typeof a.hide === 'string') await w.page.evaluate(([ls]) => { for (const l of ls) window.effectsDev.blowHidden(l); }, [a.hide.split(',')]);
-        // --hiderider (for a sheet's measure alone): the knight's picture painted by nothing from here on (dev.ts, riderHidden): said in the still's facts (`riderHidden`)
-        if (a.hiderider) await w.page.evaluate(() => window.effectsDev.riderHidden());
+        // --hiderider: laid before the FIRST still of the job (above, the row O3506), and it holds for every still of this loop
         // --riderbox (for a measure alone): the box the scene answers a painter for the knight where a mark's edges are painted is read and said in the still's facts (`riderBox`, L, and `riderBoxPx`)
         if (a.riderbox) await w.page.evaluate(() => window.effectsDev.riderBoxWatch());
         // --sparks small|foes --sparkskeep 0.75,1.3,0.1,0.5,0.3 --sparkspaint 0.7: A SHEET'S OFFER OF THE STORM LINE'S SPARKS, nothing of it in the game (dev.ts, sparksAs;

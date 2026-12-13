@@ -1,0 +1,14 @@
+"""ONE picture laid: floor reader 3's mark picture (a PNG of 4,331,118 B, over the bound of a proof) saved as a JPEG of the same px. Writes over nothing."""
+import hashlib, sys
+from pathlib import Path
+from PIL import Image
+src = Path('/home/user/.perplexity/attachments/edb88c0206344b42abdf21f16a7b794f/mark-on-wide.png')
+dst = Path('/home/user/workspace/dusk-knight/assets-src/fx-flare/proof') / "Dusk Knight - Working - The blocks that flash more than three times in the busiest second with Flashing on, drawn on the games own picture, a measure - main c8fa7029 - 1920x1080.jpg"
+if hashlib.md5(src.read_bytes()).hexdigest() != 'bb729bdf48bd8cd819443fddab7436c9': sys.exit('the PNG is not the one named')
+if dst.exists(): sys.exit('it stands: a picture is never written over')
+im = Image.open(src).convert('RGB')
+if im.size != (1920, 1080): sys.exit('not 1920 by 1080')
+im.save(dst, quality=90)
+b = dst.read_bytes()
+if len(b) > 3_000_000: dst.unlink(); sys.exit('over 3,000,000 B: not laid')
+print(dst.name, im.size, len(b), hashlib.md5(b).hexdigest())

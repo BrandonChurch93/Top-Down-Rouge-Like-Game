@@ -1,0 +1,141 @@
+{
+ "row": "O1147",
+ "leaf": "Dusk Knight - The mounts frost breath, one offer beside the approved MU6-1 at the games size, the palest and the darkest floor and the games own tick 723 of Borderland Keep level 1, the computer, nothing built - main c8fa7029 - 1976x2634.jpg",
+ "leafBytes": 2181340,
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "tick": 723,
+ "pxPerL": 106.66666666666667,
+ "reachL": 2,
+ "deg": 45.0,
+ "dirRad": 1.963741720681664,
+ "most": 0.45,
+ "muzzleL": [
+  0.5105,
+  -0.5105
+ ],
+ "take": {
+  "file": "assets-src/fx-frost/original/t2_frost.png",
+  "sha256": "c59bb04036d8761b172edeb37d277cfa8e820baef90ae470731136ecfb918139",
+  "plumes": 3,
+  "plumePx": [
+   320,
+   197
+  ]
+ },
+ "approved": {
+  "MU6-1": {
+   "path": "references/approved/Dusk Knight - Approved - MU6-1 - Mutation on the horse Frost step 1 - 1449x1085.png",
+   "sha256": "39459dea3a534e05d1d5ec0743b68f041997def5bc14f34ef4d3657871c9e59c"
+  },
+  "palest": {
+   "path": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+   "sha256": "01baca952ec942bedeac8e08ec8df21a7e650ff6c8727cf6a02fbce7d0881433"
+  },
+  "darkest": {
+   "path": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+   "sha256": "a84c83508470f3e9d6775f62667960441ad0a83cafc66b066eb0fd4737dc3950"
+  }
+ },
+ "gameLeaf": {
+  "file": "Dusk Knight - The frosts breath at stage 1, every tick of one from 720, with and without, Borderland Keep level 1, the computer, the page of 56e20bc4 - main c8fa7029 - 5442x2160.jpg",
+  "sha256": "8e2db64713dcc4678824d97d6858dd5a3f85fb9ca522c5400c42c78ca6df0a56",
+  "rows": [
+   [
+    227,
+    768
+   ],
+   [
+    869,
+    1410
+   ],
+   [
+    1474,
+    2013
+   ]
+  ],
+  "column": [
+   1497,
+   1976
+  ],
+  "cutPx": [
+   649,
+   408,
+   1127,
+   947
+  ]
+ },
+ "picks": {
+  "MIST": 0.7,
+  "BLUR": 9,
+  "NOISE": 6,
+  "POINT_PX": 8,
+  "FAR": 1.05,
+  "ROOM": 1.5,
+  "MU_MUZZLE": [
+   1000,
+   590
+  ],
+  "MU_PLACE_X": 700,
+  "MU_PUFF": [
+   985,
+   480,
+   1180,
+   720
+  ],
+  "riderMadeSmallerBy": 0.18151111111111112
+ },
+ "measured": {
+  "floors": {
+   "palest": {
+    "pxChanged": 15930,
+    "greatestChangeOf255": 106,
+    "nearestChangedPxToTheMuzzlePx": 0.49,
+    "farthestFromThePlaceAsAShareOfTheReach": 0.992,
+    "shareOfTheChangedPxInsideTheRulesCone": 0.901,
+    "thePlumeAlone": {
+     "pxChanged": 10383,
+     "greatestChangeOf255": 106,
+     "nearestChangedPxToTheMuzzlePx": 0.49,
+     "farthestFromThePlaceAsAShareOfTheReach": 0.992,
+     "shareOfTheChangedPxInsideTheRulesCone": 0.886,
+     "greatestWidthAcrossPx": 102.6
+    },
+    "theApprovedPuffPx": 457
+   },
+   "darkest": {
+    "pxChanged": 17078,
+    "greatestChangeOf255": 98,
+    "nearestChangedPxToTheMuzzlePx": 0.49,
+    "farthestFromThePlaceAsAShareOfTheReach": 0.991,
+    "shareOfTheChangedPxInsideTheRulesCone": 0.876,
+    "thePlumeAlone": {
+     "pxChanged": 10358,
+     "greatestChangeOf255": 98,
+     "nearestChangedPxToTheMuzzlePx": 0.49,
+     "farthestFromThePlaceAsAShareOfTheReach": 0.991,
+     "shareOfTheChangedPxInsideTheRulesCone": 0.887,
+     "greatestWidthAcrossPx": 102.3
+    },
+    "theApprovedPuffPx": 466
+   }
+  },
+  "land1": {
+   "pxChanged": 24514,
+   "greatestChangeOf255": 114,
+   "nearestChangedPxToTheMuzzlePx": 0.29,
+   "farthestFromThePlaceAsAShareOfTheReach": 0.981,
+   "shareOfTheChangedPxInsideTheRulesCone": 0.665,
+   "theGameAsItIsPxChanged": 13512,
+   "thePlumeAlone": {
+    "pxChanged": 22375,
+    "greatestChangeOf255": 114,
+    "nearestChangedPxToTheMuzzlePx": 0.29,
+    "farthestFromThePlaceAsAShareOfTheReach": 0.981,
+    "shareOfTheChangedPxInsideTheRulesCone": 0.655
+   },
+   "muzzleFromTheConesMiddleLineDeg": 107.4
+  }
+ },
+ "coneAcrossAtItsFarEndPx": 176.7,
+ "faults": "(1) DOES NOT MATCH THE APPROVED PICTURE: MU6-1 shows a small puff of cold air with ice, no larger than the mount's head, at the muzzle; the offer is a plume as long as the rules' cone, larger than the mount on the game's own tick. It leaves the head, as BUILD-56 wants, but it is not the approved puff: its shape is take 2's, a comet with a point. (2) ONE THING READS AS ANOTHER: the plume keeps take 2's dark outline and its ring of round crystals, so at the game's size it reads as a pale leaf or a cloud drawn in outline lying flat on the ground, more than as air; on the palest floor little but that outline is found. (3) PARTS PASS THROUGH EACH OTHER: on the game's own tick the rules' cone points down the screen while the mount faces left, so the plume runs from the muzzle down past the mount's chest to reach the cone and lies over the rider's bar and a pickup; the paint is laid over what stands there, not behind it. (4) PAINT OUTSIDE THE SHAPE THAT ACTS: the stretch from the muzzle to the cone is not in the rules' cone (the share inside is measured above; on the game's own tick a third of the paint lies outside): a player may read a hit where there is none. (5) EMPTY OR UNFINISHED AREA: where the mount faces along the cone the plume is narrower than the cone at its far end and the mist beside it is faint, so the cone's corners are nearly bare; the cone's first quarter, at the rider, is bare by design. (6) STRETCHED OR SMEARED SURFACE: the mist is the plume's paint spread wide and blurred; at the head, three times, it is a smear without grain. (7) VISIBLE SEAM OR EDGE: softer than the game's ruled wedge, but the mist still ends along the cone's two sides in a straight feathered line. (8) NOT JUDGED HERE: motion. The three moments are stills by a script; whether it reads as a gust, pops or floats at the game's pace wants the game's own ticks and a film. The muzzle moves with the gallop's keys, so a point pinned to the mean muzzle may float off the head from key to key. NOT ON THIS SHEET: the iPad and the phones; stages 2 and 3; a crowd; a breath to the right in the game; MU6-2 and MU6-3. MY PICK: nothing built; the offer waits for the look sample and the lead's compare. If it is built later, my pick is the plume without its dark outline, laid behind the mount's body, and the cone's mist from the game's own keys."
+}

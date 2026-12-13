@@ -112,6 +112,10 @@ export function lineAt(line: BoltLine, s: number): { x: number; y: number; piece
   return { x: line.x[k]! + Math.cos(line.way[k]!) * d, y: line.y[k]! + Math.sin(line.way[k]!) * d, piece: k };
 }
 
+// PICK (the keeper's row O1499, "the quarrels three faults at 300 (ruled built as arrowed)", the lead's mail of Dec 5, 2026, 6:15 AM MT;
+// game-plan/BALANCE-feel.md l.203 gives the missile's most length and the fit and names no look of an arrow at 300 percent): the quarrel stays as
+// built, an arrow; its three faults stand on Phase 3's look list and nothing of them is cured before it. Undone by a redraw of QUARREL's shares
+// below, a failing test first.
 // PICKS Q1 to Q7 of the sheet, each with the plan's line above:
 export const QUARREL = {
   /** Q1 (BALANCE-feel.md l.203 "a painted missile is at most `shot_body_max_len_L` long"): the quarrel's own length, tip to nock, as a share of that most. */

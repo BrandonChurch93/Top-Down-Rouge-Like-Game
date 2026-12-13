@@ -55,6 +55,7 @@ import type { SparkFoe, SparkWords } from './sparks';
 import { WING_ROOTED as WING_ROOTED_FRAMES, wingOffer, wingRooted } from './wings';
 import { censerDrift as censerDriftPainter } from './drift';
 import { busiestOf } from './busiest';
+import { toTheStep } from './steps';
 import type { StepEvents } from './busiest';
 import type { DriftCurl, DriftOffer } from './drift';
 import riderRigOfWing from '../../rider/rig.json';
@@ -113,6 +114,7 @@ import { REACH, REACH_STATE, greatswordReach, tellFill } from '../reach';
 import { lightLeft, listed } from '../weapons';
 import { HUNT_MARK as HUNT_MARK_WORD, MARK as MARK_LOOK, huntMark } from '../hunt';
 import { SHUFFLE_DUST_LOOK, shuffleBoot, shuffleDust } from '../ogre';
+import { DUST_CLOUD_FANNED, DUST_CLOUD_HANGS, DUST_CLOUD_LOOK, dustCloud, dustCloudPuffs } from '../cloud';
 import { shuffleDustTicks } from '../../../scenes/level/kinds';
 import { STONE_BOUNCE_LOOK, STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from '../stones';
 import { isOver, pyreRing } from '../pyre';
@@ -1028,6 +1030,27 @@ function withShuffleStand(st: State): State {
 }
 
 /**
+ * STAND-IN CLOUDS OF THE DEATHSHEAD'S DUST for a first sheet, NOTHING OF THE GAME (the lead's sm113 of Dec 12, 2026, 11:50 PM MT: "his first take comes to me
+ * on ONE sheet: the cloud alone, with the knight inside and outside it, with a danger mark inside it, on the palest and the darkest ground of that land,
+ * computer and upright phone at true size"; the scene hands no item of the look yet, its row O338 comes first, and the page's ride of the Glade reaches no
+ * Moth). As the shuffle dust's stand-in above: for each cloud one ring of the Pyre Nova's look is shown to the scene's DRAW in a copy of the state on the
+ * tick it was laid alone, and on that twin the page lays THE GAME'S OWN PAINTER (../cloud.ts, dustCloud) with an item worded as that file says the scene
+ * hands it. The scene lists the twin where it lists the Pyre Nova's ring; where the cloud itself is listed is the scene's row, not shown by this. The
+ * rules' state is not written. NO BODY stands at it.
+ */
+const CLOUD_STAND_BASE = Number.MAX_SAFE_INTEGER - 8100;
+type CloudStand = { x: number; y: number; r: number; t: number; state: string; since: number; until: number | undefined; back: number; angle: number; told: boolean; still: boolean };
+let cloudStood: { at: number; on: boolean; clouds: CloudStand[] } | null = null;
+let cloudBefore: { painter: WorldPainter | null } | null = null;
+const dustCloudTicks = (): number => ticksOf(settingNumber('deathshead.cloud_life_s'));
+function withCloudStand(st: State): State {
+  const s = cloudStood;
+  if (!s || s.at !== st.clock.tick) return st;
+  const twins = s.clouds.map((c, i) => ({ id: CLOUD_STAND_BASE - i, slot: -1, weapon: PYRE_LOOK, form: 'base', from: c.since, until: s.at, phase: 'live', shape: { kind: 'ring', x: c.x, y: c.y, rInner: 0, rOuter: c.r } }));
+  return { ...st, shapes: [...(st.shapes ?? []), ...twins] } as unknown as State;
+}
+
+/**
  * THE WILD HUNT'S MARK ON A FOE, A SHEET'S STAND-IN, NOTHING OF THE GAME (the lead's fx26 of Dec 9, 2026, 3:23 PM MT: "Step one, YES now: a SHEET laid by hand,
  * nothing built: your thin pale violet ring under a marked foe, at true size on the darkest floor and the palest paving, computer and upright phone, alone, in a
  * crowd of marked and unmarked foes, and inside a foes danger mark (held down there by l.1208)"). The rules mark a falcon's target for `f_wildhunt_mark_s` and the
@@ -1165,7 +1188,7 @@ function withWingLast(st: State): State {
 }
 
 function shownState0(): State {
-  const real = withHuntMarks(withShuffleStand(withWingLast(withTellAhead(withReachTwins(need().state)))));
+  const real = withHuntMarks(withCloudStand(withShuffleStand(withWingLast(withTellAhead(withReachTwins(need().state))))));
   const st0 = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
   // `markStand`: the stand-in mark stands where it was laid from its tell's first tick to the tick before its end, live from its own `liveAt` (a film's)
   const markNow = marked && marked.on && (marked.tick === real.clock.tick || (marked.until !== undefined && real.clock.tick > marked.tick && real.clock.tick < marked.until));
@@ -1414,6 +1437,18 @@ function calmListed(): number {
 let stonesCornerOff = false;
 /** `arc` on a flown circle whose shape says no `sinceTurn`: any length below 0 (the contract at `shape`, T55). No length of the game. */
 const NOT_TOLD = -1;
+/**
+ * For a sheet alone (`stonesEndAt`; the keeper's row O2866): A STONE'S END ON A KEEP THE SCENE DOES NOT KEEP YET. Every Rune Stone the rules list on the tick `at` is
+ * painted from the next tick on as a stone the rules let go on `at` and the scene kept `kept` ticks: the game's own line is handed THE ITEM AS IT WAS ON `at` (its
+ * place, its way, its trace's words) with `endAt` = `at` and `keptUntil` = `at` + `kept` (src/contracts/world.ts at `keptUntil`), and with the bit of Reduce motion
+ * where `still` (the scene lays that bit on no weapon's shape). A STAND-IN for the scene's keep of a stone on the plan's time (the cue W040's length, asked of the
+ * scene builder on Dec 12, 2026, 6:17 PM MT): the rules fly the stone on and the scene lists it where it flies; the state and the scene's list are not touched,
+ * and what is painted is NOT what the rules hold from `at` on. A stone thrown after `at` is painted as the game paints it.
+ */
+let stonesEnd: { at: number; kept: number; still: boolean } | null = null;
+const stonesHeld = new Map<number, { tick: number; item: WorldItem }>();
+/** The tick the stand-in above last painted on: what `shapesListed` says of a held stone is of that picture. */
+let stonesSeen = -1;
 function reRing(): void {
   if (raysStill) {
     const rays = smiteSparkPainter(frameInfo);
@@ -1431,6 +1466,19 @@ function reRing(): void {
   if (stonesCornerOff) {
     const game = weaponLines(frameInfo).find((l) => l.look === STONE_LOOK)!.painter;
     register('shape', STONE_LOOK, ANY, (item, sink) => game({ ...item, arc: NOT_TOLD }, sink));
+  }
+  if (stonesEnd) {
+    const end = stonesEnd;
+    const game = weaponLines(frameInfo).find((l) => l.look === STONE_LOOK)!.painter;
+    register('shape', STONE_LOOK, ANY, (item, sink) => {
+      const now = sink.now ?? 0;
+      stonesSeen = Math.floor(now);
+      // up to `at`: the game's picture, and the item of a stone the rules still list is held, tick by tick (the last held is the one of `at`)
+      if (now <= end.at) { if (item.endAt === undefined) stonesHeld.set(item.id, { tick: Math.floor(now), item: { ...item } }); game(item, sink); return; }
+      const held = stonesHeld.get(item.id);
+      if (!held || held.tick !== end.at) { game(item, sink); return; }
+      game({ ...held.item, endAt: end.at, keptUntil: end.at + end.kept, flags: end.still ? held.item.flags | REDUCE_MOTION : held.item.flags }, sink);
+    });
   }
   if (shapesUnlit.size) {
     const lines = new Map([...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => [l.look, l]));
@@ -1698,14 +1746,13 @@ const effectsDev = {
   },
   /**
    * `rideToStep`: the ride played on until so many steps of the rules are played (the count of an input of a
-   * replay: tools/view.mjs, `--clock step`, its default), world tick by world tick. The world tick stands
-   * still while a hand of cards is open, so the step asked for may lie in such a stand: the answer names the
-   * step and the world tick reached.
+   * replay: tools/view.mjs, `--clock step`, its default), the steps that lack and no more (steps.ts, toTheStep).
+   * The world tick stands still while a hand of cards is open, so the step asked for may lie in such a stand:
+   * it is reached there (row O3486; before it the page rode on world tick by world tick and passed over the
+   * stand), and the answer names the step and the world tick reached.
    */
   rideToStep(step: number): { end: string; tick: number; step: number; hz: number; enemies: number; pxPerL: number } {
-    let got = this.rideToTick(need().state.clock.tick);
-    while (played < step && got.end === 'reached') got = this.rideToTick(need().state.clock.tick + 1);
-    return got;
+    return toTheStep({ now: () => this.rideToTick(need().state.clock.tick), on: (n) => this.rideOn(n) }, step);
   },
   rideToTick(tick: number): { end: string; tick: number; step: number; hz: number; enemies: number; pxPerL: number } {
     const sim = need();
@@ -2263,6 +2310,37 @@ const effectsDev = {
     const boot = shuffleBoot(s.x, s.y, s.r, s.angle, s.facing);
     const [atPx, bootPx] = effectsDev.pointsDrawn([{ x: s.x, y: s.y }, { x: boot.x, y: boot.y }]);
     return { tick: now, age, lifeTicks: life, t: (age + share) / life, size: s.r, angle: s.angle, facing: s.facing, atPx: atPx!, bootPx: bootPx!, radiusPx: s.r * k };
+  },
+  /**
+   * STAND-IN CLOUDS (see `withCloudStand`): each so far off the rider (in L), of the Dust Ball's own ring radius as the rules read it (kit card S2, Tell,
+   * radius_L), at the share `t` of its life (or of the fan's cue where `state` is the fan's word), `state` as ../cloud.ts words it, `ago` the ticks since
+   * that state began, `held` as the scene words a cloud the Moth is lost at (no `until`) with `back` the tick its search began at (0: not told), `angle` the
+   * way the fan throws (none: no way told), `still` with the bit of Reduce Motion. Shown on this tick alone; null takes them away. `on` false: the
+   * twins stand and nothing is painted on them (the sheet's twin picture). What it returns says where each middle falls in the picture by the scene's own
+   * camera (pointsDrawn) and its radius in px, for a measure on the drawn still.
+   */
+  cloudStandHere(clouds: { dx: number; dy: number; t: number; state?: string; ago?: number; held?: boolean; back?: number; angle?: number; told?: boolean; still?: boolean }[] | null, on = true): { tick: number; lifeTicks: number; radiusL: number; radiusPx: number; clouds: { t: number; state: string | null; atPx: { px: number; py: number }; puffs: number }[] } | null {
+    if (clouds === null) { cloudStood = null; return null; }
+    const st = need().state, now = st.clock.tick;
+    const r = kitCardNumber('S2', 'Tell', 'radius_L'), life = dustCloudTicks();
+    const laid: CloudStand[] = clouds.map((c) => ({ x: st.rider.pos.x + c.dx, y: st.rider.pos.y + c.dy, r, t: c.t, state: c.state ?? DUST_CLOUD_HANGS, since: now - (c.ago ?? Math.round(c.t * life)), until: c.held === true || c.state === DUST_CLOUD_FANNED ? undefined : now - (c.ago ?? Math.round(c.t * life)) + life, back: c.back ?? 0, angle: c.angle ?? 0, told: c.told !== false && c.angle !== undefined, still: c.still === true }));
+    cloudStood = { at: now, on, clouds: laid };
+    const before = (cloudBefore ??= { painter: lookFor('shape', PYRE_LOOK, ANY) }).painter;
+    const game = dustCloud(frameInfo, life);
+    const asItem = (item: WorldItem, c: CloudStand): WorldItem => ({ ...item, kind: 'ring', look: DUST_CLOUD_LOOK, x: c.x, y: c.y, size: c.r, size2: c.told ? 1 : 0, angle: c.told ? c.angle : 0, facing: 1, state: c.state, stateSince: c.since, until: c.until, value: c.back, t: c.t, flags: c.still ? REDUCE_MOTION : 0 });
+    register('shape', PYRE_LOOK, ANY, (item, sink) => {
+      const k = CLOUD_STAND_BASE - item.id;
+      if (!(k >= 0 && k < 1000)) { before?.(item, sink); return; }
+      if (isOver(item)) return;   // a stand-in of this page is laid once, on the first listing (R192)
+      const stood = cloudStood, c = stood?.clouds[k];
+      if (!stood || !stood.on || !c) return;
+      game(asItem(item, c), sink);
+    });
+    const cam = (scene as unknown as { model: { camera: { w: number; h: number } } }).model.camera;
+    const k = Math.max(width / cam.w, height / cam.h);
+    const at = effectsDev.pointsDrawn(laid.map((c) => ({ x: c.x, y: c.y })));
+    const bare = { kind: 'ring', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, angle: 0, facing: 1, look: DUST_CLOUD_LOOK, t: 0, flags: 0 } as unknown as WorldItem;
+    return { tick: now, lifeTicks: life, radiusL: r, radiusPx: r * k, clouds: laid.map((c, i) => ({ t: c.t, state: c.state, atPx: at[i]!, puffs: dustCloudPuffs(asItem({ ...bare, id: CLOUD_STAND_BASE - i }, c), frameInfo, life, now + 1).length })) };
   },
   /**
    * The same picture once more with the look `shuffleDust` painted by NOTHING (a sheet's twin: a still with the dust and a still without, the same tick at
@@ -3589,6 +3667,8 @@ const effectsDev = {
   muteShapes(looks: string[]): string[] { shapesMuted.clear(); for (const l of looks) shapesMuted.add(l); installEffects(); reRing(); return [...shapesMuted]; },
   /** The Rune Stone painted as with no word of its last corner (a control of a measure; `stonesCornerOff` above). */
   stonesNoCorner(on: boolean): boolean { stonesCornerOff = on; installEffects(); reRing(); return stonesCornerOff; },
+  /** Every Rune Stone the rules list on tick `at` painted from the next tick on as let go on it and kept `kept` ticks, with the bit of Reduce motion where `still` (a stand-in for the scene's keep; `stonesEnd` above). `kept` 0: off. */
+  stonesEndAt(at: number, kept: number, still: boolean): { at: number; kept: number; still: boolean } | null { stonesEnd = kept > 0 ? { at, kept, still } : null; stonesHeld.clear(); stonesSeen = -1; installEffects(); reRing(); return stonesEnd; },
   reduceRings(on: boolean): boolean { ringsReduced = on; if (on) reRing(); else { installEffects(); reRing(); } return ringsReduced; },
   /**
    * For a sheet alone: the Smite's rays where the scene lists a plain spark. 'event': the sparks of
@@ -3805,7 +3885,7 @@ const effectsDev = {
    * is the rules' own of the tick; the knight's picture is laid between his last place and this one, so the
    * two may lie up to a tick's ride apart. Read only.
    */
-  shapesListed(): { look: string; shape: string; sizeL: number; px: number; py: number; p2x: number; p2y: number; endAt?: number; keptUntil?: number; stepL?: number; wayRad?: number; sinceTurnL?: number }[] {
+  shapesListed(): { look: string; shape: string; sizeL: number; px: number; py: number; p2x: number; p2y: number; endAt?: number; keptUntil?: number; stepL?: number; wayRad?: number; sinceTurnL?: number; heldPx?: number; heldPy?: number; heldEndAt?: number; heldKeptUntil?: number }[] {
     const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
     const cam = model.camera;
     const k = Math.max(width / cam.w, height / cam.h);
@@ -3821,7 +3901,15 @@ const effectsDev = {
     // a flown circle's words as the scene hands them to its painter (src/contracts/world.ts at `shape`): the length of its last step, its way, and how far it
     // has flown since its way last turned (`arc`, T55; 0: not told or nought), so that a sheet's script can set what was drawn beside what the rules said
     const flown = (it: WorldItem): { stepL?: number; wayRad?: number; sinceTurnL?: number } => (it.kind === 'shape' && it.shape === 'circle' && it.size2 > 0 ? { stepL: it.size2, wayRad: it.angle, sinceTurnL: it.arc } : {});
-    return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}), ...flown(it) }));
+    // a Rune Stone the page paints as let go (`stonesEndAt`): where the page laid its stand-in, by the same camera, beside the place of the stone the scene lists in its stead; a sheet's
+    // script sets this beside what it reads on the DRAWN picture and never takes it for it
+    const held = (it: WorldItem): { heldPx?: number; heldPy?: number; heldEndAt?: number; heldKeptUntil?: number } => {
+      const h = stonesEnd && it.kind === 'shape' && it.look === STONE_LOOK ? stonesHeld.get(it.id) : undefined;
+      if (!stonesEnd || !h || h.tick !== stonesEnd.at || stonesSeen <= stonesEnd.at) return {};
+      const q = place(h.item);
+      return { heldPx: q.px, heldPy: q.py, heldEndAt: stonesEnd.at, heldKeptUntil: stonesEnd.at + stonesEnd.kept };
+    };
+    return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}), ...flown(it), ...held(it) }));
   },
   /**
    * FOR THE ONE METHOD OF MEASURING FLASHES (the lead's fx99 of Dec 11, 2026, 12:27 AM MT): the drawn picture read back and brought to blocks of `blockPx`

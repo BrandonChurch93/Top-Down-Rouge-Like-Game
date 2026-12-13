@@ -21,6 +21,12 @@
     { "name": "blood-1", "file": "pieces/blood-1.png", "from": "original/t1_matter.png" },
     { "name": "blood-2", "file": "pieces/blood-2.png", "from": "original/t1_matter.png" },
     { "name": "grit", "file": "pieces/grit.png", "from": "original/t1_matter.png" },
-    { "name": "glint", "file": "pieces/glint.png", "from": "original/t1_glow.png" }
+    { "name": "glint", "file": "pieces/glint.png", "from": "original/t1_glow.png" },
+    { "name": "puff-1", "file": "pieces/puff-1.png", "from": "original/t1_puff.png" },
+    { "name": "puff-2", "file": "pieces/puff-2.png", "from": "original/t1_puff.png" },
+    { "name": "puff-3", "file": "pieces/puff-3.png", "from": "original/t1_puff.png" },
+    { "name": "puff-4", "file": "pieces/puff-4.png", "from": "original/t1_puff.png" },
+    { "name": "puff-5", "file": "pieces/puff-5.png", "from": "original/t1_puff.png" },
+    { "name": "puff-6", "file": "pieces/puff-6.png", "from": "original/t1_puff.png" }
   ]
 }
