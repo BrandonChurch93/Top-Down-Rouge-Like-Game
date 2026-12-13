@@ -37,7 +37,7 @@ function smoke(f: Fire): void {
 function star(f: Fire): void {
   const own = (f.own['star'] ??= {}) as JsonObject;
   // PICK (BALANCE-weapons.md l.1129, "flash every 1.0 s", names no wind-up and no length of a flash): the
-  // flash is one tick, the tick its cooldown starts; the Ray's wind-up and sweep are not kept.
+  // flash is one tick, the tick its cooldown starts; the Ray's wind-up and sweep are not kept. To undo: the tick the hit falls on, read from `flashes`.
   // The tick the next flash falls on, as the cooldown holds it before this tick's turn (frame.ts, cycle).
   const due = ownNumber(own, 'nextAt', f.now);
   const flashes = cycle({ ...f, own }, row(f, 'beam_cooldown_s'));
@@ -70,7 +70,7 @@ function star(f: Fire): void {
     // PICK above; the ruling asks the tell "from the first tick of the wind-up"; l.1239, the beams take the
     // stats "as the Saint's Ray"): the tell lies for the Ray's own wind-up, w_ray_windup_s, BEFORE the flash's
     // cooldown ends, and never from sooner than the tick after the flash before it. So the first flash of a
-    // carry, on its first tick, has none. No hit moves. The lead's working value of 6:16 PM MT.
+    // carry, on its first tick, has none. No hit moves. The lead's working value of 6:16 PM MT. To undo: this one `show` and its `from`.
     const from = Math.max(due - f.ctx.ticks(num('w_ray_windup_s')), ownNumber(own, 'startAt', f.now) + 1);
     if (f.now >= from && f.now < due) for (let b = 0; b < beams; b++) show(f, `tell${b}@${due}`, beamAt(b), { from, until: due - 1, phase: 'tell' });
     return;
@@ -79,7 +79,7 @@ function star(f: Fire): void {
   // For the scene (contract 3, W1): the beams of this flash, each from the knight to its end, on its one tick.
   for (let b = 0; b < beams; b++) flash(f, `beam${b}@${f.now}`, beamAt(b));
   // PICK (BALANCE-weapons.md l.1129, "for 12 damage on each foe they cross"): a foe that two beams cross,
-  // near the knight where they meet, is hit once a flash.
+  // near the knight where they meet, is hit once a flash. To undo: one `hit` for each beam that crosses the foe.
   // Stable id order. For a guard, as the Ray's pass (saints_ray.ts): a direct hit from the beams' root, the
   // knight's place; no pierce.
   for (const e of foes(f.state)) if (crossed(e)) hit(f, e, damage, { smite: true, from: at });

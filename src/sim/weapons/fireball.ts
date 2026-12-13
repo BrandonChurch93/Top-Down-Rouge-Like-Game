@@ -66,8 +66,8 @@ export function burst(f: Fire, blasts: Blast[], radius: number, damage: number, 
     // For the scene (contract 3, W1): the blast's circle, a tell while the ball is in the air, live while it hits.
     show(f, `blast${b.n}`, { kind: 'circle', x: b.x, y: b.y, r: b.radius }, { from: b.cast, until: b.to - 1, phase: f.now < b.from ? 'tell' : 'live' });
     if (f.now < b.from) continue;
-    // PICK (game-plan/SOUND.md l.287, "The ball lands", l.288, "five blasts land together"): the beat `land`
-    // is sent once on a tick, at the first of the blasts that land on it, however many land together.
+    // PICK (game-plan/SOUND.md l.287, "The ball lands", SOUND.md l.288, "five blasts land together"): the beat `land`
+    // is sent once on a tick, at the first of the blasts that land on it, however many land together. To undo: the `landed` of this `if`.
     if (f.now === b.from && !landed) {
       landed = true;
       beat(f, 'land', b);
@@ -122,7 +122,7 @@ function tick(f: Fire): void {
   const cooldown = row(f, 'cooldown_s');
   const radius = sized(f, row(f, 'radius_L'));
   const blasts = ownList<Blast>(f.own, 'blasts');
-  // PICK (WPN l.128): the spot is chosen as the cast starts, the tick the cooldown is over.
+  // PICK (WPN l.128): the spot is chosen as the cast starts, the tick the cooldown is over. To undo: the tick `densestSpot` is asked on.
   const spot = densestSpot(f, radius);
   if (cycle(f, cooldown, spot !== undefined) && spot) {
     const scale = animScale(periodS(f, cooldown), num('w_fireball_anim_s'));
@@ -132,7 +132,7 @@ function tick(f: Fire): void {
     if (rowHas(f, 'blasts')) {
       // Evolved: the spot and the plus; each Quiver extra one more child on a diagonal.
       // PICK (BALANCE-weapons.md l.346, "each extra adds one child blast on a diagonal", names no order):
-      // the first extra sits half a step of the plus clockwise of the facing, the next ones on from it.
+      // the first extra sits half a step of the plus clockwise of the facing, the next ones on from it. To undo: the last word handed to the second `blastsAt`.
       const children = row(f, 'blasts') - 1;
       const all = blastsAt(f, spot, landsAt, 1, children, offset, 0);
       const diagonals = blastsAt(f, spot, landsAt, share, children, offset, TURN / children / 2).slice(1, 1 + f.d.extraCount);
@@ -161,7 +161,7 @@ type Sent = Blast & { radius: number; damage: number; gain: number; push: number
  * one made on this tick, and takes this tick's radius, the row's hit, the build's Damage, the row's push and
  * its Burn. From there `burst` reads them from the blast: its tell, its circle, its hits. The ball's landing
  * tick was taken at the cast before (the row's lob under the build's Projectile speed).
- * PICK (l.30 names "launch"; the plan names no tick of a cast for it): the cast's first tick, the tick the
+ * PICK (BALANCE-build.md l.30 names "launch"; the plan names no tick of a cast for it): the cast's first tick, the tick the
  * blast is made and its spot and landing tick are chosen (the PICK of WPN l.128 in `tick`). To undo: read
  * the five from `burst`'s own words in the loop.
  * The Comet Flail's balls (comet_flail.ts) are made by `blastsAt` and read by `burst`: they take theirs here.

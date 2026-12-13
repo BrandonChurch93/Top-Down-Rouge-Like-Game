@@ -53,7 +53,7 @@ function half(count: number): number {
 /**
  * The angle between two neighbours of the fan, in degrees.
  * PICK (BALANCE-build.md l.24, "at that pattern's authored spacing"; BALANCE-weapons.md l.136 gives one stone
- * no neighbour): one stone's spacing is that of the next fan, the two stones'.
+ * no neighbour): one stone's spacing is that of the next fan, the two stones'. To undo: what `spacing` gives for a count of one.
  */
 function spacing(count: number): number {
   return count > 1 ? (half(count) + half(count)) / (count - 1) : spacing(count + 1);
@@ -63,7 +63,7 @@ function spacing(count: number): number {
  * The angles of one cast from the facing, in degrees, positive to the knight's left (l.120): the row's
  * stones evenly across the fan, then Quiver's at the fan's edges, left and right in turn, from the closest
  * to the widest, each one spacing farther out (BALANCE-build.md l.24).
- * PICK (BALANCE-build.md l.24, "alternate the same firing pattern's left and right edges"): the left edge first.
+ * PICK (BALANCE-build.md l.24, "alternate the same firing pattern's left and right edges"): the left edge first. To undo: the side `angles` begins on.
  */
 function angles(own: number, extra: number): number[] {
   const h = half(own);
@@ -195,7 +195,7 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
   // direction there is not stopped by it: that leg does not reach the ridge. A leg into the barrier or along
   // it ends at once, having hit nothing. A stone that has hit nothing is judged as before. To undo: drop
   // `leaves`.
-  // PICK (l.564 names the near edge and says nothing of a shot that is inside a barrier when it rises, as a
+  // PICK (ENEMIES-behaviours.md l.564 names the near edge and says nothing of a shot that is inside a barrier when it rises, as a
   // Sand Ridge's crest does at its tell's end): that leg alone is let go, the one that begins at the edge the
   // stone turned at on the tick before (EDGE, set at the turn and read once). A stone that stands in a
   // barrier for any other cause, one that rose on it, ends where it stood, whatever it had hit and whichever
@@ -215,7 +215,7 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
   strikeProps(f, reaches);
   // PICK (BALANCE-weapons.md l.105, "A bouncing stone that passes through the same body again counts as a
   // return"; l.100, a jump goes to a body "this strike has not hit"): a stone in flight passes through a
-  // body on its list and lands no hit on it; the returns alone pay for a body hit before.
+  // body on its list and lands no hit on it; the returns alone pay for a body hit before. To undo: the `!s.taken.includes(b.id)` of this loop.
   for (const e of foes(f.state).filter((b) => !s.taken.includes(b.id) && reaches(b)).sort(byNearThenOld(from))) {
     if (s.extra) {
       // Quiver's hits on one foe in one cast (quiver_extra_same_target_cap): a stone past the cap flies on.
@@ -225,7 +225,7 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
     s.taken.push(e.id);
     // For a guard: a direct hit from the stone's place; a stone has no pierce (its Fletching is bounces).
     // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
-    // of the stone's path this tick, the place it came from, as the Longbow's arrow.
+    // of the stone's path this tick, the place it came from, as the Longbow's arrow. To undo: this `from`.
     const result = hit(f, e, s.damage, { local: s.share, gain: s.gain, from });
     if (s.shock) addShock(f, e);
     // The hit after the last bounce ends the stone (l.718).
@@ -270,7 +270,7 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
   if (stop) return false;
   // The box's edges turn a stone only while it flies (l.718); they are free and unlimited (l.714).
   // PICK (BALANCE-weapons.md l.703, l.714, "a fixed 10.0 x 10.0 L box centred on the knight"): the box's
-  // size is the plan's and its centre is the knight's place of each tick, so it goes with him.
+  // size is the plan's and its centre is the knight's place of each tick, so it goes with him. To undo: the `at` the box is laid round.
   // THE LEAD'S RULING of Dec 6, 2026, 2:51 AM MT (found by the effects painter: on the upright phone at the
   // closer view the window is narrower than the plan's box, so a stone turned at an edge the player never
   // saw):
@@ -287,7 +287,7 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
   // of tests/sim/weapons/rune_stones_box.test.ts are red without this line): a flying stone passed by an edge that is the
   // WINDOW'S is set on that edge and keeps its way (`edge`, its last line). An edge that is the plan's holds
   // no stone: a stone it has passed flies on as before, till the window's edge comes to it (the pick of
-  // 8:45 AM below).
+  // 8:45 AM below). To undo: the last line of `edge`.
   // THE LEAD'S RULING of Dec 6, 2026, 4:39 AM MT (found by tests/sim/weapons/rune_stones_box.test.ts: no wall
   // of a map stopped a stone, a wall being a solid and no barrier): "a Rune Stone TURNS at a map wall's inner
   // face, as it turns at an edge of the box: the bounce is free and unlimited as the plan's edge bounces are

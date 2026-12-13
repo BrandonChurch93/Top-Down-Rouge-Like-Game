@@ -58,7 +58,7 @@ export function relicRank(state: State, name: string): number {
 /**
  * p_x: the permanent rank times its up_x value.
  * PICK (src/sim/contract/types.ts l.65, "the kind's data id"): the key of a permanent rank is its setting
- * name, up_<kind>, as a relic's id is its setting name; the bare kind is read too.
+ * name, up_<kind>, as a relic's id is its setting name; the bare kind is read too. To undo: the keys `permanent` reads.
  */
 function permanent(state: State, kind: string): number {
   const ranks = state.meta.start.permanentRanks;
