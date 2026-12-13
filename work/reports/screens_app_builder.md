@@ -1,3 +1,56 @@
+## Dec 12, 2026, 5:52 PM MT. No ring of the focus round a control its list hides (the capture builder's finding of 4:25 PM)
+
+Branch agent/screens-ring-unseen, over 3252a41cd0873faaab163b1afc648bf2cf72f72e (agent/screens-strip), which is over
+e6621f0fdf6f2c4562263d43346b18fddb1ead77 and NOT over 02dfdff035c829feb1a1b9021385ca3a125d15e6.
+src/data/MANIFEST.json and the stored rides: NOT MOVED.
+
+WHAT A PLAYER SEES. With a keyboard or a controller the ring of the focus stands on a row of a list (the Settings'
+Display rows, say). The player then moves the list without moving the focus: by the page key (`]`, "Turn plinth right /
+Page down") or by the mouse's wheel. Before, the gold ring stayed drawn where the row had gone, outside the list's
+window, over whatever lay beside or under the list (the capture builder saw it over the panel beside the World Map).
+Now no ring is drawn while the row in focus is out of sight; the focus is not moved, and the next arrow shows the ring
+again round a control in sight. A row cut by less than half keeps its ring round the part in sight, as before.
+
+THE COMMITS:
+- f7efe835: the ring is asked by one word, src/app/focus-ring.ts `ringOn`; src/app/game.ts asks it. Nothing drawn changes.
+- 6635ed45: THE RED, the test alone: tests/app/ring-not-on-unseen.test.ts (new, 5 clauses).
+- 74fc47bb: THE RED ON THE BUILT PAGE: the door `ring()` of src/app/game.ts (the ring given to the painter at the last
+  picture; nothing drawn changes) and tests/app/ring-unseen-page-check.mjs (new).
+- 7c4fdcd5: THE CURE, a commit of its own: src/app/focus-ring.ts alone (`ringOn` gives no ring for a control unseen).
+
+MEASURED (logs in scratch /tmp/t60/tips/ring/ and /tmp/t60/tips/wp7/):
+- The red at 6635ed45: 4 failed of 5 (controls out of sight, each with a ring). At 7c4fdcd5: that file with
+  tests/app/focus-ring.test.ts and tests/ui/paint-ring.test.ts, three files, 41 passed of 41. Type check 0.
+- The page check on the page built from 74fc47bb: 5 FAIL (OUT OF SIGHT by the page key in the four windows and by the
+  wheel in the wide one), 24 PASS. On the page built from 7c4fdcd5: 29 PASS, 0 FAIL, exit 0.
+- On the page built from 7c4fdcd5 (4:44 to 5:50 PM): build 0; hostcheck PASS; THE WHOLE PAGE CHECK 922 PASS, 0 FAIL,
+  exit 0 (43 STALLS said); hand-show 14 PASS, hand-page 12, hand-finger 24, the focus after a turn 120 cells, the lock
+  tip's hover 5, the plinth's turn 112, the wheel's rest 5, the Pause by keys 28, the ring out of sight 29, each
+  exit 0 at its first ride.
+
+THE PICK (one): no ring is drawn while the control in focus is out of sight, and the focus stays where it is. The other
+readings (the list turned back to the focus at once; the focus moved to a row in sight) change what a press does and
+are the lead's term on O3110 at the join. To undo: `ringOn` asks `on === undefined` alone.
+
+NOT HELD, said plainly:
+- THE WORLD MAP OF THE FINDING ITSELF. The page check rides the Settings' rows, the one list a key pages. The World
+  Map's lands are held by the Node test's word alone (a control unseen has no ring, whatever the screen); no page
+  check stands the focus on a land outside the map's window.
+- A wheel turned by a hand: the check gives the page wheel events.
+- THAT THE FOCUS STANDS OUT OF SIGHT AT ALL is not cured here. MEASURED on the page built from 7c4fdcd5 (the wide
+  window, the Settings' Display rows, 5:52 PM): after the page key put the row "Show mount health bar" out of sight,
+  ONE Confirm turned the list back to the row AND changed its value (on to off) by that same press. That is the fault
+  the lead's term on O3110 names (sa128 (3): "an arrow or a press of confirm first turns the list to the focus and
+  changes nothing by that press"); by his sa130 (2) it is cured on this road at the join with floor reader 4's head
+  b724df602be718b5e97f243365234f0b5ee3a336, red first.
+
+ONE SHEET OF WHAT A PLAYER SEES (scratch, in no commit): /tmp/t60/tips/ring/sheet/sheet.png, the wide window, the page
+built from 74fc47bb over the page built from 7c4fdcd5, the same road. Before: the gold ring and the row's value ("On")
+drawn over the plate's head, above the list's window. After: neither.
+
+NOT RUN: the quick list; the whole npm test; tests/capture; the near list of tests/app and tests/ui beyond the three
+files named.
+
 ## Dec 12, 2026, 4:31 PM MT. The fact of the focus stands inside the hand's guard: the pick that took the strip away is undone (the lead's sa123 (3))
 
 Branch agent/screens-strip, over 9ddf45c609acf1092a9c8b29cf7eed5693171343 (agent/screens-focus-picks), which is over
