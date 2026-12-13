@@ -216,7 +216,27 @@ describe('a view of Main under the save\'s banner: where it is laid the view los
         const [screen, offers] = [at.core.screen().id, OFFERS[STORAGE]];
         expect(screen).toBe(calm.core.screen().id);
         const own = controls(at.core).filter((c) => !offers.includes(c.id));
-        expect(own.map((c) => `${c.id} ${c.enabled}`), `${window} ${screen}`).toEqual(controls(calm.core).map((c) => `${c.id} ${c.enabled}`));
+        // A VIEW COMPOSED ANEW IN THE ROOM UNDER THE BANNER (the computer's Upgrades, row O3467) holds in its list a
+        // control that stood in none with no trouble. Its order is the form's own, the list and then the action bar
+        // (game-plan/GAME-PLAN-settings.md l.314: "matching visual layout ... into the content list or grid, then
+        // into the primary action bar"), so of such a view the rows of the list are asked in the calm view's order
+        // among themselves and the controls outside it likewise: every control still, each as live; and the rows of
+        // each list stand together among the view's controls, on whatever view is so formed. That the rows stand
+        // before the bar is asked of the Upgrades by tests/ui/binders/upgrades-room.test.ts, clause 7: a second view
+        // formed anew wants that clause of its own. A CLAUSE TURNED (pr238): before, the one order of the calm view
+        // was asked of every view.
+        const was = controls(calm.core);
+        const told = (list: readonly Control[]): string[] => list.map((c) => `${c.id} ${c.enabled}`);
+        const rowed = new Set(own.filter((c) => c.list !== undefined).map((c) => c.id));
+        const formed = was.some((c) => (c.list !== undefined) !== rowed.has(c.id));
+        for (const inList of formed ? [true, false] : [null]) {
+          const of = (list: readonly Control[]): Control[] => list.filter((c) => inList === null || rowed.has(c.id) === inList);
+          expect(told(of(own)), `${window} ${screen}`).toEqual(told(of(was)));
+        }
+        for (const name of formed ? new Set(own.flatMap((c) => (c.list === undefined ? [] : [c.list]))) : []) {
+          const rows = own.filter((c) => c.list === name);
+          expect(own.slice(own.indexOf(rows[0]!)).slice(0, rows.length).every((c) => c.list === name), `${window} ${screen}: the rows of ${name} stand together`).toBe(true);
+        }
         expect(lands(at.core), `${window} ${screen}: the focus`).toBe(lands(calm.core));
         const banner = controls(at.core).filter((c) => offers.includes(c.id) && c.enabled);
         const moved = JSON.stringify(own.map((c) => c.hit)) !== JSON.stringify(controls(calm.core).map((c) => c.hit));
