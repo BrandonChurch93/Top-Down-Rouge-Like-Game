@@ -1,4 +1,4 @@
-// node src/ui/carry-screen.mjs <screen> [<screen> ...] [--check]
+// node src/ui/carry-screen.mjs <screen> [<screen> ...] [--check] [--fetch]
 // Carries one screen by its folder alone: copies every composed layout of
 // research/round7/compose/layouts/<screen>/ into src/ui/layouts/<screen>/, byte for byte, and writes
 // src/ui/carry/<screen>.json with the screen's moments and the sha256 of each copy. Nothing shared is
@@ -6,6 +6,10 @@
 // people carry two screens without touching one file. tests/ui/carry.test.ts reads both.
 // The source is read from the working tree where research/ is checked out, and from the commit on hand
 // (git cat-file) where it is not, so a sparse clone carries without checking research/ out.
+// NOTHING IS ASKED OF THE REMOTE BY ITSELF (row O3328; the lead's ruling: "a test of main draws nothing from
+// the remote by itself"). Where the clone lacks files of a source, the carry stops and says how many; no test
+// that starts this file or reads a source through it (tests/ui/carry.test.ts, carried-blanks.test.ts,
+// carry-screen.test.ts) gives the leave. --fetch is the leave, typed by a hand: ONE request then brings them.
 // A moment is held where the source holds it: the list's `files` is the truth. A moment the source composed
 // for fewer families than four (a panel of the upright phone only) is carried so, and the gaps are printed.
 // --check copies nothing and exits 1 when a copy differs from its source or is missing.
@@ -52,12 +56,45 @@ const LINE_FEED = '\n'.charCodeAt(0);
  */
 export const PACKS_HEAD = 'packs_';
 const git = (args, more = {}) => execFileSync('git', args, { cwd: root, maxBuffer: BATCH_BYTES, ...more });
+/** The word of the command line that gives leave to ask the remote for the files the clone lacks (`gather`). */
+export const FETCH = '--fetch';
+/** Whether the leave is given: this file started by a hand with the word. A file that imports this one never gives it. */
+const LEAVE = process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes(FETCH);
+/** What git is told so that it fetches no file by itself: the clone answers `missing` and the remote is not asked. */
+const noFetch = () => ({ ...process.env, GIT_NO_LAZY_FETCH: '1' });
+
+/**
+ * The ids of the files of a source the commit on hand names and the clone lacks, asked of the clone alone:
+ * nothing is asked of the remote. Throws where git cannot say.
+ * @param {string} from
+ * @param {(args: string[], more?: { input?: string; env?: Record<string, string>; stdio?: unknown }) => { toString(): string }} run
+ * @returns {string[]}
+ */
+function lackingOf(from, run) {
+  // "<mode> blob <id>\t<path>" a line; a file the clone lacks is answered "<id> missing" when git may not fetch it.
+  const ids = [...new Set(run(['ls-tree', '-r', 'HEAD', `${from}/`]).toString().split('\n').filter((line) => line !== '').map((line) => line.split('\t')[0].split(' ')[2]))];
+  if (ids.length === 0) return [];
+  const told = run(['cat-file', '--batch-check'], { input: ids.join('\n') + '\n', env: noFetch() }).toString().split('\n');
+  return told.filter((line) => line.endsWith(' missing')).map((line) => line.split(' ')[0]);
+}
+/**
+ * How many files of a source the clone lacks; nothing is asked of the remote. Where git cannot say: none,
+ * and the reading goes on and stops by itself where a file is not given.
+ * @param {string} from
+ * @param {(args: string[], more?: { input?: string; env?: Record<string, string>; stdio?: unknown }) => { toString(): string }} [run]
+ * @returns {number}
+ */
+export function lacked(from, run = git) {
+  try { return lackingOf(from, run).length; } catch { return 0; }
+}
 
 /**
  * In a partial clone the files of a source that is not checked out are not in the clone: asked one by one,
  * each is a request of its own to the server (a whole carry of 3,914 files ran 413.7 s so, the trial t30's one
- * red: the lead's mail of Dec 3, 2026, 9:13 AM MT). So before a source is read from the commit, ONE request
- * brings every file of it the clone lacks. `run` is git (a test gives its own and counts the requests).
+ * red: the lead's mail of Dec 3, 2026, 9:13 AM MT). So ONE request brings every file of it the clone lacks.
+ * `run` is git (a test gives its own and counts the requests).
+ * THIS IS THE ONE PLACE OF THE FILE THAT ASKS THE REMOTE, and the reading of a source comes to it by the leave
+ * alone (`--fetch`, row O3328): without it `sourceOf` counts what lacks (`lacked`) and stops.
  * Returns how many files the clone lacked. Where git cannot say or cannot fetch, nothing is asked here and
  * the reading goes on as before.
  * @param {string} from
@@ -67,11 +104,7 @@ const git = (args, more = {}) => execFileSync('git', args, { cwd: root, maxBuffe
 export function gather(from, run = git) {
   let lacking = [];
   try {
-    // "<mode> blob <id>\t<path>" a line; a file the clone lacks is answered "<id> missing" when git may not fetch it.
-    const ids = [...new Set(run(['ls-tree', '-r', 'HEAD', `${from}/`]).toString().split('\n').filter((line) => line !== '').map((line) => line.split('\t')[0].split(' ')[2]))];
-    if (ids.length === 0) return 0;
-    const told = run(['cat-file', '--batch-check'], { input: ids.join('\n') + '\n', env: { ...process.env, GIT_NO_LAZY_FETCH: '1' } }).toString().split('\n');
-    lacking = told.filter((line) => line.endsWith(' missing')).map((line) => line.split(' ')[0]);
+    lacking = lackingOf(from, run);
     if (lacking.length === 0) return 0;
     const remote = run(['config', '--get-regexp', '^remote\\..*\\.promisor$']).toString().split('\n')[0].split('.')[1];
     // What git itself asks when it lacks a file, for all of them at once.
@@ -79,8 +112,8 @@ export function gather(from, run = git) {
   } catch { /* no git, no commit, no server: the batch below asks as it did */ }
   return lacking.length;
 }
-/** The sources already gathered in this run. */
-const gathered = new Set();
+/** The sources already asked in this run, each with how many of its files the clone lacked. */
+const gathered = new Map();
 
 /** The tails a layout's name may end on: a family, then a text size past the first. */
 const TAILS = shared.families.flatMap((family) => shared.textSizes.map((size) => ({ family, size, tail: `_${family}${size === shared.textSizes[0] ? '' : `_t${size}`}.json` })));
@@ -119,8 +152,11 @@ export function sourceOf(screen, from = SOURCE) {
   const all = () => {
     if (held !== null) return held;
     held = new Map();
-    if (!gathered.has(from)) { gathered.add(from); gather(from); }
-    const out = execFileSync('git', ['cat-file', '--batch'], { cwd: root, maxBuffer: BATCH_BYTES, input: names.map((name) => `HEAD:${folder}/${name}\n`).join('') });
+    if (!gathered.has(from)) gathered.set(from, LEAVE ? gather(from) : lacked(from));
+    // No leave, and the clone lacks files of the source: the carry stops here and asks the remote nothing.
+    if (!LEAVE && gathered.get(from) > 0) throw new Error(`carry-screen: the clone lacks ${gathered.get(from)} files of ${from}, and nothing is asked of the remote by itself; with the leave, ONE request brings them: node src/ui/carry-screen.mjs <screen> ${FETCH}`);
+    // Without the leave git is told to fetch no file by itself either: a file it lacks is answered `missing` below.
+    const out = git(['cat-file', '--batch'], { input: names.map((name) => `HEAD:${folder}/${name}\n`).join(''), ...(LEAVE ? {} : { env: noFetch() }) });
     let at = 0;
     for (const name of names) {
       // Each answer: "<id> blob <bytes>", a line feed, the bytes, a line feed.
