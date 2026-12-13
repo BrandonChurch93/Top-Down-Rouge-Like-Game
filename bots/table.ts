@@ -6,8 +6,9 @@
 import { ADDENDUM, ADDENDUM_FILE, GIANT_LEVERS } from './manager';
 import { BALANCE_FILE, CORRECTED_OUTPUT_FILE, NO_CELL, S_PER_MIN, modelGold, modelReading, readLevers } from './plan';
 import type { Band, LevelFacts, Measure, ModelOutput, RiderName, TargetRow } from './plan';
-import type { RunRecord } from './play';
+import type { AttackCount, RunRecord } from './play';
 import { ATTACK_KINDS } from './policy';
+import type { AttackKind } from './policy';
 import { inside, median, medianInterval, rateInterval, readLr93, reaches } from './stats';
 import type { Interval } from './stats';
 
@@ -262,6 +263,35 @@ function middleBossLines(input: TableInput, group: RiderRuns[]): string[] {
   return out;
 }
 
+/** The counts of one kind of many rides, added. */
+export function attacksOf(rides: readonly Record<AttackKind, AttackCount>[], kind: AttackKind): AttackCount {
+  const sum: AttackCount = { met: 0, reacted: 0, landed: 0 };
+  for (const ride of rides) {
+    sum.met += ride[kind].met;
+    sum.reacted += ride[kind].reacted;
+    sum.landed += ride[kind].landed;
+  }
+  return sum;
+}
+
+/**
+ * The cells of a count of attacks of one kind, as every table of the riders words them (the table of a level,
+ * below, and the campaign's, bots/campaign-ride.ts): the attacks met, those reacted to in time with their
+ * share, the hits landed, and the share really avoided with its 95% interval.
+ */
+export function attackCells(count: AttackCount): [number, string, number, string] {
+  const { met, reacted, landed } = count;
+  // A hit can land from an attack the rider never met as one (a body that came from behind); the share never reads under 0.
+  // PICK (ruling O10 asks for the really-avoided share and gives no rule): 1 less the hits landed over the
+  // attacks met, never under 0.
+  const avoided = Math.max(0, met - landed);
+  const i = rateInterval(avoided, met);
+  return [
+    met, met === 0 ? '-' : `${reacted} (${show((reacted / met) * 100, '%')})`, landed,
+    met === 0 || !i ? '-' : `${show((avoided / met) * 100, '%')} (${show(i.lo * 100)} to ${show(i.hi * 100)})`,
+  ];
+}
+
 function attackLines(input: TableInput, group: RiderRuns[]): string[] {
   const share = input.model.dodge;
   const out = [
@@ -270,24 +300,8 @@ function attackLines(input: TableInput, group: RiderRuns[]): string[] {
   ];
   for (const runs of group) {
     for (const kind of ATTACK_KINDS) {
-      let met = 0;
-      let reacted = 0;
-      let landed = 0;
-      for (const r of runs.records) {
-        met += r.attacks[kind].met;
-        reacted += r.attacks[kind].reacted;
-        landed += r.attacks[kind].landed;
-      }
-      // A hit can land from an attack the rider never met as one (a body that came from behind); the share never reads under 0.
-      // PICK (ruling O10 asks for the really-avoided share and gives no rule): 1 less the hits landed over the
-      // attacks met, never under 0.
-      const avoided = Math.max(0, met - landed);
-      const i = rateInterval(avoided, met);
       const model = kind === 'boss' && input.level.lord ? `${share.value.boss} (a lord: ${share.value.lord})` : String(share.value[kind]);
-      out.push(bar([
-        runs.rider, kind, met, met === 0 ? '-' : `${reacted} (${show((reacted / met) * 100, '%')})`, landed,
-        met === 0 || !i ? '-' : `${show((avoided / met) * 100, '%')} (${show(i.lo * 100)} to ${show(i.hi * 100)})`, model,
-      ]));
+      out.push(bar([runs.rider, kind, ...attackCells(attacksOf(runs.records.map((r) => r.attacks), kind)), model]));
     }
   }
   return out;
