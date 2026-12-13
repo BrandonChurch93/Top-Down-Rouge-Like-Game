@@ -50,6 +50,15 @@
 //      the hands' screen is the flow's.
 //   7. THE HELPER IS NOT EMPTY: on some carried hand the first card's plate is laid, on some the tools'.
 // No number of the game, no box and no list of shapes is typed: every box is a carried file's own.
+// A HAND A SCRIPT HAS LAID, A NAMED GAP (the keeper's row O3640; the lead's sa153 (5) of Dec 13, 2026, 6:26 AM
+// MT; turned by the screens app builder on the writer's yes of 6:40 AM MT, under the lead's pr238). Where the
+// page's door gives a laid file under a carried hand's path (src/ui/layouts.ts `laidLayout`; today the phone
+// held on its side, the lead's cm260) clause 2 holds THE FILE THE PAGE SERVES in the carried one's place, and
+// on it the three doors are held to nothing: the hand is not moved, no plate is laid, the app's door names
+// none; the lessons stay due, and stand in the hint's place by the next head (sa153 (1) to (4)). Which hands
+// are laid is read (`laidLayout`), never typed. Before: clause 2 held the carried file of every hand, and the
+// app's door read the same file. THE CARRIED FILES OF THE SIDEWAYS PHONE'S HAND ARE NO LONGER HELD BY CLAUSE 2:
+// no page serves them. The other clauses still hand them to the helpers as carried hands, which they are.
 import '../fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { takesPress } from '../../../src/ui/compose';
@@ -61,6 +70,7 @@ import type { LessonNow } from '../../../src/ui/binders/teach_captions';
 import { pctOf } from '../../../src/ui/chest-extras';
 import { HAND_STANDARD, freshRunUi } from '../../../src/ui/flow';
 import type { RunUi } from '../../../src/ui/flow';
+import { laidLayout, layoutPath } from '../../../src/ui/layouts';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import type { RunUiFacts } from '../../../src/ui/run-moments';
 import { textScales } from '../../../src/ui/window-rule';
@@ -77,6 +87,10 @@ const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const HANDS = carried(HAND_SCREEN);
 const TAUGHT = carried(LESSONS).filter((c) => c.moment === HAND_MOMENTS.first || c.moment === HAND_MOMENTS.second);
 const PROMPTS = carried(BANISH);
+/** The file a script has laid that the page serves under a carried hand's path; null where the carried one is served. */
+const servedLaid = (of: Carried): LayoutFile | null => laidLayout(layoutPath(HAND_SCREEN, of.moment, of.file.shape, pctOf(of.file.text_scale)));
+/** The named gap's words, for a line that fails on a laid hand. */
+const GAP = 'the keeper\'s row O3640, the lead\'s sa153 (5): no lesson is laid on a hand a script has laid';
 /** The lessons' file of a moment for the family and Text size of another carried file. */
 const lessonFor = (of: Carried, moment: string): Carried | undefined => TAUGHT.find((c) => c.moment === moment && c.family === of.family && c.size === of.size);
 
@@ -254,14 +268,22 @@ describe('the first hand\'s lessons on every carried file of the hand (l.907, l.
   for (const { due, state, seen } of DUE) {
     it(`${due.keys.join(' and ')} due: the hand is moved as one or not at all; what is laid is the lessons' own, at its own place, on no card, no tag and no button; what is not laid has no plate, would lie on one or would leave the first card's plate short of its room; the app's door names what the binder's lays`, () => {
       for (const of of HANDS) {
+        // The hand the page serves under this name: the laid file where a script has laid one, else the carried.
+        const served = servedLaid(of);
+        const file = served ?? of.file;
         const lesson = lessonFor(of, due.moment)!.file;
-        const elements = structuredClone(of.file.elements);
-        const by = lowerHandForLesson(elements, of.file, state(), given(seen));
+        const elements = structuredClone(file.elements);
+        const by = lowerHandForLesson(elements, file, state(), given(seen));
         const hand = structuredClone(elements);
-        const laid = layFirstHandLesson(elements, of.file, state(), given(seen));
+        const laid = layFirstHandLesson(elements, file, state(), given(seen));
         const what = `${of.name}, ${due.moment}`;
+        // A laid hand: not moved, and no plate laid (the app's door, below, then names none).
+        if (served !== null) {
+          expect(by, `${what}: ${GAP}: it is not moved`).toBe(0);
+          expect(laid, `${what}: ${GAP}`).toEqual([]);
+        }
         // The hand's own elements stand as they were or `by` lower, as large and with all that is in them; the plates are laid after them.
-        const carriedHand = of.file.elements;
+        const carriedHand = file.elements;
         const moved = hand.filter((el, i) => el.box !== undefined && el.box[Y] !== carriedHand[i]!.box![Y]);
         hand.forEach((el, i) => {
           const was = carriedHand[i]!;
@@ -297,7 +319,9 @@ describe('the first hand\'s lessons on every carried file of the hand (l.907, l.
           const plate = platesOf(lesson.elements).find((p) => p.lines.some((l) => l.text_key === next));
           const [room, least] = [roomOver(laid, hand), handRoom(lessonAtFirst(of, due.moment)!.file)];
           const short = room !== null && least !== null && room < least;
-          expect(plate === undefined || laps(plate.plate.box!, hand) || short, `${what}: ${next} is not laid though its plate stands clear and the room is kept`).toBe(true);
+          // A fourth reason, for a laid hand alone: the named gap (O3640).
+          const gap = served !== null;
+          expect(plate === undefined || laps(plate.plate.box!, hand) || short || gap, `${what}: ${next} is not laid though its plate stands clear and the room is kept`).toBe(true);
         }
         // The app's door: the same lessons, read from the same files.
         expect(handLessonLaid(state(), given(seen), { id: HAND_SCREEN, moment: of.moment }, of.file.shape, pctOf(of.file.text_scale)), `${what}: the app's door`).toEqual(keys);

@@ -125,7 +125,8 @@ import { pctOf } from '../chest-extras';
 import { takesPress } from '../compose';
 import type { RunUi } from '../flow';
 import type { RunUiFacts } from '../run-moments';
-import { heldLayout, layoutPath } from '../layouts';
+import { isFace } from '../hand-face';
+import { heldLayout, laidLayout, layoutPath } from '../layouts';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { textScales } from '../window-rule';
 import type { Family } from '../window-rule';
@@ -168,7 +169,15 @@ const fromHere = (path: string): string => `.${path}`;
 /** The carried file of a moment of a screen for a family at a Text size: here from the first (`WHOLE`), or held by the page; null where neither. */
 function fileOf(id: string, moment: string, family: Family, textPct: number): LayoutFile | null {
   const path = layoutPath(id, moment, family, textPct);
-  return lessonFiles[fromHere(path)] ?? handFiles[fromHere(path)] ?? heldLayout(path);
+  // THE FILE A SCRIPT HAS LAID STANDS BEFORE THE CARRIED ONE OF ITS NAME (the lead's cm260 of Dec 13, 2026, 5:58 AM
+  // MT: the Level up hand of a laid shape is the laid file, and the page's door gives it under the carried file's
+  // path, src/ui/layouts.ts `laidLayout`; in the built page `heldLayout` holds it there). So the room of a lesson
+  // is read off the hand the player is shown. It is asked for every path this function serves; no lesson's file
+  // is laid by a script today, and one that were would stand in its carried file's place on the page too. The
+  // comments above that say "the carried file" (PICK H2, `handFiles`) speak of a shape whose hand is not laid.
+  // Written by the screens app builder on the writer's yes by path (floor reader 1, Dec 13, 2026, 6:20 AM MT).
+  // To undo: `laidLayout(path) ??` out of the line.
+  return laidLayout(path) ?? lessonFiles[fromHere(path)] ?? handFiles[fromHere(path)] ?? heldLayout(path);
 }
 
 /**
@@ -369,6 +378,15 @@ export function handLessonLaid(state: State, ui: RunUi, screen: { id: string; mo
 }
 /** The plan of a lesson due on a hand's file of a family at a Text size: the lessons' two files are read as PICK H2 says. */
 function planOn(due: LessonNow, hand: Pick<LayoutFile, 'elements'> | null, family: Family, textPct: number): HandLessonPlan {
+  // A NAMED GAP, the keeper's row O3640 (the lead's sa153 (5) of Dec 13, 2026, 6:26 AM MT): on a hand a script has
+  // laid (src/ui/hand-face.ts `isFace`: today the phone held on its side) NO lesson's plate is laid and the hand is
+  // not moved: the carried plate was composed for the carried hand and would lie over the laid hand's head and the
+  // HUD's row. Nothing is marked as read there, so the lessons stay due. The lesson of a laid hand stands in the
+  // hint's place (sa153 (1) to (4); kit/addenda/037-level-up-is-a-moment.md l.141, rule 15): the next head over
+  // this one. Under the Banish prompt the hand is the prompt's own list, whose cards are laid faces too.
+  // Written by the screens app builder on the writer's yes by path (floor reader 1, Dec 13, 2026, 6:40 AM MT).
+  // To undo: this line and the import of `isFace` out.
+  if (hand !== null && handCards(hand.elements).some(isFace)) return NO_PLAN;
   return handLessonPlan(due, hand, fileOf(LESSONS, due.moment, family, textPct), fileOf(LESSONS, due.moment, family, firstPct()));
 }
 

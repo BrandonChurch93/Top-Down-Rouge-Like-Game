@@ -77,13 +77,23 @@ const PLATE = platesOf(layoutFile(LESSONS, HAND_MOMENTS.first, FAMILIES[0], text
  * card's plate stands, clear of the cards and their tags, with the whole air used and less room than at Text
  * 100. Clause 2: the tools' plate stands on neither hand: `no plate` where the lessons' file of the second hand
  * holds none for the window at that size (a file the planning must carry), else the points the air is short.
+ * THE PHONE HELD ON ITS SIDE, A NAMED GAP (the keeper's row O3640; the lead's sa153 (5) of Dec 13, 2026, 6:26 AM
+ * MT; turned under the lead's pr238): its hand is the one a script has laid (src/ui/laid/level_up/; the lead's
+ * cm260), on which no lesson's plate is laid at any Text size (src/ui/binders/first-hand-lesson.ts `planOn`), so
+ * clauses 1 and 2 are owed there at all three sizes, under that row, until the lesson stands in the hint's place
+ * (sa153 (1) to (4)). Before: at Text 100 both held on the carried hand, and at 125 and 150 the four cells were
+ * owed by the carried hand's air ("short by 22 (the plate laps the tags by 6.5, no air)", "short by 17 (the
+ * plate laps the tags by 1.5, no air)", "no plate in the second hand's file; on the first, one plate with the
+ * first card's, short by 22", "on the second hand, short by 46"): figures of a hand no page serves now.
  */
+const GAP = 'the keeper\'s row O3640, the lead\'s sa153 (5): no lesson is laid on a hand a script has laid; it stands in the hint\'s place by the next head';
 const OWED: Record<number, Record<string, string>> = {
   1: {
     'wide 1.5': 'short by 93 of the room of Text 100 (the plate laps the tags by 57.5, the air is 25)',
     'phoneUpright 1.5': 'short by 65.5 (the plate laps the tags by 99, the air is 39.5)',
-    'phoneSideways 1.25': 'short by 22 (the plate laps the tags by 6.5, no air)',
-    'phoneSideways 1.5': 'short by 17 (the plate laps the tags by 1.5, no air)',
+    'phoneSideways 1': GAP,
+    'phoneSideways 1.25': GAP,
+    'phoneSideways 1.5': GAP,
   },
   2: {
     'wide 1.25': 'no plate in the second hand\'s file; beside the first card\'s the room is short by 112',
@@ -93,8 +103,9 @@ const OWED: Record<number, Record<string, string>> = {
     'phoneUpright 1': 'on the second hand, short by 46',
     'phoneUpright 1.25': 'no plate in the second hand\'s file; beside the first card\'s short by 59',
     'phoneUpright 1.5': 'on the second hand, short by 34.5',
-    'phoneSideways 1.25': 'no plate in the second hand\'s file; on the first, one plate with the first card\'s, short by 22',
-    'phoneSideways 1.5': 'on the second hand, short by 46',
+    'phoneSideways 1': GAP,
+    'phoneSideways 1.25': GAP,
+    'phoneSideways 1.5': GAP,
   },
   4: {
     'wide 1.25': 'the room is 21.5 where Text 100 holds 60.5: short by 39',
