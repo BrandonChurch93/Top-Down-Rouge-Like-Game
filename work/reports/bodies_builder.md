@@ -8,6 +8,48 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 8:52 AM MT, ROW O3686: FIVE TESTS OF THE BODIES READ THE PROOF SHEET'S LIMIT BY ITS NAME (TESTS ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: c37ac980f335ec27030b0399631b2139aaf3907f (row O1007, the entry below) was
+pushed on K1's YES of 8:36:28 AM MT at 8:36:39 AM to agent/world-bodies-o1607 (fd380aa2 to c37ac980, MEASURED by
+ls-remote before at 8:36:31 and after at 8:36:46) and handed to the lead as bod250 at 8:37:09 AM with its four
+sheets. The lead's answer to bod250 is not in hand. The keeper's rows of 8:44 AM: O3686 (this row) and O3687 (the
+O1914 case of tests/world/bodies/frozen.test.ts counts only the flash pictures of the pulse's colour; the elites
+builder's find of 8:23:04 AM; NAMED to floor reader 2 at 8:49 AM, NOT BEGUN, nothing of it laid).
+
+THE COMMIT: b1784e96188d8684620f36fcf6e25a90ccd5c2c0 over c37ac980, five paths, 3 lines in and 2 out each:
+tests/world/bodies/haste-glow.test.ts (l.51 to l.53), tougher-clear.test.ts (l.52 to l.54), tougher-level.test.ts
+(l.64 to l.66), tougher-states.test.ts (l.164 to l.166), tougher.test.ts (l.36 to l.38). Each typed
+3 * 1024 * 1024 itself; each now reads LIMIT by its name out of assets-src/body-common/sheet.py l.124, as
+tests/world/bodies/ring-zoom.test.ts l.39 to l.41 does. The limit read is the smaller of the two (the script's
+own, the lead's rule of Dec 3 it names). sheet.py and no sheet are turned.
+
+MEASURED, Dec 13, 2026, MT, each file ONE call alone, niced, --fsModuleCache=false, node 0 before, df 3,740 MB:
+- GREEN: haste-glow 9 of 9 (8:44:58 to 8:45:02 AM); tougher-clear 6 of 6 (8:45:13 to 8:45:17); tougher-level 8 of
+  8 (8:45:22 to 8:45:26); tougher-states 16 of 16 (8:45:33 to 8:45:37); tougher 11 of 11 (8:45:44 to 8:45:48).
+- FIVE CONTROLS, one a file, ONE word turned in a copy of sheet.py (LIMIT made smaller than any sheet), laid over
+  by cp and back by its sum after each: each RED in the one clause of the sheets, ONE AssertionError, at the
+  size's expect: haste-glow l.188 (1 failed, 8 passed); tougher-clear l.147 (1 failed, 5 passed); tougher-level
+  l.187 (1 failed, 7 passed); tougher-states l.313 (1 failed, 15 passed); tougher l.145 (1 failed, 10 passed);
+  8:45:53 to 8:47:35 AM.
+- A STOP TOLD at the eighth ride (8:46:34 AM, to floor reader 2 and K1): the print of tougher-level named l.182
+  beside l.187. Read whole: one AssertionError at l.187, l.182 the frame of the forEach that calls it. Their word
+  (8:46:55 and 8:47:59 AM): it stands as red at its line, not ridden again; the two left rode as written. The
+  same frame at tougher-states (l.308 beside l.313).
+- The type check once, alone, after the last turn: exit 0, 0 lines (8:47:45 to 8:48:01 AM).
+NOT RUN: the whole npm test, the build, every other test file, the sheets' makers, tests/world/sheets/passed.test.ts
+and held.test.ts (the pack's, bod235).
+
+A THING OF THE TOOL, SAID: after the one command that made the five `git add --` (one path each, both -c words,
+each exit 0; it started nothing but those five gits) the tool's own stderr read "asi_exec: stopped background
+processes this command left running". K1 (8:50:56 AM): it is the tool's notice that it ended a child the command
+left behind. What that child was: UNKNOWN. Read after: no .lock in the git dir, no git alive, the staged list as
+looked for (five paths, 3 and 2), the old loop pid 9172 alive as before. Nothing removed.
+
+NOT IN THIS ROW, FOUND BY IT: five more tests of the bodies type the same limit as 3_000_000 (giant-hit l.22,
+held-strip l.28, ice-come l.21, ice-half l.22, warm-hit l.30): a row to ask of the keeper.
+tests/world/bodies/big/regular-steps.test.ts l.17 types it too and is the giants painter's.
+
 ## Dec 13, 2026, 8:24 AM MT, ROW O1007: A BODY INSIDE A RING'S ZOOM BESIDE THE SAME BODY IN THE FIELD (A WORKING PICTURE, SHOWN, NOT APPROVED; NOTHING OF THE BUILT GAME TURNED)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
