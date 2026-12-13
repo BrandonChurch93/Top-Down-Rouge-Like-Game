@@ -1,0 +1,43 @@
+on worst second begins at picture 1 step 37877 blocks over 4148 px 414800 in one field 83656 most flashes 12
+  blocks by their flashes in that second: {0: 2197, 1: 5998, 2: 5080, 3: 3313, 4: 1860, 5: 1079, 6: 659, 7: 299, 8: 172, 9: 59, 10: 17, 11: 3}
+  at 60 css px, thatSecond begins at picture 7 step 37883 blocks over 15 px 54000 in one field 35280 ; each block as x, y of its corner in px and its flashes: [(960, 180, 4), (1020, 180, 4), (1080, 180, 4), (1020, 240, 4), (1080, 240, 4), (1020, 300, 5), (1080, 300, 5), (960, 360, 5), (1020, 360, 5), (960, 420, 4), (1020, 420, 6), (1200, 420, 4), (1200, 480, 4), (1080, 600, 4), (1080, 660, 4)]
+  at 60 css px, thatSecondOverTheWindow begins at picture 7 step 37883 blocks over 15 px 54000 in one field 35280 ; each block as x, y of its corner in px and its flashes: [(960, 180, 4), (1020, 180, 4), (1080, 180, 4), (1020, 240, 4), (1080, 240, 4), (1020, 300, 5), (1080, 300, 5), (960, 360, 5), (1020, 360, 5), (960, 420, 4), (1020, 420, 6), (1200, 420, 4), (1200, 480, 4), (1080, 600, 4), (1080, 660, 4)]
+reduced worst second begins at picture 1 step 37877 blocks over 3931 px 393100 in one field 80636 most flashes 11
+  blocks by their flashes in that second: {0: 2206, 1: 6016, 2: 5158, 3: 3425, 4: 1934, 5: 1072, 6: 569, 7: 237, 8: 90, 9: 25, 10: 4}
+  at 60 css px, thatSecond begins at picture 86 step 37962 blocks over 5 px 18000 in one field 14400 ; each block as x, y of its corner in px and its flashes: [(900, 360, 4), (780, 600, 4), (840, 660, 5), (900, 720, 4), (960, 720, 5)]
+  at 60 css px, thatSecondOverTheWindow begins at picture 86 step 37962 blocks over 5 px 18000 in one field 14400 ; each block as x, y of its corner in px and its flashes: [(900, 360, 4), (780, 600, 4), (840, 660, 5), (900, 720, 4), (960, 720, 5)]
+off worst second begins at picture 1 step 37877 blocks over 3730 px 373000 in one field 79560 most flashes 12
+  blocks by their flashes in that second: {0: 2222, 1: 6043, 2: 5246, 3: 3495, 4: 1928, 5: 993, 6: 526, 7: 190, 8: 78, 9: 12, 10: 3}
+  at 60 css px, thatSecond begins at picture 86 step 37962 blocks over 4 px 14400 in one field 14400 ; each block as x, y of its corner in px and its flashes: [(780, 600, 4), (840, 660, 5), (900, 720, 4), (960, 720, 5)]
+  at 60 css px, thatSecondOverTheWindow begins at picture 86 step 37962 blocks over 4 px 14400 in one field 14400 ; each block as x, y of its corner in px and its flashes: [(780, 600, 4), (840, 660, 5), (900, 720, 4), (960, 720, 5)]
+IN THE SECOND OF on (picture 1): on 4148, reduced 3931, off 3730 blocks; on and off both 3652; on alone 496; off alone 78; on and reduced both 3868
+THE PLACE, on: blocks over the bar in cells of 12 by 12 blocks (120 px), 9 rows by 16 columns, of 144 each:
+    0   5   3  56  61  24   0   4  50  19   3   6   6   9   3   5
+   10  11   1  13  82  79  46  36 106  50   4   4   0   1   1  14
+   25  11   4  11  51 110 102 107 137 112  27   1   3  10  12   2
+    7   9   0   1  91 113 110 135 144 140 117   1   2   7   1   0
+   27  15   1   6  67  95 110 121 139 131 107  36  20  15   1   2
+   10  21   0   2  25  32  49  89  92  98  57  20   3   1  15   0
+    1   0   2   1   0   0  11  54  49  31   7   0   0   0   3   0
+    0   0   0   0   0   0   0   2   0   0   0   0   0   0   0   1
+   29  16  23  15  11   5   5  17  11  18  13  15  16  13  15  42
+THE PLACE, off: blocks over the bar in cells of 12 by 12 blocks (120 px), 9 rows by 16 columns, of 144 each:
+    0   5   3  56  61  24   0   4  48  19   3   6   6   9   3   5
+   10  11   1  13  82  76  32  36  94  39   4   4   0   1   1  14
+   25  11   4  11  41  90  70  65 130 105  30   1   3  10  12   2
+    7   9   0   1  84  82  79 117 138 133 117   1   2   7   1   0
+   27  15   1   5  46  65  99 124 138 127  89  37  20  15   1   2
+   10  21   0   2  15  14  32  85  88 100  49  17   3   1  15   0
+    1   0   2   1   0   0   8  48  44  31   4   0   0   0   3   0
+    0   0   0   0   0   0   0   2   0   0   0   0   0   0   0   1
+   29  16  23  15  11   5   5  17  11  18  13  15  16  13  15  42
+THE PLACE, on alone, not off: blocks over the bar in cells of 12 by 12 blocks (120 px), 9 rows by 16 columns, of 144 each:
+    0   0   0   0   0   0   0   0   3   0   0   0   0   0   0   0
+    0   0   0   0   0   3  15   1  17  14   0   0   0   0   0   0
+    0   0   0   0  10  20  32  44  10   8   0   0   0   0   0   0
+    0   0   0   0   8  35  36  18   6   7   2   0   0   0   0   0
+    0   0   0   1  21  33  19   1   1   7  22   1   0   0   0   0
+    0   0   0   0  13  20  18   8   5   2  13   3   0   0   0   0
+    0   0   0   0   0   0   3   7   5   0   4   0   0   0   0   0
+    0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
