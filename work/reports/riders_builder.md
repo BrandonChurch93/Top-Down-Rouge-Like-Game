@@ -3,6 +3,53 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-DA, Dec 13, 2026, 3:29 to 3:56 PM MT: ROW O2179 (THE LEAD'S kp146): THE RIDER WHO CHASES AS A NAMED SWITCH OF THE RIDER'S MIND, A FAILING TEST FIRST AS A MADE CASE, ONE HEAD, OFF IN EVERY RIDE
+
+No number of the game turned, no lever pulled or proposed, no row closed by me. `RIDES_WITH` is empty: the switch `chases` is OFF in every ride a file of `bots/` makes, no stored ride, no table and no record under `bots/records` or `bots/out` moved, and it goes on only by the lead's GO (kp146: "a NAMED SWITCH of the riders mind, OFF in every ride a file of bots/ makes; a failing test first as a made case, ONE head; on only by my GO; the ONE renewal does not wait for it"). Main is NOT held on the seat: nothing here was ridden on 48c727d8190b75617725200e34f229c76987478a. The data of the tree ridden is bfd6a73f (the eighth's), not d80155b5. The test rider is blind to a wind-up with no mark, with this switch on as with it off.
+
+### 1. What is handed in (origin `agent/riders-haunch`, laid in `/tmp/t85/cut`), MEASURED by reads of the commits at 3:39 PM
+
+| Commit | What | Tree | numstat |
+|---|---|---|---|
+| b281658b3322c5462b1ecbf7b173ec2e4fd4150e | the failing test, red by intent: exit 1, 3 of 6 fail | b22a0da901cb9ae01eddc0ce530ea2e3fcae72eb | 226 0 `tests/bots/chases.test.ts` |
+| 4541c51e643932106c7b4cb3dc470b02dc8126b1 | the cure, switch `chases` | 023cd40adc9bd3c965b9532a851ce96985c2917d | 1 0 `bots/README.md`; 41 0 `bots/policy.ts` |
+
+- The two lie over 9520194d189f544f4a1d2d11a209bfba81005822, forward, on the ONE head. Each tree is the `git write-tree --missing-ok` read before its commit. Made 3:36:56 PM and 3:39:29 PM by the commits' own times.
+- Author and committer of both: Brandon Church <200545962+BrandonChurch93@users.noreply.github.com>. No amend: the reflog holds one line "commit:" for each.
+- Floor reader 9's PASSED with the full sha of 4541c51e… came by his own clock read 3:54:31 PM ("PICKS 1 to 3 read against those lines and kp146: no line against; working picks. PICK 4 (the order, O2179 before O1224) rests on kp141 (5), which I do not hold: STATED"; one slip of the close named by him, the eleven for ten of section 5). His line said the push is the prober's, so I asked; K1's YES came by his clock read 3:55:34 PM. The push: origin read before at 3:55:41 PM at 9520194d…, the push's print `9520194d1..4541c51e6`, exit 0, origin read after at 4541c51e643932106c7b4cb3dc470b02dc8126b1, ended 3:55:45 PM. Handed in to the lead as rb59.
+- Rides, each file alone with `--fsModuleCache=false`, niced, nothing beside it. On the test's commit: `tests/bots/chases.test.ts` exit 1, 3 failed and 3 passed (red: the switch is not in the mind; "on", the goal 3.08 from the body's middle where 1.92 is looked for; "on" at the wall, the same); `tsc --noEmit -p .` exit 0. On the cure: chases 6 of 6, policy 38 of 38, round 3 of 3, takes-stand 6 of 6, rides-along 6 of 6, breaks-away 11 of 11, keeps-when 16 of 16, rules-reach 5 of 5, solids 21 of 21, boss-body 7 of 7, kept-arc 15 of 15, exit 0 each; `tsc --noEmit -p .` exit 0.
+- TEETH. Red before the cure: tests 1, 4 and 5 of the six. Of the three green on both heads, two controls were ridden in the working tree and laid back by `cp` (md5 of `bots/policy.ts` read after each: 63c6043837cc56ca142f29edf394b71e): with `state.boss.escapeLeft !== undefined` out of the block's `if`, exit 1 and test 6 alone red, at its first case (a fight whose boss cannot leave); with `options.chases ?? true`, exit 1 and tests 1 and 3 red. TEETH NOT SHOWN: test 2 (the scene), the two other cases of test 6 (an open ring; no fight), and the ten other files against this change.
+
+### 2. What the switch does
+
+- Off (as every rider a file of `bots/` is made), his goals are what they were: a chest or a thing lying that he can come to comes before the boss, and while it lies he holds it. STATED, the weapons' helper's measure (`work/reports/weapons_helper.md`, the section "THE MANAGER'S ASK, BUILD-46 item 13", row O1048): in seven fights of a Runner "the KNIGHT DID NOT CHASE: for the whole fight the rider's mind (bots/policy.ts) held one goal, a chest it never opened (5 fights) or a pickup it never took (2)".
+- On, in a LOCKED ring whose fight holds an escape clock (`BossState.escapeLeft` is there) `goalOf` gives, before a chest and what lies loose, the point on his own side of the boss's body at `body.radius + strike * OWN.eliteStand` from its middle (with no reach held: `body.radius + bodyR`); where that point lies past the ring's wall, the point at the same distance on the body's side toward the ring's middle. In a fight with no escape clock, in an open ring and with no fight he is steered as with it off (test 6).
+- The diff adds lines and takes none out of `bots/policy.ts` (41 0): the block stands behind `mind.chases`.
+
+### 3. PICKS inside my piece (P1 to P3 read by floor reader 9, no line against, working picks by pr247 (1); P4 STATED by him, as it rests on a mail he does not hold); each is undone by the switch off, or the block out
+
+- P1, `goalOf` (the PICK cites `game-plan/ENEMIES-bosses.md` l.541 and l.542): the plan gives the test rider no order of goals; on, a boss that can leave comes before every other goal, and the point is the one above.
+- P2: "a boss that can leave" is read as `BossState.escapeLeft !== undefined` in a locked ring.
+- P3: the point is no stand told to `steerOf` (the switch `takesStand` does not judge it), and the When kept (`keepsWhen`) is not asked.
+- P4, THE ORDER: O2179 was done before O1224 (the lead's kp141 (5) leaves me my own order): O1224 asks a long ride, which rides behind every seat's short work, and the core math builder's row O1060 may wait on the chaser. To undo: say so.
+
+### 4. What the made case shows, and what it does not
+
+- The case: the fixture's knight with the weapon he starts with, at the middle of the plan's ring (`boss_arena_radius_L`), locked; the fight's one body at the west wall, its radius twice his own body's, not touching, running straight away from him at half his speed; a chest east of the middle in the ride. MEASURED by the test alone: off, the chest is his goal and his weapon never reaches the body; on, his goal is the point of section 2, his weapon reaches the body, and on every tick of the last second.
+- THE RIDE IS THE TEST'S OWN STEPPING, not the rules' step: he is moved by his own steering (`steerOf`, as often as `thoughtSteps` says) at his mount's speed and held at the ring's line, and the body is moved by the test. No rule of the game runs in it: no weapon fires and no chest can open, so the test's line that the chest lies through the ride holds by the making and bites nothing.
+- NOT SHOWN, UNKNOWN each: a real Runner (its bursts, its curve along the wall, its helpers, its marks), any level, any ride a file of `bots/` makes, whether the evolved Iron Snares bite with the switch on (row O1060), whether he lives while he chases. The boss builder's `tests/sim/boss/runner-chase.measure.test.ts` holds a rider of its own named `chases` (straight at the body at full tilt, "the upper end"): it is not this switch and was not ridden.
+- The older chaser (local `riders-chase`, efba7f2280ebb6820f09e0c0a924788a23254f33, Dec 5, never handed in) is not joined: its block was read and written anew over 9520194d…; its test (`tests/bots/chase.test.ts` there) is not carried.
+
+### 5. Faults of my own in this stretch
+
+- My close of 3:40 PM said "the eleven other files" where ten were ridden beside chases, and my line to the prober said chases was ridden five times where it was six (exits 1, 0, 1, 0 and the two controls 1, 1). Both were put right by a line to each, before any read came back.
+- The stamps of three of my mails of this stretch ("3:41 PM" to the prober, "3:42 PM" on the two lines that put the counts right) were RECKONED, not read: a clock read after the last of them said 3:41:55 PM. The close's own stamp and every other time of this record is a clock read or a commit's own time.
+- The first writing of test 3 looked for his weapon never to reach the body with NOTHING lying; the ride showed it does (the way round a boss took him to 2.34 from its middle where the reach ends at 2.72). The test was turned to what the fault is (a chest held before the body), not weakened to hide it: with nothing lying the test now holds only that his GOAL lies farther off than his weapon reaches.
+
+### 6. NOT RUN
+
+The whole `npm test`; `node tools/skips.mjs --check`; `tools/picks.mjs`; every file of `tests/bots` but the eleven named; any file of another owner's folder; any build, browser or stills run; anything on 48c727d8 or on data d80155b5; any ride with the switch on outside the made case; row O1224's count (next, in my own order).
+
 ## RIDERS-CZ, Dec 13, 2026, 1:15 to 3:18 PM MT: ROW O3749 (THE LEAD'S rb52 AND rb54): THE CURES OF F1, F2 AND F3 OF THE TEST RIDER, EACH A FAILING TEST FIRST, EACH ITS OWN NAMED SWITCH, OFF IN EVERY RIDE; AND THE PROOF IN SCRATCH RIDES (THE RIDE p31): OF THE EIGHT FIRST ATTEMPTS OF LA2.5, 4 CLEAR AS STORED AND 7 WITH THE THREE ON; ONE DEATH IS LEFT THAT SHOWS NONE OF THE THREE FAULTS; takesStand ALONE LOSES A RIDE
 
 No number of the game turned, no lever pulled or proposed, no row closed by me. `RIDES_WITH` is empty: the three switches are OFF in every ride a file of `bots/` makes, no stored ride, no table and no record under `bots/records` or `bots/out` moved, and they go on only by the lead's GO, all three together by one line, with the ONE renewal of the stored rides and the table in the round after the tenth (rb52 (4), rb54; rb57 of 3:14 PM: "NO GO NOW"). Until then idle128 (a) stands: MY FIGURES FOR LAND 2 ARE QUOTED BY NOBODY AS THE LAND'S OWN HARDNESS. The tree 48c727d8190b75617725200e34f229c76987478a is NOT held on this seat; everything here was ridden on data bfd6a73f (the eighth's; d80155b5 of 48c727d8… is newer). The harm counted in every table of mine is that of a TEST RIDER WHO IS BLIND TO A WIND-UP WITH NO MARK (rb44 (4)); that is its own row and no part of these cures (rb52 (6)), and no test here needed it.
