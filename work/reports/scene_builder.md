@@ -5,6 +5,20 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O3480: A SHOT THAT CAN HURT LIES OVER THE KNIGHT'S WEAPONS' SHAPES (the lead's scene227 (i); written Saturday Dec 12, 2026, 9:32 PM MT)
+
+- THE RULING (Dec 12, 2026, 9:12 PM MT), a fault of mine: "a shot that can hurt the knight is listed after every weapon shape and is drawn over them"; my old pick (the shapes "over the bodies, the knight and the shots") goes out. Plan: game-plan/BALANCE-feel.md l.205.
+- THREE REDS FIRST, then the cure, straight over 02dfdff035c829feb1a1b9021385ca3a125d15e6: 2f4aba6eeee43e7a43e50b5d69e1b3103619c60e (the new tests/scenes/level/shot-over-shapes.test.ts; one place of weapon-shapes.test.ts), 4a42dc8bf4a3e0523544210d266fd77e713474d2 (a second place of weapon-shapes.test.ts), a5dfd96680da7fc54bb5c0373d66a2fad771475c (the table LAYER of model.test.ts), fba54a5d7847f9300474667dcfba8febbf44949b (the cure, src/scenes/level/model.ts, 19 lines in, 11 out).
+- WHY THREE: the second and third places that pinned my old order showed only when the cure was laid for a trial and the neighbours were ridden; each time the cure was taken out again and the red ridden on the old text first.
+- THE CURE: the ONE call that lists the shots moved from right after the bodies' striking parts to l.5457 of model.ts, after the shapes of the over layer (l.5430) and after the marks' edges (l.5447), before the gold cues. Comments turned. No other line of code moved.
+- MEASURED (this seat, each file alone, niced, the module cache off): red, shot-over-shapes.test.ts exit 1, 1 failed 1 passed of 2; weapon-shapes.test.ts exit 1, 1 failed 6 passed of 7, then 2 failed 5 passed of 7; model.test.ts exit 1, 1 failed 20 passed of 21. Cured: 2 of 2; 7 of 7; 21 of 21; hazard-mark.test.ts 8 of 8; wind-up 6 of 6; edge-order 2 of 2; mark-edges 3 of 3; coming 11 of 11; going 12 of 12; skylord-blocks 1 of 1; splash-order 1 of 1; light-layers 10 of 10; bolt-pieces 14 of 14. Types NARROW (three test files and what they read, 1321 files): exit 0, 0 errors; its red control 1 error.
+- NOT RUN: marks-under-rider.test.ts (its helper stored-ride and the rides are not laid in my narrow tree: exit 1, no test begun); every other test file; the whole type check; npm run build; the page. No still.
+- A STORED RIDE does not move (the list's order is drawing alone). A STORED PICTURE: UNKNOWN, not measured; it can move only where a missile crosses a shape of the over layer or a mark's edges in that picture.
+- PICK 1: the shots go after the marks' edges too; the edges stay right after the last shape (sm101 (f); mark-edges.test.ts l.119) and never cross a shot. Undo: move the call before the edges' line, turn mark-edges.test.ts.
+- PICK 2: the shots stay under the gold cues, the traces, the rings and the numbers (coming.test.ts l.158, going.test.ts l.445). BALANCE-feel.md l.205 says "under the HUD only"; the ruling names the shapes alone. Named to the lead. Undo: none, nothing moved.
+- PICK 3: the Skylord's falling block stays under the shapes and so now lies under the shots (it lay over them); sm101 (g) names its place against the knight alone. Named to the lead. Undo: move its block after the shots' call.
+- WHAT A PLAYER SEES: a missile that crosses a shape of his weapons drawn over him (the Greatsword's cut, for one) lies on top of it, and on top of a danger mark's two edge lines. Not seen by me: no still.
+
 ## MAIN e6621f0f (THE SEVENTH) JOINED INTO O2577'S LINE (the lead's sc82; written Friday Dec 11, 2026, 10:30 PM MT)
 
 - WHAT: one merge of main e6621f0fdf6f2c4562263d43346b18fddb1ead77 into a new line cut at c5348b6107f1ae5b7fe68f8f41a4af14585486ef (agent/scene-clock-box, which stays as named). No rebase, no force. By the prober's road: main by its full sha, then the 289 lacking ids of my 122 lines by one fetch; a watcher beside each.
