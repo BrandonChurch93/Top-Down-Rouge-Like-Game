@@ -1,3 +1,48 @@
+## Dec 13, 2026, 12:10 AM MT: ROW O3164, MY OWN PIECE BY RULE 24 (6): A VALUE CHANGED WHILE THE PROMPT STANDS MOVES NO GUARD (3ed95d19, A TEST ALONE); THE CONTRACT BUILDER'S ASK OF ROW O3540 ANSWERED; MANIFEST NOT MOVED; NO STORED RIDE MOVES
+
+THE HEAD NOW: agent/rider-rise-pool, 3ed95d195429428dbdd26b9e2fc7e909c81929cb (tree
+b4328c140aa50a8cf29cde8150a0b5e29f423890) over 36ae7d302fa44130f718ef7019ebb25c57e91e0c (the entry below, whose
+close lay with floor reader 9 when this was made). One path: tests/sim/rider/revive-guard-player.test.ts, 35
+lines in, 3 out. No file of src.
+
+THE PICK AND ITS WORD. The keeper's list holds no row of mine with a part not built that waits on nobody (his
+mail of 12:08 AM). By rule 24 (6) I named my own piece to him and he said yes: "the holding test on the real
+loop that a value of the row Card input delay changed while a prompt stands open does not move that prompt's
+guard, tests alone; it rides under row O3164."
+
+CLAUSE (7), at each value of the plan's row, both seeds, both views (16 tests more: 85): a run that gave no
+value; his fall by the test's hand; the prompt opens with the data's guard; the input `options` with the value
+is taken on the next step (no world tick): the rules hold the new number (state.options), and the overlay is
+word for word what it was; RISE AGAIN on every step inside the guard is refused, and the first press past it
+raises him.
+THE GROUND, no pick of mine: the contract's own word for the hand and the chest, src/sim/contract/inputs.ts at
+the input `options`: "a hand, a reroll, a refill or a chest's decision that begins after it is guarded by it".
+The prompt is read the same way. (GAME-PLAN-settings.md l.18, "takes effect immediately", is kept so: the next
+decision that begins is guarded by the new number, clause (5).)
+NOT HELD, said in the file's head: the guard a Resume or a ride taken up lays anew on an open prompt (row
+O3540, the contract builder's); THE TEETH OF CLAUSE (7): they lie in the loop's taking of the input and in no
+file of the rider, and a file of another owner is not turned on my seat: the clause was seen green alone,
+never red.
+
+MEASURED, Dec 13, 2026, MT, each alone, nothing beside it, the flag set, --fsModuleCache=false; the file's md5
+bd5e74a82a33de97102b6b3e4fa1d690 before and after:
+- the whole type check, node_modules/.bin/tsc --noEmit: exit 0 (12:09:12 to 12:09:29 AM). No narrow one.
+- tests/sim/rider/revive-guard-player.test.ts: exit 0, 85 of 85, none failed, none skipped.
+NOT RUN: npm test whole, the build, skips --check, picks --check, the stored rides, the play proof, any
+picture. src/data/MANIFEST.json is not moved. No stored ride can move: no code moves. PICKS: none new.
+A PLAYER SEES: nothing new.
+
+THE CONTRACT BUILDER'S ASK OF ROW O3540 (his mail of 12:07 AM), answered at 12:09 AM with the function's text
+as a file (promptGuard.79faa370.txt, md5 5343a6aa247821f63919a19c26e4fc1a): the player's number is read by his
+own reader optionNumber(state, data, 'cardInputDelayS'), which needs no ctx; the prompt alone takes the
+greater, the hand and the chest take the player's number alone on main and are not touched by my head; his
+reading of guardAnew is right by mine (READ, not ridden); seen beside it, his to weigh: guardAnew lays the
+data's number on an open hand and chest too.
+
+SCRATCH (S10), 12:08 AM: three files of my own writing taken out of /tmp/o-box/o3361 by whole path
+(rec.d6c0.md, rider-index.red.ts, rider-index.keep.ts): the folder 4,934,610 B before, 3,289,183 B after;
+told to K1 after.
+
 ## Dec 13, 2026, 12:07 AM MT: ROW O3164 AFTER FLOOR READER 7'S READING: THE PRESS OF FALL HELD (CLAUSE (6), SEEN RED ON THE OLD CODE), THE KIT'S RULE 10 NAMED; e06fba54 PASSED AND PUSHED (rf133); THE KEEPER'S LOT 2100 READ: ALL SIX BUILT; A SLIP; MANIFEST NOT MOVED; NO STORED RIDE MOVES
 
 e06fba54b3a48947ac18a76536d4cec32843cea1 (the entry below): PASSED by floor reader 9 at 12:03:07 AM, pushed at
