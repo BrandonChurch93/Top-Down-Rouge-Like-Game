@@ -3,6 +3,21 @@
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
 
+## Dec 12, 2026, 11:29 PM MT: O1735, THE FIFTEENTH WORKING SHEET: TAKE 12 OF THE RIGHT SIDE AND THE RIGHT WALL CUT FROM TAKES 11 AND 12 BY TURNS, DOWN ITS WHOLE LENGTH. ONE TAKE. A WORKING LOOK ONLY
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE ORDER: the lead's fb97 (3) (10:37 PM MT): if the cut right wall reads as one tree copied, to my eye or to floor reader 2's, the ONE take more without asking and the wall cut from both takes by turns. My eye said yes on the fourteenth sheet; floor reader 2's said yes by his line of 11:00:02 PM MT.
+- WHAT MOVED: new: `assets-src/walls-la2/original/rim_side_right_t4.png` (take 12), `prompts/take12_side_right.txt`, `proof_fifteenth.py`, `fifteenth-sheet-faults.txt`, three pages and `fifteenth-sheet.json` under `proof/`. `assets-src/walls-la2/RECIPE.md`: the FIFTEENTH SHEET's section, lines added only. `ASSETS.md`: ONE row at the end of the table Pictures, take 12's, with its eight cells. No file of src, of tests, of make.py or of make.json moves; nothing in a pack; no key.
+- TAKE 12 (Dec 12, 2026, 10:52 PM MT; `generate_image`, model `gpt_image_2_6_sunburst`; one call, one take; 730x2153 RGBA, sha256 `cd741583284b405fc05b3dacd0d6b886c81cc8010bb9f7f33e66d23eef17ae7f`): no stone; a bowed trunk, a broken stump, a stout oak with a knot, a thin sapling, a forked pair, a leaning one.
+- THE SHEET: take 12 cut in scratch as take 11 was (its foot held; eleven stretches dropped; the hold's two figures 10 and 5 are PICKS BY TRIAL); the wall's pieces by turns 11b, 12b, 11a, 12a, 86.954 L, shown down its whole length in five stills on two pages at the game's own px on the upright phone.
+- SEEN BY ME: LESS, NOT GONE. The stills of take 12 do not read as one tree copied; a window that holds a piece of take 11 alone reads as before. My pick, ASKED of the lead, none made before his word: one take more of take 12's kind to stand in take 11's place.
+- FAULTS I NAME: take 12 shows more bark at the line than the left; its broken stump is the lightest thing on the wall; the joins of two pieces are level lines seen at twice the px; darker at the line than the left as drawn (41.92 against 45.01 of 255 within 0.7 L); on the first page the two right walls' stills look alike (the first window holds take 11's piece in both; take 12 in the game's view is on the second and third pages); THE SQUAT SLABS STAND, not cured.
+- COUNTED: this sheet 1 made, 1 kept as working; the rim 12 made, 12 kept; land 2 in all 23 made, 23 kept as working, 0 approved.
+- RIDES, MEASURED, each alone and niced: see the commit's message. The proof script: four whole runs (two stopped by the script's own faults, one with a placeholder, the pages).
+- NOT DONE: the take I ask; the slabs' cure (one new take each); the one group of standing stones; the lower run and the lower two corners; nothing cut into a piece of the repo.
+
+
 ## Dec 12, 2026, 10:57 PM MT: O1735, THE FOURTEENTH WORKING SHEET: TAKE 11 OF THE RIGHT SIDE CUT IN SCRATCH, ITS FOOT HELD TO THE LEFT'S; THE CUT WALL DOWN ITS WHOLE LENGTH; fb96 WRITTEN INTO THE RECIPE. NO TAKE IN THIS COMMIT. A WORKING LOOK ONLY
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
