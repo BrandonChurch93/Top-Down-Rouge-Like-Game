@@ -1,3 +1,74 @@
+## Dec 13, 2026, 1:50 AM MT. NO TAIL TOUCHES THE BAND: THE FOOT LAID BY THE INK AS THE PAGE SETS IT (the lead's sa151 (3))
+
+Branch agent/screens-small-bars, over 3c2d5afd1c124c3ae16e40140bd5cb3add9584b8 (at origin agent/screens-page-join).
+src/data/MANIFEST.json and the stored rides: NOT MOVED. Two commits and this record:
+285ed5b7807a068728c099d0c9aeccc53d5f3d62 (the failing clause, alone), 94281ec1e5166be92c6ffc3d63a55d1ff7db5c96 (the cure).
+NOT RUN on this head: the quick list, the whole test, the build, the hostcheck, any page check, any still.
+
+### THE FINDING (the lead's, sa151 (3))
+
+"at Text 100 the tails of the lower line reach the inner dark line of the rim, no clear row between"; his wish:
+"no tail touches that line at any Text size (one clear point, or what your rule gives)".
+MEASURED by me on the stills of run 3 (3 px a point): the frame's inner dark line is two rows whose top lies 6.5
+to 6.8 pt over the card's foot (inside the register's band of 7.2 pt); the Whetstone's tails end on it at Text 100
+and at Text 125, three to four rows clear at Text 150.
+
+### THE CAUSE
+
+The script reckoned the ink as a browser lays a line, the face in the middle of the line's height. The page sets
+a block of lines another way (src/ui/strip-words.ts `capsOnPlates`, the lead's ruling (A) of Dec 7: "a block of
+lines by the top of its first capitals and its last baseline"; src/ui/paint.ts `wordPlace`: the first baseline
+on a whole point). So the last baseline of two lines stood lower than the script reckoned. At Text 150 the
+line's box (44.8 pt) was lower than its two lines (44.85 pt), so the page's rule left that block as laid: clear
+there by accident.
+
+### THE FAILING CLAUSE (285ed5b7, tests/ui/lay-hand.test.ts, the 14th)
+
+It asks the page itself: each laid file composed in every window of its family, each card saying's own item, the
+last baseline by the painter's own sums, the deepest tail or hanging mark of the last line's letters under it;
+that ink must end the inputs' `foot.clear_pt` over the frame's band.
+MEASURED red, alone: exit 1, 1 failed of 14: fifteen sayings of two lines at Text 100 and 125 ended 1.48 to
+1.78 pt in the band, and the inputs named no clear.
+
+### THE CURE (94281ec1, src/ui/lay-hand.mjs, src/ui/lay-hand.inputs.json, the 24 laid files)
+
+The script mirrors the page's sums: the middle of the block's ink (the first capitals' top, drawn on the rows of
+their height and one more in the window's pixels, to the last baseline) on the middle of the box; half a point
+more for the whole point the first baseline is put on; the face's deepest tail under it. The foot is the band,
+the clear and one grain over what the box leaves under that tail. The line's box is never lower than its lines.
+MEASURED green, alone: exit 0, 14 of 14. `--check` 24 files, 0 not as laid. tsc 0.
+A CONTROL: the clear set to 2 in the inputs and nothing laid anew: exit 1, 2 failed (the files are not what the
+script lays; sixteen sayings too low). Put back by md5 (64a8000a11ef8758c94e039641b043a9).
+MEASURED by the clause's own sums on the standard hand: the Whetstone's tails end 1.47 pt (Text 100), 2.02 pt
+(Text 125) and 1.57 pt (Text 150) over the band.
+
+### THE FIGURES (`node src/ui/lay-hand.mjs --fit`, the standard hand)
+
+| Text | cards before | cards now | gaps before | gaps now | well now | foot now |
+|---|---|---|---|---|---|---|
+| 100 | 169.4 | 169.4 | 18.6 | 18.6 | 66 of 66 | 9.1 |
+| 125 | 171.7 | 174.6 | 13 | 11.5 | 65.9 of 66 | 9.2 |
+| 150 | 179.8 | 179.8 | 4.4 | 4.4 | 58.9 of 66 (was 62.2; least 56) | 9.3 |
+
+At Text 100 the steps inside the card gave: neither the card nor the gaps move. At Text 125 the cards grow and
+the two equal gaps shrink until the tags stand at the rows' guard (038 rule 3 and l.43), then the well gives 0.1.
+Every file fits. No rule of addendum 037 or 038 stands against the cure (READ: 037 rules 4 and 8, 038 rules 2 to 5).
+
+### PICKS (each marked PICK at its line in src/ui/lay-hand.mjs, with its undo)
+
+1. THE LEAD'S (sa151 (3)): the clear is one point, `foot.clear_pt`. Undo: that one figure.
+2. MINE: the clear is measured over the register's band, not from the frame's inner dark line, whose place no
+   file tells. The tail then stands at least as far over the line. Undo: tell the line's place in the kit's
+   register and measure from it in `footOf`.
+3. MINE: the foot is reckoned for a box full of lines and the face's deepest tail, whatever a card says, so every
+   card of every hand has one foot and no card changes height with its letters. Undo: reckon it from the
+   saying's own lines and letters.
+The two older picks stand as they were (the foot to the ink; one grain more).
+
+### NOT MEASURED
+
+No still of the new files: the look after this cure is not seen by me. Only the phone on its side is laid.
+
 ## Dec 13, 2026, 1:30 AM MT. THE STILLS OF THE CURED HAND; THE TWO MARKS OF MY PICKS; THE STILL TOOL COMMITTED
 
 Branch agent/screens-small-bars, over fe508f465adfdf308a0e2083baac1732ac14b5c6 (pushed to origin

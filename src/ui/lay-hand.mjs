@@ -175,8 +175,11 @@ export function layHand(family, moment, scale) {
   // one more, in the window's own pixels) to the last baseline, stands on the middle of the box; the first
   // baseline is then put on a whole point, so it may stand half a point lower; the deepest tail of the face
   // (face-ink.json) hangs under the last baseline. `air` is what of the box is left under that tail: less than
-  // nothing where the tail hangs out of the box. Reckoned for a box full of lines, the lowest a saying can end:
-  // a saying of fewer lines ends higher, and every card of every hand has one foot.
+  // nothing where the tail hangs out of the box.
+  // PICK (sa151 (3) and the plan are silent on whether a card's foot follows its own letters): reckoned for a box
+  // full of lines and the face's deepest tail, the lowest a saying can end, whatever a card says: a saying of
+  // fewer lines or of no tail ends higher, every card of every hand has one foot and no card changes height with
+  // its letters. Undo: reckon `air` from the saying's own lines and letters, a card at a time.
   // PICK (the lead's sa150 (1) says what a card says stays over the foot band and is silent on where the saying
   // ends; kit/addenda/038-level-up-keeps-one-margin.md l.63 measures the upper gap to the ink, not to the text's
   // box, and the foot is read the same): the foot is measured to the INK of the last line. Read by the deputy,
