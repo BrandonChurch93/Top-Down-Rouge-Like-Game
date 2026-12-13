@@ -29,6 +29,7 @@ const ink = read('face-ink.json');
 const faceWidths = read('face-widths.json');
 const strings = read('../data/text.json').strings;
 const styles = read('../data/ui/styles.json');
+const register = read('../../public/assets/ui/kit/register.json');
 
 export const SCREEN = 'level_up';
 export const HUD = ['hud', 'hud_wave'];
@@ -39,6 +40,8 @@ export const TEXT_SCALES = rules.text_scales;
 /** A file's ending by its Text size, as the carried files are named. */
 export const ending = (scale) => (scale === TEXT_SCALES[0] ? '' : `_t${Math.round(scale * 100)}`);
 const r1 = (n) => Math.round(n * 10) / 10;
+/** The grain of a laid box: a tenth of a point (`r1`). A thing that must not cross a line keeps one grain of it clear. */
+const GRAIN = 1 / 10;
 const box = (x, y, w, h) => [r1(x), r1(y), r1(w), r1(h)];
 
 /** The moments of the hand: the carried files of the screen for the first window, at the first Text size. */
@@ -56,6 +59,17 @@ export const hudFile = (family, scale) => read(join('layouts', HUD[0], `${HUD[1]
 
 const WEIGHT = '700';
 const CAPS = ink.weights[WEIGHT].caps;
+/** The deepest tail of the face under its baseline, in em (face-ink.json `tails`). */
+const TAIL = Math.max(...Object.values(ink.weights[WEIGHT].tails));
+/** How far a frame's band reaches in from its outer edge at an element's corner (src/ui/kit-register.ts `frameIn`). */
+function bandOf(el) {
+  const row = register.parts[el.part];
+  if (row === undefined || row.kind !== 'frame' || row.slice_pt === undefined) throw new Error(`lay-hand: "${el.name}" is drawn by "${el.part}", no frame of the kit's register`);
+  const told = [row.band_pt].flat().filter((n) => typeof n === 'number');
+  const own = told.length > 0 ? Math.max(...told) : row.floor_inset_pt;
+  if (typeof own !== 'number') throw new Error(`lay-hand: the register tells no band of "${el.part}"`);
+  return own * ((el.slice_pt ?? row.slice_pt) / row.slice_pt);
+}
 const ADV = faceWidths.faces.display[WEIGHT].plain;
 /** The width of a line of words in the game's face, in points (src/ui/face-widths.json, widths in em). */
 export function wide(text, size, trackingEm = 0) {
@@ -101,7 +115,8 @@ function cardSays(card) {
 
 /**
  * One hand laid: the file, and the measure of how it fits. `fits` is false where the cards cannot be as high as
- * what they say needs while the rule of 038 holds; the file is laid all the same, the cards at their need, and the
+ * what they say needs while the rule of 038 holds and the picture well stands at its least (THE WELL GIVES); the
+ * file is laid all the same, the cards at their need, and the
  * figure says by how much (`short`), for the lead (sa145: "what does not fit comes to me as figures").
  */
 export function layHand(family, moment, scale) {
@@ -137,26 +152,50 @@ export function layHand(family, moment, scale) {
   const cards = hand.elements.filter((el) => el.name.startsWith('card ')).map((el) => ({ el, says: cardSays(el) }));
   const rise = p.tag_rise_pt * scale;
   const kindH = p.kind_pt * scale, nameH = f.name_pt, lineH = f.line_lines * f.line_pt * p.line_height * scale;
-  const stack = (says) => [kindH, f.icon_pt, nameH, ...(says.rank ? [p.pip_pt] : []), lineH];
-  const need = Math.max(...cards.map(({ says }) => rise + stack(says).reduce((a, b) => a + b, 0) + (stack(says).length + 1) * p.step_min_pt));
+  // The picture well of a card at its plan's side (`icon_pt`); see THE WELL GIVES below for where it stands smaller.
+  let wellH = f.icon_pt;
+  const stack = (says) => [kindH, wellH, nameH, ...(says.rank ? [p.pip_pt] : []), lineH];
+  // THE FOOT OF A CARD (found on the first still, Dec 13, 2026: a statement of two lines ran under the frame's
+  // foot): the frame's own band lies inside the card's box, so the last line's ink ends over it. The band as the
+  // kit's register tells it at the card's corner (src/ui/kit-register.ts `frameIn`: the widest of the row's
+  // `band_pt`, else the floor's inset, at the corner's scale); the ink as the browser lays it, the face's own rise
+  // and fall in the middle of the line's height and the deepest tail under the baseline (face-ink.json), which
+  // leaves `air` of the line's box under the tail. The foot is never less than a step.
+  const air = (p.line_height - ((p.line_height - ink.rise - ink.fall) / 2 + ink.rise) - TAIL) * f.line_pt * scale;
+  // One grain more: the card's height and the line's place are each laid to the grain, and the ink may not cross.
+  const footOf = (el) => Math.max(p.step_min_pt, bandOf(el) - air + GRAIN);
+  const foot = Math.max(...cards.map(({ el }) => footOf(el)));
+  const needOf = () => Math.max(...cards.map(({ says }) => rise + stack(says).reduce((a, b) => a + b, 0) + stack(says).length * p.step_min_pt + foot));
+  let need = needOf();
   // 038 rule 3 (b): the upper gap is measured to the INK of the hint's letters, not to the text's box: the hint is
   // one line set by its capitals in the middle of its box, so its ink begins `inkUnder` under the box's top.
   const hintH = (f.hint_pt[1] - f.hint_pt[0]) * scale, inkUnder = hintH * (1 - CAPS) / 2;
-  const air = f.cards_top_pt - p.tag_rise_pt - f.hint_pt[1];
+  const over = f.cards_top_pt - p.tag_rise_pt - f.hint_pt[1];
+  // What the cards say with the well at its plan's side: said in the measure of fit beside what they are laid at.
+  const full = need;
   let cardH = Math.max(f.card_pt[1], need);
-  let gap = (countsTop - pillFoot + inkUnder - hintH - air - rise - cardH) / 2;
-  let tagTop = pillFoot + gap - inkUnder + hintH + air;
+  let gap = (countsTop - pillFoot + inkUnder - hintH - over - rise - cardH) / 2;
+  let tagTop = pillFoot + gap - inkUnder + hintH + over;
   const guard = rowsFoot + rule.rows_clear_pt;
   if (tagTop < guard) {
     // 038: "Where that guard and the equal gaps disagree, the cards get shorter; they do not move off centre."
     tagTop = guard;
-    gap = tagTop - air - hintH + inkUnder - pillFoot;
+    gap = tagTop - over - hintH + inkUnder - pillFoot;
     cardH = countsTop - gap - (tagTop + rise);
   }
+  // THE WELL GIVES, THE GAPS HOLD. PICK OF THE LEAD'S (sa150 (2) to (4) of Dec 13, 2026, 1:16 AM MT: "THE CARD
+  // GETS SHORTER BY ITS PICTURE WELL ALONE ... The letters keep their Text size, no floor is touched, the icon is
+  // drawn to the well, the partner icons keep their size"; 038 rule 3 (b), (c) and rule 5 with l.43: the equal
+  // gaps and the rows' guard stand and the cards get shorter): where the cards cannot be as high as what they
+  // say, the well stands smaller by what is short, never under `well.min_pt`. To undo: that one figure, at the
+  // well's side of the plan (`icon_pt`). NOT FITTING is said only where the well at that figure is still short:
+  // the file is laid all the same, the cards at their need, and `short` says by how much (sa145).
+  const give = Math.min(Math.max(0, need - cardH), Math.max(0, f.icon_pt - INPUTS.well.min_pt));
+  if (give > 0) { wellH = f.icon_pt - give; need = needOf(); }
   const short = Math.max(0, need - cardH, -gap);
   const fits = short === 0;
   if (cardH < need) cardH = need;
-  const hintTop = tagTop - air - hintH, cardsTop = tagTop + rise;
+  const hintTop = tagTop - over - hintH, cardsTop = tagTop + rise;
 
   const out = [];
   const field = hand.elements.find((el) => el.name.startsWith('the field'));
@@ -212,20 +251,20 @@ export function layHand(family, moment, scale) {
   const rowW = cards.length * cw + (cards.length - 1) * f.card_gap_pt;
   cards.forEach(({ el, says }, i) => {
     const parts = stack(says);
-    const stepH = (cardH - rise - parts.reduce((a, b) => a + b, 0)) / (parts.length + 1);
+    const stepH = (cardH - rise - parts.reduce((a, b) => a + b, 0) - foot) / parts.length;
     const inner = cw - 2 * p.card_pad_pt;
     const children = [];
     let y = rise + stepH;
     if (says.kind) children.push({ name: `${says.own} kind word`, box: box(p.card_pad_pt, y, inner, kindH), style: 'ink_tag', size: p.kind_pt, scales: true, line_height: 1, ...copy(says.kind, WORDS) });
     y += kindH + stepH;
-    const ix = (cw - f.icon_pt) / 2;
-    if (says.well) children.push({ ...copy(says.well, ['part']), name: says.well.name, box: box(ix, y, f.icon_pt, f.icon_pt) });
+    const ix = (cw - wellH) / 2;
+    if (says.well) children.push({ ...copy(says.well, ['part']), name: says.well.name, box: box(ix, y, wellH, wellH) });
     if (says.art) {
       const rim = says.well ? says.art.box[0] - says.well.box[0] : 0;
-      children.push({ ...copy(says.art, ['picture', 'fit']), name: says.art.name, box: box(ix + rim, y + rim, f.icon_pt - 2 * rim, f.icon_pt - 2 * rim) });
+      children.push({ ...copy(says.art, ['picture', 'fit']), name: says.art.name, box: box(ix + rim, y + rim, wellH - 2 * rim, wellH - 2 * rim) });
     }
-    says.partners.forEach((partner, n) => children.push({ ...copy(partner, ['picture', 'fit']), name: `${says.own} evo ${n + 1}`, box: box(ix + f.icon_pt + p.partner_gap_pt, y + n * (p.partner_pt + p.partner_gap_pt), p.partner_pt, p.partner_pt) }));
-    y += f.icon_pt + stepH;
+    says.partners.forEach((partner, n) => children.push({ ...copy(partner, ['picture', 'fit']), name: `${says.own} evo ${n + 1}`, box: box(ix + wellH + p.partner_gap_pt, y + n * (p.partner_pt + p.partner_gap_pt), p.partner_pt, p.partner_pt) }));
+    y += wellH + stepH;
     if (says.name) children.push({ name: says.name.name, box: box(p.card_pad_pt, y, inner, nameH), style: says.name.style, size: f.name_pt, scales: false, line_height: 1, ...copy(says.name, WORDS) });
     y += nameH + stepH;
     if (says.rank) {
@@ -274,7 +313,7 @@ export function layHand(family, moment, scale) {
     ],
     text_scale: scale, elements: out,
   };
-  return { file, fit: { family, moment, scale, M: r1(M), gap: r1(gap), tagTop: r1(tagTop), guard: r1(guard), cardH: r1(cardH), need: r1(need), fits, short: r1(short) } };
+  return { file, fit: { family, moment, scale, M: r1(M), gap: r1(gap), tagTop: r1(tagTop), guard: r1(guard), cardH: r1(cardH), need: r1(need), fits, short: r1(short), foot: r1(foot), full: r1(full), well: r1(wellH), wellPlan: f.icon_pt } };
 }
 
 export const nameOfFile = (family, moment, scale) => `${moment}_${family}${ending(scale)}.json`;
@@ -293,7 +332,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const mode = process.argv[2];
   const all = laid();
   if (mode === '--fit') {
-    for (const [name, , fit] of all) console.log(`${name}: M ${fit.M}, gaps ${fit.gap}, tags' top ${fit.tagTop} (guard ${fit.guard}), cards ${fit.cardH} high (need ${fit.need}), ${fit.fits ? 'fits' : `SHORT by ${fit.short}`}`);
+    for (const [name, , fit] of all) console.log(`${name}: M ${fit.M}, gaps ${fit.gap}, tags' top ${fit.tagTop} (guard ${fit.guard}), cards ${fit.cardH} high (need ${fit.need}), foot ${fit.foot}, ${fit.well < fit.wellPlan ? `THE WELL STANDS SMALLER: ${fit.well} of ${fit.wellPlan} (the cards say ${fit.full} with it whole), ` : ''}${fit.fits ? 'fits' : `NOT FITTING: SHORT by ${fit.short} with the well at its least`}`);
   } else if (mode === '--check') {
     const off = all.filter(([name, text]) => !existsSync(join(OUT, name)) || readFileSync(join(OUT, name), 'utf8') !== text).map(([name]) => name);
     const more = existsSync(OUT) ? readdirSync(OUT).filter((name) => !all.some(([laidName]) => laidName === name)) : [];

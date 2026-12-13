@@ -37,15 +37,16 @@ const CARRIED = `src/ui/layouts/${SCREEN}`;
 const HUD = 'src/ui/layouts/hud/hud_wave';
 const MAKE = `make them: node ${SCRIPT}`;
 
-interface Family { window_pt: number[]; card_pt: number[]; tool_pt: number }
+interface Family { window_pt: number[]; card_pt: number[]; tool_pt: number; icon_pt: number }
 interface Inputs {
   floors: { finger_pt: number; text_pt: number };
   rule: { within_pt: number; rows_clear_pt: number };
   families: Record<string, Family>;
   tools: { order: string[]; count_pt: number };
   heading: { plate_max_pt: number; clear_pt: number };
+  well: { min_pt: number };
 }
-const inputs = (existsSync(INPUTS_FILE) ? JSON.parse(readFileSync(INPUTS_FILE, 'utf8')) : { floors: {}, rule: {}, families: {}, tools: { order: [] }, heading: {} }) as Inputs;
+const inputs = (existsSync(INPUTS_FILE) ? JSON.parse(readFileSync(INPUTS_FILE, 'utf8')) : { floors: {}, rule: {}, families: {}, tools: { order: [] }, heading: {}, well: {} }) as Inputs;
 const SCALES = rules.text_scales;
 /** A file's ending names its Text size in parts of a hundred (`_t125`), as the carried files are named. */
 const PER_CENT = 100;
@@ -283,6 +284,41 @@ describe('the Level up hand is laid by its script, by the boxes of the plan (add
         }
       }
     }
+  });
+
+  // THE LEAD'S RULING sa150 (2) to (4) of Dec 13, 2026, 1:16 AM MT: "THE CARD GETS SHORTER BY ITS PICTURE WELL
+  // ALONE ... The letters keep their Text size, no floor is touched, the icon is drawn to the well, the partner
+  // icons keep their size"; "NOT FITTING is said only where the well would have to go under 56 pt".
+  it('where the frame\'s band eats the gaps the picture well gives and nothing else: a square well between its least and the plan\'s side, the art in it, the partners beside it at one size', () => {
+    expect(hands.length).toBeGreaterThan(0);
+    const partners = new Set<number>();
+    for (const h of hands) {
+      const sides = new Set<number>();
+      for (const card of cardsOf(h)) {
+        const own = card.name.slice('card '.length);
+        const well = one(h, `${own} well`);
+        const art = one(h, `${own} art`);
+        expect(well.w, `${h.name}: ${well.name} is square`).toBe(well.h);
+        expect(well.w, `${h.name}: ${well.name} no smaller than its least`).toBeGreaterThanOrEqual(inputs.well.min_pt);
+        expect(well.w, `${h.name}: ${well.name} no larger than the plan's side`).toBeLessThanOrEqual(h.f.icon_pt);
+        expect(Math.abs(well.x + well.w / HALVES - (card.x + card.w / HALVES)), `${h.name}: ${well.name} in the middle of ${card.name}`).toBeLessThanOrEqual(inputs.rule.within_pt);
+        expect(art.x > well.x && right(art) < right(well) && art.y > well.y && foot(art) < foot(well), `${h.name}: ${art.name} inside ${well.name}`).toBe(true);
+        sides.add(well.w);
+        for (const partner of h.all.filter((b) => b.name.startsWith(`${own} evo `))) {
+          expect(partner.x, `${h.name}: ${partner.name} beside ${well.name}`).toBeGreaterThanOrEqual(right(well));
+          expect(partner.y >= well.y && foot(partner) <= foot(well), `${h.name}: ${partner.name} no higher and no lower than ${well.name}`).toBe(true);
+          partners.add(partner.w).add(partner.h);
+        }
+      }
+      expect([...sides], `${h.name}: one side for every well of the hand`).toHaveLength(1);
+      // The well stands smaller only where the hand is tight: there the gaps are the least the guard leaves.
+      if ([...sides][0]! < h.f.icon_pt) {
+        const tags = h.hand.filter((b) => b.name.startsWith('badge '));
+        const rows = h.all.filter((b) => isRow(b.name));
+        expect(Math.min(...tags.map((b) => b.y)) - Math.max(...rows.map(foot)), `${h.name}: a smaller well only where the tags stand at the rows' guard`).toBeLessThanOrEqual(inputs.rule.rows_clear_pt + inputs.rule.within_pt);
+      }
+    }
+    expect([...partners], 'the partners\' icons keep one size at every Text size').toHaveLength(1);
   });
 
   it('four tools at their true boxes, no caption on one (037 rule 5), a count plate on the rim of each that holds charges and Skip\'s plate on their line', () => {
