@@ -1,3 +1,101 @@
+## Dec 12, 2026, 11:01 PM MT: ROW O3361, THE POOL A BODY LEAVES AT A KNIGHT'S FALL (87c455c6, TESTS ALONE, MY PICK BY RULE 24 (6)); THE RISE'S FOUR FILES OF d43375ee GREEN ON THE CURED TREE; THE RIDERS BUILDER'S LINE; MY SLIPS; THE SHEET OF MY BUILT ROWS; MANIFEST NOT MOVED
+
+THE PIECE: 87c455c6f010c1ba296f4838d341d659419aa8e0 over 8e629273f80d837b43d0622ca234f6eb3485a9e5 on
+agent/rider-rise-pool: tests/sim/rider/rise-pool-ride.test.ts alone (551 lines, md5
+08f506b4f92506ff19ac930526a4115e), no file of src. MY PICK, with its reason (named to the keeper at about
+10:19 PM): G2 (GAME-PLAN-exact-rules.md l.95) names no maker of a pool and the cure (6a254129) reads none, but
+the file's knight fell mostly beside the land's own Lingering Bile. The second maker of a pool that lands once
+is a body's: the Venom Toad's glob (ENEMIES-behaviours.md l.263 to l.268; src/sim/enemies/skirmisher.ts). A
+second knight (`Wanted`: a pool that lands once and is none of the land's rule; no card's name typed) kites
+beside the land's pools and falls beside a body's. To undo: take the second and third describe out.
+FIVE CLAUSES MORE, the same 20 rides a view: (8) the meeting; (9) the pool lies after his rise as it lay, to
+its end or its one hit; (10) nothing lands inside the safety and he stands in it there with a hit turned away;
+(11) no such pool lands before the safety's end, and one he stands in, live, on the first world tick at or
+past it lands its hit on that tick; (12) the witness of (11) over the two views TOGETHER (one describe of its
+own): at one of them a pool lands that hit. (12) is not asked at each view, and I say why: a glob's pool lives
+about as long as the safety, so a view may meet none that outlives it with him in it.
+MEASURED, the file alone each time, niced, nothing beside it, the flag set, --fsModuleCache=false:
+- before (12) was written, 10:33:27 to 10:39:38 PM: exit 0, 22 passed.
+- A PROBE (a copy of the file with prints, the first describe skipped, laid as
+  tests/sim/rider/zz-probe-glob.test.ts and taken out by that path after; in no commit), 10:40:17 to
+  10:44:30 PM, exit 0, 8 passed 14 skipped. What it printed: at the data's own start a body's pool ("Acid
+  Glob and Puddle") lay live at his fall on 2 of the 20 rides (LA3.7 and LA3.10, seed 20261202; 117 and 133
+  ticks from its end); he stood in one inside the safety on 30 world ticks; the pool of LA3.10 landed its hit
+  at tick 11511, the safety's own end; that of LA3.7 ended 3 ticks before the safety's end. At a view of 1 by
+  name 2 of 20 again (LA3.2 seed 20261202, LA3.10 seed 20261203; 107 and 109 ticks); stood on 60 world ticks;
+  both pools ended 13 and 11 ticks before the safety's end: NONE landed a hit there. So (12) is held by ONE
+  pool of the four. A figure of a probe: STATED until a test prints it; what the test holds is the clauses.
+- CONTROL (the rise's line as before the cure, `h.phase === 'live' && h.once`, working tree alone), 10:46:29
+  to 10:52:39 PM: exit 1, 13 failed 10 passed of 23, as read: (3), (4), (5), (6), (9), (10) at both views and
+  (12). (11) stays green under the old line (a pool the rise took lands nothing): its teeth are (12)'s.
+  src/sim/rider/index.ts laid back by git restore from HEAD, hash-object
+  811cf5e994a77f5b613f01e56f3132f369721be4 equal, status that one test path alone.
+- as committed, 10:52:56 to 10:59:07 PM: exit 0, 23 passed.
+- tsc whole (node_modules/.bin/tsc --noEmit -p .), 10:45:33 to 10:46:18 PM exit 0 before one line of a comment
+  was turned; again on the committed text, 10:59:43 to 11:00:00 PM, exit 0.
+NOT RUN: every other file, the whole npm test, the build, picks --check, skips --check, tools/replay.mjs,
+tests/sim/integration/stored-rides.test.ts, the play proof, any picture. PICKS: none new in the file (its one,
+of the levels, stands). MOVER: no, a test alone. src/data/MANIFEST.json not moved.
+THIN PLACES, said so: (12) rests on one pool of one ride; a change of a level of that land or of the bed's
+seeds can take the witness away, and then (12) is red by a missing witness, not by a fault of the rise.
+
+THE SECOND HALF OF O3361 ON THE CURED TREE (the keeper's (b) of 10:15 PM): the four files of
+d43375eecd1a6078edf4208f1ffd39b5634875fe (agent/rider-rise-hand, NOT under 02dfdff0) laid by cp from cat-file
+into the tree of 8e629273, each ridden alone as above, then taken out by its whole path (status 0, 10:32:46
+PM): rise-ride.test.ts (blob 9abbf07c) 46 passed, 10:19:22 to 10:21:36 PM; reward-safety-ride.test.ts
+(bf772b6c) 32 passed, 10:21:46 to 10:28:31 PM; rise-chest-ride.test.ts (483e06d1) 14 passed, 10:28:35 to
+10:30:59 PM; rise-hand-ride.test.ts (6c113d16) 14 passed, 10:31:03 to 10:32:39 PM. So the shot in flight,
+the chest and the queued hand at a knight's fall stand green with the cure under them. They are in no commit
+of this head: they join with their own head, in the ONE head, on the prober's line.
+
+THE RIDERS BUILDER, 10:25:27 PM (the lead's rb50; MEASURED by him): no riders' table under tests/lands rides
+a rise in a level of Land 3 (13 tables, 26 rows, each 0 | 0). Tables with a rise taken stand in la5 (5 files),
+la6 (2), la7 (7), la8 (3); whether a pool that lands once can lie there he did not read. MY READ, during the control ride (10:46 to 10:52 PM):
+"Venom Toad" stands twice in src/data/rosters.json, both under lands/2/bodies (the third land), and the
+Lingering Bile's maker is src/sim/enemies/lands/la3.ts (its giant the Marsh Leech's, Land 3's): STATED from
+that read that no table of la5 to la8 meets a pool the cure keeps; NOT MEASURED by a ride of one of them.
+UNKNOWN: his campaign rider's rises in Land 3 (he says so); src/sim/enemies/lands/shared.ts was not read
+through for a hazard that lands once under a mark of lingering ground.
+
+MY SLIPS OF THIS HOUR:
+- TWO STAMPS WERE GUESSED, NOT READ: my mail to the keeper stamped "10:21 PM" went at about 10:19 PM, and
+  rf129 stamped "10:15 PM" at about 10:14 PM. The rule is a clock read before each stamp; I broke it twice.
+- MY SCRATCH /tmp/o-box/o3361 stood at 9,213,617 B, over the 5,000,000 B of leave S2. Found at 10:40 PM; five
+  copies of my own taken out by their whole paths under S10 (report.new.md, report.prev2.md, record.final.md,
+  trailer.check, trailer.rec.check): 3,376,968 B after; 10,414 MB free before, 10,419 after.
+- rf129's WORDS ARE NOT KEPT: I wrote that mail to no file. When the lead (fr4t21, 10:52 PM) had floor reader
+  4 read its three picks, I sent him its substance read anew from 55f7a3de with the four files and the
+  commit's message attached (10:53 PM), and the figures of my record at 10:59 PM, each said STATED. One line
+  number of the first mail was one off (clause (d) begins at l.206) and was corrected in the second.
+
+THE LEAD ON 55f7a3de (fr4t22, fr4t23, 10:58 and 11:00 PM): picks A, B, C stand as working picks; the doubt on
+clause (11) is closed as one of the test's words; A CLAUSE THAT ASKS HIS PAINT where the hold does not bite is
+MINE TO BUILD, tests alone, with its teeth on one made case and its ride measured green. Taken as my next
+piece. The four files' old blobs are the same on e6621f0f and on 02dfdff0 (ls-tree, read between 11:00 and 11:01 PM), so they
+can be laid and ridden on the tree I hold; the commit over 55f7a3de needs that tree laid, which is the
+deputy's line.
+
+THE SHEET (the keeper's (3) of 10:15 PM): my rows that stand built, each by full sha, and whether under main
+02dfdff035c829feb1a1b9021385ca3a125d15e6 (merge-base --is-ancestor, read between 10:53 and 10:56 PM):
+- O3224: b2b0bb32498b499b217edb4777b359d4672da622 (red), 17e3cf94fd6993672728960cf82830fe19dbcde7 (cure),
+  f006364ecedc6ef2f29346680227d174d8bfe925 (the lift's model): UNDER main.
+- O3265: 44c951e0d391631b19a27def77a7f2b33ae5df88 (red), 82d832b41ace4bc3743772f06e1909749a92b6d0 (cure): NOT
+  under main; in agent/rider-lord-sideways d6c0ecf8eae385d8c33dce549d917b79fe04e76d.
+- O3245: 4d02548f5e25c0005f6a15a7157e43f7416d33d2 (red), ceeddcae29bfe58a9962eaddc119ff33b9bdf596 (cure): NOT
+  under main; in d6c0ecf8.
+- O3274: 5b463b20873e9b25c558827f5b2ab8913e3b318e (red), c480a905f502ab9d3ca5388df20b4d786235eb7e (cure): NOT
+  under main; in d6c0ecf8.
+- O3205, O3206, O3215: 55f7a3dea788b32e18095328008e97deff87c983: NOT under main, not in d6c0ecf8; picks A, B,
+  C working picks by the lead's fr4t22; a paint clause owed on it (fr4t23).
+- O3361, first half: agent/rider-rise-pool, now 87c455c6f010c1ba296f4838d341d659419aa8e0 (cure 6a254129):
+  NOT under main. Second half (tests alone): d43375eecd1a6078edf4208f1ffd39b5634875fe: NOT under main.
+- O3202: ddc2d9be0b94ad1ba01c1ec606eacf83512b4434; O9: 34c83a2ff223b768ff7045194ce13d0c109adb67; O3203,
+  O3207, O3208, O3209: eda1766b755eacb10112d66d8e59f1336174d0c7; O3282:
+  f5c33f7d5d21449f9921fb928a816daa32a9f804; O158: a6778e024e8469d7b5c73ba728759e03cb1a7fd0: each NOT under
+  main and not in d6c0ecf8 (d6c0ecf8 holds their records, not their heads).
+- 61a7a8d4f76caa93da2c3b90c1c1410bdb867c5c (the field's two test files on the cut of the eighth): UNDER main.
+The surer word on what the ledger calls open is the keeper's; this sheet says only where each sha lies.
+
 ## Dec 12, 2026, 10:01 PM MT: ROW O3361, FIRST HALF, PUSHED AND HANDED IN (rf127); A STAGE TEST OF THE SAME LINE, TESTS ALONE (MY PICK BY RULE 24 (6)); THE KEEPER'S NEXT THREE (HIS LOT 1715); MANIFEST NOT MOVED
 
 THE PUSH: agent/rider-rise-pool = b87540f592308caf0d7a564c2271c2e959fda929 at origin, a new name, on floor
