@@ -7,6 +7,8 @@
 // enemy_mirror_hold_s, and the side is held from the first step of a wind-up to the last of the strike."
 // Where the line is silent (the lead, 11:03 PM MT, point 2: YES): the wind-up's first step is the last the
 // ordinary rule runs, then the side is locked to the strike's last step.
+// HELD BY A FREEZE (the keeper's row O3323; the lead's ruling under LR80: "it keeps its side until the thaw"):
+// while the rules show a body as frozen (Enemy.shown) the rule of the turn does not run for it.
 // Every expected number is read from the data; no number of the game is typed.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -16,6 +18,7 @@ import { ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, EnemyAct, SimEvent, State } from '../../../src/sim/contract/index';
 import { TURN_LOCKED_STATES, enemyTurnHoldS, facingDeadShare } from '../../../src/scenes/level/bodies';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { STATUS_FROZEN } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { PHASE_1_WINDOWS, aspectOf } from './run';
 
@@ -203,5 +206,35 @@ describe('an enemy\'s turn by the plan\'s line (ENEMIES-behaviours.md l.618)', (
       b.act(s, 4 * b.hold);
       for (let n = 0; n < 4 * b.hold; n++) expect(b.step((n % 2 === 0 ? -1 : 1) * share / 2, 1), String(s)).toBe(1);
     }
+  }, TEST_MS);
+
+  it('O3323, HELD BY A FREEZE a body keeps its side until the thaw: the rider clearly on its other side turns it not, standing or thrown; once the ice is gone it turns', () => {
+    /** The rider laid clearly on the body's other side (the bed's body looks to the right), level with it. */
+    const behind = (b: Bed): void => {
+      b.state.rider.pos.x = b.body.pos.x - 2 * b.body.radius;
+      b.state.rider.pos.y = b.body.pos.y;
+    };
+    // RED CONTROL: a body nothing holds, standing, turns to the rider within a hold.
+    const free = bed();
+    behind(free);
+    const sides: number[] = [];
+    for (let n = 0; n < free.hold; n++) sides.push(free.step(0, 0));
+    expect(sides, 'a body nothing holds turns to the rider').toContain(-1);
+    // Held by a Freeze as the weapons' rule lays it (stopped, shown as frozen): its side stands, standing
+    // and thrown to the other side, for longer than any hold of a turn.
+    const b = bed();
+    behind(b);
+    const until = b.state.clock.tick + 1 + 6 * b.hold;
+    b.body.stunUntil = until;
+    b.body.shown = [STATUS_FROZEN];
+    for (let n = 0; n < 2 * b.hold; n++) expect(b.step(0, 0), `in the ice, standing, tick ${n}`).toBe(1);
+    for (let n = 0; n < 2 * b.hold; n++) expect(b.step(-1, 0), `in the ice, thrown, tick ${n}`).toBe(1);
+    expect(b.state.clock.tick).toBeLessThan(until);
+    // The thaw: the rules hold it no more and show no ice. The ordinary rule runs again: it turns.
+    b.body.stunUntil = b.state.clock.tick;
+    delete b.body.shown;
+    const after: number[] = [];
+    for (let n = 0; n < b.hold; n++) after.push(b.step(0, 0));
+    expect(after, 'after the thaw it turns to the rider').toContain(-1);
   }, TEST_MS);
 });

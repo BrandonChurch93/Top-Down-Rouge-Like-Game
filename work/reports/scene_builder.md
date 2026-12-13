@@ -20,6 +20,24 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 - PICK 3: with the sparks' switch on one of its two old words (kinds.ts, SPARKS_LIE; nothing of the game sets them) the sparks and the death bursts stay under the shots too; the new case rides all three words.
 - WHAT A PLAYER SEES: a foe's missile is drawn over the line of the knight's blow, over the burst of a death and over a stone's bounce ring; the gold cue of an elite and the damage numbers stay over the missile. Not seen by me: no still.
 
+## O3323: A BODY HELD BY A FREEZE KEEPS ITS SIDE UNTIL THE THAW (the keeper's pick 1694; written Saturday Dec 12, 2026, 9:56 PM MT)
+
+- THE RULING (the lead's, under LR80, as the keeper's row carries it): "it keeps its side until the thaw". THE FAULT: a frozen body that stood turned to the rider inside its ice; the rule of the turn (src/scenes/level/bodies.ts) ran for it as for every body.
+- THE RED FIRST, then the cure, straight over 02dfdff035c829feb1a1b9021385ca3a125d15e6: c8979a12286a23d5146003c1430c23a6bbafd1a4 (tests/scenes/level/enemy-mirror.test.ts, 33 in, 0 out: one new case with a red control inside it: a body nothing holds turns to the rider within a hold; a body laid frozen keeps its side, standing and thrown; once the ice is gone it turns).
+- THE CURE: src/scenes/level/bodies.ts, 9 in, 0 out: one line at l.804, `if (m.frozen) continue;`, after the first look and before every rule of the turn; `frozen` is the rules' own word (Enemy.shown), kept by the memo at l.730.
+- MEASURED (this seat, each file alone, niced, the module cache off): red, enemy-mirror.test.ts exit 1, 1 failed 12 passed of 13 (9:53:20 PM). Cured over c8979a12: 13 of 13 (9:56:05 PM). With the same two texts over 02dfdff0 before the red was committed: ice-of-a-body 3 of 3, held-ticks 5 of 5, dead-frozen 2 of 2, thawed 6 of 6, enemy-aim 4 of 4, turn-keeps-face 1 of 1, held-order 4 of 4 (9:54:07 PM to 9:55:30 PM). Types NARROW (the one test file and what it reaches, bodies.ts among 1315 files): 0 errors red and cured; red control 2 errors at l.241.
+- NOT RUN: seven more test files of tests/scenes that hold the word frozen and are not laid on my seat (body-box, ice-under, rallied, rider-rise-fall, seam-18, status-form, status); every other test; the stored rides and pictures; the whole type check; npm run build; the page. No still.
+- A STORED RIDE does not move (drawing alone). A STORED PICTURE: UNKNOWN, not measured; it can move where a frozen body stood with the rider on its other side.
+- PICK 1: a plain stun is left as it was (the ruling names the Freeze alone): a stunned body still turns by the ordinary rule. Named to the lead. Undo or widen: `|| m.heldSince !== undefined` on the same line.
+- PICK 2: a wind-up whose first step falls inside the ice takes its aim's side on the first tick after the ice, not inside it. Undo: write `windSince` before the line.
+- WHAT A PLAYER SEES: a frozen foe stays turned the way it was when the ice took it, whichever side the knight rides to; when the ice breaks it may turn again. Not seen by me: no still.
+
+## O2482: THE THAW IS IN THE GAME ON 02dfdff0 (one read and one ride; written Saturday Dec 12, 2026, 9:56 PM MT)
+
+- STATED: the scene names the thaw at 02dfdff035c829feb1a1b9021385ca3a125d15e6: src/scenes/level/kinds.ts l.1146 (STATUS_THAWED); src/scenes/level/model.ts l.5055 to l.5068 lists one item status thawed for thawTimes().ticks where a painter answers the look (kit/REQUESTS.md R211, the lead's sc58).
+- MEASURED: tests/scenes/level/thawed.test.ts alone on 02dfdff0, exit 0, 6 passed of 6 (9:53:05 PM).
+- UNKNOWN: whether the packed game registers the painter (src/world/bodies/index.ts l.8 imports THAWED_ITEM; not read further); no still. Nothing built by me; the row is the keeper's to close.
+
 ## O3163: A BARRIER TOLD LOWERED IS READ AS SPENT, THE SWITCH ON (the keeper's row; written Saturday Dec 12, 2026, 9:45 PM MT)
 
 - WHY NOW: the lords' rows say 'sunk' themselves at every end (src/sim/boss/lords/frame.ts l.548, SOLID_PROP_END, said at l.596; that half, 8436c025508bf90361d30c1a08856e8e9cc5a9ff, is under 02dfdff035c829feb1a1b9021385ca3a125d15e6). The working switch of the lead's sc71 (gone-barriers.ts l.68, LOWERED_IS_SPENT) held their sinking while they were told 'lowered'; it has nothing left to hold. The contract: src/contracts/world.ts l.371, "told 'lowered' it says 'spent'".

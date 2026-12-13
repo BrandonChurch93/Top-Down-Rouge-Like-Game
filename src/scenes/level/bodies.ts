@@ -807,10 +807,14 @@ export class BodyMoments {
         m.turnedAt = now - this.hold;
         continue;
       }
-      // O3323 (the lead's sc223 (1), Dec 12, 2026, under LR80): "a body held by a Freeze keeps the side it
-      // showed on the step the Freeze took hold, until the step it thaws; a root does not hold the side."
-      // In its ice no rule below runs: neither the turn to the rider nor a wind-up's aim. A plain stun and a
-      // root are not asked here, they turn as before.
+      // HELD BY A FREEZE (the keeper's row O3323; the lead's ruling under LR80: "it keeps its side until
+      // the thaw"): while the rules show it frozen (Enemy.shown, `frozen` above) no rule of the turn runs
+      // for it: not its aim, not the way it is told or thrown, not the rider's side. From the first tick
+      // the ice is gone the rules below run as for every body.
+      // PICKS (the ruling names the Freeze alone): (1) a plain stun is left as it was, it turns by the
+      // rule below; to undo: `|| m.heldSince !== undefined` here. (2) A wind-up whose first step falls
+      // inside the ice has its first step, the aim's, on the first tick after it; to undo: write
+      // `windSince` before this line.
       // PICK (the ruling names the side "it showed on the step the Freeze took hold"): the step the ice
       // first stands turns nothing either, so the ice's first picture shows the side of the picture before
       // it. To undo: ask `m.frozenSince !== now` beside `m.frozen`.
