@@ -1,3 +1,70 @@
+## Dec 13, 2026, 5:29 AM MT. THE JOIN OF THE LAID LEVEL UP HAND, STEP 1: THE BINDER SAYS THE PLAYER'S OWN HAND ON A LAID FILE
+
+Branch agent/screens-small-bars locally, over ae827ff03585e7995e0e4fd3fa836c9a79443c63 (O3571, handed in);
+at origin the name agent/screens-hand-laid. src/data/MANIFEST.json and the stored rides: NOT MOVED.
+Four commits and this record:
+257d751a350faa34b436318215b51fa5d2a889ca (the failing test, alone; pushed at 5:04 AM),
+2dbc337e34635827b88a2588f62a0215fa72b7e7 (two clauses more, RED: Skip's pill, a fallback's places),
+312c0465c7ff55795c6d3bf3b6178d5e4b3c103b (the test's own two controls set right, still RED),
+and the cure, the commit that holds this entry.
+
+### WHAT A PLAYER SEES (once the laid files stand behind the page's door, which is STEP 2 and NOT in this head)
+On a hand laid by the script (src/ui/laid/level_up/, the phone held on its side, Text 100, 125, 150) each card
+says the hand's own card and nothing of the sample's: its kind in one word, its picture, its partners' small
+pictures beside the well, its name, its rank in pips (a fallback none), ONE line (an owned item the first stat
+line of its next rank, a new one its description), and on its top edge only the tags that matter (New or Found,
+Mutation, Evolve Ready, Held), in one row centred on the card. The frame of a held card wears the held state.
+A fallback on a card the file lays for an item stands as the script lays a fallback (four steps, no pips).
+Each tool's plate says the charges left; a tool the rules' door refuses is off; Skip's pill stays and says what
+it gives. The pill under LEVEL UP says the level, and the counter only where more hands wait; it is as wide as
+what it says, its middle under the middle of LEVEL UP.
+THE PAGE DOES NOT SHOW ANY OF THIS YET: the laid files are not behind the page's door. No still was made.
+
+### THE FILES
+src/ui/hand-face.ts (new, 279 lines): `isFace`, `faceParts`, `bindFace`, `laidTool`, `layHeadPill`.
+src/ui/binders/level_up.ts: `faceTags` (new); in `bindHand` a laid card goes to `bindFace`, a carried one to
+`bindCard` as before; `laidTool` beside the tools' loop; `layHeadPill` after the counter; the line that hides a
+tool's caption leaves what Skip gives (`run.card.tool_skip_xp`). On a file with no laid card `faces` is null and
+none of the new lines runs.
+tests/app/hand-laid-says.test.ts (new, 16 cases: one of the script, five a Text size).
+
+### MEASURED (each file alone, niced, --fsModuleCache=false, nothing beside it; free 4,136 MB)
+tests/app/hand-laid-says.test.ts: RED 9 failed, 4 passed of 13 on 257d751a; RED 12 failed, 4 passed of 16 on
+2dbc337e; GREEN 16 of 16 on the cure's text (ridden last, on the text committed).
+On the cure's code before its last two comment blocks (three PICK sentences, no code): tests/app/
+no-tool-caption-at-rest.test.ts 12 of 12; tests/app/limits.test.ts 1 of 1; tests/ui/limits.test.ts 5 of 5;
+tests/app/hand-rank-row.test.ts 13 of 13; tests/ui/lay-hand.test.ts 14 of 14; tests/ui/level-tools-told.test.ts
+3 of 3; tests/ui/binders/hand-whole.test.ts 7 of 7; tests/app/hand-chain-counter.test.ts 16 of 16;
+tests/no-clock.test.ts 3 of 3; tests/app/tap-on-a-dim-tool-opens-its-reason.test.ts 4 of 4;
+tests/app/skip.test.ts 3 of 3. `node tools/skips.mjs --check` exit 0 (PASS, 184 rows). Type check exit 0, on
+the text committed.
+312c0465's red: STATED by reading, not ridden without the cure.
+NOT RUN: the quick list, the whole test, the build, the hostcheck, any page check, any still, the stored rides,
+and every other test of the hand (tests/app/hand-*, tests/ui/level-*, tests/ui/binders/*): they bind carried
+files, where `faces` is null (READ, not measured).
+
+### PICKS (each marked PICK at its line, with its undo)
+P1 src/ui/hand-face.ts `layStack`: a card bound to the other form than its file's sample (a fallback on an
+item's card, an item on a fallback's) is stacked anew by the script's own sum, to the script's grain.
+P2 src/ui/hand-face.ts `tagOf`: a word the file lays on no tag takes its own width and the room a tag of the
+file keeps beside its word, and wears no icon the file does not lay on that word.
+P3 src/ui/hand-face.ts `layHeadPill`: the pill is as wide as what it says now.
+P4 src/ui/binders/level_up.ts `faceTags`: never more than three tags, the kind's word not counted; Found yields
+first, then Mutation, as `tagsOf`.
+
+### FOUND, NOT CURED HERE (for STEP 2 and the rows)
+(a) A tool's part is the sample's: on the script's file of the tools used up a ready tool would wear the iron
+button and the iron count plate. The binder sets `off` and the count; it changes no part.
+(b) The names of a laid card's parts keep the sample's own name ("Greatsword line" on another weapon's card).
+(c) Where the faces' widths have not come, the pill keeps the laid widths of its words.
+(d) The test's first control named the wrong file and a key that is no relic; set right in 312c0465.
+(e) A file under src/ui/binders/ is taken as a binder by being there (src/ui/bound.ts): the new file lies in
+src/ui/ for that.
+
+STEP 2 (not begun): the page's door gives the laid file where one is laid; the tests' `layoutFile` likewise;
+the two-card hand closes its gap; the first hand's lesson, the moment's parts and the detail on demand on laid
+cards; the reds triaged under pr238; the EVO mark (addendum 059); a page check tapping a dim tool.
+
 ## Dec 13, 2026, 4:40 AM MT. ROW O3571: AN ENDED RECORD IS A RESULT LEFT OPEN ONLY WHERE THE PAGE'S TRIAL OF IT DOES NOT THROW; WITH IT THE MARKS OF O3134 AND THE TWIN BLOCK
 
 Branch agent/screens-small-bars, over fde1b039e99e53450f9a984e380245047122b7c4 (at origin agent/screens-page-join).

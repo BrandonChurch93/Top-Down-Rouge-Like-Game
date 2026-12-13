@@ -25,6 +25,7 @@ import { LINES } from './stable';
 import { ITEMS, itemOf, kindOf } from './store';
 import { handDetail, handPane, handStrip } from './hand-detail';
 import { handNames } from './g2/hand-names';
+import { bindFace, faceParts, isFace, laidTool, layHeadPill } from '../hand-face';
 import { layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
@@ -523,6 +524,24 @@ export function tagsOf(kind: string, fresh: string | null, told: CardTold, held:
   return keys;
 }
 
+/**
+ * THE TAGS ON THE TOP EDGE OF A LAID CARD (kit/addenda/037-level-up-is-a-moment.md l.66: "A tag on its top edge
+ * only when it matters: New, Evolve Ready, Mutation"; rule 3, l.129, a held card keeps today's mark): the tags of
+ * `tagsOf` without what the card is, which a laid card says in one word under its top edge (l.67). `Found`
+ * stands in the place of `New` on the loan, and a held card never wears `New`, as there.
+ * PICK (037 l.66 names three tags and no count; game-plan/GAME-PLAN-text.md l.145, "never more than three tags
+ * on a card"): never more than `MOST_TAGS`, the kind's word not counted; where a card would bear more, `Found`
+ * yields first, then `Mutation`, as in `tagsOf`. To undo: the loop out.
+ */
+function faceTags(c: HandCard, found: boolean, told: CardTold): string[] {
+  const fallback = c.kind === 'heal' || c.kind === 'gold';
+  const fresh = c.isNew && !fallback ? found ? FOUND : NEW_TAG : null;
+  const worn = c.held && fresh === NEW_TAG ? null : fresh;
+  const keys = [...(worn === null ? [] : [worn]), ...(told.mount === null ? [] : [MUTATION_TAG]), ...(told.ready ? [READY_TAG] : []), ...(c.held ? [HELD_TAG] : [])];
+  for (const yields of [worn, MUTATION_TAG]) if (keys.length > MOST_TAGS && yields !== null && keys.includes(yields)) keys.splice(keys.indexOf(yields), 1);
+  return keys;
+}
+
 /** The head of an element's key (game-plan/GAME-PLAN-text.md l.761 to l.770, `card.element.steel` and its five fellows). */
 const ELEMENT_KEY = 'card.element.';
 
@@ -965,6 +984,8 @@ function toolLines(list: readonly LayoutElement[], found: { tool: LayoutElement;
   return found;
 }
 
+/** What Skip gives, by its key (game-plan/GAME-PLAN-text.md). */
+const SKIP_XP_KEY = 'run.card.tool_skip_xp';
 /** The counter of the hands still owed and the words of the hand, by their keys (game-plan/GAME-PLAN-text.md). */
 const QUEUE_KEY = 'run.card.queue';
 const TITLE_KEY = 'run.card.title';
@@ -1069,7 +1090,17 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   layOneOpen(elements, cards, (ui as RunUiFacts).handOpen);
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
-  cards.forEach((el, i) => { const c = laid[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), tell(state, c), seen); });
+  // A CARD THE SCRIPT HAS LAID SAYS THE HAND'S OWN (the lead's sa145 to sa150 of Dec 12 and 13, 2026; kit/addenda/
+  // 037-level-up-is-a-moment.md l.65 to l.71; src/ui/hand-face.ts): its kind's word, its picture and its partners',
+  // its name, its pips, ONE line and its tags, in the places the script laid. A card of a carried file is bound
+  // as it was. `faces` is null on a file that holds no laid card, and nothing of this is done there.
+  const faces = faceParts(cards);
+  cards.forEach((el, i) => {
+    const c = laid[i];
+    if (c === undefined) el.hidden = true;
+    else if (faces !== null && isFace(el)) bindFace(el, c, state.meta.level.land, file, faceTags(c, isLoan(state, c), tell(state, c)), faces);
+    else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), tell(state, c), seen);
+  });
   // THE PANE BESIDE THE ROWS SAYS THE PLAYER'S OWN CARD (row O2755; the sideways phone at Text 125 and 150;
   // the second screens helper's src/ui/binders/hand-detail.ts `handPane`, built by the sound's builder on his
   // lend): the pane is bound as a card of the row that wears the pane's own state, with the pane's own air.
@@ -1097,6 +1128,8 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   const chain = { from, to: Math.max(inChain?.to ?? 0, from + state.xp.handQueue.length) };
   setVars(elements, QUEUE_KEY, chain);
   if (chain.to === 1) { for (const el of byKey(elements, QUEUE_KEY)) el.hidden = true; bannerToMiddle(elements); }
+  // The pill of a laid file holds what it says and no more, under the middle of LEVEL UP (src/ui/hand-face.ts `layHeadPill`).
+  if (faces !== null) layHeadPill(elements, file);
   const c = state.charges;
   // A TOOL IS OFF WHERE THE RULES' DOOR TELLS ANY WORD BUT READY (the lead's yes of Dec 6, 2026, 6:38 PM MT;
   // src/sim/cards/told.ts `toolTold`: used, noItem, fixed, held): no charge is asked here and no rule worked
@@ -1104,6 +1137,8 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   const tools = toolTold(state, overlay);
   for (const [tool, left] of [['reroll', c.reroll], ['hold', c.hold], ['banish', c.banish]] as const) {
     for (const el of byKey(elements, `run.card.tool_${tool}`)) { el.vars = { charges: left }; if (tools[tool] !== TOOL_READY) el.off = true; }
+    // A tool of a laid file has no word of its own to be found by: its name tells it, and its count stands on a plate beside it.
+    if (faces !== null) laidTool(elements, tool, left, tools[tool] !== TOOL_READY);
   }
   // NO CAPTION STANDS UNDER A TOOL AT REST (row O3507; kit/addenda/037-level-up-is-a-moment.md l.128, rule 2 (e):
   // "Screen 4's and C6's captions of the four tools, visible: no caption at rest; a tool's caption opens on
@@ -1113,9 +1148,12 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // the tool: by the finger's rest, and by the focus at the foot of this binder). It ends row O3226's reading
   // (LR350, "A dimmed tool shows its reason in the helper's place"), which rule 2 (e) changes for this screen.
   // To undo: this line out, and the files' lines stand again.
-  for (const { line } of toolLines(elements)) line.hidden = true;
+  // WHAT SKIP GIVES IS NO CAPTION (037, the plan's point 3, l.75: "Skip shows what it gives (`+18 XP`)"): a laid
+  // file lays it on a plate beside the tool, named as a caption is, and it stays. A carried file holds it inside
+  // the tool, where no caption is looked for. To undo: the condition out.
+  for (const { line } of toolLines(elements)) if (line.text_key !== SKIP_XP_KEY) line.hidden = true;
   // Exact-rules C5, LR234, as the cards module pays it: the hand's cost times skip_xp_share, rounded down, never under its floor.
-  setVars(elements, 'run.card.tool_skip_xp', { xp: Math.max(SKIP_FLOOR_XP, Math.floor(overlay.cost * settingNumber('skip_xp_share'))) });
+  setVars(elements, SKIP_XP_KEY, { xp: Math.max(SKIP_FLOOR_XP, Math.floor(overlay.cost * settingNumber('skip_xp_share'))) });
   bindBuildStrip(elements, state, sibling);
   // THE HAND OF THIS FRAME: the cards' rise, the tools' fade, the choice's pulse and fall, drawn by the second
   // screens helper's one function from the shares the app says (the lead's order of Dec 6, 2026, 10:15 AM MT:
