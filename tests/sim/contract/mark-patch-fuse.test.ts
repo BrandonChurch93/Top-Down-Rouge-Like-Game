@@ -22,14 +22,14 @@ const DANGER: readonly string[] = DANGER_MARK_KINDS;
 const NEUTRAL: readonly string[] = NEUTRAL_MARK_KINDS;
 const WORDS: readonly string[] = HAZARD_MARK_KINDS;
 
-/** A hazard in its tell at the rider's place, with a mark of the word given and the effect given (or none). */
+/** A hazard in its tell at the rider's place, with a mark of the word given and the effect given (or none). Its attack is one name under every word: the word is the mark's alone. */
 function lay(state: State, word: string, effect?: HazardEffect): Hazard {
   const f = makeFixture();
   const at = state.rider.pos;
   const tick = state.clock.tick;
   const shape = { kind: 'circle', x: at.x, y: at.y, r: BODY } as const;
   const h = addHazard(state, {
-    ownerId: -1, owner: 'enemies', attack: word, class: 'Hit', phase: 'tell', shape, liveAt: tick + f.ctx.ticks(BODY), endAt: tick + f.ctx.ticks(BODY),
+    ownerId: -1, owner: 'enemies', attack: 'laid', class: 'Hit', phase: 'tell', shape, liveAt: tick + f.ctx.ticks(BODY), endAt: tick + f.ctx.ticks(BODY),
     once: true, own: {},
   });
   h.mark = { kind: word as HazardMarkKind, shape, from: tick };
