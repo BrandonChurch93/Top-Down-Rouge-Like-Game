@@ -67,8 +67,8 @@ describe('ROW O1738: each aura says which it is, by the contract\'s word for its
     }, LIMIT_MS);
   }
 
-  // "anchoring a fixed ground aura zone (radius 3.20 L)" and "the bone-gold sun-ring settles on the floor under
-  // all danger marks" (l.275); "the 3.20 L gold circle" (l.278). The zone's own hazard is the same card's aura,
+  // "anchoring a fixed ground aura zone (radius 3.20 L)" and "bone-gold sun-ring settles on the floor under all
+  // danger marks" (l.275); "the 3.20 L gold circle" (l.278). The zone's own hazard is the same card's aura,
   // laid on the tick its tell's ring is off the ground (./sun-priestess.test.ts): it says the same word.
   // PICK of this test (l.275; the contract words the card's Tell, l.273, and names no line of the zone): the
   // planted zone prints the card's word, 'aura.sun', and not the plain one. To undo: this test.
