@@ -1,0 +1,680 @@
+{
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "note": "MADE BY assets-src/rider/flash-guide.py. A MEASURE OF PICTURES, NO LOOK. `tool` is the effects painter's count, copied from his tool's raw records beside this file; `mine` is the knight painter's own reading of the same reduced files with the tool's functions, STATED to the effects painter, whose judgment the count is.",
+ "tool": {
+  "path": "assets-src/fx-flare/flash_guide.py",
+  "branch": "agent/world-effects-looks",
+  "blobSha1": "9ee467f1a227861a1ab98f0e508eb3480d91312c",
+  "stretchSteps": 180,
+  "blockCssPx": 10,
+  "change": 0.1,
+  "over": 3
+ },
+ "flashTicks": 3,
+ "lays": {
+  "today": "today",
+  "A": "falls",
+  "B": "light"
+ },
+ "runs": [
+  {
+   "key": "wide",
+   "window": "wide",
+   "width": 1920,
+   "height": 1080,
+   "reduceMotion": false,
+   "flashing": "on",
+   "replay": "replays/la1-1-none-seed-0.json",
+   "field": "the replay's",
+   "sameData": true,
+   "hz": 60,
+   "riddenAs": "as stored to his first hit, then the stick let go (riderLevel.letGo): he stands and the foes of the ride reach him",
+   "firstHitAsStoredOnStep": 4384,
+   "painterSha256": "f207e8319bdbab96f64c610eb561f64ed48efe0cbf610843461d2882f05b4c97",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "from": 4383,
+   "to": 4562,
+   "pictures": 180,
+   "hitsInside": [
+    4384,
+    4427,
+    4467,
+    4502,
+    4532
+   ],
+   "riddenInTwoHalves": false,
+   "fewestStepsBetweenTwoHitsOfTheStandingRide": 30,
+   "toolRecord": "proof/flash-guide/record-knight-wide.json",
+   "toolRecordSha256": "966535724a6764a4ffb217e5c381bbdb8533aacfac6e9ae1e303fbc5c5083714",
+   "hisBlocks": 342,
+   "hisBlocksLie": {
+    "rows": [
+     41,
+     61
+    ],
+    "cols": [
+     83,
+     106
+    ]
+   },
+   "blocks": {
+    "rows": 108,
+    "cols": 192
+   },
+   "words": {
+    "today": {
+     "lay": "today",
+     "tool": {
+      "mostFlashes": 17,
+      "pxInOneField": 43680,
+      "shareOfTheSafeArea": 2.001,
+      "overByThePlace": true,
+      "shareByTheMoment": 1.159,
+      "overByTheMoment": false,
+      "overRed": false,
+      "over": true
+     },
+     "mine": {
+      "differsFromTodayOnPictures": [],
+      "blocksOverThreeInAnySecond": 1973,
+      "ofThemHis": 308,
+      "withoutTheFlashPictures": {
+       "blocks": 1435,
+       "his": 264
+      },
+      "hits": [
+       {
+        "picture": 1,
+        "hisBlocksThatRise": 182,
+        "largestRise": 0.8989
+       },
+       {
+        "picture": 44,
+        "hisBlocksThatRise": 172,
+        "largestRise": 0.8788
+       },
+       {
+        "picture": 84,
+        "hisBlocksThatRise": 194,
+        "largestRise": 0.9108
+       },
+       {
+        "picture": 119,
+        "hisBlocksThatRise": 164,
+        "largestRise": 0.8812
+       },
+       {
+        "picture": 149,
+        "hisBlocksThatRise": 145,
+        "largestRise": 0.9323
+       }
+      ]
+     }
+    },
+    "A": {
+     "lay": "falls",
+     "tool": {
+      "mostFlashes": 17,
+      "pxInOneField": 43880,
+      "shareOfTheSafeArea": 2.011,
+      "overByThePlace": true,
+      "shareByTheMoment": 1.159,
+      "overByTheMoment": false,
+      "overRed": false,
+      "over": true
+     },
+     "mine": {
+      "differsFromTodayOnPictures": [
+       1,
+       2,
+       3,
+       44,
+       45,
+       46,
+       84,
+       85,
+       86,
+       119,
+       120,
+       121,
+       149,
+       150,
+       151
+      ],
+      "blocksOverThreeInAnySecond": 1976,
+      "ofThemHis": 311,
+      "withoutTheFlashPictures": {
+       "blocks": 1436,
+       "his": 265
+      },
+      "hits": [
+       {
+        "picture": 1,
+        "hisBlocksThatRise": 182,
+        "largestRise": 0.8937
+       },
+       {
+        "picture": 44,
+        "hisBlocksThatRise": 171,
+        "largestRise": 0.8557
+       },
+       {
+        "picture": 84,
+        "hisBlocksThatRise": 192,
+        "largestRise": 0.885
+       },
+       {
+        "picture": 119,
+        "hisBlocksThatRise": 163,
+        "largestRise": 0.8808
+       },
+       {
+        "picture": 149,
+        "hisBlocksThatRise": 146,
+        "largestRise": 0.9321
+       }
+      ]
+     }
+    },
+    "B": {
+     "lay": "light",
+     "tool": {
+      "mostFlashes": 17,
+      "pxInOneField": 43680,
+      "shareOfTheSafeArea": 2.001,
+      "overByThePlace": true,
+      "shareByTheMoment": 1.159,
+      "overByTheMoment": false,
+      "overRed": false,
+      "over": true
+     },
+     "mine": {
+      "differsFromTodayOnPictures": [
+       1,
+       2,
+       3,
+       44,
+       45,
+       46,
+       84,
+       85,
+       86,
+       119,
+       120,
+       121,
+       149,
+       150,
+       151
+      ],
+      "blocksOverThreeInAnySecond": 1977,
+      "ofThemHis": 312,
+      "withoutTheFlashPictures": {
+       "blocks": 1437,
+       "his": 266
+      },
+      "hits": [
+       {
+        "picture": 1,
+        "hisBlocksThatRise": 153,
+        "largestRise": 0.899
+       },
+       {
+        "picture": 44,
+        "hisBlocksThatRise": 141,
+        "largestRise": 0.7115
+       },
+       {
+        "picture": 84,
+        "hisBlocksThatRise": 166,
+        "largestRise": 0.8235
+       },
+       {
+        "picture": 119,
+        "hisBlocksThatRise": 137,
+        "largestRise": 0.6829
+       },
+       {
+        "picture": 149,
+        "hisBlocksThatRise": 111,
+        "largestRise": 0.7942
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "key": "phoneUpright",
+   "window": "phoneUpright",
+   "width": 1179,
+   "height": 2556,
+   "reduceMotion": false,
+   "flashing": "on",
+   "replay": "replays/la1-1-none-seed-0.json",
+   "field": "the window's own (the app's windowView)",
+   "sameData": true,
+   "hz": 60,
+   "riddenAs": "as stored to his first hit, then the stick let go (riderLevel.letGo): he stands and the foes of the ride reach him",
+   "firstHitAsStoredOnStep": 196,
+   "painterSha256": "f207e8319bdbab96f64c610eb561f64ed48efe0cbf610843461d2882f05b4c97",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "from": 353,
+   "to": 532,
+   "pictures": 180,
+   "hitsInside": [
+    354,
+    384,
+    415,
+    453,
+    486
+   ],
+   "riddenInTwoHalves": true,
+   "fewestStepsBetweenTwoHitsOfTheStandingRide": 30,
+   "toolRecord": "proof/flash-guide/record-knight-phoneUpright.json",
+   "toolRecordSha256": "0a3be5e7774010caa25892d7686c3df6ff3945723ecf7e0b2f243e74e83a98d9",
+   "hisBlocks": 56,
+   "hisBlocksLie": {
+    "rows": [
+     33,
+     40
+    ],
+    "cols": [
+     14,
+     23
+    ]
+   },
+   "blocks": {
+    "rows": 85,
+    "cols": 39
+   },
+   "words": {
+    "today": {
+     "lay": "today",
+     "tool": {
+      "mostFlashes": 5,
+      "pxInOneField": 11700,
+      "shareOfTheSafeArea": 0.06,
+      "overByThePlace": false,
+      "shareByTheMoment": 0.241,
+      "overByTheMoment": false,
+      "overRed": false,
+      "over": false
+     },
+     "mine": {
+      "differsFromTodayOnPictures": [],
+      "blocksOverThreeInAnySecond": 18,
+      "ofThemHis": 17,
+      "withoutTheFlashPictures": {
+       "blocks": 0,
+       "his": 0
+      },
+      "hits": [
+       {
+        "picture": 1,
+        "hisBlocksThatRise": 32,
+        "largestRise": 0.8126
+       },
+       {
+        "picture": 31,
+        "hisBlocksThatRise": 28,
+        "largestRise": 0.8373
+       },
+       {
+        "picture": 62,
+        "hisBlocksThatRise": 28,
+        "largestRise": 0.7372
+       },
+       {
+        "picture": 100,
+        "hisBlocksThatRise": 31,
+        "largestRise": 0.8338
+       },
+       {
+        "picture": 133,
+        "hisBlocksThatRise": 31,
+        "largestRise": 0.8115
+       }
+      ]
+     }
+    },
+    "A": {
+     "lay": "falls",
+     "tool": {
+      "mostFlashes": 5,
+      "pxInOneField": 10800,
+      "shareOfTheSafeArea": 0.055,
+      "overByThePlace": false,
+      "shareByTheMoment": 0.241,
+      "overByTheMoment": false,
+      "overRed": false,
+      "over": false
+     },
+     "mine": {
+      "differsFromTodayOnPictures": [
+       1,
+       2,
+       3,
+       31,
+       32,
+       33,
+       62,
+       63,
+       64,
+       100,
+       101,
+       102,
+       133,
+       134,
+       135
+      ],
+      "blocksOverThreeInAnySecond": 18,
+      "ofThemHis": 17,
+      "withoutTheFlashPictures": {
+       "blocks": 0,
+       "his": 0
+      },
+      "hits": [
+       {
+        "picture": 1,
+        "hisBlocksThatRise": 34,
+        "largestRise": 0.7816
+       },
+       {
+        "picture": 31,
+        "hisBlocksThatRise": 29,
+        "largestRise": 0.8163
+       },
+       {
+        "picture": 62,
+        "hisBlocksThatRise": 26,
+        "largestRise": 0.7004
+       },
+       {
+        "picture": 100,
+        "hisBlocksThatRise": 32,
+        "largestRise": 0.7747
+       },
+       {
+        "picture": 133,
+        "hisBlocksThatRise": 32,
+        "largestRise": 0.7753
+       }
+      ]
+     }
+    },
+    "B": {
+     "lay": "light",
+     "tool": {
+      "mostFlashes": 5,
+      "pxInOneField": 9900,
+      "shareOfTheSafeArea": 0.05,
+      "overByThePlace": false,
+      "shareByTheMoment": 0.236,
+      "overByTheMoment": false,
+      "overRed": false,
+      "over": false
+     },
+     "mine": {
+      "differsFromTodayOnPictures": [
+       1,
+       2,
+       3,
+       31,
+       32,
+       33,
+       62,
+       63,
+       64,
+       100,
+       101,
+       102,
+       133,
+       134,
+       135
+      ],
+      "blocksOverThreeInAnySecond": 15,
+      "ofThemHis": 14,
+      "withoutTheFlashPictures": {
+       "blocks": 1,
+       "his": 1
+      },
+      "hits": [
+       {
+        "picture": 1,
+        "hisBlocksThatRise": 29,
+        "largestRise": 0.4097
+       },
+       {
+        "picture": 31,
+        "hisBlocksThatRise": 25,
+        "largestRise": 0.3631
+       },
+       {
+        "picture": 62,
+        "hisBlocksThatRise": 22,
+        "largestRise": 0.3517
+       },
+       {
+        "picture": 100,
+        "hisBlocksThatRise": 30,
+        "largestRise": 0.4167
+       },
+       {
+        "picture": 133,
+        "hisBlocksThatRise": 30,
+        "largestRise": 0.4128
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "key": "wide-still",
+   "window": "wide",
+   "width": 1920,
+   "height": 1080,
+   "reduceMotion": true,
+   "flashing": "on",
+   "replay": "replays/la1-1-none-seed-0.json",
+   "field": "the replay's",
+   "sameData": true,
+   "hz": 60,
+   "riddenAs": "as stored to his first hit, then the stick let go (riderLevel.letGo): he stands and the foes of the ride reach him",
+   "firstHitAsStoredOnStep": 1358,
+   "painterSha256": "f207e8319bdbab96f64c610eb561f64ed48efe0cbf610843461d2882f05b4c97",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "from": 5845,
+   "to": 6024,
+   "pictures": 180,
+   "hitsInside": [
+    5846,
+    5879,
+    5909,
+    5999
+   ],
+   "riddenInTwoHalves": false,
+   "fewestStepsBetweenTwoHitsOfTheStandingRide": 30,
+   "toolRecord": "proof/flash-guide/record-knight-wide-still.json",
+   "toolRecordSha256": "74962866ff17b32f74cd0eb5d64cb6d509cb33af4927339e8a1ab2d0a1ad6a0c",
+   "hisBlocks": 196,
+   "hisBlocksLie": {
+    "rows": [
+     43,
+     59
+    ],
+    "cols": [
+     85,
+     104
+    ]
+   },
+   "blocks": {
+    "rows": 108,
+    "cols": 192
+   },
+   "words": {
+    "today-still": {
+     "lay": "today",
+     "tool": {
+      "mostFlashes": 5,
+      "pxInOneField": 4200,
+      "shareOfTheSafeArea": 0.192,
+      "overByThePlace": false,
+      "shareByTheMoment": 1.134,
+      "overByTheMoment": false,
+      "overRed": false,
+      "over": false
+     },
+     "mine": {
+      "differsFromTodayOnPictures": [],
+      "blocksOverThreeInAnySecond": 111,
+      "ofThemHis": 42,
+      "withoutTheFlashPictures": {
+       "blocks": 63,
+       "his": 5
+      },
+      "hits": [
+       {
+        "picture": 1,
+        "hisBlocksThatRise": 143,
+        "largestRise": 0.8823
+       },
+       {
+        "picture": 34,
+        "hisBlocksThatRise": 145,
+        "largestRise": 0.8707
+       },
+       {
+        "picture": 64,
+        "hisBlocksThatRise": 118,
+        "largestRise": 0.8799
+       },
+       {
+        "picture": 154,
+        "hisBlocksThatRise": 141,
+        "largestRise": 0.8869
+       }
+      ]
+     }
+    },
+    "A-still": {
+     "lay": "falls",
+     "tool": {
+      "mostFlashes": 5,
+      "pxInOneField": 4000,
+      "shareOfTheSafeArea": 0.183,
+      "overByThePlace": false,
+      "shareByTheMoment": 1.134,
+      "overByTheMoment": false,
+      "overRed": false,
+      "over": false
+     },
+     "mine": {
+      "differsFromTodayOnPictures": [
+       1,
+       2,
+       3,
+       34,
+       35,
+       36,
+       64,
+       65,
+       66,
+       154,
+       155,
+       156
+      ],
+      "blocksOverThreeInAnySecond": 105,
+      "ofThemHis": 36,
+      "withoutTheFlashPictures": {
+       "blocks": 63,
+       "his": 5
+      },
+      "hits": [
+       {
+        "picture": 1,
+        "hisBlocksThatRise": 146,
+        "largestRise": 0.88
+       },
+       {
+        "picture": 34,
+        "hisBlocksThatRise": 145,
+        "largestRise": 0.8087
+       },
+       {
+        "picture": 64,
+        "hisBlocksThatRise": 111,
+        "largestRise": 0.8789
+       },
+       {
+        "picture": 154,
+        "hisBlocksThatRise": 142,
+        "largestRise": 0.8741
+       }
+      ]
+     }
+    },
+    "B-still": {
+     "lay": "light",
+     "tool": {
+      "mostFlashes": 5,
+      "pxInOneField": 3700,
+      "shareOfTheSafeArea": 0.17,
+      "overByThePlace": false,
+      "shareByTheMoment": 1.129,
+      "overByTheMoment": false,
+      "overRed": false,
+      "over": false
+     },
+     "mine": {
+      "differsFromTodayOnPictures": [
+       1,
+       2,
+       3,
+       34,
+       35,
+       36,
+       64,
+       65,
+       66,
+       154,
+       155,
+       156
+      ],
+      "blocksOverThreeInAnySecond": 102,
+      "ofThemHis": 33,
+      "withoutTheFlashPictures": {
+       "blocks": 62,
+       "his": 4
+      },
+      "hits": [
+       {
+        "picture": 1,
+        "hisBlocksThatRise": 138,
+        "largestRise": 0.556
+       },
+       {
+        "picture": 34,
+        "hisBlocksThatRise": 135,
+        "largestRise": 0.495
+       },
+       {
+        "picture": 64,
+        "hisBlocksThatRise": 84,
+        "largestRise": 0.5687
+       },
+       {
+        "picture": 154,
+        "hisBlocksThatRise": 133,
+        "largestRise": 0.5378
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

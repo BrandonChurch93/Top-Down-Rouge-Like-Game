@@ -13,6 +13,7 @@
 //   what is composed of it (the edge's bands) is drawn at that strength, in each family;
 //   the first boss's lesson, which stands over the first warning a player meets, pulses the same.
 // No number of the game is typed: the rate, the warning's length and the setting's words are read by name.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { proseNumber, views } from '../../../src/data/views';
 import { buildData, stepHz, ticksOf } from '../../../src/sim/contract/index';

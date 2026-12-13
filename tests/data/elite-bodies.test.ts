@@ -3,7 +3,7 @@
 // value is read from the plan's own line named by the made data's provenance; none is typed here.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { attackCard, eliteBodyHas, eliteBodyNumber, settingNumber, views } from '../../src/data/index';
+import { attackCard, eliteBodyHas, eliteBodyNumber, eliteBodyWord, settingNumber, views } from '../../src/data/index';
 import provenance from '../../src/data/provenance/views.json';
 import settingsProvenance from '../../src/data/provenance/settings.json';
 import attackProvenance from '../../src/data/provenance/attack-cards.json';
@@ -46,6 +46,34 @@ describe('the named elites\' bodies in their own view', () => {
     expect(() => eliteBodyNumber(first, 'noSuchKey')).toThrow(/noSuchKey/);
     expect(eliteBodyHas('No Such Elite', views.eliteBodies.names[0]!)).toBe(false);
     expect(() => eliteBodyNumber('No Such Elite', views.eliteBodies.names[0]!)).toThrow(/No Such Elite/);
+  }, READS_MADE_DATA_MS);
+});
+
+// Asked by the elites' builder on Dec 10, 2026, 10:24 AM MT: the view gave the band's two ends and no word of
+// WHEN the band is kept, so his file typed the one elite's name whose band is kept only "when both moves are
+// on cooldown" (game-plan/ENEMIES-elites.md l.67). The word is the plan's own, read from the band's sentence.
+describe('the word of when a named elite keeps its band', () => {
+  // The plan's sentence of a band that is kept on a condition: its ends, then "when ...", whose last word is the word.
+  const WHEN = /`RitualBand` [\d.]+ to [\d.]+ L when [^.;]*?\b(\w+)[.;]/;
+
+  it('is the last word of the band\'s own "when" on the plan\'s line, and null for an elite whose band has none', () => {
+    let said = 0, bands = 0;
+    for (const name of views.eliteBodies.order) {
+      const p = prov.elites[name]!.names['bandFrom_L'];
+      if (!p) continue;
+      bands++;
+      const m = WHEN.exec(planLine(p.file, p.line));
+      if (m) { expect(eliteBodyWord(name, 'bandWhen'), name).toBe(m[1]); said++; }
+      else expect(eliteBodyWord(name, 'bandWhen'), name).toBeNull();
+    }
+    expect(bands).toBeGreaterThan(said);
+    expect(said).toBeGreaterThan(0);
+    expect(views.eliteBodies.wordNames as string[]).toContain('bandWhen');
+  }, READS_MADE_DATA_MS);
+
+  it('throws by name for a key the view names nowhere, and is null for a body the view does not hold', () => {
+    expect(() => eliteBodyWord(views.eliteBodies.order[0]!, 'noSuchKey')).toThrow(/noSuchKey/);
+    expect(eliteBodyWord('No Such Elite', 'bandWhen')).toBeNull();
   }, READS_MADE_DATA_MS);
 });
 

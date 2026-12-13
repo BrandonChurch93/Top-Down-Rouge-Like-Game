@@ -165,3 +165,76 @@ test('data unread: a second door is an export the game does not take to a view t
   // an export of no view is no door at all
   assert.deepEqual(secondDoors(r, ['views']), []);
 });
+
+test('data unread: a path that does not begin with a dot is no path to the data, and an import ends the lines of the declaration before it', () => {
+  // a package of the name `data` beside the file would lead to the data's folder if the reader joined it
+  assert.deepEqual(importsOf('src/x.ts', "import { a } from 'data/index';", 'src/data'), []);
+  assert.deepEqual(offersOf("export const first = 1;\nimport { late } from './late';\nconst second = late;\n"), [
+    { name: 'first', kind: 'const', exported: true, body: 'export const first = 1;\n' },
+    { name: 'second', kind: 'const', exported: false, body: 'const second = late;\n\n' },
+  ]);
+});
+
+test('data unread: on made files the whole of what is said: each export, each view, the files of the data taken whole, the files that take everything, the views handed on, the other doors', () => {
+  const M = 'src/data/views.ts';
+  const module = `import viewsJson from './views.json';
+export interface Views { alpha: number; beta: number; gamma: number; delta: number }
+export const views = viewsJson as unknown as Views;
+function mid(): number { return far(); }
+export function far(): number { return views.beta; }
+export function near(): number { return mid(); }
+export function alphaOf(): number { return views.alpha; }
+export function both(): number { return views.alpha + views.delta; }
+export function gammaOf(): number { return views.gamma; }
+export function betaToo(): number { return views.beta; }
+export type Word = string;
+export type Mixed = string;
+export type Twice = string;
+export type Lone = string;
+`;
+  const game = [
+    // an export under a name of its own, with a part named after it and handed on: it is not the views
+    { path: 'src/a.ts', text: "import { near, gammaOf as q } from './data/index';\nimport type { Mixed } from './data/index';\nimport styles from './data/ui/styles.json';\nimport * as D from './data/index';\nimport * as E from './data/more';\nexport const x = near() + q.delta + call(q) + D.x + E.y + styles.z;" },
+    { path: 'src/b.ts', text: "import { views as v, alphaOf } from './data/index';\nimport type { Word } from './data/index';\nimport { Mixed } from './data/index';\nexport const y = v.gamma + alphaOf();" },
+    { path: 'src/c.ts', text: "import { views } from './data/index';\nimport styles from './data/ui/styles.json';\nimport type { Twice } from './data/index';\nimport { Twice as T2 } from './data/index';\nexport const all = Object.keys(views);" },
+    // a file that takes nothing of the data
+    { path: 'src/d.ts', text: "import { z } from './elsewhere';\nexport const w = z;" },
+    // a door to a package, and a file of two doors of which the second leads to the data
+    { path: 'src/e.ts', text: "export { x } from 'data/index';\nexport * from 'made-package';" },
+    { path: 'src/f.ts', text: "export { other } from './elsewhere';\nexport { near } from './data/index';" },
+    // the views taken as a type alone and named before a semicolon: no value is handed on
+    { path: 'src/g.ts', text: "import type { views } from './data/index';\nexport type All = typeof views;" },
+  ];
+  const outside = [{ path: 'tests/x.test.ts', text: "import { both } from '../src/data/index';\nexpect(both()).toBe(0);" }];
+  const r = howTaken({ modules: [{ path: M, text: module }], game, outside, views: ['alpha', 'beta', 'gamma', 'delta'], dataDir: 'src/data', viewsName: 'views' });
+  const e = (kind, how, more = {}) => ({ kind, module: M, how, game: [], through: [], typeOnly: false, outside: [], ...more });
+  assert.deepEqual(r.exports, {
+    // every reader of a view names the views, and the views name their type: the type is taken through them all
+    Views: e('interface', TAKEN.through, { through: ['views', 'near', 'alphaOf', 'gammaOf'] }),
+    views: e('const', TAKEN.game, { game: ['src/b.ts', 'src/c.ts', 'src/g.ts'] }),
+    // two steps off: near names mid, mid names far
+    far: e('function', TAKEN.through, { through: ['near'] }),
+    near: e('function', TAKEN.game, { game: ['src/a.ts'] }),
+    alphaOf: e('function', TAKEN.game, { game: ['src/b.ts'] }),
+    both: e('function', TAKEN.outside, { outside: ['tests/x.test.ts'] }),
+    gammaOf: e('function', TAKEN.game, { game: ['src/a.ts'] }),
+    betaToo: e('function', TAKEN.none),
+    // a type alone: only where every file that takes it, and every import of it there, is of the type alone
+    Word: e('type', TAKEN.game, { game: ['src/b.ts'], typeOnly: true }),
+    Mixed: e('type', TAKEN.game, { game: ['src/a.ts', 'src/b.ts'] }),
+    Twice: e('type', TAKEN.game, { game: ['src/c.ts'] }),
+    Lone: e('type', TAKEN.none),
+  });
+  assert.deepEqual(r.views, {
+    alpha: { how: TAKEN.game, whole: [], by: ['alphaOf'], offers: ['alphaOf', 'both'], outside: ['tests/x.test.ts'] },
+    beta: { how: TAKEN.game, whole: [], by: ['near'], offers: ['far', 'near', 'betaToo'], outside: [] },
+    gamma: { how: TAKEN.game, whole: ['src/b.ts'], by: ['gammaOf'], offers: ['gammaOf'], outside: [] },
+    delta: { how: TAKEN.outside, whole: [], by: [], offers: ['both'], outside: ['tests/x.test.ts'] },
+  });
+  assert.deepEqual(r.files, { 'src/data/ui/styles.json': ['src/a.ts', 'src/c.ts'] });
+  assert.deepEqual(r.everything, ['src/a.ts'], 'once, though it takes two modules whole');
+  assert.deepEqual(r.wholeViews, ['src/c.ts']);
+  assert.deepEqual(r.otherDoors, ['src/f.ts']);
+  // `both` gives two views and the game takes one of them alone: no second door; `betaToo` is one
+  assert.deepEqual(secondDoors(r, ['far', 'near', 'alphaOf', 'both', 'gammaOf', 'betaToo']), [{ name: 'betaToo', view: 'beta', by: ['near'], whole: [], outside: [] }]);
+});

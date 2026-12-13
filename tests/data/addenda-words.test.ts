@@ -3,7 +3,7 @@
 // Each is a string of src/data/text.json under the addendum's own key, read from the addendum's own row by the
 // plan's own reader of a table of words. No key and no word is typed here: both are read from the addendum's
 // table, and what is held of them is what the table's own cells say.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import manifest from '../../src/data/MANIFEST.json';
 import textData from '../../src/data/text.json';
@@ -17,6 +17,10 @@ const counts = manifest.counts as unknown as { strings: number; stringsFromAdden
 const lines = (file: string): string[] => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').split('\n');
 const WHERE = 'pipeline/addenda-words.where.tsv';
 const DIR = 'kit/addenda';
+/** The plan's file of words, whose tables' form an addendum's table of words takes (pipeline/README.md, "Where the build needs a line of words the plan does not give"). */
+const PLAN_TEXT = 'game-plan/GAME-PLAN-text.md';
+/** An addendum of the kit: a file of the folder named by its number. */
+const ADDENDUM = /^\d+-.*\.md$/;
 const rows = lines(WHERE).map((l, i) => ({ cells: l.split('\t'), line: i + 1 })).filter((r, i) => i > 0 && r.cells[0] !== '');
 /** The cells of a table's row as written, a bar inside code marks kept. */
 const cellsOf = (row: string): string[] => {
@@ -99,5 +103,35 @@ describe('the words of the kit\'s addenda', () => {
     for (const w of said) expect(/[.!?]$/.test(strings[w.key]!), `${w.key}: ${strings[w.key]}`).toBe(false);
     // the first word an addendum laid says so of itself; a table whose rows say nothing of it holds nothing here
     expect(said.length + laid().filter((w) => !/\bNo full stop\b/.test(w.fills)).length).toBe(laid().length);
+  }, READS_CARRIED_FILES_MS);
+
+  // Row O3218 (Dec 11, 2026): the lead's addendum 053 lays one line of words (`## The words`) that the build's
+  // cards wait for. A table of words that no row of the where-file names is read by nothing: its key is no string
+  // of the data and the game falls silent where the addendum says it speaks. The form is not typed here: it is
+  // the header of the tables the where-file names already, which is the header of the plan's own file of words.
+  it('leaves no table of words of an addendum unread: every table in that form, in any addendum of the kit, stands under a heading the where-file names for its file', () => {
+    const forms = new Set<string>();
+    for (const r of rows) {
+      const text = lines(`${DIR}/${r.cells[0]}`), start = text.findIndex((l) => l.trim() === r.cells[1]);
+      const first = text.findIndex((l, i) => i > start && l.startsWith('| `'));
+      expect(first, `${r.cells[0]}: a row of words under ${r.cells[1]}`).toBeGreaterThan(start);
+      forms.add(text.slice(start, first).filter((l) => l.startsWith('|'))[0]!.trim());
+    }
+    expect([...forms], 'the tables read already have one header').toHaveLength(1);
+    const [form] = [...forms];
+    expect(lines(PLAN_TEXT).some((l) => l.trim() === form), `${PLAN_TEXT} writes its tables of words under the same header`).toBe(true);
+    const named = rows.map((r) => `${r.cells[0]}: ${r.cells[1]}`);
+    const found: string[] = [];
+    for (const name of readdirSync(new URL(`../../${DIR}/`, import.meta.url)).filter((n) => ADDENDUM.test(n)).sort()) {
+      const text = lines(`${DIR}/${name}`);
+      text.forEach((l, i) => {
+        if (l.trim() !== form) return;
+        let h = i;
+        while (h >= 0 && !/^#{1,6} /.test(text[h]!)) h--;
+        found.push(`${name}: ${h < 0 ? '' : text[h]!.trim()}`);
+      });
+    }
+    expect(found.length).toBeGreaterThanOrEqual(rows.length);
+    expect(found.filter((f) => !named.includes(f)), 'tables of words of an addendum that the where-file does not name').toEqual([]);
   }, READS_CARRIED_FILES_MS);
 });

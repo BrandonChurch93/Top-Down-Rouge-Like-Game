@@ -252,9 +252,13 @@ export function makeRecipe(root = ROOT, indexBytes = null) {
     index: { path: READS.index.path, made: index.made ?? null, sha256: sha256(bytes), how: 'the piece whose id is the stage\'s id; it has no box (the whole tile is the piece) and a `content_box` [x, y, w, h]' },
     composed: { path: READS.composed.path, line: composed.line, first_cut_px: firstCut, how: `the one line that reads ${READS.composed.reads.source}: a layout's picture with no tail is the cut of that long side, \`_<px>\` names a larger one` },
     quality: { path: READS.writer.path, line: writer.line, webp: Number(writer.got[1]), method: Number(writer.got[2]), how: `the one line that reads ${READS.writer.reads.source}: lossy WebP, the alpha kept whole, as the planning's own cache was written` },
+    // The count of the places is written into no word here: a place more that asks no larger cut would move
+    // the recipe, and pack.json by the recipe's sum, with no picture moved (tests/data/mutation-pictures.test.ts,
+    // "a place more in a carried layout"; the second screens' helper's head 05dfed5e, Dec 10, 2026: 131 places
+    // of a cue against 98, the two sizes the same). The places themselves are found anew at each asking (drawnOf).
     cuts: {
-      stall: { suffix: '', of: 'the whole tile', long_px: drawn.stall.long_px, hold: MENUS, how: `the longest side any stage's tile is drawn at, its whole shown, in the ${drawn.stall.places.length} places of ${READS.layouts} that give a mutation's picture no crop, each box times its window's ${READS.rules.field} (${READS.rules.file}); never scaled up` },
-      cue: { suffix: '_cue', of: 'the content box', fit_px: drawn.cue.fit_px, hold: ASKED, how: `the widest and the highest box of the ${drawn.cue.places.length} places of ${READS.layouts} that give a mutation's picture a crop, each box times its window's ${READS.rules.field}; the content box is scaled to fit it, never up` },
+      stall: { suffix: '', of: 'the whole tile', long_px: drawn.stall.long_px, hold: MENUS, how: `the longest side any stage's tile is drawn at, its whole shown, in the places of ${READS.layouts} that give a mutation's picture no crop, each box times its window's ${READS.rules.field} (${READS.rules.file}); never scaled up` },
+      cue: { suffix: '_cue', of: 'the content box', fit_px: drawn.cue.fit_px, hold: ASKED, how: `the widest and the highest box of the places of ${READS.layouts} that give a mutation's picture a crop, each box times its window's ${READS.rules.field}; the content box is scaled to fit it, never up` },
     },
     stages,
   };

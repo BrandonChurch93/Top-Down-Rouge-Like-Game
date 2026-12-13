@@ -1,0 +1,49 @@
+KIT 138, THE RED BEFORE THE CURE: npx vitest run tests/world/kit/ui_kit.trim.test.ts, alone on this machine, on 5ec5c0fb1437af231d9b241f4860efcedf6ab46c with the new clause in the tree, from 1:07:55 PM to 1:08:04 PM MT, Dec 10, 2026 (the clock read before and after). The runner's own print, its colour codes taken out, nothing else changed:
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.trim.test.ts (11 tests | 1 failed) 1306ms
+   ❯ the pictures cut wider than any window draws them (11)
+     ✓ have a plan, written from the measure, that names the eight largest and the icons cut again 3ms
+     ✓ the kit builds with no fault, with its trims and without 1ms
+     ✓ every picture of the plan ships at the size the plan asks, made of the file the kit shipped before 42ms
+     ✓ no stretch of a picture between two of its cuts holds fewer px than its widest draw, every cut on a whole px, and none grows 8ms
+     ✓ every row of a trimmed picture gives its size and its cuts in the made file's px, each cut where the plan lays it, and says what it was 52ms
+     ✓ no picture is left as cut for a test of the screens any more; the page's frame, trimmed by KIT 40, ships no more, and the frame drawn anew in its place is of no plan and says no trim 1ms
+     ✓ no track with a well's mask is trimmed, nor its mask: the plan leaves both and says why 1ms
+     ✓ the icons cut again from their takes ship at the height of their widest draw, and are no row of the trims 0ms
+     ✓ a plate the record cuts at two heights is taken at the larger: the level's plate is the record's plate.level.h145, its row and its file, and its row says so 3ms
+     × the base's table says of no picture shipped with a short run and its ends px for px that its original holds the px of a larger draw 8ms
+     ✓ the kit's own script finds every trimmed file whole, pixel for pixel, where python3 with Pillow answers 1186ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.trim.test.ts > the pictures cut wider than any window draws them > the base's table says of no picture shipped with a short run and its ends px for px that its original holds the px of a larger draw
+AssertionError: a picture whose ends are its original's px for px, said to hold the px of a larger draw: expected [ 'kit/card.frame.default.png: "YES"' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "kit/card.frame.default.png: \"YES\"",
++ ]
+
+ ❯ tests/world/kit/ui_kit.trim.test.ts:290:111
+    288|     const short = Object.entries(asked!.rows).filter(([file, row]) => …
+    289|     const wrong = short.filter((file) => said.get(file) !== 'no').map(…
+    290|     expect(wrong, 'a picture whose ends are its original\'s px for px,…
+       |                                                                                                               ^
+    291|   });
+    292|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  20:07:57
+   Duration  6.87s (import 80%, tests 19%)
+
+EXIT 1

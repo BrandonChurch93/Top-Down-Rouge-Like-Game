@@ -400,8 +400,16 @@ describe('a shot a signature\'s ground sends along a lane says its mouth and how
         const step = long / span;
         const deep = Math.min(f.data.number('boss_leading_edge_L'), long);
         const pieceAt = (t: number): AnyShape => (as === 'shot' ? flownPart(lane, T.wide, step * t, step * (t + 1)) : leadingBand(lane, T.wide, deep, step * (t + 1)));
-        // The same to nine places: the maker's sums and these are not the same sums (role-helpers.ts, sameCapsule).
-        const same = (shape: AnyShape, t: number): boolean => sameCapsule(shape, pieceAt(t) as Parameters<typeof sameCapsule>[1]);
+        // The same to nine places: the maker's sums and these are not the same sums (role-helpers.ts,
+        // sameCapsule). A roll's piece is a box of its lane (role.ts, leadingBand; the keeper's row O783), a
+        // shot's a capsule (role.ts, flownPart): each is held to its own kind, field by field.
+        const same = (shape: AnyShape, t: number): boolean => {
+          const piece = pieceAt(t);
+          if (piece.kind !== (as === 'shot' ? 'capsule' : 'box') || shape.kind !== piece.kind) return false;
+          if (piece.kind === 'capsule') return sameCapsule(shape, piece);
+          if (piece.kind !== 'box' || shape.kind !== 'box') return false;
+          return (['x', 'y', 'hx', 'hy', 'w'] as const).every((k) => Math.abs(shape[k] - piece[k]) < 1e-9);
+        };
         // The watch saw it on the tick it was laid and on every tick of its life after: live, and the piece of
         // its lane of that tick, the first piece on the first.
         expect(seen[0]?.tick, `${label}: seen on the tick it was laid`).toBe(laidOn);

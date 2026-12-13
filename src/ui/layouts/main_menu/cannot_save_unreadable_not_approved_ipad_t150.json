@@ -1,0 +1,370 @@
+{
+ "screen": "Main menu, cannot_save_unreadable_not_approved",
+ "screen_id": "main_menu",
+ "shape": "ipad",
+ "proposals": [
+  "The Title's painting is a marked placeholder and the rider is a layer of his own, whole in the room the lettering and the actions leave him: made smaller where a card stands, as painted (UI68-3_m2), never cut by a card, and not under 0.5 of his size on the shape. Why: no clean painting exists, and Main shows the look that is equipped (M5, M7).",
+  "On this shape and Text size the lettering stands as the word alone: in the form before it the column does not hold. Why: the lettering is the one thing on the page that is not pressed (P2-45's reasoning); no control changes its size, and the rider stands whole. P2C-147 (e): nothing of the crest lies behind a letter.",
+  "P2C-147 (f), as ruled: the word's line stands beside the wallet, so the lettering's box ends S.pad_s before it and the word is laid 417 pt wide (its named width is 466). The wallet and the gear do not move.",
+  "The card of a saved run this build cannot read (N15, LR390) is the dark card frame, as high as its words need: RESUME, under it the warning icon with the one reason line, and at its right end the kit's small icon box (the one Close wears) with Back's arrow turned round. No land, level, clock or build; no gold, no glow. Why the icon box: it is the kit's one part that is only ever pressed (gear, Back, Close), so the dark card reads as a way in and not as a notice; the whole card is the touch space and opens the panel."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: Title painting, 2048 x 1536 px",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "children": [
+    {
+     "name": "placeholder words ART OWED: Title painting, 2048 x 1536 px",
+     "box": [
+      494.0,
+      696.5,
+      506.0,
+      32.5
+     ],
+     "text": "ART OWED: Title painting",
+     "free": true,
+     "style": "small",
+     "size": 16,
+     "scales": false
+    }
+   ]
+  },
+  {
+   "name": "rider layer (knight; Greatsword rider owed)",
+   "box": [
+    531.0,
+    290.0,
+    456.0,
+    312.5
+   ],
+   "picture": "art/cache/knight_1280.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    24.0,
+    118.0,
+    976.0,
+    71.5
+   ],
+   "style": "title",
+   "size": 59.5,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.title.logo",
+   "note": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "name": "wallet",
+   "box": [
+    728.5,
+    124.0,
+    199.5,
+    52.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 40.0,
+   "gap": 4.0,
+   "pad": [
+    20.0,
+    20.0
+   ],
+   "style": "number_gold",
+   "size": 30,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "Settings",
+   "box": [
+    936.0,
+    118.0,
+    64.0,
+    64.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.gear",
+   "icon_h": 32.0
+  },
+  {
+   "name": "Resume card, unreadable run",
+   "box": [
+    24.0,
+    203.5,
+    456.0,
+    224.0
+   ],
+   "role": "row",
+   "part": "card.frame.dark",
+   "children": [
+    {
+     "name": "Resume card, unreadable run, heading",
+     "box": [
+      14.0,
+      14.0,
+      374.0,
+      48.0
+     ],
+     "style": "heading",
+     "size": 40,
+     "scales": false,
+     "align": "left",
+     "text_key": "menu.title.resume"
+    },
+    {
+     "name": "Resume card, unreadable run, reason line",
+     "box": [
+      14.0,
+      66.0,
+      374.0,
+      144.0
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "lines": 8,
+     "icon": "icon.warning",
+     "icon_h": 28.5,
+     "gap": 4.0,
+     "text_key": "menu.resume.incompatible"
+    },
+    {
+     "name": "Resume card, unreadable run, open mark",
+     "box": [
+      402.0,
+      92.0,
+      40.0,
+      40.0
+     ],
+     "part": "button.iconbox",
+     "icon": "icon.arrow",
+     "icon_h": 20.0
+    }
+   ]
+  },
+  {
+   "name": "LEVEL SELECT",
+   "box": [
+    24.0,
+    435.5,
+    456.0,
+    84.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "kind": "second2",
+   "children": [
+    {
+     "name": "LEVEL SELECT word",
+     "box": [
+      0.0,
+      9.5,
+      456.0,
+      36.0
+     ],
+     "style": "button_on_gold",
+     "size": 30.0,
+     "scales": false,
+     "icon": "icon.castle",
+     "icon_h": 29.0,
+     "text_key": "menu.main.level_select"
+    },
+    {
+     "name": "LEVEL SELECT helper",
+     "box": [
+      27.5,
+      45.5,
+      401.0,
+      29.0
+     ],
+     "style": "ink_text",
+     "size": 16,
+     "scales": true,
+     "text_key": "menu.main.land_line",
+     "vars": {
+      "land": "Borderland Keep",
+      "level": 4
+     }
+    }
+   ],
+   "note": "STAND-IN on `button.gold`: the icon `icon.castle` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    24.0,
+    527.5,
+    456.0,
+    68.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 30.0,
+   "scales": false,
+   "icon": "icon.crossed_swords",
+   "icon_h": 29.0,
+   "text_key": "menu.main.upgrades",
+   "note": "STAND-IN on `button.iron`: the icon `icon.crossed_swords` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+  },
+  {
+   "name": "door STORE with its badge",
+   "box": [
+    24.0,
+    621.5,
+    146.5,
+    80.0
+   ],
+   "children": [
+    {
+     "name": "door STORE",
+     "box": [
+      0.0,
+      0.0,
+      146.5,
+      80.0
+     ],
+     "role": "secondary",
+     "part": "button.dock",
+     "style": "button_on_iron",
+     "size": 20.0,
+     "scales": false,
+     "icon": "icon.coin",
+     "icon_h": 28.5,
+     "kind": "dock",
+     "text_key": "menu.main.store"
+    },
+    {
+     "name": "NEW badge",
+     "box": [
+      41.5,
+      -18.0,
+      97.0,
+      36.0
+     ],
+     "part": "tag.new",
+     "style": "ink_tag",
+     "size": 16,
+     "scales": true,
+     "text_key": "menu.main.new"
+    }
+   ]
+  },
+  {
+   "name": "door STABLE",
+   "box": [
+    178.5,
+    621.5,
+    146.5,
+    80.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 20.0,
+   "scales": false,
+   "icon": "icon.horse.gold",
+   "icon_h": 37.5,
+   "kind": "dock",
+   "text_key": "menu.main.stable"
+  },
+  {
+   "name": "door CODEX",
+   "box": [
+    333.5,
+    621.5,
+    146.5,
+    80.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 20.0,
+   "scales": false,
+   "icon": "icon.book",
+   "icon_h": 24.5,
+   "kind": "dock",
+   "text_key": "menu.main.codex"
+  },
+  {
+   "name": "banner cannot_save",
+   "box": [
+    24.0,
+    46.0,
+    976.0,
+    64.0
+   ],
+   "role": "read",
+   "part": "banner.save",
+   "children": [
+    {
+     "name": "banner cannot_save words 1",
+     "box": [
+      14.0,
+      10.0,
+      609.0,
+      43.5
+     ],
+     "style": "label",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "icon": "icon.warning",
+     "icon_h": 34.0,
+     "gap": 4.0,
+     "text_key": "menu.save.cannot_save"
+    },
+    {
+     "name": "Retry save",
+     "box": [
+      637.0,
+      8.0,
+      149.0,
+      48.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "iron",
+     "style": "button_on_iron",
+     "size": 24.0,
+     "scales": false,
+     "text_key": "menu.save.retry"
+    },
+    {
+     "name": "Export code",
+     "box": [
+      794.0,
+      8.0,
+      168.0,
+      48.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "iron",
+     "style": "button_on_iron",
+     "size": 24.0,
+     "scales": false,
+     "text_key": "menu.save.export_btn"
+    }
+   ]
+  }
+ ]
+}

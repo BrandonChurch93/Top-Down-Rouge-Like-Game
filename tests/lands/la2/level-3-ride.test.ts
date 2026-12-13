@@ -15,6 +15,7 @@ import { describe, expect, it } from 'vitest';
 import { REVEAL_SCHEDULE } from '../../../src/sim/cards/index';
 import { BED_MS, rideLimit } from '../../sim/integration/limits';
 import { landLevel, rideOf } from './level';
+import { brambleCutoff } from './signs';
 import { land, levelAt, startOf } from './ride';
 
 rideLimit();
@@ -43,13 +44,10 @@ describe('the plan against the ride of the third level: the land\'s found weapon
   }, BED_MS);
 });
 
-// THE RELIQUARY HART'S BRAMBLE CUTOFF IS NOT HELD ON THIS RIDE (the lines of the enemies' builder, by the
-// named yes of this file's owner, the Land 2 team, of Dec 10, 2026, 12:26 AM MT). The fighter's ride of
-// this level drew the card until the lead's ruling en22 of Dec 9, 2026 (game-plan/ENEMIES-elites.md l.21,
-// "Only an actual rider kill drops the elite's reward") and draws none since. MEASURED by the enemies'
-// builder on bf076112: one elite of this ride (enemy_la2_briar_thrall) is felled by another body's blast
-// and leaves no chest now, so the ride has 6 chests for 7 and moves from there; the Hart is killed with no
-// wall linked. signs.ts holds the card "on a ride that draws it": a ride that draws none holds nothing of
-// it. The card stays held on the fighter's rides of the fifth and the seventh level
-// (level-5-ride.test.ts, level-7-ride.test.ts), and, by the Land 2 team's word, on the roles' own beds
-// (tests/sim/boss).
+/**
+ * The Reliquary Hart's signature on this ride: every R1 it plays here is the linked wall or the plain spill
+ * (signs.ts says what is held of each and what is not; the log says how many of each this ride drew). The
+ * case asks no wall of the ride (signs.ts, the PICK of boss-cards/LA2-blackwood-weald.md l.168), so it
+ * stands on this level whichever the ride draws.
+ */
+brambleCutoff(THIRD);

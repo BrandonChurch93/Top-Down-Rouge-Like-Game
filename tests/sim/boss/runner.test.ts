@@ -274,8 +274,9 @@ describe('card R2, Knife Flick (l.565 to l.573)', () => {
       expect(h.raw).toBe(rawOfClass(f, 'Hit'));
       // A shot is spent by its first landed hit.
       expect(h.once).toBe(true);
-      // The card's line, end to end: what is told is the STAND-IN, drawn in at both ends by half the line's
-      // width (the lead's ruling of BUILD-36, 2), so its two rims are the line's two ends (cardLane).
+      // The card's line, end to end: what is told of a Bolt line is a capsule, drawn in at both ends by half
+      // the line's width (role.ts, boltTold; the lead's ruling of BUILD-36, 2), so its two rims are the
+      // line's two ends (cardLane).
       expect(h.shape.kind).toBe('capsule');
       const shape = cardLane(h);
       expect(shape.r).toBe(kitCardNumber('R2', 'Tell', 'wide_L') / 2);
@@ -384,12 +385,17 @@ describe('card R3, Wheel and Gore (l.575 to l.583)', () => {
     expect(hazard.raw).toBe(rawOfClass(f, 'Heavy'));
     const wide = kitCardNumber('R3', 'Tell', 'wide_L');
     const long = kitCardNumber('R3', 'Tell', 'long_L');
-    const shape = hazard.shape as Shape & { kind: 'capsule' };
-    expect(shape.kind).toBe('capsule');
-    expect(shape.r).toBe(wide / 2);
-    // The mark's round ends are the lane's ends: it starts at the front edge and is the card's length long.
+    // The card's rectangle, the contract's box (role.ts, laneTold; the keeper's row O783).
+    const shape = hazard.shape as Extract<typeof hazard.shape, { kind: 'box' }>;
+    expect(shape.kind).toBe('box');
+    expect(shape.w).toBe(wide / 2);
+    // The box's two ends are the lane's ends: it starts at the front edge and is the card's length long.
     const start = at(lock, aim, f.body.hurtRadius);
     const end = at(start, aim, long);
+    // Its four corners are in it, each a hair inside: a lane hurts to its corners.
+    for (const [from, along] of [[start, NEAR], [end, -NEAR]] as const) for (const side of [-1, 1]) {
+      expect(inside(shape, at(at(from, aim, along), aim + (side * Math.PI) / 2, wide / 2 - NEAR))).toBe(true);
+    }
     expect(inside(shape, at(start, aim, NEAR))).toBe(true);
     expect(inside(shape, at(start, aim, -NEAR))).toBe(false);
     expect(inside(shape, at(end, aim, -NEAR))).toBe(true);
@@ -455,8 +461,10 @@ describe('card R3, Wheel and Gore (l.575 to l.583)', () => {
     const long = kitCardNumber('R3', 'Tell', 'long_L');
     // It stands half a lane from the wall, the rider between it and the wall.
     const { lock, hazard } = toGore(f, { x: ring.x + ring.r - f.body.hurtRadius - long / 2, y: ring.y }, 0);
-    const shape = hazard.shape as Shape & { kind: 'capsule' };
-    expect(shape.x1 + shape.r).toBeCloseTo(ring.x + ring.r, 9);
+    const shape = hazard.shape as Extract<typeof hazard.shape, { kind: 'box' }>;
+    expect(shape.kind).toBe('box');
+    // The lane runs along x: the box's far end is its middle and its half length on.
+    expect(shape.x + shape.hx).toBeCloseTo(ring.x + ring.r, 9);
     untilPhase(f, 'strike', 'gore');
     expect(own(f).until - own(f).from).toBe(f.ctx.ticks(n(f, 'runner.gore.travel_s') / 2));
     untilPhase(f, 'opening');

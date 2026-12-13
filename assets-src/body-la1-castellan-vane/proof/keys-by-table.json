@@ -1,0 +1,55 @@
+{
+ "note": "MADE BY tests/world/rider/vane-keys-table.test.ts under VANE_KEYS_TABLE=write, and held by it in every run. For each key of Castellan Vane's part that no ride of the page stilled in any window (proof/every-key-sheet.json, proof/every-key-sheet-phoneUpright.json): the moments of the rules' own table that lay it, by the painter's reading. An empty list: no moment of the table lays it. `asksRange`: the cards that wait on a range (not ready against a rider across the ring). The table and its rules are named at the head of the test. No ride and no tick of the rules.",
+ "made": "VANE_KEYS_TABLE=write npx vitest run tests/world/rider/vane-keys-table.test.ts",
+ "order": [
+  [
+   "V1",
+   "V1",
+   "V2"
+  ],
+  [
+   "V3",
+   "V6",
+   "V2"
+  ],
+  [
+   "V5",
+   "V2",
+   "V4"
+  ]
+ ],
+ "entry": [
+  null,
+  null,
+  null
+ ],
+ "fallback": "V2",
+ "signature": "V4",
+ "asksRange": [
+  "V1",
+  "V5"
+ ],
+ "noMoment": [
+  "p1-open-1",
+  "p2-move-1",
+  "p2-move-2",
+  "p2-open-1",
+  "p3-open-1",
+  "p3-v4-rec-1"
+ ],
+ "keys": {
+  "p1-open-1": [],
+  "p2-move-1": [],
+  "p2-move-2": [],
+  "p2-open-1": [],
+  "p2-v2-rec-1": [
+   "phase 2, slot 1 of 3: the fallback for want of a way out, V2 in the place of V3, its plain recovery",
+   "phase 2, slot 1 of 3: the harmless plain recovery, V2 in the place of V3, its plain recovery",
+   "phase 2, slot 2 of 3: the fallback for want of a way out, V2 in the place of V6, its plain recovery",
+   "phase 2, slot 2 of 3: the harmless plain recovery, V2 in the place of V6, its plain recovery",
+   "phase 2, slot 3 of 3: the harmless plain recovery, V2, its plain recovery"
+  ],
+  "p3-open-1": [],
+  "p3-v4-rec-1": []
+ }
+}

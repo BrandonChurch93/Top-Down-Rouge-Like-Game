@@ -1,0 +1,157 @@
+{
+ "made": "python3 assets-src/floor-la1/proof_cut_in_game.py out/work/light/p-before out/work/light/p-after out/work/floors/assets public/assets",
+ "stillsBefore": "node tests/world/light/dev/light-still.mjs --windows wide,phoneUpright --ride replays/la1-1-death.json --to 8400 --cost 0 --base /out/work/floors/assets/ --out out/work/light/p-before",
+ "stillsAfter": "node tests/world/light/dev/light-still.mjs --windows wide,phoneUpright --ride replays/la1-1-death.json --to 8400 --cost 0 --base /assets/ --out out/work/light/p-after",
+ "ride": "replays/la1-1-death.json",
+ "toStep": 8400,
+ "seed": 20261202,
+ "drawing": "software (SwiftShader)",
+ "still": "today",
+ "packBefore": {
+  "packJsonSha256": "0278d8aa999a22e670651c41e4f5531fb8ecbb5fba9b6429766e405319f97109"
+ },
+ "packAfter": {
+  "packJsonSha256": "0b7216c4b6e7b00477147c20445f3117057450771c8bed0615d6cebf16ab2890"
+ },
+ "framesOfThePack": 2104,
+ "framesThatDiffer": {
+  "body-la1-fox-plunder-rider": [
+   "death-4",
+   "edge-death-4"
+  ],
+  "floor-la1": [
+   "paving_a_p1",
+   "paving_a_p2",
+   "paving_a_p3",
+   "paving_a_p4",
+   "paving_a_p5",
+   "paving_a_p6",
+   "paving_a_p7",
+   "paving_a_p8",
+   "paving_b_p1",
+   "paving_b_p2",
+   "paving_b_p3",
+   "paving_b_p4",
+   "paving_b_p5",
+   "paving_b_p6",
+   "paving_b_p7",
+   "paving_c_p1",
+   "paving_c_p2",
+   "paving_c_p3",
+   "paving_c_p4",
+   "paving_c_p5",
+   "paving_c_p6",
+   "paving_c_p7",
+   "paving_d_p1",
+   "paving_d_p2",
+   "paving_d_p3",
+   "paving_d_p4",
+   "paving_d_p5",
+   "paving_d_p6",
+   "paving_e_p1",
+   "paving_e_p2",
+   "paving_e_p3",
+   "paving_e_p4",
+   "paving_f_p1",
+   "paving_f_p2",
+   "paving_f_p3"
+  ]
+ },
+ "framesThatMovedPlaceInTheirSheets": 1696,
+ "much": 32,
+ "faint": 2,
+ "windows": {
+  "wide": {
+   "size": [
+    1920,
+    1080
+   ],
+   "tick": 8220,
+   "pxPerL": 97.74815895239051,
+   "pxThatDiffer": 122884,
+   "pxThatDifferByMoreThanMuch": 16786,
+   "mostAPxDiffers": 153,
+   "pxThatDifferFaintlyAwayFromThePaving": 425,
+   "ofPx": 2073600,
+   "before": "c2fee75e2063d4204669f835166fdc605948508896e6f72b85c0e6c01ce638dd",
+   "after": "8d1dd8f35bf69272a9d7ad89dfc7f2f862ddd76acb48d18472c68d30185bcb12",
+   "crops": [
+    {
+     "box": [
+      780,
+      90,
+      1560,
+      420
+     ],
+     "pxThatDiffer": 5054
+    },
+    {
+     "box": [
+      900,
+      600,
+      1680,
+      930
+     ],
+     "pxThatDiffer": 3408
+    },
+    {
+     "box": [
+      1480,
+      865,
+      1675,
+      947
+     ],
+     "zoom": 4,
+     "pxThatDiffer": 1559
+    }
+   ]
+  },
+  "phoneUpright": {
+   "size": [
+    1179,
+    2556
+   ],
+   "tick": 8220,
+   "pxPerL": 231.33730952065753,
+   "pxThatDiffer": 246424,
+   "pxThatDifferByMoreThanMuch": 35536,
+   "mostAPxDiffers": 160,
+   "pxThatDifferFaintlyAwayFromThePaving": 1007,
+   "ofPx": 3013524,
+   "before": "be6bce125f52a9d9c97039f873e54b594227e6903f5e4cefe1f1f92915882f27",
+   "after": "7a426e1f05c8e9f657c5416eb63850a1d36a89c21bf4de00910d26b0b9cd7829",
+   "crops": [
+    {
+     "box": [
+      330,
+      270,
+      1110,
+      600
+     ],
+     "pxThatDiffer": 9464
+    },
+    {
+     "box": [
+      980,
+      1475,
+      1175,
+      1557
+     ],
+     "zoom": 4,
+     "pxThatDiffer": 3569
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - the paving cut soft, in the game, before and after at true size - 2424x2368.jpg",
+   "bytes": 1428472,
+   "quality": 90,
+   "size": [
+    2424,
+    2368
+   ]
+  }
+ ]
+}

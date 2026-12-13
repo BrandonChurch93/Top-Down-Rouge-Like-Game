@@ -1,0 +1,245 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Giant Hellhound the ease out of the key of his opening as the game now draws it, tick by tick, beside his fall as it was, keys of the branch on main 988badfc - 3320x2653.jpg",
+ "bytes": 1782811,
+ "sha256": "d0d52769139f44e5b546d26c1d798a2a8715c5fde05285905f53b94d38e3df31",
+ "main": "988badfcc1f3260a6bc346f61221a67cef699955",
+ "body": "Giant Hellhound",
+ "part": "body-la6-giant-hellhound",
+ "tree": "TREE: 8a3df42698ace9992342532424116bc4c9068911, no uncommitted file of src/ or assets-src/",
+ "ticks": 68,
+ "hitstop": 8,
+ "keyStands": 15,
+ "ease": 5,
+ "keys": [
+  "open-2",
+  "open-2",
+  "open-2",
+  "open-2",
+  "open-2",
+  "open-2",
+  "open-2",
+  "open-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3"
+ ],
+ "switches": [
+  8,
+  38
+ ],
+ "ground": "61514e",
+ "secondGround": "626e24",
+ "pxPerL": 64.91815476190476,
+ "warmIsRedOverBlueBy": 40,
+ "solidUnder": 0.05,
+ "pixelsMeasured": 2546,
+ "pixelsOfStep": 3562,
+ "measured": {
+  "plain": [
+   {
+    "tick": 7,
+    "warmOf100": 27,
+    "groundOf100": 0,
+    "step": null
+   },
+   {
+    "tick": 8,
+    "warmOf100": 2,
+    "groundOf100": 0,
+    "step": 46.8
+   },
+   {
+    "tick": 9,
+    "warmOf100": 2,
+    "groundOf100": 0,
+    "step": 0.0
+   },
+   {
+    "tick": 10,
+    "warmOf100": 2,
+    "groundOf100": 0,
+    "step": 0.0
+   },
+   {
+    "tick": 11,
+    "warmOf100": 2,
+    "groundOf100": 0,
+    "step": 0.0
+   },
+   {
+    "tick": 12,
+    "warmOf100": 2,
+    "groundOf100": 0,
+    "step": 0.0
+   },
+   {
+    "tick": 13,
+    "warmOf100": 2,
+    "groundOf100": 0,
+    "step": 0.0
+   }
+  ],
+  "built": [
+   {
+    "tick": 7,
+    "warmOf100": 27,
+    "groundOf100": 0,
+    "step": null
+   },
+   {
+    "tick": 8,
+    "warmOf100": 21,
+    "groundOf100": 0,
+    "step": 7.7
+   },
+   {
+    "tick": 9,
+    "warmOf100": 15,
+    "groundOf100": 0,
+    "step": 7.7
+   },
+   {
+    "tick": 10,
+    "warmOf100": 8,
+    "groundOf100": 0,
+    "step": 7.3
+   },
+   {
+    "tick": 11,
+    "warmOf100": 4,
+    "groundOf100": 0,
+    "step": 7.2
+   },
+   {
+    "tick": 12,
+    "warmOf100": 1,
+    "groundOf100": 0,
+    "step": 6.8
+   },
+   {
+    "tick": 13,
+    "warmOf100": 2,
+    "groundOf100": 0,
+    "step": 10.5
+   }
+  ]
+ },
+ "pixelsThatPart": {
+  "easeTicks": [
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "againstTheTrialOverInTheEase": 0,
+  "againstAsItWasInTheEase": 40868,
+  "againstAsItWasElsewhere": 0
+ },
+ "labelsOfTheEase": [
+  "tick 8: death-2, 17 of 100 over open-2",
+  "tick 9: death-2, 33 of 100 over open-2",
+  "tick 10: death-2, 50 of 100 over open-2",
+  "tick 11: death-2, 67 of 100 over open-2",
+  "tick 12: death-2, 83 of 100 over open-2"
+ ],
+ "strips": {
+  "plain": {
+   "file": "fall-plain-wide-1x.png",
+   "sha256": "cb9778042071f1fd3cc41279fef77fc01c25cc904d15d79c4e71a87791d79575"
+  },
+  "plain-through": {
+   "file": "fall-plain-through-wide-1x.png",
+   "sha256": "83df19743c9cb2fa15741e02d1943b75969a4804847c836332478d7f265601d5"
+  },
+  "built": {
+   "file": "fall-built-wide-1x.png",
+   "sha256": "7f70107f92c2c90f507c1eb6580d1abeff5136889c56e517820d646c5a423524"
+  },
+  "built-through": {
+   "file": "fall-built-through-wide-1x.png",
+   "sha256": "e1025db3860b1b86f62ac80aad9fe109a7058293fd9eb51b0eccde355ac523ed"
+  },
+  "cross": {
+   "file": "fall-cross-wide-1x.png",
+   "sha256": "0b9f277b92897a33cde46f2bf81d59ae8fd5f4933f7bd82716cb486d040b9ba2"
+  },
+  "cross-through": {
+   "file": "fall-cross-through-wide-1x.png",
+   "sha256": "74bb2d7391bd77b8e4194a26e04425d3f8894fc5ab3f0115ec3d04ba9ee15372"
+  },
+  "over": {
+   "file": "fall-over-wide-1x.png",
+   "sha256": "88cfd6e6bad824ce850f6fbbaeff5b7d061e8c3b36ca5c1b013a36db36c41b1a"
+  },
+  "over-through": {
+   "file": "fall-over-through-wide-1x.png",
+   "sha256": "5f7badd3857521163a51731c1adaf6ad4ff5b861d3a25e9610708aaa7c99ffab"
+  },
+  "tint": {
+   "file": "fall-tint-wide-1x.png",
+   "sha256": "954e88ca9a8c0db4285a8b9cbf745eb1e78370c2344770705d49584d30692cd5"
+  },
+  "tint-through": {
+   "file": "fall-tint-through-wide-1x.png",
+   "sha256": "4514fcd8e0e859ef8dfa835dd44927313e9484e4ac0483d3d829f0e64068348e"
+  }
+ }
+}

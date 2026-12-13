@@ -3,6 +3,7 @@
 // rules open it, and the binder is run on every file of the moment the flow names: the four shapes at the
 // three text sizes. What the rows say is then compared with what Collect really does. No number of the game
 // is typed: every expectation is read from the state, the data's words or a named setting.
+import '../fit/limit-loop';
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { relics, settingNumber } from '../../../src/data/index';

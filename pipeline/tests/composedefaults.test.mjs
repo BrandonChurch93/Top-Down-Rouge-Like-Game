@@ -81,3 +81,19 @@ test('compose defaults: a row that is gone or stands twice, a cell that reads ot
   // a file the clone and the plan commit do not hold: the reader's fault comes through
   assert.throws(() => made(() => { throw new Error('not in this clone'); }), /not in this clone/);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('compose defaults: the files read are told each once; a row with an empty cell among five stops the reader, and the lines that say it twice are named', () => {
+  const view = views.composeDefaults, p = prov.composeDefaults;
+  const m = made();
+  assert.deepEqual(m.files, [...new Set(view.order.map((k) => p.keys[k].file))]);
+  assert.deepEqual(Object.keys(p.sha256).sort(), [...m.files].sort());
+  const fails = (read, re, where = whereText) => assert.throws(() => made(read, where), (e) => e instanceof ComposeDefaultError && re.test(e.message), String(re));
+  const where = whereText.split('\n'), first = where[1].split('\t');
+  fails(recordText, /five columns are needed/, [where[0], [first[0], first[1], '', first[3], first[4]].join('\t'), ...where.slice(2)].join('\n'));
+  const key = view.order[0], d = view.defaults[key], file = p.keys[key].file, whole = recordText(file);
+  const withText = (t) => (f) => (f === file ? t : recordText(f));
+  const at = p.keys[key].alsoLine;
+  fails(withText(whole.replace(d.alsoRaw, `${d.alsoRaw}\n${d.alsoRaw}`)), new RegExp(`2 lines of .* read ".*" \\(lines ${at}, ${at + 1}\\); one is needed`));
+  fails(withText(whole.replace(d.alsoRaw, 'A line of other words.')), /0 lines of .* read "[^"]*"; one is needed/);
+});

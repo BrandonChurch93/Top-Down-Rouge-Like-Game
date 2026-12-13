@@ -147,6 +147,28 @@ export function lessOf(sides: readonly [number, number, number][]): Cutter {
   return { meets: (p, least) => meets(p, sides, least), parts: (p, least) => minus(p, sides, least) };
 }
 
+/**
+ * What takes all of a shape but the part inside these lines (each `nx * x + ny * y` at most `c`): the
+ * other way about from `lessOf`. For a fill that has come as far as some lines and no farther (paint.ts, front).
+ */
+export function keepOf(lines: readonly (readonly [number, number, number])[]): Cutter {
+  const kept = (p: Poly): Poly => {
+    let cur = p;
+    for (const [nx, ny, c] of lines) {
+      cur = side(cur, nx, ny, c, 1);
+      if (cur.length < 6) return [];
+    }
+    return cur;
+  };
+  return {
+    meets: (p, least) => area(p) - area(kept(p)) > least,
+    parts: (p, least) => {
+      const cur = kept(p);
+      return cur.length >= 6 && area(cur) > least ? [cur] : [];
+    },
+  };
+}
+
 /** Several that cut, as one: it meets what any of them meets, and takes what each takes, in their order. */
 export function allOf(cutters: readonly Cutter[]): Cutter {
   if (cutters.length === 1) return cutters[0]!;
@@ -572,7 +594,7 @@ function over(whole: Lay, lap: number, most: number): Lay {
  * One unit shape less what `cutter` takes, laid through `whole`. A shape this file has no cut for (the marks lay none) is
  * laid whole: more than hurts, never less.
  */
-export function cut(whole: Lay, cutter: Cutter, tol: number, shape: WorldShape, x: number, y: number, sx: number, sy: number, rot: number, p0 = 0, p1 = 0, lap = 0, most = 0, bar = 0): void {
+export function cut(whole: Lay, cutter: Cutter, tol: number, shape: WorldShape, x: number, y: number, sx: number, sy: number, rot: number, p0 = 0, p1 = 0, lap = 0, most = 0, bar = 0): boolean {
   let done = false;
   const lay = over(whole, lap, most);
   if (shape === 'box' || shape === 'tri') {
@@ -598,6 +620,69 @@ export function cut(whole: Lay, cutter: Cutter, tol: number, shape: WorldShape, 
   else if (shape === 'half') done = round(lay, x, y, sx, sy, rot, Math.PI / 2, 0, cutter, tol, lap);
   else if (shape === 'disc' || shape === 'discBig') done = round(lay, x, y, sx, sy, rot, Math.PI, 0, cutter, tol, lap);
   if (!done) whole(shape, x, y, sx, sy, rot, p0, p1);
+  return done;
+}
+
+/** A unit shape as a cut lays it: the numbers it reaches the sink under the cut with. */
+export interface CutShape {
+  readonly shape: WorldShape; readonly x: number; readonly y: number; readonly sx: number; readonly sy: number;
+  readonly rot: number; readonly p0: number | undefined; readonly p1: number | undefined;
+}
+
+/**
+ * WHAT A CUT LAYS OF ONE UNIT SHAPE, in the order it lays it (`cut`, with the same words): the true sectors
+ * of the runs the cutter does not meet and the straight pieces of the slices it meets, each with the numbers
+ * it reaches the sink under the cut with. Null where the cutter does not meet the shape (it is laid as it
+ * came). So the ground's own lay of a cut line can be read and laid again piece for piece (edge-fade.ts,
+ * THE GROUND'S LAY; row O2523 of work/OWED.md, the lead's order of Dec 10, 2026, 1:08 AM MT: "the listing
+ * follows the grounds lay").
+ */
+export function cutParts(cutter: Cutter, tol: number, shape: WorldShape, x: number, y: number, sx: number, sy: number, rot: number, p0 = 0, p1 = 0, lap = 0, most = 0, bar = 0): CutShape[] | null {
+  const out: CutShape[] = [];
+  const met = cut((s, px, py, psx, psy, prot, q0, q1) => {
+    out.push({ shape: s, x: px, y: py, sx: psx, sy: psy, rot: prot, p0: q0, p1: q1 });
+  }, cutter, tol, shape, x, y, sx, sy, rot, p0, p1, lap, most, bar);
+  return met ? out : null;
+}
+
+/**
+ * THE PART OF A STRAIGHT UNIT SHAPE INSIDE SOME LINES (each `nx * x + ny * y` at most `c`), the shape as it
+ * is laid. Gives true, and lays NOTHING, where the shape lies inside them all (the caller lays it as it
+ * came, number for number). Else lays its part through `lay`, in pieces side by side (none laid out over
+ * another, so nothing of it lies outside the shape), nothing where none is left, and gives false. So a part
+ * of a cut's own pieces can be laid again inside their own outline (edge-fade.ts, THE GROUND'S LAY: the
+ * slices a cut meets).
+ */
+export function partIn(lay: Lay, shape: 'tri' | 'box', x: number, y: number, sx: number, sy: number, rot: number, lines: readonly (readonly [number, number, number])[]): boolean {
+  const cos = Math.cos(rot);
+  const sin = Math.sin(rot);
+  let cur: Poly = [];
+  const at = (u: number, v: number): void => {
+    cur.push(x + u * sx * cos - v * sy * sin, y + u * sx * sin + v * sy * cos);
+  };
+  if (shape === 'box') {
+    at(-0.5, -0.5);
+    at(0.5, -0.5);
+    at(0.5, 0.5);
+    at(-0.5, 0.5);
+  } else {
+    at(0.5, 0);
+    at(-0.5, 0.5);
+    at(-0.5, -0.5);
+  }
+  const least = area(cur) * NOTHING;
+  let whole = true;
+  for (const [nx, ny, c] of lines) {
+    let beyond = false;
+    for (let i = 0; i < cur.length && !beyond; i += 2) beyond = nx * cur[i]! + ny * cur[i + 1]! > c;
+    if (!beyond) continue;
+    whole = false;
+    cur = side(cur, nx, ny, c, 1);
+    if (cur.length < 6) return false;
+  }
+  if (whole) return true;
+  if (area(cur) > least) laid(lay, cur, least, 0);
+  return false;
 }
 
 const clamp = (v: number): number => (v > 0 ? (v < 1 ? v : 1) : 0);
@@ -688,7 +773,8 @@ export function cutSink(sink: WorldSink, cutter: Cutter, tol: number, lap = 0, m
   out.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => {
     cut((s, px, py, psx, psy, prot, q0, q1) => sink.add(s, px, py, psx, psy, prot, colour, alpha, q0, q1), cutter, tol, shape, x, y, sx, sy, rot, p0, p1, alpha >= 1 ? lap : 0, most, bar);
   };
-  out.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => sink.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add);
+  // A picture is not cut: every word of it goes on as it came (MARKS 218: the twelfth, `cutFoot`, was dropped here).
+  out.picture = (...words) => sink.picture(...words);
   if (sink.wash) {
     out.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => {
       cut((s, px, py, psx, psy, prot, q0, q1) => sink.wash!(s, px, py, psx, psy, prot, colour, alpha, q0, q1), cutter, tol, shape, x, y, sx, sy, rot, p0, p1, lap, most);

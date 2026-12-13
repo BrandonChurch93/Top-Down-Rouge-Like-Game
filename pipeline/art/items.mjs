@@ -97,6 +97,8 @@ export function readRecipe(root = ROOT) {
   let recipe = null;
   try { recipe = JSON.parse(readFileSync(join(root, ITEMS.recipe), 'utf8')); } catch (e) { return { recipe: null, faults: [`${ITEMS.recipe}: ${e.message}`] }; }
   const say = (t) => faults.push(`${ITEMS.recipe}: ${t}`);
+  // a file that reads as JSON and is no { } (nothing, a number, a word, a list) is no recipe: said so, and none handed on
+  if (recipe === null || typeof recipe !== 'object' || Array.isArray(recipe)) return { recipe: null, faults: [`${ITEMS.recipe}: holds no recipe (a { } with its \`items\`)`] };
   if (!Array.isArray(recipe.items) || !recipe.items.length) say('`items` names no item');
   if (!Number.isInteger(recipe.max?.px) || recipe.max.px < 1) say('`max.px` is no whole number of px');
   if (!Number.isInteger(recipe.quality?.webp)) say('`quality.webp` is no whole number');
@@ -104,7 +106,8 @@ export function readRecipe(root = ROOT) {
   if (!Number.isInteger(recipe.alpha_over)) say('`alpha_over` is no whole number');
   if (typeof recipe.status !== 'string' || !recipe.status) say('`status` says nothing');
   const seen = new Set();
-  for (const it of recipe.items ?? []) {
+  for (const it of Array.isArray(recipe.items) ? recipe.items : []) {
+    if (it === null || typeof it !== 'object') { say(`an item is no { } of its own (${JSON.stringify(it)})`); continue; }
     if (typeof it.id !== 'string' || !/^[a-z0-9_]+$/.test(it.id)) { say(`an item's id is not small letters, digits and _ (${JSON.stringify(it.id)})`); continue; }
     if (seen.has(it.id)) say(`${it.id} stands twice`);
     seen.add(it.id);
@@ -203,7 +206,8 @@ export function webpSize(bytes, name) {
 export function checkItems({ root = ROOT, out = join(root, ITEMS.out) } = {}) {
   const { recipe, faults } = readRecipe(root);
   const done = (files = 0, bytes = 0) => ({ faults, files, bytes });
-  if (!recipe) return done();
+  // a recipe with a fault is said and nothing is checked by it (as nothing is made of it, `buildItems`)
+  if (!recipe || faults.length) return done();
   const where = ITEMS.out;
   let json;
   try { json = JSON.parse(readFileSync(join(out, ITEMS.json), 'utf8')); } catch { faults.push(`${where}/${ITEMS.json} is not there or cannot be read; run npm run art`); return done(); }

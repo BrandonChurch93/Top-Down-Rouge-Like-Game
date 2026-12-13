@@ -8,14 +8,14 @@ import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, Ri
 import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
 import type { WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
-import { lookFor } from '../../world/index';
+import { frameInfo, lookFor } from '../../world/index';
 import { ALPHA, BRACKET, COLOUR, GATE, GROUND_TILE_L, LINE_SHARE, RATIO } from './standin-style';
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
 // On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
 import { figurePale } from './row-figures';
 import type { LandBody } from './kinds';
 import { levelBodyLooks, levelEliteLooks } from './level-looks';
-import { SHAPE_REACH, gateWidthL, hitFlashColour, shotLiftL, shotShadow } from './kinds';
+import { SHAPE_REACH, gateWidthL, hitFlashColour, shotLiftL, shotShadow, solidSeenThroughShare } from './kinds';
 import { FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, rampOver, rampUnder } from './give-way';
 import type { GivePart, GiveWay } from './give-way';
 import { isBarrierFoot, isStoneFoot, isWallFoot } from './wall-foot';
@@ -677,9 +677,19 @@ function hazard(it: DrawItem, s: PartSink): void {
   // `mark_overlap_wash_cap` of them (kit/REQUESTS.md R28). PICK (game-plan/GAME-PLAN-settings.md l.167,
   // l.168: the wash is counted, "Fronts, lines and the Bolt's track are not counted or capped"; the stand-in
   // of a strike is one fill, which the plan names neither): a strike's fill is its front, and is not counted.
-  // The fill that grows as the tell runs is the stand-in's front of the tell and is not counted either: where
-  // tells lie over each other it stacks. It ends with the painted marks, whose one wash climbs.
+  // THE FILL THAT GROWS AS THE TELL RUNS IS A PART OF THE SAME WASH (row O407; until Dec 10, 2026 it was laid
+  // through `add` as "the stand-in's front of the tell", uncounted, and where tells lay over each other it
+  // stacked: one tell more than the cap, each only just begun, weighed more at its middle than one strike,
+  // against the why of l.167, "a pile of attacks that have only just begun must never look like one").
+  // PICK (l.168's fronts are lines and bands of a painted mark; a fill over the mark's whole grown part is
+  // its wash): where the sink counts (`wash`), the grown part is laid FIRST, at what the faint fill and the
+  // growing fill weighed together there (`grown`), and the faint fill after it under the same number, so the
+  // one who draws lays the faint fill only where the grown part is not (wash.ts l.8 to l.11): one tell alone
+  // is the picture it was, and a pile is counted. A sink that does not count is laid as before. To undo:
+  // `counted` false.
   const washed = tell;
+  const counted = tell && s.wash !== undefined;
+  const grown = whole + (1 - whole) * ALPHA.tellGrow;
   const r = it.size;
   switch (row.shape) {
     case 'circle':
@@ -687,19 +697,22 @@ function hazard(it: DrawItem, s: PartSink): void {
         cutMark(it, s, washed, colour, whole, tell);
         break;
       }
+      if (counted) lay(s, true, 'discBig', it.x, it.y, r * it.t, r * it.t, 0, colour, grown);
       lay(s, washed, 'discBig', it.x, it.y, r, r, 0, colour, whole);
-      if (tell) s.add('discBig', it.x, it.y, r * it.t, r * it.t, 0, colour, ALPHA.tellGrow);
+      if (tell && !counted) s.add('discBig', it.x, it.y, r * it.t, r * it.t, 0, colour, ALPHA.tellGrow);
       markLine(s, 'edgeThin', it.x, it.y, r, colour, ALPHA.tellEdge);
       break;
     case 'capsule':
       if (it.size2 > 0) {
         // A box: its rectangle, and in the tell a fill that grows from its back end to its far end.
+        if (counted && it.t > 0) squareLane(s, true, it, it.t, colour, grown);
         squareLane(s, washed, it, 1, colour, whole);
-        if (tell && it.t > 0) squareLane(s, false, it, it.t, colour, ALPHA.tellGrow);
+        if (tell && !counted && it.t > 0) squareLane(s, false, it, it.t, colour, ALPHA.tellGrow);
         break;
       }
+      if (counted) capsule(s, it.x, it.y, it.x + (it.x2 - it.x) * it.t, it.y + (it.y2 - it.y) * it.t, r, colour, grown, true);
       capsule(s, it.x, it.y, it.x2, it.y2, r, colour, whole, washed);
-      if (tell) capsule(s, it.x, it.y, it.x + (it.x2 - it.x) * it.t, it.y + (it.y2 - it.y) * it.t, r, colour, ALPHA.tellGrow);
+      if (tell && !counted) capsule(s, it.x, it.y, it.x + (it.x2 - it.x) * it.t, it.y + (it.y2 - it.y) * it.t, r, colour, ALPHA.tellGrow);
       break;
     case 'sector': {
       if (it.cut) {
@@ -707,12 +720,11 @@ function hazard(it: DrawItem, s: PartSink): void {
         break;
       }
       const inner = r > 0 ? it.size2 / r : 0;
+      // The fill grows from the inner edge to the outer.
+      const reach = it.size2 + (r - it.size2) * it.t;
+      if (counted && reach > 0) lay(s, true, 'sector', it.x, it.y, reach, reach, it.angle, colour, grown, it.arc, it.size2 / reach);
       lay(s, washed, 'sector', it.x, it.y, r, r, it.angle, colour, whole, it.arc, inner);
-      if (tell) {
-        // The fill grows from the inner edge to the outer.
-        const reach = it.size2 + (r - it.size2) * it.t;
-        if (reach > 0) s.add('sector', it.x, it.y, reach, reach, it.angle, colour, ALPHA.tellGrow, it.arc, it.size2 / reach);
-      }
+      if (tell && !counted && reach > 0) s.add('sector', it.x, it.y, reach, reach, it.angle, colour, ALPHA.tellGrow, it.arc, it.size2 / reach);
       break;
     }
     case 'ring': {
@@ -721,11 +733,10 @@ function hazard(it: DrawItem, s: PartSink): void {
         break;
       }
       const inner = r > 0 ? it.size2 / r : 0;
+      const reach = it.size2 + (r - it.size2) * it.t;
+      if (counted && reach > 0) lay(s, true, 'annulus', it.x, it.y, reach, reach, 0, colour, grown, it.size2 / reach);
       lay(s, washed, 'annulus', it.x, it.y, r, r, 0, colour, whole, inner);
-      if (tell) {
-        const reach = it.size2 + (r - it.size2) * it.t;
-        if (reach > 0) s.add('annulus', it.x, it.y, reach, reach, 0, colour, ALPHA.tellGrow, it.size2 / reach);
-      }
+      if (tell && !counted && reach > 0) s.add('annulus', it.x, it.y, reach, reach, 0, colour, ALPHA.tellGrow, it.size2 / reach);
       markLine(s, 'edgeThin', it.x, it.y, r, colour, ALPHA.tellEdge);
       break;
     }
@@ -739,16 +750,18 @@ function hazard(it: DrawItem, s: PartSink): void {
  * whole one would show the mark behind the wall.
  */
 function cutMark(it: DrawItem, s: PartSink, washed: boolean, colour: number, whole: number, tell: boolean): void {
+  const counted = tell && s.wash !== undefined;
+  const grown = whole + (1 - whole) * ALPHA.tellGrow;
   for (const p of it.cut!) {
     const r = Math.min(it.size, p.r);
     if (!(r > it.size2)) continue;
     const dir = (p.from + p.to) / 2;
     const half = (p.to - p.from) / 2;
+    const reach = Math.min(r, it.size2 + (it.size - it.size2) * it.t);
+    // The grown part first where the sink counts, the faint fill after it under the same number (hazard, above).
+    if (counted && reach > it.size2) lay(s, true, 'sector', it.x, it.y, reach, reach, dir, colour, grown, half, it.size2 / reach);
     lay(s, washed, 'sector', it.x, it.y, r, r, dir, colour, whole, half, it.size2 / r);
-    if (tell) {
-      const reach = Math.min(r, it.size2 + (it.size - it.size2) * it.t);
-      if (reach > it.size2) s.add('sector', it.x, it.y, reach, reach, dir, colour, ALPHA.tellGrow, half, it.size2 / reach);
-    }
+    if (tell && !counted && reach > it.size2) s.add('sector', it.x, it.y, reach, reach, dir, colour, ALPHA.tellGrow, half, it.size2 / reach);
   }
 }
 
@@ -1403,6 +1416,79 @@ export function painterOf(it: DrawItem): WorldPainter | null {
   return lookFor(it.kind, it.look, it.form);
 }
 
+/** A sink that lays the pictures of a walled map's edge thin in a box of the ground: one for each sink it lays into, made once. */
+interface BoxThinner { sink: PictureSink; box: readonly number[] }
+const boxThinners = new WeakMap<PictureSink, BoxThinner>();
+
+/**
+ * The sink `s` for an item of a walled map's edge that carries a box to be drawn thin in (kinds.ts,
+ * DrawItem.thinIn; the mapper's row O2577: the iron of the upper gate under the run's clock). A picture that
+ * stands is laid in pieces by the sink's `part`:
+ *  - in the box, at the share a solid is seen through (kinds.ts, solidSeenThroughShare: one share for a
+ *    solid that gives way to a body and for one that gives way to the clock);
+ *  - about the box, FOOT_RAMP_STEPS frames, each a step wider on every side, from that share up to whole
+ *    (give-way.ts, rampUnder), so that no hard box stands in the wall (game-plan/SCREENS-run.md l.111, the
+ *    clock has "no box"); a step is THIN_STEP_OF_HEIGHT of the box's height;
+ *  - away from those, whole.
+ * Laid whole, as it came: a picture whose frame says it lies flat (src/contracts/world.ts, FrameStand.lies),
+ * one that does not reach the box and its frames, one that is turned (the box is of the ground, a piece of
+ * the picture's own frame), and every picture of a sink that cannot cut. A shape is not cut.
+ * PICK (the row names no look): every picture of the item that does not say it lies flat. To undo: the
+ * pictures that say they stand alone.
+ */
+function thinInBox(s: PictureSink, box: readonly number[]): PictureSink {
+  let t = boxThinners.get(s);
+  if (!t) {
+    const made: BoxThinner = { sink: s, box };
+    const sink = Object.create(s) as { picture: PictureSink['picture'] };
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
+      const [x0, y0, x1, y1] = made.box as [number, number, number, number];
+      const step = (y1 - y0) * THIN_STEP_OF_HEIGHT;
+      const reach = step * FOOT_RAMP_STEPS;
+      // The picture's own box on the ground: its anchor's share of its size from its place (the middle where none is handed).
+      const w = Math.abs(sx);
+      const h = Math.abs(sy);
+      const left = x - w * (sx < 0 ? 1 - (ax ?? 0.5) : ax ?? 0.5);
+      const top = y - h * (sy < 0 ? 1 - (ay ?? 0.5) : ay ?? 0.5);
+      const away = left >= x1 + reach || left + w <= x0 - reach || top >= y1 + reach || top + h <= y0 - reach;
+      if (!s.part || rot !== 0 || away || !(step > 0) || frameInfo(frame)?.lies === 'flat') {
+        s.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
+        return;
+      }
+      const lay = add === true;
+      const thin = solidSeenThroughShare();
+      // The box itself.
+      s.part(frame, x, y, sx, sy, rot, tint, alpha * thin, ax, ay, lay, x0, y0, x1, y1, cutFoot);
+      // The frames about it, from the box out: over, under, left, right of the frame before.
+      for (let i = 1; i <= FOOT_RAMP_STEPS; i++) {
+        const k = alpha * rampUnder(thin, FOOT_RAMP_STEPS + 1 - i);
+        const in0 = (i - 1) * step;
+        const out = i * step;
+        s.part(frame, x, y, sx, sy, rot, tint, k, ax, ay, lay, x0 - out, y0 - out, x1 + out, y0 - in0, cutFoot);
+        s.part(frame, x, y, sx, sy, rot, tint, k, ax, ay, lay, x0 - out, y1 + in0, x1 + out, y1 + out, cutFoot);
+        s.part(frame, x, y, sx, sy, rot, tint, k, ax, ay, lay, x0 - out, y0 - in0, x0 - in0, y1 + in0, cutFoot);
+        s.part(frame, x, y, sx, sy, rot, tint, k, ax, ay, lay, x1 + in0, y0 - in0, x1 + out, y1 + in0, cutFoot);
+      }
+      // The rest, whole: over, under, left, right of the last frame.
+      s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, -Infinity, -Infinity, Infinity, y0 - reach, cutFoot);
+      s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, -Infinity, y1 + reach, Infinity, Infinity, cutFoot);
+      s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, -Infinity, y0 - reach, x0 - reach, y1 + reach, cutFoot);
+      s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, x1 + reach, y0 - reach, Infinity, y1 + reach, cutFoot);
+    };
+    made.sink = sink as PictureSink;
+    boxThinners.set(s, made);
+    t = made;
+  }
+  t.box = box;
+  return t.sink;
+}
+/**
+ * How wide one step of the ramp about a box the edge is drawn thin in is, as a share of the box's height:
+ * the three together reach three eighths of the box's height past each side. The scene's own drawing
+ * fineness, no number of the game.
+ */
+const THIN_STEP_OF_HEIGHT = 1 / 8;
+
 /** A sink that lays a standing solid's pictures cut by what the solid gives way to: one for each sink it lays into, made once. */
 interface Cutter { sink: PictureSink; give: GiveWay; part: GivePart; seen: number }
 const cutters = new WeakMap<PictureSink, Cutter>();
@@ -1473,7 +1559,8 @@ function layCut(s: PictureSink, g: GiveWay, part: GivePart, frame: string, x: nu
 }
 
 /**
- * The sink `s` for a standing solid that gives way: the picture that stands, the last its painter lays
+ * The sink `s` for a standing solid that gives way: the picture that stands, every one whose frame says it
+ * stands (src/contracts/world.ts, FrameStand.lies) and, of those that say nothing, the last its painter lays
  * (GiveWay.pictures; measure.ts, turnedBoxOf), or every picture of a solid all of whose pictures stand
  * (GiveWay.flat: a raised row), is cut by `g` (layCut), and nothing else of it is changed (the
  * moment, the sizes and the settings are read through to `s`). What lies on the ground under it, the shapes
@@ -1494,7 +1581,10 @@ function cutBy(s: PictureSink, g: GiveWay, part: GivePart): PictureSink {
     // and with every piece of it: a picture that sinks (the floors' pike row) sinks where it gives way too.
     sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
       made.seen++;
-      if (made.seen > made.give.flat) layCut(s, made.give, made.part, frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
+      // Which picture stands: the frame's own word (FrameStand.lies), and by the count where it says nothing
+      // (measure.ts, turnedBoxOf, reads the same).
+      const lies = frameInfo(frame)?.lies;
+      if (lies === 'stands' || (lies === undefined && made.seen > made.give.flat)) layCut(s, made.give, made.part, frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
       else if (made.part !== 'over') s.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
     };
     made.sink = sink as PictureSink;
@@ -1650,10 +1740,11 @@ function paleBy(s: PictureSink, strength: number): PictureSink {
  * `painting` is told when a painter begins and ends, so the view knows which parts are no stand-in. Gives
  * true where a painter laid it.
  */
-export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) => void): boolean {
+export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) => void, standIn = false): boolean {
   const row = DRAW_TABLE[it.kind];
   if (!row) throw new Error(`The scene's draw table has no row for the kind "${String(it.kind)}": its rows are ${ITEM_KINDS.join(', ')}`);
-  const painter = lookFor(it.kind, it.look, it.form);
+  // `standIn`: the thing's row whatever painter stands for it (view.ts, the view `light`: a shape in the light's tint).
+  const painter = standIn ? undefined : lookFor(it.kind, it.look, it.form);
   // A body that left through a gate (kinds.ts, DrawItem.thins; O1082): all that is laid for it thins.
   if (it.thins !== undefined) s = thinBy(s, 1 - it.thins);
   // A body the field's clearing took (kinds.ts, DrawItem.ash): all that is laid for it crumples, thins and greys.
@@ -1674,6 +1765,8 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
   }
   // A solid that gives way (kinds.ts, DrawItem.gives): its pictures are cut by what it keeps for that.
   if (it.gives !== undefined) s = cutBy(s, it.gives, it.givePart ?? 'under');
+  // The edge of a walled map under a box the app names (kinds.ts, DrawItem.thinIn): its pictures are laid thin in it.
+  if (it.thinIn !== undefined) s = thinInBox(s, it.thinIn);
   if (painting) painting(true);
   try {
     painter(asWorldItem(it), asWorldSink(s));

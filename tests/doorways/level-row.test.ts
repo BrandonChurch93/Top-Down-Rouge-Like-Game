@@ -172,6 +172,51 @@ describe('a land\'s row in the ledger\'s peak is its heaviest level', () => {
     expect(changeFaults({ from, to: { ...to, landBytes: 0 }, samples: kept, peakBytes: 520, grainBytes: 0 })[0]).toMatch(/holds nothing of its land/);
   }, READ_MS);
 
+  it('the land\'s own sheets read at EVERY texture made judge the clause itself: a screen that makes its own things before it gives back the ride\'s, inside one picture, is no second list; a list held twice between two pictures is a fault though the whole peak hides it', () => {
+    // The trial of T64 (Dec 10, 2026, the landing builder's red of the played step, read by a probe that wrote a
+    // line at every texture made or given back): the lord's Victory gives back the ride's lettering INSIDE its
+    // first picture and makes its own before that, so the page's whole peak stood over every picture, by its
+    // own lettering alone; of the land's sheets not one was made. The inference from the whole peak (the clause
+    // as it stood) called that "more than one level's list held between two pictures". What the ruling of
+    // Dec 5, 2026, 9:17 AM MT asks ("if the game holds two levels lists for even one step") is read straight:
+    // the played check hands in `landPeakBytes` and `landLeastBytes`, the most and the least the land's own
+    // sheets weighed at any texture made through the change (tests/doorways/level-change.mjs), and where
+    // (`landPeakAt`). With them the whole peak is told and judges nothing here.
+    const from = { level: `${first}.1`, heldBytes: 500, landBytes: 200 };
+    const to = { level: `${first}.1`, heldBytes: 480, landBytes: 200 };
+    // Victory makes 30 of its own, then gives back 90 of the ride's, in one picture: the picture shows 440, the peak 530.
+    const swap = [{ at: 'victory', heldBytes: 440, landBytes: 200 }, { at: 'loadout', heldBytes: 150, landBytes: 0 }, { at: 'ride', heldBytes: 480, landBytes: 200 }];
+    const whole = changeFaults({ from, to, samples: swap, peakBytes: 530, grainBytes: 0 });
+    expect(whole).toHaveLength(1);
+    expect(whole[0]).toMatch(/the page's peak through the change, 530 bytes, passes the most held beside the land/);
+    // ONE END: read at every texture made, the land never weighed more than its list: no fault; the 30 stay told.
+    expect(changeFaults({ from, to, samples: swap, peakBytes: 530, grainBytes: 0, landPeakBytes: 200, landLeastBytes: 0, landPeakAt: 'the ride left' })).toEqual([]);
+    expect(changeTold({ from, to, samples: swap, peakBytes: 530 }).betweenBytes).toBe(30);
+    // THE OTHER END: a loader that loads the list again before it lets the first go, between two pictures. The
+    // pictures show one list each; the reading at every texture made shows two.
+    const twice = changeFaults({ from, to, samples: swap, peakBytes: 550, grainBytes: 0, landPeakBytes: 400, landLeastBytes: 0, landPeakAt: 'loadout' });
+    expect(twice).toHaveLength(1);
+    expect(twice[0]).toMatch(new RegExp(`^from ${first}\\.1 to ${first}\\.1: between two pictures \\(after loadout\\) the land's own sheets held 400 bytes, more than the heavier of the two levels' \\(200\\): the lists of both levels were held at once`));
+    // ... and it is a fault where the whole peak hides it: lists so light that the peak could not tell a second
+    // one (70 and 60 against 140 that comes and goes beside the land) are judged now, both ways.
+    const light = { from: { ...from, heldBytes: 370, landBytes: 70 }, to: { ...to, level: `${first}.2`, heldBytes: 360, landBytes: 60 }, samples: [{ at: 'victory', heldBytes: 390, landBytes: 70 }, { at: 'loadout', heldBytes: 250, landBytes: 0 }, { at: 'ride', heldBytes: 360, landBytes: 60 }], peakBytes: 390, grainBytes: 0 };
+    expect(changeFaults(light)[0]).toMatch(/cannot tell a second list/);
+    expect(changeFaults({ ...light, landPeakBytes: 70, landLeastBytes: 0, landPeakAt: 'the ride left' })).toEqual([]);
+    const hidden = changeFaults({ ...light, landPeakBytes: 130, landLeastBytes: 0, landPeakAt: 'loadout' });
+    expect(hidden).toHaveLength(1);
+    expect(hidden[0]).toMatch(/between two pictures \(after loadout\) the land's own sheets held 130 bytes, more than the heavier of the two levels' \(70\)/);
+    // Two lists AT a picture are the picture's fault, said once (the reading between says nothing more than it).
+    const seen = [swap[0]!, { at: 'loadout', heldBytes: 550, landBytes: 400 }, swap[2]!];
+    const at = changeFaults({ from, to, samples: seen, peakBytes: 550, grainBytes: 0, landPeakBytes: 400, landLeastBytes: 200, landPeakAt: 'victory' });
+    expect(at).toHaveLength(1);
+    expect(at[0]).toMatch(/at loadout the land's own sheets hold 400 bytes/);
+    // WHAT IS NOT READ IS NO PASS: a reading that saw less of the land than a picture shows, or never saw it as
+    // low as a picture shows, read nothing (it stood beside the page's count and not on it): by name.
+    expect(changeFaults({ from, to, samples: swap, peakBytes: 530, grainBytes: 0, landPeakBytes: 150, landLeastBytes: 0, landPeakAt: 'the ride left' })[0]).toMatch(/the reading at every texture made saw at the most 150 bytes of the land's own sheets, less than a picture shows \(200\): nothing is judged/);
+    expect(changeFaults({ from, to, samples: swap, peakBytes: 530, grainBytes: 0, landPeakBytes: 200, landLeastBytes: 200, landPeakAt: 'the ride left' })[0]).toMatch(/the reading at every texture made saw at the least 200 bytes of the land's own sheets, more than a picture shows \(0\): nothing is judged/);
+    expect(changeFaults({ from, to, samples: swap, peakBytes: 530, grainBytes: 0, landPeakBytes: Number.NaN, landLeastBytes: 0, landPeakAt: 'the ride left' })[0]).toMatch(/nothing is judged/);
+  }, READ_MS);
+
   it('the tree: where the table stands, each land it names is counted by its heaviest level, read here by name, and the ledger says so', () => {
     const m = measure();
     if (!existsSync(join(root, LEVELS))) { expect(m.levels).toBeNull(); return; }

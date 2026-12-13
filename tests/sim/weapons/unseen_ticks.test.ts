@@ -115,6 +115,16 @@ interface Ridden {
   unseen: { from: number; to: number }[];
   /** The tick the killing status was laid at (-1: none). */
   killLaid: number;
+  /**
+   * What each step that told a boss killed laid on the ground: the gems that lay after the step and not
+   * before it, and the experience that lay after it less before it, with the gems the step told collected
+   * (row O2979, changed here by the bosses' builder with the cure and the weapons' builder's yes of Dec 11,
+   * 2026: a middle boss's payment is a shower of gems that fly, BALANCE.md l.369, and the fight credits
+   * nothing of its own on the kill's step).
+   */
+  showers: { gems: number; sum: number }[];
+  /** The most experience any step after the first kill of a boss, and that told no body killed, laid on the ground (nothing: no gem of the payment is laid late). */
+  laidLate: number;
   events: SimEvent[];
   threw: string | null;
 }
@@ -134,7 +144,8 @@ function ride(where: Where, dot: Dot, until: (r: Ridden, tick: number) => boolea
   const bed = new EveryTickRider(SEED);
   const slot: Slot = { item: dot.weapon, rank: checkRows(dot.weapon)[0]!.rank, form: 'base', since: state.clock.tick, own: {} };
   const life = ticksOf(dot.seconds);
-  const out: Ridden = { where, dot, body: -1, steps: [], due: [], unseen: [], killLaid: -1, events: [], threw: null };
+  const out: Ridden = { where, dot, body: -1, steps: [], due: [], unseen: [], killLaid: -1, showers: [], laidLate: 0, events: [], threw: null };
+  const onGround = (): number => state.field.gems.reduce((sum, g) => sum + g.xp, 0);
   const bodyNow = (): Enemy | undefined => {
     const fight = state.boss;
     return fight !== null && fight.fight === where.fight && fight.stage === 'fight' ? state.enemies.find((e) => e.id === fight.enemyId && !e.gone) : undefined;
@@ -170,8 +181,15 @@ function ride(where: Where, dot: Dot, until: (r: Ridden, tick: number) => boolea
       const tick = state.clock.tick;
       const hpBefore = b?.hp ?? 0;
       const seenBefore = b?.targetable ?? false;
+      const lay = onGround();
+      const lain = new Set(state.field.gems.map((g) => g.id));
       const events = sim.step(inputs).events;
       for (const e of events) out.events.push(e);
+      // The contract (events.ts, pickupCollected): `size` is a gem's tier and is absent on a thing that is no gem.
+      const laidNow = events.reduce((sum, e) => sum + (e.type === 'pickupCollected' && e.size !== undefined ? e.amount : 0), onGround() - lay);
+      if (events.some((e) => e.type === 'bossKilled')) out.showers.push({ gems: state.field.gems.filter((g) => !lain.has(g.id)).length, sum: laidNow });
+      // A body the standing status kills later lays its own gem: such a step is no step of the payment.
+      else if (out.showers.length > 0 && !events.some((e) => e.type === 'enemyKilled')) out.laidLate = Math.max(out.laidLate, laidNow);
       if (b === undefined || state.clock.tick === tick) {
         if (until(out, state.clock.tick)) break;
         continue;
@@ -206,12 +224,18 @@ function stretchWithATick(r: Ridden): { from: number; to: number } | undefined {
 
 const eventsOf = (r: Ridden, type: SimEvent['type']) => r.events.filter((e) => e.type === type);
 
-/** What a boss's death paid in a ride, by the events: the kill, the fight's end, the experience and the chest, each as often as it was told. */
-function paid(r: Ridden): { deaths: number; ends: number; xp: number[]; chests: number } {
+/**
+ * What a boss's death paid in a ride: the kill, the fight's end and the chest by the events, each as often as
+ * it was told; the experience credited by the fight itself (`xp`: none for a middle boss since row O2979) and
+ * the shower of gems its death laid on the ground (`showers`).
+ */
+function paid(r: Ridden): { deaths: number; ends: number; xp: number[]; showers: number; chests: number } {
+  // "Once": no credit of source 'boss' on any step of the ride (`xp` holds every one told), and no gem laid late.
   return {
     deaths: eventsOf(r, 'enemyKilled').filter((e) => e.type === 'enemyKilled' && e.id === r.body).length,
     ends: eventsOf(r, 'bossKilled').length,
     xp: r.events.flatMap((e) => (e.type === 'xpGained' && e.source === BOSS ? [e.amount] : [])),
+    showers: r.showers.length,
     chests: r.events.filter((e) => e.type === 'chestDropped' && e.source === BOSS).length,
   };
 }
@@ -291,8 +315,17 @@ describe('a tick of a Bleed or a Burn on a boss that is out of sight (BUILD-57 p
       const seen = ride(s.where(), BLEED, (_x, tick) => tick >= end, first);
       expect(seen.threw).toBeNull();
       expect(eventsOf(seen, 'bossKilled')).toEqual([expect.objectContaining({ tick: first + every })]);
-      expect(paid(seen)).toEqual({ deaths: 1, ends: 1, xp: [expect.any(Number)], chests: 1 });
+      // Row O2979: a middle boss pays as one shower of gems laid on the kill's step. ONCE: the fight credits
+      // nothing of source 'boss' on any step (a return of the old payment beside the gems reads here), and
+      // no step after the kill lays experience. ALIKE: the two deaths lay as many gems, of one sum.
+      expect(paid(seen)).toEqual({ deaths: 1, ends: 1, xp: [], showers: 1, chests: 1 });
       expect(paid(r)).toEqual(paid(seen));
+      expect(seen.showers[0]!.gems).toBeGreaterThan(0);
+      expect(seen.showers[0]!.sum).toBeGreaterThan(0);
+      expect(r.showers[0]!.gems).toBe(seen.showers[0]!.gems);
+      expect(r.showers[0]!.sum).toBeCloseTo(seen.showers[0]!.sum);
+      expect(seen.laidLate).toBeCloseTo(0);
+      expect(r.laidLate).toBeCloseTo(0);
     });
   }
 });

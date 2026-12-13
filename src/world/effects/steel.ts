@@ -152,6 +152,16 @@ export const LOOK = {
   throwBy: 1,
   /** The spray's foot is carried the same way by this much. */
   sprayThrow: 0.2,
+  /**
+   * THE SPRAY FALLS (Dec 10, 2026; tests/world/effects/spray-fall.test.ts, red first). The burst outlives the body
+   * (the plan's Steel fade, game-plan/ENEMIES-behaviours.md l.63), and the specks that stood where the death's end
+   * left them read as crumbs, tufts or flies hung in the air over bare ground. Once the spray has flown apart
+   * (`sprayParts` of the death) its drops come down, slow at first and faster to the end (`fallen`), and by the end
+   * of the burst's WHOLE life its foot stands this many body radii lower: from the chest (`sprayLift`) past the
+   * body's place on the ground, whichever way the blow threw it (`sprayThrow`). The whole spray of FX4-3 moment 1
+   * stands at the chest as approved. Straight down: no piece is moved across, turned or stretched by the fall.
+   */
+  sprayFall: 3,
   /** A hit's embers are thrown the blow's way by this share of a painted body radius. */
   hitThrow: 1,
   /** The share of a turn the splinters turn while they fly. */
@@ -177,6 +187,12 @@ const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
 /** Fast at first, slow at the end: a thing thrown. */
 const thrown = (t: number): number => 1 - (1 - t) * (1 - t);
 const mix = (pair: readonly [number, number], t: number): number => pair[0] + (pair[1] - pair[0]) * t;
+/** Slow at first, fast at the end: a thing that falls. The share fallen at `t` of a fall that begins at `from` and ends at 1. */
+const fallen = (t: number, from: number): number => {
+  if (!(t > from) || !(from < 1)) return 0;
+  const u = clamp01((t - from) / (1 - from));
+  return u * u;
+};
 /** The way of the blow as a unit step on the screen (x to the right, y down); no way where the item names none. */
 function wayOf(item: WorldItem): readonly [number, number] {
   const a = item.angle;
@@ -372,7 +388,10 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
     // 3. the spray from the chest, up and to the side the blow went: whole, then flown apart, then gone. Blood
     //    off, or a body of stone: dark grit and embers carry the same signal in the same place
     //    (GAME-PLAN-settings.md l.33).
-    const sy = item.y - r * LOOK.sprayLift;
+    //    Once flown apart it falls (LOOK.sprayFall): by the burst's whole life, so it is still coming down when the
+    //    body under it is gone. The flash and the embers do not fall: they stand and fly from the chest as they did.
+    const chest = item.y - r * LOOK.sprayLift;
+    const sy = chest + r * LOOK.sprayFall * fallen(life, LOOK.sprayParts * share);
     const px = item.x + ux * r * LOOK.sprayThrow * fly, py = sy + uy * r * LOOK.sprayThrow * fly;
     const grow = k * mix(LOOK.sprayGrow, fly);
     // a mirrored piece flies to the upper left, so "toward straight up" turns the other way; a blow up the
@@ -393,7 +412,7 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
         put(sink, book, 'blood-2', px, py, grow, left, rot, (1 - whole) * sprayFade, false);
       } else {
         put(sink, book, 'grit', px, py, grow, left, rot, sprayFade, false);
-        debris(sink, book, 'embers', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness);
+        debris(sink, book, 'embers', item.x + tx, chest + ty, k * mix(LOOK.farGrow, fly), left, lean, fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness);
       }
     }
 
@@ -402,8 +421,8 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
     //    its embers stand in the spray's place the flash's own embers are not laid over them.
     if (!lit) return;
     const flash = 1 - clamp01(t / LOOK.flashEnds);
-    heart(sink, book, 'spark-1', item.x, sy, k * mix(LOOK.flashGrow, clamp01(t / LOOK.flashEnds)), left, lean, flash * LOOK.flashAlpha * brightness);
-    if ((blood || long) && kept(item.id, 7, set.dust)) debris(sink, book, 'spark-3', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, (1 - flash) * fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness);
+    heart(sink, book, 'spark-1', item.x, chest, k * mix(LOOK.flashGrow, clamp01(t / LOOK.flashEnds)), left, lean, flash * LOOK.flashAlpha * brightness);
+    if ((blood || long) && kept(item.id, 7, set.dust)) debris(sink, book, 'spark-3', item.x + tx, chest + ty, k * mix(LOOK.farGrow, fly), left, lean, (1 - flash) * fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness);
   };
 }
 
@@ -412,11 +431,15 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
 // l.27; the giants' painter plays the keys and calls this after the last one): several spurts of the regular
 // size over the lying body, one after another, a puff of dust under each, and no piece drawn larger than the
 // pack holds pixels for (the spray of FX4-3 is the same size on every body).
+// THE DUST LIES LOW AND LATE, THE BLOOD READS FIRST (PICKS of Dec 10, 2026, on the giants painter's fault: "over a big body the dust reads before the
+// blood does, and by the middle of the fade the dust hides most of the wreck"; the card's order of words, l.27 above: the spray, then "dust that fades";
+// the sheet of offers and the measures: assets-src/fx-steel/RECIPE.md, "The big body's dust"). The puffs were as large as the pack holds, a seventh of the
+// radius under the body's middle, as thick as a regular death's and there from the spurt's first moment: a pale cloud over the whole wreck.
 export const BIG = {
   /** This many spurts for each painted body radius of the big body's radius, between these two. */
-  each: 1.35,
+  each: 2,
   fewest: 2,
-  most: 5,
+  most: 6,
   /** The spurts rise within this share of the body's radius to either side of the place given: a lying body is wider than its circle. */
   spread: 1.1,
   /** The last spurt begins at this share of the spray's life; each lasts to the end. */
@@ -424,13 +447,20 @@ export const BIG = {
   /** A spurt's foot above the place, in body radii, from and to: the body lies. */
   lift: [0.1, 0.45],
   /** A spurt beside the regular death's spray. */
-  spurt: 0.9,
-  /** A puff of dust under each spurt, beside the largest the piece is packed for; its foot this share of the body's radius under the place. */
-  puff: 1,
-  puffDrop: 0.15,
+  spurt: 1.1,
+  /** A puff of dust under each spurt, beside the largest the piece is packed for; its middle this share of the body's radius under the place: at the body's foot. */
+  puff: 0.6,
+  puffDrop: 0.6,
   /** A spurt leans within this share of a turn to either side of its line: a lying body's spurts stand every way. */
   lean: 0.11,
+  /** A puff begins this share of its spurt's own life after the spurt, comes in from nothing over this share of its own life, and is this thin beside the regular death's dust. */
+  puffAfter: 0.35,
+  puffRise: 0.25,
+  puffAlpha: 0.8,
 } as const;
+
+/** The words of a big body's spray: BIG's own, each a number or a pair of them. A sheet's offer lays the game's painter under other words (dev); the game lays it under BIG. */
+export type BigWords = { readonly [K in keyof typeof BIG]: (typeof BIG)[K] extends readonly unknown[] ? readonly [number, number] : number };
 
 /**
  * The spray at the end of a big body's death. The caller (the big bodies' painter) gives the body's own item
@@ -441,6 +471,11 @@ export const BIG = {
  * spray's place.
  */
 export function bigDeathSpray(book: FrameBook, settings: SettingsOf, unitL: number, upToL: number, dry?: ReadonlySet<string>): WorldPainter {
+  return bigDeathSprayWith(BIG, book, settings, unitL, upToL, dry);
+}
+
+/** bigDeathSpray under the words given: the game's own painter at BIG (tests/world/effects/big-spray.test.ts holds the two equal there). */
+export function bigDeathSprayWith(BIG: BigWords, book: FrameBook, settings: SettingsOf, unitL: number, upToL: number, dry?: ReadonlySet<string>): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(unitL > 0) || !(upToL > 0)) return;
     const t = clamp01(item.t);
@@ -454,11 +489,13 @@ export function bigDeathSpray(book: FrameBook, settings: SettingsOf, unitL: numb
     // the dust of the crumbling body first, under every spurt: a puff where each rises, none stretched past
     // what the pack holds, thinning to nothing
     for (let i = 0; i < n; i++) {
-      const start = (i / (n - 1)) * BIG.stagger;
-      if (t < start || !kept(item.id, 50 + i, set.dust)) continue;
+      const spurtFrom = (i / (n - 1)) * BIG.stagger;
+      const start = spurtFrom + (1 - spurtFrom) * BIG.puffAfter;
+      if (t < start || !(start < 1) || !kept(item.id, 50 + i, set.dust)) continue;
       const own = (t - start) / (1 - start);
+      const rise = BIG.puffRise > 0 ? clamp01(own / BIG.puffRise) : 1;
       const dx = (shareOf(item.id, 20 + i) * 2 - 1) * item.size * BIG.spread;
-      put(sink, book, 'dust-2', item.x + side * dx, item.y + item.size * BIG.puffDrop, puff * mix(LOOK.dustGrow, thrown(own)), (i % 2 === 1) !== (side === -1), 0, fadeAfter(own, LOOK.fadeFrom) * LOOK.dustAlpha, false);
+      put(sink, book, 'dust-2', item.x + side * dx, item.y + item.size * BIG.puffDrop, puff * mix(LOOK.dustGrow, thrown(own)), (i % 2 === 1) !== (side === -1), 0, rise * fadeAfter(own, LOOK.fadeFrom) * LOOK.dustAlpha * BIG.puffAlpha, false);
     }
     for (let i = 0; i < n; i++) {
       const start = (i / (n - 1)) * BIG.stagger;
@@ -466,7 +503,10 @@ export function bigDeathSpray(book: FrameBook, settings: SettingsOf, unitL: numb
       const own = (t - start) / (1 - start);
       const fly = thrown(own);
       const dx = (shareOf(item.id, 20 + i) * 2 - 1) * item.size * BIG.spread;
-      const y = item.y - item.size * mix(BIG.lift, shareOf(item.id, 30 + i));
+      // it rises within the body and, once flown apart, falls to the body's foot, where its dust lies: none hangs
+      // over the wreck as it pales (tests/world/effects/spray-fall.test.ts)
+      const rose = item.y - item.size * mix(BIG.lift, shareOf(item.id, 30 + i));
+      const y = rose + (item.y + item.size * BIG.puffDrop - rose) * fallen(own, LOOK.sprayParts);
       // the spurts lean to either side by turns, as painted (upper right) and mirrored
       const left = i % 2 === 1;
       const up = LOOK.sprayUp * TURN;
@@ -474,10 +514,13 @@ export function bigDeathSpray(book: FrameBook, settings: SettingsOf, unitL: numb
       const rot = ((left ? up : -up) + lean) * side;
       const mirror = left !== (side === -1);
       const grow = BIG.spurt * mix(LOOK.sprayGrow, fly);
-      const fade = fadeAfter(own, LOOK.fadeFrom);
+      // every spurt thins with the WHOLE spray, not by its own life: the last begins at BIG.stagger and was whole
+      // and dark over a wreck that had nearly paled away (tests/world/effects/spray-fall.test.ts). The first
+      // spurt's own life is the spray's: it thins as it did.
+      const fade = fadeAfter(t, LOOK.fadeFrom);
       if (blood) {
         const whole = 1 - clamp01((own - LOOK.sprayParts * 0.5) / (LOOK.sprayParts * 0.5));
-        put(sink, book, 'blood-1', item.x + side * dx, y, grow, mirror, rot, whole, false);
+        put(sink, book, 'blood-1', item.x + side * dx, y, grow, mirror, rot, whole * fade, false);
         put(sink, book, 'blood-2', item.x + side * dx, y, grow, mirror, rot, (1 - whole) * fade, false);
       } else {
         put(sink, book, 'grit', item.x + side * dx, y, grow, mirror, rot, fade, false);

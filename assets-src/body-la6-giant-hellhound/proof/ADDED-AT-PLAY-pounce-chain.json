@@ -1,0 +1,170 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Giant Hellhound the Pounce Chain at play tick by tick, the field at 100 percent and his box at 300 percent of the wide window, keys of the branch on main 988badfc - 2835x3018.jpg",
+ "bytes": 2039577,
+ "sha256": "5fc5d490cd5f6067f4bdbe1c3c1cd38e8b50fba03c6a298fffd55a1dd0689978",
+ "main": "988badfcc1f3260a6bc346f61221a67cef699955",
+ "tree": "TREE: 47881160070d4f6b0998dc8b64180a9d522a8a5e, no uncommitted file of src/ or assets-src/",
+ "replay": "out/work/giants/rides/la6-1-none-keeps-seed-20261202-wide.json",
+ "pack": "out/work/giants/la6/pack",
+ "moment": [
+  "tell",
+  "pounce",
+  "0"
+ ],
+ "nth": 0,
+ "eachPixelTimes": 3,
+ "closeCellPx": [
+  189,
+  125
+ ],
+ "fieldCellPx": [
+  567,
+  352
+ ],
+ "marginsL": {
+  "beside": 0.3,
+  "above": 0.2,
+  "below": 0.4
+ },
+ "stillsTheItemPaintsTheSame": 15,
+ "neighboursOnePicture": 0,
+ "movedInside": [],
+ "cells": [
+  {
+   "after": 6,
+   "step": 18737,
+   "tick": 18597,
+   "phase": "tell",
+   "attack": "pounce",
+   "key": "pounce-tell-1",
+   "sha256": "047346cc445432f4169831dfdff1d10bb181f9431bbda828d0e0976153965de8"
+  },
+  {
+   "after": 33,
+   "step": 18764,
+   "tick": 18624,
+   "phase": "tell",
+   "attack": "pounce",
+   "key": "pounce-tell-2",
+   "sha256": "c4609dc33f6c957b8c8211274ea1280fcbce585208159661432ea9ffd4dbbaf0"
+  },
+  {
+   "after": 59,
+   "step": 18790,
+   "tick": 18650,
+   "phase": "tell",
+   "attack": "pounce",
+   "key": "pounce-tell-3",
+   "sha256": "3d979c12367f9b24cd4022ed62677aff3fe18febf980a670c2f879b41a5c3024"
+  },
+  {
+   "after": 69,
+   "step": 18800,
+   "tick": 18660,
+   "phase": "strike",
+   "attack": "pounce",
+   "key": "pounce-travel-1",
+   "sha256": "ca8fddefefa721c9c19553a54dc94f1e169a880232a63346d95ca7a0949e6ca2"
+  },
+  {
+   "after": 78,
+   "step": 18809,
+   "tick": 18669,
+   "phase": "strike",
+   "attack": "pounce",
+   "key": "pounce-strike-1",
+   "sha256": "a2a7dce496f2bd2c195f64200f9e8d52ee5da4dd8410a7e283291ddcf4958f7c"
+  },
+  {
+   "after": 88,
+   "step": 18819,
+   "tick": 18679,
+   "phase": "crouch",
+   "attack": "pounce",
+   "key": "pounce-crouch-1",
+   "sha256": "12734d66b47aa6a7921479903436aefe1ff148693d5ab100b17cbc23fd8a36b2"
+  },
+  {
+   "after": 96,
+   "step": 18827,
+   "tick": 18687,
+   "phase": "strike",
+   "attack": "pounce",
+   "key": "pounce-travel-1",
+   "sha256": "b3382ecb811adf56ff420d6b66b56cd831adc5e3d0e812327ba4158b8517b338"
+  },
+  {
+   "after": 105,
+   "step": 18836,
+   "tick": 18696,
+   "phase": "strike",
+   "attack": "pounce",
+   "key": "pounce-strike-1",
+   "sha256": "02199c4e4b83c2ac5a904d11d3ccba580eefa03c625ff595fda82dfac2c2fdd0"
+  },
+  {
+   "after": 115,
+   "step": 18846,
+   "tick": 18706,
+   "phase": "crouch",
+   "attack": "pounce",
+   "key": "pounce-crouch-1",
+   "sha256": "8336ec1037c117c7ac8ddcf2f342162c264bcb9bb7b172babf80db16c6c0beec"
+  },
+  {
+   "after": 123,
+   "step": 18854,
+   "tick": 18714,
+   "phase": "strike",
+   "attack": "pounce",
+   "key": "pounce-travel-1",
+   "sha256": "9f92525d218cbe12b45423c277b9751afbe0327686dca2be84c19adb66467983"
+  },
+  {
+   "after": 132,
+   "step": 18863,
+   "tick": 18723,
+   "phase": "strike",
+   "attack": "pounce",
+   "key": "pounce-strike-1",
+   "sha256": "540eaffb7ed0ea66dfe49d6c48a6c8cf14dbd47a647a5c2235ab604d0981668a"
+  },
+  {
+   "after": 148,
+   "step": 18879,
+   "tick": 18739,
+   "phase": "recovery",
+   "attack": "pounce",
+   "key": "pounce-recovery-1",
+   "sha256": "e4ff3d045fdc8c4de15cc6305d006eeab9abebcdbc6907e4f98d2954d69adecc"
+  },
+  {
+   "after": 168,
+   "step": 18899,
+   "tick": 18759,
+   "phase": "recovery",
+   "attack": "pounce",
+   "key": "pounce-recovery-2",
+   "sha256": "45d0a01a3b5f3d5e6730a638a568e5e1b784a77b0b7f6da91261ffb4fc636e4c"
+  },
+  {
+   "after": 188,
+   "step": 18919,
+   "tick": 18779,
+   "phase": "recovery",
+   "attack": "pounce",
+   "key": "pounce-recovery-3",
+   "sha256": "9bf4e5358f015968bba3f03181ce8c2ef5684cfa66f02bd5f0a66970ba5e6b5d"
+  },
+  {
+   "after": 228,
+   "step": 18959,
+   "tick": 18819,
+   "phase": "opening",
+   "attack": "pounce",
+   "key": "open-2",
+   "sha256": "543ad9b70310a23687add3e14a7a2963d5c6cfc58c2e8cca6b0ccaf5effe0dda"
+  }
+ ],
+ "factsSha256": "ee23540d0e2ad591c72fddd1eee4eda25b25fcb400a782980ac3c7ff5a651624"
+}

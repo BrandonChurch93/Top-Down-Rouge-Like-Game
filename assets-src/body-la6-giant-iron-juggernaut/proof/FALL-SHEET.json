@@ -1,0 +1,311 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Giant Iron Juggernaut his fall out of an opening tick by tick, as built and eased three ways by the dev page alone, keys of the branch on main 988badfc - 2662x4531.jpg",
+ "bytes": 2786297,
+ "sha256": "92bfcede77086c6034876df15123976a91124a5d25a86ce324567d40af13474e",
+ "main": "988badfcc1f3260a6bc346f61221a67cef699955",
+ "body": "Giant Iron Juggernaut",
+ "part": "body-la6-giant-iron-juggernaut",
+ "tree": "TREE: 05cd519665e2f38f50493a57317dd718ef50f5b6, no uncommitted file of src/ or assets-src/",
+ "ticks": 68,
+ "hitstop": 8,
+ "keyStands": 15,
+ "ease": 5,
+ "easeShare": 0.33,
+ "keys": [
+  "open-2",
+  "open-2",
+  "open-2",
+  "open-2",
+  "open-2",
+  "open-2",
+  "open-2",
+  "open-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-2",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3",
+  "death-3"
+ ],
+ "switches": [
+  8,
+  38
+ ],
+ "ground": "61514e",
+ "secondGround": "626e24",
+ "pxPerL": 64.91815476190476,
+ "tints": {
+  "death-2": "fff4e8",
+  "death-3": "fff9f9"
+ },
+ "warmIsRedOverBlueBy": 40,
+ "solidUnder": 0.05,
+ "pixelsMeasured": 5038,
+ "pixelsOfStep": 7332,
+ "measured": {
+  "built": [
+   {
+    "tick": 7,
+    "warmOf100": 44,
+    "groundOf100": 0,
+    "step": null
+   },
+   {
+    "tick": 8,
+    "warmOf100": 34,
+    "groundOf100": 0,
+    "step": 54.8
+   },
+   {
+    "tick": 9,
+    "warmOf100": 34,
+    "groundOf100": 0,
+    "step": 0.0
+   },
+   {
+    "tick": 10,
+    "warmOf100": 34,
+    "groundOf100": 0,
+    "step": 0.0
+   },
+   {
+    "tick": 11,
+    "warmOf100": 34,
+    "groundOf100": 0,
+    "step": 0.0
+   },
+   {
+    "tick": 12,
+    "warmOf100": 34,
+    "groundOf100": 0,
+    "step": 0.0
+   },
+   {
+    "tick": 13,
+    "warmOf100": 34,
+    "groundOf100": 0,
+    "step": 0.0
+   }
+  ],
+  "cross": [
+   {
+    "tick": 7,
+    "warmOf100": 44,
+    "groundOf100": 0,
+    "step": null
+   },
+   {
+    "tick": 8,
+    "warmOf100": 38,
+    "groundOf100": 13,
+    "step": 13.3
+   },
+   {
+    "tick": 9,
+    "warmOf100": 30,
+    "groundOf100": 21,
+    "step": 11.5
+   },
+   {
+    "tick": 10,
+    "warmOf100": 25,
+    "groundOf100": 24,
+    "step": 9.9
+   },
+   {
+    "tick": 11,
+    "warmOf100": 25,
+    "groundOf100": 21,
+    "step": 8.6
+   },
+   {
+    "tick": 12,
+    "warmOf100": 29,
+    "groundOf100": 13,
+    "step": 7.6
+   },
+   {
+    "tick": 13,
+    "warmOf100": 34,
+    "groundOf100": 0,
+    "step": 7.4
+   }
+  ],
+  "over": [
+   {
+    "tick": 7,
+    "warmOf100": 44,
+    "groundOf100": 0,
+    "step": null
+   },
+   {
+    "tick": 8,
+    "warmOf100": 43,
+    "groundOf100": 0,
+    "step": 8.0
+   },
+   {
+    "tick": 9,
+    "warmOf100": 42,
+    "groundOf100": 0,
+    "step": 8.1
+   },
+   {
+    "tick": 10,
+    "warmOf100": 40,
+    "groundOf100": 0,
+    "step": 7.8
+   },
+   {
+    "tick": 11,
+    "warmOf100": 37,
+    "groundOf100": 0,
+    "step": 7.9
+   },
+   {
+    "tick": 12,
+    "warmOf100": 35,
+    "groundOf100": 0,
+    "step": 7.6
+   },
+   {
+    "tick": 13,
+    "warmOf100": 34,
+    "groundOf100": 0,
+    "step": 15.7
+   }
+  ],
+  "tint": [
+   {
+    "tick": 7,
+    "warmOf100": 44,
+    "groundOf100": 0,
+    "step": null
+   },
+   {
+    "tick": 8,
+    "warmOf100": 40,
+    "groundOf100": 0,
+    "step": 54.8
+   },
+   {
+    "tick": 9,
+    "warmOf100": 38,
+    "groundOf100": 0,
+    "step": 0.7
+   },
+   {
+    "tick": 10,
+    "warmOf100": 37,
+    "groundOf100": 0,
+    "step": 0.7
+   },
+   {
+    "tick": 11,
+    "warmOf100": 36,
+    "groundOf100": 0,
+    "step": 0.5
+   },
+   {
+    "tick": 12,
+    "warmOf100": 35,
+    "groundOf100": 0,
+    "step": 0.7
+   },
+   {
+    "tick": 13,
+    "warmOf100": 34,
+    "groundOf100": 0,
+    "step": 0.7
+   }
+  ]
+ },
+ "strips": {
+  "built": {
+   "file": "fall-built-wide-1x.png",
+   "sha256": "bb968a2a9492bc53a4786fe97020e818694db4582b50fb97dd20cf26183341e7"
+  },
+  "built-through": {
+   "file": "fall-built-through-wide-1x.png",
+   "sha256": "2eb69c1020c2ed8b9a238963e65bb405d2de2878d7e1cb531d3367b5cd6dfed1"
+  },
+  "cross": {
+   "file": "fall-cross-wide-1x.png",
+   "sha256": "476aca0b365c10df3d4c125f32a2d116e5ddf44b122447ccbbaae035589a26f3"
+  },
+  "cross-through": {
+   "file": "fall-cross-through-wide-1x.png",
+   "sha256": "e55d954fd3c5a9a693b87fe8477372da59cf7a94acdab64e29e1c1edbfd48078"
+  },
+  "over": {
+   "file": "fall-over-wide-1x.png",
+   "sha256": "8fe58c5345102539cb04f3fded8858fe54d91182555c1610ede12d3fc633111f"
+  },
+  "over-through": {
+   "file": "fall-over-through-wide-1x.png",
+   "sha256": "d16bbdb0497f0b0324f5f240b16582915b0c42e5c654b80e4063c56e76df4379"
+  },
+  "tint": {
+   "file": "fall-tint-wide-1x.png",
+   "sha256": "cacf4a02cf6a883b5eeec87bf7d12e8c12481044ddf9ae6764cc0218968b1c33"
+  },
+  "tint-through": {
+   "file": "fall-tint-through-wide-1x.png",
+   "sha256": "b31f02d7cbb6ad9cda9c6f203596f6245ec8417a4f2b882fa055f65289e145af"
+  }
+ }
+}

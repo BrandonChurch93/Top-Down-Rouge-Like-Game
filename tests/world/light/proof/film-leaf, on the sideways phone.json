@@ -1,0 +1,899 @@
+{
+ "made": "python3 tests/world/light/dev/film-leaf.py out/work/light/film-sideways --see tests/world/light/dev/film-seen-sideways.txt --films --of on the sideways phone",
+ "film": "node tests/world/light/dev/light-film.mjs --ride judged/la1-1-none-seed-20261202-phone-sideways.json --from 30000 --steps 180 --window phoneSideways --ways today,plain,eased --out out/work/light/film-sideways",
+ "ride": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+ "steps": [
+  30000,
+  30179
+ ],
+ "window": [
+  2556,
+  1179
+ ],
+ "drawing": "software (SwiftShader)",
+ "box": [
+  918,
+  229,
+  720,
+  720
+ ],
+ "blockPx": 60,
+ "measures": {
+  "today": {
+   "framesWithABlockMovingATenthInOneStep": 56,
+   "largestSuchAreaPx": 39600,
+   "framesWithSuchAreaOverTheGuides": 10,
+   "largestOneStepMoveOfTheBoxMean": 0.0174,
+   "flashesInAnyOneSecond": {
+    "mostOfABlock": 4,
+    "pxOfBlocksWithThreeOrMore": 25200,
+    "pxOfBlocksWithMoreThanThree": 10800
+   }
+  },
+  "plain": {
+   "framesWithABlockMovingATenthInOneStep": 52,
+   "largestSuchAreaPx": 79200,
+   "framesWithSuchAreaOverTheGuides": 12,
+   "largestOneStepMoveOfTheBoxMean": 0.0319,
+   "flashesInAnyOneSecond": {
+    "mostOfABlock": 4,
+    "pxOfBlocksWithThreeOrMore": 32400,
+    "pxOfBlocksWithMoreThanThree": 10800
+   },
+   "whatTheLightAddsToTheBoxMean": {
+    "least": 0.0421,
+    "most": 0.0864,
+    "mean": 0.06,
+    "largestOneStepMove": 0.0224,
+    "stepsMovingOverAThirdOfItsMost": 0
+   }
+  },
+  "eased": {
+   "framesWithABlockMovingATenthInOneStep": 50,
+   "largestSuchAreaPx": 39600,
+   "framesWithSuchAreaOverTheGuides": 9,
+   "largestOneStepMoveOfTheBoxMean": 0.0271,
+   "flashesInAnyOneSecond": {
+    "mostOfABlock": 4,
+    "pxOfBlocksWithThreeOrMore": 32400,
+    "pxOfBlocksWithMoreThanThree": 10800
+   },
+   "whatTheLightAddsToTheBoxMean": {
+    "least": 0.0421,
+    "most": 0.0837,
+    "mean": 0.0602,
+    "largestOneStepMove": 0.0109,
+    "stepsMovingOverAThirdOfItsMost": 0
+   }
+  }
+ },
+ "whatTheLightAddsToTheBoxMeanStepByStep": {
+  "plain": [
+   0.0488,
+   0.0486,
+   0.0488,
+   0.0487,
+   0.0486,
+   0.0422,
+   0.0422,
+   0.0421,
+   0.0421,
+   0.0424,
+   0.0427,
+   0.0564,
+   0.0563,
+   0.0565,
+   0.0569,
+   0.0573,
+   0.0577,
+   0.0582,
+   0.0584,
+   0.0561,
+   0.0564,
+   0.0561,
+   0.0566,
+   0.0562,
+   0.0566,
+   0.0575,
+   0.0589,
+   0.0596,
+   0.0465,
+   0.0473,
+   0.0478,
+   0.0485,
+   0.0487,
+   0.0491,
+   0.0495,
+   0.0643,
+   0.0649,
+   0.0647,
+   0.0649,
+   0.0648,
+   0.0651,
+   0.0655,
+   0.0661,
+   0.0662,
+   0.0504,
+   0.051,
+   0.0515,
+   0.0518,
+   0.052,
+   0.0522,
+   0.0524,
+   0.0525,
+   0.0524,
+   0.0525,
+   0.0526,
+   0.0527,
+   0.0529,
+   0.0532,
+   0.0533,
+   0.0535,
+   0.0538,
+   0.0541,
+   0.0543,
+   0.0546,
+   0.0547,
+   0.0549,
+   0.0549,
+   0.0549,
+   0.0548,
+   0.0549,
+   0.0689,
+   0.0688,
+   0.0704,
+   0.0704,
+   0.0699,
+   0.0699,
+   0.0703,
+   0.0711,
+   0.0711,
+   0.0555,
+   0.0559,
+   0.0561,
+   0.0563,
+   0.0561,
+   0.0559,
+   0.0558,
+   0.0659,
+   0.0658,
+   0.065,
+   0.0728,
+   0.072,
+   0.0718,
+   0.0722,
+   0.0728,
+   0.0729,
+   0.0694,
+   0.0698,
+   0.0533,
+   0.0536,
+   0.0538,
+   0.0538,
+   0.0539,
+   0.0541,
+   0.0541,
+   0.0542,
+   0.0542,
+   0.0543,
+   0.0543,
+   0.0544,
+   0.0543,
+   0.0544,
+   0.0546,
+   0.0547,
+   0.0549,
+   0.0549,
+   0.0552,
+   0.0552,
+   0.0553,
+   0.0555,
+   0.0557,
+   0.0559,
+   0.0686,
+   0.0688,
+   0.0685,
+   0.0687,
+   0.0685,
+   0.0686,
+   0.0692,
+   0.07,
+   0.0704,
+   0.0556,
+   0.0562,
+   0.0567,
+   0.0569,
+   0.0571,
+   0.0569,
+   0.0571,
+   0.0728,
+   0.0728,
+   0.0724,
+   0.0726,
+   0.0724,
+   0.0725,
+   0.073,
+   0.0864,
+   0.0736,
+   0.0565,
+   0.0571,
+   0.0568,
+   0.0572,
+   0.0575,
+   0.0584,
+   0.0589,
+   0.059,
+   0.0591,
+   0.059,
+   0.059,
+   0.0591,
+   0.0594,
+   0.0594,
+   0.0594,
+   0.0593,
+   0.0594,
+   0.0594,
+   0.0596,
+   0.0597,
+   0.0821,
+   0.0758,
+   0.0756,
+   0.0756,
+   0.0808,
+   0.0809,
+   0.0852,
+   0.0767,
+   0.0763,
+   0.0708,
+   0.0704,
+   0.0705,
+   0.071,
+   0.0716
+  ],
+  "eased": [
+   0.0488,
+   0.0486,
+   0.0488,
+   0.0487,
+   0.0486,
+   0.0422,
+   0.0422,
+   0.0421,
+   0.0421,
+   0.0424,
+   0.0427,
+   0.0513,
+   0.0546,
+   0.0563,
+   0.0569,
+   0.0573,
+   0.0577,
+   0.0582,
+   0.0584,
+   0.0569,
+   0.057,
+   0.0561,
+   0.0566,
+   0.0562,
+   0.0566,
+   0.0575,
+   0.0589,
+   0.0596,
+   0.0533,
+   0.0492,
+   0.0481,
+   0.0485,
+   0.0487,
+   0.0491,
+   0.0495,
+   0.0595,
+   0.0642,
+   0.0647,
+   0.0649,
+   0.0648,
+   0.0651,
+   0.0655,
+   0.0661,
+   0.0662,
+   0.0577,
+   0.053,
+   0.0517,
+   0.0518,
+   0.052,
+   0.0522,
+   0.0524,
+   0.0525,
+   0.0524,
+   0.0525,
+   0.0526,
+   0.0527,
+   0.0529,
+   0.0532,
+   0.0533,
+   0.0535,
+   0.0538,
+   0.0541,
+   0.0543,
+   0.0546,
+   0.0547,
+   0.0549,
+   0.0549,
+   0.0549,
+   0.0548,
+   0.0549,
+   0.0646,
+   0.0685,
+   0.0704,
+   0.0704,
+   0.0699,
+   0.0699,
+   0.0703,
+   0.0711,
+   0.0711,
+   0.0635,
+   0.0593,
+   0.0574,
+   0.0567,
+   0.0561,
+   0.0559,
+   0.0558,
+   0.0626,
+   0.0653,
+   0.065,
+   0.0695,
+   0.071,
+   0.0718,
+   0.0722,
+   0.0728,
+   0.0729,
+   0.0714,
+   0.0705,
+   0.0622,
+   0.0571,
+   0.0548,
+   0.054,
+   0.0539,
+   0.0541,
+   0.0541,
+   0.0542,
+   0.0542,
+   0.0543,
+   0.0543,
+   0.0544,
+   0.0543,
+   0.0544,
+   0.0546,
+   0.0547,
+   0.0549,
+   0.0549,
+   0.0552,
+   0.0552,
+   0.0553,
+   0.0555,
+   0.0557,
+   0.0559,
+   0.0643,
+   0.0682,
+   0.0685,
+   0.0687,
+   0.0685,
+   0.0686,
+   0.0692,
+   0.07,
+   0.0704,
+   0.0627,
+   0.0583,
+   0.0569,
+   0.0569,
+   0.0571,
+   0.0569,
+   0.0571,
+   0.0679,
+   0.0723,
+   0.0724,
+   0.0726,
+   0.0724,
+   0.0725,
+   0.073,
+   0.0834,
+   0.0769,
+   0.0662,
+   0.0604,
+   0.0575,
+   0.0572,
+   0.0575,
+   0.0584,
+   0.0589,
+   0.059,
+   0.0591,
+   0.059,
+   0.059,
+   0.0591,
+   0.0594,
+   0.0594,
+   0.0594,
+   0.0593,
+   0.0594,
+   0.0594,
+   0.0596,
+   0.0597,
+   0.0705,
+   0.0731,
+   0.075,
+   0.0756,
+   0.0786,
+   0.0801,
+   0.0837,
+   0.0834,
+   0.0818,
+   0.0771,
+   0.0737,
+   0.0721,
+   0.0714,
+   0.0716
+  ]
+ },
+ "lightsStepByStep": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  4,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  3,
+  3,
+  3,
+  2,
+  2,
+  2,
+  2,
+  2
+ ],
+ "liveShapesWhereTheyChange": [
+  {
+   "step": 30000,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30011,
+   "shapes": [
+    "knight_lance live capsule",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30019,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30028,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30035,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30044,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30070,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30079,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30086,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30089,
+   "shapes": [
+    "greatsword live sector",
+    "knight_lance live capsule",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30095,
+   "shapes": [
+    "knight_lance live capsule",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30097,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30121,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30130,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30137,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30144,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle",
+    "mutation_holy live box",
+    "mutation_holy live box"
+   ]
+  },
+  {
+   "step": 30145,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30146,
+   "shapes": [
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30166,
+   "shapes": [
+    "knight_lance live capsule",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30172,
+   "shapes": [
+    "greatsword live sector",
+    "knight_lance live capsule",
+    "censer live circle"
+   ]
+  },
+  {
+   "step": 30175,
+   "shapes": [
+    "greatsword live sector",
+    "censer live circle"
+   ]
+  }
+ ],
+ "swingsOfTheSword": [
+  {
+   "step": 30019,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0133,
+    "plain": 0.011,
+    "eased": 0.0119
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0561,
+    "eased": 0.0569
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 0
+  },
+  {
+   "step": 30035,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.017,
+    "plain": 0.0319,
+    "eased": 0.0271
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0643,
+    "eased": 0.0595
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 0
+  },
+  {
+   "step": 30070,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0159,
+    "plain": 0.0299,
+    "eased": 0.0256
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0689,
+    "eased": 0.0646
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 0
+  },
+  {
+   "step": 30086,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.017,
+    "plain": 0.0271,
+    "eased": 0.0237
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0659,
+    "eased": 0.0626
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 0
+  },
+  {
+   "step": 30121,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0174,
+    "plain": 0.0302,
+    "eased": 0.0258
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0686,
+    "eased": 0.0643
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 0
+  },
+  {
+   "step": 30137,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0162,
+    "plain": 0.0319,
+    "eased": 0.027
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0728,
+    "eased": 0.0679
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 0
+  },
+  {
+   "step": 30172,
+   "theBoxMeanMovesOnThatStep": {
+    "today": 0.0159,
+    "plain": 0.0202,
+    "eased": 0.0195
+   },
+   "theLightAddsOnThatStep": {
+    "plain": 0.0852,
+    "eased": 0.0837
+   },
+   "stepsUntilRule28AddsNineTenthsOfTheLightAsItWas": 0
+  }
+ ],
+ "strips": [
+  {
+   "what": "THE LARGEST ONE-STEP RISE of the light as it was",
+   "steps": [
+    30164,
+    30171
+   ]
+  },
+  {
+   "what": "A SWING OF THE SWORD, from the step before it is live (does rule 28 dull it?)",
+   "steps": [
+    30085,
+    30092
+   ]
+  }
+ ],
+ "label": "MEASURED on these pictures: one run of steps, one window, software drawing, JPEG pictures. Relative luminance by the web guide's formula.",
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - the light in motion step by step, before and after rule 28, on the sideways phone - 2424x4140.jpg",
+   "bytes": 2766076,
+   "quality": 86,
+   "size": [
+    2424,
+    4140
+   ]
+  }
+ ],
+ "films": [
+  {
+   "file": "Dusk Knight - Working - the light in motion, the game as it is, before rule 28 and after, on the sideways phone, at the rules own speed - 1920x676.mp4",
+   "bytes": 3330094,
+   "picturesASecond": 60,
+   "pictures": 180
+  },
+  {
+   "file": "Dusk Knight - Working - the light in motion, the game as it is, before rule 28 and after, on the sideways phone, at a quarter of the speed - 1920x676.mp4",
+   "bytes": 3712894,
+   "picturesASecond": 15,
+   "pictures": 180
+  }
+ ]
+}

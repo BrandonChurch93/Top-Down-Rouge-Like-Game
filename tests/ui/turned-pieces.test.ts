@@ -36,8 +36,25 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * Counted anew by G2 on Dec 8, 2026 with the build's own 24 files of the Land view's open and cleared level that
  * holds a weapon (the lead's ruling of 5:56 AM MT; `land_view` in CARRY.json's `build`): they hold 452 more (the
  * dashes of the land's way, as the planning's 36 do), none with children.
+ * Counted anew by G2 on Dec 10, 2026 with the planning's twelve files of the choice of many changes in the carry
+ * (`choice_many_scrolling` of `evolve_fuse_choice`; LEAD-RULINGS.md LR360, the lead's line of 1:08 AM MT): they
+ * hold 36 more (the four corner tiles of the field in nine files), none with children.
+ * Counted anew by G2 on Dec 10, 2026 with the build's own 72 files of Main with the NEW badge over STORE (the
+ * keeper's row O2418, LEAD-RULINGS.md LR430 (2); `main_menu` in CARRY.json's `build`): they hold 24 more (the
+ * pointer of the lock tooltip where it stands turned, as their twins without the badge do), none with children.
+ * Counted anew by the data's builder on Dec 11, 2026, on the app builder's word of 6:14 AM MT, with the planning's
+ * twelve files of the Pause with key caps in the carry (`pause_key_caps` of `pause`; the keeper's row O3043,
+ * LEAD-RULINGS.md LR402): they hold 36 more (the four corner tiles of the field in nine files), none with children.
+ * And with the planning's twelve files of the Pause with the controller's caps in the carry the same day
+ * (`pause_focus_tab` of `pause`; the same row, the lead's ruling of 6:20 AM MT): 36 more, the same tiles in nine
+ * files, none with children.
+ * Counted anew by the data's builder on Dec 11, 2026 with the build's own 18 files of the mouse's two lessons of
+ * the ride on the three touch families (the keeper's row O3191, the lead's ruling sa104 (2); `teach_captions`,
+ * src/ui/carry/teach_captions.json `build.moments`): they hold 48 more (the four corner tiles of the field in
+ * the twelve files of the iPad and the sideways phone, as the keys' lesson of the same windows holds them), none
+ * with children.
  */
-const TURNED = 4279;
+const TURNED = 4411 + 48;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 

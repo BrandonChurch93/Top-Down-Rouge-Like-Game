@@ -174,7 +174,17 @@ describe('a ride of the profile', () => {
     core.step();
     const ended = endByPause(core);
     expect(saves.account().clears).toEqual(emptyKept().clears);
-    expect(settlementOf(ended, ended.run.end!).also).toBeUndefined();
+    // What its settlement adds to the account beside the receipt (O354: its tallies, on every terminal route)
+    // names no clear, no mount and no Victory owed: all else of the account stands as it stood.
+    const before = saves.account();
+    const draft = structuredClone(before);
+    const receipt = Object.values(draft.receipts)[0]!;
+    settlementOf(ended, ended.run.end!).also?.(draft, receipt);
+    expect({ ...draft, records: before.records }).toEqual(before);
+    expect(draft.clears).toEqual(emptyKept().clears);
+    expect(draft.pending).toEqual([]);
+    expect(draft.unlocks.mounts).toEqual(before.unlocks.mounts);
+    expect({ ...draft.records, longest: before.records.longest, bestiary: before.records.bestiary }, 'of the records, the tallies alone').toEqual(before.records);
   });
 
   it('a run given from outside (a replay, a capture) is none of the profile\'s: nothing is counted, kept or settled', async () => {

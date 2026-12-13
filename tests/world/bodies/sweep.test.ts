@@ -334,6 +334,48 @@ describe('a bird drawn loose off its place in its sweep', () => {
     for (const [x, y] of own) { expect(x).toBeCloseTo(10 + lx, 12); expect(y).toBeCloseTo(20 + ly, 12); }
   });
 
+  // THE DEAD HEADING (the lead's ct48 of Dec 10, 2026, 2:57 AM MT, by the contract builder's mail of 3:10 AM:
+  // "every dead body's `angle` is its living item's last", src/contracts/world.ts, WorldItem.angle; found by the
+  // contract builder at 2:55 AM: a dead item's `angle` was 0, so a bird killed flying any way but right turned to
+  // face right as it fell). The painter reads `item.angle` of a turned body dead or alive (regular.ts, `heading`):
+  // held here on the painter itself, through the whole of its death.
+  it('falls facing the way it flew: a dead bird is mirrored and turned by its item\'s angle as the living one was, on every key of its death', () => {
+    const body = regularBody(CROW.id, CROW.part), painter = regularPainter(body, frames);
+    /** How every picture of the body is laid: the sign of its width (the mirror) and its turn. */
+    const wayOf = (it: WorldItem, now: number): { mirror: number; rot: number }[] => {
+      const own: { mirror: number; rot: number }[] = [];
+      const put = (name: string, _x: number, _y: number, w: number, _h: number, rot: number): void => { if (name !== SHADOW_FRAME) own.push({ mirror: Math.sign(w), rot }); };
+      painter(it, { now, picture: put, shapeOf: put } as unknown as WorldSink);
+      return own;
+    };
+    const death = body.clips.death, DIED = 100;
+    const ticks = [...death.starts, death.ticks - 1].map((t) => DIED + t);
+    let seen = 0;
+    for (const angle of [0, Math.PI, QUARTER, -QUARTER, (3 * Math.PI) / 4, -Math.PI / 4]) {
+      const h = headingOf(angle);
+      // the living bird a tick before its death, in its strike: the way it flew
+      const alive = wayOf(item(7, { angle, state: 'strike', stateSince: 0, until: DIED }), DIED - 1);
+      expect(alive.length).toBeGreaterThan(0);
+      for (const a of alive) expect(a.mirror).toBe(h.facing);
+      for (const now of ticks) {
+        const pose = poseAt(body.clips, { id: 7, deadAt: DIED }, now);
+        const dead = wayOf(item(7, { angle, deadAt: DIED }), now);
+        expect(dead.length).toBeGreaterThan(0);
+        for (const d of dead) {
+          expect(d.mirror).toBe(h.facing);
+          // its turn is the heading's and the pose's own lean, mirrored with it; no other
+          expect(d.rot).toBeCloseTo(h.rot + pose.tilt * h.facing, 12);
+          seen++;
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+    // RED CONTROL, the fault as the scene handed it before the ruling: the dead item of a bird that flew left said
+    // the angle 0, and the painter, reading it, laid the bird facing right
+    for (const d of wayOf(item(7, { angle: 0, deadAt: DIED }), DIED)) expect(d.mirror).toBe(1);
+    for (const d of wayOf(item(7, { angle: Math.PI, deadAt: DIED }), DIED)) expect(d.mirror).toBe(-1);
+  });
+
   it('is asked of a sweep\'s bird alone: a body of the ground and a Flier are laid on their items (red control)', () => {
     for (const [id, part] of [['enemy_la1_boar_raider', 'body-la1-boar-raider'], ['enemy_la1_rookery_gargoyle', 'body-la1-rookery-gargoyle']] as const) {
       const { shadow } = laidOf(regularPainter(regularBody(id, part), frames), item(7, { look: id, form: 'regular' }), 12);

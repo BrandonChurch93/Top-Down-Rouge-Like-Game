@@ -1,0 +1,217 @@
+{
+ "window": "ipad",
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "before": {
+  "commit": "722abd0411c82574179cc035443351457aced106",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 2:07 PM MT",
+  "window": "ipad"
+ },
+ "after": {
+  "commit": "a4a87d919b130b23d9cbaa5c6bdf41e7809fe54b",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 2:51 PM MT",
+  "window": "ipad"
+ },
+ "withTheHealMuted": {
+  "commit": "a4a87d919b130b23d9cbaa5c6bdf41e7809fe54b",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 2:51 PM MT",
+  "window": "ipad",
+  "healMuted": true
+ },
+ "filesOfSrcThatDiffer": [
+  "src/world/effects/rings.ts"
+ ],
+ "healAtTick": 3507,
+ "equalBeforeTheHealAtTick": 3506,
+ "collarOverHisPlaceL": 0.9448,
+ "litOver": 24,
+ "cells": [
+  {
+   "tick": 3509,
+   "pxThatDiffer": 5972,
+   "knightPlacePx": [
+    1047,
+    827
+   ],
+   "pxPerL": 120.00546157165829,
+   "collarOverHisPlacePx": 113.38,
+   "cut": [
+    846,
+    559,
+    1248,
+    907
+   ],
+   "cutPx": [
+    201,
+    201,
+    268,
+    80
+   ],
+   "after": {
+    "pxOfTheHeal": 2737,
+    "middleOverHisPlacePx": 43.55,
+    "middleAcrossFromHisPlacePx": -16.32,
+    "shareOfItOverTheCollar": 0.0,
+    "highestPxOverHisPlace": 69
+   },
+   "before": {
+    "pxOfTheHeal": 3498,
+    "middleOverHisPlacePx": 114.78,
+    "middleAcrossFromHisPlacePx": 3.76,
+    "shareOfItOverTheCollar": 0.5202,
+    "highestPxOverHisPlace": 171
+   }
+  },
+  {
+   "tick": 3512,
+   "pxThatDiffer": 10635,
+   "knightPlacePx": [
+    1047,
+    828
+   ],
+   "pxPerL": 119.98284266296274,
+   "collarOverHisPlacePx": 113.36,
+   "cut": [
+    846,
+    560,
+    1248,
+    908
+   ],
+   "cutPx": [
+    201,
+    201,
+    268,
+    80
+   ],
+   "after": {
+    "pxOfTheHeal": 4969,
+    "middleOverHisPlacePx": 60.42,
+    "middleAcrossFromHisPlacePx": 3.1,
+    "shareOfItOverTheCollar": 0.0,
+    "highestPxOverHisPlace": 91
+   },
+   "before": {
+    "pxOfTheHeal": 6876,
+    "middleOverHisPlacePx": 114.78,
+    "middleAcrossFromHisPlacePx": -15.34,
+    "shareOfItOverTheCollar": 0.4247,
+    "highestPxOverHisPlace": 194
+   }
+  },
+  {
+   "tick": 3516,
+   "pxThatDiffer": 13861,
+   "knightPlacePx": [
+    1047,
+    829
+   ],
+   "pxPerL": 119.96186288247416,
+   "collarOverHisPlacePx": 113.34,
+   "cut": [
+    846,
+    561,
+    1248,
+    909
+   ],
+   "cutPx": [
+    201,
+    201,
+    268,
+    80
+   ],
+   "after": {
+    "pxOfTheHeal": 6190,
+    "middleOverHisPlacePx": 77.31,
+    "middleAcrossFromHisPlacePx": -1.63,
+    "shareOfItOverTheCollar": 0.003,
+    "highestPxOverHisPlace": 118
+   },
+   "before": {
+    "pxOfTheHeal": 8852,
+    "middleOverHisPlacePx": 134.22,
+    "middleAcrossFromHisPlacePx": -8.96,
+    "shareOfItOverTheCollar": 0.7139,
+    "highestPxOverHisPlace": 214
+   }
+  },
+  {
+   "tick": 3520,
+   "pxThatDiffer": 12055,
+   "knightPlacePx": [
+    1047,
+    830
+   ],
+   "pxPerL": 119.94134029627537,
+   "collarOverHisPlacePx": 113.32,
+   "cut": [
+    846,
+    562,
+    1248,
+    910
+   ],
+   "cutPx": [
+    201,
+    201,
+    268,
+    80
+   ],
+   "after": {
+    "pxOfTheHeal": 5287,
+    "middleOverHisPlacePx": 92.83,
+    "middleAcrossFromHisPlacePx": -3.83,
+    "shareOfItOverTheCollar": 0.0941,
+    "highestPxOverHisPlace": 129
+   },
+   "before": {
+    "pxOfTheHeal": 7534,
+    "middleOverHisPlacePx": 150.18,
+    "middleAcrossFromHisPlacePx": -9.01,
+    "shareOfItOverTheCollar": 0.7902,
+    "highestPxOverHisPlace": 217
+   }
+  },
+  {
+   "tick": 3524,
+   "pxThatDiffer": 6353,
+   "knightPlacePx": [
+    1047,
+    831
+   ],
+   "pxPerL": 119.9252251958768,
+   "collarOverHisPlacePx": 113.31,
+   "cut": [
+    846,
+    563,
+    1248,
+    911
+   ],
+   "cutPx": [
+    201,
+    201,
+    268,
+    80
+   ],
+   "after": {
+    "pxOfTheHeal": 2711,
+    "middleOverHisPlacePx": 97.94,
+    "middleAcrossFromHisPlacePx": -18.07,
+    "shareOfItOverTheCollar": 0.1882,
+    "highestPxOverHisPlace": 89
+   },
+   "before": {
+    "pxOfTheHeal": 4019,
+    "middleOverHisPlacePx": 158.06,
+    "middleAcrossFromHisPlacePx": -3.26,
+    "shareOfItOverTheCollar": 0.9569,
+    "highestPxOverHisPlace": 203
+   }
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - A heal on the knight, in the game, before and after, level 1 at tick 3507, the iPad, 722abd04 and a4a87d91 - main 57b00891 - 2144x1189.png",
+  "bytes": 2886659
+ },
+ "faults": "(1) ONE THING READS AS ANOTHER: where the heal falls at a kill (the computer's and the upright phone's ride) the green glints stand among the blow's own sparks and beside the hit's number, and may be taken for a part of the blow. (2) For a few ticks a glint lies over his breastplate or his horse's caparison and hides their painting. (3) FLICKER OR POP: three glints are born one after another inside nine ticks and are gone by the twentieth; whether that twinkles or flickers is NOT SEEN, no picture in motion was made. (4) The upper points of a glint whose middle stands under the collar reach over it: a point crosses his helm in the later ticks. (5) The small motes are still light added: over his red cloth they lean to yellow. (6) DOES NOT MATCH THE APPROVED PICTURE: no approved picture holds a heal; the green and the glint are my picks."
+}

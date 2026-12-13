@@ -142,8 +142,10 @@ export function mayLand(w: WordsOwn, h: Hazard): boolean {
  * clock of its `again`.
  * PICK (game-plan/ENEMIES-elites.md l.177, "Graze once per rider overlap"; ENEMIES-bosses.md l.158, "one
  * Graze at most once a second"; types.ts l.754 to l.757 say "once" and not once of what): a hit that
- * landed, as a `once` hazard is spent by "its first landed hit" (types.ts l.732). A touch that his safety,
- * a block or the model's way turned away starts no clock. To undo: call this on a touch.
+ * landed, as a `once` hazard is spent by "its first landed hit" (types.ts l.732). A touch that his safety
+ * or the model's way turned away starts no clock. To undo: call this on a touch.
+ * A hit the shield turned into 0 is a landed hit of 0 (the lead's rulings of Dec 10, 2026, 9:53 and 11:02 AM
+ * MT, rows O2717 and O2720): the caller calls this for it as for a hit that landed (index.ts, takeHits).
  */
 export function wordsLanded(w: WordsOwn, hazards: readonly Hazard[], h: Hazard, now: Tick): void {
   if (h.group !== undefined) {

@@ -9,6 +9,7 @@ import { settingNumber } from '../../../src/data/index';
 import { stepSeconds } from '../../../src/sim/contract/index';
 import type { Bounds, Enemy, SimEvent, Solid, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { GateLeavers } from '../../../src/scenes/level/gate-leaving';
 import { FLAG, MAP_GATE } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -249,5 +250,121 @@ describe('the Plunderer\'s leaving through a gate (O1082)', () => {
     m.model.tick(m.state, []);
     const next = shown(m)!;
     expect(past(m, next.x, next.y) + m.inside).toBeCloseTo(Math.min(m.inside + m.e.radius, RUN * stepSeconds()), 9);
+  }, TEST_MS);
+});
+
+// THE BOSS'S RUNNER OUT OF HIS RING (gate-leaving.ts, startBoss; the real loop's proof is
+// gate-leaving-game.test.ts). Here the keeper of places alone, on a fight said by hand: only the fields it
+// reads (the fight's body, its ring, its pose).
+describe('a fight\'s own body that got away: where the scene draws him on from, and when it does not', () => {
+  /** A ring about the field's middle, of twice the courtyard's half, with the first body as the fight's own. */
+  const RING_R = 2 * COURT;
+  function fightOf(insideL: number, speed: number): { state: State; e: Enemy; keeper: GateLeavers } {
+    const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;
+    const e = state.enemies[0]!;
+    const far = RING_R - insideL;
+    // Up and to the right of the ring's middle, by a 3-4-5 corner.
+    e.pos.x = far * 0.6;
+    e.pos.y = far * 0.8;
+    e.vel.x = speed * 0.6;
+    e.vel.y = speed * 0.8;
+    state.boss = { fight: 1, card: 'card', enemyId: e.id, ring: { x: 0, y: 0, r: RING_R }, pose: 'gate' } as unknown as State['boss'];
+    return { state, e, keeper: new GateLeavers() };
+  }
+  const side = (): 1 => 1;
+
+  it('seen with his rim on the line at the tick before: he goes on straight out of the ring, at his own speed, for his distance inside the line and one radius more, in the pose the fight said', () => {
+    const { state, e, keeper } = fightOf(0, RUN);
+    const inside = e.radius;
+    e.pos.x -= inside * 0.6;
+    e.pos.y -= inside * 0.8;
+    keeper.tick(state, side);
+    const seenAt = { x: e.pos.x, y: e.pos.y };
+    // The rules' last step of his, a share of his radius farther out, and the event's place there.
+    const stepOut = e.radius * NEAR_SHARE;
+    const pos = { x: seenAt.x + stepOut * 0.6, y: seenAt.y + stepOut * 0.8 };
+    state.clock.tick++;
+    keeper.startBoss(state.clock.tick, pos, RUN / 2);
+    expect(keeper.leaving.length).toBe(1);
+    const g = keeper.leaving[0]!;
+    expect(g.id).toBe(e.id);
+    // From the event's place; the tick before, where the scene saw him.
+    expect(g.x).toBe(pos.x);
+    expect(g.y).toBe(pos.y);
+    expect(g.px).toBe(seenAt.x);
+    expect(g.py).toBe(seenAt.y);
+    expect(g.dx).toBeCloseTo(0.6, 9);
+    expect(g.dy).toBeCloseTo(0.8, 9);
+    expect(g.speed).toBeCloseTo(RUN, 9);
+    expect(g.far).toBeCloseTo(inside - stepOut + e.radius, 9);
+    expect(g.state).toBe('gate');
+    expect(g.body).toBe(e.body);
+    expect(g.form).toBe(e.form);
+    // Once only: a second word of the same tick starts no second one.
+    keeper.startBoss(state.clock.tick, pos, RUN / 2);
+    expect(keeper.leaving.length).toBe(1);
+    // The tick he starts in steps him no farther: the event's place is his place of that tick.
+    state.boss = null;
+    keeper.tick(state, side);
+    expect(g.x).toBe(pos.x);
+    expect(g.y).toBe(pos.y);
+    expect(g.px).toBe(seenAt.x);
+    expect(g.py).toBe(seenAt.y);
+    expect(g.gone).toBe(0);
+    // The next one: one step of his, straight out.
+    state.clock.tick++;
+    keeper.tick(state, side);
+    const stride = Math.min(g.far, RUN * stepSeconds());
+    expect(g.px).toBe(pos.x);
+    expect(g.py).toBe(pos.y);
+    expect(g.x).toBeCloseTo(pos.x + stride * 0.6, 9);
+    expect(g.y).toBeCloseTo(pos.y + stride * 0.8, 9);
+    expect(g.gone).toBeCloseTo(stride, 9);
+  }, TEST_MS);
+
+  it('standing still, he goes at the speed handed in', () => {
+    const { state, e, keeper } = fightOf(0, 0);
+    // His rim a share of his radius past the line: with no step of his own, the line itself is the bound.
+    e.pos.x -= e.radius * NEAR_SHARE * 0.6;
+    e.pos.y -= e.radius * NEAR_SHARE * 0.8;
+    keeper.tick(state, side);
+    state.clock.tick++;
+    keeper.startBoss(state.clock.tick, e.pos, RUN / 2);
+    expect(keeper.leaving[0]!.speed).toBeCloseTo(RUN / 2, 9);
+  }, TEST_MS);
+
+  it('not seen at the tick before, or with his rim farther from the line than one step of his: nothing is drawn on', () => {
+    const late = fightOf(0, RUN);
+    late.e.pos.x -= late.e.radius * 0.6;
+    late.e.pos.y -= late.e.radius * 0.8;
+    late.keeper.tick(late.state, side);
+    late.state.clock.tick += 2;
+    late.keeper.startBoss(late.state.clock.tick, late.e.pos, RUN);
+    expect(late.keeper.leaving.length).toBe(0);
+
+    const deep = fightOf(0, RUN);
+    const inside = deep.e.radius + 2 * RUN * stepSeconds();
+    deep.e.pos.x -= inside * 0.6;
+    deep.e.pos.y -= inside * 0.8;
+    deep.keeper.tick(deep.state, side);
+    deep.state.clock.tick++;
+    deep.keeper.startBoss(deep.state.clock.tick, deep.e.pos, RUN);
+    expect(deep.keeper.leaving.length).toBe(0);
+
+    const none = fightOf(0, RUN);
+    none.state.boss = null;
+    none.keeper.tick(none.state, side);
+    none.state.clock.tick++;
+    none.keeper.startBoss(none.state.clock.tick, none.e.pos, RUN);
+    expect(none.keeper.leaving.length).toBe(0);
+
+    const cleared = fightOf(0, RUN);
+    cleared.e.pos.x -= cleared.e.radius * 0.6;
+    cleared.e.pos.y -= cleared.e.radius * 0.8;
+    cleared.keeper.tick(cleared.state, side);
+    cleared.keeper.reset();
+    cleared.state.clock.tick++;
+    cleared.keeper.startBoss(cleared.state.clock.tick, cleared.e.pos, RUN);
+    expect(cleared.keeper.leaving.length).toBe(0);
   }, TEST_MS);
 });

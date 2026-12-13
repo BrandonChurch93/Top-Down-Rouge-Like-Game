@@ -109,12 +109,26 @@ describe('the plain rule over a card\'s closing line on the choice of a change',
   }, RIDES_LOOP_MS);
 
   it('IT STANDS WHERE THE FILE\'S HAIR LINE STOOD: from the same left, as wide, the middle of its paint on the hair line\'s middle, and as high as the look\'s least and no less', () => {
-    const state = atChoice();
+    // A file is bound with as many changes as it holds cards, and no more: with more ready than a file of a run
+    // holds, the binder grows the run by a card a change (LR360; src/ui/binders/g2/card-run.ts), and a card laid
+    // so stood in no file. The states are made once a count.
+    const states = new Map<number, State>();
+    const stateOf = (cards: number): State => {
+      const many = Math.min(cards, RECIPES.length);
+      if (!states.has(many)) states.set(many, atChoice(RECIPES.slice([].length, many)));
+      return states.get(many)!;
+    };
+    const cardsOf = (elements: LayoutElement[]): number => {
+      const names = new Set<string>();
+      const walk = (list: LayoutElement[]): void => { for (const el of list) { if (el.name.startsWith('card ')) names.add(el.name); walk(el.children ?? []); } };
+      walk(elements);
+      return names.size;
+    };
     let rules = 0;
     for (const { moment, family, size, file } of everyFile(SCREEN)) {
       const at = `${moment} ${family}${size}`;
       const carried = rulesOf(structuredClone(file.elements));
-      const bound = rulesOf(boundBy(bind, SCREEN, file, state));
+      const bound = rulesOf(boundBy(bind, SCREEN, file, stateOf(cardsOf(file.elements))));
       expect(bound.length, `${at}: as many rules as the file carries`).toBe(carried.length);
       bound.forEach((rule, i) => {
         const [was, is] = [carried[i]!.box!, rule.box!];

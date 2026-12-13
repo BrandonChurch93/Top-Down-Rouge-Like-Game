@@ -104,8 +104,17 @@ export interface PackJson {
   readonly groups?: Readonly<Record<string, PackGroup>>;
 }
 
-/** A group of a pack: its parts, its sheets by their index in `sheets`, and what they take once loaded. */
-export interface PackGroup { readonly parts: readonly string[]; readonly sheets: readonly number[]; readonly memoryBytes: number }
+/**
+ * A group of a pack: its parts, its sheets by their index in `sheets`, and what they take once loaded.
+ * `weapons`: on a group of the shared pack alone (src/world/effects/held-by.json, the effects painter's table), the ids of the weapons
+ * whose holding draws the group's parts.
+ */
+export interface PackGroup { readonly parts: readonly string[]; readonly sheets: readonly number[]; readonly memoryBytes: number; readonly weapons?: readonly string[] }
+
+/** The groups a weapon's holding draws, in the pack's order of its groups; none where no group names the weapon. */
+export function groupsOfWeapon(json: Pick<PackJson, 'groups'>, weapon: string): string[] {
+  return Object.entries(json.groups ?? {}).filter(([, g]) => g.weapons?.includes(weapon) === true).map(([name]) => name);
+}
 
 /** The group a part's frames lie in; null for a part of the pack's base. */
 export function groupOfPart(json: Pick<PackJson, 'groups'>, part: string): string | null {

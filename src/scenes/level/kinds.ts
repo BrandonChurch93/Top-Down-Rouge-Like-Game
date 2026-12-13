@@ -19,6 +19,58 @@ export const ITEM_KINDS = [
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
 
+/**
+ * The three layers the light pass can take apart (kit/REQUESTS.md R2, l.18: "the field and props; the bodies
+ * and effects; after the light: marks, shots, the outline, numbers"; kit/03-METHOD.md l.152: "Marks, enemy
+ * shots and the outline pair are drawn after the light and are not changed by it"). A layer here is a CLASS
+ * of a kind and no container: the order of the list stays the one order of drawing (model.ts, list), in
+ * which the marks lie under every body, the standing things among the bodies by their feet and the knight
+ * over lines and bars; three containers would lay every mark over every body (the scene's word on R33,
+ * work/reports/scene_builder.md). The view (view.ts, lay) lays the light's node right over the ground, asks
+ * the light a tint for every other item of `field` and `bodies`, and asks nothing for an item of `after`.
+ * PICKS (R2 names four things after the light and not every kind):
+ * - `hazard`, `warning`, `arena`, `ring` are the marks (R33, l.49); `shot` the enemy shots; `number` the numbers.
+ * - `health` and `status` are after the light: a bar and a status row are read like a number, in their own
+ *   colours. To undo: `bodies` in their two rows here.
+ * - `arenaWall` is of the field (a wall of the place, lit as the place is). To undo: its row here.
+ * - `gem`, `coin`, `pickup`, `chest` are of the bodies: things on the ground lit as flat cards, as a figure
+ *   is (kit/03-METHOD.md l.151). To undo: `field` in their rows; the picture is the same either way, since
+ *   both classes take a tint.
+ * - `swing`, `shape`, `trace`, `spark`, `burst` are the effects, of the bodies. The light's owner answers
+ *   white for them by their kind (his word of Dec 10, 2026, 4:50 PM MT), so a glow is not darkened.
+ * - The outline pair is baked into the bodies' pictures (src/world/bodies/regular.ts): it takes the body's
+ *   tint, and the scene cannot lay it after the light. Named to the lead as a limit.
+ */
+export type LightClass = 'field' | 'bodies' | 'after';
+export const LIGHT_CLASS: Readonly<Record<ItemKind, LightClass>> = {
+  ground: 'field', solid: 'field', prop: 'field', arenaWall: 'field',
+  gem: 'bodies', coin: 'bodies', pickup: 'bodies', chest: 'bodies', enemy: 'bodies', rider: 'bodies',
+  swing: 'bodies', shape: 'bodies', trace: 'bodies', spark: 'bodies', burst: 'bodies',
+  arena: 'after', warning: 'after', hazard: 'after', ring: 'after', shot: 'after', status: 'after', health: 'after', number: 'after',
+};
+/** The kinds of the danger marks' rows (kit/REQUESTS.md R33, l.49): what the view `marks` shows. */
+export const MARK_KINDS: readonly ItemKind[] = ['hazard', 'warning', 'arena', 'ring'];
+/** The kinds whose painters lay the outline pair and the contact shadow: what the view `edges` shows. */
+export const EDGED_KINDS: readonly ItemKind[] = ['enemy', 'rider'];
+
+/** One colour times another, channel by channel, as a tint multiplies: white changes nothing. */
+export function litColour(colour: number, light: number): number {
+  if (light === 0xffffff) return colour;
+  const r = Math.round((((colour >>> 16) & 255) * ((light >>> 16) & 255)) / 255);
+  const g = Math.round((((colour >>> 8) & 255) * ((light >>> 8) & 255)) / 255);
+  const b = Math.round(((colour & 255) * (light & 255)) / 255);
+  return (r << 16) | (g << 8) | b;
+}
+
+/** One colour and another together, channel by channel, each held at full, as an added laying over a flat one gives: nought changes nothing. */
+export function litPlus(colour: number, more: number): number {
+  if (more === 0) return colour;
+  const r = Math.min(255, ((colour >>> 16) & 255) + ((more >>> 16) & 255));
+  const g = Math.min(255, ((colour >>> 8) & 255) + ((more >>> 8) & 255));
+  const b = Math.min(255, (colour & 255) + (more & 255));
+  return (r << 16) | (g << 8) | b;
+}
+
 /** Yes or no facts of a thing, as bits of `flags`. */
 export const FLAG = {
   /** A body hit a moment ago. */
@@ -96,6 +148,17 @@ export interface DrawItem {
    * no stand-in (the burst is the stand-in's death).
    */
   speed: number | undefined;
+  /**
+   * kind enemy: the way the body moves on the ground in this step (O2633, the giants painter's ask; the
+   * lead's ruling of Dec 10, 2026, 2:14 PM MT), in radians as `angle` is: nought to the right, a quarter turn
+   * down the screen, not mirrored by `facing`. `undefined` while it stands and on every other kind. ON A DEAD
+   * BODY (the lead's sc192 of Dec 10, 2026, 7:20 PM MT): the word its living item said at the last tick the
+   * scene saw it alive, `undefined` where that item said none. Read from the step `facing` is reckoned from (bodies.ts, `moves`: Enemy.vel), so it stands on a
+   * step an act carries the body as on one it walks, and it is not the way it is told to face.
+   * PICK (the name; the contract's word is not written yet): `moveAngle`. To undo: rename it here, in
+   * model.ts and in tests/scenes/level/move-way.test.ts (WORD).
+   */
+  moveAngle: number | undefined;
   since: number | undefined;
   /** kind rider: the tick of his turn before `since` (src/contracts/world.ts, WorldItem.sinceBefore; kit/REQUESTS.md R22). */
   sinceBefore: number | undefined;
@@ -199,6 +262,14 @@ export interface DrawItem {
    */
   givePart: GivePart | undefined;
   /**
+   * kind solid, on the edge of a walled map (MAP_WALL, MAP_GATE) alone, while the app names a box of the
+   * window under which what stands is drawn thin (model.ts, setCovered, `standing`: the run's clock; the
+   * mapper's row O2577): that box on the ground of this picture, in L: left, top, right, foot. The scene cuts
+   * the item's pictures by it itself (table.ts, thinInBox); a painter reads nothing for it. The model's own
+   * list and not a copy. Absent: no box. Not a word of src/contracts/world.ts.
+   */
+  thinIn: readonly number[] | undefined;
+  /**
    * kind enemy, on a body that left through a gate alone (gate-leaving.ts; the lead's order of Dec 5, 2026,
    * 3:53 AM MT, O1082: "thinning under the gate over his last steps"): the share of his picture the scene
    * takes away, his `t`. The scene thins every part laid for the item by it itself (table.ts, layItem), a
@@ -240,6 +311,14 @@ export interface DrawItem {
   stateSince: number | undefined;
   until: number | undefined;
   card: string | undefined;
+  /**
+   * kind enemy, a dead body of a fight alone (an item with `deadAt`; the fight's `enemyId` or one of its
+   * `enemyIds`): the word of `state` its living item said at the last tick the scene saw it alive
+   * (src/contracts/world.ts at the contract builder's 55453da8, WorldItem.diedIn, l.434; the lead's ct46 and
+   * ct47 of Dec 10, 2026). With it `stateSince`, `until` and `card` as that item said them, and `angle` its
+   * aim. Undefined where the living item said no state and on every other item.
+   */
+  diedIn: string | undefined;
   /**
    * kind enemy, a living body of the form `boss`: where its body is, the body's own word (src/sim/contract/
    * types.ts, Enemy.pose: 'air' aloft, 'out' of the view, 'under' the ground), and nothing on the ground; and
@@ -327,8 +406,13 @@ export interface DrawItem {
    * of any paint moves" (a wall's picture hides the paint past the bound; the line is listed over the walls
    * and nothing hid it). The contract's clause for it: world.ts, over `line` (the contract's builder's
    * 479bae98: the second listing may carry the map's walls as more boxes that the first does not).
-   * Undefined: on a first listing, on every other kind, and on a line no wall of the map reaches. No `ring`
-   * and no `wedges` are said: the rest of that word (kit/REQUESTS.md R95) is not filled by the scene yet.
+   * ON BOTH LISTINGS: `ring`, a locked ring's fence that the grown mark passes (model.ts, fenceOf); the box
+   * of every wall of the clip, as the rules hold it, that reaches the grown mark, on a mark of any shape,
+   * with the hazard's clip or without (OWED O3080; model.ts, wallsOf); and with them, on a round mark, a
+   * ring or a sector whose hazard carries the walls' clip (kit/REQUESTS.md R128; model.ts, shadowOf):
+   * `wedges`, the walls' shadow of the grown mark in few wedges (wall-clip.ts, wallShadow). The line
+   * carries the map's walls after the first's boxes.
+   * Undefined: where none of these cuts, and on every other kind.
    * The object and its list are the model's own, used again at the next picture: read, never kept.
    */
   paintCut: WorldItem['paintCut'];
@@ -466,6 +550,12 @@ export interface DrawItem {
    */
   from: { readonly x: number; readonly y: number } | undefined;
   flown: number | undefined;
+  /**
+   * kind shot (src/contracts/world.ts, WorldItem.by; the lead's ct86 of Dec 10, 2026, 10:04 PM MT): whose
+   * missile it is, the word its shooter's own item of the kind enemy says in `look`. Undefined where the
+   * rules name no shooter, where the scene never saw a body of that id, and on every other kind; never ''.
+   */
+  by: string | undefined;
   /**
    * kinds shot and hazard (src/contracts/world.ts, WorldItem.boltPath; bolt-paths.ts): the middle line of a
    * bolt the rules lay as several pieces (src/sim/contract/types.ts, Hazard.pieceOf), x then y in L: the
@@ -642,10 +732,10 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined,
-    state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
+    speed: undefined, moveAngle: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined, thinIn: undefined,
+    state: undefined, stateSince: undefined, until: undefined, card: undefined, diedIn: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined, spin: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, board: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, entryForm: undefined, strikeBeat: undefined, heldSince: undefined, heldUntil: undefined, path: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, board: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, by: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, entryForm: undefined, strikeBeat: undefined, heldSince: undefined, heldUntil: undefined, path: undefined,
   };
 }
 
@@ -1299,6 +1389,18 @@ export const CHARGE_LOOK = 'unbroken_charge';
 export const LANCE_LOOK = 'knight_lance';
 /** The Frost Horn: the look of its shapes, the weapon's id (src/sim/weapons/frost_horn.ts), plain and evolved alike. */
 export const HORN_LOOK = 'frost_horn';
+/** The Blight Curse: the look of its shapes, the weapon's id (src/sim/weapons/blight_curse.ts), plain and evolved alike. */
+export const CURSE_LOOK = 'blight_curse';
+/** The Saint's Ray: the look of its shapes, the weapon's id (src/sim/weapons/saints_ray.ts), plain and evolved alike. */
+export const RAY_LOOK = 'saints_ray';
+/** The Spiked Flail: the look of its shapes, the weapon's id (src/sim/weapons/spiked_flail.ts), plain and evolved alike. */
+export const FLAIL_LOOK = 'spiked_flail';
+/** The Comet Flail: the look of its shapes, the fusion's id (src/sim/weapons/comet_flail.ts). */
+export const COMET_LOOK = 'comet_flail';
+/** The Fireball: the look of its shapes, the weapon's id (src/sim/weapons/fireball.ts), plain and evolved alike. */
+export const FIREBALL_LOOK = 'fireball';
+/** The Thunder Bell's name, and so the look of its bolts (src/sim/weapons/thunder_bell.ts). */
+export const BELL_LOOK = 'thunder_bell';
 export const CHARGE_SHIELD_SHAPE = 'sector' satisfies AnyShape['kind'];
 export const CHARGE_ARMED = 'armed' satisfies WeaponShape['phase'];
 export const CHARGE_BLOCK = 'block' satisfies WeaponBeat;
@@ -2034,7 +2136,8 @@ export const CATHEDRAL_LOOK = 'cathedral_of_dawn';
  * circle lies with the ground looks: under the bodies, in the ground looks' one layer under their one cap
  * (game-plan/BALANCE-weapons.md l.1211, "never draw above this opacity anywhere"), by their stand-in (term
  * (d)), and inside a danger mark as they lie; never in the Censer's smoke's own layer (isSmokeLook is the
- * Censer's alone; kit/addenda/049, rule 3). The boxes stay over the bodies as they were (term (b)).
+ * Censer's alone; kit/addenda/049, rule 3). The boxes stayed over the bodies as they were (term (b)); since the
+ * sweep of Dec 10, 2026 they lie under the knight and over every enemy (SHAPES_UNDER_THE_KNIGHT).
  * tests/scenes/level/cathedral-ground.test.ts reads the kinds from the rules' own shapes. To undo: an empty
  * list.
  */
@@ -2099,6 +2202,19 @@ export function isGroundShape(look: string, kind?: string, what?: string, state?
 }
 
 /**
+ * Where the list lays a foe's spark and the burst of its death (model.ts, SceneModel.sparksLie; the lead's fx57,
+ * row (b), of Dec 10, 2026, 7:06 AM MT, as the effects' painter gives it at 7:07 AM MT: "the spark and the
+ * death burst of a foe take the place in the order of the body they are of, by its place on the ground").
+ *  - withBody: among the bodies and the solids that stand, by the ground place (model.ts, list). As ordered.
+ *  - underKnight: after every body and its marks, right before the knight: the effects' painter's second pick,
+ *    which "stays in the row as the fallback".
+ *  - onTop: after the knight and all that is laid over him, as it was before the order. The undo.
+ * A word of the list, no number of the game.
+ */
+export const SPARKS_LIE = { withBody: 'withBody', underKnight: 'underKnight', onTop: 'onTop' } as const;
+export type SparksLie = (typeof SPARKS_LIE)[keyof typeof SPARKS_LIE];
+
+/**
  * The knight's weapons' shapes that are listed under the knight and over every enemy and its marks, each by
  * its look and the kind of its shape (kit/REQUESTS.md R124; the lead's order of Dec 4, 2026, 5:29 PM MT:
  * "THE KNIGHT'S PICTURE IS DRAWN OVER HIS OWN STEEL PULSE AND HIS OWN FROST BREATH ... the pulse's circle
@@ -2124,6 +2240,54 @@ export function isGroundShape(look: string, kind?: string, what?: string, state?
  * rules root the cone at his place on the ground (src/sim/weapons/frost_horn.ts) about the way he rides:
  * ridden up the screen it lay over his whole picture. It rests on that word and on no plan line. To undo:
  * drop the row.
+ *
+ * AND THE BLIGHT CURSE'S THREAD (the effects' painter's ask of Dec 10, 2026, 2:28 AM MT, seen by him in the
+ * built game, LA1.1, the computer: "the Blight Curse's thread is drawn through the knight whenever the foe it
+ * strikes stands up the screen from him ... the vine runs from the hooves across horse and rider"): the
+ * curse's capsule, plain and evolved (one look). A cast's first thread is rooted at his place on the ground
+ * (src/sim/weapons/blight_curse.ts, thread: a capsule of no radius, live on the tick of its strike).
+ * PICK (Rule 24: the order of the scene's own list; no plan line; the painter's own pick): the pair, and so
+ * a jump from foe to foe and a return (both ends on one body) with it: the rules' shape does not say which a
+ * thread is, and where one of those crosses him it goes under him too. It stays over every enemy and its
+ * marks. To undo: drop the row.
+ *
+ * AND FOUR PAIRS OF THE EFFECTS' PAINTER'S SWEEP (his mail of Dec 10, 2026, 3:40 AM MT, by the lead's order
+ * of 2:38 AM MT: "The effects painter now sweeps every weapon and evolution that roots a shape at the place
+ * of the knight and names each further pair to you direct: take them"), each seen by him in the built game,
+ * Borderland Keep level 1, the computer and the upright phone, drawn over the horse and the rider:
+ *   the Saint's Ray's box: the beam, plain and evolved (one look), from the knight (src/sim/weapons/
+ *   saints_ray.ts), and its tell, a box of the same look (his pick: "it goes under him with the beam").
+ *   the Cathedral of Dawn's box: the beams of its star from the knight and their tells
+ *   (src/sim/weapons/cathedral_of_dawn.ts). Its smoke's circle stays on the ground (SHAPES_ON_THE_GROUND).
+ *   This moves term (b) of the lead's order of Dec 8, 2026, 12:09 PM MT on row O2110 ("the beams and their
+ *   tells keep their place over the bodies"): they stay over every enemy and its marks and go under the
+ *   knight, by his later order (tests/scenes/level/cathedral-ground.test.ts).
+ *   the Spiked Flail's circle: the ball, plain and evolved (one look; src/sim/weapons/spiked_flail.ts). The
+ *   painter lays the chain from the knight's place to the ball with that one item, so the chain crossed him.
+ *   the Comet Flail's circle: the ball, as the Flail's (src/sim/weapons/comet_flail.ts).
+ *   PICK (the rules' shape says no word that tells the fusion's ball from its fireball's blast, a circle of
+ *   the same look, tell and live: src/sim/weapons/fireball.ts, burst): the pair, and so the blast with it.
+ *   Where a blast lies across him he is drawn over it; it stays over every enemy and its marks. To undo:
+ *   drop the row, or a word on the ball's shape from the weapons' builder (WeaponShape.what).
+ *   the Fireball's circle: its own blast, tell and live (src/sim/weapons/fireball.ts, burst), laid by the
+ *   same painters as the Comet's. The effects' painter's pick (his mail of Dec 10, 2026, 4:27 AM MT: where it
+ *   lands on the knight it hides him, as the Comet's did), ordered by the lead (sc167, 4:45 AM MT, point 2:
+ *   "listed in SHAPES_UNDER_THE_KNIGHT as the Comets is").
+ *   the Thunder Bell's circle: the bolt's strike at the struck place, live (src/sim/weapons/thunder_bell.ts
+ *   l.105, `bolt<n>`). Seen by the effects' painter in the built game (his mail of Dec 10, 2026, 6:08 AM MT,
+ *   the iPad and the sideways phone): drawn over the horse and the rider where the struck foe stands at the
+ *   knight. Ordered by the lead (fx54, 6:07 AM MT, as the painter gives it: "the pair thunder_bell and
+ *   circle is listed in SHAPES_UNDER_THE_KNIGHT ... under the knight and over every enemy and its marks").
+ *   the Storm line's circle: the scan that sparked, at the knight's place, on its one tick
+ *   (src/sim/weapons/mutation.ts l.451, `sparks@<tick>`). Seen by the effects' painter in the built game (his
+ *   mail of Dec 10, 2026, 7:07 AM MT, the iPad: 124 scans of one ride, each listed after the knight). Ordered
+ *   by the lead (fx57, 7:06 AM MT, as the painter gives it: "the pair mutation_storm with circle goes under
+ *   the knight and over the enemies, as mutation_steel with circle and mutation_frost with sector lie in
+ *   SHAPES_UNDER_THE_KNIGHT"), a working pick under the guard. The line's arc and its jumps are capsules of
+ *   the same look and are not of this row: they stay over the knight.
+ *   The Stormward Snares' shapes carry their own look and are not of this row.
+ * As every shape of this row, the striking parts of winding bodies and the enemy shots lie over them. They
+ * rest on that word and on no plan line. To undo: drop a row.
  */
 export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
   ['mutation_steel', 'circle'],
@@ -2131,6 +2295,14 @@ export const SHAPES_UNDER_THE_KNIGHT: readonly (readonly [look: string, shape: A
   [LANCE_LOOK, 'capsule'],
   [CHARGE_LOOK, 'capsule'],
   [HORN_LOOK, 'sector'],
+  [CURSE_LOOK, 'capsule'],
+  [RAY_LOOK, 'box'],
+  [CATHEDRAL_LOOK, 'box'],
+  [FLAIL_LOOK, 'circle'],
+  [COMET_LOOK, 'circle'],
+  [FIREBALL_LOOK, 'circle'],
+  [BELL_LOOK, 'circle'],
+  ['mutation_storm', 'circle'],
 ];
 
 /**
@@ -2156,11 +2328,20 @@ export const PYRE_LOOK = 'pyre_nova';
  * lies over the marks, and the ask is under them.
  * PICK (no plan line names the ring's place: game-plan/BALANCE-weapons.md l.422 to l.465 gives its rules and
  * l.1211 the ground effects' cap): the ask as it is worded; the row is the look WITH its kind, so a shape of
- * another kind under that look (the rules lay none) stays over the bodies as every other shape. The fusion's
- * ring (frostfire_maelstrom, which reads the same band) is not asked and not moved. To undo: drop the row.
+ * another kind under that look (the rules lay none) stays over the bodies as every other shape. To undo:
+ * drop the row.
+ * THE FROSTFIRE MAELSTROM'S RINGS, the second row (the keeper's row O2692; the lead's sc172 of Dec 10, 2026,
+ * 7:54 AM MT, on a finding of the effects' painter: "the pair frostfire_maelstrom with its ring joins
+ * SHAPES_UNDER_THE_MARKS, where the own ring of the Pyre Nova lies (BALANCE-weapons.md l.1114, read by me);
+ * the circle of the shatter stays over the foe. Today a young ring is drawn over the knight and hides his
+ * horse"): the rings the rules show as `ice` and `fire` (src/sim/weapons/frostfire_maelstrom.ts), live and
+ * kept alike. Until that word the fusion's ring was not asked and not moved.
+ * PICK (the order names the ring and the shatter's circle): the tell's circle of the same look (the rules'
+ * `tell@`) is a circle and stays over the bodies, as the Pyre Nova's tell does. To undo: drop the row.
  */
 export const SHAPES_UNDER_THE_MARKS: readonly (readonly [look: string, shape: AnyShape['kind']])[] = [
   [PYRE_LOOK, 'ring'],
+  [MAELSTROM_LOOK, 'ring'],
 ];
 
 /** The Wild Hunt: the look of its shapes, the weapon's id (src/sim/weapons/the_wild_hunt.ts). */

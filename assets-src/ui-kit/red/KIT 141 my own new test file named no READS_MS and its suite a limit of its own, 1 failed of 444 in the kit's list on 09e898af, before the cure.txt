@@ -1,0 +1,31 @@
+     ✓ (x) is measured in its 16 cells: the pill under a boss's bar high enough for its word (the lead's row of 10:42 AM; the seventh reader's row 3) 14092ms
+     ✓ (k) is measured in its 2 cells: LEVEL SELECT on its seated plate where the rule pushes the word: the Main Menu on the phone held sideways, the gold plate and the greyed one (the lead's order of Dec 8, 12:12 AM) 847ms
+     ✓ (y) is measured in its 16 cells: the fill of a full slider up to its rim: Settings' Sound, the Master and the Effects volume (the kit builder's find of Dec 10, 10:06 AM) 4632ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.test.ts > the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause > every suite of the kit's other test files names the same limit, and no test of them one of its own
+AssertionError: ui_kit.stills_alone.test.ts: expected undefined to be '60000' // Object.is equality
+
+- Expected:
+"60000"
+
++ Received:
+undefined
+
+ ❯ tests/world/kit/ui_kit.test.ts:885:91
+    883|     for (const name of files) {
+    884|       const text = readFileSync(join(ROOT, 'tests/world/kit', name), '…
+    885|       expect(text.match(/^const READS_MS = (\d[\d_]*);$/m)?.[1]?.repla…
+       |                                                                                           ^
+    886|       const suites = text.split('\n').filter((l) => /^\s*describe(\.\w…
+    887|       expect(suites.length, name).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 60 passed (61)
+      Tests  1 failed | 427 passed | 16 expected fail (444)
+   Start at  22:17:59
+   Duration  810.46s (tests 76%, import 23%)
+

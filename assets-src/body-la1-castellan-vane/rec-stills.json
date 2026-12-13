@@ -1,0 +1,17 @@
+{
+ "say": "THE THRUST'S PLAIN RECOVERY OF PHASE I (p1-v2-rec-1, the mapper's row O1704), STILLED IN THE GAME BESIDE THE GUARD OF ITS PHASE. No take, nothing cut: the key as it lies. WHY NOW (Dec 10, 2026): RECIPE.md said of this key `NOT IN ANY STILL`, and the row O1704 holds my word that no ride of the land's last level laid it. That was the word of a ride AT him: in Phase I the thrust is the loop's last slot and its recovery there is the open one. The tools' builder's tools/keys-laid.mjs counts the key laid to a rider on the page's round (he does not come into the sweep's range, the approach fails and the thrust takes the sweep's slot as the fallback, READ in src/sim/boss/lords/frame.ts): a player who rides round him sees this key. `clips` are the stills clip-stills.mjs takes with `--clips` and `--round` (the page's rider rides the page's `meet` until the page lays him, then the page's slow round).",
+ "key": "p1-v2-rec-1",
+ "clips": [
+  {
+   "name": "Phase I, the thrust as the fallback, its plain recovery",
+   "guard": "p1-guard-1",
+   "card": "p1-v2-",
+   "keys": [
+    "p1-v2-rec-1"
+   ],
+   "maybe": [
+    "p1-v2-strike-2"
+   ]
+  }
+ ]
+}

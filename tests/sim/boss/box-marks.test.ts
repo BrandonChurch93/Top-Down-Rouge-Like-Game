@@ -1,8 +1,9 @@
 // The box readers of the boss roles' files (BUILD-36; the lead's table of Dec 3, 2026, 5:27 PM MT, item 5,
 // and the places typed Shape, opened): a role reads back a box it laid, and a box can be laid and checked as
 // a mark of a beat, of a signature's ground, and beside the Marksman's lines and the Bombardier's rings.
-// Nothing of the game lays a box that hurts (the STAND-IN stands): each box here is the test's own, and its
-// lengths are stand-ins of the test, no number of the game.
+// A lane of the roles is itself a box that hurts since the keeper's row O783 (role.ts, bandOn; held by
+// role-band-box.test.ts): each box here is the test's own, told from the role's lane by its attack's name
+// where both stand, and its lengths are stand-ins of the test, no number of the game.
 import { describe, expect, it, vi } from 'vitest';
 // THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
 // the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
@@ -227,13 +228,13 @@ describe('a box as the ring a signature lays at the end of the Runner\'s lane (r
     // The rider keeps behind it, within the range of its cards, until the charge is told.
     const near = kitCardNumber('R3', 'When', 'within_L') / 2;
     until(f, () => {
-      if (f.state.hazards.some((h) => h.shape.kind === 'box')) return true;
+      if (f.state.hazards.some((h) => h.attack === 'A Landing' && h.shape.kind === 'box')) return true;
       rideTo(f, { x: f.body.pos.x - (f.body.pos.x - f.body.prev.x >= 0 ? near : -near), y: f.body.pos.y });
       return false;
     }, 'the box laid at the lane\'s end');
     const own = ownOf<LoopOwn & { landing: { id: number; liveAt: number; endAt: number; neutral: AnyShape[] } | null }>(f.fight, f.role.key);
     const asked = laid[laid.length - 1]!;
-    const ring = f.state.hazards.find((h) => h.shape.kind === 'box')!;
+    const ring = f.state.hazards.find((h) => h.attack === 'A Landing' && h.shape.kind === 'box')!;
     expect(ring.shape).toEqual(asked.ring);
     expect(ring).toMatchObject({ owner: 'boss', attack: 'A Landing', class: 'Hit', phase: 'tell', once: true, raw: rawOfClass(f, 'Hit') });
     // Lane and box as one mark of the way-out check.

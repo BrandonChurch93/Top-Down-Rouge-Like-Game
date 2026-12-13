@@ -6,6 +6,7 @@ import { asWorldItem } from './kinds';
 import type { DrawItem } from './kinds';
 import { layItem } from './table';
 import type { PictureSink } from './table';
+import { frameInfo } from '../../world/index';
 
 /**
  * The share of a unit shape's scale that lies over its middle: a box is one wide and one tall, so half of
@@ -378,32 +379,70 @@ export function paintedBoxOf(painter: WorldPainter, it: DrawItem, pointL: number
   return into;
 }
 
-/** The box of a picture in the ground turned by `rot` about a place (give-way.ts, GiveWay), and how many pictures the painter laid. */
-export interface TurnedBox extends PictureBox { rot: number; pictures: number }
+/**
+ * The box of a picture in the ground turned by `rot` about a place (give-way.ts, GiveWay), and how many
+ * pictures the painter laid. `top`: the tops of what stands by strip (src/contracts/world.ts, FrameStand.top),
+ * where ONE picture stands, its frame says them and it is laid upright; the pack's own list, read alone; null
+ * otherwise. `mirror`: that picture is laid left to right, and the list runs from the box's right side.
+ */
+export interface TurnedBox extends PictureBox { rot: number; pictures: number; top: readonly number[] | null; mirror: boolean }
+
+/** The numbers Turned keeps of one picture: its four corners, x and y. */
+const CORNERS = 8;
 
 class Turned implements WorldSink {
-  any = false;
-  /** Whether every picture the painter lays stands (turnedBoxOf, `all`). */
+  /** Whether every picture that says nothing stands (turnedBoxOf, `all`). */
   all = false;
   px = 0;
   py = 0;
-  cos = 1;
-  sin = 0;
-  readonly box: TurnedBox = { x0: 0, y0: 0, x1: 0, y1: 0, rot: 0, pictures: 0 };
+  readonly box: TurnedBox = { x0: 0, y0: 0, x1: 0, y1: 0, rot: 0, pictures: 0, top: null, mirror: false };
+  /** The corners, about the item's place on the ground (x, y by turns), of the pictures whose frames say they stand; the turn of the first. */
+  private readonly said: number[] = [];
+  private saidRot = 0;
+  /** The same of the pictures that say nothing and are the solid by the pick: every one where `all`, else the last one laid. */
+  private readonly plain: number[] = [];
+  private plainRot = 0;
+  /** Whether the last picture laid said nothing: it is then the solid by the pick. */
+  private lastPlain = false;
+  /** The tops the last picture that says it stands says, laid upright (null: none), and whether it is laid left to right. */
+  private top: readonly number[] | null = null;
+  private mirror = false;
+
+  begin(all: boolean, px: number, py: number): void {
+    this.all = all;
+    this.px = px;
+    this.py = py;
+    this.box.pictures = 0;
+    this.said.length = 0;
+    this.plain.length = 0;
+    this.lastPlain = false;
+    this.top = null;
+    this.mirror = false;
+  }
 
   add(): void {
     // A shape is no picture.
   }
 
-  picture(_frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
+  picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
     this.box.pictures++;
-    if (!this.all || this.box.pictures === 1) {
-      // Each picture anew: the box is the last one's alone (turnedBoxOf). Where all of them stand, the box
-      // holds them all, in the frame of the first one's turn.
-      this.any = false;
-      this.box.rot = rot;
-      this.cos = Math.cos(rot);
-      this.sin = Math.sin(rot);
+    // The frame's own word (FrameStand.lies): a picture that lies flat is never the solid; one that stands
+    // is; one that says nothing is read by the pick (turnedBoxOf).
+    const info = frameInfo(frame);
+    const lies = info?.lies;
+    this.lastPlain = lies === undefined;
+    if (lies === 'flat') return;
+    let into = this.said;
+    if (lies === 'stands') {
+      if (into.length === 0) this.saidRot = rot;
+      this.top = sy > 0 && info!.top !== undefined && info!.top.length > 0 ? info!.top : null;
+      this.mirror = sx < 0;
+    } else {
+      into = this.plain;
+      // Each picture anew: the last one's alone. Where all of them stand, they are kept together, in the
+      // frame of the first one's turn.
+      if (!this.all) into.length = 0;
+      if (into.length === 0) this.plainRot = rot;
     }
     const shareX = ax ?? 0.5;
     const shareY = ay ?? 0.5;
@@ -411,27 +450,51 @@ class Turned implements WorldSink {
     const top = -Math.abs(sy) * (sy < 0 ? 1 - shareY : shareY);
     const c = Math.cos(rot);
     const s = Math.sin(rot);
-    for (const cx of [left, left + Math.abs(sx)]) {
-      for (const cy of [top, top + Math.abs(sy)]) {
-        // The corner on the ground, then in the frame of the first picture's turn about the item's place.
-        const gx = x + cx * c - cy * s - this.px;
-        const gy = y + cx * s + cy * c - this.py;
-        this.corner(this.px + gx * this.cos + gy * this.sin, this.py - gx * this.sin + gy * this.cos);
+    for (let i = 0; i < 2; i++) {
+      const cx = i === 0 ? left : left + Math.abs(sx);
+      for (let j = 0; j < 2; j++) {
+        const cy = j === 0 ? top : top + Math.abs(sy);
+        // The corner on the ground, about the item's place.
+        into.push(x + cx * c - cy * s - this.px, y + cx * s + cy * c - this.py);
       }
     }
   }
 
-  private corner(x: number, y: number): void {
+  /** The box of what stands, in the frame of the first standing picture's turn; null where nothing stands. */
+  result(): TurnedBox | null {
+    const said = this.said.length > 0;
+    const plain = this.plain.length > 0 && (this.all || this.lastPlain);
+    if (!said && !plain) return null;
     const b = this.box;
-    if (!this.any) {
-      b.x0 = x; b.x1 = x; b.y0 = y; b.y1 = y;
-      this.any = true;
-      return;
+    b.rot = said ? this.saidRot : this.plainRot;
+    const cos = Math.cos(b.rot);
+    const sin = Math.sin(b.rot);
+    let any = false;
+    for (let pass = 0; pass < 2; pass++) {
+      if (pass === 0 ? !said : !plain) continue;
+      const list = pass === 0 ? this.said : this.plain;
+      for (let k = 0; k < list.length; k += 2) {
+        const gx = list[k]!;
+        const gy = list[k + 1]!;
+        // The corner in the frame of the first picture's turn about the item's place.
+        const fx = this.px + gx * cos + gy * sin;
+        const fy = this.py - gx * sin + gy * cos;
+        if (!any) {
+          b.x0 = fx; b.x1 = fx; b.y0 = fy; b.y1 = fy;
+          any = true;
+          continue;
+        }
+        if (fx < b.x0) b.x0 = fx;
+        if (fx > b.x1) b.x1 = fx;
+        if (fy < b.y0) b.y0 = fy;
+        if (fy > b.y1) b.y1 = fy;
+      }
     }
-    if (x < b.x0) b.x0 = x;
-    if (x > b.x1) b.x1 = x;
-    if (y < b.y0) b.y0 = y;
-    if (y > b.y1) b.y1 = y;
+    // The tops are one picture's: where a second picture stands beside it, the box is all the scene knows.
+    const one = this.said.length === CORNERS && !plain;
+    b.top = one ? this.top : null;
+    b.mirror = one && this.mirror;
+    return b;
   }
 }
 
@@ -444,20 +507,20 @@ const turned = new Turned();
  * gives way (give-way.ts): its picture is cut along its own sides. A picture that is not turned: its box on
  * the ground, `rot` 0. `pictures`: how many pictures the painter laid. Null where it lays none. The box is
  * the measure's own, used again at the next call.
- * PICK (src/contracts/world.ts gives a picture no word that says whether it stands or lies on the ground;
- * the painter of the solids lays a painted shadow first and the solid after it, src/world/floors/solids.ts,
- * painterOf): of the pictures a painter lays for a solid the LAST is the solid, and every one before it lies
- * on the ground under it. To undo: a word of the contract for a picture that lies flat, read here.
- * `all`: EVERY picture the painter lays stands, and the box holds them all, in the frame of the first one's
+ * WHICH PICTURE STANDS (the mapper's row O1261): the frame's own word (src/contracts/world.ts, FrameStand.lies,
+ * read by frameInfo). A picture whose frame says 'stands' is the solid, wherever its painter lays it, and
+ * every such picture with it; one whose frame says 'flat' lies on the ground and is never the solid.
+ * PICK, kept for a frame that says nothing (FrameStand: "read as nothing, never as flat, and the scene's own
+ * marked pick stays"; the painter of the solids laid a painted shadow first and the solid after it): of the
+ * pictures a painter lays the LAST is the solid where its frame says nothing, and every one before it that
+ * says nothing lies on the ground under it. To undo: the last lines of Turned.picture and `lastPlain`.
+ * `all`: EVERY picture that says nothing stands, and the box holds them all, in the frame of the first one's
  * turn (the caller's to say: model.ts, decideGives, for a raised row, which the floors' painter lays as one
  * picture a clump of pikes and nothing flat under them; the lead's word of Dec 5, 2026, 7:45 PM MT).
+ * THE TOPS (`top`, `mirror`): of the one picture that stands, where its frame says them (TurnedBox).
  */
 export function turnedBoxOf(painter: WorldPainter, it: DrawItem, all = false): TurnedBox | null {
-  turned.any = false;
-  turned.all = all;
-  turned.box.pictures = 0;
-  turned.px = it.x;
-  turned.py = it.y;
+  turned.begin(all, it.x, it.y);
   painter(asWorldItem(it), turned);
-  return turned.any ? turned.box : null;
+  return turned.result();
 }

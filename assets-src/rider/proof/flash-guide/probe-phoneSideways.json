@@ -1,0 +1,160 @@
+{
+ "note": "MADE BY assets-src/rider/flash-guide.mjs --probe: scratch, never committed.",
+ "window": "phoneSideways",
+ "reduceMotion": false,
+ "name": "sideways phone",
+ "width": 2556,
+ "height": 1179,
+ "replay": "replays/la1-1-none-seed-0.json",
+ "field": "the window's own (the app's windowView)",
+ "sameData": true,
+ "hz": 60,
+ "firstHitAsStored": {
+  "step": 1118,
+  "found": true,
+  "end": null,
+  "hp": 95,
+  "maxHp": 100
+ },
+ "stickLetGoAtStep": 1118,
+ "hits": [
+  {
+   "step": 1118,
+   "hp": 95,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 1359,
+   "hp": 90,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 1429,
+   "hp": 85,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 2030,
+   "hp": 80,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 2076,
+   "hp": 75,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 2192,
+   "hp": 70,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 2585,
+   "hp": 65,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 4546,
+   "hp": 60,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 4579,
+   "hp": 55,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 4818,
+   "hp": 50,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 4937,
+   "hp": 40,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 5419,
+   "hp": 35.25,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 5449,
+   "hp": 30.25,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 5497,
+   "hp": 25.5,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 5563,
+   "hp": 15.5,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 5652,
+   "hp": 10.75,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 5702,
+   "hp": 1,
+   "maxHp": 100,
+   "end": null
+  },
+  {
+   "step": 5733,
+   "hp": 0,
+   "maxHp": 100,
+   "end": "death"
+  }
+ ],
+ "stepsBetweenHits": [
+  241,
+  70,
+  601,
+  46,
+  116,
+  393,
+  1961,
+  33,
+  239,
+  119,
+  482,
+  30,
+  48,
+  66,
+  89,
+  50,
+  31
+ ],
+ "fewestStepsBetweenTwoHits": 30,
+ "after": {
+  "step": 5733,
+  "found": true,
+  "end": "death",
+  "hp": 0,
+  "maxHp": 100
+ },
+ "painterSha256": "f207e8319bdbab96f64c610eb561f64ed48efe0cbf610843461d2882f05b4c97",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)"
+}

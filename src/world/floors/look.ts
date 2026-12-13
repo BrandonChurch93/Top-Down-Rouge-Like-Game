@@ -449,12 +449,16 @@ export const RING_WALL = {
  *    scene's builder's mail of Dec 5, 2026, stamped 9:14 AM MT, (4)).
  *  - `passing`, `shattered`: the words of `state` (the same mail, (2): the rider stands in it; the scene's
  *    gone-barriers.ts, BARRIER_END: it went before its own time). Every other end is drawn as one whose time ran out.
+ *  - `sunk`: the word of `state` of a gone barrier whose end the rules tell a sinking (R181: src/sim/contract/
+ *    types.ts, BARRIER_ENDS, the contract builder's ba538c8dd447da2027c09fda4e6d9bbe3ef01b55; src/contracts/world.ts,
+ *    "THE WORDS OF AN END"; the scene's builder's mail of Dec 10, 2026, 10:26 PM MT). A row so told sinks where it
+ *    stood, as one told `shattered` does; a round block so told is drawn as one whose time ran out.
  *  - `falling`: the word of `form` AND of `state` of a block while it falls (the lead's ruling of Dec 5, 2026,
  *    9:29 AM MT, (5): "solid item, look barrier, state falling, over the bodies until it lands"; the scene's
  *    skylord-blocks.ts, BARRIER_FALLING; its builder's mails of 11:39 and 11:41 AM MT: the item is listed only
  *    where a painter of its own answers for the form, as the foot's does).
  */
-export const RAISED = { look: 'barrier', foot: 'foot', passing: 'passing', shattered: 'shattered', falling: 'falling' } as const;
+export const RAISED = { look: 'barrier', foot: 'foot', passing: 'passing', shattered: 'shattered', sunk: 'sunk', falling: 'falling' } as const;
 
 /**
  * THE PIKE ROW OF LAND 1 (Castellan Vane's Pike Wall; game-plan/ENEMIES-lords.md, V3; the lead's rulings of Dec

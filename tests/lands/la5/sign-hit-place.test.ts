@@ -20,9 +20,12 @@
 // as before. Send the failing test in tests/lands/la5/"). The read of it in the two signatures is the Land 5
 // team's, in a sha after his.
 //
-// CARRIED AS AN EXPECTED FAIL (the lead's rule R47 by his mail ld5a of Dec 9, 2026, 3:42 PM MT). It fails for
-// its own reason: it asserts what the cure hands on. TO LIFT IT: write `it.each` for `it.fails.each`, take
-// EXPECTED FAIL and its brackets out of the name, and take its row out of tests/tools/skips.list.ts.
+// IT WAS CARRIED AS AN EXPECTED FAIL (the lead's rule R47 by his mail ld5a of Dec 9, 2026, 3:42 PM MT) AND IS
+// LIFTED (Dec 10, 2026, the boss roles' builder, in the sha of the cure, by the same rule): the beats hand
+// the hit on as the last word of the seam (src/sim/boss/beat.ts, BeatSeams.hit; held of every role that
+// plays beats in tests/sim/boss/hit-word.test.ts), the mark is off this test and its row is out of
+// tests/tools/skips.list.ts. The paragraph "The build" above tells what stood before that sha; the two
+// signatures still PICK the rider's place until the Land 5 team reads the word.
 //
 // Held, each of the two roles of Land 5 whose signature answers a hit: a weapon's hit on the role's own body,
 // handed to the role with a place it comes from, reaches the signature's seam `hit` with that very hit among
@@ -62,7 +65,7 @@ function listening(name: 'Skylord' | 'Warlord'): { told: Told[]; hitIt: (hit: En
 }
 
 describe('Land 5: a signature is told the hit as the frame handed it, with the place it comes from (LA5-frostpeak-pass.md l.107, l.133)', () => {
-  it.fails.each(['Skylord', 'Warlord'] as const)('EXPECTED FAIL D5 (game-plan/boss-cards/LA5-frostpeak-pass.md l.107, l.133; the cure is boss_roles_builder\'s): the seam hit of the signature of the %s is told the hit with its place', (name) => {
+  it.each(['Skylord', 'Warlord'] as const)('the seam hit of the signature of the %s is told the hit with its place', (name) => {
     const role = listening(name);
     const hit: EnemyHit = { enemyId: 0, amount: 1, weapon: TEST_WEAPON, crit: false, from: role.from };
     role.hitIt(hit);

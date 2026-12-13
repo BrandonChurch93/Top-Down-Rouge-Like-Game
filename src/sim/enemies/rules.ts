@@ -1,6 +1,6 @@
 // The land rules that live in files of their own (ENEMIES-behaviours.md l.502 to l.535), in the plan's own
 // order of lands (the table of l.508 to l.515), and the calls the module makes of them: an authored attack
-// ended, a body was killed, once a tick; a card's aim, a step that carries a body, a start before the body's
+// ended, a giant called helpers, a body was killed, once a tick; a card's aim, a step that carries a body, a start before the body's
 // own, a march, a hazard of its own that leaves. Briar Snags (LA2) and Lingering Bile (LA3) are left by their
 // regulars' own hands (lands/la2.ts leaveSnag, lands/la3.ts leaveBile) and stand in the list for their
 // GIANT alone (ENEMIES-bosses.md l.612, LR74), whose attack's end the boss says through the module's door;
@@ -55,6 +55,11 @@ export function anyRuleEnds(): boolean {
 /** A body's authored attack ended (LandRule.ended): every rule of the list, in the list's order. */
 export function rulesEnded(state: State, ctx: Ctx, host: Host, e: Enemy, end: RuleEnd): void {
   for (const r of RULES) r.ended?.(state, ctx, host, e, end);
+}
+
+/** A giant called helpers (LandRule.called): every rule of the list, in the list's order. */
+export function rulesCalled(state: State, ctx: Ctx, host: Host, body: Enemy, born: readonly Enemy[]): void {
+  for (const r of RULES) r.called?.(state, ctx, host, body, born);
 }
 
 /** A body was killed (LandRule.died). */

@@ -1,0 +1,134 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Giant Iron Juggernaut the Wall Breaker at play tick by tick, the field at 100 percent and his box at 300 percent of the wide window, keys of the branch on main 988badfc - 4284x3062.jpg",
+ "bytes": 2407668,
+ "sha256": "835417730d94f1ee24a34c96be383d128862d8b438a1177c84e20d9886dade3b",
+ "main": "988badfcc1f3260a6bc346f61221a67cef699955",
+ "tree": "TREE: 47881160070d4f6b0998dc8b64180a9d522a8a5e, no uncommitted file of src/ or assets-src/",
+ "replay": "out/work/giants/rides/la6-4-all-keeps-seed-20261202-wide.json",
+ "pack": "out/work/giants/la6/pack",
+ "moment": [
+  "tell",
+  "wallbreaker",
+  "0"
+ ],
+ "nth": 0,
+ "eachPixelTimes": 3,
+ "closeCellPx": [
+  238,
+  190
+ ],
+ "fieldCellPx": [
+  714,
+  443
+ ],
+ "marginsL": {
+  "beside": 0.3,
+  "above": 0.2,
+  "below": 0.4
+ },
+ "stillsTheItemPaintsTheSame": 11,
+ "neighboursOnePicture": 0,
+ "movedInside": [],
+ "cells": [
+  {
+   "after": 9,
+   "step": 13716,
+   "tick": 13536,
+   "phase": "tell",
+   "attack": "wallbreaker",
+   "key": "breaker-tell-1",
+   "sha256": "970ffe5e22f7c02ec14d21f1a834a4a24c28944a2d2c1d7b0c0263ffc27ed7b0"
+  },
+  {
+   "after": 29,
+   "step": 13736,
+   "tick": 13556,
+   "phase": "tell",
+   "attack": "wallbreaker",
+   "key": "breaker-tell-2",
+   "sha256": "7a3ce4b6cade8f2c8f1003c0e2aba3aeb984a62d1a50949f8c3d08caca3c99eb"
+  },
+  {
+   "after": 48,
+   "step": 13755,
+   "tick": 13575,
+   "phase": "tell",
+   "attack": "wallbreaker",
+   "key": "breaker-tell-3",
+   "sha256": "6581d4480822575abd8073439d9bf2cc66417aaccb6df3be4ac24c548457ef83"
+  },
+  {
+   "after": 68,
+   "step": 13775,
+   "tick": 13595,
+   "phase": "tell",
+   "attack": "wallbreaker",
+   "key": "breaker-tell-4",
+   "sha256": "b26df9f7e52afd037f9c7ebc606f6529239c5a3748e37d71d908c1975ace3c30"
+  },
+  {
+   "after": 86,
+   "step": 13793,
+   "tick": 13613,
+   "phase": "strike",
+   "attack": "wallbreaker",
+   "key": "breaker-strike-1",
+   "sha256": "5133ad91bc56e23c696c7209e3eef68eca1eb25fd007344ee6cfe311935e6422"
+  },
+  {
+   "after": 107,
+   "step": 13814,
+   "tick": 13634,
+   "phase": "strike",
+   "attack": "wallbreaker",
+   "key": "breaker-strike-1",
+   "sha256": "ae66f96d1fc88181c2f98124036932d7f342f657b46a8cdf13d5af9d59a6c5e6"
+  },
+  {
+   "after": 124,
+   "step": 13831,
+   "tick": 13651,
+   "phase": "slam",
+   "attack": "wallbreaker",
+   "key": "breaker-strike-2",
+   "sha256": "aabb8f7a638b4dc58df5fafe09d76333f9281a033b290d12099350320f3d76f1"
+  },
+  {
+   "after": 141,
+   "step": 13848,
+   "tick": 13668,
+   "phase": "recovery",
+   "attack": "wallbreaker",
+   "key": "breaker-recovery-1",
+   "sha256": "2918c4fd2c0a3d441d7f2f2d662557a9fd0f7d71f7d138d9c577d0dbb0c33a13"
+  },
+  {
+   "after": 165,
+   "step": 13872,
+   "tick": 13692,
+   "phase": "recovery",
+   "attack": "wallbreaker",
+   "key": "breaker-recovery-2",
+   "sha256": "e389e1dd1907ffa35933a4e5ccc2398035b4e7d97abb5d307215231f9ca21630"
+  },
+  {
+   "after": 189,
+   "step": 13896,
+   "tick": 13716,
+   "phase": "recovery",
+   "attack": "wallbreaker",
+   "key": "breaker-recovery-3",
+   "sha256": "ae5dca80f1086fe671fe186e4d57a0908a962dab98e59aa8ac383b2671a12a7b"
+  },
+  {
+   "after": 231,
+   "step": 13938,
+   "tick": 13758,
+   "phase": "opening",
+   "attack": "wallbreaker",
+   "key": "open-1",
+   "sha256": "04be5dc197e25464f516eb9b9b060f9d38562f2c4a7c3c95580a900563f17565"
+  }
+ ],
+ "factsSha256": "af8d8ad8afa811151db41521c3e1029a722db8ffb1d74469b0483e24e2f24e7b"
+}

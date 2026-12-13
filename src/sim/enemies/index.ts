@@ -20,14 +20,14 @@ import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
 import { glamourStage } from './glamour';
-import { shotsCleared, shotsEnded, shotsNoted, shotsOver } from './skirmisher';
+import { shotsCleared, shotsEnded, shotsNoted, shotsOver, teachesPool } from './skirmisher';
 import { blastsCleared } from './sapper';
 import { broodsCleared } from './splitter';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { cardBox, insideRing, ringWall, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
 import { arenaOver, carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
-import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
+import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesCalled, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { escapes, escaping, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, has, markTougher, marked, num, tougher } from './reads';
@@ -347,6 +347,8 @@ interface Book {
   beat: string;
   told: boolean;
   held: number;
+  /** True while the beat teaches a pool (./skirmisher.ts, teachesPool): no body that is not of the beat takes a counted place. */
+  pool: boolean;
 }
 
 /**
@@ -412,6 +414,7 @@ function openBook(state: State, ctx: Ctx): Book {
   const b: Book = {
     budget: warningBudget(state.meta.level.land), gap: ctx.ticks(startGapS()), used: 0, stage: [], claims: [], starts: new Map(),
     beat: lesson === null ? '' : lesson.role, told: lesson !== null && lesson.told, held: 0,
+    pool: lesson !== null && teachesPool(state, ctx),
   };
   for (const o of state.enemies) {
     if (o.owner !== 'enemies' || o.gone) continue;
@@ -599,6 +602,8 @@ function followUp(state: State, ctx: Ctx, e: Enemy, inits: readonly Omit<Hazard,
  *    PICK (l.38, "earliest ready ordinary enemy"; l.646, "at most one active warning of that new role"): a
  *    body of the new role that is refused by that hold notes no claim, as a StartGap refusal notes none: it is
  *    not ready while the hold stands. To undo: note the claim before that return.
+ *  - The Toad's reveal with them (l.272): while its beat teaches a pool, no body that is not of the beat
+ *    takes a counted place (./skirmisher.ts, teachesPool).
  */
 function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean, laid?: () => readonly Laid[]): boolean {
   const ai = aiOf(e);
@@ -626,6 +631,11 @@ function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean, laid?: (
   if (mine && b.held > 0) return false;
   const reserve = b.beat !== '' && !b.told && b.held === 0;
   const counted = SWITCHES.unmarkedStrikeTakesPlace || !unmarked;
+  // The Toad's reveal (l.272, "A regular reveal teaches one pool before mixing it with other announced
+  // attacks"; ./skirmisher.ts, teachesPool, its picks there): while the beat teaches a pool, a body that is
+  // not of the beat, an elite too, takes no counted place. It notes no claim: it is not ready while the
+  // pool is taught, as for StartGap and for the beat's own hold.
+  if (counted && b.pool && !mine) return false;
   const waiting = ai.ask !== undefined && ai.ask >= tick - 1;
   const since = waiting ? ai.since! : tick;
   if (counted) {
@@ -2734,9 +2744,10 @@ export const enemies: EnemiesModule = {
 
   // R89's door (src/sim/contract/modules.ts, EnemiesModule: "the four calls by which a boss's body asks its
   // land's rule at an inherited attack ... the enemies' side fills them, each rule answering for the bodies
-  // that carry it (a body that carries none is answered as if no rule stood)"; ENEMIES-behaviours.md l.159):
-  // each call hands the boss's body on to the list of the land's rules (rules.ts), with the host a hand of
-  // this module is lent, and gives the list's answer back. No state is kept here: a rule keeps its own on
+  // that carry it (a body that carries none is answered as if no rule stood)"; ENEMIES-behaviours.md l.159),
+  // and the fifth of its family (EnemiesModule.landRuleCalled, the helpers a giant calls; the row O2391):
+  // each of the five calls hands the boss's body on to the list of the land's rules (rules.ts), with the host
+  // a hand of this module is lent, and gives the list's answer back. No state is kept here: a rule keeps its own on
   // the body. Which body carries a rule, and what the rule does at a giant, is the rule's own file's.
   landRuleAim(state: State, ctx: Ctx, body: Enemy, card: string, plain: Vec): Vec | null {
     return rulesAim(state, ctx, hostOf(state, ctx), body, card, plain);
@@ -2757,5 +2768,10 @@ export const enemies: EnemiesModule = {
 
   landRuleEnded(state: State, ctx: Ctx, body: Enemy, end: LandRuleEnd): void {
     rulesEnded(state, ctx, hostOf(state, ctx), body, end);
+  },
+
+  // The fifth word: the helpers of one call of a giant, handed on as the boss gave them, once.
+  landRuleCalled(state: State, ctx: Ctx, body: Enemy, born: readonly Enemy[]): void {
+    rulesCalled(state, ctx, hostOf(state, ctx), body, born);
   },
 };

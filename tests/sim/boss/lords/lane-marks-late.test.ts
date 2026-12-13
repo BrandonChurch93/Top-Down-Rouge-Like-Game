@@ -1,16 +1,17 @@
-// The lanes of the lords of lands 5 to 8 (O822; BUILD-36 and the lead's rule of Dec 3, 2026, 5:27 PM MT, as
-// lane-marks.test.ts asks it of lands 1 to 4, whose measure this file repeats): "what hurts, what is told and
-// what the way-out asks is a capsule as wide as the lane, drawn in at both ends ... the card's rectangle is
-// carried in the hazard's mark as a box for the paint", and "the paint at no time shows less than what hurts".
-// Every card of these four lords whose Tell names a Charge lane, a Stampede lane or a Bolt line that the
-// build lays as a lane, at every tick of rides through every phase: its mark is the contract's box of the
-// family its Tell names, and the capsule that is told or hurts lies wholly inside that box. What a test
+// The lanes of the lords of lands 5 to 8 (O822; BUILD-36, as lane-marks.test.ts asks it of lands 1 to 4,
+// whose measure this file repeats): "nothing of a lane hurts beyond its card's rectangle", and "the paint at
+// no time shows less than what hurts". Every card of these four lords whose Tell names a Charge lane, a
+// Stampede lane or a Bolt line that the build lays as a lane, at every tick of rides through every phase:
+// its mark is the contract's box of the family its Tell names, what is told and what hurts is a box too (the
+// lead's ruling on the keeper's row O823: the capsule that stood in until Dec 10, 2026 "ends with the box"),
+// the told lane is the very rectangle that is painted, and what hurts lies wholly inside it. What a test
 // expects is the plan's own line (plan-lords.ts); the rides' counts and places are the test's.
-// F5 Glass Faults' two Bolt lines join at a corner that "never becomes a gap" (l.436): an arm is no lane drawn
-// in at its corner, and its mark is the least box along the arm that holds it whole (geometry.ts, boxRound).
-// NOT HERE: F1 Boreal Sweep (its Tell is a Cone; its beam is a lane in the strike alone).
+// F5 Glass Faults' two Bolt lines join at a corner that "never becomes a gap" (l.436): an arm begins half a
+// width behind the corner, where the other arm's rectangle lies too (sovereign.ts, arm).
+// NOT HERE: F1 Boreal Sweep (its Tell is a Cone; its beam is a capsule in the strike alone, by the contract's
+// rule of its word: marks.ts, frontStrays).
 import { describe, expect, it } from 'vitest';
-import type { BoxShape, DangerMarkKind, Hazard, Shape } from '../../../../src/sim/contract/index';
+import type { BoxShape, DangerMarkKind, Hazard } from '../../../../src/sim/contract/index';
 import { enter, kit, lordFixture, rideRound, tick, toPhase } from './helpers';
 import { planCard, takeWords } from './plan-lords';
 
@@ -57,19 +58,24 @@ const TURN = 2 * Math.PI;
 /** The slack of a sum of floats, far under any measure of the game. */
 const EPS = 1e-9;
 
-type Capsule = Shape & { kind: 'capsule' };
-
-/** Where a capsule's two ends lie in a box's own frame: the farthest along its length either way, and across. */
-function inBox(c: Capsule, b: BoxShape): { back: number; front: number; side: number; half: number } {
+/**
+ * Where a box lies in another box's own frame: the farthest of its four corners along that length either
+ * way, and across (a box of no length is its middle alone: types.ts, BoxShape, as every reader reads it).
+ */
+function inBox(c: BoxShape, b: BoxShape): { back: number; front: number; side: number; half: number } {
   const half = Math.hypot(b.hx, b.hy);
   const ux = half > 0 ? b.hx / half : 1;
   const uy = half > 0 ? b.hy / half : 0;
   const on = (x: number, y: number): number => (x - b.x) * ux + (y - b.y) * uy;
   const off = (x: number, y: number): number => Math.abs((y - b.y) * ux - (x - b.x) * uy);
+  const long = Math.hypot(c.hx, c.hy);
+  const corners: [number, number][] = [];
+  if (long === 0) corners.push([c.x, c.y]);
+  else for (const end of [-1, 1]) for (const side of [-1, 1]) corners.push([c.x + end * c.hx - (side * c.w * c.hy) / long, c.y + end * c.hy + (side * c.w * c.hx) / long]);
   return {
-    back: Math.min(on(c.x0, c.y0), on(c.x1, c.y1)) - c.r,
-    front: Math.max(on(c.x0, c.y0), on(c.x1, c.y1)) + c.r,
-    side: Math.max(off(c.x0, c.y0), off(c.x1, c.y1)) + c.r,
+    back: Math.min(...corners.map(([x, y]) => on(x, y))),
+    front: Math.max(...corners.map(([x, y]) => on(x, y))),
+    side: Math.max(...corners.map(([x, y]) => off(x, y))),
     half,
   };
 }
@@ -101,7 +107,11 @@ describe('a lord\'s lane of lands 5 to 8 carries its card\'s rectangle in its ma
             tick(f);
             for (const h of f.state.hazards) {
               const card = cards.find((c) => c.name === h.attack);
-              if (h.owner !== 'boss' || h.phase === 'spent' || !card || h.shape.kind !== 'capsule') continue;
+              // Of these cards' marks the lanes alone: a stretch with a length and a width (a card may lay a
+              // fan or a round beside its lane).
+              if (h.owner !== 'boss' || h.phase === 'spent' || !card || (h.shape.kind !== 'box' && h.shape.kind !== 'capsule')) continue;
+              // A lane is the contract's box (the keeper's row O823): no capsule stands in for it.
+              if (h.shape.kind !== 'box') { fault(h, `it is a ${h.shape.kind}, not the lane's rectangle`); continue; }
               const count = seen.get(card.name)!;
               count[h.phase] += 1;
               const m = h.mark;
@@ -114,10 +124,10 @@ describe('a lord\'s lane of lands 5 to 8 carries its card\'s rectangle in its ma
               // What is told or hurts lies wholly inside the rectangle that is painted.
               if (at.back < -at.half - EPS || at.front > at.half + EPS) fault(h, `it reaches ${Math.max(-at.half - at.back, at.front - at.half)} past an end of its mark`);
               if (at.side > m.shape.w + EPS) fault(h, `it reaches ${at.side - m.shape.w} past a side of its mark`);
-              // A told lane at least as long as it is wide is the whole rectangle with its four corners short.
-              if (h.phase === 'tell' && at.half >= m.shape.w) {
+              // A told lane is the whole rectangle that is painted, its four corners with it, at every length.
+              if (h.phase === 'tell') {
                 count.whole += 1;
-                if (Math.abs(h.shape.r - m.shape.w) > EPS) fault(h, `it is told ${h.shape.r + h.shape.r} wide in a mark ${m.shape.w + m.shape.w} wide`);
+                if (at.half > 0 && Math.abs(at.side - m.shape.w) > EPS) fault(h, `it is told ${at.side + at.side} wide in a mark ${m.shape.w + m.shape.w} wide`);
                 if (Math.abs(at.back + at.half) > EPS || Math.abs(at.front - at.half) > EPS) fault(h, 'it is told shorter than its mark');
               }
             }

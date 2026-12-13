@@ -84,7 +84,16 @@ describe('the bit `reduceMotion` on a row of the marks', () => {
   // paint.ts; it went red, as it should, when the two seams of a Clamp box learnt the same step,
   // clamp.test.ts, MARKS 198; the step itself is PICK 83, mine by Rule 24): read in seven places of
   // paint.ts, the seventh where a lane's tell is asked whether it wears the Clamp's seams (clampOf).
-  it('the bit is named once and read by the lane\'s chevrons, a cone\'s swept edge, a lane\'s teeth, a Dive\'s turning pair, a Shockwave ring\'s ticks, a Fissure\'s pale head and a Clamp\'s two seams alone', () => {
+  // RESTATED Dec 10, 2026, 12:46 AM MT (before: "and a Clamp's two seams alone", the bit named eight times in
+  // paint.ts; it went red, as it should, when the one stripe of B5 The Toll Returns learnt the same step,
+  // toll-signs.test.ts, MARKS 206; the step itself is PICK 88 (f), mine by Rule 24): read in eight places of
+  // paint.ts, the eighth where a front's tell is asked whether it wears the Toll's two signs (tollOf).
+  // RESTATED Dec 10, 2026, 3:02 AM MT (before: "and the one stripe of the Toll alone", the bit named in no
+  // file but numbers.ts and paint.ts; it went red, as it should, when the Sand-Khan's entry trails learnt a
+  // step of their own, fork-trail.test.ts, MARKS 209; the step itself is PICK 96, mine by Rule 24): read in
+  // ONE place of fork-trail.ts too (named twice there: where it is brought in, where it is read), the first
+  // painter of a file of its own that reads it.
+  it('the bit is named once and read by the lane\'s chevrons, a cone\'s swept edge, a lane\'s teeth, a Dive\'s turning pair, a Shockwave ring\'s ticks, a Fissure\'s pale head, a Clamp\'s two seams, the one stripe of the Toll and the Sand-Khan\'s entry trails alone', () => {
     const dir = new URL('../../../src/world/marks/', import.meta.url);
     const files = readdirSync(dir).filter((f) => f.endsWith('.ts'));
     expect(files.length).toBeGreaterThan(3);
@@ -93,8 +102,11 @@ describe('the bit `reduceMotion` on a row of the marks', () => {
       const text = readFileSync(new URL(f, dir), 'utf8');
       const named = count(text, 'REDUCE_MOTION_BIT');
       if (f === 'numbers.ts') expect(named, f).toBe(1);
-      else if (f === 'paint.ts') expect(named, f).toBe(8);
-      else {
+      else if (f === 'paint.ts') expect(named, f).toBe(9);
+      else if (f === 'fork-trail.ts') {
+        expect(named, f).toBe(2);
+        expect(text, f).not.toContain('reduceMotion');
+      } else {
         expect(named, f).toBe(0);
         expect(text, f).not.toContain('reduceMotion');
       }

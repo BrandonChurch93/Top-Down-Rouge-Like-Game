@@ -65,3 +65,15 @@ python3 assets-src/fx-hunt/hunt_fade_sheet.py <stills> --main 988badfc --head <s
 - `proof/hunt-fade.measures.json`: every moment's place, ticks laid and ticks the painter saw, the ring measured on the still, the mean step of each cell.
 - THE MOMENT SHOWN: the dev page draws a tick at the end of its step, so the painter sees the ticks laid less one; the job reads that share from the sink the game's painter was handed (`effectsDev.huntMarkDrawn`) and lays that much more. Every count of ticks on the sheet is what the painter saw.
 
+## The mark on the game's own page, as a player meets it (Dec 10, 2026; no take)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. A working look under the guard.
+
+- `mark_game_moments.py`, `mark_game_sheet.py` (their heads say what each picks and proves). `proof/`: "Dusk Knight - The Wild Hunts mark on the games page, laid, fading and gone, four windows, the page of 9d6bd0ab - main 57b00891 - 1476x1868.png", `hunt-mark-in-game.measures.json` and the moments of each window (`hunt-mark-in-game.<window>.moments.json`).
+1. A ride a window: `node assets-src/fx-curse/rooted_ride.mjs --weapon the_wild_hunt --level LA1.5 --window <wide|ipad|phoneUpright|phoneSideways> --until 9000 --out out/work/rooted/hunt` (on land 1 level 1 the rules list no mark in 3,000 steps: a dive ends its foe there).
+2. Its moments: `python3 assets-src/fx-hunt/mark_game_moments.py out/work/rooted/hunt/the_wild_hunt-la1-5-<w>.scan.json --out out/work/rooted/hunt/<w>.moments.json`.
+3. Its cells, one page job at a time: `python3 assets-src/fx-curse/rooted_stills.py out/work/rooted/hunt/<w>.moments.json --replay out/work/rooted/hunt/the_wild_hunt-la1-5-<w>.json --out out/work/rooted/hunt/cells`.
+4. `python3 assets-src/fx-hunt/mark_game_sheet.py --cells out/work/rooted/hunt/cells --main <sha> --head <sha of the page> --out assets-src/fx-hunt/proof`.
+
+PICKS: mark_game_moments.py l.32 to 33 (INTO, EDGE); mark_game_sheet.py l.40 to 42 (CUT, BAND, SEARCH).
+

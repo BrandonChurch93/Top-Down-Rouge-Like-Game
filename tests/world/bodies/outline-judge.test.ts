@@ -69,8 +69,17 @@ interface Judge {
 // phone (1.98, one place) and the Boar Raider's elite on the iPad (1.99, two places).
 // BY THE BAR'S READING IN LENGTHS (the lead's ruling of Dec 6, 2026, 2:37 AM MT): MEASURED by the judge, 0 (a body, a window) under the
 // gate on the whole floor; by the old reading of 2 px: body-la1-gargoyle-hound.regular, phoneSideways (1.98, now 2.19), body-la1-boar-raider-elite.elite, ipad (1.99, now 2.45).
-const NAMED_WHOLE: string[] = [
-];
+// ON THE CUT OF T64 (MEASURED by the judge on 932aadc73663e2912df2035289db7c95cc6d1c49, Dec 10, 2026, 11:25 to 11:55 AM MT; named to the
+// lead and to the landing builder by the mails of noon; RULED BY THE LEAD Dec 10, 2026, 12:15 PM MT: "the round goes with the
+// Crow-Swarms 1.97 named in NAMED_WHOLE and held by the test ... the cure leads the round after", the keeper's row O2763,
+// owners the bodies' builder and the floors' builder): the Carrion Crow-Swarm on the computer holds ONE place of
+// 555 of the whole floor under the gate, 1.97 at (901, 901) of the still, plain grass; on main 57b00891's floor it held the gate
+// there (the lowest of the whole floor was 2.18, another body). Its source did not move in the round; src/world/floors did.
+// ON THE DRY CUT OF THE FIFTH ROUND (MEASURED by the judge on 16dba55d0a74fd2d21327e11b56d6aacd44548b9, Dec 10, 2026, 6:15 to
+// 6:44 PM MT; the lead's order of 6:00 PM MT): 0 (a body, a window) under the gate on the whole floor. The Carrion Crow-Swarm
+// on the computer left the list: 2.14 at (901, 901) of the still, the lowest of the whole floor (it was 1.97 there). Its
+// source did not move; src/world/floors did (the floors builder's head 537b2143 lies in that cut). The row O2763 is the keeper's to close.
+const NAMED_WHOLE: string[] = [];
 /**
  * The same of a body pressed against a solid of the level from every side (the judge's walk round each solid).
  * One, NAMED to the lead with the hand-in of T48 (rule 7 of kit/addenda/027-the-outlines-pale-line.md): the Siege
@@ -146,6 +155,8 @@ const NAMED_WHOLE: string[] = [
 const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid: string; still: string }[] = [
   { at: 'body-la1-warhorn-herald.regular, wide', p10: '1.91', px: [1033, 449], solid: 'long 3', still: 'over-long' },
   { at: 'body-la1-warhorn-herald.regular, ipad', p10: '1.75', px: [1012, 720], solid: 'long 3', still: 'over-long' },
+  // on the dry cut of the fifth round (16dba55d, Dec 10, 2026): 1.99 beside the small solid 5, as before T64; on the cut of T64
+  // (932aadc7) it was 1.98 at (671, 1196) beside the long solid 3
   { at: 'body-la1-warhorn-herald.regular, phoneUpright', p10: '1.99', px: [579, 1233], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-warhorn-herald.regular, phoneSideways', p10: '1.95', px: [1327, 508], solid: 'long 3', still: 'over-long' },
   // ENTERED AT THE CLOSER CUT OF THE EIGHT (9a31575d): named to the lead Dec 7, 2026, 11:30 PM MT; RULED BY THE LEAD 12:04 AM
@@ -155,6 +166,8 @@ const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid:
   { at: 'body-la1-siege-sapper.regular, ipad', p10: '1.90', px: [1054, 723], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-carrion-crow-swarm.regular, wide', p10: '1.80', px: [972, 528], solid: 'small 5', still: 'over-small' },
   { at: 'body-la1-carrion-crow-swarm.regular, ipad', p10: '1.86', px: [938, 752], solid: 'small 5', still: 'over-small' },
+  // on the dry cut of the fifth round (16dba55d, Dec 10, 2026): 1.97 beside the small solid 5, as before T64; on the cut of T64
+  // (932aadc7) it was 1.95 at (500, 1287) beside the long solid 3
   { at: 'body-la1-carrion-crow-swarm.regular, phoneUpright', p10: '1.97', px: [505, 1260], solid: 'small 5', still: 'over-small' },
   // ENTERED AT THE CLOSER CUT OF THE EIGHT (9a31575d), as the Sapper above: named Dec 7, 2026, 11:30 PM MT; RULED BY THE LEAD
   // 12:04 AM Dec 8.
@@ -163,10 +176,10 @@ const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid:
   // 7e5612b0). It left the list on Dec 9, 2026: at the closer cut of the two tougher forms (the knight painter's
   // b6e80638, in the sheets builder's pack 0dbcadd2) the judge names it under the gate against no solid (MEASURED by the
   // judge on 0dbcadd2, 4:49 to 5:15 PM MT). The list is held exactly, so a pair that comes back turns this test red.
-  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.88', px: [312, 1133], solid: 'small 5', still: 'over-small' },
-  // named to the lead and to the sheets builder Dec 6, 2026, on the closer trial (17a8a7a7): in front of a solid alone; its
-  // open floor and its whole floor are over the gate in every window.
-  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneSideways', p10: '1.95', px: [1001, 444], solid: 'small 5', still: 'over-small' },
+  // THE QUARRELMASTER (the giants painter's part) STOOD HERE on both phones since Dec 6, 2026 (1.88 at (312, 1133) and 1.95 at
+  // (1001, 444), each beside the small solid 5). It left the list on Dec 10, 2026: on the dry cut of the fifth round
+  // (16dba55d, the giants painter's head 8291a632 in it) the judge names it under the gate against no solid in any window
+  // (the lowest of its walk 2.17, wide). The list is held exactly, so a pair that comes back turns this test red.
 ];
 const NAMED_TOUCHING: string[] = NAMED_TOUCHING_AT.map((n) => n.at);
 const judge = (existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : null) as Judge | null;

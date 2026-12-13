@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { at } from '../../tools/lib.mjs';
 import { ENCODER, HAND_HELD, clipLength, encoderFound, heldCount, heldSource, heldWords, writeClip } from '../../tools/views.mjs';
 

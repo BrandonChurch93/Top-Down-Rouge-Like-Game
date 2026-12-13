@@ -1,0 +1,1404 @@
+{
+ "note": "MADE BY assets-src/body-la1-brigand-crossbowman-tougher/tell-now.py of the cuts of tell-now.mjs (scratch, never committed).",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "quality": 92,
+ "replay": [
+  "judged/la1-10-all-seed-20261203-ipad.json",
+  "judged/la1-8-none-seed-20261204-wide.json",
+  "judged/la1-8-none-seed-20261203-ipad.json",
+  "judged/la1-8-none-seed-20261203-phone-upright.json",
+  "judged/la1-8-none-seed-20261205-phone-sideways.json"
+ ],
+ "base": "/public/assets/",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "key": "body-la1-brigand-crossbowman-tougher/windup-3",
+ "sight": {
+  "forward_L": 0.2964,
+  "up_L": 0.3552,
+  "from": "assets-src/body-la1-brigand-crossbowman-tougher/release.json",
+  "squareL": 0.3
+ },
+ "boxL": [
+  -1.3,
+  -1.5,
+  1.3,
+  0.6
+ ],
+ "proved": [
+  {
+   "window": "wide",
+   "name": "wide screen",
+   "width": 1920,
+   "height": 1080,
+   "replay": "judged/la1-8-none-seed-20261204-wide.json",
+   "ridesWithoutSuchAHold": [
+    {
+     "replay": "judged/la1-10-all-seed-20261203-ipad.json",
+     "level": "LA1.10",
+     "stepsPlayed": 61298,
+     "holdsPassedOverThatDidNotComeToHisShot": []
+    }
+   ],
+   "level": "LA1.8",
+   "field": "the replay's",
+   "sameData": true,
+   "pxPerL": 80,
+   "cut": {
+    "w": 208,
+    "h": 168
+   },
+   "stepsTheKeyIsLaidOn": [
+    10992,
+    10993,
+    10994,
+    10995,
+    10996,
+    10997,
+    10998,
+    10999,
+    11000
+   ],
+   "standIns": [],
+   "releaseKeyLaidAtHisPlaceOnTheStepAfter": "body-la1-brigand-crossbowman-tougher/strike-1",
+   "holdsPassedOverThatDidNotComeToHisShot": [],
+   "thePlaceProvedOnStep": null,
+   "stillsShown": [
+    10992,
+    10996,
+    11000
+   ],
+   "pixelsThatDifferBetweenTheStillsShown": [
+    32924,
+    33868
+   ],
+   "steps": [
+    {
+     "step": 10992,
+     "tick": 10972,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 1,
+     "itsMiddleBehindTheSightPx": 4.1,
+     "itsMiddleAboveTheSightPx": 1.4,
+     "laidInTheCut": 48,
+     "sightOnTheCutPx": [
+      127.6,
+      91.9
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 0,
+     "shapesByCodeAtHisSight": 0,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_d": 1,
+      "floor-la1/wear_a": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_b_quiet": 1,
+      "floor-la1/paving_c_quiet": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 281,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.5997813947861286,
+      "fy": 0.8001639072517619,
+      "offPx": 4.786811843483492
+     }
+    },
+    {
+     "step": 10993,
+     "tick": 10973,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 54,
+     "sightOnTheCutPx": [
+      128.0,
+      91.2
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_d": 1,
+      "floor-la1/wear_a": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_b_quiet": 1,
+      "floor-la1/paving_c_quiet": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 281,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.5997813947861286,
+      "fy": 0.8001639072517619,
+      "offPx": 5.235774086027305
+     }
+    },
+    {
+     "step": 10994,
+     "tick": 10974,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 54,
+     "sightOnTheCutPx": [
+      127.3,
+      91.6
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_d": 1,
+      "floor-la1/wear_a": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_b_quiet": 1,
+      "floor-la1/paving_c_quiet": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 281,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.5997813947861286,
+      "fy": 0.8001639072517619,
+      "offPx": 4.916888632436004
+     }
+    },
+    {
+     "step": 10995,
+     "tick": 10975,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 55,
+     "sightOnTheCutPx": [
+      127.9,
+      92.0
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_d": 1,
+      "floor-la1/wear_a": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_b_quiet": 1,
+      "floor-la1/paving_c_quiet": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 281,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.5997813947861286,
+      "fy": 0.8001639072517619,
+      "offPx": 6.496146907504584
+     }
+    },
+    {
+     "step": 10996,
+     "tick": 10976,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 55,
+     "sightOnTheCutPx": [
+      127.4,
+      91.6
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_d": 1,
+      "floor-la1/wear_a": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_b_quiet": 1,
+      "floor-la1/paving_c_quiet": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 281,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.5997813947861286,
+      "fy": 0.8001639072517619,
+      "offPx": 5.927933335697813
+     }
+    },
+    {
+     "step": 10997,
+     "tick": 10977,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 54,
+     "sightOnTheCutPx": [
+      128.0,
+      91.4
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_d": 1,
+      "floor-la1/wear_a": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_b_quiet": 1,
+      "floor-la1/paving_c_quiet": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 281,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.5997813947861286,
+      "fy": 0.8001639072517619,
+      "offPx": 5.964053053281544
+     }
+    },
+    {
+     "step": 10998,
+     "tick": 10978,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 54,
+     "sightOnTheCutPx": [
+      128.0,
+      91.6
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_d": 1,
+      "floor-la1/wear_a": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_b_quiet": 1,
+      "floor-la1/paving_c_quiet": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 281,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.5997813947861286,
+      "fy": 0.8001639072517619,
+      "offPx": 5.489989341636652
+     }
+    },
+    {
+     "step": 10999,
+     "tick": 10979,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 54,
+     "sightOnTheCutPx": [
+      127.6,
+      91.7
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_d": 1,
+      "floor-la1/wear_a": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_b_quiet": 1,
+      "floor-la1/paving_c_quiet": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 281,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.5997813947861286,
+      "fy": 0.8001639072517619,
+      "offPx": 6.536243452950872
+     }
+    },
+    {
+     "step": 11000,
+     "tick": 10980,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 54,
+     "sightOnTheCutPx": [
+      127.8,
+      92.0
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_d": 1,
+      "floor-la1/wear_a": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_b_quiet": 1,
+      "floor-la1/paving_c_quiet": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 281,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.5997813947861286,
+      "fy": 0.8001639072517619,
+      "offPx": 5.172465575389587
+     }
+    }
+   ]
+  },
+  {
+   "window": "ipad",
+   "name": "iPad",
+   "width": 2048,
+   "height": 1536,
+   "replay": "judged/la1-10-all-seed-20261203-ipad.json",
+   "ridesWithoutSuchAHold": [],
+   "level": "LA1.10",
+   "field": "the replay's",
+   "sameData": true,
+   "pxPerL": 122.06164491709188,
+   "cut": {
+    "w": 317,
+    "h": 256
+   },
+   "stepsTheKeyIsLaidOn": [
+    11119,
+    11120,
+    11121,
+    11122,
+    11123,
+    11124,
+    11125,
+    11126,
+    11127
+   ],
+   "standIns": [],
+   "releaseKeyLaidAtHisPlaceOnTheStepAfter": "body-la1-brigand-crossbowman-tougher/strike-1",
+   "holdsPassedOverThatDidNotComeToHisShot": [],
+   "thePlaceProvedOnStep": null,
+   "stillsShown": [
+    11119,
+    11123,
+    11127
+   ],
+   "pixelsThatDifferBetweenTheStillsShown": [
+    70716,
+    69476
+   ],
+   "steps": [
+    {
+     "step": 11119,
+     "tick": 10879,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 4,
+     "itsMiddleBehindTheSightPx": 6.3,
+     "itsMiddleAboveTheSightPx": 2.4,
+     "laidInTheCut": 20,
+     "sightOnTheCutPx": [
+      122.2,
+      139.4
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 0,
+     "shapesByCodeAtHisSight": 0,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_c": 1,
+      "floor-la1/wear_e": 1,
+      "floor-la1/paving_a_p7": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 813,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.5447971831253534,
+      "fy": -0.8385678441597199,
+      "offPx": 9.63412659734507
+     }
+    },
+    {
+     "step": 11120,
+     "tick": 10880,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 26,
+     "sightOnTheCutPx": [
+      122.1,
+      140.1
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_c": 1,
+      "floor-la1/wear_e": 1,
+      "floor-la1/paving_a_p7": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 813,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.5447971831253534,
+      "fy": -0.8385678441597199,
+      "offPx": 9.609088004515272
+     }
+    },
+    {
+     "step": 11121,
+     "tick": 10881,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 26,
+     "sightOnTheCutPx": [
+      122.9,
+      139.8
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_c": 1,
+      "floor-la1/wear_e": 1,
+      "floor-la1/paving_a_p7": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 813,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.5447971831253534,
+      "fy": -0.8385678441597199,
+      "offPx": 9.58622245026907
+     }
+    },
+    {
+     "step": 11122,
+     "tick": 10882,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 26,
+     "sightOnTheCutPx": [
+      122.8,
+      139.5
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_c": 1,
+      "floor-la1/wear_e": 1,
+      "floor-la1/paving_a_p7": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 813,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.5447971831253534,
+      "fy": -0.8385678441597199,
+      "offPx": 9.672944864332743
+     }
+    },
+    {
+     "step": 11123,
+     "tick": 10883,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 26,
+     "sightOnTheCutPx": [
+      122.3,
+      139.6
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_c": 1,
+      "floor-la1/wear_e": 1,
+      "floor-la1/paving_a_p7": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 813,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.5447971831253534,
+      "fy": -0.8385678441597199,
+      "offPx": 9.64349537828694
+     }
+    },
+    {
+     "step": 11124,
+     "tick": 10884,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 26,
+     "sightOnTheCutPx": [
+      122.8,
+      139.7
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_c": 1,
+      "floor-la1/wear_e": 1,
+      "floor-la1/paving_a_p7": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 813,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.5447971831253534,
+      "fy": -0.8385678441597199,
+      "offPx": 9.616747379856402
+     }
+    },
+    {
+     "step": 11125,
+     "tick": 10885,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 26,
+     "sightOnTheCutPx": [
+      122.3,
+      139.8
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_c": 1,
+      "floor-la1/wear_e": 1,
+      "floor-la1/paving_a_p7": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 813,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.5447971831253534,
+      "fy": -0.8385678441597199,
+      "offPx": 10.017581633123848
+     }
+    },
+    {
+     "step": 11126,
+     "tick": 10886,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 26,
+     "sightOnTheCutPx": [
+      122.2,
+      140.1
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_c": 1,
+      "floor-la1/wear_e": 1,
+      "floor-la1/paving_a_p7": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 813,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.5447971831253534,
+      "fy": -0.8385678441597199,
+      "offPx": 9.956097894194249
+     }
+    },
+    {
+     "step": 11127,
+     "tick": 10887,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 26,
+     "sightOnTheCutPx": [
+      122.0,
+      139.5
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_b": 1,
+      "floor-la1/wear_c": 1,
+      "floor-la1/wear_e": 1,
+      "floor-la1/paving_a_p7": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 813,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.5447971831253534,
+      "fy": -0.8385678441597199,
+      "offPx": 9.900487370229627
+     }
+    }
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "name": "upright phone",
+   "width": 1179,
+   "height": 2556,
+   "replay": "judged/la1-8-none-seed-20261203-phone-upright.json",
+   "ridesWithoutSuchAHold": [
+    {
+     "replay": "judged/la1-10-all-seed-20261203-ipad.json",
+     "level": "LA1.10",
+     "stepsPlayed": 61298,
+     "holdsPassedOverThatDidNotComeToHisShot": []
+    },
+    {
+     "replay": "judged/la1-8-none-seed-20261204-wide.json",
+     "level": "LA1.8",
+     "stepsPlayed": 5157,
+     "holdsPassedOverThatDidNotComeToHisShot": []
+    },
+    {
+     "replay": "judged/la1-8-none-seed-20261203-ipad.json",
+     "level": "LA1.8",
+     "stepsPlayed": 4135,
+     "holdsPassedOverThatDidNotComeToHisShot": []
+    }
+   ],
+   "level": "LA1.8",
+   "field": "the replay's",
+   "sameData": true,
+   "pxPerL": 110.82896766153522,
+   "cut": {
+    "w": 288,
+    "h": 233
+   },
+   "stepsTheKeyIsLaidOn": [
+    11638,
+    11639,
+    11640,
+    11641,
+    11642,
+    11643,
+    11644,
+    11645,
+    11646
+   ],
+   "standIns": [],
+   "releaseKeyLaidAtHisPlaceOnTheStepAfter": "body-la1-brigand-crossbowman-tougher/strike-1",
+   "holdsPassedOverThatDidNotComeToHisShot": [
+    {
+     "from": 11059,
+     "to": 11059,
+     "foe": 415,
+     "why": "no body-la1-brigand-crossbowman-tougher/strike-1 laid at his place on the step after"
+    }
+   ],
+   "thePlaceProvedOnStep": null,
+   "stillsShown": [
+    11638,
+    11642,
+    11646
+   ],
+   "pixelsThatDifferBetweenTheStillsShown": [
+    61634,
+    64840
+   ],
+   "steps": [
+    {
+     "step": 11638,
+     "tick": 11138,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 3,
+     "itsMiddleBehindTheSightPx": 5.9,
+     "itsMiddleAboveTheSightPx": 2.2,
+     "laidInTheCut": 60,
+     "sightOnTheCutPx": [
+      111.3,
+      127.3
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 8,
+     "shapesByCodeAtHisSight": 0,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 12,
+      "floor-la1/paving_d_quiet": 1,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_f_quiet": 1,
+      "floor-la1/stones_c": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 417,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.19443245267668186,
+      "fy": -0.9809159094163628,
+      "offPx": 6.887070152459801
+     }
+    },
+    {
+     "step": 11639,
+     "tick": 11139,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 66,
+     "sightOnTheCutPx": [
+      111.4,
+      127.3
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 14,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 12,
+      "floor-la1/paving_d_quiet": 1,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_f_quiet": 1,
+      "floor-la1/stones_c": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 417,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.19443245267668186,
+      "fy": -0.9809159094163628,
+      "offPx": 6.881276308009011
+     }
+    },
+    {
+     "step": 11640,
+     "tick": 11140,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 67,
+     "sightOnTheCutPx": [
+      111.5,
+      127.3
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 14,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 12,
+      "floor-la1/paving_d_quiet": 1,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_f_quiet": 1,
+      "floor-la1/stones_c": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 417,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.19443245267668186,
+      "fy": -0.9809159094163628,
+      "offPx": 4.90537841674536
+     }
+    },
+    {
+     "step": 11641,
+     "tick": 11141,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 68,
+     "sightOnTheCutPx": [
+      111.6,
+      127.3
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 14,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 12,
+      "floor-la1/paving_d_quiet": 1,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_f_quiet": 1,
+      "floor-la1/stones_c": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 417,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.19443245267668186,
+      "fy": -0.9809159094163628,
+      "offPx": 4.932933990253598
+     }
+    },
+    {
+     "step": 11642,
+     "tick": 11142,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 68,
+     "sightOnTheCutPx": [
+      111.7,
+      127.3
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 14,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 12,
+      "floor-la1/paving_d_quiet": 1,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_f_quiet": 1,
+      "floor-la1/stones_c": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 417,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.19443245267668186,
+      "fy": -0.9809159094163628,
+      "offPx": 4.95805611494708
+     }
+    },
+    {
+     "step": 11643,
+     "tick": 11143,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 69,
+     "sightOnTheCutPx": [
+      110.7,
+      127.3
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 14,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 12,
+      "floor-la1/paving_d_quiet": 1,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_f_quiet": 1,
+      "floor-la1/stones_c": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 417,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.19443245267668186,
+      "fy": -0.9809159094163628,
+      "offPx": 6.95153568431526
+     }
+    },
+    {
+     "step": 11644,
+     "tick": 11144,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 69,
+     "sightOnTheCutPx": [
+      110.8,
+      127.3
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 14,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 11,
+      "floor-la1/paving_d_quiet": 1,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_f_quiet": 1,
+      "floor-la1/stones_c": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 417,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.19443245267668186,
+      "fy": -0.9809159094163628,
+      "offPx": 6.939976769956641
+     }
+    },
+    {
+     "step": 11645,
+     "tick": 11145,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 69,
+     "sightOnTheCutPx": [
+      110.8,
+      127.2
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 14,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 12,
+      "floor-la1/paving_d_quiet": 1,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_f_quiet": 1,
+      "floor-la1/stones_c": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 417,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.19443245267668186,
+      "fy": -0.9809159094163628,
+      "offPx": 6.92940531239425
+     }
+    },
+    {
+     "step": 11646,
+     "tick": 11146,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 68,
+     "sightOnTheCutPx": [
+      110.9,
+      127.2
+     ],
+     "mirrored": true,
+     "shapesByCodeInTheCutSmallerThanIt": 14,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 12,
+      "floor-la1/paving_d_quiet": 1,
+      "floor-la1/paving_a_quiet": 1,
+      "floor-la1/paving_f_quiet": 1,
+      "floor-la1/stones_c": 1,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 417,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": -0.19443245267668186,
+      "fy": -0.9809159094163628,
+      "offPx": 2.000809679031715
+     }
+    }
+   ]
+  },
+  {
+   "window": "phoneSideways",
+   "name": "sideways phone",
+   "width": 2556,
+   "height": 1179,
+   "replay": "judged/la1-8-none-seed-20261205-phone-sideways.json",
+   "ridesWithoutSuchAHold": [
+    {
+     "replay": "judged/la1-10-all-seed-20261203-ipad.json",
+     "level": "LA1.10",
+     "stepsPlayed": 61298,
+     "holdsPassedOverThatDidNotComeToHisShot": []
+    },
+    {
+     "replay": "judged/la1-8-none-seed-20261204-wide.json",
+     "level": "LA1.8",
+     "stepsPlayed": 10808,
+     "holdsPassedOverThatDidNotComeToHisShot": []
+    },
+    {
+     "replay": "judged/la1-8-none-seed-20261203-ipad.json",
+     "level": "LA1.8",
+     "stepsPlayed": 4312,
+     "holdsPassedOverThatDidNotComeToHisShot": []
+    },
+    {
+     "replay": "judged/la1-8-none-seed-20261203-phone-upright.json",
+     "level": "LA1.8",
+     "stepsPlayed": 5575,
+     "holdsPassedOverThatDidNotComeToHisShot": []
+    }
+   ],
+   "level": "LA1.8",
+   "field": "the replay's",
+   "sameData": true,
+   "pxPerL": 110.13755251619936,
+   "cut": {
+    "w": 286,
+    "h": 231
+   },
+   "stepsTheKeyIsLaidOn": [
+    11060,
+    11061,
+    11062,
+    11063,
+    11064,
+    11065,
+    11066,
+    11067,
+    11068
+   ],
+   "standIns": [],
+   "releaseKeyLaidAtHisPlaceOnTheStepAfter": "body-la1-brigand-crossbowman-tougher/strike-1",
+   "holdsPassedOverThatDidNotComeToHisShot": [],
+   "thePlaceProvedOnStep": null,
+   "stillsShown": [
+    11060,
+    11064,
+    11068
+   ],
+   "pixelsThatDifferBetweenTheStillsShown": [
+    20464,
+    33625
+   ],
+   "steps": [
+    {
+     "step": 11060,
+     "tick": 10940,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 3,
+     "itsMiddleBehindTheSightPx": 6.1,
+     "itsMiddleAboveTheSightPx": 2.3,
+     "laidInTheCut": 42,
+     "sightOnTheCutPx": [
+      176.0,
+      126.4
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 0,
+     "shapesByCodeAtHisSight": 0,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/wear_b": 1,
+      "floor-la1/paving_f_quiet": 2,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 387,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.7025302184307805,
+      "fy": 0.7116539132131573,
+      "offPx": 7.422123063281157
+     }
+    },
+    {
+     "step": 11061,
+     "tick": 10941,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 48,
+     "sightOnTheCutPx": [
+      175.5,
+      126.4
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/wear_b": 1,
+      "floor-la1/paving_f_quiet": 2,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 387,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.7025302184307805,
+      "fy": 0.7116539132131573,
+      "offPx": 7.414480546122966
+     }
+    },
+    {
+     "step": 11062,
+     "tick": 10942,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 48,
+     "sightOnTheCutPx": [
+      176.0,
+      126.4
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/wear_b": 1,
+      "floor-la1/paving_f_quiet": 2,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 387,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.7025302184307805,
+      "fy": 0.7116539132131573,
+      "offPx": 7.426827266762118
+     }
+    },
+    {
+     "step": 11063,
+     "tick": 10943,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 48,
+     "sightOnTheCutPx": [
+      175.5,
+      126.4
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/wear_b": 1,
+      "floor-la1/paving_f_quiet": 2,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 387,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.7025302184307805,
+      "fy": 0.7116539132131573,
+      "offPx": 7.418697709322601
+     }
+    },
+    {
+     "step": 11064,
+     "tick": 10944,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 48,
+     "sightOnTheCutPx": [
+      176.0,
+      126.4
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/wear_b": 1,
+      "floor-la1/paving_f_quiet": 2,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 387,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.7025302184307805,
+      "fy": 0.7116539132131573,
+      "offPx": 7.411403553475698
+     }
+    },
+    {
+     "step": 11065,
+     "tick": 10945,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 48,
+     "sightOnTheCutPx": [
+      175.4,
+      126.4
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/wear_b": 1,
+      "floor-la1/paving_f_quiet": 2,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 387,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.7025302184307805,
+      "fy": 0.7116539132131573,
+      "offPx": 7.4294213602938255
+     }
+    },
+    {
+     "step": 11066,
+     "tick": 10946,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 48,
+     "sightOnTheCutPx": [
+      175.9,
+      126.3
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/wear_b": 1,
+      "floor-la1/paving_f_quiet": 2,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 387,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.7025302184307805,
+      "fy": 0.7116539132131573,
+      "offPx": 7.42102050988169
+     }
+    },
+    {
+     "step": 11067,
+     "tick": 10947,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 48,
+     "sightOnTheCutPx": [
+      175.4,
+      126.3
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/wear_b": 1,
+      "floor-la1/paving_f_quiet": 2,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 387,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.7025302184307805,
+      "fy": 0.7116539132131573,
+      "offPx": 7.4134860927722235
+     }
+    },
+    {
+     "step": 11068,
+     "tick": 10948,
+     "redOfHisQuarrelHeadWithinHeadLOfHisSight": 0,
+     "itsMiddleBehindTheSightPx": null,
+     "itsMiddleAboveTheSightPx": null,
+     "laidInTheCut": 48,
+     "sightOnTheCutPx": [
+      176.0,
+      126.3
+     ],
+     "mirrored": false,
+     "shapesByCodeInTheCutSmallerThanIt": 6,
+     "shapesByCodeAtHisSight": 6,
+     "picturesAtHisSight": {
+      "floor-la1/base": 1,
+      "floor-la1/wear_e": 10,
+      "floor-la1/wear_b": 1,
+      "floor-la1/paving_f_quiet": 2,
+      "body-common/shadow": 1,
+      "body-la1-brigand-crossbowman-tougher/windup-3": 1
+     },
+     "nearestFoeByTheRules": {
+      "id": 387,
+      "body": "enemy_la1_brigand_crossbowman",
+      "fx": 0.7025302184307805,
+      "fy": 0.7116539132131573,
+      "offPx": 7.752488282078475
+     }
+    }
+   ]
+  }
+ ],
+ "sheet": {
+  "file": "assets-src/body-la1-brigand-crossbowman-tougher/proof/Dusk Knight - tougher Brigand Crossbowman, his tell as this tree draws it, the last key of his wind-up with the sight glint laid, the four windows - 2935x3314.jpg",
+  "bytes": 1681875,
+  "sha256": "c0013cd4d44e916b9d6e16c0273f7c96fcf379ac0ead1b636bcd1b3fa5cf1cde"
+ }
+}

@@ -136,6 +136,32 @@ export interface PlayerOptions {
 }
 
 /**
+ * The player's NUMBERS that reach the rules, beside his two switches and in the same places: RunStart.options
+ * at the start of a ride, the input `options` at a change inside one, State.options between (fault 46, row
+ * O3146; the lead's ct102 of Dec 11, 2026, 10:27 AM MT), so that a replay holds them. A key that is absent
+ * means the data's start value: see `optionNumber` of state.ts, the one reader.
+ * - `cardInputDelayS`: Card input delay, in seconds (game-plan/GAME-PLAN-settings.md l.58: values 0.00,
+ *   0.20, 0.35, 0.50, start 0.35, saved with the account; exact rules B5; LR91): the guard after a hand
+ *   opens, rerolls or refills before a commit is taken. The data's start value is `card_input_delay_s`.
+ * WHAT IS HELD: a number that is finite and not below 0, as it came. A number that is not finite or is
+ * below 0 is never held and reads as not given (`optionsGiven` of state.ts).
+ * PICK (the lead left it to me: "what a number outside the plans four values does is your pick"): the rules
+ * hold no list of the row's values, which live with the screen (src/ui/settings-rows), so a number the row
+ * does not name is taken as given where it is finite and not below 0; no bound above. To undo: hand the
+ * row's values to the rules as data and let `optionsGiven` keep none beside them.
+ * WHY A TYPE OF ITS OWN, a PICK: the app writes `Required<PlayerOptions>` for the two switches it always
+ * sends (src/app/core.ts, `optionsNow`); a third key of PlayerOptions would ask a number of that line before
+ * its owner gives one. The numbers ride in the same bag by `PlayerGiven`. To undo: fold the key into
+ * PlayerOptions once the app sends it.
+ */
+export interface PlayerNumbers {
+  cardInputDelayS?: number;
+}
+
+/** All of the player's that reaches the rules, in one bag: his switches and his numbers. */
+export type PlayerGiven = PlayerOptions & PlayerNumbers;
+
+/**
  * The start of a run (map 3.3, ruling O7): all of the save that the rules read. With the seed, the cap row and
  * the logged inputs it is the whole run.
  */
@@ -187,10 +213,10 @@ export interface RunStart {
    */
   keptAlive?: boolean;
   /**
-   * The player's options as they stand when the run starts. Absent, or a key absent: the data's default. A
-   * later change arrives as the input `options`.
+   * The player's options as they stand when the run starts, his switches and his numbers (PlayerGiven).
+   * Absent, or a key absent: the data's default. A later change arrives as the input `options`.
    */
-  options?: PlayerOptions;
+  options?: PlayerGiven;
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -1888,8 +1914,22 @@ export type BarrierWhat = (typeof BARRIER_WHATS)[number];
  * a dive ends against as shattered, and the two are both early): two words for an early end, 'lowered'
  * where the owner says nothing and 'shattered' where it says so; what each looks like is the scene's.
  * To undo: the third word here and the fourth word of field.lower.
+ * R181 (the lead's ruling ct84 of Dec 10, 2026, 9:41 PM MT, on the floors' reader's list of the thirteen
+ * calls of field.lower): THE WORDS OF AN END, each owner's to say by the plan's own word for that end.
+ *  - 'lowered', the owner says no word: THE DEFAULT, the barrier's own ending picture (the picture of its
+ *    `what` at an end; a cluster that melts, a ring that is over).
+ *  - 'shattered': ONLY where the plan's word for that end is a break (l.122, "the block shatters"; boss-cards/
+ *    LA6-ashen-citadel.md l.107, "The cracked slab breaks"). NO CALLER SAYS IT ELSE: an early end is no break.
+ *  - 'sunk': where the plan's word for that end is a sinking (it sinks, they sink).
+ *  - 'moved': where NOTHING ENDED: the owner takes the solid off because the thing goes on, raised again
+ *    by its owner in that tick to stand longer or in another place (a block a lane ends at; a lying drum
+ *    pushed, that rolls on). No ending is shown; the event is sent once all the same, since the id left
+ *    the list, and the barrier raised in its place has a new id and is told by no event.
+ * The words ADD: 'spent', 'lowered' and 'shattered' are sent as before, and a reader that knows no 'sunk'
+ * or 'moved' reads what it read of a word it did not know. Which word a call says is its owner's, on its
+ * own line, a failing test first. To undo: the two words here; the callers that say them say none.
  */
-export const BARRIER_ENDS = ['spent', 'lowered', 'shattered'] as const;
+export const BARRIER_ENDS = ['spent', 'lowered', 'shattered', 'sunk', 'moved'] as const;
 export type BarrierEndHow = (typeof BARRIER_ENDS)[number];
 /** T49: the words an owner may say at field.lower: every way of ending but the field's own, 'spent'. */
 export type BarrierLowerHow = Exclude<BarrierEndHow, 'spent'>;
@@ -2212,6 +2252,32 @@ export interface BossFight {
   escapeLeft?: number;
   /** B14: the false figures standing now, in id order (the ids are the fight's own, from 1). Absent or empty = none. Hashed with the fight. */
   figures?: BossFigure[];
+  /**
+   * The place of the Hierarch's standard, or that the ring has none (kit/addenda/014-the-hierarchs-standard.md,
+   * rule 1: "A fight of the Hierarch has one place for its standard. It is found once, when the ring locks,
+   * and it holds to the fight's end"; rule 4: "Where no place in the ring passes, no square is laid in that
+   * fight ... Such a fight is one line to the manager: the level, the seed and the field"). The lead's yes
+   * ct73 of Dec 10, 2026, 4:01 PM MT, on floor reader 8's finding (the keeper's row O698): the place lived
+   * in the boss module's own bag alone, and no reader outside it could tell such a fight.
+   * Three readings, and a reader tells them apart:
+   *  - absent: the fight has no such rule (every fight but a Hierarch's), or its place is not sought yet
+   *    (a Hierarch's fight before its ring locks);
+   *  - null: the place was sought when the ring locked and no place in the ring passes rule 2's test: no
+   *    square is laid in this fight, and the fight is the line rule 4 owes;
+   *  - a place: the standard's place, in L of the world. The square a call forms is laid about it (rule
+   *    8), and the role's banner stands on it (rule 9).
+   * The boss module's to write, on the tick it seeks the place, once: from that tick to the fight's end the
+   * key holds what it was given, the same null or the same two numbers (standardStray of state.ts, asked
+   * with the fight a step before). The module's own bag keeps its own copy for its rules; this word is for
+   * the readers: the bed's line of rule 4, and whoever paints the planted standard.
+   * WRITER of BossFight.standard: `fight.standard = ` in src/sim/boss/warlord-la8.ts.
+   * It is not the Warlord's `own.standard` of src/sim/boss/warlord.ts, which is the id of a standard's body
+   * in that module's own bag.
+   * Hashed with the fight (the hash takes the fight whole): a Hierarch's fight hashes anew once the boss
+   * writes the key, and the stored rides that hold such a fight are told anew in that head.
+   * Never `undefined` as a value, never a place that is no two finite numbers.
+   */
+  standard?: Vec | null;
 }
 
 export interface Gold {
@@ -2362,9 +2428,10 @@ export interface State {
   /**
    * The player's options as the player gave them: from RunStart.options, then from each input `options`.
    * It holds a key only for what was given; no module reads it bare: `optionOn(state, data, name)` of
-   * state.ts answers with the data's default where the player gave nothing. Written by the loop alone.
+   * state.ts answers with the data's default where the player gave nothing, and `optionNumber(state, data,
+   * name)` so for a number of his (PlayerNumbers). Written by the loop alone.
    */
-  options: PlayerOptions;
+  options: PlayerGiven;
   rider: Rider;
   build: Build;
   charges: Charges;

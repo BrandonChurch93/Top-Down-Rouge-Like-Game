@@ -85,6 +85,10 @@ export interface SeenBody {
   markToldBefore: number;
   /** How far it stood from the middle of the fight's ring when first seen, less the ring's radius, in L; null outside a locked ring. */
   wallOff: number | null;
+  /** The middle and the radius of the fight's locked ring when it was first seen, in L; null outside a locked ring (the enemies builder's, by the owner's yes of Dec 10, 2026, 2:17 AM MT). */
+  ringX: number | null;
+  ringY: number | null;
+  ringR: number | null;
   /** How far it stood from the rider when first seen, middle to middle, in L. */
   riderOff: number;
   /** Where the rider stood when it was first seen, in L. */
@@ -295,6 +299,7 @@ export class Watcher implements BedRider {
         parentBody: parent?.body ?? null, parent: e.parent ?? null, tick, wave, maxHp: e.maxHp, radius: e.radius, x: e.pos.x, y: e.pos.y,
         fight: fightNo, stage: fight?.stage ?? null, markOff, markToldBefore,
         wallOff: ring === null ? null : Math.sqrt((ring.x - e.pos.x) ** 2 + (ring.y - e.pos.y) ** 2) - ring.r,
+        ringX: ring === null ? null : ring.x, ringY: ring === null ? null : ring.y, ringR: ring === null ? null : ring.r,
         riderOff: Math.sqrt((state.rider.pos.x - e.pos.x) ** 2 + (state.rider.pos.y - e.pos.y) ** 2),
         rx: state.rider.pos.x, ry: state.rider.pos.y,
       });

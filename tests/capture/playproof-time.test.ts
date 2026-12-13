@@ -4,6 +4,7 @@
 import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { GATE_TIME, PastTime, WINDOWS, gateLimits, gatePairs, gateRuns, gateTime, gateVerdict, layPairs, spansMs, withHold, withinTime } from '../../tools/playproof.mjs';
 
 /**

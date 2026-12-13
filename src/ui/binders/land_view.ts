@@ -24,6 +24,7 @@ import findBadges from './g2/find-badges.json';
 import { FOUND_RULES, nearHalf, panelRules, smallPad } from './g2/level-panel';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
+import { pointed } from './g2/pointed';
 
 export const screens = ['land_view'] as const;
 
@@ -251,6 +252,12 @@ function bindLane(elements: LayoutElement[], selected: number, frontier: number,
     if (own.length + badges.length > 0) seal.children = [...own, ...badges]; else delete seal.children;
   }
 
+  // THE MARK OF THE ONE PICKED (row O3007): the chosen seal says it of itself, since its state is its lane's
+  // and its ring lies beside it (src/ui/layouts.ts `LayoutElement.picked`); the keys' focus opens on it by that
+  // mark (src/app/inputs/intents.ts). It is set on the chosen seal and taken from every other one: a seal whose
+  // look already fits its state is NOT laid anew above (`seal.state === want`), so the mark is never left to
+  // what a seal carried before; a sample is copied before any mark is set and carries none.
+  for (const [n, seal] of seals) { if (n === selected) seal.picked = true; else delete seal.picked; }
   const was = (n: number): LayoutElement | undefined => before.get(n);
   for (const el of elements) {
     const ring = el.name.match(/^selected ring \(seal (\d+)\)$/);
@@ -606,7 +613,8 @@ const shownBy: Binder = (elements, ctx) => {
   lay(elements, level, NO_VALUE, cleared ? level.level + 1 : level.level);
 };
 /** The binder the page calls: what `laid` lays, and the wallet's pill as wide as the gold it shows (./g2/wallet.ts). */
-export const bind: Binder = walleted(laid);
+// The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
+export const bind: Binder = pointed(walleted(laid));
 
 /**
  * The view of an account. The opener names the land (`with: { land }`, its code: the World Map's ENTER); a

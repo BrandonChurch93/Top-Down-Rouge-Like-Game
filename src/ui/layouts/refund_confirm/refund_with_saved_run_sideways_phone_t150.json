@@ -1,5 +1,5 @@
 {
- "screen": "Refund confirm, refund_with_saved_run",
+ "screen": "Refund confirm, refund_with_saved_run_seal_clear_not_approved",
  "screen_id": "refund_confirm",
  "shape": "sideways_phone",
  "text_scale": 1.5,
@@ -1679,10 +1679,10 @@
   {
    "name": "refund prompt",
    "box": [
-    146.0,
-    33.0,
-    560.0,
-    332.0
+    59.0,
+    74.0,
+    734.0,
+    293.0
    ],
    "part": "panel.frame",
    "effect": "panel_shadow",
@@ -1690,7 +1690,7 @@
     {
      "name": "refund prompt head crest",
      "box": [
-      200.0,
+      287.0,
       -17.0,
       159.5,
       42.0
@@ -1749,7 +1749,7 @@
     {
      "name": "refund prompt head word",
      "box": [
-      113.5,
+      200.5,
       31.5,
       333.0,
       32.0
@@ -1759,59 +1759,17 @@
      "scales": false,
      "line_height": 1.0,
      "text_key": "menu.upgrades.refund_title"
-    },
-    {
-     "name": "refund prompt head rule",
-     "box": [
-      200.0,
-      58.0,
-      160.0,
-      8.0
-     ],
-     "children": [
-      {
-       "name": "refund prompt head rule left",
-       "box": [
-        0.0,
-        3.5,
-        72.0,
-        1.0
-       ],
-       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
-      },
-      {
-       "name": "refund prompt head rule right",
-       "box": [
-        88.0,
-        3.5,
-        72.0,
-        1.0
-       ],
-       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
-      },
-      {
-       "name": "refund prompt head rule diamond",
-       "box": [
-        76.0,
-        0.0,
-        8.0,
-        8.0
-       ],
-       "part": "pips",
-       "state": "diamond filled"
-      }
-     ]
     }
    ],
-   "note": "WALLET STEP 3: the wallet stays under the dim: the panel would have to move down by 30.5 pt to clear it by S.pad_s and has 4 pt under its foot | PROMPT CUTS 1: BUY"
+   "note": "WALLET STEP 1: the lit wallet is clear of the panel by S.pad_s or more, the panel centred"
   },
   {
    "name": "refund prompt line 1",
    "box": [
-    165.0,
-    107.5,
-    522.0,
-    86.5
+    78.0,
+    138.0,
+    696.0,
+    58.0
    ],
    "style": "small_bold",
    "size": 16,
@@ -1826,9 +1784,9 @@
   {
    "name": "refund prompt note",
    "box": [
-    165.0,
-    202.0,
-    522.0,
+    78.0,
+    204.0,
+    696.0,
     74.0
    ],
    "role": "read",
@@ -1839,7 +1797,7 @@
      "box": [
       8.0,
       0.0,
-      506.0,
+      680.0,
       74.0
      ],
      "style": "small_bold",
@@ -1854,9 +1812,9 @@
   {
    "name": "CANCEL",
    "box": [
-    165.0,
-    294.0,
-    257.0,
+    78.0,
+    296.0,
+    344.0,
     52.0
    ],
    "role": "secondary",
@@ -1870,8 +1828,8 @@
    "name": "REFUND",
    "box": [
     430.0,
-    294.0,
-    257.0,
+    296.0,
+    344.0,
     52.0
    ],
    "role": "primary",
@@ -1880,6 +1838,32 @@
    "size": 30.0,
    "scales": false,
    "text_key": "menu.upgrades.refund"
+  },
+  {
+   "name": "wallet above the dim",
+   "box": [
+    650.0,
+    20.0,
+    135.0,
+    35.5
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 26.0,
+   "gap": 4.0,
+   "pad": [
+    15.0,
+    15.0
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,997",
+   "free": true
   }
+ ],
+ "proposals": [
+  "CURE, laid lower (row O2659): the room under the dimmed head does not hold the prompt by its own give-way order, so the head of the prompt gives up its rule, the library's own next step for a head short of height (w.head_h)."
  ]
 }

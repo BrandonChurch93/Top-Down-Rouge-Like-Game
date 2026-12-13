@@ -12,6 +12,14 @@
 // whose rectangle begins off the screen by less than its half width had no chevron, and a short lane was run
 // across itself.
 //
+// THE STAND-IN OF A BOSS'S LANE IS ENDED SINCE (the keeper's rows O779 and O842; the bosses' builder's J 121,
+// ba0d2ca0: src/sim/boss/lane.ts, laneTold gives the card's rectangle itself, the contract's box, and a short
+// lane is its short rectangle). So what a boss's lane is told by and what its mark carries are one rectangle,
+// and the two readings give one chevron. THE PIN (Dec 10, 2026, on the join of the fifth round; src/ui is as it
+// was): the two clauses that laid the fault's case asked the told shape for a capsule; they ask the box now, and
+// keep the case itself by the place the stand-in's capsule began at, half the lane's width in from the
+// rectangle's first end, reckoned from the lane. Every clause on a chevron holds what it held.
+//
 // The lanes are laid on the state by hand AS THE BOSS'S MODULE LAYS THEM (its own laneTold and laneBox, the
 // lords' own lane and laneBox); the ridden sight is tests/app/lane-chevron-ride.test.ts. Every place is read
 // from the view and every measure from the data: no number of the game is typed.
@@ -69,7 +77,7 @@ function ride(window: string) {
   return { core, state, lay, form, rects, tell };
 }
 
-/** A lane as the boss's own module lays it (src/sim/boss/index.ts, layTell): told by the STAND-IN, its card's rectangle in its mark. */
+/** A lane as the boss's own module lays it (src/sim/boss/index.ts, layTell): told by its card's rectangle (laneTold, the box since O779 and O842), the same rectangle in its mark. */
 const bossLaid = (state: State, lane: Lane): Laid => ({
   attack: 'A lane', owner: 'boss', ownerId: 0, own: {}, shape: laneTold(lane), mark: { kind: 'lane', shape: laneBox(lane), from: state.clock.tick },
 });
@@ -105,10 +113,12 @@ describe('O877: a boss\'s or a lord\'s lane is read from its card\'s rectangle w
         const lane: Lane = { x0: v.x - ux * (reach + r / HALF), y0: v.y - uy * (reach + r / HALF), x1: v.x, y1: v.y, r };
         expect(reach + r / HALF, `${toward}: the lane is longer than it is wide`).toBeGreaterThan(r + r);
         const hazard = made.tell(bossLaid(made.state, lane));
-        // What is told is drawn in by the half width: its first end stands ON the screen, the rectangle's off it.
-        expect(hazard.shape.kind, toward).toBe('capsule');
-        const told = hazard.shape as Extract<Hazard['shape'], { kind: 'capsule' }>;
-        expect(onScreen(v, { x: told.x0, y: told.y0 }), `${toward}: the told capsule begins on the screen`).toBe(true);
+        // What is told is the card's rectangle itself, the contract's box (O779, O842: src/sim/boss/lane.ts,
+        // laneTold; the stand-in's capsule is ended). Half the lane's width in from its first end, where that
+        // capsule began, stands ON the screen, the rectangle's first end off it: the case the fault laid no chevron for.
+        expect(hazard.shape.kind, toward).toBe('box');
+        expect(hazard.shape, toward).toEqual(laneBox(lane));
+        expect(onScreen(v, { x: lane.x0 + ux * r, y: lane.y0 + uy * r }), `${toward}: half the lane's width in from its first end is on the screen`).toBe(true);
         expect(onScreen(v, { x: lane.x0, y: lane.y0 }), `${toward}: the card's rectangle begins off it`).toBe(false);
         expect(pinOnBorder(hudSafe(v), { x: v.x, y: v.y }), `${toward}: the lane ends inside the border`).toBeNull();
         // The line is the rectangle's own, end for end.
@@ -143,9 +153,15 @@ describe('O877: a boss\'s or a lord\'s lane is read from its card\'s rectangle w
         const edge = { x: v.x - ux * reach, y: v.y - uy * reach };
         const lane: Lane = { x0: edge.x - (ux * band) / HALF, y0: edge.y - (uy * band) / HALF, x1: edge.x + ux * (band + band / HALF), y1: edge.y + uy * (band + band / HALF), r: band * HALF };
         const hazard = made.tell(bossLaid(made.state, lane));
-        // What is told lies across the lane: its two ends name no way the lane runs.
-        const told = hazard.shape as Extract<Hazard['shape'], { kind: 'capsule' }>;
-        expect(Math.abs((told.x1 - told.x0) * ux + (told.y1 - told.y0) * uy), `${toward}: the told capsule lies across`).toBeCloseTo(0, NEAR);
+        // What is told is the short rectangle itself (O779, O842: "a short lane is its short rectangle",
+        // src/sim/boss/lane.ts, laneTold; the stand-in's capsule lay ACROSS such a lane, its two ends naming no
+        // way the lane runs): a box wider than it is long, its half vector along the lane and not across it.
+        expect(hazard.shape.kind, toward).toBe('box');
+        expect(hazard.shape, toward).toEqual(laneBox(lane));
+        const told = hazard.shape as Extract<Hazard['shape'], { kind: 'box' }>;
+        expect(told.hx * ux + told.hy * uy, `${toward}: the told box runs along the lane`).toBeGreaterThan(0);
+        expect(Math.abs(told.hy * ux - told.hx * uy), `${toward}: and not across it`).toBeCloseTo(0, NEAR);
+        expect(told.w, `${toward}: it is wider than it is long`).toBeGreaterThan(Math.hypot(told.hx, told.hy));
         expect(onScreen(v, { x: lane.x0, y: lane.y0 }), `${toward}: the card's rectangle begins off the screen`).toBe(false);
         const seen = seenOf(bossLaneChevrons(made.form, made.state, made.lay), made.rects);
         expect(seen.names, toward).toEqual([`${CHEVRON}, ${FROM[toward]}`]);

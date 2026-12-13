@@ -16,8 +16,11 @@ const LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: LIMIT_MS });
 
 const ROOT = join(__dirname, '..', '..', '..');
-const PART = 'assets-src/body-la1-brigand-crossbowman';
-const FILE = `${PART}/release.json`;
+// THE PARTS HELD: the regular, and his tougher form (Dec 10, 2026: the bodies' builder's word of 3:04 AM MT, his
+// bod166: `src/world/bodies/sight.ts reads every assets-src/body-*/release.json by a glob`; `a release.json in
+// assets-src/body-la1-brigand-crossbowman-tougher/ by your release.py makes the tougher lay it with no line of
+// mine`). The tougher form's keys are its own pictures: its places are measured on them, not copied.
+const PARTS = ['assets-src/body-la1-brigand-crossbowman', 'assets-src/body-la1-brigand-crossbowman-tougher'] as const;
 const SOLID = 127;      // a painted pixel's alpha is over this (release.py's own line)
 const HALF_PX = 0.5;    // a point stands on a pixel's middle
 const json = <T>(rel: string): T => JSON.parse(readFileSync(join(ROOT, rel), 'utf8')) as T;
@@ -34,25 +37,27 @@ interface Keys { quarrel: { on: string[]; off: string[] }; dangerCue?: { red?: {
 interface Boxes { keys: Record<string, { after: { box: number[] | null } }> }
 interface Picture { width: number; height: number; data: Uint8Array }
 
-const part = json<Part>(`${PART}/part.json`);
-const keys = json<Keys>(`${PART}/keys.json`);
-const boxes = json<Boxes>(`${PART}/keys/quarrel.json`);
-const file = (): Release => {
-  expect(existsSync(join(ROOT, FILE)), `${FILE} is not written`).toBe(true);
-  return json<Release>(FILE);
-};
-const picture = (name: string): Picture => decodePng(readFileSync(join(ROOT, `${PART}/keys/${name}.png`)), name) as Picture;
-const at = (p: Picture, x: number, y: number): number[] => Array.from(p.data.subarray((y * p.width + x) * 4, (y * p.width + x) * 4 + 4));
-const painted = (p: Picture, x: number, y: number): boolean => x >= 0 && y >= 0 && x < p.width && y < p.height && at(p, x, y)[3] > SOLID;
-const RED_MIN = Number(keys.dangerCue?.red?.atLeast), RED_OVER = Number(keys.dangerCue?.red?.overGreenAndBlue);
-const red = (p: Picture, x: number, y: number): boolean => {
-  const [r, g, b] = at(p, x, y);
-  return painted(p, x, y) && r >= RED_MIN && r - g >= RED_OVER && r - b >= RED_OVER;
-};
-const W3 = part.looks[0].sets.windup[part.looks[0].sets.windup.length - 1];
-const S1 = part.looks[0].sets.strike[0];
 
-describe("the Crossbowman's release point and his sight's place, in L from his ground point", () => {
+describe.each(PARTS)("%s: the Crossbowman's release point and his sight's place, in L from his ground point", (PART) => {
+  const FILE = `${PART}/release.json`;
+  const part = json<Part>(`${PART}/part.json`);
+  const keys = json<Keys>(`${PART}/keys.json`);
+  const boxes = json<Boxes>(`${PART}/keys/quarrel.json`);
+  const file = (): Release => {
+    expect(existsSync(join(ROOT, FILE)), `${FILE} is not written`).toBe(true);
+    return json<Release>(FILE);
+  };
+  const picture = (name: string): Picture => decodePng(readFileSync(join(ROOT, `${PART}/keys/${name}.png`)), name) as Picture;
+  const at = (p: Picture, x: number, y: number): number[] => Array.from(p.data.subarray((y * p.width + x) * 4, (y * p.width + x) * 4 + 4));
+  const painted = (p: Picture, x: number, y: number): boolean => x >= 0 && y >= 0 && x < p.width && y < p.height && at(p, x, y)[3] > SOLID;
+  const RED_MIN = Number(keys.dangerCue?.red?.atLeast), RED_OVER = Number(keys.dangerCue?.red?.overGreenAndBlue);
+  const red = (p: Picture, x: number, y: number): boolean => {
+    const [r, g, b] = at(p, x, y);
+    return painted(p, x, y) && r >= RED_MIN && r - g >= RED_OVER && r - b >= RED_OVER;
+  };
+  const W3 = part.looks[0].sets.windup[part.looks[0].sets.windup.length - 1];
+  const S1 = part.looks[0].sets.strike[0];
+
   it('holds the four names as numbers, each forward of his ground point and above the ground: nothing leaves at his feet', () => {
     const r = file();
     for (const name of ['release_forward_L', 'release_up_L', 'sight_forward_L', 'sight_up_L'] as const) {

@@ -1,0 +1,167 @@
+{
+ "film": "Dusk Knight - Work In Progress - Fox Plunder-Rider, the Knife Flick at play, before beside after - 1242x664.mp4",
+ "bytes": 2382012,
+ "sha256": "afc94b25b82e1b10c23ce813c903636eba45633d0c995c9667844e06eb616b05",
+ "width": 1242,
+ "height": 664,
+ "frames": 132,
+ "perSecond": 60,
+ "coding": "H.264, yuv420p, crf 20",
+ "main": "988badfcc1f3260a6bc346f61221a67cef699955, not merged since",
+ "ride": {
+  "file": "out/work/giants/part/la1-6-all-seed-20261202-wide.json",
+  "level": "LA1.6",
+  "seed": 20261202,
+  "buildCommit": "b1b858cbdf4c8f1def56dd9512700c2bd527faf3",
+  "steps": 43510,
+  "said": "a ride of my own under out/ (not committed), of this branch's rules"
+ },
+ "pack": "out/work/giants/la6/pack",
+ "fromStep": 13365,
+ "box": {
+  "w": 620,
+  "h": 400,
+  "left": 310,
+  "above": 250
+ },
+ "phases": [
+  {
+   "frame": 0,
+   "now": "spilled "
+  },
+  {
+   "frame": 17,
+   "now": "tell R2"
+  },
+  {
+   "frame": 83,
+   "now": "strike R2"
+  },
+  {
+   "frame": 98,
+   "now": "recovery R2"
+  },
+  {
+   "frame": 122,
+   "now": "rest "
+  }
+ ],
+ "before": {
+  "tree": "the same tree, no pose laid away: dev.ts, asBefore",
+  "clip": "out/work/giants/foxflick-before",
+  "calm": {
+   "reduceMotion": false,
+   "flashing": "on"
+  },
+  "framesByTheKeyNamed": {
+   "move-1 + rider-caltrop-recovery-3": 4,
+   "move-1 + rider-knife-recovery-2": 3,
+   "move-1 + rider-knife-recovery-3": 2,
+   "move-1 + rider-knife-tell-3": 6,
+   "move-2 + rider-caltrop-recovery-3": 4,
+   "move-2 + rider-knife-recovery-3": 6,
+   "move-2 + rider-knife-tell-1": 1,
+   "move-2 + rider-knife-tell-3": 5,
+   "move-3 + rider-caltrop-recovery-3": 1,
+   "move-3 + rider-knife-recovery-3": 1,
+   "move-3 + rider-knife-tell-1": 8,
+   "move-3 + rider-knife-tell-2": 1,
+   "move-3 + rider-knife-tell-3": 6,
+   "move-3 + rider-ride-1": 4,
+   "move-4 + rider-knife-strike-1": 5,
+   "move-4 + rider-knife-tell-1": 4,
+   "move-4 + rider-knife-tell-2": 6,
+   "move-4 + rider-ride-1": 6,
+   "move-5 + rider-knife-strike-1": 6,
+   "move-5 + rider-knife-tell-1": 4,
+   "move-5 + rider-knife-tell-2": 5,
+   "move-6 + rider-knife-recovery-1": 1,
+   "move-6 + rider-knife-strike-1": 4,
+   "move-6 + rider-knife-tell-1": 4,
+   "move-6 + rider-knife-tell-2": 5,
+   "move-7 + rider-caltrop-recovery-2": 4,
+   "move-7 + rider-knife-recovery-1": 6,
+   "move-7 + rider-knife-tell-2": 5,
+   "move-7 + rider-knife-tell-3": 1,
+   "move-8 + rider-caltrop-recovery-3": 4,
+   "move-8 + rider-knife-recovery-2": 5,
+   "move-8 + rider-knife-tell-3": 5
+  }
+ },
+ "after": {
+  "tree": "the tree as it is",
+  "clip": "out/work/giants/foxflick-after",
+  "calm": {
+   "reduceMotion": false,
+   "flashing": "on"
+  },
+  "framesByTheKeyNamed": {
+   "move-1 + rider-caltrop-recovery-3": 4,
+   "move-1 + rider-knife-recovery-2": 3,
+   "move-1 + rider-knife-recovery-3": 2,
+   "move-1 + rider-knife-tell-3": 6,
+   "move-2 + rider-caltrop-recovery-3": 4,
+   "move-2 + rider-knife-recovery-3": 6,
+   "move-2 + rider-knife-tell-1": 1,
+   "move-2 + rider-knife-tell-3": 5,
+   "move-3 + rider-caltrop-recovery-3": 1,
+   "move-3 + rider-knife-recovery-3": 1,
+   "move-3 + rider-knife-tell-1": 8,
+   "move-3 + rider-knife-tell-2": 1,
+   "move-3 + rider-knife-tell-3": 6,
+   "move-3 + rider-ride-1": 4,
+   "move-4 + rider-knife-strike-1": 5,
+   "move-4 + rider-knife-tell-1": 4,
+   "move-4 + rider-knife-tell-2": 6,
+   "move-4 + rider-ride-1": 6,
+   "move-5 + rider-knife-strike-1": 6,
+   "move-5 + rider-knife-tell-1": 4,
+   "move-5 + rider-knife-tell-2": 5,
+   "move-6 + rider-knife-recovery-1": 1,
+   "move-6 + rider-knife-strike-1": 4,
+   "move-6 + rider-knife-tell-1": 4,
+   "move-6 + rider-knife-tell-2": 5,
+   "move-7 + rider-caltrop-recovery-2": 4,
+   "move-7 + rider-knife-recovery-1": 6,
+   "move-7 + rider-knife-tell-2": 5,
+   "move-7 + rider-knife-tell-3": 1,
+   "move-8 + rider-caltrop-recovery-3": 4,
+   "move-8 + rider-knife-recovery-2": 5,
+   "move-8 + rider-knife-tell-3": 5
+  }
+ },
+ "framesInWhichTheTwoNameAnotherKey": {
+  "count": 0,
+  "first": null,
+  "last": null
+ },
+ "framesByTheSideDrawn": {
+  "before": {
+   "left": 115,
+   "right": 17
+  },
+  "after": {
+   "left": 34,
+   "right": 98
+  }
+ },
+ "framesInWhichTheTwoAreDrawnToAnotherSide": {
+  "count": 81,
+  "first": 17,
+  "last": 97
+ },
+ "sheet": {
+  "file": "Dusk Knight - Work In Progress - Fox Plunder-Rider, the Knife Flick at play, frames before above after - 3730x1132.jpg",
+  "bytes": 1657677,
+  "sha256": "2e5b675b0ab016efcd4fc78ccb1c801bf940fb1ab68939b167a6834c81500e59",
+  "frames": [
+   10,
+   30,
+   60,
+   82,
+   90,
+   110
+  ]
+ },
+ "treeOfTheFilm": "4af05558975cca6c1917ad97e417478df27d634d, 0 uncommitted file(s) of src/ or assets-src/"
+}

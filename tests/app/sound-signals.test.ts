@@ -6,14 +6,17 @@
 // data's rows, the mounts the data's table, the deeds and the moments their binders' own names. The words of
 // the keys (gold, iron, map ...) are the sound's own, as its lines name them; every signal sent is held to a
 // line of the sound by `fitsALine`.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
+import { musicList } from '../../src/data/index';
 import rules from '../../src/data/ui/rules.json';
 import screensMenus from '../../src/data/ui/screens_menus.json';
 import {
   NOT_SENT_YET, PANELS, SCREEN_KEYS, SENT_BY_THE_CORE, createAppSounds, lineName, linesSentHere, roleAmong, roleOn, watchApp,
 } from '../../src/app/sound-signals';
 import type { AppSounds, Pressed, Stands } from '../../src/app/sound-signals';
-import { cuesOf, linesFrom, unsent } from '../../src/sound/index';
+import { SoundSession, cuesOf, linesFrom, unsent } from '../../src/sound/index';
+import { ANY } from '../../src/sound/triggers';
 import type { Signal } from '../../src/sound/triggers';
 import { BANNERS } from '../../src/ui/binders/g2/trouble';
 import { DEED, INTO } from '../../src/ui/binders/g2/deeds';
@@ -21,6 +24,7 @@ import { TURN } from '../../src/ui/binders/g2/turn';
 import { MOMENTS as EVOLUTION } from '../../src/ui/binders/evolution';
 import { MOMENTS as FUSION } from '../../src/ui/binders/fusion';
 import { MOUNTS, WON } from '../../src/ui/binders/mount_won';
+import { screens as PAUSE } from '../../src/ui/binders/pause';
 import { RESET } from '../../src/ui/binders/remap_keys';
 import { screens as RESULTS } from '../../src/ui/binders/results';
 import { RIDE } from '../../src/ui/binders/title';
@@ -175,6 +179,97 @@ describe('a screen that stands (app.screen, app.panelOpens)', () => {
   });
 });
 
+describe('the menus\' theme (work/OWED.md O2602)', () => {
+  // game-plan/SOUND.md l.1694, S027: "Plays from the Title on, through Main and every menu that has no track of
+  // its own"; l.2319 names its menus one by one, and those names are the `member` rows of the plan's own map
+  // (game-plan/sound/coverage.tsv) under the cue.
+  //
+  // PICK (the plan holds no list that ties a member's name to a screen's folder): a screen of the menus is a
+  // member's where the first word of its title in the data (src/data/ui/screens_menus.json, `title`: "Upgrades
+  // (the forge)", "Codex: Armoury") stands as a whole word in a member's name ("UI11-3 Upgrades", "Codex
+  // (UI7-1"). Main is named there by its views alone (UI10-1 ...) and is not found so: it is held by the test of
+  // the keys above. To undo: a list of the screens by hand in the place of `themeScreens`.
+  const COVERAGE = new URL('../../game-plan/sound/coverage.tsv', import.meta.url);
+  const MEMBER = 'member';
+  const isMusic = (cue: string): boolean => cue in musicList;
+  const music = (session: SoundSession): string[] => session.loops().filter(isMusic);
+
+  /** The one piece of music the Title starts. */
+  function theme(): string {
+    const cues = cuesOf(sig('app.screen', SCREEN_KEYS['title']!)).filter(isMusic);
+    expect(cues).toHaveLength(1);
+    return cues[0]!;
+  }
+
+  /** The names of the plan's members of a cue. */
+  function membersOf(cue: string): string[] {
+    const lines = readFileSync(COVERAGE, 'utf8').split('\n').filter((line) => line.length > 0);
+    const head = lines[0]!.split('\t');
+    const [thing, kind, cues] = ['thing', 'kind', 'cue_ids'].map((name) => head.indexOf(name)) as [number, number, number];
+    expect([thing, kind, cues].every((column) => column >= 0)).toBe(true);
+    return lines.slice(1).map((line) => line.split('\t'))
+      .filter((cells) => cells[kind] === MEMBER && cells[cues]!.split(/[;,]/).map((id) => id.trim()).includes(cue))
+      .map((cells) => cells[thing]!);
+  }
+
+  /** The screens of the menus the plan names for the theme: no panel, and no sheet that no way opens. */
+  function themeScreens(): string[] {
+    const members = membersOf(theme()).map((name) => name.split(/[^A-Za-z]+/));
+    return (screensMenus.screens as unknown as { id: string; title: string; modal: boolean; open: unknown[] }[])
+      .filter((screen) => !screen.modal && screen.open.length > 0)
+      .filter((screen) => members.some((words) => words.includes(screen.title.split(/[^A-Za-z]+/)[0]!)))
+      .map((screen) => screen.id);
+  }
+
+  /** A sitting whose screens the map tells: what it holds is what would sound. */
+  function sitting(): { heard: AppSounds; session: SoundSession; sent: Signal[] } {
+    const session = new SoundSession();
+    const sent: Signal[] = [];
+    return { heard: createAppSounds((signal) => { sent.push(signal); session.signal(signal); }, NAMES), session, sent };
+  }
+
+  it('sounds alone on every menu the plan names for it, where the World Map\'s own music sounded before', { timeout: READS_FILES_MS }, () => {
+    const menus = themeScreens();
+    // The Title, and menus beside it: the list is not the Title alone.
+    expect(menus).toContain('title');
+    expect(menus.length).toBeGreaterThan(1);
+    const faults: string[] = [];
+    for (const id of menus) {
+      const { heard, session, sent } = sitting();
+      heard.stands(at('world_map'), undefined);
+      const before = music(session);
+      // The control: the map has a piece of its own, and it is not the theme.
+      expect(before, id).toHaveLength(1);
+      expect(before).not.toContain(theme());
+      heard.stands(at(id), undefined);
+      keep(sent);
+      const now = music(session);
+      if (now.length !== 1 || now[0] !== theme()) faults.push(`${id}: ${now.join(', ') || 'no music'} sounds, not ${theme()} alone`);
+    }
+    expect(faults, `the menus of ${theme()} (${menus.join(', ')}) on which it does not sound alone after the World Map:\n${faults.join('\n')}\n`).toEqual([]);
+  });
+
+  it('the Settings over a paused run send no screen, whatever panel opened over them: the run\'s music is not the menus\'', { timeout: READS_FILES_MS }, () => {
+    const [paused] = PAUSE;
+    const [first, second] = FAMILIES.flatMap((family) => layoutMoments(family)).filter((moment) => moment.startsWith(`${SETTINGS}/`)).map((moment) => moment.split('/')[1]!) as [string, string];
+    expect(second).not.toBe(first);
+    const [panel] = PANELS.filter((id) => (screensMenus.screens as unknown as { id: string; modal_parent: string | null }[]).some((screen) => screen.id === id && (screen.modal_parent ?? '').startsWith(SETTINGS)));
+    expect(panel).toBeDefined();
+    const { heard, session, sent } = sitting();
+    heard.stands(at(paused), undefined);
+    const before = sent.length;
+    for (const now of [at(SETTINGS, first), at(SETTINGS, second), at(panel!), at(SETTINGS, second), at(paused)]) heard.stands(now, undefined);
+    expect(sent.slice(before).filter((signal) => signal.trigger === 'app.screen')).toEqual([]);
+    expect(music(session)).toEqual([]);
+    // The control: the same Settings from the Title are a screen of the menus, and sent as one.
+    const menus = sitting();
+    menus.heard.stands(at('title'), undefined);
+    menus.heard.stands(at(SETTINGS, first), undefined);
+    expect(keep(menus.sent).filter((signal) => signal.trigger === 'app.screen').map((signal) => signal.key)).toEqual([SCREEN_KEYS['title'], SCREEN_KEYS[SETTINGS] ?? SETTINGS]);
+    expect(music(menus.session)).toEqual([theme()]);
+  });
+});
+
 describe('a press (app.press and the named moves)', () => {
   /** What one press sent, on a screen that stood already. */
   const did = (made: ReturnType<typeof make>, pressed: Pressed): readonly Signal[] => {
@@ -249,10 +344,12 @@ describe('a press (app.press and the named moves)', () => {
     const made = make();
     expect(did(made, press(at('world_map'), 'a land', { role: 'row', view: { picked: WAS, lifting: null }, viewNow: { picked: NOW, lifting: null } }))).toEqual([sig('app.select', 'land')]);
     expect(did(made, press(at('land_view'), 'a seal', { role: 'seal', view: { land: 'a land', level: WAS }, viewNow: { land: 'a land', level: NOW } }))).toEqual([sig('app.select', 'level')]);
-    expect(did(made, press(at('main_menu'), 'codex', { role: 'secondary', now: at('codex_armoury') }))).toEqual([sig('app.codex', 'open'), sig('app.screen', 'codex_armoury')]);
+    expect(did(made, press(at('main_menu'), 'codex', { role: 'secondary', now: at('codex_armoury') }))).toEqual([sig('app.codex', 'open'), sig('app.screen', SCREEN_KEYS['codex_armoury']!)]);
     expect(did(made, press(at('codex_armoury'), 'tile', { role: 'row', view: {}, viewNow: { chosen: 'a thing' } }))).toEqual([sig('app.codex', 'entry')]);
-    // The Codex's tabs are screens of their own: a tab, not an entry, and not the Codex opening again.
-    expect(did(made, press(at('codex_armoury'), 'bestiary', { role: 'tab', view: { chosen: 'a thing' }, now: at('codex_bestiary'), viewNow: {} }))).toEqual([sig('app.press', 'tab'), sig('app.screen', 'codex_bestiary')]);
+    // The Codex's tabs are screens of their own and one key of the sound: a tab, not an entry, not the Codex
+    // opening again, and no screen sent (the menus' music goes on from one to the other).
+    expect(SCREEN_KEYS['codex_bestiary']).toBe(SCREEN_KEYS['codex_armoury']);
+    expect(did(made, press(at('codex_armoury'), 'bestiary', { role: 'tab', view: { chosen: 'a thing' }, now: at('codex_bestiary'), viewNow: {} }))).toEqual([sig('app.press', 'tab')]);
     expect(did(made, press(at('codex_bestiary'), 'tile', { role: 'row', view: {}, viewNow: { opened: 'a body' } }))).toEqual([sig('app.codex', 'entry')]);
     expect(did(made, press(at('codex_bestiary'), 'next land', { role: 'iconbox', view: { land: 'a land' }, viewNow: { land: 'another' } }))).toEqual([sig('app.codex', 'entry')]);
     for (const mount of MOUNTS) {
@@ -474,6 +571,16 @@ describe('the lines the sound asks of the app', () => {
       expect(here.includes(line) || SENT_BY_THE_CORE.includes(line), line).toBe(false);
       expect(NOT_SENT_YET[line]!.length, line).toBeGreaterThan(0);
     }
+  });
+
+  // work/OWED.md O2601, by the lead's ruling of Dec 10, 2026 (his pm179): the mount of the start is won from no
+  // lord, so the pairing gives it no line of a mount won; the two lines for any mount (the stinger, the view
+  // that opens) stay.
+  it('name, for a mount won, the mounts a lord gives and no other', () => {
+    const named = linesFrom('app').filter((line) => line.trigger === 'app.mountWon' && line.key !== ANY).map((line) => line.key);
+    expect(named.length).toBeGreaterThan(0);
+    for (const mount of named) expect(WON, mount).toContain(mount);
+    for (const mount of WON) expect(named, mount).toContain(mount);
   });
 
   it('every line named as sent here was sent by a test of this file', () => {

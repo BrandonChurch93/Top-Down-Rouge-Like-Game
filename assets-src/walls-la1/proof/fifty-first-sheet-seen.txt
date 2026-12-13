@@ -1,0 +1,10 @@
+Looked at by me at page px, every panel of the four pages. Both gates stand whole in each of the four windows on the
+game's own page, between their piers, no seam at a pier, no part of a gate cut by the window's edge; the upper gate
+shows its worn threshold, the lower gate none. The interface is drawn over the field in every still (its bar, the
+level and health plate, the clock, the coins and kills, the pause, the slots). The knight's swing, his health bar,
+the pointer to the gate and the enemies are the game's own at that tick and no matter of this sheet. Five stills
+were thrown away because the picture was rolled or moved by a hit's shake (the wall's line not level, or not where
+the rules' wall line puts it): of the first run the iPad's and the sideways phone's of the upper gate and the
+upright phone's of the lower gate, then two more of the sideways phone's upper gate at other stands; each window
+was made again at another stand until its still lay outside a hit, and the script holds every still of the sheet
+to the wall's line. A WORKING look under the guard: no painted look is called finished here.

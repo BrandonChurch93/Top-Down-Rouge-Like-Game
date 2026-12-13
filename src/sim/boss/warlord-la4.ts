@@ -43,12 +43,12 @@
 // WAITS:
 // - The tether-ribbon and the pennant (l.157): the picture's; `riders` in this signature's state names the
 //   two bodies.
-import { cos, sin, hypot, PI } from '../../core/math';
-import type { BossFight, Json, Shape, State, Vec } from '../contract/index';
+import { cos, sin, hypot, PI, TAU } from '../../core/math';
+import type { BossFight, Ctx, Json, Shape, State, Vec } from '../contract/index';
 import { sayMoment } from './beats';
-import { laySignOwn, signOwn } from './role';
+import { laySignOwn, namedOrNull, signOwn } from './role';
 import type { Signature } from './role';
-import { warlordOwn } from './warlord';
+import { warlordKit, warlordOwn } from './warlord';
 import type { Stagger, WarlordSeams } from './warlord';
 
 /** The key of fight.own this signature keeps its state under. */
@@ -56,6 +56,16 @@ export const OUTRIDER_FORK_KEY = 'warlord.la4';
 
 /** The name on the land card (l.156). */
 export const OUTRIDER_FORK = 'Outrider Fork';
+
+/**
+ * The word of the fork's trails among the fight's grounds (the contract's FightGround.kind, "an open word
+ * its owner gives and lists"; l.157 "two paired neutral tan sand-ripple trails race inward from the ring
+ * wall"): one ground a trail while it runs, a line from the wall's point to the arm's entry mark, shown by
+ * the role (warlord.ts, WarlordSeams.marksOf's `ground`; the mapper's row O2238).
+ * PICK (l.157 names the trails and no word of the picture's): 'forkTrail', after the data's name of their
+ * time, `sandkhan.fork_trail_s`.
+ */
+export const FORK_TRAIL_KIND = 'forkTrail';
 
 export type ForkOwn = {
   /** Every guard this signature has seen in the role's bag. */
@@ -101,6 +111,25 @@ function offLine(p: Vec, a: Vec, b: Vec): number {
   return far(p, { x: a.x + dx * t, y: a.y + dy * t });
 }
 
+/**
+ * The body radius of the largest guard a call of this land brings: of the land's regular of each of the
+ * kit's guards' behaviours (warlord.ts, warlordKit), the radius of its health class (the settings
+ * enemy_<class>_body_radius_L, as src/sim/enemies/bodies.ts reads a regular's). Nothing where the land has
+ * no such body or the data no such radius. Asked once at a call's lock.
+ */
+function largestGuard(state: State, ctx: Ctx): number {
+  const land = state.meta.level.land;
+  const roster = ctx.data.tables.rosters.find((l) => l.number === land);
+  let most = 0;
+  for (const behaviour of warlordKit(ctx.data, land).guards) {
+    const body = roster?.bodies.find((b) => b.fields['Behaviour']?.raw === behaviour);
+    const size = body?.fields['Stats']?.classes?.['health']?.class;
+    const radius = size ? namedOrNull(ctx.data, `enemy_${size.toLowerCase()}_body_radius_L`) : null;
+    if (radius !== null && radius > most) most = radius;
+  }
+  return most;
+}
+
 /** Outrider Fork, for the Warlord's role: `warlord(frame, [outriderFork()])`. */
 export function outriderFork(): Signature<WarlordSeams> {
   return {
@@ -128,6 +157,20 @@ export function outriderFork(): Signature<WarlordSeams> {
        * PICK (l.157 "Each arm delivers one named Jackal Outrider ... plus one regular guard"; the role steps
        * one guard out of each mark, warlord.ts callGuards): each arm's mark is given twice, the arms in turn,
        * so that the first guard of each arm comes before a second of either.
+       * NO MARK WHERE A GUARD CANNOT STAND (the keeper's row O2753; the lead's bb43 of Dec 10, 2026, 2:39 PM
+       * MT: "a mark no guard can stand on told on a free place or left out"; ENEMIES-behaviours.md l.29 "Skip
+       * blocked or unsafe points"). A guard is born at the field's nearest free place to its mark
+       * (src/sim/enemies/index.ts, spawn), so a mark on a solid was told where no guard came. An arm whose
+       * own point is a free place for the land's largest guard (the field's own word, freePlace: the place
+       * comes back as it is) is laid as it always was: not a bit of a ride moves where none is covered.
+       * PICK (l.157 "4.0 L left and right of the Khan" names no cure for a covered point): the mark walks
+       * round him at the card's length, in steps of that guard's body, to the nearest place of its own side
+       * that is free and whose trail is clear of the rider, the way to the wall behind him before the way to
+       * the rider; its own side is its half of the turn about him, less a step at each end (the arms never
+       * meet before or behind him). With no such place the arm is left out whole, mark and trail, as an arm
+       * not clear of the rider is; with no arm left the kit's own marks stand. To undo: take the walk out and leave a covered arm out.
+       * An arm whose own point is not clear of the rider is left out as before and walks nowhere (the PICK
+       * of l.160 above). A field with no such word, or a land with no guard's body, lays every arm as before.
        */
       marksOf(state, ctx, fight, body) {
         const own = forkOwn(fight);
@@ -151,17 +194,43 @@ export function outriderFork(): Signature<WarlordSeams> {
         const reach = -along + Math.sqrt(Math.max(0, along * along - (ox * ox + oy * oy) + ring.r * ring.r));
         const point = { x: body.pos.x + ux * reach + 0, y: body.pos.y + uy * reach + 0 };
         const neutral: Shape[] = [];
+        const free = ctx.modules.field.freePlace;
+        const bodyR = free ? largestGuard(state, ctx) : 0;
+        const stands = (p: Vec): boolean => {
+          if (!free || bodyR <= 0) return true;
+          const to = free(state, ctx, p, bodyR);
+          return to.x === p.x && to.y === p.y;
+        };
+        const at = (turn: number): Vec => toWall({ x: body.pos.x + cos(turn) * sideL, y: body.pos.y + sin(turn) * sideL });
+        // The mark is its trail's end: a trail clear of him has its mark clear of him.
+        const clear = (p: Vec): boolean => offLine(rider, point, p) >= clearL;
+        const share = TAU / ARMS.length;
         ARMS.forEach((_, arm) => {
           const turn = aim + (arm === 0 ? QUARTER : -QUARTER);
-          const mark = toWall({ x: body.pos.x + cos(turn) * sideL, y: body.pos.y + sin(turn) * sideL });
-          // The mark is its trail's end: a trail clear of him has its mark clear of him.
-          if (offLine(rider, point, mark) < clearL) return;
+          let mark: Vec | null = at(turn);
+          if (!clear(mark)) return;
+          if (!stands(mark)) {
+            mark = null;
+            const step = bodyR / sideL;
+            // The way to the wall behind him: on from his left, back from his right.
+            const back = arm === 0 ? 1 : -1;
+            for (let n = 1; mark === null && (n + 1) * step <= share / 2; n++) {
+              for (const way of [back * n, -back * n]) {
+                const p = at(turn + way * step);
+                if (clear(p) && stands(p)) {
+                  mark = p;
+                  break;
+                }
+              }
+            }
+            if (mark === null) return;
+          }
           own.fork.push({ x: mark.x, y: mark.y, arm });
           neutral.push({ kind: 'capsule', x0: point.x, y0: point.y, x1: mark.x, y1: mark.y, r: 0 });
         });
         if (own.fork.length === 0) return null;
         const once = own.fork.map((m) => ({ x: m.x, y: m.y }));
-        return { marks: [...once, ...once], neutral, trailS: ctx.data.number('sandkhan.fork_trail_s') };
+        return { marks: [...once, ...once], neutral, trailS: ctx.data.number('sandkhan.fork_trail_s'), ground: FORK_TRAIL_KIND };
       },
 
       /**

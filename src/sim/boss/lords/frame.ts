@@ -11,11 +11,11 @@
 // today's contract does not carry stands behind one seam, seam.ts.
 import { atan2, hypot } from '../../../core/math';
 import { HAZARD_SEENS, addEnemy, addHazard, enemyById, firstHit, hitKindTold, moveRound, noteDeparture, placeFree, solidCircle, solidsOf, seenSpent } from '../../contract/index';
-import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyAct, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, Solid, SolidShape, State, Tick, ToldBlow, Vec } from '../../contract/index';
+import type { AnyShape, BarrierLowerHow, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyAct, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, PickupKind, Solid, SolidShape, State, Tick, ToldBlow, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { marksOf, sayBeat, sayMarks } from './beats';
 import type { StoodMark } from './beats';
-import { TURN, along, dist, gateAngle, inShape, lane, laneBox, unitOf } from './geometry';
+import { TURN, along, dist, gateAngle, inShape, laneBox, unitOf } from './geometry';
 import { gateHealth, lordHealth, lordKit, lordRaw, lordSection } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 import { LORD_ROLE, clearSolids, owe, shows } from './seam';
@@ -320,6 +320,12 @@ export function lay(c: CardCtx, card: LordCard, shape: AnyShape, strikeAt: Tick,
     // spends its fellows of the same card on the next tick (noteLanded).
     once: true,
     raw: lordRaw(c.ctx.data, c.kit, c.state.meta.level.level, card.cls),
+    // The contract's word of the card a mark plays (types.ts, H8: "the code of the card it plays, the key the
+    // data's tables of the cards are read by"), as the entry mark says it (neutralMark): what a hand outside
+    // this frame reads a lord's mark by (the scene's marks row; the lead's order LD5Q of Dec 10, 2026,
+    // 1:08 AM MT, the keeper's row O2565: the two signs of B5 The Toll Returns had no card to be read by).
+    // The own bag keeps the same code for this frame's own readers.
+    card: card.code,
     own: { card: card.code },
   });
   // The marks of one play of a card are one cast (l.34 "One damage event per card, even if more than one
@@ -460,14 +466,14 @@ export function runs(c: CardCtx, length: number, pace: number): boolean {
 
 /**
  * Lay a lane of a card: from a point along an aim, a length and a full width, as the card states them.
- * STAND-IN (the lead's rule of Dec 3, 2026, 5:27 PM MT, BUILD-36): until every reader of a box reads it
- * rightly, what hurts, what is told and what the way out asks is the capsule as wide as the lane, drawn in at
- * both ends so that it reaches past neither end of the card, its four corners short (geometry.ts `lane`); the
- * card's rectangle itself rides in the hazard's mark as a box for the paint (`printLane`), so that the paint
- * at no time shows less than what hurts.
+ * What is told, what hurts and what the way out asks is the card's rectangle, the contract's box
+ * (geometry.ts `laneBox`; the lead's ruling on the keeper's row O823, "it ends with the box"), and the same
+ * rectangle rides in the hazard's mark for the paint (`printLane`): the paint, the tell and the hurt are one
+ * rectangle. Until Dec 10, 2026 a capsule stood in for the first three, its four corners short (the lead's
+ * rule of Dec 3, 2026, 5:27 PM MT, BUILD-36: "until every reader of a box reads it rightly").
  */
 export function layLane(c: CardCtx, card: LordCard, family: DangerMarkKind, from: Vec, aim: number, length: number, wide: number, strikeAt: Tick, strikeTicks: number): Hazard {
-  const h = lay(c, card, lane(from, aim, length, wide), strikeAt, strikeTicks);
+  const h = lay(c, card, laneBox(from, aim, length, wide), strikeAt, strikeTicks);
   printLane(c, h, family, laneBox(from, aim, length, wide));
   return h;
 }
@@ -524,9 +530,22 @@ export function spend(c: CardCtx, h: Hazard): void {
  * T49 (src/sim/contract/types.ts, BARRIER_WHATS: "'pikes', a lord's solid prop (ENEMIES-lords.md l.87)"; the
  * contract builder's words of Dec 5, 2026, 11:13 AM MT: "each maker its what"): the word a lord's solid prop
  * says of itself in the ask of its raise. The field copies it onto the barrier and tells it at the barrier's
- * end (the event barrierEnded: 'lowered' by sinkProps, which says no word of its own).
+ * end (the event barrierEnded: SOLID_PROP_END by sinkProps, below).
  */
 const SOLID_PROP: BarrierWhat = 'pikes';
+
+/**
+ * O3163 (R181, src/sim/contract/types.ts, BARRIER_ENDS: "'sunk': where the plan's word for that end is a
+ * sinking"; "Which word a call says is its owner's"): the word sinkProps says to the field as it takes a
+ * solid prop's barrier off. The plan's word for the end of the pike rows is a sinking (ENEMIES-lords.md l.89:
+ * "the pikes sink before the next tell"; l.90: "Paint a separate pike row rising, standing and sinking").
+ *
+ * PICK (ENEMIES-lords.md l.89, l.90; l.38, l.43): one word at every end the frame gives a row: the
+ * recovery's end (l.89), a gate (l.38) and the death (l.43). The plan gives the row three pictures and one
+ * of them an end, the sinking (l.90), and names no other end for it at a gate or at the death. To undo: say
+ * the word at the plain end alone, and none (the field's 'lowered') in cancel and at the death.
+ */
+const SOLID_PROP_END: BarrierLowerHow = 'sunk';
 
 /**
  * A card stands a thing in the ring for a while (V3's upright pikes). A solid one is laid with the field as a
@@ -574,7 +593,7 @@ export function sinkProps(c: CardCtx, goes: (prop: LordProp) => boolean): number
       continue;
     }
     sank += 1;
-    if (prop.barrier !== undefined) ctx.modules.field.lower?.(state, ctx, prop.barrier);
+    if (prop.barrier !== undefined) ctx.modules.field.lower?.(state, ctx, prop.barrier, SOLID_PROP_END);
     if (prop.sinks !== undefined && !said.includes(prop.sinks)) said.push(prop.sinks);
   }
   own.props = kept;
@@ -1482,7 +1501,7 @@ function frozen(c: CardCtx): boolean {
  * sink before the next tell", ENEMIES-lords.md l.89: they stand to the recovery's end; l.40: a Freeze "can
  * hold locomotion, rest or recovery"). So on every held tick the end of each such prop, and of its barrier
  * with the field, moves by the one tick his own clock moves (frozen, above), and the rows end as they end
- * unheld: taken off by him ('lowered', sinkProps) on the tick his recovery ends.
+ * unheld: taken off by him (SOLID_PROP_END, sinkProps) on the tick his recovery ends.
  *
  * PICK (ENEMIES-lords.md l.40, l.89; the contract's Barrier, types.ts: "`until`: the field takes it off in
  * step 15 of the first tick at or past this one", and the field has a door to raise and one to lower, none
@@ -1918,6 +1937,12 @@ function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
   });
 }
 
+/**
+ * The word the field's keg hits by (src/sim/field/index.ts, the Powder Keg: `weapon: PICKUP.keg`), held to the
+ * contract's kinds of pickups by its type (types.ts, PICKUP_KINDS).
+ */
+const KEG: PickupKind = 'keg';
+
 /** A weapon's hit on the lord's body. */
 export function lordDamage(state: State, ctx: Ctx, enemy: Enemy, hit: EnemyHit): EnemyHitResult {
   const was = stoodMarks(state, ctx);
@@ -1938,8 +1963,10 @@ function damageLord(state: State, ctx: Ctx, enemy: Enemy, hit: EnemyHit): EnemyH
   // own shield (`LordOwn.shielded`: "as in a phase break, unhittable", the manager's ruling named there).
   if (own.step === 'warning' || own.step === 'break' || own.step === 'dying' || own.shielded) return { dealt: 0, killed: false };
   // "Open ... takes open_bonus_lord ... Apply the bonus to every weapon's damage resolving inside the window"
-  // (l.40).
-  const bonus = fight.open ? kit.openBonus : 0;
+  // (l.40). The Powder Keg is a pickup and no weapon: "No crit, opening, Shock or Smite" (BALANCE-build.md
+  // l.124; the lead's ruling ld178a of Dec 10, 2026: "the Kegs hit (weapon keg) takes no openings bonus on
+  // any class").
+  const bonus = fight.open && hit.weapon !== KEG ? kit.openBonus : 0;
   // "No refill or bypass. Stop damage at the gate and discard excess" (l.38).
   const floor = gateHealth(enemy.maxHp, own.phase, kit.phases);
   const dealt = Math.min(enemy.hp - floor, hit.amount * (1 + bonus));

@@ -1,0 +1,42 @@
+{
+ "window": "wide",
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "head": {
+  "commit": "666da232b04999acfc0a2d9b241faa3e9dcabd3e",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 3:56 PM MT",
+  "window": "wide",
+  "starter": "thunder_bell",
+  "subject": "bell"
+ },
+ "picture": {
+  "path": "references/approved/Dusk Knight - Approved - FX5-1 - Storm attack - 1672x941.png",
+  "sha256": "56915d838d2af4f87d239acc441f562d262c67ca45a52af9e9274d28ec0dd29c",
+  "approved": true
+ },
+ "measures": {
+  "tick": 329,
+  "pxThatDifferFromTheControl": 23431,
+  "boxOfWhatDiffers": [
+   1157,
+   115,
+   1276,
+   435
+  ],
+  "theClosesCut": [
+   936,
+   0,
+   1496,
+   660
+  ],
+  "boltsTopOffsetPx": -0.11,
+  "boltAsLaidTallPx": 217.26,
+  "theWindowDrawnAt": 0.8708,
+  "strikes": 2
+ },
+ "faults": "(1) DOES NOT MATCH THE APPROVED PICTURE: the approved bolt is a broad forked branch of white and blue that runs off the top of the frame, with arcs that leap from one struck foe to the next, a burst at the foot, cracked and scorched ground, stones thrown up and smoke; the game's is one narrow upright bolt about two foes tall that ends in the air over the foe, with no fork that reaches out, no arc between the two struck, no crack, no stone, no smoke. (2) ONE THING READS AS ANOTHER: at its own pixels the game's bolt reads as a blue flame or a spout as much as a stroke of lightning. (3) FLAT: the bolt casts no light on the grass or on the foes beside it; the approved picture lights the ground about every strike. (4) The bolt and its strike cover the foe they hit, and the blood and the hit figure lie over the bolt. (5) BLURRY WHERE IT SHOULD BE SHARP: the bolt's edge is softer than the approved bolt's hard white core. (6) The approved picture is drawn much nearer than the game shows the field, so a strike is a small thing in the window: the camera is not this painter's. (7) A still of one tick: how it moves is on the strip in motion, and at the game's speed it is NOT SEEN.",
+ "leaf": {
+  "file": "Dusk Knight - The Thunder Bell in the game beside approved FX5-1, level 1 tick 329, the computer, 666da232 - main 57b00891 - 3384x1956.jpg",
+  "bytes": 2592219
+ }
+}

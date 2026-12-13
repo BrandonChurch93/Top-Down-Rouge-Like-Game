@@ -51,10 +51,20 @@ function cuts(): Place[] {
   return out;
 }
 
-function composedOf(file: LayoutFile, family: Family) {
+function composedOf(file: LayoutFile, family: Family, scroll?: Record<string, number>) {
   const ref = referenceSize(family);
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
-  return compose(file, layoutWindow(win), { overScene: true, words, nameOf, deviceScale: win.deviceScale });
+  return compose(file, layoutWindow(win), { overScene: true, words, nameOf, deviceScale: win.deviceScale, ...(scroll === undefined ? {} : { scroll }) });
+}
+/**
+ * Every item the page draws of a file, at rest and with each of its windows moved to its end: a picture that
+ * stands past a window that scrolls (the third card of the choice of many changes, LEAD-RULINGS.md LR360: "whole
+ * cards with one cut card to show there is more") is drawn when the player comes to it, and is told then.
+ */
+function drawnOf(file: LayoutFile, family: Family) {
+  const rest = composedOf(file, family);
+  const ends = Object.fromEntries(rest.scrolls.map((list) => [list.name, list.over]));
+  return rest.scrolls.length === 0 ? rest.items : [...rest.items, ...composedOf(file, family, ends).items];
 }
 
 describe('the larger cut of an item\'s picture', () => {
@@ -80,7 +90,7 @@ describe('the larger cut of an item\'s picture', () => {
     expect(files.size).toBeGreaterThan(0);
     for (const [path, held] of files) {
       const { file, family } = held[0]!;
-      const told = composedOf(file, family).items.flatMap((item) => (item.kind !== 'text' && item.art !== undefined ? [item.art.address] : []));
+      const told = drawnOf(file, family).flatMap((item) => (item.kind !== 'text' && item.art !== undefined ? [item.art.address] : []));
       for (const id of new Set(held.map((p) => p.id))) {
         const shown = held.filter((p) => p.id === id && p.el.hidden !== true).length;
         expect(told.filter((address) => address === itemAddress(id)).length, `${path} ${id}`).toBeGreaterThanOrEqual(shown);

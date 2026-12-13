@@ -1,0 +1,539 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The giants of lands 5 and 6 the added attack's recovery into the opening in every order of its painted keys, the dev page's cells laid by the sheet, 100 percent of the wide window, main 988badfc - 2460x2429.jpg",
+ "bytes": 1794956,
+ "sha256": "abadc20ac9bbbc5ea305b17549e5906e0991ea5c2be9b74fdf6fcfc69b465a31",
+ "main": "988badfcc1f3260a6bc346f61221a67cef699955",
+ "tree": "TREE: e4cb445a291575859684f21dbeae030dea96211a, no uncommitted file of src/ or assets-src/",
+ "pack": "out/work/giants/la6/pack",
+ "eachPixelTimes": 1,
+ "tolShareOfTheWalk": 0.05,
+ "giants": [
+  {
+   "look": "enemy_la5_giant_frost_draugr",
+   "name": "Giant Frost Draugr",
+   "land": 5,
+   "card": "warcry",
+   "keys": 3,
+   "high": [
+    128,
+    135,
+    138,
+    119,
+    127,
+    119,
+    127,
+    143
+   ],
+   "labels": [
+    "recovery 6: cry-recovery-1",
+    "recovery 18: cry-recovery-2",
+    "recovery 30: cry-recovery-3",
+    "opening 15: open-2",
+    "opening 45: open-1",
+    "opening 75: open-2",
+    "opening 105: open-1",
+    "then the walk: move-2"
+   ],
+   "walk": 143,
+   "orders": [
+    {
+     "way": "A",
+     "kept": 3,
+     "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "over": 11,
+     "overShare": 0.077
+    },
+    {
+     "way": "C",
+     "kept": 2,
+     "cells": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      2,
+      7
+     ],
+     "over": 8,
+     "overShare": 0.056
+    },
+    {
+     "way": "C",
+     "kept": 1,
+     "cells": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      1,
+      2,
+      7
+     ],
+     "over": 1,
+     "overShare": 0.007,
+     "pick": true
+    }
+   ],
+   "pick": {
+    "way": "C",
+    "kept": 1
+   },
+   "eye": null,
+   "curedByTheOrder": true,
+   "sha256": "ba2322451e784be3902216d9a630634f4e26cab1aa46dc97429408d0f66eaf86"
+  },
+  {
+   "look": "enemy_la5_giant_snow_stalker",
+   "name": "Giant Snow Stalker",
+   "land": 5,
+   "card": "pounce",
+   "keys": 3,
+   "high": [
+    83,
+    71,
+    94,
+    70,
+    80,
+    70,
+    80,
+    86
+   ],
+   "labels": [
+    "recovery 10: pounce-recovery-1",
+    "recovery 30: pounce-recovery-2",
+    "recovery 50: pounce-recovery-3",
+    "opening 15: open-2",
+    "opening 45: open-1",
+    "opening 75: open-2",
+    "opening 105: open-1",
+    "then the walk: pace-2"
+   ],
+   "walk": 86,
+   "orders": [
+    {
+     "way": "A",
+     "kept": 3,
+     "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "over": 14,
+     "overShare": 0.163
+    },
+    {
+     "way": "C",
+     "kept": 2,
+     "cells": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      2,
+      7
+     ],
+     "over": -9,
+     "overShare": -0.105,
+     "pick": true
+    },
+    {
+     "way": "C",
+     "kept": 1,
+     "cells": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      1,
+      2,
+      7
+     ],
+     "over": 3,
+     "overShare": 0.035
+    }
+   ],
+   "pick": {
+    "way": "C",
+    "kept": 2
+   },
+   "eye": null,
+   "curedByTheOrder": true,
+   "sha256": "7c08ffd5e6077eff597232363ba8a2e04894db530e043b60d6a637213ab4d21a"
+  },
+  {
+   "look": "enemy_la5_giant_glacial_ram",
+   "name": "Giant Glacial Ram",
+   "land": 5,
+   "card": "wallbreaker",
+   "keys": 3,
+   "high": [
+    102,
+    98,
+    110,
+    97,
+    94,
+    97,
+    94,
+    107
+   ],
+   "labels": [
+    "recovery 12: breaker-recovery-1",
+    "recovery 36: breaker-recovery-2",
+    "recovery 60: breaker-recovery-3",
+    "opening 15: open-1",
+    "opening 45: open-2",
+    "opening 75: open-1",
+    "opening 105: open-2",
+    "then the walk: move-1"
+   ],
+   "walk": 107,
+   "orders": [
+    {
+     "way": "A",
+     "kept": 3,
+     "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "over": 13,
+     "overShare": 0.121
+    },
+    {
+     "way": "C",
+     "kept": 2,
+     "cells": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      2,
+      7
+     ],
+     "over": 1,
+     "overShare": 0.009,
+     "pick": true
+    },
+    {
+     "way": "C",
+     "kept": 1,
+     "cells": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      1,
+      2,
+      7
+     ],
+     "over": 5,
+     "overShare": 0.047
+    }
+   ],
+   "pick": {
+    "way": "C",
+    "kept": 2
+   },
+   "eye": null,
+   "curedByTheOrder": true,
+   "sha256": "bdad9bbb65f8d678960b0248bea7ab13e79ea455a5a15b37622b38504b9ed706"
+  },
+  {
+   "look": "enemy_la6_giant_ash_thrall",
+   "name": "Giant Ash Thrall",
+   "land": 6,
+   "card": "warcry",
+   "keys": 3,
+   "high": [
+    129,
+    135,
+    138,
+    118,
+    125,
+    118,
+    125,
+    142
+   ],
+   "labels": [
+    "recovery 6: cry-recovery-1",
+    "recovery 18: cry-recovery-2",
+    "recovery 30: cry-recovery-3",
+    "opening 15: open-2",
+    "opening 45: open-1",
+    "opening 75: open-2",
+    "opening 105: open-1",
+    "then the walk: move-2"
+   ],
+   "walk": 142,
+   "orders": [
+    {
+     "way": "A",
+     "kept": 3,
+     "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "over": 13,
+     "overShare": 0.092
+    },
+    {
+     "way": "C",
+     "kept": 2,
+     "cells": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      2,
+      7
+     ],
+     "over": 10,
+     "overShare": 0.07
+    },
+    {
+     "way": "C",
+     "kept": 1,
+     "cells": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      1,
+      2,
+      7
+     ],
+     "over": 4,
+     "overShare": 0.028,
+     "pick": true
+    }
+   ],
+   "pick": {
+    "way": "C",
+    "kept": 1
+   },
+   "eye": null,
+   "curedByTheOrder": true,
+   "sha256": "c7dc10edb8402e6214e7e42bff1621f6ebd7def515ca227ad5399df8c8b6f482"
+  },
+  {
+   "look": "enemy_la6_giant_hellhound",
+   "name": "Giant Hellhound",
+   "land": 6,
+   "card": "pounce",
+   "keys": 3,
+   "high": [
+    81,
+    74,
+    93,
+    67,
+    79,
+    67,
+    79,
+    87
+   ],
+   "labels": [
+    "recovery 10: pounce-recovery-1",
+    "recovery 30: pounce-recovery-2",
+    "recovery 50: pounce-recovery-3",
+    "opening 15: open-2",
+    "opening 45: open-1",
+    "opening 75: open-2",
+    "opening 105: open-1",
+    "then the walk: pace-2"
+   ],
+   "walk": 87,
+   "orders": [
+    {
+     "way": "A",
+     "kept": 3,
+     "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "over": 14,
+     "overShare": 0.161
+    },
+    {
+     "way": "C",
+     "kept": 2,
+     "cells": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      2,
+      7
+     ],
+     "over": -5,
+     "overShare": -0.057,
+     "pick": true
+    },
+    {
+     "way": "C",
+     "kept": 1,
+     "cells": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      1,
+      2,
+      7
+     ],
+     "over": 2,
+     "overShare": 0.023
+    }
+   ],
+   "pick": {
+    "way": "C",
+    "kept": 2
+   },
+   "eye": null,
+   "curedByTheOrder": true,
+   "sha256": "8826072e8333b01cac2021c195a8dcdc9472f0e6ad8291ce73b9c9eb4c7fb0b5"
+  },
+  {
+   "look": "enemy_la6_giant_iron_juggernaut",
+   "name": "Giant Iron Juggernaut",
+   "land": 6,
+   "card": "wallbreaker",
+   "keys": 3,
+   "high": [
+    115,
+    135,
+    141,
+    119,
+    95,
+    119,
+    95,
+    140
+   ],
+   "labels": [
+    "recovery 12: breaker-recovery-1",
+    "recovery 36: breaker-recovery-2",
+    "recovery 60: breaker-recovery-3",
+    "opening 15: open-1",
+    "opening 45: open-2",
+    "opening 75: open-1",
+    "opening 105: open-2",
+    "then the walk: move-1"
+   ],
+   "walk": 140,
+   "orders": [
+    {
+     "way": "A",
+     "kept": 3,
+     "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "over": 22,
+     "overShare": 0.157
+    },
+    {
+     "way": "C",
+     "kept": 2,
+     "cells": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      2,
+      7
+     ],
+     "over": 16,
+     "overShare": 0.114
+    },
+    {
+     "way": "C",
+     "kept": 1,
+     "cells": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      1,
+      2,
+      7
+     ],
+     "over": -4,
+     "overShare": -0.029,
+     "pick": true
+    }
+   ],
+   "pick": {
+    "way": "C",
+    "kept": 1
+   },
+   "eye": null,
+   "curedByTheOrder": true,
+   "sha256": "9c90d8f2a6a7c11ffb4cef4bf34add93f614c1bb7b4952f2d706a3ab9c15ade4"
+  }
+ ],
+ "asBuiltStands": [],
+ "anotherOrder": [
+  "enemy_la5_giant_frost_draugr",
+  "enemy_la5_giant_snow_stalker",
+  "enemy_la5_giant_glacial_ram",
+  "enemy_la6_giant_ash_thrall",
+  "enemy_la6_giant_hellhound",
+  "enemy_la6_giant_iron_juggernaut"
+ ],
+ "notCuredByTheOrder": [],
+ "factsSha256": "a55fa3fa11d13d11ba6af97231f73359e852aab9b66baa4d9a66469577ce144b"
+}

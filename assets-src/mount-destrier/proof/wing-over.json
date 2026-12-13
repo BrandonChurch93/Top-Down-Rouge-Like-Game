@@ -1,0 +1,578 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/wing-over.py of the cuts of halt-gallop-halt.mjs --wingover (scratch, never committed). AN OFFER, NOTHING CUT IN. `run`: the first and the last tick of the ride on which the offer's picture is another than today's; `sameElsewhere`: the ticks of the ride on which it is today's, pixel for pixel. `pxFromToday`: the pixels of the whole cut that differ from today's on that tick. PROVED by the script before it wrote: see its head.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "quality": 92,
+ "offer": {
+  "ease": 1
+ },
+ "before": 2,
+ "after": 2,
+ "windows": [
+  {
+   "window": "wide",
+   "name": "wide screen",
+   "width": 1920,
+   "height": 1080,
+   "pxPerL": 106.66666666666667,
+   "cell": [
+    218,
+    192
+   ],
+   "painterSha256": "f207e8319bdbab96f64c610eb561f64ed48efe0cbf610843461d2882f05b4c97",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "replay": "replays/la1-1-none-seed-0.json",
+   "letGoAt": 132,
+   "swingTicks": 24.0,
+   "rideTicks": 198,
+   "run": [
+    136,
+    159
+   ],
+   "sameElsewhere": 174,
+   "cells": [
+    {
+     "k": 134,
+     "step": 134,
+     "key": "gallop-2",
+     "swing": 67,
+     "sha256": "2dba4f96cbe874f6055a2bc347cd129a9ab6b53fbdbafb1c5a607cb5ea292437",
+     "offerSha256": "2dba4f96cbe874f6055a2bc347cd129a9ab6b53fbdbafb1c5a607cb5ea292437",
+     "pxFromToday": 0
+    },
+    {
+     "k": 135,
+     "step": 135,
+     "key": "gallop-2",
+     "swing": 68,
+     "sha256": "6a86e29a80fff18e9821449258a644f64c9eb29b10cfe4712bc81ab9c3965712",
+     "offerSha256": "6a86e29a80fff18e9821449258a644f64c9eb29b10cfe4712bc81ab9c3965712",
+     "pxFromToday": 0
+    },
+    {
+     "k": 136,
+     "step": 136,
+     "key": "halt-1",
+     "swing": 0,
+     "sha256": "224bd36b206e9c7a7acaec8d344678d7fd1d2858d6f3abdceaaf0ebaa9401e19",
+     "offerSha256": "53b5536e49988d39ffc7e584417a0061993550680e4f523df2f7cd250ff4475f",
+     "pxFromToday": 1817
+    },
+    {
+     "k": 137,
+     "step": 137,
+     "key": "halt-1",
+     "swing": 1,
+     "sha256": "eee2bb7cf392de1263bdb88b6608dd6ed965f425754868c7061d7c972560c058",
+     "offerSha256": "9b78b08f15b341ed5db0400c20e08b9401d7ebac00bbc9d6634de67189608b02",
+     "pxFromToday": 1806
+    },
+    {
+     "k": 138,
+     "step": 138,
+     "key": "halt-1",
+     "swing": 2,
+     "sha256": "ee2dccf9efb15402bb2724e1da63b2aea22edbd57405064b84df44b91bc90050",
+     "offerSha256": "afda8dbb2d2eb9df39cfaecfbc4e7d9e840c1d547bb63ef20fcbf468f6a93828",
+     "pxFromToday": 1799
+    },
+    {
+     "k": 139,
+     "step": 139,
+     "key": "halt-1",
+     "swing": 3,
+     "sha256": "ef25376f58348fa83972856176eddf6f00175fbfe4e6b3c537715bbd1c8126ae",
+     "offerSha256": "85404e2a939a67a51e2205390aac7795dc1cb31df60426d854c7c615eab15def",
+     "pxFromToday": 1833
+    },
+    {
+     "k": 140,
+     "step": 140,
+     "key": "halt-2",
+     "swing": 4,
+     "sha256": "f3d1a80c4e244c1db132d63fd62382841a0ac5c3a1acbb67ef4ab139fc6b889c",
+     "offerSha256": "e39fbc1267e161f532d6bdc33573efa90ad0e54ed3b1797a9c00ce9297248891",
+     "pxFromToday": 1484
+    },
+    {
+     "k": 141,
+     "step": 141,
+     "key": "halt-2",
+     "swing": 5,
+     "sha256": "50e0c1da2848240d498985114a6ff96534ffed645e215e73e87212942f614c73",
+     "offerSha256": "276aa9bbf0deee3f1c249fc81e659355fd1368bccaee1482932e352dffc2cc87",
+     "pxFromToday": 1529
+    },
+    {
+     "k": 142,
+     "step": 142,
+     "key": "halt-2",
+     "swing": 6,
+     "sha256": "7185460e5ff5da3354e0293f576a6124489649405c00649e023c05203213da62",
+     "offerSha256": "68d1b85a3d4c8f8e8f6b9ad62c65d47d087e785073fd8b9429ce197b73318f6d",
+     "pxFromToday": 1586
+    },
+    {
+     "k": 143,
+     "step": 143,
+     "key": "halt-2",
+     "swing": 7,
+     "sha256": "58c1e28965403dfcf9aae59b7a7808211c1bd5d7faa54206e84394b566bf3ca6",
+     "offerSha256": "d35d07fd1fb77a17c77ad0904afbff104eff03678fcd7e52289b57029db7b767",
+     "pxFromToday": 1647
+    },
+    {
+     "k": 144,
+     "step": 144,
+     "key": "halt-2",
+     "swing": 8,
+     "sha256": "7e3f23512b5a7c149a2bb70b0c51360a94e29c903614b8028ff61edd042d4c4d",
+     "offerSha256": "bb1fa6859baa192deb835cb0f2dd63b60446cdbde2cb7daa6ead5f9265daa1ea",
+     "pxFromToday": 1707
+    },
+    {
+     "k": 145,
+     "step": 145,
+     "key": "halt-2",
+     "swing": 9,
+     "sha256": "9aec69a80cb84973d7513c96fc4ed5baf99c522f4e0b38e2b480c6e70da7a36b",
+     "offerSha256": "2cfc5e3e0dae55f884b12a40e387a01e134fb383573a71e72af9b045d1482790",
+     "pxFromToday": 1768
+    },
+    {
+     "k": 146,
+     "step": 146,
+     "key": "halt-2",
+     "swing": 10,
+     "sha256": "383f72f216158d5e0ac3948e96f806fb149f04ae525b942ee8b11acbce9b48e4",
+     "offerSha256": "f515105e08f66ba28110c773279fc0a50658578396b38b28f5bd380f5543283b",
+     "pxFromToday": 1791
+    },
+    {
+     "k": 147,
+     "step": 147,
+     "key": "halt-2",
+     "swing": 11,
+     "sha256": "9fd9c9de97192a3267e7fb4d4a0e77f6cecf87ad9a8c90ebdc0effc1d60c91a0",
+     "offerSha256": "0758472b889c568843cde995e2e0aed32ad4d89ae57e24db8114af718c923745",
+     "pxFromToday": 1826
+    },
+    {
+     "k": 148,
+     "step": 148,
+     "key": "halt-2",
+     "swing": 12,
+     "sha256": "b8aa5be26da0fc17d7c72eb1b86169bb31e0b4ead00d151617b487d657674687",
+     "offerSha256": "a4fa6290157ec743e74c3ca247e6d36d9ee090e41583c72eb316eb04719b2305",
+     "pxFromToday": 1829
+    },
+    {
+     "k": 149,
+     "step": 149,
+     "key": "halt-2",
+     "swing": 13,
+     "sha256": "208b0914cfb84683a10d6bdf70a1b5cfe1874e1a51d351515d01ce9e50589ab7",
+     "offerSha256": "ef774eb1b1dbb068cf6a5a998324bc6eca33a05c1d5e6f6d11f2fdc9e8554c92",
+     "pxFromToday": 1832
+    },
+    {
+     "k": 150,
+     "step": 150,
+     "key": "halt-2",
+     "swing": 14,
+     "sha256": "e38dbd577dbcf3e5dc66559c286478d6f7bc8789ddb2504377f72d5a949ad972",
+     "offerSha256": "1dab0daebfaaa346d7f57dec2de3340ad8249ff2419fd3ab314e7a134775b76e",
+     "pxFromToday": 1803
+    },
+    {
+     "k": 151,
+     "step": 151,
+     "key": "halt-2",
+     "swing": 15,
+     "sha256": "4fc448ddfc50478fd0e01ea06ad098f215fcd42ff5b92382dc34d8bd2bf93a76",
+     "offerSha256": "3d5fda8e92a02533a824f0189ae85433e2f5ea5e3096c15cf4cb4504df2ad999",
+     "pxFromToday": 1746
+    },
+    {
+     "k": 152,
+     "step": 152,
+     "key": "halt-2",
+     "swing": 16,
+     "sha256": "6296bd4cf87d1bbe24debaa269216d4720ae885a5159199d60b1bd11ad862ef5",
+     "offerSha256": "5a068a9e97c3a51deb8ee2a753f832c0dffdb900ade9fa5d3dd969ded2bd8162",
+     "pxFromToday": 1719
+    },
+    {
+     "k": 153,
+     "step": 153,
+     "key": "halt-2",
+     "swing": 17,
+     "sha256": "4316ea48207645ae251c833c2a1a3500b8932353a160878997857b20e04fd5e8",
+     "offerSha256": "56ed9300eaaad8db381d4bfed3669fbd7cd45ccd406c887b3500513904c1f9b0",
+     "pxFromToday": 1672
+    },
+    {
+     "k": 154,
+     "step": 154,
+     "key": "halt-2",
+     "swing": 18,
+     "sha256": "bd9947e02548eeb6f8c409cd32f857462f73b928914542e65c6e12a67b27e8b1",
+     "offerSha256": "2bf639b8e7e1f1afe9afdc3ce6bf2164745cb7071a7805e706c103609afb0446",
+     "pxFromToday": 1649
+    },
+    {
+     "k": 155,
+     "step": 155,
+     "key": "halt-2",
+     "swing": 19,
+     "sha256": "facac142f692bb9643a30cad77eefc27fdcb0195532ac65191d735daa6f0126a",
+     "offerSha256": "f1ef8db264ad669df6e9d9ddc7593844a888299a60e4b13c1677e20bdd785c45",
+     "pxFromToday": 1605
+    },
+    {
+     "k": 156,
+     "step": 156,
+     "key": "halt-2",
+     "swing": 20,
+     "sha256": "152de4e83c8949a547e815a71bc88add0f0795b9299044697594a6a48589be1c",
+     "offerSha256": "c22418e5aa7ff5690c031160fc5263036f76b138206d42e5b119dbdc9bb8a3b8",
+     "pxFromToday": 1535
+    },
+    {
+     "k": 157,
+     "step": 157,
+     "key": "halt-2",
+     "swing": 21,
+     "sha256": "1a800f77fa0d91749a8706834812601c6e0833a25ad23916b8ae289d9cf43817",
+     "offerSha256": "a06df1c565ef774bd729cf3d2be3a03acb3c36b2ddef40fe411f751c38d93891",
+     "pxFromToday": 1481
+    },
+    {
+     "k": 158,
+     "step": 158,
+     "key": "halt-2",
+     "swing": 22,
+     "sha256": "7fff13f115f60252a89f0386b3c52bb02485fd327394b69019934173f0703aca",
+     "offerSha256": "97f58c64ba370bf8147b2d6904cfc6a7469ba76e8bf8850e65b4f0fa2fea1169",
+     "pxFromToday": 1325
+    },
+    {
+     "k": 159,
+     "step": 159,
+     "key": "halt-2",
+     "swing": 23,
+     "sha256": "893b350d00d68025de4874a1d725fa568249e9d629d74da124153d86c860eab5",
+     "offerSha256": "8553bf041712587ae96165e51d7851ef304c8cea1f4178d065885807b4b69398",
+     "pxFromToday": 862
+    },
+    {
+     "k": 160,
+     "step": 160,
+     "key": "halt-1",
+     "swing": 24,
+     "sha256": "99279779244854dafb5758e2f8ba25214d2d935a1999a7b2d8073b6f4fa37489",
+     "offerSha256": "99279779244854dafb5758e2f8ba25214d2d935a1999a7b2d8073b6f4fa37489",
+     "pxFromToday": 0
+    },
+    {
+     "k": 161,
+     "step": 161,
+     "key": "halt-1",
+     "swing": 25,
+     "sha256": "1b06057e355a006901c3ed2bfb5abf6a1c48d783878f72d1f79b6146f495998a",
+     "offerSha256": "1b06057e355a006901c3ed2bfb5abf6a1c48d783878f72d1f79b6146f495998a",
+     "pxFromToday": 0
+    }
+   ],
+   "sheet": {
+    "file": "Dusk Knight - Holy stage 3, the laid wing that reads as a pale skirt, one offer beside today's, the game's own stills, computer at 100 percent - 2930x2040.jpg",
+    "bytes": 1887123,
+    "percent": 100,
+    "sha256": "e6ca6bb9a06e2397062954d1831a93d7d1661a0ffe5ef3477e217bbd53113d5f"
+   }
+  },
+  {
+   "window": "phoneUpright",
+   "name": "upright phone",
+   "width": 1179,
+   "height": 2556,
+   "pxPerL": 128.5889229720473,
+   "cell": [
+    263,
+    232
+   ],
+   "painterSha256": "f207e8319bdbab96f64c610eb561f64ed48efe0cbf610843461d2882f05b4c97",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)",
+   "replay": "replays/la1-1-none-seed-0.json",
+   "letGoAt": 132,
+   "swingTicks": 24.0,
+   "rideTicks": 198,
+   "run": [
+    136,
+    159
+   ],
+   "sameElsewhere": 174,
+   "cells": [
+    {
+     "k": 134,
+     "step": 134,
+     "key": "gallop-2",
+     "swing": 67,
+     "sha256": "295aaeafcdf0ac78b214bc68cd1341eac3cd589f8293f558d80f5cf489ca7f53",
+     "offerSha256": "295aaeafcdf0ac78b214bc68cd1341eac3cd589f8293f558d80f5cf489ca7f53",
+     "pxFromToday": 0
+    },
+    {
+     "k": 135,
+     "step": 135,
+     "key": "gallop-2",
+     "swing": 68,
+     "sha256": "acf22a3e399be380680a1e4ed5840a942a666392f9774c114d4f16d7518e6cda",
+     "offerSha256": "acf22a3e399be380680a1e4ed5840a942a666392f9774c114d4f16d7518e6cda",
+     "pxFromToday": 0
+    },
+    {
+     "k": 136,
+     "step": 136,
+     "key": "halt-1",
+     "swing": 0,
+     "sha256": "10c7a5184af8299c612e0434f4c05df2e1909d82211c7baab9975ec91a2a33f3",
+     "offerSha256": "7609215de8ee92554fd963c9d95f776dcc6281e7fd6d71aab578105b0655a3a8",
+     "pxFromToday": 2628
+    },
+    {
+     "k": 137,
+     "step": 137,
+     "key": "halt-1",
+     "swing": 1,
+     "sha256": "1fc396d737c82b0a0091f43bdd55ca2646d76607a3505eebf673c88d96adf9a5",
+     "offerSha256": "b43a8cbc75a8059a3c4d7cf5251d92754fa392a322ff576f2539a1af31206c42",
+     "pxFromToday": 2613
+    },
+    {
+     "k": 138,
+     "step": 138,
+     "key": "halt-1",
+     "swing": 2,
+     "sha256": "39a8910544fd118091d2ef4670333d2a797edc992e084aa2961f299d07940435",
+     "offerSha256": "cba50090e70ce5be44f039401f0d2f23edd97b9c94fcbcb95cfd0b68d6aea25d",
+     "pxFromToday": 2639
+    },
+    {
+     "k": 139,
+     "step": 139,
+     "key": "halt-1",
+     "swing": 3,
+     "sha256": "28ac7675048eecbc2be736c2efc5ab5bb211d521c572a47908105461e3e64e3e",
+     "offerSha256": "9e59e79a019bde1eaa9889ea5f7beb129fbd3afa208c4e1eb45fce2629a4ced2",
+     "pxFromToday": 2659
+    },
+    {
+     "k": 140,
+     "step": 140,
+     "key": "halt-2",
+     "swing": 4,
+     "sha256": "ba4c02cab280da0de61e29f55a883fb49e9f61b900e8e10269f2c70055ed5774",
+     "offerSha256": "766f7c7320e63109e0a6034f10f68318edda27f7ce94a84e866c8d391092da4c",
+     "pxFromToday": 2163
+    },
+    {
+     "k": 141,
+     "step": 141,
+     "key": "halt-2",
+     "swing": 5,
+     "sha256": "8f33a43c299609acfdf12cf786f8162747e314f748d89da43e9b99731bb3d841",
+     "offerSha256": "0b998e5e610db20a5946c59cbc4e83b928e408ab9a633c7602e88c3b5072687c",
+     "pxFromToday": 2227
+    },
+    {
+     "k": 142,
+     "step": 142,
+     "key": "halt-2",
+     "swing": 6,
+     "sha256": "75839e915e13431c41561fd5678d17a41b5d327954f83b4a3315da43e9e23eab",
+     "offerSha256": "997062c0765db75e3eccffb6411b3e90b24eee16cdd88ecf290893bf23142430",
+     "pxFromToday": 2292
+    },
+    {
+     "k": 143,
+     "step": 143,
+     "key": "halt-2",
+     "swing": 7,
+     "sha256": "82b6a8a046f68d048d7922d2f4c95e3fe76b8e3ac6826cf1d18ce30d85d9d3af",
+     "offerSha256": "b67e4dd568e47e25b647cab12f7c5451cd27586ae0b9eb885d147dce8b84c393",
+     "pxFromToday": 2387
+    },
+    {
+     "k": 144,
+     "step": 144,
+     "key": "halt-2",
+     "swing": 8,
+     "sha256": "9a2254b0e117ce34310801943560ab027da056171065a7bf32bdcfb66004a3a1",
+     "offerSha256": "d395509afaf1364ad6ed474324bd620c13440ab6ce8252f2159085fd2db6f352",
+     "pxFromToday": 2504
+    },
+    {
+     "k": 145,
+     "step": 145,
+     "key": "halt-2",
+     "swing": 9,
+     "sha256": "c17fee2fa9528d064520b5ca95212bd2c5bebff6c37631903ffb75da82458902",
+     "offerSha256": "ea9cf1f2175cdaeb7d1193af5b6f8c6b9fa02f51cd211977e0dd3b832b3a5c34",
+     "pxFromToday": 2538
+    },
+    {
+     "k": 146,
+     "step": 146,
+     "key": "halt-2",
+     "swing": 10,
+     "sha256": "78e07449390e4ab7e9c8f5a07d41deb6caed1477dc1bdaad7432cf0e5fd1813a",
+     "offerSha256": "be5c604fb52a2694f6c0a6b88038a1a2bc452dcf03f3ef5df2abd239310fbd61",
+     "pxFromToday": 2589
+    },
+    {
+     "k": 147,
+     "step": 147,
+     "key": "halt-2",
+     "swing": 11,
+     "sha256": "358eeabeca754448179b9306e50b85a50edea8204da792d9fb64741332daca92",
+     "offerSha256": "90fb33925882e2bc31b5c769b2539497c19e83717f90f899f433099ff64e7e52",
+     "pxFromToday": 2660
+    },
+    {
+     "k": 148,
+     "step": 148,
+     "key": "halt-2",
+     "swing": 12,
+     "sha256": "316cb538add12563792bef4bccea857b0e1dc10351f87496f6538e4eb1d61364",
+     "offerSha256": "a3fb13fea6538833d1dcf3a82a92771140f27b23652ae59f001991d60676a976",
+     "pxFromToday": 2676
+    },
+    {
+     "k": 149,
+     "step": 149,
+     "key": "halt-2",
+     "swing": 13,
+     "sha256": "7e2fc86028ad1ff85f9baca11cac5ec884d5c996b7ad8423df3f231a1bf25b13",
+     "offerSha256": "b07680053218d8cead05c1799e7799e9c8401b9892f56771cc0bddf6f3674583",
+     "pxFromToday": 2653
+    },
+    {
+     "k": 150,
+     "step": 150,
+     "key": "halt-2",
+     "swing": 14,
+     "sha256": "67eb347352f66457dde5359cf6a25fb4decc740e4edf7e293d72881095b20f14",
+     "offerSha256": "c82a201340963be87b8c360788f4691356a79ae24f351ce23d89b95698107d3c",
+     "pxFromToday": 2615
+    },
+    {
+     "k": 151,
+     "step": 151,
+     "key": "halt-2",
+     "swing": 15,
+     "sha256": "d4e85e1759423e9cfa7a444d2b26da7b945c2ee73d127b3badad0006d5507ed2",
+     "offerSha256": "903fe73a3f97e06d6a1e0aeee3a6a0a8094035034d955ef2405364119beb3a8e",
+     "pxFromToday": 2537
+    },
+    {
+     "k": 152,
+     "step": 152,
+     "key": "halt-2",
+     "swing": 16,
+     "sha256": "772b5274771764faa277f857120684710b8db59e42600307c63abbf003dc5b83",
+     "offerSha256": "55d739f6df40c475c8bbf626b2b9918759fefe0c02693fd91b30eb4e585ed891",
+     "pxFromToday": 2505
+    },
+    {
+     "k": 153,
+     "step": 153,
+     "key": "halt-2",
+     "swing": 17,
+     "sha256": "27578bc15d732cac62ce54213e7107ba88185b90e3c84f7baa141fe2cfe6e00e",
+     "offerSha256": "4fecf251f878294a19a2b8bfe59a800910df1d4e480c2249d93c74c7ab33a66c",
+     "pxFromToday": 2425
+    },
+    {
+     "k": 154,
+     "step": 154,
+     "key": "halt-2",
+     "swing": 18,
+     "sha256": "da5a77d5947ee8456165129a98f874647556a81693f6fc39311b1023df580e71",
+     "offerSha256": "15c63d731f81f0146702bc9e43e14f33a332ad9e054a33a6e5ceae485ce6e18a",
+     "pxFromToday": 2401
+    },
+    {
+     "k": 155,
+     "step": 155,
+     "key": "halt-2",
+     "swing": 19,
+     "sha256": "60535e8b9eb468d694f04dbb198f46aebd6f9fc305e7c51c923f9ee676699b56",
+     "offerSha256": "f20f5dc079ef437928b45bb336fb910483c071ae8c75171e51a7854b449fbf7a",
+     "pxFromToday": 2336
+    },
+    {
+     "k": 156,
+     "step": 156,
+     "key": "halt-2",
+     "swing": 20,
+     "sha256": "eae823f6af8b3d7d218b252f20b3abc5e8a6939c349bd9a97c70ec9168bf8f09",
+     "offerSha256": "159d6dd63ebbcf7fb0d85e2d3650f1bff0076be1f4083c4b7ec67c2166f88801",
+     "pxFromToday": 2251
+    },
+    {
+     "k": 157,
+     "step": 157,
+     "key": "halt-2",
+     "swing": 21,
+     "sha256": "985e047b73c57fc0cd41899f613902641ac9407ce7310715dfaa20ee767dbfe7",
+     "offerSha256": "fe921ce006bf483d592f29aa2b1cb1b74f261d89f5f11ea3e056f162277664bd",
+     "pxFromToday": 2144
+    },
+    {
+     "k": 158,
+     "step": 158,
+     "key": "halt-2",
+     "swing": 22,
+     "sha256": "4381cf6325e94abb4814b0e057986259dca32667791881a484cc869adae012e5",
+     "offerSha256": "8492446674bc5bc6c0c63c53806e88600f49c33d117600690ac9de6e0d3b2b97",
+     "pxFromToday": 1951
+    },
+    {
+     "k": 159,
+     "step": 159,
+     "key": "halt-2",
+     "swing": 23,
+     "sha256": "371a2fad25626e49387e83c9c633111cc946de04e37db67036589c25245ae62a",
+     "offerSha256": "47a85481af12f006a2fb1bc3440f583a1ae58965f0f052c874a3966e4eb98a05",
+     "pxFromToday": 1250
+    },
+    {
+     "k": 160,
+     "step": 160,
+     "key": "halt-1",
+     "swing": 24,
+     "sha256": "52f4036a1fc3cb6804fdf8317642f0515aeb84f19e10ade18fc6abb1d93b8908",
+     "offerSha256": "52f4036a1fc3cb6804fdf8317642f0515aeb84f19e10ade18fc6abb1d93b8908",
+     "pxFromToday": 0
+    },
+    {
+     "k": 161,
+     "step": 161,
+     "key": "halt-1",
+     "swing": 25,
+     "sha256": "a081ac86d14dc7611c3f3ae1351ef04dd1f64f4969c8f17d0793eb1e2b9487bc",
+     "offerSha256": "a081ac86d14dc7611c3f3ae1351ef04dd1f64f4969c8f17d0793eb1e2b9487bc",
+     "pxFromToday": 0
+    }
+   ],
+   "sheet": {
+    "file": "Dusk Knight - Holy stage 3, the laid wing that reads as a pale skirt, one offer beside today's, the game's own stills, upright phone at 100 percent - 3515x2280.jpg",
+    "bytes": 2256727,
+    "percent": 100,
+    "sha256": "f92784ef50033da654e68f42b35a4a1f7820dbdb64860ac63eaa57afef1f8663"
+   }
+  }
+ ]
+}

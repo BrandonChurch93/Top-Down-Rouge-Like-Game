@@ -2,6 +2,7 @@
 // 13 and 14; the lead's order of Dec 6, 2026, 12:16 PM MT: "THE FLIGHT, whole: a drawing of the hand as laid,
 // in your src/ui/binders/hand-parts.ts, from a share the schedule says"; 12:19 PM MT: Parts.flight, "null on a
 // Skip and under Reduce Motion, where slotLit is true").
+import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
 import styles from '../../../src/data/ui/styles.json';
 import type { HandCard, State } from '../../../src/sim/contract/index';

@@ -320,7 +320,9 @@ describe('the view\'s turns of the wash\'s gate (R28)', () => {
           getGpuRenderTarget: () => ({ stencilMode: held ? pixi.STENCIL_MODES.MASK_ACTIVE : pixi.STENCIL_MODES.DISABLED }),
         },
         stencil: { resetState: () => { asked.forgot++; } },
-        state: { stateId: 0, forceState: () => { asked.forced++; } },
+        // The depth's test and mask laid again as the engine believes them, not its whole state (row O2716,
+        // turn-keeps-face.test.ts): `forced` counts the times the depth's test was laid.
+        state: { stateId: 0, setDepthTest: () => { asked.forced++; }, setDepthMask: () => undefined },
       },
     };
   }

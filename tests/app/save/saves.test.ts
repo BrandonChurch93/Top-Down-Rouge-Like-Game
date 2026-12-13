@@ -847,7 +847,7 @@ describe('import, export from a page, and Delete save (exact-rules H8)', () => {
     const code = other.exportCode();
 
     const before = new Map(store.kept);
-    expect(page.saves.previewCode(code)).toEqual({ ok: true, migratedFrom: null, preview: { version: rules.accountVersion, lands: 1, clears: 1, gold: 30, mounts: [firstMount], weapons: [] } });
+    expect(page.saves.previewCode(code)).toEqual({ ok: true, migratedFrom: null, preview: { version: rules.accountVersion, lands: 1, clears: 1, cleared: { [levels[0]!.code!]: 1 }, gold: 30, mounts: [firstMount], weapons: [] } });
     expect(store.kept).toEqual(before);
     expect(await page.saves.confirmImport(code.slice(0, -1))).toEqual({ saved: false, ok: false });
     expect(store.kept).toEqual(before);

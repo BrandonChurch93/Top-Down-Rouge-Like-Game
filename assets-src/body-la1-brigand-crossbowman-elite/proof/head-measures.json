@@ -1,0 +1,818 @@
+{
+ "tree": "TREE: 2c91d46201ddb3b1a05c77c780a23c6c98a00921, with 9 uncommitted file(s) of src/ or assets-src/",
+ "main": "main 57b00891",
+ "stepHz": 60,
+ "browser": "159.0.8154.6",
+ "seed": 20261202,
+ "heads": 31,
+ "bodiesWithoutHead": 26,
+ "still": [
+  "hit-3",
+  "arrival-4",
+  "windup-4",
+  "strike-4",
+  "death-4"
+ ],
+ "windows": {
+  "wide": {
+   "pxPerL": 106.66666666666667,
+   "zoom": 0.75,
+   "lengthPx": 144.0,
+   "footPx": 184.89600000000002,
+   "floor": {
+    "palest": {
+     "atPx": [
+      1280,
+      192
+     ],
+     "sidePx": 254,
+     "luminance": 0.25272605174553997
+    },
+    "darkest": {
+     "atPx": [
+      192,
+      0
+     ],
+     "sidePx": 254,
+     "luminance": 0.19972973463919166
+    }
+   },
+   "keys": [
+    {
+     "clip": "walk",
+     "key": "move-1",
+     "next": "move-2",
+     "ticks": 6,
+     "firstTick": 0,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0023,
+      0.0093,
+      0.0201,
+      0.0309,
+      0.038
+     ],
+     "mostL": 0.038,
+     "mostPx": 4.06,
+     "nextHeadFarL": 0.0403
+    },
+    {
+     "clip": "walk",
+     "key": "move-2",
+     "next": "move-3",
+     "ticks": 6,
+     "firstTick": 6,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0052,
+      0.0216,
+      0.0467,
+      0.0717,
+      0.0882
+     ],
+     "mostL": 0.0882,
+     "mostPx": 9.4,
+     "nextHeadFarL": 0.0934
+    },
+    {
+     "clip": "walk",
+     "key": "move-3",
+     "next": "move-4",
+     "ticks": 6,
+     "firstTick": 12,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0018,
+      0.0073,
+      0.0157,
+      0.0242,
+      0.0297
+     ],
+     "mostL": 0.0297,
+     "mostPx": 3.17,
+     "nextHeadFarL": 0.0314
+    },
+    {
+     "clip": "walk",
+     "key": "move-4",
+     "next": "move-5",
+     "ticks": 6,
+     "firstTick": 18,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0026,
+      0.0109,
+      0.0236,
+      0.0362,
+      0.0445
+     ],
+     "mostL": 0.0445,
+     "mostPx": 4.75,
+     "nextHeadFarL": 0.0471
+    },
+    {
+     "clip": "walk",
+     "key": "move-5",
+     "next": "move-6",
+     "ticks": 6,
+     "firstTick": 24,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0051,
+      0.021,
+      0.0453,
+      0.0697,
+      0.0856
+     ],
+     "mostL": 0.0856,
+     "mostPx": 9.13,
+     "nextHeadFarL": 0.0907
+    },
+    {
+     "clip": "walk",
+     "key": "move-6",
+     "next": "move-1",
+     "ticks": 6,
+     "firstTick": 30,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0059,
+      0.0246,
+      0.053,
+      0.0814,
+      0.1
+     ],
+     "mostL": 0.1,
+     "mostPx": 10.67,
+     "nextHeadFarL": 0.1059
+    },
+    {
+     "clip": "walk",
+     "key": "move-1",
+     "next": null,
+     "ticks": 1,
+     "firstTick": 36,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0
+     ],
+     "mostL": 0.0,
+     "mostPx": 0.0,
+     "nextHeadFarL": null
+    },
+    {
+     "clip": "card",
+     "key": "windup-1",
+     "next": "windup-2",
+     "ticks": 15,
+     "firstTick": 0,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0009,
+      0.0039,
+      0.0089,
+      0.0161,
+      0.0253,
+      0.0362,
+      0.0482,
+      0.0606,
+      0.0726,
+      0.0834,
+      0.0925,
+      0.0995,
+      0.1044,
+      0.1072
+     ],
+     "mostL": 0.1072,
+     "mostPx": 11.43,
+     "nextHeadFarL": 0.1507
+    },
+    {
+     "clip": "card",
+     "key": "windup-2",
+     "next": "windup-3",
+     "ticks": 15,
+     "firstTick": 15,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0007,
+      0.0027,
+      0.0062,
+      0.011,
+      0.0172,
+      0.0245,
+      0.0326,
+      0.0408,
+      0.0487,
+      0.0559,
+      0.0618,
+      0.0664,
+      0.0695,
+      0.0713
+     ],
+     "mostL": 0.0713,
+     "mostPx": 7.6,
+     "nextHeadFarL": 0.0717
+    },
+    {
+     "clip": "card",
+     "key": "windup-3",
+     "next": "windup-4",
+     "ticks": 15,
+     "firstTick": 30,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0014,
+      0.0113,
+      0.0207,
+      0.0296,
+      0.0381,
+      0.0461,
+      0.0536,
+      0.0607,
+      0.0672,
+      0.0731,
+      0.0784,
+      0.083,
+      0.0868,
+      0.0896,
+      0.0914
+     ],
+     "mostL": 0.0914,
+     "mostPx": 9.75,
+     "nextHeadFarL": 0.0918
+    },
+    {
+     "clip": "card",
+     "key": "windup-4",
+     "next": "strike-1",
+     "ticks": 11,
+     "firstTick": 45,
+     "still": true,
+     "headFromItsKeyL": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mostL": 0.0,
+     "mostPx": 0.0,
+     "nextHeadFarL": 0.0517
+    },
+    {
+     "clip": "card",
+     "key": "strike-1",
+     "next": "strike-2",
+     "ticks": 3,
+     "firstTick": 56,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.053,
+      0.0832
+     ],
+     "mostL": 0.0832,
+     "mostPx": 8.88,
+     "nextHeadFarL": 0.085
+    },
+    {
+     "clip": "card",
+     "key": "strike-2",
+     "next": "strike-3",
+     "ticks": 2,
+     "firstTick": 59,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0506,
+      0.0957
+     ],
+     "mostL": 0.0957,
+     "mostPx": 10.21,
+     "nextHeadFarL": 0.1035
+    },
+    {
+     "clip": "card",
+     "key": "strike-3",
+     "next": "strike-4",
+     "ticks": 2,
+     "firstTick": 61,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0241,
+      0.0598
+     ],
+     "mostL": 0.0598,
+     "mostPx": 6.38,
+     "nextHeadFarL": 0.0709
+    },
+    {
+     "clip": "card",
+     "key": "strike-4",
+     "next": "recovery-1",
+     "ticks": 2,
+     "firstTick": 63,
+     "still": true,
+     "headFromItsKeyL": [
+      0.0,
+      0.0
+     ],
+     "mostL": 0.0,
+     "mostPx": 0.0,
+     "nextHeadFarL": 0.1159
+    },
+    {
+     "clip": "card",
+     "key": "recovery-1",
+     "next": "recovery-2",
+     "ticks": 11,
+     "firstTick": 65,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0018,
+      0.0072,
+      0.0167,
+      0.0298,
+      0.0456,
+      0.0624,
+      0.0782,
+      0.0913,
+      0.1008,
+      0.1062
+     ],
+     "mostL": 0.1062,
+     "mostPx": 11.33,
+     "nextHeadFarL": 0.1202
+    },
+    {
+     "clip": "card",
+     "key": "recovery-2",
+     "next": "recovery-3",
+     "ticks": 11,
+     "firstTick": 76,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0007,
+      0.0027,
+      0.0063,
+      0.0112,
+      0.0172,
+      0.0235,
+      0.0295,
+      0.0344,
+      0.038,
+      0.04
+     ],
+     "mostL": 0.04,
+     "mostPx": 4.27,
+     "nextHeadFarL": 0.0407
+    },
+    {
+     "clip": "card",
+     "key": "recovery-3",
+     "next": null,
+     "ticks": 11,
+     "firstTick": 87,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0002,
+      0.0009,
+      0.0021,
+      0.0038,
+      0.0058,
+      0.0079,
+      0.01,
+      0.0116,
+      0.0128,
+      0.0135
+     ],
+     "mostL": 0.0135,
+     "mostPx": 1.44,
+     "nextHeadFarL": null
+    }
+   ]
+  },
+  "phoneUpright": {
+   "pxPerL": 128.5889229720473,
+   "zoom": 0.75,
+   "lengthPx": 173.6,
+   "footPx": 222.8960390797468,
+   "floor": {
+    "palest": {
+     "atPx": [
+      456,
+      0
+     ],
+     "sidePx": 305,
+     "luminance": 0.24881653813275176
+    },
+    "darkest": {
+     "atPx": [
+      760,
+      76
+     ],
+     "sidePx": 305,
+     "luminance": 0.20206588753497293
+    }
+   },
+   "keys": [
+    {
+     "clip": "walk",
+     "key": "move-1",
+     "next": "move-2",
+     "ticks": 6,
+     "firstTick": 0,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0023,
+      0.0093,
+      0.0201,
+      0.0309,
+      0.038
+     ],
+     "mostL": 0.038,
+     "mostPx": 4.89,
+     "nextHeadFarL": 0.0403
+    },
+    {
+     "clip": "walk",
+     "key": "move-2",
+     "next": "move-3",
+     "ticks": 6,
+     "firstTick": 6,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0052,
+      0.0216,
+      0.0467,
+      0.0717,
+      0.0882
+     ],
+     "mostL": 0.0882,
+     "mostPx": 11.34,
+     "nextHeadFarL": 0.0934
+    },
+    {
+     "clip": "walk",
+     "key": "move-3",
+     "next": "move-4",
+     "ticks": 6,
+     "firstTick": 12,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0018,
+      0.0073,
+      0.0157,
+      0.0242,
+      0.0297
+     ],
+     "mostL": 0.0297,
+     "mostPx": 3.82,
+     "nextHeadFarL": 0.0314
+    },
+    {
+     "clip": "walk",
+     "key": "move-4",
+     "next": "move-5",
+     "ticks": 6,
+     "firstTick": 18,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0026,
+      0.0109,
+      0.0236,
+      0.0362,
+      0.0445
+     ],
+     "mostL": 0.0445,
+     "mostPx": 5.72,
+     "nextHeadFarL": 0.0471
+    },
+    {
+     "clip": "walk",
+     "key": "move-5",
+     "next": "move-6",
+     "ticks": 6,
+     "firstTick": 24,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0051,
+      0.021,
+      0.0453,
+      0.0697,
+      0.0856
+     ],
+     "mostL": 0.0856,
+     "mostPx": 11.01,
+     "nextHeadFarL": 0.0907
+    },
+    {
+     "clip": "walk",
+     "key": "move-6",
+     "next": "move-1",
+     "ticks": 6,
+     "firstTick": 30,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0059,
+      0.0246,
+      0.053,
+      0.0814,
+      0.1
+     ],
+     "mostL": 0.1,
+     "mostPx": 12.86,
+     "nextHeadFarL": 0.1059
+    },
+    {
+     "clip": "walk",
+     "key": "move-1",
+     "next": null,
+     "ticks": 1,
+     "firstTick": 36,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0
+     ],
+     "mostL": 0.0,
+     "mostPx": 0.0,
+     "nextHeadFarL": null
+    },
+    {
+     "clip": "card",
+     "key": "windup-1",
+     "next": "windup-2",
+     "ticks": 15,
+     "firstTick": 0,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0009,
+      0.0039,
+      0.0089,
+      0.0161,
+      0.0253,
+      0.0362,
+      0.0482,
+      0.0606,
+      0.0726,
+      0.0834,
+      0.0925,
+      0.0995,
+      0.1044,
+      0.1072
+     ],
+     "mostL": 0.1072,
+     "mostPx": 13.78,
+     "nextHeadFarL": 0.1507
+    },
+    {
+     "clip": "card",
+     "key": "windup-2",
+     "next": "windup-3",
+     "ticks": 15,
+     "firstTick": 15,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0007,
+      0.0027,
+      0.0062,
+      0.011,
+      0.0172,
+      0.0245,
+      0.0326,
+      0.0408,
+      0.0487,
+      0.0559,
+      0.0618,
+      0.0664,
+      0.0695,
+      0.0713
+     ],
+     "mostL": 0.0713,
+     "mostPx": 9.17,
+     "nextHeadFarL": 0.0717
+    },
+    {
+     "clip": "card",
+     "key": "windup-3",
+     "next": "windup-4",
+     "ticks": 15,
+     "firstTick": 30,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0014,
+      0.0113,
+      0.0207,
+      0.0296,
+      0.0381,
+      0.0461,
+      0.0536,
+      0.0607,
+      0.0672,
+      0.0731,
+      0.0784,
+      0.083,
+      0.0868,
+      0.0896,
+      0.0914
+     ],
+     "mostL": 0.0914,
+     "mostPx": 11.75,
+     "nextHeadFarL": 0.0918
+    },
+    {
+     "clip": "card",
+     "key": "windup-4",
+     "next": "strike-1",
+     "ticks": 11,
+     "firstTick": 45,
+     "still": true,
+     "headFromItsKeyL": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "mostL": 0.0,
+     "mostPx": 0.0,
+     "nextHeadFarL": 0.0517
+    },
+    {
+     "clip": "card",
+     "key": "strike-1",
+     "next": "strike-2",
+     "ticks": 3,
+     "firstTick": 56,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.053,
+      0.0832
+     ],
+     "mostL": 0.0832,
+     "mostPx": 10.7,
+     "nextHeadFarL": 0.085
+    },
+    {
+     "clip": "card",
+     "key": "strike-2",
+     "next": "strike-3",
+     "ticks": 2,
+     "firstTick": 59,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0506,
+      0.0957
+     ],
+     "mostL": 0.0957,
+     "mostPx": 12.31,
+     "nextHeadFarL": 0.1035
+    },
+    {
+     "clip": "card",
+     "key": "strike-3",
+     "next": "strike-4",
+     "ticks": 2,
+     "firstTick": 61,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0241,
+      0.0598
+     ],
+     "mostL": 0.0598,
+     "mostPx": 7.69,
+     "nextHeadFarL": 0.0709
+    },
+    {
+     "clip": "card",
+     "key": "strike-4",
+     "next": "recovery-1",
+     "ticks": 2,
+     "firstTick": 63,
+     "still": true,
+     "headFromItsKeyL": [
+      0.0,
+      0.0
+     ],
+     "mostL": 0.0,
+     "mostPx": 0.0,
+     "nextHeadFarL": 0.1159
+    },
+    {
+     "clip": "card",
+     "key": "recovery-1",
+     "next": "recovery-2",
+     "ticks": 11,
+     "firstTick": 65,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0018,
+      0.0072,
+      0.0167,
+      0.0298,
+      0.0456,
+      0.0624,
+      0.0782,
+      0.0913,
+      0.1008,
+      0.1062
+     ],
+     "mostL": 0.1062,
+     "mostPx": 13.66,
+     "nextHeadFarL": 0.1202
+    },
+    {
+     "clip": "card",
+     "key": "recovery-2",
+     "next": "recovery-3",
+     "ticks": 11,
+     "firstTick": 76,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0007,
+      0.0027,
+      0.0063,
+      0.0112,
+      0.0172,
+      0.0235,
+      0.0295,
+      0.0344,
+      0.038,
+      0.04
+     ],
+     "mostL": 0.04,
+     "mostPx": 5.15,
+     "nextHeadFarL": 0.0407
+    },
+    {
+     "clip": "card",
+     "key": "recovery-3",
+     "next": null,
+     "ticks": 11,
+     "firstTick": 87,
+     "still": false,
+     "headFromItsKeyL": [
+      0.0,
+      0.0002,
+      0.0009,
+      0.0021,
+      0.0038,
+      0.0058,
+      0.0079,
+      0.01,
+      0.0116,
+      0.0128,
+      0.0135
+     ],
+     "mostL": 0.0135,
+     "mostPx": 1.74,
+     "nextHeadFarL": null
+    }
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "name": "Dusk Knight - Brigand Crossbowman elite, his head on its own layer tick by tick, walk, tell and strike, on land 1's painted floor, wide and upright phone at 100 percent (main 57b00891) - 2086x3082.jpg",
+   "bytes": 2195209
+  },
+  {
+   "name": "Dusk Knight - Brigand Crossbowman elite, his head on its own layer tick by tick, walk, tell and strike, on land 1's painted floor, wide at 300 percent (main 57b00891) - 2426x1745.jpg",
+   "bytes": 1382030
+  }
+ ]
+}

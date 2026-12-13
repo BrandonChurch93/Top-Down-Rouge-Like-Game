@@ -10,6 +10,7 @@ import { kitCardNumber, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { PACK, installEffects, kegBlastLifeTicks, kegFacts } from '../../../src/world/effects/index';
 import { KEGS, KEG_FLASH, KEG_KIND, KEG_LOOKS, KEG_PART, KEG_SHADOW_FORM, kegPainter, KEG_PUFFS, KEG_ROLL_FRAMES, KEG_SPLINTERS, blastSeed, blastSplinters, kegBlast, kegBlastLife, kegLob, kegLobAt, kegRoll, kegRollAt, kegRollBroadest, kegRollScale, kegRollView, kegSet } from '../../../src/world/effects/kegs';
+import { CHAIN_KIND, CHAIN_LOOK } from '../../../src/world/effects/haulchain';
 import { edgeAndShadow } from '../../../src/world/bodies/plan';
 import type { FrameBook } from '../../../src/world/effects/steel';
 
@@ -380,7 +381,8 @@ describe('the kegs in the game: the lines of index.ts and the facts read by name
     expect(n).toBe(lines.length);
     expect(KEG_KIND).toBe('burst');
     expect([...KEG_LOOKS]).toEqual(['keg_lob', 'keg_set', 'keg_blast', 'keg_roll']);
-    expect(lines.filter((l) => l.includes('|keg_'))).toEqual(KEG_LOOKS.map((l) => `${PACK}|${KEG_KIND}|${l}|*`));
+    // RESTATED Dec 10, 2026 for the chain of the censer hauled back (haulchain.test.ts; the keeper's row O2857): one line more on the kind, a look of its own after the kegs' four and none of KEG_LOOKS
+    expect(lines.filter((l) => l.includes('|keg_'))).toEqual([...KEG_LOOKS.map((l) => `${PACK}|${KEG_KIND}|${l}|*`), `${PACK}|${CHAIN_KIND}|${CHAIN_LOOK}|*`]);
     // and the death's line of every look stands beside them, so a keg's own line is the more exact one
     expect(lines).toContain(`${PACK}|burst|*|*`);
   });
@@ -429,6 +431,28 @@ describe('the kegs in the game: the lines of index.ts and the facts read by name
     // where the pack holds no keg, and alone (a sheet's measuring still), the shadow's item lays nothing
     expect(laid((s) => kegPainter('keg_lob', none, () => FACTS)(item({ t: 0.5, form: KEG_SHADOW_FORM } as never), s))).toBe('[[],[]]');
     expect(laid((s) => kegPainter('keg_lob', held, () => FACTS, true)(item({ t: 0.5, form: KEG_SHADOW_FORM } as never), s))).toBe('[[],[]]');
+  });
+
+  // THE CENSER HAULED BACK along the lane of Snag the Chain (Land 8) is listed by the scene as this painter's own item of the rolling keg (the scene builder's
+  // mail of Dec 10, 2026, 4:28 PM MT, his head 441f48b3): while the haul is TOLD the item lies at the lane's far end with `flown` 0, and the sink's `now` is
+  // then BEFORE the item's `stateSince`. Answered by this painter at 4:31 PM MT: nothing breaks, the roll reads no age. This clause holds the answer.
+  it('the roll reads no age: an item listed before its own `stateSince` (a haul that is told, `flown` 0) lays what it lays after it, the keg at the front point and nothing beside', () => {
+    const roll = kegPainter('keg_roll', held, () => FACTS);
+    const told = (o: Record<string, number>, now = 5): string => laid((s) => roll(item({ angle: 0.3, flown: 0, ...o }), s), now);
+    const plain = told({});
+    expect(plain).not.toBe('[[],[]]');
+    const ages: Record<string, number>[] = [{ stateSince: 40, until: 90 }, { stateSince: 5, until: 6 }, { stateSince: -3, until: 2 }, { stateSince: 40, until: 90, t: 0 }, { stateSince: 40, until: 90, t: 1 }, { since: 40 }];
+    for (const o of ages) {
+      expect(told(o), JSON.stringify(o)).toBe(plain);
+    }
+    // what the keg's small fire does by the sink's clock it does by the clock alone (the beat of its flame), the same before the item's own time and after it
+    for (const now of [0, 5, 6, 7, 40, 41]) expect(told({ stateSince: 40, until: 90 }, now), `now ${now}`).toBe(told({}, now));
+    // and it lies where the scene says: the front point, whatever the age
+    const at = kegRollAt(held, { id: 7, front: { x: 3, y: 2 }, way: 0.3, rolled: 0, laneWideL: FACTS.laneWideL })!;
+    const s = sinkOf(5);
+    roll(item({ angle: 0.3, flown: 0, stateSince: 40, until: 90 }), s.sink);
+    const keg = s.pics.find((p) => p.frame === at.name)!;
+    expect([keg.x, keg.y]).toEqual([at.x, at.y]);
   });
 
   it('each look\'s painter is its own thing on the scene\'s item: the lob from x2, y2 at the paw\'s height, the blast at t of its life, the roll by its front point, its heading and the L flown', () => {

@@ -1,0 +1,274 @@
+{
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.",
+ "main": "817cc4b7",
+ "head": "8423aa89",
+ "seed": 20261202,
+ "underTheKnightAtThisHead": [
+  [
+   "mutation_steel",
+   "circle"
+  ],
+  [
+   "mutation_frost",
+   "sector"
+  ],
+  [
+   "knight_lance",
+   "capsule"
+  ],
+  [
+   "unbroken_charge",
+   "capsule"
+  ],
+  [
+   "frost_horn",
+   "sector"
+  ],
+  [
+   "blight_curse",
+   "capsule"
+  ],
+  [
+   "saints_ray",
+   "box"
+  ],
+  [
+   "cathedral_of_dawn",
+   "box"
+  ],
+  [
+   "spiked_flail",
+   "circle"
+  ],
+  [
+   "comet_flail",
+   "circle"
+  ],
+  [
+   "fireball",
+   "circle"
+  ]
+ ],
+ "list": [],
+ "rows": [
+  {
+   "row": "fireball|LA1.1|evolved|blast",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: Hellfire Barrage, he reads whole over the Fireball's own blast where he stands within it, on the computer and the upright phone; the balls in the air pass behind him. This is the pair fireball and circle of the scene builder's 892919b9."
+   },
+   "pairStands": true,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "fireball-la1-1-phoneUpright-evolved-blast-blast-up-tell.png",
+      "asked": "blast-up-tell",
+      "also": [],
+      "off": null,
+      "show": 18773,
+      "tick": 18451,
+      "rank": 5,
+      "listed": 54,
+      "cut": [
+       404,
+       1073,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0152760736196,
+       198.66281629366586
+      ],
+      "sha256": "b6b606c52f246bb1eb35a8340db8b04788758d6089bc7377443acd480286be8f"
+     },
+     {
+      "file": "fireball-la1-1-phoneUpright-evolved-blast-blast-up-live.png",
+      "asked": "blast-up-live",
+      "also": [],
+      "off": null,
+      "show": 18785,
+      "tick": 18463,
+      "rank": 5,
+      "listed": 54,
+      "cut": [
+       403,
+       1102,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.8560466257668,
+       198.25681411882238
+      ],
+      "sha256": "300c43ca7839c0170c48f7ce28c4dbcb6de3fb6c04b6eb06b2ee5dc6b1e5e9f1"
+     },
+     {
+      "file": "fireball-la1-1-phoneUpright-evolved-blast-blast-down-tell.png",
+      "asked": "blast-down-tell",
+      "also": [],
+      "off": null,
+      "show": 19259,
+      "tick": 18937,
+      "rank": 5,
+      "listed": 54,
+      "cut": [
+       446,
+       1281,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.1410184049081,
+       198.41076237989114
+      ],
+      "sha256": "9da5e5e79e1ef88241dd7671322c803b7592ebbfbbff47c5677dcb2a4d329034"
+     },
+     {
+      "file": "fireball-la1-1-phoneUpright-evolved-blast-blast-down-live.png",
+      "asked": "blast-down-live",
+      "also": [],
+      "off": null,
+      "show": 19271,
+      "tick": 18949,
+      "rank": 5,
+      "listed": 54,
+      "cut": [
+       434,
+       1208,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.05108466257673,
+       198.71397793311417
+      ],
+      "sha256": "4eb8bf90d7970139d30bdf1cb3980df276f3f0b355e724a0b50c447d9d99c6c7"
+     }
+    ],
+    "wide": [
+     {
+      "file": "fireball-la1-1-wide-evolved-blast-blast-down-tell.png",
+      "asked": "blast-down-tell",
+      "also": [],
+      "off": null,
+      "show": 18756,
+      "tick": 18373,
+      "rank": 5,
+      "listed": 54,
+      "cut": [
+       740,
+       268,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.05327346436434,
+       186.1580625053723
+      ],
+      "sha256": "bc3773c20e3d199c067dd2ee0565def27188c159c36264f1ec89f00282d2e6cd"
+     },
+     {
+      "file": "fireball-la1-1-wide-evolved-blast-blast-down-live.png",
+      "asked": "blast-down-live",
+      "also": [],
+      "off": null,
+      "show": 18768,
+      "tick": 18385,
+      "rank": 5,
+      "listed": 54,
+      "cut": [
+       706,
+       291,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.64080647288142,
+       185.72751141627987
+      ],
+      "sha256": "387e05e27721b49f50128b41f2cc5c53ef5426358b0e82a1b1bc6581dd05b65f"
+     },
+     {
+      "file": "fireball-la1-1-wide-evolved-blast-blast-up-tell.png",
+      "asked": "blast-up-tell",
+      "also": [],
+      "off": null,
+      "show": 19485,
+      "tick": 19102,
+      "rank": 5,
+      "listed": 54,
+      "cut": [
+       556,
+       593,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.5558651189998,
+       185.9014404018193
+      ],
+      "sha256": "aaa4b273fbc2c2db61394cd2f6467730d3194da0b0012867828883a2c68933b4"
+     },
+     {
+      "file": "fireball-la1-1-wide-evolved-blast-blast-up-live.png",
+      "asked": "blast-up-live",
+      "also": [],
+      "off": null,
+      "show": 19497,
+      "tick": 19114,
+      "rank": 5,
+      "listed": 54,
+      "cut": [
+       596,
+       624,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.0297406316672,
+       186.01217215575775
+      ],
+      "sha256": "cac4d7822a16241c0a60a2dd1a689a007292e52f59c6394e7d9b92b5f915aa38"
+     }
+    ]
+   }
+  }
+ ],
+ "pages": {
+  "fireball|LA1.1|phoneUpright": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:51 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "fireball|LA1.1|wide": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:51 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  }
+ },
+ "proved": {
+  "cellsShown": 8,
+  "noTwoEqual": true,
+  "everyCellOfTheHeadClean": true,
+  "everyCellAsLargeAsItsCut": true,
+  "throughHim": "the eye's, not measured"
+ },
+ "leaves": [
+  {
+   "file": "Dusk Knight - The shapes rooted at the knight in the game, the Fireballs own blast, the computer and the upright phone, Hellfire Barrage - main 817cc4b7 - 3242x688.jpg",
+   "bytes": 1360530,
+   "quality": 95
+  }
+ ],
+ "tag": "the Fireballs own blast, the computer and the upright phone",
+ "windows": {
+  "wide": "1920x1080",
+  "phoneUpright": "1179x2556"
+ },
+ "page": "the local trial 8423aa89: this line's 6346da08 with the scene builder's 892919b9 merged under it, handed in nowhere"
+}

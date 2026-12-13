@@ -17,13 +17,15 @@ import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { fusions, settingNumber } from '../../../src/data/index';
 import { bandAt } from '../../../src/sim/weapons/pyre_nova';
-import { WAITS_ON_A_LOOK, trailBandL, weaponLines } from '../../../src/world/effects/index';
-import { ICE, MAELSTROM_FIRE, MAELSTROM_ICE, MAELSTROM_LOOK, iceRing } from '../../../src/world/effects/maelstrom';
+import { PACK, WAITS_ON_A_LOOK, installEffects, trailBandL, weaponLines } from '../../../src/world/effects/index';
+import { ICE, MAELSTROM_FIRE, MAELSTROM_ICE, MAELSTROM_LOOK, MAELSTROM_SHATTER, iceRing } from '../../../src/world/effects/maelstrom';
 import { TRAIL_PART } from '../../../src/world/effects/mutations';
 import { FIREBALL_PART, FIREBALL_PART_SETTING, HORN_PART } from '../../../src/world/effects/open';
 import { pyreRing } from '../../../src/world/effects/pyre';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
+import { FLARE } from '../../../src/world/effects/flare';
+import { expectPaintStays } from './flare-pairs';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
@@ -42,6 +44,8 @@ function sink(now: number, over: Partial<WorldSink> = {}): { laid: Laid[]; sink:
     },
   };
 }
+/** The sink's word under which a blow's light is not laid and its paint stands at its own strength (flare.ts). */
+const ALONE = { flashing: 'reduced' } as Partial<WorldSink>;
 const HALVES = [`${HORN_PART}/front-a`, `${HORN_PART}/front-b`];
 const FLAME = `${TRAIL_PART}/front`;
 const EMBERS = `${FIREBALL_PART}/embers`;
@@ -50,7 +54,7 @@ const EMBERS = `${FIREBALL_PART}/embers`;
 function framesOf(part: string): Map<string, { wL: number; hL: number; ax: number; ay: number }> {
   const read = readPart(join(ROOT, 'assets-src', part)) as { part: unknown; faults: string[] };
   if (read.faults.length) throw new Error(read.faults.join('; '));
-  const frames = (buildPart(read.part, sharpest()) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames;
+  const frames = (buildPart(read.part, sharpest().pxPerL) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames;
   return new Map(frames.map((f) => [f.key, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay }]));
 }
 const HORN_FRAMES = framesOf(HORN_PART), TRAIL_FRAMES = framesOf(TRAIL_PART);
@@ -128,10 +132,6 @@ describe('the Frostfire Maelstrom in the weapons\' register', () => {
     expect(lines[0]!.forms).toBeUndefined();
     expect(DIM_IN_MARK).toContain(MAELSTROM_LOOK);
     expect(line().dimInMark).toBe(true);
-  });
-
-  it('waits: its rings say which they are by the rules\' word, which no shape says before the weapons builder\'s sha is main, and its ice stands in no pack yet', () => {
-    expect(WAITS_ON_A_LOOK).toContain(MAELSTROM_LOOK);
   });
 
   it('the words are the rules\' own (src/sim/weapons/frostfire_maelstrom.ts on the weapons builder\'s head: `what: r.fire ? \'fire\' : \'ice\'`)', () => {
@@ -267,7 +267,8 @@ describe('the ice ring', () => {
   it('THE RING IS CLOSED: once it has left the knight the chords of every count are long enough to lie over each other at the foot, and a ring in a change of count is as strong as one that is not', () => {
     for (const last of LASTS) {
       for (const into of steps()) {
-        const got = paint(lay(ice(last, into), 400 + into));
+        // the paint's own strength, read where the light is not laid: with `on` the paint under its light is raised (flare.ts, FLARE; the clause of the glint below holds the two to each other)
+        const got = paint(lay(ice(last, into), 400 + into, ALONE));
         const groups = byCount(got);
         expect(groups.length).toBeLessThanOrEqual(2);
         for (const group of groups) {
@@ -285,7 +286,8 @@ describe('the ice ring', () => {
 
   it('IT GROWS OUT OF THE KNIGHT AND DOES NOT POP IN: on its first step it shows, fainter than whole; it is whole before a quarter of its growth; from one step to the next its strength never falls while the rules list it', () => {
     for (const last of LASTS) {
-      const strength = (into: number): number => byCount(paint(lay(ice(last, into), 400 + into))).reduce((s, g) => s + g[0]!.alpha, 0);
+      // the paint's own strength, read where the light is not laid (as above)
+      const strength = (into: number): number => byCount(paint(lay(ice(last, into), 400 + into, ALONE))).reduce((s, g) => s + g[0]!.alpha, 0);
       expect(strength(0)).toBeGreaterThan(0);
       expect(strength(0)).toBeLessThan(ICE.body);
       expect(strength(Math.floor(SPAN / 4))).toBeCloseTo(ICE.body, 9);
@@ -298,10 +300,13 @@ describe('the ice ring', () => {
       const got = lay(ice(LASTS[0]!, into), 400 + into);
       const p = paint(got), g = light(got);
       expect(g.length).toBe(p.length);
+      // with Flashing on the glint is laid at its share and the paint under it raised by what it gave up, held at 1 (flare.ts, FLARE): the paint's own strength is the paint alone
+      const alone = paint(lay(ice(LASTS[0]!, into), 400 + into, ALONE));
+      expectPaintStays(got, alone, `step ${into}`);
       g.forEach((l, i) => {
         const under = p[i]!;
         expect([l.frame, l.x, l.y, l.sy, l.rot, Math.sign(l.sx)]).toEqual([under.frame, under.x, under.y, under.sy, under.rot, Math.sign(under.sx)]);
-        expect(l.alpha).toBeCloseTo((under.alpha / ICE.body) * ICE.glow, 9);
+        expect(l.alpha).toBeCloseTo((alone[i]!.alpha / ICE.body) * ICE.glow * FLARE.share, 9);
         expect(Math.abs(l.sx)).toBeLessThanOrEqual(Math.abs(under.sx) + 1e-9);
       });
     }
@@ -311,17 +316,26 @@ describe('the ice ring', () => {
     for (const into of [0, 12, SPAN - 1]) {
       const on = lay(ice(LASTS[0]!, into), 400 + into, { flashing: 'on' } as Partial<WorldSink>);
       expect(on).toEqual(lay(ice(LASTS[0]!, into), 400 + into));
-      for (const word of ['reduced', 'off']) expect(lay(ice(LASTS[0]!, into), 400 + into, { flashing: word } as Partial<WorldSink>), word).toEqual(paint(on));
+      for (const word of ['reduced', 'off']) {
+        const got = lay(ice(LASTS[0]!, into), 400 + into, { flashing: word } as Partial<WorldSink>);
+        expect(light(got), word).toEqual([]);
+        expectPaintStays(on, got, word);
+      }
     }
   });
 
   it('the player\'s brightness dims all of it and none of it shows at none', () => {
     const it = ice(LASTS[0]!, 20);
-    const at = (brightness: number): Laid[] => { const s = sink(420); iceRing(book, () => ({ blood: true, brightness }))(item(it), s.sink); return s.laid; };
+    const at = (brightness: number, over: Partial<WorldSink> = {}): Laid[] => { const s = sink(420, over); iceRing(book, () => ({ blood: true, brightness }))(item(it), s.sink); return s.laid; };
     const whole = at(1), half = at(0.5);
     expect(whole.length).toBeGreaterThan(0);
     expect(half.length).toBe(whole.length);
-    for (let i = 0; i < whole.length; i++) expect(half[i]!.alpha).toBeCloseTo(whole[i]!.alpha / 2, 9);
+    // the light halves; the paint alone (the light not laid) halves; the paint under the half light is raised from that half, held at 1 (flare.ts, FLARE)
+    for (let i = 0; i < whole.length; i++) if (whole[i]!.add) expect(half[i]!.alpha).toBeCloseTo(whole[i]!.alpha / 2, 9);
+    const wholeAlone = at(1, ALONE), halfAlone = at(0.5, ALONE);
+    expect(wholeAlone.length).toBeGreaterThan(0);
+    for (let i = 0; i < wholeAlone.length; i++) expect(halfAlone[i]!.alpha).toBeCloseTo(wholeAlone[i]!.alpha / 2, 9);
+    expectPaintStays(half, halfAlone, 'half');
     expect(at(0)).toEqual([]);
   });
 
@@ -329,20 +343,26 @@ describe('the ice ring', () => {
     const end = ice(LASTS[0]!, SPAN - 1);
     const endAt = end.until!;
     const most = (laid: Laid[]): number => Math.max(0, ...paint(laid).map((l) => l.alpha));
-    const alive = most(lay(end, endAt));
+    // the paint's own strength, read where the light is not laid: it goes out evenly. With `on` the paint under its light is raised and held at 1
+    // (flare.ts, FLARE): it never rises from one kept tick to the next, and is under what it was alive by the last
+    const alive = most(lay(end, endAt, ALONE)), aliveLit = most(lay(end, endAt));
     expect(alive).toBeGreaterThan(0);
     for (const kept of [1, 6, SPAN]) {
       const gone = { ...end, endAt, keptUntil: endAt + kept };
-      let before = alive;
+      let before = alive, litBefore = aliveLit;
       for (let j = 1; j <= kept; j++) {
-        const got = lay(gone, endAt + j);
+        const got = lay(gone, endAt + j, ALONE);
         const now = most(got);
         expect(now, `kept ${kept} tick ${j}`).toBeCloseTo(alive * (1 - j / (kept + 1)), 9);
         expect(now).toBeLessThan(before);
+        const lit = most(lay(gone, endAt + j));
+        expect(lit, `kept ${kept} tick ${j}, with on`).toBeLessThanOrEqual(litBefore);
+        litBefore = lit;
         // where it ended: the same chords in the same places
         expect(paint(got).map((l) => [l.frame, l.x, l.y, l.sx, l.sy, l.rot])).toEqual(paint(lay(end, endAt)).map((l) => [l.frame, l.x, l.y, l.sx, l.sy, l.rot]));
         before = now;
       }
+      expect(litBefore, `kept ${kept}, with on`).toBeLessThan(aliveLit);
       expect(most(lay(gone, endAt + kept))).toBeGreaterThan(0);
       expect(lay(gone, endAt + kept + 1)).toEqual([]);
     }
@@ -352,5 +372,79 @@ describe('the ice ring', () => {
     const a = lay(ice(LASTS[0]!, 14), 414);
     lay(ice(LASTS[1]!, 30), 430);
     expect(lay(ice(LASTS[0]!, 14), 414)).toEqual(a);
+  });
+});
+
+// THE FROSTFIRE MAELSTROM HAS LEFT THE LIST OF LOOKS THAT WAIT (the lead's RULE 24 of Dec 9, 2026, 1:08 PM MT, (1);
+// his fx55 of Dec 10, 6:46 AM MT: "NEXT stands by your own order"). It waited on two things, and both stand on
+// main 57b00891, merged under this tree: the rules' words `ice` and `fire` on its two rings
+// (src/sim/weapons/frostfire_maelstrom.ts; the scene hands the word on the item as it is) and the ice ring's two
+// frames in the common pack (public/assets/common/pack.json: `fx-horn/front-a`, `front-b`). A WORKING LOOK under
+// the guard of the lead's fx20, never a finished one.
+describe('the Frostfire Maelstrom in the game\'s register', () => {
+  const PACKED = JSON.parse(readFileSync(join(ROOT, 'public/assets/common/pack.json'), 'utf8')) as { sheets: unknown[]; parts: Record<string, unknown>; frames: Record<string, { sheet: number; wL: number; hL: number; ax: number; ay: number }> };
+  const packed: FrameBook = (name) => { const f = PACKED.frames[name]; return f ? { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay } : null; };
+  const handedBy = (): Map<string, { pack: string; painter: WorldPainter }> => {
+    const got = new Map<string, { pack: string; painter: WorldPainter }>();
+    installEffects({ paint: (pack, kind, look, form, painter) => { got.set(`${kind}|${look}|${form}`, { pack, painter }); }, frameInfo: packed, ANY: '*' });
+    return got;
+  };
+  /** Every thing the look lays: each ring at each last radius early, in the middle and on its last step, the fire ring kept after it, and the shatter young and old. */
+  const EVERY: [string, WorldItem, number][] = [];
+  for (const what of [MAELSTROM_ICE, MAELSTROM_FIRE]) {
+    for (const last of LASTS) {
+      for (const into of [1, Math.floor(SPAN / 2), SPAN - 1]) EVERY.push([`${what} ring to ${last} L, step ${into}`, item(ringAt(what, last, into)), 400 + into]);
+      const end = ringAt(what, last, SPAN - 1);
+      EVERY.push([`${what} ring to ${last} L, kept`, item({ ...end, endAt: end.until!, keptUntil: end.until! + 6 }), end.until! + 3]);
+    }
+  }
+  for (const t of [0, 0.5]) EVERY.push([`the shatter at ${t} of its life`, item({ shape: 'circle', state: MAELSTROM_SHATTER, size: 0, size2: 0, t, id: -1024 }), 500]);
+  const isFire = (f: string): boolean => f.startsWith(`${TRAIL_PART}/`) || f.startsWith(`${FIREBALL_PART}/`);
+
+  it('HAS LEFT THE LIST OF THE LOOKS THAT WAIT (RED before the build: the list held it and the register was handed no line): the game\'s register is handed the look\'s one painter for every form, for the common pack, with the word of a look held down inside a danger mark (l.1208), and it lays for each ring and for the shatter what the look\'s own line lays', () => {
+    expect(WAITS_ON_A_LOOK).not.toContain(MAELSTROM_LOOK);
+    const got = handedBy();
+    const handed = got.get(`shape|${MAELSTROM_LOOK}|*`);
+    expect(handed).toBeDefined();
+    expect([...got.keys()].filter((k) => k.startsWith(`shape|${MAELSTROM_LOOK}|`))).toEqual([`shape|${MAELSTROM_LOOK}|*`]);
+    expect(handed!.pack).toBe(PACK);
+    expect((handed!.painter as { dimInMark?: boolean }).dimInMark).toBe(true);
+    const own = weaponLines(packed).find((l) => l.look === MAELSTROM_LOOK)!;
+    for (const [what, it, now] of EVERY) {
+      const a = sink(now); handed!.painter(it, a.sink);
+      const b = sink(now); own.painter(it, b.sink);
+      expect(a.laid.length, what).toBeGreaterThan(0);
+      expect(a.laid, what).toEqual(b.laid);
+    }
+  });
+
+  it('THE TWO THINGS IT WAITED ON STAND ON THIS TREE: the rules write the two words this painter reads on the two rings, and the two halves of the ice stand in the common pack', () => {
+    const rules = readFileSync(join(ROOT, 'src/sim/weapons/frostfire_maelstrom.ts'), 'utf8');
+    expect(rules).toContain(`what: r.fire ? '${MAELSTROM_FIRE}' : '${MAELSTROM_ICE}'`);
+    for (const half of HALVES) expect(PACKED.frames[half], half).toBeDefined();
+  });
+
+  it('EVERY PICTURE IT LAYS STANDS IN THE COMMON PACK OF THIS TREE (public/assets/common/pack.json; no frame read from assets-src), on a sheet the pack names, and the pack is on the game\'s list: the ice of the Horn\'s two halves alone, the fire of the Pyre\'s parts alone; the halves as the pack\'s own script cuts them from the part', () => {
+    const listed = (JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs;
+    expect(listed).toContain(PACK);
+    const handed = handedBy().get(`shape|${MAELSTROM_LOOK}|*`) ?? { painter: weaponLines(packed).find((l) => l.look === MAELSTROM_LOOK)!.painter };
+    const seen = new Map<string, Set<string>>();
+    for (const [what, it, now] of EVERY) {
+      const a = sink(now); handed.painter(it, a.sink);
+      expect(a.laid.length, what).toBeGreaterThan(0);
+      for (const pic of a.laid) {
+        const s = seen.get(what) ?? new Set<string>(); s.add(pic.frame); seen.set(what, s);
+        expect(PACKED.frames[pic.frame], `${what}: ${pic.frame}`).toBeDefined();
+        expect(PACKED.sheets[PACKED.frames[pic.frame]!.sheet], `${what}: ${pic.frame}`).toBeDefined();
+      }
+    }
+    for (const [what, frames] of seen) {
+      if (what.startsWith(MAELSTROM_FIRE)) expect([...frames].every(isFire), what).toBe(true);
+      else expect([...frames].sort(), what).toEqual([...HALVES].sort());
+    }
+    for (const half of HALVES) {
+      const f = PACKED.frames[half]!, cut = HORN_FRAMES.get(half)!;
+      for (const [v, w] of [[f.wL, cut.wL], [f.hL, cut.hL], [f.ax, cut.ax], [f.ay, cut.ay]] as [number, number][]) expect(Math.abs(v - w), half).toBeLessThan(1e-6);
+    }
   });
 });

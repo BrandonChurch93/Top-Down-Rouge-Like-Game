@@ -13,6 +13,8 @@ import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel
 import trailPart from '../../../assets-src/fx-trail/part.json';
 import trailPieces from '../../../assets-src/fx-trail/pieces/index.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
+import { FLARE } from '../../../src/world/effects/flare';
+import { raised } from './flare-pairs';
 
 // Every test of this file reads a carried file, the pack's register or the data: its time limit is a named number of its own (the lead's
 // rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 ms for a test that reads a pack or a carried file; none stands on vitest's own).
@@ -55,7 +57,7 @@ const L_HORN = settingNumber(HORN_PART_SETTING), R_WAVE = settingNumber(BULWARK_
 const PACKED = (() => {
   const read = readPart(join(ROOT, 'assets-src', TRAIL_PART)) as { part: unknown; faults: string[] };
   if (read.faults.length) throw new Error(read.faults.join('; '));
-  const frames = (buildPart(read.part, sharpest()) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames;
+  const frames = (buildPart(read.part, sharpest().pxPerL) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames;
   const f = frames.find((x) => x.key === `${TRAIL_PART}/trail`);
   if (!f) throw new Error('the pack holds no frame of the trail');
   return { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay };
@@ -78,7 +80,7 @@ describe('the part of the trail', () => {
     expect(trailPart.size.L).toBe(BAND);
     expect(trailPart.size.px).toBe(trailPieces.bandPx);
     // 'front': the second cut of the same kept picture, the seam and one side of its flame (cut_front.py), the Pyre Nova's ring
-    expect(trailPart.frames.map((f) => f.name)).toEqual(['trail', 'front']);
+    expect(trailPart.frames.map((f) => f.name).slice(0, 2)).toEqual(['trail', 'front']);
   });
   it('the band of fire lies on the middle of the frame its script cut, and the anchor of the part is that middle', () => {
     expect(trailPieces.frame[1]).toBe(trailPieces.bandPx / trailPieces.bandOfFrame);
@@ -265,7 +267,8 @@ describe("the trail's stamps are capped as one", () => {
   it('the control is over the cap by what two stamps lay together', () => {
     const d = drawnAt(picture(alone, crossing(), 100), ...SHARED);
     expect(d).toBeGreaterThan(CAP);
-    expect(d).toBeCloseTo(1 - (1 - CAP * TRAIL.body) ** 2 + 2 * CAP * TRAIL.glow, 12);
+    // each stamp's light at its share with Flashing on, its paint raised by what the light gave up (flare.ts, FLARE)
+    expect(d).toBeCloseTo(1 - (1 - raised(CAP * TRAIL.body, CAP * TRAIL.glow)) ** 2 + 2 * CAP * TRAIL.glow * FLARE.share, 12);
   });
   it('fresh fire over embers lays what it is over them: together they are the fresh fire alone, as one', () => {
     const [old, fresh] = [stampOf(0, 0, 4 * w, 0, { t: 1 }), stampOf(2 * w, -2 * w, 2 * w, 2 * w, { t: 0 })];

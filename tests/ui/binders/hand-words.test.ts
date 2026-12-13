@@ -2,6 +2,7 @@
 // Dec 6, 2026, 12:16 PM MT: "THE DROP OF THE WORDS: in hand-parts.ts, by the share words and the settings of
 // addendum 037 ..., read from the data, no number written in your file"). Walked by the schedule's own frames
 // (src/app/hand-moment/stage.ts `stageOf`), so what is held here is what the app will say.
+import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { momentData, stageData } from '../../../src/app/hand-moment/data';
 import { stageOf } from '../../../src/app/hand-moment/stage';

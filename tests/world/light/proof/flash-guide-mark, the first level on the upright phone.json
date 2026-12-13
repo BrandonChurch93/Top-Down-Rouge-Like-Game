@@ -1,0 +1,108 @@
+{
+ "notTheMethods": "No figure of the one method (the effects painter's, row O3022; the lead's fb48). Made before the share of the tick was a term of the method, on films of tests/world/light/dev/light-film.mjs that drew each step at the share 0.5 of the tick (the film tool's start then, said in no fact of those films), where the method's share is 0. A reading of this seat's own script over an older head of the method's tool and its reduced numbers of such films. Kept by the lead's fb51 (question 11): its figures hold beside the other records so marked and beside no figure of the method. The method's figures stand in: flash-guide at the share 0, the effects painter's window of level 5 on the computer, with two lights up to the painting.json; flash-guide at the share 0, the effects painter's window of the first level on the computer, with two lights up to the painting.json.",
+ "made": "python3 tests/world/light/dev/flash-guide-mark.py --tool out/work/flash/assets-src/fx-flare/flash_guide_487.py --folder guide-upright --window phoneUpright --index 2 --pictures nolight=out/work/light/mark-upright/today/f-030002.png,rule28=out/work/light/mark-upright/eased/f-030002.png,weaker=out/work/light/mark-upright/film-way-b-a-weaker-light/f-030002.png --record tests/world/light/proof/flash-guide, the first level on the upright phone, with three offers.json --of the first level on the upright phone --see tests/world/light/dev/flash-guide-mark-seen-upright.txt",
+ "theToolsRecord": "tests/world/light/proof/flash-guide, the first level on the upright phone, with three offers.json",
+ "window": "phoneUpright",
+ "thePictureIsOfTheFilmsStepOfIndex": 2,
+ "words": {
+  "nolight": {
+   "marked": {
+    "size": [
+     1179,
+     1986
+    ],
+    "bytes": 4772476,
+    "theSecondBeginsAtStep": 1,
+    "thePictureIsOfStep": 2,
+    "blocksMarked": 41,
+    "pxMarked": 36900,
+    "cutFromTheWindowAt": [
+     0,
+     570,
+     1179,
+     2556
+    ]
+   },
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 69300,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 36900,
+    "thatWithinOneField_px": 36000,
+    "thatWithinOneField_cssPx2": 4000,
+    "shareOfTheSafeArea": 0.183,
+    "thatSecondBeginsAtStep": 1,
+    "over": false
+   },
+   "overTheGuidesBar": false
+  },
+  "rule28": {
+   "marked": {
+    "size": [
+     1179,
+     1986
+    ],
+    "bytes": 4755763,
+    "theSecondBeginsAtStep": 2,
+    "thePictureIsOfStep": 2,
+    "blocksMarked": 66,
+    "pxMarked": 59400,
+    "cutFromTheWindowAt": [
+     0,
+     570,
+     1179,
+     2556
+    ]
+   },
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 126900,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 59400,
+    "thatWithinOneField_px": 58500,
+    "thatWithinOneField_cssPx2": 6500,
+    "shareOfTheSafeArea": 0.298,
+    "thatSecondBeginsAtStep": 2,
+    "over": false
+   },
+   "overTheGuidesBar": false
+  },
+  "weaker": {
+   "marked": {
+    "size": [
+     1179,
+     1986
+    ],
+    "bytes": 4758222,
+    "theSecondBeginsAtStep": 0,
+    "thePictureIsOfStep": 2,
+    "blocksMarked": 55,
+    "pxMarked": 49500,
+    "cutFromTheWindowAt": [
+     0,
+     570,
+     1179,
+     2556
+    ]
+   },
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 94500,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 49500,
+    "thatWithinOneField_px": 48600,
+    "thatWithinOneField_cssPx2": 5400,
+    "shareOfTheSafeArea": 0.247,
+    "thatSecondBeginsAtStep": 0,
+    "over": false
+   },
+   "overTheGuidesBar": false
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - where it flashes by the one method, the first level on the upright phone - 2424x1689.jpg",
+   "bytes": 1731910,
+   "quality": 90,
+   "size": [
+    2424,
+    1689
+   ]
+  }
+ ],
+ "label": "MEASURED by the effects painter's tool (stage mark) on my films' reduced numbers; one picture a word, made again for the marking."
+}

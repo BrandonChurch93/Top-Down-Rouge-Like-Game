@@ -1,0 +1,320 @@
+{
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.",
+ "main": "817cc4b7",
+ "before": "8423aa89",
+ "after": "1e7c6b0d",
+ "page": "before, the local trial 8423aa89 (this line's 6346da08 with the scene builder's 892919b9 under it); after, the local trial 1e7c6b0d (the same with this line's 80034745, the cure, merged in); between the two nothing of src moved but src/world/effects/reach.ts; both handed in nowhere",
+ "bandSoft": 0.5,
+ "slackPx": 2.0,
+ "pairs": [
+  {
+   "window": "wide",
+   "way": "right",
+   "step": 11,
+   "tick": 11,
+   "pxPerL": 106.667,
+   "differing": 215,
+   "alongFromNearEndPx": [
+    0.5,
+    15.5
+   ],
+   "acrossMaxPx": 31.3,
+   "softBandPx": 16.0,
+   "laneHalfWidthPx": 32.0,
+   "nearEndInCell": [
+    160.0,
+    202.2
+   ]
+  },
+  {
+   "window": "wide",
+   "way": "down",
+   "step": 101,
+   "tick": 101,
+   "pxPerL": 106.667,
+   "differing": 650,
+   "alongFromNearEndPx": [
+    0.6,
+    12.6
+   ],
+   "acrossMaxPx": 30.5,
+   "softBandPx": 16.0,
+   "laneHalfWidthPx": 32.0,
+   "nearEndInCell": [
+    160.0,
+    202.9
+   ]
+  },
+  {
+   "window": "wide",
+   "way": "left",
+   "step": 1181,
+   "tick": 1181,
+   "pxPerL": 106.583,
+   "differing": 511,
+   "alongFromNearEndPx": [
+    0.6,
+    15.6
+   ],
+   "acrossMaxPx": 31.0,
+   "softBandPx": 16.0,
+   "laneHalfWidthPx": 32.0,
+   "nearEndInCell": [
+    160.1,
+    202.5
+   ]
+  },
+  {
+   "window": "wide",
+   "way": "up",
+   "step": 2621,
+   "tick": 2621,
+   "pxPerL": 99.478,
+   "differing": 548,
+   "alongFromNearEndPx": [
+    0.5,
+    14.5
+   ],
+   "acrossMaxPx": 29.1,
+   "softBandPx": 14.9,
+   "laneHalfWidthPx": 29.8,
+   "nearEndInCell": [
+    159.6,
+    200.0
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "way": "right",
+   "step": 11,
+   "tick": 11,
+   "pxPerL": 128.589,
+   "differing": 349,
+   "alongFromNearEndPx": [
+    0.0,
+    19.0
+   ],
+   "acrossMaxPx": 37.2,
+   "softBandPx": 19.3,
+   "laneHalfWidthPx": 38.6,
+   "nearEndInCell": [
+    159.5,
+    211.3
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "way": "down",
+   "step": 3701,
+   "tick": 3701,
+   "pxPerL": 115.942,
+   "differing": 780,
+   "alongFromNearEndPx": [
+    0.1,
+    13.1
+   ],
+   "acrossMaxPx": 33.7,
+   "softBandPx": 17.4,
+   "laneHalfWidthPx": 34.8,
+   "nearEndInCell": [
+    160.2,
+    206.4
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "way": "left",
+   "step": 101,
+   "tick": 101,
+   "pxPerL": 128.589,
+   "differing": 752,
+   "alongFromNearEndPx": [
+    0.7,
+    18.7
+   ],
+   "acrossMaxPx": 37.2,
+   "softBandPx": 19.3,
+   "laneHalfWidthPx": 38.6,
+   "nearEndInCell": [
+    160.2,
+    211.3
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "way": "up",
+   "step": 281,
+   "tick": 281,
+   "pxPerL": 128.589,
+   "differing": 897,
+   "alongFromNearEndPx": [
+    0.6,
+    18.6
+   ],
+   "acrossMaxPx": 37.1,
+   "softBandPx": 19.3,
+   "laneHalfWidthPx": 38.6,
+   "nearEndInCell": [
+    160.4,
+    211.1
+   ]
+  },
+  {
+   "window": "ipad",
+   "way": "right",
+   "step": 11,
+   "tick": 11,
+   "pxPerL": 131.379,
+   "differing": 323,
+   "alongFromNearEndPx": [
+    0.5,
+    19.5
+   ],
+   "acrossMaxPx": 38.1,
+   "softBandPx": 19.7,
+   "laneHalfWidthPx": 39.4,
+   "nearEndInCell": [
+    160.0,
+    212.4
+   ]
+  },
+  {
+   "window": "ipad",
+   "way": "down",
+   "step": 101,
+   "tick": 101,
+   "pxPerL": 131.379,
+   "differing": 994,
+   "alongFromNearEndPx": [
+    0.5,
+    15.5
+   ],
+   "acrossMaxPx": 38.5,
+   "softBandPx": 19.7,
+   "laneHalfWidthPx": 39.4,
+   "nearEndInCell": [
+    160.0,
+    213.0
+   ]
+  },
+  {
+   "window": "ipad",
+   "way": "left",
+   "step": 4241,
+   "tick": 4241,
+   "pxPerL": 108.778,
+   "differing": 554,
+   "alongFromNearEndPx": [
+    0.3,
+    16.3
+   ],
+   "acrossMaxPx": 31.3,
+   "softBandPx": 16.3,
+   "laneHalfWidthPx": 32.6,
+   "nearEndInCell": [
+    159.8,
+    203.2
+   ]
+  },
+  {
+   "window": "ipad",
+   "way": "up",
+   "step": 911,
+   "tick": 911,
+   "pxPerL": 131.379,
+   "differing": 1156,
+   "alongFromNearEndPx": [
+    0.7,
+    19.7
+   ],
+   "acrossMaxPx": 38.2,
+   "softBandPx": 19.7,
+   "laneHalfWidthPx": 39.4,
+   "nearEndInCell": [
+    159.7,
+    212.2
+   ]
+  },
+  {
+   "window": "phoneSideways",
+   "way": "right",
+   "step": 11,
+   "tick": 11,
+   "pxPerL": 128.589,
+   "differing": 298,
+   "alongFromNearEndPx": [
+    0.5,
+    18.5
+   ],
+   "acrossMaxPx": 37.2,
+   "softBandPx": 19.3,
+   "laneHalfWidthPx": 38.6,
+   "nearEndInCell": [
+    160.0,
+    211.7
+   ]
+  },
+  {
+   "window": "phoneSideways",
+   "way": "down",
+   "step": 101,
+   "tick": 101,
+   "pxPerL": 128.589,
+   "differing": 976,
+   "alongFromNearEndPx": [
+    0.2,
+    15.2
+   ],
+   "acrossMaxPx": 37.5,
+   "softBandPx": 19.3,
+   "laneHalfWidthPx": 38.6,
+   "nearEndInCell": [
+    160.0,
+    211.3
+   ]
+  },
+  {
+   "window": "phoneSideways",
+   "way": "left",
+   "step": 1451,
+   "tick": 1451,
+   "pxPerL": 127.974,
+   "differing": 806,
+   "alongFromNearEndPx": [
+    0.3,
+    18.3
+   ],
+   "acrossMaxPx": 36.7,
+   "softBandPx": 19.2,
+   "laneHalfWidthPx": 38.4,
+   "nearEndInCell": [
+    159.8,
+    210.8
+   ]
+  },
+  {
+   "window": "phoneSideways",
+   "way": "up",
+   "step": 461,
+   "tick": 461,
+   "pxPerL": 128.589,
+   "differing": 956,
+   "alongFromNearEndPx": [
+    0.1,
+    19.1
+   ],
+   "acrossMaxPx": 37.1,
+   "softBandPx": 19.3,
+   "laneHalfWidthPx": 38.6,
+   "nearEndInCell": [
+    159.6,
+    211.6
+   ]
+  }
+ ],
+ "leaves": [
+  "Dusk Knight - The Lances band, its near end at the hooves, before 8423aa89 and after 1e7c6b0d, the computer and the upright phone - main 817cc4b7 - 3240x1596.jpg",
+  "Dusk Knight - The Lances band, its near end at the hooves, before 8423aa89 and after 1e7c6b0d, the iPad and the sideways phone - main 817cc4b7 - 3240x1596.jpg"
+ ]
+}

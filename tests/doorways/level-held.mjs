@@ -62,8 +62,34 @@ export function levelFiles({ land, level, levels, groupOf }) {
  * WHAT IS NOT JUDGED IS NO PASS: no picture read; a ride that holds nothing of its land; and lists so light
  * that the clause cannot tell a second one (the lighter list must weigh more than what is held beside the land
  * differs across the pictures, and the grain: else both lists at the lightest picture stand under the limit).
+ * THE LAND'S OWN SHEETS READ AT EVERY TEXTURE MADE (the trial of T64, Dec 10, 2026). The peak against the limit
+ * is an inference: it takes every byte the whole peak holds over the pictures for a list. On the trial of T64
+ * a lord's Victory made its own lettering before it gave back the ride's, inside its first picture; the whole
+ * peak stood 2,485,372 bytes over every picture, and of the land's sheets not one was made (a probe that
+ * wrote a line at every texture made or given back). Where the ride hands in `landPeakBytes` and
+ * `landLeastBytes`, the most and the least the land's own sheets weighed at ANY texture made through the
+ * change, and `landPeakAt`, the picture or press it was read after (tests/doorways/level-change.mjs,
+ * `changeRide` with `watch`), the clause is judged on them: the land's own sheets weigh more than the heavier
+ * list between two pictures and both lists were held at once, by name; what the whole peak holds over the
+ * pictures is told (`changeTold`) and judges nothing; lists too light for the inference are judged all the
+ * same. Such a reading is itself held to the pictures: one that saw less of the land than a picture shows, or
+ * never saw it as low as a picture shows, read nothing, and nothing is judged. A ride that hands in no reading
+ * is judged by the whole peak, as before.
  */
 const besideOf = (s) => s.heldBytes - s.landBytes;
+/**
+ * The reading at every texture made, held to the pictures: null where the ride hands none in; else its faults
+ * (a reading that is no number, or that saw less, or never as little, as a picture shows), an empty list
+ * where it stands.
+ */
+function readingFaults(road, shown, landPeakBytes, landLeastBytes) {
+  if ((landPeakBytes === undefined || landPeakBytes === null) && (landLeastBytes === undefined || landLeastBytes === null)) return null;
+  if (!Number.isFinite(landPeakBytes) || !Number.isFinite(landLeastBytes)) return [`${road}: the reading at every texture made is no number of bytes (the most ${landPeakBytes}, the least ${landLeastBytes}): nothing is judged`];
+  const [most, least] = [Math.max(...shown), Math.min(...shown)];
+  if (landPeakBytes < most) return [`${road}: the reading at every texture made saw at the most ${landPeakBytes} bytes of the land's own sheets, less than a picture shows (${most}): nothing is judged`];
+  if (landLeastBytes > least) return [`${road}: the reading at every texture made saw at the least ${landLeastBytes} bytes of the land's own sheets, more than a picture shows (${least}): nothing is judged`];
+  return [];
+}
 export function changeTold({ from, to, samples, peakBytes }) {
   const heavierBytes = Math.max(from.landBytes, to.landBytes);
   // The pictures of one level's list or of none; one that holds more of the land is a fault of its own and in no sum here.
@@ -72,13 +98,21 @@ export function changeTold({ from, to, samples, peakBytes }) {
   const most = read.reduce((a, b) => (b.heldBytes > a.heldBytes ? b : a), read[1] ?? read[0]);
   return { heavierBytes, besideBytes: besideOf(beside), besideAt: beside.at, limitBytes: besideOf(beside) + heavierBytes, mostBytes: most.heldBytes, mostAt: most.at, betweenBytes: Math.max(0, peakBytes - most.heldBytes) };
 }
-export function changeFaults({ from, to, samples, peakBytes, grainBytes = 0 }) {
+export function changeFaults({ from, to, samples, peakBytes, grainBytes = 0, landPeakBytes, landLeastBytes, landPeakAt }) {
   const road = `from ${from.level} to ${to.level}`;
   if (samples.length === 0) return [`${road}: no picture was read through the change: nothing is judged`];
   if (!(to.landBytes > 0) || !(from.landBytes > 0)) return [`${road}: the ride of ${to.landBytes > 0 ? from.level : to.level} holds nothing of its land: nothing is judged`];
   const told = changeTold({ from, to, samples, peakBytes });
   const faults = [];
   for (const s of samples) if (s.landBytes > told.heavierBytes) faults.push(`${road}: at ${s.at} the land's own sheets hold ${s.landBytes} bytes, more than the heavier of the two levels' (${told.heavierBytes}): the lists of both levels are held at once`);
+  // The land's own sheets read at every texture made: the clause itself, and the whole peak judges nothing.
+  const shown = [from.landBytes, to.landBytes, ...samples.map((s) => s.landBytes)];
+  const reading = readingFaults(road, shown, landPeakBytes, landLeastBytes);
+  if (reading !== null) {
+    if (reading.length > 0) return [...faults, ...reading];
+    if (landPeakBytes > told.heavierBytes && landPeakBytes > Math.max(...shown)) faults.push(`${road}: between two pictures (after ${landPeakAt ?? 'a picture that is not named'}) the land's own sheets held ${landPeakBytes} bytes, more than the heavier of the two levels' (${told.heavierBytes}): the lists of both levels were held at once`);
+    return faults;
+  }
   const read = samples.filter((s) => s.landBytes <= told.heavierBytes);
   const least = Math.min(besideOf(from), besideOf(to), ...read.map(besideOf));
   const lighter = Math.min(from.landBytes, to.landBytes);
@@ -100,8 +134,10 @@ export function changeFaults({ from, to, samples, peakBytes, grainBytes = 0 }) {
  * most held beside the land at a picture with the level's list (the list was held twice between two
  * pictures). WHAT IS NOT JUDGED IS NO PASS, as in `changeFaults`: no picture read, a ride that holds nothing
  * of its land, a list too light to tell a second one from the screens' own pictures.
+ * With `landPeakBytes`, `landLeastBytes` and `landPeakAt` handed in (the land's own sheets read at every
+ * texture made, as for `changeFaults`) the third clause is judged on them and the whole peak judges nothing.
  */
-export function leaveFaults({ from, samples, peakBytes, grainBytes = 0 }) {
+export function leaveFaults({ from, samples, peakBytes, grainBytes = 0, landPeakBytes, landLeastBytes, landPeakAt }) {
   const road = `from ${from.level} out of its land`;
   if (samples.length === 0) return [`${road}: no picture was read through it: nothing is judged`];
   if (!(from.landBytes > 0)) return [`${road}: the ride of ${from.level} holds nothing of its land: nothing is judged`];
@@ -110,6 +146,14 @@ export function leaveFaults({ from, samples, peakBytes, grainBytes = 0 }) {
   for (const s of samples) if (s.landBytes > from.landBytes) faults.push(`${road}: at ${s.at} the land's own sheets hold ${s.landBytes} bytes, more than the level's list (${from.landBytes}): the list is held twice`);
   const last = samples[samples.length - 1];
   if (last.landBytes > 0) faults.push(`${road}: at ${last.at}, the last picture read, the land's own sheets still hold ${last.landBytes} bytes: the land is not let go`);
+  // The land's own sheets read at every texture made (see `changeFaults`): the clause itself.
+  const shown = [from.landBytes, ...samples.map((s) => s.landBytes)];
+  const reading = readingFaults(road, shown, landPeakBytes, landLeastBytes);
+  if (reading !== null) {
+    if (reading.length > 0) return [...faults, ...reading];
+    if (landPeakBytes > from.landBytes && landPeakBytes > Math.max(...shown)) faults.push(`${road}: between two pictures (after ${landPeakAt ?? 'a picture that is not named'}) the land's own sheets held ${landPeakBytes} bytes, more than the level's list (${from.landBytes}): the list was held twice`);
+    return faults;
+  }
   const least = Math.min(besideOf(from), ...samples.filter((s) => s.landBytes <= from.landBytes).map(besideOf));
   if (from.landBytes <= told.besideBytes - least + grainBytes) faults.push(`${road}: the clause cannot tell a second list: the level's list weighs ${from.landBytes} bytes, and what is held beside the land differs by ${told.besideBytes - least} bytes across the pictures${grainBytes > 0 ? ` (the grain of the count, ${grainBytes})` : ''}: nothing is judged of the peak`);
   else if (peakBytes > told.limitBytes + grainBytes) faults.push(`${road}: the page's peak through it, ${peakBytes} bytes, passes the most held beside the land at a picture (${told.besideBytes} bytes, at ${told.besideAt}) with the level's list (${from.landBytes} bytes): ${told.limitBytes} bytes${grainBytes > 0 ? `, and the grain of the count, ${grainBytes}` : ''}: the list was held twice between two pictures`);

@@ -179,8 +179,26 @@ export function lureArc(bounds: Bounds | null, ring: Ring, mouth: Vec, through: 
     const t = (arc.through * k) / WALK;
     if (!onGround(bounds, ring, arc.cx + arc.r * cos(arc.from + arc.way * t), arc.cy + arc.r * sin(arc.from + arc.way * t))) return null;
   }
+  // THE BOW THAT LEAPS (the keeper's row O2887): the bow of the arcs is no even thing of their bend. Where an
+  // arc comes clear of a wall it runs on, to a wall beyond or to a half turn, and its bow leaps from under
+  // the plan's length to over it: the search above then closes in on the leap, and the gentlest arc that
+  // bows AT LEAST the length bows more than it.
+  // PICK (LA7-gloaming-glade.md l.76 "bowing `courtier.lure_bulge_L` = 1.0 L to one side at mid-length"
+  // names no arc where none of the gentler ones bows that length itself; the lead's ruling of Dec 10, 2026,
+  // 5:43 PM MT: "Where the bow leaps over the plans length the arc is null and the kits straight line is
+  // told, the plain attack as its card has it"): it is the third PICK above carried one step on. To undo:
+  // these lines; the next tighter arc that bows the length itself was the other reading.
+  if (bowOf(arc) - bulge > bulge * LEAP) return null;
   return { cx: arc.cx, cy: arc.cy, r: arc.r, from: arc.from, way: arc.way, turn: arc.turn, x0: arc.x0, y0: arc.y0, x1: arc.x1, y1: arc.y1 };
 }
+
+/**
+ * The share of the plan's length a bow may stand over it and be that length still: the hair a search that
+ * closes in by halves leaves (contract/pieces.ts, JOINT_HAIR, is such another). A limit of this file's
+ * search, no measure of the game; it stands here, under its one reader, so that the lines above keep the
+ * numbers the tests of the file name them by.
+ */
+const LEAP = Math.sqrt(Number.EPSILON);
 
 /** How far the middle line of `count` even pieces, their ends on the arc, strays from it at the most. */
 export function strayOf(arc: { r: number; turn: number }, count: number): number {

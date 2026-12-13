@@ -41,6 +41,8 @@ const familyOf = (win: Window): string => FAMILIES.find((f) => pxOf(f)[0] === wi
 /** The row of a family's painting, and the rider's. */
 const rowName = (family: string) => `art.title.${family}`;
 const RIDER = 'art.title.rider';
+/** KIT 164: the row of a family's painted lettering, of its window alone as the painting is (tests/world/kit/ui_kit.lettering.test.ts). */
+const letteringName = (family: string) => `art.title.lettering.${family}`;
 /** The placeholders of the carried layouts that the rows stand for until the screens name them. */
 const paintingAt = (family: string) => `PLACEHOLDER ART OWED: Title painting, ${pxOf(family).join(' x ')} px`;
 const RIDER_AT = 'rider layer (knight; Greatsword rider owed)';
@@ -51,28 +53,36 @@ type El = { name?: string; part?: string; children?: El[] };
 const binds = (read(`${SRC}/binds.json`) as { rows: Record<string, Bind> }).rows;
 const made = build(ROOT) as { register: { parts: Record<string, Part> }; files: Map<string, Uint8Array>; faults: string[] };
 const parts = made.register.parts;
-/** The shapes of the carried layouts that hold an element of a name, and the screens. */
-function standing(name: string): { shapes: Set<string>; screens: Set<string> } {
-  const out = { shapes: new Set<string>(), screens: new Set<string>() };
+/**
+ * The carried layouts, READ ONCE for this file (O2784, the floor reader's row: `standing` and `groundOf` each read
+ * every carried file anew at every call, eight whole readings in the one test that binds the cuts, under the limit of
+ * a test that reads carried files). Nothing of what is asked changed: the same files, the same questions.
+ */
+type Carried = { screen: string; shape: string; elements: El[] };
+let carriedOnce: Carried[] | undefined;
+function carried(): Carried[] {
+  if (carriedOnce) return carriedOnce;
+  const out: Carried[] = [];
   for (const d of readdirSync(join(ROOT, LAYOUTS), { withFileTypes: true }).filter((x) => x.isDirectory())) {
     for (const f of readdirSync(join(ROOT, LAYOUTS, d.name)).filter((n) => n.endsWith('.json'))) {
       const layout = read(`${LAYOUTS}/${d.name}/${f}`) as { shape?: string; elements?: El[] };
-      const hit = (e: El): boolean => (e.name === name && e.part === undefined) || (e.children ?? []).some(hit);
-      if ((layout.elements ?? []).some(hit)) { out.shapes.add(String(layout.shape)); out.screens.add(d.name); }
+      out.push({ screen: d.name, shape: String(layout.shape), elements: layout.elements ?? [] });
     }
   }
+  return (carriedOnce = out);
+}
+/** The shapes of the carried layouts that hold an element of a name, and the screens. */
+function standing(name: string): { shapes: Set<string>; screens: Set<string> } {
+  const out = { shapes: new Set<string>(), screens: new Set<string>() };
+  const hit = (e: El): boolean => (e.name === name && e.part === undefined) || (e.children ?? []).some(hit);
+  for (const layout of carried()) if (layout.elements.some(hit)) { out.shapes.add(layout.shape); out.screens.add(layout.screen); }
   return out;
 }
 /** KIT 120: the screens whose carried layouts of a family hold the ground of the menu landscape, which stands for that family's painting too (tests/world/kit/ui_kit.landscape.test.ts). */
 function groundOf(family: string): string[] {
   const out = new Set<string>();
-  for (const d of readdirSync(join(ROOT, LAYOUTS), { withFileTypes: true }).filter((x) => x.isDirectory())) {
-    for (const f of readdirSync(join(ROOT, LAYOUTS, d.name)).filter((n) => n.endsWith('.json'))) {
-      const layout = read(`${LAYOUTS}/${d.name}/${f}`) as { shape?: string; elements?: El[] };
-      const hit = (e: El): boolean => isLandscape(e) || (e.children ?? []).some(hit);
-      if (layout.shape === family && (layout.elements ?? []).some(hit)) out.add(d.name);
-    }
-  }
+  const hit = (e: El): boolean => isLandscape(e) || (e.children ?? []).some(hit);
+  for (const layout of carried()) if (layout.shape === family && layout.elements.some(hit)) out.add(layout.screen);
   return [...out];
 }
 
@@ -125,13 +135,13 @@ describe('the Title\'s painting, working pictures, each a row of its window\'s f
     }
   });
 
-  it('gives a window one painting: no other row carries a family\'s word, and each family reads one of the four', () => {
+  it('gives a window one painting: no row but a painting and (KIT 164) a painted lettering carries a family\'s word, and each family reads one of each four', () => {
     const worded = Object.entries(parts).filter(([, row]) => row.window !== undefined).map(([name]) => name).sort();
-    expect(worded).toEqual(FAMILIES.map(rowName).sort());
+    expect(worded).toEqual([...FAMILIES.map(rowName), ...FAMILIES.map(letteringName)].sort());
     for (const family of FAMILIES) {
-      // what a loader told this family reads of the Title's rows: its own painting and the rider (src/ui/kit-register.ts, `inWindow`)
+      // what a loader told this family reads of the Title's rows: its own painting, its own lettering and the rider (src/ui/kit-register.ts, `inWindow`)
       const mine = Object.entries(parts).filter(([name, row]) => name.startsWith('art.title.') && (row.window === undefined || row.window === family)).map(([name]) => name).sort();
-      expect(mine, family).toEqual([rowName(family), RIDER].sort());
+      expect(mine, family).toEqual([rowName(family), letteringName(family), RIDER].sort());
     }
     // four rows, four files: no painting ships twice
     expect(new Set(FAMILIES.map((f) => parts[rowName(f)]!.file)).size).toBe(FAMILIES.length);
@@ -143,11 +153,14 @@ describe('the Title\'s painting, working pictures, each a row of its window\'s f
     // count four paintings in the menus". The row of the pack says the word the register's row says, and no other row one.
     const pack = JSON.parse(Buffer.from(made.files.get('pack.json')!).toString('utf8')) as { sheets: { file: string; hold?: string; window?: string }[] };
     const worded = pack.sheets.filter((s) => s.window !== undefined);
-    expect(worded.map((s) => s.file).sort()).toEqual(FAMILIES.map((f) => parts[rowName(f)]!.file).sort());
+    // KIT 164: and of a painted lettering, a row of one window as a painting is.
+    expect(worded.map((s) => s.file).sort()).toEqual([...FAMILIES.map(rowName), ...FAMILIES.map(letteringName)].map((n) => parts[n]!.file).sort());
     for (const family of FAMILIES) {
-      const sheet = pack.sheets.find((s) => s.file === parts[rowName(family)]!.file)!;
-      expect(sheet.window, family).toBe(family);
-      expect(sheet.hold, family).toBe(parts[rowName(family)]!.hold);
+      for (const name of [rowName(family), letteringName(family)]) {
+        const sheet = pack.sheets.find((s) => s.file === parts[name]!.file)!;
+        expect(sheet.window, name).toBe(family);
+        expect(sheet.hold, name).toBe(parts[name]!.hold);
+      }
     }
   }, READS_MS);
 

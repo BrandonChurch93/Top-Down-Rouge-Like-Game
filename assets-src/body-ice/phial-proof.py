@@ -49,7 +49,9 @@ CUT_L = 2.4     # a cut is this many L a side
 UP_L = 0.5      # and its middle this many L above the body's ground point
 FOOT_L = 1.0    # the floor under a body: the square this many L a side about its ground point
 ZOOM = 3
-SEEN = 0.1      # the share of a cut's pixels the added lay must change for its body to be shown
+SEEN = 0.1      # the share of the pixels of the body's own square (FOOT_L a side about the cut's middle) the added lay must
+                # change for its body to be shown. Of the whole cut until Dec 10, 2026: MEASURED on the upright phone's ride
+                # of main 57b00891 a body that stands alone and whole changes 0.03 of its cut, so none of 20 was shown.
 WAYS = {
     'tint': "THE COLOUR ALONE (the game, clear of a mark): the body's own picture in the ice's colour",
     'all': "THE FIFTH WAY ON EVERY HELD BODY: the same, and the body's own picture ADDED at the wash's strength",
@@ -149,8 +151,9 @@ def main():
             if x0 < 0 or y0 < 0 or x0 + side > W or y0 + side > H:
                 continue
             # a body the level hides (under an effect's light, behind its neighbours) shows nothing of its veil: its cut
-            # must change in SEEN of its pixels between the colour alone and the fifth way
-            if (np.abs(pics['all'][y0:y0 + side, x0:x0 + side].astype(np.int16) - pics['tint'][y0:y0 + side, x0:x0 + side].astype(np.int16)).max(axis=2) > 0).mean() < SEEN:
+            # must change in SEEN of the pixels of the body's own square between the colour alone and the fifth way
+            bx, by = x0 + (side - foot) // 2, y0 + (side - foot) // 2
+            if (np.abs(pics['all'][by:by + foot, bx:bx + foot].astype(np.int16) - pics['tint'][by:by + foot, bx:bx + foot].astype(np.int16)).max(axis=2) > 0).mean() < SEEN:
                 continue
             fx, fy = round(b['px'] - foot / 2), round(b['py'] - foot / 2)
             found.append((float(floor_l[fy:fy + foot, fx:fx + foot].mean()), b['id'], b, x0, y0))
@@ -183,7 +186,9 @@ def main():
             rows.append(P.under([head, P.beside([small] + cells)], gap=3))
         t = c['timeMs']
         d = c['drawCalls']
-        cap = said['cases'].get('cap')
+        # THE STAND-INS AT A WINDOW'S CAP (O1216): this window's own; the iPad's, which has no sheet, stands on the computer's
+        caps = [x for x in said['cases'].values() if x['freeze'].startswith('A STAND-IN OF THE PAGE') and 'timeMs' in x
+                and (x['window'] == c['window'] or (c['window'] == 'wide' and x['window'] == 'ipad'))]
         r = lambda way: f"{t[way]['median']} / {t[way]['ninetyFifth']}"
         o = lambda way: f"{t[way + 'OverTint']['median']:.3f} / {t[way + 'OverTint']['ninetyFifth']:.3f}"
         lines = [
@@ -191,7 +196,7 @@ def main():
             "THE THREE WAYS differ in ONE picture a held baked body: " + '; '.join(f'{w.upper()}: {WAYS[w]}' for w in WAYS) + ". ALL and SHAPE are the page's levers on the same tick (dev.ts, veilWay). THE GAME of this tree (src/world/bodies/regular.ts) lays the added picture OVER A DANGER MARK ALONE, by the measure below: clear of a mark it is the colour alone" + (f" (its own still of this tick differs from the colour alone in {rec['builtNotTintPx']} px)." if rec['builtNotTintPx'] else " (its own still of this tick is the colour alone's, pixel for pixel: no held body stands over a mark)."),
             f"MEASURED, THE DRAW CALLS of one picture of this tick: the colour alone {d['tint']['draws']}; the fifth way on every held body {d['all']['draws']} ({d['all']['frost']} added pictures); the trial {d['shape']['draws']}; the game as built {d['built']['draws']} ({d['built']['frost']} added pictures), with no wrap of the page {d['game']['draws']}.",
             f"MEASURED, THE TIME of one picture ({said['picturesTimed']} pictures a way, the ways in turns of ten, each timed from outside the page; {said['drawing']}, {said['page']}; A SOFTWARE DRAWING: on a phone's own chip UNKNOWN): median / 95th ms: the colour alone {r('tint')}; the fifth way on every held body {r('all')} ({o('all')} of the colour alone); the trial {r('shape')} ({o('shape')}); the game as built {r('built')} ({o('built')}), with no wrap {r('game')}."
-            + ('' if cap is None or 'timeMs' not in cap else f" NO STORED RIDE GIVES 139 HELD AT ONCE; A STAND-IN OF THE PAGE (every living body of the judged ride's fullest view shown frozen in a copy of the state: {cap['held']['inView']} held in view, {cap['held']['bakedInView']} of baked parts; computer): draw calls: the colour alone {cap['drawCalls']['tint']['draws']}, the fifth way on every held body {cap['drawCalls']['all']['draws']}, the game as built {cap['drawCalls']['built']['draws']}; median / 95th ms {cap['timeMs']['tint']['median']} / {cap['timeMs']['tint']['ninetyFifth']}, {cap['timeMs']['all']['median']} / {cap['timeMs']['all']['ninetyFifth']} ({cap['timeMs']['allOverTint']['median']:.3f} / {cap['timeMs']['allOverTint']['ninetyFifth']:.3f}) and {cap['timeMs']['built']['median']} / {cap['timeMs']['built']['ninetyFifth']}."),
+            + ' NO STORED RIDE GIVES 139 HELD AT ONCE.' + ''.join(f" A STAND-IN OF THE PAGE AT THIS WINDOW'S CAP, {cap['window']} (every living body of the judged ride's fullest view shown frozen in a copy of the state: {cap['held']['inView']} held in view, {cap['held']['bakedInView']} of baked parts; the cap row {cap['capRow']}): draw calls: the colour alone {cap['drawCalls']['tint']['draws']}, the fifth way on every held body {cap['drawCalls']['all']['draws']}, the game as built {cap['drawCalls']['built']['draws']}; median / 95th ms {cap['timeMs']['tint']['median']} / {cap['timeMs']['tint']['ninetyFifth']}, {cap['timeMs']['all']['median']} / {cap['timeMs']['all']['ninetyFifth']} ({cap['timeMs']['allOverTint']['median']:.3f} / {cap['timeMs']['allOverTint']['ninetyFifth']:.3f}) and {cap['timeMs']['built']['median']} / {cap['timeMs']['built']['ninetyFifth']}." for cap in caps),
             f"THE SHEET'S FLOOR is land 1's painted floor as the game draws it. Every two cuts of a row set side by side differ (the script stops where two are one picture). No comparison set holds an approved key of a held crowd: no picture here carries a number of the look.",
             *[f"NOT MADE on this tree, the case {n}: {w}." for n, w in M['notHad'].items()],
             heaviest_line,

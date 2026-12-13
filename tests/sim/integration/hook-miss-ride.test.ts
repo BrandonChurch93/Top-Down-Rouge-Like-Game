@@ -132,8 +132,8 @@ function waysPast(dir: Pair): Steer[] {
 const START: RunStart = { ...start, keptAlive: true, fieldZoomStart: ZOOM_NONE };
 
 type Pair = readonly [number, number];
-/** One step of a Hook: the tick, the act's state, how many shapes its body had made stood, whether each hurt, the damage before armour the first of them names, whether the knight took a hit on the step, the tick before which every hit is turned from him (State.rider.safetyUntil, as the step left it), his health, his armour and his place after the step, how far he was from the body, and how far before it along the Hook's bearing (under none: at its side or its back). */
-interface Row { tick: number; st: string; laid: number; live: boolean; raw: number | null; cls: string | null; hit: boolean; safeUntil: number; hp: number; armour: number; at: Pair; apart: number; ahead: number }
+/** One step of a Hook: the tick, the act's state, how many shapes its body had made stood, whether each hurt, the damage before armour the first of them names, whether the knight took a hit on the step, the tick before which every hit is turned from him (State.rider.safetyUntil, as the step left it), the health the ride counts as lost by then (State.stats.lostByMinute, summed: a knight kept alive at the floor of his health loses none, and the hit is counted as it is), his armour and his place after the step, how far he was from the body, and how far before it along the Hook's bearing (under none: at its side or its back). */
+interface Row { tick: number; st: string; laid: number; live: boolean; raw: number | null; cls: string | null; hit: boolean; safeUntil: number; lost: number; armour: number; at: Pair; apart: number; ahead: number }
 /** One Hook: its body, the first step of its wind-up, its bearing, the knight's place on that step, the calls the rider had taken by then, and its steps. */
 interface Hook { id: number; since: number; dir: Pair; him: Pair; calls: number; rows: Row[] }
 
@@ -182,7 +182,7 @@ class HaltRider implements BedRider {
       }
       if (hook === undefined) continue;
       const laid = state.hazards.filter((h) => h.ownerId === e.id);
-      hook.rows.push({ tick, st: act.state, laid: laid.length, live: laid.every((h) => h.phase === 'live'), raw: laid[NONE]?.raw ?? null, cls: laid[NONE]?.class ?? null, hit, safeUntil: state.rider.safetyUntil, hp: state.rider.hp, armour: state.build.derived.armour, at: him, apart: hypot(him[NONE] - e.pos.x, him[ONCE] - e.pos.y), ahead: (him[NONE] - e.pos.x) * hook.dir[NONE] + (him[ONCE] - e.pos.y) * hook.dir[ONCE] });
+      hook.rows.push({ tick, st: act.state, laid: laid.length, live: laid.every((h) => h.phase === 'live'), raw: laid[NONE]?.raw ?? null, cls: laid[NONE]?.class ?? null, hit, safeUntil: state.rider.safetyUntil, lost: state.stats.lostByMinute.reduce((sum, n) => sum + n, NONE), armour: state.build.derived.armour, at: him, apart: hypot(him[NONE] - e.pos.x, him[ONCE] - e.pos.y), ahead: (him[NONE] - e.pos.x) * hook.dir[NONE] + (him[ONCE] - e.pos.y) * hook.dir[ONCE] });
     }
     for (const id of [...this.open.keys()]) if (!seen.has(id)) this.open.delete(id);
   }
@@ -336,7 +336,7 @@ describe.each(RIDES)('a Hook of the bed\'s first level on a knight who stands, o
     const raw = cone.raw!;
     const { before, first } = hitOf(met.away.stood!);
     expect(raw).toBeGreaterThan(NONE);
-    expect(before.hp - first.hp).toBe(Math.max(raw * FLOOR, raw - before.armour));
+    expect(first.lost - before.lost).toBeCloseTo(Math.max(raw * FLOOR, raw - before.armour));
   });
 
   it('and what it does not do: the hit moves the knight who stood by the setting\'s push and no further, and every hit is turned from him until the setting\'s safety after that step', () => {

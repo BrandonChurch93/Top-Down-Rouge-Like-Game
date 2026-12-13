@@ -4,7 +4,7 @@
 // (kit/REQUESTS.md R31). What stands only in research/round6/tools/mark_paint.py (the shockwave's law, the
 // band's material, the cue's arcs, the ring's ticks) and what is measured off an approved picture stays
 // below once each, as a PICK with its file and line.
-import { kitCardNumber, kitNumber, planTable, proseNumber, settingFlag, settingNumber, settingWord, views } from '../../data/index';
+import { kitCardNumber, kitNumber, planTable, proseNumber, rosters, settingFlag, settingNumber, settingOfLand, settingWord, views } from '../../data/index';
 
 /** The four colours of a danger palette (GAME-PLAN-settings.md l.195 on, the table `danger_mark_palette`). */
 export interface DangerPalette {
@@ -718,6 +718,36 @@ export const TRAIL = {
   gapMostL: 1, underLeast: 0.2, underMost: 0.8, partsMost: 320,
 } as const;
 
+// THE SAND-KHAN'S ENTRY TRAILS (fork-trail.ts; MARKS 209, the lead's order mp165b of Dec 10, 2026, 2:38 AM MT;
+// game-plan/boss-cards/LA4-scorched-wastes.md l.157, Outrider Fork: "two paired neutral tan sand-ripple
+// trails race inward from the ring wall for `sandkhan.fork_trail_s` = 1.6 s to two entry marks 4.0 L left
+// and right of the Khan, forming a readable V-fork"; l.151 "never danger colour"; l.160 "never deals damage
+// from the sand trails"). A WORKING PICTURE (the GUARD of Dec 9, 2026, 1:08 PM MT: Land 4's look is judged
+// after the look sample): the Fox's dust (TRAIL above) laid along the trail's line, in the land's one dust.
+//   `look`: the word of the fight's ground (src/sim/contract/types.ts, FightGround.kind) and so the look of
+//     the scene's item of the kind `warning` (src/contracts/world.ts, "On a warning whose `look` is the kind
+//     of a fight's neutral ground"): the boss roles builder's FORK_TRAIL_KIND (src/sim/boss/warlord-la4.ts in
+//     his c8e9b512, STATED in his mail of Dec 10, 2026, 2:37 AM MT; in no main yet). The scene lists a ground
+//     only where its look has a line of its own in the register: index.ts, MARK_ROWS.
+// PICK 95 (no line of the plan gives a sand ripple a size, a spacing or a tone beyond "neutral tan"):
+//   `stepL`: how far apart the places of the trail's line lie, the first `clearL` from the wall's point:
+//     about the Fox's own stride (0.053 L: a Run's way in one step of the rules, MEASURED Dec 10, 2026), so
+//     the dust is as dense as the Fox's and a place or two come with every step of the run (a trail of 8 L
+//     in 96 steps). They are
+//     the places the Fox's dust is laid by, each wearing what its own two lengths say, so the dust LIES
+//     STILL and the trail grows at its far end alone, thin there (TRAIL.thinL): things in motion, never a
+//     line, band or edge that travels (LR328 (2), (7)).
+//   `clearL`: how far in from the wall's point the first place lies: the Fox's bound (TRAIL.offMostL), so
+//     that no dust lies behind the wall's point. The last place lies as far short of the entry mark's
+//     middle: no dust beyond it.
+// PICK 96, REDUCE MOTION (the plan's list of what it changes, GAME-PLAN-settings.md l.91 on, names danger
+//   marks and no harmless trail): no growth between steps. The trail stands to the NEXT of the data's steps
+//   of a mark (`reduce_motion_mark_step1_pct` to `3`: 0, 50, 90 of 100; the whole from the last), still
+//   until the run reaches that step (chevronStepAfter below). WHY AHEAD and not at the step reached: at the
+//   step reached nothing would lie for the first half of the run, and where the arm comes from is the thing
+//   the trail is for; the time is told by the Khan's keys and the entry mark. To undo: chevronStep.
+export const FORK_TRAIL = { look: 'forkTrail', stepL: 0.05, clearL: TRAIL.offMostL } as const;
+
 // THE RALLYING ROAR'S GUST (card W2, game-plan/ENEMIES-bosses.md l.500: "nothing is drawn on the floor but
 // litter stirring at the banner's foot ... On release a neutral gust spreads from the banner, 0 to 6 L:
 // separated puffs of the land's own litter, thin and pale, with no ring line, no band edge, no fill, no glow
@@ -1211,6 +1241,13 @@ export function chevronStep(p: number): number {
   return at;
 }
 
+/** The step AFTER the last the share has reached, the whole (1) after the last: where a harmless trail stands with Reduce Motion on (FORK_TRAIL, PICK 96). */
+export function chevronStepAfter(p: number): number {
+  chevronStep(0);
+  for (const step of chevronSteps!) if (step > p) return step;
+  return 1;
+}
+
 // THE BOLT'S TRACK (game-plan/GAME-PLAN-settings.md l.150 to l.159, "The Bolt's track"; the picture Brandon
 // chose, "the warning line of a shot": "It shows the whole path at once. The bright part runs out from the
 // shooter; when it reaches the far end, the shot flies. Chosen: the bright part has a thin dark edge"; the
@@ -1221,12 +1258,12 @@ export function chevronStep(p: number): number {
 //   `asTrack`, `inGame`: THE LEVER. While `inGame` is false a Bolt line by its plain word wears today's band
 //     (way B's, as every lane), and the track is asked by its name alone, `word.asTrack` (the sheet's page
 //     hands it by hand; no builder writes it). Set true, every Bolt line's tell wears the track.
-//   `ghost`, `ghostOf`: the faint stretch's strength, l.155: "`bolt_track_ghost_strength`, a start value for
-//     each land: 0.50 on LA1, LA2, LA3, LA4, LA6, LA7 and LA8, and 0.65 on LA5". THE DATA DOES NOT HOLD THE
-//     NAME (src/data/settings.json has `bolt_lit_surround_L` and no `bolt_track_ghost_strength`): the plan's
-//     two numbers stand here once, by the plan's line, until the data names them (one line for
-//     kit/REQUESTS.md). No item and no sink names the land to a mark's painter today (see LAND_DUST above):
-//     the painter asks with no land and lays `ghost`; LA5's 0.65 is held and laid nowhere yet.
+//   The faint stretch's strength, l.155: "`bolt_track_ghost_strength`, a start value for each land: 0.50 on
+//     LA1, LA2, LA3, LA4, LA6, LA7 and LA8, and 0.65 on LA5". THE DATA HOLDS THE NAME (src/data/settings.json,
+//     a value a land; MARKS 208, the keeper's row O2422): no strength is typed here, trackGhost (below)
+//     reads the land's by the data's reader. No item and no sink names the land to a mark's painter today
+//     (see LAND_DUST above): the painter asks with no land and lays the strength the most lands share
+//     (PICK 93); LA5's own is read and laid nowhere yet.
 //   The lit stretch at the tell's first frame: none (the chosen picture: "The first moment, before any part
 //     is bright"); from then on it is the capsule from the shooter's end to the tell's share of the track's
 //     length, so its first sight is a disk of the track's width at the shooter's end (l.154: "lit at full
@@ -1235,8 +1272,6 @@ export const TRACK = {
   word: 'boltLine',
   asTrack: 'track',
   inGame: false,
-  ghost: 0.5,
-  ghostOf: { LA5: 0.65 } as Readonly<Record<string, number>>,
 } as const;
 
 // THE BOLT OF SEVERAL PIECES AS ONE LINE (bolt-one.ts; the keeper's row O1841, "the warning of a bent bolt of
@@ -1310,10 +1345,34 @@ export function trackSurroundL(): number {
   return (trackSurround ??= settingNumber('bolt_lit_surround_L'));
 }
 
-/** The faint stretch's strength on a land (`LA1` to `LA8`): its own where the plan names one, else `TRACK.ghost`. Never a throw. */
+/** The data's name of the faint stretch's strength, a value a land (game-plan/GAME-PLAN-settings.md l.155). */
+const TRACK_GHOST = 'bolt_track_ghost_strength';
+let trackGhosts: { readonly of: ReadonlyMap<string, number>; readonly most: number } | undefined;
+/**
+ * The data's strengths of the faint stretch, read once: `of`, each land's of the rosters by its code; `most`,
+ * the strength the most lands share (of two that share alike the fainter), which is laid where no land is
+ * told (PICK 93: the plan gives the faint stretch no strength without a land, and the painter is told none
+ * today; the strength of seven lands of eight is the one a Bolt most often wears).
+ */
+function trackGhostsOf(): { readonly of: ReadonlyMap<string, number>; readonly most: number } {
+  if (trackGhosts) return trackGhosts;
+  const of = new Map<string, number>();
+  const shared = new Map<number, number>();
+  for (const land of rosters) {
+    const own = settingOfLand(TRACK_GHOST, land.code);
+    of.set(land.code, own);
+    shared.set(own, (shared.get(own) ?? 0) + 1);
+  }
+  let most = NaN;
+  let lands = 0;
+  for (const [strength, count] of shared) if (count > lands || (count === lands && strength < most)) [most, lands] = [strength, count];
+  return (trackGhosts = { of, most });
+}
+
+/** The faint stretch's strength on a land (its code, `LA1` to `LA8`): the data's own for it; with no land told, or none the data names, the strength the most lands share. Never a throw for the land asked. */
 export function trackGhost(land?: string): number {
-  const own = typeof land === 'string' && Object.prototype.hasOwnProperty.call(TRACK.ghostOf, land) ? TRACK.ghostOf[land] : undefined;
-  return typeof own === 'number' && own > 0 && own <= 1 ? own : TRACK.ghost;
+  const all = trackGhostsOf();
+  return (typeof land === 'string' ? all.of.get(land) : undefined) ?? all.most;
 }
 
 // A SWEPT CONE'S EDGE (Castellan Vane's V1 Gate Sweep and V5 Banner Reversal; the mapper's row O1474, the
@@ -1832,4 +1891,57 @@ export const CLAMP = {
   sideL: 0.11,
   endsL: 0.11,
   leastLongL: 0.29,
+} as const;
+
+// THE TWO SIGNS OF THE TOLL RETURNS (toll.ts; the lead's mp41 of Dec 9, 2026, 11:53 PM MT; PICK 88, MARKS 206).
+// A WORKING LOOK under the guard: not called finished before the look sample is approved.
+// THE PLAN: game-plan/ENEMIES-lords.md l.264 (B5 The Toll Returns, The Drowned Baron): "Tell: Two-way
+// Shockwave ring with a fixed dry notch, 1.55 s. Give the first outward wake one stripe and the second inward
+// drain surge two dotted stripes, both visible from lock"; l.265: "S1 at 0.00 s: ... a 0.60 L deep wake runs
+// outward through the marked zone ... S2 ... the surface drops harmlessly. S3 at 0.62 s: ... an equally deep
+// crest starts inward at radius 3.0 L"; game-plan/ENEMIES-behaviours.md l.46 (way A: "Both keep the full
+// danger footprint visible and fixed from the start"); game-plan/GAME-PLAN-settings.md l.137 ("Every pale
+// line is `Bright interior motion` at full strength, with the dark surround ... All of it lies inside the
+// two edge lines. The order of painting is wash, fill, surround, pale lines, dark edge, pale edge"), l.136
+// ("A glyph's own size ... and every line weight are not scaled"), l.103 (Reduce Motion).
+// THE RULING (mp41): "the one mark of the ring says no beat (it strikes on both); the picture lays BOTH signs
+// on the one ring from the lock, read by the marks card (Hazard.card), not by a new key: one stripe for the
+// outward wake, two dotted stripes for the inward surge."
+// NO APPROVED PICTURE and no fixture shows the two signs: every number below is my own (PICK 88).
+//   `card`: the code the row's `card` says (WorldItem.card: the lord's own code of the card, as his frame
+//     writes it on a mark; tests/world/marks/toll-signs.test.ts holds it against the data's card of
+//     `heading` and against the plan's words of the two signs). `heading`: that card in the data.
+//   `out` and `back`: how many stripes the outward wake wears (one, whole) and the inward surge (two, dotted).
+//   THE FOOTPRINT IS FIXED (way A): the tell lays no growing fill; the wash and the two edge lines are what
+//     they are without the card.
+//   THE ONE STRIPE, the first beat: the game's pale line in its dark surround, an arc about the mark's middle
+//     from side to side of the print (none in the notch), that RUNS OUTWARD with the tell as the wake will:
+//     at the lock it stands at `fromL` from the middle (whole and seen: the notch is open there), at release
+//     at its stop, `rowGapL` inside the inner dotted stripe: the three then stand evenly, one whole and two
+//     dotted, and never cross. It is laid in the tell alone: once the strike begins its beat is no longer told.
+//   THE TWO DOTTED STRIPES, the second beat: they STAND from the lock where the surge begins, at the card's
+//     own rim: the outer one touches the card's own edge with its surround (the last ground that hurts; the
+//     painted rim lies the outset beyond it: the law of the Shockwave's ticks, SHOCK_TICKS), the inner one
+//     `rowGapL` inside it. Each is a dark stripe from side to side of the print, as broad as a dot and its
+//     surround on both sides, and on it pale dots `dotL` across, `stepL` from middle to middle along the
+//     stripe, one on the mark's own way (opposite the notch), each whole inside the two edge lines. They
+//     stand through the tell, the wake, the harmless drop and the surge itself, to the mark's last tick
+//     (PICK: no number of the card's strike is read; the sign of what is still to come, or runs, stands).
+//   THE STRIKE is the whole footprint filled, as every cone's whose front's part the painter does not read
+//     (src/contracts/world.ts, `cone.front`), and the two dotted stripes over it. THE DROP between the two
+//     beats (the row says a tell again, past its `liveAt`): the wash and the two dotted stripes.
+//   WHO WEARS THEM: a row of kind hazard that says the card, on a fan wider than a half turn with no hole (a
+//     disk with a notch), where the one stripe has a run. Every other row, and a mark too small: as without.
+//   REDUCE MOTION: the one stripe stands at the data's three steps of its run (chevronStep), at its stop at
+//     release.
+// To undo: this block, toll.ts, the test, and the lines of paint.ts that name the Toll.
+export const TOLL_SIGNS = {
+  card: 'B5',
+  heading: 'B5. The Toll Returns, The Drowned Baron',
+  out: 1,
+  back: 2,
+  fromL: 0.8,
+  rowGapL: 0.24,
+  dotL: 0.07,
+  stepL: 0.16,
 } as const;

@@ -28,6 +28,60 @@ export interface Lane { x0: number; y0: number; x1: number; y1: number; r: numbe
  */
 export const GROUND_AND_SHOT: readonly HazardMark['kind'][] = ['boltLine'];
 
+/** How near two places or two widths lie to be one, in L: the arithmetic's own hair, no size of the game. */
+const SAME_LINE_HAIR = 1e-6;
+
+/**
+ * Whether the shape that hurts is the WHOLE told line of the hazard's printed footprint: a capsule that is
+ * the lane of the mark's shape end to end (laneOf: a capsule's own, a box's the capsule that lies in it),
+ * either end first. Such a hazard has no disk that flies: the whole line hurts at once and stands, so of
+ * the kinds of GROUND_AND_SHOT it is ground alone and no missile (isShot).
+ * The keeper's row O825 (the lords' builder: "its Hazard.shape is no swept shot: the scene's to look at";
+ * "V3, B6, D1, D5, D7 the whole lane"), lent with its cure by the scene's builder on Dec 10, 2026, 8:59 AM MT.
+ * THE PLAN'S LINES it rests on: game-plan/ENEMIES-lords.md l.31, "Marks that outlast the wind-up remain as an
+ * active outline until the last damaging frame", and the cards whose line stands, each by its own Strike:
+ * l.300 (D1) "two fixed parallel floor beams light and stay live to cutoff", l.277 (B6) "the whole marked T
+ * upwells and remains live", l.433 (F5) "Both fixed ridges rise and turn live", l.622 (G6) "the full line of
+ * thorns snaps upright", l.678 (R2) "all four center-to-rim rays light together and stay live within the
+ * warned lines". A shot is a thing in flight (game-plan/SPINE.md l.108, "a thin line from a shooter to where
+ * the shot will go"; game-plan/ENEMIES-animation.md l.92, of a travelling strike: "The leading body or object
+ * is the hurt shape, never the whole lane at once"); the ruling above gives the shot its reason, "the swept
+ * shot's disk still flies". Where the whole lane hurts at once nothing flies.
+ * MEASURED on the lords' fixture (tests/scenes/level/lord-bolt-line-listed.test.ts): every line of a lord
+ * whose shape stands still for its whole live window is the whole told line on every live tick, and a line
+ * that moves is the whole told line on none of the ticks it moves (G2, l.578: "stays live until 0.45 s after
+ * the strike ends", is the whole line on those last ticks, the ribbon's run over: no shot then either).
+ * PICK (the ruling of 8:09 AM MT names the kind and no word of a line that stands; the state says of a
+ * hazard no word of whether it will move): the scene reads it from the two shapes of this tick alone, with
+ * no memory. A true shot whose whole line is flown in one tick (a line no longer than a tick's flight and
+ * the disk's width) is the whole line on that tick and is listed as ground alone for it. To undo: isShot
+ * asks GROUND_AND_SHOT alone, and a line that stands is listed with a shot at its first end again.
+ */
+export function isWholeLine(h: Hazard): boolean {
+  const m = h.mark;
+  if (m === undefined) return false;
+  // A BOX THAT HURTS (a lord's lane since the keeper's row O823, src/sim/boss/lords/geometry.ts, laneBox and
+  // head; lent to the lords' builder by the scene's builder, Dec 10, 2026, 8:59 PM MT): it is the whole told
+  // line where it is the told box itself, its middle, its half length and its width the same, either end first.
+  if (h.shape.kind === 'box') {
+    const told = wholeOf(m.shape);
+    if (told.kind !== 'box') return false;
+    const b = h.shape;
+    const far = (ax: number, ay: number, bx: number, by: number): number => Math.hypot(ax - bx, ay - by);
+    const sameHalf = far(told.hx, told.hy, b.hx, b.hy) <= SAME_LINE_HAIR || far(told.hx, told.hy, -b.hx, -b.hy) <= SAME_LINE_HAIR;
+    return sameHalf && far(told.x, told.y, b.x, b.y) <= SAME_LINE_HAIR && Math.abs(told.w - b.w) <= SAME_LINE_HAIR;
+  }
+  if (h.shape.kind !== 'capsule') return false;
+  const lane = laneOf(m.shape);
+  if (lane === null) return false;
+  const s = h.shape;
+  if (Math.abs(lane.r - s.r) > SAME_LINE_HAIR) return false;
+  const off = (ax: number, ay: number, bx: number, by: number): number => Math.hypot(ax - bx, ay - by);
+  const asLaid = off(lane.x0, lane.y0, s.x0, s.y0) <= SAME_LINE_HAIR && off(lane.x1, lane.y1, s.x1, s.y1) <= SAME_LINE_HAIR;
+  const turned = off(lane.x0, lane.y0, s.x1, s.y1) <= SAME_LINE_HAIR && off(lane.x1, lane.y1, s.x0, s.y0) <= SAME_LINE_HAIR;
+  return asLaid || turned;
+}
+
 /**
  * The kinds of a printed footprint that are a lane of a run, cleared behind the body that runs it while the
  * hazard is live (keptLane). `lane`: the lead's order of Dec 3, 2026, 7:21 AM MT. `stampede`: his ruling of
@@ -49,7 +103,8 @@ export function printedOf(h: Hazard): HazardMark | null {
 /**
  * A missile: a live hazard spent by its first hit whose shape is a capsule, the place it was and the place it
  * is (types.ts, Hazard.once, Hazard.prev). One that carries a printed footprint is ground and no missile (the
- * lead's ruling above), but for the kinds of GROUND_AND_SHOT.
+ * lead's ruling above), but for the kinds of GROUND_AND_SHOT; and of those kinds one whose shape that hurts
+ * is its whole told line is ground alone (isWholeLine, above: nothing of it flies).
  * One of the kind `none` is no missile either: it is a body's own blow (a regular's Hook, Cut-in, Shield
  * Shove, Shell Snap, Back Kick; game-plan/ENEMIES-behaviours.md l.40, l.81, l.84), which the body's wind-up
  * and strike picture show, and nothing of it is listed at all. A missile in flight carries no mark. So
@@ -59,10 +114,20 @@ export function printedOf(h: Hazard): HazardMark | null {
  * plan's one hole is a strip of floor, LA7-gloaming-glade.md l.53), so it is listed on the ground.
  */
 export function isShot(h: Hazard): boolean {
-  if (h.phase !== 'live' || !h.once || h.shape.kind !== 'capsule') return false;
+  if (h.phase !== 'live' || !h.once) return false;
+  // A BOX (the lead's ruling of Dec 10, 2026, 8:58 PM MT: "a lord's travelling front hurts and is not listed
+  // as a shot", a true fault; game-plan/ENEMIES-lords.md l.188 "Only its moving front hits", l.667 "only the
+  // moving head ... hurts"): a box stands and is ground, but for the one case a capsule has too: under a
+  // printed footprint of the kinds of GROUND_AND_SHOT, where it is not its whole told line, it is the front
+  // that travels and is listed over the bodies as well. A box with no mark, or under any other, is no missile.
+  if (h.shape.kind === 'box') {
+    const told = printedOf(h);
+    return told !== null && GROUND_AND_SHOT.includes(told.kind) && !isWholeLine(h);
+  }
+  if (h.shape.kind !== 'capsule') return false;
   if (h.mark !== undefined && h.mark.kind === 'none') return false;
   const m = printedOf(h);
-  return m === null || GROUND_AND_SHOT.includes(m.kind);
+  return m === null || (GROUND_AND_SHOT.includes(m.kind) && !isWholeLine(h));
 }
 
 /**

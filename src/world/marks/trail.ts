@@ -24,7 +24,7 @@
 // and as it is: no line, band or edge travels over the floor (LR328 (7)). It reads no clock and no chance,
 // and keeps no memory. It never throws: a path that is no list of places lays nothing.
 import type { WorldItem, WorldSink } from '../../contracts/world';
-import { TRAIL, landDust } from './numbers';
+import { TRAIL, landDust, type LandDust } from './numbers';
 
 const TURN = Math.PI * 2;
 const RAD = Math.PI / 180;
@@ -114,6 +114,14 @@ function lobesOf(path: readonly Place[], i: number, m: number, gap: number, scal
 
 /** The row `warning`, the look `trail`. */
 export function trail(it: WorldItem, sink: WorldSink): void {
+  dustAlong(it, sink, DUST);
+}
+
+/**
+ * The dust of an item's list of places, in a land's dust: the Fox's trail (above), and the trail of any
+ * other painter that hands its own places in the item's list, nearest the far end last (fork-trail.ts).
+ */
+export function dustAlong(it: WorldItem, sink: WorldSink, dust: LandDust): void {
   const path = placesOf(it.path);
   const n = path.length;
   if (n < 2) return;
@@ -151,8 +159,8 @@ export function trail(it: WorldItem, sink: WorldSink): void {
   }
 
   // The dust first, then its paler hearts: no heart lies under the dust of the puff beside it.
-  for (const l of lobes) if (!l.light) sink.add('disc', l.x, l.y, l.long, l.broad, l.rot, DUST.dust, l.alpha);
-  for (const l of lobes) if (l.light) sink.add('disc', l.x, l.y, l.long, l.broad, l.rot, DUST.light, l.alpha);
+  for (const l of lobes) if (!l.light) sink.add('disc', l.x, l.y, l.long, l.broad, l.rot, dust.dust, l.alpha);
+  for (const l of lobes) if (l.light) sink.add('disc', l.x, l.y, l.long, l.broad, l.rot, dust.light, l.alpha);
 
   // The loose flecks: where a place's third number says so, thinning to nothing at the far end; and at
   // every place under the Runner's body, whole.
@@ -165,6 +173,6 @@ export function trail(it: WorldItem, sink: WorldSink): void {
     const turn = grain(p, 6) * TURN;
     const aside = TRAIL.fleckAsideL * grain(p, 7);
     const r = (TRAIL.fleckL / 2) * (0.6 + 0.4 * grain(p, 8));
-    sink.add('disc', p.x + Math.cos(turn) * aside, p.y + Math.sin(turn) * aside, r, r, 0, DUST.light, TRAIL.fleckAlpha * w);
+    sink.add('disc', p.x + Math.cos(turn) * aside, p.y + Math.sin(turn) * aside, r, r, 0, dust.light, TRAIL.fleckAlpha * w);
   }
 }

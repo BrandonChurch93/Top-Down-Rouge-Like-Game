@@ -1,0 +1,310 @@
+{
+  "note": "The grounds (KIT 140, O2803), WORKING PICTURES, NOT APPROVED IN THEIR PLACES and not finished before the look sample is approved: the approved key picture of each land the menus' pack does not hold, whole, in two kinds. NONE IS A ROW OF THE KIT YET AND NONE IS IN THE PACK. `map`: reduced once to the largest draw of a realm's ground in the carried files of one family, for the World Map, which stands all the lands at once; `drawn_at_most` says by how much the largest place of each family draws the copy (over 1: enlarged, not cured here); marked menus the seven lift the ledger of picture memory over its danger line, so the rows wait on the ledger's rule for the menus' side. `whole`: at the take's own size, no side over the data's setting; the rows wait on a word `land` on a pack's row (one land's picture loaded alone). `bytes` is the file's; `loaded_bytes` the picture's once loaded (its px, four bytes a pixel). Written by assets-src/ui-kit/grounds/make.py; no hand in it.",
+  "quality": 90,
+  "method": 6,
+  "map": {
+    "family": "computer",
+    "place": {
+      "what": "the largest draw of a realm's ground over the carried files of the family computer, in px of its judged window; the picture covers it",
+      "places": 144,
+      "places_of_every_family": 624,
+      "px": [
+        504.0,
+        561.0
+      ],
+      "file": "world_map/focus_land_computer_t150.json",
+      "name": "realm ground LA8 (STAND-IN: the land's painting)"
+    },
+    "bytes": 1870410,
+    "loaded_bytes": 15660876,
+    "lands": {
+      "map.LA2.webp": {
+        "take": "original/picked/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+        "take_from": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+        "take_sha256": "a84c83508470f3e9d6775f62667960441ad0a83cafc66b066eb0fd4737dc3950",
+        "take_size": [
+          1672,
+          941
+        ],
+        "size": [
+          997,
+          561
+        ],
+        "reduced_to": 0.596174,
+        "bytes": 286838,
+        "loaded_bytes": 2237268,
+        "sha256": "59b2e822f799ded0b21869b7c77c28cb0c0b30328d79e1c00e68d5a2e107d9a3",
+        "drawn_at_most": {
+          "computer": 1.0,
+          "ipad": 1.8467,
+          "sideways_phone": 2.1016,
+          "upright_phone": 2.6471
+        }
+      },
+      "map.LA3.webp": {
+        "take": "original/picked/Dusk Knight - Approved - LA3 - Land 3 Blighted Mire - 1672x941.png",
+        "take_from": "references/approved/Dusk Knight - Approved - LA3 - Land 3 Blighted Mire - 1672x941.png",
+        "take_sha256": "a9d4740f19ff708831829b6eab7897b595dfc4f6366efb1a631340ff9a4fd8eb",
+        "take_size": [
+          1672,
+          941
+        ],
+        "size": [
+          997,
+          561
+        ],
+        "reduced_to": 0.596174,
+        "bytes": 255920,
+        "loaded_bytes": 2237268,
+        "sha256": "61f5a6190095e961db94f6e0ad46b88ed71057432dbf69679d296c1a32d3da62",
+        "drawn_at_most": {
+          "computer": 1.0,
+          "ipad": 1.8467,
+          "sideways_phone": 2.1016,
+          "upright_phone": 2.6471
+        }
+      },
+      "map.LA4.webp": {
+        "take": "original/picked/Dusk Knight - Approved - LA4 - Land 4 Scorched Wastes - 1672x941.png",
+        "take_from": "references/approved/Dusk Knight - Approved - LA4 - Land 4 Scorched Wastes - 1672x941.png",
+        "take_sha256": "3a84a34464c049dda81d1047f963282d318944bdff75e9849b0115effd9ace35",
+        "take_size": [
+          1672,
+          941
+        ],
+        "size": [
+          997,
+          561
+        ],
+        "reduced_to": 0.596174,
+        "bytes": 265290,
+        "loaded_bytes": 2237268,
+        "sha256": "d42dc349e5131d9bdf73c675a98fa0aa1ee30bec5364a7b53d35e3ff0f7c0ddc",
+        "drawn_at_most": {
+          "computer": 1.0,
+          "ipad": 1.8467,
+          "sideways_phone": 2.1016,
+          "upright_phone": 2.6471
+        }
+      },
+      "map.LA5.webp": {
+        "take": "original/picked/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+        "take_from": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+        "take_sha256": "01baca952ec942bedeac8e08ec8df21a7e650ff6c8727cf6a02fbce7d0881433",
+        "take_size": [
+          1672,
+          941
+        ],
+        "size": [
+          997,
+          561
+        ],
+        "reduced_to": 0.596174,
+        "bytes": 276348,
+        "loaded_bytes": 2237268,
+        "sha256": "cdf41d31a903d3954766ae5860880d6d9ab77ae5eca5ea15b3fa52111bd183d1",
+        "drawn_at_most": {
+          "computer": 1.0,
+          "ipad": 1.8467,
+          "sideways_phone": 2.1016,
+          "upright_phone": 2.6471
+        }
+      },
+      "map.LA6.webp": {
+        "take": "original/picked/Dusk Knight - Approved - LA6 - Land 6 Ashen Citadel - 1672x941.png",
+        "take_from": "references/approved/Dusk Knight - Approved - LA6 - Land 6 Ashen Citadel - 1672x941.png",
+        "take_sha256": "615217d027c41237c7062f001269703516c7ab9fd8f795ed3b1afd847b78ca09",
+        "take_size": [
+          1672,
+          941
+        ],
+        "size": [
+          997,
+          561
+        ],
+        "reduced_to": 0.596174,
+        "bytes": 230676,
+        "loaded_bytes": 2237268,
+        "sha256": "1d80fc952d09860c2763e6b72ad2444ac0b2621d89d0af2c4b09bfbd537212f1",
+        "drawn_at_most": {
+          "computer": 1.0,
+          "ipad": 1.8467,
+          "sideways_phone": 2.1016,
+          "upright_phone": 2.6471
+        }
+      },
+      "map.LA7.webp": {
+        "take": "original/picked/Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png",
+        "take_from": "references/approved/Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png",
+        "take_sha256": "21c9f8cbcefe60fe27b375b3062cef7bfbbe80325de7ad98216ed56506d2827b",
+        "take_size": [
+          1672,
+          941
+        ],
+        "size": [
+          997,
+          561
+        ],
+        "reduced_to": 0.596174,
+        "bytes": 306160,
+        "loaded_bytes": 2237268,
+        "sha256": "efd1a6602eeb0d1436149b1af25c5aaa9e105d354546215e33acd3299426f189",
+        "drawn_at_most": {
+          "computer": 1.0,
+          "ipad": 1.8467,
+          "sideways_phone": 2.1016,
+          "upright_phone": 2.6471
+        }
+      },
+      "map.LA8.webp": {
+        "take": "original/picked/Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png",
+        "take_from": "references/approved/Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png",
+        "take_sha256": "3af5f5324a16895f1cddb837baab813c7f822004a6b82e2b273b6ab72bd81f59",
+        "take_size": [
+          1672,
+          941
+        ],
+        "size": [
+          997,
+          561
+        ],
+        "reduced_to": 0.596174,
+        "bytes": 249178,
+        "loaded_bytes": 2237268,
+        "sha256": "c295961e1e8aca39b494ee240769d4b582ce464924637928388c97f877e4392c",
+        "drawn_at_most": {
+          "computer": 1.0,
+          "ipad": 1.8467,
+          "sideways_phone": 2.1016,
+          "upright_phone": 2.6471
+        }
+      }
+    }
+  },
+  "whole": {
+    "side_most": 2048,
+    "bytes": 4615114,
+    "loaded_bytes": 44053856,
+    "lands": {
+      "ground.LA2.webp": {
+        "take": "original/picked/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+        "take_from": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+        "take_sha256": "a84c83508470f3e9d6775f62667960441ad0a83cafc66b066eb0fd4737dc3950",
+        "take_size": [
+          1672,
+          941
+        ],
+        "size": [
+          1672,
+          941
+        ],
+        "reduced_to": 1.0,
+        "bytes": 706730,
+        "loaded_bytes": 6293408,
+        "sha256": "89faa03ba4f0e5781fbdf6d6dd599c8f2430b08fed476f5e446d21ef8f0f265e"
+      },
+      "ground.LA3.webp": {
+        "take": "original/picked/Dusk Knight - Approved - LA3 - Land 3 Blighted Mire - 1672x941.png",
+        "take_from": "references/approved/Dusk Knight - Approved - LA3 - Land 3 Blighted Mire - 1672x941.png",
+        "take_sha256": "a9d4740f19ff708831829b6eab7897b595dfc4f6366efb1a631340ff9a4fd8eb",
+        "take_size": [
+          1672,
+          941
+        ],
+        "size": [
+          1672,
+          941
+        ],
+        "reduced_to": 1.0,
+        "bytes": 637324,
+        "loaded_bytes": 6293408,
+        "sha256": "d39513b7dbd19a34b3a675a9c213918540dd19f354ee7946e7793887f2f40ecb"
+      },
+      "ground.LA4.webp": {
+        "take": "original/picked/Dusk Knight - Approved - LA4 - Land 4 Scorched Wastes - 1672x941.png",
+        "take_from": "references/approved/Dusk Knight - Approved - LA4 - Land 4 Scorched Wastes - 1672x941.png",
+        "take_sha256": "3a84a34464c049dda81d1047f963282d318944bdff75e9849b0115effd9ace35",
+        "take_size": [
+          1672,
+          941
+        ],
+        "size": [
+          1672,
+          941
+        ],
+        "reduced_to": 1.0,
+        "bytes": 672010,
+        "loaded_bytes": 6293408,
+        "sha256": "9eef9ed8a11deef397381302ed87015066834502c6085095a7426d2b0061c1e3"
+      },
+      "ground.LA5.webp": {
+        "take": "original/picked/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+        "take_from": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+        "take_sha256": "01baca952ec942bedeac8e08ec8df21a7e650ff6c8727cf6a02fbce7d0881433",
+        "take_size": [
+          1672,
+          941
+        ],
+        "size": [
+          1672,
+          941
+        ],
+        "reduced_to": 1.0,
+        "bytes": 697700,
+        "loaded_bytes": 6293408,
+        "sha256": "555f5cb7e241abc28d5dd189f30834bba28cea51832c517335a31806d7f8a3f2"
+      },
+      "ground.LA6.webp": {
+        "take": "original/picked/Dusk Knight - Approved - LA6 - Land 6 Ashen Citadel - 1672x941.png",
+        "take_from": "references/approved/Dusk Knight - Approved - LA6 - Land 6 Ashen Citadel - 1672x941.png",
+        "take_sha256": "615217d027c41237c7062f001269703516c7ab9fd8f795ed3b1afd847b78ca09",
+        "take_size": [
+          1672,
+          941
+        ],
+        "size": [
+          1672,
+          941
+        ],
+        "reduced_to": 1.0,
+        "bytes": 561162,
+        "loaded_bytes": 6293408,
+        "sha256": "31b173323d37a9538a390bbea3f2a100c2f9475de7c3dddd93aeb493c184f9c0"
+      },
+      "ground.LA7.webp": {
+        "take": "original/picked/Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png",
+        "take_from": "references/approved/Dusk Knight - Approved - LA7 - Land 7 the fae land - 1672x941.png",
+        "take_sha256": "21c9f8cbcefe60fe27b375b3062cef7bfbbe80325de7ad98216ed56506d2827b",
+        "take_size": [
+          1672,
+          941
+        ],
+        "size": [
+          1672,
+          941
+        ],
+        "reduced_to": 1.0,
+        "bytes": 729246,
+        "loaded_bytes": 6293408,
+        "sha256": "21cec3a98e950f75cee01010cf3c2e99e02e633852372c2c970575658c97fb68"
+      },
+      "ground.LA8.webp": {
+        "take": "original/picked/Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png",
+        "take_from": "references/approved/Dusk Knight - Approved - LA8 - Land 8 the heavenly land - 1672x941.png",
+        "take_sha256": "3af5f5324a16895f1cddb837baab813c7f822004a6b82e2b273b6ab72bd81f59",
+        "take_size": [
+          1672,
+          941
+        ],
+        "size": [
+          1672,
+          941
+        ],
+        "reduced_to": 1.0,
+        "bytes": 610942,
+        "loaded_bytes": 6293408,
+        "sha256": "58b7ece75b2e31fc08d2b3343b4a919ecd38a609f5313477867a5779458262d5"
+      }
+    }
+  }
+}

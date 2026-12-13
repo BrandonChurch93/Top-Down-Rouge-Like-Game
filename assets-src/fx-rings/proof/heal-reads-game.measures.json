@@ -1,0 +1,167 @@
+{
+ "main": "57b00891ece29f0883179de1aeb3f2093a1a3a6c",
+ "before": {
+  "commit": "722abd0411c82574179cc035443351457aced106",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 2:07 PM MT"
+ },
+ "after": {
+  "commit": "a11058f5436d983d3116b4c02a2ff9066bb23f21",
+  "srcOfTheTreeIsTheCommits": true,
+  "made": "Dec 10, 2026, 2:19 PM MT"
+ },
+ "filesOfSrcThatDiffer": [
+  "src/world/effects/rings.ts"
+ ],
+ "healAtTick": 4761,
+ "equalBeforeTheHealAtTick": 4760,
+ "collarOverHisPlaceL": 0.9448,
+ "litOver": 24,
+ "cells": [
+  {
+   "tick": 4763,
+   "pxThatDiffer": 3324,
+   "knightPlacePx": [
+    952,
+    605
+   ],
+   "pxPerL": 89.60150425945206,
+   "collarOverHisPlacePx": 84.66,
+   "cut": [
+    802,
+    405,
+    1102,
+    665
+   ],
+   "after": {
+    "middleOverHisPlacePx": 36.96,
+    "middleAcrossFromHisPlacePx": -3.76,
+    "shareOfItsLightOverTheCollar": 0.0,
+    "highestLitPxOverHisPlace": 54
+   },
+   "before": {
+    "middleOverHisPlacePx": 91.87,
+    "middleAcrossFromHisPlacePx": 14.19,
+    "shareOfItsLightOverTheCollar": 0.6497,
+    "highestLitPxOverHisPlace": 133
+   }
+  },
+  {
+   "tick": 4766,
+   "pxThatDiffer": 5734,
+   "knightPlacePx": [
+    951,
+    605
+   ],
+   "pxPerL": 89.5814376805273,
+   "collarOverHisPlacePx": 84.64,
+   "cut": [
+    801,
+    405,
+    1101,
+    665
+   ],
+   "after": {
+    "middleOverHisPlacePx": 49.96,
+    "middleAcrossFromHisPlacePx": 14.87,
+    "shareOfItsLightOverTheCollar": 0.0,
+    "highestLitPxOverHisPlace": 72
+   },
+   "before": {
+    "middleOverHisPlacePx": 91.37,
+    "middleAcrossFromHisPlacePx": -1.99,
+    "shareOfItsLightOverTheCollar": 0.442,
+    "highestLitPxOverHisPlace": 150
+   }
+  },
+  {
+   "tick": 4770,
+   "pxThatDiffer": 7685,
+   "knightPlacePx": [
+    950,
+    605
+   ],
+   "pxPerL": 89.55469621906616,
+   "collarOverHisPlacePx": 84.61,
+   "cut": [
+    800,
+    405,
+    1100,
+    665
+   ],
+   "after": {
+    "middleOverHisPlacePx": 63.02,
+    "middleAcrossFromHisPlacePx": 10.09,
+    "shareOfItsLightOverTheCollar": 0.021,
+    "highestLitPxOverHisPlace": 93
+   },
+   "before": {
+    "middleOverHisPlacePx": 107.05,
+    "middleAcrossFromHisPlacePx": 4.72,
+    "shareOfItsLightOverTheCollar": 0.7937,
+    "highestLitPxOverHisPlace": 165
+   }
+  },
+  {
+   "tick": 4774,
+   "pxThatDiffer": 6701,
+   "knightPlacePx": [
+    949,
+    604
+   ],
+   "pxPerL": 89.52797071833018,
+   "collarOverHisPlacePx": 84.59,
+   "cut": [
+    799,
+    404,
+    1099,
+    664
+   ],
+   "after": {
+    "middleOverHisPlacePx": 73.17,
+    "middleAcrossFromHisPlacePx": 9.01,
+    "shareOfItsLightOverTheCollar": 0.1607,
+    "highestLitPxOverHisPlace": 99
+   },
+   "before": {
+    "middleOverHisPlacePx": 118.13,
+    "middleAcrossFromHisPlacePx": 3.24,
+    "shareOfItsLightOverTheCollar": 0.9011,
+    "highestLitPxOverHisPlace": 166
+   }
+  },
+  {
+   "tick": 4778,
+   "pxThatDiffer": 3582,
+   "knightPlacePx": [
+    948,
+    604
+   ],
+   "pxPerL": 89.50126116403437,
+   "collarOverHisPlacePx": 84.56,
+   "cut": [
+    798,
+    404,
+    1098,
+    664
+   ],
+   "after": {
+    "middleOverHisPlacePx": 77.65,
+    "middleAcrossFromHisPlacePx": -2.42,
+    "shareOfItsLightOverTheCollar": 0.3582,
+    "highestLitPxOverHisPlace": 71
+   },
+   "before": {
+    "middleOverHisPlacePx": 123.62,
+    "middleAcrossFromHisPlacePx": 7.71,
+    "shareOfItsLightOverTheCollar": 0.9903,
+    "highestLitPxOverHisPlace": 156
+   }
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - A heal on the knight, in the game, before and after, level 1 at tick 4761, 722abd04 and a11058f5 - main 57b00891 - 3134x1449.png",
+  "bytes": 2308374
+ },
+ "faults": "(1) ONE THING READS AS ANOTHER: this heal falls at a kill, and the green glints stand among the blow's own orange sparks and beside the number of the hit; at a glance they may be taken for a part of the blow. For a few ticks a glint lies over his breastplate and his horse's caparison and hides their painting. (2) FLICKER OR POP: three glints are born one after another inside nine ticks and are gone by the twentieth; whether that twinkles or flickers is NOT SEEN, no picture in motion was made. (3) The upper points of a glint whose middle stands under the collar reach over it (the highest lit pixel at tick 4774 stands 99 px over his place, the collar 84.6): a point of light crosses his helm. (4) DOES NOT MATCH THE APPROVED PICTURE: no approved picture holds a heal; the green is my pick. (5) BEFORE, for the record: the yellow-green dots over his plume, the fault of the row."
+}

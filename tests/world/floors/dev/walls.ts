@@ -458,16 +458,17 @@ const wallsDev = {
    * STAND-IN MARKS OF THIS PAGE, for a sheet that must show a mark lapping a wall: the scene is shown a COPY of
    * the state that holds these hazards beside the run's own (the rules' state is not touched; a stand-in hurts
    * nobody: no rule ever reads the copy). Each is a tell of the class `cls`, whole (no clip at the walls), drawn
-   * by the marks' own painter. `false` takes them away. Gives the ids they were laid under.
+   * by the marks' own painter. `clips` (the keeper's row O3094): beside each shape the walls' clip it carries
+   * (types.ts, Hazard.clip) or null; a mark MADE by the page, never the game's. `false` takes them away. Gives the ids they were laid under.
    */
-  marks(lay: { shapes: Hazard['shape'][]; cls: Hazard['class']; share: number } | false): number[] {
+  marks(lay: { shapes: Hazard['shape'][]; cls: Hazard['class']; share: number; clips?: (Hazard['clip'] | null)[] } | false): number[] {
     const st = need().state;
     if (lay === false) { shown = null; scene.tick(st, []); return []; }
     const top = Math.max(0, ...st.hazards.map((h) => h.id), ...st.enemies.map((e) => e.id));
     const now = st.clock.tick;
     const hz = settingNumber('sim_step_hz');
     // A tell a second of the rules' clock long of which the share `share` has run (Hazard.tellAt, H6: the tick its tell began).
-    const hazards: Hazard[] = lay.shapes.map((shape, i) => ({ id: top + 1 + i, ownerId: -1, owner: 'enemies', attack: 'a stand-in of the floors\' dev page', class: lay.cls, phase: 'tell', shape, tellAt: now - Math.round(hz * lay.share), liveAt: now + Math.round(hz * (1 - lay.share)), endAt: now + hz, once: true, own: {} }));
+    const hazards: Hazard[] = lay.shapes.map((shape, i) => ({ id: top + 1 + i, ownerId: -1, owner: 'enemies', attack: 'a stand-in of the floors\' dev page', class: lay.cls, phase: 'tell', shape, tellAt: now - Math.round(hz * lay.share), liveAt: now + Math.round(hz * (1 - lay.share)), endAt: now + hz, once: true, own: {}, ...(lay.clips?.[i] ? { clip: lay.clips[i]! } : {}) }));
     shown = { ...st, hazards: [...st.hazards, ...hazards] } as State;
     scene.tick(shown, []);
     return hazards.map((h) => h.id);

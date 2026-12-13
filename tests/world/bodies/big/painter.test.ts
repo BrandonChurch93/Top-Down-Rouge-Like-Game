@@ -1,6 +1,7 @@
 // The painter of a big painted body: what it lays, in which order, by the item's own words; and its two doors.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { PART as SPRAY_PART } from '../../../../src/world/effects/steel';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
 import { FLAG } from '../../../../src/world/index';
 import { ICE, frozenMark } from '../../../../src/world/bodies/ice';
@@ -218,8 +219,14 @@ describe('the painter of a big painted body', () => {
       paint(item({ state, until: 130, card, flags: FLAG.flash, hitAt: now % 2 ? 0 : undefined }), s.sink);
       expect(s.laid.length, `${state} at ${now}`).toBe(4);
     }
-    for (let now = 0; now < 60; now++) { const s = worded(now); paint(item({ deadAt: 0, flags: FLAG.flash }), s.sink); expect(s.laid.length).toBe(4); }
+    // alive it asks only for frames its part holds
     for (const name of asked) expect(held.has(name), name).toBe(true);
+    for (let now = 0; now < 60; now++) { const s = worded(now); paint(item({ deadAt: 0, flags: FLAG.flash }), s.sink); expect(s.laid.length).toBe(4); }
+    // dead, beside its own: the pieces of the spray its death ends in, which are the effects' part's and are asked
+    // of the book by the effects' own painter (./death-spray.test.ts; this book holds none, so none is laid here)
+    const beside = [...asked].filter((name) => !held.has(name));
+    expect(beside.length).toBeGreaterThan(0);
+    for (const name of beside) expect(name.startsWith(`${SPRAY_PART}/`), name).toBe(true);
     // and every painted key is one a state shows
     const keys = part.frames.map((f) => f.name).filter((n) => !n.startsWith('edge-') && !n.startsWith('flash-'));
     for (const k of keys) expect(asked.has(`${P}/${k}`), k).toBe(true);

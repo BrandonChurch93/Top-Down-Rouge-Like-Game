@@ -158,7 +158,12 @@ describe('an attack, from its tell to its recovery', () => {
     const cry = attackOf(clips, 'warcry')!;
     expect(bigPoseAt(clips, at({ state: 'tell', until: cry.tell.ticks, card: 'warcry' }), 0).frame).toBe('cry-tell-1');
     expect(bigPoseAt(clips, at({ state: 'strike', until: cry.strike.ticks, card: kit.giant.warcry.name }), 0).frame).toBe('cry-strike-1');
-    expect(bigPoseAt(clips, at({ state: 'recovery', until: cry.recovery.ticks, card: 'warcry' }), cry.recovery.ticks - 1).frame).toBe(`cry-recovery-${cry.recovery.starts.length}`);
+    // the Giant Boar Raider names a recovery into his opening (BigClips.openInto; ./into-opening.test.ts): the
+    // recovery's last tick shows the last key laid before the opening, the opening's last tick the recovery's last
+    expect(clips.openInto).toBeDefined();
+    expect(bigPoseAt(clips, at({ state: 'recovery', until: cry.recovery.ticks, card: 'warcry' }), cry.recovery.ticks - 1).frame).toBe(`cry-recovery-${clips.openInto}`);
+    expect(bigPoseAt(clips, at({ state: 'opening', until: times.opening }), times.opening - 1).frame).toBe(`cry-recovery-${cry.recovery.starts.length}`);
+    expect(bigPoseAt({ ...clips, openInto: undefined }, at({ state: 'recovery', until: cry.recovery.ticks, card: 'warcry' }), cry.recovery.ticks - 1).frame).toBe(`cry-recovery-${cry.recovery.starts.length}`);
   });
 
   it('is never replaced by a hit: the key stays the clip\'s own and the hit is the code\'s recoil', () => {
@@ -191,8 +196,9 @@ describe('the states the fight\'s script plays', () => {
 
   it('holds the opening\'s one key, by the state or by the scene\'s flag, and breathes', () => {
     const squash = new Set<number>();
+    // an end far past the ticks asked: the held key alone, none of the keys he shows as the opening closes (BigClips.openInto)
     for (let now = 0; now < times.opening; now++) {
-      const p = bigPoseAt(clips, at({ state: 'opening', until: times.opening }), now);
+      const p = bigPoseAt(clips, at({ state: 'opening', until: 2 * times.opening }), now);
       expect(p.frame).toBe('open-1');
       squash.add(p.squash);
     }

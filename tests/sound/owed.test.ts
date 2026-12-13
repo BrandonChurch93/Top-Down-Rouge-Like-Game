@@ -33,7 +33,9 @@ import { ANY, KEY_JOIN, TRIGGERS, cuesOf, newMemory, pairing, signalsOf } from '
 import { readerOf } from '../../src/sound/match';
 import type { Pair, TriggerName } from '../../src/sound/index';
 import type { SimEvent } from '../../src/sim/index';
+import { BACKDRAFT_BLOOM } from '../../src/sim/boss/bombardier-la2';
 import { crackedStepPlates } from '../../src/sim/boss/breaker-la6';
+import { ACID_BACKWASH } from '../../src/sim/boss/marksman-la3';
 import { CUT_LOOSE } from '../../src/sim/boss/runner-la5';
 import { BUCK_THE_DOWNDRAFT } from '../../src/sim/boss/skylord-la4';
 import { SLAB_SHARD } from '../../src/sim/boss/skylord-la6';
@@ -156,6 +158,14 @@ const BEAT = 'attackBeat';
  * src/sim/boss/runner-la5.ts (B239, the trace-snap of Cut Loose), src/sim/boss/breaker-la6.ts (B251 the hot
  * crack, B252 the shattered plate), src/sim/boss/skylord-la6.ts (B260 the shards fire, B590 the slab breaks,
  * B261 the smoke reaches the Wyrm). To undo: a row's list.
+ *
+ * THE TWO NAMES OF SOUND 51 (the keeper's row O2681). The away rider kept alive on the levels the review does not
+ * sample (tests/sound/deaf.test.ts, SOUND_REST_KEPT_AWAY=1) was the first ride of that file to meet them: Backdraft
+ * Bloom on LA2.5, Acid Backwash on LA3.3 and LA3.6. No ruling names their cues.
+ * PICK (the same reading as the four older names, no other; game-plan/sound/cues.tsv l.405, l.406 and l.442 are the
+ * rows): src/sim/boss/bombardier-la2.ts (B093 the cloud sigh of the last Spore Lob under the Bloom's rim, B094 the
+ * sack's seam at the Bloom earned), src/sim/boss/marksman-la3.ts (B130 the backwash cough at its surfacing).
+ * To undo: a row's list.
  */
 const SIGNATURES: readonly { word: string; cues: readonly string[] }[] = [
   { word: PLATFORM_CREW, cues: ['B236', 'B237'] },
@@ -164,6 +174,8 @@ const SIGNATURES: readonly { word: string; cues: readonly string[] }[] = [
   { word: CUT_LOOSE, cues: ['B239'] },
   { word: crackedStepPlates().name, cues: ['B251', 'B252'] },
   { word: SLAB_SHARD, cues: ['B260', 'B590', 'B261'] },
+  { word: BACKDRAFT_BLOOM, cues: ['B093', 'B094'] },
+  { word: ACID_BACKWASH, cues: ['B130'] },
 ];
 /** The bosses whose rides send a beat of an attack of this name. */
 const sendersOf = (word: string): Boss[] => bosses().filter((boss) => boss.rides.some((ride) => ride.events.some((event) => event.type === BEAT && event.attack === word)));

@@ -6,6 +6,8 @@
 // or a test file that no machine or two machines ran. Here the plan, the run and the bringing together are
 // tested on lists and records written in this file, with a clock and a starter of commands handed in; no ride is
 // played and no test is started. The list of the tests is read once from this tree.
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { STEPS, dealt, gathered, machineAsked, planOf, rideTests, runPlan } from '../../tools/lib/quarters.mjs';
@@ -146,5 +148,33 @@ describe('the runner of the four checks: the machines\' records brought together
     expect(gathered(whole({ 1: (r) => { r.tests.ran.push({ file: FILES[1], status: 'passed' }); } }), tree).faults.join('\n')).toMatch(/two machines ran tests\/a\/2\.test\.ts/);
     expect(gathered(whole({ 1: (r) => { r.tests.ran.push({ file: 'tests/c/9.test.ts', status: 'passed' }); } }), tree).faults.join('\n')).toMatch(/tests\/c\/9\.test\.ts is none of the list/);
     expect(gathered(whole({ 2: (r) => { r.tests.failed = 1; r.tests.ran[0].status = 'failed'; } }), tree).faults.join('\n')).toMatch(/tests\/a\/2\.test\.ts .*failed/);
+  });
+});
+
+// Row O3126 (the keeper's of Dec 11, 2026, 7:16 AM MT; the capture builder's find of 6:51 AM): the list left out
+// tests/ui/hand-pictures-played.test.ts, which plays every stored ride of the folder and names the folder as a
+// path's part of its own, with no slash after it (its l.38: the folder's name alone, quoted, as the last word
+// of a `resolve(...)`). MEASURED on main 567ee9a4 by a scratch read: of 3,157 test files that one alone named a
+// folder of the stored rides so and was not listed.
+// Held here on a tree of this test's own making, so the test stands whatever becomes of that file. The folders'
+// names are put together from halves below: this file reads no stored ride and must not be found by its own
+// words (the test above holds that it is not).
+describe('the runner of the four checks: a test that names a folder of the stored rides as a path\'s part', () => {
+  const [STORED, JUDGED] = [['rep', 'lays'].join(''), ['jud', 'ged'].join('')];
+  it('is found where the folder\'s name stands alone among the parts of a path, and prose about rides finds none', () => {
+    const root = mkdtempSync(join(tmpdir(), 'quarters-ride-tests-'));
+    try {
+      const write = (file: string, text: string): string => { mkdirSync(join(root, 'tests', 'made'), { recursive: true }); writeFileSync(join(root, 'tests', 'made', file), text); return `tests/made/${file}`; };
+      const slash = write('slash.test.ts', `const ride = readFileSync('${STORED}/one.json');\n`);
+      const resolved = write('resolved.test.ts', `const DIR = resolve(process.cwd(), '${STORED}');\n`);
+      const joined = write('joined.test.ts', `const file = join(ROOT, "${JUDGED}", name);\n`);
+      const first = write('first.test.ts', `const dir = join('${STORED}', name);\n`);
+      write('prose.test.ts', `// the ${STORED} of a ride are not read here, nor what is ${JUDGED}\nexpect(word).toBe('${STORED}ed');\nexpect(said).toBe('${JUDGED}');\n`);
+      write('none.test.ts', 'expect([].length).toBe([].length);\n');
+      write('no-test.ts', `const DIR = resolve(process.cwd(), '${STORED}');\n`);
+      expect(rideTests(root)).toEqual([first, joined, resolved, slash].sort());
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });

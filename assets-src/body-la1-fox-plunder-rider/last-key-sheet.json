@@ -1,0 +1,17 @@
+{
+ "what": "The picks of last-key-sheet.py, the sheet that sets the death's last key before and after its loose coins are taken out by the cut. Every line is a PICK of the knight's painter (Dec 10, 2026), of the sheet alone: none is a number of the game.",
+ "before": "82df468d29c5eb2f90a67430aaa122510c4e00a8",
+ "beforeHow": "The sha whose key is the before: the head this change stands on. The script reads its picture by `git show`, so the before is the committed file and no copy.",
+ "set": "death",
+ "sizesFrom": "proof/clips-sheet-death-record.json",
+ "sizesHow": "The px a L of the wide and the upright phone window are read from the record of the death's own sheet (its `windows`, `pxPerL`), which a ride of the game wrote; they are not typed here.",
+ "big": 3,
+ "bigHow": "The wide window's cell once more at this many times its pixels, nearest pixel.",
+ "ground": [74, 96, 62],
+ "groundHow": "A flat green of the sheet. It is NOT land 1's floor: the game's pack holds the old key until the sheets' builder packs again, so the after cannot be drawn by the game on this tree.",
+ "fade": 0.5,
+ "fadeHow": "The last key fades to the fall's end: a third row shows both at this share of their strength, where a coin still hangs.",
+ "marginL": 0.15,
+ "quality": 92,
+ "most": 3000000
+}

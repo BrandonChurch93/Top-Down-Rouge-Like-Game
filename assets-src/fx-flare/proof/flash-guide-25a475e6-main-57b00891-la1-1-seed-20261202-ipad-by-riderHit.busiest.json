@@ -1,0 +1,21 @@
+{
+ "window": "ipad",
+ "replay": "judged/la1-1-none-seed-20261202-ipad.json",
+ "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+ "seed": 20261202,
+ "span": 180,
+ "first": 6728,
+ "events": 1,
+ "eventsOfTheRide": 17,
+ "by": "riderHit",
+ "played": 48554,
+ "rideEnd": {
+  "end": "reached",
+  "tick": 47770,
+  "step": 48554,
+  "hz": 60,
+  "enemies": 0,
+  "pxPerL": 97.66605802069917
+ },
+ "theFilesSteps": 48554
+}

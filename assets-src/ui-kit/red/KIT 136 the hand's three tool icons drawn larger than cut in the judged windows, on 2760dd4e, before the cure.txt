@@ -1,0 +1,169 @@
+KIT 136, RED BEFORE THE CURE. Written 11:15 AM MT, Dec 10, 2026 (clock read). Head 2760dd4e over KIT 135 7eea8a41, main 57b00891.
+
+(1) THE MEASURE, by the game's composer: node pipeline/art/ui_kit.trim.mjs --where kit/icon.reroll.png kit/icon.hold.png kit/icon.banish.png
+    The largest scale each file is drawn at (px of the screen for one px of the file), by kind of window, window and Text size:
+    == kit/icon.reroll.png 357 places
+       film 3840 x 2160 Text 100 1.5692 chest/chest_summary_one_computer
+       film 3840 x 2160 Text 125 1.5692 chest/chest_summary_one_computer_t125
+       film 3840 x 2160 Text 150 1.5692 chest/chest_summary_one_computer_t150
+       judged 1179 x 2556 Text 100 1.2923 chest/chest_summary_one_upright_phone
+       judged 1179 x 2556 Text 125 1.2923 chest/chest_summary_one_upright_phone_t125
+       judged 1179 x 2556 Text 150 1.2923 chest/chest_summary_one_upright_phone_t150
+       judged 1920 x 1080 Text 100 0.7846 chest/chest_summary_one_computer
+       judged 1920 x 1080 Text 125 0.7846 chest/chest_summary_one_computer_t125
+       judged 1920 x 1080 Text 150 0.7846 chest/chest_summary_one_computer_t150
+       judged 2048 x 1536 Text 100 1.2308 chest/chest_summary_one_ipad
+       judged 2048 x 1536 Text 125 1.2308 chest/chest_summary_one_ipad_t125
+       judged 2048 x 1536 Text 150 1.2308 chest/chest_summary_one_ipad_t150
+       judged 2556 x 1179 Text 100 1.2 banish_confirm/banish_carried_not_approved_sideways_phone
+       judged 2556 x 1179 Text 125 1.2 banish_confirm/banish_carried_not_approved_sideways_phone_t125
+       judged 2556 x 1179 Text 150 1.2 banish_confirm/banish_carried_not_approved_sideways_phone_t150
+       stores 1290 x 2796 Text 100 1.414 chest/chest_summary_one_upright_phone
+       stores 1290 x 2796 Text 125 1.414 chest/chest_summary_one_upright_phone_t125
+       stores 1290 x 2796 Text 150 1.414 chest/chest_summary_one_upright_phone_t150
+       stores 2752 x 2064 Text 100 1.6538 chest/chest_summary_one_ipad
+       stores 2752 x 2064 Text 125 1.6538 chest/chest_summary_one_ipad_t125
+       stores 2752 x 2064 Text 150 1.6538 chest/chest_summary_one_ipad_t150
+       places of a judged window over 1: 111 ['banish_confirm', 'chest', 'level_up', 'teach_captions']
+    == kit/icon.hold.png 294 places
+       film 3840 x 2160 Text 100 1.0133 banish_confirm/banish_carried_computer
+       film 3840 x 2160 Text 125 1.0133 banish_confirm/banish_carried_computer_t125
+       film 3840 x 2160 Text 150 1.0133 banish_confirm/banish_carried_computer_t150
+       judged 1179 x 2556 Text 100 1.04 banish_confirm/banish_carried_not_approved_upright_phone
+       judged 1179 x 2556 Text 125 1.04 banish_confirm/banish_carried_not_approved_upright_phone_t125
+       judged 1179 x 2556 Text 150 1.04 banish_confirm/banish_carried_not_approved_upright_phone_t150
+       judged 1920 x 1080 Text 100 0.5067 banish_confirm/banish_carried_computer
+       judged 1920 x 1080 Text 125 0.5067 banish_confirm/banish_carried_computer_t125
+       judged 1920 x 1080 Text 150 0.5067 banish_confirm/banish_carried_computer_t150
+       judged 2048 x 1536 Text 100 0.8533 banish_confirm/banish_carried_ipad
+       judged 2048 x 1536 Text 125 0.8533 banish_confirm/banish_carried_ipad_t125
+       judged 2048 x 1536 Text 150 0.8533 banish_confirm/banish_carried_ipad_t150
+       judged 2556 x 1179 Text 100 1.04 banish_confirm/banish_carried_not_approved_sideways_phone
+       judged 2556 x 1179 Text 125 1.04 banish_confirm/banish_carried_not_approved_sideways_phone_t125
+       judged 2556 x 1179 Text 150 1.04 banish_confirm/banish_carried_not_approved_sideways_phone_t150
+       stores 1290 x 2796 Text 100 1.1379 banish_confirm/banish_carried_not_approved_upright_phone
+       stores 1290 x 2796 Text 125 1.1379 banish_confirm/banish_carried_not_approved_upright_phone_t125
+       stores 1290 x 2796 Text 150 1.1379 banish_confirm/banish_carried_not_approved_upright_phone_t150
+       stores 2752 x 2064 Text 100 1.1467 banish_confirm/banish_carried_ipad
+       stores 2752 x 2064 Text 125 1.1467 banish_confirm/banish_carried_ipad_t125
+       stores 2752 x 2064 Text 150 1.1467 banish_confirm/banish_carried_ipad_t150
+       places of a judged window over 1: 78 ['banish_confirm', 'level_up', 'teach_captions']
+    == kit/icon.banish.png 294 places
+       film 3840 x 2160 Text 100 1.0556 level_up/hand_fallback_only_computer
+       film 3840 x 2160 Text 125 1.0556 level_up/hand_fallback_only_computer_t125
+       film 3840 x 2160 Text 150 1.0556 level_up/hand_fallback_only_computer_t150
+       judged 1179 x 2556 Text 100 1.0833 level_up/hand_fallback_only_upright_phone
+       judged 1179 x 2556 Text 125 1.0833 level_up/hand_fallback_only_upright_phone_t125
+       judged 1179 x 2556 Text 150 1.0833 level_up/hand_fallback_only_upright_phone_t150
+       judged 1920 x 1080 Text 100 0.5278 level_up/hand_fallback_only_computer
+       judged 1920 x 1080 Text 125 0.5278 level_up/hand_fallback_only_computer_t125
+       judged 1920 x 1080 Text 150 0.5278 level_up/hand_fallback_only_computer_t150
+       judged 2048 x 1536 Text 100 0.8889 level_up/hand_fallback_only_ipad
+       judged 2048 x 1536 Text 125 0.8889 level_up/hand_fallback_only_ipad_t125
+       judged 2048 x 1536 Text 150 0.8889 level_up/hand_fallback_only_ipad_t150
+       judged 2556 x 1179 Text 100 1.0833 level_up/hand_fallback_only_sideways_phone
+       judged 2556 x 1179 Text 125 1.0833 level_up/hand_fallback_only_sideways_phone_t125
+       judged 2556 x 1179 Text 150 1.0833 level_up/hand_fallback_only_sideways_phone_t150
+       stores 1290 x 2796 Text 100 1.1853 level_up/hand_fallback_only_upright_phone
+       stores 1290 x 2796 Text 125 1.1853 level_up/hand_fallback_only_upright_phone_t125
+       stores 1290 x 2796 Text 150 1.1853 level_up/hand_fallback_only_upright_phone_t150
+       stores 2752 x 2064 Text 100 1.1944 level_up/hand_fallback_only_ipad
+       stores 2752 x 2064 Text 125 1.1944 level_up/hand_fallback_only_ipad_t125
+       stores 2752 x 2064 Text 150 1.1944 level_up/hand_fallback_only_ipad_t150
+       places of a judged window over 1: 54 ['level_up', 'teach_captions']
+
+(2) THE TEST, written before the cure: npx vitest run tests/world/kit/ui_kit.redrawn.test.ts
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts (12 tests | 4 failed) 1323ms
+   ✓ the five pictures a judged window draws larger than they were cut, painted again (8)
+     ✓ have a plan, written from the measure: the five the lead names and no other, each with its kept take 15ms
+     ✓ the kit builds with no fault, with them and without 0ms
+     ✓ each is asked at its widest judged draw and no wider: every stretch between two cuts holds its draw on whole px, and at most a px more 2ms
+     ✓ each ships at the size the plan asks, the made file byte for byte, made of its take: and the index holds the plan as it stands 3ms
+     ✓ each is the same design by measure: one silhouette and one colouring with the record's, from a take of the record's proportions 0ms
+     ✓ every row of them gives its size and its cuts in the made file's px, each cut where the plan lays it, says what the record's row held, and is a working picture 51ms
+     ✓ a track of them ships the mask of its well read on the made picture, of the made picture's size, and its row gives that mask's bounds 2ms
+     ✓ the kit's own script finds every made picture and mask whole, pixel for pixel, where python3 with Pillow answers 1235ms
+   ❯ the three tools of the hand a judged window draws larger than they were cut, made again larger by code (4)
+     × have a plan, written from the measure, of the record's own picture and of no take 8ms
+     × each ships at the size the plan asks, the made file byte for byte, where the record's file shipped before 2ms
+     × each is the record's own design by measure, canvas on canvas, and as sharp at its size as the record's at its own 1ms
+     × every row of them gives its size in the made file's px, is traced to the record's file alone, keeps its ink, and is a working picture 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the three tools of the hand a judged window draws larger than they were cut, made again larger by code > have a plan, written from the measure, of the record's own picture and of no take
+AssertionError: pipeline/art/ui_kit.trim.mjs names the three: expected undefined to deeply equal [ 'icon.banish', 'icon.hold', …(1) ]
+
+- Expected:
+[
+  "icon.banish",
+  "icon.hold",
+  "icon.reroll",
+]
+
++ Received:
+undefined
+
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts:301:69
+    299|
+    300|   it('have a plan, written from the measure, of the record\'s own pict…
+    301|     expect(ENLARGE, 'pipeline/art/ui_kit.trim.mjs names the three').to…
+       |                                                                     ^
+    302|     for (const name of THREE) {
+    303|       const a = planOf(name);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the three tools of the hand a judged window draws larger than they were cut, made again larger by code > each ships at the size the plan asks, the made file byte for byte, where the record's file shipped before
+AssertionError: icon.banish: a plan and a made picture (run pipeline/art/ui_kit.trim.mjs and assets-src/ui-kit/redrawn/make.py): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts:330:150
+    328|       const file = fileOf(name);
+    329|       const [a, m] = [planOf(name), madeOf(name)];
+    330|       expect(a !== undefined && m !== undefined, `${name}: a plan and …
+       |                                                                                                                                                      ^
+    331|       for (const k of Object.keys(a!) as (keyof Code)[]) if (k !== 'ro…
+    332|       const ships = made.files.get(file);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the three tools of the hand a judged window draws larger than they were cut, made again larger by code > each is the record's own design by measure, canvas on canvas, and as sharp at its size as the record's at its own
+AssertionError: icon.banish: a made picture: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts:347:44
+    345|     for (const name of THREE) {
+    346|       const [a, m] = [planOf(name), madeOf(name)];
+    347|       expect(m, `${name}: a made picture`).toBeDefined();
+       |                                            ^
+    348|       expect(m!.same.shape, `${name}: the px both draw, of the px eith…
+    349|       expect(m!.same.colour, `${name}: a channel's mean difference fro…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the three tools of the hand a judged window draws larger than they were cut, made again larger by code > every row of them gives its size in the made file's px, is traced to the record's file alone, keeps its ink, and is a working picture
+AssertionError: icon.banish: a plan of its file: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.redrawn.test.ts:365:48
+    363|       const icon = name.endsWith(LIGHT) ? name.slice(0, -LIGHT.length)…
+    364|       const a = planOf(icon);
+    365|       expect(a, `${name}: a plan of its file`).toBeDefined();
+       |                                                ^
+    366|       const MOVED = ['size', 'frame', 'redrawn', 'status'];
+    367|       const rest = (r: Part): Record<string, unknown> => Object.fromEn…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 8 passed (12)
+   Start at  18:14:58
+   Duration  9.46s (import 85%, tests 14%, transform 1%)
+

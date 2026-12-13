@@ -1,0 +1,192 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - Giant Iron Juggernaut, the Wall Breaker at play, tell to opening - 3850x1558.jpg",
+ "bytes": 888623,
+ "sha256": "27a0989abc4c2a3bac54c1d3904ecf85f3fba53ce17b6784e459f9539e0745bc",
+ "width": 3850,
+ "height": 1558,
+ "coding": "JPEG, quality 92",
+ "main": "988badfcc1f3260a6bc346f61221a67cef699955, not merged since",
+ "ride": {
+  "file": "out/work/giants/rides/la6-4-all-keeps-seed-20261202-wide.json",
+  "level": "LA6.4",
+  "seed": 20261202,
+  "buildCommit": "1c9a7ead3ae41ec027f99dc12c11401367f17cef",
+  "steps": 15711,
+  "said": "a ride of my own under out/ (not committed), of this branch's rules"
+ },
+ "pack": "out/work/giants/la6/pack",
+ "clip": {
+  "folder": "out/work/giants/play-juggernaut",
+  "frames": 336,
+  "perSecond": 60,
+  "fromStep": 13689,
+  "box": {
+   "w": 640,
+   "h": 420,
+   "left": 320,
+   "above": 290
+  },
+  "interface": false,
+  "calm": {
+   "reduceMotion": false,
+   "flashing": "on"
+  },
+  "phases": [
+   {
+    "frame": 0,
+    "now": "rest ram"
+   },
+   {
+    "frame": 17,
+    "now": "tell wallbreaker"
+   },
+   {
+    "frame": 95,
+    "now": "strike wallbreaker"
+   },
+   {
+    "frame": 137,
+    "now": "slam wallbreaker"
+   },
+   {
+    "frame": 146,
+    "now": "recovery wallbreaker"
+   },
+   {
+    "frame": 218,
+    "now": "opening wallbreaker"
+   }
+  ],
+  "stepsTheRulesStood": 0
+ },
+ "each": 3,
+ "laid": [
+  {
+   "frame": 0,
+   "step": 13690,
+   "rules": "rest ram",
+   "key": "rest-2",
+   "side": 1
+  },
+  {
+   "frame": 8,
+   "step": 13698,
+   "rules": "rest ram",
+   "key": "rest-2",
+   "side": 1
+  },
+  {
+   "frame": 16,
+   "step": 13706,
+   "rules": "rest ram",
+   "key": "rest-1",
+   "side": 1
+  },
+  {
+   "frame": 17,
+   "step": 13707,
+   "rules": "tell wallbreaker",
+   "key": "breaker-tell-1",
+   "side": 1
+  },
+  {
+   "frame": 55,
+   "step": 13745,
+   "rules": "tell wallbreaker",
+   "key": "breaker-tell-3",
+   "side": 1
+  },
+  {
+   "frame": 94,
+   "step": 13784,
+   "rules": "tell wallbreaker",
+   "key": "breaker-tell-4",
+   "side": 1
+  },
+  {
+   "frame": 95,
+   "step": 13785,
+   "rules": "strike wallbreaker",
+   "key": "breaker-strike-1",
+   "side": 1
+  },
+  {
+   "frame": 115,
+   "step": 13805,
+   "rules": "strike wallbreaker",
+   "key": "breaker-strike-1",
+   "side": 1
+  },
+  {
+   "frame": 136,
+   "step": 13826,
+   "rules": "strike wallbreaker",
+   "key": "breaker-strike-1",
+   "side": 1
+  },
+  {
+   "frame": 137,
+   "step": 13827,
+   "rules": "slam wallbreaker",
+   "key": "breaker-strike-2",
+   "side": 1
+  },
+  {
+   "frame": 141,
+   "step": 13831,
+   "rules": "slam wallbreaker",
+   "key": "breaker-strike-2",
+   "side": 1
+  },
+  {
+   "frame": 145,
+   "step": 13835,
+   "rules": "slam wallbreaker",
+   "key": "breaker-strike-2",
+   "side": 1
+  },
+  {
+   "frame": 146,
+   "step": 13836,
+   "rules": "recovery wallbreaker",
+   "key": "breaker-recovery-1",
+   "side": 1
+  },
+  {
+   "frame": 182,
+   "step": 13872,
+   "rules": "recovery wallbreaker",
+   "key": "breaker-recovery-1",
+   "side": 1
+  },
+  {
+   "frame": 217,
+   "step": 13907,
+   "rules": "recovery wallbreaker",
+   "key": "breaker-recovery-1",
+   "side": 1
+  },
+  {
+   "frame": 218,
+   "step": 13908,
+   "rules": "opening wallbreaker",
+   "key": "open-2",
+   "side": 1
+  },
+  {
+   "frame": 276,
+   "step": 13966,
+   "rules": "opening wallbreaker",
+   "key": "open-2",
+   "side": 1
+  },
+  {
+   "frame": 335,
+   "step": 14025,
+   "rules": "opening wallbreaker",
+   "key": "breaker-recovery-3",
+   "side": 1
+  }
+ ],
+ "treeOfTheSheet": "eb40111ea7ae15e901e8c5de5e851c421079f366, 0 uncommitted file(s) of src/ or assets-src/"
+}

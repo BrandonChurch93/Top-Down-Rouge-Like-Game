@@ -290,10 +290,12 @@ describe('the Giant Cut-in', () => {
       expect(inside(shape, at(at(b.pos, aim, long / 2), side, half + NEAR))).toBe(false);
       expect(inside(shape, at(at(b.pos, aim, long / 2), side, -half - NEAR))).toBe(false);
     }
-    // The drawn lane's corner is square; the shape that hurts is rounded inside it.
+    // The drawn lane's corner is square, and the shape it is told by is that rectangle, corner and all
+    // (lane.ts, laneTold: the box in the stand-in's place; the row O779).
     const corner = at(at(b.pos, aim, long - NEAR), side, half - NEAR);
     expect(inside(mark.shape, corner)).toBe(true);
-    expect(inside(h.shape, corner)).toBe(false);
+    expect(inside(h.shape, corner)).toBe(true);
+    expect(h.shape).toEqual(mark.shape);
     // The mark never follows the rider after it appears.
     const locked = structuredClone(h.shape);
     rideTo(f, at(b.pos, aim + Math.PI / 2, d));

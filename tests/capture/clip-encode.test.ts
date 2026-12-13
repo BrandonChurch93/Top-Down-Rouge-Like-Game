@@ -4,12 +4,14 @@
 // report of Dec 6, 2026, 12:11 PM MT). The pictures here are made by the encoder's own test source, so no
 // size of the game is typed; the cases are skipped by name on a machine that has no encoder.
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { at } from '../../tools/lib.mjs';
+import './not-judged.setup';
+import { tooLarge } from '../../tools/keep.mjs';
+import { at, config } from '../../tools/lib.mjs';
 import { pngSize, sha256 } from '../../tools/lib/game-page.mjs';
-import { ENCODER, encoderFound, encoderWords, writeClip } from '../../tools/views.mjs';
+import { CLIP_CAP, ENCODER, capWords, clipCap, encoderFound, encoderWords, fileLimit, keptClipCap, writeClip } from '../../tools/views.mjs';
 
 /** The time one case may take: the encoder is started a few times on pictures of a thumb's size. */
 const CASE_MS = 60_000;
@@ -20,6 +22,14 @@ const has = encoderFound() !== null;
 const SHAPES = [{ name: 'even', width: 64, height: 48 }, { name: 'odd', width: 63, height: 47 }];
 const COUNT = 12;
 const FPS = 6;
+
+/**
+ * The pictures the encoder cannot make small: its test source under noise that is new on every picture, so
+ * that the quality word alone gives a large clip and a limit has something to hold. Test sizes, none of the game.
+ */
+const ROUGH = { name: 'rough', width: 128, height: 96, count: 24 };
+/** The parts of the size the quality word alone gives that a limit is set at: a half and a quarter. */
+const PARTS = [2, 4];
 
 let dir = '';
 const rel = (...parts: string[]): string => relative(at('.'), join(dir, ...parts));
@@ -37,6 +47,11 @@ beforeAll(() => {
     // The encoder numbers its files from 1; the tool's own names begin at 0, so the pictures are read here in their order.
     frames.set(shape.name, readdirSync(folder).sort().map((name) => readFileSync(join(folder, name))));
   }
+  const rough = join(dir, `source-${ROUGH.name}`);
+  mkdirSync(rough);
+  const made = spawnSync(ENCODER.program, ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', `testsrc=size=${ROUGH.width}x${ROUGH.height}:rate=${FPS},noise=alls=100:allf=t+u`, '-frames:v', String(ROUGH.count), join(rough, 'frame-%05d.png')], { encoding: 'utf8' });
+  if (made.status !== 0) throw new Error(`the encoder made no rough test pictures: ${made.stderr}`);
+  frames.set(ROUGH.name, readdirSync(rough).sort().map((name) => readFileSync(join(rough, name))));
 });
 
 afterAll(() => {
@@ -128,6 +143,106 @@ describe('a clip written as its pictures come', () => {
   }, CASE_MS);
 });
 
+// A clip is made to be kept, and no file as large as repo.maxFileMb is kept (tools/keep.mjs). The look
+// sample's clip on the upright phone came to 60,012,201 bytes by the quality word alone (the capture report of
+// Dec 10, 2026): the encoder is held to a rate reckoned from the limit, and what is too large all the same is refused.
+describe('a clip held under a limit', () => {
+  const seconds = ROUGH.count / FPS;
+  const rough = (): Buffer[] => frames.get(ROUGH.name) as Buffer[];
+  const bytesOf = (name: string): number => statSync(join(dir, name)).size;
+
+  it.skipIf(!has)('stays under a limit of a half and of a quarter of what the quality word alone gives, with every picture in it', async () => {
+    const pictures = rough();
+    expect(pictures).toHaveLength(ROUGH.count);
+    const free = await writeClip({ count: ROUGH.count, fps: FPS, file: rel('free.mp4'), framesDir: null, picture: async (k: number) => pictures[k] });
+    const alone = bytesOf('free.mp4');
+    for (const part of PARTS) {
+      const limit = Math.floor(alone / part);
+      const cap = clipCap(limit, seconds);
+      const held = await writeClip({ count: ROUGH.count, fps: FPS, file: rel(`held-${part}.mp4`), framesDir: null, picture: async (k: number) => pictures[k], under: cap });
+      expect(bytesOf(`held-${part}.mp4`), `a limit of ${limit} bytes, 1 of ${part} of ${alone}`).toBeLessThan(limit);
+      expect(held).toEqual(free);
+    }
+  }, CASE_MS);
+
+  it.skipIf(!has)('shows the pictures of before, picture for picture, where the limit lies far above it', async () => {
+    // The file itself differs (the encoder writes its own words into it); what a player sees does not.
+    const shown = (name: string): string => {
+      const read = spawnSync(ENCODER.program, ['-loglevel', 'error', '-i', join(dir, name), '-f', 'md5', '-'], { encoding: 'utf8' });
+      expect(read.status, read.stderr).toBe(0);
+      return read.stdout.trim();
+    };
+    for (const from of [SHAPES[0].name, ROUGH.name]) {
+      const pictures = frames.get(from) as Buffer[];
+      await writeClip({ count: pictures.length, fps: FPS, file: rel(`${from}-free.mp4`), framesDir: null, picture: async (k: number) => pictures[k] });
+      const cap = keptClipCap(pictures.length / FPS);
+      expect(bytesOf(`${from}-free.mp4`)).toBeLessThan(cap.bytes);
+      await writeClip({ count: pictures.length, fps: FPS, file: rel(`${from}-held.mp4`), framesDir: null, picture: async (k: number) => pictures[k], under: cap });
+      expect(shown(`${from}-held.mp4`), from).toBe(shown(`${from}-free.mp4`));
+      expect(shown(`${from}-held.mp4`)).toMatch(/^MD5=[0-9a-f]+$/);
+    }
+  }, CASE_MS);
+
+  it.skipIf(!has)('refuses by name a clip that is as large as its limit all the same, and leaves no file', async () => {
+    const pictures = rough();
+    await writeClip({ count: ROUGH.count, fps: FPS, file: rel('free-again.mp4'), framesDir: null, picture: async (k: number) => pictures[k] });
+    const rate = clipCap(Math.floor(bytesOf('free-again.mp4') / PARTS[0]), seconds);
+    // The rate of a limit the encoder can hold, and a limit of one byte: no clip lies under it.
+    const none = { ...rate, bytes: 1 };
+    const file = rel('too-large.mp4');
+    await expect(writeClip({ count: ROUGH.count, fps: FPS, file, framesDir: null, picture: async (k: number) => pictures[k], under: none }))
+      .rejects.toThrow(new RegExp(`as large as its limit of ${none.bytes} bytes or larger.*${none.bitsASecond} bits a second.*not written`));
+    expect(existsSync(at(file))).toBe(false);
+  }, CASE_MS);
+
+  it('reckons the rate so that the ride\'s seconds and the buffer\'s together spend its share of the limit and no bit more', () => {
+    const limit = fileLimit(config().repo.maxFileMb);
+    for (const s of [seconds, COUNT / FPS, ROUGH.count]) {
+      const cap = clipCap(limit, s);
+      const most = CLIP_CAP.share * limit * 8;
+      expect(cap.bytes).toBe(limit);
+      expect(Number.isInteger(cap.bitsASecond) && Number.isInteger(cap.bufferBits)).toBe(true);
+      expect(cap.bitsASecond * (s + CLIP_CAP.bufferSeconds)).toBeLessThanOrEqual(most);
+      expect((cap.bitsASecond + 1) * (s + CLIP_CAP.bufferSeconds)).toBeGreaterThan(most);
+      expect(cap.bufferBits).toBe(Math.floor(cap.bitsASecond * CLIP_CAP.bufferSeconds));
+      expect(clipCap(limit, s + s).bitsASecond).toBeLessThan(cap.bitsASecond);
+    }
+    expect(CLIP_CAP.share).toBeGreaterThan(0);
+    expect(CLIP_CAP.share).toBeLessThan(1);
+    expect(CLIP_CAP.bufferSeconds).toBeGreaterThan(0);
+    expect(() => clipCap(limit, 0)).toThrow(/length is above 0/);
+    expect(() => clipCap(0, seconds)).toThrow(/limit is a size above 0/);
+    expect(() => clipCap(1, limit)).toThrow(/cannot be held under 1 bytes/);
+  });
+
+  it('takes its limit from the config, at the very byte from which the keeping refuses a file', () => {
+    const { maxFileMb } = config().repo;
+    const limit = fileLimit(maxFileMb);
+    expect(tooLarge(limit, maxFileMb)).toBe(true);
+    expect(tooLarge(limit - 1, maxFileMb)).toBe(false);
+    expect(keptClipCap(seconds)).toEqual(clipCap(limit, seconds));
+    expect(() => fileLimit(0)).toThrow(/repo\.maxFileMb/);
+  });
+
+  it('is given to every clip the tool writes, and said in the clip\'s line', () => {
+    // Each place of tools/views.mjs that writes a clip of the game hands writeClip its cap.
+    const source = readFileSync(at('tools/views.mjs'), 'utf8');
+    const calls = source.split('\n').filter((line) => /await writeClip\(/.test(line));
+    expect(calls.length).toBeGreaterThan(0);
+    for (const line of calls) expect(line, line.trim()).toMatch(/under: cap\b/);
+    const cap = keptClipCap(seconds);
+    const said = capWords({ capBitsASecond: cap.bitsASecond, capBytes: cap.bytes });
+    expect(said).toContain(`${cap.bitsASecond} bits a second`);
+    expect(said).toContain(`${cap.bytes} bytes of repo.maxFileMb`);
+    expect(capWords({})).toBe('');
+    for (const tool of ['tools/views.mjs', 'tools/view.mjs']) {
+      const lines = readFileSync(at(tool), 'utf8').split('\n').filter((line) => line.includes('console.log(') && line.includes('heldWords('));
+      expect(lines.length, tool).toBeGreaterThan(0);
+      for (const line of lines) expect(line.includes('capWords(r)'), tool).toBe(true);
+    }
+  });
+});
+
 describe('the encoder\'s words', () => {
   it('differ between a folder and the door by where the pictures come from alone', () => {
     const fromFolder = encoderWords({ folder: 'a/b' }, FPS, 'a/clip.mp4');
@@ -144,5 +259,19 @@ describe('the encoder\'s words', () => {
       expect(words[words.indexOf('-crf') + 1]).toBe(ENCODER.quality);
     }
     expect(() => encoderWords({}, FPS, 'a/clip.mp4')).toThrow(/a folder or the door/);
+  });
+
+  it('name the cap\'s rate and buffer where a cap is given, and are the words of before where none is', () => {
+    const cap = clipCap(fileLimit(config().repo.maxFileMb), COUNT / FPS);
+    const free = encoderWords({ door: true }, FPS, 'a/clip.mp4');
+    const held = encoderWords({ door: true }, FPS, 'a/clip.mp4', cap);
+    expect(encoderWords({ door: true }, FPS, 'a/clip.mp4', null)).toEqual(free);
+    for (const word of [CLIP_CAP.rate, CLIP_CAP.buffer]) expect(free).not.toContain(word);
+    expect(held[held.indexOf(CLIP_CAP.rate) + 1]).toBe(String(cap.bitsASecond));
+    expect(held[held.indexOf(CLIP_CAP.buffer) + 1]).toBe(String(cap.bufferBits));
+    // The quality word stays: the cap rules only where the pictures are dear.
+    expect(held[held.indexOf('-crf') + 1]).toBe(ENCODER.quality);
+    const without = held.filter((_, k) => ![CLIP_CAP.rate, CLIP_CAP.buffer].includes(held[k]) && ![CLIP_CAP.rate, CLIP_CAP.buffer].includes(held[k - 1]));
+    expect(without).toEqual(free);
   });
 });

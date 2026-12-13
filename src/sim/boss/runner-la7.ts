@@ -39,7 +39,7 @@ import type { BossFight, Ctx, Enemy, Json, State, Tick, Vec } from '../contract/
 import { sayBeat, sayMoment } from './beats';
 import { dist, laySignOwn, namedOrNull, signOwn, unitOf } from './role';
 import type { Signature } from './role';
-import { runnerOwn } from './runner';
+import { orderOf, runnerOwn } from './runner';
 import type { RunnerSeams } from './runner';
 
 /** The key of fight.own this signature keeps its state under. */
@@ -110,13 +110,17 @@ export function pinTheShadow(): Signature<RunnerSeams> {
        * PICK (l.194 and l.196 name no fate of a stretch when the loop is broken off: a Rise again, or the
        * escape time running out): the shadow snaps back at once (the role is then in no rest of the Pin
        * Flick's place, and in no opening of a pin). No pin is earned on the way to the gate.
+       * "One stretch a loop" (l.194): the stretch is owed by the Pin Flick of its OWN place in the loop
+       * alone. The plain Pin Flick the role plays in the place of an attack with no way out
+       * (ENEMIES-bosses.md l.144) is under way by the same word and owes none: its place in the loop's
+       * order (runner.ts, `orderOf`) is another attack's.
        */
       tick(state, ctx, fight) {
         const own = shadowOwn(fight);
         const role = runnerOwn(fight);
         const tick = state.clock.tick;
         if (namedOrNull(ctx.data, 'horsethief.shadow_head_L') === null) return;
-        if (role.attack === 'flick') own.owed = role.step;
+        if (role.attack === 'flick' && orderOf(role)[role.step] === role.attack) own.owed = role.step;
         const s = own.stretch;
         if (!s) return;
         if (own.pinned && role.phase === 'opening') s.until = role.until;

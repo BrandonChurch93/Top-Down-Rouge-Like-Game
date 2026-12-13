@@ -167,8 +167,8 @@ export interface StandardBody {
   readonly lies: boolean;
   /** The ticks it takes to tip over, and to be heaved up again. */
   readonly fall: number;
-  /** Its boss's death, in ticks: the hitstop; from its end, the tick it begins to tilt and the tick it is down; the whole fall and fade. */
-  readonly death: { readonly hitstop: number; readonly tiltFrom: number; readonly down: number; readonly fall: number };
+  /** Its boss's death, in ticks: the hitstop; from its end, the tick it begins to tilt and the tick it is down; the whole fall and fade; the tick of the fall it begins to pale with him (./big.ts, deathShares). */
+  readonly death: { readonly hitstop: number; readonly tiltFrom: number; readonly down: number; readonly fall: number; readonly fadeFrom: number };
   /** How strong it is drawn `u` ticks into its boss's fall: as he is (./big.ts, deathStrength). */
   readonly strengthAt: (u: number) => number;
 }
@@ -223,7 +223,7 @@ export function standardBody(part: PartName, boss: PartName = WARCHIEF_PART): St
     stronger: further !== undefined,
     lies: (keys.clips[LIE] ?? 0) > 0,
     fall: ticksOf(settingNumber('boss_flinch_s')),
-    death: { hitstop: times.deathHitstop, tiltFrom: n > 2 ? stand : 0, down: (n - 1) * stand, fall: times.deathFall },
+    death: { hitstop: times.deathHitstop, tiltFrom: n > 2 ? stand : 0, down: (n - 1) * stand, fall: times.deathFall, fadeFrom: deathShares(dying)[1] },
     strengthAt: (u) => deathStrength(dying, u),
   };
 }

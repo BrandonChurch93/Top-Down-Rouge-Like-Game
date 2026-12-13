@@ -79,6 +79,25 @@ const isStake = (b: SeenBarrier): b is Stake => (b.shape as { kind?: string }).k
 /** A capsule's spine, and its whole length from end to end. */
 const spine = (c: Capsule): number => Math.hypot(c.x1 - c.x0, c.y1 - c.y0);
 const whole = (c: Capsule): number => spine(c) + TWICE * c.r;
+/** The contract's box (types.ts, BoxShape): its middle, its half length as a vector along its way, its half width. */
+type Box = { kind: 'box'; x: number; y: number; hx: number; hy: number; w: number };
+type Told = SeenHazard & { shape: Capsule | Box };
+/** A lunge's lane is told by a capsule or by the contract's box, its card's rectangle: by no other shape. */
+const isTold = (h: SeenHazard): h is Told => isLane(h) || (h.shape as { kind?: string }).kind === 'box';
+/**
+ * A told lane by its own length and width, and its two ends on its middle line: a capsule's lie a radius
+ * beyond its spine, a box's are the middles of its two short sides.
+ */
+interface Run { long: number; wide: number; from: { x: number; y: number }; end: { x: number; y: number } }
+function runOf(s: Capsule | Box): Run {
+  if (s.kind === 'box') {
+    return { long: TWICE * Math.hypot(s.hx, s.hy), wide: TWICE * s.w, from: { x: s.x - s.hx, y: s.y - s.hy }, end: { x: s.x + s.hx, y: s.y + s.hy } };
+  }
+  const long = spine(s);
+  const ux = long > NONE ? (s.x1 - s.x0) / long : NONE;
+  const uy = long > NONE ? (s.y1 - s.y0) / long : NONE;
+  return { long: whole(s), wide: TWICE * s.r, from: { x: s.x0 - ux * s.r, y: s.y0 - uy * s.r }, end: { x: s.x1 + ux * s.r, y: s.y1 + uy * s.r } };
+}
 /** The marks in the order they were laid, in sets: a mark opens a new set when it is laid more than `apart` ticks after the one before it. */
 function sets<T extends { tick: number }>(marks: readonly T[], apart: number): T[][] {
   const out: T[][] = [];
@@ -124,8 +143,8 @@ describe('the plan against the kiter\'s ride of the first level: the Giant Pack 
     const giant = bodyOfFight(fight!);
     const marks = seen.hazards.filter((h) => h.makerBody === giant && h.attack === p.name);
     expect(marks.length, `the giant drew its ${p.name} on this ride`).toBeGreaterThan(NONE);
-    expect(marks.every(isLane), 'every lane is told by a capsule').toBe(true);
-    const lanes = marks.filter(isLane);
+    expect(marks.every(isTold), 'every lane is told by a lane\'s shape, a capsule or the card\'s box').toBe(true);
+    const lanes = marks.filter(isTold);
     const strike = Math.max(ONE, ticksOf(p.strikeS ?? NONE));
     const apart = strike + ticksOf(p.crouchS);
     const chains = sets(lanes, apart);
@@ -136,24 +155,25 @@ describe('the plan against the kiter\'s ride of the first level: the Giant Pack 
       expect(chain.length, `the chain begun on tick ${chain[NONE]!.tick}: its lanes`).toBeLessThanOrEqual(p.lanes);
       if (chain.length === p.lanes) wholeChains += ONE;
       chain.forEach((lane, k) => {
-        const c = lane.shape;
-        const full = Math.abs(whole(c) - p.longL) <= EPS;
-        expect(whole(c), `the lane laid on tick ${lane.tick}: its length`).toBeLessThanOrEqual(p.longL + EPS);
-        expect(TWICE * c.r, `the lane laid on tick ${lane.tick}: its width`).toBeLessThanOrEqual(p.wideL + EPS);
+        const c = runOf(lane.shape);
+        const full = Math.abs(c.long - p.longL) <= EPS;
+        expect(c.long, `the lane laid on tick ${lane.tick}: its length`).toBeLessThanOrEqual(p.longL + EPS);
+        expect(c.wide, `the lane laid on tick ${lane.tick}: its width`).toBeLessThanOrEqual(p.wideL + EPS);
         expect(lane.endAt - lane.liveAt, `the lane laid on tick ${lane.tick}: the ticks of its lunge`).toBeLessThanOrEqual(strike);
         if (full) {
           wholeLanes += ONE;
-          expect(Math.abs(TWICE * c.r - p.wideL), `the whole lane laid on tick ${lane.tick}: its width against the card's`).toBeLessThanOrEqual(EPS);
+          expect(Math.abs(c.wide - p.wideL), `the whole lane laid on tick ${lane.tick}: its width against the card's`).toBeLessThanOrEqual(EPS);
           expect(lane.endAt - lane.liveAt, `the whole lane laid on tick ${lane.tick}: the ticks of its lunge`).toBe(strike);
         }
         const before = chain[k - ONE];
         if (before === undefined) return;
         expect(lane.tick - before.tick, `the lane laid on tick ${lane.tick}: ticks after the lane before it`).toBe(apart);
-        const b = before.shape;
-        if (!full || Math.abs(whole(b) - p.longL) > EPS) return;
-        // The end of the whole lane before it, and the start of this one: each a radius beyond its spine.
-        const end = { x: b.x1 + ((b.x1 - b.x0) / spine(b)) * b.r, y: b.y1 + ((b.y1 - b.y0) / spine(b)) * b.r };
-        const from = { x: c.x0 - ((c.x1 - c.x0) / spine(c)) * c.r, y: c.y0 - ((c.y1 - c.y0) / spine(c)) * c.r };
+        const b = runOf(before.shape);
+        if (!full || Math.abs(b.long - p.longL) > EPS) return;
+        // The end of the whole lane before it, and the start of this one (runOf: a capsule's a radius beyond
+        // its spine, a box's the middle of its short side).
+        const end = b.end;
+        const from = c.from;
         expect(Math.hypot(from.x - end.x, from.y - end.y), `the whole lane laid on tick ${lane.tick}: its start from the end of the lane before it`).toBeLessThanOrEqual(EPS);
         joined += ONE;
       });

@@ -17,6 +17,9 @@
 //              tick and holds each tick's still, and writes the last one held when the fight ends (the knight is
 //              steered once a call of the ride, so this ride may end some ticks off T: the still is the tick before
 //              ITS OWN end, or none is written)
+//   --gate     after the standing wall the knight waits until the rules open a gate (a Runner's time ran out):
+//              stills named <window>-<subject>-<at>-gate+<ticks since it opened> and ...-gone+<ticks since the
+//              fight's end>; --follow: once a gate is open the knight rides at a place just inside it
 //   --bare     the same ride with the wall's painter switched off by the page (the sheet's script reads the wall
 //              back as what differs)
 //   --probe    no still: the ride alone, a line whenever the ring's state changes
@@ -55,8 +58,10 @@ const SUBJECTS = { boss: { level: 3 }, runner: { level: 6 } };
  * take, the ticks between two lines of the probe, WHICH SHARES OF THE RISE ARE DRAWN and how many ticks after
  * its end the standing wall is drawn.
  */
-const WAY = { awayL: 1.6, angle: Math.PI / 2, insideL: typeof a.inside === 'string' ? Number(a.inside) : 3.2, untilS: a.death ? 1200 : 400, lineTicks: 600, shares: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1], after: [30, 90],
+const WAY = { awayL: 1.6, angle: Math.PI / 2, insideL: typeof a.inside === 'string' ? Number(a.inside) : 3.2, untilS: a.death || a.gate ? 1200 : 400, lineTicks: 600, shares: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1], after: [30, 90],
   // --death: the knight then rides at the boss until the fight ends (`fightTicks` at a time, tick by tick once the boss holds under `nearShare` of his health); a still every `breakEvery` ticks of the band's fade, and `breakAfter` ticks after its end.
+  // --gate: a still every `gateFar` ticks from the tick a gate opens, every `gateEvery` while the Runner is within `gateNearL` of the gate's point, `goneAfter` ticks after the fight's end, `gateMost` stills at most; --follow: the knight then rides at a place `gateInsideL` inside the open gate.
+  gateFar: 30, gateEvery: typeof a.every === 'string' ? Number(a.every) : 4, gateNearL: 3, gateLastL: 0.8, gateInsideL: typeof a.gateInside === 'string' ? Number(a.gateInside) : 3.2, goneAfter: [1, 12, 30], gateMost: 40,
   fightTicks: 20, nearShare: 0.04, breakEvery: typeof a.every === 'string' ? Number(a.every) : 3, breakAfter: [1, 30] };
 
 function pack(extra) {
@@ -130,13 +135,63 @@ try {
         const url = await page.evaluate(() => window.blockDev.png(1));
         const counts = await page.evaluate(() => window.blockDev.show(1));
         const file = `${OUT}/${name}-${subject}-${where}-rise+${since}.png`;
-        if (!a.probe) writeFileSync(at(file), pngBytes(url));
-        facts.push({ file, since, share: since / r.riseTicks, ring: r, view, counts, fight: f, ...more });
+        // --gate: of the rise only the standing wall is kept (the rise has its own sheets; the disk is short).
+        const kept = !a.probe && (!a.gate || since === Math.max(...wanted));
+        if (kept) writeFileSync(at(file), pngBytes(url));
+        if (kept || !a.gate) facts.push({ file, since, share: since / r.riseTicks, ring: r, view, counts, fight: f, ...more });
         console.log(`ring game still: ${name}-${subject}-${where}-rise+${since}  pictures ${counts.pictures}, stand-ins ${counts.standIns.length}, px/L ${view.pxPerL.toFixed(3)}, shake ${counts.shake.x.toFixed(4)}, ${counts.shake.y.toFixed(4)}, ${counts.shake.roll.toFixed(5)}`);
       }
       if (r.locked && since >= Math.max(...wanted)) break;
       const q = await ride(1, toOf(r));
       if (q.end !== 'ticks') break;
+    }
+    // THE GATE THAT UNBARS (--gate; game-plan/ENEMIES-bosses.md l.542: when a Runner's time runs out "The gate
+    // farthest from the knight unbars ... and the Runner rides for it"): after the standing wall the knight waits
+    // at his place, tick by tick, until the rules say a gate is open; with --follow he then rides at a place just
+    // inside that gate, so that a window too low to hold the whole ring holds the gate. A still at the tick a gate
+    // first reads open, one every `gateFar` ticks on the way, one every `gateEvery` ticks while the Runner's body
+    // is within `gateNearL` of the gate's point, EVERY tick while it is within `gateLastL` of it (the last ticks
+    // before it is gone), and some after the fight's end; `gateMost` stills at most.
+    // Stills named <window>-<subject>-<at>-gate+<ticks since the gate opened> and ...-gone+<ticks since the end>.
+    if (a.gate && r !== null) {
+      let openAt = -1, endAt = -1, gate = null, ring = r, n = 0;
+      const took = new Set();
+      const still = async (name2, extra, f) => {
+        if (took.has(name2) || n >= WAY.gateMost) return;
+        took.add(name2); n++;
+        const view = await page.evaluate(() => window.blockDev.viewNow());
+        const url = await page.evaluate(() => window.blockDev.png(1));
+        const counts = await page.evaluate(() => window.blockDev.show(1));
+        const file = `${OUT}/${name}-${subject}-${where}-${name2}.png`;
+        if (!a.probe) writeFileSync(at(file), pngBytes(url));
+        facts.push({ file, ...extra, ring, gate, openAt, view, counts, fight: f, ...more, follow: Boolean(a.follow) });
+        console.log(`ring game still: ${name}-${subject}-${where}-${name2}  ${JSON.stringify(extra)}  pictures ${counts.pictures}, stand-ins ${counts.standIns.length}, px/L ${view.pxPerL.toFixed(3)}, view ${view.x.toFixed(2)}, ${view.y.toFixed(2)} ${view.w.toFixed(2)} x ${view.h.toFixed(2)}, shake ${counts.shake.x.toFixed(4)}, ${counts.shake.y.toFixed(4)}, ${counts.shake.roll.toFixed(5)}`);
+      };
+      for (;;) {
+        r = await ringNow();
+        const f = await fight();
+        if (r !== null) ring = r;
+        const open = r === null ? null : r.gates.find((g) => g.open) ?? null;
+        if (openAt < 0 && open !== null) { openAt = f.tick; gate = open; console.log(`ring game still: a gate reads open at tick ${openAt}: ${line(r, f)}; the Runner ${f.lord ? `${f.lord.x.toFixed(2)}, ${f.lord.y.toFixed(2)}` : 'has no body'}`); }
+        if (endAt < 0 && (r === null || r.stage === 'dead' || f.lord === null)) { endAt = f.tick; console.log(`ring game still: the fight ended at tick ${endAt} (the Runner ${f.ended.at(-1) ?? 'UNKNOWN'}, the rules' own list)${openAt < 0 ? '; NO GATE EVER READ OPEN' : `, ${endAt - openAt} ticks after the gate opened`}`); }
+        if (openAt >= 0 && endAt < 0) {
+          const since = f.tick - openAt;
+          const gx = ring.x + Math.cos(gate.dir) * ring.r, gy = ring.y + Math.sin(gate.dir) * ring.r;
+          const farL = f.lord ? Math.hypot(f.lord.x - gx, f.lord.y - gy) : null;
+          const near = farL !== null && farL <= WAY.gateNearL;
+          if (since === 0 || since % WAY.gateFar === 0 || (near && since % WAY.gateEvery === 0) || (farL !== null && farL <= WAY.gateLastL)) await still(`gate+${since}`, { opened: since, runnerFromGateL: farL }, f);
+        }
+        if (endAt >= 0) {
+          const since = f.tick - endAt;
+          if (WAY.goneAfter.includes(since)) await still(`gone+${since}`, { gone: since, endAt, how: f.ended.at(-1) ?? null }, f);
+          if (since >= Math.max(...WAY.goneAfter)) break;
+        }
+        const to = gate !== null && a.follow ? { x: Math.cos(gate.dir) * (ring.r - WAY.gateInsideL), y: Math.sin(gate.dir) * (ring.r - WAY.gateInsideL) } : toOf(ring);
+        const q = await ride(1, to);
+        if (q.end !== 'ticks') { console.log(`ring game still: the ride ended (${q.end}) at tick ${f.tick}`); break; }
+        if (a.probe && f.tick % WAY.lineTicks === 0) console.log(`ring game still: ${line(r, f)}; the Runner ${f.lord ? `${f.lord.x.toFixed(2)}, ${f.lord.y.toFixed(2)} hp ${f.lord.hp}/${f.lord.maxHp}` : 'has no body'}`);
+      }
+      if (openAt < 0) console.log('ring game still: NO GATE READ OPEN in this ride');
     }
     // THE FIGHT'S END (--death): the knight rides at the boss until the rules hold no fight; at a boss killed the
     // scene breaks the wall over the band's fade. A still at the tick of the end and every `breakEvery` after.

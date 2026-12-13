@@ -11,13 +11,14 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { pageRowOf } from '../../../src/world/bodies/dev/rows.mjs';
 
 type Calls = { draws: number; indices: number; frost: number };
 type Time = { pictures: number; median: number; ninetyFifth: number; worst: number };
 type Share = { median: number; ninetyFifth: number };
 type Figures = Record<'tint' | 'all' | 'shape', { luminance: number; blueLessRed: number }>;
 type Case = {
-  window: string; ride: string; step: number; into: number; freeze: string; inView: number; held: { all: number; inView: number; bakedInView: number };
+  window: string; capRow: string; ride: string; step: number; into: number; freeze: string; inView: number; held: { all: number; inView: number; bakedInView: number };
   drawCalls: Record<'game' | 'built' | 'tint' | 'all' | 'shape', Calls>;
   timeMs: Record<'game' | 'built' | 'tint' | 'all' | 'shape', Time> & Record<'builtOverTint' | 'allOverTint' | 'shapeOverTint', Share>;
   builtNotTintPx?: number; bodies?: Record<'palest' | 'darkest', { part: string; touchedPx: number; pairsLeastPx: number; figures: Figures }>; sheet?: string;
@@ -52,7 +53,13 @@ const NOT_HAD: readonly string[] = [];
 /** The folder of the rides that are this measure's own (no judged view, no ride of the gate): the record holds each by its sum. */
 const OWN_RIDES = 'src/world/bodies/dev/rides';
 const STAND_IN = 'cap';
-const ALL = [...REAL, STAND_IN];
+/**
+ * THE STAND-IN AT EACH WINDOW'S CAP (the keeper's row O1216; work/manager/BUILD-53.md point 6 (d): "And MEASURED: the
+ * frame's time with a whole pack frozen at each window's cap"): a stand-in a window, each on the judged ride of land 1's
+ * first level in that window's own shape, every living body of its fullest view shown frozen. `cap` is the computer's.
+ */
+const CAPS: Record<string, string> = { cap: 'wide', capIpad: 'ipad', capPhoneUpright: 'phoneUpright', capPhoneSideways: 'phoneSideways' };
+const ALL = [...REAL, ...Object.keys(CAPS)];
 
 describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED (assets-src/body-ice/proof/phial-measures.json)', () => {
   it('the measure is of this ice and this painter: nothing it stands on has changed since (else: ice-phial.mjs and phial-proof.py again)', () => {
@@ -79,6 +86,24 @@ describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED
     // fuller than either real Freeze: every body in view held
     expect(cap.held.inView).toBe(cap.inView);
     for (const name of REAL) expect(cap.held.bakedInView).toBeGreaterThan(M.cases[name]!.held.bakedInView);
+  });
+
+  it('THE FRAME\'S TIME WITH A WHOLE PACK FROZEN IS MEASURED AT EACH WINDOW\'S CAP (O1216): a stand-in a window, in that window, of its own cap row, every body in view held, fuller than the rules\' own Freeze of that window, each way timed', () => {
+    expect(Object.values(CAPS).sort()).toEqual(['ipad', 'phoneSideways', 'phoneUpright', 'wide']);
+    for (const [name, window] of Object.entries(CAPS)) {
+      const c = M.cases[name];
+      expect(c === undefined ? `${name}: not measured` : `${name}: ${c.window}, ${c.capRow}`).toBe(`${name}: ${window}, ${pageRowOf(window)}`);
+      if (c === undefined) continue;
+      expect(c.freeze.startsWith('A STAND-IN OF THE PAGE'), name).toBe(true);
+      expect(c.held.inView, name).toBe(c.inView);
+      expect(c.held.inView, name).toBeGreaterThan(0);
+      for (const real of REAL) if (M.cases[real]!.window === window) expect(c.held.inView, `${name} beside ${real}`).toBeGreaterThan(M.cases[real]!.held.inView);
+      for (const way of ['built', 'tint', 'all', 'shape'] as const) {
+        expect(c.timeMs[way].pictures, `${name} ${way}`).toBe(M.picturesTimed);
+        expect(c.timeMs[way].median, `${name} ${way}`).toBeGreaterThan(0);
+        expect(c.timeMs[way].ninetyFifth, `${name} ${way}`).toBeGreaterThanOrEqual(c.timeMs[way].median);
+      }
+    }
   });
 
   it('THE SIDEWAYS PHONE\'S FREEZE IS OF THE MEASURE\'S OWN RIDE, a file of the bodies\' own folder that the record holds by its sum: a ride made anew is red here until it is measured again', () => {

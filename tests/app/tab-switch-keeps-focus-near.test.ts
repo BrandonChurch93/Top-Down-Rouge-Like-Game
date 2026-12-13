@@ -22,9 +22,10 @@
 // stands on the tab of the group it opened (l.314, "the active tab") or on a control of the list shown, never
 // on the tab of another group. Which tab is open is known by the count of the presses taken (l.297: the tab
 // beside the one shown; tests/app/tabs-played.test.ts holds the switch).
-// NOT HELD HERE: where the focus stood on a tab at the press, it stays on that tab (the PICK written in
-// src/app/inputs/intents.ts for the Store's tabs: "the focus stays where it is, the press being on no control
-// in focus"); the ring drawn on the page.
+// NOT HELD HERE: where the focus stood on a tab at the press (TURNED Dec 11, 2026: the pick that it stays on
+// that tab gave way to the lead's rulings fr7zw and fr7zy (a), the row O3165: it stands on the plate of the tab
+// now open, and so does a focus whose row left with its list; tests/app/tab-change-focus-on-open-tab.test.ts
+// holds it); the ring drawn on the page.
 //
 // No group and no setting is typed here: the tabs and the rows are those the composed file bears. What is
 // typed is the keyboard's own name of a key (W3C UI Events, KeyboardEvent.code).

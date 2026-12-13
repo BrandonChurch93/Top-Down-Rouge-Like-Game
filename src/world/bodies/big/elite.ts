@@ -25,6 +25,7 @@ import { SHADOW_FRAME, eliteLines, mixRgb, veteranBit } from '../regular';
 import { boxOf } from './painter';
 import { hitPulseRgb } from './plan';
 import { layShape } from './shape';
+import { leanOf, wayOf } from './way';
 
 /** The three clips of one card of an elite, with the card's times in ticks as the rules count them. */
 export interface EliteAttack {
@@ -64,6 +65,8 @@ export interface EliteMoment {
   readonly since?: number | undefined;
   readonly hitAt?: number | undefined;
   readonly speed?: number | undefined;
+  /** The way he moves this tick (the item's `moveAngle`: ./way.ts). Absent: he stands, or the caller says none. His walk leans by it. */
+  readonly way?: number | undefined;
   readonly deadAt?: number | undefined;
   /**
    * The rules hold him (the item's bit of a stun: a Freeze, game-plan/GAME-PLAN-systems.md l.175, "it cannot move
@@ -79,7 +82,7 @@ export function eliteMomentOf(item: WorldItem): EliteMoment {
     state: typeof more.state === 'string' ? more.state : undefined,
     until: typeof more.until === 'number' ? more.until : undefined,
     card: typeof more.card === 'string' || typeof more.card === 'number' ? more.card : undefined,
-    since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt,
+    since: item.since, hitAt: item.hitAt, speed: item.speed, way: wayOf(item), deadAt: item.deadAt,
     // as a regular's (src/world/bodies/regular.ts, frozenOf): the bit of a stun, and never of a dead body
     held: item.deadAt === undefined && (item.flags & FLAG.stunned) !== 0,
   };
@@ -199,9 +202,10 @@ function alive(clips: EliteClips, at: EliteMoment, asked: number): Bare {
     const c = clips.idle, t = phased(now, at.id, c.ticks), key = keyAt(c, t);
     return { frame: `idle-${key + 1}`, clip: 'idle', key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 };
   }
-  // the walk: two bobs to a stride of two steps, leaning where he goes
+  // the walk: two bobs to a stride of two steps, leaning where he goes: up or down the screen by the share of
+  // his way that goes there, upright on a level way and where he says no way (./way.ts)
   const c = clips.move, t = phased(now, at.id, c.ticks), key = keyAt(c, t);
-  return { frame: `move-${key + 1}`, clip: 'move', key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 };
+  return { frame: `move-${key + 1}`, clip: 'move', key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE * leanOf(at.way), alpha: 1 };
 }
 
 /**
@@ -214,6 +218,14 @@ function rimIn(clips: EliteClips, at: EliteMoment, now: number): number {
   if (at.since === undefined || n < 2) return 1;
   const t = now - at.since, from = c.starts[n - 2]!, to = c.starts[n - 1]!;
   return t < 0 || t >= to ? 1 : t <= from ? 0 : easeOut((t - from) / (to - from));
+}
+
+/**
+ * The ticks from an elite's death to the tick he begins to pale: the first tick of his last death key (elitePoseAt:
+ * through that key the rim goes dark and the body goes with it). At that tick he is still laid whole.
+ */
+export function eliteDeathFadeFrom(clips: Pick<EliteClips, 'death'>): number {
+  return clips.death.starts[clips.death.starts.length - 1]!;
 }
 
 /** The pose of an elite at the moment `now` (ticks of the rules, with the share between two ticks). */

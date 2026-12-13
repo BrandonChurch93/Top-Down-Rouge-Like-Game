@@ -23,9 +23,9 @@ import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
 import type { BigMoment, BigPose } from './big';
-import { STRONGER_PICTURE, bigMomentOf, bigPoseAt, holds } from './big';
+import { STRONGER_PICTURE, bigMomentOf, bigPoseAt, blowMoment, holds } from './big';
 import type { BigBody } from './painter';
-import { boxOf } from './painter';
+import { boxOf, deathSprayOf } from './painter';
 import { hitPulseRgb } from './plan';
 import { layShape } from './shape';
 import layersJson from './layers.json';
@@ -224,7 +224,8 @@ export function shoulderOf(l: Layers, key: string): readonly [number, number] {
 export function layeredPoseAt(body: LayeredBody, at: BigMoment, now: number): BigPose {
   const asked = body.momentOf ? body.momentOf(at) : at;
   if (asked.deadAt !== undefined && now - asked.deadAt < body.clips.times.deathHitstop) {
-    const alive = { ...asked, deadAt: undefined };
+    // by the word its living item last said where the dead item says one (./big.ts, blowMoment)
+    const alive = blowMoment(asked);
     return body.ownPose?.(alive, asked.deadAt) ?? bigPoseAt(body.clips, alive, asked.deadAt);
   }
   if (asked.deadAt === undefined) {
@@ -242,6 +243,7 @@ export function layeredPoseAt(body: LayeredBody, at: BigMoment, now: number): Bi
  */
 export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned)): WorldPainter {
   const look = edgeAndShadow(), tint = reducedHitTint(), pulse = hitPulseRgb(), margin = aimMarginRad(), l = body.layers;
+  const spray = deathSprayOf(body, frames);
   const own = (item: WorldItem, sink: WorldSink): void => {
     const at = moment(item), now = sink.now ?? 0;
     const pose = layeredPoseAt(body, at, now);
@@ -295,6 +297,8 @@ export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (it
       const shown = hit === 'white' || (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks));
       if (shown) for (const p of lays) layShape(sink, frames, body.part, p.name, p.f, (g) => [g.wL * scale * item.facing, g.hL * scale * p.tall], p.x, p.y, p.rot, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
     }
+    // the spray its death ends in, over the body, as bigPainter lays it (./painter.ts, deathSprayOf): about the body's own key
+    if (spray) spray(item, sink, pose, f, scale, tall);
     // A stunned body tells the box of the key it stands in (ice.ts, noteBody), as bigPainter does: the body's own key.
     if ((item.flags & FLAG.stunned) !== 0) {
       const [cx, cy, w, h] = boxOf(f, item, scale, tall);

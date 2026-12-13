@@ -6,23 +6,28 @@ import { planTable, strings } from '../../../src/data/index';
 import rules from '../../../src/data/ui/rules.json';
 import { kids, named } from '../../../src/ui/bind';
 import type { BindContext } from '../../../src/ui/bind';
-import { BIND, BUILT, CONTROL, DEVICES, RESET, bind, capFor, deviceOn, heard, keysOn, press, promptsOn, rowsOn, screens, slotControl, viewOf, viewOn } from '../../../src/ui/binders/remap_keys';
+import { BIND, BUILT, CONTROL, DEVICES, FIXED, RESET, bind, capFor, deviceOn, heard, keysOn, press, promptsOn, rowsOn, screens, slotControl, viewOf, viewOn } from '../../../src/ui/binders/remap_keys';
 import type { Keys, RemapView } from '../../../src/ui/binders/remap_keys';
+import { layClear } from '../../../src/ui/binders/g2/prompt-clear';
 import { BINDERS } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
-import { carried, g2Patience, laid as built, pressable, sayings, unanswered, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
+import { carried, g2Patience, laid as built, pressable, ruled, sayings, unanswered, uncontrolled as bare, G2_READS_FILES_MS } from './g2-kit';
 import type { Carried } from './g2-kit';
+import { fixedOn, unfixed } from './remap-fixed';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 /** The planning's files as carried; the files the build composed of the view on the two phones (not approved), read where they are laid, carried or not. */
 const PLANNED = carried('remap_keys').filter((c) => !c.moment.endsWith(BUILT));
-const OURS = built('remap_keys');
+/** Of the build's files, the twins of the planning's moments. The build's moments by what is attached (the keyboard's list with the two tabs, a controller's list alone) stand in four families and are held by ./remap-tabs.test.ts. */
+const OURS = built('remap_keys').filter((c) => PLANNED.some((p) => `${p.moment}${BUILT}` === c.moment));
 const [KEYBOARD, CONTROLLER] = DEVICES;
+/** A bound tree without the binder's controls and without the switch it lays on a fixed binding's slot (./remap-fixed). */
+const uncontrolled = (elements: LayoutElement[]): LayoutElement[] => unfixed(bare(elements));
 function suite(title: string, FILES: Carried[]): void {
 const sibling = (of: Carried) => (moment: string): LayoutFile | null => FILES.find((c) => c.moment === moment && c.family === of.family && c.size === of.size)?.file ?? null;
 /** A file bound as the road binds it: a copy of its elements, the view given, its siblings at hand. */
@@ -31,6 +36,12 @@ function shown(of: Carried, view?: RemapView, alone = false): LayoutElement[] {
   bind(elements, { screen: screens[0], state: null, ui: freshRunUi(), file: { ...of.file, elements }, ...(alone ? {} : { sibling: sibling(of) }), ...(view ? { view } : {}) } as BindContext);
   return elements;
 }
+/**
+ * A file as composed, its prompt set clear of the head dimmed under it and kept in its family's design box
+ * (src/ui/binders/g2/prompt-clear.ts, held by tests/ui/binders/prompt-over-head.test.ts; row O1750 (a)): a
+ * list with no prompt is the file itself.
+ */
+const composedOf = (c: Carried): LayoutElement[] => { const elements = structuredClone(c.file.elements); layClear(elements, c.file); return ruled(elements); };
 const PROMPT = 'capture prompt';
 const HEAD = 'capture prompt head word';
 const LEGEND = 'key legend';
@@ -62,10 +73,10 @@ describe(title, () => {
     }
   });
 
-  it('with no view, a file stays as composed, and every slot of every row is a control of its own', () => {
+  it('with no view, a file stays as composed but for its prompt set clear of the dimmed head, and every slot of every row is a control of its own', () => {
     for (const c of FILES) {
       const elements = shown(c);
-      expect(uncontrolled(elements), c.name).toEqual(c.file.elements);
+      expect(uncontrolled(elements), c.name).toEqual(composedOf(c));
       const ids = rowsOn(elements).flatMap((r) => r.slots.map((s) => s.control));
       expect(ids.length, c.name).toBeGreaterThan([].length);
       expect(new Set(ids).size, c.name).toBe(ids.length);
@@ -75,21 +86,41 @@ describe(title, () => {
     }
   });
 
+  it('a slot that shows a fixed binding is switched off and opens no prompt, on every list; every other slot is as composed; the keyboard\'s list at rest shows one, the controller\'s none', () => {
+    for (const c of FILES) {
+      const view = viewOn(c.file.elements);
+      for (const elements of [shown(c), shown(c, view)]) {
+        for (const { action, slots } of rowsOn(elements)) slots.forEach((slot, i) => {
+          const was = rowsOn(c.file.elements).find((r) => r.action === action)!.slots[i]!;
+          expect(slot.off === true, `${c.name} ${action} ${i}`).toBe(fixedOn(elements, action, i) || was.off === true);
+          if (fixedOn(elements, action, i)) expect(press({ ...view, listening: null }, slotControl(action, i)), `${c.name} ${action} ${i}`).toBeNull();
+        });
+        const live = pressable(c.file, elements);
+        for (const { action, slots } of rowsOn(elements)) slots.forEach((_, i) => { if (fixedOn(elements, action, i)) expect(live, `${c.name} ${action} ${i}`).not.toContain(slotControl(action, i)); });
+      }
+    }
+    for (const c of FILES.filter((x) => atRest(x) && x === baseOf(x))) {
+      const fixed = rowsOn(c.file.elements).flatMap((r) => r.slots.filter((_, i) => fixedOn(c.file.elements, r.action, i)));
+      expect(fixed.length, c.name).toBe(FIXED[deviceOn(c.file.elements)].length);
+    }
+    expect(FILES.some((c) => deviceOn(c.file.elements) === KEYBOARD && atRest(c)), 'a keyboard\'s list at rest').toBe(true);
+  });
+
   it('the view read off a file, laid on that file, gives the file; laid on the device\'s list at rest, gives its words, its caps and its prompt', () => {
     for (const c of FILES) {
       const view = viewOn(c.file.elements);
-      expect(uncontrolled(shown(c, view)), c.name).toEqual(c.file.elements);
+      expect(uncontrolled(shown(c, view)), c.name).toEqual(composedOf(c));
       const base = baseOf(c);
       expect(base, c.name).toBeDefined();
       const laid = uncontrolled(shown(base, view));
       // The legend of the keys stands where a keyboard is at hand, which the iPad's list at rest does not suppose and its fixture of caps does: the app's to show, not laid here.
       const legend = (els: LayoutElement[]): LayoutElement[] => (named(laid, LEGEND) === null || named(c.file.elements, LEGEND) === null ? els.filter((el) => el.name !== LEGEND) : els);
-      expect(sayings(legend(laid)), `${c.name} on ${base.name}`).toEqual(sayings(legend(c.file.elements)));
+      expect(sayings(legend(laid)), `${c.name} on ${base.name}`).toEqual(sayings(legend(ruled(c.file.elements))));
       // The caps, box and all.
       expect(slotsOf(laid), `${c.name} on ${base.name}`).toEqual(slotsOf(c.file.elements));
       // The prompt and what lies over the list, box and all.
       const over = (els: LayoutElement[]): LayoutElement[] => els.slice(els.findIndex((el) => el.name === PROMPT)).filter(() => named(els, PROMPT) !== null);
-      expect(over(laid), `${c.name} on ${base.name}`).toEqual(over(c.file.elements));
+      expect(over(laid), `${c.name} on ${base.name}`).toEqual(over(composedOf(c)));
     }
   });
 
@@ -99,7 +130,7 @@ describe(title, () => {
         const want = viewOn(o.file.elements);
         if (want.device === deviceOn(c.file.elements) && want.prompts === promptsOn(c.file.elements)) continue;
         const laid = uncontrolled(shown(c, want));
-        expect(laid, `${c.name} as ${o.name}`).toEqual(o.file.elements);
+        expect(laid, `${c.name} as ${o.name}`).toEqual(ruled(o.file.elements));
         // With no sibling at hand nothing is known of the other list: the file stays.
         expect(uncontrolled(shown(c, want, true)).length, c.name).toBe(c.file.elements.length);
       }
@@ -115,6 +146,8 @@ describe(title, () => {
       for (const { action, slots } of rowsOn(c.file.elements)) {
         slots.forEach((_, i) => {
           const step = press(rest, slotControl(action, i));
+          // A fixed binding is no slot: it opens no prompt (its own test above).
+          if (fixedOn(c.file.elements, action, i)) { expect(step, `${c.name} ${action}`).toBeNull(); return; }
           expect(step?.kind, `${c.name} ${action}`).toBe('stay');
           const view = step!.view;
           expect(view.listening, action).toEqual({ action, slot: i });
@@ -136,7 +169,7 @@ describe(title, () => {
           for (const out of [CONTROL.cancel, CONTROL.back]) {
             const closed = press(view, out);
             expect(closed, out).toEqual({ kind: 'stay', view: { ...view, listening: null } });
-            expect(uncontrolled(shown(c, closed!.view)), `${c.name} ${action}`).toEqual(c.file.elements);
+            expect(uncontrolled(shown(c, closed!.view)), `${c.name} ${action}`).toEqual(ruled(c.file.elements));
           }
         });
       }
@@ -154,7 +187,7 @@ describe(title, () => {
       const base = baseOf(c);
       const rest = viewOn(base.file.elements);
       const step = press(rest, slotControl(view.listening!.action, view.listening!.slot));
-      expect(sayings(uncontrolled(shown(base, step!.view))), c.name).toEqual(sayings(c.file.elements));
+      expect(sayings(uncontrolled(shown(base, step!.view))), c.name).toEqual(sayings(ruled(c.file.elements)));
     }
   });
 
@@ -166,6 +199,7 @@ describe(title, () => {
       expect(heard(rest, all[0]!), c.name).toBeNull();
       for (const [action, held] of Object.entries(keys)) {
         held.forEach((own, i) => {
+          if (fixedOn(c.file.elements, action, i)) return;
           const view = press(rest, slotControl(action, i))!.view;
           for (const key of all) {
             const step = heard(view, key);
@@ -199,7 +233,7 @@ describe(title, () => {
         expect(cap.box![0]! >= [].length && cap.box![0]! + cap.box![2]! <= slot.box![2]!, `${c.name} ${cap.name}`).toBe(true);
       }
       // The same view laid again changes nothing; the keys set back give the file.
-      expect(uncontrolled(shown(c, rest)), c.name).toEqual(c.file.elements);
+      expect(uncontrolled(shown(c, rest)), c.name).toEqual(ruled(c.file.elements));
     }
   });
 
@@ -238,7 +272,7 @@ describe(title, () => {
       expect(was.swapped, c.name).toEqual([]);
       const now = viewOf({ [after.device]: after.keys[after.device]! }, was);
       expect([...now.swapped].sort(), c.name).toEqual([...after.swapped].sort());
-      expect(sayings(uncontrolled(shown(base, now))), c.name).toEqual(sayings(c.file.elements));
+      expect(sayings(uncontrolled(shown(base, now))), c.name).toEqual(sayings(ruled(c.file.elements)));
       // The same bindings again keep the marks; a press takes them off; one action changed, or many, marks none.
       expect(viewOf({ [after.device]: after.keys[after.device]! }, now).swapped, c.name).toEqual(now.swapped);
       const action = now.swapped[0]!;

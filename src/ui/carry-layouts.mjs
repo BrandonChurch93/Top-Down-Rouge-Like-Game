@@ -9,7 +9,11 @@
 // Where the planning's source holds a file of a name `build` gives, the planning's is carried and the file is
 // not named not approved: a file the planning lays takes its place with no line changed, and a moment the
 // planning approves under its own name moves by one line, from `build` to `screens`. A moment of `screens` is
-// read from the planning's source alone.
+// read from the planning's source alone, but for a moment CARRY.json pairs under `inPlace` (the keeper's row
+// O2659; src/ui/carry-screen.mjs, inPlace and placedOf): in the windows for which the build's source holds a
+// file of the build's moment, the copy under the planning's name is that file's bytes, never filled, and
+// MANIFEST.json names it `notApproved: true` and `inPlaceOf`: the build's file. Every other window is the
+// planning's. No file of the planning is written.
 // The sources are read from the working tree where they are checked out and from the commit on hand where
 // they are not (a sparse clone). --to <folder> lays the copies and MANIFEST.json under <folder>/layouts/ and
 // not under src/ui/. The carry reads its two sources and writes only its own copies and its manifest.
@@ -28,7 +32,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BUILD, BUILT, NOT_APPROVED, PLANNING, SOURCE, fromOf, laidUnder, momentOf, sourceOf } from './carry-screen.mjs';
+import { BUILD, BUILT, NOT_APPROVED, PLANNING, SOURCE, fromOf, inPlaceFaults, laidUnder, momentOf, placedOf, sourceOf } from './carry-screen.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
@@ -147,6 +151,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     return sources.get(screen);
   };
   const wanted = new Set(buildNames());
+  const wrong = Object.keys(carry.inPlace ?? {}).filter((screen) => screen in carry.screens).flatMap((screen) => inPlaceFaults(screen, of(screen).planning.names, of(screen).build.names));
+  if (wrong.length > 0) { console.error(`carry-layouts: ${wrong.join('; ')}`); process.exit(1); }
   const files = {};
   const missing = [];
   const differ = [];
@@ -160,9 +166,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     // A moment of `screens` is read from the planning's source alone; a moment of `build` from the planning's where it holds the name.
     const from = fromOf(file, planning.names, wanted.has(name) ? build.names : []);
     if (from === null) { missing.push(name); continue; }
-    const own = from === BUILT;
+    // A file of the build's that stands in place of this name (CARRY.json's `inPlace`), or null.
+    const placed = from === PLANNING ? placedOf(screen, file, build.names) : null;
+    const own = from === BUILT || placed !== null;
     if (wanted.has(name) && from === PLANNING && build.names.includes(file)) both.push(name);
-    const read = (own ? build : planning).read(file);
+    const read = placed !== null ? build.read(placed) : (own ? build : planning).read(file);
     // A copy of the planning's is its source with the fills of its moment laid; a file of the build's own is never filled.
     const buf = own ? read : filled(name, read);
     const to = join(under, 'layouts', name);
@@ -174,7 +182,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     }
     bytes += buf.length;
     if (own) built += 1;
-    files[name] = own ? { sha256: sum(buf), bytes: buf.length, notApproved: true } : buf === read ? { sha256: sum(buf), bytes: buf.length } : { sha256: sum(buf), bytes: buf.length, filled: true };
+    files[name] = placed !== null ? { sha256: sum(buf), bytes: buf.length, notApproved: true, inPlaceOf: placed } : own ? { sha256: sum(buf), bytes: buf.length, notApproved: true } : buf === read ? { sha256: sum(buf), bytes: buf.length } : { sha256: sum(buf), bytes: buf.length, filled: true };
   }
   if (!check) writeFileSync(join(under, 'layouts', 'MANIFEST.json'), `${JSON.stringify({ source: SOURCE, build: BUILD, missing, files }, null, 1)}\n`);
   if (both.length > 0) console.error(`carry-layouts: both sources hold ${both.length} names; the planning's are carried: ${both.join(', ')}`);

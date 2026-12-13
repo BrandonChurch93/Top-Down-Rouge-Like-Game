@@ -11,9 +11,6 @@ export const SWEEP_ROLE = 'Swarmer (event)';
 /** The card of the event. */
 export const SWEEP_CARD = 'Crow Sweep, Carrion Crow-Swarm event only';
 
-/** The count words of the plan's sentences, each at the place of its count. */
-export const COUNT_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'] as const;
-
 function card(data: SimData): SimData['tables']['enemyCards'][number] {
   const found = data.tables.enemyCards.find((c) => c.heading === SWEEP_CARD);
   if (!found) throw new Error(`The data holds no card "${SWEEP_CARD}"`);
@@ -43,17 +40,19 @@ export function sweepBody(data: SimData, level: LevelData): { name: string; id: 
   throw new Error(`The catalogue holds no body "${body.name}" of ${level.landCode}`);
 }
 
+/** The setting of the sweep's limit a wave block, by its name in the data (src/data/settings.json). */
+const SWEEP_LIMIT = 'crow_sweep_limit_per_block';
+
 /**
- * `crow_sweep_limit_per_block` (ENEMIES-behaviours.md l.114, "One sweep per wave block"): the setting where
- * the data holds it, and until then (DATA2) the count word of the card's own sentence.
+ * `crow_sweep_limit_per_block` (ENEMIES-behaviours.md l.114, "One sweep per wave block"): the setting of the
+ * ride's data, and nothing else. The data holds it now, so the count word of the card's own sentence is read
+ * no more (the map's row O2542; tests/sim/director/reads-by-name.test.ts): with no setting the hand stops and
+ * names it.
  */
 export function sweepLimitPerBlock(data: SimData): number {
-  const setting = (data.tables.settings as Record<string, { value: unknown } | undefined>)['crow_sweep_limit_per_block'];
-  if (setting && typeof setting.value === 'number') return setting.value;
-  const word = /(\w+) sweep per wave block/.exec(card(data).fields['When']?.raw ?? '')?.[1];
-  const count = COUNT_WORDS.findIndex((w) => w === word?.toLowerCase());
-  if (count < 0) throw new Error(`The card "${SWEEP_CARD}" names no limit of sweeps a wave block`);
-  return count;
+  const setting = (data.tables.settings as Record<string, { value: unknown } | undefined>)[SWEEP_LIMIT];
+  if (!setting || typeof setting.value !== 'number') throw new Error(`The data holds no number for the setting "${SWEEP_LIMIT}"`);
+  return setting.value;
 }
 
 /** The lane's width in L (l.117, the Strike's first length), the width the flock forms in. */

@@ -35,7 +35,7 @@ export const BARRIER_GONE_TICKS = CLEARED_SHOW_TICKS;
 export const BARRIER_SINK_TICKS: number = PIKE_SINK_TICKS;
 
 /** How a barrier went (DrawItem.state on its last listing). */
-export const BARRIER_END = { shattered: 'shattered', spent: 'spent' } as const;
+export const BARRIER_END = { shattered: 'shattered', spent: 'spent', sunk: 'sunk' } as const;
 export type BarrierEnd = (typeof BARRIER_END)[keyof typeof BARRIER_END];
 
 /**
@@ -43,7 +43,11 @@ export type BarrierEnd = (typeof BARRIER_END)[keyof typeof BARRIER_END];
  * yes of Dec 5, 2026, 11:11 AM MT, on the scene's ask). Where the tick's events tell how a barrier went:
  *  - 'shattered' is shattered and 'spent' is spent, whenever it went: the scene's reading of the two ticks
  *    (GoneBarriers, below) is not asked;
- *  - 'lowered' (its owner took it off and said no word): the switch below.
+ *  - 'lowered' (its owner took it off and said no word): the switch below;
+ *  - R181's two words (the lead's ruling ct84 of Dec 10, 2026; src/contracts/world.ts, WorldItem, (C) GONE,
+ *    R181; BARRIER_ENDS of src/sim/contract/types.ts): 'sunk' is the state sunk whenever it went, and a row
+ *    told so sinks where it stood (sinks, below); 'moved' is NO END: the owner raises the thing again in
+ *    that tick under a new id, and no gone item is kept (tick, below). To undo: their three lines.
  * PICK (src/contracts/world.ts, WorldItem.brokenAt: "with `how` told, 'shattered' sinks and 'lowered' is drawn
  * as spent"; but no owner of the rules says 'shattered' yet: every field.lower of src/sim is called with no
  * word, the lords' pike rows (src/sim/boss/lords/frame.ts) and the Gargoyle's crash (src/sim/boss/skylord.ts)
@@ -51,6 +55,9 @@ export type BarrierEnd = (typeof BARRIER_END)[keyof typeof BARRIER_END];
  * and the lead's ruling of Dec 5, 2026, 9:29 AM MT, (4), would be undone): while this is false a barrier
  * told 'lowered' is read as ended before its time (shattered: a row sinks) and, for a Skylord's block, by
  * its fight's word. To undo, the day the owners say their words: true, one line.
+ * R181 (src/contracts/world.ts: "told 'lowered' it says 'spent'" once the scene reads the two words): the
+ * switch HOLDS TODAY'S PICTURE of a lowered row until the lords' rows say 'sunk' (the lead's sc71 of Dec 11,
+ * 2026, 12:24 PM MT: a working pick; sinkProps of src/sim/boss/lords/frame.ts says 'lowered' today).
  * WHENEVER IT WENT: the field tells 'spent' of a barrier it takes off at its until, so one told 'lowered'
  * was taken off by its owner, also where that falls on the very tick of its until. MEASURED by the lords
  * builder on the real loop (Dec 5, 2026, 9:35 PM MT, his tests/sim/boss/lords/pikes-end-tick.test.ts, not
@@ -84,9 +91,17 @@ export interface GoneBarrier {
   solid: Barrier;
 }
 
-/** True for a barrier that is gone and sinks where it stood: a row (a spine) that was ended before its time. */
+/**
+ * True for a barrier that is gone and sinks where it stood: a row (a spine) told 'sunk' (R181), or one the
+ * scene itself reads as ended before its time (no word of the end, or 'lowered' while LOWERED_IS_SPENT is
+ * false). A row TOLD 'shattered' lies flat as every other barrier (src/contracts/world.ts, R181: "told
+ * 'shattered' 'shattered', as every other barrier").
+ * PICK (no caller of the rules says 'shattered' of a row today): the told break of a row lies flat from
+ * this cure on, where it sank before. To undo: the last clause without `!b.told`.
+ */
 export function sinks(b: GoneBarrier): boolean {
-  return b.state === BARRIER_END.shattered && (b.hx !== 0 || b.hy !== 0);
+  if (b.hx === 0 && b.hy === 0) return false;
+  return b.state === BARRIER_END.sunk || (b.state === BARRIER_END.shattered && !b.told);
 }
 
 /** The ticks a barrier that is gone stays listed from the tick it went. */
@@ -184,16 +199,20 @@ export class GoneBarriers {
         let stands = false;
         if (barriers !== undefined) for (const b of barriers) if (b.id === id) { stands = true; break; }
         if (stands) continue;
+        // The end's own word where the tick's events say it.
+        const how = this.ended.get(id);
+        // Told 'moved' nothing ended (R181): its owner raised it again in this tick under a new id, which
+        // the list below takes as a barrier that came. No gone item.
+        if (how === 'moved') continue;
         const long = was.hx !== 0 || was.hy !== 0;
         const solid: Barrier = { id, class: 'barrier', shape: long ? { kind: 'capsule', x: was.x, y: was.y, hx: was.hx, hy: was.hy, r: was.r } : { kind: 'circle', x: was.x, y: was.y, r: was.r }, until: now, owner: was.owner };
         if (was.what !== undefined) solid.what = was.what;
-        // The end's own word where the tick's events say it (LOWERED_IS_SPENT, above); else the two ticks.
-        const how = this.ended.get(id);
-        const told = how === 'shattered' || how === 'spent' || (how === 'lowered' && LOWERED_IS_SPENT);
+        // The word stands (LOWERED_IS_SPENT, above); else the two ticks.
+        const told = how === 'shattered' || how === 'spent' || how === 'sunk' || (how === 'lowered' && LOWERED_IS_SPENT);
         // Told 'lowered' its owner took it off: it ended before its time WHENEVER it went, also on the very
         // tick of its until, where the two ticks alone would say spent (a Pike Wall's rows at every plain end).
         const early = how === 'lowered' || now < was.until;
-        const state: BarrierEnd = told ? (how === 'shattered' ? BARRIER_END.shattered : BARRIER_END.spent) : early ? BARRIER_END.shattered : BARRIER_END.spent;
+        const state: BarrierEnd = told ? (how === 'shattered' ? BARRIER_END.shattered : how === 'sunk' ? BARRIER_END.sunk : BARRIER_END.spent) : early ? BARRIER_END.shattered : BARRIER_END.spent;
         this.gone.push({ id, at: now, x: was.x, y: was.y, r: was.r, hx: was.hx, hy: was.hy, state, told, what: was.what, solid });
       }
     }

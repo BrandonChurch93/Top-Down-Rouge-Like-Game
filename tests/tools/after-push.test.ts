@@ -8,7 +8,8 @@
 import { execFile } from 'node:child_process';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { AFTER_PUSH, closingOf, foldersOf, leftRides, linesOf, proofOf, proofRides } from '../../tools/after-push.mjs';
+import { AFTER_PUSH, closingOf, foldersOf, leftRides, linesOf, proofOf, proofRides, saidOf } from '../../tools/after-push.mjs';
+import { verdictOf } from '../../tools/pre-push.mjs';
 
 /**
  * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own
@@ -176,6 +177,32 @@ describe('the step after a push: the tests the quick check leaves', () => {
     expect(closingOf([], null, { ok: true })).toEqual({ ok: true, last: 'GREEN: the tests the quick check leaves passed' });
     expect(closingOf([], null, { ok: false })).toEqual({ ok: false, last: 'RED: the tests the quick check leaves red' });
     expect(closingOf(folders, null, { ok: true }).last).toBe('GREEN: the 2 folders the round moved passed, and the tests the quick check leaves');
+  });
+});
+
+// Dec 10, 2026, 4:49 PM MT: the bodies builder's ride of tests/world/bodies against 025a1813 ended green and
+// the step said one test more passed than the runner's own print did: the print said one "expected fail"
+// (an `it.fails` of his, row O2764), which the report by name calls passed. The lead's yes by mail of 4:58 PM
+// MT: "the verdicts line names the expected fails apart from the passed". The folder, file and titles below
+// are written here; no ride is read.
+describe('the step after a push: a test that failed as marked', () => {
+  const test = (title: string) => ({ ancestorTitles: ['the tops'], title, status: 'passed' });
+  const report = { testResults: [{ name: join(ROOT, 'tests/world/bodies/tops.test.ts'), status: 'passed', message: '', assertionResults: [test('stand'), test('WANTED: every part')] }] };
+  const ridden = (asMarked?: { file: string; titles: string[] }[] | null) =>
+    saidOf({ folder: 'tests/world/bodies', seconds: 9, verdict: verdictOf({ folder: 'tests/world/bodies/', code: 0, report, root: ROOT, onDisk: ['tests/world/bodies/tops.test.ts'], asMarked }) });
+
+  it('says a folder\'s ride with the test failed as marked counted apart from the passed and named, under the folder\'s own name', () => {
+    const lines = ridden([{ file: 'tests/world/bodies/tops.test.ts', titles: ['the tops', 'WANTED: every part'] }]);
+    expect(lines[0]).toBe('nice npx vitest run tests/world/bodies/: exit code 0; 1 file (1 passed, 0 failed); 2 tests: 1 passed, 1 failed as marked (it.fails), 0 failed, 0 skipped, 0 todo');
+    expect(lines).toContain('tests/world/bodies: 1 test failed as marked (it.fails), counted apart from the passed: tests/world/bodies/tops.test.ts > the tops > WANTED: every part');
+    expect(lines.at(-1)).toBe('tests/world/bodies: rode 9 s; passed');
+  });
+
+  it('says the ride as it always did where none failed as marked, and that they were not read apart where the list was not read', () => {
+    expect(ridden([])[0]).toBe('nice npx vitest run tests/world/bodies/: exit code 0; 1 file (1 passed, 0 failed); 2 tests: 2 passed, 0 failed, 0 skipped, 0 todo');
+    expect(ridden([]).some((l) => l.includes('as marked'))).toBe(false);
+    expect(ridden([])).toEqual(ridden());
+    expect(ridden(null)).toContain('tests/world/bodies: the tests that failed as marked (it.fails) were NOT READ apart: they stand among the passed');
   });
 });
 

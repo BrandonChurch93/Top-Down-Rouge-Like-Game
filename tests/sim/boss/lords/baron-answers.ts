@@ -14,7 +14,7 @@ export function baronAnswer(f: LordFixture, o: LordOwn, body: Enemy): Vec | null
   if (o.card === 'B5' && mark?.kind === 'sector') return at(ring, mark.dir + Math.PI, mark.rOuter + body.hurtRadius + 1);
   if (o.card === 'B6') {
     const stem = hazards(f).find((h) => h.own['part'] === 'stem')?.shape;
-    if (stem?.kind === 'capsule') return at(ring, Math.atan2(stem.y1 - stem.y0, stem.x1 - stem.x0) + Math.PI, stem.r + body.hurtRadius + 1);
+    if (stem?.kind === 'box') return at(ring, Math.atan2(stem.hy, stem.hx) + Math.PI, stem.w + body.hurtRadius + 1);
   }
   return behind(f, o, body);
 }

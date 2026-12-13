@@ -11,7 +11,7 @@ import { LOCK, START, bind, featuredKey, frontierOf, isOpenLevel, momentOf, pres
 import type { LandView } from '../../../src/ui/binders/land_view';
 import { emptyKept, levelName } from '../../../src/ui/binders/g2/account';
 import { OPENS } from '../../../src/ui/binders/g2/deeds';
-import { FAMILIES, boundOf, carried, look, plain, pressable, unanswered, G2_READS_FILES_MS } from './g2-kit';
+import { FAMILIES, boundOf, carried, look, plain, pressable, ruled, unanswered, G2_READS_FILES_MS } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
@@ -76,13 +76,13 @@ describe('the Land view shown from a view of the road', () => {
       const view = viewBy(of);
       expect(momentOf(view), of.name).toBe(of.moment);
       const bound = boundOf(bind, SCREEN, of, view);
-      if (oneSave(of)) { one += ONE; expect(look(bound), of.name).toEqual(look(owed(of.file.elements, view))); continue; }
+      if (oneSave(of)) { one += ONE; expect(look(bound), of.name).toEqual(look(ruled(owed(of.file.elements, view)))); continue; }
       // A file of the build: its rows and what no other file holds are its own, as it stands; all else, the
       // lane with it, is what a file of one save shows of the same view in the same window at the same Text size.
       two += ONE;
       const twin = FILES.find((f) => f.family === of.family && f.size === of.size && oneSave(f))!;
       const theirs = new Map(boundOf(bind, SCREEN, twin, view).map((el) => [el.name, el]));
-      const own = new Map(owed(of.file.elements, view).map((el) => [el.name, el]));
+      const own = new Map(ruled(owed(of.file.elements, view)).map((el) => [el.name, el]));
       for (const el of bound) {
         const from = el.name !== ROWS && theirs.has(el.name) ? theirs.get(el.name)! : own.get(el.name)!;
         expect(look([el]), `${of.name}: ${el.name}`).toEqual(look([from]));

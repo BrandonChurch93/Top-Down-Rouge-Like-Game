@@ -18,6 +18,7 @@ import { cleared } from './g2/prompt-clear';
 import { headed, priced } from './g2/row-ink';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
+import { pointed } from './g2/pointed';
 
 export const screens = ['buy_confirm'] as const;
 
@@ -164,7 +165,8 @@ const laid: Binder = (elements, ctx) => {
   show(elements, given ?? newSaveView(over, over === 'store' ? tabOn(split(elements).under) : undefined));
 };
 /** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), the head's row and the price set by their ink (./g2/row-ink.ts), and the prompt set clear of the head of the panel dimmed under it (./g2/prompt-clear.ts). */
-export const bind: Binder = cleared(priced(headed(walleted(laid))));
+// The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
+export const bind: Binder = pointed(cleared(priced(headed(walleted(laid)))));
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 

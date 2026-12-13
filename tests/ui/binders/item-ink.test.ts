@@ -6,6 +6,7 @@
 // src/ui/item-ink.json is made by tests/ui/binders/item-ink.py from the files of public/assets/items. A row
 // holds the size and the sha256 of the file it was measured on; the pack's row of that file holds the same two.
 // A picture made anew (another sha256) or a picture with no row turns this test red till the script is run again.
+import '../fit/limit-files';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { inkAslantOf, inkRows, sizeOf } from '../../../src/ui/item-shapes';

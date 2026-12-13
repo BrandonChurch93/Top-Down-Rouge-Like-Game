@@ -74,6 +74,7 @@ export type SoundTriggerName =
   | "itemDropped"
   | "lastGone.body"
   | "lastGone.form"
+  | "lastUp.body"
   | "levelGoesOn.land"
   | "lordKilled"
   | "lordPhase"

@@ -1,0 +1,537 @@
+{
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.",
+ "main": "57b00891",
+ "before": "cf3bde65",
+ "after": "8bbbfb42",
+ "page": "before, this line's cf3bde65; after, its 8bbbfb42; between the two one line of src/world/effects/index.ts moved (the list of looks that wait, emptied) and two tests",
+ "within": 0.95,
+ "windows": {
+  "wide": [
+   {
+    "window": "wide",
+    "moment": "ice-young",
+    "step": 1938,
+    "tick": 1878,
+    "pxPerL": 106.552,
+    "cell": [
+     746,
+     746
+    ],
+    "knightInCell": [
+     372.6,
+     372.7
+    ],
+    "bandL": [
+     0.4,
+     0.9
+    ],
+    "lastRadiusL": 2.9,
+    "foesInReach": 6,
+    "differing": 60161,
+    "shareWithinReach": 1.0,
+    "reachL": 3.5,
+    "middleOfTheDifferingFromHimPx": [
+     -20.0,
+     7.5
+    ],
+    "middleNineTenthsFromHimL": [
+     0.454,
+     3.207
+    ]
+   },
+   {
+    "window": "wide",
+    "moment": "ice-late",
+    "step": 1962,
+    "tick": 1902,
+    "pxPerL": 106.543,
+    "cell": [
+     746,
+     746
+    ],
+    "knightInCell": [
+     373.0,
+     372.7
+    ],
+    "bandL": [
+     2,
+     2.5
+    ],
+    "lastRadiusL": 2.9,
+    "foesInReach": 6,
+    "differing": 103955,
+    "shareWithinReach": 1.0,
+    "reachL": 3.5,
+    "middleOfTheDifferingFromHimPx": [
+     -0.4,
+     -0.5
+    ],
+    "middleNineTenthsFromHimL": [
+     1.979,
+     2.561
+    ]
+   },
+   {
+    "window": "wide",
+    "moment": "fire-young",
+    "step": 1974,
+    "tick": 1914,
+    "pxPerL": 106.539,
+    "cell": [
+     746,
+     746
+    ],
+    "knightInCell": [
+     373.2,
+     372.8
+    ],
+    "bandL": [
+     0.4,
+     0.9
+    ],
+    "lastRadiusL": 2.9,
+    "foesInReach": 6,
+    "differing": 91408,
+    "shareWithinReach": 1.0,
+    "reachL": 3.5,
+    "middleOfTheDifferingFromHimPx": [
+     0.5,
+     -5.5
+    ],
+    "middleNineTenthsFromHimL": [
+     0.518,
+     2.907
+    ]
+   },
+   {
+    "window": "wide",
+    "moment": "fire-late",
+    "step": 1998,
+    "tick": 1938,
+    "pxPerL": 106.531,
+    "cell": [
+     746,
+     746
+    ],
+    "knightInCell": [
+     372.7,
+     372.6
+    ],
+    "bandL": [
+     2,
+     2.5
+    ],
+    "lastRadiusL": 2.9,
+    "foesInReach": 6,
+    "differing": 103723,
+    "shareWithinReach": 1.0,
+    "reachL": 3.5,
+    "middleOfTheDifferingFromHimPx": [
+     0.2,
+     -1.0
+    ],
+    "middleNineTenthsFromHimL": [
+     2.018,
+     2.615
+    ]
+   }
+  ],
+  "ipad": [
+   {
+    "window": "ipad",
+    "moment": "ice-young",
+    "step": 294,
+    "tick": 294,
+    "pxPerL": 131.379,
+    "cell": [
+     920,
+     920
+    ],
+    "knightInCell": [
+     459.9,
+     460.1
+    ],
+    "bandL": [
+     0.4,
+     0.9
+    ],
+    "lastRadiusL": 2.9,
+    "foesInReach": 4,
+    "differing": 91455,
+    "shareWithinReach": 1.0,
+    "reachL": 3.5,
+    "middleOfTheDifferingFromHimPx": [
+     17.7,
+     17.7
+    ],
+    "middleNineTenthsFromHimL": [
+     0.453,
+     3.2
+    ]
+   },
+   {
+    "window": "ipad",
+    "moment": "ice-late",
+    "step": 318,
+    "tick": 318,
+    "pxPerL": 131.379,
+    "cell": [
+     920,
+     920
+    ],
+    "knightInCell": [
+     460.0,
+     460.4
+    ],
+    "bandL": [
+     2,
+     2.5
+    ],
+    "lastRadiusL": 2.9,
+    "foesInReach": 4,
+    "differing": 157532,
+    "shareWithinReach": 1.0,
+    "reachL": 3.5,
+    "middleOfTheDifferingFromHimPx": [
+     -1.3,
+     -0.9
+    ],
+    "middleNineTenthsFromHimL": [
+     1.979,
+     2.561
+    ]
+   },
+   {
+    "window": "ipad",
+    "moment": "fire-young",
+    "step": 330,
+    "tick": 330,
+    "pxPerL": 131.379,
+    "cell": [
+     920,
+     920
+    ],
+    "knightInCell": [
+     459.8,
+     459.8
+    ],
+    "bandL": [
+     0.4,
+     0.9
+    ],
+    "lastRadiusL": 2.9,
+    "foesInReach": 4,
+    "differing": 138980,
+    "shareWithinReach": 1.0,
+    "reachL": 3.5,
+    "middleOfTheDifferingFromHimPx": [
+     -12.7,
+     -0.5
+    ],
+    "middleNineTenthsFromHimL": [
+     0.518,
+     2.964
+    ]
+   },
+   {
+    "window": "ipad",
+    "moment": "fire-late",
+    "step": 354,
+    "tick": 354,
+    "pxPerL": 131.379,
+    "cell": [
+     920,
+     920
+    ],
+    "knightInCell": [
+     460.5,
+     460.3
+    ],
+    "bandL": [
+     2,
+     2.5
+    ],
+    "lastRadiusL": 2.9,
+    "foesInReach": 4,
+    "differing": 158337,
+    "shareWithinReach": 1.0,
+    "reachL": 3.5,
+    "middleOfTheDifferingFromHimPx": [
+     -0.5,
+     -0.5
+    ],
+    "middleNineTenthsFromHimL": [
+     2.018,
+     2.615
+    ]
+   }
+  ],
+  "phoneUpright": [
+   {
+    "window": "phoneUpright",
+    "moment": "ice-young",
+    "step": 1054,
+    "tick": 1014,
+    "pxPerL": 128.589,
+    "cell": [
+     900,
+     900
+    ],
+    "knightInCell": [
+     449.8,
+     449.7
+    ],
+    "bandL": [
+     0.4,
+     0.9
+    ],
+    "lastRadiusL": 2.9,
+    "foesInReach": 4,
+    "differing": 87617,
+    "shareWithinReach": 1.0,
+    "reachL": 3.5,
+    "middleOfTheDifferingFromHimPx": [
+     -18.5,
+     17.3
+    ],
+    "middleNineTenthsFromHimL": [
+     0.454,
+     3.205
+    ]
+   },
+   {
+    "window": "phoneUpright",
+    "moment": "ice-late",
+    "step": 1078,
+    "tick": 1038,
+    "pxPerL": 128.589,
+    "cell": [
+     900,
+     900
+    ],
+    "knightInCell": [
+     449.5,
+     449.8
+    ],
+    "bandL": [
+     2,
+     2.5
+    ],
+    "lastRadiusL": 2.9,
+    "foesInReach": 4,
+    "differing": 151299,
+    "shareWithinReach": 1.0,
+    "reachL": 3.5,
+    "middleOfTheDifferingFromHimPx": [
+     -0.2,
+     -0.3
+    ],
+    "middleNineTenthsFromHimL": [
+     1.979,
+     2.561
+    ]
+   },
+   {
+    "window": "phoneUpright",
+    "moment": "fire-young",
+    "step": 1090,
+    "tick": 1050,
+    "pxPerL": 128.589,
+    "cell": [
+     900,
+     900
+    ],
+    "knightInCell": [
+     450.0,
+     450.2
+    ],
+    "bandL": [
+     0.4,
+     0.9
+    ],
+    "lastRadiusL": 2.9,
+    "foesInReach": 4,
+    "differing": 133210,
+    "shareWithinReach": 1.0,
+    "reachL": 3.5,
+    "middleOfTheDifferingFromHimPx": [
+     16.5,
+     25.0
+    ],
+    "middleNineTenthsFromHimL": [
+     0.518,
+     3.163
+    ]
+   },
+   {
+    "window": "phoneUpright",
+    "moment": "fire-late",
+    "step": 1114,
+    "tick": 1074,
+    "pxPerL": 128.589,
+    "cell": [
+     900,
+     900
+    ],
+    "knightInCell": [
+     450.2,
+     450.0
+    ],
+    "bandL": [
+     2,
+     2.5
+    ],
+    "lastRadiusL": 2.9,
+    "foesInReach": 4,
+    "differing": 151576,
+    "shareWithinReach": 1.0,
+    "reachL": 3.5,
+    "middleOfTheDifferingFromHimPx": [
+     -0.7,
+     -0.3
+    ],
+    "middleNineTenthsFromHimL": [
+     2.018,
+     2.614
+    ]
+   }
+  ],
+  "phoneSideways": [
+   {
+    "window": "phoneSideways",
+    "moment": "ice-young",
+    "step": 2534,
+    "tick": 2454,
+    "pxPerL": 128.125,
+    "cell": [
+     897,
+     897
+    ],
+    "knightInCell": [
+     449.0,
+     449.0
+    ],
+    "bandL": [
+     0.4,
+     0.9
+    ],
+    "lastRadiusL": 2.9,
+    "foesInReach": 6,
+    "differing": 86889,
+    "shareWithinReach": 1.0,
+    "reachL": 3.5,
+    "middleOfTheDifferingFromHimPx": [
+     -9.6,
+     -22.2
+    ],
+    "middleNineTenthsFromHimL": [
+     0.454,
+     3.181
+    ]
+   },
+   {
+    "window": "phoneSideways",
+    "moment": "ice-late",
+    "step": 2558,
+    "tick": 2478,
+    "pxPerL": 128.107,
+    "cell": [
+     897,
+     897
+    ],
+    "knightInCell": [
+     448.4,
+     448.4
+    ],
+    "bandL": [
+     2,
+     2.5
+    ],
+    "lastRadiusL": 2.9,
+    "foesInReach": 6,
+    "differing": 149993,
+    "shareWithinReach": 1.0,
+    "reachL": 3.5,
+    "middleOfTheDifferingFromHimPx": [
+     0.0,
+     -0.2
+    ],
+    "middleNineTenthsFromHimL": [
+     1.979,
+     2.561
+    ]
+   },
+   {
+    "window": "phoneSideways",
+    "moment": "fire-young",
+    "step": 2570,
+    "tick": 2490,
+    "pxPerL": 128.098,
+    "cell": [
+     897,
+     897
+    ],
+    "knightInCell": [
+     448.4,
+     448.4
+    ],
+    "bandL": [
+     0.4,
+     0.9
+    ],
+    "lastRadiusL": 2.9,
+    "foesInReach": 6,
+    "differing": 132140,
+    "shareWithinReach": 1.0,
+    "reachL": 3.5,
+    "middleOfTheDifferingFromHimPx": [
+     16.5,
+     -25.8
+    ],
+    "middleNineTenthsFromHimL": [
+     0.518,
+     3.169
+    ]
+   },
+   {
+    "window": "phoneSideways",
+    "moment": "fire-late",
+    "step": 2594,
+    "tick": 2514,
+    "pxPerL": 128.08,
+    "cell": [
+     897,
+     897
+    ],
+    "knightInCell": [
+     448.5,
+     449.0
+    ],
+    "bandL": [
+     2,
+     2.5
+    ],
+    "lastRadiusL": 2.9,
+    "foesInReach": 6,
+    "differing": 150529,
+    "shareWithinReach": 1.0,
+    "reachL": 3.5,
+    "middleOfTheDifferingFromHimPx": [
+     -0.5,
+     -0.5
+    ],
+    "middleNineTenthsFromHimL": [
+     2.018,
+     2.614
+    ]
+   }
+  ]
+ },
+ "leaves": [
+  "Dusk Knight - The Frostfire Maelstroms two rings on the games page, before cf3bde65 and after 8bbbfb42, the computer - main 57b00891 - 3268x1923.jpg",
+  "Dusk Knight - The Frostfire Maelstroms two rings on the games page, before cf3bde65 and after 8bbbfb42, the iPad - main 57b00891 - 3964x2271.jpg",
+  "Dusk Knight - The Frostfire Maelstroms two rings on the games page, before cf3bde65 and after 8bbbfb42, the upright phone - main 57b00891 - 3884x2231.jpg",
+  "Dusk Knight - The Frostfire Maelstroms two rings on the games page, before cf3bde65 and after 8bbbfb42, the sideways phone - main 57b00891 - 3872x2225.jpg"
+ ]
+}

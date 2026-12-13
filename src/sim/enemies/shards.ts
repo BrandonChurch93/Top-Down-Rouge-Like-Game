@@ -44,6 +44,12 @@ const SIDES: readonly number[] = [0, -1, 1];
 export const SHARD_GIANTS: readonly string[] = ['Giant Snow Stalker'];
 
 /**
+ * The carriers whose attack is their own death (l.572, "Shatter Wisp's actual Lit Fuse centre"; l.287, the
+ * Sapper dies of its live blast): their three are laid with no living source and stand their whole tell.
+ */
+const OWN_DEATH: readonly string[] = ['Shatter Wisp'];
+
+/**
  * True for a body that carries the rule: one of the three, as a regular or an elite (l.517; l.579); of the
  * boss's bodies, the giant that carries it (SHARD_GIANTS), by the name the catalogue shows for its id.
  */
@@ -120,11 +126,20 @@ function stretch(at: Vec, dir: Vec, a: number, b: number, r: number): AnyShape {
  *    l.575, "Graze once for the group, not once per shard"): the frame counts the first ray alone; the three
  *    share one group. The first is the longest (the centre where they are equal), so that the place it holds
  *    is held "to the last possible harmful hit" (l.519).
- *  - "the extra projectiles survive its death once released" (l.577); l.517, "not merely because their source
- *    gets hit". PICK (l.577 says "once released" and names no rule for a source that dies in the shards'
- *    tell; a Shatter Wisp is dead from its blast, so its three stand their whole tell with no source): the
- *    rays stay from their first tick, whatever becomes of the body, for all three carriers alike. To undo:
- *    `stays` below.
+ *  - "the extra projectiles survive its death once released" (l.576); l.517, "not merely because their source
+ *    gets hit"; l.37, "Cancel an unlaunched strike when the enemy dies ...; once released, projectiles
+ *    already seen by the rider persist through shooter death". RULED (the lead, Dec 10, 2026, 1:16 PM MT, on
+ *    a Giant Snow Stalker killed inside the tell whose three went live after his death): "a carrier that
+ *    lives when its shards are laid (Snow Stalker, Rime Javelineer, the giant) and dies inside their tell
+ *    loses them and the marks fade as spent; the Shatter Wisps stand (its fuse is its own death; a Dead Fuse
+ *    makes none); shards already released fly on". So a ray says that it outlives its body (`own.stays`)
+ *    from its first tick where the body's attack was its own death (OWN_DEATH), and from the tick of its
+ *    release otherwise (`tick` below); until then it goes with a body that leaves, as any hazard of that
+ *    body does (hand.ts, spendOwn; index.ts, spendHazards and, for a body of another module, the clean-up).
+ *    PICK (the ruling says "dies"; l.37 says "when the enemy dies"; the module has one way out for a body,
+ *    `leave`, "whatever the way"): a living carrier taken off the field with no death (the far removal, a
+ *    withdrawal) loses its unreleased three as one killed does. To undo: lay `stays: true` for it again and
+ *    spend the three in LandRule.died.
  *  - "No residue damage"; the dust of the recovery (l.577) is the picture's alone.
  */
 function cast(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec, bearing: Vec): Hazard[] | null {
@@ -138,6 +153,8 @@ function cast(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec, bearing: Ve
   const step = m.reach / steps;
   const cls = classOf(SHARDS);
   const solids = stoppers(state);
+  // Whether the three outlive their body from the lay (the ruling above): a giant lives, as its regular does.
+  const stays = !isGiant(e) && carries(ctx, e, OWN_DEATH);
   const rays = SIDES.map((side) => {
     const turn = side * m.side;
     const dir = { x: plain((bearing.x * cos(turn) - bearing.y * sin(turn)) / far), y: plain((bearing.x * sin(turn) + bearing.y * cos(turn)) / far) };
@@ -154,7 +171,7 @@ function cast(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec, bearing: Ve
       ownerId: e.id, owner: 'enemies', attack: SHARD_RULE, class: cls, phase: 'tell',
       shape: line, liveAt, endAt: liveAt + flown, once: true, raw: host.raw(cls), card: SHARDS, tellAt: tick,
       mark: { kind: 'boltLine', shape: { ...line }, from: tick },
-      own: { hand: RAY, rule: SHARD_RULE, stays: true, ox: plain(at.x), oy: plain(at.y), ux: dir.x, uy: dir.y, step, len, r: m.radius },
+      own: { hand: RAY, rule: SHARD_RULE, stays, ox: plain(at.x), oy: plain(at.y), ux: dir.x, uy: dir.y, step, len, r: m.radius },
     };
   });
   const laid = layRule(state, ctx, host, e, 'LandRule.ShatterShardsCap', inits);
@@ -184,11 +201,13 @@ export const shards: LandRule = {
    * tell ends; its first step is flown on that tick, so that its last ends at the ray's end (as a bolt's,
    * skirmisher.ts). Where a disk is follows from the clock alone: nothing is kept from tick to tick. Before
    * its release a ray is its whole line, which is its warning and what the way out was asked of.
+   * From the tick of its release a ray outlives its body ("once released", l.576; `own.stays`).
    */
   tick(state: State): void {
     const tick = state.clock.tick;
     for (const h of state.hazards) {
       if (h.own['hand'] !== RAY || h.phase === 'spent' || tick < h.liveAt || tick >= h.endAt) continue;
+      h.own['stays'] = true;
       const step = h.own['step'] as number;
       const len = h.own['len'] as number;
       const flown = tick - h.liveAt;

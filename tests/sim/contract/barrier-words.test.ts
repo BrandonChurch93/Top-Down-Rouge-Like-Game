@@ -26,6 +26,18 @@ function ask(f: Fixture, what?: BarrierWhat): BarrierAsk {
   return said;
 }
 
+/**
+ * R181 (the lead's ruling ct84 of Dec 10, 2026, 9:41 PM MT): the words an owner may say at field.lower. 'lowered',
+ * no word, the barrier's own ending picture; 'shattered', where the plan's word for that end is a break; 'sunk',
+ * where it is a sinking; 'moved', where nothing ended.
+ */
+const OWNERS_WORDS: BarrierLowerHow[] = ['lowered', 'shattered', 'sunk', 'moved'];
+
+/** A barrier of the ask's shape with that id, for a word made from one the field has taken off. */
+function standingOr(f: Fixture, id: number, said: BarrierAsk): Barrier {
+  return f.state.field.barriers!.find((b) => b.id === id) ?? { id, class: 'barrier', shape: said.shape, until: said.until, owner: said.owner };
+}
+
 function standing(f: Fixture, id: number): Barrier {
   return f.state.field.barriers!.find((b) => b.id === id)!;
 }
@@ -91,10 +103,10 @@ describe('Barrier.from: the tick a barrier was raised', () => {
 });
 
 describe('barrierEnded: the end\'s own word', () => {
-  it('the name stands in EVENT_TYPES once, and the ways of ending are a closed list, each word once: the field\'s own and the two an owner may say', () => {
+  it('the name stands in EVENT_TYPES once, and the ways of ending are a closed list, each word once: the field\'s own and the four an owner may say (R181)', () => {
     expect(EVENT_TYPES.filter((name) => name === 'barrierEnded')).toHaveLength(1);
     expect(new Set<string>(BARRIER_ENDS).size).toBe(BARRIER_ENDS.length);
-    const owners: BarrierLowerHow[] = ['lowered', 'shattered'];
+    const owners: BarrierLowerHow[] = OWNERS_WORDS;
     expect([...BARRIER_ENDS].sort()).toEqual(['spent', ...owners].sort());
     // @ts-expect-error the field's own word is no owner's to say
     const notAnOwners: BarrierLowerHow = 'spent';
@@ -151,5 +163,32 @@ describe('barrierEnded: the end\'s own word', () => {
     const next = f.modules.field.raise!(f.state, f.ctx, said);
     expect(f.modules.field.lower!(f.state, f.ctx, next, 'lowered')).toBe(true);
     expect(ends(f).map((e) => e.how)).toEqual(['shattered', 'lowered']);
+  });
+
+  it('R181: every word an owner may say is told as said, once, with the barrier\'s place and its word: a sinking as sunk, a thing that goes on as moved', () => {
+    const f = makeFixture({});
+    const [what] = BARRIER_WHATS;
+    const said = ask(f, what);
+    for (const how of OWNERS_WORDS) {
+      const id = f.modules.field.raise!(f.state, f.ctx, said);
+      expect(f.modules.field.lower!(f.state, f.ctx, id, how)).toBe(true);
+      expect(ends(f).at(-1)).toEqual({ type: 'barrierEnded', id, how, pos: { x: said.shape.x, y: said.shape.y }, what, tick: f.state.clock.tick });
+      expect(barrierEnd(standingOr(f, id, said), how).how).toBe(how);
+    }
+    expect(ends(f).map((e) => e.how)).toEqual(OWNERS_WORDS);
+  });
+
+  it('R181, "moved", where nothing ended: the barrier its owner raises in the same tick stands after the lowering, with a new id, and is told by no event', () => {
+    const f = makeFixture({});
+    const [what] = BARRIER_WHATS;
+    const said = ask(f, what);
+    const id = f.modules.field.raise!(f.state, f.ctx, said);
+    expect(f.modules.field.lower!(f.state, f.ctx, id, 'moved')).toBe(true);
+    const longer: BarrierAsk = { ...said, until: said.until + f.ctx.ticks(A_WHILE_S) };
+    const next = f.modules.field.raise!(f.state, f.ctx, longer);
+    expect(next).not.toBe(id);
+    expect(f.state.field.barriers!.map((b) => b.id)).toEqual([next]);
+    expect(standing(f, next).until).toBe(longer.until);
+    expect(ends(f)).toEqual([{ type: 'barrierEnded', id, how: 'moved', pos: { x: said.shape.x, y: said.shape.y }, what, tick: f.state.clock.tick }]);
   });
 });

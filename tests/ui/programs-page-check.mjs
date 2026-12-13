@@ -43,8 +43,10 @@
 //   --every   a picture every so many steps; without it every step, as a player's page draws
 //   --net     `judged`: a file asked of the net inside the ride is a fault; without it, or `told`, it is told
 //             (the files of the next level's groups, fetched ahead, are told either way and are no fault)
-//   --firsts  `judged`: a test of the card turned on for the first time inside the ride (the first telling mark of a
-//             page) is a fault; without it, or `told`, it is told with its picture's time. The stores built and the
+//   --firsts  `judged`: a test of the card turned on for the first time inside the ride, and a question of the card
+//             asked for the first time inside it (how it tests a dot against the stencil and the depth, which
+//             bits of the stencil it writes: the first telling mark of a page), is a fault; without it, or `told`,
+//             it is told with its picture's time (the time is told, never judged). The stores built and the
 //             frames made inside the ride are told either way, a step a line
 // It is a command, not a test of `npm test`: that has neither a built page nor a browser. What needs no page
 // (the recorder, the judge, the naming) is tests/ui/programs-made.mjs, held by tests/ui/programs-made.test.ts.
@@ -53,7 +55,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { openTs } from '../../tools/load-ts.mjs';
-import { FILE, KEEP, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, recorder, said, lineOfSaid, smallOf, sortOf, wordsShown, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, driverNote, softwareCard, leastOf, SMALL_SIDE, ASSETS_DIR, aheadFiles, aheadOf, packOfLevel, lineOfFirst, judgeFirsts, STORE } from './programs-made.mjs';
+import { FILE, KEEP, judge, lineOf, lineOfAsk, lineOfSend, lineOfShowing, megabytes, recorder, said, lineOfSaid, smallOf, sortOf, wordsShown, timesByScreen, timeAt, lineOfTimes, lineOfTimeAt, driverNote, softwareCard, leastOf, SMALL_SIDE, ASSETS_DIR, aheadFiles, aheadOf, packOfLevel, lineOfFirst, lineOfAsks, judgeFirsts, TEST, ASK, STORE } from './programs-made.mjs';
 
 // The command's own numbers (none of the game's).
 const arg = (name, otherwise) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? otherwise;
@@ -246,10 +248,20 @@ async function ride(name) {
     const first = judgeFirsts(firsts);
     const sayFirst = (ok, text) => (FIRSTS_JUDGED ? say(ok, text) : tell(`${text}${ok ? '' : ' (TOLD, NOT JUDGED: --firsts=judged makes it a fault)'}`));
     say(!first.blind, `${name}: the recorder saw the card's firsts: ${first.before.length} before the ride's first step${first.blind ? ' (none: the count below proves nothing)' : ''}`);
-    for (const row of first.faults) {
+    const turnedOn = first.faults.filter((row) => row.kind === TEST);
+    const firstAsked = first.faults.filter((row) => row.kind === ASK);
+    for (const row of turnedOn) {
       sayFirst(false, `${name}: A TEST OF THE CARD FIRST TURNED ON INSIDE THE RIDE: ${lineOfFirst(row)}`);
       const timed = timeAt(times, row.step);
       if (timed !== null) tell(`${name}: the picture of that first: ${lineOfTimeAt(timed)}`);
+    }
+    // The questions first asked inside the ride, a step a line (a picture that writes the dim's bit or opens the
+    // wash's gate for the first time asks a handful at once): the cause is the fault, the picture's time is told.
+    const askedAt = [...new Set(firstAsked.map((row) => row.step))];
+    for (const step of askedAt) {
+      sayFirst(false, `${name}: A QUESTION OF THE CARD FIRST ASKED INSIDE THE RIDE: ${lineOfAsks(firstAsked.filter((row) => row.step === step))}`);
+      const timed = timeAt(times, step);
+      if (timed !== null) tell(`${name}: the picture of those questions: ${lineOfTimeAt(timed)}`);
     }
     // What was built inside the ride, a step a line: how many frames and stores, and the picture that built them.
     for (const step of [...new Set(first.built.map((row) => row.step))]) {
@@ -259,7 +271,8 @@ async function ride(name) {
       tell(`${name}: built inside the ride at step ${step}, screen ${rows[0].screen}: ${rows.length - stores.length} frame${rows.length - stores.length === 1 ? '' : 's'}, ${stores.length} store${stores.length === 1 ? '' : 's'}${stores.length === 0 ? '' : ` (${stores.map((row) => row.what).join('; ')})`}${timed === null ? '' : `; ${lineOfTimeAt(timed)}`}`);
     }
     for (const row of first.after) tell(`${name}: after the ride's end: ${lineOfFirst(row)}`);
-    sayFirst(first.faults.length === 0, `${name}: ${first.faults.length === 0 ? 'no test of the card is turned on for the first time inside the ride' : `${first.faults.length} test${first.faults.length === 1 ? '' : 's'} of the card first turned on inside the ride`}`);
+    sayFirst(turnedOn.length === 0, `${name}: ${turnedOn.length === 0 ? 'no test of the card is turned on for the first time inside the ride' : `${turnedOn.length} test${turnedOn.length === 1 ? '' : 's'} of the card first turned on inside the ride`}`);
+    sayFirst(firstAsked.length === 0, `${name}: ${firstAsked.length === 0 ? 'no question of the card is asked for the first time inside the ride' : `${firstAsked.length} question${firstAsked.length === 1 ? '' : 's'} of the card first asked inside the ride, in ${askedAt.length} picture${askedAt.length === 1 ? '' : 's'}`}`);
     for (const p of judged.inside) {
       say(false, `${name}: MADE INSIDE THE RIDE: ${lineOf(list, list.indexOf(p))}`);
       const timed = timeAt(times, p.step);

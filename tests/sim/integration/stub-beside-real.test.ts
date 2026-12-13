@@ -1542,6 +1542,7 @@ const ABSENT: Readonly<Record<keyof Modules, Readonly<Record<string, string>>>> 
     landRuleStart: 'no land rule has a say (THE READ, E4)',
     landRuleCarry: 'no land rule has a say (THE READ, E4)',
     landRuleEnded: 'no land rule has a say (THE READ, E4)',
+    landRuleCalled: 'no land rule has a say (THE READ, E4): the boss tells it of a giant\'s helpers where the door is there, and tells no one where it is not (src/sim/contract/modules.ts, EnemiesModule.landRuleCalled; the row O2391)',
     toldBlows: 'no body of the stub tells a blow: absent is an empty list (src/sim/contract/modules.ts, EnemiesModule.toldBlows; tests/sim/contract/enemies-told-blows.test.ts holds it)',
   },
   director: {},
@@ -1551,6 +1552,17 @@ const ABSENT: Readonly<Record<keyof Modules, Readonly<Record<string, string>>>> 
 };
 
 /** The names of the doors of a module: its keys that are functions. */
+/**
+ * The doors the stub holds and a real module does not hold YET, each with who owes it: a word laid in the
+ * contract ahead of its builder. A row comes out in the head that follows the builder's (it does no harm
+ * while it stands: the clause asks only that no other door of the stub is missing from the real module).
+ */
+const OWED: Readonly<Partial<Record<keyof Modules, Readonly<Record<string, string>>>>> = {
+  boss: {
+    falling: 'the bosses\' builder builds it over this head (his mail of Dec 11, 2026, 1:08 AM MT, on the lead\'s bb64; the keeper\'s row O3029): until then the real loop opens hands as it did',
+  },
+};
+
 function doors(module: object): string[] {
   return Object.entries(module).filter(([, door]) => typeof door === 'function').map(([name]) => name).sort();
 }
@@ -1575,7 +1587,7 @@ describe('the doors: the stub beside the real modules', () => {
 
     it(`${name}: every door of the stub is a door of the real module`, () => {
       const real = doors(reals[name]);
-      expect(doors(stubs[name]).filter((door) => !real.includes(door))).toEqual([]);
+      expect(doors(stubs[name]).filter((door) => !real.includes(door) && OWED[name]?.[door] === undefined)).toEqual([]);
     });
   }
 });

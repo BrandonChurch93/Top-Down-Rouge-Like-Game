@@ -33,6 +33,13 @@ export interface Store {
   graphicsQuality(): string;
   setGraphicsQuality(word: string): void;
   /**
+   * The player's Card input delay, in seconds (the setting card_input_delay_s: one of the choices of the plan's
+   * row, game-plan/GAME-PLAN-settings.md l.58); the data's value until a row of the Settings sets it. The rules
+   * are told it at the start of a ride and at a change inside one (src/app/core.ts; fault 46, the keeper's row
+   * O3146).
+   */
+  cardInputDelayS(): number;
+  /**
    * The value of a setting of the plan's master table (game-plan/GAME-PLAN-settings.md l.26; src/ui/settings-rows.ts),
    * the data's default until a row of the Settings sets it; and every value by its setting. A value set is one
    * of the row's choices, or a number of its range laid on its steps; anything else is refused.
@@ -69,7 +76,7 @@ export function choicesOf(setting: string): string[] {
 }
 
 /** The settings the app itself reads, by the plan's names. */
-const NAME = { text: 'text_size_pct', motion: 'reduce_motion', quick: 'quick_chests', arrows: 'offscreen_arrows', quality: 'graphics_quality' } as const;
+const NAME = { text: 'text_size_pct', motion: 'reduce_motion', quick: 'quick_chests', arrows: 'offscreen_arrows', quality: 'graphics_quality', cardDelay: 'card_input_delay_s' } as const;
 
 export function createStore(): Store {
   const values = new Map<string, string | number>(settingRows().map((row) => [row.setting, row.default]));
@@ -114,6 +121,7 @@ export function createStore(): Store {
       if (!allowed.includes(word)) throw new Error(`Graphics quality is one of ${allowed.join(', ')}, not "${word}".`);
       set(NAME.quality, word);
     },
+    cardInputDelayS: () => Number(value(NAME.cardDelay)),
     setting: (name) => value(name),
     setSetting(name, to) { if (name === NAME.text) this.setTextSizePct(Number(to)); else set(name, to); },
     settings: () => Object.fromEntries(values),

@@ -20,13 +20,13 @@ import { barViewOf, owedRule } from './bar-view';
 import type { BarKind, BarRule } from './bar-view';
 import { SHOWCASE_FILE, levelFactsOf, weaponIdsByName } from './command';
 import type { CommandIo, SimApi } from './command';
-import { BUILD_FILE, MODEL_FILE, RIDER_NAMES, SYSTEMS_FILE, S_PER_MIN, readCardScore, readModelSeeds, readRecipes } from './plan';
+import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, MODEL_FILE, RIDER_NAMES, SYSTEMS_FILE, S_PER_MIN, readCardScore, readModelSeeds, readRecipes } from './plan';
 import type { RiderName } from './plan';
 import { BOSS_OWNER, NO_END_WORDS, PART_FORM, playRun } from './play';
 import type { SimLike } from './play';
 import { RIDES_WITH, makeMind } from './policy';
-import { riderStart } from './riders';
-import { show } from './table';
+import { expectedGoldOf, ownsRevive, ranksBought, riderStartOfLand } from './riders';
+import { NOT_THE_PLANS_EXPECTED, show } from './table';
 
 /** The table the whole ride writes when no file is named, and the record the gate reads. */
 export const LEVELS_TABLE = 'bots/out/levels.md';
@@ -441,7 +441,28 @@ export interface LevelsSetup {
   buildCommit?: string;
   /** The window rule of the app: by its `viewOf` and `bar` a ride holds the view the app tells (bots/bar-view.ts). */
   windowRule: WindowRule;
+  /**
+   * Only on a setup whose rider is `expected`: the two files his gold is read from (bots/riders.ts,
+   * riderStartOfLand), read once when the setup is made, so that every ride starts him with the gold his
+   * level's land is come to with (row O2419 of work/OWED.md). No other rider reads them.
+   */
+  read?: (file: string) => string;
 }
+
+/** The files the gold of the rider expected is read from, held once. */
+function expectedFiles(io: Pick<CommandIo, 'read'>): (file: string) => string {
+  const held = new Map([CORRECTED_OUTPUT_FILE, MODEL_FILE].map((file) => [file, io.read(file)]));
+  return (file) => {
+    const text = held.get(file);
+    if (text === undefined) throw new Error(`The start of the rider expected reads ${[...held.keys()].join(' and ')}, and not ${file}`);
+    return text;
+  };
+}
+
+/** The reader of a setup that holds none: the start of the rider expected is refused, and no other start reads. */
+const noRead = (file: string): string => {
+  throw new Error(`This setup of the ride of the levels holds no reader of ${file}: the rider expected starts with the gold his land is come to with, read by levelsSetup (bots/levels-ride.ts)`);
+};
 
 /** The setup of the rides, from the plan's files. */
 export function levelsSetup(sim: SimApi, io: Pick<CommandIo, 'read'>, rider: LevelsRider, cues: CueMap | undefined, buildCommit: string, windowRule: WindowRule): LevelsSetup {
@@ -449,7 +470,7 @@ export function levelsSetup(sim: SimApi, io: Pick<CommandIo, 'read'>, rider: Lev
   const data = sim.buildData();
   const score = readCardScore(io.read(MODEL_FILE)).value;
   const recipes = readRecipes(io.read(SYSTEMS_FILE), io.read(BUILD_FILE), weaponIdsByName(data)).value;
-  return { sim, data, rider, score, recipes, ...(cues ? { cues } : {}), buildCommit, windowRule };
+  return { sim, data, rider, score, recipes, ...(cues ? { cues } : {}), buildCommit, windowRule, ...(rider === 'expected' ? { read: expectedFiles(io) } : {}) };
 }
 
 
@@ -509,7 +530,7 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
     // PICK (game-plan/GAME-PLAN-exact-rules.md l.69, E2, lends the scheduled found weapon and names no ride that is lent another): a rider who holds a weapon
     // starts with it as the level's loan, so the first hand offers it by the rules' own guarantee and he takes it
     // there (Mind.holds). To undo: no loan, and the weapon in RunStart.poolUnlocks; then a later hand gives it.
-    const start: RunStart = { ...riderStart(planRiderOf(setup.rider), { level, view: barView.start, modelWay: false, data }), ...(kept ? { keptAlive: true } : {}), ...(holds !== undefined ? { loan: holds } : {}) };
+    const start: RunStart = { ...riderStartOfLand(planRiderOf(setup.rider), { level, view: barView.start, modelWay: false, data }, setup.read ?? noRead), ...(kept ? { keptAlive: true } : {}), ...(holds !== undefined ? { loan: holds } : {}) };
     const made = sim.createSim(structuredClone(start), seed, window.capRow, sim.buildModules(), { data, buildCommit: setup.buildCommit ?? '' });
     run = made;
     const heard = setup.cues?.open(start);
@@ -861,6 +882,32 @@ export interface LevelsTableInput {
   eventTypes: readonly string[];
   cues?: CueMap;
   windowRule: WindowRule;
+  /** The words on the gold of the rider expected (expectedLandsNote); '' or absent for another rider's table. */
+  expectedNote?: string;
+}
+
+/**
+ * The words of a table of the rider expected on his gold: with what gold each land ridden past the first is
+ * come to and what it buys him, and on which levels he is not ridden as the plan means him (the PICK of
+ * riderStartOfLand, bots/riders.ts). '' for another rider, and for a table of first levels of the first land.
+ */
+export function expectedLandsNote(rider: LevelsRider, levels: readonly LevelId[], data: SimData, io: Pick<CommandIo, 'read'>): string {
+  if (rider !== 'expected') return '';
+  const refs = levels.map((id) => ({ id, ...parseLevelId(id) }));
+  const lands = data.tables.levels.filter((l) => refs.some((r) => r.land === l.number));
+  const correctedText = io.read(CORRECTED_OUTPUT_FILE);
+  const modelText = io.read(MODEL_FILE);
+  const share = data.number('upgrade_spend_share');
+  const comes = lands.flatMap((l) => {
+    const { arrival, gold } = expectedGoldOf(correctedText, modelText, data, l.number);
+    if (arrival.after === null) return [];
+    return [`The rider expected comes to land ${l.number} with ${show(arrival.banked)} gold banked: the gold the model's campaign has banked by the end of land ${arrival.after} (${arrival.file} l.${arrival.line}), the corrected copy, and not gold the riders banked (${BALANCE_FILE} l.39: the expected rider is the rider of the model's campaign). Its share buys him ${ranksBought(arrival.banked * share, gold.buyOrder ?? []).count} ranks; the Revive is ${ownsRevive(arrival.banked, data) ? 'owned' : 'not owned'}.`];
+  });
+  const later = refs.filter((r) => lands.find((l) => l.number === r.land)?.levels[0]?.level !== r.level).map((r) => r.id);
+  const notPlans = later.length === 0
+    ? []
+    : [`The rider expected is ${NOT_THE_PLANS_EXPECTED} on ${later.join(', ')}: the plan's has spent his share of the gold earned on the levels before each (${BALANCE_FILE} l.39), and this command starts him with the gold of the land's start alone and nothing of the land's levels before (in the first land: on a new save, with nothing banked and no rank, so that his rides there are the rider none's under another name); the campaign (bots/campaign.mjs) rides him with his gold.`];
+  return [...comes, ...notPlans].join(' ');
 }
 
 /** The words of the table's head on its rider. */
@@ -884,6 +931,7 @@ export function printLevels(input: LevelsTableInput): string {
   out.push(`# Dusk Knight, the ride of the levels: ${levels.length} levels, ${windows.length} windows`);
   out.push('');
   out.push(`One ride a level, window and seed (${input.seeds === 1 ? `seed ${input.seedFrom}` : `seeds ${input.seedFrom} to ${last}`}), each to its end or to its throw, by ${riderWords(input.rider)}. Data ${data.hash}, build ${input.buildCommit || 'not known'}.${input.rules ? ` ${input.rules}` : ''}`);
+  if (input.expectedNote) out.push('', input.expectedNote);
   out.push('');
   out.push(`${ended.length} of ${levels.length} levels reach their own end (${OWN_END}) in every ride; ${levels.length - ended.length} do not. Of ${rides.length} rides, ${rides.length - thrown.length - other.length} reach the level's own end, ${other.length} end another way, ${thrown.length - noEnd.length} throw${noEnd.length === 0 ? '' : `, ${noEnd.length} reach no end within the guard of the command (${NO_END}: ${noEnd.map((r) => `${r.level} in ${r.window}${input.seeds === 1 ? '' : `, seed ${r.seed}`}`).join('; ')})`}.`);
   out.push('');
@@ -1181,6 +1229,7 @@ export function levelsResult(plan: LevelsPlan, rides: LevelRide[], args: LevelsA
   const text = printLevels({
     rides, levels, windows, data, rider: args.rider, seedFrom, seeds: args.seeds, buildCommit: options.buildCommit ?? '', rules: options.rules ?? '', eventTypes: sim.EVENT_TYPES,
     ...(options.cues ? { cues: options.cues } : {}), windowRule: options.windowRule,
+    ...(plan.setup.read ? { expectedNote: expectedLandsNote(args.rider, levels, data, { read: plan.setup.read }) } : {}),
   });
   if (args.out !== null) io.write(args.out, text);
   const ofLevel = (level: LevelId) => rides.filter((r) => r.level === level);

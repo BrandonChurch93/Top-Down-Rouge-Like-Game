@@ -177,6 +177,35 @@ describe('the band between cards', () => {
     expect(edge.e.pos).toEqual({ x: 0, y: 0 });
   });
 
+  // A sweep of small changes over the hand (seed 31, Dec 11, 2026): "d >= begin + host.stride(e, keep.gait)"
+  // with ">" was caught by no test; the test above lays him half a stride past the edge and in the band's
+  // middle. The hand's own word (play.ts `keepBand`: "Where the module's pursuit takes him it does so from a
+  // stride past the edge on").
+  it(`${ON_COOLDOWN}: with a move ready that cannot start, a stride past where he backs off, to the last bit, he is the module's; the float's step nearer he stands`, () => {
+    const b = band(ON_COOLDOWN);
+    const ready = (d: number): EliteBed => {
+      const bed = makeEliteBed(ON_COOLDOWN);
+      bed.rider(-d, 0);
+      bed.may = false;
+      return bed;
+    };
+    const on = b.retreat + stride(makeEliteBed(ON_COOLDOWN), eliteGait(ON_COOLDOWN)!);
+    const nearer = on * (1 - Number.EPSILON);
+    expect(nearer).toBeLessThan(on);
+    expect(on).toBeLessThan(b.to);
+    const at = ready(on);
+    expect(far(at), 'the bed lays him there to the last bit').toBe(on);
+    at.step();
+    expect(at.bag().card).toBe(-1);
+    expect(at.says).toBe('free');
+    expect(at.e.pos).toEqual({ x: 0, y: 0 });
+    const inside = ready(nearer);
+    expect(far(inside)).toBe(nearer);
+    inside.step();
+    expect(inside.says).toBe('busy');
+    expect(inside.e.pos).toEqual({ x: 0, y: 0 });
+  });
+
   it.each(BANDED)('%s in the real module: set down on a rider who stands, he backs off and lays a card', (name) => {
     const b = band(name);
     const cards = all.filter((c) => c.elite === name);

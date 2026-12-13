@@ -20,6 +20,7 @@ import { kids, named } from '../../../src/ui/bind';
 import { needOf, widths } from '../../../src/ui/own-words';
 import { words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
+import { layPointedRules } from '../../../src/ui/pointed-rule';
 import { G2_READS_FILES_MS, boundOf, carried, said, rulesClosed } from './g2-kit';
 import type { Carried } from './g2-kit';
 
@@ -53,6 +54,8 @@ const viewOf = (code: string, level: number): LandView => ({ gold: NONE, land: c
 function shown(elements: LayoutElement[], code: string, level: number): LayoutElement[] {
   const made = structuredClone(elements);
   show(made, viewOf(code, level));
+  // The binder lays the pointed rule from the kit after its own hand (src/ui/binders/g2/pointed.ts; row O2373).
+  layPointedRules(made);
   return made;
 }
 /** The same as the page lays it: the binder with the file, so that the event takes the lines of its own words. */

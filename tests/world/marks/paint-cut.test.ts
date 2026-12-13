@@ -19,10 +19,9 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingWord } from '../../../src/data/index';
 import { cardOf, paintNumbers, widths, type Card } from '../../../src/world/marks/index';
-import { hazard, warning } from '../../../src/world/marks/paint';
-import { STRIP } from '../../../src/world/marks/numbers';
-import { item, reader, recorder, type Part } from './raster';
+import { item, reader, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
+import { SEAM, byACircle, byPaint, fromStretch, paint, ruled, wall, type PaintCut, type Wedge } from './cut-rule';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
@@ -37,33 +36,9 @@ const TURN = Math.PI * 2;
 // The test's own lengths, in L: how close the places asked are, how far past the paint they reach.
 const STEP = 0.067;
 const PAST = 0.3;
-// How far a round thing that cuts may be laid off its circle (the painter's own word for the holed mark:
-// a share of the pale edge's width, numbers.ts, STRIP.rimOff), and how near a cut a place is not asked.
-const OFF = w.pale * STRIP.rimOff;
-const SEAM = OFF + 0.004;
-// How far the paint of a piece cut beside a wall may part from a circle of the whole mark (hole.test.ts, ARC).
-const ARC = w.pale / 2;
 // The places begin a little off the card's own lines (hole.test.ts: a place on a seam of two pieces says nothing).
 const OFF_X = 0.0131;
 const OFF_Y = 0.0277;
-
-type PaintCut = NonNullable<WorldItem['paintCut']>;
-type Box = NonNullable<PaintCut['boxes']>[number];
-type Wedge = NonNullable<PaintCut['wedges']>[number];
-
-/** A wall as the contract says a box: the capsule's two ends, `size` its radius, `size2` half the box that holds it, `angle` its way. */
-function wall(x: number, y: number, x2: number, y2: number, size: number): Box {
-  const along = Math.hypot(x2 - x, y2 - y);
-  return { x, y, x2, y2, size, size2: along / 2 + size, angle: along > 0 ? Math.atan2(y2 - y, x2 - x) : 0 };
-}
-
-function fromStretch(x: number, y: number, ax: number, ay: number, bx: number, by: number): number {
-  const dx = bx - ax;
-  const dy = by - ay;
-  const long = dx * dx + dy * dy;
-  const t = long > 0 ? Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / long)) : 0;
-  return Math.hypot(x - ax - dx * t, y - ay - dy * t);
-}
 
 const AT = { x: 10.3, y: 8.1 } as const;
 const MARKS: Record<string, WorldItem> = {
@@ -112,82 +87,6 @@ const FORMS = [
   { name: 'late in its tell', form: 'tell', t: 0.8 },
   { name: 'in its strike', form: 'live', t: 1 },
 ] as const;
-
-function paint(it: WorldItem, extra: Partial<WorldSink> = {}): Part[] {
-  const r = recorder(0, 0);
-  const sink = { ...r.sink, ...extra } as WorldSink;
-  if (it.kind === 'warning') warning(it, sink);
-  else hazard(it, sink);
-  return r.parts;
-}
-
-function byPaint(parts: readonly Part[]): Map<string, Part[]> {
-  const out = new Map<string, Part[]>();
-  for (const p of parts) {
-    const key = `${p.colour.toString(16)} at ${p.alpha}`;
-    const list = out.get(key);
-    if (list) list.push(p);
-    else out.set(key, [p]);
-  }
-  return out;
-}
-
-function byACircle(parts: readonly Part[], x: number, y: number): boolean {
-  for (const p of parts) {
-    if (p.shape === 'box' || p.shape === 'tri') continue;
-    const d = Math.hypot(x - p.x, y - p.y);
-    if (Math.abs(d - p.sx) <= ARC) return true;
-    const inner = p.shape === 'annulus' ? p.p0 : p.shape === 'sector' ? p.p1 : 0;
-    if (inner > 0 && Math.abs(d - p.sx * inner) <= ARC) return true;
-  }
-  return false;
-}
-
-/** The wedge a way lies in, by the contract's order (once round from the first `from`). */
-function wedgeAt(wedges: readonly Wedge[], way: number): Wedge | null {
-  if (wedges.length === 0) return null;
-  const first = wedges[0]!.from;
-  let a = way - first;
-  a -= Math.floor(a / TURN) * TURN;
-  for (const g of wedges) if (a >= g.from - first && a < g.to - first) return g;
-  return wedges[wedges.length - 1]!;
-}
-
-/**
- * The contract's sentence of one place, read by the test: `yes` where the cut leaves the place to the grown
- * mark, `no` where it takes it, `seam` where the place lies too near a cut to be asked.
- */
-function ruled(cut: PaintCut, mark: WorldItem, x: number, y: number): 'yes' | 'no' | 'seam' {
-  let taken = false;
-  if (cut.ring) {
-    const d = Math.hypot(x - cut.ring.x, y - cut.ring.y) - cut.ring.r;
-    if (Math.abs(d) <= SEAM) return 'seam';
-    if (d > 0) taken = true;
-  }
-  for (const b of cut.boxes ?? []) {
-    const d = fromStretch(x, y, b.x, b.y, b.x2, b.y2) - b.size;
-    if (Math.abs(d) <= SEAM) return 'seam';
-    if (d < 0) taken = true;
-  }
-  if (cut.wedges) {
-    const d = Math.hypot(x - mark.x, y - mark.y);
-    if (d <= SEAM) return 'seam';
-    const way = Math.atan2(y - mark.y, x - mark.x);
-    for (const g of cut.wedges) {
-      for (const side of [g.from, g.to]) {
-        const along = Math.cos(way - side) * d;
-        if (along > 0 && Math.abs(Math.sin(way - side) * d) <= SEAM) return 'seam';
-      }
-    }
-    const g = wedgeAt(cut.wedges, way);
-    if (!g) taken = true;
-    else {
-      if (Math.abs(d - g.r) <= SEAM) return 'seam';
-      if (d > g.r) taken = true;
-    }
-  }
-  return taken ? 'no' : 'yes';
-}
 
 function bounds(card: Card): [number, number, number, number] {
   const r = card.r + o + PAST;
@@ -260,6 +159,16 @@ describe('the paint of a mark stops at a wall (R95, MARKS 22)', () => {
     'a ring wall and a wall whose numbers are no numbers': () => ({ ring: { x: Number.NaN, y: AT.y, r: 3 }, boxes: [{ x: AT.x, y: Number.NaN, x2: AT.x + 1, y2: AT.y, size: 1, size2: 1.5, angle: 0 }] }),
     'wedges once round, each at its whole length': (mark) => ({ wedges: [{ from: 0.2, to: 2.9, r: whole(mark) }, { from: 2.9, to: 4.1, r: whole(mark) }, { from: 4.1, to: 0.2 + TURN, r: whole(mark) }] }),
     'wedges whose numbers are no numbers': (mark) => ({ wedges: [{ from: 0.2, to: Number.NaN, r: whole(mark) * 0.2 }, { from: 2.9, to: 0.2 + TURN, r: whole(mark) }] }),
+    // The sweep of wall-cut.ts (O2699): in each of these the SOUND parts would cut the mark if the word were read part by part.
+    'wedges, one of them ending before it begins, the others short': (mark) => ({ wedges: [{ from: 0.2, to: 2.9, r: whole(mark) * 0.2 }, { from: 2.9, to: 0.2, r: whole(mark) * 0.3 }] }),
+    'wedges, one of them of no width, the others short': (mark) => ({ wedges: [{ from: 0.2, to: 2.9, r: whole(mark) * 0.2 }, { from: 2.9, to: 2.9, r: whole(mark) * 0.3 }, { from: 2.9, to: 0.2 + TURN, r: whole(mark) * 0.3 }] }),
+    'wedges, one of them with a reach that is no number, the others short': (mark) => ({ wedges: [{ from: 0.2, to: 2.9, r: Number.NaN }, { from: 2.9, to: 0.2 + TURN, r: whole(mark) * 0.3 }] }),
+    'wedges, one of them beginning at no number, the others short': (mark) => ({ wedges: [{ from: Number.NEGATIVE_INFINITY, to: 2.9, r: whole(mark) * 0.2 }, { from: 2.9, to: 0.2 + TURN, r: whole(mark) * 0.3 }] }),
+    'a wall across the mark with a body of no number': () => ({ boxes: [{ x: AT.x - 1, y: AT.y, x2: AT.x + 1, y2: AT.y, size: Number.POSITIVE_INFINITY, size2: 1.5, angle: 0 }] }),
+    'a wall across the mark with a body less than none': () => ({ boxes: [{ x: AT.x - 1, y: AT.y, x2: AT.x + 1, y2: AT.y, size: -0.5, size2: 1.5, angle: 0 }] }),
+    'a wall across the mark that ends at no number': () => ({ boxes: [{ x: AT.x - 1, y: AT.y, x2: Number.POSITIVE_INFINITY, y2: AT.y, size: 0.5, size2: 1.5, angle: 0 }] }),
+    'a ring wall inside the mark with a reach of no number': () => ({ ring: { x: AT.x, y: AT.y, r: Number.NaN } }),
+    'wedges once round, each short of its whole length by less than a millionth of it': (mark) => ({ wedges: [{ from: 0.2, to: 2.9, r: whole(mark) * (1 - 5e-7) }, { from: 2.9, to: 4.1, r: whole(mark) * (1 - 2e-7) }, { from: 4.1, to: 0.2 + TURN, r: whole(mark) }] }),
   };
   for (const [name, make] of Object.entries(SAME)) {
     it(`${name}: the parts laid are the whole mark's own, number for number`, () => {

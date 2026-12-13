@@ -513,8 +513,12 @@ function rampsOf(q: Asked, marks: readonly number[], feeds: readonly Feed[], fad
   pts.push(at(0));
   for (const s of order) if (s > same && s < q.len - same && s - pts[pts.length - 1]!.s > same) pts.push(at(s));
   if (q.len - pts[pts.length - 1]!.s > same) pts.push(at(q.len));
-  /** Halve the stretch from `a` to `b` to the place where `first` stops holding (it holds at `a`). */
-  const found = (a: number, b: number, first: (s: number) => boolean): number => {
+  /**
+   * Halve the stretch from `a` to `b` to the place where `first` stops holding (it holds at `a`). `past`: the
+   * nearest place found where it holds no more, in place of the middle of the last halving (`b` itself where
+   * it holds all along).
+   */
+  const found = (a: number, b: number, first: (s: number) => boolean, past = false): number => {
     let lo = a;
     let hi = b;
     for (let k = 0; k < HALVINGS; k++) {
@@ -523,10 +527,14 @@ function rampsOf(q: Asked, marks: readonly number[], feeds: readonly Feed[], fad
       if (first(m)) lo = m;
       else hi = m;
     }
-    return (lo + hi) / 2;
+    return past ? hi : (lo + hi) / 2;
   };
+  // What gives the way on a stretch beside a covered place: a covered place names no box, so the place a
+  // hair off it, on the stretch's side, is asked in its stead (nothing where the stretch is covered too).
+  const beside = (p: At, toward: number): number => (p.by === -1 && p.way === 0 ? wayAt(q, feeds, p.s + toward * same * 0.5).by : p.by);
   // Where another box (or a joint's reach) becomes the nearest between two asked places: asked too. More
-  // than once over: a third may stand between.
+  // than once over: a third may stand between. The place asked is the first found past the change, so that
+  // what gives its way is the newcomer and the next round seeks on from it.
   for (let round = 0; round < KINK_ROUNDS; round++) {
     const more: At[] = [];
     let any = false;
@@ -534,8 +542,10 @@ function rampsOf(q: Asked, marks: readonly number[], feeds: readonly Feed[], fad
       const a = pts[i]!;
       const b = pts[i + 1]!;
       more.push(a);
-      if (a.by === b.by || a.by === -1 || b.by === -1 || (a.way >= whole && b.way >= whole)) continue;
-      const s = found(a.s, b.s, (m) => wayAt(q, feeds, m).by === a.by);
+      const from = beside(a, 1);
+      const to = beside(b, -1);
+      if (from === to || from === -1 || to === -1 || (a.way >= whole && b.way >= whole)) continue;
+      const s = found(a.s, b.s, (m) => wayAt(q, feeds, m).by === from, true);
       if (s - a.s > same && b.s - s > same) { more.push(at(s)); any = true; }
     }
     more.push(pts[pts.length - 1]!);

@@ -1,0 +1,135 @@
+{
+ "made": "python3 assets-src/walls-la1/proof_gate_way.py out/work/floors/gate-way-before out/work/floors/gate-way de46a9881e3500b106fd1acd8164050cfd58022b 18b33f7050b1360aa0b10b3856244b7334320f1c \"main 57b00891\"",
+ "dry": false,
+ "the_tree_before": "de46a9881e3500b106fd1acd8164050cfd58022b",
+ "the_tree_mended": "18b33f7050b1360aa0b10b3856244b7334320f1c",
+ "the_tree_of_this_script": "8f00d4cb1e8d35468972984c96cec686602e3a56",
+ "main": "main 57b00891",
+ "GROW_px": 3,
+ "the_gates_width_L": 2,
+ "the_broadest_thing_past_a_wall_L": 2.192127,
+ "the_stills_made_by": [
+  "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --in 2.4 --interface off --wait 1.5 --calm 8,1.1 --source --pack out/work/floors/assets --name before --out out/work/floors/gate-way-before",
+  "node tests/world/floors/dev/game-still.mjs --level LA1.3 --windows wide,phoneUpright --in 2.4 --interface off --wait 1.5 --calm 8,1.1 --source --pack out/work/floors/assets --name mended --out out/work/floors/gate-way"
+ ],
+ "site": {
+  "from": "the source (tests/world/floors/dev/source-site.mjs): no built site",
+  "packsFolder": "out/work/floors/assets",
+  "packsFromTheFolder": {
+   "common": 6,
+   "la1": 36
+  },
+  "packsOfThePagesOwnFolder": {
+   "ui": 496,
+   "items": 84
+  },
+  "missing": []
+ },
+ "windows": [
+  {
+   "window": "wide",
+   "before": "out/work/floors/gate-way-before/game-LA1.3-before-wide-plain.png",
+   "sha256_before": "f4f65ab0e749fbbd0ade5b07f99812359bea81bac9897d0a0de021db8a7ad14c",
+   "mended": "out/work/floors/gate-way/game-LA1.3-mended-wide-plain.png",
+   "sha256_mended": "ec0a93b74bd8f73395aa822aa304e859bb38dcb4981b0c0b0f17e5fc1a129bb9",
+   "tick": 802,
+   "enemies": 10,
+   "rider": {
+    "x": 0,
+    "y": -15.427999999999967
+   },
+   "view": {
+    "x": 0,
+    "y": -15.832999999999975,
+    "w": 18,
+    "h": 10.125,
+    "zoom": 0.75,
+    "hudTop": 2.594
+   },
+   "px_a_L": 106.667,
+   "the_face_line_row_px": 308.9,
+   "the_ways_columns_px": [
+    853.3,
+    1066.7
+   ],
+   "px_that_differ": 13245,
+   "of_them_inside_the_way": 13245,
+   "they_lie_in_px": [
+    897,
+    0,
+    1036,
+    146
+   ],
+   "the_last_fall_of_the_knights_health_tick": 790,
+   "calm_at_tick": null
+  },
+  {
+   "window": "phoneUpright",
+   "before": "out/work/floors/gate-way-before/game-LA1.3-before-phoneUpright-plain.png",
+   "sha256_before": "3216e745c9ffd2253c538d4c6b140aaf0268bf8da178be0b55cf75f417ee14cb",
+   "mended": "out/work/floors/gate-way/game-LA1.3-mended-phoneUpright-plain.png",
+   "sha256_mended": "431787d3e564a06f1f114ed39196eff81504ed14d92b221f19906addb402b974",
+   "tick": 802,
+   "enemies": 11,
+   "rider": {
+    "x": 0,
+    "y": -15.427999999999967
+   },
+   "view": {
+    "x": 0,
+    "y": -14.029125,
+    "w": 9.16875,
+    "h": 19.87725,
+    "zoom": 0.75,
+    "hudTop": 5.957
+   },
+   "px_a_L": 128.589,
+   "the_face_line_row_px": 767.4,
+   "the_ways_columns_px": [
+    460.9,
+    718.1
+   ],
+   "px_that_differ": 43204,
+   "of_them_inside_the_way": 26554,
+   "they_lie_in_px": [
+    348,
+    186,
+    681,
+    571
+   ],
+   "the_last_fall_of_the_knights_health_tick": 801,
+   "calm_at_tick": null
+  }
+ ],
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - The upper gate's way past the wall, before and mended, LA1.3, the computer and the upright phone at true size, main 57b00891 - 1870x2770.jpg",
+   "bytes": 1569536,
+   "quality": 92,
+   "size": [
+    1870,
+    2770
+   ]
+  }
+ ],
+ "the_panels_cuts": [
+  {
+   "window": "wide",
+   "cut_px": [
+    586,
+    0,
+    1333,
+    416
+   ]
+  },
+  {
+   "window": "phoneUpright",
+   "cut_px": [
+    140,
+    60,
+    1040,
+    883
+   ]
+  }
+ ]
+}

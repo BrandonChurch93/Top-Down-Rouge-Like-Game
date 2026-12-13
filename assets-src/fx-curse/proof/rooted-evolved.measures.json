@@ -1,0 +1,966 @@
+{
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.",
+ "main": "817cc4b7",
+ "head": "8423aa89",
+ "seed": 20261202,
+ "underTheKnightAtThisHead": [
+  [
+   "mutation_steel",
+   "circle"
+  ],
+  [
+   "mutation_frost",
+   "sector"
+  ],
+  [
+   "knight_lance",
+   "capsule"
+  ],
+  [
+   "unbroken_charge",
+   "capsule"
+  ],
+  [
+   "frost_horn",
+   "sector"
+  ],
+  [
+   "blight_curse",
+   "capsule"
+  ],
+  [
+   "saints_ray",
+   "box"
+  ],
+  [
+   "cathedral_of_dawn",
+   "box"
+  ],
+  [
+   "spiked_flail",
+   "circle"
+  ],
+  [
+   "comet_flail",
+   "circle"
+  ],
+  [
+   "fireball",
+   "circle"
+  ]
+ ],
+ "list": [],
+ "rows": [
+  {
+   "row": "knight_lance|LA1.1|evolved|capsule",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: Sunderlance, the knight and the horse read whole over the couch's fire in all four ways; up the screen it rises from behind his plume, left and right it runs out from under the horse. What a fresh eye may fault, slight: the fire leaves from the hooves and not from the lance's point (one thing reads as another)."
+   },
+   "pairStands": true,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "knight_lance-la1-1-phoneUpright-evolved-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 49427,
+      "tick": 49084,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       400,
+       1003,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.06791656441715,
+       198.7464458820989
+      ],
+      "sha256": "ecd670293496ffcc527bff2450052127d6b03ec250e987b06d86e92130d34fa3"
+     },
+     {
+      "file": "knight_lance-la1-1-phoneUpright-evolved-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 49047,
+      "tick": 48724,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       440,
+       975,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.8260147239264,
+       198.17366522960015
+      ],
+      "sha256": "b68570f9e6ee7d776d5ddbacb0f20e383335448eca1a0836457f301a74510707"
+     },
+     {
+      "file": "knight_lance-la1-1-phoneUpright-evolved-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 49140,
+      "tick": 48797,
+      "rank": 5,
+      "listed": 8,
+      "cut": [
+       456,
+       1010,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.54987239263755,
+       198.19453753642028
+      ],
+      "sha256": "7fd87aa74eaf6e3c886705607a0826ad65831714bfb647789f114ad11c509eb7"
+     },
+     {
+      "file": "knight_lance-la1-1-phoneUpright-evolved-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 50652,
+      "tick": 50309,
+      "rank": 5,
+      "listed": 8,
+      "cut": [
+       435,
+       1323,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.63166380368102,
+       198.563497950802
+      ],
+      "sha256": "47d6278e8bbf308247d3c59d71e44aee1fdb3c60877f80bc5974593c83686d10"
+     }
+    ]
+   }
+  },
+  {
+   "row": "knight_lance|LA1.3|evolved|capsule",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: whole in all four ways on both windows; a ruin on the ground stands before the fire where the fire runs behind it, as a thing of the ground should."
+   },
+   "pairStands": true,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "knight_lance-la1-3-phoneUpright-evolved-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 19326,
+      "tick": 19003,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       400,
+       1004,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.68504294478532,
+       199.04148813341885
+      ],
+      "sha256": "2895503771046deee64c8cc047eb82da514b86eb58ae5adba69bd83a9e6d7162"
+     },
+     {
+      "file": "knight_lance-la1-3-phoneUpright-evolved-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 19110,
+      "tick": 18787,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       231,
+       973,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.5330208588956,
+       198.13657472738942
+      ],
+      "sha256": "b239b30025664c82dc9b556b65f6b3bd59d09d60d95e33382b732d81bddd9785"
+     },
+     {
+      "file": "knight_lance-la1-3-phoneUpright-evolved-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 18391,
+      "tick": 18068,
+      "rank": 5,
+      "listed": 8,
+      "cut": [
+       457,
+       1644,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.1276588957055,
+       198.28162849488763
+      ],
+      "sha256": "fc8ec129254de09406266cefe0deac993ce2463723a2d981c073222658228f21"
+     },
+     {
+      "file": "knight_lance-la1-3-phoneUpright-evolved-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 18606,
+      "tick": 18283,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       432,
+       1295,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.67186748466258,
+       198.64122250311289
+      ],
+      "sha256": "703b7a2fbf14ca16d489940af8c8ed8ddf45aa417838d7586a57d700e18c9f0d"
+     }
+    ],
+    "wide": [
+     {
+      "file": "knight_lance-la1-3-wide-evolved-capsule-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 36688,
+      "tick": 36101,
+      "rank": 5,
+      "listed": 8,
+      "cut": [
+       787,
+       340,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.31759999999997,
+       191.8431999999998
+      ],
+      "sha256": "9de4da1c81a0423637d7eeebfb7fe0d476885c20fe9f1a35807e05b9e4b1941d"
+     },
+     {
+      "file": "knight_lance-la1-3-wide-evolved-capsule-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 32122,
+      "tick": 31637,
+      "rank": 5,
+      "listed": 8,
+      "cut": [
+       1171,
+       444,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.03168000000005,
+       185.98911999999996
+      ],
+      "sha256": "48f4ee88d7b183dd214b63d957ed36402d080f5220dabab20269da38b8c1d630"
+     },
+     {
+      "file": "knight_lance-la1-3-wide-evolved-capsule-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 32194,
+      "tick": 31709,
+      "rank": 5,
+      "listed": 8,
+      "cut": [
+       974,
+       432,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.50271999999995,
+       185.18207999999993
+      ],
+      "sha256": "8ee4ab90d9501ddaced7c99b0fffda0c3075ee466c8f7907ce47d4379c0b68fe"
+     },
+     {
+      "file": "knight_lance-la1-3-wide-evolved-capsule-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 32574,
+      "tick": 32069,
+      "rank": 5,
+      "listed": 8,
+      "cut": [
+       593,
+       351,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.67967999999996,
+       185.5260800000001
+      ],
+      "sha256": "6107d68d5483ba1d6c2c6c2ed9a9ecfb83df2ab4d425cb14c96658cba3a95aae"
+     }
+    ]
+   }
+  },
+  {
+   "row": "frost_horn|LA1.3|evolved|sector",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: Horn of the Long Winter, the knight and the horse read whole over the cone of ice in all four ways on both windows; up the screen the cone rises from behind him. Slight: the cone's point lies at the hooves (one thing reads as another)."
+   },
+   "pairStands": true,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "frost_horn-la1-3-phoneUpright-evolved-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 33677,
+      "tick": 33212,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       419,
+       1001,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.87115828220863,
+       198.77500056597364
+      ],
+      "sha256": "3635e9892223e3a5ac55cb3a72698051fe752f1184d8578a645fbeb245befe79"
+     },
+     {
+      "file": "frost_horn-la1-3-phoneUpright-evolved-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 31589,
+      "tick": 31124,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       438,
+       1335,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.75348220858893,
+       198.5999999999999
+      ],
+      "sha256": "6b3fd4ce09e2327d60a1475da5cb9b0d23272bc8f1d2d28a93b1c799aff7c687"
+     },
+     {
+      "file": "frost_horn-la1-3-phoneUpright-evolved-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 34685,
+      "tick": 34220,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       458,
+       670,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.413226993865,
+       198.57997207863275
+      ],
+      "sha256": "379456cc4288157e6288e811faa2cd853cbc026c96f4db49f83effe4b78c5437"
+     },
+     {
+      "file": "frost_horn-la1-3-phoneUpright-evolved-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 30561,
+      "tick": 30116,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       682,
+       1031,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.34896687116577,
+       199.0114688903143
+      ],
+      "sha256": "cae20266726a88da68ae25eb8309d23b7ed2d56d2a1ddb6218b925429eab8999"
+     }
+    ],
+    "wide": [
+     {
+      "file": "frost_horn-la1-3-wide-evolved-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 0.0,
+      "show": 17575,
+      "tick": 17252,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       1442,
+       377,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.77599999999984,
+       191.87919999999997
+      ],
+      "sha256": "51d2e5508cb7e6ff8fcbce1f6659bf5dc21146d2ff6133b7e01aaf963a7a559d"
+     },
+     {
+      "file": "frost_horn-la1-3-wide-evolved-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 17647,
+      "tick": 17324,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       1571,
+       367,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.45119999999997,
+       192.02480000000003
+      ],
+      "sha256": "455421f89409286efeee3bd38a615721ab6da3c3e809053f7eb9e92d3a241783"
+     },
+     {
+      "file": "frost_horn-la1-3-wide-evolved-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 17883,
+      "tick": 17540,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       1176,
+       613,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.40319999999997,
+       191.57359999999994
+      ],
+      "sha256": "9fac2fc1d3201475cb5d29305f43617c57e3402f118bd8b8891d6f65e31063df"
+     },
+     {
+      "file": "frost_horn-la1-3-wide-evolved-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 0.0,
+      "show": 19611,
+      "tick": 19268,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       803,
+       415,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.23199999999997,
+       191.69439999999997
+      ],
+      "sha256": "96489245d6eb49366705bf7093b785877027a261156a381f40b48f902d1ecbbc"
+     }
+    ]
+   }
+  },
+  {
+   "row": "greatsword|LA1.1|evolved|sector",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: Crimson Oath, the white cut stands beyond the knight and the horse in all four ways; where it is up the screen his plume and the lance stand before it. ['greatsword','sector'] is not in the list and none is wanted, as the plain form's line of the first sweep says: the pale reach lies on the ground and the bright edge stands at the reach's end, beyond him."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "greatsword-la1-1-phoneUpright-evolved-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 7.5,
+      "show": 37922,
+      "tick": 37559,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       409,
+       1021,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.15272638036743,
+       198.77911380799037
+      ],
+      "sha256": "50ad3330d8e817eafbe06905418991a58f1cdc91138056354fbc639a8d9d7c5d"
+     },
+     {
+      "file": "greatsword-la1-1-phoneUpright-evolved-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 15.0,
+      "show": 38060,
+      "tick": 37697,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       406,
+       989,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.88720981595122,
+       198.1615685132208
+      ],
+      "sha256": "180c49746745bd56c938c79ad25df59b72a898798eae229149d72e98e8cda423"
+     },
+     {
+      "file": "greatsword-la1-1-phoneUpright-evolved-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 38012,
+      "tick": 37649,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       412,
+       996,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.955322699386,
+       198.80360833805616
+      ],
+      "sha256": "1bf6620decfbc58dd4f002c2d9463e9bc2a685ffd9b1c41cdfec3903193ff84b"
+     },
+     {
+      "file": "greatsword-la1-1-phoneUpright-evolved-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 7.5,
+      "show": 37906,
+      "tick": 37543,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       411,
+       1013,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.78452024539808,
+       198.84582006756978
+      ],
+      "sha256": "0177eff2e07d73239eab03dbb6f6fdc356ef1e5be99e1c29bb6677110ef71975"
+     }
+    ]
+   }
+  },
+  {
+   "row": "greatsword|LA1.1|evolved|turn",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: the whole turn, the pale round of the cut lies on the ground about him and does not wash him; the bright edge stands beyond him; he reads whole. Not in the list and none wanted."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "greatsword-la1-1-phoneUpright-evolved-sector-turn.png",
+      "asked": "turn",
+      "also": [],
+      "off": null,
+      "show": 37890,
+      "tick": 37527,
+      "rank": 5,
+      "listed": 7,
+      "cut": [
+       342,
+       906,
+       480,
+       480
+      ],
+      "knightAt": [
+       240.47422085889548,
+       278.3637949731087
+      ],
+      "sha256": "86a5701faf89263c975da64a9426cbf805a60180eb748543694a4c211fe79b83"
+     }
+    ]
+   }
+  },
+  {
+   "row": "greatsword|LA1.3|evolved|sector",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: whole in all four ways on both windows. ['greatsword','sector'] is not in the list and none is wanted, as the plain form's line of the first sweep says: the pale reach lies on the ground and the bright edge stands at the reach's end, beyond him."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "greatsword-la1-3-phoneUpright-evolved-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 15.0,
+      "show": 27923,
+      "tick": 27479,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       424,
+       1815,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.8784122699385,
+       198.94051692261246
+      ],
+      "sha256": "164de291f155f42e2939330c2653fbe5476adebe5b507a7748ca3f12c61d6a51"
+     },
+     {
+      "file": "greatsword-la1-3-phoneUpright-evolved-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 0.0,
+      "show": 27944,
+      "tick": 27500,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       363,
+       1719,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.49721717791408,
+       198.408913707882
+      ],
+      "sha256": "2209d22fb88182e1313f876f368556c59dc5eef1c67fb78a85868b74f2f93188"
+     },
+     {
+      "file": "greatsword-la1-3-phoneUpright-evolved-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 7.5,
+      "show": 27769,
+      "tick": 27325,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       432,
+       2039,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.9312957055214,
+       198.51987322189962
+      ],
+      "sha256": "fd59e8e57a07fa8bb3c96ab51a69cd54d7ccd1d78fc8901a56084ab26a351758"
+     },
+     {
+      "file": "greatsword-la1-3-phoneUpright-evolved-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 7.5,
+      "show": 27854,
+      "tick": 27410,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       142,
+       1856,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.01109693251533,
+       198.09410708221685
+      ],
+      "sha256": "616eb5f4057a8e48b677bd30d4bf67ba4331e3f1d074f73566738b8c23ad1a56"
+     }
+    ],
+    "wide": [
+     {
+      "file": "greatsword-la1-3-wide-evolved-sector-right.png",
+      "asked": "right",
+      "also": [],
+      "off": 7.5,
+      "show": 29293,
+      "tick": 28849,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       206,
+       653,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.04879999999991,
+       192.2464
+      ],
+      "sha256": "bf69e9ac0621e8271a0f8e393990c94b8886524f5ac6bb1a9ee5a4ef4f906639"
+     },
+     {
+      "file": "greatsword-la1-3-wide-evolved-sector-down.png",
+      "asked": "down",
+      "also": [],
+      "off": 7.5,
+      "show": 29654,
+      "tick": 29210,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       782,
+       400,
+       320,
+       320
+      ],
+      "knightAt": [
+       160.06960000000004,
+       192.26560000000006
+      ],
+      "sha256": "5ac78f2b741d97b5b50aa1dc16512f713e126af66777a38c609e5b7e7ad421d5"
+     },
+     {
+      "file": "greatsword-la1-3-wide-evolved-sector-left.png",
+      "asked": "left",
+      "also": [],
+      "off": 0.0,
+      "show": 29399,
+      "tick": 28955,
+      "rank": 5,
+      "listed": 15,
+      "cut": [
+       741,
+       647,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.89600000000007,
+       192.12000000000012
+      ],
+      "sha256": "b20aec1bcf2844e7347c6aaa79b7bb35456a24ff52cb7f1f6e2ae2af02cced86"
+     },
+     {
+      "file": "greatsword-la1-3-wide-evolved-sector-up.png",
+      "asked": "up",
+      "also": [],
+      "off": 15.0,
+      "show": 29258,
+      "tick": 28814,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       85,
+       517,
+       320,
+       320
+      ],
+      "knightAt": [
+       159.59679999999992,
+       191.9351999999999
+      ],
+      "sha256": "a274e849de77c5bf7647132ddafcdbef9890b50ccd2c0b767dd9776d9af13ec4"
+     }
+    ]
+   }
+  },
+  {
+   "row": "greatsword|LA1.3|evolved|turn",
+   "verdict": {
+    "through": "no",
+    "faults": "none of the kind parts pass through each other: the whole turn on both windows, he reads whole over the pale round, the bright edge beyond him. Not in the list and none wanted."
+   },
+   "pairStands": false,
+   "cells": {
+    "phoneUpright": [
+     {
+      "file": "greatsword-la1-3-phoneUpright-evolved-sector-turn.png",
+      "asked": "turn",
+      "also": [],
+      "off": null,
+      "show": 27752,
+      "tick": 27308,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       375,
+       1996,
+       480,
+       480
+      ],
+      "knightAt": [
+       240.45728834355828,
+       278.5284926234767
+      ],
+      "sha256": "e55447b6966dc7dad81a4ded1380d7919e014ec004f7b27c00af1bfc159bcdff"
+     }
+    ],
+    "wide": [
+     {
+      "file": "greatsword-la1-3-wide-evolved-sector-turn.png",
+      "asked": "turn",
+      "also": [],
+      "off": null,
+      "show": 29276,
+      "tick": 28832,
+      "rank": 5,
+      "listed": 9,
+      "cut": [
+       67,
+       508,
+       480,
+       480
+      ],
+      "knightAt": [
+       240.2911999999999,
+       272.2840000000001
+      ],
+      "sha256": "cd64ff258782deb0e80ee83f786c1bd4de70998204722496ca86da40d8ee699e"
+     }
+    ]
+   }
+  }
+ ],
+ "pages": {
+  "frost_horn|LA1.3|phoneUpright": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:28 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "frost_horn|LA1.3|wide": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:25 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "greatsword|LA1.1|phoneUpright": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:12 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "greatsword|LA1.3|phoneUpright": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:32 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "greatsword|LA1.3|wide": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:27 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "knight_lance|LA1.1|phoneUpright": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:10 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "knight_lance|LA1.3|phoneUpright": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:31 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  },
+  "knight_lance|LA1.3|wide": {
+   "commit": "8423aa89fff847b961eff2ca69bda874df0492a2",
+   "dirty": false,
+   "made": "Dec 10, 2026, 5:26 AM MT",
+   "browser": "159.0.8154.6",
+   "drawing": "software (SwiftShader)"
+  }
+ },
+ "proved": {
+  "cellsShown": 35,
+  "noTwoEqual": true,
+  "everyCellOfTheHeadClean": true,
+  "everyCellAsLargeAsItsCut": true,
+  "throughHim": "the eye's, not measured"
+ },
+ "leaves": [
+  {
+   "file": "Dusk Knight - The shapes rooted at the knight in the game, the evolved forms, Sunderlance, Horn of the Long Winter, Crimson Oath - main 817cc4b7 - 3242x2738.jpg",
+   "bytes": 2900382,
+   "quality": 90
+  },
+  {
+   "file": "Dusk Knight - The shapes rooted at the knight in the game, the evolved forms, Crimson Oath - main 817cc4b7 - 3242x848.jpg",
+   "bytes": 824511,
+   "quality": 95
+  }
+ ],
+ "tag": "the evolved forms",
+ "windows": {
+  "wide": "1920x1080",
+  "phoneUpright": "1179x2556"
+ },
+ "page": "the local trial 8423aa89: this line's 6346da08 with the scene builder's 892919b9 merged under it, handed in nowhere"
+}

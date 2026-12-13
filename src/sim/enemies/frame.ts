@@ -382,6 +382,16 @@ export interface LandRule {
    */
   ended?(state: State, ctx: Ctx, host: Host, e: Enemy, end: RuleEnd): void;
   /**
+   * A giant called helpers (the contract's EnemiesModule.landRuleCalled, src/sim/contract/modules.ts; the
+   * keeper's row O2391; game-plan/boss-cards/LA8-dawnreach-terrace.md l.219: "Called Acolytes: they carry
+   * the land rule as their regular does"): said by the boss once a call, on the tick the helpers are born
+   * and after the last of them is born. `body` is the giant, `born` the helpers of that call in the order
+   * born, each in state.enemies already and each where the boss put it. Every call of every giant is
+   * passed: the rule answers for its own giants and its own carriers among those born, and what it makes
+   * of them is its own (a word in a helper's bag; the rule's file says it). The door keeps no state.
+   */
+  called?(state: State, ctx: Ctx, host: Host, body: Enemy, born: readonly Enemy[]): void;
+  /**
    * A body was killed (by the rider, or by another body's strike), after it let its own hazards go: never
    * on a clear, a despawn or a helper's removal.
    */

@@ -8,20 +8,30 @@
 // back, and that a body no rule answers for is answered as if no rule stood. What a rule does at a giant is
 // held by the rule's own tests (the land rules' agent's glamour.giant.test.ts and formation.giant.test.ts).
 // The list of rules is ridden through a watch on its four readers: each still runs as it is.
+//
+// THE FIFTH WORD (the keeper's row O2391; src/sim/contract/modules.ts, EnemiesModule.landRuleCalled: "The
+// helpers a giant calls, told to the land's rule at their birth ... Of the family of the four calls of R89
+// above, and for the same reason: the giant is the boss's body, the rules live with the enemies. Said by
+// the boss once a call ... `body` is the giant, `born` the helpers of that call in the order born";
+// game-plan/boss-cards/LA8-dawnreach-terrace.md l.219, l.220). Held here in the form of the four: the real
+// module answers it, hands the body and those born on to the list once, as given, and a call no rule
+// answers for leaves the state as it was. The door is lent by the enemies' builder by name (his mail of
+// Dec 10, 2026, 4:56 AM MT); what the rule of LA8 makes of the helpers is held by the rule's own test
+// (tests/sim/enemies/formation.giant-call.test.ts).
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LAND_RULE_STARTS, addEnemy, hashState } from '../../../src/sim/contract/index';
 import type { Enemy, LaidShape, LandRuleEnd, Vec } from '../../../src/sim/contract/index';
-import { rulesAim, rulesEnded, rulesStart, rulesStep } from '../../../src/sim/enemies/rules';
+import { rulesAim, rulesCalled, rulesEnded, rulesStart, rulesStep } from '../../../src/sim/enemies/rules';
 import { bodiesOf, makeBed } from './driver';
 import type { Bed } from './driver';
 
 vi.mock('../../../src/sim/enemies/rules', async (original) => {
   const real = await original<typeof import('../../../src/sim/enemies/rules')>();
-  return { ...real, rulesAim: vi.fn(real.rulesAim), rulesStart: vi.fn(real.rulesStart), rulesStep: vi.fn(real.rulesStep), rulesEnded: vi.fn(real.rulesEnded) };
+  return { ...real, rulesAim: vi.fn(real.rulesAim), rulesStart: vi.fn(real.rulesStart), rulesStep: vi.fn(real.rulesStep), rulesEnded: vi.fn(real.rulesEnded), rulesCalled: vi.fn(real.rulesCalled) };
 });
 
 afterEach(() => {
-  for (const watch of [rulesAim, rulesStart, rulesStep, rulesEnded]) vi.mocked(watch).mockClear();
+  for (const watch of [rulesAim, rulesStart, rulesStep, rulesEnded, rulesCalled]) vi.mocked(watch).mockClear();
 });
 
 /** A heading as a boss's kit names its inherited card (the plan's own, ENEMIES-behaviours.md l.150). */
@@ -141,4 +151,52 @@ describe('R89: each word hands the boss\'s body on to the list of the land\'s ru
     expect(calls[0]![3]).toBe(e);
     expect(calls[0]![4]).toBe(end);
   });
+});
+
+/**
+ * The time limit of each test of the fifth word, in the machine's milliseconds (the lead's rule of Dec 4,
+ * 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack ...; none stands on vitest's own 5,000").
+ * PICK (no line of the plan): the least the rule names. A limit of the clock only: no rule of the game
+ * reads it.
+ */
+const CALLED_LIMIT_MS = 60_000;
+
+/** The helpers of one call, as the boss bears them: the real module's own `spawn`, of the first Ride's first body, beside the giant. */
+function helpersOf(bed: Bed, e: Enemy): Enemy[] {
+  const of = bodiesOf(bed)[0]!;
+  const sides = [-1, 1];
+  return sides.map((side) => bed.ctx.modules.enemies.spawn(bed.state, bed.ctx, {
+    body: of.body, form: 'helper', pos: { x: e.pos.x, y: e.pos.y + side * (e.radius + bed.state.view.h) }, hpMult: 1, hp: null, slot: -1,
+  }));
+}
+
+describe('O2391: the enemies\' module answers the seam\'s fifth word, the helpers a giant calls', () => {
+  it('it is a call of the real module', () => {
+    expect(typeof makeBed().ctx.modules.enemies.landRuleCalled).toBe('function');
+  }, CALLED_LIMIT_MS);
+
+  it('the list is told once of the call, with the giant and those born as the boss gave them, in their order', () => {
+    const bed = makeBed();
+    const e = giant(bed);
+    const born = helpersOf(bed, e);
+    expect(bed.ctx.modules.enemies.landRuleCalled!(bed.state, bed.ctx, e, born)).toBeUndefined();
+    const calls = vi.mocked(rulesCalled).mock.calls;
+    expect(calls.length).toBe(1);
+    expect(calls[0]![0]).toBe(bed.state);
+    expect(calls[0]![1]).toBe(bed.ctx);
+    expect(calls[0]![3]).toBe(e);
+    expect(calls[0]![4]).toBe(born);
+    expect(born.map((b) => b.id)).toEqual([...born].sort((a, b) => a.id - b.id).map((b) => b.id));
+  }, CALLED_LIMIT_MS);
+
+  it('a call no rule answers for leaves the state as it was: no word in a bag, no body moved, nothing said', () => {
+    const bed = makeBed();
+    const e = giant(bed);
+    const born = helpersOf(bed, e);
+    bed.ctx.takeEvents();
+    const before = hashState(bed.state);
+    bed.ctx.modules.enemies.landRuleCalled!(bed.state, bed.ctx, e, born);
+    expect(hashState(bed.state)).toBe(before);
+    expect(bed.ctx.takeEvents()).toEqual([]);
+  }, CALLED_LIMIT_MS);
 });

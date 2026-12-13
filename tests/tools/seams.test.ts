@@ -1,5 +1,5 @@
 // npm run seams (tools/seams.mjs): the commands of the store seams' ledger, a line each.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { HOSTCHECK, SEAMS, lastLine, seamCommands, seamLine, seamsEnd } from '../../tools/seams.mjs';
 import { ledgerCommands } from '../../tools/gate.mjs';
@@ -42,6 +42,24 @@ describe('the commands of the seams\' ledger', () => {
     expect(commands.map((c: { proof: string }) => c.proof).sort()).toEqual(['hostcheck', ...gates].sort());
     expect(commands.length).toBeGreaterThan(1);
     for (const c of commands) expect(c.seams.every((s: string) => /^M12\.\d+$/.test(s))).toBe(true);
+  });
+
+  // Row O387 of work/OWED.md. The seam of the hidden page (game-plan/STORES.md l.179: "Proved by: a test that
+  // hides the page in a run, ends it and opens it again") has two commands in the tree, each started with no
+  // playwright in between (a page playwright holds is never hidden): the save's, on a small page of its own,
+  // and the app's, on the game's own page of dist/. The gate and `npm run seams` run the commands this ledger
+  // names and no other, so a check the ledger does not name is run by nothing.
+  // PICK (game-plan/STORES.md l.179 asks for "a test" and names no command; l.164: "The build chat ticks a
+  // line only when its proof exists"): both are the seam's proofs, each a row. Easy to undo: the app's row.
+  it('names both hidden-page checks for the seam of the hidden page: the save\'s and the game\'s own page\'s', () => {
+    const ledger = seamsLedger(readFileSync(SEAMS.ledger, 'utf8'));
+    const seam = ledger.filter((r: Record<string, string>) => r.opens.startsWith('When the page is hidden'));
+    const hidden = seamCommands(seam).commands;
+    expect(hidden.map((c: { file: string }) => c.file)).toEqual(['tests/app/save/hidden-page-check.mjs', 'tests/app/hidden-page-check.mjs']);
+    expect(new Set(hidden.flatMap((c: { seams: string[] }) => c.seams)).size).toBe(1);
+    // Each is a file of this tree, so the gate runs it and does not read NOT BUILT; and the gate holds the same two.
+    for (const c of hidden) expect(existsSync(c.file), c.file).toBe(true);
+    expect(ledgerCommands(seam).map((c: { file: string }) => c.file)).toEqual(hidden.map((c: { file: string }) => c.file));
   });
 });
 

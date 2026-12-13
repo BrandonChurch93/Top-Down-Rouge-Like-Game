@@ -24,10 +24,32 @@
 // the moment.
 // WHICH RIDES: the bed's own knight who stands, the bed's own seeds, every module the real one, the knight
 // kept alive, no save's first run; nothing moved but the level of the start. Of the rides of those levels
-// two are taken, by what a throwaway probe showed them to hold (the same probe): the first such level on
-// the bed's second seed, where the warning cuts a Chain-Collar Lash's tell and the fight ends inside half
-// the level; and the last such level on the bed's first seed, where the warning cuts a Kennel Call's
-// tell. Each is ridden for half the level: a bound of the test, no figure of the rule.
+// two are taken, by what a throwaway probe showed them to hold: the first such level on the bed's second
+// seed, where the warning meets him alive between two cards (no act of a card, no hazard of his standing)
+// and the fight ends inside half the level; and the last such level but one on the same seed, where the
+// warning cuts a Chain-Collar Lash's tell, its hazard standing. Each is ridden for half the level: a bound
+// of the test, no figure of the rule.
+// THE PINS WERE SET ANEW on the join 932aadc7 (Dec 10, 2026, 11:45 AM MT; the landing builder's word of
+// 11:24 AM MT): the knight's weapons moved (ecc733f9: fireball.ts, thunder_bell.ts, storm_falcons.ts,
+// stormward_snares.ts, pyre_nova.ts) and the seeded rides with them. Before it the first ride met him in
+// the lash's tell and a second ride (the last such level, the first seed) in a Kennel Call's tell. A probe
+// of 24 rides on the join (the bed's stander, its fighter and its kiter, each such level, each seed; 11:29
+// to 11:42 AM MT) found the two rides above and no ride that cuts a Kennel Call: on the others he is dead
+// before the warning or in no card at it. The clauses of the rule were green on the moved rides; the one
+// red was the first clause below, which says what the ride met.
+// AND ANEW on the join of the fifth round (aab567c1 over afdbda1a; Dec 10, 2026, 8:27 PM MT; the landing
+// builder's word of 8:01 PM MT): the rider and field builder's bf290bc3 moved the seeded rides (STATED by
+// him). MEASURED there, this file alone, 8:08 to 8:09 PM MT: 1 red of 20, the same first clause, on the
+// first ride: the warning met him alive in no card, where it had cut the lash's strike. The 19 others
+// were green, the six of the return among them. The same probe of 24 rides on that join (8:09 to 8:22 PM
+// MT) found: beside the knight who stands he is alive at the warning on six rides, in the lash's tell on
+// one (the second ride here, as before), in the lash's recovery on one, in no card on four; beside the
+// fighter he is dead before the warning on all eight; beside the kiter he is alive in no card on all
+// eight. No ride cuts the lash's strike and none a Kennel Call. So the first ride is held as what it is
+// now, the ride of the return, and says so in its first clause; THE LASH'S STRIKE CUT BY A WARNING IS HELD
+// ON NO RIDE OF THIS FILE NOW: every clause of the rule is asked as before, and the one of the cancelled
+// hazard bites on the tell alone. A test of the bed for the strike is owed by the elites builder and is
+// not in this commit. To undo: a ride of the probe that cuts a strike, named here as the first was.
 // HOW HE IS KNOWN: the body whose own act names one of his two cards (Enemy.act.card), and after it every
 // body of the same data id (Enemy.body).
 // THE STEP BEFORE: the last step the fight is null on before the warning (State.boss); what he was on it
@@ -40,12 +62,14 @@
 // the body stood (state.field.gems, coins, chests). The watch is shown to see one: on each ride a body the
 // knight killed leaves a gem so.
 // One clause a test:
-//   the ride is whole: the warning met him alive in the tell of the card named, a hazard of his standing,
-//     the warning ran its length inside the ride, and a body the knight killed left a gem where it stood;
+//   the ride is whole: the warning met him alive as named for the ride (in the tell of his lash, a
+//     hazard of his standing; or between two cards, no hazard of his standing), the warning ran its
+//     length inside the ride, and a body the knight killed left a gem where it stood;
 //   l.69, "withdraws": no body of his is on the field on the warning's first step, nor on any step of the
 //     warning and the fight;
 //   l.69, "cancels pending Kennel Call or Chain-Collar Lash": no hazard of his is left unspent on the
-//     warning's first step or after;
+//     warning's first step or after (asked of both rides; it bites on the ride of the tell alone, where a
+//     hazard of his stood);
 //   l.19, "pending summon": no body that names him its parent is first seen from the warning on;
 //   l.69, "preserving health": the director holds one of his body, with the health and the full health of
 //     the step before;
@@ -64,15 +88,19 @@
 //     arrival grace of his return;
 //   l.697 of the behaviours, "never restore an old aimed strike": his first act after it is a tell begun
 //     after it.
-// NOT HELD HERE: "preserving ... cooldown" (on neither ride is a cooldown of his still running when the
-// warning begins: both meet him inside a tell); "summoned hounds are cleared by the arena boundary with no
-// drops" (no hound of a call is alive at a warning beside these two riders: held with the kiter by
-// hounds-cleared-ride.test.ts); the edge he leaves by and returns through, and its cue; the
-// order and the gap of two elites held at once; a boss that ends the level; every other elite.
+// NOT HELD HERE: a Kennel Call under way at the warning (since the join no ride of the probe meets one:
+// above; so "pending summon" is asked of rides on which no call was pending); "preserving ... cooldown"
+// (not asked here: since the join of the fifth round the first ride meets him between two cards, and
+// what his timers were there was not read); the lash's strike cut by a warning (above); "summoned hounds
+// are cleared by the arena boundary with no drops" (no hound of a call is alive at a warning beside
+// these two riders: held with the kiter by hounds-cleared-ride.test.ts); the edge he leaves by and
+// returns through, and its cue; the order and the gap of two elites held at once; a boss that ends the
+// level; every other elite.
 // SHOWN RED (throwaway changes of the director's and the boss's files, each restored at once, Dec 9, 2026,
 // 8:31 to 8:37 AM MT): every clause of the list but four. The four not shown red: the two that say a ride
 // is whole, the guards', "each waits 0.40 s" (on this ride his first act after his return begins well
 // past the grace, so no change of the grace would turn it) and "never restore an old aimed strike".
+// That was on the pins of Dec 9; on the pins set anew, both times, the throwaways were NOT RUN again.
 // No number of the game is typed: the levels are read from the plan's tables and the data's levels, the
 // warning's length and the grace are the settings', the seeds are the bed's.
 import { describe, expect, it } from 'vitest';
@@ -237,31 +265,40 @@ function said(found: readonly string[]): string {
   return found.length === NONE ? '' : `${found.length}; the first: ${found[NONE]}`;
 }
 
-function ride(level: LevelId, seed: number, cut: string, steps: number): { level: LevelId; seed: number; cut: string; steps: number; watcher: Watcher; run: ReturnType<typeof bedRun> } {
+/** A ride and what its warning meets: the card he is in and its part (null between two cards), and whether a hazard of his stands. */
+interface Ride { level: LevelId; seed: number; cut: string | null; part: string | null; standing: boolean; steps: number; watcher: Watcher; run: ReturnType<typeof bedRun> }
+
+function ride(level: LevelId, seed: number, cut: string | null, part: string | null, standing: boolean, steps: number): Ride {
   const watcher = new Watcher(new StandRider());
   const run = bedRun(`${MASTER}'s withdrawal on ${level}, the knight stands, seed ${seed}`, seed, watcher, { start: startOn(level), capSteps: steps });
-  return { level, seed, cut, steps, watcher, run };
+  return { level, seed, cut, part, standing, steps, watcher, run };
 }
 
 const FIRST = LEVELS[NONE]!;
-const LAST = LEVELS[LEVELS.length - ONCE]!;
+/** The last such level but one (the first, where there is but one). */
+const LAST_BUT_ONE = LEVELS[Math.max(NONE, LEVELS.length - TWO)]!;
+/** The part of a card a warning cuts on these rides (Enemy.act.state). */
+const TELL = 'tell';
+/** Between two cards: no act of a card (the watch's word of it, Seen.card and Seen.word). */
+const NO_CARD = null;
 /** The steps of a ride: half the level's length. A bound, not a figure of the rule. */
 function half(level: LevelId): number {
   return Math.floor(ticksOf(data.level(level).lengthS) / TWO);
 }
-/** The ride whose warning cuts a lash and whose fight ends: the first such level, the bed's second seed. */
-const RETURNS = ride(FIRST, BED_SEEDS[ONCE], LASH, half(FIRST));
-/** The ride whose warning cuts a call: the last such level, the bed's first seed. */
-const CALLS = ride(LAST, BED_SEEDS[NONE], KENNEL, half(LAST));
+/** The ride whose warning meets him between two cards and whose fight ends: the first such level, the bed's second seed. */
+const RETURNS = ride(FIRST, BED_SEEDS[ONCE], NO_CARD, NO_CARD, false, half(FIRST));
+/** The ride whose warning cuts a lash's tell, its hazard standing: the last such level but one, the bed's second seed. */
+const TELLS = ride(LAST_BUT_ONE, BED_SEEDS[ONCE], LASH, TELL, true, half(LAST_BUT_ONE));
 
-describe.each([RETURNS, CALLS])(`${MASTER}'s withdrawal at the first warning of $level beside a knight who stands, seed $seed`, ({ cut, steps, watcher, run }) => {
-  it('the ride is whole: the warning met him alive in the tell of the card named, a hazard of his standing, it ran its length, and a body the knight killed left a gem', () => {
+describe.each([RETURNS, TELLS])(`${MASTER}'s withdrawal at the first warning of $level beside a knight who stands, seed $seed`, ({ cut, part, standing, steps, watcher, run }) => {
+  it('the ride is whole: the warning met him alive as named for the ride (in the part of the card, or between two cards; a hazard of his standing, or none), it ran its length, and a body the knight killed left a gem', () => {
     expect(run.steps).toBe(steps);
     expect(watcher.warned).not.toBe(NO_TICK);
+    expect(watcher.before).not.toBeNull();
     expect(watcher.before?.tick).toBe(watcher.warned - ONCE);
     expect(watcher.before?.card).toBe(cut);
-    expect(watcher.before?.word).toBe('tell');
-    expect(watcher.before?.hazards).toBeGreaterThan(NONE);
+    expect(watcher.before?.word).toBe(part);
+    expect(watcher.before!.hazards > NONE).toBe(standing);
     expect(watcher.fought).toBe(watcher.warned + WARNING);
     expect(watcher.otherGems).toBeGreaterThan(NONE);
   });

@@ -2,6 +2,225 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O2602: THE MENUS' MUSIC SOUNDS ON THE SIX MENUS THE PLAN NAMES FOR IT (Dec 10, 2026, 6:44 AM MT)
+
+MANIFEST MOVED (the pipeline builder's hand, his 25277ad1f35f0a10bcd9eea4ce6657d8f8d46658 merged under this head):
+data set e75bc075e45ffd22f44b01f3dafc356800d3dd36c2f94e71af52ab2932376e67 to
+a8afb1fce3489b98f4a0950943e5f20556a44bb32dbde0b21b69159c4cf21477 (MEASURED: `rg -n dataSetHash src/data/MANIFEST.json`, l.373).
+
+THE ROW AND THE LEAVE: work/OWED.md O2602; the lead's wh13 (5:43 AM): "a rule of the pairing and a test; no audio
+file, no generated sound; the budget stays 0". No audio file is made or moved; 0 credits spent.
+
+THE FAULT, AS A PLAYER WOULD HEAR IT: game-plan/SOUND.md l.1694 gives S027 "from the Title on, through Main and every
+menu that has no track of its own", and l.2319 names those menus. The pairing started S027 at the Title and at Main
+alone, and a loop that sounds is held, not started again; so from the World Map (S028) into Upgrades, the Codex, the
+Stable, the Outfitter, the Loadout or the Settings, the map's music went on. MEASURED red at 9395e9f0 (`npx vitest run
+tests/app/sound-signals.test.ts`: 2 failed, 26 passed; eight screens "S028 sounds, not S027 alone").
+WHERE A PLAYER MEETS IT: not on main 57b00891 today. src/app/core.ts there does not import src/app/sound-signals.ts
+(MEASURED: `rg -n "sound-signals|createAppSounds" src/app/*.ts`, no line outside the map's own file); the screen
+builder's b3eaf5efb28dbbcdb42b6e06a3520aa3677aa9aa wires it (STATED: its core.ts l.40 read by `git show`). The cure
+is heard when his head lands over this one.
+
+HEAD: b9c3179fe660f0deffb51e2cf883d43ad7424c11 before this report (agent/weapons_helper-lent).
+- f5c14404323466eaf2cd704f052d79aa3f45b194: main 57b00891ece29f0883179de1aeb3f2093a1a3a6c merged ONCE under cc476f69
+  (O2601's head, as wh13 asks: one merge, no rebase, no force). One knot, in this file: both sides kept, mine on top.
+- RED FIRST: 9395e9f07bffadb0133124a8937f44ef91bc00a1, tests/app/sound-signals.test.ts, a new group "the menus' theme
+  (work/OWED.md O2602)", two tests.
+- 9bb1ef840a: merge of the pipeline builder's 25277ad1 (agent/data-views-o2602; over his 5bc862d9 with main 57b00891
+  merged once, his red first e289b9d0d). Six hand rows of pipeline/sound-triggers.where.tsv (l.246 to l.251: S027 at
+  app.screen upgrades, codex, stable, outfitter, loadout, settings); sound-triggers.json, its provenance,
+  sound-ends.json and MANIFEST made again by him. His measures (STATED, his mail of 6:28 AM, not run by me): data.mjs
+  0, --check 0, pipeline tests 312 of 312, tsc 0, tests/data with engine-math and no-clock 139 files, 901 passed. The
+  pipeline cannot run in my clone (six files of research/ and references/ are not in my sparse set).
+- b9c3179fe6: five files (MEASURED: `git diff --no-renames --numstat 9bb1ef840a b9c3179fe6`):
+  - src/app/sound-signals.ts (mine, 27 in, 5 out): SCREEN_KEYS gains settings, loadout, outfitter, and the Codex's
+    three screens under the ONE key `codex`; the flag `overRun` (below).
+  - tests/app/sound-signals.test.ts (mine, 9 in, 7 out): the older test of the Codex's press now holds that a tab
+    from one Codex screen to another sends `app.press tab` and no screen.
+  - tests/sound/gen/pairing-gen.ts, LENT by the core math builder (his mail of 6:21 AM, bound 1: "l.378 to l.380
+    alone"): those three lines, now nine (9 in, 3 out): S027 pairs the six keys beside `title` and `main`; the
+    comment stays marked PICK and names l.1694, l.2319, O2602, wh13 and what is NOT paired.
+  - src/sound/ends.json, made by `SOUND_ENDS_WRITE=1 npx vitest run tests/sound/ends.test.ts`, never by hand: 5 lines
+    moved (S024, S026, S028, S029, S033: each loop of a screen now ends at the six keys too).
+  - tests/sound/owed-calls.json, removed and made by `SOUND_CALLS_WRITE=1 npx vitest run tests/sound/callers.test.ts`:
+    6 lines more ("S027 app.screen upgrades|codex|stable|outfitter|loadout|settings"), none less. They are owed
+    calls because nothing of src/ outside the map sends them yet (see WHERE A PLAYER MEETS IT).
+  - NOT MOVED: src/sound/pairing-ahead.json is `{}` as before (bound 4: the pairing does not stand ahead of the
+    data's view; MEASURED: pairing.test.ts prints "1356 cues by the data's view; 0 ahead of it"). No other file of
+    src/sound or tests/sound; ends-gen.ts not touched.
+
+A CORRECTION OF MY OWN WORD: I wrote to the pipeline builder that six loops gain the ends, S032 among them. Five do
+(S024, S026, S028, S029, S033). S032 is no loop; his mail of 6:28 AM says so and the made file agrees.
+
+PICKS, each marked PICK in its file with its undo:
+1. THE SIX AND NO MORE. l.2319 also names Remap keys, the Resume panel and the save views. Those are panels: the app
+   sends `app.panelOpens` for them and no screen, so what sounds under them goes on. Not paired.
+2. THE CODEX IS ONE KEY. l.2319 writes "Codex (UI7-1; UI15-1; UI15-2; UI15-3)" as one thing; the three screens
+   (codex_armoury, codex_bestiary, codex_achievements) send the one key `codex`, so a tab among them sends no screen.
+   The pipeline builder's data names the same one key (his mail of 6:19 AM).
+3. THE SETTINGS OVER A PAUSED RUN SEND NO SCREEN (`overRun`). l.2319 says "Settings" and no word of a run;
+   src/app/core.ts (PAUSE_SETTINGS) opens the Settings over the pause. Sending `settings` there would end the run's
+   music and start the menus' theme inside a run. So the Settings opened from a screen of the pause are treated as a
+   panel is: no screen sent. The pause's screens are read from src/ui/binders/pause.ts, the Settings' from
+   src/ui/binders/settings.ts; no id is typed. To undo: drop `overRun`.
+4. THE TEST READS ITS LIST. The theme is the one music cue the Title starts; its menus are the screens of
+   src/data/ui/screens_menus.json that are no modal, can be opened, and whose title's first word is a whole word of
+   a `member` row of that cue in game-plan/sound/coverage.tsv. That yields title, settings, loadout, outfitter,
+   upgrades, stable and the Codex's three. No screen's id is typed. To undo: a list by hand.
+
+MEASURED on the tree of b9c3179fe6 (two cores, each alone, niced; 1,538 MB free, so single files alone):
+- `npx tsc --noEmit -p tsconfig.json`: no output, exit 0.
+- `npx vitest run tests/app/sound-signals.test.ts`: 28 passed, exit 0. `npx vitest run tests/app/sound-door.test.ts`:
+  12 passed, exit 0.
+- every file of tests/sound ONE BY ONE (`nice -n 10 npx vitest run <file>`, bound 5), each with its exit code:
+  acts.test.ts exit=0 25s, 4 passed; arms.test.ts exit=0 104s, 51 passed; budget.test.ts exit=0 5s, 38 passed
+  buzz.test.ts exit=0 5s, 9 passed; callers.test.ts exit=0 3s, 5 passed; contract3.test.ts exit=0 6s, 11 passed
+  count.test.ts exit=0 37s, 15 passed; cuts.test.ts exit=0 6s, 8 passed; deaf.test.ts exit=0 347s, 34 passed
+  elite.test.ts exit=0 6s, 11 passed; ends.test.ts exit=0 7s, 11 passed; engine.test.ts exit=0 6s, 21 passed
+  glamour.test.ts exit=0 7s, 7 passed; hunt.test.ts exit=0 61s, 6 passed; links.test.ts exit=0 6s, 10 passed
+  matriarch.test.ts exit=0 8s, 4 passed; moved.test.ts exit=0 6s, 7 passed; owed.test.ts exit=0 62s, 133 passed
+  pairing.test.ts exit=0 6s, 9 passed; plan-budget.test.ts exit=0 5s, 7 passed; ramp.test.ts exit=0 3s, 11 passed
+  session.test.ts exit=0 7s, 6 passed; ticks.test.ts exit=0 6s, 12 passed
+  IN ALL: 23 files of 23, each exit 0, 430 passed, 0 failed, 734 s by the script's own count (/tmp/sound-one-by-one.sh).
+
+NOT RUN: the whole `npm test`; `npm run build`; `node pipeline/data.mjs` and the pipeline's tests (his, STATED
+above); tests/data, tests/engine-math.test.ts and tests/no-clock.test.ts on this head; no ride in a browser.
+UNKNOWN: how the six sound in the built game, until the map is wired (the screen builder's head).
+
+WHAT FOLLOWS:
+(a) The screen builder's b3eaf5ef stands over an older copy of src/app/sound-signals.ts: SCREEN_KEYS and `overRun`
+    change under it; told by mail.
+(b) The six lines of tests/sound/owed-calls.json fall when his core sends the screens: the file is lowered by its
+    switch then, by its owner or on his loan.
+(c) If the lead rules that the Settings over a pause SHOULD turn the music to the theme, pick 3 is undone by one flag.
+(d) The loan is in the core math builder's record by his word; he reads this diff by its sha.
+
+## O893, FOR THE SCENE BUILDER: THE BOSS WARNING'S BANNER OVER THE KNIGHT AND A DANGER MARK, COUNTED ON THE FOUR STORED RIDES (Dec 10, 2026, 6:08 AM MT)
+
+MANIFEST NOT MOVED. No stored ride moves. NOT ON THIS BRANCH: the head is
+83899a8fb6d8066488e56c102cf6991eea5b2b25 on agent/weapons_helper-banner, handed to the scene builder by mail at
+6:08 AM MT (his row, his to close; his loan of 5:25 AM: ONE new file, tests/scenes/level/banner-under-ride.test.ts,
+over his 892919b99b00823d08d7eb3b15bf86f69badb878). This section is the record; the file is not carried here.
+
+THE COUNT (MEASURED on the tree of 83899a8f, alone, niced: `nice -n 10 npx vitest run
+tests/scenes/level/banner-under-ride.test.ts`, 1 file, 5 passed, exit 0, 408.02 s; `npx tsc --noEmit -p tsconfig.json`
+no output): on the four stored rides of the first level (judged/la1-1-none-seed-20261202-{wide,ipad,phone-upright,
+phone-sideways}.json; each played whole, its steps the file's, ended in victory, the same data hash) the knight
+lies under the warning's banner on 0 steps, a hazard's mark on 0, an event's mark on 0. The measure is
+game-plan/SCREENS-run.md l.955.
+
+| ride | steps | warning steps (the rules' stage) | steps with the banner on a live screen | least room, banner to the knight's box, px | warning steps with a hazard not spent in the rules |
+|---|---|---|---|---|---|
+| wide | 47742 | 360 | 360 | 213.03 | 18 |
+| ipad | 48554 | 380 | 359 (21 under level_up) | 327.87 | 31 |
+| phoneUpright | 47487 | 380 | 359 (21 under level_up) | 378.26 | 16 |
+| phoneSideways | 49038 | 462 | 357 (level_up 42, chest 21, evolve_fuse_choice 21, evolution 21) | 157.72 | 16 |
+
+Each ride holds two warnings: the first from step 18160 under the screen `teach_captions` (the first boss's
+lesson stands in the warning's place: the walk is a first ride, not a playback), the second on `boss_warning`.
+The plate met is `banner.danger` on every step, never the taller.
+
+THREE THINGS SAID TO HIM WITH THE HEAD:
+1. THE ZERO OF THE MARKS IS A ZERO OF NO MARK. On no warning step of any ride does the picture's list hold an
+   item the scene calls a danger mark (src/scenes/level/in-mark.ts, `isThinningMark`: 0 items). The measure did
+   not bite on these rides. FINDING (MEASURED by a scratch walk of the iPad's ride, deleted): on its 31 warning
+   steps with a hazard the rules hold `enemies/Cut-in`, live, a capsule, and the list holds no item of the kinds
+   hazard, warning or shot. UNKNOWN whether the scene lists it as another kind, culls it, or lacks it: his.
+2. ON 892919b9 ALONE THE FOUR RIDES DO NOT PLAY AS STORED (MEASURED there by `checkReplay(ride, buildModules())`
+   in a scratch test, deleted: matched checkpoints 56 of 114 wide, 58 of 115 iPad, 56 of 111 upright, 58 of 115
+   sideways; the first difference at the first bossDeath checkpoint; the wide ride ends in a death at tick 36308
+   where the file stores a clear). His head carries rules of round B and the rides of T60. So the head holds ONE
+   merge of main 57b00891 (21789a749ad57257952a71a93358650728ef519a, clean; the lead's wh13), on which they play
+   whole. The red commit 0145136956274573dd050c496d977da9f393aa5f stands on 892919b9: 4 failed, 1 passed, by the
+   hold "the ride was played as it was stored" (MEASURED on the form before the last edit of two holds).
+3. `git diff --no-renames --name-only 892919b9 83899a8f -- tests/scenes/level src/scenes/level`: my one file alone
+   (MEASURED).
+
+PICKS. (a) A danger mark is what in-mark.ts calls one, as painted (`boxInPaintedMark`, grown by the data's
+`mark_paint_outset_L`). (b) A warning step is a step on which the rules' `State.boss.stage` is the warning,
+whatever screen stands: the steps under level_up and the like are counted and told apart. (c) The ride is ridden
+as a first ride (`setPlayback` not called), so the lesson's screen is counted too. (d) The banner's box is the
+composed item whose piece is the kit's `banner.danger` or the taller plate its register row names, in window px;
+the scene's side by `pictureCamera() ?? camera` and the larger of width / view.w and height / view.h; a body's
+box is the square of `drawnHeightL(radius)` over its feet (his words of 5:25 AM).
+
+NOT READ: the picture's shake, the warning's red edge, the app's border marks (src/ui/border-danger.ts), the HUD's
+top left and the Pause button of l.955. NOT RUN: tests/app/small-bar-ride.test.ts (not carried), any other file,
+the whole npm test, the build. DISK: the merge of main cost about 890 MB here (assets-src); 1,542 MB free after.
+
+## O2601: THE DESTRIER WON HAS NO LINE (Dec 10, 2026, 5:17 AM MT)
+
+MANIFEST MOVED (the pipeline builder's hand, merged under this head): data set 13368c2d…d4a5 to
+e75bc075e45ffd22f44b01f3dafc356800d3dd36c2f94e71af52ab2932376e67 (MEASURED: `rg -n dataSetHash src/data/MANIFEST.json`, l.373).
+
+THE RULING (pm179 of the lead, 4:10 AM; his wh12, 4:45 AM): the pairing's line `M014 app.mountWon mount_destrier`
+can never be sent truthfully (the mount of the start is won from no lord: src/ui/binders/mount_won.ts l.25, WON);
+it goes from the pairing, with a test that no mount outside WON is paired; no generated sound.
+PICK, named: the ruling stands against game-plan/SOUND.md l.261 (M014 "the Mount won reveal", written of every
+mount); the plan is not edited by me; the rule is read from the data (`unlockOf(mount).land`), no mount's id typed.
+
+HEAD: ebfac0be495b8cbc0ee94a91c8e38e81ac02c9f1 before this report (agent/weapons_helper-lent, over main 817cc4b7).
+- RED FIRST: ec2ac39b0957d629205f36ed4356f761d94785ca, tests/app/sound-signals.test.ts "name, for a mount won, the
+  mounts a lord gives and no other" (MEASURED then: 1 failed, 25 passed). The pipeline builder's red: e4fbfc729.
+- e239994f47: merge of the pipeline builder's 5bc862d9c903a2bd11971231ff70615c5dc7023b (agent/data-views-o2601,
+  over his agent/data-views 6dfddae16e, so THIS HEAD CARRIES HIS DATA LINE whole): pipeline/lib/soundtriggers.mjs
+  reads the lock's land; src/data/sound-triggers.json loses the one pair of M014; provenance and MANIFEST made again.
+  His measures (STATED, his mail of 5:09 AM, not run by me): data.mjs 0, --check 0, pipeline tests 311 of 311,
+  tests/data with engine-math and no-clock 139 files, 901 passed. The pipeline cannot run in my clone
+  (research/ is not checked out).
+- ebfac0be: three files, 4 lines in, 4 out (MEASURED: `git diff --no-renames --stat ec2ac39b HEAD -- tests/sound src/app src/sound`).
+  - src/app/sound-signals.ts (mine): the entry of the start's mount leaves NOT_SENT_YET; the pairing no longer
+    holds the line, so the map owes no excuse for it.
+  - tests/sound/gen/pairing-gen.ts, LENT by the core math builder (his mail of 4:51 AM): the pair
+    `app.mountWon` only where `unlockOf(mount).land !== null`, with a comment naming pm179 and O2601. SAID PLAINLY:
+    his leave was "l.471 alone"; I also added `unlockOf` to the file's import of src/data/index (l.17), without
+    which the line does not compile. Two places, not one; his to accept or turn back.
+  - tests/sound/owed-calls.json, LENT by him: the one line "M014 app.mountWon mount_destrier" gone, lowered by its
+    own switch (`SOUND_CALLS_WRITE=1 npx vitest run tests/sound/callers.test.ts`), not by hand; MEASURED:
+    `git diff --no-renames --stat` 1 deletion, no other line moved.
+  - No other file of src/sound or tests/sound: not deaf.json, not owed.json, not a limit; his PICK at l.378 (S027) untouched.
+
+MEASURED on ebfac0be (Dec 10, 5:11 to 5:17 AM MT, alone, niced, 1,693 MB free):
+- `nice -n 10 npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`: 25 files passed,
+  446 passed, exit 0, 325.95 s (the core math builder's quick list; 446 on main by his measure of 1:20 AM).
+- `npx vitest run tests/sound/callers.test.ts tests/app/sound-signals.test.ts tests/app/sound-door.test.ts`:
+  3 files, 43 passed (callers 5, signals 26, door 12).
+- `npx tsc --noEmit -p tsconfig.json`: exit 0.
+- Trailer check over 817cc4b7..HEAD (24 commits, the pipeline's among them): 0 without trailer.
+NOT RUN: the whole `npm test`; the whole build; tests/data and pipeline/ (the pipeline builder's measures above);
+tests/app/sound-lines.test.ts (it lives on the screens app builder's head b3eaf5ef, not on this line). STATED of
+it: its NOT_HERE spreads NOT_SENT_YET, so it needs no edit; a count of unsent lines typed there, if any, falls by one.
+
+S027 READ (asked of me by pm179; mailed 4:50 AM): as a sound it does not stand (no audio file in main's tree, the
+engine holds no buffer); as a cue it does (the pairing's `app.screen title` and `main`; src/sound/ends.json l.72).
+My pick: O2602 is a rule and a test, no generated sound. NOT BEGUN: it waits on the lead's word, then the core
+math builder first (his PICK at tests/sound/gen/pairing-gen.ts l.378).
+
+## THE TWO HEADS LAID BY THE SCREENS APP BUILDER; `resume` AND `abandon` WEIGHED (Dec 10, 2026, 3:45 AM MT)
+
+STATED by the screens app builder's mail of 3:43 AM, not run by me: my heads 6121c6af and 3a339687 are laid in
+b3eaf5efb28dbbcdb42b6e06a3520aa3677aa9aa (agent/screens-t62-hands): the core's lines (719edaf4), the role lines
+(c4b4bfb5), tests/app/sound-lines.test.ts in its second form; his runs green (39 files, 377 passed; the page check
+only=live, page faults 0). MEASURED by me on b3eaf5ef: `git show b3eaf5ef:src/app/core.ts` holds
+`heard.deed(step.deed);` at l.1180 after `if (!done(step.deed)) return 'none';` and
+`destructive: [DELETE_ALL]` at l.488. Nothing more was run.
+
+HIS QUESTION: the scaffold builder's `resume` and `abandon` return from take() before done(), so `heard.deed` is
+not told of them. WEIGHED, STATED (the scaffold builder's core.ts NOT seen: it is not on b3eaf5ef and I found no
+line of his by name):
+- ABANDON: a signal is owed. game-plan/SOUND.md l.2213, U020 "Destructive confirm pressed", names
+  "menu.abandon.action `ABANDON`" and "menu.resume.discard_btn `DISCARD`". The map sounds
+  `app.destructiveConfirm` in the place of the press for a deed named in `destructive` (ofDeed; held by
+  tests/app/sound-signals.test.ts l.274). Two lines of core.ts, not mine: the deed's name into `destructive`, and
+  `heard.deed(step.deed);` before the early return where the deed was taken. Without them the press sounds as a
+  plain button of its role.
+- RESUME: nothing owed of the map (ofDeed gives null; the press sounds by its role, as RIDE does). SOUND.md
+  l.2200, U007 "A run begins", names "menu.resume.resume `RESUME`; menu.title.resume `RESUME`; Abandon and ride
+  (after its confirm)": that is the session's `sounds.runBegins(start)`, sent in begin(). UNKNOWN: whether his
+  resume road and abandon-and-ride pass through begin(), and whether runBegins is right for a ride put back
+  mid-level (the sound's owner's word).
+NOT RUN: anything for this weighing. No file of the game touched.
+
 ## A CONTROL'S ROLE READ OFF WHAT THE PAGE DREW (O73, O202), LENT TO THE SCREENS APP BUILDER (Dec 10, 2026, 2:59 AM MT)
 
 FIRST LINE: src/data/MANIFEST.json NOT MOVED. No stored ride moved, none stored by me. Line

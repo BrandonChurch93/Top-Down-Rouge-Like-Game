@@ -68,6 +68,15 @@ function offered(f: BossFixture): { rider: Vec; mid: Vec } {
   return { rider, mid: { x: rider.x + f.data.number('sentinel.graft.reach_L'), y: rider.y } };
 }
 
+/** How near a place comes to the straight line between two others. */
+function offLine(p: Vec, a: Vec, b: Vec): number {
+  const ex = b.x - a.x;
+  const ey = b.y - a.y;
+  const len2 = ex * ex + ey * ey;
+  const t = len2 > 0 ? Math.min(1, Math.max(0, ((p.x - a.x) * ex + (p.y - a.y) * ey) / len2)) : 0;
+  return Math.hypot(p.x - (a.x + ex * t), p.y - (a.y + ey * t));
+}
+
 /** Ride straight from where the rider is toward a place, a tick's stride at the base speed a tick, until he is there. Gives the ticks it took. */
 function ride(f: BossFixture, to: Vec): number {
   const stride = f.data.number('knight_ride_speed_L_s') / f.data.stepHz;
@@ -136,7 +145,7 @@ describe('Crossed Graft: the seam (LA2-blackwood-weald.md l.32)', () => {
     expect(g.until - g.from).toBe(f.ctx.ticks(fillS(f, false)));
   });
 
-  it('lies between the two where the floor beyond the rider is not clear, and is not offered where neither is: the plain loop plays', () => {
+  it('lies between the two where the floor beyond the rider is not clear, and is not offered where the Sentinel stands a body of his from him by the wall, no way round him clear of both: the plain loop plays', () => {
     const f = sentinel();
     const ring = ringOf(f);
     const n = f.data.number;
@@ -148,9 +157,64 @@ describe('Crossed Graft: the seam (LA2-blackwood-weald.md l.32)', () => {
     const g = graftOwn(f.state.boss!);
     expect((g.seam.x0 + g.seam.x1) / 2).toBeCloseTo(rider.x - n('sentinel.graft.reach_L'));
     expect((g.seam.y0 + g.seam.y1) / 2).toBeCloseTo(rider.y);
-    // The next loop: the Sentinel stands a rider's body from him as well, so no floor between them is clear of it.
+    // The next loop: the Sentinel stands a rider's body from him as well, so no floor between them is clear of
+    // it; and no seam to a side of him lies inside the wall and clear of the Sentinel's body both.
     until(f, () => own(f).loop === 1, 'the second loop');
     endQuake(f, { x: rider.x - bossBody(f).radius - 2 * body, y: ring.y }, rider);
+    expect(own(f).phase).toBe('opening');
+    expect(graftOwn(f.state.boss!).shown).toBe(false);
+  });
+
+  // The keeper's row O2623 (the lead's bb25 of Dec 10, 2026, 3:22 AM MT: "the seam is tried at two places only
+  // ... a rider at the wall seldom sees it ... CURE: more places tried round the rider"). Until it no seam was
+  // offered here and the plain loop played.
+  it('lies to a side of him where neither the floor beyond the rider nor the ride between the two is clear: the rider by the wall, the Sentinel\'s rim on the place the ride between them would turn at', () => {
+    const f = sentinel();
+    const ring = ringOf(f);
+    const n = f.data.number;
+    const body = n('rider_body_radius_L');
+    const reach = n('sentinel.graft.reach_L');
+    // The rider by the east wall: beyond him lies the wall. The Sentinel west of him, its rim on the turn of
+    // the ride between the two (sentinel.graft.reach_L and one body of his from him): that ride is not clear of it.
+    const rider = { x: ring.x + ring.r - body, y: ring.y };
+    const at = { x: rider.x - (reach + body) - bossBody(f).radius, y: ring.y };
+    endQuake(f, at, rider);
+    expect(own(f).phase).toBe('sign');
+    const g = graftOwn(f.state.boss!);
+    expect(g.shown).toBe(true);
+    const a = { x: g.seam.x0, y: g.seam.y0 };
+    const b = { x: g.seam.x1, y: g.seam.y1 };
+    const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    // l.32: the card's length, its middle sentinel.graft.reach_L from him, square across his way to it.
+    expect(Math.hypot(b.x - a.x, b.y - a.y)).toBeCloseTo(n('sentinel.graft.seam_L'));
+    expect(Math.hypot(mid.x - rider.x, mid.y - rider.y)).toBeCloseTo(reach);
+    expect((mid.x - rider.x) * (b.x - a.x) + (mid.y - rider.y) * (b.y - a.y)).toBeCloseTo(0);
+    // To a side: off the line from the Sentinel to him, which runs east here.
+    expect(Math.abs(mid.y - rider.y)).toBeGreaterThan(body);
+    // l.32 "on clear floor", l.35 "one clear out-and-back path": the seam's ends and the turn one body of his
+    // beyond its middle lie inside the wall by his body, and the seam and the ride out keep clear of the
+    // Sentinel's body by his own.
+    const turn = { x: rider.x + ((mid.x - rider.x) / reach) * (reach + body), y: rider.y + ((mid.y - rider.y) / reach) * (reach + body) };
+    for (const q of [a, b, turn]) expect(Math.hypot(q.x - ring.x, q.y - ring.y)).toBeLessThanOrEqual(ring.r - body + NEAR);
+    const keep = bossBody(f).radius + body;
+    expect(offLine(at, a, b)).toBeGreaterThanOrEqual(keep - NEAR);
+    expect(offLine(at, rider, turn)).toBeGreaterThanOrEqual(keep - NEAR);
+  });
+
+  it('is not offered where no way round him is clear, and the plain loop plays: solids of the test\'s own stand round him, a body of his apart, at the seam\'s distance', () => {
+    const f = sentinel();
+    const ring = ringOf(f);
+    const n = f.data.number;
+    const body = n('rider_body_radius_L');
+    const reach = n('sentinel.graft.reach_L');
+    const rider = { x: ring.x, y: ring.y };
+    // As many as stand a body of his apart on the round of the seam's distance about him: a count of the test's own.
+    const count = Math.ceil((2 * Math.PI * reach) / body);
+    f.state.field.solids = Array.from({ length: count }, (_, i): Solid => ({
+      id: i + 1, class: 'small',
+      shape: solidCircle(rider.x + Math.cos((2 * Math.PI * i) / count) * reach, rider.y + Math.sin((2 * Math.PI * i) / count) * reach, body),
+    }));
+    endQuake(f, { x: ring.x - (ring.r - bossBody(f).radius), y: ring.y }, rider);
     expect(own(f).phase).toBe('opening');
     expect(graftOwn(f.state.boss!).shown).toBe(false);
   });
@@ -217,6 +281,67 @@ describe('Crossed Graft: the crossings (l.33, l.34)', () => {
     expect(graftOwn(f.state.boss!).crossings).toBe(1);
     until(f, () => own(f).phase !== 'sign', 'the end of the fill');
     expect(own(f).phase).toBe('opening');
+  });
+
+  // The lead's ruling of Dec 10, 2026, 3:22 AM MT (bb25), on l.34 "Ride across the marked seam, turn on clear
+  // ground, and cross it back" and l.33 "thin pale roots follow under the horse": "a crossing counts only
+  // once his whole body is beyond the line (his place one rider body radius past it)".
+  it('a crossing counts only once his whole body is beyond the line: a ride that takes his place over the seam by half his body, and back, crosses nothing and earns nothing', () => {
+    const f = sentinel();
+    const { rider, mid } = offered(f);
+    const g = graftOwn(f.state.boss!);
+    const first = { ...groundsOf(f.state.boss!)[0]! };
+    ride(f, { x: mid.x + f.data.number('rider_body_radius_L') / 2, y: mid.y });
+    expect(g.crossings).toBe(0);
+    ride(f, rider);
+    expect(g.crossings).toBe(0);
+    expect(groundsOf(f.state.boss!)).toEqual([first]);
+    until(f, () => own(f).phase !== 'sign', 'the end of the fill');
+    expect(own(f).phase).toBe('opening');
+  });
+
+  it('each crossing is counted on the tick his place is one rider_body_radius_L past the line, out and back, and on no tick before', () => {
+    const f = sentinel();
+    const body = f.data.number('rider_body_radius_L');
+    const stride = f.data.number('knight_ride_speed_L_s') / f.data.stepHz;
+    const { rider, mid } = offered(f);
+    const g = graftOwn(f.state.boss!);
+    // Out to two bodies past the seam, and back to where he stood: a tick's stride a tick.
+    for (const [to, before, sign] of [[{ x: mid.x + 2 * body, y: mid.y }, 0, 1], [rider, 1, -1]] as const) {
+      let counted = 0;
+      for (;;) {
+        const p = f.state.rider.pos;
+        const d = Math.hypot(to.x - p.x, to.y - p.y);
+        if (d <= NEAR) break;
+        const step = Math.min(stride, d);
+        rideTo(f, { x: p.x + ((to.x - p.x) / d) * step, y: p.y + ((to.y - p.y) / d) * step });
+        tick(f);
+        // How far his place lies past the line, on the side he rides to.
+        const past = (f.state.rider.pos.x - mid.x) * sign;
+        if (past < body - NEAR) expect(g.crossings).toBe(before);
+        if (past > body + NEAR) {
+          expect(g.crossings).toBe(before + 1);
+          counted += 1;
+        }
+      }
+      expect(counted).toBeGreaterThan(0);
+    }
+    expect(g.crossings).toBe(SEAM_STATES.length);
+  });
+
+  it('a return that stops with his body still on the line is no return: out whole, back over the line by half his body, out whole again and back whole is the first crossing and then the one return', () => {
+    const f = sentinel();
+    const body = f.data.number('rider_body_radius_L');
+    const { rider, mid } = offered(f);
+    const g = graftOwn(f.state.boss!);
+    ride(f, { x: mid.x + body, y: mid.y });
+    expect(g.crossings).toBe(1);
+    ride(f, { x: mid.x - body / 2, y: mid.y });
+    expect(g.crossings).toBe(1);
+    ride(f, { x: mid.x + body, y: mid.y });
+    expect(g.crossings).toBe(1);
+    ride(f, rider);
+    expect(g.crossings).toBe(2);
   });
 
   it('what it says (beats.ts, sayMoment): the end of the hold, once, on the tick the Sentinel closes, on the plain body and on the stronger; a fill with no return says nothing', () => {

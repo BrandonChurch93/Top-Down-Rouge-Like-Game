@@ -3,7 +3,11 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { anchorTargets, checkSite, findAddresses, imageSize, isNamespaceName, loadedPaths, pathFault, planSizeLines, sizeVerdict, unitBytes } from '../../tools/hostcheck.mjs';
+import { extname } from 'node:path';
+import {
+  PICTURE_ENDINGS, SHIPPED_SIDE, anchorTargets, checkSite, findAddresses, icoSize, imageSize, isNamespaceName, loadedPaths, pathFault, pictureOf, planSizeLines,
+  shippedSideFaults, shippedSideLine, shippedSideWords, sizeVerdict, unitBytes, walk,
+} from '../../tools/hostcheck.mjs';
 
 /**
  * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own
@@ -172,5 +176,106 @@ describe('the size of a picture', () => {
   });
   it('gives null for what is no picture', () => {
     expect(imageSize(Buffer.from('not a picture, only words of some length'))).toBeNull();
+  });
+});
+
+// Addendum 028, rule 7, its end: "The host check then holds every picture of the built game against it" (row O1255
+// of work/OWED.md). The number is the data's, read by its name; no clause types it.
+describe('addendum 028: every picture of the built site against the data\'s line', () => {
+  const settings = JSON.parse(readFileSync(join(ROOT, 'src/data/settings.json'), 'utf8'));
+  const provenance = JSON.parse(readFileSync(join(ROOT, 'src/data/provenance/settings.json'), 'utf8'));
+  const limit: number = settings[SHIPPED_SIDE].value;
+  /** The first bytes of a PNG of a size: its mark and the head of its first block, which is all the reader reads. */
+  const png = (width: number, height: number): Buffer => {
+    const b = Buffer.alloc(8 + 8 + 8);
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(b, 0);
+    b.writeUInt32BE(13, 8);
+    b.write('IHDR', 12, 'latin1');
+    b.writeUInt32BE(width, 16);
+    b.writeUInt32BE(height, 20);
+    return b;
+  };
+  /** An icon file of several pictures: its head and one entry a picture (a side of 256 is written as 0). */
+  const ico = (sides: number[]): Buffer => {
+    const b = Buffer.alloc(6 + 16 * sides.length);
+    b.writeUInt16LE(1, 2);
+    b.writeUInt16LE(sides.length, 4);
+    sides.forEach((s, i) => { b[6 + 16 * i] = s % 256; b[6 + 16 * i + 1] = s % 256; });
+    return b;
+  };
+
+  it('reads the line from the data by its name, with the place the data gives it', () => {
+    const line = shippedSideLine(settings, provenance, { pictures: [], picturesNotRead: [] });
+    expect(line.setting).toBe(SHIPPED_SIDE);
+    expect(line.limit).toBe(limit);
+    expect(line.where).toEqual({ file: provenance[SHIPPED_SIDE].file, line: provenance[SHIPPED_SIDE].line });
+    // The place is the addendum's own line, which holds the name and the number as the data read it.
+    const text = readFileSync(join(ROOT, line.where!.file), 'utf8').split('\n')[line.where!.line - 1]!;
+    expect(text).toContain(`\`${SHIPPED_SIDE}\` = ${settings[SHIPPED_SIDE].raw}`);
+    expect(line.verdict).toBe('passed');
+  });
+  it('passes a site whose pictures are as long as the line and no longer, and counts them', () => {
+    const dir = site({ 'index.html': '<p>x</p>', 'assets/a.png': png(limit, 1), 'assets/deep/b.png': png(1, limit), 'assets/words.json': '{}' });
+    const s = checkSite(dir);
+    expect(s.pictures.map((p: { file: string }) => p.file)).toEqual(['assets/a.png', 'assets/deep/b.png']);
+    expect(s.picturesNotRead).toEqual([]);
+    const line = shippedSideLine(settings, provenance, s);
+    expect(line).toMatchObject({ read: 2, over: [], notRead: [], verdict: 'passed' });
+    expect(line.largest).toMatchObject({ side: limit });
+    expect(shippedSideFaults(line)).toBe(0);
+    expect(shippedSideWords(line)).toEqual([
+      `addendum size line, the longer side of every picture of the built site: passed. Measured: 2 pictures read, the longest ${limit} px (${line.largest!.file}); 0 longer than the line; ` +
+        `0 with a picture's ending that this check cannot read. ${line.where!.file} l.${line.where!.line}, setting ${SHIPPED_SIDE} = ${limit} px.`,
+    ]);
+  });
+  it('fails a site for one picture a pixel longer, wide or tall, and names each', () => {
+    const dir = site({ 'index.html': '<p>x</p>', 'assets/ok.png': png(limit, limit), 'assets/tall.png': png(1, limit + 1), 'assets/wide.png': png(limit + 1, 1) });
+    const line = shippedSideLine(settings, provenance, checkSite(dir));
+    expect(line.verdict).toBe('not passed');
+    expect(line.over.map((p: { file: string }) => p.file)).toEqual(['assets/tall.png', 'assets/wide.png']);
+    expect(shippedSideFaults(line)).toBe(2);
+    expect(shippedSideWords(line).slice(1)).toEqual([
+      `  FAULT assets/tall.png  1x${limit + 1}  (longer than ${limit} px)`,
+      `  FAULT assets/wide.png  ${limit + 1}x1  (longer than ${limit} px)`,
+    ]);
+  });
+  it('reads an icon file by the largest picture in it', () => {
+    const sides = [16, 48, 256];
+    expect(icoSize(ico(sides))).toEqual({ width: Math.max(...sides), height: Math.max(...sides), type: 'ico' });
+    expect(icoSize(Buffer.from('not an icon, only words of some length'))).toBeNull();
+    expect(icoSize(ico([]))).toBeNull();
+    expect(pictureOf('assets/favicon.ico', ico(sides))).toEqual({ file: 'assets/favicon.ico', width: Math.max(...sides), height: Math.max(...sides), side: Math.max(...sides), type: 'ico' });
+  });
+  it('a file with a picture\'s ending that it cannot read is not held, and is a fault with its name', () => {
+    expect(pictureOf('assets/a.avif', Buffer.from('bytes of a kind no reader of this check knows'))).toEqual({ file: 'assets/a.avif', notRead: true });
+    expect(pictureOf('assets/words.json', Buffer.from('{}'))).toBeNull();
+    const dir = site({ 'index.html': '<p>x</p>', 'assets/a.avif': Buffer.from('bytes of a kind no reader of this check knows'), 'assets/ok.png': png(1, 1) });
+    const s = checkSite(dir);
+    expect(s.picturesNotRead).toEqual(['assets/a.avif']);
+    const line = shippedSideLine(settings, provenance, s);
+    expect(line.verdict).toBe('not passed');
+    expect(shippedSideFaults(line)).toBe(1);
+    expect(shippedSideWords(line).slice(1)).toEqual(['  FAULT assets/a.avif  (a picture\'s ending; its size is not read, so it is not held to the line)']);
+  });
+  it('says so where the data holds no such number, and fails nothing', () => {
+    const s = { pictures: [{ file: 'a.png', width: limit + 1, height: 1, side: limit + 1, type: 'png' }], picturesNotRead: ['b.avif'] };
+    const line = shippedSideLine({}, {}, s);
+    expect(line).toMatchObject({ limit: null, where: null, verdict: 'no number in the data', over: [] });
+    expect(shippedSideFaults(line)).toBe(0);
+    expect(shippedSideWords(line)).toEqual([
+      `addendum size line, the longer side of every picture of the built site: no number in the data. Measured: 1 picture read, the longest ${limit + 1} px (a.png); ` +
+        `1 with a picture's ending that this check cannot read. src/data/ holds no setting ${SHIPPED_SIDE}.`,
+    ]);
+  });
+  it('holds every picture under public/ of this tree: each is read, and none is longer than the line', () => {
+    const root = join(ROOT, 'public');
+    const all = walk(root).filter((f: string) => PICTURE_ENDINGS.has(extname(f).toLowerCase()));
+    expect(all.length).toBeGreaterThan(0);
+    const read = all.map((f: string) => pictureOf(f.slice(root.length + 1), readFileSync(f)));
+    expect(read.filter((p: { notRead?: boolean } | null) => p === null || p.notRead)).toEqual([]);
+    const line = shippedSideLine(settings, provenance, { pictures: read, picturesNotRead: [] });
+    expect(line.read).toBe(all.length);
+    expect(line.over).toEqual([]);
+    expect(line.verdict).toBe('passed');
   });
 });

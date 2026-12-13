@@ -12,7 +12,8 @@
 //   - the tile costs no byte of picture memory: the sides it had, three colours of eight bits, no see-through part;
 //   - each of the five pieces of wear is finer too, on its colour alone: its see-through part is, to the byte, the one
 //     it had before the step (./sharp-before.json, written before the cut);
-//   - the files are the very ones of the sheets that were looked at (the sha256 the sheet of the worn earth wrote down);
+//   - the files are the very ones of the sheet that was looked at (the sha256 the sheet of the step with its dark side
+//     bounded wrote down, proof/dark-sheet.json; until Dec 10, 2026 the sheet of the worn earth's, which holds the mild ones);
 //   - nothing else was sharpened: the step is named on the tile and the five pieces, and on no other frame;
 //   - the readings (floor_pixels.py: SEAM, JOIN, REPEAT) were run again ON THIS TILE and pass.
 // A working look, not approved: what Brandon has not seen is not approved.
@@ -31,8 +32,16 @@ const sha = (bytes: Uint8Array): string => createHash('sha256').update(bytes).di
 const WEAR = ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e'] as const;
 /** PICK of this test alone (no number of the game): a picture is "finer" when its fine step is at least this many times what it was. */
 const FINER = 1.25;
-/** PICK of this test alone: the mean of each colour of the tile may move by no more than this, of 255. */
-const MEAN_HOLDS = 0.5;
+/**
+ * PICK of this test alone: the mean of each colour of the tile may move by no more than this, of 255. It was 0.5 while
+ * the step added the fine detail both ways and the mean stood (MEASURED then: 0.01 at the most). Since the dark side of
+ * the step is bounded (row O2763, Dec 10, 2026; sharpen.py, dark_bound; ./sharp-dark-side.test.ts) the step lifts the px
+ * it would have dug and digs none, so the mean rises by what is lifted: MEASURED 0.78 on each colour alike (frames.json,
+ * sharp.read.base.mean_rgb). 1 holds that and still tells a cast of the colour; the three must move alike (MEAN_ALIKE).
+ */
+const MEAN_HOLDS = 1;
+/** PICK of this test alone: the three colours' means move by the same amount to within this, of 255 (the hue does not turn). */
+const MEAN_ALIKE = 0.05;
 /** The lightness of a px by the shares of its red, green and blue (assets-src/floor-la1/sharpen.py, LIGHT). */
 const LIGHT = [0.2126, 0.7152, 0.0722] as const;
 
@@ -90,13 +99,21 @@ describe('the ground of land 1 sharpened by script: the mild step on the tile an
     for (const c of [0, 1, 2]) {
       expect(mean[c]!).toBeCloseTo(said.mean_rgb!.after[c]!, 1);
       expect(Math.abs(mean[c]! - said.mean_rgb!.before[c]!), `colour ${c}`).toBeLessThanOrEqual(MEAN_HOLDS);
+      expect(Math.abs((mean[c]! - said.mean_rgb!.before[c]!) - (mean[0]! - said.mean_rgb!.before[0]!)), `colour ${c} against colour 0`).toBeLessThanOrEqual(MEAN_ALIKE);
     }
   });
 
-  it('THE FILES ARE THE ONES THAT WERE LOOKED AT: the tile and the five pieces in the folder are, to the byte, those of the sheets of the motion and of the worn earth (proof/wear-sheet.json)', { timeout: READ_MS }, () => {
-    const sheet = JSON.parse(readFileSync(join(SRC, 'proof', 'wear-sheet.json'), 'utf8')) as { the_tile_offered_sha256: string; the_five_pieces_of_wear: Record<string, { sha256_offered: string }> };
-    expect(sha(readFileSync(join(SRC, 'base.png')))).toBe(sheet.the_tile_offered_sha256);
-    for (const name of WEAR) expect(sha(readFileSync(join(SRC, `${name}.png`))), name).toBe(sheet.the_five_pieces_of_wear[name]!.sha256_offered);
+  it('THE FILES ARE THE ONES THAT WERE LOOKED AT: the tile and the five pieces in the folder are, to the byte, those of the sheet of the step with its dark side bounded (proof/dark-sheet.json), and not the mild ones of the sheet of the worn earth', { timeout: READ_MS }, () => {
+    // Since the dark side of the step is bounded (row O2763, Dec 10, 2026) the six files were made again and shown again:
+    // assets-src/floor-la1/proof_dark.py lays the game's own files beside the mild ones and writes down the sha256 of each.
+    const sheet = JSON.parse(readFileSync(join(SRC, 'proof', 'dark-sheet.json'), 'utf8')) as { the_tile_in_use_sha256: string; the_five_pieces_of_wear_in_use_sha256: Record<string, string> };
+    const mild = JSON.parse(readFileSync(join(SRC, 'proof', 'wear-sheet.json'), 'utf8')) as { the_tile_offered_sha256: string; the_five_pieces_of_wear: Record<string, { sha256_offered: string }> };
+    expect(sha(readFileSync(join(SRC, 'base.png')))).toBe(sheet.the_tile_in_use_sha256);
+    expect(sha(readFileSync(join(SRC, 'base.png')))).not.toBe(mild.the_tile_offered_sha256);
+    for (const name of WEAR) {
+      expect(sha(readFileSync(join(SRC, `${name}.png`))), name).toBe(sheet.the_five_pieces_of_wear_in_use_sha256[name]);
+      expect(sha(readFileSync(join(SRC, `${name}.png`))), name).not.toBe(mild.the_five_pieces_of_wear[name]!.sha256_offered);
+    }
   });
 
   it('the tile costs no byte of picture memory more: the sides it had, three colours of eight bits, every px solid', { timeout: READ_MS }, () => {

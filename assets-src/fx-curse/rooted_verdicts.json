@@ -1,0 +1,65 @@
+{
+ "by": "the effects' painter's eye on every cell at true size, Dec 10, 2026 (STATED, not measured)",
+ "rows": {
+  "blight_curse|LA1.1|base|capsule": {
+   "through": "yes",
+   "faults": "parts pass through each other: up the screen the thread is drawn over the horse and the rider, on the computer and on the upright phone; right it crosses the legs a little; down and left it leaves from the hooves and is not through him. The pair ['blight_curse','capsule'] is the scene builder's cure 3a37bc22, not under this head."
+  },
+  "blight_curse|LA1.1|evolved|capsule": {
+   "through": "yes",
+   "faults": "parts pass through each other: Pestilence, one look: up the screen the thread over the horse and the rider in both windows; the other ways not through him."
+  },
+  "blight_curse|LA1.1|base|jump": {
+   "through": "yes",
+   "faults": "parts pass through each other: a jump from foe to foe is drawn over the foe it leaves (ruled: over every enemy); where a jump passes the knight (the first cell of each window) the thread is drawn over the horse and the rider. The same pair as the first link."
+  },
+  "blight_curse|LA1.5|base|capsule": {
+   "through": "yes",
+   "faults": "parts pass through each other: on the palest paving up the screen the thread over the horse and the rider. The thread itself is easy to find on the pale stone; nothing else faulted."
+  },
+  "blight_curse|LA1.5|base|jump": {
+   "through": "yes",
+   "faults": "parts pass through each other: on the palest paving a jump that passes him is drawn over the horse's forehand (the first cell); foe to foe it lies over the foe it leaves, as ruled."
+  },
+  "knight_lance|LA1.1|base|capsule": {
+   "through": "no",
+   "faults": "Nothing through him: up the screen the beam is seen above his head only and lies behind him. The pair stands. The evolved form was not seen on the page."
+  },
+  "frost_horn|LA1.1|base|sector": {
+   "through": "no",
+   "faults": "Nothing through him: up the screen the cone lies behind him, its point seen between the horse's legs on the phone. The pair stands. The evolved form was not seen on the page."
+  },
+  "greatsword|LA1.1|base|sector": {
+   "through": "no",
+   "faults": "Nothing through him: the arc lies beyond him and his plume is in front of it; the pale fan of the reach lies on the ground. Not in the list and none wanted. The evolved form was not seen on the page."
+  },
+  "saints_ray|LA1.1|base|box": {
+   "through": "yes",
+   "faults": "parts pass through each other: up the screen the white beam is drawn over the horse and the rider in both windows; right, left and down it starts at the hooves and crosses the legs a little. Pair ['saints_ray','box']."
+  },
+  "saints_ray|LA1.1|evolved|box": {
+   "through": "yes",
+   "faults": "parts pass through each other: Eye of Dawn, two beams opposite at once: the upright beam over the horse and the rider, the level one across the horse's legs, in both windows. One look, the same pair."
+  },
+  "spiked_flail|LA1.1|base|chain": {
+   "through": "yes",
+   "faults": "parts pass through each other: up the screen the chain runs from his place on the ground over the horse and the rider to the ball, in both windows; left it crosses the front legs a little; right and down nothing through him. Pair ['spiked_flail','circle'] (the chain is laid with the ball's item)."
+  },
+  "spiked_flail|LA1.1|evolved|chain": {
+   "through": "yes",
+   "faults": "parts pass through each other: Morning Star of Ruin, two balls opposite: the chain of the ball up the screen over the horse and the rider in both windows. One look, the same pair."
+  },
+  "cathedral_of_dawn|LA1.1|base|box": {
+   "through": "yes",
+   "faults": "parts pass through each other: the star of six beams and its glow lie over the horse and the rider in both windows; he reads pale under it. Pair ['cathedral_of_dawn','box']."
+  },
+  "unbroken_charge|LA1.1|base|capsule": {
+   "through": "no",
+   "faults": "Nothing through him in either window. The pair stands."
+  },
+  "comet_flail|LA1.1|base|chain": {
+   "through": "yes",
+   "faults": "parts pass through each other: up the screen the chain over the horse and the rider to the burning ball, in both windows; left, right and down nothing through him. Pair ['comet_flail','circle']."
+  }
+ }
+}

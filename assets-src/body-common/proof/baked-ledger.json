@@ -6,12 +6,17 @@
    "baked": {
     "frames": 23,
     "edgeFrames": 0,
-    "bytes": 456192
+    "bytes": 454080
    },
    "two": {
     "frames": 46,
     "edgeFrames": 23,
     "bytes": 874368
+   },
+   "bakedBefore": {
+    "frames": 23,
+    "edgeFrames": 0,
+    "bytes": 456192
    }
   },
   "body-la1-boar-raider-elite": {
@@ -20,12 +25,17 @@
    "baked": {
     "frames": 140,
     "edgeFrames": 0,
-    "bytes": 5550912
+    "bytes": 5530304
    },
    "two": {
     "frames": 171,
     "edgeFrames": 31,
     "bytes": 7361536
+   },
+   "bakedBefore": {
+    "frames": 140,
+    "edgeFrames": 0,
+    "bytes": 5550912
    }
   },
   "body-la1-brigand-crossbowman-elite": {
@@ -34,12 +44,17 @@
    "baked": {
     "frames": 31,
     "edgeFrames": 0,
-    "bytes": 2092480
+    "bytes": 1967680
    },
    "two": {
     "frames": 62,
     "edgeFrames": 31,
     "bytes": 4136832
+   },
+   "bakedBefore": {
+    "frames": 31,
+    "edgeFrames": 0,
+    "bytes": 2092480
    }
   },
   "body-la1-camp-looter": {
@@ -48,12 +63,17 @@
    "baked": {
     "frames": 23,
     "edgeFrames": 0,
-    "bytes": 697856
+    "bytes": 683008
    },
    "two": {
     "frames": 46,
     "edgeFrames": 23,
     "bytes": 1387776
+   },
+   "bakedBefore": {
+    "frames": 23,
+    "edgeFrames": 0,
+    "bytes": 697856
    }
   },
   "body-la1-carrion-crow-swarm": {
@@ -62,12 +82,17 @@
    "baked": {
     "frames": 16,
     "edgeFrames": 0,
-    "bytes": 325248
+    "bytes": 316160
    },
    "two": {
     "frames": 32,
     "edgeFrames": 16,
     "bytes": 619200
+   },
+   "bakedBefore": {
+    "frames": 16,
+    "edgeFrames": 0,
+    "bytes": 325248
    }
   },
   "body-la1-gargoyle-hound": {
@@ -76,12 +101,17 @@
    "baked": {
     "frames": 23,
     "edgeFrames": 0,
-    "bytes": 503808
+    "bytes": 482944
    },
    "two": {
     "frames": 46,
     "edgeFrames": 23,
     "bytes": 946176
+   },
+   "bakedBefore": {
+    "frames": 23,
+    "edgeFrames": 0,
+    "bytes": 503808
    }
   },
   "body-la1-gargoyle-hound-elite": {
@@ -104,12 +134,17 @@
    "baked": {
     "frames": 27,
     "edgeFrames": 0,
-    "bytes": 2369408
+    "bytes": 2233792
    },
    "two": {
     "frames": 54,
     "edgeFrames": 27,
     "bytes": 4637632
+   },
+   "bakedBefore": {
+    "frames": 27,
+    "edgeFrames": 0,
+    "bytes": 2369408
    }
   },
   "body-la1-ogre-knight-elite": {
@@ -118,12 +153,17 @@
    "baked": {
     "frames": 140,
     "edgeFrames": 0,
-    "bytes": 6656000
+    "bytes": 6580672
    },
    "two": {
     "frames": 171,
     "edgeFrames": 31,
     "bytes": 9045248
+   },
+   "bakedBefore": {
+    "frames": 140,
+    "edgeFrames": 0,
+    "bytes": 6656000
    }
   },
   "body-la1-rookery-gargoyle": {
@@ -132,12 +172,17 @@
    "baked": {
     "frames": 23,
     "edgeFrames": 0,
-    "bytes": 645632
+    "bytes": 601920
    },
    "two": {
     "frames": 46,
     "edgeFrames": 23,
     "bytes": 1231872
+   },
+   "bakedBefore": {
+    "frames": 23,
+    "edgeFrames": 0,
+    "bytes": 645632
    }
   },
   "body-la1-siege-sapper": {
@@ -146,12 +191,17 @@
    "baked": {
     "frames": 17,
     "edgeFrames": 0,
-    "bytes": 496640
+    "bytes": 491520
    },
    "two": {
     "frames": 34,
     "edgeFrames": 17,
     "bytes": 955968
+   },
+   "bakedBefore": {
+    "frames": 17,
+    "edgeFrames": 0,
+    "bytes": 496640
    }
   },
   "body-la1-brigand-crossbowman": {
@@ -160,12 +210,17 @@
    "baked": {
     "frames": 23,
     "edgeFrames": 0,
-    "bytes": 783360
+    "bytes": 764928
    },
    "two": {
     "frames": 46,
     "edgeFrames": 23,
     "bytes": 1516032
+   },
+   "bakedBefore": {
+    "frames": 23,
+    "edgeFrames": 0,
+    "bytes": 783360
    }
   },
   "body-la1-brigand-crossbowman-tougher": {
@@ -174,12 +229,17 @@
    "baked": {
     "frames": 23,
     "edgeFrames": 0,
-    "bytes": 779072
+    "bytes": 755008
    },
    "two": {
     "frames": 46,
     "edgeFrames": 23,
     "bytes": 1504384
+   },
+   "bakedBefore": {
+    "frames": 23,
+    "edgeFrames": 0,
+    "bytes": 779072
    }
   },
   "body-la1-warhorn-herald": {
@@ -188,12 +248,17 @@
    "baked": {
     "frames": 23,
     "edgeFrames": 0,
-    "bytes": 1194816
+    "bytes": 1141504
    },
    "two": {
     "frames": 46,
     "edgeFrames": 23,
     "bytes": 2316160
+   },
+   "bakedBefore": {
+    "frames": 23,
+    "edgeFrames": 0,
+    "bytes": 1194816
    }
   },
   "body-la1-warhorn-herald-tougher": {
@@ -202,12 +267,17 @@
    "baked": {
     "frames": 23,
     "edgeFrames": 0,
-    "bytes": 1200000
+    "bytes": 1141504
    },
    "two": {
     "frames": 46,
     "edgeFrames": 23,
     "bytes": 2289728
+   },
+   "bakedBefore": {
+    "frames": 23,
+    "edgeFrames": 0,
+    "bytes": 1200000
    }
   },
   "body-la1-battering-rammer": {
@@ -216,29 +286,46 @@
    "baked": {
     "frames": 27,
     "edgeFrames": 0,
-    "bytes": 1909440
+    "bytes": 1838336
    },
    "two": {
     "frames": 54,
     "edgeFrames": 27,
     "bytes": 3662848
+   },
+   "bakedBefore": {
+    "frames": 27,
+    "edgeFrames": 0,
+    "bytes": 1909440
    }
   }
  },
  "what": "The megabytes of the baked edge, MEASURED by the pack and the picture ledger (python3 assets-src/body-common/baked-proof.py ledger <two|baked>, after npm run art, pipeline/art/dev/levels.mjs --write and src/app/doorways/picture-memory.mjs): `two` is the tree named with every listed part's edge a frame of its own again (bake.py --undo, in the working tree alone), `baked` the tree as committed. A part's bytes are its own sheets' as the pack says them (groups.<part>.memoryBytes).",
  "baked": {
-  "tree": "1fe4ea41faaa34b3227642b955906a0de25c4ef4",
-  "changedInTheWorkingTree": 2,
-  "la1Bytes": 186786128,
-  "peakMB": 295.2,
+  "tree": "abf86aae375cfc7bd694941b65e8aecec0221768",
+  "changedInTheWorkingTree": 0,
+  "la1Bytes": 182527184,
+  "peakMB": 292.2,
   "peakOf": "of 300 MB",
-  "peakCounts": "the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10"
+  "peakCounts": "the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10",
+  "readWithNoCheckout": [
+   "public/assets/la1/pack.json",
+   "pipeline/PICTURE-MEMORY.tsv"
+  ]
  },
  "two": {
   "tree": "1fe4ea41faaa34b3227642b955906a0de25c4ef4",
   "changedInTheWorkingTree": 429,
   "la1Bytes": 204913104,
   "peakMB": 311.3,
+  "peakOf": "of 300 MB",
+  "peakCounts": "the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10"
+ },
+ "bakedBefore": {
+  "tree": "1fe4ea41faaa34b3227642b955906a0de25c4ef4",
+  "changedInTheWorkingTree": 2,
+  "la1Bytes": 186786128,
+  "peakMB": 295.2,
   "peakOf": "of 300 MB",
   "peakCounts": "the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10"
  }

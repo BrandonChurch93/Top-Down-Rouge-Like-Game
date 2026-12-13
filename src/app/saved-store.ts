@@ -6,7 +6,7 @@
 // back. The save must be open.
 import { flagWords, settingRows } from '../ui/settings-rows';
 import type { Saves } from './save/index';
-import { settingRules } from './save/index';
+import { keyMapRules, settingRules } from './save/index';
 import type { SettingValue } from './save/index';
 import { createStore } from './store';
 import type { Store } from './store';
@@ -23,6 +23,7 @@ export interface SavedStore extends Store { reread(): void }
 export function savedStore(saves: Saves): SavedStore {
   const store = createStore();
   const rules = new Map(settingRules().map((rule) => [rule.name, rule]));
+  const keyMaps = new Set(keyMapRules().map((rule) => rule.name));
   /** The store's value as the save holds it: a switch as a flag. */
   const kept = (name: string, value: string | number): SettingValue => (typeof rules.get(name)?.initial === 'boolean' ? value === flagWords()[0] : value);
   // What the save holds, laid over the plan's defaults. A value the store refuses (a row of the Settings changed since it was saved) is left at the default.
@@ -39,7 +40,8 @@ export function savedStore(saves: Saves): SavedStore {
   function write(): void {
     for (const [name, value] of Object.entries(store.settings())) {
       const rule = rules.get(name);
-      if (rule === undefined) continue;
+      // The keys the player set are no value of the store: the app writes them itself (src/app/keys-kept.ts).
+      if (rule === undefined || keyMaps.has(name)) continue;
       const next = kept(name, value);
       if (next === saves.setting(name) || !rule.allows(next)) continue;
       void saves.setSetting(name, next);

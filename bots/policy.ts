@@ -17,6 +17,8 @@ import type { AnyShape, BoxShape, ChestOverlay, Enemy, HandCard, HandOverlay, Ha
 import type { SettingName } from '../src/data/index';
 import type { CardScore } from './plan';
 import { atan2, cos, hypot, sin } from '../src/core/math';
+import { bossOwn } from '../src/sim/boss/index';
+import { giantOf, kitOf } from '../src/sim/boss/kit';
 import { slideTo, solidsWithin, wayRound } from './solids';
 import type { Stop } from './solids';
 
@@ -85,6 +87,13 @@ export const OWN = {
   earlyShare: 0.25,
   /** How far off a solid's edge the place lies that he rides round it over, beyond his own body, as a multiple of his body's radius. */
   solidClear: 0.5,
+  /**
+   * The share of a mark's cost a place costs that lies at the end of the When he keeps, outside it (the switch
+   * Mind.keepsWhen); the farther outside, the nearer a mark's whole cost, which it never comes to (whenCost):
+   * so a way that lies in a mark from end to end costs more than any place outside the When, and a place
+   * outside the When more than every pull. It weighs nothing while the switch is off.
+   */
+  keepShare: 0.5,
   /** How many times a second he chooses a heading anew; between them he holds the one he chose. */
   thinksPerS: 20,
 } as const;
@@ -165,6 +174,20 @@ export interface Mind {
   bossBody: boolean;
   /** Whether a place no mark reaches by the rules is charged for the nearest mark alone (MindOptions.rulesReach); false: for every mark within his own width, the rider of every stored ride. */
   rulesReach: boolean;
+  /** Whether he keeps the distance at which a giant's added attack begins (MindOptions.keepsWhen); false: he fights a giant from where his weapon reaches it, the rider of every stored ride. */
+  keepsWhen: boolean;
+  /** The When he keeps on this step in the fight that stands (whenKept, by the data he was made with, where keepsNow says so); null where the fight has none and through a move of the giant. Asked only while keepsWhen is on. */
+  whenOf: (state: State) => KeptWhen | null;
+}
+
+/**
+ * The When of a giant's added attack that has a near end, from the giant's middle to the rider's (the manager's
+ * addendum 010, rule 6: "A When's range is measured from the giant's middle to the rider's middle"), in L:
+ * `toL` null where it has no far end.
+ */
+export interface KeptWhen {
+  fromL: number;
+  toL: number | null;
 }
 
 export interface MindOptions {
@@ -241,6 +264,20 @@ export interface MindOptions {
    * moves. No command of bots/ turns it on.
    */
   rulesReach?: boolean;
+  /**
+   * A named switch, off when absent (row O2553 of work/OWED.md, the giants' painter's finding; the lead's ruling
+   * of Dec 9, 2026, 11:53 PM MT, as the row holds it: "the standing rider stays as he is, and a second ride of
+   * the giants' levels keeps the When, the added attack in a row of its own"). Off, he fights a giant from where
+   * his first weapon reaches it and gathers at its feet: the rules begin a giant's added attack only where its
+   * When holds on the first tick of the loop's last place (src/sim/boss/index.ts, beginStep), he stands nearer
+   * than the near end of the Pounce Chain's and the Wall Breaker's on that tick, and neither is ever told in a
+   * ride of his. On, in the fight of a giant whose added attack's When has a near end (whenKept), between two
+   * moves of the giant (keepsNow) a place outside that When is charged (steerOf), a thing that lies where no
+   * place inside it takes it is no goal, and he rounds the giant at a distance inside the When, straight away
+   * from it while he is nearer (goalOf, keptStand); through a move of the giant and its opening he rides as
+   * with the switch off. It is his mind's alone: nothing of the rules moves. No command of bots/ turns it on.
+   */
+  keepsWhen?: boolean;
 }
 
 /**
@@ -281,7 +318,88 @@ export function makeMind(options: MindOptions): Mind {
     aimArc: options.aimArc ?? false,
     bossBody: options.bossBody ?? false,
     rulesReach: options.rulesReach ?? false,
+    keepsWhen: options.keepsWhen ?? false,
+    whenOf: (state) => (keepsNow(state) ? whenKept(state, options.data) : null),
   };
+}
+
+/** The body of the fight that stands, once it stands and till it is gone; undefined in the warning and with no fight. */
+function fightBody(state: State): Enemy | undefined {
+  const fight = state.boss;
+  return fight && fight.enemyId >= 0 ? state.enemies.find((e) => e.id === fight.enemyId && !e.gone) : undefined;
+}
+
+/**
+ * The When a rider keeps who would meet a giant's added attack (the switch Mind.keepsWhen), in the fight that
+ * stands: which giant the fight's row of the level names (src/sim/boss/kit.ts, giantOf, as the boss module
+ * reads it at the warning) and the When of that giant's added attack from the rules' kit of the land (kitOf):
+ * the Pounce Chain's of the Giant Pack Flanker (card G2, game-plan/ENEMIES-bosses.md l.637, "the rider is 2 to
+ * 6 L away") and the Wall Breaker's of the Giant Charger (card G3, l.647, "the rider is 3 L or more away"),
+ * each read by name and none typed. Null with no fight, before its body stands, in a fight that is no giant's,
+ * and for a giant whose added attack has no near end: the Warcry Rally is played at any range (card G1, l.627)
+ * and the Bulwark Slam's When is "within 4 L" (card G4, l.658), where he stands as he is.
+ */
+export function whenKept(state: State, data: SimData): KeptWhen | null {
+  const fight = state.boss;
+  if (!fight || fight.enemyId < 0) return null;
+  const row = data.level(state.meta.start.level).fights[fight.fight]?.row;
+  const giant = row ? giantOf(row) : null;
+  if (giant === null) return null;
+  const kit = kitOf(data, state.meta.level.land).giant;
+  if (giant === 'Pack Flanker') return { fromL: kit.pounce.fromL, toL: kit.pounce.toL };
+  if (giant === 'Charger') return { fromL: kit.wallbreaker.fromL, toL: null };
+  return null;
+}
+
+/**
+ * Whether a rider who keeps a giant's When (the switch Mind.keepsWhen) keeps it on this step: between two moves
+ * of the giant, which is its recovery and its rest while it does not stand open, and in the slot of its added
+ * attack while it walks up to him (the far side of the When, the manager's addendum 011: it tries on every
+ * tick). The phase and the move are read from the fight's bag as the boss module writes them
+ * (src/sim/boss/index.ts, BossPhase; the move by its name there). The rules try the added attack on the first
+ * tick of the loop's last place, which is the tick the rest before it ends (beginStep), so a rider inside the
+ * When through every rest is inside it on that tick.
+ * PICK (row O2553 of work/OWED.md says "keeps the When" and no line of the plan says through which part of a
+ * fight): between two moves alone. Through a tell, a strike, a crouch, the walk up to an inherited move, the
+ * entry and the opening he rides as the rider of every stored ride, from where his weapon reaches the giant.
+ * Kept on every step of the fight he was inside the When at 155 of 155 last places of the loop in the rides
+ * of LA6.1 and LA6.4 (five seeds, three riders), a fight of the rider none ran 554.5 s, and one ride of the
+ * thirty reached no end (LA6.4, expected, seed 2: 288,000 steps, the wave clock held at 210 s, the first
+ * giant's fight; MEASURED Dec 10, 2026, work/reports/riders_builder.md, RIDERS-BP). To undo: give true
+ * wherever whenKept gives a When.
+ */
+export function keepsNow(state: State): boolean {
+  const fight = state.boss;
+  if (!fight || fight.enemyId < 0) return false;
+  const own = bossOwn(fight);
+  if (own.phase === 'recovery' || own.phase === 'rest') return !fight.open;
+  return own.phase === 'approach' && (own.attack === 'pounce' || own.attack === 'wallbreaker');
+}
+
+/** How far outside a When a distance from the giant's middle lies, in L; 0 inside it and at its ends. */
+export function outsideWhen(when: KeptWhen, away: number): number {
+  if (away < when.fromL) return when.fromL - away;
+  return when.toL !== null && away > when.toL ? away - when.toL : 0;
+}
+
+/**
+ * What a place costs that lies this far outside the When he keeps, in L (outsideWhen): nothing inside it;
+ * OWN.keepShare of a mark's cost at its end, and of the rest of a mark's cost the share out / (1 + out), which
+ * grows with every L and stays under the whole.
+ */
+export function whenCost(out: number): number {
+  return out > 0 ? OWN.markCost * (OWN.keepShare + ((1 - OWN.keepShare) * out) / (1 + out)) : 0;
+}
+
+/**
+ * The distance from a giant's middle he rounds it at while he keeps its When and nothing else is his goal
+ * (goalOf, round the boss: nearer than this he rides straight away from it, from this distance on round it).
+ * PICK (game-plan/ENEMIES-bosses.md l.637 and l.647 give each When its ends and the plan gives the rider no
+ * place inside one): the middle of a When with two ends; one look ahead of his riding past the near end of a
+ * When with no far end, the way he keeps off a boss's body today. To undo: another place between the ends.
+ */
+export function keptStand(when: KeptWhen, ahead: number): number {
+  return when.toL !== null ? (when.fromL + when.toL) / 2 : when.fromL + ahead;
 }
 
 /** The reach of each weapon by rank, read once from the data: the setting w_<weapon>_radius_L where the plan has one. */
@@ -637,19 +755,35 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
   };
   const ring = state.boss?.ring;
   const reachable = (v: Vec) => !ring || !ring.locked || dist(v.x, v.y, ring.x, ring.y) < ring.r - mind.senses.bodyR;
+  // THE WHEN KEPT (the switch Mind.keepsWhen, off in every stored, judged and table ride; row O2553 of
+  // work/OWED.md): in the fight of a giant whose added attack's When has a near end (whenKept) a thing is his
+  // goal only where a place inside that When takes it, and he rounds the giant at a distance inside the When
+  // (keptStand); between two moves of the giant alone (keepsNow).
+  // PICK (the plan gives the rider no order of goals; the When's ends are game-plan/ENEMIES-bosses.md l.637
+  // and l.647): a thing that only a place outside the When takes is no goal while the giant stands, as a thing
+  // past a locked ring's wall is none (inReach): with it as his goal he would stand at the When's edge before
+  // it, where the giant's next step puts him outside. It waits till the giant has moved or fallen. To undo:
+  // `inWhen` always true.
+  const when = mind.keepsWhen ? mind.whenOf(state) : null;
+  const giant = when ? fightBody(state) : undefined;
+  const inWhen = (v: Vec, at: number): boolean => {
+    if (!when || !giant) return true;
+    const away = dist(v.x, v.y, giant.pos.x, giant.pos.y);
+    return away + at > when.fromL && (when.toL === null || away - at < when.toL);
+  };
   // PICK (no order of goals in the plan; the ring's wall is game-plan/ENEMIES-bosses.md l.78): a chest is opened at the touch as a food is taken (src/sim/field/, one touch for both), and inside a
   // locked ring it is his goal only where his look ahead can come to it, as a loose thing is below (inReach):
   // a chest nearer the wall than a look ahead less the touch held him beside it for a whole fight (the weapons'
   // helper's measure, work/reports/weapons_helper.md: LA6.7 seed 0, a chest 8.41 L from the middle of a 9 L
   // ring, he stood 0.98 L from it on 1,747 ticks while the Runner rode off). It waits till the ring opens.
   // To undo: `inReach(...)` back to `reachable(c.pos)`.
-  const chest = nearest(state.field.chests.filter((c) => !c.opened && !c.touched && inReach(state, mind.senses, c.pos, mind.senses.touchR)));
+  const chest = nearest(state.field.chests.filter((c) => !c.opened && !c.touched && inReach(state, mind.senses, c.pos, mind.senses.touchR) && inWhen(c.pos, mind.senses.touchR)));
   if (chest) return chest.pos;
   const sight = Math.max(state.view.w, state.view.h) / 2;
   // PICK (the plan gives the rider no order of goals): an elite in sight is fought when nothing free is there to gather: its fall drops the chest (the first comes at 1:30).
   // He stands off its body by a share of his weapon's reach, on the side he is on.
   const elite = OWN.eliteWeight > 0 && strike > 0
-    ? nearest(state.enemies.filter((e) => !e.gone && e.hpClass === ELITE_CLASS && dist(p.x, p.y, e.pos.x, e.pos.y) < sight && reachable(e.pos)))
+    ? nearest(state.enemies.filter((e) => !e.gone && e.hpClass === ELITE_CLASS && dist(p.x, p.y, e.pos.x, e.pos.y) < sight && reachable(e.pos) && inWhen(e.pos, 0)))
     : null;
   const fightElite = (): Vec | null => {
     if (!elite) return null;
@@ -670,7 +804,7 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
   // as his goal he stood beside it for the whole fight (LA4.9, seed 8: a horn 0.21 L inside the wall held him
   // 9 L off a Warlord that hangs back, to the guard of bots/play.ts). Such a thing waits till the ring opens;
   // with nothing else loose he rides round the boss. To undo: `takeable` back to `reachable(v)`.
-  const takeable = (v: Vec, at: number) => inReach(state, mind.senses, v, at);
+  const takeable = (v: Vec, at: number) => inReach(state, mind.senses, v, at) && inWhen(v, at);
   const lying = [
     ...state.field.pickups.map((t) => ({ pos: t.pos, d: dist(p.x, p.y, t.pos.x, t.pos.y), at: touch })),
     ...[...state.field.gems, ...state.field.coins].map((t) => ({ pos: t.pos, d: dist(p.x, p.y, t.pos.x, t.pos.y), at: reach })),
@@ -713,7 +847,21 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
   if (boss) {
     // Round the boss: a point a quarter turn on, on the circle one look ahead outside its body.
     const away = atan2(p.y - boss.pos.y, p.x - boss.pos.x);
-    const stand = boss.radius + mind.senses.bodyR + state.build.derived.mountSpeed * mind.senses.lookS;
+    // With a When kept (the switch Mind.keepsWhen): the circle at the distance kept (keptStand).
+    const ahead = state.build.derived.mountSpeed * mind.senses.lookS;
+    const stand = when ? keptStand(when, ahead) : boss.radius + mind.senses.bodyR + ahead;
+    if (when) {
+      // PICK (the plan gives the rider no way round a boss): nearer the giant than the distance kept he rides
+      // straight away from it, for the point one look ahead on or the point at the distance kept, whichever
+      // lies farther; from the distance kept on, and where the ring's wall cuts that point off, he rounds the
+      // giant as below. The point a quarter turn on alone drew him along the giant's side: round a giant that
+      // stands he rode nearer than the point's distance by the quarter turn's share, and a giant that walked
+      // at him kept beside him the whole way round. To undo: this block out.
+      const d = dist(p.x, p.y, boss.pos.x, boss.pos.y);
+      const far = Math.max(stand, d + ahead);
+      const out = { x: boss.pos.x + cos(away) * far, y: boss.pos.y + sin(away) * far };
+      if (d < stand && reachable(out)) return out;
+    }
     const at = (way: 1 | -1): Vec => {
       const on = away + (way * Math.PI) / 4;
       return { x: boss.pos.x + cos(on) * stand, y: boss.pos.y + sin(on) * stand };
@@ -1045,11 +1193,35 @@ export function steerOf(state: State, mind: Mind): Vec {
   for (const f of kept.length > 0 ? seen.foes : []) {
     if (kept.some((arc) => shapeDistance(arc, f.x, f.y) < f.r)) inKept += OWN.fightPull * (f.elite ? OWN.eliteWeight : 1);
   }
+  // THE WHEN KEPT (the switch Mind.keepsWhen, off in every stored, judged and table ride; row O2553 of
+  // work/OWED.md): in the fight of a giant whose added attack's When has a near end, a place outside that When
+  // is charged, and more for each L it lies outside (whenCost: from OWN.keepShare of a mark's cost toward
+  // the whole of it, never the whole: he leaves the When to leave a mark, and for nothing else).
+  // PICK (the manager's addendum 010, rule 6, measures a When from the giant's middle to the rider's on the
+  // tick it is tried, and the plan gives the rider no rule of steering): the way a heading takes him in one
+  // look ahead is judged at the places a mark is judged at (OWN.pathSamples) and charged for the one that
+  // lies farthest outside, each measured from the giant as if the giant walked at it till he is there at the
+  // step it has now (`walked`, for the whole look ahead): a giant walks at the rider between its moves
+  // (src/sim/boss/index.ts, the walk up), so measured from where it stands now, or at the far end of the way
+  // alone, a heading along its side reads inside the When and is outside it by the time he is there; he
+  // rode round a giant that followed him and was never rid of it. A giant that stands is measured from where
+  // it stands. To undo: `walked` = 0 and the last place alone.
+  const when = mind.keepsWhen ? mind.whenOf(state) : null;
+  const giant = when ? fightBody(state) : undefined;
+  const walked = giant ? dist(giant.pos.x, giant.pos.y, giant.prev.x, giant.prev.y) * senses.hz * senses.lookS : 0;
   let best: Vec = { x: 0, y: 0 };
   let bestCost = Infinity;
   const judge = (sx: number, sy: number) => {
     const { x, y } = landsAt(about, p, senses.bodyR, reach, sx, sy);
     let cost = placeCost(x, y, seen, state, senses, mind.laneClock, mind.laneDread, mind.rulesReach);
+    if (when && giant) {
+      let out = 0;
+      for (let i = 1; i <= OWN.pathSamples; i++) {
+        const t = i / OWN.pathSamples;
+        out = Math.max(out, outsideWhen(when, Math.max(0, dist(p.x + (x - p.x) * t, p.y + (y - p.y) * t, giant.pos.x, giant.pos.y) - walked * t)));
+      }
+      cost += whenCost(out);
+    }
     for (const t of loose) if (dist(x, y, t.x, t.y) < t.at) cost -= OWN.gatherPull;
     for (const t of far) {
       const d = dist(x, y, t.x, t.y);

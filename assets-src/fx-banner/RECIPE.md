@@ -154,3 +154,34 @@ the game - 2796x1426.png`, `proof/pennant-barbs.measures.json`, the two laid lis
 The lower tail's number is read in the rows under the cloth's middle: at the swing that brings the upper tail down into
 those rows the BEFORE number (6.5 px, 13 px) is the upper tail's point and not the lower's; the at-rest pairs read each
 tail alone.
+
+
+## O2505, ITS LEFT PART (Dec 10, 2026): THE TAILS' POINTS, BEFORE BESIDE AFTER ON THE GAME'S OWN PAGE
+
+No take, no code of the game moved. The leaf the section above owed: the game drawing the cure, at the same steps of
+the tree's judged rides (LA1.1 and LA1.5, the computer and the upright phone, seed 20261202).
+
+    node assets-src/fx-banner/pennant_scan.mjs --replay judged/la1-1-none-seed-20261202-wide.json --out out/work/pennant/scan   # and the other three rides, one at a time
+    node assets-src/fx-banner/barb_laid.mjs --out <tip99.json> --words '{"tip":99}'                                             # on the head: the cloth as it was
+    # BEFORE: a local trial of the head, NEVER PUSHED, one word set back (src/world/effects/status.ts, PENNANT.tip 1 -> 99), committed there so the page is clean
+    git switch -c trial/<name>; (the one word); git commit; npm run build
+    python3 assets-src/fx-banner/barb_game_sheet.py --draw --scan out/work/pennant/scan --stills out/work/pennant/before --head <the trial's sha>
+    # AFTER: the head itself
+    git switch <the branch>; npm run build
+    python3 assets-src/fx-banner/barb_game_sheet.py --draw --scan out/work/pennant/scan --stills out/work/pennant/after --head <the head's sha>
+    python3 assets-src/fx-banner/barb_game_sheet.py --scan out/work/pennant/scan --before out/work/pennant/before --before-head <trial> \
+        --after out/work/pennant/after --after-head <head> --laid <tip99.json> --main <main> --out assets-src/fx-banner/proof
+
+WHY A TRIAL AND NOT THE OLD HEAD: the tree before the cure (7b80ee90) stands under an older main; its page would differ
+from today's in more than the pennant. The trial differs from the head in the one word, and the script holds
+`<tip99.json>` against `proof/pennant-barbs-before-laid.json` (the old tree's own list) part for part and breaks unless
+the worst difference is 0 (MEASURED: 42 parts, 0).
+
+`barb_game_sheet.py` draws one page job at a time and PROVES before a leaf is written (its head says what): one state of
+the rules a pair and no pair equal; EVERY pixel that differs inside a rallied body's pennant box; no staff moved; and,
+on the pennants that stand clear of every other, the pixels that differ lie on the cloth's side, in its far half, and
+were darker before. `pennant_game_sheet.py`, moments(): goes on without a row `first` where asked (LA1.5 on the computer
+has no rally followed by a clear step today; the leaf says so).
+
+Out: two leaves (a window a leaf, JPG: a PNG of either is over 3,000,000 B), `proof/pennant-barbs-in-game.measures.json`.
+The stills (22 a head, 134 MB a head, MEASURED) are scratch under out/ and are removed after the leaf is looked at.

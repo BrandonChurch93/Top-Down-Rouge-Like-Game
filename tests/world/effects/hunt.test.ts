@@ -24,6 +24,8 @@ import { PACK, WAITS_ON_A_LOOK, installEffects, weaponLines } from '../../../src
 import { ARROW_PART_SETTING } from '../../../src/world/effects/starters';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
+import { FLARE } from '../../../src/world/effects/flare';
+import { expectPaintStays, lightOver, raised } from './flare-pairs';
 import { dangerPalette } from '../../../src/world/marks/numbers';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
@@ -234,7 +236,8 @@ describe('the Hunt\'s arrow (l.1121, "From the Longbow: arrows"; SOUND.md l.350,
           const paint = s[i]!, light = s[i + 1]!;
           expect([paint.add, light.add]).toEqual([false, true]);
           expect({ ...light, add: false, alpha: 0 }).toEqual({ ...paint, alpha: 0 });
-          expect(near(paint.alpha, HUNT.sparkBody) && near(light.alpha, HUNT.sparkGlow)).toBe(true);
+          // with Flashing on the light at its share and the paint raised by what the light gave up (flare.ts, FLARE)
+          expect(near(paint.alpha, raised(HUNT.sparkBody, HUNT.sparkGlow)) && near(light.alpha, HUNT.sparkGlow * FLARE.share)).toBe(true);
           // on the shaft: back along the way from the arrow's place, no farther than the tail, and not off its line
           const dx = paint.x - AT.x, dy = paint.y - AT.y;
           const back = -(dx * Math.cos(way) + dy * Math.sin(way)), off = -dx * Math.sin(way) + dy * Math.cos(way);
@@ -268,7 +271,8 @@ describe('the Hunt\'s arrow (l.1121, "From the Longbow: arrows"; SOUND.md l.350,
     for (const flashing of ['reduced', 'off']) {
       const l = shot(LONG, 0.6, {}, { flashing });
       expect(l.pics.filter((x) => x.add).length, flashing).toBe(0);
-      expect(l.pics.filter((x) => !x.add), flashing).toEqual(on.pics.filter((x) => !x.add));
+      // the paint stays at its strength; with `on` the paint under the light is raised from it by what the light gave up (flare.ts, FLARE)
+      expectPaintStays(on.pics, l.pics, flashing);
       expect(l.parts, flashing).toEqual(on.parts);
     }
   });
@@ -316,8 +320,16 @@ describe('the rules every look of a weapon holds', () => {
       half.pics.forEach((p, i) => {
         const w = whole.pics[i]!;
         if (bodies.includes(p.frame)) expect(p.alpha, what).toBe(w.alpha);
+        else if (lightOver(half.pics, i)) return;   // a paint under its light: held below, against the paint alone
         else expect(near(p.alpha, w.alpha / 2), `${what} ${p.frame}`).toBe(true);
       });
+      // the paint under a light is raised by what the light gave up and held at 1 (flare.ts, FLARE): the paint alone (the light not laid) halves, and the paint under the half light is raised from that half
+      const wholeAlone = lay(it, now, { brightnessPct: 100, flashing: 'reduced' }), halfAlone = lay(it, now, { brightnessPct: 50, flashing: 'reduced' });
+      halfAlone.pics.forEach((p, i) => {
+        if (bodies.includes(p.frame)) expect(p.alpha, what).toBe(wholeAlone.pics[i]!.alpha);
+        else expect(near(p.alpha, wholeAlone.pics[i]!.alpha / 2), `${what} ${p.frame} alone`).toBe(true);
+      });
+      expectPaintStays(half.pics, halfAlone.pics, what);
       half.parts.forEach((p, i) => {
         const w = whole.parts[i]!;
         if (p.shape === 'fade') expect(near(p.alpha, w.alpha / 2), what).toBe(true);

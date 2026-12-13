@@ -1,0 +1,572 @@
+{
+ "made by": "assets-src/fx-trail/ends_sheet.py",
+ "main": "57b00891",
+ "head": "8a689c71",
+ "ride": "The Fireball as the starter, Borderland Keep level 1 (LA1.1)",
+ "leaves": [
+  {
+   "step": 393,
+   "file": "Dusk Knight - The mounts fire trail, its ends and turns, before and after, step 393, Borderland Keep level 1, the computer, true size and 3 times - main 57b00891 - 2634x1283.png",
+   "bytes": 719370,
+   "size": [
+    2634,
+    1283
+   ],
+   "sha256": "978afe4dad7426a3598b09d6ea4e7adee50a7ee848bdc95795f6c81aba2d8a44",
+   "stillsDiffer": true,
+   "pxThatDiffer": 9799,
+   "mostBy": 75,
+   "boxOfTheDifference": [
+    921,
+    448,
+    1304,
+    659
+   ],
+   "shown": [
+    897,
+    424,
+    1328,
+    683
+   ],
+   "times": 3,
+   "before": {
+    "file": "out/work/trail/before/s393.png",
+    "sha256": "a4f515676a6074ef927a26146e0186ee77e369e6974dfa9108019f2674b3ea57"
+   },
+   "after": {
+    "file": "out/work/trail/after/s393.png",
+    "sha256": "43459de5785f094c76942b98c0f57d18d1fdc6c564b7263149558840dfc8bb19"
+   }
+  },
+  {
+   "step": 1100,
+   "file": "Dusk Knight - The mounts fire trail, its ends and turns, before and after, step 1100, Borderland Keep level 1, the computer, true size and 3 times - main 57b00891 - 2334x1762.png",
+   "bytes": 878679,
+   "size": [
+    2334,
+    1762
+   ],
+   "sha256": "9d22f23b88be45f2649ee4b9fd54892e59572ad7521710bd5f6f4c2fdd30b510",
+   "stillsDiffer": true,
+   "pxThatDiffer": 11537,
+   "mostBy": 70,
+   "boxOfTheDifference": [
+    980,
+    577,
+    1313,
+    902
+   ],
+   "shown": [
+    956,
+    553,
+    1337,
+    926
+   ],
+   "times": 3,
+   "before": {
+    "file": "out/work/trail/before/s1100.png",
+    "sha256": "62fe74ae1e9128aa6658c7e80f962e6a85b1e9d2d71054e019afeb1627179d06"
+   },
+   "after": {
+    "file": "out/work/trail/after/s1100.png",
+    "sha256": "ba5e0ce94c43d76e6709c0d2b72c246fea2374e79f2b306b06dbbff241800ab8"
+   }
+  },
+  {
+   "step": 1600,
+   "file": "Dusk Knight - The mounts fire trail, its ends and turns, before and after, step 1600, Borderland Keep level 1, the computer, true size and 3 times - main 57b00891 - 1626x1792.png",
+   "bytes": 663802,
+   "size": [
+    1626,
+    1792
+   ],
+   "sha256": "609fae4b76bd02d92b7b3cec48d32e25433a07e4add8f55f332eefa5a97ca554",
+   "stillsDiffer": true,
+   "pxThatDiffer": 11701,
+   "mostBy": 70,
+   "boxOfTheDifference": [
+    923,
+    246,
+    1138,
+    567
+   ],
+   "shown": [
+    899,
+    222,
+    1162,
+    591
+   ],
+   "times": 3,
+   "before": {
+    "file": "out/work/trail/before/s1600.png",
+    "sha256": "1fee035ebb0f3b232bc84e9c2c8499ccf13a7e2dcf7c29799157269112108759"
+   },
+   "after": {
+    "file": "out/work/trail/after/s1600.png",
+    "sha256": "a244ad377f3464f432dc43a408ac21b2bc1cb2e9f681bd16c4c3e9180e442406"
+   }
+  }
+ ],
+ "beforeViews": {
+  "commit": "8a689c717386bb21a60535ef9dfce1fbebedf1af",
+  "dirty": false,
+  "machine": {
+   "platform": "linux",
+   "arch": "x64",
+   "release": "6.1.155",
+   "cpus": 4,
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+   "memoryGb": 7.8
+  },
+  "node": "v20.20.2",
+  "made": "Dec 10, 2026, 12:10 PM MT",
+  "replay": "out/work/arsenal/rides/fireball-la1-1-wide.json",
+  "window": "wide",
+  "builtNow": false,
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "stills": [
+   {
+    "name": "s393",
+    "kind": "still",
+    "window": "wide",
+    "shows": null,
+    "file": "out/work/trail/before/s393.png",
+    "replay": "out/work/arsenal/rides/fireball-la1-1-wide.json",
+    "replaySha256": "4dafdf1e1b82f32a3a1e6ad1d5175d271bd3a6e538179e4fdf9d777e41c38db6",
+    "seed": 20261202,
+    "level": "LA1.1",
+    "second": 6.55,
+    "step": 393,
+    "ownWindow": true,
+    "diagnostic": "none",
+    "flashing": "on",
+    "interface": true,
+    "flashingTold": "on",
+    "run": {
+     "step": 393,
+     "tick": 393,
+     "wave": 393,
+     "minute": 0,
+     "phase": "live",
+     "overlay": null,
+     "paused": false,
+     "frozen": false,
+     "end": null,
+     "hash": "7363bcc66bbcbeb5"
+    },
+    "screen": {
+     "id": "hud",
+     "moment": "hud_wave"
+    },
+    "stateEqual": "checkpoints",
+    "checkpointsMet": 1,
+    "bytes": 5254351,
+    "sha256": "a4f515676a6074ef927a26146e0186ee77e369e6974dfa9108019f2674b3ea57",
+    "width": 1920,
+    "height": 1080,
+    "seconds": 3.231235827,
+    "openSeconds": 2.084553552
+   },
+   {
+    "name": "s700",
+    "kind": "still",
+    "window": "wide",
+    "shows": null,
+    "file": "out/work/trail/before/s700.png",
+    "replay": "out/work/arsenal/rides/fireball-la1-1-wide.json",
+    "replaySha256": "4dafdf1e1b82f32a3a1e6ad1d5175d271bd3a6e538179e4fdf9d777e41c38db6",
+    "seed": 20261202,
+    "level": "LA1.1",
+    "second": 11.666666666666666,
+    "step": 700,
+    "ownWindow": true,
+    "diagnostic": "none",
+    "flashing": "on",
+    "interface": true,
+    "flashingTold": "on",
+    "run": {
+     "step": 700,
+     "tick": 680,
+     "wave": 680,
+     "minute": 0,
+     "phase": "live",
+     "overlay": null,
+     "paused": false,
+     "frozen": false,
+     "end": null,
+     "hash": "72da0f6f7c7585fd"
+    },
+    "screen": {
+     "id": "hud",
+     "moment": "hud_wave"
+    },
+    "stateEqual": "checkpoints",
+    "checkpointsMet": 3,
+    "bytes": 5260211,
+    "sha256": "e39d147de49a7af73fd2cb0fd179f4ebdfc0e52bf3503ff358cfe5a533d6afbb",
+    "width": 1920,
+    "height": 1080,
+    "seconds": 0.78039361,
+    "openSeconds": 2.084553552
+   },
+   {
+    "name": "s1100",
+    "kind": "still",
+    "window": "wide",
+    "shows": null,
+    "file": "out/work/trail/before/s1100.png",
+    "replay": "out/work/arsenal/rides/fireball-la1-1-wide.json",
+    "replaySha256": "4dafdf1e1b82f32a3a1e6ad1d5175d271bd3a6e538179e4fdf9d777e41c38db6",
+    "seed": 20261202,
+    "level": "LA1.1",
+    "second": 18.333333333333332,
+    "step": 1100,
+    "ownWindow": true,
+    "diagnostic": "none",
+    "flashing": "on",
+    "interface": true,
+    "flashingTold": "on",
+    "run": {
+     "step": 1100,
+     "tick": 1060,
+     "wave": 1060,
+     "minute": 0,
+     "phase": "live",
+     "overlay": null,
+     "paused": false,
+     "frozen": false,
+     "end": null,
+     "hash": "b1b808870f37eeee"
+    },
+    "screen": {
+     "id": "hud",
+     "moment": "hud_wave"
+    },
+    "stateEqual": "checkpoints",
+    "checkpointsMet": 5,
+    "bytes": 5290188,
+    "sha256": "62fe74ae1e9128aa6658c7e80f962e6a85b1e9d2d71054e019afeb1627179d06",
+    "width": 1920,
+    "height": 1080,
+    "seconds": 0.799265948,
+    "openSeconds": 2.084553552
+   },
+   {
+    "name": "s1600",
+    "kind": "still",
+    "window": "wide",
+    "shows": null,
+    "file": "out/work/trail/before/s1600.png",
+    "replay": "out/work/arsenal/rides/fireball-la1-1-wide.json",
+    "replaySha256": "4dafdf1e1b82f32a3a1e6ad1d5175d271bd3a6e538179e4fdf9d777e41c38db6",
+    "seed": 20261202,
+    "level": "LA1.1",
+    "second": 26.666666666666668,
+    "step": 1600,
+    "ownWindow": true,
+    "diagnostic": "none",
+    "flashing": "on",
+    "interface": true,
+    "flashingTold": "on",
+    "run": {
+     "step": 1600,
+     "tick": 1560,
+     "wave": 1560,
+     "minute": 0,
+     "phase": "live",
+     "overlay": null,
+     "paused": false,
+     "frozen": false,
+     "end": null,
+     "hash": "91aaed4011513ec5"
+    },
+    "screen": {
+     "id": "hud",
+     "moment": "hud_wave"
+    },
+    "stateEqual": "checkpoints",
+    "checkpointsMet": 6,
+    "bytes": 5213819,
+    "sha256": "1fee035ebb0f3b232bc84e9c2c8499ccf13a7e2dcf7c29799157269112108759",
+    "width": 1920,
+    "height": 1080,
+    "seconds": 1.088274863,
+    "openSeconds": 2.084553552
+   },
+   {
+    "name": "s2400",
+    "kind": "still",
+    "window": "wide",
+    "shows": null,
+    "file": "out/work/trail/before/s2400.png",
+    "replay": "out/work/arsenal/rides/fireball-la1-1-wide.json",
+    "replaySha256": "4dafdf1e1b82f32a3a1e6ad1d5175d271bd3a6e538179e4fdf9d777e41c38db6",
+    "seed": 20261202,
+    "level": "LA1.1",
+    "second": 40,
+    "step": 2400,
+    "ownWindow": true,
+    "diagnostic": "none",
+    "flashing": "on",
+    "interface": true,
+    "flashingTold": "on",
+    "run": {
+     "step": 2400,
+     "tick": 2340,
+     "wave": 2340,
+     "minute": 0,
+     "phase": "live",
+     "overlay": null,
+     "paused": false,
+     "frozen": false,
+     "end": null,
+     "hash": "f1a4e32160dd9740"
+    },
+    "screen": {
+     "id": "hud",
+     "moment": "hud_wave"
+    },
+    "stateEqual": "checkpoints",
+    "checkpointsMet": 9,
+    "bytes": 5250006,
+    "sha256": "2b43212f099d34d3adede412916e4c02972fe21fad6d48828578a14292a0e172",
+    "width": 1920,
+    "height": 1080,
+    "seconds": 1.060378835,
+    "openSeconds": 2.084553552
+   }
+  ]
+ },
+ "afterViews": {
+  "commit": "8a689c717386bb21a60535ef9dfce1fbebedf1af",
+  "dirty": true,
+  "machine": {
+   "platform": "linux",
+   "arch": "x64",
+   "release": "6.1.155",
+   "cpus": 4,
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+   "memoryGb": 7.8
+  },
+  "node": "v20.20.2",
+  "made": "Dec 10, 2026, 12:11 PM MT",
+  "replay": "out/work/arsenal/rides/fireball-la1-1-wide.json",
+  "window": "wide",
+  "builtNow": true,
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "stills": [
+   {
+    "name": "s393",
+    "kind": "still",
+    "window": "wide",
+    "shows": null,
+    "file": "out/work/trail/after/s393.png",
+    "replay": "out/work/arsenal/rides/fireball-la1-1-wide.json",
+    "replaySha256": "4dafdf1e1b82f32a3a1e6ad1d5175d271bd3a6e538179e4fdf9d777e41c38db6",
+    "seed": 20261202,
+    "level": "LA1.1",
+    "second": 6.55,
+    "step": 393,
+    "ownWindow": true,
+    "diagnostic": "none",
+    "flashing": "on",
+    "interface": true,
+    "flashingTold": "on",
+    "run": {
+     "step": 393,
+     "tick": 393,
+     "wave": 393,
+     "minute": 0,
+     "phase": "live",
+     "overlay": null,
+     "paused": false,
+     "frozen": false,
+     "end": null,
+     "hash": "7363bcc66bbcbeb5"
+    },
+    "screen": {
+     "id": "hud",
+     "moment": "hud_wave"
+    },
+    "stateEqual": "checkpoints",
+    "checkpointsMet": 1,
+    "bytes": 5254230,
+    "sha256": "43459de5785f094c76942b98c0f57d18d1fdc6c564b7263149558840dfc8bb19",
+    "width": 1920,
+    "height": 1080,
+    "seconds": 3.161642904,
+    "openSeconds": 2.50058801
+   },
+   {
+    "name": "s700",
+    "kind": "still",
+    "window": "wide",
+    "shows": null,
+    "file": "out/work/trail/after/s700.png",
+    "replay": "out/work/arsenal/rides/fireball-la1-1-wide.json",
+    "replaySha256": "4dafdf1e1b82f32a3a1e6ad1d5175d271bd3a6e538179e4fdf9d777e41c38db6",
+    "seed": 20261202,
+    "level": "LA1.1",
+    "second": 11.666666666666666,
+    "step": 700,
+    "ownWindow": true,
+    "diagnostic": "none",
+    "flashing": "on",
+    "interface": true,
+    "flashingTold": "on",
+    "run": {
+     "step": 700,
+     "tick": 680,
+     "wave": 680,
+     "minute": 0,
+     "phase": "live",
+     "overlay": null,
+     "paused": false,
+     "frozen": false,
+     "end": null,
+     "hash": "72da0f6f7c7585fd"
+    },
+    "screen": {
+     "id": "hud",
+     "moment": "hud_wave"
+    },
+    "stateEqual": "checkpoints",
+    "checkpointsMet": 3,
+    "bytes": 5260217,
+    "sha256": "78d32871f3784e0f7bc8576f349b4bc7895ffa6db6f762ff30246b5dc6b57023",
+    "width": 1920,
+    "height": 1080,
+    "seconds": 0.792496155,
+    "openSeconds": 2.50058801
+   },
+   {
+    "name": "s1100",
+    "kind": "still",
+    "window": "wide",
+    "shows": null,
+    "file": "out/work/trail/after/s1100.png",
+    "replay": "out/work/arsenal/rides/fireball-la1-1-wide.json",
+    "replaySha256": "4dafdf1e1b82f32a3a1e6ad1d5175d271bd3a6e538179e4fdf9d777e41c38db6",
+    "seed": 20261202,
+    "level": "LA1.1",
+    "second": 18.333333333333332,
+    "step": 1100,
+    "ownWindow": true,
+    "diagnostic": "none",
+    "flashing": "on",
+    "interface": true,
+    "flashingTold": "on",
+    "run": {
+     "step": 1100,
+     "tick": 1060,
+     "wave": 1060,
+     "minute": 0,
+     "phase": "live",
+     "overlay": null,
+     "paused": false,
+     "frozen": false,
+     "end": null,
+     "hash": "b1b808870f37eeee"
+    },
+    "screen": {
+     "id": "hud",
+     "moment": "hud_wave"
+    },
+    "stateEqual": "checkpoints",
+    "checkpointsMet": 5,
+    "bytes": 5290232,
+    "sha256": "ba5e0ce94c43d76e6709c0d2b72c246fea2374e79f2b306b06dbbff241800ab8",
+    "width": 1920,
+    "height": 1080,
+    "seconds": 0.868609508,
+    "openSeconds": 2.50058801
+   },
+   {
+    "name": "s1600",
+    "kind": "still",
+    "window": "wide",
+    "shows": null,
+    "file": "out/work/trail/after/s1600.png",
+    "replay": "out/work/arsenal/rides/fireball-la1-1-wide.json",
+    "replaySha256": "4dafdf1e1b82f32a3a1e6ad1d5175d271bd3a6e538179e4fdf9d777e41c38db6",
+    "seed": 20261202,
+    "level": "LA1.1",
+    "second": 26.666666666666668,
+    "step": 1600,
+    "ownWindow": true,
+    "diagnostic": "none",
+    "flashing": "on",
+    "interface": true,
+    "flashingTold": "on",
+    "run": {
+     "step": 1600,
+     "tick": 1560,
+     "wave": 1560,
+     "minute": 0,
+     "phase": "live",
+     "overlay": null,
+     "paused": false,
+     "frozen": false,
+     "end": null,
+     "hash": "91aaed4011513ec5"
+    },
+    "screen": {
+     "id": "hud",
+     "moment": "hud_wave"
+    },
+    "stateEqual": "checkpoints",
+    "checkpointsMet": 6,
+    "bytes": 5213991,
+    "sha256": "a244ad377f3464f432dc43a408ac21b2bc1cb2e9f681bd16c4c3e9180e442406",
+    "width": 1920,
+    "height": 1080,
+    "seconds": 0.921878089,
+    "openSeconds": 2.50058801
+   },
+   {
+    "name": "s2400",
+    "kind": "still",
+    "window": "wide",
+    "shows": null,
+    "file": "out/work/trail/after/s2400.png",
+    "replay": "out/work/arsenal/rides/fireball-la1-1-wide.json",
+    "replaySha256": "4dafdf1e1b82f32a3a1e6ad1d5175d271bd3a6e538179e4fdf9d777e41c38db6",
+    "seed": 20261202,
+    "level": "LA1.1",
+    "second": 40,
+    "step": 2400,
+    "ownWindow": true,
+    "diagnostic": "none",
+    "flashing": "on",
+    "interface": true,
+    "flashingTold": "on",
+    "run": {
+     "step": 2400,
+     "tick": 2340,
+     "wave": 2340,
+     "minute": 0,
+     "phase": "live",
+     "overlay": null,
+     "paused": false,
+     "frozen": false,
+     "end": null,
+     "hash": "f1a4e32160dd9740"
+    },
+    "screen": {
+     "id": "hud",
+     "moment": "hud_wave"
+    },
+    "stateEqual": "checkpoints",
+    "checkpointsMet": 9,
+    "bytes": 5250305,
+    "sha256": "388b41fb0dc68af9a06e9e3849f535b1453168c3714a294bc54c923d5f0518e9",
+    "width": 1920,
+    "height": 1080,
+    "seconds": 1.035790221,
+    "openSeconds": 2.50058801
+   }
+  ]
+ }
+}

@@ -47,3 +47,23 @@ test('window promise: a line that no longer reads so, a file that is not read an
   const held = clone(carried); held.window_rule[names[0].split('.').pop()] = held.window_rule[Object.keys(held.window_rule)[0]];
   assert.throws(() => run({ rules: held }), (e) => e instanceof WindowPromiseError && /already/.test(e.message));
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('window promise: composed rules with no window rule or one that is no object, a note held already and a number too long to be one each stop the build by their own name', () => {
+  const is = (re) => (e) => e instanceof WindowPromiseError && re.test(e.message);
+  const none = clone(carried); delete none.window_rule;
+  assert.throws(() => run({ rules: none }), is(/hold no window_rule to add to/));
+  assert.throws(() => run({ rules: { ...clone(carried), window_rule: 'words' } }), is(/hold no window_rule to add to/));
+  const note = prov.added.note;
+  assert.throws(() => run({ rules: { ...clone(carried), [note]: 'a note of their own' } }), is(new RegExp(`hold ${note} already; their own stands and nothing is added`)));
+  // each place of a number in its turn: digits that pass every number a machine holds
+  names.forEach((n) => {
+    const p = added[n], long = '9'.repeat(400);
+    const words = p.words.split(/(\d+(?:\.\d+)?)/);
+    const at = words.findIndex((w, i) => i % 2 === 1 && w === p.raw);
+    assert.ok(at > 0, n);
+    words[at] = long;
+    const other = lines.map((l, i) => (i === p.line - 1 ? l.replace(p.words, words.join('')) : l));
+    assert.throws(() => run({ lines: other }), is(new RegExp(`"${long}" of .* line ${p.line} does not read as one number`)), n);
+  });
+});

@@ -1,0 +1,46 @@
+{
+ "made_by": "gasp-sheet.py",
+ "was": "9b52cb980ebe93145d48b4aa8840c95d6e3b46b2",
+ "first": "5e8e19c6506b5751fd132c7212d89e8b36cbab6a",
+ "tree": "the working tree of agent/knight-gallop-arc-2 over 2d36ef45",
+ "window": "wide",
+ "pxPerL": 80.0,
+ "keyToGame": 0.289,
+ "ground": [
+  104,
+  98,
+  92
+ ],
+ "changed": [
+  "p3-v2-recopen-1"
+ ],
+ "head": {
+  "what": "heads.json's boxes of the open recovery in its three states, px of the key; read by eye, STATED",
+  "first": [
+   965,
+   522,
+   1053,
+   617
+  ],
+  "was": [
+   971,
+   541,
+   1044,
+   631
+  ],
+  "cut": [
+   974,
+   557,
+   1046,
+   639
+  ],
+  "walkMiddleBroad": 71.0,
+  "bound": 0.05,
+  "cutOverWalkMiddle": 1.014
+ },
+ "gameStills": "NOT RUN: they wait for the pack",
+ "sheet": {
+  "file": "Dusk Knight - Castellan Vane Phase III, the open recovery's gasp, its own raised head laid back within the bound, before the retake, as it was and as cut, wide window at 100 and 300 percent - 3965x2376.jpg",
+  "bytes": 1131827
+ }
+}

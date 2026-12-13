@@ -112,6 +112,13 @@ const view = (core: Core): RemapView => core.view() as RemapView;
 const held = (core: Core): Bindings => core.bindings();
 const controlsOf = (core: Core) => composed(core).controls;
 const live = (core: Core, id: string): boolean => controlsOf(core).some((c) => c.id === id && c.enabled);
+/**
+ * A row has a slot that takes a press: one of its slots, whichever. A slot that shows a fixed binding takes none
+ * (src/ui/binders/remap_keys.ts `FIXED`; the lead's ruling fr7zh of Dec 11, 2026, on floor reader 7's fault 44:
+ * "the cap of Esc in the row of Pause is the fixed binding shown, not a slot a player sets ... The second slot
+ * of Pause stays a slot like any other"; tests/app/pause-esc-cap-is-no-slot.test.ts).
+ */
+const rowLive = (core: Core, action: string): boolean => controlsOf(core).some((c, _, all) => c.enabled && all.some((__, n) => c.id === slotControl(action, n)));
 /** A press on a control: only on one that takes a press on the screen that stands. */
 function tap(core: Core, id: string, at: string): Taken {
   const on = core.screen();
@@ -275,15 +282,15 @@ describe('where there are keys the row REMAP KEYS opens the keyboard\'s list, as
     toControls(core, at);
     toRemap(core, at);
     expect(view(core).device, `${at}: the list that opens`).toBe(KEYBOARD);
-    for (const action of keyRows(core.layout().family)) expect(live(core, slotControl(action, 0)), `${at}: the slot of the keyboard's row ${action} takes a press`).toBe(true);
+    for (const action of keyRows(core.layout().family)) expect(rowLive(core, action), `${at}: a slot of the keyboard's row ${action} takes a press`).toBe(true);
   };
   for (const window of DESKS) it(`${window}, a window with no touch, a controller attached: the window has its keys`, () => opened(window, { controller: true }, `${window}, a controller`), ALONE_READ_MS);
   for (const window of TOUCH) {
     it(`${window}, a keyboard alone`, () => opened(window, { keyboard: true }, `${window}, a keyboard alone`), ALONE_READ_MS);
     it(`${window}, a keyboard and a controller`, () => opened(window, { keyboard: true, controller: true }, `${window}, a keyboard and a controller`), ALONE_READ_MS);
   }
-  // l.309: "with one of the two the view holds that one list and no tabs, with both the two tabs". The tabs
-  // are the binder's and the carried files' (src/ui/binders/remap_keys.ts; src/ui/layouts/remap_keys), not this
-  // file's writer's: the screens app builder's word of 4:06 AM MT, Dec 10, 2026 ("touch neither").
-  it.todo('with one of the two devices the view bears no tabs, with both the two (l.309): the binder\'s and the carried files\'');
+  // l.309: "with one of the two the view holds that one list and no tabs, with both the two tabs": the tabs by
+  // what is attached are the cases of tests/app/remap-tabs-attached.test.ts (the keeper's O2640), which stood
+  // here as a todo; their cure is the binder's and the carried files' (the screens app builder's word of
+  // 4:06 AM MT, Dec 10, 2026: "touch neither").
 });

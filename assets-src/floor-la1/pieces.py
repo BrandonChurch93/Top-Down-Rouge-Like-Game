@@ -76,9 +76,28 @@ from scipy import ndimage as ndi
 # kept. 'seen': the alpha
 # of 255 above which a piece's paint is told from the earth under it on a still (the sheets tell a slab's px where the
 # field with it differs from the field without by more than 12 of 255: paint thinner than this does not).
+# 'fade': px over which a piece's paint THINS OUT beyond its own grown px, into the paint of the neighbours it was cut
+# from (Dec 10, 2026; tests/world/floors/paving-cut-end.test.ts, red first): a lot holds some of a group's pieces, so
+# a piece often lies with that neighbour left out, and its paint of the joint ended where the knife went: straight
+# upright ends of up to 14 px and level ones of up to 10 where the groups as painted show 2 to 6 (MEASURED by that
+# test), found on a still as a slab's dark rim ending in a short upright line. Now the paint beyond the grown px is laid
+# at a share that falls evenly with the distance, to nothing one px past `fade`, and never on a neighbour's pale top
+# (a ghost of the slab left out); where a joint is thinner than the fade the paint that touches that top lies at the
+# fade's last step (AT_A_TOP below). The piece's own px and its grown px are whole as before, so two pieces laid side by
+# side still make their group's paint with no line between them (asserted in cut). A WORKING LOOK UNDER THE GUARD.
+FADE_PX = 2
+# AT_A_TOP: the share of paint that lies hard against a neighbour's pale top. PICK (Dec 11, 2026, row O2869 of
+# work/OWED.md; the lead's yes of 7:44 PM MT to my pick; no line of the plan or the kit names it; a share of a source
+# picture's paint, no number of the game): THE FADE'S OWN LAST STEP, 1 / (FADE_PX + 1). It was a half (0.5) from
+# Dec 10: on paving_c_p3 that paint was 126 of 255 in the file, under the half line of
+# tests/world/floors/paving-cut-end.test.ts, but the packer stretches a frame's alpha (pipeline/art/lib/image.mjs,
+# cleanAlpha: 12..236 to 0..255) and lays it at 130, over that line: in the pack paving_c_p3 ended in a straight
+# upright side of 3 px where its group's longest is 2 (tests/world/floors/paving-cut-end-pack.test.ts, red first at
+# 0553716a). The fade's last step is under the half line in the file and in the pack. To undo: 0.5.
+AT_A_TOP = 1 / (FADE_PX + 1)
 PICK = {'pieces': {'paving_a': 8, 'paving_b': 7, 'paving_c': 7, 'paving_d': 6, 'paving_e': 4, 'paving_f': 3},
         'lum': 120, 'warm': 12, 'slab': 40, 'full': 165, 'grow': 1, 'touch': 3, 'least': 4, 'alike': 0.8, 'cell_l': 2.3, 'shuffle': 977,
-        'same': 0.8, 'slack_px': 4, 'close_l': 0.03, 'seen': 40}
+        'same': 0.8, 'slack_px': 4, 'close_l': 0.03, 'seen': 40, 'fade': FADE_PX}
 # The packer's own cleaning of a see-through frame's alpha (pipeline/art/lib/image.mjs, cleanAlpha: lo = 12).
 CLEAN_LO = 12
 LUM = np.array([0.299, 0.587, 0.114])
@@ -91,7 +110,7 @@ def box_of(mask):
 
 
 def part_group(a, pieces):
-    """The piece's number (1..pieces) of every px that holds paint after the packer's cleaning, 0 elsewhere; the paint; the slabs each piece holds."""
+    """The piece's number (1..pieces) of every px that holds paint after the packer's cleaning, 0 elsewhere; the paint; the slabs each piece holds; the piece's number on the px of its slabs' and chips' pale tops."""
     paint = a[..., 3] > CLEAN_LO
     rgb = a[..., :3].astype(np.float64)
     top = paint & (rgb @ LUM > PICK['lum']) & (rgb[..., 0] > rgb[..., 1] + PICK['warm'])
@@ -131,14 +150,14 @@ def part_group(a, pieces):
     slabs = [0] * pieces
     for i in range(len(keep)):
         if wts[i] >= PICK['full']: slabs[number[int(own[i])] - 1] += 1
-    return piece, paint, slabs
+    return piece, paint, slabs, seeds
 
 
 def cut(name, a, w_l, h_l, px_per_l):
     """One group (its file's px `a`, drawn w_l by h_l L) into its pieces: for each its name, its px (the box of its own
     paint), its slabs, its paint, its size as drawn and where its middle lies from the group's place, in L; and which touch."""
     k = PICK['pieces'][name]
-    piece, paint, slabs = part_group(a, k)
+    piece, paint, slabs, tops = part_group(a, k)
     assert int((piece > 0).sum()) == int(paint.sum()), 'every px of paint lies in one piece'
     gx0, gy0, gx1, gy1 = box_of(paint)
     # the game draws the packed frame (gx1 - gx0 px wide) w_l wide: 1 where w_l is the packed frame's own side (make.py)
@@ -150,7 +169,16 @@ def cut(name, a, w_l, h_l, px_per_l):
         own = piece == j
         grown = ndi.binary_dilation(own, iterations=PICK['grow']) & paint if PICK['grow'] else own
         out = a.copy()
-        out[~grown] = 0
+        # beyond the grown px the paint thins out over FADE px, never on a neighbour's pale top (PICK, 'fade')
+        share = np.clip(1 - ndi.distance_transform_edt(~grown) / (PICK['fade'] + 1), 0, 1) if PICK['fade'] else grown.astype(np.float64)
+        other = (tops > 0) & (tops != j)
+        share[grown] = 1
+        # hard against a neighbour's top (a joint thinner than the fade) the paint is laid at the fade's last step, so that end is soft too (PICK, AT_A_TOP)
+        share[ndi.binary_dilation(other, structure=np.ones((3, 3), dtype=bool)) & ~own] = np.minimum(share, AT_A_TOP)[ndi.binary_dilation(other, structure=np.ones((3, 3), dtype=bool)) & ~own]
+        share[~paint | other] = 0
+        out[..., 3] = np.rint(a[..., 3] * share).astype(a.dtype)
+        out[out[..., 3] <= CLEAN_LO] = 0  # what the packer cleans away is not in the file
+        assert (out[own] == a[own]).all(), 'a piece holds its own px whole: the pieces of a group laid at its place make the group'
         x0, y0, x1, y1 = box_of(out[..., 3] > CLEAN_LO)
         alphas[f'{name}_p{j}'] = out[y0:y1, x0:x1, 3].copy()
         rows.append({'frame': f'{name}_p{j}', 'px': out[y0:y1, x0:x1], 'slabs': slabs[j - 1], 'paint_px': int(own.sum()),

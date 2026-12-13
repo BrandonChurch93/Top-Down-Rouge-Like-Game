@@ -4,7 +4,8 @@
 // rule (the lead's en10 of Dec 9, 2026: a file a land); what every rule shares is ./shared.ts;
 // ../landrule.ts hands these names on under their old place.
 import type { Ctx, Enemy, Hazard, State } from '../../contract/index';
-import { enemyCardNumber } from '../../../data/index';
+import { enemyCardNumber, landRuleCarriersOf } from '../../../data/index';
+import type { LandRuleCarrierRule } from '../../../data/index';
 import type { Host } from '../frame';
 import { classOf } from '../reads';
 import { giantName, isGiant } from '../ruleland';
@@ -14,8 +15,10 @@ const CINDER = 'Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger';
 export const CINDER_RULE = CINDER.split(',')[0]!.trim();
 /** The word a Cinder Fall's pulse carries in Hazard.own.hand. */
 export const PULSE = 'landrule.cinder';
-/** The bodies whose death plays Cinder Fall (l.509, the land rule table; l.583). */
-export const CINDER_CARRIERS: readonly string[] = ['Hellhound', 'Obsidian Knight', 'Iron Juggernaut'];
+/** The rule's bodies and giants as the data reads them of the plan (views.landRuleCarriers); an unknown rule throws by name. */
+const CINDER_CARRIED = landRuleCarriersOf(CINDER_RULE as LandRuleCarrierRule);
+/** The bodies whose death plays Cinder Fall (l.509, the land rule table; l.583), asked of the data in the table's own order. */
+export const CINDER_CARRIERS: readonly string[] = CINDER_CARRIED.bodies;
 
 /**
  * The giants whose death plays Cinder Fall (ENEMIES-bosses.md l.612, LR74: "These giants carry it: ... Giant
@@ -23,7 +26,7 @@ export const CINDER_CARRIERS: readonly string[] = ['Hellhound', 'Obsidian Knight
  * LA6-ashen-citadel.md l.192 and l.206: the death "triggers Cinder Fall under LR74 using the sizes, caps
  * and timing in `game-plan/ENEMIES-behaviours.md`"), by the names the plan shows for them.
  */
-export const CINDER_GIANTS: readonly string[] = ['Giant Hellhound', 'Giant Iron Juggernaut'];
+export const CINDER_GIANTS: readonly string[] = CINDER_CARRIED.giants.map((giant) => giant.name);
 
 /**
  * True for a body whose death plays Cinder Fall: a regular or an elite of the three, or one of the two

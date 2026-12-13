@@ -1,5 +1,6 @@
 // The Land view's binder: the level the app rides, from the data. Every expectation is read from the data
 // (the level's row, the settings, the plan's own table of featured events) or from the layout as carried.
+import '../fit/limit-files';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { levels, planTable, rosters, settingNumber } from '../../../src/data/index';
