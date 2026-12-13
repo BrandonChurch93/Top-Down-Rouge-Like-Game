@@ -113,9 +113,16 @@ describe('The Wild Hunt on a ride: each of its two attacks tells its own start',
     // The ride is one that can tell the two apart: dives with no arrows, and arrows with no dive.
     expect(heard.diveOnly).toBeGreaterThan(0);
     expect(heard.arrowsOnly).toBeGreaterThan(0);
-    expect(heard.faults).toEqual([]);
+    // THE ORDER OF THE NEXT THREE (the map's row O3781; the lead's order cm262 (3): a find is "cured as a test alone
+    // that makes the clause bite"). PICK C1, mine: the two counts stand BEFORE the faults, so each of the three is
+    // turned red at its own line by one line of src with the ones before it green: the dive's cue asked for more
+    // often than dives begin; then the arrows' cue more often than arrows leave; then, both counts whole, a cue
+    // asked for on another tick than its own. With the faults FIRST, as the three stood, neither count could be
+    // turned alone: hear's own loop has held every tick equal by then. To undo: the faults' line moved back over
+    // the two counts.
     expect(heard.dive).toBe(sum(ride.dives));
     expect(heard.arrows).toBe(ride.arrows.size);
+    expect(heard.faults).toEqual([]);
   });
 
   it('red control: the same ride is not held by the pairing as it stood, W076 on the Hunt\'s fire', () => {
