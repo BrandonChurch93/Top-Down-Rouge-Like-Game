@@ -5,12 +5,16 @@
 // The bed: the scene's own demo state with its hazards and shapes taken out, ONE weapon's shape of the over
 // layer about the knight, ONE mark on the ground that hurts, and ONE foe's missile whose line crosses the
 // shape. Every number is read from the data or the state; a place and a share are the test's own.
+// AND OVER THE EFFECTS (the lead's ruling of Dec 12, 2026, 9:57 PM MT, scene228 (2)(ii), a fault of the same
+// kind: "The traces, the sparks, the bursts and every ring that is no gold cue ... are effects ... THE SHOTS
+// GO OVER THEM ... a shot that crosses a trace, a spark, a burst and a dust ring lies after each in the list,
+// and before the gold cues and the numbers"; BALANCE-feel.md l.205 and l.206).
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { addHazard, shapeBox, ticksOf } from '../../../src/sim/contract/index';
-import type { AnyShape, Hazard, State, WeaponShape } from '../../../src/sim/contract/index';
+import type { AnyShape, Hazard, SimEvent, State, WeaponShape } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { WEAPON_SHAPES } from '../../../src/scenes/level/kinds';
+import { RING_COMING, RING_GOING, RING_STONE_BOUNCE, RUNE_STONES_BOUNCE, RUNE_STONES_LOOK, SPARKS_LIE, WEAPON_SHAPES } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { PHASE_1_WINDOWS, aspectOf, copy, firsts } from './run';
@@ -109,5 +113,46 @@ describe('a foe\'s shot and the knight\'s weapons\' shapes', () => {
       expect(kinds.includes('shape'), name).toBe(false);
       expect(list.findIndex((it) => it.kind === 'shot' && it.id === shot.id), name).toBeGreaterThan(kinds.indexOf('rider'));
     }
+  });
+
+  it('lists a shot after every trace, spark, burst and ring that is no gold cue, and before the gold cues and the numbers, wherever the sparks lie', () => {
+    /** The effects of the ruling: a trace, a spark, a burst, and a ring that is no gold cue. */
+    const GOLD: readonly string[] = [RING_GOING, RING_COMING];
+    const effect = (it: DrawItem): boolean => it.kind === 'trace' || it.kind === 'spark' || it.kind === 'burst' || (it.kind === 'ring' && !GOLD.includes(it.look));
+    let asked = 0;
+    for (const lie of Object.values(SPARKS_LIE)) {
+      for (const name of PHASE_1_WINDOWS) {
+        for (const alpha of ALPHAS) {
+          const dev = demoScene(aspectOf(name));
+          const state = dev.state;
+          state.hazards.length = 0;
+          state.shapes = [];
+          const at = state.rider.pos;
+          const r = settingNumber('rider_body_radius_L');
+          const reach = r * 6;
+          const model = new SceneModel();
+          model.sparksLie = lie;
+          // The demo's own hits and its death (a trace, a spark and a number each; a burst), and one bounce
+          // of a Rune Stone beside the knight (a ring that is no gold cue, in the shot's way).
+          const bounce: SimEvent = { type: 'weaponFired', tick: state.clock.tick, slot: 0, weapon: RUNE_STONES_LOOK, form: 'base', beat: RUNE_STONES_BOUNCE, pos: { x: at.x, y: at.y - r } };
+          const shot = mark(state, { kind: 'capsule', x0: at.x, y0: at.y - reach, x1: at.x, y1: at.y + reach, r: r / 4 }, { once: true, own: { vx: 0, vy: reach } });
+          model.tick(state, [...dev.events, ...dev.late, bounce]);
+          const list: DrawItem[] = copy(model.list(state, alpha));
+          const where = `${lie}, ${name}, alpha ${alpha}`;
+          const shotAt = list.findIndex((it) => it.kind === 'shot' && it.id === shot.id);
+          expect(shotAt, `${where}: the missile is listed as a shot`).toBeGreaterThanOrEqual(0);
+          // The bed holds what it says: each kind of the ruling is in the picture, and a number.
+          for (const kind of ['trace', 'spark', 'burst', 'number']) expect(list.some((it) => it.kind === kind), `${where}: a ${kind} is listed`).toBe(true);
+          expect(list.some((it) => it.kind === 'ring' && it.look === RING_STONE_BOUNCE), `${where}: the stone's ring is listed`).toBe(true);
+          // THE RULING: the shot after each effect; before every gold cue and every number.
+          for (const [i, it] of list.entries()) {
+            if (effect(it)) expect(i, `${where}: the ${it.kind} ${it.look} under the shot`).toBeLessThan(shotAt);
+            if (it.kind === 'number' || (it.kind === 'ring' && GOLD.includes(it.look))) expect(i, `${where}: the ${it.kind} ${it.look} over the shot`).toBeGreaterThan(shotAt);
+          }
+          asked++;
+        }
+      }
+    }
+    expect(asked).toBe(Object.values(SPARKS_LIE).length * PHASE_1_WINDOWS.length * ALPHAS.length);
   });
 });

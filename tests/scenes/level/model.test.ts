@@ -3,7 +3,7 @@ import { planTable, proseNumber, settingNumber, settingNumbers } from '../../../
 import { ZOOM_NONE, addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { DamageClass, SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
-import { BOSS_HIT_FORMS, ENEMY_FORMS, deathBurstTicks, FLAG, FLASHING, HAZARD_SHAPES, ITEM_KINDS, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers, isKnight } from '../../../src/scenes/level/kinds';
+import { BOSS_HIT_FORMS, ENEMY_FORMS, deathBurstTicks, FLAG, FLASHING, HAZARD_SHAPES, ITEM_KINDS, RING_COMING, RING_GOING, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem, HitFacts, ItemKind } from '../../../src/scenes/level/kinds';
 import { isKegLook } from '../../../src/scenes/level/kegs';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -17,9 +17,16 @@ const ALPHAS = [0, 0.25, 0.5, 1];
 // ring-wall-over.test.ts): a place of its own between the two, the demo state's ring being locked.
 /** The order of the kinds in a picture: a body's status marks lie right after it, among the bodies (R62), and a solid that stands lies among them by its anchor (R93; solid-anchor.test.ts); the scene's own marks may lie among each other, the numbers are last. */
 const LAYER: Record<ItemKind, number> = {
-  ground: 0, solid: 8, prop: 1, arena: 2, arenaWall: 3.5, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, status: 8, swing: 8, health: 9, rider: 10, shape: 11, shot: 12,
-  trace: 13, spark: 13, burst: 13, ring: 13, number: 14,
+  ground: 0, solid: 8, prop: 1, arena: 2, arenaWall: 3.5, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, status: 8, swing: 8, health: 9, rider: 10, shape: 11,
+  trace: 12, spark: 12, burst: 12, ring: 12, shot: 13, number: 14,
 };
+/**
+ * The place of one item in that order: its kind's; but a gold cue of an elite (a ring of the look going or
+ * coming) lies OVER the shots, where every other ring lies under them (the lead's ruling of Dec 12, 2026,
+ * 9:57 PM MT, scene228 (2)(i) and (ii); shot-over-shapes.test.ts holds the order by its own bed).
+ */
+const GOLD_CUES: readonly string[] = [RING_GOING, RING_COMING];
+const layerOf = (it: DrawItem): number => (it.kind === 'ring' && GOLD_CUES.includes(it.look) ? (LAYER.shot + LAYER.number) / 2 : LAYER[it.kind]);
 
 /** The demo state shown to a model with all its events, the late ones too. */
 function shown(model: SceneModel, dev: { state: Parameters<SceneModel['tick']>[0]; events: SimEvent[]; late: SimEvent[] }): void {
@@ -84,7 +91,7 @@ describe('the model of a level\'s scene', () => {
       // A mark's second item, its pale line, is listed apart as well (R123; mark-line.test.ts holds its place).
       const list = all.filter((it) => !it.windPart && !takes.includes(it) && !grounded.includes(it) && !withBody.includes(it) && it.line !== true);
       expect(list[0]!.kind).toBe('ground');
-      for (let i = 1; i < list.length; i++) expect(LAYER[list[i]!.kind]).toBeGreaterThanOrEqual(LAYER[list[i - 1]!.kind]);
+      for (let i = 1; i < list.length; i++) expect(layerOf(list[i]!)).toBeGreaterThanOrEqual(layerOf(list[i - 1]!));
       const bodies = list.filter((it) => it.kind === 'enemy');
       // A body in its tell or its strike lies after the others (model.ts, winds); among each, by y.
       const winds = (it: DrawItem): number => (it.wind !== 0 ? 1 : 0);
