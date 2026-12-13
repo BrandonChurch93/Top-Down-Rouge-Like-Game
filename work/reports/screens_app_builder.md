@@ -1,3 +1,59 @@
+## Dec 12, 2026, 8:34 PM MT. OVER THE JOINED HEAD: one draw() lays the screen that stands (O2984), and the cause of the `face` line that fell (the lead's sa137, sa140 (2))
+
+Branch agent/screens-page-join, over afc1d3fce4987191999601f5ed7109f6930aaff8 (the section below).
+src/data/MANIFEST.json and the stored rides: NOT MOVED by these commits.
+
+THE COMMITS:
+- 3155eb49c3f3606c95c2328d2ed09cae9e3ea2f8: THE CURE OF O2984, src/app/game.ts alone (8 in, 1 out). `draw`
+  lays the screen, and after every wait it asked for lays it again, while a wait is asked. PICK: the loop types
+  no count of turns (to undo: the line as it stood, which counted them by the waits of the first laying).
+  Its failing test stood in the tree already: tests/app/draw-stands-check.mjs.
+- 70c577521c9f1f4bd7ad8e15e9285a68d18e9eda: tests/app/page-check.mjs alone (12 in, 2 out): the key line of the
+  part `face` prints what it stood on. No clause changed. AT ORIGIN (pushed 8:32 PM MT on floor reader 2's
+  PASSED for the prober, read back).
+- The commit this section rides in: the same line reads the steer when it stands and ends its wait where a
+  hand opens (PICK, below); the keydown listener of the check is laid once on a page.
+
+MEASURED on my seat (logs in scratch /tmp/t60/tips/o2984/ and /tmp/t60/tips/face/):
+- O2984 RED before the cure, on the built page of afc1d3fc: draw-stands on the chest exit 1; 10 of 13 looks hold
+  in each of the four windows (chest_peak_five, chest_peak_one, chest_peak_three do not).
+- O2984 GREEN on a build of 3155eb49's bytes: draw-stands on the chest at Text 100, 125 and 150, each exit 0,
+  13 of 13 looks in each of the four windows; hostcheck PASS; tests/app/press-after-page-page-check.mjs
+  58 PASS, 0 FAIL; type check 0.
+- The part `face` alone on that build with 70c57752's line: 102 PASS, 0 FAIL.
+- The part `face` alone on that build with this commit's line (8:39 to 8:41 PM MT): 102 PASS, 0 FAIL; the key
+  went down at tick 296, the steer read left at 302, the wait was counted at 362.
+
+THE CAUSE OF THE `face` LINE THAT FELL (the whole page check on 9a06aaf3, 921 PASS, 1 FAIL: "wide: face by the
+mouse: a key steers him left while the pointer, to his right, still tells 1", steer 0,0):
+- READ, the failing run's output: the line printed the steer, the told side and the count of tellings, and no
+  more: not the screen, not the tick, not whether the steps waited for were counted. Its stall table: the page
+  of that ride drew 169 pictures of a ride; the like page drew 63 in the green whole run before it and 68 and
+  65 in the two rides of the part alone. One wait of 20 s ran its time out: the clock stood.
+  (A FIGURE SET RIGHT: my mail of 8:30 PM MT gave "63, 56 and 59"; 56 and 59 are the right stick's page, not
+  the mouse's. The like page's counts are 63, 68 and 65.)
+- MEASURED under Node (scratch tests, ridden alone, not committed; the wide window, the showcase's seed, the
+  sides told at the ticks the fallen ride logged, a key steering full left from tick T):
+  T 288 to 296: the first Level up hand opens at tick 425; T 297 to 299: at 405; T 300 to 302: at 425;
+  T 303 to 307: at 346 to 348, that is 41 to 44 steps after the key; T 308 to 317: at 493.
+  With no key at all it opens at tick 475 (471 with no side told either).
+  The steer stands at full left at the hand's opening. Under the hand the page tells the rest (a ground that
+  is no ride steers nothing: src/app/game.ts `steerFromKeys`), and the state reads 0,0 from the 28th page step
+  after the opening; 2 steer inputs are logged.
+- The line waits the steps of one second (the data's step rate) after the key. The fallen ride told its last
+  side at tick 230; the green rides at 217, 222 and 223. In the green ride of 8:27 PM MT the key went down 72
+  steps after that telling (tick 295; read at 355; counted). 230 and 72 make 302: at the edge of the window in
+  which the hand opens inside the wait.
+- MY READING: neither the script nor the game lost the key. The game took it and steered left; the first hand
+  opened inside the line's wait; the wait ran out uncounted and the line read under the hand, where a held key
+  steers nothing by rule. NOT PROVEN on the page: the fallen log cannot say it; the line now prints the facts
+  that would. NOT MEASURED: that a key still held steers again once the hand is answered.
+- PICK of the check (no line of the plan speaks of a check's wait): the line reads the steer as soon as the
+  state says left, and its wait ends at the steps counted or where a hand stands; the told side and the count
+  of tellings are read after the wait, as before. To undo: the steer read after the wait.
+
+NOT RUN: the whole npm test; a whole page check over this head; controller paging on my road.
+
 ## Dec 12, 2026, 7:51 PM MT. THE JOINED HEAD: both page roads in one tree, and a press after a page first turns the list to the focus on every screen (the lead's sa130 (2), sa131, sa132, sa133)
 
 Branch agent/screens-page-join. It is the join of my ring head 25a5abc89652966a21ff371eba5499ca6a8a4528

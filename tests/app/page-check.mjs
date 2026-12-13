@@ -2273,15 +2273,26 @@ try {
         // keys the page itself heard go down (a listener of this check's own), the screen and the tick before the key
         // and at the reading, whether the steps waited for were counted (a hand that opens stops the clock, and the
         // wait then ends by its time, uncounted), the steer inputs the game logged and the last of them, and whether
-        // the page held the focus. No clause is added and none changed: the line passes and fails as before.
-        await run(() => { window.__keysDown = []; window.addEventListener('keydown', (e) => { window.__keysDown.push(e.code); }, true); });
+        // the page held the focus.
+        // The listener is laid once on a page (floor reader 2's reading of Dec 12, 2026, 8:31 PM MT: laid at each run of the part, a key could print twice on a page not loaded anew).
+        await run(() => { if (window.__keysDown === undefined) window.addEventListener('keydown', (e) => { window.__keysDown.push(e.code); }, true); window.__keysDown = []; });
         const before = await ride();
         await page.keyboard.down('a');
-        const counted = await stepped(r.wait);
+        // THE STEER IS READ WHEN IT STANDS, AND THE WAIT ENDS WHERE A HAND OPENS (the cause of the fall, as measured
+        // under Node and written in work/reports/screens_app_builder.md: a key held from the step this line presses
+        // it at can open the ride's first Level up hand before the steps waited for are counted; the steer stood to
+        // the left until the hand, and under a hand the page tells the rest, src/app/game.ts `steerFromKeys`, so the
+        // line read a steer at rest that no one had lost). The clauses are the three they were: he is steered to the
+        // left (read as soon as the state says so), and after the wait the told side and the count of tellings are
+        // the pointer's. PICK (no line of the plan speaks of a check's wait): to undo, the steer read after the wait.
+        const steered = await until(() => (window.game.state()?.rider.steer.x ?? 0) < 0, 20000);
+        const first = await ride();
+        const goal = first.tick + r.wait;
+        const counted = await until((to) => (window.game.state()?.clock.tick ?? 0) >= to || window.game.screen().id === 'level_up', 20000, goal);
         const keyed = await ride();
         const heard = await run(() => ({ keys: window.__keysDown, focus: document.hasFocus() }));
         await page.keyboard.up('a');
-        say(keyed.steer.x < 0 && keyed.told === 1 && keyed.faces === back.faces, `${tag}: a key steers him left while the pointer, to his right, still tells 1: ${JSON.stringify({ steer: keyed.steer, told: keyed.told, faces: keyed.faces, before: { tick: before.tick, screen: before.screen, steers: before.steers }, at: { tick: keyed.tick, screen: keyed.screen, steers: keyed.steers, lastSteer: keyed.lastSteer }, counted, heard })}`);
+        say(steered && first.steer.x < 0 && keyed.told === 1 && keyed.faces === back.faces, `${tag}: a key steers him left while the pointer, to his right, still tells 1: ${JSON.stringify({ steer: first.steer, told: keyed.told, faces: keyed.faces, before: { tick: before.tick, screen: before.screen, steers: before.steers }, steered: { tick: first.tick, screen: first.screen }, at: { tick: keyed.tick, screen: keyed.screen, steer: keyed.steer, steers: keyed.steers, lastSteer: keyed.lastSteer }, counted, heard })}`);
       } else {
         const HALF = 2;
         const inside = await tell('the right stick inside the dead zone', () => aim(r.dead / HALF, 0));
