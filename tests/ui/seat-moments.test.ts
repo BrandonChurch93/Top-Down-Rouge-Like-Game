@@ -128,6 +128,10 @@ describe('(i) the seat moves no layout file', () => {
     const part = seatOf(COMMITTED)?.part;
     // A kit with no seat has no part a layout could lay: said, not passed by.
     if (part === undefined) { expect(seatOf(COMMITTED)).toBeNull(); return; }
+    // PICK J107 (the third screens helper's, Dec 13, 2026; the lead's ruling of Dec 5, 2026, 8:58 AM MT, bound (i),
+    // as this clause's own title has it: "gives way the day a layout lays it"): the clause does NOT hold that no
+    // carried file lays the seat's part; it holds that a file that lays it no longer says its buttons have no seat.
+    // Today's count is printed, not held. To undo: hold `laying` to none beside `stillNoted`.
     const { laying, stillNoted } = layingOf(all, part);
     console.log(`the seat: ${laying.length} carried files lay \`${part}\` themselves`);
     expect(stillNoted, 'these lay the seat and still say it has none').toEqual([]);

@@ -338,6 +338,10 @@ describe('every entry of the Armoury on the composed detail of its shape (the le
   it('a pill that shows the word it was composed with stays as composed', () => {
     const { judged, faults } = keptAsComposed(files);
     expect(faults).toEqual([]);
+    // PICK J106 (the third screens helper's, Dec 13, 2026; the plan is silent: no line of it says how a test counts
+    // the files it walks): a file with no entry chosen, and one `show` or the reader of its account refuses, is a
+    // FAULT of this clause and not a file passed by, and every file is judged. To undo: let `keptAsComposed` pass
+    // such a file by without a fault, and drop the line below that holds `judged` to the count of the files.
     // Every file is judged, and there are files: none is passed by for want of a chosen entry or for a throw.
     expect(files.length).toBeGreaterThan(0);
     expect(judged).toBe(files.length);
