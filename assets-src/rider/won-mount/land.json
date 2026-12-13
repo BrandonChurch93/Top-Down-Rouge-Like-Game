@@ -1,0 +1,370 @@
+{
+ "what": "The third take of the reveal painting of Mount won for land 1, the land alone, and the approved mount laid on it in the room each of the four windows keeps, with the piece of the painting each window is given, by its numbers.",
+ "row": "O1727",
+ "status": "A WORKING PICTURE ON A WORKING SHEET, NOT APPROVED. The third take; no fourth before Brandon or the lead has spoken (the lead's knp11 (4)).",
+ "take": {
+  "file": "assets-src/rider/original/t18_won_mount_land.png",
+  "sha256": "49e3a347c3bd11440ecb8cd10d0e802611268d738565faa3d8c76fd1061346b3",
+  "px": [
+   2400,
+   1792
+  ],
+  "model": "nano_banana_pro",
+  "aspect": "4:3",
+  "made": "Dec 13, 2026, between 12:05:32 AM and 12:06:10 AM MT (the clock read before the call and after the file was laid)",
+  "words": "assets-src/rider/prompts/t18_won_mount_land.txt",
+  "wordsSha256": "9c354e82ef639b5a90972f1942920fe23e2d9e6f85795a420b28b1efae0d136a",
+  "passedIn": [
+   {
+    "file": "assets-src/rider/original/t17_won_mount_reveal.png",
+    "sha256": "677b3524588424ab169425d6b4adfdf838cad55698c703f90d25d842f62682bb"
+   }
+  ]
+ },
+ "bound": "nowhere: the game lays no painting and no mount at Mount won but the land's ground; neither the kit's register nor a pack names the take",
+ "pack": "none: the script lays nothing in a pack and writes nothing under public/",
+ "rules": {
+  "piece": "land.py land_piece",
+  "mount": "stage.py whole_of (src/ui/art-fill.ts wholeOf, src/ui/art-size.ts artSize)",
+  "shade": "land.py shade_of",
+  "noPiece": "stage.py fill_of"
+ },
+ "mount": {
+  "id": "mount_giant_boar",
+  "land": "LA1",
+  "row": "picture.mount_giant_boar",
+  "file": "public/assets/ui/kit/picture.mount_giant_boar.webp",
+  "sha256": "0d577018f433fffba87a4b62333a617a251c28d337696a8278f1650a85a3d10d",
+  "px": [
+   522,
+   409
+  ],
+  "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png"
+ },
+ "stand": {
+  "boxesPx": [
+   [
+    560,
+    1190,
+    1400,
+    220
+   ],
+   [
+    1100,
+    1100,
+    520,
+    310
+   ]
+  ],
+  "pick": "read by eye on the take: the boxes that are level and plain; drawn on the sheet"
+ },
+ "shade": {
+  "picks": {
+   "feet": 0.2,
+   "wider": 0.1,
+   "flatness": 0.14285714285714285,
+   "soft": 0.25,
+   "colour": [
+    20,
+    16,
+    10,
+    160
+   ]
+  },
+  "laidBy": "this sheet's script; the page that lays the mount in the game names its own"
+ },
+ "fitsAllFour": true,
+ "windows": {
+  "computer": {
+   "layout": "src/ui/layouts/mount_won/giant_boar_computer.json",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "pxPerPt": 1,
+   "placePx": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "roomPx": [
+    618.0,
+    253.5,
+    684.5,
+    536.5
+   ],
+   "mostDrawnUp": 1,
+   "coverScale": 0.8,
+   "mountPx": [
+    699.25,
+    317.25,
+    522,
+    409
+   ],
+   "shadePx": [
+    728.05,
+    694.364285714,
+    446.4,
+    63.771428571
+   ],
+   "fits": true,
+   "piece": {
+    "by": "land.py land_piece",
+    "scale": 0.8,
+    "cutPx": [
+     0,
+     392.1875,
+     2400.0,
+     1350.0
+    ],
+    "drawnPx": [
+     0.0,
+     0.0,
+     1920.0,
+     1080.0
+    ],
+    "standPx": [
+     560,
+     1190,
+     1400,
+     220
+    ],
+    "shadeOnTheTakePx": [
+     910.0625,
+     1260.142857143,
+     558.0,
+     79.714285714
+    ],
+    "mountOnTheTakePx": [
+     874.0625,
+     788.75,
+     652.5,
+     511.25
+    ]
+   }
+  },
+  "ipad": {
+   "layout": "src/ui/layouts/mount_won/giant_boar_ipad.json",
+   "windowPx": [
+    2048,
+    1536
+   ],
+   "pxPerPt": 2,
+   "placePx": [
+    0.0,
+    0.0,
+    2048.0,
+    1536.0
+   ],
+   "roomPx": [
+    571.0,
+    388.0,
+    906.0,
+    710.0
+   ],
+   "mostDrawnUp": 1,
+   "coverScale": 0.857142857,
+   "mountPx": [
+    763.0,
+    538.5,
+    522,
+    409
+   ],
+   "shadePx": [
+    791.8,
+    915.614285714,
+    446.4,
+    63.771428571
+   ],
+   "fits": true,
+   "piece": {
+    "by": "land.py land_piece",
+    "scale": 0.966307692,
+    "cutPx": [
+     280.592262379,
+     202.444196784,
+     2119.407737621,
+     1589.555803216
+    ],
+    "drawnPx": [
+     0.0,
+     0.0,
+     2048.0,
+     1536.0
+    ],
+    "standPx": [
+     1100,
+     1100,
+     520,
+     310
+    ],
+    "shadeOnTheTakePx": [
+     1100.0,
+     1149.983260172,
+     461.96465531,
+     65.994950759
+    ],
+    "mountOnTheTakePx": [
+     1070.19582869,
+     759.720108263,
+     540.200604999,
+     423.260627289
+    ]
+   }
+  },
+  "sideways_phone": {
+   "layout": "src/ui/layouts/mount_won/giant_boar_sideways_phone.json",
+   "windowPx": [
+    2556,
+    1179
+   ],
+   "pxPerPt": 3,
+   "placePx": [
+    0.0,
+    0.0,
+    2556.0,
+    1179.0
+   ],
+   "roomPx": [
+    177.0,
+    133.5,
+    1242.0,
+    973.5
+   ],
+   "mostDrawnUp": 1.248046875,
+   "coverScale": 1.065,
+   "mountPx": [
+    537.0,
+    415.75,
+    522,
+    409
+   ],
+   "shadePx": [
+    565.8,
+    792.864285714,
+    446.4,
+    63.771428571
+   ],
+   "fits": true,
+   "piece": {
+    "by": "land.py land_piece",
+    "scale": 1.081630435,
+    "cutPx": [
+     36.900813989,
+     537.493719224,
+     2363.099186011,
+     1090.021103407
+    ],
+    "drawnPx": [
+     0.0,
+     0.0,
+     2556.0,
+     1179.0
+    ],
+    "standPx": [
+     560,
+     1190,
+     1400,
+     220
+    ],
+    "shadeOnTheTakePx": [
+     560.0,
+     1270.520694259,
+     412.710280374,
+     58.958611482
+    ],
+    "mountOnTheTakePx": [
+     533.373530298,
+     921.86714903,
+     482.60476334,
+     378.13285097
+    ]
+   }
+  },
+  "upright_phone": {
+   "layout": "src/ui/layouts/mount_won/giant_boar_upright_phone.json",
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "pxPerPt": 3,
+   "placePx": [
+    150.0,
+    475.5,
+    879.0,
+    1515.0
+   ],
+   "roomPx": [
+    174.0,
+    1315.5,
+    831.0,
+    651.0
+   ],
+   "mostDrawnUp": 1.248046875,
+   "coverScale": 0.845424107,
+   "mountPx": [
+    328.5,
+    1436.5,
+    522,
+    409
+   ],
+   "shadePx": [
+    357.3,
+    1813.614285714,
+    446.4,
+    63.771428571
+   ],
+   "fits": true,
+   "piece": {
+    "by": "land.py land_piece",
+    "scale": 0.994245187,
+    "cutPx": [
+     827.008213427,
+     0,
+     884.087759345,
+     1523.769005014
+    ],
+    "drawnPx": [
+     150.0,
+     475.5,
+     879.0,
+     1515.0
+    ],
+    "standPx": [
+     560,
+     1190,
+     1400,
+     220
+    ],
+    "shadeOnTheTakePx": [
+     1035.508091143,
+     1345.859454612,
+     448.983817715,
+     64.140545388
+    ],
+    "mountOnTheTakePx": [
+     1006.541393225,
+     966.562385358,
+     525.021399747,
+     411.367341948
+    ]
+   }
+  }
+ },
+ "besideIt": {
+  "take": "second",
+  "file": "assets-src/rider/original/t17_won_mount_reveal.png",
+  "sha256": "677b3524588424ab169425d6b4adfdf838cad55698c703f90d25d842f62682bb",
+  "piecesOf": "assets-src/rider/won-mount/pieces.json"
+ },
+ "notDrawnOnTheSheet": [
+  "pips"
+ ],
+ "sheet": {
+  "file": "../proof/Dusk Knight - The reveal painting of Mount won for land 1, the third working take, the land alone with the approved mount laid on it in the four windows at true size beside the second take, a working sheet not approved - 3807x4983.jpg",
+  "bytes": 2768787,
+  "sha256": "df7d2a30b78f9f930ac49b7c5e5b0e2cf0f5b337737696a254711819761bc559",
+  "quality": 80
+ }
+}

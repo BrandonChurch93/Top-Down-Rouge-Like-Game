@@ -107,17 +107,24 @@ const scaled = (box: Box, by: number): Box => box.map((v) => v * by) as Box;
 const within = (inner: Box, outer: Box, by: number): boolean =>
   inner[0] >= outer[0] - by && inner[1] >= outer[1] - by && inner[0] + inner[2] <= outer[0] + outer[2] + by && inner[1] + inner[3] <= outer[1] + outer[3] + by;
 const stem = (rel: string): string => (rel.split('/').pop() ?? '').replace(/\.[a-z]+$/, '');
+/** How near two scales stand when they are one: the scripts' own bound, read from the line that names it (plate.py `NEAR`,
+ *  which land.py uses in `piece_on` and `land_piece`), so that the rule said again here is bounded as the script's is. */
+const nearOfTheScript = (): number => {
+  const line = /^NEAR = (\S+)/m.exec(read(`${AT}/plate.py`).toString('utf8'));
+  expect(line, 'plate.py names its NEAR').not.toBeNull();
+  return Number(line![1]);
+};
 const onTake = (b: Box, p: { scale: number; cutPx: Box; drawnPx: Box }): Box => [p.cutPx[0] + (b[0] - p.drawnPx[0]) / p.scale, p.cutPx[1] + (b[1] - p.drawnPx[1]) / p.scale, b[2] / p.scale, b[3] / p.scale];
 
 /** The piece that sets the shade's box whole on ONE box of the stand, by the script's own rule (land.py `piece_on`)
  *  said again: of the place's shape and in the painting, the least drawn up that covers the place, never more than
  *  `most`; of such pieces the one that sets the shade's middle nearest the box's middle. Nothing where no such piece is. */
-function pieceOn(size: [number, number], place: Box, most: number, shade: Box, stand: Box): { scale: number; cut: Box } | null {
+function pieceOn(size: [number, number], place: Box, most: number, shade: Box, stand: Box, near: number): { scale: number; cut: Box } | null {
   const b0 = [shade[0] - place[0], shade[1] - place[1]];
   const b1 = [b0[0] + shade[2], b0[1] + shade[3]];
   const axes = [0, 1];
   const s = Math.max(...axes.map((i) => Math.max(place[HALF + i] / size[i], b1[i] / (stand[i] + stand[HALF + i]), (place[HALF + i] - b0[i]) / (size[i] - stand[i]), (b1[i] - b0[i]) / stand[HALF + i])));
-  if (s > most + NEAR_PX / Math.max(...size)) return null;
+  if (s > most + near) return null;
   const at = axes.map((i) => {
     const lo = Math.max(0, stand[i] - b0[i] / s);
     const hi = Math.min(size[i] - place[HALF + i] / s, stand[i] + stand[HALF + i] - b1[i] / s);
@@ -128,11 +135,11 @@ function pieceOn(size: [number, number], place: Box, most: number, shade: Box, s
 }
 
 /** The piece a window is given (land.py `land_piece`): the least drawn up of the stand's boxes' pieces, the first named where two are drawn up alike. */
-function landPiece(size: [number, number], place: Box, most: number, shade: Box, stands: Box[]): { scale: number; cut: Box; stand: Box } | null {
+function landPiece(size: [number, number], place: Box, most: number, shade: Box, stands: Box[], near: number): { scale: number; cut: Box; stand: Box } | null {
   let best: { scale: number; cut: Box; stand: Box } | null = null;
   for (const stand of stands) {
-    const p = pieceOn(size, place, most, shade, stand);
-    if (p !== null && (best === null || p.scale < best.scale - NEAR_PX / Math.max(...size))) best = { ...p, stand };
+    const p = pieceOn(size, place, most, shade, stand, near);
+    if (p !== null && (best === null || p.scale < best.scale - near)) best = { ...p, stand };
   }
   return best;
 }
@@ -275,8 +282,11 @@ describe('the third take of the reveal painting of Mount won, land 1: the land a
 
   it('the piece the record gives a window is the script\'s rule said again here, and where the rule has no piece the record says so', () => {
     const r = record();
+    const near = nearOfTheScript();
+    expect(near).toBeGreaterThan(0);
+    expect(near).toBeLessThan(NEAR_PX);
     for (const [fam, w] of Object.entries(r.windows)) {
-      const p = landPiece(r.take.px, w.placePx, w.mostDrawnUp, w.shadePx, r.stand.boxesPx);
+      const p = landPiece(r.take.px, w.placePx, w.mostDrawnUp, w.shadePx, r.stand.boxesPx, near);
       expect(w.piece === null, fam).toBe(p === null);
       if (p === null || w.piece === null) {
         expect(w.fits, fam).toBe(false);
