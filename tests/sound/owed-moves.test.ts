@@ -1,5 +1,5 @@
-// The lines of an attack's beat, of the bodies of the rosters that are no middle boss's, that no ride asks for:
-// held as an owed list that may only fall (the keeper's row O362, its part e.; his mail of Dec 12, 2026,
+// The lines of an attack's beat, of the bodies of the rosters that are no middle boss's and of the lords, that
+// no ride asks for: held as an owed list that may only fall (the keeper's row O362, its part e.; his mail of Dec 12, 2026,
 // 10:36 PM MT: "Your pick e. is inside your piece: build on, a failing test first").
 //
 // WHY. tests/sound/owed.test.ts holds this for the middle bosses alone. tests/sim/enemies/beats-asked.test.ts
@@ -12,6 +12,9 @@
 // module, a stub for every other), by the plans of RIDES below. The sound hears the rides' events as it hears
 // a run's (signalsOf, cuesOf). A line is a body's when its key begins with the body; a line no ride of its
 // body asked for is silent. A line keyed to every body is asked when any ride of any body asks it.
+// A lord is ridden in the lords' own fixture (tests/sim/boss/lords/helpers.ts: the real lords' module, a stub
+// for every other), from his entrance through one whole loop of every phase (the lead's cm257 of Dec 12, 2026,
+// 11:16 PM MT: "the 155 lines of the eight lords, held through the frame of the lords").
 //
 // tests/sound/owed-moves.json lists the silent lines, by body. A line outside the list that is silent fails:
 // a sender was dropped. A listed line that sounds fails too: the list is lowered in the rev that brings the
@@ -29,13 +32,19 @@
 //  - THE RIDES: a body alone in the enemies' bed, not the real loop: a plain ride of the loop turns on its
 //    luck (tests/sound/deaf.test.ts says so of its own), and a list that turns on luck can not only fall.
 //    To undo: the list of plans.
+//  - THE LORDS: held in this file and this list, each a body ridden by its own test. A lord's body is read from
+//    the data with no ride: his name by the table of the levels, his body by the catalogue (bodyIdOf), as his
+//    frame finds it (src/sim/boss/lords/frame.ts, the body of the lord's Enemy). His ride is the lords' fixture,
+//    as tests/sim/boss/lords/plays.ts walks a fight (marksOfAFight). To undo: rideLord and one filter.
 //  - WHAT A SILENT LINE MEANS: no ride of this file asked for it. Its sender is not there, or its line names
 //    an attack its body does not send, or no plan here reaches its act (a knight who trails a body that flees,
 //    a land's rule that wants its own ground). The list does not say which.
 //
 // NOT HELD HERE, said so that the list is not read for more than it holds:
-//  - THE LORDS' LINES. A lord is no body of the rosters (bodyDef: "The data holds no roster body for the id");
-//    the lords' frame sends its beats (src/sim/boss/lords). Their lines are counted and said by the last test.
+//  - A LORD'S BEAT THAT NO LINE NAMES (the keeper's row O3513, the lead's to rule): the frame says a recovery
+//    of each card, and a strike or a preview of some, that the pairing holds no line for. This file holds the
+//    lines that are, not the beats that have none.
+//  - A lord's second loop of a phase, a rider who is hit, the real loop: one whole loop of every phase is ridden.
 //  - The middle bosses' lines (tests/sound/owed.test.ts).
 //  - A sender that tells too often or at the wrong tick: a line is counted asked when it is asked once.
 //  - The real loop: that a body met in a run sends what it sends alone.
@@ -45,6 +54,7 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../src/data/index';
 import { bodyIdOf } from '../../src/sim/boss/kit';
+import { lordOf } from '../../src/sim/boss/lords/index';
 import { taughtBodies } from '../../src/sim/director/index';
 import { bodyDef, enemies } from '../../src/sim/enemies/index';
 import { levelId } from '../../src/sim/index';
@@ -53,6 +63,7 @@ import { ANY, KEY_JOIN, TRIGGERS, cuesOf, eliteLines, newMemory, pairing, signal
 import type { Pair, TriggerName } from '../../src/sound/index';
 import { readerOf } from '../../src/sound/match';
 import type { Lines } from '../../src/sound/match';
+import { enter, lordFixture, own, toPhase, until } from '../sim/boss/lords/helpers';
 import { VIEW_OF_ONE, cardOf, makeBed, nearOf } from '../sim/enemies/driver';
 import { BED_SEEDS, data } from '../sim/integration/bed';
 import { middleBosses } from './bosses';
@@ -65,7 +76,7 @@ vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 nothingRiddenAtTheRead();
 
 const OWED_FILE = join(import.meta.dirname, 'owed-moves.json');
-const NOTE = 'The lines of an attack\'s beat (cue, trigger, key; the elite forms\' lines at the rate marked so) of each body of the rosters that is no middle boss\'s, that no ride of tests/sound/owed-moves.test.ts asked for when this list was made: its sender is not there, or the line names an attack its body does not send, or no ride of that file reaches its act. The list may only fall. Made by SOUND_MOVES_WRITE=1; not written by hand.';
+const NOTE = 'The lines of an attack\'s beat (cue, trigger, key; the elite forms\' lines at the rate marked so) of each body of the rosters that is no middle boss\'s and of each lord, that no ride of tests/sound/owed-moves.test.ts asked for when this list was made: its sender is not there, or the line names an attack its body does not send, or no ride of that file reaches its act. The list may only fall. Made by SOUND_MOVES_WRITE=1; not written by hand.';
 
 /** The trigger of an attack's beat, and the places of the body and of the beat in its key (src/sound/triggers.ts). */
 const BEAT = 'attackBeat' satisfies TriggerName;
@@ -94,6 +105,8 @@ const HALF = 0.5;
 const HEADING = { x: 1, y: 0 };
 /** The forms a body of the rosters is ridden in: the regular's and the two elite forms'. */
 const FORMS: readonly EnemyForm[] = ['regular', 'elite', 'namedElite'];
+/** A lord's phases are counted from one (tests/sim/boss/lords/helpers.ts, toPhase: "(from 1)"). */
+const FIRST_PHASE = 1;
 /** The first weapon of the fixture's start deals the blow that kills. */
 type Way = 'stands' | 'killed at the half' | 'killed in its first tell' | 'with two beside it' | 'put with a heading';
 interface Plan { d: number; way: Way }
@@ -120,12 +133,15 @@ const ofTheRosters = (body: string): boolean => {
   }
 };
 
+/** The lords' bodies and their lands, by the data alone: a land's lord by the table of the levels, his body by the catalogue. */
+const LORDS: ReadonlyMap<string, number> = new Map(levels.flatMap((land) => (land.lord ? [[bodyIdOf(data, land.number, land.lord.name), land.number] as const] : [])));
+
 /** Every line of an attack's beat of both tables. */
 const ALL: readonly Line[] = [...linesOf(pairing, false), ...linesOf(eliteLines, true)];
 /** The bodies named by them that are no middle boss's and are not the word for every body. */
 const NAMED: readonly string[] = [...new Set(ALL.map((line) => line.body))].filter((body) => body !== ANY && !MIDDLE.has(body));
-/** The bodies ridden: those of the rosters. The others are the lords': counted, not ridden. */
-const BODIES: readonly string[] = NAMED.filter(ofTheRosters);
+/** The bodies ridden: those of the rosters, and the lords. Another is ridden in no bed: named by a test, counted by the last. */
+const BODIES: readonly string[] = NAMED.filter((body) => LORDS.has(body) || ofTheRosters(body));
 const NOT_RIDDEN: readonly string[] = NAMED.filter((body) => !BODIES.includes(body));
 /** The lines held: of a ridden body, or of every body. */
 const HELD: readonly Line[] = ALL.filter((line) => line.body === ANY || BODIES.includes(line.body));
@@ -194,6 +210,48 @@ function plansOf(nears: readonly number[]): Plan[] {
 }
 
 /** One ride: the body put at `d` from a knight who stands, heard to its end. */
+/**
+ * The sound hears a ride's events from a place of them on, as it hears a run's: a held line is asked when a
+ * signal of an attack's beat fits it and the sound asks its cue for that signal. Gives the place it read to.
+ */
+function hearFrom(events: readonly SimEvent[], from: number, memory: ReturnType<typeof newMemory>, heard: Heard): number {
+  const fits = fitting();
+  let read = from;
+  for (; read < events.length; read += 1) {
+    const event: SimEvent = events[read]!;
+    const struck = event.type === BEAT && event.beat === STRUCK;
+    for (const signal of signalsOf(event, memory)) {
+      if (signal.trigger !== BEAT) continue;
+      const cues = cuesOf(signal);
+      for (const name of fits(signal)) {
+        if (!cues.includes(BY_NAME.get(name)!.cue)) continue;
+        heard.asked.add(name);
+        if (!struck) heard.askedStruck.add(name);
+      }
+    }
+  }
+  return read;
+}
+
+/** The ride of a lord: his own fixture, from his entrance through one whole loop of every phase, heard at every tick. */
+function rideLord(land: number, heard: Heard): void {
+  rideBegun();
+  const f = lordFixture({ land });
+  const memory = newMemory(f.state.meta.start);
+  let read = 0;
+  const hear = (): void => { read = hearFrom(f.ctx.events, read, memory, heard); };
+  enter(f);
+  hear();
+  const phases = lordOf(f.ctx, land).section.order.length;
+  for (let phase = FIRST_PHASE; phase < FIRST_PHASE + phases; phase += 1) {
+    toPhase(f, phase);
+    const loop = own(f).loop;
+    until(f, () => { hear(); return own(f).phase === phase && own(f).loop > loop; }, `a whole loop of phase ${phase} of the lord of land ${land}`);
+  }
+  hear();
+  heard.rides += 1;
+}
+
 function ride(body: string, form: EnemyForm, level: LevelId, plan: Plan, heard: Heard): void {
   rideBegun();
   const bed = makeBed(BED_SEEDS[0], VIEW_OF_ONE, level);
@@ -206,23 +264,8 @@ function ride(body: string, form: EnemyForm, level: LevelId, plan: Plan, heard: 
     bed.put(mate, FORMS[0]!, { x: at.x, y: at.y - BESIDE });
   }
   const memory = newMemory(bed.state.meta.start);
-  const fits = fitting();
   let read = 0;
-  const hear = (): void => {
-    for (; read < bed.events.length; read += 1) {
-      const event: SimEvent = bed.events[read]!;
-      const struck = event.type === BEAT && event.beat === STRUCK;
-      for (const signal of signalsOf(event, memory)) {
-        if (signal.trigger !== BEAT) continue;
-        const cues = cuesOf(signal);
-        for (const name of fits(signal)) {
-          if (!cues.includes(BY_NAME.get(name)!.cue)) continue;
-          heard.asked.add(name);
-          if (!struck) heard.askedStruck.add(name);
-        }
-      }
-    }
-  };
+  const hear = (): void => { read = hearFrom(bed.events, read, memory, heard); };
   let killed = false;
   const kill = (): void => {
     if (killed || e.gone) return;
@@ -241,9 +284,14 @@ function ride(body: string, form: EnemyForm, level: LevelId, plan: Plan, heard: 
   heard.rides += 1;
 }
 
-/** Every ride of one body: its forms, the first and the last level of its land, the plans. */
+/** Every ride of one body: a lord's one ride; of a body of the rosters its forms, the first and the last level of its land, the plans. */
 function rideBody(body: string): Heard {
   const heard: Heard = { asked: new Set(), askedStruck: new Set(), rides: 0, refused: [] };
+  const lord = LORDS.get(body);
+  if (lord !== undefined) {
+    rideLord(lord, heard);
+    return heard;
+  }
   const land = landOf().get(body);
   if (land === undefined) throw new Error(`${body}: the catalogue and the rosters name no land for it`);
   const rows = levels.find((one) => one.number === land)!.levels;
@@ -305,7 +353,7 @@ function behind(owed: Readonly<Record<string, readonly string[]>>, all: readonly
 
 const readOwed = (): Record<string, string[]> => (existsSync(OWED_FILE) ? (JSON.parse(readFileSync(OWED_FILE, 'utf8')) as { bodies: Record<string, string[]> }).bodies : {});
 
-describe('the bodies of the rosters that are no middle boss\'s, each ridden alone by a test of its own (the map\'s row O1556)', () => {
+describe('the bodies of the rosters that are no middle boss\'s, and the lords, each ridden alone by a test of its own (the map\'s row O1556)', () => {
   for (const body of BODIES) {
     it(`rides ${body}`, () => {
       const heard = rideBody(body);
@@ -318,6 +366,12 @@ describe('the bodies of the rosters that are no middle boss\'s, each ridden alon
   // of the lords". A body a line names that is ridden by no test of this file has lines nobody holds.
   it('no body a line names is left unridden: the lords are ridden too', () => {
     expect(NOT_RIDDEN, `bodies that a line of an attack's beat names, that are no middle boss's, and that this file rides in no bed:\n${NOT_RIDDEN.join('\n')}\n`).toEqual([]);
+  });
+
+  it('every lord of the data is ridden: each has a line of an attack\'s beat', () => {
+    expect(LORDS.size).toBeGreaterThan(0);
+    const faults = [...LORDS.keys()].filter((body) => !BODIES.includes(body));
+    expect(faults, `lords no line of an attack's beat names:\n${faults.join('\n')}\n`).toEqual([]);
   });
 
   it('every body was ridden by its own test, and in its regular form', () => {
@@ -360,7 +414,7 @@ describe('the lines of an attack\'s beat of those bodies', () => {
   });
 });
 
-describe('the lines of the rosters\' bodies that nothing asks for, as an owed list that only falls', () => {
+describe('the lines of the rosters\' bodies and of the lords that nothing asks for, as an owed list that only falls', () => {
   // Floor reader 9's remark of Dec 12, 2026, 11:12:14 PM MT: the clause of the listed line that sounds "was shown
   // red by no ride and has no control". Fed the list the rides make, not the file's: it says the same whether
   // the file is behind or not.
@@ -406,7 +460,7 @@ describe('the lines of the rosters\' bodies that nothing asks for, as an owed li
     const owed = readOwed();
     const faults: string[] = [];
     for (const list of lists()) for (const line of list.silent) if (!(owed[list.name] ?? []).includes(line)) faults.push(`${list.name}: ${line}`);
-    expect(faults, `lines of a body of the rosters that no ride asks for and the owed list does not hold; a sender was dropped:\n${faults.join('\n')}\n`).toEqual([]);
+    expect(faults, `lines of a ridden body that no ride asks for and the owed list does not hold; a sender was dropped:\n${faults.join('\n')}\n`).toEqual([]);
   });
 
   it('no listed line sounds, and each is a line of its body: the list is lowered in the rev that brings the sender', () => {
@@ -418,8 +472,9 @@ describe('the lines of the rosters\' bodies that nothing asks for, as an owed li
     const owed = readOwed();
     const lines = Object.values(owed).flat();
     const rides = [...ridden.values()].reduce((sum, heard) => sum + heard.rides, 0);
-    const lords = ALL.filter((line) => NOT_RIDDEN.includes(line.body)).length;
-    console.log(`sound owed, the moves: ${lines.length} of ${HELD.length} held lines (${lines.filter((line) => line.startsWith(LOW)).length} of them the elite forms') in ${new Set(lines.map((line) => BY_NAME.get(line)?.cue)).size} cues of ${Object.keys(owed).filter((name) => name !== EVERY).length} of ${BODIES.length} bodies${EVERY in owed ? ` and ${owed[EVERY]!.length} keyed to every body` : ''} are asked for by no ride of ${rides}. NOT HELD: ${lords} lines of ${NOT_RIDDEN.length} bodies the rosters do not hold (the lords: ${NOT_RIDDEN.join(', ')}).`);
+    const unheld = ALL.filter((line) => NOT_RIDDEN.includes(line.body)).length;
+    const lords = HELD.filter((line) => LORDS.has(line.body)).length;
+    console.log(`sound owed, the moves: ${lines.length} of ${HELD.length} held lines (${lines.filter((line) => line.startsWith(LOW)).length} of them the elite forms') in ${new Set(lines.map((line) => BY_NAME.get(line)?.cue)).size} cues of ${Object.keys(owed).filter((name) => name !== EVERY).length} of ${BODIES.length} bodies${EVERY in owed ? ` and ${owed[EVERY]!.length} keyed to every body` : ''} are asked for by no ride of ${rides}. Of the held, ${lords} are lines of ${LORDS.size} lords. NOT HELD: ${unheld} lines of ${NOT_RIDDEN.length} bodies ridden in no bed${NOT_RIDDEN.length > 0 ? ` (${NOT_RIDDEN.join(', ')})` : ''}.`);
     expect(lines.length).toBe(new Set(lines).size);
   });
 });
