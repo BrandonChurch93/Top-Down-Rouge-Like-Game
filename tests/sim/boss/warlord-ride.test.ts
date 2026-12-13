@@ -98,6 +98,13 @@ describe('the standard in a ridden fight of the Warchief\'s own level (the real 
         const f = rideTheWarchief(form, name, SEED, make(SEED), { capS: LONG_S, from: 'start', kept: !UNKEPT });
         console.log(`RIDE ${UNKEPT ? '(his health not kept) ' : ''}${line(f)}`);
         // Kept, he reaches the fight; not kept, where he fell is the line's fact.
+        // RULED RED, and to stay so: the two away riders of the plain form come to no fight of the Warchief's
+        // (held in the fight before it, which a rider who only flees never ends while the measure's hand
+        // keeps his health: `RideFacts.held` names it), sometimes one of them, sometimes both, tree by tree
+        // (work/reports/boss_roles_builder.md, O577). The lead's ruling of Dec 6, 2026, 1:04 PM MT, (c), the
+        // expect stays; his pr252 of Dec 13, 2026, 12:51 AM MT on the keeper's row O577: it stands for both
+        // rides, and no OR clause is laid here, for it would turn green a ride that measures nothing of the
+        // Warchief. These rides run under WARCHIEF_RIDES=1 alone and are no red of `npm test`.
         if (!UNKEPT) expect(f.fightFrom).toBeGreaterThan(0);
         // BUILD-33 point 7, over the whole level and its fight: the net catches nothing.
         expect(f.caught, 'the standard\'s body made again by the role').toBe(0);
