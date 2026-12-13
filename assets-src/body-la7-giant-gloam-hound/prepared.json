@@ -716,7 +716,8 @@
    "bytes": 57418,
    "sha256": "cb76330e8da176b26d9f123958c4e700f1eed37cdc87ddd6a63509788f541645",
    "kept": false,
-   "why": "NOT KEPT: THE TOOL GAVE AN EMPTY PICTURE. MEASURED: 1254x1254, 57,418 bytes, and every pixel's alpha is 0: no paint at all. The file is kept as it came, as every take is. The same words were asked once more as take 3."
+   "why": "NOT KEPT: THE TOOL GAVE AN EMPTY PICTURE. MEASURED: 1254x1254, 57,418 bytes, and every pixel's alpha is 0: no paint at all. The file is kept as it came, as every take is. The same words were asked once more as take 3.",
+   "where": "original/not-kept"
   },
   {
    "file": "t3_look",

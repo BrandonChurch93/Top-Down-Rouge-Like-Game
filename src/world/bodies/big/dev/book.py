@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Books one take of a prepared giant: lays the picture tool's file, bytes untouched, under the folder's original/
+(a take booked `not` under original/not-kept/: it gets no row of ASSETS.md, the keeper's row O2152, Dec 12, 2026)
 and writes its line into the folder's takes.json (the painter's book that prepare.py reads).
 
   python3 src/world/bodies/big/dev/book.py <folder> <take, as t2_move> <the tool's file> <kept|not> "<when, MT>" "<why>"
@@ -59,10 +60,12 @@ def main():
     mark = MODELS[model]
     if mark is not None and mark not in data:
         raise SystemExit(f'{src}: its own block does not name {model}')
-    os.makedirs(os.path.join(folder, 'original'), exist_ok=True)
-    dst = os.path.join(folder, 'original', take + '.png')
-    if os.path.exists(dst):
-        raise SystemExit(f'{dst} stands already')
+    where = 'original' if kept == 'kept' else os.path.join('original', 'not-kept')
+    for there in ('original', os.path.join('original', 'not-kept')):
+        if os.path.exists(os.path.join(folder, there, take + '.png')):
+            raise SystemExit(f'{os.path.join(folder, there, take + ".png")} stands already')
+    os.makedirs(os.path.join(folder, where), exist_ok=True)
+    dst = os.path.join(folder, where, take + '.png')
     shutil.copyfile(src, dst)
     w, h, edge, boxes = measure(dst)
     said = f" MEASURED: the tool gave {w}x{h} where {planned['aspect_ratio']} was asked; {len(boxes)} figures stand apart; " + \

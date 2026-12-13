@@ -11,7 +11,8 @@
 //   the gait is the card's, and the rest's pace is never faster than it nor than Walk;
 //   the opening pose the plan still owes is named from the body's own card;
 //   and the only made pictures are the takes the folder's takes.json books: each the tool's file by its sha256, its
-//   model named and found in the file's own block, its piece planned, a row of ASSETS.md if kept, 12 a piece at most;
+//   model named and found in the file's own block, its piece planned, a row of ASSETS.md if kept, 12 a piece at most
+//   (a take that is not kept and that no row names lies under original/not-kept/ and says so: ./not-kept.test.ts);
 //   no key is cut and no part.json stands before the folder is built; a built folder holds a key for every key planned,
 //   each cut from a KEPT take.
 // The files are written by `src/world/bodies/big/dev/prepare.py` from each folder's `make-prompts.py`; this test reads
@@ -42,10 +43,19 @@ interface Take {
   file: string; piece: string; figures: number; keys: string[]; aspect_ratio: string; passedIn: string[]; what: string;
   card?: Quote[]; gait?: string; pick?: string; calKey?: string; tool: string; model: string; background: string;
 }
-/** A take made: the tool's file under original/, as the folder's takes.json books it and prepare.py measures it. */
+/**
+ * A take made: the tool's file under original/, as the folder's takes.json books it and prepare.py measures it.
+ * `where` stands only on a take that is not kept and that no row of ASSETS.md names: it lies under
+ * original/not-kept/ (the keeper's row O2152, Dec 12, 2026; ./not-kept.test.ts holds which takes lie there).
+ */
 interface Made {
   file: string; piece: string; take: number; at: string; tool: string; model: string; asked: { aspect_ratio: string; background: string };
-  passedIn: string[]; prompt: string; w: number; h: number; bytes: number; sha256: string; kept: boolean; why: string;
+  passedIn: string[]; prompt: string; w: number; h: number; bytes: number; sha256: string; kept: boolean; why: string; where?: string;
+}
+/** Where a take's file stands in its folder: under original/, or where its line says. */
+const ASIDE = 'original/not-kept';
+function pathOf(m: Made): string {
+  return `${m.where ?? 'original'}/${m.file}.png`;
 }
 /** A later take of a piece: the first take's prompt with a last paragraph that says what the take before got wrong. */
 interface Again { file: string; piece: string; take: number; adds: string; reworded?: string }
@@ -194,8 +204,12 @@ describe('the giants prepared up to the take', () => {
         expect(plan.detail.of, folder).toBe(p.crop.file);
         expect([plan.detail.w, plan.detail.h], folder).toEqual([(plan.detail.box[2] - plan.detail.box[0]) * plan.detail.times, (plan.detail.box[3] - plan.detail.box[1]) * plan.detail.times]);
       }
-      expect(pictures, folder).toEqual([p.crop.file, p.cut.file, ...(plan.detail ? [plan.detail.file] : []), ...(plan.look ? [plan.look.file] : []), ...made.map((m) => `original/${m.file}.png`), ...cutKeys].sort());
-      expect(readdirSync(join(SRC, folder, 'original')).sort(), folder).toEqual(['prompts.json', ...made.map((m) => `${m.file}.png`)].sort());
+      expect(pictures, folder).toEqual([p.crop.file, p.cut.file, ...(plan.detail ? [plan.detail.file] : []), ...(plan.look ? [plan.look.file] : []), ...made.map(pathOf), ...cutKeys].sort());
+      // a take laid aside says so by the one word, is not kept, and its folder holds the takes laid aside and nothing else
+      const aside = made.filter((m) => m.where !== undefined);
+      for (const m of aside) expect([m.where, m.kept], `${folder} ${m.file}`).toEqual([ASIDE, false]);
+      expect(readdirSync(join(SRC, folder, 'original')).sort(), folder).toEqual(['prompts.json', ...(aside.length ? ['not-kept'] : []), ...made.filter((m) => m.where === undefined).map((m) => `${m.file}.png`)].sort());
+      expect(existsSync(join(SRC, folder, ASIDE)) ? readdirSync(join(SRC, folder, ASIDE)).sort() : [], folder).toEqual(aside.map((m) => `${m.file}.png`).sort());
       expect(existsSync(join(SRC, folder, 'takes.json')), `${folder}/takes.json`).toBe(made.length > 0);
       for (const none of ['keys', 'edge', 'flash', 'part.json']) expect(existsSync(join(SRC, folder, none)), `${folder}/${none}`).toBe(built !== undefined);
       expect(existsSync(join(SRC, folder, 'keys.json')), `${folder}/keys.json`).toBe(false);
@@ -213,7 +227,7 @@ describe('the giants prepared up to the take', () => {
         expect(part.looks[0]!.look, folder).toBe(plan.id);
         expect(Object.fromEntries(Object.entries(part.looks[0]!.sets).map(([clip, names]) => [clip, names.length])), folder).toEqual(built.clips);
         // red control: a take not kept is no sheet of the build
-        for (const m of made.filter((x) => !x.kept)) expect(built.sheets, `${folder} ${m.file}`).not.toContain(`original/${m.file}.png`);
+        for (const m of made.filter((x) => !x.kept)) for (const at of [`original/${m.file}.png`, pathOf(m)]) expect(built.sheets, `${folder} ${m.file}`).not.toContain(at);
       }
     }
   }, READ_MS);
@@ -376,7 +390,7 @@ describe('the giants prepared up to the take', () => {
       expect(made.map((m) => [m.file, m.model]), folder).toEqual(book.map((m) => [m.file, m.model]));
       const assets = readFileSync(join(ROOT, 'ASSETS.md'), 'utf8').split('\n');
       for (const m of made) {
-        const data = readFileSync(join(SRC, folder, 'original', `${m.file}.png`));
+        const data = readFileSync(join(SRC, folder, pathOf(m)));
         expect(createHash('sha256').update(data).digest('hex'), `${folder} ${m.file}`).toBe(m.sha256);
         expect(data.length, `${folder} ${m.file}`).toBe(m.bytes);
         expect(pngSize(data), `${folder} ${m.file}`).toEqual([m.w, m.h]);
@@ -424,7 +438,7 @@ describe('the giants prepared up to the take', () => {
         if (plan.built) expect(recipe).toContain(`**STATE: BUILT. ${made.length} takes made, ${made.filter((m) => m.kept).length} kept; ${plan.built.keys} of the ${plan.keys.length} keys cut from ${plan.built.sheets.length} kept sheets by \`src/world/bodies/big/dev/build.py\`, and \`part.json\` stands`);
         else expect(recipe).toContain(`**STATE: IN TAKES. ${made.length} of the ${plan.takes.length} planned takes made`);
         expect(recipe).toContain('none approved: what Brandon has not seen is not approved');
-        for (const m of made) expect(recipe, `${folder} ${m.file}`).toContain(`| \`original/${m.file}.png\` | ${m.piece}, take ${m.take} | ${m.at} | \`${m.model}\` | ${m.asked.aspect_ratio}, ${m.w}x${m.h} | ${m.bytes.toLocaleString('en-US')} | \`${m.sha256}\` |`);
+        for (const m of made) expect(recipe, `${folder} ${m.file}`).toContain(`| \`${pathOf(m)}\` | ${m.piece}, take ${m.take} | ${m.at} | \`${m.model}\` | ${m.asked.aspect_ratio}, ${m.w}x${m.h} | ${m.bytes.toLocaleString('en-US')} | \`${m.sha256}\` |`);
       }
       expect(recipe.includes('## The takes made'), folder).toBe(made.length > 0);
       expect(recipe).toContain(plan.sentence);

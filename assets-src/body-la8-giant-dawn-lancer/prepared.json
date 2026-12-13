@@ -970,7 +970,8 @@
    "bytes": 1697707,
    "sha256": "f0c469efd9c94ad4a252de23ba5441f8cd709de1b264de777fcd8831f7e59e69",
    "kept": false,
-   "why": "all three keys carry a second sun low on the tabard; the lead's word of Dec 6, 2026, 5:58 PM MT asks ONE sun, on the chest MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+   "why": "all three keys carry a second sun low on the tabard; the lead's word of Dec 6, 2026, 5:58 PM MT asks ONE sun, on the chest MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge.",
+   "where": "original/not-kept"
   },
   {
    "file": "t1_flinch",
@@ -993,7 +994,8 @@
    "bytes": 1784240,
    "sha256": "74aa7711627bfe5a1444e3b5d6f76641b88a09aa5dadb9694351b771bbe97bb4",
    "kept": false,
-   "why": "the lance's point of figure 4 stands on the right edge of the canvas: 8 solid pixels (alpha over 40) on the last column MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; 10 solid pixels on a canvas edge."
+   "why": "the lance's point of figure 4 stands on the right edge of the canvas: 8 solid pixels (alpha over 40) on the last column MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; 10 solid pixels on a canvas edge.",
+   "where": "original/not-kept"
   },
   {
    "file": "t1_ramstrike",
@@ -1016,7 +1018,8 @@
    "bytes": 1256415,
    "sha256": "d63f5d82dd16f3df4be4cc8ffea50e85afb35a43ac43048cb07dc4460affbb48",
    "kept": false,
-   "why": "the last key, the brake, carries a second sun low on the tabard; the lead's word of Dec 6, 2026, 5:58 PM MT asks ONE sun, on the chest MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+   "why": "the last key, the brake, carries a second sun low on the tabard; the lead's word of Dec 6, 2026, 5:58 PM MT asks ONE sun, on the chest MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge.",
+   "where": "original/not-kept"
   },
   {
    "file": "t1_ramrecovery",
@@ -1039,7 +1042,8 @@
    "bytes": 1615769,
    "sha256": "f8cd80eebce8fe4eec4d6f2c1fde5f3acab07c7aa6f67ca6a94bfa38d6cfc183",
    "kept": false,
-   "why": "the last key, the stand, carries a second sun low on the tabard; the lead's word of Dec 6, 2026, 5:58 PM MT asks ONE sun, on the chest MEASURED: the tool gave 2020x778 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+   "why": "the last key, the stand, carries a second sun low on the tabard; the lead's word of Dec 6, 2026, 5:58 PM MT asks ONE sun, on the chest MEASURED: the tool gave 2020x778 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge.",
+   "where": "original/not-kept"
   },
   {
    "file": "t2_rest",
@@ -1131,7 +1135,8 @@
    "bytes": 1132691,
    "sha256": "ac274dfa85ed42cd53645b52530a3ec487a398e76ccb6d0d494872990fa6aff1",
    "kept": false,
-   "why": "no solid pixel on an edge now, but the last key, the lance steadied, carries a second sun low on the tabard MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+   "why": "no solid pixel on an edge now, but the last key, the lance steadied, carries a second sun low on the tabard MEASURED: the tool gave 1774x887 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge.",
+   "where": "original/not-kept"
   },
   {
    "file": "t3_flinch",

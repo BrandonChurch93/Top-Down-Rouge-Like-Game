@@ -22,7 +22,10 @@ each key shows, where its card says so) and calls `prepare(BODY)`. That writes i
 
 and reads, where it stands:
 
-  takes.json                        the takes made (the painter's book); each names a file of original/
+  takes.json                        the takes made (the painter's book); each names a file of original/, or of
+                                    original/not-kept/ when the take is not kept and no row of ASSETS.md names
+                                    it (ASSETS.md, How this file is kept: "A take that is not kept gets no row
+                                    here"; the keeper's row O2152, Dec 12, 2026)
 
 The approved sheet is read as a git blob (`git cat-file blob`), so `references/` is never checked out; the blob's
 name is checked against the path in HEAD before a pixel is read.
@@ -38,6 +41,7 @@ from scipy import ndimage as ndi
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', '..'))
 ALPHA_MIN = 24          # a pixel "holds paint" above this alpha (the keys' cutter's own line)
 MARGIN = 24             # the white margin of a crop (the Keep's giant's crop stands on the same)
+ASIDE = 'original/not-kept'  # where a take that is not kept and that no row of ASSETS.md names stands (O2152)
 MODELS = ('gpt_image_2_6_flare', 'gpt_image_2_6_sunburst', 'nano_banana_2_1', 'nano_banana_pro')
 GAITS = ('Slow', 'Walk', 'Run', 'Sprint')   # slowest first: ENEMIES-behaviours.md, Units
 # The line every status carries, word for word: Partner's ruling of Dec 4, 2026, 8:26 AM MT, as the lead's mail of 8:47 AM MT
@@ -364,8 +368,27 @@ def prepare(body, folder):
     os.makedirs(os.path.join(folder, 'original'), exist_ok=True)
     write(os.path.join(folder, 'original', 'prompts.json'), json.dumps(prompts, indent=1, ensure_ascii=False) + '\n')
     write(os.path.join(folder, 'prepared.json'), json.dumps(plan, indent=1, ensure_ascii=False) + '\n')
-    write(os.path.join(folder, 'RECIPE.md'), recipe(body, plan, prompts, name))
+    text = recipe(body, plan, prompts, name)
+    write(os.path.join(folder, 'RECIPE.md'), text + written_after(os.path.join(folder, 'RECIPE.md'), text))
     return plan
+
+
+def written_after(path, text):
+    """What a hand wrote after the recipe this file writes: the sections of the standing RECIPE.md from the first
+    heading this file does not write to the file's end (the looks of Dec 8, 2026 stand so in nine folders). They are
+    kept, bytes untouched, behind the recipe written anew; before Dec 12, 2026 a second run dropped them (found on
+    the keeper's row O2152). A heading of this file's own behind a hand's section is refused: the file is then not
+    the recipe and a tail, and nothing is guessed."""
+    if not os.path.exists(path):
+        return ''
+    own = {l for l in text.split('\n') if l.startswith('## ')}
+    old = open(path, encoding='utf8').read().split('\n')
+    first = next((i for i, l in enumerate(old) if l.startswith('## ') and l not in own), None)
+    if first is None:
+        return ''
+    if any(l in own for l in old[first:]):
+        raise SystemExit(f'{path}: a section of the recipe stands behind a section written by hand')
+    return '\n' + '\n'.join(old[first:])
 
 
 def part_key(key):
@@ -387,7 +410,9 @@ def built_of(folder):
 
 
 def takes_made(folder, takes, prompts):
-    """The takes made, as the folder's takes.json books them, each checked against the tool's file under original/."""
+    """The takes made, as the folder's takes.json books them, each checked against the tool's file under original/.
+    A take that is not kept may stand under original/not-kept/ instead (the keeper's row O2152): its line then says
+    `where`, and the recipe names it there. A kept take stands under original/ alone, and no take stands twice."""
     book = os.path.join(folder, 'takes.json')
     if not os.path.exists(book):
         return []
@@ -405,13 +430,20 @@ def takes_made(folder, takes, prompts):
         if m['file'] != f"t{m['take']}_{m['file'].split('_', 1)[1]}":
             raise SystemExit(f"takes.json: {m['file']} is not take {m['take']}")
         path = os.path.join(folder, 'original', m['file'] + '.png')
+        aside = os.path.join(folder, ASIDE, m['file'] + '.png')
+        if os.path.exists(aside):
+            if m['kept']:
+                raise SystemExit(f"takes.json: {m['file']} is kept and stands under {ASIDE}/")
+            if os.path.exists(path):
+                raise SystemExit(f"takes.json: {m['file']} stands under original/ and under {ASIDE}/")
+            path = aside
         data = open(path, 'rb').read()
         im = Image.open(io.BytesIO(data))
         made.append({'file': m['file'], 'piece': m['piece'], 'take': m['take'], 'at': m['at'], 'tool': 'generate_image',
                      'model': m['model'], 'asked': {'aspect_ratio': t['aspect_ratio'], 'background': 'transparent'},
                      'passedIn': m.get('passedIn', t['passedIn']), 'prompt': m.get('prompt', m['file'] if m['file'] in prompts else re.sub(r'^t\d+_', 't1_', m['file'])),
                      'w': im.width, 'h': im.height, 'bytes': len(data), 'sha256': sha256(data),
-                     'kept': bool(m['kept']), 'why': m['why']})
+                     'kept': bool(m['kept']), 'why': m['why'], **({'where': ASIDE} if path == aside else {})})
     for piece in {m['piece'] for m in made}:
         n = [m['take'] for m in made if m['piece'] == piece]
         if sorted(n) != list(range(1, len(n) + 1)):
@@ -484,10 +516,12 @@ def recipe(body, plan, prompts, folder):
     if made:
         a("## The takes made\n")
         a("From `takes.json` of this folder (the painter's book) and the files it names, MEASURED by `prepare.py`. Every call: tool `generate_image`, background transparent, the prompt and the pictures passed in as below.\n")
+        if any('where' in m for m in made):
+            a(f"A take that is not kept and that no row of `ASSETS.md` names stands under `{ASIDE}/` (`ASSETS.md`, How this file is kept: \"A take that is not kept gets no row here; it is counted in the part's `RECIPE.md`\"); the take's bytes are the tool's, untouched, there as here.\n")
         a("| File | Piece, take | When | Model | Asked, got | Bytes | sha256 | Passed in | Kept | Why |")
         a("|---|---|---|---|---|---|---|---|---|---|")
         for m in made:
-            a(f"| `original/{m['file']}.png` | {m['piece']}, take {m['take']} | {m['at']} | `{m['model']}` | {m['asked']['aspect_ratio']}, {m['w']}x{m['h']} | {m['bytes']:,} | `{m['sha256']}` | " + '; '.join(f'`{x}`' for x in m['passedIn']) + f"; the prompt `{m['prompt']}` of `original/prompts.json`, whole below | {'KEPT, a working picture' if m['kept'] else 'NOT KEPT'} | {m['why']} |")
+            a(f"| `{m.get('where', 'original')}/{m['file']}.png` | {m['piece']}, take {m['take']} | {m['at']} | `{m['model']}` | {m['asked']['aspect_ratio']}, {m['w']}x{m['h']} | {m['bytes']:,} | `{m['sha256']}` | " + '; '.join(f'`{x}`' for x in m['passedIn']) + f"; the prompt `{m['prompt']}` of `original/prompts.json`, whole below | {'KEPT, a working picture' if m['kept'] else 'NOT KEPT'} | {m['why']} |")
         a("")
 
     a("## The card\n")
