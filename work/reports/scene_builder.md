@@ -5,6 +5,21 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O2146: THE NUMBERS' STACK RIDDEN IN THE SIDEWAYS PHONE: A COUNT AND TWO MEASURES, NO CURE (the keeper's row; the lead's word of Dec 12, 6:45 PM MT: "a measure first ... a count, no look"; written Saturday Dec 12, 2026, 7:58 PM MT)
+
+Over the scene's one head 032148002257816769903381893bafbf9a62c8a4 (over main 02dfdff035c829feb1a1b9021385ca3a125d15e6), straight, no join.
+TEST 3ed8b38dba3fc863af34c9f8bac980ee59858e43 (95 16 tests/scenes/level/number-stack.test.ts, 495 lines). No file of src is turned.
+
+- THE COUNT (asked): of numbers born a tick apart over a row of near bodies, in the view's middle and under the strip, at two spacings, 0 pairs lie on one another at any picture of their lives, in wide, ipad, phoneUpright and phoneSideways. So "1212" is NOT two numbers laid over one another.
+- MEASURE 1 (pinned, no ruling): two numbers over two bodies one number's width apart stand SIDE BY SIDE at their own places, with less room between them than the ruling gives a stack (NUMBER_CLEAR_PX): their boxes do not meet, so the stack's rule lifts neither.
+- MEASURE 2 (pinned, no ruling): in the sideways phone's middle a stack has no room under the strip for its steps (a scratch probe, its log kept: the view 9.169 L tall, its middle 2.380 L under the strip's edge). Of four numbers born a tick apart the second is laid above the first; the third and the fourth are laid BESIDE the one before, at its height and at the ruling's room (the ruling's (e)), and none is let go: the cap of (b) counts steps up alone. In the three windows of Phase 1 the third is laid above and the fourth lets the oldest go.
+- WHAT THIS LEAVES FOR THE LEAD'S WORD (a rule a player feels; no look and no cure of mine): numbers side by side at 2 px or less are, by my reading alone and by no eye, what reads as one long figure. Two things could be ruled: the room BESIDE (the ruling's (e) gives the stack's own room; two numbers at their own places get none), and whether the row beside has a cap as the stack has.
+- MEASURED (this seat, the file alone, the module cache off, niced), on 03214800: the file as it stood 14 passed of 14; the old cases ridden in the sideways phone's middle 6 failed and 12 passed of 18 ((a) half faded, (b), (d), under both layers, phoneSideways alone); as committed 20 passed of 20. The types NARROW (1325 files, 403 of the tree, 2 of tests): 0 errors.
+- NOT RUN: the type check of the whole project; every other test file; npm run build; the page. NOT SEEN: no still.
+- MANIFEST, stored rides, pictures: none moved, none stored, none made.
+- PICKS, each with its undo: (1) the two measures pin what stands and say "no ruling" in their names; undo: drop the two cases. (2) The three cases that need a whole stack ride the sideways phone three quarters down its view (LOW); undo: `roomy` gives FAR. (3) No cure before the lead's word: the row beside is a rule of the game. (4) The head stands beside O1730's and O3266's over the one head: this record's l.8 knots with their entries at a join, all kept.
+- WHAT A PLAYER SEES: nothing. A test alone.
+
 ## THE ONE HEAD: d29394d4, O2878's holding test and O2866's cure, by two joins (the lead's scene222 (3) of 7:08 PM; the keeper's order of 6:48 PM; written Saturday Dec 12, 2026, 7:15 PM MT)
 
 Over main 02dfdff035c829feb1a1b9021385ca3a125d15e6 (tree 96936bf2063fac71f997e80711d4142ae7f3422b; the merge-base read to be it). No rebase, no force.
