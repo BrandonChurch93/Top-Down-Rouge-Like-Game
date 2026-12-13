@@ -51,7 +51,7 @@ import { loadConfig } from './config-env.mjs';
 import { approvedNotChecked, m1State } from '../src/core/config.mjs';
 import { committedReplays } from './lib/replay-run.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
-import { entriesOf, gitReadList, holdBlobs, holdShas, layBlobs, namedNotWritten, offTheList, redsOfTheClone, tracedReads } from './lib/git-hold.mjs';
+import { entriesOf, gitReadList, holdBlobs, holdShas, layBlobs, namedNotWritten, notRunForTheTree, offTheList, redsOfTheClone, tracedReads } from './lib/git-hold.mjs';
 import { boundOf, endWords, freeMbOf, hostOf, hostWords, NOT_MEASURED, printCounts, printWords, redWords, tailOf } from './lib/gate-host.mjs';
 import { RECORD_KINDS, RIDDEN_WITH, countsWords, heldWords, markLine, probeLast, probeReplay, probeRides, readHanded, riddenWithWords, rideEnvOf } from './lib/gate-record.mjs';
 import { againWords, listingOf } from './lib/host-listing.mjs';
@@ -607,6 +607,19 @@ export function ofTheCloneWords(reds) {
   const one = (r) => `${r.file}${r.test ? ` > ${r.test}` : ' (the file could not be loaded)'}: ${r.path}`;
   return `OF THE CLONE, not of the game, ${reds.length}: a red whose words say a file could not be opened, a file the commit holds and this clone has not written out: ` +
     `${reds.slice(0, NAMED_AT_MOST).map(one).join('; ')}${reds.length > NAMED_AT_MOST ? '; ...' : ''}. The line stands as it reads: a red is a red until a run in a clone that holds the file is green`;
+}
+
+/**
+ * The words of the tests that did not run for the tree (tools/lib/git-hold.mjs, notRunForTheTree; row O3510).
+ * Null where there is none: the note is then not said.
+ * @param {ReturnType<typeof notRunForTheTree>} rows
+ */
+export function forTheTreeWords(rows) {
+  if (rows.length === 0) return null;
+  const tests = rows.reduce((n, r) => n + r.tests.length, 0);
+  const one = (r) => `${r.file}, ${r.tests.length} (${r.tests[0]}${r.tests.length > 1 ? '; ...' : ''}): it names ${r.paths.slice(0, 2).join(', ')}${r.paths.length > 2 ? ', ...' : ''}`;
+  return `NOT RUN FOR THE TREE, ${tests} in ${rows.length} file${rows.length === 1 ? '' : 's'}: a test that did not run, in a file that names a file the commit holds and this clone has not written out: ` +
+    `${rows.slice(0, NAMED_AT_MOST).map(one).join('; ')}${rows.length > NAMED_AT_MOST ? '; ...' : ''}. This run is no measure of what such a test holds: a run in a clone that has the file written out is`;
 }
 
 /** What holdForRides held, a line a list, as the gate's first minutes say it. @param {Awaited<ReturnType<typeof holdForRides>>} held */
@@ -1347,6 +1360,11 @@ let freshNote = '';
         words = ofTheCloneWords(redsOfTheClone({ report, root: at('.'), holds, written: (path) => existsSync(at(path)) }));
       } catch (e) { words = `OF THE CLONE: NOT READ: ${String(e?.message ?? e).split('\n')[0]}`; }
       if (words) { console.log(`gate: (M1, ${mt()}) ${words}`); log.push(`===== M1, of the clone, ${mt()}: ${words}`); }
+      // A test that did not run, in a file that asks for what this clone did not write out, is no red: it is
+      // said beside the reds of the clone, so that a green line is not read as a measure of it (row O3510).
+      let left = null;
+      try { left = forTheTreeWords(notRunForTheTree({ report, root: at('.'), absent: namedNotWritten({ root: at('.') }).absent })); } catch (e) { left = `NOT RUN FOR THE TREE: NOT READ: ${String(e?.message ?? e).split('\n')[0]}`; }
+      if (left) { console.log(`gate: (M1, ${mt()}) ${left}`); log.push(`===== M1, not run for the tree, ${mt()}: ${left}`); }
     }
   }
   // The approved pictures against their manifest: a clone that could not check them is not green.

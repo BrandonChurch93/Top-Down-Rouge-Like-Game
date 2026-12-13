@@ -13,7 +13,7 @@
 // OWNERS ANSWERED (Dec 11, 2026, the tools' builder, over main c8fa7029, row O1932 of work/OWED.md, by the
 // keeper's word of 8:27 AM MT): each builder this list named was asked in one LOW mail (2:38 PM MT) whether
 // his rows are his, to take the mark and the row out in the sha of the cure, and each has answered. From here
-// the `owner` of a row is that builder's OWN WORD by mail, but for the one row written UNKNOWN; where a
+// the `owner` of a row is that builder's OWN WORD by mail, but for a row written UNKNOWN; where a
 // paragraph below says of an owner "READ", "not confirmed" or "confirmed by no owner yet", this paragraph is
 // the answer. The times are each mail's own, Mountain Time. tests/tools/skips.test.ts holds every "not mine".
 // YES TO EVERY ROW ASKED: boss roles (2:39 PM), marks painter (2:47 PM), contract (2:39 PM), weapons
@@ -40,9 +40,11 @@
 //     growth stays the second helper's (src/ui/binders/wallet.ts), who called the row shared, helper 3 first;
 //   tests/app/hand-moment/stage.test.ts, the todo: cards and chests, now the app's builder (3:01 PM); it waits
 //     on the layouts of addendum 037 rule 8, on no cure of code.
-// UNKNOWN, one row: tests/lands/la4/sandkhan-outriders.test.ts (row O2379). The prober, whom the list named,
-// said it is the Land 4 team's (2:39 PM); no line names a seat for that team today (the keeper, 2:40 PM), who
-// has named it to the lead with his pick, the bosses' builder. It stands UNKNOWN until the lead rules.
+// UNKNOWN, none: tests/tools/skips-owners.test.ts holds this line to the rows. One row stood so on Dec 11,
+// tests/lands/la4/sandkhan-outriders.test.ts (row O2379): the prober, whom the list named, said it is the Land
+// 4 team's (2:39 PM); no line named a seat for that team (the keeper, 2:40 PM), who named it to the lead with
+// his pick, the bosses' builder. The lead gave its cure to the boss roles' builder (his br202 (4), 3:50 PM),
+// who lifted the mark in the sha of the cure, and the row is out: LIFTED, Dec 11, below.
 // THE OWNERS' NOTES, as they said them, none of them run by the tools' builder: of
 // tests/sim/integration/stored-rides.test.ts the contract builder answers for the mark it.skipIf of the
 // shortest stored ride, and the line under it is the lead's; THE CONTROL of

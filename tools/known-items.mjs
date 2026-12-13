@@ -7,9 +7,11 @@
 //                                         with the reason `open`; a line the ledger holds is kept as it is
 //   node tools/known-items.mjs --check    exit 1 unless the rows of the list and the lines of the ledger are equal
 //
-// The list is read from the work tree, or, in a clone that did not check it out, from git (the commit of
-// HEAD, else origin/main). M14 itself is Phase 4 and is not this tool: this lays the ledger so that Phase 4
-// only cures (the lead's ruling of Dec 3, 2026, 12:27 AM MT).
+// The list is read from the work tree, or, in a clone that did not check it out, from git: the commit of
+// HEAD, and no other. (Row O2899: it fell back on origin/main, a ref that a seat fetching main by its full sha
+// never moves, so an OLD list was read as if it were main's; tests/tools/old-main-ref.test.ts.) A list HEAD
+// does not give ends the tool with its one line. M14 itself is Phase 4 and is not this tool: this lays the
+// ledger so that Phase 4 only cures (the lead's ruling of Dec 3, 2026, 12:27 AM MT).
 //
 // PICK (kit/07-QUALITY-BAR.md l.46: "holds one line for each row: `cured` with the commit and the still that
 // shows it, or `logged` with the reason"; the kit names no columns, and four rows of the list share part, row,
@@ -86,10 +88,9 @@ export const toTsv = (lines) => [COLUMNS.join('\t'), ...lines.map((l) => COLUMNS
 
 function readSource() {
   if (existsSync(at(SOURCE))) return { text: readFileSync(at(SOURCE), 'utf8'), from: SOURCE };
-  for (const rev of ['HEAD', 'origin/main']) {
-    const r = spawnSync('git', ['show', `${rev}:${SOURCE}`], { cwd: at('.'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-    if (r.status === 0) return { text: r.stdout, from: `${rev}:${SOURCE} (this clone did not check the file out)` };
-  }
+  const rev = 'HEAD';
+  const r = spawnSync('git', ['show', `${rev}:${SOURCE}`], { cwd: at('.'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  if (r.status === 0) return { text: r.stdout, from: `${rev}:${SOURCE} (this clone did not check the file out)` };
   return null;
 }
 

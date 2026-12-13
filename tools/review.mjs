@@ -32,13 +32,16 @@ const say = (s) => console.log(`review: ${s}`);
 const sha256 = (b) => createHash('sha256').update(b).digest('hex');
 const rel = (p) => relative(at('.'), p).split(sep).join('/');
 
-/** A tracked file's bytes: from the working tree, else from the commit (a sparse clone leaves research/ out). */
+/**
+ * A tracked file's bytes: from the working tree, else from the commit of HEAD (a sparse clone leaves research/
+ * out), and from no other: row O2899, the ref origin/main is an OLD main in a seat that fetches main by its
+ * full sha (tests/tools/old-main-ref.test.ts).
+ */
 function tracked(path) {
   if (existsSync(at(path))) return { bytes: readFileSync(at(path)), from: 'the working tree' };
-  for (const ref of ['HEAD', 'origin/main']) {
-    const r = spawnSync('git', ['cat-file', 'blob', `${ref}:${path}`], { cwd: at('.'), maxBuffer: 2 ** 28 });
-    if (r.status === 0 && r.stdout.length) return { bytes: r.stdout, from: `git, ${ref}` };
-  }
+  const ref = 'HEAD';
+  const r = spawnSync('git', ['cat-file', 'blob', `${ref}:${path}`], { cwd: at('.'), maxBuffer: 2 ** 28 });
+  if (r.status === 0 && r.stdout.length) return { bytes: r.stdout, from: `git, ${ref}` };
   return null;
 }
 
