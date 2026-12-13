@@ -4,6 +4,135 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O3467: the computer's Upgrades composed in the room under the save's banner (written 3:56:47 AM Dec 13, 2026, a clock read)
+
+Row O3467 is mine by the keeper's order of 1:17 AM Dec 13 (kp80), the lead's sb94 (5)(c), way 1: a composed form.
+The commits, over a766501870ca9e5819c206a858df5bce19a0c2cb (at origin on agent/screens-2-o3360-pill-line):
+RED cb1da24d2c58b057b2b97cc9610b987fd866a472; CURE 873f6819cff6ff61201ec3c6bc5295dac0ba59db; MADE
+fb98890ac375d8090ff5e2903536d1f918e19aa3 (the kit's register and pack), 1ef03ac54f5a941b1694488930314a58460f50bd
+(BASE-TABLE.md, ICONS-OWED.md), eea6c7b9e1e7366513296b50e3d32d3a030d51cd (parts/SCREENS.md); then
+TESTS 3dd74241d386242d3ac3b0a09c188b8cb6546b7c (the order asked, my two files) and A CLAUSE TURNED
+e28372b193f74d46696c072a005c504f5775b5c7 (tests/app/banner-laid.test.ts, the scaffold builder's, on his yes by
+path), tree 2cad20dbe545cbf26c8551eee439d0d567665273. LOCAL when this was written: no push before floor reader
+5's PASSED.
+The form is NOT APPROVED by anyone: a builder's form, the planning's own module run for a lower page.
+
+### The fault (MEASURED by tests/ui/binders/upgrades-room.test.ts on the red tree)
+
+- Where the forge holds every purchase on the page at once and no list scrolls (the computer at the first Text
+  size) nothing gave the banner its room: the banner's law left the file as it was and the hand that lays the
+  banner over a list found none. A player whose storage refuses, or whose profile another page took, read
+  nothing of it at the forge and had neither Retry save nor Export code there.
+
+### The cure
+
+- `pipeline/compose/moments/upgrades.py`: `roomed(mod)` composes each carried calm moment once more under each
+  banner by the planning's own module handed the page begun under the banner, for the windows whose calm layout
+  at the first Text size holds no list that scrolls (asked of the module, none typed): the computer. 12 moments x
+  2 banners x 3 Text sizes = 72 files, MADE (lay.py; carry-screen.mjs; layout-names.mjs, +24 names, no map of
+  src/ui/layout-maps moved; the apps builder's yes by path).
+- `src/ui/binders/g2/banner-room.ts`: `ROOMED_WHERE_BARE`; `roomUnderBanner` asks the room's file for such a
+  screen where one is carried for the window and lays the screen as before everywhere else.
+- `pipeline/compose/column_banner.py`: `widths()` passes over a carried file that holds the banner part itself.
+
+### What a player sees
+
+- On the computer, under either trouble, the forge is another form of itself: the banner across the page at its
+  top, on one line at every Text size, its offers live; under it Back and the wallet; the purchases in a list
+  that scrolls, the single purchases its last rows; the picked purchase's panel beside it with Refund and Buy.
+  The picked row is in sight in all 12 moments. The focus goes through the list and then to Refund and Buy
+  (game-plan/GAME-PLAN-settings.md l.314); with no trouble the page is as it was.
+
+### PICKS (each marked at the line it governs with its undo, pr250; read by floor reader 5)
+
+- PICK O3467-1 (`moments/upgrades.py`): the form is the planning's own module run for the lower page; the plan
+  names no form of the forge under a banner where nothing scrolls (SCREENS-menus.md l.511 asks the room only).
+- PICK O3467-2 (`g2/banner-room.ts`): the room's file is asked for by the same name and way as a ride's panel's.
+- PICK O3467-3 (`moments/upgrades.py`): the room's form is laid at EVERY Text size on the computer (the carry's
+  rule, tests/ui/carry.test.ts l.207 to l.210: a moment held in a window at the first Text size is held at every
+  size). It moves 48 lays of row O3466 (the computer's Upgrades at Text 125 and 150) from the banner laid over
+  the list's column to the room's form; the computer's forms of the Upgrades in
+  `src/ui/binders/g2/column-banners.json` are no longer asked for by the page.
+
+### CLAUSES TURNED (pr238 (e))
+
+- `tests/ui/binders/column-banner.test.ts` (mine). ASKED: clause 7, that the computer's Upgrades at the first Text
+  size hold NO banner (the fault itself, named there NOT DONE); clauses 1 to 5 of the computer's Upgrades at Text
+  125 and 150; on the page, the wide Upgrades in PAGE_NOT_LAID and every view's controls in the calm view's
+  order. ASKS NOW: its walk passes over a form composed in the room and the calm file the page lays such a form
+  for, and counts them (216 of a file and a trouble); PAGE_NOT_LAID holds the sideways phone's Store alone; on
+  the wide Upgrades the controls are those of the calm view each as live, the rows of the list in the calm
+  view's order among themselves and the controls outside it likewise. WHY: l.511 asks the banner and "a
+  scrolling frame gives the room"; GAME-PLAN-settings.md l.314 asks the order of the visual layout, the list
+  and then the action bar; no line asks the calm view's order of a view laid in another form.
+- WHAT THE TURN LETS THROUGH IS ASKED by `tests/ui/binders/upgrades-room.test.ts`: 72 of a calm file and a
+  trouble (24 of a view with no list, 48 of a view with one that the page binds in the room's form), seven
+  clauses each, every clause with a made case that breaks it.
+- TWO GAPS OF MINE under pr238 (b), found and mended before the hand-in: (1) the first cut of upgrades-room
+  asked only the 24; the 48 of Text 125 and 150 were asked by neither file. (2) Both files asked the wide
+  Upgrades' controls in ANY order and nothing asked an order of the room's form: clause 7 (the order) is new.
+- `tests/app/banner-laid.test.ts` (the scaffold builder's; his yes by path of 3:47:44 AM Dec 13 on the sums of
+  the text laid: 257 lines, md5 9d749ea1d24266c1b2e263bacbaff31b, id 08eb9922c12d255051e82716b15c3f3696e06f45;
+  the apps builder, whose folder it is, holds no line against). ASKED (l.219): of every view Main opens, under
+  the banner, its own controls each as live in the ONE order of the view with no trouble. ASKS NOW: the same of
+  every view but one that holds in a list, under the banner, a control that stood in none with no trouble (or
+  the other way about); of such a view the rows of the list in the calm view's order among themselves and the
+  controls outside it likewise, and the rows of each list standing together. No screen is typed; today one view
+  is so formed, the computer's Upgrades. WHY: GAME-PLAN-settings.md l.314; "in its order" was the file's own
+  word, no line of the plan (the scaffold builder's read). What it lets through (the rows after the bar) is
+  clause 7 of upgrades-room; a second view formed anew wants that clause of its own (said in the comment).
+  ITS RED: on eea6c7b9 the file read 1 failed, 16 passed at l.219, "wide upgrades" (the same 16 controls each
+  as live, the three single purchases before Refund and Buy); on main 48c727d8 with its older text 0289e782,
+  17 of 17 (K1, floor reader 10's tree, 3:54:21 AM). The red was of my head, found by K1's list, not by me.
+- MAIN HOLDS AN OLDER TEXT of that file than my line (K1: 0289e782e0c920f8d7414d88ccac2aebf2779f4b): it lacks
+  the 17 lines in and 3 out of row O3019 (the controls of a screen of ROOMED asked where a press reaches them),
+  laid in 9a2b6e9044be30002c6783d7991711bcd9662077. Whether that commit lies under main is UNKNOWN to me.
+
+### MEASURED
+
+- K1's list of 51 files (his GO of 3:15:54 AM), each alone by my runner, --fsModuleCache=false, lacking ids 0
+  before each, on eea6c7b9e1e7366513296b50e3d32d3a030d51cd: 50 files exit 0, 1 file exit 1; 808 tests: 794
+  passed, 1 failed (banner-laid, above), 3 skipped (tests/ui/boxed-plates.test.ts, whole, by its own skipIf),
+  10 expected fail. Lowest free disk 3,425 MB. `tsc --noEmit` exit 0, 0 lines; `node tools/skips.mjs --check`
+  exit 0 (182 rows).
+- After the list, on the trees of the two commits over it, each file alone: tests/ui/binders/upgrades-room.test.ts
+  15 passed (15), "72 of a file and a trouble (computer, computer_t125, computer_t150), 24 of them of a view
+  with no list and 48 of a view with one that the page binds in the room's form; 0 faults";
+  tests/ui/binders/column-banner.test.ts 10 passed (10); tests/app/banner-laid.test.ts 17 passed (17);
+  `tsc --noEmit` exit 0, 0 lines. THE OTHER 48 FILES OF THE LIST ARE NOT RIDDEN AGAIN on e28372b1: the two
+  commits over eea6c7b9 move three test files and no other path.
+- Before the list, on the cure's tree with the five made files, each alone: tests/ui/carry.test.ts 9 passed,
+  3 skipped (12); tests/ui/layout-names.test.ts 10 passed; tests/world/kit/ui_kit.test.ts 28 passed, 1
+  expected fail (29); tests/ui/carried-blanks.test.ts 7 passed; tests/tools/parts-screens.test.ts 6 passed.
+- column-banner.test.ts's own count on the cure: "684 ... the banner laid on 638 (store computer 180, store
+  ipad 180, store sideways_phone 134, upgrades ipad 72, upgrades sideways_phone 72), not laid on 46; 256 ...
+  left to the law; 216 ... left to that form; ... 0 faults".
+- NOT RUN by me: the whole `npm test`, `npm run build`, the page check (K1's and the lead's to give).
+
+### The makers' round (each once, alone, on K1's lines through floor reader 5; no hand in a made file)
+
+- `node pipeline/art/ui_kit.mjs` exit 0 ("ui kit: 269 parts on 272 pictures, 7 by code, 0 lacking, 277 files,
+  29372079 bytes"), its --check 1 before and 0 after: register.json +4 -2, pack.json +2 -2. NO PICTURE MOVED.
+- `python3 -B assets-src/ui-kit/owed/make.py` exit 0, --check 1 before and 0 after: ICONS-OWED.md +4 -4.
+- `node pipeline/art/ui_kit.base_table.mjs` exit 0, --check 1 before and 0 after: BASE-TABLE.md +4 -4.
+- `PARTS_SCREENS_WRITE=1 ... tests/tools/parts-screens.test.ts` 6 passed; plain 6 passed: parts/SCREENS.md
+  +2 -2 (5604 to 5676 carried files; the row upgrades 144 to 216 files). parts/PARTS.json NOT touched;
+  `node pipeline/parts.mjs --check` exit 0.
+- Checks that read whole and moved nothing: well.lined, part-edges ("247 parts, as carried"), the trim check
+  (8 NOTE lines, no FAULT).
+- `node src/app/doorways/picture-memory.mjs --check` EXIT 1 ("pipeline/PICTURE-MEMORY.tsv is not current: make
+  it again", peak 290.5 MB of 300 MB): K1's ledger, his to make anew after the cut (his word of 3:04:55 AM).
+- src/data/MANIFEST.json NOT moved. No stored ride moved.
+
+### NOT DONE
+
+- A prompt over the Upgrades (buy_confirm, refund_confirm) is not composed over the room's form; what stands
+  under such a prompt on the computer under a trouble is NOT MEASURED.
+- The 46 lays of the sideways phone's Store: row O3561, mine, next.
+- NO STILL YET: one a window of the computer's Upgrades under the banner (sb94 way 1) waits on K1's line for
+  a stills run; the sheet comes to the lead as a file with its true size in its name.
+
+
 ## O3466: the Store and the Upgrades under the save's banner, where a panel stands beside the list (written 2:11:09 AM Dec 13, 2026, a clock read)
 
 Row O3466 is mine by the keeper's order of 1:17 AM Dec 13 (kp80), the lead's sb94 (5)(b). Two commits over
