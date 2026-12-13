@@ -141,9 +141,9 @@
   {
    "file": "la1-17.webp",
    "width": 196,
-   "height": 604,
-   "bytes": 141488,
-   "sha256": "ff88020f1b32612932d77761b747e2317ac66d8201440a4f9858ff3fd1c18925",
+   "height": 608,
+   "bytes": 141760,
+   "sha256": "987711c5987ad1f04692801dfd727f7f71f4610a31018e70cc3623bc8ba347ce",
    "group": "body-la1-gargoyle-hound"
   },
   {
@@ -15623,8 +15623,8 @@
   },
   "body-la1-gargoyle-hound/arrival-2": {
    "sheet": 17,
-   "x": 1,
-   "y": 317,
+   "x": 101,
+   "y": 230,
    "w": 90,
    "h": 45,
    "wL": 0.684699,
@@ -15637,8 +15637,8 @@
   },
   "body-la1-gargoyle-hound/arrival-3": {
    "sheet": 17,
-   "x": 1,
-   "y": 206,
+   "x": 99,
+   "y": 113,
    "w": 95,
    "h": 55,
    "wL": 0.721676,
@@ -15652,7 +15652,7 @@
   "body-la1-gargoyle-hound/death-1": {
    "sheet": 17,
    "x": 1,
-   "y": 364,
+   "y": 340,
    "w": 89,
    "h": 60,
    "wL": 0.675774,
@@ -15665,8 +15665,8 @@
   },
   "body-la1-gargoyle-hound/death-2": {
    "sheet": 17,
-   "x": 101,
-   "y": 99,
+   "x": 1,
+   "y": 256,
    "w": 94,
    "h": 44,
    "wL": 0.719126,
@@ -15693,8 +15693,8 @@
   },
   "body-la1-gargoyle-hound/hit-1": {
    "sheet": 17,
-   "x": 1,
-   "y": 540,
+   "x": 119,
+   "y": 445,
    "w": 74,
    "h": 63,
    "wL": 0.559745,
@@ -15707,8 +15707,8 @@
   },
   "body-la1-gargoyle-hound/hit-2": {
    "sheet": 17,
-   "x": 92,
-   "y": 391,
+   "x": 1,
+   "y": 402,
    "w": 85,
    "h": 52,
    "wL": 0.647723,
@@ -15721,8 +15721,8 @@
   },
   "body-la1-gargoyle-hound/idle-1": {
    "sheet": 17,
-   "x": 101,
-   "y": 193,
+   "x": 92,
+   "y": 389,
    "w": 90,
    "h": 54,
    "wL": 0.685974,
@@ -15735,8 +15735,8 @@
   },
   "body-la1-gargoyle-hound/idle-2": {
    "sheet": 17,
-   "x": 1,
-   "y": 426,
+   "x": 101,
+   "y": 170,
    "w": 84,
    "h": 58,
    "wL": 0.640073,
@@ -15749,8 +15749,8 @@
   },
   "body-la1-gargoyle-hound/move-1": {
    "sheet": 17,
-   "x": 1,
-   "y": 263,
+   "x": 101,
+   "y": 57,
    "w": 91,
    "h": 52,
    "wL": 0.696175,
@@ -15764,7 +15764,7 @@
   "body-la1-gargoyle-hound/move-2": {
    "sheet": 17,
    "x": 1,
-   "y": 151,
+   "y": 201,
    "w": 98,
    "h": 53,
    "wL": 0.745902,
@@ -15791,8 +15791,8 @@
   },
   "body-la1-gargoyle-hound/move-4": {
    "sheet": 17,
-   "x": 87,
-   "y": 499,
+   "x": 1,
+   "y": 151,
    "w": 95,
    "h": 48,
    "wL": 0.726776,
@@ -15805,8 +15805,8 @@
   },
   "body-la1-gargoyle-hound/recovery-1": {
    "sheet": 17,
-   "x": 93,
-   "y": 335,
+   "x": 101,
+   "y": 1,
    "w": 88,
    "h": 54,
    "wL": 0.671949,
@@ -15820,7 +15820,7 @@
   "body-la1-gargoyle-hound/recovery-2": {
    "sheet": 17,
    "x": 1,
-   "y": 486,
+   "y": 553,
    "w": 84,
    "h": 52,
    "wL": 0.642623,
@@ -15833,8 +15833,8 @@
   },
   "body-la1-gargoyle-hound/recovery-3": {
    "sheet": 17,
-   "x": 101,
-   "y": 41,
+   "x": 95,
+   "y": 331,
    "w": 89,
    "h": 56,
    "wL": 0.677049,
@@ -15847,8 +15847,8 @@
   },
   "body-la1-gargoyle-hound/strike-1": {
    "sheet": 17,
-   "x": 94,
-   "y": 282,
+   "x": 98,
+   "y": 510,
    "w": 93,
    "h": 51,
    "wL": 0.7051,
@@ -15861,8 +15861,8 @@
   },
   "body-la1-gargoyle-hound/strike-2": {
    "sheet": 17,
-   "x": 77,
-   "y": 549,
+   "x": 1,
+   "y": 456,
    "w": 116,
    "h": 52,
    "wL": 0.884882,
@@ -15875,8 +15875,8 @@
   },
   "body-la1-gargoyle-hound/strike-3": {
    "sheet": 17,
-   "x": 87,
-   "y": 445,
+   "x": 97,
+   "y": 277,
    "w": 89,
    "h": 52,
    "wL": 0.677049,
@@ -15889,44 +15889,44 @@
   },
   "body-la1-gargoyle-hound/windup-1": {
    "sheet": 17,
-   "x": 101,
-   "y": 145,
-   "w": 94,
-   "h": 46,
-   "wL": 0.71275,
-   "hL": 0.353188,
-   "ax": 0.554562,
-   "ay": 0.967509,
+   "x": 87,
+   "y": 563,
+   "w": 92,
+   "h": 44,
+   "wL": 0.70255,
+   "hL": 0.336612,
+   "ax": 0.53902,
+   "ay": 0.969697,
    "from": [
-    "assets-src/body-la1-gargoyle-hound/original/t4_windup.png"
+    "assets-src/body-la1-gargoyle-hound/original/t12_windup.png"
    ]
   },
   "body-la1-gargoyle-hound/windup-2": {
    "sheet": 17,
-   "x": 101,
-   "y": 1,
-   "w": 93,
-   "h": 38,
-   "wL": 0.7102,
-   "hL": 0.28561,
-   "ax": 0.563734,
-   "ay": 0.959821,
+   "x": 1,
+   "y": 510,
+   "w": 95,
+   "h": 41,
+   "wL": 0.724226,
+   "hL": 0.311111,
+   "ax": 0.558099,
+   "ay": 0.967213,
    "from": [
-    "assets-src/body-la1-gargoyle-hound/original/t4_windup.png"
+    "assets-src/body-la1-gargoyle-hound/original/t17_windup.png"
    ]
   },
   "body-la1-gargoyle-hound/windup-3": {
    "sheet": 17,
-   "x": 98,
-   "y": 249,
-   "w": 93,
-   "h": 31,
-   "wL": 0.7102,
-   "hL": 0.237158,
-   "ax": 0.567325,
-   "ay": 0.951613,
+   "x": 1,
+   "y": 302,
+   "w": 92,
+   "h": 36,
+   "wL": 0.70255,
+   "hL": 0.274135,
+   "ax": 0.566243,
+   "ay": 0.95814,
    "from": [
-    "assets-src/body-la1-gargoyle-hound/original/t4_windup.png"
+    "assets-src/body-la1-gargoyle-hound/original/t17_windup.png"
    ]
   },
   "body-la1-giant-battering-rammer/breaker-recovery-1": {
@@ -38176,10 +38176,10 @@
   "assets-src/body-la1-gargoyle-hound/baked/strike-1.png": "0062b3e7d7dbb1929e61cb9777640c3ad37f36dc6289646015bc232b78c9e764",
   "assets-src/body-la1-gargoyle-hound/baked/strike-2.png": "356cfe7cb879828157fbc2ddb0878c7aa1db9a82d446b15e8bd1984db6b4794b",
   "assets-src/body-la1-gargoyle-hound/baked/strike-3.png": "250f4553ad20e087ba1201bfa910b0535f52f8ca00dd0b0fd64210ea5f01248d",
-  "assets-src/body-la1-gargoyle-hound/baked/windup-1.png": "fd76cc4bb2e20560dc7068472c501f82ab07ccc57c20c2697c5d713d386a4b67",
-  "assets-src/body-la1-gargoyle-hound/baked/windup-2.png": "5e56125acc7d719be340b2ab9118008113e86be55c2ce9bb3df4560aaf93f79d",
-  "assets-src/body-la1-gargoyle-hound/baked/windup-3.png": "6cc39fd831aa91ceea86ca6ea2d0a2719d51b69c4e07dc1c80d1cc36b736cd99",
-  "assets-src/body-la1-gargoyle-hound/part.json": "fa453cdb4879385b680e0c98be76647d429b038a95cfff8d341f0e307fc0a381",
+  "assets-src/body-la1-gargoyle-hound/baked/windup-1.png": "ca58abff1522c9971543f375b0912894ac1d35d6d3c115965b23a2dc0b0771af",
+  "assets-src/body-la1-gargoyle-hound/baked/windup-2.png": "c2d994ded10f90deeacb0cee66f67fbf11cad219d31eb2231f3254b911cc9955",
+  "assets-src/body-la1-gargoyle-hound/baked/windup-3.png": "b12a4720f484f49c358957bacc488ffeeeece879ad6b6453c99b48a0029d223b",
+  "assets-src/body-la1-gargoyle-hound/part.json": "4b0a0a024492cfc39b317fc5c4b540b4356c2575085a41062195b3a6f428f9e2",
   "assets-src/body-la1-giant-battering-rammer/edge/breaker-recovery-1.png": "440113140c3b514b50d64dfb69ff7afa6478182488bab67adb60ec9273f1e2df",
   "assets-src/body-la1-giant-battering-rammer/edge/breaker-recovery-2.png": "8cea27f0e34566fd3ae3a3ca8d082d94315fe5aa083e399bc6e3543e38a9e080",
   "assets-src/body-la1-giant-battering-rammer/edge/breaker-recovery-3.png": "5d232951626483ec466cc2c6c98f926434841e778d0e4ad2cc3c89b83051b1c3",
@@ -39546,13 +39546,14 @@
   "assets-src/body-la1-gargoyle-hound-elite/original/e4_hit.png": "3671bc56d114bb0768935e77363ac495e368102d2e5a0ea7cc9496a2450bc39f",
   "assets-src/body-la1-gargoyle-hound-elite/original/e6_strike.png": "14f22ebe0cf98a7e97ea59b1d695a53a8cb8051d05d1e6ddaa70d193501038ae",
   "assets-src/body-la1-gargoyle-hound-elite/original/t3_recovery.png": "a0d2dc3c1a3d9f206d6e3291b36f1c18a88f73b01d332d29eda0e7f367d5607a",
+  "assets-src/body-la1-gargoyle-hound/original/t12_windup.png": "b789f6ab30033852287554b142678293ca49ef61b664cf64eb008b5088e81b2b",
+  "assets-src/body-la1-gargoyle-hound/original/t17_windup.png": "247269d2a2a1d235cf66b8eccc56a674e5cbc7787e2f63abddf31753c040fff1",
   "assets-src/body-la1-gargoyle-hound/original/t1_idlehit.png": "5569bfe9eb97166c624a7734fb39c0341b2976e69e39b78bf9c641688e1dc6c7",
   "assets-src/body-la1-gargoyle-hound/original/t2_arrival.png": "63e62921e0a354de22e35a05fbea2c246e5f0c4d894b3b24c56663eed9aea2d2",
   "assets-src/body-la1-gargoyle-hound/original/t2_death.png": "4563f9ff9bb0f39d910d5dc9b90721716a54e670f3b3fefaf9b7e81ef18fb0f6",
   "assets-src/body-la1-gargoyle-hound/original/t2_move.png": "76dfa20075bf4118ea6d0db464329b50a4016e92f0af62dd6f17bb33367338fd",
   "assets-src/body-la1-gargoyle-hound/original/t2_strike.png": "bb7d41af60b65a760f741c1faae2dd70264589bf988046dec68af77385b8a0ad",
   "assets-src/body-la1-gargoyle-hound/original/t3_recovery.png": "a0d2dc3c1a3d9f206d6e3291b36f1c18a88f73b01d332d29eda0e7f367d5607a",
-  "assets-src/body-la1-gargoyle-hound/original/t4_windup.png": "b48f2675beb048ccee373f82c71c7dd69f9397f1e2b0c788a87d49e681bffa59",
   "assets-src/body-la1-giant-battering-rammer/original/t1_entry.png": "311c6600963e8f97d5f773080a7ae12f374c5404ef0d1e7bcf812865a9adc13f",
   "assets-src/body-la1-giant-battering-rammer/original/t1_flinch.png": "02da0f04cb7892919fff5bfe27e816777a8ace47caa9fb38a1afd2e294570830",
   "assets-src/body-la1-giant-battering-rammer/original/t1_move.png": "75f3c09a288fbd3db3952202f0c656754077b1ed0be3becf0028d608aee213c4",
@@ -39853,7 +39854,7 @@
    "sheets": [
     17
    ],
-   "memoryBytes": 473536
+   "memoryBytes": 476672
   },
   "body-la1-gargoyle-hound-elite": {
    "parts": [
@@ -40000,5 +40001,5 @@
    "memoryBytes": 1141504
   }
  },
- "memoryBytes": 184528272
+ "memoryBytes": 184531408
 }
