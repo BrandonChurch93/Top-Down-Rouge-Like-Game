@@ -101,6 +101,151 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O158, CLAUSE 4, THE BOSS ROLES AT A TAKE-UP FROM THE STORE: `Role.resumed`, THE ROLES' DOOR; EVERY SOLID OF THE BOSS LOWERED; THE RUNNER KEEPS ITS ESCAPE CLOCK, ITS LEAVING AND ITS PAID SPILLS. NO CALLER YET (THE FRAME'S PATCH COMES OVER THIS HEAD); NO STORED RIDE MOVED BY IT; ITS BASE IS A MOVER. (written 8:25 PM MT, Dec 12, 2026, clock read)
+
+THE ORDER: the keeper's row O158, clause 4 (work/INTEGRATION.md, "O158, the row for the mapper": "THE BOSS
+ROLES and 5. THE LORDS: their helpers, marks and calling cards go with the fight; none of an old helper's
+places is kept"); game-plan/GAME-PLAN-exact-rules.md l.125, H4; the contract's door at
+2a936579c9e6b1841db1837f16546f7027b4df8e (src/sim/contract/modules.ts, Resumable; src/sim/loop/sim.ts,
+resumeRide). The lead's br221 (my own open rows first) and the prober's pr207 (the base, agent/
+contract-resume-ride, is ruled a MOVER and lands with the one renewal; O158 over it goes on as ordered).
+
+THE ORDER OF THE HEADS, settled Dec 12, 6:53 to 6:55 PM MT with the boss builder (J), the lords' builder
+and the contract builder: the lords' head and this one side by side over 2a936579; the frame's (J's) last,
+over this one. The outer boss module is the lords' file: its `resumed` asks isLordFight, else calls the
+frame's, and the frame's asks the role of the fight through this door.
+
+THE DOOR (src/sim/boss/role.ts, Role): `resumed?(state, ctx, fight, body: Enemy | null): JsonObject | void`.
+As J words his side (his mails of 6:53, 6:55, 7:24 and 7:32 PM): he asks it in the warning and in the
+fight, BEFORE anything fades; `body` is the boss's own where it stands and is not gone, null in the
+warning. What the role gives back he lays under `fight.own['kept']` (BossOwn.kept) of a bag made whole
+new, and neither reads nor deletes it after; nothing given back, no key. Then, in a fight under way, he
+calls clearMade (parts, helpers, every hazard of owner 'boss', the entry marks, the Breaker's seam), fades
+the body with no kill and lays the warning anew; the role's `begin` runs again when the new body stands.
+His fading "lowers NO solid of a role: each role's hook lowers its own"; the Breaker's three (breaker-la3,
+-la7, -la8) are his.
+
+WHAT IS BUILT, two files of src, mine:
+  role.ts. The door on Role. `stamped` gives it to the five roles of the kit (the Skylord, the Warlord,
+    the Runner, the Marksman, the Bombardier): (1) in the warning, where no bag of the role is laid, what
+    an earlier take-up kept and no `begin` has read is given back as it stands, and nothing is touched;
+    (2) in the fight, `lowerRaised` takes every barrier of owner 'boss' off the field through the field's
+    own door (one event barrierEnded each, 'lowered'), and the role's own door, where it has one, says
+    what outlives the fight. KEPT_KEY ('kept'), keptOf, takeKept: the answer is a bag of bags, a role's
+    under its own key, and a `begin` that reads it takes the frame's key out (said to J at 7:31 PM; his
+    7:32 PM: "your `begin` deleting it on reading is the one reader").
+  runner.ts. `resumed` gives back { runner: { lived, leaving, spills, spilt } }; `begin` reads them into
+    the new bag (budgetOf; a word that is no count is read as none). Nothing else of the bag is kept.
+  No other role keeps a thing: their door is `stamped`'s alone. No signature's file is touched: the
+    stakes (marksman-la2), the mirrors (marksman-la4), the spike clusters (bombardier-la5), the Skylord's
+    blocks and the Runner's wall are all barriers of owner 'boss' and go by lowerRaised, read off the
+    field's own list, so that no bag need be right for it and no seam needs a body.
+
+WHY EVERY SOLID BY THE OWNER'S WORD and not each bag's list: the hook may be asked with no body, the
+signatures' `ended` wants one; a solid with no end of its own whose maker has left stands for the rest of
+the level (tests/sim/integration/barrier-no-end.test.ts names that a fault); and in a fight of a role of
+the kit every barrier of owner 'boss' is that fight's (the Breaker has no stamped role, a lord's fight is
+the lords').
+
+WHAT THE FRAME'S CLEARING ALREADY REACHES, read in index.ts at 2a936579 (clearMade, l.4390): the parts
+(the Warlord's standard and clapper), the helpers (the guards with them), every hazard of the boss, the
+entry marks. The Warlord's trails, the beats' grounds and every pose are words of the fight, which is made
+anew. So the roles' hook lowers solids and keeps the Runner's four words, and nothing more is left.
+
+PICKS, two, both at runner.ts, budgetOf:
+  1. (exact-rules l.125, H4 "prevent any repeated phase from paying a one-time grant again";
+     ENEMIES-bosses.md l.545) THE PAID SPILLS AND THE CAP'S COUNT ARE KEPT: a fifth of its health that paid
+     its spill before the save pays none when the boss, at full health again, loses it again; the gold of
+     the fight's coins still counts against runner.trail_gold_cap. The coins that lie are the field's
+     (J's (c) of 6:55 PM). To undo: keep neither word.
+  2. (H4 "not its recorded tell or old helper positions"; the row's clause 4; ENEMIES-bosses.md l.546)
+     WHETHER THE HELPERS WERE LET LOOSE IS NOT KEPT: they went with the old fight; a Runner that is not
+     leaving and whose kept clock stands past runner.helpers_at_s lets them loose anew on the first tick
+     of its new loop, at the rider's flanks of that tick. To undo: keep `helped` beside the four.
+  And one reading that is no pick, the plan's own: "an already escaping Runner goes to its exit after the
+  warning without a new attack" is the role's rule for a Runner that is leaving as it stood (`move`: at its
+  run it takes toGate before it seeks an attack; `open`: "No opening while it is running for the gate",
+  l.550); the new loop's first tick is a run. The gate unbars anew in the new fight (both barred from the
+  lock, as in any fight), and its moment is said again.
+
+THE RED FIRST, its own commit: c548d6026903db6d8150bce5c23597ad7b97f16e, tests/sim/boss/roles-resumed.test.ts
+(new, 342 lines, 23 tests; the frame's side played by the file's own `anew` in J's words). MEASURED
+7:38:35 to 7:38:45 PM MT, alone: 23 failed of 23, exit 1, every one on the door being absent: 17 on "the
+<role> has the door resumed: expected undefined to be type of 'function'", 5 at l.187 on the same
+assertion with no label, 1 at l.334 on "TypeError: Cannot read properties of undefined (reading 'call')".
+(The commit's own message says "each on" the first words: inexact, found by floor reader 9 at 8:20 PM;
+nothing is amended, this is the count.) tsc --noEmit exit 0 on it (the file reads the door off the
+role by its word, so it is typed with and without it).
+THE CURE: 26574f537da5c92988baba3557c1cf6c70c9a965 (by numstat: role.ts 86 in, 3 out; runner.ts 54 in, 6
+out).
+
+WHERE IT STANDS: the name agent/roles-resumed holds the two commits alone over 2a936579, and this record
+stands on agent/boss-2-rows, where the report's newest entries are (one report file, one history; the
+prober's yes of 7:48:28 PM). I said "345 files" of the folder before the ride: a wrong count of mine, the
+folder with lords/ is 467.
+
+AT ORIGIN: 26574f537da5c92988baba3557c1cf6c70c9a965 under the new name agent/roles-resumed, pushed 8:24 PM
+MT after PASSED by floor reader 9 for the prober (8:23:09 PM), read back by ls-remote; named to the boss
+builder, the contract builder, the lead and the keeper.
+THE READER'S REMARKS, kept (none a fault by his word): (b) takeKept takes the WHOLE key `kept` out at the
+first reading, so the day a land's signature keeps a thing beside its role's, its `begin` after the role's
+finds nothing: today `stamped` gives back the role's answer alone and no signature keeps a thing; (c)
+lowerRaised reads the owner's word 'boss', not the body: that only a role of the kit calls it in its own
+fight is the comment's word; (3) at 02dfdff0 role.ts and runner.ts are other blobs than at 2a936579, so a
+join with a tree that changed them touches both.
+
+WHAT THE FILE HOLDS: (1) each of the five roles has the door, and a role with nothing to keep gives
+nothing back; (2) a solid of the boss raised through the field's door is lowered, with the body and with
+none, and a solid of another owner stands, for each of the five; the Hart's bramble wall ridden live and
+the Sun-Archer's two mirrors (no end of their own) are lowered, and the fight made anew raises the
+mirrors again; (3) both forms of the Runner: the escape clock stands at its saved count in the new fight,
+is not counted while the new body walks in, runs on with the loop, and the bar says what is left of the
+same budget; the parts of its health that paid pay none when lost again, the next part pays, the gold
+still counts; a control with nothing kept begins from nothing; (4) an escaping Runner's new loop: no
+attack, no phase of one, no mark on any tick, and it is through its gate; a control with nothing kept is
+not leaving; (5) the warning: what was kept and not read is given back as it stands with no body and the
+state is as it was; a role with nothing kept gives nothing; `begin` takes the key out; (6) two copies of
+one state asked alike give one answer and stand alike, and the answer is plain data.
+
+MEASURED on the tree of 26574f53, each file alone on the seat, niced, --fsModuleCache=false, nothing
+beside it (Dec 12, MT): roles-resumed.test.ts 23 passed of 23 (7:41:26 to 7:41:38 PM); runner.test.ts 79
+passed, 1 todo (7:41:53 to 7:42:03); roles.test.ts 32 passed (7:42:09 to 7:42:20); roles-wired.test.ts 42
+passed (7:42:20 to 7:42:28); tsc --noEmit exit 0. Lowest free 2,326 MiB.
+THE WHOLE of tests/sim/boss on 26574f53 (the prober's line of 7:48:28 PM; alone, the bin by its path,
+niced, --fsModuleCache=false), 7:48:46 to 8:10:37 PM MT, exit 1: 467 files, 461 passed, 5 skipped, 1
+FAILED; 7,927 tests, 7,783 passed, 6 failed, 131 skipped, 7 todo; lowest free 2,270 MiB.
+THE ONE RED IS THE BASE'S, MEASURED: tests/sim/boss/middle-boss-fall-no-hand.test.ts, 6 of its 20, on three
+of its four stored rides played anew (replays/la1-1-none-seed-0.json, la1-5-all-seed-0.json,
+la7-5-all-seed-0.json; l.166 and l.180, "expected 0 to be greater than 0": the ride played anew kills no
+middle boss). THE PROBE (the prober's GO of 8:12:28 PM): role.ts and runner.ts laid as 2a936579 has them
+(their ids read), that one file alone, 8:13:01 to 8:14:10 PM: the same 6 red, 14 passed; both paths
+restored to HEAD, status 0 lines, md5 read back. The base is a mover (pr207; the lead's ct137): its stored
+rides are made anew at the one renewal, and the file reads them then.
+
+THE DATA SET: not moved (src/data untouched, MANIFEST not moved). THE STORED RIDES: not moved by this
+head's own two commits. MEASURED for the one file of the folder that the base turns red (the same 6 with
+and without my two files); for the rest STATED, by reading: no ride takes a save up, the door has no
+caller, and in a ride with no take-up `begin` finds no `kept` (the delete of a key that is not there
+writes nothing). The stored rides' own comparison was not run. The base
+2a936579 is itself ruled a MOVER (pr207), which is the contract builder's to say.
+
+WHAT A PLAYER SEES, one sheet. By this head alone: nothing, the door has no caller. With the frame's patch
+over it, at Save and leave in a boss fight and Resume: the warning plays whole and the same boss walks in
+at full health. No stake, mirror, ice spike, fallen block or bramble disc of the fight before stands on
+the field; no helper, no mark. Against a Runner the escape bar, from the first tick of the Runner's loop
+(where the role first says it in any fight), shows what was left when he saved and runs on from there; the
+warning and the walk in cost none of it; a Runner that was
+already riding for its gate rides for a gate at once, throws nothing, and is gone through it; coins it
+spilled before lie where they lay, and it spills no second spray for health it had already lost once.
+Its Pack Flankers, if their time was past, come in again at his flanks as the new loop begins.
+A LOOK: none is owed for this head (nothing seen changes by it alone); it is owed with the frame's patch,
+whose head makes it seen.
+
+NOT RUN: npm test, the build, the page check, the stored rides' comparison, the real loop with a take-up (no caller; the frame's and
+the contract's tests ride it once J's patch stands). NOT DONE: the Warlord, the Skylord, the Marksman and
+the Bombardier keep nothing, by reading of H4, which names the Runner alone; a lord borrowing this door
+is the lords' builder's to say (his line of 7:44:48 PM: a lord calls no role's hook; nothing asked).
+
 ## J2: O3041, SWEEP 19, ON A REACH MADE ANEW ON 2a946e5b: 41 CHANGES OF THE GIANT'S AND THE FRAME'S LINES, 31 CAUGHT, 10 STOOD: 3 HELD NOW BY TWO NEW TEST FILES (A GEM'S WAY TO THE MIDDLE OF A RING AWAY FROM THE WORLD'S MIDDLE; THE SOLIDS HANDED AS `behind`; THE SLIDE OF A RUNNER'S RING FROM A MAP'S WALL), 7 TIES AND DEAD LINES BY READING. NO LINE OF src. (7:24 PM MT, Dec 12, 2026, clock read)
 
 THE ORDER: the keeper's row O3041 (the sweep of the frame's lines by changed signs); the lead's br218 of
