@@ -17,7 +17,7 @@ type Paid = [number, number];
  * The Thurible's heal for `kills` kill effects (BALANCE-build.md l.193, l.200): a rolling one-second ledger
  * of the health actually restored; each heal is min(the row's amount, missing health, the cap less what
  * the ledger holds); nothing is banked and nothing rounded.
- * PICK (BALANCE-build.md l.193, "combined per-kill weapon heals", names no keeper of the ledger): it is kept
+ * PICK (BALANCE-build.md l.193, "Combined per-kill weapon heals", names no keeper of the ledger): it is kept
  * in the Censer's own state, since no other weapon's row heals on a kill. To undo: keep it in the frame.
  */
 function healFor(f: Fire, kills: number): void {
