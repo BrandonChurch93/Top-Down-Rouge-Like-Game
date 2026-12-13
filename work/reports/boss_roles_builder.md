@@ -101,6 +101,85 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3496, THE READER BY BODY BESIDE `entryKeyOf`, DRAFTED WITH THE DATA'S DOOR HANDED IN. A FAILING TEST FIRST. NO SENDER TURNED, NO MADE FILE TOUCHED, NOT A MOVER BY KIND. AND WHAT WAITS ON THE ONE RENEWAL. (11:53 PM MT, Dec 12, 2026, clock read)
+
+THE ORDER: the keeper's row O3496; the lead's pb117 ("The reader by body beside entryKeyOf in
+src/sim/boss/role.ts is the roles builders, a failing test first, over your door when it stands"); his
+br223 of 11:25 PM MT: (2) NO JOIN NOW, the data is made ONCE by the data builder over a tree that holds
+both, at the ONE renewal; (4) "if the reader by body beside entryKeyOf can be drafted now on your own name
+with a made case inside its own test, no made file touched and no sender turned, do it, a failing test
+first; whether it can is yours to judge". MY JUDGEMENT, said to him at 11:27 PM MT: yes.
+
+WHY IT IS NEEDED (READ, not ridden; the data builder's mails of 10:56 and 11:21 PM MT, STATED): in his
+head of O3496 (now 8f3d7e5f56b6a5fe253d875c3e894a6ac1c342ee, over the third cut, not held by my tree) two
+cues hold their entry key by the body that plays them and none for the cue alone. `entryKeyBegins` reads
+the key by the cue alone and is stopped aloud where the row names none: where that head meets my sender
+of the boot suction (`warlord.ts`, the seam `entry`, of 294c4b80), every entry of the Drowned Bell-Captain
+would throw. First ten minutes: no (Land 3). The two meet in no round before the renewal (br223).
+
+THE LINE, two commits over e54d5e749ceb107ec3f03f81852f8f4cd926788e, and this record's commit:
+- c7d9ec5c33e3ad92ea106f02d17d5b6cada950ba, the failing test alone:
+  `tests/sim/boss/entry-key-by-body.test.ts`, new, 6 tests. RED: 5 failed, 1 passed of 6, each by "is not a
+  function" (11:28:16 to 11:28:20 PM MT, alone); tsc 0 on it.
+- b80aade2c13e9de3a9a05de6ae2b568d1de272f6, the cure: `src/sim/boss/role.ts`, 29 lines in, 0 out, beside
+  `entryKeyOf` and `entryKeyBegins`: the type `NumberByBody` (the door's shape as the data builder wrote
+  it: cue, name, body, a number or none); `entryKeyOfBody(cue, body, byBody)`: the body's own key where the
+  door names one, else the cue's own as `entryKeyOf` reads it, else none (0), and a cue the view does not
+  hold is not asked of the door; `entryKeyBeginsFor(ctx, cue, body, tick, from, byBody)`: the first tick of
+  that key, stopped aloud where neither the body nor the cue names one.
+
+MY PICKS inside the piece (rule 24), no PICK of the plan's numbers among them:
+1. The door is a word of the call, last, with no default today: this tree holds no door of the data. At the
+   renewal `cueNumberOfBody` of src/data becomes its default, one line, and the test's made door still
+   holds the readers.
+2. The readers read by body FIRST and by the cue alone where the door names none. Whether the data's door
+   itself falls back to the cue's own number is UNKNOWN to me (his file not read); the readers are right
+   either way.
+3. The test asks the two readers through the module's names (a cast), so that the failing test was whole
+   and tsc 0 before they stood; it is left so, unchanged between the red and the green.
+4. `entryKeyBegins` and its eleven callers are untouched: a sender is turned to ask by body only in the
+   head that holds the door (the boot suction first).
+
+WHAT A PLAYER SEES: nothing. No line of src calls the two readers.
+MOVER: not by kind (no caller; no stored ride ridden, none recorded). MANIFEST not moved. No line of the
+data, of the contract, of a made file.
+
+MEASURED on the tree of b80aade2 (ffab21c5d6a4c670cf565d2ec4dec1b03d0cf4b1), each alone, nothing beside:
+- `tests/sim/boss/entry-key-by-body.test.ts`: 6 passed of 6 (11:29:27 to 11:29:31 PM MT).
+- tsc --noEmit: 0 (11:29:37 to 11:30:08 PM MT).
+- `tests/sim/boss/cue-numbers-by-name.test.ts`: 5 passed of 5 (11:30:15 to 11:30:21 PM MT).
+- THE WHOLE of tests/sim/boss, on the prober's line of 11:31:41 PM MT, by run-limit.sh (md5
+  ccda180aaefa8ab5362ff296bbe353bd, unchanged): Test Files 487 passed, 5 skipped, 0 failed of 492; Tests
+  8,271 passed, 12 expected fail, 157 skipped, 7 todo of 8,447; 11:31:48 to 11:53:03 PM MT, 1,271.61 s,
+  one try, exit 0, lowest free 2,450 MiB; /dev/shm 0 files before and after.
+- node tools/skips.mjs --check: exit 0, 184 rows.
+NOT RUN: npm test, the build, the page check, the stills, the stored rides against their records, the
+sound's tests, any ride with the data's own door (not on this tree).
+
+THE KEEPER'S PICK 1894 AND 1687, READ (11:20 to 11:25 PM MT): none of my senders can be drafted before a
+line of the data pairs its body with its cue as a moment (`sayMoment` of beats.ts sends nothing else). The
+data builder read his tree: none of the seven lines is made (the Fox with the coin spill's cue, the
+Marshal of Ruin with his banner's, a second moment of the Treasury Chariot's rail clank, and four of
+PICK 1687). They are his under the keeper's ONE row O3532, one head behind his O3527, landing with the
+renewal; I type no key and lay no sender before his sha names a line.
+FOUND ON THE WAY, said to the lead at 11:22 PM MT: my name carries the data builder's made data of O3318,
+O3332 and O3345 (six made files of src/data differ from main 02dfdff035c829feb1a1b9021385ca3a125d15e6),
+which the third cut and his door lack; a made file is never joined by hand, so the data is made once over
+a tree that holds both (the lead's br223 (2)).
+THE KEEPER'S PICK 1981, one sheet sent at 11:26 PM MT: of the 16 rows of my column eight stand built (O783
+and O2045 under main 02dfdff0; O2379, O3041 through sweep 19, O3173, O3286, O3287, O3357 under my head
+alone), seven owe nothing by me (O577, O790 whose measure is under main, O1321, O1358, O1585, O1644, and
+O989, which waits on the lead), one is not begun (O3263, which waits on the painter).
+
+STILL OWED BY ME, waiting on others: at the renewal, the door as the default and the boot suction's sender
+by body, a failing test first, in the head that holds both; the senders of O3532's seven lines after the
+data builder's sha; the five "sender" words struck in tests/sound/entry-keys.json in my first head that
+holds both lines; O3388, B020, B108, B363 after the ninth is main; the scan for the constant of the wayout
+file on the joined tree, at the prober's hour; the test of the pose words after fe68830f is in main;
+O3263. Waiting on nobody: O3041's left part (the Ogre's set not swept by seed 19; the 46 files outside
+the sweep's lists).
+
+
 ## J2: OWED SMALL THINGS IN ONE HEAD: THE LEAVE AT `paused` WRITTEN DOWN, `AHEAD` TOLD OUT, THE STALE WORD "SINK" TURNED, A STALE COUNT OUT OF MY SKIPS ROW. NO RULE OF THE GAME CHANGES. AND: CLAUSE 3'S TWO LINES SEEN RED; THE KEEPER'S PICK 1755 READ. (11:18 PM MT, Dec 12, 2026)
 
 THE ORDER: the lead's br221 (my own open rows first; where none can be built before the ninth lands, the
