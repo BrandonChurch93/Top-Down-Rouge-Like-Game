@@ -16,7 +16,7 @@ import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.
 import { kitCardNumber, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { installEffects } from '../../../src/world/effects/index';
-import { DUST_CLOUD, DUST_CLOUD_FANNED, DUST_CLOUD_FRAMES, DUST_CLOUD_HANGS, DUST_CLOUD_LOOK, dustCloud, dustCloudPuffs } from '../../../src/world/effects/cloud';
+import { DUST_CLOUD, DUST_CLOUD_FANNED, DUST_CLOUD_FRAMES, DUST_CLOUD_HANGS, DUST_CLOUD_LOOK, DUST_CLOUD_PUFFS, dustCloud, dustCloudPuffs } from '../../../src/world/effects/cloud';
 import type { Puff } from '../../../src/world/effects/cloud';
 import { REDUCE_MOTION } from '../../../src/world/effects/rings';
 import { PART } from '../../../src/world/effects/steel';
@@ -41,7 +41,10 @@ const FRAMES = (() => {
   for (const f of (buildPart(read.part, sharpest().pxPerL) as { frames: { key: string; wL: number; hL: number; ax: number; ay: number }[] }).frames) out.set(f.key, { wL: f.wL, hL: f.hL, ax: f.ax, ay: f.ay });
   return out;
 })();
-const book: FrameBook = (name) => FRAMES.get(name) ?? null;
+/** The pack as the part's own manifest makes it today: the cloud's own puffs with it (the take of Dec 13, 2026). */
+const whole: FrameBook = (name) => FRAMES.get(name) ?? null;
+/** A pack made before that take: every frame of the part but the cloud's own puffs. The clauses of the first take (the two kept pieces of dust) are asked of it. */
+const book: FrameBook = (name) => (DUST_CLOUD_PUFFS.includes(name) ? null : whole(name));
 const none: FrameBook = () => null;
 
 /** The cloud's radius, the Dust Ball's own ring (src/sim/boss/skylord-la7.ts l.157); its life in ticks. */
@@ -85,7 +88,7 @@ describe('the Deathshead\'s dust cloud: many separate puffs, no wash (R1)', () =
     }
     expect(new Set(ps.map((p) => p.name)).size).toBe(DUST_CLOUD_FRAMES.length);
   });
-  it('lies as thick in the middle as near the rim: of three rounds of equal ground, none holds under two thirds of its even share, and no middle lies outside the ring', () => {
+  it('lies as thick in the middle as near the rim: of three rounds of equal ground, none holds under a half of its even share nor over three halves of it, and no middle lies outside the ring', () => {
     const ps = at(MID);
     expect(Math.max(...ps.map(far))).toBeLessThanOrEqual(R);
     // asked of the ground the puffs' middles are laid on: in from the ring by the rim's own share of a piece's breadth (a ragged one pushed past it counts with the outer round)
@@ -266,6 +269,80 @@ describe('the cloud the Moth is lost at hangs past its life (src/sim/boss/skylor
     expect(half.map((p) => [p.x, p.y])).toEqual(whole.map((p) => [p.x, p.y]));
     half.forEach((p, k) => expect(p.strength).toBeCloseTo(whole[k]!.strength / 2, 9));
     expect(fan(1, { flags: REDUCE_MOTION })).toEqual([]);
+  });
+});
+
+describe('the cloud\'s own puffs, where the pack holds them (the lead\'s pr269 of Dec 13, 2026, 2:42 AM MT: "ONE take for a grey puff of the clouds own")', () => {
+  const own = (age: number, over: Partial<WorldItem> = {}, now = BORN + age): Puff[] => dustCloudPuffs(cloud({ t: age / LIFE, ...over }), whole, LIFE, now);
+  const TATTERED = DUST_CLOUD_PUFFS.slice(DUST_CLOUD.ownWhole);
+  it('the part\'s own manifest names every one of them and the pack\'s script makes a frame of each; some are whole puffs and some tattered', () => {
+    for (const name of DUST_CLOUD_PUFFS) expect(FRAMES.has(name)).toBe(true);
+    expect(DUST_CLOUD.ownWhole).toBeGreaterThan(0);
+    expect(TATTERED.length).toBeGreaterThan(0);
+  });
+  it('every puff laid is one of the cloud\'s own, between the look\'s least and most of its own size and of its own proportions, many of them, no piece of dust with them', () => {
+    const ps = own(MID);
+    expect(ps.length).toBeGreaterThan(DUST_CLOUD_PUFFS.length * 2);
+    for (const p of ps) {
+      expect(DUST_CLOUD_PUFFS).toContain(p.name);
+      expect(p.own).toBe(true);
+      const f = FRAMES.get(p.name) ?? { wL: 0, hL: 0 };
+      expect(Math.abs(p.sx)).toBeGreaterThanOrEqual(f.wL * DUST_CLOUD.ownSmall - 1e-9);
+      expect(Math.abs(p.sx)).toBeLessThanOrEqual(f.wL * DUST_CLOUD.ownLarge + 1e-9);
+      expect(p.h / Math.abs(p.sx)).toBeCloseTo(f.hL / f.wL, 9);
+    }
+  });
+  it('the tattered puffs lie at the rim alone and the rim holds some of them: ragged by the pieces\' own shape (R1)', () => {
+    // asked where the puffs stand still (Reduce Motion), of several clouds: a tattered puff's middle lies no nearer the cloud's middle than the rim's inner
+    // line (`rimFrom` of the ground the middles are laid on), less what a rim puff may be pushed in and what any puff strays from its even place
+    const breadth = ((DUST_CLOUD.ownSmall + DUST_CLOUD.ownLarge) / 2) * DUST_CLOUD_PUFFS.reduce((w, name) => w + (FRAMES.get(name)?.wL ?? 0), 0) / DUST_CLOUD_PUFFS.length;
+    const reach = R - DUST_CLOUD.rimIn * breadth;
+    let tattered = 0, inner = 0;
+    for (let id = 1; id <= 12; id++) {
+      const ps = own(MID, { id, flags: REDUCE_MOTION });
+      const least = Math.min(DUST_CLOUD.rimFrom * reach, reach - DUST_CLOUD.ragged * breadth) - DUST_CLOUD.jitter * reach / Math.sqrt(ps.length);
+      expect(least).toBeGreaterThan(0);
+      for (const p of ps) {
+        if (far(p) < least) inner++;
+        if (!TATTERED.includes(p.name)) continue;
+        tattered++;
+        expect(far(p)).toBeGreaterThanOrEqual(least - 1e-9);
+      }
+    }
+    expect(tattered).toBeGreaterThan(0);
+    // and the clause can fail: puffs do lie nearer the middle than that line, whole ones
+    expect(inner).toBeGreaterThan(0);
+  });
+  it('an own puff is its picture alone in its own grey: no shape under it, no light added, no wash, its colour unchanged, never stronger than the look says', () => {
+    const s = sink(BORN + MID);
+    theLine(whole)(cloud({ t: MID / LIFE }), s.sink);
+    expect(s.laid.length).toBe(own(MID).length);
+    expect(s.laid.length).toBeGreaterThan(0);
+    for (const p of s.laid) {
+      expect(p.how).toBe('picture');
+      expect(DUST_CLOUD_PUFFS).toContain(p.frame);
+      expect(p.add).toBe(false);
+      expect(p.tint).toBe(DUST_CLOUD.ownTint);
+      expect(p.alpha).toBeGreaterThan(0);
+      expect(p.alpha).toBeLessThanOrEqual(DUST_CLOUD.ownAlpha);
+    }
+    expect(DUST_CLOUD.ownTint).toBe(0xffffff);
+  });
+  it('a pack that holds a part of them alone lays the two kept pieces of dust as before, never the two mixed', () => {
+    const part: FrameBook = (name) => (name === DUST_CLOUD_PUFFS[DUST_CLOUD_PUFFS.length - 1] ? null : whole(name));
+    const ps = dustCloudPuffs(cloud({ t: MID / LIFE }), part, LIFE, BORN + MID);
+    expect(ps.length).toBeGreaterThan(0);
+    expect(ps).toEqual(at(MID));
+    for (const p of ps) expect(p.own).toBe(false);
+  });
+  it('comes, hangs, goes and is fanned as the first take is: nothing on its first tick and at its life\'s end, nothing at the fan\'s end, and still under Reduce Motion', () => {
+    expect(own(0)).toEqual([]);
+    expect(own(LIFE)).toEqual([]);
+    expect(dustCloudPuffs(cloud({ state: DUST_CLOUD_FANNED, t: 1, size2: 1, until: undefined }), whole, LIFE, BORN + LIFE * 2)).toEqual([]);
+    const calm = own(MID, { flags: REDUCE_MOTION });
+    expect(calm.length).toBeGreaterThan(0);
+    expect(own(MID, { flags: REDUCE_MOTION }, BORN + MID + Math.round(LIFE / 3))).toEqual(calm);
+    expect(own(MID, {}, BORN + MID + Math.round(LIFE / 3))).not.toEqual(own(MID));
   });
 });
 

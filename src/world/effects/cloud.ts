@@ -45,8 +45,14 @@ import type { FrameBook } from './steel';
 import { REDUCE_MOTION } from './rings';
 
 export const DUST_CLOUD_LOOK = 'dustCloud';
-/** The two kept pieces of dust. */
+/** The two kept pieces of dust: laid where the pack does not hold the cloud's own puffs, all of them. */
 export const DUST_CLOUD_FRAMES: readonly string[] = [`${PART}/dust-1`, `${PART}/dust-2`];
+/**
+ * THE CLOUD'S OWN PUFFS (the lead's pr269 of Dec 13, 2026, 2:42 AM MT: "YES, ONE take for a grey puff of the clouds own"; the take:
+ * assets-src/fx-steel/original/t1_puff.png, six pieces cut by assets-src/fx-steel/cut.py, counted in that part's RECIPE.md). In the order of the sheet: the
+ * first `DUST_CLOUD.ownWhole` of them are whole puffs, the rest are tattered ones. Each is grey by its own paint, with a lit side.
+ */
+export const DUST_CLOUD_PUFFS: readonly string[] = [`${PART}/puff-1`, `${PART}/puff-2`, `${PART}/puff-3`, `${PART}/puff-4`, `${PART}/puff-5`, `${PART}/puff-6`];
 /** The words of an item's `state` (src/scenes/level/kinds.ts, DUST_CLOUD_HANGS and DUST_CLOUD_FANNED): any word but the fan's, or none, is a cloud that hangs. */
 export const DUST_CLOUD_HANGS = 'hangs';
 export const DUST_CLOUD_FANNED = 'fanned';
@@ -101,10 +107,18 @@ export const DUST_CLOUD = {
   grey: 0xbcbdbb, greyAlpha: 0.8, tint: 0xc9c9c6, pieceAlpha: 0.08,
   /** A sink that makes no shape: the piece alone, this strong. */
   aloneAlpha: 0.7,
+  /**
+   * THE CLOUD'S OWN PUFFS. PICK (the card's "soft grey", game-plan/boss-cards/LA7-gloaming-glade.md l.132, with no value of it and no measure of a puff in the
+   * plan; the lead's sm113 R1: "ragged at the rim"): a puff of the cloud's own is laid as its picture alone, in its own grey (`ownTint` changes no colour), by no
+   * shape under it, `ownAlpha` strong, between `ownSmall` and `ownLarge` of its piece's own size; the first `ownWhole` pieces (the whole puffs) lie anywhere,
+   * the tattered ones only from `rimFrom` of the radius out, so that the rim is ragged by the pieces' own shape. Undone by taking the names out of
+   * DUST_CLOUD_PUFFS: the two kept pieces of dust are laid again as before.
+   */
+  ownSmall: 1.1, ownLarge: 1.7, ownAlpha: 1, ownTint: 0xffffff, ownWhole: 4,
 } as const;
 
-/** One puff as it is laid: the piece, its place, its breadth (below 0: mirrored) and height in L, its turn, and its strength in 0..1 (0: not laid). */
-export interface Puff { name: string; x: number; y: number; sx: number; h: number; rot: number; ax: number; ay: number; strength: number }
+/** One puff as it is laid: the piece, its place, its breadth (below 0: mirrored) and height in L, its turn, and its strength in 0..1 (0: not laid); `own`: a puff of the cloud's own, laid as its picture alone (declared, said of no puff yet). */
+export interface Puff { name: string; x: number; y: number; sx: number; h: number; rot: number; ax: number; ay: number; strength: number; own?: boolean }
 
 /**
  * The puffs of one cloud at one moment, in the order they are laid (the upper first; an order that never changes while the cloud hangs).

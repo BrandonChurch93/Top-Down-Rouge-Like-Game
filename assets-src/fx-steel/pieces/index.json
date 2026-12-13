@@ -264,5 +264,137 @@
       831,
       533
     ]
+  },
+  "puff-1": {
+    "sheet": "original/t1_puff.png",
+    "sha256": "f312facece3124847bb58254c97b124e96d5119d36b7ab0c46aa4732437b23dd",
+    "cell": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "origin": [
+      246.8,
+      260.1
+    ],
+    "how": "mass",
+    "glow": false,
+    "paintBox": [
+      340,
+      350,
+      683,
+      671
+    ]
+  },
+  "puff-2": {
+    "sheet": "original/t1_puff.png",
+    "sha256": "f312facece3124847bb58254c97b124e96d5119d36b7ab0c46aa4732437b23dd",
+    "cell": [
+      512,
+      0,
+      1024,
+      512
+    ],
+    "origin": [
+      262.3,
+      265.3
+    ],
+    "how": "mass",
+    "glow": false,
+    "paintBox": [
+      261,
+      354,
+      734,
+      658
+    ]
+  },
+  "puff-3": {
+    "sheet": "original/t1_puff.png",
+    "sha256": "f312facece3124847bb58254c97b124e96d5119d36b7ab0c46aa4732437b23dd",
+    "cell": [
+      1024,
+      0,
+      1536,
+      512
+    ],
+    "origin": [
+      232.3,
+      254.6
+    ],
+    "how": "mass",
+    "glow": false,
+    "paintBox": [
+      354,
+      328,
+      735,
+      686
+    ]
+  },
+  "puff-4": {
+    "sheet": "original/t1_puff.png",
+    "sha256": "f312facece3124847bb58254c97b124e96d5119d36b7ab0c46aa4732437b23dd",
+    "cell": [
+      0,
+      512,
+      512,
+      1024
+    ],
+    "origin": [
+      233.4,
+      251.3
+    ],
+    "how": "mass",
+    "glow": false,
+    "paintBox": [
+      334,
+      347,
+      729,
+      677
+    ]
+  },
+  "puff-5": {
+    "sheet": "original/t1_puff.png",
+    "sha256": "f312facece3124847bb58254c97b124e96d5119d36b7ab0c46aa4732437b23dd",
+    "cell": [
+      512,
+      512,
+      1024,
+      1024
+    ],
+    "origin": [
+      239.8,
+      242.4
+    ],
+    "how": "mass",
+    "glow": false,
+    "paintBox": [
+      329,
+      336,
+      743,
+      692
+    ]
+  },
+  "puff-6": {
+    "sheet": "original/t1_puff.png",
+    "sha256": "f312facece3124847bb58254c97b124e96d5119d36b7ab0c46aa4732437b23dd",
+    "cell": [
+      1024,
+      512,
+      1536,
+      1024
+    ],
+    "origin": [
+      255.2,
+      252.7
+    ],
+    "how": "mass",
+    "glow": false,
+    "paintBox": [
+      328,
+      344,
+      710,
+      676
+    ]
   }
 }
