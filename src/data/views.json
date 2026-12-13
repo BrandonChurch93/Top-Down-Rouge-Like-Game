@@ -5067,6 +5067,20 @@
           "entryKey": 4
         }
       },
+      "B429": {
+        "byBody": {
+          "enemy_la1_giant_gargoyle_hound": {
+            "entryKey": 2
+          },
+          "enemy_la6_ember_wyrm": {
+            "entryKey": 1
+          }
+        },
+        "cue": "B429",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "family chain_body: loose chain worn on a body",
+        "numbers": {}
+      },
       "B430": {
         "cue": "B430",
         "file": "game-plan/sound/cues.tsv",
@@ -5074,6 +5088,20 @@
         "numbers": {
           "entryKey": 1
         }
+      },
+      "B447": {
+        "byBody": {
+          "enemy_la3_drowned_bell_captain": {
+            "entryKey": 2
+          },
+          "enemy_la3_drowned_colossus": {
+            "entryKey": 1
+          }
+        },
+        "cue": "B447",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "family steps_LA3: heavy steps in the Mire",
+        "numbers": {}
       },
       "B612": {
         "cue": "B612",
@@ -5117,7 +5145,9 @@
       "B322",
       "B345",
       "B346",
-      "B430"
+      "B430",
+      "B429",
+      "B447"
     ]
   },
   "dropChances": {
