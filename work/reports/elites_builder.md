@@ -15,6 +15,98 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 161: the two heads of el60 joined into my ONE head for the tenth, agent/elites-one-head-tenth 68ff3662 (two joins over 51ae9213); my folders ridden once on it; one ride ended by a signal, cause UNKNOWN; no new pick
+
+Written 6:20 AM, Dec 13, 2026, free disk 6,366 MB. This record is a commit of this ONE path over 2cfaac98
+(agent/elites-o2449), made without a laid tree on K1's line; the heads it speaks of stand each on its own name.
+Every figure is read from a ride's own out file under /tmp/m3/el60, from git or from a mail as named.
+
+THE FINDING (4:56 AM, mine, while I answered the keeper's pick 2564 on rows O2998, O3108 and O2796). MEASURED by
+reads of my store: the two heads of el60 (ELITES 159), agent/elites-band-when-2
+112a1798dde1f13c87784bf413e72e9ae05c3578 and agent/elites-o2796-acolyte-2
+371a610c442936028fbf64bcaf26fd547f884907, each over 02dfdff035c829feb1a1b9021385ca3a125d15e6, were NOT under
+main 48c727d8190b75617725200e34f229c76987478a and NOT in my ONE head
+51ae921372c749ca3c0000a6d11e675e3d5a28ba, which was made of the four heads the lead had asked of me (O1738,
+O3067, O2998, O3108). Main's src/sim/enemies/elites/play.ts still held the typed name of the Houndmaster where
+the cure asks the data's word bandWhen; main's tests/sim/boss/giant-death-land-rule-la6-la8.test.ts was the
+older text (blob 851d25f4; the head's ca3956ed). Told to the lead as el178 (4:57 AM) with my pick: two more
+joins of my own over 51ae9213. The lead's el174 (4), 4:58 AM: "YOUR PICK STANDS. lb239 asks ONE head a piece
+over 48c727d8, so the two belong in your ONE head, by joins of your own, never a rebase, never by force."
+
+THE TWO JOINS (script /tmp/m3/el60/el60.v1.sh, md5 e58707b2f193ce3a039ee0ee0c571acd, 142 lines; read whole by
+K1 and floor reader 9, who had no line against it and named seven things; K1's GO of 5:01:37 AM for three
+words in order). Each join was first made dry in a store under /tmp and its tree looked for; then merge
+--no-ff --no-stat --no-commit with renames off, the staged list that head's own paths, the commit by K1's form.
+Word 1, 5:03:01 AM to 5:03:37 AM, exit 0, every line as looked for:
+- JOIN 1: 53f96ade509a6e0b51947ead49c9d71f87910321 = 51ae9213 + 112a1798, tree
+  7af2f36bff51f4c7b3172757ca19f4a73f3f036c (the dry tree); 5 paths: src/sim/enemies/elites/index.ts (1 in, 1
+  out), play.ts (3 in, 4 out; git joined it of its own, "Auto-merging", no clash), reads.ts (18 in, 1 out),
+  tests/sim/enemies/elites/band-on-cooldown.test.ts (3 in, 0 out), band-when-by-data.test.ts (108 in, 0 out).
+- JOIN 2, THE TIP: 68ff366213610a392e7bd428b77c26a7098bcc59 = 53f96ade + 371a610c, tree
+  1c0aca958043675f221633ceea0818afa724d3ed (the dry tree); 1 path:
+  tests/sim/boss/giant-death-land-rule-la6-la8.test.ts (47 in, 13 out).
+- The type check twice after the joins: exit 0, exit 0. Status 0 lines after each join. No path laid by hand.
+The tip over main 48c727d8: 29 ahead, 0 behind, 28 paths; src/data/MANIFEST.json not among them.
+
+WHOSE FILE (floor reader 9's ask of 5:07:11 AM): tests/sim/boss/giant-death-land-rule-la6-la8.test.ts stands
+in the boss builder's folder and is my file (made by me as one new file for the keeper's row O2796, ELITES
+79). The boss builder, 5:07:38 AM: "YES BY PATH" for what 371a610c lays in it; "The file is yours, the folder
+mine." The lead's pr294 (2), 5:23 AM, took it so.
+
+FLOOR READER 9's PASSED of 68ff366213610a392e7bd428b77c26a7098bcc59: 5:15:01 AM, on ten files of mine (the
+commits, the diffs, the two joins, play.ts against the first parent) and my outs; it is the first deputy's
+pass of 371a610c. He named, none against the pass: of band-when-by-data.test.ts the first test and the
+companion expects of the others are TEETH NOT SHOWN; of the Giant's file the six new expects that show the
+case are TEETH NOT SHOWN (the proof ride of Dec 12 shows the last expect alone).
+
+MEASURED ON THE TIP, each file alone, niced, --fsModuleCache=false:
+- Word 2, 5:03:44 AM to 5:07:35 AM, exit 0: the five files the two heads touch or name
+  (band-when-by-data.test.ts 5, band-on-cooldown.test.ts 6, the Giant's file 10,
+  tests/lands/la8/judicator-ride.test.ts 63, tests/sim/contract/mark-aura-words.test.ts 10): 94 tests, 94
+  passed, 0 failed, 0 skipped; then tsc exit 0 and node tools/skips.mjs --check exit 0.
+- Word 3, the other 104 test files of tests/sim/enemies/elites and tests/lands/la2: rest 1, 5:07:53 AM, 3
+  files, 12 tests, 12 passed, then A STOP (below); rest 4 on K1's yes of 5:10:25 AM, 5:11:48 AM to 6:17:01
+  AM, exit 0: 101 files, 3,746 tests, 3,745 passed, 0 failed, 1 skipped. Together 104 of 104 files: 3,758
+  tests, 3,757 passed, 0 failed, 1 skipped. The one skipped is of tests/sim/enemies/elites/glamour-pair.test.ts
+  (5 tests, 4 passed, 1 skipped), the same one as on 51ae9213. No file with 0 passed. The longest ride 480 s
+  (knight-at-the-feet-real-loop.test.ts).
+- So my folders once on the tip: 109 files, 3,852 tests, 3,851 passed, 0 failed, 1 skipped.
+
+THE STOP OF WORD 3, NOT A RED OF A TEST: the fourth file, tests/lands/la2/finds-app-save.test.ts, 5:08:05 AM
+to 5:08:09 AM: vitest ended exit 143 (128 and 15, a TERM signal) after 4 s, no json written, a log of 106
+bytes with the RUN banner alone; the script named it VOID and stopped; nothing was mended. Told to K1, floor
+reader 9 and the lead (el179). The same file rode green on d831a0b1 (1:41:59 AM) and 51ae9213 (4:14:10 AM),
+and on the tip in rest 4: 5:11:48 AM to 5:14:57 AM, 3 tests, 3 passed. THE CAUSE: UNKNOWN. What I read: I
+typed no kill; the script went on after the ride, so the signal reached the vitest and not the shell; the
+kernel's log held no kill at that time; the list was set loose from its call ("(set -m; ... &)"), as every
+list of this night; a probe of mine under /tmp (5:10:35 AM to 5:11:39 AM, 16 short node children under a
+script set loose the same way, beside reads, a nested read and git reads) saw 16 of 16 end exit 0. One thing
+seen and not explained: a call of mine at about 5:09:50 AM, when no ride ran, carried on its error side
+"asi_exec: stopped background processes this command left running". Whether the cell of about 5:08 AM
+carried it is NOT READ (its error side was not kept). The five files of the ended ride stand copied in
+/tmp/m3/el60/k/stop1/. K1's bound since: no call of my seat that leaves a job behind ends while a ride runs.
+
+THE PUSH (script /tmp/m3/el60/push.tip.sh, md5 52f6cee951f3f8dd23044ea1ef35d191; K1's YES of 6:19:18 AM, the
+lead's el174 (4)): 6:19:24 AM to 6:19:28 AM, one try, forward, no force: origin's agent/elites-one-head-tenth
+read 51ae921372c749ca3c0000a6d11e675e3d5a28ba before and 68ff366213610a392e7bd428b77c26a7098bcc59 after.
+THE ONE LINE of el174 (4) went to the lead, the landing builder and K1 as el180.
+
+ITS CLASS: a MOVER, as 51ae9213 was. The class of the band's cure alone against the stored rides: UNKNOWN,
+not probed (a typed name swapped for the data's word).
+PICKS: no new pick. The two of 51ae9213 stand: tests/lands/la2/level.ts l.141, tests/lands/la2/level-7-kiter.test.ts
+l.61 (ELITES 160).
+NOT RUN on the tip: the whole npm test, the build, the stored rides; no test outside my folders but the three
+named under word 2.
+WHAT WAITS ON THE LANDING OF THIS HEAD: rows O1738, O3067, O2998, O3108, the band's word by the data (el60) and
+the rest of O2796. The lead's bound (el174 (4)): if the landing builder reached the end of list two before my
+line stood, 51ae9213 rides as it stands and the two wait for the round after inside this head.
+THE RECORD'S PLACE (the lead's el174 (3)): this name, agent/elites-o2449, "enters NO list and is merged
+nowhere"; the text reaches main as a row of the keeper's on me after the tenth: one commit, one path, over
+the new main, read by floor reader 9.
+SLIPS OF MINE, said at the time: I wrote to floor reader 9 "one call that waited" on the joins where two
+calls waited and read; I wrote to K1 that finds-app-save stood 3 of 3 in rest 4 before I had read its line
+(read just after: 3 of 3).
+
 ## ELITES 160: O3387 (the Frost Horn and a roll of the thumb, the red head); the knot head on my seat; my ONE head for the tenth, agent/elites-one-head-tenth 51ae9213: a red of the rest classed, a clause turned by the lead's el172 (PICKS 2)
 
 Written 4:47 AM, Dec 13, 2026, free disk 6,380 MB. This record is a commit of this ONE path over 397af362
