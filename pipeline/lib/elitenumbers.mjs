@@ -9,7 +9,9 @@
 //                  count in a word (the behaviours owner's reads; pipeline/behaviour-numbers.where.tsv), or,
 //                  where it is neither, a place in an order in a word ("second") or a numeral ("III")
 // A read may open with "Other heading|" to take another card's field (a value the plan states once), and
-// "Other heading|=key" takes the number another card of the same where file holds under that key.
+// "Other heading|=key" takes the number another card of the same where file holds under that key. A read that
+// opens with a field of the row's own card and a slash is a pattern on that card, and a bar in it is the
+// pattern's own ("Field/(?:these words|those words) (\\d+)/"; row O3496).
 // The same reader lays the behaviours' cards (views.behaviourAttacks) from their own where file.
 // Every key must read one number, or the build stops and names the card, the key and the read; no number is
 // typed and none is fallen back to. The provenance names the plan file, the line of the field and the read.
@@ -62,7 +64,9 @@ export function readEliteNumbers(enemyCards, enemyProv, cardMeasures, file, clas
     cardAt(heading, rowAt);
     if (!cards[heading]) { cards[heading] = { heading, file, numbers: {}, strikeClass: classOf(heading) }; provenance[heading] = { file, line: enemyProv.cards[cardAt(heading, rowAt)].line, names: {} }; order.push(heading); }
     if (Object.hasOwn(cards[heading].numbers, key)) throw new EliteNumberError(`${rowAt}: ${heading} has the key ${key} twice`);
-    const bar = read.indexOf('|');
+    // A bar inside a pattern is the pattern's own (row O3496): where the read opens with a field of the row's own card and a slash, none of its bars names another card.
+    const slash = read.indexOf('/'), ownPattern = slash > 0 && Object.hasOwn(enemyCards.cards[cardAt(heading, rowAt)].fields, read.slice(0, slash));
+    const bar = ownPattern ? -1 : read.indexOf('|');
     const from = bar < 0 ? heading : read.slice(0, bar), rest = bar < 0 ? read : read.slice(bar + 1);
     const i = cardAt(from, rowAt), card = enemyCards.cards[i];
     if (rest.startsWith('=')) {

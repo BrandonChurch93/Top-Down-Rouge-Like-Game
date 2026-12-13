@@ -7610,8 +7610,8 @@
   },
   "cueNumbers": {
     "counts": {
-      "cues": 20,
-      "numbers": 21
+      "cues": 22,
+      "numbers": 23
     },
     "cues": {
       "B007": {
@@ -7929,6 +7929,31 @@
           }
         }
       },
+      "B429": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 741,
+        "names": {
+          "entryKey": {
+            "byBody": {
+              "enemy_la1_giant_gargoyle_hound": 1683,
+              "enemy_la6_ember_wyrm": 1697
+            },
+            "field": "entry_map_by_body",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\b(?:chain_clatter|clinking collar chains) at entry key (\\d+)/",
+            "line": 1683,
+            "lines": [
+              1683,
+              1697
+            ],
+            "read": "entry_map_by_body/\\b(?:chain_clatter|clinking collar chains) at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 23
+            }
+          }
+        }
+      },
       "B430": {
         "file": "game-plan/sound/cues.tsv",
         "line": 742,
@@ -7946,6 +7971,31 @@
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
               "line": 22
+            }
+          }
+        }
+      },
+      "B447": {
+        "file": "game-plan/sound/cues.tsv",
+        "line": 759,
+        "names": {
+          "entryKey": {
+            "byBody": {
+              "enemy_la3_drowned_bell_captain": 1655,
+              "enemy_la3_drowned_colossus": 1707
+            },
+            "field": "entry_map_by_body",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\b(?:stone wade|boot suction) at entry key (\\d+)/",
+            "line": 1655,
+            "lines": [
+              1655,
+              1707
+            ],
+            "read": "entry_map_by_body/\\b(?:stone wade|boot suction) at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 24
             }
           }
         }
@@ -7986,7 +8036,7 @@
       }
     },
     "file": "game-plan/sound/cues.tsv",
-    "how": "the cues of the where file: each key by its read, the plan's words of one column of the cue's row as a pattern with one group (figures, a count in a word, a place in an order in a word); the field entry_map is no column of the row: it is the lines of game-plan/sound/coverage.tsv that give a sound an entry key",
+    "how": "the cues of the where file: each key by its read, the plan's words of one column of the cue's row as a pattern with one group (figures, a count in a word, a place in an order in a word); the field entry_map is no column of the row: it is the lines of game-plan/sound/coverage.tsv that give a sound an entry key; the field entry_map_by_body is the same lines read by body: where the plan gives a sound another key on another body's line the cue holds no one number under the key, and byBody holds each body's under the body's id",
     "line": 319,
     "where": "pipeline/cue-numbers.where.tsv"
   },
@@ -19429,6 +19479,12 @@
         "how": "the plan's words \"never under <n> px, written as a width in L\" (pipeline/views.where.tsv line 110)",
         "line": 144,
         "words": "never under 2 px, written as a width in L"
+      },
+      "gamepad_outer_saturation": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "the plan's words \"(outer saturation `<n>`) on both sticks\" (pipeline/views.where.tsv line 163)",
+        "line": 281,
+        "words": "(outer saturation `0.92`) on both sticks"
       },
       "giant_cut_in_from_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
