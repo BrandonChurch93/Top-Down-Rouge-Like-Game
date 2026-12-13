@@ -2003,6 +2003,10 @@ function holdInRing(state: State, ctx: Ctx): boolean {
   const dx = r.pos.x - ring.x;
   const dy = r.pos.y - ring.y;
   const out = Math.sqrt(dx * dx + dy * dy);
+  // PICK (ENEMIES-bosses.md l.84 and BALANCE-feel.md l.191 give the wall its place and not the side a centre
+  // exactly on it falls on): he is inside. Nothing is put back, no bump is told and his speed is left whole on
+  // that step; the next step past the wall is held. The sweep of this builder's record found no test that
+  // holds the side. To undo: `<` here.
   if (out <= most || out === 0) return false;
   const nx = dx / out;
   const ny = dy / out;

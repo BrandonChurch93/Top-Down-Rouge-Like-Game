@@ -625,6 +625,10 @@ function clearBand(state: State, ctx: Ctx): void {
   /** Whether a circle at a place reaches between the band's two reaches. */
   const inBand = (pos: Vec, radius: number): boolean => {
     const d = Math.sqrt(distSq(pos, ring));
+    // PICK (BALANCE-feel.md l.132 gives the band a width and not the side its two exact reaches fall on): a
+    // circle that only touches the rim from inside, or the outer reach from outside, is not in the band, and a
+    // centre exactly on either is not. No ride lands on an exact reach but by a bed built to; the sweep of
+    // this builder's record found no test that holds the side. To undo: `>=` and `<=` here.
     return d + radius > ring.r && d - radius < outer;
   };
   /** The nearest free place inside the ring for a thing at a place: on its own line to the middle. */
@@ -835,6 +839,9 @@ function flyToward(pos: Vec, to: Vec, step: number, touch: number): boolean {
   const dx = to.x - pos.x;
   const dy = to.y - pos.y;
   const d = hypot(dx, dy);
+  // PICK (BALANCE-feel.md l.193 gives the touch a length, pickup_collect_radius_L, and not the side the exact
+  // length falls on): a thing at exactly the touch and one step from him arrives. The sweep of this builder's
+  // record found no test that holds the side. To undo: `<` here.
   if (d <= touch + step) return true;
   pos.x += (dx / d) * step;
   pos.y += (dy / d) * step;
@@ -1072,6 +1079,9 @@ export const field: BuiltField = {
     // it is shown (heldChest).
     const held = heldChest(state, ctx);
     for (const c of f.chests) {
+      // PICK (BALANCE-feel.md l.193, the same length, and not the side the exact length falls on): a chest at
+      // exactly his touch is touched. The sweep of this builder's record found no test that holds the side. To
+      // undo: `>=` here.
       if (c.opened || c.touched || distSq(c.pos, at) > touchSq) continue;
       if (c.id === held) continue;
       c.touched = true;
@@ -1085,6 +1095,9 @@ export const field: BuiltField = {
       for (let i = f.props.length - 1; i >= 0; i--) {
         const p = f.props[i]!;
         const r = body + p.radius;
+        // PICK (the pick above names the two circles and not the side of their exact touch): a prop whose
+        // circle meets his at one point breaks. The sweep of this builder's record found no test that holds
+        // the side. To undo: `<` here.
         if (distSq(p.pos, at) <= r * r) breakProp(state, ctx, i);
       }
     }
