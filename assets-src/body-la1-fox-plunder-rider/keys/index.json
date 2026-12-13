@@ -1558,6 +1558,266 @@
    "layer": "whole",
    "overLine": 1,
    "laidOver": "death-3"
+  },
+  "ring-1": {
+   "dustTakenOut": 0,
+   "loose": 0,
+   "coins": [],
+   "sheet": "original/t1_fall.png",
+   "sheetSha256": "525414a0ddb1b6b9c0eb755655332c53b18b6144c3d21f109398f69ea671181c",
+   "sheetBox": [
+    1324,
+    207,
+    1725,
+    620
+   ],
+   "factor": 1.3818,
+   "box": [
+    653,
+    481,
+    34,
+    38
+   ],
+   "layer": "coin",
+   "cutFrom": "death-3",
+   "anchor": [
+    669.8,
+    500.0
+   ]
+  },
+  "ring-2": {
+   "dustTakenOut": 0,
+   "loose": 0,
+   "coins": [],
+   "sheet": "original/t1_fall.png",
+   "sheetSha256": "525414a0ddb1b6b9c0eb755655332c53b18b6144c3d21f109398f69ea671181c",
+   "sheetBox": [
+    1324,
+    207,
+    1725,
+    620
+   ],
+   "factor": 1.3818,
+   "box": [
+    569,
+    553,
+    35,
+    37
+   ],
+   "layer": "coin",
+   "cutFrom": "death-3",
+   "anchor": [
+    585.1,
+    571.4
+   ]
+  },
+  "ring-3": {
+   "dustTakenOut": 0,
+   "loose": 0,
+   "coins": [],
+   "sheet": "original/t1_fall.png",
+   "sheetSha256": "525414a0ddb1b6b9c0eb755655332c53b18b6144c3d21f109398f69ea671181c",
+   "sheetBox": [
+    1324,
+    207,
+    1725,
+    620
+   ],
+   "factor": 1.3818,
+   "box": [
+    608,
+    521,
+    33,
+    35
+   ],
+   "layer": "coin",
+   "cutFrom": "death-3",
+   "anchor": [
+    624.8,
+    538.3
+   ]
+  },
+  "ring-4": {
+   "dustTakenOut": 0,
+   "loose": 0,
+   "coins": [],
+   "sheet": "original/t1_fall.png",
+   "sheetSha256": "525414a0ddb1b6b9c0eb755655332c53b18b6144c3d21f109398f69ea671181c",
+   "sheetBox": [
+    1324,
+    207,
+    1725,
+    620
+   ],
+   "factor": 1.3818,
+   "box": [
+    610,
+    454,
+    32,
+    35
+   ],
+   "layer": "coin",
+   "cutFrom": "death-3",
+   "anchor": [
+    625.9,
+    471.7
+   ]
+  },
+  "ring-5": {
+   "dustTakenOut": 0,
+   "loose": 0,
+   "coins": [],
+   "sheet": "original/t1_fall.png",
+   "sheetSha256": "525414a0ddb1b6b9c0eb755655332c53b18b6144c3d21f109398f69ea671181c",
+   "sheetBox": [
+    1324,
+    207,
+    1725,
+    620
+   ],
+   "factor": 1.3818,
+   "box": [
+    668,
+    423,
+    34,
+    36
+   ],
+   "layer": "coin",
+   "cutFrom": "death-3",
+   "anchor": [
+    683.7,
+    440.2
+   ]
+  },
+  "ring-6": {
+   "dustTakenOut": 0,
+   "loose": 0,
+   "coins": [],
+   "sheet": "original/t1_fall.png",
+   "sheetSha256": "525414a0ddb1b6b9c0eb755655332c53b18b6144c3d21f109398f69ea671181c",
+   "sheetBox": [
+    1324,
+    207,
+    1725,
+    620
+   ],
+   "factor": 1.3818,
+   "box": [
+    504,
+    516,
+    30,
+    35
+   ],
+   "layer": "coin",
+   "cutFrom": "death-3",
+   "anchor": [
+    518.8,
+    533.1
+   ]
+  },
+  "ring-7": {
+   "dustTakenOut": 0,
+   "loose": 0,
+   "coins": [],
+   "sheet": "original/t1_fall.png",
+   "sheetSha256": "525414a0ddb1b6b9c0eb755655332c53b18b6144c3d21f109398f69ea671181c",
+   "sheetBox": [
+    1324,
+    207,
+    1725,
+    620
+   ],
+   "factor": 1.3818,
+   "box": [
+    706,
+    458,
+    31,
+    33
+   ],
+   "layer": "coin",
+   "cutFrom": "death-3",
+   "anchor": [
+    721.7,
+    474.8
+   ]
+  },
+  "ring-8": {
+   "dustTakenOut": 0,
+   "loose": 0,
+   "coins": [],
+   "sheet": "original/t1_fall.png",
+   "sheetSha256": "525414a0ddb1b6b9c0eb755655332c53b18b6144c3d21f109398f69ea671181c",
+   "sheetBox": [
+    1324,
+    207,
+    1725,
+    620
+   ],
+   "factor": 1.3818,
+   "box": [
+    465,
+    487,
+    32,
+    32
+   ],
+   "layer": "coin",
+   "cutFrom": "death-3",
+   "anchor": [
+    479.5,
+    502.8
+   ]
+  },
+  "ring-9": {
+   "dustTakenOut": 0,
+   "loose": 0,
+   "coins": [],
+   "sheet": "original/t1_fall.png",
+   "sheetSha256": "525414a0ddb1b6b9c0eb755655332c53b18b6144c3d21f109398f69ea671181c",
+   "sheetBox": [
+    1324,
+    207,
+    1725,
+    620
+   ],
+   "factor": 1.3818,
+   "box": [
+    582,
+    435,
+    29,
+    31
+   ],
+   "layer": "coin",
+   "cutFrom": "death-3",
+   "anchor": [
+    596.2,
+    450.6
+   ]
+  },
+  "ring-10": {
+   "dustTakenOut": 0,
+   "loose": 0,
+   "coins": [],
+   "sheet": "original/t1_fall.png",
+   "sheetSha256": "525414a0ddb1b6b9c0eb755655332c53b18b6144c3d21f109398f69ea671181c",
+   "sheetBox": [
+    1324,
+    207,
+    1725,
+    620
+   ],
+   "factor": 1.3818,
+   "box": [
+    489,
+    454,
+    26,
+    25
+   ],
+   "layer": "coin",
+   "cutFrom": "death-3",
+   "anchor": [
+    501.7,
+    465.8
+   ]
   }
  },
  "beside": {
@@ -1753,6 +2013,21 @@
    "death-3"
   ],
   "side": "behind: the keys face right and every coin hangs to the left of the part's anchor (x below 0), behind the chest; mirrored, they go with the fox's layer",
-  "how": "Made by cut-keys.py from keys.json (layers.coins). `set`: the clip of ONE key that holds the coin; `frame`, `edge`: that key's frame of part.json and its edge, a layer cut on the body's canvas and hung by `anchor` (canvas px: the middle of the coin's paint where it hung in `cutFrom`), as the Brigand Quarrelmaster's crossbow is. Each key's `coins` lists where its coins hung as painted: the coin's middle in canvas px from the part's anchor, x to the right, y down the screen; a key with an empty list hangs none. `keptPainted`: the keys that keep their painted spray (`paintedSpray` on the key); nothing is hung over them."
+  "how": "Made by cut-keys.py from keys.json (layers.coins). `set`: the clip of ONE key that holds the coin; `frame`, `edge`: that key's frame of part.json and its edge, a layer cut on the body's canvas and hung by `anchor` (canvas px: the middle of the coin's paint where it hung in `cutFrom`), as the Brigand Quarrelmaster's crossbow is. Each key's `coins` lists where its coins hung as painted: the coin's middle in canvas px from the part's anchor, x to the right, y down the screen; a key with an empty list hangs none. `keptPainted`: the keys that keep their painted spray (`paintedSpray` on the key); nothing is hung over them.",
+  "ring": [
+   "ring-1",
+   "ring-2",
+   "ring-3",
+   "ring-4",
+   "ring-5",
+   "ring-6",
+   "ring-7",
+   "ring-8",
+   "ring-9",
+   "ring-10"
+  ],
+  "ringSet": "ring",
+  "ringCutFrom": "death-3",
+  "ringHow": "Made by ring.py from keys.json (layers.coins.ring), after cut-keys.py. `ring`: the keys of the ring's coins, the largest first, each a frame of part.json with its edge (`edge-<key>`), a layer cut on the body's canvas where the coin lies in `ringCutFrom` at its painted size, and hung by its own `anchor` (canvas px: the middle of the coin's solid paint), as `frame` is. `ringSet`: their set in part.json. `ringCutFrom` keeps its paint whole. A WORKING look (the lead's gp241 of Dec 12, 2026): the pictures come into a pack only with the sheets' builder's pack."
  }
 }

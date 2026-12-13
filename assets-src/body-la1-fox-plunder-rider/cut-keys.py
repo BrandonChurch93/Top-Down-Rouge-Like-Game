@@ -313,6 +313,14 @@ def measure_more(spec, takes, more, fr):
     return out
 
 
+# PICK (the mapper's row O1784; the knight's painter's, Dec 9, 2026, said again Dec 12): THE FLINCH IS LEFT AS BAKED. The
+# three keys of the flinch are baked keys of the function below (keys.json, layers.baked.sheets), the Fox whole in one
+# key, so in his full gallop the baked key throws the boar up on its hind legs (the giants' painter's frame 138, which
+# he faults not). The plan's line: game-plan/boss-cards/LA1-borderland-keep.md l.164, `Flinch: 1, the fox ducks; 2, the
+# boar squeals; 3, a coin spurt`. Not cured, because the cure is a take (the flinch as keys of the rider's layer over the
+# galloping boar), the Fox stands at the lead's `no 25th`, and it would lose the boar's own squeal. TO UNDO: on the
+# lead's word for a take, the flinch's keys go out of layers.baked.sheets and into the rider's layer (layers.over), cut
+# as the riding clip is.
 def baked(spec, index, write):
     """THE BAKED CLIPS (the lead, Dec 5, 2026, 4:27 AM MT: `every other clip one baked key`): the Fox whole, boar, rider and
     chest in one key (keys.json, `layers.baked`). Each sheet is an edit of passed-in/whole-five.png (whole-five.py: the

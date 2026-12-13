@@ -102,6 +102,13 @@ def paint(path):
     return int(xs.max() + 1 - xs.min()), int(ys.max() + 1 - ys.min())
 
 
+# PICK (the mapper's row O1626; the knight's painter's, Dec 9, 2026): THE PALE BANDS ARE LEFT. The tougher Crossbowman's
+# bone-white bands at the knees and the boot cuffs read as stripes at the game's size (one thing reads as another).
+# The function below does not paint them down: the approved figure wears them (passed-in/EN7-4-cut.png: the same
+# bone-white fringe at the knees and the boot cuffs as at the cloak's edge and the tunic's hem), and RECIPE.md l.53 says
+# why the third round asked `the trim as broad and as bright` (18 of 23 keys fell under the plan's first gate with less
+# of it). The plan's line: game-plan/BALANCE-feel.md l.220, `Enemy body edge and contact shadow`. TO UNDO: on Brandon's
+# look, the bands painted down to the cloth's trim tone by this script, on ONE sheet first.
 def main():
     own = json.load(open(os.path.join(HERE, 'own.json')))
     reg = json.load(open(os.path.join(REG, 'keys.json')))

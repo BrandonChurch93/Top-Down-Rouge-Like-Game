@@ -292,6 +292,96 @@
       "from": "original/t1_fall.png"
     },
     {
+      "name": "ring-1",
+      "file": "keys/ring-1.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        669.8,
+        500.0
+      ]
+    },
+    {
+      "name": "ring-2",
+      "file": "keys/ring-2.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        585.1,
+        571.4
+      ]
+    },
+    {
+      "name": "ring-3",
+      "file": "keys/ring-3.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        624.8,
+        538.3
+      ]
+    },
+    {
+      "name": "ring-4",
+      "file": "keys/ring-4.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        625.9,
+        471.7
+      ]
+    },
+    {
+      "name": "ring-5",
+      "file": "keys/ring-5.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        683.7,
+        440.2
+      ]
+    },
+    {
+      "name": "ring-6",
+      "file": "keys/ring-6.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        518.8,
+        533.1
+      ]
+    },
+    {
+      "name": "ring-7",
+      "file": "keys/ring-7.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        721.7,
+        474.8
+      ]
+    },
+    {
+      "name": "ring-8",
+      "file": "keys/ring-8.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        479.5,
+        502.8
+      ]
+    },
+    {
+      "name": "ring-9",
+      "file": "keys/ring-9.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        596.2,
+        450.6
+      ]
+    },
+    {
+      "name": "ring-10",
+      "file": "keys/ring-10.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        501.7,
+        465.8
+      ]
+    },
+    {
       "name": "edge-rider-rest-1",
       "file": "edge/rider-rest-1.png",
       "from": "original/t1_rider.png"
@@ -569,6 +659,96 @@
       "name": "edge-death-4",
       "file": "edge/death-4.png",
       "from": "original/t1_fall.png"
+    },
+    {
+      "name": "edge-ring-1",
+      "file": "edge/ring-1.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        669.8,
+        500.0
+      ]
+    },
+    {
+      "name": "edge-ring-2",
+      "file": "edge/ring-2.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        585.1,
+        571.4
+      ]
+    },
+    {
+      "name": "edge-ring-3",
+      "file": "edge/ring-3.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        624.8,
+        538.3
+      ]
+    },
+    {
+      "name": "edge-ring-4",
+      "file": "edge/ring-4.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        625.9,
+        471.7
+      ]
+    },
+    {
+      "name": "edge-ring-5",
+      "file": "edge/ring-5.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        683.7,
+        440.2
+      ]
+    },
+    {
+      "name": "edge-ring-6",
+      "file": "edge/ring-6.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        518.8,
+        533.1
+      ]
+    },
+    {
+      "name": "edge-ring-7",
+      "file": "edge/ring-7.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        721.7,
+        474.8
+      ]
+    },
+    {
+      "name": "edge-ring-8",
+      "file": "edge/ring-8.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        479.5,
+        502.8
+      ]
+    },
+    {
+      "name": "edge-ring-9",
+      "file": "edge/ring-9.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        596.2,
+        450.6
+      ]
+    },
+    {
+      "name": "edge-ring-10",
+      "file": "edge/ring-10.png",
+      "from": "original/t1_fall.png",
+      "anchor": [
+        501.7,
+        465.8
+      ]
     }
   ],
   "looks": [
@@ -669,6 +849,18 @@
           "death-2",
           "death-3",
           "death-4"
+        ],
+        "ring": [
+          "ring-1",
+          "ring-2",
+          "ring-3",
+          "ring-4",
+          "ring-5",
+          "ring-6",
+          "ring-7",
+          "ring-8",
+          "ring-9",
+          "ring-10"
         ]
       }
     }
