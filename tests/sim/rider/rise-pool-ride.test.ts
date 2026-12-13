@@ -86,6 +86,12 @@
 //  (12) the witness of (11), of the two views TOGETHER: at one of them at least a pool lands that hit. It
 //       is no clause of the view and is not asked at each: such a pool lives about as long as the safety
 //       (its live window of l.268 beside revive_safety_s), so few outlive it with him in them and a view may meet none.
+//  (18) ROW O3498 of the keeper's list, what the lead's pr266 (3) left of it (the keeper's word of Dec 13,
+//       2026, 2:34 AM MT: "a ride of the rules with a Venom Toad's own pool (src/sim/enemies/skirmisher.ts,
+//       Land 3) at a fall and a rise"): BY NAME. The clauses (8) to (11) tell their pool by what it is not;
+//       this one says whose it is: at each view a pool of those met at (8) carries the name of the Venom
+//       Toad's card (ENEMIES-behaviours.md l.261) and was laid in a level of the land that card names, so
+//       the clauses (9) to (11), which read every pool met, are asked of a Toad's own.
 //
 // THE THIRD MAKING, A POOL THAT STAYS AND LANDS AGAIN (clauses (13) to (17); taken by this builder as the
 // next open clause of the row, Dec 13, 2026). game-plan/ENEMIES-elites.md l.177, the pools a named elite leaves in
@@ -171,6 +177,13 @@ const ANY: Wanted = () => true;
  * what it is not, so that no name of a card is typed here; clause (8) prints the names it met.
  */
 const BODYS: Wanted = (p) => p.once && p.attack !== RULE;
+/**
+ * Row O3498: the Venom Toad's card and its land by the plan's own words (game-plan/ENEMIES-behaviours.md
+ * l.261: "LA3 Venom Toad uses Acid Glob and Puddle"; l.263, the card's heading). The pool carries the card's
+ * name as its attack (src/sim/enemies/skirmisher.ts, ACID and poolsFollow).
+ */
+const TOADS_CARD = 'Acid Glob and Puddle';
+const TOADS_LAND = 'LA3';
 /**
  * A pool that STAYS and lands again (src/sim/contract/types.ts, at 'patch': "one that stays and lands again
  * (Hazard.again)"): the knight of clauses (13) to (17). On these levels it is the pool a named elite leaves in
@@ -557,6 +570,14 @@ describe.each(VIEWS)('O3361: the pool a body leaves, none of the land\'s rule, a
     const names = [...new Set(met().flatMap(({ pools }) => pools.map((p) => p.attack)))];
     expect(met().length, 'no knight fell beside a live pool of a body: the clauses after this one hold nothing').toBeGreaterThan(NONE);
     expect(names, `the pools met: ${names.join(', ')}`).not.toContain(RULE);
+  });
+
+  it('(18) row O3498, by name: a pool of those met at (8) is the Venom Toad\'s own, by its card\'s name in the plan, laid in a level of the land that card names', () => {
+    const names = [...new Set(met().flatMap(({ pools }) => pools.map((p) => p.attack)))];
+    const toads = met().flatMap(({ name, pools }) => pools.filter((p) => p.attack === TOADS_CARD).map((p) => `${name}: ${p.id}`));
+    expect(toads.length, `no pool of a Venom Toad was met at a fall; the pools met: ${names.join(', ')}`).toBeGreaterThan(NONE);
+    // The rides are named by their level's id, which opens with its land's (src/sim/index.ts, levelId).
+    expect(toads.filter((t) => !t.startsWith(`${TOADS_LAND}.`)), shown(toads)).toEqual([]);
   });
 
   it('(9) G2, "existing pools keep their remaining lives": each such pool lies after the call of his answer as it lay, and on every world tick after it before its end unless its own one hit has landed; on none past its end', () => {
