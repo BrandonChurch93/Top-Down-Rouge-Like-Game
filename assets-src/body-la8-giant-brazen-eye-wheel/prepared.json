@@ -920,7 +920,8 @@
    "bytes": 1998093,
    "sha256": "48f7b3f5f679313a3f29405aa5c9a3a05a36411c4c534f5a17f00710763f6f90",
    "kept": false,
-   "why": "figure 4 stands on the right edge of the canvas: 37 solid pixels (alpha over 40) on the last column MEASURED: the tool gave 2137x736 where 16:9 was asked; 4 figures stand apart; 37 solid pixels on a canvas edge."
+   "why": "figure 4 stands on the right edge of the canvas: 37 solid pixels (alpha over 40) on the last column MEASURED: the tool gave 2137x736 where 16:9 was asked; 4 figures stand apart; 37 solid pixels on a canvas edge.",
+   "where": "original/not-kept"
   },
   {
    "file": "t1_cutinrecovery",
@@ -943,7 +944,8 @@
    "bytes": 55935,
    "sha256": "1656c4f84e3d6098b0ada1780fa147ed39207b63944a487790a7b04287432136",
    "kept": false,
-   "why": "the picture came back empty: no figure on it (55,935 B) MEASURED: the tool gave 2172x724 where 16:9 was asked; 0 figures stand apart; no solid pixel on a canvas edge."
+   "why": "the picture came back empty: no figure on it (55,935 B) MEASURED: the tool gave 2172x724 where 16:9 was asked; 0 figures stand apart; no solid pixel on a canvas edge.",
+   "where": "original/not-kept"
   },
   {
    "file": "t2_flinch",
@@ -989,7 +991,8 @@
    "bytes": 1910466,
    "sha256": "4cd690c6dc232e30b8b6090f39c1448515fb040661db79a00237733daf979479",
    "kept": false,
-   "why": "figure 4 stands on the right edge of the canvas: 11 solid pixels (alpha over 40) on the last column MEASURED: the tool gave 2079x756 where 16:9 was asked; 4 figures stand apart; 13 solid pixels on a canvas edge."
+   "why": "figure 4 stands on the right edge of the canvas: 11 solid pixels (alpha over 40) on the last column MEASURED: the tool gave 2079x756 where 16:9 was asked; 4 figures stand apart; 13 solid pixels on a canvas edge.",
+   "where": "original/not-kept"
   },
   {
    "file": "t3_cutinrecovery",

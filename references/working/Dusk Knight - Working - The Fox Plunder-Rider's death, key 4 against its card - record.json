@@ -1,0 +1,118 @@
+{
+ "what": "The record of the working sheet of O2607, written by its script.",
+ "tree": "d1ef8d4d09e7584141ec4dfaa14e166bde7f165a",
+ "sheet": {
+  "file": "Dusk Knight - Working - The Fox Plunder-Rider's death, key 4 against its card, as painted, as laid by the code and a variant of the painted coins, by script, NOT THE BUILD - 2832x3024.jpg",
+  "bytes": 1819996,
+  "sha256": "32295dd2544fe199c44b8bc3f802513adb52f9b77ca01e16098d16389a8e50c8",
+  "coding": "JPEG, quality 92, colour not halved"
+ },
+ "card": {
+  "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+  "line": 165,
+  "text": "- Death: 1, the boar stumbles; 2, the fox tumbles off; 3, the chest bursts open; 4, a short spray and a ring of coins, fading.",
+  "key4": "a short spray and a ring of coins, fading"
+ },
+ "picks": {
+  "what": "The picks of this sheet alone; none is a number of the game.",
+  "big": 4,
+  "fade": 0.5,
+  "marginL": 0.2,
+  "quality": 92,
+  "most": 3000000,
+  "groundFrom": "assets-src/body-la1-fox-plunder-rider/last-key-sheet.json",
+  "pxPerLFrom": "assets-src/body-la1-giant-boar-raider/proof/COINS-la1-fox-plunder-rider.json",
+  "coinPx": [
+   18,
+   44
+  ],
+  "coinHow": "a loose piece of key 3 is a coin where its box is within these px both ways and no longer one way than 1.35 of the other",
+  "ringAtRest": {
+   "sheet": "Fox Plunder-Rider, the loose coins at play, computer, today beside the layer - 3574x1703.jpg",
+   "sha256": "98dad4c2783a578570b2e272ab3493cecf63e4ddcb6a462557485037cc68d280",
+   "box": [
+    908,
+    1010,
+    1570,
+    1668
+   ]
+  },
+  "atPlay": {
+   "sheet": "The Fox Plunder-Rider's FALL, wide window, his Knife Flick cut short",
+   "sha256": "80a8907be57fb0d9b1247d522695c97db62e9ec8bc589bb9405bccfb2d6724c6",
+   "box": [
+    28,
+    1528,
+    2128,
+    2408
+   ],
+   "record": "regular-steps-sheet-fox-fall-wide.json",
+   "steps": [
+    14292,
+    14306
+   ],
+   "stepsHow": "the cells of the cut by their own labels, read by eye; the script holds only that the record of that sheet names each among its close steps"
+  }
+ },
+ "fromFoxTs": {
+  "coins": 8,
+  "sway": 0.25
+ },
+ "measured": {
+  "key4Pieces": 1,
+  "key3Coins": 10,
+  "key3OtherLoose": 6,
+  "oneCoinPx": 27,
+  "key3CoinPx": [
+   25,
+   33
+  ],
+  "pxPerL": 64,
+  "screenPxACanvasPx": 0.2273,
+  "ovalPx": [
+   290.0,
+   93.0
+  ],
+  "seenPxAt100": {
+   "C": 461,
+   "D": 765
+  }
+ },
+ "cut": {
+  "boxOfTheCanvasPx": [
+   197,
+   273,
+   941,
+   1074
+  ],
+  "canvasPx": [
+   1200,
+   1000
+  ],
+  "beyondTheCanvasPx": {
+   "left": 0,
+   "top": 0,
+   "right": 0,
+   "bottom": 74
+  },
+  "paintOnTheRimPx": {
+   "A": 0,
+   "B": 0,
+   "C": 0,
+   "D": 0
+  }
+ },
+ "read": {
+  "ringAtRest": "assets-src/body-la1-giant-boar-raider/proof/Dusk Knight - Work In Progress - Fox Plunder-Rider, the loose coins at play, computer, today beside the layer - 3574x1703.jpg",
+  "atPlay": "assets-src/body-la1-giant-boar-raider/proof/Dusk Knight - Work In Progress - The Fox Plunder-Rider's FALL, wide window, his Knife Flick cut short and his fall at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2178x2901.jpg",
+  "atPlayRecord": "assets-src/body-la1-giant-boar-raider/proof/regular-steps-sheet-fox-fall-wide.json",
+  "atPlaySeed": "20261203",
+  "atPlayEvery": 2
+ },
+ "stated": [
+  "The cut of the sheet at play holds the cells of steps 14292 to 14306: by the labels of the cells, read by eye.",
+  "The knight stands on the wreck in those cells: by eye.",
+  "A frame of the pack is taken to be the paint box of its committed picture (the wreck's width, its middle and the coin's width are measured so); the oval's middle is on the anchor's height, as fox.ts lays it on the body's place.",
+  "A to D are not drawn by the game; whether C lies as the game lays it is judged by eye against the game's own pixels of the ring at rest on this sheet."
+ ]
+}

@@ -783,7 +783,8 @@
    "bytes": 1829683,
    "sha256": "7a99c9c8136cd1da4bf1552301c42596c06b90a59da5023cc9e019a0a86d9793",
    "kept": false,
-   "why": "NOT KEPT. STATED, my eye, the sheet seen whole at about half of its size: the kneeling pose behind the slab with the seam of pale wood at the back of the neck in both keys. FAULT: the blade of the glaive of figure 3 touches the right edge of the picture (my own count on the file: 21 pixels of the last column, rows 686 to 706). MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; 21 solid pixels on a canvas edge."
+   "why": "NOT KEPT. STATED, my eye, the sheet seen whole at about half of its size: the kneeling pose behind the slab with the seam of pale wood at the back of the neck in both keys. FAULT: the blade of the glaive of figure 3 touches the right edge of the picture (my own count on the file: 21 pixels of the last column, rows 686 to 706). MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; 21 solid pixels on a canvas edge.",
+   "where": "original/not-kept"
   },
   {
    "file": "t1_flinch",
@@ -1013,7 +1014,8 @@
    "bytes": 1400073,
    "sha256": "d2a124499b8462b20e971c6673efcc94e8f630ca103d5b64f90816171885e509",
    "kept": false,
-   "why": "NOT KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same kneeling pose, all three figures clear of every edge. FAULT: figure 2, the key of the breath in, shows no seam of pale wood on its back; figure 3 shows it; the seam would come and go between the two keys of one held pose. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+   "why": "NOT KEPT. STATED, my eye, the sheet seen whole at about half of its size: the same kneeling pose, all three figures clear of every edge. FAULT: figure 2, the key of the breath in, shows no seam of pale wood on its back; figure 3 shows it; the seam would come and go between the two keys of one held pose. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge.",
+   "where": "original/not-kept"
   }
  ],
  "keys": [

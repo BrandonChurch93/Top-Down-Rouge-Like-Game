@@ -793,7 +793,8 @@
    "bytes": 1578621,
    "sha256": "e488eca9598790f10b6e4eda695633ca4d4db9a36257fedb7d91869277db3e4f",
    "kept": false,
-   "why": "NOT KEPT: the fingertips of the reaching hand of figure 4 stand on the right edge of the canvas (MEASURED: 9 px of paint on the right column, rows 384 to 392). The three poses are the card's. Take 2 asks the same with the hand whole inside the picture. MEASURED: the tool gave 1959x803 where 16:9 was asked; 4 figures stand apart; 9 solid pixels on a canvas edge."
+   "why": "NOT KEPT: the fingertips of the reaching hand of figure 4 stand on the right edge of the canvas (MEASURED: 9 px of paint on the right column, rows 384 to 392). The three poses are the card's. Take 2 asks the same with the hand whole inside the picture. MEASURED: the tool gave 1959x803 where 16:9 was asked; 4 figures stand apart; 9 solid pixels on a canvas edge.",
+   "where": "original/not-kept"
   },
   {
    "file": "t1_hookrecovery",
