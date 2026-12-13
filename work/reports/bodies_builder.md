@@ -8,6 +8,154 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 2:25 AM MT, ROW O443 AGAIN: THE WOUND-UP GARGOYLE HOUND STANDS ON ITS PAWS AND KEEPS ITS WINGS, WORKING PICTURES (the lead's idle25 of 12:57 AM; one commit over the red test c8b300e9, local, not pushed when this was written)
+
+RED UNTIL THE PACK (the lead's bod235; floor reader 2, 2:15 AM): this head changes three keys of the Hound. public/assets/
+and src/world/sheets/packs.json are the sheets builder's alone and still hold the keys of 11ca9aef. So the game draws
+the new keys only where a tree packs them (my stills ran the pack's own script into out/, nothing committed), and
+tests/world/bodies/outline-judge.test.ts, tests/world/sheets/passed.test.ts and tests/world/sheets/held.test.ts stay
+as they stood: NOT RUN on this head. Nothing here is called finished: a look is a working pick until the look sample
+is approved (the lead's b5, pr247 (3)).
+
+WHY THIS ROW: it bears the mark of the first ten minutes; the Hound is the Pack Flanker of land 1's level 1, the look
+sample's own level; the wind-up is the only warning of a regular's Cut-in (game-plan/ENEMIES-behaviours.md l.130).
+The fault was mine, named in my record of Dec 12, 10:27 PM MT: "the last key lies so flat that it can read as a body
+lying down". A second fault showed on the way (below): the first cure's keys had no wings to see.
+
+THE RED TEST: c8b300e9cb4519be6adc021eb246348ea21dc4da, tests/world/bodies/cut-in-tell.test.ts, the clause "on its
+paws: no wind-up key touches the ground along its length as the dead key does". MEASURED alone on it: 1 failed,
+6 passed; tsc 0. PASSED by floor reader 2 at 1:06:41 AM MT.
+
+PICK 3 (mine, a working pick by the lead's pr247 (1); read by floor reader 2 at 1:06 AM): the mark stands at
+tests/world/bodies/cut-in-tell.test.ts l.82 to l.86 (its two words GROUND_BAND l.24 and SOLID l.26). The plan
+(ENEMIES-behaviours.md l.130, l.132) gives no measure that tells a crouch on the paws from a body lying. The ground
+is the lowest band of a key's paint, as deep as GROUND_BAND of the walk's lowest key; every wind-up key must stand
+nearer the walk's greatest share of it than the dead key's. TO UNDO: the clause and its two words go.
+
+WHAT THE COMMIT HOLDS (the Hound's folder, the test, ASSETS.md, this file; nothing else):
+- keys.json: `original/t12_windup.png` gives windup-1 (its second figure), `original/t17_windup.png` gives windup-2
+  and windup-3 (its second and third). Take 4's sheet is in use no more and lies in original/not-kept/.
+- MADE BY THE MAKERS, none by hand (cut-keys.py, derive.py, bake.py; first on a copy under /tmp, then on the tree,
+  the two equal file for file): keys/, edge/, flash/ and baked/ of windup-1 to windup-3, keys/index.json, part.json,
+  marks.json; original/prompts.json by its maker (29 prompts).
+- tell-proof.py turned (the takes named, the verdict of length and trunk said apart, a line on the wings); the sheet
+  of Dec 12 (2349x3008) out, the new sheet in (below).
+- RECIPE.md: l.13, l.25 to l.28, l.39 (its last sentence), l.41 to l.43, the table of takes (take 4's row and 13
+  new), l.81, l.84 to l.86, and the words of takes 5 to 17 as sent, at the end. ASSETS.md: 15 rows, l.1163 to
+  l.1177 (take 4 dropped from its place and lying in not-kept/, takes 5 to 17).
+
+THE TAKES OF THE CURE: 13 made (takes 5 to 17 of the wind-up), 2 kept (12 and 17). Tool `generate_image`,
+`model: "gpt_image_2_6_flare"` named in each call, background transparent, 16:9; each file's own block says
+gpt-image-2.6-flare (MEASURED); each looked at whole and figure by figure at its full size before the next was
+asked. The take is my leave by ASSETS.md l.13 to l.14 (floor reader 2, 1:10:53 AM). API calls 35 to 47. The sums
+whole: ASSETS.md l.1164 to l.1177; the words: RECIPE.md.
+- Take 5, 1:12 AM, 2034x773, c0c17b77: set aside at 1:13 AM, kept at 1:19 AM for windup-1, cut, and TAKEN BACK at 1:59 AM. Its third and
+  fourth figures lie on the belly.
+- Take 6, 1:14 AM, 2035x773, 8678fd85: NOT KEPT, nearly a copy of take 5, two figures touch.
+- Take 7, 1:16 AM, 2079x756, d598bb5a: NOT KEPT, two figures drawn smaller (507 and 524 long at the keys' scale; the
+  walk's shortest 528): a shrink.
+- Take 8, 1:17 AM, 2128x739, 5c2235ca: kept at 1:19 AM for windup-2 and windup-3, cut, and TAKEN BACK at 1:29 AM:
+  with its fourth figure as the held key the four window clauses of the test were red (below).
+- Take 9, 1:18 AM, 2129x739, 709c9b97: NOT KEPT, every figure taller than take 8's.
+- Take 10, 1:28 AM, 2172x724, e1b69d65: NOT KEPT, two figures drawn smaller (527 and 524 long): a shrink.
+- Take 11, 1:29 AM, 2014x780, f01116b7: kept for windup-2 and windup-3, cut, ridden green, seen in the four windows,
+  and TAKEN BACK at 1:59 AM: its wings were thin dark slivers and read as none at the game's size (the lead's bod233
+  of Dec 12 named that fault).
+- Take 12, 1:49 AM, 2034x773, b789f6ab (passed in beside the two approved pictures: take 11 and take 4): KEPT,
+  windup-1.
+- Take 13, 1:50 AM, 2034x773, 79433b14: NOT KEPT, two figures touch, the last 503 long.
+- Take 14, 1:52 AM, 2172x724, ae1ca0fd: NOT KEPT, its lowest figure 207 tall, too tall for the held key.
+- Take 15, 1:52 AM, 2172x724, 903bd861: NOT KEPT, a figure 522 long and one at the sheet's edge.
+- Take 16, 1:53 AM, 2125x740, e108f11d: NOT KEPT, two figures only, one 497 long: a shrink.
+- Take 17, 1:54 AM, 2172x724, 247269d2 (passed in: take 14 and take 12): KEPT, windup-2 and windup-3.
+THE COUNT: the wind-up 17 takes, the Hound 29 made, 8 sheets in use. THE TRIPWIRE (ASSETS.md l.14): by the strict
+count, which takes a keep that was taken back for none, the longest run without a kept picture is seven (5 to 11).
+The figures "long" and "tall" of a not-kept take are my own looks under S8: STATED, no test holds them.
+
+A RED OF MY OWN KEYS ON THE WAY, 1:25 AM: with take 8's figures cut in the tree the test alone gave 4 failed,
+3 passed (the four window clauses: 7.2 px under the walk's lowest step against the walk's own rise and fall of 9.1
+at the wide window). Told to K1 at 1:25:40 AM before anything else was typed. Nothing of it is in this commit.
+
+MEASURED ON THIS TREE (tests/world/bodies/cut-in-tell.test.ts alone, its own print):
+- the walk's keys 531x294, 568x301, 567x316, 553x272; the wind-up 535x248, 551x227, 534x198 (OLD, 11ca9aef:
+  543x260, 540x207, 540x168).
+- the ground band 14 px; the wind-up keys touch it in 0.14, 0.14, 0.22 of their length (OLD 0.15, 0.26, 0.69); the
+  walk at most 0.14, the dead key 0.71.
+- under the walk's lowest step: 10.0 px at the wide window (the walk's rise and fall 9.1), 12.3 at the iPad (11.2),
+  12.0 at each phone (11.0). OLD at the wide window: 13.8. The tell reads less far than it did: said as a fault.
+- derive.py's own print: 19 pinholes with no pair, 50,952 px of the outer strip left open (RECIPE.md l.39 holds the
+  older figures by their dates: 18 of 19 closed holes, 52,333 px).
+
+THE STILLS, two runs of `src/world/bodies/dev/still.mjs --act` through the pack's script, each alone, exit 0:
+1:34:01 to 1:46:17 AM (take 11's keys; begun by me without asking a bound of time: a slip) and 2:01:00 to 2:13:01 AM
+(these keys; K1's GO of 2:00:45 AM; 721 s, /dev/shm 0 MB at its highest, no browser alive after, free disk 4,263 MB
+before and after). Nothing of out/ is committed.
+
+THE SHEET: `assets-src/body-la1-gargoyle-hound/proof/Dusk Knight - Gargoyle Hound wound up for its Cut-in among the
+walking ones, WORKING PICTURE NOT APPROVED, beside the keys in use, move-4 and EN1-2 at the game size, the four
+windows at 100 percent and wide at 300, seed 20261202 - 2355x3148.jpg` (1,563,211 B, JPEG 92). The first sheet of
+the night (2355x3120, 1,535,707 B, take 11's keys) was never committed and is gone.
+- ITS TREE LINE says c8b300e9 "with 33 uncommitted file(s) of src/ or assets-src/". THE 33, all in this commit
+  (the list as git gave it: scratch st7-before-sheet.txt; the sheet's own count leaves proof/ out): of
+  `assets-src/body-la1-gargoyle-hound/`: baked/, edge/, flash/ and keys/ windup-1.png, windup-2.png, windup-3.png
+  (12); keys.json; keys/index.json; marks.json; part.json; original/prompts.json; tell-proof.py; original/t4_windup.png
+  (gone from there); original/t12_windup.png; original/t17_windup.png; original/not-kept/ t4, t5, t6, t7, t8, t9,
+  t10, t11, t13, t14, t15, t16 _windup.png (12). To make the sheet again from this head: the stills run, then
+  tell-proof.py; its tree line will then name this head and no uncommitted file.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds; RECIPE.md l.84 to l.86): does not match the approved picture:
+  the laid-back wings read as a pale band along the back and not plainly as wings, and the fan is larger than EN1-2's
+  small ragged wings. One thing reads as another: on the wide row the wound-up Hound is low and small beside the
+  horde and can read as a walking Hound that ducks. Pop: from the walk into windup-1 the wings drop within one key;
+  windup-1 (take 12) curls its tail, windup-2 and windup-3 (take 17) hold it straight. On the iPad and sideways rows
+  a walking Hound stands over part of the wound-up one.
+
+RIDDEN ON THE TREE AS COMMITTED, each alone, niced, no module cache, one try a file:
+- 2:20:16 to 2:22:53 AM MT, the row of 12, all exit 0: tests/world/bodies/keys.test.ts 84 passed, 23 skipped;
+  baked.test.ts 33 passed; pinholes.test.ts 7; flash-made.test.ts 9; pale-line.test.ts 6; rim-gaps.test.ts 10;
+  danger.test.ts 7; page-rows.test.ts 4; page-rows-all-tools.test.ts 6; tests/data/assets-rows.test.ts 3;
+  tests/tools/marks.test.ts 65; tests/world/bodies/cut-in-tell.test.ts 7. No file failed. The status of the tree
+  was the same before and after.
+- THEN two words of RECIPE.md's table were set right (the hour take 5 and take 8 were kept: 1:19 AM, where I had
+  typed 1:12 and 1:18), and the three files of the row that read RECIPE.md were ridden again on those bytes,
+  2:23:30 to 2:24:00 AM MT, all exit 0: keys.test.ts 84 passed, 23 skipped; danger.test.ts 7; marks.test.ts 65.
+  The other nine were not ridden again: none of them names RECIPE.md.
+tsc: exit 0, no line, once, alone, 2:24:00 to 2:25:27 AM MT, after the last turn of a .ts file and before this entry was laid.
+NOT RUN, by name: the whole npm test; the build; tests/world/bodies/outline-judge.test.ts,
+tests/world/sheets/passed.test.ts, tests/world/sheets/held.test.ts (they wait on the pack); every other file of
+tests/world/bodies; tests/ui/carry.test.ts; tests/ui/carried-blanks.test.ts; `npm run picks -- --check`.
+
+BOSS-FLASH (not in this commit): tests/world/bodies/boss-flash.test.ts is red on the sheets builder's join
+0f11c6cf6ea441abfb74271e46928ba9feb0d7d5 (its record names a ride main removed). By the lead's bod242a (2) and K1's
+NO to a fetch on my seat (2:16:48 AM) I gave the sheets builder a YES BY PATH: on his clean tree the record made
+anew by its two makers on the ride judged/la1-5-none-seed-20261203-phone-upright.json (my pick of ride, bod242a (3)),
+then the ride's name turned in two lines each of src/world/bodies/dev/boss-flash.mjs and crowd-edge.mjs, ONE commit
+of his that says the words are mine. NOT MEASURED by me: whether that ride carries a boss's thick fight.
+
+OWED FROM THE LAST RECORD, said here:
+- PICK 2 (O1815, tests/world/bodies/tougher.test.ts l.13 to l.22) was PASSED as a working pick by floor reader 2 on
+  Dec 13, 12:50:19 AM MT; my entries of 12:45 and 12:49 AM say "not yet read".
+- The subject of 11ca9aef is 120 letters long (floor reader 2's count): too long, not turned (no amend).
+- 11ca9aef went forward onto agent/world-bodies-o1607 at 12:53 AM MT on K1's word and was read back by him at
+  12:54:10 AM. The tool printed a line of "stopped background processes" on that push: nothing was killed by me.
+
+SLIPS OF MINE, NAMED:
+- To the keeper, 1:03 AM: I called O1995 "open, not begun" without reading my record; corrected at 1:11 AM.
+- To floor reader 2, 1:02 AM: "5 of 12" for the tripwire; take 4 was kept, the count stood at 0.
+- I read the first figure of takes 5 and 6 as wrong ("striding"); EN1-2 itself strides. Take 6's words carry that
+  wrong sentence and stand in prompts.json and RECIPE.md as they were sent.
+- For take 5's call I wrote a scratch file by a python json dump outside an S8 look; at 1:57 AM one python parse of
+  tell-proof.py outside S8.
+- The first stills run was begun without asking its bound of time.
+- The first sheet's verdict said length and trunk both SHORTER where the trunk alone was; mended in tell-proof.py.
+- make7.sh's count of files "outside the part" said 3 where 1 was true (its pattern missed two quoted paths).
+- One call of mine before take 13 threw on my own check of a length: no take was made by it.
+- RECIPE.md's table said take 5 KEPT at 1:12 AM and take 8 at 1:18 AM; by my notes both were kept at 1:19 AM, and
+  take 5 had first been set aside at 1:13 AM. Set right before the commit (above).
+- My three mails of the YES BY PATH say 2:19 AM; the machine's clock read 2:18 AM when they went: a time typed
+  before the clock was read.
+
+DISK: 4253 MB free.
+
 ## Dec 13, 2026, 12:49 AM MT, THE MARK OF ROW O1815 RESTS ON THE TRUE LINES OF THE PLAN (a mend over 1164d821, by floor reader 2's read of 12:46 AM MT; a comment and this entry alone)
 
 WHAT WAS WRONG, MINE: the mark of pick 2 in 1164d821e47e5b88f7264d1433c6be1b9f3e8656 (tests/world/bodies/tougher.test.ts

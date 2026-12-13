@@ -79,7 +79,8 @@ describe('ROW O443: the Gargoyle Hound\'s Cut-in is told by its crouch', () => {
   // (game-plan/ENEMIES-behaviours.md l.132): low, and on its paws, for the wind-up is the only warning of a regular's
   // Cut-in (l.130). A body that lies touches the ground along its length, as the last key of its death does; a body
   // on its paws touches it at the paws alone, as its walk does.
-  // PICK (mine; the plan gives no measure that tells a crouch on the paws from a body lying): the ground is the lowest
+  // PICK (mine; game-plan/ENEMIES-behaviours.md l.130 and l.132 give no measure that tells a crouch on the paws from
+  // a body lying; read by floor reader 2 on Dec 13, 2026, 1:06 AM MT as a working pick): the ground is the lowest
   // band of a key's paint, as deep as GROUND_BAND of the walk's lowest key; a key touches it in the share of its
   // length whose columns hold paint in that band; every wind-up key must stand nearer the walk's greatest share
   // than the dead key's. TO UNDO: this clause and its two words go, and the crouch is held by its height alone.
