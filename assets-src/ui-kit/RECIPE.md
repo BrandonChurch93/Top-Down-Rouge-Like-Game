@@ -2,6 +2,118 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 186, THE ENDING'S PAINTING: FOUR WORKING PICTURES, NOT APPROVED, ONE A FAMILY, ROWS `art.ending.<family>`; SIX TAKES, FOUR KEPT (the keeper's rows O1727 and O1744; the lead's kt100 (1), kt102, kt103, kt105 and kt106, Dec 12, 2026)
+
+WHAT WAS OWED. The carried layouts of the Ending (`src/ui/layouts/campaign_ending/`, four files) hold the painting as a purple stand-in, `PLACEHOLDER backdrop owed: the Ending painting`; the kit held no picture of it. No approved picture holds it: the Round 5 pictures of the screen (UI46, moment 4, one a window) are painted WITH the interface in them. The lead's kt102: "a WORKING picture, ONE take first from the computers Round 5 picture, the same painting with those six taken out and sky, terrace and pool carried on; no new look, no new knight"; "nothing enlarged"; "Laying the Round 5 pictures whole with their painted words: NO". kt103: "EACH WINDOW ITS OWN TAKE, as drawn"; one take of `nano_banana_pro` for the computer to compare. kt105: "TAKE 1 stands, your pick and mine by eye; the larger second take drifts". kt106: "YES to your one more take with the birch held to its Round 5 height ... no third take without my word".
+
+THE SIX THINGS TAKEN OUT of each Round 5 picture: the gold words, the wax seal with its laurels, the gold rule, the arrow button, the CONTINUE plate, the iron edge. The page draws its own lettering, rule and button over the painting (the carried layout).
+
+THE TAKES (`generate_image` through the workspace; every call names its model; one picture passed in, the Round 5 picture of the take's window, a byte copy of the repo's file; the words written to a file before the call; `aspect_ratio` as said; no other word of the call). The tool's files lie untouched under `original/takes/`. MEASURED on each file: px by Pillow, bytes, sha256, and the `caBX` chunk (content credentials): the five of `gpt_image_2_6_flare` name `gpt-image-2.6-flare` and OpenAI in their block, the one of `nano_banana_pro` names Google. All of Dec 12, 2026, Mountain Time.
+
+| take | model | asked | passed in | made | px | bytes | sha256 | kept |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ending_wide_t1.png` | `gpt_image_2_6_flare` | `16:9` | `references/drafts/round-5/clean/Rouge lite Game - Round 5 UI46-1_m4 - Clean - 1672x941.webp` (sha256 `e4566e15443fcb0f64478ddca2c28c2fb371e62db3cad09866527ee5dddfecf9`) | 7:48 PM | 1672 x 941 RGB | 3,091,637 | `bf459c19b04cba9bbf72a9111b88eb4f5b8457c7be8fa4d9a579b6d182b1724d` | KEPT: the computer's working pick (the lead's and mine, by eye) |
+| `ending_ipad_t1.png` | `gpt_image_2_6_flare` | `4:3` | `references/drafts/round-5/clean/Rouge lite Game - Round 5 UI46-2_m4 - Clean - 1448x1086.webp` (sha256 `171c5c11d35b1c2d77581c550a0619db4dd97ce5c14a8ee9f429f4fc86c5a1e3`) | 7:50 PM | 1448 x 1086 RGB | 3,319,598 | `87c47e281b6fabc4c40d10898e8f4ecf929440684488f969284e9d6d35f806de` | KEPT: the iPad's working pick |
+| `ending_tall_t1.png` | `gpt_image_2_6_flare` | `9:16` | `references/drafts/round-5/clean/Rouge lite Game - Round 5 UI46-3_m4 - Clean - 852x1846.webp` (sha256 `88f89e71390eef5ca61737d9e438e302e7e067cb817e6e98cd24636b9faae262`) | 7:50 PM | 852 x 1846 RGB | 3,173,136 | `1c05765a437bb8c2ac6eaf5c20ac828aaa0111f73b09e799e48d51857c913314` | NOT KEPT: the birch is grown up behind where the lettering is laid (a fault of my words, which named birch leaves where the arrow button stood) |
+| `ending_sideways_t1.png` | `gpt_image_2_6_flare` | `16:9` | `references/drafts/round-5/clean/Rouge lite Game - Round 5 UI46-4_m4 - Clean - 1846x852.webp` (sha256 `b9307cfef62e1186a2b4005d443229d3b25f0fdc07a4ee626642fd867c2196a4`) | 7:50 PM | 1846 x 852 RGB | 3,287,973 | `e3fdb9bfb5a25af861ac88d1fe1f12c75a6a6a2c594e64adbd25aa6478fafd70` | KEPT: the sideways phone's working pick |
+| `ending_wide_t2.png` | `nano_banana_pro` | `16:9` | `references/drafts/round-5/clean/Rouge lite Game - Round 5 UI46-1_m4 - Clean - 1672x941.webp` (sha256 `e4566e15443fcb0f64478ddca2c28c2fb371e62db3cad09866527ee5dddfecf9`) | 7:52 PM | 2752 x 1536 RGB | 7,147,080 | `1aca305ff29b2e9f3cd64e1e6e9f9288ed021e969a47ab7900dcec6f29445056` | NOT KEPT: it drifts (the knight turned, another helm, other towers); 2752 x 1536, the larger file, and the lead's kt105: "the larger second take drifts" |
+| `ending_tall_t2.png` | `gpt_image_2_6_flare` | `9:16` | `references/drafts/round-5/clean/Rouge lite Game - Round 5 UI46-3_m4 - Clean - 852x1846.webp` (sha256 `88f89e71390eef5ca61737d9e438e302e7e067cb817e6e98cd24636b9faae262`) | 8:00 PM | 852 x 1846 RGB | 3,027,544 | `340a1d3cb4a2d002c5053dda1ac4752d796c9f7a250776fb0c57e8a70fc581f3` | KEPT: the upright phone's working pick. Its fault: the feet of D, U and S of the page's word still touch the birch's top leaves |
+
+MEASURED: `gpt_image_2_6_flare` returns the px of the picture passed in (1672 x 941, 1448 x 1086, 852 x 1846, 1846 x 852), which are fewer than the windows'. So no take holds its window's px, and the kit ENLARGES NONE: `assets-src/ui-kit/ending/make.py` cuts one box of the window's shape from each kept take at the take's own px (the whole take but for one row of the computer's: 1672 x 940) and writes it as WebP (quality 90, method 6, as the Title's cuts). THE PAGE draws the cut to its window: 1.148 times on the computer (1920 x 1080), 1.414 on the iPad (2048 x 1536), 1.384 on the upright phone (1179 x 2556), 1.385 on the sideways phone (2556 x 1179): each under the bar of a picture owed a larger cut (`OWED_LARGER_AT` of `pipeline/art/ui_kit.trim.mjs`; the lead's kt88: "THE BAR IS ONE AND A HALF TIMES THE CUT"). A KNOWN FAULT, named and not cured: a computer window of 3840 x 2160 draws the computer's cut 2.297 times, over the bar; no judged window is that one; a larger painting is a new painting, ordered by nobody.
+
+| cut | take | px | bytes | sha256 | the page draws it |
+| --- | --- | --- | --- | --- | --- |
+| `ending/art.ending.wide.webp` | `ending_wide_t1.png` | 1672 x 940 | 518,178 | `b019e55b89173f777c8fdcf33583d5a6d3f881432a62542488c0a3e7b8fd5333` | 1.148 times |
+| `ending/art.ending.ipad.webp` | `ending_ipad_t1.png` | 1448 x 1086 | 592,704 | `afc6c6d02a7e7c56bfb4ffa5faa030c34b22f46e082834a4043f173b392b8e4b` | 1.414 times |
+| `ending/art.ending.upright.webp` | `ending_tall_t2.png` | 852 x 1846 | 483,224 | `5f9e7c17f79f8acd5c3745c2b30e838b1ac001c0db7e8d8a8bf607ae5cce8d3a` | 1.384 times |
+| `ending/art.ending.sideways.webp` | `ending_sideways_t1.png` | 1846 x 852 | 550,118 | `be4f5d96faea3dc06944751f0f6b4caafc3d47009caa8ec7b5f358b2c1d073f2` | 1.385 times |
+
+SEEN HOW: each cut drawn by the game's own painter on the Ending's page in its judged window through the kit's trial (`node tests/world/kit/stills.mjs campaign_ending/ending --as "Ending painting=art.ending.<cut>" --trial assets-src/ui-kit/ending/trial.json --windows <window>`, one run a window, each exit 0), and laid beside the Round 5 picture of that window on one sheet, mailed to the lead: `Dusk Knight - Ending, working picture in the four windows beside Round 5, not approved - 3494x2846.jpg` (not committed: a working sheet of the hour). Brandon has not seen it: NOT APPROVED, and nothing here is called finished.
+
+TWO FAULTS NAMED TO THE LEAD WITH THE SHEET. (1) The upright phone: the birch's top leaves under the feet of the page's word (take 2 holds the birch lower than take 1; no third take without the lead's word). (2) THE iPAD, A FAULT OF LAY, NOT OF THE PAINTING: the carried layout lays the word at 120 to 228 pt of 768 (15.6 to 29.7 percent of the height) and the rule at 236 to 256 pt (30.7 to 33.3 percent), where the Round 5 picture holds its lettering at about 13.8 to 19 percent and its rule at about 22.7 percent; the knight's plume begins at 25.0 percent. So the word's foot stands over the plume and the rule crosses the helm. The lead's kt106: "the painting stays as drawn ... a fault of lay, a row for the layouts owner through the keeper, cured by a rule of the composer"; named to the keeper Dec 12, 2026, 8:07 PM.
+
+THE WORDS OF THE CALLS, WHOLE, each written before its call.
+
+`ending_wide_t1.png` (and, the same words, `ending_wide_t2.png`):
+
+> Image 1 is a finished painted game screen in a rich, detailed, hand-painted dark-fantasy heraldic style: a mounted knight in polished steel plate armour with a crimson plume and a torn crimson cloak bearing a gold sunburst, on a bay warhorse with a crimson horse cloth bearing gold sunbursts, holding a red lance with a gold head. He stands on a sunlit pale-marble terrace with gold-veined marble columns and arches on the left, golden-leaved birch trees in carved marble planters, a marble balustrade, and blue pools in the two lower corners. Beyond the balustrade lie a misty river valley, a white marble city on a cliff with waterfalls on the right, distant mountains, and a sunrise whose rays break through pink and gold clouds in a blue dawn sky.
+>
+> Make the same painting again as a clean background plate with every interface element taken out of it.
+>
+> Remove all of these, and only these: the large gold words at the top centre; the red wax seal and the two gold laurel sprigs above the words; the thin gold rule with a small four-pointed star under the words; the dark arrow button in the top left corner; the wide gold button plate with its word at the bottom centre; and the dark riveted iron frame with gold rivets that runs around the whole edge of the picture.
+>
+> Where each of them stood, carry on what lies behind it in the painting: the blue dawn sky and its soft clouds where the words, seal, laurels and rule were; the marble column, arch and golden birch leaves where the arrow button was; the wet marble floor with its inlaid gold circles and the long shadow of the horse where the bottom button was; and at all four edges the same scene carried out to the very edge of the picture, with no border, frame or dark band of any kind.
+>
+> Keep everything else exactly as it is in image 1: the knight, the horse, the cloak, the lance, their pose, their size and their place in the picture; the columns, trees, planters, balustrade, pools, valley, city, mountains, sun, rays and clouds; the same colours, the same warm dawn light, the same brushwork and the same level of detail; the same viewpoint and framing.
+>
+> Add nothing new: no new figure, no animal, no bird, no banner, no text, no letters, no numbers, no symbols, no logo, no frame, no vignette, no watermark, no signature.
+>
+> Shape: a wide 16:9 landscape picture, full bleed, in the same proportions as image 1.
+
+`ending_ipad_t1.png`:
+
+> Image 1 is a finished painted game screen in a rich, detailed, hand-painted dark-fantasy heraldic style: a mounted knight in polished steel plate armour with a crimson plume and a torn crimson cloak bearing a gold sunburst, on a bay warhorse with a crimson horse cloth bearing gold sunbursts, holding a red lance with a gold head. He stands on a sunlit pale-marble terrace with gold-veined marble columns, arches and a flight of marble steps on the left, golden-leaved birch trees in carved marble planters, a marble balustrade with carved posts, and blue pools at the lower left and at the right. Beyond the balustrade lie a misty river valley with wooded hills, distant snowy mountains, and a sunrise whose rays break through pink and gold clouds in a blue dawn sky.
+>
+> Make the same painting again as a clean background plate with every interface element taken out of it.
+>
+> Remove all of these, and only these: the large gold words at the top centre; the red wax seal and the two gold laurel sprigs above the words; the thin gold rule with a small four-pointed star under the words; the dark arrow button in the top left corner; the wide gold button plate with its word at the bottom centre; and the dark riveted iron frame with gold rivets that runs around the whole edge of the picture.
+>
+> Where each of them stood, carry on what lies behind it in the painting: the blue dawn sky, its soft clouds and the hanging golden birch leaves where the words, seal, laurels and rule were; the golden birch leaves and the marble arch where the arrow button was; the wet marble floor with its inlaid gold circles and the edge of the pool where the bottom button was; and at all four edges the same scene carried out to the very edge of the picture, with no border, frame or dark band of any kind.
+>
+> Keep everything else exactly as it is in image 1: the knight, the horse, the cloak, the lance, their pose, their size and their place in the picture; the columns, steps, trees, planters, balustrade, pools, valley, mountains, sun, rays and clouds; the same colours, the same warm dawn light, the same brushwork and the same level of detail; the same viewpoint and framing.
+>
+> Add nothing new: no new figure, no animal, no bird, no banner, no text, no letters, no numbers, no symbols, no logo, no frame, no vignette, no watermark, no signature.
+>
+> Shape: a 4:3 landscape picture, full bleed, in the same proportions as image 1.
+
+`ending_tall_t1.png`:
+
+> Image 1 is a finished painted game screen in a rich, detailed, hand-painted dark-fantasy heraldic style: a mounted knight in polished steel plate armour with a crimson plume and a torn crimson cloak bearing a gold sunburst, on a bay warhorse with a crimson horse cloth bearing gold sunbursts, holding a red lance with a gold head. He stands on a sunlit pale-marble terrace high above the clouds, with gold-veined marble columns and arches and a golden-leaved birch tree on the left, a curved marble balustrade with carved posts, a carved marble planter with white flowers at the lower left, fallen golden leaves on the wet marble floor, and a blue pool at the lower right. Beyond the balustrade lie a sea of white clouds, rolling green hills with a winding river, and a sunrise whose rays break through pink and gold clouds; the sky deepens to a dark blue at the top of the picture.
+>
+> Make the same painting again as a clean background plate with every interface element taken out of it.
+>
+> Remove all of these, and only these: the large gold words in the upper part; the red wax seal and the two gold laurel sprigs above the words; the thin gold rule with a small four-pointed star under the words; the dark arrow button in the top left corner; the wide gold button plate with its word that spans the bottom of the picture; and the dark riveted iron frame with gold rivets that runs around the whole edge of the picture.
+>
+> Where each of them stood, carry on what lies behind it in the painting: the deep blue dawn sky with soft clouds, lightening downward toward the sunrise, where the words, seal, laurels, rule and arrow button were, with the golden birch leaves reaching up into it on the left; the wet marble floor with its inlaid gold lines, fallen golden leaves, the planter and the blue pool carried down to the bottom edge where the bottom button was; and at all four edges the same scene carried out to the very edge of the picture, with no border, frame or dark band of any kind.
+>
+> Keep everything else exactly as it is in image 1: the knight, the horse, the cloak, the lance, their pose, their size and their place in the picture; the columns, arches, birch tree, planter, flowers, balustrade, pool, clouds, hills, river, sun and rays; the same colours, the same warm dawn light, the same brushwork and the same level of detail; the same viewpoint and framing.
+>
+> Add nothing new: no new figure, no animal, no bird, no banner, no text, no letters, no numbers, no symbols, no logo, no frame, no vignette, no watermark, no signature.
+>
+> Shape: a tall upright phone picture, much taller than wide (about 9 wide to 19.5 high), full bleed, in the same proportions as image 1.
+
+`ending_tall_t2.png`:
+
+> Image 1 is a finished painted game screen in a rich, detailed, hand-painted dark-fantasy heraldic style: a mounted knight in polished steel plate armour with a crimson plume and a torn crimson cloak bearing a gold sunburst, on a bay warhorse with a crimson horse cloth bearing gold sunbursts, holding a red lance with a gold head. He stands on a sunlit pale-marble terrace high above the clouds, with gold-veined marble columns and arches and a golden-leaved birch tree on the left, a curved marble balustrade with carved posts, a carved marble planter with white flowers at the lower left, fallen golden leaves on the wet marble floor, and a blue pool at the lower right. Beyond the balustrade lie a sea of white clouds, rolling green hills with a winding river, and a sunrise whose rays break through pink and gold clouds; the sky deepens to a dark blue at the top of the picture.
+>
+> Make the same painting again as a clean background plate with every interface element taken out of it.
+>
+> Remove all of these, and only these: the large gold words in the upper part; the red wax seal and the two gold laurel sprigs above the words; the thin gold rule with a small four-pointed star under the words; the dark arrow button in the top left corner; the wide gold button plate with its word that spans the bottom of the picture; and the dark riveted iron frame with gold rivets that runs around the whole edge of the picture.
+>
+> Where each of them stood, carry on what lies behind it in the painting: open sky only where the words, seal, laurels, rule and arrow button were: deep blue dawn sky with soft dark clouds, lightening downward toward the sunrise, and nothing else. The birch tree stays exactly as tall as it is in image 1: its topmost leaves stay where they are in image 1, about a fifth of the way down the picture, and no branch or leaf grows up into the space the words left; the whole upper fifth of the picture, from the left edge to the right edge, is sky; the wet marble floor with its inlaid gold lines, fallen golden leaves, the planter and the blue pool carried down to the bottom edge where the bottom button was; and at all four edges the same scene carried out to the very edge of the picture, with no border, frame or dark band of any kind.
+>
+> Keep everything else exactly as it is in image 1: the knight, the horse, the cloak, the lance, their pose, their size and their place in the picture; the columns, arches, birch tree, planter, flowers, balustrade, pool, clouds, hills, river, sun and rays; the same colours, the same warm dawn light, the same brushwork and the same level of detail; the same viewpoint and framing.
+>
+> Add nothing new: no new figure, no animal, no bird, no banner, no text, no letters, no numbers, no symbols, no logo, no frame, no vignette, no watermark, no signature.
+>
+> Shape: a tall upright phone picture, much taller than wide (about 9 wide to 19.5 high), full bleed, in the same proportions as image 1.
+
+`ending_sideways_t1.png`:
+
+> Image 1 is a finished painted game screen in a rich, detailed, hand-painted dark-fantasy heraldic style: a mounted knight in polished steel plate armour with a crimson plume and a torn crimson cloak bearing a gold sunburst, on a bay warhorse with a crimson horse cloth bearing gold sunbursts, holding a red lance with a gold head. He gallops to the right across a broad sunlit pale-marble terrace whose floor is inlaid with large gold circles and small four-pointed gold stars, with gold-veined marble columns, arches and steps behind him on the left, golden-leaved birch trees in carved marble planters, marble balustrades with carved posts, and blue pools at the lower left and at the right edge. Beyond the far balustrade lie a sea of clouds, distant mountains and a sunrise at the upper right whose rays break through pink and gold clouds in a blue dawn sky.
+>
+> Make the same painting again as a clean background plate with every interface element taken out of it.
+>
+> Remove all of these, and only these: the large gold words on the right half; the red wax seal and the two gold laurel sprigs above the words; the thin gold rule with a small four-pointed star under the words; the wide gold button plate with its word below them; the dark arrow button in the top left corner; and any dark frame or border at the edge of the picture.
+>
+> Where each of them stood, carry on what lies behind it in the painting: the open marble terrace floor with its inlaid gold circles and small gold stars, the far balustrade and the clouds and sky above it where the seal, laurels, words, rule and button were on the right half; the marble arches and golden birch leaves where the arrow button was; and at all four edges the same scene carried out to the very edge of the picture, with no border, frame or dark band of any kind.
+>
+> Keep everything else exactly as it is in image 1: the knight, the horse, the cloak, the lance, their pose, their size and their place in the picture; the columns, arches, steps, trees, planters, balustrades, pools, clouds, mountains, sun and rays, and the two small white feathers on the floor; the same colours, the same warm dawn light, the same brushwork and the same level of detail; the same viewpoint and framing.
+>
+> Add nothing new: no new figure, no animal, no bird, no banner, no text, no letters, no numbers, no symbols, no logo, no frame, no vignette, no watermark, no signature.
+>
+> Shape: a very wide sideways phone picture, much wider than high (about 19.5 wide to 9 high), full bleed, in the same proportions as image 1.
+
 ## KIT 184, THE STILLS OF THE LOT OF O1615 A GROUP OF ONE WINDOW'S CELLS AT A TIME: THE TEST'S HOLD OF DISK FROM ABOUT 1,307 MB TO 207.6 MB; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (the keeper's O1615, Dec 12, 2026)
 
 WHAT. `tests/world/kit/ui_kit.lot_O1615.test.ts` drew the stills of a whole Text size, all four windows, with the rider and without, before it read one: about 1,307 MB stood in `out/work/tests/lot_O1615` three times a run (STATED, the seat's watcher), and the file was not begun under 3,000 MB free. Now it draws a group, reads it, removes it: a group is the cells of ONE window at ONE Text size, at most `CELLS_AT_A_TIME` (22) of them, the Title's cells first. The same cure KIT 144 gave the lay test (O2862, below). Nothing generated, no take, no model, nothing under public/.
