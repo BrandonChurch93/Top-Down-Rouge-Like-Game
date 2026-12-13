@@ -8,6 +8,76 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 11:55 AM MT, ROW O3756: A LONG HOLD'S END: AN ORDINARY FREEZE UNDER REDUCE MOTION, AND THE ICE'S PIECES COUNTED THERE (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: 6ddd432a72924b9b13590c3a14a9bd4b6d7c2ccd (row O3753, the entry below) was
+pushed at 11:42:30 to 11:42:33 AM MT (my clock) to agent/world-bodies-o1607 (6aec3c7c to 6ddd432a, MEASURED by
+ls-remote before and after in the script's print, the AFTER line read by me against the sha) on K1's YES by
+name (11:42:19 by his clock) and floor reader 2's GO (11:40:51 by his clock); K1 read it back at 11:43:15 AM
+by his clock. Handed to the lead as bod266. The keeper (11:49 AM by his clock): row O3753 is held at that sha.
+
+SLIPS, mine, three, nothing undone; each told as said:
+- A CONTROL OF MINE WAS NO CONTROL (11:49:28 to 11:49:32 AM, my clock). The first control for l.190 (cB: one
+  line added to a copy of regular.ts) left the painter before the half of the ice that tells the ice's box:
+  the test's own helper found no box and threw (ONE TypeError at l.65, from l.185) before the clause was
+  reached, where my looked-for note had written an AssertionError at l.190. regular.ts came back by its sum.
+  I had named that very risk for cA in the note and did not ask it of cB. A STOP as it lay: told to K1 first,
+  then to floor reader 2, with the print; nothing cured, nothing ridden again, the two calls after it not run.
+  K1's word (11:50:57 AM by his clock): the stop is right, the first three calls stand, cB counts for nothing
+  and is set aside as ridden; a new control found by reading goes to floor reader 2. Floor reader 2 (11:50:29
+  by his clock) read it as I did and names his own miss beside mine.
+- A SECOND FAULT OF MY DRAFTING, found by my own read on K1's word before it rode: the first control for l.178
+  (cC: one line added to a copy of ice.ts) stood one line too high, above the line that makes the name it
+  reads; it would have thrown under Reduce Motion. NEVER RIDDEN; cC2 is the same line one line lower.
+- Writing my looked-for note by a heredoc with an open name, a word of the text stood in backticks and the
+  shell tried it as a command ("command not found": nothing ran, the step ended 0). It left a hole in one line
+  of the note, cured by one sed in my scratch before the note was sent; no ride lay between. Told to K1 and to
+  floor reader 2. My notes go by a quoted heredoc now.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+row O3756: tests/world/bodies/hold-end.test.ts, two cases. (a) "under Reduce Motion no piece of the ice moves:
+every piece thins by the one share" ran over the told body's list of pieces, whose length was asked nowhere: a
+body laid NO painted ice under Reduce Motion passed. (b) There too, a told long hold laid fewer pieces than
+the untold passed. (c) The ordinary Freeze was asked to tell nothing with motion alone (the second case and
+"a painted body in an ordinary Freeze, told or not"): one that thinned under Reduce Motion passed, against
+the file's own head ("The ordinary Freeze of 0.75 s needs none", BUILD-56 point 1 (g)).
+
+THE COMMIT: 5aebbb7487d89e224591caceb111971eb3308103 over 6ddd432a, one path, 5 lines in and none out, no expect
+out. THREE new expects: l.178, under Reduce Motion the ice of an ordinary Freeze told is the ice untold; l.189,
+under Reduce Motion the untold body's ice has pieces; l.190, the told body is laid the untold body's pieces,
+name for name. No source of the game is turned.
+
+MEASURED, Dec 13, 2026, MT (my clock), the file ONE call alone each time, niced, --fsModuleCache=false, node 0
+before; the scripts' sums read before each row (row.sh 640c5332… for the first four, row2.sh 449f9e69… for the
+two after the stop, rides.sh aafcc822…, tsc.sh 50880581…):
+- OLD, the text as it lay: 10 of 10 (11:48:42 to 11:48:47 AM).
+- GREEN, the new text: 10 of 10 (11:48:57 to 11:49:01 AM).
+- THREE CONTROLS, each ONE line of a copy of a source turned or added, laid over by cp and back by its sum
+  after the ride; each RED in one clause, ONE AssertionError, 1 failed and 9 passed, at the line written before
+  its ride and at no other: cA (regular.ts l.348 turned: a held body under Reduce Motion is not stood in the
+  painted ice) at l.189, 0 pieces where more were asked (11:49:12 to 11:49:16 AM); cB2 (regular.ts l.441
+  turned: in a telling under Reduce Motion the half laid over the body is the ice of code) at l.190, the
+  cluster alone where three pieces were asked (11:53:15 to 11:53:20 AM); cC2 (ice.ts, one line added before
+  l.579: under Reduce Motion a hold tells however short it is) at l.178 (11:53:31 to 11:53:36 AM).
+- RIDDEN AND SET ASIDE, no control: the first cB, as the first slip says.
+- The type check once, alone, after the last turn: exit 0, 0 lines (11:53:45 to 11:54:01 AM).
+- In all seven rides and one type check, eight calls. The lowest free disk 3,718 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the controls on the OLD text (that the old text passes them is STATED by reading).
+NOT HELD BY A CONTROL: nothing of the three new expects; each is one clause and has its own control.
+NOT CURED, seen in the same read and named in the row, STATED by reading: the case of the ordinary Freeze asks
+the shapes of a told body nowhere.
+
+THE CLOSE SCRIPT IS CURED (the fault named in the two entries below): its new bytes (close2.sh, the cut taken
+off the two ident lines, two lines differ) were read whole by floor reader 2 before they rode; this row's
+closes are its print.
+
+STILL OPEN from the sweep, seen by reading and NOT YET NAMED to the keeper: ice-half.test.ts holds the
+record's two windows by their names alone; their sizes and the seed are asked by no clause.
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): NOTHING IS LAID and no test of it is
+committed before the lead's word on the effects painter's sheet. Not come by this entry.
+
 ## Dec 13, 2026, 11:37 AM MT, ROW O3753: THE BOX OF A DEATH: NULL IS ASKED AS NULL WHILE NO PACK IS ENTERED (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
 
 BEFORE THIS ROW, owed to this file: 6aec3c7ca912377101e372097fe257438bfb465e (row O3747, the entry below) was
