@@ -60,6 +60,8 @@ const MADE_FIRST = 0.75;
 const MADE_STEP = 0.5;
 /** The thing of the budget that holds the times of the cues that beat (src/sound/budget.ts, BeatBudget). */
 const BEATS = 'beatsAtS' satisfies keyof SoundBudget;
+/** The one thing of the budget that is no number: the gap of game-plan/SOUND.md l.152, held or not (tests/sound/flinch-gap.test.ts). */
+const THE_GAP = 'flinchGap' satisfies keyof SoundBudget;
 /** The days the budget's own block is read on. */
 const DAYS = [
   { day: 'the data as it stands', made: false },
@@ -166,7 +168,8 @@ describe.each(DAYS)('the plan\'s budget of the sounds, read by name: $day', ({ m
     const owed = Object.entries(YET).filter(([, name]) => held(name)).map(([field]) => field);
     // The times of the cues that beat are one thing of the budget, there from the day one cue has every name of its times.
     const beats = Object.values(beatNames).some((names) => names.every(held)) ? [BEATS] : [];
-    expect(Object.keys(budget).sort()).toEqual([...fields, ...owed, ...beats].sort());
+    expect(Object.keys(budget).sort()).toEqual([...fields, ...owed, ...beats, THE_GAP].sort());
+    expect(budget[THE_GAP]).toBe(true);
     for (const field of fields) expect(budget[field], `${field}: ${BUDGET_NAMES[field]}`).toBe(planned(field));
     console.log(`sound budget of the plan: ${fields.map((field) => `${field} ${budget[field]} (${BUDGET_NAMES[field]})`).join('; ')}`);
   });

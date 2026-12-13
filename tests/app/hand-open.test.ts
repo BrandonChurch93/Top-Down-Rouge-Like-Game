@@ -35,10 +35,25 @@ import '../ui/fit/limit-loop';
 // the app do, with no finger) is taken as it always was, on every form. On the page no other road reaches a
 // closed choice: keys, a controller, a number key and the mouse tell their focus first, and the focus opens.
 //
+// THE CHOICE A PLAYER OPENED IS KEPT (the lead's cm198 (2)(b) of Dec 10, 2026, 10:57 PM MT, on
+// game-plan/rulings/LR515.md l.21, (h): "nothing lost on an open hand or prompt: an open page is laid again in
+// the new family at the same moment and focus"; ruled: "The choice a player opened is kept through a turn, a
+// Pause, a Resume and back; it is not laid anew as the first"), held in the third block below in the form of
+// floor reader 4's tests/app/closed-choice-turn.test.ts for the chest. For a change of the Text size under a
+// hand the plan gives no line (read: game-plan/rulings/LR515.md, LR512.md, LR508.md): by cm198 "the same
+// holds, as a working pick", marked PICK in src/app/core.ts `handOpens`.
+//
 // NOT HELD HERE: the upright phone's open form as drawn, the built page in a browser, and the page's own keys.
 // Nothing of the game is typed: the windows, the Text sizes, the files and the hand are the game's own.
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
+import { PAD, PadReader } from '../../src/app/inputs/gamepad';
+import type { PadLike } from '../../src/app/inputs/gamepad';
+import { Focus, takeIntent } from '../../src/app/inputs/intents';
+import type { Intent } from '../../src/app/inputs/intents';
+import { keyIntent } from '../../src/app/inputs/keyboard';
+import { windowRestS } from '../../src/app/open';
+import { stepHz } from '../../src/sim/index';
 import type { InputEvent } from '../../src/sim/contract/index';
 import { kids } from '../../src/ui/bind';
 import { bound } from '../../src/ui/bound';
@@ -48,7 +63,7 @@ import { layoutsOf } from '../../src/ui/layouts';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { textScales } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
-import { WINDOW_NAMES, composed, layoutFile, makeCore, toHand, windowOf } from './helpers';
+import { WINDOW_NAMES, composed, handLimit, layoutFile, makeCore, toHand, windowOf } from './helpers';
 
 type Control = Composed['controls'][number];
 /** The screens whose files lay a hand (src/ui/binders/level_up.ts, `screens`). */
@@ -111,7 +126,7 @@ function laid(core: Core, scale: number): { list: LayoutElement[]; pane: LayoutE
 const nameSaid = (card: LayoutElement | undefined): string | undefined => (card === undefined ? undefined : kids(card).find((k) => k.name.endsWith(NAME))?.text);
 /** A card's control by its id, as the page composes it (src/ui/compose.ts `controlId`: "a card by its place"). */
 const CARD_ID = /^card:\d+$/;
-/** The controls pressed as a card's place, in their order: the rows, then the pane where a finger reaches it. */
+/** The controls pressed as a card's place, in their order: the rows, and the pane where a finger reaches it. */
 const cardControls = (core: Core): Control[] => composed(core).controls.filter((c) => CARD_ID.test(c.id));
 /** The middle of a control's own place under a finger. */
 const middle = (c: Control): { x: number; y: number } => ({ x: c.hit.x + c.hit.width / 2, y: c.hit.y + c.hit.height / 2 });
@@ -123,6 +138,22 @@ function under(core: Core, p: { x: number; y: number }): Control | null {
     if (c.enabled && !c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) return c;
   }
   return null;
+}
+/**
+ * The stops of the keys' and the controller's focus on the screen showing, as the page's own Focus walks them
+ * (src/app/inputs/intents.ts `Focus.move`: "One stop for a control, however many places it is pressed at"),
+ * from where it lands round to it again; each as the page finds the control its ring is drawn on
+ * (src/app/game.ts: the first control of that id that takes a press).
+ */
+function stopsOf(core: Core): Control[] {
+  const focus = new Focus();
+  const list = composed(core).controls;
+  const ids: string[] = [];
+  for (let id = focus.on(core.screen(), list); id !== null && !ids.includes(id); id = focus.on(core.screen(), list)) {
+    ids.push(id);
+    if (!focus.move(core.screen(), list, [core].length as 1)) break;
+  }
+  return ids.map((id) => list.find((c) => c.id === id && c.enabled)!);
 }
 /** What the ride has been sent that takes or picks a card. */
 const taken = (core: Core): InputEvent[] => core.replay()!.inputs.filter((i) => TAKES.includes(i.type));
@@ -144,8 +175,8 @@ function handOf(core: Core): readonly unknown[] {
   const overlay = core.state()!.run.overlay;
   return overlay !== null && overlay.kind === 'hand' ? overlay.cards : [];
 }
-/** The pane's control: the one pressed as the place after the hand's last card; undefined where a finger reaches none. */
-const paneControl = (core: Core): Control | undefined => cardControls(core)[handOf(core).length];
+/** The pane's control: the one of the pane's name, pressed as the row it says again; undefined where a finger reaches none. */
+const paneControl = (core: Core): Control | undefined => cardControls(core).find((c) => c.name === PANE);
 /** A line of a choice's body, by the composing's own names (`<name> stat <n>`, `<name> description`). */
 const BODY = / (stat \d+|description)$/;
 /** A file is one open where it lays a choice closed: a row of a card with no line of its body. */
@@ -346,6 +377,42 @@ describe('one choice of a hand is open: a tap on a closed choice opens it, a tap
     expect(found, found.join('\n')).toEqual([]);
   });
 
+  // THE FOCUS HAS NO STOP PAST THE HAND'S CHOICES (the lead's cm202 of Dec 11, 2026, 12:06 AM MT, on the tools
+  // builder's ride of tests/app/hand-keys-one-open-check.mjs: on the sideways phone at Text 125 and 150 "a
+  // control card:3 takes the focus and ui.handOpen stays 2"; RULED: "a stop of the focus on which a Confirm
+  // does nothing may not stand. Either the pane takes no stop for keys and controller, or a Confirm on it does
+  // what a finger does there"). Taken: the pane is no stop of its own. It is pressed as the row it says again
+  // (as the whole choice of the iPad is: src/ui/binders/level_up.ts, row O2804), so the page's Focus, which
+  // keeps one stop for a control however many places it is pressed at, stops once a choice, on its row.
+  it('the focus of the keys and a controller walks one stop a choice and none past them: the pane is no stop of its own, a stop is on the row of its choice, and a confirm on every stop takes the choice that stop opened', () => {
+    const found: string[] = [];
+    let walked = 0;
+    for (const shape of forms().open) {
+      const first = open(shape.window, shape.scale);
+      const count = handOf(first).length;
+      const stops = stopsOf(first).filter((c) => CARD_ID.test(c.id));
+      const where = said(shape);
+      walked += stops.length;
+      if (stops.length !== count) found.push(`${where}: the focus walks ${stops.length} stops of cards (${stops.map((c) => `${c.id} on ${c.name}`).join(', ')}), the hand holds ${count} choices`);
+      for (const stop of stops.filter((c) => c.name === PANE)) found.push(`${where}: the stop ${stop.id} is on the pane, not on a row`);
+      for (const stop of stops) {
+        const core = open(shape.window, shape.scale);
+        const before = taken(core).length;
+        // As the page tells the focus (src/app/game.ts `tellHandFocus`), then Confirm as it sends it (`liftOf`).
+        core.handFocus({ id: stop.id, name: stop.name });
+        core.step();
+        const opened = saidOpen(core);
+        core.handFocus({ id: stop.id, name: stop.name });
+        core.act(stop.id);
+        core.step();
+        const sent = taken(core).slice(before);
+        if (sent.length !== [core].length || sent[0]!.type !== 'pick' || (sent[0] as { position: number }).position !== opened) found.push(`${where}, the stop ${stop.id}: ${opened} was open and confirm sent ${JSON.stringify(sent)}`);
+      }
+    }
+    expect(walked).toBeGreaterThan(0);
+    expect(found, found.join('\n')).toEqual([]);
+  });
+
   it('a hand dealt anew opens its first choice: after a choice is opened and the hand rerolled, the app says the first place, and where a pane is laid the rim is on the first row and the pane says its card', () => {
     const found: string[] = [];
     for (const shape of forms().open) {
@@ -469,5 +536,462 @@ describe('a closed choice is opened by a finger\'s tap alone: a card acted bare 
       landAndLift(core, cardControls(core)[last]!, said(shape));
       expect(JSON.stringify([core.ui(), core.state(), core.screen()]), said(shape)).toBe(before);
     }
+  });
+});
+
+describe('the choice a player opened is kept: through a turn of the window with its Pause and Resume and back, through the player\'s own Pause, and through a change of the Text size (LR515 (h))', () => {
+  /** The screen that stands over a turn, the control that goes on, and the player's own Pause (src/app/core.ts). */
+  const PAUSED = 'pause';
+  const RESUME = 'run.pause.resume';
+  const PAUSE = 'pause';
+  /** The steps of the rest after a window is turned in a ride (LR515 (h)), and one over. */
+  const rest = (): number => Math.round(windowRestS() * stepHz()) + [stepHz].length;
+  /** The window turned and rested, Pause seen, Resume pressed, the hand's screen standing again. */
+  function turn(core: Core, to: string, where: string): void {
+    const screen = core.screen().id;
+    core.setWindow(windowOf(to));
+    for (let n = 0; n < rest(); n++) core.step();
+    expect(core.screen().id, `${where}: Pause stands over the turn`).toBe(PAUSED);
+    expect(core.act(RESUME), `${where}: Resume is taken`).not.toBe('none');
+    core.step();
+    expect(core.screen().id, `${where}: the hand's screen stands again`).toBe(screen);
+  }
+  /**
+   * O3188 (game-plan/GAME-PLAN-exact-rules.md l.123, H3: "with fresh input guard"): a hand that stood open under a
+   * Pause is guarded anew where the Pause closes, so a finger's rest is taken again only once the gate has come to
+   * the hand's `inputFrom` (tests/app/helpers.ts `toHand` walks an opening's guard the same way). Nothing is pressed
+   * on the way.
+   */
+  function pastGuard(core: Core): void {
+    const overlay = core.state()!.run.overlay!;
+    while (core.state()!.run.gateTick < overlay.inputFrom) core.step();
+  }
+  /** The picture's items and controls, as words. */
+  const picture = (core: Core): { items: string; controls: string } => { const p = composed(core); return { items: JSON.stringify(p.items), controls: JSON.stringify(p.controls) }; };
+  /** True where the file of the hand on the screen is one open. */
+  const oneOpenNow = (core: Core, scale: number): boolean => { const elements = carriedOf(core, scale).elements; return besideOf(elements) !== undefined || laysClosed(elements); };
+  /** A core at a one open shape with its last choice opened by a tap; the place opened and the hand's cards as words. */
+  function opened(shape: Shape, where: string): { core: Core; place: number; cards: string } {
+    const core = open(shape.window, shape.scale);
+    const place = handOf(core).length - [core].length;
+    const sent = tap(core, cardControls(core)[place]!, where);
+    expect(sent, `${where}: the tap that opens sends nothing`).toEqual([]);
+    expect(openAt(core, shape.scale), `${where}: the choice tapped is open before anything moves`).toBe(place);
+    return { core, place, cards: JSON.stringify(handOf(core)) };
+  }
+  /** What is found wrong of the open choice where the form on the screen is one open: the app's word, and where a pane is laid the rim and the pane's card. */
+  function wrongOpen(core: Core, scale: number, place: number): string[] {
+    const found: string[] = [];
+    if (saidOpen(core) !== place) found.push(`the app says ${saidOpen(core)} open`);
+    if (!hasPane(core, scale)) return found;
+    const now = laid(core, scale);
+    if (now.rim !== place) found.push(`the rim is on row ${now.rim}`);
+    if (nameSaid(now.pane) === undefined || nameSaid(now.pane) !== nameSaid(now.list[place])) found.push(`the pane says ${nameSaid(now.pane)}, the row ${nameSaid(now.list[place])}`);
+    return found;
+  }
+  const picked = (sent: InputEvent[], at: number): boolean => sent.length === [at].length && sent[0]!.type === 'pick' && (sent[0] as { position: number }).position === at;
+
+  it('a turn of the window: the choice opened stays the open one in a window that is one open too, a window of whole cards shows what a ride that opened nothing shows there, nothing is sent, and turned back the choice is open again and one tap takes it', () => {
+    const found: string[] = [];
+    let oneOpen = 0;
+    let whole = 0;
+    for (const shape of forms().open) for (const to of windows().filter((name) => name !== shape.window)) {
+      const where = `${said(shape)}, turned to ${to}`;
+      const { core, place, cards } = opened(shape, where);
+      const before = taken(core).length;
+
+      turn(core, to, where);
+      expect(JSON.stringify(handOf(core)), `${where}: the same hand`).toBe(cards);
+      expect(taken(core).length, `${where}: the ride was sent nothing`).toBe(before);
+      if (oneOpenNow(core, shape.scale)) {
+        for (const wrong of wrongOpen(core, shape.scale, place)) found.push(`${where}: ${wrong}`);
+        oneOpen += 1;
+      } else {
+        if (saidOpen(core) !== null) found.push(`${where}: where every card is whole the app says ${saidOpen(core)} open`);
+        // The same road with nothing opened: the first hand at the first window, turned the same way.
+        const bare = open(shape.window, shape.scale);
+        turn(bare, to, `${where}, nothing opened`);
+        const now = picture(core);
+        const fresh = picture(bare);
+        if (now.items !== fresh.items) found.push(`${where}: the picture's items are not those of a ride that opened nothing`);
+        if (now.controls !== fresh.controls) found.push(`${where}: the picture's controls are not those of a ride that opened nothing`);
+        whole += 1;
+      }
+
+      turn(core, shape.window, `${where} and back`);
+      expect(JSON.stringify(handOf(core)), `${where} and back: the same hand`).toBe(cards);
+      expect(taken(core).length, `${where} and back: the ride was sent nothing`).toBe(before);
+      const back = wrongOpen(core, shape.scale, place);
+      for (const wrong of back) found.push(`${where} and back: ${wrong}`);
+      if (back.length > 0) continue;
+      pastGuard(core);
+      const sent = tap(core, cardControls(core)[place]!, where);
+      if (!picked(sent, place)) found.push(`${where} and back: one tap on the open choice sent ${JSON.stringify(sent)}`);
+    }
+    expect(oneOpen, 'turns into a window that is one open').toBeGreaterThan(0);
+    expect(whole, 'turns into a window of whole cards').toBeGreaterThan(0);
+    expect(found, found.join('\n')).toEqual([]);
+  });
+
+  it('a choice is said open at once, before the page steps: by the tap that opens it and by the focus told on it; and with the hand taken and gone the app says none open', () => {
+    for (const shape of forms().open) {
+      const where = said(shape);
+      const core = open(shape.window, shape.scale);
+      const last = handOf(core).length - [core].length;
+      const row = cardControls(core)[last]!;
+      expect(core.handRest({ id: row.id, name: row.name }), where).toBe(true);
+      expect(core.handLift(), where).toBe('tap');
+      expect(core.act(row.id), where).toBe('screen');
+      expect(saidOpen(core), `${where}: after the tap, no step`).toBe(last);
+      const focused = open(shape.window, shape.scale);
+      focused.handFocus({ id: row.id, name: row.name });
+      expect(saidOpen(focused), `${where}: after the focus, no step`).toBe(last);
+      // The open choice taken: the hand goes, and with no cards laid nothing is open.
+      expect(picked(tap(core, cardControls(core)[last]!, where), last), `${where}: the open choice is taken`).toBe(true);
+      for (let n = 0; n < handLimit() && (handOf(core).length > 0 || (core.ui().handMoment ?? null) !== null); n++) core.step();
+      expect([handOf(core).length, core.ui().handMoment ?? null], `${where}: the hand is gone`).toEqual([[].length, null]);
+      expect(saidOpen(core), `${where}: with no hand laid`).toBe(null);
+    }
+  });
+
+  it('the player\'s own Pause and Resume under a hand: the choice opened is the open one after it, nothing is sent, and one tap takes it', () => {
+    const found: string[] = [];
+    for (const shape of forms().open) {
+      const where = said(shape);
+      const { core, place, cards } = opened(shape, where);
+      const before = taken(core).length;
+      const screen = core.screen().id;
+      expect(core.act(PAUSE), `${where}: Pause is taken`).not.toBe('none');
+      core.step();
+      expect(core.screen().id, `${where}: Pause stands`).toBe(PAUSED);
+      expect(core.act(RESUME), `${where}: Resume is taken`).not.toBe('none');
+      core.step();
+      expect(core.screen().id, `${where}: the hand's screen stands again`).toBe(screen);
+      expect(JSON.stringify(handOf(core)), `${where}: the same hand`).toBe(cards);
+      expect(taken(core).length, `${where}: the ride was sent nothing`).toBe(before);
+      const wrong = wrongOpen(core, shape.scale, place);
+      for (const line of wrong) found.push(`${where}, after Pause and Resume: ${line}`);
+      if (wrong.length > 0) continue;
+      pastGuard(core);
+      const sent = tap(core, cardControls(core)[place]!, where);
+      if (!picked(sent, place)) found.push(`${where}, after Pause and Resume: one tap on the open choice sent ${JSON.stringify(sent)}`);
+    }
+    expect(found, found.join('\n')).toEqual([]);
+  });
+
+  it('a change of the Text size under a hand (a working pick, the plan gives no line): after the page\'s step the choice opened is the open one where the new size is one open, and the app says none open where it is whole; nothing is sent; changed back, the choice is open again and one tap takes it', () => {
+    const found: string[] = [];
+    let oneOpen = 0;
+    let whole = 0;
+    for (const shape of forms().open) for (const scale of textScales().filter((other) => other !== shape.scale)) {
+      const where = `${said(shape)}, the Text size changed to ${pctOf(scale)}`;
+      const { core, place, cards } = opened(shape, where);
+      const before = taken(core).length;
+
+      core.setTextSize(pctOf(scale));
+      core.step();
+      const open = oneOpenNow(core, scale);
+      expect(JSON.stringify(handOf(core)), `${where}: the same hand`).toBe(cards);
+      expect(taken(core).length, `${where}: the ride was sent nothing`).toBe(before);
+      if (open) { for (const wrong of wrongOpen(core, scale, place)) found.push(`${where}: ${wrong}`); oneOpen += 1; }
+      else { if (saidOpen(core) !== null) found.push(`${where}: where every card is whole the app says ${saidOpen(core)} open`); whole += 1; }
+
+      core.setTextSize(pctOf(shape.scale));
+      core.step();
+      expect(taken(core).length, `${where} and back: the ride was sent nothing`).toBe(before);
+      const back = wrongOpen(core, shape.scale, place);
+      for (const wrong of back) found.push(`${where} and back: ${wrong}`);
+      if (back.length > 0) continue;
+      const sent = tap(core, cardControls(core)[place]!, where);
+      if (!picked(sent, place)) found.push(`${where} and back: one tap on the open choice sent ${JSON.stringify(sent)}`);
+    }
+    expect(oneOpen, 'changes to a Text size that is one open').toBeGreaterThan(0);
+    expect(whole, 'changes to a Text size of whole cards').toBeGreaterThan(0);
+    expect(found, found.join('\n')).toEqual([]);
+  });
+});
+
+// THE MIXED ORDER: A FINGER OPENS A CHOICE, THEN THE KEYS OR A CONTROLLER (the keeper's row O2996; the lead's
+// cm201 (2) of Dec 10, 2026, 11:56 PM MT: "THE MIXED ORDER IS RULED (fr4r188): after a finger opened a choice,
+// the first confirm of keys or controller takes nothing and shows the ring; the next one takes. Floor reader 4
+// builds it for the chest ...; the Level up hand is yours by the same rule, a failing test first, agreed with
+// him so the two read alike"). The form is floor reader 4's tests/app/closed-choice-mixed.test.ts (row O2995).
+// THE HAND AS BUILT, MEASURED before the cure: a finger's tap on a closed choice opens it; the page's ring is
+// not told of it (src/app/inputs/intents.ts `Focus.press` keeps a pointer's press for the way back alone), so
+// the confirm lands on the screen's first control that takes a press, the first choice; the page asks the core
+// whether that control is a card of a hand by telling it the focus (src/app/game.ts `liftCard`, `onHandCard`),
+// the focus told opens the first choice, and at the lift of the key the first choice is taken: a choice that
+// stood closed when the press began, and not the one the player had opened.
+// HOW IT IS SAID: the devices are the page's (`keyIntent`, `PadReader.read`, `takeIntent`, the page's own
+// `Focus`); the page's lines are followed by hand and each is named beside its step. No page is opened.
+/** A controller with the buttons named held down and its sticks at rest. */
+const padWith = (down: readonly number[]): PadLike => ({ connected: true, axes: [], buttons: Array.from({ length: Math.max(...Object.values(PAD)) + [down].length }, (_, i) => ({ pressed: down.includes(i) })) });
+const each = (intent: Intent | null): Intent[] => (intent === null ? [] : [intent]);
+/** The intents of one fresh press of a controller's button (off the ride, on a screen with no tabs). */
+const fresh = (button: number): Intent[] => new PadReader().read(padWith([button]), false, false).intents;
+/** The ground of the keys on a hand (src/app/inputs/keyboard.ts `KeyGround`). */
+const ON_HAND = 'hand';
+/** The first place of a hand. */
+const FIRST = 0;
+/** How a card is pressed, before its place (src/app/game.ts `cardOf`). */
+const CARD_PLACE = 'card:';
+const DEVICES: { name: string; confirm: () => Intent[]; walk: () => Intent[] }[] = [
+  { name: 'the keys', confirm: () => each(keyIntent('Enter', ON_HAND)), walk: () => each(keyIntent('ArrowDown', ON_HAND)) },
+  { name: 'a controller', confirm: () => fresh(PAD.a), walk: () => fresh(PAD.down) },
+];
+/** A picture under a finger: the page tells the core no focus (src/app/game.ts `tellHandFocus`: "A finger has no focus"), and a step is taken. */
+function fingerPicture(core: Core): void {
+  core.handFocus(null);
+  core.step();
+}
+/**
+ * A picture with the keys or a controller leading: the page tells the core the control its ring is drawn on
+ * (`tellHandFocus`, by `focus.peek`), and a step is taken. Says the place of the choice the ring stands on, or
+ * null where it stands on no choice.
+ */
+function ringPicture(core: Core, focus: Focus): number | null {
+  const list = composed(core).controls;
+  const id = focus.peek(core.screen(), list);
+  const on = list.find((c) => c.id === id);
+  core.handFocus(on === undefined ? null : { id: on.id, name: on.name });
+  core.step();
+  const place = cardControls(core).findIndex((c) => c.id === id);
+  return place < 0 ? null : place;
+}
+/**
+ * One press and its lift, as the page takes them (src/app/game.ts `onKeyDown` and `pollPad`, both by
+ * `liftCard`; `liftOf`): the control the press lands on (the ring's for a confirm, the card of its number for
+ * a number key) is asked of the core as a card of a hand (`onHandCard`: the focus told, the core's fact read
+ * back); a card of a hand waits for the lift, a picture later, where it is asked again and acted; anything
+ * else is taken at once (`intent`, `takeIntent`). The step after it is taken.
+ */
+function pressed(core: Core, focus: Focus, intents: Intent[]): void {
+  expect(intents.length, 'the press is an intent').toBeGreaterThan(0);
+  for (const intent of intents) {
+    const list = composed(core).controls;
+    const id = intent.kind === 'confirm' ? focus.peek(core.screen(), list) : intent.kind === 'quick' ? `${CARD_PLACE}${intent.position}` : null;
+    const on = list.find((c) => c.id === id && c.enabled && !c.unseen);
+    const isCard = (): boolean => {
+      core.handFocus({ id: on!.id, name: on!.name });
+      const fact = core.ui().handFocus ?? null;
+      return fact !== null && 'card' in fact;
+    };
+    if (on !== undefined && isCard()) {
+      ringPicture(core, focus);
+      if (isCard()) { focus.press(core.screen(), on.id); core.act(on.id); }
+    } else {
+      takeIntent(core, focus, composed(core).controls, intent);
+    }
+  }
+  core.step();
+}
+/** The hand at rest with a closed choice opened by a finger, as the page sends it: the last choice. Says its place. */
+function fingerOpens(core: Core, focus: Focus, where: string): number {
+  const last = handOf(core).length - [core].length;
+  fingerPicture(core);
+  const row = cardControls(core)[last]!;
+  focus.press(core.screen(), row.id);
+  expect(tap(core, row, where), `${where}: the finger's tap sent nothing`).toEqual([]);
+  fingerPicture(core);
+  expect(saidOpen(core), `${where}: the choice the finger tapped is the one open`).toBe(last);
+  return last;
+}
+const pickOf = (sent: InputEvent[]): number | null => (sent.length === [sent].length && sent[0]!.type === 'pick' ? (sent[0] as { position: number }).position : null);
+
+describe.each(DEVICES)('a finger opens another choice of the hand, then $name (row O2996, the lead\'s cm201 (2))', ({ confirm, walk }) => {
+  it('the first confirm takes nothing and shows the ring on the one open choice; the next confirm takes that choice', () => {
+    let seen = 0;
+    for (const shape of forms().open) {
+      const core = open(shape.window, shape.scale);
+      const where = said(shape);
+      const focus = new Focus();
+      const hand = JSON.stringify(handOf(core));
+      fingerOpens(core, focus, where);
+      const before = taken(core).length;
+
+      pressed(core, focus, confirm());
+      expect(taken(core).slice(before), `${where}: the first confirm sent the ride nothing`).toEqual([]);
+      expect(JSON.stringify(handOf(core)), `${where}: the same hand stands`).toBe(hand);
+      const ring = ringPicture(core, focus);
+      expect(ring, `${where}: the ring stands on a choice`).not.toBeNull();
+      expect(saidOpen(core), `${where}: the choice the ring stands on is the one open`).toBe(ring);
+      if (hasPane(core, shape.scale)) expect(laid(core, shape.scale).rim, `${where}: the rim is on the ring's row`).toBe(ring);
+      expect(taken(core).slice(before), `${where}: the picture sent nothing`).toEqual([]);
+
+      pressed(core, focus, confirm());
+      expect(pickOf(taken(core).slice(before)), `${where}: the next confirm takes the choice the ring stands on`).toBe(ring);
+      seen += 1;
+    }
+    expect(seen, 'forms that are one open').toBeGreaterThan(0);
+  });
+
+  it('the keys\' own way stays: after the finger, a move of the focus opens the choice the ring comes to, and one confirm a picture later takes it', () => {
+    let seen = 0;
+    for (const shape of forms().open) {
+      const core = open(shape.window, shape.scale);
+      const where = said(shape);
+      const focus = new Focus();
+      fingerOpens(core, focus, where);
+      const before = taken(core).length;
+
+      for (const intent of walk()) expect(takeIntent(core, focus, composed(core).controls, intent), `${where}: the focus moves`).toBe('screen');
+      const ring = ringPicture(core, focus);
+      expect(ring, `${where}: the ring stands on a choice`).not.toBeNull();
+      expect(saidOpen(core), `${where}: the choice the ring came to is the one open`).toBe(ring);
+      expect(taken(core).slice(before), `${where}: the move sent nothing`).toEqual([]);
+
+      pressed(core, focus, confirm());
+      expect(pickOf(taken(core).slice(before)), `${where}: one confirm takes the choice the ring stands on`).toBe(ring);
+      seen += 1;
+    }
+    expect(seen, 'forms that are one open').toBeGreaterThan(0);
+  });
+
+  it('with no finger before it the device takes as it did: one confirm takes the first choice as the hand arrives, and after a move of the focus one confirm takes the choice the ring came to, the focus said at once', () => {
+    let seen = 0;
+    for (const shape of forms().open) {
+      const first = open(shape.window, shape.scale);
+      const where = said(shape);
+      const lands = new Focus();
+      expect(ringPicture(first, lands), `${where}: the ring lands on the first choice`).toBe(FIRST);
+      pressed(first, lands, confirm());
+      expect(pickOf(taken(first)), `${where}: one confirm takes the first choice`).toBe(FIRST);
+
+      const core = open(shape.window, shape.scale);
+      const focus = new Focus();
+      ringPicture(core, focus);
+      for (const intent of walk()) expect(takeIntent(core, focus, composed(core).controls, intent), `${where}: the focus moves`).toBe('screen');
+      // The focus told at the picture after the move is said by the app at that telling: no picture without it.
+      const list = composed(core).controls;
+      const on = list.find((c) => c.id === focus.peek(core.screen(), list))!;
+      core.handFocus({ id: on.id, name: on.name });
+      const ring = cardControls(core).findIndex((c) => c.id === on.id);
+      expect(core.ui().handFocus ?? null, `${where}: the focus that moved is said at once`).toEqual({ card: ring });
+      core.step();
+      pressed(core, focus, confirm());
+      expect(pickOf(taken(core)), `${where}: one confirm takes the choice the ring came to`).toBe(ring);
+      seen += 1;
+    }
+    expect(seen, 'forms that are one open').toBeGreaterThan(0);
+  });
+});
+
+describe('the mixed order\'s mark: what tells no focus takes as before, and a step of the page spends it (the scaffold builder\'s bounds of Dec 10, 2026, 11:33 PM MT)', () => {
+  it('after a finger opened a choice, a card acted bare with no focus told is taken at once, whichever card', () => {
+    let seen = 0;
+    for (const shape of forms().open) {
+      const count = handOf(open(shape.window, shape.scale)).length;
+      for (let at = 0; at < count; at++) {
+        const core = open(shape.window, shape.scale);
+        const where = `${said(shape)}, row ${at}`;
+        fingerOpens(core, new Focus(), where);
+        const before = taken(core).length;
+        core.act(cardControls(core)[at]!.id);
+        core.step();
+        expect(pickOf(taken(core).slice(before)), `${where}: acted bare, it is taken`).toBe(at);
+        seen += 1;
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  it('a step of the page spends the mark: after a finger the focus told on the first choice, a step, and that choice acted with no focus told again is taken', () => {
+    let seen = 0;
+    for (const shape of forms().open) {
+      const core = open(shape.window, shape.scale);
+      const where = said(shape);
+      fingerOpens(core, new Focus(), where);
+      const before = taken(core).length;
+      const row = cardControls(core)[FIRST]!;
+      core.handFocus({ id: row.id, name: row.name });
+      core.step();
+      core.act(row.id);
+      core.step();
+      expect(pickOf(taken(core).slice(before)), `${where}: a step later the choice is taken`).toBe(FIRST);
+      seen += 1;
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  // THE SCAFFOLD BUILDER'S BOUNDS of Dec 11, 2026, 1:13 AM MT, (3): "At that ONE telling the fact is SET null,
+  // never left as it stood (a tool's fact left standing would paint the strip on the wrong control); the very
+  // next telling on the same card says the true fact. One test: tell twice, the second gives { card }."
+  // PICK, said to the app's builder (his (4)): the page tells the focus before the steps of every picture
+  // (src/app/game.ts `tellHandFocus`), so a mouse that comes over another choice, or a key's move to one,
+  // after a finger opened a choice, paints ONE picture with that choice open and no strip of the focus.
+  it('the focus told on another choice after a finger: at that one telling the choice opens and the fact of the focus is null, a tool\'s fact gone with it; told again on the same card the fact is that card', () => {
+    let seen = 0;
+    for (const shape of forms().open) {
+      for (const tooled of [false, true]) {
+        const core = open(shape.window, shape.scale);
+        const where = `${said(shape)}${tooled ? ', a tool\'s focus told first' : ''}`;
+        fingerOpens(core, new Focus(), where);
+        const fact = (): unknown => core.ui().handFocus ?? null;
+        expect(fact(), `${where}: under the finger no focus is said`).toBeNull();
+        if (tooled) {
+          const tool = composed(core).controls.find((c) => c.id === PICK_STEPS[FIRST].tool);
+          expect(tool, `${where}: the tool ${PICK_STEPS[FIRST].tool}`).toBeDefined();
+          core.handFocus({ id: tool!.id, name: tool!.name });
+          expect(fact(), `${where}: the tool's focus is said`).toEqual({ tool: tool!.name });
+        }
+        const row = cardControls(core)[FIRST]!;
+        core.handFocus({ id: row.id, name: row.name });
+        expect(saidOpen(core), `${where}: the choice the focus came to is open`).toBe(FIRST);
+        expect(fact(), `${where}: at that one telling no focus is said`).toBeNull();
+        core.handFocus({ id: row.id, name: row.name });
+        expect(fact(), `${where}: told again, the card has the focus`).toEqual({ card: FIRST });
+        expect(taken(core), `${where}: a focus told takes nothing`).toEqual([]);
+        seen += 1;
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  it('a finger is never held back: after a finger opened a choice and the focus came to another, a finger\'s tap on that open choice at the same step of the page takes it (ruling 10: "a tap on the open one takes it")', () => {
+    let seen = 0;
+    for (const shape of forms().open) {
+      const core = open(shape.window, shape.scale);
+      const where = said(shape);
+      fingerOpens(core, new Focus(), where);
+      const before = taken(core).length;
+      const row = cardControls(core)[FIRST]!;
+      core.handFocus({ id: row.id, name: row.name });
+      expect(saidOpen(core), `${where}: the choice the focus came to is open`).toBe(FIRST);
+      expect(pickOf(tap(core, cardControls(core)[FIRST]!, where)), `${where}: the tap takes the open choice`).toBe(FIRST);
+      expect(taken(core).length - before, `${where}: one choice`).toBe([core].length);
+      seen += 1;
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  // PICK (the ruling names "the first confirm of keys or controller"; a number key names its card itself,
+  // game-plan/GAME-PLAN-settings.md l.276 to l.295, and no line says what it does after a finger): the core
+  // cannot tell a number key's press from a confirm's (both tell it the focus of a card), so the number key
+  // is held to the same rule. Marked in src/app/core.ts `handFocus`.
+  it('PICK, a number key after a finger is held to the same rule: its first press takes nothing and the ring is shown on the one open choice; pressed again it takes its card', () => {
+    let seen = 0;
+    for (const shape of forms().open) {
+      const core = open(shape.window, shape.scale);
+      const where = said(shape);
+      const focus = new Focus();
+      const last = fingerOpens(core, focus, where);
+      const before = taken(core).length;
+      // A choice that stands closed and is not the first: the one before the finger's, where there is one.
+      const position = last - [core].length;
+      if (position <= FIRST) continue;
+      const number: Intent = { kind: 'quick', position };
+
+      pressed(core, focus, [number]);
+      expect(taken(core).slice(before), `${where}: the first press of the number sent the ride nothing`).toEqual([]);
+      const ring = ringPicture(core, focus);
+      expect(ring, `${where}: the ring stands on a choice`).not.toBeNull();
+      expect(ringPicture(core, focus), `${where}: and stays`).toBe(ring);
+      expect(saidOpen(core), `${where}: the choice the ring stands on is the one open`).toBe(ring);
+
+      pressed(core, focus, [number]);
+      expect(pickOf(taken(core).slice(before)), `${where}: pressed again, the number takes its card`).toBe(position);
+      seen += 1;
+    }
+    expect(seen).toBeGreaterThan(0);
   });
 });
