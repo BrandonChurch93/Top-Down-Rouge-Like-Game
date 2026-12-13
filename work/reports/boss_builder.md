@@ -1,5 +1,79 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 184: A MOVER. THE CUE B114: THE BOSS SAYS THE TELL OF THE BRIAR SNAG THE LAND'S RULE LAYS FOR THE GIANT BRIAR THRALL
+
+WRITTEN 7:16 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-b114`, three commits over the head of
+J 183, 5f48e82e320073a07bf81945145c757d39415c7f: the two tests red da077db7c5b7c1333438830f92b828ea9ae56988, the sender 1bbdbde8979db0266cc702aba0f4f1653a016fc5, this record on top.
+Main at origin is 02dfdff035c829feb1a1b9021385ca3a125d15e6 by the prober's word of 10:22 AM; it is not in my
+store and this head is not joined with it.
+
+THE ORDER. The lead's word of Dec 12, 6:45 PM MT, carried by floor reader 5 at 6:50 PM: "B114: the boss
+builder (J); my wait of Dec 4 is lifted for it." The cue (game-plan/sound/cues.tsv l.426, a must): "Giant
+Briar Thrall (LA2): light snag creak", "tell of a Briar Snag (0.60 s): after a completed Giant Hook, a root
+patch uncurls on the floor at the tip of the fan". The data's line: `enemy_la2_giant_briar_thrall|Briar
+Snags|tell`, an attackBeat (src/data/sound-triggers.json l.1502).
+
+WHAT WAS WRONG. Nobody said it. The mark is the enemies' (src/sim/enemies/lands/la2.ts, laySnag: owner
+'enemies', ownerId the giant's, in its tell), laid when the boss tells the rule of a completed Hook
+(landRuleEnded, R89). My look says the marks of owner 'boss' alone (beats.ts, sayMarks); the enemies say a
+card's stage and no rule's mark. Shown red on the real loop: 22 marks laid in 90 s of the fight, no tell.
+
+THE CURE, two files of mine.
+- `src/sim/boss/beats.ts`: new `sayRuleTells(state, ctx, body, stood)`: for each hazard not in `stood`, of
+  owner 'enemies', whose ownerId is the body's, in phase 'tell', where the data keys a line to this body, the
+  hazard's name and 'tell': one attackBeat 'tell' (the body's id and name, the hazard's id, name and class,
+  its place read whole, the tick it goes live), as a mark of the boss says it.
+- `src/sim/boss/index.ts`, `ruleEnded`: the ids of the standing hazards are taken before
+  `ctx.modules.enemies.landRuleEnded`, and `sayRuleTells` is called after it.
+No number, no rules math, no file of another owner.
+
+MY PICKS (rule 24), each with its undo.
+1. THE BODY'S OWN LINE ONLY. The data keys the same name to every body too (`*|Briar Snags|tell`, A055:
+   "Each time an enemy of the land starts the land rule"). The lead's word names B114 alone, and a line of
+   every body is the enemies' to send for their own; so I ask the body's own key and not `keyedBeat`. A giant
+   with no line of its own says none (the test's last clause). To undo: ask `keyedBeat` in `sayRuleTells`.
+   SAID to the enemies' builder at 7:15 PM: A055 has no sender I could find; if he sends it from laySnag he
+   leaves the giant out or tells me and I drop mine.
+2. THE HEAD STANDS OVER J 183's (one tree on my seat, no switch between heads). It needs nothing of O1137 or
+   O966. To undo: the two commits laid over c8c80272d7c123ca4dd2b37eeec5e1d40674dcf8 by a join's road.
+3. A SECOND TEST ON THE REAL LOOP, beside the fixture's: it holds the enemies' own rule and my sender
+   together. To undo: take the file out; the fixture's test stands alone.
+
+THE TESTS, both new, in `tests/sim/boss/`, no number of the game typed.
+- `giant-rule-tell.test.ts` (190 lines, md5 74e81297af399b6c36e8474086d36808), the fixture with a door of
+  the test's own, six clauses: the data's line; a completed Hook after which the rule lays its mark: one tell
+  on that tick with the mark, its place and its live tick; the rule lays nothing: no tell; a mark laid in the
+  same telling for another body is not said; each Hook says its own mark's tell once; a giant with no line
+  of its own says none. RED before the sender: 3 failed of 6. GREEN after: 6 of 6.
+- `giant-rule-tell-real.test.ts` (125 lines, md5 f38a56104cef60fcf70122aded37bdf3), every real module, the
+  enemies' own landRuleEnded wrapped and answering as it answers, the data's first fight of the rule's giant
+  (LA2.2) for a rider who stands, 90 s: every mark of the rule laid for the giant is first seen on a tick the
+  door was told of an end, in its tell, and is told once on that tick; nothing else is told under the name.
+  RED before the sender: 1 of 1 (no tell for 22 marks). GREEN after: 22 marks, 22 tells.
+
+RIDDEN, each alone, --fsModuleCache=false, on this tree with the sender laid: tsc 0; land-rule-ask 75 of 75;
+beats 38 of 38; land-rule-real 2 of 2; giant-death-land-rules 12 of 12; land-rule-stored 4 passed, 3 skipped.
+
+RED, SAID BEFORE THE PUSH, NOT OF THIS HEAD: `tests/sound/owed.test.ts` l.344, 1 failed of 133, by the same six
+lines as J 180 and J 181 hold (B283, B292, B293, B315, B323, B430; none mine). The same six with my two files
+turned back, and with breaker-la7.ts of c8c80272 laid: neither B114 nor O1137 moves it.
+
+THE OWED LINE STAYS, AND WHY. `tests/sound/owed.json` still holds B114. The owed test rides the bosses with
+stub enemies (tests/sound/bosses.ts), so no ride lays a snag and the line reads silent there, sender or not;
+l.362 (a listed line that is said) stays green. To lower it an acted ride is needed in `tests/sound/acts.ts`,
+not my file: the sound's builder's (core_math_builder), by floor reader 5's reading at 7:16 PM of the lead's
+ruling of Dec 3, 6:27 PM. HIS ANSWER, 7:17 PM: "I make the act in tests/sound/acts.ts and lower
+tests/sound/owed.json on MY head, once your head is named to me by its full sha; leave both files as they are
+in yours." So this head touches neither.
+
+A MOVER. One new event, attackBeat 'tell', for each snag laid for the giant in its fight (LA2.2). No state
+and no draw is changed. A STORED RIDE MAY MOVE where it counts or hashes events: the sheets of
+tests/lands/la2/rides count attackBeat. NOT MEASURED: no stored ride, no ride of tests/lands, not the whole
+list, not the rest of tests/sim/boss.
+
+ALSO, for the lead's list: B613 was sent already (my 511b2374; owed.json fell by it in 8d26ec65b1; both under
+the ONE head c8c80272). B247 waits the giants' painter's line of the trot's footfall keys (asked 7:15 PM).
+
 ## J 183: NO MOVER. ROW O966, A HOLDING TEST: A HELPER'S CHILD STANDS IN A GIANT'S CAP OF HELPERS. AND ROW O1407'S ONE STALE COMMENT IN breaker.ts
 
 WRITTEN 6:56 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o966`, three commits over the head of
