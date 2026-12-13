@@ -1,0 +1,124 @@
+{
+ "sheet": "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones, third sheet",
+ "row": "O1565 (10)",
+ "tree": "1a2b1431b68b8a03f912dcf39d831d3dad6ece9f",
+ "takes_made_for_this_sheet": 1,
+ "the_ward_takes_made": 2,
+ "the_plan": {
+  "file": "game-plan/ENEMIES-lords.md",
+  "line": 53,
+  "the_arena": "Sunlit ward inside the broken gate. Flagstone seams help judge lanes; grass and whole pieces of rubble stay beyond the rim. No hidden spikes under grass."
+ },
+ "the_take": {
+  "take": 2,
+  "file": "assets-src/floor-la1/original/ward_look_t2.png",
+  "bytes": 3519096,
+  "sha256": "dd7f4d9363fdf75a62bcd41ad8368415251ee5f2ea7fbf945f3133cb9d8f29b4",
+  "px": [
+   1254,
+   1254
+  ],
+  "mode": "RGB",
+  "made": "Dec 13, 2026, 8:10 AM MT, by the workspace's picture tool, generate_image, model gpt_image_2_6_sunburst named in the call, 1:1 and an opaque ground asked, ONE call, ONE try, inside the lead's grant of 12 takes (fb105 (3): \"A take inside its twelve is your own pick with your deputys read (pr247) and needs no word of mine.\"), on K1's bound passed on by floor reader 2 at 8:09:20 AM MT; the prompt read whole by floor reader 2 before the call.",
+  "prompt": "assets-src/floor-la1/prompts/prompt ward take 2.txt",
+  "the_prompts_sha256": "7730ad6c547a66e6b9e2bd06cb2a81cd0018e9e479193573668973ae8b5da6b3",
+  "record": "assets-src/floor-la1/prompts/ward take 2.json"
+ },
+ "the_approved_picture": {
+  "file": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
+  "sha256": "cf5179cb4859f71e782269ed8f6b6c1e0a7bbea61c0ea6743a26c254bc3f98a0",
+  "cut": [
+   836,
+   0,
+   1672,
+   470
+  ]
+ },
+ "kept": {
+  "the_takes_px": [
+   1254,
+   1254
+  ],
+  "the_first_pictures_px": [
+   1400,
+   1400
+  ],
+  "share_of_the_first_pictures_px": [
+   0.8957,
+   0.8957
+  ],
+  "mean_difference_of_a_px_of_255_outside_the_rings_line": 12.27,
+  "mean_difference_of_a_px_of_255_inside_the_rings_line": 25.43,
+  "mean_colour_inside_the_rings_line_the_first_picture": [
+   171.4,
+   139.2,
+   92.7
+  ],
+  "mean_colour_inside_the_rings_line_the_take": [
+   183.0,
+   141.5,
+   104.9
+  ],
+  "the_takes_mode_as_given": "RGB"
+ },
+ "the_take_before_by_the_same_lines": {
+  "the_takes_px": [
+   1254,
+   1254
+  ],
+  "the_first_pictures_px": [
+   1400,
+   1400
+  ],
+  "share_of_the_first_pictures_px": [
+   0.8957,
+   0.8957
+  ],
+  "mean_difference_of_a_px_of_255_outside_the_rings_line": 12.17,
+  "mean_difference_of_a_px_of_255_inside_the_rings_line": 24.22,
+  "mean_colour_inside_the_rings_line_the_first_picture": [
+   171.4,
+   139.2,
+   92.7
+  ],
+  "mean_colour_inside_the_rings_line_the_take": [
+   186.7,
+   145.9,
+   108.2
+  ]
+ },
+ "picks": {
+  "from": "assets-src/floor-la1/proof_ward_look.py",
+  "CLOSE": [
+   330,
+   480,
+   1070,
+   980
+  ],
+  "TWICE": [
+   420,
+   640,
+   780,
+   860
+  ],
+  "EDGE": [
+   40,
+   60,
+   620,
+   440
+  ],
+  "WHOLE_WIDE": 652,
+  "STAKES_PX": 40
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones, third sheet, the ward's take 2, a look, beside the pictures it was made from, take 1 and the approved picture - 1374x6221.jpg",
+   "bytes": 2818201,
+   "quality": 92,
+   "size": [
+    1374,
+    6221
+   ]
+  }
+ ]
+}
