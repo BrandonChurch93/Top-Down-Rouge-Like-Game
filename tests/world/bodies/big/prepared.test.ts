@@ -217,6 +217,10 @@ describe('the giants prepared up to the take', () => {
         // every key planned is cut (the opening's key is the part's `open-1`), each from a take that is KEPT
         expect(built.keyNames, folder).toEqual(plan.keys.map((k) => k.replace(/^opening-/, 'open-')).sort());
         expect(built.keys, folder).toBe(built.keyNames.length);
+        // a take not kept is no sheet of the build, neither by its name under original/ nor by the place its line names. It
+        // stands BEFORE the list below: that list, held equal to the kept takes, refuses the same build, so behind it this
+        // line could never speak; here it speaks first and names the take
+        for (const m of made.filter((x) => !x.kept)) for (const at of [`original/${m.file}.png`, pathOf(m)]) expect(built.sheets, `${folder} ${m.file}`).not.toContain(at);
         // the sheets a part is built of are the kept takes of its keys: a kept look is no sheet, no key is cut from it
         const kept = made.filter((m) => m.kept && m.piece !== 'look').map((m) => `original/${m.file}.png`).sort();
         expect(built.sheets, folder).toEqual(kept);
@@ -226,8 +230,6 @@ describe('the giants prepared up to the take', () => {
         const part = JSON.parse(readFileSync(join(SRC, folder, 'part.json'), 'utf8')) as { looks: { look: string; sets: Record<string, string[]> }[] };
         expect(part.looks[0]!.look, folder).toBe(plan.id);
         expect(Object.fromEntries(Object.entries(part.looks[0]!.sets).map(([clip, names]) => [clip, names.length])), folder).toEqual(built.clips);
-        // red control: a take not kept is no sheet of the build
-        for (const m of made.filter((x) => !x.kept)) for (const at of [`original/${m.file}.png`, pathOf(m)]) expect(built.sheets, `${folder} ${m.file}`).not.toContain(at);
       }
     }
   }, READ_MS);
