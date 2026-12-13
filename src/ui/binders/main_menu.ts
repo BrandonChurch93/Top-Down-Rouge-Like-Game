@@ -19,6 +19,7 @@ import type { SavedRun } from './fixtures/account';
 import { UNREADABLE, show as showCard } from './resume_panel';
 import { OPENS } from './g2/deeds';
 import type { Banner } from './g2/trouble';
+import { MOUNTS } from './stable';
 import { holdsNew } from './store';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
@@ -66,6 +67,12 @@ export interface MainView {
    * l.113; LEAD-RULINGS.md LR430 (2), (3)). Not named (a view made by hand): the file's own badge stands as composed.
    */
   fresh?: boolean;
+  /**
+   * The Stable holds a new mount (row O2722; LEAD-RULINGS.md LR430 (2): the badge stands "on Main's entry to that
+   * screen"; (3): "Each clears when nothing under it is new"): the gold `NEW` stands over STABLE while it does and
+   * STABLE is earned (`wearsStable`). Named only where it does, so a view of no new mount is the view it was.
+   */
+  freshStable?: true;
   /** The trouble of the save whose banner lies on Main, given by the app (not of the account). Not named: none. */
   trouble?: Banner;
   /** The ride kept, where the account hands it whole: the Resume card tells it. Not named: the card stands as its file composes it. */
@@ -175,9 +182,10 @@ export const WITH_NEW: Readonly<Partial<Record<MainMoment, MainMoment>>> = {
 export function momentOf(view: MainView, moments: readonly string[] = []): MainMoment {
   const of = listed(view);
   if (of === 'view_victory') return moments.includes(VICTORY_BUILT) ? VICTORY_BUILT : of;
-  // While the Store holds a new thing, the file composed with the badge and its room; where the window is told
+  // While the Store holds a new thing or the Stable a new mount, the file composed with the badge and its room
+  // (the room lies over the whole row of the doors, STABLE's as STORE's); where the window is told
   // to hold no such file, the file without it (no badge is laid where no room is composed).
-  const worn = view.fresh === true ? WITH_NEW[of] : undefined;
+  const worn = view.fresh === true || wearsStable(view) ? WITH_NEW[of] : undefined;
   return worn === undefined || (moments.length > 0 && !moments.includes(worn)) ? of : worn;
 }
 function listed(view: MainView): MainMoment {
@@ -215,6 +223,8 @@ export function show(elements: LayoutElement[], view: MainView, from?: Pick<Bind
     if (door === undefined) continue;
     if (view.doors.includes(door)) delete el.state; else el.state = 'locked';
   }
+  // STABLE's badge is laid from STORE's before STORE's is taken off: the file composes the one.
+  if (wearsStable(view)) layStableBadge(elements);
   if (view.fresh === false) clearBadge(elements);
   // The Resume card, where the file holds one: the ride kept, by the hands that lay it on the Resume panel.
   if (view.run && view.ride !== undefined) showCard(elements, { wallet: view.gold, open: view.open, run: view.ride });
@@ -225,6 +235,60 @@ export function show(elements: LayoutElement[], view: MainView, from?: Pick<Bind
 const NEW = 'menu.main.new';
 const isStore = (el: LayoutElement): boolean => el.text_key === STORE;
 const isBadge = (el: LayoutElement): boolean => el.text_key === NEW;
+/** The door of the Stable among Main's earned doors. */
+const STABLE: Door = 'stable';
+/** Whether STABLE wears the gold `NEW`: the Stable holds a new mount and its door is earned (a door that does not open is no entry). */
+export const wearsStable = (view: MainView): boolean => view.freshStable === true && view.doors.includes(STABLE);
+/** Whether two boxes on the page share ground. */
+const crossed = (a: number[], b: number[]): boolean =>
+  Math.min(a[X]! + a[W]!, b[X]! + b[W]!) > Math.max(a[X]!, b[X]!) + HAIR && Math.min(a[Y]! + a[H]!, b[Y]! + b[H]!) > Math.max(a[Y]!, b[Y]!) + HAIR;
+/** The list that holds an element, and its place there. */
+function placeOf(list: LayoutElement[], is: (el: LayoutElement) => boolean): { list: LayoutElement[]; at: number } | null {
+  for (let at = 0; at < list.length; at += 1) {
+    if (is(list[at]!)) return { list, at };
+    const under = placeOf(list[at]!.children ?? [], is);
+    if (under !== null) return under;
+  }
+  return null;
+}
+/**
+ * THE GOLD `NEW` OVER STABLE (row O2722, piece C; LR430 (2)). The planning composes the badge over STORE alone;
+ * the room it stands in lies over the whole row of the doors, and STABLE stands in that row.
+ * PICK O2722-1 (game-plan/LEAD-RULINGS.md l.553, LR430 (2): "on a tab that holds one (at the tab's top right
+ * corner, never over its label), and on Main's entry to that screen": that it stands there, and not where): a copy
+ * of the file's own badge, on STABLE as the file lays it on STORE: the door and its badge a pair in the door's
+ * box, the badge as large, as high over the door's top and as far in from the door's right side. Laid only on a
+ * file that holds the badge (so its room) and STABLE bare. To undo: `show` does not call this and `momentOf` asks
+ * `view.fresh` alone.
+ * PICK O2722-2 (game-plan/SCREENS-menus.md l.576: "where the tooltip above and below the entry would both cover a
+ * control, as on the upright phone, the same line stands as a notice plate": it speaks of a control, and of a
+ * badge under the tip neither it nor LR430 says a word): where the lock tip open in the file would lie on the
+ * badge (the sideways phone, the tip over CODEX), the badge is not laid while that tip is open; the next tap
+ * puts the tip away (LR243) and the badge stands again. Why: the composer keeps a lock tip clear of a badge
+ * by laying the tip in the room beside it (pipeline/compose/moments/main_menu.py, `lock_tip_`, the pick of row
+ * O2418), and a binder lays no tip: its words are the library's to break. NOT DONE: the files composed with that
+ * tip beside STABLE's badge. To undo: take the lines of `tip` out.
+ */
+function layStableBadge(elements: LayoutElement[]): void {
+  const pair = placeOf(elements, (el) => (el.children ?? []).some(isStore) && (el.children ?? []).some(isBadge));
+  const at = placeOf(elements, (el) => el.text_key === doorKey(STABLE));
+  if (pair === null || at === null) return;
+  const kids = pair.list[pair.at]!.children!, [store, badge, door] = [kids.find(isStore)!, kids.find(isBadge)!, at.list[at.at]!];
+  if (store.box === undefined || badge.box === undefined || door.box === undefined) return;
+  const inset = store.box[W]! - (badge.box[X]! + badge.box[W]!);
+  const [stands, tip] = [boxOnPage(elements, (el) => el === door), boxOnPage(elements, (el) => (el.children ?? []).some(isLockLine)) ?? boxOnPage(elements, isLockLine)];
+  if (stands === null) return;
+  const mine = [stands[X]! + door.box[W]! - inset - badge.box[W]!, stands[Y]! + badge.box[Y]!, badge.box[W]!, badge.box[H]!];
+  if (tip !== null && crossed(mine, tip)) return;
+  at.list[at.at] = {
+    name: pair.list[pair.at]!.name.replace(store.name, door.name),
+    box: [...door.box],
+    children: [
+      { ...door, box: [store.box[X]!, store.box[Y]!, door.box[W]!, door.box[H]!] },
+      { ...structuredClone(badge), box: [door.box[W]! - inset - badge.box[W]!, badge.box[Y]!, badge.box[W]!, badge.box[H]!] },
+    ],
+  };
+}
 /**
  * THE GOLD `NEW` OVER STORE (row O2418; game-plan/SCREENS-menus.md l.113: "gold `NEW` over Store ... `NEW` is
  * earned, not a sale tag"; LEAD-RULINGS.md LR430: "(2) The gold `badge` ... stands ... on Main's entry to that
@@ -619,6 +683,7 @@ export function viewOf(account: Kept, was?: MainView): MainView {
     ...(account.run === UNREADABLE ? { unread: true as const } : {}),
     ...(victory === undefined ? {} : { victory }), ...(was?.trouble === undefined ? {} : { trouble: was.trouble }),
     fresh: holdsNew(account),
+    ...(MOUNTS.some((m) => (account.fresh ?? []).includes(m.id)) ? { freshStable: true as const } : {}),
     ...(rideOf(account) === undefined ? {} : { ride: rideOf(account)! }),
     // The receipt of a ride just abandoned stays while Main stands (LR385); none beside a ride kept, none of nothing kept.
     ...(was === undefined || hasRun(account) === true || receiptOf({ ...was, run: false }) === null ? {} : { receipt: was.receipt! }),

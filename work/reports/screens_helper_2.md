@@ -4,6 +4,104 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O2722, G2'S HALF, PIECE C OF THREE: THE GOLD NEW OVER MAIN'S STABLE; PIECE A'S HAND-IN; WHAT I GOT WRONG IN PIECE A'S ENTRY (11:03 AM Dec 13, 2026 MT, clock read)
+
+One head over piece A's head bbe7a3481f46e035d33a133cad01674038450445 (itself over main
+48c727d8190b75617725200e34f229c76987478a) on the same name agent/screens-2-o2722; its full sha is in the mail.
+src/data/MANIFEST.json NOT moved; no made file, no layout, no stored ride, no picture moved.
+
+### Piece C: what it is
+- THE PLAN: game-plan/LEAD-RULINGS.md l.553, LR430 (2): "The gold `badge` (LR247 (20)) stands on the thing, on a tab
+  that holds one (at the tab's top right corner, never over its label), and on Main's entry to that screen."
+  (3): "Each clears when nothing under it is new."
+- THE FAULT, STATED by reads: Main told the Store's new things alone (src/ui/binders/main_menu.ts,
+  `fresh: holdsNew(account)`); a mount won, written into the account's list of the new by src/app/settle.ts, showed
+  nothing on Main's entry to the Stable.
+- THE CURE, src/ui/binders/main_menu.ts alone, 67 in, 2 out: `MainView.freshStable` (named only where the account's
+  list holds a mount of the Stable's `MOUNTS`); `wearsStable` (the mark and STABLE earned); `momentOf` takes the
+  file composed with the badge's room where STORE or STABLE wears; `layStableBadge` lays a copy of the file's own
+  badge on STABLE before STORE's is taken off; `viewOf` names the mark. src/app is not touched: the app hands the
+  account to `viewOf` as before.
+- NO COMPOSED FILE IS NEEDED FOR THE BADGE ITSELF. Piece A's entry below says "Composed Main files with a NEW over
+  STABLE are owed": WRONG as written. STATED by reads of the carried files: STORE, STABLE and CODEX stand in one
+  row and the room the `*_new_*` files keep lies over the whole row. What IS owed is the one case under PICK
+  O2722-2.
+- PICK O2722-1, marked at `layStableBadge` (LR430 (2) says that the badge stands on Main's entry and not where):
+  on STABLE as the file lays it on STORE: as large, as high over the door's top, as far in from the door's right
+  side. Undo: `show` does not call `layStableBadge` and `momentOf` asks `view.fresh` alone.
+- A FIND ON THE WAY, MEASURED by the test before the cure's second half (10:50:26 to 10:50:36, 1 failed | 3 passed
+  (4), "over a word") and STATED by reads of the files: on the sideways phone, at the three sizes, under no banner
+  and under the storage banner, CODEX's open lock tip stands over the doors' row (at 100%: 629..793 by 265..316)
+  and STABLE's badge would stand under it (585..643 by 307..327). On the iPad and the computer the tip is below the
+  doors; on the upright phone the notice is far above.
+- PICK O2722-2, marked at the same place (game-plan/SCREENS-menus.md l.576 speaks of a tip that covers a control
+  and of no badge): where the open lock tip would lie on the badge, the badge is not laid while the tip is open;
+  the next tap puts the tip away and the badge stands again. Why: my composer's pick of row O2418
+  (pipeline/compose/moments/main_menu.py l.143 to l.149, `lock_tip_`) keeps a tip clear of STORE's badge by laying
+  the tip in the room beside it, and a binder lays no tip. Undo: take the lines of `tip` out of `layStableBadge`.
+- NOT DONE: the files composed with CODEX's tip in the room beside STABLE's badge (the sideways phone; a compose
+  run, K1's line; named to the keeper for a row). NOT HELD: the page as drawn; a still is owed with the hand-in's
+  question. The Stable clears a mount on a tap alone (row O3735), so Main's badge over STABLE stands until each
+  new mount's tile has been tapped.
+
+### Piece C: the test and the measures (MEASURED, each ride alone, vitest by its bin, --fsModuleCache=false)
+- tests/ui/binders/main-new-over-stable.test.ts, new, 153 l., four `it`: the fixture; (1) the view's mark; (2)
+  the badge over STABLE in every window and every Main whose doors take a press, with STORE's own as before, and
+  none under an open tip; (3) a STABLE not earned wears none.
+- A FAILING TEST FIRST: on piece A's head, the test as first written (136 l.), 10:49:03 to 10:49:11: 2 failed | 2
+  passed (4), clauses (1) and (2).
+- THE CLAUSE OF THE YIELD was written into clause (2) after the find and BEFORE any commit: no stored clause was
+  turned. It asks: where a word of the open tip would lie on the badge's place, none over STABLE; else one, with
+  every measure; and that the yields are fewer than the other open tips and more than none.
+- GREEN: 10:54:42 to 10:54:52, 4 passed (4); after the PICK marks were worded (comment lines alone: the bodies
+  without their comment lines differ in 0 lines), 11:03:16 to 11:03:26, 4 passed (4). tsc alone exit 0 (11:03:10).
+- NEIGHBOURS on the cure, each alone: main-new-badge.test.ts 6 passed (10:55:17); main_menu.test.ts 20 passed
+  (10:55:32); tests/app/mount-fresh.test.ts 2 passed (10:55:50); tests/app/mount-road.test.ts 6 passed
+  (10:56:20); g2-view.test.ts 10 passed (10:56:50). 95 test files import the binder: NOT RIDDEN by me, K1's list.
+- FIVE CONTROLS on made bodies (K1's word 10:58:26; floor reader 5's read 10:59:44, no line against), one a call,
+  each 1 failed | 3 passed (4) at the clause named and no other, the cure's body back each time: the earned door
+  unasked, clause (3) (10:59:50); the yield out, clause (2) (11:00:10); a yield at every open tip, clause (2)
+  (11:00:28); the view's mark out, clause (1) (11:00:47); the badge from the left, clause (2) (11:01:01).
+  They were ridden on the body BEFORE the two PICK marks were worded (771ecac8195feb100d672083b2e7ce19); the body
+  committed (7c63cb5633ee287d00c6b9a9ef3168bb) differs from it in comment lines alone.
+
+### Piece A after its entry
+- HANDED IN: head bbe7a3481f46e035d33a133cad01674038450445, pushed 10:37:24 to 10:37:30 to the new name
+  agent/screens-2-o2722 (floor reader 1's PASSED 10:36:19, K1's word 10:37:19); mail g2s221.
+- THREE THINGS WRONG OR SHORT IN PIECE A'S ENTRY, found by reading game-plan/rulings/LR511.md l.174 whole AFTER the
+  hand-in (mail g2s222): (1) a NOT DONE not named: a thing is new "until it has stood whole in view once in its
+  own place"; the head clears on a tap alone. Row O3735, mine, after piece B. (2) I wrote "NO PICK in piece A"
+  and then asked for a PICK mark at the `tagged` line: the lead's g2s206 (2) rules it the plan's own letter
+  (LR511 (17)(ae)), NO pick mark; the Store's mark at store.ts l.155 to l.159 is a mark too many, said to the
+  keeper for row O3063 (1); I turn no line of the Store. (3) My pick of the tile's foot for the tag is WITHDRAWN:
+  the plan says "never on the thing's picture nor on its name".
+- "held by no test of mine", of the app's deed that takes a mount's id out: written WITHOUT a search of tests/.
+  Searched after: the deed's name stands in my new test alone; UNKNOWN whether tests/app holds it unnamed. Row
+  O3734, the app builder's, lent to the tools builder.
+- floor reader 1's small things, kept: the guard at l.90 of stable-new-account.test.ts is shown red by no control;
+  the type check on commit A's own tree was measured by nobody (K1: "No type check more is asked").
+- PIECE B (the tag in sight on the tile), by the lead's g2s206: a room of its own over the tile, only a mount new
+  now has it, the check mark keeps its corner; ONE SHEET is owed before any line (flush right and centred, three
+  windows); not begun beyond reads.
+
+### Other rows, where they stand
+- O3683: SKIPPED; its probe imports src/ui/binders/g2/banner-room.ts, which stands in 84302c42 alone. Waits with
+  O3615, O3434, O3468 on that head (mail g2s223).
+- O3700, A PROBE ALONE (scratch; STATED until a test holds it; mail g2s224): the rank `up_healing` at each of its 5
+  ranks on both phones at the three sizes (30 of 600 cases): the two figures need 2 lines, 67.5 in a box 34. Four
+  dyes on the computer at the three sizes: the prompt's title word 118 in 117.5. Found weapons, armour, banners,
+  card frames, horse cloth: none over. The cure waits on O3651's head 8e07935927198bf870ce6bc762b668d959c83eca.
+- O3701 waits on the same head.
+
+### Slips, mine
+- origin/main in my clone reads 988badfcc1f3260a6bc346f61221a67cef699955, not main: one file read by that name came
+  old. Unchecked files are read by main's full sha (K1: no fetch).
+- /tmp/g2stable stood at 8,141,550 B for some minutes (a list of names, 5,922,505 B); removed by its whole path.
+- /tmp/g2p was taken when I wrote into it (no file overwritten). Two prints over 40 lines.
+- I read the plan line whole only AFTER piece A's hand-in.
+- A slip my running notes name "a grep before a ride": its detail is not in my notes, UNKNOWN beyond the name.
+  The rule I keep: one ride a command, and no log read in that command ahead of the ride.
+
 ## O2722, G2'S HALF, PIECE A OF THREE: A NEW MOUNT'S TILE TAPPED IS SEEN; THE STILL OF O3651'S PROMPT; O3468 SKIPPED; OVER MAIN 48c727d8 (10:15 AM Dec 13, 2026 MT, clock read)
 
 One head over main 48c727d8190b75617725200e34f229c76987478a on the name agent/screens-2-o2722; its full sha is
