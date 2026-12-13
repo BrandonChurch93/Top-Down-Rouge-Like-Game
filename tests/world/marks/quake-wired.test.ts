@@ -74,6 +74,7 @@
 //   strip are asked on it, and one more on all four rides: no ivory line beyond the wall's face but for a
 //   hair, and on the fourth ride the band lies over such places (the cut is no empty word there).
 // No number of the game is typed: the band is read off the rules' hazard, the ticks' sizes off numbers.ts.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { levels } from '../../../src/data/index';
@@ -81,6 +82,7 @@ import type { Hazard, HazardShape, LevelId } from '../../../src/sim/contract/ind
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { REDUCE_MOTION_BIT, SHOCK_TICKS, STRIP, chevronStep, paintNumbers } from '../../../src/world/marks/numbers';
 import { hazard } from '../../../src/world/marks/paint';
+import { packState } from '../../../src/world/marks/dev/pack-state';
 import { standingStone } from '../../../src/sim/boss/breaker-la7';
 import { bossBody, bossFixture, hazard as hazardOf, inside, own, rideTo, tick, warn } from '../../sim/boss/helpers';
 import { reader, recorder, type Part } from './raster';
@@ -709,5 +711,65 @@ describe.each(HOLE_RIDES)('MARKS 210: the strip behind the Boggart\'s stone, the
       expect(beyond, 'places of a side beyond the wall\'s face').toBeGreaterThan(0);
       expect(banded, 'of them, places the band lies over').toBeGreaterThan(0);
     }
+  });
+});
+
+/** The Quake as the dev page keeps it: one tick of the tell and one of the strike, each the rules' hazard whole. */
+interface Kept { tell: { k: number; hazard: Hazard }; strike: { k: number; hazard: Hazard } }
+/** A hazard's places and ticks, as the page's lay moves them. */
+interface Moved { ownerId: number; shape: { of: { x: number; y: number }; hole: { x: number; y: number } }; mark: { shape: { x: number; y: number }; from: number }; liveAt: number; endAt: number; tellAt: number }
+
+describe('MARKS 210: the dev page\'s Quake with its strip is the rules\' own (rows O2625, O2626: the picture\'s lay)', () => {
+  const kept = (): Kept => JSON.parse(readFileSync(new URL('../../../src/world/marks/dev/quake-strip.json', import.meta.url), 'utf8')) as Kept;
+  const stepOf = (step: 'tell' | 'strike', k: number): Seen => {
+    const s = rideOf(STONE_LAND, { shelter: true }).find((x) => x.step === step && x.k === k);
+    if (!s) throw new Error(`the ride has no ${step} ${k}`);
+    return s;
+  };
+
+  it('the kept file holds the rules\' hazard of the plain sheltered ride at its two ticks, to the bit; and the strike\'s band lies over the strip there', () => {
+    const file = kept();
+    for (const step of ['tell', 'strike'] as const) expect(file[step].hazard, step).toEqual(stepOf(step, file[step].k).rule);
+    const live = file.strike.hazard.shape;
+    if (live.kind !== 'holed') throw new Error('the kept strike has no hole');
+    const band = bandOf(live.of, 'the kept strike');
+    const near = Math.hypot(live.hole.x - band.x, live.hole.y - band.y) - Math.hypot(live.hole.hx, live.hole.hy);
+    expect(band.rInner).toBeGreaterThan(near);
+  });
+
+  it.each(['tell', 'live'] as const)('the lay `quake` with the marks at %s lays that hazard alone, moved whole so that the rider stands in the strip\'s middle, at the page\'s tick; and the scene lists it with the ride\'s hole', (marks) => {
+    const step = marks === 'live' ? 'strike' : 'tell';
+    const want = kept()[step];
+    const { state, tick: now } = packState({ land: `LA${STONE_LAND}`, pack: 'none', marks, lay: 'quake' }, 16 / 9);
+    expect(state.hazards).toHaveLength(1);
+    const h = state.hazards[0]!;
+    const moved = structuredClone(want.hazard) as unknown as Moved & { id: number };
+    const dx = state.rider.pos.x - moved.shape.hole.x;
+    const dy = state.rider.pos.y - moved.shape.hole.y;
+    const dt = now - ((marks === 'live' ? moved.liveAt : moved.tellAt) + want.k);
+    for (const at of [moved.shape.of, moved.shape.hole, moved.mark.shape]) {
+      at.x += dx;
+      at.y += dy;
+    }
+    moved.liveAt += dt;
+    moved.endAt += dt;
+    moved.tellAt += dt;
+    moved.mark.from += dt;
+    // No body of the page made it (as every mark of that page).
+    moved.ownerId = -1;
+    moved.id = h.id;
+    expect(h).toEqual(moved);
+    const model = new SceneModel();
+    state.clock.tick = 0;
+    model.tick(state, []);
+    state.clock.tick = now;
+    model.tick(state, []);
+    const items = model.list(state, 0).filter((it) => it.id === h.id && it.kind === 'hazard' && it.edges !== true && it.line !== true);
+    expect(items).toHaveLength(1);
+    const hole = items[0]!.hole;
+    const ridden = stepOf(step, want.k).items[0]![0]!.hole;
+    if (!hole || !ridden) throw new Error('no hole said');
+    expect(hole.size).toBeCloseTo(ridden.size, 9);
+    expect(hole.size2).toBeCloseTo(ridden.size2, 9);
   });
 });
