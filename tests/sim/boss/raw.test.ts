@@ -47,8 +47,8 @@ const BESIDE_RADII = 2;
 /** How long a ride goes on after its first mark that hurts, in seconds of the game's clock: the test's own span, no number of the game. */
 const RIDE_ON_S = 20;
 
-/** What a mark that hurts was when it was first seen: the hazard's own words, kept (the hazard itself moves on). */
-interface Mark { attack: string; class: DamageClass; raw: number }
+/** What a mark that hurts was when it was first seen: the hazard's own words, kept (the hazard itself moves on), and the tick of the ride it was first seen on. */
+interface Mark { attack: string; class: DamageClass; raw: number; at: number }
 
 /**
  * The marks of the boss's that hurt, each once, in the order laid: from the fight's start to its first, and
@@ -63,7 +63,7 @@ function strikes(f: BossFixture, beside = false): Mark[] {
     for (const h of f.state.hazards) {
       if (h.owner !== 'boss' || h.effect !== undefined || h.raw === undefined || marks.has(h.id)) continue;
       if (marks.size === 0) end = i + f.ctx.ticks(RIDE_ON_S);
-      marks.set(h.id, { attack: h.attack, class: h.class, raw: h.raw });
+      marks.set(h.id, { attack: h.attack, class: h.class, raw: h.raw, at: i });
     }
     if (f.state.boss === null) break;
     if (beside) rideRound(f, bossBody(f).radius * BESIDE_RADII, 0);
@@ -100,6 +100,7 @@ describe("a boss's strike before armour", () => {
       let struck = 0;
       let chased = 0;
       let marks = 0;
+      let later = 0;
       const attacks = new Set<string>();
       for (const x of FIGHTS.filter((y) => y.land === land.number)) {
         const f = bossFixture({ level: x.level });
@@ -126,6 +127,8 @@ describe("a boss's strike before armour", () => {
         }
         for (const h of laid) {
           marks += 1;
+          // Laid after the tick of the ride's first mark: only a ride that went on sees it.
+          if (h.at > laid[0]!.at) later += 1;
           attacks.add(h.attack);
           const want = stepped(f, h.class) * factor;
           if (!same(h.raw, want)) faults.push(`${x.level} ${x.who}: ${h.attack} ${h.class} raw ${h.raw}, the plan's ${want}`);
@@ -136,8 +139,11 @@ describe("a boss's strike before armour", () => {
       expect(struck + struck).toBeGreaterThan(fights);
       // Every fight is judged by a mark it laid: on the rider who stands, or on the one at its side.
       expect(struck + chased).toBe(fights);
-      // The ride went on: more marks were judged than fights, of more than one attack.
+      // More marks were judged than fights, of more than one attack.
       expect(marks).toBeGreaterThan(fights);
+      expect(attacks.size).toBeGreaterThan(1);
+      // The ride went on (RIDE_ON_S): more marks than fights were laid after the tick of a ride's first.
+      expect(later).toBeGreaterThan(fights);
       seen.push(`land ${land.number}: ${fights} fights, ${struck} judged on a rider who stands, ${chased} on one at the boss's side, ${marks} marks of ${attacks.size} attacks`);
       expect(faults, faults.join('\n')).toEqual([]);
     });
