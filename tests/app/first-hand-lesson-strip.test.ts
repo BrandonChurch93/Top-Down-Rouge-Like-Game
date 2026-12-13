@@ -72,6 +72,8 @@ const PICK = 'card:0';
 /** Less than this of a file's unit is the rounding of the page's sums, not a plate over a part. Not a value of the game. */
 const HAIR = 1 / 2;
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
+/** A slot of the HUD's build rows and a piece that goes with it, as every file names them (src/ui/bind.ts `bindHud`). */
+const ROW = /^(weapon|relic) slot \d+( .*)?$/;
 
 /** The hand that stands open, or null. */
 function handOf(core: Core): HandOverlay | null {
@@ -164,9 +166,13 @@ function look(core: Core, moment: string): Look {
   const over = (part: Part): boolean => part.rects.some((rect) => plateRects.some((plate) => laps(plate, rect, hair)));
   const counted = (part: Part): boolean => !part.pressed && !ground.includes(part.name);
   const met = under.parts.filter((part) => counted(part) && over(part)).map((part) => part.name);
-  // The hand without its lessons lays the same list in the same order, the plates aside.
-  expect(under.parts.map((part) => part.name), 'the hand under its lessons lays the list of the hand without them, and its plates after it').toEqual(without.parts.map((part) => part.name));
-  const gone = without.parts.filter((part, n) => part.rects.length > 0 && under.parts[n]!.rects.length === 0);
+  // The hand without its lessons lays the same list in the same order, the plates aside, and aside the rows of
+  // the build a hand lays under its lessons where it draws no strip (addendum 037, rule 6; row O3449,
+  // src/ui/binders/first-hand-rows.ts): they are counted among the parts no plate may meet (`met`, above).
+  const rows = under.parts.filter((part) => ROW.test(part.name) && !without.parts.some((other) => other.name === part.name));
+  const listed = under.parts.filter((part) => !rows.includes(part));
+  expect(listed.map((part) => part.name), 'the hand under its lessons lays the list of the hand without them, and its plates and the rows of its build after it').toEqual(without.parts.map((part) => part.name));
+  const gone = without.parts.filter((part, n) => part.rects.length > 0 && listed[n]!.rects.length === 0);
   return { hand: handOf(core)!.handNo, plates: under.plates.length, met, taken: gone.map((part) => part.name), takenForNothing: gone.filter((part) => !over(part)).map((part) => part.name) };
 }
 
