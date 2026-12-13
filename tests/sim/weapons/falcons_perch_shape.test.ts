@@ -26,6 +26,9 @@
 //  7. the waiting shape's radius is the radius of the dive's own shape;
 //  8. (the Falcons alone: a rank adds a bird) when the flock's count changes, every waiting shape is a new
 //     one from that tick: a new id and a word of the new count.
+//  9. the weapons' door (the contract's `shapeHits`; shape_hits.ts) says of every waiting shape, on every
+//     tick: it hits nothing. One rule that is not the weapons' reads the list and asks that door of each shape
+//     (src/sim/contract/README.md, row W1: the pop of Fae Glamour): a bird that waits pops nothing.
 // That no hit moves by it is held by tests/sim/weapons/hits_before.test.ts (the three flocks are rows of it).
 //
 // The beds stand on the view of 1 BY NAME (helper.ts, weaponFixture: BED_VIEW): no test here is about the
@@ -34,6 +37,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { cos, sin } from '../../../src/core/math';
 import { settingNumber } from '../../../src/data/index';
+import { shapeHits } from '../../../src/sim/contract/index';
 import type { Vec, WeaponShape } from '../../../src/sim/contract/index';
 import { TURN, facingAngle } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
@@ -222,6 +226,21 @@ for (const flockCase of FLOCKS) {
         expect(seen.has(back!.shape.id)).toBe(false);
         expect(waits(fx, id).length).toBe(n);
         for (const radius of diveRadius) expect(back!.shape.shape.kind === 'circle' ? back!.shape.shape.r : NONE).toBe(radius);
+      });
+
+      it(`${r.label}, 9: the weapons' door says of every waiting shape on every tick: it hits nothing (the contract's \`shapeHits\`), a foe in reach and dives flying or none`, () => {
+        const { fx, watch } = bed();
+        let asked = NONE;
+        for (let t = NONE; t < watch + watch; t++) {
+          // Half the watch with nothing in reach, half with a body the birds dive at.
+          if (t === watch) foeInReach(fx);
+          run(fx, ONE);
+          for (const x of waits(fx, id)) {
+            asked += ONE;
+            expect(shapeHits(fx.state, fx.ctx, x.shape), `the bird ${x.bird} at tick ${fired(fx)}`).toBe(false);
+          }
+        }
+        expect(asked).toBeGreaterThan(watch);
       });
     }
   });
