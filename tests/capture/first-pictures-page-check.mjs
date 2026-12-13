@@ -38,6 +38,7 @@ import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, readJson } from '../../tools/lib.mjs';
 import { call, loadRide, openGamePage, openLivePage, windowsAsked } from '../../tools/lib/game-page.mjs';
 import { SEAM } from '../../tools/playproof.mjs';
+import { pressesOf } from './first-pictures-presses.mjs';
 
 let bad = 0;
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`first-pictures page-check: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
@@ -160,7 +161,8 @@ const named = words.includes('--window') ? words[words.indexOf('--window') + 1] 
 const cfg = readJson('config/showcase.json');
 const all = windowsAsked(null, cfg);
 const [window] = named === null ? all : windowsAsked([named], cfg);
-const finger = all.find((w) => w.touch === true) ?? null;
+/** The device's own presses and the window each rides in (tests/capture/first-pictures-presses.mjs; the keeper's row O3696). */
+const presses = pressesOf(window, all);
 const ride = readdirSync(at('replays')).filter((name) => name.endsWith('.json')).sort()[0];
 const NEEDS = ['openScreen', 'controls', 'screen', 'run', 'clock', 'advance', 'renderGame', 'gamePng', 'loadReplay'];
 /** The pictures a press may take until its ride stands: this check's own patience, no number of the game. */
@@ -172,7 +174,7 @@ const LOOK_MS = 100;
 ensureBuilt();
 const site = await serveDist();
 const launched = await launch();
-console.log(`first-pictures page-check: ${launched.version}, ${launched.drawing}; the window ${window.name}${finger ? `, the finger's window ${finger.name}` : ''}; the stored ride ${ride}`);
+console.log(`first-pictures page-check: ${launched.version}, ${launched.drawing}; the window ${window.name}; the device's own presses: ${presses.map((p) => `${p.device} in the window ${p.window.name}`).join(', ')}; the stored ride ${ride}`);
 try {
   // The sight: the plain page by its own frames, a ride begun by the tool's door, the page's own pictures read.
   {
@@ -243,7 +245,7 @@ try {
   }
 
   // The device's own press: the mouse, and a finger where a window takes one.
-  for (const [device, where] of [['the mouse', window], ...(finger ? [['a finger', finger]] : [])]) {
+  for (const { device, window: where } of presses) {
     const opened = await openGamePage(launched.browser, site.url, where, { needs: NEEDS });
     try {
       const { screen, id, control } = await title(opened.page);
