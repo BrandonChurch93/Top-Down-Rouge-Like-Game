@@ -101,6 +101,98 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 19, ON A REACH MADE ANEW ON 2a946e5b: 41 CHANGES OF THE GIANT'S AND THE FRAME'S LINES, 31 CAUGHT, 10 STOOD: 3 HELD NOW BY TWO NEW TEST FILES (A GEM'S WAY TO THE MIDDLE OF A RING AWAY FROM THE WORLD'S MIDDLE; THE SOLIDS HANDED AS `behind`; THE SLIDE OF A RUNNER'S RING FROM A MAP'S WALL), 7 TIES AND DEAD LINES BY READING. NO LINE OF src. (7:24 PM MT, Dec 12, 2026, clock read)
+
+THE ORDER: the keeper's row O3041 (the sweep of the frame's lines by changed signs); the lead's br218 of
+Dec 12 (5:21 PM): "SWEEP 19: YES on your seat as the prober read it ... Sweeps 1 to 18 stand as
+measured"; his br221 (6:47 PM), my own open rows first. Every step on the seat on the prober's lines (K1),
+each named to him first or, from his standing leaves of 6:36:46 PM, told after.
+
+THE TREE: 2a946e5ba3912e9e8a1205d825378027a0a12efd, laid whole on my thirteen sparse lines. This head is
+two commits over it: aa47d0492ad90aca16ee9c8459e62ae7f7aeb7fa, the two new test files (299 lines), and
+this record's commit, which changes this file alone. No file of src is touched, no stored ride, no line
+of the data.
+
+THE TOOL (scratch, never committed): the sweep's tool of sweep 18 with three turns, each read by the
+prober before it rode: every ride under GIT_NO_LAZY_FETCH=1 with --fsModuleCache=false and --bail=1 and
+a floor of free disk (2,289 MiB) that ends the ride's group; the 488 test files that can reach the
+frame in three sets by today's timings (list 1: 157 quick files; list 2: 285 files, ridden in three
+parts of 95; 46 slow files outside both lists); a change is ridden against list 1 first and, where it
+stands, against the three parts of list 2 one after another.
+
+THE REACH, made anew on this tree before the sweep (two rides of a probe, 5:22:10 to 5:23:14 PM MT, each
+1 passed of 1, the five files back by cmp, the probe taken out; the counts are the probe's own, STATED):
+the Giant's fight runs 1,631 lines of src/sim/boss/index.ts (1,551 at sweep 18), 286 of kit.ts, 76 of
+beats.ts; the Ogre's beyond him 259 of index.ts (252), 2 of breaker.ts, 79 of breaker-la1.ts.
+
+SWEEP 19, MEASURED by the rides' exit codes (seed 19; 41 changes: 36 of lines of index.ts no sweep had
+changed, 5 second signs of beats.ts):
+  LIST 1, 157 files, 5:31:33 to 5:50:12 PM MT: 28 caught, 13 stood. Lowest free 2,307 MiB.
+  LIST 2, PART 1, 95 files, 5:55:05 to 6:24:12 PM MT, the 13: 2 caught (l.3446, l.4471), 11 stood. 2,299 MiB.
+  LIST 2, PART 2, 95 files, 6:25:46 to 6:46:05 PM MT, the 13: 1 caught (l.440), 10 stood. 2,325 MiB.
+  LIST 2, PART 3, 95 files, 6:47:38 to 7:12:41 PM MT, the 10 that stood both: 0 caught. 2,298 MiB.
+  After each: no ride left, the five files equal to their kept copies by cmp, git status 0 lines.
+  SO: 31 caught, 10 stand after all 442 files of the two lists. Each ride was alone on the seat but for
+  the slips named to the prober (reads by rg beside part 3, no git, nothing written).
+
+THE TEN THAT STOOD (src/sim/boss/index.ts; the readings are STATED, by reading, unless a ride is named):
+  l.498, `const whole = gates.bodyR + bandL` (ringSpot, form B of O2683), the plus to a minus: A REAL
+    HOLE. It is the length a gate's blind ground is drawn at behind a solid and behind a map's wall. The
+    files that slide a ring have a round prop behind a gate, and the shortest way there is aside of the
+    prop, which reads no such length. HELD NOW: tests/sim/boss/runner-lock-behind.test.ts, its last two
+    cases (a wall of the map behind one gate and a long prop behind the other: the ring slides straight
+    from the wall by the Runner's own width). RED under the change, MEASURED 7:22:54 to 7:23:07 PM MT:
+    exit 1, 2 failed of 4 ("expected 0.22499999999999898 to be less than 0.001").
+  l.637, `gates.behind === undefined ? stood : heldBy(gates.behind)` (ringSides, the lead's bb59), ===
+    to !==: A REAL HOLE. Every file hands the lock the same solids as the near list and as `behind`, so
+    the word read the wrong way round changed nothing. HELD NOW: the same file's first two cases (two
+    props handed as `behind` alone; the same two as the near list with an empty `behind`). RED under the
+    change, MEASURED 7:22:34 to 7:22:48 PM MT: exit 1, 2 failed of 4.
+  l.4459, `hypot(middle.x - at.x, middle.y - at.y)` (gemPlace, addendum 012 rule 10), the first minus to
+    a plus: A REAL HOLE. Every file of the gems has the knight where the fixture puts him, where both of
+    the middle's numbers are nothing, and a sum is a difference there. With the ring anywhere else the
+    way handed to the field's freePlaceAlong is no unit way, and a place the call gives short of the
+    middle can be read as past it. HELD NOW: tests/sim/boss/escape-gems-aside.test.ts (both forms of the
+    Runner, the knight aside on both axes). RED under the change, MEASURED 7:22:10 to 7:22:29 PM MT:
+    exit 1, 2 failed of 2 ("gem 0: a unit way: expected 0.8356010126946427 to be less than 0.001").
+  l.493, `gates === null || behind === null || ...`, the first || to &&: CHANGES NOTHING. `behind` is
+    null wherever `gates` is (l.446), so the two words say one thing.
+  l.3484, `dist(p, off) < off.r` to <= (entryOf): A TIE, a place of the wall exactly on a circle's rim.
+  l.4460, `whole > 0` to >=: A TIE, a gem's place that is the ring's middle, which a ring of no radius
+    alone has.
+  l.4462, `> whole` to >=: CHANGES NOTHING: where the call gives the middle itself, the middle is taken
+    either way.
+  l.4470, `step >= GEM_STEPS` to >: one step more of a walk that no field of the game makes as long as
+    that (a guard against a walk with no end, 1 << 12 steps).
+  l.4472, `left <= off` to <: A TIE, the way left to the middle equal to the field's move to the bit.
+  l.4511, `if (!FALL_HOLDS_HANDS) return false`, false to true: A DEAD LINE while the word is the
+    constant true (l.4496): the line of the undo.
+
+MEASURED ON THIS HEAD, each file alone, niced, the word on, nothing beside it:
+  tests/sim/boss/escape-gems-aside.test.ts, 7:17:41 to 7:17:47 PM MT: exit 0, 2 passed of 2.
+  tests/sim/boss/runner-lock-behind.test.ts, 7:17:52 to 7:17:56 PM MT: exit 0, 4 passed of 4.
+  tsc --noEmit, once, ended 7:18:23 PM MT: exit 0, 0 lines.
+  The three reds above, each by one change laid in the frame's file, one ride and the file put back from
+  its kept copy (cmp same, md5 aad8897c0b7e45edad33ad73aef0a9e1 after each); nothing of it is committed.
+
+NOT RUN: the whole of tests/sim/boss, the whole npm test, the build (the head adds two test files and
+these lines; my rule br193 asks the folder's whole of a head with a merge or a change of a role's src).
+Under a change: tsc, and the 46 slow files outside the two lists, so a change that only one of those
+catches reads here as stood (tests/sim/boss/runner-gate-prop.test.ts is one of the 46, and two of the
+three real holes are lines of a Runner's lock). THE OGRE'S SET was not swept by seed 19 (STATED, the
+tool's own count: 72 second signs are left of it, 71 of index.ts, 1 of breaker-la1.ts).
+A WEAK SIDE OF THE TOOL: with --bail=1 the name of the test that caught a change is not kept.
+STORED RIDES: not moved (no line of src). THE DATA SET: not moved.
+PICKS: none.
+
+WHAT A PLAYER SEES: nothing changes. Three places of the game are held that were not: the gems of a
+Runner that got away lie on its ring and move straight to its middle wherever on the map the ring
+stood; a Runner's ring by a map's wall slides from the wall just far enough for him to ride out whole;
+and a prop behind a gate, out of the wall's reach, still counts when the lock asks whether he can leave.
+
+NEXT: O158, clause 4 (the roles' hook `resumed?` over the contract builder's head 2a936579); then O3173.
+
+
 ## J2: O3287, MOVER BY KIND: TWO DRUMS OF THE GOLD-SEAM TITAN CAN ROLL AT ONCE, AND THE RUMBLE NOW LASTS AS LONG AS A DRUM ROLLS. A FAILING TEST FIRST. AND THE CORNERS' MEASURE READS W4'S ROW AS THE BOX IT IS. NO LINE OF THE DATA. (4:39 PM MT, Dec 12, 2026, clock read)
 
 THE ORDER: the keeper's row O3287 (rev 312): "a reading of his own, NOT READ YET; a test is owed only if
