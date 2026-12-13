@@ -113,6 +113,7 @@ import { REACH, REACH_STATE, greatswordReach, tellFill } from '../reach';
 import { lightLeft, listed } from '../weapons';
 import { HUNT_MARK as HUNT_MARK_WORD, MARK as MARK_LOOK, huntMark } from '../hunt';
 import { SHUFFLE_DUST_LOOK, shuffleBoot, shuffleDust } from '../ogre';
+import { DUST_CLOUD_FANNED, DUST_CLOUD_HANGS, DUST_CLOUD_LOOK, dustCloud, dustCloudPuffs } from '../cloud';
 import { shuffleDustTicks } from '../../../scenes/level/kinds';
 import { STONE_BOUNCE_LOOK, STONE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from '../stones';
 import { isOver, pyreRing } from '../pyre';
@@ -1028,6 +1029,27 @@ function withShuffleStand(st: State): State {
 }
 
 /**
+ * STAND-IN CLOUDS OF THE DEATHSHEAD'S DUST for a first sheet, NOTHING OF THE GAME (the lead's sm113 of Dec 12, 2026, 11:50 PM MT: "his first take comes to me
+ * on ONE sheet: the cloud alone, with the knight inside and outside it, with a danger mark inside it, on the palest and the darkest ground of that land,
+ * computer and upright phone at true size"; the scene hands no item of the look yet, its row O338 comes first, and the page's ride of the Glade reaches no
+ * Moth). As the shuffle dust's stand-in above: for each cloud one ring of the Pyre Nova's look is shown to the scene's DRAW in a copy of the state on the
+ * tick it was laid alone, and on that twin the page lays THE GAME'S OWN PAINTER (../cloud.ts, dustCloud) with an item worded as that file says the scene
+ * hands it. The scene lists the twin where it lists the Pyre Nova's ring; where the cloud itself is listed is the scene's row, not shown by this. The
+ * rules' state is not written. NO BODY stands at it.
+ */
+const CLOUD_STAND_BASE = Number.MAX_SAFE_INTEGER - 8100;
+type CloudStand = { x: number; y: number; r: number; t: number; state: string; since: number; until: number | undefined; back: number; angle: number; told: boolean; still: boolean };
+let cloudStood: { at: number; on: boolean; clouds: CloudStand[] } | null = null;
+let cloudBefore: { painter: WorldPainter | null } | null = null;
+const dustCloudTicks = (): number => ticksOf(settingNumber('deathshead.cloud_life_s'));
+function withCloudStand(st: State): State {
+  const s = cloudStood;
+  if (!s || s.at !== st.clock.tick) return st;
+  const twins = s.clouds.map((c, i) => ({ id: CLOUD_STAND_BASE - i, slot: -1, weapon: PYRE_LOOK, form: 'base', from: c.since, until: s.at, phase: 'live', shape: { kind: 'ring', x: c.x, y: c.y, rInner: 0, rOuter: c.r } }));
+  return { ...st, shapes: [...(st.shapes ?? []), ...twins] } as unknown as State;
+}
+
+/**
  * THE WILD HUNT'S MARK ON A FOE, A SHEET'S STAND-IN, NOTHING OF THE GAME (the lead's fx26 of Dec 9, 2026, 3:23 PM MT: "Step one, YES now: a SHEET laid by hand,
  * nothing built: your thin pale violet ring under a marked foe, at true size on the darkest floor and the palest paving, computer and upright phone, alone, in a
  * crowd of marked and unmarked foes, and inside a foes danger mark (held down there by l.1208)"). The rules mark a falcon's target for `f_wildhunt_mark_s` and the
@@ -1165,7 +1187,7 @@ function withWingLast(st: State): State {
 }
 
 function shownState0(): State {
-  const real = withHuntMarks(withShuffleStand(withWingLast(withTellAhead(withReachTwins(need().state)))));
+  const real = withHuntMarks(withCloudStand(withShuffleStand(withWingLast(withTellAhead(withReachTwins(need().state))))));
   const st0 = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
   // `markStand`: the stand-in mark stands where it was laid from its tell's first tick to the tick before its end, live from its own `liveAt` (a film's)
   const markNow = marked && marked.on && (marked.tick === real.clock.tick || (marked.until !== undefined && real.clock.tick > marked.tick && real.clock.tick < marked.until));
@@ -2287,6 +2309,37 @@ const effectsDev = {
     const boot = shuffleBoot(s.x, s.y, s.r, s.angle, s.facing);
     const [atPx, bootPx] = effectsDev.pointsDrawn([{ x: s.x, y: s.y }, { x: boot.x, y: boot.y }]);
     return { tick: now, age, lifeTicks: life, t: (age + share) / life, size: s.r, angle: s.angle, facing: s.facing, atPx: atPx!, bootPx: bootPx!, radiusPx: s.r * k };
+  },
+  /**
+   * STAND-IN CLOUDS (see `withCloudStand`): each so far off the rider (in L), of the Dust Ball's own ring radius as the rules read it (kit card S2, Tell,
+   * radius_L), at the share `t` of its life (or of the fan's cue where `state` is the fan's word), `state` as ../cloud.ts words it, `ago` the ticks since
+   * that state began, `held` as the scene words a cloud the Moth is lost at (no `until`) with `back` the tick its search began at (0: not told), `angle` the
+   * way the fan throws (none: no way told), `still` with the bit of Reduce Motion. Shown on this tick alone; null takes them away. `on` false: the
+   * twins stand and nothing is painted on them (the sheet's twin picture). What it returns says where each middle falls in the picture by the scene's own
+   * camera (pointsDrawn) and its radius in px, for a measure on the drawn still.
+   */
+  cloudStandHere(clouds: { dx: number; dy: number; t: number; state?: string; ago?: number; held?: boolean; back?: number; angle?: number; told?: boolean; still?: boolean }[] | null, on = true): { tick: number; lifeTicks: number; radiusL: number; radiusPx: number; clouds: { t: number; state: string | null; atPx: { px: number; py: number }; puffs: number }[] } | null {
+    if (clouds === null) { cloudStood = null; return null; }
+    const st = need().state, now = st.clock.tick;
+    const r = kitCardNumber('S2', 'Tell', 'radius_L'), life = dustCloudTicks();
+    const laid: CloudStand[] = clouds.map((c) => ({ x: st.rider.pos.x + c.dx, y: st.rider.pos.y + c.dy, r, t: c.t, state: c.state ?? DUST_CLOUD_HANGS, since: now - (c.ago ?? Math.round(c.t * life)), until: c.held === true || c.state === DUST_CLOUD_FANNED ? undefined : now - (c.ago ?? Math.round(c.t * life)) + life, back: c.back ?? 0, angle: c.angle ?? 0, told: c.told !== false && c.angle !== undefined, still: c.still === true }));
+    cloudStood = { at: now, on, clouds: laid };
+    const before = (cloudBefore ??= { painter: lookFor('shape', PYRE_LOOK, ANY) }).painter;
+    const game = dustCloud(frameInfo, life);
+    const asItem = (item: WorldItem, c: CloudStand): WorldItem => ({ ...item, kind: 'ring', look: DUST_CLOUD_LOOK, x: c.x, y: c.y, size: c.r, size2: c.told ? 1 : 0, angle: c.told ? c.angle : 0, facing: 1, state: c.state, stateSince: c.since, until: c.until, value: c.back, t: c.t, flags: c.still ? REDUCE_MOTION : 0 });
+    register('shape', PYRE_LOOK, ANY, (item, sink) => {
+      const k = CLOUD_STAND_BASE - item.id;
+      if (!(k >= 0 && k < 1000)) { before?.(item, sink); return; }
+      if (isOver(item)) return;   // a stand-in of this page is laid once, on the first listing (R192)
+      const stood = cloudStood, c = stood?.clouds[k];
+      if (!stood || !stood.on || !c) return;
+      game(asItem(item, c), sink);
+    });
+    const cam = (scene as unknown as { model: { camera: { w: number; h: number } } }).model.camera;
+    const k = Math.max(width / cam.w, height / cam.h);
+    const at = effectsDev.pointsDrawn(laid.map((c) => ({ x: c.x, y: c.y })));
+    const bare = { kind: 'ring', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, angle: 0, facing: 1, look: DUST_CLOUD_LOOK, t: 0, flags: 0 } as unknown as WorldItem;
+    return { tick: now, lifeTicks: life, radiusL: r, radiusPx: r * k, clouds: laid.map((c, i) => ({ t: c.t, state: c.state, atPx: at[i]!, puffs: dustCloudPuffs(asItem({ ...bare, id: CLOUD_STAND_BASE - i }, c), frameInfo, life, now + 1).length })) };
   },
   /**
    * The same picture once more with the look `shuffleDust` painted by NOTHING (a sheet's twin: a still with the dust and a still without, the same tick at
