@@ -19,7 +19,12 @@
 // holds its id, kind and health as saved; the bodies stand in the order the save held them; and in the
 // waves (no fight in the save) every body of the save stands. In a fight the helpers go with the fight
 // (the row's clauses 4 and 5), so a body the save held may be gone there: which, is the fight's owners' to
-// hold, not this guard's.
+// hold, not this guard's. AND IN A FIGHT THAT IS NOT OVER the fight's own body may stand at full health in
+// place of its saved health (H4: "replay its full warning and start the same boss at full health and the
+// opening phase"; the row's clause 3): a lord's body stands on, with its id, at full health (the lords'
+// clause, src/sim/boss/lords/frame.ts, lordResumed), a built boss's fades and comes anew with the fight
+// (src/sim/boss/index.ts, takenUp). Its id and its kind are held as saved all the same; no other body is
+// let through, and a fight that is over ("A cleared boss does not restart") lets none through.
 // It reads two states and writes nothing. The take-up itself is `takeUp`: the save as the text a store
 // would hold, through the loop's `resumeRide`.
 import { resumeRide } from '../../../src/sim/index';
@@ -69,12 +74,25 @@ export function shapeFaults(now: State): string[] {
   return shapesOf(now).map((shape) => `a weapon's shape stands after the take-up: id ${shape.id}, ${shape.weapon}, ${shape.phase}`);
 }
 
+/** The id of the body of a fight the save holds that is not over; null in the waves and after a fight. */
+function fightBodyOf(saved: State): Enemy['id'] | null {
+  const fight = saved.boss;
+  return fight !== null && fight.stage !== 'dead' ? fight.enemyId : null;
+}
+
+/** A body as saved, or, the fight's own, as saved but at full health (H4, "the same boss at full health"). */
+function standsAs(was: KeptBody, body: KeptBody, fightBody: Enemy['id'] | null): boolean {
+  if (JSON.stringify(was) === JSON.stringify(body)) return true;
+  return was.id === fightBody && JSON.stringify({ ...was, hp: was.maxHp }) === JSON.stringify(body);
+}
+
 /** A line for every body that is not as the save held it: new, changed, out of its order or, in the waves, lost. */
 export function bodyFaults(saved: State, now: State): string[] {
   const out: string[] = [];
   const before = bodiesOf(saved);
   const after = bodiesOf(now);
   const place = new Map(before.map((body, at) => [body.id, at]));
+  const fightBody = fightBodyOf(saved);
   let last = NOWHERE;
   for (const body of after) {
     const at = place.get(body.id);
@@ -83,7 +101,7 @@ export function bodyFaults(saved: State, now: State): string[] {
       continue;
     }
     const was = before[at]!;
-    if (JSON.stringify(was) !== JSON.stringify(body)) out.push(`a body is not as saved after the take-up: ${JSON.stringify(was)} became ${JSON.stringify(body)}`);
+    if (!standsAs(was, body, fightBody)) out.push(`a body is not as saved after the take-up: ${JSON.stringify(was)} became ${JSON.stringify(body)}`);
     if (at < last) out.push(`a body stands out of the save's order after the take-up: id ${body.id}`);
     last = Math.max(last, at);
   }
