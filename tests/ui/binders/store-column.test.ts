@@ -58,6 +58,8 @@ const [X, Y, W, H] = [0, 1, 2, 3] as const;
 type Box = number[];
 /** Less than this of a unit of the layout is the arithmetic's own. */
 const NEAR = 1e-6;
+/** The clause a view is told by where nothing of it can be asked: no form of the banner, or no stock with no trouble. */
+const NONE = [].length;
 const SCREEN = OPENS.store;
 /** The name the Store's files give the list of the stock (src/ui/binders/store.ts hands the same name to the banner's hand). */
 const LIST = 'stock';
@@ -130,7 +132,7 @@ function judge(file: LayoutFile, trouble: Banner, form: LayoutFile, calm: Layout
   const fault = (clause: number, what: string): void => { out.push({ clause, what }); };
   const law = bannerIn(form);
   const [old, list] = [calm.find(isList), now.find(isList)];
-  if (law === null || old === undefined) { fault(0, 'no form of the banner, or no stock in the view with no trouble'); return out; }
+  if (law === null || old === undefined) { fault(NONE, 'no form of the banner, or no stock in the view with no trouble'); return out; }
   const was = old.box!;
 
   // 1  Once and last, at the corner of the stock's window and as wide as it.
@@ -225,7 +227,7 @@ function walk(): Walked {
     out.asked += 1;
     out.sizes.set(of.size, (out.sizes.get(of.size) ?? 0) + 1);
     const form = formOf(of.file, STORAGE);
-    const found = form === null ? [{ clause: 0, what: 'no form of the banner' }] : judge(of.file, STORAGE, form, boundUnder(of, null), boundUnder(of, STORAGE));
+    const found = form === null ? [{ clause: NONE, what: 'no form of the banner' }] : judge(of.file, STORAGE, form, boundUnder(of, null), boundUnder(of, STORAGE));
     for (const f of found) out.clauses.set(f.clause, (out.clauses.get(f.clause) ?? 0) + 1);
     out.faults.push(...found.map((f) => `${of.name} under ${STORAGE}: ${f.clause} ${f.what}`));
   }
@@ -354,6 +356,48 @@ describe('the Store of the sideways phone under the storage\'s notice (row O3561
       const hide = (els: LayoutElement[]): void => { for (const el of els) { if (el.name === first.name) el.hidden = true; hide(el.children ?? []); } };
       hide(view);
       expect(clauses(judge(file, STORAGE, form, calm, view))).toContain(7);
+    }, G2_READS_FILES_MS);
+
+    it('0: a form of the notices that holds no banner; a view with no trouble that holds no stock', () => {
+      const { file, form, calm, now } = made();
+      expect(clauses(judge(file, STORAGE, { ...form, elements: [] }, calm, now()))).toEqual([NONE]);
+      expect(clauses(judge(file, STORAGE, form, calm.filter((el) => !isList(el)), now()))).toEqual([NONE]);
+    }, G2_READS_FILES_MS);
+
+    it('2: the stock with no thing in sight', () => {
+      const { file, form, calm, now } = made();
+      const view = now();
+      for (const kid of listOf(view).children!) kid.hidden = true;
+      expect(clauses(judge(file, STORAGE, form, calm, view))).toContain(2);
+    }, G2_READS_FILES_MS);
+
+    it('3: a piece of the banner that leaves its plate; two pieces of it that meet; its sentence in a box lower than a line; an offer narrower than its word', () => {
+      const { file, form, calm, now } = made();
+      const faultsOf = (turn: (kids: LayoutElement[], banner: LayoutElement) => void): string[] => {
+        const view = now();
+        const banner = bannerOf(view);
+        turn(banner.children!.filter(inSight), banner);
+        return judge(file, STORAGE, form, calm, view).filter((f) => f.clause === 3).map((f) => f.what);
+      };
+      const worded = (kids: LayoutElement[], offer: boolean): LayoutElement => kids.find((kid) => kid.text_key !== undefined && (kid.text_key !== SAYS[STORAGE]) === offer)!;
+      const one = [file].length;
+      expect(faultsOf(() => undefined)).toEqual([]);
+      expect(faultsOf((kids, banner) => { const [kid] = kids; kid!.box = [banner.box![W]!, kid!.box![Y]!, kid!.box![W]!, kid!.box![H]!]; }).some((what) => what.endsWith('leaves its plate'))).toBe(true);
+      expect(faultsOf((kids) => { const [first, second] = kids; second!.box = [...first!.box!]; }).some((what) => what.endsWith('meets another piece of it'))).toBe(true);
+      expect(faultsOf((kids) => { const says = worded(kids, false); says.box = [says.box![X]!, says.box![Y]!, says.box![W]!, one]; }).some((what) => what.startsWith('the banner\'s sentence takes'))).toBe(true);
+      expect(faultsOf((kids) => { const offer = worded(kids, true); offer.box = [offer.box![X]!, offer.box![Y]!, one, offer.box![H]!]; }).some((what) => what.startsWith('the offer'))).toBe(true);
+    }, G2_READS_FILES_MS);
+
+    it('7: a control of the view laid where an offer of the banner stands', () => {
+      const { file, form, calm, now } = made();
+      const view = now();
+      const first = composedOf(file, calm).controls.find((c) => c.enabled && !c.unseen && c.list === undefined)!;
+      const [offer] = OFFERS[STORAGE];
+      const at = (name: (el: LayoutElement) => boolean): Box => pieces(view).find((p) => name(p.el))!.box;
+      const [from, to] = [at((el) => el.name === first.name), at((el) => el.text_key === offer)];
+      const top = view.find((el) => el.part !== BANNER_PART && pieces([el]).some((p) => p.el.name === first.name))!;
+      top.box = [top.box![X]! + to[X]! - from[X]!, top.box![Y]! + to[Y]! - from[Y]!, top.box![W]!, top.box![H]!];
+      expect(judge(file, STORAGE, form, calm, view).filter((f) => f.clause === 7).some((f) => f.what.startsWith('an offer of the banner lies on the control'))).toBe(true);
     }, G2_READS_FILES_MS);
 
     it('9: two things of the stock laid in one place', () => {

@@ -5,6 +5,34 @@
   "moments": [
    "banners_item_owned_not_approved",
    "banners_item_short_gold_not_approved",
+   "cannot_save_banners_item_owned_not_approved",
+   "cannot_save_banners_item_short_gold_not_approved",
+   "cannot_save_card_frames_item_owned_not_approved",
+   "cannot_save_card_frames_item_short_gold_not_approved",
+   "cannot_save_dyes_item_achievement_locked_not_approved",
+   "cannot_save_dyes_item_owned_not_approved",
+   "cannot_save_dyes_item_short_gold_not_approved",
+   "cannot_save_horse_cloth_item_owned_not_approved",
+   "cannot_save_horse_cloth_item_short_gold_not_approved",
+   "cannot_save_item_achievement_locked_not_approved",
+   "cannot_save_item_lord_locked_not_approved",
+   "cannot_save_item_owned_not_approved",
+   "cannot_save_item_short_gold_not_approved",
+   "cannot_save_new_badge_item_owned_not_approved",
+   "cannot_save_new_badge_item_short_gold_not_approved",
+   "cannot_save_new_badge_not_approved",
+   "cannot_save_stock_scrolled_not_approved",
+   "cannot_save_tab_armour_not_approved",
+   "cannot_save_tab_banners_not_approved",
+   "cannot_save_tab_card_frames_not_approved",
+   "cannot_save_tab_dyes_not_approved",
+   "cannot_save_tab_horse_cloth_not_approved",
+   "cannot_save_tab_weapons_not_approved",
+   "cannot_save_weapons_found_none_item_owned_not_approved",
+   "cannot_save_weapons_found_none_item_short_gold_not_approved",
+   "cannot_save_weapons_found_none_not_approved",
+   "cannot_save_weapons_item_owned_not_approved",
+   "cannot_save_weapons_item_short_gold_not_approved",
    "card_frames_item_owned_not_approved",
    "card_frames_item_short_gold_not_approved",
    "dyes_item_achievement_locked_not_approved",
@@ -158,6 +186,426 @@
   "banners_item_short_gold_not_approved_upright_phone_t150.json": {
    "sha256": "cfe0fa2589be311214e93820df33557264f480a823c3d48481b36368f765d8d3",
    "bytes": 27996,
+   "notApproved": true
+  },
+  "cannot_save_banners_item_owned_not_approved_sideways_phone.json": {
+   "sha256": "33c23fff471c9443fdfa5863e1fed68a999b3c5527166577bf128ce8a0b3df3b",
+   "bytes": 27093,
+   "notApproved": true
+  },
+  "cannot_save_banners_item_owned_not_approved_sideways_phone_t125.json": {
+   "sha256": "b0b322943c51270ec7ba03054c1744e2be8c7b7b271fd0902a55fd996e8fe26d",
+   "bytes": 26954,
+   "notApproved": true
+  },
+  "cannot_save_banners_item_owned_not_approved_sideways_phone_t150.json": {
+   "sha256": "9b1ca6d2869ca4e73bea0dc70b42bb9db1db7a4570cf4befadb8687812812923",
+   "bytes": 27341,
+   "notApproved": true
+  },
+  "cannot_save_banners_item_short_gold_not_approved_sideways_phone.json": {
+   "sha256": "d28446526b8a6230e4dc0642bd545735de557c351e66421941b7c10500875d85",
+   "bytes": 28066,
+   "notApproved": true
+  },
+  "cannot_save_banners_item_short_gold_not_approved_sideways_phone_t125.json": {
+   "sha256": "2fb0556ef672aff4aac4345ea3a097572494c5e2859c8ecc17c515361fda3841",
+   "bytes": 27927,
+   "notApproved": true
+  },
+  "cannot_save_banners_item_short_gold_not_approved_sideways_phone_t150.json": {
+   "sha256": "6b948667cbb6f9d32a8689aed012753f90d365374950e85e641e19fa6de2065a",
+   "bytes": 28065,
+   "notApproved": true
+  },
+  "cannot_save_card_frames_item_owned_not_approved_sideways_phone.json": {
+   "sha256": "298f494932d0d3d885965803e43d4e5318034d3095281ea2076bb0e08f87ff06",
+   "bytes": 20511,
+   "notApproved": true
+  },
+  "cannot_save_card_frames_item_owned_not_approved_sideways_phone_t125.json": {
+   "sha256": "370ac5e8689bdebec36af1e7fd3c86c459c44e1dd1b4353952632a8a55ce6b85",
+   "bytes": 20372,
+   "notApproved": true
+  },
+  "cannot_save_card_frames_item_owned_not_approved_sideways_phone_t150.json": {
+   "sha256": "c9c6cf87ba6cdf1c2b5194ab5e267c3df9cd62f7c100f5e9a0feca8965ee6bf6",
+   "bytes": 20759,
+   "notApproved": true
+  },
+  "cannot_save_card_frames_item_short_gold_not_approved_sideways_phone.json": {
+   "sha256": "4c506786af05da36517159cddf7fe9ab420ae92760ccbbcc50dcc647feac37e6",
+   "bytes": 21484,
+   "notApproved": true
+  },
+  "cannot_save_card_frames_item_short_gold_not_approved_sideways_phone_t125.json": {
+   "sha256": "a54c863fc5c8d601834a1e50d7c627c2cbedb0ade3ad6ddd8adb720be35b78b3",
+   "bytes": 21345,
+   "notApproved": true
+  },
+  "cannot_save_card_frames_item_short_gold_not_approved_sideways_phone_t150.json": {
+   "sha256": "950858178c1f833b74b8836788d54e2bdfb89dc927c0f14f91df9dca89fa9a32",
+   "bytes": 21483,
+   "notApproved": true
+  },
+  "cannot_save_dyes_item_achievement_locked_not_approved_sideways_phone.json": {
+   "sha256": "ba962ca8db8fc6b8806f52c3e13ad17234e09d996fd613cecb3dd65b18151b22",
+   "bytes": 40136,
+   "notApproved": true
+  },
+  "cannot_save_dyes_item_achievement_locked_not_approved_sideways_phone_t125.json": {
+   "sha256": "ec0df4f8aaff1e2f19c7fec00c2f8f162c139929a8872b3726d9a4156cffce22",
+   "bytes": 40222,
+   "notApproved": true
+  },
+  "cannot_save_dyes_item_achievement_locked_not_approved_sideways_phone_t150.json": {
+   "sha256": "cdb5537514c7a376f9b36d4a029185f6e941942d42392791118837382100682d",
+   "bytes": 39870,
+   "notApproved": true
+  },
+  "cannot_save_dyes_item_owned_not_approved_sideways_phone.json": {
+   "sha256": "1ff558eb2a996b22e32328fc430d3f161aa036900cf67934ddbf771e45401de1",
+   "bytes": 39610,
+   "notApproved": true
+  },
+  "cannot_save_dyes_item_owned_not_approved_sideways_phone_t125.json": {
+   "sha256": "69c9f15a9d8440e7efcf6a47cd54b5d5c70d60da08cad0943dc5e177dd6ec4e6",
+   "bytes": 39641,
+   "notApproved": true
+  },
+  "cannot_save_dyes_item_owned_not_approved_sideways_phone_t150.json": {
+   "sha256": "789b42c30547b3cfd2578f54e63c9fe09e1d0e3891255839442153934f02cd2a",
+   "bytes": 39993,
+   "notApproved": true
+  },
+  "cannot_save_dyes_item_short_gold_not_approved_sideways_phone.json": {
+   "sha256": "6ebd5d4868b39fa102840550bc7622cd8c0ae5dd627296484a2152e0463371e1",
+   "bytes": 40583,
+   "notApproved": true
+  },
+  "cannot_save_dyes_item_short_gold_not_approved_sideways_phone_t125.json": {
+   "sha256": "8b0c1fd5227e02394fcf52ae1ada93df62892700f465a6f764b6d692dee6b4bb",
+   "bytes": 40668,
+   "notApproved": true
+  },
+  "cannot_save_dyes_item_short_gold_not_approved_sideways_phone_t150.json": {
+   "sha256": "73c279e9382f309c8c50ff7cf7c9028e511d2981b38cc30757a95c3332354ca3",
+   "bytes": 40964,
+   "notApproved": true
+  },
+  "cannot_save_horse_cloth_item_owned_not_approved_sideways_phone.json": {
+   "sha256": "d0a7842eba46745739400085d3fac72eab93bbcbd8849dc840864e9ed6d35461",
+   "bytes": 19200,
+   "notApproved": true
+  },
+  "cannot_save_horse_cloth_item_owned_not_approved_sideways_phone_t125.json": {
+   "sha256": "371f5e1c1a149e6008f1d22952cd0745e5696b917c2c14f35a3cb20b7eb8220f",
+   "bytes": 19061,
+   "notApproved": true
+  },
+  "cannot_save_horse_cloth_item_owned_not_approved_sideways_phone_t150.json": {
+   "sha256": "939199ab8551f706700f6ab37223a8b7affe15d6b49f6faeb292158e7d189f3c",
+   "bytes": 19448,
+   "notApproved": true
+  },
+  "cannot_save_horse_cloth_item_short_gold_not_approved_sideways_phone.json": {
+   "sha256": "6a6f4b82587867ace83e67f2f31f88a3cd89fba2ca4e662eff7c1594d3df0bc3",
+   "bytes": 20173,
+   "notApproved": true
+  },
+  "cannot_save_horse_cloth_item_short_gold_not_approved_sideways_phone_t125.json": {
+   "sha256": "e3a224defc02375b822904399d1ebbd83002c8996b0a989cf3246eff50bc02da",
+   "bytes": 20034,
+   "notApproved": true
+  },
+  "cannot_save_horse_cloth_item_short_gold_not_approved_sideways_phone_t150.json": {
+   "sha256": "456286b540134789aebaf1ccffb9ea2c8a493b397bfe0a96c87821b936420136",
+   "bytes": 20172,
+   "notApproved": true
+  },
+  "cannot_save_item_achievement_locked_not_approved_sideways_phone.json": {
+   "sha256": "a39d7227a0f64f0f19c81f15fc580d8b7de4a6e93aa14e1ed89db7d3488f1b84",
+   "bytes": 33263,
+   "notApproved": true
+  },
+  "cannot_save_item_achievement_locked_not_approved_sideways_phone_t125.json": {
+   "sha256": "fc73d96eaf682eb32fb648223844f5ad35eed76e18fe70a99cf3572857fd43ba",
+   "bytes": 33101,
+   "notApproved": true
+  },
+  "cannot_save_item_achievement_locked_not_approved_sideways_phone_t150.json": {
+   "sha256": "1f29b5b492c3bf0fe5b993cde51ea9955461968a60c0978da8ed17d4beba81b6",
+   "bytes": 32857,
+   "notApproved": true
+  },
+  "cannot_save_item_lord_locked_not_approved_sideways_phone.json": {
+   "sha256": "a31601f6decf1c2ffb1d9a24ac89c3ed8b400a5f11d55e92b6e37494f6a559e6",
+   "bytes": 33198,
+   "notApproved": true
+  },
+  "cannot_save_item_lord_locked_not_approved_sideways_phone_t125.json": {
+   "sha256": "d949e52abc4b770f44836f4554dbff12194786389f775934242bb6352d443f3f",
+   "bytes": 33056,
+   "notApproved": true
+  },
+  "cannot_save_item_lord_locked_not_approved_sideways_phone_t150.json": {
+   "sha256": "5f689a3d8a638c574bd2f593b4e89870d289cb7d6d3cd9194fe75a5991c2b7a6",
+   "bytes": 32953,
+   "notApproved": true
+  },
+  "cannot_save_item_owned_not_approved_sideways_phone.json": {
+   "sha256": "81beef704f66e53bdb1d81bfd8f1cd38baa7d6d1b34e1518498cbd828ddef121",
+   "bytes": 32690,
+   "notApproved": true
+  },
+  "cannot_save_item_owned_not_approved_sideways_phone_t125.json": {
+   "sha256": "97a096a994020854e17645915b3a5db0aead4757ff941d655b17f5c4d85e17df",
+   "bytes": 32529,
+   "notApproved": true
+  },
+  "cannot_save_item_owned_not_approved_sideways_phone_t150.json": {
+   "sha256": "7a336d53d00a202c41b571e5bdac74d3040102affe6b24ea6dde4facde7c1972",
+   "bytes": 32680,
+   "notApproved": true
+  },
+  "cannot_save_item_short_gold_not_approved_sideways_phone.json": {
+   "sha256": "43f140f7c8cdb800b9ed2380bedefe449fb7324de0bf3add3e4ad217c81b2a63",
+   "bytes": 33665,
+   "notApproved": true
+  },
+  "cannot_save_item_short_gold_not_approved_sideways_phone_t125.json": {
+   "sha256": "640dc141a60e83bc6b22d7bae12074f5bfdc34b5023102ac995d6bbc10a96303",
+   "bytes": 33505,
+   "notApproved": true
+  },
+  "cannot_save_item_short_gold_not_approved_sideways_phone_t150.json": {
+   "sha256": "cbd676b29510b90e6ccad2ab64df2d927fd7bb1a850a578c114c358153341ea1",
+   "bytes": 33656,
+   "notApproved": true
+  },
+  "cannot_save_new_badge_item_owned_not_approved_sideways_phone.json": {
+   "sha256": "ce76baebc5fa9ab12d9bd84962e273059cd3caadce646ffcba91a209f561b563",
+   "bytes": 19574,
+   "notApproved": true
+  },
+  "cannot_save_new_badge_item_owned_not_approved_sideways_phone_t125.json": {
+   "sha256": "41b07036a3114eecec9fb9d61a95c317970b814f095ca0e1f7105cde6537b0f7",
+   "bytes": 20167,
+   "notApproved": true
+  },
+  "cannot_save_new_badge_item_owned_not_approved_sideways_phone_t150.json": {
+   "sha256": "bfc80dd767369be4044d7f5febe5e6edaa8270f72b8cda0df59a15fed43e4604",
+   "bytes": 20017,
+   "notApproved": true
+  },
+  "cannot_save_new_badge_item_short_gold_not_approved_sideways_phone.json": {
+   "sha256": "71b6e3a3a5ad4867f7f31c639401fad64c4e80b5bf907e45c301d4ce8439e485",
+   "bytes": 20548,
+   "notApproved": true
+  },
+  "cannot_save_new_badge_item_short_gold_not_approved_sideways_phone_t125.json": {
+   "sha256": "25fba7f2587670db83357a5eddb198b730e2238482d832f4df6cdfc4a6209d35",
+   "bytes": 21141,
+   "notApproved": true
+  },
+  "cannot_save_new_badge_item_short_gold_not_approved_sideways_phone_t150.json": {
+   "sha256": "ff518058a30f337c0041766bc54258cb92526ca292671af5a8aed6995ec5fff1",
+   "bytes": 20989,
+   "notApproved": true
+  },
+  "cannot_save_new_badge_not_approved_sideways_phone.json": {
+   "sha256": "d28a141c76f8a8a1e487fdf776179256f0d3e0e9b64087323238664647211b63",
+   "bytes": 20285,
+   "notApproved": true
+  },
+  "cannot_save_new_badge_not_approved_sideways_phone_t125.json": {
+   "sha256": "f6c9b91667f26a30d9d7bd2dc3c8eabdc295f112bd6564a346ec3f27c1d8d27b",
+   "bytes": 20878,
+   "notApproved": true
+  },
+  "cannot_save_new_badge_not_approved_sideways_phone_t150.json": {
+   "sha256": "8becb73366b3c10adddea8735f216a8d5b3b2690d812706923bd1a3c91abfec5",
+   "bytes": 20727,
+   "notApproved": true
+  },
+  "cannot_save_stock_scrolled_not_approved_sideways_phone.json": {
+   "sha256": "07d75505a6c61ae21adc32916caafd5029295438993e2d81d5f97ec3ee7f24f7",
+   "bytes": 33417,
+   "notApproved": true
+  },
+  "cannot_save_stock_scrolled_not_approved_sideways_phone_t125.json": {
+   "sha256": "9a3957d2cda73a5522e97272d89111cf7cbe8845972b49c6933ca3e1d6f9d81b",
+   "bytes": 33256,
+   "notApproved": true
+  },
+  "cannot_save_stock_scrolled_not_approved_sideways_phone_t150.json": {
+   "sha256": "6b2ac1a6f7a490c8ca8a09fe3f3213beb784de5bcaa405993030b0faa567fa2e",
+   "bytes": 33014,
+   "notApproved": true
+  },
+  "cannot_save_tab_armour_not_approved_sideways_phone.json": {
+   "sha256": "c51b3336e76c6808a84bf7e46be85f18cbfebb017a94925f04ad104001028e5d",
+   "bytes": 33412,
+   "notApproved": true
+  },
+  "cannot_save_tab_armour_not_approved_sideways_phone_t125.json": {
+   "sha256": "ca8f72eda5b26f791b33db98750f6e2c34be2139256f2df861ee70c46cc43aea",
+   "bytes": 33251,
+   "notApproved": true
+  },
+  "cannot_save_tab_armour_not_approved_sideways_phone_t150.json": {
+   "sha256": "d1b589e971eb73016272aa836864ac86a70cd2177646a8fb0737747a47bd586e",
+   "bytes": 33402,
+   "notApproved": true
+  },
+  "cannot_save_tab_banners_not_approved_sideways_phone.json": {
+   "sha256": "90c7b4ca885f31adc23a5d7c2d45787ed7ffe79324e35549a99c3bf565f0dd90",
+   "bytes": 27808,
+   "notApproved": true
+  },
+  "cannot_save_tab_banners_not_approved_sideways_phone_t125.json": {
+   "sha256": "454a2a79d96da7563041551b7cc271f59f6014a7bbd9d7aa88492e678dfed1c1",
+   "bytes": 27669,
+   "notApproved": true
+  },
+  "cannot_save_tab_banners_not_approved_sideways_phone_t150.json": {
+   "sha256": "2dcc349239821d57e495f40ec7cb39984b1a6785e486fa5ddf9de29c4e568657",
+   "bytes": 27807,
+   "notApproved": true
+  },
+  "cannot_save_tab_card_frames_not_approved_sideways_phone.json": {
+   "sha256": "3b4e7c5ed1fbe56990963ad9a82531a8ad8dffffb906c28897efae4bef7d6673",
+   "bytes": 21226,
+   "notApproved": true
+  },
+  "cannot_save_tab_card_frames_not_approved_sideways_phone_t125.json": {
+   "sha256": "7fa075e81d2e9114af28f5c2e630c4162c28f89897d9539db4f4a5559f818cf9",
+   "bytes": 21087,
+   "notApproved": true
+  },
+  "cannot_save_tab_card_frames_not_approved_sideways_phone_t150.json": {
+   "sha256": "9449cc3bcca43599042b4f1dce864f779cef18d0a7b84ae0110b06ca79227e2f",
+   "bytes": 21225,
+   "notApproved": true
+  },
+  "cannot_save_tab_dyes_not_approved_sideways_phone.json": {
+   "sha256": "b249c74f27331d9d4a427ecb0e8a7c86da18773a54b8a28d7022054c899c100c",
+   "bytes": 40325,
+   "notApproved": true
+  },
+  "cannot_save_tab_dyes_not_approved_sideways_phone_t125.json": {
+   "sha256": "14eaf0fa2d20b8fc5cfdd8cf5bd10efdd77acfabb3b9922df220bb780334321d",
+   "bytes": 40356,
+   "notApproved": true
+  },
+  "cannot_save_tab_dyes_not_approved_sideways_phone_t150.json": {
+   "sha256": "fe6353510f4d343f97f70f50fb7334335ecd1c9672932da67ae2a79cdb14834a",
+   "bytes": 40707,
+   "notApproved": true
+  },
+  "cannot_save_tab_horse_cloth_not_approved_sideways_phone.json": {
+   "sha256": "a4b7e972c67b865d7fe130f57573e5acb997a21c022caefb4a2246ef29a82985",
+   "bytes": 19915,
+   "notApproved": true
+  },
+  "cannot_save_tab_horse_cloth_not_approved_sideways_phone_t125.json": {
+   "sha256": "1c384f546789b7d1acd969d6a9f2eda086eb747641c8fe0a847fd492bd60e696",
+   "bytes": 19776,
+   "notApproved": true
+  },
+  "cannot_save_tab_horse_cloth_not_approved_sideways_phone_t150.json": {
+   "sha256": "fd01dcaeab202e8aebe1a1cd904b871c69b9b76dfb5addfff066a2958b800a58",
+   "bytes": 19914,
+   "notApproved": true
+  },
+  "cannot_save_tab_weapons_not_approved_sideways_phone.json": {
+   "sha256": "da686ce753847c73d2c1036e83ed3deb1ec83e7e85fe8611a16b4e35385874c4",
+   "bytes": 20048,
+   "notApproved": true
+  },
+  "cannot_save_tab_weapons_not_approved_sideways_phone_t125.json": {
+   "sha256": "b21823f29fa6686f0844184f146f6ca65f585d16f7ffed3a97ff9ae86dd7b52f",
+   "bytes": 19889,
+   "notApproved": true
+  },
+  "cannot_save_tab_weapons_not_approved_sideways_phone_t150.json": {
+   "sha256": "0335ee6aca79ede8eb9638832b366b3cab04121cd27d874cf0b4bff73300164a",
+   "bytes": 20199,
+   "notApproved": true
+  },
+  "cannot_save_weapons_found_none_item_owned_not_approved_sideways_phone.json": {
+   "sha256": "bf821ae6ec84e2e0befd7dc6503946a2735cd8cb9d144005bf11a1cc57d0276a",
+   "bytes": 17187,
+   "notApproved": true
+  },
+  "cannot_save_weapons_found_none_item_owned_not_approved_sideways_phone_t125.json": {
+   "sha256": "0ad261e6395fae8434c387044db768ee6601d39a806f29c5dc5a0eb32d59d15d",
+   "bytes": 17028,
+   "notApproved": true
+  },
+  "cannot_save_weapons_found_none_item_owned_not_approved_sideways_phone_t150.json": {
+   "sha256": "bd279cb31918c5e1b94351ad844c0bc226483464a32eceb2e9e4ddd4a0be6a97",
+   "bytes": 17396,
+   "notApproved": true
+  },
+  "cannot_save_weapons_found_none_item_short_gold_not_approved_sideways_phone.json": {
+   "sha256": "3bdf862bf213be50d2cfeb09626271d0ad765db425f7f6a62598334d95301737",
+   "bytes": 18161,
+   "notApproved": true
+  },
+  "cannot_save_weapons_found_none_item_short_gold_not_approved_sideways_phone_t125.json": {
+   "sha256": "d40306da13a1a0c27727dc589dba5553b0889bbc1e01e7cb10b793549bc06425",
+   "bytes": 18002,
+   "notApproved": true
+  },
+  "cannot_save_weapons_found_none_item_short_gold_not_approved_sideways_phone_t150.json": {
+   "sha256": "22cef22a00465545c8a3a7cf8a05b0c0b08a4606c1aab6a50f342106bdb62279",
+   "bytes": 18370,
+   "notApproved": true
+  },
+  "cannot_save_weapons_found_none_not_approved_sideways_phone.json": {
+   "sha256": "b2361386feccdfe0bde72fd1a0497acf1f427ecdaa4afa90652b0def1f597c11",
+   "bytes": 17898,
+   "notApproved": true
+  },
+  "cannot_save_weapons_found_none_not_approved_sideways_phone_t125.json": {
+   "sha256": "5ee3d2ab7b934e71504cefa975c6bf2b456c8bd14cd8618ed90632025e8b1d99",
+   "bytes": 17739,
+   "notApproved": true
+  },
+  "cannot_save_weapons_found_none_not_approved_sideways_phone_t150.json": {
+   "sha256": "a1fdd2e89c7a5d916dde9bacc5eaef53ebd84a21c3f62a0c05ddcc2c37ee3ee2",
+   "bytes": 18107,
+   "notApproved": true
+  },
+  "cannot_save_weapons_item_owned_not_approved_sideways_phone.json": {
+   "sha256": "3240b6f4208a6dff9caa34cf6cb835e81319232adbbc7ba5cc6c148b3b06f761",
+   "bytes": 19333,
+   "notApproved": true
+  },
+  "cannot_save_weapons_item_owned_not_approved_sideways_phone_t125.json": {
+   "sha256": "2394bdb692127d883d598a816708556e07404c971db50472932c52c0686ca137",
+   "bytes": 19174,
+   "notApproved": true
+  },
+  "cannot_save_weapons_item_owned_not_approved_sideways_phone_t150.json": {
+   "sha256": "964bd2b50d3a4dc026b67b4cd236505323729fef61ff81a44fdd46cb09da4d15",
+   "bytes": 19484,
+   "notApproved": true
+  },
+  "cannot_save_weapons_item_short_gold_not_approved_sideways_phone.json": {
+   "sha256": "81d73d3c049d25cad3b6c4beccbd839f48787aa11c45d093d549f3f701f24627",
+   "bytes": 20307,
+   "notApproved": true
+  },
+  "cannot_save_weapons_item_short_gold_not_approved_sideways_phone_t125.json": {
+   "sha256": "9d122609eaeccc528dbd50f7414d2b2c7449491635ca1efc89fe4034600ef144",
+   "bytes": 20148,
+   "notApproved": true
+  },
+  "cannot_save_weapons_item_short_gold_not_approved_sideways_phone_t150.json": {
+   "sha256": "2881e9f659ae572ec054ee59c79c0522c530d72ebe75d242de0655530eb0aa7f",
+   "bytes": 20458,
    "notApproved": true
   },
   "card_frames_item_owned_not_approved_computer.json": {

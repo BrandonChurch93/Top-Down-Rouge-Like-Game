@@ -44,8 +44,17 @@ export const ROOMED = ['pause', 'leave_prompt', 'end_run_confirm', 'restart_conf
  * screen of `ROOMED` holds the room's file in every window.
  * PICK O3467-2 (rule BN, game-plan/SCREENS-menus.md l.511, names no file): the room's file is asked for by the
  * same name and the same way as a panel's of a ride. Undo: take the screen out of this list.
+ * THE STORE (the keeper's row O3561): where a card of the stock is taller than what a banner leaves of the
+ * stock's window (the sideways phone at the first Text size under the storage's banner) the hand that lays the
+ * banner over the list lays none (./column-banner.ts, PICK O3466-3), and each such moment is composed once more
+ * under that banner with the stock begun lower, at every Text size (pipeline/compose/moments/store.py
+ * `columned`). The Store is laid from that file where one is carried for the window and the trouble, and as
+ * before everywhere else.
+ * PICK O3561-1 (rule BN, the same line, is silent on a list whose one row is taller than what the banner
+ * leaves; the lead's g2s199 of Dec 13, 2026: a WORKING PICK, a builder's form): the Store is of this list.
+ * Undo: take `store` out of this list (and `columned` out of that file's `more`, with the names it made).
  */
-export const ROOMED_WHERE_BARE = ['upgrades'] as const;
+export const ROOMED_WHERE_BARE = ['upgrades', 'store'] as const;
 /**
  * The two words of the Pause's key legend beside the key that leaves (row O3076; pipeline/compose/legend.py): on the
  * Pause alone its own RESUME; under a prompt over it the prompts' own Cancel, which is what that key does there

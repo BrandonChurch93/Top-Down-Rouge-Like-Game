@@ -9,7 +9,7 @@ import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
-import { FAMILIES, TEXT_SIZES, carried, laid, said, sayings, storeOn, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
+import { FAMILIES, TEXT_SIZES, calmOf, carried, laid, roomOf, said, sayings, storeOn, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
 import * as road from '../../../src/ui/binders/store';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { OPENS } from '../../../src/ui/binders/g2/deeds';
@@ -20,7 +20,14 @@ vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 /** The planning's files: the build's own moments (BUILT in the name) are read apart, from where they are laid. */
 const FILES = carried('store').filter((f) => !f.moment.endsWith(BUILT));
-const LAID = laid('store');
+/**
+ * The build's own moments as composed with no trouble. A form composed once more for the room under a notice of the
+ * saves (row O3561, the sideways phone; its name is `roomedMoment`'s) is a moment's other room and no moment of its
+ * own: it is asked by tests/ui/binders/store-column.test.ts, bound as the page binds it, and below where a file
+ * with no preview is counted. The medallion's walk below asks the rooms too: nothing of it turns with the room.
+ */
+const ALL_LAID = laid('store');
+const LAID = ALL_LAID.filter((f) => roomOf(f.moment) === null);
 const HELD = [...new Set(LAID.map((f) => f.moment))];
 const MOMENTS = [...new Set(FILES.map((f) => f.moment))];
 const KEY = 'menu.store.';
@@ -39,7 +46,7 @@ const fileOf = (moment: string, family: string = FAMILIES[0], size: string = TEX
 describe('the binder of the Store', () => {
   it('the thing picked stands in its medallion: a whole picture of an item that is an element of its own, in no panel, is told to the painter by the item\'s file, in every file as bound', () => {
     let places = [].length;
-    for (const of of LAID) {
+    for (const of of ALL_LAID) {
       const alone = shown(of.file, viewOn(of.file.elements)).filter((el) => el.hidden !== true && artOn(el) !== null);
       expect(artsTold(of.file, alone), of.name).toEqual(alone.map(artOn));
       places += alone.length;
@@ -392,6 +399,12 @@ describe('where the Store previews a thing', () => {
       else expect(where, name).toBe(places.find((p) => p.tab === road.tabOn(file.elements))!.where);
     }
     expect(LAID.filter((f) => road.previewOn(f.file.elements) === null).map((f) => `${f.family}${f.size}`)).toEqual([`${FAMILIES.at(-1)}${TEXT_SIZES.at(-1)}`]);
+    // A room under a notice holds no preview only where its calm file holds none: the same moment, window and Text size.
+    // (A room's name holds its calm moment's less the mark of the build's own, `roomedMoment`: both are read so.)
+    const stem = (moment: string): string => { const calm = calmOf(moment); return calm.endsWith(BUILT) ? calm.slice([].length, -BUILT.length) : calm; };
+    const bare = (list: typeof files): string[] => [...new Set(list.filter((f) => road.previewOn(f.file.elements) === null).map((f) => `${stem(f.moment)} ${f.family}${f.size}`))];
+    expect(bare(files)).toEqual(bare(files.filter((f) => roomOf(f.moment) === null)));
+    expect(bare(files)).toHaveLength([files].length);
     // Every tab is composed, so no place above is unproven.
     expect([...new Set(files.map((f) => road.tabOn(f.file.elements)))].sort()).toEqual([...road.TABS].sort());
   });
