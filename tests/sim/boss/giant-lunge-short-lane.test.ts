@@ -283,6 +283,49 @@ describe.each<Behaviour>(['Pack Flanker', 'Charger'])('the added lunge of the gi
     }
   });
 
+  it('so refused with its slow whole (slowMult 0), it stands on every tick of the rest it backs off in, and every place is a number; unslowed, the same rest backs it off', () => {
+    // The manager's BUILD-53, 7 (d), in the lead's words of Dec 4, 2026, 8:47 AM MT: "each place of yours that
+    // scales with a share takes a test at 0"; src/sim/contract/types.ts, "A root lasts until this tick. The
+    // weapons write it, with slowMult 0 while it lasts". The place: index.ts, giveGround, its stride away from
+    // the rider. Its stride toward the ring's middle is asked at 0 in tests/sim/boss/still-knight.test.ts.
+    /**
+     * The rest that stands in the added card's place, the knight still behind a prop that cuts the lane to
+     * half its width, ridden at a share of the giant's pace: the ticks it backed off in, the way it went in
+     * them, and whether every place was a number.
+     */
+    const rest = (slow: number): { ticks: number; went: number; finite: boolean } => {
+      const f = giant(of);
+      const c = added(f, of);
+      const b = bossBody(f);
+      beforePlace(f, 2);
+      cut(f, c.wide / 2, c.at);
+      // The rest ends by its own clock (the land's rest); the level's length bounds the loop beside it.
+      const limit = f.ctx.ticks(f.data.number('level_length_s'));
+      let ticks = 0;
+      let went = 0;
+      let finite = true;
+      for (let i = 0; i < limit; i++) {
+        const before = { ...b.pos };
+        b.slowMult = slow;
+        tick(f);
+        if (!(own(f).phase === 'rest' && own(f).gives === true && own(f).backs === true)) break;
+        ticks += 1;
+        went += away(b.pos, before);
+        if (!Number.isFinite(b.pos.x) || !Number.isFinite(b.pos.y)) finite = false;
+      }
+      return { ticks, went, finite };
+    };
+    const free = rest(1);
+    const rooted = rest(0);
+    // The control: unslowed, the same rest backs it off.
+    expect(free.ticks, 'unslowed: ticks it backs off in').toBeGreaterThan(0);
+    expect(free.went, 'unslowed: it backs off').toBeGreaterThan(0);
+    expect(rooted.ticks, 'rooted: ticks it would back off in').toBeGreaterThan(0);
+    expect(rooted.went, 'rooted: it stands').toBe(0);
+    expect(rooted.finite && free.finite, 'every place a number').toBe(true);
+    console.log(`READING a whole slow in the rest a refused giant backs off in (the giant made of the ${of}): rooted ${rooted.ticks} ticks, ${rooted.went} L; unslowed ${free.ticks} ticks, ${free.went.toFixed(2)} L`);
+  });
+
   it('of the width and more: the card is told with its first lane clipped, as before', () => {
     for (const share of LONG) {
       const f = giant(of);
