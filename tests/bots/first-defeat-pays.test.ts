@@ -34,8 +34,12 @@
 //    PICK (the lead's word says "its chest is open"; the rules tell a chest opened, `chestOpened`, and then
 //    collected, `chestCollected`, which carries its gold): the death is laid once it is collected, since the
 //    model's open_chest gives the chest whole in its one second. To undo: the one word in `ride`;
-//  - the guards: the start is a new save's; and a ride left to itself that dies after the first boss has fallen
-//    (the command's twenty-first of this rider) does bank more than rank 1 of two kinds, so the measure can be met.
+//  - the guards: the start is a new save's, and says that the save was not defeated before
+//    (RunStart.defeatedBefore false; row O2980, kit/addenda/060: on such a save's first defeat while the first
+//    boss fights or after it the rules bank the larger of the ride's own sum and `first_defeat_least_gold`,
+//    src/sim/field/index.ts, settleRun; a start that does not say it is read as not told and is paid as before);
+//    and a ride left to itself that dies after the first boss has fallen and its chest is open (the command's
+//    hundred and eighth of this rider) does bank more than rank 1 of two kinds, so the measure can be met.
 // No number of the game is typed: the boss time, the kinds and their prices are read from the data, the gold
 // from the rules' report. The seeds are the model's first for the riders (bots/plan.ts, readModelSeeds).
 import { describe, expect, it } from 'vitest';
@@ -66,7 +70,7 @@ const TWO = 2; // LR58's "two or more", not a number of the game
 const strip = appRule();
 const { viewOfKind } = startWindow(simIndex, { read }, data, strip);
 const barView = barViewOf(strip.bar, data, LEVEL_ID, viewOfKind);
-const start = riderStart('none', { level: LEVEL_ID, view: barView.start, modelWay: false, data });
+const start = riderStart('none', { level: LEVEL_ID, view: barView.start, modelWay: false, data, defeatedBefore: false });
 const score = readCardScore(modelText).value;
 const recipes = readRecipes(read(SYSTEMS_FILE), read(BUILD_FILE), weaponIdsByName(data)).value;
 const aliveAtS = readModelOutput(correctedOutputText, level).opening?.value.alive.map((a) => a.atS) ?? [];
@@ -78,8 +82,15 @@ const FIRST_SEED = readModelSeeds(modelText).value.from;
  * so that the file stays inside the riders' limit of a ride's loop.
  */
 const SEEDS_AT_BOSS = [0, 2, 4];
-/** A ride of this rider that dies of itself after the first boss has fallen (MEASURED: at 06:19 of the wave clock). */
-const SEED_DIES_LATE = 20;
+/**
+ * A ride of this rider that dies of itself after the first boss has fallen and its chest is open. It was the
+ * command's twenty-first (seed 20, at 06:19 of the wave clock); on d2bd323a that ride clears the level (MEASURED
+ * Dec 13, 2026, 12:28 PM MT), so it was sought anew among the command's first 125 rides of this rider on that
+ * tree, with this file's own start (MEASURED Dec 13, 2026, 12:33 to 2:56 PM MT: 12 defeats, 9 before the first
+ * boss time; seed 52 dies with the wave clock standing AT the boss time, the boss up, and is not taken; this
+ * one dies at 05:45.87 of the wave clock, the first boss fallen and its chest open; seed 113 at 10:00).
+ */
+const SEED_DIES_LATE = 107;
 
 /** A ride's record, and whether the first boss had fallen and its chest was open (collected) when the ride ended. */
 interface Ridden { record: RunRecord; bossChestOpen: boolean }
