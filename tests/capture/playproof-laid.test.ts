@@ -3,7 +3,8 @@
 // tests/doorways/window-opened.mjs opens it (the size in points, the device's scale, touch); the driver and the
 // probe print in every log the family and the scale the page laid; a ride whose family is not the named
 // window's own stops with a word. A failing test first."; the keeper's pick 2298 of Dec 13, 2026, 1:46 AM MT:
-// the play proof's real-frames leg is the capture builder's own piece, outside that row's driver).
+// the play proof's real-frames leg is the capture builder's own piece, outside that row's driver; numbered by him
+// O3556 at 2:07 AM MT).
 //
 // WHY: the leg (tools/playproof.mjs, realFrames) rides the PLAIN address, where the page drops the window's
 // name and lays a family by the window's points and its touch alone (the lead's kp110 of Dec 12, 2026). The leg
@@ -26,6 +27,11 @@
 //  4. realFrames reads the lay AFTER the page says it is ready and BEFORE the Ride is pressed, and throws the
 //     fault there: read in the tool's own text (the function rides a browser, which this list has not; what a
 //     real browser lays for the leg is a browser's measure, named in the record of the head).
+//  5. framesSite(words, gate): the legs alone (--frames, no --gate) may ride a built site of ANOTHER folder
+//     (--site DIR), so a tree laid without a build can be measured on a page built elsewhere; the folder is
+//     given back whole, to be named in the line and the record. Refused under --gate and without --frames (every
+//     other run rides this tree's own build: the gate's record names the tree's own site), and for a folder that
+//     holds no index.html. With no --site: null, and the run builds and rides its own as before.
 // PICK (the row names "the named window's own" family and no window by a finger that its device has not): the
 // pair wide-touch, which no leg rides unless --pairs names it, opens the computer's window with a finger, and
 // the window rule lays a touch window as no computer (src/core/window.ts). Such a leg stops with the word like
@@ -46,12 +52,13 @@ type Context = { viewport: { width: number; height: number }; deviceScaleFactor:
 type Said = { own: string; ok: boolean; text: string; fault: string | null };
 /** The doors this test asks of the play proof (read through a cast: on the head before the cure they are not there, and each case says so by name). */
 const doors = playproof as unknown as {
+  framesSite?: (words: Record<string, unknown>, gate: string | null) => string | null;
   frameTouch?: (window: Spec, input: string) => boolean;
   frameLaid?: (window: Spec, input: string, laid: Laid | null | undefined) => Said;
 };
 const door = <K extends keyof typeof doors>(name: K): NonNullable<(typeof doors)[K]> => {
   const found = doors[name];
-  if (typeof found !== 'function') throw new Error(`tools/playproof.mjs has no ${name}: the real-frames leg does not say what the page laid (row O3484)`);
+  if (typeof found !== 'function') throw new Error(`tools/playproof.mjs has no ${name}: that door of the real-frames leg is not built (row O3556)`);
   return found as NonNullable<(typeof doors)[K]>;
 };
 
@@ -169,6 +176,39 @@ describe('the leg\'s line and word with the lay', () => {
       expect(line).not.toContain('GREEN');
       expect(line).not.toContain('the known pause');
     }
+  });
+});
+
+describe('the built site of the legs alone (--site)', () => {
+  const ROOT = join(import.meta.dirname, '..', '..');
+  /** A folder of this repo that holds an index.html (the repo's own top: the page's source), and one that holds none. */
+  const withIndex = ROOT;
+  const without = join(ROOT, 'tests', 'capture');
+
+  it('is none where the word is not given: the run rides its own build', () => {
+    expect(door('framesSite')({ frames: true }, null)).toBeNull();
+    expect(door('framesSite')({}, 'x')).toBeNull();
+  });
+
+  it('gives the folder back whole for the legs alone, a path of the tree made whole from the tree\'s top', () => {
+    expect(door('framesSite')({ frames: true, site: withIndex }, null)).toBe(withIndex);
+    expect(door('framesSite')({ frames: '2', site: '.' }, null)).toBe(withIndex);
+  });
+
+  it('is refused under the gate and without --frames, and for a folder with no index.html, each by name', () => {
+    expect(() => door('framesSite')({ frames: true, site: withIndex }, 'x')).toThrow(/--site is for the real-frames legs alone/);
+    expect(() => door('framesSite')({ site: withIndex }, null)).toThrow(/--site is for the real-frames legs alone/);
+    expect(() => door('framesSite')({ frames: true, site: without }, null)).toThrow(/holds no index\.html/);
+    expect(() => door('framesSite')({ frames: true, site: true }, null)).toThrow(/--site takes a folder/);
+  });
+
+  it('is a word the command knows, and the run says the folder in its last line and its record', () => {
+    expect(Object.keys(playproof.WORDS)).toContain('site');
+    const from = SOURCE.indexOf('if (a.frames && gate === null) {');
+    const run = SOURCE.slice(from, SOURCE.indexOf('const results = [];', from));
+    expect(from).toBeGreaterThan(-1);
+    expect(run).toContain('...(otherSite === null ? {} : { site: otherSite })');
+    expect(run).toContain('${otherSite === null ? \'\' : `; THE PAGE RIDDEN IS THE BUILT SITE OF ${otherSite}, not this tree\'s own build`}');
   });
 });
 
