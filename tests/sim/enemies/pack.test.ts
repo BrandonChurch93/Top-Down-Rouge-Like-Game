@@ -96,12 +96,15 @@ describe('the pack: a pursuing crowd keeps the separation\'s room', () => {
   it('a follower with no room ahead stops at the separation\'s distance and does not move the body ahead', { timeout: RIDE_LIMIT_MS }, () => {
     const bed = makeBed();
     const rider = bed.state.rider.pos;
-    // The front stands on the rider's spot, its goal; the follower comes straight behind it.
-    const front = bed.put(SWARMER, 'regular', { x: rider.x, y: rider.y });
-    const follower = bed.put(SWARMER, 'regular', { x: rider.x + 3 * (R + R), y: rider.y });
+    // The front keeps its line three widths off the rider, clear of his touch (a chase ends at touch, the
+    // keeper's row O969: a follower that came up to a front on the rider's own spot would stop at the touch
+    // before the crowd held it); the follower comes straight behind it.
+    const front = planted(bed, { x: rider.x + 3 * (R + R), y: rider.y });
+    const stood = { ...front.pos };
+    const follower = bed.put(SWARMER, 'regular', { x: rider.x + 6 * (R + R), y: rider.y });
     bed.step(ticksFor(3 * (R + R)), () => {
       expect(dist(front.pos, follower.pos)).toBeGreaterThanOrEqual(WANT - ROUND);
-      expect(front.pos).toEqual({ x: rider.x, y: rider.y });
+      expect(front.pos).toEqual(stood);
     });
     expect(dist(front.pos, follower.pos)).toBeCloseTo(WANT);
     expect(follower.pos.y).toBe(rider.y);

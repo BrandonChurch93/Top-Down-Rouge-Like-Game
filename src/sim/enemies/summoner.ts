@@ -25,6 +25,8 @@ const FAIRY_RANK = 'Fairy-ring Rank Raise, LA7 elite Summoner';
 
 /** The word a child's cue of this hand carries in Hazard.own.hand. */
 const CUE = 'summoner.cue';
+/** What the rounding of a sum may leave: a closeness of the float, no number of the game. */
+const ROUNDING = 1e-9;
 
 /** The hand's bag on a caster: the spots of the cast under way, their cues, and the body the cast adds. */
 interface Play extends JsonObject { xs: number[]; ys: number[]; marks: number[]; swarm: string }
@@ -215,10 +217,16 @@ function bear(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): vo
  * MEASURED (tests/sim/enemies/summoner-edge.test.ts): at the start value 0.75 the lesser half of the view is
  * 4.584 L on the two judged phones against the band's far edge of 5.000 L, so there the band lies past the
  * edge; at a view of 1 it lies inside on every judged window and this moves no step.
+ * Row O1957 (the lead's ruling en44 of Dec 10, 2026: "the inner screen edge of a Summoner is the view less
+ * the top strip (ENEMIES-behaviours.md l.362 and l.37: the cast is to be seen, and an attack obscured by the
+ * interface does not begin)"): the upper edge is the top HUD strip's lower line (state.view.base.hudTop
+ * times the zoom under the view's top, as the module's underHud reads it), so the body's box is never under
+ * the strip by its own walk and its cast is never held there. A window with no strip is as before.
  * PICK (ENEMIES-behaviours.md l.362 names the screen's inner edge and no measure of it): the edge is the
- * rectangle of state.view, the body's whole box inside it (the box `onScreen` reads), with nothing taken off
- * for the top HUD strip or a part of the HUD over the field; the walk round the band and the retreat are
- * both held by it. To undo: give the step to `host.step` as it stands, in `think` below.
+ * rectangle of state.view less the strip, the body's whole box inside it (the box `onScreen` reads), with
+ * nothing taken off for a part of the HUD over the field (the ruling names the strip alone); the walk round
+ * the band and the retreat are both held by it. Where the strip leaves less room than the body's box is
+ * high, the body keeps the lower edge. To undo: give the step to `host.step` as it stands, in `think` below.
  */
 export function stepInView(state: State, e: Enemy, dx: number, dy: number, reach: number): Vec {
   const v = state.view;
@@ -227,7 +235,13 @@ export function stepInView(state: State, e: Enemy, dx: number, dy: number, reach
   const wx = e.pos.x + dx;
   const wy = e.pos.y + dy;
   const tx = Math.min(Math.max(wx, v.x - hx), v.x + hx);
-  const ty = Math.min(Math.max(wy, v.y - hy), v.y + hy);
+  // The upper line of the middle: the strip's lower line and the body's radius under it, and the hair the
+  // rounding of the step's sums may leave (underHud asks `pos.y - radius < line`, and a step to a line is
+  // the line less the place, laid on the place again).
+  const strip = v.base.hudTop * v.zoom;
+  const low = v.y + hy;
+  const top = strip > 0 ? Math.min(v.y - v.h / 2 + strip + e.radius + ROUNDING, low) : v.y - hy;
+  const ty = Math.min(Math.max(wy, top), low);
   if (tx === wx && ty === wy) return { x: dx, y: dy };
   const sx = tx - e.pos.x;
   const sy = ty - e.pos.y;

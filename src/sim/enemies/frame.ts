@@ -5,7 +5,7 @@
 // motion between attacks, the push, the guard, the freeze, the stun, the leaving. A hand imports this file,
 // the folder's shared parts (hand.ts, reads.ts, radians of bodies.ts), the contract, the data and the core's
 // rng and math, and nothing else of this folder: never index.ts.
-import type { Ctx, DamageClass, DataId, Enemy, EnemyHit, Hazard, HazardShape, State, Tick, Vec } from '../contract/index';
+import type { Ctx, DamageClass, DataId, Enemy, EnemyHit, Hazard, HazardShape, JsonObject, State, Tick, Vec } from '../contract/index';
 
 /** The words of the gaits (BALANCE.md, the speed classes), slowest first. */
 export type Gait = 'Slow' | 'Walk' | 'Run' | 'Sprint';
@@ -339,6 +339,14 @@ export interface Hand {
    * place back only when the body is gone.
    */
   places?: true;
+  /**
+   * O158 (the module's door `resumed`, ./index.ts): a ride was taken up from the store and the module has
+   * laid the body's bag anew, as a body's is at its birth. `old` is the bag as it was saved. The hand copies
+   * from it what the body IS by its cards (a Small Child of a brood, a runner that has kicked) and leaves
+   * every word of a card under way behind: no hazard of the hand's stands any more. It draws from no stream
+   * and sends no event. A hand that says nothing starts its body as one newly born.
+   */
+  anew?(state: State, ctx: Ctx, e: Enemy, old: JsonObject): void;
 }
 
 /** Where and how a body's authored attack ended, as a land rule is told of it (LandRule.ended). */

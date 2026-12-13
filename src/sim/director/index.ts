@@ -54,7 +54,13 @@ interface Pending extends JsonObject {
   vy: number;
   vw: number;
   vh: number;
+  // O158 (the door `resumed`, below): the key AGAIN, true on an event whose ride was taken up from the store
+  // while it waited for its landing. Its warning begins again whole on the next tick the events run
+  // (warnAgain), and the key is taken off there. Absent on every other.
 }
+
+/** The key of an event's bag that says its warning begins again (Pending). */
+const AGAIN = 'again';
 
 /**
  * What an elite left with, beside its health (ENEMIES-bosses.md l.71): where it stood in the view, and the
@@ -133,6 +139,8 @@ interface Own {
   /** The wave second each event kind is next due, and the wave tick the last event started. */
   next: Record<string, number>;
   lastEvent: number;
+  /** The last tick of a middle boss's death (row O2706): no event is told on it or before it. Absent before the first. */
+  deathUntil?: number;
   pending: Pending[];
   /** The health the cap's stopped budget has turned into so far. */
   toughness: number;
@@ -289,11 +297,20 @@ function insideWalls(state: State, place: Vec, radius: number): boolean {
  * edge, and the first legal place is taken. No draw more. To undo: another order in the loop below.
  */
 export function spawnPlace(state: State, ctx: Ctx, radius: number): Vec | null {
+  return placeOnBearing(state, ctx, spawnBearing(state, ctx), radius);
+}
+
+/** The bearing of a spawn place from the view's centre: the two numbers of the stream `spawn.place` (spawnPlace). */
+function spawnBearing(state: State, ctx: Ctx): number {
   const stream = ctx.stream('spawn.place');
   const ahead = stream.next() < ctx.data.number('spawn_ahead_share');
   const u = stream.next();
   const arc = (ctx.data.number('spawn_ahead_arc_deg') * Math.PI) / HALF_TURN_DEG;
-  const angle = ahead ? heading(state) + (u - 1 / 2) * arc : u * 2 * Math.PI;
+  return ahead ? heading(state) + (u - 1 / 2) * arc : u * 2 * Math.PI;
+}
+
+/** The spawn place on a bearing drawn (spawnPlace, whose words these are); it draws nothing. */
+function placeOnBearing(state: State, ctx: Ctx, angle: number, radius: number): Vec | null {
   const out = ctx.data.number('spawn_ring_margin_L') + radius;
   if (state.field.bounds === undefined || state.field.bounds === null) {
     // A point a solid blocks is skipped (ENEMIES-behaviours.md l.29): the place goes out along its own bearing
@@ -1113,17 +1130,74 @@ function closeWindows(state: State, ctx: Ctx, now: number): void {
 }
 
 /**
- * True on a step from which no later step is left before the level's end: an event told now puts the next
- * tick the gap is over (BALANCE.md l.330, "no two within ev_min_gap_s") inside the clear seconds before the
- * warning of the level's last boss ("none in ev_boss_clear_s before a boss warning"), or past it. Only the
- * last boss's window is asked: after an earlier fight the wave clock runs on and a time that waited comes.
- * The second of that next tick is reckoned as runEvents will reckon it then, from the wave clock's ticks.
+ * The steps left after this one before the level's end: how many later ticks the gap is over (BALANCE.md
+ * l.330, "no two within ev_min_gap_s"), each an event told on the one before it, lie before the clear seconds
+ * before the warning of the level's last boss ("none in ev_boss_clear_s before a boss warning"); null on a
+ * level with no last boss. Only the last boss's window is asked: after an earlier fight the wave clock runs
+ * on and a time that waited comes. The second of each later tick is reckoned as runEvents will reckon it
+ * then, from the wave clock's ticks. Bound: the level's length in gaps.
  */
-function lastStep(state: State, ctx: Ctx, level: LevelData): boolean {
+function stepsLeft(state: State, ctx: Ctx, level: LevelData): number | null {
   const end = level.fights.find((f) => f.last);
-  if (!end) return false;
-  const then = (state.clock.wave + ctx.ticks(ctx.data.number('ev_min_gap_s'))) / ctx.data.stepHz;
-  return end.atS - then <= ctx.data.number('ev_boss_clear_s');
+  if (!end) return null;
+  const gap = ctx.ticks(ctx.data.number('ev_min_gap_s'));
+  const clear = ctx.data.number('ev_boss_clear_s');
+  let left = 0;
+  const most = Math.ceil(level.lengthS / ctx.data.number('ev_min_gap_s'));
+  while (left < most && end.atS - (state.clock.wave + (left + 1) * gap) / ctx.data.stepHz > clear) left += 1;
+  return left;
+}
+
+/** The gold runners owed now: the level's named times that have come and whose runner has not (BALANCE.md l.328). */
+function goldOwed(state: State, ctx: Ctx, level: LevelData): number {
+  const runner = goldRunner(ctx.data, level);
+  if (runner === null || !taughtBodies(ctx.data, level).some((b) => b.id === runner.id)) return 0;
+  const now = waveS(state, ctx);
+  return goldTimesS(level).slice(ownOf(state).gold?.sent ?? 0).filter((at) => now >= at).length;
+}
+
+/**
+ * True on a step on which the gold runner is asked before the kinds: a runner is owed, and no more steps are
+ * left after this one than runners are owed beside him. With one owed it is the step from which no later
+ * step is left (the lead's ruling of Dec 8, 2026, 1:05 AM MT, row O1946); with two owed, that step and the
+ * one before it (the lead's ruling of Dec 10, 2026, 10:13 AM MT, row O2014: "BALANCE.md l.328 ... names the
+ * gold runners by time in the lords level (3:00, 8:30 and 11:15), so it BINDS for the second owed runner";
+ * the pick it takes: "a runner goes before the kinds on as many of the last steps as runners are owed").
+ */
+function runnerFirst(state: State, ctx: Ctx, level: LevelData): boolean {
+  const left = stepsLeft(state, ctx, level);
+  if (left === null) return false;
+  const owed = goldOwed(state, ctx, level);
+  return owed > 0 && owed > left;
+}
+
+/**
+ * O158 (the door `resumed`, below; the row's clause 2: "a warned event of the director begins its warning
+ * again whole"; BALANCE.md l.340, "event landings, which always show their 1.0 s landing ring first"): an
+ * event a take-up found waiting for its landing is warned anew on this tick: it lands a whole warning of its
+ * kind from now, its marks are laid as at its first warning (markEvent), and it is said again.
+ * PICK (the row names no tick the warning begins again on; exact-rules l.119, H1: "Do not attempt to save
+ * moving attack shots or tell progress"): the first tick the events run after the take-up, and not the door
+ * itself, so that no hazard of an enemy stands in the state a take-up gives before its first step. To undo:
+ * call this from the door.
+ * PICK (the row says "again whole" and not from where): every word of the event stands as it was saved (its
+ * size, its body, its place, its bearing, the view of its first warning): nothing is drawn again, so the
+ * streams of the events stand where the save left them, and the room it was told with stays promised.
+ * To undo: draw a new Pending here as runEvents does.
+ * PICK (BALANCE.md l.330, "No two events within 20 s of each other (`ev_min_gap_s`)", says no tick the gap
+ * counts from when one event is told twice): the gap still counts from the FIRST telling (`lastEvent` is not
+ * moved here), so after a take-up the next event may be told sooner after the second telling than the gap,
+ * by a warning of this kind at the most, and the two land that much nearer each other. To undo: set
+ * `lastEvent` to the wave's clock in the loop below.
+ */
+function warnAgain(state: State, ctx: Ctx): void {
+  for (const p of ownOf(state).pending) {
+    if (p[AGAIN] !== true) continue;
+    delete p[AGAIN];
+    p.at = state.clock.tick + ctx.ticks(ctx.data.number(`ev_${p.kind}_warn_s`));
+    markEvent(state, ctx, p);
+    ctx.emit({ type: 'eventStarted', kind: p.kind });
+  }
 }
 
 /** The events: a kind that is due starts its warning; a warning that is over lands its bodies. */
@@ -1135,11 +1209,17 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   closeNoRoom(state, ctx, now);
   const taught = taughtBodies(data, level);
   closeWindows(state, ctx, now);
+  warnAgain(state, ctx);
 
   // PICK (BALANCE.md l.330): "no two within ev_min_gap_s" and "none in ev_boss_clear_s before a boss warning"
   // are read as: a due event waits, and starts on the first tick both hold.
   const gapOver = own.lastEvent < 0 || state.clock.wave - own.lastEvent >= ctx.ticks(data.number('ev_min_gap_s'));
   const bossNear = level.fights.some((f, i) => !state.fightsDone.includes(i) && f.atS >= now && f.atS - now <= data.number('ev_boss_clear_s'));
+  // Row O2706 (the lead's ruling of Dec 10, 2026, en38: "the deaths own length, boss_death_hitstop_s +
+  // boss_death_fall_s ...; no event is told, laid or born from the death until that time is over"): a kind
+  // that fell due while the fight held the clock waits out the body that falls (`resume`, below, sets the tick).
+  const overDeath = own.deathUntil !== undefined && tick <= own.deathUntil;
+  const barred = bossNear || overDeath;
   // On a level whose roster has met the land's event-only flock, the stampede's turn is a Crow Sweep
   // (./sweep.ts, sweepBody): its flock forms at once outside an edge and its own hand marks the lane for the
   // stampede's warning and flies it (the enemies' crow.ts). A sweep that may not start waits for the next
@@ -1158,17 +1238,25 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   // gives the runner named times, l.325 to l.327 give a kind a first time and a period: "A kind that slips
   // by one gap loses nothing; a runner that never comes is a named thing of the plan not given").
   // PICK (the ruling names the step and not what a runner with no place on it does): the order is the
-  // mirror of the one above. On the last step (lastStep, below) the runner is asked first; where he comes,
-  // no kind is told on that step; where he does not (none is owed, the one before him is on the field, or
-  // he has no place inside walls on this tick), the kinds are asked as ever, and he is not asked a second
-  // time on the tick. To undo: hold the kinds back on a last step for as long as a runner is owed.
-  const last = gapOver && !bossNear && lastStep(state, ctx, level);
+  // mirror of the one above. On a last step (runnerFirst, above) the runner is asked first; where he comes,
+  // no kind is told on that step; where he has no place inside walls on this tick, the kinds are asked as
+  // ever, and he is not asked a second time on the tick. To undo: hold the kinds back on a last step for
+  // as long as a runner is owed.
+  // PICK (the ruling of row O2014 binds the second owed runner and names no way; ENEMIES-behaviours.md l.500,
+  // "One live Plunderer in a level at a time", and BALANCE.md l.328, `gold_runner_escape_s`, keep the runner
+  // before him on the field past the gap, so on the last step the second is owed and may not come yet): on a
+  // step the runner is asked first and does not come because the one before him is on the field, no kind is
+  // told either, so the gap stays over and he comes on the first tick the other is gone, if the clear window
+  // has not opened by then. Two runners are never on the field at once and never nearer than the gap. To
+  // undo: drop `held` below, and a kind takes that step as before.
+  const last = gapOver && !barred && runnerFirst(state, ctx, level);
   let told = last && sendGold(state, ctx, level);
   if (told) {
     own.lastEvent = state.clock.wave;
     ctx.emit({ type: 'eventStarted', kind: GOLD_EVENT });
   }
-  const due = gapOver && !bossNear && !told ? EVENT_KINDS.filter((k) => now >= own.next[k]!) : [];
+  const held = last && !told && own.gold !== undefined && own.gold.id >= 0;
+  const due = gapOver && !barred && !told && !held ? EVENT_KINDS.filter((k) => now >= own.next[k]!) : [];
   for (const kind of due) {
     if (kind === 'stampede' && sweep !== null) {
       const formed = formSweep(state, ctx, sweep);
@@ -1225,7 +1313,7 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
     told = true;
     break;
   }
-  if (!told && !last && gapOver && !bossNear && sendGold(state, ctx, level)) {
+  if (!told && !last && gapOver && !barred && sendGold(state, ctx, level)) {
     own.lastEvent = state.clock.wave;
     ctx.emit({ type: 'eventStarted', kind: GOLD_EVENT });
   }
@@ -1869,5 +1957,65 @@ export const director: DirectorModule = {
     const own = ownOf(state);
     own.resumeAt = state.clock.tick + ctx.ticks(ctx.data.number('elite_resume_delay_s'));
     own.returnAt = state.clock.tick + ctx.ticks(ctx.data.number('elite_return_gap_s'));
+    // Row O2706: no event is told across the death (ENEMIES-bosses.md l.223, "A boss's death plays 0.12 s of
+    // hitstop (a tiny freeze) and a shockwave of dust, then the body falls and fades in 1.0 s"; l.231).
+    // PICK (ENEMIES-bosses.md l.223 and l.231 time a death and name no time for a Runner who got away; this is
+    // called for both and is told neither which it was; the lead's ruling en38 of Dec 10, 2026, a working pick
+    // of his own): the same hold after an escaped Runner as after a slain boss. To undo the whole hold: take
+    // the line below out; to free the Runner's case alone the boss's module must say which end it was.
+    own.deathUntil = state.clock.tick + ctx.ticks(ctx.data.number('boss_death_hitstop_s') + ctx.data.number('boss_death_fall_s'));
+  },
+
+  /**
+   * O158, the director's half of the row's clause 2 (the contract's Resumable.resumed, called by the loop's
+   * resumeRide alone, after the enemies' own door has laid every body anew; game-plan/GAME-PLAN-exact-rules.md
+   * l.125, H4: "For waves, place the saved enemy counts at legal screen-edge positions, in stable order; use
+   * the nearest legal inner edge point if the map is too narrow. Respawn them with their matching saved type
+   * and current health"; the row: "every body is moved to the directors own spawn place at the screens edge,
+   * body after body in id order ...; a warned event of the director begins its warning again whole; the
+   * directors stream stands in the save, so one save gives one field").
+   * THE BODIES: each body the enemies move (bodies: no part, none of the boss's), in the order of its id, is
+   * put on a spawn place of its own as an arrival's is drawn (spawnPlace: two numbers of the stream
+   * `spawn.place` a body, which stands in the save), an elite's passed on from the top edge as at its
+   * arrival (pastTop). It stood there the step before too (`prev`), so no slide is drawn.
+   * PICK (the contract has no door that places a body, and the enemies may not ask the director): the
+   * director writes the place itself, the two words `pos` and `prev` of a body and nothing else of it. To
+   * undo: a door of the enemies that takes the place.
+   * PICK (H4, "use the nearest legal inner edge point if the map is too narrow", names no way to it): where
+   * no edge gives a legal place past the screen (spawnPlace gives none: a level with walls), the place on the
+   * bearing drawn is brought into the walls by the shortest way, a body's radius clear of a wall's face (as an
+   * ambush's place is, ambushAtWalls), and off a solid as the field moves it (freePlace). No draw more. To
+   * undo: the body of `inner` below.
+   * THE EVENTS: an event that waits for its landing lets its marks go and is warned again whole on the next
+   * tick the events run (warnAgain, above, and its two picks).
+   * It sends no event, steps no clock and takes no number of a body.
+   */
+  resumed(state: State, ctx: Ctx): void {
+    const b = state.field.bounds;
+    const within = (v: number, lo: number | null | undefined, hi: number | null | undefined, r: number): number => {
+      const least = lo === null || lo === undefined ? v : Math.max(v, lo + 2 * r);
+      return hi === null || hi === undefined ? least : Math.min(least, hi - 2 * r);
+    };
+    const inner = (angle: number, r: number): Vec => {
+      const at = edgePoint(state, angle, ctx.data.number('spawn_ring_margin_L') + r);
+      const held = { x: within(at.x, b?.x0, b?.x1, r), y: within(at.y, b?.y0, b?.y1, r) };
+      return ctx.modules.field.freePlace?.(state, ctx, held, r) ?? held;
+    };
+    const inOrder = bodies(state).sort((x, y) => x.id - y.id);
+    for (const e of inOrder) {
+      const angle = spawnBearing(state, ctx);
+      const drawn = placeOnBearing(state, ctx, angle, e.radius);
+      const elite = e.form === 'elite' || e.form === 'namedElite';
+      const at = drawn === null ? inner(angle, e.radius)
+        : elite ? pastTop(state, drawn, ctx.data.number('spawn_ring_margin_L') + e.radius, (place) => edgeBlocked(state, ctx, place, e.radius)) : drawn;
+      // `+ 0`: no minus zero in a place.
+      e.pos = { x: at.x + 0, y: at.y + 0 };
+      e.prev = { x: at.x + 0, y: at.y + 0 };
+    }
+    for (const p of ownOf(state).pending) {
+      if (p.marks.length > 0) state.hazards = state.hazards.filter((h) => !p.marks.includes(h.id));
+      p.marks = [];
+      p[AGAIN] = true;
+    }
   },
 };

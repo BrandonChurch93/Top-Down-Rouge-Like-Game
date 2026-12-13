@@ -325,8 +325,40 @@ export interface Recipe {
 // ---------------------------------------------------------------------------------------------------
 // The modules. "step N" names the row of STEPS in which the loop calls the function.
 
+/**
+ * O158: A RIDE TAKEN UP FROM THE STORE LAYS ITS FIELD ANEW (game-plan/GAME-PLAN-exact-rules.md l.125, H4;
+ * l.119, H1; l.225, J19; the lead's ruling of Dec 7, 2026, 3:22 AM MT, work/INTEGRATION.md "O158, the row for
+ * the mapper"; his order ct127 of Dec 12, 2026, 5:46 PM MT). One optional door, the same on every module of
+ * the registry: the interface of each module extends this one.
+ */
+export interface Resumable {
+  /**
+   * Called by `resumeRide` of the loop (src/sim/loop/sim.ts) and by no one else: once for a take-up from
+   * the store, after the loop has refused another data set and guarded an open decision anew, before the
+   * first step, in the order of MODULE_NAMES; a module without it is passed over. Not called by `resumeSim`
+   * (the tests, the bed, the tools, a return in one sitting), not by `createSim`, and not for a run that
+   * is over.
+   * WHAT A MODULE DOES HERE: it lays anew what H4 says is not restored as saved, in its own keys alone, and
+   * leaves every other word as it was saved. By the row: the enemies with the director move every body to
+   * the director's own spawn place at the screen's edge, body after body in id order, its id, kind and
+   * health kept, its strike, a status and a knock on it dropped, and a warned event begins its warning
+   * again whole; the boss makes the fight anew at its full warning, the boss at full health and the
+   * opening phase; the boss roles and the lords let their helpers, marks and calling cards go with the
+   * fight; the weapons drop every shape under way and a pool that lingers, a cooldown that was running
+   * standing as saved.
+   * THE RULES OF THE DOOR: it reads and writes the state it is given and nothing else. It may draw from the
+   * kept streams (`ctx.stream`), which stand where the save left them, so that one save gives one field:
+   * the same save taken up twice gives the same state. It may send events, which leave with the report of
+   * the first step. It runs no tick and asks no checkpoint. A later module finds the earlier ones already
+   * laid anew (the order of MODULE_NAMES) and asks them through their doors as on any tick.
+   * Optional: no stub; absent = the module lays nothing anew. No state field, no event and no hashed key by
+   * the word alone, and no stored ride moves by it: none takes a save up through `resumeRide`.
+   */
+  resumed?(state: State, ctx: Ctx): void;
+}
+
 /** S2, src/sim/rider/: steering to motion, facing, health, hurt, safety windows, armour, healing, death, the revive. */
-export interface RiderModule {
+export interface RiderModule extends Resumable {
   /** At tick 0, after makeState: the rider's start from the data and the start's ranks. */
   init(state: State, ctx: Ctx): void;
   /** Step 1: take a `steer` input. */
@@ -444,7 +476,7 @@ export interface RiderModule {
 }
 
 /** S9, src/sim/field/: the things on the ground, collection, gold credit, settlement, the results receipt. */
-export interface FieldModule {
+export interface FieldModule extends Resumable {
   init(state: State, ctx: Ctx): void;
   /** Step 3: a quarter mark of the wave clock was reached. */
   quarter(state: State, ctx: Ctx, quarter: number): void;
@@ -560,7 +592,7 @@ export interface FieldModule {
 }
 
 /** S3, src/sim/weapons/: timers, aim, hit shapes, hits, statuses, the stat order, evolved forms, fusions, mutation. */
-export interface WeaponsModule {
+export interface WeaponsModule extends Resumable {
   /** At tick 0: the starter weapon into the build, then rebuild. */
   init(state: State, ctx: Ctx): void;
   /** Step 7: the weapons fire and hit, through enemies.damage. */
@@ -673,7 +705,7 @@ export interface LandRuleEnd {
 }
 
 /** S4, src/sim/enemies/: the regular bodies, their elite forms, the named elite, attack cards, contact, removal. */
-export interface EnemiesModule {
+export interface EnemiesModule extends Resumable {
   init(state: State, ctx: Ctx): void;
   /** Step 6: pursuit, tells, strikes made into hazards, shots advanced. Moves the bodies it owns. */
   move(state: State, ctx: Ctx): void;
@@ -867,7 +899,7 @@ export interface EnemiesModule {
 }
 
 /** S5, src/sim/director/: the budget, the minute plan, caps, spawn places, elite slots, events. */
-export interface DirectorModule {
+export interface DirectorModule extends Resumable {
   init(state: State, ctx: Ctx): void;
   /** Step 4: ordinary arrivals, and the elite and event arrivals that are due. */
   spawn(state: State, ctx: Ctx): void;
@@ -878,7 +910,7 @@ export interface DirectorModule {
 }
 
 /** S6, src/sim/boss/: warning, field clearing, the ring, the bosses' loops, openings, helpers, payout, Clear. */
-export interface BossModule {
+export interface BossModule extends Resumable {
   init(state: State, ctx: Ctx): void;
   /** Step 6: the warning's count, the boss's loop, its hazards. */
   move(state: State, ctx: Ctx): void;
@@ -900,6 +932,30 @@ export interface BossModule {
    */
   rest?(state: State, ctx: Ctx, seconds: number): void;
   /**
+   * LR67 (game-plan/BALANCE-build.md l.96: "A giant, boss or lord may hard-freeze only in a move, rest or
+   * recovery without a committed hostile tell or strike. A Freeze attempt during a committed tell or strike
+   * instead applies the hard-body slow ... do not slide known tells"; the lead's ruling ct77 of Dec 10, 2026,
+   * 5:43 PM MT, on the integration's finding on the real loop: "A WINDUP IS COMMITTED"): is this hard body
+   * of a fight committed to a hostile tell or strike on this tick, as its fight says it? true from the first
+   * step of a windup to the end of its strike (a windup, a tell, a strike, and whatever the fight counts as
+   * attacking and does not hold: a signature's beat, a crouch inside an attack, a slam); false while the
+   * fight says the body walks, rests or recovers (an opening with them: the places where a Freeze holds the
+   * body and stops that clock); undefined where the fight of this body says nothing, and for a body that is
+   * not the module's, gone or unknown. A windup lays no hazard yet, so the hazards alone cannot say it. It
+   * is the boss module's because only a fight knows its own phases. It writes nothing of the state, sends
+   * no event and draws from no stream; asked twice of one body on one tick it answers the same.
+   * WHO ASKS IT: no module by this word. A rule that is not the boss module's asks
+   * `committedNow(state, ctx, enemy)` of state.ts, the one way to it, which reads the hazards beside this
+   * word (the lead's ruling of Dec 2, 2026). THE WORD ADDS AND NEVER TAKES AWAY (the lead's ruling ct81 of
+   * Dec 10, 2026, 7:00 PM MT): a body is committed where its fight says true here OR while a hazard of
+   * the body's own stands in its tell or live, also in a walk, a rest or a recovery; a false of the fight
+   * does not lift a standing hazard, and reads there as no answer does. Today: the weapons, where a Freeze
+   * is laid on a hard body. WHO FILLS IT: the boss module's frame for its bosses and giants, the lords' frame for a lord, a
+   * role's frame where a role has a windup of its own. No state field, no event, no hashed key. Absent =
+   * the fight says nothing.
+   */
+  committed?(state: State, ctx: Ctx, enemyId: number): boolean | undefined;
+  /**
    * For the loop, asked at step 13 and at the gate after a closed overlay, ahead of the chest's arm and
    * the hand's, only where a chest or a hand waits (the lead's bb64 of Dec 11, 2026, 1:06 AM MT, and his
    * bb66 and ct96 of 1:24 AM MT that widened it to the chest, his working picks by rule 24: the fall of a
@@ -918,7 +974,7 @@ export interface BossModule {
 }
 
 /** S7, src/sim/cards/: XP, levels, the hand queue, building a hand, the four tools, fallbacks. */
-export interface CardsModule {
+export interface CardsModule extends Resumable {
   init(state: State, ctx: Ctx): void;
   /** Step 13 and the gate: open the oldest queued hand (draw it, store the draw, set the overlay). */
   openHand(state: State, ctx: Ctx): void;
@@ -942,7 +998,7 @@ export interface CardsModule {
 }
 
 /** S8, src/sim/chests/: chest count, recipes, the choice, the rank preview, Collect, the unopened chest at Clear. */
-export interface ChestsModule {
+export interface ChestsModule extends Resumable {
   init(state: State, ctx: Ctx): void;
   /** Step 13 and the gate: open the oldest touched chest (draw it, store the draws, set the overlay). */
   open(state: State, ctx: Ctx, chestId: number): void;

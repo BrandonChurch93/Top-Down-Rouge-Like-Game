@@ -1533,6 +1533,7 @@ const ABSENT: Readonly<Record<keyof Modules, Readonly<Record<string, string>>>> 
   },
   weapons: {
     endDots: 'the lords\' gate ends no Bleed and no Burn on the stub (THE READ, W1)',
+    rot: 'the field asks it for the Powder Keg\'s hit alone: on the stub the asker rides its own stand-in, no Rot on any body (src/sim/contract/modules.ts, WeaponsModule.rot; the row O2883)',
     shapeHits: 'a reader of a weapon\'s shape takes its own reading of which shape is a box',
   },
   enemies: {
@@ -1546,7 +1547,9 @@ const ABSENT: Readonly<Record<keyof Modules, Readonly<Record<string, string>>>> 
     toldBlows: 'no body of the stub tells a blow: absent is an empty list (src/sim/contract/modules.ts, EnemiesModule.toldBlows; tests/sim/contract/enemies-told-blows.test.ts holds it)',
   },
   director: {},
-  boss: {},
+  boss: {
+    committed: 'the fight says nothing on the stub: `committedNow` of state.ts reads the hazards alone (src/sim/contract/modules.ts, BossModule.committed; the lead\'s rulings ct77 and ct81)',
+  },
   cards: {},
   chests: {},
 };

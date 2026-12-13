@@ -494,6 +494,10 @@ export function mixOf(shares: readonly number[]): string {
  * the row that follows it in the level's run (the row of the lord's duel). To undo: the fight's own second.
  * What it holds back is the waves' arrivals (liveShares). The events need nothing of it: none starts in the
  * seconds before a fight's warning (BALANCE.md l.330, `ev_boss_clear_s`), which hold these.
+ * PICK (ENEMIES-behaviours.md l.667 writes the seconds under a setting's name, "in last `final_wave_quiet_s`
+ * 3 s", and the settings hold no setting of that name): the seconds are the row's own, as the row writes
+ * them beside the name (the data's view, `quietLastS`); no setting is read and none is added. To undo: a
+ * setting of that name in the data, read here in place of the row's seconds.
  */
 export function quietAt(level: LevelData, waveS: number): boolean {
   let rows = levelRows.get(level);

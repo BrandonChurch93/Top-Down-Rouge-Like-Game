@@ -7,7 +7,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
-import { firstHit, fliersSolids, LAID_STATUSES, leftOf, passerOf, SHOWN_STATUSES, solidsOf, stopsGround, wayForward } from '../contract/index';
+import { committedNow, firstHit, fliersSolids, LAID_STATUSES, leftOf, passerOf, SHOWN_STATUSES, solidsOf, stopsGround, wayForward } from '../contract/index';
 import type {
   AnyShape, Ctx, DataId, Derived, Enemy, EnemyHit, Json, JsonObject, LaidStatus, ShownStatus, Slot, Solid, SolidHit, State, Tick, Vec,
   WeaponBeat, WeaponShape,
@@ -160,11 +160,26 @@ export function animScale(period: number, endS: number): number {
 }
 
 /**
+ * O158, clause 6 (resumed.ts; work/INTEGRATION.md, "O158, the row for the mapper": "every shape under way is
+ * dropped and its cooldown begins anew"): the key of a slot's own under which a take-up from the store
+ * writes its tick, beside a clock of `cycle`. `cycle` reads it at its next call and takes it off. No ride
+ * that takes no save up from the store ever holds it. A name, no number of the game.
+ */
+export const ANEW = 'anewFrom';
+
+/**
  * The cooldown, start to start. True on the tick an attack starts. `ready` false holds the cooldown full
  * (aim_hold_when_empty): the attack starts on the first tick it is true.
  * PICK (BALANCE-weapons.md l.75): a weapon's first attack starts on the first tick it is carried.
  */
 export function cycle(f: Fire, rowSeconds: number, ready = true, named: WeaponBeat | null = 'fire'): boolean {
+  // O158, clause 6 (resumed.ts): a take-up from the store wrote its tick under ANEW where a shape of this
+  // weapon was under way: the cooldown begins anew, the row's whole period from that tick. Read once.
+  const anew = f.own[ANEW];
+  if (typeof anew === 'number') {
+    delete f.own[ANEW];
+    f.own['nextAt'] = anew + f.ctx.ticks(periodS(f, rowSeconds));
+  }
   const next = typeof f.own['nextAt'] === 'number' ? f.own['nextAt'] : f.now;
   if (f.now < next || !ready) {
     f.own['nextAt'] = next;
@@ -1177,18 +1192,15 @@ export function freezeFrom(c: Clock, e: Enemy, freezeS: number, hardSlow: number
 }
 
 /**
- * True while a hard body has a committed hostile tell or strike (LR67, BALANCE-build.md l.96): a hazard of
- * its own that is in its tell or live (the lead's ruling, Dec 2, 2026, 7:44 PM MT).
- */
-function committed(state: State, e: Enemy): boolean {
-  return state.hazards.some((h) => h.ownerId === e.id && h.owner === e.owner && (h.phase === 'tell' || h.phase === 'live'));
-}
-
-/**
  * Freeze. The body stops (stunUntil); its Chill is consumed; immunity follows the thaw. An elite, a giant
  * and a boss take it for boss_freeze_resistance of its length. A giant or a boss hard-freezes only with no
- * committed tell or strike (LR67); with one it takes the substituted slow (hard_body_control_slow) for the
- * resisted length, and the immunity all the same.
+ * committed tell or strike (LR67, BALANCE-build.md l.96); with one it takes the substituted slow
+ * (hard_body_control_slow) for the resisted length, and the immunity all the same.
+ * WHETHER IT IS COMMITTED is the fight's word (the lead's ruling ct77 (3) of Dec 10, 2026, 5:43 PM MT: "A
+ * WINDUP IS COMMITTED"), asked by the contract's one way to it, `committedNow` of src/sim/contract/state.ts:
+ * the fight's yes or no where the fight speaks (BossModule.committed), and where it says nothing the hazards
+ * of the body's own in their tell or live (the lead's ruling of Dec 2, 2026, 7:44 PM MT). The frame keeps no
+ * reading of its own.
  */
 export function freeze(f: Clock, e: Enemy, control?: Control): void {
   // No hold is laid on a part that is a thing (the lead's order of Dec 4, 2026, 12:57 PM MT; `thing`).
@@ -1200,7 +1212,7 @@ export function freeze(f: Clock, e: Enemy, control?: Control): void {
   s.chill = [];
   delete s.chillShare;
   s.freezeImmuneUntil = until + f.ctx.ticks(num('status_freeze_immunity_s'));
-  if (hardBody(e) && committed(f.state, e)) {
+  if (hardBody(e) && committedNow(f.state, f.ctx, e)) {
     slow(f, e, num('hard_body_control_slow'), until);
     return;
   }
