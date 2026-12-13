@@ -158,12 +158,14 @@ export function brambleCutoff(): Signature<RunnerSeams> {
        * The straps of its entry (the map of the shared entry sound, game-plan/sound/coverage.tsv: "Reliquary
        * Hart (LA2) [its own] with shrine straps at entry key 2 (line 153)"; game-plan/SOUND.md l.150: "A prop
        * that a card's Entry line draws sounds at entry, with its key pose, whether or not the same sound is a
-       * tell later"): said once, on the first tick of its key. The stronger form's alone: the cue's own row
-       * of cues.tsv opens "Dread form", and the plain Hart swings no shrine. The sound alone: no bramble
-       * grows by it, no link is made, nothing is laid.
+       * tell later"): said once, on the first tick of its key, in both forms. The cue's own row of cues.tsv
+       * opens "Dread form", and those words name the tell of R4, not the entry (the lead's ruling lb247 (2)
+       * of Dec 13, 2026, 9:44 AM MT: the entry prop sounds "at entry key 2 in BOTH forms"; "An entry of a
+       * card marked its own is not silent"). The sound alone: no bramble grows by it, no link is made,
+       * nothing is laid.
        */
       entry(state, ctx, fight, body) {
-        if (runnerOwn(fight).strong && entryKeyBegins(ctx, STRAPS, state.clock.tick, runnerOwn(fight).from)) sayMoment(ctx, body, STRAPS);
+        if (entryKeyBegins(ctx, STRAPS, state.clock.tick, runnerOwn(fight).from)) sayMoment(ctx, body, STRAPS);
       },
 
       /**

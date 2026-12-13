@@ -30,7 +30,7 @@
 //       NOT SO where the plan's map writes that sound at an entry key on its card's own line: there the words
 //       name a later tell of the stronger form and the entry is both forms', a plain case of (B) in each (the
 //       lead's ruling lb247 (2) of Dec 13, 2026, 9:44 AM MT, on the Reliquary Hart's shrine straps, the
-//       keeper's row O3477: "its entry prop sounds at entry key 2 in BOTH forms"; "An entry of a card marked
+//       keeper's row O3477: the entry prop sounds "at entry key 2 in BOTH forms"; "An entry of a card marked
 //       its own is not silent"; "the words Dread form in the cues row name the tell of R4"). Before that
 //       ruling the Hart's row stood in (C).
 //   (D) THE ROW'S OWN SOUNDS, by the plan's names of them: the Lantern Courtier's arch (grow, step, wilt), the

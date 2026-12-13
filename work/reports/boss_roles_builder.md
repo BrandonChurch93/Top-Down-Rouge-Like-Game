@@ -101,6 +101,86 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3477, THE PLAIN RELIQUARY HART'S SHRINE STRAPS SOUND AT ITS ENTRY TOO (lb247 (2) AND (6)): THE RED FIRST (ba6cf810, TESTS ALONE), THEN THE CONDITION OUT OF `runner-la2.ts` ON SIGNS A'S YES BY PATH AND BY SUM. A MOVER BY KIND (STATED). THE MARK O3477 IS NOT ON THIS LINE AND GOES OUT AT A LATER JOIN. (12:04 PM MT, Dec 13, 2026, clock read)
+
+Local line `agent/boss-o3477-hart-plain`, two commits over 15cd16682f7c3402f86ab7fcf401717300f46505 (the
+lead's lb247 (6): a second forward head over that sha, a failing test first). Commit 1, the red alone:
+ba6cf810a1a59d077ee76bb05fad6a92b7727491, two test files and no file of `src`. Commit 2, the cure and this
+record: the head this section rides in.
+
+THE RULING (the lead, lb247 (2), 9:44 AM MT): the Hart's entry prop sounds "at entry key 2 in BOTH forms";
+"An entry of a card marked its own is not silent"; "the words Dread form in the cues row name the tell of
+R4" (game-plan/sound/coverage.tsv l.1685; game-plan/SOUND.md l.150). The senders' line in
+`src/sim/boss/runner-la2.ts` was one condition too narrow: it said the straps (B108) in the stronger
+form's entry alone.
+
+WHAT A PLAYER HEARS: the plain Reliquary Hart's shrine straps creak once at its entry, on the first tick
+of entry key 2, as the stronger Hart's do already. Nothing else of the fight changes: no bramble grows by
+it, no link is made, nothing is laid.
+
+WHAT CHANGED in commit 2:
+- `src/sim/boss/runner-la2.ts` (SIGNS A's file; 6 lines in, 4 out): in the seam `entry` the words
+  `runnerOwn(fight).strong && ` go out of the one asking line; the comment above it now says both forms
+  and names the ruling. BY HIS YES: "YES BY PATH AND BY SUM", his mail of 10:28:48 AM MT, for the diff of
+  md5 f3e5e6fbd9eae40c1f732328d7d6d2c4, which is the diff committed (read again before the commit). The
+  entry itself came into his file by his yes of 6:11:25 AM MT (row O3543, commit 75db2133).
+- `tests/sim/boss/entry-key-moments.test.ts` and `tests/sim/boss/entry-key-sounds-ride.test.ts`: one line
+  of comment each, the lead's words quoted only as far as I hold them letter for letter. No expect turns.
+
+THE PICK (made in commit 1, at the line it governs in `entry-key-moments.test.ts`, with its undo;
+game-plan/sound/coverage.tsv l.1685): a row whose words open "Dread form" is the stronger form's alone
+only where the plan's map writes its sound on no Entry line of its card. So the Hart is a plain case of
+(B) in both forms and the Moth's eye-spots (B319) stay the stronger form's alone. In the ride's test the
+exception of its PICK 2 is out. bb125: the stronger form's Hart case was a plain case of (B) already,
+since 75db2133; none is added.
+
+MEASURED, each file alone (vitest by its path, niced, `--fsModuleCache=false`, nothing beside):
+
+| File | On commit 1, the red | With the cure |
+| --- | --- | --- |
+| `tests/sim/boss/entry-key-moments.test.ts` | 10:24:26 to 10:24:33 AM: 1 failed, 47 passed (48); l.189, the plain form's case, `[]` for `[ 15 ]` | 12:02:10 to 12:02:14 PM, exit 0: 48 passed (48) |
+| `tests/sim/boss/entry-key-sounds-ride.test.ts` | 10:24:39 to 10:24:47 AM: 1 failed, 22 passed, 6 expected fail (29); l.265, the two rides of LA2.3 | 12:02:17 to 12:02:25 PM, exit 0: 23 passed, 6 expected fail (29) |
+
+Each red came at the expect it is aimed at. `tsc --noEmit` alone, 12:02:30 to 12:02:52 PM: exit 0, no line.
+
+THE WHOLE OF `tests/sim/boss` BEFORE THE COMMIT (br193; K1's lines of 10:28:50 AM and 11:42:10 AM MT), on
+the tree as it lay with the cure: the 487 test files of the folder on this line, sorted and split in
+order into ten parts, 50 a part and the last 37; one part a call, each alone, under K1's watcher. Parts
+00 to 03 rode before the B403 head (lb249 (6): the parts ridden so far stand as ridden), parts 04 to 09
+after the switch back, the same three files laid back by copy, their sums read back.
+
+| Part | Rode (MT) | Exit | Test files | Tests |
+| --- | --- | --- | --- | --- |
+| 00 | 10:30:02 to 10:31:43 AM | 0 | 50 passed (50) | 974 passed (974) |
+| 01 | 10:31:47 to 10:34:03 AM | 0 | 49 passed, 1 skipped (50) | 1001 passed, 6 expected fail, 36 skipped, 2 todo (1045) |
+| 02 | 10:34:07 to 10:35:30 AM | 0 | 50 passed (50) | 488 passed, 3 skipped, 1 todo (492) |
+| 03 | 10:35:35 to 10:36:39 AM | 0 | 49 passed, 1 skipped (50) | 913 passed, 19 skipped (932) |
+| 04 | 11:42:12 to 11:44:07 AM | 0 | 50 passed (50) | 782 passed (782) |
+| 05 | 11:44:11 to 11:44:42 AM | 0 | 49 passed, 1 skipped (50) | 792 passed, 1 skipped (793) |
+| 06 | 11:44:49 to 11:46:01 AM | 0 | 49 passed, 1 skipped (50) | 565 passed, 55 skipped (620) |
+| 07 | 11:46:06 to 11:47:59 AM | 0 | 49 passed, 1 skipped (50) | 1281 passed, 35 skipped, 1 todo (1317) |
+| 08 | 11:48:03 to 11:53:55 AM | 0 | 50 passed (50) | 854 passed, 2 todo (856) |
+| 09 | 11:53:59 AM to 12:01:53 PM | 0 | 37 passed (37) | 619 passed, 8 skipped, 1 todo (628) |
+
+Summed by a script from the ten prints: 487 test files, 482 passed, 5 skipped, 0 failed; 8,439 tests,
+8,269 passed, 6 expected fail, 157 skipped, 7 todo, 0 failed. NO RED in the folder. The six expected
+fails are the marks of O3332 in `entry-key-sounds-ride.test.ts` as this line holds them (its list `OWED`);
+none is of this head.
+
+A MOVER BY KIND (STATED, no stored ride ridden): a ride that plays the plain Hart's entry now holds one
+asking of B108 more, at entry key 2. The stored rides of land 2 and `tests/lands/la2` were NOT RIDDEN by me.
+
+OWED, AND A WARNING FOR THE JOIN (R53): the mark EXPECTED FAIL O3477 stands in the boss builder's
+`tests/sim/boss/entry-prop-sounds-of-three.test.ts`, with its row in `tests/tools/skips.list.ts`; neither
+is on this line (they came by main's side). Laid beside that mark this cure turns the marked case green,
+and an expected fail that passes is a red. By lb247 (6) this line takes the mark and the row out, by path
+on the boss builder's yes, once it is joined with a main that holds them. Until then this head is not laid
+into a cut that holds the mark.
+
+NOT RUN: the whole `npm test` (T51); `tests/lands` and every stored ride; `tests/data`; the build;
+`node tools/skips.mjs --check` (no mark and no row is touched on this line).
+
+
 ## J2: O3543, AFTER THE READ: THE CONTROL OF THE ONE WORD `strong` CAME RED AT CLAUSE (C); THE NAME OF THE PUSH; TWO SET-RIGHTS (written Dec 13, 2026, clock read 6:58:07 AM MT)
 
 THE HEAD 75db21333d2d6a76be286fcff002f138c80da712 (the cure, over the red 2a453620) was PASSED by floor

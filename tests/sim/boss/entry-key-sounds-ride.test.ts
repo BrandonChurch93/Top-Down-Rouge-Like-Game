@@ -40,7 +40,7 @@
 //   PICK 2 (the map's line of a card names no form): a sound is asked in the entries of both forms. That
 //       holds also for a cue whose own row of the plan's list opens "Dread form": those words name a later
 //       tell of the stronger form, not the entry (the lead's ruling lb247 (2) of Dec 13, 2026, 9:44 AM MT, on
-//       the Reliquary Hart's shrine straps: "its entry prop sounds at entry key 2 in BOTH forms"; the
+//       the Reliquary Hart's shrine straps: the entry prop sounds "at entry key 2 in BOTH forms"; the
 //       keeper's row O3477). Before that ruling such a cue was counted in the stronger form's rides alone.
 //   PICK 3 (SOUND.md l.150 names the card's own prop): the asking counted is the game's, whoever sends it;
 //       a cue of a family that a helper's body asks in the same ticks would be counted with the boss's. No
