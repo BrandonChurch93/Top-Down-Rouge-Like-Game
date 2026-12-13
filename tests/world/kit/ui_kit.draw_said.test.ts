@@ -16,19 +16,30 @@
 // HOW IT IS HELD, WITH NO BROWSER AND NO STILLS TOOL: one child run of the runner with the json reporter on one
 // fixture (tests/world/kit/fixtures/draw_said/), a file that draws before its rows by the same helper, with a
 // script in the tool's place that says one line and ends at once. And the file that draws is read as text.
+//
+// KIT 201: A TEST THAT READS WHAT THE TOOL SAID draws by `answerBy`, the helper's one run, which resolves with all
+// the tool said; `drawBy` is that run resolving with nothing. Held by a second script in the tool's place that says
+// a line on each stream and ends with 0 (fixtures/draw_said/says_and_ends.mjs). Each turned file is held to the
+// name it draws by (`by`).
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { kept } from './drawn.mjs';
+import * as helper from './drawn.mjs';
 import { CODE, WHY } from './fixtures/draw_said/ends_at_once.mjs';
+import { ALSO, SAID } from './fixtures/draw_said/says_and_ends.mjs';
+
+const { drawBy, kept } = helper;
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const KIT = 'tests/world/kit';
 const FIXTURES = `${KIT}/fixtures/draw_said`;
 const HELPER = `${KIT}/drawn.mjs`;
+/** The two scripts that stand in the tool's place: one ends at once in a fault, one says two lines and ends with 0. */
+const ENDS = `${FIXTURES}/ends_at_once.mjs`;
+const SAYS = `${FIXTURES}/says_and_ends.mjs`;
 /** The kit's test that draws its stills before its rows, cured by KIT 190. */
 const LAY = `${KIT}/ui_kit.lay.test.ts`;
 /** The limit every suite of the kit's test files names, in ms (tests/world/kit/ui_kit.test.ts holds it equal in
@@ -50,19 +61,22 @@ const ASKS_WHILE_PLAIN = /^\s+if \(!?[A-Za-z]+\) drawn\.said\(\);\n\s+if \(drawn
  */
 const WAITING = [
   'ui_kit.lot_O1615.test.ts',
-  'ui_kit.page_strips.test.ts',
 ];
 /**
  * THE FILES TURNED SINCE KIT 190, each gone off the list above with a ride of its own: the file, how the describe
  * that draws opens in it, and how many of its rows may wait their cure as an expected fail (such a row returns at
- * once where the draw fell; every other row throws the kept fault first).
+ * once where the draw fell; every other row throws the kept fault first), and the helper's name it draws by:
+ * `drawBy`, or `answerBy` where the file reads what the tool said (KIT 201).
  */
-const TURNED: { file: string; opens: string; waits: number }[] = [
-  { file: 'ui_kit.lot_O1922.test.ts', opens: 'describe(\'row O1922:', waits: 0 }, // KIT 197
-  { file: 'ui_kit.lot_O1921.test.ts', opens: 'describe(\'row O1921:', waits: 1 }, // KIT 198: the row that holds the rule waits where OPEN is true
-  { file: 'ui_kit.lot_O1794.test.ts', opens: 'describe(\'row O1794, what is left:', waits: 1 }, // KIT 199: the rule's row of each of its rows waits where that row is open
-  { file: 'ui_kit.stills_alone.test.ts', opens: 'describe(\'the stills tool draws a moment the same,', waits: 0 }, // KIT 200
+const TURNED: { file: string; opens: string; waits: number; by: 'drawBy' | 'answerBy' }[] = [
+  { file: 'ui_kit.lot_O1922.test.ts', opens: 'describe(\'row O1922:', waits: 0, by: 'drawBy' }, // KIT 197
+  { file: 'ui_kit.lot_O1921.test.ts', opens: 'describe(\'row O1921:', waits: 1, by: 'drawBy' }, // KIT 198: the row that holds the rule waits where OPEN is true
+  { file: 'ui_kit.lot_O1794.test.ts', opens: 'describe(\'row O1794, what is left:', waits: 1, by: 'drawBy' }, // KIT 199: the rule's row of each of its rows waits where that row is open
+  { file: 'ui_kit.stills_alone.test.ts', opens: 'describe(\'the stills tool draws a moment the same,', waits: 0, by: 'drawBy' }, // KIT 200
+  { file: 'ui_kit.page_strips.test.ts', opens: 'describe(\'the two page pictures drawn from their packs', waits: 0, by: 'answerBy' }, // KIT 201: it reads how often the tool answered a row's file
 ];
+/** The one line by which a turned file takes the helper, by the name it draws by. */
+const TAKES = { drawBy: 'import { drawBy, kept } from \'./drawn.mjs\';', answerBy: 'import { answerBy, kept } from \'./drawn.mjs\';' };
 
 type Row = { status: string; title: string; failureMessages: string[] };
 type Report = { success: boolean; numTotalTests: number; numFailedTests: number; testResults: { name: string; status: string; message: string; assertionResults: Row[] }[] };
@@ -155,14 +169,14 @@ describe('a draw that ends at once says why in the json reporter (KIT 190)', { t
 
   it('each file turned since draws by the helper and keeps the fault, as the lay test does: it is off the waiting list, starts no run of the tool by its own hand, its beforeAll is the keeper\'s, and every row of the describe that draws asks the keeper first', () => {
     expect(TURNED.length).toBeGreaterThan(0);
-    for (const { file, opens, waits: mayWait } of TURNED) {
+    for (const { file, opens, waits: mayWait, by } of TURNED) {
       const path = `${KIT}/${file}`;
       expect(WAITING.includes(file), `${file} is turned and still on the waiting list`).toBe(false);
       expect(existsSync(join(ROOT, path)), path).toBe(true);
       const text = readFileSync(join(ROOT, path), 'utf8');
       expect(text.includes(OWN_SPAWN), `${path} starts the tool by its own hand`).toBe(false);
-      expect(/import \{ drawBy, kept \} from '\.\/drawn\.mjs';/.test(text), `${path} imports the helper`).toBe(true);
-      expect(text.includes('= drawBy(TOOL, ROOT)'), `${path} draws by the helper's one run`).toBe(true);
+      expect(text.includes(TAKES[by]), `${path} imports the helper: ${TAKES[by]}`).toBe(true);
+      expect(text.includes(`= ${by}(TOOL, ROOT)`), `${path} draws by the helper's one run, ${by}`).toBe(true);
       expect(text.includes('beforeAll(drawn.before, DRAWS_MS);'), `${path} gives beforeAll the keeper's own`).toBe(true);
       expect((text.match(/\bbeforeAll\(/g) ?? []).length, `${path}: one beforeAll, the keeper's`).toBe(1);
       // The describe that draws: from its opening to the next describe of the file.
@@ -179,5 +193,22 @@ describe('a draw that ends at once says why in the json reporter (KIT 190)', { t
       expect((body.match(ASKS_WHILE_PLAIN) ?? []).length, `${path}: a row that may wait asks plainly, right over its return, while it does not wait`).toBe(waits.length);
       expect(plain.length + waits.length, `${path}: ${rows.length} rows open in the describe that draws`).toBe(rows.length);
     }
+  });
+
+  it('the helper\'s one run gives what the tool said to a test that reads it and nothing to one that does not: both lines of a tool that ends with 0, the words it was started with among them; and a tool that ends in a fault is the same fault by either name', async () => {
+    const answerBy = (helper as unknown as Record<string, unknown>).answerBy as (tool: string, root: string) => (args: string[]) => Promise<string>;
+    expect(typeof answerBy, `${HELPER} exports answerBy`).toBe('function');
+    const answered = await answerBy(SAYS, ROOT)(['--out', 'nowhere', 'a_moment']);
+    expect(answered).toContain(`${SAID} --source --out nowhere a_moment`);
+    expect(answered).toContain(ALSO);
+    await expect(drawBy(SAYS, ROOT)(['--out', 'nowhere', 'a_moment'])).resolves.toBeUndefined();
+    const faults: string[] = [];
+    for (const run of [answerBy(ENDS, ROOT), drawBy(ENDS, ROOT)]) {
+      let thrown: unknown;
+      try { await run(['a_moment']); } catch (e) { thrown = e; }
+      faults.push(thrown instanceof Error ? thrown.message : `no Error: ${String(thrown)}`);
+    }
+    expect(faults[0]).toContain(`stills.mjs a_moment ended with ${CODE}: ${WHY}`);
+    expect(faults[1]).toBe(faults[0]);
   });
 });
