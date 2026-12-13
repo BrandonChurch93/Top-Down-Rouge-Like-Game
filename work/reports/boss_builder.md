@@ -1,5 +1,105 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 187: A MOVER. THE CUE B247: THE IRON FETLOCK CUFFS OF THE GIANT GLACIAL RAM CLANK ON THE STEPS OF ITS TROT
+
+WRITTEN 8:27 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-b247`, three commits over the head of
+J 186, 97117024ed06d4026c290f04ee388284193661ff: the test red c5e346a9f72e9ada0af4476172b0468396ad0445, the
+sender 7c98656880e0e73e7d89c78023746e9f450fdc8a, this record on top. Main at origin is
+02dfdff035c829feb1a1b9021385ca3a125d15e6 by the prober's word of 10:22 AM; it is not in my store and this
+head is not joined with it.
+
+A MOVER: in every fight of the Giant Glacial Ram (the data holds one: land 5, level 4, fight 0) the ride
+gains one bossBeat a step of its walk, and the fight's bag one word in a rest it clinks in. No rule reads
+either: no place, health or time moves, by reading. It rides in no round by itself.
+
+THE ORDER. The lead's bb109 (2) and bb111; the keeper's word of 7:34 PM: "B611, B347, B247 are yours by
+bb109 (2)." The cue (game-plan/sound/cues.tsv l.559, a should): "Giant Glacial Ram (LA5): iron fetlock
+clank", "every step of the trot (a step sound); softer in rest pose 2". The data's line:
+`enemy_la5_giant_glacial_ram|B247`, a bossBeat (src/data/sound-triggers.json l.2364 on this tree). The card:
+boss-cards/LA5-frostpeak-pass.md l.201, a "mountain trot that makes the iron fetlock cuffs clank ... on every
+step"; l.204, rest pose 2: "iron cuffs clinking softly"; l.210, its "Sounds needed".
+
+WHAT WAS WRONG. Nobody said it. A bossBeat of a middle boss has one sender, the boss, and the frame had no
+line for a step: a step is the picture's, and the rules held no word of it.
+
+WHAT A STEP IS, by the giants' painter's words of 7:31 PM (asked by me; his clips read at
+src/world/bodies/big/charger.ts l.84 and plan.ts l.175): the trot is the clip `move`, a loop of three keys
+evenly spread, a key as long as a pose of the walk of the regular the giant grows from; the hooves strike on
+the first step the first key shows and on the first the third shows. The walk shows where the body moves
+outside the entry, the tell, the strike, the recovery and the opening. Rest pose 2 shows from the half of a
+rest on; his pick: one clank on the first step it shows.
+
+THE CURE, two files of mine and one line of the sound owner's.
+- `src/sim/boss/index.ts`: the name `FETLOCK` and `sayTrot`, called once a tick in `boss.move` after the
+  frame's step, with where the body stood and the phase it was in before the step. A STEP: the tick began
+  and ended in 'approach' or 'rest' (the two phases the frame walks a giant in), the body moved, and the loop
+  came to its first or third key. A pose is `stepHz` over the data's `regularMovePoseRatePerS` of the gait
+  the kit walks the giant at. A CLINK: once a rest, on the first tick at or past its half on which the body
+  stood. The keys are named by the painter's names (`TROT_KEYS`, `TROT_STRIKES`, `REST_POSES`, `REST_CLINK`):
+  names, no number. One `sayMoment` for both.
+- `src/sim/boss/beats.ts`: `BeatsOwn.clinked`, in the bag only in a rest after its clink, for the paired body
+  alone (a freeze moves the rest's clocks on, so the clocks alone cannot keep it once).
+- `tests/sound/owed.json`, THE SOUND OWNER'S FILE, on his YES of 8:24 PM: the one list "LA5 Giant Glacial
+  Ram" with its one row B247 is taken out, as tests/sound/owed.test.ts l.362 asks once the line is sent
+  ("is asked for now. Remove it"). No other line touched, nothing added. His terms: the message says so (it
+  does); owed.test ridden alone after it (below); the sha and what it stands over told to him.
+No number of the game, no rules math, no draw; the boss imports nothing of the world or of the enemies.
+
+MY PICKS (rule 24), each with its undo in the code.
+1. The loop is counted on the sim's own clock, the same for every body. The picture's clock of a loop is
+   not in the state (it stands apart by the body's number, `phased` of src/world/bodies/big), so a step may
+   sound up to a loop's share off the hoof shown. TO UNDO: give the rules the picture's start of the loop.
+   Said to the giants' painter 8:24 PM; he takes it as a working pick, how far off the shown hoof it
+   sounds UNKNOWN: "it belongs to a look with sound, not to a still".
+2. The gait of the pose is the kit's `giantGait` (the Speed of the giant's regular in BALANCE.md's table of
+   the behaviours); the painter reads the gait of the regular's row of the roster. His answer of 8:29 PM by
+   his own stamp, READ at his 32cf2e578d0ecf50e27f18c15eb161d80d8cbfe2, not measured by a ride: the same
+   word, Walk, by both reads for the Ram; "the one giant whose two words I know to differ by design is each
+   land's Pack Flanker (Run)". No test holds the two reads against each other.
+3. "Softer" is the sound's to render: the event holds no loudness. On the tick of a clink, and of a step of
+   a rest, the fight's pose is 'rest'. TO UNDO: nothing of the rules'. To be said to the sound owner with the sha.
+4. The clink waits for a tick the body stands on: where it walks through the rest the trot shows, and it
+   steps. On the real loop below the giant walked through every rest and no clink fell.
+5. A tick that begins in the entry and ends in the approach is no step: the last step of the walk in is
+   the entry's.
+
+THE TEST MENDED, said plainly. The red c5e346a9 of tests/sim/boss/giant-trot-clank.test.ts read every second
+tick alone in two places: the fixture's `until` takes a tick by itself beside the test's own `step`. It
+failed for the right reason (0 moments) but would have held a wrong tick (414 for 413). The cure commit
+gives the file `each`, which takes no tick of its own. The mended file WITHOUT the sender (the two source
+files of 97117024 put back by cp, md5 read, then out again): 2 failed, 3 passed of 5, at l.148 and l.210.
+
+MEASURED on this head's tree, each file alone, niced, `--fsModuleCache=false`, the bin by its path:
+- `tests/sim/boss/giant-trot-clank.test.ts`: red c5e346a9 2 failed, 3 passed of 5 (l.138, l.200); with the
+  cure 5 of 5.
+- `tests/sim/boss/giant-trot-clank-real.test.ts` (new, the real loop, the data's first fight of the Giant
+  Glacial Ram, the bed's rider who keeps away): 1 of 1; 5,400 ticks, 15 walks, 191 steps, 0 clinks. With
+  the two source files put back: 1 failed of 1 at l.134 ("the giant steps in the played time").
+- `beats.test.ts` 38 of 38; `giant-copy-fades.test.ts` 8 of 8; `giant-copy-fades-real.test.ts` 1 of 1;
+  `giant-step-key.test.ts` 6 of 6; `land-rule-ask.test.ts` 75 of 75.
+- `tests/sound/owed.test.ts`: with the sender and the list as it was, 2 failed of 133 (l.344 and l.362);
+  with the list taken out, 1 failed of 133, l.344 alone.
+- The type check: exit 0, after the red, after the cure and after the list.
+- Lowest free disk in a ride: 2,200 MB (giant-copy-fades-real), 2,201 MB (owed.test). The line is 2,200.
+
+KNOWN RED ON THIS HEAD, NOT ITS OWN, red under it: `tests/sound/owed.test.ts` l.344, six lines of Land 7
+(B283 the sound owner's; B292, B293, B315, B323, B430 the roles').
+
+NOT RUN: the whole `npm test`; any stored ride; `land-rule-real`, `land-rule-stored`, `giant-step-key-real`
+on this head (ridden on J 186's). THIN: no clink on the real loop; the clink is held by the fixture alone.
+BY READS: no stored ride (replays/ 6, judged/ 17) starts in LA5.4.
+
+FILES OF ANOTHER HAND: `tests/sound/owed.json` (the sound owner's, his YES of 8:24 PM, three lines out).
+No other.
+
+ON J 186 (B347), floor reader 9's PASSED of 8:19 PM and his three remarks, taken: (a) thin, as J 186 says;
+(b) for O158 clause 3: the enemies' door takes every hazard of the enemies off at a take-up, so a copy that
+stood in the save would be said as ended at the first look after it unless the fight's bag is made anew
+first: held for the O158 head, said to the contract builder 8:20 PM; (c) the bound `2 * cap` of the real
+tests has no word whose (it is the test's own, as in giant-step-key-real.test.ts), and J 186's l.3024 of
+src/data/sound-triggers.json is this tree's line. B347 was pushed 8:20 PM as `agent/boss_builder-b347` =
+97117024ed06d4026c290f04ee388284193661ff, read back at origin.
+
 ## J 186: A MOVER. THE CUE B347: THE BOSS SAYS THE FADING OF THE THREADS WHEN THE GIANT GLOAM HOUND'S COPY ENDS
 
 WRITTEN 8:02 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-b347`, three commits over the head of
