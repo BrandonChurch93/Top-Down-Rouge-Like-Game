@@ -206,6 +206,8 @@ def main(only):
     for what in ('flashTicks', 'replay', 'base', 'pulseName', 'pulse'):
         if any(r[what] != rides[0][what] for r in rides):
             not_proven(f'the windows\' rides do not hold one {what}')
+    if rides[0]['replay'] != PICK['replay']:
+        not_proven(f'the windows\' ride is {rides[0]["replay"]}, the picks name {PICK["replay"]}')
     old = json.load(open(at(RECORD))) if only and os.path.exists(at(RECORD)) else None
     windows = [] if old is None else [w for w in old['windows'] if w['window'] != only]
     for ride, entry, sheet, name in made:

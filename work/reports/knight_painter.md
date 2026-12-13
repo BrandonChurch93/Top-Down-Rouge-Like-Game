@@ -8,6 +8,17 @@
 - NOT A FAULT, RULED R51 at 4:16 PM MT: the gold ring stands where the plan puts it (GAME-PLAN-systems.md l.347), in front of the rider, not over the helm.
 - A WORKING PICK FOR HIS EYE (added Dec 9, 2026, 10:20 PM MT, kp9, row O1889): HIS FLASH AT A HIT IS LAID IN THE DATA'S `HitFlash_rgb`, the warm white of every foe's pulse (addendum 047), no longer pure white. Brandon's to refuse: one word of `src/world/rider/index.ts` (`riderPlan`, `flashRgb`) sets it back. The sheet: `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, computer and upright phone - 1910x1814.jpg`. Two sheets more (kp12, Dec 9, 2026, 11:10 PM MT): `assets-src/rider/proof/Dusk Knight - the flash of the knight at a hit in the colour of the data, before and after, iPad and sideways phone - 1910x1938.jpg` and `assets-src/rider/proof/Dusk Knight - the knight at a hit with Flashing off, the four windows, the same before and after the colour of the data - 2213x1956.jpg`. NAMED WITH THEM: with Flashing on the outline round the shape stays pale white beside the warm fill (does not match: two whites on one figure); with Flashing reduced the two trees are hard to tell apart at the game's size.
 
+## Dec 12, 2026, 9:38 PM MT (clock read in the call that wrote this): O369'S ONE CLAUSE THAT HOLDS THE REPLAY'S NAME, RED FIRST (the keeper's PICK 1678 (1); the lead's kp106 (3))
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE RULING (the lead's kp106 (3), as the keeper gave it at 9:26 PM MT): O369 `closes on tests/world/rider/hit-steps.test.ts ridden on main when your head is under it, "with ONE clause that holds the replays name; else it stays"`.
+- THE CLAUSE, one `it` in `tests/world/rider/hit-steps.test.ts`: the ride of the record (`assets-src/rider/proof/hit-steps.json` `replay`) is the one the picks name (`assets-src/rider/hit-steps.json` `replay`), it begins with `replays/` and is a file of the tree. No other clause is moved.
+- RED FIRST, its own commit `f4fb733ef7e1d1896fd4176de2317195885c2f1c`: 1 failed | 12 passed (13), exit 1, 9:37:11 PM to 9:37:18 PM MT (the picks named no ride). `tsc --noEmit` once alone after the test's turn: exit 0.
+- THE CURE: one key `replay` in the picks `assets-src/rider/hit-steps.json` with its line in the note; two lines in `assets-src/rider/hit-steps.py` that stop the script where a window's ride is not the picks'. GREEN, the file alone: 13 passed (13), exit 0, 9:38:24 PM to 9:38:36 PM MT.
+- NOT RUN: `hit-steps.py` itself (its cuts are a scratch driver's and are never committed; the two new lines are read by the parser alone, `ast.parse`, and by no ride); every other test; the whole `npm test`. The record and the three sheets are not made anew and not moved.
+- THE ROW STAYS OPEN: it closes on main, the keeper's to close, when this head is under it. STATED for my tree (over `c2070ff0`, not over main).
+
 ## Dec 12, 2026, 9:35 PM MT (clock read in the call that wrote this): THE REVEAL PAINTING OF MOUNT WON, LAND 1: ONE WORKING TAKE ON A WORKING SHEET, NOT APPROVED (the lead's knp9 (5)); IT FITS THE LAYOUTS' ROOM IN NO WINDOW; TWO QUESTIONS WITH MY PICKS
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
