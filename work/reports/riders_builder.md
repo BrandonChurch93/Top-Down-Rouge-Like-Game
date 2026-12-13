@@ -3,6 +3,92 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-CX, Dec 13, 2026, 11:24 to 11:55 AM MT: ROW O3749 (THE LEAD'S idle128 (a)), THE PROBE OF THE ALPHA DIRE WOLF ON LA2.5 (THE RIDE p28): THE THREE DEATHS ARE A FAULT OF THE RIDER. THE ALPHA WALKS SLOWER THAN HE RIDES; HE STANDS BESIDE IT BY HIS OWN GOAL, AND ONCE TOUCHED HE TURNS AT EVERY OTHER THOUGHT AND COMES NOWHERE. A REPORT ALONE
+
+No code moved, no number turned, no lever pulled or proposed, no row closed by me. RIDES_WITH is empty; nothing of a ride is in a tree. The lead's main 48c727d8190b75617725200e34f229c76987478a is NOT held on this seat, and no sentence of a table on main stands by this record: the ride is on 7bf8f7cab6975a83472eb7a88fa6ecd843b39e77 and the data set bfd6a73f2a82a5a624b765465db4d13acfcf172e4d946427bf8ec866d407f4d6, the data of the eighth, and not on main's newer d80155b5. The harm counted is that of a TEST RIDER WHO IS BLIND TO A WIND-UP WITH NO MARK; no line below is of a player, and none is the land's own hardness.
+
+### 1. The ride, MEASURED
+
+- p28: `nice timeout 1800 bash /tmp/t99/run7.sh` (md5 68cf363fb736217819769d33860178c3: two readers of /tmp/t99/probe7.mjs, e72409f5cc098b9144a44cb82b557ef9, ONE AFTER ANOTHER), by make.sh fd20025cba444ec433578aa0a8d50f5a and watch.sh b0c4aa7e6cbf0f33ddf7ba8e2f663606, in /tmp/t85/cut, alone, once: 11:33:27 to 11:48:59 AM, EXIT 0, not by the limit; free disk 2,025 MB at each of the watcher's 16 reads. Both texts were read whole by floor reader 9 (no line against, 11:32:19 AM) and by the prober (his YES 11:30:31 AM, standing from 11:32:47 AM). bots/policy.ts the head's own before and after (ee86bba9d58a887cebe741eb69003dec9410cff7); status before and after `?? node_modules` alone; no file of the tree was written.
+- It rides the eight first attempts of LA2.5 of the stored record campaign-la2-bfd6a73f-2026-12-12.json twice. MODE head, the rider as the tree holds him: SAME AS STORED, TRUE FOR ALL EIGHT (seeds 0 to 7: clear 45,613 steps; death 11,101; death 21,462; death 9,997; clear 43,033; death 11,822; clear 43,380; clear 49,544). MODE noelite, A MADE CASE OF MY OWN PIECE: `OWN.eliteWeight` of bots/policy.ts set from 5 to 0 in the process's memory alone after the load and read back; it has no stored ride to be held against.
+- The shares, in scratch and in no commit: /tmp/t99/out7/head.json (114,829 B, e28b04e61ebe86e3b540f2d15232d2a7), noelite.json (23,175 B, 1d569b8c60a8502c34fe1f1da0319253), head.err (ee53820bbdf2d0180daf252e143b606c), noelite.err (c888b1cea8ccaedaa27e6270c70f8e2e); the log /tmp/t93/p28.log (fdef5680753381a70e726c6bbe6d7785).
+- Four readers of my own after the END, stdout alone, none read by the deputy before it ran (reads of my own scratch by the standing leave; all go to him with the close), the first three from /tmp/t99: `node an7.mjs out7/head.json out7/noelite.json` (an7.mjs 1b9131db156b78436850918867358043, print an7.txt 83738d9a74a47af5b2d42f1684503717); `node an7b.mjs out7/head.json 10.64` (an7b.mjs d58cdcdbce7ab7ceeb1823b2b6561dec, print an7b.txt d73bd073e4598d72f9ea22315c4f9148); `node an7c.mjs out7/head.json` (an7c.mjs b7f8b251f8010b9af60e167c080acdbd, print an7c.txt 1acf9d6a5c66b2a653938aa31d0a688f); and a ONE-OFF READ OF THE START OF THE LEVEL, no step made: from /tmp/t85/cut `PROBE_RECORD=bots/records/campaign-la2-bfd6a73f-2026-12-12.json PROBE_AFTER=bots/records/campaign-la1-bfd6a73f-2026-12-12.json nice node /tmp/t99/bnd7.mjs LA2.5:1 LA2.5:5` (bnd7.mjs e5127d56d3d9518ec753bd73a814c7b3, print bnd7.txt 2f5da1cf06d14441f9c910291b9dd6a2; its first try ended 11:51:03 AM, exit 1, on a name of my own typing, `solidsOf` asked of the wrong file, and printed nothing; the second ended 11:51:33 AM, exit 0; status after as before).
+- MY OWN FAULT ON THE ROAD, told to the prober before anything was removed: reads for the lead's idle128 (b) carried my scratch to 5,323,052 B, over his 5,000,000 B; on his YES of 11:33:19 AM two lists of my own writing went out by their whole paths (/tmp/t99/b/old-tree.txt, old-check.txt); 4,445,674 B before the ride, 4,626,131 B after it.
+
+### 2. The alpha's speed against the rider's, MEASURED (what RIDERS-CW, section 3, left UNKNOWN)
+
+- The rider: `mountSpeed` 4.12 to 4.42 at the end of the eight rides, and his greatest step speed is the same figure in each.
+- The Alpha Dire Wolf (enemy_la2_alpha_dire_wolf, form namedElite, class Elite, radius 0.43, 1,212.3 health): twelve bodies in the eight rides of MODE head. One comes at 165.0 s of the wave clock; where the rider lives it is last in the state at tick 12,599, one tick before 210.0 s (where RIDERS-CW, section 2, has the first boss's fight begin), and a body of the same kind comes at 210.5 s with the health the first left with (in seed 7 with 934.10 after 934.29). Its speed over each body's whole life: MEAN 2.10 to 3.09; GREATEST 8.47 (ten of the twelve), 13.04 (seed 1's id 561) and 3.2 (seed 4's id 782, in the state 167 ticks). In the thoughts kept of the last twelve seconds of the three deaths (an7c.txt) its speed reads 3.2 in 91, 100 and 189 of 241, 241 and 225 thoughts, 0 in 90, 89 and none, 8.47 in 12, 17 and none; the rider's reads his full 4.12, 4.12 and 4.22 in 175, 160 and 111 of them.
+- So AT A WALK THE ALPHA IS SLOWER THAN THE RIDER by 0.92 to 1.22 a second (3.2 against 4.12 to 4.42), and it has a burst of twice his speed. What the burst is (a lunge of its card, with or without a mark) was not read: UNKNOWN.
+
+### 3. The rider's goal while an elite is in sight, MEASURED
+
+| Ride (MODE head) | End | Thoughts with an elite in sight | Goal: the stand beside it | Goal: other | Steer toward it, away, across, none | Touches of an alpha, health |
+|---|---|---|---|---|---|---|
+| seed 0 | clear | 7,424 | 1,271 | 6,153 | 973, 3,798, 2,272, 381 | 1, 10.78 |
+| seed 1 | death 180.67 s | 1,383 | 681 | 702 | 62, 871, 395, 32 | 10, 107.84 |
+| seed 2 | death 233.97 s | 2,797 | 1,210 | 1,587 | 154, 1,733, 787, 101 | 12, 129.41 |
+| seed 3 | death 162.95 s, before an alpha came | 802 | 183 | 619 | 48, 518, 227, 8 | none in the state |
+| seed 4 | clear | 4,400 | 657 | 3,743 | 726, 2,176, 1,307, 190 | 0 |
+| seed 5 | death 194.37 s | 2,060 | 727 | 1,333 | 115, 1,369, 515, 34 | 12, 129.41 |
+| seed 6 | clear | 3,932 | 402 | 3,530 | 661, 1,896, 1,168, 203 | 2, 21.57 |
+| seed 7 | clear | 6,798 | 1,716 | 5,082 | 743, 3,684, 2,213, 154 | 4, 43.14 |
+| All eight | 4 clears, 4 deaths | 29,596 | 6,847 (23.1%) | 22,749 | 3,482, 16,045, 8,884, 1,103 | 41, 442.15 |
+
+- THE STAND BESIDE AN ELITE IS HIS GOAL IN 6,847 OF 29,596 THOUGHTS with an elite in sight (bots/policy.ts l.807 to l.818, my PICK there: "an elite in sight is fought when nothing free is there to gather: its fall drops the chest"). The stand lies 1.69 from the elite's middle where his strike is 2.1 (the radius 0.43 and 0.6 of the strike, `OWN.eliteStand`; 1.69 in every thought kept of the three deaths; the strike at the end of the rides reads 2.1 in five and 2.26, 2.58 and 2.74 in seeds 3, 7 and 6). goalOf gave him a goal at every thought (`none` 0).
+- The count of the stand is A FLOOR, by floor reader 9's read of the probe: the probe takes the nearest elite in sight that is no boss; goalOf takes the nearest that he can also reach and that lies inside the When, and does not shut out a boss. Where the two differ the thought counts as other. `Other` is therefore NOT "he was not seeking it". The probe asks goalOf after decide has thought on the same state, on a copy of the mind: where decide turned `mind.round` on that thought the copy reads it already turned; that touches the branch that rounds a boss alone, not the stand.
+- All elites, not the alpha alone, in the eight rides of MODE head: 44 touches, 474.5 health (beside the alphas' 41: two of a Dire Wolf in seed 0, one of a Briar Thrall in seed 7).
+
+### 4. The three deaths under the alpha, MEASURED (an7b.txt; a turn is counted as in RIDERS-CW: both steers set and the cosine between them under 0.01)
+
+| Ride | Span | Thoughts | Rider's way, a second | Net way, a second | The alpha's way, a second | Mean distance | At the field's edge; steering into it | Turned a quarter or more | Goal the stand; other | No steer |
+|---|---|---|---|---|---|---|---|---|---|---|
+| seed 1 (id 561) | 4 s before the first touch | 80 | 2.93 | 1.78 | 1.90 | 1.71 | 24; 9 | 22 of 79 | 38; 42 | 10 |
+| seed 1 | the touches, 4.5 s, 10 touches | 91 | 2.62 | 0.08 | 2.45 | 0.08 | 24; 8 | 50 of 90 | 42; 49 | 3 |
+| seed 2 (id 519) | 4 s before the first touch | 80 | 2.01 | 0.70 | 1.61 | 1.54 | 0; 0 | 7 of 79 | 66; 14 | 34 |
+| seed 2 | the touches, 5.45 s, 12 touches | 110 | 2.82 | 0.61 | 2.65 | 0.09 | 0; 0 | 46 of 109 | 57; 53 | 6 |
+| seed 5 (id 314) | 4 s before the first touch | 80 | 2.49 | 2.49 | 3.20 | 2.14 | 80; 74 | 0 of 79 | 0; 80 | 6 |
+| seed 5 | the touches, 5.5 s, 12 touches | 111 | 3.00 | 1.11 | 2.77 | 0.08 | 5; 4 | 55 of 110 | 0; 111 | 1 |
+
+- ONCE TOUCHED HE TURNS A QUARTER OR MORE AT EVERY OTHER THOUGHT (50 of 90, 46 of 109, 55 of 110; a thought is three ticks) and comes 0.08, 0.61 and 1.11 a second from where the first touch found him, with a mean speed of 3.81, 3.78 and 4.13 at the thoughts; the alpha keeps a mean 0.08 to 0.09 from his middle and touches him every 30 ticks till he dies. His steer points away from the alpha in 48, 65 and 67 of those thoughts: each single heading flees, the sum of them goes nowhere. A ride straight at 4.12 leaves a body that walks 3.2.
+- BEFORE THE FIRST TOUCH, seeds 1 and 2: the stand beside the alpha was his goal in 38 and 66 of the 80 thoughts; he kept a mean 1.71 and 1.54 from its middle (the stand is 1.69), and in seed 2 he gave no steer at all in 34 of the 80: HE STOOD BESIDE IT, inside the burst of 8.47.
+- BEFORE THE FIRST TOUCH, seed 5: he was at the field's edge in all 80 thoughts and STEERED INTO IT IN 74, so he slid along it at 2.49 a second with a body behind him that walks 3.2, and it caught him. The edge is measured, not read off his samples alone: the start of LA2.5 holds `state.field.bounds` y0 -11 and y1 11 with no bound on x (bnd7.txt), his middle stops at 10.64, and the level's solids hold five walls and three gates. He reads the walls as solids (policy.ts l.645, l.1135, l.1157); why a heading into one wins over the heading along it is NOT READ: UNKNOWN.
+- The health at the first touch reads again as RIDERS-CW wrote it: 103.64 of 120 in seed 1 (thirty ticks before), 120 of 120 in seeds 2 and 5.
+
+### 5. The made case: the rider who seeks no elite (MODE noelite), MEASURED; no figure of the game
+
+| Seed | MODE head | MODE noelite | Hits taken, head; noelite | Touches of an alpha, noelite |
+|---|---|---|---|---|
+| 0 | clear | clear, ending at 33.35 of 130 | 22; 45 | 5, 53.92 |
+| 1 | death 180.67 s | CLEAR, 120 of 120 | 15; 27 | 0 |
+| 2 | death 233.97 s | CLEAR, 130 of 130 | 18; 24 | 4, 43.14 |
+| 3 | death 162.95 s (no alpha yet) | death 176.68 s UNDER AN ALPHA (id 707: 7 touches, 75.49, from tick 10,421 to his death at 10,601) | 25; 22 | 7, 75.49 |
+| 4 | clear | clear | 18; 20 | 0 |
+| 5 | death 194.37 s | death 287.45 s, no elite's touch in the ride | 14; 16 | 0 |
+| 6 | clear | clear | 13; 18 | 6, 64.70 |
+| 7 | clear | clear | 13; 25 | 0 |
+| All | 4 clears | 6 clears | | 22, 237.25 (all elites: 30 touches, 323.51) |
+
+- With no elite for a goal (the stand 0 of 44,489 thoughts with an elite in sight) two of the three rides that died under the alpha clear. That agrees with section 4's second line: the stand beside the alpha is part of the deaths of seeds 1 and 2.
+- IT IS NO CURE AND NO LEVER. Seed 3 then lives to meet an alpha and dies under it in three seconds, seven touches thirty ticks apart: the turning under a touch is there without the goal. In the four seeds that clear both ways (0, 4, 6, 7) he takes 108 hits against 66 and opens 20 chests against 23: not seeking the elite costs him elsewhere. Eight seeds; one number turned in memory; nothing of it is proposed for the tree.
+
+### 6. THE ANSWER TO THE LEAD'S QUESTION, and what follows
+
+- "Whether the three deaths of four are a fault of your rider": YES, MEASURED in three parts, all in bots/policy.ts, my piece. F1 (all three deaths): under a touch he turns a quarter or more at every other thought and comes nowhere, though each heading points away and the body on him walks slower than he rides. F2 (seeds 1 and 2): he takes the stand 1.69 beside a named elite for his goal and stands there, inside its burst. F3 (seed 5; in seed 1 9 of the 24 thoughts at the edge before the first touch and 8 of the 24 under the touches): he steers into the field's edge and slides at a share of his speed. Which of the three would have saved which ride is NOT PROVEN: no cure is ridden.
+- SO THE FIGURES OF LAND 2 READ OFF THIS RIDER ARE NOT THE LAND'S OWN HARDNESS, as the lead ruled until this read: on LA2.5 three deaths of four in eight seeds are the rider's own. The same three faults may weigh in every level with a body that walks him down (row O2647's fifth levels of lands 3 and 4; LA3.5 seed 5 died under a Mire Troll's touches): NOT READ there.
+- WHAT I TAKE NEXT, mine under pr247 with floor reader 9's read and the prober's line for each ride: a failing test first, as its own commit, for F1 (a made state: a body that walks slower than the rider touches him in open ground; he must gain ground on it), then the cure in bots/policy.ts by the bar. A cure of the rider moves every stored ride and table of the campaign: the re-rides are named to the prober and the lead before any is begun, and no stored ride moves without the lead's word. F2 and F3 after F1, each its own test.
+- The lead's idle128 (b), row O3381, by READS so far (no ride yet; the ask goes to the prober after this close): between 57ac3ff0952c3caeea3d45fdefa589a46b833374 (the record of Dec 11, data d04f2961) and 7bf8f7cab6975a83472eb7a88fa6ecd843b39e77 (data bfd6a73f) `git diff --name-status` over src/data names seven files, and `--numstat` over the four that are not provenance or the manifest shows lines ADDED ALONE (views.json 75 and 0, views.ts 10 and 0, text.json 4 and 0, text.ts 4 and 0): four strings, the view `tougherTiers` with its reader `tougherTierClasses`, and two named numbers `boltSide_L` 0.45 and `ramSide_L` 0.6. In the newer tree `git grep` finds the two numbers read outside src/data by src/sim/enemies/formation.ts alone, for a card of Land 8 ("Geometric Formation, LA8 Swarmer, Skirmisher and Charger"), where the older sim read two lengths by their place in the card's When (STATED by the comment the diff removes: 0.45 and 0.60); it finds `tougherTiers` read by no file of src, bots or tools outside src/data. `git grep` of the four new names in src, bots and tools of the older tree: no line (exit 1, nothing on stderr; the same grep finds `landRuleAttackNumber` there in six files, so it reads the blobs). MY READING, not ridden: the data moved no rule a ride of Land 1 reads, and the turn of 22 to 26 of 40 is the sim's (26 files of src/sim and src/core differ). The one ride that would measure it is the older tree with the newer data laid over it, held against the record of Dec 11 ride for ride.
+
+### 7. Three lines owed to RIDERS-CW, named by floor reader 9 in his PASSED of a55cf5a732d2e2c95fe61fc3915f4a75cbe92393 (RIDERS-CW stands as written; these are added here)
+
+- (a) The read of the alphas' ids and of the health at the start of each run of touches stands under MEASURED in RIDERS-CW, section 2, with no command named. It was a `node -e` line typed over the four shares of the sixth probe and kept in no file: its words are UNKNOWN now, MY FAULT. The same figures stand MEASURED again here by a reader that is kept (an7.txt over p28's head.json: ids 561, 519, 314; 10, 12 and 12 touches; 107.84, 129.41 and 129.41; the health before the first touch as in section 4).
+- (b) an6b.mjs counts a turn where the cosine between two steers is under 0.01, that is over 89.4 degrees, a hair under a quarter turn, and skips a step whose steer is none (its l.19). an7b.mjs counts by the same rule.
+- (c) In seed 1 the alpha's run of touches is four and a half seconds, so the six seconds of RIDERS-CW's table hold a second and a half before his first touch. Section 4 here parts the span of the touches from the four seconds before the first.
+
+### 8. NOT RUN
+
+The whole npm test; tools/skips.mjs --check; tools/picks.mjs; any test file; the type check; any build, browser or stills run; anything on main 48c727d8 or on the data d80155b5; a cure of F1, F2 or F3 and its failing test; what the alpha's burst is by its card; why a heading into the edge wins; the same read on any level but LA2.5 and on any attempt but the first; MODE noelite on more than eight seeds; the ride of row O3381 named in section 6; the death of LA4.5 seed 1; everything RIDERS-CW, section 4, names, but the probe of the alpha's speed and of his goal. Beside my steps the free disk read 2,025 MB at 11:51:03 AM and 2,019 MB from 11:51:30 AM on: my scratch weighed 836,423 B before and 846,880 B after, and what took the six MB I did not find (a search under /tmp for a file newer than my print and over 200 KB names the sandbox's own /tmp/.execution_flusher.log alone).
+
 ## RIDERS-CW, Dec 13, 2026, 11:12 to 11:17 AM MT: ROW O2647, THE PROBE OF THE SIX DEATHS (THE RIDE p27): BY HEALTH IT IS THE TOUCH, AND ON LA2.5 IT IS ONE BODY, THE ALPHA DIRE WOLF, THAT STAYS ON A RIDER WHO TURNS AND TURNS AND COMES NOWHERE. A REPORT ALONE
 
 No code moved, no number turned, no lever pulled or proposed, no row closed by me. RIDES_WITH is empty; nothing of a ride is in a tree. The lead's main 48c727d8190b75617725200e34f229c76987478a is NOT held on this seat; the ride is on 7bf8f7cab6975a83472eb7a88fa6ecd843b39e77 and the data set bfd6a73f2a82a5a624b765465db4d13acfcf172e4d946427bf8ec866d407f4d6, the data of the eighth, and not on main's newer d80155b5. The harm counted is that of a TEST RIDER WHO IS BLIND TO A WIND-UP WITH NO MARK; no line below is of a player. This record answers what RIDERS-CV, section 5 and section 9, name as NOT RUN: at the writing of RIDERS-CV the probe was not ridden; it is ridden now.
