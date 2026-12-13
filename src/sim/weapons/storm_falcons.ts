@@ -270,6 +270,42 @@ export function flock(f: Fire, spec: Flock): void {
       show(f, `tell${d.falcon}@${d.born}`, { kind: 'circle', x: foe.x, y: foe.y, r: d.radius }, { from: d.born, until: f.now, phase: 'tell' });
     }
   }
+  // THE BIRDS THAT WAIT (the keeper's row O2951, its first thing; the lead's wb127 of Dec 13, 2026, 2:25 AM MT:
+  // "the birds are drawn by nothing today"). For the scene: on every tick the flock is carried, one shape for
+  // each bird that is not in a dive, a circle at its perch (`perch`, above: the place a dive's rise begins at;
+  // the turning is the picture's), in the phase `armed` (src/sim/contract/types.ts, WeaponShape.phase,
+  // "'armed' while it waits"), from the tick the bird joined or came back, until the tick it is said on (its
+  // wait's end is not known ahead, as the couched lane of unbroken_charge.ts says it). A bird in a dive has
+  // none, from the tick its dive is born to the tick before it is back. No rule reads the shapes' list: no
+  // hit moves by it (tests/sim/weapons/hits_before.test.ts).
+  // PICK (game-plan/BALANCE-weapons.md l.137, l.766, l.782 and game-plan/SOUND.md l.317 say that the falcons
+  // circle the knight all the time the weapon is carried, and name no shape for a bird that waits): the shape
+  // is this circle, its radius the strike circle as the weapon sizes it (l.768, the one radius of a bird the
+  // data holds; the dive's own shapes carry it), read by floor reader 9 as a working pick. To undo: this
+  // block, and the words `perched` and `perchedOf` of the flock's timers.
+  // PICK (the plan and the contract name no word by which a picture knows a bird's share of the round free of
+  // the knight's facing; the effects' painter's ask of Dec 13, 2026, 2:28 AM MT): the shape's word of which
+  // shape it is (WeaponShape.what, "the weapon's own word, the same on every tick the shape is listed") says
+  // the bird's number among the flock, from nought, and the flock's count: `perch <number> of <count>`. When
+  // the count changes every waiting shape is a new one from that tick, so no shape changes its word. To
+  // undo: say `perch` alone, and take `perchedOf` away.
+  const perched = ownList<number>(f.own, 'perched');
+  if (ownNumber(f.own, 'perchedOf', count) !== count) perched.length = 0;
+  f.own['perchedOf'] = count;
+  const waitRadius = sized(f, num('w_falcons_strike_radius_L'));
+  for (let i = 0; i < count; i++) {
+    if (kept.some((d) => d.falcon === i)) {
+      perched[i] = -1;
+      continue;
+    }
+    const since = (perched[i] ?? -1) < 0 ? f.now : perched[i]!;
+    perched[i] = since;
+    const p = perch(f, { falcon: i, count });
+    show(f, `perch${i}of${count}@${since}`, { kind: 'circle', x: p.x, y: p.y, r: waitRadius }, {
+      from: since, until: f.now, phase: 'armed', what: `perch ${i} of ${count}`,
+    });
+  }
+  perched.length = count;
   f.own['dives'] = kept as Json;
   f.own['quiver'] = quiver;
   f.own['aimed'] = aimed;
