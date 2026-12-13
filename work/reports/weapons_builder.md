@@ -1,3 +1,43 @@
+## ROW O3573 (the keeper's pick 2460): SIXTEEN GUARD ROWS OVER src/sim/weapons/mutation.ts, TESTS ALONE; THREE CHANGES OF MY SHEET CLASSED ANEW AS NO EFFECT
+
+Written at 03:25:25 MT, Dec 13, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No stored ride moves (STATED: tests alone; no line of src/ turned). Free disk at the writing: 1963 MB (the megabyte of 1,000,000 bytes). Every result below is MEASURED on my seat unless it is marked STATED or UNKNOWN.
+
+- THE HEAD BELOW IT: 3d62bc040fc7f0d4ecd5ecd35fd59985c6b392de, PASSED by floor reader 9 at 03:02:59 AM, pushed to agent/weapons-o3162 03:03:12 to 03:03:14 (ls-remote before a6bfc4ef, one try, exit 0, not forced, read back 3d62bc04).
+- THE COMMIT, over 3d62bc04: fa45fafe128464459457456771ce63b388587916 (write-tree read before it 410a4061ed5107d39a4a0272bfa53f2314026c0a, equal to its tree), ONE path: tests/sim/weapons/mutation_clauses.test.ts, 315 in, 1 out (the one line out is the import of the helper, which gains the name `ridden`). Seventeen tests added, 86 before, 103 now. No expect of a test that stood is moved. mutation.ts stands at blob e0e70e6b3623207a50179c658edbcbabb669216e, the blob of the contract builder's sweep.
+- WHAT KIND, said at each (the keeper's word): EVERY ONE IS A PLAIN GUARD. None shows a fault of the game: each was green on the code as it stands at its first ride, but for G13, whose first writing was a fault of THE TEST (below).
+- THE ROWS AND THEIR CONTROLS (each change of /tmp/reads/hr/mu/cuts_mu.py, counted from 0, laid on mutation.ts alone, the file ridden alone, niced, --fsModuleCache=false, laid back, cmp equal to the head's blob; "N" is the count of tests of the file at that ride):
+  - G1, l.144 to l.147 (the nearest point of a trail piece's spine, on a slant): changes 28, 29, 30, 32, 33: each exit 1, 1 red of 87, the guard (03:06:51 to 03:07:18). Change 28 again at 03:18:18 on 101: red at the guard.
+  - G2, l.168 (a row older than the window leaves the stored ledger): 39: 1 red of 90 (03:09:00).
+  - G3, l.199 (a line that asks no Smite sends none): 49: 1 red of 90 (03:09:08).
+  - G4, l.203 (an amount of nought sends no hit and shows no Smite): 53, 54: each 1 red of 90 (03:10:30, 03:10:39).
+  - G5, l.280 (a request that finds the cap spent writes no row): 87: 1 red of 91 (03:11:17). 88: GREEN, 91 of 91 (03:11:28): classed anew below.
+  - G6, l.322 (the Steel pulse's beat): 106: 1 red of 93 (03:12:28).
+  - G8, l.404 (the trail at a build's damage of nought): 129: 1 red of 93 (03:12:39).
+  - G9, l.436 (the gallop on a slant): 136: 1 red of 96 (03:13:19).
+  - G10, l.439 (a gallop counted from its own start): 142: 1 red of 96 (03:13:27).
+  - G11, l.458 (an arc due with nothing in reach): 158: 1 red of 96 (03:13:35).
+  - G12, l.494 (a small body immune to Freeze takes Chill): 185: 1 red of 97 (03:14:15). 186: GREEN, 101 of 101 (03:20:43 to 03:20:46): classed anew below.
+  - G13, l.530 (payHalo while the Holy line is not shown): 201, 202, 203: each 1 red of 101, the guard (03:20:07 to 03:20:18).
+  - G14, l.552 (the wings' front to back on a slant): 211: 1 red of 101 (03:20:18 to 03:20:21).
+  - G15, l.554 and l.560 (the wings' width takes G; the shape said as wide as it sweeps), two tests: 214: 1 red of 101 (03:20:21 to 03:20:25); 216: 1 red of 101 (03:20:39 to 03:20:43).
+  - G16, l.603 (the puff's beat): 234: 1 red of 103 (03:21:56 to 03:21:59).
+  - G17, l.617 (the spread's beat): 245: 1 red of 103 (03:21:59 to 03:22:03).
+  - COUNT: 24 of the 27 changes my sheet named as gaps now turn one test red each; 27 control rides in all (24 red at their guard, 88 and 186 green, 28 ridden twice), every one laid back; cmp equal read after each of the ten by ctl.sh, and mutation.ts equal to the head by cmp at 03:18:22 after the seventeen before them.
+- A FAULT OF MY TEST, FOUND AND MENDED BEFORE THE COMMIT: the G13 guard as first written was RED AS IT STOOD (03:15:59, 1 of 101): its bed carried the first weapon of the pool of the Holy line, which is not the weapon whose evolved row heals on a kill. Mended in the test alone: the bed carries `censer` by its data id, with two premises (the weapon is of the Holy line; the build shows that line). 101 of 101 at 03:19:52 to 03:19:56.
+- THREE CHANGES CLASSED ANEW, FROM "GAP" TO "NO EFFECT AS THE CODE STANDS" (STATED from a reading; my sheet /tmp/reads/hr/mu/greens_sheet.md, md5 71e02bce06cf46cc1fa99656afbd731e, named them as gaps and was wrong there):
+  - 88 (l.281): the list is empty at that line only where no row stands AND nothing is granted; nothing is granted with no row standing only where the request or the cap is nought, and neither is in today's data. Then an empty list is written where none is written now; no rule reads the difference (the list is summed).
+  - 112 (l.358, my row G7, NO GUARD WRITTEN): a body is in the pulse's list only where the frame's push said yes on that tick (l.326), and no line of src/sim/weapons/ but blight_curse.ts, NOT READ by the lead's wb118, takes a push off a body within a tick: the end is always read. The order's "a body the rule does not push gets none" is held at l.326, not at l.358.
+  - 186 (l.494): a body the Freeze took holds no Chill by the frame's own rule (frame.ts l.1300): the line is held twice.
+  - So the sheet's count stands at 24 gaps held by 16 rows and 17 changes of no effect. UNKNOWN: whether the keeper holds these three as rows.
+- AS IT STANDS at 0.75, alone, niced, --fsModuleCache=false: 03:23:06 to 03:23:10, exit 0, 103 of 103. The type check alone before the commit: exit 0 (ended 03:22:53, lowest free 1963 MB).
+- AT 1.00 (the lead's closer-view rule), by /tmp/reads/hr/g/view6.sh (md5 2dd0ba77c4051d99171c299ff81ce913) on the data builder's YES BY PATH, his fifth (3:23:54 AM), and floor reader 9's GO (03:25:01 AM): 3:25:07 to 3:25:11, exit 0, 103 of 103; src/data/settings.json 991104364bf4b115748944837ef6e7de83fc4f0c before and after, status 0 lines.
+- THE BEDS AND THE LOOPS: the guards ride on the helpers of the file that stood (`line`, `rideAlone`, `stand`, `solid`, `placed`, `rotting`, `slay`); the one loop written new has a bound. No number of the game is typed: the test's own are named (`SLANT`, a way off both axes; `HEALS_ON_A_KILL`, a data id).
+- NO PICK is laid by this commit.
+- WHAT A PLAYER SEES: nothing new. No line of the game moved.
+- NOT RUN: npm test, npm run build, the stored rides, any other test file after this commit (no line of src/ moved). The controls of G1 to G12 were ridden while the file held 87 to 97 tests; they were not ridden again on the 103 but change 28.
+- A STRETCH NAMED AFTER, NOT BEFORE: the two controls 234 and 245 followed 216 and 186 where I had named 216, 186 and 88 to floor reader 9; four rides, under the five of K1's word of 2:16:48 AM; told to him at 03:24.
+- UNKNOWN: what the turn the service broke (between 03:04 and 03:17) wrote to any seat beyond what floor reader 9 named to me at 03:19:15; I hold its files and its logs on disk, not its mails.
+
 ## ROW O2951, ITS FIRST THING, ONE COMMIT ON TOP: THE DOOR SAYS OF A BIRD THAT WAITS "IT HITS NOTHING" (one clause), AND ONE WRONG SENTENCE OF MINE MENDED (floor reader 9's reading of 02:58:34)
 
 Written at 03:01:59 MT, Dec 13, 2026 (24-hour clock, read at the writing). src/data/MANIFEST.json: NOT MOVED. No stored ride moves (STATED: a comment and a test; no line of code). Free disk at the writing: 1964 MB (the megabyte of 1,000,000 bytes). Every result below is MEASURED on my seat unless it is marked STATED or UNKNOWN.
