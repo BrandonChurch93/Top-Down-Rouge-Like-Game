@@ -1177,10 +1177,60 @@ export function freezeFrom(c: Clock, e: Enemy, freezeS: number, hardSlow: number
 }
 
 /**
- * True while a hard body has a committed hostile tell or strike (LR67, BALANCE-build.md l.96): a hazard of
- * its own that is in its tell or live (the lead's ruling, Dec 2, 2026, 7:44 PM MT).
+ * THE WORDS OF BossFight.pose THIS FRAME READS, ONE LIST (row O3162; the lead's rulings of Dec 11, 2026,
+ * 12:41 PM MT, point (4), and 1:12 PM MT: "your frame reads BossFight.pose (contract B11 ...) of the fight
+ * whose enemyId is the body: - pose entry, break, graft or sign: no hard Freeze, the slow, as if committed;
+ * - pose dying: nothing is laid and nothing is shown; - everything else by act.state"; "you export the words
+ * your frame reads as ONE list"). The pose is a free string each owner of a role writes: the bosses' builder
+ * sorts every word his frames write against this list (tests/sim/boss/pose-words.test.ts, his), and a word
+ * of another owner comes onto it by the lead's word alone.
+ *  - `slow`: an entry (a giant's, a boss's, a lord's entrance), a lord's break, a Breaker's signature beat
+ *    (`graft` in Land 2, `sign` elsewhere): the body's act says `move` there and it counts as committed.
+ *  - `nothing`: a body that dies.
+ *  - the roles' words (the lead's ruling of Dec 11, 2026, 2:14 PM MT, wb83 (2): "his pose words beat, windup
+ *    and start go on your exported list beside entry, break, graft and sign: no hard Freeze, the slow. His
+ *    word blasted ... is a stand: a hard Freeze holds there, and it stays off your list"): `beat` through a
+ *    role's signature beat, `windup` (the Bombardier's), `start`. The ruling's known shortfall, logged by the
+ *    lead, nothing built: in a role's beat the come, the recovery and the stand take the slow too.
+ */
+export const FREEZE_POSES: readonly { pose: string; takes: 'slow' | 'nothing' }[] = [
+  { pose: 'entry', takes: 'slow' },
+  { pose: 'break', takes: 'slow' },
+  { pose: 'graft', takes: 'slow' },
+  { pose: 'sign', takes: 'slow' },
+  { pose: 'dying', takes: 'nothing' },
+  { pose: 'beat', takes: 'slow' },
+  { pose: 'windup', takes: 'slow' },
+  { pose: 'start', takes: 'slow' },
+];
+
+/**
+ * What the pose of the body's fight says of a Freeze (`FREEZE_POSES`); undefined for a pose that is not on
+ * the list and for a body of no fight.
+ * PICK (the ruling says "the fight whose enemyId is the body"; BossFight.enemyIds, B10, "every body that
+ * shares the fight's one bar", the Twin Forge-Wardens): a body of the fight's one bar is read as the body of
+ * `enemyId` is. To undo: the clause of `enemyIds`.
+ */
+function poseTakes(state: State, e: Enemy): 'slow' | 'nothing' | undefined {
+  const fight = state.boss;
+  if (!fight || (fight.enemyId !== e.id && !(fight.enemyIds ?? []).includes(e.id))) return undefined;
+  return FREEZE_POSES.find((p) => p.pose === fight.pose)?.takes;
+}
+
+/** True for a body that dies: no health left while it still stands, or the dying of the fight it is the body of. */
+function dying(state: State, e: Enemy): boolean {
+  return e.hp <= 0 || poseTakes(state, e) === 'nothing';
+}
+
+/**
+ * True while a hard body has a committed hostile tell or strike (LR67, BALANCE-build.md l.96; LEAD-RULINGS.md
+ * l.93). The lead's ruling of Dec 11, 2026, 12:41 PM MT, point (1), row O3162: a hazard of its own that is in
+ * its tell or live (his ruling of Dec 2, 2026, 7:44 PM MT) OR its act says tell or strike (EnemyAct.state),
+ * whether or not a danger mark is drawn (the Skull-Banner Warchief's Roar draws none). Point (4): a pose of
+ * its fight that takes the slow counts as committed (`FREEZE_POSES`).
  */
 function committed(state: State, e: Enemy): boolean {
+  if (e.act?.state === 'tell' || e.act?.state === 'strike' || poseTakes(state, e) === 'slow') return true;
   return state.hazards.some((h) => h.ownerId === e.id && h.owner === e.owner && (h.phase === 'tell' || h.phase === 'live'));
 }
 
@@ -1188,11 +1238,11 @@ function committed(state: State, e: Enemy): boolean {
  * Freeze. The body stops (stunUntil); its Chill is consumed; immunity follows the thaw. An elite, a giant
  * and a boss take it for boss_freeze_resistance of its length. A giant or a boss hard-freezes only with no
  * committed tell or strike (LR67); with one it takes the substituted slow (hard_body_control_slow) for the
- * resisted length, and the immunity all the same.
+ * resisted length, and the immunity all the same. On a body that dies nothing is laid (row O3162; `dying`).
  */
 export function freeze(f: Clock, e: Enemy, control?: Control): void {
   // No hold is laid on a part that is a thing (the lead's order of Dec 4, 2026, 12:57 PM MT; `thing`).
-  if (!alive(e) || thing(f.state, e)) return;
+  if (!alive(e) || thing(f.state, e) || dying(f.state, e)) return;
   const s = bag(e);
   if ((s.frozenUntil ?? 0) > f.now || (s.freezeImmuneUntil ?? 0) > f.now) return;
   const length = Math.min(num('status_freeze_s') * (control?.share ?? 1), control?.freezeMaxS ?? Number.POSITIVE_INFINITY);
@@ -1207,6 +1257,29 @@ export function freeze(f: Clock, e: Enemy, control?: Control): void {
   laid(f, e, 'freeze');
   s.frozenUntil = until;
   e.stunUntil = Math.max(e.stunUntil, until);
+}
+
+/**
+ * The lead's ruling of Dec 11, 2026, 12:41 PM MT, point (3), row O3162: "A hard Freeze that still runs at the
+ * step a tell or a strike of that body begins: from that step it is the slow for its remaining time and the
+ * ice ends there. The tell is not slid and the immunity keeps its end." Read in the statuses' turn of step 7,
+ * after the bosses' move of the tick wrote the act: the ice ends on the very tick the act says tell or strike
+ * (or the fight's pose is one that takes the slow), before anything of that tick is shown. A hard body that dies
+ * under the ice: the ice ends and no slow is laid (point (4), "nothing is laid and nothing is shown").
+ * PICK (the ruling names the ice and the slow, not the body's stop; Enemy.stunUntil is one tick for every
+ * hand that stops a body): the stop ends on this tick where it is the Freeze's own (stunUntil = the thaw); a
+ * longer stop is another hand's and is kept. To undo: the line of `stunUntil`.
+ */
+function thawCommitted(state: State, ctx: Ctx, e: Enemy, s: StatusBag): void {
+  const thaw = s.frozenUntil;
+  const now = state.clock.tick;
+  // Called once the turn has taken off a Freeze that ended: one that stands here runs past this tick.
+  if (thaw === undefined || !hardBody(e)) return;
+  const dies = dying(state, e);
+  if (!dies && !committed(state, e)) return;
+  delete s.frozenUntil;
+  if (e.stunUntil === thaw) e.stunUntil = now;
+  if (!dies) slow({ now, ctx, state }, e, num('hard_body_control_slow'), thaw);
 }
 
 /**
@@ -1489,6 +1562,7 @@ export function tickStatuses(state: State, ctx: Ctx): void {
     if (s.shock && s.shock.until <= now) delete s.shock;
     if (s.slow && s.slow.until <= now) delete s.slow;
     if (s.frozenUntil !== undefined && s.frozenUntil <= now) delete s.frozenUntil;
+    thawCommitted(state, ctx, e, s);
     if (s.freezeImmuneUntil !== undefined && s.freezeImmuneUntil <= now) delete s.freezeImmuneUntil;
     if (s.rootUntil !== undefined && s.rootUntil <= now) delete s.rootUntil;
     // Chill's stacks add their slows; a weakened stack adds its share of one (BLD l.172).

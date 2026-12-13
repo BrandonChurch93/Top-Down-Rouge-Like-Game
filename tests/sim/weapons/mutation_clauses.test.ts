@@ -13,7 +13,7 @@ import { weapons } from '../../../src/sim/weapons/index';
 import { dotGate, mutationId, power, tickMutations } from '../../../src/sim/weapons/mutation';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
-import { forward, run, still, weaponFixture } from './helper';
+import { forward, ridden, run, still, weaponFixture } from './helper';
 import type { Form, WeaponFixture } from './helper';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of T37). The
@@ -41,6 +41,8 @@ const HALF = 1 / 2;
 const QUARTER = 1 / 4;
 /** The test's own nudge over or under a limit, a share of a length. */
 const HAIR = 1 / 16;
+/** A way forward off both of the field's axes, of length 1. The test's own. */
+const SLANT = { x: 3 / 5, y: 4 / 5 };
 /** The decimal places two amounts are held equal to. The test's own. */
 const DIGITS = 9;
 /** One (a tick, a body, a row), and none. */
@@ -301,6 +303,27 @@ describe('mutation.ts l.165 to l.189, l.220 to l.235: the ledgers (BALANCE-build
     expect(rowsOf(fx, 'mutation_steel')).toEqual([]);
     expect(rowsOf(fx, 'mutationAll')).toEqual([]);
   });
+
+  // GUARD (the keeper's row O3573, G2; the sweep's change 39 of l.168 turned no test red): the room is the
+  // same with the old rows left in the bag, so no test of the room sees them; the bag is what a save keeps
+  // (contract 3, W2: state.build.own). No fault of the game is shown by it: a plain guard.
+  it('l.168: a row older than the window leaves the stored ledger when the room is next read, the line\'s and the build\'s', () => {
+    const fx = line('steel', SECOND);
+    const id = mutationId('steel');
+    const full = gate(fx).room(id);
+    gate(fx).paid(id, full * HALF);
+    expect(rowsOf(fx, 'mutation_steel')).not.toEqual([]);
+    expect(rowsOf(fx, 'mutationAll')).not.toEqual([]);
+    // A tick short of the window the row still counts; at the window it is gone from the room and from the bag.
+    run(fx, fx.ctx.ticks(windowS) - A_TICK);
+    expect(gate(fx).room(id)).toBeLessThan(full);
+    expect(rowsOf(fx, 'mutation_steel')).not.toEqual([]);
+    expect(rowsOf(fx, 'mutationAll')).not.toEqual([]);
+    run(fx, A_TICK);
+    expect(gate(fx).room(id)).toBe(full);
+    expect(rowsOf(fx, 'mutation_steel')).toEqual([]);
+    expect(rowsOf(fx, 'mutationAll')).toEqual([]);
+  });
 });
 
 const body = settingNumber('rider_body_radius_L');
@@ -334,6 +357,22 @@ describe('mutation.ts l.199 to l.211: a line\'s direct hit', () => {
     const hits = sent(fx, 'steel');
     expect(hits.length).toBeGreaterThan(NONE);
     expect(hits.map((h) => h.crit)).toEqual(hits.map(() => false));
+  });
+
+  // GUARD (the keeper's row O3573, G3; the sweep's change 49 of l.199 turned no test red): no test laid a body
+  // that Smite marks under a line that is not Holy. No fault of the game is shown by it: a plain guard.
+  it('l.199: a line that asks no Smite sends none: on a body Smite marks, the Steel line\'s hit carries no smite and the amount a regular body takes', () => {
+    expect(settingNumber('status_smite_bonus')).toBeGreaterThan(NONE);
+    const [plain, big] = (['regular', 'elite'] as const).map((form) => {
+      const fx = line('steel', SECOND);
+      placed(fx, body * HALF, NONE, form);
+      run(fx, A_TICK);
+      const hits = sent(fx, 'steel');
+      expect(hits.length).toBeGreaterThan(NONE);
+      expect(hits.map((h) => h.smite ?? false)).toEqual(hits.map(() => false));
+      return hits.map((h) => h.amount);
+    });
+    expect(big).toEqual(plain);
   });
 });
 
@@ -387,6 +426,59 @@ describe('mutation.ts l.299 to l.331: the Steel line (BALANCE-build.md l.146 to 
       expect(shown(fx, 'steel').filter((s) => s.shape.kind === 'circle')).toEqual([]);
     });
   }
+
+  // GUARD (the keeper's row O3573, G6; the sweep's change 106 of l.322 turned no test red): no test counted
+  // the line's beats on the tick of a pulse with no body in touch. No fault of the game is shown by it: a
+  // plain guard.
+  it('l.322: the pulse says the line\'s beat once on its tick, with no body in touch; a tick with no hit taken says none', () => {
+    const fx = line('steel', LAST);
+    const near = placed(fx, (radius! * power(fx.state).G) * HALF);
+    expect(Math.hypot(near.pos.x - fx.state.rider.pos.x, near.pos.y - fx.state.rider.pos.y)).toBeGreaterThan(body + near.hurtRadius);
+    run(fx, A_TICK);
+    expect(beats(fx, 'steel').length).toBe(NONE);
+    hurt(fx);
+    run(fx, A_TICK);
+    expect(pushed(near)).toBeGreaterThan(NONE);
+    expect(beats(fx, 'steel').length).toBe(A_TICK);
+  });
+
+  // GUARD (the keeper's row O3584, G7; the sweep's change 112 of l.358 turned no test red, and the row O3573
+  // classed it on a reading): the capsule of a pushed body is said when every line is through, of the push
+  // that stands on the body then. LAID BY HAND, a thing no build of the game reaches: nothing of the game takes
+  // a push off a body within the tick of the lines, so the bed's own pushShare takes the first body's push off
+  // it when the second body is asked. The premise: the same bed left alone shows a capsule a body.
+  it('l.358: a body the pulse pushed whose push no longer stands when the lines are through gets no capsule; the body beside it keeps its own', () => {
+    /** The whole of a push, as a share: no number of the game. */
+    const WHOLE = 1;
+    const [plain, taken] = [false, true].map((takes) => {
+      const fx = line('steel', LAST);
+      const d = (radius! * power(fx.state).G) * HALF;
+      const [first, second] = [placed(fx, d), placed(fx, NONE, d)];
+      run(fx, A_TICK);
+      const asked: number[] = [];
+      fx.modules.enemies.pushShare = (_state, _ctx, e) => {
+        if (takes && asked.length === A_TICK) delete first!.status['push'];
+        asked.push(e.id);
+        return WHOLE;
+      };
+      hurt(fx);
+      // Ridden inside an expect: a tick that throws on the push that is gone is red here.
+      expect(() => run(fx, A_TICK)).not.toThrow();
+      expect(asked).toEqual([first!.id, second!.id]);
+      expect(pushed(first!) > NONE).toBe(!takes);
+      expect(pushed(second!)).toBeGreaterThan(NONE);
+      const ends = shown(fx, 'steel').flatMap((s) => (s.shape.kind === 'capsule' ? [{ x: s.shape.x1, y: s.shape.y1 }] : []));
+      // Each capsule ends where its body's push puts it: on this bed no solid and no ring clips a push.
+      // Near is a hair of the bodies' own distance from the knight.
+      const endOf = (e: Enemy) => {
+        const push = (e.status['push'] ?? { x: NONE, y: NONE }) as { x: number; y: number };
+        return ends.filter((p) => Math.hypot(p.x - e.pos.x - push.x, p.y - e.pos.y - push.y) < HAIR * d).length;
+      };
+      return [ends.length, endOf(first!), endOf(second!)];
+    });
+    expect(plain).toEqual([TWICE, A_TICK, A_TICK]);
+    expect(taken).toEqual([A_TICK, NONE, A_TICK]);
+  });
 
   it('l.320: the pulse comes again on the tick its cooldown ends and not a tick before', () => {
     const fx = line('steel', LAST);
@@ -480,6 +572,45 @@ describe('mutation.ts l.273 to l.284: the push of the lines on one body, "a 1 s 
   it('l.276: a push granted a whole second before counts no longer: the wings sweep whole', () => {
     const { foe, f } = swept((fx) => second(fx));
     expect(pushed(foe)).toBeCloseTo(wingsL! * f, DIGITS);
+  });
+
+  // GUARD (the keeper's row O3573, G5; the sweep's change 87 of l.280 turned no test red): a row of nought
+  // counts for nothing in the sum, so no test of a push sees it; the list is what the body keeps (its
+  // status). No fault of the game is shown by it: a plain guard. The change 88 of l.281 is not held here:
+  // by l.273 to l.284 a list with no row left and a grant of nought needs a request or a cap of nought.
+  it('l.280: a request that finds the cap spent writes no row: the body\'s list holds the pulse\'s grant alone, and no row of nought', () => {
+    const { fx, foe } = swept((bed) => second(bed) - A_TICK);
+    expect(pushed(foe)).toBe(NONE);
+    const rows = foe.status['mutPush'] as unknown as [number, number][];
+    expect(rows.map((r) => r[1])).toEqual([capL]);
+    expect(rows.map((r) => fx.state.clock.tick - r[0] <= second(fx))).toEqual([true]);
+  });
+
+  // GUARD (the keeper's row O3584; the sweep's change 88 of l.281 turned no test red, and the row O3573 classed
+  // it on a reading): by l.273 to l.284 a body is left with no row only where a request is granted nothing
+  // and no row stands on it, and the data's cap is over nought (the premise). LAID BY HAND, a thing no build
+  // of the game reaches: the cap's push is laid at nought in memory for the one tick of the pulse and put back.
+  it('l.281: a request granted nothing on a body with no row leaves no list on the body, and no push', () => {
+    const [slow, , freezeS] = tuple('mutation_cc_cap');
+    expect(capL).toBeGreaterThan(NONE);
+    const fx = line('steel', LAST);
+    const near = placed(fx, (radius! * power(fx.state).G) * HALF);
+    run(fx, A_TICK);
+    hurt(fx);
+    fx.ctx.takeEvents();
+    const row = (settings as Record<string, { value: unknown }>)['mutation_cc_cap']!;
+    const kept = row.value;
+    row.value = [slow!, NONE, freezeS!];
+    try {
+      run(fx, A_TICK);
+    } finally {
+      row.value = kept;
+    }
+    expect(tuple('mutation_cc_cap')[1]).toBe(capL);
+    // The pulse came on that tick (its beat) with the body in its circle.
+    expect(beats(fx, 'steel').length).toBe(A_TICK);
+    expect(pushed(near)).toBe(NONE);
+    expect('mutPush' in near.status).toBe(false);
   });
 });
 
@@ -576,6 +707,24 @@ describe('mutation.ts l.370 to l.411: the Fire line\'s trail (BALANCE-build.md l
     expect(ticks.slice(A_TICK).map((t, i) => t - ticks[i]!)).toEqual(ticks.slice(A_TICK).map(() => fx.ctx.ticks(tickS!)));
   });
 
+  // GUARD (the keeper's row O3573, G8; the sweep's change 129 of l.404 turned no test red): no test laid a
+  // build whose power is nought on the trail. AS BUILT, a build no run of the game has (the build's damage
+  // at nought). No fault of the game is shown by it: a plain guard.
+  it('l.404: with the build\'s damage at nought the trail sends no hit of its own, and no amount that is not a number; at the build\'s own damage the same bed sends them', () => {
+    const [own, nought] = [false, true].map((none) => {
+      const fx = line('fire', LAST);
+      still(fx, NONE, NONE);
+      if (none) fx.state.build.derived.damageMult = NONE;
+      expect(power(fx.state).P === NONE).toBe(none);
+      run(fx, A_TICK, rideAlone);
+      run(fx, fx.ctx.ticks(tickS!) * STAMPS, stand);
+      expect(fx.hits.map((h) => Number.isFinite(h.amount))).toEqual(fx.hits.map(() => true));
+      return sent(fx, 'fire').filter((h) => h.kind === 'area').length;
+    });
+    expect(own).toBeGreaterThanOrEqual(TWICE);
+    expect(nought).toBe(NONE);
+  });
+
   it('l.397, l.404: "using the newest intersecting piece": a body in two pieces is hit from the newer end of the newer one', () => {
     const fx = line('fire', FIRST);
     const foe = still(fx, NONE, NONE);
@@ -629,6 +778,56 @@ describe('mutation.ts l.370 to l.411: the Fire line\'s trail (BALANCE-build.md l
       // the body to the spine's nearest point at its middle.
       if (between) solid(fx, 'wall', (mid.x + foe.pos.x) * HALF - at.x, (mid.y + foe.pos.y) * HALF - at.y, far * QUARTER, far * QUARTER * HAIR, Math.atan2(way.y, way.x));
       else solid(fx, 'wall', foe.pos.x + to.x * HALF - at.x, foe.pos.y + to.y * HALF - at.y, far * QUARTER, far * QUARTER * HAIR, Math.atan2(to.y, to.x) + Math.PI * HALF);
+      run(fx, A_TICK, stand);
+      return foe.status['mutFireIn'] === true;
+    });
+    expect(inside).toEqual([true, false]);
+  });
+
+  // GUARD (the keeper's row O3573, G1; the sweep of the contract builder of Dec 13, 2026: the changes 28, 29,
+  // 30, 32 and 33 of l.144 to l.147 turned no test red). The test above rides from the field's middle along
+  // one of its axes at a speed that makes a piece of length 1, the body beside the spine's middle and a wall
+  // as long as the piece: there each of the five changes finds a point that the same wall cuts. Here the ride
+  // starts far to the side of the field's middle, goes on a slant at a speed between the threshold and the
+  // build's own, the body stands beside the spine three quarters of its way along, and the wall is an eighth
+  // of the piece long: only the line to the nearest point of the spine meets it. No fault of the game is
+  // shown by it: a plain guard.
+  it('l.144 to l.147, on a slant and far from the field\'s middle: a wall an eighth of the piece long between the body and the point of the spine nearest it cuts; the same wall a quarter of the piece back along the spine cuts nothing', () => {
+    const inside = [false, true].map((between) => {
+      const fx = line('fire', FIRST);
+      ridden(fx, SLANT.x, SLANT.y);
+      const step = (minSpeed! + fx.state.build.derived.mountSpeed) * HALF * stepSeconds();
+      const stamp = fx.ctx.ticks(stampS!);
+      // Far to the side of the way: four lengths of a piece off the field's middle.
+      const far = step * stamp * TWICE * TWICE;
+      for (const place of [fx.state.rider.pos, fx.state.rider.prev, fx.state.view]) {
+        place.x -= SLANT.y * far;
+        place.y += SLANT.x * far;
+      }
+      run(fx, stamp + A_TICK, rideBy(step));
+      const [older, newer] = pieces(fx);
+      const c = spine(newer!);
+      const at = fx.state.rider.pos;
+      const way = forward(fx);
+      const along = { x: c.x1 - c.x0, y: c.y1 - c.y0 };
+      const long = Math.hypot(along.x, along.y);
+      // The premise: the piece lies on the slant, off both axes, its length is not 1, and it is far from the middle.
+      expect(Math.abs(along.x)).toBeGreaterThan(long * QUARTER);
+      expect(Math.abs(along.y)).toBeGreaterThan(long * QUARTER);
+      expect(Math.abs(long * long - 1)).toBeGreaterThan(HAIR);
+      expect(Math.hypot(c.x0, c.y0)).toBeGreaterThan(long * TWICE);
+      // The point of the spine three quarters along, and the body beside it, a hair inside the piece's width.
+      const near = { x: c.x0 + along.x * (HALF + QUARTER), y: c.y0 + along.y * (HALF + QUARTER) };
+      const side = c.r * (1 - HAIR);
+      const foe = still(fx, near.x - way.y * side - at.x, near.y + way.x * side - at.y);
+      // The premise: the body stands in the newer piece alone.
+      const o = spine(older!);
+      expect(Math.hypot(foe.pos.x - o.x1, foe.pos.y - o.y1)).toBeGreaterThan(o.r);
+      expect(Math.hypot(foe.pos.x - o.x0, foe.pos.y - o.y0)).toBeGreaterThan(o.r);
+      // The wall: along the spine, half way between the body and the nearest point; or a quarter of the piece back.
+      const back = between ? NONE : long * QUARTER;
+      const mid = { x: (near.x + foe.pos.x) * HALF - way.x * back, y: (near.y + foe.pos.y) * HALF - way.y * back };
+      solid(fx, 'wall', mid.x - at.x, mid.y - at.y, long * HALF * QUARTER, long * HALF * QUARTER * HAIR, Math.atan2(way.y, way.x));
       run(fx, A_TICK, stand);
       return foe.status['mutFireIn'] === true;
     });
@@ -711,6 +910,56 @@ describe('mutation.ts l.428 to l.477: the Storm line (BALANCE-build.md l.152 to 
     expect(shockAt(foe)).toBeUndefined();
     run(fx, A_TICK, carried);
     expect(shockAt(foe)).toBe(from + build(fx));
+  });
+
+  // GUARD (the keeper's row O3573, G9; the sweep's change 136 of l.436 turned no test red): every gallop of
+  // the tests went along one of the field's axes, where one of the two terms is nought. No fault of the game
+  // is shown by it: a plain guard.
+  it('l.436: forward travel is read along the way ridden: a gallop on a slant, off both of the field\'s axes, sparks on the tick the row asks', () => {
+    const fx = line('storm', FIRST);
+    ridden(fx, SLANT.x, SLANT.y);
+    expect([forward(fx).x, forward(fx).y]).toEqual([SLANT.x, SLANT.y]);
+    const foe = near(fx);
+    const from = fx.state.clock.tick;
+    run(fx, build(fx), carried);
+    expect(forwardRead(fx)).toBeGreaterThanOrEqual(minSpeed!);
+    expect(shockAt(foe)).toBeUndefined();
+    run(fx, A_TICK, carried);
+    expect(shockAt(foe)).toBe(from + build(fx));
+  });
+
+  // GUARD (the keeper's row O3573, G10; the sweep's change 142 of l.439 turned no test red): every gallop of
+  // the tests began on the fixture's first tick, where the gallop's start is nought. No fault of the game is
+  // shown by it: a plain guard.
+  it('l.439: a gallop is counted from its own start: begun after he stood longer than the row asks, it sparks no sooner than one begun at once', () => {
+    const fx = line('storm', FIRST);
+    const foe = near(fx);
+    run(fx, build(fx) + A_TICK, stand);
+    const from = fx.state.clock.tick;
+    expect(from).toBeGreaterThan(build(fx));
+    run(fx, build(fx), carried);
+    expect(shockAt(foe)).toBeUndefined();
+    run(fx, A_TICK, carried);
+    expect(shockAt(foe)).toBe(from + build(fx));
+  });
+
+  // GUARD (the keeper's row O3573, G11; the sweep's change 158 of l.458 turned no test red): no test let the
+  // arc come due with no body in its reach. No fault of the game is shown by it: a plain guard.
+  it('l.458: an arc that comes due with no body in its reach says nothing, sends nothing and shows nothing', () => {
+    const fx = line('storm', SECOND);
+    fx.ctx.takeEvents();
+    // The watch is ridden inside an expect: a tick that throws on the empty reach is red here, and not as a
+    // throw of the test (the lead's bb120 (3): a control counts where it comes red at the expect aimed at).
+    expect(() => run(fx, fx.ctx.ticks(period!) + A_TICK, stand)).not.toThrow();
+    expect(fx.state.enemies).toEqual([]);
+    expect(beats(fx, 'storm')).toEqual([]);
+    expect(sent(fx, 'storm')).toEqual([]);
+    expect(shown(fx, 'storm')).toEqual([]);
+    // The premise: on the same watch a body in reach takes the arc.
+    const struck = line('storm', SECOND);
+    placed(struck, NONE, radius! * power(struck.state).G * HALF);
+    run(struck, struck.ctx.ticks(period!) + A_TICK, stand);
+    expect(sent(struck, 'storm').length).toBeGreaterThan(NONE);
   });
 
   it('l.440, l.441: the sparks are a scan each scan period: a body that comes into the circle between two scans waits for the next', () => {
@@ -890,6 +1139,22 @@ describe('mutation.ts l.297, l.479 to l.497: the Frost line\'s breath (BALANCE-b
       expect(chill(foe)).toBe(NONE);
     });
   }
+
+  // GUARD (the keeper's row O3573, G12; the sweep's change 185 of l.494 turned no test red): no test laid a
+  // small body that a Freeze cannot take in the last stage's cone. No fault of the game is shown by it: a
+  // plain guard. The change 186 of l.494 is not held here: a body that froze takes no Chill by the frame's
+  // own rule (frame.ts l.1300), so the line is held twice.
+  it('l.494: "an immune one ... takes the Chill stacks": a small body still immune to Freeze in the last stage\'s cone is not held and takes Chill', () => {
+    const [, length] = tuple(rows[LAST - 1]!);
+    const fx = breathing(LAST);
+    const foe = aside(fx, length! * power(fx.state).G * HALF, NONE);
+    foe.hpClass = 'Fodder';
+    // Laid by hand in the body's bag: an immunity that outlasts the watch (frame.ts l.1247).
+    foe.status['freezeImmuneUntil'] = Number.MAX_SAFE_INTEGER;
+    breathed(fx, LAST);
+    expect(foe.stunUntil).toBeLessThan(fx.state.clock.tick);
+    expect(chill(foe)).toBeGreaterThan(NONE);
+  });
 });
 
 describe('mutation.ts l.536 to l.583: the Holy line\'s wings and flash (BALANCE-build.md l.158 to l.160)', () => {
@@ -964,6 +1229,41 @@ describe('mutation.ts l.536 to l.583: the Holy line\'s wings and flash (BALANCE-
     expect(pushed(past)).toBe(NONE);
   });
 
+  // GUARD (the keeper's row O3573, G14; the sweep's change 211 of l.552 turned no test red): every sweep of
+  // the tests was on a way along one of the field's axes, where one of the two terms is nought. No fault of
+  // the game is shown by it: a plain guard.
+  it('l.552: front to back is read along the way ridden: on a slant a small body at the wing\'s far end beside him is moved, one past half the width along his way is not', () => {
+    const moved = [false, true].map((past) => {
+      const fx = winged(SECOND);
+      ridden(fx, SLANT.x, SLANT.y);
+      expect([forward(fx).x, forward(fx).y]).toEqual([SLANT.x, SLANT.y]);
+      const half = width! * power(fx.state).G * HALF;
+      const foe = past ? flanker(fx, long(fx) * HAIR, half * (1 + HAIR)) : flanker(fx, long(fx) * (1 - HAIR));
+      swept(fx);
+      return pushed(foe) > NONE;
+    });
+    expect(moved).toEqual([true, false]);
+  });
+
+  // GUARD (the keeper's row O3573, G15; the sweep's changes 214 of l.554 and 216 of l.560 turned no test
+  // red): no test stood a body between the row's half width and that half times G, and none read the width
+  // of the box said. No fault of the game is shown by it: a plain guard.
+  it('l.554: the box\'s width takes G: a small body between half the row\'s width and half of it times G along his way is moved where G is over 1', () => {
+    const fx = winged(SECOND);
+    const G = power(fx.state).G;
+    expect(G).not.toBe(1);
+    const between = flanker(fx, long(fx) * HALF, width! * (1 + G) * QUARTER);
+    swept(fx);
+    expect(pushed(between) > NONE).toBe(G > 1);
+  });
+
+  it('l.560: each wing is said as wide front to back as it sweeps: half the row\'s width times G to a side of its middle line', () => {
+    const fx = winged(SECOND);
+    const G = power(fx.state).G;
+    swept(fx);
+    expect(wings(fx).map((s) => (s.shape as Box).w)).toEqual([(width! * G) / TWICE, (width! * G) / TWICE]);
+  });
+
   it('l.554: a wing ends at its reach from his body\'s edge: a small body a hair past it is not moved, one a hair inside it is', () => {
     const fx = winged(SECOND);
     const past = flanker(fx, long(fx) * (1 + HAIR));
@@ -1002,6 +1302,27 @@ describe('mutation.ts l.536 to l.583: the Holy line\'s wings and flash (BALANCE-
     placed(last, NONE, long(last) * TWICE, 'elite');
     run(last, last.ctx.ticks(gloryS!) + A_TICK, stand);
     expect(sent(last, 'holy').length).toBe(A_TICK);
+  });
+
+  // GUARD (the keeper's row O3573, G4; the sweep's changes 53 and 54 of l.203 turned no test red): the frame
+  // itself sends no hit of nought of a line (frame.ts l.877), so the hit is held twice; what l.203 holds alone
+  // is the Smite a body shows of a flash that sent nothing. AS BUILT, a build no run of the game has (the
+  // build's damage at nought). No fault of the game is shown by it: a plain guard.
+  it('l.203: an amount of nought sends no hit and shows no Smite: with the build\'s damage at nought the flash\'s body shows none; at the build\'s own damage it shows it on the tick of the flash', () => {
+    const shows = [false, true].map((nought) => {
+      const fx = winged(LAST);
+      const big = placed(fx, NONE, long(fx) * TWICE, 'elite');
+      if (nought) fx.state.build.derived.damageMult = NONE;
+      expect(power(fx.state).P === NONE).toBe(nought);
+      let shown = NONE;
+      const span = fx.ctx.ticks(gloryS!) + A_TICK;
+      for (let i = 0; i < span; i++) {
+        run(fx, A_TICK, stand);
+        if (big.shown?.includes('smite')) shown += 1;
+      }
+      return [shown, sent(fx, 'holy').length];
+    });
+    expect(shows).toEqual([[A_TICK, A_TICK], [NONE, NONE]]);
   });
 
   it('l.569: a flash with no body in view says no beat: over the flash\'s period the line\'s beats are the sweeps\' alone', () => {
@@ -1089,6 +1410,40 @@ describe('mutation.ts l.505 to l.522, l.643: Halo (BALANCE-build.md l.160, l.200
     expect(halo * P).toBeLessThan(capPerS);
     slay(fx, [placed(fx, d)]);
     expect(h.asks.map((a) => [a.source, a.asked])).toEqual([[mutationId('holy'), halo * P]]);
+  });
+
+  // GUARD (the keeper's row O3573, G13; the sweep's changes 201, 202 and 203 of l.530 turned no test red):
+  // no test let a weapon that heals on a kill kill while another line is shown and the Holy line is not.
+  // AS BUILT, a build no run of the game has: the lines are laid by hand, the weapon of the Holy line evolved
+  // and the Steel line alone shown. No fault of the game is shown by it: a plain guard.
+  /** The one weapon whose evolved row heals on a kill (censer.ts l.20 to l.21), by its data id. */
+  const HEALS_ON_A_KILL = 'censer';
+  const stageOfBuild = (fx: WeaponFixture, name: string): number => fx.state.build.mutation[elementOf(name)] ?? NONE;
+  it('l.530: "Nothing happens while the Holy line is not shown": with another line shown alone, the kill of a weapon that heals asks its own heal and none of Halo\'s', () => {
+    const asked = [true, false].map((holy) => {
+      const h = healer();
+      const make = () => {
+        const [rank, form] = AT[LAST - A_TICK]!;
+        const fx = weaponFixture(HEALS_ON_A_KILL, rank, form, { modules: { rider: h.rider } });
+        weapons.rebuild(fx.state, fx.ctx);
+        // The premise: the weapon is of the Holy line, and the build shows that line.
+        expect(factsOf(HEALS_ON_A_KILL)!.element).toBe(elementOf('holy'));
+        expect(stageOfBuild(fx, 'holy')).toBeGreaterThan(NONE);
+        fx.state.build.derived.critChancePct = 0;
+        fx.state.rider.hp = fx.state.rider.maxHp * HALF;
+        if (!holy) fx.state.build.mutation = { [elementOf('steel')]: FIRST };
+        expect(power(fx.state).f).toBeGreaterThan(NONE);
+        return fx;
+      };
+      const d = where(make);
+      const fx = make();
+      const from = h.asks.length;
+      slay(fx, [placed(fx, d)]);
+      const sources = h.asks.slice(from).map((a) => a.source);
+      return [sources.filter((x) => x === mutationId('holy')).length > NONE, sources.filter((x) => x !== mutationId('holy')).length > NONE];
+    });
+    // The Holy line shown: Halo and the weapon's own heal are asked. Not shown: the weapon's own alone.
+    expect(asked).toEqual([[true, true], [false, true]]);
   });
 
   it('l.513: every kill of a tick is paid: the second of two on one tick asks what the cap has left', () => {
@@ -1234,6 +1589,20 @@ describe('mutation.ts l.585 to l.622, l.634 to l.641: the Blight line (BALANCE-b
     }
   });
 
+  // GUARD (the keeper's row O3573, G16; the sweep's change 234 of l.603 turned no test red): no test counted
+  // the beat of the puff. No fault of the game is shown by it: a plain guard.
+  it('l.603: the puff says the line\'s beat once on its tick, with no body in its reach; a tick with no hit taken says none', () => {
+    const fx = line('blight', SECOND);
+    run(fx, A_TICK, stand);
+    fx.ctx.takeEvents();
+    run(fx, A_TICK, stand);
+    expect(beats(fx, 'blight').length).toBe(NONE);
+    hurt(fx);
+    run(fx, A_TICK, stand);
+    expect(circles(fx).length).toBe(A_TICK);
+    expect(beats(fx, 'blight').length).toBe(A_TICK);
+  });
+
   it('l.602: under hits on every tick the puff goes off once a cooldown: on the first hit and on the tick the cooldown is over', () => {
     const { fx } = hide(SECOND);
     const first = fx.state.clock.tick;
@@ -1297,6 +1666,18 @@ describe('mutation.ts l.585 to l.622, l.634 to l.641: the Blight line (BALANCE-b
       slay(fx, [doomed]);
       expect(marks(by).length).toBe(marked);
       expect(circles(fx).length).toBe(marked);
+    }
+  });
+
+  // GUARD (the keeper's row O3573, G17; the sweep's change 245 of l.617 turned no test red): no test counted
+  // the beat of the spread. No fault of the game is shown by it: a plain guard.
+  it('l.617: the spread says the line\'s beat once on its tick, with no body about the place; stage 2, with no spread, says none', () => {
+    for (const [stage, said] of [[SECOND, NONE], [LAST, A_TICK]] as const) {
+      const { fx, doomed } = rotting(own(stage));
+      fx.ctx.takeEvents();
+      slay(fx, [doomed]);
+      expect(circles(fx).length).toBe(said);
+      expect(beats(fx, 'blight').length).toBe(said);
     }
   });
 

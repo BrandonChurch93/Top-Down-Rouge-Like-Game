@@ -21,6 +21,8 @@
 //     the field;
 //  2. a weapon whose own file calls `strikeProps` gives the field a prop that lies at a body's place, under
 //     its own id: the bed reaches the call.
+//     The weapons are named in a list of this file (STRIKERS), so that a call cut out of a file turns its
+//     test red and does not take the test away; a file that calls it and is not named fails a test of its own.
 // HOW "BEYOND" IS READ, with no length typed: the bed is ridden once with no prop beyond; the farthest reach
 // is the most, over every tick and every shape of state.shapes, of the shape's farthest point from the knight
 // (a bound from above: a circle's middle and radius, a ring's or sector's outer radius, a capsule's two ends
@@ -65,6 +67,37 @@ function callsStrikeProps(def: WeaponDef): boolean {
   const text = readFileSync(join(ROOT, 'src/sim/weapons', `${def.id}.ts`), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');
   return /\bstrikeProps\(/.test(text);
 }
+
+/**
+ * AS BUILT, BY NAME: the weapons whose own file calls `strikeProps`. A reading of a file's text alone holds no
+ * call against being cut out (with the call of plague_mire.ts cut out, clause 2 was not laid for it and the
+ * file stayed green): so clause 2 is laid for every name of this list, whatever its file's text says, and a
+ * file that calls `strikeProps` and is not named here fails the first test below. A new caller is added here.
+ */
+const STRIKERS: readonly string[] = [
+  'cathedral_of_dawn',
+  'censer',
+  'cinder_hatchets',
+  'fireball',
+  'frost_horn',
+  'frostfire_maelstrom',
+  'greatsword',
+  'iron_bulwark',
+  'iron_snares',
+  'knight_lance',
+  'longbow',
+  'plague_mire',
+  'pyre_nova',
+  'rime_glaive',
+  'rune_stones',
+  'saints_ray',
+  'spiked_flail',
+  'storm_falcons',
+  'stormward_snares',
+  'the_wild_hunt',
+  'thunder_bell',
+  'unbroken_charge',
+];
 
 /** A prop given to the field: its id, the weapon it is given under, the tick. */
 interface Given { id: number; by: DataId; tick: number }
@@ -144,6 +177,14 @@ describe('every strikeProps call of src/sim/weapons/: a prop beyond the reach of
     expect(REGISTRY.filter(callsStrikeProps).length).toBeGreaterThan(0);
   });
 
+  it('the list by name: every name of it is a weapon of the registry, once, and every weapon whose file calls strikeProps is named in it', () => {
+    expect(STRIKERS.length).toBeGreaterThan(0);
+    expect(new Set(STRIKERS).size).toBe(STRIKERS.length);
+    const ids = REGISTRY.map((def) => def.id as string);
+    expect(STRIKERS.filter((name) => !ids.includes(name))).toEqual([]);
+    expect(REGISTRY.filter(callsStrikeProps).map((def) => def.id as string).filter((id) => !STRIKERS.includes(id))).toEqual([]);
+  });
+
   for (const def of REGISTRY) for (const form of formsOf(def)) {
     it(`${def.id}.ts, ${form}, 1: no prop beyond the farthest reach of the shapes it lists in the ride is given to the field`, () => {
       const { first, second, past } = pair(def, form);
@@ -154,7 +195,7 @@ describe('every strikeProps call of src/sim/weapons/: a prop beyond the reach of
       expect(second.beyond, `a prop ${past} from the knight, past the farthest reach ${first.reach} of the shapes listed`).toEqual([]);
     });
 
-    if (callsStrikeProps(def)) {
+    if (STRIKERS.includes(def.id)) {
       it(`${def.id}.ts, ${form}, 2: the bed reaches the call: a prop at a body's place is given to the field under ${def.id}`, () => {
         const { second } = pair(def, form);
         expect(second.near.length).toBeGreaterThan(0);

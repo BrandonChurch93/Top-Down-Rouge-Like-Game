@@ -20,7 +20,11 @@ function tick(f: Fire): void {
   // PICK (WPN l.1136, "keeps from the Flail: Rot"): the fusion's row sets no Rot time; it is the Flail's at
   // its last rank, with the ordinary Rot bonus.
   const rotS = nums('w_flail_rot_s').at(-1)!;
-  swing(f, period, 1, radial(f, row(f, 'chain_L')), sized(f, row(f, 'comet_radius_L')), row(f, 'comet_damage'), (e, basis) => {
+  // PICK (game-plan/BALANCE-weapons.md l.1136, "Keeps from the Flail: one ball on a 2.1 L chain"): the
+  // fusion's row sets no count of balls; it is the Flail's at its last rank, read by name (w_flail_balls),
+  // as the Rot time above. Held by tests/sim/weapons/comet_flail_balls.test.ts.
+  const balls = nums('w_flail_balls').at(-1)!;
+  swing(f, period, balls, radial(f, row(f, 'chain_L')), sized(f, row(f, 'comet_radius_L')), row(f, 'comet_damage'), (e, basis) => {
     addBurn(f, e, basis);
     addRot(f, e, rotS);
   });
