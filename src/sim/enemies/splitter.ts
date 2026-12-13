@@ -143,6 +143,14 @@ export function broodsCleared(state: State): void {
 }
 
 export const splitter: Hand = {
+  // O158 (Hand.anew): a child of a brood is a child of it after a take-up (it splits no more, l.343, and its
+  // brood stands in the count of the broods, l.340), with the tick it appeared; a body that is no child
+  // starts as one newly born.
+  anew(_state: State, _ctx: Ctx, e: Enemy, old: JsonObject): void {
+    const was = old['splitter'] as Play | undefined;
+    if (was !== undefined && was.child) e.ai['splitter'] = { child: true, brood: was.brood, bornAt: was.bornAt };
+  },
+
   // The body stays planted for the tell of its close strike or its shot (ENEMIES-behaviours.md l.36), and
   // for the strike. The Recovery takes the class's push.
   // PICK (the manager's BUILD-31, item 7 (f), names a regular's cone strike; the Shell Snap is a box whose

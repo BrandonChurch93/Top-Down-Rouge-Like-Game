@@ -1186,7 +1186,27 @@ function goal(state: State, e: Enemy, def: BodyDef): Vec {
   // inside flank_near_L the body heads for its side of the rider himself; outside it, for its side of the
   // lead point, to cut the riding line off.
   const to = dist(e.pos, rider.pos) <= planNumber('flank_near_L') ? rider.pos : leadPoint(state, e);
-  return { x: to.x - hy * off, y: to.y + hx * off };
+  const at = { x: to.x - hy * off, y: to.y + hx * off };
+  // RULED (the lead's pb129, Dec 13, 2026, 4:42 AM MT, on ENEMIES-bosses.md l.84, "Ours is a solid wall ...
+  // The boss cannot leave the ring either", l.85 and l.108, helpers enter through the wall, and
+  // ENEMIES-behaviours.md l.125): "A helper who stands beyond the wall of a locked ring is a foe the knight
+  // cannot come to"; the walk round the knight (wh21) stops no flanker short of his side point: the WALL does.
+  // PICK (a working pick of the lead's, pb129 (2), in the form of the pick at the birth of a child, below):
+  // "where the side point of l.125 lies beyond the wall of a locked ring, the flanker seeks it no further
+  // out than his own circle may stand inside the wall (the point brought straight toward the rings middle
+  // until his circle touches the wall from inside)". The wall is ringWall's (./hand.ts, as insideRing and
+  // ./clip.ts read it); none standing, nothing moves. A helper not yet inside comes in through the wall as
+  // built: the point he seeks lies inside it. MEASURED before the cure (tests/sim/enemies/
+  // flanker-ring-wall.test.ts; tests/sim/weapons/steel_pulse_loop.test.ts, the wall's own bed): with the
+  // knight pressed on the wall helper Pack Flankers stood beyond it. The stride's own hold: wallHeld, in
+  // pursue. To undo: return `at` here.
+  const ring = ringWall(state);
+  if (ring === null) return at;
+  const out = hypot(at.x - ring.x, at.y - ring.y);
+  const most = ring.r - e.radius;
+  if (!(out > most)) return at;
+  const share = most > 0 ? most / out : 0;
+  return { x: ring.x + (at.x - ring.x) * share, y: ring.y + (at.y - ring.y) * share };
 }
 
 function startTell(state: State, ctx: Ctx, e: Enemy, def: BodyDef, at: number, dx: number, dy: number): void {
@@ -1566,6 +1586,35 @@ function roundKnight(state: State, ctx: Ctx, e: Enemy, ai: Ai, to: Vec, straight
   return { x: lx * c - ly * s * turn, y: ly * c + lx * s * turn };
 }
 
+/** What the rounding may leave of a body's circle beyond a wall's line, in L: a bound of the arithmetic (as ./clip.ts has it), no number of the game. */
+const ROUNDING = 1e-9;
+
+/**
+ * Where a stride of a Pack Flanker's chase ends: as it was laid, or at the wall of a locked ring.
+ * RULED (the lead's pb131, Dec 13, 2026, 5:04 AM MT, his pb129 (2) carried to the stride): "the wall holds
+ * him from the first step on which he stands whole inside. In pursue, the stride of a Pack Flankers chase
+ * ends no further out than his circle may stand inside the wall, where he stood whole inside before it; the
+ * entry through the wall stays as built." MEASURED before it (tests/sim/enemies/flanker-ring-wall.test.ts,
+ * the clip of the goal alone laid): one stride of the walk round a knight pressed on the wall (roundKnight)
+ * ended beyond the wall.
+ * PICK (the ruling names no way of the hold): the stride's end is brought straight toward the ring's middle
+ * until his circle touches the wall from inside, as the goal is. To undo: the call in pursue.
+ * PICK (pb131 (2), "the hold stands him inside by the very measure your test reads"): he stood whole inside
+ * where his circle lay no more than the rounding beyond the wall's line; touching is inside (./hand.ts,
+ * insideRing). The bring may leave him a rounding beyond the line: he is held so on the next stride too.
+ * To undo: drop `+ ROUNDING`.
+ */
+function wallHeld(state: State, e: Enemy, was: Vec, to: Vec): Vec {
+  const ring = ringWall(state);
+  if (ring === null) return to;
+  const most = ring.r - e.radius;
+  if (hypot(was.x - ring.x, was.y - ring.y) > most + ROUNDING) return to;
+  const out = hypot(to.x - ring.x, to.y - ring.y);
+  if (!(out > most)) return to;
+  const share = most > 0 ? most / out : 0;
+  return { x: ring.x + (to.x - ring.x) * share, y: ring.y + (to.y - ring.y) * share };
+}
+
 /**
  * Pursuit at the body's gait: the motion of a body between its attacks.
  * A helper its boss stands still (O297; `Enemy.pausedUntil`, read through the contract's `pausedAt`;
@@ -1622,7 +1671,10 @@ function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
     const laid = moveRound(solids, was.x, was.y, e.radius, ux * stepLen, uy * stepLen);
     // The room of the crowd (./pack.ts): the stride as it was laid where it comes under no body's distance,
     // else turned along the body ahead, or not taken where the turn has no room.
-    const held = pack ? packStep(pack, was, laid, solids, ux === straight.x && uy === straight.y ? to : null, way) : laid;
+    const roomed = pack ? packStep(pack, was, laid, solids, ux === straight.x && uy === straight.y ? to : null, way) : laid;
+    // The wall of a locked ring holds the stride of a chase that heads past the knight (wallHeld, the
+    // lead's pb131). To undo: `roomed` for the call.
+    const held = !sent && to !== state.rider.pos ? wallHeld(state, e, was, roomed) : roomed;
     e.pos = held;
     e.vel = held === laid ? { x: ux * stepLen / dt, y: uy * stepLen / dt } : { x: (held.x - was.x) / dt, y: (held.y - was.y) / dt };
     if (sent && (e.pos.x !== sent.x || e.pos.y !== sent.y)) {
@@ -2571,6 +2623,20 @@ function packSide(state: State, role: string, request: SpawnRequest, id: number)
   return last === null ? own : -aiOf(last).side;
 }
 
+/**
+ * The machine of a body as it is born (enemies.spawn) and as a take-up from the store lays it anew
+ * (enemies.resumed): in no card, every cooldown over, with the way it faces, its side and its slot. One
+ * maker, so that the two never part; the keys stand in the order they stood in at the birth.
+ */
+function newAi(cds: number[], fx: number, fy: number, side: number, slot: number): Ai {
+  return {
+    st: 'move', until: 0, cds, card: 0, cut: 0, dx: 0, dy: 0,
+    fx, fy,
+    side,
+    slot, ox: 0, oy: 0, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0, gap: 0, gx: 0, gy: 0, left: [], round: 0, roundOf: -1,
+  };
+}
+
 export const enemies: EnemiesModule = {
   init(): void {
     // Nothing to set: the lists start empty and every body carries its own machine.
@@ -2727,6 +2793,76 @@ export const enemies: EnemiesModule = {
     if (state.hazards.some((h) => h.phase === 'spent')) state.hazards = state.hazards.filter((h) => h.phase !== 'spent');
   },
 
+  /**
+   * O158, the enemies' half of the row's clause 2 (the contract's Resumable.resumed, called by the loop's
+   * resumeRide alone, before the director's own door; game-plan/GAME-PLAN-exact-rules.md l.119, H1: "Do not
+   * attempt to save moving attack shots or tell progress for resuming combat"; l.125, H4: "Respawn them with
+   * their matching saved type and current health"; the row: "its id, kind and health kept; its strike in
+   * progress, a status on it and a knock on it are dropped (\"a respawn by H4\")"). WHERE a body stands
+   * after is the director's (src/sim/director/index.ts, resumed): this door moves none.
+   * THE HAZARDS: every hazard of the enemies goes, whoever of them laid it (a body's strike, a shot in
+   * flight, a pool, a brood's circle, a land rule's effect, an event's mark), and what stands in the field
+   * for one is let go with it by its rule's own word (LandRule.spent: a ridge's crest).
+   * PICK (H1 names "moving attack shots or tell progress" and no word for a thing that outlives its strike,
+   * a pool or a birth told): each is a thing of a strike and goes too; a child told and not yet born is not
+   * born. To undo: keep the hazards whose `own.stays` is true.
+   * PICK (no line says whether a hazard dropped at a take-up ended): it was cancelled, not ended, as at the
+   * field's clearing in a boss's warning (move, above): no shot is said to have missed, no land rule is told
+   * an end, no beat is sent. To undo: note the shots (shotsNoted) and say their ends before they go.
+   * THE BODIES, in the list's order: a part (contract 3A3) goes with the strike that planted it, by the
+   * module's own silent removal. PICK (H4 speaks of enemies; a part is "a thing an elite planted", no body
+   * of the field, and its card's state goes with the card): to undo, keep it and its holder's bag.
+   * Every other body of the module keeps what it IS (its id, body, role, class, form, sizes, health, touch
+   * class, coin, birth tick, parent and tier; the words a boss wrote on it are the boss's) and is given the
+   * bag of a body newly born (newAi), with the side and the slot it came with, the way it faces, and what it
+   * is by its birth: a child's parent, a Small Child's word, a summon's. Its hand copies what is its own
+   * (Hand.anew). The status bag, a knock in it, a slow and a stun go; it stands still, may be hit, touches
+   * nothing until its move says so, and its arrival's grace counts anew from when it is next seen.
+   * PICK (the row says "a status on it" is dropped; `Enemy.shown` is the weapons' word of the statuses a
+   * body shows, written from the bag this door empties): it is taken off with them, so that the state a
+   * take-up gives shows no status that is not there; the weapons write it again on their next step. To
+   * undo: leave the key.
+   * PICK (the row names a strike, a status and a knock; a body carries more that is neither: a stampede's
+   * kept heading, a ring's gap, a file's word, a rally's link, a land rule's note, a place of the land's
+   * count): each belongs to an arrival or a card that is not restored and goes with the old bag; the body
+   * goes on by its role alone. To undo: copy the word in the loop below.
+   * It gives out no number, draws from no stream, sends no event and pays nothing.
+   */
+  resumed(state: State, ctx: Ctx): void {
+    for (const h of state.hazards) if (h.owner === 'enemies' && h.phase !== 'spent') h.phase = 'spent';
+    rulesSpent(state, ctx, () => hostOf(state, ctx));
+    state.hazards = state.hazards.filter((h) => h.owner !== 'enemies');
+    for (const e of state.enemies.slice()) if (e.owner === 'enemies' && !e.gone && isPart(e)) enemies.remove(state, ctx, e.id, 'silent');
+    state.enemies = state.enemies.filter((e) => e.owner !== 'enemies' || !e.gone);
+    for (const e of state.enemies) {
+      if (e.owner !== 'enemies') continue;
+      const old = e.ai;
+      const was = aiOf(e);
+      const hand = handOf(e);
+      const ai = newAi(hand ? [0] : bodyDef(ctx.data, e.body, e.form).cards.map(() => 0), was.fx, was.fy, was.side, was.slot);
+      if (was.face !== undefined) ai.face = was.face;
+      if (was.parent !== undefined) ai.parent = was.parent;
+      if (was.small !== undefined) ai.small = was.small;
+      e.ai = ai as unknown as Enemy['ai'];
+      if (old['summon'] !== undefined) e.ai['summon'] = old['summon'];
+      e.vel = { x: 0, y: 0 };
+      e.slowMult = 1;
+      e.stunUntil = 0;
+      e.status = {};
+      e.contact = false;
+      e.targetable = true;
+      e.onScreenTick = -1;
+      delete e.pose;
+      delete e.facing;
+      delete e.act;
+      delete e.shown;
+      delete e.rallyUntil;
+      delete e.rallyRefreshedAt;
+      delete e.passesGates;
+      hand?.anew?.(state, ctx, e, old);
+    }
+  },
+
   // R97 (src/sim/contract/modules.ts, EnemiesModule.promisedBirths; BUILD-53, point 10 (b)): the births the
   // casts that stand have promised and not yet borne, one for each place told. It reads and moves nothing.
   promisedBirths: (state: State): number => promisedBirths(state, null),
@@ -2745,15 +2881,10 @@ export const enemies: EnemiesModule = {
     const toRider = { x: state.rider.pos.x - at.x, y: state.rider.pos.y - at.y };
     const len = hypot(toRider.x, toRider.y);
     const id = state.nextId.enemy;
-    const ai: Ai = {
-      st: 'move', until: 0, cds: def.cards.map(() => 0), card: 0, cut: 0, dx: 0, dy: 0,
-      fx: len > 0 ? toRider.x / len : 1, fy: len > 0 ? toRider.y / len : 0,
-      // Row O2253 (ENEMIES-behaviours.md l.125, "on the side assigned at spawn, alternating members by arrival
-      // order"; the lead's ruling en44 of Dec 10, 2026: "a packs sides alternate by the order of its own
-      // arrivals (l.125), not by the parity of the id"): packSide, above.
-      side: packSide(state, def.role, request, id),
-      slot: request.slot, ox: 0, oy: 0, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0, gap: 0, gx: 0, gy: 0, left: [], round: 0, roundOf: -1,
-    };
+    // Row O2253 (ENEMIES-behaviours.md l.125, "on the side assigned at spawn, alternating members by arrival
+    // order"; the lead's ruling en44 of Dec 10, 2026: "a packs sides alternate by the order of its own
+    // arrivals (l.125), not by the parity of the id"): packSide, above.
+    const ai = newAi(def.cards.map(() => 0), len > 0 ? toRider.x / len : 1, len > 0 ? toRider.y / len : 0, packSide(state, def.role, request, id), request.slot);
     const e = addEnemy(state, {
       body: request.body, role: def.role, hpClass: def.hpClass, form: request.form, owner: 'enemies',
       pos: { x: at.x, y: at.y }, prev: { x: at.x, y: at.y }, vel: { x: 0, y: 0 },

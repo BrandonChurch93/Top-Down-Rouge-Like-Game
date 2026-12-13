@@ -669,6 +669,22 @@
 // tests/sim/integration/shield-shove-ride.test.ts (O2718, the Shield Shove's cap). Each mark reported "Expect test
 // to fail" on that join; the four clauses are plain now.
 //
+// ADDED (Dec 11, 2026, the contract builder, on agent/contract-rides-b00cf over e508bb28, by the rule above, TO ADD
+// A SKIP): 2 places new, two `it.fails` of tests/sim/integration/crow-sweep-ride.test.ts, both a fault of the
+// Carrion Crow-Swarm's hand on the real loop against the contract's E15 of a body's act ("`until` the tick it
+// ends", src/sim/contract/types.ts, EnemyAct), mailed to the lead and to the enemies' builder; their row of
+// work/OWED.md is the keeper's to write, so `lifts` is UNKNOWN until it has a number. FAIL_TELL: a crow's tell
+// names the step its band goes live as its end and its strike begins on the band's launch, steps before
+// (src/sim/enemies/crow.ts, `think`, the tell's `k.until = band.liveAt`). FAIL_PAST: after its band's last step
+// a crow's recovery goes on naming that step as its end, a step already past (the same hand: no `until` is
+// written where the recovery begins). Whoever cures one takes its mark and its row out in the sha of the cure.
+// (Dec 11, 2026, 2:36 AM MT, the keeper's mail: their rows are O3046, FAIL_TELL, and O3047, FAIL_PAST, the
+// owner of both the enemies' builder; `lifts` is set to them.)
+// TAKEN OUT (Dec 11, 2026, the contract builder, by the rule above, TO LIFT ONE, on the join of
+// agent/contract-rides-b00cf with the enemies' builder's agent/enemies-sapper f47b09c7, the head that holds the
+// cure of both, b8134773, src/sim/enemies/crow.ts): those two marks and their two rows. The two clauses are
+// plain now (TELL_ENDS, NONE_PAST) and pass on that join.
+//
 // ADDED (Dec 11, 2026, floor reader 8, on agent/floor_reader_8-o3029 over main caf5e0f3, by the keeper's row
 // O3029 and the lead's bb64): 3 places new in tests/sim/boss/middle-boss-fall-no-hand.test.ts: two `it.fails`
 // (no hand opens on a tick of a middle boss's fall; a level earned in it opens its hand on the tick the fall
@@ -761,6 +777,8 @@
 // a pack's sides by the count of its own arrivals): the row of tests/sim/integration/flanker-sides-ride.test.ts
 // (l.125, "alternating members by arrival order"). Both marks reported "Expect test to fail" on that join; the
 // clause is plain now, its words the contract builder's.
+// (Dec 12, 2026, the contract builder, on the enemies' builder's yes of 5:48 PM MT: laid here word for word from
+// his 92312eb6, in the join of 2dbc0ff6 with main 02dfdff0, where his cure meets the mark and the row main held.)
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.

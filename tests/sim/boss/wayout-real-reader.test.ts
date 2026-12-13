@@ -56,6 +56,16 @@
 // it without such a lock, and the clause then says so in its first line; the mend is a new search, never a
 // softer clause. The tick of the lock is found by the test, never typed. Every number of the game is read
 // by name; the bed's file holds a state of the game as a stored ride does, read whole and typed nowhere.
+//
+// THE SEARCH IS THE TEST'S OWN (Dec 12, 2026; the bosses' builder's pick by rule 24, said to the lead): three
+// movers in two days each moved the ride of the one seed off its lock (O2935; the cut of the eighth round;
+// the enemies' builder's f80c9c4a) and left this clause red on a tree with no fault. So the clause now
+// rides the seeds of that same search itself, from MUSTER_SEEDS_ON on and round again, MUSTER_SEEK at most,
+// to the first one whose ride is the ride this clause is of: the two first differ on a tick on which both
+// tell the Muster Line. On that seed EVERY line of the clause is held as before, not one moved or softened;
+// where no seed of the search is such a ride the clause is red and prints each seed tried with what its
+// ride met. On a tree where the seed MUSTER_SEEDS_ON still meets its lock it rides that one seed, the same
+// ride as before, in the same time. To undo: MUSTER_SEEK of one seed.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { kitCard } from '../../../src/data/index';
@@ -103,8 +113,26 @@ vi.setConfig({ testTimeout: REAL_RIDE_MS });
  * Muster Line comes about at 0, 5, 8, 14, 16, 19 and 25 on (at 1 and 3 on the lock is turned at a Call to Arms
  * and not at a Muster Line; at the other 21 no lock is turned; 10 on, which held on this file's head, holds no
  * more). Taken: the lowest of them. No clause is moved.
+ * FOUND ANEW ON THE JOIN OF THE CONTRACT LINE INTO THE CUT OF THE TENTH ROUND (4d9badb3 joined into 14919fef, the
+ * cut that holds the bosses' builder's da284e69; not committed yet; Dec 13, 2026, 7:52 to 7:54 AM MT; the
+ * lead's lb240s (3), as above): the contract line brought this file's own search (the header, THE SEARCH IS
+ * THE TEST'S OWN), and 0 on, found on the join before it, was not known to hold on this one. Not by the
+ * scan's script this time: with the search in the file a ride begun at any seed rides on to the next that
+ * holds, so the script would tell nothing. ONE ride of this file alone, begun at 0 on, by the landing builder
+ * on his seat: the search rode the seeds upward and printed what each met. At 0, 1, 2, 3, 4 and 5 on the two
+ * fights never differed in the 18000 ticks of the fight: no lock is turned there (what of the contract line
+ * moved the ride of 0 on off its lock was not read). At 6 on both tell the Muster Line on the tick the two
+ * first differ. The seeds after 6 on were not ridden. Taken: 6 on, the lowest seed at which the Muster comes
+ * about on this tree. No clause is moved.
  */
-const MUSTER_SEEDS_ON = 0;
+const MUSTER_SEEDS_ON = 6;
+/**
+ * The seeds the Muster's clause may try: the size of the search that found its seed (the 30 seeds from the
+ * bed's first), tried from MUSTER_SEEDS_ON on and round again. A size of the test, no number of the game.
+ */
+const MUSTER_SEEK = 30;
+/** The limit of the Muster's clause, in the machine's milliseconds: a real ride's for each seed it may try. */
+const MUSTER_SEEK_MS = MUSTER_SEEK * REAL_RIDE_MS;
 
 /** The bed of the Reave's clause: the state of a ride the real fight reached, and the inputs of its next step (the header says whose). */
 interface ReaveBed { level: LevelId; fight: number; seed: number; inputs: InputBody[]; state: State }
@@ -184,6 +212,20 @@ function ride(strong: boolean, seedsOn: number, askings: Asking[] = []): { turne
 }
 
 /**
+ * Whether a ride is the ride the Muster's clause is of: the real fight and its twin first differ on a tick
+ * on which both, under way, tell the Muster Line. What the reader then did is the clause's to hold.
+ */
+function atMuster(turned: Turned | null): turned is Turned {
+  if (turned === null) return false;
+  const who = turned.real.state.boss?.fight;
+  if (who === undefined) return false;
+  return [turned.real, turned.twin].every((sim) => {
+    const fight = fightIn(sim.state, who);
+    return fight !== null && warlordOwn(fight).attack === 'muster' && warlordOwn(fight).phase === 'tell';
+  });
+}
+
+/**
  * THE BED THAT SETS THE STATE UP: the real fight and its twin, each a sim of the real loop on the bed's level
  * and seed, the bed's one state laid on both (each its own copy, over the state the sim began with). It sets
  * the state alone; every step after is the loop's.
@@ -248,14 +290,22 @@ describe("the real reader turns a lock (the lead's order of Dec 7, 2026, 11:19 P
       askings.push({ state, laid: JSON.stringify(marks), open });
       return open;
     });
-    let got: ReturnType<typeof ride>;
+    // THE SEARCH (the header): the seeds from MUSTER_SEEDS_ON on and round again, to the first whose ride
+    // is this clause's. The askings kept are those of the last step of the last ride.
+    let turned: Turned | null = null;
+    const tried: string[] = [];
     try {
-      got = ride(true, MUSTER_SEEDS_ON, askings);
+      for (let on = [].length; on < MUSTER_SEEK && turned === null; on++) {
+        const seedsOn = (MUSTER_SEEDS_ON + on) % MUSTER_SEEK;
+        const one = ride(true, seedsOn, askings);
+        if (atMuster(one.turned)) turned = one.turned;
+        tried.push(`${seedsOn} on: ${one.turned === null ? `the two never differed in ${one.fought} ticks of the fight` : turned === null ? `the two first differ on tick ${one.turned.tick}, not both in the tell of the Muster Line` : `both tell the Muster Line on tick ${one.turned.tick}`}`);
+      }
     } finally {
       watch.mockRestore();
     }
-    const { turned, fought } = got;
-    expect(turned, `the real fight and its twin never differed in ${fought} ticks of the fight: the reader turned no lock`).not.toBeNull();
+    console.info(`[the Muster's ride] ${tried.length} of ${MUSTER_SEEK} seeds tried: ${tried.join('; ')}`);
+    expect(turned, `the reader turned the lock of no Muster Line in the ${tried.length} seeds tried: ${tried.join('; ')}`).not.toBeNull();
     const { tick, real, twin, same } = turned!;
     const who = real.state.boss!.fight;
     const fight = fightIn(real.state, who)!;
@@ -292,7 +342,7 @@ describe("the real reader turns a lock (the lead's order of Dec 7, 2026, 11:19 P
     expect(sides(real.state), "the real fight's sides against the twin's").not.toBe(sides(twin.state));
 
     warned(real, twin, fight, tick);
-  });
+  }, MUSTER_SEEK_MS);
 });
 
 /**

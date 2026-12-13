@@ -337,6 +337,17 @@ function gateStep(state: State, ctx: Ctx, e: Enemy, play: Play, eligible: boolea
 }
 
 export const plunderer: Hand = {
+  // O158 (Hand.anew): the one kick of a runner is spent for good (l.488, the card's one use): a runner that
+  // has kicked has kicked after a take-up.
+  // PICK (exact-rules l.125, H4, keeps "the saved Runner live-time budget" of a boss's Runner and names no
+  // clock of this runner; it is put past the screen's edge again, "a respawn by H4"): the clock of its
+  // escape begins when it is next seen, as a runner's newly come, and its burst with it. To undo: copy
+  // `seenAt` from the old bag here.
+  anew(_state: State, _ctx: Ctx, e: Enemy, old: JsonObject): void {
+    const was = old['plunderer'] as Play | undefined;
+    if (was !== undefined && was.kicked) playOf(e).kicked = true;
+  },
+
   // O297 (Hand.walks): the flight from the rider and the way to a gate (l.488) are the body's walk between
   // its cards; a boss's pause and sending take them (no boss's list names a Plunderer today).
   walks: true,

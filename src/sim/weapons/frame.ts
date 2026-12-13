@@ -160,11 +160,26 @@ export function animScale(period: number, endS: number): number {
 }
 
 /**
+ * O158, clause 6 (resumed.ts; work/INTEGRATION.md, "O158, the row for the mapper": "every shape under way is
+ * dropped and its cooldown begins anew"): the key of a slot's own under which a take-up from the store
+ * writes its tick, beside a clock of `cycle`. `cycle` reads it at its next call and takes it off. No ride
+ * that takes no save up from the store ever holds it. A name, no number of the game.
+ */
+export const ANEW = 'anewFrom';
+
+/**
  * The cooldown, start to start. True on the tick an attack starts. `ready` false holds the cooldown full
  * (aim_hold_when_empty): the attack starts on the first tick it is true.
  * PICK (BALANCE-weapons.md l.75): a weapon's first attack starts on the first tick it is carried.
  */
 export function cycle(f: Fire, rowSeconds: number, ready = true, named: WeaponBeat | null = 'fire'): boolean {
+  // O158, clause 6 (resumed.ts): a take-up from the store wrote its tick under ANEW where a shape of this
+  // weapon was under way: the cooldown begins anew, the row's whole period from that tick. Read once.
+  const anew = f.own[ANEW];
+  if (typeof anew === 'number') {
+    delete f.own[ANEW];
+    f.own['nextAt'] = anew + f.ctx.ticks(periodS(f, rowSeconds));
+  }
   const next = typeof f.own['nextAt'] === 'number' ? f.own['nextAt'] : f.now;
   if (f.now < next || !ready) {
     f.own['nextAt'] = next;

@@ -1227,6 +1227,123 @@ grazes him once and is gone.
 ROOM ROUND (K1, 9:16 PM): on his YES of 9:19:02 PM four dead folders with no store were removed by their
 whole paths between two rides (/tmp/o-box/side2, /tmp/o-box/shadow, /tmp/o-box/aside, and dist in my clone):
 free disk 9,846 MB before, 10,420 MB after.
+## Dec 12, 2026, 8:43 PM MT: ROW O158, THE SEVENTH CLAUSE: THE KNIGHT AND THE FIELD AT A TAKE-UP FROM THE STORE: f7350f44 OVER THE CONTRACT'S 2a936579. NO STORED RIDE MOVES (STATED); MANIFEST NOT MOVED
+
+THE ROW: the keeper's PICK 1649 of 8:28 PM, first of three: "ROW O158, its seventh clause ...: the knight's
+status at a take-up from the store. A failing test first, ONE head, a second reader; say in your hand-in
+whether a stored ride moves". The clause, the lead's ct131 of 6:28 PM as the contract builder gave it at
+6:48 PM: "the knight keeps what H1 and H4 name (health, build, position, facing, XP, gold, remaining safety
+time, charges); a status on him is dropped at a take-up from the store. Your doors are `rider.resumed` and
+`field.resumed`, called first and second."
+
+THE HEAD: branch agent/rider-field-resumed (local; a new name at origin, asked in the close), over the
+contract builder's 2a936579c9e6b1841db1837f16546f7027b4df8e (agent/contract-resume-ride), which stands over
+main 02dfdff035c829feb1a1b9021385ca3a125d15e6:
+- 7ecf45831298c1f96dee9a91a538ffa427eeef10: RED, the two test files alone.
+- f7350f44c5ce0bdf2f5095fb2d8f7c05a634bcca: CURE, three paths of src/sim/rider and src/sim/field.
+- this entry, the commit over it.
+
+WHAT THE DOORS DO:
+- `rider.resumed` (src/sim/rider/resumed.ts, new, 52 lines; named in the module in index.ts, two lines and
+  the import) drops two keys: `rider.carry`, a carry that stands, and `rider.own.words`, what he remembers of
+  the hazards. Every other word of his is as saved.
+- `field.resumed` (src/sim/field/index.ts, at the head of the module) drops one key: `own.thawAt`, the time
+  of the Phial's thaw, with no `freezeEnded`. Every other word of the field is as saved.
+- Both write their own keys alone, draw from no stream, send no event, run no tick, ask no checkpoint.
+
+PICKS, four new, each marked in the code with the plan's file and line (game-plan/GAME-PLAN-exact-rules.md
+l.119, H1; l.125, H4; l.265):
+1. src/sim/rider/resumed.ts: WHAT A STATUS ON HIM IS. The ruling names none and the plan lays no status of a
+   name on the knight. My reading: what an attack laid on him that no line of H1 or H4 names. Of his keys
+   that is the carry (the tell progress of a strike of a fight H4 makes anew; kept, step 5 would put him out
+   at the old arch's place in the new fight, the "half-resumed strike" of l.265) and the memory of the
+   hazards (H1 saves no hazard; a fight made anew counts its casts from the start, so a new cast would meet
+   the memory of an old one under its number and land no hit: MEASURED by the witness W2 and clause 5).
+   He stays where the save holds him; the safety the carry raised is not taken back. To undo: one line each.
+2. src/sim/rider/resumed.ts: WHICH CLOCKS "remaining live safety time" NAMES. H1 names no timer. Kept as
+   they stand: safetyUntil, reviveSafetyUntil, contactUntil, own.graceUntil, own.startSafe; and with them
+   health, place, facing, way and speed, reviveLeft, own.riseTick, own.kinds, own.bumped, own.rode, own.cam.
+   The reading easiest to undo: nothing is written. A knight saved inside a ring of bodies with his grace
+   running keeps the grace's rest, no more.
+3. src/sim/field/index.ts: THE THAW IS DROPPED IN SILENCE. The row names no key of the field. The bodies are
+   laid anew with no Freeze on them (the row's clause 2), so the cue of SOUND.md P011, "the enemies move
+   again", would sound with nothing frozen. The same reading as at a level's clearing and a run's end.
+4. src/sim/field/index.ts: THE GROUND STANDS. H4 restores "XP and gold" and names nothing of the ground:
+   what lies there, the gems and coins that fly to him, the chests, the food's mark, the carriers, the
+   solids, the solids a ring cleared and the barriers are as saved. A BARRIER IS ITS RAISER'S: the field's
+   door lowers none; a raiser whose fight is made anew lowers its own through `field.lower` at its own
+   door, which runs after the field's. Said to the contract builder in the hand-in.
+NOT MINE, read and left: the steer and the facing told before the take-up (the app sends a steer of nought
+and a facing told anew at its take-up, src/app/core.ts, takeUp).
+STATED, not read whole: no status of the knight in the weapons' keys. The weapons' one bag of statuses
+(src/sim/weapons/frame.ts, StatusBag) is of bodies; a grep of the plan's exact rules finds no status of a
+name laid on the knight.
+
+THE TESTS, one clause a test, each at the data's own start of the view and at a view of 1 BY NAME
+(ZOOM_NONE), on the real loop (createSim, resumeRide, resumeSim) with the real rider and field and the
+contract's stubs; `resumeSim`, a return in one sitting, is the witness of each clause; no number typed:
+- tests/sim/rider/resumed.test.ts (300 lines, 22 tests): W1 the carry stands in one sitting and puts him
+  out; 1 the carry gone at once; 2 he is never put out at its place; 3 the safety it held stands to its
+  tick and a hit lands on that tick; 4 the memory gone whole; W2 in one sitting a piece under a spent
+  cast's number lands no hit; 5 after a take-up it lands; 6 his own keys alone, the save without the two to
+  the word; 7 a knight with no status as saved, to the word and the hash; 8 the start's safety kept and
+  ended at its own time; 9 the same save twice, one state, no event.
+- tests/sim/field/resumed.test.ts (146 lines, 12 tests): W the thaw sent once on its tick in one sitting;
+  1 the time gone at once; 2 no freezeEnded on any step after, the freeze's time twice over; 3 the field's
+  own key alone; 4 a field with no thaw as saved; 5 the same save twice, no event.
+
+MEASURED, Dec 12 MT, the main clone's 20 sparse lines (md5 2180a99b439ce84c0967a84b2d33970f), no settings
+row turned, each file alone and nothing beside it, niced, the flag GIT_NO_LAZY_FETCH set,
+node_modules/.bin/vitest run --fsModuleCache=false:
+- RED on 2a936579 with the two test files laid: rider/resumed 8:35:18 to 8:35:24 PM, exit 1, 14 failed, 8
+  passed (red: 1, 2, 3, 4, 5, 6, 9 at both views; green: W1, W2, 7, 8). field/resumed 8:35:40 to 8:35:52
+  PM, exit 1, 8 failed, 4 passed (red: 1, 2, 3, 5; green: W, 4). The whole tsc --noEmit -p ., 8:36:11 to
+  8:36:47 PM: exit 0.
+- GREEN on 7ecf4583 with the three files of the cure laid (md5 56b1ed21, eaf3ca6d, 239e548f; the same
+  bytes as committed in f7350f44): rider/resumed 8:38:19 to 8:38:25 PM, exit 0, 22 passed. field/resumed
+  8:38:32 to 8:38:37 PM, exit 0, 12 passed. The whole tsc, 8:38:43 to 8:39:06 PM: exit 0, no line.
+- THE NEIGHBOURS, each alone, exit 0, 8:39:22 to 8:41:22 PM: tests/sim/loop/resume-ride.test.ts 8 passed;
+  tests/sim/rider/carry.test.ts 30; tests/sim/rider/words.test.ts 21; tests/sim/field/contract3.test.ts 15;
+  tests/engine-math.test.ts 15; tests/tools/picks-unnamed.test.ts 24; tests/no-clock.test.ts 3;
+  tests/tools/import-rings.test.ts 16.
+- A RED THAT IS THE BASE'S OWN: tests/app/resume-from-store-field.test.ts, 8:39:59 to 8:40:09 PM, exit 1, 2
+  failed, 5 passed: "no hazard of an enemy stands after RESUME" and "no weapon's shape stands after
+  RESUME". The same file on the base's code (the two index.ts turned back to HEAD on disk by git restore,
+  hash equal to HEAD's blobs, then laid again from scratch, md5 equal), 8:40:28 to 8:40:38 PM: exit 1, the
+  same 2 failed, 5 passed, the same two lines. They are the clauses of the enemies and the weapons, not on
+  this head; and the app calls `resumeSim` on this head (src/app/core.ts, takeUp), so that file rides
+  neither door of mine.
+
+STORED RIDES: NONE MOVES, STATED, not replayed. A grep of src/ and tools/ for `resumeRide(`: the loop's own
+line alone; the doors are called by `resumeRide` alone (src/sim/loop/sim.ts l.523), and no ride of a store
+takes a save up. MANIFEST (src/data/MANIFEST.json): not moved; no path of src/data is in the head.
+
+NOT RUN: the whole list (npm test); tests/sim/rider and tests/sim/field whole; plan-values --check; picks
+--check (it will name these four with the ten before, none is in the lead's file); skips --check; the
+build; tools/replay.mjs; any ride of the bed. The whole run and the build need the prober's line; the lead's
+word of 8:26 PM leaves what is not run on a joined tree to the cut of its round.
+UNKNOWN: how the seven clauses read together on the one head the contract builder joins (the guard of the
+bed over the real registry is his); whether a lord's or a boss's door lowers its barriers (theirs).
+
+WHAT A PLAYER SEES: Save and leave inside a boss's arch, then Resume: the knight stands where he rode into
+the arch, safe for the rest of the arch's safety, and the fight begins again at its warning; he is not
+thrown out at the old arch's far end into a fight that is not there. A hit of the new fight's first strike
+lands as on a first meeting. Save and leave inside a Phial's freeze, then Resume: no thaw sound over a
+field of bodies that were never frozen. Nothing new on a ride that is never put down.
+
+AT THE JOIN: this entry and the top entries of agent/rider-lord-sideways (d6c0ecf8, on the list for the
+round after) both stand at the head of this file; where they meet, both stay, the newest first.
+
+THE KEEPER'S OTHER WORDS (PICK 1649):
+- ROW O3224 (the minus zero in state.rider.vel) IS BUILT AND IN MAIN: the red b2b0bb32, the cure
+  17e3cf94fd6993672728960cf82830fe19dbcde7 and the test's turn f006364ecedc6ef2f29346680227d174d8bfe925
+  (the entry of Dec 11, 8:39 PM, below). MEASURED now: git merge-base --is-ancestor of each against
+  02dfdff035c829feb1a1b9021385ca3a125d15e6, exit 0. No stored ride moved by it (measured Dec 11).
+- O3205, O3206, O3215: one head for the three, 55f7a3dea788b32e18095328008e97deff87c983
+  (agent/rider-camera-zoom-rows, tests alone, pushed Dec 12, 2:22 AM). MEASURED now: it is no ancestor of
+  02dfdff0 (exit 1).
+- NEXT: row O3361, its first half (a shot in flight, a pool and a chest at a knight's fall, on the real
+  loop; the queued hand is on d43375ee), tests alone, one head.
 ## Dec 12, 2026, 8:12 PM MT: A LORD'S DEATH IS SEEN ON THE SIDEWAYS WINDOWS TOO (row O3274 of the keeper's list): RED 5b463b20, CURE c480a905, agent/rider-lord-sideways. NOT A MOVER. AND THE KNOT OF THE NINTH AT food-held-ride, UNTIED
 
 ROW O3274 OF THE KEEPER'S LIST, the cure mine (the keeper's mail of 4:33 PM MT, his pick 823, the camera's

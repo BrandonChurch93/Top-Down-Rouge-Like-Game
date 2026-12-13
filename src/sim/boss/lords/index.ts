@@ -9,7 +9,7 @@ import type { BossModule } from '../../contract/index';
 import { boss } from '../index';
 import { ARCHON_LAND, archon } from './archon';
 import { BARON_LAND, baron } from './baron';
-import { isLordFight, lordCommitted, lordDamage, lordMove, lordRest, lordWarning, registerLord } from './frame';
+import { isLordFight, lordCommitted, lordDamage, lordMove, lordResumed, lordRest, lordWarning, registerLord } from './frame';
 import { MONARCH_LAND, monarch } from './monarch';
 import { PHARAOH_LAND, pharaoh } from './pharaoh';
 import { QUEEN_LAND, queen } from './queen';
@@ -70,9 +70,18 @@ export const lords: BossModule = {
     if (isLordFight(state.boss)) return lordCommitted(state, enemyId);
     return boss.committed?.(state, ctx, enemyId);
   },
+
   // Row O3029 (the lead's bb64 and bb66 of Dec 11, 2026): the loop asks whether a middle boss's death plays.
   // The word is the boss module's own; a lord is not touched by it (his kill clears the level, and it says false).
   falling(state, ctx) {
     return boss.falling?.(state, ctx) === true;
+  },
+
+  // O158 (modules.ts, Resumable.resumed; the loop's `resumeRide`): a take-up from the store. In a lord's fight
+  // the lords' frame makes the fight anew (frame.ts, lordResumed) and the built bosses' door is not called; in
+  // every other state the door is the built bosses' own, where their module holds it.
+  resumed(state, ctx) {
+    if (isLordFight(state.boss)) lordResumed(state, ctx);
+    else boss.resumed?.(state, ctx);
   },
 };

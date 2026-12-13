@@ -967,6 +967,29 @@ function heldChest(state: State, ctx: Ctx): number | undefined {
 }
 
 export const field: BuiltField = {
+  /**
+   * O158, THE SEVENTH CLAUSE, THE FIELD'S PART: a take-up from the store (the contract's door `resumed`,
+   * src/sim/contract/modules.ts, `Resumable`; the lead's ruling ct131 of Dec 12, 2026, 6:28 PM MT, as the
+   * contract builder gave it at 6:48 PM MT: "Your doors are `rider.resumed` and `field.resumed`, called
+   * first and second"). Called by the loop's `resumeRide` alone, after the rider's door and before every
+   * other; by the door's rules it writes the field's own keys alone, draws nothing, sends no event.
+   * PICK (work/INTEGRATION.md, "O158, the row for the mapper", clause 2: of every body "a status on it"
+   * is "dropped"; the row names no key of the field; game-plan/GAME-PLAN-exact-rules.md l.119, H1: no
+   * "tell progress" is saved "for resuming combat"): the field's one key of a status is the time of the
+   * Phial's thaw (`thawAt`), and it is dropped with no `freezeEnded`: the bodies are laid anew with no
+   * Freeze on them, so nothing is frozen and nothing "move[s] again" (SOUND.md, P011). The same reading
+   * as at a level's clearing and at a run's end (beginClear, settleRun). To undo: take the line out, and
+   * the cue sounds at its saved time.
+   * PICK (exact-rules l.125, H4, restores "XP and gold" and names nothing of the ground): every other
+   * word of the field stands as saved: what lies on the ground, the gems and coins that fly to him, the
+   * chests, the food's mark, the carriers, the solids, the solids a ring cleared, and the barriers (a
+   * barrier is its raiser's, and its raiser lowers it through `lower` at its own door, which runs after
+   * this one). To undo: lay the key anew here.
+   */
+  resumed(state) {
+    delete ownOf(state).thawAt;
+  },
+
   init(state, ctx) {
     const own: FieldOwn = {
       flyGems: [], flyCoins: [], foodNext: 1, propNext: 1, foodMarkUntil: -1, foodCarriers: [], propLoot: {},

@@ -325,8 +325,40 @@ export interface Recipe {
 // ---------------------------------------------------------------------------------------------------
 // The modules. "step N" names the row of STEPS in which the loop calls the function.
 
+/**
+ * O158: A RIDE TAKEN UP FROM THE STORE LAYS ITS FIELD ANEW (game-plan/GAME-PLAN-exact-rules.md l.125, H4;
+ * l.119, H1; l.225, J19; the lead's ruling of Dec 7, 2026, 3:22 AM MT, work/INTEGRATION.md "O158, the row for
+ * the mapper"; his order ct127 of Dec 12, 2026, 5:46 PM MT). One optional door, the same on every module of
+ * the registry: the interface of each module extends this one.
+ */
+export interface Resumable {
+  /**
+   * Called by `resumeRide` of the loop (src/sim/loop/sim.ts) and by no one else: once for a take-up from
+   * the store, after the loop has refused another data set and guarded an open decision anew, before the
+   * first step, in the order of MODULE_NAMES; a module without it is passed over. Not called by `resumeSim`
+   * (the tests, the bed, the tools, a return in one sitting), not by `createSim`, and not for a run that
+   * is over.
+   * WHAT A MODULE DOES HERE: it lays anew what H4 says is not restored as saved, in its own keys alone, and
+   * leaves every other word as it was saved. By the row: the enemies with the director move every body to
+   * the director's own spawn place at the screen's edge, body after body in id order, its id, kind and
+   * health kept, its strike, a status and a knock on it dropped, and a warned event begins its warning
+   * again whole; the boss makes the fight anew at its full warning, the boss at full health and the
+   * opening phase; the boss roles and the lords let their helpers, marks and calling cards go with the
+   * fight; the weapons drop every shape under way and a pool that lingers, a cooldown that was running
+   * standing as saved.
+   * THE RULES OF THE DOOR: it reads and writes the state it is given and nothing else. It may draw from the
+   * kept streams (`ctx.stream`), which stand where the save left them, so that one save gives one field:
+   * the same save taken up twice gives the same state. It may send events, which leave with the report of
+   * the first step. It runs no tick and asks no checkpoint. A later module finds the earlier ones already
+   * laid anew (the order of MODULE_NAMES) and asks them through their doors as on any tick.
+   * Optional: no stub; absent = the module lays nothing anew. No state field, no event and no hashed key by
+   * the word alone, and no stored ride moves by it: none takes a save up through `resumeRide`.
+   */
+  resumed?(state: State, ctx: Ctx): void;
+}
+
 /** S2, src/sim/rider/: steering to motion, facing, health, hurt, safety windows, armour, healing, death, the revive. */
-export interface RiderModule {
+export interface RiderModule extends Resumable {
   /** At tick 0, after makeState: the rider's start from the data and the start's ranks. */
   init(state: State, ctx: Ctx): void;
   /** Step 1: take a `steer` input. */
@@ -444,7 +476,7 @@ export interface RiderModule {
 }
 
 /** S9, src/sim/field/: the things on the ground, collection, gold credit, settlement, the results receipt. */
-export interface FieldModule {
+export interface FieldModule extends Resumable {
   init(state: State, ctx: Ctx): void;
   /** Step 3: a quarter mark of the wave clock was reached. */
   quarter(state: State, ctx: Ctx, quarter: number): void;
@@ -560,7 +592,7 @@ export interface FieldModule {
 }
 
 /** S3, src/sim/weapons/: timers, aim, hit shapes, hits, statuses, the stat order, evolved forms, fusions, mutation. */
-export interface WeaponsModule {
+export interface WeaponsModule extends Resumable {
   /** At tick 0: the starter weapon into the build, then rebuild. */
   init(state: State, ctx: Ctx): void;
   /** Step 7: the weapons fire and hit, through enemies.damage. */
@@ -597,9 +629,9 @@ export interface WeaponsModule {
    * pays no tick. It may be called from inside enemies.damage or boss.damage, so from inside the weapons'
    * own step while their tick loop runs; a body that is gone or unknown is passed by. It is the weapons'
    * because the Bleed and the Burn stand in their status bag, which no other module reads (as `freeze`).
-   * WHO CALLS IT: the lords' frame in its gate alone, today (src/sim/boss/lords/frame.ts, gate()), as
-   * `ctx.modules.weapons.endDots?.(state, ctx, body.id)`; a second caller is a new row. No state field, no
-   * event, no hashed key. Absent = nothing ends, as before.
+   * WHO CALLS IT: the lords' frame, twice (src/sim/boss/lords/frame.ts), as `ctx.modules.weapons.endDots?.(state, ctx, body.id)`: in its gate (gate()), and
+   * at the take-up of a lord's fight (lordResumed(); row O158; the lead's pr279 of Dec 13, 2026, 3:39 AM MT), where a lord started anew carries no status of the
+   * old fight. A second call changes nothing the first left. No other caller is opened by that word: a third is a new row. No state field, no event, no hashed key. Absent = nothing ends, as before.
    */
   endDots?(state: State, ctx: Ctx, enemyId: number): void;
   /**
@@ -673,7 +705,7 @@ export interface LandRuleEnd {
 }
 
 /** S4, src/sim/enemies/: the regular bodies, their elite forms, the named elite, attack cards, contact, removal. */
-export interface EnemiesModule {
+export interface EnemiesModule extends Resumable {
   init(state: State, ctx: Ctx): void;
   /** Step 6: pursuit, tells, strikes made into hazards, shots advanced. Moves the bodies it owns. */
   move(state: State, ctx: Ctx): void;
@@ -867,7 +899,7 @@ export interface EnemiesModule {
 }
 
 /** S5, src/sim/director/: the budget, the minute plan, caps, spawn places, elite slots, events. */
-export interface DirectorModule {
+export interface DirectorModule extends Resumable {
   init(state: State, ctx: Ctx): void;
   /** Step 4: ordinary arrivals, and the elite and event arrivals that are due. */
   spawn(state: State, ctx: Ctx): void;
@@ -878,7 +910,7 @@ export interface DirectorModule {
 }
 
 /** S6, src/sim/boss/: warning, field clearing, the ring, the bosses' loops, openings, helpers, payout, Clear. */
-export interface BossModule {
+export interface BossModule extends Resumable {
   init(state: State, ctx: Ctx): void;
   /** Step 6: the warning's count, the boss's loop, its hazards. */
   move(state: State, ctx: Ctx): void;
@@ -942,7 +974,7 @@ export interface BossModule {
 }
 
 /** S7, src/sim/cards/: XP, levels, the hand queue, building a hand, the four tools, fallbacks. */
-export interface CardsModule {
+export interface CardsModule extends Resumable {
   init(state: State, ctx: Ctx): void;
   /** Step 13 and the gate: open the oldest queued hand (draw it, store the draw, set the overlay). */
   openHand(state: State, ctx: Ctx): void;
@@ -959,14 +991,18 @@ export interface CardsModule {
   /**
    * Contract 3 (C1; exact-rules F4), for the field: called once in beginClear, right after it sets
    * run.phase 'settling' and before it settles a gem. The cards empty xp.handQueue in it and do nothing
-   * else. It stands in place of the chests' call cards.gainXp(state, ctx, 0, 'clear'). Optional until the
-   * cards fill it.
+   * else, so a second call changes nothing the first left. It stands in place of the chests' call
+   * cards.gainXp(state, ctx, 0, 'clear'). Optional until the cards fill it.
+   * A SECOND CALLER (row O3526; the lead's ct141 of Dec 12, 2026, 11:38 PM MT): the lords' frame, on the
+   * tick a lord's victory locks, the phase still 'live', so that no hand waits through a lord's death.
+   * What is earned between that tick and the clear queues again and falls at beginClear as before. No
+   * other caller is opened by that word.
    */
   atClear?(state: State, ctx: Ctx): void;
 }
 
 /** S8, src/sim/chests/: chest count, recipes, the choice, the rank preview, Collect, the unopened chest at Clear. */
-export interface ChestsModule {
+export interface ChestsModule extends Resumable {
   init(state: State, ctx: Ctx): void;
   /** Step 13 and the gate: open the oldest touched chest (draw it, store the draws, set the overlay). */
   open(state: State, ctx: Ctx, chestId: number): void;

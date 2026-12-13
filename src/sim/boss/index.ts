@@ -16,6 +16,7 @@ import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, Gait, GiantOf, Kit, LungeLane } from './kit';
 import type { Interlude } from './beat';
+import type { JsonObject } from '../contract/index';
 import { laneBox, laneKept, laneTold } from './lane';
 import type { Lane } from './lane';
 import { entryKeyBegins, footingOf, isPart, namedOrNull } from './role';
@@ -62,6 +63,12 @@ export type BossOwn = {
   /** The tick of the warning at which the field clears, and whether it has. */
   clearAt: Tick;
   cleared: boolean;
+  /**
+   * O158: what the fight's role kept of the fight a take-up from the store ended (role.ts, `resumed`), laid
+   * here where the fight is made anew, for its `begin` to read. Absent in every fight not taken up, and
+   * where the role kept nothing.
+   */
+  kept?: JsonObject;
   /** The side of the ring the boss enters by: 1 the right, -1 the left. */
   side: number;
   phase: BossPhase;
@@ -5304,6 +5311,168 @@ function sayFight(state: State, ctx: Ctx, fight: BossFight, hit: boolean, acts: 
 // The module
 
 /** The module's steps before their beats are said (`boss`, below, says them round each). */
+/** What a take-up from the store says of the fight it makes anew (takenUp): null where a level's fight is warned of for the first time. */
+type Again = { cleared: boolean; kept?: JsonObject };
+
+/**
+ * The warning of a level's fight is laid: the bag, state.boss at 'warning', the clock parked, the event.
+ * Called by the module's step `warning` for a fight that is due, which then withdraws the elites and asks
+ * its checkpoint, and by `takenUp` for a fight a take-up from the store makes anew, which does neither.
+ */
+function layWarning(state: State, ctx: Ctx, index: number, again: Again | null): void {
+  const level = ctx.data.level(state.meta.start.level);
+  const row = level.fights[index];
+  if (!row) return;
+  const role = roleOf(row.row);
+  const kind = role ? 'role' : kindOf(row.row);
+  if (kind === null) throw new Error(`The fight "${row.card}" of ${level.id} is no fight the boss module holds: it holds the Giant Swarmer, the Giant Pack Flanker, the Giant Charger, the Giant Heavy, the Breaker, the Skylord, the Warlord, the Runner and the Marksman`);
+  const kit = kitFor(state, ctx);
+  const tick = state.clock.tick;
+  // The waves stop and the clock parks at the first frame of the warning (ENEMIES-bosses.md l.57).
+  state.clock.held = 'warning';
+  // The ring's radius is the role's own where a role plays the fight (role.ts, Role.ringR).
+  const ringR = role ? role.ringR(ctx.data) : kit.ringR;
+  const spot = lockSpot(state, ctx, ringR, role);
+  const own: BossOwn = {
+    kind,
+    giant: kind === 'giant' ? giantOf(row.row) ?? '' : '',
+    // The clearing of the ordinary bodies, the shots and the marks is done at the plan's moment, 1.0 s into
+    // the warning (ENEMIES-bosses.md l.60 "At 1.0 s: the field clears", l.63); the elites do not wait for it
+    // (below).
+    // A fight taken up after its clearing: the moment lies behind it and is marked done (takenUp).
+    clearAt: again?.cleared ? tick : tick + ctx.ticks(kit.clearAtS),
+    cleared: again?.cleared === true,
+    // PICK (ENEMIES-bosses.md l.58, l.79 "on the side its edge marker showed"; the plan does not say which
+    // side the marker takes): the side the rider faces when the warning starts.
+    side: state.rider.facing,
+    phase: 'entry',
+    until: 0,
+    from: 0,
+    step: 0,
+    loop: 0,
+    attack: '',
+    aim: 0,
+    hazard: -1,
+    lane: 0,
+    toWall: false,
+    strong: row.row.strongerForm === true,
+    run: 0,
+    chain: [],
+    chainAt: 0,
+    chainOff: false,
+    endRing: -1,
+    gapMid: 0,
+    lee: null,
+    marks: [],
+    face: 0,
+    sign: '',
+    rose: false,
+    round: 0,
+    roundOf: -1,
+    roundTurned: false,
+    unheld: 0,
+    since: tick,
+    shown: '',
+    longer: 0,
+    under: null,
+    beats: beatsBegin(),
+    // It appears where the ring would lock now: there is nothing yet to glide from.
+    ringShown: { x: spot.x, y: spot.y },
+    ringShownOff: { x: spot.x - state.rider.pos.x, y: spot.y - state.rider.pos.y },
+    way: null,
+    ...(again?.kept !== undefined ? { kept: again.kept } : {}),
+  };
+  state.boss = {
+    fight: index,
+    last: row.last,
+    card: row.card,
+    enemyId: -1,
+    stage: 'warning',
+    warningUntil: tick + ctx.ticks(kit.warningS),
+    // Through the warning the rules' ring is where it would lock on this tick (l.78; addendum 007, rule 6);
+    // what is drawn faint is own.ringShown.
+    // The entry side stands on the ring from this tick (row O3030, the lead's bb65 of Dec 11, 2026; the
+    // contract's B6, BossRing.gate; SCREENS-run.md l.943, the "always-on entry-edge directional marker
+    // showing where the boss will ride in"; ENEMIES-bosses.md l.79): the angle from the ring's middle to the
+    // side picked above, as a sector's `dir`. It is written once: the ring moves with the knight through
+    // the warning and slides at its lock, and "if the ring slid, the marker moves with it" (l.79), the side
+    // staying the side. The body then enters by entryPlace, which begins at that same point of the wall.
+    ring: { x: spot.x, y: spot.y, r: ringR, locked: false, gate: atan2(0, own.side) },
+    open: false,
+    openUntil: 0,
+    own,
+    role: fightRole(row.row),
+    // The stronger form, said where the fight is made (the contract, BossFight.stronger: "Absent = the plain
+    // form; never false"; ENEMIES-bosses.md l.202, l.96): the level's row says it.
+    ...(own.strong ? { stronger: true as const } : {}),
+    pose: '',
+    ringShown: { x: own.ringShown.x, y: own.ringShown.y },
+    ringShownOff: { x: own.ringShownOff.x, y: own.ringShownOff.y },
+  };
+  // The stronger form is said once, here (ENEMIES-bosses.md l.96 "the word Dread in front"; events.ts,
+  // bossWarning: "`dread` is true for a warning with the Dread look"); a plain form carries no such key.
+  ctx.emit(own.strong
+    ? { type: 'bossWarning', fight: index, card: row.card, role: fightRole(row.row), dread: true }
+    : { type: 'bossWarning', fight: index, card: row.card, role: fightRole(row.row) });
+  // The elites withdraw on the warning's first tick (the manager's ruling of Dec 2, 2026, 11:57 PM MT, on
+  // ENEMIES-elites.md l.19 "The instant a boss or lord boss_warning_s 3.00 s warning begins ... every living
+  // elite halts ... and withdraws", ENEMIES-behaviours.md l.697 and the contract's word at
+  // DirectorModule.withdrawElites, "a warning starts"). The one call of the director's withdrawal is here,
+  // before the checkpoint: a run resumed from it holds no elite on the field.
+}
+
+/**
+ * O158, CLAUSE 3: A RIDE TAKEN UP FROM THE STORE MAKES ITS FIGHT ANEW (game-plan/GAME-PLAN-exact-rules.md
+ * l.125, H4: "If a boss or lord fight was in progress ... On resuming live play, replay its full warning and
+ * start the same boss at full health and the opening phase, not its recorded tell or old helper positions.
+ * Do not run field clearing or pay warning loot a second time. Preserve the saved Runner live-time budget
+ * ... A cleared boss does not restart. If the save is at a Revive decision, present it first"; the lead's
+ * order ct127 of Dec 12, 2026, 5:46 PM MT: "the fight is made anew at its full warning with the boss at
+ * full health and the opening phase, `fieldClearAt` behind it and the warnings loot marked paid; the Runners
+ * budget and an escaping Runner as H4 says; a Revive decision first"). The door is the contract's
+ * (modules.ts, Resumable.resumed), called by the loop's `resumeRide` alone. A lord's fight never comes
+ * here: the lords' module asks it first (lords/index.ts).
+ *  - No fight, or one whose boss is dead: nothing ("A cleared boss does not restart").
+ *  - A ROLE'S WORD FIRST, in the warning and in the fight, before anything fades (role.ts, `resumed`): what
+ *    it gives back is laid in the new bag under `kept` (the Runner's budget and its escape, the roles'
+ *    builder's; a role lowers the solids it raised there).
+ *  - A FIGHT UNDER WAY: what the boss made leaves the field as at a death, with no kill and no reward
+ *    (clearMade: its parts, its helpers, every mark and strike of the boss, a call's entry marks, a
+ *    Breaker's signature); its body fades with no kill; the tick the fight began is taken off the stats,
+ *    for it begins again (Stats: "the tick each boss's fight began and the tick it died, in fight order":
+ *    the two lists stay in step).
+ *  - THE WARNING ANEW, whole (layWarning): the same fight of the level, the bag new, the clock parked
+ *    'warning', the ring where it would lock now, the event `bossWarning`. The clearing as it was saved: a
+ *    fight whose field was cleared is laid with the moment behind it and done, so no field is cleared and
+ *    no loot paid a second time.
+ *  - PICK (H4 forbids a SECOND clearing; a save inside the warning, before its clearing, has had none): the
+ *    clearing of such a save is still owed and runs at its moment of the warning anew. To undo: `cleared:
+ *    true` below.
+ *  - PICK (the elites withdrew on the warning's first tick, before any save of the fight): the director is
+ *    not asked to withdraw them again. No checkpoint is asked (the door's rule).
+ *  - A REVIVE DECISION is the loop's to present first (resumeRide guards the open decision anew): the gate
+ *    stays shut, no tick of the warning runs until it is answered, and the warning then runs whole.
+ * The same save taken up twice gives the same state: nothing is read but the state and the kept streams.
+ */
+function takenUp(state: State, ctx: Ctx): void {
+  const fight = state.boss;
+  if (!fight || fight.stage === 'dead') return;
+  const cleared = bossOwn(fight).cleared;
+  const body = fight.stage === 'fight' ? enemyById(state, fight.enemyId) : undefined;
+  const stands = body && !body.gone ? body : null;
+  const kept = roleFor(state, ctx, fight)?.resumed?.(state, ctx, fight, stands);
+  if (fight.stage === 'fight') {
+    clearMade(state, ctx, fight, partsOf(state, fight));
+    if (stands) {
+      stands.targetable = false;
+      ctx.modules.enemies.remove(state, ctx, stands.id, 'faded');
+      departs(state, stands, false, null);
+    }
+    state.stats.bossStartTicks.pop();
+  }
+  layWarning(state, ctx, fight.fight, kept ? { cleared, kept } : { cleared });
+}
+
 const unsaid: BossModule = {
   init(state) {
     state.boss = null;
@@ -5313,103 +5482,7 @@ const unsaid: BossModule = {
     const index = state.due.bossWarning;
     if (index === null) return;
     state.due.bossWarning = null;
-    const level = ctx.data.level(state.meta.start.level);
-    const row = level.fights[index];
-    if (!row) return;
-    const role = roleOf(row.row);
-    const kind = role ? 'role' : kindOf(row.row);
-    if (kind === null) throw new Error(`The fight "${row.card}" of ${level.id} is no fight the boss module holds: it holds the Giant Swarmer, the Giant Pack Flanker, the Giant Charger, the Giant Heavy, the Breaker, the Skylord, the Warlord, the Runner and the Marksman`);
-    const kit = kitFor(state, ctx);
-    const tick = state.clock.tick;
-    // The waves stop and the clock parks at the first frame of the warning (ENEMIES-bosses.md l.57).
-    state.clock.held = 'warning';
-    // The ring's radius is the role's own where a role plays the fight (role.ts, Role.ringR).
-    const ringR = role ? role.ringR(ctx.data) : kit.ringR;
-    const spot = lockSpot(state, ctx, ringR, role);
-    const own: BossOwn = {
-      kind,
-      giant: kind === 'giant' ? giantOf(row.row) ?? '' : '',
-      // The clearing of the ordinary bodies, the shots and the marks is done at the plan's moment, 1.0 s into
-      // the warning (ENEMIES-bosses.md l.60 "At 1.0 s: the field clears", l.63); the elites do not wait for it
-      // (below).
-      clearAt: tick + ctx.ticks(kit.clearAtS),
-      cleared: false,
-      // PICK (ENEMIES-bosses.md l.58, l.79 "on the side its edge marker showed"; the plan does not say which
-      // side the marker takes): the side the rider faces when the warning starts.
-      side: state.rider.facing,
-      phase: 'entry',
-      until: 0,
-      from: 0,
-      step: 0,
-      loop: 0,
-      attack: '',
-      aim: 0,
-      hazard: -1,
-      lane: 0,
-      toWall: false,
-      strong: row.row.strongerForm === true,
-      run: 0,
-      chain: [],
-      chainAt: 0,
-      chainOff: false,
-      endRing: -1,
-      gapMid: 0,
-      lee: null,
-      marks: [],
-      face: 0,
-      sign: '',
-      rose: false,
-      round: 0,
-      roundOf: -1,
-      roundTurned: false,
-      unheld: 0,
-      since: tick,
-      shown: '',
-      longer: 0,
-      under: null,
-      beats: beatsBegin(),
-      // It appears where the ring would lock now: there is nothing yet to glide from.
-      ringShown: { x: spot.x, y: spot.y },
-      ringShownOff: { x: spot.x - state.rider.pos.x, y: spot.y - state.rider.pos.y },
-      way: null,
-    };
-    state.boss = {
-      fight: index,
-      last: row.last,
-      card: row.card,
-      enemyId: -1,
-      stage: 'warning',
-      warningUntil: tick + ctx.ticks(kit.warningS),
-      // Through the warning the rules' ring is where it would lock on this tick (l.78; addendum 007, rule 6);
-      // what is drawn faint is own.ringShown.
-      // The entry side stands on the ring from this tick (row O3030, the lead's bb65 of Dec 11, 2026; the
-      // contract's B6, BossRing.gate; SCREENS-run.md l.943, the "always-on entry-edge directional marker
-      // showing where the boss will ride in"; ENEMIES-bosses.md l.79): the angle from the ring's middle to the
-      // side picked above, as a sector's `dir`. It is written once: the ring moves with the knight through
-      // the warning and slides at its lock, and "if the ring slid, the marker moves with it" (l.79), the side
-      // staying the side. The body then enters by entryPlace, which begins at that same point of the wall.
-      ring: { x: spot.x, y: spot.y, r: ringR, locked: false, gate: atan2(0, own.side) },
-      open: false,
-      openUntil: 0,
-      own,
-      role: fightRole(row.row),
-      // The stronger form, said where the fight is made (the contract, BossFight.stronger: "Absent = the plain
-      // form; never false"; ENEMIES-bosses.md l.202, l.96): the level's row says it.
-      ...(own.strong ? { stronger: true as const } : {}),
-      pose: '',
-      ringShown: { x: own.ringShown.x, y: own.ringShown.y },
-      ringShownOff: { x: own.ringShownOff.x, y: own.ringShownOff.y },
-    };
-    // The stronger form is said once, here (ENEMIES-bosses.md l.96 "the word Dread in front"; events.ts,
-    // bossWarning: "`dread` is true for a warning with the Dread look"); a plain form carries no such key.
-    ctx.emit(own.strong
-      ? { type: 'bossWarning', fight: index, card: row.card, role: fightRole(row.row), dread: true }
-      : { type: 'bossWarning', fight: index, card: row.card, role: fightRole(row.row) });
-    // The elites withdraw on the warning's first tick (the manager's ruling of Dec 2, 2026, 11:57 PM MT, on
-    // ENEMIES-elites.md l.19 "The instant a boss or lord boss_warning_s 3.00 s warning begins ... every living
-    // elite halts ... and withdraws", ENEMIES-behaviours.md l.697 and the contract's word at
-    // DirectorModule.withdrawElites, "a warning starts"). The one call of the director's withdrawal is here,
-    // before the checkpoint: a run resumed from it holds no elite on the field.
+    layWarning(state, ctx, index, null);
     ctx.modules.director.withdrawElites(state, ctx);
     ctx.checkpoint('bossWarning');
   },
@@ -5583,6 +5656,9 @@ const unsaid: BossModule = {
  */
 export const boss: BossModule = {
   ...unsaid,
+
+  // O158: a ride taken up from the store makes its fight anew (takenUp). Called by the loop's resumeRide alone.
+  resumed: takenUp,
 
   // The loop asks it ahead of a chest and of a hand (row O3029): it reads the state and writes nothing.
   falling,

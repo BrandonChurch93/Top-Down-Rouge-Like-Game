@@ -164,6 +164,20 @@ function lockSweep(state: State, ctx: Ctx, host: Host, lane: Lane, sweep: number
 }
 
 export const crowSweep: Hand = {
+  // O158 (Hand.anew): a body of a sweep that was under way at a take-up flies no second sweep.
+  // PICK (the row's "a warned event of the director begins its warning again whole" speaks of the events the
+  // director marks; a sweep is its flock's own, formed at an edge with one heading, and the take-up puts each
+  // body on a place of its own, so the flock that would fly it is no more; ENEMIES-behaviours.md l.118 gives
+  // the flock its end, "after crossing, harmless ... disperses"): the body's crossing is over. It rests its
+  // card's Recovery where the take-up puts it, harmless, and leaves as every crow does (Host.escape: no kill,
+  // no reward); the next sweep comes at its own time. To undo: leave the bag new, and the bodies of one
+  // birth tick form a flock again on their first tick, each from the place it was put.
+  anew(state: State, ctx: Ctx, e: Enemy): void {
+    const play = playOf(e);
+    play.sweep = e.spawnTick;
+    play.rest = state.clock.tick + ctx.ticks(num(SWEEP, 'recovery_s'));
+  },
+
   // "No knockback during crossing, ordinary push if hit before launch" (l.118; O347; l.28, "Ignore external
   // push during authored strike travel"): from its launch until the band has reached the far edge no push
   // moves a body; the tell before the launch keeps the class's push. The frame asks a hand of a body in its
