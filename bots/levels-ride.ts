@@ -15,7 +15,7 @@
 // the measurement page's (kit/05 l.136).
 import { hypot } from '../src/core/math';
 import { views } from '../src/data/index';
-import { CAP_ROW_NAMES, levelId, parseLevelId } from '../src/sim/contract/index';
+import { CAP_ROW_NAMES, levelId, parseLevelId, ticksAtRate } from '../src/sim/contract/index';
 import type { CapRowName, DataId, EndRoute, LevelFight, LevelId, RunStart, SimData, SimEvent, State, ViewSize } from '../src/sim/contract/index';
 import { barViewOf, owedRule } from './bar-view';
 import type { BarKind, BarRule } from './bar-view';
@@ -419,7 +419,7 @@ export interface LevelRide {
  * `printLevels`; no ride, end or other count moves by it.
  */
 export const STAND_WITHIN_L = 0.5;
-/** The seconds of a long stay: the record's "600 ticks", said in seconds of the rules' clock (data.stepHz turns it to ticks). */
+/** The seconds of a long stay: the record's "600 ticks", said in seconds of the rules' clock (`ticksAtRate` turns it to whole ticks at data.stepHz). */
 export const STAND_LONG_S = 10;
 
 export interface Stand {
@@ -699,7 +699,8 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
     const stood: Stand = { longest: 0, long: 0, locked: 0 };
     ride.stand = stood;
     const standing = standWatch();
-    const longTicks = STAND_LONG_S * data.stepHz;
+    // Whole ticks by the rules' own rounding (LR86): a stay becomes long at one tick, whatever the step rate.
+    const longTicks = ticksAtRate(STAND_LONG_S, data.stepHz);
     // The ride's own counts are taken as the events pass, so that a ride that throws keeps what it had.
     const counted: SimLike = {
       get state() {
@@ -1228,7 +1229,7 @@ export function printLevels(input: LevelsTableInput): string {
   // Row O1042: the stays at one place inside a locked ring (the PICK at `Stand`).
   out.push('', STAND_HEAD, '');
   out.push(
-    `A stay is a run of ticks of the world, a ring locked, in which the rider keeps within ${show(STAND_WITHIN_L)} L of the place the run began at; a long stay is one of ${show(STAND_LONG_S)} s (${show(STAND_LONG_S * data.stepHz)} ticks) or more. ` +
+    `A stay is a run of ticks of the world, a ring locked, in which the rider keeps within ${show(STAND_WITHIN_L)} L of the place the run began at; a long stay is one of ${show(STAND_LONG_S)} s (${show(ticksAtRate(STAND_LONG_S, data.stepHz))} ticks) or more. ` +
     'It is a count of how this rider rides and judges no level: a rider who stands inside a ring is a fault of the rider (bots/policy.ts), which tests/bots/round.test.ts holds against. A ride that throws counts to its throw; a ride written before this count is not counted.',
     '',
   );
