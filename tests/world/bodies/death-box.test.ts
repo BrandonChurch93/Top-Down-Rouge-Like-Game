@@ -56,6 +56,8 @@ describe('deathBoxL: a dying body\'s own picture on the tick of its death', () =
     expect(deathBoxL(b.id, 'no_such_form', every)).toBeNull();
     expect(deathBoxL(b.id, b.forms[0]!, () => null)).toBeNull();
     expect(deathBoxL(b.id, b.forms[0]!, undefined)).not.toBeUndefined();
+    // the default is the register's own book: it holds no frame while no pack is entered, and the answer is null, not a box of nothing
+    expect(deathBoxL(b.id, b.forms[0]!, undefined)).toBeNull();
     expect(BIG.length).toBeGreaterThan(0);
     for (const big of BIG) expect(deathBoxL(big.look, big.form, every), `${big.look} ${big.form}`).toBeNull();
   });
