@@ -182,6 +182,22 @@ describe('the three parts of the keys', () => {
       expect(r.muzzleOffsetL).toBeLessThanOrEqual(2 / frostPieces.pxPerL);
     }
   });
+  it('ROW O1147 (the lead\'s fx195a, Dec 13, 2026, 3:05 PM MT: the faults of the breath whose cure is a script over the kept picture), MEASURED by assets-src/fx-frost/measure.py on the keys as written, at all three stages, right and left: THE NEAR PART IS NOT BARE, the whole key\'s paint on the cone\'s middle begins within NEAR of the rider\'s body\'s round (where the muzzle the scene names does not stand over the cone\'s upper side there is no fall, so what is seen begins where this key begins); THE SIDES ARE NOT RULED, between half and 0.85 of the length each side\'s strong paint wanders in and out by at least WANDER, taken across in L', () => {
+    // The test's own two bars. NEAR: a tenth of an L past the round (the keys of before began 0.6 to 0.75 L from the knight, the round
+    // being rider_body_radius_L). WANDER: 0.08 L across (the sides of the keys of before, cut along a ruled line, wandered by 0.02 to 0.04 L,
+    // which is the picture's own light and dark at that line).
+    const NEAR = 0.1, WANDER = 0.08;
+    const rows = frostMeasured.rows as unknown as { deg: number; side: string; beginsOnTheMiddleL?: number; sideWanderL?: number[] }[];
+    expect(rows.length).toBe(2 * frostStagesOfTheData().length);
+    // every bar is read at every row and what fails is said together, so one run shows each bar's figure
+    const faults: string[] = [];
+    for (const r of rows) {
+      if (!(r.beginsOnTheMiddleL! <= settingNumber('rider_body_radius_L') + NEAR)) faults.push(`${r.deg} ${r.side}: the key begins ${r.beginsOnTheMiddleL} L out on the cone's middle`);
+      if (r.sideWanderL?.length !== 2) faults.push(`${r.deg} ${r.side}: no wander of the two sides is measured`);
+      for (const w of r.sideWanderL ?? []) if (!(w >= WANDER)) faults.push(`${r.deg} ${r.side}: a side wanders ${w} L across`);
+    }
+    expect(faults).toEqual([]);
+  });
   it('the rot: the widest key\'s width stands for the splash of the largest body the data names (twice its radius, ROT_KEYS.wide times), each key is low and anchored on the middle of its widest row, and the stain is as wide as the rider\'s body\'s round', () => {
     const SIZED_BY = rotPart.size.setting as Parameters<typeof settingNumber>[0];
     const radii = Object.entries(settings as Record<string, { value: unknown }>).filter(([k]) => /^enemy_[a-z]+_body_radius_L$/.test(k)).map(([, v]) => v.value as number);
@@ -686,6 +702,29 @@ describe('the frost line\'s breath, from its keys', () => {
       far = whole;
     }
     expect(0 < FROST.outBy && FROST.outBy <= FROST.tailFrom && FROST.tailFrom < 1).toBe(true);
+  });
+  it('ROW O1147, NO POP (the lead\'s fx195a, Dec 13, 2026, 3:05 PM MT): on an item of the scene\'s kept time the breath comes and goes by steps. What is SEEN of the cone on a tick is the opacity of its pictures as one, each weighed by the share of the whole key\'s paint its own key holds, as a share of FROST.most. From nothing to its first picture, from each listed tick to the next and from its last picture to nothing it changes by at most STEP; its last picture is at most LAST; and on one tick at least it is whole, at the most', () => {
+    // The test's own two bars: no step over half the most; the last picture a quarter of the most or less.
+    const STEP = 0.5, LAST = 0.25;
+    // the scene's kept time, as the R94 clause below lays it: listed from the rules' tick to six ticks after it (src/scenes/level/kinds.ts, SHAPE_KEPT_S, at the rules' pace)
+    const FROM = 300, UNTIL = 306;
+    const painted = frostPieces.pieces as unknown as Record<string, { painted: number }>;
+    const line = mutationLines(book).find((l) => l.look === MUTATION_FROST)!.painter;
+    // every bar is read at every stage and what fails is said together, so one run shows each bar's figure
+    const faults: string[] = [];
+    for (const s of stages) {
+      const kept = cone(s, 1, { stateSince: FROM, until: FROM, endAt: FROM, keptUntil: UNTIL });
+      const share = (p: Laid): number => painted[`${kind(p)}-${s.deg}`]!.painted / painted[`breath-${s.deg}`]!.painted;
+      const seenAt = (now: number): number => ofCone(run(line, kept, now)).reduce((a, p) => a + (1 - a) * p.alpha * share(p), 0) / FROST.most;
+      const seen = Array.from({ length: UNTIL - FROM + 1 }, (_, i) => seenAt(FROM + i));
+      expect(seenAt(UNTIL + 1)).toBe(0);
+      const steps = [0, ...seen, 0];
+      for (let i = 1; i < steps.length; i++) if (!(Math.abs(steps[i]! - steps[i - 1]!) <= STEP)) faults.push(`stage ${s.deg}, tick ${FROM + i - 1}: a step from ${steps[i - 1]!.toFixed(3)} to ${steps[i]!.toFixed(3)}`);
+      const last = seen[seen.length - 1]!;
+      if (!(last > 0 && last <= LAST)) faults.push(`stage ${s.deg}: the last picture is ${last.toFixed(3)}`);
+      expect(Math.max(...seen), `stage ${s.deg}: whole on one tick at least`).toBeCloseTo(1, 9);
+    }
+    expect(faults).toEqual([]);
   });
   it('obeys the slider, and never over the most', () => {
     const s = stages[0]!;
