@@ -1,5 +1,33 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 12, 7:03 PM MT: the record of the half hour (the keeper); the lead's kp89 to kp92 taken, picks 1587 to 1600 dealt, rev 315 still not out
+
+All times by the clock, read. Main is 02dfdff035c829feb1a1b9021385ca3a125d15e6 (the eighth round; not read anew at GitHub by me in this half hour).
+
+THE LEAD'S WORDS OF THE HALF HOUR (each saved whole on my seat, STATED from his mails):
+- kp89 (6:44 PM): his rulings on my ONE LIST (a file of his, 88 rows named) and his list of the round after the ninth; every pick I laid is YES unless named there; the 14 namings of its second part are mine; the reads O636, O1457, O2159, O2048, O2152 and O732's check are mine to deal.
+- kp90 (6:48 PM): O3360 ruled as picked (the upright phone alone; the second screens' helper builds it); O1224 narrowed; O2159 closes on his word; his point (3), a Burn or a Bleed on a lord ends at his phase break.
+- kp91 (6:53 PM): his point (3) STRUCK on my line of 6:52 PM: closed row O1211 holds it since Dec 4. No new row, no cure, one ride; only a red makes a row.
+- kp92 (7:01 PM): his word on my list of seven of 6:59 PM (below).
+
+MY PICKS, each with its reason (rule 24):
+- PICK (kp90 (3), CLOSED IF): I read the ledger before laying a row and found O1211 (the lords' builder's gate calls the weapons' endDots; landed with trial t41 on Dec 4). MEASURED by me: the four test files are names of the tree of 02dfdff0 (ls-tree under the flag). MEASURED by floor reader 10, each file alone on that tree, 6:53 to 6:54 PM, exit 0: tests/sim/boss/lords/gate-dots.test.ts 12 of 12, union-gate-dots.test.ts 32 of 32, tests/sim/contract/weapons-end-dots.test.ts 3 of 3, tests/sim/weapons/gate_dots.test.ts 10 of 10. No row.
+- PICK (O2159): the lead closed it on his word; addendum 051 l.39 says rule 6 is held by no test. The weapons' builder reads that no test holds each weapon and takes the holding test; he counts seven files with no tell where the lead said six. My pick, the lead's YES in kp92: the test reads its list from the source and holds all seven, is ridden on his own tree and once more over 02dfdff0 by a reader.
+- PICK (O3441): the second seat is measured by floor reader 2 (the built page of 02dfdff0, drawn by software, the seat 94 to 99 percent busy): the upright phone paused itself three times before the first hand, the computer not once before it; the phone's first hand filled over 25.5 s and one tap was taken 14 to 15 s late (his own correction: not refused). By kp88 it lies beside O3119. Both rows keep the bound: drawn by software, a real phone NOT MEASURED; no cure ordered (the lead's YES).
+- PICK (the cards' builder's three cures main lacks): O3038 and O3201 stay out of his ONE head, each comes as its own head (the lead's YES, kp92 5).
+- PICK (pr197, the prober's standing leaves): my record and list pushes go on as before by the lead's wave rule; one low line to the prober still owed.
+- PICKS 1587 to 1600, DEALT (three rows or lots a seat, kp80): 1587 floor reader 7 (LOTS AKN, AKO, AKS); 1588 floor reader 4 (AKP, AKQ, AKR); 1589 floor reader 10 (rides for O636, O2181); 1590 floor reader 3 (O732's check, O1457's look); 1591 the ONE-head word to the data's builder, the core math's builder, the scene builder, the second screens' helper; 1592 the cards' builder; 1593 the weapons' builder (the test of rule 6); 1594 the second screens' helper (O3360); 1595 floor reader 8 (AKT, AKU, AKV); 1596 floor reader 10 (the four gate files, the nine of O2396, the draft for O82); 1597 floor reader 6 (ALC, ALD, ALE); 1598 floor reader 5 (AKW the close sheet of rev 316, AKX the 14 namings, AKY); 1599 the sample mapper (AKZ, ALA, ALB); 1600 the cards' builder. Next pick 1601, next lot ALF.
+
+IN, FOR REV 316 (all STATED by their senders unless marked; every mail saved whole and laid in my ledger):
+- RIDES on 02dfdff0 by floor reader 10, each file alone, exit 0 (MEASURED by him): tests/world/effects/heal-reads.test.ts 7 of 7 (O636), tests/sim/cards/xp-parts.test.ts 6 of 6 (O2181), four files of lot AIY (O588, O1720, O1749, O1751), the four gate files, nine files tests/sim/boss/*-la2*.test.ts for O2396 (145 cases; the row stays on its own word).
+- LOTS: AKE, AKF, AKG (floor reader 6); AKJ, AKK, AKL and an addendum (floor reader 5); AKN, AKO (floor reader 7); AKP, AKQ (floor reader 4); AJY, AJZ (six new rows proposed, not seven), AKT (floor reader 8); AJG (the sample mapper); AIR (the riders' builder); AIU (the knight's painter); AKD's first run (floor reader 2).
+- HEADS named by their owners by full sha, none under 02dfdff0 by their word: the elites' ef42a90536a68bca1b5e16b55cabba6c996273e1 (O2998); the bosses' d716fa5baa288a9ae347f7e250f345abbdf93955 (O1137); the weapons' helper's 5d6f1ddc4a4e13479001eaf579a0ecd8b250cb15 (tests alone); the bodies' 0212bc0cd185efd55995f40e2b1ebe33934d78fb; the scene builder's eb9361d6890ad9acfdb37f2f7bdfe8860d888e17 (O2878); the core math's 36de009f85335f2775881ec784eb1ee06e10cac2; the contract's 2a936579c9e6b1841db1837f16546f7027b4df8e (O158's door); the riders' b2fc7aecb9246940dc6e3709cbfe92385604130b. The data's builder stops on O3345, O3344, O3379: each moves the MANIFEST (the lead's G6).
+- RULED by the lead beside: O1730 a fault, the scene builder's, a failing test first (fr5aex9); O2086 closes on floor reader 3's ride, one new row mine to number (fr4t8); O440, O2677 close with the mark struck, O2656 closes its order (sm99).
+
+MEASURED BY ME in this half hour (my list clone, under the flag): ancestors of 02dfdff0, exit 0: 0070bab7e29c30e711c95c570627d8b96dfd5651, 90fc6fdcd39d49ad753185f17c839358e7d32480, cd99542b6bff3f6fea3bb6649084c8e69ef8e64f, 349d9fd182179c71c23e4ab52e2b9b5ef8013bfe. Three blobs fetched by id under the flag (addendum 051, addendum 052, the weapons' report). Free disk 9,696 MB at 6:59 PM.
+
+NOT DONE: rev 315 of the list is not built and not handed in (its store closed 4:59 PM); it is the next thing. Rev 316 after it. NOT RUN by me: any test, the type check, the build. No whole run.
+
 ## Dec 12, 6:41 PM MT: the record of the half hour (the keeper); the two lists the lead asked are sent, O3441 reserved and ruled, picks 1570 to 1586 dealt
 
 All times by the clock, read. Main is 02dfdff035c829feb1a1b9021385ca3a125d15e6 (the eighth round; not read anew at GitHub by me in this half hour, such a call being named to the prober first).
