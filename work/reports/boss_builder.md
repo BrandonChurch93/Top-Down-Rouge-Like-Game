@@ -1,5 +1,90 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 212: NO MOVER BY ITSELF (A TEST'S HEAD TEXT AND THIS RECORD; NO LINE OF THE RULES, NO LINE OF A TEST'S CODE). ROW O3177: THE 26 SKIPPED OF tests/sim/boss/six-rides.test.ts WAIT ON ONE WORD OF THE ASKER, AND ON NOBODY; RIDDEN ANEW, 35 OF 35
+
+WRITTEN 1:43 AM MT, Dec 13, 2026 (clock read 1:42:32 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
+bff66f78dc75e938d112468810cc638b4f02898e (J 211, at origin). NOT over 48c727d8190b75617725200e34f229c76987478a.
+
+### The keeper's ask (12:31 AM, (3))
+
+"tests/sim/boss/six-rides.test.ts rode 9 passed and 26 SKIPPED of 35 on that tree (fr3): for the 26, what each
+waits on, by its own line; one you can lift is lifted."
+
+### What each of the 26 waits on, by its line (READ on this commit's file)
+
+- ALL 26 stand under ONE place: l.450, `describe.skipIf(!ASKED)`, "MEASURE: addendum 007, rule 9, the six rides
+  with rule 1 alone and with rules 1 and 2". ASKED is the asker's word SIX_RIDES=1 (l.120 of the file).
+- 24 of them are made by l.456, `it(`${set.name}, ${rules}: seed ${seed}, ${way}`)`: two sets (the six rides;
+  six more where rule 2 slides the giant's ring) by two states of the rules by two seeds by three riders. Each
+  is one whole ride of the first level on the real loop.
+- 2 of them are made by l.467, `it(`${set.name}: the two lines of rule 9, one a state of the rules`)`: one a
+  set; it reads the twelve rides of its set and prints the two lines.
+- THEY WAIT ON NO ROW, NO SEAT AND NO KEY OF THE DATA. They wait on the word alone, by the lead's yes of Dec 9,
+  2026, 1:08 PM MT ("a measure, no line of the rules, no stored ride") and the kept list's own row
+  (tests/tools/skips.list.ts: "lifts: 'none: a measure and no rule; it rides only when asked, by SIX_RIDES=1'").
+- The other place of the file, l.440 (the scout, SIX_RIDES_SCOUT=n), makes no test without its word: none of
+  the 35.
+
+### LIFTED: NONE INTO EVERY `npm test`. RIDDEN ANEW INSTEAD, WHOLE. MY PICK, with its undo.
+
+MEASURED on bff66f78dc75e938d112468810cc638b4f02898e's tree (six-1; this file alone, SIX_RIDES=1, niced,
+--fsModuleCache=false): exit 0, 35 passed of 35, 904.82 s, lowest free disk 2,265 MB. So each of the 26 is
+green when it is asked.
+WHY NONE IS LIFTED: a ride of the measure took from 24 s to 83 s (the 24: 905 s together); the cheapest one in
+every `npm test` is half a minute of every seat's whole list for ever, and it would hold only what the ride of
+every `npm test` in this file already holds to the giant's lock (the seam asked, the ring round the knight,
+rule 2's own spot elsewhere). The lines of rule 9 are readings, "whichever way they speak": held by nothing.
+TO UNDO (to lift one all the same): move one `it` of l.456 out of the `describe.skipIf` with its seed, rider
+and state named; the cheapest was `the six rides, rule 1 alone: seed 20261203, straight` (24.3 s).
+This is a pick inside my piece that leaves a row of the keeper's unlifted: said to the keeper and the lead.
+
+### THE TWO LINES OF RULE 9, AS THEY SPEAK ON THIS TREE (the measure is the lead's; kit/addenda/007-a-ring-and-the-solids.md, rule 9)
+
+- THE SIX RIDES (the bed's seeds 20261202 and 20261203; the kiter, far, straight):
+  - rule 1 alone: the giant killed in 3 of 6; seconds in a pocket in its fight 21.5, 49.8, 63.5, 0.0, 0.0, 0.0;
+    the longest still 13.6, 47.8, 60.3, 0.6, 1.6, 28.6 s; the giant's own hits 2, 6, 8, 2, 0, 10 (in a pocket
+    2, 6, 8, 0, 0, 0); rings that slid 0.
+  - rules 1 and 2: the giant killed in 4 of 6; seconds in a pocket 0.0 in all six; the longest still 0.0, 0.0,
+    0.0, 0.6, 1.6, 28.6 s; the giant's own hits 4, 0, 0, 2, 0, 10 (in a pocket 0 in all); rings that slid 3
+    (seed 20261202's three, each 0.85 L).
+- SIX MORE (seeds 20261206 and 20261209):
+  - rule 1 alone: the giant killed in 0 of 6; seconds in a pocket 7.8, 49.1, 0.0, 50.6, 4.1, 0.0; the longest
+    still 7.4, 48.9, 18.2, 0.1, 1.6, 26.4 s; the giant's own hits 0, 6, 6, 2, 0, 9 (in a pocket 0, 6, 0, 0, 0,
+    0); rings that slid 0.
+  - rules 1 and 2: the giant killed in 0 of 6; seconds in a pocket 0.0, 0.4, 0.9, 0.0, 0.0, 0.0; the longest
+    still 0.0, 0.0, 0.0, 0.5, 0.0, 0.0 s; the giant's own hits 3, 0, 0, 0, 0, 1 (in a pocket 0 in all); rings
+    that slid 6.
+- WHAT TURNED SINCE THE FIRST MEASURE (Dec 9, on agent/boss-39 952ada24, this file's head): then the six said
+  nothing of rule 2 (neither bed seed met a prop at the lock) and the giant was killed in none of the 24. Now
+  the bed's first seed meets one, the six part, and the giant falls in 3 and 4 of the six. WHY is NOT MEASURED
+  (the view the field starts at and the rides of the level have moved since; the keeper's row O3177 found the
+  first of it). The "seconds shut in" of the addendum's own fact (36.5 s and 95 s) stand beside 21.5, 49.8 and
+  63.5 s in a pocket under rule 1 alone and none under rules 1 and 2 on the same three rides.
+
+### The change (mine): tests/sim/boss/six-rides.test.ts, its head text alone (+16 -5, 474 lines, md5 9ddbf9ab530c7fdd76c7273ced0ed5d6)
+
+The head said of the bed's two seeds "On this tree neither ... meets a prop": true on Dec 9, not on this tree.
+It now says so of the first measure's tree, and a dated block AS MEASURED ANEW gives today's reading and says
+what the 26 wait on. No line of code is turned; the three PICK marks stay on their lines (33, 50, 65).
+
+MEASURED after the change, each alone: the file with no word (six-2): exit 0, 9 passed and 26 skipped of 35,
+28.11 s, low 2,264 MB; the type check 0; `node tools/skips.mjs --check` PASS.
+
+### ALSO, owed to floor reader 9's (a) on J 211: one more control of tests/sim/boss/sinkhole-two-disks.test.ts
+
+control-d3 (one line of the test turned: the Rise again's rest given as none; laid back, md5
+f9eedadab7a5ccda4aab6227be5cda2b read back; no commit): exit 1, 8 failed and 30 passed of 38: six rides red AS
+THE EXPECT "the most disks after any one tick: expected 2 to be 1", the two of the death at "the second disk
+stands". NOT SHOWN RED AS AN EXPECT BY ITSELF, still: "the next is laid after the life of the one before" (it
+stands behind "the most is 1" in its clause, and a gap not longer than the life is two disks on one tick), and
+the line of the step after the death step.
+
+### NOT RUN
+
+Every other file; the scout (SIX_RIDES_SCOUT); the whole list; bots; browser; stills. PICKS: 0 new marks in the
+code (the pick above is of what is not built). Files of another hand touched: NONE.
+
+
 ## J 211: NO MOVER BY ITSELF (ONE NEW TEST FILE, NO LINE OF THE RULES; THE HEAD STAYS A MOVER BY THE ROWS UNDER IT). ROW O3542, FIRST PART (THE LEAD'S kp126 (2)): TWO DISKS OF THE BELLSIDE SINKHOLE CANNOT STAND AT ONCE AS THE DATA STANDS, BY 0.62 s
 
 WRITTEN 1:22 AM MT, Dec 13, 2026 (clock read 1:22:04 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
