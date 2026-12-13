@@ -239,7 +239,7 @@ describe('Bellside Sinkhole, ENEMIES-bosses.md l.161: can two disks stand at onc
     for (const stay of STAYS) {
       for (const rises of RISES) {
         const name = `the ${form} Colossus, a knight in the disk for ${stay} of ${PARTS} parts of its life and beside the Colossus else${rises ? ', a Rise again on the tick each disk is laid' : ''}`;
-        it(`${name}: no two disks stand on any tick, each is laid after the one before it has ended, and each stands on every tick of its life and on none after it`, () => {
+        it(`${name}: no two disks stand on any tick, each is laid after the one before it has ended, and each stands on every tick of its life and is gone on the tick it ends`, () => {
           const f = colossus(form);
           const r = ride(f, stay, rises, DISKS_A_RIDE, true);
           const gaps = r.laid.slice(1).map((t, i) => t - r.laid[i]!);
@@ -254,9 +254,10 @@ describe('Bellside Sinkhole, ENEMIES-bosses.md l.161: can two disks stand at onc
           gaps.forEach((g, i) => expect.soft(g, `from disk ${i + 1} to disk ${i + SECOND}`).toBeGreaterThan(life(f)));
           // LA3-blighted-mire.md l.33, "remains fixed for `colossus.sinkhole.life_s`": every disk, the ride's
           // last too, is watched from its laying to its end and stands throughout ...
-          expect(r.end, 'the ride went on to the end of its last disk').toBe(r.ends[r.ends.length - 1]);
+          expect.soft(r.end, 'the ride went on to the end of its last disk').toBe(r.ends[r.ends.length - 1]);
           expect.soft(r.gone, 'the ticks of a disk\'s life on which the field did not hold it').toEqual([]);
-          // ... and for that long alone: on the tick its life is over, and on every tick after it, it is gone.
+          // ... and for that long alone: on the tick its life is over it is gone, and on every tick after it that
+          // the ride still plays (for the ride's last disk that is the end tick alone: the ride stops there).
           expect.soft(r.late, 'the ticks from a disk\'s end on on which the field still held it').toEqual([]);
         });
       }

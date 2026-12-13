@@ -1,5 +1,51 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 218: NO MOVER BY ITSELF (ONE TEST FILE AND THIS RECORD; NO LINE OF THE RULES). ROW O3557, WHAT J 217 LEFT: EACH EXPECT BY ITSELF, AND TWO RIDES OWED TO THE RECORD
+
+WRITTEN 2:28 AM MT, Dec 13, 2026 (clock read 2:28:59 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
+9fa3f3375e4da29807636a2d07241f52b67c388e (J 217, at origin since 2:27:05 AM, read back). The head is a MOVER by
+J 214 and the rows under it. NOT over 48c727d8190b75617725200e34f229c76987478a.
+
+### Two things of J 217 named by floor reader 9 (2:26:47 AM, (2) and (3)), set right here
+
+- (2) The expect "the ride went on to the end of its last disk" stood hard before the two soft ones of the
+  disk's life: where it failed, neither was asked, against the file's own EACH BY ITSELF. It is soft now.
+- (3) The title said "on none after it". For a ride's last disk the ride stops on the end tick, so that is one
+  tick. The title now says "is gone on the tick it ends", and the comment at the expect says the same.
+
+tests/sim/boss/sinkhole-two-disks.test.ts, mine: 329 lines, sum 995240fffb6af95faff31bd63274b053.
+
+### MEASURED on this commit's tree (the file alone, niced, --fsModuleCache=false, nothing beside it)
+
+- soft-1 (2:27:42 to 2:27:48 AM): 42 passed of 42, exit 0. Low disk 2,270 MB.
+- Type check alone (tsc-218, 2:28:10 to 2:28:34 AM): exit 0. `node tools/skips.mjs --check` (skips-218): PASS,
+  exit 0.
+
+### CONTROLS (one line turned each, in no commit, laid back and the sum read back; under floor reader 9's line of 1:51:03 AM and K1's of 12:35:03 AM)
+
+- e5 (2:25:53 to 2:26:02 AM, on the tree of J 217), aimed at the expect J 217 names NOT SHOWN RED. One line
+  of my test turned (the ride stops one tick before its last disk's end): 36 failed of 42, all 36 clauses of
+  the first group at "the ride went on to the end of its last disk". AS LOOKED FOR.
+- e6 (2:27:58 to 2:28:04 AM, on this tree), the same turn with the expect soft: 36 failed of 42, the same 36 at
+  the same expect, and no other red. AS LOOKED FOR.
+- t1 (2:25:11 to 2:25:35 AM, on the tree of J 217), J2's third turn (my src/sim/boss/index.ts l.5597, `&&` to
+  `||`), the type check alone: exit 1, "src/sim/boss/index.ts(5597,61): error TS2345: Argument of type
+  'BossFight | null' is not assignable to parameter of type 'BossFight'". MEASURED: the type check tells the
+  two apart; no test does. J 217 wrote STATED, NOT MEASURED of it. Laid back, sum
+  749f35761bfb55bbb2b4bd24cd445465.
+
+### NOT SHOWN, by name
+
+- That the three soft expects of a first-group clause are each asked where another fails: no control fails two
+  of them at once.
+- The first group's end is held on the stub's field alone; the real loop holds it for one ride (the Rise again
+  of land 3, tests/sim/boss/barrier-id-real-field.test.ts l.340).
+
+### NOT RUN
+
+tests/sim/boss/barrier-id-real-field.test.ts (not touched by this commit), breaker-la3.test.ts,
+bellside-sinkhole-can-do.test.ts and every file not named above; the whole list; no build; no stored ride.
+
 ## J 217: NO MOVER BY ITSELF (ONE TEST FILE AND THIS RECORD; NO LINE OF THE RULES). ROW O3557: THE LAST DISK OF A RIDE IS WATCHED TO ITS END, AND THE END ITSELF IS ASKED
 
 WRITTEN 2:23 AM MT, Dec 13, 2026 (clock read 2:23:33 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
