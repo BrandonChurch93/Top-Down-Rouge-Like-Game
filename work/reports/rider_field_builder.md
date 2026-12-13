@@ -1,3 +1,96 @@
+## Dec 12, 2026, 11:21 PM MT: ROWS O3205, O3215: HIS PAINT WHERE THE HOLD DOES NOT BITE (098bf178 OVER 55f7a3de, A TEST ALONE, THE LEAD'S fr4t23); ROW O3361: "LIES NO MORE" SAID SO (1b2edbac, FLOOR READER 9'S REMARK); MANIFEST NOT MOVED; NO STORED RIDE MOVES
+
+WHERE THIS ENTRY LIES, MY PICK (rule 24 (1)): the record has one history, and its newest lines are on
+agent/rider-rise-pool. The paint clause is on another name (agent/rider-camera-zoom-rows), whose own copy of
+this file is older. The entry is written here and names that head by its full sha, so that the ONE head has
+one record and no two copies to join by hand. To undo: nothing; it is words.
+
+THE ASK. Floor reader 4 read picks A to C of rf129 for the lead (fr4t21, 10:52 PM) and kept one doubt: clause
+(11) of tests/sim/rider/camera-foot-ease.test.ts asks his body (the circle of knight_body_radius_L) under the
+new foot, and R96 says "no part of the painted knight". The lead (fr4t23, 11:00 PM): the doubt is one of the
+test's words and not of the game; "THE BUILDERS OWN PICK, a clause that asks his paint there, tests alone:
+YES, his to build inside his piece on his head, with its teeth shown on one made case and its ride measured
+green before it is brought; the stated figures become measured ones by that ride."
+
+THE PIECE: 098bf178e29c69f889e4aaba25cce31ae97e387a over 55f7a3dea788b32e18095328008e97deff87c983 on
+agent/rider-camera-zoom-rows (base e6621f0fdf6f2c4562263d43346b18fddb1ead77; NOT under main
+02dfdff035c829feb1a1b9021385ca3a125d15e6; not ridden as a whole on it). One path:
+tests/sim/rider/camera-foot-ease.test.ts (620 lines, md5 d1ce7d7226a439e3aaa7e83d734c3fb4, blob
+f6f1d1a5d00284e05df0c0545d75c7a331e69751; 65 lines in, 1 out). No file of src.
+- `PAINTS` and `paintUnder(f, foot)`: the names of his paints (as he rides, after a hit, in the fall of the
+  death moment; the reaches are those clause (5) already read from the pack) that lie under a foot.
+- CLAUSE (12), for every change with a foot the hold does not bite under (`loose`), at every row of
+  field_zoom_start_choices: at rest under that foot `paintUnder` is empty; his paint as he rides stands under
+  it by restUnder + his body − his reach within an input's grid, and by less than the hold's room; where the
+  hold bites the room is the overscan + his body − his reach; and on no step of the change is his paint as he
+  rides under the new foot, or nearer it than min(the room before − the deepening, the room after) less the
+  grid.
+- THE TEETH, a test of its own on one made case: the first loose window with its foot made deeper by that
+  room and one grid over the zoom: the hold still does not bite, the camera stands where it stood, his paint
+  as he rides is one grid under the foot, and `paintUnder` names all three paints.
+Clause (5) is not touched. It reads every change by the hold's room. For a change that begins under a foot
+the hold does not bite, the room before it is less than the hold's; (5) is green on every window beside (12)
+(MEASURED below). Why it is green for those changes I did not prove: UNKNOWN; a look is owed when the file
+next changes, and (12) holds the true room meanwhile.
+
+MEASURED (each ride alone, niced, nothing beside it, the flag set, --fsModuleCache=false; Dec 12 MT):
+- on the head's own tree, /tmp/rf-main switched to that name on K1's line of 11:11:31 PM (25 sparse lines,
+  md5 29cdeff494e37d61502cce1133c6ac70): the file, 11:18:15 to 11:18:38 PM, exit 0, 83 passed (81 before the
+  clause).
+- CONTROL there: camera_rest_y_landscape halved at src/sim/rider/index.ts l.881, working tree alone,
+  11:18:53 to 11:19:06 PM: exit 1, 61 failed 22 passed; (12) of the sideways phone ("at rest under bar, held:
+  expected 2.1286... to be less than or equal to 1.29e-12") and the made case ("expected [ 'as he rides',
+  'after a hit', ... ] to deeply equal []") among the reds. Laid back by git restore, hash-object
+  0e78505d7522d95b12357038ab2b55744a3f667d equal to HEAD's. The control is of the camera, not of the clause
+  alone: 59 other tests go red with it. The clause's own teeth are the made case, which is green as built.
+- on the tree of 7dc72311c60868b89afd7092d5037206e03a2720 (main 02dfdff0 under it) with the four camera
+  files of 55f7a3de laid by cp (S4) and since laid back (status 0): the three files as on 55f7a3de,
+  camera-tray-windows 173 passed (11:02:53 to 11:03:24 PM), camera-foot-ease-clauses 5 passed (11:03:29 to
+  11:03:37), camera-foot-ease 81 passed (11:03:39 to 11:03:58); with the clause 83 passed (11:09:16 to
+  11:09:35 PM); the same control, 11:08:36 to 11:08:44 PM, exit 1, 61 failed 22 passed. So the camera rows
+  are green over main's tree too, file by file; the three camera blobs of e6621f0f and 02dfdff0 are equal.
+- THE TYPE CHECK: the whole tsc on the head's own tree, 11:19:16 to 11:19:30 PM: exit 1 and VOID (rule A):
+  52 error lines in 22 files, 25 of them TS2307 for modules the narrow lines lack
+  (tests/world/marks/raster, tests/app/helpers, pipeline/parts.mjs, tests/lands/la3/level and ride,
+  scenes/level/run, tests/ui/fit/walk), the rest TS7006 and TS2345 that follow from those; no line names a
+  file of mine. tsc over the four camera files and all they read (441 files of that tree; the config in my
+  scratch), 11:19:56 to 11:19:59 PM: exit 0. The whole tsc on the tree of 7dc72311 with the four files laid,
+  11:08:59 to 11:09:16 PM: exit 0.
+
+THE FIGURES. A probe of mine (p8, 11:05:28 to 11:05:37 PM, never committed) printed, for the sideways phone
+at the closest row (0.67) at rest: the wall under the foot 1.4891 L (captioned) and 1.4682 L (twin); his
+paint clear of the foot by 0.4721 and 0.4512 L as he rides, 0.2921 and 0.2712 after a hit, 0.1328 and 0.1119
+in the fall; the hold's room 0.4830 L; 14 changes with a loose foot, the least clearance through a change
+0.3683 L (bar to twin, dread to twin), each equal to the law above within 0.0001. WHAT THE CLAUSE HOLDS OF
+THEM, MEASURED by its green ride: the relations (no paint under; the room equal to his rest place's within
+the grid and less than the hold's; the law through each change). The numbers themselves are typed in no
+test (rule 5) and stay STATED figures of a probe.
+A CORRECTION of what I gave floor reader 4 at 10:59 PM: the hit and fall sums I gave him were made with the
+reaches of my Dec 5 entry (1.6198 and 1.6884 L). The pack reads 1.5570 and 1.7163 L now, and the figures
+above are the ones a ride printed. The lead has this in rf130.
+
+ROW O3361, FLOOR READER 9'S REMARKS on 7dc72311 (11:05:47 PM):
+(1) "off the field" in (11) is held as "lies no more": DONE in 1b2edbac4c7a6e94bb7689a9f6657e5536a64505 over
+7dc72311 on agent/rider-rise-pool: tests/sim/rider/rise-pool-ride.test.ts (555 lines, md5
+12f6daf33caa0c5375cd0beee64344f5; 10 lines in, 6 out): the titles of (6) and (11), the head comment and
+hitOf's comment say "lies no more" and what the word reads (live and not seen to its end; none asks that the
+pool is gone from state.hazards); a hit that lands on the first tick at or past the safety's end while the
+pool lies on is a fault with words of its own. No expect moved. MEASURED: the file alone, 11:11:24 to
+11:17:34 PM, exit 0, 23 passed; the whole tsc on that tree, 11:20:16 to 11:20:32 PM, exit 0. NOT SEEN RED:
+the new words; no ride of the showcase lands such a hit and no made case of it is built.
+(2) (8) and (11) not seen red, (12) on one pool of one ride: stands as he said; nothing new built for it.
+(3) a laying comes to K1 first: asked 11:10 PM, his YES 11:11:31 PM, the switch 11:17:41 PM exit 0 (status 0
+before and after, df 10,420 MB both), told to him at once. /tmp/rf-main stays on that name until his word.
+
+SLIPS OF MINE THIS HOUR: my first ride script took its kind as the word of the test tool and my own guard
+read that word as a ride alive: "not begun" twice, nothing ridden, the words changed. No other.
+
+NOT RUN on either head: the whole npm test, the build, picks --check, skips --check, tools/replay.mjs,
+stored-rides.test.ts, the play proof, any picture. On 098bf178 the other two camera files were not ridden
+after the change on the head's own tree (they import nothing of the changed file). UNKNOWN: the ONE head of
+d6c0ecf8, 098bf178, d43375ee and this name over main 02dfdff0, which waits for the prober's line.
+PICKS: none new marked in code. A PLAYER SEES: nothing new; both commits are tests and words.
+
 ## Dec 12, 2026, 11:01 PM MT: ROW O3361, THE POOL A BODY LEAVES AT A KNIGHT'S FALL (87c455c6, TESTS ALONE, MY PICK BY RULE 24 (6)); THE RISE'S FOUR FILES OF d43375ee GREEN ON THE CURED TREE; THE RIDERS BUILDER'S LINE; MY SLIPS; THE SHEET OF MY BUILT ROWS; MANIFEST NOT MOVED
 
 THE PIECE: 87c455c6f010c1ba296f4838d341d659419aa8e0 over 8e629273f80d837b43d0622ca234f6eb3485a9e5 on
