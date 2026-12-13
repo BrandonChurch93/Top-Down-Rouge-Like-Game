@@ -17,6 +17,8 @@ import { pageViewOf } from '../../../src/world/rider/dev/page-view';
 
 const ROOT = path.resolve(__dirname, '../../..');
 const read = (file: string): string => fs.readFileSync(path.join(ROOT, file), 'utf8');
+/** A file's CODE: its text without its notes (a block that opens at a line's start, a whole-line or trailing `//`), as tests/sim/field/barrier-one-measure.test.ts l.35 takes it. */
+const code = (file: string): string => read(file).replace(/^[ \t]*\/\*[\s\S]*?\*\//gm, '').replace(/(^|\s)\/\/.*$/gm, '$1');
 const data = sim.buildData();
 const WALLED = 'LA1.3' as LevelId;   // the walled map of the corner's stills
 const LORDS = 'LA1.10' as LevelId;   // a land's tenth: a lord fights on it (the first test below holds that)
@@ -67,7 +69,8 @@ describe("a ride of the painted rider's page is handed the app's view", () => {
     expect((told[0] as { type: string }).type).toBe('view');
   });
   it('the page takes its view from this one place, hands the rules the teller\'s word before each step, and plays no view of another window', () => {
-    const source = read('src/world/rider/dev/level.ts');
+    // held to the page's CODE, not to its text: a note that says these words holds nothing, and a note that names `viewOf(` reddens nothing
+    const source = code('src/world/rider/dev/level.ts');
     expect(source).toContain("from './page-view'");
     expect(source).not.toMatch(/\bviewOf\(/);
     expect(source).toMatch(/telling\?\.\(sim\.state\)/);
