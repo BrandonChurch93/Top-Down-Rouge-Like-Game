@@ -22,6 +22,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { kept } from './drawn.mjs';
 import { CODE, WHY } from './fixtures/draw_said/ends_at_once.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -108,6 +109,29 @@ describe('a draw that ends at once says why in the json reporter (KIT 190)', { t
     expect(plain.length, 'rows that throw the kept fault first').toBeGreaterThan(0);
     expect(waits.length, 'the rows that may wait as an expected fail return at once where the draw fell').toBe(1);
     expect(plain.length + waits.length, `${rows.length} rows open in the describe that draws`).toBe(rows.length);
+  });
+
+  it('the keeper keeps a draw\'s fault and throws nothing itself: every row is given that very fault, a draw that held gives none, and a row that asks before the draw has ended says so', async () => {
+    const fault = new Error('the draw fell');
+    const fell = kept(async () => { throw fault; });
+    expect(() => fell.said()).toThrow(/before it had ended/);
+    expect(() => fell.fell()).toThrow(/before it had ended/);
+    await expect(fell.before()).resolves.toBeUndefined();
+    expect(fell.fell()).toBe(true);
+    for (const row of [1, 2]) {
+      let thrown: unknown;
+      try { fell.said(); } catch (e) { thrown = e; }
+      expect(thrown, `row ${row}`).toBe(fault);
+    }
+    const stood = kept(async () => {});
+    await stood.before();
+    expect(stood.fell()).toBe(false);
+    expect(() => stood.said()).not.toThrow();
+    // What a draw throws that is no Error is kept as one, by its words.
+    const word = kept(() => Promise.reject('a word and no Error'));
+    await word.before();
+    expect(word.fell()).toBe(true);
+    expect(() => word.said()).toThrow('a word and no Error');
   });
 
   it('the files of the kit that still start the tool by their own hand are the named ones, and no other', () => {

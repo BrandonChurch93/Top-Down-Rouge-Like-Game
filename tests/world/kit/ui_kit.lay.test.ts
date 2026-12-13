@@ -87,11 +87,11 @@
 // NOT HELD HERE: the Text sizes 125 and 150 for every row but (r), (v), (w) and (y), which are asked at 150 (the measure reads them on stills drawn with --text:
 // `node tests/world/kit/lay_measure.mjs --from <dir> --text 125,150`; the kit's report says the figures), and a
 // value of every length but the level's two. No size of the game is typed: see lay_measure.mjs.
-import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { findBrowser } from '../../../tools/browser.mjs';
+import { drawBy, kept } from './drawn.mjs';
 import { GROUPS, ROOT, ROWS, TAIL_CLEAR, groupIs, levelOneLay, measureCell, rowOf, stillsOf } from './lay_measure.mjs';
 
 /** Every test of this file decodes pictures: a named limit of its own in ms (the lead's rule of Dec 4, 2026,
@@ -152,15 +152,9 @@ const holdOf = (group: string): Hold => {
 /** The readings of the folder, one after each group is drawn and before it is measured and removed. */
 const held: Hold[] = [];
 
-/** One run of the stills tool; rejects with the tool's last lines where it ends in a fault. */
-const draw = (args: string[]): Promise<void> => new Promise((resolve, reject) => {
-  const run = spawn(process.execPath, [TOOL, '--source', ...args], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
-  let said = '';
-  run.stdout.on('data', (d: Buffer) => { said += d.toString(); });
-  run.stderr.on('data', (d: Buffer) => { said += d.toString(); });
-  run.on('error', reject);
-  run.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`stills.mjs ${args.join(' ')} ended with ${code}: ${said.split('\n').slice(-6).join(' | ')}`))));
-});
+/** One run of the stills tool; rejects with the tool's last lines where it ends in a fault (KIT 190: the one run
+ * every kit's test wrote by its own hand, moved to tests/world/kit/drawn.mjs word for word). */
+const draw = drawBy(TOOL, ROOT) as (args: string[]) => Promise<void>;
 
 /**
  * TODAY'S FIGURES, said in each row's name (MEASURED Dec 6, 2026, 2:45 AM MT, child of main 054cb0ea, Text 100).
@@ -311,7 +305,14 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
   const label = (c: Cell): string => `${c.moment}${c.variant ?? ''}${c.name ? ` "${c.name}"` : ''} ${c.window}`;
   const table = (m: Measured): string => m.cells.map((c) => `${c.holds ? 'holds' : 'FAULT'} ${label(c)}: ${c.says}`).join('\n');
 
-  beforeAll(async () => {
+  /**
+   * KIT 190: THE DRAW'S FAULT IS KEPT, NOT THROWN HERE (tests/world/kit/drawn.mjs). A fault thrown in a `beforeAll`
+   * stands on the describe, and the json reporter writes a row's own errors and a file's own alone: a draw that
+   * ended at once said why in the plain reporter and in no other. So every row below asks the keeper first: a
+   * plain row throws the kept fault (`drawn.said()`); a row that waits as an expected fail returns at once where
+   * the draw fell, which the runner reads as red. Held by tests/world/kit/ui_kit.draw_said.test.ts.
+   */
+  const drawn = kept(async () => {
     if (!browser) return;
     rmSync(DIR, { recursive: true, force: true });
     mkdirSync(DIR, { recursive: true });
@@ -339,7 +340,8 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
       rmSync(words, { recursive: true, force: true });
       rmSync(bare, { recursive: true, force: true });
     }
-  }, DRAWS_MS);
+  });
+  beforeAll(drawn.before, DRAWS_MS);
 
   /** The stills are this file's own and no other reads them: each group goes when its cells are measured, and
    * what is left of the folder when the file ends, held or not (the lead's row of Dec 6, 2026, 4:46 PM MT; the
@@ -348,6 +350,7 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
   afterAll(() => rmSync(DIR, { recursive: true, force: true }));
 
   it('names a figure of today for every row of the table, and no other', () => {
+    drawn.said();
     expect(Object.keys(TODAY).sort()).toEqual((ROWS as Row[]).map((r) => r.row).sort());
     expect(CURED.filter((r) => !(r in TODAY))).toEqual([]);
   });
@@ -357,6 +360,7 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
   // removed before the next is drawn. Held here: every cell is of one group; at each reading the folder holds
   // the stills that group's cells read and no other; and never more bytes than HOLD_MOST_BYTES.
   it('every cell of every row is of one group of stills, and a group names no moment and no window that no cell of it reads', () => {
+    drawn.said();
     const cells = (ROWS as Row[]).flatMap((r) => r.cells);
     expect(cells.filter((c) => (GROUPS as Group[]).filter((g) => groupIs(g, c)).length !== 1)).toEqual([]);
     for (const g of GROUPS as Group[]) {
@@ -367,6 +371,7 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
   });
 
   it('at no time the folder holds a still but those of the one group in hand, and never more than the named bytes (with no browser nothing is drawn and nothing is held)', () => {
+    drawn.said();
     if (!browser) { expect(held).toEqual([]); expect(existsSync(DIR)).toBe(false); return; }
     expect(held.map((h) => h.group)).toEqual((GROUPS as Group[]).map((g) => g.name));
     for (const [i, g] of (GROUPS as Group[]).entries()) expect(held[i]!.stills, `${g.name}: ${held[i]!.stills.length} stills stood in the folder, the group's are ${(stillsOf(g) as string[]).length}`).toEqual(stillsOf(g));
@@ -376,6 +381,7 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
 
   for (const row of ROWS as Row[]) {
     (browser ? it : it.skip)(`(${row.row}) is measured in its ${row.cells.length} cells: ${row.what}`, () => {
+      drawn.said();
       const m = measureOf(row);
       expect(m.cells.length).toBe(row.cells.length);
       for (const c of m.cells) {
@@ -386,6 +392,10 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
 
     const held = CURED.includes(row.row);
     (browser ? (held ? it : it.fails) : it.skip)(`(${row.row}) ${row.rule}: holds in every cell. ${held ? 'CURED; before the rule' : 'TODAY'}: ${TODAY[row.row]}`, () => {
+      // KIT 190: where the draw fell, a cured row throws the kept fault; a row that waits (an expected fail) returns
+      // at once, so that it reads red: it would fail here for want of stills and read as held.
+      if (held) drawn.said();
+      if (drawn.fell()) return;
       // Nothing here can fail but the rule: the measure is green in the test above, on the same stills.
       const m = measureOf(row);
       expect(m.cells.filter((c) => !c.holds).map(label), table(m)).toEqual([]);
@@ -395,6 +405,7 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
   // KIT 182 (the keeper's row O1794). A WAITING ROW MAY NOT GROW WORSE UNSEEN. Plain, and red where no browser
   // stands (no skip without a row of tests/tools/skips.list.ts).
   it('every row that still waits names its cells at fault, each a cell of the row; and no cell of a waiting row is at fault but those: a cell that held when they were counted holds still', () => {
+    drawn.said();
     const waiting = (ROWS as Row[]).filter((r) => !CURED.includes(r.row));
     expect(waiting.map((r) => r.row).filter((r) => !(r in AT_FAULT)), 'a row that waits names no cell at fault').toEqual([]);
     expect(Object.keys(AT_FAULT).filter((r) => !(ROWS as Row[]).some((row) => row.row === r)), 'a letter of AT_FAULT that is no row of the table').toEqual([]);
@@ -420,6 +431,7 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
   // on its row, whose middle stands more than WITHIN_PX px off its face's middle (the two clear heights more than
   // MIDDLE_APART rows apart, KIT 157; the composer lays its line on a whole point). Plain, and red where no browser stands (no skip without a row of tests/tools/skips.list.ts).
   it('(w) the chest\'s tall ribbon is high enough: in no cell the face is too low for its word, every name asked a tail\'s room keeps its rows over the capital and under the room, and a cell that does not hold is a name with no tail on a face that is high enough', () => {
+    drawn.said();
     if (!browser) throw new Error('no browser is found on this host (tools/browser.mjs): row (w) is not measured, and its plate is not held');
     const m = measureOf((ROWS as Row[]).find((r) => r.row === 'w')!);
     expect(m.cells.filter((c) => c.by !== 'room' && c.by !== 'middle').map(label), 'a cell of (w) that does not tell how it was held').toEqual([]);
@@ -440,6 +452,7 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
   // A WORD WITH A TAIL STANDS ON THE PILL its cell tells a tail's room and is named by this test: the pill is then
   // asked that room, as the ruling says, and by the figures of before it is too low for it.
   it('(x) no word under a boss\'s bar hangs a tail, and a word with no tail is held by its middle alone: every cell tells it was held by its middle, the rows of the face clear over its capital and under its letters', () => {
+    drawn.said();
     if (!browser) throw new Error('no browser is found on this host (tools/browser.mjs): row (x) is not measured, and its words are not held');
     const m = measureOf((ROWS as Row[]).find((r) => r.row === 'x')!);
     expect(m.cells.filter((c) => c.by !== 'middle').map(label), table(m)).toEqual([]);
