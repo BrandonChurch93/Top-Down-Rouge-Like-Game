@@ -6044,7 +6044,7 @@
       "Fairy-ring Rank Raise, LA7 elite Summoner": {
         "attack": "Fairy-ring Rank Raise",
         "behaviour": "Summoner",
-        "lines": 1,
+        "lines": 2,
         "ownSound": false,
         "regular": "Fairy-ring Raise, LA7 Ring-Weaver",
         "regularAttack": "Fairy-ring Raise"
@@ -6076,7 +6076,7 @@
       "Rank Raise, elite Summoner": {
         "attack": "Rank Raise",
         "behaviour": "Summoner",
-        "lines": 13,
+        "lines": 12,
         "ownSound": false,
         "regular": "Raise, Summoner",
         "regularAttack": "Raise"
@@ -6620,7 +6620,7 @@
           "trigger": "attackBeat"
         },
         {
-          "key": "enemy_la7_ring_weaver|Rank Raise|strike",
+          "key": "enemy_la7_ring_weaver|Fairy-ring Rank Raise|strike",
           "trigger": "attackBeat"
         },
         {

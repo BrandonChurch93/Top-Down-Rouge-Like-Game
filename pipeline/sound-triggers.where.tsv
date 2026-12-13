@@ -123,6 +123,11 @@ hand	W070	Holy hit: Smite on an elite, giant, boss or lord	enemyHit.smite
 hand	E027	The horde on the move, heard as one mass	enemySpawned.form	regular
 hand	E031	A burrower digs under	enemyBeat	*|dig
 hand	E034	A plunderer gets away	enemyBeat	*|escape
+hand	E080	Raise, strike: the raised bodies break ground	attackBeat	enemy_la2_coven_hexer|Raise|strike
+hand	E080	Raise, strike: the raised bodies break ground	attackBeat	enemy_la4_mirage_priest|Raise|strike
+hand	E080	Raise, strike: the raised bodies break ground	attackBeat	enemy_la6_dread_herald|Raise|strike
+hand	E080	Raise, strike: the raised bodies break ground	attackBeat	enemy_la7_ring_weaver|Fairy-ring Raise|strike
+hand	E080	Raise, strike: the raised bodies break ground	attackBeat	enemy_la8_gate_prelate|Raise|strike
 hand	L003	elite arrival: gold edge arrow and 0.40 s entry clip	eliteArrived	*
 hand	L003	elite arrival: gold edge arrow and 0.40 s entry clip	eliteReturned	*
 hand	L004	elite withdraws on a boss warning: gold departure cue	eliteWithdrawn	
