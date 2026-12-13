@@ -4,6 +4,82 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O3465, THE WORLD MAP TAKES THE SAVE'S BANNER, THE MAP GIVING THE ROOM (Dec 13, 2026 MT; this block written 12:25:23 AM Dec 13, 2026, a clock read)
+
+Two commits over 333e483ab738f3b0df9d22d3df879f3d70c2c3aa (O3360 rev 3, which the lead holds out of every round,
+g2s195, and which holds 02dfdff035c829feb1a1b9021385ca3a125d15e6): the red 8011b888768c023ecce447e682f4fdf49e88cdc7
+and the cure 2a04c6fdd2b96172862b816a670ab0e25ee49798; this block is the third. MEASURED is a ride of mine on the
+tree named; STATED a file or mail; nothing here is a whole run, a build or a browser run.
+
+### What a player saw, and sees now
+The storage refuses, or another page took the profile. On Main the banner says so with its offers. The player
+opens the World Map: nothing of it stood there, on any window, and neither Retry save nor Export code (nor Take
+over) could be pressed there. Now the banner stands under the map's header, across the view as on the other
+screens, with its offers live; the lands and the painting begin lower by the banner's height and its gap, the land
+tip, the key legend and the pan bar stay where they were. On the computer, the iPad and the upright phone the map
+travels down by that step more, so the lowest lands, which the banner's band pushes under the dock's edge at rest,
+are whole at the travel's end; the lands' window shows the scroll bar there. On the sideways phone the map pans as
+before and the column of the land tip is lower and shorter by the step.
+STILL A FAULT A PLAYER MEETS (NOT DONE): on the sideways phone, with a land in focus at Text 125 or 150, and with
+the locked land's tip at Text 150, the column has no room for the step: the map keeps no banner there, as before.
+
+### The red and the cure
+- RED 8011b888, one path, tests/ui/binders/world-map-banner.test.ts (new, 316 lines): every carried file of the
+  World Map under each trouble that has a banner, bound as the page binds a screen under a trouble, and the page
+  itself in the four windows on a profile whose storage refuses. Ridden alone on that tree: 6 of 6 failed; 156 of a
+  file and a trouble asked, 0 laid; on the page 0 banners of 1 in each window; tsc 0 lines.
+- CURE 2a04c6fd, four paths: src/ui/binders/g2/map-banner.ts (new, 190 lines; the design stands whole in its head),
+  src/ui/binders/g2/banner-room.ts (13 in, 7 out: the mark keeps its trouble, `troubleOf`), src/ui/binders/world_map.ts
+  (3 in, 1 out: the binder wrapped in `mapBannered`), and the test CORRECTED (24 in, 9 out), two faults of its own
+  seen on its first ride over the cure: it bound every file with a new save's view (so the locked land's files were
+  bound as no page binds them; now `viewFor` gives each moment its view), and its travel clause faulted a halo
+  that hangs one unit over the iPad's window in the calm file too (now it compares with the calm file).
+- THE STEP, read by the test from the files (STATED by its print, held by its clauses): computer 105, iPad 72,
+  sideways phone 64, upright phone 92, 97, 116, 126 and 136 by the Text size and moment.
+
+### PICKS (rule BN, game-plan/SCREENS-menus.md l.511; the lead's idle16 of 10:55 PM Dec 12: the pick "stands as a working pick")
+- O3465-1 THE BARE BAND. The painting keeps its box and all it holds is lower by the step, so each land stands on
+  its painted place; the band it leaves bare at the view's top, behind the header, shows the file's own backdrop
+  (the kit's iron floor). Why: the other way (the painting where it was, the lands a step into their travel) wants
+  the page's place of the map told by the binder, and src/ui/bind.ts holds no such word. Undo: the loop over
+  `paintings` in `mapUnderBanner`.
+- O3465-2 THE SCROLL BAR. Where the map now travels down by the step (the computer, the iPad at the first Text
+  size, which held all they show before), the lands' window carries the scroll bar a window that travels down
+  carries by the rule (LR304). Why: the travel is real, and a travel with no bar is the fault the rule names.
+- O3465-3 NO TRAVEL DOWN ON THE SIDEWAYS PHONE. Its map pans left and right (l.517) and the pan bar the file draws
+  is tied to that one way; the lands must stand whole in the shorter window, else nothing is laid.
+- O3465-4 THE FORM IS READ WHERE IT IS ON HAND, as ./first-chest-lesson.ts C1: under Node and in the dev page the
+  notices' files are the module's own; in the built page it is the file the page holds (`heldLayout`). Until it
+  has come nothing is laid and the law asks for it (src/app/game.ts), then the map is laid again.
+
+### MEASURED on 2a04c6fd (each file alone, --fsModuleCache=false, niced, nothing beside it; tsc alone)
+- tsc --noEmit: exit 0, 0 lines.
+- Lacking ids read before the binders' rides: 0 of 24,176.
+- 36 test files, each alone: 36 passed, 616 tests passed, 10 expected fails (tests/app/banner-grounds.test.ts 8,
+  wallet-room.test.ts 1, wallet-room-others.test.ts 1, all as before), 0 failed, 0 skipped; lowest free read
+  3,374 MB. The files: tests/ui/binders: world-map-banner (6: 156 asked, 150 laid, 6 not laid and named in
+  `NOT_LAID`), world_map, world-map-head-word, g2-banner-room, wallet-own-line, wallet-room, wallet-room-others,
+  g2-view, g2-limits, g2-row-ink, g2-pointed-rule; tests/ui: save-banner, save-banner-changed, turned-pieces,
+  map-brought-place, moved-ground, head-room; tests/tools: import-rings; tests/app: banner-laid, banner-grounds,
+  banner-over-frame, banner-over-head, banner-over-victory-frame, leave-banner, legend-pair-roads, old-tab-pause,
+  map-back-keeps-land-focused, map-back-to-main-ride-saved, map-enter-opens-land-in-focus, map-focus, map-opens,
+  map-pan-bar, map-stops-move-keys, mount-road-read-only, road-walk, review-door.
+- NOT RUN: tests/ui/ride-list.test.ts and tests/ui/words-made.test.ts (named reds take no ride alone, K1's word);
+  every page check and the build (K1's lines); the whole npm test (no owner runs it).
+- src/data/MANIFEST.json NOT MOVED; no carried layout moved; no stored ride moved (STATED: no file under
+  src/data, src/ui/layouts, src/ui/carry or a stored ride is in the two commits' paths).
+
+### SEEN AND NOT CURED (not mine to turn)
+- tests/app/banner-grounds.test.ts (G's folder, the scaffold builder's hand) says in its head l.20 "the World map,
+  the Store, the Upgrades and the Settings take no banner yet". Of the World map that is no longer so on this
+  head; its two `it.fails` in four windows still fail as expected (8 of 8), by the other screens. Named to both
+  owners in one line at the push; no row of tests/tools/skips.list.ts is touched.
+
+### NOT DONE
+- The six sideways files named above. The cure wants either a travel down on the sideways map or a shorter tip
+  column composed for the banner (the sheets' side); my pick: leave them until the lead says which.
+- The sheet in the four windows: asked of K1 through floor reader 5 (one stills run), not yet made at this writing.
+
 ## O3360, A FAULT OF MY OWN SEEN ON THE STILLS AND CURED: THE GROUND GOES WITH THE VIEW (Dec 12, 2026 MT; this block written 11:44:40 PM Dec 12, 2026, a clock read)
 
 Two commits over f6f374ccc8e13d89d67d12be7f6d8aa0003a2328 (the head the lead holds out of every round, g2s195): the
