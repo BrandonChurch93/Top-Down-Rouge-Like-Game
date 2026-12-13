@@ -58,6 +58,12 @@ export interface Receipt {
   clearBonus: number;
   firstClearBonus: number;
   defeatFloor: number;
+  /**
+   * Rows O2980, O3021: what a save's first defeat at or after the first boss was raised by, so that the ride
+   * banks `first_defeat_least_gold` (settleRun); it is inside `defeatFloor`. Absent on every other end, so a
+   * ride the rule does not reach carries the receipt it carried before.
+   */
+  firstDefeatGold?: number;
   /** Chest base gold paid at the final clear (D9); it is inside `collected`. */
   chestGoldAtEnd: number;
   /** The whole of it: what goes to the bank. */
@@ -828,6 +834,7 @@ function settleRun(state: State, ctx: Ctx, route: EndRoute, phase: RunPhase): vo
   let clearBonus = 0;
   let firstClearBonus = 0;
   let defeatFloor = 0;
+  let firstDefeatGold = 0;
   if (route === 'clear') {
     // Clear: full collected gold, earned quarters, the clear bonus and the first-clear bonus if owed.
     kept = collected;
@@ -841,6 +848,36 @@ function settleRun(state: State, ctx: Ctx, route: EndRoute, phase: RunPhase): vo
       // Death or Fall: the earned quarters and defeat_floor on top, each apart.
       quarterGold = Math.floor(gold.quarters * ctx.data.number('quarter_bonus') * factor);
       defeatFloor = Math.floor(ctx.data.number('defeat_floor') * factor);
+      // ROWS O2980, O3021, the lead's ruling rf124 (2) of Dec 13, 2026, 1:27 AM MT, by Brandon's yes of 12:09
+      // AM MT that day, his and not a pick: "on a saves first defeat at or after the first boss, the bank of
+      // the ride is the larger of todays sum and one setting of the data" (`first_defeat_least_gold`, kit
+      // addendum 060). The plan's ground: game-plan/BALANCE.md l.113, "Rank 1 is cheap so that a first defeat
+      // at or after the first boss buys something"; l.742; l.759.
+      // PICK (the ruling says "a saves first defeat" and the contract gives one word for it, RunStart.
+      // defeatedBefore, src/sim/contract/types.ts: "Absent: not told; `false` alone says a first defeat"): a
+      // start that says `false` is a first defeat; one that says nothing is read as told true, as the
+      // contract's builder laid it, so no ride that does not say it is moved. To undo: read `!== true`.
+      // PICK (the ruling says "at or after the first boss" and names no clock; BALANCE.md l.759 says "LR58 is
+      // about a defeat at or after the first boss time"): the wave clock stands at or past the time of the
+      // level's first fight (LevelFight.atS), the tick its warning falls due. To undo: this one comparison.
+      // PICK (the ruling names the bank and no line of the Defeat it is written in; exact-rules G3's table,
+      // l.107 to l.115, has none for it): what is added lies in the floor's line (`defeatFloor`), so the
+      // lines of a Defeat still add up to its whole, and the receipt names it apart (`firstDefeatGold`). To
+      // undo: a line of its own in LINE and in the receipt.
+      // PICK (the ruling says "one setting of the data" and no land): the setting is whole gold as it stands
+      // (rounded down once, G3), not multiplied by the land's gold factor. To undo: `* factor` below.
+      if (state.meta.start.defeatedBefore === false && level.fights.length > 0) {
+        let first = level.fights[0]!.atS;
+        for (const f of level.fights) first = Math.min(first, f.atS);
+        if (state.clock.wave >= ctx.ticks(first)) {
+          const sum = kept + quarterGold + defeatFloor;
+          const least = Math.floor(ctx.data.number('first_defeat_least_gold'));
+          if (least > sum) {
+            firstDefeatGold = least - sum;
+            defeatFloor += firstDefeatGold;
+          }
+        }
+      }
     }
     // End the run and Restart: the death share only. PICK (exact-rules G6 and the table l.107 to l.115: the
     // route `leave` of the contract is not a row of its own; Save and leave banks nothing and ends nothing,
@@ -866,6 +903,7 @@ function settleRun(state: State, ctx: Ctx, route: EndRoute, phase: RunPhase): vo
     collected, kept, notKept: collected - kept, quarters: gold.quarters, quarterGold, clearBonus, firstClearBonus, defeatFloor,
     chestGoldAtEnd: gold.chestGoldAtEnd, total, lines: { ...lines }, damageByWeapon: { ...state.stats.damageByWeapon }, fight,
   };
+  if (firstDefeatGold > 0) receipt.firstDefeatGold = firstDefeatGold;
   ownOf(state).receipt = receipt;
   delete ownOf(state).thawAt; // the run ended within a Phial's freeze: no freezeEnded (the pick of beginClear)
   state.run.phase = phase;

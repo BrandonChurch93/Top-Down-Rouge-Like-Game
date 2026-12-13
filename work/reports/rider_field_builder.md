@@ -1,3 +1,113 @@
+## Dec 13, 2026, 4:52 AM MT: ROWS O2980, O3021: A SAVE'S FIRST DEFEAT AT OR AFTER THE FIRST BOSS BANKS THE LEAST GOLD: MOVER
+
+THE NAME: agent/rider-field-o2980-first-defeat, over 9515303ce5862a55cca8eb2aba885a5ce6ff5f99 (my barrel head, at
+origin). Its commits, oldest first, each by its full sha:
+   0a495bd7c4918130c02a7c9e48b1bb18c124fb4f  a join of the contract builder's cb27ab96 (RunStart.defeatedBefore)
+   b4da1a8c869d3002be6db457cc6017930a0a586f  bots/riders.ts, the riders builder's four lines, laid by his word
+   ab3c329e3ebc39a620983743af3df26af395580e  a join of my own c2125269 (the toad's clause), for one history
+   b88259e1e31a306462e76c363a57159324f08d4d  a join of the data builder's c8fb2bac (the setting; MANIFEST MOVES)
+   6bc28cb5a4e78042d2167c2b507699e0c2e68e4e  the failing test first
+   this commit                               the cure and this record
+It is the lead's order rf124 (2) and rf126 (5); by his lb240i (4) it rides in no round before it is whole, passed by
+floor reader 9 and pushed on K1's line.
+
+1. THE RULING (the lead's rf124 (2) of Dec 13, 1:27 AM MT, by Brandon's yes of 12:09 AM MT; kit addendum 060):
+   "on a saves first defeat at or after the first boss, the bank of the ride is the larger of todays sum and one
+   setting of the data". The setting is `first_defeat_least_gold` (the data builder's name; src/data/settings.ts
+   l.431; kit/addenda/060 l.11). The plan's ground: game-plan/BALANCE.md l.113 "Rank 1 is cheap so that a first
+   defeat at or after the first boss buys something", l.742, l.759. "How the rules know a saves FIRST defeat: the
+   save says it and the rules read it as a given of the ride": RunStart.defeatedBefore, the contract builder's
+   (src/sim/contract/types.ts l.185).
+
+2. WHAT IS LAID.
+   - THE TEST FIRST, 6bc28cb5: tests/sim/field/first-defeat-least.test.ts (210 lines, md5
+     4744cabedbde21f952699fab71e9ce05): eight clauses, each at the data's own start of the view and at ZOOM_NONE
+     by name (none is a clause of the view), on the real field and rider over the contract's fixture, the death a
+     lethal hit with no revive; every number read from the data; its time limit a named number of its own.
+   - THE CURE, this commit: src/sim/field/index.ts, 38/0, in settleRun and the Receipt alone. On the route
+     'death', when the start says `defeatedBefore === false` and the wave clock stands at or past the tick of
+     the level's first fight, and today's sum (the death share, the quarters, the floor) is under the setting
+     rounded down, what lacks is added. It lies in the receipt's `defeatFloor` and in the floor's line of the
+     ledger, so the lines of a Defeat still add up to its whole; the receipt names it apart in a new optional
+     field, `firstDefeatGold`, present only where something was added.
+
+3. MEASURED, each ride alone, niced, under the flag, --fsModuleCache=false, the bin by its path; nothing rode
+   beside any of them; md5 of every file read before its ride (the list is in the close to floor reader 9).
+   - The whole type check, once each, alone: on b88259e1 (the joins) exit 0, 4:43:52 to 4:44:13 AM; with the
+     test in, exit 0, 4:45:21 to 4:45:44 AM; with the cure in, exit 0, 4:46:30 to 4:46:52 AM. No narrow type
+     check was made.
+   - RED FIRST, on b88259e1 plus the test: exit 1, 8 failed, 12 passed, 0 skipped (4:45:51 to 4:45:57 AM):
+     clauses (2), (3), (5), (8) at both views ("expected 10 to be 181", "expected 35 to be 181", "expected 10
+     to be 182"). (1), (4), (6) and the three of (7) were green before the cure: they say what must not move.
+   - GREEN, on the cured tree: tests/sim/field/first-defeat-least.test.ts exit 0, 20 passed (4:47:25 to
+     4:47:31 AM).
+   - THE NEIGHBOURS on the cured tree, each exit 0, 0 failed, 0 skipped: tests/sim/field/settle.test.ts 16
+     passed (4:47:31 to 4:47:33); settle-held.test.ts 20 (4:47:33 to 4:47:36); receipt-stages.test.ts 12
+     (4:47:36 to 4:47:39); clear-first.test.ts 13 (4:47:39 to 4:47:41); tests/sim/rider/death-moment.test.ts 5
+     (4:47:41 to 4:47:45); tests/sim/contract/start-defeated-before.test.ts 6 (4:47:45 to 4:47:48: floor reader
+     9's point of 2:59:44 AM, the contract's test ridden again on the joined tree); tests/sim/field/
+     ledger-ride.test.ts 85 (4:47:48 to 4:50:42 AM).
+   - THE TEETH, three throwaway turns of the cure, each ridden alone on the row's test and the cured file laid
+     back by cp after each (md5 2c4bd4dbea50807d577c238076e8e0ed read after the last):
+       A. `=== false` turned to `!== true` (a start that does not say is read as a first defeat): exit 1, 2
+          failed, 18 passed: clause (6) at both views, "expected 181 to be 10" (4:50:57 to 4:51:01 AM).
+       B. the wave clock's comparison turned off: exit 1, 2 failed, 18 passed: clause (5) at both views,
+          "expected 181 to be 10" (4:51:01 to 4:51:05 AM).
+       C. `least > sum` turned to `least !== sum` (the setting made a cap as well): exit 1, 2 failed, 18
+          passed: clause (4) at both views, "expected 181 to be 182" (4:51:05 to 4:51:10 AM).
+
+4. FOUR PICKS, each marked in the code beside the line it rests on (src/sim/field/index.ts, settleRun), each
+   with its undo; working picks once floor reader 9 has read them (the lead's pr247).
+   (i) WHO IS A FIRST DEFEAT. The ruling says "a saves first defeat"; the contract gives one word, `false`
+       alone says it; a start that says nothing is read as told true, as the contract's builder laid it, so
+       no ride that does not say it is moved. Undo: read `!== true`.
+   (ii) "AT OR AFTER THE FIRST BOSS" names no clock; BALANCE.md l.759 says "the first boss time": the wave
+       clock at or past the time of the level's first fight. The wave clock stands still through a boss's
+       ring (exact-rules F2), so a defeat INSIDE the first boss's fight is "at": it pays. Undo: one comparison.
+   (iii) THE LINE IT IS WRITTEN IN. The ruling names the bank and no line; exact-rules G3's table has none:
+       what is added lies in the floor's line (`defeatFloor`), and is named apart (`firstDefeatGold`). Undo: a
+       line of its own in LINE and in the receipt (the results screen's binder would then need a row for it).
+   (iv) NO LAND FACTOR. "one setting of the data" and no land: the setting is whole gold as it stands, not
+       multiplied by the land's gold factor as the floor is. Undo: `* factor`.
+
+5. WHAT MOVES. src/data/MANIFEST.json MOVES on this name: by the join of the data builder's c8fb2bac, made by
+   his maker; I made none. NO STORED RIDE is renewed by me (the lead renews once, on his GO). Which rides the
+   rule moves: those alone whose start says `defeatedBefore: false` and that end in a defeat at or after the
+   first boss time under the setting. STATED, from the code: no start of the tree says it today but the tests
+   that name it (bots/riders.ts lays it only where its caller gives it, l.196; src/app does not say it yet:
+   the apps builder lays it in src/app/core.ts himself). So until a caller says it, no ride moves.
+
+6. WHAT A PLAYER SEES (once the app says the word). A new save's first ride that ends in a defeat while the
+   first boss fights or after: the Defeat screen's whole is the setting where the ride earned less, and the
+   line "Base pay" (src/ui/binders/results.ts l.55 reads the receipt's defeatFloor) carries the floor and what
+   was added; gold kept and the quarters as before. A ride that earned more banks what it earned. A defeat
+   before the first boss time, every later defeat of that save, End the run, Restart and Leave: as today.
+
+7. NOT DONE, and what I did not run.
+   - npm test whole, the build, the bots, the play proof: NOT RUN (K1's and the lead's to deal).
+   - Floor reader 1's tests/bots/first-defeat-pays.test.ts (agent/fr1-o2964, 80528bb9) is not on this tree and
+     was NOT RIDDEN. READ, from the text he sent (md5 f1064cc805f323c7609e3e6a6dfb4cf2, l.69): its start is
+     riderStart('none', ...) with no word of defeatedBefore, so by pick (i) it stays red until its start says
+     `defeatedBefore: false`: his file and the riders builder's, told to both with this head.
+   - A land whose gold factor is not the first land's (pick (iv)) is held by no clause. The real loop is not
+     ridden by this file.
+   - The app's word (src/app/core.ts, the save's own receipts): the apps builder's.
+   - Floor reader 9's four named things of c2125269 (3:34:30 AM), no condition, stand NOT DONE: (1) no ride
+     turns a line of the game; (2) the second expect holds by the making of the rides; (3) a clause in the
+     file, not a file beside it (the keeper's to say); (4) the comment at l.577 of tests/sim/rider/
+     rise-pool-ride.test.ts names levelId at src/sim/index.ts, it stands at src/sim/contract/data.ts l.88:
+     mended when that file next changes.
+   - Floor reader 9's word on the join's message (4:43:28 AM): "PASSED by floor reader 5 at 4:25:47 AM" in the
+     message of b88259e1 is the data builder's word to me (his mail of 4:30:55 AM), not read by me.
+
+8. THE HOUR, for the record. agent/rider-rise-pool-toad c2125269 was pushed 3:35:04 to 3:35:08 AM on K1's line
+   after floor reader 9's PASSED of 3:34:30 AM and read back; the lead counted it a no-mover (lb240p). The
+   fetch of c8fb2bac on K1's GO of 4:32:47 AM: exit 0, 4:38:00 to 4:38:02 AM; its 38 blobs by their ids: exit
+   0, 4:38:27 to 4:38:29 AM, none lacking after; no path moved by both sides. The two joins on K1's GO of
+   4:41:55 AM and floor reader 9's word of 4:43:28 AM: each exit 0 (4:43:34, 4:43:42 AM), status clean before,
+   between and after. SLIPS: no push from 2:55:40 to 3:35:08 AM (39 minutes), and none of this name since
+   (held by the lead's lb240i (4) and K1's line: nothing of it may be pushed before the PASSED).
+
 ## Dec 13, 2026, 3:32 AM MT: ROW O3498, ITS REST: THE VENOM TOAD'S OWN POOL AT A FALL AND A RISE, BY NAME: NO MOVER
 
 A NEW NAME, agent/rider-rise-pool-toad, over 9515303ce5862a55cca8eb2aba885a5ce6ff5f99 (my barrel head, at origin
