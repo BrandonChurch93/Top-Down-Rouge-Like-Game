@@ -6,6 +6,8 @@ import { boughtOf } from './bought';
 import { CODE_DEED, CODE_SCREEN, codeRead, laidIn } from './code-in';
 import { keepKeys, keptKeys } from './keys-kept';
 import { loanAt } from '../sim/cards/index';
+import { toolTold } from '../sim/cards/told';
+import type { ToolWord } from '../sim/cards/told';
 import { mix32 } from '../core/rng';
 import { capRow } from '../core/window';
 import type { WindowSpec } from '../core/window';
@@ -633,6 +635,8 @@ const BACKGROUND = 'background';
 /** A card of the open hand as a control names it, by its visible position; and what every tool's control begins with. */
 const HAND_CARD = /^card:(\d+)$/;
 const HAND_TOOL = 'run.card.tool_';
+/** The word the rules tell of a tool that can act (src/sim/cards/told.ts `ToolWord`); every other word is a dim tool's. */
+const TOOL_READY: ToolWord = 'ready';
 /** The player's setting that governs a focus lost while the page is still seen (GAME-PLAN-settings.md l.56). */
 const PAUSE_ON_FOCUS_LOSS = 'pause_on_focus_loss';
 /** The save's word for a Take over asked of this page (src/app/save/saves.ts, ClaimEvent), and the rules' word for Pause's checkpoint. */
@@ -3150,7 +3154,19 @@ export function createCore(options: CoreOptions): Core {
    * THE FINGER'S REST ON THE OPEN HAND (`Core.handRest`; kit/addenda/037, rule 4): what the finger landed on
    * and the page steps it has rested since. Null: no finger rests.
    */
-  let resting: { on: { card: number } | { tool: string }; steps: number; read: boolean; bare: boolean } | null = null;
+  let resting: { on: { card: number } | { tool: string }; steps: number; read: boolean; bare: boolean; word: string | null; again: boolean } | null = null;
+  /**
+   * A TAP ON A DIMMED TOOL OPENS ITS REASON (the lead's pr248 (3) of Dec 13, 2026, 12:37 AM MT: "a tap on a
+   * DIMMED tool opens its reason too, since a dimmed tool takes no other input (SCREENS-run.md l.1049, LR493: on
+   * a tap or on focus). Keys and controller: on focus."; kit/addenda/037, rule 5: "their reason on demand"): the
+   * tool whose words a tap has opened, by its name in the layout, and the number of the hand that held it. The
+   * words are the fact of the finger's rest (`RunFacts.handDetail`), so the caption is the one a rest lays.
+   * PICK (the ruling names no end of the reason; SCREENS-run.md l.1049 calls it "a tooltip"): it stands until
+   * a finger lands on the hand again (a second tap on the same tool closes it), until a focus comes to a control
+   * of the hand, or until its hand no longer stands open to a finger. To undo an end: its line at `handRest`,
+   * `handLift`, `handFocus` or `restStep`. Null: none is open. A `let` of this closure: in no model, in no save.
+   */
+  let tipped: { tool: string; hand: number } | null = null;
   /**
    * THE VERY NEXT ACT IS A FINGER'S TAP ON A CARD (the lead's cm192 and cm194 on RULES.md l.87, ruling 10; the
    * scaffold builder's yes of Dec 10, 2026, 9:08 PM MT): set by the lift of a tap that landed on a card
@@ -3290,6 +3306,10 @@ export function createCore(options: CoreOptions): Core {
    */
   function handFocus(control: { id: string; name: string } | null): void {
     const on = control === null || !focusable(sim === null ? null : sim.state) ? null : handOn(control);
+    // A focus come to a control of the hand closes the reason a tap had opened (`tipped`): its own words stand.
+    // The page tells the focus at every picture, so only a focus that was not there before counts.
+    const before = ui.handFocus ?? null;
+    if (tipped !== null && on !== null && (before === null || JSON.stringify(before) !== JSON.stringify(on))) { tipped = null; if (resting === null) ui.handDetail = null; }
     if (on !== null || (ui.handFocus ?? null) !== null) ui.handFocus = on;
     // Ruling 10: "with a controller or keys, moving the focus opens". The mouse's focus is a focus (rule 4 above).
     if (on !== null && 'card' in on && (ui.handOpen ?? null) !== null && ui.handOpen !== on.card) ui.handOpen = on.card;
@@ -3310,6 +3330,11 @@ export function createCore(options: CoreOptions): Core {
     const open = restable(sim === null ? null : sim.state);
     // The focus's fact goes with the hand, untold.
     if (!focusable(sim === null ? null : sim.state) && (ui.handFocus ?? null) !== null) ui.handFocus = null;
+    // A reason a tap opened goes with the hand that held it.
+    if (tipped !== null) {
+      const overlay = !open || sim === null ? null : sim.state.run.overlay;
+      if (overlay === null || overlay.kind !== 'hand' || overlay.handNo !== tipped.hand) { tipped = null; if (resting === null) ui.handDetail = null; }
+    }
     if (resting === null) return;
     if (!open) { resting = null; ui.handDetail = null; return; }
     resting.steps += 1;
@@ -3321,8 +3346,9 @@ export function createCore(options: CoreOptions): Core {
    * too acts at the lift of a tap and never by a long press.
    */
   function handRest(control: { id: string; name: string }): boolean {
-    // A finger that lands anew ends the rest of the one before it.
-    if (resting !== null) { resting = null; ui.handDetail = null; }
+    // A finger that lands anew ends the rest of the one before it, and the reason a tap had opened (`tipped`).
+    const was = tipped;
+    if (resting !== null || tipped !== null) { resting = null; tipped = null; ui.handDetail = null; }
     if (!restable(sim === null ? null : sim.state)) return false;
     const on = handOn(control);
     if (on === null) return false;
@@ -3331,7 +3357,7 @@ export function createCore(options: CoreOptions): Core {
     // long press chooses nothing. PICK (addendum 037 rule 4 names "the sheet over the card"; the look's RULES.md
     // l.23 calls this one a pane, and it says the whole card already): no sheet is laid for a rest on it. To
     // undo: `bare` out, and the sheet is laid over the pane's row.
-    resting = { on, steps: 0, read: false, bare: control.name === PANE };
+    resting = { on, steps: 0, read: false, bare: control.name === PANE, word: 'tool' in on ? control.id.slice(HAND_TOOL.length) : null, again: was !== null && 'tool' in on && on.tool === was.tool };
     return true;
   }
   /**
@@ -3349,8 +3375,15 @@ export function createCore(options: CoreOptions): Core {
     const read = resting.read;
     // The lift of a tap on a card: the act that follows is the finger's (`tapped`).
     tapped = !read && 'card' in resting.on;
+    const { on, word, again } = resting;
     resting = null;
     ui.handDetail = null;
+    // The lift of a tap on a tool the rules tell dim: its words open (`tipped`), unless this tap closes them.
+    const state = sim === null ? null : sim.state;
+    if (!read && !again && word !== null && 'tool' in on && restable(state) && state.run.overlay !== null && state.run.overlay.kind === 'hand') {
+      const told = toolTold(state, state.run.overlay) as unknown as Record<string, string>;
+      if (told[word] !== undefined && told[word] !== TOOL_READY) { tipped = { tool: on.tool, hand: state.run.overlay.handNo }; ui.handDetail = on; }
+    }
     return read ? 'read' : 'tap';
   }
 
