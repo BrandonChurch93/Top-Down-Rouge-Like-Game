@@ -1,5 +1,94 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 219: NO MOVER (ONE TEST FILE AND THIS RECORD; NO LINE OF THE RULES). ROW O3282's WAIT: THE MEND OF J 165 (6513ac11) LAID ON MY ONE LINE, THE SAME 27 LINES; TWO CONTROLS RED AS LOOKED FOR. AND THREE READINGS FOR THE KEEPER
+
+WRITTEN 2:48 AM MT, Dec 13, 2026 (clock read). Branch `agent/boss_builder-o3030-one`, one commit over
+98d26a4e6f921dd2136a336251e4e26aacfc8f06 (J 218). Never rebased, never forced, no amend. NO MOVER: a test
+alone, no line of src, no stored ride, MANIFEST not touched.
+
+### THE FAULT, MINE, NAMED 2:45 AM
+
+The keeper asked (2:38 AM) whether 6513ac11ad4de6b8bf47a3816c63fe91d70deaed lies under my head; the tools
+builder's twelfth watch (f5fad1cc, row O3282; the lead's pr269 (7)) waits on it. MEASURED: it does NOT
+(`git merge-base --is-ancestor`, exit 1). It is the tip of agent/boss_builder-taps-off at origin, ONE commit
+over 2e6ba7aef68d745d0d62da26e1cf42739fd0d7af (J 164, which is on my line): J 165 of Dec 11, 10:12 PM MT. My
+one line was joined over J 164 and J 166 and never took J 165; I did not name that head in my list of the
+queued. So on 98d26a4e the test was still the blob before the mend (3549fe9355191b62d389701a2dc684eb306beb9c).
+
+### A WORKING PICK (rule 24), told to the lead and the keeper 2:45 AM
+
+The same 27 lines are laid here as a new commit, and 6513ac11 is not joined. The file was written from the
+blob of 6513ac11 itself (02f60ce754198315c6250419d87f8747102860cc, in my store; no fetch):
+tests/sim/boss/escape-gems-ride.test.ts, md5 43ce54e60aee35774f4183134f403e07, 422 lines (395 before; +27, 0 out).
+UNDO: this commit left out (`git revert`), and 6513ac11 landed as its own head; its 49 lines of this record
+(J 165, whole) then meet this file in a knot that is mine to untie.
+J 165's own record is NOT in this file: it lies in work/reports/boss_builder.md of 6513ac11, l.3 to l.51.
+
+### WHAT THE MEND IS (J 165, said again short)
+
+`buildModules()` (src/sim/index.ts) hands every sim of a file the SAME module objects. Each ride of this
+test laid a new watch over the field's `place` on top of the last, and the control took the field's
+freePlaceAlong away and never set it back. The mend: `rideOnce` keeps the field's two doors, calls the ride
+(now `rideWatched`) and sets both back in a `finally`. One clause more, the seventh: "after the rides, the
+control's among them, the field's `place` and its freePlaceAlong are the module's own again".
+
+### MEASURED on this tree (98d26a4e's with the one file laid), each alone, niced, --fsModuleCache=false, nothing beside it
+
+- mend-1 (2:45:55 to 2:46:07 AM): tests/sim/boss/escape-gems-ride.test.ts, 7 passed of 7, exit 0. Low 2,252 MB.
+- Type check alone (tsc-219, 2:46:52 to 2:47:13 AM): exit 0. `node tools/skips.mjs --check` (skips-219, 2:47:19
+  to 2:47:25 AM): PASS, 171 rows, exit 0.
+
+### TWO CONTROLS (one line of my own test turned each, in no commit, the file laid back and its sum 43ce54e60aee35774f4183134f403e07 read back; under floor reader 9's line of 1:51:03 AM and K1's of 12:35:03 AM)
+
+- c1 (2:46:14 to 2:46:26 AM), aimed at the expect of l.418: the `finally` does not set `place` back. Exit 1,
+  1 failed of 7, the seventh clause at l.418: "expected [Function] to be [Function place]". AS LOOKED FOR.
+  Low 2,252 MB.
+- c2 (2:46:34 to 2:46:46 AM), aimed at the expect of l.419: the `finally` does not set freePlaceAlong back.
+  Exit 1, 1 failed of 7, the seventh clause at l.419: "expected undefined to be [Function freePlaceAlong]".
+  AS LOOKED FOR. Low 2,251 MB.
+
+### NOT SHOWN RED, NOT RUN
+
+- NOT SHOWN RED: the seventh clause's two expects that stand for its ground: l.416 ("the rides" greater than
+  0) and l.420 (the module's own freePlaceAlong is defined). No control aimed at them.
+- NOT SHOWN on this tree: the tools builder's watch red without the mend. That is his measure on his head
+  (STATED by the keeper, 2:38 AM); his tool is not on this tree.
+- NOT RUN: every file but tests/sim/boss/escape-gems-ride.test.ts; the file with ESCAPE_RIDE=all; the whole
+  list; a build; the browser; stills.
+- Files of another hand touched: NONE.
+
+### THREE READINGS FOR THE KEEPER (his ask of 2:31 AM by the lead's idle12; nothing ridden, nothing committed for them), each sent as a sheet
+
+Read on 98d26a4e6f921dd2136a336251e4e26aacfc8f06. Neither 02dfdff035c829feb1a1b9021385ca3a125d15e6 nor
+48c727d8190b75617725200e34f229c76987478a is in my store: what lies under either is UNKNOWN on my seat.
+- (2) FLOOR READER 3'S LOT AZW AGAINST THIS RECORD (sent 2:37 AM). The one test file for each of his six WHOLE
+  rows: O2935 call-marks-clear.test.ts; O2979 middle-boss-payment-flies.test.ts; O3029
+  middle-boss-fall-no-hand.test.ts; O3059 middle-boss-shower-run-end.test.ts; O3132 wayout-real-reader.test.ts;
+  O3177 six-rides.test.ts (all of tests/sim/boss). BEWARE: the groups of O2979's and O3029's files are a
+  describe.skipIf on their stored ride; where it skips, a green exit proves nothing. Of his 17 NONE: ten are on
+  my head by their shas; O3090's 042c292b28bc029abad8c5d1b173e544602ffb4b is NOT (its own head, a join owed);
+  six have nothing on my head (O290, O955, O1939, O1980, O2671, O3266). His read on O3388 is of a tree I do
+  not hold; on my head B340 and B612 are keyed `bossBeat` (src/data/sound-triggers.json l.2976 to l.2979,
+  l.5052 to l.5055) since J 177.
+- A WORD OF MINE SET RIGHT: my line to the keeper of 2:00 AM named O3298 and O3293 built by their shas. The rule
+  is on my head and the test I rode was tests/data/sound-triggers.test.ts. The lands' own tests those rows name
+  (tests/lands/la7/pounce-lunge-sounds.test.ts, tests/lands/la1/maul-whirl-second-tell.test.ts) are no paths
+  of my head and were NOT ridden by me.
+- (1) THE PICK MARKS OF MY FILES OF src/sim/boss (sent 2:44 AM). tools/picks.mjs was NOT RUN (the lead's); its
+  rule of a mark was ported by reading into a script of my scratch. 178 marks: index.ts 114, breaker-la1.ts to
+  breaker-la8.ts 56, beats.ts 4, kit.ts 4. READ from each mark's own words: 135 name their line by its tag, 43
+  do not; 120 say their undo, 58 do not (index.ts 42); 4 say RULED, 35 name a ruling, 139 name none. NOT READ:
+  each mark against every later ruling. THE MEND OWED, after the tenth has landed (pr260 (2)): the 58 undos,
+  the tags of the 43; comments alone.
+- (3) THE CLAUSES OF tests/sim/boss NOT SHOWN RED BY A CONTROL, BY THIS RECORD (sent 2:44 AM). By the record's
+  own words, still open: ring-gate.test.ts (33 clauses; it came with the cure a7b42134 and no control is
+  named); sinkhole-two-disks.test.ts (the soft expects each where another fails);
+  entry-first-key-holds-the-spawn-line.test.ts (B); giant-helper-child.test.ts clause 1; breaker-la8.test.ts
+  (O679's three, by clause UNKNOWN); ringspot-wall-solids.test.ts (5); escape-gems.test.ts l.124;
+  field-walls.test.ts (controls inside the test alone). By pattern, a lead and no proof: six files more of
+  mine. 171 of the 356 files this record never names by file; of them I say nothing.
+  MY NEXT GUARD: one control on tests/sim/boss/ring-gate.test.ts.
+
 ## J 218: NO MOVER BY ITSELF (ONE TEST FILE AND THIS RECORD; NO LINE OF THE RULES). ROW O3557, WHAT J 217 LEFT: EACH EXPECT BY ITSELF, AND TWO RIDES OWED TO THE RECORD
 
 WRITTEN 2:28 AM MT, Dec 13, 2026 (clock read 2:28:59 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
