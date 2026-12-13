@@ -3,6 +3,133 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-CG, Dec 12, 2026: THE THREE UNKNOWNS OF RIDERS-CF SECTION 7 (the lead's rb47, 6:53 PM MT). A REPORT ONLY. Read on 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa: the first attempts of LA3.8 and LA3.9 ridden again with a second reader (7:02:12 to 7:05:59 PM MT), and LA3.8 a third time with a reader of the runs in which he does not steer (7:14:52 to 7:16:50 PM MT)
+
+No number of the game is turned, no mark is added, no row is closed, no lever is pulled or proposed. RIDES_WITH is empty; no stored ride, no record, no table of bots/out/ and no MANIFEST moved. The harm these tables count is that of a test rider who is blind to a wind-up with no mark (the lead's ruling of Dec 6, 2026, 3:56 PM MT); part 2 below is about that very blindness, and what it finds is about the picture a player sees, not about the rider.
+
+### 0. What was run (MEASURED)
+
+- p4, `nice bash /tmp/t93/run.sh` (md5 424295de35dcc0ef6d09c035eec12aee; reader probe2.mjs, md5 817dc36e0265fc8ca03bb83f549f55ff): LA3.8 and LA3.9, seeds 0 to 7, 16 rides, the stored steers of bots/records/campaign-la3-bfd6a73f-2026-12-12.json's road ridden by the same rider on the same tree; BEGAN 7:02:12 PM free 1,842 MB, exit 0, END 7:05:59 PM free 1,840 MB, lowest 1,841 MB; 16 of 16 "same as stored: true" (route and steps equal to the record's).
+- p5, `nice bash /tmp/t93/run3.sh` (md5 36277c66ef7b1f25b9337f954e57c3ea; reader probe3.mjs, md5 ef03ca7b71dfd46555ae6f8ed20f51d3): LA3.8, seeds 0 to 7, 8 rides; BEGAN 7:14:52 PM free 1,840 MB, exit 0, END 7:16:50 PM free 1,839 MB, lowest 1,840 MB; 8 of 8 "same as stored: true".
+- Both on the prober's line (GO of 7:02:07 PM and of 7:14:46 PM), alone, niced; /tmp/t85/cut's status the same by cmp before and after (`?? node_modules` alone). The readers only read the state at each step; they write under /tmp/t93 alone (2,625,500 B after p5). Nothing of the tree was written.
+- Lengths are in L (the knight's own length of the plan), a second is 60 steps, health is in points as the rules count it. LA3.8's first fight is the Dread Drowned Bell-Captain (a Warlord in its stronger form), warned at 3:30 of the wave clock (step 12,600).
+
+### 1. The first fight of LA3.8: bodies, not harm alone
+
+(a) How many Mire Trolls stood in the ring at each of the four deaths, and where (MEASURED, p4).
+
+| seed | death at step | Mire Trolls in the ring | where (from the rider; from the ring's middle; its health) | what else stood in the ring | the last hits |
+|---|---|---|---|---|---|
+| 0 | 21,227 | 1 | 2.9 L; 0.8 L; 90 percent | the boss and its part | Muster Line twice, 30 steps apart, 12.6 each |
+| 2 | 16,332 | 1 | 2.3 L; 1.1 L; 91 percent | the boss and its part | Muster Line twice, 30 steps apart, 12.6 each |
+| 5 | 15,267 | 2 | 0.0 L (on him) and 1.0 L; 4.9 and 4.0 L; 39 and 47 percent | the boss and its part | a Shield Shove, then four touches of a Troll 30 steps apart, 12.6 each |
+| 7 | 15,456 | 2 | 0.1 L (on him) and 1.7 L; 3.3 and 2.8 L; 23 and 17 percent | the boss and its part | Scimitar Reave 26.4, then two touches of a Troll |
+
+- Never more than 2 Mire Trolls were alive at once in any of the 8 rides, and never more than 6 guards (the cap). Guards come four to a call: Bog Drowned, Marsh Leech, Mire Troll, Bog Drowned. Their health as the state holds it: Mire Troll 290.2, Marsh Leech 52.8, Bog Drowned 21.1.
+- So it is not a crowd of Trolls. It is one or two Trolls that live long: a Troll's mean life was 16.3, 21.9, 18.1 and 19.9 s in the four rides that died in the fight, and 12.5, 12.9 and 6.5 s in the three that did not (seeds 1, 4, 6; seed 3 died on the field at 152.5 s and met no fight). A Bog Drowned guard lived 0.7 to 5.2 s, a Leech 1.7 to 8.5 s.
+- Seconds with a Troll within 2 L of him, of the seconds a Troll was alive: 66 of 125, 17 of 44, 24 of 38, 27 of 40 in the four deaths; 17 of 55, 25 of 65, 5 of 19 in the others.
+
+(b) What dealt the harm of that fight, 8 rides summed (MEASURED, p4): 683.7 health.
+
+| attack | hits | health |
+|---|---|---|
+| the touch of a Mire Troll (guard) | 24 | 302.3 |
+| Shield Shove of a Mire Troll (guard) | 11 | 138.5 |
+| Muster Line of the boss | 9 | 113.3 |
+| Scimitar Reave of the boss | 4 | 105.6 |
+| Cut-in of a Marsh Leech (guard) | 1 | 12.6 |
+| the touch of a Marsh Leech (guard) | 2 | 11.4 |
+
+The Trolls dealt 440.8 of 683.7 (64.5 percent); the boss's own two attacks 218.9 (32.0 percent).
+
+(c) What the rider did among them (MEASURED, p4 and p5).
+
+- He rides round the boss at a mean of 2.6 to 3.0 L and makes 1.4 to 1.8 L a second of ground of the 3.5 to 3.9 L a second he rides: his steering turns at nearly every thought. In LA3.9's fight (the Marsh-Gas Ferryman, whose guards are Bog Drowned alone) he makes 2.3 to 2.6 of 3.5.
+- At the 24 touches of a Troll his steering was: none (he stood) 13, toward the Troll 4, across 1, away 6. At the 11 Shield Shoves: none 8, across 3. The Shove's tell began 51 steps (0.85 s) before each, the Troll 0.9 to 1.0 L off; no ground mark lay (the plan gives a regular none, part 2).
+- THE RUNS IN WHICH HE DOES NOT STEER (p5: every run of half a second or more without steering inside the first fight): 34 runs, 51.5 s of 535.5 s of fight (9.6 percent). In 29 of the 34 (48.6 s) the boss's Muster Line lay in the state at the run's start or a second in (its tell or its marching row); in 2 more a Scimitar Reave's tell; in 3 (1.8 s) no mark of the boss.
+- THE HARM IN THOSE RUNS (a hit inside a run or within half a second of its end): 226.7 of the fight's 683.7 health (33.2 percent) in 9.6 percent of its time, and all of it a Mire Troll's: 12 touches (151.1) and 6 Shield Shoves (75.6). Not one hit of the Muster Line fell in them: its 9 hits fell while he rode. By ride: seed 0: 6 hits 75.6 inside, 9 hits 106.4 outside; seed 1: 1/12.6, 2/25.2; seed 2: 3/37.8, 6/103.2; seed 4: 2/25.2, 4/64.2; seed 5: 4/50.4, 3/37.8; seed 6: 0, 1/12.6; seed 7: 2/25.2, 8/107.6.
+- The plainest case, seed 5: from step 15,019 he stood 3.5 s, 1.2 L inside the wall and 5.0 L from the boss, the Muster Line told and then marching; two Trolls 2.6 and 3.2 L off at the start, on him (0.0 L) and 1.0 L off at the end; health 51.7 to 14.6; dead 33 steps later.
+- With no Troll near, the same standing costs nothing: seed 6 (the one clear) stood 4.6 s and 4.0 s in the row's gap with no guard alive and lost no health; seeds 1, 2 and 4 hold runs of 2.5 to 4.0 s with no guard alive and no loss.
+
+(d) Why he stands (STATED by reading; the cost of each heading was not logged, so the last step is not measured).
+
+- The plan's card W4, Muster Line (game-plan/ENEMIES-bosses.md l.519 to l.527): a row from wall to wall of the ring marches across it; it hurts along its whole length; it "has one gap 2.1 L wide"; l.526, "What the rider does: ride to the gap." The land's card: "one clear aisle 2.1 L wide" (game-plan/boss-cards/LA3-blighted-mire.md l.137).
+- The rider's own rule of steering (bots/policy.ts, steerOf, l.1288 `judge(0, 0)` before the ring of headings) takes standing still when the place of every heading costs more. In a gap 2.1 L wide with the row's mark on both sides, standing is the cheapest place until the row has passed. That is what the plan asks of a rider.
+- What the plan's words leave to the guards meanwhile (game-plan/ENEMIES-bosses.md l.485): "Only one guard attack is allowed at a time, and none may cut off the rider's way out. During the Warlord's own tells, guards keep their distance (2 L) and do not attack." The rules hold the guards in the Warlord's TELL (1.2 s for W4) and free them in its strike, which for W4 is the whole march of the row. The words "none may cut off the rider's way out" are not built (src/sim/boss/warlord.ts l.68: "the plan names no measure of a way cut off"). A Mire Troll is Heavy: the knight slides round it at `rider_heavy_block_mult` 0.55 (game-plan/BALANCE-feel.md l.250, l.509), and its touch hurts.
+- So, as read: he rides to the gap as the card says, the row is still marching, a Troll with 290.2 health that his weapons did not fell in 16 to 22 s walks into the gap, and of the places he may take the gap with a Troll on it still costs him least by his own rule. UNKNOWN: whether a player in that gap has a better place (it would take the picture and a hand on the stick); whether the rider's weighing of a Heavy body's touch against a boss's mark is the one to keep. That weighing is a number of the rider (bots/), not of the game; I turn none here.
+- UNKNOWN still: seed 0 held 58 steps with the cards of two guards under way at once; the role's stated exception is a guard held by a Freeze or a stun (warlord.ts l.64 to l.67); whether one was held then was not read.
+- UNKNOWN: whether the same standing shows under the Muster Line of the other lands' stronger Warlords (LA1's Dread Skull-Banner Warchief among them); no land but 3 went through this reader.
+
+### 2. The Shield Shove with no mark seen (8.2 percent of the health lost in LA3.8)
+
+What the 8.2 percent is (MEASURED, RIDERS-CF and p4): 144.2 health = 11 Shield Shoves of Mire Troll guards (138.5) and 1 Hook of a regular Bog Drowned (5.7). All 11 Shoves are in the first fight, by guards (form `helper` in the state).
+
+Is a warning owed by the plan's words? YES (STATED, read on the same tree):
+
+- game-plan/ENEMIES-behaviours.md l.168, the Heavy Shieldbearer's Shield Shove: "Tell: No ground mark for a regular (LR467 (1)). The wind-up is the warning, 0.85 s. Sound: plate rasp, low grunt."
+- game-plan/ENEMIES-behaviours.md l.36: no ground mark for a regular; the warning is the painted wind-up, the body planted and the aim locked for the tell.
+- game-plan/ENEMIES-rosters.md l.285 (the Mire Troll): no ground mark for a regular, the wind-up is the warning (LR467 (1) point 3).
+- game-plan/ENEMIES-bosses.md l.485: the guards "use their regular moves and tells".
+- game-plan/boss-cards/LA3-blighted-mire.md l.141: a guard's normal attacks follow the regular rule on their own plain cards, with no ground mark for a close strike (LR467 (6)).
+- So no ground mark is owed and none is missing. What is owed is the wind-up on the body for 0.85 s, and its sound.
+
+Is one drawn? In the rules, yes; on the screen, NOT for a guard on a stand-in body (STATED by reading the code; no picture was made and no browser run, by the lead's rb31 and the prober's leaves).
+
+- The rules hold the tell: `Enemy.act.state` is `tell` for 51 steps (0.85 s) before each of the 11 Shoves (MEASURED, p4), the Troll 0.9 to 1.0 L off.
+- The Mire Troll has no painted body of the regular's size: `PAINTED` in src/world/bodies/index.ts (l.42 on) lists bodies of land 1 alone, so the scene draws its stand-in for it.
+- The stand-in shows a wind-up by code for three forms only: src/scenes/level/kinds.ts l.1001, `WIND_UP_FORMS = ['regular', 'elite', 'namedElite']`, with its own word above it: "the lead's order of Dec 3, 2026, 5:17 AM MT ... a regular and an elite". It is read at src/scenes/level/model.ts l.5007 (the wind-up handed to the body) and l.7034 (the body laid over the pack while it winds up). A guard is of the form `helper`: it gets neither. The forms `event` and `child` get neither as well.
+- tests/scenes/level/wind-up.test.ts holds no case of a helper.
+- A painted body does show it for a helper: src/world/bodies/clip.ts l.539 reads the act's state of any form (l.352: "so that no form of the code can hide a tell"), and land 1's three painted regulars are named for `helper` (index.ts l.43 to l.52). So the guards of the Keep's Warlord in land 1 show their wind-up; this is not a fault of the first ten minutes, by my reading.
+- The sound: src/data/sound-triggers.json holds a row for `enemy_la3_mire_troll|Shield Shove|tell` (l.8418). Whether it plays for a helper: UNKNOWN (not run).
+
+IS IT A FAULT: by the plan's words, yes, as a candidate for the keeper's row: a guard of a Warlord (form `helper`) on a stand-in body strikes with a regular's attack and shows no wind-up, where the plan says the wind-up is its only warning. Where it reaches: every guard of lands 2 to 8 that is not painted, and by the same list every `event` body and `child` on a stand-in. Owners: the scene (src/scenes/level/kinds.ts l.1001, one list) for the stand-in; the bodies' painter for the Mire Troll's painted wind-up keys when they are painted. It is not mine to turn and I turned nothing.
+
+What it is NOT: it is not what killed the rider. The rider is blind to every wind-up with no mark, drawn or not; a drawn wind-up would move none of these figures. The 8.2 percent stays a measure of the rider's blindness, and the fault above is the player's, found beside it.
+
+### 3. The field of LA3.9 before 3:30 against LA3.8 (MEASURED, p4, 8 rides each; the clock running)
+
+(a) What came before 210 s, sum of 8 rides.
+
+| kind | LA3.8 | LA3.9 |
+|---|---|---|
+| Bog Drowned, regular, plain | 1,904 | 2,615 |
+| Bog Drowned, regular, tougher | 765 | 0 |
+| Marsh Leech, regular, plain | 512 | 1,300 |
+| Marsh Leech, regular, tougher | 740 | 0 |
+| Venom Toad, regular, tougher | 440 | 343 |
+| Marsh Leech, event | 91 | 52 |
+| Bog Drowned, event (tougher in LA3.8, plain in LA3.9) | 49 | 60 |
+| Marsh Leech, elite | 8 | 8 |
+| Sunken Peddler | 8 | 7 |
+| Coven Mire Witch, named elite | 7 | 6 |
+| all | 4,524 | 4,391 |
+
+- The same kinds, in nearly the same count (LA3.9 3 percent fewer, with fewer ride-seconds: three of its rides died before 210 s against one). A mean ride, by 30 s of the wave clock: LA3.8 55.3, 80.0, 81.0, 74.1, 96.8, 94.6, 107.6; LA3.9 51.1, 79.6, 82.3, 79.4, 103.1, 104.6, 119.0.
+- The one difference of kind: LA3.9's Leeches and Bog Drowned come plain where LA3.8's come in their tougher turn. The plan, game-plan/ENEMIES-behaviours.md l.719: "Levels 9 and 10: ... Start with plain pursuit". STATED from src/sim/director/tier.ts (its pick 7): the tougher turn moves nothing of health, damage or experience (the lead's ruling of Dec 7, 2026, 9:22 AM MT, quoted at its head); what a tougher body does differently is its cards' (l.717). So by the rules LA3.9's field is equal in health and damage and the plainer of the two in what its bodies do.
+- Alive on the field at a wave second, mean of the rides alive: equal (at 120 s: 46.9 in LA3.8, 46.6 in LA3.9). Within 2 L of the rider over 0 to 120 s, by 30 s: LA3.9 3.05, 3.42, 3.42, 3.25; LA3.8 2.94, 2.81, 2.68, 2.90.
+
+(b) The harm before 210 s.
+
+| | LA3.8 | LA3.9 |
+|---|---|---|
+| health lost, 8 rides | 693.5 | 1,014.6 |
+| the touch of a regular Marsh Leech | 62 hits, 353.2 | 71 hits, 416.6 |
+| the touch of a regular Bog Drowned | 30 hits, 170.9 | 48 hits, 281.7 |
+| the touch of the Marsh Leech elite | 11 hits, 138.5 | 23 hits, 297.5 |
+| other | Cut-in 2/25.2, Hook 1/5.7 | Witch 12.9, Toad 5.9 |
+| a minute, by 30 s | 4.2, 4.2, 26.6, 52.2, 37.6, 44.4, 8.6 | 4.4, 14.3, 44.9, 62.8, 74.7, 52.2, 23.6 |
+| a minute, by seed 0 to 7 | 11.7, 36.8, 16.3, 60.2, 22.8, 33.6, 24.8, 8.5 (mean 26.8, sd 16.7) | 76.1, 39.2, 57.3, 63.9, 30.5, 46.6, 21.1, 8.4 (mean 42.9, sd 22.7) |
+
+- The difference by seed, a minute: 64.3, 2.4, 41.0, 3.8, 7.7, 13.1, -3.6, -0.1. Two seeds carry it, 0 and 2: the two rides of LA3.9 that died early on the field (they ended at step 7,980 and step 9,862), and in them the ONE Marsh Leech elite touched him 6 times (77.6) and 7 times (90.6); in LA3.8 the same seeds took 0 hits of it.
+- So the field of LA3.9 before 3:30 is not a larger or a stronger field than LA3.8's by any count here. LA3.9 lost more health there because of one elite in two rides of eight. With 8 rides and a spread by seed as wide as the means (sd 16.7 and 22.7 against a difference of 16.1), I do not call the two fields different. UNKNOWN: why the elite touched more in those two rides (a candidate, not measured: the rider's own rule to fight an elite in sight from inside his weapon's reach, with a shorter build at that hour: seed 0 ended at level 8, seed 2 at level 7).
+
+### 4. What I would ask, and what I did not do
+
+- A QUESTION FOR THE LEAD, with my pick, no number turned: the rider's weighing in the Muster Line's gap is a number of bots/ (how dear a Heavy guard's touch is against a boss's mark). MY PICK: leave it, and count this as what a blind test rider does, until the keeper's row on the guards' wind-up (part 2) and the plan's unbuilt words "none may cut off the rider's way out" (l.485) are settled by their owners; either may change what the gap costs a player, and a rider tuned first would hide it.
+- For the keeper: O3436 (land 3 does not meet the plan's line) and O3437 (the test rider is blind to a wind-up with no mark) stand as they are; one new candidate row from part 2 (a guard on a stand-in body shows no wind-up); and whether a row exists for l.485's unbuilt words is the keeper's to say.
+- NOT RUN: the whole npm test; tsc; tools/skips.mjs --check; tools/picks.mjs; any browser, page or stills run (part 2's "drawn" is by reading the code alone); lands 4 to 8 and land 1 or 2 through these readers; the later attempts of LA3.8 and LA3.9; LA3.10; any ride with a number turned; the sound of the tell.
+- This rev adds lines to this report alone.
+
 ## RIDERS-CF, Dec 12, 2026: THE CAUSE OF WHAT LAND 3 MEASURED (the lead's rb45, 6:03 PM MT). A REPORT, NO CURE. Read on 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa, the first attempts of LA3.8, LA3.9 and LA3.10 ridden again with a reader (6:13:28 to 6:23:28 PM MT)
 
 No number of the game is turned here, no row is closed, no lever is pulled or proposed, and no cause is named that a figure below does not carry. RIDES_WITH is empty; no stored ride, no record, no table of bots/out/ and no MANIFEST moved. The harm these tables count is that of a test rider who is blind to a wind-up with no mark (the lead's ruling of Dec 6, 2026, 3:56 PM MT): section 2 (d) measures how much of land 3's last three levels that blindness is.
