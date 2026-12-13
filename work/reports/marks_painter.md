@@ -324,6 +324,7 @@ The order: the keeper, 8:22 PM (HIGH): LOT LE taken whole; O2610, O2612, O2700 m
   - Alone after: status-shapes.test.ts 7 of 7; limits.test.ts 231 of 231; tsc exit 0; `node tools/skips.mjs --check` PASS.
   - LEFT OF status.ts: 0 of the 172 of Dec 11 (75 less these 75, reckoned). THE SWEEP OF status.ts IS THROUGH: every copy is caught or stood with its ground said. No look is called finished.
   - NOTED, NOT DONE (the floors builder, 1:54 AM, O3535): two comments of mine to turn when I next stand there: src/world/marks/paint.ts l.2198 and tests/world/marks/arena-gates.test.ts l.10.
+- 2:03 AM, Dec 13: A FAULT OF MINE, SET RIGHT: in daaa12140c5d9ef7dd538b15f13e992b039672d1 I wrote "37 own" controls. READ from the tables after the commit: 38 rows of own controls (36 in `controls13.txt`, 2 in `controls14.txt`) and 86 rows of copies; of the 47 asking lines 36 were first red under an own control and 11 under a copy, none under both; two own rows did not show their own line (the first control of l.59 was red at l.58, the first of l.61 red at none) and each has a second row that does. Again a number I had not read; from here I read a count out of the table before I write it.
 
 ## MARKS 253, 8:14 PM MT, Dec 11: LOT LE OF THE KEEPER (8:11 PM): MY OWN 55 OPEN ROWS OF REV 306 READ AGAINST MAIN c8fa7029d88c70e47457b27133c6221084672c38. No branch, no build, no src, no test moved. Row by row, each line pushed (mp202, mp203).
 
