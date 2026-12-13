@@ -20,7 +20,7 @@ import { atan2, cos, hypot, sin } from '../src/core/math';
 import { bossOwn } from '../src/sim/boss/index';
 import { PICKUP } from '../src/sim/field/index';
 import { giantOf, kitOf } from '../src/sim/boss/kit';
-import { slideTo, solidsWithin, wayRound } from './solids';
+import { SLIDE_FREE, slideTo, solidsWithin, wayRound } from './solids';
 import type { Stop } from './solids';
 
 /** The name of the rider's own stream. It is no stream of the rules (RULE_STREAMS) and no draw of the plan. */
@@ -179,6 +179,8 @@ export interface Mind {
   keepsWhen: boolean;
   /** Whether a body that is on him is charged by the gap a heading leaves him (MindOptions.breaksAway); false: every heading alike, the rider of every stored ride. */
   breaksAway: boolean;
+  /** Whether a heading that a stop slows is left out where a free heading leads the same way farther (MindOptions.ridesAlong); false: every heading is judged, the rider of every stored ride. */
+  ridesAlong: boolean;
   /** The When he keeps on this step in the fight that stands (whenKept, by the data he was made with, where keepsNow says so); null where the fight has none and through a move of the giant. Asked only while keepsWhen is on. */
   whenOf: (state: State) => KeptWhen | null;
 }
@@ -298,6 +300,23 @@ export interface MindOptions {
    * with the switch off. It is his mind's alone: nothing of the rules moves. No command of bots/ turns it on.
    */
   breaksAway?: boolean;
+  /**
+   * A named switch, off when absent (row O3749 of work/OWED.md, the riders' own record RIDERS-CX, the fault F3:
+   * "he steers into the field's edge and slides at a share of his speed"; the lead's rb52 of Dec 13, 2026,
+   * 1:15 PM MT, and rb54 of 1:39 PM MT: "ONE NAMED SWITCH FOR EACH OF F1, F2 AND F3 ... each OFF in every ride
+   * a file of bots/ makes"). Off, every heading of the grid is judged by the place it takes him to, slid along
+   * what stops him (landsAt): a heading into a wall is a slower ride along it, and where his goal lies behind
+   * him and bodies follow him the slower ride costs him less of his goal than the free heading along the wall
+   * and no more in bodies while they are not yet near (a body is charged by the nearest pass, bodyGap, which
+   * for a body behind him is the start): he slides on the wall's face at a share of his speed, and a body that
+   * walks slower than he rides gains on him (LA2.5, seed 5 of the stored record of Dec 12, 2026: 225 ticks on
+   * the wall's face at 2.98 of his 4.22 a second, an Alpha Dire Wolf that walks 3.2 behind him, till it and a
+   * body beside him closed him in; work/reports/riders_builder.md, RIDERS-CZ). On, a heading that a stop slows
+   * is not judged where a free heading leads the same way farther (slowedBy); the stand and every free heading
+   * are judged as with the switch off. It is his mind's alone: nothing of the rules moves. No command of bots/
+   * turns it on.
+   */
+  ridesAlong?: boolean;
 }
 
 /**
@@ -340,6 +359,7 @@ export function makeMind(options: MindOptions): Mind {
     rulesReach: options.rulesReach ?? false,
     keepsWhen: options.keepsWhen ?? false,
     breaksAway: options.breaksAway ?? false,
+    ridesAlong: options.ridesAlong ?? false,
     whenOf: (state) => (keepsNow(state) ? whenKept(state, options.data) : null),
   };
 }
@@ -1186,6 +1206,30 @@ function landsAt(about: readonly Stop[], p: Vec, bodyR: number, reach: number, s
   return about.length > 0 ? slideTo(about, p.x, p.y, bodyR, x - p.x, y - p.y) : { x, y };
 }
 
+/**
+ * Which headings a stop slows where a free heading leads the same way farther (the switch Mind.ridesAlong, off
+ * in every stored, judged and table ride; row O3749 of work/OWED.md, the fault F3): one answer for each heading
+ * of `grid`, in its order. A heading is FREE where it takes him to its own straight place (within the rounding
+ * of a push-out, SLIDE_FREE of bots/solids.ts) and SLOWED where what stops him leaves him short of it. A slowed
+ * heading is answered true where some free heading takes him farther along the slowed heading's own slid way
+ * than that way is long: the free heading rides the same way and is not held up.
+ * PICK (game-plan/BALANCE-feel.md l.330 gives the knight's slide along a pillar or wall, "preserves the full
+ * tangential velocity component", and the plan gives the rider no rule of steering): a slowed heading is left
+ * out and not charged, since no charge holds against every pull (a goal behind him pulls by the L); a heading
+ * whose slid way is no longer than that rounding is a stand and is judged as before; where no free heading
+ * leads the same way (a pocket, a gap he is held in) every heading is judged as before. The slower ride is no
+ * place of its own that he loses: the stand is always judged. To undo: the switch off.
+ */
+export function slowedBy(about: readonly Stop[], p: Vec, bodyR: number, reach: number, grid: readonly Vec[]): boolean[] {
+  const ways = grid.map((h) => {
+    const to = landsAt(about, p, bodyR, reach, h.x, h.y);
+    const x = to.x - p.x;
+    const y = to.y - p.y;
+    return { x, y, len: hypot(x, y), free: hypot(x - (h.x / STEER_GRID) * reach, y - (h.y / STEER_GRID) * reach) <= SLIDE_FREE };
+  });
+  return ways.map((w) => !w.free && w.len > SLIDE_FREE && ways.some((f) => f.free && (f.x * w.x + f.y * w.y) / w.len > w.len));
+}
+
 /** The place he judges a heading by (steerOf): where the steering (sx, sy) of the grid takes him in one look ahead, by his own sums. */
 export function ridesTo(state: State, mind: Mind, sx: number, sy: number): Vec {
   const reach = state.build.derived.mountSpeed * mind.senses.lookS;
@@ -1342,12 +1386,18 @@ export function steerOf(state: State, mind: Mind): Vec {
       best = { x: sx, y: sy };
     }
   };
-  judge(0, 0);
+  const grid: Vec[] = [];
   for (let i = 0; i < OWN.headings; i++) {
     const a = (2 * Math.PI * i) / OWN.headings;
     // "+ 0": a rounded -0 is given as 0, as the replay file writes it.
-    judge(Math.round(cos(a) * STEER_GRID) + 0, Math.round(sin(a) * STEER_GRID) + 0);
+    grid.push({ x: Math.round(cos(a) * STEER_GRID) + 0, y: Math.round(sin(a) * STEER_GRID) + 0 });
   }
+  // THE WAY ALONG A STOP (the switch Mind.ridesAlong, off in every stored, judged and table ride; row O3749 of
+  // work/OWED.md, the fault F3): a heading that a stop slows is not judged where a free heading leads the same
+  // way farther (slowedBy). Off, and with nothing that stops him near, every heading is judged, in this order.
+  const slowed = mind.ridesAlong && about.length > 0 ? slowedBy(about, p, senses.bodyR, reach, grid) : null;
+  judge(0, 0);
+  for (let i = 0; i < grid.length; i++) if (!slowed || !slowed[i]) judge(grid[i]!.x, grid[i]!.y);
   return best;
 }
 
