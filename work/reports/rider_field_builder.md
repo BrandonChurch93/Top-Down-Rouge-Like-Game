@@ -1,3 +1,80 @@
+## Dec 12, 2026, 11:47 PM MT: FOUR MORE MARKS, COMMENTS ALONE (15a9cb03): THE REST OF THE SWEEP'S SURVIVORS READ TO THE END; d9e0985f PASSED AND PUSHED; THE KEEPER'S LOT 2037 READ; MANIFEST NOT MOVED; NO STORED RIDE MOVES
+
+d9e0985f011c7dcd6c68b134a9b1eb62c66a4a70 (the entry below): PASSED by floor reader 9 at 11:42:03 PM, pushed at
+11:42:13 PM by S6, one try, exit 0, read back by ls-remote alone; handed in as rf132; its sheet to the keeper.
+
+THE HEAD NOW: agent/rider-rise-pool, 15a9cb03ddbabce0e999be413af4bd08f5bb5962 (tree
+1e9966b367ee7a80b33f871a22bd18b86dccd390) over d9e0985f: comments alone, 15 lines added, none taken out.
+What rf132 named NOT DONE is read to the end here.
+
+THE FOUR MARKS:
+- src/sim/field/solids.ts l.59, cellSide: the ground is a square grid of cells of the plan's density, one solid
+  in each but where the start's clear ground takes it, its place hashed in the cell's middle part
+  (BALANCE-feel.md l.323, l.324, l.325). The grid itself bore no mark; the class (the mark numbered 44) and the
+  Bridge's rail did.
+- src/sim/field/solids.ts l.123, bridgeCell: the same along x on the Bridge (the sweep's survivor O26).
+- src/sim/field/index.ts l.319, placePickup: the event itemDropped says where the pickup came to lie, not where
+  it was asked (K06; src/sim/contract/events.ts gives the event a `pos` and not which place).
+- src/sim/rider/index.ts l.2016, holdInRing: only the outward part of his speed is taken at the ring's wall
+  (H06; ENEMIES-bosses.md l.84).
+
+READ AND LEFT WITH NO MARK, each with its reason:
+- P18, P21, P28, P20 (where the gem's, the coin's and the pickup's events lie, and the coin's amount): the
+  contract says each in its own words now (src/sim/contract/events.ts, the lines over pickupCollected). A line
+  of the contract is no pick of mine.
+- U10 (the Keg's hit says it came from the Keg): the `from` of a Keg's blast is the manager's ruling, said
+  beside its line. UNKNOWN whether U10 turned `from` or `weapon`; the sweep's cut list is not kept.
+- U04, K02, K03, E23, G01, C03: the same game in every state it can reach, by the sweep's reading. No reading
+  of the plan stands on them.
+- Row O2267: A FAULT OF THE ENTRY BELOW, SET RIGHT HERE. It says "no cure now". The row was cured on Dec 10
+  (the entry of 3:35 AM MT, "freePlace goes round"), and the cure carries its mark at wayRound in
+  src/sim/field/solids.ts.
+- E10 (a prop owed from before, laid in a hold on a walled map): no comment's matter. The sweep's entry says
+  "held by NO fast test: a row for later". Still so by my reading; named to the keeper as a row I can take.
+
+MEASURED, Dec 12, 2026, MT, each alone, nothing beside it, the main clone (20 sparse lines, md5
+2180a99b439ce84c0967a84b2d33970f), the flag set, --fsModuleCache=false; the three files' md5 read before the
+first reading and after the last, equal (rider 98d2216d..., field 8ac7b63c..., solids 0c6b4a5e...):
+- whole tsc exit 0 (11:44:24 to 11:44:41 PM); no narrow type check.
+- tests/sim/field/solids.test.ts exit 0, 33 passed of 33; tests/sim/field/bridge.test.ts exit 0, 12 of 12;
+  tests/sim/field/ground.test.ts exit 0, 36 of 36; tests/sim/rider/ring.test.ts exit 0, 6 of 6;
+  tests/engine-math.test.ts exit 0, 15 of 15 (11:44:46 to 11:45:14 PM). No log names a failed or a skipped.
+NOT RUN: npm test whole, the build, skips --check, picks --check on this tree, the stored rides, the play
+proof, any picture.
+
+MY SLIP: one call of the mail tool to a name that is no seat ("/root/root"), at about 11:42 PM. It was refused
+and nothing was sent.
+
+THE KEEPER'S LOT 2037 (11:43 PM; attachment md5 d7bd6cbbe41480fcc93d29f6c2e2982f, 27 lines), read against this
+record and git (merge-base --is-ancestor under the flag against 02dfdff035c829feb1a1b9021385ca3a125d15e6,
+11:46 PM):
+(1) The six rows of my tests that are red where the view's row is turned. None waits on a thing of mine to
+build: each is BUILT, tests alone, on a head that is NOT under main, and waits on the lead's landing.
+- O3202: ddc2d9be0b94ad1ba01c1ec606eacf83512b4434 (tests/sim/field/settle-held.test.ts).
+- O3203, O3207, O3208, O3209: eda1766b755eacb10112d66d8e59f1336174d0c7 (walls, holed-ride, ridge-ride,
+  schedule-held).
+- O3358: 4a82c03b92fcb420b90deae7c64f7af17d3552ba (tests/sim/field/food-held-ride.test.ts).
+(2) - O3164 (the Revive prompt's guard, the greater of the data's card_input_delay_s and the player's row): its
+  first wait is OVER: the cure of O3146 is in the tree of main I hold (optionNumber of
+  src/sim/contract/state.ts, read by the cards and the chests). Its second wait STANDS: the failing test is
+  floor reader 7's by the lead's word. Asked of him direct; MY PICK where he has none: I write the red in
+  tests/sim/rider/ and he reads it; the cure is one line of promptGuard. One thing for the lead before the
+  cure: the contract's own comment at optionNumber says the Revive prompt's guard KEEPS the data's number (his
+  ct102), and the row says the greater of the two (his rf72, later). The later word is taken.
+- O190: the wait as the cell writes it ("until that measure is on a main") is over: the boss's half stands on
+  main (tests/sim/boss/ring-locks-rides.test.ts, blob 5c5e4ad5..., by ls-tree). What "the bed's" half asks, and
+  of whom, the cell does not say in the lines I was given; it names no file of mine. UNKNOWN; not taken.
+- O9: BUILT, 34c83a2ff223b768ff7045194ce13d0c109adb67 (tests alone, the field's clauses on every land's first
+  level), NOT under main; waits on the landing.
+(3) - O2452: BUILT and UNDER main (bf30755968326fb657194ca86566e5e45454a7ae; the test
+  tests/sim/rider/lord-helper-stand.test.ts is on main). The word asked of the lead: does LEFT AS BUILT stand?
+  A lord's held helper slows the mount by rider_small_crowd_mult as the regular of its class it is, and none
+  turns it (no lord calls a Heavy), where ENEMIES-lords.md l.41 says a helper outside its window never
+  "block[s] the rider's escape". My pick: it stands; slowed is not blocked.
+- O3274: no word is asked any more. The lead answered (fr10zj, Dec 12, 4:09 PM: "O3274: YES, one rule"); it is
+  BUILT, 5b463b20873e9b25c558827f5b2ab8913e3b318e (red) and c480a905f502ab9d3ca5388df20b4d786235eb7e (cure), in
+  d6c0ecf8eae385d8c33dce549d917b79fe04e76d, NOT under main; it waits on the ONE head.
+
 ## Dec 12, 2026, 11:39 PM MT: ELEVEN READINGS MARKED PICK BESIDE THEIR LINES, COMMENTS ALONE (acae3623, 32157299; THE LEAD'S rf123, THE KEEPER'S LOT 1993); THE SHEET OF THE ELEVEN ROWS; A LINE OWED TO FLOOR READER 9; MANIFEST NOT MOVED; NO STORED RIDE MOVES
 
 THE ORDER. The lead's rf123 (11:26 PM): "read your own files of the rider and the camera for readings that stand
