@@ -37,9 +37,11 @@
 //       no tick inside a key): the tick is the key's first, counted from the tick the ring locks. It is the
 //       reading of src/sim/boss/role.ts (`entryKeyBegins`) and of Land 7's own file
 //       (tests/lands/la7/entry-key-sounds.test.ts, PICK 1).
-//   PICK 2 (the map's line of a card names no form): a sound is asked in the entries of both forms, but a
-//       cue whose own row of the plan's list opens "Dread form" is counted in the stronger form's rides
-//       alone (Land 7's file, PICK 2).
+//   PICK 2 (the map's line of a card names no form): a sound is asked in the entries of both forms. That
+//       holds also for a cue whose own row of the plan's list opens "Dread form": those words name a later
+//       tell of the stronger form, not the entry (the lead's ruling lb247 (2) of Dec 13, 2026, 9:44 AM MT, on
+//       the Reliquary Hart's shrine straps: "its entry prop sounds at entry key 2 in BOTH forms"; the
+//       keeper's row O3477). Before that ruling such a cue was counted in the stronger form's rides alone.
 //   PICK 3 (SOUND.md l.150 names the card's own prop): the asking counted is the game's, whoever sends it;
 //       a cue of a family that a helper's body asks in the same ticks would be counted with the boss's. No
 //       helper enters during an entry today (the lead's rule of the helpers' marks), so none is.
@@ -78,8 +80,8 @@ const ONE = 1;
  * (MEASURED by this file, Dec 12, 2026; the record names the tick of each).
  *
  * OUT OF IT since the head of the row O3543 (Dec 13, 2026; the data's three lines, then the roles' senders):
- * the Quarrelmaster's click, the Hart's shrine straps (the stronger form's alone) and the Arbiter's halo
- * click; they are plain tests of (B).
+ * the Quarrelmaster's click, the Hart's shrine straps and the Arbiter's halo click; they are plain tests of
+ * (B). The Hart's straps are asked in both forms' entries since the lead's ruling lb247 (2) (PICK 2 above).
  *
  * OUT OF IT since the head of the row O3532 (Dec 13, 2026; the data's lines of the cues with their keys, then
  * the roles' senders): the Warchief's stamp, the Fox's coins and hoof skid, the Mortarman's thump, the
@@ -108,7 +110,6 @@ const MAP_WORDS = ' at entry key ';
 const MEMBER = 'member';
 const WITH = ' with ';
 const AND = ' and ';
-const DREAD = 'Dread form';
 const HEADS = { text: 'thing', kind: 'kind', cue: 'cue_ids' };
 
 /** The plan's map: of each line the thing, its kind and the cue its row names, by the file's own heads. */
@@ -117,7 +118,6 @@ const FIELD = { text: PLAN_TEXT[NONE]!.indexOf(HEADS.text), kind: PLAN_TEXT[NONE
 const PLAN_LINES = PLAN_TEXT.map((cells) => ({ text: cells[FIELD.text] ?? '', kind: cells[FIELD.kind] ?? '', cue: (cells[FIELD.cue] ?? '').trim() }));
 
 type Cues = Record<string, Record<string, string | number | null>>;
-const wordsOf = (cue: string): string => String((soundCues as Cues)[cue]?.['plays_when'] ?? '');
 
 /** A sound the map writes at an entry key of a role's card. */
 interface Row {
@@ -128,7 +128,6 @@ interface Row {
   key: number;
   /** The cue the plan names for it; empty: none found. */
   cue: string;
-  strongOnly: boolean;
   /** "<card>: <sound>", the word of OWED. */
   name: string;
 }
@@ -177,7 +176,7 @@ for (const w of FIGHTS) {
     const sound = part.slice(NONE, at);
     const key = Number(part.slice(at + MAP_WORDS.length).trim().split(' ')[NONE]);
     const cue = cueOf(w.card, w.land, sound);
-    ROWS.push({ land: w.land, card: w.card, role: w.role, sound, key, cue, strongOnly: wordsOf(cue).startsWith(DREAD), name: `${w.card}: ${sound}` });
+    ROWS.push({ land: w.land, card: w.card, role: w.role, sound, key, cue, name: `${w.card}: ${sound}` });
   }
 }
 
@@ -235,7 +234,7 @@ const inEntry = (r: Ride, cue: string): string[] => r.asked.filter((a) => a.cue 
 
 /** The rides of a row's card that differ from the plan: the cue asked once, on the first tick of its key. */
 function wrong(row: Row): string[] {
-  const rides = RIDES.filter((r) => r.w.land === row.land && r.w.card === row.card && (r.w.strong || !row.strongOnly));
+  const rides = RIDES.filter((r) => r.w.land === row.land && r.w.card === row.card);
   if (row.cue === '' || rides.length === NONE) return [`${row.name}: ${row.cue === '' ? 'no cue' : 'no ride'}`];
   return rides.flatMap((r) => {
     const got = inEntry(r, row.cue);
