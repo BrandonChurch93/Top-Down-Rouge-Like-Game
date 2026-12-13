@@ -3,6 +3,173 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-CZ, Dec 13, 2026, 1:15 to 3:18 PM MT: ROW O3749 (THE LEAD'S rb52 AND rb54): THE CURES OF F1, F2 AND F3 OF THE TEST RIDER, EACH A FAILING TEST FIRST, EACH ITS OWN NAMED SWITCH, OFF IN EVERY RIDE; AND THE PROOF IN SCRATCH RIDES (THE RIDE p31): OF THE EIGHT FIRST ATTEMPTS OF LA2.5, 4 CLEAR AS STORED AND 7 WITH THE THREE ON; ONE DEATH IS LEFT THAT SHOWS NONE OF THE THREE FAULTS; takesStand ALONE LOSES A RIDE
+
+No number of the game turned, no lever pulled or proposed, no row closed by me. `RIDES_WITH` is empty: the three switches are OFF in every ride a file of `bots/` makes, no stored ride, no table and no record under `bots/records` or `bots/out` moved, and they go on only by the lead's GO, all three together by one line, with the ONE renewal of the stored rides and the table in the round after the tenth (rb52 (4), rb54; rb57 of 3:14 PM: "NO GO NOW"). Until then idle128 (a) stands: MY FIGURES FOR LAND 2 ARE QUOTED BY NOBODY AS THE LAND'S OWN HARDNESS. The tree 48c727d8190b75617725200e34f229c76987478a is NOT held on this seat; everything here was ridden on data bfd6a73f (the eighth's; d80155b5 of 48c727d8… is newer). The harm counted in every table of mine is that of a TEST RIDER WHO IS BLIND TO A WIND-UP WITH NO MARK (rb44 (4)); that is its own row and no part of these cures (rb52 (6)), and no test here needed it.
+
+### 1. What is handed in (origin `agent/riders-haunch`, laid in `/tmp/t85/cut`), MEASURED by reads of the commits between 3:14 and 3:17 PM
+
+| Commit | What | Tree | numstat |
+|---|---|---|---|
+| 84cc47ff1775da578a87b19f341309246cf370c7 | F1, the failing test, red by intent | ae2b157441813a1f63957221458b0ee21709b5ed | 182 0 `tests/bots/breaks-away.test.ts` |
+| 1ee9f634f9dc4ad3e934c54520f023d2d49b3349 | F1, the cure, switch `breaksAway` | d4ee7e4d5caecc5af88f4735032aeca4910b3647 | 1 0 `bots/README.md`; 59 2 `bots/policy.ts` |
+| a04c6c7d4465f302fcf8d0356ce1db1573a11c2f | F3, the failing test, red by intent: exit 1, 3 of 6 fail | 281e7d8ff334912fc238511e9a4d9921ca4b75c9 | 224 0 `tests/bots/rides-along.test.ts` |
+| e8d2ca7ae3e45d2b26c943665d90ce8bc4b37a3e | F3, the cure, switch `ridesAlong` | 9fc0d846902fa1154a8a2c70a991a18e9cb5b838 | 1 0 `bots/README.md`; 53 3 `bots/policy.ts` |
+| c258b92389da17cea1f2613050666af83ef12e10 | F2, the failing test, red by intent: exit 1, 2 of 6 fail | d8ad66b1861cd1c65b5daba30a2532c4cd6e0d33 | 187 0 `tests/bots/takes-stand.test.ts` |
+| 212ac2ed7c6b80c6d2ee50501512829720acabb0 | F2, the cure, switch `takesStand` | e695d0c14b1968c80073508d76d52de719900408 | 2 1 `bots/README.md`; 38 3 `bots/policy.ts` |
+| 9520194d189f544f4a1d2d11a209bfba81005822 | a comment alone, on floor reader 9's read (a reckoned "4.22" taken out) | 8c93048a2c7ab26aad6eeb0a6e9005180699dbf0 | 1 1 `bots/policy.ts` |
+
+- The seven lie over 7bf8f7cab6975a83472eb7a88fa6ecd843b39e77. F1: floor reader 9's PASSED of 1:37:50 PM with the full sha of 1ee9f634f…; the push's print (7bf8f7cab..1ee9f634f) was written 1:38:05 PM. F3 and F2: his PASSED of 2:25:42 PM with the full sha of 9520194d…; the push's print was written 2:25:57 PM (ls-remote before 1ee9f634f…, after 9520194d…); handed in to the lead as rb55.
+- Author and committer of each of the seven: Brandon Church <200545962+BrandonChurch93@users.noreply.github.com>. No amend: the reflog holds one line "commit:" for each.
+- Rides, each file alone with `--fsModuleCache=false`, niced, nothing beside it. On the head of the F3 cure (e8d2ca7a…): rides-along 6 of 6, breaks-away 11 of 11, policy 38 of 38, keeps-when 16 of 16, rules-reach 5 of 5, solids 21 of 21, round 3 of 3. On the head of the F2 cure (212ac2ed…): takes-stand 6 of 6 and the same seven again with the same counts. On 9520194d… (a comment alone): rides-along 6 of 6. `tsc --noEmit -p .` printed nothing on each of the three heads (exit 0, as said in the close).
+- TEETH. Red before its cure: of rides-along three tests (the switch is off and named by the policy alone; "on"; which headings a wall slows); of takes-stand two (the switch; "on"). TEETH NOT SHOWN, no control ridden, for the seven tests green on both heads (in each file the scene, "off", and the tests that say on = off where the fault is not).
+- Held by the first test of each of the three files: the switch is off in a mind made with no word of it and in every rider a file of `bots/` makes, `RIDES_WITH` equals `{}`, and no file of `bots/` but `policy.ts` names the switch.
+
+### 2. The three faults and their cures
+
+- **F1, `breaksAway`** (`onHim`, `onHimCost`). Off, a body that is on him is charged alike on every heading and he does not leave its touch. On, such a body is charged by the gap a heading leaves him at the end of his look ahead, the body reckoned as walking at him all the way at the pace it has now.
+- **F3, `ridesAlong`** (`slowedBy`). Off, a heading into a wall is a slower ride along it; with his goal behind him and bodies following he rides it. MEASURED in the ninth probe's print (p30; LA2.5, seed 5 of the stored record, every switch off; `/tmp/t99/e/an9-h5.txt`): from tick 11092 to 11317, 225 ticks, he is on the wall's face (y -10.64) at 2.98 a second and less (1.62, 0.73), an Alpha Dire Wolf walking 3.2 behind him and nearing from 3.67 to 1.48 from his middle; at 11317 he gives no steer and from 11320 he stands; its first touch is at 11332 (a contact Hit, 10.78). This is the place `bots/policy.ts` names by this record's name. On, a heading that a stop slows is not judged where a free heading leads the same way farther.
+- **F2, `takesStand`** (`goalOf`, `steerOf`). Off, a goal that is no thing lying is judged by the place a whole look ahead on, so within half a look ahead of the stand beside an elite no heading gains and he stands where he is. MEASURED in the same probe (seed 2; `/tmp/t99/e/an9-h2.txt`): from tick 20794 to 20818 he stood with no steer 1.08 from the middle of an alpha that stood, the stand his goal; it walked from 20821 and its first touch came at 20828 (a contact Hit, 10.78). On, the stand is judged as a thing he takes is, from one thought's ride off it.
+
+### 3. PICKS inside my piece (read by floor reader 9, no line against; working picks by pr247 (1)); each is undone by its switch off
+
+- P1, `slowedBy` (the PICK cites `game-plan/BALANCE-feel.md` l.330): a heading is FREE where it takes him to its own straight place (within `SLIDE_FREE` of `bots/solids.ts`) and SLOWED where what stops him leaves him short of it. A slowed heading is left out, and not charged, where some free heading takes him farther along the slowed heading's own slid way than that way is long. A heading whose slid way is no longer than that rounding is a stand and is judged as before; where no free heading leads the same way every heading is judged as before.
+- P2, `steerOf`: the stand beside an elite is judged as a thing taken from one thought's ride (`mountSpeed / thinksPerS`) off it on; nearer he is at it. The stand itself is not moved (it is the older PICK in `goalOf`).
+- P3: the names `ridesAlong` and `takesStand` (rb54: one named switch for each), and a fourth, optional word `told` of `goalOf` that no caller but `steerOf` gives.
+- From the first hand-in (F1): the name `breaksAway`, and the PICK in `onHimCost`.
+
+### 4. What the cures do NOT cure: made cases, MEASURED 2:03 to 2:08 PM in exploratory tests on the working tree BEFORE the commits (prints `/tmp/t99/e/f3-try1.txt`, `f3-try2.txt`, `f2-try1.txt`; my own scenes, no figure of the game; the exploratory tests are not kept, and these rides were NOT made again on 9520194d…)
+
+- F3 with ONE wall and open ground beside it, no chest, a slower body beginning 3.00 behind him, 120 thoughts: off, the body comes to 1.29 of his middle and ends at 1.30, his move short of its heading in 114 thoughts; on, it comes to 1.23 and ends at 1.24, short in 12. So with open ground beside the wall he leaves the wall and the body holds as near as before. In a LANE between two walls it tells: off, the body comes to 1.29 and ends at 1.30, short in 119 of 120; on, it comes no nearer than 2.50 and ends at 2.60. The test kept holds the lane.
+- (The close of 2:17 PM to floor reader 9 named 1.28 to 1.31 and 1.28 to 1.29 for the two rides off; I find no print for those two ranges now: the figures of the line above are the prints'.)
+- F2 from BEYOND the stand (he begins 2.65 from the elite's middle; the stand is 1.74 from it; his weapon reaches to 2.54): off he stays at 2.65, on he ends at 2.51. He comes only as near as the charge of the elite's body at the look-ahead place lets him. From the elite's side (he begins 0.95 from its middle): off he ends 0.590 from the stand, on 0.190, one thought's ride being 0.200. The test kept holds the elite's side.
+- F2 with an elite WALKING at him: off and on rode alike (at half his speed he keeps 1.77 to 1.87 from its middle in the last second, at three quarters 1.78 to 1.83; no touch in either). What that leaves in a ride of the game is in the proof below (seed 7 with `takesStand` alone).
+- No made ride of F3 or F2, off or on, ended in a touch: the made cases hold the fault's own mark (the short move; the stand not come to), not a death.
+
+### 5. rb52 (5): which other lands' figures the three faults can have touched
+
+- STATED, by reading `bots/policy.ts`: none of the three faults is tied to a land. F1 holds wherever a body that hurts by contact is on him and walks slower than he rides; F3 wherever a wall or another stop lies within his look ahead; F2 wherever a named elite is in sight and nothing lies for him to gather. So the standing rider's figures of EVERY land can have been touched.
+- WHETHER they were, and how much, in any land but Land 2 and any level but LA2.5: UNKNOWN. No ride with a switch on was made on any other level, and no stored death of another level was read for the three marks. On LA2.5 alone it is MEASURED (section 6): of the eight first attempts 4 clear with the switches off and 7 with the three on.
+- So until the ONE renewal the first-attempt clears and the deaths in my stored tables of every land are the STANDING RIDER'S, and for Land 2 they are quoted by nobody as the land's own hardness (idle128 (a)).
+
+### 6. THE PROOF (rb52 (3), rb54): the probe p30 and the ride p31
+
+- p30 (the ninth probe; BEGAN 1:38:31 PM, END 1:54:40 PM, exit 0; tree 1ee9f634f…, `bots/policy.ts` md5 0d2d2df866d2a9f563a9d6ef17a38213): every switch off, SAME AS STORED 8 of 8; `breaksAway` on, 7 of 8 clear.
+- p31 rode `breaksAway` alone again on tree 9520194d…: its eight rides are THE SAME as p30's (the whole ride object of each seed, compared by a read of both out files at 3:13 PM). So the two later cures, off, turn nothing of the rider with `breaksAway` on.
+- The lead took the proof at 3:14 PM (rb57): NO GO NOW; the death left on seed 2 stands here as UNKNOWN and no cure is asked for it; the rise of harm in the rides both clear stands here as a figure, and EIGHT RIDES A MODE CLAIM NO BAND.
+- The sheet of p31 as it went to the lead (rb56, 3:14 PM; `/tmp/t101/p31-sheet.md`, md5 f921efff88294b1101189dfae1a0fc44), whole, its headings set one step in:
+
+#### p31, THE PROOF of the three switches of row O3749 (lead rb52 (3), rb54) — scratch rides alone
+
+Riders builder, Dec 13, 2026, Mountain Time. Every figure here is MEASURED from the five out files of the ride p31 unless it says STATED or UNKNOWN.
+
+- **What rode**: the eight first attempts of LA2.5 of the stored record `bots/records/campaign-la2-bfd6a73f-2026-12-12.json` (seeds 0 to 7, the build each attempt began with as stored), five times, one process at a time: `head` every switch off; `away` breaksAway (F1) alone; `along` ridesAlong (F3) alone; `stand` takesStand (F2) alone; `all` the three. 40 rides.
+- **Tree**: commit 9520194d189f544f4a1d2d11a209bfba81005822 (origin agent/riders-haunch), `bots/policy.ts` md5 42e7dd934ec923573d422e275b725273. **Data**: bfd6a73f, the eighth's. The tree 48c727d8190b75617725200e34f229c76987478a (data d80155b5, newer) is NOT held on this seat and nothing here was ridden on it.
+- **Clock**: BEGAN 2:27:58 PM, END 3:09:39 PM, exit 0, not ended by the limit (3,600 s), no kill. Free disk 2,016 MB at the start, 2,015 MB lowest and at the end; nothing ran beside it. Status of the tree after = before.
+- **How a switch was on**: handed to `makeMind` beside `RIDES_WITH` in the process's memory alone (probe10.mjs md5 b960b6762b9417e481058a29203323a6, run10.sh md5 4d81134bf5d5f1d329f91b1fde4e4353). No file of the tree was written or laid; nothing is written into `bots/records` or `bots/out`; `RIDES_WITH` is empty in the tree.
+- **THE CONTROL HOLDS**: `head` is the SAME AS STORED in eight of eight (route, steps, wave second, level, kills, gold). So the head of the three cures parts from no stored first attempt of LA2.5.
+- **The test rider is blind to a wind-up with no mark** (its own row, rb44 (4)); every count of harm below is of that rider.
+- **Eight rides a mode, one attempt each.** A switch changes his steering from the first thought it tells apart, and the ride is another ride from there on (seed 0, a clear, has other steps in every mode). "Saved" below means no more than: the stored first attempt died and this one cleared.
+
+#### 0. THE ANSWERS
+
+**Clears of eight**: stored 4; head 4; breaksAway alone 7; ridesAlong alone 5; takesStand alone 6; the three together 7.
+
+**Which ride each saved** (the stored deaths are seeds 1, 2, 3 and 5):
+
+| stored death | breaksAway alone (F1) | ridesAlong alone (F3) | takesStand alone (F2) | the three |
+|---|---|---|---|---|
+| seed 1 (step 11101) | SAVED | SAVED | died later, step 15570 | SAVED |
+| seed 2 (step 21462) | died later, step 26188 | died later, step 24537 | SAVED | **died later, step 23511** |
+| seed 3 (step 9997) | SAVED | died later, step 11241 | SAVED | SAVED |
+| seed 5 (step 11822) | SAVED | died later, step 21911 | SAVED | SAVED |
+
+**A ride LOST**: takesStand alone killed seed 7 at step 12221, which the stored rider cleared (step 49544). With the three together seed 7 clears. No other stored clear died in any mode.
+
+**By which of its own workings a switch saved a ride: UNKNOWN from these rides**, but for this, which they do say:
+- The touches of an Alpha Dire Wolf, all eight rides: head 41 (442.2 health); breaksAway alone 7 (87.5); ridesAlong alone 21 (250.4); takesStand alone 22 (237.2); the three 7 (87.5). In the stored deaths of seeds 1, 2 and 5 the alpha touched 10, 12 and 12 times, each one unbroken run a touch every 30 ticks to the death; with breaksAway alone 0, 2 and 0 times; with the three 3, 1 and 0 times.
+- Seed 3's stored death had no touch of an elite (21 grazes and 4 Cut-ins); that breaksAway alone, takesStand alone and the three cleared it is another ride, not a working shown.
+- takesStand alone, seed 7 (the ride lost): from tick 11461 to 11800 (114 thoughts) he kept 1.01 to 1.81 from the middle of an alpha walking at him at 3.2, the stand beside it his goal in 98 of them, he on the south wall's face in 75 and under 4.0 a second in 55 (the mark of F3); from tick 11821 the alpha was on him (0 to 0.43 from his middle) and touched 11 times in 300 ticks to the death (the mark of F1). So takesStand alone brings him to the stand before a walking elite and leaves him to F3 and F1 there.
+
+**Is a death left that is still the rider's own?** One death is left with the three on: seed 2, step 23511 (tick 23168).
+- NONE OF THE THREE FAULTS' MARKS in its last 12 seconds (241 thoughts kept): no elite in sight at any of them (so no stand for a goal, and no elite on him); one touch of an alpha in the whole ride, 2,646 ticks before the end; he rode at his full 4.12 a second in 191 of the 241.
+- What stood round him: 6 to 27 bodies within 5 L in every one of the 60 scenes read, he by the south wall (102 of 241 thoughts at y of -10.3 or lower; the wall's face is at -10.64), the thing he had for his goal 25 to 37 L east, beyond them. He came into the 12 seconds with 47.5 of 120 health and lost it to 6 grazes of 6 bodies and one Lit Fuse (Heavy, 22.8), inside whose mark he stood, the mark held in his mind, two ticks before it went live.
+- Of the 178.5 health the ride took from him, 91.1 came from four Heavy attacks (Powder Ring three times from one body, Lit Fuse once).
+- **Whether it is the rider's own: UNKNOWN.** It is not F1, F2 or F3. Two things a read cannot settle: whether a rider should have left the mark he held (he gave no steer on that thought, bodies on both sides), and whether he should have ridden 35 L from his goal along a wall before a crowd.
+- The same seed with breaksAway ALONE (step 26188) does die under the marks of F2 and F3: in the last 12 seconds the stand beside an elite Dire Wolf is his goal in 172 of 241 thoughts, 125 of 241 on the south wall's face, 112 of 241 under 4.0 a second, and the last three hits are contact Hits (one from that elite).
+
+**Harm in the four seeds every mode but one cleared (0, 4, 6, 7), hits that took health**: head 66; breaksAway alone 86; ridesAlong alone 88; the three 72; takesStand alone 67 in seeds 0, 4 and 6 (head 53 there). The cured rider is hit MORE often in rides both clear, not less.
+
+#### 1. Route and steps, one row a seed (first attempt of LA2.5; C clear, D death)
+
+| seed | stored | head: every switch off | away: breaksAway (F1) | along: ridesAlong (F3) | stand: takesStand (F2) | all: the three |
+|---|---|---|---|---|---|---|
+| 0 | clear 45613 | C 45613 same true | C 45944 | C 46079 | C 46527 | C 46110 |
+| 1 | death 11101 | D 11101 same true | C 43690 | C 44301 | D 15570 | C 43647 |
+| 2 | death 21462 | D 21462 same true | D 26188 | D 24537 | C 48871 | D 23511 |
+| 3 | death 9997 | D 9997 same true | C 42881 | D 11241 | C 43097 | C 42901 |
+| 4 | clear 43033 | C 43033 same true | C 43248 | C 42151 | C 42465 | C 41833 |
+| 5 | death 11822 | D 11822 same true | C 48491 | D 21911 | C 49759 | C 46357 |
+| 6 | clear 43380 | C 43380 same true | C 43065 | C 43110 | C 43076 | C 43182 |
+| 7 | clear 49544 | C 49544 same true | C 49456 | C 46787 | D 12221 | C 46600 |
+| clears | 4 of 8 | 4 of 8 | 7 of 8 | 5 of 8 | 6 of 8 | 7 of 8 |
+
+#### 2. Harm, one row a seed: hits that took health (their sum) / of them the touches of an Alpha Dire Wolf (their sum) / health at the end of its most
+
+| seed | head | away | along | stand | all |
+|---|---|---|---|---|---|
+| 0 | 22 (171.3) / 1 (10.8) / 115.0 of 130 | 31 (304.3) / 1 (10.8) / 72.1 of 130 | 37 (243.1) / 3 (32.4) / 122.3 of 130 | 34 (228.8) / 0 (0.0) / 122.9 of 130 | 25 (203.6) / 0 (0.0) / 130.0 of 130 |
+| 1 | 15 (131.8) / 10 (107.8) / 0.0 of 120 | 20 (149.7) / 0 (0.0) / 110.4 of 120 | 27 (217.2) / 0 (0.0) / 120.0 of 120 | 18 (140.1) / 2 (21.6) / 0.0 of 120 | 28 (230.0) / 3 (32.4) / 115.3 of 120 |
+| 2 | 18 (158.1) / 12 (129.4) / 0.0 of 120 | 32 (255.1) / 2 (33.6) / 0.0 of 120 | 24 (192.8) / 5 (65.9) / 0.0 of 120 | 24 (182.9) / 1 (10.8) / 130.0 of 130 | 21 (178.5) / 1 (10.8) / 0.0 of 120 |
+| 3 | 25 (143.7) / 0 (0.0) / 0.0 of 120 | 32 (186.2) / 0 (0.0) / 120.0 of 120 | 18 (134.1) / 7 (75.5) / 0.0 of 120 | 21 (124.6) / 0 (0.0) / 140.0 of 140 | 16 (141.6) / 2 (33.6) / 130.0 of 130 |
+| 4 | 18 (128.2) / 0 (0.0) / 160.0 of 160 | 23 (212.0) / 2 (21.6) / 170.0 of 170 | 10 (113.8) / 1 (22.8) / 110.1 of 120 | 20 (191.7) / 1 (10.8) / 136.2 of 150 | 12 (111.4) / 1 (10.8) / 170.0 of 170 |
+| 5 | 14 (138.9) / 12 (129.4) / 0.0 of 120 | 33 (248.0) / 0 (0.0) / 68.8 of 120 | 25 (215.6) / 0 (0.0) / 0.0 of 120 | 33 (253.9) / 5 (53.9) / 96.9 of 120 | 30 (215.6) / 0 (0.0) / 120.0 of 120 |
+| 6 | 13 (98.2) / 2 (21.6) / 120.0 of 120 | 15 (95.8) / 0 (0.0) / 120.0 of 120 | 10 (77.9) / 5 (53.9) / 120.0 of 120 | 13 (104.2) / 2 (21.6) / 120.0 of 120 | 9 (73.1) / 0 (0.0) / 120.0 of 120 |
+| 7 | 13 (134.2) / 4 (43.1) / 91.6 of 120 | 17 (183.3) / 2 (21.6) / 92.3 of 120 | 31 (238.4) / 0 (0.0) / 98.5 of 130 | 16 (142.5) / 11 (118.6) / 0.0 of 120 | 26 (172.5) / 0 (0.0) / 97.7 of 120 |
+| all eight | 138 (1104.3) / 41 (442.2) | 203 (1634.4) / 7 (87.5) | 182 (1433.0) / 21 (250.4) | 179 (1368.7) / 22 (237.2) | 167 (1326.2) / 7 (87.5) |
+
+#### 3. His thoughts with an elite in sight: the share whose goal was the stand beside it / the share after which he gave no steer
+
+| seed | head | away | along | stand | all |
+|---|---|---|---|---|---|
+| 0 | 7424 thoughts: 17% / 5% | 7086 thoughts: 16% / 5% | 7607 thoughts: 20% / 5% | 8386 thoughts: 20% / 5% | 8394 thoughts: 13% / 3% |
+| 1 | 1383 thoughts: 49% / 2% | 4585 thoughts: 20% / 4% | 5487 thoughts: 19% / 6% | 1798 thoughts: 38% / 3% | 3973 thoughts: 13% / 4% |
+| 2 | 2797 thoughts: 43% / 4% | 3701 thoughts: 50% / 3% | 3250 thoughts: 49% / 5% | 8164 thoughts: 26% / 4% | 3276 thoughts: 40% / 4% |
+| 3 | 802 thoughts: 23% / 1% | 2802 thoughts: 14% / 1% | 1001 thoughts: 43% / 1% | 2899 thoughts: 6% / 3% | 2674 thoughts: 14% / 4% |
+| 4 | 4400 thoughts: 15% / 4% | 3697 thoughts: 23% / 5% | 2765 thoughts: 18% / 5% | 4127 thoughts: 17% / 5% | 3774 thoughts: 11% / 4% |
+| 5 | 2060 thoughts: 35% / 2% | 7232 thoughts: 23% / 5% | 2788 thoughts: 40% / 4% | 7642 thoughts: 24% / 4% | 6658 thoughts: 21% / 4% |
+| 6 | 3932 thoughts: 10% / 5% | 4542 thoughts: 8% / 4% | 4092 thoughts: 10% / 4% | 3988 thoughts: 13% / 5% | 3820 thoughts: 9% / 5% |
+| 7 | 6798 thoughts: 25% / 2% | 8673 thoughts: 21% / 3% | 5411 thoughts: 28% / 3% | 2239 thoughts: 53% / 1% | 9217 thoughts: 26% / 5% |
+
+#### 4. Every death: where the health went (hits by attack and class, count and sum), the elites that touched, the last eight hits
+
+- **head, seed 1**: death at step 11101 (tick 10840, wave second 181), level 12. contact/Graze 5 (24.0); contact/Hit 10 (107.8). Elites that touched: 561 alpha_dire_wolf 10 (107.8) ticks 10570 to 10840. Last eight: 10630 contact Hit from 561 | 10660 contact Hit from 561 | 10690 contact Hit from 561 | 10720 contact Hit from 561 | 10750 contact Hit from 561 | 10780 contact Hit from 561 | 10810 contact Hit from 561 | 10840 contact Hit from 561.
+- **head, seed 2**: death at step 21462 (tick 21158, wave second 234), level 12. contact/Graze 5 (24.0); Backdraft Bloom/Graze 1 (4.8); contact/Hit 12 (129.4). Elites that touched: 519 alpha_dire_wolf 12 (129.4) ticks 20828 to 21158. Last eight: 20948 contact Hit from 519 | 20978 contact Hit from 519 | 21008 contact Hit from 519 | 21038 contact Hit from 519 | 21068 contact Hit from 519 | 21098 contact Hit from 519 | 21128 contact Hit from 519 | 21158 contact Hit from 519.
+- **head, seed 3**: death at step 9997 (tick 9777, wave second 163), level 12. contact/Graze 21 (100.6); Cut-in/Hit 4 (43.1). Elites that touched: none. Last eight: 8950 contact Graze from 555 | 9128 Cut-in Hit from 545 | 9269 contact Graze from 583 | 9300 contact Graze from 595 | 9407 contact Graze from 608 | 9452 contact Graze from 603 | 9493 Cut-in Hit from 605 | 9777 Cut-in Hit from 643.
+- **head, seed 5**: death at step 11822 (tick 11662, wave second 194), level 9. contact/Graze 2 (9.6); contact/Hit 12 (129.4). Elites that touched: 314 alpha_dire_wolf 12 (129.4) ticks 11332 to 11662. Last eight: 11452 contact Hit from 314 | 11482 contact Hit from 314 | 11512 contact Hit from 314 | 11542 contact Hit from 314 | 11572 contact Hit from 314 | 11602 contact Hit from 314 | 11632 contact Hit from 314 | 11662 contact Hit from 314.
+- **away, seed 2**: death at step 26188 (tick 25804, wave second 324), level 15. contact/Graze 19 (91.0); Hook/Graze 3 (14.4); Powder Ring/Heavy 2 (45.5); Backdraft Bloom/Graze 1 (4.8); Triple Briar Lunge/Heavy 1 (22.8); contact/Hit 4 (43.1); Lit Fuse/Heavy 1 (22.8); Cut-in/Hit 1 (10.8). Elites that touched: 417 alpha_dire_wolf 2 (33.6) ticks 20205 to 21122; 1072 dire_wolf 1 (10.8) ticks 25486 to 25486. Last eight: 23999 contact Graze from 963 | 24215 contact Graze from 1009 | 24268 contact Graze from 1015 | 24473 contact Graze from 1083 | 24503 contact Graze from 1085 | 25456 contact Hit from 1172 | 25486 contact Hit from 1072 | 25804 contact Hit from 1208.
+- **along, seed 2**: death at step 24537 (tick 24193, wave second 291), level 14. contact/Graze 15 (71.9); contact/Hit 6 (64.7); Powder Ring/Heavy 1 (22.8); Triple Briar Lunge/Heavy 1 (22.8); Single Bolt/Hit 1 (10.8). Elites that touched: 147 briar_thrall 2 (21.6) ticks 7476 to 7506; 383 alpha_dire_wolf 5 (65.9) ticks 21696 to 21858. Last eight: 23126 contact Graze from 708 | 23156 contact Graze from 708 | 23339 contact Graze from 727 | 23846 contact Graze from 793 | 23886 contact Graze from 808 | 24034 contact Graze from 819 | 24163 contact Graze from 841 | 24193 contact Graze from 841.
+- **along, seed 3**: death at step 11241 (tick 10960, wave second 183), level 13. contact/Graze 10 (47.9); Cut-in/Hit 1 (10.8); contact/Hit 7 (75.5). Elites that touched: 670 alpha_dire_wolf 7 (75.5) ticks 10521 to 10960. Last eight: 10294 contact Graze from 713 | 10521 contact Hit from 670 | 10551 contact Hit from 670 | 10840 contact Hit from 670 | 10870 contact Hit from 670 | 10900 contact Hit from 670 | 10930 contact Hit from 670 | 10960 contact Hit from 670.
+- **along, seed 5**: death at step 21911 (tick 21549, wave second 286), level 15. contact/Graze 18 (86.2); contact/Hit 1 (10.8); Keg Lob/Heavy 3 (68.3); Backdraft Bloom/Graze 1 (4.8); Powder Ring/Heavy 2 (45.5). Elites that touched: 218 briar_thrall 1 (10.8) ticks 9367 to 9367. Last eight: 19421 contact Graze from 752 | 20229 contact Graze from 859 | 20261 contact Graze from 859 | 20684 contact Graze from 934 | 21115 contact Graze from 1019 | 21224 contact Graze from 1039 | 21356 contact Graze from 1063 | 21549 contact Graze from 1097.
+- **stand, seed 1**: death at step 15570 (tick 15187, wave second 214), level 15. contact/Graze 13 (62.3); Powder Ring/Heavy 1 (22.8); Keg Lob/Heavy 1 (22.8); Fuse Roll/Hit 1 (10.8); contact/Hit 2 (21.6). Elites that touched: 844 alpha_dire_wolf 2 (21.6) ticks 15157 to 15187. Last eight: 10091 contact Graze from 532 | 10160 contact Graze from 558 | 10888 contact Graze from 628 | 13557 Powder Ring Heavy from 833 | 14593 Keg Lob Heavy from 833 | 14763 Fuse Roll Hit from 833 | 15157 contact Hit from 844 | 15187 contact Hit from 844.
+- **stand, seed 7**: death at step 12221 (tick 12121, wave second 202), level 6. contact/Graze 5 (24.0); contact/Hit 11 (118.6). Elites that touched: 223 alpha_dire_wolf 11 (118.6) ticks 11821 to 12121. Last eight: 11911 contact Hit from 223 | 11941 contact Hit from 223 | 11971 contact Hit from 223 | 12001 contact Hit from 223 | 12031 contact Hit from 223 | 12061 contact Hit from 223 | 12091 contact Hit from 223 | 12121 contact Hit from 223.
+- **all, seed 2**: death at step 23511 (tick 23168, wave second 286), level 14. contact/Graze 13 (62.3); Hook/Graze 1 (4.8); Powder Ring/Heavy 3 (68.3); Backdraft Bloom/Graze 2 (9.6); contact/Hit 1 (10.8); Lit Fuse/Heavy 1 (22.8). Elites that touched: 396 alpha_dire_wolf 1 (10.8) ticks 20522 to 20522. Last eight: 20794 contact Graze from 572 | 22686 contact Graze from 726 | 22716 contact Graze from 731 | 22813 contact Graze from 762 | 22888 contact Graze from 750 | 23006 Lit Fuse Heavy from 767 | 23079 contact Graze from 781 | 23168 contact Graze from 793.
+
+#### 5. NOT RUN, and what this sheet does not say
+
+- No other level and no other land was ridden with a switch on: which other lands' figures the three faults touch is UNKNOWN from this ride.
+- No attempt after the first, no second ride of a seed, no pair of switches (only each alone and the three).
+- Nothing on 48c727d8190b75617725200e34f229c76987478a or data d80155b5. The whole `npm test`, `tools/skips.mjs --check`, `tools/picks.mjs`: NOT RUN.
+- The lords' levels at 8 of 8 (rb52 (6)) are no part of this.
+- Until the lead's GO the switches stay off, and by idle128 (a) these figures of Land 2 are quoted by nobody as the land's own hardness.
+
+### 7. NOT RUN, and what is owed
+
+- NOT RUN: any other level or land with a switch on; any pair of switches (each alone and the three were ridden); any attempt after the first; a second ride of a seed; a control for the seven tests green on both heads (TEETH NOT SHOWN); the made cases of section 4 on 9520194d…; the whole `npm test`, `node tools/skips.mjs --check`, `tools/picks.mjs`, `tests/tools/skips.test.ts`, the files of `tests/bots` other than the eight named in section 1; any build, browser or stills run; anything on 48c727d8190b75617725200e34f229c76987478a or on data d80155b5.
+- The scratch of the proof is not in a tree: `/tmp/t101` (the five out files, probe10.mjs b960b6762b9417e481058a29203323a6, run10.sh 4d81134bf5d5f1d329f91b1fde4e4353, the sheet), `/tmp/t93/p31.log` (BEGAN 2:27:58 PM, END 3:09:39 PM, exit 0), `/tmp/t99/out9` (p30). Nothing of it is written into `bots/records` or `bots/out` (rb52 (3)).
+- Row O3749 stays open on rb52 (4): the switches go on by ONE line at the lead's GO, with the ONE renewal of the stored rides and the table in the round after the tenth; the table is then made anew (rf129 (1): if a band of a first attempt parts there, one line from me to the lead).
+- Owed after this, in my own order: the count by locks of rides (row O1224; my figures there stay STATED until a test holds them); my one head for the tenth over 48c727d8190b75617725200e34f229c76987478a by a merge of my own (that tree is not held here: the fetch and the switch are the prober's lines, and the seat had 2,014 MB free at 3:13 PM where his bounds for them are 2,600 and 2,700 MB).
+
 ## RIDERS-CY, Dec 13, 2026, 11:56 AM to 1:10 PM MT: ROW O3381 (THE LEAD'S idle128 (b)), ONE RIDE THAT PARTS THE DATA FROM THE REST (THE RIDE p29, SIX PARTS): THE DATA MOVED ALONE OVER THE TREE OF DEC 11, AND 48 OF 48 FIRST ATTEMPTS CAME THE SAME AS STORED. THE NEWER DATA DID NOT TURN LAND 1. WITH IT THE ONE LINE OF rf127 (3)(d). A REPORT ALONE
 
 No code moved, no number turned, no lever pulled or proposed, no row closed by me. RIDES_WITH is empty; nothing of a ride is in a tree. The lead's main 48c727d8190b75617725200e34f229c76987478a is NOT held on this seat, and no sentence of a table on main stands by this record. The harm counted in every table of mine is that of a TEST RIDER WHO IS BLIND TO A WIND-UP WITH NO MARK.
