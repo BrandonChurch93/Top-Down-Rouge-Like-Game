@@ -92,8 +92,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } f
 import { join, relative } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { findBrowser } from '../../../tools/browser.mjs';
-import { titleOnMiddle } from '../../../src/ui/one-middle';
-import { GROUPS, ROOT, ROWS, TAIL_CLEAR, groupIs, layAsComposed, levelOneLay, measureCell, rowOf, stillsOf } from './lay_measure.mjs';
+import { GROUPS, ROOT, ROWS, TAIL_CLEAR, groupIs, levelOneLay, measureCell, rowOf, stillsOf } from './lay_measure.mjs';
 
 /** Every test of this file decodes pictures: a named limit of its own in ms (the lead's rule of Dec 4, 2026,
  * 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried file or decodes pictures; none stands on
@@ -241,13 +240,7 @@ const TODAY: Record<string, string> = {
 // (lay_measure.mjs, `byMiddle`). None of its four words hangs a tail, and by that reading every cell holds on the
 // pill as it ships (short since KIT 167, the page's lay unmoved). The plain test of (x) below names the day a word
 // with a tail stands on the pill. The red that said so: assets-src/ui-kit/red/, KIT 168 (1 failed of 48).
-const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'n', 'p', 'r', 'v', 'x', 'y'];
-/** THE ROWS MEASURED WHERE THE COMPOSER LAYS THE WORD (the third screens' helper, by the kit builder's lend of Dec 12,
- * 2026, 8:09:22 PM MT: "rows (p) and (q) ALONE are measured through the pass (titleOnMiddle); every other row reads
- * the carried file as today"). The game lays the Level up title across at its composer and the file stays the
- * carry's (src/ui/one-middle.ts), so the box its ink is looked for in is told by the same pass; the ink is still
- * found on the painted still or the cell throws, and the 2 px are as they were. */
-const AS_COMPOSED: string[] = ['p', 'q'];
+const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'n', 'r', 'v', 'x', 'y'];
 
 describe('the page\'s own faults of lay, measured on the painted still (KIT 53)', { timeout: READS_MS }, () => {
   /** The rows' cells as they were measured, group by group, before the tests (a cell's two stills are gone by then);
@@ -291,8 +284,7 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
           if (!groupIs(g, cell)) continue;
           const list = cellsOf.get(row.row) ?? [];
           cellsOf.set(row.row, list);
-          layAsComposed(AS_COMPOSED.includes(row.row) ? titleOnMiddle : null);
-          try { list[i] = measureCell(row, cell, DIR) as Cell; } catch (e) { if (!broke.has(row.row)) broke.set(row.row, e); } finally { layAsComposed(null); }
+          try { list[i] = measureCell(row, cell, DIR) as Cell; } catch (e) { if (!broke.has(row.row)) broke.set(row.row, e); }
         }
       }
       rmSync(words, { recursive: true, force: true });
