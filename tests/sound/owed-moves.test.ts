@@ -314,6 +314,12 @@ describe('the bodies of the rosters that are no middle boss\'s, each ridden alon
     });
   }
 
+  // The lead's cm257 of Dec 12, 2026, 11:16 PM MT: "then the 155 lines of the eight lords, held through the frame
+  // of the lords". A body a line names that is ridden by no test of this file has lines nobody holds.
+  it('no body a line names is left unridden: the lords are ridden too', () => {
+    expect(NOT_RIDDEN, `bodies that a line of an attack's beat names, that are no middle boss's, and that this file rides in no bed:\n${NOT_RIDDEN.join('\n')}\n`).toEqual([]);
+  });
+
   it('every body was ridden by its own test, and in its regular form', () => {
     expect(BODIES.length).toBeGreaterThan(0);
     expect([...ridden.keys()]).toEqual([...BODIES]);
