@@ -1,8 +1,14 @@
 // A BLOW ON A NAMED ELITE WHILE HE IS HELD, ON THE REAL LOOP, AS THE SCENE LISTS HIM: he stands in the one key
 // with no recoil, and the hit's flash still shows.
 //
-// WHY: LR80 (game-plan/BALANCE-build.md l.94, as src/world/bodies/big/elite.ts quotes it at `alive`): a held
-// body shows "no breath, no lean and no recoil from a hit (the hit's flash still shows)". ./held-still.test.ts
+// WHY: THE LEAD'S RULING of Dec 6, 2026, 7:48 AM MT ("A HELD GIANT HOLDS HIS KEY as a regular does") and the PICK
+// that carries it to an elite (src/world/bodies/big/elite.ts, `alive`), in the words of the bodies' PICK it
+// follows (src/world/bodies/clip.ts, on game-plan/GAME-PLAN-systems.md l.175, a frozen foe "cannot move or
+// attack and still takes damage"): held, he stands in his idle's first key "with no breath, no lean and no
+// recoil from a hit (the hit's flash still shows)". LR80 (game-plan/BALANCE-build.md l.94) says of a frozen
+// elite that "its body and all its clocks stop". THE WORDS OF THE RECOIL AND THE FLASH ARE THE PICK'S, NOT
+// LR80'S: this file as first committed (60747b6f) named them LR80's, which was wrong (the lead's gp242 of
+// Dec 13, 2026: they "do not stand in l.94"); mended here, words alone. ./held-still.test.ts
 // and ./held-every.test.ts hold that of a word A TEST LAYS BY HAND (`held` and `hitAt` written on a moment or an
 // item). No file held it of the scene's own item of him on the real loop, with a blow the rules themselves
 // deal and tell: what a player with a freezing weapon does (he freezes him, then strikes him).
@@ -28,11 +34,13 @@
 //  (1) the blow lands and the scene says it of a held body: the rules deal it and do not kill him, they tell ONE
 //      event enemyHit of him, a blow (no guard halved it, no tick of a status); and on the blow's tick both
 //      askings list his item with the hold's bit, the flash's bit and `hitAt` the blow's tick;
-//  (2) NO RECOIL (LR80): on every asking of the hold the line lays ONE key at one height and one lean, and
-//      tick for tick what it lays is what it lays on the ride with the Freeze and no blow;
-//  (3) THE FLASH STILL SHOWS (LR80): the held askings on which the line lays a shape at his place are the held
-//      askings on which his item wears the flash's bit, the blow's own askings among them, and on each of them
-//      the shape is of the key he stands in; on the ride with no blow there is none.
+//  (2) NO RECOIL (the ruling and the PICK; LR80, "its body ... stop"): on every asking of the hold the line
+//      lays ONE key at one height and one lean, and tick for tick what it lays is what it lays on the ride
+//      with the Freeze and no blow;
+//  (3) THE FLASH STILL SHOWS (the PICK; l.175, he "still takes damage"): the held askings on which the line
+//      lays a shape at his place are the held askings on which his item wears the flash's bit, the blow's own
+//      askings among them, and on each of them the shape is of the key he stands in; on the ride with no blow
+//      there is none.
 // WHAT IT DOES NOT HOLD: THE THAW AFTER SUCH A BLOW. No written line names it and no caller needs it, so it is
 // not asked (the deputy's word of Dec 13, 2026). MEASURED on a probe of Dec 13, 2026 (the Ironclad Captain and
 // the Houndmaster, plain, on this loop): the item keeps `hitAt` and its clock runs on under the hold (as
