@@ -4,8 +4,9 @@
 //  - WHAT it is (Barrier.what) is handed on as the item's `what`: standing, its foot, and gone;
 //  - the tick it was RAISED (Barrier.from) is the item's `since`, also where the scene never saw it come;
 //  - HOW it ended (the event barrierEnded) stands over the scene's reading of two ticks: 'shattered' is
-//    shattered whenever it went, 'spent' is spent whenever it went; 'lowered' by the scene's named pick
-//    (gone-barriers.ts, LOWERED_IS_SPENT);
+//    shattered whenever it went, 'spent' is spent whenever it went; 'lowered' is spent whenever it went
+//    too (src/contracts/world.ts, WorldItem, R181: "told 'lowered' it says 'spent'"): the scene's switch
+//    (gone-barriers.ts, LOWERED_IS_SPENT) is ON since the lords' rows say 'sunk' themselves (O3163);
 //  - R181's two words (the lead's ruling ct84 of Dec 10, 2026; src/contracts/world.ts, WorldItem, (C) GONE:
 //    "`state` is 'shattered' on `how` 'shattered', 'sunk' on `how` 'sunk' ... on `how` 'moved' NOTHING ENDED
 //    and NO gone item is listed"; "a row told 'sunk' SINKS WHERE IT STOOD"; told 'shattered' a row lies
@@ -96,6 +97,10 @@ describe('the contract\'s words of a raised barrier, on its item', () => {
     }
   }, TEST_MS);
 
+  it('THE SWITCH IS ON (O3163): a lord\'s rows say their own word of the end, so a barrier told lowered is read as spent', () => {
+    expect(LOWERED_IS_SPENT).toBe(true);
+  });
+
   // One test a word of the list: a word the scene reads wrongly fails by its own name.
   for (const how of BARRIER_ENDS) {
     it(`HOW IT ENDED, told ${how}: the event's word stands over the scene's reading of two ticks, for a row and a round one, ended early and at their time; the word of what it is stays on the gone item`, () => {
@@ -122,16 +127,14 @@ describe('the contract\'s words of a raised barrier, on its item', () => {
         step(model, state, [toldLong, toldRound]);
         const went = state.clock.tick;
         expect(went < long.until).toBe(early);
-        // The word of the end: the event's own; 'lowered' by the scene's named pick: its owner took it off, so
-        // it ended before its time WHENEVER it went, also on the very tick of its until (the lords' pike rows
-        // are lowered on that tick at every plain end of a Pike Wall: the lords builder's reading of Dec 5,
-        // 2026, 9:28 PM MT, src/sim/boss/lords/vane.ts l.75, frame.ts l.1683), where the two ticks said spent.
-        // R181: 'sunk' says the state sunk; told 'shattered' is shattered; 'lowered' while the switch is off
-        // is read by the scene as ended before its time (shattered). A ROW SINKS where it is told 'sunk' and
-        // where the scene reads 'lowered' so; told 'shattered' it lies flat as every other barrier.
-        const read = how === 'lowered' && !LOWERED_IS_SPENT;
-        const broke = how === 'sunk' || read;
-        const word: string = how === 'sunk' ? SUNK_STATE : how === 'shattered' || read ? BARRIER_END.shattered : BARRIER_END.spent;
+        // The word of the end: the event's own, WHENEVER it went, before its time or on the very tick of its
+        // until (the lords' pike rows go on that tick at every plain end of a Pike Wall and say 'sunk' there
+        // themselves: src/sim/boss/lords/frame.ts, SOLID_PROP_END).
+        // R181: 'sunk' says the state sunk; told 'shattered' is shattered; told 'lowered' it says 'spent'
+        // (O3163: the switch is on, this test reads it no more). A ROW SINKS where it is told 'sunk' alone;
+        // told 'shattered' or 'lowered' it lies flat as every other barrier.
+        const broke = how === 'sunk';
+        const word: string = how === 'sunk' ? SUNK_STATE : how === 'shattered' ? BARRIER_END.shattered : BARRIER_END.spent;
         const list = copy(model.list(state, 1 / 2));
         if (how === 'moved') {
           // Nothing ended: no gone item, flat or among the bodies, in the tick it left the list or after.
