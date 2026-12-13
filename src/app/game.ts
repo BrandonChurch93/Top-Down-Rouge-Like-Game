@@ -90,7 +90,7 @@ import { RUMBLE_SETTING, rumbler } from './inputs/rumble';
 import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
 import { playerStick, STICK_MODE, stickZoneTop } from './inputs/touch';
-import { SteerRest } from './steer-rest';
+import { HeldKeys, SteerRest } from './steer-rest';
 import { stickDrawn, stickRest } from './stick-look';
 import { handShowFrame } from './hand-show';
 import { levelUpShow, levelUpShown } from './level-up-show';
@@ -615,6 +615,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let padLean: { x: number; y: number } | null = null;
   /** The steer the page's devices told last, and the rest owed for it (src/app/steer-rest.ts). */
   const steerRest = new SteerRest();
+  const heldKeys = new HeldKeys();
   /** A device of the page tells the core its steer: every telling of the page goes by here, so the rest owed is known. */
   function steerTo(x: number, y: number): void {
     steerRest.told(x, y);
@@ -1833,16 +1834,23 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   /** The devices' steering of one step, in one order for both drives. */
   function steerAll(): void {
+    const waited = core.steerWaits();
     pollPad();
     steerFromKeys();
     steerFromTouch();
     const mouseLeads = steerFromMouse();
+    const held = { keys: keys.steer(), thumb: stick.pointer !== null, lean: padLean, mouse: mouseLeads };
+    // THE KEYS THAT ARE DOWN STEER, WHATEVER DEVICE WAS USED LAST (the lead's kp105 (2), row O3400; src/app/
+    // steer-rest.ts `HeldKeys`): a Move key held through a hand whose card a click, a tap or a controller's
+    // button took steers from the first live step. Asked at every picture, so that keys held through the
+    // putting away of Controller lost are known (I5: at rest once, then anew).
+    if (heldKeys.steer(held, waited || core.steerWaits()) && lastDevice !== 'keys') { const s = steerOn(ground(), keys.steer()); steerTo(s.x, s.y); }
     // NO STEER STANDS THAT NO DEVICE HOLDS (exact-rules l.195, I6: "always clear stale input"; src/app/
     // steer-rest.ts): each device above tells its steer only while it is the one used last, so a Move key lifted
     // after a mouse's press was told to no one and the knight rode on. Where every device is at rest and a
     // steer of the page still stands, or the core waits for a rest after Controller lost (row O3221), the rest
     // is told here.
-    if (steerRest.owed({ keys: keys.steer(), thumb: stick.pointer !== null, lean: padLean, mouse: mouseLeads }, core.steerWaits())) steerTo(0, 0);
+    if (steerRest.owed(held, core.steerWaits())) steerTo(0, 0);
     tellFace();
   }
 
