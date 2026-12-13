@@ -8,6 +8,111 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 3:41 PM MT, ROWS O2983 (b) AND O3790: HEAD (A) OF fx192: THE WHITE OF A HIT FOE UNDER FLASHING ON AT HIT_LOOK.onAlpha OF THE WHOLE FORM (THE BODIES THIS SEAT LAYS; NOTHING UNDER big/); THE MARK'S RECORD MADE ANEW; FIVE REDS NAMED BY THE FENCE; THE FREEZE'S MEASURE (O3790)
+
+BEFORE THIS ROW, owed to this file: 48df85ca84cfcd2598c1f93e5dc46de5586b68bd (row O3785 and its entry, below)
+went to agent/world-bodies-o1607 in the push of 2:56:40 to 2:56:43 PM MT (my clock) together with the three
+commits over it (48df85ca to 067b9aa3, MEASURED by ls-remote before and after in the script's print, the AFTER
+line read by me against the sha), behind floor reader 2's PASSED of the tip (2:55:00 by his clock) and K1's yes
+(2:56:20 by his clock), under the standing leave. The push of THIS entry's tip is owed to the next entry.
+
+THE FOUR COMMITS OF THIS ENTRY, oldest first; each message holds its measure whole and is not said twice here:
+- 7bae164266ae98af08dd634bf37ea7c666d2721a, ROW O3790 (the keeper's; pr289 (4) (ii), the sweep of the teeth
+  of the seat's own tests):
+  tests/world/bodies/ice-phial.test.ts, three new expects (l.78 a real case's window is its name; l.188 the
+  pictures of each way of each real case are the record's count; l.199 a trial body's touchedPx is over none).
+  MEASURED: old 11 of 11; new 11 of 11; three controls on copies of the record, each RED at its one line; the
+  old text under each control 11 of 11; the type check exit 0. Nine calls, 1:54:40 to 1:55:52 PM.
+- 98540274857c90184ccafaa50fe94cbfa243453d, THE FAILING MEASURE (bod276b (2) (A), bod277a (2), first step):
+  tests/world/bodies/hit-white.test.ts, new, 4 cases. It asks the three roles by name (bod277a (6)): a regular,
+  an elite, a captain; under on the white lies at HIT_LOOK.onAlpha of the whole form, under reduced at
+  HIT_LOOK.reducedAlpha, and reduced is not over half of on. LEFT OUT BY NAME, with bod276b (2) as the ground:
+  the bodies laid under big/ (the giants painter's) and the Warchief's standard (bod277a (5)).
+  MEASURED on the code of before: 3 of 4 RED (l.69, l.77, l.82), each ONE AssertionError.
+- 067b9aa3cb087977aafb6fa4d87f2e033bb3e54a, THE CURE: src/world/bodies/plan.ts (HIT_LOOK.onAlpha, typed there
+  once by the lead's ruling fx192 (2) and (5); the name is this seat's PICK, "under a name of your pick"; the
+  words of reducedAlpha turned to the whole form, its value unchanged) and src/world/bodies/regular.ts (the one
+  expression of l.402 and its import); six tests of this seat turned to the new white (hit-colour, frozen,
+  boss-hit-cap, boss-hit-door, reduced-hit, hit-look). Pushed as named, and its full name given at once to the
+  giants painter and K1; not turned again.
+  MEASURED: hit-white 4 of 4; seven controls, each RED at the line written before it; the old texts RED where
+  written; the six turned files green (7, 26, 7, 2, 3, 4 cases); the 29 other files of tests/world/bodies/
+  that are not named below, each ONE call alone: 29 of 29 ended 0, 489 passed (skipped, as before: keys 23,
+  top 14, crest-stays 1); the type check exit 0, three times, the last after the last .ts change.
+  Step 1 in all: 31 calls, 61 rides of one file, three type checks; the lowest room 3,690 MB.
+- 5c1d907cdedc974ad13b03ac0fff982c1175593f, THE MARK'S RECORD MADE ANEW (bod277a (1), second step):
+  assets-src/body-ice/proof/mark-measures.json
+  by its own maker, the sheet under its new name, the sheet of before removed by the maker. No stored ride is
+  played for it (floor reader 2's read of both stills makers at this head). MEASURED: five calls, each alone,
+  on K1's bounds (the marks' dense set and pair set, the ice's stills, the judge, the test):
+  tests/world/bodies/ice-mark-proof.test.ts 6 of 6 (1 of 6 red at l.50 before). WHAT MOVED BESIDE THE FOUR
+  LOOKED FOR (the tree, marksTree, the sum of regular.ts, the sheet's name), named and not smoothed, WHY
+  UNKNOWN: "seenFree" 2110 to 2112 in the case "LA5 phoneUpright tell" of each of the nine lays; "both" in the
+  lay "shown", "LA2 phoneUpright tell" 752 to 753 and "LA2 phoneUpright live" 829 to 830. No "hidden", no
+  "patches", no "gaveWay" moved. All 72 stills of the marks moved in their sum against those that lay on this
+  disk (71 in their bytes; the pair set's LA5-wide-live-held.png kept its bytes): WHY UNKNOWN.
+
+THE REDS THIS HEAD CARRIES, FIVE, each ONE case of its file, ONE AssertionError, read at its line; each is the
+sum of regular.ts in a made record whose maker plays a STORED ride (the fence, pr271 (2); pr311 for the red the
+cure itself makes): tests/world/bodies/boss-flash.test.ts 1 of 6 (l.38), ice-half.test.ts 1 of 6 (l.34),
+ice-phial.test.ts 1 of 11 (l.68), ice-come.test.ts 1 of 5 (l.31), ice-thaw-time.test.ts 1 of 5 (l.35). No sum
+by hand, no figure smoothed, no such maker run. They turn green by the one renewal on the lead's GO.
+
+PICKS of this head (pr250: each says how to undo it; pr247: read by floor reader 2):
+- PICK, the helper `moved` of tests/world/bodies/reduced-hit.test.ts (l.101 to l.106), A CLAUSE TURNED: the
+  clause of l.163 asks reduced against on through it, exactly. TO UNDO: lay the clause of before back from
+  the text of that file as it stands at 98540274… (before the cure); the edge of l.141 then stands alone.
+- PICK, THE MARKS' STILLS MADE ANEW FIRST, before the mark's record. TO UNDO: run the ice's stills, the judge
+  and the test alone over the stills that lie, and write of marksTree NOT KNOWN.
+- PICK, the name HIT_LOOK.onAlpha (plan.ts l.470). TO UNDO: one rename in plan.ts, regular.ts and the tests
+  that read it.
+
+AT THE EDGE, held with NO ROOM (reduced against half of on, equal as doubles): frozen l.145 and l.536,
+reduced-hit l.141, hit-white l.71.
+NOT REACHED IN THE GAME, by a read of src alone: the lord's whole white (lord.ts l.369; hit-colour l.97 and
+l.106): the game's door (index.ts l.233) lays paintedAs round every capped form.
+THE 29 OTHER FILES, by name (tests/world/bodies/<name>.test.ts):
+painter ice-mark dead-spent-others lord-top rookery glass baked dead-spent rammer-line keys tougher-states
+battlement top flash-laid two-lines giant-hit warm-hit flash-made flash-out held-strip sample-cases sight-glint
+sweep clip crest-rides crest-stays pose-rate-view rim-gaps plan-names
+NOT RUN: the whole npm test, the build, every test file outside tests/world/bodies/ (tests/ui/carry.test.ts and
+carried-blanks.test.ts by K1's rule; tests/world/sheets/passed.test.ts and held.test.ts, bod235; tests/scenes/
+and the rest), tests/world/bodies/big/; the makers of the five records the fence names.
+OWED AFTER THIS HEAD: row O3814 (the keeper's, mine): boss-hit-cap l.147, boss-hit-door l.102 and the last
+case of hit-white take the bodies under big/ in again once head (B) has landed (4324f12d… of the giants
+painter; READ by him, not ridden: reduced-hit l.135 stays, bigPainter is asked with no form); row O3792.
+NOT DONE, asked of the lead in the head's mail: assets-src/body-common/proof/warm-hit.json (and
+giant-hit.json, not opened) describe on's whole white of before fx192 and hold no sum; the scene's stand-in
+(src/scenes/level/table.ts l.358; tests/scenes/level/flashing.test.ts l.214 to l.219) lays its flash whole
+under on; the comment of src/core/look/index.ts l.128 to l.130 says "about a third of on's".
+The lead's words of fx192 are quoted here as this seat's record holds them: STATED.
+
+SLIPS, mine, since the entry below (numbered on from its four): FIFTEEN; nothing of the tree or the store
+touched by any; K1's word: slips of the sheet, not of the tree.
+5. A COUNT TYPED AND NOT READ: a staged list of mine said 17 where the file held 19 (staged-48).
+6. A FORM NAMED WITHOUT READING IT: I called the Quarrelmaster a captain; his line says boss.
+7. A SUM TYPED: "57 rides" written, not summed from the rows.
+8. A RED OF ANOTHER TREE TAKEN AS MINE: boss-flash's red of the tree over 0f11c6cf (pr271).
+9. A LINE NOT FOUND BECAUSE THE FILE WAS NOT READ WHOLE: frozen l.125.
+10. A CASE COUNTED BY ITS EXPECTS: l.567 lies in the case of l.526.
+11. A LINE NUMBER WRONG BY ONE: :158 written for :157.
+12. TWO CALLS TYPED IN ONE STEP (calls 18 and 19), against the deputy's one call a step.
+13. A CLOSE PRINTED A SECOND TIME AFTER THE NEXT COMMIT WAS STAGED: close-50's second print shows m51's index in
+    its write-tree line; the first print, made before the staging, is the one that stands.
+14. A RED SET UNDER THE WRONG GROUND: the first text of m51 laid the mark's red (ice-mark-proof) under the
+    fence; no stored ride is played for it. Caught by floor reader 2 before the commit; the text turned.
+15. TWO NAMES OF CASES LEFT SAYING THE WHITE OF BEFORE (frozen l.121, l.504) in the second text;
+    floor reader 2's line; turned before the commit.
+16. A RIDE BEFORE ITS READER'S LINE: call E (the mark's test, one file) rode on K1's line of 3:37:00 PM before
+    floor reader 2's line of 3:38:05 reached me, which wanted it on a line of his with the room said first.
+    Once, green; not run again.
+17. A LOOK BEFORE A READ THAT WAS PUT FIRST: the look of the new sheet (S8) ran before I had read K1's line
+    that put the read of the room by du first. It wrote in scratch alone.
+18. A COUNT TYPED: "15 hunks" of the record's diff; 14 by count (floor reader 2's read). Set right in the
+    message before the commit.
+19. A NOTES LINE BY A RELATIVE PATH: it went into a stray file of my scratch (/tmp/w/o-mk/notes.md), which
+    stays where it lies; named to K1.
+
 ## Dec 13, 2026, 1:45 PM MT, ROW O3785: A DEATH IN THE ICE MEASURED: THE TWO TICKS OF THE DEATH ARE ASKED; THE THIRTEEN READ; O3706 c3 SET RIGHT (TESTS ALONE; NOTHING OF THE BUILT GAME TURNED)
 
 BEFORE THIS ROW, owed to this file: 6b63b7106548358f6ed916d054d854d134976238 (row O3779, its entry and the
