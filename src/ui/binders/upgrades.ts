@@ -15,6 +15,7 @@ import { headed, layStack } from './g2/row-ink';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 import type { Kept } from './g2/account';
+import { columnBannered } from './g2/column-banner';
 import { OPENS } from './g2/deeds';
 import { pointed } from './g2/pointed';
 
@@ -252,7 +253,10 @@ export function newSaveView(): ForgeView {
 const laid: Binder = (elements, ctx) => show(elements, viewIn<ForgeView>(ctx) ?? newSaveView());
 /** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), and the head's row set by its ink (./g2/row-ink.ts). */
 // The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
-export const bind: Binder = pointed(headed(walleted(laid)));
+// Under a trouble of the save the banner is laid over the list where the purchase picked stands beside it, last of all (./g2/column-banner.ts; row O3466).
+/** The list of the upgrades where a file holds one, by the name the layouts give it. */
+export const LIST = 'upgrades list';
+export const bind: Binder = columnBannered(pointed(headed(walleted(laid))), LIST);
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 

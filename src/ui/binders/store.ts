@@ -15,6 +15,7 @@ import { headed } from './g2/row-ink';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 import { clearedOf } from './g2/account';
+import { columnBannered } from './g2/column-banner';
 import type { Kept } from './g2/account';
 import { OPENS } from './g2/deeds';
 import { pointed } from './g2/pointed';
@@ -229,7 +230,7 @@ function dress(tile: LayoutElement, sample: LayoutElement, id: string): void {
 
 /** Lay the found weapons revealed on the tiles of the found weapons, in the grid the file's own tiles keep. */
 function layFound(elements: LayoutElement[], view: StoreView): void {
-  const stock = named(elements, 'stock') as Loose | null;
+  const stock = named(elements, STOCK) as Loose | null;
   if (stock === null) return;
   const tiles = kids(stock).filter(isTile);
   const found = tiles.filter((t) => itemOf(idOn(t) ?? '')?.lock.kind === 'reveal');
@@ -416,7 +417,10 @@ const laid: Binder = (elements, ctx) => {
 };
 /** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), and the head's row set by its ink (./g2/row-ink.ts). */
 // The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
-export const bind: Binder = pointed(headed(walleted(laid)));
+// Under a trouble of the save the banner is laid over the stock where the thing picked stands beside it, last of all (./g2/column-banner.ts; row O3466).
+/** The stock's list, by the name the layouts give it. */
+export const STOCK = 'stock';
+export const bind: Binder = columnBannered(pointed(headed(walleted(laid))), STOCK);
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 
