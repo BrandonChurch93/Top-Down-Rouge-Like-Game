@@ -1,0 +1,83 @@
+{
+ "what": "the first picture passed in with the ward's take 7: take 6 brought small and sheared by script and laid over the plate, a picture shown to the tool, not a picture of the game",
+ "row": "O1565, fault (10)",
+ "first": {
+  "file": "ward take 7 input take 6 small and sheared - 1254x1254.jpg",
+  "bytes": 1312458,
+  "sha256": "fac90dd166a4382194c2a1262b1d56f1a8cf85d3f65b87f2cb748337dbc7e803",
+  "px": [
+   1254,
+   1254
+  ],
+  "jpeg_quality": 95,
+  "made_of": "assets-src/floor-la1/original/ward_look_t6.png",
+  "its_sha256": "2fc9b9ee868301e4fea1c400a3df69d7eba97687b4c1c18a352ee6c79fbad604",
+  "its_mode_as_given": "RGB",
+  "by": "the take as RGB; PIL.ImageFilter.MinFilter(size=5); then one linear map of the plane about the middle (the_map: a px of the take at x, y from the middle goes to the_map times (x, y)), the take repeated to fill the picture, each px the mean of 4 x 4 px of the take; no colour turned",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5",
+  "slants_in_degrees_clockwise_from_level_falling_then_rising": {
+   "of_the_take": [
+    40.0,
+    156.5
+   ],
+   "of_the_approved_path": [
+    25.0,
+    156.0
+   ],
+   "of_this_picture_written_not_asserted": [
+    21.0,
+    156.5
+   ]
+  },
+  "the_map": [
+   [
+    0.210313,
+    0.101849
+   ],
+   [
+    -0.001614,
+    0.166293
+   ]
+  ],
+  "smaller_along_the_falling_seams": 4,
+  "smaller_along_the_rising_seams": 6,
+  "mean_colour_of_the_take": [
+   191.2,
+   161.4,
+   128.6
+  ],
+  "mean_colour_of_the_take_after_the_darkest_of": [
+   168.3,
+   139.7,
+   108.2
+  ],
+  "mean_colour_of_this_picture": [
+   168.4,
+   139.8,
+   108.3
+  ]
+ },
+ "measured_in": {
+  "file": "prompts/ward take 1 input approved bridge and path - 836x470.png",
+  "sha256": "c9f4183c918b2dc960d56116b5d7e5f1a467398f6a4d5062ac91cc5daa296fc2",
+  "box_left_top_right_bottom": [
+   290,
+   130,
+   520,
+   240
+  ],
+  "mean_colour_of_the_box": [
+   159.4,
+   134.9,
+   78.5
+  ]
+ },
+ "picks": {
+  "1": "the path is measured in the box [290, 130, 520, 240] of the approved cut",
+  "2": "a seam px is darker by 10 of 255 than the mean of 61 px round it on the take, of 15 px on the cut and on this picture; slants tried 0.5 degrees apart",
+  "3": "4 times smaller along the falling seams, 6 times along the rising",
+  "4": "the darkest of 5 px before it is brought small",
+  "5": "the mean of 4 x 4 px; a JPEG of quality 95"
+ }
+}

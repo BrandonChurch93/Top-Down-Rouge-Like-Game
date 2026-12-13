@@ -1,0 +1,56 @@
+{
+ "take": 7,
+ "kind": "the ward alone",
+ "what_this_is": "the record of the ward's take 7 (the ward alone, a plate of flags), written by me after the call; read by assets-src/floor-la1/proof_ward_plate.py",
+ "row": "O1565, fault (10)",
+ "file": "original/ward_look_t7.png",
+ "bytes": 3804976,
+ "sha256": "96e0c3b3246b8e1ca007d59c8fc70038aff3e803a009a7045fa310316b242a81",
+ "the_files_own_stamp": "Dec 13, 2026, 10:38:28 AM MT (by stat, read at 10:38:35 AM MT)",
+ "made": "Dec 13, 2026, 10:37 to 10:38 AM MT, by the workspace's picture tool, generate_image, model gpt_image_2_6_sunburst named in the call, 1:1 and an opaque ground asked, ONE call, ONE try, inside the lead's grant of 12 takes (fb105 (3): \"A take inside its twelve is your own pick with your deputys read (pr247) and needs no word of mine.\"), on K1's YES given through floor reader 2 (\"K1s YES (his clock 10:37:19) for THE ONE CALL of the picture tool, the wards take 7 of 12: GO.\"); the prompt read whole by floor reader 2 as a draft (10:27:47 AM MT, no line against), laid with the draft's bytes; the first picture, made by script, opened by him before the call (10:35:42 AM MT, no line against); the sheet of take 6 had gone to the lead at 10:08 AM MT and his eye on it is fb106 of 10:09 AM MT.",
+ "prompt": "prompts/prompt ward take 7.txt",
+ "the_prompts_sha256": "535c1767e6b02fc37b8427e5f4b1ffb0f5c3e68a0b9ccc1a0c2c41bdbcddc851",
+ "turned": "A NEW PROMPT AND A NEW FIRST PICTURE: the tool was not handed take 6 itself but a guide made of it by script (assets-src/floor-la1/ward_take7_input.py; its record is prompts/ward take 7 input.json): of take 6 the darkest of 5 px taken, so that its joints outlast the shrinking; then one linear map that brings it 4 times smaller along its falling seams and 6 times along its rising seams and turns its falling seams toward the approved path's; then the small picture repeated to fill the plate. The script's record holds the lie of the seams, in degrees clockwise from level: take 6 at 40.0 and 156.5, the approved path at 25.0 and 156.0, the guide as written at 21.0 and 156.5; THESE FIGURES STAND, not the \"about 24.5 and 26\" of take 6's NEXT line. THREE CHANGES FROM THE PLAN THE LEAD HEARD at 10:08 AM MT, worded by him in fb106 as \"half as large, laid four times by script, greyed toward the approved slabs, painted as one court with no repeat\": (a) NOT HALF AS LARGE BUT 4 AND 6 TIMES SMALLER, since my probe after his word gave take 6's slabs five to ten times the size of the ground's own in the still; (b) A SHEAR, for the lie of the seams, his fourth fault; (c) NO COLOUR STEP BY SCRIPT: the script turns no colour. Its record gives the approved box (grass and stone together) at [159.4, 134.9, 78.5] and the guide at [168.4, 139.8, 108.3]; my probe of the stone px of that box alone gave their middle at [197, 160, 127], and take 6's faces at [199, 168, 140]: by figure the path's slabs are about the tan of take 6, so a grey laid by script would have led away from them. The colour was asked of the tool in words instead: the stone of the path in the second picture, and as light. The three are my working picks, read by floor reader 2 (10:23:59 and 10:26:53 AM MT); the probe's figures are STATED, held by no test. Asked of the tool: about fifty slabs side by side along a level line; one court with no repeat and no break where the guide's copies meet; every seam in one of the guide's two slants, those of one slant running on straight from edge to edge; short broad slabs, none more than twice as long as wide; every face one even matt tone, no pillow, no pale bevel round a slab; thin joints with a little grass and moss; the colour of the path's slabs; the paving alone to the four edges.",
+ "passed_in": [
+  {
+   "file": "prompts/ward take 7 input take 6 small and sheared - 1254x1254.jpg",
+   "sha256": "fac90dd166a4382194c2a1262b1d56f1a8cf85d3f65b87f2cb748337dbc7e803",
+   "what": "the ward's take 6 brought small and sheared by script and repeated over the plate: a picture shown to the tool, not a picture of the game"
+  },
+  {
+   "file": "prompts/ward take 1 input approved bridge and path - 836x470.png",
+   "sha256": "c9f4183c918b2dc960d56116b5d7e5f1a467398f6a4d5062ac91cc5daa296fc2",
+   "what": "a cut of the approved picture, key LA1, its px untouched; as with takes 1 to 6"
+  }
+ ],
+ "handed": {
+  "file": "prompts/ward take 7 input take 6 small and sheared - 1254x1254.jpg",
+  "sha256": "fac90dd166a4382194c2a1262b1d56f1a8cf85d3f65b87f2cb748337dbc7e803",
+  "label": "What the tool was handed first: take 6 brought small and sheared by script, repeated. Not a picture of the game. NOT APPROVED."
+ },
+ "the_look": {
+  "file": "original/ward_look_t6.png",
+  "sha256": "2fc9b9ee868301e4fea1c400a3df69d7eba97687b4c1c18a352ee6c79fbad604",
+  "kind": "the ward alone",
+  "short": "TAKE 6",
+  "label": "The ward's take 6 (the seventh sheet's), the plate before. NOT APPROVED.",
+  "sheet": "the seventh sheet"
+ },
+ "sheet": "eighth sheet",
+ "name": "the ward's take 7, small slabs, laid by script in the ring under the game's own lord and knight, beside take 6 and the approved picture",
+ "title": "THE WARD'S TAKE 7, SMALL SLABS, LAID BY SCRIPT INSIDE THE RING UNDER THE GAME'S OWN LORD AND KNIGHT, beside take 6 and the approved picture",
+ "what": "Take 6 (the seventh sheet) read as stone, and both bodies read on it. The lead's eye on it (fb106, 10:09 AM MT) named its faults in this order: \"THE SCALE first (one slab is as wide as the knight on his horse; the slabs of the approved path are far smaller), then the thick pale rim and dark gap round every slab that makes them pillows, then the warm tan against the grey slabs of the approved picture, then the slanting courses.\" For this take take 6 was brought small and sheared by script into a guide, and the tool was asked to paint over that guide ONE court of small flat slabs with thin joints, in the colour of the approved path's slabs. This sheet lays BOTH plates, take 6 and take 7, by the same lines inside the same locked ring under the same kept lord and knight, side by side, on its second page. Judged by me; floor reader 2 opened the take whole before the run.",
+ "takes": "The ward: 7 made (take 1 on the second sheet, take 2 on the third, take 3 on the fourth, take 4 on the fifth, take 5 on the sixth, take 6 on the seventh, this one), 7 kept as working looks, 0 approved (tripwire 12 a piece).",
+ "the_ward_takes_made": 7,
+ "faults": "ward-take7-sheet-faults.txt",
+ "sheets_record": "ward-take7-sheet.json",
+ "two_pages": {
+  "why": "ONE PAGE WEIGHED TOO MUCH. The first run of this sheet (Dec 13, 2026, 10:46 AM MT) stopped at the page-maker's limit (assets-src/walls-la1/proof35.py l.327): one page of 1374x6198 px came to 3,466,343 B against 3,000,000 B; small slabs are a fine mesh and weigh more in a JPEG. That run wrote no page. The limit is not turned; nothing is left off and no picture is made smaller: PAGE 1 holds the legend, the approved cut, and what the tool was handed and gave; PAGE 2 holds both plates laid by script inside the ring (the whole stills, the ring's middle at 100 percent, each px twice).",
+  "blocks_on_the_first": 2,
+  "names": [
+   "page 1 of 2, the ward's take 7, small slabs, what was asked, what the tool was handed and gave and my faults, beside the approved picture",
+   "page 2 of 2, the ward's take 7, small slabs, laid by script in the ring under the game's own lord and knight, beside take 6"
+  ],
+  "second": "PAGE 2 OF 2 of the eighth sheet: THE WARD'S TAKE 6 AND TAKE 7, BOTH LAID BY SCRIPT inside the ring's line under the game's own kept lord and knight. What the take is, how it was made, how it is laid, what is asserted and measured, the approved picture and MY LIST OF FAULTS stand on page 1 and are not said again here. WORKING, NOT APPROVED. Nothing of it is in the game: the game draws no ward."
+ }
+}

@@ -60,6 +60,15 @@ T0 = "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagsto
 # same round cut for every plate. Shown whole beside the take is the picture the tool was handed (the record's
 # "handed"). WHERE A RECORD NAMES NO "handed", the tool was handed the plate before itself, bytes untouched: it is
 # then shown whole as the tool gave it, and the page's words say so (take 6 on; take 5's words stay as they were).
+# WHERE A RECORD NAMES "handed" AND ITS the_look NAMES ITS OWN "sheet" (take 7 on), the plate before as the tool gave it
+# stands on that sheet, not on the fifth, and the page's words say so; take 5's words stay as they were.
+# PICK 4 (mine, a working pick; undo: take the key "two_pages" out of the take's record): WHERE A TAKE'S RECORD NAMES
+# "two_pages", THE SHEET IS MADE AS TWO PAGES, nothing left off and no picture made smaller: page 1 holds the legend
+# and the first blocks (the record says how many: the approved cut, and what the tool was handed and gave), page 2 a
+# legend of one entry (the record's words) and the plates laid inside the ring. Why: take 7's one page weighed
+# 3,466,343 B at its first run (Dec 13, 2026, 10:46 AM MT), over the page-maker's limit (proof35.py l.327), and that
+# run stopped there, nothing written under proof/. Each page is weighed in the scratch folder first, as one page is.
+# The limit is not turned and the page-maker's quality is not turned. A record without the key makes one page as before.
 
 
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -161,7 +170,8 @@ def build(n):
                f"(the game's own painter, iPad, {round(px_l, 2)} px a L). The lord ({', '.join(drawn)}) and the knight ({pw.KNIGHT_KEY}) are the game's kept pictures, drawn by the rider's rigdraw.py at the first sheet's places. "
                "NO SHADOW of a body is drawn and the ward's end at the stakes is the ring's line itself: a round cut, not a painted edge. "
                + (f"THE PLATE BEFORE ({tr['the_look']['label']}) is laid by the same lines and shown beside the take's, the whole still and each px twice (PICK 3 of the script). "
-                  + ("NOT shown here: the plate before's middle at 100 percent (it stands on the plate before's own sheet); TODAY's still, the cut at the ring's line and the plate before as the tool gave it (they stand on the fifth sheet); today's cuts at 100 percent (on the first sheet, PICK 2)." if 'handed' in tr else
+                  + ((f"NOT shown here: the plate before's middle at 100 percent and the plate before as the tool gave it (they stand on the plate before's own sheet, {tr['the_look']['sheet']}); TODAY's still and the cut at the ring's line (they stand on the fifth sheet); today's cuts at 100 percent (on the first sheet, PICK 2)." if 'sheet' in tr['the_look'] else
+                      "NOT shown here: the plate before's middle at 100 percent (it stands on the plate before's own sheet); TODAY's still, the cut at the ring's line and the plate before as the tool gave it (they stand on the fifth sheet); today's cuts at 100 percent (on the first sheet, PICK 2).") if 'handed' in tr else
                      "NOT shown here: the plate before's middle at 100 percent (it stands on the plate before's own sheet); TODAY's still and the cut at the ring's line (they stand on the fifth sheet); today's cuts at 100 percent (on the first sheet, PICK 2). "
                      "SHOWN: the plate before as the tool gave it, whole: it is itself the first picture the tool was handed.") if look_is_plate else
                   "TODAY's two cuts at 100 percent (the ring's middle, the ring's line) are NOT shown here: they stand px for px on the first sheet (PICK 2 of the script).")),
@@ -195,6 +205,10 @@ def build(n):
                     ("EACH PX TWICE: THE SAME FLAGS' PLACE BETWEEN THE LORD AND THE KNIGHT",
                      [[(f"{before} LAID BY SCRIPT.", px_twice(view0, half), []), (f"TAKE {n} LAID BY SCRIPT, the same rows and columns.", px_twice(view, half), [])]]) if look_is_plate else None]
     blocks = [b for b in blocks_plate if b] if look_is_plate else blocks_look
+    two = tr.get('two_pages')                                                      # PICK 4
+    if two:
+        assert look_is_plate and 0 < two['blocks_on_the_first'] < len(blocks) and len(two['names']) == 2, 'the record\'s two_pages does not fit the page\'s blocks'
+        legend.insert(1, ('THIS SHEET IS TWO PAGES', two['why']))
     name = f"{T}, {tr['name']}"
     title = f"{T}: {tr['title']}"
     numbers = {'sheet': T, 'row': 'O1565 (10)', 'tree': here, 'takes_made_for_this_sheet': 1, 'the_ward_takes_made': tr['the_ward_takes_made'],
@@ -207,7 +221,8 @@ def build(n):
                'made': made,
                'picks': {'from': 'assets-src/floor-la1/proof_ward.py', 'CLOSE': list(CLOSE), 'EDGE': list(EDGE), 'TWICE': list(TWICE), 'INSIDE_PX': INSIDE_PX, 'WHOLE_WIDE': WHOLE_WIDE,
                          'LORD_AT': list(pw.LORD_AT), 'LORD_KEY': pw.LORD_KEY, 'KNIGHT_AT': list(pw.KNIGHT_AT), 'KNIGHT_KEY': pw.KNIGHT_KEY}, 'pages': []}
-    return {'title': title, 'under': under_t, 'legend': legend, 'blocks': blocks, 'name': name, 'numbers': numbers, 'faults': faults, 'record': tr['sheets_record']}
+    if two: numbers['two_pages'] = two
+    return {'title': title, 'under': under_t, 'legend': legend, 'blocks': blocks, 'name': name, 'numbers': numbers, 'faults': faults, 'record': tr['sheets_record'], 'two': two}
 
 
 def main():
@@ -218,11 +233,16 @@ def main():
     b = build(n)
     assert b['faults'], 'the list of faults is not written'
     assert not os.path.exists(os.path.join(OUT, b['record'])), ('the sheet\'s record stands already: this script writes over nothing', b['record'])
-    pw.fits(b['blocks'], b['legend'], b['name'])
+    parts = [(b['title'], b['legend'], b['blocks'], b['name'])]
+    if b['two']:                                                    # PICK 4: the sheet as two pages
+        k, T = b['two']['blocks_on_the_first'], b['numbers']['sheet']
+        parts = [(f"{b['title']}. PAGE 1 OF 2", b['legend'], b['blocks'][:k], f"{T}, {b['two']['names'][0]}"),
+                 (f"{b['title']}. PAGE 2 OF 2", [('WHAT THIS PAGE IS', b['two']['second'])], b['blocks'][k:], f"{T}, {b['two']['names'][1]}")]
+    for _, lg, bl, nm in parts: pw.fits(bl, lg, nm)
     weighed = {'pages': []}; p35.OUT = scratch                      # weighed in the scratch folder first, as proof_ward.py does
-    p35.page(b['title'], b['under'], b['legend'], b['blocks'], b['name'], weighed)
+    for t, lg, bl, nm in parts: p35.page(t, b['under'], lg, bl, nm, weighed)
     numbers = b['numbers']; p35.OUT = OUT
-    p35.page(b['title'], b['under'], b['legend'], b['blocks'], b['name'], numbers)
+    for t, lg, bl, nm in parts: p35.page(t, b['under'], lg, bl, nm, numbers)
     assert [(p['file'], p['bytes']) for p in numbers['pages']] == [(p['file'], p['bytes']) for p in weighed['pages']], 'the page under proof/ is not the page weighed'
     with open(os.path.join(OUT, b['record']), 'w') as f: f.write(json.dumps(numbers, indent=1) + '\n')
     print(json.dumps({'pages': numbers['pages'], 'made': numbers['made']}))
