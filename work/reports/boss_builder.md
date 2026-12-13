@@ -1,5 +1,46 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 192: NO MOVER BY ITSELF (A TEST AND A RECORD ALONE, GREEN AS WRITTEN; THE HEAD IS A MOVER BY J 188 UNDER IT, AND J 190 AND J 191 UNDER IT ARE REDS WITHOUT THEIR CURES). O3489: EIGHT SOUNDS OF A FIRST ENTRY KEY ARE ASKED BY THEIR BODY'S SPAWN LINE, ON THE LOCK'S TICK
+
+WRITTEN 10:08 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o3030-one`, ONE commit over
+37234c9ce5bf46f33d1585a69ccd89e3ea8b7433 (J 191, AT ORIGIN under that name since 9:50 PM on floor reader 9's
+PASSED of 9:50:34 PM). Never rebased, never forced, no join.
+
+### WHY
+
+The keeper's row O3489 and his PICK 1701 (9:56 PM): "the row wants your held test of B415 and B449 on the real
+loop, in your folder, on your ONE head; your measure is STATED until it holds". The sound owner (9:57 PM): "a
+pair AT THE FIRST KEY holds when its cue has the line enemySpawned.body of its own body; it is then asked no
+number, no bossBeat line and no sender ... all EIGHT pairs if your seat allows ... each asked at the lock's
+tick and on no other tick of the entry". The keeper again (10:03 PM): "your held test rides ALL EIGHT".
+
+### WHAT THIS COMMIT IS
+
+One new file of my own, `tests/sim/boss/entry-first-key-holds-the-spawn-line.test.ts` (232 lines, md5
+526885f250e82bbc70803ca067a851c5), and this record. NO FILE OF src MOVES. The eight pairs, the card by its
+name in the plan and the cue by its id in the sound list (PICK 1 of the file: two of the cues are a family's
+steps and carry no card's name, so the pair is not read from the map's words): Avalanche Ettin B449, Mammoth
+Bull B234, Draugr Sled-Robber B238, Twin Forge-Wardens B450, Marshal of Ruin B450, Ashen Tithe-Rider B595, Hob
+Horse-Thief B331, Giant Brazen Eye-Wheel B415. No number of the game is typed.
+
+It rides bodies of the roles' builder (six of the eight cards are a role's): said to him in one line (10:07 PM).
+
+### MEASURED on 37234c9c with the file laid, the file alone, niced, --fsModuleCache=false
+
+- `eight-1`: 10 passed (10), exit 0, low 2,284 MB. 27 fights of the eight cards, 54 rides (two seeds each).
+  (A) the map writes each card with a sound at its first entry key, the sound list holds each cue, each card
+  has a fight. (B) in every ride the ring locks, the body stands in the fight, the entry is ridden through.
+  (C) eight tests, one a pair: the cue holds a line enemySpawned.body of the fight's own body, and in every
+  one of the 54 entries it is asked on the lock's tick (tick 0 from the lock) and on no other tick of the entry.
+- NOT SEEN RED: no control was ridden with a pair turned wrong.
+- tsc once, 0 lines, exit 0 (with the cure of O3479 laid beside, not in this commit); skips PASS, 169 rows.
+
+### WHAT FOLLOWS
+
+No sender is laid for a pair of these eight. The sound owner's list (tests/sound/entry-keys.json, his head
+330c897dec78668ee355a91c498df51116a7b591, STATED, not in my store) holds 17 after his strike. B415, B234, B238
+and B331 are loops in the sound list: asked once, where the loop begins (PICK 3 of the file).
+
 ## J 191: A MOVER (THE HEAD, BY J 188 UNDER IT: EVERY FIGHT A BOSS'S WARNING COMES BEFORE; THIS COMMIT IS A FAILING TEST AND A RECORD ALONE, A RED WITHOUT ITS CURE: IT RIDES IN NO ROUND BY ITSELF). O3479: THE WOLFMOTHER'S GUARDS DO NOT STAND AT THEIR MARK FOR THEIR ENTRY
 
 WRITTEN 9:47 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o3030-one`, ONE commit over
