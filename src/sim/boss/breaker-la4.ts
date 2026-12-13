@@ -237,7 +237,8 @@ export function venomSpray(): BreakerSignature {
         return null;
       },
       // The frame spends every tell and strike of the boss at a rise again (LR34) and as the boss dies
-      // (ENEMIES-bosses.md l.111): the lines go with them.
+      // (ENEMIES-bosses.md l.161, "When a boss dies, everything it made is cleared at once"): the lines go
+      // with them.
       rose: (_state, _ctx, fight) => clear(fight),
       over: (_state, _ctx, fight) => clear(fight),
     },

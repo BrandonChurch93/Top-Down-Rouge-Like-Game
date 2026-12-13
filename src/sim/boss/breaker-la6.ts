@@ -209,7 +209,8 @@ export function crackedStepPlates(): BreakerSignature {
         own.broke = false;
         for (const c of own.cracks) c.flash = false;
       },
-      // What the boss made leaves the field with it (ENEMIES-bosses.md l.111): the frame spends every mark;
+      // What the boss made leaves the field with it (ENEMIES-bosses.md l.161, "When a boss dies, everything it
+      // made is cleared at once"): the frame spends every mark;
       // the plates go with them.
       over(_state, _ctx, fight) {
         const own = platesOwn(fight);

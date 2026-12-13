@@ -1,5 +1,63 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 201: NO MOVER BY ITSELF (COMMENTS ALONE AND A RECORD; THE HEAD IS A MOVER BY J 188 AND J 194 UNDER IT). A FAULT OF MY WORDS MENDED: THE PLAN'S LINE FOR WHAT A BOSS MADE IS l.161, NOT l.111
+
+WRITTEN 11:06 PM MT, Dec 12, 2026 (clock read 11:06:32 PM). Branch `agent/boss_builder-o3030-one`, ONE commit
+over c75e0942169cc085b220185990b627e8586c6de1 (J 200; PASSED by floor reader 9 at 11:02:13 PM, at origin since
+11:02 PM, read back by ls-remote). Never rebased, never forced, no join. Seven files of my own folder and this
+record. NO LINE OF CODE TURNS: every changed line is a comment.
+
+### THE FAULT, mine, in words alone (shown 11:04 PM, named to the lead and the keeper at 11:05 PM)
+
+J 197 and J 200, and the comments they laid in `src/sim/boss/breaker-la7.ts` and `breaker-la8.ts`, say that
+no line of the plan says that a signature's solid leaves with its boss. NOT TRUE. READ on my tree at c75e0942:
+`game-plan/ENEMIES-bosses.md` l.161 (under "Shared rules for every attack", l.148): "When a boss dies,
+everything it made is cleared at once." l.111 speaks of HELPERS alone ("its helpers fade with it, as ash").
+Four more files of mine cite l.111 for what l.161 says: `breaker-la3.ts`, `breaker-la4.ts`, `breaker-la5.ts`,
+`breaker-la6.ts`; and the frame's `clearMade` in `index.ts` cites l.111 and l.543 for its whole sentence.
+The owed line of J 200 (the loose cite in breaker-la3.ts and breaker-la6.ts) is paid here.
+
+### WHAT IT CHANGES IN THE PICKS OF O3512 (said to the lead at 11:05 PM for PICKS.md)
+
+- THAT the planted stone and the lying drums leave at the boss's death, and WHEN (at once), is the plan's,
+  l.161: NO PICK. It answers floor reader 9's remark (1) on c75e0942: the card sinks the stone at step 4 of
+  the death, after the hide has faded; the end is told at the death itself, by l.161.
+- The lying drum told 'lowered' at the Titan's death is NO PICK: "cleared" is no sinking and no break, and
+  the card's l.46 names no end of a drum that lies, so R181's default stands. Clause (D) holds it.
+- ONE PICK STAYS, mine, with its undo: the WORD 'sunk' for a planted stone, by the LA7 card's l.43, which is
+  worded of the stone in the Boggart's hand. To undo: no word said in the seam `over` of breaker-la7.ts, the
+  end is told 'lowered', and clause (D) of tests/sim/boss/breaker-carried-solid-moved.test.ts turns.
+- The Colossus's disk (LA3): no word said at its end; the card's death, l.22, names no end of it. As it stood.
+
+### THE FILES (numstat; comments alone, counted from the diff: no added or removed line that is not a comment)
+
+- src/sim/boss/breaker-la3.ts (+3, -1), breaker-la4.ts (+2, -1), breaker-la5.ts (+2, -1), breaker-la6.ts
+  (+2, -1): the cite turned to l.161 with its words.
+- src/sim/boss/breaker-la7.ts (+7, -4), breaker-la8.ts (+5, -5): the seam `over`: what is the plan's and
+  what is the pick, as above.
+- src/sim/boss/index.ts (+2, -1): `clearMade`: l.161 for the marks and strikes, l.111 and l.543 for helpers.
+
+### MEASURED on c75e0942 with the comments laid, each alone and niced
+
+- node_modules/.bin/tsc --noEmit: 0 lines, exit 0.
+- tests/sim/boss/breaker-carried-solid-moved.test.ts: 5 of 5.
+- No other ride: no line of code turned. NOT RUN: the whole list, the build, a stored ride, the page.
+
+### SAID SINCE J 200, each in its own mail (the clock read before each)
+
+- The scene builder, 11:02 PM (READ by him on be6fdca6b8eaa673d82cf7360d1b18e1a9cef44f, nothing ridden, no
+  still): a round barrier told 'sunk' is listed flat with its state; the floors' painter lays the same heap
+  for every state that is not 'shattered', so 'sunk' and 'lowered' draw alike; "the word harms nothing". A
+  picture of the stone sinking would be a look row of the floors' painter. NOT SEEN by me.
+- The lead's idle20, 11:01 PM: the turned pick heard and logged as MY pick with its undo; he rules nothing.
+- The keeper's PICK 1900 (11:03 PM), my 13 rows, answered 11:05 PM: NONE NOT BEGUN. Ten BUILT under the ONE
+  head (O2935, O3030, O3132, O3143, O3177, O3182, O3219, O3293, O3298, O3351; ancestors MEASURED by
+  merge-base --is-ancestor on c75e0942). Three BUILT on 2e6ba7aef68d745d0d62da26e1cf42739fd0d7af, NOT under
+  it (O2979, O3029, O3059): laying that head, which waits on the prober's hour, brings all three, and it is
+  A MOVER by O2979. Whether any lies under 02dfdff035c829feb1a1b9021385ca3a125d15e6: NOT MEASURED (not in my
+  store).
+- The lot AST (O893, O2652) was lent at 10:50 PM and withdrawn whole at 10:51 PM: nothing of it built.
+
 ## J 200: NO MOVER BY ITSELF, BY MY READING (THE WORD OF ONE EVENT; THE HEAD IS A MOVER BY J 188 AND J 194 UNDER IT). O3512, THE SECOND CURE: THE STONE AT THE BOGGART'S DEATH IS TOLD 'sunk'
 
 WRITTEN 10:59 PM MT, Dec 12, 2026 (clock read 10:59:33 PM). Branch `agent/boss_builder-o3030-one`, ONE commit

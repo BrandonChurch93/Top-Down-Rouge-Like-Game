@@ -215,7 +215,9 @@ export function bellsideSinkhole(): BreakerSignature {
         own.shown = false;
         own.reached = false;
       },
-      // What the boss made leaves the field with it (ENEMIES-bosses.md l.111): the disk too.
+      // What the boss made leaves the field with it (ENEMIES-bosses.md l.161, "When a boss dies, everything it
+      // made is cleared at once"): the disk too. No word is said at its end: the card's death, l.22, names
+      // no end of the disk, and "cleared" is no sinking and no break, so R181's default stands.
       over(state, ctx, fight) {
         const own = sinkholeOwn(fight);
         if (own.solid !== undefined && state.clock.tick < own.until) ctx.modules.field.lower?.(state, ctx, own.solid);

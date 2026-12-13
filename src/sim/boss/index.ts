@@ -4580,7 +4580,8 @@ const RUNNER: RoleName = 'Runner';
 /**
  * What the boss made leaves the field with it: its parts fade with no kill and no reward (the role fades its
  * own in `died`; one it left standing is faded here), every mark and strike of the boss is spent on this
- * tick, and its helpers fade: no kill, no on-kill effect (ENEMIES-bosses.md l.111, l.543).
+ * tick (ENEMIES-bosses.md l.161, "When a boss dies, everything it made is cleared at once"), and its helpers
+ * fade: no kill, no on-kill effect (l.111, l.543).
  */
 function clearMade(state: State, ctx: Ctx, fight: BossFight, parts: readonly Enemy[]): void {
   for (const part of parts) {

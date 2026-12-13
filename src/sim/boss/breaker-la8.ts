@@ -359,11 +359,11 @@ export function looseDrum(): BreakerSignature {
         own.hit = false;
       },
       // The fight is over: the lying drums leave the field with their Titan.
-      // PICK (O3512; no line of the plan says that a signature's solid leaves with its boss: ENEMIES-bosses.md
-      // l.111 says of HELPERS alone that they fade with the boss, and the Titan's death, l.46, names the
-      // column's drums and no end of a drum that lies): they are taken off with no word, told 'lowered'
-      // (R181: no word of the plan for that end). To undo: the word here, and clause (D) of
-      // tests/sim/boss/breaker-carried-solid-moved.test.ts.
+      // THAT they leave is the plan's: ENEMIES-bosses.md l.161, "When a boss dies, everything it made is
+      // cleared at once" (l.111 speaks of HELPERS alone). O3512, the WORD of that end: "cleared" is no
+      // sinking and no break, and the Titan's death, l.46, names the column's drums and no end of a drum
+      // that lies: so no word is said and the end is told 'lowered' (R181's default; no pick). Clause (D) of
+      // tests/sim/boss/breaker-carried-solid-moved.test.ts holds it.
       over(state, ctx, fight) {
         const own = looseDrumOwn(fight);
         for (const drum of own.drums) if (drum.solid !== undefined && state.clock.tick < drum.until) ctx.modules.field.lower?.(state, ctx, drum.solid);

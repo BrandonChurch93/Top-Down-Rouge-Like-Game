@@ -361,10 +361,13 @@ export function standingStone(): BreakerSignature {
       // contract grounds 'moved' on "NOTHING ENDED"), and the card words that end (l.43, the Boggart's death:
       // "leaving the stone club to sink into the moss and vanish"): a sinking, so by R181 the end is told
       // 'sunk'.
-      // PICK (l.43 is worded of the stone that slips from its hand; of a stone that stands planted as the
-      // Boggart dies no other line speaks; ENEMIES-bosses.md l.111 says of HELPERS alone that they fade with
-      // the boss): the planted stone leaves with it, by the same word. To undo the word: none said here, and
-      // the end is told 'lowered' (tests/sim/boss/breaker-carried-solid-moved.test.ts, clause (D), turns).
+      // THAT a planted stone leaves, and WHEN, is the plan's: ENEMIES-bosses.md l.161, "When a boss dies,
+      // everything it made is cleared at once" (l.111 speaks of HELPERS alone). So the end is told at the
+      // death itself, not at the card's step 4, where the picture has the club sink.
+      // PICK, the WORD alone (l.43 is worded of the stone that slips from its hand; l.161 says "cleared",
+      // which is no sinking): the planted stone ends by the card's word for the stone, 'sunk'. To undo the
+      // word: none said here, and the end is told 'lowered' (R181's default;
+      // tests/sim/boss/breaker-carried-solid-moved.test.ts, clause (D), turns).
       over(state, ctx, fight) {
         hauled(state, ctx, fight, 'sunk');
       },
