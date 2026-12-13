@@ -21,6 +21,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { levels } from '../../../../src/data/levels';
 
 /** The tests run from the repository's root, as the folder's other tests read it. */
 const ROOT = '.';
@@ -142,8 +143,10 @@ describe('the giants prepared up to the take', () => {
       if (plan.built) expect(['stand-in', 'built'], `${plan.id}: a built giant is a stand-in or built in the parts' list`).toContain(row!.state);
       else expect(row!.state, `${plan.id}: a prepared body no key is cut of is still a stand-in`).toBe('stand-in');
       expect(plan.id, plan.id).toMatch(new RegExp(`^enemy_la${plan.land}_giant_`));
-      expect(plan.land, `${plan.id}: lands 1 to 8`).toBeGreaterThanOrEqual(1);
-      expect(plan.land, `${plan.id}: lands 1 to 8`).toBeLessThanOrEqual(8);
+      // its land: one of the plan's own lands (src/data/levels.ts, made of the plan), by its number and by the name
+      // the plan has for it today; no bound of the lands is typed here (the lead's gp247 (3) (b))
+      const land = levels.find((l) => l.number === plan.land);
+      expect({ number: plan.land, name: plan.landName }, `${plan.id}: its land as the plan's lands have it`).toEqual({ number: land?.number, name: land?.name });
       // the state says what is made: nothing, or the count of the takes booked and their pieces
       const made = plan.made ?? [];
       if (plan.built) expect(plan.state).toBe(`BUILT: ${made.length} takes made, ${plan.built.keys} keys cut of ${plan.keys.length} by src/world/bodies/big/dev/build.py; part.json stands`);

@@ -34,7 +34,7 @@ WALL_RECOVERY = 'Recovery 3: the lance stuck upright in the marble; it heaves at
 # its Look (l.238) makes it "a squared bronze lance" whose head "is a squared bronze spike as long as the knight".
 # Braced across the chest the weapon is clear of both legs, which the earlier lands taught to ask from the first take.
 BODY = {
-    'id': 'enemy_la8_giant_dawn_lancer', 'name': 'Giant Dawn Lancer', 'land': 8, 'landName': 'Dawnreach Terrace',
+    'id': 'enemy_la8_giant_dawn_lancer', 'name': 'Giant Dawn Lancer', 'land': 8, 'landName': 'Highdawn Terrace',
     'giantOf': 'Telegraphed Charger',
     'card': {'file': CARD, 'from': 236, 'to': 249, 'head': '## Giant Dawn Lancer (giant of the Telegraphed Charger)'},
     'toDraw': {'line': 238, 'quote': 'Picture: to be drawn'},

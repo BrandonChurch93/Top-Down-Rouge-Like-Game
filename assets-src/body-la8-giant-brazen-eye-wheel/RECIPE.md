@@ -1,4 +1,4 @@
-# Recipe: the Giant Brazen Eye-Wheel (`enemy_la8_giant_brazen_eye_wheel`, EN38-4 of Round 5, a working picture of the plan, Dawnreach Terrace), in takes
+# Recipe: the Giant Brazen Eye-Wheel (`enemy_la8_giant_brazen_eye_wheel`, EN38-4 of Round 5, a working picture of the plan, Highdawn Terrace), in takes
 
 Kept by giants_painter (Q3B). Written by `make-prompts.py` of this folder through `src/world/bodies/big/dev/prepare.py`; edit those, not this file. Every claim below is MEASURED on the files of this folder and on the plan's lines it cites, unless it says otherwise.
 

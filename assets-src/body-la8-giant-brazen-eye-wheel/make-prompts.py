@@ -33,7 +33,7 @@ POUNCE_RECOVERY = 'Recovery 3: it topples flat; spins slowly on its side; eye di
 # WHERE THE PLAN'S PAINTING AND THE CARD PART, the card is asked: the card's Look says six spokes and the wheel "seen
 # on edge in three-quarter view, so its face reads"; EN38-4 has four spokes and is seen almost full face.
 BODY = {
-    'id': 'enemy_la8_giant_brazen_eye_wheel', 'name': 'Giant Brazen Eye-Wheel', 'land': 8, 'landName': 'Dawnreach Terrace',
+    'id': 'enemy_la8_giant_brazen_eye_wheel', 'name': 'Giant Brazen Eye-Wheel', 'land': 8, 'landName': 'Highdawn Terrace',
     'giantOf': 'Pack Flanker',
     'card': {'file': CARD, 'from': 223, 'to': 234, 'head': '## Giant Brazen Eye-Wheel (giant of the Pack Flanker)'},
     'toDraw': {'line': 225, 'quote': 'Picture: to be drawn'},

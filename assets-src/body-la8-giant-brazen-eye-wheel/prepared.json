@@ -3,7 +3,7 @@
  "id": "enemy_la8_giant_brazen_eye_wheel",
  "name": "Giant Brazen Eye-Wheel",
  "land": 8,
- "landName": "Dawnreach Terrace",
+ "landName": "Highdawn Terrace",
  "giantOf": "Pack Flanker",
  "card": {
   "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",

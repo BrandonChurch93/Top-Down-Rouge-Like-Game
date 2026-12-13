@@ -30,7 +30,7 @@ CRY_RECOVERY = 'Recovery 3: lowers the sword; bows; walks on'
 # What the earlier lands taught is asked from the first take: the weapon carried clear of both legs, a standing
 # reference pose and a clear margin all round.
 BODY = {
-    'id': 'enemy_la8_giant_marble_acolyte', 'name': 'Giant Marble Acolyte', 'land': 8, 'landName': 'Dawnreach Terrace',
+    'id': 'enemy_la8_giant_marble_acolyte', 'name': 'Giant Marble Acolyte', 'land': 8, 'landName': 'Highdawn Terrace',
     'giantOf': 'Swarmer',
     'card': {'file': CARD, 'from': 209, 'to': 221, 'head': '## Giant Marble Acolyte (giant of the Swarmer)'},
     'toDraw': {'line': 211, 'quote': 'Picture: to be drawn'},

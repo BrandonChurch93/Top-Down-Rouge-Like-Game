@@ -3,7 +3,7 @@
  "id": "enemy_la8_giant_dawn_lancer",
  "name": "Giant Dawn Lancer",
  "land": 8,
- "landName": "Dawnreach Terrace",
+ "landName": "Highdawn Terrace",
  "giantOf": "Telegraphed Charger",
  "card": {
   "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",

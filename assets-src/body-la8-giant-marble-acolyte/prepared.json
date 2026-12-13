@@ -3,7 +3,7 @@
  "id": "enemy_la8_giant_marble_acolyte",
  "name": "Giant Marble Acolyte",
  "land": 8,
- "landName": "Dawnreach Terrace",
+ "landName": "Highdawn Terrace",
  "giantOf": "Swarmer",
  "card": {
   "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
