@@ -5,6 +5,78 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O2257 SETTLED INTO ONE HEAD: 4d57db06 AND 37f693f7 OVER MAIN WITH THE TAKEN 878c9471 (the lead's sc83, sc84, sc86; written Saturday Dec 12, 1:14 AM, 2026 MT)
+
+Main e6621f0fdf6f2c4562263d43346b18fddb1ead77. Local line settle-planters, cut from 37f693f7565c7af5f406bc3cc72d968b6e20613a (which holds 4d57db06). Free 2410 MB.
+
+- A FAULT OF MINE: O2257 was cured twice, in 948d873b (on 4d57db06, Dec 11) and again in 29287a2c (on 878c9471, taken by the lead). The two knot in src/scenes/level/kinds.ts. Owned to the lead and the keeper.
+- STEP 1, 690c7a3dcb101f915ac7effb6533799b838f825d: main joined under 37f693f7. One knot, parts/PARTS.json, a made file: laid at main's side whole.
+- STEP 2, c39bbfd18f20f760b2b3786221ab17232ad2eca4: parts/PARTS.json made anew by `node pipeline/parts.mjs --state scene_stand_in:level.enemy.health=fallback`; 5 lines in, 5 out against main's side; by state built 326, stand-in 1965, fallback 13; `--check` exit 0. The plain maker moves no state (0 in, 0 out): my forecast to the prober was wrong and I stopped there.
+- STEP 3, 9dcdbc7e688ebff2a0e24e8a30124aceb3b814f8: 878c9471 joined. kinds.ts in its form (partPlanters()); against its file 2 lines in, 2 out, the words of O1182 alone. Both entries of this record kept.
+- MEASURED on 9dcdbc7e, each file once alone: tests/scenes/level/part-planters.test.ts exit 0, 3 of 3; planters-of-the-data.test.ts exit 0, 2 of 2; fallbacks.test.ts exit 0, 4 of 4; health-fallback.test.ts exit 0, 3 of 3; lord-stages.test.ts exit 0, 5 of 5. tsc exit 0, 0 lines. Over main 10 paths.
+- NOT RUN: the whole list, a build, a page, any other file.
+- MANIFEST not touched. Stored rides not moved. No picture.
+- PICKS: (1) the older test tests/scenes/level/part-planters.test.ts is KEPT: it passes on the new form. It overlaps the newer file (both swap the data's word by a mock); it alone holds the case of an empty list in the data (its l.65). Undo: remove the file. (2) parts/PARTS.json by the state command of O534, not by hand. Undo: the key back by its command.
+- WHAT A PLAYER SEES: nothing new.
+- THIS HEAD STANDS FOR 4d57db06 and 37f693f7 at the landing; 878c9471 stays as taken and lies under it.
+
+## O2257: THE SCENE ASKS THE DATA WHICH ELITES PLANT A PART (the keeper's line of Dec 11, 11:22 PM; written Friday Dec 11, 11:51 PM, 2026 MT)
+
+Main e6621f0fdf6f2c4562263d43346b18fddb1ead77. Local line planters-data: RED aff5f59d3323d967efc22265f2374168d6ce3c07, CURE 29287a2c9d8e001d1d2bb984640dce8cd06d6117, then this record.
+
+- THE ROW: the scene's rows gave a part to one name typed in src/scenes/level/kinds.ts (PART_PLANTERS). The data's half stands on main: elitePartPlanters() (src/data/views.ts l.1530). My yes of Dec 10 was to swap it in, a failing test first.
+- MEASURED, RED on main: tests/scenes/level/planters-of-the-data.test.ts alone, exit 1, 1 failed and 1 passed of 2: the data made to name another named elite (the Ironclad Captain, found by code), its row held no part.
+- MEASURED, CURE: the same file exit 0, 2 of 2. 5 further files each once alone, each exit 0, 39 passed (tests/scenes/level/forms-narrow 8, forms-held 11, level-list 7, seam 11; tests/data/elite-planters 2). tsc exit 0, 0 lines. My list 122 lines, md5 ed67a0133a3ac766a8091c4f980ef6f4. 2418 MB free.
+- NOT RUN: the whole list, a build, a page.
+- MANIFEST not touched. Stored rides not moved (no file of src/sim names landBodies). No picture made.
+- PICKS: (1) the test swaps the data's word by a mock of src/data/index that passes every other word through; undo: remove the file. (2) the names are read once, at the rows' first reading; undo: the one name back as a list typed in kinds.ts.
+- WHAT A PLAYER SEES: nothing new. On the made data the rows are the rows of before; a named elite the plan later gives a planted part is listed with one with no hand in the scene.
+- LEFT ON THE ROW, NOT MINE: the painter's side of the planted part (its owner not ruled, by the row).
+- MAY CLASH AT LANDING: src/scenes/level/kinds.ts is moved by my cbe54ddb (agent/scene-helper-tell), 37f693f7 and 4d57db06 too; mine to settle.
+
+## O1182, THE SCENE'S WORDS ON THE LORDS' SWITCH; LOT II RUN ON c8fa7029; O1266 MEASURED (written Dec 11, 2026, 6:03 PM MT)
+
+Stands over 4d57db0603c52383d15b968788f54e92bbbb4fe9; main 567ee9a466656a93f6da0c69238ac5473a6f54e5 lies under, no main merged by me.
+
+- O1182. CURE 62f4d8ae056be63645daa256d065e57479cc9258, words alone, no failing test (no line of code moves). Files: src/scenes/level/kinds.ts (l.1636), tests/scenes/level/lord-stages.test.ts (l.4, l.74). They said the lords' switch is off today; it is on (src/sim/boss/lords/seam.ts l.135). MEASURED: lord-stages.test.ts 5 of 5; tsc 0. Found by the floor reader's line on the row; the app's two places are not mine.
+- O1266, MEASURED by a scratch driver (out/work/scene/looks/loads-404.mjs, not in the tree): the scene's dev page served by vite, LA1.1 entered, software drawing; wide, ipad, phoneUpright, phoneSideways each 677 loads, 0 refused, 0 failed, 0 page errors, on 4d57db06 and on c8fa7029 alike. The dev page, not the built page; tests/app/page-check.mjs NOT RUN (its l.144 to l.145 is the nearest holder on main).
+- O1265: tests/scenes/level/cut-foot-wrapped.test.ts 4 of 4 on c8fa7029; l.153 is the test named to the keeper.
+- LOT II of the keeper (5:34 PM), a reading, nothing built: main c8fa7029d88c70e47457b27133c6221084672c38 fetched without blobs and laid by the prober's road (613 ids in one fetch, status 0), 50 files of tests/scenes/level each alone: 50 exit 0, 366 tests passed, 0 failed, 0 skipped, 792 s. 48 rows of other owners read, a line each: 48 CLOSE NO. The file went to the keeper at 6:01 PM (out/work/scene/LOT-II-scene.md, scratch).
+- PICK (O2716): no test of a ms. Reason: a time on a software card says nothing of a device and flickers; the cause is held by warm-stencil.test.ts and turn-keeps-face.test.ts. Undo: none, nothing built.
+- The keeper's nine of 5:19 PM and his fourteen of 5:22 PM: no build came of them (answered 5:21 and 5:24 PM).
+- MANIFEST not moved. Stored rides: none moved, none stored. Pictures: none in the tree.
+- NOT RUN on 62f4d8ae: the scene's whole set (words alone moved), the whole list, the asset pipeline, the packer, paint.
+
+## O534, O2257 BUILT; O2482 MEASURED; THE ANSWERS OF sc75 (written Dec 11, 2026, 5:15 PM MT)
+
+parts/PARTS.json moved, one key, by the keeper's yes of 4:35 PM.
+Stands over f05e24fcf1818d6b5914e54abbea4f809760e0ee; main 567ee9a466656a93f6da0c69238ac5473a6f54e5 lies under, no main laid by me.
+
+- O534. RED 22f5d4802a31a4d373fc2153093ce52f3b4298f9, CURE e05e9f05d20ccbdffa048bdaadac145e7b68bf41. Files: tests/scenes/level/health-fallback.test.ts (new), tests/scenes/level/fallbacks.test.ts, src/scenes/level/standins.ts (l.21, l.95), src/scenes/level/STAND-INS.md (written by standInsMarkdown()), parts/PARTS.json (by `npm run parts -- --state scene_stand_in:level.enemy.health=fallback` alone: the key's state and two tallies).
+  MEASURED: RED 2 files, 3 failed, 4 passed of 7, tsc 0. CURE 15 files (six of the scene on stand-ins and parts, nine of tests/tools/parts*), 15 passed, 96 tests passed; tests/scenes/level/field-standins.test.ts 5 of 5; tsc 0. By state after: built 323, stand-in 1968, fallback 13.
+  PICK: level.enemy.health is kept as a fallback, not a stand-in left, as level.ground (pipeline/parts.mjs l.484). Reason: the mark is drawn where a body has no painted one and stays so after the packs. Undo: the id off the list at standins.ts l.95, the word off its line, the key back by its command. The marks painter was asked at 4:34 PM (no word reads as yes); no word came by 5:15 PM.
+- O2257. RED 1bd394f2f3af3fc13e35a13fd5ec291ea07d7d73, CURE 948d873b8fbd6cccd308d9c9e90d6be61c08874b. Files: tests/scenes/level/part-planters.test.ts (new), src/scenes/level/kinds.ts (l.930).
+  MEASURED: RED 1 file, 2 failed, 1 passed of 3, tsc 0. CURE part-planters 3 of 3; with tests/scenes/level/forms-narrow.test.ts and tests/data/elite-planters.test.ts 3 files, 13 tests passed; level-list, forms-held, seam 3 files, 29 passed; tsc 0.
+  PICK: the list is read once at load from elitePartPlanters() of src/data/index. Reason: the data owns the names. Undo: the names typed again in kinds.ts.
+- O2482, the measure. A probe test made and removed in one command (tests/scenes/level/zz-freeze.probe.test.ts), each ride played whole by tests/scenes/level/stored-ride.ts; ten minutes are 36000 ticks by ticksOf(600). MEASURED, first world tick with a body shown frozen / bodies frozen / body-ticks frozen in the ten minutes: replays/la1-1-all-seed-0.json 8468 / 22 / 2080; replays/la1-1-none-seed-0.json 11114 / 53 / 8306; replays/la1-1-death-revive.json 3252 / 13 / 1350; judged/la1-1-none-seed-20261202-wide.json 12266 / 76 / 8916. So a Freeze falls in the first ten minutes of each of the four. Left of the row: a still of the thaw, a working look (the Partner's guard).
+- THE WHOLE SET on 948d873b: 353 files, 351 passed, 2 skipped, 0 failed; 2480 tests passed, 2 expected fail, 17 skipped. NOT RUN: the whole list, the asset pipeline, the packer, paint (the narrowed seat, sc170).
+- MANIFEST not moved. Stored rides: none moved, none stored. Pictures: none in the tree.
+- THE ANSWERS OF sc75 (given 4:31 PM): the Treasure screen over the dying Giant Boar Raider (O3216) is not a fault by game-plan/GAME-PLAN-exact-rules.md l.47; it follows from pick 1 of O2702 (chestAfterDeath, src/scenes/level/model.ts l.974; deadFightLastKeyTicks, src/scenes/level/bodies.ts l.243). A new row; nothing built (sc76). O2702 closes on my side. O1265, O1266 closed by my word of 10:51 AM; O1282 built, the cost on a real card is what is left; O760 open for a look alone.
+- HELD: the switch LOWERED_IS_SPENT (O3163) is not turned. The lords' half is named at 8436c025 on agent/lords-o3163; that sha is not in my store and not on my main. I turn it red first when his half is under my line by the lead's join.
+
+## O3080 JOINED AND NAMED; ANSWERS GIVEN ON ROWS (the lead's sc73, sc74; rule 24; written Friday Dec 11, 3:54 PM, 2026 MT)
+
+Main 567ee9a4. The record alone moves, over f05e24fc.
+
+- O3080: f05e24fcf1818d6b5914e54abbea4f809760e0ee on agent/scene-first-boxes, ONE merge of 590f039b and 77bcefaa (sc73). MEASURED: tsc 0; the scenes' whole set 351 files, 349 passed, 2 skipped, 0 failed; 2474 tests passed, 2 expected fail, 17 skipped. NOT RUN: the whole list, pipeline, packer, paint. In the seventh as cut (sc74). PICK: joined under my last head so one head lands; undo: 77bcefaa alone.
+- O2876: as built, stays. A newborn shape has no place before, so it stands one tick (src/scenes/level/model.ts l.5701 to l.5704). A mend needs the rules to say where the stone came from. Undo: none, nothing moved.
+- O2877: as built; rune_stones is not in SHAPES_UNDER_THE_KNIGHT (src/scenes/level/kinds.ts l.2292). A look: open until the look sample (sc44).
+- O2878: the bolt under the knight is the lead's fx54 (kinds.ts l.2276 to l.2280). PICK: the hit figure stays over every shape; reason: a player reads it. The scene lists no item of blood; the order of sparks over the bolt is not re-read.
+- O1932: the six skip rows of tests/scenes/level are mine, said to the tools builder.
+- The giants painter's finding (a card at the step after the Giant Boar Raider's last living step): not a fault by the plan's letter (game-plan/BALANCE.md l.177; game-plan/GAME-PLAN-exact-rules.md l.21, l.79; game-plan/ENEMIES-bosses.md l.231); the file is the rules' (src/sim/loop/sim.ts l.322). His steps are STATED.
+- O3163: LOWERED_IS_SPENT false at src/scenes/level/gone-barriers.ts l.68 on 18f1273d; turned after the lords' rows say sunk, a failing test first.
+- The keeper's seven of rev 303 (O2577, O2716, O3080, O1282, O760, O1265, O1266): each built or in hand, none left to build on nothing. O2577 waits on the app's call of setCovered (src/contracts/level-scene.ts l.228); asked of the screens app builder direct at 3:54 PM.
+
 ## O3323: A BODY IN ITS ICE KEEPS ITS SIDE; AND THE KEEPER'S LOT SR, MEASURED (the lead's sc223, sc224; the keeper's lot of Dec 12, 1:42 AM MT; rule 24; written Saturday Dec 12, 3:44 AM, 2026 MT)
 
 Free 2242 MB when written. My list: 123 lines, md5 ea39a4322d71999e5aa8e1526b5580ce (tests/world/bodies/big added on the prober's line for the one file).
