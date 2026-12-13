@@ -28,6 +28,13 @@
 // file may ask for. A twin (./<name>.start-<n>.test.ts) calls startsAt and then asks the file it is the
 // twin of, whole and unchanged; ./starts.test.ts holds that every other row has its twin.
 //
+// THE TALLY (floor reader 4's second reading of O3012, Dec 12, 2026: no clause inside a twin asked that the
+// rides of its file carried the row it lays): every ride this module makes is written down with the row its
+// state holds in its start (`state.meta.start.fieldZoomStart`, read from the sim that was made and not from
+// the word above), and `ridesMade()` reads the list. A twin asks, after the file it is the twin of, that at
+// least one ride was made and that each carried its row: a twin that lays no row, or a row that does not
+// reach the start, is red there and no longer green as the file itself is green.
+//
 // No number of the game is typed: the levels, the seeds, the windows and the rows are read from their files.
 import * as simIndex from '../../../src/sim/index';
 import { STEER_GRID, fieldZoomChoices } from '../../../src/sim/contract/index';
@@ -79,6 +86,14 @@ const START_SETTING = 'field_zoom_start';
 /** The row the rides of this module carry as their start (above); none until `startsAt` is called. */
 let carried: number | undefined;
 
+/** The rides this module has made since it was read (the tally, above): for each, the row its start holds, or none. */
+const made: (number | undefined)[] = [];
+
+/** The tally as it stands: one entry a ride, in the order they were made. */
+export function ridesMade(): readonly (number | undefined)[] {
+  return made;
+}
+
 /** The rows of the list a ride may carry that are not the setting's own, in the list's order. */
 export function otherStarts(): number[] {
   const set = data.number(START_SETTING);
@@ -108,6 +123,7 @@ export function rideLevel(level: LevelId, watch: Watch, windowName?: string, ste
     ...simIndex,
     createSim: (start, ...rest) => {
       const sim = simIndex.createSim(carried === undefined ? start : { ...start, fieldZoomStart: carried }, ...rest);
+      made.push(sim.state.meta.start.fieldZoomStart);
       const step = sim.step.bind(sim);
       /** The test rider's last steering, and whether the steer held the reins on the step before. */
       let riders: InputBody | null = null;

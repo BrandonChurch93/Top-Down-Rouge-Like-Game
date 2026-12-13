@@ -4,14 +4,15 @@
 // once and none beyond. So a row put into the list, or taken out of it, is red here until its twin is laid
 // or taken out. And the word the twins ride by is held itself: a ride made before `startsAt` carries no row
 // and its field starts at the setting; a ride made after it carries the row, and its field starts there
-// (each ride ended by the watch at its first step).
+// (each ride ended by the watch at its first step). The tally the twins ask last (./ride.ts, ridesMade) is
+// held with it: each of those rides is written down, with the row its state holds.
 //
 // No number of the game is typed: the count is the list's own, the level the land's first.
 import { readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { fieldZoomStart } from '../../../src/sim/contract/index';
 import type { LevelId, RunStart } from '../../../src/sim/contract/index';
-import { RIDE_LIMIT_MS, landData, otherStarts, rideLevel, startsAt } from './ride';
+import { RIDE_LIMIT_MS, landData, otherStarts, rideLevel, ridesMade, startsAt } from './ride';
 
 const LAND = 5;
 const land = landData.tables.levels.find((l) => l.number === LAND)!;
@@ -45,13 +46,17 @@ describe('Land 5: the twins of the files ridden at every other start of the fiel
     expect(places, `the places of the twins of ${name}`).toEqual(otherStarts().map((_, i) => i + 1));
   });
 
-  it('a ride made before startsAt carries no row and starts at the setting; a ride made after it carries the row and starts there', () => {
+  it('a ride made before startsAt carries no row and starts at the setting; a ride made after it carries the row and starts there; the tally holds each ride with the row it carried', () => {
+    const before = ridesMade().length;
     const plain = startOfRide();
+    expect(new Set(ridesMade().slice(before)), 'the tally of the ride made before startsAt').toEqual(new Set([undefined]));
     expect(plain.fieldZoomStart, 'the row a ride carries before startsAt').toBeUndefined();
     const set = fieldZoomStart(plain, landData);
     for (const row of otherStarts()) {
       startsAt(row);
+      const at = ridesMade().length;
       const carrying = startOfRide();
+      expect(new Set(ridesMade().slice(at)), 'the tally of the ride made after startsAt').toEqual(new Set([row]));
       expect(carrying.fieldZoomStart, 'the row the ride carries').toBe(row);
       expect(fieldZoomStart(carrying, landData), 'where its field starts').toBe(row);
       expect(row, 'a row beside the setting\'s own').not.toBe(set);

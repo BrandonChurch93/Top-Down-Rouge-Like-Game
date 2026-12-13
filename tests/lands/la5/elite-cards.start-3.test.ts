@@ -10,7 +10,8 @@
 // of 56, the Caller's band on the veteran ride. Here no disk is turned: the row rides in the start.
 //
 // No number of the game is typed: the place below is a place in a list, read from the data.
-import { otherStarts, startsAt } from './ride';
+import { expect, it } from 'vitest';
+import { otherStarts, ridesMade, startsAt } from './ride';
 
 /** This twin's place among the rows that are not the setting's own, the first at nought. */
 const PLACE = 2;
@@ -22,3 +23,11 @@ if (row === undefined) {
 startsAt(row);
 // The file is read after the row is laid, so a ride it makes while it is read carries the row too.
 await import('./elite-cards.test');
+
+// Asked last, after every test of that file (./ride.ts, the tally): what stands above is held of the rides
+// at this twin's row only if the rides were made and carried it.
+it('the rides this twin asked were made, and each carried its row in its start', () => {
+  const rides = ridesMade();
+  expect(rides.length, 'the rides made by the file this is the twin of').toBeGreaterThan(0);
+  expect(rides.filter((carried) => carried !== row), `the rides that did not carry the row ${row}`).toEqual([]);
+});
