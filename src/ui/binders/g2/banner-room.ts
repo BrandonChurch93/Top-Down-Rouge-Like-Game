@@ -81,10 +81,10 @@ export interface Roomed { file: LayoutFile; sibling: (moment: string) => LayoutF
  */
 export function roomUnderBanner(screen: string, file: LayoutFile, moment: string | null, trouble: Banner | null, sibling: (moment: string) => LayoutFile | null): Roomed {
   if (trouble === null) return { file, sibling };
-  if (!(ROOMED as readonly string[]).includes(screen)) return { file, sibling: troubled(sibling) };
+  if (!(ROOMED as readonly string[]).includes(screen)) return { file, sibling: troubled(sibling, trouble) };
   const held = sibling(roomedMoment(moment ?? screen, trouble));
-  if (held === null) return { file, sibling: troubled(sibling) };
-  return { file: held, sibling: troubled((from) => sibling(roomedMoment(from, trouble)) ?? sibling(from)) };
+  if (held === null) return { file, sibling: troubled(sibling, trouble) };
+  return { file: held, sibling: troubled((from) => sibling(roomedMoment(from, trouble)) ?? sibling(from), trouble) };
 }
 
 /**
@@ -98,11 +98,17 @@ export function roomUnderBanner(screen: string, file: LayoutFile, moment: string
  * this file hands the page for the binder beside the file is `sibling`: under a trouble it is this file's own,
  * answering as the page's does, and `underTrouble` knows it. The page's own `sibling` is never marked.
  */
-const TROUBLED = new WeakSet<(moment: string) => LayoutFile | null>();
-function troubled(sibling: (moment: string) => LayoutFile | null): (moment: string) => LayoutFile | null {
+const TROUBLED = new WeakMap<(moment: string) => LayoutFile | null, Banner>();
+function troubled(sibling: (moment: string) => LayoutFile | null, trouble: Banner): (moment: string) => LayoutFile | null {
   const own = (moment: string): LayoutFile | null => sibling(moment);
-  TROUBLED.add(own);
+  TROUBLED.set(own, trouble);
   return own;
 }
+/**
+ * The trouble a binder's `sibling` was handed under (`roomUnderBanner`), or null of the page's own (the keeper's
+ * row O3465): a binder that lays the banner itself, where the banner's law has no way (the World Map,
+ * ./map-banner.ts), reads here which banner it is.
+ */
+export const troubleOf = (sibling: ((moment: string) => LayoutFile | null) | undefined): Banner | null => (sibling === undefined ? null : TROUBLED.get(sibling) ?? null);
 /** Whether a binder's `sibling` is the one handed under a trouble of the save (`roomUnderBanner`): the banner's law will lay a banner after it. */
-export const underTrouble = (sibling: ((moment: string) => LayoutFile | null) | undefined): boolean => sibling !== undefined && TROUBLED.has(sibling);
+export const underTrouble = (sibling: ((moment: string) => LayoutFile | null) | undefined): boolean => troubleOf(sibling) !== null;

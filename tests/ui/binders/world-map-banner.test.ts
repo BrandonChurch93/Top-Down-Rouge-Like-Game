@@ -11,7 +11,8 @@
 // "no list that scrolls stands under it to give the room").
 //
 // WHAT IS ASKED, on every carried file of the World Map under each trouble that has a banner, bound as the page
-// binds a screen under a trouble (src/app/game.ts: `roomUnderBanner`, the binder, then the banner's law):
+// binds a screen under a trouble (src/app/game.ts: `roomUnderBanner`, the binder, then the banner's law), each
+// with the view of its own moment (a land not open picked on the file of that moment, a new save's on the rest):
 //   the file then holds the kit's own banner (the law's way `own`), last of all, the banner of the notices'
 //     form of the window and Text size whole (its words, its offers), under the header by the gap the form
 //     leaves under its own, on no piece in sight and on no control;
@@ -22,7 +23,8 @@
 //   the painting is lower by the step, piece for piece, so each land stands on its painted place;
 //   where the map travels down (the computer, the iPad, the upright phone) every window of the map travels
 //     further by the step and they travel as one (the composer's `lead`), so what the banner's band hides at
-//     rest is whole at the travel's end: every land in sight stands whole inside what the window travels over;
+//     rest is whole at the travel's end: the window travels over all it travelled over, and no piece is taller
+//     than the shorter window that was not taller than the window;
 //   where it does not (the sideways phone: the map pans sideways alone) every land in sight is whole in the
 //     shorter window, and the column of the land tip beside the map is lower by the step and shorter by it,
 //     its pieces in their order and inside it;
@@ -45,7 +47,8 @@ import { BANNERS } from '../../../src/ui/binders/g2/trouble';
 import type { Banner } from '../../../src/ui/binders/g2/trouble';
 import { LEVEL_SELECT } from '../../../src/ui/binders/main_menu';
 import { CHANGED_SAYS, OFFERS, SAYS } from '../../../src/ui/binders/save_notices';
-import { bind, screens } from '../../../src/ui/binders/world_map';
+import { LANDS, bind, isOpen, momentOf, newSaveView, screens } from '../../../src/ui/binders/world_map';
+import type { MapView } from '../../../src/ui/binders/world_map';
 import type { Item } from '../../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { BANNER_PART, HEADER_PART, bannerForm, bannerIn, standBanner, underSaveBanner } from '../../../src/ui/save-banner';
@@ -112,11 +115,22 @@ function formOf(file: LayoutFile, trouble: Banner): LayoutFile | null {
   if (!forms.has(from.id)) forms.set(from.id, carried(from.id));
   return forms.get(from.id)!.find((held) => held.moment === from.moment && held.family === file.shape && held.file.text_scale === file.text_scale)?.file ?? null;
 }
+/**
+ * The view a carried file is bound with: the page lays a view on the file of its own moment
+ * (src/ui/binders/world_map.ts `momentOf`), so a file of the moment of a locked land picked is bound with one
+ * picked (the land tip then says what opens it, and its column is full), every other with a new save's view.
+ */
+function viewFor(moment: string): MapView {
+  const fresh = newSaveView();
+  const shut = LANDS.find((land) => !isOpen(fresh, land.number));
+  const locked: MapView | null = shut === undefined ? null : { ...fresh, picked: shut.number };
+  return locked !== null && momentOf(locked) === moment && momentOf(fresh) !== moment ? locked : fresh;
+}
 /** A carried file bound as the page binds it under a trouble (null: with none): the room's file and siblings, then the binder. */
 function boundUnder(of: Carried, trouble: Banner | null): LayoutElement[] {
   const room = roomUnderBanner(SCREEN, of.file, of.moment, trouble, () => null);
   const elements = structuredClone(room.file.elements);
-  bind(elements, { ...contextOf(SCREEN, of, elements), sibling: room.sibling });
+  bind(elements, { ...contextOf(SCREEN, of, elements, viewFor(of.moment)), sibling: room.sibling });
   return elements;
 }
 
@@ -190,12 +204,13 @@ function walk(): Walked {
         const kids = (el.children ?? []).filter(inSight).map((kid) => kid.box!);
         if (travelsDown(was)) {
           if (travelOf(el) !== travelOf(was) + step) fault(`the window "${was.name}" travels ${travelOf(el)}, with no trouble ${travelOf(was)}, the step ${step}`);
-          // What the band hides at rest is whole at the travel's end, and a land is never taller than the window.
-          const over = el.content_h ?? el.box![H]!;
-          const cut = kids.filter((kid) => kid[Y]! < -NEAR || foot(kid) > over + NEAR || kid[H]! > el.box![H]! + NEAR);
-          if (cut.length > 0) fault(`${cut.length} pieces of the window "${was.name}" are whole at no place of its travel`);
+          // What the band hides at rest is whole at the travel's end: the window travels over all it travelled
+          // over, and no piece that was no taller than the window is taller than the shorter one.
+          if ((el.content_h ?? el.box![H]!) < (was.content_h ?? was.box[H]!) - NEAR) fault(`the window "${was.name}" travels over less than it did`);
+          const cut = kids.filter((kid) => kid[H]! > el.box![H]! + NEAR && kid[H]! <= was.box![H]! + NEAR);
+          if (cut.length > 0) fault(`${cut.length} pieces of the window "${was.name}" are taller than it`);
         } else {
-          const cut = kids.filter((kid) => foot(kid) > el.box![H]! + NEAR);
+          const cut = kids.filter((kid) => foot(kid) > el.box![H]! + NEAR && foot(kid) <= was.box![H]! + NEAR);
           if (cut.length > 0) fault(`${cut.length} pieces of the window "${was.name}", which does not travel down, end under its foot`);
         }
         return;

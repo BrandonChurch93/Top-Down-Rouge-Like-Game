@@ -17,6 +17,7 @@ import { headed } from './g2/row-ink';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 import { pointed } from './g2/pointed';
+import { mapBannered } from './g2/map-banner';
 
 export const screens = ['world_map'] as const;
 
@@ -348,7 +349,8 @@ export function show(elements: LayoutElement[], view: MapView, shape: Family): v
 const laid: Binder = (elements, ctx) => show(elements, viewIn<MapView>(ctx) ?? newSaveView(), ctx.file.shape);
 /** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), and the head's row set by its ink (./g2/row-ink.ts). */
 // The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
-export const bind: Binder = pointed(headed(walleted(laid)));
+// Under a trouble of the save the banner of rule BN is laid last of all, the map giving it the room (./g2/map-banner.ts; row O3465).
+export const bind: Binder = mapBannered(pointed(headed(walleted(laid))));
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 
