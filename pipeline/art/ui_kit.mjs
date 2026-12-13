@@ -232,9 +232,25 @@ export function landscapeAt(family, root = ROOT) {
 }
 export const LANDSCAPE_STOOD_FOR = Object.fromEntries(familiesOf(ROOT).map((family) => [landscapeAt(family, ROOT), TITLE_ROW(family)]));
 const FAMILIES_OF_THE_RULE = new Set(familiesOf(ROOT));
-/** Whether an element is the ground of the menu landscape (KIT 120), under either of its names. */
+/**
+ * KIT 189, THE SAME GROUND BEHIND THE CREDITS OPENED FROM A MENU (the lead's kt100 (3) of Dec 12, 2026: "the kept
+ * menu landscape"; "where an approved Round picture holds the thing it is cut and laid and nothing is painted
+ * anew"). The carried layouts of the Credits hold, on the moment opened from Settings out of a menu, a ground of
+ * another name with no size (research/round7/compose/STAND-INS.md l.371: "credits 76 | The menu's landscape |
+ * `from_settings`, all four shapes | A marked ground under black 60% (`w.backdrop(S, owed='the menu landscape')`) |
+ * Art owed, not kit ...: the scene behind Settings"). The scene behind Settings is the ground above
+ * (game-plan/SCREENS-menus.md l.496; l.590: "Credits open from Settings only, wherever Settings was opened
+ * (LR457)"), so the name stands for the painting of its file's OWN family (`layout.shape`), `art.title.<family>`,
+ * and for nothing in a file of no family. NOTHING IS PAINTED and no row is added.
+ * A NAME OF ITS OWN, in no list: the app holds its lists equal to `TITLE_STOOD_FOR` and `LANDSCAPE_STOOD_FOR`
+ * (tests/app/title-art.test.ts, tests/app/menu-landscape.test.ts), so neither takes it; the kit reads it by
+ * `stoodFor`. The binder that lays the row where the name stands is the app's (kit/REQUESTS.md).
+ * IT IS THE GROUND (`isLandscape`): asked, and never held by a ride, though the Credits are a row of OVER_A_RUN.
+ */
+export const CREDITS_GROUND_AT = 'PLACEHOLDER backdrop owed: the menu landscape';
+/** Whether an element is the ground of the menu landscape (KIT 120), under any of its names (KIT 189: the Credits'). */
 export function isLandscape(e) {
-  return e.part === undefined && typeof e.name === 'string' && (e.name === LANDSCAPE_AT || Object.hasOwn(LANDSCAPE_STOOD_FOR, e.name));
+  return e.part === undefined && typeof e.name === 'string' && (e.name === LANDSCAPE_AT || e.name === CREDITS_GROUND_AT || Object.hasOwn(LANDSCAPE_STOOD_FOR, e.name));
 }
 /**
  * KIT 186, THE ENDING'S PAINTING (the keeper's rows O1727 and O1744; the lead's kt100 (1) and kt102 of Dec 12,
@@ -251,16 +267,16 @@ export const ENDING_AT = 'PLACEHOLDER backdrop owed: the Ending painting';
 export const ENDING_ROW = (family) => `art.ending.${family}`;
 /**
  * The row a placeholder stands for: an element that names no part and whose name is of the Defeat's list, the
- * Title's, the ground's (KIT 120) or the Ending's (KIT 186). `shape` is its file's own (`layout.shape`): the
- * ground with no size and the Ending's painting stand for the painting of that family, and for nothing in a
- * file of no family.
+ * Title's, the ground's (KIT 120; KIT 189, the Credits') or the Ending's (KIT 186). `shape` is its file's own
+ * (`layout.shape`): the ground with no size and the Ending's painting stand for the painting of that family, and
+ * for nothing in a file of no family.
  * @returns {string | undefined}
  */
 export function stoodFor(e, shape) {
   if (e.part !== undefined || typeof e.name !== 'string') return undefined;
   if (Object.hasOwn(EVERY_STOOD_FOR, e.name)) return EVERY_STOOD_FOR[e.name];
   if (Object.hasOwn(LANDSCAPE_STOOD_FOR, e.name)) return LANDSCAPE_STOOD_FOR[e.name];
-  if (e.name === LANDSCAPE_AT && FAMILIES_OF_THE_RULE.has(shape)) return TITLE_ROW(shape);
+  if ((e.name === LANDSCAPE_AT || e.name === CREDITS_GROUND_AT) && FAMILIES_OF_THE_RULE.has(shape)) return TITLE_ROW(shape);
   if (e.name === ENDING_AT && FAMILIES_OF_THE_RULE.has(shape)) return ENDING_ROW(shape);
   return undefined;
 }
