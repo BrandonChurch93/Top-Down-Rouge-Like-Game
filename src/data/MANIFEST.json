@@ -21,7 +21,8 @@
       "kit/addenda/047-a-hits-pulse-is-warm-white.md",
       "kit/addenda/049-the-censers-smoke-outside-a-mark-is-set-at-0-45.md",
       "kit/addenda/050-a-status-mark-over-a-plain-foe-is-drawn-smaller.md",
-      "kit/addenda/058-the-gate-of-a-runners-ring-has-a-width-under-one-name.md"
+      "kit/addenda/058-the-gate-of-a-runners-ring-has-a-width-under-one-name.md",
+      "kit/addenda/060-a-saves-first-defeat-keeps-a-least-gold-under-one-name.md"
     ],
     "addendaSetAnew": [
       {
@@ -55,7 +56,8 @@
     "addendaWordsRead": [
       "kit/addenda/038-level-up-keeps-one-margin.md",
       "kit/addenda/040-a-weapons-total-written-short.md",
-      "kit/addenda/053-a-reserve-the-rules-let-go-is-told-in-one-line.md"
+      "kit/addenda/053-a-reserve-the-rules-let-go-is-told-in-one-line.md",
+      "kit/addenda/059-the-mark-on-a-partners-icon-is-a-word-of-the-text.md"
     ],
     "addendaWordsSetAnew": [],
     "attackCards": {
@@ -157,7 +159,7 @@
       "textKeys": 79
     },
     "placeholders": 58,
-    "planFilesRead": 86,
+    "planFilesRead": 88,
     "planSettingsBeforeOverrides": 1114,
     "planTableRows": 4690,
     "planTables": 370,
@@ -166,7 +168,7 @@
       "relics": 12
     },
     "settingRowsWithNoSetting": 13,
-    "settings": 1372,
+    "settings": 1373,
     "settingsByFile": {
       "game-plan/BALANCE-build.md": 90,
       "game-plan/BALANCE-feel.md": 129,
@@ -211,14 +213,15 @@
       "kit/addenda/047-a-hits-pulse-is-warm-white.md": 1,
       "kit/addenda/049-the-censers-smoke-outside-a-mark-is-set-at-0-45.md": 1,
       "kit/addenda/050-a-status-mark-over-a-plain-foe-is-drawn-smaller.md": 1,
-      "kit/addenda/058-the-gate-of-a-runners-ring-has-a-width-under-one-name.md": 1
+      "kit/addenda/058-the-gate-of-a-runners-ring-has-a-width-under-one-name.md": 1,
+      "kit/addenda/060-a-saves-first-defeat-keeps-a-least-gold-under-one-name.md": 1
     },
-    "settingsFromAddenda": 79,
+    "settingsFromAddenda": 80,
     "settingsFromProse": 179,
     "settingsFromSentences": 349,
     "settingsFromTables": 765,
     "settingsNotParsed": 24,
-    "settingsParsed": 1348,
+    "settingsParsed": 1349,
     "soundCues": 1356,
     "soundEnds": {
       "byHand": 16,
@@ -360,8 +363,8 @@
       "music": 24,
       "unresolved": 0
     },
-    "strings": 820,
-    "stringsFromAddenda": 4,
+    "strings": 821,
+    "stringsFromAddenda": 5,
     "stringsInOtherFiles": 7,
     "stringsInTextFile": 792,
     "stringsLaidAsPicks": 17,
@@ -373,7 +376,7 @@
     },
     "wordOverrideRows": 1
   },
-  "dataSetHash": "0aaf2a34152e42913d113b7d527e05f34d707f2cdb5b01ed6252bc124a947e5a",
+  "dataSetHash": "34c33ada8d234a2e42fa4f6b26d2bc46ae170e87b1205ed84afdc71686dcc2dd",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -426,23 +429,23 @@
     "provenance/relics.json": "1f71c1be06a03af8b513d0cb7d344bae07be78a5d06d85d50dcba47b48e7dd73",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
-    "provenance/settings.json": "a4835407eba335b45286e66d486cc7e8b4144e3cba2b6b285a443cbf3c19b1c0",
+    "provenance/settings.json": "f8d72314fb9f1a1da03ab23cd3cefc5f87299ed302803bc8dee5f833dba942a8",
     "provenance/sound-ends.json": "e8ec1b5fc2f241f8b1c2702076a909e956958af9a77f9ab537c61d613e325678",
     "provenance/sound-triggers.json": "6d97dc809a667e33b54a37de18e86464935bed9733772747bc4b259b43522d90",
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
     "provenance/tables.json": "3ef15ff5a74738db813cf7f3a4ee2250429b2148155053c24783cdfe55c29b05",
-    "provenance/text.json": "a72ecffe5c8e5b8bfef138c8812b2e0f4fdcc53fc3f92911c1bf5328e5caab83",
+    "provenance/text.json": "4ac55bb06f996adcdd77b357201e6ff28f205f3bbe3f0f358737db4db9454fcc",
     "provenance/ui.json": "46476ea1c679d9f740ca6e5b8141a71610f5cf7535b8b6c95d9105c09da2a006",
     "provenance/views.json": "5e7670e8d875a53498c836f1dd281bffa17eb962ec3a379e088d61ccf39e32a2",
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
-    "settings.json": "11b2ba30900f6df2636f10d5930d04ec3e949412f6a607116ae9a05f12150dc9",
+    "settings.json": "9ccc4297b60728721fef6e22a94170c6b6e3fa009d708173046186a2faf24834",
     "sound-ends.json": "71b5231d8eb8f072aa588d91ba0c225660b657ea523acda42e8d5d522cc50fa7",
     "sound-triggers.json": "469099e2669c9aa5d3b8558006acf903d2398a6ede576ef8c99f6c533c185318",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
     "tables.json": "a0594d559318cbec802877d953ff128ab5d00ce380ba5ce2c0bcc4bdd45042ad",
-    "text.json": "9378c6133effd75ceca6c7c8a3d2d6832fc3359283561ccf1499185b53c458f0",
+    "text.json": "52c77c053ebdb4bed2972b620c7676b389862db405d9469e2a46b8b5db6cb278",
     "ui/icons.json": "c34878037a261e98b1c4ad11b1c8c33cb00bf6265bbef72e6fdd1db11662e025",
     "ui/kit_parts.json": "138ffedeb3116debaaf3698e3ba8579dd430354c6c84e67214153b433fda7bf4",
     "ui/rules.json": "0883374f2f8a9b2e8193e65f834d7e938f49f5414bf8169d159d1053ad60a7a0",
@@ -467,7 +470,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "447ac7763cf6e5847ffc30cbee8031b1ae9f856fcc33fad3e1f9a72912dfc5b0",
+  "provenanceHash": "bd633b586ebee7005225791abc47ac9d14181ddfb92e5ebb2b1c82bff138fd2f",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
@@ -839,6 +842,16 @@
       "bytes": 3837,
       "sha256": "ef37ca1a1241d5065418fdbeacc41dfb80373114149d4e48f036a2ad72a53849"
     },
+    "kit/addenda/059-the-mark-on-a-partners-icon-is-a-word-of-the-text.md": {
+      "atPlanCommit": false,
+      "bytes": 4663,
+      "sha256": "e7d5a69f552323d63534b3ebbd9b562c9e7ebe384d42d17a44ea0f304fc2c42a"
+    },
+    "kit/addenda/060-a-saves-first-defeat-keeps-a-least-gold-under-one-name.md": {
+      "atPlanCommit": false,
+      "bytes": 4041,
+      "sha256": "103c04fe0250e6076ea6ca00c135385e1e28a0416c8eaa56173198637298c070"
+    },
     "references/kit/kit_parts.json": {
       "atPlanCommit": true,
       "bytes": 144020,
@@ -914,12 +927,12 @@
     "plan-tables.ts": "1fc029e56a0367a7386cf09037c680cd6f39039ceaba93d091d1dd4fa2967833",
     "relics.ts": "721b63bead03def01dc26844cf0156018ce50199a1886ab5fbdc2596310c0973",
     "rosters.ts": "c1832ee7b490792e2fc9bb1ad3b18bf3f086da1099cad4f9c70330d6078d59d1",
-    "settings.ts": "f9bdc5baf3b51f0d70d57321b0dbd811993b6275322b46366d3b1cfaef3be45a",
+    "settings.ts": "4b388196ea5d0c444d5cd7ccbe343052870cb0c2ec64132ad7087f82e962a190",
     "sound-ends.ts": "b6e092484ef7a6b7133e82e436b78fcf4040d308663b997e91360e174f439ae3",
     "sound-triggers.ts": "0a4f6fbb51e56b81c66034db9bff8035bfea42d78568054e718733276ee40516",
     "sound.ts": "910f790f17177abde85e4c68667b78fc4f6bacde4b1a55c04c1f40000cda610b",
     "tables.ts": "99ae27ed6efa78dafeecbcb279bfb9eda8884b8f00d436cc6b05c8cad6b188ab",
-    "text.ts": "7c00a21a1ba652d20e4f5883a9ecefd9234674d2630e3e1b9e287f3c4b797a03",
+    "text.ts": "8385007ee53602406d6a5f3cadac8b9e94115a015e1bdae29a3a4e24c73457c7",
     "types.ts": "7cf87026f0e6101703e08e792cf10de3d3e95682bf515e25b4eb3a44551b319f",
     "views.ts": "58d264543ed5fb83fffd1c449e3a9acdac2d012b7a8073e5951e565b31cf90e5",
     "weapons.ts": "25af2340f599810ff6f57c1db6767c77b75d7e4d450bce30005e6f60d6877915"

@@ -6192,6 +6192,17 @@
     "source": "table",
     "tableLine": 922
   },
+  "first_defeat_least_gold": {
+    "file": "kit/addenda/060-a-saves-first-defeat-keeps-a-least-gold-under-one-name.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 23
+    }
+  },
   "flashing": {
     "also": [
       {

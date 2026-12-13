@@ -428,6 +428,7 @@ export type SettingName =
   | "field_zoom_start_choices"
   | "first_chest_rank_count"
   | "first_clear_bonus"
+  | "first_defeat_least_gold"
   | "flashing"
   | "flier_orbit_L"
   | "flow_end_per_min"

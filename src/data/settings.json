@@ -2837,6 +2837,12 @@
     "raw": "200",
     "value": 200
   },
+  "first_defeat_least_gold": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "181",
+    "value": 181
+  },
   "flashing": {
     "kind": "word",
     "parsed": true,
