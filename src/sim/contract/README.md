@@ -971,9 +971,9 @@ One paragraph of the doc over `WorldItem.state` in `src/contracts/world.ts`; no 
 `game-plan/ENEMIES-lords.md` l.38: "Stop damage at the gate and discard excess; cancel every tell, strike, pool, helper and old-phase damage over time on the lord."
 
 - `endDots?(state: State, ctx: Ctx, enemyId: number): void` (`modules.ts`, beside `freeze?`): every Bleed and every Burn on the body ends now; no tick of them is paid after the call; `burning` goes with the Burn; nothing else ends; no event; safe from inside `boss.damage` while the weapons' tick loop runs; a body gone or unknown is passed by.
-- Who fills it: the weapons. Who calls it: the lords' frame in its gate alone, today; a second caller is a new row.
+- Who fills it: the weapons. Who calls it: the lords' frame, twice: in its gate (`gate()`), and at the take-up of a lord's fight (`lordResumed()`, row O158; the lead's pr279 of Dec 13, 2026, 3:39 AM MT), where a lord started anew carries no status of the old fight. A second call changes nothing the first left. No other caller is opened: a third is a new row.
 - Optional: no stub, no state field, no hashed key; absent = nothing ends, as before.
-- Held by `tests/sim/contract/weapons-end-dots.test.ts` (3 tests; red first by tsc: 17 lines for the two words together).
+- Held by `tests/sim/contract/weapons-end-dots.test.ts` (4 tests; the first 3 red first by tsc: 17 lines for the two words together; the fourth, row O3587, holds the second call with the real weapons).
 
 ### The place a foe's blow came from: `enemyHit.from` (Dec 4, 2026, 1:23 PM MT; R113, the lead's order of 1:09 PM MT; the scene's line of 1:09 PM MT)
 
