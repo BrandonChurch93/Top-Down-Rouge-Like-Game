@@ -129,6 +129,11 @@ export function goldSlotOf(level: LevelData, minute: number): string | null {
  * comes; from it on, the runners come in the order of the level's times, each not before its own time and
  * before the time of the next, one for every time the ride's wave clock passed before the last runner it
  * saw, and each is the land's own body. One line a fault.
+ * THE FLOOR (the keeper's row O3637: until then a ride on which no runner came at all was green by every
+ * clause here): a runner whose NEXT one's time the ride's wave clock reached has come, by the clause above
+ * that each comes before the time of the next; so the ride saw no fewer runners than `runnersOwed`. The last
+ * time of a level has no next and is asked nothing (how long after its time a runner may come the plan's
+ * lines here do not say, and no size is typed for it).
  */
 export function runnerTimes(w: Waved): string[] {
   const runner = goldRunner(data, w.level);
@@ -145,7 +150,30 @@ export function runnerTimes(w: Waved): string[] {
     if (r.wave < at) out.push(`runner ${i + ONE} came on the wave's tick ${r.wave}, before its time ${at}`);
     if (next !== undefined && r.wave >= next) out.push(`runner ${i + ONE} came on the wave's tick ${r.wave}, not before the next one's time ${next}`);
   });
+  // PICK (BALANCE.md l.330, no two events within `ev_min_gap_s` of each other and none in `ev_boss_clear_s`
+  // before a boss warning, and ENEMIES-behaviours.md l.648, "If the start is obstructed, wait for the next safe
+  // tick in that event window", let a time wait and name no end of the wait; the director's own PICK at
+  // sendGold, src/sim/director/index.ts l.1299 to l.1300, says "a time that waits has no end; the next time
+  // comes after it", and none comes while the runner before it is on the field): the floor takes that a time
+  // of the level does not wait past the time of the next, as the clause above takes it of a runner that came
+  // (`r.wave >= next`), so the two are of one piece. Read against the plan by floor reader 9 (Dec 13, 2026,
+  // 7:18 AM MT): no line stands against it. To undo: drop the two lines of `owed` here and `runnersOwed`
+  // below, and the line of the log that names the floor in tests/lands/la2/level.ts.
+  const owed = runnersOwed(w);
+  if (runners.length < owed) out.push(`${runners.length} runners came, and the ride's wave clock (a body came on its tick ${lastWaveOf(w)}) reached the time of the one after ${owed} of the level's times`);
   return out;
+}
+
+/**
+ * How many gold runners the ride owes at the least: the times of the level whose next time the ride's wave
+ * clock reached (the last tick of it on which a body came). None on a level before the land's first meeting
+ * of its runner.
+ */
+export function runnersOwed(w: Waved): number {
+  if (goldRunner(data, w.level) === null) return NONE;
+  const times = goldTimesS(w.level).map((s) => ticksOf(s));
+  const last = lastWaveOf(w);
+  return times.filter((_, i) => times[i + ONE] !== undefined && last >= times[i + ONE]!).length;
 }
 
 /** ONE AT A TIME (l.488, "One live Plunderer in a level at a time"). One line a runner that stood beside another. */

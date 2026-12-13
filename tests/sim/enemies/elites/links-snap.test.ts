@@ -7,12 +7,20 @@
 // module's own (src/sim/enemies/index.ts, settled with its agent by mail, Dec 3, 2026). Said once, the caster's
 // own, only when a body it linked is still linked on that tick: a link that ran out is none, a linked body that
 // is gone is none. Every place and time below is made of the cards' own numbers, read by their keys.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { DataId, Enemy, EnemyHit } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import { makeBed } from '../driver';
 import { atWindowItself, half, idByName, makeEliteBed, momentsOf, NEVER, runOut, start } from './bed';
 import type { EliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const SNAP = 'linksSnap';
 

@@ -190,6 +190,13 @@ interface Death {
   inPlay: number;
   /** The helpers that stood on the tick of his death. */
   helpers: number;
+  /**
+   * For each tick after it, the rule's count of patterns in play and the helpers that stood (the keeper's row
+   * O3638: both were read on the tick of his death alone, so a file told or a helper called by a thing of his
+   * that outlived him was seen by no line of this file).
+   */
+  afterInPlay: number[];
+  afterHelpers: number[];
   faults: string[];
 }
 
@@ -208,10 +215,12 @@ function death(name: string, zoom: number | undefined, side: number, k: number, 
   if (!f.events.some((e) => e.type === 'bossKilled')) faults.push('no bossKilled was told');
   if (f.state.boss !== null) faults.push(`the fight stands at ${f.state.boss.stage}`);
   if (f.state.enemies.some((e) => e.id === id && !e.gone)) faults.push('his body stands');
-  const out: Death = { k, feet, atDeath: standing(f.state, id).map((h) => ({ ...h })), after: [], inPlay: formationInPlay(f.state), helpers: helpers(f.state).length, faults };
+  const out: Death = { k, feet, atDeath: standing(f.state, id).map((h) => ({ ...h })), after: [], inPlay: formationInPlay(f.state), helpers: helpers(f.state).length, afterInPlay: [], afterHelpers: [], faults };
   for (let i = 0; i < more; i++) {
     f.tick();
     out.after.push(standing(f.state, id).map((h) => ({ ...h })));
+    out.afterInPlay.push(formationInPlay(f.state));
+    out.afterHelpers.push(helpers(f.state).length);
     if (f.state.enemies.some((e) => e.id === id && !e.gone)) faults.push(`his body stands ${i + 1} ticks after`);
   }
   return out;
@@ -222,6 +231,16 @@ function deaths(name: string, zoom: number | undefined, side: number, seen: read
   return seen.map((s) => death(name, zoom, side, s.k, seen.length));
 }
 
+/** The faults of a death by its helpers: none stands on the tick of his death, and none comes on any tick after it, to the ride's end (row O3638). */
+function helpersLeft(d: Death): string[] {
+  const out: string[] = [];
+  if (d.helpers > 0) out.push(`killed on tick ${d.k} of the window: ${d.helpers} of his helpers stand on the tick of his death`);
+  d.afterHelpers.forEach((n, i) => {
+    if (n > 0) out.push(`killed on tick ${d.k} of the window: ${n} of his helpers stand ${i + 1} ticks after his death`);
+  });
+  return out;
+}
+
 /** The faults of a death after which nothing of the giant's may stand: on its own tick and on every tick after. */
 function nothingLeft(d: Death): string[] {
   const out = d.faults.map((x) => `killed on tick ${d.k} of the window: ${x}`);
@@ -229,8 +248,12 @@ function nothingLeft(d: Death): string[] {
   d.after.forEach((left, i) => {
     if (left.length > 0) out.push(`killed on tick ${d.k} of the window: ${i + 1} ticks after his death stands ${left.map(word).join(', ')}`);
   });
-  if (d.helpers > 0) out.push(`killed on tick ${d.k} of the window: ${d.helpers} of his helpers stand on the tick of his death`);
+  out.push(...helpersLeft(d));
   if (d.inPlay > 0) out.push(`killed on tick ${d.k} of the window: the rule counts ${d.inPlay} patterns in play on the tick of his death`);
+  // And on every tick after (row O3638): the rule counts no pattern, to the ride's end.
+  d.afterInPlay.forEach((n, i) => {
+    if (n > 0) out.push(`killed on tick ${d.k} of the window: the rule counts ${n} patterns in play ${i + 1} ticks after his death`);
+  });
   return out;
 }
 
@@ -245,6 +268,8 @@ describe.each(VIEWS)('a giant of Land 6 killed on every tick of his first attack
     for (const d of deaths(name, view.zoom, 0, seen)) {
       const at = `killed on tick ${d.k} of the window`;
       faults.push(...d.faults.map((x) => `${at}: ${x}`));
+      // No helper of his stands at his death or comes after it (row O3638; until then this test read hazards alone).
+      faults.push(...helpersLeft(d));
       // "once per corpse at its final feet": the one pulse, in its tell, on the tick of his death.
       const pulse = d.atDeath.find((h) => h.own['hand'] === PULSE);
       const other = d.atDeath.filter((h) => h.own['hand'] !== PULSE);

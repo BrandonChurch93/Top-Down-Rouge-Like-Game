@@ -3,7 +3,7 @@
 // cards and nothing else. The map measured on main 7d93ec3 that 4 of the 32 cards threw and 16 were
 // read as a Rally by a guess; here none throws and every hazard of the body is one of its two cards'.
 // The bed is the enemies' own (../driver.ts); the distances and the time are the cards' numbers, by their keys.
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../../src/data/index';
 import { sharedStatus } from '../../../../src/sim/contract/index';
 import type { DataId, Enemy, Hazard } from '../../../../src/sim/contract/index';
@@ -17,6 +17,14 @@ import { warningBudget } from '../../../../src/sim/enemies/plan';
 import { bodiesOf, hazardsOf, makeBed } from '../driver';
 import type { Bed } from '../driver';
 import { atWindowItself, idByName, loopBound, restsOf, walkerOf } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const probe = atWindowItself(makeBed());
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);

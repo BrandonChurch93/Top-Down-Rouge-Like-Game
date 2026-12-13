@@ -4,12 +4,20 @@
 // own tell after the card's own strike, it hurts where the plan says and nowhere beside, it ends in the trim's
 // recovery; it is not played below the level the data names, nor where the card's line says it is not.
 // Every place and time below is made of the card's and the trim's own numbers, read by their keys.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { eliteTrimClass, eliteTrimNumber, eliteTrimOfCard } from '../../../../src/data/index';
 import type { Vec } from '../../../../src/sim/contract/index';
 import { cardsOfElite, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed, polar, runOut, start } from './bed';
 import type { EliteBed, Seen } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 type N = (key: string) => number;
 

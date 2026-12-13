@@ -4,7 +4,7 @@
 // it is live (CONTRACT 3, H5; ENEMIES-behaviours.md l.537 to l.545). One block a patch: it reads, a ride lays
 // it where and when the line says with the card's own size and times, it slows inside and not beside, its
 // cap, its site and its way round. Every place and time below is made of the cards' own numbers, by their keys.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { addHazard, isDangerMarkKind, isNeutralMarkKind, markFamilyOf, neutralMarkStrays } from '../../../../src/sim/contract/index';
 import type { AnyShape, DangerMarkKind, Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
 import { eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
@@ -16,6 +16,8 @@ import type { EliteBed, Seen } from './bed';
 
 /** The clock's limit of a test that rides the bed and asks the frame's count (a bed, not the real loop). No rule reads it. */
 const LIMIT_MS = 60_000;
+/** And of every test of this file that names none beside its own title (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own; the keeper's row O3634). */
+vi.setConfig({ testTimeout: LIMIT_MS });
 
 type N = (key: string) => number;
 const eliteOf = (heading: string): string => heading.slice(heading.indexOf(',') + 1).trim();

@@ -1,7 +1,7 @@
 // Obsidian Scarab-Guard (game-plan/ENEMIES-elites.md l.230): one test a card. It reads, it lays its tell, it hurts where
 // the plan says, it ends. The bed and the proof are ./bed.ts; every place below is made of the card's own
 // numbers, read by their keys.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { addHazard, isNeutralMarkKind, neutralMarkStrays } from '../../../../src/sim/contract/index';
 import type { BarrierAsk, Hazard, Vec } from '../../../../src/sim/contract/index';
 import { eliteClass, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
@@ -10,6 +10,14 @@ import { NEUTRAL_CLASS } from '../../../../src/sim/enemies/reads';
 import { RIDGE, RIDGE_RULE } from '../../../../src/sim/enemies/ridges';
 import { half, makeEliteBed, NEVER, prove, runOut, start, stepWhile } from './bed';
 import type { EliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 /** A ridge of the rule's, standing, as ../ridges.ts lays it (its `ended`): a disc at `x` on the bed's line. */
 const ruleRidge = (bed: EliteBed, x: number, r: number): Hazard => addHazard(bed.state, {

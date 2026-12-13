@@ -5,13 +5,21 @@
 // "always verifying a clean sideways exit of the same width".
 // The rider of the bed looks along +x and stands, so the rings lie along that bearing from him. Every place
 // is made of the card's own numbers and the data's two widths, read by their names; none is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { addHazard } from '../../../../src/sim/contract/index';
 import type { Hazard, Vec } from '../../../../src/sim/contract/index';
 import { eliteTrimNumber } from '../../../../src/data/index';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed, NEVER } from './bed';
 import type { EliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const ELITE = 'Coven Mire-Witch';
 const H = 'Mire Grasp, Coven Mire-Witch';

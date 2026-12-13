@@ -23,7 +23,7 @@
 //   4. On no tick of any ride do more snags stand than the level's cap.
 // No test of this file is about the view: each bed is laid at the view of 1 by name. No number of the game
 // is typed: each is read by its name.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levelId } from '../../../../src/sim/contract/index';
 import type { Enemy, Hazard, Vec } from '../../../../src/sim/contract/index';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
@@ -33,6 +33,13 @@ import { VIEW_OF_ONE, makeBed } from '../driver';
 import type { Bed } from '../driver';
 import { boundOf, idByName } from './bed';
 import { REAL_LOOP_MS } from './real-loop';
+
+/**
+ * The time limit of every test of this file that names none beside its own title: the real loop's, a named
+ * number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own; the keeper's
+ * row O3634). No number of the game.
+ */
+vi.setConfig({ testTimeout: REAL_LOOP_MS });
 
 const WOLF = 'Alpha Dire Wolf';
 const CARD = 'Triple Briar Lunge, Alpha Dire Wolf';

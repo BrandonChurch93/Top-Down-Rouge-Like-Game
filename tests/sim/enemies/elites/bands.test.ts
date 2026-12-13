@@ -2,13 +2,21 @@
 // l.465), which the hand moves the body for (ruled with the enemies' owner, Dec 3, 2026, 3:07 AM MT). MEASURED
 // before it was built, in the real module: each of the five was walked onto a rider who stands, inside the
 // least range of its cards, and laid no card from there. Every distance below is the data's, by its name.
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { rosters } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
 import { eliteBand, eliteCards, eliteGait, eliteHas, eliteNumber, switches } from '../../../../src/sim/enemies/elites/index';
 import { hazardsOf, makeBed } from '../driver';
 import { atWindowItself, half, idByName, makeEliteBed, NEVER, runOut, start } from './bed';
 import type { EliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const probe = atWindowItself(makeBed());
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);

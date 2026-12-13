@@ -4,13 +4,21 @@
 // attack: "danger marks and projectiles clip strictly at solid boundary walls (plus LA4 Sand Ridges for
 // floor-level shots), never at field pillars" (l.20); a pillar and a prop "stop no shot, mark or weapon" (LR71).
 // Every place below is made of the card's own numbers, read by their keys; no size is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { enemyCards } from '../../../../src/data/index';
 import { GATE_PASSER } from '../../../../src/sim/contract/index';
 import type { Barrier, Solid, SolidClass } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed, NEVER, runOut, start } from './bed';
 import type { EliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const probe = makeEliteBed('Houndmaster');
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);

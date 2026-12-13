@@ -871,7 +871,7 @@
 // eight (the one first read as not ended: on its second run), and the probe's 832 plays, all equal, took
 // 483,666 ms and so overran the probe's own limit of 240,000 ms.
 // Every length and time is the card's own, read by its key.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
 import { addHazard, enemyById, markFamilyOf } from '../../../../src/sim/contract/index';
@@ -881,6 +881,14 @@ import type { Card, Lock, Look } from '../../../../src/sim/enemies/elites/index'
 import { rect } from '../../../../src/sim/enemies/elites/cards';
 import { beatsOf, half, loopBound, makeEliteBed, NEVER, PLAYS, runOut, start, stepWhile } from './bed';
 import type { EliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 /** A test of this file reads the data's views through a bed: the rule's least for one that reads a carried file. */
 const LIMIT_MS = 60_000;
