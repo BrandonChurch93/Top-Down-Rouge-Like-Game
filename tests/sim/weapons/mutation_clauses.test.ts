@@ -883,7 +883,9 @@ describe('mutation.ts l.428 to l.477: the Storm line (BALANCE-build.md l.152 to 
   it('l.458: an arc that comes due with no body in its reach says nothing, sends nothing and shows nothing', () => {
     const fx = line('storm', SECOND);
     fx.ctx.takeEvents();
-    run(fx, fx.ctx.ticks(period!) + A_TICK, stand);
+    // The watch is ridden inside an expect: a tick that throws on the empty reach is red here, and not as a
+    // throw of the test (the lead's bb120 (3): a control counts where it comes red at the expect aimed at).
+    expect(() => run(fx, fx.ctx.ticks(period!) + A_TICK, stand)).not.toThrow();
     expect(fx.state.enemies).toEqual([]);
     expect(beats(fx, 'storm')).toEqual([]);
     expect(sent(fx, 'storm')).toEqual([]);
