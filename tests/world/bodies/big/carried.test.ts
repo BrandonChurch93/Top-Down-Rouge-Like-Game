@@ -510,6 +510,12 @@ describe('a Warchief killed with the standard in his hands, the dead items as th
   it('NOT ANSWERED, and said: laid with him first, the FIRST picture of a death in which his item says no word holds no standard (the part has left him no word yet); the next holds it', () => {
     const first = pictures('him', died, deadHim(), deadPart(), false);
     expect(first.all).toHaveLength(0);
+    // the next picture of that death, he first again and no word forgotten between the two: the one standard, in
+    // the key of the tick he died (until Dec 13, 2026 the name said so and no line asked it: O3693)
+    const next = sinkOf(died + 1), key = standardKeyAt(standard, died)!;
+    warchiefPainter(body, standard, book)(deadHim(), next.sink);
+    standardPainter(standard, book)(deadPart(), next.sink);
+    expect(ofStandard(next.calls).map((c) => c.frame)).toEqual([`${S}/${key}`, `${S}/edge-${key}`]);
     // his item saying the word, that first picture holds it too: his fist needs no word of the part
     expect(pictures('him', died, wordedHim(), deadPart(), false).his).toHaveLength(2);
   });

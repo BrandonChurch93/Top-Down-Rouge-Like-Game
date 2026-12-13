@@ -18,7 +18,7 @@ import type { BigMoment } from '../../../../src/world/bodies/big/big';
 import { BRACE_FRAME, DOWN_FRAME, HOOD_FRAME, aimMarginRad, aimOf, bowAt, layeredPainter, layeredPoseAt, layeredTopL, layersOf, mouthOf, shoulderOf } from '../../../../src/world/bodies/big/layered';
 import { bigTimes, codeMotionOfBig, landOf, partKeys } from '../../../../src/world/bodies/big/plan';
 import { QUARRELMASTER_PART, quarrelmasterBody } from '../../../../src/world/bodies/big/quarrelmaster';
-import { LINES, WAITING, bigTopL } from '../../../../src/world/bodies/big/index';
+import { BODIES, LINES, WAITING, bigTopL } from '../../../../src/world/bodies/big/index';
 import { partTopL } from '../../../../src/world/bodies/big/top';
 import { readPng } from '../png';
 
@@ -449,10 +449,15 @@ describe('the bow\'s mouth and the body\'s one top', () => {
     expect(top).toBeGreaterThanOrEqual(highest);
   });
 
-  it('waits for its pack: a line of LINES, no line of the game, and no top asked of it', () => {
+  // Until Dec 13, 2026 this case was named `waits for its pack: a line of LINES, no line of the game, and no top
+  // asked of it`, and asked of the top that none is answered WHILE he waits. He left WAITING on Dec 5, 2026
+  // (./index.ts, WAITING), so the name said what no longer stood and the case asked, of all it named, that a top
+  // is answered. Found by reading (O3693). Named and asked as the other bosses' (./warchief.test.ts,
+  // ./badger.test.ts, ./fox.test.ts); what his pack holds of his part is ./packed.test.ts's.
+  it('is the game\'s: one line of LINES, the same one of BODIES, he does not wait, and the top asked of him is the top held above', () => {
     const keys = partKeys(P);
-    expect(LINES.some((line) => line.look === keys.look && line.form === keys.form)).toBe(true);
-    const waiting = WAITING.some((w) => w.look === keys.look && w.form === keys.form);
-    expect(bigTopL(keys.look, keys.form) === undefined).toBe(waiting);
+    const his = (x: { look: string; form: string }): boolean => x.look === keys.look && x.form === keys.form;
+    expect([LINES.filter(his).length, BODIES.filter(his), WAITING.some(his)]).toEqual([1, LINES.filter(his), false]);
+    expect(bigTopL(keys.look, keys.form)).toBe(layeredTopL(l, partTopL(P), codeMotionOfBig().squashShare));
   });
 });

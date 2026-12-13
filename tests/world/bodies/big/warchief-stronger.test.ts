@@ -165,6 +165,12 @@ describe('the stronger Warchief\'s poses', () => {
       const m = { state, stateSince: T0, until: T0 + ticks, card, open: state === 'opening' || state === 'raise' };
       expect(pose(strong(m), now), `${state} ${card} at ${now}`).toEqual(pose(at(m), now));
     }
+    // the walk, where he moves in his rest, to the standard's place and back (./warchief.test.ts), through a whole
+    // turn of its keys: until Dec 13, 2026 the name said the walk and every moment asked here stood (O3693)
+    for (const state of ['rest', 'toPlace', 'back']) for (let now = T0; now < T0 + Math.ceil(clips.move.ticks); now++) {
+      const m = { state, stateSince: T0, until: T0, speed: 1 };
+      expect([pose(at(m), now).frame.startsWith('move-'), pose(strong(m), now)], `${state}, walking, at ${now}`).toEqual([true, pose(at(m), now)]);
+    }
     for (let now = T0; now < T0 + clips.times.deathHitstop + clips.times.deathFall; now++) expect(pose(strong({ deadAt: T0 }), now)).toEqual(pose(at({ deadAt: T0 }), now));
     // the hitstop holds the stronger arrival's key, with its plain key under it
     const died = T0 + 2, entry = { state: 'entry', stateSince: T0, until: T0 + clips.entry.ticks };

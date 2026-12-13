@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
 import type { FrameBook, FrameFacts } from '../../../../src/world/bodies/regular';
 import { BODIES, TOPS, WAITING, bigDeathBoxL, bigTopL, deathTicks, ogreBody } from '../../../../src/world/bodies/big/index';
+import type { WaitingLine } from '../../../../src/world/bodies/big/index';
 import keysJson from '../../../../src/world/bodies/big/keys.json';
 import { partKeys } from '../../../../src/world/bodies/big/plan';
 import type { PartName } from '../../../../src/world/bodies/big/plan';
@@ -69,12 +70,28 @@ describe('bigDeathBoxL: a dying big body\'s own picture', () => {
     expect(bigDeathBoxL(b.look, b.form, undefined, off)).toMatchObject({ left: 0, right: 3, up: 3, down: 0 });
   });
 
-  it('is null for a look or a form no big body has, for a body that waits for its pack, and while the pack holds no such key', () => {
+  it('is null for a look or a form no big body has, for a body that waits for its pack (no top is answered of it either), and while the pack holds no such key', () => {
     const b = BODIES[0]!;
     expect(bigDeathBoxL('enemy_of_no_land', b.form, undefined, every)).toBeNull();
     expect(bigDeathBoxL(b.look, 'no_such_form', undefined, every)).toBeNull();
     expect(bigDeathBoxL(b.look, b.form, undefined, () => null)).toBeNull();
     for (const w of WAITING) expect(bigDeathBoxL(w.look, w.form, undefined, every), w.look).toBeNull();
+    // No body waits since Dec 6, 2026 (./index.ts, WAITING, holds no row), so the loop above asks nothing, and
+    // until Dec 13, 2026 no line asked what the name says of a body that waits (found by reading, O3693).
+    // PICK (the giants painter's, RULE 24): a row is laid in the exported list from a test, for the length of
+    // this case alone. The row is of the first body and this test's own (no file names it); the list is read at
+    // each asking (./index.ts, `waits`), and the row is taken out again whatever comes.
+    // To undo: the row, the push and the splice out, with `answered` and the expect under them; the name of this
+    // case then says of a body that waits what no line asks, and loses those words.
+    const list = WAITING as WaitingLine[], row: WaitingLine = { look: b.look, form: b.form, why: 'a row of this test alone' };
+    /** Whether a box, and whether a top, is answered of that body. */
+    const answered = (): boolean[] => [bigDeathBoxL(b.look, b.form, undefined, every) !== null, bigTopL(b.look, b.form) !== undefined];
+    const before = answered();
+    list.push(row);
+    let waiting: boolean[];
+    try { waiting = answered(); } finally { list.splice(list.indexOf(row), 1); }
+    // before the row, with it, and after it: answered, not answered, answered again and the row gone
+    expect([before, waiting, WAITING.includes(row), answered()]).toEqual([[true, true], [false, false], false, [true, true]]);
   });
 
   it('answers a part of a boss that has no death key of its own, and is null for it only while the book holds none of its keys', () => {

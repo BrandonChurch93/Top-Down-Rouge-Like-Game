@@ -59,7 +59,12 @@ describe('bigDeathFadeTicks: the ticks from a big body\'s death to the first tic
     }
   });
 
-  it('is null for a look or a form no big body has and for a body that waits for its pack', () => {
+  // Until Dec 13, 2026 this case was named `... and for a body that waits for its pack`. No body waits since
+  // Dec 6, 2026 (./index.ts, WAITING, holds no row), and the game's list is made when the file is loaded
+  // (./index.ts, BODIES), so no row laid by a test is read here: the two loops below ask nothing while the list
+  // is empty, and the name says so (found by reading, O3693). What a waiting body is answered by the names read at
+  // each asking is asked in ./death-box.test.ts.
+  it('is null for a look or a form no big body has, and for every line the game does not name, of which there is none while no body waits for its pack', () => {
     const b = BODIES[0]!;
     expect(bigDeathFadeTicks('enemy_of_no_land', b.form)).toBeNull();
     expect(bigDeathFadeTicks(b.look, 'no_such_form')).toBeNull();
