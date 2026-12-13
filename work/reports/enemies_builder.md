@@ -1,5 +1,285 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 13, 2026, 10:32 AM MT. Row O3697 handed in (the gold runner kept); row O3676, files 32 to 36
+
+Labels: MEASURED (run or read on this seat, as said), STATED (taken from a mail or from my own notes), UNKNOWN.
+Every time is Mountain Time by `TZ=America/Boise date`. This entry is a record: ONE path, this file. No file of
+src/ and no test file is changed by it; `tsc`, the whole list and the build were NOT RUN for it (nothing they
+read moves). The head of row O3697 is another line (agent/enemies-o3697) and is not in this commit.
+
+### (1) Row O3697: making room for a scripted body sent the gold runner out in silence
+
+THE ROW (the keeper's, his mail of 9:10 AM MT): "makeRoom counts a gold runner as an ordinary body and is called
+for an elite's arrival and return, so a runner may leave in silence on a field at the cap. OWED: a failing test
+first that shows it in the true code ..., then the cure, ONE head for a round after the tenth, read by floor
+reader 9; a cure moves the sim and may move a stored ride: say so in its hand-in." STATED, from my notes: it
+came out of this sweep, where a control of gold-two-owed-hold.test.ts stayed green on main's code (the entry
+below this one, its find).
+
+THE FAULT (MEASURED on the true code of 42bd80e928462bb9290d64368dd6eb026bb7d69e, 9:20:13 to 9:20:29 AM MT, log
+ride3.log bdf8d5ea...): the gold runner is asked for with the form 'regular' (sendGold) and is, on the steps after
+he comes, the newest such body off screen. `makeRoom` of src/sim/director/index.ts ("the newest ordinary body off
+screen leaves") is called when a scripted body (an elite's arrival, an elite's return, a second runner) finds the
+field at its cap of ordinary bodies. So it took him first: he left neither killed nor escaped. The test
+tests/sim/director/room-spares-runner.test.ts was RED at its l.101, "expected false to be true", with its four
+expects of the ground (l.94 to l.97) green.
+
+THE PLAN: game-plan/ENEMIES-behaviours.md l.488, "Start `gold_runner_escape_s` from `BALANCE.md` on first visible
+entry. Do not escape before that clock expires."; game-plan/BALANCE.md l.197, the Plunderer's row: "its gem plus
+a purse of 50 gold x the land's gold factor if killed, no chest (LR45: gold only meant no chest); nothing if it
+escapes". A runner leaves the field killed or escaped, and by no third way.
+
+THE CURE (14 lines in, 2 out, src/sim/director/index.ts): `makeRoom` no longer counts the level's live runner
+(`ownOf(state).gold?.id`) among the ordinary bodies that may leave.
+PICK (BALANCE.md l.297 to l.301 name the caps and say nothing of who leaves for a scripted body): where the
+runner is the only ordinary body the room could take, nobody leaves and the scripted body comes all the same.
+The reading easiest to undo: the id out of the filter.
+
+WHAT A PLAYER SEES. Before: on a crowded field (the cap of ordinary bodies full), a gold runner who had just come
+in at the edge could vanish at once, with no gold dropped and no escape shown, in the second an elite arrived or
+came back. After: the runner stays until he is killed or his clock of `gold_runner_escape_s` runs out; a plain
+body off screen leaves in his place; the elite still comes.
+
+THE HEAD: 3dc42b0987c870f3bd0e3e98d765ee626897dee3 on agent/enemies-o3697, TWO commits over
+42bd80e928462bb9290d64368dd6eb026bb7d69e:
+- b2126637477c34913544a767af3636723d8f5bf8 (9:22:21 AM MT): the failing test and the cure, in ONE commit (the red
+  first was measured on the true code before the cure was laid, and is in the print; it is not a commit of its
+  own: named so to K1 and floor reader 9, nothing rewritten for it). Two paths: src/sim/director/index.ts (14 in,
+  2 out), tests/sim/director/room-spares-runner.test.ts (new, 103 lines).
+- 3dc42b0987c870f3bd0e3e98d765ee626897dee3 (9:37:58 AM MT): comments and one title alone, no line moved (1 in 1
+  out; 4 in 4 out). Floor reader 9's line of 9:36:28 AM, right in both points: my first message and comments
+  cited BALANCE.md l.328 for the purse's words, which stand at l.197; and my quote of l.488 had left out "from
+  `BALANCE.md`" with no mark. A slip of mine: a cite typed from memory and not read back.
+PASSED by floor reader 9, 9:39:48 AM MT, by the full sha; the teeth said SHOWN with no condition left, 9:43:00.
+Pushed to the new name agent/enemies-o3697 at 9:53:20 AM MT (the name absent at the source right before; read
+back by me, by K1 at 9:54:35 and by floor reader 1). Handed in to the lead at 10:22:55 AM MT (D en139).
+
+MEASURED, each ride ONE test file or one part alone on a sparse tree, niced, `--fsModuleCache=false`:
+- tests/sim/director/room-spares-runner.test.ts on the true code of 42bd80e9: RED at l.101, "expected false to be
+  true" (9:20:13 to 9:20:29 AM); on 3dc42b09: 2 of 2 (9:38:14 to 9:38:30, ride6.log 2a33bc72...).
+- The type check on 3dc42b09 (9:38:30 to 9:38:38): NARROW, 197 lines, md5 728f04a0f4f4c09d1cd92f9938caf418, equal
+  to the baseline of the narrowed tree, not 0 lines.
+- The test's teeth, list RS on b2126637 (9:39:13 to 9:40:50, print d5ddeb29...): 5 controls of 5 RED AT THEIR AIM:
+  l.101 against the code (the cure taken out), l.97 and l.96 the test's ground, l.95 and l.94 its own count.
+- The director folder by dir.sh on b2126637 (9:41:27 to 9:52:56, print 25e17f8c...): Test Files 1 failed | 57
+  passed (58), Tests 651 passed | 1 skipped (652). The one failed was tests/sim/director/plan.test.ts with 0 tests:
+  "ENOENT: no such file or directory, open '/tmp/wtmain/work/PHASE-1-MAP.md'", a path my sparse tree had not laid:
+  NOT RUN for the tree, no red of the head (K1 took it so). The path laid on K1's yes, that file alone on 3dc42b09
+  (10:05:31 to 10:05:36, plan.log e6c39afc...): 18 of 18. So 58 files of 58, 669 passed, 1 skipped (walls-ride's
+  own, old); 57 of them ridden one commit of comments below the head.
+- The enemies folder in five parts by en.sh (2faec45b...) on 3dc42b09, 10:05:41 to 10:21:29 AM (en-all.print
+  5a79ff4f...): 43 + 43 + 43 + 43 + 39 = 211 files of 211, 1672 + 509 + 591 + 495 + 548 = 3815 tests passed,
+  1 todo (tests/sim/enemies/mark-none.test.ts l.154, old).
+- The diff 42bd80e9..3dc42b09: 2 paths (14 in 2 out; 103 in). MANIFEST not moved. No new skip, todo or expected
+  fail. No file outside my folders. The trailer check over the base: 257 lines, none with an empty middle field.
+
+THE REDS IT CARRIES WITHOUT A CURE (the lead's lb246 (8)): NONE met in the rides above. NOT JUDGED, so not NONE:
+tests/sim/enemies/rally-under-strip-count.test.ts, the known red at l.187 (1): on my tree it rode green with 1
+test and printed for each of the six stored rides "of another data set: not played, not counted".
+
+NOT RUN: the build; the whole test list; every folder but the two; tests/ui/carry.test.ts and
+tests/ui/carried-blanks.test.ts. THE STORED RIDES: UNKNOWN, not a green. The cure moves the sim.
+tests/sim/integration/stored-rides.test.ts alone on 3dc42b09 (9:54:33 to 9:54:38): "Tests 1 passed | 1 skipped
+(2)", the play skipped by its own skipIf (no stored ride of this tree's data set): it judges nothing. K1 classes
+the head by one measure on a tree that holds rides of its own data set, in the round after the tenth.
+
+### (2) Row O3676, the sweep goes on: files 32 to 36, and one line more for file 28
+
+The way is that of the entry below (one list a file, the base first, each control alone, sweep.py
+22fe931aac0dc9b85290e5b441a0b8de; every list read by floor reader 9 before it rode and its print after; K1 told
+after). MEASURED over the 8 prints named in the sheets and below: 8 lists, 8 base rides, each green; 30 control
+rides; the tree AS BEFORE after each of the 38; no ride ended by its limit. THE COUNT OF THE FIVE FILES: 27
+expects, each shown red once by a made control. Of the 30 controls 28 RED AT THEIR AIM and 2 GREEN, NOT SHOWN,
+both of file 36 and both aimed by me at the wrong gate; a third showed that expect (below). In file 35 the expects
+of l.111 and l.114 are shown by the test's own count and NOT against the code.
+
+- FILE 28, gold-two-owed-hold, l.87, one line more. The entry below says no expect of that file answered for the
+  guard `book.id >= 0` of sendGold alone, and names a test file that must change. With the cure of row O3697 laid
+  (b2126637477c34913544a767af3636723d8f5bf8) the same guard taken out ALONE reddens l.87, "expected 2 to be 1"
+  (GH3c, 9:41:06 to 9:41:17 AM MT, print gold-two-owed-hold-3.print b15dd06ceada2ce8cb693fcb32c54cd8, list
+  gold-two-owed-hold-3.json f5397032ec118bc9ab6e1027002e5c5b): before the cure makeRoom sent the first runner
+  out as the second came, so two never stood at once whatever the guard said. So once row O3697 lands, the
+  expect of l.87 has its teeth against the guard and NO test file must change for it: the tests-only head named
+  below is NOT OWED then (told to the keeper at 9:42:42 AM MT, "unless you say otherwise"; no word against it
+  by the time of this entry).
+- FILE 34 is the test of row O3697 itself, ridden on b2126637477c34913544a767af3636723d8f5bf8; the commit of
+  comments over it turned its title alone (the file's md5 on 3dc42b09 is a9556427d65727faf5c9c84820b16cd0).
+- FILE 36, l.127, a slip of mine found by the sweep: LV4 and LV4b turned the gate of the bodies the module plays
+  itself (src/sim/enemies/index.ts l.2008) and stayed green, because the role of that test is the Splitter, a body
+  a hand plays, which asks Host.mayStart (l.2151). My first why of LV4 (sent as STATED) was wrong. LV4c, the turn
+  of the hand's own gate, is RED AT ITS AIM. No fault of the code is shown by it.
+
+### The sheets, files 32 to 36
+
+#### FILE 32: tests/sim/enemies/pack-cost.test.ts (122 lines, md5 b625a21f776b38fe6cde146420d6602d,
+5 expects). BASE: exit 0, 9:22:40 AM MT to 9:22:48 AM MT; Tests  2 passed (2).
+Print pack-cost.print 67e3753981511e8f571974d0940a9e83;
+list pack-cost.json dc947cea59da81005da4ed5e65501807.
+- l.102: PC1, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.102 of the copy); "expected 1 to be
+  greater than 1"
+  was: const CROWD = settingNumber('lord_alive_min_end');
+  now: const CROWD = settingNumber('lord_alive_min_end') > 0 ? 1 : 0;
+- l.103: PC2, CODE, src/sim/enemies/pack.ts: RED AT ITS AIM (red at l.103); "expected 0.26084389271316355 to be
+  greater than or equal to 0.899999999"
+  was: if (stride === 0) return to;
+  now: if (stride >= 0) return to;
+- l.104: PC3, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.104 of the copy); "expected
+  0.9000000000000156 to be less than 0.899999999"
+  was: real.openPack(ctx, rule.on ? all : []);
+  now: real.openPack(ctx, rule.on ? all : all);
+- l.119: PC4, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.119 of the copy); "expected 0 to be
+  greater than 0"
+  was: return { ms, least: leastShare(crowd) };
+  now: return { ms: ms - ms, least: leastShare(crowd) };
+- l.120: PC5, CODE, src/sim/enemies/pack.ts: RED AT ITS AIM (red at l.120); "with the rule 684.1 ms, without 238.6
+  ms, of 140 bodies over 170 ticks; rounds with: 733.5". a ratio of two machine times: with the rule 684.1 ms,
+  without 238.6 ms
+  was: const reach = most + ROUNDINGS * Number.EPSILON * (Math.abs(to.x) + Math.abs(to.y) + most);
+  now: const reach = (most + ROUNDINGS * Number.EPSILON * (Math.abs(to.x) + Math.abs(to.y) + most)) * 8;
+
+#### FILE 33: tests/sim/enemies/cut-in-corners.test.ts (131 lines, md5 667b3b84608690d5f3d185888105f256,
+5 expects). BASE: exit 0, 9:24:17 AM MT to 9:24:21 AM MT; Tests  4 passed (4).
+Print cut-in-corners.print 7846d5bf05057fcc1d6ce5abc930c9a0;
+list cut-in-corners.json 57d71d3620871c4745168fcbea0c779a.
+- l.93: CC1, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.93, 104 of the copy); "the locked
+  bearing is a unit: expected 2 to be close to 1, received difference is 1, but e". l.104, the caller of atTell, in
+  the stack
+  was: expect(Math.hypot(act.dir.x, act.dir.y), 'the locked bearing is a unit')
+  now: expect(Math.hypot(act.dir.x + act.dir.x, act.dir.y + act.dir.y), 'the locked bearing is a unit')
+- l.108: CC2, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.108 of the copy); "half of his radius:
+  the card's rectangle reaches the rider: expected false to be true // O"
+  was: const off = (hurt - hurt / parts) / Math.SQRT2;
+  now: const off = (hurt + hurt / parts) / Math.SQRT2;
+- l.125: CC3, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.125 of the copy); "half of his
+  radius: the strike ran its whole time: expected +0 to be 16 // Object.is equal"
+  was: struck += 1;
+  now: struck += 0;
+- l.127: CC4, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.127); "half of his radius: expected [ {
+  attack: 'Cut-in', …(3) } ] to deeply equal [ { attack: 'C"
+  was: once: true, raw: rawOf(state, ctx, cls), own: {},
+  now: once: false, raw: rawOf(state, ctx, cls), own: {},
+- l.129: CC5, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.129); "the reaches into the corner that the
+  Cut-in did not touch: expected [ …(3) ] to deeply equ"
+  was: return cardBox(ai.ox + ai.dx * from, ai.oy + ai.dy * from, ai.ox + ai.dx * to, ai.oy + ai.dy * to, width /
+    2);
+  now: return cardBox(ai.ox + ai.dx * from, ai.oy + ai.dy * from, ai.ox + ai.dx * to, ai.oy + ai.dy * to, width / 2
+    / 8);
+
+#### FILE 34: tests/sim/director/room-spares-runner.test.ts (103 lines, md5 82a70c7ae54d92e8f5a0f02838392084,
+5 expects). BASE: exit 0, 9:39:13 AM MT to 9:39:29 AM MT; Tests  2 passed (2).
+Print room-spares-runner.print d5ddeb298de8c7d6213d4ad2b4f2e87e;
+list room-spares-runner.json f7bc1eaea977917adc55110136836c3d.
+- l.101: RS1, CODE, src/sim/director/index.ts: RED AT ITS AIM (red at l.101); "expected false to be true //
+  Object.is equality"
+  was: const ordinary = all.filter((e) => e.form === 'regular' && e.id !== runner);
+  now: const ordinary = all.filter((e) => e.form === 'regular');
+- l.97: RS2, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.97 of the copy); "expected false to be
+  true // Object.is equality"
+  was: bed.state.meta.capRow = { ...bed.state.meta.capRow, ordinary: there };
+  now: bed.state.meta.capRow = { ...bed.state.meta.capRow, ordinary: bed.state.meta.capRow.ordinary };
+- l.96: RS3, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.96 of the copy); "expected +0 to be 1
+  // Object.is equality"
+  was: own.queue.push(FIRST);
+  now: void own.queue;
+- l.95: RS4, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.95 of the copy); "expected false to
+  be true // Object.is equality"
+  was: const came = said && mine(bed.state).some((e) => e.id === runner);
+  now: const came = said && mine(bed.state).some((e) => e.id === -ONE - runner);
+- l.94: RS5, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.94 of the copy); "expected 0 to be
+  greater than 0"
+  was: const there = standing(bed.state).length;
+  now: const there = standing(bed.state).length - standing(bed.state).length;
+
+#### FILE 35: tests/sim/enemies/hook-closer-view.test.ts (119 lines, md5 19bca2068e0c9486d64abd77508f83c5,
+6 expects). BASE: exit 0, 9:55:41 AM MT to 9:57:12 AM MT; Tests  9 passed (9).
+Print hook-closer-view.print c978ba0d033cf63fba273a33b3ddfdc6;
+list hook-closer-view.json 3743cdb2e65be5e09fca314176b47c3e.
+- l.99: HV1, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.99 of the copy); "expected 0.67 to be 1
+  // Object.is equality"
+  was: const VIEWS = [...fieldZoomChoices(data)].sort((a, b) => b - a);
+  now: const VIEWS = [...fieldZoomChoices(data)].sort((a, b) => a - b);
+- l.100: HV2, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.100 of the copy); "expected 1 to be
+  greater than 1"
+  was: const VIEWS = [...fieldZoomChoices(data)].sort((a, b) => b - a);
+  now: const VIEWS = [...fieldZoomChoices(data)].sort((a, b) => b - a).slice(0, 1);
+- l.109: HV3, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.109); "seed 20261202: Hooks begun: expected 0
+  to be greater than 0". in 8 of the 9 tests, every test of the each
+  was: if (grace && onScreen(state, e) && !underHud(state, e.pos, e.radius) && !heldBack(state, e)) {
+  now: if (grace && !onScreen(state, e) && !underHud(state, e.pos, e.radius) && !heldBack(state, e)) {
+- l.110: HV4, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.110 of the copy); "seed 20261202:
+  Hooks completed: expected 0 to be greater than 0"
+  was: if (now === 'recover' && before === 'strike') out.completed += 1;
+  now: if (now === 'recover' && before === 'tell') out.completed += 1;
+- l.111: HV5, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.111 of the copy); "seed 20261202:
+  Hooks begun out of sight: expected 15 to be +0 // Object.is equality". against a line of the code this expect is
+  NOT SHOWN
+  was: if (!onScreen(state, e)) out.unseen += 1;
+  now: if (who === 'stands' || !onScreen(state, e)) out.unseen += 1;
+- l.114: HV6, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.114 of the copy); "seed 20261202:
+  the kiter's Hooks begun out of sight: expected 1 to be +0 // Object.is equa". against a line of the code this
+  expect is NOT SHOWN; red in the 5 tests where the kiter rode a Hook
+  was: if (!onScreen(state, e)) out.unseen += 1;
+  now: if (who === 'flees' || !onScreen(state, e)) out.unseen += 1;
+
+#### FILE 36: tests/sim/director/lesson-closer-view.test.ts (133 lines, md5 53ffa77b06e9345b2d9e841eb36ffd3e,
+6 expects). BASE: exit 0, 10:01:31 AM MT to 10:02:02 AM MT; Tests  5 passed (5).
+Print lesson-closer-view.print 490ca30cad5fa5edf60c3c2da2c7f8e7;
+list lesson-closer-view.json aa67aea1d1e764414aa792c4c74a23db.
+- l.117: LV1, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.117 of the copy); "expected 0.67 to be
+  1 // Object.is equality"
+  was: const views = [...fieldZoomChoices(data)].sort((a, b) => b - a);
+  now: const views = [...fieldZoomChoices(data)].sort((a, b) => a - b);
+- l.118: LV2, THE TEST'S GROUND, a copy of the test: RED AT ITS AIM (red at l.118 of the copy); "expected 1 to be
+  greater than 1"
+  was: const views = [...fieldZoomChoices(data)].sort((a, b) => b - a);
+  now: const views = [...fieldZoomChoices(data)].sort((a, b) => b - a).slice(0, 1);
+- l.126: LV3, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.126 of the copy); "seed 20261202:
+  the beat began: expected 0 to be greater than 0"
+  was: out.from = tick;
+  now: out.from = tick - tick;
+- l.127: LV4, CODE, src/sim/enemies/index.ts: GREEN, NOT SHOWN. THE REASON, MEASURED by a read of the code: the role
+  of this test is the Splitter, a body a hand plays (thinkHand); the line turned is the gate of the bodies the
+  module plays itself and no Splitter passes it. The control stood beside the expect: my fault in aiming
+  was: if (grace && onScreen(state, e) && !underHud(state, e.pos, e.radius) && !heldBack(state, e)) {
+  now: if (grace && !onScreen(state, e) && !underHud(state, e.pos, e.radius) && !heldBack(state, e)) {
+- l.128: LV5, THE TEST'S OWN COUNT, a copy of the test: RED AT ITS AIM (red at l.128 of the copy); "seed 20261202:
+  the tell inside the beat: expected 3861 to be less than 3600". l.127 green before it
+  was: out.until = bag.lessonUntil;
+  now: out.until = tick;
+- l.129: LV6, CODE, src/sim/director/index.ts: RED AT ITS AIM (red at l.129); "seed 20261202: the bag's note:
+  expected undefined to be defined"
+  was: own.lessonTold = state.clock.tick;
+  now: void state.clock.tick;
+Print lesson-closer-view-2.print 5bb11d78890d5b96c584ef488498bb16;
+list lesson-closer-view-2.json 1d9759ed5b2a9e544ec4fea5af0d875b.
+- l.127: LV4b, CODE, src/sim/enemies/index.ts: GREEN, NOT SHOWN. THE SECOND TRY at the same line of the code, the
+  same reason
+  was: if (grace && onScreen(state, e) && !underHud(state, e.pos, e.radius) && !heldBack(state, e)) {
+  now: if (grace && !grace && onScreen(state, e) && !underHud(state, e.pos, e.radius) && !heldBack(state, e)) {
+Print lesson-closer-view-3.print 6e5d315bb1fae3f0dbb2bf39917697e6;
+list lesson-closer-view-3.json f5551c4aee9ec8444154b84b6aa5a938.
+- l.127: LV4c, CODE, src/sim/enemies/index.ts: RED AT ITS AIM (red at l.127); "seed 20261202: a tell of the role:
+  expected -1 to be greater than or equal to 3600". THE THIRD TRY, the hand's own gate (Host.mayStart, which the
+  Splitter's hand asks before its tell): shown
+  was: if (!graceOver(state, ctx, e) || !onScreen(state, e) || heldBack(state, e)) return false;
+  now: if (!graceOver(state, ctx, e) || !onScreen(state, e) || !heldBack(state, e)) return false;
+
+
+### (3) Slips of mine in this stretch, and what stands open
+
+- A cite typed from memory (BALANCE.md l.328 for l.197) and a quote cut without a mark, in the first commit of row
+  O3697: found by floor reader 9, cured by a commit of comments alone.
+- My scratch stood over its bound of 5,000,000 B twice (5,106,728 B and 5,651,110 B), set right each time by
+  removals of my own scratch by whole path, told to K1.
+- One git read with a short name (`git show main:tests`, 10:05:10 AM MT), told to K1; nothing was used of it.
+- Two controls aimed at the wrong gate (file 36, above).
+- OPEN, row O3676: six lists are with floor reader 9 (burrower-on-knight, horde-block-ride, ring-wall-pursuers,
+  flank-joint, flanker-round-knight, pack-reach: 40 controls, 46 rides), none ridden; the rest of the folder after
+  them. LEFT OUT as before: own-death-by-data, ridges-bed, site-box, site-solid, rally-under-strip-count (its
+  known red at l.187), the glamour, formation and ruleland files, elite-boar-reach.
+- OPEN, not mine to begin: the join of main's tip into floor reader 5's line on my seat (K1's word first); siteFree
+  and the boss mark; the helper Splitter's Small Child's form; O2333's cure; O925's rest.
+
 ## Dec 13, 2026, 9:13 AM MT. Row O3676, the teeth of my own test files: the sheets of the first 31 files
 
 Labels: MEASURED (run or read on this seat, as said), STATED (taken from a mail or from my own notes), UNKNOWN.
