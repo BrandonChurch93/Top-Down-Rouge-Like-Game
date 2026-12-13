@@ -289,3 +289,42 @@ describe('the storm layers of a mutation\'s second stage, mane and tail: working
     expect(owed).toEqual([]);
   });
 });
+
+// THREE SMALL THINGS OF THE SCRIPT AND ITS RECIPE, read by floor reader 2 on dbddb477 (his reading of Dec 12, 2026,
+// 8:37 PM MT, and his PASSED of 8:38 PM MT, points 3 and 5): each a clause, held on the texts as they stand.
+const SCRIPT = `${AT}/layers.py`;
+const RECIPE = 'assets-src/rider/RECIPE.md';
+/** The recipe's section of these layers: from its heading to the next heading of that depth. */
+function recipeSection(): string {
+  const text = read(RECIPE).toString('utf8');
+  const from = text.indexOf('\n## THE STORM LAYERS OF A MUTATION\'S SECOND STAGE');
+  expect(from).toBeGreaterThan(-1);
+  const to = text.indexOf('\n## ', from + 1);
+  return text.slice(from, to === -1 ? undefined : to);
+}
+
+describe('the storm layers\' script and its recipe, three small things a reader found (row O1744)', () => {
+  it('the script writes a layer\'s file only after that layer has passed the stop under the least cover, so a stop leaves no new layer beside an old record', () => {
+    const code = read(SCRIPT).toString('utf8');
+    const stop = code.indexOf('if covered < LEAST_COVER:');
+    const write = code.indexOf('im.save(os.path.join(HERE, FILES[part])');
+    expect(stop).toBeGreaterThan(-1);
+    expect(write).toBeGreaterThan(-1);
+    expect(code.indexOf('im.save(os.path.join(HERE, FILES[part])', write + 1)).toBe(-1);
+    expect(stop).toBeLessThan(write);
+  });
+
+  it('the script itself says that python writes no bytecode, before it loads the script of another folder, so a run by the recipe leaves no file beside that one', () => {
+    const code = read(SCRIPT).toString('utf8');
+    const says = code.indexOf('sys.dont_write_bytecode = True');
+    const loads = code.indexOf('MAKE = load(');
+    expect(loads).toBeGreaterThan(-1);
+    expect(says).toBeGreaterThan(-1);
+    expect(says).toBeLessThan(loads);
+  });
+
+  it('the recipe gives each layer\'s cover in the record\'s own digits, not rounded shorter', () => {
+    const section = recipeSection();
+    for (const part of PARTS) expect(section, part).toContain(String(record().layers[part]?.coveredShare));
+  });
+});
