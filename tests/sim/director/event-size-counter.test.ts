@@ -12,8 +12,14 @@
 //   3. room for the whole at the tell and for fewer than the low end at the landing: not told under; cut and
 //      born under, not born none;
 //   4. room for the whole at the tell and for none at the landing: cut, born under and born none;
-//   5. a ride with no event told counts nothing.
-// Each for every kind of the three. NOT HELD HERE: `dropped` and `mixed` (no made ride of this file takes a
+//   5. a ride with no event told counts nothing;
+//   6. room for the whole size, and one body of the event gone from the list in the step of its birth (felled
+//      by a weapon as it came: the enemies' step takes a body that is gone out of the list at its end,
+//      src/sim/enemies/index.ts): the step said the whole size born, so the landing is not cut and not born
+//      under. The row's cause: on two stored rides four landings of an ambush read as cut, each with its
+//      whole size said born by the step and the bodies lacking said killed in that same step (MEASURED Dec 12,
+//      2026 on main 02dfdff0 by the floor's first reader).
+// Each for every kind of the three (5 once). NOT HELD HERE: `dropped` and `mixed` (no made ride of this file takes a
 // warning back or lands two events on one step); a flock that forms at once.
 // Not a test of the view: every bed is laid at a view of 1 by name. No number of the game is typed.
 import { describe, expect, it } from 'vitest';
@@ -36,15 +42,17 @@ interface Own { next: Record<string, number>; pending: { kind: string; size: num
 const ownOf = (state: State): Own => state.director.own as unknown as Own;
 const sizeOf = (bed: Bed, kind: Kind): { from: number; to: number } => bed.sim.data.tables.settings[`ev_${kind}_size`]!.value as { from: number; to: number };
 
-/** What a made ride gave: the counter after it, the size its event was told with, and the bodies of the event born. */
-interface Made { counter: Counter; told: number; born: number }
+/** What a made ride gave: the counter after it, the size its event was told with, the bodies of the event born, and of them the ones taken out of the list in the step of their birth. */
+interface Made { counter: Counter; told: number; born: number; felled: number }
 
 /**
  * One event of a kind on the director's bed. `atTell` is the room under the event's cap when it falls due;
  * `atLanding`, where given, is the room the cap is brought down to through its warning. Both from the kind's
- * size by the data. With `called` false no event is called and the bed rides as long.
+ * size by the data. With `called` false no event is called and the bed rides as long. With `fell` true the
+ * first body of the event born on a step is taken out of the list before the counter is given the step, as the
+ * enemies' step takes out a body felled on the step it came; the step's events are given as they were sent.
  */
-function made(kind: Kind, atTell: (size: { from: number; to: number }) => number, atLanding?: (size: { from: number; to: number }) => number, called = true): Made {
+function made(kind: Kind, atTell: (size: { from: number; to: number }) => number, atLanding?: (size: { from: number; to: number }) => number, called = true, fell = false): Made {
   const bed = makeBed({ start: { fieldZoomStart: VIEW_OF_ONE } });
   const data = bed.sim.data;
   const size = sizeOf(bed, kind);
@@ -66,15 +74,23 @@ function made(kind: Kind, atTell: (size: { from: number; to: number }) => number
   bed.steps(1, feed);
   const told = own.pending.find((p) => p.kind === kind)?.size ?? 0;
   let born = 0;
+  let felled = 0;
   if (atLanding !== undefined) room(atLanding(size));
   bed.steps(bed.sim.ctx.ticks(settingNumber(`ev_${kind}_warn_s`)) + 1, (state, events) => {
+    const came = events.flatMap((e) => (e.type === 'enemySpawned' && e.form === 'event' ? [e.id] : []));
+    if (fell && felled === 0 && came.length > 0) {
+      const lost = came[0]!;
+      const stood = state.enemies.length;
+      state.enemies = state.enemies.filter((e) => e.id !== lost);
+      felled += stood - state.enemies.length;
+    }
     feed(state, events);
-    born += events.filter((e) => e.type === 'enemySpawned' && e.form === 'event').length;
+    born += came.length;
     // The room at the landing is kept through the warning, whatever came or went on the step.
     if (atLanding !== undefined && own.pending.length > 0) room(atLanding(size));
   });
   expect(own.pending, 'the ride is over: nothing waits').toEqual([]);
-  return { counter, told, born };
+  return { counter, told, born, felled };
 }
 
 const count = (over: Partial<Count>): Count => ({ ...none(), ...over });
@@ -126,5 +142,15 @@ describe('O1041, the counter of the figure on made rides whose answer is known',
       expect(m.counter.tally[k], k).toEqual(none());
       expect(m.counter.sizes[k], k).toEqual([]);
     }
+  });
+
+  it.each(EVENT_KINDS)('6. the %s with room for its whole size and one body gone from the list in the step of its birth: the whole size was born, nothing under and nothing cut', { timeout: LIMIT_MS }, (kind) => {
+    const m = made(kind, (size) => size.to, undefined, true, true);
+    expect(m.told, 'the bed\'s premise: the whole size is told').toBeGreaterThanOrEqual(sizeOf(makeBed(), kind).from);
+    expect(m.born, 'the bed\'s premise: the step says the whole size born').toBe(m.told);
+    expect(m.felled, 'the bed\'s premise: one body of the event left the list in the step it came').toBe(1);
+    expect(m.counter.tally[kind]).toEqual(count({ told: 1, landed: 1 }));
+    expect(m.counter.sizes[kind]).toEqual([m.told]);
+    others(m.counter, kind);
   });
 });
