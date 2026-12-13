@@ -8,6 +8,41 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 9:19 AM MT, ROW O3691: FIVE MORE TESTS OF THE BODIES READ THE PROOF SHEET'S LIMIT BY ITS NAME (TESTS ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: be680c9cf2f0362319aa0872289abc2070a23743 (row O3687, the entry below) was
+pushed on K1's YES of 9:13:15 AM MT at 9:13:24 to 9:13:26 AM to agent/world-bodies-o1607 (c961439c to be680c9c,
+MEASURED by ls-remote before at 9:13:19 and after at 9:13:31) and handed to the lead as bod252. The lead's answers
+to bod250, bod251 and bod252 are not in hand.
+
+THE COMMIT: 9feff600a890d5c532f542c0dda7da33a4920a8a over be680c9c, five paths, 3 lines in and 2 out each:
+tests/world/bodies/giant-hit.test.ts (l.21 to l.23), held-strip.test.ts (l.27 to l.29), ice-come.test.ts (l.20
+to l.22), ice-half.test.ts (l.21 to l.23), warm-hit.test.ts (l.29 to l.31). Each typed 3_000_000 itself; each
+now reads LIMIT by its name out of assets-src/body-common/sheet.py l.124, as the five of O3686 and
+ring-zoom.test.ts do. The number read is the number that was typed: no bound moves. With this row no test of
+tests/world/bodies of mine types the proof sheet's limit; tests/world/bodies/big/regular-steps.test.ts l.17 does
+and is the giants painter's (the keeper's O3692).
+
+MEASURED, Dec 13, 2026, MT, each file ONE call alone, niced, --fsModuleCache=false, node 0 before; the sums of
+the three scripts read before the row (row.sh c97a0a0d…, rides.sh aafcc822…, tsc.sh 50880581…):
+- GREEN: giant-hit 4 of 4 (9:14:53 to 9:14:55 AM); held-strip 7 of 7 (9:15:01 to 9:15:04); ice-come 5 of 5
+  (9:15:08 to 9:15:10); ice-half 6 of 6 (9:15:15 to 9:15:16); warm-hit 6 of 6 (9:15:21 to 9:15:23).
+- FIVE CONTROLS, one a file, ONE word turned in a copy of sheet.py (LIMIT made smaller than any sheet), laid over
+  by cp and back by its sum after each: each RED in one clause, ONE AssertionError, at the size's expect, the
+  line written before the first ride, and at no other: giant-hit l.59 (1 failed, 3 passed); held-strip l.91
+  (1 failed, 6 passed); ice-come l.41 (1 failed, 4 passed); ice-half l.40 (1 failed, 5 passed); warm-hit l.118
+  (1 failed, 5 passed); 9:15:31 to 9:16:08 AM. After each the status named the five tests alone.
+- The type check once, alone, after the last turn: exit 0, 0 lines (9:16:13 to 9:16:27 AM).
+- The lowest free disk 3,736 MB.
+NOT RUN: the whole npm test, the build, every other test file, the sheets' makers, tests/world/sheets/passed.test.ts
+and held.test.ts (the pack's, bod235).
+
+MY SLIPS: (1) the rides' script (/tmp/w/o1995/rides.sh) rode in the rows before this one without its sum written
+by me, as the type check's did; floor reader 2 read it whole (23 l, aafcc8229e23492a289310dce1ea9a89) before this
+row, and its sum is read before each row from now. (2) The first control of this row rode through a wrapper of
+mine (ctl.sh, 10 l) that floor reader 2 had not read: one call of row.sh and then reads; said after, read by him
+then; the four after it were typed without the file.
+
 ## Dec 13, 2026, 9:07 AM MT, ROW O3687: THE O1914 CASE COUNTS EVERY FLASH PICTURE OF A HELD BODY (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
 
 BEFORE THIS ROW, owed to this file: c961439cc67aba9a8c5c8d327b8afd7f07dcbc58 (row O3686, the entry below) was
