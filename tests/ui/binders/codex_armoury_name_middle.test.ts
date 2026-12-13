@@ -85,4 +85,28 @@ describe('the Armoury: the name of the entry shown stands on the middle of its b
     }
     expect(found(low)).toEqual(NONE);
   }, NAME_MS);
+
+  // FIXED AND BY THE ROAD ALIKE (the lead's order of Dec 9, 2026, 11:14 AM MT, on the Codex's header: row O2130, the
+  // second piece). A screen opened from outside at a fixed moment is laid as its file carries it and NO BINDER IS
+  // CALLED (src/ui/bound.ts: "the file as it stands"); the kit's stills are drawn so, and its row (n) measured the
+  // name low on them after the binder's cure (the lay test of Dec 12, 2026, 7:07 to 7:16 PM MT: (n) still failed).
+  it('a file no binder lays is composed so too: as carried, the name is set in the middle of its box, and a name of one line is marked for its capitals', () => {
+    let one = 0;
+    const faults: string[] = [];
+    for (const { file } of files) {
+      const name = [...each(file.elements)].find((el) => el.name === NAME)!;
+      const at = `${file.shape} ${file.text_scale} ${chosenOf(file.elements)} as carried`;
+      const text = said(name);
+      const item = composed(file).find((i): i is Word => i.kind === 'text' && i.text === text);
+      if (item === undefined) { faults.push(`${at}: not composed`); continue; }
+      if (item.valign !== 'middle') faults.push(`${at}: set at the ${item.valign}`);
+      if (linesOf(item, name, file).length > 1) continue;
+      one += 1;
+      if (item.caps !== true) faults.push(`${at}: one line, not marked for its capitals`);
+    }
+    expect(one).toBeGreaterThan(0);
+    expect(found(faults)).toEqual(NONE);
+    // The file itself is as the carry has it after it was composed.
+    for (const { file } of files) expect([...each(file.elements)].find((el) => el.name === NAME)?.valign, `${file.shape} ${file.text_scale}`).toBe('bottom');
+  }, NAME_MS);
 });
