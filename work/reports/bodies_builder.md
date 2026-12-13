@@ -8,6 +8,83 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 11:25 AM MT, ROW O3747: THE THAW OF THE ICE OF CODE: A SHARD'S FACE IS ASKED ITS TONE, ITS SHARDS ARE COUNTED AS IT THAWS (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: cb1261e8cc09b5b6cbfd3f3aa5be1cbf797e519c (row O3738, the entry below) was
+pushed at 11:07:04 to 11:07:06 AM MT to agent/world-bodies-o1607 (0e28433e to cb1261e8, MEASURED by ls-remote
+before and after in the script's print) on K1's YES (11:06:52 by his clock, in his mail to me; it reached floor
+reader 2 at 11:06:36 by his) and floor reader 2's GO (11:06:37 by his clock); K1 read
+it back at 11:07:56 AM. Handed to the lead as bod263; his bod249c (11:17 AM): it stands on his list for the
+round after the tenth. HIS WORD ON THE CITE: the rows before stand as written; from this entry on the sweep's
+clause is written pr289 (4) (ii).
+K1's WORD FOR MY NEXT PUSH FILE (11:06:52 AM): its export carries GIT_OPTIONAL_LOCKS=0 beside the flag and
+both -c words stand on every git; its new bytes go whole to him and to floor reader 2 before it rides. The
+push above rode by the bytes as they were, on his yes.
+
+SLIPS, mine, four, nothing undone; each told as said:
+- A read of mine (a grep of src/world/bodies/big/, for the lead's question below) went out CUT OFF in the
+  middle of its line with an open quote: the shell refused it, exit 2, no command of it ran. Told to K1 before
+  anything else was typed; his word (11:18:51 AM): taken, nothing ran, reads go on.
+- A figure of my looked-for note for this row (the line of an old clause, l.277 where the new text has it at
+  l.283) was set right before the note was sent; no ride lay between. Told to floor reader 2 in the same mail.
+- Turning the one hour of the entry below on floor reader 2's word, my first turn aimed at l.5 where the
+  token stands on l.6 and turned nothing; seen by its empty diff and cured before anything was laid. Told to
+  him in the same mail.
+- A FAULT OF MY PRINT, floor reader 2's find: my close script cuts the zone of the two ident lines short
+  (`+000`, `+`). The commits are whole; the script is not turned inside a row and is owed a cure.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+row O3747: tests/world/bodies/thaw.test.ts, the case THE ICE OF CODE. (a) Its title says "in the ice's own
+colours" and it asked the dark line of each shard alone; the FACE of a shard was asked by no clause. (b) What
+it asks of each shard at the half of the thaw ran over a list whose length was asked nowhere: a thaw of code
+that laid NOTHING after its own tick passed. (c) The same a tick on under Reduce Motion.
+
+THE COMMIT: 4d36f0ada9ff59d667cbcf0a7cf6563b4bd160b4 over cb1261e8, one path, 8 lines in and none out, no expect
+out. THREE new expects: l.263, at the half every shard is laid; l.274, the faces are the tones the plan's shard
+table names; l.290, a tick on under Reduce Motion every shard is laid. No source of the game is turned.
+
+MEASURED, Dec 13, 2026, MT, the file ONE call alone each time, niced, --fsModuleCache=false, node 0 before; the
+sums of the three scripts read before each row (row.sh 0f90e7a2…, rides.sh aafcc822…, tsc.sh 50880581…):
+- OLD, the text as it lay: 15 of 15 (11:19:26 to 11:19:30 AM).
+- GREEN, the new text: 15 of 15 (11:19:40 to 11:19:44 AM).
+- THREE CONTROLS, each ONE line added to a copy of src/world/bodies/ice.ts, laid over by cp and back by its sum
+  after the ride; each RED in one clause, ONE AssertionError, 1 failed and 14 passed, at the line written before
+  the first ride and at no other: cA (every solid shard's face one bit off its tone, in the pen both thaws
+  share) at l.274 (11:19:53 to 11:19:58 AM); cB (the ice of code lays nothing after the thaw's own tick) at
+  l.263, a length of 8 asked and 0 got (11:20:08 to 11:20:12 AM); cC (the same under Reduce Motion) at l.290, a
+  length of 8 asked and 0 got (11:20:22 to 11:20:26 AM).
+- TWO WORDS of floor reader 3, through floor reader 2 (11:23:55 AM by his clock), for the record: cA bends the pen
+  the HELD ice shares too (ice.ts l.446) and would redden tests/world/bodies/frozen.test.ts l.264 as well, a file
+  not of this row (read by me after his word: l.264 asks the tones of the held shards; NOT RIDDEN). And l.263 is
+  green only while the half of the thaw's ticks lies under the break's ticks; the green ride shows it today.
+- ON l.274, floor reader 2's word: held under pr249 (5) as a WORKING PICK of mine: the tones of the shards are
+  a pick of ice.ts (l.61 to l.63, l.94 to l.96); the clause reads them from ICE.shards by name and types none.
+- The type check once, alone, after the last turn: exit 0, 0 lines (11:20:35 to 11:20:50 AM). Its line was
+  printed to the call and copied by me into my scratch note; the script's own file holds the checker's lines, 0.
+- The lowest free disk 3,723 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the controls on the OLD text (that the old text passes them is STATED by reading).
+NOT HELD BY A CONTROL: nothing of the three new expects; each is one clause and has its own control.
+NOT CURED, seen in the same read and named in the row, both STATED by reading: the case's words "stands where
+it stood" ask no place of a shard at the half (the test's sink keeps no turn, so the foot of a shortening point
+is not told from its middle there); the painted thaw's "each piece weaker" asks each piece against the greater
+of the heap's and the chunk's strength, so the two strengths changed for each other would pass.
+READ OF THE FILES in the sweep: thaw.test.ts l.1 to l.402 whole; hit-look.test.ts l.1 to l.61 whole (no find).
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b); the lead's fx187, fx188, bod249c): NOTHING IS
+LAID and no test of it is committed before the lead's word on the effects painter's sheet. My three points to
+him (bod262) and his word: ONE strength read by every line that lays the whole white under on, YES in form,
+where it lives ruled with the sheet, no number typed by me; the captain NOT RULED YET (he comes on the sheet);
+the words of plan.ts l.445 to l.449 (reduced "never above half" of on's) are turned in the commit that lays the
+strength, after his word. Asked of me by reading alone and answered (bod264), STATED, nothing ridden:
+regular.ts l.402 lays the whole white for every body of my own list (the forms regular, event, helper, elite);
+lord.ts l.369 and battlement.ts l.420 for no body of the game under on (a lord's form and the Battlement
+Gargoyle's are the capped form 'boss'); of the giants painter's lines, big/elite.ts l.376 (the Ironclad
+Captain and the Houndmaster, form 'namedElite') and big/standard.ts l.731 (the Warchief's standard as an item
+of its own, form 'part'; whether it is ever handed a hit NOT READ) lay it for a body that is no boss, no lord
+and no giant. For that work when it comes: tests/world/bodies/hit-look.test.ts l.20, l.21 and l.33 hold the
+cap of reduced as a bare half in the words "of on's".
+
 ## Dec 13, 2026, 11:02 AM MT, ROW O3738: A DYING ELITE'S RIM AND A HIT ELITE'S SHAPES ARE COUNTED (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED); A STOP OF MINE ON THE WAY
 
 BEFORE THIS ROW, owed to this file: 0e28433e07239efe7bc8fd6c2c244f9d99b6150f (row O3731, the entry below) was
