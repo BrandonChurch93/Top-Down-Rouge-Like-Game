@@ -70,6 +70,6 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
-    setupFiles: ['tests/capture/not-judged.setup.ts'],
+    setupFiles: ['tests/capture/not-judged.setup.ts', 'tests/tools/modules-watch.setup.ts'],
   },
 });
