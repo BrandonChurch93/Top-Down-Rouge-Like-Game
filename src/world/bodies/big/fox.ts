@@ -62,8 +62,10 @@ export interface Saddles {
    * The loose coins, where the part's painter cut them out of its keys (./saddles.mjs, coinsOf): `frame`, the one
    * coin's key; `at`, for each key that hangs coins, each coin's middle from the part's ground point, `[out, down]`
    * in L of the picture's own space, `out` above 0 toward the side the key faces, `down` above 0 down the screen.
+   * `ring`, where the part's painter cut them: the loose coins of the death's bursting key as frames of the part,
+   * each at its painted size, in the order the ring of the last key lays them (layRing below).
    */
-  readonly coins?: { readonly frame: string; readonly at: Readonly<Record<string, readonly (readonly number[])[]>> } | undefined;
+  readonly coins?: { readonly frame: string; readonly at: Readonly<Record<string, readonly (readonly number[])[]>>; readonly ring?: readonly string[] | undefined } | undefined;
 }
 export type SaddledPart = keyof typeof saddlesJson.parts;
 export function saddlesOf(part: SaddledPart): Saddles {
@@ -131,8 +133,12 @@ function leadIn(keys: number, open: number): Clip {
   return even(keys, Math.max(1, open * LEAD_SHARE));
 }
 
-/** His body of a part: the clips of his poses on the times of the kit of his land, and the pose of a moment. */
-export function foxBody(part: PartName = FOX_PART): BigBody {
+/**
+ * His body of a part: the clips of his poses on the times of the kit of his land, and the pose of a moment.
+ * `ring`: the frames of the ring of his death's last key, where another than the part's own list says them (a
+ * test); the game gives none and the part's list stands (./saddles.json, `coins.ring`).
+ */
+export function foxBody(part: PartName = FOX_PART, ring: readonly string[] | undefined = saddlesOf(part as SaddledPart).coins?.ring): BigBody {
   const keys = partKeys(part), id = keys.look, land = landOf(id);
   const saddles = saddlesOf(part as SaddledPart);
   const kit = runnerKit(buildData(), land), times = bigTimes(land), m = codeMotionOfBig();
@@ -301,8 +307,9 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     return back(bigPoseAt(clips, at, now), died);
   };
   // his death's last key (game-plan/boss-cards/LA1-borderland-keep.md l.165): "a short spray and a ring of coins, fading";
-  // the ring is his own layer's (layRing below), the spray the effects painter's, called by the big bodies' painter
-  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt, behind: coinsBehind(part, clips.deathKeys), spray: true };
+  // the ring is his own layer's (layRing below: the far coins behind the wreck, the near ones of a painted ring
+  // before it), the spray the effects painter's, called by the big bodies' painter
+  return { id, part, clips, radiusL: kit.bodyR, shadowShare: bossShadowShare(), poseAt, behind: coinsBehind(part, clips.deathKeys, ring), before: ringBefore(part, clips.deathKeys, ring), spray: true };
 }
 
 /** The colour a picture is laid in where nothing tints it. */
@@ -339,11 +346,11 @@ const DEATH = 'death';
  * changes key to key, so a coin appears or goes at a key's change, as the painted coins did; the one coin is
  * smaller than the coins the baked keys had painted. To undo: `behind` off the body foxBody returns.
  */
-function layCoins(part: PartName, coins: NonNullable<Saddles['coins']>, last: string, shadow: string, frames: FrameBook, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
+function layCoins(part: PartName, coins: NonNullable<Saddles['coins']>, ring: readonly string[] | undefined, last: string, shadow: string, frames: FrameBook, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
   const name = `${part}/${coins.frame}`, f = frames(name);
   if (!f) return;
   // the fall's last key, by the pose (a painter told its moment by another than the item says the death there alone)
-  if (pose.clip === DEATH && pose.frame === last) { layRing(part, coins.frame, shadow, frames, item, sink, pose, scale, alpha); return; }
+  if (pose.clip === DEATH && pose.frame === last) { layRing(part, coins.frame, ring, false, shadow, frames, item, sink, pose, scale, alpha); return; }
   const edgeName = `${part}/edge-${coins.frame}`, edge = frames(edgeName);
   const hit = (item.flags & FLAG.flash) !== 0 ? hitLookOf(sink.flashing) : undefined;
   const tint = reducedHitTint(), now = sink.now ?? 0;
@@ -374,24 +381,54 @@ function layCoins(part: PartName, coins: NonNullable<Saddles['coins']>, last: st
  * shadow's own frame: the game's picture of a round patch of ground), each nearer or farther by a share of
  * `sway` so that no ruler shows. Behind the wreck: the far coins lie hidden by it. Each at the wreck's own
  * strength, so the ring fades with the key (./big.ts, deathStrength).
- * PICKS, mine by RULE 24 where the plan is silent, the code's own and no number of the game: the count; the
- * sway; the oval's size by the wreck's box. STILL: no coin moves, so the ring is the same under Reduce Motion.
+ * THE PAINTED RING (the lead's gp241 of Dec 12, 2026, 11:29 PM MT, on the working sheet of this row under
+ * references/working/, its fourth still: "YES, the ring becomes as D, a WORKING look, not approved: the coins of
+ * key 3 at their painted sizes, laid in an oval about the wreck, the near half before the wreck, fading with the
+ * key"): where the part names the loose coins of its bursting key as frames (`ring`: Saddles.coins.ring, cut by
+ * the part's painter) AND the book holds every one of them, the ring is laid of those, one of each, each at its
+ * own painted size with its own edge, on the same oval by the same law (the oval's size is still the one coin's
+ * width clear of the wreck, so the ring lies where the sheet showed it). The coins that lie up the screen of the
+ * wreck's feet are laid behind it; those that lie down the screen of them are laid BEFORE it, after the wreck's
+ * own pictures and under the spray (./painter.ts, BigBody.before), each half from the farthest to the nearest.
+ * A BOOK THAT HOLDS NOT EVERY ONE of the named coins (the game's pack until the sheets' builder packs them) lays
+ * the ring of the one coin, all behind the wreck, as before: no half ring is ever laid.
+ * PICKS, mine by RULE 24 where the plan is silent, the code's own and no number of the game: the count of the one
+ * coin's ring (a painted ring is as long as the part's list); the sway; the oval's size by the wreck's box; the
+ * near coins under the spray. STILL: no coin moves, so the ring is the same under Reduce Motion.
  * NOT LAID HERE: the card's "short spray" of the same key. It is the effects painter's (the lead's word of
  * Dec 10, 2026, 5:43 AM MT) and the big bodies' painter calls it over the wreck (./painter.ts, deathSprayOf).
  * A LOOK NOT YET SEEN BY BRANDON: working, and named so in the report.
- * To undo: the ring's line off layCoins; the last key then lays none.
+ * To undo the painted ring: `ring` off the part's list, or `before` off the body foxBody returns and `ring`
+ * undefined at layCoins. To undo the ring: its line off layCoins; the last key then lays none.
  */
 export const FOX_RING = { coins: 8, sway: 1 / 4 } as const;
-function layRing(part: PartName, coin: string, shadowFrame: string, frames: FrameBook, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
+/**
+ * The ring, one half of it: `near` false, what lies behind the wreck (the whole ring of the one coin; of a
+ * painted ring the coins up the screen of the feet); `near` true, what lies before it (of a painted ring alone).
+ */
+function layRing(part: PartName, coin: string, ring: readonly string[] | undefined, near: boolean, shadowFrame: string, frames: FrameBook, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
   const f = frames(`${part}/${coin}`), wreck = frames(`${part}/${pose.frame}`), shadow = frames(shadowFrame);
   if (!f || !wreck || !shadow || !(shadow.wL > 0) || !(alpha > 0)) return;
-  const edgeName = `${part}/edge-${coin}`, edge = frames(edgeName);
+  const painted = ring !== undefined && ring.length > 0 && ring.every((name) => Boolean(frames(`${part}/${name}`)));
+  if (near && !painted) return;
+  const names = painted ? ring : Array.from({ length: FOX_RING.coins }, () => coin);
   const w = wreck.wL * scale, cx = item.x + (1 / 2 - wreck.ax) * w * item.facing;
   const rx = w / 2 + f.wL * scale, ry = (rx * shadow.hL) / shadow.wL;
-  for (let k = 0; k < FOX_RING.coins; k++) {
-    const turn = (TURN * (k + 1 / 2)) / FOX_RING.coins, far = 1 + FOX_RING.sway * (((k * APART_SHARE) % 1) - 1 / 2);
-    const x = cx + rx * far * Math.cos(turn) * item.facing, y = item.y + ry * far * Math.sin(turn);
-    sink.picture(`${part}/${coin}`, x, y, f.wL * scale * item.facing, f.hL * scale, 0, WHITE, alpha, f.ax, f.ay);
+  const laid: { readonly name: string; readonly x: number; readonly y: number; readonly k: number }[] = [];
+  for (let k = 0; k < names.length; k++) {
+    const turn = (TURN * (k + 1 / 2)) / names.length, far = 1 + FOX_RING.sway * (((k * APART_SHARE) % 1) - 1 / 2);
+    const down = ry * far * Math.sin(turn);
+    // a painted ring: this half's coins alone, by the side of the feet each lies on
+    if (painted && down > 0 !== near) continue;
+    laid.push({ name: names[k] as string, x: cx + rx * far * Math.cos(turn) * item.facing, y: item.y + down, k });
+  }
+  // a painted ring is laid from the farthest to the nearest, so that a nearer coin lies over a farther one
+  if (painted) laid.sort((a, b) => a.y - b.y || a.k - b.k);
+  for (const { name, x, y } of laid) {
+    const c = frames(`${part}/${name}`);
+    if (!c) continue;
+    sink.picture(`${part}/${name}`, x, y, c.wL * scale * item.facing, c.hL * scale, 0, WHITE, alpha, c.ax, c.ay);
+    const edgeName = `${part}/edge-${name}`, edge = frames(edgeName);
     if (edge) sink.picture(edgeName, x, y, edge.wL * scale * item.facing, edge.hL * scale, 0, WHITE, alpha, edge.ax, edge.ay);
   }
 }
@@ -401,11 +438,24 @@ function layRing(part: PartName, coin: string, shadowFrame: string, frames: Fram
  * the big bodies' own painter wherever it paints him. A part that names no coin holds nothing.
  * The game's line of him (./index.ts) is not touched: it asks the big bodies' painter for his body, as before.
  */
-function coinsBehind(part: PartName, deathKeys: number): BigBody['behind'] {
+function coinsBehind(part: PartName, deathKeys: number, ring: readonly string[] | undefined): BigBody['behind'] {
   const coins = saddlesOf(part as SaddledPart).coins;
   if (coins === undefined) return undefined;
   const last = `death-${deathKeys}`;
-  return (frames, shadow) => (item, sink, pose, scale, alpha) => layCoins(part, coins, last, shadow, frames, item, sink, pose, scale, alpha);
+  return (frames, shadow) => (item, sink, pose, scale, alpha) => layCoins(part, coins, ring, last, shadow, frames, item, sink, pose, scale, alpha);
+}
+
+/**
+ * What his body holds before it (./painter.ts, BigBody.before): on the last key of his death the near coins of a
+ * painted ring (layRing above), and nothing at any other moment. A part that names no coin or no ring holds nothing.
+ */
+function ringBefore(part: PartName, deathKeys: number, ring: readonly string[] | undefined): BigBody['before'] {
+  const coins = saddlesOf(part as SaddledPart).coins;
+  if (coins === undefined || ring === undefined || ring.length < 1) return undefined;
+  const last = `death-${deathKeys}`;
+  return (frames, shadow) => (item, sink, pose, scale, alpha) => {
+    if (pose.clip === DEATH && pose.frame === last) layRing(part, coins.frame, ring, true, shadow, frames, item, sink, pose, scale, alpha);
+  };
 }
 
 /**
