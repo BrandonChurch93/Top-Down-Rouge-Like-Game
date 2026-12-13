@@ -32,6 +32,10 @@
 //      one key laid, the clip's tick, at the tick and between two;
 //  (5) on every asking of a ride with a hold, as (2): one item, the hold as the rules say it, the key and the
 //      clip's tick the hand-laid word names.
+//  (6) the veteran Houndmaster ONCE MORE, the knight's circle half the lash's whole reach wide (by the data's
+//      names, as ./veteran-act-scene.test.ts): there the free ride plays the lash as a tell, a strike, a SECOND
+//      tell, a second strike and the recovery (game-plan/ENEMIES-elites.md l.92), so a hold is laid in each
+//      state of the act his card adds too, and (1) to (5) are held of that ride.
 // With (5), what ./held-loop.test.ts holds of the hand-laid word (the pose stands through the hold; thawed he
 // goes on from where he stood) is held of the scene's own item.
 // WHAT IT DOES NOT HOLD: a hold laid in his arrival (the item's `since` stands while he is held: elite.ts, "he
@@ -69,6 +73,18 @@ const WALK = 'walk';
 /** The level of his land the search for his ride begins at (real-loop.ts, rideTo, `from`), as ./held-loop.test.ts: a place in a list, no measure of the game. */
 const FROM_LEVEL = 1;
 const RIDES = [{ what: 'plain', veteran: false, from: FROM_LEVEL }, { what: 'a veteran', veteran: true, from: VETERAN_FROM }] as const;
+/** The Houndmaster's card whose veteran's act asks the knight near (game-plan/ENEMIES-elites.md l.92), and its states as a veteran plays them there. */
+const LASH = 'Chain-Collar Lash, Houndmaster';
+const LASH_OF_A_VETERAN: readonly string[] = ['tell', 'strike', 'tell', 'strike', 'recover'];
+/**
+ * The rides: each elite plain and a veteran on the circle as wide as the longest reach of his cards, and the veteran
+ * Houndmaster ONCE MORE on a circle half the lash's whole reach wide (`near`), where he plays the act his card adds
+ * (./veteran-act-scene.test.ts): on the wide circle he does not, and a hold in that act was ridden nowhere.
+ */
+const CASES = [
+  ...ELITES.flatMap((e) => RIDES.map((r) => ({ ...e, ...r, near: false }))),
+  { ...ELITES.find((e) => e.name === 'Houndmaster')!, what: 'a veteran, the knight near', veteran: true, from: VETERAN_FROM, near: true },
+];
 /** The item's kind of a body of the rules (src/contracts/world.ts, WorldKind). */
 const ENEMY = 'enemy';
 /** The frames of his part the line lays beside his key: the edge, the rim, a stored shape of a hit. */
@@ -88,11 +104,11 @@ afterEach(() => { for (const [look, form] of registered.splice(0)) unregister(EN
 interface Row { readonly now: number; readonly st: string; readonly held: boolean; readonly says: string; readonly scene: readonly string[]; readonly hand: readonly string[] }
 
 describe('a named elite on the real loop as the scene lists him: the scene\'s own item, free and held, painted by the game\'s own line', () => {
-  for (const { name, body } of ELITES) for (const { what, veteran, from } of RIDES) {
+  for (const { name, body, what, veteran, from, near } of CASES) {
     it(`${name}, ${what}: the scene lists one item of him, it says the hold the rules lay, and the line lays the key the hand-laid word names`, { timeout: REAL_LOOP_MS }, () => {
       const { clips, part, id: look } = body();
       const cards = cardsOfElite((s) => probe.ctx.ticks(s), probe.data.stepHz, name, veteran);
-      const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
+      const far = near ? half(eliteNumber(LASH, 'rangeFrom_L') + eliteNumber(LASH, 'range_L')) : Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
       /**
        * His ride from its first tick, the scene's model ticked with it. `holdAt`: the tick of the ride (from 0) a
        * hold of `hold` ticks is laid on, and the ride goes `most` ticks; null for the free ride, which goes until
@@ -151,6 +167,7 @@ describe('a named elite on the real loop as the scene lists him: the scene\'s ow
         .map((r, k, all) => ({ ...r, ticks: (all[k + 1]?.from ?? free.length) - r.from })).filter((r) => r.st !== WALK);
       expect([[...new Set(runs.map((r) => r.st))].sort(), free.some((r) => r.held)], `${level}: the states the free ride meets (${free.length} ticks), and whether a thing holds him on it`)
         .toEqual([cards.flatMap((c) => CARD_STATES.map((s) => `${c.heading} | ${s}`)).sort(), false]);
+      if (near) expect(runs.filter((r) => r.st.startsWith(`${LASH} | `)).map((r) => r.st.slice(`${LASH} | `.length)), `${level}: the states of the lash on the free ride, the knight near`).toEqual(LASH_OF_A_VETERAN);
       expect(free.map((r) => r.scene), `${level}: the free ride, the scene's item against the hand-laid word`).toEqual(free.map((r) => r.hand));
       for (const run of runs) for (const at of [run.from, run.from + Math.floor(half(run.ticks))]) {
         // the hold: as long as the tell of the card under way (as tests/sim/enemies/elites/act.test.ts)

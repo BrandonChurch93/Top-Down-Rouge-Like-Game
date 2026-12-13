@@ -43,6 +43,10 @@
 //  (5) thawed, he goes on from where he stood: to the end of the state the Freeze was laid in, the ride with
 //      the frozen ticks folded to the one it was laid on shows, state for state and tick for tick, what the
 //      free ride shows.
+//  (6) the veteran Houndmaster ONCE MORE, the knight's circle half the lash's whole reach wide (by the data's
+//      names, as ./veteran-act-scene.test.ts): there the free ride plays the lash as a tell, a strike, a SECOND
+//      tell, a second strike and the recovery (game-plan/ENEMIES-elites.md l.92), so a Freeze is laid in each
+//      state of the act his card adds too, and (1) to (5) are held of that ride.
 // WHAT IT DOES NOT HOLD: the Freeze's length (the weapons': it is read from the body); a Freeze laid by a
 // weapon's own hit, its Chill before it, its immunity after it and the events told of it; a Freeze in his
 // arrival; the thaw's item and its look; the ice's look, its size on a pack's frames and the telling of a
@@ -82,6 +86,18 @@ const WALK = 'walk';
 /** The level of his land the search for his ride begins at (real-loop.ts, rideTo, `from`), as ./held-loop.test.ts: a place in a list, no measure of the game. */
 const FROM_LEVEL = 1;
 const RIDES = [{ what: 'plain', veteran: false, from: FROM_LEVEL }, { what: 'a veteran', veteran: true, from: VETERAN_FROM }] as const;
+/** The Houndmaster's card whose veteran's act asks the knight near (game-plan/ENEMIES-elites.md l.92), and its states as a veteran plays them there. */
+const LASH = 'Chain-Collar Lash, Houndmaster';
+const LASH_OF_A_VETERAN: readonly string[] = ['tell', 'strike', 'tell', 'strike', 'recover'];
+/**
+ * The rides: each elite plain and a veteran on the circle as wide as the longest reach of his cards, and the veteran
+ * Houndmaster ONCE MORE on a circle half the lash's whole reach wide (`near`), where he plays the act his card adds
+ * (./veteran-act-scene.test.ts): on the wide circle he does not, and a Freeze in that act was ridden nowhere.
+ */
+const CASES = [
+  ...ELITES.flatMap((e) => RIDES.map((r) => ({ ...e, ...r, near: false }))),
+  { ...ELITES.find((e) => e.name === 'Houndmaster')!, what: 'a veteran, the knight near', veteran: true, from: VETERAN_FROM, near: true },
+];
 /** The kinds of the items of a body and of its marks (src/contracts/world.ts, WorldKind). */
 const ENEMY = 'enemy', STATUS = 'status';
 /** The frames of his part the line lays beside his key: the edge, the rim, a stored shape of a hit. */
@@ -106,11 +122,11 @@ afterEach(() => { for (const [kind, look, form] of registered.splice(0)) unregis
 interface Row { readonly now: number; readonly stun: number; readonly st: string; readonly says: string; readonly scene: readonly string[]; readonly pose: string; readonly ice: readonly string[]; readonly sides: string }
 
 describe('the weapons\' own Freeze on a named elite on the real loop, as the scene lists it: his item, the ice after him, the box his line tells it, the thaw', () => {
-  for (const { name, body } of ELITES) for (const { what, veteran, from } of RIDES) {
+  for (const { name, body, what, veteran, from, near } of CASES) {
     it(`${name}, ${what}: frozen in every state of both cards he and his ice say the hold, he stands on one key in one box of ice, and thawed he goes on from there`, { timeout: REAL_LOOP_MS }, () => {
       const { clips, part, id: look } = body();
       const cards = cardsOfElite((s) => probe.ctx.ticks(s), probe.data.stepHz, name, veteran);
-      const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
+      const far = near ? half(eliteNumber(LASH, 'rangeFrom_L') + eliteNumber(LASH, 'range_L')) : Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
       /**
        * His ride from its first tick, the scene's model ticked with it. `freezeAt`: the tick of the ride (from 0)
        * the weapons' Freeze is laid on, and the ride goes `most` ticks; null for the free ride, which goes until
@@ -186,6 +202,7 @@ describe('the weapons\' own Freeze on a named elite on the real loop, as the sce
         .map((r, k, all) => ({ ...r, ticks: (all[k + 1]?.from ?? free.length) - r.from })).filter((r) => r.st !== WALK);
       expect([[...new Set(runs.map((r) => r.st))].sort(), free.some((r) => r.says !== '' || r.ice.some((i) => i !== ''))], `${level}: the states the free ride meets (${free.length} ticks), and whether a hold or an ice is said on it`)
         .toEqual([cards.flatMap((c) => CARD_STATES.map((s) => `${c.heading} | ${s}`)).sort(), false]);
+      if (near) expect(runs.filter((r) => r.st.startsWith(`${LASH} | `)).map((r) => r.st.slice(`${LASH} | `.length)), `${level}: the states of the lash on the free ride, the knight near`).toEqual(LASH_OF_A_VETERAN);
       // the longest a Freeze of the weapons stands on a body that resists none of it: the ride goes that far past the state's end
       const longest = probe.ctx.ticks(probe.data.number('status_freeze_s'));
       for (const run of runs) for (const at of [run.from, run.from + Math.floor(half(run.ticks))]) {
