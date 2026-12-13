@@ -541,11 +541,16 @@ export interface WorldItem {
    * cut on his right mirrors it, a whole round turns clockwise), told by the sector's middle beside the
    * knight's facing of the same tick; 1 on every other shape.
    * A shape that follows the knight lies between two ticks as he does. A shape gone from the rules' list
-   * is listed on, where it last was, for a short time of the scene's (kinds.ts, SHAPE_KEPT_S; but one sort
-   * (kit/REQUESTS.md R91): a mutation line's circle whose first tick is its last is listed on the very
-   * ticks a burst born on its tick is, ticksOf(LIFE_S.burst)), with `endAt` the last tick it was in the
-   * list, `keptUntil` (below) the last tick the scene lists it and `t` 1: a painter fades it by `sink.now`
-   * less `endAt`. `endAt` is absent while it is in the list. `liveAt` is absent.
+   * is listed on, where it last was, for a short time of the scene's (kinds.ts, SHAPE_KEPT_S; but two sorts
+   * have a time of their own. One (kit/REQUESTS.md R91): a mutation line's circle whose first tick is its
+   * last is listed on the very ticks a burst born on its tick is, ticksOf(LIFE_S.burst). The other (row
+   * O2866 of work/OWED.md; held by tests/scenes/level/stone-spent-kept.test.ts): a circle whose `look` is
+   * the weapon `rune_stones`' own (kinds.ts, isSpentStone: that `look` and `shape` 'circle'; an evolved
+   * stone's look is none of it, nor a lane of that look: both keep the short time), gone from the list at
+   * a hit or on its told last tick, is listed on the ticks of the sound the data lays on that weapon's
+   * beat `end` (kinds.ts, stoneSpentTicks: ticksOf of that cue's length)), with `endAt` the last tick it
+   * was in the list, `keptUntil` (below) the last tick the scene lists it and `t` 1: a painter fades it by
+   * `sink.now` less `endAt`. `endAt` is absent while it is in the list. `liveAt` is absent.
    * TWO SHAPES OF THE SCENE'S OWN, EACH FROM A BEAT OF THE RULES (row O2500 of work/OWED.md; the lead's ruling
    * of Dec 9, 2026, 9:20 PM MT, one row for both). The rules send the beat (weaponFired of
    * src/sim/contract/events.ts) and lay no shape for it; the scene lists an item of the kind shape that is
