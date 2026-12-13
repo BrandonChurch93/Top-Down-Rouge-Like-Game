@@ -1,5 +1,67 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 211: NO MOVER BY ITSELF (ONE NEW TEST FILE, NO LINE OF THE RULES; THE HEAD STAYS A MOVER BY THE ROWS UNDER IT). ROW O3542, FIRST PART (THE LEAD'S kp126 (2)): TWO DISKS OF THE BELLSIDE SINKHOLE CANNOT STAND AT ONCE AS THE DATA STANDS, BY 0.62 s
+
+WRITTEN 1:22 AM MT, Dec 13, 2026 (clock read 1:22:04 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
+f7f6a4488e8219d6da445225053497f985f61bff (J 210, at origin). NOT over 48c727d8190b75617725200e34f229c76987478a.
+
+### The ask (the lead's kp126 (2), 12:59 AM, a finding of floor reader 6)
+
+src/sim/boss/breaker-la3.ts keeps ONE id of ONE disk. "if a second Smash can lay a disk while the first still
+stands (colossus.sinkhole.life_s 4.0 s), the earlier one is out of the clearing ... at the death and stays in the
+rules until its own end, against ENEMIES-bosses.md l.161. Whether two can stand at once is UNKNOWN. ... first a
+test that asks it ...; if it cannot happen, the test says so and the row closes".
+
+### The answer: IT CANNOT, AS THE DATA STANDS. No cure is made.
+
+NEW, mine: tests/sim/boss/sinkhole-two-disks.test.ts (212 lines, 38 clauses, the boss's fixture). The plain
+Colossus and the stronger one, a knight laid by the test's hand on every tick where the next Smash comes soonest:
+beside the Colossus inside the Smash's range and off the disk, or first in the middle of the disk for a part of
+its life (each eighth, none to the whole: the attacks told meanwhile rest in their places, ENEMIES-bosses.md
+l.145); each with and without a Rise again on the tick a disk is laid (l.196: the one way from a Smash to the
+next that does not cross the loop's opening). 36 rides, three disks each.
+
+MEASURED on f7f6a4488e8219d6da445225053497f985f61bff's tree with the file laid (two-3, alone, exit 0, 38 of 38):
+- on no tick of any ride do two disks stand (the most after any tick: 1, in all 36);
+- THE LEAST TIME FROM ONE DISK TO THE NEXT: 4.62 s (277 ticks), in 9 of the 72 gaps, every one with a Rise
+  again and the knight in the disk for a part of its life. The disk stands 4.00 s. The next least 6.47 s; with
+  no Rise again the least is 11.42 s.
+- READ in the frame, the way of those 4.62 s: the Rise again's rest (revive_boss_rest_s 2.0 s), the land's rest
+  in the Charge's place (0.729 s), the loop's own rest (0.729 s), the Smash's tell (1.0 s) and its strike.
+- the death on the tick the second disk is laid, in each of the 36 rides: on the death step and on the step
+  after it the field holds no barrier.
+
+SO THE MARGIN IS 0.62 s AND RESTS ON THE DATA. NAMED TO THE LEAD: a change of the data that closes it (the
+disk's life up by 0.62 s, the Rise again's rest or the land's rest down) lets two disks stand, and then the
+frame's one id is one too few. The file turns red on such a change. Shown by the first control below: with the
+disk's life doubled, two disks stood at once in 15 of the 36 rides.
+
+### TWO CONTROLS (the clauses were green on their first whole ride), one line of breaker-la3.ts turned and laid back (md5 6d1df98a22e03145b99881c773523cf9 read back each time), in no commit, EACH RED AS LOOKED FOR
+
+- control-d1 (the disk's life twice the data's): exit 1, 38 failed of 38. The 36 rides red at "its life"; the two
+  of the death red at "the second disk stands: expected 2 to be 1".
+- control-d2 (`over` lowers nothing): exit 1, 2 failed (the two of the death, "on the death step"), 36 passed.
+- NOT SHOWN RED BY ITSELF: the line of the step AFTER the death step. It stands behind the death step's own line
+  in the same clause, and nothing in the frame lays a barrier after the death that the death step does not show.
+
+### Other rides, each alone, niced, --fsModuleCache=false
+
+- two-1 (the file's first form, two ways of riding): exit 1, 6 failed of 10: the test's own knight was not
+  right (he stepped out of the ring; standing still he drew one Smash in the level's whole length). No fault of
+  the rules. two-2 (the second form, quarters): exit 0, 22 of 22. two-3 is the file as committed.
+- the type check alone: 0. `node tools/skips.mjs --check` alone: PASS. Lowest free disk 2,271 MB.
+
+### NOT RUN, NOT ASKED, NOT MINE
+
+- NOT RUN: every other file (tests/sim/boss/breaker-la3.test.ts among them: no line of the rules is changed);
+  the whole list; bots; browser; stills.
+- NOT ASKED by the file: every other way of riding; the real field (the fixture's is the stub's); the real loop.
+- THE SECOND PART of the row (the three barriers' own tests asked the step after the death, one clause each):
+  the cards builder has my YES BY PATH (1:12 AM, on the keeper's ask of 1:11 AM) for ONE new file of his,
+  tests/sim/boss/barriers-step-after-death.test.ts, tests alone; a red he finds is mine to cure. Not at my hand.
+- PICKS: 0 new. Files of another hand touched: NONE.
+
+
 ## J 210: A MOVER BY THE RULE (A RULE UNDER src/sim THAT EVERY CALL OF A HELPER WALKS; WHETHER A STORED RIDE MOVES IS NOT MEASURED). ROW O2594, THE CURE OF J 209's RED: THE FRAME ASKS l.108's CLEARANCE OF THE PLACE THE HELPER IS BORN AT
 
 WRITTEN 1:11 AM MT, Dec 13, 2026 (clock read 1:10:59 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over

@@ -1,0 +1,212 @@
+// TWO DISKS OF THE BELLSIDE SINKHOLE AT ONCE (the lead's kp126 (2) of Dec 13, 2026, 12:59 AM MT, a finding of
+// floor reader 6; the keeper's row O3542).
+//
+// The plan: game-plan/ENEMIES-bosses.md l.161, "When a boss dies, everything it made is cleared at once", and
+// the lead's kp125 (4): from the death step the rules hold no barrier of the boss's making.
+// game-plan/boss-cards/LA3-blighted-mire.md l.33: the disk "remains fixed for `colossus.sinkhole.life_s`".
+//
+// THE ASK. src/sim/boss/breaker-la3.ts keeps ONE id of ONE disk (sinkholeOwn(fight).solid, written by `struck`
+// and lowered by `over`). If a second Overhead Smash could lay a disk while the first still stood, the second
+// id would stand in the first's place and the first disk would be out of the death's clearing and stay in the
+// rules until its own end. The lead: "first a test that asks it (two Smashes inside the life of the first,
+// then the death, the list asked on the step AFTER the death step); if it cannot happen, the test says so and
+// the row closes".
+//
+// WHAT THIS FILE ASKS, on the boss's fixture (the frame's own loop, the stub field's own barriers), of the
+// plain Colossus and of the stronger one, with a knight the test's hand lays on every tick where the next
+// Smash comes soonest:
+//  - beside the Colossus, inside the Smash's range (the loop's second place is the Smash only there,
+//    ENEMIES-bosses.md l.253), in the ring and off the disk, so that the loop plays whole;
+//  - or first in the middle of the disk for a part of its life (each eighth of it, from none to the whole),
+//    so that the attacks told meanwhile find no way out and the land's rest stands in their places
+//    (ENEMIES-bosses.md l.145), and then beside the Colossus as above;
+//  - each of these with a Rise again on the tick a disk is laid (ENEMIES-bosses.md l.196: the boss rests for
+//    revive_boss_rest_s "and then starts its loop again from the first attack": the one way from a Smash to
+//    the next that does not cross the loop's opening).
+// He is laid, not ridden: no knight keeps pace with a Charge. It is the nearest any knight can stand.
+// HELD: on no tick of any of these rides do two disks stand; each disk is laid after the one before it has
+// ended; each ride lays two disks at least, so each asked. And on the tick the second disk of each such ride
+// is laid the Colossus dies: on the death step and on the step after it the field holds no barrier at all.
+// READ and printed (`READING ...`), held only as said above: the time from one disk to the next. AS FIRST
+// MEASURED (Dec 13, 2026): the least is 4.62 s against the disk's 4.00 s, with a Rise again on the tick the
+// disk is laid and the knight in it for a part of its life: the Rise again's rest, the land's rest in the
+// Charge's place, the loop's own rest, then the Smash's tell and strike. So two disks cannot stand at once AS
+// THE DATA STANDS, by 0.62 s. A change of the data that closes that (a longer life of the disk, a shorter
+// rest) turns this file red, and then the frame's one id is one too few: src/sim/boss/breaker-la3.ts, `over`.
+//
+// NOT ASKED: every other way of riding (a knight has more than these); the real field (the fixture's is the
+// stub's, held beside the real one by tests/sim/integration/stub-beside-real.test.ts); the real loop.
+// Every number of the game is read by name; the sizes of the rides are the test's.
+import { describe, expect, it, vi } from 'vitest';
+import { levels } from '../../../src/data/index';
+import { boss } from '../../../src/sim/boss/index';
+import { bellsideSinkhole, sinkholeOwn } from '../../../src/sim/boss/breaker-la3';
+import { solidGap } from '../../../src/sim/contract/index';
+import type { Barrier, BarrierWhat, LevelId, Vec } from '../../../src/sim/contract/index';
+import { bossBody, bossFixture, enter, hit, own, rideTo, tick } from './helpers';
+import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in the machine's milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT:
+ * a named number of the test's own). The tests play the boss's fixture, not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 240_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
+
+const LAND = bellsideSinkhole().land;
+/** The sinkhole's word of the contract's closed list (types.ts, BARRIER_WHATS). */
+const DISK: BarrierWhat = 'disk';
+/** How many disks a ride lays before it ends: a size of the test, the least that makes two pairs of neighbours. */
+const DISKS_A_RIDE = 3;
+/** The death's ride ends on its second disk: a size of the test. */
+const SECOND = 2;
+
+type Form = 'plain' | 'stronger';
+const FORMS: readonly Form[] = ['plain', 'stronger'];
+/** The parts of a disk's life the knight stands in it, in eighths of it: sizes of the test. */
+const PARTS = 8;
+const STAYS: readonly number[] = Array.from({ length: PARTS + 1 }, (_, i) => i);
+const RISES: readonly boolean[] = [false, true];
+/** The bearings round the Colossus the knight is tried at: a size of the test. */
+const BEARINGS = 8;
+
+/** The Bell-Diver Colossus in its ring: the first such fight of the land. */
+function colossus(form: Form): BossFixture {
+  for (const lv of levels.find((l) => l.number === LAND)!.levels) {
+    const fight = lv.fights.findIndex((x) => x.role === 'Breaker' && (x.strongerForm === true) === (form === 'stronger'));
+    if (fight < 0) continue;
+    const level: LevelId = `LA${LAND}.${lv.level}`;
+    const f = bossFixture({ level });
+    enter(f, fight);
+    expect(own(f).kind).toBe('breaker');
+    return f;
+  }
+  throw new Error(`land ${LAND} has no ${form} Breaker`);
+}
+
+function barriers(f: BossFixture): Barrier[] {
+  return f.state.field.barriers ?? [];
+}
+
+function disks(f: BossFixture): Barrier[] {
+  return barriers(f).filter((b) => b.what === DISK);
+}
+
+/** The ticks a disk stands, by the data. */
+function life(f: BossFixture): number {
+  return f.ctx.ticks(f.data.number('colossus.sinkhole.life_s'));
+}
+
+/** The longest a ride of this file may run: the level's own length. */
+function limit(f: BossFixture): number {
+  return f.ctx.ticks(f.data.number('level_length_s'));
+}
+
+/**
+ * The knight laid beside the Colossus: inside the Smash's range of it, clear of its body, in the ring and under
+ * no barrier. He stays where he is while that holds; else the first of the bearings round the Colossus, from
+ * the one toward the ring's middle on, at which it holds.
+ */
+function beside(f: BossFixture): void {
+  const bodyR = f.data.number('rider_body_radius_L');
+  const ring = f.state.boss!.ring!;
+  const b = bossBody(f).pos;
+  const near = f.data.number('breaker.smash.range_L') - bodyR;
+  const clearOfBody = f.data.number('enemy_boss_hurt_radius_L') + bodyR;
+  const good = (p: Vec): boolean => {
+    const away = Math.hypot(p.x - b.x, p.y - b.y);
+    return away <= near && away >= clearOfBody && Math.hypot(p.x - ring.x, p.y - ring.y) < ring.r - bodyR
+      && !barriers(f).some((x) => solidGap(x.shape, p.x, p.y, bodyR) < 0);
+  };
+  if (good(f.state.rider.pos)) return;
+  const base = Math.atan2(ring.y - b.y, ring.x - b.x);
+  for (let i = 0; i < BEARINGS; i++) {
+    const angle = base + (i * 2 * Math.PI) / BEARINGS;
+    const p = { x: b.x + Math.cos(angle) * near, y: b.y + Math.sin(angle) * near };
+    if (good(p)) return rideTo(f, p);
+  }
+  // No such place this tick (the Colossus against the wall with its disk before it): he stays where he is.
+}
+
+interface Ride {
+  /** The tick each disk was first seen on, in order. */
+  laid: number[];
+  /** The tick each of them was to end on, as the field holds it. */
+  ends: number[];
+  /** The most disks seen after any one tick. */
+  most: number;
+  ticks: number;
+}
+
+/**
+ * One ride: the fight from the ring's lock until `count` disks were laid or the level's length is over. The
+ * knight stands in the middle of the last disk for `stay` parts of its life from its laying, and beside
+ * the Colossus on every other tick. With `rises`, a Rise again on the tick each disk but the last is laid.
+ */
+function ride(f: BossFixture, stay: number, rises: boolean, count: number): Ride {
+  const r: Ride = { laid: [], ends: [], most: 0, ticks: 0 };
+  const known = new Set<number>();
+  for (; r.ticks < limit(f) && r.laid.length < count; r.ticks++) {
+    const last = disks(f)[0];
+    const since = r.laid.length > 0 ? f.state.clock.tick - r.laid[r.laid.length - 1]! : 0;
+    if (last !== undefined && last.shape.kind === 'circle' && since * PARTS < stay * life(f)) rideTo(f, { x: last.shape.x, y: last.shape.y });
+    else beside(f);
+    tick(f);
+    const now = disks(f);
+    r.most = Math.max(r.most, now.length);
+    for (const d of now) {
+      if (known.has(d.id)) continue;
+      known.add(d.id);
+      r.laid.push(f.state.clock.tick);
+      r.ends.push(d.until);
+      // The frame keeps the id of the disk it laid last.
+      expect(sinkholeOwn(f.state.boss!).solid).toBe(d.id);
+      if (rises && r.laid.length < count) boss.rest!(f.state, f.ctx, f.data.number('revive_boss_rest_s'));
+    }
+  }
+  return r;
+}
+
+const seconds = (f: BossFixture, ticks: number): string => (ticks / f.ctx.ticks(1)).toFixed(2);
+
+describe('Bellside Sinkhole, ENEMIES-bosses.md l.161: can two disks stand at once? (the lead\'s kp126 (2))', () => {
+  for (const form of FORMS) {
+    for (const stay of STAYS) {
+      for (const rises of RISES) {
+        const name = `the ${form} Colossus, a knight in the disk for ${stay} of ${PARTS} parts of its life and beside the Colossus else${rises ? ', a Rise again on the tick each disk is laid' : ''}`;
+        it(`${name}: no two disks stand on any tick, and each is laid after the one before it has ended`, () => {
+          const f = colossus(form);
+          const r = ride(f, stay, rises, DISKS_A_RIDE);
+          const gaps = r.laid.slice(1).map((t, i) => t - r.laid[i]!);
+          console.log(`READING sinkhole, two disks: ${name}: ${r.laid.length} disks in ${r.ticks} ticks, laid on ticks ${r.laid.join(', ')}; `
+            + `from one to the next ${gaps.map((g) => `${seconds(f, g)} s`).join(', ') || 'none'}; a disk stands ${seconds(f, life(f))} s; most at once ${r.most}`);
+          // The ride asked: two disks at least were laid, each for the data's life.
+          expect(r.laid.length, 'the disks this ride laid').toBeGreaterThanOrEqual(SECOND);
+          r.laid.forEach((t, i) => expect(r.ends[i]! - t, `disk ${i + 1}: its life`).toBe(life(f)));
+          // CANNOT HAPPEN AS BUILT, on these rides: one disk at most on every tick ...
+          expect(r.most, 'the most disks after any one tick').toBe(1);
+          // ... and the next is laid after the end of the one before it, so the one id the frame keeps is enough.
+          gaps.forEach((g, i) => expect(g, `from disk ${i + 1} to disk ${i + SECOND}`).toBeGreaterThan(life(f)));
+        });
+      }
+    }
+  }
+
+  for (const form of FORMS) {
+    it(`the ${form} Colossus dies on the tick its second disk is laid, in each of those rides: on the death step and on the step after it the field holds no barrier`, () => {
+      for (const stay of STAYS) {
+        for (const rises of RISES) {
+          const what = `in the disk for ${stay} of ${PARTS} parts${rises ? ', a Rise again' : ''}`;
+          const f = colossus(form);
+          const r = ride(f, stay, rises, SECOND);
+          expect(r.laid.length, what).toBe(SECOND);
+          expect(disks(f).length, `${what}: the second disk stands`).toBe(1);
+          expect(hit(f, bossBody(f).hp * SECOND).killed, what).toBe(true);
+          expect(barriers(f), `${what}: on the death step`).toEqual([]);
+          tick(f);
+          expect(barriers(f), `${what}: on the step after the death step`).toEqual([]);
+        }
+      }
+    });
+  }
+});
