@@ -1309,6 +1309,51 @@ try {
       await w.context.close();
     }
   }
+  // STAND-IN CLOUDS OF THE DEATHSHEAD'S DUST, A FIRST SHEET'S STILLS, NOTHING OF IT IN THE GAME (dev.ts, withCloudStand, cloudStandHere; ../cloud.ts; the
+  // keeper's row O3531): --cloudstand 2400 --level 7.1 --cloudshots "alone=3.4,0,0.4;inside=0.3,0.2,0.4;marked=0.3,0.2,0.4@circle:0.3,0.2,0.5": at that tick
+  // of the page's ride, for each shot named, its clouds (each `dx,dy,t[,state[,angle[,still[,held]]]]`, a `-` for one left out, more than one joined by `+`; `dx`, `dy` in L off the rider)
+  // and after `@` a danger mark of the ride's own (dev.ts, markHere: kind:dx,dy,share). Two pictures a shot: THE GAME'S OWN PAINTER laid on the stand-ins,
+  // and its twin (the stand-ins painted by nothing, the mark standing in both). The bodies of the window are said with each shot.
+  if (typeof a.cloudstand === 'string') {
+    const save = (file, url) => { writeFileSync(`${OUT}/${file}`, Buffer.from(url.split(',')[1], 'base64')); return file; };
+    const tick = Number(a.cloudstand);
+    const shots = String(a.cloudshots ?? 'alone=3,0,0.4').split(';').filter(Boolean).map((s) => {
+      const [name, rest] = s.split('=');
+      const [list, mark] = String(rest).split('@');
+      const clouds = list.split('+').map((c) => { const p = c.split(','); return { dx: Number(p[0]), dy: Number(p[1]), t: Number(p[2]), ...(p[3] && p[3] !== '-' ? { state: p[3] } : {}), ...(p[4] && p[4] !== '-' ? { angle: Number(p[4]) } : {}), still: p[5] === 'still', held: p[6] === 'held' }; });
+      const m = mark ? mark.split(':') : null, at = m ? m[1].split(',').map(Number) : null;
+      return { name, clouds, mark: m ? { kind: m[0], dx: at[0], dy: at[1], share: at[2] } : null };
+    });
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [tick]);
+      if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); await w.context.close(); continue; }
+      const facts = [];
+      for (const s of shots) {
+        const shot = await w.page.evaluate(([clouds, mark]) => {
+          const d = window.effectsDev;
+          d.show(1); // the scene's camera of this tick, before a place is read through it
+          let marked = null, markFault = null;
+          if (mark) { try { marked = d.markHere(mark.kind, mark.dx, mark.dy, mark.share); } catch (e) { markFault = String(e && e.message ? e.message : e); } } else d.markShown(false);
+          const stood = d.cloudStandHere(clouds, true);
+          const counts = d.show(1);
+          const url = d.png(1);
+          d.cloudStandHere(clouds, false);
+          const twin = d.png(1);
+          d.cloudStandHere(null);
+          d.markShown(false);
+          return { stood, marked, markFault, url, twin, unpainted: counts.unpainted, knight: d.riderNow(), bodies: d.bodies(), marksSeen: d.marksSeen().map((m) => m.kind) };
+        }, [s.clouds, s.mark]);
+        if (shot.markFault) { failed = true; console.error(`effects still: ${name}: ${s.name}: ${shot.markFault}`); }
+        const file = save(`cloudstand-${name}-t${got.tick}-${s.name}-game.png`, shot.url), twin = save(`cloudstand-${name}-t${got.tick}-${s.name}-twin.png`, shot.twin);
+        facts.push({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick: got.tick, pxPerL: got.pxPerL, shot: s.name, asked: s, file, twin, stood: shot.stood, marked: shot.marked, markFault: shot.markFault, unpainted: shot.unpainted, knight: shot.knight, bodies: shot.bodies, marksSeen: shot.marksSeen });
+        console.log(`effects still: ${file}`);
+      }
+      writeFileSync(`${OUT}/cloudstand-${name}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, tick, by: 'the dev page: stand-in clouds shown to the scene in a copy of the state, each laid by the GAME\'s painter (src/world/effects/cloud.ts; dev.ts, cloudStandHere); a danger mark, where one is named, is a copy of a mark the ride\'s own enemies laid (dev.ts, markHere); nothing of the rules\' state is written', shots: facts }));
+      await w.context.close();
+    }
+  }
   // THE GREAT BARREL'S BURST, A DRAFT FOR A SHEET, NOTHING OF IT IN THE GAME (the lead, Dec 5, 2026, 2:40 PM MT; dev/great.ts; dev.ts,
   // kegsHere: `greats`, `bursts`). --great 450 makes the stills of that tick. Nothing of the rules' state is written.
   if (typeof a.great === 'string') {
