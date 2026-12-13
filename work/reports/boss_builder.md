@@ -1,5 +1,105 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 217: NO MOVER BY ITSELF (ONE TEST FILE AND THIS RECORD; NO LINE OF THE RULES). ROW O3557: THE LAST DISK OF A RIDE IS WATCHED TO ITS END, AND THE END ITSELF IS ASKED
+
+WRITTEN 2:23 AM MT, Dec 13, 2026 (clock read 2:23:33 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
+3bd0387ef2e781892182ebd9c94eb9f0320ff5a9 (J 216, at origin since 2:13:36 AM, read back). The head is a MOVER by
+J 214 and the rows under it. NOT over 48c727d8190b75617725200e34f229c76987478a.
+
+### The row (the keeper, 2:15 AM: O3557, "no test watches the Sinkhole's disk stand its whole life")
+
+His order, tests alone, a control red for each: (1) the last disk of a ride watched to its end; (2) the expect
+of J 216 shown red in the clauses with a Rise again; (3) the disk's end itself, gone on the tick its life is
+over. Behind it, of row O3554: the step after the death step shown red by itself.
+
+### Three things J 216 left, named by floor reader 9 (2:13:15 AM), set right here
+
+- (a), and (2) of the row. Control s2, ridden after the push of J 216 and in no record until now, under floor
+  reader 9's line of 1:51:03 AM and K1's of 12:35:03 AM. One line added to `rose` of src/sim/boss/breaker-la3.ts
+  (the Rise again lowers the standing disk). Ridden 2:14:23 to 2:14:26 AM on the tree of
+  3bd0387ef2e781892182ebd9c94eb9f0320ff5a9: 22 failed of 42. The 18 clauses of the first group WITH a Rise
+  again, each at "the ticks of a disk's life on which the field did not hold it"; and the four clauses of the
+  second group at "the rides in which two disks stood" (two of them "at the death"): "expected 0 to be greater
+  than 0". AS LOOKED FOR. File laid back, sum 8ad4533701a2abb61dfae476f77393be read back.
+- (b). The log of s1 attached to J 216 held the new expect's line once, repeats dropped, and did not say so. In
+  control-s1.log that line stands FOUR times, under 1, 8, 1 and 8 FAIL titles: 18 clauses.
+- (d). J2's third turn (my src/sim/boss/index.ts, `move`, `&&` to `||`), weighed by READING on my tree, nothing
+  ridden: STATED, NOT MEASURED. With a fight living on, the turn adds one saying of the fight before the one
+  that follows it; equal by result only if the sayers say each change once (NOT READ). With no fight before the
+  step the turn would hand the sayer a null unless that step never begins a fight (NOT READ). So no test of
+  mine tells the two apart, as he says, and I do not call them equal. A test for it is not in this head.
+
+### The test (tests/sim/boss/sinkhole-two-disks.test.ts, mine; 328 lines)
+
+- The ride of the 36 clauses of the first group now goes on, in the same way and with no further Rise again,
+  to the tick its last disk ends on. So the last disk is watched through its whole life like the others.
+- New, in the same 36 clauses: each tick FROM a disk's end on, on which the field still holds it, is written
+  down, and the clause asks that none is ("the ticks from a disk's end on on which the field still held it"),
+  softly. And, hard, that the ride went on to the end of its last disk.
+- The death clauses and the second group ride as before (they end at the laying of their second disk).
+- No number of the game is typed.
+
+### (3), the end itself: whose it is, and where it is held
+
+- The rider and field builder, 2:17:04 AM, by reading alone on his tree, STATED: the field takes every barrier
+  laid with an `until` off in its step 15, whatever its maker (his src/sim/field/index.ts, cleanUp; his
+  tests/sim/field/barriers.test.ts l.110 to l.131 and l.133, of a plain circle). Not held by a test of his: my
+  disk by name on the real loop. A clause of mine in my folder "needs no yes of mine".
+- ON THE FIXTURE (the stub's field): the new expect above.
+- ON THE REAL LOOP AND THE REAL FIELD it lay held already, READ: tests/sim/boss/barrier-id-real-field.test.ts
+  l.308 to l.341, the Rise again of land 3: the first tick on which the disk does not stand is its `until`
+  (l.340). Its teeth had not been shown; control e3 below shows them.
+
+### MEASURED on this commit's tree (each file alone, niced, --fsModuleCache=false, nothing beside it)
+
+- end-1 (begun 2:19:17 AM; 3.14 s by its own word): tests/sim/boss/sinkhole-two-disks.test.ts, 42 passed of
+  42, exit 0. Low disk 2,269 MB.
+- Type check alone (tsc-217, 2:21:55 to 2:22:19 AM): exit 0. `node tools/skips.mjs --check` (skips-217,
+  2:22:31 AM): PASS, exit 0.
+
+### CONTROLS (one line turned each, in no commit, each file laid back and its sum read back; under floor reader 9's line of 1:51:03 AM and K1's of 12:35:03 AM)
+
+- e1 (2:19:32 to 2:19:38 AM), aimed at (1). The turn of k3 and s1 in src/sim/boss/breaker-la3.ts: `recovering`
+  lowers the last disk from the tick after the strike. 38 failed of 42. All 36 clauses of the first group at
+  "the ticks of a disk's life on which the field did not hold it": the 18 WITH a Rise again name 'disk 3' first,
+  the ride's LAST disk (green under this turn in J 216), the 18 without name 'disk 1' first. And clause 2 of the
+  second group, both forms, as in k3. AS LOOKED FOR. Laid back, sum 8ad4533701a2abb61dfae476f77393be.
+- e2 (2:20:21 to 2:20:27 AM), aimed at the new expect. One sign of src/sim/contract/stubs.ts l.81 (the contract
+  builder's file, the stub field's cleanUp): the stub keeps a barrier on the tick of its `until`. 38 failed of
+  42. All 36 clauses of the first group at "the ticks from a disk's end on on which the field still held it"
+  (the first of them reads three ticks, 'disk 1, tick 785' and two more). And clause 2 of the second group, both forms, at "on the earlier disk's
+  last tick". AS LOOKED FOR. Laid back, sum efe3277e5d1ec494c38dff9b00f6830e.
+- e3 (2:20:45 to 2:20:57 AM), aimed at l.340 of tests/sim/boss/barrier-id-real-field.test.ts, that file alone.
+  One sign of src/sim/field/barriers.ts l.152 (the rider and field builder's file): the real field keeps a
+  barrier on the tick of its `until`. 1 failed of 13: the Rise again of land 3, at l.340, "expected 5086 to be
+  5085". AS LOOKED FOR. Laid back, sum 0185074d2b603bde15d4c414bb9c8b37.
+- e4 (2:21:41 to 2:21:47 AM), aimed at the tooth of row O3554 not shown by name. One line added to `move` of
+  src/sim/boss/index.ts: a fight whose stage is 'dead' has the field raise a barrier. 4 failed of 42: the two
+  death clauses of the first group and the two of the second, every red at "on the step after the death step";
+  NO red at "on the death step". AS LOOKED FOR: that expect is shown red BY ITSELF, the death step green. Laid
+  back, sum 749f35761bfb55bbb2b4bd24cd445465.
+
+### NOT SHOWN, by name
+
+- The hard expect "the ride went on to the end of its last disk": NOT SHOWN RED (no control aimed at it).
+- e2 and e3 turn the field's side, not mine: no line of my frame can keep a disk past its `until` (the frame
+  hands the field the `until` and takes nothing off at it).
+- Every other way of riding; the real loop for the first group (the fixture's field is the stub's).
+
+### For the record, a yes of mine to another seat (no hand of mine)
+
+J2, 2:15:43 AM, row O3560 (the Powder-Badger's `lost` and its `until`): he asked one word of showFight in my
+src/sim/boss/index.ts. I gave him my YES BY PATH at 2:17 AM for that line, and for one line of playingOf if he
+needs it, in a head of HIS (a head of mine over his would need a fetch and a join on my seat). I named him one
+thing his search had not found: the frame itself reads the act's `until` (playingOf to sayAct, the 'tell' beat
+of a card that lays no mark), so his pick must leave that beat's `until` the phase's end. Asked of him: the
+failing test first; nine files of mine that read the act's `until` ridden alone; MOVER or not named by him.
+
+### NOT RUN
+
+tests/sim/boss/breaker-la3.test.ts, bellside-sinkhole-can-do.test.ts and every file not named above; the whole
+list; no build; no stored ride replayed.
+
 ## J 216: NO MOVER BY ITSELF (ONE TEST FILE AND THIS RECORD; NO LINE OF THE RULES). THE GAP OF J 215: THE SINKHOLE'S DISK IS NOW WATCHED ON EVERY TICK OF ITS LIFE
 
 WRITTEN 2:11 AM MT, Dec 13, 2026 (clock read 2:11:26 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over

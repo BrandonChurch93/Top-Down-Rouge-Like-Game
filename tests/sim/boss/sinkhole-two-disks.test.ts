@@ -45,8 +45,14 @@
 //
 // A DISK STANDS ITS WHOLE LIFE (a gap found in a control of row O3554, Dec 13, 2026: with the last disk lowered
 // one tick after its laying this file stayed green, and tests/sim/boss/breaker-la3.test.ts asks the end at the
-// laying only). HELD in the first group: every disk but a ride's last is watched on every tick from its laying
-// to its end, and the field holds it on each. The end itself is the field's own (it takes the disk off).
+// laying only). HELD in the first group: every disk of a ride, its last too (the keeper's row O3557: the ride
+// goes on, with no further Rise again, to the end of its last disk), is watched on every tick from its laying,
+// and the field holds it on each tick before its end and on none from its end on. The end itself is the
+// field's own (it takes the disk off in its step 15, whatever its maker: src/sim/field/barriers.ts; held of a
+// plain circle by tests/sim/field/barriers.test.ts, the rider and field builder's word of Dec 13, 2026,
+// 2:17 AM MT); here it is asked of the Sinkhole's own disk on the fixture's field, and on the real loop and
+// the real field by tests/sim/boss/barrier-id-real-field.test.ts (the Rise again of land 3: "leaves at its
+// own time").
 //
 // EACH BY ITSELF (the keeper's row O3554: the expects that had not been shown red). Where a clause asks two
 // things one after the other, each is asked whether or not the one before it held (`expect.soft`), so that a
@@ -159,19 +165,26 @@ interface Ride {
   most: number;
   /** Each tick before a laid disk's end on which the field did not hold it: "disk n, tick t". */
   gone: string[];
+  /** Each tick from a laid disk's end on on which the field still held it: "disk n, tick t". */
+  late: string[];
+  /** The ticks until the last disk was laid. */
   ticks: number;
+  /** The tick the ride ended on. */
+  end: number;
 }
 
 /**
  * One ride: the fight from the ring's lock until `count` disks were laid or the level's length is over. The
  * knight stands in the middle of the last disk for `stay` parts of its life from its laying, and beside
  * the Colossus on every other tick. With `rises`, a Rise again on the tick each disk but the last is laid.
+ * With `toEnd`, the ride then goes on in the same way to the tick the last of them ends on; a disk laid
+ * meanwhile is counted in `most` and no further.
  */
-function ride(f: BossFixture, stay: number, rises: boolean, count: number): Ride {
-  const r: Ride = { laid: [], ends: [], most: 0, gone: [], ticks: 0 };
+function ride(f: BossFixture, stay: number, rises: boolean, count: number, toEnd = false): Ride {
+  const r: Ride = { laid: [], ends: [], most: 0, gone: [], late: [], ticks: 0, end: 0 };
   const known = new Set<number>();
   const ids: number[] = [];
-  for (; r.ticks < limit(f) && r.laid.length < count; r.ticks++) {
+  const step = (): void => {
     const last = disks(f)[0];
     const since = r.laid.length > 0 ? f.state.clock.tick - r.laid[r.laid.length - 1]! : 0;
     if (last !== undefined && last.shape.kind === 'circle' && since * PARTS < stay * life(f)) rideTo(f, { x: last.shape.x, y: last.shape.y });
@@ -182,6 +195,7 @@ function ride(f: BossFixture, stay: number, rises: boolean, count: number): Ride
     for (const d of now) {
       if (known.has(d.id)) continue;
       known.add(d.id);
+      if (r.laid.length >= count) continue;
       ids.push(d.id);
       r.laid.push(f.state.clock.tick);
       r.ends.push(d.until);
@@ -189,11 +203,17 @@ function ride(f: BossFixture, stay: number, rises: boolean, count: number): Ride
       expect(sinkholeOwn(f.state.boss!).solid).toBe(d.id);
       if (rises && r.laid.length < count) boss.rest!(f.state, f.ctx, f.data.number('revive_boss_rest_s'));
     }
-    // Every disk laid so far is watched: before its end the field holds it.
+    // Every disk laid so far is watched: before its end the field holds it, and from its end on it does not.
     ids.forEach((id, i) => {
-      if (f.state.clock.tick < r.ends[i]! && !now.some((d) => d.id === id)) r.gone.push(`disk ${i + 1}, tick ${f.state.clock.tick}`);
+      const held = now.some((d) => d.id === id);
+      if (f.state.clock.tick < r.ends[i]! && !held) r.gone.push(`disk ${i + 1}, tick ${f.state.clock.tick}`);
+      if (f.state.clock.tick >= r.ends[i]! && held) r.late.push(`disk ${i + 1}, tick ${f.state.clock.tick}`);
     });
-  }
+  };
+  for (; r.ticks < limit(f) && r.laid.length < count; r.ticks++) step();
+  // To the last disk's end: its `until` is a tick of the clock, so this ends.
+  while (toEnd && r.laid.length === count && f.state.clock.tick < r.ends[count - 1]!) step();
+  r.end = f.state.clock.tick;
   return r;
 }
 
@@ -219,9 +239,9 @@ describe('Bellside Sinkhole, ENEMIES-bosses.md l.161: can two disks stand at onc
     for (const stay of STAYS) {
       for (const rises of RISES) {
         const name = `the ${form} Colossus, a knight in the disk for ${stay} of ${PARTS} parts of its life and beside the Colossus else${rises ? ', a Rise again on the tick each disk is laid' : ''}`;
-        it(`${name}: no two disks stand on any tick, each is laid after the one before it has ended, and each stands on every tick of its life`, () => {
+        it(`${name}: no two disks stand on any tick, each is laid after the one before it has ended, and each stands on every tick of its life and on none after it`, () => {
           const f = colossus(form);
-          const r = ride(f, stay, rises, DISKS_A_RIDE);
+          const r = ride(f, stay, rises, DISKS_A_RIDE, true);
           const gaps = r.laid.slice(1).map((t, i) => t - r.laid[i]!);
           console.log(`READING sinkhole, two disks: ${name}: ${r.laid.length} disks in ${r.ticks} ticks, laid on ticks ${r.laid.join(', ')}; `
             + `from one to the next ${gaps.map((g) => `${seconds(f, g)} s`).join(', ') || 'none'}; a disk stands ${seconds(f, life(f))} s; most at once ${r.most}`);
@@ -232,9 +252,12 @@ describe('Bellside Sinkhole, ENEMIES-bosses.md l.161: can two disks stand at onc
           expect.soft(r.most, 'the most disks after any one tick').toBe(1);
           // ... and the next is laid after the end of the one before it, so no earlier disk stands as the next is laid.
           gaps.forEach((g, i) => expect.soft(g, `from disk ${i + 1} to disk ${i + SECOND}`).toBeGreaterThan(life(f)));
-          // LA3-blighted-mire.md l.33, "remains fixed for `colossus.sinkhole.life_s`": every disk but the ride's
-          // last (the ride ends as that one is laid) is watched from its laying to its end and stands throughout.
+          // LA3-blighted-mire.md l.33, "remains fixed for `colossus.sinkhole.life_s`": every disk, the ride's
+          // last too, is watched from its laying to its end and stands throughout ...
+          expect(r.end, 'the ride went on to the end of its last disk').toBe(r.ends[r.ends.length - 1]);
           expect.soft(r.gone, 'the ticks of a disk\'s life on which the field did not hold it').toEqual([]);
+          // ... and for that long alone: on the tick its life is over, and on every tick after it, it is gone.
+          expect.soft(r.late, 'the ticks from a disk\'s end on on which the field still held it').toEqual([]);
         });
       }
     }
