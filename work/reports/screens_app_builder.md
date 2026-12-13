@@ -1,3 +1,69 @@
+## Dec 13, 2026, 1:21 AM MT. THE LAID CARD KEEPS WHAT IT SAYS OVER ITS FRAME'S FOOT BAND; THE WELL GIVES (the first still's fault; the lead's sa150)
+
+Branch agent/screens-small-bars, over 04196715907f04a7c73f473097f1b714123a9f26. src/data/MANIFEST.json and the
+stored rides: NOT MOVED. Three commits: the failing clause (7993fe0022d3ab2f4e7eeab5dad558d4450f9dd1), the cure
+with the 24 files laid anew (fef2cecbc433b6914a125edb342bff5b1c5a7eb3), this record.
+NOT RUN on this head: the quick list, the whole test, the build, the hostcheck, any page check. NO STILL OF THE
+CURED FILES IS MADE YET (asked of K1 through floor reader 5; it comes to the lead as files, sa150 (7)).
+
+### THE FIRST STILLS (made 1:06 to 1:09 AM MT from 04196715, on K1's word, in no commit) AND WHAT THEY SHOWED
+
+Four stills of the standard hand on the phone held on its side, 2556 x 1179 each (852 x 393 at 3): Text 100,
+125, 150, and Text 150 with the middle marked. Each run exit 0, page faults 0, pictures not loaded 0; free disk
+4,172 to 4,163 MB, the memory disk 0 MB, no browser left. The tree is narrowed: approved pictures NOT CHECKED.
+Sent to the lead in sa149 with a fifth file, the third card at the three sizes in true pixels.
+THE FAULT, mine: a statement of TWO lines (the Whetstone) ran under the foot of the card's frame at all three
+Text sizes; at Text 100 its second line was cut half through. The script kept its 2 pt step at the card's foot
+where the frame's band lies (7.2 pt by the kit's register at the card's corner), and the test asked the boxes
+inside the card's box, not inside the frame's band.
+The lead (sa150) saw it on two of the five and ruled the cure.
+
+### WHAT A PLAYER SEES
+
+NOTHING NEW ON THE PAGE: it still draws the carried files; the join is next. In the laid files: the last line
+of a card's statement ends over the frame's foot band at every Text size. At Text 150 the picture of a card of
+a hand of three stands a little smaller (62.2 pt where 66 pt stood) so that the air above and under the cards
+stays; letters, tools, partners' icons keep their size.
+
+### THE RULING AND THE PICKS
+
+THE LEAD'S sa150 (2) to (4), a working PICK of the lead's, marked at its line in src/ui/lay-hand.mjs (THE WELL
+GIVES, THE GAPS HOLD) and undone by one figure, src/ui/lay-hand.inputs.json `well.min_pt` (56): "THE CARD GETS
+SHORTER BY ITS PICTURE WELL ALONE ... The letters keep their Text size, no floor is touched, the icon is drawn
+to the well, the partner icons keep their size"; "NOT FITTING is said only where the well would have to go
+under 56 pt".
+MINE, two readings inside the cure, each said at its line: (1) the foot is measured to the INK of the last
+line (the face's rise and fall in the middle of the line's height, the deepest tail; face-ink.json), not to the
+text's box, as 038 rule 3 (b) measures the hint; (2) one grain (a tenth of a point) more, because the card's
+height and the line's place are each laid to the grain.
+MY FIGURE OF sa149 WAS WRONG AND IS CORRECTED HERE: I wrote the band 6.6 pt (read off the still) and the cards
+184.2 pt at Text 150. The kit's register tells 7.2 pt at the card's corner; by the ink the cards say 183.6 pt
+with the well whole. So the well gives 3.8 pt (66 to 62.2), not the "about 9 pt" the ruling reckoned from my
+figure.
+
+### MEASURED
+
+- node src/ui/lay-hand.mjs --check: 24 files, 0 not as laid, 0 laid by no script.
+- node src/ui/lay-hand.mjs --fit: 24 fit, none NOT FITTING. Text 100: cards 169.4 high, gaps 18.6, the tags' top
+  121 (guard 121), as before. Text 125: cards 171.7 (171 before), gaps 13 (13.3). Text 150, the seven moments
+  with three cards: THE WELL STANDS SMALLER, 62.2 of 66, cards 179.8 (179.6), gaps 4.4 (4.5), the tags' top 121.
+  The fallback hand (one card, no rank) keeps the whole well at every size.
+- tests/ui/lay-hand.test.ts alone (vitest, --fsModuleCache=false, niced, nothing beside): with the new clause
+  before the cure exit 1, 1 failed of 12 (first at hand_fallback_only_sideways_phone_t125.json, the ink of the
+  Heal line 1.0 pt under the band); after the cure exit 0, 13 of 13.
+- The clause of the ruling (the 13th) was not red first: before the ruling no well was smaller. Its teeth by a
+  made case: `well.min_pt` set over the laid well, exit 1, 2 failed of 13 (that clause at
+  hand_held_card_sideways_phone_t150.json, and the clause of the laid files); the inputs put back, md5 the same.
+- The type check: exit 0.
+
+### OWED
+
+The stills of the cured files (sa150 (7): one at Text 100 and one at Text 150, the phone held on its side; the
+other windows are not laid yet). The still tool's two files, in a commit of their own once that run stands.
+The join of the laid files into the page with the two NOT HELD things (the inset a device reports; the hint
+only where a finger was last). The kit's nine rows of the round tools (the kit builder's f06a53be, not on main)
+swapped in by name at the join. The word EVO by its key when the data builder lays it (sa150 (6)).
+
 ## Dec 13, 2026, 1:03 AM MT. A TAP ON A DIMMED TOOL OPENS ITS REASON (the lead's pr248 (3))
 
 Branch agent/screens-small-bars, over 4466751c8e8e23fce7af328dd320376cebc5fbf5. src/data/MANIFEST.json and the
