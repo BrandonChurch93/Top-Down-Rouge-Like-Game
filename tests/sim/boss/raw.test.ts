@@ -10,7 +10,7 @@
 // Each ride then goes on for a span of the test's own, and every mark that hurts laid in it is judged too.
 // No number of the game is typed here: the factors are read through the data's view of the plan's table.
 import { describe, expect, it, vi } from 'vitest';
-import { landMult, levels } from '../../../src/data/index';
+import { landMult, levels, views } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
 import { FRAME } from '../../../src/sim/boss/index';
 import type { DamageClass, Hazard, LevelId } from '../../../src/sim/contract/index';
@@ -163,12 +163,21 @@ describe("a boss's strike before armour", () => {
     const first = FIGHTS.find((x) => x.lordLevel)!;
     // Land 1's lord level is the row's own exception (LR58): its middle bosses strike harder than the steps alone.
     expect(landMult('lord_hit_land_mult', first.land)).toBeGreaterThan(none);
+    // Which lands the plan's sentence names ("Lands 1 to 3") is read from the data's view of it, not typed.
+    const early = views.landMults.earlyLands;
+    let tabled = 0;
     for (const land of levels) {
       const plain = landMult('boss_hit_land_mult', land.number);
-      if (plain === none) continue;
+      if (land.number >= early.from && land.number <= early.to) {
+        expect(plain, `land ${land.number}: none on levels 1 to 9`).toBe(none);
+        continue;
+      }
+      tabled += 1;
       expect(plain, `land ${land.number}`).toBeGreaterThan(none);
       expect(landMult('lord_hit_land_mult', land.number), `land ${land.number}, the lord's level`).toBeGreaterThan(none);
     }
+    // Some land stands in the plan's table: the two expects above were asked.
+    expect(tabled).toBeGreaterThan(0);
     // The red control of the loop above: a strike that left the factor out is told from one that carries it.
     const hard = FIGHTS.find((x) => landMult(x.lordLevel ? 'lord_hit_land_mult' : 'boss_hit_land_mult', x.land) !== none)!;
     const f = bossFixture({ level: hard.level });
