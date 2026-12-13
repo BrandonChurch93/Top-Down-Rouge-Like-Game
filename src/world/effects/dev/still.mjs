@@ -1185,6 +1185,114 @@ try {
       await w.context.close();
     }
   }
+  // A HIT FOE CUT IN ITS STATES, FOR A SHEET (the lead's fx187 of Dec 13, 2026, 11:03 AM MT, (4)(d), and his fx188; dev/hits.ts): stills, no measure.
+  //   --replay <file> --hits <from>,<to>,<every> --hitshare <share> [--hitwant regular:2,elite:2,namedElite:1] [--hitnear 3] [--hitcut 240]
+  //       rides the stored ride and looks, every so many STEPS from <from> to <to>, at the picture of that step. THE FIRST TIME a foe of a form still wanted
+  //       (--hitwant: by form, how many LOOKS) and of a look not yet cut for it wears the hit's bit with no other foe within --hitnear L, the picture is cut
+  //       about it, --hitcut px a side at the picture's own px, in its states: `plain` (before the page's word), `whole` (Flashing on, the white as the game
+  //       lays it), `none` (the body as if not just hit), `share` (on, the white at --hitshare of its strength), `reduced` (the scene told the word as the
+  //       app tells it, at this draw: the ride was ridden under on) and `back` (the scene told its start word again). THE BLOW IS THE RIDE'S OWN.
+  //   [--hitcrowd <from>,<to> [--hitcrowdcut 720]]   between those steps, each time more foes wear the hit's bit than at any step before, the same cuts
+  //       about the knight (the files of the step before are written over: the last stands, the step with the most).
+  //   [--hitstand <from>:<look>:<form>:<size in L>]   A STAND-IN, NOT THE RULES (fx188: "lay him by your tool word ... name the panel as laid by a tool"):
+  //       at the first step from <from> on at which a foe not hit stands with no other foe near and no foe of the picture is hit, that foe is laid by the
+  //       painter of the body named, as that body, at that size, the hit's bit on (dev.ts, hitStandAt), and cut as above; `plain` is the ride's own foe.
+  //   hits-<window>-s<step>-f<id>-<state>.png, hits-<window>-crowd-<state>.png, hits-<window>.json. PROVED IN THE FACTS, by cut: `wrapTurnsNothing` (plain
+  //   and whole are one picture, byte for byte; of a stand-in, not asked) and `backAsItWas` (back is whole again). The run stops when all is cut.
+  if (typeof a.hits === 'string') {
+    const [from, to, every] = a.hits.split(',').map(Number);
+    if (!(from >= 0) || !(to >= from) || !(every >= 1)) throw new Error('--hits wants <from>,<to>,<every>, steps');
+    const share = Number(a.hitshare);
+    if (!(share > 0 && share <= 1)) throw new Error('--hits wants --hitshare <share>, over 0 and up to 1');
+    const want = Object.fromEntries((typeof a.hitwant === 'string' ? a.hitwant : 'regular:2,elite:2,namedElite:1').split(',').map((x) => { const [form, n] = x.split(':'); return [form, Number(n)]; }));
+    const nearL = typeof a.hitnear === 'string' ? Number(a.hitnear) : 3;
+    const side = typeof a.hitcut === 'string' ? Number(a.hitcut) : 240;
+    const crowd = typeof a.hitcrowd === 'string' ? a.hitcrowd.split(',').map(Number) : null;
+    const crowdSide = typeof a.hitcrowdcut === 'string' ? Number(a.hitcrowdcut) : 720;
+    const standAsked = typeof a.hitstand === 'string' ? a.hitstand.split(':') : null;
+    if (standAsked && (standAsked.length !== 4 || !(Number(standAsked[0]) >= 0) || !(Number(standAsked[3]) > 0))) throw new Error('--hitstand wants <from>:<look>:<form>:<size in L>');
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const taken = {}, cuts = [], forms = new Set(), hitForms = new Set();
+      let most = 0, crowdCut = null, stood = standAsked === null, end = 'reached', last = from, looked = 0;
+      const wanted = () => Object.entries(want).some(([form, n]) => (taken[form] ?? []).length < n);
+      for (let s = from; s <= to && end === 'reached' && (wanted() || !stood || (crowd !== null && s <= crowd[1])); s += every) {
+        // nothing left to find before the crowd's stretch: the ride goes straight to its first step
+        if (!wanted() && stood && crowd !== null && s < crowd[0]) s = crowd[0];
+        const got = await w.page.evaluate(([step, n, wants, had, sh, sd, W, H, cr, best, csd, st]) => {
+          const d = window.effectsDev;
+          const g = d.rideToStep(step);
+          if (g.end !== 'reached') return { end: g.end, step: g.step };
+          d.show(0);
+          const seen = d.foesDrawn(n);
+          const hit = seen.foes.filter((f) => f.hit);
+          const key = (f) => `${f.look}|${f.form}`;
+          const out = { end: g.end, step: g.step, tick: g.tick, pxPerL: g.pxPerL, foes: seen.foes.length, hits: hit.length, forms: [...new Set(seen.foes.map(key))], hitForms: [...new Set(hit.map(key))] };
+          const cutAbout = (cx, cy, sidePx, stand) => {
+            const x = Math.max(0, Math.min(W - sidePx, Math.round(cx - sidePx / 2))), y = Math.max(0, Math.min(H - sidePx, Math.round(cy - sidePx / 2)));
+            const of = () => d.pngCut(0, x, y, sidePx, sidePx);
+            const states = { plain: of() };
+            if (stand) d.hitStandAt(stand.id, stand.look, stand.form, stand.size);
+            d.hitsShownAs('game'); states.whole = of();
+            d.hitsShownAs('none'); states.none = of();
+            d.hitsShownAs('share', sh); states.share = of();
+            d.hitsShownAs('game');
+            d.sceneMotion(false, 'reduced'); states.reduced = of();
+            d.sceneMotion(false, null); states.back = of();
+            if (stand) { d.hitStandAt(0, '', '', 0); d.hitsShownAs('game'); }
+            return { box: { x, y, side: sidePx }, states };
+          };
+          const lone = d.loneHitDrawn(n, wants, had);
+          if (lone) out.lone = { foe: lone, ...cutAbout(lone.px, lone.py, sd, null) };
+          else if (st && step >= st.from && hit.length === 0) {
+            const alone = seen.foes.find((f) => f.near === 0 && f.px >= sd / 2 && f.px <= W - sd / 2 && f.py >= sd / 2 && f.py <= H - sd / 2);
+            if (alone) out.stand = { foe: alone, as: st, ...cutAbout(alone.px, alone.py, sd, { id: alone.id, look: st.look, form: st.form, size: st.size }) };
+          }
+          if (cr && step >= cr[0] && step <= cr[1] && hit.length > best) { const k = d.riderNow(); out.crowd = { knight: k, hitIds: hit.map((f) => f.id), ...cutAbout(k.px, k.py, csd, null) }; }
+          return out;
+        }, [s, nearL, want, taken, share, side, w.width, w.height, crowd, most, crowdSide, stood ? null : { from: Number(standAsked[0]), look: standAsked[1], form: standAsked[2], size: Number(standAsked[3]) }]);
+        end = got.end; last = got.step; looked += 1;
+        if (end !== 'reached') break;
+        for (const k of got.forms) forms.add(k);
+        for (const k of got.hitForms) hitForms.add(k);
+        const store = (states, stem) => {
+          const files = {};
+          for (const [state, url] of Object.entries(states)) {
+            const file = `${OUT}/${stem}-${state}.png`, bytes = pngBytes(url);
+            writeFileSync(at(file), bytes);
+            files[state] = { file, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') };
+          }
+          return files;
+        };
+        const fact = (what, c, stem, standIn) => {
+          const files = store(c.states, stem);
+          return { what, step: got.step, tick: got.tick, pxPerL: got.pxPerL, foesInThePicture: got.foes, foesHit: got.hits, cut: c.box, files, standIn, wrapTurnsNothing: standIn ? null : files.plain.sha256 === files.whole.sha256, backAsItWas: files.back.sha256 === files.whole.sha256 };
+        };
+        if (got.lone) {
+          const f = got.lone.foe;
+          (taken[f.form] ??= []).push(f.look);
+          cuts.push({ ...fact('a lone foe at a hit of the ride', got.lone, `hits-${name}-s${got.step}-f${f.id}`, false), foe: f });
+          console.log(`effects still: ${name}: step ${got.step}: ${f.look} as ${f.form}, alone at a hit`);
+        }
+        if (got.stand) {
+          stood = true;
+          cuts.push({ ...fact('A STAND-IN, NOT THE RULES: a foe of the ride laid as another body by the tool, the hit\'s bit laid by the tool', got.stand, `hits-${name}-s${got.step}-f${got.stand.foe.id}-stand`, true), foe: got.stand.foe, laidAs: got.stand.as });
+          console.log(`effects still: ${name}: step ${got.step}: the foe ${got.stand.foe.id} laid as ${got.stand.as.look} as ${got.stand.as.form} by the tool`);
+        }
+        if (got.crowd) {
+          most = got.hits;
+          crowdCut = { ...fact('the crowd about the knight at the step with the most foes at a hit', got.crowd, `hits-${name}-crowd`, false), knight: got.crowd.knight, hitIds: got.crowd.hitIds };
+        }
+      }
+      const facts = { window: name, width: w.width, height: w.height, seed, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, from, to, every, lastStep: last, stepsLooked: looked, end, share, nearL, cutPx: side, want, taken, stillWanted: wanted(), stood: standAsked === null ? null : stood, crowdAsked: crowd, crowdCutPx: crowdSide, formsSeen: [...forms].sort(), formsSeenAtAHit: [...hitForms].sort(), cuts, crowd: crowdCut };
+      writeFileSync(at(`${OUT}/hits-${name}.json`), JSON.stringify(facts, null, 1));
+      console.log(`effects still: hits-${name}.json: ${cuts.length} cuts${crowdCut ? `, the crowd of step ${crowdCut.step} (${crowdCut.foesHit} at a hit)` : ''}, looked at ${looked} steps to ${last} (${end})`);
+      if (cuts.some((c) => c.wrapTurnsNothing === false || !c.backAsItWas) || (crowdCut && (!crowdCut.wrapTurnsNothing || !crowdCut.backAsItWas))) { failed = true; console.error(`effects still: ${name}: a cut's plain and whole, or its whole and back, are not one picture: see the facts`); }
+      if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
+      await w.context.close();
+    }
+  }
   // THE WILD HUNT'S MARK BY THE GAME'S OWN PAINTER, ITS FADE (dev.ts, the way `game`; Dec 9, 2026): with --replay <a ride that carries The Wild Hunt>:
   //   --huntfade <tick>,<tick> [--shares 0.75,0.5,0.25]   at each tick whole pictures of the same step: -whole (the mark with its whole time left), -fade (the first
   //                                         tick of its fade's stretch: still whole), -f<share> (that share of the fade's ticks left), -last (its last tick), -cap

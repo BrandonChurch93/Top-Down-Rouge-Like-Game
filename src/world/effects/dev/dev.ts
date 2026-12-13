@@ -58,6 +58,8 @@ import { crowdAbout } from './crowd';
 import type { CrowdNow } from './crowd';
 import { toTheStep } from './steps';
 import { whiteAt, whiteShareOf } from './white';
+import { foesOf, hitsAs, HIT_STATES, nextLone } from './hits';
+import type { FoeDrawn, HitStand, HitState, HitsWord } from './hits';
 import type { StepEvents } from './busiest';
 import type { DriftCurl, DriftOffer } from './drift';
 import riderRigOfWing from '../../rider/rig.json';
@@ -1441,6 +1443,13 @@ function calmListed(): number {
   }
   return wrapped;
 }
+/**
+ * For a sheet alone (`hitsShownAs`; ./hits.ts): the word the foes' painters are laid by, asked at each call, and the game's own painter under each painter the
+ * page has wrapped for it. Until the page is asked, no painter is wrapped.
+ */
+let hitsWord: HitsWord = { state: 'game', share: 1 };
+let hitsStand: HitStand | undefined;
+const hitsGameOf = new WeakMap<WorldPainter, WorldPainter>();
 /**
  * For a sheet alone (`stonesNoCorner`): the Rune Stone is painted as if the scene told no word of its last corner (`arc` below 0 on the item it is handed: "not
  * told", src/contracts/world.ts at `shape`, T55 as kit/REQUESTS.md R228 restates it; 0 is nought there and lays no trace), by the game's own line of weaponLines;
@@ -3671,6 +3680,59 @@ const effectsDev = {
       kindsCalm.set(kind, how);
     }
     return [...kindsCalm].map(([k, h]) => `${k}:${h}`);
+  },
+  /**
+   * FOR A SHEET OF A HIT FOE IN ITS STATES (./hits.ts; the lead's fx187 of Dec 13, 2026, 11:03 AM MT, (4)(d)): from now the foes are laid by the state named
+   * (`game`: as the game lays them; `none`: as if not just hit; `share`: the white of the hit at `share` of itself), asked at each call of their painters, so
+   * one step is cut in every state. The game's own painters of the foes listed for the picture LAST DRAWN are wrapped where they are not yet: call it after a
+   * `show` of the step, then draw. Not in a run that calms the foes (calmKinds): the two would wrap one painter twice. The state, the scene's list and the
+   * player's setting are not touched; no painter's file is.
+   */
+  hitsShownAs(state: string, share = 1): HitsWord {
+    if (kindsCalm.has('enemy')) throw new Error('effects dev: hitsShownAs wants a run that calms no enemy (calmKinds)');
+    if (!(HIT_STATES as readonly string[]).includes(state) || !(share > 0 && share <= 1)) throw new Error(`effects dev: hitsShownAs wants a state of ${HIT_STATES.join(', ')} and a share over 0 and up to 1; got ${state}, ${share}`);
+    hitsWord = { state: state as HitState, share, ...(hitsStand ? { stand: hitsStand } : {}) };
+    for (const it of (scene as unknown as { model: { out: WorldItem[] } }).model.out) {
+      if (it.kind !== 'enemy') continue;
+      const game = lookFor(it.kind, it.look, it.form);
+      if (!game || hitsGameOf.has(game)) continue;
+      const laid = sayingAs(game, hitsAs(game, () => hitsWord));
+      hitsGameOf.set(laid, game);
+      register(it.kind, it.look, it.form, laid);
+    }
+    return hitsWord;
+  },
+  /**
+   * A STAND-IN BODY FOR ONE PANEL OF THAT SHEET, NOT THE RULES (the lead's fx188 of Dec 13, 2026, 11:17 AM MT: "If no stored ride brings a captain to a hit, do
+   * not ride a new one for it: lay him by your tool word, say so on the sheet in plain words, and name the panel as laid by a tool"): from the next
+   * `hitsShownAs` on, the foe of the id `id` is laid by the game's own painter of the body `look` as `form`, handed a copy of the foe's item with that look and
+   * form, the size `sizeL` (the caller's, read from a ride that holds that body) and the hit's bit on. The rules' state and the scene's list are not touched:
+   * no such body stands there, its bar and its mark are the foe's own. `id` 0: no stand-in.
+   */
+  hitStandAt(id: number, look: string, form: string, sizeL: number): { id: number; look: string; form: string; sizeL: number } | null {
+    if (!(id > 0)) { hitsStand = undefined; return null; }
+    const listed = lookFor('enemy', look, form);
+    if (!listed) throw new Error(`effects dev: hitStandAt: the register holds no painter of ${look} as ${form}`);
+    if (!(sizeL > 0)) throw new Error('effects dev: hitStandAt wants a size over 0');
+    hitsStand = { id, paint: hitsGameOf.get(listed) ?? listed, shown: (item) => ({ ...item, look, form, size: sizeL, flags: item.flags | FLAG.flash }) };
+    return { id, look, form, sizeL };
+  },
+  /**
+   * The foes of the picture LAST DRAWN, for that sheet's search (./hits.ts, foesOf: the scene's own list, read): each with where it stands in that picture by
+   * the scene's own camera and shake (pointsDrawn), its radius in px, the hit's bit, and how many other foes stand within `nearL` L of it. Read only.
+   */
+  foesDrawn(nearL: number): { tick: number; pxPerL: number; foes: (FoeDrawn & { px: number; py: number; rPx: number })[] } {
+    const model = (scene as unknown as { model: { out: WorldItem[]; camera: { w: number; h: number } } }).model;
+    const k = Math.max(width / model.camera.w, height / model.camera.h);
+    const foes = foesOf(model.out, nearL);
+    const at = effectsDev.pointsDrawn(foes.map((f) => ({ x: f.x, y: f.y })));
+    return { tick: need().state.clock.tick, pxPerL: k, foes: foes.map((f, i) => ({ ...f, px: at[i]!.px, py: at[i]!.py, rPx: f.size * k })) };
+  },
+  /** Of the picture LAST DRAWN, the lone foe at a hit to cut next (./hits.ts, nextLone), with its place in the picture, or null. Read only. */
+  loneHitDrawn(nearL: number, want: Record<string, number>, taken: Record<string, string[]>): (FoeDrawn & { px: number; py: number; rPx: number }) | null {
+    const seen = effectsDev.foesDrawn(nearL);
+    const lone = nextLone(seen.foes, want, taken);
+    return lone === null ? null : seen.foes.find((f) => f.id === lone.id) ?? null;
   },
   muteShapes(looks: string[]): string[] { shapesMuted.clear(); for (const l of looks) shapesMuted.add(l); installEffects(); reRing(); return [...shapesMuted]; },
   /** The Rune Stone painted as with no word of its last corner (a control of a measure; `stonesCornerOff` above). */
