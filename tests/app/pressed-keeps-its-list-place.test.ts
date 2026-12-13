@@ -101,9 +101,14 @@ describe('a press that changes the moment leaves the list of the pressed control
   for (const window of WINDOWS) {
     it(`${window}: the tile pressed at the end of the grid's list stands whole after the press with the list where it stood`, () => {
       const walk = pressedAtEnd(window);
-      // A window whose grid gives way to the page (the phones) holds no list to keep: nothing is asked there.
-      if (walk === null || !walk.beside) return;
-      const { core, id, tile, grid, page, at } = walk;
+      // EVERY WINDOW IS WALKED (floor reader 5's remark of Dec 12, 2026, 9:27 PM MT: a clause that asks nothing
+      // where the walk gives none would pass on the wide window too): the grid's list moves, a tile stands whole
+      // at its end, and its press makes another moment of the screen.
+      expect(walk, 'the grid\'s list moves, a tile stands whole at its end, and its press makes another moment').not.toBeNull();
+      // A window whose grid gives way to the page (the phones) holds no list to keep, and nothing more is asked
+      // there: the moment the press made holds no list of that name at all.
+      if (!walk!.beside) { expect(walk!.fromTop.scrolls.some((s) => s.name === LIST), `the moment after the press holds a list "${LIST}" the tile does not stand in`).toBe(false); return; }
+      const { core, id, tile, grid, page, at } = walk!;
       expect(keeps, NO_RULE).toBeTypeOf('function');
       expect(rule, NO_RULE).toBeTypeOf('function');
       // What the press keeps: the place of the list its control stood in, and no other.
