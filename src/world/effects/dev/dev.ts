@@ -1413,6 +1413,18 @@ function calmListed(): number {
 let stonesCornerOff = false;
 /** `arc` on a flown circle whose shape says no `sinceTurn`: any length below 0 (the contract at `shape`, T55). No length of the game. */
 const NOT_TOLD = -1;
+/**
+ * For a sheet alone (`stonesEndAt`; the keeper's row O2866): A STONE'S END ON A KEEP THE SCENE DOES NOT KEEP YET. Every Rune Stone the rules list on the tick `at` is
+ * painted from the next tick on as a stone the rules let go on `at` and the scene kept `kept` ticks: the game's own line is handed THE ITEM AS IT WAS ON `at` (its
+ * place, its way, its trace's words) with `endAt` = `at` and `keptUntil` = `at` + `kept` (src/contracts/world.ts at `keptUntil`), and with the bit of Reduce motion
+ * where `still` (the scene lays that bit on no weapon's shape). A STAND-IN for the scene's keep of a stone on the plan's time (the cue W040's length, asked of the
+ * scene builder on Dec 12, 2026, 6:17 PM MT): the rules fly the stone on and the scene lists it where it flies; the state and the scene's list are not touched,
+ * and what is painted is NOT what the rules hold from `at` on. A stone thrown after `at` is painted as the game paints it.
+ */
+let stonesEnd: { at: number; kept: number; still: boolean } | null = null;
+const stonesHeld = new Map<number, { tick: number; item: WorldItem }>();
+/** The tick the stand-in above last painted on: what `shapesListed` says of a held stone is of that picture. */
+let stonesSeen = -1;
 function reRing(): void {
   if (raysStill) {
     const rays = smiteSparkPainter(frameInfo);
@@ -1430,6 +1442,19 @@ function reRing(): void {
   if (stonesCornerOff) {
     const game = weaponLines(frameInfo).find((l) => l.look === STONE_LOOK)!.painter;
     register('shape', STONE_LOOK, ANY, (item, sink) => game({ ...item, arc: NOT_TOLD }, sink));
+  }
+  if (stonesEnd) {
+    const end = stonesEnd;
+    const game = weaponLines(frameInfo).find((l) => l.look === STONE_LOOK)!.painter;
+    register('shape', STONE_LOOK, ANY, (item, sink) => {
+      const now = sink.now ?? 0;
+      stonesSeen = Math.floor(now);
+      // up to `at`: the game's picture, and the item of a stone the rules still list is held, tick by tick (the last held is the one of `at`)
+      if (now <= end.at) { if (item.endAt === undefined) stonesHeld.set(item.id, { tick: Math.floor(now), item: { ...item } }); game(item, sink); return; }
+      const held = stonesHeld.get(item.id);
+      if (!held || held.tick !== end.at) { game(item, sink); return; }
+      game({ ...held.item, endAt: end.at, keptUntil: end.at + end.kept, flags: end.still ? held.item.flags | REDUCE_MOTION : held.item.flags }, sink);
+    });
   }
   if (shapesUnlit.size) {
     const lines = new Map([...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => [l.look, l]));
@@ -3583,6 +3608,8 @@ const effectsDev = {
   muteShapes(looks: string[]): string[] { shapesMuted.clear(); for (const l of looks) shapesMuted.add(l); installEffects(); reRing(); return [...shapesMuted]; },
   /** The Rune Stone painted as with no word of its last corner (a control of a measure; `stonesCornerOff` above). */
   stonesNoCorner(on: boolean): boolean { stonesCornerOff = on; installEffects(); reRing(); return stonesCornerOff; },
+  /** Every Rune Stone the rules list on tick `at` painted from the next tick on as let go on it and kept `kept` ticks, with the bit of Reduce motion where `still` (a stand-in for the scene's keep; `stonesEnd` above). `kept` 0: off. */
+  stonesEndAt(at: number, kept: number, still: boolean): { at: number; kept: number; still: boolean } | null { stonesEnd = kept > 0 ? { at, kept, still } : null; stonesHeld.clear(); stonesSeen = -1; installEffects(); reRing(); return stonesEnd; },
   reduceRings(on: boolean): boolean { ringsReduced = on; if (on) reRing(); else { installEffects(); reRing(); } return ringsReduced; },
   /**
    * For a sheet alone: the Smite's rays where the scene lists a plain spark. 'event': the sparks of
@@ -3799,7 +3826,7 @@ const effectsDev = {
    * is the rules' own of the tick; the knight's picture is laid between his last place and this one, so the
    * two may lie up to a tick's ride apart. Read only.
    */
-  shapesListed(): { look: string; shape: string; sizeL: number; px: number; py: number; p2x: number; p2y: number; endAt?: number; keptUntil?: number; stepL?: number; wayRad?: number; sinceTurnL?: number }[] {
+  shapesListed(): { look: string; shape: string; sizeL: number; px: number; py: number; p2x: number; p2y: number; endAt?: number; keptUntil?: number; stepL?: number; wayRad?: number; sinceTurnL?: number; heldPx?: number; heldPy?: number; heldEndAt?: number; heldKeptUntil?: number }[] {
     const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
     const cam = model.camera;
     const k = Math.max(width / cam.w, height / cam.h);
@@ -3815,7 +3842,15 @@ const effectsDev = {
     // a flown circle's words as the scene hands them to its painter (src/contracts/world.ts at `shape`): the length of its last step, its way, and how far it
     // has flown since its way last turned (`arc`, T55; 0: not told or nought), so that a sheet's script can set what was drawn beside what the rules said
     const flown = (it: WorldItem): { stepL?: number; wayRad?: number; sinceTurnL?: number } => (it.kind === 'shape' && it.shape === 'circle' && it.size2 > 0 ? { stepL: it.size2, wayRad: it.angle, sinceTurnL: it.arc } : {});
-    return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}), ...flown(it) }));
+    // a Rune Stone the page paints as let go (`stonesEndAt`): where the page laid its stand-in, by the same camera, beside the place of the stone the scene lists in its stead; a sheet's
+    // script sets this beside what it reads on the DRAWN picture and never takes it for it
+    const held = (it: WorldItem): { heldPx?: number; heldPy?: number; heldEndAt?: number; heldKeptUntil?: number } => {
+      const h = stonesEnd && it.kind === 'shape' && it.look === STONE_LOOK ? stonesHeld.get(it.id) : undefined;
+      if (!stonesEnd || !h || h.tick !== stonesEnd.at || stonesSeen <= stonesEnd.at) return {};
+      const q = place(h.item);
+      return { heldPx: q.px, heldPy: q.py, heldEndAt: stonesEnd.at, heldKeptUntil: stonesEnd.at + stonesEnd.kept };
+    };
+    return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}), ...flown(it), ...held(it) }));
   },
   /**
    * FOR THE ONE METHOD OF MEASURING FLASHES (the lead's fx99 of Dec 11, 2026, 12:27 AM MT): the drawn picture read back and brought to blocks of `blockPx`

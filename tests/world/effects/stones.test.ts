@@ -207,15 +207,20 @@ describe('another shadow, for a sheet', () => {
 });
 
 describe('a stone the rules have let go', () => {
-  it('goes out evenly over the time the scene lists it on, its shadow with it, and is not drawn after', () => {
+  it('goes out over the time the scene lists it on, tick by tick and never stronger than an even fall would leave it, its shadow with it, and is not drawn after', () => {
     const endAt = BORN + 179;
     for (const kept of [1, 6, 12]) {
       const gone = { endAt, keptUntil: endAt + kept };
       let last = 1;
       for (let j = 1; j <= kept; j++) {
         const l = lay(gone, endAt + j);
-        const a = l.pics[0]!.alpha;
-        expect(near(a, 1 - j / (kept + 1))).toBe(true);
+        // the stone is the LAST picture laid: its grit lies under it and is laid before it (row O2866; tests/world/effects/stone-grit.test.ts). Until Dec 12, 2026 this read the first, `l.pics[0]`.
+        // THE CLAUSE MOVED with that row (the lead's fx152): until then the stone stood at the even share exactly, `near(a, 1 - j / (kept + 1))`; a stone let go now goes sooner than evenly, so
+        // that it does not stand as a ghost over its grit. Held here: over nothing, at or under the even share. Its successor that can fail, how much sooner and with no step too large, is
+        // tests/world/effects/stone-grit.test.ts ('the stone itself, let go, does not stand as a ghost over its grit').
+        const a = l.pics.at(-1)!.alpha;
+        expect(a).toBeGreaterThan(0);
+        expect(a).toBeLessThanOrEqual(1 - j / (kept + 1) + 1e-9);
         expect(a).toBeLessThan(last);
         last = a;
         const shadow = 1 - l.discs.reduce((t, d) => t * (1 - d.alpha), 1);
