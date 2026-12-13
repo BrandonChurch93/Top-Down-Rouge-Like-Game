@@ -3,8 +3,8 @@
 // may cut off the rider's way out. During the Warlord's own tells, guards keep their distance (2 L) and do
 // not attack."; card W4, l.522 to l.527: "one clear aisle", "What the rider does: ride to the gap").
 //
-// THE FAULT, as the riders' builder MEASURED it (his mail of Dec 12, 2026, 8:20 PM MT; LA3.8, the stronger
-// Warlord of land 3, his campaign rider, seeds 0 to 7): 18 hits on the knight, every one by a Mire Troll of
+// THE FAULT, as the riders' builder found it (STATED here: his mail of Dec 12, 2026, 8:20 PM MT; LA3.8, the
+// stronger Warlord of land 3, his campaign rider, seeds 0 to 7): 18 hits on the knight, every one by a Mire Troll of
 // the Warlord's guard, 12 by its touch and 6 by its Shield Shove, 17 of them while the Muster Line's row
 // marched and none in its tell; each Shove began its own tell after the row had begun to march; in seed 5
 // the knight stood still in the aisle and fell to one Shove and four touches before the row had passed him.
@@ -205,7 +205,10 @@ interface Ridden extends Seen {
   begun: string[];
   /** His hits by a card of a guard that began so. */
   strikes: string[];
-  /** After the last Muster Line of the ride and before the ride's end: the cards its guards began (they come on again). */
+  /**
+   * From the end of the ride's first Muster Line to the ride's end: the cards its guards began (they come on
+   * again; none of them on a step that read the march's hold, which `begun` counts).
+   */
   cardsAfter: number;
   steps: number;
 }
@@ -231,6 +234,8 @@ function rideOf(seed: number, still: boolean): Ridden {
   let done: number | null = null;
   let marched = 0;
   let march = -1;
+  /** The first Muster Line of the ride with living guards has ended its march. */
+  let first = false;
   let fought = 0;
   for (let steps = 0; state.run.end === null && fought < cap && steps < 4 * cap; steps++) {
     state.rider.hp = state.rider.maxHp;
@@ -276,12 +281,11 @@ function rideOf(seed: number, still: boolean): Ridden {
     // tick does not count so (its own step ran before the hold was written).
     wasBefore = isBefore || (guards.length > 0 && own.attack === 'muster' && own.phase === 'tell');
     read(state, fight, seen, false);
+    if (seen.marches.size > 0 && m === null) first = true;
+    if (first) for (const e of guards) if (e.act?.state === 'tell' && e.act.since === now && !against.has(e.id)) seen.cardsAfter += 1;
     if (done === null && seen.marches.size >= RIDE_MUSTERS && m === null) done = now;
-    if (done !== null) {
-      for (const e of guards) if (e.act?.state === 'tell' && e.act.since === now) seen.cardsAfter += 1;
-      // A march's own length more: the guards have the time to come on again.
-      if (now - done > marched) break;
-    }
+    // A march's own length more after the last: the guards have the time to come on again.
+    if (done !== null && now - done > marched) break;
   }
   return seen;
 }
@@ -290,13 +294,13 @@ const RIDES = BED_SEEDS.flatMap((seed) => [false, true].map((still) => ({ seed, 
 
 describe('W4 Muster Line and the guards, in a ridden game of LA3.8 (ENEMIES-bosses.md l.485; the keeper\'s row O3453)', () => {
   for (const r of RIDES) {
-    it(`${r.name}: while the row has not passed him no guard hurts him by touch and none begins a card; each guard carries its place off him, a harmless touch and a hold; behind the row no guard is sent or harmless, and after the Muster Line they begin their cards again`, () => {
+    it(`${r.name}: while the row has not passed him no guard hurts him by touch and none begins a card; each guard carries its place off him, a harmless touch and a hold; behind the row no guard is sent or harmless, and after a Muster Line they begin their cards again`, () => {
       const seen = rideOf(r.seed, r.still);
       console.log(
         `O3453, THE RIDE, ${r.name}, ${seen.steps} steps: ${seen.marches.size} Muster Lines marched with living guards; guard by tick before the row passed the knight ${seen.beforeTicks}: ` +
         `no place ${seen.unsent.length}, a place off the keep ${seen.offPlace.length}, a touch that hurts ${seen.touching.length}, a next step free for a card ${seen.unheld.length}; ` +
         `his hits by a guard's touch there ${seen.touches.length}; cards begun there ${seen.begun.length}, his hits by them ${seen.strikes.length}; ` +
-        `guard by tick after it passed him ${seen.passedTicks}: still sent or harmless ${seen.kept.length}; cards begun after the last Muster Line ${seen.cardsAfter}; strays ${seen.strays.length}` +
+        `guard by tick after it passed him ${seen.passedTicks}: still sent or harmless ${seen.kept.length}; cards begun from the first Muster Line's end on, none of them there, ${seen.cardsAfter}; strays ${seen.strays.length}` +
         (seen.touches.length > 0 ? `; the first touch: ${seen.touches[0]}` : '') + (seen.begun.length > 0 ? `; the first card: ${seen.begun[0]}` : '') + (seen.strikes.length > 0 ? `; the first strike: ${seen.strikes[0]}` : ''),
       );
       expect(seen.marches.size, 'Muster Lines marched with living guards').toBeGreaterThanOrEqual(RIDE_MUSTERS);
@@ -313,7 +317,7 @@ describe('W4 Muster Line and the guards, in a ridden game of LA3.8 (ENEMIES-boss
       expect(seen.strays, 'the contract\'s guard of a sent body').toEqual([]);
       // Behind the row, and after the Muster Line: free again.
       expect(firstOf(seen.kept), 'a guard is still sent or harmless behind the row').toBe('');
-      expect(seen.cardsAfter, 'cards the guards began after the last Muster Line').toBeGreaterThan(0);
+      expect(seen.cardsAfter, 'cards the guards began from the end of the first Muster Line on').toBeGreaterThan(0);
     }, REAL_RIDE_MS);
   }
 });

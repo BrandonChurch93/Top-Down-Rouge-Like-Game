@@ -17,6 +17,14 @@
 // tests/sim/boss/warlord-sent-ride.test.ts has it: the knight starts as a first ride starts, the wave's
 // clock is put one tick before the fight and the fights before it are marked done, and his health is filled
 // before every tick (whether he lives among the guards is not asked). Nothing else of the game is written.
+//
+// THE MUSTER LINE'S KEEP LASTS ON INTO ITS MARCH (the keeper's row O3453; l.485 "none may cut off the rider's
+// way out"; src/sim/boss/warlord.ts, `rowAhead`): the stronger form's guards are kept off the knight from
+// the Muster Line's tell until its row has passed him, so to this file a Muster Line's tell ends on the
+// first tick on which the row has passed him (or the march is over), read from the bands that hurt
+// (./warlord-march). Every clause below is asked of those marching ticks as of the tell's own. On a tick on
+// which the row's back crosses him (within one tick's march of his ground point) nothing is asked: neither
+// word is due. tests/sim/boss/warlord-way-out-march.test.ts holds the march by itself, on land 3.
 // No number of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
 import { WARLORD_KEY, warlordOwn } from '../../../src/sim/boss/warlord';
@@ -25,6 +33,7 @@ import type { BossFight, Enemy, SimEvent, State, Vec } from '../../../src/sim/co
 import { buildModules, createSim } from '../../../src/sim/index';
 import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
 import { fightOf } from './role-helpers';
+import { before as rowBefore, marchOf, passed as rowPassed } from './warlord-march';
 
 /**
  * The time limit of a test of this file, in the machine's milliseconds: it rides the real loop with every
@@ -177,7 +186,11 @@ function keepsOf(strong: boolean, seed: number, still: boolean): Keep[] {
     const guards = guardsOf(state, fight);
     const knight = state.rider.pos;
     const ring = fight.ring!;
-    const telling = own.phase === 'tell';
+    // A tell of the Warlord's own; and a Muster Line's march while its row has not passed the knight.
+    const march = marchOf(state, fight);
+    const telling = own.phase === 'tell' || (march !== null && rowBefore(march));
+    // The row's back crosses him on this tick: the keep has neither ended nor stands, to this reading.
+    if (!telling && now !== null && march !== null && !rowPassed(march)) return false;
     if (!telling) {
       before = new Map();
       stood = new Map();
