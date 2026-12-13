@@ -1,7 +1,8 @@
 // A page on the Main of a returning player who has gold for anything and every door of Main earned, played
 // by one device alone: the helper of floor reader 7's tests of the Upgrades, the Store and their prompts
 // (tests/app/buy-prompt-*.test.ts, tests/app/upgrades-opens-on-first-row.test.ts) and of the World Map
-// (tests/app/map-back-keeps-land-focused.test.ts). No test of its own.
+// (tests/app/map-back-keeps-land-focused.test.ts) and of the Store's grid
+// (tests/app/store-grid-steps-by-rows.test.ts, tests/app/store-grid-tab-keeps-the-list.test.ts). No test of its own.
 //
 // The page is the app's core with the app's own Focus beside it, told as src/app/game.ts tells it: a picture
 // tells the focus the screen; a key or a button is read by the app's readers and taken by `takeIntent`.
@@ -32,7 +33,18 @@ import { ENTER as MAP_ENTER, screens as MAP_SCREENS } from '../../src/ui/binders
 import { composed, makeCore } from './helpers';
 import { CONTROLLER, KEYBOARD } from './pause-page';
 
-const ENTER = 'Enter', ESCAPE = 'Escape', DOWN = 'ArrowDown', UP = 'ArrowUp';
+const ENTER = 'Enter', ESCAPE = 'Escape', DOWN = 'ArrowDown', UP = 'ArrowUp', TAB = 'Tab';
+/**
+ * The four arrows: the keyboard's key of each, and what the readers say of it: a step back or on, and whether
+ * the press was Left or Right (src/app/inputs/intents.ts, `Intent`, `across`; src/app/inputs/keyboard.ts).
+ */
+const WAYS = {
+  up: { code: UP, step: -1, across: false },
+  down: { code: DOWN, step: 1, across: false },
+  left: { code: 'ArrowLeft', step: -1, across: true },
+  right: { code: 'ArrowRight', step: 1, across: true },
+} as const;
+export type Way = keyof typeof WAYS;
 const TITLE = 'title', RETURNING = 'returning_main', TO_MAIN = 'menu.title.main_menu';
 const [MAIN] = MAIN_SCREENS;
 /** The tiles of the Store's things and the rows of the forge, by their binders' own names. */
@@ -66,8 +78,8 @@ export function forgePage(window: string, device: Device, at: string, more: Part
   /** What the page's reader of the controller says of a fresh press of a button on the screen that stands (src/app/game.ts, `pollPad`). */
   const said = (place: number): Intent[] => new PadReader().read(pad([place]), false, tabbed(core.screen().id), core.bindings(), listens(core)).intents;
   /** The button the reader reads as an intent of this kind on the screen that stands. Found, not typed. */
-  const placeOf = (kind: Intent['kind'], step?: number): number => {
-    const place = Object.values(PAD).find((p) => said(p).some((i) => i.kind === kind && (step === undefined || (i as { step?: number }).step === step)));
+  const placeOf = (kind: Intent['kind'], step?: number, across?: boolean): number => {
+    const place = Object.values(PAD).find((p) => said(p).some((i) => i.kind === kind && (step === undefined || (i as { step?: number }).step === step) && (across === undefined || ((i as { across?: boolean }).across === true) === across)));
     if (place === undefined) throw new Error(`${at}: the reader reads no button as ${kind}`);
     return place;
   };
@@ -78,17 +90,49 @@ export function forgePage(window: string, device: Device, at: string, more: Part
   const next = (): void => (device === KEYBOARD ? key(DOWN) : button(placeOf('focus', 1)));
   const before = (): void => (device === KEYBOARD ? key(UP) : button(placeOf('focus', -1)));
   const screen = (): string => core.screen().id;
+  /** One press of an arrow: the keyboard's arrow key, or the controller's button the reader reads as that step of the focus. */
+  const step = (way: Way): void => (device === KEYBOARD ? key(WAYS[way].code) : button(placeOf('focus', WAYS[way].step, WAYS[way].across)));
+  /** One press of Tab, or of Tab with Shift held: the keyboard's own step along the list (tests/app/store-grid-tab-keeps-the-list.test.ts). */
+  const tab = (shift = false): void => { picture(); take([keyIntent(TAB, listens(core) ? 'listen' : 'page', shift, core.bindings())]); };
   /**
    * The focus brought to a control by steps, as many at most as the screen has controls. The steps go on, as
    * they always went; ON A SCREEN WHERE THE THING IN FOCUS IS THE THING PICKED (`picks` below) they go the
    * nearer way, on or back, by the order of the controls that take a press, as a player's hand does: there a
    * step picks, and the long way round to a button one step back would pick every tile of the screen.
+   * ON A GRID a walk down or up goes by rows and passes the things beside its own column (the Store's, the
+   * keeper's row O3024, tests/app/store-grid-steps-by-rows.test.ts): where the first walk has not come to the
+   * control, a second walk the same way steps to the right from each stop of it, as far as Right moves the focus.
+   * PICK (no line of the plan speaks of a test's helper; the join of the rows O3024 and O3264, the landing
+   * builder's knot of Dec 13, 2026): the second walk goes the way the first went. To undo: `next()` for
+   * `on()` in the second walk.
+   * WHERE THE TWO WALKS HAVE NOT COME TO THE CONTROL (the landing builder's red of the join of Dec 13, 2026,
+   * 4:23 AM MT: a walk by rows, on or back, with steps to the right alone need not pass a thing that lies to
+   * the left of its stops), a third walk goes on and, at each thing of the Store's grid it stops on, steps to
+   * the left and then to the right as far as the focus moves: every row it comes to whole (read in
+   * src/app/inputs/intents.ts, `gridStep`, not measured: a step on from a row's end comes to the row under it).
+   * IT PICKS AS IT GOES, as the two walks before it do: where it ends on a control that is no tile, the thing
+   * picked is the tile it passed last, not the one picked before the walk. PICK (the same silence of the
+   * plan): it is walked only where the expect below would have failed, so no walk that came to its control is
+   * changed. To undo: the third walk out.
    */
   const to = (id: string): void => {
     const order = [...new Set(controls().filter((c) => c.enabled).map((c) => c.id))];
     const [from, goal] = [order.indexOf(picture() ?? ''), order.indexOf(id)];
     const back = picks() && from >= 0 && goal >= 0 && (from - goal + order.length) % order.length < (goal - from + order.length) % order.length;
-    for (let i = 0; i < controls().length && picture() !== id; i += 1) (back ? before : next)();
+    const on = back ? before : next;
+    for (let i = 0; i < controls().length && picture() !== id; i += 1) on();
+    for (let i = 0; i < controls().length && picture() !== id; i += 1) {
+      on();
+      for (let j = 0, was: string | null = null; j < controls().length && picture() !== id && picture() !== was; j += 1) { was = picture(); step('right'); }
+    }
+    const onGrid = (): boolean => STORE_SCREENS.some((name) => name === screen()) && STORE_TILES.has(picture() ?? '');
+    const row = (): void => {
+      for (const way of ['left', 'right'] as const) {
+        for (let j = 0, was: string | null = null; onGrid() && j < controls().length && picture() !== id && picture() !== was; j += 1) { was = picture(); step(way); }
+      }
+    };
+    row();
+    for (let i = 0; i < controls().length && picture() !== id; i += 1) { next(); row(); }
     expect(picture(), `${at}: the focus comes to ${id} by steps`).toBe(id);
   };
   /**
@@ -145,5 +189,5 @@ export function forgePage(window: string, device: Device, at: string, more: Part
   const moment = (): string => core.screen().moment ?? '';
   /** The controls of the screen that stands that take a press, one of each, in the order composed. */
   const live = () => [...new Map(controls().filter((c) => c.enabled).map((c) => [c.id, c] as const)).values()];
-  return { core, picture, confirm, back, to, press, screen, moment, live };
+  return { core, picture, confirm, back, step, tab, to, press, screen, moment, live };
 }

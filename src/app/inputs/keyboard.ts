@@ -372,7 +372,7 @@ export function keyIntent(code: string, ground: KeyGround, shift = false, bindin
   if (ground === 'listen') {
     if (code === 'Escape') return { kind: 'back' };
     if (ENTERS.includes(code)) return { kind: 'confirm' };
-    if (code === 'Tab') return { kind: 'focus', step: shift ? -1 : 1 };
+    if (code === 'Tab') return { kind: 'focus', step: shift ? -1 : 1, tab: true };
     const cap = codeCap(code);
     if (cap !== null) return { kind: 'heard', key: cap };
     return code === '' || code === 'Unidentified' || NOT_THE_PAGES.test(code) ? null : { kind: 'refused' };
@@ -384,7 +384,7 @@ export function keyIntent(code: string, ground: KeyGround, shift = false, bindin
   if (code === 'Escape') return { kind: 'back', pauses: true };
   if (ground === 'ride') return null;
   if (ENTERS.includes(code)) return { kind: 'confirm' };
-  if (code === 'Tab') return { kind: 'focus', step: shift ? -1 : 1 };
+  if (code === 'Tab') return { kind: 'focus', step: shift ? -1 : 1, tab: true };
   const row = rowIntent(code, ground, bindings);
   // PAGE UP AND PAGE DOWN PAGE THE LIST (l.296; O3110): held by no row read on this ground, on the ground of a
   // page each says `scroll`; which screen pages is the taker's file's (./intents, `pageStep`). A row that holds

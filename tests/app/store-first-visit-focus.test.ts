@@ -71,12 +71,16 @@ function picture(core: Core, focus: Focus, fileOnItsWay = false): string | null 
   return focus.on(core.screen(), fileOnItsWay ? [] : composed(core).controls);
 }
 
-/** The focus stepped on until it stands on the control; false where a whole round does not come to it. */
+/**
+ * The focus stepped on until it stands on the control; false where a whole round does not come to it. The step
+ * is Tab's (`tab`): the list's order, which comes to every stop; a step without that word is an arrow's, and on
+ * the Store's grid goes by rows and never to the other column (the keeper's row O3024).
+ */
 function walkTo(core: Core, focus: Focus, id: string): boolean {
   const round = composed(core).controls.length + 1;
   for (let n = 0; n <= round; n += 1) {
     if (focus.peek(core.screen(), composed(core).controls) === id) return true;
-    takeIntent(core, focus, composed(core).controls, { kind: 'focus', step: 1 });
+    takeIntent(core, focus, composed(core).controls, { kind: 'focus', step: 1, tab: true });
   }
   return false;
 }
