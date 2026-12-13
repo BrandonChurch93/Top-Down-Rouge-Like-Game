@@ -7,6 +7,45 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 199, THE RIDE'S LESSON TEST (O1794) DRAWS BY THE KIT'S HELPER AND KEEPS THE DRAW'S FAULT, AND THE HOLDING TEST HOLDS THE LINE BY WHICH A ROW THAT MAY WAIT ASKS PLAINLY: THE THIRD OF THE SIX FILES KIT 190 LEFT; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (my own row, left NOT DONE by KIT 190, KIT 197 and KIT 198; idle26; written Dec 13, 2026, 6:14:04 AM MT, clock read)
+
+ONE HEAD, local name `agent/world-kit-tenth`, over `c6f95a4fb4dab9ecfbf94c5898a924e925ab3ff4` (KIT 198, what the remote holds as `agent/world-kit-head-plate`, read back 5:49:52 AM MT; over main `48c727d8190b75617725200e34f229c76987478a`, read at KIT 193, not read again). Three commits:
+- `087a754f56c996129110594b29b31c0ef89a857e`, THE FAILING TEST ALONE: `tests/world/kit/ui_kit.draw_said.test.ts`, 9 lines in and 1 out (the name off `WAITING`, a third row of `TURNED`, the pattern `ASKS_WHILE_PLAIN` and TWO NEW EXPECTS of it, l.124 and l.179; no expect taken away or turned). RED ON ITS OWN TREE, 5:56:12 to 5:56:15 AM: exit 1, 2 failed | 3 passed (5): clause 4 at l.153 (four files found, three named) and clause 5 at l.163 ("tests/world/kit/ui_kit.lot_O1794.test.ts starts the tool by its own hand: expected true to be false"; the print of that ride reads `tests/world/kit/ui_kit.draw_said.test.ts:163:83`; l.160, where control k1 is red, is another expect of the same clause, the one that reads the waiting list, on the cure's tree). The two new expects were NOT seen red by that ride (the lay test and the two files turned before hold the line); each has its red by a control, k6 and k5 below.
+- `99e6e5d2a42d5b67855ef12258a9bead4f7f51bf`, THE CURE: `tests/world/kit/ui_kit.lot_O1794.test.ts`, 29 lines in and 11 out.
+- this record with `assets-src/ui-kit/RECIPE.md` (KIT 199, 14 lines).
+
+WHAT IT IS: `assets-src/ui-kit/RECIPE.md`, KIT 199. In one line: the turn of KIT 197 and KIT 198 on a file of ten tests; its own `spawn` is out and the one run of `tests/world/kit/drawn.mjs` stands for it; its plain rows ask the keeper first by `drawn.said();`; so where its draw ends at once every row is red and says why in the json reporter too; and the holding test now counts the line `if (<a word>) drawn.said();` right over each `if (drawn.fell()) return;`, for the lay test and for every turned file. No expect taken away or turned, no row's name moved.
+
+PICK (mine, a WORKING pick, the one of KIT 198, passed as such by floor reader 2 on Dec 13, 5:25:05 AM; his read of this file's texts 5:53:17 AM, no line against): the loop's row that holds a rule, which opens `(browser ? (open ? it.fails : it) : it.skip)` with `open` true for the rows of `OPEN` (today C24 alone), takes `if (!open) drawn.said();` and then `if (drawn.fell()) return;`, the shape of `tests/world/kit/ui_kit.lay.test.ts` l.397 to l.398 (KIT 190); the table says `waits: 1`. THE MARK: the comment over `const drawn` in `tests/world/kit/ui_kit.lot_O1794.test.ts`, a sentence that opens with PICK. TO UNDO IT: `drawn.said();` alone as that row's first line and `waits: 0` in the file's row of `TURNED`.
+
+THE NOT HELD OF KIT 198 IS HELD: the two new expects. They bind the files turned from here: a row that may wait writes its two lines one right over the other, the condition one word with or without `!`, or the clause is red.
+
+NO MOVER, BY ITS PATHS: two test files of `tests/world/kit` and the two records. No file under `src/`, `public/`, `pipeline/`, `references/`, `tests/**/__snapshots__` or `out/`; no picture; `kit.json`, `binds.json` and the register as they stood.
+
+MEASURED, Dec 13, 2026, on `087a754f…` with the cure laid, before the cure's commit, each alone, niced, nothing beside it, chrome 0 before, `--fsModuleCache=false` for a test file, the bin by its path, each exit 0:
+- `tests/world/kit/ui_kit.draw_said.test.ts`, 5:59:32 AM, 5 passed (5); `node_modules/.bin/tsc --noEmit`, 5:59:39 to 5:59:58, 0 lines; `node tools/skips.mjs --check`, 6:00:01, PASS; `tests/world/kit/ui_kit.test.ts`, 6:00:08 to 6:00:39, 28 passed | 1 expected fail (29), lowest free 6,379 MB;
+- THE FILE ITSELF WITH THE BROWSER AND THE STILLS TOOL, ONE ride (the prober's YES of 5:53:13 AM, floor reader 2's GO of 6:01:43 AM): `tests/world/kit/ui_kit.lot_O1794.test.ts`, 6:05:27 to 6:07:39 AM, 9 passed | 1 expected fail (10), 129.76 s; free 6,412 MB before, lowest 6,355, 6,412 after; chrome 0 before and after; `/dev/shm` and `out/work/tests` empty after; the file's sum the same before and after; no tracked path moved. (Dec 10, alone, before the turn: 106.67 s, the file's own note.)
+- with the recipe's entry laid (the report not yet): `tests/world/kit/ui_kit.rev.test.ts`, 6:13:48 to 6:13:51 AM, 3 passed (3), exit 0, free 6,412 MB before and after, lowest 6,411.
+
+SEVEN CONTROLS, floor reader 2's GO of 6:01:43 and 6:03:00 AM, 6:04:24 to 6:05:17 AM, each its own call, each named with its line before it rode (`/tmp/k13/d199/ctl/run.sh`, md5 `adcfc39ffb6b19d726e9cc7b9bf0e17f`; the copies by `build.py`, `e90424e5bf10ab48b11e66ae861ef15b`): a wrong copy laid over one tracked file by cp, ONE test ridden alone, the file laid back by cp from scratch, md5 before and after equal each time, each exit 1:
+| control | file | what is wrong | what is red |
+|---|---|---|---|
+| k1 | `ui_kit.draw_said.test.ts` | the name back on `WAITING` | its l.153 and l.160 (in the wrong copy, one line longer, l.154 and l.161); 2 failed, 3 passed |
+| k2 | `ui_kit.lot_O1794.test.ts` | `if (drawn.fell()) return;` out | l.178 of the holding test ("expected +0 to be 1"); 1 failed, 4 passed |
+| k3 | the same | `drawn.said();` out of the first row | l.180 ("expected 3 to be 4"); 1 failed, 4 passed |
+| k5 | the same | THE NEW EXPECT: `if (!open) drawn.said();` out | l.179 alone ("expected +0 to be 1"); 1 failed, 4 passed |
+| k6 | `ui_kit.lay.test.ts` (not turned by this rev) | THE NEW EXPECT: its `if (held) drawn.said();` (l.397) out | l.124 alone ("expected +0 to be 1"); 1 failed, 4 passed |
+| k4 | `ui_kit.lot_O1794.test.ts`, and IT is ridden | the fixture `tests/world/kit/fixtures/draw_said/ends_at_once.mjs` in the tool's place | 10 failed (10); the json report: success false, nine rows "failed" with "ended with 3" and the fixture's own line, the rule's row of C24 "failed" by "Error: Expect test to fail" |
+| k7 | the same, and IT is ridden; TWO places | the fixture, and the line of k5 out | 7 failed, 3 passed (10): the rule's rows of C19, C12 and the lesson plate read "passed" though nothing was drawn: the hole KIT 198 named, RIDDEN; the looked-for reading, said before the ride |
+k4 and k7 started no browser and no stills tool; `out/work/tests/lot_O1794` gone after each.
+
+FAULT OF MINE IN THIS PIECE, said: my check of the laid cure against the text the deputy read printed "NO" and I sent it on unnamed; he found it. Read again: the + and - lines are the same, 40 each (`ef9955a5ad882fb01e4ce221300c0e78`); the heads alone differed (my cut took the wrong count of head lines, and git writes the function's line after each hunk head).
+
+STATED, NOT MEASURED: that before the turn this file's rows read as not run where its draw ended at once (KIT 190 read it on the runner; the file as it stood was not ridden with a draw that fell).
+
+NOT DONE: the three files still on the list (`ui_kit.lot_O1615`, `page_strips`, `stills_alone` `.test.ts`), each a turn and a ride of its own; a `beforeAll` that runs into its time limit still says nothing in the json report (KIT 190).
+NOT RUN: every other test file; `npm test`; the build; every page check; `npm run marks` (VOID on a sparse tree); `tests/world/kit/ui_kit.lay.test.ts` itself (read by the holding test, not ridden); nothing rode on the record's commit itself but what is named above.
+
 ## KIT 198, THE CHEST'S RIBBON TEST (O1921) DRAWS BY THE KIT'S HELPER AND KEEPS THE DRAW'S FAULT: THE SECOND OF THE SIX FILES KIT 190 LEFT, THE FIRST WITH A ROW THAT MAY WAIT; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (my own row, left NOT DONE by KIT 190 and KIT 197; idle26; written Dec 13, 2026, 5:40:18 AM MT, clock read)
 
 ONE HEAD, local name `agent/world-kit-tenth`, over `99f6ef3d84af97eca6a8e655c2c07973807af341` (KIT 197, what the remote holds as `agent/world-kit-head-plate`, read back 5:18:22 AM MT; over main `48c727d8190b75617725200e34f229c76987478a`, read at KIT 193, not read again). Three commits:

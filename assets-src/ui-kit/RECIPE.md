@@ -2,6 +2,20 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 199, THE RIDE'S LESSON TEST (O1794) DRAWS BY THE KIT'S HELPER AND KEEPS THE DRAW'S FAULT, AND THE HOLDING TEST NOW HOLDS THE LINE BY WHICH A ROW THAT MAY WAIT ASKS PLAINLY: THE THIRD OF THE SIX FILES KIT 190 LEFT; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (my own row, left NOT DONE by KIT 190, KIT 197 and KIT 198; written Dec 13, 2026, MT)
+
+THE TURN is KIT 197's and KIT 198's (below), word for word: the file's own `spawn` out, `const draw = drawBy(TOOL, ROOT)` for it, the body of its `beforeAll` the body of `kept(...)`, `beforeAll(drawn.before, DRAWS_MS);` its one `beforeAll`, `drawn.said();` the first line of each plain row. No expect is taken away or turned and no row's name moves.
+
+THIS FILE: `tests/world/kit/ui_kit.lot_O1794.test.ts`. Four rows open in its text: the folder's row, the loop's measured row, the loop's row that holds a rule, the row of the folder that is gone; the loop runs once for each of its four rows (C19, C12, the lesson plate, C24), so ten tests ride. It is off `WAITING` (three names left: `ui_kit.lot_O1615`, `page_strips`, `stills_alone` `.test.ts`) and holds the third row of `TURNED` in `tests/world/kit/ui_kit.draw_said.test.ts`, with `waits: 1`.
+
+THE ROW THAT MAY WAIT, THE PICK OF KIT 198 (mine, a WORKING pick). The loop's row that holds a rule opens `(browser ? (open ? it.fails : it) : it.skip)`; `open` is true for a row that stands in `OPEN` (today C24 alone). Its two first lines are `if (!open) drawn.said();` and `if (drawn.fell()) return;`: for a row that is not open it is plain and throws the kept fault as every other row; for an open row it returns at once where the draw fell, and the runner reads that red ("Expect test to fail"). The mark stands in the comment over `const drawn` of the file. TO UNDO IT: `drawn.said();` alone as that row's first line and `waits: 0` in the file's row of `TURNED`; then no row may stand in `OPEN` again without this shape.
+
+WHAT THE HOLDING TEST HOLDS SINCE THIS REV, the thing KIT 198 named NOT HELD: the pattern `ASKS_WHILE_PLAIN` of `tests/world/kit/ui_kit.draw_said.test.ts`. The line right over each `if (drawn.fell()) return;` is `if (<a word, or not that word>) drawn.said();`, counted in the lay test's clause and in the turned files' clause, each against the count of the rows that may wait. WHY: without that line a row that may wait, while it is a plain test, returns at once where the draw fell and reads GREEN. MEASURED on this file (a control, not kept in the tree): with the fixture in the tool's place and that line out, the rule's rows of C19, C12 and the lesson plate read "passed" though nothing was drawn. A FILE TURNED FROM HERE whose row may wait writes the two lines one right over the other, the condition one word (with or without `!`), or the clause is red.
+
+MEASURED ON THE FILE ITSELF (controls, not kept in the tree): with the fixture `tests/world/kit/fixtures/draw_said/ends_at_once.mjs` in the tool's place, the file's ten tests are red in the json report: nine hold the tool's code and its own last line, and the rule's row of C24, an expected fail, is red by the runner's own word.
+
+NOT MOVED: the helper, the fixture, the stills tool, every picture, the pack, the register. The rides and the controls: the record of this rev in `work/reports/kit_builder.md`.
+
 ## KIT 198, THE CHEST'S RIBBON TEST (O1921) DRAWS BY THE KIT'S HELPER AND KEEPS THE DRAW'S FAULT: THE SECOND OF THE SIX FILES KIT 190 LEFT, AND THE FIRST WITH A ROW THAT MAY WAIT; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (my own row, left NOT DONE by KIT 190 and KIT 197; written Dec 13, 2026, MT)
 
 THE TURN is KIT 197's (below), word for word: the file's own `spawn` out, `const draw = drawBy(TOOL, ROOT)` for it, the body of its `beforeAll` the body of `kept(...)`, `beforeAll(drawn.before, DRAWS_MS);` its one `beforeAll`, `drawn.said();` the first line of each plain row. No expect is taken away or turned and no row's name moves.
