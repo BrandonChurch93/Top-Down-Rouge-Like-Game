@@ -182,8 +182,8 @@ export interface RunStart {
   firstRun: boolean;
   /** Whether the level was cleared before: the first-clear bonus reads it (exact-rules G3). */
   clearedBefore: boolean;
-  /**
-   * The logical camera rectangle at the Ride, in L. PICK (game-plan/BALANCE-feel.md l.398 to l.404): spawning, the
+  /** Whether the save holds a defeat before this ride. Absent: not told; `false` alone says a first defeat (O2980). */ defeatedBefore?: boolean;
+  /** The logical camera rectangle at the Ride, in L. PICK (game-plan/BALANCE-feel.md l.398 to l.404): spawning, the
    * far removal and the field clearing read the visible rectangle, so the start must hold it; a later change of
    * the window arrives as the input `view`.
    */
