@@ -5,7 +5,7 @@
 // rest of the site; frame.ts: LandRule and the calls). This file holds the rule alone: who carries it, the
 // three rays, their flight.
 import { firstHit, solidsOf, stopsShot } from '../contract/index';
-import type { AnyShape, Ctx, Enemy, Hazard, Solid, State, Vec } from '../contract/index';
+import type { AnyShape, Ctx, DataId, Enemy, Hazard, Solid, State, Vec } from '../contract/index';
 import { cos, hypot, sin } from '../../core/math';
 import { enemyCardNumber } from '../../data/index';
 import { measure, radians } from './bodies';
@@ -141,6 +141,18 @@ function stretch(at: Vec, dir: Vec, a: number, b: number, r: number): AnyShape {
  *    withdrawal) loses its unreleased three as one killed does. To undo: lay `stays: true` for it again and
  *    spend the three in LandRule.died.
  *  - "No residue damage"; the dust of the recovery (l.577) is the picture's alone.
+ *  - the beats (row O3538; game-plan/SOUND.md l.1615, cue A060, "Shatter Shards: shard lines start (0.75 s
+ *    warning)"; l.573, "Sound: pause then a distinct brittle crackle"; SOUND.md l.481, cue E094, "Shatter
+ *    Shards: three shards fly"): the tell is sent here, on the tick the three are laid, with the tick of the
+ *    release; the strike in `tick` below, on the tick of the release, under the body's data id, which a ray
+ *    keeps (`own.body`) because the body may be gone by then (the Wisp is; l.576). Both carry the rule's
+ *    name, which is the name the rays hold in `attack`, and the rays' class (they hurt).
+ *    PICK (the contract's attackBeat, src/sim/contract/events.ts: "one beat of an attack, one event a
+ *    hazard"; "`pos` at 'strike' is where the strike lands"; the plan names one sound for the three, l.481,
+ *    and is silent on which hazard and which place a cast of three is): one tell and one strike a cast, not
+ *    one a ray; `hazard` is the group's id (the first ray's), as one instance and one Graze are the group's
+ *    (l.523, l.575); `pos` of both is the fixed point the three are thrown from. To undo: send the two in a
+ *    loop over the rays with each ray's id and its line's end.
  */
 function cast(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec, bearing: Vec): Hazard[] | null {
   const m = shardMeasures();
@@ -171,13 +183,14 @@ function cast(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec, bearing: Ve
       ownerId: e.id, owner: 'enemies', attack: SHARD_RULE, class: cls, phase: 'tell',
       shape: line, liveAt, endAt: liveAt + flown, once: true, raw: host.raw(cls), card: SHARDS, tellAt: tick,
       mark: { kind: 'boltLine', shape: { ...line }, from: tick },
-      own: { hand: RAY, rule: SHARD_RULE, stays, ox: plain(at.x), oy: plain(at.y), ux: dir.x, uy: dir.y, step, len, r: m.radius },
+      own: { hand: RAY, rule: SHARD_RULE, stays, body: e.body, ox: plain(at.x), oy: plain(at.y), ux: dir.x, uy: dir.y, step, len, r: m.radius },
     };
   });
   const laid = layRule(state, ctx, host, e, 'LandRule.ShatterShardsCap', inits);
   if (!laid || laid.length === 0) return null;
   const group = laid[0]!.id;
   for (const h of laid) h.group = group;
+  ctx.emit({ type: 'attackBeat', id: e.id, hazard: group, body: e.body, attack: SHARD_RULE, class: cls, beat: 'tell', pos: { x: plain(at.x), y: plain(at.y) }, liveAt });
   return laid;
 }
 
@@ -202,11 +215,20 @@ export const shards: LandRule = {
    * skirmisher.ts). Where a disk is follows from the clock alone: nothing is kept from tick to tick. Before
    * its release a ray is its whole line, which is its warning and what the way out was asked of.
    * From the tick of its release a ray outlives its body ("once released", l.576; `own.stays`).
+   * On the tick of the release the cast's one strike is sent (row O3538; cue E094; the PICK at `cast`): once
+   * for a group, by the first of its rays that flies, so that a cast whose rays were spent in their tell
+   * sends none.
    */
-  tick(state: State): void {
+  tick(state: State, ctx: Ctx): void {
     const tick = state.clock.tick;
+    const thrown = new Set<number>();
     for (const h of state.hazards) {
       if (h.own['hand'] !== RAY || h.phase === 'spent' || tick < h.liveAt || tick >= h.endAt) continue;
+      const group = h.group ?? h.id;
+      if (tick === h.liveAt && !thrown.has(group)) {
+        thrown.add(group);
+        ctx.emit({ type: 'attackBeat', id: h.ownerId, hazard: group, body: h.own['body'] as DataId, attack: SHARD_RULE, class: h.class, beat: 'strike', pos: { x: h.own['ox'] as number, y: h.own['oy'] as number } });
+      }
       h.own['stays'] = true;
       const step = h.own['step'] as number;
       const len = h.own['len'] as number;

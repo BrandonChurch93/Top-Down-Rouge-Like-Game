@@ -5,7 +5,7 @@
 // rest of the site; frame.ts: LandRule and the calls). This file holds the rule alone: who carries it, where
 // the ridge stands, the tests of its ground, the raise and the crumble.
 import { firstHit, isHoled, placeFree, solidGap, solidsOf, touchesHoled } from '../contract/index';
-import type { Ctx, Enemy, Hazard, Solid, SolidShape, State, Vec } from '../contract/index';
+import type { AttackBeat, Ctx, DataId, Enemy, Hazard, Solid, SolidShape, State, Vec } from '../contract/index';
 import { hypot } from '../../core/math';
 import { enemyCardNumber } from '../../data/index';
 import { measure, rosterBody } from './bodies';
@@ -292,6 +292,27 @@ function crumble(state: State, h: Hazard): void {
 }
 
 /**
+ * A beat of a ridge (row O3538; game-plan/SOUND.md l.1613, cue A058, "Sand Ridges: a ridge starts (0.70 s
+ * warning)"; l.1614, cue A059, "Sand Ridges: the ridge crumbles after 2.00 s"; l.562, "soft dry rattle,
+ * distinct from the parent attack"): under the rule's name, which the hazard holds in `attack`, at the ridge's
+ * middle, with the class 'none' (the contract's attackBeat, src/sim/contract/events.ts: "'none' for a mark
+ * that hurts nothing (a hazard with `effect`)"). The body's data id is the ridge's own word (`own.body`): the
+ * carrier may be gone when its ridge crumbles.
+ * The tell is sent on the tick the ridge is laid, with the tick it would stand from. The recovery is sent
+ * once: on the tick the solid's time ends ("At solid expiry collision drops immediately. In 0.30 s R1 the
+ * crest breaks inward", l.565), or on the tick of the harmless crumble at the tell's end ("A rejected preview
+ * starts the same fade without showing a raised crest", l.565).
+ * PICK (l.517, "Drop pending or live land effects on an arena boundary or stage end", names no fade; the
+ * enemies' builder's PICK at `died` below, "gone at once ... with no crumble shown"; the plan is silent on a
+ * sound there): a ridge dropped on a boundary, at a giant's death, or spent by another hand before its time
+ * sends no recovery. To undo: send it in `spent` for every ridge, whatever the tick.
+ */
+function beat(ctx: Ctx, h: Hazard, name: AttackBeat): void {
+  const mid = ridgeOf(h).mid;
+  ctx.emit({ type: 'attackBeat', id: h.ownerId, hazard: h.id, body: h.own['body'] as DataId, attack: RIDGE_RULE, class: 'none', beat: name, pos: { x: mid.x, y: mid.y }, ...(name === 'tell' ? { liveAt: h.liveAt } : {}) });
+}
+
+/**
  * "Drop pending or live land effects on an arena boundary or stage end, not merely because their source gets
  * hit" (l.517). True on a tick one of the two falls on, read from the fight and the clock as the contract
  * holds them (BossFight.stage, BossFight.warningUntil, Clock.held), from nothing of a boss's own:
@@ -343,11 +364,13 @@ export const ridges: LandRule = {
     const m = ridgeMeasures();
     const tick = state.clock.tick;
     const liveAt = tick + ctx.ticks(m.tell);
-    layRule(state, ctx, host, e, 'LandRule.SandRidgesCap', [{
+    const laid = layRule(state, ctx, host, e, 'LandRule.SandRidgesCap', [{
       ownerId: e.id, owner: 'enemies', attack: RIDGE_RULE, class: NEUTRAL_CLASS, phase: 'tell',
       shape: shapeOf(ridge), liveAt, endAt: liveAt + ctx.ticks(m.solid), once: false, raw: 0, effect: 'solid', card: RIDGES, tellAt: tick,
-      own: { hand: RIDGE, rule: RIDGE_RULE, stays: true },
+      own: { hand: RIDGE, rule: RIDGE_RULE, stays: true, body: e.body },
     }]);
+    // The ridge's tell (cue A058; `beat` above).
+    for (const h of laid ?? []) beat(ctx, h, 'tell');
   },
 
   /**
@@ -401,8 +424,11 @@ export const ridges: LandRule = {
       const id = !overlapped(state, ctx, shape) && routeRound(state, ctx, ridgeOf(h)) && routeOpen(state, ctx, h)
         ? ctx.modules.field.raise?.(state, ctx, { shape, until: h.endAt, owner: 'enemies', ownerId: h.ownerId, stopsShots: true })
         : undefined;
-      if (id === undefined) crumble(state, h);
-      else h.own['solid'] = id;
+      if (id === undefined) {
+        crumble(state, h);
+        // The rejected preview "starts the same fade" (l.565; cue A059; `beat` above).
+        beat(ctx, h, 'recovery');
+      } else h.own['solid'] = id;
     }
   },
 
@@ -416,6 +442,9 @@ export const ridges: LandRule = {
    * A rest of a site carries the rule's name too (`own.rest`) and holds no crest: it is passed by.
    */
   spent(state: State, ctx: Ctx, _host: Host, h: Hazard): void {
-    if (isRidge(h)) lowerCrest(state, ctx, h);
+    if (!isRidge(h)) return;
+    // The solid's time is over (l.565; cue A059; `beat` above): a ridge that leaves before it sends none here.
+    if (state.clock.tick >= h.endAt) beat(ctx, h, 'recovery');
+    lowerCrest(state, ctx, h);
   },
 };
