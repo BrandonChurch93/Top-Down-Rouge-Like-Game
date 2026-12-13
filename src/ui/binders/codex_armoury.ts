@@ -9,6 +9,7 @@ import { codexHead } from '../codex-head';
 import type { Kept } from './g2/account';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement, LayoutFile } from '../layouts';
+import { nameOnMiddle } from '../name-middle';
 import { closeRoom, fitPills, growOwnWords, ownNeeds, pillPads } from '../own-words';
 import type { Hold, Picked } from '../own-words';
 import { fusions, levels, relics, views, weapons } from '../../data/index';
@@ -289,23 +290,6 @@ function bringSections(elements: LayoutElement[], tiles: readonly { tile: Layout
 }
 
 /**
- * THE NAME OF THE ENTRY SHOWN STANDS BY THE MIDDLE OF ITS BOX (the kit's row (n), tests/world/kit/ui_kit.lay.test.ts;
- * the first reader's row 44; the lead's word of Dec 6, 2026, 3:23 AM MT: "ROW 44: yes, the one-line name on the
- * box's middle"). The carried files cut the name's box for three lines and lay the word at its foot (`valign`),
- * so a name of one line hung low beside the picture it names (MEASURED by the kit: its capitals 27 px under the
- * box's middle on the computer, 39.5 on the iPad, 78.3 and 34 on the phones). The files stay the carry's; the
- * binder takes the word off the foot, and the composer then sets a name of one line by its capitals on the middle
- * of its box (src/ui/compose.ts, the mark `caps`). PICK J96 (LR515; the lead's rule 24 (1)): a name of more lines
- * than one stands by the middle too, so the middle of a name keeps one place as the player walks the tiles,
- * whatever its length; a name that fills its three lines stands as it stood. To undo: leave `valign` as carried.
- */
-function nameOnMiddle(elements: LayoutElement[]): void {
-  const detail = named(elements, 'detail');
-  const title = detail === null ? null : named([detail], 'entry name');
-  if (title !== null) delete title.valign;
-}
-
-/**
  * Lay a view over a copy of a file of the tab. With the file's `room`, the detail's boxes take the height the
  * shown entry's own words need, and the pane scrolls (src/ui/own-words.ts; the manager's mail BUILD-22, Dec 3,
  * 2026, 3:39 AM MT, point 4), and a pill takes its word's width (`pillHold`); without it the boxes stay as
@@ -352,6 +336,7 @@ export function show(elements: LayoutElement[], view: ArmouryView, room?: Room):
   if (chosen !== null && sample !== null && chosen !== sample) retarget(elements, sample, chosen);
   showDetail(elements, view, chosen);
   if (chosen !== null && !isMet(view, chosen)) veil(elements, chosen, dark);
+  // The name of the entry shown stands by the middle of its box (the kit's row (n); ../name-middle.ts, where the composer's pass for a file no binder lays is too).
   nameOnMiddle(elements);
   if (room === undefined) return [];
   growOwnWords(elements, room, isOwn, composed);

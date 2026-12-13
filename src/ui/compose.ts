@@ -14,6 +14,7 @@ import { linesDrawn, linesTold, platedWords, toldMeet } from './line-break';
 import { besideInk, besideRows, boxedPlates, capRooms, capsOf, capsOnPlates, coinFigures, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
 import { headTitles } from './head-room';
+import { namesOnMiddle } from './name-middle';
 import { seatOf } from './seat';
 import { lookOf } from './state-look';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
@@ -1427,7 +1428,9 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   const pictureHigh = (part: string, state?: string): number | null => rowOf(COMMITTED, { part, ...(state !== undefined ? { state } : {}), pt: 1 })?.row.size[1] ?? null;
   // BEFORE ANYTHING ELSE a plate laid by its word's box is made as high as its letters ask, on the file, and takes no row from a piece over it or under it
   // (the lead's order of Dec 6, 2026, 12:03 PM MT and his ruling of 2:20 PM MT; the keeper's row O3097; `boxedIn`, src/ui/strip-words.ts `boxedPlates`).
-  const tall = tallPlates(tallKinds(slotsClear(headTitles(boxedIn(carried, lay, options))), pictureHigh), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
+  // FIRST OF ALL the name of the entry a Codex tab shows is taken off the foot of its box, on a file no binder laid as on a bound one
+  // (the kit's row (n); the lead's order of Dec 9, 2026, 11:14 AM MT: "fixed and by the road alike"; ./name-middle.ts `namesOnMiddle`).
+  const tall = tallPlates(tallKinds(slotsClear(headTitles(boxedIn(namesOnMiddle(carried), lay, options))), pictureHigh), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
   const platedAs = platedWords(
     tall,
     (el) => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null),
