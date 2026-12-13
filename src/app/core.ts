@@ -651,8 +651,8 @@ const MARK_PALETTE = 'danger_mark_palette';
 const CALM = 'calm', CHEST_SCREEN = 'chest', FADED = 1;
 /** The screen of the land's rule, told once (src/ui/binders/land_rules.ts). */
 const RULE_NOTICE = ruleScreens[0];
-/** The Save group, and the end of a moment composed for it after an Export: one use is left, the paused group's form with the tip in `exported` (`save_from_pause_export_done`); the other forms come from src/ui/binders/g2/save-forms.ts. */
-const SETTINGS_SAVE = 'group_save', EXPORT_DONE = '_export_done';
+/** The Save group, and the end of the moment composed for it after an Export (`save_export_done`). */
+const SETTINGS_SAVE = 'group_save';
 /** Where today's build keeps a save (src/ui/save-status-row.ts, SaveScope; `scopeNow`). */
 const BUILD_SCOPE: SaveScope = 'browser';
 /** The ends of the names of a group's forms: for the keys, for touch, for touch with a controller's rows and REMAP KEYS. */
@@ -3794,9 +3794,9 @@ export function createCore(options: CoreOptions): Core {
       // save under a trouble's banner copy and say nothing, as before, and the form outside a run is never shown
       // over a ride (Import and Delete would go live there).
       if (made && menu.id === SETTINGS && aside) {
-        const paused = `${SETTINGS_SAVE.slice(GROUP.length)}${FROM_PAUSE}`, forms = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
-        const form = [`${paused}${EXPORT_DONE}`, `${paused}${EXPORT_DONE}${BUILT}`].find((m) => forms.includes(m));
-        if (troubleNow() === undefined && menu.moment === paused && menu.moment === settingsMoment(SETTINGS_SAVE) && form !== undefined) menu = at(SETTINGS, form);
+        const paused = `${SETTINGS_SAVE.slice(GROUP.length)}${FROM_PAUSE}`;
+        const form = formOfSave({ kept: true, copied: true, paused: true }, settingsHeld());
+        if (troubleNow() === undefined && menu.moment === paused && menu.moment === settingsMoment(SETTINGS_SAVE) && form !== null) menu = at(SETTINGS, form);
         return;
       }
       if (!made || menu.id !== SETTINGS || aside) return;
