@@ -3,6 +3,24 @@
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
 
+## Dec 13, 2026, 12:15 AM MT: O1735, THE SIXTEENTH WORKING SHEET: TAKE 15 OF THE RIGHT SIDE IN TAKE 11'S PLACE; THE RIGHT WALL CUT FROM TAKES 12 AND 15 BY TURNS, THE STUMP'S STRIP LEFT OUT, ITS JOINS LAPPED BY SCRIPT. ONE TAKE FOR THE SHEET; TAKES 13 AND 14 LAID IN THE RECORD. A WORKING LOOK ONLY
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE ORDER: the lead's fb98 (Dec 12, 2026, 11:41 PM MT): ONE take more of take 12's kind in take 11's place, the wall cut from take 12 and the new take by turns on the sixteenth sheet, no further take of the right wall before his word on it; the broken stump and the level lines cured with the new take "or to say why not"; the squat slabs named on every sheet.
+- WHAT MOVED: new: `assets-src/walls-la2/original/rim_side_right_t5.png` (take 15), `prompts/take15_side_right.txt`, `proof_sixteenth.py`, `sixteenth-sheet-faults.txt`, three pages and `sixteenth-sheet.json` under `proof/`; and, made before take 15 for the slabs' cure and on no sheet yet: `original/rim_run_top_t2.png` (take 13), `original/rim_side_upright_t2.png` (take 14), `take13_input.py`, `prompts/take13_input.json`, `prompts/take13_input_run_top_no_stone.png`, `prompts/take13_input_approved_stones.png`, `prompts/take13_run_top.txt`, `prompts/take14_side_left.txt`. `assets-src/walls-la2/RECIPE.md`: the SIXTEENTH SHEET's section, lines added only. `ASSETS.md`: THREE rows at the end of the table Pictures (takes 13, 14, 15), eight cells each. No file of src, of tests, of make.py or of make.json moves; nothing in a pack; no key.
+- TAKE 15 (Dec 12, 2026, 11:44 PM MT; `generate_image`, model `gpt_image_2_6_sunburst`; one call, one take; 731x2152 RGBA, sha256 `2c874b922d26ad04787f1f8af091f58224340272c822e2ac517be3445afece0f`): no stone, no stump; two strips of four trees each, unlike one another; ivy alone at all four ends.
+- THE STUMP: it stands in take 12's strip a, which a new take cannot cure; that strip is left out. The wall is three pieces (15b, 12b, 15a), 63.937 L before it begins anew (the fifteenth sheet's four: 86.954 L).
+- THE LEVEL LINES: a join's other half is take 12's end, so a new take alone cannot cure them; by script the ends of two pieces lap over 48 px of the take with make.py's own ragged edge between them, no px blended, none painted. Shown level and lapped at twice the px, three joins.
+- THE SHEET: three pages written straight into `proof/` (K1's cure of 11:44 PM MT: no pages in scratch): the first page, and the lapped wall down its whole length in four stills on two pages at the game's own px on the upright phone.
+- SEEN BY ME (by eye; a reader's eye is owed): no stump, nothing lighter than moss and flowers; lapped, no line across at any of the three joins at twice the px; no one tree copied in any window. FAULTS I NAME: take 15's twisted and bowed trunks are broader than asked and take 12's knotted oak stands as it stood (more bark at the line than the left, less than on the fifteenth sheet); a leaf cut by the lap's edge here and there; where the wall begins anew take 15's second strip meets its own first; THE SQUAT SLABS STAND, not cured (take 4's on this sheet's left wall).
+- MEASURED BY THE SCRIPT, as drawn within 0.7 L past the line, of 255: the left wall 45.01, this wall 45.3 joined level, 45.36 lapped (the fifteenth sheet's: 41.92).
+- O3409 (the lead's kp124 (3), 11:49 PM MT), answered in one line to the lead and the keeper at 11:56 PM MT: YES, the browner patch of the marks painter's still is the floor's own worn earth, the course `wear` of land 1 (`src/world/floors/look.ts` l.221), under the grass and under every mark; which of its five frames lies there is UNKNOWN (not read from the layout). No take, nothing built.
+- COUNTED: this sheet 1 made, 1 kept as working; the rim 15 made, 15 kept; land 2 in all 26 made, 26 kept as working, 0 approved.
+- RIDES, MEASURED, each alone and niced: see the commit's message. The proof script: three whole runs (a placeholder; one stopped by its own assert, a page over 3,000,000 B; the pages).
+- NOT DONE: the slabs' cure on a sheet (takes 13 and 14: the seventeenth); the lower run and the lower two corners; nothing cut into a piece of the repo; no further take of the right wall before the lead's word.
+
+
 ## Dec 12, 2026, 11:29 PM MT: O1735, THE FIFTEENTH WORKING SHEET: TAKE 12 OF THE RIGHT SIDE AND THE RIGHT WALL CUT FROM TAKES 11 AND 12 BY TURNS, DOWN ITS WHOLE LENGTH. ONE TAKE. A WORKING LOOK ONLY
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
