@@ -32,6 +32,10 @@
 //     given back whole, to be named in the line and the record. Refused under --gate and without --frames (every
 //     other run rides this tree's own build: the gate's record names the tree's own site), with --fake (that
 //     run makes its own site), and for a folder that holds no index.html. With no --site: null, and the run builds and rides its own as before.
+//  6. siteSaid(fake, site): the word of the run's OPENING line for the site it rides: this tree's own build,
+//     the folder of --site by its whole path with the word that it is not this tree's own build, or the fake
+//     page. Found by the browser's ride of Dec 13, 2026, 2:21 AM MT: with --site the opening line still said
+//     "the built site (dist/)", and only the last line named the folder truly.
 // PICK (the row names "the named window's own" family and no window by a finger that its device has not): the
 // pair wide-touch, which no leg rides unless --pairs names it, opens the computer's window with a finger, and
 // the window rule lays a touch window as no computer (src/core/window.ts). Such a leg stops with the word like
@@ -53,6 +57,7 @@ type Said = { own: string; ok: boolean; text: string; fault: string | null };
 /** The doors this test asks of the play proof (read through a cast: on the head before the cure they are not there, and each case says so by name). */
 const doors = playproof as unknown as {
   framesSite?: (words: Record<string, unknown>, gate: string | null) => string | null;
+  siteSaid?: (fake: boolean, site: string | null) => string;
   frameTouch?: (window: Spec, input: string) => boolean;
   frameLaid?: (window: Spec, input: string, laid: Laid | null | undefined) => Said;
 };
@@ -210,6 +215,28 @@ describe('the built site of the legs alone (--site)', () => {
     expect(from).toBeGreaterThan(-1);
     expect(run).toContain('...(otherSite === null ? {} : { site: otherSite })');
     expect(run).toContain('${otherSite === null ? \'\' : `; THE PAGE RIDDEN IS THE BUILT SITE OF ${otherSite}, not this tree\'s own build`}');
+  });
+});
+
+describe('the opening line of a run names the site it rides', () => {
+  const folder = join(import.meta.dirname, '..', '..');
+
+  it('names the folder of --site whole and that it is not this tree\'s own build, and never dist/ for it', () => {
+    const said = door('siteSaid')(false, folder);
+    expect(said).toContain(folder);
+    expect(said).toContain('not this tree\'s own build');
+    expect(said).not.toContain('(dist/)');
+  });
+
+  it('names this tree\'s own build where no folder is given, and the fake page where the run makes its own', () => {
+    expect(door('siteSaid')(false, null)).toContain('(dist/)');
+    expect(door('siteSaid')(true, null)).toContain('FAKE PAGE');
+    expect(door('siteSaid')(true, null)).not.toContain('(dist/)');
+  });
+
+  it('is the word the run prints: the opening line is made by it alone', () => {
+    expect(SOURCE.includes('console.log(`playproof: ${siteSaid(fake, otherSite)}; browser ${launched.version}'), 'the opening line is made by siteSaid').toBe(true);
+    expect(SOURCE.includes(": 'the built site (dist/)'}; browser"), 'the opening line still types dist/ for every site').toBe(false);
   });
 });
 
