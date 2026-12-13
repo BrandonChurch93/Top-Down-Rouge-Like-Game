@@ -8,6 +8,77 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 1:11 PM MT, ROW O3779: THE ICE'S COMING MEASURED: THE TOUCH'S OWN TICK IS ASKED IN THE STRIP (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: 0719ae11aead4c8dd8f0e73c8da6e2eb6cecde9e (row O3774 and its entry, below) was
+pushed at 1:03:57 to 1:03:59 PM MT (my clock) to agent/world-bodies-o1607 (185bcdeb to 0719ae11, MEASURED by
+ls-remote before and after in the script's print, the AFTER line read by me against the sha) behind floor
+reader 2's PASSED of the tip and his own line (1:03:31 by his clock), under the standing leave; K1 read it
+back at 1:04:36 PM by his clock. The lead has it as bod273, the keeper by its full sha (held for his rev 326).
+
+SLIPS, mine, since the entry below: ONE, in my own scratch, caught by me before anything left my seat.
+My first build of the second text laid the title's apostrophe bare inside the quoted title (a broken text). I
+saw it in the diff, built the text anew with the escaped form and said it in the looked-for. Nothing of the
+tree or the store touched. What I do now: a text made by a script is read in its diff before its sum is taken.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+ROW O3779 (1:07 PM by his clock): tests/world/bodies/ice-come.test.ts, read whole (l.1 to l.91, 5 cases by a
+search of the whole file). The fourth case's title ended "and the first held picture is not the last free
+one". No line asked that the touch's own tick (k 0) is in the coming strip, and none asked its picture
+against the one before: a record whose strip had no tick of the touch was green.
+THE CURE, a test alone, in that case: ONE new expect (l.68: a tick k 0 is in the strip, the window in the
+line) under two lines of comment, 3 lines after l.65; and THE TITLE's last words turned to what is asked
+("and the touch's own tick is in the strip", l.60). 4 lines in, 1 out; no expect out; the case count stays 5.
+No source of the game, no byte of the record and no file of another seat is turned.
+
+THREE LINES FOR THE LEAD (pr247 (2)(c): a written line stands against a pick of mine; nothing waits on it):
+(1) WHAT MY FIRST TEXT ASKED BESIDE: that the record's count of the pixels that differ between the touch's
+    picture and the picture of the tick before is over none (the title's old words, asked).
+(2) THE LINE AGAINST IT: the file's own header, l.8, "NO FIGURE OF THE LOOK IS HELD AS A PASS" (the lead's b5,
+    Dec 9, 1:51 PM MT). Floor reader 2's read (1:06:18 by his clock): the count is taken from two pictures,
+    and a look that lets the ice come in from nothing on the touch's tick would be red while the rules are right.
+(3) MY PICK WAS that it stand (it asks only that two pictures are not one); FLOOR READER 2'S, that it go out.
+    IT IS OUT, before anything rode; the comment says what no line asks and why. If the lead wants it asked,
+    it is one line and one control (the copy stands ready in my scratch, not ridden).
+THE TITLE: floor reader 2 left me two ways (turn its last words, or leave them and say in the comment that no
+line asks them). MY PICK, a working pick read by him: the title turned, so that it says what is asked.
+
+THE COMMIT: 2e52963c1e7d6a58164f6b461073dc9e55334aee over 0719ae11, one path, 4 lines in and 1 out. The first
+texts were read whole by floor reader 2 (1:06:18 by his clock: the second expect out); the second texts (the
+new text, the diff, the looked-for, the sums; the runner's bytes as he had read them, the runner of row O3774
+with its names turned by sed, one control name less) read by him, NO LINE AGAINST, his GO (1:08:03 by his
+clock); the message and the staged list CLEARED by him (1:10:32 by his clock); his PASSED of the commit,
+1:11:34 by his clock.
+
+MEASURED, Dec 13, 2026, MT (my clock), the file ONE call alone each time, niced, --fsModuleCache=false, node 0
+before each, free room 3,709 MB throughout; four calls, each once, each as written before it rode:
+- OLD, the text as it lay (4eb0fcd2…): 5 of 5 (1:08:25 to 1:08:26 PM).
+- GREEN, the new text (981c1ee4…): 5 of 5 (1:08:41 to 1:08:43 PM).
+- ONE CONTROL: IT TURNED A COPY OF A RECORD AND NO CODE OF THE GAME. The record is a made file of a maker
+  (assets-src/body-ice/proof/come-measures.json, come-proof.py over a browser's measure). The control is a
+  copy of it with ONE line turned (l.55, the wide window's coming strip: the tick's k 0 to 7, no tick of the
+  touch left); laid over the record by cp for the one ride and the record laid back by its sum (6091a1c8…) in
+  the same step by the runner, the sum read once more by me; never staged; the maker not run. Named anew to
+  K1 before any call (his YES, once, 1:06:42 by his clock; for the four calls, 1:07:36 by his clock).
+  cA: RED at l.68 and at no other (1:08:52 to 1:08:54 PM): ONE AssertionError (wide: expected false to be
+  true) and no other kind of error, 1 failed and 4 passed, at the line written before its ride. The status
+  before the first call: clean; after the last: the test file alone; the record in no status line at any read.
+- The type check once, alone, after the last turn: exit 0, the compiler wrote no line (1:09:05 to 1:09:19 PM).
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and
+held.test.ts (bod235); the control on the OLD text (that the old text passes it is STATED by reading); the
+maker and its browser's measure; the second control of my first text (out with its expect).
+NOT SEEN RED: the phone's strip without its tick of the touch (the same line, the walk's second turn; STATED
+by reading).
+NOT ASKED by the new line: the picture of the touch's tick against the one before (out, b5); that the strip
+has one tick k 0 and no second.
+STILL HELD, seen in files read whole and not taken yet: tests/world/bodies/ice-come.test.ts, its second thing
+(the fifth case asks no tick before the death and none on it); tests/world/bodies/ice-offers.test.ts, read
+whole (l.1 to l.123), one thing weighed (its last case shows no file read by its walker). Each comes to floor
+reader 2 and the keeper as a row of its own before anything is laid.
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): NOTHING IS LAID and no test of it is
+committed before the lead's word on the effects painter's sheet. Not come by this entry.
+
 ## Dec 13, 2026, 12:59 PM MT, ROW O3774: THE ICE'S ALLOWANCE MEASURED: A LAY'S SUMS ARE ASKED AGAINST ITS OWN CASES (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
 
 BEFORE THIS ROW, owed to this file: 185bcdebcf67301abd0817b44a4400a1d532fd2e (row O3770 and its entry, below) was
