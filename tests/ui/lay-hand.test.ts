@@ -1,0 +1,306 @@
+// THE LEVEL UP HAND IS LAID BY A SCRIPT, BY THE BOXES OF THE PLAN (the lead's sa145 and sm108 of Dec 12, 2026:
+// "Your script lays the three layouts of the plans point 6 from its points, none by hand, for every moment of the
+// hand and the three Text sizes ... The failing test first, by boxes"). kit/addenda/037-level-up-is-a-moment.md
+// rules 4, 5 and 8; kit/addenda/038-level-up-keeps-one-margin.md rules 2 to 5. THE PHONE HELD ON ITS SIDE FIRST.
+//
+// What a player sees in a file laid so: LEVEL UP at the top and four tools at the bottom, as far from their
+// edges as each other; the hint and three cards in a row between them, with as much air above as below; the
+// build's two rows lit over the dim and covered by no tag; gold, kills and Pause where the HUD has them,
+// touched by nothing; four tools with a count each and no caption; at Text 125 and 150 larger letters on cards
+// of the same width.
+//
+// No number of the game is typed here: the plan's figures are read from the script's own table of inputs
+// (src/ui/lay-hand.inputs.json), the window from rules.json, the HUD's boxes from the HUD's own file, what a hand
+// says from the carried moment, a capital's height from face-ink.json. STAND-INS of the files (said in each):
+// the tools are the kit's small button and its count badge; the plate behind LEVEL UP and the hint's shade are
+// plain fills.
+import './fit/limit-files';
+import { spawnSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import rules from '../../src/data/ui/rules.json';
+import { compose } from '../../src/ui/compose';
+import ink from '../../src/ui/face-ink.json';
+import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
+import { pinnedRect } from '../../src/ui/window-rule';
+import type { Pin } from '../../src/ui/window-rule';
+import { nameOf, words } from '../../src/ui/words';
+import { WINDOWS } from '../app/hand-head';
+import { makeCore } from '../app/helpers';
+
+const SCRIPT = 'src/ui/lay-hand.mjs';
+const INPUTS_FILE = 'src/ui/lay-hand.inputs.json';
+const SCREEN = 'level_up';
+const LAID = `src/ui/laid/${SCREEN}`;
+const CARRIED = `src/ui/layouts/${SCREEN}`;
+const HUD = 'src/ui/layouts/hud/hud_wave';
+const MAKE = `make them: node ${SCRIPT}`;
+
+interface Family { window_pt: number[]; card_pt: number[]; tool_pt: number }
+interface Inputs {
+  floors: { finger_pt: number; text_pt: number };
+  rule: { within_pt: number; rows_clear_pt: number };
+  families: Record<string, Family>;
+  tools: { order: string[]; count_pt: number };
+  heading: { plate_max_pt: number; clear_pt: number };
+}
+const inputs = (existsSync(INPUTS_FILE) ? JSON.parse(readFileSync(INPUTS_FILE, 'utf8')) : { floors: {}, rule: {}, families: {}, tools: { order: [] }, heading: {} }) as Inputs;
+const SCALES = rules.text_scales;
+/** A file's ending names its Text size in parts of a hundred (`_t125`), as the carried files are named. */
+const PER_CENT = 100;
+/** The middle of a length is its half. */
+const HALVES = 2;
+const ending = (scale: number) => (scale === SCALES[0] ? '' : `_t${Math.round(scale * PER_CENT)}`);
+const CAPS = (ink.weights as Record<string, { caps: number }>)['700']!.caps;
+/** The windows the lead's order names, in its order; the first alone is laid today (sa145 (4)). */
+const FAMILIES = ['sideways_phone'];
+const moments = (family: string) => readdirSync(CARRIED).filter((name) => name.endsWith(`_${family}.json`)).map((name) => name.slice(0, -`_${family}.json`.length)).sort();
+const json = (path: string) => JSON.parse(readFileSync(path, 'utf8')) as LayoutFile;
+
+type Box = { name: string; x: number; y: number; w: number; h: number; el: LayoutElement };
+/** Every piece of a file with its box in the window's points, a child's from its parent's corner. */
+function flat(elements: readonly LayoutElement[], dx = 0, dy = 0): Box[] {
+  const out: Box[] = [];
+  for (const el of elements) {
+    if (!Array.isArray(el.box)) continue;
+    const [x, y, w, h] = el.box as number[];
+    out.push({ name: el.name, x: dx + x!, y: dy + y!, w: w!, h: h!, el });
+    out.push(...flat(el.children ?? [], dx + x!, dy + y!));
+  }
+  return out;
+}
+const foot = (b: Box) => b.y + b.h;
+const right = (b: Box) => b.x + b.w;
+const touch = (a: Box, b: Box) => a.x < right(b) && b.x < right(a) && a.y < foot(b) && b.y < foot(a);
+const isRow = (name: string) => /^(weapon|relic) slot /.test(name);
+const isHand = (name: string) => /^(head |hint|card |tool )/.test(name);
+
+interface Hand { name: string; family: string; scale: number; file: LayoutFile; carried: LayoutFile; hud: LayoutFile; all: Box[]; hand: Box[]; f: Family; W: number; H: number }
+const hands: Hand[] = [];
+const missing: string[] = [];
+for (const family of FAMILIES) for (const moment of moments(family)) for (const scale of SCALES) {
+  const name = `${moment}_${family}${ending(scale)}.json`;
+  if (!existsSync(`${LAID}/${name}`)) { missing.push(name); continue; }
+  const file = json(`${LAID}/${name}`);
+  const all = flat(file.elements);
+  const top = file.elements.filter((el) => isHand(el.name));
+  const f = inputs.families[family]!;
+  hands.push({ name, family, scale, file, carried: json(`${CARRIED}/${moment}_${family}.json`), hud: json(`${HUD}_${family}${ending(scale)}.json`), all, hand: flat(top), f, W: f.window_pt[0]!, H: f.window_pt[1]! });
+}
+const one = (h: Hand, name: string): Box => {
+  const found = h.all.filter((b) => b.name === name);
+  expect(found.length, `${h.name}: one piece named "${name}"`).toBe(1);
+  return found[0]!;
+};
+const cardsOf = (h: Hand) => h.file.elements.filter((el) => el.name.startsWith('card ')).map((el) => one(h, el.name));
+const toolsOf = (h: Hand) => inputs.tools.order.map((id) => `tool ${id}`).filter((name) => h.carried.elements.some((el) => el.name === name)).map((name) => one(h, name));
+const inkTop = (b: Box, scale: number) => b.y + b.h / 2 - (CAPS * b.el.size! * (b.el.scales === false ? 1 : scale)) / 2;
+
+describe('the Level up hand is laid by its script, by the boxes of the plan (addenda 037 rule 8 and 038)', () => {
+  it('every moment of the hand stands laid for the three Text sizes, and each file is what the script lays', () => {
+    expect(existsSync(INPUTS_FILE), `${INPUTS_FILE}: the table of the plan's figures`).toBe(true);
+    expect(missing, MAKE).toEqual([]);
+    expect(hands.length).toBe(FAMILIES.reduce((n, family) => n + moments(family).length * SCALES.length, 0));
+    expect(hands.length).toBeGreaterThan(0);
+    const check = spawnSync(process.execPath, [SCRIPT, '--check'], { encoding: 'utf8' });
+    expect(`${check.status}: ${check.stdout}${check.stderr}`.trim(), MAKE).toMatch(/^0: /);
+  });
+
+  it('gold, kills and Pause stand where the HUD has them and no piece of the hand touches them (sm108, F1)', () => {
+    expect(hands.length).toBeGreaterThan(0);
+    for (const h of hands) {
+      for (const name of ['gold plate', 'kills plate', 'Pause']) {
+        const hud = h.hud.elements.find((el) => el.name === name)!;
+        const laid = one(h, name);
+        expect([laid.el.box, laid.el.pin], `${h.name}: ${name}`).toEqual([hud.box, hud.pin]);
+        expect(h.hand.filter((b) => touch(b, laid)).map((b) => b.name), `${h.name}: on ${name}`).toEqual([]);
+      }
+    }
+  });
+
+  it('the build\'s rows stand lit over the dim at the HUD\'s boxes, the rest of the HUD under it, and no piece of the hand lies on a row', () => {
+    expect(hands.length).toBeGreaterThan(0);
+    for (const h of hands) {
+      const names = h.file.elements.map((el) => el.name);
+      const dim = names.indexOf('dim layer');
+      expect(dim, `${h.name}: a dim layer`).toBeGreaterThan(0);
+      const rows = h.hud.elements.filter((el) => isRow(el.name));
+      expect(rows.length).toBeGreaterThan(0);
+      for (const row of rows) {
+        const at = names.indexOf(row.name);
+        expect(at, `${h.name}: ${row.name} over the dim`).toBeGreaterThan(dim);
+        expect(h.file.elements[at], `${h.name}: ${row.name}`).toEqual(row);
+        const box = one(h, row.name);
+        expect(h.hand.filter((b) => touch(b, box)).map((b) => b.name), `${h.name}: on ${row.name}`).toEqual([]);
+      }
+      for (const el of h.hud.elements.filter((piece) => piece.pin !== undefined && !isRow(piece.name))) {
+        const at = names.indexOf(el.name);
+        expect(at >= 0 && at < dim, `${h.name}: ${el.name} under the dim`).toBe(true);
+      }
+      expect(names.slice(dim + 1).every((name) => isRow(name) || isHand(name)), `${h.name}: over the dim the rows and the hand alone`).toBe(true);
+    }
+  });
+
+  it('the top of a card\'s tag stays the plan\'s clear under the build\'s rows (038 l.43, rule 5)', () => {
+    expect(hands.length).toBeGreaterThan(0);
+    let tags = 0;
+    for (const h of hands) {
+      const rowsFoot = Math.max(...flat(h.hud.elements.filter((el) => isRow(el.name))).map(foot));
+      for (const tag of h.hand.filter((b) => b.name.startsWith('badge '))) {
+        tags += 1;
+        expect(tag.y, `${h.name}: ${tag.name}`).toBeGreaterThanOrEqual(rowsFoot + inputs.rule.rows_clear_pt);
+      }
+    }
+    expect(tags).toBeGreaterThan(0);
+  });
+
+  it('038 rule 3 (a): the tools\' rim stands as far over the bottom edge as the ink of LEVEL UP under the top edge', () => {
+    expect(hands.length).toBeGreaterThan(0);
+    for (const h of hands) {
+      const top = inkTop(one(h, 'head word'), h.scale);
+      const under = h.H - Math.max(...toolsOf(h).map(foot));
+      expect(top, `${h.name}: the ink of LEVEL UP inside the window`).toBeGreaterThan(0);
+      expect(Math.abs(top - under), `${h.name}: ${top} over, ${under} under`).toBeLessThanOrEqual(inputs.rule.within_pt);
+    }
+  });
+
+  it('038 rule 3 (b) and (c): as much clear from the pill to the ink of the hint as from the cards to the count plates, and every group centred across', () => {
+    expect(hands.length).toBeGreaterThan(0);
+    for (const h of hands) {
+      const pill = one(h, 'head pill'), hint = one(h, 'hint'), cards = cardsOf(h), tools = toolsOf(h);
+      const counts = h.hand.filter((b) => / (count|xp)$/.test(b.name));
+      expect(counts.length, `${h.name}: count plates`).toBeGreaterThan(0);
+      const upper = inkTop(hint, h.scale) - foot(pill);
+      const lower = Math.min(...counts.map((b) => b.y)) - Math.max(...cards.map(foot));
+      expect(upper, `${h.name}: the upper gap`).toBeGreaterThanOrEqual(0);
+      expect(lower, `${h.name}: the lower gap`).toBeGreaterThanOrEqual(0);
+      expect(Math.abs(upper - lower), `${h.name}: ${upper} above, ${lower} below`).toBeLessThanOrEqual(inputs.rule.within_pt);
+      for (const group of [[one(h, 'head word')], [pill], cards, tools]) {
+        const left = Math.min(...group.map((b) => b.x)), over = h.W - Math.max(...group.map(right));
+        expect(Math.abs(left - over), `${h.name}: ${group[0]!.name} centred`).toBeLessThanOrEqual(inputs.rule.within_pt);
+      }
+      // THE HINT stands in the middle too. PICK (the script's; no line of 037 or 038 says where the line goes
+      // when it is wider than the room beside the build's rows, and 038 l.43 says "The lit build rows are
+      // never covered"): where the line in the middle would lie on a row beside it, it starts the rule's clear
+      // to the right of that row instead, and only there. To undo: the hint joins the groups above.
+      const beside = flat(h.hud.elements.filter((el) => isRow(el.name))).filter((row) => row.y < foot(hint) && hint.y < foot(row) && row.x < h.W / HALVES);
+      const rowsRight = Math.max(...beside.map(right), -Infinity);
+      const middle = (h.W - hint.w) / HALVES;
+      const owed = Math.max(middle, rowsRight + inputs.rule.rows_clear_pt);
+      expect(Math.abs(hint.x - owed), `${h.name}: the hint at ${hint.x}, its middle ${middle}, the rows end at ${rowsRight}`).toBeLessThanOrEqual(inputs.rule.within_pt);
+      // Top to bottom, none on another: the letters, the pill, the hint, the cards with their tags, the tools.
+      const tagsTop = Math.min(...cards.map((b) => b.y), ...h.hand.filter((b) => b.name.startsWith('badge ')).map((b) => b.y));
+      const order = [inkTop(one(h, 'head word'), h.scale), pill.y, foot(pill), hint.y, foot(hint), tagsTop, Math.max(...cards.map(foot)), Math.min(...counts.map((b) => b.y))];
+      expect(order, `${h.name}: top to bottom`).toEqual([...order].sort((a, b) => a - b));
+    }
+  });
+
+  it('the plate behind LEVEL UP holds the letters, is no wider than its room and stands clear of the health bar and the gold plate (sm108, F4 (c))', () => {
+    expect(hands.length).toBeGreaterThan(0);
+    for (const h of hands) {
+      const plate = one(h, 'head plate'), word = one(h, 'head word');
+      expect(plate.w, `${h.name}: the plate's width`).toBeLessThanOrEqual(inputs.heading.plate_max_pt);
+      // The ink of the capitals: as far under the box's top as over its foot.
+      const ink = inkTop(word, h.scale), inkFoot = word.y + foot(word) - ink;
+      expect(plate.x <= word.x && right(word) <= right(plate), `${h.name}: the letters on the plate, across`).toBe(true);
+      expect(plate.y <= ink && inkFoot <= foot(plate), `${h.name}: the letters' ink ${ink} to ${inkFoot} on the plate ${plate.y} to ${foot(plate)}`).toBe(true);
+      for (const name of ['health bar', 'gold plate']) {
+        const near = one(h, name), clear = inputs.heading.clear_pt;
+        const grown: Box = { ...plate, x: plate.x - clear, y: plate.y - clear, w: plate.w + clear + clear, h: plate.h + clear + clear };
+        expect(touch(grown, near), `${h.name}: the plate nearer than its clear to ${name}`).toBe(false);
+      }
+    }
+  });
+
+  it('the floors of LR125 as addendum 037 rule 8 holds them: every finger control the floor square or more, no letters under the floor', () => {
+    expect(hands.length).toBeGreaterThan(0);
+    for (const h of hands) {
+      for (const b of [...cardsOf(h), ...toolsOf(h)]) {
+        expect(Math.min(b.w, b.h), `${h.name}: ${b.name}`).toBeGreaterThanOrEqual(inputs.floors.finger_pt);
+      }
+      const worded = h.hand.filter((b) => b.el.size !== undefined);
+      expect(worded.length).toBeGreaterThan(0);
+      for (const b of worded) {
+        expect(b.el.size! * (b.el.scales === false ? 1 : h.scale), `${h.name}: ${b.name}`).toBeGreaterThanOrEqual(inputs.floors.text_pt);
+      }
+    }
+  });
+
+  it('the cards keep their width at Text 125 and 150, stand in one row of one height, and say what the carried moment says', () => {
+    expect(hands.length).toBeGreaterThan(0);
+    for (const h of hands) {
+      const cards = cardsOf(h);
+      const carried = h.carried.elements.filter((el) => el.name.startsWith('card '));
+      expect(cards.map((b) => b.name), h.name).toEqual(carried.map((el) => el.name));
+      expect(cards.length).toBeGreaterThan(0);
+      for (const [i, card] of cards.entries()) {
+        expect(card.w, `${h.name}: ${card.name} wide`).toBe(h.f.card_pt[0]);
+        expect([card.y, card.h], `${h.name}: ${card.name} in the row`).toEqual([cards[0]!.y, cards[0]!.h]);
+        if (i > 0) expect(card.x, `${h.name}: ${card.name} beside its neighbour`).toBeGreaterThan(right(cards[i - 1]!));
+        const own = card.name.slice('card '.length);
+        const was = carried[i]!.children ?? [];
+        const said = (el: LayoutElement | undefined) => (el === undefined ? undefined : [el.text_key, el.name_id, el.vars]);
+        expect(said(card.el.children!.find((el) => el.name === `${own} name`)), `${h.name}: ${own} name`).toEqual(said(was.find((el) => el.name === `${own} name`)));
+        const line = was.find((el) => el.name === `${own} description`) ?? was.find((el) => el.name === `${own} stat 1`);
+        expect(said(card.el.children!.find((el) => el.name === `${own} line`)), `${h.name}: ${own} line`).toEqual(said(line));
+        // Every piece of a card inside it, but the tags, which stand on its top edge.
+        for (const b of flat(card.el.children!, card.x, card.y).filter((piece) => !piece.name.startsWith('badge '))) {
+          expect(b.x >= card.x && right(b) <= right(card) && b.y >= card.y && foot(b) <= foot(card), `${h.name}: ${b.name} inside ${card.name}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('four tools at their true boxes, no caption on one (037 rule 5), a count plate on the rim of each that holds charges and Skip\'s plate on their line', () => {
+    expect(hands.length).toBeGreaterThan(0);
+    for (const h of hands) {
+      const tools = toolsOf(h);
+      expect(tools.length, `${h.name}: tools`).toBe(inputs.tools.order.length);
+      for (const [i, tool] of tools.entries()) {
+        expect([tool.w, tool.h], `${h.name}: ${tool.name}`).toEqual([h.f.tool_pt, h.f.tool_pt]);
+        expect([tool.el.text_key, tool.el.text, (tool.el.children ?? []).length], `${h.name}: ${tool.name} says nothing at rest`).toEqual([undefined, undefined, 0]);
+        expect(tool.y, `${h.name}: ${tool.name} in the row`).toBe(tools[0]!.y);
+        if (i > 0) expect(tool.x, `${h.name}: ${tool.name} beside its neighbour`).toBeGreaterThan(right(tools[i - 1]!));
+        const was = h.carried.elements.find((el) => el.name === tool.name)!;
+        const count = h.hand.find((b) => b.name === `${tool.name} count`);
+        const xp = h.hand.find((b) => b.name === `${tool.name} xp`);
+        if (was.vars?.['charges'] !== undefined) {
+          expect(count, `${h.name}: ${tool.name} count`).toBeDefined();
+          expect(count!.el.text, `${h.name}: ${tool.name} count`).toBe(String(was.vars['charges']));
+          expect([count!.w, count!.h], `${h.name}: ${tool.name} count`).toEqual([inputs.tools.count_pt, inputs.tools.count_pt]);
+          const far = Math.hypot(count!.x + count!.w / 2 - (tool.x + tool.w / 2), count!.y + count!.h / 2 - (tool.y + tool.h / 2));
+          expect(Math.abs(far - tool.w / 2), `${h.name}: ${tool.name} count on the rim`).toBeLessThanOrEqual(inputs.rule.within_pt);
+          expect(count!.y < tool.y && count!.x + count!.w / 2 > tool.x + tool.w / 2, `${h.name}: ${tool.name} count up and to the right`).toBe(true);
+        }
+        const number = (was.children ?? []).find((el) => el.vars !== undefined);
+        if (number !== undefined) {
+          expect([xp?.el.text_key, xp?.el.vars], `${h.name}: ${tool.name} xp`).toEqual([number.text_key, number.vars]);
+          expect(Math.abs(xp!.x + xp!.w / 2 - (tool.x + tool.w / 2)), `${h.name}: ${tool.name} xp centred on its circle`).toBeLessThanOrEqual(inputs.rule.within_pt);
+        }
+        for (const plate of [count, xp].filter((b): b is Box => b !== undefined)) {
+          expect(h.hand.filter((b) => b !== plate && b !== tool && / (count|xp)$/.test(b.name) && touch(b, plate)).map((b) => b.name), `${h.name}: on ${plate.name}`).toEqual([]);
+        }
+      }
+    }
+  });
+
+  it('the page\'s composer lays each file: every card and every tool a control at its own box in the window', () => {
+    expect(hands.length).toBeGreaterThan(0);
+    let composed = 0;
+    for (const window of WINDOWS) {
+      const core = makeCore(window);
+      const lay = core.layout();
+      for (const h of hands.filter((hand) => hand.family === lay.family)) {
+        composed += 1;
+        const { controls } = compose(h.file, lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale });
+        for (const b of [...cardsOf(h), ...toolsOf(h)]) {
+          const control = controls.filter((c) => c.name === b.name);
+          expect(control.length, `${h.name}: ${b.name} a control`).toBe(1);
+          const at = pinnedRect(lay, { x: b.x, y: b.y, width: b.w, height: b.h }, b.el.pin as Pin);
+          for (const side of ['x', 'y', 'width', 'height'] as const) expect(Math.abs(control[0]!.drawn[side] - at[side]), `${h.name}: ${b.name} ${side}`).toBeLessThanOrEqual(lay.pxPerUnit * inputs.rule.within_pt);
+        }
+      }
+    }
+    expect(composed, 'every laid file composed in a window of its family').toBe(hands.length);
+  });
+});
