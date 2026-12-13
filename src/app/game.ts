@@ -68,6 +68,7 @@ import { underCatch } from './ride-fault';
 import type { ReviewDoor } from './review-door';
 import { overRide, withPaintings } from './title-art';
 import { underBanner } from './leave-banner';
+import { LOST, stoodUnder, underLost } from './lost-over';
 import { DISPLAY_DOORS, DisplayDoors, valuesOf } from './display-doors';
 import type { DoorTold, TakesDoors } from './display-doors';
 import { createDoorways } from './doorways/index';
@@ -1117,7 +1118,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const framed = !plated && real.id === CHEST_SCREEN && core.ui().chestShow?.part === CALM_PART;
     if (!framed) calmFrame = null;
     const fades = fade !== null && calmFrame !== null && calmFrame.key === calmKey;
-    const screen = fades ? fade.screen : real;
+    // UNDER THE LOST CONTROLLER'S PROMPT STANDS THE PAGE THAT STOOD (row O2639; src/app/lost-over.ts): over a page
+    // that halts the ride the screen laid is that page, by its own file and binder, as the fade lays the screen
+    // it fades into; the prompt's own layer is laid over it below. Never on a screen opened with its fixed state:
+    // that one shows the planning's file whole.
+    const stood = plated || fades || core.fixed() ? null : stoodUnder(real, core.state(), core.ui());
+    const screen = fades ? fade.screen : stood !== null ? stood.screen : real;
     const moment = screen.moment ?? screen.id;
     // A live ride's moment is laid from the build's own file where the flow says so (src/ui/flow.ts `formMoment`:
     // the Banish prompt's, which holds the caps of its two buttons); a screen opened with its fixed state from the planning's.
@@ -1178,7 +1184,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     tellPromptCaps();
     // The results screen of a run that was laid at rest in a wait stands at rest (`wholeFor`); the screen a calm
     // frame fades into is laid from the facts the core gives for it (`fades`).
-    const told = fades ? fade.ui : core.ui();
+    const told = fades ? fade.ui : stood !== null ? stood.ui : core.ui();
     const facts = state !== null && state === wholeFor ? atRest(told) : told;
     let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, facts, !core.fixed(), sibling, core.view(), core.flashing());
     // UNDER THE FALLEN PROMPT THE CLEAR PATCH STANDS ON THE RIDER (row O1381; src/ui/revive-patch.ts, floor reader
@@ -1202,6 +1208,22 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The review door of the play copy lays its line, and on a fresh save's Title the way to Main, after the
     // screen's binder (src/app/review-door.ts); never on a screen opened from outside with its fixed state.
     if (!plated && !core.fixed() && core.review !== null) laid = core.review.lay(laid, screen, sibling);
+    // THE LOST CONTROLLER'S PROMPT OVER THE PAGE THAT STOOD (row O2639; src/app/lost-over.ts): the prompt's file as
+    // its own binder leaves it, by the app's word as it stands (the controller lost); of it the last dim and all
+    // after it. Until that file has come the screen is not laid, as with a sibling's file.
+    if (stood !== null) {
+      const held = borrow(real.id, formMoment(real.id, real.moment ?? LOST.moment, lay.family, pct), pct);
+      if (held === null) owed = true;
+      else {
+        const own = (from: string): LayoutFile | null => {
+          if (!hasLayout(real.id, from, lay.family, pct)) return null;
+          const file = borrow(real.id, from, pct);
+          if (file === null) owed = true;
+          return file;
+        };
+        laid = underLost(laid, bound(real.id, held, state, core.ui(), true, own, core.view(), core.flashing()));
+      }
+    }
     // THE SAVE'S BANNER ON A SCREEN WHOSE FILE HOLDS NONE (rule BN, game-plan/SCREENS-menus.md l.511; the tools
     // builder's faults 1b and 2b; src/ui/save-banner.ts, where the three ways it is laid are written): the banner
     // the core names for the screen showing (`Core.banner`: none over live play), from the notices' own composed

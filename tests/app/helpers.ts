@@ -5,6 +5,7 @@ import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { underBanner } from '../../src/app/leave-banner';
+import { stoodUnder, underLost } from '../../src/app/lost-over';
 import { buildModules, stepHz, stubBoss, stubDirector, stubEnemies } from '../../src/sim/index';
 import type { Modules, State } from '../../src/sim/index';
 import type { Kept } from '../../src/ui/binders/g2/account';
@@ -73,7 +74,12 @@ export function composed(core: Core, scroll?: Record<string, number>): Composed 
 }
 
 /** A screen of the core composed as the page composes it, from the state and the app's word given. */
-function composedAs(core: Core, screen: ScreenNow, state: State | null, ui: RunUi, scroll?: Record<string, number>): Composed {
+function composedAs(core: Core, shown: ScreenNow, state: State | null, said: RunUi, scroll?: Record<string, number>): Composed {
+  // Under the lost controller's prompt the page that stood is laid, and the prompt's own layer over it, as the
+  // page does (src/app/game.ts; src/app/lost-over.ts; O2639).
+  const stood = core.fixed() ? null : stoodUnder(shown, state, said);
+  const screen = stood === null ? shown : stood.screen;
+  const ui = stood === null ? said : stood.ui;
   const lay = core.layout();
   // The file of the Text size the store holds, as the page takes it.
   const scale = textScales().find((s) => pctOf(s) === core.store.textSizePct()) ?? textScales()[0]!;
@@ -91,7 +97,9 @@ function composedAs(core: Core, screen: ScreenNow, state: State | null, ui: RunU
   const patched = (REVIVE_SCREENS as readonly string[]).includes(screen.id) && state !== null ? { ...bare, elements: revivePatch(bare.elements, state.rider.pos, state.view, lay) } : bare;
   // The banner of a store that refuses stands over the Leave prompt, as the page lays it (src/app/game.ts; O2619).
   const bannered = core.fixed() ? patched : underBanner(screen.id, core.saveStands(), patched, (id, moment) => layoutFile(id, moment, lay.family, scale))!;
-  const doored = !core.fixed() && core.review !== null ? core.review.lay(bannered, screen, sibling) : bannered;
+  const reviewed = !core.fixed() && core.review !== null ? core.review.lay(bannered, screen, sibling) : bannered;
+  const lostSibling = (moment: string): LayoutFile | null => { try { return layoutFile(shown.id, moment, lay.family, scale); } catch { return null; } };
+  const doored = stood === null ? reviewed : underLost(reviewed, bound(shown.id, layoutFile(shown.id, shown.moment ?? shown.id, lay.family, scale), state, said, true, lostSibling, core.view()));
   // The save's banner on a screen whose file holds none, as the page lays it (src/app/game.ts; src/ui/save-banner.ts).
   const laid = underSaveBanner(doored, core.banner(), (id, moment) => layoutFile(id, moment, lay.family, scale), core.saveChanged())!;
   return compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut, ...(scroll === undefined ? {} : { scroll }) });
