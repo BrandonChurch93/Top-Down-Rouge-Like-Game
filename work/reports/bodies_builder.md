@@ -8,6 +8,61 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 10:37 AM MT, ROW O3731: A HELD BODY'S SHAPES IN THE PAINTED ICE ARE COUNTED, THE REGULAR'S WASH AND THE ELITE'S RIM (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: 53b5a1ee7abaa6562e1c7db6c9e91eaa65e52d22 (row O3725, the entry below) was
+pushed at 10:26:47 to 10:26:49 AM MT to agent/world-bodies-o1607 (c642fd33 to 53b5a1ee, MEASURED by ls-remote
+before and after in the script's print) by /tmp/w/o-hit/push.sh, and handed to the lead as bod259. Read back by
+K1 at 10:27:05 AM (his word): the name holds 53b5a1ee at origin. The lead's answer to it is not in hand.
+
+SLIPS, mine, three, nothing undone; the first told at once to floor reader 2, K1, floor reader 1 and the lead (bod259), the second to floor reader 2 and the keeper, the third first told here:
+- THE PUSH OF 53b5a1ee7abaa6562e1c7db6c9e91eaa65e52d22 (row O3725, the entry below) ran at 10:26:47 to 10:26:49 AM MT on
+  K1's YES of 10:26:33, which bound it to floor reader 2's read of the script's turn; his line of 10:26:35 (the
+  script whole, its sum and its diff to him first, then ONE run on his line) reached me after the push. The
+  script's bytes were the ones he had read (d9bfb737…; the sha and the old head are its two arguments); read by
+  him after, 10:27:37: as looked for, nothing to undo. Read back by K1 at 10:27:05: the name holds 53b5a1ee at
+  origin. FROM NOW: a YES of K1 that names floor reader 2's read waits for his own line before the push is typed.
+- THE SIXTH FIND WAS NAMED TO THE KEEPER AT 10:27 ON A PART READ (l.24 to l.61, l.92 to l.116, l.234 to l.245,
+  l.260 to l.277 of tests/world/bodies/glass.test.ts), against the word of the entry below (read whole first).
+  Cured by the read: l.1 to l.339 whole by 10:28:29 AM; the find stood as named and no wider; the keeper was told.
+- A NOTE LINE of my scratch notes carried a time not read from the clock ("10:31", written before 10:28:29); it
+  was marked so in the notes in the next line. No time of this file comes from it.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (ii)), the keeper's row
+O3731: tests/world/bodies/glass.test.ts. Two cases of the painted ice found a held body's shapes BY THEIR
+COLOUR and counted none: the case of a held body with the pieces took the wash as the first shape in the ice's
+colour; the case of a held elite found the gold by its colour and the wash by the ice's. A second shape of any
+other colour, and with the elite the rim's dark lines, were seen by no clause.
+
+THE COMMIT: c08989bf3a16cd5e008085b3601bcff94e68867c over 53b5a1ee, one path, 10 lines in and none out. TWO new
+expects: l.115, the wash is the held body's ONE shape; l.282, held, the elite lays the shapes the same elite
+lays not held and one more, the wash. No source of the game is turned.
+
+MEASURED, Dec 13, 2026, MT, the file ONE call alone each time, niced, --fsModuleCache=false, node 0 before; the
+sums of the three scripts read before each row (row.sh 11531bb6…, rides.sh aafcc822…, tsc.sh 50880581…):
+- OLD, the text as it lay: 16 of 16 (10:34:01 to 10:34:06 AM).
+- GREEN, the new text: 16 of 16 (10:34:27 to 10:34:32 AM).
+- TWO CONTROLS, each ONE line added before l.430 of a copy of src/world/bodies/regular.ts (a second shape of the
+  held body, in a colour one bit off the ice's), laid over by cp and back by its sum after the ride; each RED in
+  one clause, ONE AssertionError, 1 failed and 15 passed, at the line written before the first ride and at no
+  other: cA (a held body without lines by code) at l.115, a length of 1 asked and 2 got (10:34:37 to 10:34:42
+  AM); cB (a held body with lines by code) at l.282, 25 asked and 26 got (10:34:54 to 10:34:58 AM).
+- The type check once, alone, after the last turn: exit 0, 0 lines (10:35:07 to 10:35:21 AM).
+- The lowest free disk 3,727 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the controls on the OLD text (that the old text passes them is STATED by reading).
+NOT HELD BY A CONTROL: nothing of the two new expects; each is one clause and has its own control.
+READ OF THAT FILE in the sweep: l.1 to l.339 whole.
+
+NEXT of the sweep, NOT BEGUN and not yet a row, all STATED by reading:
+- tests/world/bodies/thaw.test.ts: the case of a body that lives through a hold's end (l.323 to l.361) holds the
+  body picture for picture against a free body's: no find there. The rest of the file by its titles alone, NOT
+  READ WHOLE.
+- tests/world/bodies/hit-colour.test.ts, read l.1 to l.128 (the title at l.90 past its 250th letter not read):
+  it asks of a hit's shapes their colour and that there is at least one, not how many. Whether that is a find
+  is UNKNOWN: tests/world/bodies/painter.test.ts l.66 holds a hit regular's pictures one for one for one body,
+  and that file is NOT READ WHOLE. It is read whole before anything is named to the keeper.
+
 ## Dec 13, 2026, 10:22 AM MT, ROW O3725: A FROZEN ELITE'S SHAPES ARE ITS RIM, THE HIT AND THE VEIL, COUNTED (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
 
 BEFORE THIS ROW, owed to this file: c642fd3329b2fe4b7cb32a6b2949d687e0569450 (row O3709, the entry below) was
