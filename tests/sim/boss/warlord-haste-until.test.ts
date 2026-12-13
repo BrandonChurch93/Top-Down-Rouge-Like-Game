@@ -18,7 +18,11 @@
 // - a guard already hasted holds its old tick until the front passes it, and from then the one tick anew.
 //   A PICK OF THIS TEST, named: the older haste is laid into the bag by the test (as warlord.test.ts lays it)
 //   and must stand on the body one tick later. That holds the writer to write from the bag on every tick; a
-//   writer that wrote only at the passing would be red there. UNDO: a first Roar played in place of the bag;
+//   writer that wrote only at the passing would be red there. UNDO: a first Roar played in place of the bag.
+//   WHICH GUARD (set right after the first ride on the cure, Dec 13, 2026: the first guard of the list is not
+//   in the gust's reach on this bed, so the front never passed it): the guard a Roar's front passes LAST,
+//   read from a first fixture ridden through the same Roar; it stands ahead of the front the longest, and the
+//   test counts the ticks of the strike on which it is asked there;
 // - the word stands through the last tick of the haste (the tick before the one it names);
 // - on the tick it names it is absent again;
 // - A PICK OF THIS TEST, named: when the Warlord dies the word is taken off every guard. The plan names no
@@ -120,19 +124,26 @@ describe('row O3603, R142: the Warlord writes the tick its haste stands until on
   });
 
   it('a guard already hasted holds its old tick until the front passes it, and from then the one tick anew (it does not stack)', () => {
+    // WHICH guard: the one a Roar's front passes last, read from a first fixture ridden through the same
+    // Roar (the head of this file).
+    const old = [...roar(fixture())].sort((a, b) => a[1] - b[1]).pop()![0];
     const f = fixture();
     untilPhase(f, 'tell', 'roar');
     const haste = hasteTicks(f);
-    // One guard is hasted already, by an older roar (laid in the bag as warlord.test.ts lays it): its time
-    // runs out only after this Roar's strike, so the front finds it hasted.
-    const old = guards(f)[0]!.id;
+    expect(guards(f).map((e) => e.id), 'the guard stands on this fixture too').toContain(old);
+    // It is hasted already, by an older roar (laid in the bag as warlord.test.ts lays it): its time runs out
+    // only after this Roar's strike, so the front finds it hasted.
     const before = f.state.clock.tick + haste;
     own(f).hasted.push({ id: old, until: before });
     tick(f);
     expect(guard(f, old).hasteUntil, 'the old haste on the body').toBe(before);
+    let ahead = 0;
     const passedAt = roar(f, (at) => {
-      if (!at.has(old)) expect(guard(f, old).hasteUntil, 'the old haste, before the front').toBe(before);
+      if (at.has(old)) return;
+      ahead += 1;
+      expect(guard(f, old).hasteUntil, 'the old haste, before the front').toBe(before);
     });
+    expect(ahead, 'ticks of the strike on which the guard hasted before stood ahead of the front').toBeGreaterThan(0);
     expect(passedAt.has(old), 'the front passed the guard hasted before').toBe(true);
     expect(passedAt.get(old)! + haste).toBeGreaterThan(before);
     expect(guard(f, old).hasteUntil, 'the one tick, anew').toBe(passedAt.get(old)! + haste);
