@@ -1,5 +1,61 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 216: NO MOVER BY ITSELF (ONE TEST FILE AND THIS RECORD; NO LINE OF THE RULES). THE GAP OF J 215: THE SINKHOLE'S DISK IS NOW WATCHED ON EVERY TICK OF ITS LIFE
+
+WRITTEN 2:11 AM MT, Dec 13, 2026 (clock read 2:11:26 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
+98f92fd92bff80c70a332b8154b05d33201380ca (J 215, at origin since 2:09:08 AM, read back). The head is a MOVER by
+J 214 and the rows under it. NOT over 48c727d8190b75617725200e34f229c76987478a.
+
+### A fault of J 215 named by floor reader 9 (2:08:51 AM, (d)), set right here
+
+J 215 does not say under whose line its six controls rode. They rode under floor reader 9's line of 1:51:03 AM
+(one aimed control at a time, the file alone, not begun under 1,900 MB, laid back and its sum read back) and
+K1's of 12:35:03 AM. The control of this record rode under the same two.
+
+### The gap (J 215, "A THING SEEN IN k3"; named to the keeper 2:09 AM, no row number yet)
+
+No test watched the Sinkhole's disk stand. READ: tests/sim/boss/breaker-la3.test.ts l.132 to l.153 asks
+`b.until - tick` equal to the life at the laying, and no tick after. tests/sim/boss/sinkhole-two-disks.test.ts
+read each disk's end from the field's `until` too. The plan: LA3-blighted-mire.md l.33, the disk "remains fixed
+for `colossus.sinkhole.life_s`".
+
+### The test (tests/sim/boss/sinkhole-two-disks.test.ts, mine; 18 lines in, 2 out; 305 lines)
+
+The ride now watches every disk it has seen laid: each tick before the disk's end on which the field does not
+hold it is written down. The 36 clauses of the first group ask that none is ("the ticks of a disk's life on
+which the field did not hold it" equal to none), softly, after the two things they asked before; their titles
+say so. Every disk but a ride's last is watched whole (the ride ends as its last is laid). The end itself is the
+field's own and is not asked here. No number of the game is typed.
+
+### MEASURED on this commit's tree (the file alone, niced, --fsModuleCache=false, nothing beside it)
+
+- stand-1 (ended 2:10:22 AM): 42 passed of 42, exit 0. Low disk 2,265 MB.
+- Type check alone (tsc-216-1): exit 0. `node tools/skips.mjs --check` (skips-216-1): PASS, exit 0.
+
+### CONTROL (one line turned, in no commit; src laid back, sum 8ad4533701a2abb61dfae476f77393be read back)
+
+- s1 (ended 2:10:41 AM), the turn of k3: `recovering` lowers the last disk from the tick after the strike. 20
+  failed of 42: the 18 clauses of the first group without a Rise again, each with "the ticks of a disk's life on
+  which the field did not hold it: expected [ 'disk 1, tick 546', …(477) ] to deeply equal []" (the first of
+  them; the others differ in their ticks), and clause 2 of the second group, both forms, as in k3. AS LOOKED FOR.
+- The 18 clauses WITH a Rise again stayed green under that turn. My reading, STATED: the Rise again restarts the
+  loop on the laying tick, so `recovering` is not called and the turn lowers nothing there. For those 18 the new
+  expect is NOT SHOWN RED.
+
+### For the record, from other seats (no hand of mine)
+
+- The cards builder, 2:07:56 AM: the second part of row O3542 is at origin,
+  tests/sim/boss/barriers-step-after-death.test.ts on agent/cards-o3542-barriers-after-death =
+  564d750261e15d1def4b7fa45475c5e2fff0c8dc, by my yes by path. STATED by him: 12 of 12, no red of the game; felled
+  in the Smash's strike, a barrier already stands for the Boggart's stone and none yet for the disk or the drums.
+- J2, 2:08:33 AM, his sweep 21 of row O3041 over my src/sim/boss/index.ts and beats.ts: three one-sign turns
+  stood. (1) l.1549, held now by his own new test file. (2) l.4514, equal by result (STATED by him). (3) l.5189,
+  `move`: "no test tells the two apart" (STATED by him). NOT WEIGHED by me yet; (3) is mine to look at.
+
+### NOT RUN
+
+Every other file; the whole list; no build; no stored ride replayed.
+
 ## J 215: NO MOVER BY ITSELF (ONE TEST FILE AND THIS RECORD; NO LINE OF THE RULES). ROW O3554: THE TEETH NOT SHOWN OF J 211 AND J 214, EACH SHOWN RED BY A CONTROL OF ONE LINE; THE KEEPER'S FIVE ROWS LIE BUILT
 
 WRITTEN 2:05 AM MT, Dec 13, 2026 (clock read 2:05:59 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over

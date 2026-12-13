@@ -43,6 +43,11 @@
 // is laid, and the field holds no barrier on the death step nor on the step after it (l.161); and where it
 // lives on, the earlier disk stands to its own end and no longer, and the later one after it (LA3 l.33).
 //
+// A DISK STANDS ITS WHOLE LIFE (a gap found in a control of row O3554, Dec 13, 2026: with the last disk lowered
+// one tick after its laying this file stayed green, and tests/sim/boss/breaker-la3.test.ts asks the end at the
+// laying only). HELD in the first group: every disk but a ride's last is watched on every tick from its laying
+// to its end, and the field holds it on each. The end itself is the field's own (it takes the disk off).
+//
 // EACH BY ITSELF (the keeper's row O3554: the expects that had not been shown red). Where a clause asks two
 // things one after the other, each is asked whether or not the one before it held (`expect.soft`), so that a
 // fault shows at every line it breaks and not at the first alone.
@@ -152,6 +157,8 @@ interface Ride {
   ends: number[];
   /** The most disks seen after any one tick. */
   most: number;
+  /** Each tick before a laid disk's end on which the field did not hold it: "disk n, tick t". */
+  gone: string[];
   ticks: number;
 }
 
@@ -161,8 +168,9 @@ interface Ride {
  * the Colossus on every other tick. With `rises`, a Rise again on the tick each disk but the last is laid.
  */
 function ride(f: BossFixture, stay: number, rises: boolean, count: number): Ride {
-  const r: Ride = { laid: [], ends: [], most: 0, ticks: 0 };
+  const r: Ride = { laid: [], ends: [], most: 0, gone: [], ticks: 0 };
   const known = new Set<number>();
+  const ids: number[] = [];
   for (; r.ticks < limit(f) && r.laid.length < count; r.ticks++) {
     const last = disks(f)[0];
     const since = r.laid.length > 0 ? f.state.clock.tick - r.laid[r.laid.length - 1]! : 0;
@@ -174,12 +182,17 @@ function ride(f: BossFixture, stay: number, rises: boolean, count: number): Ride
     for (const d of now) {
       if (known.has(d.id)) continue;
       known.add(d.id);
+      ids.push(d.id);
       r.laid.push(f.state.clock.tick);
       r.ends.push(d.until);
       // The frame keeps the id of the disk it laid last.
       expect(sinkholeOwn(f.state.boss!).solid).toBe(d.id);
       if (rises && r.laid.length < count) boss.rest!(f.state, f.ctx, f.data.number('revive_boss_rest_s'));
     }
+    // Every disk laid so far is watched: before its end the field holds it.
+    ids.forEach((id, i) => {
+      if (f.state.clock.tick < r.ends[i]! && !now.some((d) => d.id === id)) r.gone.push(`disk ${i + 1}, tick ${f.state.clock.tick}`);
+    });
   }
   return r;
 }
@@ -206,7 +219,7 @@ describe('Bellside Sinkhole, ENEMIES-bosses.md l.161: can two disks stand at onc
     for (const stay of STAYS) {
       for (const rises of RISES) {
         const name = `the ${form} Colossus, a knight in the disk for ${stay} of ${PARTS} parts of its life and beside the Colossus else${rises ? ', a Rise again on the tick each disk is laid' : ''}`;
-        it(`${name}: no two disks stand on any tick, and each is laid after the one before it has ended`, () => {
+        it(`${name}: no two disks stand on any tick, each is laid after the one before it has ended, and each stands on every tick of its life`, () => {
           const f = colossus(form);
           const r = ride(f, stay, rises, DISKS_A_RIDE);
           const gaps = r.laid.slice(1).map((t, i) => t - r.laid[i]!);
@@ -219,6 +232,9 @@ describe('Bellside Sinkhole, ENEMIES-bosses.md l.161: can two disks stand at onc
           expect.soft(r.most, 'the most disks after any one tick').toBe(1);
           // ... and the next is laid after the end of the one before it, so no earlier disk stands as the next is laid.
           gaps.forEach((g, i) => expect.soft(g, `from disk ${i + 1} to disk ${i + SECOND}`).toBeGreaterThan(life(f)));
+          // LA3-blighted-mire.md l.33, "remains fixed for `colossus.sinkhole.life_s`": every disk but the ride's
+          // last (the ride ends as that one is laid) is watched from its laying to its end and stands throughout.
+          expect.soft(r.gone, 'the ticks of a disk\'s life on which the field did not hold it').toEqual([]);
         });
       }
     }
