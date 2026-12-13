@@ -93,6 +93,128 @@ export async function openGamePage(browser, baseUrl, window, options = {}) {
   return { page, context, outside, faults, address, close: () => context.close() };
 }
 
+/** The data's file of the reference shapes: for each family its window in points, its px a point and whether a finger touches it. */
+export const SHAPES_FILE = 'src/data/ui/rules.json';
+
+/** How long a live page is waited for before it is given up, in milliseconds: the opener's own patience, no number of the game. */
+export const LIVE_PATIENCE_MS = 60_000;
+
+/**
+ * A judged window AS ITS DEVICE OPENS IT (row O3484): the family whose reference shape in the data is the
+ * window (its points times its px a point are the window's pixels in config/showcase.json), and the browser's
+ * context that opens it so: the size in POINTS, the device's scale, touch. The reckoning is the one of
+ * tests/app/true-window.mjs, which tests/doorways/window-opened.mjs hands on; tests/capture/live-window.test.ts
+ * holds the two equal for every window. No number is typed: all are the config's and the data's.
+ * @param {string} name a window of config/showcase.json
+ * @param {object} [cfg]
+ * @param {Record<string, { pt?: number[], px_per_pt?: number, touch?: boolean }>} [shapes]
+ * @returns {{ name: string, family: string, widthPx: number, heightPx: number, context: { viewport: { width: number, height: number }, deviceScaleFactor: number, hasTouch: boolean } }}
+ */
+export function deviceWindow(name, cfg = readJson('config/showcase.json'), shapes = readJson(SHAPES_FILE).shapes) {
+  const all = windowNames(cfg);
+  if (!all.includes(name)) throw new Error(`There is no window "${name}" in config/showcase.json. The windows are: ${all.join(', ')}.`);
+  const win = windowsOf(cfg)[name];
+  const family = Object.keys(shapes).find((f) => Array.isArray(shapes[f].pt) && shapes[f].pt[0] * shapes[f].px_per_pt === win.width && shapes[f].pt[1] * shapes[f].px_per_pt === win.height);
+  if (family === undefined) throw new Error(`No family of ${SHAPES_FILE} has a reference window of ${win.width} by ${win.height} px: the window "${name}" cannot be opened as a device opens it.`);
+  const shape = shapes[family];
+  return { name, family, widthPx: win.width, heightPx: win.height, context: { viewport: { width: shape.pt[0], height: shape.pt[1] }, deviceScaleFactor: shape.px_per_pt, hasTouch: shape.touch === true } };
+}
+
+/**
+ * What the page laid, read from the page itself: the family and the one scale of the window rule
+ * (window.showcase.layout()), and what the browser gave the page. Null family where the page answers no layout.
+ * @param {{ evaluate(f: unknown, given?: unknown): Promise<unknown> }} page
+ */
+export function laidOf(page) {
+  return page.evaluate(() => {
+    const layout = window.showcase.layout();
+    return {
+      family: layout?.family ?? null, scale: layout?.scale ?? null, widthPx: layout?.widthPx ?? null, heightPx: layout?.heightPx ?? null,
+      devicePixelRatio: window.devicePixelRatio, innerWidth: window.innerWidth, innerHeight: window.innerHeight, touchPoints: window.navigator.maxTouchPoints,
+    };
+  });
+}
+
+/** The word of a ride that is stopped because the page laid another family than the window's own. */
+export const NOT_OWN_FAMILY = 'NOT THE WINDOW\'S OWN FAMILY';
+
+/**
+ * The line every log of a live ride carries (row O3484): the window, how it was opened, the family and the
+ * scale the page laid, the window's own family; and, where the two families part, the word of the stop.
+ * @param {ReturnType<typeof deviceWindow>} own
+ * @param {{ family: string | null, scale: number | null } | null} laid
+ * @returns {{ ok: boolean, text: string }}
+ */
+export function laidLine(own, laid) {
+  const ok = laid !== null && laid !== undefined && laid.family === own.family;
+  const { viewport, deviceScaleFactor, hasTouch } = own.context;
+  const opened = `opened as its device (${viewport.width} by ${viewport.height} points at ${deviceScaleFactor} px a point, ${hasTouch ? 'touch' : 'no touch'})`;
+  const text = `${own.name}: ${opened}; the page laid the family ${laid?.family ?? null} at scale ${laid?.scale ?? null}; the window's own family is ${own.family}`;
+  return { ok, text: ok ? text : `${text}: ${NOT_OWN_FAMILY}, this window is not ridden and nothing of it is measured` };
+}
+
+/** A promise given up after `ms` with the words `what`: a call into a page has no limit of its own. */
+function within(promise, ms, what) {
+  let timer;
+  const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(what)), ms); });
+  return Promise.race([promise, late]).finally(() => clearTimeout(timer));
+}
+
+/**
+ * A fresh page of the built site ON THE LIVE ADDRESS, in a window opened AS ITS DEVICE OPENS IT (row O3484).
+ * The live page drops the window's name (src/app/mode.ts) and lays a family by the window's points and its
+ * touch alone: opened by its pixels at one px a point, every window is laid as the computer (MEASURED Dec 12,
+ * 2026, the lead's kp110). So here: the context of deviceWindow (points, the device's scale, touch); the PLAIN
+ * address, with at most words that name no mode and no window; and after the page says ready the family and the
+ * scale it laid are read and SAID in one line, through `say` (console.log where none is given, so that no
+ * caller leaves the line out of its log). Where the family is not the window's own, the line is said, what was
+ * opened is closed and the call THROWS with the word NOT_OWN_FAMILY: nothing of that window is ridden.
+ * Every request that leaves this machine is refused and counted, as in openGamePage. The driven page keeps
+ * openGamePage: its address names its window and the page lays that window's own family.
+ * @param {import('playwright-core').Browser} browser
+ * @param {string} baseUrl
+ * @param {string} name a window of config/showcase.json
+ * @param {{ say?: (line: string) => void, address?: string, script?: string | Function, patienceMs?: number }} [options]
+ *   `address`: words after the base address (never `mode=` or `window=`); `script`: laid into the page before
+ *   its own code runs; `patienceMs`: how long the page is waited for.
+ */
+export async function openLivePage(browser, baseUrl, name, options = {}) {
+  const say = options.say ?? ((line) => console.log(line));
+  const address = options.address ?? '';
+  const patienceMs = options.patienceMs ?? LIVE_PATIENCE_MS;
+  if (/(^|[?&])(mode|window)=/.test(address)) throw new Error(`A live ride names no mode and no window in its address (given: ${address}): the driven page is openGamePage's.`);
+  const own = deviceWindow(name);
+  const context = await browser.newContext({ ...own.context, colorScheme: 'dark', reducedMotion: 'no-preference' });
+  const outside = [];
+  await context.route('**/*', (route) => {
+    const url = route.request().url();
+    if (url.startsWith(baseUrl) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+    outside.push(url);
+    return route.abort();
+  });
+  if (options.script !== undefined) await context.addInitScript(options.script);
+  const page = await context.newPage();
+  const faults = [];
+  page.on('pageerror', (e) => faults.push(String(e.message ?? e)));
+  page.on('console', (m) => { if (m.type() === 'error') faults.push(m.text()); });
+  let laid;
+  try {
+    await page.goto(`${baseUrl}${address}`, { waitUntil: 'load', timeout: patienceMs });
+    await within(page.evaluate(() => window.showcase.ready), patienceMs, `the page did not say ready in ${patienceMs} ms`);
+    laid = await within(laidOf(page), patienceMs, `the page did not answer its layout in ${patienceMs} ms`);
+  } catch (e) {
+    await context.close();
+    throw new Error(`The live page${address === '' ? '' : ` at ${address}`} did not open as the game's in the window "${name}": ${String(e.message ?? e).split('\n')[0]}${faults.length ? ` (${faults.join('; ')})` : ''}`);
+  }
+  const line = laidLine(own, laid);
+  say(line.text);
+  if (!line.ok) {
+    await context.close();
+    throw new Error(line.text);
+  }
+  return { page, context, outside, faults, address, own, laid, line: line.text, close: () => context.close() };
+}
+
 /**
  * What the page's storage holds: each name with its words, as openGamePage's `save` lays them.
  * @param {{ evaluate(f: unknown, given?: unknown): Promise<unknown> }} page
