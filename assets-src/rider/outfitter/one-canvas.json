@@ -1,0 +1,681 @@
+{
+ "what": "The Outfitter, fifth piece: the armours' canvas of the second piece and the dyes' canvas of the fourth as one canvas, the horse at one size and one place in both tabs, and for each cut its file, its place and its scale",
+ "row": "O1723",
+ "status": "A WORKING LAYING ON A WORKING SHEET, NOT APPROVED. The cuts are those of cuts.json and dyes.json, no pixel changed and no scaled picture written; how the two canvases stand to one another is the painter's pick, sought by the fourth piece's rule",
+ "takes": 0,
+ "bound": "nowhere: neither the kit's register nor the menus' pack names a cut; no canvas picture and no head picture is written",
+ "pack": "none: the script lays nothing in a pack and writes nothing under public/",
+ "of": [
+  {
+   "file": "canvas.json",
+   "sha256": "9fd4a5dbaf3aa5b5bada7bd340d5c985b8e4025471857a5d2ce1d97bd2b11149"
+  },
+  {
+   "file": "cuts.json",
+   "sha256": "5661c72071122d03752bdca3583e0a69c405942a4901c2c0f99bc7b9d7efd260"
+  },
+  {
+   "file": "dyes-canvas.json",
+   "sha256": "ea7137bdc66e3eb050737215e502f0553ed02d79f37d1e84a57c061425422817"
+  },
+  {
+   "file": "dyes.json",
+   "sha256": "ff94c587f0557fe19a2c2569091aa51cf0c513d9bdc73226f820495818ea72e8"
+  }
+ ],
+ "rules": {
+  "whole": "src/ui/art-fill.ts wholeOf over src/ui/art-size.ts artSize",
+  "within": "each canvas as its record lays it: no cut is set anew against another of its tab",
+  "between": "dyes-canvas.py scale_of and seek, the first dye against the first armour: the one scale and the one move of the dyes' canvas whole at which the first dye's horse lies nearest over the first armour's",
+  "horseRatio": "how many times as large the horse is drawn in the dyes' tab as in the armours' tab: the scale of the first dye there, over the scale at which its horse is the first armour's, over the scale of the first armour in its tab",
+  "step": "how far the right edge and the foot of the first armour, and the point of the dyes' canvas that lies on it, step in the window's pixels from the armours' tab to the dyes' tab",
+  "farPx": 160,
+  "finePx": 8
+ },
+ "tabs": {
+  "armours": {
+   "canvas": "canvas.json",
+   "first": "armour_borderland_keep",
+   "atPx": [
+    17,
+    0
+   ],
+   "scale": 1.0,
+   "wasPx": [
+    565,
+    456
+   ],
+   "headPx": [
+    220,
+    0,
+    215,
+    214
+   ]
+  },
+  "dyes": {
+   "canvas": "dyes-canvas.json",
+   "first": "dye_steel",
+   "atPx": [
+    0,
+    36
+   ],
+   "scale": 1.0,
+   "wasPx": [
+    630,
+    433
+   ],
+   "headPx": [
+    265,
+    79,
+    189,
+    191
+   ]
+  }
+ },
+ "dyesCanvas": {
+  "scale": 1.0,
+  "shiftPx": [
+   -30,
+   13
+  ],
+  "difference": 11.4926,
+  "differenceUnmoved": 26.2164
+ },
+ "order": [
+  "armour_borderland_keep",
+  "armour_blackwood_weald",
+  "armour_blighted_mire",
+  "armour_scorched_wastes",
+  "armour_frostpeak_pass",
+  "armour_ashen_citadel",
+  "armour_winged_helm",
+  "armour_crown_of_swords",
+  "armour_crowned_marshal",
+  "dye_steel",
+  "dye_fire",
+  "dye_frost",
+  "dye_storm",
+  "dye_holy",
+  "dye_blight",
+  "dye_tarnished",
+  "dye_gilded",
+  "dye_blackened",
+  "dye_pale_bone"
+ ],
+ "canvasPx": [
+  630,
+  469
+ ],
+ "at": {
+  "armour_borderland_keep": {
+   "tab": "armours",
+   "file": "cuts/armour_borderland_keep.png",
+   "sha256": "318fe5faae45bac0d8aec5d1ca10f9895c8690f8e3260f3c48306a21b2279f56",
+   "atPx": [
+    42,
+    37
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    539,
+    419
+   ]
+  },
+  "armour_blackwood_weald": {
+   "tab": "armours",
+   "file": "cuts/armour_blackwood_weald.png",
+   "sha256": "8acfca2d5531a374df3580fc310a694f1b4a8949e90fa2477b933c5b0eb7e736",
+   "atPx": [
+    48,
+    25
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    533,
+    429
+   ]
+  },
+  "armour_blighted_mire": {
+   "tab": "armours",
+   "file": "cuts/armour_blighted_mire.png",
+   "sha256": "2242a186d04a13c1aa34916be15dd92ab1558d88faa73a9b5c17e53cf05928ec",
+   "atPx": [
+    47,
+    23
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    533,
+    432
+   ]
+  },
+  "armour_scorched_wastes": {
+   "tab": "armours",
+   "file": "cuts/armour_scorched_wastes.png",
+   "sha256": "ee93975e287900c8162438638de92546cb07c67e0e5cf4f42c59768e78a545a3",
+   "atPx": [
+    34,
+    29
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    548,
+    427
+   ]
+  },
+  "armour_frostpeak_pass": {
+   "tab": "armours",
+   "file": "cuts/armour_frostpeak_pass.png",
+   "sha256": "9f8a3fdfd9568f3ba2ff7d341608769a9670d5685a705e633c4fb8bdacf555fc",
+   "atPx": [
+    52,
+    12
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    530,
+    444
+   ]
+  },
+  "armour_ashen_citadel": {
+   "tab": "armours",
+   "file": "cuts/armour_ashen_citadel.png",
+   "sha256": "a8fa07edc301bb8cbcafc2a1e174471433c7dfc6bc33b302c64e5b5375e337b7",
+   "atPx": [
+    42,
+    10
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    538,
+    445
+   ]
+  },
+  "armour_winged_helm": {
+   "tab": "armours",
+   "file": "cuts/armour_winged_helm.png",
+   "sha256": "12030d4a68d070f1ca2c20c557120d89de0fdf6fa261549bd202567ae0b06352",
+   "atPx": [
+    57,
+    1
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    522,
+    455
+   ]
+  },
+  "armour_crown_of_swords": {
+   "tab": "armours",
+   "file": "cuts/armour_crown_of_swords.png",
+   "sha256": "eed08565c23435e9ad33316b1b9232d0f06d77984208857ab1cd9d1529e42e42",
+   "atPx": [
+    74,
+    60
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    488,
+    393
+   ]
+  },
+  "armour_crowned_marshal": {
+   "tab": "armours",
+   "file": "cuts/armour_crowned_marshal.png",
+   "sha256": "a09eb2c8c072a0223f6db18d113054bcb216249376338fbb1913799dabb39b25",
+   "atPx": [
+    17,
+    0
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    559,
+    456
+   ]
+  },
+  "dye_steel": {
+   "tab": "dyes",
+   "file": "dyes/dye_steel.png",
+   "sha256": "f6732629f7967cdace3515d106ec6a43351a0a79c309066c414542d9decd3143",
+   "atPx": [
+    26,
+    43
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    525,
+    426
+   ]
+  },
+  "dye_fire": {
+   "tab": "dyes",
+   "file": "dyes/dye_fire.png",
+   "sha256": "4e0bbc5d8cdcbb3b4873aecbbe5de237a1000f584880eb31c5c6fa1856099dfa",
+   "atPx": [
+    29,
+    43
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    522,
+    424
+   ]
+  },
+  "dye_frost": {
+   "tab": "dyes",
+   "file": "dyes/dye_frost.png",
+   "sha256": "14e13118f39075e03096730000c8e356e5cf8ef9887255a39bbe660d5eedf427",
+   "atPx": [
+    29,
+    43
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    521,
+    426
+   ]
+  },
+  "dye_storm": {
+   "tab": "dyes",
+   "file": "dyes/dye_storm.png",
+   "sha256": "aebaebd6f4d01057f8e4f9a09b7d2e50ce4a716d2e229894ebd9a5afcba94f1b",
+   "atPx": [
+    26,
+    42
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    525,
+    427
+   ]
+  },
+  "dye_holy": {
+   "tab": "dyes",
+   "file": "dyes/dye_holy.png",
+   "sha256": "2e4f7fb33ec8b3b8c1eec10c432210a749050ea8c0abc49bf628cdf26760db1e",
+   "atPx": [
+    29,
+    42
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    521,
+    425
+   ]
+  },
+  "dye_blight": {
+   "tab": "dyes",
+   "file": "dyes/dye_blight.png",
+   "sha256": "dee5d5cd77f76e94e4cc60c2bcaaac911950b972d1971b990f23b7d713460e61",
+   "atPx": [
+    29,
+    42
+   ],
+   "scale": 1.0,
+   "sizePx": [
+    521,
+    427
+   ]
+  },
+  "dye_tarnished": {
+   "tab": "dyes",
+   "file": "dyes/dye_tarnished.png",
+   "sha256": "cd797820e4b68f4af1fcafc9349693f1a811cc9ad358c547d1a3c61b7972a75c",
+   "atPx": [
+    1,
+    36
+   ],
+   "scale": 0.9,
+   "sizePx": [
+    628,
+    422
+   ]
+  },
+  "dye_gilded": {
+   "tab": "dyes",
+   "file": "dyes/dye_gilded.png",
+   "sha256": "1f9443215def04c79b0432484ad12ff038d08249d9ca2081e42c4b55dd1b2f49",
+   "atPx": [
+    2,
+    36
+   ],
+   "scale": 0.9,
+   "sizePx": [
+    627,
+    420
+   ]
+  },
+  "dye_blackened": {
+   "tab": "dyes",
+   "file": "dyes/dye_blackened.png",
+   "sha256": "95c844e60852551d717be85615e8e96175d34691e15773236d7a91015e89ff16",
+   "atPx": [
+    0,
+    38
+   ],
+   "scale": 0.9,
+   "sizePx": [
+    629,
+    419
+   ]
+  },
+  "dye_pale_bone": {
+   "tab": "dyes",
+   "file": "dyes/dye_pale_bone.png",
+   "sha256": "d3508e0e01f27ecdaf62cfa7c18de97ae8e644254aba09bf46952a6f0baa42b7",
+   "atPx": [
+    2,
+    38
+   ],
+   "scale": 0.9,
+   "sizePx": [
+    628,
+    419
+   ]
+  }
+ },
+ "windows": {
+  "computer": {
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "armours": {
+    "previewRoomPx": [
+     149.0,
+     289.5,
+     577.5,
+     395.5
+    ],
+    "canvasPx": [
+     172.1157,
+     289.5,
+     531.2687,
+     395.5
+    ],
+    "canvasScale": 0.8433,
+    "cutScale": [
+     0.8433,
+     0.8433
+    ],
+    "wasCanvasPx": [
+     192.7308,
+     289.5,
+     490.0384,
+     395.5
+    ],
+    "wasCanvasScale": 0.8673
+   },
+   "dyes": {
+    "previewRoomPx": [
+     152.5,
+     276.0,
+     570.0,
+     390.5
+    ],
+    "canvasPx": [
+     175.2239,
+     276.0,
+     524.5522,
+     390.5
+    ],
+    "canvasScale": 0.8326,
+    "cutScale": [
+     0.7494,
+     0.8326
+    ],
+    "wasCanvasPx": [
+     153.418,
+     276.0,
+     568.164,
+     390.5
+    ],
+    "wasCanvasScale": 0.9018
+   },
+   "horseRatioBefore": 1.0398,
+   "horseRatio": 0.9874,
+   "stepBeforePx": [
+    -4.5104,
+    -30.224
+   ],
+   "stepPx": [
+    -3.0858,
+    -18.3614
+   ],
+   "roomsDifferPx": [
+    3.5,
+    -13.5,
+    -7.5,
+    -5.0
+   ]
+  },
+  "ipad": {
+   "windowPx": [
+    2048,
+    1536
+   ],
+   "armours": {
+    "previewRoomPx": [
+     178.0,
+     457.0,
+     562.0,
+     385.0
+    ],
+    "canvasPx": [
+     200.4179,
+     457.0,
+     517.1642,
+     385.0
+    ],
+    "canvasScale": 0.8209,
+    "cutScale": [
+     0.8209,
+     0.8209
+    ],
+    "wasCanvasPx": [
+     220.4857,
+     457.0,
+     477.0285,
+     385.0
+    ],
+    "wasCanvasScale": 0.8443
+   },
+   "dyes": {
+    "previewRoomPx": [
+     181.0,
+     444.0,
+     555.0,
+     380.0
+    ],
+    "canvasPx": [
+     203.2761,
+     444.0,
+     510.4478,
+     380.0
+    ],
+    "canvasScale": 0.8102,
+    "cutScale": [
+     0.7292,
+     0.8102
+    ],
+    "wasCanvasPx": [
+     182.0566,
+     444.0,
+     552.8868,
+     380.0
+    ],
+    "wasCanvasScale": 0.8776
+   },
+   "horseRatioBefore": 1.0394,
+   "horseRatio": 0.987,
+   "stepBeforePx": [
+    -4.7288,
+    -29.4088
+   ],
+   "stepPx": [
+    -3.3358,
+    -17.8614
+   ],
+   "roomsDifferPx": [
+    3.0,
+    -13.0,
+    -7.0,
+    -5.0
+   ]
+  },
+  "sideways_phone": {
+   "windowPx": [
+    2556,
+    1179
+   ],
+   "armours": {
+    "previewRoomPx": [
+     381.0,
+     444.0,
+     621.0,
+     426.0
+    ],
+    "canvasPx": [
+     405.3806,
+     444.0,
+     572.2388,
+     426.0
+    ],
+    "canvasScale": 0.9083,
+    "cutScale": [
+     0.9083,
+     0.9083
+    ],
+    "wasCanvasPx": [
+     427.5855,
+     444.0,
+     527.8289,
+     426.0
+    ],
+    "wasCanvasScale": 0.9342
+   },
+   "dyes": {
+    "previewRoomPx": [
+     385.5,
+     429.0,
+     613.5,
+     420.0
+    ],
+    "canvasPx": [
+     410.1604,
+     429.0,
+     564.1791,
+     420.0
+    ],
+    "canvasScale": 0.8955,
+    "cutScale": [
+     0.806,
+     0.8955
+    ],
+    "wasCanvasPx": [
+     386.7073,
+     429.0,
+     611.0855,
+     420.0
+    ],
+    "wasCanvasScale": 0.97
+   },
+   "horseRatioBefore": 1.0383,
+   "horseRatio": 0.9859,
+   "stepBeforePx": [
+    -4.2164,
+    -33.6097
+   ],
+   "stepPx": [
+    -2.653,
+    -20.8337
+   ],
+   "roomsDifferPx": [
+    4.5,
+    -15.0,
+    -7.5,
+    -6.0
+   ]
+  },
+  "upright_phone": {
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "armours": {
+    "previewRoomPx": [
+     333.0,
+     432.0,
+     511.5,
+     351.0
+    ],
+    "canvasPx": [
+     353.0037,
+     432.0,
+     471.4925,
+     351.0
+    ],
+    "canvasScale": 0.7484,
+    "cutScale": [
+     0.7484,
+     0.7484
+    ],
+    "wasCanvasPx": [
+     371.2993,
+     432.0,
+     434.9013,
+     351.0
+    ],
+    "wasCanvasScale": 0.7697
+   },
+   "dyes": {
+    "previewRoomPx": [
+     336.0,
+     420.0,
+     504.0,
+     345.0
+    ],
+    "canvasPx": [
+     356.2836,
+     420.0,
+     463.4328,
+     345.0
+    ],
+    "canvasScale": 0.7356,
+    "cutScale": [
+     0.662,
+     0.7356
+    ],
+    "wasCanvasPx": [
+     337.0185,
+     420.0,
+     501.963,
+     345.0
+    ],
+    "wasCanvasScale": 0.7968
+   },
+   "horseRatioBefore": 1.0351,
+   "horseRatio": 0.9829,
+   "stepBeforePx": [
+    -5.491,
+    -28.358
+   ],
+   "stepPx": [
+    -4.153,
+    -17.8337
+   ],
+   "roomsDifferPx": [
+    3.0,
+    -12.0,
+    -7.5,
+    -6.0
+   ]
+  }
+ },
+ "sheet": {
+  "file": "../proof/Dusk Knight - The armours' canvas and the dyes' canvas as one canvas in the room over the plinth of both tabs, before beside as laid, the four windows, a working sheet not approved - 2704x3042.jpg",
+  "bytes": 1851732,
+  "sha256": "e7a5ac3d3213824e7a84a095b46ed130d0e22866a64bf114976dc79b7b506f2e",
+  "quality": 92
+ }
+}
