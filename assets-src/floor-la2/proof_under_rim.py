@@ -4,7 +4,7 @@ WITHOUT IT, AT HALF AND WHOLE (row O1736, freed as a WORKING LOOK ONLY by the ke
 pack before his eye").
 
   RIM_SHOWN_OUT=out/work/floors/rim-shown node_modules/.bin/vitest run tests/world/floors/rim-shown.test.ts --fsModuleCache=false
-  python3 -B assets-src/floor-la2/proof_under_rim.py
+  UNDER_RIM_SCRATCH=<an empty folder outside the clone> python3 -B assets-src/floor-la2/proof_under_rim.py
 
 One page into assets-src/floor-la2/proof/ (or into UNDER_RIM_OUT), JPEG, with under-rim-sheet.json beside it.
 A MOCK BY SCRIPT: NO TAKE IS MADE, NOTHING IS CUT, nothing is in a pack or in the game; no file of src moves.
@@ -46,7 +46,8 @@ PLACES = (('wide', 'Computer 16:9', 'the upper left corner', p11.SEAM_CORNER, Fa
 STEPS = (('none', 0.0, 'WITHOUT THE BAND (the eleventh sheet\'s still).'), ('half', 0.5, 'THE BAND AT HALF.'), ('whole', 1.0, 'THE BAND WHOLE (the mock\'s own figure).'))
 FAR_L = 2.0                 # past this far inside both lines no px may differ (the band's reach is under it: asserted)
 NEAR_L = 0.5                # the ground within this far inside a line is read for "how much darker"
-SHOWN = (1000, 760)         # columns and rows of a still shown, from the corner the rim stands in
+SHOWN = (1000, 760)         # columns and rows of a still shown, from the corner the rim stands in; a window whose upper line lies lower
+                            # than the first place's is shown from so many rows lower that its upper line sits where the first place's does
 SHOWN_AT = 0.5              # ... at one px of two
 CLOSE = (480, 420)          # columns and rows shown at the game's own px, about the knight
 T = "Dusk Knight - Working - Land 2 Blackwood Weald, the darker ground under the rim"
@@ -108,7 +109,9 @@ def place(make, corner_take, win, name, at, seam, mirrored):
     assert read['whole']['bare_ground_within_NEAR_L_of_a_line']['with'] < read['half']['bare_ground_within_NEAR_L_of_a_line']['with'] < read['half']['bare_ground_within_NEAR_L_of_a_line']['mean_lightness_of_255_without'], (win, at, 'the band does not darken the ground, or whole is no darker than half')
     out = {k: (im.transpose(Image.FLIP_LEFT_RIGHT) if mirrored else im) for k, im in laid.items()}
     knight = s0[win][5]
-    return out, {'window': list(bare.size), 'at': at, 'px_to_one_L': round(pxl, 3), 'the_line_asked': {'column': (W - line_x) if mirrored else line_x, 'row': line_y}, **read}, (line_x, line_y, pxl, knight, start, over)
+    stands = {'inside_the_side_line_L': round((knight[0] - line_x) / pxl, 3), **({'inside_the_upper_line_L': round((knight[1] - line_y) / pxl, 3)} if line_y else {})}
+    return out, {'window': list(bare.size), 'at': at, 'px_to_one_L': round(pxl, 3), 'the_line_asked': {'column': (W - line_x) if mirrored else line_x, 'row': line_y},
+                 'the_knights_point_as_proof_third_lays_him': stands, **read}, (line_x, line_y, pxl, knight, start, over)
 
 
 def main():
@@ -147,13 +150,16 @@ def write(stills, read, facts, here):
     start, over = facts[0][4], facts[0][5]
     sw, sh = SHOWN; cw, ch = CLOSE
 
+    def top(i):
+        return max(0, facts[i][1] - facts[0][1]) if facts[i][1] else 0
+
     def shown(i, k):
         im = stills[i][k]; mirrored = PLACES[i][4]; line_x, line_y = facts[i][0], facts[i][1]
         w, h = min(sw, im.width), min(sh, im.height)
-        x0 = im.width - w if mirrored else 0
-        c = im.crop((x0, 0, x0 + w, h)).resize((round(w * SHOWN_AT), round(h * SHOWN_AT)), Image.LANCZOS)
+        x0 = im.width - w if mirrored else 0; y0 = top(i)
+        c = im.crop((x0, y0, x0 + w, y0 + h)).resize((round(w * SHOWN_AT), round(h * SHOWN_AT)), Image.LANCZOS)
         col = (im.width - line_x - x0) if mirrored else line_x
-        return p1.margins(c, [round(col * SHOWN_AT)], [round(line_y * SHOWN_AT)] if line_y else [])
+        return p1.margins(c, [round(col * SHOWN_AT)], [round((line_y - y0) * SHOWN_AT)] if line_y else [])
 
     def close(i, k):
         im = stills[i][k]; mirrored = PLACES[i][4]; line_x, line_y, pxl, knight = facts[i][:4]
@@ -162,8 +168,9 @@ def write(stills, read, facts, here):
         col = (im.width - line_x) if mirrored else line_x
         return p1.margins(im.crop((x0, y0, x0 + cw, y0 + ch)), [col - x0] if 0 <= col - x0 < cw else [], [line_y - y0] if line_y and 0 <= line_y - y0 < ch else [])
     where = lambda i: f"{PLACES[i][2].upper()}, {PLACES[i][1]}"
-    blocks = [(f"{where(i)}: {SHOWN[0]} columns by {min(SHOWN[1], stills[i]['none'].height)} rows of the still, one px of two", [[(word, shown(i, k), []) for k, _, word in STEPS]]) for i in range(len(PLACES))]
-    blocks += [(f"AT THE GAME'S OWN PX, 100 percent, about the knight: {where(i)}", [[(word, close(i, k), []) for k, _, word in STEPS]]) for i in (0, 2)]
+    rows_of = lambda i: f"{min(SHOWN[1], stills[i]['none'].height)} rows" + (f" from row {top(i)} down" if top(i) else '')
+    blocks = [(f"{where(i)}: {min(SHOWN[0], stills[i]['none'].width)} columns by {rows_of(i)} of the still, one px of two", [[(word, shown(i, k), []) for k, _, word in STEPS]]) for i in range(len(PLACES))]
+    blocks += [(f"AT THE GAME'S OWN PX, 100 percent, about the knight: {where(i)}", [[(word, close(i, k), []) for k, _, word in STEPS]]) for i in range(len(PLACES))]
     for i in range(len(PLACES)):
         for a, b in (('none', 'half'), ('half', 'whole')): assert not np.array_equal(np.asarray(shown(i, a)), np.asarray(shown(i, b))), (i, 'two pictures set side by side are equal')
     faults = open(FAULT).read().strip()
@@ -175,7 +182,9 @@ def write(stills, read, facts, here):
                f"(UNDER_DARK {dm.UNDER_DARK} of its light taken at the mock's whole; the edge blurred {dm.UNDER_SOFT_L} L and cut between {dm.UNDER_EDGE[0]} and {dm.UNDER_EDGE[1]}) and fades to nothing inside the field. "
                "HALF is half of that taken. THE GROUND ALONE IS DARKENED: the rim, its feet, the dark past it and the bodies lie over it untouched. In a corner the two bands lie over one another as one."),
               ('THE VIEW', f"As on the rim's eleventh sheet: the camera's own lines at the data's start (field_zoom_start {start}; camera_wall_overscan_L {over}), from tests/world/floors/rim-shown.test.ts, shape {p3.SHAPE}; "
-               "the knight against the lines, so he stands IN the band where it is darkest."),
+               "the knight as proof_third.py lays him against the lines, so he stands IN the band where it is darkest. His point, read: "
+               + '; '.join(f"{r['at']} ({r['window'][0]}x{r['window'][1]}) " + ', '.join(f"{v} L {k.replace('_L', '').replace('_', ' ')}" for k, v in r['the_knights_point_as_proof_third_lays_him'].items()) for r in read)
+               + ". The rim's foot reaches inside the lines too (eleventh sheet), so in a corner he is drawn over its roots."),
               ('WHICH PIECE IS A TAKE AND WHICH IS BY SCRIPT', f"TAKES, generated, model {MODEL} named in each call: THIS SHEET NONE MADE (land 2 in all 21 made, 21 kept as working, 0 approved: my record's figures, not counted anew here). "
                "The rim's pieces are the eleventh sheet's (make.py's cut and the seventh sheet's corner piece). BY THIS SCRIPT: the band, and all that the eleventh sheet lays by script."),
               ('THE TREE', f"{here}. The bodies are as this commit holds them, read from its own store where the sparse tree lays no file, none fetched."),
