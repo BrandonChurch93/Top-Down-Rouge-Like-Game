@@ -19,9 +19,22 @@
 //   6. a summon is a summon;
 //   7. a Plunderer that has kicked has kicked;
 //   8. a thing an elite planted (a part) goes with the strike that planted it, with no word;
-//   9. a Crow of a sweep under way flies no second sweep: it rests its card's recovery and leaves;
+//   9. a Crow of a sweep that was launched flies no second sweep: it rests its card's recovery and leaves;
 //  10. what stands in the field for a hazard of a land rule is let go with the hazard (LandRule.spent);
 //  11. the same save taken up twice gives the same state.
+// THE KEEPER'S ROW O3475, behind O158 (Dec 12, 2026: "a crow flock not launched at the save is warned again
+// whole and sweeps once"; exact-rules l.119, H1, "Do not attempt to save ... tell progress": the tell is not
+// kept, the sweep is). Clause 9 stood on a flock in its warning and held the opposite; it is turned to a flock
+// that was launched, and three clauses stand beside it:
+//  12. a flock not launched at the door is warned again whole: no band after the door; on the enemies' next
+//      step one band stands in its tell, the same lane, a whole warning of the stampede long from that step,
+//      and every crow stands where it stood, in its tell;
+//  13. that flock sweeps once: it is launched, its band goes live, it crosses and leaves with no kill and no
+//      drop, and no second band is laid;
+//  14. a crow held back while its flock was launched goes with its flock, be it the first of the list or
+//      the last: no band is laid again, it rests and leaves (green before the cure and after: the guard of
+//      the flock's reading, which reads a body before it in the list by its new bag and one after it by the
+//      bag of the save).
 // NOT HELD HERE: where a body stands (the director's file); the boss's bodies and hazards, the weapons'
 // shapes, the rider (each owner's clause); the elites' second hand (src/sim/enemies/elites, its owner's).
 // Not a test of the view: every bed is laid at a view of 1 by name. No number of the game is typed.
@@ -43,6 +56,8 @@ const LIMIT_MS = RIDE_LIMIT_MS;
 const BOUND = 2_000;
 /** A share of the test's own: a body hurt to this much of its health. */
 const HURT_TO = 1 / 2;
+/** A share of the test's own: how far below the rider a flock's lane lies, of the view's height. */
+const LANE_BELOW = 1 / 4;
 /** A number of a barrier, as the field would give one: any whole number. */
 const A_SOLID = 7;
 
@@ -90,6 +105,31 @@ function lit(bed: Bed): Enemy {
   e.slowMult = 0;
   expect(until(bed, () => attacking(e) && hazardsOf(bed, e).length > 0), 'the witness: a fuse is lit').toBe(true);
   return e;
+}
+
+/** The lane of a band: where it lies, its heading, its length and the sweep it is of. */
+const laneOf = (h: Hazard) => ({ x: h.own['x'], y: h.own['y'], dx: h.own['dx'], dy: h.own['dy'], len: h.own['len'], sweep: h.own['sweep'], fly: h.own['fly'] });
+
+/**
+ * A flock of two formed outside the left edge, heading right, its lane through the view and clear of the
+ * rider (below him by a quarter of the view's height, a share of the test's own), its lane told and half of
+ * the way from the telling to its launch gone: every crow in its tell.
+ */
+function warnedFlock(): { bed: Bed; flock: Enemy[]; band: () => Hazard[]; told: Hazard } {
+  const bed = bed1();
+  const { state } = bed;
+  const out = state.view.w / 2 + bed.data.number('spawn_ring_margin_L');
+  const crow = bodyId(bed.data, CROW.land, CROW.name);
+  const flock = [0, 1].map((rank) => bed.put(crow, 'event', { x: state.view.x - out - rank * riderR(bed), y: state.view.y + state.view.h * LANE_BELOW }, 1, { x: 1, y: 0 }));
+  const band = (): Hazard[] => state.hazards.filter((h) => h.own['hand'] === 'crow.band' && h.phase !== 'spent');
+  expect(until(bed, () => band().length > 0), 'the witness: the sweep is told').toBe(true);
+  expect(band()[0]!.own['len'], 'the witness: the lane crosses the view').toBeGreaterThan(0);
+  expect(state.view.h * LANE_BELOW, 'the witness: the rider stands clear of the lane').toBeGreaterThan(num(SWEEP, 'laneWidth_L') / 2 + riderR(bed));
+  const launch = band()[0]!.own['launch'] as number;
+  bed.step(Math.floor((launch - state.clock.tick) * HURT_TO));
+  expect(state.clock.tick, 'the witness: before the launch').toBeLessThan(launch);
+  expect(flock.map((o) => o.act?.state), 'the witness: every crow in its tell').toEqual(flock.map(() => 'tell'));
+  return { bed, flock, band, told: structuredClone(band()[0]!) };
 }
 
 /** A hazard of the test's own, in its tell for the length of the bound. */
@@ -237,15 +277,10 @@ describe('O158, the enemies\' clause: a ride taken up from the store finds its b
     expect(sent).toEqual([]);
   });
 
-  it('9. a Crow of a sweep under way flies no second sweep: no band is laid again, it rests its card\'s recovery and leaves with no kill and no drop', { timeout: LIMIT_MS }, () => {
-    const bed = bed1();
+  it('9. a Crow of a sweep that was launched flies no second sweep: no band is laid again, it rests its card\'s recovery and leaves with no kill and no drop', { timeout: LIMIT_MS }, () => {
+    const { bed, flock, band } = warnedFlock();
     const { state } = bed;
-    const out = state.view.w / 2 + bed.data.number('spawn_ring_margin_L');
-    const crow = bodyId(bed.data, CROW.land, CROW.name);
-    // The rider clear of the lane: the flock forms outside the left edge and heads right, below him by the view's height.
-    const flock = [0, 1].map((rank) => bed.put(crow, 'event', { x: state.view.x - out - rank * riderR(bed), y: state.view.y + state.view.h }, 1, { x: 1, y: 0 }));
-    const band = (): Hazard[] => state.hazards.filter((h) => h.own['hand'] === 'crow.band');
-    expect(until(bed, () => band().length > 0), 'the witness: the sweep is told').toBe(true);
+    expect(until(bed, () => flock.every((o) => o.act?.state === 'strike')), 'the witness: the flock is launched').toBe(true);
     const kills = state.stats.kills;
     door(bed);
     expect(band()).toEqual([]);
@@ -261,6 +296,66 @@ describe('O158, the enemies\' clause: a ride taken up from the store finds its b
     expect(state.stats.kills).toBe(kills);
     expect(of(bed.events, 'enemyKilled')).toEqual([]);
     expect(bed.calls.drops).toEqual([]);
+  });
+
+  it('12. a flock not launched at the door is warned again whole: no band after the door; on the next step one band in its tell, the same lane, a whole warning long, every crow where it stood and in its tell', { timeout: LIMIT_MS }, () => {
+    const { bed, flock, band, told } = warnedFlock();
+    const stood = flock.map((o) => ({ ...o.pos }));
+    door(bed);
+    expect(band()).toEqual([]);
+    bed.step();
+    const again = band();
+    expect(again.map(laneOf)).toEqual([laneOf(told)]);
+    const whole = bed.ctx.ticks(bed.data.number('ev_stampede_warn_s'));
+    expect(again.map((h) => [h.phase, h.liveAt - (h.mark?.from ?? NaN)])).toEqual([['tell', whole]]);
+    expect(again[0]!.liveAt, 'the witness: the first warning would have ended sooner').toBeGreaterThan(told.liveAt);
+    expect(flock.map((o) => ({ ...o.pos }))).toEqual(stood);
+    expect(flock.map((o) => o.act?.state)).toEqual(flock.map(() => 'tell'));
+  });
+
+  it('13. a flock not launched at the door sweeps once: it is launched, its band goes live, it crosses and leaves with no kill and no drop, and no second band is laid', { timeout: LIMIT_MS }, () => {
+    const { bed, flock, band } = warnedFlock();
+    const kills = bed.state.stats.kills;
+    door(bed);
+    bed.events.length = 0;
+    const seen = new Set<number>();
+    let live = false;
+    let struck = false;
+    for (let i = 0; i < BOUND && flock.some((o) => !o.gone); i++) {
+      bed.step();
+      for (const h of band()) {
+        seen.add(h.id);
+        if (h.phase === 'live') live = true;
+      }
+      if (flock.every((o) => o.act?.state === 'strike')) struck = true;
+    }
+    expect(struck, 'the flock was launched').toBe(true);
+    expect(live, 'its band was live').toBe(true);
+    expect(flock.map((o) => o.gone), 'the flock left').toEqual([true, true]);
+    expect(seen.size, 'one band and no second').toBe(1);
+    expect(bed.state.stats.kills).toBe(kills);
+    expect(of(bed.events, 'enemyKilled')).toEqual([]);
+    expect(bed.calls.drops).toEqual([]);
+  });
+
+  it.each([['the last of the list', 1], ['the first of the list', 0]] as const)('14. a crow held back while its flock was launched goes with its flock (%s): no band is laid again, it rests its card\'s recovery and leaves', { timeout: LIMIT_MS }, (_which, at) => {
+    const { bed, flock, band } = warnedFlock();
+    const held = flock[at];
+    const first = flock[1 - at];
+    // Held past the launch by a stun of the test's own, the length of the bound.
+    held!.stunUntil = bed.state.clock.tick + BOUND;
+    expect(until(bed, () => first!.act?.state === 'strike'), 'the witness: the flock is launched').toBe(true);
+    expect(held!.act?.state, 'the witness: the held crow is not').toBe('tell');
+    door(bed);
+    const rest = bed.ctx.ticks(num(SWEEP, 'recovery_s'));
+    let laid = 0;
+    // The recovery, and the tick after it on which a body leaves.
+    for (let i = 0; i <= rest; i++) {
+      bed.step();
+      laid += band().length;
+    }
+    expect(laid).toBe(0);
+    expect(flock.map((o) => o.gone)).toEqual([true, true]);
   });
 
   it('10. what stands in the field for a hazard of a land rule is let go with it: a ridge\'s crest is lowered, once, by the field\'s own door', { timeout: LIMIT_MS }, () => {
