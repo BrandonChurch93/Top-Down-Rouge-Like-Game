@@ -21,6 +21,7 @@ import { describe, expect, it } from 'vitest';
 import rules from '../../src/data/ui/rules.json';
 import { compose } from '../../src/ui/compose';
 import ink from '../../src/ui/face-ink.json';
+import { COMMITTED, frameIn } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { pinnedRect } from '../../src/ui/window-rule';
 import type { Pin } from '../../src/ui/window-rule';
@@ -51,7 +52,9 @@ const PER_CENT = 100;
 /** The middle of a length is its half. */
 const HALVES = 2;
 const ending = (scale: number) => (scale === SCALES[0] ? '' : `_t${Math.round(scale * PER_CENT)}`);
-const CAPS = (ink.weights as Record<string, { caps: number }>)['700']!.caps;
+/** The weight the hand's letters are measured at (src/ui/lay-hand.mjs `WEIGHT`). */
+const WEIGHT = '700';
+const CAPS = (ink.weights as Record<string, { caps: number }>)[WEIGHT]!.caps;
 /** The windows the lead's order names, in its order; the first alone is laid today (sa145 (4)). */
 const FAMILIES = ['sideways_phone'];
 const moments = (family: string) => readdirSync(CARRIED).filter((name) => name.endsWith(`_${family}.json`)).map((name) => name.slice(0, -`_${family}.json`.length)).sort();
@@ -246,6 +249,37 @@ describe('the Level up hand is laid by its script, by the boxes of the plan (add
         // Every piece of a card inside it, but the tags, which stand on its top edge.
         for (const b of flat(card.el.children!, card.x, card.y).filter((piece) => !piece.name.startsWith('badge '))) {
           expect(b.x >= card.x && right(b) <= right(card) && b.y >= card.y && foot(b) <= foot(card), `${h.name}: ${b.name} inside ${card.name}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  // FOUND ON THE FIRST STILL (Dec 13, 2026, 1:09 AM MT; the lead's sa149 holds it): a statement of two lines (the
+  // Whetstone's) ran under the foot of the card's frame at all three Text sizes, its second line cut half through
+  // at Text 100. The clause before this one asks the boxes inside the card's box; the frame's own band lies
+  // inside that box, and the script kept only its step there.
+  it('what a card says stays inside the band of its frame: no letter of its last line under the frame\'s foot', () => {
+    expect(hands.length).toBeGreaterThan(0);
+    const face = ink as unknown as { rise: number; fall: number; weights: Record<string, { tails: Record<string, number> }> };
+    // The deepest tail of the face under its baseline, in em (face-ink.json `tails`: g, j, p, q, y).
+    const tail = Math.max(...Object.values(face.weights[WEIGHT]!.tails));
+    for (const h of hands) {
+      for (const card of cardsOf(h)) {
+        const frame = frameIn(COMMITTED, card.el.part!, card.el.slice_pt);
+        expect(frame, `${h.name}: ${card.name} is a frame of the kit with a band`).not.toBeNull();
+        const band = frame!.band;
+        const says = flat(card.el.children!, card.x, card.y).filter((piece) => !piece.name.startsWith('badge ') && piece.el.style !== undefined);
+        expect(says.length, `${h.name}: ${card.name} says something`).toBeGreaterThan(0);
+        for (const b of says) {
+          expect(b.x >= card.x + band && right(b) <= right(card) - band && b.y >= card.y + band, `${h.name}: ${b.name} inside the band of ${card.name} at its sides and head`).toBe(true);
+          // The foot by the INK: the browser lays a line of the face by its own rise and fall in the middle of
+          // the line's height, so the baseline of the last line and the deepest tail under it are told.
+          const size = b.el.size! * (b.el.scales === false ? 1 : h.scale);
+          const high = b.el.line_height ?? 1;
+          const lines = b.el.lines ?? 1;
+          const block = lines * high * size;
+          const under = b.y + b.h / HALVES + block / HALVES - high * size + ((high - face.rise - face.fall) / HALVES + face.rise + tail) * size;
+          expect(under, `${h.name}: the ink of ${b.name} ends ${(under - (foot(card) - band)).toFixed(1)} pt under the frame's band (${band.toFixed(1)} pt) of ${card.name}`).toBeLessThanOrEqual(foot(card) - band);
         }
       }
     }
