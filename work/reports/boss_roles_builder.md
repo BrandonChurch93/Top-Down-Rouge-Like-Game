@@ -137,10 +137,15 @@ every one a `.sample`; the tree holds no `.husky` folder and package.json names 
 package file names no hook tool. With your three reads on your seat: the word passed over NO hook, and no
 check was dropped by it." Nothing more was ridden for it. The word is left off my commits from now.
 
-**Set right in the record below, in its place (floor reader 9's (i) and (ii)).** The last expect of
-tests/sim/boss/bombardier-la1-hunt-act.test.ts is l.181, not l.180 (a comment): turned at two places. The list
-of TEETH NOT SHOWN now names l.130 and l.166 and the ground expects (l.101, l.117, l.142, l.148, l.150, l.157,
-l.160, l.163, l.177, l.178, l.182) too. SHOWN stay l.165 and l.129 of that file and l.65 of pose-until.test.ts.
+**A SET-RIGHT of the record below, said HERE (floor reader 9's (i) and (ii)); the lines below stand as first
+written (7607ba2a) and are read with this set-right.** Where the record below says "l.180" of
+tests/sim/boss/bombardier-la1-hunt-act.test.ts (twice: "is met (l.170, l.180)" and "l.162, l.170 and l.180"),
+the expect is l.181; l.180 is a comment. The list of TEETH NOT SHOWN of that file, whole: l.119, l.123 to
+l.125, l.130, l.162, l.166, l.170, l.181, and the ground expects l.101, l.117, l.142, l.148, l.150, l.157,
+l.160, l.163, l.177, l.178, l.182. "The turned expect l.180 of bombardier-la1-lost-pose.test.ts" below is the
+other file and stands. SHOWN stay l.165 and l.129 of the hunt-act file and l.65 of pose-until.test.ts.
+WHY HERE: a record takes lines added only (K1's word of 4:24:54 AM MT, through floor reader 9). My commit
+fe101e76 turned those two places in place; the commit on top of it lays them back letter for letter.
 Floor reader 9 found no line of his that asks a PICK mark in tests/sim/boss/warlord-ride.ts: none is owed.
 
 **SLIPS, MINE.** One rg over the whole of src and tests (3:39 AM), against my own rule; it wrote nothing; said to
@@ -256,7 +261,7 @@ the singed paw's stand: while the fight's pose is `lost` the act's `until` is th
 state and first tick the phase's (l.165, l.166); on every other tick the act's `until` is the phase's
 (l.129, l.130); no first tick of a tell carries the word (l.119); the ticks of the hunt are those from the
 loss to the last before the drop and no other (l.162); the case of the row, a hunt in a tell whose own end
-lies before the drop, is met (l.170, l.181).
+lies before the drop, is met (l.170, l.180).
 THE CONTROLS, on floor reader 9's lines of 3:44:07 AM and 3:46:17 AM, J's file turned in my tree by the editor and laid back
 by cp (cmp 0, md5 c611b2ca7d449085c233a4b834bc2503, the status as before), each ride one file alone:
 - l.4777 of index.ts as before the cure (`until: bag.until,`): bombardier-la1-hunt-act 1 failed of 1 at
@@ -268,8 +273,7 @@ by cp (cmp 0, md5 c611b2ca7d449085c233a4b834bc2503, the status as before), each 
   pose "windup": no such pose stands, the act ends with the phase: expected 240 to be 276" (3:47:14 AM); green
   again after the laying back (3:47:26 AM).
 TEETH NOT SHOWN: l.119 (the first tick of a tell), l.123 to l.125 (the three readers of the scene: a control
-would turn kinds.ts, the scene builder's), l.130, l.162, l.166, l.170 and l.181; the ground expects l.101,
-l.117, l.142, l.148, l.150, l.157, l.160, l.163, l.177, l.178, l.182; the turned expect l.180 of
+would turn kinds.ts, the scene builder's), l.162, l.170 and l.180; the turned expect l.180 of
 bombardier-la1-lost-pose.test.ts; the two new expects of bombardier-blasted-pose.test.ts.
 The test imports src/scenes/level/kinds into tests/sim/boss (MEASURED by rg: three other files of the folder
 import from src/scenes already, bombardier-la8.test.ts that same file): a seat with narrowed lines that rides the WHOLE of tests/sim/boss must hold that path
