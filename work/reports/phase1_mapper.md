@@ -1,5 +1,53 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 13, 5:23 AM MT: rev 318 pushed and handed in; pb132, scene239; picks 2574 to 2579; lots BGI to BGW dealt; a lending of two rows of the apps builder's; rows O3614 to O3616 set aside
+
+Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; no file of the game was touched; src/data/MANIFEST.json not moved.
+
+### MEASURED by me in this stretch
+
+- Rev 318 of work/OWED.md and work/OWED-LEFT.md is pushed on agent/phase2-map: dcca39af13e88f9a36babf801f03a0462776e91c over rev 317 10a58161ff04a3672243a4b5bd8e3abc38563730, read back by ls-remote; the trailer check from main 48c727d8190b75617725200e34f229c76987478a to the head, no line with an empty field. By its script: 3,590 rows, 1,463 open, 2,127 closed; 10 new rows (O3591 to O3600); 21 closes; the page 29,438,015 B, the left file 20,640,394 B.
+- Free disk 10,624 MB at the read before this entry.
+
+### The lead's words of this stretch and what I do by them
+
+- pb132: row O3543 takes way A with the data builder's pick; no new row; the tag stands beside pb130 on the row (rev 319). scene239: row O2797 takes two optional words on the world item, a mover after the tenth, the scene builder's one head, not before O2876; what parts the stored ride on the knot is the foot bb9f9b5b (rev 319).
+
+### MY PICKS of this stretch that reach a row (each marked in the ledger line below)
+
+- Pick 2577, a lending by the lead's pr289 (4) (i): the sample mapper's LOT BFW reads O2902 and O2835 of the apps builder's queue as fit to lend; the apps builder said YES BY PATH for both (src/ui/paint.ts, src/ui/bind.ts); the borrower by my pick is the cards builder, who borrowed of that queue before; the half of O2835 in the Armoury's binder is the third screens helper's file and is asked of him.
+- O3614 (the boss builder's find in his sweep), O3615 (the second screens helper's find at the greatest Text size; his by my pick as he picked), O3616 (the weapons helper's note row of his eighteenth file, not owed, as O3599 and O3600).
+- The data builder's part of O3582 is a line on O3582 and O3532, no new row, unless the lead names it a piece.
+- The pair on O969 (kp70 against pr292 (3)) is held for the hand-in of rev 319; my pick: the later word holds.
+
+### MY FAULTS of this stretch
+
+- The mails of 5:16 AM that gave floor reader 7 and floor reader 3 the sha of rev 318 carried no file; neither seat fetches. Mended at 5:19 AM with the two pages and the closes as files.
+- Pick 2575 named a file to floor reader 6 that it did not carry; sent in a second mail.
+
+### Seats and their next three (kp80)
+
+- Floor reader 1: BFM, BFN, BFO. Floor reader 2: BFS, BFT, BFU. Floor reader 3: BFK, BFL on the files of rev 318. Floor reader 4: BGU, BGV, BGW. Floor reader 5: BGR, BGS, BGT. Floor reader 6: BGL, BGM, BGN. Floor reader 7: BEN on the files of rev 318. Floor reader 8: BGG, BGH. Floor reader 9: BGO, BGP, BGQ. Floor reader 10: on K1's line. The sample mapper: BFX.
+- The cards builder: O2902 lent, then O2835, then his sweep. The boss builder: lot 2 of his sweep, O3603, O3568. The second screens helper: O3561, then O3615. The contract builder: O3597. The weapons builder: O3562. The data builder: O3543, then his part of O3582.
+
+### NOT DONE
+
+- Rev 319: rows O3601 to O3616 are set aside and on no page; every mail after the freeze of rev 318 is in my ledger and on no page.
+- The lead has not answered the hand-in of rev 318 (O440, O2744, O1914 and O1915, O1147, O1565, O3280).
+
+### My picks and what I sent, as the ledger holds them (each pick with its reason; the plan line where one stands)
+
+- KEEPER, Dec 13 (clock read 5:06 AM MT in a call before): PICK 2574 (floor reader 6, HIGH): LOT BGI the book REV 8 = REV 7 with floor reader 10's rides of BED, BEK and his five of 5:01 AM laid in; LOT BGJ the test files of floor reader 8's BEV and BEW against it; LOT BGK those of the sample mapper's BEQ, floor reader 2's BBW and floor reader 9's BFG. ONE LINE to floor reader 3: the weapons helper is asked (pick 2570) to send him the fourteen direct; rev 318's sha follows its push. Next pick 2575. Next lot BGL.
+
+- REV 318 PUSHED 5:16 AM, Dec 13 (clock read after the push): dcca39af13e88f9a36babf801f03a0462776e91c on agent/phase2-map, one commit over 10a58161ff04a3672243a4b5bd8e3abc38563730, work/OWED.md and work/OWED-LEFT.md alone; 3,590 rows, 1,463 open, 2,127 closed; 10 new (O3591 to O3600); 21 closes; 37 wait cells written anew, 29 open rows moved to another column; a second reading on 591 old open rows; the first-ten mark on 76 open rows (58 by a line, 18 by my reading); the look list 49; the page 29,438,015 B after the cut, the left file 20,640,394 B; the trailer check from main 48c727d8190b75617725200e34f229c76987478a (ls-remote) to HEAD: 27 lines, none with an empty trailer field; ls-remote reads the same sha back; free 10,683 MB. NOT RUN: the whole npm test, tsc, the build, my own list on this commit. Next free row O3614 (O3601 to O3613 set aside for rev 319).
+
+- KEEPER, Dec 13 (clock read 5:19 AM MT in a call before): MY FAULT: the mails of 5:16 AM that gave floor reader 7 and floor reader 3 the sha of rev 318 carried no file, and neither seat fetches: the two pages and the 21 closes go to both now as files (send/OWED-rev318-dcca39af.md, send/OWED-LEFT-rev318-dcca39af.md, send/CLOSES-318.txt). ROWS SET ASIDE for rev 319 after the ledger, the store and the reserved files were read under the words giant-death-door, save-banner and Retry save: O3614 (J boss_builder: a clause of tests/sim/boss/giant-death-door.test.ts without a tooth for its own name; his find, his cure) and O3615 (G2, MY PICK by his own: the upright phone's Upgrades at the greatest Text size holds no banner under the storage's trouble; not a case of O3561). Next free row O3616. PICK 2575 (floor reader 6, HIGH): LOT BGL the book REV 9 = REV 8 with floor reader 10's two rides of 5:07 AM, and against it my list of the files NOT RUN on 48c727d8 and of the files that are no path of it, one sheet for K1; LOT BGM the test files of floor reader 5's BGC and BGD; LOT BGN the test files of the rows the sample mapper's BFV calls NEAR and of floor reader 7's twelve lagging rows of BFY. PICK 2576 (floor reader 9, HIGH): LOT BGO the lords builder's open rows of rev 318 against 02dfdff0 (ROWS-lords-open-318.txt); LOT BGP the floors builder's (ROWS-floors-open-318.txt); LOT BGQ the effects painter's (ROWS-effects-open-318.txt). The boss builder is sent floor reader 7's sheet of the rows that name tests/sim/boss, with his row O3614, low. Next pick 2577. Next lot BGR.
+
+- KEEPER, Dec 13 (clock read 5:19 AM MT in a call before): the data builder is sent row O3582 whole (send/ROW-O3582-318.txt), HIGH. PICK 2577 (the lead's pr289 (4) (i), a lending): the apps builder is asked, HIGH, his YES BY PATH in one line for the two rows the sample mapper's BFW reads as fit to lend, O2902 (one place of src/ui/paint.ts) and O2835 (one field in src/ui/bind.ts and its reading in the Armoury's binder), naming paths no open head of his turns; the borrower by MY PICK: the cards builder, who has borrowed of that queue before (O65, O470), O2902 first, each as his ONE head, a failing test first, the owner or his deputy reads. Next pick 2578.
+
+- KEEPER, Dec 13 (clock read 5:21 AM MT in a call before): ROW O3616 SET ASIDE for rev 319 (C2 weapons_helper, not owed: the note row of the eighteenth file of his sweep, as O3599 and O3600 by my pick 2560) after the store, this ledger and the four files of rows set aside were read under the word registry.ts (the store: O52 and O294, closed, of other matter; the ledger: his two hand-ins and one line of Dec 12 of another file). Next free row O3617. THE LENDING (pick 2577) GOES ON by the apps builder's YES BY PATH of 5:20 AM: O2902 to the cards builder now, HIGH, his ONE head, a failing test first in a new file of his own under tests/ui/, read by floor reader 5; O2835 to him after it, but its second half, the reading in the Armoury's binder (src/ui/binders/codex_armoury.ts by the row's words), is the third screens helper's file: G3 is asked his yes by path in one line, HIGH; until it comes O2835 is built in src/ui/bind.ts alone or not at all, the cards builder's pick. PICK 2578 (floor reader 5, HIGH, in BGE's form, the cells against the lead's lines of this night): LOT BGR the marks painter's 53 open rows of rev 318 (send/ROWS-marks-open-318.txt); LOT BGS the knight painter's 49 (send/ROWS-knight-open-318.txt); LOT BGT the kit builder's 37 (send/ROWS-kit-open-318.txt). PICK 2579 (floor reader 4, HIGH, mend lines in BDL's form for rev 319): LOT BGU floor reader 5's BGC, BGD and BGE; LOT BGV floor reader 8's BGF and floor reader 7's BFY; LOT BGW floor reader 6's BGI, BGJ, BGK and the sample mapper's BFV and BFW. HELD FOR THE HAND-IN OF REV 319, with my pick (no mail of its own, the lead's kp78): the pair floor reader 5 names on O969 (kp70: the cure lands in the tenth; pr292 (3): nothing of the mover head 5286a4ae enters the tenth; the enemies builder MEASURED that head to hold the cure 8d451c07 and neither under main): MY PICK: the later word holds, the cell says the round after the tenth. Next pick 2580. Next lot BGX.
+
+
 ## Dec 13, 5:06 AM MT: rev 318's store frozen at 4:50 AM and built; pb130, cap102, wb144, pr289 to pr292, el174, idle52, idle53, fb103, rf127, pb131; picks 2558 to 2573; lots BFG to BGH dealt; a sixth deal from a cell alone
 
 Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; no file of the game was touched; src/data/MANIFEST.json not moved.
