@@ -50,7 +50,8 @@
 //     scale and their canvas is the buttons' box;
 //   - BOUND AS WORKING PICTURES NO RIDE HOLDS YET: each cut is a row of binds.json under its name, not approved, and
 //     a part of the built kit of its size, its caps and its bleed, which Level up waits for and no code draws yet
-//     (pipeline/art/ui_kit.mjs LAID_BY_CODE, NOT_DRAWN_YET), so it is held for the menus and no ride's peak moves;
+//     (pipeline/art/ui_kit.mjs LAID_BY_CODE, NOT_DRAWN_YET), so it is held for the menus and no ride holds its px
+//     (the kept bytes of its file stand in the ledger's peak, as those of every picture of the menus do);
 //   - THE KIT TYPES NO BLEED: the lit button's bind names its maker's record (`bleed_of`), the kit's row says the
 //     record's four sides, and the reading (ui_kit.mjs `bleedSaid`) refuses a record that is of another picture or
 //     another size, that holds no row of the piece, or whose bleed is not four sides of whole px inside the picture.
