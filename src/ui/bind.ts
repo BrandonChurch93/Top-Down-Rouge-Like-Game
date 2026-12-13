@@ -59,6 +59,15 @@ export const TWO_DIGITS = 2; // the clock's "mm:ss", the form of run.hud.clock's
 
 /** A count as the layouts write it: whole, thousands apart. */
 export const count = (n: number): string => Math.round(n).toLocaleString('en-US');
+/**
+ * A sum of the ride's gold as the ride's pages write it: whole coins, a part of a coin rounded down, as the
+ * settlement rounds it (game-plan/GAME-PLAN-exact-rules.md l.97, G3: "Sum exact adjusted amounts and take whole
+ * gold only once per settlement line; round a partial share down"; the lead's ruling of Dec 11, 2026, 4:36 PM MT,
+ * the keeper's row O3201: "the ride pages round gold down as the settlement does (exact rules G3 l.97), the chest
+ * summary too"). The ride holds its gold with its parts (src/sim/field/index.ts), so `count` named a coin the
+ * result does not pay.
+ */
+export const coins = (gold: number): string => count(Math.floor(gold));
 /** A length of ticks as the clock shows it. */
 export function clockText(ticks: number): string {
   const s = Math.floor(ticks / stepHz());
@@ -186,7 +195,7 @@ export function bindHud(elements: LayoutElement[], state: State): void {
   setVars(elements, 'run.hud.health', healthVars(rider));
   setVars(elements, 'run.hud.level', { run_level: xp.level });
   setVars(elements, 'run.hud.clock', { clock: clockText(clock.wave) });
-  setVars(elements, 'run.hud.gold', { gold: count(gold.collected) });
+  setVars(elements, 'run.hud.gold', { gold: coins(gold.collected) });
   setVars(elements, 'run.hud.kills', { kills: count(stats.kills) });
   const waiting = xp.handQueue.length;
   for (const el of byKey(elements, 'run.hud.levelups_waiting')) { if (waiting > 0) el.vars = { n: waiting }; else { el.hidden = true; laySealStar(elements, el); } }
