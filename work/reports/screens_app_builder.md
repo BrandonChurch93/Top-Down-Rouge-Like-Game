@@ -1,3 +1,46 @@
+## Dec 13, 2026, 1:03 AM MT. A TAP ON A DIMMED TOOL OPENS ITS REASON (the lead's pr248 (3))
+
+Branch agent/screens-small-bars, over 4466751c8e8e23fce7af328dd320376cebc5fbf5. src/data/MANIFEST.json and the
+stored rides: NOT MOVED. Three commits: the failing test (a1f7c734737f462150d17fd2a21b348aee05675f), the cure
+in src/app/core.ts alone (41a7a2f7d47b2326be997f778c3544a3ba902355), this record.
+NOT RUN on this head: the quick list, the whole test, the build, the hostcheck, any page check, any still. No
+browser has shown it: MEASURED through the doors the page uses for a finger (Core.handRest, Core.handLift).
+
+### WHAT A PLAYER SEES
+
+On the Level up hand with a finger: a tap on a round tool that is dimmed (used, none held, nothing to act on)
+now opens the tool's words, what it does and why it is dim, in the place where a finger at rest opens them.
+Nothing of the hand changes by it. The words go when the finger lands on the hand again (a second tap on the
+same tool closes them), when a focus comes to a control of the hand, and with the hand. A tap on a tool that
+can act still acts and opens no words. A finger at rest still reads and never acts (pr248 (3) (ii)).
+Keys and controller: on focus, as before (not touched).
+
+### THE RULING AND THE PICK
+
+The lead's pr248 (3) of Dec 13, 12:37 AM MT: "a tap on a DIMMED tool opens its reason too, since a dimmed tool
+takes no other input (SCREENS-run.md l.1049, LR493: on a tap or on focus). Keys and controller: on focus."
+kit/addenda/037 rule 5: "their reason on demand".
+PICK (one), marked at `tipped` in src/app/core.ts and in the head of the test, each with its undo: the ruling
+names no END of the reason. It stands until a finger lands on the hand again, a second tap on the same tool,
+a focus come to a control of the hand, or the end of its hand. To undo an end: its one line at handRest,
+handLift, handFocus or restStep.
+
+### MEASURED, each file alone (vitest, --fsModuleCache=false, niced, nothing beside)
+
+- tests/app/tap-on-a-dim-tool-opens-its-reason.test.ts: before the cure exit 1, 4 failed of 4, each at the
+  dim tool's tap (expected [] to equal the two lines; the clauses of the ready tools before it pass); after
+  the cure exit 0, 4 of 4. One clause a window.
+- The neighbours that go through the same doors, each exit 0: hand-rest 9 of 9; hand-focus 5 of 5;
+  hand-rest-clock 5 of 5; no-tool-caption-at-rest 12 of 12; dim-tool-says-why-in-helpers-place 12 of 12;
+  hand-sheet-every-window 12 of 12; hand-one-open-ipad 9 of 9; hand-open 13 of 13.
+- The type check: exit 0, before the red commit and after the cure.
+
+### OWED WITH IT
+
+The page's own part is READ, not measured: src/app/game.ts tells the landing on a dim tool to the core
+(controlAt with the dim ones) and acts at a lift only on a control that can act. A page check that taps a
+dim tool in a browser is owed with the join of the laid files.
+
 ## Dec 13, 2026, 12:47 AM MT. THE LAYOUT OF RULE 8: the Level up hand laid by a script, the phone held on its side first (sa145, sm108)
 
 Branch agent/screens-small-bars, over 4bd8e213c772022065b4145f8cd9b4208fde177c. src/data/MANIFEST.json and the
