@@ -74,6 +74,8 @@ describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED
     expect(Object.keys(M.cases).sort()).toEqual([...ALL].sort());
     for (const name of REAL) {
       const c = M.cases[name]!;
+      // each real case is of the window it is named by: the caps' window is asked below, a real case's was asked by no line
+      expect(c.window, name).toBe(name);
       expect(c.freeze.startsWith('the rules\' own: the Stillwater Phial touched')).toBe(true);
       expect(c.held.bakedInView).toBeGreaterThan(0);
       expect(c.held.inView).toBeLessThanOrEqual(c.inView);
@@ -182,6 +184,8 @@ describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED
     expect(M.cases[STAND_IN]!.timeMs.allOverTint.median).toBeGreaterThan(TENTH);
     for (const name of REAL) expect(M.cases[name]!.timeMs.allOverTint.median).toBeGreaterThan(1);
     expect(M.picturesTimed).toBeGreaterThanOrEqual(100);
+    // every real Freeze's time is of that many pictures, each way: the caps' are asked above (O1216), the real cases' were asked by no line
+    for (const name of REAL) for (const way of ['built', 'tint', 'all', 'shape'] as const) expect(M.cases[name]!.timeMs[way].pictures, `${name} ${way}`).toBe(M.picturesTimed);
   });
 
   it('THE TRIAL BESIDE IT, in the pixels the added picture changes on the bodies shown (the palest and the darkest floor of each window): the ice\'s colour added makes them colder than the body\'s own picture added does, by more than that makes them over the colour alone; and paler, the dark edge with them', () => {
@@ -191,6 +195,8 @@ describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED
       for (const b of Object.values(shown)) {
         // the sheet sets no two cuts side by side that are one picture
         expect(b.pairsLeastPx).toBeGreaterThan(0);
+        // and the added picture touches the body shown: the figures below are of pixels, not of none (found by reading, row of the sweep)
+        expect(b.touchedPx).toBeGreaterThan(0);
         const f = b.figures;
         expect(f.shape.blueLessRed - f.all.blueLessRed).toBeGreaterThan(Math.abs(f.all.blueLessRed - f.tint.blueLessRed));
         expect(f.shape.luminance).toBeGreaterThan(f.all.luminance);
