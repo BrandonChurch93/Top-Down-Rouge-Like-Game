@@ -7,9 +7,11 @@
 // A frame of no breadth or no height shows nothing (statusPictureBox: "gets no box: the middle alone"), so
 // it is no frame to lay; a frame one pixel broad or high is one. The pack is the test's own: no file of the
 // game's art is read.
+// ALSO, of layStatusMark (n 332, which stood the same tests): "gives how many parts it laid: none for a word that
+// is not one of the five, and none for a size that is none".
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { WorldSink } from '../../../src/contracts/world';
-import { STATUS_MARK_LOOKS, layStatusMark, layStatusPicture, statusFrame } from '../../../src/world/marks/status';
+import { STATUS_MARK_LOOKS, layStatusMark, layStatusPicture, statusFrame, statusMarkParts } from '../../../src/world/marks/status';
 import { drop, hold, type FrameInfo, type PackJson } from '../../../src/world/sheets/pack';
 import { recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
@@ -60,6 +62,22 @@ describe('a status mark from its picture: a frame that shows nothing (layStatusP
       expect(layStatusPicture(got.sink, look, AT.x, AT.y, SIZE, ALPHA), look).toBe(1);
       expect(got.pictures, look).toEqual([statusFrame(look)]);
       expect(got.parts, look).toEqual([]);
+    }
+  });
+});
+
+describe('a status mark by code: what it says it laid (layStatusMark)', () => {
+  it.each([['nothing', SIZE], ['chill', 0], ['chill', NaN]] as const)('the word %s at the size %d: none is laid and none is said', (look, size) => {
+    const got = keeper();
+    expect(layStatusMark(got.sink, look, AT.x, AT.y, size, ALPHA)).toBe(0);
+    expect(got.parts).toEqual([]);
+  });
+
+  it('a mark of the five at a size: its parts are laid, each once, and their count is said', () => {
+    for (const look of STATUS_MARK_LOOKS) {
+      const got = keeper();
+      expect(layStatusMark(got.sink, look, AT.x, AT.y, SIZE, ALPHA), look).toBe(statusMarkParts(look).length);
+      expect(got.parts.length, look).toBe(statusMarkParts(look).length);
     }
   });
 });
