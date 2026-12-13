@@ -98,6 +98,34 @@ export interface DecalKind {
    */
   readonly offFeet?: boolean;
   /**
+   * True: none of this kind lies with its box over the box of a piece of a laid lot of the kind of lots (the
+   * paving), box to box (layout.ts, onLot). Seen Dec 12, 2026, on a still of the first Walled Courtyard: a scatter
+   * of small stones, each painted with grass at its foot, lay on the slabs of a lot. THE LEAD'S RULING of Dec 12, 2026, 6:11 AM MT (row O3352:
+   * "YES, your pick: ... the stones only taken away"): it only takes such a scatter away, as `offFeet` takes a lot from a
+   * pillar's foot; nothing moves and nothing is brought. tests/world/floors/stones-off-paving.test.ts holds it.
+   * THE FLOWERS TOO, since the lead's fb74 of Dec 12, 2026, 7:38 AM MT (floor reader 8 named 8 tufts of flowers on
+   * slabs): "flowers on a slab come off the paving lots by the rule of the stones ... on grass they stay"
+   * (tests/world/floors/flowers-off-paving.test.ts). ON A BRIDGE'S DECK, by the same mail ("YES, land it ... the deck
+   * holds none"), such a kind keeps off the deck as the field's lots keep off it (layout.ts, lay: the deck and half
+   * a cell of the deck's own row past it): the deck is paved in courses, so it holds none of such a kind
+   * (tests/world/floors/stones-off-deck.test.ts; a PICK in how it is held: box over the deck's pictures left one
+   * scatter of 265 in a gap of the courses). On the field, what is laid of such a kind is what its cells try for less
+   * exactly those over the paving (tests/world/floors/off-paving-laid.test.ts).
+   */
+  readonly offLots?: boolean;
+  /**
+   * True: none of this kind is drawn with its box reaching inside a lord's locked ring (layout.ts, lay: the ring the
+   * ground's item carries, src/contracts/world.ts, `lordRing`). kit/addenda/009-a-lords-ring.md l.22 (rule 5): "a decal
+   * that the card's own Arena line puts outside its rim ... is not drawn inside the locked ring"; Land 1's lord's card,
+   * game-plan/ENEMIES-lords.md l.53: "grass and whole pieces of rubble stay beyond the rim". THE LEAD'S RULING (fb78,
+   * Dec 12, 2026, 4:18 PM MT, row O244), a WORKING PICK that is his: "inside a lords locked ring the small stones and
+   * the flowers are not drawn; the paving and the wear stay; the bed stays as it is"; its undo is the narrower reading,
+   * the small stones alone. It only takes such a tuft away, as `offFeet` and `offLots` do: nothing moves and nothing is
+   * brought, and with no ring locked nothing changes. tests/world/floors/lord-ring-tufts.test.ts holds it. A WORKING
+   * LOOK, not a finished one.
+   */
+  readonly offRing?: boolean;
+  /**
    * The kind lies as LOTS of its groups' pieces (the lead's ruling of Dec 6, 2026, 10:18 AM MT, on the sheet of two
    * ways to break the paving groups' repeat: "WAY B ...: the pieces in place of the groups (about 0 MB), a few more
    * lots so the slabs cover today's share of the window, the worn earth cut to the pieces"). Each group is cut by
@@ -192,8 +220,8 @@ const TUFT = { sizes: [0.8, 1], lean: 0.2 } as const;
 export const DECALS: readonly DecalKind[] = [
   { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4, share: 0.9, turns: 'any', alpha: WEAR_ALPHA, roam: true },
   PAVING,
-  { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d', 'stones_e'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1, ...TUFT },
-  { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow', 'flowers_violet_b'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1, ...TUFT },
+  { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d', 'stones_e'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1, offLots: true, offRing: true, ...TUFT },
+  { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow', 'flowers_violet_b'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1, offLots: true, offRing: true, ...TUFT },
 ];
 
 /**

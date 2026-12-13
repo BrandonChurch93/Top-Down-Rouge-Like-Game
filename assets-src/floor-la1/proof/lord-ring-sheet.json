@@ -1,0 +1,335 @@
+{
+ "made_by": "assets-src/floor-la1/proof_lord_ring.py",
+ "the_tree_the_maker_was_told": "8e004c11dd94dbc8130bbd667ca4c7b3b1a9a8ed",
+ "the_head_laid_at_the_ride": "813da297dfd770933e1c3c9b672a14948ab26998",
+ "the_grounds_item_at_the_painter": {
+  "item": {
+   "look": "LA1",
+   "form": "",
+   "x": -0.8482752717770139,
+   "y": -14.687890561147313,
+   "w": 26.2261201900243,
+   "h": 19.73092966164101,
+   "ring": {
+    "x": -0.8482752717770139,
+    "y": -11.3455280133145,
+    "r": 8
+   }
+  },
+  "role": "lord",
+  "stage": "fight",
+  "locked": true
+ },
+ "the_lords_row": {
+  "at_s": 900,
+  "lord": true,
+  "raw": "15:00 the lord",
+  "slot": "Last boss",
+  "strongerForm": false,
+  "who": "the lord"
+ },
+ "the_fight": {
+  "stage": "Castellan Vane fight",
+  "phase": 1,
+  "card": "V1",
+  "step": "strike",
+  "ended": [
+   "killed",
+   "killed"
+  ]
+ },
+ "kept_alive": true,
+ "way": {
+  "awayL": 1.6,
+  "angle": 1.5707963267948966,
+  "insideL": 3.2,
+  "untilS": 1500,
+  "pastS": 600,
+  "after": 90
+ },
+ "the_tree_was_said_by": "the call (--tree); the script types no git",
+ "the_floors_files_as_served": {
+  "src/world/floors/index.ts": "b4942e7d033ee5ee3e02502674ebcea4395fea8b204883709585b5ea4ced50c7",
+  "src/world/floors/layout.ts": "718b2d346515bb3fda933007d7d40958aa9a6aff5206c8578530054c291dd83e",
+  "src/world/floors/look.ts": "3f49a06598cd00bf6f5cc09d6a2544ee4e41089b5a6b7f9e2b808a44efeb064c"
+ },
+ "the_stills_were_made_by": "node tests/world/floors/dev/lord-ring-still.mjs --tree 8e004c11dd94dbc8130bbd667ca4c7b3b1a9a8ed",
+ "the_pack": {
+  "asked": "/assets/",
+  "folder": "public/assets/",
+  "record": "public/assets/la1/pack.json",
+  "sha256": "e9796fb48e6e8e1040fa780cd38df9efa7495b904f168f3663e7e8b1f6ae5033"
+ },
+ "seed": 20261202,
+ "level": "LA1.10",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "window": "ipad",
+ "size": [
+  2048,
+  1536
+ ],
+ "tick": 65191,
+ "the_wall_has_stood_ticks": 90,
+ "ring": {
+  "tick": 65191,
+  "stage": "fight",
+  "x": -0.8482752717770139,
+  "y": -11.3455280133145,
+  "r": 8,
+  "locked": true,
+  "warningUntil": 65071,
+  "riseTicks": 30,
+  "fadeTicks": 48,
+  "gates": []
+ },
+ "view": {
+  "x": -0.8482752717770139,
+  "y": -14.687890561147313,
+  "w": 25.98076211353316,
+  "h": 19.48557158514987,
+  "zoom": 1.25,
+  "pxPerL": 78.8275567533569
+ },
+ "px_per_L": 78.8276,
+ "the_rings_middle_px": [
+  1024.0,
+  1031.5
+ ],
+ "the_rings_radius_px": 630.6,
+ "stills": {
+  "without": {
+   "file": "out/work/floors/lord-ring/ipad-lord-ring-top-without.png",
+   "sha256": "b5fac6c84828789967c8b314d0c3f7d5813305f7cef933ca04e327cacac436ea",
+   "bytes": 8480081,
+   "painter": "the game's own painter of the ground, the ring taken off a copy of the item",
+   "pictures": 1107,
+   "parts": 1815,
+   "standIns": [],
+   "shake": {
+    "x": -0.009304541015895043,
+    "y": -0.012553451402391226,
+    "roll": -0.0022125127436263834
+   }
+  },
+  "with": {
+   "file": "out/work/floors/lord-ring/ipad-lord-ring-top-with.png",
+   "sha256": "77901ad6cc74cae0da27e1416d61d7e1303c39d2c977ddfb62850a1540ee3189",
+   "bytes": 8474980,
+   "painter": "the game's own painter of the ground",
+   "pictures": 1092,
+   "parts": 1800,
+   "standIns": [],
+   "shake": {
+    "x": -0.009304541015895043,
+    "y": -0.012553451402391226,
+    "roll": -0.0022125127436263834
+   }
+  }
+ },
+ "pictures_fewer_with_the_ring": 15,
+ "cell_px": 24,
+ "edge_px": 14,
+ "times": 4,
+ "places_where_the_two_differ": [
+  {
+   "px": [
+    1124,
+    413,
+    1161,
+    442
+   ],
+   "px_that_differ": 608,
+   "its_farthest_corner_from_the_rings_middle_L": 8.036,
+   "its_nearest_point_to_the_rings_middle_L": 7.585,
+   "begins_outside_the_rings_line_by_L": 0
+  },
+  {
+   "px": [
+    571,
+    584,
+    572,
+    585
+   ],
+   "px_that_differ": 1,
+   "its_farthest_corner_from_the_rings_middle_L": 8.078,
+   "its_nearest_point_to_the_rings_middle_L": 8.06,
+   "begins_outside_the_rings_line_by_L": 0.06
+  },
+  {
+   "px": [
+    1099,
+    598,
+    1138,
+    623
+   ],
+   "px_that_differ": 501,
+   "its_farthest_corner_from_the_rings_middle_L": 5.686,
+   "its_nearest_point_to_the_rings_middle_L": 5.268,
+   "begins_outside_the_rings_line_by_L": 0
+  },
+  {
+   "px": [
+    895,
+    682,
+    939,
+    714
+   ],
+   "px_that_differ": 670,
+   "its_farthest_corner_from_the_rings_middle_L": 4.726,
+   "its_nearest_point_to_the_rings_middle_L": 4.169,
+   "begins_outside_the_rings_line_by_L": 0
+  },
+  {
+   "px": [
+    1135,
+    727,
+    1181,
+    764
+   ],
+   "px_that_differ": 901,
+   "its_farthest_corner_from_the_rings_middle_L": 4.346,
+   "its_nearest_point_to_the_rings_middle_L": 3.674,
+   "begins_outside_the_rings_line_by_L": 0
+  },
+  {
+   "px": [
+    1255,
+    853,
+    1300,
+    889
+   ],
+   "px_that_differ": 984,
+   "its_farthest_corner_from_the_rings_middle_L": 4.17,
+   "its_nearest_point_to_the_rings_middle_L": 3.443,
+   "begins_outside_the_rings_line_by_L": 0
+  },
+  {
+   "px": [
+    981,
+    979,
+    1032,
+    1031
+   ],
+   "px_that_differ": 1364,
+   "its_farthest_corner_from_the_rings_middle_L": 0.861,
+   "its_nearest_point_to_the_rings_middle_L": 0.006,
+   "begins_outside_the_rings_line_by_L": 0
+  },
+  {
+   "px": [
+    1484,
+    1077,
+    1521,
+    1105
+   ],
+   "px_that_differ": 605,
+   "its_farthest_corner_from_the_rings_middle_L": 6.374,
+   "its_nearest_point_to_the_rings_middle_L": 5.864,
+   "begins_outside_the_rings_line_by_L": 0
+  },
+  {
+   "px": [
+    793,
+    1180,
+    835,
+    1215
+   ],
+   "px_that_differ": 819,
+   "its_farthest_corner_from_the_rings_middle_L": 3.743,
+   "its_nearest_point_to_the_rings_middle_L": 3.049,
+   "begins_outside_the_rings_line_by_L": 0
+  },
+  {
+   "px": [
+    514,
+    1331,
+    559,
+    1367
+   ],
+   "px_that_differ": 893,
+   "its_farthest_corner_from_the_rings_middle_L": 7.744,
+   "its_nearest_point_to_the_rings_middle_L": 7.017,
+   "begins_outside_the_rings_line_by_L": 0
+  },
+  {
+   "px": [
+    1458,
+    1335,
+    1501,
+    1384
+   ],
+   "px_that_differ": 1144,
+   "its_farthest_corner_from_the_rings_middle_L": 7.524,
+   "its_nearest_point_to_the_rings_middle_L": 6.719,
+   "begins_outside_the_rings_line_by_L": 0
+  },
+  {
+   "px": [
+    875,
+    1413,
+    921,
+    1449
+   ],
+   "px_that_differ": 928,
+   "its_farthest_corner_from_the_rings_middle_L": 5.624,
+   "its_nearest_point_to_the_rings_middle_L": 5.013,
+   "begins_outside_the_rings_line_by_L": 0
+  },
+  {
+   "px": [
+    680,
+    1495,
+    726,
+    1530
+   ],
+   "px_that_differ": 916,
+   "its_farthest_corner_from_the_rings_middle_L": 7.684,
+   "its_nearest_point_to_the_rings_middle_L": 6.991,
+   "begins_outside_the_rings_line_by_L": 0
+  },
+  {
+   "px": [
+    926,
+    1509,
+    968,
+    1536
+   ],
+   "px_that_differ": 705,
+   "its_farthest_corner_from_the_rings_middle_L": 6.52,
+   "its_nearest_point_to_the_rings_middle_L": 6.099,
+   "begins_outside_the_rings_line_by_L": 0
+  }
+ ],
+ "px_that_differ": 11039,
+ "over_L": 1.0,
+ "places_that_begin_outside_the_rings_line": [
+  2
+ ],
+ "the_ring_runs_below_the_still_by_L": 1.6,
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - one lords locked ring without and with the ring - 1470x5759.jpg",
+   "bytes": 2547070,
+   "quality": 92,
+   "size": [
+    1470,
+    5759
+   ]
+  }
+ ],
+ "the_whole_stills": {
+  "without": {
+   "file": "Dusk Knight - Working - one lords locked ring without and with the ring - the whole still WITHOUT the ring - 2048x1536.jpg",
+   "of": "out/work/floors/lord-ring/ipad-lord-ring-top-without.png",
+   "jpeg_quality": 90,
+   "bytes": 1773649
+  },
+  "with": {
+   "file": "Dusk Knight - Working - one lords locked ring without and with the ring - the whole still WITH the ring - 2048x1536.jpg",
+   "of": "out/work/floors/lord-ring/ipad-lord-ring-top-with.png",
+   "jpeg_quality": 90,
+   "bytes": 1769807
+  }
+ }
+}

@@ -1,0 +1,719 @@
+{
+ "made_by": "assets-src/floor-la1/proof_paving_game.py",
+ "the_head_of_the_stills": "06a8cd3544a09d778e0160906d28587ebee6ee87",
+ "the_stills_were_made_by": "node tests/world/floors/dev/game-still.mjs --source --pack public/assets --level LA1.3 --windows ipad,phoneSideways --along -2.2 --in 20.6 --seconds 3 --interface off --name paving --out out/work/floors/o2869-paving",
+ "seed": 20261202,
+ "level": "LA1.3",
+ "browser": "156.0.8078.48",
+ "drawing": "software (SwiftShader)",
+ "site": {
+  "from": "the source (tests/world/floors/dev/source-site.mjs): no built site",
+  "packsFolder": "public/assets",
+  "packsFromTheFolder": {
+   "ui": 510,
+   "common": 40,
+   "la1": 36,
+   "items": 84
+  },
+  "packsOfThePagesOwnFolder": {},
+  "missing": []
+ },
+ "shown": [
+  22,
+  92,
+  101
+ ],
+ "shown_in_the_other_window": [
+  22
+ ],
+ "edge_px": 20,
+ "times": 6,
+ "windows": {
+  "ipad": {
+   "file": "game-LA1.3-paving-ipad-plain.png",
+   "sha256": "9224c6b4fef0d82fff8c6d7f379904a3495146833e60445f9c2be26f8766cea0",
+   "size": [
+    2048,
+    1536
+   ],
+   "tick": 49,
+   "the_rules_clock_s": 0.8166666666666667,
+   "the_knight_at_L": [
+    -2.0239973658874697,
+    2.3919053993828556
+   ],
+   "enemies": 0,
+   "view": {
+    "x": -2.059387450490438,
+    "y": 1.965291667045002,
+    "w": 15.588750000000001,
+    "h": 11.690999999999999,
+    "zoom": 0.75,
+    "hudTop": 3.207
+   },
+   "px_per_L": 131.3768,
+   "lots_wholly_in_the_picture": [
+    {
+     "lot": 82,
+     "group": "paving_e",
+     "pieces": [
+      "paving_e_p3",
+      "paving_e_p4"
+     ],
+     "at_L": [
+      -8.795703,
+      -2.937891
+     ],
+     "px": [
+      68,
+      72,
+      210,
+      176
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": true
+    },
+    {
+     "lot": 86,
+     "group": "paving_a",
+     "pieces": [
+      "paving_a_p1",
+      "paving_a_p3",
+      "paving_a_p5",
+      "paving_a_p7"
+     ],
+     "at_L": [
+      -4.231641,
+      -2.866016
+     ],
+     "px": [
+      622,
+      83,
+      855,
+      183
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": true
+    },
+    {
+     "lot": 92,
+     "group": "paving_c",
+     "pieces": [
+      "paving_c_p2",
+      "paving_c_p3",
+      "paving_c_p4",
+      "paving_c_p6",
+      "paving_c_p7"
+     ],
+     "at_L": [
+      3.845312,
+      -2.380859
+     ],
+     "px": [
+      1668,
+      132,
+      1931,
+      262
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": false,
+     "from_the_knight_L": 4.87
+    },
+    {
+     "lot": 95,
+     "group": "paving_d",
+     "pieces": [
+      "paving_d_p3",
+      "paving_d_p4",
+      "paving_d_p5"
+     ],
+     "at_L": [
+      -7.421094,
+      -0.350391
+     ],
+     "px": [
+      274,
+      403,
+      365,
+      524
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": false
+    },
+    {
+     "lot": 99,
+     "group": "paving_e",
+     "pieces": [
+      "paving_e_p1",
+      "paving_e_p2",
+      "paving_e_p4"
+     ],
+     "at_L": [
+      -3.827344,
+      -1.4375
+     ],
+     "px": [
+      700,
+      272,
+      884,
+      370
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": true
+    },
+    {
+     "lot": 101,
+     "group": "paving_a",
+     "pieces": [
+      "paving_a_p1",
+      "paving_a_p2",
+      "paving_a_p5",
+      "paving_a_p7",
+      "paving_a_p8"
+     ],
+     "at_L": [
+      -0.709766,
+      -1.689062
+     ],
+     "px": [
+      1064,
+      223,
+      1339,
+      353
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": true,
+     "from_the_knight_L": 3.584
+    },
+    {
+     "lot": 112,
+     "group": "paving_a",
+     "pieces": [
+      "paving_a_p3",
+      "paving_a_p4",
+      "paving_a_p6"
+     ],
+     "at_L": [
+      -3.728516,
+      1.123047
+     ],
+     "px": [
+      724,
+      605,
+      885,
+      710
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": true
+    },
+    {
+     "lot": 114,
+     "group": "paving_a",
+     "pieces": [
+      "paving_a_p5",
+      "paving_a_p7"
+     ],
+     "at_L": [
+      -1.428516,
+      0.754687
+     ],
+     "px": [
+      1019,
+      559,
+      1195,
+      659
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": false
+    },
+    {
+     "lot": 5,
+     "group": "paving_a",
+     "pieces": [
+      "paving_a_p1",
+      "paving_a_p3",
+      "paving_a_p5",
+      "paving_a_p6",
+      "paving_a_p7",
+      "paving_a_p8"
+     ],
+     "at_L": [
+      -7.277344,
+      3.297266
+     ],
+     "px": [
+      206,
+      882,
+      471,
+      1004
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": true
+    },
+    {
+     "lot": 7,
+     "group": "paving_a",
+     "pieces": [
+      "paving_a_p1",
+      "paving_a_p2",
+      "paving_a_p3",
+      "paving_a_p4",
+      "paving_a_p6",
+      "paving_a_p7",
+      "paving_a_p8"
+     ],
+     "at_L": [
+      -4.896484,
+      2.308984
+     ],
+     "px": [
+      514,
+      746,
+      789,
+      880
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": true
+    },
+    {
+     "lot": 9,
+     "group": "paving_b",
+     "pieces": [
+      "paving_b_p2",
+      "paving_b_p3",
+      "paving_b_p4",
+      "paving_b_p5",
+      "paving_b_p6"
+     ],
+     "at_L": [
+      -3.899219,
+      3.791406
+     ],
+     "px": [
+      695,
+      950,
+      870,
+      1066
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": true
+    },
+    {
+     "lot": 13,
+     "group": "paving_a",
+     "pieces": [
+      "paving_a_p1",
+      "paving_a_p2",
+      "paving_a_p3"
+     ],
+     "at_L": [
+      1.913672,
+      2.937891
+     ],
+     "px": [
+      1493,
+      841,
+      1599,
+      950
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": true
+    },
+    {
+     "lot": 22,
+     "group": "paving_c",
+     "pieces": [
+      "paving_c_p4",
+      "paving_c_p5",
+      "paving_c_p6"
+     ],
+     "at_L": [
+      -4.465234,
+      4.986328
+     ],
+     "px": [
+      639,
+      1117,
+      777,
+      1213
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": false,
+     "from_the_knight_L": 2.229
+    },
+    {
+     "lot": 24,
+     "group": "paving_a",
+     "pieces": [
+      "paving_a_p6",
+      "paving_a_p7",
+      "paving_a_p8"
+     ],
+     "at_L": [
+      -0.539063,
+      4.851563
+     ],
+     "px": [
+      1148,
+      1088,
+      1299,
+      1206
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": false
+    }
+   ]
+  },
+  "phoneSideways": {
+   "file": "game-LA1.3-paving-phoneSideways-plain.png",
+   "sha256": "bf504c513f995e2ff1f4a00ee21f276214357cb8749403b8af33ac9b9d04faf2",
+   "size": [
+    2556,
+    1179
+   ],
+   "tick": 49,
+   "the_rules_clock_s": 0.8166666666666667,
+   "the_knight_at_L": [
+    -2.0239973658874697,
+    2.3919053993828556
+   ],
+   "enemies": 0,
+   "view": {
+    "x": -2.059387450490438,
+    "y": 2.0650515014708892,
+    "w": 19.87725,
+    "h": 9.16875,
+    "zoom": 0.75,
+    "hudTop": 2.94
+   },
+   "px_per_L": 128.5892,
+   "lots_wholly_in_the_picture": [
+    {
+     "lot": 95,
+     "group": "paving_d",
+     "pieces": [
+      "paving_d_p3",
+      "paving_d_p4",
+      "paving_d_p5"
+     ],
+     "at_L": [
+      -7.421094,
+      -0.350391
+     ],
+     "px": [
+      544,
+      220,
+      633,
+      338
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": false
+    },
+    {
+     "lot": 99,
+     "group": "paving_e",
+     "pieces": [
+      "paving_e_p1",
+      "paving_e_p2",
+      "paving_e_p4"
+     ],
+     "at_L": [
+      -3.827344,
+      -1.4375
+     ],
+     "px": [
+      961,
+      91,
+      1141,
+      187
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": true
+    },
+    {
+     "lot": 101,
+     "group": "paving_a",
+     "pieces": [
+      "paving_a_p1",
+      "paving_a_p2",
+      "paving_a_p5",
+      "paving_a_p7",
+      "paving_a_p8"
+     ],
+     "at_L": [
+      -0.709766,
+      -1.689062
+     ],
+     "px": [
+      1317,
+      43,
+      1586,
+      171
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": true
+    },
+    {
+     "lot": 107,
+     "group": "paving_a",
+     "pieces": [
+      "paving_a_p2",
+      "paving_a_p4",
+      "paving_a_p5",
+      "paving_a_p6"
+     ],
+     "at_L": [
+      5.660156,
+      -0.116797
+     ],
+     "px": [
+      2166,
+      241,
+      2376,
+      377
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": false
+    },
+    {
+     "lot": 112,
+     "group": "paving_a",
+     "pieces": [
+      "paving_a_p3",
+      "paving_a_p4",
+      "paving_a_p6"
+     ],
+     "at_L": [
+      -3.728516,
+      1.123047
+     ],
+     "px": [
+      984,
+      417,
+      1142,
+      520
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": true
+    },
+    {
+     "lot": 114,
+     "group": "paving_a",
+     "pieces": [
+      "paving_a_p5",
+      "paving_a_p7"
+     ],
+     "at_L": [
+      -1.428516,
+      0.754687
+     ],
+     "px": [
+      1273,
+      372,
+      1445,
+      470
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": false
+    },
+    {
+     "lot": 3,
+     "group": "paving_a",
+     "pieces": [
+      "paving_a_p1",
+      "paving_a_p3",
+      "paving_a_p4",
+      "paving_a_p5",
+      "paving_a_p7",
+      "paving_a_p8"
+     ],
+     "at_L": [
+      -10.691406,
+      2.452734
+     ],
+     "px": [
+      38,
+      571,
+      298,
+      707
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": true
+    },
+    {
+     "lot": 5,
+     "group": "paving_a",
+     "pieces": [
+      "paving_a_p1",
+      "paving_a_p3",
+      "paving_a_p5",
+      "paving_a_p6",
+      "paving_a_p7",
+      "paving_a_p8"
+     ],
+     "at_L": [
+      -7.277344,
+      3.297266
+     ],
+     "px": [
+      477,
+      688,
+      737,
+      808
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": true
+    },
+    {
+     "lot": 7,
+     "group": "paving_a",
+     "pieces": [
+      "paving_a_p1",
+      "paving_a_p2",
+      "paving_a_p3",
+      "paving_a_p4",
+      "paving_a_p6",
+      "paving_a_p7",
+      "paving_a_p8"
+     ],
+     "at_L": [
+      -4.896484,
+      2.308984
+     ],
+     "px": [
+      779,
+      555,
+      1048,
+      687
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": true
+    },
+    {
+     "lot": 9,
+     "group": "paving_b",
+     "pieces": [
+      "paving_b_p2",
+      "paving_b_p3",
+      "paving_b_p4",
+      "paving_b_p5",
+      "paving_b_p6"
+     ],
+     "at_L": [
+      -3.899219,
+      3.791406
+     ],
+     "px": [
+      956,
+      755,
+      1127,
+      868
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": true
+    },
+    {
+     "lot": 13,
+     "group": "paving_a",
+     "pieces": [
+      "paving_a_p1",
+      "paving_a_p2",
+      "paving_a_p3"
+     ],
+     "at_L": [
+      1.913672,
+      2.937891
+     ],
+     "px": [
+      1737,
+      648,
+      1841,
+      755
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": true
+    },
+    {
+     "lot": 16,
+     "group": "paving_c",
+     "pieces": [
+      "paving_c_p1",
+      "paving_c_p2",
+      "paving_c_p3"
+     ],
+     "at_L": [
+      -11.086719,
+      4.896484
+     ],
+     "px": [
+      38,
+      907,
+      196,
+      1001
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": false
+    },
+    {
+     "lot": 22,
+     "group": "paving_c",
+     "pieces": [
+      "paving_c_p4",
+      "paving_c_p5",
+      "paving_c_p6"
+     ],
+     "at_L": [
+      -4.465234,
+      4.986328
+     ],
+     "px": [
+      901,
+      918,
+      1036,
+      1012
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": false
+    },
+    {
+     "lot": 24,
+     "group": "paving_a",
+     "pieces": [
+      "paving_a_p6",
+      "paving_a_p7",
+      "paving_a_p8"
+     ],
+     "at_L": [
+      -0.539063,
+      4.851563
+     ],
+     "px": [
+      1400,
+      890,
+      1547,
+      1006
+     ],
+     "wholly_in_the_picture": true,
+     "mirrored": false
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - the paving in the running game, one still on the pack made anew, lots 22 and 92 and 101 at true size and enlarged - 2275x6213.jpg",
+   "bytes": 2580417,
+   "quality": 92,
+   "size": [
+    2275,
+    6213
+   ]
+  }
+ ],
+ "the_whole_still": {
+  "file": "Dusk Knight - Working - the paving in the running game, the whole still of the window ipad, the field alone - 2048x1536.jpg",
+  "of": "game-LA1.3-paving-ipad-plain.png",
+  "jpeg_quality": 90,
+  "bytes": 1332530
+ }
+}
