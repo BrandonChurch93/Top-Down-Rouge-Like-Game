@@ -235,6 +235,18 @@
    }
   },
   {
+   "clip": "pounce-strike",
+   "keys": [
+    "pounce-strike-1",
+    "pounce-travel-1"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 237,
+    "quote": "Strike (2 poses per lunge"
+   }
+  },
+  {
    "clip": "pounce-recovery",
    "keys": [
     "pounce-recovery-1",

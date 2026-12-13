@@ -171,6 +171,18 @@
    }
   },
   {
+   "clip": "pounce-strike",
+   "keys": [
+    "pounce-strike-1",
+    "pounce-travel-1"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 194,
+    "quote": "Strike poses (2 per pounce"
+   }
+  },
+  {
    "clip": "pounce-recovery",
    "keys": [
     "pounce-recovery-1",

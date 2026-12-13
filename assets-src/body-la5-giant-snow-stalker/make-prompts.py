@@ -40,7 +40,8 @@ BODY = {
                 'ideaLine': 619, 'ideaQuote': 'sits back on its haunches, wings drooped, tongue out, chain collar slack'},
     'apart': {'line': 188, 'quote': 'Painted apart: Head and hinged jaw, neck ruff and dorsal mane, torso, near foreleg, far foreleg, hind legs, bushy tail'},
     'counts': [(194, 'Tell poses (3)', 'cutin-tell'), (194, 'Strike poses (2)', 'cutin-strike'), (194, 'Recovery poses (3, 0.60 s)', 'cutin-recovery'),
-               (195, 'Tell poses (3 per pounce)', 'pounce-tell'), (195, 'Recovery poses (3, 1.0 s open after the third pounce)', 'pounce-recovery')],
+               (195, 'Tell poses (3 per pounce)', 'pounce-tell'), (195, 'Strike poses (2 per pounce', 'pounce-strike', 'pounce-travel'),
+               (195, 'Recovery poses (3, 1.0 s open after the third pounce)', 'pounce-recovery')],
     'maxFigures': 4,
     # The words take 1 of the look was sent with (a take's prompt stays as it was sent). The body's words below are
     # those of the second take and of every sheet: the tail low and close, the coat a shade darker (the lead's ruling

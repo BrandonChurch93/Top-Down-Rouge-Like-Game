@@ -24,7 +24,8 @@ BODY = {
                 'ideaLine': 619, 'ideaQuote': 'sits back on its haunches, wings drooped, tongue out, chain collar slack'},
     'apart': {'line': 197, 'quote': 'Painted apart: toothed ring and mouth inside, near and far coils, stripe segments, tail'},
     'counts': [(199, 'Tell 4', 'cutin-tell'), (199, 'Recovery 3', 'cutin-recovery'), (201, 'Tell 4', 'pounce-tell'),
-               (201, 'Three impacts', 'pounce-strike')],
+               (201, 'Three impacts', 'pounce-strike'),
+               (201, 'One travel key', 'pounce-travel')],
     'maxFigures': 4,
     'lookAgain': {2: "Mind this above all, since the last try got it wrong: the WHOLE leech is inside the picture and nothing of it "
                      "is cut off by the picture's edge. Leave a wide empty transparent margin on all four sides, at least a "

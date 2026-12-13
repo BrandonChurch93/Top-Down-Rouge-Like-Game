@@ -77,7 +77,7 @@ From `takes.json` of this folder (the painter's book) and the files it names, ME
 
 17 takes if each holds at the first try; 42 keys: move 3, pace 3, entry 3, rest 3, opening 2, flinch 3, cutin-tell 4, cutin-strike 3, cutin-recovery 3, pounce-tell 4, pounce-strike 3, pounce-travel 1, pounce-crouch 1, pounce-recovery 3, death 3. A piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes).
 
-Counts the card gives by a number, and the keys that answer them: cutin-tell 4 (l.199 "Tell 4"); cutin-recovery 3 (l.199 "Recovery 3"); pounce-tell 4 (l.200 "Tell 4"); pounce-strike 3 (l.200 "Three impacts"). Where the card gives a clip by its phrases and no number, the count is a PICK below.
+Counts the card gives by a number, and the keys that answer them: cutin-tell 4 (l.199 "Tell 4"); cutin-recovery 3 (l.199 "Recovery 3"); pounce-tell 4 (l.200 "Tell 4"); pounce-strike 3 (l.200 "Three impacts"); pounce-travel 1 (l.200 "One travel key"). Where the card gives a clip by its phrases and no number, the count is a PICK below.
 
 ## Tool, model, pictures passed in (the call as it will be made)
 

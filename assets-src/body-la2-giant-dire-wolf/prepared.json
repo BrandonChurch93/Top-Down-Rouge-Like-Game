@@ -166,6 +166,17 @@
     "line": 200,
     "quote": "Three impacts"
    }
+  },
+  {
+   "clip": "pounce-travel",
+   "keys": [
+    "pounce-travel-1"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+    "line": 200,
+    "quote": "One travel key"
+   }
   }
  ],
  "takes": [

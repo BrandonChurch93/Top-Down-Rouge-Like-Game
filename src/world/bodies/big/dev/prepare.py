@@ -318,9 +318,13 @@ def prepare(body, folder):
         if t['model'] not in MODELS:
             raise SystemExit('the model of a take is one of ' + ', '.join(MODELS))
     counts = []
-    for line, quote, clip in body['counts']:
+    # A count is (line, quote, clip). Where the part cuts the clip the card numbers into more clips than that one,
+    # they are named behind it: a card numbers a lunge's strike as one ("2 poses per lunge": the travel pose and the
+    # impact pose) and the part holds a clip of the travel and a clip of the impact. The card's number is then the
+    # count of the keys of them all (the lead's gp248 (1), Dec 13, 2026: "no count without its quote").
+    for line, quote, clip, *more in body['counts']:
         asked = number_of(quote)
-        have = [k for k in sorted(seen) if re.sub(r'-\d+$', '', k) == clip]
+        have = [k for k in sorted(seen) if re.sub(r'-\d+$', '', k) in (clip, *more)]
         if len(have) != asked:
             raise SystemExit(f"{clip}: the card says {quote!r}, {len(have)} keys are asked")
         counts.append({'clip': clip, 'keys': have, 'from': quoted(card['file'], line, quote)})
@@ -555,7 +559,9 @@ def recipe(body, plan, prompts, folder):
         a(f"| `{t['file']}` | {t['piece']} | {t['figures']} | {(', '.join(t['keys']) + (f"; and figure 1, the reference pose, cut as {t['calKey']}" if t.get('calKey') else '')) or 'none: the reference pose'} | {cards} |")
     a("")
     a(f"{len(takes)} takes if each holds at the first try; {len(plan['keys'])} keys: " + ', '.join(f"{c} {len(k)}" for c, k in by_clip.items()) + ". " + plan['tripwire'][0].upper() + plan['tripwire'][1:] + ".\n")
-    a("Counts the card gives by a number, and the keys that answer them: " + '; '.join(f"{c['clip']} {len(c['keys'])} (l.{c['from']['line']} \"{c['from']['quote']}\")" for c in plan['counts']) + ". Where the card gives a clip by its phrases and no number, the count is a PICK below.\n")
+    # a count whose keys are of more clips than its own names them with it
+    clips_of = lambda c: ' with '.join([c['clip']] + sorted({re.sub(r'-\d+$', '', k) for k in c['keys']} - {c['clip']}))
+    a("Counts the card gives by a number, and the keys that answer them: " + '; '.join(f"{clips_of(c)} {len(c['keys'])} (l.{c['from']['line']} \"{c['from']['quote']}\")" for c in plan['counts']) + ". Where the card gives a clip by its phrases and no number, the count is a PICK below.\n")
     a("## Tool, model, pictures passed in (the call as it will be made)\n")
     a(f"- Tool: `generate_image` of the workspace, `background: \"transparent\"`; " + ("`aspect_ratio: \"16:9\"` on every sheet." if plan['drawn'] else "`aspect_ratio: \"1:1\"` on the look, `\"16:9\"` on the sheets."))
     a(f"- Model: `model: \"{takes[0]['model']}\"` named in every call (the model of all the takes of the Keep's giant). Never the tool's default choice, never `seedream_5`.")

@@ -166,6 +166,17 @@
     "line": 201,
     "quote": "Three impacts"
    }
+  },
+  {
+   "clip": "pounce-travel",
+   "keys": [
+    "pounce-travel-1"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+    "line": 201,
+    "quote": "One travel key"
+   }
   }
  ],
  "takes": [

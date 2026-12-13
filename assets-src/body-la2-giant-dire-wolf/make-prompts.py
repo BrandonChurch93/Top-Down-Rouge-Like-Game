@@ -22,7 +22,8 @@ BODY = {
                 'ideaLine': 619, 'ideaQuote': 'sits back on its haunches, wings drooped, tongue out, chain collar slack'},
     'apart': {'line': 197, 'quote': 'Painted apart: long jaws, eye and ear, ruff, paws, tail'},
     'counts': [(199, 'Tell 4', 'cutin-tell'), (199, 'Recovery 3', 'cutin-recovery'), (200, 'Tell 4', 'pounce-tell'),
-               (200, 'Three impacts', 'pounce-strike')],
+               (200, 'Three impacts', 'pounce-strike'),
+               (200, 'One travel key', 'pounce-travel')],
     'maxFigures': 4,
     'words': {
         'who': ("a huge, lean, rangy wolf with a body longer than a horse, a shaggy tawny-ochre coat darkening to dark umber "

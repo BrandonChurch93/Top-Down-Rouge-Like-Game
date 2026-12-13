@@ -231,8 +231,8 @@ describe('the giants prepared up to the take', () => {
         expect(part.looks[0]!.look, folder).toBe(plan.id);
         expect(Object.fromEntries(Object.entries(part.looks[0]!.sets).map(([clip, names]) => [clip, names.length])), folder).toEqual(built.clips);
         // the part's sets hold, clip by clip, the keys cut and no other: so the count a card's line gives a clip (`counts`,
-        // the next clause, with the quotes held by the clause before this one) is the count of that clip in the
-        // part, and a test that names such a count in words stands on it (the lead's gp247 (3) (a), row O3732)
+        // the next clause, with the quotes held by the clause before this one) is the count of that count's keys in the
+        // part, clip by clip, and a test that names such a count in words stands on it (the lead's gp247 (3) (a), row O3732)
         const cut: Record<string, string[]> = {};
         for (const k of built.keyNames) (cut[k.replace(/-\d+$/, '')] ??= []).push(k);
         expect(Object.fromEntries(Object.entries(part.looks[0]!.sets).map(([clip, names]) => [clip, [...names].sort()])), folder).toEqual(cut);
@@ -338,7 +338,15 @@ describe('the giants prepared up to the take', () => {
       // where the card gives a clip by a number, that many keys are asked of it
       for (const c of plan.counts) {
         expect(c.keys.length, `${folder} ${c.clip}: ${c.from.quote}`).toBe(countIn(c.from.quote));
-        expect(c.keys).toEqual(plan.keys.filter((k) => k.replace(/-\d+$/, '') === c.clip));
+        // PICK (the giants painter's, RULE 24): a count's keys are WHOLE clips of the plan, its own among them, and no
+        // longer the keys of its one clip alone: where the part cuts the clip the card numbers into more clips than
+        // one (a lunge's strike: the travel and the impact), the card's number counts them together (the lead's
+        // gp248 (1), Dec 13, 2026: the lunge's counts go into prepared.json, no count without its quote).
+        // To undo: the one expect again (the keys of a count are the plan's keys of its clip and no other), and the
+        // rows of `counts` that hold keys of two clips out of their prepared.json by their make-prompts.py.
+        const clips = new Set(c.keys.map((k) => k.replace(/-\d+$/, '')));
+        expect([...clips], `${folder} ${c.clip}: the count's own clip is among its keys`).toContain(c.clip);
+        expect(c.keys, `${folder} ${c.clip}`).toEqual(plan.keys.filter((k) => clips.has(k.replace(/-\d+$/, ''))));
       }
       expect(plan.counts.length, folder).toBeGreaterThan(0);
       // a tell never has fewer keys than the plan's least, read from the plan's own line

@@ -74,7 +74,7 @@ From `takes.json` of this folder (the painter's book) and the files it names, ME
 
 15 takes if each holds at the first try; 38 keys: move 3, pace 3, entry 3, rest 2, opening 2, flinch 2, cutin-tell 3, cutin-strike 2, cutin-recovery 3, pounce-tell 3, pounce-travel 1, pounce-strike 1, pounce-crouch 1, pounce-recovery 3, death 6. A piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes).
 
-Counts the card gives by a number, and the keys that answer them: entry 3 (l.227 "3 poses"); rest 2 (l.228 "2 poses"); opening 2 (l.229 "2 poses"); flinch 2 (l.230 "2 poses"); death 6 (l.231 "6 poses"); cutin-tell 3 (l.233 "Tell (3 poses)"); cutin-strike 2 (l.233 "Strike (2 poses"); cutin-recovery 3 (l.233 "Recovery (3 poses"); pounce-tell 3 (l.237 "Tell (3 poses"); pounce-recovery 3 (l.237 "Recovery (3 poses"). Where the card gives a clip by its phrases and no number, the count is a PICK below.
+Counts the card gives by a number, and the keys that answer them: entry 3 (l.227 "3 poses"); rest 2 (l.228 "2 poses"); opening 2 (l.229 "2 poses"); flinch 2 (l.230 "2 poses"); death 6 (l.231 "6 poses"); cutin-tell 3 (l.233 "Tell (3 poses)"); cutin-strike 2 (l.233 "Strike (2 poses"); cutin-recovery 3 (l.233 "Recovery (3 poses"); pounce-tell 3 (l.237 "Tell (3 poses"); pounce-strike with pounce-travel 2 (l.237 "Strike (2 poses per lunge"); pounce-recovery 3 (l.237 "Recovery (3 poses"). Where the card gives a clip by its phrases and no number, the count is a PICK below.
 
 ## Tool, model, pictures passed in (the call as it will be made)
 

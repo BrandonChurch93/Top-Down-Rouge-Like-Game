@@ -42,7 +42,8 @@ BODY = {
                 'ideaLine': 619, 'ideaQuote': 'sits back on its haunches, wings drooped, tongue out, chain collar slack'},
     'apart': {'line': 187, 'quote': 'Painted apart: Head and hinged jaw, neck and pale bone-ash dorsal spine ridge, cracked-lava torso, near foreleg, far foreleg, hind legs, cracked black tail'},
     'counts': [(193, 'Tell poses (3)', 'cutin-tell'), (193, 'Strike poses (2)', 'cutin-strike'), (193, 'Recovery poses (3, 0.60 s)', 'cutin-recovery'),
-               (194, 'Tell poses (3 per pounce)', 'pounce-tell'), (194, 'Recovery poses (3, 1.0 s open after the third pounce)', 'pounce-recovery')],
+               (194, 'Tell poses (3 per pounce)', 'pounce-tell'), (194, 'Strike poses (2 per pounce', 'pounce-strike', 'pounce-travel'),
+               (194, 'Recovery poses (3, 1.0 s open after the third pounce)', 'pounce-recovery')],
     'maxFigures': 4,
     'words': {
         'who': ("a massive, sleek hound of cracked black basalt, long in the body and low in its build, its hide like "

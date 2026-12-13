@@ -171,6 +171,18 @@
    }
   },
   {
+   "clip": "pounce-strike",
+   "keys": [
+    "pounce-strike-1",
+    "pounce-travel-1"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 195,
+    "quote": "Strike poses (2 per pounce"
+   }
+  },
+  {
    "clip": "pounce-recovery",
    "keys": [
     "pounce-recovery-1",

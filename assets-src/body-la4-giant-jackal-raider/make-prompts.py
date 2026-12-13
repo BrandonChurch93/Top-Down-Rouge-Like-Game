@@ -31,7 +31,7 @@ BODY = {
     'counts': [(227, '3 poses', 'entry'), (228, '2 poses', 'rest'), (229, '2 poses', 'opening'), (230, '2 poses', 'flinch'),
                (231, '6 poses', 'death'), (233, 'Tell (3 poses)', 'cutin-tell'), (233, 'Strike (2 poses', 'cutin-strike'),
                (233, 'Recovery (3 poses', 'cutin-recovery'), (237, 'Tell (3 poses', 'pounce-tell'),
-               (237, 'Recovery (3 poses', 'pounce-recovery')],
+               (237, 'Strike (2 poses per lunge', 'pounce-strike', 'pounce-travel'), (237, 'Recovery (3 poses', 'pounce-recovery')],
     'maxFigures': 4,
     # The words take 1 of the look was sent with (a take's prompt stays as it was sent). The body's words below are
     # those of the second take and of every sheet: more upright, the tail high and close (the lead's ruling of
