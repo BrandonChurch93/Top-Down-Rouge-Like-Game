@@ -2026,14 +2026,14 @@
     "button.seat": {
       "file": "kit/button.seat.webp",
       "size": [
-        241,
-        236
+        337,
+        330
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 241,
-        "h": 236
+        "w": 337,
+        "h": 330
       },
       "kind": "piece",
       "status": "not approved",
