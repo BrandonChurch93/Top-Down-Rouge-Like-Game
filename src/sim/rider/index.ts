@@ -2013,6 +2013,10 @@ function holdInRing(state: State, ctx: Ctx): boolean {
   r.pos.x = ring.x + nx * most;
   r.pos.y = ring.y + ny * most;
   const outward = r.vel.x * nx + r.vel.y * ny;
+  // PICK (ENEMIES-bosses.md l.84 stops him against the wall and gives no speed for the one step a ring locks
+  // or slides over him while he rides in): only the outward part is taken; a speed toward the ring's middle
+  // stays whole. The sweep's survivor H06. To undo: the part along the line to the middle taken whichever
+  // way it points.
   if (outward > 0) {
     r.vel.x -= outward * nx;
     r.vel.y -= outward * ny;

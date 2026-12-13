@@ -316,6 +316,9 @@ function placePickup(state: State, ctx: Ctx, pos: Vec, kind: PickupKind, amount:
   const at = freePlace(state, ctx, pos, 0);
   state.field.pickups.push({ id: takeId(state, 'pickup'), pos: at, kind, amount });
   // Contract 3 (R7; SOUND.md, P014: "A tactical item or food drops to the ground"): where it came to lie.
+  // PICK (src/sim/contract/events.ts, itemDropped, gives the event a `pos` and does not say which place it
+  // is): the place the pickup came to lie (freePlace), not the place it was asked at. The sweep's survivor
+  // K06. To undo: `pos` for `at` in the line below.
   ctx.emit({ type: 'itemDropped', kind, pos: { x: at.x, y: at.y } });
   return true;
 }

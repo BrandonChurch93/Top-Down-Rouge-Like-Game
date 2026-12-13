@@ -56,6 +56,11 @@ function reachOf(ctx: Ctx, cls: SolidClass): number {
 /**
  * The side of a cell, in L: one solid stands in each cell of 100 / prop_density_per_100L2 L^2, which is the
  * plan's density (BALANCE-feel.md l.323). The start (0, 0) is the middle of cell (0, 0).
+ * PICK (BALANCE-feel.md l.323 gives a density and l.324 a least gap, and no line says where a solid stands):
+ * the ground is a square grid of such cells and each holds one solid, but a cell whose solid would stand
+ * within prop_start_clear_L of the start (l.325); its place is hashed in the cell's middle part (solidOfCell).
+ * So the density is the plan's over whole cells and the gap is held by where the solids stand. To undo:
+ * another laying that meets l.323 and l.324, in solidOfCell alone.
  */
 export function cellSide(ctx: Ctx): number {
   return Math.sqrt(DENSITY_GROUND_L2 / ctx.data.number(DENSITY));
@@ -115,6 +120,9 @@ function solidOfCell(ctx: Ctx, seed: number, side: number, i: number, j: number)
  * The length along x of a cell of the Bridge, in L: one solid stands in each stretch of the bridge of
  * 100 / (the Bridge's density) L^2, the bridge's whole width across (BALANCE-feel.md l.323, "0.40 per
  * 100 L^2 on Bridge"; l.306, bridge_width_L). The start (0, 0) is the middle of cell 0.
+ * PICK (the same two lines, for the Bridge; the survivor O26 of the sweep in this builder's record): one solid
+ * a cell along x, its place along x hashed in the cell's middle part as on the Open Field and not laid on
+ * the cell's middle. To undo: another laying that meets l.323 and l.324, in solidOfBridgeCell alone.
  */
 export function bridgeCell(ctx: Ctx): number {
   return DENSITY_GROUND_L2 / (DENSITY_BRIDGE * ctx.data.number('bridge_width_L'));
