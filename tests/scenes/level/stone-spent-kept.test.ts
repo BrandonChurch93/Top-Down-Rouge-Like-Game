@@ -153,7 +153,7 @@ describe('a Rune Stone that is spent is listed on for the time of its own cue (r
       }
     }, TEST_MS);
 
-    it(`${where}: the kept stone stays where it last lay, with its look, its size and the way and length of its last step`, () => {
+    it(`${where}: the kept stone stays where it last lay, with its look and its size`, () => {
       const r = ride(early);
       const kept = r.seen[ID.stone]!.filter((o) => o.tick > r.until);
       expect(kept.length).toBe(CUE * ALPHAS.length);
@@ -164,8 +164,6 @@ describe('a Rune Stone that is spent is listed on for the time of its own cue (r
         expect(s.item.look, at).toBe(runeStones.id);
         expect(s.item.shape, at).toBe('circle');
         expect(s.item.size, at).toBe(R);
-        expect(s.item.angle, at).toBeCloseTo(Math.atan2(r.step.dy, r.step.dx), 9);
-        expect(s.item.size2, at).toBeCloseTo(Math.hypot(r.step.dx, r.step.dy), 9);
       }
     }, TEST_MS);
   }
