@@ -26,6 +26,17 @@ import type { PackJson } from '../../../src/world/sheets/pack';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder, windowPx } from './run';
 
+/**
+ * The windows the cases ride: the three of Phase 1 and the sideways phone (row O2146 of the keeper's list: "the
+ * game's own floating number reads as 1212 on the sideways phone's darkest cut"; the lead's word of Dec 12, 2026,
+ * 6:45 PM MT: "a measure first (a test that two numbers born close on the sideways phone do not lie on one
+ * another: a count, no look)"). By its name in config/showcase.json.
+ */
+const SIDEWAYS = 'phoneSideways';
+const WINDOWS: readonly string[] = [...PHASE_1_WINDOWS, SIDEWAYS];
+/** Two bodies one widest number's laid width apart: their numbers stand side by side at their own places. */
+const APART_BESIDE = 1;
+
 /** A test's own limit: a demo state and its lists laid by hand, nothing rides the loop. */
 const TEST_MS = 60_000;
 /** A share as the per cent the Text size is asked in (a unit, no number of the game). */
@@ -36,13 +47,23 @@ const NEAR = 1e-6;
 const HALF_SHAPES = /^(box|d[0-9])$/;
 /**
  * The test's own framing of the crowd (no number of the game): where the bodies stand under the strip's edge
- * (FAR: in the view's middle from top to bottom, where a whole stack has room under the strip through its
- * whole rise; else a count of their radii under the edge), and how far apart two neighbours
+ * (FAR: in the view's middle from top to bottom, where in the three windows of Phase 1 a whole stack has
+ * room under the strip through its whole rise; else a count of their radii under the edge), and how far apart two neighbours
  * stand from left to right, in the width of the widest number's laid box (so that the numbers of a whole row,
  * a plain hit's among big hits' too, meet at their own places).
  */
 const FAR = null;
 const APART_OF_BOX = 1 / 8;
+/**
+ * LOW: three quarters down the view, for a window whose middle has no room for a whole stack under the strip
+ * (the sideways phone, MEASURED by the case "in the sideways phone's middle" below): there the cases that
+ * need a whole stack ride. The test's own framing, no number of the game.
+ */
+const LOW = 'low';
+const LOW_SHARE = 1 / 4;
+type Under = number | null | typeof LOW;
+/** Where a whole stack has room in a window: its middle, or LOW in the sideways phone. */
+const roomy = (key: string): Under => (key === SIDEWAYS ? LOW : FAR);
 
 interface Box { x0: number; y0: number; x1: number; y1: number }
 
@@ -96,7 +117,7 @@ interface Bed {
  * `count` plain bodies in a row whose middle is the view's (or `at`, a share of the view's width from its
  * middle), `under` of their radius under the strip's edge (null: in the view's middle from top to bottom), `apart` of a number's laid width from one another.
  */
-function bed(key: string, count: number, under: number | null, apart = APART_OF_BOX, at = 0, stacked = true): Bed {
+function bed(key: string, count: number, under: Under, apart = APART_OF_BOX, at = 0, stacked = true): Bed {
   const win = referenceWindow(key, windowPx(key));
   const pts = fieldNumbersPt(layoutWindow(win));
   const state = demoScene(aspectOf(key)).state;
@@ -137,7 +158,7 @@ function bed(key: string, count: number, under: number | null, apart = APART_OF_
   const wide = Math.max(width(true), width(false));
   const bodies = bed0(state, first, count);
   bodies.forEach((e, i) => {
-    e.pos = { x: v.x + v.w * at + (i - (count - 1) / 2) * wide * apart, y: under === null ? v.y : edge + first.radius * under };
+    e.pos = { x: v.x + v.w * at + (i - (count - 1) / 2) * wide * apart, y: under === null ? v.y : under === LOW ? v.y + v.h * LOW_SHARE : edge + first.radius * under };
     e.prev = { ...e.pos };
   });
   state.enemies = bodies;
@@ -181,7 +202,7 @@ function noneMeet(seen: Map<number, Seen>, at: string): void {
 /** The cases, the same whoever lays the number. */
 function cases(): void {
   it('RED CONTROL: unstacked (the picture before the ruling), two numbers born a tick apart over two near bodies MEET', () => {
-    for (const key of PHASE_1_WINDOWS) {
+    for (const key of WINDOWS) {
       const b = bed(key, 2, FAR, APART_OF_BOX, 0, false);
       b.step([0]);
       b.step([1]);
@@ -193,7 +214,7 @@ function cases(): void {
   }, TEST_MS);
 
   it('(a) a number born where its laid box would meet a number\'s is laid ABOVE that number, clear of its box by the ruling\'s pixels, over its own body from left to right; (c) and neither moves after', () => {
-    for (const key of PHASE_1_WINDOWS) {
+    for (const key of WINDOWS) {
       const b = bed(key, 2, FAR);
       b.step([0]);
       const alone = b.seen().get(0)!;
@@ -225,7 +246,7 @@ function cases(): void {
   }, TEST_MS);
 
   it('A STACK MOVES AS ONE: a number laid above another stands by that one, not by its own body: where the two bodies part (a blow throws one, the other walks), the two numbers keep the ruling\'s room and never meet', () => {
-    for (const key of PHASE_1_WINDOWS) {
+    for (const key of WINDOWS) {
       const b = bed(key, 2, FAR);
       b.step([0]);
       b.step([1]);
@@ -257,10 +278,68 @@ function cases(): void {
     }
   }, TEST_MS);
 
+  it('O2146, A COUNT: of every two numbers born a tick apart over a row of near bodies, in the view\'s middle and under the strip, NONE lies on another at any picture of their lives', () => {
+    for (const key of WINDOWS) for (const under of [FAR, 1]) for (const apart of [APART_OF_BOX, APART_BESIDE]) {
+      const count = NUMBER_STEPS_MOST + 1;
+      const b = bed(key, count, under, apart);
+      for (let i = 0; i < count; i++) b.step([i]);
+      let pictures = 0;
+      let lying = 0;
+      for (let s = b.seen(); s.size > 0; b.step(), s = b.seen()) {
+        const all = [...s.values()];
+        for (let i = 0; i < all.length; i++) for (let k = i + 1; k < all.length; k++) if (meet(all[i]!.box, all[k]!.box)) lying++;
+        pictures++;
+      }
+      expect(pictures, `${key}, under ${under}, apart ${apart}`).toBeGreaterThan(1);
+      expect(lying, `${key}, under ${under}, apart ${apart}: pairs of numbers that lie on one another, over ${pictures} pictures`).toBe(0);
+    }
+  }, TEST_MS);
+
+  it('O2146, A MEASURE and no ruling: two numbers born a tick apart over two bodies one number\'s width apart stand SIDE BY SIDE at their own places, neither lifted, with LESS room between them than the ruling gives a stack', () => {
+    for (const key of WINDOWS) {
+      const b = bed(key, 2, FAR, APART_BESIDE);
+      b.step([0]);
+      b.step([1]);
+      const s = b.seen();
+      expect(s.size, key).toBe(2);
+      const [first, second] = [s.get(0)!, s.get(1)!];
+      expect(meet(first.box, second.box), key).toBe(false);
+      // Each at its own place: the stack's rule lifts neither, since their boxes do not meet.
+      expect([second.item.x, second.item.y], key).toEqual([second.body.pos.x, second.body.pos.y]);
+      // THE MEASURE: the room from the one's right side to the other's left. To turn when the lead rules on it.
+      const room = second.box.x0 - first.box.x1;
+      expect(room, key).toBeGreaterThan(-NEAR);
+      expect(room, key).toBeLessThan(b.clear);
+    }
+  }, TEST_MS);
+
+  it('O2146, A MEASURE and no ruling: in the sideways phone\'s middle a stack has no room under the strip for its steps: every number stands, fewer steps up are taken than the ruling allows, and each of the others is laid BESIDE the one before it, at its height and at the ruling\'s room', () => {
+    const count = NUMBER_STEPS_MOST + 2;
+    const b = bed(SIDEWAYS, count, FAR);
+    for (let i = 0; i < count; i++) b.step([i]);
+    const s = b.seen();
+    // None is let go: the cap of the ruling's (b) counts steps up, and the row beside is no step.
+    expect(s.size).toBe(count);
+    expect(b.model.numbersLetGo).toBe(0);
+    noneMeet(s, SIDEWAYS);
+    let up = 0;
+    let beside = 0;
+    for (let i = 1; i < count; i++) {
+      const [before, n] = [s.get(i - 1)!, s.get(i)!];
+      if (Math.abs(before.box.y0 - n.box.y1 - b.clear) < NEAR && Math.abs(n.item.x - n.body.pos.x) < NEAR) up++;
+      if (Math.abs(n.box.y0 - before.box.y0) < NEAR && Math.abs(n.box.x0 - before.box.x1 - b.clear) < NEAR) beside++;
+    }
+    // THE MEASURE: every number after the first is the one or the other; the stack stops short of its cap.
+    // To turn when the lead rules on the row beside (its room, its length).
+    expect(up + beside).toBe(count - 1);
+    expect(up).toBeLessThan(NUMBER_STEPS_MOST);
+    expect(beside).toBeGreaterThan(up);
+  }, TEST_MS);
+
   it('(a) a number that is half faded is met by nothing: one born a tick before that is laid above it, one born then at its own place', () => {
-    for (const key of PHASE_1_WINDOWS) {
+    for (const key of WINDOWS) {
       // The tick at which the first number is laid at half its strength at birth or under, read from what is laid.
-      const probe = bed(key, 1, FAR);
+      const probe = bed(key, 1, roomy(key));
       probe.step([0]);
       const born = probe.seen().get(0)!.box.alpha;
       expect(born, key).toBeGreaterThan(0);
@@ -276,14 +355,14 @@ function cases(): void {
       // How far the first has risen by then, read from what is laid: the second body stands that much higher,
       // so that its number is born onto the first's wherever the first has risen to.
       const risen = (ticks: number): number => {
-        const p = bed(key, 1, FAR);
+        const p = bed(key, 1, roomy(key));
         p.step([0]);
         const y0 = p.seen().get(0)!.box.y0;
         for (let k = 0; k < ticks; k++) p.step();
         return y0 - p.seen().get(0)!.box.y0;
       };
       for (const [wait, stacked] of [[half - 1, true], [half, false]] as const) {
-        const b = bed(key, 2, FAR);
+        const b = bed(key, 2, roomy(key));
         const up = risen(wait);
         b.bodies[1]!.pos.y -= up;
         b.bodies[1]!.prev.y -= up;
@@ -299,8 +378,8 @@ function cases(): void {
 
   it('(b) two steps at most, a stack of three; a fourth: the OLDEST lets go at once and the new one takes the lowest free place; (c) each number stays its one hit', () => {
     expect(NUMBER_STEPS_MOST).toBeGreaterThan(0);
-    for (const key of PHASE_1_WINDOWS) {
-      const b = bed(key, NUMBER_STEPS_MOST + 2, FAR);
+    for (const key of WINDOWS) {
+      const b = bed(key, NUMBER_STEPS_MOST + 2, roomy(key));
       // One a tick: each is born onto the one before, and stands a step higher.
       for (let i = 0; i <= NUMBER_STEPS_MOST; i++) {
         b.step([i]);
@@ -333,9 +412,9 @@ function cases(): void {
       [[false, false, false, false], 0],
       [[true, true, true, true], 0],
     ];
-    for (const key of PHASE_1_WINDOWS) for (const [bigs, gone] of CONTESTS) {
+    for (const key of WINDOWS) for (const [bigs, gone] of CONTESTS) {
       const at = `${key}, ${bigs.map((x) => (x ? 'big' : 'plain')).join(', ')}`;
-      const b = bed(key, bigs.length, FAR);
+      const b = bed(key, bigs.length, roomy(key));
       bigs.forEach((big, i) => b.step([i], [big]));
       const s = b.seen();
       expect([...s.keys()].sort(), at).toEqual(bigs.map((_, i) => i).filter((i) => i !== gone));
@@ -346,7 +425,7 @@ function cases(): void {
   }, TEST_MS);
 
   it('(e) under the strip a number never climbs into it: it is laid BESIDE the one it meets, clear of its box, inside the view, and no number is ever laid over the strip\'s edge', () => {
-    for (const key of PHASE_1_WINDOWS) {
+    for (const key of WINDOWS) {
       // How far a number's top stands over its body at its birth, how far it rises in its life and how tall
       // it is, read from what is laid for a number alone.
       const probe = bed(key, 1, FAR);
