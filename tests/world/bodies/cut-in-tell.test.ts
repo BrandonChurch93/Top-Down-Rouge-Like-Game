@@ -16,8 +16,14 @@ import { clipsOf, poseAt } from '../../../src/world/bodies/clip';
 import type { Pose } from '../../../src/world/bodies/clip';
 import { bodyOfPlan } from '../../../src/world/bodies/plan';
 import { BODY_TEST_LIMIT_MS } from './limit';
+import { readPng } from './png';
 
 vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
+
+/** The depth of the band that counts as the ground under a key, as a share of the walk's lowest key: this test's own, not a number of the game. */
+const GROUND_BAND = 1 / 20;
+/** A pixel is paint where its alpha is over half: this test's own reading of a key's cut-out, not a number of the game. */
+const SOLID = 127;
 
 const B = { id: 'enemy_la1_gargoyle_hound', part: 'body-la1-gargoyle-hound', card: 'Cut-in, Pack Flanker' } as const;
 const read = <T>(file: string): T => JSON.parse(readFileSync(file, 'utf8')) as T;
@@ -66,6 +72,35 @@ describe('ROW O443: the Gargoyle Hound\'s Cut-in is told by its crouch', () => {
       expect(b[3]!, `windup-${i + 1} is no lower than the walk's lowest key`).toBeLessThan(lowest);
       if (i > 0) expect(b[3]!, `windup-${i + 1} stands taller than the key before it`).toBeLessThanOrEqual(coil[i - 1]![3]!);
     });
+  });
+
+  // THE FAULT A FRESH EYE NAMED ON THE SHEET OF DEC 12, 2026 (my record of 10:27 PM MT: "the last key lies so flat
+  // that it can read as a body lying down"). The plan's W3 `holds the body low, muzzle flat and shoulders coiled`
+  // (game-plan/ENEMIES-behaviours.md l.132): low, and on its paws, for the wind-up is the only warning of a regular's
+  // Cut-in (l.130). A body that lies touches the ground along its length, as the last key of its death does; a body
+  // on its paws touches it at the paws alone, as its walk does.
+  // PICK (mine; the plan gives no measure that tells a crouch on the paws from a body lying): the ground is the lowest
+  // band of a key's paint, as deep as GROUND_BAND of the walk's lowest key; a key touches it in the share of its
+  // length whose columns hold paint in that band; every wind-up key must stand nearer the walk's greatest share
+  // than the dead key's. TO UNDO: this clause and its two words go, and the crouch is held by its height alone.
+  it('on its paws: no wind-up key touches the ground along its length as the dead key does', () => {
+    const names = (clip: string): string[] => Object.keys(keys).filter((k) => k.startsWith(`${clip}-`)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+    const band = Math.max(1, Math.round(Math.min(...names('move').map((k) => keys[k]!.box[3]!)) * GROUND_BAND));
+    const touch = (name: string): number => {
+      const p = readPng(`assets-src/${B.part}/keys/${name}.png`);
+      const solid = (x: number, y: number): boolean => p.rgba[(y * p.width + x) * 4 + 3]! > SOLID;
+      let left = p.width, right = -1, foot = -1;
+      for (let y = 0; y < p.height; y += 1) for (let x = 0; x < p.width; x += 1) if (solid(x, y)) { left = Math.min(left, x); right = Math.max(right, x); foot = Math.max(foot, y); }
+      expect(right, name).toBeGreaterThan(left);
+      let on = 0;
+      for (let x = left; x <= right; x += 1) for (let y = Math.max(0, foot - band + 1); y <= foot; y += 1) if (solid(x, y)) { on += 1; break; }
+      return on / (right - left + 1);
+    };
+    const walks = Math.max(...names('move').map(touch)), dead = touch(names('death').at(-1)!);
+    const coil = names('windup').map((k) => [k, touch(k)] as const);
+    console.log(`O443 ON ITS PAWS: a band of ${band} px of the key's canvas; the walk touches the ground in at most ${walks.toFixed(2)} of its length, the dead key in ${dead.toFixed(2)}; the wind-up's keys ${coil.map(([k, s]) => `${k} ${s.toFixed(2)}`).join(', ')}`);
+    expect(dead, 'the dead key lies: it touches more of the ground than the walk').toBeGreaterThan(walks);
+    for (const [k, s] of coil) expect(s, `${k} lies on the ground as the dead key does`).toBeLessThan((walks + dead) / 2);
   });
 
   for (const [name, w] of Object.entries(windows).filter(([, x]) => typeof x.width === 'number')) {
