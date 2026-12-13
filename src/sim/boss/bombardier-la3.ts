@@ -94,8 +94,8 @@ export function mooringsOwn(fight: BossFight): MooringsOwn {
 }
 
 /**
- * The Bombardier's seams and the door the roles' owner named for ground laid on a tick of the signature's
- * own (`lays`, asked once a tick after the role's clocks; a PROPOSAL of Dec 3, 2026, 8:59 PM MT).
+ * The Bombardier's seams and the roles' owner's door for ground laid on a tick of the signature's own
+ * (`lays`, bombardier.ts: asked once on every tick the Bombardier is moved, after the role's clocks).
  */
 export interface MooringsSeams extends BombardierSeams {
   lays(state: State, ctx: Ctx, fight: BossFight, body: Enemy): Ground[] | null;
