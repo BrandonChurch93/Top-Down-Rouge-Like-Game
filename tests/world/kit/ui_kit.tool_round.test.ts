@@ -50,7 +50,10 @@
 //     scale and their canvas is the buttons' box;
 //   - BOUND AS WORKING PICTURES NO RIDE HOLDS YET: each cut is a row of binds.json under its name, not approved, and
 //     a part of the built kit of its size, its caps and its bleed, which Level up waits for and no code draws yet
-//     (pipeline/art/ui_kit.mjs LAID_BY_CODE, NOT_DRAWN_YET), so it is held for the menus and no ride's peak moves.
+//     (pipeline/art/ui_kit.mjs LAID_BY_CODE, NOT_DRAWN_YET), so it is held for the menus and no ride's peak moves;
+//   - THE KIT TYPES NO BLEED: the lit button's bind names its maker's record (`bleed_of`), the kit's row says the
+//     record's four sides, and the reading (ui_kit.mjs `bleedSaid`) refuses a record that is of another picture or
+//     another size, that holds no row of the piece, or whose bleed is not four sides of whole px inside the picture.
 // NOT ASKED HERE: the boxes of the count plates and of the icons in a window (the sample mapper's sheet of row O3525
 // gives them and no file of this tree does: the layout names them); the light copies of the icons (bound, a copy by
 // code in the page's ink, in the rev that takes the icons off NOT_DRAWN_YET: a row let go as not drawn yet may be
@@ -60,6 +63,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
+import * as kitScript from '../../../pipeline/art/ui_kit.mjs';
 import { HOLDS, LAID_BY_CODE, NOT_DRAWN_YET, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
 
 /** The limit of a test that reads carried files and decodes pictures (the lead's rule: a named number of its own). */
@@ -108,6 +112,9 @@ const NO_BLEED: Sides = { left: 0, top: 0, right: 0, bottom: 0 };
 /** The names of the round count plates, and of the cuts of the icons, begin so. */
 const COUNT = 'badge.count';
 const ICON = 'icon.tool.';
+/** The two names of the script by which a bind takes its bleed from its maker's record, read loosely so that this file says what is missing where they are. */
+const BLEED_KEY = (kitScript as unknown as { BLEED_KEY?: string }).BLEED_KEY;
+const bleedSaid = (kitScript as unknown as { bleedSaid?: (bound: string, path: string, said: unknown, row: { sha256: string; size: [number, number] }) => Sides }).bleedSaid;
 
 const text = (path: string) => readFileSync(join(ROOT, path), 'utf8');
 /** Read as it stands at each test, so that the file fails in its tests and not at its head while the sheet is not there. */
@@ -440,5 +447,34 @@ describe('the round tools of Level up, the cuts: working pictures, not approved 
       expect(Object.hasOwn(NOT_DRAWN_YET as Record<string, unknown>, name), `NOT_DRAWN_YET: ${name}`).toBe(true);
       expect(part!.hold, name).toBe((HOLDS as string[]).at(-1));
     }
+  });
+
+  it('the kit types no bleed: the lit button\'s bind names its maker\'s record, the kit\'s row says the record\'s four sides, and the reading refuses a record of another picture, of another size, with no row of the piece, or with a bleed that is not four sides of whole px inside the picture', () => {
+    expect(BLEED_KEY, 'pipeline/art/ui_kit.mjs exports BLEED_KEY').toBeDefined();
+    expect(bleedSaid, 'pipeline/art/ui_kit.mjs exports bleedSaid').toBeDefined();
+    const record = cuts();
+    const lit = Object.entries(record.cuts).filter(([, c]) => c.bleed !== undefined);
+    expect(lit.length).toBe(1);
+    const [name, c] = lit[0]!;
+    const path = CUT.slice(SRC.length + 1);
+    const binds = (JSON.parse(text(`${SRC}/binds.json`)) as { rows: Record<string, Record<string, unknown>> }).rows;
+    const kit = (JSON.parse(text(`${SRC}/kit.json`)) as { rows: Record<string, Record<string, unknown>> }).rows;
+    for (const other of Object.keys(record.cuts)) expect(binds[other]?.[BLEED_KEY!], other).toBe(other === name ? path : undefined);
+    expect(binds[name]?.bleed, `${name}: the bind types no bleed`).toBeUndefined();
+    expect(kit[name]?.[BLEED_KEY!], name).toBe(path);
+    expect(kit[name]?.bleed, name).toEqual(c.bleed);
+    const row = { sha256: c.sha256, size: c.size };
+    const read = (change: (r: Cuts) => void, of: { sha256: string; size: [number, number] } = row) => {
+      const copy = JSON.parse(JSON.stringify(record)) as Cuts;
+      change(copy);
+      return () => bleedSaid!(name, path, copy, of);
+    };
+    expect(read(() => {})()).toEqual(c.bleed);
+    expect(read(() => {}, { ...row, sha256: row.sha256.split('').reverse().join('') })).toThrow(/is not of this piece/);
+    expect(read(() => {}, { ...row, size: [c.size[0] + 1, c.size[1]] })).toThrow(/is not of this piece/);
+    expect(read((r) => { delete r.cuts[name]; })).toThrow(/is not of this piece/);
+    expect(read((r) => { delete (r.cuts[name]!.bleed as Partial<Sides>).left; })).toThrow(/not four sides of whole px inside its picture/);
+    expect(read((r) => { r.cuts[name]!.bleed!.top += 0.5; })).toThrow(/not four sides of whole px inside its picture/);
+    expect(read((r) => { r.cuts[name]!.bleed!.left = c.size[0]; })).toThrow(/not four sides of whole px inside its picture/);
   });
 });
