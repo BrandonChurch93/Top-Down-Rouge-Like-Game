@@ -33,6 +33,13 @@
 // painter's); WHERE the script writes (the last clause holds the LETTERS of its write lines; what a run wrote is
 // the status read before and after it, in the painter's report); how it reads (the sheet's matter, the lead's and
 // Brandon's). No number of the game is typed here.
+// THE SECOND LOT (added red first, Dec 13, 2026): THE ARMOURS OF ROUND 4, the tab `armours-sheet.json`. Their Round
+// pictures are one look each: the catalogue's `Picture` names a picture and its number whole (CO9-3, CO9-1 take 2)
+// and the store holds one file of that name with one figure. HELD BESIDE THE ABOVE: such a Round picture holds one
+// figure, is the picture of one row of the catalogue, and its file names that row's `Picture` whole; a look not cut
+// whose picture is a row of the approved list and whose tile asks a picture of its own says it is cut by its row in
+// another piece, and a record of this folder holds it; and of the script: it stops on a picture of one look that
+// does not hold one figure, and it lays the Round pictures whole on the sheet a row of `aRow` at most.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -50,8 +57,8 @@ const APPROVED = 'references/approved/APPROVED.tsv';
 const CATALOGUE = 'src/data/catalogue.json';
 const KIT = 'public/assets/ui/kit';
 const PACK = 'public/assets/pictures';
-/** The words files of this lot, one a tab: each a plain name of the script's folder. */
-const TABS = ['banners-sheet.json', 'horse-cloth-sheet.json'];
+/** The words files of this piece, one a tab: each a plain name of the script's folder. */
+const TABS = ['banners-sheet.json', 'horse-cloth-sheet.json', 'armours-sheet.json'];
 const has = (rel: string): boolean => existsSync(join(ROOT, rel));
 const read = (rel: string): Buffer => readFileSync(join(ROOT, rel));
 const json = <T>(rel: string): T => JSON.parse(read(rel).toString('utf8')) as T;
@@ -95,6 +102,13 @@ const DRAFTS = 'references/drafts/';
 const NO_FIGURE = 'its Picture names no figure of a Round picture';
 const NOT_OF = 'its Picture names a Round picture that is none of this words file';
 const NOT_ASKED = 'its picture is a row of the approved list and no Round picture of this piece';
+const BY_ROW = 'its picture is a row of the approved list and is cut by that row in another piece of the Outfitter, not here';
+/** The records of this folder whose pieces cut a look by its row of the approved list. */
+const BY_ROW_RECORDS = ['cuts.json', 'dyes.json'];
+/** A key that names a picture and its number whole: that Round picture is one look. */
+const ONE_LOOK = /^[A-Z]+\d+-\d+$/;
+/** The figure of a Round picture that is one look, and how many figures it holds. */
+const ONLY = 1;
 /** What a source and a cut say of themselves. */
 const NO_ROW = 'no row of the approved list';
 const WORKING = 'WORKING look';
@@ -157,13 +171,16 @@ const groupOf = (tab: string): Group => {
   if (group === undefined) throw new Error(`the catalogue holds no group ${words(tab).group}`);
   return group;
 };
-/** The group's looks whose `Picture` names a figure of one of the Round pictures asked, as `<picture>-<n>`, in the catalogue's order. */
+/** The group's looks whose `Picture` names a figure of one of the Round pictures asked, as `<picture>-<n>`, in the
+ * catalogue's order. A Round picture asked by a key that is the `<picture>-<n>` whole is one look: its one figure. */
 const wanted = (tab: string): { id: string; sheet: string; figure: number }[] => {
   const group = groupOf(tab);
   const sheets = keys(tab);
   return group.order.flatMap((id) => {
     const m = FIGURE.exec(group.items[id]?.Picture?.raw ?? '');
-    return m !== null && sheets.includes(m[1] as string) ? [{ id, sheet: m[1] as string, figure: Number(m[2]) }] : [];
+    if (m === null) return [];
+    if (sheets.includes(m[0] as string)) return [{ id, sheet: m[0] as string, figure: ONLY }];
+    return sheets.includes(m[1] as string) ? [{ id, sheet: m[1] as string, figure: Number(m[2]) }] : [];
   });
 };
 /** The two rooms of a look's picture in a window's layout, in the window's pixels. */
@@ -247,6 +264,18 @@ describe.each(TABS)('the Outfitter\'s looks of Round pictures with no row of the
     expect(new Set(r.sources.map((s) => s.key)).size).toBe(r.sources.length);
   });
 
+  it('a Round picture whose key names a picture and its number whole is one look: it holds one figure, is the picture of one row of the catalogue, and its file names that row\'s Picture whole', () => {
+    const r = record(tab);
+    const group = groupOf(tab);
+    expect(r.sources.length).toBeGreaterThan(0);
+    for (const s of r.sources.filter((x) => ONE_LOOK.test(x.key))) {
+      expect(s.figures, s.key).toBe(ONLY);
+      const raws = group.order.map((id) => group.items[id]?.Picture?.raw ?? '').filter((raw) => FIGURE.exec(raw)?.[0] === s.key);
+      expect(raws.length, s.key).toBe(ONLY);
+      expect(s.file, s.key).toContain(` ${raws[0]} - `);
+    }
+  });
+
   it('the cuts are the group\'s looks whose Picture names a figure of those pictures, in the catalogue\'s order', () => {
     const r = record(tab);
     const want = wanted(tab);
@@ -319,7 +348,7 @@ describe.each(TABS)('the Outfitter\'s looks of Round pictures with no row of the
     for (const n of r.notCut) expect(n.picture).toBe(group.items[n.id]?.Picture?.raw);
   });
 
-  it('a look not cut carries its true reason: no figure named, a Round picture that is none of the words\', or a row of the approved list whose tile asks no picture of its own', () => {
+  it('a look not cut carries its true reason: no figure named, a Round picture that is none of the words\', a row of the approved list whose tile asks no picture of its own, or a row of the approved list cut by that row in another piece', () => {
     const r = record(tab);
     const rows = approved();
     const sheets = keys(tab);
@@ -332,11 +361,14 @@ describe.each(TABS)('the Outfitter\'s looks of Round pictures with no row of the
       }
       const [whole, key] = m as unknown as [string, string];
       expect(sheets, n.id).not.toContain(key);
+      expect(sheets, n.id).not.toContain(whole);
       // the approved list keys a picture alone (CO3) or a picture and its figure together (the knight's own)
       const row = rows.includes(whole) ? whole : rows.includes(key) ? key : null;
       expect(n.row, n.id).toBe(row);
-      expect(n.why, n.id).toBe(row === null ? NOT_OF : NOT_ASKED);
-      if (row !== null) expect(n.layoutPicture, n.id).not.toBe(`${ASKED_HEAD}${n.id}${ASKED_TAIL}`);
+      // a tile that asks a picture of its own for a row of the approved list: that look is another piece's cut
+      const own = n.layoutPicture === `${ASKED_HEAD}${n.id}${ASKED_TAIL}`;
+      expect(n.why, n.id).toBe(row === null ? NOT_OF : own ? BY_ROW : NOT_ASKED);
+      if (row !== null && own) expect(BY_ROW_RECORDS.filter((rel) => json<{ order: string[] }>(`${AT}/${rel}`).order.includes(n.id)).length, n.id).toBe(ONLY);
     }
   });
 
@@ -495,6 +527,17 @@ describe('the script of the looks with no row of the approved list (O1723)', () 
     const script = read(SCRIPT).toString('utf8');
     expect(script).toMatch(/if key in rows:\n\s+stop\(/);
     expect(script.split('\n').join(' ')).toContain(RULING);
+  });
+
+  it('the script stops on a Round picture of one look that does not hold one figure', () => {
+    const script = read(SCRIPT).toString('utf8');
+    expect(script).toMatch(/if ONE_LOOK\.fullmatch\(key\) and len\(order\) != 1:\n\s+stop\(/);
+  });
+
+  it('the script lays the Round pictures whole on the sheet a row of `aRow` at most', () => {
+    const script = read(SCRIPT).toString('utf8');
+    expect(script).toMatch(/for k in range\(0, len\(whole\), per\)/);
+    expect(script).not.toMatch(/for im in whole:\n/);
   });
 
   it('the script calls no remover, and no write line of it holds the letters of the tree\'s root, of public nor of src/ (their letters are held, not where they write)', () => {
