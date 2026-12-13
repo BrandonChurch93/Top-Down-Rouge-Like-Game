@@ -1019,6 +1019,7 @@
         "restart_confirm",
         "save_notices",
         "settings",
+        "store",
         "title",
         "upgrades"
       ],
@@ -5929,6 +5930,7 @@
         "resume_panel",
         "save_notices",
         "settings",
+        "store",
         "title",
         "upgrades"
       ],
