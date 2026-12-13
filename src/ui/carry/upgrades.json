@@ -3,6 +3,30 @@
  "build": {
   "source": "pipeline/compose/layouts",
   "moments": [
+   "cannot_save_first_defeat_buy_not_approved",
+   "cannot_save_focus_row_buy_not_approved",
+   "cannot_save_forge_save_a_not_approved",
+   "cannot_save_list_scrolled_not_approved",
+   "cannot_save_longest_value_not_approved",
+   "cannot_save_maxed_and_owned_not_approved",
+   "cannot_save_refund_none_not_approved",
+   "cannot_save_short_gold_not_approved",
+   "cannot_save_short_none_bought_not_approved",
+   "cannot_save_single_none_bought_not_approved",
+   "cannot_save_single_owned_not_approved",
+   "cannot_save_single_selected_not_approved",
+   "other_tab_first_defeat_buy_not_approved",
+   "other_tab_focus_row_buy_not_approved",
+   "other_tab_forge_save_a_not_approved",
+   "other_tab_list_scrolled_not_approved",
+   "other_tab_longest_value_not_approved",
+   "other_tab_maxed_and_owned_not_approved",
+   "other_tab_refund_none_not_approved",
+   "other_tab_short_gold_not_approved",
+   "other_tab_short_none_bought_not_approved",
+   "other_tab_single_none_bought_not_approved",
+   "other_tab_single_owned_not_approved",
+   "other_tab_single_selected_not_approved",
    "short_none_bought_not_approved",
    "single_none_bought_not_approved",
    "single_owned_not_approved"
@@ -20,6 +44,186 @@
   "single_selected"
  ],
  "files": {
+  "cannot_save_first_defeat_buy_not_approved_computer.json": {
+   "sha256": "a36a334c1383ed211e2d0ee6c9586ad0283953365796fb9489fb4dc0d485a0cb",
+   "bytes": 34167,
+   "notApproved": true
+  },
+  "cannot_save_first_defeat_buy_not_approved_computer_t125.json": {
+   "sha256": "984feb19879f9bc0884f4e5d19ec247162b6304e9bfa576e8473006806c863cd",
+   "bytes": 33382,
+   "notApproved": true
+  },
+  "cannot_save_first_defeat_buy_not_approved_computer_t150.json": {
+   "sha256": "6f8bcf72141cdd9c919c129682d3009e98e5b7c420d23714d172b9ab0e12740d",
+   "bytes": 32308,
+   "notApproved": true
+  },
+  "cannot_save_focus_row_buy_not_approved_computer.json": {
+   "sha256": "2b7feb04d31e5047d15865f1e9672778d5cd5c7efc07af7934c2bf8e863e92ea",
+   "bytes": 33972,
+   "notApproved": true
+  },
+  "cannot_save_focus_row_buy_not_approved_computer_t125.json": {
+   "sha256": "a405d0431daf4026a7aef56d77a1c14c58b5e154dc856a2280698be4e2cbcbc0",
+   "bytes": 33187,
+   "notApproved": true
+  },
+  "cannot_save_focus_row_buy_not_approved_computer_t150.json": {
+   "sha256": "4bf6c7836f1532e222bf73fe33d78d7cfc9bcc5a9eb91bc4fbb7ec4b6248942a",
+   "bytes": 32059,
+   "notApproved": true
+  },
+  "cannot_save_forge_save_a_not_approved_computer.json": {
+   "sha256": "7682aeddd777b1527a57173ff4a061ae39ea7732c72eff0c3ab02f171fe49892",
+   "bytes": 33973,
+   "notApproved": true
+  },
+  "cannot_save_forge_save_a_not_approved_computer_t125.json": {
+   "sha256": "63cc2641a4e22c4fca2b0527c1c34e643ba406d1f018af2524a02c86b29fd99b",
+   "bytes": 33188,
+   "notApproved": true
+  },
+  "cannot_save_forge_save_a_not_approved_computer_t150.json": {
+   "sha256": "3f3d6c20281714fa747d1e33e2e9175df8063477a2b93a4ba11368cc6244a2ed",
+   "bytes": 32060,
+   "notApproved": true
+  },
+  "cannot_save_list_scrolled_not_approved_computer.json": {
+   "sha256": "f8f6180e885faac7847bb28d9507fdc1721f93d601b219ce6df5c0d55710e103",
+   "bytes": 33810,
+   "notApproved": true
+  },
+  "cannot_save_list_scrolled_not_approved_computer_t125.json": {
+   "sha256": "64b82a8004a6a3cd938a867ae7b2c7392cfef349afecc06e0a152ec9ee580eac",
+   "bytes": 33026,
+   "notApproved": true
+  },
+  "cannot_save_list_scrolled_not_approved_computer_t150.json": {
+   "sha256": "1294a1579fdd28c3ff5937fcb7509dd929a2c7ddb1f25ef7dc0b2de6303e9d7f",
+   "bytes": 31988,
+   "notApproved": true
+  },
+  "cannot_save_longest_value_not_approved_computer.json": {
+   "sha256": "41cdd7a5b210b813ab11c711fb2faa64809070debe5d5f087dabb53bccf0683f",
+   "bytes": 34156,
+   "notApproved": true
+  },
+  "cannot_save_longest_value_not_approved_computer_t125.json": {
+   "sha256": "7573ea9173f05524693e0891d9e2af75746241f8e75fd6369aebc9a86a3d341b",
+   "bytes": 33390,
+   "notApproved": true
+  },
+  "cannot_save_longest_value_not_approved_computer_t150.json": {
+   "sha256": "c39e046a1f22847cb4a4298caee97c5b8268a66169ac9cac163cc6aaa740de02",
+   "bytes": 32262,
+   "notApproved": true
+  },
+  "cannot_save_maxed_and_owned_not_approved_computer.json": {
+   "sha256": "f84cc0672ce72b59159de3868000227a6a9fc41c329a9bcd7b0143104ffdc596",
+   "bytes": 32731,
+   "notApproved": true
+  },
+  "cannot_save_maxed_and_owned_not_approved_computer_t125.json": {
+   "sha256": "630735eb3ba99cfdbe35ec1453e8ecab6273cdee3aa58e261e35f348212e775a",
+   "bytes": 31944,
+   "notApproved": true
+  },
+  "cannot_save_maxed_and_owned_not_approved_computer_t150.json": {
+   "sha256": "6104cf5c23d243f45962a4540f137d35f97c4364c711e844349a9292b6b93f09",
+   "bytes": 30908,
+   "notApproved": true
+  },
+  "cannot_save_refund_none_not_approved_computer.json": {
+   "sha256": "c263db8dd13a67ccb0266fc8723cde8818cfc6f7d6fb7a6363f2fa5d02234646",
+   "bytes": 34163,
+   "notApproved": true
+  },
+  "cannot_save_refund_none_not_approved_computer_t125.json": {
+   "sha256": "b72d5f8f0f80164c213b93782e42747850b88b24e284fd2db44591b4f9ce4cc4",
+   "bytes": 33378,
+   "notApproved": true
+  },
+  "cannot_save_refund_none_not_approved_computer_t150.json": {
+   "sha256": "463ee75b2eb4c6b9f56b7eab937eb9a540bde53339b2ab900f3ae3643b9aa1d9",
+   "bytes": 32304,
+   "notApproved": true
+  },
+  "cannot_save_short_gold_not_approved_computer.json": {
+   "sha256": "6302f915c984feb935741d752d318def3375e57f2c42d82fc5f10522907597f0",
+   "bytes": 34227,
+   "notApproved": true
+  },
+  "cannot_save_short_gold_not_approved_computer_t125.json": {
+   "sha256": "690431098f36abc015c305fc77545a1752de35025ebbdf8257435c2b5354d691",
+   "bytes": 33442,
+   "notApproved": true
+  },
+  "cannot_save_short_gold_not_approved_computer_t150.json": {
+   "sha256": "28af9c720a841dbbd7d8f7b49e3a947797f31faf143f4fe7029d5f272daa847a",
+   "bytes": 32312,
+   "notApproved": true
+  },
+  "cannot_save_short_none_bought_not_approved_computer.json": {
+   "sha256": "1be04d17c838658106b263739cc53c498520ca688abece1965e138a5c7701515",
+   "bytes": 34443,
+   "notApproved": true
+  },
+  "cannot_save_short_none_bought_not_approved_computer_t125.json": {
+   "sha256": "8486f4528263a782a475d798855794487d90cbc726fc0a8705e6261b6bb6a35f",
+   "bytes": 33658,
+   "notApproved": true
+  },
+  "cannot_save_short_none_bought_not_approved_computer_t150.json": {
+   "sha256": "17c612a60a45b02df59e82cfcb92c0faced2f3160cf21c5764a381c1b4ac0370",
+   "bytes": 32583,
+   "notApproved": true
+  },
+  "cannot_save_single_none_bought_not_approved_computer.json": {
+   "sha256": "d7343663b46f9ff23c5064d611ea4e9cccea7ca17eb5357f0395bbd612cd5c0e",
+   "bytes": 33366,
+   "notApproved": true
+  },
+  "cannot_save_single_none_bought_not_approved_computer_t125.json": {
+   "sha256": "df4cdf15e1a98faa5af0a34ba4342b40a1c890151e67d160ee8750f107216d86",
+   "bytes": 32582,
+   "notApproved": true
+  },
+  "cannot_save_single_none_bought_not_approved_computer_t150.json": {
+   "sha256": "4a1c2129878d686df40387cdcf204da6aa5a8058ce2461e7d83c11350157847c",
+   "bytes": 31508,
+   "notApproved": true
+  },
+  "cannot_save_single_owned_not_approved_computer.json": {
+   "sha256": "1a7a93048fae6f468ea35b6d1486a5e45a09052c073129d771a6aafc0aa9c1a7",
+   "bytes": 32115,
+   "notApproved": true
+  },
+  "cannot_save_single_owned_not_approved_computer_t125.json": {
+   "sha256": "4bc353d4317162fbb165e21e8936a28aadb99d958a9c0d03ed19c2bcaf714880",
+   "bytes": 31329,
+   "notApproved": true
+  },
+  "cannot_save_single_owned_not_approved_computer_t150.json": {
+   "sha256": "ea76b4b9bedf30fb84b811c23f05d6a73895d70756f1e1fde6fcf2e395151fe0",
+   "bytes": 30293,
+   "notApproved": true
+  },
+  "cannot_save_single_selected_not_approved_computer.json": {
+   "sha256": "e55365cb2340c47096b9b48a4d811ba7dafcf5e858c50d3558c9492db94255cf",
+   "bytes": 33149,
+   "notApproved": true
+  },
+  "cannot_save_single_selected_not_approved_computer_t125.json": {
+   "sha256": "86fa8957239b7253e46509eb08b7460fe36bd384aee263a47d8bcfe923a70af2",
+   "bytes": 32365,
+   "notApproved": true
+  },
+  "cannot_save_single_selected_not_approved_computer_t150.json": {
+   "sha256": "90e29a0ff36ceab612af3f53f9b34a0c24d0c325f33e8e72f536d61459a1b08b",
+   "bytes": 31236,
+   "notApproved": true
+  },
   "first_defeat_buy_computer.json": {
    "sha256": "2199a464d031ce1f680eda8ed1678a6dc61abdd3b4d3eb6f5db3c9c69bff391c",
    "bytes": 29242
@@ -307,6 +511,186 @@
   "maxed_and_owned_upright_phone_t150.json": {
    "sha256": "9c5669ae3454b302bd9615713ab239a5b4d6d9b235bf174e35cb23fc2f8b4d8e",
    "bytes": 28565
+  },
+  "other_tab_first_defeat_buy_not_approved_computer.json": {
+   "sha256": "ee14bf4444b209b03fa7afdaabfda3a3423aa28db8f5c8a7f0d7db190895a95c",
+   "bytes": 33863,
+   "notApproved": true
+  },
+  "other_tab_first_defeat_buy_not_approved_computer_t125.json": {
+   "sha256": "119ad5915f1c636672ace997ae58337ea27b1891eb03b269812763cea3a62bdc",
+   "bytes": 33078,
+   "notApproved": true
+  },
+  "other_tab_first_defeat_buy_not_approved_computer_t150.json": {
+   "sha256": "c59550b4e17f02be5563a41699927d63fdd098ca94b8ad983ad82d7ef84c03a8",
+   "bytes": 32004,
+   "notApproved": true
+  },
+  "other_tab_focus_row_buy_not_approved_computer.json": {
+   "sha256": "594ba0544cad6cd64130712e7dfdd6b5aa33b22eede03ab6dfe4eb2a444f22d9",
+   "bytes": 33668,
+   "notApproved": true
+  },
+  "other_tab_focus_row_buy_not_approved_computer_t125.json": {
+   "sha256": "90cec42127786296c4482e78e8fd479d7e34e0fcb639564278cd87855c967fb9",
+   "bytes": 32883,
+   "notApproved": true
+  },
+  "other_tab_focus_row_buy_not_approved_computer_t150.json": {
+   "sha256": "b0e2241e6ee74a32779a6cf7b00a85be69c5d10c0ffac8e53c5ecbb3cd6262e4",
+   "bytes": 31755,
+   "notApproved": true
+  },
+  "other_tab_forge_save_a_not_approved_computer.json": {
+   "sha256": "beef1fbd82e2f22614011d847693e1943dfdcb17749f33d0cac2c08867e89744",
+   "bytes": 33669,
+   "notApproved": true
+  },
+  "other_tab_forge_save_a_not_approved_computer_t125.json": {
+   "sha256": "f6809b07a3c0896696df9596aeae6422f007f9817a0a638da32d4c71e3b4d3ca",
+   "bytes": 32884,
+   "notApproved": true
+  },
+  "other_tab_forge_save_a_not_approved_computer_t150.json": {
+   "sha256": "3b1aba36c9b7b0b5beade77240968a5c8f35f9bf9ac2da675981be32d0bc3718",
+   "bytes": 31756,
+   "notApproved": true
+  },
+  "other_tab_list_scrolled_not_approved_computer.json": {
+   "sha256": "5d20c078fa1c990ec530f904fd9ecd1ab8316ebda039ad866af7928e9c3dbd2b",
+   "bytes": 33506,
+   "notApproved": true
+  },
+  "other_tab_list_scrolled_not_approved_computer_t125.json": {
+   "sha256": "5a1868e9fe0d35dea29af5748bcfb1fded2efc66f9bf0d08ef677a93a08f2605",
+   "bytes": 32722,
+   "notApproved": true
+  },
+  "other_tab_list_scrolled_not_approved_computer_t150.json": {
+   "sha256": "7b32476e7d0e71db08559fbb66020791de800bb56e6c4639e94c7c514b777c42",
+   "bytes": 31684,
+   "notApproved": true
+  },
+  "other_tab_longest_value_not_approved_computer.json": {
+   "sha256": "a547ebd25da18e5b24097406cb663d9c8b8920f55dc6f3255ef4a1e2064e9201",
+   "bytes": 33852,
+   "notApproved": true
+  },
+  "other_tab_longest_value_not_approved_computer_t125.json": {
+   "sha256": "84d43a819ea20e5de65684c06b9969881a2f47720fee4ed28b57e87209b96d3d",
+   "bytes": 33086,
+   "notApproved": true
+  },
+  "other_tab_longest_value_not_approved_computer_t150.json": {
+   "sha256": "a5891ca9a11d99457ae3b4d2652974317f11d1c830ec65121f6ef6daa7386e48",
+   "bytes": 31958,
+   "notApproved": true
+  },
+  "other_tab_maxed_and_owned_not_approved_computer.json": {
+   "sha256": "8a1739955e36403a55034a3d2ca352208a8c182c9069d6d49bee598d9092baa3",
+   "bytes": 32427,
+   "notApproved": true
+  },
+  "other_tab_maxed_and_owned_not_approved_computer_t125.json": {
+   "sha256": "f7675a41954cb65a90af297daa1b9916e0f83b136b179ab6f40c5022f324bde2",
+   "bytes": 31640,
+   "notApproved": true
+  },
+  "other_tab_maxed_and_owned_not_approved_computer_t150.json": {
+   "sha256": "04d77be60ffe1b0107fe55e457647911fcec1c8f2501b634df44badd4d6caa7e",
+   "bytes": 30604,
+   "notApproved": true
+  },
+  "other_tab_refund_none_not_approved_computer.json": {
+   "sha256": "5db6a19ec1f695d37e07d609d30dbef4e57856ec0aa7fc8834ad862a5b74b752",
+   "bytes": 33859,
+   "notApproved": true
+  },
+  "other_tab_refund_none_not_approved_computer_t125.json": {
+   "sha256": "ebc8be813dcc9ace6b25cb0f711a7ddfa89e8f2f119d16bcfb2fc7cc7008a0b3",
+   "bytes": 33074,
+   "notApproved": true
+  },
+  "other_tab_refund_none_not_approved_computer_t150.json": {
+   "sha256": "cd6a123114ccd79dfdd2c2d15cd7e59fed91503e11065bf0c235eee3aa103c53",
+   "bytes": 32000,
+   "notApproved": true
+  },
+  "other_tab_short_gold_not_approved_computer.json": {
+   "sha256": "256df1d3727c411913ba6fb37c3a53b08337f4dfc24ad9f404d29e8be90f3f31",
+   "bytes": 33923,
+   "notApproved": true
+  },
+  "other_tab_short_gold_not_approved_computer_t125.json": {
+   "sha256": "fb83229a48f5dcc5ef76d0fd2859d1af5abd0f7db2fd07602f6fee21a1e721cb",
+   "bytes": 33138,
+   "notApproved": true
+  },
+  "other_tab_short_gold_not_approved_computer_t150.json": {
+   "sha256": "d9817f73b87421fd952d2ddd700a7abef1fa567a50c6e09766f56de87e049b7d",
+   "bytes": 32008,
+   "notApproved": true
+  },
+  "other_tab_short_none_bought_not_approved_computer.json": {
+   "sha256": "28c21710be3f9970cc88d11e19285cf871259661af15e261be90dc64ca334282",
+   "bytes": 34139,
+   "notApproved": true
+  },
+  "other_tab_short_none_bought_not_approved_computer_t125.json": {
+   "sha256": "e9b9718975d615c98ac92f09166179556c90f6cb5983e56cfc6ed5c3a56580f8",
+   "bytes": 33354,
+   "notApproved": true
+  },
+  "other_tab_short_none_bought_not_approved_computer_t150.json": {
+   "sha256": "97296e017638b186e0e94cc74482ad7de992839045a47d9c8e63cce44f1bb9b3",
+   "bytes": 32279,
+   "notApproved": true
+  },
+  "other_tab_single_none_bought_not_approved_computer.json": {
+   "sha256": "1932709674a17f40ae01ed1a957d410676e18f43ea3350f2642aaf6a5c75f3d4",
+   "bytes": 33062,
+   "notApproved": true
+  },
+  "other_tab_single_none_bought_not_approved_computer_t125.json": {
+   "sha256": "8c97df422691b7016cdadc6625236993f0f5c1115d0f039b93fc754bf7354455",
+   "bytes": 32278,
+   "notApproved": true
+  },
+  "other_tab_single_none_bought_not_approved_computer_t150.json": {
+   "sha256": "4fda35cc28fc3d2b07a391f3aa32dcb3e2e66ee4c8397aa42b4bf5fcfa62154e",
+   "bytes": 31204,
+   "notApproved": true
+  },
+  "other_tab_single_owned_not_approved_computer.json": {
+   "sha256": "f800b6d87702c2419983ecd75beef80642e086afe96bfcc18ba537ae3d4240c6",
+   "bytes": 31811,
+   "notApproved": true
+  },
+  "other_tab_single_owned_not_approved_computer_t125.json": {
+   "sha256": "7a3f95eb5215cb4995ca613b87fcaa896323ecfe9731090152dd885e58290a34",
+   "bytes": 31025,
+   "notApproved": true
+  },
+  "other_tab_single_owned_not_approved_computer_t150.json": {
+   "sha256": "e04faf24f579fdb70fb1f9e1f65d3c223d6b665b9add5ba47e7c1a3480d2b775",
+   "bytes": 29989,
+   "notApproved": true
+  },
+  "other_tab_single_selected_not_approved_computer.json": {
+   "sha256": "20efdc76f7bdff29ce2438e87bcb0a72c108d9e16aba62cc0028a6702ba0318f",
+   "bytes": 32845,
+   "notApproved": true
+  },
+  "other_tab_single_selected_not_approved_computer_t125.json": {
+   "sha256": "c5feae297692cd3a5ffc83d9ce1c1fc7a74bfea98111bf674fda743d32e62f07",
+   "bytes": 32061,
+   "notApproved": true
+  },
+  "other_tab_single_selected_not_approved_computer_t150.json": {
+   "sha256": "2b748f63a9ca72eb00b1d68944024e76fc2f8416e84ddf0e6f6ad7ffc810f359",
+   "bytes": 30932,
+   "notApproved": true
   },
   "refund_none_computer.json": {
    "sha256": "ef1ee636f567be37231c2901a68921631af59060ce1667fb04ed504baa2f7142",

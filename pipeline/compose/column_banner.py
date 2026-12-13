@@ -28,6 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import lay as L
+import banner_room
 
 OUT = os.path.join('src', 'ui', 'binders', 'g2', 'column-banners.json')
 CARRIED = os.path.join('src', 'ui', 'layouts')
@@ -63,6 +64,9 @@ def widths(shapes, scales):
             if not NAME.match(fn): continue
             f = json.load(open(os.path.join(folder, fn), encoding='utf-8'))
             if f.get('shape') not in shapes or f.get('text_scale') not in scales: continue
+            # A form composed in the room under a banner holds the banner itself, as wide as the page (the keeper's
+            # row O3467; moments/upgrades.py `roomed`): no banner is laid over its list, and its width asks no form.
+            if any(e.get('part') == banner_room.BANNER for e in f['elements']): continue
             for e in f['elements']:
                 if e.get('name') == name and e.get('clip') == 'y' and e.get('box') and not e.get('hidden') and _beside(f['elements'], e):
                     out.setdefault((f['shape'], f['text_scale']), set()).add(e['box'][2])

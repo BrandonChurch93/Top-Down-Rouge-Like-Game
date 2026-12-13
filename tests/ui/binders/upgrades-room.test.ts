@@ -9,8 +9,10 @@
 // page took, read nothing of it at the forge there and had neither offer of the banner.
 //
 // HELD HERE, on every carried file of the Upgrades whose view, bound with no trouble, holds no list in sight,
-// under each trouble, bound as the page binds it (src/app/game.ts: the room's file and siblings, then the
-// screen's own binder):
+// and on every one the page binds in the room's form though its calm view holds a list (the same window at the
+// larger Text sizes: a moment held in a window at the first Text size is held at every size, tests/ui/
+// carry.test.ts), under each trouble, bound as the page binds it (src/app/game.ts: the room's file and siblings,
+// then the screen's own binder):
 //   1  THE BANNER STANDS, once and last, in the view;
 //   2  IT IS WHOLE: it says its trouble's sentence once and each of its offers once and no other word;
 //   3  IT LIES ON ITS GROUNDS ALONE: no piece in sight but a ground of the view stands where it does;
@@ -38,6 +40,7 @@ import type { Item } from '../../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { widths } from '../../../src/ui/own-words';
 import { BANNER_PART, bannerForm, underSaveBanner } from '../../../src/ui/save-banner';
+import { referenceSize } from '../../../src/ui/window-rule';
 import { composed, quietField, SEED, toDefeat, WINDOW_NAMES, windowOf } from '../../app/helpers';
 import { faultyDoor, lastingStore } from '../../app/save/kit';
 import { browser, openPage } from '../../app/save/web';
@@ -51,6 +54,8 @@ type Box = number[];
 const NEAR = Math.sqrt(Number.EPSILON);
 const SCREEN = OPENS.upgrades;
 const [STORAGE] = BANNERS;
+/** The files' word for the state of the row that is picked (src/ui/layouts/SCHEMA.md; tests/ui/binders/g2-kit.ts `forgeOn` reads the same). */
+const PICKED = 'selected';
 
 const foot = (box: Box): number => box[Y]! + box[H]!;
 const end = (box: Box): number => box[X]! + box[W]!;
@@ -92,70 +97,185 @@ function boundUnder(of: Carried, trouble: Banner | null): LayoutElement[] {
 }
 const said = (els: readonly LayoutElement[] | undefined): string[] => (els ?? []).flatMap((el) => [...(el.text_key === undefined ? [] : [el.text_key]), ...said(el.children)]);
 
-interface Walked { asked: number; windows: Set<string>; faults: string[] }
+/** A fault of one view: the clause of this file's head that is broken, and what was read. */
+interface Fault { clause: number; what: string }
+/** THE SIX CLAUSES of this file's head, asked of one view `now` of a carried file under a trouble, beside its view `calm` with no trouble. */
+function judge(file: LayoutFile, trouble: Banner, form: LayoutFile, calm: LayoutElement[], now: LayoutElement[]): Fault[] {
+  const out: Fault[] = [];
+  const fault = (clause: number, what: string): void => { out.push({ clause, what }); };
+
+  // 1  Once and last.
+  const banners = now.filter((el) => el.part === BANNER_PART);
+  const banner = now[now.length - 1]!;
+  if (banners.length !== 1 || banner.part !== BANNER_PART) { fault(1, `${banners.length} banners, the last piece "${banner.name}"`); return out; }
+
+  // 2  Whole.
+  const [says, offers] = [SAYS[trouble], OFFERS[trouble]];
+  const keys = said(banner.children).sort();
+  if (says === null || JSON.stringify(keys) !== JSON.stringify([says, ...offers].sort())) fault(2, `the banner says ${keys.join(' ')}`);
+
+  // 3  On its grounds alone.
+  const hit = pieces(now.filter((el) => el !== banner)).find((p) => meets(p.box, banner.box!));
+  if (hit !== undefined) fault(3, `the banner lies on "${hit.el.name}"`);
+
+  // 4  The same forge.
+  if (JSON.stringify(forgeOn(now)) !== JSON.stringify(forgeOn(calm))) fault(4, `the forge reads ${JSON.stringify(forgeOn(now))}, with no trouble ${JSON.stringify(forgeOn(calm))}`);
+
+  // 5  The controls.
+  const [pressedCalm, pressedNow] = [composedOf(file, calm).controls, composedOf(file, now).controls];
+  const lost = pressedCalm.filter((c) => c.enabled && !pressedNow.some((n) => n.id === c.id && n.enabled));
+  if (lost.length > 0) fault(5, `${lost.length} controls live with no trouble are not (the first: ${lost[0]!.id})`);
+  const offered = pressedNow.filter((c) => offers.includes(c.id));
+  if (offered.length !== offers.length || offered.some((c) => !c.enabled || !(c.hit.width > 0 && c.hit.height > 0))) fault(5, `the banner's offers live: ${offered.filter((c) => c.enabled).map((c) => c.id).join(' ')}`);
+  const under = pressedNow.filter((c) => !offers.includes(c.id) && c.enabled && !c.unseen && offered.some((o) => laps(o.hit, c.hit)));
+  if (under.length > 0) fault(5, `an offer of the banner lies on the control ${under[0]!.id}`);
+
+  // 6  The law after it.
+  const lawful = underSaveBanner({ ...file, elements: now }, trouble, () => form, false);
+  if (lawful === null || JSON.stringify(lawful.elements) !== JSON.stringify(now)) fault(6, 'the banner\'s law does not leave the view as it is');
+  const changed = underSaveBanner({ ...file, elements: now }, trouble, () => form, true);
+  if (trouble === STORAGE && (changed === null || !said(changed.elements).includes(CHANGED_SAYS))) fault(6, 'the storage\'s banner takes no changed state');
+  return out;
+}
+
+/**
+ * The carried files of the Upgrades this file holds, each with its view bound with no trouble: those whose calm
+ * view holds no list in sight (`bare`), and those the page binds, under a trouble, in a form composed in the room
+ * under the banner though their calm view holds a list (the same window at the larger Text sizes: the hand that
+ * lays the banner over a list leaves them to that form, tests/ui/binders/column-banner.test.ts).
+ */
+let bare: { of: Carried; calm: LayoutElement[]; bare: boolean }[] | null = null;
+function bareFiles(): { of: Carried; calm: LayoutElement[]; bare: boolean }[] {
+  if (bare !== null) return bare;
+  const sibling = (of: Carried) => (moment: string): LayoutFile | null => filesOf(SCREEN).find((other) => other.moment === moment && other.family === of.family && other.size === of.size)?.file ?? null;
+  bare = filesOf(SCREEN).filter((of) => roomOf(of.moment) === null).map((of) => ({ of, calm: boundUnder(of, null) }))
+    .map(({ of, calm }) => ({ of, calm, bare: !calm.some((el) => el.name === LIST && el.clip === 'y' && inSight(el)) }))
+    .filter(({ of, bare: none }) => none || BANNERS.some((trouble) => roomUnderBanner(SCREEN, of.file, of.moment, trouble, sibling(of)).file !== of.file));
+  return bare;
+}
+
+interface Walked { asked: number; listed: number; windows: Set<string>; faults: string[] }
 let walked: Walked | null = null;
 function walk(): Walked {
   if (walked !== null) return walked;
-  const out: Walked = { asked: 0, windows: new Set(), faults: [] };
-  for (const of of filesOf(SCREEN)) {
-    if (roomOf(of.moment) !== null) continue;
-    const calm = boundUnder(of, null);
-    if (calm.some((el) => el.name === LIST && el.clip === 'y' && inSight(el))) continue;
+  const out: Walked = { asked: 0, listed: 0, windows: new Set(), faults: [] };
+  for (const { of, calm, bare: none } of bareFiles()) {
     for (const trouble of BANNERS) {
-      const file = of.file;
-      const fault = (what: string): void => { out.faults.push(`${of.name} under ${trouble}: ${what}`); };
       out.asked += 1;
+      if (!none) out.listed += 1;
       out.windows.add(`${of.family}${of.size}`);
-      const form = formOf(file, trouble);
-      if (form === null) { fault('no form of the banner'); continue; }
-      const now = boundUnder(of, trouble);
-
-      // 1  Once and last.
-      const banners = now.filter((el) => el.part === BANNER_PART);
-      const banner = now[now.length - 1]!;
-      if (banners.length !== 1 || banner.part !== BANNER_PART) { fault(`${banners.length} banners, the last piece "${banner.name}"`); continue; }
-
-      // 2  Whole.
-      const [says, offers] = [SAYS[trouble], OFFERS[trouble]];
-      const keys = said(banner.children).sort();
-      if (says === null || JSON.stringify(keys) !== JSON.stringify([says, ...offers].sort())) fault(`the banner says ${keys.join(' ')}`);
-
-      // 3  On its grounds alone.
-      const hit = pieces(now.filter((el) => el !== banner)).find((p) => meets(p.box, banner.box!));
-      if (hit !== undefined) fault(`the banner lies on "${hit.el.name}"`);
-
-      // 4  The same forge.
-      if (JSON.stringify(forgeOn(now)) !== JSON.stringify(forgeOn(calm))) fault(`the forge reads ${JSON.stringify(forgeOn(now))}, with no trouble ${JSON.stringify(forgeOn(calm))}`);
-
-      // 5  The controls.
-      const [pressedCalm, pressedNow] = [composedOf(file, calm).controls, composedOf(file, now).controls];
-      const lost = pressedCalm.filter((c) => c.enabled && !pressedNow.some((n) => n.id === c.id && n.enabled));
-      if (lost.length > 0) fault(`${lost.length} controls live with no trouble are not (the first: ${lost[0]!.id})`);
-      const offered = pressedNow.filter((c) => offers.includes(c.id));
-      if (offered.length !== offers.length || offered.some((c) => !c.enabled || !(c.hit.width > 0 && c.hit.height > 0))) fault(`the banner's offers live: ${offered.filter((c) => c.enabled).map((c) => c.id).join(' ')}`);
-      const under = pressedNow.filter((c) => !offers.includes(c.id) && c.enabled && !c.unseen && offered.some((o) => laps(o.hit, c.hit)));
-      if (under.length > 0) fault(`an offer of the banner lies on the control ${under[0]!.id}`);
-
-      // 6  The law after it.
-      const lawful = underSaveBanner({ ...file, elements: now }, trouble, () => form, false);
-      if (lawful === null || JSON.stringify(lawful.elements) !== JSON.stringify(now)) fault('the banner\'s law does not leave the view as it is');
-      const changed = underSaveBanner({ ...file, elements: now }, trouble, () => form, true);
-      if (trouble === STORAGE && (changed === null || !said(changed.elements).includes(CHANGED_SAYS))) fault('the storage\'s banner takes no changed state');
+      const form = formOf(of.file, trouble);
+      const found = form === null ? [{ clause: 0, what: 'no form of the banner' }] : judge(of.file, trouble, form, calm, boundUnder(of, trouble));
+      out.faults.push(...found.map((f) => `${of.name} under ${trouble}: ${f.clause} ${f.what}`));
     }
   }
   walked = out;
   return out;
 }
 
+/** Every piece of a view, at every depth. */
+const every = (els: readonly LayoutElement[]): LayoutElement[] => els.flatMap((el) => [el, ...every(el.children ?? [])]);
+
 describe('the Upgrades under the save\'s banner where no list stands (row O3467): the view is composed in the room under the banner', () => {
   beforeAll(async () => { await widths(); });
 
-  it('on every carried file whose view holds no list, under each trouble, bound as the page binds it: the banner stands once and last, whole, on its grounds alone; the forge is the same forge; every control is live; the law leaves it', () => {
-    const { asked, windows, faults } = walk();
-    console.log(`the Upgrades with no list under the save's banner: ${asked} of a file and a trouble (${[...windows].join(', ')}); ${faults.length} faults${faults.length === 0 ? '' : `; the first: ${faults[0]}`}`);
+  it('on every carried file whose view holds no list or is bound in the room\'s form, under each trouble, bound as the page binds it: the banner stands once and last, whole, on its grounds alone; the forge is the same forge; every control is live; the law leaves it', () => {
+    const { asked, listed, windows, faults } = walk();
+    console.log(`the Upgrades composed in the room under the save's banner: ${asked} of a file and a trouble (${[...windows].join(', ')}), ${asked - listed} of them of a view with no list and ${listed} of a view with one that the page binds in the room's form; ${faults.length} faults${faults.length === 0 ? '' : `; the first: ${faults[0]}`}`);
     expect(asked).toBeGreaterThan(0);
     expect(faults).toEqual([]);
   }, G2_READS_FILES_MS);
+
+  // THE CLAUSES' OWN TEETH (floor reader 5's line at the red, 2:21:15 AM MT: before the cure the walk left every
+  // file at clause 1, so no file reached the five after it). One carried view under the storage's trouble, broken
+  // one way a case; the same judge the walk asks must name the clause.
+  describe('each clause names a view made to break it', () => {
+    const made = (): { file: LayoutFile; form: LayoutFile; calm: LayoutElement[]; now: () => LayoutElement[] } => {
+      const { of, calm } = bareFiles().find((held) => held.bare)!;
+      return { file: of.file, form: formOf(of.file, STORAGE)!, calm, now: () => boundUnder(of, STORAGE) };
+    };
+    const clauses = (found: Fault[]): number[] => [...new Set(found.map((f) => f.clause))];
+    const bannerOf = (now: LayoutElement[]): LayoutElement => now.find((el) => el.part === BANNER_PART)!;
+
+    it('the view as the game lays it breaks none', () => {
+      const { file, form, calm, now } = made();
+      expect(judge(file, STORAGE, form, calm, now())).toEqual([]);
+    }, G2_READS_FILES_MS);
+
+    it('1: the view with no banner, and the view with a piece laid after its banner', () => {
+      const { file, form, calm, now } = made();
+      expect(clauses(judge(file, STORAGE, form, calm, calm))).toEqual([1]);
+      const view = now();
+      view.push(view.shift()!);
+      expect(clauses(judge(file, STORAGE, form, calm, view))).toEqual([1]);
+    }, G2_READS_FILES_MS);
+
+    it('2 and 6: the banner without its sentence is not whole, and takes no changed state', () => {
+      const { file, form, calm, now } = made();
+      const view = now();
+      const banner = bannerOf(view);
+      const strip = (els: LayoutElement[]): LayoutElement[] => els.filter((el) => el.text_key !== SAYS[STORAGE]).map((el) => (el.children === undefined ? el : { ...el, children: strip(el.children) }));
+      banner.children = strip(banner.children ?? []);
+      const found = clauses(judge(file, STORAGE, form, calm, view));
+      expect(found).toContain(2);
+      expect(found).toContain(6);
+    }, G2_READS_FILES_MS);
+
+    it('2 and 5: the banner without one of its offers is not whole, and that offer is not live', () => {
+      const { file, form, calm, now } = made();
+      const view = now();
+      const banner = bannerOf(view);
+      const [offer] = OFFERS[STORAGE];
+      const strip = (els: LayoutElement[]): LayoutElement[] => els.filter((el) => !said([el]).includes(offer!)).map((el) => (el.children === undefined ? el : { ...el, children: strip(el.children) }));
+      banner.children = strip(banner.children ?? []);
+      const found = clauses(judge(file, STORAGE, form, calm, view));
+      expect(found).toContain(2);
+      expect(found).toContain(5);
+    }, G2_READS_FILES_MS);
+
+    it('3: the banner laid one height lower lies on a piece of the view', () => {
+      const { file, form, calm, now } = made();
+      const view = now();
+      const banner = bannerOf(view);
+      banner.box = [banner.box![X]!, foot(banner.box!), banner.box![W]!, banner.box![H]!];
+      expect(clauses(judge(file, STORAGE, form, calm, view))).toContain(3);
+    }, G2_READS_FILES_MS);
+
+    it('4: the view whose picked purchase is another than the calm view\'s', () => {
+      const { file, form, calm, now } = made();
+      const view = now();
+      const { selected } = forgeOn(view);
+      const list = every(view).find((el) => (el.children ?? []).some((kid) => kid.state === PICKED && (el.children ?? []).some((k) => k !== kid && k.part === kid.part)))!;
+      const picked = list.children!.find((kid) => kid.state === PICKED)!;
+      const other = list.children!.find((kid) => kid !== picked && kid.part === picked.part)!;
+      other.state = picked.state!;
+      delete picked.state;
+      expect(forgeOn(view).selected).not.toBe(selected);
+      expect(clauses(judge(file, STORAGE, form, calm, view))).toContain(4);
+    }, G2_READS_FILES_MS);
+
+    it('5: the banner laid so that its first offer begins where a control of the view does', () => {
+      const { file, form, calm, now } = made();
+      const view = now();
+      const banner = bannerOf(view);
+      const controls = composedOf(file, view).controls;
+      const [offer] = OFFERS[STORAGE];
+      const from = controls.find((c) => c.id === offer)!;
+      const onto = controls.find((c) => !OFFERS[STORAGE].includes(c.id) && c.enabled && !c.unseen)!;
+      const perUnit = referenceSize(file.shape).pxPerPt;
+      banner.box = [banner.box![X]! + (onto.hit.x - from.hit.x) / perUnit, banner.box![Y]! + (onto.hit.y - from.hit.y) / perUnit, banner.box![W]!, banner.box![H]!];
+      const found = judge(file, STORAGE, form, calm, view);
+      expect(found.filter((f) => f.clause === 5 && f.what.includes(onto.id)).length).toBeGreaterThan(0);
+    }, G2_READS_FILES_MS);
+
+    it('5: a control of the calm view that the view has out of sight', () => {
+      const { file, form, calm, now } = made();
+      const view = now();
+      const first = composedOf(file, calm).controls.find((c) => c.enabled)!;
+      for (const el of every(view)) if (el.name === first.name) el.hidden = true;
+      expect(clauses(judge(file, STORAGE, form, calm, view))).toContain(5);
+    }, G2_READS_FILES_MS);
+  });
 });
 
 // ---- on the page ---------------------------------------------------------------------------------------------

@@ -27,12 +27,17 @@
 //   5  THE LAW AFTER IT leaves the file as it is and gives the storage's banner its changed state in it;
 //   6  WHERE IT IS NOT LAID the view is the one bound with no trouble, and the file is named NOT DONE below: a
 //      file more, or one less, is told;
-//   7  WHERE NO PIECE STANDS BESIDE THE LIST (the upright phone) and where a file holds no list (the Upgrades
-//      of the computer at the first Text size, row O3467) this hand lays nothing: the view as bound holds no
-//      banner, and the law has its own way with it after.
+//   7  WHERE NO PIECE STANDS BESIDE THE LIST (the upright phone) this hand lays nothing: the view as bound
+//      holds no banner, and the law has its own way with it after.
+// NOT ASKED HERE (turned with the cure of the keeper's row O3467; before it clause 7 asked no banner of them):
+// the Upgrades where the calm file holds no list (the computer at the first Text size). The page binds such a
+// file's own form composed in the room under the banner (src/ui/binders/g2/banner-room.ts `ROOMED_WHERE_BARE`),
+// which holds the banner by the composer's hand and not by this one; those forms, and the calm files they are
+// of, are counted here and held whole by tests/ui/binders/upgrades-room.test.ts.
 // ON THE PAGE: a profile whose storage refuses opens the Store and the Upgrades from Main in each window: the
-// banner stands with its offers live (on the upright phone the law's own), but on the two views named NOT DONE
-// there, which hold none; every control of the view is as with no trouble, and no offer lies on one in sight.
+// banner stands with its offers live (on the upright phone the law's own, on the computer's Upgrades the
+// room's), but on the one view named NOT DONE there, which holds none; every control of the view is as with no
+// trouble, and no offer lies on one in sight.
 // No word and no number of the game is typed here: the files' own names of their pieces and moments.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -57,7 +62,7 @@ import { composed, quietField, SEED, toDefeat, WINDOW_NAMES, windowOf } from '..
 import { faultyDoor, lastingStore } from '../../app/save/kit';
 import { browser, openPage } from '../../app/save/web';
 import { RIDES_LOOP_MS } from '../fit/patience';
-import { FAMILIES, G2_READS_FILES_MS, TEXT_SIZES, carried, composedOf, contextOf } from './g2-kit';
+import { FAMILIES, G2_READS_FILES_MS, TEXT_SIZES, carried, composedOf, contextOf, roomOf } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
@@ -140,13 +145,16 @@ function listBeside(elements: readonly LayoutElement[], name: string): LayoutEle
   return beside ? list : null;
 }
 
-interface Walked { asked: number; laid: number; left: string[]; apart: number; faults: string[]; steps: Map<string, Set<number>>; by: Map<string, number> }
+interface Walked { asked: number; laid: number; left: string[]; apart: number; roomed: number; faults: string[]; steps: Map<string, Set<number>>; by: Map<string, number> }
 let walked: Walked | null = null;
 function walk(): Walked {
   if (walked !== null) return walked;
-  const out: Walked = { asked: 0, laid: 0, left: [], apart: 0, faults: [], steps: new Map(), by: new Map() };
+  const out: Walked = { asked: 0, laid: 0, left: [], apart: 0, roomed: 0, faults: [], steps: new Map(), by: new Map() };
   for (const screen of SCREENS) for (const of of filesOf(screen.id)) for (const trouble of BANNERS) {
     const file = of.file;
+    // A form composed in the room under a banner, and the calm file the page lays such a form for (row O3467): not this hand's.
+    const sibling = (moment: string): LayoutFile | null => filesOf(screen.id).find((other) => other.moment === moment && other.family === of.family && other.size === of.size)?.file ?? null;
+    if (roomOf(of.moment) !== null || roomUnderBanner(screen.id, file, of.moment, trouble, sibling).file !== file) { out.roomed += 1; continue; }
     const at = `${screen.id} ${of.name} under ${trouble}`;
     const fault = (what: string): void => { out.faults.push(`${at}: ${what}`); };
     const form = formOf(file, trouble);
@@ -241,8 +249,8 @@ describe('the Store and the Upgrades under the save\'s banner (row O3466): the b
   beforeAll(async () => { await widths(); });
 
   it('on every carried file with a piece beside its list, under each trouble, bound as the page binds it: the banner is laid over the list\'s window, the list is lower by the step and shorter by it, and nothing else moves', () => {
-    const { asked, laid, left, apart, faults, steps, by } = walk();
-    console.log(`the Store and the Upgrades under the save's banner: ${asked} of a file with a piece beside its list and a trouble; the banner laid on ${laid} (${[...by].map(([screen, n]) => `${screen} ${n}`).join(', ')}), not laid on ${left.length}; ${apart} of a file with no piece beside a list and a trouble left to the law; the step in the file's units: ${[...steps].map(([family, of]) => `${family} ${[...of].sort((a, b) => a - b).join(', ')}`).join('; ')}; ${faults.length} faults${faults.length > 0 ? `; the first: ${faults.slice(0, 4).join(' | ')}` : ''}`);
+    const { asked, laid, left, apart, roomed, faults, steps, by } = walk();
+    console.log(`the Store and the Upgrades under the save's banner: ${asked} of a file with a piece beside its list and a trouble; the banner laid on ${laid} (${[...by].map(([screen, n]) => `${screen} ${n}`).join(', ')}), not laid on ${left.length}; ${apart} of a file with no piece beside a list and a trouble left to the law; ${roomed} of a form composed in the room under a banner, or of the calm file it is of, and a trouble left to that form; the step in the file's units: ${[...steps].map(([family, of]) => `${family} ${[...of].sort((a, b) => a - b).join(', ')}`).join('; ')}; ${faults.length} faults${faults.length > 0 ? `; the first: ${faults.slice(0, 4).join(' | ')}` : ''}`);
     expect(asked).toBeGreaterThan(0);
     expect(laid).toBeGreaterThan(0);
     expect(faults).toEqual([]);
@@ -269,10 +277,17 @@ const HUD = 'hud';
 const [WIDE, , , PHONE_SIDEWAYS] = WINDOWS;
 /**
  * NOT DONE on the page, by window and screen: the view a profile that has ridden once opens from Main holds no
- * banner under a storage that refuses. The computer's Upgrades hold no list at the first Text size (the keeper's
- * row O3467: a composed form); the Store of the sideways phone is of the files named NOT DONE above.
+ * banner under a storage that refuses. The Store of the sideways phone is of the files named NOT DONE above (the
+ * keeper's row O3561). The computer's Upgrades stood here until the cure of row O3467 composed their form.
  */
-const PAGE_NOT_LAID: readonly (readonly [string | undefined, string])[] = [[WIDE, OPENS.upgrades], [PHONE_SIDEWAYS, OPENS.store]];
+const PAGE_NOT_LAID: readonly (readonly [string | undefined, string])[] = [[PHONE_SIDEWAYS, OPENS.store]];
+/**
+ * ON THE PAGE THE ROOM'S FORM STANDS, by window and screen (row O3467): the view under the trouble is another
+ * form of the forge than the calm one (the single purchases stand in the list, so they come before Refund and
+ * Buy among the controls), and its controls are asked to be those of the calm view each as live, in any order.
+ * Everywhere else the order is asked too, as before.
+ */
+const PAGE_ROOMED: readonly (readonly [string | undefined, string])[] = [[WIDE, OPENS.upgrades]];
 
 /** A profile that has ridden once and stands on Main, on a page that saves (tests/app/banner-laid.test.ts, the same making); `refuses`: its storage refuses from then on. */
 async function onMain(window: string, refuses: boolean): Promise<Core> {
@@ -312,7 +327,8 @@ describe('the Store and the Upgrades under the save\'s banner, on the page', () 
       expect(laid).toBe(stands ? 1 : 0);
       expect(offered.map((c) => c.id)).toEqual(stands ? [...offers] : []);
       const own = now.controls.filter((c) => !offers.includes(c.id));
-      expect(own.map((c) => `${c.id} ${c.enabled}`)).toEqual(was.controls.map((c) => `${c.id} ${c.enabled}`));
+      const inOrder = (list: string[]): string[] => (PAGE_ROOMED.some(([w, id]) => w === window && id === screen.id) ? [...list].sort() : list);
+      expect(inOrder(own.map((c) => `${c.id} ${c.enabled}`))).toEqual(inOrder(was.controls.map((c) => `${c.id} ${c.enabled}`)));
       expect(own.filter((c) => c.enabled && !c.unseen && offered.some((o) => o.hit.x < c.hit.x + c.hit.width && c.hit.x < o.hit.x + o.hit.width && o.hit.y < c.hit.y + c.hit.height && c.hit.y < o.hit.y + o.hit.height)).map((c) => c.id)).toEqual([]);
     }, RIDES_LOOP_MS);
   }

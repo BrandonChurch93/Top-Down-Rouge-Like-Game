@@ -34,6 +34,19 @@ import type { Banner } from './trouble';
 /** The screens whose carried moments are composed again under each banner (src/ui/layouts/CARRY.json `build`): the Pause, then the prompts over it. */
 export const ROOMED = ['pause', 'leave_prompt', 'end_run_confirm', 'restart_confirm', 'victory', 'defeat'] as const;
 /**
+ * A VIEW THAT IS COMPOSED AGAIN ONLY WHERE NOTHING OF IT GIVES THE BANNER ITS ROOM (the keeper's row O3467; the
+ * lead's sb94 (5)(c), way 1). The Upgrades: where a list stands the banner is laid over it (./column-banner.ts,
+ * row O3466) or under the header by the banner's law; where the forge holds every purchase on the page at once
+ * and no list scrolls (the computer at the first Text size) neither has a way, and each carried moment is
+ * composed once more under each banner, for those windows alone, by the planning's own module handed the page
+ * begun under the banner (pipeline/compose/moments/upgrades.py `roomed`). Such a screen is laid from the room's
+ * file where one is carried for the window, and as before everywhere else: `ROOMED` is not its list, because a
+ * screen of `ROOMED` holds the room's file in every window.
+ * PICK O3467-2 (rule BN, game-plan/SCREENS-menus.md l.511, names no file): the room's file is asked for by the
+ * same name and the same way as a panel's of a ride. Undo: take the screen out of this list.
+ */
+export const ROOMED_WHERE_BARE = ['upgrades'] as const;
+/**
  * The two words of the Pause's key legend beside the key that leaves (row O3076; pipeline/compose/legend.py): on the
  * Pause alone its own RESUME; under a prompt over it the prompts' own Cancel, which is what that key does there
  * (the control each of the three prompts' files names so, by its word's key).
@@ -71,7 +84,7 @@ export interface Roomed { file: LayoutFile; sibling: (moment: string) => LayoutF
 
 /**
  * The file a screen is laid from under a trouble, and its siblings: the calm file and its siblings where no
- * trouble stands, where the screen is not one of `ROOMED`, and where no file with the room is carried for the
+ * trouble stands, where the screen is of neither `ROOMED` nor `ROOMED_WHERE_BARE`, and where no file with the room is carried for the
  * moment (`sibling` then answers null; the banner's law lays the banner on the calm file as before). Under a
  * trouble the siblings handed answer as the page's and are this file's own (`underTrouble`, below). A sibling
  * asked for by the binder is the one composed with the same room, where there is one, so that a row taken
@@ -81,7 +94,7 @@ export interface Roomed { file: LayoutFile; sibling: (moment: string) => LayoutF
  */
 export function roomUnderBanner(screen: string, file: LayoutFile, moment: string | null, trouble: Banner | null, sibling: (moment: string) => LayoutFile | null): Roomed {
   if (trouble === null) return { file, sibling };
-  if (!(ROOMED as readonly string[]).includes(screen)) return { file, sibling: troubled(sibling, trouble) };
+  if (!([...ROOMED, ...ROOMED_WHERE_BARE] as readonly string[]).includes(screen)) return { file, sibling: troubled(sibling, trouble) };
   const held = sibling(roomedMoment(moment ?? screen, trouble));
   if (held === null) return { file, sibling: troubled(sibling, trouble) };
   return { file: held, sibling: troubled((from) => sibling(roomedMoment(from, trouble)) ?? sibling(from), trouble) };
