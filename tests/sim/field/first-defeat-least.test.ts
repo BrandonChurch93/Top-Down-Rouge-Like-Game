@@ -35,14 +35,18 @@
 //   (7) "defeat": End the run, Restart and Leave of the same ride at the same tick bank the death share alone;
 //       its control (row O3610): the same ride at the same tick ended by a death banks the setting;
 //   (8) the setting is read where it is spent: with the data's number changed for the ride, the bank is the
-//       changed number.
-// NOT HELD HERE: the real loop (floor reader 1's tests/bots/first-defeat-pays.test.ts rides it); a land whose
-// gold factor is not the first land's; a Clear (it reads no part of this rule: ./settle.test.ts).
+//       changed number;
+//   (9) (row O3611) no land's factor lies on the setting (the pick of src/sim/field/index.ts, settleRun: "the
+//       setting is whole gold as it stands ... not multiplied by the land's gold factor"): on a level of a land
+//       whose gold factor is not the first land's, a first defeat at the first boss time banks the setting as
+//       it stands, while the quarter and the floor of that Defeat carry the land's factor.
+// NOT HELD HERE: the real loop (floor reader 1's tests/bots/first-defeat-pays.test.ts rides it); a Clear (it
+// reads no part of this rule: ./settle.test.ts).
 //
 // No number of the game is typed here: every one is read from the data or reckoned from it.
 import { describe, expect, it, vi } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
-import { ZOOM_NONE, ticksOf } from '../../../src/sim/index';
+import { levels, settingNumber } from '../../../src/data/index';
+import { ZOOM_NONE, levelId, ticksOf } from '../../../src/sim/index';
 import type { EndRoute, RunStart } from '../../../src/sim/index';
 import { LINE, field, landGoldFactor, receiptOf } from '../../../src/sim/field/index';
 import { rider } from '../../../src/sim/rider/index';
@@ -93,6 +97,25 @@ function today(f: FieldFixture): { kept: number; quarters: number; floor: number
   const quarters = Math.floor(f.state.gold.quarters * QUARTER * factor);
   const floor = Math.floor(FLOOR * factor);
   return { kept, quarters, floor, sum: kept + quarters + floor };
+}
+/**
+ * A level of a land whose gold factor is not the first land's, where a Defeat with one quarter earned pays less
+ * today than the setting and the setting times the land's factor is another whole number than the setting: the
+ * first such in the data's order. Undefined where the data holds none.
+ */
+function farLevel(view: Partial<RunStart>): RunStart['level'] | undefined {
+  const near = stage({ ...view, ...FIRST });
+  const first = landGoldFactor(near.state, near.ctx);
+  for (const land of levels) {
+    for (const row of land.levels) {
+      const level = levelId({ land: land.number, level: row.level });
+      if (near.ctx.data.level(level).fights.length === NONE) continue;
+      const f = stage({ ...view, ...FIRST, level }, NONE, ONE);
+      const factor = landGoldFactor(f.state, f.ctx);
+      if (factor !== first && today(f).sum < LEAST && Math.floor(LEAST * factor) !== LEAST) return level;
+    }
+  }
+  return undefined;
 }
 /** A lethal hit with no revive (as ./settle.test.ts). */
 function lethal(f: FieldFixture): void {
@@ -233,5 +256,27 @@ describe.each(VIEWS)('O2980: a save\'s first defeat at or after the first boss b
     f.data.number = (name) => (name === 'first_defeat_least_gold' ? LEAST + ONE : number(name));
     lethal(f);
     expect(f.state.gold.banked).toBe(LEAST + ONE);
+  });
+
+  it('(9) no land\'s factor lies on the setting (row O3611): on a level of a land with another gold factor, a first defeat at the first boss time banks the setting as it stands', () => {
+    const level = farLevel(view);
+    expect(level, 'a level of a land with another gold factor, where the rule adds').toBeDefined();
+    const near = stage({ ...view, ...FIRST }, NONE, ONE);
+    const f = stage({ ...view, ...FIRST, level: level! }, NONE, ONE);
+    const factor = landGoldFactor(f.state, f.ctx);
+    expect(factor).not.toBe(landGoldFactor(near.state, near.ctx));
+    const was = today(f);
+    // The land's factor is at work on this ride: the same Defeat pays another sum today than on the first land.
+    expect(was.sum).not.toBe(today(near).sum);
+    expect(was.sum).toBeLessThan(LEAST);
+    // The control of the clause: the setting times the factor is another whole number, so a factor laid on it would show.
+    expect(Math.floor(LEAST * factor)).not.toBe(LEAST);
+    lethal(f);
+    expect(f.state.run.phase).toBe('defeat');
+    expect(f.state.gold.banked).toBe(LEAST);
+    const receipt = receiptOf(f.state)!;
+    expect(receipt).toMatchObject({ route: 'death', total: LEAST, kept: was.kept, quarterGold: was.quarters });
+    expect(receipt).toHaveProperty(ADDED, LEAST - was.sum);
+    expect(receipt.defeatFloor).toBe(was.floor + (LEAST - was.sum));
   });
 });
