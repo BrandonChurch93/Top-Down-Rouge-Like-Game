@@ -4,15 +4,19 @@
 // the tell tool (tell.mjs) can only picture an act that a committed ride plays.
 //   node src/world/sheets/dev/acts.mjs                       every ride, every form
 //   --body enemy_la1_boar_raider --form elite --state tell   the rows that hold these words alone
-//   --out <file.json>                                        the table as a record
+//   --ride la1-5-none-seed-20261205-wide                     the rides alone whose path holds the word
+//   --out <file.json>                                        the table as a record (its folder is made first)
 // It reads no clock and no random number of its own: a ride is its file's seed, start and inputs.
 import { spawnSync } from 'node:child_process';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { createServer } from 'vite';
 import { args, at, ROOT } from '../../../../tools/lib.mjs';
 
 const a = args();
-const rides = ['judged', 'replays'].flatMap((d) => readdirSync(at(d)).filter((n) => n.endsWith('.json')).sort().map((n) => `${d}/${n}`));
+const rides = ['judged', 'replays'].flatMap((d) => readdirSync(at(d)).filter((n) => n.endsWith('.json')).sort().map((n) => `${d}/${n}`)).filter((p) => typeof a.ride !== 'string' || p.includes(a.ride));
+// the record's folder before the first ride: a run of many minutes must not fall at its last line (Dec 12, 2026)
+if (typeof a.out === 'string') mkdirSync(dirname(at(a.out)), { recursive: true });
 const server = await createServer({ configFile: false, root: ROOT, logLevel: 'error', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true }, cacheDir: at('out/work/sheets/.vite-acts') });
 let failed = false;
 try {
@@ -57,7 +61,7 @@ try {
     const acts = row.acts.filter((x) => typeof a.state !== 'string' || x.state === a.state);
     console.log(`acts: ${row.ride}: ${row.bodies} of ${row.body}, form ${row.form}: ${acts.length ? acts.map((x) => `${x.acts} "${x.state}" of "${x.card}" (first tick ${x.first})`).join('; ') : `no act${typeof a.state === 'string' ? ` "${a.state}"` : ''}`}`);
   }
-  if (typeof a.out === 'string') writeFileSync(at(a.out), JSON.stringify({ made: `node src/world/sheets/dev/acts.mjs${typeof a.body === 'string' ? ` --body ${a.body}` : ''}${typeof a.form === 'string' ? ` --form ${a.form}` : ''}${typeof a.state === 'string' ? ` --state ${a.state}` : ''} --out ${a.out}`, head: spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim(), rides, table: table.filter(want) }, null, 2) + '\n');
+  if (typeof a.out === 'string') writeFileSync(at(a.out), JSON.stringify({ made: `node src/world/sheets/dev/acts.mjs${typeof a.ride === 'string' ? ` --ride ${a.ride}` : ''}${typeof a.body === 'string' ? ` --body ${a.body}` : ''}${typeof a.form === 'string' ? ` --form ${a.form}` : ''}${typeof a.state === 'string' ? ` --state ${a.state}` : ''} --out ${a.out}`, head: spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim(), rides, table: table.filter(want) }, null, 2) + '\n');
 } catch (e) {
   failed = true;
   console.error(`acts: ${e.stack ?? e}`);

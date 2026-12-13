@@ -21,7 +21,10 @@
 //   --margin 6                     a body is whole in the window this many of its own radii from every side
 //   --moving approach              the words a body of the fight says while it walks (the fight's pose), beside none and "move"
 //   --joined "<words>"             the tree it ran in when that is not a pushed rev (a scratch join), kept in the record
-//   --seed 20261202 --window wide --base /assets/ --out pipeline/art/proof
+//   --seed 20261202 --window wide --base /assets/
+//   --out out/work/sheets/tells    the folder of the still, the sheet and the facts. Where it is not typed they go
+//                                  under out/work/ (git leaves it out): a run to look turns no committed proof. The
+//                                  committed sheets are made again only by a typed `--out pipeline/art/proof`
 // Exit 0 only when the tell was found and the teller's own frame is of another clip than the walker's.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -50,7 +53,7 @@ const movingToo = typeof a.moving === 'string' ? a.moving.split(',') : [];
 const replay = typeof a.replay === 'string' ? { path: a.replay, text: readFileSync(at(a.replay)) } : null;
 const replayFile = replay === null ? null : JSON.parse(replay.text.toString('utf8'));
 const seed = replayFile === null ? num(a.seed, 20261202) : replayFile.seed;
-const OUT = typeof a.out === 'string' ? a.out : 'pipeline/art/proof';
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/sheets/tells';
 const packBase = typeof a.base === 'string' ? a.base : '/assets/';
 const PAGE = '/src/world/sheets/dev/tell.html';
 const ALPHA = 0.5;
