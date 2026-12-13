@@ -55,8 +55,9 @@ export interface EliteBag {
   left: number[];
   /**
    * The bodies the last rally linked, the tick it first laid their links to, and the tick of its one refresh
-   * (-1: none waits). No rule reads `rallyUntil` since the refresh lays each link to its own end (`refresh`):
-   * it is the record of the end as it was first laid, kept so that the bag's shape stands.
+   * (-1: none waits). No link reads `rallyUntil` since the refresh lays each link to its own end (`refresh`):
+   * it is the record of the end as it was first laid, and the end of a zone that stays, from which the card's
+   * cooldown counts (`playOn`, the recovery's end).
    */
   rallied: number[];
   rallyUntil: number;
@@ -2171,8 +2172,11 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       } else recover(state, ctx, e, host, bag, card, bag.until - card.chain!.rest);
     } else if (bag.st === 'recover' && tick >= bag.until) {
       // "`Cooldown` 7.50 s after zone expires" (l.272): a card whose effect stays counts its cooldown from the
-      // later of its recovery's end and the effect's end.
-      const free = Math.max(tick, bag.start + card.stays) + card.cooldown;
+      // later of its recovery's end and the effect's end. The effect's end is the tick its zone was laid to on
+      // the strike's first tick (`bag.rallyUntil`, `strikeBegins`), which no hold moves (`tendZone`: the zone is
+      // the staff's), and not the strike's first tick as a hold inside the Strike moves it (`hold`, `bag.start`):
+      // by that count a Priestess held in her Strike came free later by the hold's length (the keeper's row O2998).
+      const free = Math.max(tick, card.stays > 0 ? bag.rallyUntil : tick) + card.cooldown;
       bag.cds[bag.card] = free;
       if (bag.first >= 0) bag.cds[bag.first] = tick + cards[bag.first]!.cooldown;
       fresh = bag.card;
