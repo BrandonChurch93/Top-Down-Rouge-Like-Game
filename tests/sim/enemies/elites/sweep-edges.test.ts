@@ -2194,7 +2194,8 @@ describe('the seventh sweep: the bag\'s list of landed groups at a next cast ("T
   it('the Witch\'s crossed bolts, cast twice at a rider they strike: the list names the cast in hand alone, on every tick of both', () => {
     // PICK (a working one of the test, as the sixth sweep's, work/reports/elites_builder.md, ELITES 90; the
     // plan names no such list): the list is what its
-    // readers take it for, and a group of a cast whose marks are gone is no longer in it.
+    // readers take it for, and a group of a cast whose marks are gone is no longer in it. To undo, if the
+    // lead rules that the list keeps a cast whose marks are gone: this describe.
     const heading = 'Crossed Hex-Wands, Elder Briar Witch';
     const n = num(heading);
     const bed = makeEliteBed(eliteOf(heading), true);

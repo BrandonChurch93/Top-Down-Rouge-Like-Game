@@ -2470,7 +2470,9 @@ export const elites: Hand = {
     // killed or withdraws; ENEMIES-behaviours.md l.269, "Shooter death does not cancel a warned released
     // glob", is said of the Toad alone): every hazard of his list goes with a body that leaves, killed or
     // withdrawn, a shot already loosed too, as the module spends a regular's (../index.ts, `spendHazards`).
-    // To undo: pass by a `loosed` one here, and the module's own.
+    // For the withdrawn half ENEMIES-bosses.md l.72 goes the same way, of the field clearing in which every
+    // living elite withdraws: "Enemy shots and harmful ground marks still on screen vanish". The killed half
+    // rests on no line. To undo: pass by a `loosed` one here, and the module's own.
     for (const rec of bag.hz) {
       const h = hazardOf(state, rec.id);
       if (h) h.phase = 'spent';
