@@ -21,8 +21,10 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import rules from '../../src/data/ui/rules.json';
 import { compose } from '../../src/ui/compose';
 import ink from '../../src/ui/face-ink.json';
+import { grain } from '../../src/ui/hand-face';
 import { COMMITTED, frameIn } from '../../src/ui/kit-register';
-import { widths } from '../../src/ui/own-words';
+import { widths, wordWidth } from '../../src/ui/own-words';
+import partEdges from '../../src/ui/part-edges.json';
 import { capsOf } from '../../src/ui/strip-words';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { pinnedRect } from '../../src/ui/window-rule';
@@ -39,7 +41,7 @@ const CARRIED = `src/ui/layouts/${SCREEN}`;
 const HUD = 'src/ui/layouts/hud/hud_wave';
 const MAKE = `make them: node ${SCRIPT}`;
 
-interface Family { window_pt: number[]; card_pt: number[]; tool_pt: number; icon_pt: number }
+interface Family { window_pt: number[]; card_pt: number[]; tool_pt: number; icon_pt: number; hint_pt: number[] }
 interface Inputs {
   floors: { finger_pt: number; text_pt: number };
   rule: { within_pt: number; rows_clear_pt: number };
@@ -48,6 +50,7 @@ interface Inputs {
   heading: { plate_max_pt: number; clear_pt: number };
   well: { min_pt: number };
   foot?: { clear_pt: number };
+  picks?: { shade_pad_pt: number[] };
 }
 const inputs = (existsSync(INPUTS_FILE) ? JSON.parse(readFileSync(INPUTS_FILE, 'utf8')) : { floors: {}, rule: {}, families: {}, tools: { order: [] }, heading: {}, well: {} }) as Inputs;
 const SCALES = rules.text_scales;
@@ -59,6 +62,13 @@ const ending = (scale: number) => (scale === SCALES[0] ? '' : `_t${Math.round(sc
 /** The weight the hand's letters are measured at (src/ui/lay-hand.mjs `WEIGHT`). */
 const WEIGHT = '700';
 const CAPS = (ink.weights as Record<string, { caps: number }>)[WEIGHT]!.caps;
+/** The deepest tail of the face under its baseline, in em (face-ink.json `tails`; src/ui/lay-hand.mjs `TAIL`). */
+const TAIL = Math.max(...Object.values((ink.weights as unknown as Record<string, { tails: Record<string, number> }>)[WEIGHT]!.tails));
+/** Where a part's picture is painted, in its own pixels from each of its sides (src/ui/part-edges.json: [left, top, right, foot]). */
+const EDGES = (partEdges as unknown as { parts: Record<string, { size: number[]; paint: number[] }> }).parts;
+const [TALL, FOOT] = [1, 3] as const;
+/** Less than this of a file's unit is the rounding of the file's own grain. Not a value of the game. */
+const HAIR = 1 / 2;
 /** The windows the lead's order names, in its order; the first alone is laid today (sa145 (4)). */
 const FAMILIES = ['sideways_phone'];
 const moments = (family: string) => readdirSync(CARRIED).filter((name) => name.endsWith(`_${family}.json`)).map((name) => name.slice(0, -`_${family}.json`.length)).sort();
@@ -196,20 +206,86 @@ describe('the Level up hand is laid by its script, by the boxes of the plan (add
         const left = Math.min(...group.map((b) => b.x)), over = h.W - Math.max(...group.map(right));
         expect(Math.abs(left - over), `${h.name}: ${group[0]!.name} centred`).toBeLessThanOrEqual(inputs.rule.within_pt);
       }
-      // THE HINT stands in the middle too. PICK (the script's; no line of 037 or 038 says where the line goes
-      // when it is wider than the room beside the build's rows, and 038 l.43 says "The lit build rows are
-      // never covered"): where the line in the middle would lie on a row beside it, it starts the rule's clear
-      // to the right of that row instead, and only there. To undo: the hint joins the groups above.
-      const beside = flat(h.hud.elements.filter((el) => isRow(el.name))).filter((row) => row.y < foot(hint) && hint.y < foot(row) && row.x < h.W / HALVES);
-      const rowsRight = Math.max(...beside.map(right), -Infinity);
-      const middle = (h.W - hint.w) / HALVES;
-      const owed = Math.max(middle, rowsRight + inputs.rule.rows_clear_pt);
-      expect(Math.abs(hint.x - owed), `${h.name}: the hint at ${hint.x}, its middle ${middle}, the rows end at ${rowsRight}`).toBeLessThanOrEqual(inputs.rule.within_pt);
+      // WHERE THE HINT STANDS ACROSS is its own clause, the next (the lead's sa157 (3) (i), amended by sa158 (2)).
       // Top to bottom, none on another: the letters, the pill, the hint, the cards with their tags, the tools.
       const tagsTop = Math.min(...cards.map((b) => b.y), ...h.hand.filter((b) => b.name.startsWith('badge ')).map((b) => b.y));
       const order = [inkTop(one(h, 'head word'), h.scale), pill.y, foot(pill), hint.y, foot(hint), tagsTop, Math.max(...cards.map(foot)), Math.min(...counts.map((b) => b.y))];
       expect(order, `${h.name}: top to bottom`).toEqual([...order].sort((a, b) => a - b));
     }
+  });
+
+  // THE HINT'S PLACE (the lead's sa157 of Dec 13, 2026, 11:27 AM MT, (3) with his picks (i) to (iii), and his
+  // sa158 of 11:33 AM MT, (1), (2) and (4)). A CLAUSE TURNED: until now the clause above held the script's own
+  // PICK, the hint starting the rule's clear to the right of the rows with its whole padding, 16.2 pt right of
+  // the middle at Text 150; and no clause held the ground off the pill.
+  //  (ii)  between the ground's drawn edge and the pill's rim the clear of `rule.rows_clear_pt` stays ("no less
+  //        than the 2 pt the same file asks between a tag and the build rows; where there is no room for it, the
+  //        ground's own padding gives way first"). The pill's rim is where its picture's paint ends
+  //        (src/ui/part-edges.json `paint`).
+  //  (iii) nothing is made smaller: the hint keeps the plan's size, on one line; its ground lies on no lit piece.
+  //  (i)   across, the words stand on the page's middle wherever they fit there with the rows' clear; where they
+  //        do not, "the ground keeps the 2 pt clear off the build rows; its side padding gives ground down to
+  //        what its top padding is after my pick (ii), so the padding reads even all round; the words then stand
+  //        right of the middle by what that forces and no more" (sa158 (1)); "the test says the offset is the one
+  //        the clear and the padding force, within 1 pt, and that it is nought wherever centred fits" (sa158 (2)).
+  //  (4)   "No side padding of nought: letters at the rim of their ground read worse".
+  // PICK (the script's, src/ui/lay-hand.mjs; sa158 says "top padding" and no line says from where it is
+  // measured): THE PADDING IS WHAT THE EYE READS, from the ground's edge to the ink of the letters, as 038 l.63
+  // measures the gap above the hint to the ink. To undo: `over` is `hint.y - ground.y`.
+  it('the hint stands on the page\'s middle, on a ground clear of the pill\'s rim and of every lit piece; where the middle is not free it stands as near as the rows\' clear and an even padding allow (sa157 (3), sa158)', () => {
+    expect(hands.length).toBeGreaterThan(0);
+    const { within_pt: within, rows_clear_pt: clear } = inputs.rule;
+    const padAcross = inputs.picks?.shade_pad_pt[0];
+    expect(padAcross, `${INPUTS_FILE}: the ground's padding across`).toBeGreaterThan(0);
+    const pressed: string[] = [];
+    for (const h of hands) {
+      const pill = one(h, 'head pill'), hint = one(h, 'hint'), ground = one(h, 'hint shade');
+      const letters = hint.el.size! * h.scale;
+      // (iii) NOTHING IS MADE SMALLER: the plan's size, one line.
+      expect(Math.abs(hint.el.size! - (h.f.hint_pt[1]! - h.f.hint_pt[0]!)), `${h.name}: the hint's size ${hint.el.size}`).toBeLessThan(HAIR);
+      expect(Math.abs(hint.h - letters), `${h.name}: the hint on one line, ${hint.h} high`).toBeLessThan(HAIR);
+      expect([ground.x, ground.w], `${h.name}: the ground lies with the hint across`).toEqual([hint.x, hint.w]);
+      // (ii) THE PILL'S RIM.
+      const edge = EDGES[pill.el.part!]!;
+      const rim = foot(pill) - (edge.paint[FOOT]! / edge.size[TALL]!) * pill.h;
+      expect(grain(ground.y - rim), `${h.name}: the ground's edge at ${ground.y}, the pill's rim at ${rim}`).toBeGreaterThanOrEqual(clear);
+      // (iii) NOTHING LIT IS COVERED: over the dim the ground lies on its own words alone.
+      const dim = h.file.elements.findIndex((el) => el.name === 'dim layer');
+      const lit = flat(h.file.elements.slice(dim + 1)).filter((b) => b.el !== hint.el && b.el !== ground.el);
+      expect(lit.filter((b) => touch(b, ground)).map((b) => b.name), `${h.name}: under the hint's ground`).toEqual([]);
+      // (i) ACROSS.
+      const said = wordWidth(hint.el, h.file)!;
+      expect(said, `${h.name}: the width of the hint's words`).toBeGreaterThan(0);
+      const over = inkTop(hint, h.scale) - ground.y, beside = (ground.w - said) / HALVES;
+      const plan = padAcross! * h.scale, least = Math.min(plan, over);
+      const rows = flat(h.hud.elements.filter((el) => isRow(el.name))).filter((row) => row.y < foot(ground) && ground.y < foot(row) && row.x < h.W / HALVES);
+      const left = Math.max(...rows.map(right), -Infinity) + clear;
+      const middle = (h.W - said) / HALVES;
+      const owedPad = Math.min(plan, Math.max(least, middle - left));
+      const owedX = Math.max(middle - owedPad, left);
+      const off = ground.x + beside - middle;
+      const told = `${h.name}: the words ${said} wide begin ${off} right of the middle; the ground at ${ground.x} with ${beside} beside and ${over} over the ink; the rows' clear ends at ${left}`;
+      expect(Math.abs(beside - owedPad), told).toBeLessThanOrEqual(within);
+      expect(Math.abs(ground.x - owedX), told).toBeLessThanOrEqual(within);
+      expect(beside, told).toBeGreaterThan(0);
+      if (middle - least >= left) expect(Math.abs(off), `CENTRED FITS. ${told}`).toBeLessThan(HAIR);
+      else {
+        pressed.push(h.name);
+        expect(Math.abs(off - (left + least - middle)), `THE OFFSET THE CLEAR AND THE PADDING FORCE. ${told}`).toBeLessThanOrEqual(within);
+        expect(Math.abs(beside - over), `EVEN ALL ROUND. ${told}`).toBeLessThanOrEqual(within);
+      }
+      // (4) NO LETTER AT THE RIM: the ground's round ends hold the ink of the first and the last letter, from
+      // the capitals' top to the deepest tail.
+      const round = Math.min(ground.el.radius ?? 0, ground.h / HALVES);
+      const under = foot(ground) - (inkTop(hint, h.scale) + (CAPS + TAIL) * letters);
+      for (const [edgeName, down] of [['top', over], ['foot', under]] as const) {
+        expect(down, `${h.name}: the ink inside the ground's ${edgeName}`).toBeGreaterThan(0);
+        const [dx, dy] = [round - beside, round - down];
+        if (dx > 0 && dy > 0) expect(grain(Math.hypot(dx, dy) - round), `${h.name}: the ink's corner at the ${edgeName} stands ${Math.hypot(dx, dy)} from the middle of an end ${round} round`).toBeLessThanOrEqual(0);
+      }
+    }
+    // The pressed place is met in the folder: where it were not, the clause above would hold nothing of sa158.
+    expect(pressed, 'the hands whose hint is pressed off the middle').not.toEqual([]);
   });
 
   it('the plate behind LEVEL UP holds the letters, is no wider than its room and stands clear of the health bar and the gold plate (sm108, F4 (c))', () => {
