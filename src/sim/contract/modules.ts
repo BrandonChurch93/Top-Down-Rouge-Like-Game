@@ -967,8 +967,16 @@ export interface BossModule extends Resumable {
    * rider.rewardsClosed is called after a reward that closes with a hand or a chest still held back.
    * It reads the state and writes nothing: no word of the state is its own, so no stored hash moves by it
    * but where a chest or a hand is held back. Absent, or false: the loop opens chests and hands as it did
-   * before the word. The stub says false. Not for the last boss, a lord or a Runner's escape, and not for
-   * a chest touched outside a fall: the rulings name none of them.
+   * before the word. The stub says false. Not for the last boss or a Runner's escape, and not for a chest
+   * touched outside a fall: the rulings name none of them.
+   * A LORD'S DEATH TOO (row O3515; the lords' builder's lines of Dec 12, 2026, 11:23 PM and 11:52 PM MT,
+   * STATED by him of his head e4bab793785797e9263fa45edd877d073609cb39 and held by his own
+   * tests/sim/boss/lords/death-no-reward.test.ts, not by a test of the contract's): the lords' module
+   * says true from the tick of a lord's kill on every tick until its `finish` marks the level 'cleared'.
+   * Step 13 is not run after a clear (STEPS, skippedAfterClear), so a chest or a hand held back at a
+   * lord's kill is not opened by step 13 in that level. A hand queued in his death: row O3526 (the lead's
+   * ct141 of Dec 12, 2026, 11:38 PM MT: the lords' frame may call cards.atClear on the tick his victory
+   * locks; see CardsModule.atClear).
    */
   falling?(state: State, ctx: Ctx): boolean;
 }

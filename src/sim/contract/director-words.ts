@@ -10,7 +10,8 @@
 // this file and its writer, behind the same names.
 //
 // Nothing is moved by it: the words lie where they lay, in the form they had, so no hash of a ride moves.
-// PICK (the plan settles no place for a word two modules share; work/OWED.md O433: "A field of the contract
+// PICK (row O41 of work/OWED.md, the lesson's first beat "kept in the director's own bag", is the row of
+// this pick; the plan settles no place for a word two modules share; work/OWED.md O433: "A field of the contract
 // (A's) would replace three reads"): readers over the bag and not fields of the state, since `lessonUntil`
 // and `gap` lie in the bag from tick 0 and a field would move the hash of every stored ride for a thing no
 // player meets. To undo: give the state the fields, and turn the bodies of these functions alone.

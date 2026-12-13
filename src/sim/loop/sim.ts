@@ -321,6 +321,7 @@ class Loop implements Sim {
       // The fall of a middle boss is seen whole (BossModule.falling; the lead's bb64 and bb66 of Dec 11,
       // 2026): while it plays no chest and no hand opens. A touched chest waits on field.touchedChests and
       // an earned hand on xp.handQueue for the first step it is over; then the chest first, as ever.
+      // A lord's death too, by the lords' module, from his kill until the clear (row O3515, Dec 12, 2026).
       if (modules.boss.falling?.(state, ctx) === true) return;
       if (chest !== undefined) {
         modules.chests.open(state, ctx, chest);
