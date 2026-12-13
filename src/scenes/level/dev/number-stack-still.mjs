@@ -3,7 +3,7 @@
 // once with big_hits ..., iPad and upright phone at 100 percent; say on it how many numbers stood in view and
 // how many the cap let go"; and of 3:13 PM MT: "and off as one cell so that the eye sees a field with none"),
 // from the dev page (dev/index.html):
-//   node src/scenes/level/dev/number-stack-still.mjs [--windows ipad,phoneUpright] [--level LA1.1] [--seed 1] [--from 240] [--crowd 100] [--stop-all <seconds>] [--stop-big <seconds>] [--main <sha of the main it holds>]
+//   node src/scenes/level/dev/number-stack-still.mjs [--windows ipad,phoneUpright] [--level LA1.1] [--seed 1] [--from 240] [--crowd 100] [--stop-all <seconds>] [--stop-big <seconds>] [--row] [--main <sha of the main it holds>]
 // A ride of the real rules on the first level of the first land (the dev rider rides, ride.ts; the knight is
 // kept alive by the contract's switch of a test). The rules read nothing of the scene, so every ride of one
 // seed is the same ride: the script rides it once per cell and stops each at the SAME TICK (it fails where the
@@ -20,6 +20,12 @@
 // meet; red, the numbers the cap let go since the ride's start. The top strip is not drawn on this page: its
 // lower edge is the game's (src/ui/hud-top.ts) and is shown by a tick in the gap at each cell's left.
 // The pictures go to out/work/scene/number-stack/ (git ignores it) with FACTS-<windows>.json.
+// --row (the lead's ruling of Dec 12, 2026, 8:04 PM MT: "ONE pair of stills of the sideways phone at true
+// size, before and after, the same moment of the same ride"): a sheet's tick is found on the STACKED ride
+// instead: the first tick at which the most numbers of the view stand by ONE body (Effect.anchor). That
+// ride differs from head to head, so the pair is made by two runs: the head before with --row alone, the
+// head after with --row and the stop the first run wrote (FACTS, stops). The count stands in the FACTS of
+// each cell (byOneBody) and in the file's name (-row-main<sha>), so that neither run writes over the other.
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
@@ -45,6 +51,19 @@ const FROM_S = typeof a.from === 'string' ? Number(a.from) : 240;
 // sheet alone.
 const EVOLVE_S = typeof a.evolve === 'string' ? Number(a.evolve) : null;
 const ONLY = typeof a.only === 'string' ? a.only : null;
+const ROW = Boolean(a.row);
+// The most numbers of a list that stand by one body (dev.ts, numbersNow: list, anchor; -1 stands by none).
+const byOneBody = (list) => {
+  const by = new Map();
+  let most = 0;
+  for (const n of list) {
+    if (n.anchor < 0) continue;
+    const c = (by.get(n.anchor) ?? 0) + 1;
+    by.set(n.anchor, c);
+    if (c > most) most = c;
+  }
+  return most;
+};
 const CROWD = typeof a.crowd === 'string' ? Number(a.crowd) : 100;
 const MOST_STEPS = 60000;
 const QUALITY = 0.92;
@@ -123,7 +142,7 @@ try {
     // (where no pair meets at any such tick: the tick with the most numbers in the view).
     const search = async (cell) => {
       await begin(cell);
-      return page.evaluate(([from, most, crowd]) => {
+      return page.evaluate(([from, most, crowd, rowAsked]) => {
         let best = null;
         let fullest = null;
         let ticks = 0;
@@ -134,26 +153,36 @@ try {
         for (let k = 0; k < most && r.end !== 'runOver'; k++) {
           const n = window.sceneDev.numbersNow();
           ticks++;
-          const one = { tick: n.tick, clockS: n.clockS, inView: n.inView, numbersInView: n.numbersInView, meeting: n.meeting };
+          const one = { tick: n.tick, clockS: n.clockS, inView: n.inView, numbersInView: n.numbersInView, meeting: n.meeting, byOneBody: 0 };
+          if (rowAsked) {
+            const by = new Map();
+            for (const m of n.list) {
+              if (m.anchor < 0) continue;
+              const c = (by.get(m.anchor) ?? 0) + 1;
+              by.set(m.anchor, c);
+              if (c > one.byOneBody) one.byOneBody = c;
+            }
+          }
           if (n.overlay === 'none') {
             if (!fullest || n.inView > fullest.inView) fullest = one;
             if (n.inView >= crowd) {
               crowded++;
               if (n.numbersInView > 0) withNumbers++;
               if (n.meeting > 0) withMeeting++;
-              if (!best || n.meeting > best.meeting || (n.meeting === best.meeting && n.numbersInView > best.numbersInView)) best = one;
+              if (rowAsked) { if (!best || one.byOneBody > best.byOneBody) best = one; }
+              else if (!best || n.meeting > best.meeting || (n.meeting === best.meeting && n.numbersInView > best.numbersInView)) best = one;
             }
           }
           r = window.sceneDev.rideSteps(1);
         }
         return { best, fullest, ticks, crowded, withNumbers, withMeeting };
-      }, [FROM_S, MOST_STEPS, CROWD]);
+      }, [FROM_S, MOST_STEPS, CROWD, ROW]);
     };
     const stops = {};
     row.search = {};
     for (const sheet of SHEETS) {
       if (typeof a[sheet.arg] === 'string') { stops[sheet.name] = Number(a[sheet.arg]); continue; }
-      const found = await search(CELLS.find((c) => c.key === sheet.cells[0]));
+      const found = await search(CELLS.find((c) => c.key === sheet.cells[ROW ? 1 : 0]));
       row.search[sheet.name] = found;
       console.log(`number stack still: ${name}, ${sheet.name}: ${found.ticks} steps read from ${FROM_S} s; ${found.crowded} ticks with ${CROWD} bodies or more in the view and no panel up, ${found.withNumbers} of them with a number in the view, ${found.withMeeting} with two numbers that meet; the fullest view ${JSON.stringify(found.fullest)}; the pick ${JSON.stringify(found.best)}`);
       if (!found.best) { fail(`${name}, ${sheet.name}: no tick of the ride from ${FROM_S} s holds ${CROWD} bodies in the view with no panel up (the fullest: ${JSON.stringify(found.fullest)})`); continue; }
@@ -187,7 +216,8 @@ try {
         if (got.inView < CROWD) fail(`${name}, ${key}: ${got.inView} bodies in the view, under the ${CROWD} asked`);
         const { boxes, ...counts } = got;
         void boxes;
-        row.cells[key] = { word: cell.word, unstacked: cell.unstacked, ...counts };
+        row.cells[key] = { word: cell.word, unstacked: cell.unstacked, ...counts, byOneBody: byOneBody(got.list) };
+        if (ROW) console.log(`number stack still: ${name}, ${key}: the most numbers of the view that stand by one body: ${row.cells[key].byOneBody}; the stop ${stops[sheet.name]} s`);
         console.log(`number stack still: ${name}, ${key}: tick ${got.tick} (${got.clockS.toFixed(2)} s), ${got.inView} bodies in the view of ${got.live} alive; ${got.numbersInView} numbers in the view (${got.numbers} listed), ${got.meeting} pairs of them meet${cell.unstacked ? '' : ` (${got.meetingFaded} with one half faded or more, ${got.meetingWalked} of two at their own places whose bodies walked them together, ${got.meetingStack} with one the stack laid)`}; the cap let go ${got.letGo} since the ride's start; ${got.onMark} numbers in the view lie on a health mark`);
         if (cell.unstacked && got.letGo !== 0) fail(`${name}, ${key}: the control let a number go: it is not the picture before the ruling`);
         if (cell.word === 'off' && got.numbers !== 0) fail(`${name}: the word off lists ${got.numbers} numbers`);
@@ -292,7 +322,7 @@ try {
     facts.windows.push(row);
     await context.close();
   }
-  writeFileSync(at(`${OUT}/FACTS-${names.join('-')}${seed === 1 ? "" : `-seed${seed}`}${EVOLVE_S === null ? '' : `-evolvedAt${EVOLVE_S}s`}${ONLY === null ? '' : `-${ONLY}`}.json`), JSON.stringify(facts, null, 1));
+  writeFileSync(at(`${OUT}/FACTS-${names.join('-')}${seed === 1 ? "" : `-seed${seed}`}${EVOLVE_S === null ? '' : `-evolvedAt${EVOLVE_S}s`}${ONLY === null ? '' : `-${ONLY}`}${ROW ? `-row-main${main}` : ''}.json`), JSON.stringify(facts, null, 1));
 } catch (e) {
   fail(String(e && e.stack ? e.stack : e));
 } finally {
