@@ -34,7 +34,7 @@ describe('Sun-Priestess (ENEMIES-elites.md l.262)', () => {
   // "the 3.20 L gold circle" (l.278). The lead's ruling of Dec 5, 2026, 5:56 AM MT: "YES, your pick, both
   // 'aura' ... The Solar Standard's ring lies about her planted staff point and stays when she walks on, so
   // its mark's shape is the zone's own and not her body's: hold that in its test."
-  it('Solar Standard: the ring of its tell prints the contract\'s neutral mark `aura`, and the shape it is drawn by is the zone\'s own: where the staff is planted at the strike, at the zone\'s reach, locked through the Strike and following nobody (l.273, l.275, l.278; R71; the lead, 6:15 AM)', () => {
+  it('Solar Standard: the ring of its tell prints the contract\'s neutral mark `aura.sun`, and the shape it is drawn by is the zone\'s own: where the staff is planted at the strike, at the zone\'s reach, locked through the Strike and following nobody (l.273, l.275, l.278; R71; the lead, 6:15 AM)', () => {
     const { t, ring } = ringPrintsAura('Solar Standard, Sun-Priestess', 'aura.sun');
     // The Strike is ridden to its end: the staff was planted on its first tick, and the zone stands on.
     const drawn = { ...ring.mark!.shape };
