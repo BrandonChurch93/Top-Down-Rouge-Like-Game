@@ -41,10 +41,16 @@ export interface SoundBudget {
    * (CueFacts.spareS, and the PICK there).
    */
   flinchGap?: boolean;
+  /**
+   * THE SOUND KEEPS THE PICTURE'S CLOCK (the lead's cm242 of Dec 12, 2026, 6:48 PM MT; src/sound/flinch.ts): true
+   * where a row whose own words name the flinch starts its voice only on the blow that begins a flinch anew. It
+   * is no number of the budget: the clock is the picture's (`boss_flinch_s`), kept from the events.
+   */
+  flinchClock?: boolean;
 }
 
 /** The things of the budget that are numbers of the plan: every one but the gap of l.152, which is held or not. */
-export type BudgetNumber = Exclude<keyof SoundBudget, 'flinchGap'>;
+export type BudgetNumber = Exclude<keyof SoundBudget, 'flinchGap' | 'flinchClock'>;
 
 /**
  * The name of the plan's value each thing of the budget is read by: the values of the plan's prose the data holds
@@ -83,8 +89,9 @@ const UNIT_MS = 'ms';
  * handed in seconds, which the audio context counts in: the data turns no unit.
  */
 export function planBudget(): SoundBudget {
-  // The gap of l.152 is the plan's and is held; it reads no number (CueFacts.spareS).
-  const budget: SoundBudget = { flinchGap: true };
+  // The gap of l.152 is the plan's and is held; it reads no number (CueFacts.spareS). The picture's clock of a
+  // flinch is kept (the lead's cm242; src/sound/flinch.ts); it reads none here either.
+  const budget: SoundBudget = { flinchGap: true, flinchClock: true };
   for (const [field, name] of Object.entries(BUDGET_NAMES) as [BudgetNumber, ProseValueName][]) {
     const value = proseNumber(name);
     budget[field] = (views.prose[name] as { unit: string }).unit === UNIT_MS ? value / MS_PER_S : value;

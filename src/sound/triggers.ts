@@ -171,6 +171,13 @@ export interface Signal {
    * here (src/sound/low.ts). Absent on every other signal, and on the beat of a body the sound never saw come.
    */
   form?: EnemyForm;
+  /**
+   * On a hit of a body (`enemyHit.body`): true where the blow fell inside a flinch of that body in course, by
+   * the picture's clock (src/sound/flinch.ts). The cues it asks for are told and counted as on any hit; a row
+   * whose own words name the flinch starts no voice by it (Moves.inFlinch, src/sound/count.ts). Absent on every
+   * other signal, and on a blow that begins a flinch.
+   */
+  inFlinch?: true;
 }
 
 /** One line of the pairing: this cue is fired by this trigger with this key (`*` in a part: any). */

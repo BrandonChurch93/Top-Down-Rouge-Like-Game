@@ -7,6 +7,7 @@
 import { settingNumbers } from '../data/index';
 import stagesJson from './stages.json';
 import type { DataId, EnemyForm, HitKind, RunStart, SimEvent } from '../sim/contract/index';
+import { insideFlinch } from './flinch';
 import { KEY_JOIN } from './triggers';
 import type { Signal, TriggerName } from './triggers';
 
@@ -36,6 +37,12 @@ export interface SoundMemory {
   snapped: Record<number, number>;
   /** Each body that is under the ground, by its number: its kind (a burrower's beats `under` and `surface`). */
   under: Record<number, DataId>;
+  /**
+   * The picture's clock of a flinch (src/sound/flinch.ts): each body struck, by its number, to the tick of the
+   * blow that began its last flinch. Absent in a memory made before the clock was kept: it is begun at the first
+   * blow.
+   */
+  flinched?: Record<number, number>;
 }
 
 /** The land's code of a level's id: "LA3" of "LA3.7". */
@@ -194,7 +201,13 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
         // PICK (game-plan/ENEMIES-behaviours.md l.163, and the contract's note on enemyHit: a shield spark and no flinch of
         // the body): a guarded hit sounds as the guard (E050, E051) and not as the body struck.
         if (of) out.push(signal('enemyHit.guarded', of.body));
-      } else if (of) out.push(signal('enemyHit.body', of.body), signal('enemyHit.form', of.form));
+      } else {
+        // THE PICTURE'S CLOCK (src/sound/flinch.ts; the lead's cm242): every blow is told to it, of a body the
+        // sound saw come or not, as the scene tells its own (src/scenes/level/model.ts, `blow`). A blow inside a
+        // flinch in course says so on the body's signal; the form's signal and the weapon's are the hit's.
+        const inside = insideFlinch((memory.flinched ??= {}), event.id, event.tick);
+        if (of) out.push(inside ? { ...signal('enemyHit.body', of.body), inFlinch: true } : signal('enemyHit.body', of.body), signal('enemyHit.form', of.form));
+      }
       if (weapon !== null) out.push(signal('enemyHit.weapon', weapon));
       if (event.crit) out.push(signal('enemyHit.crit'));
       if (event.smite) out.push(signal('enemyHit.smite'));
@@ -216,6 +229,8 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       // cue the snap asked for. A fall on a later tick than a snap is a happening of its own.
       const snap = memory.snapped[event.id] === event.tick ? signal('enemyBeat', event.body, SNAP) : null;
       delete memory.snapped[event.id];
+      // A body gone flinches no more: its clock goes with it, by a kill or a removal alike.
+      if (memory.flinched) delete memory.flinched[event.id];
       if (!event.credit) break;
       const fall = [signal('enemyKilled.body', event.body), signal('enemyKilled.form', event.form)];
       if (event.weapon !== null) fall.push(signal('enemyKilled.weapon', named(memory, event.weapon)));

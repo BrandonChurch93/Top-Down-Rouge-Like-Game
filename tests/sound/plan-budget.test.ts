@@ -30,6 +30,8 @@ const prose = views.prose as unknown as Record<string, { unit: string; value?: n
 const fields = Object.keys(BUDGET_NAMES) as BudgetNumber[];
 /** The one thing of the budget that is no number: the gap of game-plan/SOUND.md l.152, held or not (tests/sound/flinch-gap.test.ts). */
 const THE_GAP = 'flinchGap' satisfies keyof SoundBudget;
+/** And the other: the picture's clock of a flinch, kept or not (the lead's cm242 of Dec 12, 2026, 6:48 PM MT; tests/sound/flinch-clock.test.ts). */
+const THE_CLOCK = 'flinchClock' satisfies keyof SoundBudget;
 /** The number of the plan a thing of the budget is read from, in seconds where it is a time. */
 const planned = (field: BudgetNumber): number => {
   const name = BUDGET_NAMES[field];
@@ -85,8 +87,9 @@ const once = CUE_IDS.filter((cue) => !isLoop(cue) && !CUT_CUES.includes(cue));
 describe('the plan\'s budget of the sounds, read by name', () => {
   it('holds every thing of the budget, each the number of the plan under its name, a time in seconds', () => {
     const budget = planBudget();
-    expect(Object.keys(budget).sort()).toEqual([...fields, THE_GAP].sort());
+    expect(Object.keys(budget).sort()).toEqual([...fields, THE_GAP, THE_CLOCK].sort());
     expect(budget[THE_GAP]).toBe(true);
+    expect(budget[THE_CLOCK]).toBe(true);
     for (const field of fields) expect(budget[field], `${field}: ${BUDGET_NAMES[field]}`).toBe(planned(field));
     console.log(`sound budget of the plan: ${fields.map((field) => `${field} ${budget[field]} (${BUDGET_NAMES[field]})`).join('; ')}`);
   });

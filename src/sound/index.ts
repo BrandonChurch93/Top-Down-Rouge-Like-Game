@@ -6,6 +6,7 @@ export * from './elite';
 export * from './pairing';
 export * from './low';
 export * from './ends';
+export * from './flinch';
 export * from './cuts';
 export * from './lines';
 export * from './signals';

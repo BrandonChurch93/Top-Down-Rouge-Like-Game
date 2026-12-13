@@ -459,10 +459,14 @@ export class SoundEngine {
    * The moves of one moment (SoundCounter.eventMoves): the loops that end stop and the cues cut short lose a
    * voice, then the cues fire, those the moment names low at the rate of an elite form's move.
    */
-  hear(moves: { end: readonly string[]; cut?: readonly string[]; fire: readonly string[]; low?: readonly string[] }): void {
+  // THE PICTURE'S CLOCK (the lead's cm242 of Dec 12, 2026, 6:48 PM MT; src/sound/flinch.ts, PICK 105): a cue the
+  // moment names as told inside a flinch in course alone (`inFlinch`) starts no voice where the budget keeps the
+  // clock; it moves nothing on, as a firing refused. To undo: `flinchClock` out of the budget.
+  hear(moves: { end: readonly string[]; cut?: readonly string[]; fire: readonly string[]; low?: readonly string[]; inFlinch?: readonly string[] }): void {
     for (const cue of moves.end) this.stop(cue);
     for (const cue of moves.cut ?? []) this.cut(cue);
-    for (const cue of moves.fire) this.fire(cue, moves.low?.includes(cue) ?? false);
+    const held = this.budget.flinchClock === true ? moves.inFlinch ?? [] : [];
+    for (const cue of moves.fire) if (!held.includes(cue)) this.fire(cue, moves.low?.includes(cue) ?? false);
   }
 
   /** How many effect voices sound now, as the budget counts them (src/sound/budget.ts). */

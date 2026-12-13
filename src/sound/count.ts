@@ -4,6 +4,7 @@
 import type { RunStart, SimEvent } from '../sim/contract/index';
 import { cutsOf, isCut } from './cuts';
 import { endsOf } from './ends';
+import { heldInFlinch } from './flinch';
 import { isLoop } from './loops';
 import { lowOf } from './low';
 import { CUES_OF_TODAY, CUE_IDS, cuesOf } from './pairing';
@@ -33,6 +34,12 @@ export interface Moves {
   fire: string[];
   /** Those of `fire` that play at the rate of an elite form's move (src/sound/elite.ts), each once. */
   low: string[];
+  /**
+   * Those of `fire` whose own words name the flinch and that only blows inside a flinch in course told
+   * (src/sound/flinch.ts), each once. They fire and are counted as every cue of `fire`; an engine whose budget
+   * keeps the picture's clock starts no voice for them (SoundBudget.flinchClock). Absent where there is none.
+   */
+  inFlinch?: string[];
 }
 
 /**
@@ -50,7 +57,8 @@ export function movesOf(signals: readonly Signal[], supplied: ReadonlySet<string
   const cut: string[] = [];
   for (const signal of signals) for (const cue of cutsOf(signal)) if (!cut.includes(cue)) cut.push(cue);
   const low = lowOf(signals).filter((cue) => fire.includes(cue));
-  return { end, cut, fire, low };
+  const inFlinch = heldInFlinch(signals).filter((cue) => fire.includes(cue));
+  return inFlinch.length > 0 ? { end, cut, fire, low, inFlinch } : { end, cut, fire, low };
 }
 
 /** Counts the cues of one run, event by event, and knows which loops sound. */
