@@ -13,8 +13,15 @@ import { readLimit } from '../integration/limits';
 
 readLimit();
 
+/** The test's own: a body's health times one, its own health (SpawnRequest.hpMult, modules.ts). */
+const OWN_HEALTH = Number(true);
+/** The contract's own word for no slot: "-1 when none" (SpawnRequest.slot, modules.ts). */
+const NO_SLOT = -Number(true);
+/** The test's own: one tick on from the state's clock, to tell a tick from the one before it. */
+const A_TICK_ON = Number(true);
+
 function body(f: Fixture): Enemy {
-  return f.modules.enemies.spawn(f.state, f.ctx, { body: 'none', form: 'helper', pos: f.state.rider.pos, hpMult: Number(true), hp: null, slot: -Number(true) });
+  return f.modules.enemies.spawn(f.state, f.ctx, { body: 'none', form: 'helper', pos: f.state.rider.pos, hpMult: OWN_HEALTH, hp: null, slot: NO_SLOT });
 }
 
 describe('O3597, R142: the tick until which a boss\'s haste stands on a body (Enemy.hasteUntil)', () => {
@@ -34,7 +41,7 @@ describe('O3597, R142: the tick until which a boss\'s haste stands on a body (En
     const first = hashState(f.state);
     expect(first).not.toBe(bare);
     // Started again (l.502, "It does not stack"): the one tick is written anew, no second word.
-    e.hasteUntil = f.state.clock.tick + Number(true);
+    e.hasteUntil = f.state.clock.tick + A_TICK_ON;
     expect([bare, first]).not.toContain(hashState(f.state));
     e.hasteUntil = f.state.clock.tick;
     expect(hashState(f.state)).toBe(first);
@@ -45,14 +52,14 @@ describe('O3597, R142: the tick until which a boss\'s haste stands on a body (En
   it('stands beside the rally\'s tick and is no part of it (l.502, "Other buffs ... are separate and both apply"): each moves the hash alone, and both go through a save whole', () => {
     const f = makeFixture();
     const e = body(f);
-    e.rallyUntil = f.state.clock.tick + Number(true);
+    e.rallyUntil = f.state.clock.tick + A_TICK_ON;
     const rallied = hashState(f.state);
-    e.hasteUntil = f.state.clock.tick + Number(true);
+    e.hasteUntil = f.state.clock.tick + A_TICK_ON;
     const both = hashState(f.state);
     expect(both).not.toBe(rallied);
     delete e.rallyUntil;
     expect([rallied, both]).not.toContain(hashState(f.state));
-    e.rallyUntil = f.state.clock.tick + Number(true);
+    e.rallyUntil = f.state.clock.tick + A_TICK_ON;
     expect(hashState(f.state)).toBe(both);
     const back = JSON.parse(JSON.stringify(e)) as Enemy;
     expect([back.rallyUntil, back.hasteUntil]).toEqual([e.rallyUntil, e.hasteUntil]);
