@@ -25,16 +25,24 @@
 //   no weapon's shape stands after the take-up (RED until the weapons' clause stands);
 //   every body stands with its id, its kind and its health, in the save's order, and none is lost;
 //   the take-up steps no tick: the world's tick and the gate's stand as saved;
-//   the same save taken up twice gives the same state, and the two stay one over a second of steps.
+//   the same save taken up twice gives the same state, and the two stay one over a second of steps;
+//   IN A FIGHT (H4, "start the same boss at full health and the opening phase, not its recorded tell or old
+//     helper positions"; the row's clauses 3 to 5), by hand on the guard alone: the fight's own body may
+//     stand at full health, a helper may be gone, and nothing else is let through: another body at full
+//     health, the fight's body at a health that is neither the saved nor the full one, and the same body at
+//     full health with no fight in the save each give a line. WHY: the lords' clause lays the same body,
+//     with its id, at the gate at full health (src/sim/boss/lords/frame.ts, lordResumed), and the guard as
+//     first written told that as a body changed.
 // NOT HELD HERE: where a body stands after the take-up (the enemies' and the director's test); a status and
 // a knock on a body; a fight (the boss's, the roles' and the lords' tests: a save of this file holds none);
 // a weapon's clocks; the knight (V1's file; the rider's and the field's clause); a decision open in the
-// save; the app's call.
+// save; the app's call. Of a fight only the guard's reading is held here, on a fight laid by hand: the
+// fight made anew itself is the boss's, the roles' and the lords' to hold.
 // No number of the game is typed: the level and its time are the data's, the seed is the bed's first, and
 // every count is of what the ride met.
 import { describe, expect, it } from 'vitest';
 import { buildModules, createSim, ticksOf } from '../../../src/sim/index';
-import type { State } from '../../../src/sim/index';
+import type { BossFight, Enemy, State } from '../../../src/sim/index';
 import { BED_SEEDS, StandRider, level, start } from './bed';
 import { rideLimit } from './limits';
 import { bodiesOf, bodyFaults, shapeFaults, shapesOf, strikeFaults, strikesOf, takeUp, takeUpFaults } from './take-up';
@@ -44,6 +52,10 @@ rideLimit();
 /** Counts of the test, no number of the game. */
 const NONE = 0;
 const ONCE = 1;
+/** A health between none and full: the full one over this. A count of the test. */
+const HALVES = 2;
+/** The card of a fight laid by hand: a name of the test's own, no card of the game. */
+const A_FIGHT = 'a fight of the test';
 /** The bound of the ride: the level's own time. A bound of the test. */
 const BOUND = ticksOf(level.lengthS);
 /** Steps ridden after a take-up, to see two rides stay one: a second of the rules. */
@@ -70,6 +82,31 @@ function ridden(): string {
 let once: string | null = null;
 const save = (): string => (once ??= ridden());
 const saved = (): State => JSON.parse(save()) as State;
+
+/** A fight under way laid by hand around a body of the save: the words the guard reads, and no rule. */
+const fightAround = (state: State, body: Enemy): BossFight => ({
+  fight: NONE, last: false, card: A_FIGHT, enemyId: body.id, stage: 'fight',
+  warningUntil: state.clock.tick, ring: null, open: false, openUntil: state.clock.tick, own: {},
+});
+
+/**
+ * The save with a fight laid in it by hand: no hazard and no shape, its first body the fight's own and a
+ * twin of it (a new id) the fight's helper, both below full health. Gives the state and the two places.
+ */
+function inAFight(): { state: State; lord: number; helper: number } {
+  const state = saved();
+  state.hazards = [];
+  state.shapes = [];
+  const lord = state.enemies.findIndex((body) => !body.gone);
+  const twin = structuredClone(state.enemies[lord]!);
+  twin.id = Math.max(...state.enemies.map((body) => body.id)) + ONCE;
+  twin.form = 'helper';
+  state.enemies.push(twin);
+  const helper = state.enemies.length - ONCE;
+  for (const at of [lord, helper]) state.enemies[at]!.hp = state.enemies[at]!.maxHp / HALVES;
+  state.boss = fightAround(state, state.enemies[lord]!);
+  return { state, lord, helper };
+}
 
 describe('O158, the row\'s clause 1; exact-rules l.125, H4 and l.119, H1: the guard of the bed after a take-up from the store, on the real registry', () => {
   it('the witness: the save holds bodies, a hazard under way and a weapon\'s shape, in the waves, with no decision open and no end', () => {
@@ -153,5 +190,45 @@ describe('O158, the row\'s clause 1; exact-rules l.125, H4 and l.119, H1: the gu
     }
     expect(one.hash()).toBe(two.hash());
     expect(one.state.clock.tick).toBeGreaterThan(saved().clock.tick);
+  });
+
+  it('H4, "start the same boss at full health ... not its recorded tell or old helper positions": in a fight the guard lets the fight\'s own body stand at full health and a helper be gone, and nothing else', () => {
+    const { state, lord, helper } = inAFight();
+    expect(bodyFaults(state, state)).toEqual([]);
+
+    // The fight made anew: its own body at full health.
+    const anew = structuredClone(state);
+    anew.enemies[lord]!.hp = anew.enemies[lord]!.maxHp;
+    expect(bodyFaults(state, anew)).toEqual([]);
+
+    // And its helper gone with the fight.
+    const alone = structuredClone(anew);
+    alone.enemies.splice(helper, ONCE);
+    expect(bodyFaults(state, alone)).toEqual([]);
+
+    // THE RED CONTROL of the clause. Another body at full health is a body changed.
+    const other = structuredClone(state);
+    other.enemies[helper]!.hp = other.enemies[helper]!.maxHp;
+    expect(bodyFaults(state, other).length).toBe(ONCE);
+
+    // The fight's body at a health that is neither the saved one nor the full one.
+    const between = structuredClone(state);
+    between.enemies[lord]!.hp = (state.enemies[lord]!.hp + state.enemies[lord]!.maxHp) / HALVES;
+    expect(bodyFaults(state, between).length).toBe(ONCE);
+
+    // The fight's body at full health and of another kind.
+    const turned = structuredClone(anew);
+    turned.enemies[lord]!.form = 'helper';
+    expect(bodyFaults(state, turned).length).toBe(ONCE);
+
+    // The same body at full health with no fight in the save: the waves keep the saved health.
+    const waves = structuredClone(state);
+    waves.boss = null;
+    expect(bodyFaults(waves, anew).length).toBe(ONCE);
+
+    // A fight that is over in the save lays nothing anew (H4, "A cleared boss does not restart").
+    const over = structuredClone(state);
+    over.boss!.stage = 'dead';
+    expect(bodyFaults(over, anew).length).toBe(ONCE);
   });
 });
