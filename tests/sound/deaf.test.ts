@@ -412,7 +412,7 @@ const FALL: EndRoute = 'death';
 const PLANS: readonly Plan[] = [
   ...SEEDS.flatMap((seed) => RIDDEN.flatMap((level) => WAYS.map((way) => ({ level, way, kept: false, seed })))),
   ...KEPT_SEEDS.flatMap((seed) => KEPT_RIDDEN.flatMap((level) => KEPT_WAYS.map((way) => ({ level, way, kept: true, seed })))),
-  ...KEPT_AWAY_RIDDEN.flatMap((level) => KEPT_AWAY_WAYS.map((way) => ({ level, way, kept: true, seed: BED_SEEDS[0] }))),
+  ...KEPT_AWAY_SEEDS.flatMap((seed) => KEPT_AWAY_RIDDEN.flatMap((level) => KEPT_AWAY_WAYS.map((way) => ({ level, way, kept: true, seed })))),
 ];
 /** Every level of the data, and the last level of each land, by the data. */
 const EVERY_LEVEL: LevelId[] = levels.flatMap((land) => land.levels.map((row) => levelId({ land: land.number, level: row.level })));
