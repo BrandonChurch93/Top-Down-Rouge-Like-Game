@@ -29,6 +29,21 @@
 //     body is new, and none is live but a shot already loosed before the hold (l.20: it flies on, a mark of
 //     its own that was told and loosed before the Freeze); the strike's ended mark does not come back, at the
 //     thaw or in the Freeze's length after it.
+// CLAUSE 3 ASKED OF A HAZARD THAT IS THERE (the keeper's row O3815, Dec 13, 2026). Caught on the FIRST such
+// tick, no body of the levels below has a hazard of its own standing in the gap, so the two asks of clause 3
+// are made of nothing (seen on the sweep of row O3676, Dec 13, 2026, on f0fbd0b9: both stood green with their
+// sense turned). So one level more, LOOSED_LEVEL, whose elite slots are played the same way but caught on the
+// first last tick of a strike ON WHICH A THING OF THE BODY'S OWN, loosed before, IS LIVE PAST THE STRIKE'S END
+// (the reading `loosed` of heldBeforeEnd). Of that thing clause 3 is asked on every tick of the gap, and one
+// ask more is made, the other half of l.20's "shots already loosed fly on": it IS live on every tick of the
+// gap up to its own end, its ticks as they were at the catch.
+// PICK (ENEMIES-elites.md l.20 says "shots already loosed"; the bed, with a knight who stands, catches no body
+// of the data on such a tick with a SHOT in flight: a probe of mine over every level's elite slots, each for
+// its level's length, Dec 13, 2026, not held by a test): the thing loosed is whatever hazard of the body's is
+// live past its strike. On f0fbd0b9 one body is caught so, the veteran Obsidian Scarab-Guard of LA4.6 in his
+// Horn-Toss Fissure, under a hazard his Obsidian Lance-Charge left (my reading, not held here: the Sand Ridge
+// of ENEMIES-elites.md l.243, "solid 2.00 s", put off to his second rush by l.247). To undo: LOOSED_LEVEL,
+// LOOSED, the word `loosed` and the last test but one.
 // THE CONTROL, so that the file is about the last tick and nothing else: the same body held ONE TICK EARLIER,
 // on the tick before its strike's last. There the mark is held with its body (./freeze-elite-strike.test.ts
 // holds how): it stands in the list on every held tick, in the phase that cannot hurt, and is live at the thaw.
@@ -47,6 +62,8 @@ import { RIDE_LIMIT_MS, VIEW_OF_ONE, bodiesOf, hazardsOf, makeBed } from './driv
  * ./freeze-elite-strike.test.ts), and the level of the lands' ride that met the case: names, no number of the game.
  */
 const LEVELS: readonly LevelId[] = ['LA1.2', 'LA1.5', 'LA7.6'];
+/** The level whose elite slots are caught under a thing loosed before (the head of this file, CLAUSE 3 ASKED): a name. */
+const LOOSED_LEVEL: LevelId = 'LA4.6';
 
 /** What the list shows of one hazard of the body on one tick. */
 interface Shown { id: number; phase: Hazard['phase']; liveAt: number; endAt: number }
@@ -66,9 +83,10 @@ interface Caught {
 
 /**
  * The body walks in by its own hand and plays to the last tick of its strike (`before` 1), or to the tick
- * before it (`before` 2, the control); held there for a Freeze's length.
+ * before it (`before` 2, the control); held there for a Freeze's length. With `loosed` the tick is the first
+ * such one on which a hazard of the body's own is live past the strike's end.
  */
-function heldBeforeEnd(level: LevelId, body: DataId, form: EnemyForm, before: number): Caught | null {
+function heldBeforeEnd(level: LevelId, body: DataId, form: EnemyForm, before: number, loosed: boolean): Caught | null {
   const bed = makeBed(undefined, VIEW_OF_ONE, level);
   const knight = bed.state.rider.pos;
   // Inside the view, a quarter of its width off the knight: the body comes on by its own walk.
@@ -82,8 +100,10 @@ function heldBeforeEnd(level: LevelId, body: DataId, form: EnemyForm, before: nu
   };
   // A bound of the wait: the level's own length, long over a walk across a quarter of the view and a card's tell.
   const most = bed.ctx.ticks(bed.data.level(level).lengthS);
-  for (let i = 0; i < most && !last(); i++) bed.step();
-  if (!last()) return null;
+  /** With `loosed`: a hazard of his own is live on that tick and past the strike's end. */
+  const flies = (): boolean => !loosed || hazardsOf(bed, e).some((h) => h.phase === 'live' && h.endAt > bed.state.clock.tick + before);
+  for (let i = 0; i < most && !(last() && flies()); i++) bed.step();
+  if (!(last() && flies())) return null;
   const caughtAt = bed.state.clock.tick;
   const held = bed.ctx.ticks(settingNumber('status_freeze_s'));
   // As the weapons lay it: after the enemies' move of this tick.
@@ -99,15 +119,18 @@ function heldBeforeEnd(level: LevelId, body: DataId, form: EnemyForm, before: nu
 }
 
 /** The bodies of the levels' elite slots: every body the level's list holds that is no regular. */
-const BODIES = LEVELS.flatMap((level) => bodiesOf(makeBed(undefined, VIEW_OF_ONE, level)).filter((b) => b.form !== 'regular').map((b) => ({ level, ...b })));
+const slotsOf = (level: LevelId, loosed: boolean) => bodiesOf(makeBed(undefined, VIEW_OF_ONE, level)).filter((b) => b.form !== 'regular').map((b) => ({ level, ...b, loosed }));
+const BODIES = LEVELS.flatMap((level) => slotsOf(level, false));
+/** The bodies of LOOSED_LEVEL's elite slots, each caught under a thing it loosed before, where it has one. */
+const LOOSED = slotsOf(LOOSED_LEVEL, true);
 
 /** Every body's ride, made once. */
 const RIDES = new Map<string, Caught | null>();
 const LAST = 1; // the strike's last tick: its end is the next
 const EARLY = 2; // the control: the tick before it
-const ridden = (level: LevelId, body: DataId, form: EnemyForm, before: number = LAST): Caught | null => {
-  const k = `${level} ${body} ${form} ${before}`;
-  if (!RIDES.has(k)) RIDES.set(k, heldBeforeEnd(level, body, form, before));
+const ridden = (level: LevelId, body: DataId, form: EnemyForm, before: number = LAST, loosed = false): Caught | null => {
+  const k = `${level} ${body} ${form} ${before} ${loosed}`;
+  if (!RIDES.has(k)) RIDES.set(k, heldBeforeEnd(level, body, form, before, loosed));
   return RIDES.get(k)!;
 };
 /** The hazards of a catch that are live and end with the strike. */
@@ -130,9 +153,10 @@ describe('a hold laid on the last live tick of a strike\'s mark (the lead\'s en7
     expect(caught.some((b) => b.form === 'namedElite')).toBe(true);
   }, RIDE_LIMIT_MS);
 
-  it.each(BODIES)('$level, $name: the mark ends as laid, the held act waits for the thaw, and no hazard of the body is new or live in the gap but a shot loosed before the hold', ({ level, body, form }) => {
-    const c = ridden(level, body, form);
-    // A body whose strike ends on no tick a mark of it ends is counted by the test above and asks nothing here.
+  it.each([...BODIES, ...LOOSED])('$level, $name (caught under a thing loosed before: $loosed): the mark ends as laid, the held act waits for the thaw, and no hazard of the body is new or live in the gap but a shot loosed before the hold', ({ level, body, form, loosed }) => {
+    const c = ridden(level, body, form, LAST, loosed);
+    // A body whose strike ends on no tick a mark of it ends is counted by the test above and asks nothing here;
+    // one of LOOSED that is not caught so, by the test below.
     if (c === null) return;
     const { caughtAt, thawAt, atCatch, rows } = c;
     const ending = endingOf(c, LAST);
@@ -156,6 +180,24 @@ describe('a hold laid on the last live tick of a strike\'s mark (the lead\'s en7
     // 2. Its end is the thaw: on the last held tick the act's end is the next tick, the first he is free.
     const lastHeld = rows.find((r) => r.tick === thawAt - 1);
     expect(lastHeld?.act?.until).toBe(thawAt);
+  }, RIDE_LIMIT_MS);
+
+  it('clause 3 is asked of a hazard that is there: a body caught while a thing it loosed before is live past its strike, and that thing is live on every tick of the gap up to its own end, its ticks not slid', () => {
+    let asked = 0;
+    for (const b of LOOSED) {
+      const c = ridden(b.level, b.body, b.form, LAST, true);
+      if (c === null) continue;
+      const flying = c.atCatch.filter((h) => h.phase === 'live' && h.endAt > c.caughtAt + LAST);
+      expect(flying.length, `${b.level} ${b.name}`).toBeGreaterThan(0);
+      for (const h of flying) {
+        for (const r of c.rows.filter((row) => row.tick < c.thawAt && row.tick < h.endAt)) {
+          expect(r.shown.find((s) => s.id === h.id), `${b.level} ${b.name}, hazard ${h.id}, tick ${r.tick} (caught ${c.caughtAt}, thaw ${c.thawAt})`).toEqual(h);
+        }
+      }
+      asked += 1;
+      console.log(`  under a thing loosed before: ${b.level} ${b.name}: "${c.act.card}", caught at tick ${c.caughtAt}, thaw ${c.thawAt}; live past the strike at the catch ${flying.length} (${flying.map((h) => `hazard ${h.id}, live ${h.liveAt} to ${h.endAt}`).join('; ')})`);
+    }
+    expect(asked).toBeGreaterThan(0);
   }, RIDE_LIMIT_MS);
 
   it('THE CONTROL: held one tick earlier, the mark is held with its body: it stands on every held tick in the phase that cannot hurt and is live at the thaw, on more than one body', () => {
