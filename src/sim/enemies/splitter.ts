@@ -185,6 +185,12 @@ export const splitter: Hand = {
         h.own['born'] = true;
         h.phase = 'spent';
         // "If capped, reduce the new brood instead of creating an invisible wait" (l.340): no child, no wait.
+        // PICK (ENEMIES-behaviours.md l.699, "including anything those helpers spawn, give no experience,
+        // gold or chest", speaks of the pay of a helper's child and names no form for it): the Splitter is
+        // dead at the rise, so the birth is handed no parent and the child is of the waves' form whatever
+        // form the Splitter had (index.ts, childForm); a helper Splitter's Small Child pays nothing all the
+        // same (index.ts, paysNothing, reads the mark `small`). To undo: keep the Splitter's form on the
+        // circle and hand it to the birth.
         const child = host.spawnChild(body, { x: h.shape.x, y: h.shape.y }, null, { hpClass: childClassOf(tough), of: brood, ...(tough ? { tough: true } : {}) });
         if (!child) continue;
         const play = playOf(child);
