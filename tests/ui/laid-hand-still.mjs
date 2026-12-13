@@ -6,6 +6,9 @@
 //   node tests/ui/laid-hand-still.mjs standard fallback     the files whose name holds one of the words
 //   STILL_MIDDLE=1 node tests/ui/laid-hand-still.mjs standard_sideways_phone_t150    the window's middle marked by a line
 //     of the tool's own (the lead's sa147 (3)); the still's name ends `_middle`.
+//   STILL_SCREEN=banish_confirm node tests/ui/laid-hand-still.mjs banish_carried_sideways_phone_t150    a file of
+//     another screen a script has laid (src/ui/laid/<screen>/: the Banish prompt over the laid hand, the lead's
+//     cm260 of Dec 13, 2026); its stills go to out/work/stills/laid-<screen>/.
 // Each still goes to out/work/stills/laid-hand/<file>_<width>x<height>.png (its true size in its name), and a
 // line says its stand-ins as the file names them (`proposals`). It removes no file: a still of the same name is
 // written over. It ends with 1 where a page faults or a picture of the kit did not load. Not a test and not a
@@ -16,9 +19,12 @@ import { at, config } from '../../tools/lib.mjs';
 import { launch, serveDist } from '../../tools/browser.mjs';
 import { FAMILIES } from '../../src/ui/lay-hand.mjs';
 
-const LAID = at('src/ui/laid/level_up');
+/** The screen whose laid files are drawn: the hand's, or the one named by STILL_SCREEN (a folder of src/ui/laid/). */
+const HAND = 'level_up';
+const SCREEN = process.env.STILL_SCREEN !== undefined && process.env.STILL_SCREEN !== '' ? process.env.STILL_SCREEN : HAND;
+const LAID = at(`src/ui/laid/${SCREEN}`);
 const SITE = at('out/work/laid-hand-still');
-const OUT = at('out/work/stills/laid-hand');
+const OUT = at(`out/work/stills/laid-${SCREEN === HAND ? 'hand' : SCREEN}`);
 const rules = JSON.parse(readFileSync(at('src/data/ui/rules.json'), 'utf8'));
 const windows = Object.entries(config().windows).filter(([, row]) => typeof row === 'object');
 /** The judged window of a family: the one whose size is the family's reference window in pixels. */
