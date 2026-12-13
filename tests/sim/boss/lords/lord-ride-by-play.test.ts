@@ -53,9 +53,23 @@
 // the data after the first that holds a lord's fight (found, not typed) is ridden by THE SHORT RIDE in each of
 // the windows, and clause (1) from the game and clause (2) are held on each ride as on the first land's. What
 // a ride of one window may lack (a step beyond the window, a step under the block) is asked of the land's
-// windows together, so no clause is a clause of nothing. Not ridden by play: the whole rides of the later
-// lands stand behind no switch of this file. Not held on them: clause (3), the strips' telling, the mail's
-// figures (the first land's alone).
+// windows together, so no clause is a clause of nothing. Not held on the short rides: clause (3), the strips'
+// telling, the mail's figures (the first land's alone).
+//
+// THE LATER LANDS BY PLAY (the same row; added Dec 13, 2026). The whole rides of the later lands' lords stand
+// behind a switch of their own: `LORD_RIDE_LANDS=all`, or the levels by the data's ids with commas between
+// (`LORD_RIDE_LANDS=LA2.10,LA5.10`); `LORD_RIDE_WINDOWS` narrows the windows as above. A name that is no later
+// land's lord's level is a red of its own, not a ride of nothing. Each is the ride told under WHAT IS PLAYED,
+// from Core.rideAt at that level: the first ride's knight, as the door gives him, with what he takes on the
+// way, kept alive. Held on each, a window at a time: clause (1) from the game, clause (2), the strips'
+// telling and clause (3), as on the first land's whole ride, but for the zoom through his fight: a ring that
+// comes in (the fifth land's lord draws his rim in, src/sim/boss/lords/sovereign.ts) is fitted anew by the
+// camera (src/sim/rider/index.ts: ringFit of the ring as it stands), so every zoom is held between the fits
+// of his ring as it stood, and to the one zoom where his ring never changed (MEASURED Dec 13, 2026, on the
+// iPad: the first clause, written for one zoom, was red there). Not held: the pace of the zoom's way from
+// one fit to the next. Whether that knight brings a later land's lord
+// down inside the ride's patience is asked by clause (3) and bent by nothing here: a ride that does not end
+// clear is a red, told with its last turn.
 //
 // THE TEXT SIZES (the same row, "the text sizes other than the first are not ridden"). The first land's lord
 // is ridden by THE SHORT RIDE at each Text size of the window rule after the first (src/ui/window-rule.ts
@@ -87,6 +101,9 @@ const ALL = process.env['LORD_RIDE'] === 'all';
 const JUDGED = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const NAMED = process.env['LORD_RIDE_WINDOWS']?.split(',').filter((name) => JUDGED.includes(name));
 const WINDOWS = NAMED !== undefined && NAMED.length > 0 ? NAMED : JUDGED;
+/** The later lands' whole rides by play: what LORD_RIDE_LANDS names (`all`, or levels by the data's ids). */
+const LANDS_NAMED = (process.env['LORD_RIDE_LANDS'] ?? '').split(',').filter((name) => name !== '');
+const EVERY_LAND = 'all';
 
 // THE TIME LIMITS, in milliseconds, numbers of the test machine's patience and none of the game's (the lead's
 // rule 1 of Dec 4, 2026, 1:22 AM MT: a named number of the file's own, at least 240,000 for a test that rides
@@ -195,6 +212,8 @@ interface Rode {
   lockZoom: number;
   /** Every zoom that stood on a tick of the lord's fight after the lock. */
   zooms: Set<number>;
+  /** The zoom the camera's own fit (ringFit) gives for his ring as it stood, on each of those ticks. */
+  fits: Set<number>;
   /** The tick the fight before the lord's came off hand, the tick the strip moved, the lord's warning and lock. */
   offHandAt: number;
   toldAt: number;
@@ -267,7 +286,7 @@ function ride(name: string, byPlay: boolean, of?: LordLevel, pct?: number): Rode
   const first = core.state()!;
   const rode: Rode = {
     window: name, byPlay, level, at, fights: core.data.level(level).fights.length, startBase: { ...first.view.base }, lockBase: first.view.base, lockZoom: 0,
-    zooms: new Set(), offHandAt: -1, toldAt: -1, warningAt: -1, lockAt: -1, turns: [],
+    zooms: new Set(), fits: new Set(), offHandAt: -1, toldAt: -1, warningAt: -1, lockAt: -1, turns: [],
     bands: { beyond: tally(), under: tally(), clear: tally(), astride: tally() }, underByPhase: new Map(), astrideOutOfSafe: tally(), astrideInSafe: tally(),
     way: 0, offBar: 0, faults: [], hands: 0, steps: 0, end: 'not ended',
   };
@@ -360,6 +379,7 @@ function ride(name: string, byPlay: boolean, of?: LordLevel, pct?: number): Rode
     if (fight.stage === 'dead') { if (!byPlay) break; continue; }
     if (fight.stage === 'warning' || lord === undefined || lord.gone) continue;
     rode.zooms.add(state.view.zoom);
+    if (fight.ring !== undefined && fight.ring !== null) rode.fits.add(ringFit(core.data, state.view.base, fight.ring.r).zoom);
     if (stood !== null) rode.way += Math.hypot(lord.pos.x - stood.x, lord.pos.y - stood.y);
     stood = { x: lord.pos.x, y: lord.pos.y };
     // Clause (2): the band he stands in, and the marker as the page lays it at this step.
@@ -488,35 +508,43 @@ for (const name of WINDOWS) {
       });
 
       it.runIf(byPlay)('the strips, by play: the level begins under the strip of its first bar, the lord\'s is told by the app after the fight before his is off hand and the camera\'s way back (boss_camera_ease_s) is over, before his warning, and stands to the end', () => {
-        const r = rode();
-        // A run's start is handed the app's windowView as it is (src/app/core.ts); an input `view` whole thousandths of L.
-        const made = makeCore(name);
-        expect(r.startBase.hudTop).toBe(windowView(windowOf(name), made.layout(), made.data, made.store.textSizePct(), START_BAR).hudTop);
-        expect(r.offHandAt).toBeGreaterThan(0);
-        expect(r.toldAt - r.offHandAt).toBeGreaterThan(ticksOf(settingNumber('boss_camera_ease_s')));
-        expect(r.toldAt - r.offHandAt).toBeLessThanOrEqual(ticksOf(settingNumber('boss_camera_ease_s')) + HALF);
-        expect(r.toldAt).toBeLessThan(r.warningAt);
+        stripsHeld(rode(), name, START_BAR);
       });
 
       it.runIf(byPlay)('clause (3), by play: the lord writes warning, fight, then for each gate a break of lord_phase_break_s at the gate\'s health into the next phase, and at the last phase\'s end a dying of lord_death_s at no health, then dead; the level is cleared', () => {
-        const r = rode();
-        const phases = settingNumber('lord_phases');
-        const want: string[] = ['warning/1', 'fight/1'];
-        for (let p = 2; p <= phases; p++) want.push(`break/${p}`, `fight/${p}`);
-        want.push(`dying/${phases}`, `dead/${phases}`);
-        expect(r.turns.map((t) => `${t.stage}/${t.phase}`)).toEqual(want);
-        const at = (stage: string, phase: number): Turn => r.turns.find((t) => t.stage === stage && t.phase === phase)!;
-        expect(at('fight', 1).tick - at('warning', 1).tick).toBe(ticksOf(settingNumber('lord_entry_warning_s')));
-        for (let p = 2; p <= phases; p++) {
-          expect(at('fight', p).tick - at('break', p).tick).toBe(ticksOf(settingNumber('lord_phase_break_s')));
-          expect(at('break', p).hp).toBe(gateHealth(at('break', p).maxHp, p - 1, phases));
-        }
-        expect(at('dead', phases).tick - at('dying', phases).tick).toBe(ticksOf(settingNumber('lord_death_s')));
-        expect(at('dying', phases).hp).toBe(0);
-        expect(r.end).toBe('clear');
+        stepsHeld(rode());
       });
     });
   }
+}
+
+/** The strips' telling on a whole ride by play in a window; `startBar` is the kind of bar told at the level's start. */
+function stripsHeld(r: Rode, name: string, startBar: Parameters<typeof windowView>[4]): void {
+  // A run's start is handed the app's windowView as it is (src/app/core.ts); an input `view` whole thousandths of L.
+  const made = makeCore(name);
+  expect(r.startBase.hudTop).toBe(windowView(windowOf(name), made.layout(), made.data, made.store.textSizePct(), startBar).hudTop);
+  expect(r.offHandAt).toBeGreaterThan(0);
+  expect(r.toldAt - r.offHandAt).toBeGreaterThan(ticksOf(settingNumber('boss_camera_ease_s')));
+  expect(r.toldAt - r.offHandAt).toBeLessThanOrEqual(ticksOf(settingNumber('boss_camera_ease_s')) + HALF);
+  expect(r.toldAt).toBeLessThan(r.warningAt);
+}
+
+/** Clause (3) on a whole ride by play: the lord's steps in their order, each as long as its setting, and the level clear. */
+function stepsHeld(r: Rode): void {
+  const phases = settingNumber('lord_phases');
+  const want: string[] = ['warning/1', 'fight/1'];
+  for (let p = 2; p <= phases; p++) want.push(`break/${p}`, `fight/${p}`);
+  want.push(`dying/${phases}`, `dead/${phases}`);
+  expect(r.turns.map((t) => `${t.stage}/${t.phase}`)).toEqual(want);
+  const at = (stage: string, phase: number): Turn => r.turns.find((t) => t.stage === stage && t.phase === phase)!;
+  expect(at('fight', 1).tick - at('warning', 1).tick).toBe(ticksOf(settingNumber('lord_entry_warning_s')));
+  for (let p = 2; p <= phases; p++) {
+    expect(at('fight', p).tick - at('break', p).tick).toBe(ticksOf(settingNumber('lord_phase_break_s')));
+    expect(at('break', p).hp).toBe(gateHealth(at('break', p).maxHp, p - 1, phases));
+  }
+  expect(at('dead', phases).tick - at('dying', phases).tick).toBe(ticksOf(settingNumber('lord_death_s')));
+  expect(at('dying', phases).hp).toBe(0);
+  expect(r.end).toBe('clear');
 }
 
 /**
@@ -562,7 +590,9 @@ function heldOnShortRides(rode: (name: string) => Rode, figs: (name: string) => 
     expect(r.faults).toEqual([]);
   });
 
-  it('clause (2) is a clause of something here: in one window at least he stood out of clear view with no part of him in the HUD-safe rectangle, and in one astride with a part in it', () => {
+  // Asked of the judged windows together: where LORD_RIDE_WINDOWS narrows them it is not asked (MEASURED Dec 13,
+  // 2026: with the iPad alone a later land's short ride lacks the steps the other windows give, and it was red).
+  it.runIf(WINDOWS.length === JUDGED.length)('clause (2) is a clause of something here: in one window at least he stood out of clear view with no part of him in the HUD-safe rectangle, and in one astride with a part in it', () => {
     const all = WINDOWS.map(rode);
     expect(all.reduce((sum, r) => sum + r.bands.beyond.steps + r.bands.under.steps + r.astrideOutOfSafe.steps, 0)).toBeGreaterThan(0);
     expect(all.reduce((sum, r) => sum + r.astrideInSafe.steps, 0)).toBeGreaterThan(0);
@@ -589,6 +619,78 @@ for (const of of LATER) {
     }, FILE_MS);
     heldOnShortRides((name) => rodeIn.get(name)!, (name) => figures(makeCore(name), name, LORD_BAR), of.level);
   });
+}
+
+/** The later lands' lords ridden whole by play: those LORD_RIDE_LANDS names, in the data's order. */
+const WHOLE = LATER.filter((of) => LANDS_NAMED.includes(EVERY_LAND) || LANDS_NAMED.includes(of.level));
+
+describe.runIf(LANDS_NAMED.length > 0)('LORD_RIDE_LANDS, the switch of the later lands\' whole rides', () => {
+  it('every name of it is `all` or the level of a later land\'s lord, as the data writes it', () => {
+    const known = [EVERY_LAND, ...LATER.map((of) => String(of.level))];
+    expect(LANDS_NAMED.filter((name) => !known.includes(name))).toEqual([]);
+  });
+});
+
+for (const of of WHOLE) {
+  /** The kind of bar told at this level's start (src/ui/hud-top.ts barMemoAtStart: the first fight's). */
+  const startBar = barKindAhead(core0.data.level(of.level).fights, null, []);
+  for (const name of WINDOWS) {
+    describe(`${of.level}, a later land's lord, ${name}: THE WHOLE RIDE BY PLAY`, () => {
+      let r: Rode;
+      beforeAll(() => {
+        r = ride(name, true, of);
+        const heads = `LORD RIDE ${of.level} ${name}, by play:`;
+        tell(heads, r);
+        console.log(`${heads} ${r.hands} presses on overlays; told at tick ${r.toldAt}, the fight before his off hand at tick ${r.offHandAt}; turns ${r.turns.map((t) => `${t.stage}/${t.phase}@${t.tick}`).join(' ')}; the fits of his ring as it stood ${[...r.fits].length}, from ${Math.min(...r.fits)} to ${Math.max(...r.fits)}, the zooms ${[...r.zooms].length}; faults ${r.faults.length === 0 ? 'none' : r.faults.join(' | ')}`);
+      }, WHOLE_RIDE_MS);
+
+      // PICK, resting on the lead's ruling pr291 (4) of Dec 13, 2026, 5:01 AM MT ("AS BUILT STANDS, a working
+      // pick, logged: the camera fits the ring as it stands"): the plan's card of the ring that comes in
+      // (game-plan/ENEMIES-lords.md, F3, l.406 to l.411) is silent on the camera, so through the fight every
+      // zoom is held between the fits of the ring as it stood, and to the one zoom of the lock only where the
+      // ring never changed. To undo: where the plan gives the camera its line for such a ring, hold `r.zooms`
+      // to that line in this clause and take this mark out.
+      it('clause (1), from the game: at the tick the lord\'s ring locks the rules hold the view the app\'s windowView gives under his block, and the zoom is the one the camera\'s own fit gives for it; through his fight every zoom lies between the fits of his ring as it stood, and is that one zoom where his ring never changed', () => {
+        const f = figures(makeCore(name), name, LORD_BAR);
+        expect(r.level).toBe(of.level);
+        expect(r.lockAt).toBeGreaterThan(0);
+        expect({ w: r.lockBase.w, h: r.lockBase.h, hudTop: r.lockBase.hudTop }).toEqual(f.base);
+        expect(r.lockZoom).toBe(f.zoom);
+        const fits = [...r.fits];
+        expect(fits).toContain(f.zoom);
+        expect([...r.zooms].filter((zoom) => zoom < Math.min(...fits) || zoom > Math.max(...fits))).toEqual([]);
+        if (fits.length === 1) expect([...r.zooms]).toEqual([f.zoom]);
+      });
+
+      it('clause (2), beyond and under the block: at every step where no part of the lord is in the HUD-clear rectangle his marker is laid, inside the HUD-safe rectangle', () => {
+        for (const t of [r.bands.beyond, r.bands.under]) expect({ drawn: t.drawn, safe: t.safe }).toEqual({ drawn: t.steps, safe: t.steps });
+      });
+
+      it('clause (2), clear view: at no step where every part of him is in the HUD-clear rectangle is a marker laid', () => {
+        expect(r.bands.clear.drawn).toBe(0);
+      });
+
+      it('clause (2), astride, as R118 has it: a marker at every such step where no part of him is inside the HUD-safe rectangle, and at none where a part is', () => {
+        expect({ drawn: r.astrideOutOfSafe.drawn, safe: r.astrideOutOfSafe.safe }).toEqual({ drawn: r.astrideOutOfSafe.steps, safe: r.astrideOutOfSafe.steps });
+        expect(r.astrideInSafe.drawn).toBe(0);
+      });
+
+      it('clause (2): through his fight the screen is the boss\'s bar, no step broke a held clause, and where his ring does not fit he was left out of clear view', () => {
+        const f = figures(makeCore(name), name, LORD_BAR);
+        if (!(f.fitsX && f.fitsY)) expect(r.bands.beyond.steps + r.bands.under.steps).toBeGreaterThan(0);
+        expect(r.offBar).toBe(0);
+        expect(r.faults).toEqual([]);
+      });
+
+      it('the strips, by play: the level begins under the strip of its first bar, and the lord\'s is told by the app after the fight before his is off hand and the camera\'s way back is over, before his warning', () => {
+        stripsHeld(r, name, startBar);
+      });
+
+      it('clause (3), by play: warning, fight, a break at each gate\'s health into the next phase, a dying at no health, then dead, each as long as its setting; the level is clear', () => {
+        stepsHeld(r);
+      });
+    });
+  }
 }
 
 /** The Text sizes after the first, as the settings write them (per cent). */
