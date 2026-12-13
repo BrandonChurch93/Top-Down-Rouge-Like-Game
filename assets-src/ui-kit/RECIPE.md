@@ -2,6 +2,20 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 198, THE CHEST'S RIBBON TEST (O1921) DRAWS BY THE KIT'S HELPER AND KEEPS THE DRAW'S FAULT: THE SECOND OF THE SIX FILES KIT 190 LEFT, AND THE FIRST WITH A ROW THAT MAY WAIT; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (my own row, left NOT DONE by KIT 190 and KIT 197; written Dec 13, 2026, MT)
+
+THE TURN is KIT 197's (below), word for word: the file's own `spawn` out, `const draw = drawBy(TOOL, ROOT)` for it, the body of its `beforeAll` the body of `kept(...)`, `beforeAll(drawn.before, DRAWS_MS);` its one `beforeAll`, `drawn.said();` the first line of each plain row. No expect is taken away or turned and no row's name moves.
+
+THIS FILE: `tests/world/kit/ui_kit.lot_O1921.test.ts`, five rows. It is off `WAITING` (four names left: `ui_kit.lot_O1615`, `lot_O1794`, `page_strips`, `stills_alone` `.test.ts`) and holds the second row of `TURNED` in `tests/world/kit/ui_kit.draw_said.test.ts`, with `waits: 1`. No new clause.
+
+THE ROW THAT MAY WAIT, A PICK (mine, a WORKING pick, passed as such by floor reader 2). The row that holds the rule opens `(browser ? (OPEN ? it.fails : it) : it.skip)`; `OPEN` is false since KIT 157. Its two first lines are `if (!OPEN) drawn.said();` and `if (drawn.fell()) return;`: plain, it throws the kept fault as every other row; set open one day, it returns at once where the draw fell, and the runner reads that red ("Expect test to fail"): an expected fail that threw the kept fault would read as held. It is the shape of the lay test's row that holds a rule (`tests/world/kit/ui_kit.lay.test.ts` l.397 to l.398, KIT 190). The mark stands in the comment over `const drawn` of the file. TO UNDO IT: `drawn.said();` alone as that row's first line and `waits: 0` in the file's row of `TURNED`; then the row may never be set open again without this shape.
+
+WHAT THE HOLDING TEST DOES NOT HOLD: the line `if (!OPEN) drawn.said();` itself. Its clause counts the rows that ask plainly, the rows that may wait, and their sum, as its clause of the lay test does since KIT 190. A row that may wait and lacks that line would pass the clause, and while such a row is plain it would return at once where the draw fell and read GREEN (READ in the text, not ridden). On this file the line stands and is shown by a ride, both ways (the record of this rev). NOT DONE, my pick: the clause takes that line with the next file whose rows may wait (`ui_kit.lot_O1794.test.ts`), for the lay test too.
+
+MEASURED ON THE FILE ITSELF (controls, not kept in the tree): with the fixture `tests/world/kit/fixtures/draw_said/ends_at_once.mjs` in the tool's place, the file's five rows are red in the json report and each holds the tool's code and its own last line; with `OPEN` set true as well, four rows hold them and the open row is red by the runner's own word.
+
+NOT MOVED: the helper, the fixture, the holding test's clauses, the stills tool, every picture, the pack, the register. The rides and the controls: the record of this rev in `work/reports/kit_builder.md`.
+
 ## KIT 197, THE BOSS'S NAME TEST (O1922) DRAWS BY THE KIT'S HELPER AND KEEPS THE DRAW'S FAULT: THE FIRST OF THE SIX FILES KIT 190 LEFT; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (my own row, left NOT DONE by KIT 190; written Dec 13, 2026, MT)
 
 WHAT WAS LEFT. KIT 190 (below) made `tests/world/kit/drawn.mjs` and turned `tests/world/kit/ui_kit.lay.test.ts` to it; six files of `tests/world/kit` still started the stills tool by their own hand, held as a named list (`WAITING`) in `tests/world/kit/ui_kit.draw_said.test.ts`. Where the draw of such a file ends at once its fault stands on the describe: its rows read as not run and the runner's json report holds no word of why.
