@@ -106,7 +106,7 @@ function letters(): Map<string, number> {
   return out;
 }
 
-describe('the soft dark plate of the heading of Level up, a working picture (KIT 194, O3522)', () => {
+describe('the soft dark plate of the heading of Level up, a working picture (KIT 194, O3522)', { timeout: READS_MS }, () => {
   it('the record is the folder: the cut is the file it says, every picture of the folder is that cut, and it is not approved', () => {
     const record = cuts();
     expect(record.status).toBe('not approved');
@@ -118,7 +118,7 @@ describe('the soft dark plate of the heading of Level up, a working picture (KIT
     const p = picture(c);
     expect([p.width, p.height], `${c.file}: its size`).toEqual(c.size);
     expect(readdirSync(join(ROOT, FOLDER)).filter((f) => f.endsWith('.png')), 'the pictures of the folder').toEqual([c.file]);
-  }, READS_MS);
+  });
 
   it('is one flat ink, the dark under the heading\'s own letters, on every px', () => {
     const styles = JSON.parse(text(STYLES)) as { styles: Record<string, { treatment: string }>; treatments: Record<string, { base: string }> };
@@ -133,7 +133,7 @@ describe('the soft dark plate of the heading of Level up, a working picture (KIT
       if (p.data[at] !== ink[0] || p.data[at + 1] !== ink[1] || p.data[at + 2] !== ink[2]) other.push(`px ${at / 4}: ${p.data[at]},${p.data[at + 1]},${p.data[at + 2]}`);
     }
     expect(other.slice(0, 5), 'the px of another colour').toEqual([]);
-  }, READS_MS);
+  });
 
   it('falls to nothing on its four sides, and says no bleed', () => {
     const c = cut();
@@ -143,7 +143,7 @@ describe('the soft dark plate of the heading of Level up, a working picture (KIT
     for (let y = 0; y < p.height; y++) { edges.left = Math.max(edges.left, alpha(p, 0, y)); edges.right = Math.max(edges.right, alpha(p, p.width - 1, y)); }
     expect(edges, 'the strongest px on each outermost line').toEqual({ left: 0, top: 0, right: 0, bottom: 0 });
     expect(c.bleed, 'the bleed the record says').toBeNull();
-  }, READS_MS);
+  });
 
   it('is soft: never fainter toward the middle, and no step larger than the steepest of an eased fall', () => {
     const c = cut();
@@ -168,7 +168,7 @@ describe('the soft dark plate of the heading of Level up, a working picture (KIT
     // and it does fall: the fall is inside the picture, across inside a cap and down inside half the height
     expect(c.fall.across_px).toBeLessThan(c.caps[0]);
     expect(c.fall.down_px).toBeLessThan(p.height / 2);
-  }, READS_MS);
+  });
 
   it('is as strong in its middle as the shade behind the hint, read off the plan\'s line', () => {
     const said = /soft dark shade behind it \(about (\d+) percent black, feathered\)/.exec(text(MARGIN));
@@ -182,7 +182,7 @@ describe('the soft dark plate of the heading of Level up, a working picture (KIT
     let most = 0;
     for (let at = 3; at < p.data.length; at += 4) most = Math.max(most, p.data[at]!);
     expect(most, 'the strongest px of the picture').toBe(c.alpha_most);
-  }, READS_MS);
+  });
 
   it('is a plate of three slices: two equal caps, a run of equal columns between them, the same from both ends', () => {
     const c = cut();
@@ -205,7 +205,7 @@ describe('the soft dark plate of the heading of Level up, a working picture (KIT
       }
     }
     expect(turned.slice(0, 5), 'where the picture is not the same from both ends').toEqual([]);
-  }, READS_MS);
+  });
 
   it('is at least as high as the letters are large in every window the game is shown or recorded in, and the record says the largest', () => {
     const px = letters();
@@ -218,7 +218,7 @@ describe('the soft dark plate of the heading of Level up, a working picture (KIT
     const record = cuts();
     expect(record.largest.window).toBe(window);
     expect(record.largest.px).toBeCloseTo(most, 2);
-  }, READS_MS);
+  });
 
   it('is bound nowhere yet: no row of binds.json and no part of the pack\'s register names it', () => {
     const c = cut();
@@ -228,5 +228,5 @@ describe('the soft dark plate of the heading of Level up, a working picture (KIT
     const register = JSON.parse(text('public/assets/ui/kit/register.json')) as { parts: Record<string, { file?: string }> };
     expect(Object.keys(register.parts), 'the parts of the pack\'s register').not.toContain(NAME);
     expect(Object.values(register.parts).map((r) => r.file), 'the files of the pack\'s register').not.toContain(`kit/${c.file.replace(/\.png$/, '.webp')}`);
-  }, READS_MS);
+  });
 });
