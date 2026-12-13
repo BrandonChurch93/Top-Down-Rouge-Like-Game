@@ -476,6 +476,9 @@ describe('the ice over a frozen body: the crystals (BUILD-31, 8 (d); game-plan/G
     expect(over.filter((p) => p.tint === ice.rgb)).toHaveLength(1);
     const hit = over[over.length - 2]!;
     expect([hit.frame.includes('/flash-'), hit.tint]).toEqual([true, PULSE]);
+    // THE BODY'S SHAPES ARE THE RIM'S LINES, THE HIT AND THE VEIL, AND NOT ONE MORE: the rim is found above by its two colours, so a shape of
+    // any other colour laid among its lines was counted by no clause; here every shape laid over the crystal's see-through parts is counted
+    expect(over.filter((p) => p.frame.includes('/flash-'))).toHaveLength(gold.length + dark.length + 2);
     // the rim lies outside the veil: no line of it at the body's own place
     expect([...gold, ...dark].some((p) => p.x === 3 && p.y === 4)).toBe(false);
     expect(icedBox()).toEqual({ id: 0, cx: 3, cy: 4 - every('')!.hL / 2, w: every('')!.wL, h: every('')!.hL, alpha: 1 });
