@@ -101,6 +101,110 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3464, THE REST CLINK OF THE GIANT GLACIAL RAM IS SAID UNDER A WORD OF ITS OWN, restClink: THREE COMMITS OVER THE DATA BUILDER'S HEAD 8093b659, A MOVER, FOUR REDS OF THE BASE CARRIED (the lead's br226 to br230, Dec 13, 2026)
+
+WHAT IT HOLDS, a line a thing. The head is cut over the data builder's head
+8093b6594f8bfd67eb15e1a1d8c1fbd171b844c9 (the row's red file, the data's line and the test of that line by
+its key stand in it), not over a laying in of main (br226 (1)).
+- 1de78c63ee5c804c9390c23d49c661225748a317, THE FAILING TEST of the second path:
+  `tests/sim/boss/giant-trot-clank.test.ts`, four places (the lead's yes by path of br227 (1) in the boss
+  builder's stead). The case of a rest in which the body stands keeps its ride and every expect before its
+  last; its last expect looks for none of the cue's own word in that rest.
+- 8825086b413d89b3a3787289d6209593055ba06b, THE CURE: `src/sim/boss/index.ts`, three places inside
+  `sayTrot` and its comment. THE GROUND OF THE PATH: the lead's br226 (3), "the smallest cure, in sayTrot,
+  and no path more than it needs", and his idle159, by which floor reader 9's yes stood in the owner's place
+  (the boss builder's seat rests). The clink of a standing rest goes out by `sayMoment` under the word
+  `restClink`; a step of the rest keeps the cue's own word. No amount is typed.
+- this commit, THE RECORD alone: its code tree is the tree of 8825086b, the one measured below.
+
+THE MAKER (br226 (3), pb144 (3)): `src/sound/pairing-ahead.json` was made anew ONCE on the tree of 8825086b,
+on my seat on K1's line, by the data builder's command letter for letter (the pairing test under its write
+word and no other write word), 2:50:09 to 2:50:16 PM: exit 0, 9 passed of 9, the file byte for byte the one
+that stood (4 lines, the same sum before and after), the status 0 lines after. So NOTHING OF THE MAKER
+ENTERS THE HEAD and no commit holds it; the data builder read the print as he looked for it.
+
+WHERE THE WORD COMES FROM. `restClink` is the word the row's red file
+`tests/sim/boss/giant-rest-clink-own-key.test.ts` and the data's line `enemy_la5_giant_glacial_ram|restClink`
+of `src/data/sound-triggers.json` hold; it is taken from them and from no mail (br226 (3), pb136 (7)). The
+lead's cm261 (5) I read in two places only: in the comment at the head of the red file (its l.11 and l.12)
+and in the keeper's text of row O3464 (handed whole at 1:51 PM MT); I hold no mail of that name.
+
+PICK (the cue's "softer", `game-plan/sound/cues.tsv`, B247; the plan names no word for the clink): the event
+holds no loudness; the clink is told by its word and a step of the rest keeps the cue's own. To undo: say the
+cue's word for the clink as for a step and take the data's line of the word out. THE COUNT OF PICKS of
+`src/sim/boss/index.ts` is the same before and after the cure by both ways of counting: 109 lines by my
+pattern (a comment line that opens with the word: `^ \* PICK|// PICK`), 127 lines that hold the word at all.
+Floor reader 9 counted 127 and 113 by his own patterns; mine is the 109.
+
+MEASURED, Dec 13, 2026, Mountain Time, each file alone, niced, nothing beside it on the seat.
+- ON THE BASE 8093b659: the red file 2 failed, 2 passed of 4, at its l.156 and l.161 (1:58:35 to 1:58:53
+  PM); `giant-trot-clank.test.ts` 5 of 5 (1:58:59 to 1:59:11 PM); `giant-trot-clank-real.test.ts` 1 of 1
+  (2:00:40 to 2:00:53 PM); `tsc --noEmit` exit 0 (1:56:56 to 1:57:16 PM).
+- ON THE RED COMMIT 1de78c63: `giant-trot-clank.test.ts` 1 failed, 4 passed of 5, at its l.212, as looked
+  for (2:02:03 to 2:02:13 PM); `tsc --noEmit` exit 0 (2:02:50 to 2:03:14 PM).
+- ON THE CURE 8825086b: the red file 4 of 4 (2:08:56 to 2:09:05 PM); `giant-trot-clank.test.ts` 5 of 5
+  (2:09:09 to 2:09:18 PM); `giant-trot-clank-real.test.ts` 1 of 1 (2:09:23 to 2:09:33 PM); `tsc --noEmit`
+  exit 0 (2:09:39 to 2:10:03 PM).
+- THE WHOLE OF `tests/sim/boss` ON THE CURE, in ten parts, one part a call, one try each, none ended by its
+  limit or by the watcher (2:10:08 to 2:37:31 PM), summed by count: 488 files, 481 passed, 2 failed, 5
+  skipped; 8,137 tests, 7,969 passed, 4 failed, 157 skipped, 7 todo. `tests/sim/boss/beats.test.ts` by
+  itself: 38 tests, all passed.
+- ON THE CLOSED HEAD 8825086b, after the maker: `tests/sound/pairing.test.ts` with no write word 9 of 9
+  (2:58:47 to 2:58:52 PM); `tests/sound/links.test.ts` 10 of 10 (2:58:59 to 2:59:05 PM);
+  `tests/data/one-line-by-a-key.test.ts` 3 of 3 (2:59:14 to 2:59:17 PM); `tests/sound/owed.test.ts` 1
+  failed, 132 passed of 133 (2:54:06 to 2:55:10 PM), `tests/sound/owed.json` the same sum before and after:
+  NOT RAISED, not moved. The status read 0 lines after each.
+
+THE TWO TOLD LINES of `giant-trot-clank-real.test.ts`, the base (2:00:40 PM) and the cure (2:09:23 PM), are
+the same: "B247 on the real loop: 5400 ticks of enemy_la5_giant_glacial_ram in 90 s, 15 walks, 191 steps, 0
+clinks". THE 0 CLINKS: in the data's first fight on the real loop no rest clink is said in that time, before
+the cure and after it. That is the case of br227 (2)(a): the real-loop file is NOT TOUCHED, and the fault is
+the keeper's row O3754 (the boss builder's find of 11:31 AM; my measure goes on it, no second row). So the
+word of its own is held by the red file on the steps of the role, and NOT YET SHOWN on the real loop.
+
+REDS THE HEAD CARRIES WITHOUT A CURE (lb246 (8)), FOUR, by file and count. The lead's word, br228 of 2:42
+PM: "the head carries the two files by file and count in its subject and in its record, beside food-in-play,
+by lb246 (8)" and "They are not cured by you and no path enters the head for them." And br230 of 2:57 PM, on
+the fourth: "the head carries it by file and count in its subject and its record, as lb246 (8) has it".
+- `tests/sound/owed.test.ts`, 1 failed of 133: the case "no line outside the owed list is silent: no sender
+  was dropped", at its l.344, a list of FIVE lines, all of LA7 and none of the Ram: B315, B430, B292, B293,
+  B323. br226 (3) looked for it green; the lead's br230 names that his slip. MEASURED the same count and the
+  same five lines on the base text of the cure's one path (2:57:29 to 2:58:31 PM) and on the closed head: of
+  the base (the data builder's two subjects under this head name it, "the base's five"). It rides alone
+  where this line meets main; 133 of 133 is looked for there (br230 (3)), NOT MEASURED. The owed list is not
+  raised and not touched: it is written by the sound's own tool only.
+- `tests/sim/boss/entry-prop-sounds-of-three.test.ts`, 3 failed of 5: the three cases (C) on the real loop,
+  B020 (LA1), B108 (LA2), B363 (LA8), at its l.243. MEASURED the same on the base text of the cure's one
+  path (2:37:52 to 2:38:03 PM) and on the cure (part 01): of the base.
+- `tests/sim/boss/gargoyle-hound-chain-at-entry-key.test.ts`, 1 failed of 3: the case (C) the chain, at its
+  l.243. MEASURED the same on the base text (2:38:08 to 2:38:15 PM) and on the cure (part 01): of the base.
+  One row of the keeper for the two (br228 (4)).
+- `tests/data/food-in-play.test.ts`, 1 failed of 3, at its l.156: MEASURED alone on the cure (2:40:50 to
+  2:41:58 PM); STATED by the lead (br226) as of the base and cured on the head of row O3766; not measured on
+  the base by me.
+
+A MOVER (br226: of a round after the tenth): the cue's word is no longer said for a clink of a standing
+rest. Whether a stored ride moves is UNKNOWN: no stored ride was run by me.
+
+NOT RUN, WITH THE REASON: `tests/sim/boss/entry-key-moments.test.ts` and `tests/sound/pairing-anew.test.ts`,
+two of the five rides br226 (3) named: they are files of main and this head does not hold them (the base
+was cut before them). The lead's br229 (1) of 2:54 PM: "neither is ridden on this head; both are named NOT
+RUN, with the reason, in the record and in the mail that brings the head; they ride where this line meets
+main, in the landing builders round; you lay no file and fetch nothing." My first pick, that the second was
+the maker's ride, was a guess and wrong; I took it back.
+
+NOT RUN besides: the whole `npm test`; the build; `node tools/skips.mjs --check`; any test outside
+`tests/sim/boss` but those named above; any stored ride.
+
+THE JOIN: this base holds an old state of this record; the section stands at the top of the sections of
+rounds, where the join will meet the newer record of my line.
+
+ONE SHEET OF WHAT A PLAYER SEES. Nothing new on the screen. When the Giant Glacial Ram stands through a
+rest, the soft clink of its cuffs is now told to the sound under its own name, so the sound can give it the
+softer voice the cue asks for instead of a step's; a step of the rest sounds as before. On the real loop of
+the first fight the clink is not heard yet at all (row O3754), before this head and after it.
+
+
 ## J2: O3041, SWEEP 8, THE LINES BOTH BOSSES RUN: 39 CHANGES, 38 CAUGHT, 1 STOOD, HELD NOW BY A TEST: THE WALL SHUTS A SOLID'S SIDE ON THE LEVEL LINE TOO (the lead's br192, br196 and br199, Dec 11, 2026; written 1:05 PM MT, Dec 11, clock read)
 
 THE ROW OF THE HEAD BEFORE: the cure of the tests' reader of a box of no length (8999b048, below) is the
