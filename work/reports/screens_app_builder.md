@@ -1,3 +1,62 @@
+## Dec 12, 2026, 7:51 PM MT. THE JOINED HEAD: both page roads in one tree, and a press after a page first turns the list to the focus on every screen (the lead's sa130 (2), sa131, sa132, sa133)
+
+Branch agent/screens-page-join. It is the join of my ring head 25a5abc89652966a21ff371eba5499ca6a8a4528
+(agent/screens-ring-unseen) with the tools seat's b724df602be718b5e97f243365234f0b5ee3a336
+(agent/reader-o3110-codex-page-keys), then two commits of mine. It takes the place of 3252a41c, 25a5abc8 and
+b724df60 in the round after the ninth. Whether b724df60 stands over 02dfdff035c829feb1a1b9021385ca3a125d15e6 is
+UNKNOWN to me: that commit is not in my store.
+src/data/MANIFEST.json and the stored rides: NOT MOVED by my commits and NOT MOVED against b724df60 (READ: the
+diff of b724df60 to this head names 62 paths, none under src/data, replays or judged). Against my own 25a5abc8
+the merge brings the other side's 612 paths, src/data/MANIFEST.json and 7 paths of replays among them: they are
+that side's, as it holds them.
+
+WHAT A PLAYER SEES. In the Settings, with the keyboard, the player stands on a row far down a group (Show mount
+health bar, say) and pages the list back with the page key until that row is out of sight. Before, the next
+press acted on the row he could not see: an arrow moved the focus on from it, and Confirm changed its value
+unseen (Show mount health bar went from on to off; on the phones Touch stick mode from floating to fixed). Now
+the first arrow or Confirm after a page only turns the list back so the row in focus is in sight, and changes
+nothing; the press after that acts as always. On the Codex this was so already (the reader's road); now it is
+so on every screen a key pages.
+
+THE COMMITS:
+- de5a1db3: THE JOIN (two parents, 25a5abc8 and b724df60). One knot, src/app/game.ts, untied by me: the imports
+  a union; inside `intent` the reader's `shownFirst` block, `pressedOn`, his `pageStep` and `pageBy`, then
+  `takeIntent`, then my `pagedAt`. Both roads kept in that order; every test of both heads as written.
+- ef838dbb: THE RED ON THE BUILT PAGE, alone: tests/app/press-after-page-page-check.mjs (new, 179 lines).
+- 9a06aaf3: THE CURE, one line of src/app/game.ts: where my road pages a list the screen is marked as paged, as
+  `pageBy` marks it; the next arrow or Confirm is then asked of `shownFirst`.
+
+MEASURED on my seat (logs in scratch /tmp/t60/tips/join/ and /tmp/t60/tips/wp8/):
+- The join de5a1db3: type check 0; 22 files of both heads in one call, 272 passed of 272.
+- THE RED, on the page built from de5a1db3 (6:16 to 6:20 PM): the new check 13 FAIL, 45 PASS, exit 1: an arrow
+  after the page moves the focus to another row (7); Confirm after the page changes a value unseen (6).
+- THE CURE 9a06aaf3 (6:21 to 6:33 PM): type check 0; build 0; the new check 58 PASS, 0 FAIL; the ring out of
+  sight 29 PASS; the Pause by keys 28 PASS; the 22 files again, 272 passed of 272.
+- THE WHOLE PAGE CHECK on the page built from the bytes of 9a06aaf3 (6:36 to 7:45 PM): hostcheck PASS; the hand's three checks PASS (14, 12 and 24 lines); the page check 921 PASS, 1 FAIL, 43 stalls said. THE ONE
+  FAIL is a line of its part `face`, a live ride by the clock (wide: with Mouse control on Face a held key
+  steered him nowhere, steer read 0,0). That part ridden again alone on the same page (7:48 to 7:50 PM, on the
+  prober's line): 102 PASS, 0 FAIL, that line among them (steer -1000); it passed too in my whole run on
+  7c4fdcd5 (4:44 to 5:50 PM). READ: no line of this head turns the keys' steer on a ride. Held as a ride of the
+  clock that fell badly; its cause is UNKNOWN and it is 1 red of 3 rides of that line today;
+  then turn-focus 120 PASS, main-lock-tip-hover 5, plinth-turn 112, wheel-rest 5, pause-keys 28, ring-unseen 29,
+  press-after-page 58: 0 FAIL in each.
+
+PICKS:
+- The mark is set after a page alone. After a wheel or a finger that leaves the focus out of sight the next
+  press is NOT held by it: the reader's pick on his road (LR363), kept the same on mine. To undo the cure: the
+  mark out of the one line.
+- In the knot my const is named `places` (the reader's block holds the older name).
+
+NOT HELD, NOT RUN, said plainly:
+- The whole npm test: NOT RUN (the lead's rule for every owner).
+- No test under Node holds the wiring of the one line; the page check holds it.
+- The check rides the Settings by the keyboard. A controller's page (LT, RT, the right stick) on my road and
+  the other screens my road pages are NOT ridden by it; the line is one for all of them.
+- ONE ROAD FOR BOTH (one page length, the list that holds the focus) is a piece after the round, not here.
+- The first slip of this piece, for the record: the red commit and the cure's script were begun on a plan I had
+  named to the prober and not on his line. The lead ruled the measures stand after the prober's reading (pr195).
+
+
 ## Dec 12, 2026, 5:52 PM MT. No ring of the focus round a control its list hides (the capture builder's finding of 4:25 PM)
 
 Branch agent/screens-ring-unseen, over 3252a41cd0873faaab163b1afc648bf2cf72f72e (agent/screens-strip), which is over
