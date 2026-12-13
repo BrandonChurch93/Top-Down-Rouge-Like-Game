@@ -1161,7 +1161,15 @@ export function viewsSet(unit, cfg, found, folder) {
     // `end`, `endMoment`, `limit` and `afterEnd` are of the ride that was: each is written anew below where this
     // ride gives it. `scroll` is the config's own word of the view and is kept as it stands.
     const { waitsOn: _gone, end: _was, endMoment: _stood, limit: _less, afterEnd: _calls, ...kept } = view;
-    if (isScreenRule(f.rule)) out[name] = { ...kept, window: f.window, screen: f.screen, ...(f.moment === null ? {} : { moment: f.moment }) };
+    if (isScreenRule(f.rule)) {
+      // PICK (the keeper's row O3729 of Dec 13, 2026; no line of the plan says what a view holds of a screen that
+      // names no moment): the moment is of the screen that was found, as `end` and its fellows are of the ride
+      // that was, so an earlier setting's goes where this screen names none (src/contracts/game.ts, ScreenNow:
+      // `moment: string | null`), and the view then holds no moment: the check of the screens says so
+      // (screenViews, "the config holds no moment for it") and no still is taken at a moment the page was not at.
+      const { moment: _named, ...rest } = kept;
+      out[name] = { ...rest, window: f.window, screen: f.screen, ...(f.moment === null ? {} : { moment: f.moment }) };
+    }
     else if (isRouteRule(f.rule)) {
       // The ride of the level is of this set alone: an earlier one goes where this set finds none.
       const { ride: _rode, ...rest } = kept;
