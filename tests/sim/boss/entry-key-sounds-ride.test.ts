@@ -77,6 +77,10 @@ const ONE = 1;
  * the map's own words. Each is asked today at another moment than its key, or not in the entry at all
  * (MEASURED by this file, Dec 12, 2026; the record names the tick of each).
  *
+ * OUT OF IT since the head of the row O3543 (Dec 13, 2026; the data's three lines, then the roles' senders):
+ * the Quarrelmaster's click, the Hart's shrine straps (the stronger form's alone) and the Arbiter's halo
+ * click; they are plain tests of (B).
+ *
  * OUT OF IT since the head of the row O3532 (Dec 13, 2026; the data's lines of the cues with their keys, then
  * the roles' senders): the Warchief's stamp, the Fox's coins and hoof skid, the Mortarman's thump, the
  * Marshal's shaft slam and the Bearer's censer swing; they are plain tests of (B). The Chariot's rail clank
@@ -85,14 +89,11 @@ const ONE = 1;
  * the sound's to take away.
  */
 const OWED: readonly string[] = [
-  'Brigand Quarrelmaster: quarrel_click',
-  'Reliquary Hart: shrine straps',
   'Marsh-Gas Ferryman: jar tick',
   'Drowned Bell-Captain: boot suction',
   'Ember Wyrm: clinking collar chains',
   'Hollow Herald: herald_stilt_step',
   'Treasury Chariot: rail_clank',
-  'Arbiter of Rays: arbiter_halo_click',
   'Seraph of the Long Watch: seraph_wingbeat_turn',
 ];
 
