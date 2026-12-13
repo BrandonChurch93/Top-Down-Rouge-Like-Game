@@ -556,6 +556,16 @@ describe('the choice a player opened is kept: through a turn of the window with 
     core.step();
     expect(core.screen().id, `${where}: the hand's screen stands again`).toBe(screen);
   }
+  /**
+   * O3188 (game-plan/GAME-PLAN-exact-rules.md l.123, H3: "with fresh input guard"): a hand that stood open under a
+   * Pause is guarded anew where the Pause closes, so a finger's rest is taken again only once the gate has come to
+   * the hand's `inputFrom` (tests/app/helpers.ts `toHand` walks an opening's guard the same way). Nothing is pressed
+   * on the way.
+   */
+  function pastGuard(core: Core): void {
+    const overlay = core.state()!.run.overlay!;
+    while (core.state()!.run.gateTick < overlay.inputFrom) core.step();
+  }
   /** The picture's items and controls, as words. */
   const picture = (core: Core): { items: string; controls: string } => { const p = composed(core); return { items: JSON.stringify(p.items), controls: JSON.stringify(p.controls) }; };
   /** True where the file of the hand on the screen is one open. */
@@ -614,6 +624,7 @@ describe('the choice a player opened is kept: through a turn of the window with 
       const back = wrongOpen(core, shape.scale, place);
       for (const wrong of back) found.push(`${where} and back: ${wrong}`);
       if (back.length > 0) continue;
+      pastGuard(core);
       const sent = tap(core, cardControls(core)[place]!, where);
       if (!picked(sent, place)) found.push(`${where} and back: one tap on the open choice sent ${JSON.stringify(sent)}`);
     }
@@ -661,6 +672,7 @@ describe('the choice a player opened is kept: through a turn of the window with 
       const wrong = wrongOpen(core, shape.scale, place);
       for (const line of wrong) found.push(`${where}, after Pause and Resume: ${line}`);
       if (wrong.length > 0) continue;
+      pastGuard(core);
       const sent = tap(core, cardControls(core)[place]!, where);
       if (!picked(sent, place)) found.push(`${where}, after Pause and Resume: one tap on the open choice sent ${JSON.stringify(sent)}`);
     }
