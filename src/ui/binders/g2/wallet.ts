@@ -63,10 +63,10 @@ const isDim = (el: LayoutElement): boolean => el.dim !== undefined && el.dim !==
 /** A list that travels up and down: it can be shorter and lose nothing (src/ui/save-banner.ts, `givesRoom`). */
 const givesRoom = (el: LayoutElement): boolean => el.clip === 'y';
 
-/** What of a view begins at a line or under it: no ground, no wallet, nothing of a prompt over the view. */
-function under(list: LayoutElement[], line: number): LayoutElement[] {
+/** What of a view begins at a line or under it: no wallet, nothing of a prompt over the view; its pieces, or the ground among them (the pieces marked `bleed`). */
+function under(list: LayoutElement[], line: number, ground = false): LayoutElement[] {
   const dim = list.findIndex(isDim);
-  return (dim < 0 ? list : list.slice(0, dim)).filter((el) => el.box !== undefined && el.bleed !== true && !isWallet(el) && el.box[Y]! >= line - HAIR);
+  return (dim < 0 ? list : list.slice(0, dim)).filter((el) => el.box !== undefined && (el.bleed === true) === ground && !isWallet(el) && el.box[Y]! >= line - HAIR);
 }
 /** The space a view keeps between its header's foot and what stands under it. */
 function gapUnder(list: LayoutElement[], line: number): number {
@@ -146,6 +146,12 @@ function layTitle({ plate, title, rule, ruled, from }: Header, to: number): void
  * lower (the dock) stays. Nothing of a prompt over the view moves. Returns where the pill's line begins, or
  * null with nothing moved: no list stands under the header, one has not the height to give, or a piece would
  * end lower than the view did or meet one it did not meet.
+ * THE GROUND GOES WITH THE VIEW (a piece marked `bleed` that begins under the header: the stall's backdrop of the
+ * Stable, the turned preview's of the Loadout, the Outfitter and the Store; SEEN Dec 12, 2026 on the stills of
+ * the Stable at Text 125 and 150, where the stall moved down and its backdrop stayed, a band behind the pill
+ * and over it): it moves by the same sum, as the banner's sum moves it, and ends no lower than the piece it
+ * stood in. PICK: a ground refuses nothing (it is ground: the pieces of the view say whether the line can be
+ * given, as before, so no pill that took its line loses it). Undo: `under(list, line, true)` below.
  * TWO PICKS NOT AS THE BANNER'S SUM (O3360):
  *   the banner's list keeps its TALLEST row whole and the banner stays away where it cannot; the pill has no
  *   other place than on the title, so its list keeps its SMALLEST row whole: on the upright phone at the
@@ -182,6 +188,16 @@ function giveLine(list: LayoutElement[], line: number, tall: number): number | n
     const now = moved.get(el)!;
     if (!docked(el) && footOf(now) > lowest + HAIR) return null;
     for (const other of body.slice(0, i)) if (!meets(el.box!, other.box!) && meets(now, moved.get(other)!)) return null;
+  }
+  // The ground: by the same sum; where it stood in a piece of the view it ends no lower than that piece now does.
+  for (const el of under(list, line, true)) {
+    const [x, y, w, h] = el.box as [number, number, number, number];
+    if (docked(el)) continue;
+    const holder = body.find((piece) => holds(piece.box!, el.box!));
+    const most = holder === undefined ? Infinity : footOf(moved.get(holder)!) - (y + step);
+    const high = Math.min(shorter(el) ? h - step : h, most);
+    if (high <= 0) continue;
+    moved.set(el, [x, y + step, w, high]);
   }
   for (const [el, box] of moved) el.box = box;
   return line + gap;
