@@ -4770,9 +4770,11 @@ function showFight(state: State, ctx: Ctx, fight: BossFight): void {
     const bag = fight.own[role.key] as unknown as LoopOwn;
     // The role's own word for what its body does where it says one (role.ts, LoopOwn.pose: "absent: the phase
     // is the pose"; the giants' painter's ask by the roles' builder, Dec 5, 2026, 11:50 AM MT), else its phase.
-    // The act below stays the phase's: its state, its first tick and its end.
+    // The act below stays the phase's: its state and its first tick. Its end is the pose's where the role
+    // says one (role.ts, LoopOwn.poseUntil; the row O3560, by the boss builder's yes by path of Dec 13, 2026,
+    // 2:17 AM MT, laid by the roles' builder), else the phase's.
     fight.pose = bag.pose ?? bag.phase;
-    body.act = { state: actState(bag.phase), since: bag.from, until: bag.until, card: bag.card ?? '', dir: unitOf(bag.aim) };
+    body.act = { state: actState(bag.phase), since: bag.from, until: bag.pose !== undefined && bag.poseUntil !== undefined ? bag.poseUntil : bag.until, card: bag.card ?? '', dir: unitOf(bag.aim) };
     return;
   }
   if (!role) keepMarks(state, fight, own);

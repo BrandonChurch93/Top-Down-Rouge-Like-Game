@@ -25,6 +25,14 @@
 // before. His health and the Bombardier's are filled on every tick, so that the fight is ridden until the
 // stands asked were seen. No number of the game is typed: every one is read by its name from the data; the count of
 // stands asked is the test's own.
+//
+// SINCE THE ROW O3560 (kit/REQUESTS.md R163): where the standing rider is lost at a LATER throw of a Keg Lob,
+// the Badger hunts for him until the keg drops, and through that hunt the bag's pose is `lost` (the land's
+// word, bombardier-la1.ts) and the fight's pose with it; the phase is the pose on every tick outside the
+// stun of its own blast AND outside the hunt. The body's act ends, on every tick, on the bag's own end of
+// its pose where it says one (role.ts, LoopOwn.poseUntil) and on the phase's end else: the frame's line of
+// showFight, asked here of the real loop. Whether the ride meets a hunt is the ride's, and is printed; the
+// hunt itself is held tick by tick in tests/sim/boss/bombardier-la1-lost-pose.test.ts.
 import { describe, expect, it, vi } from 'vitest';
 // THE TIME LIMITS of this file, in milliseconds, named numbers of its own (the lead's rule 1 of Dec 4, 2026,
 // 1:22 AM MT: at least 240,000 for a test that rides the real loop; none stands on vitest's own 5,000).
@@ -35,6 +43,7 @@ import { STEER_GRID, buildData, buildModules, createSim, firstRideStart } from '
 import type { State } from '../../../src/sim/index';
 import { bossOwn } from '../../../src/sim/boss/index';
 import { BOMBARDIER_KEY, bombardierOwn } from '../../../src/sim/boss/bombardier';
+import { holdStillKept } from '../../../src/sim/boss/bombardier-la1';
 import { fightOf } from './role-helpers';
 import { EveryTickRider } from '../integration/bed';
 import type { BedRider } from '../integration/bed';
@@ -42,6 +51,8 @@ import type { BedRider } from '../integration/bed';
 const data = buildData();
 /** The word of the stand of its own blast (bombardier.ts, selfBlast): a word, no number of the game. */
 const BLASTED = 'blasted';
+/** The word of the hunt of Hold Still (bombardier-la1.ts, LOST): a word, no number of the game. */
+const LOST = 'lost';
 /** The measure's own choices, no numbers of the game: the stands asked of the ride, and its seed. */
 const ASKED = 3;
 const SEED = 20261211;
@@ -77,7 +88,7 @@ class AtIt implements BedRider {
 }
 
 describe('the word of the Bombardier\'s own blast on the real loop (O1558; ENEMIES-bosses.md l.362)', () => {
-  it(`a ride of the real loop, the first plain Bombardier of the data, a rider who rides round it against its body until ${ASKED} stuns of its own blast were seen and then stands still there until its land's signature stood once: the fight's pose is the stun's own word on every tick of such a stun and the role's phase on every other, the stand of its land's signature among them`, () => {
+  it(`a ride of the real loop, the first plain Bombardier of the data, a rider who rides round it against its body until ${ASKED} stuns of its own blast were seen and then stands still there until its land's signature stood once: the fight's pose is the stun's own word on every tick of such a stun, the land's word of its hunt on every tick of a hunt (O3560), and the role's phase on every other, the stand of its land's signature among them; the body's act ends with the pose where the bag says its end`, () => {
     const level = fightOf('Bombardier', false);
     const row = data.level(level.level);
     const sim = createSim({ ...firstRideStart(data), level: level.level, firstRun: false }, SEED, 'computer', buildModules());
@@ -87,7 +98,7 @@ describe('the word of the Bombardier\'s own blast on the real loop (O1558; ENEMI
     const rider = new AtIt(SEED);
     // As long as the level is, and the warning before: a limit of the test, no number of the game.
     const cap = 2 * sim.ctx.ticks(data.number('boss_warning_s')) + sim.ctx.ticks(row.lengthS);
-    const seen = { ticks: 0, stands: 0, said: 0, beats: 0, shares: 0 };
+    const seen = { ticks: 0, stands: 0, said: 0, beats: 0, shares: 0, hunts: 0, ends: 0 };
     const wrong: string[] = [];
     let was = false;
     let began = false;
@@ -116,11 +127,19 @@ describe('the word of the Bombardier\'s own blast on the real loop (O1558; ENEMI
       if (beat) seen.beats += 1;
       was = now;
       rider.still = seen.stands >= ASKED && !was;
-      const want = now ? BLASTED : own.phase;
+      // The hunt of Hold Still: he has lost the rider and the Keg Lob's tell or strike still runs.
+      const hunt = !now && (own.phase === 'tell' || own.phase === 'strike') && (holdStillKept(fight)?.lost ?? -1) >= 0;
+      if (hunt) seen.hunts += 1;
+      const want = now ? BLASTED : hunt ? LOST : own.phase;
       if (fight.pose !== want && wrong.length < 4) wrong.push(`tick ${state.clock.tick}: the fight's pose is "${String(fight.pose)}" and the role's phase "${own.phase}"${now ? ', in the stand of its own blast' : ''}: "${want}" is owed`);
-      if ((own.pose ?? null) !== (now ? BLASTED : null) && wrong.length < 4) wrong.push(`tick ${state.clock.tick}: the bag's pose is ${JSON.stringify(own.pose ?? null)} ${now ? 'in' : 'outside'} the stand of its own blast`);
+      if ((own.pose ?? null) !== (now ? BLASTED : hunt ? LOST : null) && wrong.length < 4) wrong.push(`tick ${state.clock.tick}: the bag's pose is ${JSON.stringify(own.pose ?? null)} ${now ? 'in the stand of its own blast' : hunt ? 'in the hunt' : 'outside both'}`);
+      // The body's act ends on the pose's end where the bag says one, else on the phase's (showFight).
+      const end = own.pose !== undefined && own.poseUntil !== undefined ? own.poseUntil : own.until;
+      if (own.pose !== undefined && own.poseUntil !== undefined && own.poseUntil !== own.until) seen.ends += 1;
+      const act = state.enemies.find((e) => e.id === fight.enemyId && !e.gone)?.act;
+      if (act !== undefined && act.until !== end && wrong.length < 4) wrong.push(`tick ${state.clock.tick}: the body's act ends at ${act.until}; the bag's pose "${String(own.pose)}" ends at ${String(own.poseUntil)} and its phase "${own.phase}" at ${own.until}: ${end} is owed`);
     }
-    console.log(`THE WORD OF ITS OWN BLAST, the real loop (${level.level}, fight ${level.fight}, seed ${SEED}): ${seen.ticks} ticks of the fight, ${seen.shares} blasts of its own caught it, ${seen.stands} stuns of them, ${seen.said} ticks; ${seen.beats} ticks of another beat; wrong ${wrong.length}`);
+    console.log(`THE WORD OF ITS OWN BLAST, the real loop (${level.level}, fight ${level.fight}, seed ${SEED}): ${seen.ticks} ticks of the fight, ${seen.shares} blasts of its own caught it, ${seen.stands} stuns of them, ${seen.said} ticks; ${seen.beats} ticks of another beat; ${seen.hunts} ticks of a hunt of Hold Still, ${seen.ends} of them with an end of its own; wrong ${wrong.length}`);
     expect(wrong).toEqual([]);
     // The ride met what it asks of.
     expect(seen.stands).toBe(ASKED);

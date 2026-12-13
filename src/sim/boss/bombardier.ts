@@ -222,6 +222,15 @@ export interface BombardierSeams extends BeatSeams {
   /** Asked when an attack's recovery would begin: it stands open for the seconds in the recovery's place. */
   recovers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): { openS: number } | null;
   /**
+   * Asked wherever the role says its pose (`sayPose`: the end of each tick, after a hit, a Rise again and a
+   * stun) while the tell or the strike of an attack runs: the land's word for what the body does there, where
+   * that is another thing than the attack's own tell or strike (the Powder-Badger hunts for the rider he has
+   * lost, kit/REQUESTS.md R163); null for none. The word is the bag's pose (LoopOwn.pose) for as long as the
+   * seam answers it and the tell or the strike runs; no rule reads it. It changes nothing of the fight: the
+   * seam is asked to read, and writes nothing.
+   */
+  pose?(state: State, fight: BossFight): string | null;
+  /**
    * Told of a Rise again ('rose': the role has spent its marks and begun its rest) and of the fight's end
    * ('died'), each once and apart: what a signature raised or keeps waiting for the whole fight is its own
    * to lower then (LA4-scorched-wastes.md l.70; LA3-blighted-mire.md l.85 "vent once per fight").
@@ -727,7 +736,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     if (openS === null) return;
     bt.cut(state, ctx, fight, body);
     bt.stand(state, ctx, fight, body, openS, null, BLASTED, true);
-    sayPose(own);
+    sayPose(state, fight, own);
   }
 
   /**
@@ -745,10 +754,43 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
    * stand alone): the stagger of a land's signature (the seam `staggers`, with a blast's share or without)
    * and every beat say no word, and the phase is the pose there as before: what such a stand shows is its
    * land's. To undo: say the word in `move` where `stagger.blast === true`.
+   *
+   * THE LAND'S WORD (the keeper's row O3560; kit/REQUESTS.md R163; BombardierSeams.pose): while the tell or
+   * the strike of an attack runs, the land's signature may say a word for what the body does there, and the
+   * bag says it for as long as the seam answers it. With it the bag says the tick the word's stretch ends
+   * (LoopOwn.poseUntil), which the painter's keys are counted back from (`poseEnd`); both go with the word.
    */
-  function sayPose(own: BombardierOwn): void {
-    if (own.phase === 'beat' && own.inter !== null && own.inter.next === BLASTED) own.pose = BLASTED;
+  function sayPose(state: State, fight: BossFight, own: BombardierOwn): void {
+    if (own.phase === 'beat' && own.inter !== null && own.inter.next === BLASTED) {
+      own.pose = BLASTED;
+      if (own.poseUntil !== undefined) delete own.poseUntil;
+      return;
+    }
+    const word = own.phase === 'tell' || own.phase === 'strike' ? seamsFor(state)?.pose?.(state, fight) ?? null : null;
+    const end = word === null ? null : poseEnd(state, own);
+    if (word !== null) own.pose = word;
     else if (own.pose !== undefined) delete own.pose;
+    if (end !== null) own.poseUntil = end;
+    else if (own.poseUntil !== undefined) delete own.poseUntil;
+  }
+
+  /**
+   * The tick the stretch of a land's word ends, where the role knows it; null else (the phase's end is the
+   * stretch's). Asked while a tell or a strike runs (`sayPose`).
+   * PICK (LA1-borderland-keep.md l.94 "It holds the lit keg, sniffing, until the fuse burns its paw: it
+   * yelps, drops the keg" names the end of the one word a land says today and no rule for a word's end; the
+   * seam `recovers` is asked when the strike ends, and that is where the keg drops): a land's word said in a
+   * tell or a strike ends when the attack's strike ends. In a strike that is the phase's own end. In the
+   * tell of a Keg Lob whose later kegs were cancelled it is the tick `next` will give the strike: the later
+   * of the tell's end and the last drawn ring's (`lob.ends`). In every other tell the role says none: the
+   * strike's end is not known before the tell's. Never on the first tick of a tell (role.ts,
+   * LoopOwn.poseUntil: the frame's tell beat says the phase's end there). To undo: give null here, and the
+   * act's end is the phase's as before.
+   */
+  function poseEnd(state: State, own: BombardierOwn): Tick | null {
+    if (own.phase === 'strike') return own.until;
+    if (own.attack !== 'lob' || !own.lob.cancelled || state.clock.tick <= own.from) return null;
+    return Math.max(own.until, own.lob.ends);
   }
 
   // -------------------------------------------------------------------------------------------------
@@ -1678,7 +1720,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         act(state, ctx, fight, body);
       });
       // The word of its own blast's stun leaves with that stand, on a held tick as on any other (sayPose).
-      sayPose(own);
+      sayPose(state, fight, own);
     },
 
     /**
@@ -1715,7 +1757,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       own.rose = true;
       body.vel.x = 0;
       body.vel.y = 0;
-      sayPose(own);
+      sayPose(state, fight, own);
       seamsFor(state)?.ended?.(state, ctx, fight, body, 'rose');
     },
 
@@ -1737,7 +1779,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       const own = bombardierOwn(fight);
       if (own.phase === 'start') return;
       if (body.id === fight.enemyId) bt.hit(state, ctx, fight, body, dealt, hit);
-      sayPose(own);
+      sayPose(state, fight, own);
     },
   }, { lob: 'Bo1', roll: 'Bo2', ring: 'Bo3', barrel: 'Bo4' });
 }

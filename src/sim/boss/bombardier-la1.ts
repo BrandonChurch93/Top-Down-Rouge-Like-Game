@@ -49,6 +49,12 @@ export const HOLD_STILL_KEY = 'bombardier.la1';
 const SNIFF = 'B033';
 const YELP = 'B034';
 const SPUTTER = 'B540';
+/**
+ * The word of the hunt (the keeper's row O3560; kit/REQUESTS.md R163, "The Badger's item says the state
+ * lost."; src/world/bodies/big/badger.ts, LOST, the clip `hunt`): the bag's pose while it has lost the rider
+ * and sniffs for him, the lit keg in its paw. A word, no measure.
+ */
+const LOST = 'lost';
 
 export type HoldStillOwn = {
   /** Where the rider was on the last tick. */
@@ -170,6 +176,11 @@ export function holdStill(): Signature<BombardierSeams> {
       recovers(state, ctx, fight, body, attack) {
         if (attack !== 'lob' || holdStillOwn(fight).lost < 0) return null;
         return drop(state, ctx, fight, body);
+      },
+
+      /** Sees (l.93, l.94), the word of the hunt (BombardierSeams.pose): from the tick it loses him until the keg drops. */
+      pose(_state, fight) {
+        return holdStillOwn(fight).lost >= 0 ? LOST : null;
       },
     },
   };

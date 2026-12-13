@@ -279,6 +279,18 @@ export type LoopOwn = {
    * hands it to the scene in the place of the phase (the boss builder's line of showFight, `fight.pose`).
    */
   pose?: string;
+  /**
+   * The tick the stretch of `pose` ends, where the role knows it; it may be another tick than the phase's
+   * own end (`until`). A role writes it beside `pose` for a painter whose keys of that stretch are counted
+   * back from its end (the Powder-Badger's hunt, kit/REQUESTS.md R163: he loses the rider while the Keg
+   * Lob's tell still runs and drops the keg when its strike ends), and takes it away with the pose. Absent,
+   * with a pose or without: the phase's end is the stretch's. No rule reads it; the frame hands it to the
+   * scene as the end of the body's act while the pose stands (the boss builder's line of showFight, by his
+   * word of Dec 13, 2026, 2:17 AM MT). Never written on the first tick of a tell: the frame says that
+   * tick's end once in the tell beat of a card that lays no mark (index.ts, playingOf; beats.ts, sayAct),
+   * and that is the phase's.
+   */
+  poseUntil?: Tick;
   /** True once the rider rose again in this fight: the loop it starts again tells plain (LR34; l.146). */
   rose: boolean;
   /** The latest freeze that fell in a tell or a strike: it holds nothing (LR67). */

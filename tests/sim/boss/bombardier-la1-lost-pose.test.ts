@@ -100,8 +100,8 @@ function toWindup(f: F): void {
 const throwTick = (f: F, nth: number) => own(f).lob.began + gapTicks(f, nth);
 
 /** What the bag said after one tick. */
-interface Said { tick: number; phase: string; from: number; pose: string | undefined; end: unknown }
-const said = (f: F): Said => ({ tick: now(f), phase: own(f).phase, from: own(f).from, pose: pose(f), end: poseEnd(f) });
+interface Said { tick: number; phase: string; from: number; until: number; pose: string | undefined; end: unknown }
+const said = (f: F): Said => ({ tick: now(f), phase: own(f).phase, from: own(f).from, until: own(f).until, pose: pose(f), end: poseEnd(f) });
 
 describe('the word of the hunt: the Powder-Badger\'s bag says `lost` while he has lost the rider (O3560; kit/REQUESTS.md R163; LA1-borderland-keep.md l.93, l.94)', () => {
   it('a later throw lost: the bag\'s pose is `lost` on every tick from the tick he loses the rider to the last tick before the keg drops, on no tick before, and the phase is the pose again from the drop on; the plain form and the stronger', () => {
@@ -176,8 +176,7 @@ describe('the word of the hunt: the Powder-Badger\'s bag says `lost` while he ha
         if (s.phase === 'tell') expect(s.tick, `the throw ${nth}, tick ${s.tick}: the word stands on no first tick of a tell`).toBeGreaterThan(s.from);
       }
       // THE CASE THE ROW IS ABOUT: while the tell still runs the phase ends before the keg drops.
-      const inTell = hunt.filter((s) => s.phase === 'tell');
-      if (inTell.length > [].length) expect(own(f).from, `the throw ${nth}: the tell ended before the drop`).toBeLessThan(drop);
+      for (const s of hunt.filter((t) => t.phase === 'tell')) expect(s.until, `the throw ${nth}, tick ${s.tick}: the tell's own end lies before the drop`).toBeLessThan(drop);
       expect(poseEnd(f), `the throw ${nth}, in the stand`).toBeUndefined();
     }
     // By the card's gap and its tell a later throw falls in the tell: the case is met, or this test asks nothing of it.
