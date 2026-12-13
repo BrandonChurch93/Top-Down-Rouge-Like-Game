@@ -393,7 +393,7 @@ Tests: `tests/sim/contract/contract3.test.ts`. The ids are the asks' own.
 | R4, R5, G3 | `stats.rises`, `rider.reviveSafetyUntil`, `stats.firstSteerTick` (`NO_TICK` until it happens) | `types.ts`, `state.ts` |
 | R11 | `RunStart.keptAlive?`: a test's switch, beside `modelWay` | `types.ts` |
 | R12 | `RiderModule.shoveWay?(state, ctx, body, from?): ShoveWay \| null` | `modules.ts` |
-| W1 | `state.shapes: WeaponShape[]`, written whole by the weapons at the end of step 7; one rule reads it, Fae Glamour's pop (`weaponTouched` of src/sim/enemies/glamour.ts, O580), in step 6 and so the list of the tick before | `types.ts` |
+| W1 | `state.shapes: WeaponShape[]`, written whole by the weapons at the end of step 7, and laid empty by the weapons' door `resumed` at a take-up from the store (row O158, clause 6); one rule reads it, Fae Glamour's pop (`weaponTouched` of src/sim/enemies/glamour.ts, O580), in step 6 and so the list of the tick before | `types.ts` |
 | W2, W5 | `build.own: JsonObject`; `rider.rearHoof?: Vec` | `types.ts` |
 | H1 | `BoxShape { kind: 'box', x, y, hx, hy, w }`, `AnyShape`, `shapeBox(x0, y0, x1, y1, halfWidth)`. `Hazard.shape` takes the box since CONTRACT 3B (pick 7, closed) | `types.ts`, `state.ts` |
 | H2 to H10 | On a hazard, all optional: `group`, `groupUntil`, `again`, `effect`, `share`, `tellAt`, `mark` (`HazardMark`), `card`, `prev`, `gapDir`, `gapL` | `types.ts` |
