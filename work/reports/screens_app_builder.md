@@ -1,3 +1,90 @@
+## Dec 13, 2026, 4:40 AM MT. ROW O3571: AN ENDED RECORD IS A RESULT LEFT OPEN ONLY WHERE THE PAGE'S TRIAL OF IT DOES NOT THROW; WITH IT THE MARKS OF O3134 AND THE TWIN BLOCK
+
+Branch agent/screens-small-bars, over fde1b039e99e53450f9a984e380245047122b7c4 (at origin agent/screens-page-join).
+src/data/MANIFEST.json and the stored rides: NOT MOVED. Four commits and this record:
+ac5ac9a482151e1be9432b1109a1f322d519f4a7 (the failing test, alone: the scaffold builder's file),
+b49fafcbc4714f93097e2d47867432b940c346aa (the cure: his saves text and the page's half),
+6685731bcfb3bda343c61475f93de5418331ee71 (the marks of row O3134, comment lines alone),
+bf9b2b34fc9d979fec2cc74febba926ace767911 (the twin block out of `offered`).
+NOT RUN on this head: the quick list, the whole test, the build, the hostcheck, any page check, any still,
+the stored rides (tests/ui/ride-list.test.ts).
+
+### THE RULING AND THE BAR
+
+The lead's sb103 (1): "The save takes an ended record as a result left open only where the pages trial of it
+does not throw". sb104 (2): "an UNFIT ended record STAYS in the store as it is, unseen: it is not opened as a
+result, the save does not let it go, and no throw holds the player". sb104 (4): "Lay it with the scaffold
+builders test first and his saves text byte for byte". sb105 (4): such a record is owed no explanation and
+no discard. The bar: his test is the failing test; the cure rides in ONE head with it; the file alone green.
+
+### WHOSE FILES
+
+tests/app/save/turned-ended-record.test.ts (253 lines, md5 a3ef4fe41fb29177347936d34962040e) and
+src/app/save/saves.ts (1,718 lines, md5 b7e4a62b92d39720bc5f09e5d4988322; 80 lines in, 2 out) are the
+scaffold builder's, laid byte for byte by his yes by path; a fault in them goes to him. His words for the
+head: NOT HELD BY A TEST: the staying at a later reading (the second arm of `stays` in readStore); its test
+is the keeper's row O3585, one commit after this head.
+Mine: src/app/core.ts (38 lines in, 5 out in the cure), the new src/app/result-fit.ts (66 lines) and the new
+tests/app/result-fit.test.ts (126 lines, 4 clauses). src/app/trouble.ts: two comment lines, by his yes.
+
+### WHAT THE PAGE'S HALF DOES
+
+Where the core was given the word to open on a result (CoreOptions.resultLeftOpen) it hands the save its
+trial, `resultFits`, on the line before it opens the result; a core without the word hands none and is as
+before. The trial does to the save's own copy of the ended ride what the page does to open on the result and
+lay its first picture: the rules take the state up, the bar's word is read of it, and the result the flow
+reads of it is bound once on its own carried file by the page's one door to the binders, with the facts a
+fresh run tells and what the first defeat's gold can buy. Its answer is whether it throws. It sets no fact of
+the page and calls neither `leaveResult` nor `discardRun` (my word to the lead of 3:38 AM, now held by a
+test). Two lines of the page were given a name so that the page and the trial read ONE line each, word for
+word: `buysAfter` (out of `firstBuy`) and `barAheadOf` (out of `openResult`).
+NOT TRIED BY THE TRIAL, said: the painting of the scene under the result and the composing of the bound file;
+they are the page's with its canvas and read the file and the land, not the lines of the state.
+
+### THE PICK (one; at its line in src/app/result-fit.ts, with its undo)
+
+A result whose carried file is not held THROWS in the trial, so its record stays and is not opened by that
+page. The lead's words say what a throw does and name no trial without its file; of the two ways this is the
+one that cannot hold the player, and the record is there at the next launch. Under Node and the dev server
+the files of the two results are here from the first (the way of src/app/hand-open.ts); in the built page
+they are read where the page holds them. NO PAGE MEETS IT TODAY: the built page gives the core no word to
+open a result (CoreOptions.resultLeftOpen, "OFF WHERE ABSENT", my word of Dec 11). The page that gives the
+word holds the result's files before the core is made: OWED WITH THAT WORD, not built here.
+To undo: `return` for the `throw` in `bindResultOf`.
+
+### MEASURES (each file alone, niced, --fsModuleCache=false)
+
+On ac5ac9a4 (the test alone): turned-ended-record 6 failed, 95 passed of 101, the six of main: the stored
+state without its clock, its field, its boss, its fightsDone, its stats, and the clause of the save's door.
+The type check on that commit: exit 1, three lines, each the door's name not yet in `Saves`.
+On b49fafcb (the cure): turned-ended-record 101 of 101. tests/app/result-fit.test.ts 4 of 4; it prints the
+parts whose loss the page's trial refused, of 23: clock, run, field, boss, fightsDone, stats, rng, log; for
+each the record stays with its receipt and the gold after the page was made, stepped and answered, and after
+a page launched once more. result-left-open 56, result-opened-again 11, first-defeat-hint 7, save/result-kept
+28, ui/binders/results-first-buy 8, no-clock 3, limits 1. The type check exit 0.
+On 6685731b (the marks): 9 comment lines in, none out; the type check 0; trouble 13 of 13.
+On bf9b2b34 (the twin block): 9 lines out, none in; the type check 0; load-saved-drops-ride 8,
+moved-profile-shows 2, changed-notice-tab-closed 16, unread-save-other-tab 11, unread-save-turned-damaged 20.
+NOT MEASURED RED: my own tests/app/result-fit.test.ts cannot be read before the module it tries exists; the
+row's failing test is the scaffold builder's.
+On bf9b2b34, the head, on K1's line of 4:38:14 AM, the 13 files of tests/app/save each alone, exit 0 each:
+account 10, delete 5, export-code 27, halt 6, hiding 43, launch-parts 6, result-kept 28, resume-new-mark 12,
+retry-why 11, run-tallies 20, saves 72, tabs 51, turned-ended-record 101 (392 tests); lowest free 4,137 MB.
+On the head too: result-fit 4 of 4, limits 1 of 1, the skips check PASS, exit 0 each.
+
+### WHAT A PLAYER SEES
+
+Nothing new today: the built page does not yet open on a result left open. When it does, a record whose
+result cannot be laid is passed over in silence (sb105 (4)): the game opens on its Title or Main, the gold and
+the receipt as they were, and nothing is paid again. No painted look moves, so no still.
+
+### THE MARKS OF O3134 AND THE TWIN BLOCK
+
+6685731b: the scaffold builder's script (marks-o3134.py, md5 8b5bb4251c1013c8f07fc523f4489413) lays the undo
+of three picks that already stand, at their lines: seven comment lines in src/app/core.ts, two in
+src/app/trouble.ts. bf9b2b34: in `offered` the lines of the deed `loadSaved` stood twice; the first answers
+every press, so the second (the older text, without `unreadFound`) was never reached and is out.
+
 ## Dec 13, 2026, 4:17 AM MT. ROW O3473: NO CLIFF AT THE STALL LENGTH OVER A HAND, A CHEST'S SHOW, A REVEAL AND THE DEATH MOMENT; AND THE QUICK LIST ON dac23683
 
 Branch agent/screens-small-bars, over dac23683439792655fdcdffcd6e3089116d30374 (at origin agent/screens-page-join).
