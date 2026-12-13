@@ -8,6 +8,63 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 12:25 PM MT, ROW O3762: THE FLASH FRAMES THE DRAW CAN MAKE: A FLASH WHOSE FILE THE READER DOES NOT READ IS COUNTED MAKEABLE (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: f2038c7c662522a5ce34e6617abcad541e0103f2 (row O3758 and its entry, below) was
+pushed at 12:13:00 to 12:13:02 PM MT (my clock) to agent/world-bodies-o1607 (cac7dde6 to f2038c7c, MEASURED by
+ls-remote before and after in the script's print, the AFTER line read by me against the sha) on K1's YES by
+name (12:12:46 by his clock) and floor reader 2's own line (12:11:39 by his clock); K1 read it back at
+12:13:53 PM by his clock. The lead has it as bod268, the keeper by its full sha.
+
+SLIPS, mine, since the entry below: none that I know of. What the last row taught was done in this one: the
+cases were counted by a search of the whole file before the count was written (11 old, 12 new); the old text's
+row was read against the looked-for in a step of its own before the new text was laid; the type check's count
+is the script's own line and no second count stands beside it.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+ROW O3762 (12:15 PM by his clock): tests/world/bodies/flash-out.test.ts, read whole (l.1 to l.303). Its header
+says (l.15, l.16): "A file this folder's reader does not read (png.ts) is counted as makeable: the test never
+passes a frame it could not measure." That is the walker's l.129, the catch of walkSource. No made case asked
+it: the made tree of l.221 to l.302 holds whole pictures alone. A walker that passed such a frame was green.
+The keeper asked whether rows O1242, O3336 or O3353 hold it: O3353 is the tree that lays nothing to look at,
+O3336 another matter; O1242 stands under no line of this file, UNKNOWN to me; the test as it stood asked the
+catch nowhere, read whole by me and by floor reader 2.
+THE CURE, a test alone, ONE new case at the end of the last describe with ONE expect (l.314): a made tree with
+one part whose plain frame is a whole picture and whose flash file is no picture at all; the walk counts that
+flash makeable and keeps nothing. No source of the game, no record and no file of another seat is turned.
+
+THE COMMIT: f7afb420cb9fb0307caa61799942cb6492839bd3 over f2038c7c, one path, 16 lines in and none out, no expect
+out; the texts, the bent copy, the runner (written anew by hand for this row: the bent file and the test are
+one) and the looked-for read whole by floor reader 2 before the rides (12:19:06 by his clock), the message and
+the staged list CLEARED by him (12:24:23 by his clock); his PASS of the commit is asked with this entry.
+
+MEASURED, Dec 13, 2026, MT (my clock), the file ONE call alone each time, niced, --fsModuleCache=false, node 0
+before each, free room 3,714 MB throughout; four calls, each once, each as written before it rode:
+- OLD, the text as it lay (4ff28d29…): 11 of 11 (12:20:10 to 12:20:12 PM). Whether the file was green on this
+  tree at all was NOT KNOWN by reading and was said so in the looked-for; it is.
+- GREEN, the new text (3b77d738…): 12 of 12 (12:20:23 to 12:20:25 PM).
+- ONE CONTROL, cA: IT TURNS THE TEST FILE'S OWN WALKER AND NO CODE OF THE GAME. The walker asked (walkSource)
+  stands in the test file, so the control is a copy of the new text with ONE line of the walker turned (l.129:
+  a file the reader does not read is counted NOT makeable), laid over the test by cp for the one ride and the
+  new text laid back by its sum in the same step, never staged. Floor reader 2 let it stand (12:19:06 by his
+  clock); I asked K1 by name before it rode and held the call; his YES came at 12:21:48 by his clock. RED in
+  one clause, ONE AssertionError and no other kind of error, 1 failed and 11 passed, at l.314, the line written
+  before its ride, and at no other (12:21:56 to 12:21:58 PM). The status before and after: the test file alone.
+- The type check once, alone, after the last turn: exit 0, the compiler wrote no line (12:22:10 to 12:22:24 PM).
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and
+held.test.ts (bod235); the control on the OLD text (that the old text passes it is STATED by reading).
+NOT ASKED by the new case, STATED by reading: a flash whose file is not laid at all, and a plain frame the
+reader does not read; both go by the same catch.
+SEEN IN THE SAME READ AND NOT TAKEN, STATED by reading: the last case of the first describe asks that SOME part
+keeps a stored layer, not how many; a part of the list NOT_YET is said to be counted "by name alone, its
+pictures unread", and the made case cannot tell a walker that read them.
+READ WHOLE BESIDE, NO FIND: tests/world/bodies/forms.test.ts (l.1 to l.77). Its l.73 asks each form's top equal
+to the regular's, which two missing tops would pass; tests/world/bodies/top.test.ts l.162 asks the top of every
+form by its kept number (read at l.150 to l.165, the file not yet read whole).
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): NOTHING IS LAID and no test of it is
+committed before the lead's word on the effects painter's sheet. Not come by this entry.
+
 ## Dec 13, 2026, 12:08 PM MT, ROW O3758: THE HALF-FROZEN PACK'S RECORD: ITS WINDOWS AND ITS SEED HELD TO THE HOUSE'S, NOT BY NAME ALONE (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
 
 BEFORE THIS ROW, owed to this file: cac7dde6977346452b29b33ec9c00525a0b294b8 (row O3756 and its entry, below) was
