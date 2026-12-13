@@ -5,6 +5,25 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 STANDING (the lead, Dec 5, 2026, 2:12 AM MT): no test of `npm test` holds assets-src/ui-kit/BASE-TABLE.md, because it rides the screens' composer and layouts; `node pipeline/art/ui_kit.base_table.mjs --check` is in my list before every hand-in, and the table is made again after every merge of main.
 
 
+## KIT 185 BUILT, A HEAD OVER 9e67e1ab86af8137170d2cc9fd2328cf184b0b7f: THE ROUND SEAT OF A BUTTON'S ICON CUT AGAIN FROM ITS TAKE AT 337 x 330; THE TRIM CHECK READS 0 (written 7:23 PM MT by the clock, Dec 12, 2026; the lead's kt98 of 5:46 PM MT; the new line `agent/world-kit-seat-cut`)
+
+WHAT IT IS. One piece, ordered by the lead ahead of all other work, so that the second screens' helper's pushed join 9e67e1ab (origin `agent/screens-2-join-ninth`) does not land with the kit's trim check red. Three commits over 9e67e1ab: the red; the cure; the pack (public/assets/ui alone). It carries nothing of the kit's own line (`agent/world-kit-page-strips`, 99632937, a head over e6621f0f). The steps and what each moved: `assets-src/ui-kit/RECIPE.md`, KIT 185.
+
+THE RED, MEASURED 6:13:35 to 6:16:54 PM MT on the tree of 9e67e1ab with nothing moved: `node pipeline/art/ui_kit.trim.mjs --check` exit 1, one fault, "kit/button.seat.png is drawn at 1.3983 times its cut (3840 x 2160; main_menu/cannot_save_longest_not_approved_computer_t150)". Kept in `assets-src/ui-kit/red/`.
+
+MEASURED with the cure laid in the working tree of 9e67e1ab, each run alone, nothing beside it (the three commits hold these files and this block; no file is turned after its run but this report):
+- `bash assets-src/ui-kit/join/checks.sh`, 6:38:23 to 6:48:43 PM: 43 of 44 lines exit 0; `npx tsc --noEmit` exit 0, 0 lines. `node pipeline/art/ui_kit.trim.mjs --check`: exit 0, "the largest drawn at 1.0000 times its cut". `node tools/skips.mjs --check`: PASS.
+- THE ONE LINE AT 1: `node src/app/doorways/picture-memory.mjs --check`, "picture-ledger: FAIL  pipeline/PICTURE-MEMORY.tsv is not current: make it again". Red for want of the record alone: the record is made by its maker on the join (the lead's pr148; the prober's line of 7:21 PM MT), nothing of it is committed here. The peak: 290.5 MB of 300 MB by the record 9e67e1ab carries, and 290.5 MB by the tool on the cut tree; the menus' side by rule 288.7 MB to 288.9 MB.
+- the kit's list, 74 files (the 68 of tests/world/kit without ui_kit.lay.test.ts and ui_kit.lot_O1615.test.ts; tests/engine-math.test.ts, tests/no-clock.test.ts, tests/data/assets-rows.test.ts, tests/tools/skips.test.ts, tests/ui/seat.test.ts, tests/ui/part-edges-size.test.ts), 6:51:06 to 7:01:59 PM: 74 files passed; 545 passed, 4 expected fail, 0 failed; 648.55 s.
+- `tests/world/kit/ui_kit.lay.test.ts` alone, 7:02:20 to 7:11:32 PM: 36 passed, 12 expected fail (48); 549.80 s. The same count as on 43d772b2 at 5:29 PM.
+- `npm run marks`, 7:12:12 to 7:21:10 PM: exit 0, last line "marks: PASS  1249 pictures read of this tree (1216 named by a row of ASSETS.md, 33 with no row) ... 0 faults".
+- the readers of the third screens' helper's table that he named at 7:06 PM, 19 files of tests/ui in one list, 7:21:22 to 7:23:22 PM: 18 files passed, 1 skipped (tests/ui/boxed-plates.test.ts, 3 tests, skipped by its own rule while its table is empty); 275 passed, 3 skipped, 0 failed; 117.16 s.
+NOT RUN: tests/world/kit/ui_kit.lot_O1615.test.ts; tests/ui/words-middle-page-check.mjs (a page check, the third helper's); the whole npm test; npm run build; any still looked at by eye with the new cut laid (no sheet was ordered; I looked at the piece alone on a dark ground: the round seat, whole).
+
+FILES OUTSIDE THE KIT'S FOLDERS IN THE CURE, each named to the prober before it was turned: `src/ui/part-edges.json`, the row `button.seat` alone, written by the third screens' helper's own tool `tests/ui/fit/part-edges.py` with no hand in it (said to him 7:02 PM MT; its `lit` reads [12, 5, 15, 8] for [10, 5, 13, 15], the foot not in proportion: his to judge, UNKNOWN until he holds the head); `ASSETS.md`, one clause of the take's row (the lead's kt81).
+
+WHAT IT MUST LAND WITH: 9e67e1ab, which it stands on. By the lead's pr165 (13) that head does not land alone, and this one takes its place on the rounds' list.
+
 ## KIT 170 HANDED IN: d46230448f52e8b4b637939402d1ca1cf2026742, AND A CORRECTION OF ITS CAUSE: TODAY'S MAIN ALREADY HOLDS A PIN OF THE RIDER (floor reader 6's d550e7fd), SO THE 46 HANGING CELLS ARE THE COUNT OF MAIN 57b00891's TREE, NOT OF TODAY'S (written 9:35 PM MT by the clock, Dec 11, 2026); this file alone over the handed sha
 
 HANDED to the lead by mail at 9:32 PM MT with the sheet; the correction by a second mail at 9:34 PM MT.
