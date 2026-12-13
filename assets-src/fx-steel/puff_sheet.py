@@ -15,12 +15,12 @@ ring, and its TWIN (the stand-in painted by nothing). All is read from the DRAWN
   python3 -B assets-src/fx-steel/puff_sheet.py --first <dirs> --own <dirs> --look
         # writes ONE picture, out/work/puff-look.png, for the maker's own eye
   python3 -B assets-src/fx-steel/puff_sheet.py --first <dirs> --own <dirs> --cells <label=window:shot,...>
-        [--alone <label=window:shot,...>] [--strip <window:shot,...>] --pieces <the scratch folder> --faults <a text file>
+        [--alone <label=window:shot,...>] [--strip <window:shot,...>] [--leaves "<n,n;n,n>"] --pieces <the scratch folder> --faults <a text file>
         --head <full sha> --over <the full sha the head lies over> --stands <the full sha of the main that stands at origin>
         --how "<how that main lies to the head, as MEASURED on the seat just before the run, with its clock>"
         --read <the clock of that reading> --to assets-src/fx-steel/proof
-        # writes the sheet and its measures (a json) into --to, nothing else; the sheet is made in memory and laid as a file only
-        # where it is under the most bytes: this script removes nothing
+        # writes the sheet (with --leaves, a sheet a leaf: the blocks parted among them) and its measures (a json) into --to, nothing else;
+        # every leaf is made in memory and all are laid as files only where each is under the most bytes: this script removes nothing
 
 PROVES before a leaf is written, and stops (exit 2), writing nothing, if a proof fails:
   1. of every shot of --own, all that dust_cloud_sheet.py proves of a shot (not the same picture as its twin; of ONE cloud that
@@ -82,6 +82,7 @@ def main():
     p.add_argument('--cells', default='')
     p.add_argument('--alone', default='')
     p.add_argument('--strip', default='')
+    p.add_argument('--leaves', default='')
     p.add_argument('--pieces')
     p.add_argument('--faults')
     p.add_argument('--over')
@@ -234,55 +235,75 @@ def main():
             block.paste(game, (x, 92))
         blocks.append(block)
 
-    width = max(b.width for b in blocks)
-    head_lines = base.wrap(probe, "Dusk Knight: the Deathshead's dust cloud of ITS OWN PUFFS beside its first take, a WORKING LOOK (row O3531). The game's own painter on a stand-in of the dev page.", f_head, width - 24)
+    # THE LEAVES. --leaves "0,1,4;2,3": the blocks of each leaf by their number, in the order they are laid above (0: the pieces; then one block a window of
+    # --cells, in the order the windows are first named; then --alone; then --strip). Left out: one leaf of all. Every block stands in one leaf and one alone.
+    # Asked for where one leaf of all is over the most bytes of a proof (Dec 13, 2026, 4:34 AM MT: 4,371,102 B, a STOP, nothing written).
+    # PICK: the one sheet is parted into leaves, the blocks unchanged and at true size. The lead's rule of the proofs (at most 3,000,000 B each) names no way
+    # for a sheet that is over it; a smaller cut or a scaled picture would hide what a px of the still shows. Undo: leave --leaves out.
+    if a.leaves:
+        leaves = [[int(n) for n in part.split(',') if n] for part in a.leaves.split(';') if part]
+        if sorted(n for leaf in leaves for n in leaf) != list(range(len(blocks))):
+            sys.exit(f'STOP: --leaves must name each of the {len(blocks)} blocks (0 to {len(blocks) - 1}) once; nothing written')
+    else:
+        leaves = [list(range(len(blocks)))]
     placed = sum(1 for _k, (m, _kept, _s) in own.items() if m.get('placeAsked'))
-    info = (f"{base.LINE}\nMEASURED on the drawn stills, never from the state: the dust is what differs between a still and its twin (the same tick, the stand-in painted by nothing). "
-            f"PROVEN before this leaf was written: the two states differ in every cell (more than {base.LEAST} px; the count stands in each cell) and their twins are one picture (0 px wanted and found); "
-            f"every one of the {len(own)} stills of the own puffs differs from its twin; of the {placed} stills of ONE cloud that hangs, the dust's middle lies within {base.NEAR} of the radius of the ring's middle and no dust further out than {base.FAR} radii "
-            f"(the place is NOT asked of a cloud the fan throws apart nor of two clouds in one still). "
-            f"THE TREE, read {a.read}: head {a.head}, which lies over {a.over}; the main that stands at origin, {a.stands}, {a.how}. Seed 20261202, the Gloaming Glade level 1. "
-            f"ONE take, gpt_image_2_6_flare (assets-src/fx-steel/original/t1_puff.png). The six frames stand in NO pack of the game yet: the page lists them in its own copy of the pack, cut by the pack's own script.\n"
-            f"WHAT A FRESH EYE WOULD FAULT: {faults}")
-    info_lines = base.wrap(probe, info, f_text, width - 24)
-    top = len(head_lines) * 38 + len(info_lines) * 26 + 30
-    sheet = Image.new('RGB', (width, top + sum(b.height for b in blocks) + 12), PAPER)
-    d = ImageDraw.Draw(sheet)
-    y = 10
-    for line in head_lines:
-        d.text((12, y), line, fill=INK, font=f_head)
-        y += 38
-    for line in info_lines:
-        d.text((12, y), line, fill=INK, font=f_text)
-        y += 26
-    y = top
-    for b in blocks:
-        d.line([(0, y - 2), (width, y - 2)], fill=RULE)
-        sheet.paste(b, (0, y))
-        y += b.height
-    name = f"Dusk Knight - the Deathsheads dust cloud of its own puffs beside its first take, a working look, row O3531 - {sheet.width}x{sheet.height}.png"
-    path = os.path.join(a.to, name)
-    # the sheet is made in memory and laid as a file only where it is under the bound: this script removes nothing
-    held = io.BytesIO()
-    sheet.save(held, format='PNG', optimize=True)
-    data = held.getvalue()
+    made = []
+    for li, leaf in enumerate(leaves):
+        mine = [blocks[n] for n in leaf]
+        which = f' LEAF {li + 1} OF {len(leaves)}.' if len(leaves) > 1 else ''
+        width = max(b.width for b in mine)
+        head_lines = base.wrap(probe, "Dusk Knight: the Deathshead's dust cloud of ITS OWN PUFFS beside its first take, a WORKING LOOK (row O3531). The game's own painter on a stand-in of the dev page." + which, f_head, width - 24)
+        info = (f"{base.LINE}\nMEASURED on the drawn stills, never from the state: the dust is what differs between a still and its twin (the same tick, the stand-in painted by nothing). "
+                f"PROVEN before this leaf was written: the two states differ in every cell (more than {base.LEAST} px; the count stands in each cell) and their twins are one picture (0 px wanted and found); "
+                f"every one of the {len(own)} stills of the own puffs differs from its twin; of the {placed} stills of ONE cloud that hangs, the dust's middle lies within {base.NEAR} of the radius of the ring's middle and no dust further out than {base.FAR} radii "
+                f"(the place is NOT asked of a cloud the fan throws apart nor of two clouds in one still). "
+                f"THE TREE, read {a.read}: head {a.head}, which lies over {a.over}; the main that stands at origin, {a.stands}, {a.how}. Seed 20261202, the Gloaming Glade level 1. "
+                f"ONE take, gpt_image_2_6_flare (assets-src/fx-steel/original/t1_puff.png). The six frames stand in NO pack of the game yet: the page lists them in its own copy of the pack, cut by the pack's own script.\n"
+                f"WHAT A FRESH EYE WOULD FAULT: {faults}")
+        info_lines = base.wrap(probe, info, f_text, width - 24)
+        top = len(head_lines) * 38 + len(info_lines) * 26 + 30
+        sheet = Image.new('RGB', (width, top + sum(b.height for b in mine) + 12), PAPER)
+        d = ImageDraw.Draw(sheet)
+        y = 10
+        for line in head_lines:
+            d.text((12, y), line, fill=INK, font=f_head)
+            y += 38
+        for line in info_lines:
+            d.text((12, y), line, fill=INK, font=f_text)
+            y += 26
+        y = top
+        for b in mine:
+            d.line([(0, y - 2), (width, y - 2)], fill=RULE)
+            sheet.paste(b, (0, y))
+            y += b.height
+        leaf_of = f', leaf {li + 1} of {len(leaves)}' if len(leaves) > 1 else ''
+        name = f"Dusk Knight - the Deathsheads dust cloud of its own puffs beside its first take, a working look, row O3531{leaf_of} - {sheet.width}x{sheet.height}.png"
+        held = io.BytesIO()
+        sheet.save(held, format='PNG', optimize=True)
+        data = held.getvalue()
+        if len(data) > base.MOST_BYTES:
+            sys.exit(f'STOP: the sheet{leaf_of} is {len(data)} B, {base.MOST_BYTES} at the most; nothing written')
+        made.append((name, data, leaf))
+    # every leaf is made in memory and proven under the bound, and the record is made, BEFORE anything is laid as a file: this script removes nothing
+    name, data = made[0][0], made[0][1]
     size = len(data)
-    if size > base.MOST_BYTES:
-        sys.exit(f'STOP: the sheet is {size} B, {base.MOST_BYTES} at the most; nothing written')
-    os.makedirs(a.to, exist_ok=True)
-    with open(path, 'wb') as fh:
-        fh.write(data)
     rec = {'line': base.LINE, 'row': 'O3531', 'what': "the Deathshead's dust cloud of its own puffs beside its first take, a working look", 'head': a.head, 'theHeadLiesOver': a.over,
            'theMainThatStandsAtOrigin': a.stands, 'howItLiesToTheHead': a.how, 'treeReadAt': a.read,
            'terms': {'SEEN': base.SEEN, 'LEAST': base.LEAST, 'NEAR': base.NEAR, 'FAR': base.FAR, 'CROP': base.CROP, 'SAME': SAME}, 'sheet': name, 'sheetBytes': size,
            'sheetMd5': hashlib.md5(data).hexdigest(), 'faults': faults,
            'thePiecesInThePacksPixels': [{'name': pc['name'], 'size': pc['size'], 'wL': pc['wL'], 'hL': pc['hL']} for pc in index['pieces']],
            'cells': [{'label': label, **pairs[key], 'first': first[key][0], 'own': own[key][0]} for label, key in cells],
-           'alone': [{'label': label, **own[key][0]} for label, key in alone], 'strip': [own[key][0] for key in strip]}
+           'alone': [{'label': label, **own[key][0]} for label, key in alone], 'strip': [own[key][0] for key in strip],
+           **({'leaves': [{'sheet': n, 'sheetBytes': len(dt), 'sheetMd5': hashlib.md5(dt).hexdigest(), 'blocks': lf} for n, dt, lf in made]} if len(made) > 1 else {})}
+    text = json.dumps(rec, indent=1) + '\n'
+    os.makedirs(a.to, exist_ok=True)
+    for n, dt, _lf in made:
+        with open(os.path.join(a.to, n), 'wb') as fh:
+            fh.write(dt)
     with open(os.path.join(a.to, 'dust-cloud-own-puffs.measures.json'), 'w') as fh:
-        json.dump(rec, fh, indent=1)
-        fh.write('\n')
-    print(f'{path} {size} B')
+        fh.write(text)
+    for n, dt, _lf in made:
+        print(f'{os.path.join(a.to, n)} {len(dt)} B')
 
 
 if __name__ == '__main__':
