@@ -13,6 +13,13 @@
 // what it gives back is `food_heal` of the health he misses and no more: on a step with no hit and no other
 // heal, the lesser of `food_heal` and what he missed before the step.
 //
+// WHAT TIME MENDS ON THE SAME STEP IS COUNTED, NOT LOOKED FOR AMONG THE EVENTS (the lead's ruling pb147 of
+// Dec 13, 2026, on game-plan/BALANCE-build.md l.40: "Regen adds after the damage and healing events of the
+// tick and never exceeds missing HP"): the plan asks no event of a regeneration, and the game sends none. So
+// his health after a meal is his health before, what the food gave, then one step of the regeneration his
+// build holds on that step, and never more than he still misses. That share is read from the step's own
+// state and the contract's step length; a regeneration does not make a meal a mixed one.
+//
 // THE BED: the plan's rider with no upgrade, by the riders' own start and mind, read and not changed
 // (bots/riders.ts riderStart, bots/policy.ts makeMind and decide), kept alive (CONTRACT 3,
 // RunStart.keptAlive: a test rider's start), the real modules, the first level ridden to its end. He is the
@@ -36,9 +43,9 @@ import { BUILD_FILE, MODEL_FILE, SYSTEMS_FILE, readCardScore, readRecipes } from
 import { decide, makeMind } from '../../bots/policy';
 import { riderStart } from '../../bots/riders';
 import { settingNumber } from '../../src/data/index';
-import { buildData, firstRideStart } from '../../src/sim/contract/index';
+import { buildData, firstRideStart, isRegenHeld } from '../../src/sim/contract/index';
 import type { RunStart } from '../../src/sim/contract/index';
-import { ticksOf } from '../../src/sim/contract/ticks';
+import { stepSeconds, ticksOf } from '../../src/sim/contract/ticks';
 import { PICKUP, PROP } from '../../src/sim/field/index';
 import { buildModules, createSim } from '../../src/sim/index';
 
@@ -63,6 +70,12 @@ interface Taken {
   gave: number;
   /** Whether a hit, or a heal of another source, came on the same step. */
   mixed: boolean;
+  /**
+   * What time alone mended on that step, after the food: the regeneration a second of his build as the step
+   * left it, over the contract's step length; nothing where the contract holds the regeneration, nothing at
+   * no health, and never more than he still missed.
+   */
+  mends: number;
   after: number;
 }
 
@@ -101,7 +114,9 @@ describe('the Roast Haunch gives back what the data says, in play', () => {
         const heals = report.events.filter((e) => e.type === 'riderHealed');
         const gave = heals.filter((e) => e.type === 'riderHealed' && e.source === PICKUP.food).reduce((sum, e) => sum + (e.type === 'riderHealed' ? e.amount : 0), 0);
         const mixed = foods.length > 1 || report.events.some((e) => e.type === 'riderHit') || heals.some((e) => e.type === 'riderHealed' && e.source !== PICKUP.food);
-        for (const e of foods) if (e.type === 'pickupCollected') taken.push({ wave: state.clock.wave, amount: e.amount, hp, maxHp, gave, mixed, after: state.rider.hp });
+        const fed = hp + gave;
+        const mends = fed <= 0 || isRegenHeld(state) ? 0 : Math.max(0, Math.min(state.build.derived.regenPerS * stepSeconds(), state.rider.maxHp - fed));
+        for (const e of foods) if (e.type === 'pickupCollected') taken.push({ wave: state.clock.wave, amount: e.amount, hp, maxHp, gave, mixed, mends, after: state.rider.hp });
       }
       const lying = state.field.pickups.filter((p) => p.kind === PICKUP.food).length + state.field.props.filter((p) => p.kind === PROP.food).length;
       if (lying > most) most = lying;
@@ -153,10 +168,10 @@ describe('the Roast Haunch gives back what the data says, in play', () => {
         plain += 1;
         const missed = t.maxHp - t.hp;
         expect(t.gave, at).toBeCloseTo(Math.min(heal, missed), 9);
-        expect(t.after, at).toBeCloseTo(t.hp + t.gave, 9);
+        expect(t.after, at).toBeCloseTo(t.hp + t.gave + t.mends, 9);
         if (missed >= heal) whole += 1;
       }
-      console.log(`first level, the rider of no upgrades, seed ${seed}: ${taken.map((t) => `at ${seconds(t.wave)} s he had ${t.hp.toFixed(1)} of ${t.maxHp.toFixed(1)} and got ${t.gave.toFixed(1)}${t.mixed ? ' (a hit or another heal on the step)' : ''}`).join('; ')}; ${plain} on a step of their own, ${whole - had} of them the whole food_heal`);
+      console.log(`first level, the rider of no upgrades, seed ${seed}: ${taken.map((t) => `at ${seconds(t.wave)} s he had ${t.hp.toFixed(1)} of ${t.maxHp.toFixed(1)} and got ${t.gave.toFixed(1)}${t.mends > 0 ? ` and ${t.mends.toFixed(4)} by time` : ''}${t.mixed ? ' (a hit or another heal on the step)' : ''}`).join('; ')}; ${plain} on a step of their own, ${whole - had} of them the whole food_heal`);
     }
     // The rides are of use only if, on some seed, he took one while he missed as much as it gives.
     expect(whole).toBeGreaterThan(0);
