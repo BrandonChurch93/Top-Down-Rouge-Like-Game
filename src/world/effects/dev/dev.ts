@@ -4648,6 +4648,17 @@ const effectsDev = {
     }
     return { ...(scene as LevelView).counts(), standIns: scene.standIns().length, left: scene.standIns().map((x) => x.id), unpainted, painted };
   },
+  /**
+   * THE SCENE'S LIST OF THIS STEP, NO PICTURE (the search of `--hits` over many steps of a ride; `foesDrawn`, `loneHitDrawn` and `pointsDrawn` read what it
+   * leaves): the scene's own draw of the state, as `show` calls it, and no more: the picture on the page stays the one drawn last. MEASURED Dec 13, 2026,
+   * 12:33 to 12:39 PM MT (tree 23b5678e…): with `show` at every look, 1,471 looks of the wide window cost 387 s. Gives the tick listed.
+   */
+  listedNow(alpha: number): number {
+    scene.setDiagnostic('none');
+    if (quarrelled) quarrelled.seen = { bodies: [], shots: [] };
+    scene.draw(shownState(), alpha);
+    return need().state.clock.tick;
+  },
   png(alpha: number): string {
     effectsDev.show(alpha);
     return canvas.toDataURL('image/png');

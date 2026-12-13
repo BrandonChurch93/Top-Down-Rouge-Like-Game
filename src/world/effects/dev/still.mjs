@@ -1199,6 +1199,12 @@ try {
   //       painter of the body named, as that body, at that size, the hit's bit on (dev.ts, hitStandAt), and cut as above; `plain` is the ride's own foe.
   //   hits-<window>-s<step>-f<id>-<state>.png, hits-<window>-crowd-<state>.png, hits-<window>.json. PROVED IN THE FACTS, by cut: `wrapTurnsNothing` (plain
   //   and whole are one picture, byte for byte; of a stand-in, not asked) and `backAsItWas` (back is whole again). The run stops when all is cut.
+  //   A LOOK COSTS NO PICTURE (dev.ts, listedNow: the scene's list of the step alone; MEASURED with a picture a look, 1,471 looks of the wide window cost
+  //   387 s): a picture is drawn where a cut is made. `sizesSeen` of the facts: by look and form, the size in L of a body of it the looks saw (the last
+  //   seen), so a stand-in of ANOTHER ride reads its size from a ride that holds that body, cut there or not.
+  //   THE SEARCH ENDS AT <to>, found or not; --hitcrowd's stretch may lie beyond <to> and is ridden after it. --hitstand's size may be the word `seen`:
+  //   the size of a body of that look and form the looks of THIS ride saw (none laid until one is seen); and no stand-in is laid where the ride itself
+  //   has brought that body alone to a hit (`stood` of the facts is then true with no cut marked standIn).
   if (typeof a.hits === 'string') {
     const [from, to, every] = a.hits.split(',').map(Number);
     if (!(from >= 0) || !(to >= from) || !(every >= 1)) throw new Error('--hits wants <from>,<to>,<every>, steps');
@@ -1210,25 +1216,35 @@ try {
     const crowd = typeof a.hitcrowd === 'string' ? a.hitcrowd.split(',').map(Number) : null;
     const crowdSide = typeof a.hitcrowdcut === 'string' ? Number(a.hitcrowdcut) : 720;
     const standAsked = typeof a.hitstand === 'string' ? a.hitstand.split(':') : null;
-    if (standAsked && (standAsked.length !== 4 || !(Number(standAsked[0]) >= 0) || !(Number(standAsked[3]) > 0))) throw new Error('--hitstand wants <from>:<look>:<form>:<size in L>');
+    if (standAsked && (standAsked.length !== 4 || !(Number(standAsked[0]) >= 0) || !(standAsked[3] === 'seen' || Number(standAsked[3]) > 0))) throw new Error('--hitstand wants <from>:<look>:<form>:<size in L, or the word seen>');
     for (const name of names) {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
-      const taken = {}, cuts = [], forms = new Set(), hitForms = new Set();
+      const taken = {}, cuts = [], forms = new Set(), hitForms = new Set(), sizes = {};
       let most = 0, crowdCut = null, stood = standAsked === null, end = 'reached', last = from, looked = 0;
       const wanted = () => Object.entries(want).some(([form, n]) => (taken[form] ?? []).length < n);
-      for (let s = from; s <= to && end === 'reached' && (wanted() || !stood || (crowd !== null && s <= crowd[1])); s += every) {
-        // nothing left to find before the crowd's stretch: the ride goes straight to its first step
-        if (!wanted() && stood && crowd !== null && s < crowd[0]) s = crowd[0];
+      // the search for the lone foes and the stand-in ends at <to>, found or not; the crowd's stretch is ridden after it, be it beyond <to>
+      const searching = (s) => s <= to && (wanted() || !stood);
+      for (let s = from; end === 'reached' && (searching(s) || (crowd !== null && s <= crowd[1])); s += every) {
+        // the stand-in is not laid where the ride itself has brought that body alone to a hit; its size is the caller's, or (the word `seen`) that of
+        // such a body the looks of this ride saw: until one is seen, none is laid
+        if (!stood && (taken[standAsked[2]] ?? []).includes(standAsked[1])) stood = true;
+        // nothing left to find, or the search's last step passed, before the crowd's stretch: the ride goes straight to its first step
+        if (!searching(s) && crowd !== null && s < crowd[0]) s = crowd[0];
+        // beyond <to> (the crowd's stretch) no lone foe is cut and no stand-in laid
+        const standSize = stood || s > to ? 0 : standAsked[3] === 'seen' ? sizes[`${standAsked[1]}|${standAsked[2]}`] ?? 0 : Number(standAsked[3]);
         const got = await w.page.evaluate(([step, n, wants, had, sh, sd, W, H, cr, best, csd, st]) => {
           const d = window.effectsDev;
           const g = d.rideToStep(step);
           if (g.end !== 'reached') return { end: g.end, step: g.step };
-          d.show(0);
+          // PICK (rule 24 (1), inside my piece; the lead's fx187 (4)(d) names the panels of the sheet and is silent on the way they are found): a look
+          // costs no picture, the scene's list of the step alone (dev.ts, listedNow); a cut draws its own pictures (pngCut). MEASURED with a picture a
+          // look: 0.26 s a look. Undo: the page's word `show` at this line in place of `listedNow`.
+          d.listedNow(0);
           const seen = d.foesDrawn(n);
           const hit = seen.foes.filter((f) => f.hit);
           const key = (f) => `${f.look}|${f.form}`;
-          const out = { end: g.end, step: g.step, tick: g.tick, pxPerL: g.pxPerL, foes: seen.foes.length, hits: hit.length, forms: [...new Set(seen.foes.map(key))], hitForms: [...new Set(hit.map(key))] };
+          const out = { end: g.end, step: g.step, tick: g.tick, pxPerL: g.pxPerL, foes: seen.foes.length, hits: hit.length, forms: [...new Set(seen.foes.map(key))], hitForms: [...new Set(hit.map(key))], sizes: Object.fromEntries(seen.foes.map((f) => [key(f), f.size])) };
           const cutAbout = (cx, cy, sidePx, stand) => {
             const x = Math.max(0, Math.min(W - sidePx, Math.round(cx - sidePx / 2))), y = Math.max(0, Math.min(H - sidePx, Math.round(cy - sidePx / 2)));
             const of = () => d.pngCut(0, x, y, sidePx, sidePx);
@@ -1251,11 +1267,12 @@ try {
           }
           if (cr && step >= cr[0] && step <= cr[1] && hit.length > best) { const k = d.riderNow(); out.crowd = { knight: k, hitIds: hit.map((f) => f.id), ...cutAbout(k.px, k.py, csd, null) }; }
           return out;
-        }, [s, nearL, want, taken, share, side, w.width, w.height, crowd, most, crowdSide, stood ? null : { from: Number(standAsked[0]), look: standAsked[1], form: standAsked[2], size: Number(standAsked[3]) }]);
+        }, [s, nearL, s <= to ? want : {}, taken, share, side, w.width, w.height, crowd, most, crowdSide, standSize > 0 ? { from: Number(standAsked[0]), look: standAsked[1], form: standAsked[2], size: standSize } : null]);
         end = got.end; last = got.step; looked += 1;
         if (end !== 'reached') break;
         for (const k of got.forms) forms.add(k);
         for (const k of got.hitForms) hitForms.add(k);
+        for (const [k, v] of Object.entries(got.sizes)) sizes[k] = v;
         const store = (states, stem) => {
           const files = {};
           for (const [state, url] of Object.entries(states)) {
@@ -1285,7 +1302,7 @@ try {
           crowdCut = { ...fact('the crowd about the knight at the step with the most foes at a hit', got.crowd, `hits-${name}-crowd`, false), knight: got.crowd.knight, hitIds: got.crowd.hitIds };
         }
       }
-      const facts = { window: name, width: w.width, height: w.height, seed, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, from, to, every, lastStep: last, stepsLooked: looked, end, share, nearL, cutPx: side, want, taken, stillWanted: wanted(), stood: standAsked === null ? null : stood, crowdAsked: crowd, crowdCutPx: crowdSide, formsSeen: [...forms].sort(), formsSeenAtAHit: [...hitForms].sort(), cuts, crowd: crowdCut };
+      const facts = { window: name, width: w.width, height: w.height, seed, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, from, to, every, lastStep: last, stepsLooked: looked, end, share, nearL, cutPx: side, want, taken, stillWanted: wanted(), stood: standAsked === null ? null : stood, crowdAsked: crowd, crowdCutPx: crowdSide, formsSeen: [...forms].sort(), formsSeenAtAHit: [...hitForms].sort(), sizesSeen: sizes, cuts, crowd: crowdCut };
       writeFileSync(at(`${OUT}/hits-${name}.json`), JSON.stringify(facts, null, 1));
       console.log(`effects still: hits-${name}.json: ${cuts.length} cuts${crowdCut ? `, the crowd of step ${crowdCut.step} (${crowdCut.foesHit} at a hit)` : ''}, looked at ${looked} steps to ${last} (${end})`);
       if (cuts.some((c) => c.wrapTurnsNothing === false || !c.backAsItWas) || (crowdCut && (!crowdCut.wrapTurnsNothing || !crowdCut.backAsItWas))) { failed = true; console.error(`effects still: ${name}: a cut's plain and whole, or its whole and back, are not one picture: see the facts`); }
