@@ -1,0 +1,1252 @@
+{
+ "row": "O2866",
+ "leaf": "Dusk Knight - A Rune Stone let go crumbles to grit, every tick, BEFORE and AFTER, a keep of 18 ticks as the dev pages stand-in and the games own of 6, Borderland Keep level 1, the computer - main c8fa7029 - 2984x3357.png",
+ "leafBytes": 2120954,
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "was": "b9a38f80e04b74692c7e56e0955665333fe36e78",
+ "cure": "f7f23abf13b42469f17bf3674b809c947260d69f",
+ "painters": {
+  "f7f23abf13b42469f17bf3674b809c947260d69f": "7ee78b5fb875be6606499c0911bbb59ac86d4ae3",
+  "b9a38f80e04b74692c7e56e0955665333fe36e78": "6cb9551a8c2c2b06b840ade554f1c517e3717129"
+ },
+ "page": {
+  "src/world/effects/dev/dev.ts": "3adeaf0ccf98a4078a39f2cdb818702cc044e721",
+  "src/world/effects/dev/still.mjs": "7390eaf2caf995270263cff7b9d98d2a2388f3ea"
+ },
+ "window": "wide",
+ "pxPerL": 106.6500436009423,
+ "lots": {
+  "fin-a": {
+   "blobs": {
+    "tag": "fin-a",
+    "head": "f7f23abf13b42469f17bf3674b809c947260d69f",
+    "when": "Dec 12, 2026, 7:25:20 PM MT",
+    "src/world/effects/stones.ts": "7ee78b5fb875be6606499c0911bbb59ac86d4ae3",
+    "src/world/effects/dev/dev.ts": "3adeaf0ccf98a4078a39f2cdb818702cc044e721",
+    "src/world/effects/dev/still.mjs": "7390eaf2caf995270263cff7b9d98d2a2388f3ea",
+    "words": "1262 1263,1264,1265,1266,1267,1268,1269 --stoneend 1262:18"
+   },
+   "rect": [
+    1240,
+    760,
+    380,
+    320
+   ],
+   "stills": [
+    {
+     "still": "level-wide-t1262-painted.png",
+     "tick": 1262,
+     "sha256": "ff3d5b66b1ef8947e6d406a1cfd0336a518c20357b89e621fcb9f74b9144fd9b",
+     "cutSha256": "045d60bb37bd0db3458cde694bcab975486dce9045b09097a396c1963b2a0fd4",
+     "outsideSha256": "ea361b76598d578aa90d2abc7b8880a687084897409b13701434d214eed5739f",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1263-painted.png",
+     "tick": 1263,
+     "sha256": "1a949dd0b40655d19656918e95de9d73895329a0ec73c5b235dc925edaea428c",
+     "cutSha256": "9ae5388af36fcd222d3aadcef641aab8da38b68a2a04ac8683a98635fd84d2ca",
+     "outsideSha256": "665d5dc57e7c6bf296a6414e65b26a28e8f3e19aeeb47cdc1f984fe583381034",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1264-painted.png",
+     "tick": 1264,
+     "sha256": "80c3382d7086774cd5101329dacfbb96f018ea15c028a4ff705d1ddb2ce2a0aa",
+     "cutSha256": "e804ce6d5a6e4cd4512f407ea5debc92fb1026b2cde04a9646d9806a112a03f4",
+     "outsideSha256": "8f0e8e97566b67c6a22b52b489c070b1af58af733182f52e0e8a9e718682c433",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1265-painted.png",
+     "tick": 1265,
+     "sha256": "4d060ae4388e026c90570035bb6ef3343499bc3a45d060d992a0449206aaed5b",
+     "cutSha256": "4b4eb0736e686bbd73ce8a62b27e939b7d1e4a275b2a140b0b1b6de69ed38b80",
+     "outsideSha256": "a5a5729db1d5f085ad533fcb0beaba8ab76b4f2d934615834ffd781c96df98f7",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1266-painted.png",
+     "tick": 1266,
+     "sha256": "bf7903de7262a527b16fb0f0397ebdc96e6e10ea04bb43607993a2e180c693a6",
+     "cutSha256": "2c742bfa527297eff372b12cf279cf1c47ce34312dd69d00e877dd3f7e9c92b9",
+     "outsideSha256": "478eda68fd6e83aab5a06cf16ba4ae862a191756ecc70e8de444cf4378d273ef",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1267-painted.png",
+     "tick": 1267,
+     "sha256": "7d2fa79501bd4c8422f131918e940994c536249ace792038c489c6632b061178",
+     "cutSha256": "2f371b27c76a90cbe2249f249a01d6a98ebafcdf58fe06641ee4330dec1834a1",
+     "outsideSha256": "923cf2a032a8b347d80fdec5418a3a0fb74a8d1f81a3f1132891c0412ead719a",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1268-painted.png",
+     "tick": 1268,
+     "sha256": "a435d1336486f17a926667c0c524e77de7ce1a4c10792ac8abf340e107d4fe40",
+     "cutSha256": "737a6b65f168015a576a2309c4579cbb0d8e5aa9927cd0e177058f4d87a49937",
+     "outsideSha256": "7c92d773f3d956d1573e4e38ddb76b3678849d2e3d15e2c4ee68494d384c2f1c",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1269-painted.png",
+     "tick": 1269,
+     "sha256": "fee59f3a09120e523cae17cb9c15307b86cde7f3eaeabff5afbdba6433ac6a21",
+     "cutSha256": "fc8433d481eec548e2960b8f58d236d61004a076be5cea4308e94d92bdf92427",
+     "outsideSha256": "d5cca062dbc28893ad7b9257eaa31a3f998c50b51df36ab662dd79040cf6cef4",
+     "wholeStays": false
+    }
+   ]
+  },
+  "fin-b": {
+   "blobs": {
+    "tag": "fin-b",
+    "head": "f7f23abf13b42469f17bf3674b809c947260d69f",
+    "when": "Dec 12, 2026, 7:26:31 PM MT",
+    "src/world/effects/stones.ts": "7ee78b5fb875be6606499c0911bbb59ac86d4ae3",
+    "src/world/effects/dev/dev.ts": "3adeaf0ccf98a4078a39f2cdb818702cc044e721",
+    "src/world/effects/dev/still.mjs": "7390eaf2caf995270263cff7b9d98d2a2388f3ea",
+    "words": "1262 1270,1271,1272,1273,1274,1275,1276 --stoneend 1262:18"
+   },
+   "rect": [
+    1240,
+    760,
+    380,
+    320
+   ],
+   "stills": [
+    {
+     "still": "level-wide-t1262-painted.png",
+     "tick": 1262,
+     "sha256": "ff3d5b66b1ef8947e6d406a1cfd0336a518c20357b89e621fcb9f74b9144fd9b",
+     "cutSha256": "045d60bb37bd0db3458cde694bcab975486dce9045b09097a396c1963b2a0fd4",
+     "outsideSha256": "ea361b76598d578aa90d2abc7b8880a687084897409b13701434d214eed5739f",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1270-painted.png",
+     "tick": 1270,
+     "sha256": "8aa9a45b5cbe7b50d0bcfc132405f7e4f0b2f053fe7b64c0d939450bf7d30772",
+     "cutSha256": "705e3eeb2fa3884e7d442d929df749e3df2198ee6ee2bf6a74c6f807cd0f8853",
+     "outsideSha256": "0fa6523d63a316941ddc49d07f6f946682f4d0b92a75d74c5071c6ac61b53d87",
+     "wholeStays": true
+    },
+    {
+     "still": "level-wide-t1271-painted.png",
+     "tick": 1271,
+     "sha256": "b92cd93a5aad467e7f3901b45c495027e6cac900713f852117796f617ad1e197",
+     "cutSha256": "855d61b71895c8b97dbd92281145b0a3b74f1ca2bcae1e9181885f6f4ad50d61",
+     "outsideSha256": "f20e826da493879604a47bd475278072361825f6c69fad18699eca8e15874689",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1272-painted.png",
+     "tick": 1272,
+     "sha256": "da652bf1f003dc6041e84859ec569dfc18a5e0e5989547c9705011fd46c7059f",
+     "cutSha256": "8597be668b7cb42d8744e4d630d97320450fc777cd42b0a82b7c184a852c3080",
+     "outsideSha256": "82e48a7f05039359e1dd6c855a42cb06ce465c9db7233b7a07127c7ed986876f",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1273-painted.png",
+     "tick": 1273,
+     "sha256": "d34759a1cb7ac8ffdd2b3ac9847046841f9ddab0ebf84d6bf943a506d9dbcd19",
+     "cutSha256": "2bdd103c92c064c3cadbf12c5eeb61c82d546f62f2331a4ad43af6748312005a",
+     "outsideSha256": "fc6098df326ac32b09d3b8b867307d50fddf9a9b88377129d3655acc77a57f1f",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1274-painted.png",
+     "tick": 1274,
+     "sha256": "6e1fff4449e16b0daa7990d49bcc8b8303b9f5ddcd73388c95a3f4b083ced15e",
+     "cutSha256": "b9bdbd2233066683a57cec09759b03b2d3fe1fffc806fcd23a3d246e95ce3ee7",
+     "outsideSha256": "c445545263568a2b863d8722f5d6ae8c4d0c4124f7783d2db2236791ea94c7a3",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1275-painted.png",
+     "tick": 1275,
+     "sha256": "bc3b100f67719beda8038d8b29ece8b84cd6837dae5cee2db821d93d5fe8bd1c",
+     "cutSha256": "f4778459c9888008b328a8b517e31cb670c6794e962044a8fed67e8e3b6558be",
+     "outsideSha256": "6c3017370ed0cff5a25737e23a3d1a13e02566dd5430b3f230f0f06ff97299a7",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1276-painted.png",
+     "tick": 1276,
+     "sha256": "5c98aef23c0070ca9893ab64df33144a61fedeff23a90ec5d7a917e52f9b1aec",
+     "cutSha256": "01ccb2740fe9bf19a0dbd11230c5c23661872e4ea451a5ff62f21ba757cc45a4",
+     "outsideSha256": "0f516cfaf329141c095b85e59c66ee734f7475a14da64f746b800287bf64e561",
+     "wholeStays": false
+    }
+   ]
+  },
+  "fin-c": {
+   "blobs": {
+    "tag": "fin-c",
+    "head": "f7f23abf13b42469f17bf3674b809c947260d69f",
+    "when": "Dec 12, 2026, 7:27:12 PM MT",
+    "src/world/effects/stones.ts": "7ee78b5fb875be6606499c0911bbb59ac86d4ae3",
+    "src/world/effects/dev/dev.ts": "3adeaf0ccf98a4078a39f2cdb818702cc044e721",
+    "src/world/effects/dev/still.mjs": "7390eaf2caf995270263cff7b9d98d2a2388f3ea",
+    "words": "1262 1277,1278,1279,1280,1281 --stoneend 1262:18"
+   },
+   "rect": [
+    1240,
+    760,
+    380,
+    320
+   ],
+   "stills": [
+    {
+     "still": "level-wide-t1262-painted.png",
+     "tick": 1262,
+     "sha256": "ff3d5b66b1ef8947e6d406a1cfd0336a518c20357b89e621fcb9f74b9144fd9b",
+     "cutSha256": "045d60bb37bd0db3458cde694bcab975486dce9045b09097a396c1963b2a0fd4",
+     "outsideSha256": "ea361b76598d578aa90d2abc7b8880a687084897409b13701434d214eed5739f",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1277-painted.png",
+     "tick": 1277,
+     "sha256": "9735f83a840730031697d6ec945f1133b5accde6698df2fbc0ef35e1dc5095ce",
+     "cutSha256": "b12f2ab2b80143ccafbd71dbeb38daa5c49404dd7888c692b85878f3956763b6",
+     "outsideSha256": "d8a3a10c3dbcc823f542e406f0e9bd070a1baaa40ad58412cce282917b60b051",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1278-painted.png",
+     "tick": 1278,
+     "sha256": "7e5ed46dbf5e2ea1d3dd11affee41c5e86cc82e6587b90e5eed2629ad7f2403b",
+     "cutSha256": "2ea89aa701e6470eae4284dfb2faf21c9c690a7fc9ad51429049f113ffcf860d",
+     "outsideSha256": "cfe84ed1f3023bec66de03ff3ff61011fd27b9e5c088aa9459f1b4b681fad11d",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1279-painted.png",
+     "tick": 1279,
+     "sha256": "d56f1841d8ebdb80c21e0942b8863311c6abbf89a2992e4f96171f4c8dd4873e",
+     "cutSha256": "69dec359ad24a7c29e5a4fdfff501dc0d55d6f916a1e302cbe0203b403f381b5",
+     "outsideSha256": "30bf41aaba3423f570bfe8b2b1fbf7d97af5745e973426db9b02ee2142c39808",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1280-painted.png",
+     "tick": 1280,
+     "sha256": "46f6f2c091c9025c94b1c73b3648d93aebab874d859d0d0fce31b09af8eda596",
+     "cutSha256": "72f8f05629bfb44045356f4222102c79728917e7667f8abc63a99d5c31a798a0",
+     "outsideSha256": "0b6948cdff24225707d442d7262bd4aa9abc5dc07f1d8c4e5ee0e97b819d8241",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1281-painted.png",
+     "tick": 1281,
+     "sha256": "295399d19dd08ab35d4cb54ccecb56035269f60fd4de526a0c6c11f116117d10",
+     "cutSha256": "6f4e42919b39b5de5d57d7d4312650bc59cafef95d88df1b15fb02fca74f056e",
+     "outsideSha256": "d4b09ea04186b86f177e068893df74e407828897083ae4fb52878f72427b73e4",
+     "wholeStays": false
+    }
+   ]
+  },
+  "bef-a": {
+   "blobs": {
+    "tag": "bef-a",
+    "head": "f7f23abf13b42469f17bf3674b809c947260d69f",
+    "when": "Dec 12, 2026, 7:32:04 PM MT",
+    "src/world/effects/stones.ts": "6cb9551a8c2c2b06b840ade554f1c517e3717129",
+    "src/world/effects/dev/dev.ts": "3adeaf0ccf98a4078a39f2cdb818702cc044e721",
+    "src/world/effects/dev/still.mjs": "7390eaf2caf995270263cff7b9d98d2a2388f3ea",
+    "words": "1262 1263,1264,1265,1266,1267,1268,1269 --stoneend 1262:18"
+   },
+   "rect": [
+    1240,
+    760,
+    380,
+    320
+   ],
+   "stills": [
+    {
+     "still": "level-wide-t1262-painted.png",
+     "tick": 1262,
+     "sha256": "ff3d5b66b1ef8947e6d406a1cfd0336a518c20357b89e621fcb9f74b9144fd9b",
+     "cutSha256": "045d60bb37bd0db3458cde694bcab975486dce9045b09097a396c1963b2a0fd4",
+     "outsideSha256": "ea361b76598d578aa90d2abc7b8880a687084897409b13701434d214eed5739f",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1263-painted.png",
+     "tick": 1263,
+     "sha256": "de6d1ed2b774cd20071fa0cbc8a2c237dadd4c98c1f475c79afdfe6b9a675ba7",
+     "cutSha256": "66dbd325c24684142a77f42b0bd0c8c59cf60b0e28ebcd2fba106873463668c9",
+     "outsideSha256": "6082f9ead3877c3582f29ba55d312de1dee620c1df86a60c4e01bb1b45878cea",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1264-painted.png",
+     "tick": 1264,
+     "sha256": "4d8ee3e7faae7ebbdbddeae17b6e396bcd8d8d3578296f685c9b0faefa6010b3",
+     "cutSha256": "175ad1da9d79f0c5c2c593a818bdcf22fe13f3a72c2c5c85439c2d364f3a1162",
+     "outsideSha256": "7358dae84a8d05fc9dc1656afd0335f630c9efff8b28fc94bb84fd763f68bef5",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1265-painted.png",
+     "tick": 1265,
+     "sha256": "d65adb626ca82fd01d0c832007abcc44fe803f51f22cadf08c60de38d3de20f1",
+     "cutSha256": "5cfae8b75e07846acf10e76f3ef8763f3a061dce6974a4fcf5a943c766687618",
+     "outsideSha256": "ddba77b0b50d9e6a3835704bec1f0c4e4b093e20bbbdc6b5af81ac9154ffa699",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1266-painted.png",
+     "tick": 1266,
+     "sha256": "0bfc4f163e4c38c8d0bdef2093ab819b9318cc6202cb814e436919ecf5435b4b",
+     "cutSha256": "a2c8829117ebcad9b349ecce1d76c0aab0b496d1cf6ac3d6dd67d1ba905bdf47",
+     "outsideSha256": "4460e4873652bcb1504b1dade082f191c1c6427f693d01250d9d3c4ce31dbca7",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1267-painted.png",
+     "tick": 1267,
+     "sha256": "8110abf3aec3306821ca30fdf989d662ecd6b52bf9b6b598667a0f5f005d9fa9",
+     "cutSha256": "08db1f4d56593c7f7c2553f9f7d80cf3f40f8ba011abc036e0354dc5e8548dd1",
+     "outsideSha256": "763e726a9fc681c3ab902212eff5c798a799eb4c5af5226da2e4b94e0546e8f1",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1268-painted.png",
+     "tick": 1268,
+     "sha256": "4e9f7e97b8d00a0bc8b2282e147ab4818872013e05e241065a71352b6643867a",
+     "cutSha256": "57ded877d0c0624647eb05f1255cf2fa827a09184137308f6b6aa87b24fe48c2",
+     "outsideSha256": "fedbdd829090b85780166cc5a0a1162d18a33254b0dc78b5384145ebed4c2d37",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1269-painted.png",
+     "tick": 1269,
+     "sha256": "60ccd1aa79b7ab31a8b7d7f6fe3388c4a7e9441b8a300846aa8c379acfc5c738",
+     "cutSha256": "baa9f3c8438975e91b2f469d2aeaa5a45ffea26ba545486397ec8e614233b4b3",
+     "outsideSha256": "ccb82539bd6f32ddd1a6ab3180a1e8aacde84cd7ba43697d8e94164cb9d52367",
+     "wholeStays": false
+    }
+   ]
+  },
+  "bef-b": {
+   "blobs": {
+    "tag": "bef-b",
+    "head": "f7f23abf13b42469f17bf3674b809c947260d69f",
+    "when": "Dec 12, 2026, 7:32:40 PM MT",
+    "src/world/effects/stones.ts": "6cb9551a8c2c2b06b840ade554f1c517e3717129",
+    "src/world/effects/dev/dev.ts": "3adeaf0ccf98a4078a39f2cdb818702cc044e721",
+    "src/world/effects/dev/still.mjs": "7390eaf2caf995270263cff7b9d98d2a2388f3ea",
+    "words": "1262 1270,1271,1272,1273,1274,1275,1276 --stoneend 1262:18"
+   },
+   "rect": [
+    1240,
+    760,
+    380,
+    320
+   ],
+   "stills": [
+    {
+     "still": "level-wide-t1262-painted.png",
+     "tick": 1262,
+     "sha256": "ff3d5b66b1ef8947e6d406a1cfd0336a518c20357b89e621fcb9f74b9144fd9b",
+     "cutSha256": "045d60bb37bd0db3458cde694bcab975486dce9045b09097a396c1963b2a0fd4",
+     "outsideSha256": "ea361b76598d578aa90d2abc7b8880a687084897409b13701434d214eed5739f",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1270-painted.png",
+     "tick": 1270,
+     "sha256": "8af6d081381410d96c4623387879088859afd410d3049475f5d689f21373391d",
+     "cutSha256": "aa518aed4cd2d6d99e96bc3abd27dd5581147eb7b41a62583db2e29d72cb1660",
+     "outsideSha256": "422af0f9844ffb950525e7d6f28fc9eba94e5cb398d12d30016ef9cdb25d7b69",
+     "wholeStays": true
+    },
+    {
+     "still": "level-wide-t1271-painted.png",
+     "tick": 1271,
+     "sha256": "3060c9da8907ef89ef242961e1d1a6a3ada6e5092e47347bebf445424aeb1a7a",
+     "cutSha256": "abc2f303d3ede628b6efa93ef0b6fd0718379104217b44b883dbda75754d31e3",
+     "outsideSha256": "eb2bfa00994b25dc6f6a2638e92273a09dc49654be555d4848485272c0f21fe5",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1272-painted.png",
+     "tick": 1272,
+     "sha256": "831dcd22575cb4512487dcffecce214377579e57bdd1078bb171bbfc2ab1ad80",
+     "cutSha256": "f9d51755cef5eb78359a2ea9904336da887dbcc049806e93097c0af7b8379712",
+     "outsideSha256": "2e1e0237c6a50bd3cc2a01384c2a3d6cb07160732d4f8760eba7385812e37787",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1273-painted.png",
+     "tick": 1273,
+     "sha256": "05b5dc830685c7c4716c823bdac4e363d80b5c98c772176cf514574a3ff9e847",
+     "cutSha256": "6c52125249b1772dfa761863acc5777291b8b887f65e2be71a39600f7cb03986",
+     "outsideSha256": "1fd2c22615c92f376b766bf5a9d7f4620b998880c18c940bed30f193c7c23ff8",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1274-painted.png",
+     "tick": 1274,
+     "sha256": "97cc1e538b0905eb2791d4ffe57567f036e1d137e9d2fb1bb9c682d0e87d0992",
+     "cutSha256": "4046acd0d06122c13a8399509a85e84031c3167b8084abf3938ddc67e47c6642",
+     "outsideSha256": "569e9321795c454e2a73df60f1e1150b3ed5567e5ed8a8a83b51510c36a04700",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1275-painted.png",
+     "tick": 1275,
+     "sha256": "b5bf07bb2460a6b23508c39908834192df1c36cb0fecd1d69072eafd51bfd9e9",
+     "cutSha256": "aeca776b3a3cf51d187f876fef0d1aa06d6da97af33d51dc5f0d7434e5329a23",
+     "outsideSha256": "9817d19e3a8b851c64220c589e69fc9caf8deb2de283f5f1df7366782ee77514",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1276-painted.png",
+     "tick": 1276,
+     "sha256": "668101415b2437a563dc5bc5f3ddce50b2c7ca6fac3c2d93678affc2ef5b8ec3",
+     "cutSha256": "0a551c2a416394aa69d1447da04a2062b6d9a33ea3d401264eb86f086d70e34e",
+     "outsideSha256": "64c4b8f855402f3d87f866ba9a678817924620519de790c896185a71173fb943",
+     "wholeStays": false
+    }
+   ]
+  },
+  "bef-c": {
+   "blobs": {
+    "tag": "bef-c",
+    "head": "f7f23abf13b42469f17bf3674b809c947260d69f",
+    "when": "Dec 12, 2026, 7:33:21 PM MT",
+    "src/world/effects/stones.ts": "6cb9551a8c2c2b06b840ade554f1c517e3717129",
+    "src/world/effects/dev/dev.ts": "3adeaf0ccf98a4078a39f2cdb818702cc044e721",
+    "src/world/effects/dev/still.mjs": "7390eaf2caf995270263cff7b9d98d2a2388f3ea",
+    "words": "1262 1277,1278,1279,1280,1281 --stoneend 1262:18"
+   },
+   "rect": [
+    1240,
+    760,
+    380,
+    320
+   ],
+   "stills": [
+    {
+     "still": "level-wide-t1262-painted.png",
+     "tick": 1262,
+     "sha256": "ff3d5b66b1ef8947e6d406a1cfd0336a518c20357b89e621fcb9f74b9144fd9b",
+     "cutSha256": "045d60bb37bd0db3458cde694bcab975486dce9045b09097a396c1963b2a0fd4",
+     "outsideSha256": "ea361b76598d578aa90d2abc7b8880a687084897409b13701434d214eed5739f",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1277-painted.png",
+     "tick": 1277,
+     "sha256": "d2b9ad17e3e69f58536ca5178c061f079f9d61ac1ea23da50e6efd7ea3820aac",
+     "cutSha256": "96aa43c6b871331169af2e53baac966e533916c1c8dae66b5f5ce271d3d9f0b2",
+     "outsideSha256": "986dc640e6c7a9103a29798c1c0fdebdccdcfcdad29cd022e47ba36280be353c",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1278-painted.png",
+     "tick": 1278,
+     "sha256": "be421b5af3f5793b4dd15ad558d1dd7513e803a2ee840a73eb5e54551141c408",
+     "cutSha256": "2f4c96079e5e46431b7de0e5de0516a69cb03c359029eee1416ebea1f9530ddb",
+     "outsideSha256": "cb36d58b4fc290428adb3857735b6f902ca169f6393ee225f18e9763f794f365",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1279-painted.png",
+     "tick": 1279,
+     "sha256": "bc62a34d0d36b6fbe918c961d5bf7601c1ff2294b9752042998a679585aa8ba9",
+     "cutSha256": "d0c073108a0a59521c31a789680a7fc3e6d0e40cce0e41d3b7280c4406dc6c1f",
+     "outsideSha256": "31fa684c294c2b835e62661131ae07413c6832cfa57093fcce4a1598c6a757da",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1280-painted.png",
+     "tick": 1280,
+     "sha256": "218edb40a7542bd9f39def49fad3e6f9e1f976e3b73224e30b9ad61b0c0cbe2c",
+     "cutSha256": "5e121d4495b12705499195f636f3e3098147a7e76d93e6d219c10ee8aa7607ff",
+     "outsideSha256": "2a83876d54630dc0c60662ed6ebd8eea7041579a033e3fcf763b4d0ff1bb657f",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1281-painted.png",
+     "tick": 1281,
+     "sha256": "295399d19dd08ab35d4cb54ccecb56035269f60fd4de526a0c6c11f116117d10",
+     "cutSha256": "6f4e42919b39b5de5d57d7d4312650bc59cafef95d88df1b15fb02fca74f056e",
+     "outsideSha256": "d4b09ea04186b86f177e068893df74e407828897083ae4fb52878f72427b73e4",
+     "wholeStays": false
+    }
+   ]
+  },
+  "fin-still": {
+   "blobs": {
+    "tag": "fin-still",
+    "head": "f7f23abf13b42469f17bf3674b809c947260d69f",
+    "when": "Dec 12, 2026, 7:30:35 PM MT",
+    "src/world/effects/stones.ts": "7ee78b5fb875be6606499c0911bbb59ac86d4ae3",
+    "src/world/effects/dev/dev.ts": "3adeaf0ccf98a4078a39f2cdb818702cc044e721",
+    "src/world/effects/dev/still.mjs": "7390eaf2caf995270263cff7b9d98d2a2388f3ea",
+    "words": "1262 1264,1267,1270,1273,1276,1279 --stoneend 1262:18:still"
+   },
+   "rect": [
+    1240,
+    760,
+    380,
+    320
+   ],
+   "stills": [
+    {
+     "still": "level-wide-t1262-painted.png",
+     "tick": 1262,
+     "sha256": "ff3d5b66b1ef8947e6d406a1cfd0336a518c20357b89e621fcb9f74b9144fd9b",
+     "cutSha256": "045d60bb37bd0db3458cde694bcab975486dce9045b09097a396c1963b2a0fd4",
+     "outsideSha256": "ea361b76598d578aa90d2abc7b8880a687084897409b13701434d214eed5739f",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1264-painted.png",
+     "tick": 1264,
+     "sha256": "c4bc229d89994900de21b610c04f4fb8c08caf7ebbf317fc15b2c5df677c4b1b",
+     "cutSha256": "44d4b47edcd73a425b76e90bc5b8a9bffc6c745ab95f421b529ad3c5be766725",
+     "outsideSha256": "2f6e0e872cefff20e1080718469f847d6e91913813718a38ffd8195232f43147",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1267-painted.png",
+     "tick": 1267,
+     "sha256": "ae178a3f615a7e213328c14f503fe360a658493405080a9ddf79233b4cf9ec43",
+     "cutSha256": "303bbe09a298db9559d656e44537f1020c4bd65a19f3f0594f7589d164848092",
+     "outsideSha256": "93fc92b720bc87d50481eeec82f30349e4bc82950240f12f1faf488600709555",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1270-painted.png",
+     "tick": 1270,
+     "sha256": "c81b2b0811408b18925f52f3f6e90845d360a17db95325a273a4c1a166e5b9c6",
+     "cutSha256": "a2f339b576f3cf78f45e5f8925f5fe3a4cff5b6ff1a16fda45dfddde5512df9d",
+     "outsideSha256": "9f61de6ebf7ced9c66db2310f73608690c05c70deb7106effec14ae10a142beb",
+     "wholeStays": true
+    },
+    {
+     "still": "level-wide-t1273-painted.png",
+     "tick": 1273,
+     "sha256": "d34759a1cb7ac8ffdd2b3ac9847046841f9ddab0ebf84d6bf943a506d9dbcd19",
+     "cutSha256": "2bdd103c92c064c3cadbf12c5eeb61c82d546f62f2331a4ad43af6748312005a",
+     "outsideSha256": "fc6098df326ac32b09d3b8b867307d50fddf9a9b88377129d3655acc77a57f1f",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1276-painted.png",
+     "tick": 1276,
+     "sha256": "5c98aef23c0070ca9893ab64df33144a61fedeff23a90ec5d7a917e52f9b1aec",
+     "cutSha256": "01ccb2740fe9bf19a0dbd11230c5c23661872e4ea451a5ff62f21ba757cc45a4",
+     "outsideSha256": "0f516cfaf329141c095b85e59c66ee734f7475a14da64f746b800287bf64e561",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1279-painted.png",
+     "tick": 1279,
+     "sha256": "d56f1841d8ebdb80c21e0942b8863311c6abbf89a2992e4f96171f4c8dd4873e",
+     "cutSha256": "69dec359ad24a7c29e5a4fdfff501dc0d55d6f916a1e302cbe0203b403f381b5",
+     "outsideSha256": "30bf41aaba3423f570bfe8b2b1fbf7d97af5745e973426db9b02ee2142c39808",
+     "wholeStays": false
+    }
+   ]
+  },
+  "mute-a": {
+   "blobs": {
+    "tag": "mute-a",
+    "head": "f7f23abf13b42469f17bf3674b809c947260d69f",
+    "when": "Dec 12, 2026, 7:28:07 PM MT",
+    "src/world/effects/stones.ts": "7ee78b5fb875be6606499c0911bbb59ac86d4ae3",
+    "src/world/effects/dev/dev.ts": "3adeaf0ccf98a4078a39f2cdb818702cc044e721",
+    "src/world/effects/dev/still.mjs": "7390eaf2caf995270263cff7b9d98d2a2388f3ea",
+    "words": "1262 1263,1264,1265,1266,1267,1268,1269 --muteshapes rune_stones"
+   },
+   "rect": [
+    1240,
+    760,
+    380,
+    320
+   ],
+   "stills": [
+    {
+     "still": "level-wide-t1262-painted.png",
+     "tick": 1262,
+     "sha256": "42a96c4c02109bf2f82c93a2b538332a51e53c8cffd03efc9e56659849fd01fe",
+     "cutSha256": "b507da28fa5a191d2db1f8ec714edabc42876338bae3d9edb65dc85022c65dbc",
+     "outsideSha256": "58c0180ab432a9806f8c51eb985fb45444dc36f15e2756709e72eec71d335ad6",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1263-painted.png",
+     "tick": 1263,
+     "sha256": "2130b6411acc772cd7a958e9c7426760e09f3b811db32c96c2e911098b6f2994",
+     "cutSha256": "8d073586ff396aa2006eef11ef7be60afbf35f4a8fd116d546f50cb4b406fc21",
+     "outsideSha256": "a2da1568f7d55585d8a2ed24e50aa23a4afc465f2f04f5dd090cd66c0f1cc02c",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1264-painted.png",
+     "tick": 1264,
+     "sha256": "3b386d3ffc6813859ae6d11e88857f19210a77cf1be79cc22ea64ecc9f5f666e",
+     "cutSha256": "4b6c8fcfaa56869d8935aa0d2bf0e3d58eeb3d1da4cf6cc54e2bf300496eebbf",
+     "outsideSha256": "03f59f485cf432c2f914c3f4fcffde6244b6719f59f9dacd5bc3d6d1ce53bee0",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1265-painted.png",
+     "tick": 1265,
+     "sha256": "5c99ef5ef0480e568a2c4f30b77c0f9412130cba5f14c078803eb3b72678fbba",
+     "cutSha256": "fccea64dd304538329def58a0b9d8c159efa0be3dd5ea05fc917f5f7c63d335d",
+     "outsideSha256": "c957accda315e53880421ba1a819a59c534eeeaccc95c2c982757aa1ae3a6bfb",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1266-painted.png",
+     "tick": 1266,
+     "sha256": "6ad6cb547337dbe294bd3b8c4844c42f2de8bf8fc752fd09c91cea33eaad3833",
+     "cutSha256": "c309cc6c1de3f44a04e534b1cefb9c7c685aea47bcb05961bc97a88a00fe6878",
+     "outsideSha256": "788dc9033a3fdbfea2bfb559436f00d76a7a4f4020fdcd62ee71cdbceccd2edf",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1267-painted.png",
+     "tick": 1267,
+     "sha256": "1eaa763022b8953fd7eda0372a753a06c6eced2b053492fa8e5e670efb1697aa",
+     "cutSha256": "138dc7cb59f41747fb1b0c0717613dd6a49907efd4cf084a6348fbd0318dca7f",
+     "outsideSha256": "80cc1d97782bbbf84f4ef0c21f4e6bfa62d656f7bd7ec2d34f06a16c5fd1ed0a",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1268-painted.png",
+     "tick": 1268,
+     "sha256": "24c3f6dd5a2aec1a0047183b1f5699be2d58641fe15917b712f7fb8af716527c",
+     "cutSha256": "21df15fd78803815a9ad1cb8df2c35f7cfcd3f5b16b4a13313866d8c7c11a21f",
+     "outsideSha256": "85450d70908fca33675c15f41d1073ef5f087c12a7d05ca8d0db6c1f2ca058e7",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1269-painted.png",
+     "tick": 1269,
+     "sha256": "dcdb37e3d5f8d9fcdc9b39b1ea1d85991b7ac55200db7f5272b44ed3163792c2",
+     "cutSha256": "7fb52d9ded1b124deebc7c64efc57fedf3bd854e741092d6e5411c72dab13030",
+     "outsideSha256": "da95af65508e5f4827ba0e575baa73268890401ccc8e5999bfeb7a9c1caed270",
+     "wholeStays": false
+    }
+   ]
+  },
+  "mute-b": {
+   "blobs": {
+    "tag": "mute-b",
+    "head": "f7f23abf13b42469f17bf3674b809c947260d69f",
+    "when": "Dec 12, 2026, 7:28:48 PM MT",
+    "src/world/effects/stones.ts": "7ee78b5fb875be6606499c0911bbb59ac86d4ae3",
+    "src/world/effects/dev/dev.ts": "3adeaf0ccf98a4078a39f2cdb818702cc044e721",
+    "src/world/effects/dev/still.mjs": "7390eaf2caf995270263cff7b9d98d2a2388f3ea",
+    "words": "1262 1270,1271,1272,1273,1274,1275,1276 --muteshapes rune_stones"
+   },
+   "rect": [
+    1240,
+    760,
+    380,
+    320
+   ],
+   "stills": [
+    {
+     "still": "level-wide-t1262-painted.png",
+     "tick": 1262,
+     "sha256": "42a96c4c02109bf2f82c93a2b538332a51e53c8cffd03efc9e56659849fd01fe",
+     "cutSha256": "b507da28fa5a191d2db1f8ec714edabc42876338bae3d9edb65dc85022c65dbc",
+     "outsideSha256": "58c0180ab432a9806f8c51eb985fb45444dc36f15e2756709e72eec71d335ad6",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1270-painted.png",
+     "tick": 1270,
+     "sha256": "8b2f4d2930b6da52ffbc1912c2be35c468912da33dfad32b38b2ab5c130ab533",
+     "cutSha256": "5def8aa154434f7b789ae800e97bc919417f86695b26e3a7da6b98c1a405b197",
+     "outsideSha256": "3a43537f15c68acea56c6999ab3df2e8d2499f54e4922027d84d17bfed1d5b33",
+     "wholeStays": true
+    },
+    {
+     "still": "level-wide-t1271-painted.png",
+     "tick": 1271,
+     "sha256": "0098f209b9ec2268546c0e85364fce490dc60396302b62cc9ab8a4c74df9ef5f",
+     "cutSha256": "b7efec0efafe27a4eb81294109518088614bd0c6d1e57f18bae17e1ed29ab35d",
+     "outsideSha256": "bfc143156a78bf899070784d2e65c68d6d2312e331f26dc7cb585616d8b3eb46",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1272-painted.png",
+     "tick": 1272,
+     "sha256": "0c6d3c85b4398fb75a484f8d93ff42454c4b2aebefaf63e69c2e16503ceda8cf",
+     "cutSha256": "6150adcd5d46344dc1544f12c73c225875d6b315ae4a0d570b891beae727bba6",
+     "outsideSha256": "e8dc441278978700803594f3930c5d3afcc5e2d488af39696c63a0bb07a7a015",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1273-painted.png",
+     "tick": 1273,
+     "sha256": "dcc13ce3c623d90ba077b5f9db5b7d9ced7648117df5d8bc0bc83f3bb83c5b9d",
+     "cutSha256": "f9da3969d906169e055a51b6275116575e59276fc26322f469f9eebd943a4475",
+     "outsideSha256": "2b84c5baf42948c20c48c0cf7b81f61802e919bddd1b1c9999f8970de42115a6",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1274-painted.png",
+     "tick": 1274,
+     "sha256": "a8110e466d9c4527252569068581a01ccad3c2cebf03ac1a155be183a23a6c06",
+     "cutSha256": "eeb092e1329223ca13ea2d87378295d346e6a39ae245f8baefbbb08969f92153",
+     "outsideSha256": "2e69f34115d7bd18e33c24568e50ab884b7badfeff69af7a3b662a39d248ca02",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1275-painted.png",
+     "tick": 1275,
+     "sha256": "d76beecbff3cebe8eea53848730766aa11cc7faaac0ef531e917aff27dbb6388",
+     "cutSha256": "02ceff670213bd5717be55697e1c32cd552c9e6934c6bb73bad46291a5084276",
+     "outsideSha256": "3131ba9eac0c86ddb895e1b65a6c071670276dafabd470482ee33a785c4cac05",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1276-painted.png",
+     "tick": 1276,
+     "sha256": "41a8a1b9f45d7eb39cc79df39500d6ee102e15f23392081abd1e137e9fdf681f",
+     "cutSha256": "44b234bbd890e179b490ef5f7a7bc2fcd8f0b7bfc1cc386735176de1dbbd3b09",
+     "outsideSha256": "8afa735488e9b18a0a36ed2126784bf02b565116f1f0beff714667cd89d29f30",
+     "wholeStays": false
+    }
+   ]
+  },
+  "mute-c": {
+   "blobs": {
+    "tag": "mute-c",
+    "head": "f7f23abf13b42469f17bf3674b809c947260d69f",
+    "when": "Dec 12, 2026, 7:29:27 PM MT",
+    "src/world/effects/stones.ts": "7ee78b5fb875be6606499c0911bbb59ac86d4ae3",
+    "src/world/effects/dev/dev.ts": "3adeaf0ccf98a4078a39f2cdb818702cc044e721",
+    "src/world/effects/dev/still.mjs": "7390eaf2caf995270263cff7b9d98d2a2388f3ea",
+    "words": "1262 1277,1278,1279,1280,1281 --muteshapes rune_stones"
+   },
+   "rect": [
+    1240,
+    760,
+    380,
+    320
+   ],
+   "stills": [
+    {
+     "still": "level-wide-t1262-painted.png",
+     "tick": 1262,
+     "sha256": "42a96c4c02109bf2f82c93a2b538332a51e53c8cffd03efc9e56659849fd01fe",
+     "cutSha256": "b507da28fa5a191d2db1f8ec714edabc42876338bae3d9edb65dc85022c65dbc",
+     "outsideSha256": "58c0180ab432a9806f8c51eb985fb45444dc36f15e2756709e72eec71d335ad6",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1277-painted.png",
+     "tick": 1277,
+     "sha256": "37720512289ca9456719461004ec8ea0c96ee808054afdc10e272226889da494",
+     "cutSha256": "e383bbe2f93826aef7f58a17f557bc73c37de79a828f72630ef884c007397a5b",
+     "outsideSha256": "e848bc37c046a435f8e4b12d037b0353943943f1fc57c258e486b55d87719990",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1278-painted.png",
+     "tick": 1278,
+     "sha256": "4588333707bb07533c8a478f241cdea6de422ef15bf3b49a87d16616893ca4e2",
+     "cutSha256": "bf15cae8bcb7b71a90f67a5819574f317330c9594176066b4bbde7f3035e2449",
+     "outsideSha256": "92af9dc2c675ab2b06098250d5e1af8f317bb60505d5f5b98e8684d8b6fa79fa",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1279-painted.png",
+     "tick": 1279,
+     "sha256": "057cd188c51f053f84ae853939247300c0e0a57c024fb4a5b9f2e9db579ed4f1",
+     "cutSha256": "bb31b48bbf6bc668f7c7c593564ac9f934686395d3918414430d300292fd6b22",
+     "outsideSha256": "c9a547012782f3a16dc24474ba2b7baff9afe3de600b918b653b7fdc6465fe72",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1280-painted.png",
+     "tick": 1280,
+     "sha256": "850216f73beb5859f6fc13b353ad54a7279b16de47713523fdc1bf20bafe1421",
+     "cutSha256": "005002ddc5e9a9bdf88b6dfd914952ad61e4a03ace6c2d931b377a9064f9631f",
+     "outsideSha256": "ccb776a4f2b3b6262492972b7461376f266db434eb3198e0ab75db0b71af7b66",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1281-painted.png",
+     "tick": 1281,
+     "sha256": "295399d19dd08ab35d4cb54ccecb56035269f60fd4de526a0c6c11f116117d10",
+     "cutSha256": "6f4e42919b39b5de5d57d7d4312650bc59cafef95d88df1b15fb02fca74f056e",
+     "outsideSha256": "d4b09ea04186b86f177e068893df74e407828897083ae4fb52878f72427b73e4",
+     "wholeStays": false
+    }
+   ]
+  },
+  "fin-end": {
+   "blobs": {
+    "tag": "fin-end",
+    "head": "f7f23abf13b42469f17bf3674b809c947260d69f",
+    "when": "Dec 12, 2026, 7:31:12 PM MT",
+    "src/world/effects/stones.ts": "7ee78b5fb875be6606499c0911bbb59ac86d4ae3",
+    "src/world/effects/dev/dev.ts": "3adeaf0ccf98a4078a39f2cdb818702cc044e721",
+    "src/world/effects/dev/still.mjs": "7390eaf2caf995270263cff7b9d98d2a2388f3ea",
+    "words": "1238 1239,1240,1241,1242,1243,1244,1245"
+   },
+   "rect": [
+    560,
+    60,
+    380,
+    320
+   ],
+   "stills": [
+    {
+     "still": "level-wide-t1238-painted.png",
+     "tick": 1238,
+     "sha256": "a99ca1e82666f470883c4de4a72e77e63655b6b1c80c7f14ecb07d2e7e5f8925",
+     "cutSha256": "9d18803f6e4fa20e1bfeaed4a40e81df38343cc22d99e8dec8c20022bc3af2a1",
+     "outsideSha256": "e065e8cb77f4dad1acc3ef60c70286c9ddb3f904aa8b78ed9d87ddd5cfbb8bef",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1239-painted.png",
+     "tick": 1239,
+     "sha256": "01f28f542e0c20860d1d35949f9dca92ab0e43474c22ea9a53a591e0276137e6",
+     "cutSha256": "f42fdf3c21df210408cfa305177646ca184354511c66f805e2087fb9e6bcda52",
+     "outsideSha256": "96aa5bebf2ba99b0439f31d62326b97938c38b72ca60dff4f7a2ad52920371d4",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1240-painted.png",
+     "tick": 1240,
+     "sha256": "a0b5de8fdb653db5ab4277a386525704d87fe169b4b2f771eee6088c7cba1bc6",
+     "cutSha256": "3f239417e845b907596d70ffd3c38e4b632f0e0945c591cdebd8499358e8b4b8",
+     "outsideSha256": "ecda9f60b1adf0a6847b46f64865668af548225cc3df66f67257a2289e268f80",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1241-painted.png",
+     "tick": 1241,
+     "sha256": "9ae1e8879e45ca598f670d0b76e82f5283d5ae2d0d990366f4d74dbb97af2cc4",
+     "cutSha256": "1a6a6b3d40eb85d3a27be7c78204eaaea450d4b424b3e59103476c0bd839b723",
+     "outsideSha256": "9c7cc8653654ae0b76b329fab0e088066fb9850674db723400de4bba2d82b909",
+     "wholeStays": true
+    },
+    {
+     "still": "level-wide-t1242-painted.png",
+     "tick": 1242,
+     "sha256": "af58524cf805a054c48f55ef9e656695f1dcb19c277cbab68300f669cab0282d",
+     "cutSha256": "8fd6d24db515b401b7d25869d65afbf59da3ffbb328d7f5a3a1370eff7dcf284",
+     "outsideSha256": "7a8b9b3a1841037d3a506ede21d393fd9a9f4a9f42d79d379e6e0c546351aeac",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1243-painted.png",
+     "tick": 1243,
+     "sha256": "4518abd3ef3ed5e392950dea13fc3a6a8fa2f089facb7b693a6d10eaa8d7c057",
+     "cutSha256": "3a2b85773dada769a83f50807290066a8d72e9f2b041b07f8c5bd76ae0ecb2fd",
+     "outsideSha256": "834eb131de68ecd1a982eea4ac6d94a727a5caa60f3ba9aea5abca31f79c5af6",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1244-painted.png",
+     "tick": 1244,
+     "sha256": "7fc0679052bbd7f897489b74e17a1a1a88ca0251f6c27a2080c8eb231e9a1229",
+     "cutSha256": "6625d44bbed670f6a08d8e1de30403b554d6794eccc2c7048ae96efa0e5574a5",
+     "outsideSha256": "7cdc0698506f6ac15ddb2885ce87897a8560fcd8af13f403902fe58e625a1818",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1245-painted.png",
+     "tick": 1245,
+     "sha256": "034587024c029a1a0fc6afe24dc4abd33adba0124fc24e5b85d1bfaed11d5ab8",
+     "cutSha256": "4006f1dd3a30d321ff0d17e753e861edd15f47fda1f20e04311f98e8f54ac9d9",
+     "outsideSha256": "6b3519f033bb865067b65fdfd72964801db1faac202672f621ac82e12f542269",
+     "wholeStays": false
+    }
+   ]
+  },
+  "bef-end": {
+   "blobs": {
+    "tag": "bef-end",
+    "head": "f7f23abf13b42469f17bf3674b809c947260d69f",
+    "when": "Dec 12, 2026, 7:33:53 PM MT",
+    "src/world/effects/stones.ts": "6cb9551a8c2c2b06b840ade554f1c517e3717129",
+    "src/world/effects/dev/dev.ts": "3adeaf0ccf98a4078a39f2cdb818702cc044e721",
+    "src/world/effects/dev/still.mjs": "7390eaf2caf995270263cff7b9d98d2a2388f3ea",
+    "words": "1238 1239,1240,1241,1242,1243,1244,1245"
+   },
+   "rect": [
+    560,
+    60,
+    380,
+    320
+   ],
+   "stills": [
+    {
+     "still": "level-wide-t1238-painted.png",
+     "tick": 1238,
+     "sha256": "a99ca1e82666f470883c4de4a72e77e63655b6b1c80c7f14ecb07d2e7e5f8925",
+     "cutSha256": "9d18803f6e4fa20e1bfeaed4a40e81df38343cc22d99e8dec8c20022bc3af2a1",
+     "outsideSha256": "e065e8cb77f4dad1acc3ef60c70286c9ddb3f904aa8b78ed9d87ddd5cfbb8bef",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1239-painted.png",
+     "tick": 1239,
+     "sha256": "4e675152a4a469cdf33432f788639d926e6bc2f664d2935c60da4b115e51098a",
+     "cutSha256": "0eb5bc0d1aeada451c0501731d05ffbe616bee0cae92e6c012b9e5dcb64cb132",
+     "outsideSha256": "96aa5bebf2ba99b0439f31d62326b97938c38b72ca60dff4f7a2ad52920371d4",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1240-painted.png",
+     "tick": 1240,
+     "sha256": "fd5e6ca93f7fb91636a22e7a29c2071467667f010e2029181be910d943e5917f",
+     "cutSha256": "32dcf191a32977b016a6a14c8507bd5ffd1ebb8cb2cbf5f57a44c71762c33058",
+     "outsideSha256": "ecda9f60b1adf0a6847b46f64865668af548225cc3df66f67257a2289e268f80",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1241-painted.png",
+     "tick": 1241,
+     "sha256": "a9ee25704d231e8ec67ba1f3abd5aab25dbf827ccde31678310169badb01774e",
+     "cutSha256": "14cf17beaa7cdf7faee87c99cca591ca65387f8afe25fc47f34cf083dfe3b4c8",
+     "outsideSha256": "9c7cc8653654ae0b76b329fab0e088066fb9850674db723400de4bba2d82b909",
+     "wholeStays": true
+    },
+    {
+     "still": "level-wide-t1242-painted.png",
+     "tick": 1242,
+     "sha256": "15685af6bbff3bed27edad5b1cc87456087073be7236687593966af0fb18123e",
+     "cutSha256": "197506c3012ecd2e190890c8f4d726cd17f31593abfb6dd9303e26358c1147ca",
+     "outsideSha256": "7a8b9b3a1841037d3a506ede21d393fd9a9f4a9f42d79d379e6e0c546351aeac",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1243-painted.png",
+     "tick": 1243,
+     "sha256": "8e8f1f1bb20d94f13f55ddd9ef1d0f01c1438bc7c69aaba909f08c164f135ad4",
+     "cutSha256": "78fd518c2bc75e7e7b4ef45dda33b70928ed60edf34ba5d14bf926d9aab4be36",
+     "outsideSha256": "834eb131de68ecd1a982eea4ac6d94a727a5caa60f3ba9aea5abca31f79c5af6",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1244-painted.png",
+     "tick": 1244,
+     "sha256": "8303fb58bde86b9e713b083668801269f610de3d89a098817de5d012ad690445",
+     "cutSha256": "7644f608a8d4d35929104f67e1a9b513eb6c2fec78d7de2176ee2235cdd416e4",
+     "outsideSha256": "7cdc0698506f6ac15ddb2885ce87897a8560fcd8af13f403902fe58e625a1818",
+     "wholeStays": false
+    },
+    {
+     "still": "level-wide-t1245-painted.png",
+     "tick": 1245,
+     "sha256": "034587024c029a1a0fc6afe24dc4abd33adba0124fc24e5b85d1bfaed11d5ab8",
+     "cutSha256": "4006f1dd3a30d321ff0d17e753e861edd15f47fda1f20e04311f98e8f54ac9d9",
+     "outsideSha256": "6b3519f033bb865067b65fdfd72964801db1faac202672f621ac82e12f542269",
+     "wholeStays": false
+    }
+   ]
+  }
+ },
+ "data": {
+  "w_runestones_radius_L": 0.25,
+  "shot_shadow_w_share": 1,
+  "shot_shadow_h_share": 0.5,
+  "shot_shadow_feather_L": 0.02,
+  "shot_flight_height_L": 0.38,
+  "sim_step_hz": 60,
+  "W040.length_s": 0.3
+ },
+ "picks": {
+  "share": 0.6666666666666666,
+  "low": 0.5,
+  "reach": 0.9,
+  "falls": 0.5,
+  "stoneGoes": 2.0
+ },
+ "bounds": {
+  "PLACE_PX": 3,
+  "ROOM": 3,
+  "LIT": 10,
+  "DARK": 4,
+  "DARK_LEAST": 60,
+  "READ_WHILE": 0.6666666666666666
+ },
+ "oldPainterLitBelowTheStone": {
+  "ticksRead": 18,
+  "pixels": 0
+ },
+ "standIn": {
+  "endAt": 1262,
+  "keptUntil": 1280,
+  "cueTicks": 18
+ },
+ "placeReadOnThePictureAgainstThePage": [
+  {
+   "tick": 1263,
+   "dxPx": 0.03,
+   "dyPx": -0.38,
+   "darkerPixels": 1063
+  },
+  {
+   "tick": 1264,
+   "dxPx": -0.23,
+   "dyPx": -0.33,
+   "darkerPixels": 1053
+  },
+  {
+   "tick": 1265,
+   "dxPx": -0.06,
+   "dyPx": -0.33,
+   "darkerPixels": 1018
+  },
+  {
+   "tick": 1266,
+   "dxPx": 0.04,
+   "dyPx": -0.37,
+   "darkerPixels": 989
+  },
+  {
+   "tick": 1267,
+   "dxPx": 0.06,
+   "dyPx": -0.46,
+   "darkerPixels": 986
+  },
+  {
+   "tick": 1268,
+   "dxPx": 0.03,
+   "dyPx": 0.4,
+   "darkerPixels": 943
+  }
+ ],
+ "beforeAndAfter": {
+  "notEqualTicks": [
+   1263,
+   1264,
+   1265,
+   1266,
+   1267,
+   1268,
+   1269,
+   1270,
+   1271,
+   1272,
+   1273,
+   1274,
+   1275,
+   1276,
+   1277,
+   1278,
+   1279,
+   1280
+  ],
+  "equalTick": 1262,
+  "equalOutsideTheCut": 0
+ },
+ "theGameOwnEnd": {
+  "keptTicks": [
+   1239,
+   1240,
+   1241,
+   1242,
+   1243,
+   1244
+  ],
+  "keep": 6,
+  "ticks": [
+   1238,
+   1239,
+   1240,
+   1241,
+   1242,
+   1243,
+   1244,
+   1245
+  ],
+  "equalOutsideTheCut": 8
+ },
+ "grit": [
+  {
+   "tick": 1263,
+   "keptTick": 1,
+   "litBelowTheStone": 0
+  },
+  {
+   "tick": 1264,
+   "keptTick": 2,
+   "litBelowTheStone": 0
+  },
+  {
+   "tick": 1265,
+   "keptTick": 3,
+   "litBelowTheStone": 0
+  },
+  {
+   "tick": 1266,
+   "keptTick": 4,
+   "litBelowTheStone": 0
+  },
+  {
+   "tick": 1267,
+   "keptTick": 5,
+   "litBelowTheStone": 0
+  },
+  {
+   "tick": 1268,
+   "keptTick": 6,
+   "litBelowTheStone": 0
+  },
+  {
+   "tick": 1269,
+   "keptTick": 7,
+   "litBelowTheStone": 7,
+   "lowestUnderPlacePx": 2.21,
+   "leftOfPlacePx": 9.61,
+   "rightOfPlacePx": 11.39,
+   "middleOffPlacePx": 0.89
+  },
+  {
+   "tick": 1270,
+   "keptTick": 8,
+   "litBelowTheStone": 11,
+   "lowestUnderPlacePx": 5.98,
+   "leftOfPlacePx": 20.78,
+   "rightOfPlacePx": 19.22,
+   "middleOffPlacePx": -0.78
+  },
+  {
+   "tick": 1271,
+   "keptTick": 9,
+   "litBelowTheStone": 64,
+   "lowestUnderPlacePx": 7.69,
+   "leftOfPlacePx": 21.02,
+   "rightOfPlacePx": 20.98,
+   "middleOffPlacePx": -0.02
+  },
+  {
+   "tick": 1272,
+   "keptTick": 10,
+   "litBelowTheStone": 122,
+   "lowestUnderPlacePx": 9.36,
+   "leftOfPlacePx": 23.33,
+   "rightOfPlacePx": 23.67,
+   "middleOffPlacePx": 0.17
+  },
+  {
+   "tick": 1273,
+   "keptTick": 11,
+   "litBelowTheStone": 101,
+   "lowestUnderPlacePx": 9.98,
+   "leftOfPlacePx": 21.7,
+   "rightOfPlacePx": 22.3,
+   "middleOffPlacePx": 0.3
+  },
+  {
+   "tick": 1274,
+   "keptTick": 12,
+   "litBelowTheStone": 108,
+   "lowestUnderPlacePx": 9.54,
+   "leftOfPlacePx": 23.14,
+   "rightOfPlacePx": 23.86,
+   "middleOffPlacePx": 0.36
+  },
+  {
+   "tick": 1275,
+   "keptTick": 13,
+   "litBelowTheStone": 120,
+   "lowestUnderPlacePx": 10.06,
+   "leftOfPlacePx": 22.64,
+   "rightOfPlacePx": 22.36,
+   "middleOffPlacePx": -0.14
+  },
+  {
+   "tick": 1276,
+   "keptTick": 14,
+   "litBelowTheStone": 101,
+   "lowestUnderPlacePx": 9.52,
+   "leftOfPlacePx": 23.21,
+   "rightOfPlacePx": 23.79,
+   "middleOffPlacePx": 0.29
+  },
+  {
+   "tick": 1277,
+   "keptTick": 15,
+   "litBelowTheStone": 78,
+   "lowestUnderPlacePx": 9.92,
+   "leftOfPlacePx": 12.84,
+   "rightOfPlacePx": 22.16,
+   "middleOffPlacePx": 4.66
+  },
+  {
+   "tick": 1278,
+   "keptTick": 16,
+   "litBelowTheStone": 90,
+   "lowestUnderPlacePx": 10.28,
+   "leftOfPlacePx": 23.53,
+   "rightOfPlacePx": 23.47,
+   "middleOffPlacePx": -0.03
+  },
+  {
+   "tick": 1279,
+   "keptTick": 17,
+   "litBelowTheStone": 60,
+   "lowestUnderPlacePx": 9.58,
+   "leftOfPlacePx": 20.28,
+   "rightOfPlacePx": 23.72,
+   "middleOffPlacePx": 1.72
+  },
+  {
+   "tick": 1280,
+   "keptTick": 18,
+   "litBelowTheStone": 27,
+   "lowestUnderPlacePx": 9.82,
+   "leftOfPlacePx": 12.09,
+   "rightOfPlacePx": 22.91,
+   "middleOffPlacePx": 5.41
+  }
+ ],
+ "liesFromTick": 1272,
+ "goneTick": 1281,
+ "reduceMotion": [
+  {
+   "tick": 1264,
+   "keptTick": 2,
+   "equalToMoving": false
+  },
+  {
+   "tick": 1267,
+   "keptTick": 5,
+   "equalToMoving": false
+  },
+  {
+   "tick": 1270,
+   "keptTick": 8,
+   "equalToMoving": false
+  },
+  {
+   "tick": 1273,
+   "keptTick": 11,
+   "equalToMoving": true
+  },
+  {
+   "tick": 1276,
+   "keptTick": 14,
+   "equalToMoving": true
+  },
+  {
+   "tick": 1279,
+   "keptTick": 17,
+   "equalToMoving": true
+  }
+ ],
+ "faults": "ONE THING READS AS ANOTHER: the stone does not break; it thins to a glass ball while a row of specks comes out under it, so the grit reads as a line of small dark and pale beads and not as that stone's own rubble (no piece carries the stone's colour or its rune's light). FLAT MATERIAL: the chips lie in one flat line across and the sand is a faint pale smear; at the game's size a chip is one or two pixels. MOTION THAT FLOATS: the trace behind the stone stands in the air as a ghost to about kept tick 14 and the stone to about kept tick 12, while nothing flies any more. FLICKER, NOT JUDGED IN MOTION: the pixels lit do not thin evenly while the grit lies (122, 101, 108, 120, 101, 78, 90, 60, 27 on the kept ticks 10 to 18): the specks may shimmer as the window rides; this leaf is stills, there is no film. EMPTY: in the game as it is on this main (the two lowest rows) the keep is 6 ticks and the stone ends under its own last hit's flare among the bodies: nothing of the grit can be told there by eye; the 18 ticks are the dev page's stand-in until the scene's keep (the scene builder's c120dcd3, on no main yet) lands. DOES NOT MATCH THE APPROVED PICTURE: there is none of a stone's end. PICTURE AND SOUND OUT OF STEP: not judged, the cue W040 is not heard here."
+}
