@@ -28,15 +28,20 @@ plan-lines.mjs) and the size from part.json.
 It ends by writing the mark's trail (the lead's mail of Dec 3, 1:30 AM MT): on each frame of part.json the word
 `from`, the tool's untouched file its key was cut from (keys/index.json, `sheet`), which the pack hashes into
 pack.json; and marks.json, each made file with that original's path and sha256.
-Not done: the plan's line on narrow gaps (no dark in ground bracketed by paint within two pixels).
+THE NARROW GAPS STAY OPEN (row O3439, Dec 12, 2026; game-plan/BALANCE-feel.md l.214): no dark edge is laid in ground
+bracketed by paint within the clearance (`edge_dark_L` at the part's pixels a L), by row, by column and by both
+diagonals: src/world/bodies/big/dev/gaps.py, the bodies' builder's own measure. The contour, the pale line, the
+flash and the keys do not move.
 """
-import json, os, re
+import json, os, re, sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, os.path.join(ROOT, 'src', 'world', 'bodies', 'big', 'dev'))
+from gaps import narrow_gaps                                         # the one measure of a narrow gap (row O3439)
 LINES = json.load(open(os.path.join(ROOT, 'src/world/bodies/plan-lines.json')))['values']
 LINES.update(json.load(open(os.path.join(ROOT, 'src/world/bodies/big/plan-lines.json')))['values'])
 PART = json.load(open(os.path.join(HERE, 'part.json')))
@@ -117,6 +122,7 @@ def main():
     if outside > value('edge_dark_outside_max_L') * PX_PER_L + 1e-9:
         raise SystemExit('the dark edge would stand further outside than the plan allows')
     ivory = value('edge_ivory_L') * PX_PER_L
+    clearance = value('edge_dark_L') * PX_PER_L                         # the plan's clearance of a narrow gap (gaps.py)
     pale_share = strength()
     level = value('edge_contour_alpha_pct') / 100 * 255
     clears = pack_clears()
@@ -135,6 +141,7 @@ def main():
         # the signed distance to the contour in pixels: above 0 inside the paint
         s = np.where(m, ndimage.distance_transform_edt(m) - 0.5, -(ndimage.distance_transform_edt(~m) - 0.5))
         cd, ci = band(s, -outside, inside), band(s, inside, inside + ivory) * pale_share
+        cd = np.where(narrow_gaps(m, clearance), 0, cd)                 # a narrow gap stays open: no dark edge in it
         total = np.clip(cd + ci, 0, 1)
         out = np.zeros_like(im)
         w = np.maximum(cd + ci, 1e-9)[..., None]

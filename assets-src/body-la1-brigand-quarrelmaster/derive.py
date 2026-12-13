@@ -21,9 +21,12 @@ src/world/bodies/plan-lines.json (made from game-plan/ by plan-lines.mjs) and th
 It ends by writing the mark's trail (the lead's mail of Dec 3, 1:30 AM MT): marks.json, each made file with the path
 and sha256 of the tool's untouched file it was cut from (the word `from` of its frame of part.json, which
 make-part.py writes and the pack hashes into pack.json).
-Not done: the plan's line on narrow gaps (no dark in ground bracketed by paint within two pixels).
+THE NARROW GAPS STAY OPEN (row O3439, Dec 12, 2026; game-plan/BALANCE-feel.md l.214): no dark edge is laid in ground
+bracketed by paint within the clearance (`edge_dark_L` at the part's pixels a L), by row, by column and by both
+diagonals: src/world/bodies/big/dev/gaps.py, the bodies' builder's own measure. The contour, the pale line, the
+flash and the keys do not move.
 """
-import json, os, re
+import json, os, re, sys
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
@@ -42,6 +45,8 @@ def whole_part(home):
     return part
 
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, os.path.join(ROOT, 'src', 'world', 'bodies', 'big', 'dev'))
+from gaps import narrow_gaps                                         # the one measure of a narrow gap (row O3439)
 LINES = json.load(open(os.path.join(ROOT, 'src/world/bodies/plan-lines.json')))['values']
 PART = whole_part(HERE)
 PX_PER_L = PART['size']['px'] / PART['size']['L']
@@ -89,6 +94,7 @@ def main():
     if outside > value('edge_dark_outside_max_L') * PX_PER_L + 1e-9:
         raise SystemExit('the dark edge would stand further outside than the plan allows')
     ivory = value('edge_ivory_L') * PX_PER_L
+    clearance = value('edge_dark_L') * PX_PER_L                         # the plan's clearance of a narrow gap (gaps.py)
     pale_share = strength()
     level = value('edge_contour_alpha_pct') / 100 * 255
     clears = pack_clears()
@@ -119,6 +125,7 @@ def main():
         # the signed distance to the contour in pixels: above 0 inside the paint
         s = np.where(m, ndimage.distance_transform_edt(m) - 0.5, -(ndimage.distance_transform_edt(~m) - 0.5))
         cd, ci = band(s, -outside, inside), band(s, inside, inside + ivory) * pale_share
+        cd = np.where(narrow_gaps(m, clearance), 0, cd)                 # a narrow gap stays open: no dark edge in it
         if name == 'hood-1':
             near = ndimage.binary_dilation(hood_mask, iterations=int(np.ceil(outside)) + 1)
             cd, ci = cd * near, ci * near

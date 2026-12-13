@@ -1,5 +1,6 @@
-// THE DARK EDGE LIES IN NO NARROW GAP OF A BIG BODY'S KEY. Row O3439 (Dec 12, 2026). RED BY INTENT, THE COUNT
-// ALONE: no maker of this unit builds the plan's line yet, and this file comes before the cure.
+// THE DARK EDGE LIES IN NO NARROW GAP OF A BIG BODY'S KEY. Row O3439 (Dec 12, 2026). It came RED BY INTENT, the
+// count alone, before the cure (32cf2e578d0ecf50e27f18c15eb161d80d8cbfe2); the cure is the commit after it: the
+// makers of this unit lay no dark edge in a narrow gap (src/world/bodies/big/dev/gaps.py).
 //
 // THE PLAN (game-plan/BALANCE-feel.md l.214, the dark edge): "do not fill background bracketed by foreground
 // within two pixels of clearance at the reference scale (orthogonal or diagonal)". Where ground lies between
@@ -17,16 +18,18 @@
 // and on which the part's edge picture (assets-src/<part>/edge/<key>.png) lays paint. The inner strip of the
 // edge lies on the key and is not counted. Nothing here is a number of the game: the share, the clearance, the
 // sizes and the list of parts are read from the game's own files.
-// NOT COUNTED: an edge picture that is no key's (the Brigand Quarrelmaster's bows, brace and hood, painted apart
-// and laid over his body: assets-src/body-la1-brigand-quarrelmaster/layers/, their edge pictures beside his
-// keys' under other names).
+// COUNTED TOO, since the cure (the last clause): an edge picture that is no key's but a layer's, painted apart and
+// laid over the body (the Brigand Quarrelmaster's bows, brace and hood: assets-src/body-la1-brigand-quarrelmaster/
+// layers/, their edge pictures beside his keys' under their frames' names). A layer is read from the part's own
+// frames (part.json and, where it stands, further.json): a frame that is no edge, whose picture is not its key,
+// and that has a frame `edge-<name>`.
 //
 // AS IT STOOD when this file was written (MEASURED Dec 12, 2026, 6:21 PM MT, by a read of the same pictures with
 // the bodies' builder's own function, nothing written): every part of the unit that holds an edge/ folder, all
 // but one of their keys. The makers: src/world/bodies/big/dev/build.py (the giants) and the derive.py of each
-// boss and named elite (their heads say "Not done: the plan's line on narrow gaps"). ONE PART'S FOLDER IS NOT
+// boss and named elite (their heads said "Not done: the plan's line on narrow gaps"). ONE PART'S FOLDER IS NOT
 // THE GIANTS' PAINTER'S: assets-src/body-la1-fox-plunder-rider/ is the knight's painter's, read here and not
-// written; its cure is asked of him.
+// written; its cure was made by his yes of Dec 12, 2026, 6:55 PM MT, on his terms.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -153,5 +156,45 @@ describe('O3439: the dark edge lies in no narrow gap of a big body\'s key (game-
     // short, so that the runner's line of the failure holds the whole count: the dark edge's pixels in narrow gaps, and the keys that hold them
     const said = (px: number, h: number): string => `${px} pixels in ${h} of ${keys.length} keys`;
     expect(said(pixels, holding), `${part}: the dark edge in narrow gaps; the most in ${most} (${mostPixels}); the clearance is ${clearance} pixels`).toBe(said(0, 0));
+  });
+
+  it('the layers painted apart (the Brigand Quarrelmaster\'s bows, brace and hood): the dark edge lies in no narrow gap of a layer', () => {
+    type Frame = { name: string; file: string };
+    type Part = { size: { px: number; L: number }; frames: Frame[] };
+    /** The start of the name of a frame that is the dark edge of another (pipeline/art/pack.mjs, EDGE). */
+    const EDGE = 'edge-';
+    /**
+     * A layer cut out of another: its edge is the edge of the picture it was cut from, there (the hood is the
+     * braced body's own pixels inside an outline; assets-src/body-la1-brigand-quarrelmaster/derive.py: "the hood's
+     * edge is the body's own edge there, not the edge of the cut-out"). The gap is measured on that picture.
+     */
+    const CUT_FROM: Record<string, string> = { 'layers/hood.png': 'layers/body.png' };
+    const withLayers: string[] = [];
+    let read = 0;
+    for (const part of PARTS) {
+      const at = (file: string): string => join(ROOT, 'assets-src', part, file);
+      const own = JSON.parse(readFileSync(at('part.json'), 'utf8')) as Part;
+      // the stronger form's frames lie beside (src/world/bodies/big/whole-part.mjs reads the two files as one)
+      const more = existsSync(at('further.json')) ? (JSON.parse(readFileSync(at('further.json'), 'utf8')) as { frames: Frame[] }).frames : [];
+      const frames = [...own.frames, ...more], named = new Map(frames.map((f) => [f.name, f]));
+      const layers = frames.filter((f) => !f.name.startsWith(EDGE) && f.file !== `keys/${f.name}.png` && named.has(`${EDGE}${f.name}`));
+      if (!layers.length) continue;
+      withLayers.push(part);
+      const clearance = (line('edge_dark_L') * own.size.px) / own.size.L;
+      let holding = 0, pixels = 0, most = '', mostPixels = 0;
+      for (const f of layers) {
+        const n = edgeInGaps(readPng(at(CUT_FROM[f.file] ?? f.file)), readPng(at(named.get(`${EDGE}${f.name}`)!.file)), clearance);
+        read++;
+        if (n === 0) continue;
+        holding++;
+        pixels += n;
+        if (n > mostPixels) { most = f.name; mostPixels = n; }
+      }
+      const said = (px: number, h: number): string => `${px} pixels in ${h} of ${layers.length} layers`;
+      expect(said(pixels, holding), `${part}: the dark edge in narrow gaps of its layers; the most in ${most} (${mostPixels}); the clearance is ${clearance} pixels`).toBe(said(0, 0));
+    }
+    // the clause reads something: the one part of the unit with layers today is among those found
+    expect(withLayers).toContain('body-la1-brigand-quarrelmaster');
+    expect(read).toBeGreaterThan(0);
   });
 });
