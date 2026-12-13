@@ -823,9 +823,11 @@ export interface EliteNames { heading: EliteNameCard; file: string; caster: stri
 /** A cue of the plan's sound list whose row names a number in its words, read by the keys of pipeline/cue-numbers.where.tsv. */
 export type CueNumberCue =
   | "B007"
+  | "B020"
   | "B047"
   | "B057"
   | "B064"
+  | "B108"
   | "B179"
   | "B219"
   | "B226"
@@ -841,6 +843,7 @@ export type CueNumberCue =
   | "B340"
   | "B345"
   | "B346"
+  | "B363"
   | "B373"
   | "B403"
   | "B430"

@@ -181,10 +181,14 @@ hand	B005	boss dies: hitstop and dust shockwave	bossKilled	*
 hand	B006	Dread form is named: second horn layer	bossWarning.dread	
 hand	B007	Runner: escape bar, last five seconds, one tick	bossBeat	*|lastSeconds
 hand	B008	Runner: Sprint burst	bossBeat	*|sprint
+hand	B020	Brigand Quarrelmaster (LA1): quarrel_click	attackBeat	enemy_la1_brigand_quarrelmaster|Tracking Burst|tell
+hand	B020	Brigand Quarrelmaster (LA1): quarrel_click	bossBeat	enemy_la1_brigand_quarrelmaster|B020
 hand	B047	Skull-Banner Warchief (LA1): warchief_stamp	attackBeat	enemy_la1_skull_banner_warchief|Call to Arms|tell
 hand	B047	Skull-Banner Warchief (LA1): warchief_stamp	bossBeat	enemy_la1_skull_banner_warchief|B047
 hand	B057	Fox Plunder-Rider (LA1): boar_hoof_skid	attackBeat	enemy_la1_fox_plunder_rider|Wheel and Gore|tell
 hand	B057	Fox Plunder-Rider (LA1): boar_hoof_skid	bossBeat	enemy_la1_fox_plunder_rider|B057
+hand	B108	Reliquary Hart (LA2): shrine straps	attackBeat	enemy_la2_reliquary_hart|Cart Fishtail|tell
+hand	B108	Reliquary Hart (LA2): shrine straps	bossBeat	enemy_la2_reliquary_hart|B108
 hand	B226	Icebound Mortarman (LA5): stone mortar thump	attackBeat	enemy_la5_icebound_mortarman|Keg Lob|strike
 hand	B226	Icebound Mortarman (LA5): stone mortar thump	bossBeat	enemy_la5_icebound_mortarman|B226
 hand	B262	Marshal of Ruin (LA6): iron banner shaft slam	attackBeat	enemy_la6_marshal_of_ruin|Call to Arms|strike
@@ -197,6 +201,8 @@ hand	B315	Death's-Head Moth (LA7): moth_squeak	attackBeat	enemy_la7_deaths_head_
 hand	B315	Death's-Head Moth (LA7): moth_squeak	bossBeat	enemy_la7_deaths_head_moth|B315
 hand	B323	Hollow Herald (LA7): herald_standard_crack	attackBeat	enemy_la7_hollow_herald|Call to Arms|tell
 hand	B323	Hollow Herald (LA7): herald_standard_crack	bossBeat	enemy_la7_hollow_herald|B323
+hand	B363	Arbiter of Rays (LA8): arbiter_halo_click	attackBeat	enemy_la8_arbiter_of_rays|Fan Volley|tell
+hand	B363	Arbiter of Rays (LA8): arbiter_halo_click	bossBeat	enemy_la8_arbiter_of_rays|B363
 hand	B373	Smoke-Chain Bearer (LA8): censer_swing_whoosh	attackBeat	enemy_la8_smoke_chain_bearer|Keg Lob|tell
 hand	B373	Smoke-Chain Bearer (LA8): censer_swing_whoosh	bossBeat	enemy_la8_smoke_chain_bearer|B373
 hand	B403	Treasury Chariot (LA8): rail_clank	ringLocked	Treasury Chariot

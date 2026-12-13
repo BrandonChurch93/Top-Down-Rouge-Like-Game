@@ -380,6 +380,11 @@ const BY_HAND: Record<string, Pair[]> = {
   B430: [pair('bossBeat', key(ANY, 'coins')), pair('bossBeat', key('enemy_la7_hob_horse_thief', 'B430')), pair('bossBeat', key('enemy_la1_fox_plunder_rider', 'B430'))],
   B315: [pair('attackBeat', key('enemy_la7_deaths_head_moth', 'Rookery Call', 'strike')), pair('bossBeat', key('enemy_la7_deaths_head_moth', 'B315'))],
   B323: [pair('attackBeat', key('enemy_la7_hollow_herald', 'Call to Arms', 'tell')), pair('bossBeat', key('enemy_la7_hollow_herald', 'B323'))],
+  // Three more of a boss card the plan's map marks [its own], in the same form: the line each had stays (O3543; the data's
+  // hand rows of `pipeline/sound-triggers.where.tsv`).
+  B020: [pair('attackBeat', key('enemy_la1_brigand_quarrelmaster', 'Tracking Burst', 'tell')), pair('bossBeat', key('enemy_la1_brigand_quarrelmaster', 'B020'))],
+  B108: [pair('attackBeat', key('enemy_la2_reliquary_hart', 'Cart Fishtail', 'tell')), pair('bossBeat', key('enemy_la2_reliquary_hart', 'B108'))],
+  B363: [pair('attackBeat', key('enemy_la8_arbiter_of_rays', 'Fan Volley', 'tell')), pair('bossBeat', key('enemy_la8_arbiter_of_rays', 'B363'))],
   // Seven entry sounds of a boss card, heard also at a key of the body's own entry, in the form of the five above: the line
   // each had stays (O3532; the data's hand rows of `pipeline/sound-triggers.where.tsv`). The seventh is B430's third pair above,
   // the Fox Plunder-Rider's.

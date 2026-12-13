@@ -4938,6 +4938,14 @@
           "lastSeconds": 5
         }
       },
+      "B020": {
+        "cue": "B020",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Brigand Quarrelmaster (LA1): quarrel_click",
+        "numbers": {
+          "entryKey": 4
+        }
+      },
       "B047": {
         "cue": "B047",
         "file": "game-plan/sound/cues.tsv",
@@ -4960,6 +4968,14 @@
         "name": "Giant Boar Raider (LA1): giant_boar_snort",
         "numbers": {
           "entryKey": 3
+        }
+      },
+      "B108": {
+        "cue": "B108",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Reliquary Hart (LA2): shrine straps",
+        "numbers": {
+          "entryKey": 2
         }
       },
       "B179": {
@@ -5083,6 +5099,14 @@
           "entryKey": 2
         }
       },
+      "B363": {
+        "cue": "B363",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Arbiter of Rays (LA8): arbiter_halo_click",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B373": {
         "cue": "B373",
         "file": "game-plan/sound/cues.tsv",
@@ -5144,14 +5168,17 @@
       "B403",
       "B612",
       "B696",
+      "B020",
       "B047",
       "B057",
+      "B108",
       "B226",
       "B292",
       "B293",
       "B322",
       "B345",
       "B346",
+      "B363",
       "B373",
       "B430"
     ]

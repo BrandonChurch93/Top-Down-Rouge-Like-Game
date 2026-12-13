@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 616,
       "auraEnded": 1,
-      "bossBeat": 148,
+      "bossBeat": 151,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2194,
+    "lines": 2197,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -925,6 +925,10 @@
       {
         "key": "enemy_la1_brigand_quarrelmaster|Tracking Burst|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_brigand_quarrelmaster|B020",
+        "trigger": "bossBeat"
       }
     ],
     "B021": [
@@ -1461,6 +1465,10 @@
       {
         "key": "enemy_la2_reliquary_hart|Cart Fishtail|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la2_reliquary_hart|B108",
+        "trigger": "bossBeat"
       }
     ],
     "B109": [
@@ -3099,6 +3107,10 @@
       {
         "key": "enemy_la8_arbiter_of_rays|Fan Volley|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la8_arbiter_of_rays|B363",
+        "trigger": "bossBeat"
       }
     ],
     "B364": [
