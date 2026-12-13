@@ -175,6 +175,8 @@ export interface RiderStartOptions {
   buyOrder?: readonly string[];
   /** Whether the save rode before this attempt though it banked nothing. */
   rodeBefore?: boolean;
+  /** Whether the save was defeated before this Ride (RunStart.defeatedBefore). Given, the start says it; absent, the start names no key and the rules read it as told true. */
+  defeatedBefore?: boolean;
 }
 
 /**
@@ -190,6 +192,8 @@ export interface RiderStartOptions {
 export function riderStart(rider: RiderName, options: RiderStartOptions): RunStart {
   const first = firstRideStart(options.data);
   const base: RunStart = { ...first, level: options.level, view: { ...options.view }, modelWay: options.modelWay, loan: loanAt(options.level, first.poolUnlocks) };
+  // PICK (the lead's kp127 (7) of Dec 13, 2026 names the rule and not which rider of the tables rides a save's first defeat): the start says the key only on the caller's word, so no ride that does not ask is moved. To undo: drop the option and this line.
+  if (options.defeatedBefore !== undefined) base.defeatedBefore = options.defeatedBefore;
   if (rider === 'none') return base;
   if (rider === 'expected') {
     const banked = options.banked ?? 0;
