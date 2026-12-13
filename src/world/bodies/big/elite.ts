@@ -141,6 +141,14 @@ export function eliteAttackOf(clips: EliteClips, card: string | number | undefin
 
 type Bare = Omit<ElitePose, 'rim' | 'rimDark'>;
 
+// PICK (a WORKING PICK, asked of the lead on Dec 13, 2026; game-plan/ENEMIES-animation.md l.47 parts a tell by
+// shares of its own length, and no word of the rules' act says the length of its state in a way a hold does not
+// move: src/sim/enemies/elites/play.ts, `show`, `since` stands while `until` moves on a held tick): a state is
+// read from its END, `left`, on the clip of the PLAIN card. So through the act a veteran's card adds
+// (game-plan/ENEMIES-elites.md l.60, l.92), whose times are its own, a shorter tell enters the clip past its
+// beginning (its first key shows the shorter) and a longer recovery holds its first key the longer; no key is
+// lost and the tell's last key is held as on the plain card (tests/world/bodies/big/veteran-act.test.ts). To
+// undo: once the act says its state's own length, part the clip over that length here.
 function attackPose(a: EliteAttack, state: 'tell' | 'strike' | 'recover', left: number, m: CodeMotion): Bare {
   const sq = m.squashShare, tilt = m.tiltRad;
   if (state === 'tell') {
