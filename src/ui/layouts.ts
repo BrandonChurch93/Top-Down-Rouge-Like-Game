@@ -4,6 +4,7 @@
 // and text size. The page asks for each by a relative path of the build.
 import type { Family } from './window-rule';
 import { textScales } from './window-rule';
+import { laidAsk, laidWhole } from './laid';
 import NAMES from './layout-names.json';
 
 export interface LayoutElement {
@@ -205,44 +206,22 @@ const maps = import.meta.glob<FileTable>('./layout-maps/*.ts', { import: 'defaul
 const tables = new Map<string, Promise<FileTable>>();
 
 // A FILE A SCRIPT HAS LAID STANDS IN THE PLACE OF THE CARRIED FILE OF ITS NAME (the lead's sa145 to sa150 of Dec 12
-// and 13, 2026: the Level up hand is laid by src/ui/lay-hand.mjs into src/ui/laid/level_up/). The names are the
-// carried tree's (`files`): a laid file is given only where a carried file of that name is, so what is asked
-// without a wait answers as before. The laid files' table is a module of its own (src/ui/laid-map.ts), asked
-// of the site once, with the first file asked for. To undo: the two lines of `fileOf` that ask it.
-/** What every laid file's path begins with, as `HEAD` for a carried one. */
-const LAID_HEAD = './laid/';
-/** The laid file's path of a carried file's path. */
-const laidPath = (path: string): string => `${LAID_HEAD}${path.slice(HEAD.length)}`;
-const laidMaps = import.meta.glob<FileTable>('./laid-map.ts', { import: 'default' });
-let laidTable: Promise<FileTable> | null = null;
-/** The table of the laid files, asked of the site once. One that did not come is asked for anew. */
-function laidFiles(): Promise<FileTable> {
-  if (laidTable !== null) return laidTable;
-  const ask = laidMaps['./laid-map.ts'];
-  if (!ask) throw new Error('There is no table of the laid files (src/ui/laid-map.ts).');
-  const table = ask();
-  laidTable = table;
-  table.catch(() => { if (laidTable === table) laidTable = null; });
-  return table;
-}
-/**
- * Every laid file, here from the first under Node (the riders, the capture, the tests) and on a page of the dev
- * server, as the standard hand's files are in src/app/hand-open.ts (`WHOLE`); in the built page none is: the two
- * words of Vite are set when the page is built, and the lines of the files leave the built page with them.
- */
-const WHOLE: boolean = import.meta.env.SSR || import.meta.env.DEV;
-const laidWhole: Record<string, LayoutFile> = WHOLE ? import.meta.glob<LayoutFile>('./laid/*/*.json', { import: 'default', eager: true }) : {};
+// and 13, 2026: the Level up hand is laid by src/ui/lay-hand.mjs into src/ui/laid/level_up/; cm260 of Dec 13: the
+// Banish prompt over it). The names are the carried tree's (`files`): a laid file is given only where a carried
+// file of that name is, so what is asked without a wait answers as before. The laid files' tables lie in a file
+// of their own (./laid.ts); this file holds none. To undo: the two lines of `fileOf` that ask it.
 /**
  * The laid file that stands in the place of the carried file of a path (`layoutPath`), where one is laid and
- * every laid file is here from the first (`WHOLE`); null otherwise. For a reader that has the carried files
- * here from the first too and would read the carried one past the door: in the built page such a reader asks
- * `heldLayout`, which holds the laid file under the carried file's path.
+ * every laid file is here from the first (under Node and on a page of the dev server, ./laid.ts `WHOLE`); null
+ * otherwise. For a reader that has the carried files here from the first too and would read the carried one
+ * past the door: in the built page such a reader asks `heldLayout`, which holds the laid file under the
+ * carried file's path.
  */
-export const laidLayout = (path: string): LayoutFile | null => laidWhole[laidPath(path)] ?? null;
+export const laidLayout = (path: string): LayoutFile | null => laidWhole(path.slice(HEAD.length));
 
 /** What asks the site for the file of a path that `files` names: the laid file of that name where one is laid; else its screen's table first, where it is not held. */
 async function fileOf(path: string): Promise<LayoutFile> {
-  const laid = (await laidFiles())[laidPath(path)];
+  const laid = await laidAsk(path.slice(HEAD.length));
   if (laid) return laid();
   const id = path.slice(HEAD.length, path.indexOf('/', HEAD.length));
   let table = tables.get(id);
