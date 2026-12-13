@@ -101,6 +101,161 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3041, SWEEP 22 OF THE GIANT'S SET: 41 CHANGES, 37 CAUGHT (32 BY LIST 1, 3 BY LIST 2, 2 BY THE TYPE CHECK), 4 STAND AND NONE IS A HOLE BY READING. THE SET AND THE OLD ROWS CARRIED OVER ROW O3560'S LINES; THE TYPE CHECK NOW RIDDEN UNDER WHAT STANDS. NO TEST ADDED, NO FILE OF `src` CHANGED (6:01 AM MT, Dec 13, 2026)
+
+Signed J2, Dec 13, 2026, clock read 6:01:25 AM MT. This commit adds lines to this record alone. Not a mover by
+itself; it lies over d9ec38b6ce97c1c30ad5f34b292a8f664fc3e3b1 (row O3560's head, a mover by kind) on
+`agent/boss-o3560-lost`, and holds main 02dfdff035c829feb1a1b9021385ca3a125d15e6, NOT the ninth
+(48c727d8190b75617725200e34f229c76987478a): this seat fetches nothing before K1's line.
+
+THE ORDER: the lead's idle48 of 4:31 AM MT ("BEGIN THE FIRST NOW and name the row to floor reader 9"), his
+br219 to br221 and rule 24; the keeper's row O3041 (first in my order to the keeper of 4:57 AM, his pick 2558).
+Floor reader 9's GO for the plan and the turned tool, 4:35:36 AM. K1's yes for list 1 (4:35:24 AM), part 1
+(5:00:19), part 2 (5:21:47), part 3 (5:35:21), the six type checks (5:55:26, then 5:56:55 "seven type checks",
+then his GO of 5:58:22 after floor reader 9's word of 5:58:00 on the turned script).
+
+### WHAT STANDS IN THIS HEAD
+
+| Commit | What | Paths |
+| --- | --- | --- |
+| this commit | this record, lines added only | `work/reports/boss_roles_builder.md` |
+
+### WHAT WAS CARRIED, AND MY PICK (the scratch `/tmp/la3/sweep4`, committed nowhere)
+
+- WHY: row O3560 moved `src/sim/boss/index.ts` (+5 -2 against 2a946e5ba3912e9e8a1205d825378027a0a12efd, the
+  tree the reach was made on), so the set's line numbers and the rows of sweeps 1 to 21 no longer named the
+  tree's lines.
+- `prep4.py` (75 lines, md5 0ce80d5fc622f9286c6c5154da9b164c; read whole by floor reader 9), as `carry.py`
+  did for sweep 19: each line of the set is moved by the matching blocks of the kept file against the tree's
+  (a line is carried only where both hold the same text: its assert); a row of an old sweep is kept where its
+  moved line still holds the text the row kept. MEASURED: `index.ts` 1,631 lines of the set kept, 248 of
+  them on a moved line, 0 dropped; `kit.ts` 286 and `beats.ts` 76, none moved; 691 rows of sweeps 1 to 21
+  kept (60 on a moved line), 0 lost. The carried set: `giantS.json`, md5 ada5ff7da737a89bb328a3a5e4b12aad.
+- PICK of mine, inside my piece, read by floor reader 9 ("no line against it"): THE REACH IS NOT MADE ANEW.
+  No line of the set lies in the turned hunk, and what a ride of the Giant reaches does not turn with a line
+  number. WHAT IT LEAVES, in his words: "the five lines row O3560 put into index.ts lie in NO line of the
+  carried set, so sweep 22 can draw no change on them; they are held by O3560s own tests alone until a reach
+  is made anew." To undo: a reach anew on K1's line (`reach.test.ts` with `inst.py`, as for sweep 19).
+- THE LISTS, made anew from this morning's whole of `tests/sim/boss` (3:49 to 4:10 AM MT, 496 files; no
+  ride for it): a file sweep 21 held in a list or out keeps its place; 8 files new since: seven to list 1
+  (`bombardier-la1-hunt-act`, `bombardier-la1-lost-pose`, `entry-key-by-body`, `escape-gems-aside`,
+  `pose-until`, `runner-lock-behind`, `way-out-clipped-mark`), `warlord-way-out-march` (the one over the
+  list's bound of time) to list 2. List 1: 164 files (md5 39dfd930dd3f6c7a2bdce342d18288af); list 2: 286
+  files in three parts of 96, 95, 95 (md5 ca8eb84c5083b470fa8e21165ea59af2); outside both: 46.
+- THE TOOL: `sweepd.py`, 206 lines, md5 f47e0c080faf9f7c1006af39261c66d4 = `sweepc.py` (md5
+  bd30bd3a32f1a0df86a7e555c1542018) with ONE line of code turned (its scratch folder) and three comment
+  lines (the stale name `sweepb.py` in its head, owed since sweep 21, is turned with them). Floor reader 9
+  laid the diff on the text he held and got the same sum.
+- TWO FIGURES OF MY FIRST LINE TO THE READER WERE WRONG and were set right in a second line before his
+  read: I wrote 71 lines for `prep4.py` and 10 for the tool's diff; by wc they are 75 and 11.
+
+### SWEEP 22, MEASURED by the tool's exit codes
+
+- THE TREE: d9ec38b6, clean before and after every ride (`git status` 0 lines); seed 22.
+- 41 CHANGES, as in sweeps 19 and 21 (the number asked counts the set's first file and the second file's
+  share comes on top): 40 on 40 lines of `src/sim/boss/index.ts` (l.283 to l.5097) and 1 of
+  `src/sim/boss/beats.ts` (l.241). The plan: `plan-giant-22.txt`, md5 892349d604b1925792056f7e9132b8d9.
+- THE RIDES, one at a time, nothing beside them, each on K1's line, each exit 0 with the tool's last line
+  DONE; no ride at its limit, no stop for space; `/dev/shm` empty before and after each.
+
+| Ride | From, to (AM MT) | Ridden | Caught | Stood | Lowest free, MiB |
+| --- | --- | --- | --- | --- | --- |
+| list 1 (164 files) | 4:35:42 to 4:56:43 | 41 | 32 | 9 | 2,434 |
+| part 1 of list 2 (96 files) | 5:00:30 to 5:20:49 | 9 | 2 | 7 | 2,430 |
+| part 2 (95 files) | 5:21:55 to 5:34:43 | 7 | 0 | 7 | 2,451 |
+| part 3 (95 files) | 5:35:36 to 5:52:43 | 7 | 1 | 6 | 2,425 |
+| the tree's own type check, clean | 5:57:16 to 5:57:40 | the tree | exit 0, its print 0 bytes | | 2,471 |
+| the type check under each of the six | 5:58:08 to 6:00:34 | 6 | 2 | 4 | 2,470 |
+
+- AFTER EACH: `index.ts`, `kit.ts`, `beats.ts` equal to the kept copies by cmp; no vitest, tsc or tool alive.
+- WHO CAUGHT, by the mended tool (the first failed TEST of the ride's json, not a cut-off file): list 1's
+  32 are named by 22 files of `tests/sim/boss`: three each `breaker-la7-askew-edges`, `solids`,
+  `entry-marks`; two each `ringspot-walls`, `wayout-others`, `giant-flanker`, `moments`; one each
+  `fight-start-lot3`, `runner-lock-blind`, `giant-heavy`, `raised`, `breaker-la4`,
+  `giant-sweep-sight-reach`, `giant-sweep-wall-hold`, `wayout`, `giant-sweep-fan-tip`, `breaker-la6`,
+  `giant-sweep-call-marks`, `escape-gems`, `giant-sweep-ring-off`, `tick-guard`, `marksman-sparks-end`.
+  WHAT THAT NAME IS WORTH: under `--bail=1` it is the first test that failed, not the only one that would.
+  List 2's three: `index.ts` l.2529 (`||` to `&&`, the carry's phases) by `land-rule-ask.test.ts` ("R89: the
+  giant made of the Swarmer asks its land's rule ... the carry is asked first on every tick"); l.3484
+  (`!==` to `===`, a moved helper's place against a place kept off) by `call-marks-clear.test.ts` ("O2935:
+  no entry mark of the Warlord's Call to Arms lies under him or under his standard's foot"); l.1749 col 21
+  (`-` to `+`, the fan's second side) by `over-ride.test.ts` ("the way-out check with the knight over the
+  boss's body (addendum 008) rule 6 and rule 3").
+- THE WHOLE SHEET, one row a change with its four verdicts: `sheet-22.txt`, 44 lines, md5
+  74a2e5cf8aefa80dd54fafc5c21e2a4e, read and counted by floor reader 9 (41 rows, 32, 3, 6).
+
+### THE TYPE CHECK UNDER WHAT STOOD, NEW WITH THIS SWEEP
+
+The tool's way of list 1 alone (`LISTS=1`, used since sweep 19) rides no type check, so a change that the
+type check alone refuses was counted as standing. `tscd.py` (76 lines, md5
+c91ab9cf9dff774339a8bb74e3d659c2) rides it under each change that stood both lists.
+
+- ITS FIRST TEXT (67 lines, md5 9a7e947a67f90715e00ba730592acb49) WAS HELD BY FLOOR READER 9 AND K1, and
+  rightly: it called ANY end that is not 0 a catch, and rode no check of the tree as it stands. TURNED
+  before any ride: a row is caught only where tsc ends not 0 AND a line of its print names the changed file
+  within 3 lines of the change; any other end not 0 is no verdict, writes no row and stops the script; each
+  print is kept under its own name; the tree's own check is ridden clean first and apart. Floor reader 9's
+  word on the turned text, 5:58:00 AM: "NO LINE STANDS AGAINST IT".
+- MEASURED: the tree clean, exit 0. Then: l.3533 (`||` to `&&` in `paceOf`) CAUGHT:
+  "src/sim/boss/index.ts(3534,16): error TS7053" (the line after: `own.giant` is no longer narrowed where it
+  indexes the gaits). l.3853 (`&&` to `||` at the Quake's pieces) CAUGHT: "src/sim/boss/index.ts(3853,84):
+  error TS2345: Argument of type 'Hazard | undefined' is not assignable to parameter of type 'Hazard'". The
+  other four: exit 0, an empty print each. 22 to 26 s a check.
+- A SMALL FAULT OF THE SCRIPT, said to both readers: its cell says "lines printed 1" for an empty print (it
+  counts the one empty line). The prints' sizes are the witness: 531 and 188 bytes the two red, 0 the four.
+- SAID BEFORE THE READ: `PLAN=1` of the first text was ridden once before floor reader 9 read it; it prints
+  the six rows from the scratch, writes nothing and rides nothing.
+- WHAT THIS SAYS OF EARLIER SWEEPS, UNKNOWN: a row of sweeps 19 to 21 that stands by the lists alone may be
+  the type check's. None was ridden again. The records of those sweeps name what stood and why by reading.
+
+### THE FOUR THAT STAND, EACH READ: NONE IS A HOLE A TEST CAN HOLD ON TODAY'S DATA
+
+All four are lines of `src/sim/boss/index.ts`, J's file. The reasons are MEASURED where a read of the tree
+is named, else STATED.
+
+| Line | Change | Why it stands | A test? |
+| --- | --- | --- | --- |
+| l.1609 (`placeOf`, `stands`) | `return false;` to `return true;` | THE BELT UNDER THE GROWTH. A blow that hurts on a tick after he sets out is in `later` (l.1399, `b.to > out + 1`) and its whole shape, grown by half `boss_safe_gap_L`, is part of the mark `placeOf` is handed (l.1400), so no place it touches counts (l.1613, `counts(p)`). `stands` asks only ticks from the one after he sets out (l.1609), and a touch is the knight's hurt circle, `rider_hurt_radius_L`, on that same whole shape (l.1542 to l.1547). MEASURED by a read of `src/data/settings.json`: `rider_hurt_radius_L` is less than half `boss_safe_gap_L`. So on a place that counts `stands` never says no. J's own comment names it (l.1396, l.1397): "To undo the growth: hand `placeOf` the handed mark alone (the path and the stand below still keep him out of the shape itself)". | none: it shows only with the growth undone or a hurt circle wider than half the gap |
+| l.3630 (the feelers) | `>` to `>=` | It differs only where the data names ONE feeler ray. MEASURED by a read of `src/data/views.json`: `ground_enemy_feeler_rays` is more than one. | none: no data of the game reaches it |
+| l.3652 (the turn round a solid) | `*` to `/` | The side is 1 or -1 on every way to it: l.3648 gives 1, -1 or `own.side`, and `own.side` is written once, at l.4947, from the rider's `facing`, which the contract types as `1 \| -1` (`src/sim/contract/types.ts` l.410). A product by 1 or -1 and a quotient by it are the same number. | none: the same value |
+| l.4470 (`gemPlace`) | `<=` to `<` | It differs only where a gem's place is moved by EXACTLY the arithmetic's own width (`EDGE`, l.1079); then the loop takes one step more toward the middle instead of ending. STATED: no ride was found or sought that lands on that one value. | none worth its time: a single value of a float |
+
+MY PICK (inside my piece): no test is laid for the four. To undo for l.1609: a test of `placeOf` on a made
+kit whose safe gap is narrower than twice the hurt circle; it would hold a rule no data of the game asks.
+NOT JUDGED BY ME: whether J wants the belt of l.1609 kept; it is his line and it costs nothing.
+
+### LEFT OF O3041
+
+- THE TOOL'S COUNT after sweep 22 (`COUNT=1`, seed 23): `index.ts` 471 changes on 190 lines not yet drawn,
+  `beats.ts` 1 on 1, `kit.ts` 0. The 46 slow files outside both lists stand as before (the tool has no word
+  for them; the whole of `tests/sim/boss` rides them).
+- THE FIVE LINES OF ROW O3560 in `index.ts` lie in no line of the set (above): a reach made anew takes them in.
+- The other sets (the Ogre's, the roles') were not swept here: one head a group, as the row says.
+
+### BESIDE THE SWEEP, FOR THE RECORD: TWO YESES BY PATH GIVEN THIS MORNING (no file of this head)
+
+- 4:40 AM MT, to the sound owner (row O3582): `tests/sim/boss/entry-key-sounds-ride.test.ts`, in his cure's
+  commit, for exactly the one line 'Treasury Chariot: rail_clank' struck from OWED and the comment's
+  sentence above it turned; conditions: the file green alone on his cure, `node tools/skips.mjs --check` 0,
+  a stop if OWED would be left empty or the `it.fails` or its row had to turn. GIVEN WITHOUT A READ of the
+  file (a ride was alone on my seat; said so in the yes). HIS ANSWER, STATED by him, not ridden by me: on
+  fe927fd87390878a4b09411f08f6aa18c58803ac the file alone exit 0, 21 passed and 8 expected fail of 29 (20 and
+  9 before); skips' check exit 0; eight names stay in OWED; three lines of my comment in, four out.
+- 5:05 AM MT, to J, on the lead's pr291 (3) (row O1478, R142): `src/sim/boss/warlord.ts`, for the writer of
+  the contract's `hasteUntil?: Tick` on a guard's item, a failing test first, after the contract builder's
+  word: in `writeGuards` alone, read from the bag's `hasted`, absent when not hasted; the bag and the speed
+  rule not turned; his test a new file of its own; the whole of `tests/sim/boss` green on his head; his sha
+  and the hunk's lines to me at the push (my head for the renewal turns the B447 sender in the same file).
+- ONE SLIP OF MINE, said to K1 at 4:33 AM: an `ls` of `/tmp/la3` printed uncut. It wrote nothing.
+
+### NOT RUN, NOT DONE
+
+- NOT RUN on this head: the whole of `tests/sim/boss`, `npm test`, a build. This commit adds lines to the
+  record alone; the whole of `tests/sim/boss` was last ridden on the tree of 7607ba2a (3:49 to 4:10 AM MT,
+  the section below) and no file of `src` or `tests` differs from it.
+- NOT DONE: a reach made anew; the Ogre's and the roles' sets; the catchers of earlier sweeps under the
+  type check.
+
 ## J2: O3560, AFTER THE PASS: THE HEAD IS AT ORIGIN (7607ba2a); THE SCENE BUILDER'S YES FOR THE TWO PLACES OF THE DEATH; NO HOOK WAS PASSED OVER; TWO LINE NUMBERS OF THE RECORD BELOW SET RIGHT (4:22 AM MT, Dec 13, 2026)
 
 **Where it stands.** 7607ba2aeab4d443e17adb40e0f2281444203c9b, PASSED by floor reader 9 for K1 at 4:19:45 AM MT with
