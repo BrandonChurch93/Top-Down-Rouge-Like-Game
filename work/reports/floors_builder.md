@@ -3,6 +3,19 @@
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
 
+## Dec 13, 2026, 5:00 AM MT: O1735, THE TWENTY-FIRST SHEET RULED BY THE LEAD (fb103): THE LOG'S PIECE IS NOT FIT TO LAY, NO FURTHER TAKE OF THE LOG FOR THE RIM, THE BOUGH STAYS. LINES OF RECORD ONLY
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE RULING: the lead's fb103 of Dec 13, 2026, 4:58 AM MT, who opened both pages at true size (what he saw agrees with my list): (1) "The piece with the log is NOT FIT TO LAY. The lower run stays pieces a and b alone (fb100 (5)). NO further take of the log for the rim." (2) "THE APPROVED LOG is a thing of the field, not of the rim": whether the plan's list of the solids of land 2 holds a fallen log is read by that list's owner on a row the keeper lays; if it holds none it goes on the look sample's list as a question, and nothing is added by his word. No work of mine. (3) THE BOUGH of take 16's first piece "stays as it lies, a working pick": fb100 (5) speaks of a log, a thing a body would stand on; a thin bough among the growth is not that. TO UNDO: his word. (4) The level dark band stays a named fault (fb100 (4)), cured when the run is cut into a piece; nothing in a pack, no key, no file of src before the look sample is approved.
+- WHAT MOVED: `assets-src/walls-la2/RECIPE.md`: one line of record and the status line at its end, lines added only. This report. Nothing else; src/data/MANIFEST.json does not move.
+- THE HEAD OF THE SHEET: `b649302c212b35e9d8cdfe0fad28a85bddebe4b9`, PASSED by floor reader 2 at 4:49:51 AM MT, pushed 4:53 AM MT on K1's yes of 4:52:08 and his GO, forward, read back by ls-remote. The lead's mail of 4:52 AM MT named it local and not yet pushed.
+- WHAT FOLLOWS FOR MY ROWS: my pick (7)(a) of the sheet (a take of the log for the rim) is void. Take 18 stays as a take made and counted, laid nowhere. The working lower run: take 16's pieces a and b, in scratch. Nothing of mine is owed on the approved log: it is the solids' list's owner's read.
+- COUNTED: the rim 18 made, 18 kept as working; land 2 in all 29 made, 29 kept as working, 0 approved.
+- NOT RUN: tsc, the whole npm test, a build. No file of TypeScript moves. RUN ALONE: `tests/world/floors/status-line.test.ts` (its figures in the close).
+- NOT DONE: nothing is cut into a piece of the repo; the lower run's dark band cured (when the run is cut into a piece, on a sheet first); the squat slabs; the cap under the strip. Nothing here is called finished before the look sample is approved.
+
+
 ## Dec 13, 2026, 4:43 AM MT: O1735, THE TWENTY-FIRST WORKING SHEET: TAKE 18, THE LOG'S TAKE, BESIDE THE APPROVED PICTURE, ITS LOG STRIP CUT THREE WAYS AT THE LOWER WALL, AND THE LOWER RUN DOWN ITS WHOLE LENGTH WITH THE LOG'S PIECE. NO TAKE MADE. THE LOG'S PIECE AS CUT IS NOT FIT TO LAY. A WORKING LOOK ONLY
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
