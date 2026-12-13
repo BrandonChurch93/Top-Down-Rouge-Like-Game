@@ -1,5 +1,81 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 210: A MOVER BY THE RULE (A RULE UNDER src/sim THAT EVERY CALL OF A HELPER WALKS; WHETHER A STORED RIDE MOVES IS NOT MEASURED). ROW O2594, THE CURE OF J 209's RED: THE FRAME ASKS l.108's CLEARANCE OF THE PLACE THE HELPER IS BORN AT
+
+WRITTEN 1:11 AM MT, Dec 13, 2026 (clock read 1:10:59 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over
+7b00d017c957e1264750bd7a34711f47965e6e1d (J 209, the red, local), which lies over
+0003e519eb13ab4e54d51420594c700ff12d657b (at origin). NOT over 48c727d8190b75617725200e34f229c76987478a.
+
+### The change: src/sim/boss/index.ts (mine; +32 -4) and my test of J 209 (+77 -14)
+
+`entryOf` takes one word more, `borne`: where a helper asked at a place is born (the field's free place of it
+for a ground body; the place itself for a body that flies, for a field that answers no freePlace, for a body with
+no radius by the data). `helperOn` makes it. The clearance is then asked twice: of the place asked, as before, and
+of the place he is born at where the field moves it.
+
+- A place the field does not move is read as it always was, to the last bit (`clear` answers yes before any
+  measure). So no ride moves in which no helper is asked on a solid of the field.
+- A mark whose birth place is too near the rider is read as a mark too near: the points of the wall the clearance
+  from him are tried, as today. A point of the wall whose birth place is too near is not taken. With none left the
+  helper is not called.
+- WHERE he is born when the field moves him and the clearance holds is NOT turned: beside the solid, as the
+  enemies' spawn bears him, the place the lands' tests name (tests/lands/la3/level.ts, "A FOURTH PLACE").
+
+MY PICK, marked in the code at `entryOf` with the word PICK and its undo; the lead's kp126 (3) of 12:59 AM: "his
+pick, the clearance of ENEMIES-bosses.md l.108 asked of the place the helper is born at, is his and stands". It
+rests on l.108 ("Helpers enter at least 2 L from the rider") and ENEMIES-behaviours.md l.29 ("Skip blocked or
+unsafe points"). TO UNDO: `clear` answers yes.
+NOT BUILT, by the lead's same line: "The other reading (the helper walks round the wall to a free point) is a new
+rule that the plan does not hold: NOT ORDERED by me".
+A COPY OF A READING OF ANOTHER HAND, said here: the frame knows a helper that flies by the behaviour `Flier`
+(`FLYING_HELPER`); the enemies' own reading is FLYING_ROLES of src/sim/enemies/bodies.ts (`Flier` and
+`Swarmer (event)`, the second never a helper's behaviour by the roles as built). Clause 6 of the test holds the
+two together for `Flier` on the real spawn.
+
+### The test, turned with the cure (mine): 243 lines, md5 d09039c447c9937a343c198ad7ef04be
+
+Clause 4 keeps l.108's own line (no helper born nearer the rider than the clearance) and now also holds the pick
+(no point of the wall is left there: he is not called, nothing is asked). NEW: clause 5 (the rider aslant: the
+helper comes through the wall at another point, on the wall, the clearance from him) and clause 6 (a body that
+flies is asked and born on the wall's point).
+
+### MEASURED on 7b00d017c957e1264750bd7a34711f47965e6e1d's tree with the change laid, each alone, niced, --fsModuleCache=false
+
+- tests/sim/boss/helper-wall-point-on-solid.test.ts: exit 0, 6 of 6 (wallpt-green-1). Low 2,283 MB.
+- FOUR CONTROLS, one line turned and laid back each (sums read back: index.ts 749f35761bfb55bbb2b4bd24cd445465,
+  the test d09039c4…), in no commit, EACH RED AS LOOKED FOR:
+  - control-w1 (`clear` answers yes, the undo): exit 1, 2 failed: clause 4 (born 1.70 L from the rider) and
+    clause 5 (born 1.84 L from him).
+  - control-w2 (`FLYING_HELPER` names no behaviour): exit 1, 1 failed: clause 6 (no helper born).
+  - control-w3 (the mark is kept where its birth is NOT clear): exit 1, 6 failed of 6; clauses 1, 2 and 3 red
+    at "a helper is born".
+  - control-w4 (the test's field answers for no post): exit 1, 4 failed: clauses 2 and 3 red (born on the point,
+    0.30 L from the field's place), 4 and 5 with them.
+  So NOT SHOWN RED of the file is nothing.
+- SEVEN other files that ride a helper's entry, each alone, each exit 0: tests/sim/boss/entry-marks.test.ts 9 of 9;
+  giant-marks-free.test.ts 19 of 19; helpers-lands-ride.test.ts 13 of 13; warlord-marks-free.test.ts 32 of 32
+  (485 s); call-marks-birth.test.ts 6 of 6; call-marks-clear.test.ts 14 of 14; giant.test.ts 14 of 14.
+  Lowest free disk of all rides 2,266 MB.
+- the type check alone: 0. `node tools/skips.mjs --check` alone: PASS.
+
+### MOVER
+
+A MOVER BY THE RULE: helperOn and entryOf are walked by every call of a helper, the stored rides' giants among
+them. NOT MEASURED: whether a stored ride moves (the replay is not mine to run). By the code a ride moves only
+where a helper was asked on a solid of the field and the field bore him nearer the rider than the clearance.
+
+### NOT RUN, NOT HELD
+
+- NOT RUN: every file but the eight named (the new one and the seven); tests/sim/boss/warlord-la4-marks-free.test.ts,
+  bombardier-la8-files.test.ts, bombardier-la8-file-edges.test.ts and bombardier-la8-chain-edges.test.ts, which
+  name the clearance, among them; the lands' rides; the whole list; bots; browser; stills.
+- NOT HELD: the case on a real field of a level (the test's field is its own, one round post).
+- A NEW PICK MARK stands in src (the second of this stretch, with J 208's): work/PICKS.md is not written by me.
+- Files of another hand touched: NONE.
+
+### The keeper's third (12:31 AM), O3177, and the row of the lead's kp126 (2): not begun.
+
+
 ## J 209: A RED, NO MOVER (A TEST ALONE). ROW O2594, THE MADE CASE: A HELPER ASKED ON THE RING'S WALL WHERE A SOLID OF THE FIELD STANDS IS BORN OFF THE WALL, AND CAN BE BORN NEARER THE RIDER THAN THE CLEARANCE OF l.108
 
 WRITTEN 12:54 AM MT, Dec 13, 2026 (clock read 12:54:12 AM). Branch `agent/boss_builder-o3030-one`, ONE commit over

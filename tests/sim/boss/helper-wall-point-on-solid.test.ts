@@ -29,7 +29,13 @@
 //      he is born at the field's free place of it: inside the ring, off the wall, against the post;
 //   3. with a post whose middle lies inside the wall he is born outside the ring, off the wall;
 //   4. THE PLAN'S OWN LINE, l.108, in the case of clause 2 with the rider on the line to the wall's point,
-//      just the clearance from it: the helper is born at least the clearance from the rider.
+//      just the clearance from it: no helper is born nearer the rider than the clearance. (RED as this file
+//      was first laid: born 1.70 L from him.) The frame's pick since (entryOf): no point of the wall is left
+//      for him there, and he is not called;
+//   5. the same with the rider aslant of that line, nearer the wall: the helper comes through the wall at
+//      another point, on the wall, the clearance from the rider;
+//   6. a body that flies, in the case of clause 4: no solid moves its birth (src/sim/enemies/bodies.ts,
+//      FLYING_ROLES), so the frame keeps the wall's point and it is born on it.
 // No number of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
 import { FRAME } from '../../../src/sim/boss/index';
@@ -53,6 +59,10 @@ const HALF = 1 / 2;
 
 /** The helper asked: the land's regular of this behaviour (a name, no number). */
 const CALLED = 'Swarmer';
+/** The helper that flies (src/sim/boss/skylord.ts calls its helpers by this behaviour). A name, no number. */
+const FLYING = 'Flier';
+/** The slant of clause 5, a way of the test's own: this share along the line to the wall's point, that share across it. */
+const SLANT = { along: 3 / 5, across: 4 / 5 };
 
 /** A round post of the test's field. */
 interface Post { x: number; y: number; r: number }
@@ -113,20 +123,32 @@ function made(): Case {
   return { f, ring, u, point, body: radiusOf(f, CALLED), clearance, asked };
 }
 
-/** One helper asked of the frame at the wall's point, the field answering for one post. */
-function call(c: Case, post: Post | null): Enemy {
+/** One helper asked of the frame at the wall's point, the field answering for one post. Null where the frame calls none. */
+function ask(c: Case, post: Post | null, behaviour: string = CALLED): Enemy | null {
   c.f.ctx.modules.field.freePlace = fieldOf(post);
-  const born = FRAME.helper(c.f.state, c.f.ctx, c.f.state.boss!, CALLED, c.point);
+  return FRAME.helper(c.f.state, c.f.ctx, c.f.state.boss!, behaviour, c.point);
+}
+
+/** The same, of a helper that is born: the Swarmer, the body the post is sized by. */
+function call(c: Case, post: Post | null): Enemy {
+  const born = ask(c, post);
   expect(born, 'a helper is born').not.toBeNull();
   expect(born!.form).toBe('helper');
   expect(born!.radius, 'the body the post is sized by').toBe(c.body);
   return born!;
 }
 
-/** A post as wide as the helper, its middle on the line through the wall's point, half a body off the wall: outward (out true) or inward. */
-function postAt(c: Case, out: boolean): Post {
-  const away = c.ring.r + (out ? c.body : -c.body) * HALF;
-  return { x: c.ring.x + c.u.x * away, y: c.ring.y + c.u.y * away, r: c.body };
+/** A post as wide as a body, its middle on the line through the wall's point, half that body off the wall: outward (out true) or inward. */
+function postAt(c: Case, out: boolean, body: number = c.body): Post {
+  const away = c.ring.r + (out ? body : -body) * HALF;
+  return { x: c.ring.x + c.u.x * away, y: c.ring.y + c.u.y * away, r: body };
+}
+
+/** The rider on the line from the ring's middle to the wall's point, a hair more than the clearance from the point: the frame keeps the point. */
+function riderOnTheLine(c: Case): void {
+  const away = c.ring.r - c.clearance - HAIR;
+  rideTo(c.f, { x: c.ring.x + c.u.x * away, y: c.ring.y + c.u.y * away });
+  expect(far(c.f.state.rider.pos, c.point)).toBeGreaterThanOrEqual(c.clearance);
 }
 
 describe('a helper asked on the ring\'s wall where a solid of the field stands (row O2594; ENEMIES-bosses.md l.108; ENEMIES-behaviours.md l.29)', () => {
@@ -167,14 +189,55 @@ describe('a helper asked on the ring\'s wall where a solid of the field stands (
     expect(far(born.pos, c.ring) - c.ring.r, 'how far outside the wall he is born').toBeGreaterThan(c.body * HALF);
   });
 
-  it('4. l.108, the case of clause 2 with the rider on the line to the wall\'s point, just the clearance from it: the helper is born at least the clearance from the rider', () => {
+  it('4. l.108, the case of clause 2 with the rider on the line to the wall\'s point, just the clearance from it: no helper is born nearer the rider than the clearance; no point of the wall is left for him and he is not called', () => {
+    const c = made();
+    riderOnTheLine(c);
+    const born = ask(c, postAt(c, true));
+    // l.108, the line itself: red as this file was first laid (born 1.70 L from him).
+    if (born !== null) expect(far(born.pos, c.f.state.rider.pos), 'how far from the rider he is born').toBeGreaterThanOrEqual(c.clearance);
+    // The frame's pick (entryOf): the wall's point bears him too near, and no point of the wall stands the
+    // clearance from a rider who stands that far inside it.
+    expect(born).toBeNull();
+    expect(c.asked.length).toBe(NONE);
+  });
+
+  it('5. the rider aslant of that line, nearer the wall: the helper comes through the wall at another point, on the wall, the clearance from the rider', () => {
     const c = made();
     const post = postAt(c, true);
-    const away = c.ring.r - c.clearance - HAIR;
-    rideTo(c.f, { x: c.ring.x + c.u.x * away, y: c.ring.y + c.u.y * away });
-    // Not idle: the rider stands the clearance from the wall's point, so the frame keeps the point.
-    expect(far(c.f.state.rider.pos, c.point)).toBeGreaterThanOrEqual(c.clearance);
+    // The rider a hair more than the clearance from the wall's point, aslant: the wall is nearer him elsewhere.
+    const reach = c.clearance + HAIR;
+    const across = { x: -c.u.y, y: c.u.x };
+    rideTo(c.f, {
+      x: c.point.x - reach * (c.u.x * SLANT.along + across.x * SLANT.across),
+      y: c.point.y - reach * (c.u.y * SLANT.along + across.y * SLANT.across),
+    });
+    const rider = c.f.state.rider.pos;
+    // Not idle: the frame would keep the point (the rider stands the clearance from it), he stands inside
+    // the ring, nearer the wall than the clearance, and the field would bear a helper asked at the point
+    // nearer him than the clearance.
+    expect(far(rider, c.point)).toBeGreaterThanOrEqual(c.clearance);
+    expect(far(rider, c.ring)).toBeLessThan(c.ring.r);
+    expect(c.ring.r - far(rider, c.ring)).toBeLessThan(c.clearance);
+    expect(far(fieldOf(post)(c.f.state, c.f.ctx, c.point, c.body), rider)).toBeLessThan(c.clearance);
     const born = call(c, post);
-    expect(far(born.pos, c.f.state.rider.pos), 'how far from the rider he is born').toBeGreaterThanOrEqual(c.clearance);
+    expect(far(born.pos, rider), 'how far from the rider he is born').toBeGreaterThanOrEqual(c.clearance);
+    expect(Math.abs(far(born.pos, c.ring) - c.ring.r), 'on the wall').toBeLessThan(HAIR);
+    expect(far(born.pos, c.point), 'another point than the one the post stands on').toBeGreaterThan(post.r + c.body);
+    // He is born where he was asked: the field moved nothing.
+    expect(c.asked.length).toBe(1);
+    expect(far(c.asked[NONE]!.pos, born.pos)).toBeLessThan(HAIR);
+  });
+
+  it('6. a body that flies, in the case of clause 4: the frame keeps the wall\'s point and it is born on it', () => {
+    const c = made();
+    const body = radiusOf(c.f, FLYING);
+    riderOnTheLine(c);
+    const born = ask(c, postAt(c, true, body), FLYING);
+    expect(born, 'a helper is born').not.toBeNull();
+    expect(born!.radius).toBe(body);
+    expect(c.asked.length).toBe(1);
+    expect(far(c.asked[NONE]!.pos, c.point)).toBeLessThan(HAIR);
+    expect(far(born!.pos, c.point)).toBeLessThan(HAIR);
+    expect(far(born!.pos, c.f.state.rider.pos)).toBeGreaterThanOrEqual(c.clearance);
   });
 });

@@ -3622,6 +3622,9 @@ function marksAtBirth(fight: BossFight, born: readonly Enemy[]): void {
   told.marks = kept;
 }
 
+/** The behaviour of a helper that flies: no solid of the field moves its birth (see `borne` in helperOn). A name, no number. */
+const FLYING_HELPER = 'Flier';
+
 /**
  * A helper of the land's regular body of a behaviour, put where its entry mark lets it enter (entryOf). Null
  * when the land has no body of that behaviour, or no place of the wall is far enough from the rider. The cap
@@ -3637,7 +3640,14 @@ function helperOn(state: State, ctx: Ctx, fight: BossFight, behaviour: string, m
   const boss = enemyById(state, fight.enemyId);
   const size = body.fields['Stats']?.classes?.['health']?.class;
   const helperR = size ? namedOrNull(ctx.data, `enemy_${size.toLowerCase()}_body_radius_L`) ?? 0 : 0;
-  const pos = entryOf(fight, kit, mark, state.rider.pos, boss ? { x: boss.pos.x, y: boss.pos.y, r: boss.radius + helperR } : null);
+  // Where the enemies' spawn will bear him when he is asked at a place (src/sim/enemies/index.ts, spawn: a
+  // ground body at the field's nearest free place of the place asked, a body that flies where it is asked;
+  // src/sim/enemies/bodies.ts, FLYING_ROLES, the enemies' reading, of which a helper is called by `Flier`
+  // alone). A field that answers no freePlace, or a body with no radius by the data, has no solid to answer
+  // for: the place asked is the place.
+  const free = ctx.modules.field.freePlace;
+  const borne = (p: Vec): Vec => (free && helperR > 0 && behaviour !== FLYING_HELPER ? free(state, ctx, p, helperR) : p);
+  const pos = entryOf(fight, kit, mark, state.rider.pos, boss ? { x: boss.pos.x, y: boss.pos.y, r: boss.radius + helperR } : null, borne);
   if (!pos) return null;
   // PICK (ENEMIES-bosses.md l.105 "at their own strength tier for that level" names no setting): the growth of
   // the clock, the level and the land (BALANCE.md l.236 to l.240), as the director gives a regular arriving now.
@@ -3667,15 +3677,33 @@ function helperOn(state: State, ctx: Ctx, fight: BossFight, behaviour: string, m
  * was born inside his body (2 guards in 16 rides of Land 1 after the marks were cured). With both points in
  * the boss's body the helper is not called. A helper that stays on its mark is not asked: where a mark
  * stands is its maker's. To undo: `off` is not read.
+ * THE CLEARANCE IS ASKED OF THE PLACE HE IS BORN AT (the keeper's row O2594; l.108 "Helpers enter at least 2 L
+ * from the rider"). The fault: the clearance was asked of the place asked alone; where a solid of the field
+ * stands on that place the enemies' spawn bears him at the field's nearest free place, which can lie nearer
+ * the rider, and nobody asked the clearance of it (MEASURED, tests/sim/boss/helper-wall-point-on-solid.test.ts:
+ * born 1.70 L from the rider). `borne` gives where a helper asked at a place is born. A place the field does
+ * not move is read as it always was, to the last bit: no ride with no solid on the place asked moves.
+ * PICK (l.108 gives the clearance and names no place for a helper whose birth a solid moves nearer the
+ * rider; ENEMIES-behaviours.md l.29 "Skip blocked or unsafe points"): a mark whose birth place is too near
+ * is read as a mark too near (the points of the wall the clearance from him, above); a point of the wall
+ * whose birth place is too near is not taken; with none left the helper is not called. Where he is born
+ * when the field moves him and the clearance holds is not turned: beside the solid, as the enemies' spawn
+ * bears him (the lands' tests name that place, tests/lands/la3/level.ts, "A FOURTH PLACE"). To undo: `clear`
+ * answers yes.
  */
-function entryOf(fight: BossFight, kit: Kit, mark: Vec, rider: Vec, off: Circle | null): Vec | null {
-  if (dist(mark, rider) >= kit.helperClearanceL) return { x: mark.x, y: mark.y };
+function entryOf(fight: BossFight, kit: Kit, mark: Vec, rider: Vec, off: Circle | null, borne: (p: Vec) => Vec): Vec | null {
+  const clear = (p: Vec): boolean => {
+    const to = borne(p);
+    return (to.x === p.x && to.y === p.y) || dist(to, rider) >= kit.helperClearanceL;
+  };
+  if (dist(mark, rider) >= kit.helperClearanceL && clear(mark)) return { x: mark.x, y: mark.y };
   const ring = fight.ring!;
   // The points of the wall that stand just the clearance from him (EDGE: on the far side of the arithmetic).
   const at = circlesCross({ x: ring.x, y: ring.y, r: ring.r }, { x: rider.x, y: rider.y, r: kit.helperClearanceL + EDGE });
   let best: Vec | null = null;
   for (const p of at) {
     if (off !== null && dist(p, off) < off.r) continue;
+    if (!clear(p)) continue;
     if (best === null || dist(p, mark) < dist(best, mark)) best = p;
   }
   return best;
