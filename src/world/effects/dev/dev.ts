@@ -54,6 +54,7 @@ import type { SparkFoe, SparkWords } from './sparks';
 import { WING_ROOTED as WING_ROOTED_FRAMES, wingOffer, wingRooted } from './wings';
 import { censerDrift as censerDriftPainter } from './drift';
 import { busiestOf } from './busiest';
+import { toTheStep } from './steps';
 import type { StepEvents } from './busiest';
 import type { DriftCurl, DriftOffer } from './drift';
 import riderRigOfWing from '../../rider/rig.json';
@@ -1727,9 +1728,7 @@ const effectsDev = {
    * step and the world tick reached.
    */
   rideToStep(step: number): { end: string; tick: number; step: number; hz: number; enemies: number; pxPerL: number } {
-    let got = this.rideToTick(need().state.clock.tick);
-    while (played < step && got.end === 'reached') got = this.rideToTick(need().state.clock.tick + 1);
-    return got;
+    return toTheStep({ now: () => this.rideToTick(need().state.clock.tick), toTick: (tick) => this.rideToTick(tick), on: (n) => this.rideOn(n) }, step);
   },
   rideToTick(tick: number): { end: string; tick: number; step: number; hz: number; enemies: number; pxPerL: number } {
     const sim = need();
