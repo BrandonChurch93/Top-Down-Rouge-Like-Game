@@ -23,7 +23,7 @@ import type { BodyLine } from '../../../src/world/bodies/index';
 import { BATTLEMENT } from '../../../src/world/bodies/battlement';
 import { BODIES as GREAT } from '../../../src/world/bodies/big/index';
 import { LORDS, LORD_FORM } from '../../../src/world/bodies/lord';
-import { FLASHING_OFF, FLASHING_REDUCED, HIT_CAPPED_FORM, HIT_CAPPED_FORMS, hitCapped, hitLookOf, paintedAs, reducedHitTint } from '../../../src/world/bodies/plan';
+import { FLASHING_OFF, FLASHING_REDUCED, HIT_CAPPED_FORM, HIT_CAPPED_FORMS, HIT_LOOK, hitCapped, hitLookOf, paintedAs, reducedHitTint } from '../../../src/world/bodies/plan';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { withWord } from './made';
 
@@ -142,8 +142,9 @@ describe('THE HIT ON A BOSS AND ON A GIANT, A CAPPED PULSE WITH FLASHING ON (pla
         expect(laid.map((l) => `${l.frame} ${l.tint}`), name(line)).toEqual(reduced.map((l) => `${l.frame} ${l.tint}`));
         laid.forEach((l, n) => {
           if (l.tint !== PULSE) { expect(l, name(line)).toEqual(reduced[n]); return; }
-          // on lays the shape whole; reduced the same shape at the capped share of it
-          expect(reduced[n]!.alpha, name(line)).toBeCloseTo(l.alpha * tint.alpha);
+          // on lays the shape at HIT_LOOK.onAlpha of the whole form (the lead's fx192 of Dec 13, 2026), reduced the same shape at the capped share of the whole form. The bodies laid
+          // under big/ are left out of this one clause (the lead's bod276b (2)(A): theirs is the giants painter's head (B)); hit-white.test.ts names them.
+          if (!GREAT.some((g) => g.look === line.look && g.form === line.form)) expect(reduced[n]!.alpha * HIT_LOOK.onAlpha, name(line)).toBeCloseTo(l.alpha * tint.alpha);
           expect(l.alpha, name(line)).toBeGreaterThan(reduced[n]!.alpha);
         });
       }

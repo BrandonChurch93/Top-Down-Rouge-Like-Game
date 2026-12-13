@@ -14,7 +14,7 @@ import { visibleArea } from '../../../src/core/window';
 import { settingNumber, settingWord } from '../../../src/data/index';
 import { FLAG } from '../../../src/world/index';
 import { PAINTED } from '../../../src/world/bodies/index';
-import { FLASHING_OFF, FLASHING_REDUCED, lineColour, reducedHitTint } from '../../../src/world/bodies/plan';
+import { FLASHING_OFF, FLASHING_REDUCED, HIT_LOOK, lineColour, reducedHitTint } from '../../../src/world/bodies/plan';
 import { regularBody, regularPainter } from '../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { GIANT_BOAR_PART, bigPainter, giantBody } from '../../../src/world/bodies/big/index';
@@ -98,8 +98,12 @@ function moved(key: Picture, shape: Picture, sourcePx: number, lengthPx: number,
     let mean = 0;
     for (let c = 0; c < 3; c++) {
       const body = (k.sum[o + c]! / n) / (a / FULL);
-      const after = body + over * (tint[c]! - body);
-      by += after - body;
+      // PICK, the bodies builder's, Dec 13, 2026 (A CLAUSE TURNED; read by floor reader 2): the move is summed as it is laid (the shape's share times the way to the tint)
+      // and not as (body + move) - body. Reduced stands AT half of on's strength (the lead's fx192 (4) of Dec 13, 2026: "the edge of my never above half"), and there the
+      // rounding of that difference decided the clause below (one place of the last digit, in one window of four). To undo: the two old lines back,
+      // `const after = body + over * (tint[c]! - body);` and `by += after - body;`.
+      const lift = over * (tint[c]! - body), after = body + lift;
+      by += lift;
       mean += after / 3;
     }
     light += mean; light2 += mean * mean;
@@ -126,7 +130,9 @@ describe('a hit under Flashing reduced: a capped pulse in on\'s colour, seen on 
     expect(tint.alpha).toBeLessThanOrEqual(CAP);
     for (const b of BODIES) {
       const on = hitOf(b.paint, b.look, b.form, undefined), reduced = hitOf(b.paint, b.look, b.form, FLASHING_REDUCED);
-      expect(on, b.name).toMatchObject({ tint: PULSE, alpha: 1 });
+      // on's strength is HIT_LOOK.onAlpha of the whole form (the lead's fx192 of Dec 13, 2026). The giant is called here by his own painter under big/ and not through the game's
+      // door (where a giant is capped): he is left out of the strength's clause (the lead's bod276b (2)(A): what big/ lays is the giants painter's head (B)).
+      expect(on, b.name).toMatchObject(b.form === 'giant' ? { tint: PULSE } : { tint: PULSE, alpha: HIT_LOOK.onAlpha });
       // the hit's shape is ONE picture: no second flash picture beside it, under on as under reduced
       expect(shapesOf(b.paint, b.look, b.form, undefined), b.name).toEqual([on]);
       expect(reduced, b.name).toMatchObject({ tint: on!.tint, alpha: tint.alpha, add: false });

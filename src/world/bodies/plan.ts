@@ -378,6 +378,10 @@ export const HIT_CAPPED_FORM = 'boss';
  * white of the plan (HitFlash 0.05 s, GAME-PLAN-settings.md l.97)". WHY, his words: "the giant of minute 5 is the
  * first big fight a player meets, and the reason of 3:36 PM (his drawing gone in each white frame under many
  * hits) holds for him as for a boss". Drawing alone: no rule of play reads it.
+ * TURNED SO FAR AND NO FURTHER by the lead's fx192 (Dec 13, 2026, 1:57 PM MT, on the effects painter's sheet of
+ * the keeper's row O2983 (b)): "one strength for the three forms that keep the whole form (a regular, an elite, a
+ * captain)"; "the whole FORM stays, its strength under on is 0.70" (HIT_LOOK.onAlpha, below). The capped pulse
+ * of a boss and a giant, reduced and off do not move.
  */
 export const HIT_CAPPED_FORMS: readonly string[] = [HIT_CAPPED_FORM, 'giant'];
 
@@ -414,6 +418,7 @@ export function paintedAs(form: string, painter: WorldPainter): WorldPainter {
  * `form`: the form of the body hit; absent, the form of the register's line that draws now (paintedAs). A body
  * of a capped form (HIT_CAPPED_FORMS: a boss, a giant) is laid 'tint' under on as under reduced: the same capped
  * shape for the same time.
+ * The strength of 'white' is the painter's to lay: HIT_LOOK.onAlpha of the body's own (fx192; regular.ts).
  */
 export function hitLookOf(flashing: string | undefined, form: string | undefined = formNow): 'white' | 'tint' | 'none' {
   if (flashing === FLASHING_OFF) return 'none';
@@ -442,13 +447,27 @@ export function hitPulseRgb(): number {
  */
 export const HIT_LOOK = {
   /**
-   * The opacity of the body's white shape under Flashing `reduced`, as a share of on's (on lays it whole).
+   * The opacity of the body's white shape under Flashing `reduced`, as a part of the whole form (the shape laid
+   * whole is 1).
    * RULED (BUILD-47, BUILD-49; the lead's mails of Dec 4, 2026, 6:12 to 6:26 AM MT; GAME-PLAN-settings.md
-   * l.36): about a third of on's, never above half, told from no hit at the game's size with no pair beside
+   * l.36): about a third, never above half of on's, told from no hit at the game's size with no pair beside
    * it. PICK of the number, taken by the lead: a little over a third; at 100 percent the pale wash is told
    * from no hit and the body's drawing stays readable through it (the measures: reduced-hit.test.ts).
+   * The lead's fx192 (4) of Dec 13, 2026: "reduced, which keeps 0.35 OF THE WHOLE FORM as drawn today. So reduced
+   * is now half of ons strength: the edge of my never above half of Dec 4, not over it." The value is unchanged.
    */
   reducedAlpha: 0.35,
+  /**
+   * The opacity of the body's white shape under Flashing on, as a part of the whole form, for the forms that
+   * keep the whole form (a regular, an elite, a captain; not a capped form, HIT_CAPPED_FORMS).
+   * RULED by the lead, fx192 of Dec 13, 2026, 1:57 PM MT, (2), on the effects painter's sheet of the keeper's row
+   * O2983 (b), "a working look of mine and Brandons to refuse": "UNDER FLASHING ON THE WHITE OF A HIT FOE IS LAID
+   * AT 0.70 OF THE WHOLE FORM."; (5): "The number is typed there once by this ruling, as 0.35 was". WHY, his eye
+   * on the sheet: at this strength "the drawing stands under a pale wash, told at once from no hit and the
+   * stronger beside reduced". The colour, the length and the count do not move. PICK of the name: the bodies
+   * builder's (fx192 (5), "under a name of your pick"). Held: tests/world/bodies/hit-white.test.ts.
+   */
+  onAlpha: 0.70,
 };
 
 /**
@@ -459,7 +478,7 @@ export const HIT_LOOK = {
  * drops bright strike flares`): under reduced the pulse is capped, not gone: on's own colour at a capped
  * opacity, never a white-out, no rim flare. Under Reduce Motion (l.97, `a gentle 0.05 s opacity tint with
  * no bright pulse`) the same capped shape stands for its time: a tint in a pale colour lightens what it lies
- * on, and at a third of on's it is gentle. The dark tint that stood here before moved a body by 13 to 16 of
+ * on, and at about a third of the whole form it is gentle. The dark tint that stood here before moved a body by 13 to 16 of
  * 255 toward the dark and was told from no hit only with the two side by side.
  * The strength is the hit's own look value (HIT_LOOK.reducedAlpha) and nothing else's.
  * One place for all painted bodies: the giants' painters read this too.

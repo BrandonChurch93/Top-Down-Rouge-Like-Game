@@ -18,7 +18,7 @@ import * as world from '../../../src/world/index';
 import { FLAG } from '../../../src/world/index';
 import { installBodies, plainLines } from '../../../src/world/bodies/index';
 import { BODIES, installBig } from '../../../src/world/bodies/big/index';
-import { FLASHING_OFF, FLASHING_REDUCED, HIT_CAPPED_FORM, HIT_CAPPED_FORMS, hitCapped, reducedHitTint } from '../../../src/world/bodies/plan';
+import { FLASHING_OFF, FLASHING_REDUCED, HIT_CAPPED_FORM, HIT_CAPPED_FORMS, HIT_LOOK, hitCapped, reducedHitTint } from '../../../src/world/bodies/plan';
 import { withWord } from './made';
 
 /** The colour of a hit's pulse: the setting HitFlash_rgb of the data as 0xRRGGBB (kit/addenda/047-a-hits-pulse-is-warm-white.md), read by its name here and not from the painter. */
@@ -97,7 +97,9 @@ describe('THE HIT ON A BOSS BY THE GAME\'S OWN DOOR (src/world/index.ts, install
       const painter = named.get(`enemy ${line.look} ${line.form}`)!;
       const on = hitOf(painter, line.look, line.form, ON), reduced = hitOf(painter, line.look, line.form, FLASHING_REDUCED);
       expect(on.length, line.look).toBeGreaterThan(0);
-      on.forEach((l, n) => { expect(reduced[n]!.alpha, line.look).toBeCloseTo(l.alpha * tint.alpha); });
+      // on's strength is HIT_LOOK.onAlpha of the whole form (the lead's fx192 of Dec 13, 2026). The bodies laid under big/ are left out of this one clause (the lead's
+      // bod276b (2)(A): theirs is the giants painter's head (B)); hit-white.test.ts names them.
+      if (!BODIES.some((g) => g.look === line.look && g.form === line.form)) on.forEach((l, n) => { expect(reduced[n]!.alpha * HIT_LOOK.onAlpha, line.look).toBeCloseTo(l.alpha * tint.alpha); });
       expect(strange(painter, line.look, line.form, [undefined, ON, FLASHING_REDUCED]), line.look).toEqual([]);
       expect(flashOf(painter, line.look, line.form, FLASHING_OFF), line.look).toEqual(flashOf(painter, line.look, line.form, undefined, 0));
     }
