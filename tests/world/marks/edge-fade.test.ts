@@ -854,6 +854,27 @@ describe('a closing wedge: its line holds a join, the kite where its two sides m
       held(mark, edges(mark, LATER, { ...NO_RIDER, ...sets }), wide, [box], { n, w, length: lengthOf(w), near: NEAR, accent: false, sets });
     });
   }
+
+  // THE MARK TURNED (the keeper's row O3825; the sweep of edge-fade.ts of Dec 13, 2026). A round line about a
+  // hole's corner is laid as a middle way and half its run (shapes.ts, stroke), and its run is another for
+  // the pale line than for the dark one, so the end the two share is summed twice: at some ways the mark
+  // faces, the two sums come one float apart. That is no reach beyond the band's end (edge-fade.ts,
+  // acrossOf): the fade is laid as at any other way. Every clause above asks the one way 2.2, where the two
+  // sums are one (RECKONED by the test writer's own sums, Dec 13). The sixteen ways are the test's own: a
+  // sixteenth of a turn apart, from nought.
+  const WAYS = 16;
+  for (const [shape, mark] of [['a ring whose gap closes behind its middle', CLOSING], ['a wide cone with a small hole', WIDE]] as const) {
+    it(`${shape}, turned ${WAYS} ways: a body on a round line about its hole nearer the join than the fade's length: the fade is laid at every way, no step of before`, () => {
+      for (let i = 0; i < WAYS; i++) {
+        const turned: WorldItem = { ...mark, angle: (i * 2 * Math.PI) / WAYS };
+        const { sides } = joinIn(turned, N, W, 0);
+        const box = boxOnSide(turned, sides[0]!, LENGTH / 3);
+        const cut = edges(turned, LATER, rider(box));
+        expect(cut.some((p) => p.shape === 'fade'), `the way ${i}`).toBe(true);
+        flatHeld(turned, cut);
+      }
+    });
+  }
 });
 
 describe('the maker\'s box fades as the knight\'s; with both, a place wears the weaker of the two', () => {
