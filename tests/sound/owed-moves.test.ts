@@ -210,7 +210,12 @@ function nearsOf(body: string, form: EnemyForm): number[] {
   return out.length > 0 ? out : [NO_NEAR];
 }
 
-/** The plans of a body's rides in one form. */
+/**
+ * The plans of a body's rides in one form: it stands at each near distance of its cards and at each far one;
+ * then, from the first near distance, it is killed at the half, killed in its first tell, set between two (so
+ * also from the first far one), put with a heading, trailed by the knight. The knight stands in every plan but
+ * the last.
+ */
 function plansOf(nears: readonly number[]): Plan[] {
   const near = nears[0]!;
   return [
