@@ -1,5 +1,174 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 229: NO MOVER, A RECORD ALONE. THE SWEEP OF THE TEETH, LOTS 10 TO 16 (FOURTEEN FILES; TWO FINDS, ROWS O3754 AND O3755; ONE CONTROL GREEN AND SET ASIDE; A THIN RIDE NAMED, ROW O3759); THE FINAL FILE OF wayout-real-reader ON ITS OWN NAME, NOW IN THE CUT; WHAT FLOOR READER 9 NAMED ON J 228. AND THE SLIPS
+
+WRITTEN 12:11 PM MT, Dec 13, 2026 (clock read 12:11:49 PM). Branch `agent/boss_builder-teeth-1`, over
+b0f855233b46e26466226ca55881501d031ad279 (J 228). Never rebased, never forced, no amend. NO MOVER: no line of src,
+no line of a test, no stored ride, MANIFEST not touched; this record alone. No control stands in any commit. LOCAL:
+out only after floor reader 9's PASSED of the full sha AND a line of K1's.
+
+### 1. THE FINAL FILE OF wayout-real-reader, ON A NAME OF ITS OWN (NOT ON THIS LINE)
+
+- Head 1bf879855180716c5849644e50838c162da88b60 on `agent/boss_builder-wayout-final`, parent 48c610d2 alone (the tip
+  of trial/t70 at that hour), tree c5af329ccde462fbd9f21ed12d20704c78dd27ef, ONE path:
+  tests/sim/boss/wayout-real-reader.test.ts, numstat 10 1 (READ from the close texts, kjoin/c4/close).
+- The file: 389 lines, md5 c4f54e0a44db61f109ab8debeb68e421: the body that stood at 48c610d2 (380 l.) + 9 lines of
+  comment + the one number of the test's own turned 0 -> 6 (the seed that tells; l.150).
+- MEASURED on that tree before the commit, each alone on K1's line: the file 2 of 2 (10:40:56-10:41:03 AM), prints
+  "1 of 30 seeds tried: 6 on: both tell the Muster Line on tick 1486"; tsc ended 0 (10:41:12-10:41:30 AM).
+- PASSED by floor reader 9 at 10:46:49 AM, no condition. Pushed ONCE on K1's line at 10:46:58 AM, read back by gh.
+- STATED by the landing builder (11:38:31 AM), not measured by me: the head lies in the cut, tip of trial/t70
+  0d7e2d88a4818058ff7cde3cc1739f94e902ed5e; the file rode 2 of 2 on the joined tree, "1 of 30 seeds tried: 6 on".
+- NOT MEASURED by me: the seed on 53f95ecb (the tip that stood between).
+- Reds carried without a cure by that head: NONE.
+- The tree was switched back to this line (b0f85523) by a script K1 read, at 10:51:04 AM. To make the room for it
+  (K1's floor of 3,000 MB) 27 dead lists of my own scratch went out by their whole paths, 86,692,361 B, told after.
+
+### 2. THE SWEEP OF THE TEETH, LOTS 10 TO 14 (pr289 (4) (ii), idle119): RIDES ONLY, NOTHING COMMITTED OF THEM
+
+Each lot: on b0f855233b46e26466226ca55881501d031ad279 in /tmp/wedge/tree4, ONCE, on K1's yes to its count and floor
+reader 9's read of its files. Each ride ONE test file alone. Each control ONE line turned in the working copy, the
+file laid back by its sum in the same step. The line a control came red at is READ from its ride file.
+FLOOR READER 9'S WORD (11:44:19 AM), which stands for every lot here: a control that turns a line OF THE TEST ITSELF
+shows that the expect is run and can come red; TEETH AGAINST src ARE NOT SHOWN by it.
+
+| lot | rode (AM) | files | rides | clean green | controls red at aim | of them test-own | expects shown | find |
+|---|---|---|---|---|---|---|---|---|
+| 10 | 10:26:09-10:28:43 | grounds, hit-kind, giant-call-seam | 35 | 3 | 32 of 32 | 5 (g1 g4 k5 c10 c11) | 37 of 39 | none |
+| 11 | 10:54:01-11:03:15 | entry-call, still-knight-giants, giant-flanker-ride | 22 | 3 | 19 of 19 | 11 | 18 of 20 | none |
+| 12 | 11:12:44-11:20:12 | breaker-ride, breaker-la2-ride, giant-copy-fades-real | 17 | 3 | 14 of 14 | 7 | 13 of 15 | none |
+| 13 | 11:29:27-11:31:07 | giant-step-key-real, giant-trot-clank-real | 16 | 2 | 14 of 14 | 7 (k3-k7 t1 t2) | 13 of 16 | ROW O3754 |
+| 14 | 11:39:36-11:41:42 | giant-rule-tell-real, giant-rule-tell | 23 | 2 | 20 of 20 | 6 (u3-u8) | 7 of 7 and 16 of 30 | ROW O3755 |
+
+NOT SHOWN, by file and line:
+- lot 10: hit-kind.test.ts l.46 and giant-call-seam.test.ts l.73 (each stands behind an earlier expect of its test).
+  c11: its second test came red besides by a throw at helpers.ts l.321, which was no aim.
+- lot 11: giant-flanker-ride.test.ts l.93, l.94.
+- lot 12: breaker-ride.test.ts l.98, l.99. c1 and c2 are two turns on ONE expect (l.108 of giant-copy-fades-real).
+- lot 13: giant-trot-clank-real.test.ts l.159, l.160, l.161: NEVER RUN on the real loop. The ride prints "5400 ticks
+  ..., 15 walks, 191 steps, 0 clinks": the loop over the clinks has nothing to go over. THE FIND, row O3754 (mine,
+  tests alone, a failing test first, after the tenth): cue B247 is held on the fixture alone.
+  giant-step-key-real.test.ts rides thin: "1 steps ... 1 moments, 1 copy steps", ONE step under l.121-123.
+- lot 14: giant-rule-tell.test.ts, 14 lines: l.105 108 117 118 119 121 122 130 131 136 143 154 178 179.
+  u1 and u2 are two turns on ONE expect (l.118-122 of giant-rule-tell-real, frame l.120).
+
+THE PROBE OF LOT 14 (K1's word of 11:35:30 AM: no control, counted as none, ridden last, its looked-for written
+beforehand as NOT KNOWN): src/sim/boss/beats.ts l.315, the clause `h.phase !== 'tell'` of sayRuleTells turned to
+`false`. It came GREEN, 6 of 6 of giant-rule-tell.test.ts. So no expect of that file holds the words of its own note
+("in its tell"). THE FIND, row O3755 (mine, tests alone, after the tenth). NOT RIDDEN: the same turn against the real
+file. In the print of that lot the script's words "21 controls" and "THE CONTROL IS GREEN (aim l.0)" mean the probe:
+20 controls + 1 probe; the script's exit 1 is its stop at the probe.
+
+The tests of lot 13 and 14 came by (READ by gh, by path): giant-step-key-real 3674c85fe7a6c3f72c400d2035b02487cf6b9660;
+giant-trot-clank-real 7c98656880e0e73e7d89c78023746e9f450fdc8a; both of lot 14 da077db7c5b7c1333438830f92b828ea9ae56988.
+
+Room (MEASURED, MB free, start -> end, lowest): lot 10 3,175 -> 3,169, 3,158; lot 11 3,169 -> 3,166, 3,150;
+lot 12 3,166 -> 3,163, 3,147; lot 13 3,162 -> 3,159, 3,143; lot 14 3,159 -> 3,156, 3,143. No stop by the room.
+After each lot every turned file was read back at its sum and the tree stood clean but the modules.
+
+The prints, each with its sum (in my scratch, sent to floor reader 9 at the time):
+lot10.run.out 04fa0911800aa4b4a0da8ed4771afc9e (325 l.), reds10.out 9466fafde288c6ff1760d7f56f76a732 (77 l.); lot11.run.out c1e439076d87d2a9eee38958c3b8aa39
+(202 l.), reds11.out 2b4e97b81e71bc4e53d289ac0ed667fb (105 l.); lot12.run.out 2bedd326c756084a076b1aa4a41fd413
+(147 l.), reds12.out 39382106fe0e72bf6dbbbd35bdb8cc38 (35 l.); lot13.run.out 1311e21a777bdd35f289a4ec3db4de1a
+(139 l.), reds13.out ad80696195ae3b9905f8d828d4704b65 (30 l.); lot14.run.out 1d402a387c52ac442ad5ce4f17118a94
+(214 l.), reds14.out 2c0f5325c9909bacbfa63d2f3699d9de (50 l.).
+
+### 3. LOTS 15 AND 16: tests/sim/boss/land-rule-real.test.ts (R89 ON THE REAL LOOP; 282 l., 2 tests, 32 expects)
+
+One file, md5 7cb57346bbd90f29e668cb46a4bca390, on the same head and tree, the bounds as above. 30 controls were laid
+for its 32 expects (two of them carry a named also). Lot 15 was stopped by its own rule at a control that came green;
+lot 16 is its rest, on K1's yes of 11:57:26 AM and floor reader 9's GO of 12:00:41 PM.
+
+| lot | rode | rides | as it stands | controls red at aim | green | not ridden |
+|---|---|---|---|---|---|---|
+| 15 | 11:54:29-11:55:56 AM | 12 | 2 of 2, 7 s | 10 (w1 to w10) | 1 (w11) | 19 (w12 to w30) |
+| 16 | 12:00:53-12:03:25 PM | 21 | 2 of 2, 7 s | 20 | 0 | 0 |
+
+READ from the ride files, the line each control came red at (every one an AssertionError, none by a throw, none ended
+by its 120 s):
+- by ONE line of src/sim/boss/index.ts turned (15 controls, 16 lines shown): w3 l.217 (the carry asked twice),
+  w4 l.218 (the start asked twice), w5 l.220 (no carry in the walk up), w7 l.225 (ruleStart answers 'none'),
+  w8 l.228 (the body moved on the tick the step begins), w11q l.232 and w12 l.233 (the turn to the copy), w14 l.236
+  (the clocks not held on the step's tick), w16 l.244 (an aim asked beside the carry), w19 l.248 (the clocks not held on
+  a carried tick, the PICK's own undo), w20q l.252 and w21 l.253 (the turn the way it is moved), w23 l.258 and its
+  also l.266 in test 2 (the aim never asked), w26 l.273 (a turned aim that holds gives no card), w27 l.274 (the body
+  shown a quarter turn off its aim at the tell).
+- by ONE line of the test itself turned (15 controls, 16 lines; by floor reader 9's word the expect is shown run and
+  able to come red, TEETH AGAINST src NOT SHOWN): w1 l.211 and its also l.263, w2 l.213, w6 l.221, w9 l.229, w10 l.230,
+  w13 l.235, w15 l.240, w17 l.245, w18 l.247, w22 l.255, w24 l.268, w25 l.272, w28 l.275, w29 l.278, w30 l.279.
+  Of these the claim is the enemies' rule's to keep (not my files to turn) at l.211, l.263, l.230, l.240, l.255, l.268,
+  l.272, l.278, l.279.
+- 32 of 32 expects shown red. No red at a line that was not named. w19 came red at l.248 and not at l.235 or l.236
+  (the case I had named beforehand did not come).
+
+THE GREEN CONTROL, SET ASIDE (K1: "ridden, green and set aside ... not ridden again"): w11 of lot 15, index.ts l.2712,
+`atan2(dy, dx)` turned to `atan2(dy, -dx)`. READ from the ride files of w8 and w10: on tick 386, where the step
+begins, the body stands at (0.3343245778384045, -2.8750729413138125) and the copy at (0.3343245778384045,
+-1.5750729413138125): dx is exactly 0 and a flip of x is no turn. My aims had named the case beforehand as a stop.
+The control was a poor one for this ride; it shows nothing of the game wrong. w11q (a quarter turn in its place)
+came red at l.232: "expected -1 to be close to +0". w20, which flipped the same x on the carried ticks, was changed
+to a quarter turn (w20q) by me BEFORE it rode, in the lot K1 gave his yes to, and came red at l.252.
+
+A THIN RIDE, said to the keeper as a remark (12:03:52 PM) and made ROW O3759 by him (12:08 PM; part 5):
+READ from the reds' own words, test 1 holds 13 carried ticks and 13 moved in its 90 s; the step begins on tick 386
+and is carried from tick 387. By my read that is ONE step (the count of ticks a step begins on is NOT READ from a
+print), and it lies straight along y. MEASURED by the green of w11: on no tick a step begins did the flip of x show.
+So, in floor reader 9's words, "the clause of l.232 is asked in this ride only where the copy lies straight along
+y"; the same holds of l.252. The expects have teeth (the quarter turns redden them); what lacks is a second step with
+another heading. Test 2 prints 25 turned aims, the first on tick 226; the axis of that tick has y 0.
+
+Room (MEASURED, MB free): lot 15 3,157 -> 3,154, lowest 3,138; lot 16 3,155 -> 3,150, lowest 3,134.
+The prints: lot15.run.out 39c4281e278d3524d018fd80f88c7bfa (107 l.), reds15.out 98bcc1149499e0825a592b16adbb60dd
+(23 l.); lot16.run.out 230f2cb7ee0c21a2b596e011c3d0b586 (189 l.), reds16.out 2baa5d7408fe68002f16cf4674d4ee51 (42 l.).
+The sweep now: 42 files of mine done, 99 left (COUNTED from my lists).
+
+### 4. SET RIGHT ON J 228 (floor reader 9's word (a) with his PASSED of b0f85523, 10:14:56 AM)
+
+The LINES and the ticks of breaker-la5 and breaker-la8 that J 228 names (l.41, l.60 to l.61 of this file as J 228
+stood) are NOT floor reader 9's log. His log holds: "throws 6, 1, 0, 1 at helpers.ts:285, tick 443 twice set right".
+The lines stand as STATED by me, read from my own ride files.
+
+### 5. THE ROWS THIS STRETCH LAID OR MOVED (each the keeper's; nothing of them is built here)
+
+- O3754 (mine, tests alone, a failing test first, after the tenth): tests/sim/boss/giant-trot-clank-real.test.ts,
+  its expects of the clink are never run on the real loop; cue B247 is held on the fixture alone.
+- O3755 (mine, tests alone, after the tenth): no expect of tests/sim/boss/giant-rule-tell.test.ts holds the words
+  "in its tell" of its own note (the probe of lot 14).
+- O3759 (the keeper's pick of 12:08 PM; mine, tests alone, under nothing; my pick when, in the sweep or after it):
+  tests/sim/boss/land-rule-real.test.ts, its first test thin (one step, straight along y), owed a second step with
+  another heading. His mail sets it "beside row O3754 (giant-step-key-real, one step), the same kind". His mail of
+  11:33 AM gave O3754 as the clink of giant-trot-clank-real (above). Which of the two O3754 holds is his list's to say:
+  NOT READ by me from his list; asked of him in one low line.
+- O113 (b) (the lead's ct154, 11:18 AM): the todo at l.766 of tests/sim/boss/warlord.test.ts is made a test by me,
+  on the roles builder's yes by path, after the tenth.
+- O3464, way A (pb136, pb144): my failing test stands at origin (00054a7748f1888ffe1a226674a1125a5716b6d3); the data
+  builder's ONE head over it is not committed yet (his word of 11:49:28 AM: a stop of his own on
+  tests/data/food-in-play.test.ts l.156; I hold no ride of that file); my cure rides over HIS head, a mover after the
+  tenth, src/sound/pairing-ahead.json made anew by the maker on that tree. I wait on his sha.
+
+### THE SLIPS, MINE
+
+1. In the mail of lot 10 I typed "4 of the 32 turns are of a test's own line"; they are FIVE (g1 g4 k5 c10 c11). Set
+   right in the same mail.
+2. After lot 12 my first read-back of the sums typed src/sim/index.ts for src/sim/boss/index.ts; read again by the
+   right path, the sum stood.
+3. In the mail of lot 14 I wrote "15" and "16" side by side for the lines of giant-rule-tell.test.ts shown red and
+   "8 expects" for giant-rule-tell-real.test.ts. COUNTED after: 16 of 30, and 7 expects (8 controls). Set right in a
+   second mail; a count goes out only after it is counted.
+4. w11 of lot 15: I laid a control whose turn I had myself named as no turn "where that part of the way is exactly 0"
+   without first reading from a ride where the copy lies. It cost a stop and a second lot. A flip of one part of a
+   heading is laid by me from now only where a ride file shows that part is not 0; else a quarter turn.
+
+### THE REDS THIS HEAD CARRIES WITHOUT A CURE (lb246 (8))
+
+WHAT IT BRINGS over b0f855233b46e26466226ca55881501d031ad279: NONE (this record alone; no file of src or of tests).
+WHAT ITS TREE HOLDS FROM BEFORE, as J 228 said it and unchanged: this branch stands on the old line of da284e69, not
+on the cut. On it tests/sim/boss/entry-prop-sounds-of-three.test.ts and
+tests/sim/boss/gargoyle-hound-chain-at-entry-key.test.ts lie red on purpose and WITHOUT a mark: 3 failed of 5 and
+1 failed of 3 (the landing builder's measure on the cut's old tip b4e866c4, STATED by him; not ridden on this head by
+me). Their marks and rows stand in the cut. No other red is known to me on this head; the whole of tests/sim/boss
+was not ridden on it. The 14 files of lots 10 to 16 each rode green as they stand on it.
+
 ## J 228: NO MOVER. ROW O3705 (ONE CLAUSE OF tests/sim/boss/phases-lot6.test.ts ANSWERS BY ITS EXPECT, TESTS ALONE); THE HEAD OF TESTS ALONE OF lb246 AND lb247 (TWO MARKS, TWO ROWS, OVER THE CUT'S TIP, ON A NAME OF ITS OWN); WHAT FLOOR READER 3 NAMED ON J 227. AND THE SLIPS
 
 WRITTEN 10:12 AM MT, Dec 13, 2026 (clock read 10:12:02 AM). Branch `agent/boss_builder-teeth-1`, over
