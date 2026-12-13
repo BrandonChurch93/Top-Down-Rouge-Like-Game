@@ -530,14 +530,42 @@ export type WindowTeller = () => Family | null;
 export type LandTeller = () => string | null;
 
 /**
+ * THE ROW'S WORD OF ITS PAGE (the keeper's row O3483; the lead's ruling kt110 (4) of Dec 12, 2026: "the page
+ * paintings that never stand together (the Ending, the forge, Mount won and the like) are held ONE AT A TIME:
+ * the app takes a page painting up when its page opens and lets it go when the page closes ... THE MEASURE
+ * NEVER COUNTS LESS THAN THE APP HOLDS: the test shows the first painting let go before the second is held").
+ * The teller gives the `id` of the screen that stands (src/data/ui), or null where none is told. The kit reads
+ * it at boot and at EVERY telling (`Kit.hold`), AND NOT BETWEEN: the page the kit obeys is the one last read
+ * (`pageTold`). A row whose list of screens (`KitPart.screens`) does not name that page is not asked of the
+ * loader, so it is neither fetched nor decoded; one held from a page since left is let go at the next telling;
+ * and such a row is not taken ahead, not named among what a screen lacks and not fetched at a screen's asking
+ * (`Kit.take`, `Kit.lacks`, `Kit.ask`).
+ * PICKS (the scaffold builder's): a kit given no teller of the page, and one whose teller names none, fetches
+ * NO row with the word, as with the land, for the reason of this word is the memory. ONE PAGE'S ROWS ALONE
+ * STAND AT EVERY INSTANT, BY THE KIT ITSELF: at a telling the rows the told page does not lay go BEFORE the told
+ * page's are fetched, and the screen that stands is drawn again on its stand-in until the new painting has
+ * come; a row of a left page still on its way at the change is not held when it comes; a row both pages lay
+ * stays, neither let go nor fetched again; and a page that stands but is NOT YET TOLD is not open (not as the
+ * land, which is read as it is asked): were it open, a screen laid ahead of the telling (the kit in two parts,
+ * while the rest comes) would take its painting up beside the one not yet let go. To undo: give the kit no
+ * teller of the page and write no row with the word.
+ * NOT DONE HERE: the telling. The app says which screen stands and tells the kit again when it changes
+ * (src/app, not this file's); until it does a row with the word stays its stand-in.
+ */
+export type ScreenTeller = () => string | null;
+
+/**
  * The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a
  * register with nothing, and nothing outside a browser unless `io` is given.
  */
-export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND, lands: LandTeller | null = null): Kit {
+export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND, lands: LandTeller | null = null, pages: ScreenTeller | null = null): Kit {
   // THE ROW'S WORD OF ITS WINDOW (`WindowTeller`): the family now, read at boot and at every telling; null where none is told.
   const family = (): Family | null => (teller === null ? null : teller());
   // THE ROW'S WORD OF ITS LAND (`LandTeller`): the land the standing screen shows now; null where none is told or none is shown.
   const land = (): string | null => (lands === null ? null : lands());
+  // THE ROW'S WORD OF ITS PAGE (`ScreenTeller`): the screen that stands, as last read: at boot, here, and at
+  // every telling (`hold`), not between; null where none is told.
+  let pageTold: string | null = pages === null ? null : pages();
   const textures = new Map<string, Texture>();
   let face = STAND_IN_FACE;
   let stamp = 0;
@@ -545,14 +573,16 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const faults: string[] = [];
   const watchers = new Set<() => void>();
   const own = new Set(addressesOf(register));
-  // THE ROW'S WORD OF ITS LAND: the register's pictures that the land told now leaves the kit (a row without the
-  // word, a row of that land; by address, whatever the window: a picture another row reads too is among them).
-  // Worked out once a land: it is asked at every picture that comes and at every asking of a screen.
+  // THE ROW'S WORD OF ITS LAND AND OF ITS PAGE: the register's pictures that the land and the page told now
+  // leave the kit (a row without either word, a row of that land, a row that page lays; by address, whatever
+  // the window: a picture another row reads too is among them). Worked out once a land and a page: it is asked
+  // at every picture that comes and at every asking of a screen.
   let landedOf: string | null | undefined;
+  let pagedOf: string | null | undefined;
   let landedNow = new Set<string>();
   const landed = (): Set<string> => {
     const here = land();
-    if (here !== landedOf) { landedOf = here; landedNow = new Set(addressesOf(register, null, here)); }
+    if (here !== landedOf || pageTold !== pagedOf) { landedOf = here; pagedOf = pageTold; landedNow = new Set(addressesOf(register, null, here, pageTold)); }
     return landedNow;
   };
   // The pictures on their way, each once: a picture asked again while it comes is that same coming.
@@ -564,7 +594,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       coming.delete(address);
       // A single picture let go while it was on its way (`hold` with a ride's list) is not held when it comes.
       if (!own.has(address) && !wanted.has(address)) { void from.unload(address).catch(() => undefined); return; }
-      // Nor is a row of a land the screen left while it was on its way (`LandTeller`: one land's rows alone).
+      // Nor is a row of a land or of a page the screen left while it was on its way (`LandTeller`, `ScreenTeller`: one land's rows alone, one page's).
       if (own.has(address) && !landed().has(address)) { void from.unload(address).catch(() => undefined); return; }
       textures.set(address, texture);
       stamp += 1;
@@ -575,7 +605,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     return comes;
   };
   // THE KIT IN TWO PARTS (`Kit.take`): a kit made behind asks for nothing here; its pictures are taken, and the rest told.
-  if (io !== null && !behind) for (const address of addressesOf(register, family(), land())) waits.push(load(io, address));
+  if (io !== null && !behind) for (const address of addressesOf(register, family(), land(), pageTold)) waits.push(load(io, address));
   // THE FACE OF THE WORDS, on its way from here: `faced` when it has come or failed (true where none is asked for).
   let faced = true;
   let faceComes: Promise<void> = Promise.resolve();
@@ -628,10 +658,10 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const begin = (): void => {
     const mine = family();
     const here = land();
-    const first = heldIn(register, RIDE, mine, here);
+    const first = heldIn(register, RIDE, mine, here, pageTold);
     const seen = new Set(first);
-    rides = new Set(heldIn(register, OVER_RIDE, mine, here));
-    queue = [...first, ...addressesOf(register, mine, here).filter((address) => !seen.has(address))];
+    rides = new Set(heldIn(register, OVER_RIDE, mine, here, pageTold));
+    queue = [...first, ...addressesOf(register, mine, here, pageTold).filter((address) => !seen.has(address))];
   };
   const rest = (): Promise<void> => {
     if (!behind || io === null) return ready;
@@ -690,7 +720,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   };
   const tally = (): { asked: number; come: number } => {
     // While the rest is cut short (`Kit.short`) the rows left are not asked for and are not counted: the count is of what the wait waits for.
-    const all = addressesOf(register, family(), land()).filter((address) => !cut || rides.has(address) || textures.has(address) || faults.includes(address) || coming.has(address));
+    const all = addressesOf(register, family(), land(), pageTold).filter((address) => !cut || rides.has(address) || textures.has(address) || faults.includes(address) || coming.has(address));
     return { asked: all.length, come: all.filter((address) => textures.has(address) || faults.includes(address)).length };
   };
   let last = ready;
@@ -774,7 +804,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       // A ride told with no list keeps the pictures of the time over it (the pick at `Kit.hold`).
       const mine = family();
       const here = land();
-      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine, here).filter((address) => !shortened || rides.has(address) || textures.has(address) || coming.has(address)));
+      // THE PAGE IS READ HERE, in this telling's own turn (`ScreenTeller`): what the page before left held goes below, before any of this page's is fetched.
+      if (pages !== null) pageTold = pages();
+      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine, here, pageTold).filter((address) => !shortened || rides.has(address) || textures.has(address) || coming.has(address)));
       // A ride told with its list: the single pictures follow the list, those of it loaded with the rest below.
       if (word === RIDE && asked !== undefined) {
         const list = new Set(asked);
@@ -795,9 +827,13 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         try { for (const redraw of [...watchers]) redraw(); } finally { leaving = false; quiet = null; }
         await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
       };
-      // ONE LAND'S ROWS ALONE (`LandTeller`): what a land that is not the one told left held goes before the
-      // told land's is fetched, whatever stays beside it; the screen that stands is drawn again on its stand-in.
+      // ONE LAND'S ROWS ALONE, ONE PAGE'S (`LandTeller`, `ScreenTeller`): what a land or a page that is not the
+      // one told left held goes before the told one's is fetched, whatever stays beside it; the screen that
+      // stands is drawn again on its stand-in.
       const open = landed();
+      // What a screen asked for while its page stood (`ask`) is asked no more once that page has been left:
+      // kept among the wanted it would be fetched again below, and decoded beside the told page's painting.
+      for (const address of [...wanted.keys()]) if (own.has(address) && !open.has(address)) wanted.delete(address);
       const leftLand = [...textures.keys()].filter((address) => own.has(address) && !open.has(address));
       if (leftLand.length > 0) {
         for (const address of leftLand) textures.delete(address);
@@ -822,7 +858,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       const list = word === RIDE && asked !== undefined ? new Set(asked) : null;
       listed = list;
       if (word === RIDE) {
-        const rides = new Set(heldIn(register, RIDE, mine, here));
+        const rides = new Set(heldIn(register, RIDE, mine, here, pageTold));
         for (const [address, texture] of textures) {
           if (texture.destroyed) continue;
           const single = asked !== undefined && wanted.has(address);
@@ -870,7 +906,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   let quiet: ReadonlySet<string> | null = null;
   const ask = (address: string): void => {
     if (io === null || leaving || quiet?.has(address) === true || wanted.has(address)) return;
-    // A row of a land that is not the one told is not fetched at a screen's asking (`LandTeller`).
+    // A row of a land or of a page that is not the one told is not fetched at a screen's asking (`LandTeller`, `ScreenTeller`).
     if (own.has(address) && !landed().has(address)) return;
     if (at === RIDE) late.push(address);
     wanted.set(address, load(io, address));
@@ -924,8 +960,8 @@ function browserIo(register: KitRegister): KitIo {
 
 let committed: Kit | null = null;
 /** The kit committed in the tree, loaded on its first use; `teller` (heard at that first use alone) tells the family of the page's window (`WindowTeller`), `behind` (heard then alone as well) makes it in two parts (`Kit.take`), and `atHand` (heard then alone too) is the switch of the item pictures where the page says it (`ITEMS_AT_THE_HAND`; unsaid: the switch's own word). */
-export function committedKit(teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND, lands: LandTeller | null = null): Kit {
-  committed ??= kitOf(COMMITTED, undefined, undefined, teller, behind, atHand, lands);
+export function committedKit(teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND, lands: LandTeller | null = null, pages: ScreenTeller | null = null): Kit {
+  committed ??= kitOf(COMMITTED, undefined, undefined, teller, behind, atHand, lands, pages);
   return committed;
 }
 

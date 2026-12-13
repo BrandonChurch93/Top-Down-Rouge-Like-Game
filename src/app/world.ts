@@ -339,6 +339,11 @@ export class WorldBoot {
    * first use and at every telling); null until the page first says one.
    */
   private family: string | null = null;
+  /**
+   * The paintings of the page the page last said (src/ui/paint.ts `ScreenTeller`: the kit reads the screen that
+   * stands at its first use and at every telling); null until the page first says them.
+   */
+  private paged: string | null = null;
   private listing: Promise<void> | null = null;
   /** The land asked for has answered. */
   private entered = false;
@@ -753,13 +758,27 @@ export class WorldBoot {
    * is the one the kit loaded in: nothing is told. Inside a ride and at the time over one a change tells
    * nothing: no row of those times is a family's alone, and the menus told after it read the family then.
    * A caller that says no family is as before.
+   * THE PAGE'S PAINTINGS (`paged`; the keeper's row O3483, the lead's ruling kt110 (4) of Dec 12, 2026: "the
+   * page paintings that never stand together ... are held ONE AT A TIME: the app takes a page painting up when
+   * its page opens and lets it go when the page closes"): a row of the kit may be held by its page
+   * (src/ui/kit-register.ts `KitPart.screens`), and the kit reads the screen that stands at each telling and
+   * not between. The page says, with every asking, the rows the screen that stands lays by that word (the
+   * register's own list of them, `pageRows`, as one word); where it is another than the last and the menus or
+   * the time over a ride stand, that time is told AGAIN and waited for as at its first telling (the kit lets
+   * the left page's paintings go, then takes the told page's). The first said is what the kit loaded in:
+   * nothing is told. Two screens that lay the same rows say the same word: nothing is told between them.
+   * Inside a ride a change tells nothing: a ride holds no painting of the menus or of the time over it, and
+   * the time told after it reads the screen then. A caller that says none is as before.
    */
-  holds(kit: TakesHold, word: Hold, asked?: readonly string[], family: string | null = null): Promise<void> | null {
+  holds(kit: TakesHold, word: Hold, asked?: readonly string[], family: string | null = null, paged: string | null = null): Promise<void> | null {
     const list = word !== 'run' || asked === undefined ? null : asked.join('\n');
     // A TURN AT THE MENUS (`family`, above): the window's family is another than the one last said.
     const turned = family !== null && this.family !== null && family !== this.family;
     if (family !== null) this.family = family;
-    if (word === this.held && (word !== 'run' || list === this.listed) && !(turned && word === 'menus')) return null;
+    // A CHANGE OF PAGE (`paged`, above): the screen that stands lays other paintings than the one last said.
+    const opened = paged !== null && this.paged !== null && paged !== this.paged;
+    if (paged !== null) this.paged = paged;
+    if (word === this.held && (word !== 'run' || list === this.listed) && !(turned && word === 'menus') && !(opened && word !== 'run')) return null;
     const from = this.held;
     const fresh = list !== this.listed;
     this.held = word;
