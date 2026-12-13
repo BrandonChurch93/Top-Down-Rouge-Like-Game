@@ -34,6 +34,16 @@ import glob, importlib.util, io, json, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
@@ -83,7 +93,7 @@ def main():
     f_t, f_h, f_b, f_s = (ImageFont.truetype(LS.BOLD, 30), ImageFont.truetype(LS.BOLD, 20), ImageFont.truetype(LS.FONT, 18), ImageFont.truetype(LS.FONT, 15))
     probe = ImageDraw.Draw(Image.new('RGB', (10, 10)))
     out = os.path.join(HERE, 'proof'); os.makedirs(out, exist_ok=True)
-    for old in glob.glob(os.path.join(out, "Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills*")): os.remove(old)
+    for old in glob.glob(os.path.join(out, "Dusk Knight - Castellan Vane Phase I, the sweep's tell in the game's own stills*")): _removes_nothing(old)
     record = dict(made_by='cure1-game-sheet.py', stillsBy='sweep-stills.mjs', tree=tree, was=WAS, clip=CLIP, tell=TELL, windows={})
     for window, word in WINDOWS.items():
         rides = {}

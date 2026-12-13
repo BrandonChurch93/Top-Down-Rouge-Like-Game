@@ -28,6 +28,16 @@ import importlib.util, io, json, os, subprocess, sys, glob
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 REL = os.path.relpath(HERE, ROOT)
@@ -79,7 +89,7 @@ def main():
     f_t, f_h, f_b, f_s = (ImageFont.truetype(LS.BOLD, 30), ImageFont.truetype(LS.BOLD, 20), ImageFont.truetype(LS.FONT, 18), ImageFont.truetype(LS.FONT, 15))
     probe = ImageDraw.Draw(Image.new('RGB', (10, 10)))
     out = os.path.join(HERE, 'proof'); os.makedirs(out, exist_ok=True)
-    for old in glob.glob(os.path.join(out, NAME + '*')): os.remove(old)
+    for old in glob.glob(os.path.join(out, NAME + '*')): _removes_nothing(old)
     record = dict(made_by='cure2-cut-sheet.py', stillsBy='clip-stills.mjs', tree=tree, was=WAS, clip=CLIP, cutLarger=cut_keys, grown={k: round(v, 4) for k, v in grown.items()}, windows={})
 
     def save(sheet):

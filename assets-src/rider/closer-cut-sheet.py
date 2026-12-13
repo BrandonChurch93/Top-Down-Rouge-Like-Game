@@ -15,6 +15,16 @@ import importlib.util, json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 _spec = importlib.util.spec_from_file_location('ways_sheet', os.path.join(HERE, 'ways-sheet.py'))
@@ -114,7 +124,7 @@ def main():
         name = WORDS['name'].format(floor=floor_name, w=width, h=height)
         path = os.path.join(HERE, 'proof', name)
         for old in os.listdir(os.path.join(HERE, 'proof')):
-            if old.startswith(WORDS['name'].split(',')[0]) and floor_name in old: os.remove(os.path.join(HERE, 'proof', old))
+            if old.startswith(WORDS['name'].split(',')[0]) and floor_name in old: _removes_nothing(os.path.join(HERE, 'proof', old))
         sheet.save(path, quality=W.QUALITY, subsampling=0)
         if os.path.getsize(path) >= W.MOST: W.stop('%s is %d bytes' % (name, os.path.getsize(path)))
         facts['floors'].append({'floor': floor_name, 'file': 'proof/' + name, 'bytes': os.path.getsize(path), 'drawnPxPerL': L,

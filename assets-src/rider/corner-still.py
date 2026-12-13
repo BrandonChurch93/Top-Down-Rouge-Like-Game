@@ -31,6 +31,16 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 spec = importlib.util.spec_from_file_location('wall_still', os.path.join(HERE, 'wall-still.py'))
@@ -227,7 +237,7 @@ def sheet(title, tree, rows, foot_words, cap, name, short, record, per_row):
     y = top + n * (ch + cap + pad)
     for i, line in enumerate(foot): dr.text((pad, y + i * lh), line, font=f, fill=(240, 236, 220))
     for old in os.listdir(PROOF):
-        if old.startswith(f'Dusk Knight - {name}'): os.remove(os.path.join(PROOF, old))
+        if old.startswith(f'Dusk Knight - {name}'): _removes_nothing(os.path.join(PROOF, old))
     path = os.path.join(PROOF, f'Dusk Knight - {name} on main {short} - {W}x{H}.jpg')
     size, q = ws.jpeg(im, path)
     record['sheet'] = dict(file=os.path.basename(path), bytes=size, quality=q)
@@ -236,7 +246,7 @@ def sheet(title, tree, rows, foot_words, cap, name, short, record, per_row):
 
 def whole(on, words, size, lead, short):
     for old in os.listdir(PROOF):
-        if old.startswith(f'Dusk Knight - {lead}') and old.endswith(f', {words} - {size[0]}x{size[1]}.jpg'): os.remove(os.path.join(PROOF, old))
+        if old.startswith(f'Dusk Knight - {lead}') and old.endswith(f', {words} - {size[0]}x{size[1]}.jpg'): _removes_nothing(os.path.join(PROOF, old))
     path = os.path.join(PROOF, f'Dusk Knight - {lead} on main {short}, {words} - {size[0]}x{size[1]}.jpg')
     size_b, q = ws.jpeg(on, path)
     return dict(file=os.path.basename(path), bytes=size_b, quality=q)

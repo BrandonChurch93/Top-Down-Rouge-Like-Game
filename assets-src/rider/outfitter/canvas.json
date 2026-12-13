@@ -1,0 +1,302 @@
+{
+ "what": "The Outfitter's armours, second piece: the cuts of the first piece on one canvas, the horse at one size and one place under every armour, and one box of that canvas, the helm and the shoulders, for a tile.",
+ "row": "O1723",
+ "status": "A WORKING LAYING ON A WORKING SHEET, NOT APPROVED. The cuts are those of cuts.json, no pixel changed; where each stands on the canvas and the head's box are the painter's picks.",
+ "takes": 0,
+ "bound": "nowhere: neither the kit's register nor the menus' pack names a cut; no canvas picture and no head picture is written",
+ "pack": "none: the script lays nothing in a pack and writes nothing under public/",
+ "of": {
+  "file": "cuts.json",
+  "sha256": "5661c72071122d03752bdca3583e0a69c405942a4901c2c0f99bc7b9d7efd260"
+ },
+ "rules": {
+  "whole": "src/ui/art-fill.ts wholeOf over src/ui/art-size.ts artSize",
+  "place": "canvas.py places: the right edge and the foot on the first armour's, then moved whole to the least mean difference of the seen pixels' brightness over the lowest 0.5 of the first cut's height, within 40 px each way",
+  "bandOfFirst": 0.5,
+  "reachPx": 40
+ },
+ "first": "armour_borderland_keep",
+ "order": [
+  "armour_borderland_keep",
+  "armour_blackwood_weald",
+  "armour_blighted_mire",
+  "armour_scorched_wastes",
+  "armour_frostpeak_pass",
+  "armour_ashen_citadel",
+  "armour_winged_helm",
+  "armour_crown_of_swords",
+  "armour_crowned_marshal"
+ ],
+ "canvasPx": [
+  565,
+  456
+ ],
+ "at": {
+  "armour_borderland_keep": {
+   "atPx": [
+    25,
+    37
+   ],
+   "shiftPx": [
+    0,
+    0
+   ],
+   "difference": 0.0,
+   "differenceUnmoved": 0.0
+  },
+  "armour_blackwood_weald": {
+   "atPx": [
+    31,
+    25
+   ],
+   "shiftPx": [
+    0,
+    -2
+   ],
+   "difference": 10.2349,
+   "differenceUnmoved": 12.2667
+  },
+  "armour_blighted_mire": {
+   "atPx": [
+    30,
+    23
+   ],
+   "shiftPx": [
+    -1,
+    -1
+   ],
+   "difference": 9.4435,
+   "differenceUnmoved": 11.2674
+  },
+  "armour_scorched_wastes": {
+   "atPx": [
+    17,
+    29
+   ],
+   "shiftPx": [
+    1,
+    0
+   ],
+   "difference": 6.4634,
+   "differenceUnmoved": 7.221
+  },
+  "armour_frostpeak_pass": {
+   "atPx": [
+    35,
+    12
+   ],
+   "shiftPx": [
+    1,
+    0
+   ],
+   "difference": 9.4851,
+   "differenceUnmoved": 9.9324
+  },
+  "armour_ashen_citadel": {
+   "atPx": [
+    25,
+    10
+   ],
+   "shiftPx": [
+    -1,
+    -1
+   ],
+   "difference": 9.6744,
+   "differenceUnmoved": 10.482
+  },
+  "armour_winged_helm": {
+   "atPx": [
+    40,
+    1
+   ],
+   "shiftPx": [
+    -2,
+    0
+   ],
+   "difference": 15.5842,
+   "differenceUnmoved": 15.9143
+  },
+  "armour_crown_of_swords": {
+   "atPx": [
+    57,
+    60
+   ],
+   "shiftPx": [
+    -19,
+    -3
+   ],
+   "difference": 19.2806,
+   "differenceUnmoved": 23.1342
+  },
+  "armour_crowned_marshal": {
+   "atPx": [
+    0,
+    0
+   ],
+   "shiftPx": [
+    -5,
+    0
+   ],
+   "difference": 14.861,
+   "differenceUnmoved": 18.4102
+  }
+ },
+ "head": {
+  "share": [
+   0.36,
+   0.0,
+   0.38,
+   0.47
+  ],
+  "boxPx": [
+   203,
+   0,
+   215,
+   214
+  ]
+ },
+ "windows": {
+  "computer": {
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "previewRoomPx": [
+    149.0,
+    289.5,
+    577.5,
+    395.5
+   ],
+   "canvasPx": [
+    192.7308,
+    289.5,
+    490.0384,
+    395.5
+   ],
+   "canvasScale": 0.8673,
+   "tileRoomPx": [
+    71.0,
+    71.0
+   ],
+   "headPx": [
+    0.0,
+    0.1651,
+    71.0,
+    70.6698
+   ],
+   "headScale": 0.3302,
+   "wholeCutScale": [
+    0.127,
+    0.1455
+   ]
+  },
+  "ipad": {
+   "windowPx": [
+    2048,
+    1536
+   ],
+   "previewRoomPx": [
+    178.0,
+    457.0,
+    562.0,
+    385.0
+   ],
+   "canvasPx": [
+    220.4857,
+    457.0,
+    477.0285,
+    385.0
+   ],
+   "canvasScale": 0.8443,
+   "tileRoomPx": [
+    132.0,
+    132.0
+   ],
+   "headPx": [
+    0.0,
+    0.307,
+    132.0,
+    131.386
+   ],
+   "headScale": 0.614,
+   "wholeCutScale": [
+    0.2361,
+    0.2705
+   ]
+  },
+  "sideways_phone": {
+   "windowPx": [
+    2556,
+    1179
+   ],
+   "previewRoomPx": [
+    381.0,
+    444.0,
+    621.0,
+    426.0
+   ],
+   "canvasPx": [
+    427.5855,
+    444.0,
+    527.8289,
+    426.0
+   ],
+   "canvasScale": 0.9342,
+   "tileRoomPx": [
+    159.0,
+    151.5
+   ],
+   "headPx": [
+    3.396,
+    0.0,
+    152.2079,
+    151.5
+   ],
+   "headScale": 0.7079,
+   "wholeCutScale": [
+    0.2844,
+    0.3258
+   ]
+  },
+  "upright_phone": {
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "previewRoomPx": [
+    333.0,
+    432.0,
+    511.5,
+    351.0
+   ],
+   "canvasPx": [
+    371.2993,
+    432.0,
+    434.9013,
+    351.0
+   ],
+   "canvasScale": 0.7697,
+   "tileRoomPx": [
+    156.0,
+    156.0
+   ],
+   "headPx": [
+    0.0,
+    0.3628,
+    156.0,
+    155.2744
+   ],
+   "headScale": 0.7256,
+   "wholeCutScale": [
+    0.2791,
+    0.3197
+   ]
+  }
+ },
+ "sheet": {
+  "file": "../proof/Dusk Knight - The nine armours of CO1 and CO2 on one canvas in the room over the plinth and the head on a tile beside the whole cut, the four windows, a working sheet not approved - 1959x7442.jpg",
+  "bytes": 2950172,
+  "sha256": "b30e98a8ba9ccb67e6f3ce01d2c66c81f11dbce3be8e9f7a75c0ea534695ae4a",
+  "quality": 88
+ }
+}

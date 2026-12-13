@@ -209,7 +209,11 @@ describe('what the knight on the plinth lacks: WANTED, NOT SO TODAY', () => {
     expect(pack.pictures[`${AT}/${owed.shade.file}`]).toBe(shade.sha256);
   });
 
-  it.fails('WANTED, NOT SO TODAY (O1570 (5); waits on the look sample): his left side is a painted picture of its own, as large as his right side', () => {
+  // TURNED Dec 12, 2026 (the keeper's PICK 1586, row O1570 (5)): his left side stands, a working picture laid by the
+  // script of the recipe and by no take (tests/world/rider/plinth-left.test.ts holds what it is). The mark to fail and
+  // its row of tests/tools/skips.list.ts went out in the same hand-in. It is NOT approved and in no pack: the next
+  // clause stays wanted.
+  it('STANDS SINCE Dec 12, 2026 (O1570 (5)): his left side is a picture of its own, as large as his right side', () => {
     const file = `${AT}/${owed.secondSide.file}`;
     expect(has(file), file).toBe(true);
     const p = decodePng(read(file), file) as { width: number; height: number };

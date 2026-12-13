@@ -39,6 +39,16 @@ import glob, importlib.util, io, json, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 spec = importlib.util.spec_from_file_location('look_sheet', os.path.join(ROOT, 'assets-src/body-la1-warhorn-herald/look-sheet.py'))
@@ -213,10 +223,10 @@ def main():
     trial = "Castellan Vane Phase II, the Banner's clip as it is and with tell 2 and the strike mirrored by script, a trial, wide window at 100 and 300 percent"
     what = "Castellan Vane Phase II, the Banner's clip as it was and as cut with tell 2 and the strike mirrored by code, wide window at 100 and 300 percent" if cut else trial
     name = f"Dusk Knight - {what} - {wide}x{high}.jpg"
-    for old in glob.glob(os.path.join(out, f"Dusk Knight - {what} - *")) + (glob.glob(os.path.join(out, f"Dusk Knight - {trial} - *")) if cut else []): os.remove(old)     # the cut's sheet stands in the trial's place
+    for old in glob.glob(os.path.join(out, f"Dusk Knight - {what} - *")) + (glob.glob(os.path.join(out, f"Dusk Knight - {trial} - *")) if cut else []): _removes_nothing(old)     # the cut's sheet stands in the trial's place
     s.save(os.path.join(out, name), quality=LS.QUALITY, optimize=True, progressive=True)
     size = os.path.getsize(os.path.join(out, name))
-    if size > LS.MOST: os.remove(os.path.join(out, name)); stop(f'{name} is over the proof\'s limit ({size} B)')
+    if size > LS.MOST: _removes_nothing(os.path.join(out, name)); stop(f'{name} is over the proof\'s limit ({size} B)')
     rec = dict(made_by='mirror-sheet.py', cut=cut, **({'was': WAS, 'cutIsTheCommitsMirror': 'each cut key and its edge frame, pixel for pixel: proven before the sheet was written'} if cut else {}), tree=tree, window=WINDOW, pxPerL=round(per, 3), keyToGame=round(f, 5), clip=CLIP, mirrored=MIRRORED, cellPx=[cw, ch],
                probe=dict(what="the share of two neighbouring figures' paint that lies in one of them alone; STATED", steps=steps),
                light=dict(what='the mean lightness (0 to 255) of the paint under the head, [left, right] of the head\'s middle column; STATED', box=dict(rows=TRUNK_ROWS, half=TRUNK_HALF), keys={n: list(lights[n]) for n in lights}),

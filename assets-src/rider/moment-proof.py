@@ -24,6 +24,16 @@ No number of the game is typed here: the lengths are read by name from src/data,
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
@@ -88,7 +98,7 @@ if mode == 'again':
     d = np.abs(np.asarray(Image.open(os.path.join(HERE, 'proof', new)).convert('RGB')).astype(int) - np.asarray(old).astype(int))
     if Image.open(os.path.join(HERE, 'proof', new)).size != old.size: raise SystemExit('the JPEG is not the size of the PNG')
     print(new, os.path.getsize(os.path.join(HERE, 'proof', new)), 'B; against the PNG the greatest difference of a channel is', int(d.max()), 'of 255, the mean', round(float(d.mean()), 3))
-    os.remove(was)
+    _removes_nothing(was)
     sys.exit(0)
 if mode == 'flashing':
     flash = round(prose['flash_hit_pulse_s']['value'] * hz)

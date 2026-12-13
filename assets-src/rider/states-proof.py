@@ -17,6 +17,16 @@ and proof/states.json: the steps, the windows, the end of each ride.
 import json, os, sys
 from PIL import Image
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import proof as keys
@@ -53,7 +63,7 @@ def main():
     replay = os.path.basename(facts[order[0]]['replay']).replace('.json', '')
     for old in os.listdir(PROOF):
         if old.startswith('Dusk Knight - Rider states in '):
-            os.remove(os.path.join(PROOF, old))
+            _removes_nothing(os.path.join(PROOF, old))
     a = f'Dusk Knight - Rider states in the four windows at 100 percent, own ride of {replay} - {W}x{H}.png'
     sheet.save(os.path.join(PROOF, a), optimize=True)
     first = cuts[order[0]]

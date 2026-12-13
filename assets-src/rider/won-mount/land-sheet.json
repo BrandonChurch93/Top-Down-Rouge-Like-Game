@@ -1,0 +1,35 @@
+{
+ "title": "Dusk Knight: THE REVEAL PAINTING OF MOUNT WON, LAND 1, THE THIRD WORKING TAKE: THE LAND ALONE, and the approved mount laid on it by a script in the room each window keeps, the four windows at true size beside the second take, A WORKING SHEET, NOT APPROVED (the lead's knp11; the mapper's row O1727)",
+ "file": "The reveal painting of Mount won for land 1, the third working take, the land alone with the approved mount laid on it in the four windows at true size beside the second take, a working sheet not approved",
+ "says": "WHAT IT IS: the third take of the painting the layouts of Mount won say is owed, made on the lead's word: THE LAND ALONE, the ruins of the Borderland Keep with no rider, no mount and no other figure, by the same model with the second take passed in for the land's look. The figure is no longer painted: it is THE KIT'S CUT OF THE APPROVED PICTURE, the mount he has just ridden, laid by the game's own rule in the room each layout keeps (whole, never larger than its file, in the middle), so its box lies whole in the room by the record and not by the paint. Under it a soft ground shade is laid, made by this sheet's script. NO FOURTH TAKE before Brandon or the lead has spoken. The take is bound nowhere and cut into no pack; nothing of the game is changed. HOW TO READ IT: each of the four windows AT TRUE SIZE, one pixel of the sheet one pixel of the window, with the page's own plates, words and CONTINUE drawn over the painting from the kit's own files. Beside them, smaller, the same page over THE SECOND TAKE, where the figure was painted in and stood too large for its room. Then the third take whole with THE STAND drawn on it (the boxes of level, plain ground, a pick read by eye) and the piece each window is given: the least drawn up that covers the painting's place and sets the shade whole on the stand; and the mount's cut at its file's size.",
+ "cutOut": {
+  "says": "YES, IN ALL FOUR WINDOWS, AND WORST ON THE SIDEWAYS PHONE. The figure keeps the heavy dark outline and the small crisp marks of the approved picture; the land round it is painted soft, with no outline. So it reads as a sticker laid on a painting, not as a thing standing in it. On the sideways phone the painting is drawn up over its file's size and is at its softest, and the figure stands straight before the ruin's steps, its cape and tail over the stones with nothing of the stones' shade on it: there the edge shows most. On the computer the painting is drawn smallest and sharpest and the edge shows least, and it still shows. The shade does not cure it: see the faults.",
+  "reads": "cut out",
+  "worst": "sideways_phone"
+ },
+ "faults": "one thing reads as another (THE GRAVEST: THE MOUNT DOES NOT STAND. The approved picture is the boar at full gallop, one fore hoof lowest and the other hooves hanging above it; laid still on a still land with a shade under its middle he reads as leaping over the meadow and frozen there, not as standing before the keep. The lead's word was that the shade makes the figure stand and not float: it does not, since all but one of the hooves over it are in the air. No shade can cure a gallop). visible seam or edge (the crisp outlined figure on the soft painting reads as cut out in every window, worst on the sideways phone, as said above; the shade is a soft even oval of the script's and reads as a smear under the body, not as the shadow of this boar: it has no legs' shape and no way the light falls). does not match the approved picture, of the two ways of seeing (the mount is seen straight from the side; the land's paving, the round tower base and the blocks are seen from above at a slant, so the ground under the hooves tilts toward the eye while the figure does not; and the two sizes: on the sideways phone the boar is as tall as the arch's doorway he stands before, on the iPad larger than the bridge behind him). flat or plastic material (the figure wears the even light of its own picture and nothing of the land's dusk: no violet of the sky on the steel, no warm ground light under the belly). empty or unfinished area (on the upright phone the painting's place is tall and the mount's room lies at its foot: the upper two thirds are sky and far hills with nothing in them; on the iPad and the computer the mount is a small thing in a wide land, since it is never drawn larger than its file: about a quarter of the window's width). blurry where it should be sharp (on the sideways phone the painting is drawn over its file's size, a little soft; the other three are drawn at or under it). does not match, of the land against its words (asked: ground level and plain where the mount stands; got: level and plain in the middle band, with flat paving stones strewn in it, and the ruin's steps and fallen blocks reaching into the left of that band, so that the stand had to be read as two boxes; the wall is cut by the left edge and the tower base and the blocks by the foot). WHAT THE THIRD TAKE CURED, for the eye that compares with the second beside it: the figure now lies whole in its room in all four windows, by the record; it is the approved mount itself, to the pixel, in its scarlet, gold and chestnut; no plume, cape, lance or hoof lies under a plate or a button. NOT JUDGED HERE: the page itself; it is drawn by this sheet's script and is no still of the game.",
+ "take": {
+  "file": "assets-src/rider/original/t18_won_mount_land.png",
+  "model": "nano_banana_pro",
+  "aspect": "4:3",
+  "made": "Dec 13, 2026, between 12:05:32 AM and 12:06:10 AM MT (the clock read before the call and after the file was laid)",
+  "words": "assets-src/rider/prompts/t18_won_mount_land.txt",
+  "passedIn": [
+   "assets-src/rider/original/t17_won_mount_reveal.png"
+  ]
+ },
+ "standPx": [
+  [
+   560,
+   1190,
+   1400,
+   220
+  ],
+  [
+   1100,
+   1100,
+   520,
+   310
+  ]
+ ]
+}

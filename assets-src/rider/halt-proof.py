@@ -10,6 +10,16 @@ painter read the other way, over `rider_stop_s`.
 import glob, os, re, sys
 from PIL import Image
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 PROOF = os.path.join(HERE, 'proof')
@@ -27,6 +37,6 @@ for k, f in enumerate(frames):
     sheet.paste(im, ((k % COLS) * BOX_W, (k // COLS) * BOX_H))
 name = f'Dusk Knight - Rider from halt to gallop tick by tick, own ride of la1-1-none-seed-0 steps {steps[0]} to {steps[-1]} - {sheet.width}x{sheet.height}.png'
 for old in glob.glob(os.path.join(PROOF, 'Dusk Knight - Rider from halt to gallop tick by tick*.png')):
-    os.remove(old)
+    _removes_nothing(old)
 sheet.save(os.path.join(PROOF, name))
 print(name)

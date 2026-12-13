@@ -81,8 +81,10 @@ describe('Castellan Vane, every key the game lays in one fight, each once in the
     expect(sheet).toContain("return RECORD + ('' if window == next(iter(WINDOWS)) else '-' + window) + '.json'");
   });
 
-  it('a run of the sheets\' script removes the sheets of its own window alone, and no sheet of the folder bearing the sheets\' name is of no record', () => {
-    expect(sheet).toContain("for old in glob.glob(os.path.join(out, glob.escape(NAME) + '*' + glob.escape(f', {LABEL_W} at 100 percent - ') + '*')): os.remove(old)");
+  // Turned Dec 12, 2026 on the prober's word that a sheet script removes nothing: where the script took the old sheets
+  // of its own window out, it now stops and names the first of them, and takes nothing out.
+  it('a run of the sheets\' script stops at an old sheet of its own window alone and removes none, and no sheet of the folder bearing the sheets\' name is of no record', () => {
+    expect(sheet).toContain("for old in glob.glob(os.path.join(out, glob.escape(NAME) + '*' + glob.escape(f', {LABEL_W} at 100 percent - ') + '*')): _removes_nothing(old)");
     const begin = one(/^NAME = "([^"]+)"/m, sheet);
     expect(begin).not.toBe('');
     const named = WINDOWS.flatMap((w) => recordOf(w.window).sheets.map((s) => s.file));

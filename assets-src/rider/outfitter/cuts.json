@@ -1,0 +1,950 @@
+{
+ "what": "The Outfitter's armours, first piece: the armour sets of approved Round pictures, each figure cut whole at its own pixels and laid in the Outfitter's two rooms in the four windows.",
+ "row": "O1723",
+ "status": "WORKING CUTS ON A WORKING SHEET, NOT APPROVED AS LAID. The Round pictures are rows of the approved list; the cuts, their sizes in the rooms and the sheet are not.",
+ "takes": 0,
+ "bound": "nowhere: neither the kit's register nor the menus' pack names a cut; the layouts name `art/cache/<id>.webp` and the game draws a plain plate there",
+ "pack": "none: the script lays nothing in a pack and writes nothing under public/",
+ "rules": {
+  "whole": "src/ui/art-fill.ts wholeOf over src/ui/art-size.ts artSize",
+  "figure": "cut.py figures: a pixel is seen at an alpha of 8 or more of a byte; seen shapes nearer than 6 px are one; under 0.25 of the largest, none"
+ },
+ "sources": [
+  {
+   "key": "CO1",
+   "tier": "set",
+   "what": "Six landscape armour sets",
+   "planLine": 298,
+   "file": "references/drafts/round-3/clean/Rouge lite Game - Round 3 CO1 - Clean - 1672x941.png",
+   "blob": "ec38923b4e464cb43976c346db7dd34aff05dc10",
+   "sha256": "b7d3b18eb145f0fe8397aa16edf99cb12752e56ff86f868fb67f84d7142afb29",
+   "bytes": 1903364,
+   "px": [
+    1672,
+    941
+   ],
+   "figures": 6,
+   "cut": 6,
+   "notCut": [],
+   "shapesThatAreNoFigure": [],
+   "pixelsOfHaze": 84863,
+   "pixelsSeen": 653344
+  },
+  {
+   "key": "CO2",
+   "tier": "set",
+   "what": "Three prestige armour sets, with two rider studies",
+   "planLine": 298,
+   "file": "references/drafts/round-3/clean/Rouge lite Game - Round 3 CO2 - Clean - 1672x941.png",
+   "blob": "9cac1b53d8206fb01e3c4b7fba25d6007a218543",
+   "sha256": "8c45b02d7771ae5be1575cadac518014e0d1e628eedd9f8c2fc69f5bb14838ca",
+   "bytes": 1627839,
+   "px": [
+    1672,
+    941
+   ],
+   "figures": 5,
+   "cut": 3,
+   "notCut": [
+    4,
+    5
+   ],
+   "shapesThatAreNoFigure": [],
+   "pixelsOfHaze": 71394,
+   "pixelsSeen": 496099
+  }
+ ],
+ "order": [
+  "armour_borderland_keep",
+  "armour_blackwood_weald",
+  "armour_blighted_mire",
+  "armour_scorched_wastes",
+  "armour_frostpeak_pass",
+  "armour_ashen_citadel",
+  "armour_winged_helm",
+  "armour_crown_of_swords",
+  "armour_crowned_marshal"
+ ],
+ "cuts": {
+  "armour_borderland_keep": {
+   "id": "armour_borderland_keep",
+   "name": "Borderland Keep",
+   "look": "Battlement crest, square shoulders and plain gold-edged steel.",
+   "sheet": "CO1",
+   "figure": 1,
+   "boxPx": [
+    23,
+    40,
+    539,
+    419
+   ],
+   "px": [
+    539,
+    419
+   ],
+   "file": "cuts/armour_borderland_keep.png",
+   "bytes": 297391,
+   "sha256": "318fe5faae45bac0d8aec5d1ca10f9895c8690f8e3260f3c48306a21b2279f56"
+  },
+  "armour_blackwood_weald": {
+   "id": "armour_blackwood_weald",
+   "name": "Blackwood Weald",
+   "look": "Dark bronze-green plate under an antler crest and oak-leaf shoulders.",
+   "sheet": "CO1",
+   "figure": 2,
+   "boxPx": [
+    577,
+    30,
+    533,
+    429
+   ],
+   "px": [
+    533,
+    429
+   ],
+   "file": "cuts/armour_blackwood_weald.png",
+   "bytes": 294320,
+   "sha256": "8acfca2d5531a374df3580fc310a694f1b4a8949e90fa2477b933c5b0eb7e736"
+  },
+  "armour_blighted_mire": {
+   "id": "armour_blighted_mire",
+   "name": "Blighted Mire",
+   "look": "Pewter kettle brim, reed tuft and trailing oilcloth.",
+   "sheet": "CO1",
+   "figure": 3,
+   "boxPx": [
+    1127,
+    27,
+    533,
+    432
+   ],
+   "px": [
+    533,
+    432
+   ],
+   "file": "cuts/armour_blighted_mire.png",
+   "bytes": 294300,
+   "sha256": "2242a186d04a13c1aa34916be15dd92ab1558d88faa73a9b5c17e53cf05928ec"
+  },
+  "armour_scorched_wastes": {
+   "id": "armour_scorched_wastes",
+   "name": "Scorched Wastes",
+   "look": "Sand-gold lamellar, high wrapped helm and sail-wide cloak.",
+   "sheet": "CO1",
+   "figure": 4,
+   "boxPx": [
+    15,
+    502,
+    548,
+    427
+   ],
+   "px": [
+    548,
+    427
+   ],
+   "file": "cuts/armour_scorched_wastes.png",
+   "bytes": 313596,
+   "sha256": "ee93975e287900c8162438638de92546cb07c67e0e5cf4f42c59768e78a545a3"
+  },
+  "armour_frostpeak_pass": {
+   "id": "armour_frostpeak_pass",
+   "name": "Frostpeak Pass",
+   "look": "Pale steel fins, broad white fur shoulders and a fur-edged cloak.",
+   "sheet": "CO1",
+   "figure": 5,
+   "boxPx": [
+    581,
+    486,
+    530,
+    444
+   ],
+   "px": [
+    530,
+    444
+   ],
+   "file": "cuts/armour_frostpeak_pass.png",
+   "bytes": 316948,
+   "sha256": "9f8a3fdfd9568f3ba2ff7d341608769a9670d5685a705e633c4fb8bdacf555fc"
+  },
+  "armour_ashen_citadel": {
+   "id": "armour_ashen_citadel",
+   "name": "Ashen Citadel",
+   "look": "Blackened steel, flame spike and swept dragon-scale shoulders.",
+   "sheet": "CO1",
+   "figure": 6,
+   "boxPx": [
+    1123,
+    484,
+    538,
+    445
+   ],
+   "px": [
+    538,
+    445
+   ],
+   "file": "cuts/armour_ashen_citadel.png",
+   "bytes": 308327,
+   "sha256": "a8fa07edc301bb8cbcafc2a1e174471433c7dfc6bc33b302c64e5b5375e337b7"
+  },
+  "armour_winged_helm": {
+   "id": "armour_winged_helm",
+   "name": "Winged Helm",
+   "look": "Steel helmet wings, doubled cloak and high crimson pennant.",
+   "sheet": "CO2",
+   "figure": 1,
+   "boxPx": [
+    28,
+    18,
+    522,
+    455
+   ],
+   "px": [
+    522,
+    455
+   ],
+   "file": "cuts/armour_winged_helm.png",
+   "bytes": 327138,
+   "sha256": "12030d4a68d070f1ca2c20c557120d89de0fdf6fa261549bd202567ae0b06352"
+  },
+  "armour_crown_of_swords": {
+   "id": "armour_crown_of_swords",
+   "name": "Crown of Swords",
+   "look": "Sword-blade crown, bladed shoulders and two sheathed swords.",
+   "sheet": "CO2",
+   "figure": 2,
+   "boxPx": [
+    586,
+    78,
+    488,
+    393
+   ],
+   "px": [
+    488,
+    393
+   ],
+   "file": "cuts/armour_crown_of_swords.png",
+   "bytes": 275626,
+   "sha256": "eed08565c23435e9ad33316b1b9232d0f06d77984208857ab1cd9d1529e42e42"
+  },
+  "armour_crowned_marshal": {
+   "id": "armour_crowned_marshal",
+   "name": "Crowned Marshal",
+   "look": "Raised gold coronet, double plume and trailing three-sun cloak.",
+   "sheet": "CO2",
+   "figure": 3,
+   "boxPx": [
+    1095,
+    18,
+    559,
+    456
+   ],
+   "px": [
+    559,
+    456
+   ],
+   "file": "cuts/armour_crowned_marshal.png",
+   "bytes": 339730,
+   "sha256": "a09eb2c8c072a0223f6db18d113054bcb216249376338fbb1913799dabb39b25"
+  }
+ },
+ "windows": {
+  "computer": {
+   "layout": "src/ui/layouts/outfitter/owned_equip_computer.json",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "pxPerPt": 1,
+   "previewRoomPx": [
+    149.0,
+    289.5,
+    577.5,
+    395.5
+   ],
+   "tileRoomPx": [
+    71.0,
+    71.0
+   ],
+   "laid": {
+    "armour_borderland_keep": {
+     "previewPx": [
+      183.3652,
+      289.5,
+      508.7697,
+      395.5
+     ],
+     "previewScale": 0.9439,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      7.9035,
+      71.0,
+      55.1929
+     ],
+     "tileScale": 0.1317
+    },
+    "armour_blackwood_weald": {
+     "previewPx": [
+      192.0606,
+      289.5,
+      491.3788,
+      395.5
+     ],
+     "previewScale": 0.9219,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      6.9268,
+      71.0,
+      57.1463
+     ],
+     "tileScale": 0.1332
+    },
+    "armour_blighted_mire": {
+     "previewPx": [
+      193.7668,
+      289.5,
+      487.9664,
+      395.5
+     ],
+     "previewScale": 0.9155,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      6.727,
+      71.0,
+      57.546
+     ],
+     "tileScale": 0.1332
+    },
+    "armour_scorched_wastes": {
+     "previewPx": [
+      183.9631,
+      289.5,
+      507.5738,
+      395.5
+     ],
+     "previewScale": 0.9262,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      7.8385,
+      71.0,
+      55.323
+     ],
+     "tileScale": 0.1296
+    },
+    "armour_frostpeak_pass": {
+     "previewPx": [
+      201.6971,
+      289.5,
+      472.1059,
+      395.5
+     ],
+     "previewScale": 0.8908,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      5.7604,
+      71.0,
+      59.4792
+     ],
+     "tileScale": 0.134
+    },
+    "armour_ashen_citadel": {
+     "previewPx": [
+      198.6725,
+      289.5,
+      478.1551,
+      395.5
+     ],
+     "previewScale": 0.8888,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      6.1366,
+      71.0,
+      58.7268
+     ],
+     "tileScale": 0.132
+    },
+    "armour_winged_helm": {
+     "previewPx": [
+      210.8808,
+      289.5,
+      453.7385,
+      395.5
+     ],
+     "previewScale": 0.8692,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      4.5565,
+      71.0,
+      61.887
+     ],
+     "tileScale": 0.136
+    },
+    "armour_crown_of_swords": {
+     "previewPx": [
+      193.75,
+      290.75,
+      488,
+      393
+     ],
+     "previewScale": 1.0,
+     "previewShareOfRoom": 0.9937,
+     "tilePx": [
+      0.0,
+      6.9109,
+      71.0,
+      57.1783
+     ],
+     "tileScale": 0.1455
+    },
+    "armour_crowned_marshal": {
+     "previewPx": [
+      195.3328,
+      289.5,
+      484.8344,
+      395.5
+     ],
+     "previewScale": 0.8673,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      6.5411,
+      71.0,
+      57.9177
+     ],
+     "tileScale": 0.127
+    }
+   }
+  },
+  "ipad": {
+   "layout": "src/ui/layouts/outfitter/owned_equip_ipad.json",
+   "windowPx": [
+    2048,
+    1536
+   ],
+   "pxPerPt": 2,
+   "previewRoomPx": [
+    178.0,
+    457.0,
+    562.0,
+    385.0
+   ],
+   "tileRoomPx": [
+    132.0,
+    132.0
+   ],
+   "laid": {
+    "armour_borderland_keep": {
+     "previewPx": [
+      211.3687,
+      457.0,
+      495.2625,
+      385.0
+     ],
+     "previewScale": 0.9189,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      14.6939,
+      132.0,
+      102.6122
+     ],
+     "tileScale": 0.2449
+    },
+    "armour_blackwood_weald": {
+     "previewPx": [
+      219.8333,
+      457.0,
+      478.3333,
+      385.0
+     ],
+     "previewScale": 0.8974,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      12.878,
+      132.0,
+      106.2439
+     ],
+     "tileScale": 0.2477
+    },
+    "armour_blighted_mire": {
+     "previewPx": [
+      221.4942,
+      457.0,
+      475.0116,
+      385.0
+     ],
+     "previewScale": 0.8912,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      12.5066,
+      132.0,
+      106.9869
+     ],
+     "tileScale": 0.2477
+    },
+    "armour_scorched_wastes": {
+     "previewPx": [
+      211.9508,
+      457.0,
+      494.0984,
+      385.0
+     ],
+     "previewScale": 0.9016,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      14.573,
+      132.0,
+      102.854
+     ],
+     "tileScale": 0.2409
+    },
+    "armour_frostpeak_pass": {
+     "previewPx": [
+      229.214,
+      457.0,
+      459.5721,
+      385.0
+     ],
+     "previewScale": 0.8671,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      10.7094,
+      132.0,
+      110.5811
+     ],
+     "tileScale": 0.2491
+    },
+    "armour_ashen_citadel": {
+     "previewPx": [
+      226.2697,
+      457.0,
+      465.4607,
+      385.0
+     ],
+     "previewScale": 0.8652,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      11.4089,
+      132.0,
+      109.1822
+     ],
+     "tileScale": 0.2454
+    },
+    "armour_winged_helm": {
+     "previewPx": [
+      238.1538,
+      457.0,
+      441.6923,
+      385.0
+     ],
+     "previewScale": 0.8462,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      8.4713,
+      132.0,
+      115.0575
+     ],
+     "tileScale": 0.2529
+    },
+    "armour_crown_of_swords": {
+     "previewPx": [
+      219.9669,
+      457.0,
+      478.0662,
+      385.0
+     ],
+     "previewScale": 0.9796,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      12.8484,
+      132.0,
+      106.3033
+     ],
+     "tileScale": 0.2705
+    },
+    "armour_crowned_marshal": {
+     "previewPx": [
+      223.0186,
+      457.0,
+      471.9627,
+      385.0
+     ],
+     "previewScale": 0.8443,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      12.161,
+      132.0,
+      107.678
+     ],
+     "tileScale": 0.2361
+    }
+   }
+  },
+  "sideways_phone": {
+   "layout": "src/ui/layouts/outfitter/owned_equip_sideways_phone.json",
+   "windowPx": [
+    2556,
+    1179
+   ],
+   "pxPerPt": 3,
+   "previewRoomPx": [
+    381.0,
+    444.0,
+    621.0,
+    426.0
+   ],
+   "tileRoomPx": [
+    159.0,
+    151.5
+   ],
+   "laid": {
+    "armour_borderland_keep": {
+     "previewPx": [
+      422.0,
+      447.5,
+      539,
+      419
+     ],
+     "previewScale": 1.0,
+     "previewShareOfRoom": 0.9836,
+     "tilePx": [
+      0.0,
+      13.9494,
+      159.0,
+      123.6011
+     ],
+     "tileScale": 0.295
+    },
+    "armour_blackwood_weald": {
+     "previewPx": [
+      426.8636,
+      444.0,
+      529.2727,
+      426.0
+     ],
+     "previewScale": 0.993,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      11.7622,
+      159.0,
+      127.9756
+     ],
+     "tileScale": 0.2983
+    },
+    "armour_blighted_mire": {
+     "previewPx": [
+      428.7014,
+      444.0,
+      525.5972,
+      426.0
+     ],
+     "previewScale": 0.9861,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      11.3147,
+      159.0,
+      128.8705
+     ],
+     "tileScale": 0.2983
+    },
+    "armour_scorched_wastes": {
+     "previewPx": [
+      418.1417,
+      444.0,
+      546.7166,
+      426.0
+     ],
+     "previewScale": 0.9977,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      13.8038,
+      159.0,
+      123.8923
+     ],
+     "tileScale": 0.2901
+    },
+    "armour_frostpeak_pass": {
+     "previewPx": [
+      437.2432,
+      444.0,
+      508.5135,
+      426.0
+     ],
+     "previewScale": 0.9595,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      9.15,
+      159.0,
+      133.2
+     ],
+     "tileScale": 0.3
+    },
+    "armour_ashen_citadel": {
+     "previewPx": [
+      433.9854,
+      444.0,
+      515.0292,
+      426.0
+     ],
+     "previewScale": 0.9573,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      9.9926,
+      159.0,
+      131.5149
+     ],
+     "tileScale": 0.2955
+    },
+    "armour_winged_helm": {
+     "previewPx": [
+      447.1352,
+      444.0,
+      488.7297,
+      426.0
+     ],
+     "previewScale": 0.9363,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      6.454,
+      159.0,
+      138.592
+     ],
+     "tileScale": 0.3046
+    },
+    "armour_crown_of_swords": {
+     "previewPx": [
+      447.5,
+      460.5,
+      488,
+      393
+     ],
+     "previewScale": 1.0,
+     "previewShareOfRoom": 0.9225,
+     "tilePx": [
+      0.0,
+      11.7264,
+      159.0,
+      128.0471
+     ],
+     "tileScale": 0.3258
+    },
+    "armour_crowned_marshal": {
+     "previewPx": [
+      430.3882,
+      444.0,
+      522.2237,
+      426.0
+     ],
+     "previewScale": 0.9342,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      10.8985,
+      159.0,
+      129.703
+     ],
+     "tileScale": 0.2844
+    }
+   }
+  },
+  "upright_phone": {
+   "layout": "src/ui/layouts/outfitter/owned_equip_upright_phone.json",
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "pxPerPt": 3,
+   "previewRoomPx": [
+    333.0,
+    432.0,
+    511.5,
+    351.0
+   ],
+   "tileRoomPx": [
+    156.0,
+    156.0
+   ],
+   "laid": {
+    "armour_borderland_keep": {
+     "previewPx": [
+      362.9875,
+      432.0,
+      451.5251,
+      351.0
+     ],
+     "previewScale": 0.8377,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      17.3655,
+      156.0,
+      121.269
+     ],
+     "tileScale": 0.2894
+    },
+    "armour_blackwood_weald": {
+     "previewPx": [
+      370.7045,
+      432.0,
+      436.0909,
+      351.0
+     ],
+     "previewScale": 0.8182,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      15.2195,
+      156.0,
+      125.561
+     ],
+     "tileScale": 0.2927
+    },
+    "armour_blighted_mire": {
+     "previewPx": [
+      372.2188,
+      432.0,
+      433.0625,
+      351.0
+     ],
+     "previewScale": 0.8125,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      14.7805,
+      156.0,
+      126.439
+     ],
+     "tileScale": 0.2927
+    },
+    "armour_scorched_wastes": {
+     "previewPx": [
+      363.5181,
+      432.0,
+      450.4637,
+      351.0
+     ],
+     "previewScale": 0.822,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      17.2226,
+      156.0,
+      121.5547
+     ],
+     "tileScale": 0.2847
+    },
+    "armour_frostpeak_pass": {
+     "previewPx": [
+      379.2568,
+      432.0,
+      418.9865,
+      351.0
+     ],
+     "previewScale": 0.7905,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      12.6566,
+      156.0,
+      130.6868
+     ],
+     "tileScale": 0.2943
+    },
+    "armour_ashen_citadel": {
+     "previewPx": [
+      376.5725,
+      432.0,
+      424.3551,
+      351.0
+     ],
+     "previewScale": 0.7888,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      13.4833,
+      156.0,
+      129.0335
+     ],
+     "tileScale": 0.29
+    },
+    "armour_winged_helm": {
+     "previewPx": [
+      387.4071,
+      432.0,
+      402.6857,
+      351.0
+     ],
+     "previewScale": 0.7714,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      10.0115,
+      156.0,
+      135.977
+     ],
+     "tileScale": 0.2989
+    },
+    "armour_crown_of_swords": {
+     "previewPx": [
+      370.8263,
+      432.0,
+      435.8473,
+      351.0
+     ],
+     "previewScale": 0.8931,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      15.1844,
+      156.0,
+      125.6311
+     ],
+     "tileScale": 0.3197
+    },
+    "armour_crowned_marshal": {
+     "previewPx": [
+      373.6086,
+      432.0,
+      430.2829,
+      351.0
+     ],
+     "previewScale": 0.7697,
+     "previewShareOfRoom": 1.0,
+     "tilePx": [
+      0.0,
+      14.3721,
+      156.0,
+      127.2558
+     ],
+     "tileScale": 0.2791
+    }
+   }
+  }
+ },
+ "sheet": {
+  "file": "../proof/Dusk Knight - The nine armours of the approved Round pictures CO1 and CO2 cut by a script and laid in the Outfitter's two rooms in the four windows, a working sheet not approved - 1959x6799.jpg",
+  "bytes": 2787737,
+  "sha256": "e7ec42a2be735ed3631df12f1977e6a7b1f4869bd254435304082fc1c5c41372",
+  "quality": 88
+ }
+}

@@ -19,6 +19,16 @@ import importlib.util, json, math, os, shutil, sys, tempfile
 import numpy as np
 from PIL import Image
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 RIDER = os.path.join(ROOT, 'assets-src', 'rider')
@@ -118,7 +128,7 @@ if len(sys.argv) > 2 and sys.argv[1] == 'grid':
     im = Image.fromarray(np.concatenate(rows, 0), 'RGB')
     im.resize((im.width * t, im.height * t), Image.NEAREST).save(sys.argv[2])
 else:
-    shutil.rmtree(OUT, ignore_errors=True)
+    _removes_nothing(OUT, ignore_errors=True)
     os.makedirs(OUT)
     for (key, state, way), pic in cells.items():
         Image.fromarray(pic, 'RGB').save(os.path.join(OUT, f'{key}-{state}-{way}.png'))

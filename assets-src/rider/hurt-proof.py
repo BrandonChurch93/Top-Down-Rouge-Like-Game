@@ -29,6 +29,16 @@ The words on the sheet are laid by this script.
 import glob, json, os, sys
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
@@ -43,7 +53,7 @@ if mode == 'keep':
         im = Image.open(f).convert('RGB')
         w, h = im.size
         im.crop(((w - KEEP_W) // 2, (h - KEEP_H) // 2 - UP, (w + KEEP_W) // 2, (h + KEEP_H) // 2 - UP)).save(os.path.join(out, os.path.basename(f)))
-        os.remove(f)
+        _removes_nothing(f)
     sys.exit(0)
 
 if mode == 'lines':
@@ -144,6 +154,6 @@ for i, (which, t) in enumerate(big):
     sheet.paste(im, ((i % ACROSS) * BW * BIG, BAR + CH + BAR + CH + BAR + (i // ACROSS) * BH * BIG))
 name = f'Dusk Knight - {HEAD}, {tree_name} hit at step {hit} - {sheet.width}x{sheet.height}.png'
 for old in glob.glob(os.path.join(HERE, 'proof', f'Dusk Knight - {HEAD}, {tree_name} hit at step {hit} - *.png')):
-    os.remove(old)
+    _removes_nothing(old)
 sheet.save(os.path.join(HERE, 'proof', name))
 print(name)

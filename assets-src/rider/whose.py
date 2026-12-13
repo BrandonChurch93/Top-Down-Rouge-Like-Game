@@ -19,6 +19,16 @@ import os
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PICK = json.load(open(os.path.join(ROOT, 'assets-src/rider/whose.json')))
 CUTS = 'out/work/rider/whose'
@@ -127,12 +137,12 @@ def main():
     stem = 'Dusk Knight - whose picture stands by the knight at his first hit, stills with the layers turned off, computer'
     for old in os.listdir(at(PROOF)):
         if old.startswith(stem + ' - '):
-            os.remove(at(f'{PROOF}/{old}'))
+            _removes_nothing(at(f'{PROOF}/{old}'))
     name = f'{stem} - {W}x{H}.jpg'
     sheet.save(at(f'{PROOF}/{name}'), quality=PICK['quality'])
     size = os.path.getsize(at(f'{PROOF}/{name}'))
     if size > PICK['most']:
-        os.remove(at(f'{PROOF}/{name}'))
+        _removes_nothing(at(f'{PROOF}/{name}'))
         raise SystemExit(f'the sheet is {size} bytes, over the most of {PICK["most"]}')
     record = {'note': 'MADE BY assets-src/rider/whose.py of the cuts of whose.mjs (scratch, never committed).', 'status': STATUS, 'quality': PICK['quality'],
               'replay': ride['replay'], 'base': ride['base'], 'browser': ride['browser'], 'drawing': ride['drawing'], 'window': ride['window'],

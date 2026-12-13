@@ -1,0 +1,1379 @@
+{
+ "madeBy": "assets-src/body-la1-castellan-vane/heads-after.py",
+ "approved": false,
+ "take": "none",
+ "says": "A WORKING SHEET, NOT APPROVED. WHAT IT IS: every head cut from its key about the box heads.json names, laid at the size the part is cut to and, above it, enlarged 3 times without smoothing, on one flat grey. The two pale ticks over a head are its box's two sides. NOT APPROVED; no key is changed by this sheet and no take was made for it. THE BOXES ARE READ BY THE PAINTER'S EYE (STATED, good to about three pixels of the key, under one of the game), or carried by code into a key the cut resized. UNDER EACH HEAD: its width and height in pixels of the game and as a share of the middle of its phase's counted keys (AMBER: 10 percent or more over or under, the strip's line), and `helm`, the root of the two shares against the phase's guard (AMBER at 1.08 or over, or as far under one: the helm table's line, the measure the cuts of Dec 5 and 6 were ruled by). A key in GREY is set apart (thrown back, bowed, hidden, bare): counted in no middle. A key under a WHITE BAR is one of the five the row named: p2-v2-tell-3, p2-v3-strike-1, p2-v3-tell-1 were cut smaller by code on Dec 6 and stand within the line; p2-v3-rec-2, p2-v2-recopen-1 are LEFT, each off by one side alone and under the helm's line.",
+ "readBy": "my eye, on a grid of the key's own pixels laid over the key three times enlarged, each box then drawn back over its key and looked at again (three boxes were moved by that second look). No script found a box. STATED, good to about three of the key's pixels.",
+ "whatIsBoxed": {
+  "I": "the closed helm's steel shell: the back of the skull to the visor's tip, the top of the dome (the gold socket and the plume left out) to the visor's lowest point",
+  "II": "the open helm's shell: its back to the brim's tip, the top of the gold comb band (the black tuft left out) to the cheek guard's lowest point (face and beard left out)",
+  "III": "the bare head: the back of the hair to the nose's tip, the top of the hair to the beard's tip"
+ },
+ "offShare": 0.1,
+ "offShareOf": "assets-src/body-la1-castellan-vane/proof/head-strip.json",
+ "caughtLine": 1.08,
+ "caughtLineOf": "assets-src/body-la1-castellan-vane/proof/helm-table.json",
+ "keyToGame": 0.289,
+ "window": "wide",
+ "pxPerL": 80.0,
+ "phases": [
+  {
+   "phase": "I",
+   "what": "the closed helm",
+   "guard": "p1-guard-1",
+   "keys": 25,
+   "counted": 22,
+   "middle": {
+    "width": 76.0,
+    "height": 85.0
+   },
+   "middlePx": {
+    "width": 22.0,
+    "height": 24.6
+   },
+   "off": [
+    "p1-v1-tell-1",
+    "p1-v1-strike-2",
+    "p1-v1-rec-1"
+   ],
+   "caught": [
+    "p1-v1-strike-2",
+    "p1-v1-rec-1",
+    "p1-v2-strike-2",
+    "p1-v2-rec-1"
+   ],
+   "byKey": {
+    "entry-1": {
+     "box": [
+      966,
+      510,
+      1039,
+      593
+     ],
+     "widthPx": 21.1,
+     "heightPx": 24.0,
+     "widthOverMiddle": 0.961,
+     "heightOverMiddle": 0.976,
+     "helmOverGuard": 0.95
+    },
+    "p1-open-1": {
+     "box": [
+      976,
+      503,
+      1051,
+      590
+     ],
+     "widthPx": 21.7,
+     "heightPx": 25.1,
+     "widthOverMiddle": 0.987,
+     "heightOverMiddle": 1.024,
+     "helmOverGuard": 0.985
+    },
+    "p1-rest-1": {
+     "box": [
+      970,
+      513,
+      1042,
+      595
+     ],
+     "widthPx": 20.8,
+     "heightPx": 23.7,
+     "widthOverMiddle": 0.947,
+     "heightOverMiddle": 0.965,
+     "helmOverGuard": 0.937
+    },
+    "p1-move-1": {
+     "box": [
+      990,
+      540,
+      1066,
+      622
+     ],
+     "widthPx": 22.0,
+     "heightPx": 23.7,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 0.965,
+     "helmOverGuard": 0.963
+    },
+    "p1-move-2": {
+     "box": [
+      1006,
+      522,
+      1083,
+      608
+     ],
+     "widthPx": 22.3,
+     "heightPx": 24.9,
+     "widthOverMiddle": 1.013,
+     "heightOverMiddle": 1.012,
+     "helmOverGuard": 0.993
+    },
+    "p1-guard-1": {
+     "box": [
+      985,
+      560,
+      1065,
+      644
+     ],
+     "widthPx": 23.1,
+     "heightPx": 24.3,
+     "widthOverMiddle": 1.053,
+     "heightOverMiddle": 0.988,
+     "helmOverGuard": 1.0
+    },
+    "p1-flinch-1": {
+     "box": [
+      980,
+      549,
+      1069,
+      615
+     ],
+     "widthPx": 25.7,
+     "heightPx": 19.1,
+     "widthOverMiddle": 1.171,
+     "heightOverMiddle": 0.776,
+     "helmOverGuard": 0.935,
+     "apart": "thrown back"
+    },
+    "p1-flinch-2": {
+     "box": [
+      1023,
+      591,
+      1096,
+      693
+     ],
+     "widthPx": 21.1,
+     "heightPx": 29.5,
+     "widthOverMiddle": 0.961,
+     "heightOverMiddle": 1.2,
+     "helmOverGuard": 1.053,
+     "apart": "bowed"
+    },
+    "p1-v1-tell-1": {
+     "box": [
+      1032,
+      605,
+      1099,
+      691
+     ],
+     "widthPx": 19.4,
+     "heightPx": 24.9,
+     "widthOverMiddle": 0.882,
+     "heightOverMiddle": 1.012,
+     "helmOverGuard": 0.926
+    },
+    "p1-v1-tell-2": {
+     "box": [
+      1010,
+      636,
+      1086,
+      722
+     ],
+     "widthPx": 22.0,
+     "heightPx": 24.9,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 1.012,
+     "helmOverGuard": 0.986
+    },
+    "p1-v1-tell-3": {
+     "box": [
+      1039,
+      560,
+      1120,
+      639
+     ],
+     "widthPx": 23.4,
+     "heightPx": 22.8,
+     "widthOverMiddle": 1.066,
+     "heightOverMiddle": 0.929,
+     "helmOverGuard": 0.976
+    },
+    "p1-v1-tell-4": {
+     "box": [
+      1024,
+      664,
+      1102,
+      753
+     ],
+     "widthPx": 22.5,
+     "heightPx": 25.7,
+     "widthOverMiddle": 1.026,
+     "heightOverMiddle": 1.047,
+     "helmOverGuard": 1.016
+    },
+    "p1-v1-strike-1": {
+     "box": [
+      1024,
+      569,
+      1100,
+      658
+     ],
+     "widthPx": 22.0,
+     "heightPx": 25.7,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 1.047,
+     "helmOverGuard": 1.003
+    },
+    "p1-v1-strike-2": {
+     "box": [
+      1159,
+      665,
+      1223,
+      750
+     ],
+     "widthPx": 18.5,
+     "heightPx": 24.6,
+     "widthOverMiddle": 0.842,
+     "heightOverMiddle": 1.0,
+     "helmOverGuard": 0.9
+    },
+    "p1-v1-rec-1": {
+     "box": [
+      970,
+      583,
+      1036,
+      666
+     ],
+     "widthPx": 19.1,
+     "heightPx": 24.0,
+     "widthOverMiddle": 0.868,
+     "heightOverMiddle": 0.976,
+     "helmOverGuard": 0.903
+    },
+    "p1-v2-tell-1": {
+     "box": [
+      998,
+      501,
+      1074,
+      587
+     ],
+     "widthPx": 22.0,
+     "heightPx": 24.9,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 1.012,
+     "helmOverGuard": 0.986
+    },
+    "p1-v2-tell-2": {
+     "box": [
+      1034,
+      552,
+      1117,
+      637
+     ],
+     "widthPx": 24.0,
+     "heightPx": 24.6,
+     "widthOverMiddle": 1.092,
+     "heightOverMiddle": 1.0,
+     "helmOverGuard": 1.025
+    },
+    "p1-v2-tell-3": {
+     "box": [
+      1041,
+      567,
+      1121,
+      652
+     ],
+     "widthPx": 23.1,
+     "heightPx": 24.6,
+     "widthOverMiddle": 1.053,
+     "heightOverMiddle": 1.0,
+     "helmOverGuard": 1.006
+    },
+    "p1-v2-strike-1": {
+     "box": [
+      1132,
+      616,
+      1207,
+      699
+     ],
+     "widthPx": 21.7,
+     "heightPx": 24.0,
+     "widthOverMiddle": 0.987,
+     "heightOverMiddle": 0.976,
+     "helmOverGuard": 0.962
+    },
+    "p1-v2-strike-2": {
+     "box": [
+      1188,
+      642,
+      1260,
+      719
+     ],
+     "widthPx": 20.8,
+     "heightPx": 22.3,
+     "widthOverMiddle": 0.947,
+     "heightOverMiddle": 0.906,
+     "helmOverGuard": 0.908
+    },
+    "p1-v2-recopen-1": {
+     "box": [
+      876,
+      538,
+      948,
+      621
+     ],
+     "widthPx": 20.8,
+     "heightPx": 24.0,
+     "widthOverMiddle": 0.947,
+     "heightOverMiddle": 0.976,
+     "helmOverGuard": 0.943
+    },
+    "p1-v2-rec-1": {
+     "box": [
+      1079,
+      558,
+      1151,
+      637
+     ],
+     "widthPx": 20.8,
+     "heightPx": 22.8,
+     "widthOverMiddle": 0.947,
+     "heightOverMiddle": 0.929,
+     "helmOverGuard": 0.92
+    },
+    "gate1-1": {
+     "box": [
+      1021,
+      543,
+      1097,
+      634
+     ],
+     "widthPx": 22.0,
+     "heightPx": 26.3,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 1.071,
+     "helmOverGuard": 1.014
+    },
+    "gate1-2": {
+     "box": [
+      1031,
+      504,
+      1107,
+      594
+     ],
+     "widthPx": 22.0,
+     "heightPx": 26.0,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 1.059,
+     "helmOverGuard": 1.009
+    },
+    "gate1-3": {
+     "box": [
+      970,
+      490,
+      1048,
+      587
+     ],
+     "widthPx": 22.5,
+     "heightPx": 28.0,
+     "widthOverMiddle": 1.026,
+     "heightOverMiddle": 1.141,
+     "helmOverGuard": 1.061,
+     "apart": "visor up, arm over"
+    }
+   }
+  },
+  {
+   "phase": "II",
+   "what": "the open helm",
+   "guard": "p2-guard-1",
+   "keys": 30,
+   "counted": 24,
+   "middle": {
+    "width": 78.5,
+    "height": 90.5
+   },
+   "middlePx": {
+    "width": 22.7,
+    "height": 26.2
+   },
+   "off": [
+    "p2-v2-recopen-1",
+    "p2-v3-rec-2",
+    "p2-v6-tell-2"
+   ],
+   "caught": [],
+   "byKey": {
+    "p2-open-1": {
+     "box": [
+      1043,
+      601,
+      1121,
+      689
+     ],
+     "widthPx": 22.5,
+     "heightPx": 25.4,
+     "widthOverMiddle": 0.994,
+     "heightOverMiddle": 0.972,
+     "helmOverGuard": 0.985
+    },
+    "p2-rest-1": {
+     "box": [
+      978,
+      487,
+      1058,
+      577
+     ],
+     "widthPx": 23.1,
+     "heightPx": 26.0,
+     "widthOverMiddle": 1.019,
+     "heightOverMiddle": 0.994,
+     "helmOverGuard": 1.009
+    },
+    "p2-move-1": {
+     "box": [
+      1066,
+      585,
+      1140,
+      677
+     ],
+     "widthPx": 21.4,
+     "heightPx": 26.6,
+     "widthOverMiddle": 0.943,
+     "heightOverMiddle": 1.017,
+     "helmOverGuard": 0.981
+    },
+    "p2-move-2": {
+     "box": [
+      1034,
+      573,
+      1110,
+      666
+     ],
+     "widthPx": 22.0,
+     "heightPx": 26.9,
+     "widthOverMiddle": 0.968,
+     "heightOverMiddle": 1.028,
+     "helmOverGuard": 1.0
+    },
+    "p2-guard-1": {
+     "box": [
+      1029,
+      592,
+      1105,
+      685
+     ],
+     "widthPx": 22.0,
+     "heightPx": 26.9,
+     "widthOverMiddle": 0.968,
+     "heightOverMiddle": 1.028,
+     "helmOverGuard": 1.0
+    },
+    "p2-flinch-1": {
+     "box": [
+      798,
+      480,
+      871,
+      573
+     ],
+     "widthPx": 21.1,
+     "heightPx": 26.9,
+     "widthOverMiddle": 0.93,
+     "heightOverMiddle": 1.028,
+     "helmOverGuard": 0.98,
+     "apart": "thrown back"
+    },
+    "p2-flinch-2": {
+     "box": [
+      1083,
+      614,
+      1170,
+      701
+     ],
+     "widthPx": 25.1,
+     "heightPx": 25.1,
+     "widthOverMiddle": 1.108,
+     "heightOverMiddle": 0.961,
+     "helmOverGuard": 1.035,
+     "apart": "bowed"
+    },
+    "p2-v2-tell-1": {
+     "box": [
+      1015,
+      488,
+      1088,
+      579
+     ],
+     "widthPx": 21.1,
+     "heightPx": 26.3,
+     "widthOverMiddle": 0.93,
+     "heightOverMiddle": 1.006,
+     "helmOverGuard": 0.969
+    },
+    "p2-v2-tell-2": {
+     "box": [
+      1022,
+      598,
+      1101,
+      688
+     ],
+     "widthPx": 22.8,
+     "heightPx": 26.0,
+     "widthOverMiddle": 1.006,
+     "heightOverMiddle": 0.994,
+     "helmOverGuard": 1.003
+    },
+    "p2-v2-tell-3": {
+     "box": [
+      1048,
+      617,
+      1124,
+      709
+     ],
+     "widthPx": 22.0,
+     "heightPx": 26.6,
+     "widthOverMiddle": 0.968,
+     "heightOverMiddle": 1.017,
+     "helmOverGuard": 0.995
+    },
+    "p2-v2-strike-1": {
+     "box": [
+      1139,
+      590,
+      1219,
+      684
+     ],
+     "widthPx": 23.1,
+     "heightPx": 27.2,
+     "widthOverMiddle": 1.019,
+     "heightOverMiddle": 1.039,
+     "helmOverGuard": 1.031
+    },
+    "p2-v2-strike-2": {
+     "box": [
+      1149,
+      646,
+      1224,
+      735
+     ],
+     "widthPx": 21.7,
+     "heightPx": 25.7,
+     "widthOverMiddle": 0.955,
+     "heightOverMiddle": 0.983,
+     "helmOverGuard": 0.972
+    },
+    "p2-v2-recopen-1": {
+     "box": [
+      864,
+      521,
+      942,
+      602
+     ],
+     "widthPx": 22.5,
+     "heightPx": 23.4,
+     "widthOverMiddle": 0.994,
+     "heightOverMiddle": 0.895,
+     "helmOverGuard": 0.945
+    },
+    "p2-v2-rec-1": {
+     "box": [
+      1040,
+      586,
+      1117,
+      679
+     ],
+     "widthPx": 22.3,
+     "heightPx": 26.9,
+     "widthOverMiddle": 0.981,
+     "heightOverMiddle": 1.028,
+     "helmOverGuard": 1.007
+    },
+    "p2-v3-tell-1": {
+     "box": [
+      999,
+      517,
+      1074,
+      612
+     ],
+     "widthPx": 21.7,
+     "heightPx": 27.5,
+     "widthOverMiddle": 0.955,
+     "heightOverMiddle": 1.05,
+     "helmOverGuard": 1.004
+    },
+    "p2-v3-tell-2": {
+     "box": [
+      1050,
+      535,
+      1111,
+      634
+     ],
+     "widthPx": 17.6,
+     "heightPx": 28.6,
+     "widthOverMiddle": 0.777,
+     "heightOverMiddle": 1.094,
+     "helmOverGuard": 0.924,
+     "apart": "behind the shaft"
+    },
+    "p2-v3-tell-3": {
+     "box": [
+      1027,
+      645,
+      1110,
+      731
+     ],
+     "widthPx": 24.0,
+     "heightPx": 24.9,
+     "widthOverMiddle": 1.057,
+     "heightOverMiddle": 0.95,
+     "helmOverGuard": 1.005
+    },
+    "p2-v3-tell-4": {
+     "box": [
+      1064,
+      615,
+      1138,
+      710
+     ],
+     "widthPx": 21.4,
+     "heightPx": 27.5,
+     "widthOverMiddle": 0.943,
+     "heightOverMiddle": 1.05,
+     "helmOverGuard": 0.997
+    },
+    "p2-v3-strike-1": {
+     "box": [
+      993,
+      575,
+      1072,
+      663
+     ],
+     "widthPx": 22.8,
+     "heightPx": 25.4,
+     "widthOverMiddle": 1.006,
+     "heightOverMiddle": 0.972,
+     "helmOverGuard": 0.992
+    },
+    "p2-v3-rec-1": {
+     "box": [
+      948,
+      532,
+      1029,
+      627
+     ],
+     "widthPx": 23.4,
+     "heightPx": 27.5,
+     "widthOverMiddle": 1.032,
+     "heightOverMiddle": 1.05,
+     "helmOverGuard": 1.043
+    },
+    "p2-v3-rec-2": {
+     "box": [
+      977,
+      480,
+      1065,
+      572
+     ],
+     "widthPx": 25.4,
+     "heightPx": 26.6,
+     "widthOverMiddle": 1.121,
+     "heightOverMiddle": 1.017,
+     "helmOverGuard": 1.07
+    },
+    "p2-v6-tell-1": {
+     "box": [
+      991,
+      507,
+      1073,
+      596
+     ],
+     "widthPx": 23.7,
+     "heightPx": 25.7,
+     "widthOverMiddle": 1.045,
+     "heightOverMiddle": 0.983,
+     "helmOverGuard": 1.016
+    },
+    "p2-v6-tell-2": {
+     "box": [
+      982,
+      517,
+      1064,
+      592
+     ],
+     "widthPx": 23.7,
+     "heightPx": 21.7,
+     "widthOverMiddle": 1.045,
+     "heightOverMiddle": 0.829,
+     "helmOverGuard": 0.933
+    },
+    "p2-v6-tell-3": {
+     "box": [
+      978,
+      527,
+      1063,
+      611
+     ],
+     "widthPx": 24.6,
+     "heightPx": 24.3,
+     "widthOverMiddle": 1.083,
+     "heightOverMiddle": 0.928,
+     "helmOverGuard": 1.005
+    },
+    "p2-v6-tell-4": {
+     "box": [
+      960,
+      498,
+      1043,
+      581
+     ],
+     "widthPx": 24.0,
+     "heightPx": 24.0,
+     "widthOverMiddle": 1.057,
+     "heightOverMiddle": 0.917,
+     "helmOverGuard": 0.987
+    },
+    "p2-v6-strike-1": {
+     "box": [
+      992,
+      478,
+      1066,
+      568
+     ],
+     "widthPx": 21.4,
+     "heightPx": 26.0,
+     "widthOverMiddle": 0.943,
+     "heightOverMiddle": 0.994,
+     "helmOverGuard": 0.971
+    },
+    "p2-v6-rec-1": {
+     "box": [
+      1041,
+      595,
+      1120,
+      692
+     ],
+     "widthPx": 22.8,
+     "heightPx": 28.0,
+     "widthOverMiddle": 1.006,
+     "heightOverMiddle": 1.072,
+     "helmOverGuard": 1.041
+    },
+    "gate2-1": {
+     "box": [
+      1049,
+      583,
+      1129,
+      668
+     ],
+     "widthPx": 23.1,
+     "heightPx": 24.6,
+     "widthOverMiddle": 1.019,
+     "heightOverMiddle": 0.939,
+     "helmOverGuard": 0.981,
+     "apart": "behind the shaft"
+    },
+    "gate2-2": {
+     "box": [
+      992,
+      529,
+      1067,
+      623
+     ],
+     "widthPx": 21.7,
+     "heightPx": 27.2,
+     "widthOverMiddle": 0.955,
+     "heightOverMiddle": 1.039,
+     "helmOverGuard": 0.999,
+     "apart": "helm off"
+    },
+    "gate2-3": {
+     "box": [
+      1060,
+      539,
+      1144,
+      637
+     ],
+     "widthPx": 24.3,
+     "heightPx": 28.3,
+     "widthOverMiddle": 1.07,
+     "heightOverMiddle": 1.083,
+     "helmOverGuard": 1.079,
+     "apart": "helm off"
+    }
+   }
+  },
+  {
+   "phase": "III",
+   "what": "the bare head",
+   "guard": "p3-guard-1",
+   "keys": 38,
+   "counted": 28,
+   "middle": {
+    "width": 72.0,
+    "height": 94.5
+   },
+   "middlePx": {
+    "width": 20.8,
+    "height": 27.3
+   },
+   "off": [
+    "p3-v2-recopen-1"
+   ],
+   "caught": [],
+   "byKey": {
+    "p3-open-1": {
+     "box": [
+      1130,
+      685,
+      1196,
+      779
+     ],
+     "widthPx": 19.1,
+     "heightPx": 27.2,
+     "widthOverMiddle": 0.917,
+     "heightOverMiddle": 0.995,
+     "helmOverGuard": 0.959
+    },
+    "p3-rest-1": {
+     "box": [
+      953,
+      494,
+      1027,
+      587
+     ],
+     "widthPx": 21.4,
+     "heightPx": 26.9,
+     "widthOverMiddle": 1.028,
+     "heightOverMiddle": 0.984,
+     "helmOverGuard": 1.01
+    },
+    "p3-move-1": {
+     "box": [
+      1082,
+      611,
+      1152,
+      704
+     ],
+     "widthPx": 20.2,
+     "heightPx": 26.9,
+     "widthOverMiddle": 0.972,
+     "heightOverMiddle": 0.984,
+     "helmOverGuard": 0.982
+    },
+    "p3-move-2": {
+     "box": [
+      1032,
+      607,
+      1104,
+      700
+     ],
+     "widthPx": 20.8,
+     "heightPx": 26.9,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 0.984,
+     "helmOverGuard": 0.996
+    },
+    "p3-guard-1": {
+     "box": [
+      1026,
+      660,
+      1097,
+      755
+     ],
+     "widthPx": 20.5,
+     "heightPx": 27.5,
+     "widthOverMiddle": 0.986,
+     "heightOverMiddle": 1.005,
+     "helmOverGuard": 1.0
+    },
+    "p3-flinch-1": {
+     "box": [
+      970,
+      557,
+      1071,
+      639
+     ],
+     "widthPx": 29.2,
+     "heightPx": 23.7,
+     "widthOverMiddle": 1.403,
+     "heightOverMiddle": 0.868,
+     "helmOverGuard": 1.108,
+     "apart": "thrown back"
+    },
+    "p3-flinch-2": {
+     "box": [
+      1015,
+      637,
+      1101,
+      750
+     ],
+     "widthPx": 24.9,
+     "heightPx": 32.7,
+     "widthOverMiddle": 1.194,
+     "heightOverMiddle": 1.196,
+     "helmOverGuard": 1.2,
+     "apart": "bowed"
+    },
+    "p3-v2-tell-1": {
+     "box": [
+      993,
+      578,
+      1064,
+      668
+     ],
+     "widthPx": 20.5,
+     "heightPx": 26.0,
+     "widthOverMiddle": 0.986,
+     "heightOverMiddle": 0.952,
+     "helmOverGuard": 0.973
+    },
+    "p3-v2-tell-2": {
+     "box": [
+      985,
+      588,
+      1058,
+      678
+     ],
+     "widthPx": 21.1,
+     "heightPx": 26.0,
+     "widthOverMiddle": 1.014,
+     "heightOverMiddle": 0.952,
+     "helmOverGuard": 0.987
+    },
+    "p3-v2-tell-3": {
+     "box": [
+      1047,
+      653,
+      1118,
+      749
+     ],
+     "widthPx": 20.5,
+     "heightPx": 27.7,
+     "widthOverMiddle": 0.986,
+     "heightOverMiddle": 1.016,
+     "helmOverGuard": 1.005
+    },
+    "p3-v2-strike-1": {
+     "box": [
+      1119,
+      673,
+      1192,
+      775
+     ],
+     "widthPx": 21.1,
+     "heightPx": 29.5,
+     "widthOverMiddle": 1.014,
+     "heightOverMiddle": 1.079,
+     "helmOverGuard": 1.051
+    },
+    "p3-v2-strike-2": {
+     "box": [
+      1159,
+      682,
+      1235,
+      774
+     ],
+     "widthPx": 22.0,
+     "heightPx": 26.6,
+     "widthOverMiddle": 1.056,
+     "heightOverMiddle": 0.974,
+     "helmOverGuard": 1.018
+    },
+    "p3-v2-recopen-1": {
+     "box": [
+      974,
+      557,
+      1046,
+      639
+     ],
+     "widthPx": 20.8,
+     "heightPx": 23.7,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 0.868,
+     "helmOverGuard": 0.936
+    },
+    "p3-v2-rec-1": {
+     "box": [
+      1064,
+      639,
+      1135,
+      734
+     ],
+     "widthPx": 20.5,
+     "heightPx": 27.5,
+     "widthOverMiddle": 0.986,
+     "heightOverMiddle": 1.005,
+     "helmOverGuard": 1.0
+    },
+    "p3-v4-tell-1": {
+     "box": [
+      1140,
+      668,
+      1208,
+      769
+     ],
+     "widthPx": 19.7,
+     "heightPx": 29.2,
+     "widthOverMiddle": 0.944,
+     "heightOverMiddle": 1.069,
+     "helmOverGuard": 1.009
+    },
+    "p3-v4-tell-2": {
+     "box": [
+      1110,
+      680,
+      1180,
+      777
+     ],
+     "widthPx": 20.2,
+     "heightPx": 28.0,
+     "widthOverMiddle": 0.972,
+     "heightOverMiddle": 1.026,
+     "helmOverGuard": 1.003
+    },
+    "p3-v4-tell-3": {
+     "box": [
+      1100,
+      710,
+      1170,
+      809
+     ],
+     "widthPx": 20.2,
+     "heightPx": 28.6,
+     "widthOverMiddle": 0.972,
+     "heightOverMiddle": 1.048,
+     "helmOverGuard": 1.014
+    },
+    "p3-v4-tell-4": {
+     "box": [
+      1138,
+      719,
+      1207,
+      816
+     ],
+     "widthPx": 19.9,
+     "heightPx": 28.0,
+     "widthOverMiddle": 0.958,
+     "heightOverMiddle": 1.026,
+     "helmOverGuard": 0.996
+    },
+    "p3-v4-tell-5": {
+     "box": [
+      1164,
+      713,
+      1230,
+      812
+     ],
+     "widthPx": 19.1,
+     "heightPx": 28.6,
+     "widthOverMiddle": 0.917,
+     "heightOverMiddle": 1.048,
+     "helmOverGuard": 0.984
+    },
+    "p3-v4-strike-1": {
+     "box": [
+      1223,
+      701,
+      1295,
+      795
+     ],
+     "widthPx": 20.8,
+     "heightPx": 27.2,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 0.995,
+     "helmOverGuard": 1.002
+    },
+    "p3-v4-strike-2": {
+     "box": [
+      1129,
+      679,
+      1204,
+      778
+     ],
+     "widthPx": 21.7,
+     "heightPx": 28.6,
+     "widthOverMiddle": 1.042,
+     "heightOverMiddle": 1.048,
+     "helmOverGuard": 1.049
+    },
+    "p3-v4-strike-3": {
+     "box": [
+      910,
+      673,
+      989,
+      758
+     ],
+     "widthPx": 22.8,
+     "heightPx": 24.6,
+     "widthOverMiddle": 1.097,
+     "heightOverMiddle": 0.899,
+     "helmOverGuard": 0.998,
+     "apart": "pitched forward"
+    },
+    "p3-v4-recopen-1": {
+     "box": [
+      1015,
+      690,
+      1088,
+      792
+     ],
+     "widthPx": 21.1,
+     "heightPx": 29.5,
+     "widthOverMiddle": 1.014,
+     "heightOverMiddle": 1.079,
+     "helmOverGuard": 1.051
+    },
+    "p3-v4-recopen-2": {
+     "box": [
+      1115,
+      662,
+      1193,
+      755
+     ],
+     "widthPx": 22.5,
+     "heightPx": 26.9,
+     "widthOverMiddle": 1.083,
+     "heightOverMiddle": 0.984,
+     "helmOverGuard": 1.037,
+     "apart": "bowed behind axe"
+    },
+    "p3-v4-rec-1": {
+     "box": [
+      970,
+      606,
+      1044,
+      700
+     ],
+     "widthPx": 21.4,
+     "heightPx": 27.2,
+     "widthOverMiddle": 1.028,
+     "heightOverMiddle": 0.995,
+     "helmOverGuard": 1.016
+    },
+    "p3-v5-tell-1": {
+     "box": [
+      978,
+      641,
+      1051,
+      733
+     ],
+     "widthPx": 21.1,
+     "heightPx": 26.6,
+     "widthOverMiddle": 1.014,
+     "heightOverMiddle": 0.974,
+     "helmOverGuard": 0.998
+    },
+    "p3-v5-tell-2": {
+     "box": [
+      991,
+      649,
+      1065,
+      741
+     ],
+     "widthPx": 21.4,
+     "heightPx": 26.6,
+     "widthOverMiddle": 1.028,
+     "heightOverMiddle": 0.974,
+     "helmOverGuard": 1.005
+    },
+    "p3-v5-tell-3": {
+     "box": [
+      1026,
+      594,
+      1100,
+      689
+     ],
+     "widthPx": 21.4,
+     "heightPx": 27.5,
+     "widthOverMiddle": 1.028,
+     "heightOverMiddle": 1.005,
+     "helmOverGuard": 1.021
+    },
+    "p3-v5-tell-4": {
+     "box": [
+      997,
+      636,
+      1071,
+      729
+     ],
+     "widthPx": 21.4,
+     "heightPx": 26.9,
+     "widthOverMiddle": 1.028,
+     "heightOverMiddle": 0.984,
+     "helmOverGuard": 1.01
+    },
+    "p3-v5-strike-1": {
+     "box": [
+      1135,
+      682,
+      1204,
+      781
+     ],
+     "widthPx": 19.9,
+     "heightPx": 28.6,
+     "widthOverMiddle": 0.958,
+     "heightOverMiddle": 1.048,
+     "helmOverGuard": 1.006
+    },
+    "p3-v5-strike-2": {
+     "box": [
+      999,
+      634,
+      1067,
+      720
+     ],
+     "widthPx": 19.7,
+     "heightPx": 24.9,
+     "widthOverMiddle": 0.944,
+     "heightOverMiddle": 0.91,
+     "helmOverGuard": 0.931
+    },
+    "p3-v5-rec-1": {
+     "box": [
+      1137,
+      633,
+      1212,
+      730
+     ],
+     "widthPx": 21.7,
+     "heightPx": 28.0,
+     "widthOverMiddle": 1.042,
+     "heightOverMiddle": 1.026,
+     "helmOverGuard": 1.039
+    },
+    "death-1": {
+     "box": [
+      1094,
+      749,
+      1161,
+      852
+     ],
+     "widthPx": 19.4,
+     "heightPx": 29.8,
+     "widthOverMiddle": 0.931,
+     "heightOverMiddle": 1.09,
+     "helmOverGuard": 1.011,
+     "apart": "bowed"
+    },
+    "death-2": {
+     "box": [
+      1041,
+      659,
+      1118,
+      747
+     ],
+     "widthPx": 22.3,
+     "heightPx": 25.4,
+     "widthOverMiddle": 1.069,
+     "heightOverMiddle": 0.931,
+     "helmOverGuard": 1.002,
+     "apart": "bowed, chin hid"
+    },
+    "death-3": {
+     "box": [
+      1051,
+      750,
+      1128,
+      870
+     ],
+     "widthPx": 22.3,
+     "heightPx": 34.7,
+     "widthOverMiddle": 1.069,
+     "heightOverMiddle": 1.27,
+     "helmOverGuard": 1.17,
+     "apart": "bowed to us"
+    },
+    "death-4": {
+     "box": [
+      1029,
+      751,
+      1101,
+      855
+     ],
+     "widthPx": 20.8,
+     "heightPx": 30.1,
+     "widthOverMiddle": 1.0,
+     "heightOverMiddle": 1.101,
+     "helmOverGuard": 1.054,
+     "apart": "bowed"
+    },
+    "death-5": {
+     "box": [
+      1101,
+      888,
+      1168,
+      990
+     ],
+     "widthPx": 19.4,
+     "heightPx": 29.5,
+     "widthOverMiddle": 0.931,
+     "heightOverMiddle": 1.079,
+     "helmOverGuard": 1.007,
+     "apart": "bowed"
+    },
+    "death-6": {
+     "box": [
+      1147,
+      993,
+      1218,
+      1053
+     ],
+     "widthPx": 20.5,
+     "heightPx": 17.3,
+     "widthOverMiddle": 0.986,
+     "heightOverMiddle": 0.635,
+     "helmOverGuard": 0.795,
+     "apart": "lying on his arm"
+    }
+   }
+  }
+ ],
+ "row": {
+  "name": "O1653 (4)",
+  "named": [
+   "p2-v2-tell-3",
+   "p2-v3-strike-1",
+   "p2-v3-rec-2",
+   "p2-v3-tell-1",
+   "p2-v2-recopen-1"
+  ],
+  "broughtIn": [
+   "p2-v2-tell-3",
+   "p2-v3-strike-1",
+   "p2-v3-tell-1"
+  ],
+  "broughtInSay": "The four single keys (p2-v2-tell-3, p2-v3-tell-1, p2-v3-strike-1, p3-v2-rec-1) are cut smaller by cut-keys.py, each ALONE on its sheet (keys.json, `headOver`, `keys`; the lead's rulings of Dec 6, 2026, 3:17 AM MT). Their boxes here are the boxes as they stood on the keys before the cut, CARRIED by code into the smaller key as cure 1's and cure 2's were: a point keeps its place counted from the left of the key's box and from the foot's line (keys/index.json before and after), times the key's factor after over its factor before; rounded to whole px. No eye read them anew and no fit was run anew; a carried box is a rounding (half a px a side) coarser than a read one. The boxes before the cut stand in the hand-in cabd2998 and in `before` here.",
+  "left": {
+   "p2-v3-rec-2": {
+    "offBy": "width",
+    "share": 1.121,
+    "px": 25.4,
+    "helmOverGuard": 1.07,
+    "caught": false
+   },
+   "p2-v2-recopen-1": {
+    "offBy": "height",
+    "share": 0.895,
+    "px": 23.4,
+    "helmOverGuard": 0.945,
+    "caught": false
+   }
+  }
+ },
+ "boxesNotTheStrips": [
+  "p1-v1-tell-1",
+  "p1-v1-tell-2",
+  "p1-v1-tell-3",
+  "p1-v1-tell-4",
+  "p2-v2-tell-3",
+  "p2-v3-tell-1",
+  "p2-v3-tell-2",
+  "p2-v3-strike-1",
+  "p2-v6-tell-1",
+  "p2-v6-tell-2",
+  "p2-v6-tell-3",
+  "p2-v6-tell-4",
+  "p2-v6-strike-1",
+  "p3-v2-tell-1",
+  "p3-v2-recopen-1",
+  "p3-v2-rec-1"
+ ],
+ "boxesNotTheStripsSay": "the keys whose box in heads.json is no longer the box proof/head-strip.json holds (the strip of Dec 5, 2026): cut, painted anew or slid since, the box carried by code or read anew by the same eye",
+ "sheet": {
+  "file": "Dusk Knight - Castellan Vane, his head in every key of each phase after the cuts, at the game's size and at 300 percent, a working sheet not approved - 1660x2721.jpg",
+  "bytes": 1512842
+ },
+ "faults": "flicker or pop (p2-v3-rec-2, the pikes' second recovery: at 300 percent the helm reads a little broader than the guard's and the walk's, its brim longer; at the game's size I do not see it); flicker or pop (p2-v2-recopen-1, the thrust's open recovery: at 300 percent the helm sits lower and squarer, the head turned a little to us with the mouth open; at the game's size it reads as the same man, the head a little sunk); flicker or pop (p2-v6-tell-2, the Banner's second tell, painted anew on Dec 10: the helm has no raised comb band on its crown, so it stands lower than tell 1's and tell 4's; it is the lowest head of its phase by the box and is said in heads.json). NOT seen by me: the heads in motion; a clip of the game is the judge of a pop and none was ridden for this sheet. Judged by the painter alone; no fresh eye has seen it.",
+ "pick": "PICK (rule 24, the painter's, inside his own piece): NO KEY IS CUT BY CODE for the two left. Each is off by one side alone, by a pose (a broader brim, a sunk head), and stands under the helm's line, the measure the lead ruled every cut by; a cut by code would make the whole man smaller or larger to mend one side of a helm. They go on the look list of Phase 3 with this sheet; if Brandon faults one, the cure is the road ruled on Dec 5 (the key's own figure passed in, the walk's head laid on at the walk's size), a take, and no take is made before his word on the look sample.",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
+}

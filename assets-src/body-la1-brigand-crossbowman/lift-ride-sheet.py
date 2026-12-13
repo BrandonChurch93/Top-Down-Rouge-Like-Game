@@ -40,6 +40,16 @@ import glob, importlib.util, json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 OUT = 'out/work/bodies-q4/lift'
@@ -218,17 +228,17 @@ def main():
         s.save(os.path.join(out, name), quality=LS.QUALITY)
         return name, os.path.getsize(os.path.join(out, name))
 
-    for old in glob.glob(os.path.join(out, f"Dusk Knight - {what}*")): os.remove(old)
+    for old in glob.glob(os.path.join(out, f"Dusk Knight - {what}*")): _removes_nothing(old)
     sheets = [write(sheet(list(range(n)), ''), '')]
     if sheets[0][1] > LS.MOST:
         # one sheet is over the limit of a proof: the run lies on two, cut at the strike, OVERLAP steps on both
-        os.remove(os.path.join(out, sheets[0][0]))
+        _removes_nothing(os.path.join(out, sheets[0][0]))
         at = next(i for i, r in enumerate(rows) if r['st'] == 'strike')
         one, two = list(range(0, at + OVERLAP)), list(range(at - OVERLAP, n))
         sheets = [write(sheet(one, f"part 1 of 2, the walk and the windup and the strike's first {OVERLAP} steps; part 2 begins {OVERLAP} steps before the strike, so the change of clip stands whole on both."), ', part 1 of 2'),
                   write(sheet(two, f"part 2 of 2, from {OVERLAP} steps before the strike: the strike, the recovery and the walk again; part 1 ends {OVERLAP} steps into the strike, so the change of clip stands whole on both."), ', part 2 of 2')]
     for name, size in sheets:
-        if size > LS.MOST: os.remove(os.path.join(out, name)); stop(f'the sheet is {size} B, over the limit of a proof')
+        if size > LS.MOST: _removes_nothing(os.path.join(out, name)); stop(f'the sheet is {size} B, over the limit of a proof')
     steps_at = {}
     for i, r in enumerate(rows):
         if r['step'] in begins and i > 0: steps_at[f"{rows[i - 1]['st']} to {r['st']} at {r['step']}"] = {'before': round(float(np.mean(trunk[max(0, i - 3):i])), 2), 'after': round(float(np.mean(trunk[i:i + 3])), 2)}

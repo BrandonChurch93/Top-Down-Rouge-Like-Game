@@ -46,6 +46,16 @@ import numpy as np
 from PIL import Image, ImageFilter
 from scipy import ndimage
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 MOUNT = os.path.join(ROOT, 'assets-src', 'mount-destrier')
@@ -653,7 +663,7 @@ def main():
     frost_more, frost_proof = [], dict(
         note='MADE BY assets-src/rider/build-rig.py (assets-src/mount-destrier/frostcut.py). MEASURED on the cut frames: per key the middle of the dark paint of the eye and of the nostril on the horse key, the middle of the open hole of the frost frame (in the key\'s px), how far the two lie apart, and how many pixels of the frame laid over the key and its edge differ by more than seamLevels of 255 from the horse and frost under their one edge. changedOutsideTheFrame: pixels outside the frame at which the key under its own edge (all the painter lays there) differs from that picture by more than seamLevels of 255, reckoned as within the frame; outsideWorstLevels: the most it differs there.',
         holeWithinPx=frost_marks['cut']['holeWithinPx'], seamLevels=frost_marks['cut']['seamLevels'], ranks={})
-    shutil.rmtree(os.path.join(MOUNT, 'frost'), ignore_errors=True)
+    _removes_nothing(os.path.join(MOUNT, 'frost'), ignore_errors=True)
     frost_index = {}
     for rank, about in sorted(frost_marks['cut']['ranks'].items()):
         take = frost_marks['takes'][about['take']]['file']
@@ -678,7 +688,7 @@ def main():
     wing_frames, wing_measures, wing_taken = wingcut.cut(
         MOUNT, wing_marks, {name: (h[0], h[2]) for name, h in horses.items()}, horse_px, wing_rig,
         (rgb('edge_dark_rgb'), value('edge_dark_L'), value('edge_dark_inside_L')))
-    shutil.rmtree(os.path.join(MOUNT, 'wing'), ignore_errors=True)
+    _removes_nothing(os.path.join(MOUNT, 'wing'), ignore_errors=True)
     wing_more, wing_index = [], {}
     wing_take = wing_marks['take']
     wing_take_rel = os.path.relpath(os.path.join(MOUNT, wing_take), ROOT).replace(os.sep, '/')
@@ -694,7 +704,7 @@ def main():
     # (assets-src/mount-destrier/holycut.py; the lead's rulings of Dec 7, 2026, 6:01 AM MT and 6:44 AM MT). Whole
     # keys: their white shapes are made at the draw and no `flash-` frame of them is written.
     holy_pics, holy_game, holy_measures = holycut.cut(MOUNT, (rgb('edge_dark_rgb'), value('edge_dark_L'), value('edge_dark_inside_L')), horse_px, wing_rig)
-    shutil.rmtree(os.path.join(MOUNT, 'holy'), ignore_errors=True)
+    _removes_nothing(os.path.join(MOUNT, 'holy'), ignore_errors=True)
     holy_more = []
     for name, (im, anchor, take) in holy_pics.items():
         save(im, MOUNT, 'holy', f'{name}.png')

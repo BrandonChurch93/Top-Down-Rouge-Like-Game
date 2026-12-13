@@ -43,6 +43,16 @@ import glob, hashlib, json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, os.path.join(HERE, '..'))
@@ -262,7 +272,7 @@ def proof(fig, facts):
     os.makedirs(os.path.join(HERE, '..', 'proof'), exist_ok=True)
     name = f'Dusk Knight - {words["file"]} - {sheet.width}x{sheet.height}.jpg'
     for old in glob.glob(os.path.join(HERE, '..', 'proof', f'Dusk Knight - {words["file"]} - *.jpg')):
-        os.remove(old)
+        _removes_nothing(old)
     out = os.path.join(HERE, '..', 'proof', name)
     sheet.save(out, quality=QUALITY)
     if os.path.getsize(out) > MOST:
@@ -335,7 +345,7 @@ def shade_proof(fig, plain, facts):
         y += max(im.height for _, im in r) + 30 + M
     name = f'Dusk Knight - {words["file"]} - {sheet.width}x{sheet.height}.jpg'
     for old in glob.glob(os.path.join(HERE, '..', 'proof', f'Dusk Knight - {words["file"]} - *.jpg')):
-        os.remove(old)
+        _removes_nothing(old)
     out = os.path.join(HERE, '..', 'proof', name)
     sheet.save(out, quality=QUALITY)
     if os.path.getsize(out) > MOST:

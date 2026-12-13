@@ -1,0 +1,984 @@
+{
+ "what": "The won mount on the stage of Mount won: the kit's cut of the approved Round picture laid in the rooms the carried layouts keep, by the game's own two rules, on one sheet in the four windows.",
+ "row": "O1727",
+ "status": "A WORKING SHEET, NOT APPROVED. Laid by a script; nothing is painted anew.",
+ "takes": 0,
+ "bound": "nowhere: the game draws no mount at Mount won today (the kit offers the body for the Stable alone; the composer leaves a picture out over a ride but for the land's ground)",
+ "pack": "none: the script lays nothing in a pack and writes nothing under public/",
+ "rules": {
+  "whole": "src/ui/art-fill.ts wholeOf (src/ui/art-size.ts artSize)",
+  "fill": "src/ui/art-fill.ts fillOf"
+ },
+ "mount": {
+  "id": "mount_giant_boar",
+  "row": "picture.mount_giant_boar",
+  "file": "public/assets/ui/kit/picture.mount_giant_boar.webp",
+  "sha256": "0d577018f433fffba87a4b62333a617a251c28d337696a8278f1650a85a3d10d",
+  "px": [
+   522,
+   409
+  ],
+  "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png",
+  "registerStatus": "not approved"
+ },
+ "ground": {
+  "land": "LA1",
+  "row": "picture.LA1",
+  "file": "public/assets/pictures/land1.webp",
+  "sha256": "da82150442ab4d658120410ab28867363b9b04c67a866dc128145f487ec0410d",
+  "px": [
+   1672,
+   941
+  ]
+ },
+ "windows": {
+  "computer": {
+   "layout": "src/ui/layouts/mount_won/giant_boar_computer.json",
+   "windowPx": [
+    1920,
+    1080
+   ],
+   "pxPerPt": 1,
+   "roomPx": [
+    618.0,
+    253.5,
+    684.5,
+    536.5
+   ],
+   "drawnPx": [
+    699.25,
+    317.25,
+    522,
+    409
+   ],
+   "shareOfRoom": 0.7626,
+   "scenePx": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "ground": {
+    "cutPx": [
+     0.0,
+     0.25,
+     1672,
+     940.5
+    ],
+    "drawnPx": [
+     0.0,
+     0.0,
+     1920.0,
+     1080.0
+    ],
+    "scale": 1.1483
+   }
+  },
+  "ipad": {
+   "layout": "src/ui/layouts/mount_won/giant_boar_ipad.json",
+   "windowPx": [
+    2048,
+    1536
+   ],
+   "pxPerPt": 2,
+   "roomPx": [
+    571.0,
+    388.0,
+    906.0,
+    710.0
+   ],
+   "drawnPx": [
+    763.0,
+    538.5,
+    522,
+    409
+   ],
+   "shareOfRoom": 0.5762,
+   "scenePx": [
+    0.0,
+    0.0,
+    2048.0,
+    1536.0
+   ],
+   "ground": {
+    "cutPx": [
+     208.6667,
+     0.0,
+     1254.6667,
+     941
+    ],
+    "drawnPx": [
+     0.0,
+     0.0,
+     2048.0,
+     1536.0
+    ],
+    "scale": 1.6323
+   }
+  },
+  "sideways_phone": {
+   "layout": "src/ui/layouts/mount_won/giant_boar_sideways_phone.json",
+   "windowPx": [
+    2556,
+    1179
+   ],
+   "pxPerPt": 3,
+   "roomPx": [
+    177.0,
+    133.5,
+    1242.0,
+    973.5
+   ],
+   "drawnPx": [
+    537.0,
+    415.75,
+    522,
+    409
+   ],
+   "shareOfRoom": 0.4203,
+   "scenePx": [
+    0.0,
+    0.0,
+    2556.0,
+    1179.0
+   ],
+   "ground": {
+    "cutPx": [
+     0.0,
+     84.8803,
+     1672,
+     771.2394
+    ],
+    "drawnPx": [
+     0.0,
+     0.0,
+     2556.0,
+     1179.0
+    ],
+    "scale": 1.5287
+   }
+  },
+  "upright_phone": {
+   "layout": "src/ui/layouts/mount_won/giant_boar_upright_phone.json",
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "pxPerPt": 3,
+   "roomPx": [
+    174.0,
+    1315.5,
+    831.0,
+    651.0
+   ],
+   "drawnPx": [
+    328.5,
+    1436.5,
+    522,
+    409
+   ],
+   "shareOfRoom": 0.6283,
+   "scenePx": [
+    150.0,
+    475.5,
+    879.0,
+    1515.0
+   ],
+   "ground": {
+    "cutPx": [
+     563.0168,
+     0.0,
+     545.9663,
+     941
+    ],
+    "drawnPx": [
+     150.0,
+     475.5,
+     879.0,
+     1515.0
+    ],
+    "scale": 1.61
+   }
+  }
+ },
+ "everyMount": {
+  "mount_giant_boar": {
+   "land": "LA1",
+   "row": "picture.mount_giant_boar",
+   "px": [
+    522,
+    409
+   ],
+   "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png",
+   "windows": {
+    "computer": {
+     "layout": "src/ui/layouts/mount_won/giant_boar_computer.json",
+     "windowPx": [
+      1920,
+      1080
+     ],
+     "pxPerPt": 1,
+     "roomPx": [
+      618.0,
+      253.5,
+      684.5,
+      536.5
+     ],
+     "drawnPx": [
+      699.25,
+      317.25,
+      522,
+      409
+     ],
+     "shareOfRoom": 0.7626
+    },
+    "ipad": {
+     "layout": "src/ui/layouts/mount_won/giant_boar_ipad.json",
+     "windowPx": [
+      2048,
+      1536
+     ],
+     "pxPerPt": 2,
+     "roomPx": [
+      571.0,
+      388.0,
+      906.0,
+      710.0
+     ],
+     "drawnPx": [
+      763.0,
+      538.5,
+      522,
+      409
+     ],
+     "shareOfRoom": 0.5762
+    },
+    "sideways_phone": {
+     "layout": "src/ui/layouts/mount_won/giant_boar_sideways_phone.json",
+     "windowPx": [
+      2556,
+      1179
+     ],
+     "pxPerPt": 3,
+     "roomPx": [
+      177.0,
+      133.5,
+      1242.0,
+      973.5
+     ],
+     "drawnPx": [
+      537.0,
+      415.75,
+      522,
+      409
+     ],
+     "shareOfRoom": 0.4203
+    },
+    "upright_phone": {
+     "layout": "src/ui/layouts/mount_won/giant_boar_upright_phone.json",
+     "windowPx": [
+      1179,
+      2556
+     ],
+     "pxPerPt": 3,
+     "roomPx": [
+      174.0,
+      1315.5,
+      831.0,
+      651.0
+     ],
+     "drawnPx": [
+      328.5,
+      1436.5,
+      522,
+      409
+     ],
+     "shareOfRoom": 0.6283
+    }
+   }
+  },
+  "mount_war_wolf": {
+   "land": "LA2",
+   "row": "picture.mount_war_wolf",
+   "px": [
+    514,
+    358
+   ],
+   "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO4-1 - Dire Wolf option 1 of 3 on sheet MO4 - 1672x941.png",
+   "windows": {
+    "computer": {
+     "layout": "src/ui/layouts/mount_won/war_wolf_not_approved_computer.json",
+     "windowPx": [
+      1920,
+      1080
+     ],
+     "pxPerPt": 1,
+     "roomPx": [
+      575.0,
+      253.5,
+      770.5,
+      536.5
+     ],
+     "drawnPx": [
+      703.25,
+      342.75,
+      514,
+      358
+     ],
+     "shareOfRoom": 0.6673
+    },
+    "ipad": {
+     "layout": "src/ui/layouts/mount_won/war_wolf_not_approved_ipad.json",
+     "windowPx": [
+      2048,
+      1536
+     ],
+     "pxPerPt": 2,
+     "roomPx": [
+      514.0,
+      388.0,
+      1019.0,
+      710.0
+     ],
+     "drawnPx": [
+      766.5,
+      564.0,
+      514,
+      358
+     ],
+     "shareOfRoom": 0.5044
+    },
+    "sideways_phone": {
+     "layout": "src/ui/layouts/mount_won/war_wolf_not_approved_sideways_phone.json",
+     "windowPx": [
+      2556,
+      1179
+     ],
+     "pxPerPt": 3,
+     "roomPx": [
+      177.0,
+      241.5,
+      1242.0,
+      865.5
+     ],
+     "drawnPx": [
+      541.0,
+      495.25,
+      514,
+      358
+     ],
+     "shareOfRoom": 0.4138
+    },
+    "upright_phone": {
+     "layout": "src/ui/layouts/mount_won/war_wolf_not_approved_upright_phone.json",
+     "windowPx": [
+      1179,
+      2556
+     ],
+     "pxPerPt": 3,
+     "roomPx": [
+      174.0,
+      1387.5,
+      831.0,
+      579.0
+     ],
+     "drawnPx": [
+      332.5,
+      1498.0,
+      514,
+      358
+     ],
+     "shareOfRoom": 0.6185
+    }
+   }
+  },
+  "mount_aurochs": {
+   "land": "LA3",
+   "row": "picture.mount_aurochs",
+   "px": [
+    539,
+    403
+   ],
+   "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO2-2 - Aurochs top middle of five on sheet MO2 - 1672x941.png",
+   "windows": {
+    "computer": {
+     "layout": "src/ui/layouts/mount_won/aurochs_not_approved_computer.json",
+     "windowPx": [
+      1920,
+      1080
+     ],
+     "pxPerPt": 1,
+     "roomPx": [
+      601.0,
+      253.5,
+      717.5,
+      536.5
+     ],
+     "drawnPx": [
+      690.25,
+      320.25,
+      539,
+      403
+     ],
+     "shareOfRoom": 0.7512
+    },
+    "ipad": {
+     "layout": "src/ui/layouts/mount_won/aurochs_not_approved_ipad.json",
+     "windowPx": [
+      2048,
+      1536
+     ],
+     "pxPerPt": 2,
+     "roomPx": [
+      549.0,
+      388.0,
+      950.0,
+      710.0
+     ],
+     "drawnPx": [
+      754.5,
+      541.5,
+      539,
+      403
+     ],
+     "shareOfRoom": 0.5676
+    },
+    "sideways_phone": {
+     "layout": "src/ui/layouts/mount_won/aurochs_not_approved_sideways_phone.json",
+     "windowPx": [
+      2556,
+      1179
+     ],
+     "pxPerPt": 3,
+     "roomPx": [
+      177.0,
+      178.5,
+      1242.0,
+      928.5
+     ],
+     "drawnPx": [
+      528.5,
+      441.25,
+      539,
+      403
+     ],
+     "shareOfRoom": 0.434
+    },
+    "upright_phone": {
+     "layout": "src/ui/layouts/mount_won/aurochs_not_approved_upright_phone.json",
+     "windowPx": [
+      1179,
+      2556
+     ],
+     "pxPerPt": 3,
+     "roomPx": [
+      174.0,
+      1345.5,
+      831.0,
+      621.0
+     ],
+     "drawnPx": [
+      320.0,
+      1454.5,
+      539,
+      403
+     ],
+     "shareOfRoom": 0.649
+    }
+   }
+  },
+  "mount_sabre_cat": {
+   "land": "LA4",
+   "row": "picture.mount_sabre_cat",
+   "px": [
+    495,
+    400
+   ],
+   "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO9-3 - Sabre Cat spotted option 3 of 3 on sheet MO9 - 1672x941.png",
+   "windows": {
+    "computer": {
+     "layout": "src/ui/layouts/mount_won/sabre_cat_not_approved_computer.json",
+     "windowPx": [
+      1920,
+      1080
+     ],
+     "pxPerPt": 1,
+     "roomPx": [
+      628.0,
+      253.5,
+      664.0,
+      536.5
+     ],
+     "drawnPx": [
+      712.5,
+      321.75,
+      495,
+      400
+     ],
+     "shareOfRoom": 0.7456
+    },
+    "ipad": {
+     "layout": "src/ui/layouts/mount_won/sabre_cat_not_approved_ipad.json",
+     "windowPx": [
+      2048,
+      1536
+     ],
+     "pxPerPt": 2,
+     "roomPx": [
+      584.0,
+      388.0,
+      879.0,
+      710.0
+     ],
+     "drawnPx": [
+      776.0,
+      543.0,
+      495,
+      400
+     ],
+     "shareOfRoom": 0.5634
+    },
+    "sideways_phone": {
+     "layout": "src/ui/layouts/mount_won/sabre_cat_not_approved_sideways_phone.json",
+     "windowPx": [
+      2556,
+      1179
+     ],
+     "pxPerPt": 3,
+     "roomPx": [
+      177.0,
+      103.5,
+      1242.0,
+      1003.5
+     ],
+     "drawnPx": [
+      550.5,
+      405.25,
+      495,
+      400
+     ],
+     "shareOfRoom": 0.3986
+    },
+    "upright_phone": {
+     "layout": "src/ui/layouts/mount_won/sabre_cat_not_approved_upright_phone.json",
+     "windowPx": [
+      1179,
+      2556
+     ],
+     "pxPerPt": 3,
+     "roomPx": [
+      174.0,
+      1294.5,
+      831.0,
+      672.0
+     ],
+     "drawnPx": [
+      342.0,
+      1430.5,
+      495,
+      400
+     ],
+     "shareOfRoom": 0.5957
+    }
+   }
+  },
+  "mount_war_bear": {
+   "land": "LA5",
+   "row": "picture.mount_war_bear",
+   "px": [
+    506,
+    437
+   ],
+   "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO5-3 - War Bear ivory white option 3 of 3 on sheet MO5 - 1672x941.png",
+   "windows": {
+    "computer": {
+     "layout": "src/ui/layouts/mount_won/war_bear_not_approved_computer.json",
+     "windowPx": [
+      1920,
+      1080
+     ],
+     "pxPerPt": 1,
+     "roomPx": [
+      649.5,
+      253.5,
+      621.0,
+      536.5
+     ],
+     "drawnPx": [
+      707.0,
+      303.25,
+      506,
+      437
+     ],
+     "shareOfRoom": 0.8148
+    },
+    "ipad": {
+     "layout": "src/ui/layouts/mount_won/war_bear_not_approved_ipad.json",
+     "windowPx": [
+      2048,
+      1536
+     ],
+     "pxPerPt": 2,
+     "roomPx": [
+      613.0,
+      388.0,
+      822.0,
+      710.0
+     ],
+     "drawnPx": [
+      771.0,
+      524.5,
+      506,
+      437
+     ],
+     "shareOfRoom": 0.6156
+    },
+    "sideways_phone": {
+     "layout": "src/ui/layouts/mount_won/war_bear_not_approved_sideways_phone.json",
+     "windowPx": [
+      2556,
+      1179
+     ],
+     "pxPerPt": 3,
+     "roomPx": [
+      177.0,
+      36.0,
+      1240.5,
+      1071.0
+     ],
+     "drawnPx": [
+      544.25,
+      353.0,
+      506,
+      437
+     ],
+     "shareOfRoom": 0.408
+    },
+    "upright_phone": {
+     "layout": "src/ui/layouts/mount_won/war_bear_not_approved_upright_phone.json",
+     "windowPx": [
+      1179,
+      2556
+     ],
+     "pxPerPt": 3,
+     "roomPx": [
+      174.0,
+      1249.5,
+      831.0,
+      717.0
+     ],
+     "drawnPx": [
+      336.5,
+      1389.5,
+      506,
+      437
+     ],
+     "shareOfRoom": 0.6095
+    }
+   }
+  },
+  "mount_wingless_drake": {
+   "land": "LA6",
+   "row": "picture.mount_wingless_drake",
+   "px": [
+    539,
+    390
+   ],
+   "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO14-2 - Wingless Drake ember red - 1448x1086.png",
+   "windows": {
+    "computer": {
+     "layout": "src/ui/layouts/mount_won/longest_name_computer.json",
+     "windowPx": [
+      1920,
+      1080
+     ],
+     "pxPerPt": 1,
+     "roomPx": [
+      602.0,
+      253.5,
+      715.5,
+      536.5
+     ],
+     "drawnPx": [
+      690.25,
+      326.75,
+      539,
+      390
+     ],
+     "shareOfRoom": 0.7533
+    },
+    "ipad": {
+     "layout": "src/ui/layouts/mount_won/longest_name_ipad.json",
+     "windowPx": [
+      2048,
+      1536
+     ],
+     "pxPerPt": 2,
+     "roomPx": [
+      550.0,
+      388.0,
+      947.0,
+      710.0
+     ],
+     "drawnPx": [
+      754.0,
+      548.0,
+      539,
+      390
+     ],
+     "shareOfRoom": 0.5692
+    },
+    "sideways_phone": {
+     "layout": "src/ui/layouts/mount_won/longest_name_sideways_phone.json",
+     "windowPx": [
+      2556,
+      1179
+     ],
+     "pxPerPt": 3,
+     "roomPx": [
+      177.0,
+      175.5,
+      1242.0,
+      931.5
+     ],
+     "drawnPx": [
+      528.5,
+      446.25,
+      539,
+      390
+     ],
+     "shareOfRoom": 0.434
+    },
+    "upright_phone": {
+     "layout": "src/ui/layouts/mount_won/longest_name_upright_phone.json",
+     "windowPx": [
+      1179,
+      2556
+     ],
+     "pxPerPt": 3,
+     "roomPx": [
+      174.0,
+      1342.5,
+      831.0,
+      624.0
+     ],
+     "drawnPx": [
+      320.0,
+      1459.5,
+      539,
+      390
+     ],
+     "shareOfRoom": 0.6486
+    }
+   }
+  },
+  "mount_ninth": {
+   "land": "LA7",
+   "row": "picture.mount_ninth",
+   "px": [
+    539,
+    383
+   ],
+   "from": "assets-src/ui-kit/original/picked/Rouge lite Game - Round 5 MO15-1 - Clean - 1515x1038.webp",
+   "windows": {
+    "computer": {
+     "layout": "src/ui/layouts/mount_won/white_hart_computer.json",
+     "windowPx": [
+      1920,
+      1080
+     ],
+     "pxPerPt": 1,
+     "roomPx": [
+      568.5,
+      253.5,
+      783.0,
+      536.5
+     ],
+     "drawnPx": [
+      690.5,
+      330.25,
+      539,
+      383
+     ],
+     "shareOfRoom": 0.7139
+    },
+    "ipad": {
+     "layout": "src/ui/layouts/mount_won/white_hart_ipad.json",
+     "windowPx": [
+      2048,
+      1536
+     ],
+     "pxPerPt": 2,
+     "roomPx": [
+      506.0,
+      388.0,
+      1036.0,
+      710.0
+     ],
+     "drawnPx": [
+      754.5,
+      551.5,
+      539,
+      383
+     ],
+     "shareOfRoom": 0.5394
+    },
+    "sideways_phone": {
+     "layout": "src/ui/layouts/mount_won/white_hart_sideways_phone.json",
+     "windowPx": [
+      2556,
+      1179
+     ],
+     "pxPerPt": 3,
+     "roomPx": [
+      177.0,
+      256.5,
+      1242.0,
+      850.5
+     ],
+     "drawnPx": [
+      528.5,
+      490.25,
+      539,
+      383
+     ],
+     "shareOfRoom": 0.4503
+    },
+    "upright_phone": {
+     "layout": "src/ui/layouts/mount_won/white_hart_upright_phone.json",
+     "windowPx": [
+      1179,
+      2556
+     ],
+     "pxPerPt": 3,
+     "roomPx": [
+      174.0,
+      1396.5,
+      831.0,
+      570.0
+     ],
+     "drawnPx": [
+      320.0,
+      1490.0,
+      539,
+      383
+     ],
+     "shareOfRoom": 0.6719
+    }
+   }
+  },
+  "mount_gryphon": {
+   "land": "LA8",
+   "row": "picture.mount_gryphon",
+   "px": [
+    523,
+    411
+   ],
+   "from": "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO12-3 - Gryphon pale grey option 3 of 3 on sheet MO12 - 1672x941.png",
+   "windows": {
+    "computer": {
+     "layout": "src/ui/layouts/mount_won/gryphon_computer.json",
+     "windowPx": [
+      1920,
+      1080
+     ],
+     "pxPerPt": 1,
+     "roomPx": [
+      619.0,
+      253.5,
+      682.5,
+      536.5
+     ],
+     "drawnPx": [
+      698.75,
+      316.25,
+      523,
+      411
+     ],
+     "shareOfRoom": 0.7663
+    },
+    "ipad": {
+     "layout": "src/ui/layouts/mount_won/gryphon_ipad.json",
+     "windowPx": [
+      2048,
+      1536
+     ],
+     "pxPerPt": 2,
+     "roomPx": [
+      572.0,
+      388.0,
+      903.0,
+      710.0
+     ],
+     "drawnPx": [
+      762.0,
+      537.5,
+      523,
+      411
+     ],
+     "shareOfRoom": 0.5792
+    },
+    "sideways_phone": {
+     "layout": "src/ui/layouts/mount_won/gryphon_sideways_phone.json",
+     "windowPx": [
+      2556,
+      1179
+     ],
+     "pxPerPt": 3,
+     "roomPx": [
+      177.0,
+      130.5,
+      1242.0,
+      976.5
+     ],
+     "drawnPx": [
+      536.5,
+      413.25,
+      523,
+      411
+     ],
+     "shareOfRoom": 0.4211
+    },
+    "upright_phone": {
+     "layout": "src/ui/layouts/mount_won/gryphon_upright_phone.json",
+     "windowPx": [
+      1179,
+      2556
+     ],
+     "pxPerPt": 3,
+     "roomPx": [
+      174.0,
+      1314.0,
+      831.0,
+      652.5
+     ],
+     "drawnPx": [
+      328.0,
+      1434.75,
+      523,
+      411
+     ],
+     "shareOfRoom": 0.6299
+    }
+   }
+  }
+ },
+ "notFromAnApprovedPicture": [
+  "mount_ninth"
+ ],
+ "landsThePackLacks": [
+  "LA2",
+  "LA3",
+  "LA4",
+  "LA5",
+  "LA6",
+  "LA7",
+  "LA8"
+ ],
+ "sheet": {
+  "file": "../proof/Dusk Knight - The won mount on the stage of Mount won, the kit's cut of the approved picture laid by a script in the four windows, a working sheet not approved - 2688x3955.jpg",
+  "bytes": 2686492,
+  "sha256": "26a95d85f1a8995484156fe7e0d00800a5393a67ac2e0b30155c0f783ab74dd6",
+  "quality": 92
+ }
+}

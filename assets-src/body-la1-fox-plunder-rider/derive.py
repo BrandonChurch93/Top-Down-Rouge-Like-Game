@@ -27,6 +27,17 @@ NO pixel where the rider lies over the boar's paint at ANY of the boar's keys, t
 mark (the boar's paint grown by SEAM_GROW px, for a place between two pixels). Where the rider's outline stands
 clear of the boar it keeps its dark edge whole.
 """
+
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 SEAM_GROW = 1
 import json, os, sys
 import numpy as np
@@ -92,7 +103,7 @@ def main():
         under_any = m if under_any is None else (under_any | m)
     bdir = os.path.join(HERE, 'beside')                                 # a choice shown beside a key on a sheet (cut-keys.py): its edge by the same rule, no key of the part
     for old in [f for f in os.listdir(bdir) if f.startswith('edge-')] if os.path.isdir(bdir) else []:
-        os.remove(os.path.join(bdir, old))
+        _removes_nothing(os.path.join(bdir, old))
     besides = sorted(n[:-4] for n in os.listdir(bdir) if n.endswith('.png')) if os.path.isdir(bdir) else []
     for name in names + besides:
         is_b = name in besides
@@ -125,7 +136,7 @@ def main():
     for sub in ('edge', 'flash'):                                       # the edge and the flash of a key that is no more
         for old in os.listdir(os.path.join(HERE, sub)):
             if old.endswith('.png') and old[:-4] not in names:
-                os.remove(os.path.join(HERE, sub, old))
+                _removes_nothing(os.path.join(HERE, sub, old))
     trail(names)
     print(f'{len(names)} keys: edge/ and flash/ written ({outside:.2f} px outside, {inside:.2f} inside, {ivory:.2f} ivory at {PX_PER_L:.1f} px a L, the pale line at strength {pale_share})')
 

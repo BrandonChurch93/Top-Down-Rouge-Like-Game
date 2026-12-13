@@ -27,6 +27,16 @@ import hashlib, json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 FILM = os.path.join(ROOT, 'out', 'work', 'scene', 'film')
@@ -188,7 +198,7 @@ def main():
     sheet.save(out, quality=QUALITY, optimize=True, progressive=True)
     size = os.path.getsize(out)
     if size > MOST:
-        os.remove(out)
+        _removes_nothing(out)
         stop(f'the sheet is {size} B, over {MOST}')
     print('SHEET', os.path.relpath(out, ROOT), size, 'B', hashlib.sha256(open(out, 'rb').read()).hexdigest())
 

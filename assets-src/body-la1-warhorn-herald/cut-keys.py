@@ -50,6 +50,13 @@ def runs(mask, gap):
     return out
 
 
+# PICK (the mapper's row O1780; the knight's painter's, Dec 9, 2026): NO CHANGE OF HIS KEYS. The regular Warhorn Herald
+# stands under the outline judge's gate in front of a solid at the closer view (the bodies' builder's measure, 1.83 to
+# 1.93 against 2.0, STATED; tests/world/bodies/closer-line.test.ts holds his record of it). The plan's line:
+# game-plan/BALANCE-feel.md l.220, `Enemy body edge and contact shadow`. The keys the function below cuts are left as
+# they are: his dark steel and cloth are the approved soldier's, and the edge that sets a body off a solid is the bodies'
+# builder's laying, whose judge is his test. TO UNDO: on the lead's word, a take of lighter keys cut here again, or a
+# broader edge in the bodies' builder's laying.
 def main():
     spec = json.load(open(os.path.join(HERE, 'keys.json')))
     cv = spec['canvas']

@@ -35,6 +35,16 @@ import hashlib, importlib.util, json, os, re, shutil, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 NAME = os.path.basename(HERE)
@@ -92,6 +102,13 @@ def paint(path):
     return int(xs.max() + 1 - xs.min()), int(ys.max() + 1 - ys.min())
 
 
+# PICK (the mapper's row O1626; the knight's painter's, Dec 9, 2026): THE PALE BANDS ARE LEFT. The tougher Crossbowman's
+# bone-white bands at the knees and the boot cuffs read as stripes at the game's size (one thing reads as another).
+# The function below does not paint them down: the approved figure wears them (passed-in/EN7-4-cut.png: the same
+# bone-white fringe at the knees and the boot cuffs as at the cloak's edge and the tunic's hem), and RECIPE.md l.53 says
+# why the third round asked `the trim as broad and as bright` (18 of 23 keys fell under the plan's first gate with less
+# of it). The plan's line: game-plan/BALANCE-feel.md l.220, `Enemy body edge and contact shadow`. TO UNDO: on Brandon's
+# look, the bands painted down to the cloth's trim tone by this script, on ONE sheet first.
 def main():
     own = json.load(open(os.path.join(HERE, 'own.json')))
     reg = json.load(open(os.path.join(REG, 'keys.json')))
@@ -110,7 +127,7 @@ def main():
     with open(os.path.join(HERE, 'keys.json'), 'w') as f:
         json.dump(spec, f, indent=1); f.write('\n')
     for sub in ('keys', 'edge', 'flash'):
-        shutil.rmtree(os.path.join(HERE, sub), ignore_errors=True)
+        _removes_nothing(os.path.join(HERE, sub), ignore_errors=True)
     run(module(REG, 'cut-keys'))
     for name in PASSES:
         if os.path.exists(os.path.join(REG, name + '.py')):

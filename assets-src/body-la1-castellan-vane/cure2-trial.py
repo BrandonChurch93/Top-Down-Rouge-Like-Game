@@ -15,6 +15,22 @@ records differs from HEAD any more. Neither is a cut: what a hand-in holds is wh
 """
 import json, os, subprocess, sys
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
+def _removes_nothing_by_git(*words):
+    """THIS SCRIPT TURNS NO FILE OF THE TREE BY GIT (the prober's rules of the seats; the lead's knp10 (2)): where it
+    called git to lay files back, it now stops and names the call. A COARSE STOP: turned finer when it is next needed."""
+    raise SystemExit('this script turns no file by git: it would have called git ' + ' '.join(str(w) for w in words[:3]) + ' ...; that is done by hand, by the seat\'s keeper\'s word')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 REL = os.path.relpath(HERE, ROOT)
@@ -79,7 +95,7 @@ def lay():
 
 
 def back():
-    git('checkout', 'HEAD', '--', *[f'{REL}/{m}' for m in MADE])
+    _removes_nothing_by_git('checkout', 'HEAD', '--', *[f'{REL}/{m}' for m in MADE])
     left = differ()
     untracked = [l for l in left]
     if left: stop(f'after `back` these still differ from HEAD: {left[:8]}')

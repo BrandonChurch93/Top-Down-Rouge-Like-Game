@@ -1,0 +1,508 @@
+{
+ "what": "The two reveal takes of Mount won for land 1 laid in the four windows side by side, and the piece of the painting each window is given, by its numbers.",
+ "row": "O1727",
+ "status": "WORKING PICTURES ON A WORKING SHEET, NOT APPROVED. Two takes; no third before Brandon or the lead has spoken (the lead's knp10 (1)).",
+ "takesMade": 2,
+ "bound": "nowhere: the game lays no painting at Mount won but the land's ground; neither the kit's register nor a pack names a take",
+ "pack": "none: the script lays nothing in a pack and writes nothing under public/",
+ "rules": {
+  "piece": "plate.py piece_of",
+  "noPiece": "reveal.py cut_for",
+  "title": "src/ui/art-fill.ts fillOf (the Title's painting over its place)"
+ },
+ "mount": {
+  "id": "mount_giant_boar",
+  "land": "LA1"
+ },
+ "plate": {
+  "file": "plate.png",
+  "sha256": "e875d8d58dbe9ad7d6fc65f75a88ddf8557159b2d77d48cfc87d48d835d2be65",
+  "figureBoxPx": [
+   714,
+   754,
+   678,
+   531
+  ]
+ },
+ "takes": {
+  "first": {
+   "file": "assets-src/rider/original/t16_won_mount_reveal.png",
+   "sha256": "8ff2f34f11eaf73f51f1717698ee98329216823ae916f08a6648499a48e3e016",
+   "px": [
+    2400,
+    1792
+   ],
+   "model": "nano_banana_pro",
+   "aspect": "4:3",
+   "made": "Dec 12, 2026, between 9:26:36 PM and 9:27:18 PM MT (the clock read before the call and after the file was laid)",
+   "words": "assets-src/rider/prompts/t16_won_mount_reveal.txt",
+   "wordsSha256": "941b447e9d90418ef3dd9e637b67aa0e07de791f30ec4ebd9ff9cd353835455d",
+   "passedIn": [
+    {
+     "file": "public/assets/ui/kit/picture.mount_giant_boar.webp",
+     "sha256": "0d577018f433fffba87a4b62333a617a251c28d337696a8278f1650a85a3d10d"
+    },
+    {
+     "file": "assets-src/ui-kit/title/art.title.wide.webp",
+     "sha256": "1bb73cec749ddce3408d1182636fdedb2cf82aa1f017984debc052276629a450"
+    },
+    {
+     "file": "public/assets/pictures/land1.webp",
+     "sha256": "da82150442ab4d658120410ab28867363b9b04c67a866dc128145f487ec0410d"
+    }
+   ],
+   "figure": {
+    "boxPx": [
+     276,
+     240,
+     1796,
+     1410
+    ],
+    "shareOfTheTakesWidth": 0.748333333,
+    "pick": "read by eye on the take; drawn on the sheet"
+   },
+   "fitsAllFour": false,
+   "windows": {
+    "computer": {
+     "layout": "src/ui/layouts/mount_won/giant_boar_computer.json",
+     "windowPx": [
+      1920,
+      1080
+     ],
+     "pxPerPt": 1,
+     "placePx": [
+      0.0,
+      0.0,
+      1920.0,
+      1080.0
+     ],
+     "roomPx": [
+      618.0,
+      253.5,
+      684.5,
+      536.5
+     ],
+     "mostDrawnUp": 1,
+     "coverScale": 0.8,
+     "fits": false,
+     "shown": {
+      "by": "reveal.py cut_for (no piece holds the figure whole in the room)",
+      "cutPx": [
+       0.0,
+       307.109346524,
+       2347.388700859,
+       1320.406144233
+      ],
+      "drawnPx": [
+       0.0,
+       0.0,
+       1920.0,
+       1080.0
+      ],
+      "scale": 0.817930153,
+      "figurePx": [
+       225.748722317,
+       -54.890758092,
+       1469.002555366,
+       1153.281516184
+      ],
+      "timesTheRoomsFit": 2.149639359,
+      "shareOfFigureInRoom": 0.216763071
+     }
+    },
+    "ipad": {
+     "layout": "src/ui/layouts/mount_won/giant_boar_ipad.json",
+     "windowPx": [
+      2048,
+      1536
+     ],
+     "pxPerPt": 2,
+     "placePx": [
+      0.0,
+      0.0,
+      2048.0,
+      1536.0
+     ],
+     "roomPx": [
+      571.0,
+      388.0,
+      906.0,
+      710.0
+     ],
+     "mostDrawnUp": 1,
+     "coverScale": 0.857142857,
+     "fits": false,
+     "shown": {
+      "by": "reveal.py cut_for (no piece holds the figure whole in the room)",
+      "cutPx": [
+       80.269861286,
+       151.404791929,
+       2187.460277427,
+       1640.595208071
+      ],
+      "drawnPx": [
+       0.0,
+       0.0,
+       2048.0,
+       1536.0
+      ],
+      "scale": 0.936245573,
+      "figurePx": [
+       183.251475797,
+       82.946871311,
+       1681.497048406,
+       1320.106257379
+      ],
+      "timesTheRoomsFit": 1.859304588,
+      "shareOfFigureInRoom": 0.289788767
+     }
+    },
+    "sideways_phone": {
+     "layout": "src/ui/layouts/mount_won/giant_boar_sideways_phone.json",
+     "windowPx": [
+      2556,
+      1179
+     ],
+     "pxPerPt": 3,
+     "placePx": [
+      0.0,
+      0.0,
+      2556.0,
+      1179.0
+     ],
+     "roomPx": [
+      177.0,
+      133.5,
+      1242.0,
+      973.5
+     ],
+     "mostDrawnUp": 1.248046875,
+     "coverScale": 1.065,
+     "fits": false,
+     "shown": {
+      "by": "reveal.py cut_for (no piece holds the figure whole in the room)",
+      "cutPx": [
+       617.488054608,
+       512.447952218,
+       1782.511945392,
+       822.215017065
+      ],
+      "drawnPx": [
+       0.0,
+       0.0,
+       2556.0,
+       1179.0
+      ],
+      "scale": 1.433931485,
+      "figurePx": [
+       -489.670473083,
+       -390.671696574,
+       2575.340946166,
+       2021.843393148
+      ],
+      "timesTheRoomsFit": 2.076880733,
+      "shareOfFigureInRoom": 0.232206999
+     }
+    },
+    "upright_phone": {
+     "layout": "src/ui/layouts/mount_won/giant_boar_upright_phone.json",
+     "windowPx": [
+      1179,
+      2556
+     ],
+     "pxPerPt": 3,
+     "placePx": [
+      150.0,
+      475.5,
+      879.0,
+      1515.0
+     ],
+     "roomPx": [
+      174.0,
+      1315.5,
+      831.0,
+      651.0
+     ],
+     "mostDrawnUp": 1.248046875,
+     "coverScale": 0.845424107,
+     "fits": false,
+     "shown": {
+      "by": "reveal.py cut_for (no piece holds the figure whole in the room)",
+      "cutPx": [
+       817.648648649,
+       0.0,
+       712.702702703,
+       1228.378378378
+      ],
+      "drawnPx": [
+       150.0,
+       475.5,
+       879.0,
+       1515.0
+      ],
+      "scale": 1.233333333,
+      "figurePx": [
+       -518.033333333,
+       771.5,
+       2215.066666667,
+       1739.0
+      ],
+      "timesTheRoomsFit": 2.671274962,
+      "shareOfFigureInRoom": 0.140441555
+     }
+    }
+   }
+  },
+  "second": {
+   "file": "assets-src/rider/original/t17_won_mount_reveal.png",
+   "sha256": "677b3524588424ab169425d6b4adfdf838cad55698c703f90d25d842f62682bb",
+   "px": [
+    2400,
+    1792
+   ],
+   "model": "nano_banana_pro",
+   "aspect": "4:3",
+   "made": "Dec 12, 2026, between 11:07:32 PM and 11:08:05 PM MT (the clock read before the call and after the file was laid)",
+   "words": "assets-src/rider/prompts/t17_won_mount_reveal.txt",
+   "wordsSha256": "3ae70743742439079b320a590d90064d7cc584a1b9b9941df3f403c7b70e92e9",
+   "passedIn": [
+    {
+     "file": "public/assets/ui/kit/picture.mount_giant_boar.webp",
+     "sha256": "0d577018f433fffba87a4b62333a617a251c28d337696a8278f1650a85a3d10d"
+    },
+    {
+     "file": "assets-src/ui-kit/title/art.title.wide.webp",
+     "sha256": "1bb73cec749ddce3408d1182636fdedb2cf82aa1f017984debc052276629a450"
+    },
+    {
+     "file": "public/assets/pictures/land1.webp",
+     "sha256": "da82150442ab4d658120410ab28867363b9b04c67a866dc128145f487ec0410d"
+    },
+    {
+     "file": "assets-src/rider/won-mount/plate.png",
+     "sha256": "e875d8d58dbe9ad7d6fc65f75a88ddf8557159b2d77d48cfc87d48d835d2be65"
+    }
+   ],
+   "figure": {
+    "boxPx": [
+     574,
+     450,
+     1216,
+     1012
+    ],
+    "shareOfTheTakesWidth": 0.506666667,
+    "pick": "read by eye on the take; drawn on the sheet",
+    "againstThePlatePx": {
+     "plate": [
+      714,
+      754,
+      678,
+      531
+     ],
+     "left": -140,
+     "top": -304,
+     "right": 398,
+     "bottom": 177,
+     "timesThePlatesWidth": 1.793510324
+    }
+   },
+   "fitsAllFour": false,
+   "windows": {
+    "computer": {
+     "layout": "src/ui/layouts/mount_won/giant_boar_computer.json",
+     "windowPx": [
+      1920,
+      1080
+     ],
+     "pxPerPt": 1,
+     "placePx": [
+      0.0,
+      0.0,
+      1920.0,
+      1080.0
+     ],
+     "roomPx": [
+      618.0,
+      253.5,
+      684.5,
+      536.5
+     ],
+     "mostDrawnUp": 1,
+     "coverScale": 0.8,
+     "fits": false,
+     "shown": {
+      "by": "reveal.py cut_for (no piece holds the figure whole in the room)",
+      "cutPx": [
+       0.0,
+       313.762561833,
+       2363.384535277,
+       1329.403801093
+      ],
+      "drawnPx": [
+       0.0,
+       0.0,
+       1920.0,
+       1080.0
+      ],
+      "scale": 0.812394247,
+      "figurePx": [
+       466.3142978,
+       110.678510998,
+       987.871404399,
+       822.142978003
+      ],
+      "timesTheRoomsFit": 1.532419344,
+      "shareOfFigureInRoom": 0.452163407
+     }
+    },
+    "ipad": {
+     "layout": "src/ui/layouts/mount_won/giant_boar_ipad.json",
+     "windowPx": [
+      2048,
+      1536
+     ],
+     "pxPerPt": 2,
+     "placePx": [
+      0.0,
+      0.0,
+      2048.0,
+      1536.0
+     ],
+     "roomPx": [
+      571.0,
+      388.0,
+      906.0,
+      710.0
+     ],
+     "mostDrawnUp": 1,
+     "coverScale": 0.857142857,
+     "fits": false,
+     "shown": {
+      "by": "reveal.py cut_for (no piece holds the figure whole in the room)",
+      "cutPx": [
+       102.474148802,
+       172.711223203,
+       2159.051702396,
+       1619.288776797
+      ],
+      "drawnPx": [
+       0.0,
+       0.0,
+       2048.0,
+       1536.0
+      ],
+      "scale": 0.948564593,
+      "figurePx": [
+       447.272727273,
+       263.026315789,
+       1153.454545455,
+       959.947368421
+      ],
+      "timesTheRoomsFit": 1.352038547,
+      "shareOfFigureInRoom": 0.580949844
+     }
+    },
+    "sideways_phone": {
+     "layout": "src/ui/layouts/mount_won/giant_boar_sideways_phone.json",
+     "windowPx": [
+      2556,
+      1179
+     ],
+     "pxPerPt": 3,
+     "placePx": [
+      0.0,
+      0.0,
+      2556.0,
+      1179.0
+     ],
+     "roomPx": [
+      177.0,
+      133.5,
+      1242.0,
+      973.5
+     ],
+     "mostDrawnUp": 1.248046875,
+     "coverScale": 1.065,
+     "fits": false,
+     "shown": {
+      "by": "reveal.py cut_for (no piece holds the figure whole in the room)",
+      "cutPx": [
+       629.119453925,
+       526.270477816,
+       1770.880546075,
+       816.849829352
+      ],
+      "drawnPx": [
+       0.0,
+       0.0,
+       2556.0,
+       1179.0
+      ],
+      "scale": 1.443349754,
+      "figurePx": [
+       -79.556650246,
+       -110.084975369,
+       1755.113300493,
+       1460.669950739
+      ],
+      "timesTheRoomsFit": 1.500431382,
+      "shareOfFigureInRoom": 0.47162878
+     }
+    },
+    "upright_phone": {
+     "layout": "src/ui/layouts/mount_won/giant_boar_upright_phone.json",
+     "windowPx": [
+      1179,
+      2556
+     ],
+     "pxPerPt": 3,
+     "placePx": [
+      150.0,
+      475.5,
+      879.0,
+      1515.0
+     ],
+     "roomPx": [
+      174.0,
+      1315.5,
+      831.0,
+      651.0
+     ],
+     "mostDrawnUp": 1.248046875,
+     "coverScale": 0.845424107,
+     "fits": false,
+     "shown": {
+      "by": "reveal.py cut_for (no piece holds the figure whole in the room)",
+      "cutPx": [
+       821.500643501,
+       0.0,
+       720.998712999,
+       1242.676962677
+      ],
+      "drawnPx": [
+       150.0,
+       475.5,
+       879.0,
+       1515.0
+      ],
+      "scale": 1.219142259,
+      "figurePx": [
+       -151.738493724,
+       1024.114016736,
+       1482.476987448,
+       1233.771966527
+      ],
+      "timesTheRoomsFit": 1.895195033,
+      "shareOfFigureInRoom": 0.295773427
+     }
+    }
+   }
+  }
+ },
+ "sheet": {
+  "file": "../proof/Dusk Knight - The reveal painting of Mount won for land 1, the second working take made over a plate beside the first in the four windows, a working sheet not approved - 2496x5846.jpg",
+  "bytes": 2663120,
+  "sha256": "237a303548ca71eb9bdbabc3569587082aa5bb80e5ac79d4d3db47ccf57f237a",
+  "quality": 88
+ }
+}

@@ -18,6 +18,16 @@ writes proof/Dusk Knight - Rider cape with and without the edge beside KN1-1, ow
 import glob, json, os, sys
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import proof as keys  # the approved figure's cut, the ground colour
@@ -68,7 +78,7 @@ def main():
         font = ImageFont.truetype(FONT, size)
     d.text((GAP, body + STRIP // 2), words, font=font, fill=(16, 18, 14, 255), anchor='lm')
     for old in glob.glob(os.path.join(PROOF, 'Dusk Knight - Rider cape with and without the edge*.png')):
-        os.remove(old)
+        _removes_nothing(old)
     name = f'Dusk Knight - Rider cape with and without the edge beside KN1-1, own ride of {replay} - {W}x{H}.png'
     out.convert('RGB').save(os.path.join(PROOF, name), optimize=True)
     print(name)

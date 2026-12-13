@@ -37,6 +37,16 @@ import glob, importlib.util, io, json, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _removes_nothing(path, *args, **kwargs):
+    """THIS SCRIPT REMOVES NO FILE AND NO FOLDER (the prober's word of Dec 12, 2026, 9:46 PM MT; the lead's knp10 (2) of
+    10:11 PM MT): where it removed one before, it now stops and names it. A COARSE STOP, set by one turning over all the
+    painter's scripts and not yet read for this script alone: it is turned finer when this script is next needed."""
+    import os as _os
+    if _os.path.lexists(path):
+        raise SystemExit(f'this script removes nothing: {path} lies there, in its way; it is moved by hand, on its owner\'s word, and never by this script')
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 
@@ -91,7 +101,7 @@ def main():
     f_t, f_h, f_b, f_s = (ImageFont.truetype(LS.BOLD, 30), ImageFont.truetype(LS.BOLD, 20), ImageFont.truetype(LS.FONT, 18), ImageFont.truetype(LS.FONT, 15))
     probe = ImageDraw.Draw(Image.new('RGB', (10, 10)))
     out = os.path.join(HERE, 'proof'); os.makedirs(out, exist_ok=True)
-    for old in glob.glob(os.path.join(out, NAME + '*')): os.remove(old)
+    for old in glob.glob(os.path.join(out, NAME + '*')): _removes_nothing(old)
     if any(k not in cut_keys for k in trial['pick']['cutLarger']): stop('the pick names a key the trial does not cut')
     record = dict(made_by='cure2-game-sheet.py', stillsBy='clip-stills.mjs', tree=tree, trial='cure2.json', cutLarger=sorted(cut_keys), paintersPick=trial['pick'], windows={}, sheets=[])
     worst_cells = []
