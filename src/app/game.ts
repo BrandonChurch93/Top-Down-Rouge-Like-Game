@@ -28,6 +28,7 @@ import { screens as REVIVE_SCREENS } from '../ui/binders/revive_prompt';
 import { STANDS, TURNED } from '../ui/binders/g2/turn';
 import { barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
 import { thinUnder } from '../ui/slots-thin';
+import { OVER_DEPTH, tellRiderOver } from '../ui/status-row-over';
 import { markerBodies, smallBarParts } from '../ui/small-bar-part';
 import type { BarKind } from '../ui/hud-top';
 import type { Composed, Depth, Scroll } from '../ui/compose';
@@ -446,6 +447,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // counter), straight on the painter's root. What moves of the painter's own is told it by `painter.move`.
   const chestPaint: ChestShowLayers = chestShowLayers();
   for (const name of Object.keys(chestPaint) as (keyof ChestShowLayers)[]) painter.guest(CHEST_SHOW_SEATS[name], chestPaint[name]);
+  if (scene.riderOver !== undefined) painter.guest(OVER_DEPTH, scene.riderOver); // O2148, O3808: the scene's second picture of the knight, seated over the marks of the boss's status row (src/ui/status-row-over.ts).
   /** The screen of the chest: the one screen the show is drawn on (src/ui/flow.ts). */
   const CHEST_SCREEN = 'chest';
   /** The calm frame of the show (src/app/chest-show/index.ts, its moment `calm`), and a light that is whole. */
@@ -1429,6 +1431,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // `tellFieldHalted`): told before each drawing, so no run begun anew keeps a word of the last.
     tellFieldHalted(scene as TakesFieldHalted, core.state(), core.ui());
     tellCovered(scene, laidNow, core.layout()); // O2577: the box of the run's clock, so that the scene draws what stands under it thin (src/app/world.ts `tellCovered`).
+    tellRiderOver(scene, laidNow, core.layout()); // O2148, O3808: the boxes of the boss's status row's marks, so that the scene draws the knight a second time over them (src/ui/status-row-over.ts `tellRiderOver`).
     // (After a lost card's return the world waits for the land's sheets to be loaded again: `world.returning`.)
     const shown = state !== null && !world.entering() && !world.returning();
     scene.root.visible = shown;

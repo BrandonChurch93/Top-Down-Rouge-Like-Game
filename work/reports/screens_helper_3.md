@@ -2,6 +2,66 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 13, 2026, 3:17 PM MT (clock read): O2148 AND O3808: THE KNIGHT IS DRAWN A SECOND TIME OVER THE MARKS OF THE BOSS'S STATUS ROW (the lead's sh3bs of 2:31 PM and sh3bt of 2:38 PM MT); THE FAILING TEST FIRST, THEN THE CURE
+
+Two commits over 863ff643f789db5edb44834ef8162300f98631ef (at origin as agent/screens-3-join-o2902): the first is the failing test, red by intent and so named in its subject; the second is the cure with this entry. The first rides in no round and no join by itself.
+
+- THE RULING (lead, sh3bs (2)): "the row keeps its place; where a mark lies on the knights picture the knight is drawn whole over it, by his own outline, and the rest of the mark is drawn as before. Not moved, not thinned, no box cut round him." And sh3bt (1): "the knights pictures a second time over the mark, and not the mark cut by his form." The plan: game-plan/SCREENS-run.md l.993, of the boss's bar, "Never covers the knight".
+- THE WAY, three parts. (a) The row's binder (`src/ui/status-row-bar.ts`, mine) lays ONE element more after the last mark of a row that shows a mark: it draws nothing and names a depth of the picture (`src/ui/status-row-over.ts`, new, mine). (b) The scene (`src/scenes/level/view.ts`) keeps a node of its own, in no layer of its root, that holds the knight's own parts of the last drawing a second time, laid as that drawing laid them (frame or shape, place, size, turn, tint, strength, blend, flat) and cut to the boxes it is told; hidden where the box about his pictures touches none of them. (c) The page (`src/app/game.ts`) seats that node at the row's depth and tells the scene the boxes of what the row draws before each drawing.
+- PATHS OUTSIDE MY FOLDERS, each by a YES BY PATH. `src/contracts/level-scene.ts` (lead, sh3bt (2a)): 21 lines in, none out: ONE optional door `setRiderOver` and ONE optional node `riderOver`, types only, straight after the door of what the page covers. `src/scenes/level/view.ts` (lead, sh3bt (2b), in the place of the resting scene builder; floor reader 2 reads the hunk): 162 lines in, none out. `src/app/game.ts` (apps builder, 2:39:44 PM MT): three ADDED lines and no other: l.31 the import, l.450 the node seated by `painter.guest`, l.1434 the boxes told straight after `tellCovered`. `src/app/world.ts` is not touched. No second file of the scene was needed and no file of the knight painter.
+- THE TEST, `tests/ui/status-row-over-knight.test.ts`: the `it.fails` is gone; ten clauses now. The three of the measure as before, and the old expected fail turned to: in each of the four windows there IS a place where he stands under a mark, for the row keeps its place. The row's half (the seat, its depth after everything the screen lays, the boxes told are the marks' own and what else the row draws inside its room, none for a row without a mark). The scene's half, ONE CLAUSE A WINDOW at that window's deepest stand under a mark, the scene's real view under Node: the node, his pictures a second time equal to the first by bounds, turn, tint, strength, flat and blend, the top at the depth measured, the cut holding every box's middle and no place outside the boxes, hidden where he stands clear, back when under again, taken back by null, hidden when never told. The page's half (the two lines of the page read, the telling before the drawing).
+- RED BEFORE THE CURE (looked for written at 3:13:44 PM MT, before the ride): 6 failed, 4 passed, exit 1, as looked for. The six, as the tool printed them (each line cut at 260 letters):
+  - `AssertionError: wide bar: the row's last element names a depth: expected undefined to be defined`
+  - `AssertionError: wide, dread, at the lock 9.18 L from the left wall and 0.36 L from the top wall: his picture stands 26.5 px under the row's foot and of the row's places from the left the place 1 lies over it: the scene's node of his second picture: expected un`
+  - `AssertionError: ipad, twin, at the lock 0.36 L from the left wall and 18 L from the top wall: his picture stands 35 px under the row's foot and of the row's places from the left the place 1 lies over it: the scene's node of his second picture: expected undefin`
+  - `AssertionError: phoneUpright, captioned, at the lock 0.36 L from the left wall and 0.36 L from the top wall: his picture stands 8.636821574643818 px under the row's foot and of the row's places from the left the place 2 lies over it: the scene's node of his se`
+  - `AssertionError: phoneSideways, twin, at the lock 9.18 L from the left wall and 0.36 L from the top wall: his picture stands 52.50000000000006 px under the row's foot and of the row's places from the left the place 1 lies over it: the scene's node of his second`
+  - `AssertionError: painter.guest(OVER_DEPTH, scene.riderOver): expected false to be true // Object.is equality`
+- GREEN WITH THE CURE (looked for written beforehand): 10 passed, exit 0.
+- THE SKIPS LIST (`tests/tools/skips.list.ts`, the tools builder's word: "Who cures O2148 takes the mark and the row out in that sha"): my row and my comment block are out (0 in, 8 out) in the first commit, which takes the mark out. `node tools/skips.mjs --check` exit 0 (185 places, 185 rows), `tests/tools/skips.test.ts` 17 passed.
+- PICK (SCREENS-run.md l.993; marked at `tellRiderOver` in src/ui/status-row-over.ts): EVERY BOX THE ROW DRAWS is told, a mark's pips and meter with the mark, and not the room of five: where no mark shows nothing is drawn a second time. To undo: hand the marks' own boxes alone.
+- PICK (same line, same place): TOLD AT EVERY PICTURE, as the clock's box is; the same word told again changes nothing in the scene (the view compares and returns).
+- NOT FOLLOWED by the second picture (named in the view's comment; to be named on the sheet): the picture before a cut under Reduce motion, which fades over the scene's picture and under this node; a stand-in knight laid by shapes alone (no box about his pictures), who is not drawn a second time.
+- STATED, not measured (no browser was run; the sheet is owed): that the cut by a mask draws right in the page's layer after the scene; that inside a mark's box his outline is not bolder at its soft edge; that a foe standing before him inside a mark's box lies under his second picture there (the cost the lead took, to be SHOWN ONCE on the sheet).
+- ONE RED ON THE WAY, cured in my own lines: `tests/sim/integration/level-scene-covered.test.ts` counts the lines of the contract that name the first door, and my comment named it (1 failed, 4 passed); the comment says "the door before this one" now, 5 passed. No expectation of another owner's test moved.
+- MEASURED, each file alone, niced, nothing beside, HEAD 863ff643 with the working tree named (Dec 13, MT, 24 h clock):
+  - `tests/tools/skips.test.ts`: 17 passed (17), exit 0 ended 15:14:50 (begun 15:14:46; log skipsT3)
+  - `tests/ui/status-row-over-knight.test.ts`: 6 failed | 4 passed (10), exit 1 ended 15:14:20 (begun 15:13:44; log red3)
+  - `tests/ui/status-row-over-knight.test.ts`: 10 passed (10), exit 0 ended 15:15:44 (begun 15:15:08; log grn1)
+  - tsc exit 0 on the tree of the failing test (3:14:25 to 3:14:40 PM) and on the tree of the cure (3:15:48 to 3:16:04 PM).
+  - With the cure in the tree, before the last wording of the test and of the contract's comment (no code of the cure moved after them but that comment):
+  - `tests/ui/status-row-bar.test.ts`: 24 passed (24), exit 0 ended 14:52:11 (begun 14:52:00; log nb1)
+  - `tests/ui/status-row-meter.test.ts`: 15 passed (15), exit 0 ended 14:52:27 (begun 14:52:15; log nb2)
+  - `tests/ui/status-row.test.ts`: 23 passed (23), exit 0 ended 14:52:39 (begun 14:52:27; log nb3)
+  - `tests/ui/binders/boss_bar.test.ts`: 7 passed (7), exit 0 ended 14:52:56 (begun 14:52:45; log nb4)
+  - `tests/ui/bar-kinds.test.ts`: 14 passed (14), exit 0 ended 14:53:26 (begun 14:52:56; log nb5)
+  - `tests/ui/bar-under-body.test.ts`: 39 passed (39), exit 0 ended 14:53:45 (begun 14:53:33; log nb6)
+  - `tests/ui/clear-in-strip.test.ts`: 6 passed (6), exit 0 ended 14:54:01 (begun 14:53:48; log nb7)
+  - `tests/ui/got-away.test.ts`: 6 passed (6), exit 0 ended 14:54:18 (begun 14:54:05; log nb8)
+  - `tests/ui/sample-level1.test.ts`: 2 passed (2), exit 0 ended 14:54:25 (begun 14:54:22; log nb9)
+  - `tests/ui/depths.test.ts`: 7 passed (7), exit 0 ended 14:54:41 (begun 14:54:29; log nb10)
+  - `tests/app/hud-slots.test.ts`: 10 passed (10), exit 0 ended 14:54:56 (begun 14:54:44; log nb11)
+  - `tests/app/clock-box-told-to-scene.test.ts`: 3 passed (3), exit 0 ended 14:55:01 (begun 14:54:59; log nb12)
+  - `tests/app/clock-box-handed.test.ts`: 14 passed (14), exit 0 ended 14:55:17 (begun 14:55:04; log nb13)
+  - `tests/scenes/level/marks-under-rider.test.ts`: 9 passed (9), exit 0 ended 15:02:23 (begun 14:55:20; log nb14)
+  - `tests/scenes/level/cover-box.test.ts`: 1 passed (1), exit 0 ended 15:02:33 (begun 15:02:27; log nb15)
+  - `tests/scenes/level/figure-under-banner.test.ts`: 6 passed (6), exit 0 ended 15:02:48 (begun 15:02:36; log nb16)
+  - `tests/scenes/level/standing-under-clock.test.ts`: 4 passed (4), exit 0 ended 15:02:57 (begun 15:02:52; log nb17)
+  - `tests/scenes/level/mark-edges-view.test.ts`: 1 passed (1), exit 0 ended 15:03:06 (begun 15:03:01; log nb18)
+  - `tests/scenes/level/cue-and-got-away.test.ts`: 1 passed (1), exit 0 ended 15:04:09 (begun 15:03:09; log nb19)
+  - `tests/scenes/level/wash.test.ts`: 11 passed (11), exit 0 ended 15:04:18 (begun 15:04:12; log nb20)
+  - `tests/sim/integration/level-scene-covered.test.ts`: 1 failed | 4 passed (5), exit 1 ended 15:04:24 (begun 15:04:22; log nb21)
+  - `tests/sim/integration/level-scene-covered.test.ts`: 5 passed (5), exit 0 ended 15:04:40 (begun 15:04:38; log nb22)
+  - `tests/app/display-doors.test.ts`: 7 passed (7), exit 0 ended 15:05:12 (begun 15:05:01; log nb23)
+  - `tests/app/mark-doors.test.ts`: 5 passed (5), exit 0 ended 15:05:28 (begun 15:05:15; log nb24)
+  - `tests/scenes/level/measure-no-memory.test.ts`: 1 passed (1), exit 0 ended 15:09:11 (begun 15:05:32; log nb25)
+  - `tests/app/field-halted.test.ts`: 5 passed (5), exit 0 ended 15:09:29 (begun 15:09:15; log nb26)
+  - `tests/ui/hud-over.test.ts`: 11 passed (11), exit 0 ended 15:09:49 (begun 15:09:38; log nb27)
+  - `tests/app/slots-under.test.ts`: 24 passed (24), exit 0 ended 15:10:04 (begun 15:09:52; log nb28)
+  - `tests/ui/bar-paths-once.test.ts`: 4 passed (4), exit 0 ended 15:10:10 (begun 15:10:07; log nb29)
+- NOT RUN: the whole list, the build, the page check, any stills or browser. MANIFEST.json and the stored rides: not moved (no file of src/data, no ride and no layout is in the two commits). The line's known reds are carried as before.
+- OWED BY ME: the sheet (sh3bs (5), sh3bt (1)), on floor reader 2's turn after K1's yes.
+
 ## Dec 13, 2026, 2:25 PM MT (clock read): THE KNIGHT UNDER THE ROW AT TEXT 125 AND 150 IS THE SAME AS AT TEXT 100 (MEASURED), HELD BY A FOURTH CLAUSE; THE FIND IS THE KEEPER'S ROW O3808
 
 HEAD before this: d95e738023191dac12e31eb3be25650c986de5f2 (at origin as agent/screens-3-join-o2902 since 2:18:15 PM MT). Three paths: `tests/ui/status-row-over-knight.test.ts` (14 lines in, 3 out), `tests/tools/skips.list.ts` (2 in, 1 out: my own row and my own comment block; the tools' builder's second YES BY PATH, 2:24:15 PM MT), this entry.

@@ -230,6 +230,27 @@ export interface LevelScene {
     standing?: readonly Readonly<{ x: number; y: number; w: number; h: number }>[] | null,
   ): void;
   /**
+   * THE KNIGHT A SECOND TIME, OVER THE PAGE'S MARKS (the keeper's row O2148 of work/OWED.md, and O3808 beside
+   * it; the plan, game-plan/SCREENS-run.md l.993, of the boss's bar: "Never covers the knight"; the lead's
+   * sh3bs of Dec 13, 2026, 2:31 PM MT: "where a mark lies on the knights picture the knight is drawn whole
+   * over it, by his own outline, and the rest of the mark is drawn as before", and his sh3bt of 2:38 PM MT,
+   * the yes to this door and this node: "the knights pictures a second time over the mark, and not the mark
+   * cut by his form").
+   * `setRiderOver`: the boxes of the marks the page draws over the field (the status row under a boss's bar),
+   * as the door before this one takes a box: in the canvas's device pixels, as `resize` has them, from the window's top
+   * left. null or an empty list takes them back. Told by the page (src/app/) at a frame and by no tick: it
+   * is of the window and not of the rules, nothing of src/sim reads it, and no number of the rules and no
+   * stored ride moves by it. It is the page's word and stands through `reset()`. The list is the page's
+   * own: the scene copies what it keeps.
+   * `riderOver`: the scene's own node, in the canvas's pixels as `root` is, which holds the knight's own
+   * pictures of the last `draw()` a second time, laid as that picture laid them and cut to the boxes told;
+   * it shows nothing where no box is told, where his pictures touch none of them, before a first picture
+   * and after a `reset()`. The page seats it over its marks; the scene never adds it to `root`. Both absent
+   * on a scene that draws no second picture; a scene that is never told draws as before.
+   */
+  setRiderOver?(boxes: readonly Readonly<{ x: number; y: number; w: number; h: number }>[] | null): void;
+  readonly riderOver?: Container;
+  /**
    * The ids (`Enemy.id` of the rules' state) of the bodies the scene itself cues at the edge in the pictures
    * of the last `tick()`: every body whose edge cue of the scene's own those pictures list (an elite coming
    * on; one soon going off where the scene lists its cue at the edge), and no other; none before a first

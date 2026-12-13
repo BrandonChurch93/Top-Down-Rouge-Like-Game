@@ -10,6 +10,7 @@ import { barKindOf, bossBarFile, stripBottomPx } from './hud-top';
 import type { BarFight } from './hud-top';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { chipPx, layRow, PIP_KIND, pipForm, rowElements, ROW_KINDS, shapesOf } from './status-row';
+import { overSeat } from './status-row-over';
 import type { Stacks } from './status-row';
 import { layoutWindow, pinnedRect, referenceSize, referenceWindow } from './window-rule';
 import type { Family, Pin, WindowLayout } from './window-rule';
@@ -91,5 +92,9 @@ export function bindStatusRow(elements: LayoutElement[], file: Pick<LayoutFile, 
   const left = pinnedRect(lay, { x, y, width, height }, pin).x;
   const foot = stripBottomPx(bossBarFile(lay, Math.round(file.text_scale * PER_CENT), barKindOf(fight)), lay, ['row', 'boss']);
   const { shown, stacks } = barStatuses(state, reader);
-  elements.push(...rowElements(layRow(left, foot, chipPx(lay), shown, stacks, shapesOf(), pipForm(lay.family)), lay, pin));
+  const row = layRow(left, foot, chipPx(lay), shown, stacks, shapesOf(), pipForm(lay.family));
+  elements.push(...rowElements(row, lay, pin));
+  // THE KNIGHT OVER A MARK (rows O2148 and O3808; src/ui/status-row-over.ts): after the last mark of a row that
+  // shows one, the depth the page seats the scene's second picture of the knight at. It draws nothing.
+  if (row.marks.length > 0) elements.push(overSeat(row, lay, pin));
 }
