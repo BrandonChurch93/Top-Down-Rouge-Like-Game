@@ -1,0 +1,5716 @@
+{
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "head": {
+  "commit": "12cae2bb5cfc99b2a330b33d8c7ba7d2c2cd08b6",
+  "trackedOrNewFilesChangedUnderSrc": 0,
+  "made": "Dec 12, 2026, 12:43 AM MT",
+  "how": "git rev-parse HEAD and git status --porcelain -- src, read after the stills, no file of src touched between"
+ },
+ "window": "wide",
+ "seenOf255": 9,
+ "allowPx": 1.5,
+ "shortPx": 2.5,
+ "stepPx": 2.0,
+ "missiles": {
+  "javelin": {
+   "by": "enemy_la5_rime_javelineer",
+   "frame": "fx-javelin/javelin",
+   "frameL": [
+    0.500515,
+    0.092173
+   ],
+   "theFiguresBroadestPartOfThePiecesBreadth": 0.96,
+   "diskRadiusL": 0.11,
+   "stepL": 0.1282051282051282,
+   "fileOfThePagesPackPx": [
+    49,
+    9
+   ],
+   "steps": [
+    {
+     "step": 0,
+     "pxBeforeNotAfter": 15377,
+     "pxAfterNotNone": 26051,
+     "pxBeforeNotNone": 30978,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        321.44,
+        183.11
+       ],
+       "pointPx": 30.56,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        743.84,
+        183.11
+       ],
+       "pointPx": 32.49,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.41,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1166.24,
+        183.11
+       ],
+       "pointPx": 32.07,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1588.64,
+        183.11
+       ],
+       "pointPx": 31.43,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.0,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        420.71
+       ],
+       "pointPx": 26.29,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.06,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        743.84,
+        420.71
+       ],
+       "pointPx": 30.67,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.03,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1166.24,
+        420.71
+       ],
+       "pointPx": 32.69,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1588.64,
+        420.71
+       ],
+       "pointPx": 31.17,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.03,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        321.44,
+        658.31
+       ],
+       "pointPx": 31.44,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.19,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        743.84,
+        658.31
+       ],
+       "pointPx": 31.36,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.31,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1166.24,
+        658.31
+       ],
+       "pointPx": 32.71,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1588.64,
+        658.31
+       ],
+       "pointPx": 31.6,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        895.91
+       ],
+       "pointPx": 31.91,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.06,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        743.84,
+        895.91
+       ],
+       "pointPx": 31.37,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.45,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1166.24,
+        895.91
+       ],
+       "pointPx": 32.09,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1588.64,
+        895.91
+       ],
+       "pointPx": 30.76,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "pxBeforeNotAfter": 15287,
+     "pxAfterNotNone": 26056,
+     "pxBeforeNotNone": 30990,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        335.11,
+        183.11
+       ],
+       "pointPx": 30.89,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        756.47,
+        188.35
+       ],
+       "pointPx": 31.81,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1175.91,
+        192.78
+       ],
+       "pointPx": 32.54,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1593.87,
+        195.75
+       ],
+       "pointPx": 30.75,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.03,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        434.39
+       ],
+       "pointPx": 26.61,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.06,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        738.61,
+        433.35
+       ],
+       "pointPx": 31.91,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.41,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1156.57,
+        430.38
+       ],
+       "pointPx": 31.75,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1576,
+        425.95
+       ],
+       "pointPx": 31.41,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        307.76,
+        658.31
+       ],
+       "pointPx": 31.76,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.19,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        731.2,
+        653.08
+       ],
+       "pointPx": 31.61,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1156.57,
+        648.64
+       ],
+       "pointPx": 31.76,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1583.41,
+        645.68
+       ],
+       "pointPx": 31.25,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.31,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        882.24
+       ],
+       "pointPx": 32.24,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.06,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        749.07,
+        883.28
+       ],
+       "pointPx": 30.7,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1175.91,
+        886.24
+       ],
+       "pointPx": 32.55,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1601.27,
+        890.68
+       ],
+       "pointPx": 32.01,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "pxBeforeNotAfter": 15357,
+     "pxAfterNotNone": 26081,
+     "pxBeforeNotNone": 31035,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        348.79,
+        183.11
+       ],
+       "pointPx": 31.21,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        769.11,
+        193.58
+       ],
+       "pointPx": 31.45,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1185.58,
+        202.45
+       ],
+       "pointPx": 31.59,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1599.11,
+        208.38
+       ],
+       "pointPx": 31.0,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.41,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.03,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        448.06
+       ],
+       "pointPx": 26.94,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.06,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        733.37,
+        445.98
+       ],
+       "pointPx": 31.55,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.31,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1146.9,
+        440.05
+       ],
+       "pointPx": 32.21,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1563.37,
+        431.18
+       ],
+       "pointPx": 30.74,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        294.09,
+        658.31
+       ],
+       "pointPx": 32.09,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.19,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        718.57,
+        647.85
+       ],
+       "pointPx": 30.94,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.03,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1146.9,
+        638.97
+       ],
+       "pointPx": 32.23,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1578.17,
+        633.05
+       ],
+       "pointPx": 31.5,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        868.56
+       ],
+       "pointPx": 32.56,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.06,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        754.31,
+        870.65
+       ],
+       "pointPx": 31.94,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.34,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.03,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1185.58,
+        876.57
+       ],
+       "pointPx": 31.61,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1613.91,
+        885.45
+       ],
+       "pointPx": 31.65,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.41,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "pxBeforeNotAfter": 15394,
+     "pxAfterNotNone": 26061,
+     "pxBeforeNotNone": 31036,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        362.46,
+        183.11
+       ],
+       "pointPx": 30.54,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        781.74,
+        198.81
+       ],
+       "pointPx": 31.7,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1195.25,
+        212.12
+       ],
+       "pointPx": 32.06,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1604.34,
+        221.02
+       ],
+       "pointPx": 31.31,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.41,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.0,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        461.74
+       ],
+       "pointPx": 26.26,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.06,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        728.14,
+        458.62
+       ],
+       "pointPx": 30.87,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1137.23,
+        449.72
+       ],
+       "pointPx": 32.68,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1550.74,
+        436.41
+       ],
+       "pointPx": 32.3,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        280.41,
+        658.31
+       ],
+       "pointPx": 31.41,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.19,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        705.94,
+        642.61
+       ],
+       "pointPx": 32.49,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1137.23,
+        629.3
+       ],
+       "pointPx": 32.69,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1572.94,
+        620.41
+       ],
+       "pointPx": 30.82,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        854.89
+       ],
+       "pointPx": 31.89,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.06,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        759.54,
+        858.01
+       ],
+       "pointPx": 31.58,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1195.25,
+        866.9
+       ],
+       "pointPx": 32.07,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1626.54,
+        880.21
+       ],
+       "pointPx": 30.97,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.04,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "pxBeforeNotAfter": 15309,
+     "pxAfterNotNone": 26060,
+     "pxBeforeNotNone": 31019,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        376.14,
+        183.11
+       ],
+       "pointPx": 30.86,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        794.38,
+        204.05
+       ],
+       "pointPx": 31.02,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1204.92,
+        221.79
+       ],
+       "pointPx": 32.52,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1609.57,
+        233.65
+       ],
+       "pointPx": 31.56,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.41,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.03,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        475.42
+       ],
+       "pointPx": 26.58,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.06,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        722.91,
+        471.25
+       ],
+       "pointPx": 30.81,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1127.56,
+        459.39
+       ],
+       "pointPx": 31.73,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1538.1,
+        441.65
+       ],
+       "pointPx": 31.62,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.41,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        266.74,
+        658.31
+       ],
+       "pointPx": 31.74,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.19,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        693.3,
+        637.38
+       ],
+       "pointPx": 31.81,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1127.56,
+        619.63
+       ],
+       "pointPx": 31.75,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1567.71,
+        607.78
+       ],
+       "pointPx": 32.07,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        841.21
+       ],
+       "pointPx": 32.21,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.06,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        764.77,
+        845.38
+       ],
+       "pointPx": 31.83,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.41,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1204.92,
+        857.23
+       ],
+       "pointPx": 32.54,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1639.18,
+        874.98
+       ],
+       "pointPx": 31.22,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "pxBeforeNotAfter": 15379,
+     "pxAfterNotNone": 26066,
+     "pxBeforeNotNone": 30999,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        389.81,
+        183.11
+       ],
+       "pointPx": 31.19,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        807.01,
+        209.28
+       ],
+       "pointPx": 32.26,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.03,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1214.59,
+        231.46
+       ],
+       "pointPx": 31.58,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1614.8,
+        246.29
+       ],
+       "pointPx": 31.2,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        489.09
+       ],
+       "pointPx": 26.91,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.06,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        717.67,
+        483.89
+       ],
+       "pointPx": 31.43,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.04,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1117.89,
+        469.06
+       ],
+       "pointPx": 32.2,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1525.47,
+        446.88
+       ],
+       "pointPx": 30.95,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.41,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        253.06,
+        658.31
+       ],
+       "pointPx": 32.06,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.19,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        680.67,
+        632.15
+       ],
+       "pointPx": 31.14,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.34,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1117.89,
+        609.96
+       ],
+       "pointPx": 32.21,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1562.47,
+        595.14
+       ],
+       "pointPx": 31.7,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        827.54
+       ],
+       "pointPx": 32.54,
+       "pointWantedPx": 32.67,
+       "breadthPx": 21.0,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.06,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        770,
+        832.74
+       ],
+       "pointPx": 31.15,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.41,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": 0.03,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1214.59,
+        847.56
+       ],
+       "pointPx": 31.59,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1651.81,
+        869.75
+       ],
+       "pointPx": 30.55,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.38,
+       "breadthWantedPx": 21.44,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": false
+      }
+     ]
+    }
+   ],
+   "pxPerL": 106.66666666666667,
+   "linesPx": 6,
+   "laidPx": [
+    53.3,
+    9.8
+   ],
+   "stepPx": 13.68,
+   "worstOffTheWanted": {
+    "pointPx": 2.13,
+    "breadthPx": 1.01,
+    "middlePx": 0.19,
+    "stepPx": 1.56
+   },
+   "flightsWhosePointIsMeasured": 13
+  },
+  "cinder": {
+   "by": "enemy_la6_cinder_acolyte",
+   "frame": "fx-cinder/cinder",
+   "frameL": [
+    0.500559,
+    0.143177
+   ],
+   "theFiguresBroadestPartOfThePiecesBreadth": 0.97,
+   "diskRadiusL": 0.11,
+   "stepL": 0.1282051282051282,
+   "fileOfThePagesPackPx": [
+    49,
+    14
+   ],
+   "steps": [
+    {
+     "step": 0,
+     "pxBeforeNotAfter": 21968,
+     "pxAfterNotNone": 28859,
+     "pxBeforeNotNone": 30978,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        321.44,
+        183.11
+       ],
+       "pointPx": 32.56,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        743.84,
+        183.11
+       ],
+       "pointPx": 32.64,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1166.24,
+        183.11
+       ],
+       "pointPx": 32.78,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1588.64,
+        183.11
+       ],
+       "pointPx": 32.73,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        420.71
+       ],
+       "pointPx": 28.29,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.06,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        743.84,
+        420.71
+       ],
+       "pointPx": 32.74,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.07,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1166.24,
+        420.71
+       ],
+       "pointPx": 32.69,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1588.64,
+        420.71
+       ],
+       "pointPx": 32.86,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        321.44,
+        658.31
+       ],
+       "pointPx": 32.44,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.19,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        743.84,
+        658.31
+       ],
+       "pointPx": 32.67,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.38,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.07,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1166.24,
+        658.31
+       ],
+       "pointPx": 32.71,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.3,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1588.64,
+        658.31
+       ],
+       "pointPx": 32.69,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.07,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        895.91
+       ],
+       "pointPx": 32.91,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.06,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        743.84,
+        895.91
+       ],
+       "pointPx": 32.9,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.38,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1166.24,
+        895.91
+       ],
+       "pointPx": 32.79,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1588.64,
+        895.91
+       ],
+       "pointPx": 32.84,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.04,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "pxBeforeNotAfter": 21931,
+     "pxAfterNotNone": 28879,
+     "pxBeforeNotNone": 30990,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        335.11,
+        183.11
+       ],
+       "pointPx": 32.89,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        756.47,
+        188.35
+       ],
+       "pointPx": 32.89,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1175.91,
+        192.78
+       ],
+       "pointPx": 32.54,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.26,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1593.87,
+        195.75
+       ],
+       "pointPx": 32.82,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.38,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.13,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        434.39
+       ],
+       "pointPx": 28.61,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.06,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        738.61,
+        433.35
+       ],
+       "pointPx": 32.99,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1156.57,
+        430.38
+       ],
+       "pointPx": 33.16,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.32,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1576,
+        425.95
+       ],
+       "pointPx": 32.94,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        307.76,
+        658.31
+       ],
+       "pointPx": 32.76,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.19,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        731.2,
+        653.08
+       ],
+       "pointPx": 32.75,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.38,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.1,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1156.57,
+        648.64
+       ],
+       "pointPx": 32.47,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.3,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1583.41,
+        645.68
+       ],
+       "pointPx": 32.94,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        882.24
+       ],
+       "pointPx": 32.24,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.06,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        749.07,
+        883.28
+       ],
+       "pointPx": 32.77,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.38,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.07,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1175.91,
+        886.24
+       ],
+       "pointPx": 32.55,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.25,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1601.27,
+        890.68
+       ],
+       "pointPx": 33.09,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "pxBeforeNotAfter": 21926,
+     "pxAfterNotNone": 28890,
+     "pxBeforeNotNone": 31035,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        348.79,
+        183.11
+       ],
+       "pointPx": 32.21,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        769.11,
+        193.58
+       ],
+       "pointPx": 32.76,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.07,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1185.58,
+        202.45
+       ],
+       "pointPx": 33.01,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.26,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1599.11,
+        208.38
+       ],
+       "pointPx": 33.07,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        448.06
+       ],
+       "pointPx": 27.94,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.06,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        733.37,
+        445.98
+       ],
+       "pointPx": 32.86,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.38,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.06,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1146.9,
+        440.05
+       ],
+       "pointPx": 32.92,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1563.37,
+        431.18
+       ],
+       "pointPx": 32.81,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.07,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        294.09,
+        658.31
+       ],
+       "pointPx": 33.09,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.19,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        718.57,
+        647.85
+       ],
+       "pointPx": 33.01,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1146.9,
+        638.97
+       ],
+       "pointPx": 32.93,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1578.17,
+        633.05
+       ],
+       "pointPx": 32.81,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.03,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        868.56
+       ],
+       "pointPx": 32.56,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.06,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        754.31,
+        870.65
+       ],
+       "pointPx": 33.02,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.03,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1185.58,
+        876.57
+       ],
+       "pointPx": 33.02,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.25,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1613.91,
+        885.45
+       ],
+       "pointPx": 32.79,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.03,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "pxBeforeNotAfter": 21958,
+     "pxAfterNotNone": 28875,
+     "pxBeforeNotNone": 31036,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        362.46,
+        183.11
+       ],
+       "pointPx": 32.54,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        781.74,
+        198.81
+       ],
+       "pointPx": 32.85,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.32,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1195.25,
+        212.12
+       ],
+       "pointPx": 32.77,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.26,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1604.34,
+        221.02
+       ],
+       "pointPx": 32.77,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.07,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        461.74
+       ],
+       "pointPx": 28.26,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.06,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        728.14,
+        458.62
+       ],
+       "pointPx": 32.94,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.38,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1137.23,
+        449.72
+       ],
+       "pointPx": 32.68,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1550.74,
+        436.41
+       ],
+       "pointPx": 33.06,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        280.41,
+        658.31
+       ],
+       "pointPx": 32.41,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.19,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        705.94,
+        642.61
+       ],
+       "pointPx": 32.87,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1137.23,
+        629.3
+       ],
+       "pointPx": 32.69,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.3,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1572.94,
+        620.41
+       ],
+       "pointPx": 32.89,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.03,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        854.89
+       ],
+       "pointPx": 32.89,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.06,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        759.54,
+        858.01
+       ],
+       "pointPx": 32.88,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.07,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1195.25,
+        866.9
+       ],
+       "pointPx": 32.78,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.25,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1626.54,
+        880.21
+       ],
+       "pointPx": 33.04,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.05,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "pxBeforeNotAfter": 21920,
+     "pxAfterNotNone": 28859,
+     "pxBeforeNotNone": 31019,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        376.14,
+        183.11
+       ],
+       "pointPx": 32.86,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        794.38,
+        204.05
+       ],
+       "pointPx": 33.09,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.1,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1204.92,
+        221.79
+       ],
+       "pointPx": 32.52,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.26,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1609.57,
+        233.65
+       ],
+       "pointPx": 33.03,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.38,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        475.42
+       ],
+       "pointPx": 28.58,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.06,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        722.91,
+        471.25
+       ],
+       "pointPx": 32.81,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1127.56,
+        459.39
+       ],
+       "pointPx": 33.15,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1538.1,
+        441.65
+       ],
+       "pointPx": 32.76,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.38,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        266.74,
+        658.31
+       ],
+       "pointPx": 32.74,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.19,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        693.3,
+        637.38
+       ],
+       "pointPx": 32.96,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.38,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1127.56,
+        619.63
+       ],
+       "pointPx": 32.45,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.3,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1567.71,
+        607.78
+       ],
+       "pointPx": 32.76,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        841.21
+       ],
+       "pointPx": 32.21,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.06,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        764.77,
+        845.38
+       ],
+       "pointPx": 32.98,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.32,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1204.92,
+        857.23
+       ],
+       "pointPx": 32.54,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.25,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1639.18,
+        874.98
+       ],
+       "pointPx": 32.91,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "pxBeforeNotAfter": 21936,
+     "pxAfterNotNone": 28873,
+     "pxBeforeNotNone": 30999,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        389.81,
+        183.11
+       ],
+       "pointPx": 32.19,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        807.01,
+        209.28
+       ],
+       "pointPx": 32.8,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.07,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1214.59,
+        231.46
+       ],
+       "pointPx": 32.99,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.26,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1614.8,
+        246.29
+       ],
+       "pointPx": 32.89,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.38,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        489.09
+       ],
+       "pointPx": 27.91,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.06,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        717.67,
+        483.89
+       ],
+       "pointPx": 32.9,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.03,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1117.89,
+        469.06
+       ],
+       "pointPx": 32.91,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1525.47,
+        446.88
+       ],
+       "pointPx": 33.02,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.38,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        253.06,
+        658.31
+       ],
+       "pointPx": 33.06,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.19,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        680.67,
+        632.15
+       ],
+       "pointPx": 32.83,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.38,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1117.89,
+        609.96
+       ],
+       "pointPx": 32.92,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1562.47,
+        595.14
+       ],
+       "pointPx": 32.85,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.54,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.03,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        827.54
+       ],
+       "pointPx": 32.54,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.06,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        770,
+        832.74
+       ],
+       "pointPx": 32.84,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1214.59,
+        847.56
+       ],
+       "pointPx": 33.01,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": 0.25,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1651.81,
+        869.75
+       ],
+       "pointPx": 33.0,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.16,
+       "breadthWantedPx": 26.81,
+       "middleOffThePlacePx": -0.07,
+       "pointOverItsShadow": false
+      }
+     ]
+    }
+   ],
+   "pxPerL": 106.66666666666667,
+   "linesPx": 6,
+   "laidPx": [
+    53.3,
+    15.3
+   ],
+   "stepPx": 13.68,
+   "worstOffTheWanted": {
+    "pointPx": 0.49,
+    "breadthPx": 0.81,
+    "middlePx": 0.32,
+    "stepPx": 0.68
+   },
+   "flightsWhosePointIsMeasured": 13
+  },
+  "wispbolt": {
+   "by": "enemy_la7_will_o_wisp",
+   "frame": "fx-wispbolt/wispbolt",
+   "frameL": [
+    0.50058,
+    0.137261
+   ],
+   "theFiguresBroadestPartOfThePiecesBreadth": 0.96,
+   "diskRadiusL": 0.11,
+   "stepL": 0.1282051282051282,
+   "fileOfThePagesPackPx": [
+    49,
+    14
+   ],
+   "steps": [
+    {
+     "step": 0,
+     "pxBeforeNotAfter": 19669,
+     "pxAfterNotNone": 30402,
+     "pxBeforeNotNone": 30978,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        321.44,
+        183.11
+       ],
+       "pointPx": 31.56,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        743.84,
+        183.11
+       ],
+       "pointPx": 32.49,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1166.24,
+        183.11
+       ],
+       "pointPx": 32.07,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1588.64,
+        183.11
+       ],
+       "pointPx": 31.43,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.0,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        420.71
+       ],
+       "pointPx": 26.29,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.44,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        743.84,
+        420.71
+       ],
+       "pointPx": 30.67,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1166.24,
+        420.71
+       ],
+       "pointPx": 32.69,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1588.64,
+        420.71
+       ],
+       "pointPx": 31.17,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        321.44,
+        658.31
+       ],
+       "pointPx": 32.44,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.31,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        743.84,
+        658.31
+       ],
+       "pointPx": 31.36,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1166.24,
+        658.31
+       ],
+       "pointPx": 32.71,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1588.64,
+        658.31
+       ],
+       "pointPx": 31.6,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        895.91
+       ],
+       "pointPx": 32.91,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.44,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        743.84,
+        895.91
+       ],
+       "pointPx": 31.37,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1166.24,
+        895.91
+       ],
+       "pointPx": 32.09,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1588.64,
+        895.91
+       ],
+       "pointPx": 30.76,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "pxBeforeNotAfter": 19655,
+     "pxAfterNotNone": 30407,
+     "pxBeforeNotNone": 30990,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        335.11,
+        183.11
+       ],
+       "pointPx": 30.89,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        756.47,
+        188.35
+       ],
+       "pointPx": 31.81,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1175.91,
+        192.78
+       ],
+       "pointPx": 32.54,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1593.87,
+        195.75
+       ],
+       "pointPx": 31.35,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.07,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        434.39
+       ],
+       "pointPx": 26.61,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.44,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        738.61,
+        433.35
+       ],
+       "pointPx": 31.91,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.0,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1156.57,
+        430.38
+       ],
+       "pointPx": 31.75,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1576,
+        425.95
+       ],
+       "pointPx": 31.41,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        307.76,
+        658.31
+       ],
+       "pointPx": 31.76,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.31,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        731.2,
+        653.08
+       ],
+       "pointPx": 31.61,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.97,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1156.57,
+        648.64
+       ],
+       "pointPx": 31.76,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1583.41,
+        645.68
+       ],
+       "pointPx": 32.18,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.93,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        882.24
+       ],
+       "pointPx": 32.24,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.44,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        749.07,
+        883.28
+       ],
+       "pointPx": 30.7,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1175.91,
+        886.24
+       ],
+       "pointPx": 32.55,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1601.27,
+        890.68
+       ],
+       "pointPx": 32.01,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "pxBeforeNotAfter": 19694,
+     "pxAfterNotNone": 30454,
+     "pxBeforeNotNone": 31035,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        348.79,
+        183.11
+       ],
+       "pointPx": 31.21,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        769.11,
+        193.58
+       ],
+       "pointPx": 31.45,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.04,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1185.58,
+        202.45
+       ],
+       "pointPx": 31.59,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1599.11,
+        208.38
+       ],
+       "pointPx": 31.0,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        448.06
+       ],
+       "pointPx": 26.94,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.44,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        733.37,
+        445.98
+       ],
+       "pointPx": 31.55,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.96,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1146.9,
+        440.05
+       ],
+       "pointPx": 32.21,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1563.37,
+        431.18
+       ],
+       "pointPx": 31.73,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        294.09,
+        658.31
+       ],
+       "pointPx": 32.09,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.31,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        718.57,
+        647.85
+       ],
+       "pointPx": 31.92,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.04,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1146.9,
+        638.97
+       ],
+       "pointPx": 32.23,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1578.17,
+        633.05
+       ],
+       "pointPx": 31.5,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        868.56
+       ],
+       "pointPx": 32.56,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.44,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        754.31,
+        870.65
+       ],
+       "pointPx": 31.94,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.07,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1185.58,
+        876.57
+       ],
+       "pointPx": 31.61,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1613.91,
+        885.45
+       ],
+       "pointPx": 31.65,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "pxBeforeNotAfter": 19638,
+     "pxAfterNotNone": 30431,
+     "pxBeforeNotNone": 31036,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        362.46,
+        183.11
+       ],
+       "pointPx": 31.54,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        781.74,
+        198.81
+       ],
+       "pointPx": 31.7,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1195.25,
+        212.12
+       ],
+       "pointPx": 32.06,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1604.34,
+        221.02
+       ],
+       "pointPx": 31.31,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        461.74
+       ],
+       "pointPx": 26.26,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.44,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        728.14,
+        458.62
+       ],
+       "pointPx": 30.87,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1137.23,
+        449.72
+       ],
+       "pointPx": 32.68,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1550.74,
+        436.41
+       ],
+       "pointPx": 32.3,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.04,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        280.41,
+        658.31
+       ],
+       "pointPx": 32.41,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.31,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        705.94,
+        642.61
+       ],
+       "pointPx": 32.49,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1137.23,
+        629.3
+       ],
+       "pointPx": 32.69,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1572.94,
+        620.41
+       ],
+       "pointPx": 30.82,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.03,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        854.89
+       ],
+       "pointPx": 32.89,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.44,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        759.54,
+        858.01
+       ],
+       "pointPx": 31.58,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1195.25,
+        866.9
+       ],
+       "pointPx": 32.07,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1626.54,
+        880.21
+       ],
+       "pointPx": 31.9,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "pxBeforeNotAfter": 19652,
+     "pxAfterNotNone": 30420,
+     "pxBeforeNotNone": 31019,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        376.14,
+        183.11
+       ],
+       "pointPx": 30.86,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        794.38,
+        204.05
+       ],
+       "pointPx": 31.02,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.93,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1204.92,
+        221.79
+       ],
+       "pointPx": 32.52,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1609.57,
+        233.65
+       ],
+       "pointPx": 31.56,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.96,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        475.42
+       ],
+       "pointPx": 26.58,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.44,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        722.91,
+        471.25
+       ],
+       "pointPx": 30.81,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1127.56,
+        459.39
+       ],
+       "pointPx": 31.73,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1538.1,
+        441.65
+       ],
+       "pointPx": 31.62,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.05,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        266.74,
+        658.31
+       ],
+       "pointPx": 31.74,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.31,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        693.3,
+        637.38
+       ],
+       "pointPx": 31.81,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.07,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1127.56,
+        619.63
+       ],
+       "pointPx": 31.75,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1567.71,
+        607.78
+       ],
+       "pointPx": 32.07,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        841.21
+       ],
+       "pointPx": 32.21,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.44,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        764.77,
+        845.38
+       ],
+       "pointPx": 31.83,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1204.92,
+        857.23
+       ],
+       "pointPx": 32.54,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1639.18,
+        874.98
+       ],
+       "pointPx": 31.22,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.07,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "pxBeforeNotAfter": 19719,
+     "pxAfterNotNone": 30417,
+     "pxBeforeNotNone": 30999,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        389.81,
+        183.11
+       ],
+       "pointPx": 31.19,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        807.01,
+        209.28
+       ],
+       "pointPx": 32.26,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1214.59,
+        231.46
+       ],
+       "pointPx": 31.58,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1614.8,
+        246.29
+       ],
+       "pointPx": 31.2,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        489.09
+       ],
+       "pointPx": 26.91,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.44,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        717.67,
+        483.89
+       ],
+       "pointPx": 31.43,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1117.89,
+        469.06
+       ],
+       "pointPx": 32.2,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1525.47,
+        446.88
+       ],
+       "pointPx": 30.95,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        253.06,
+        658.31
+       ],
+       "pointPx": 32.06,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.31,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        680.67,
+        632.15
+       ],
+       "pointPx": 31.14,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1117.89,
+        609.96
+       ],
+       "pointPx": 32.21,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1562.47,
+        595.14
+       ],
+       "pointPx": 31.7,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        827.54
+       ],
+       "pointPx": 32.54,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.44,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        770,
+        832.74
+       ],
+       "pointPx": 31.15,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.0,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": 0.03,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1214.59,
+        847.56
+       ],
+       "pointPx": 31.59,
+       "pointWantedPx": 32.67,
+       "breadthPx": 26.46,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1651.81,
+        869.75
+       ],
+       "pointPx": 31.54,
+       "pointWantedPx": 32.67,
+       "breadthPx": 27.03,
+       "breadthWantedPx": 26.06,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": false
+      }
+     ]
+    }
+   ],
+   "pxPerL": 106.66666666666667,
+   "linesPx": 6,
+   "laidPx": [
+    53.3,
+    14.6
+   ],
+   "stepPx": 13.68,
+   "worstOffTheWanted": {
+    "pointPx": 1.97,
+    "breadthPx": 1.01,
+    "middlePx": 0.44,
+    "stepPx": 1.24
+   },
+   "flightsWhosePointIsMeasured": 13
+  },
+  "chime": {
+   "by": "enemy_la8_choir_cantor",
+   "frame": "fx-chime/chime",
+   "frameL": [
+    0.50053,
+    0.097296
+   ],
+   "theFiguresBroadestPartOfThePiecesBreadth": 0.96,
+   "diskRadiusL": 0.11,
+   "stepL": 0.1282051282051282,
+   "fileOfThePagesPackPx": [
+    49,
+    10
+   ],
+   "steps": [
+    {
+     "step": 0,
+     "pxBeforeNotAfter": 19659,
+     "pxAfterNotNone": 23044,
+     "pxBeforeNotNone": 30978,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        321.44,
+        183.11
+       ],
+       "pointPx": 32.56,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        743.84,
+        183.11
+       ],
+       "pointPx": 32.64,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.95,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1166.24,
+        183.11
+       ],
+       "pointPx": 32.78,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1588.64,
+        183.11
+       ],
+       "pointPx": 32.57,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        420.71
+       ],
+       "pointPx": 26.29,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.44,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        743.84,
+        420.71
+       ],
+       "pointPx": 32.74,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1166.24,
+        420.71
+       ],
+       "pointPx": 32.69,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1588.64,
+        420.71
+       ],
+       "pointPx": 32.86,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        321.44,
+        658.31
+       ],
+       "pointPx": 32.44,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.31,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        743.84,
+        658.31
+       ],
+       "pointPx": 32.51,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.86,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1166.24,
+        658.31
+       ],
+       "pointPx": 32.71,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1588.64,
+        658.31
+       ],
+       "pointPx": 32.69,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        895.91
+       ],
+       "pointPx": 32.91,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.44,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        743.84,
+        895.91
+       ],
+       "pointPx": 32.52,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.95,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1166.24,
+        895.91
+       ],
+       "pointPx": 32.79,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1588.64,
+        895.91
+       ],
+       "pointPx": 32.84,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 1,
+     "pxBeforeNotAfter": 19563,
+     "pxAfterNotNone": 23069,
+     "pxBeforeNotNone": 30990,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        335.11,
+        183.11
+       ],
+       "pointPx": 32.89,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        756.47,
+        188.35
+       ],
+       "pointPx": 32.89,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.95,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1175.91,
+        192.78
+       ],
+       "pointPx": 32.54,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1593.87,
+        195.75
+       ],
+       "pointPx": 32.82,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.86,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        434.39
+       ],
+       "pointPx": 26.61,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.44,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        738.61,
+        433.35
+       ],
+       "pointPx": 32.99,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1156.57,
+        430.38
+       ],
+       "pointPx": 33.16,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1576,
+        425.95
+       ],
+       "pointPx": 32.56,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.86,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        307.76,
+        658.31
+       ],
+       "pointPx": 32.76,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.31,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        731.2,
+        653.08
+       ],
+       "pointPx": 32.75,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1156.57,
+        648.64
+       ],
+       "pointPx": 32.47,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1583.41,
+        645.68
+       ],
+       "pointPx": 32.4,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.86,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        882.24
+       ],
+       "pointPx": 32.24,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.44,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        749.07,
+        883.28
+       ],
+       "pointPx": 32.77,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.86,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.03,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1175.91,
+        886.24
+       ],
+       "pointPx": 32.55,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1601.27,
+        890.68
+       ],
+       "pointPx": 32.55,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.86,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 2,
+     "pxBeforeNotAfter": 19713,
+     "pxAfterNotNone": 23066,
+     "pxBeforeNotNone": 31035,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        348.79,
+        183.11
+       ],
+       "pointPx": 32.21,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        769.11,
+        193.58
+       ],
+       "pointPx": 32.6,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.03,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1185.58,
+        202.45
+       ],
+       "pointPx": 33.01,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1599.11,
+        208.38
+       ],
+       "pointPx": 33.07,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.04,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        448.06
+       ],
+       "pointPx": 26.94,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.44,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        733.37,
+        445.98
+       ],
+       "pointPx": 32.7,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.86,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.0,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1146.9,
+        440.05
+       ],
+       "pointPx": 32.21,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1563.37,
+        431.18
+       ],
+       "pointPx": 32.81,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        294.09,
+        658.31
+       ],
+       "pointPx": 32.09,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.31,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        718.57,
+        647.85
+       ],
+       "pointPx": 33.01,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1146.9,
+        638.97
+       ],
+       "pointPx": 32.23,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1578.17,
+        633.05
+       ],
+       "pointPx": 32.65,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        868.56
+       ],
+       "pointPx": 32.56,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.44,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        754.31,
+        870.65
+       ],
+       "pointPx": 33.02,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1185.58,
+        876.57
+       ],
+       "pointPx": 33.02,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1613.91,
+        885.45
+       ],
+       "pointPx": 32.79,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.95,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.0,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 3,
+     "pxBeforeNotAfter": 19608,
+     "pxAfterNotNone": 23066,
+     "pxBeforeNotNone": 31036,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        362.46,
+        183.11
+       ],
+       "pointPx": 32.54,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        781.74,
+        198.81
+       ],
+       "pointPx": 32.85,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.79,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1195.25,
+        212.12
+       ],
+       "pointPx": 32.77,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1604.34,
+        221.02
+       ],
+       "pointPx": 32.77,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.0,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        461.74
+       ],
+       "pointPx": 26.26,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.44,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        728.14,
+        458.62
+       ],
+       "pointPx": 32.94,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.95,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1137.23,
+        449.72
+       ],
+       "pointPx": 32.68,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1550.74,
+        436.41
+       ],
+       "pointPx": 32.52,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        280.41,
+        658.31
+       ],
+       "pointPx": 32.41,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.31,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        705.94,
+        642.61
+       ],
+       "pointPx": 32.72,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.86,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1137.23,
+        629.3
+       ],
+       "pointPx": 32.69,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1572.94,
+        620.41
+       ],
+       "pointPx": 32.89,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.83,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        854.89
+       ],
+       "pointPx": 32.89,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.44,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        759.54,
+        858.01
+       ],
+       "pointPx": 32.72,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1195.25,
+        866.9
+       ],
+       "pointPx": 32.78,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1626.54,
+        880.21
+       ],
+       "pointPx": 33.04,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.0,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 4,
+     "pxBeforeNotAfter": 19551,
+     "pxAfterNotNone": 23079,
+     "pxBeforeNotNone": 31019,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        376.14,
+        183.11
+       ],
+       "pointPx": 32.86,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        794.38,
+        204.05
+       ],
+       "pointPx": 33.09,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.86,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1204.92,
+        221.79
+       ],
+       "pointPx": 32.52,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1609.57,
+        233.65
+       ],
+       "pointPx": 32.64,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.86,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        475.42
+       ],
+       "pointPx": 26.58,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.44,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        722.91,
+        471.25
+       ],
+       "pointPx": 32.66,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.95,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1127.56,
+        459.39
+       ],
+       "pointPx": 33.15,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1538.1,
+        441.65
+       ],
+       "pointPx": 32.76,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        266.74,
+        658.31
+       ],
+       "pointPx": 32.74,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.31,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        693.3,
+        637.38
+       ],
+       "pointPx": 32.96,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.86,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.03,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1127.56,
+        619.63
+       ],
+       "pointPx": 32.45,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1567.71,
+        607.78
+       ],
+       "pointPx": 32.61,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.95,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.03,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        841.21
+       ],
+       "pointPx": 32.21,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.44,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        764.77,
+        845.38
+       ],
+       "pointPx": 32.98,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1204.92,
+        857.23
+       ],
+       "pointPx": 32.54,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1639.18,
+        874.98
+       ],
+       "pointPx": 32.36,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      }
+     ]
+    },
+    {
+     "step": 5,
+     "pxBeforeNotAfter": 19661,
+     "pxAfterNotNone": 23032,
+     "pxBeforeNotNone": 30999,
+     "flights": [
+      {
+       "flight": 0,
+       "wayDeg": 0.0,
+       "placePx": [
+        389.81,
+        183.11
+       ],
+       "pointPx": 32.19,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 1,
+       "wayDeg": 22.5,
+       "placePx": [
+        807.01,
+        209.28
+       ],
+       "pointPx": 32.42,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 2,
+       "wayDeg": 45.0,
+       "placePx": [
+        1214.59,
+        231.46
+       ],
+       "pointPx": 32.99,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.09,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 3,
+       "wayDeg": 67.5,
+       "placePx": [
+        1614.8,
+        246.29
+       ],
+       "pointPx": 32.35,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.01,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 4,
+       "wayDeg": 90.0,
+       "placePx": [
+        321.44,
+        489.09
+       ],
+       "pointPx": 26.91,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.44,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 5,
+       "wayDeg": 112.5,
+       "placePx": [
+        717.67,
+        483.89
+       ],
+       "pointPx": 32.51,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": true
+      },
+      {
+       "flight": 6,
+       "wayDeg": 135.0,
+       "placePx": [
+        1117.89,
+        469.06
+       ],
+       "pointPx": 32.2,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 7,
+       "wayDeg": 157.5,
+       "placePx": [
+        1525.47,
+        446.88
+       ],
+       "pointPx": 33.02,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.86,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.02,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 8,
+       "wayDeg": 180.0,
+       "placePx": [
+        253.06,
+        658.31
+       ],
+       "pointPx": 33.06,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.31,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 9,
+       "wayDeg": -157.5,
+       "placePx": [
+        680.67,
+        632.15
+       ],
+       "pointPx": 32.83,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.92,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.04,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 10,
+       "wayDeg": -135.0,
+       "placePx": [
+        1117.89,
+        609.96
+       ],
+       "pointPx": 32.21,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.05,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 11,
+       "wayDeg": -112.5,
+       "placePx": [
+        1562.47,
+        595.14
+       ],
+       "pointPx": 32.85,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.95,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.0,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 12,
+       "wayDeg": -90.0,
+       "placePx": [
+        321.44,
+        827.54
+       ],
+       "pointPx": 32.54,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.0,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.44,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 13,
+       "wayDeg": -67.5,
+       "placePx": [
+        770,
+        832.74
+       ],
+       "pointPx": 32.3,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.86,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.01,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 14,
+       "wayDeg": -45.0,
+       "placePx": [
+        1214.59,
+        847.56
+       ],
+       "pointPx": 33.01,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.21,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": -0.11,
+       "pointOverItsShadow": false
+      },
+      {
+       "flight": 15,
+       "wayDeg": -22.5,
+       "placePx": [
+        1651.81,
+        869.75
+       ],
+       "pointPx": 32.62,
+       "pointWantedPx": 32.67,
+       "breadthPx": 22.79,
+       "breadthWantedPx": 21.96,
+       "middleOffThePlacePx": 0.0,
+       "pointOverItsShadow": false
+      }
+     ]
+    }
+   ],
+   "pxPerL": 106.66666666666667,
+   "linesPx": 6,
+   "laidPx": [
+    53.3,
+    10.4
+   ],
+   "stepPx": 13.68,
+   "worstOffTheWanted": {
+    "pointPx": 0.58,
+    "breadthPx": 0.99,
+    "middlePx": 0.44,
+    "stepPx": 0.95
+   },
+   "flightsWhosePointIsMeasured": 13
+  }
+ },
+ "sheet": "Dusk Knight - Working - The javelin, the cinder, the lantern bolt and the Cantors bolt in flight, every tick of 6, before and after, stand-ins of the dev page, 12cae2bb - main c8fa7029 - 3480x4454.png",
+ "bytes": 2308477,
+ "said": [
+  "THE RIME JAVELINEER'S JAVELIN: MEASURED on the stills, sixteen ways at 6 ticks: the point at most 2.13 px, the breadth 1.01 px off the wanted; the middle 0.19 px off the place the scene lists (0 wanted); a step of 13.68 px a tick read to within 1.56 px. Laid 53.3x9.8 px; its frame in the page's pack is 49x9 px: LARGER THAN ITS FILE in this window, as the quarrel and the knife are (the pack's px a L is the sheets builder's).",
+  "THE CINDER ACOLYTE'S CINDER: MEASURED on the stills, sixteen ways at 6 ticks: the point at most 0.49 px, the breadth 0.81 px off the wanted; the middle 0.32 px off the place the scene lists (0 wanted); a step of 13.68 px a tick read to within 0.68 px. Laid 53.3x15.3 px; its frame in the page's pack is 49x14 px: LARGER THAN ITS FILE in this window, as the quarrel and the knife are (the pack's px a L is the sheets builder's).",
+  "THE WILL-O'-WISP'S LANTERN BOLT: MEASURED on the stills, sixteen ways at 6 ticks: the point at most 1.97 px, the breadth 1.01 px off the wanted; the middle 0.44 px off the place the scene lists (0 wanted); a step of 13.68 px a tick read to within 1.24 px. Laid 53.3x14.6 px; its frame in the page's pack is 49x14 px: LARGER THAN ITS FILE in this window, as the quarrel and the knife are (the pack's px a L is the sheets builder's).",
+  "THE CHOIR CANTOR'S BOLT: MEASURED on the stills, sixteen ways at 6 ticks: the point at most 0.58 px, the breadth 0.99 px off the wanted; the middle 0.44 px off the place the scene lists (0 wanted); a step of 13.68 px a tick read to within 0.95 px. Laid 53.3x10.4 px; its frame in the page's pack is 49x10 px: LARGER THAN ITS FILE in this window, as the quarrel and the knife are (the pack's px a L is the sheets builder's)."
+ ]
+}

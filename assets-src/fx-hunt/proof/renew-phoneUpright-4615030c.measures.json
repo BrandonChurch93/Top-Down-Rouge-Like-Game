@@ -1,0 +1,1058 @@
+{
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "page": "4615030c81a558c1ab2e4013627f28e779fba1c0",
+ "made": "Dec 11, 2026, 7:51 PM MT",
+ "cap": 0.35,
+ "picks": {
+  "RIMS": 2.0,
+  "REACH": 2.0,
+  "LEAST": 200,
+  "SAME": 0.3,
+  "BEFORE": 6,
+  "AFTER": 6,
+  "CUT": 240,
+  "TIMES": 2,
+  "ZONE": 1.3,
+  "BAND": 0.1,
+  "SEEN": 12,
+  "EDGE": 1.5
+ },
+ "ride": {
+  "marksOfTheRide": 105,
+  "laidAgainAtOnce": 40,
+  "ofThemWithTheOldInItsFadeAndInView": 1
+ },
+ "moments": [
+  {
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 5822,
+   "step": 5962,
+   "laidAgainOnTick": 5828,
+   "which": "old",
+   "shape": {
+    "id": 930,
+    "x": -0.0647565235071675,
+    "y": -3.038147013943062,
+    "r": 0.5,
+    "from": 5601,
+    "until": 5840
+   },
+   "drawnRadiusL": 0.6,
+   "fadeTicks": 30,
+   "statedShareOfTheCap": 0.6333,
+   "view": {
+    "x": 2.421659338202189,
+    "y": 2.161291174418589,
+    "w": 9.568323539871086,
+    "h": 20.743541109338842
+   },
+   "knight": {
+    "x": 2.3389079481464123,
+    "y": 1.5221765950578103
+   },
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "under": 0,
+   "oneStepOnTheScreenL": [
+    -0.03659851793127193,
+    0.02002342965044912
+   ]
+  },
+  {
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 5823,
+   "step": 5963,
+   "laidAgainOnTick": 5828,
+   "which": "old",
+   "shape": {
+    "id": 930,
+    "x": -0.039503400903983674,
+    "y": -2.991171230360103,
+    "r": 0.5,
+    "from": 5601,
+    "until": 5840
+   },
+   "drawnRadiusL": 0.6,
+   "fadeTicks": 30,
+   "statedShareOfTheCap": 0.6,
+   "view": {
+    "x": 2.4831374403809745,
+    "y": 2.188307040803382,
+    "w": 9.568481070442331,
+    "h": 20.743882625997113
+   },
+   "knight": {
+    "x": 2.400493631139275,
+    "y": 1.547703993960696
+   },
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "under": 0,
+   "oneStepOnTheScreenL": [
+    -0.03622497957560175,
+    0.019959917198166366
+   ]
+  },
+  {
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 5824,
+   "step": 5964,
+   "laidAgainOnTick": 5828,
+   "which": "old",
+   "shape": {
+    "id": 930,
+    "x": -0.013870629315842438,
+    "y": -2.9444015236563548,
+    "r": 0.5,
+    "from": 5601,
+    "until": 5840
+   },
+   "drawnRadiusL": 0.6,
+   "fadeTicks": 30,
+   "statedShareOfTheCap": 0.5667,
+   "view": {
+    "x": 2.5446260084709795,
+    "y": 2.215193860984974,
+    "w": 9.568638625105992,
+    "h": 20.74422419488627
+   },
+   "knight": {
+    "x": 2.4620793141321378,
+    "y": 1.5732313928635817
+   },
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "under": 0,
+   "oneStepOnTheScreenL": [
+    -0.03585579650186379,
+    0.019882886522156085
+   ]
+  },
+  {
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 5825,
+   "step": 5965,
+   "laidAgainOnTick": 5828,
+   "which": "old",
+   "shape": {
+    "id": 930,
+    "x": 0.012136440052781364,
+    "y": -2.8978389121821255,
+    "r": 0.5,
+    "from": 5601,
+    "until": 5840
+   },
+   "drawnRadiusL": 0.6,
+   "fadeTicks": 30,
+   "statedShareOfTheCap": 0.5333,
+   "view": {
+    "x": 2.6061241259144716,
+    "y": 2.241962938422298,
+    "w": 9.568796203857753,
+    "h": 20.744565815996957
+   },
+   "knight": {
+    "x": 2.5236649971250005,
+    "y": 1.5987587917664674
+   },
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "under": 0,
+   "oneStepOnTheScreenL": [
+    -0.03549104807486829,
+    0.019793534036905314
+   ]
+  },
+  {
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 5826,
+   "step": 5966,
+   "laidAgainOnTick": 5828,
+   "which": "old",
+   "shape": {
+    "id": 930,
+    "x": 0.03851246823103463,
+    "y": -2.8514843052699272,
+    "r": 0.5,
+    "from": 5601,
+    "until": 5840
+   },
+   "drawnRadiusL": 0.6,
+   "fadeTicks": 30,
+   "statedShareOfTheCap": 0.5,
+   "view": {
+    "x": 2.667630956435682,
+    "y": 2.268624586495639,
+    "w": 9.568953806693289,
+    "h": 20.7449074893198
+   },
+   "knight": {
+    "x": 2.585250680117863,
+    "y": 1.624286190669353
+   },
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "under": 0,
+   "oneStepOnTheScreenL": [
+    -0.03513080234295726,
+    0.019692958838857244
+   ]
+  },
+  {
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 5827,
+   "step": 5967,
+   "laidAgainOnTick": 5828,
+   "which": "old",
+   "shape": {
+    "id": 930,
+    "x": 0.06525213194364889,
+    "y": -2.8053385055804565,
+    "r": 0.5,
+    "from": 5601,
+    "until": 5840
+   },
+   "drawnRadiusL": 0.6,
+   "fadeTicks": 30,
+   "statedShareOfTheCap": 0.4667,
+   "view": {
+    "x": 2.7291457370088485,
+    "y": 2.295188215228379,
+    "w": 9.569111433608283,
+    "h": 20.74524921484544
+   },
+   "knight": {
+    "x": 2.646836363110726,
+    "y": 1.6498135895722388
+   },
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "under": 0,
+   "oneStepOnTheScreenL": [
+    -0.03477511686055214,
+    0.01958217095673076
+   ]
+  },
+  {
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 5828,
+   "step": 5968,
+   "laidAgainOnTick": 5828,
+   "which": "new",
+   "shape": {
+    "id": 971,
+    "x": 0.09235012692465373,
+    "y": -2.759402211515155,
+    "r": 0.5,
+    "from": 5828,
+    "until": 6067
+   },
+   "drawnRadiusL": 0.6,
+   "fadeTicks": 30,
+   "statedShareOfTheCap": 1.0,
+   "view": {
+    "x": 2.790667771442189,
+    "y": 2.3216624104127197,
+    "w": 9.569269084598416,
+    "h": 20.745590992564505
+   },
+   "knight": {
+    "x": 2.7084220461035886,
+    "y": 1.6753409884751245
+   },
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "under": 0,
+   "oneStepOnTheScreenL": [
+    -0.03442403945233541,
+    0.019462098880961065
+   ]
+  },
+  {
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 5829,
+   "step": 5969,
+   "laidAgainOnTick": 5828,
+   "which": "new",
+   "shape": {
+    "id": 971,
+    "x": 0.11980117108256153,
+    "y": -2.7136760196872207,
+    "r": 0.5,
+    "from": 5828,
+    "until": 6067
+   },
+   "drawnRadiusL": 0.6,
+   "fadeTicks": 30,
+   "statedShareOfTheCap": 1.0,
+   "view": {
+    "x": 2.852196424523864,
+    "y": 2.348055005804721,
+    "w": 9.569426759659365,
+    "h": 20.74593282246763
+   },
+   "knight": {
+    "x": 2.7700077290964513,
+    "y": 1.7008683873780102
+   },
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "under": 0,
+   "oneStepOnTheScreenL": [
+    -0.0340776089237672,
+    0.019333596435932687
+   ]
+  },
+  {
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 5830,
+   "step": 5970,
+   "laidAgainOnTick": 5828,
+   "which": "new",
+   "shape": {
+    "id": 971,
+    "x": 0.14739375343952824,
+    "y": -2.668035096785526,
+    "r": 0.5,
+    "from": 5828,
+    "until": 6067
+   },
+   "drawnRadiusL": 0.6,
+   "fadeTicks": 30,
+   "statedShareOfTheCap": 1.0,
+   "view": {
+    "x": 2.8976092912329685,
+    "y": 2.3984947343673726,
+    "w": 9.569584458786814,
+    "h": 20.746274704545456
+   },
+   "knight": {
+    "x": 2.8171481811755545,
+    "y": 1.7480088394571134
+   },
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "under": 0,
+   "oneStepOnTheScreenL": [
+    -0.017820284352138005,
+    -0.004798805660956695
+   ]
+  },
+  {
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 5831,
+   "step": 5971,
+   "laidAgainOnTick": 5828,
+   "which": "new",
+   "shape": {
+    "id": 971,
+    "x": 0.17512555277583697,
+    "y": -2.6224786290776896,
+    "r": 0.5,
+    "from": 5828,
+    "until": 6067
+   },
+   "drawnRadiusL": 0.6,
+   "fadeTicks": 30,
+   "statedShareOfTheCap": 1.0,
+   "view": {
+    "x": 2.943174277545077,
+    "y": 2.4486471743675544,
+    "w": 9.569742181976437,
+    "h": 20.746616638788613
+   },
+   "knight": {
+    "x": 2.8642886332546578,
+    "y": 1.7951492915362166
+   },
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "under": 0,
+   "oneStepOnTheScreenL": [
+    -0.01783318697579986,
+    -0.004595972292345429
+   ]
+  },
+  {
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 5832,
+   "step": 5972,
+   "laidAgainOnTick": 5828,
+   "which": "new",
+   "shape": {
+    "id": 971,
+    "x": 0.20299428977897957,
+    "y": -2.577005802661311,
+    "r": 0.5,
+    "from": 5828,
+    "until": 6067
+   },
+   "drawnRadiusL": 0.6,
+   "fadeTicks": 30,
+   "statedShareOfTheCap": 1.0,
+   "view": {
+    "x": 2.9888780593097177,
+    "y": 2.4985374898890877,
+    "w": 9.56989992922392,
+    "h": 20.746958625187737
+   },
+   "knight": {
+    "x": 2.911429085333761,
+    "y": 1.8422897436153198
+   },
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "under": 0,
+   "oneStepOnTheScreenL": [
+    -0.017835044761498026,
+    -0.004417489105154715
+   ]
+  },
+  {
+   "weapon": "the_wild_hunt",
+   "level": "LA1.2",
+   "window": "phoneUpright",
+   "seed": 20261202,
+   "scan": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.scan.json",
+   "replay": "out/work/cap/rides/hunt-la1-2-phoneUpright-seed-20261202-none-kept-until-14000.json",
+   "tick": 5833,
+   "step": 5973,
+   "laidAgainOnTick": 5828,
+   "which": "new",
+   "shape": {
+    "id": 971,
+    "x": 0.23099772631926327,
+    "y": -2.531615803912922,
+    "r": 0.5,
+    "from": 5828,
+    "until": 6067
+   },
+   "drawnRadiusL": 0.6,
+   "fadeTicks": 30,
+   "statedShareOfTheCap": 1.0,
+   "view": {
+    "x": 3.034708479448926,
+    "y": 2.5481886408744012,
+    "w": 9.570057700524941,
+    "h": 20.747300663733462
+   },
+   "knight": {
+    "x": 2.958569537412864,
+    "y": 1.889430195694423
+   },
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "under": 0,
+   "oneStepOnTheScreenL": [
+    -0.01782698359892465,
+    -0.00426115223692447
+   ]
+  }
+ ],
+ "cells": [
+  {
+   "tick": 5822,
+   "which": "old",
+   "markId": 930,
+   "statedShareOfTheCap": 0.6333,
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "statedPlacePx": [
+    283.1,
+    637.3
+   ],
+   "ringRadiusStatedPx": 73.9,
+   "pxPerL": 123.21907752043727,
+   "pxThatDifferOnTheWholeBand": 2217,
+   "pxThatDifferInTheRimsBesideTheBand": 0,
+   "pxThatDiffer": 2217,
+   "pxChangedMoreThanSEEN": 2053,
+   "greatestChangeOf255": 51,
+   "middleChangeOf255": 31.0,
+   "meanChangeOf255": 33.2,
+   "ringRadiusMeanPx": 73.3,
+   "middleFittedFromTheStatedPlacePx": [
+    4.5,
+    -2.5
+   ],
+   "arcsRead": [
+    "right",
+    "below",
+    "left",
+    "above"
+   ],
+   "oneStepOfTheFoeOnTheScreenPx": [
+    -4.5,
+    2.5
+   ],
+   "middleFittedFromThePlaceOfTheStepBeforePx": [
+    -0.0,
+    -0.0
+   ],
+   "pxOverTheCapTimes255": 0,
+   "pxThatDifferInTheZoneOffTheRing": 0,
+   "sha256": {
+    "with": "b7bb2196833aa79f637dbbb9010c5cc7f648458e3e8db4574073bf0324df2371",
+    "without": "13cc83797e5c4bedf02088e6a78a030e11982e2aea95868c2ffb07a79bf818f3"
+   }
+  },
+  {
+   "tick": 5823,
+   "which": "old",
+   "markId": 930,
+   "statedShareOfTheCap": 0.6,
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "statedPlacePx": [
+    278.7,
+    639.8
+   ],
+   "ringRadiusStatedPx": 73.9,
+   "pxPerL": 123.21704890465936,
+   "pxThatDifferOnTheWholeBand": 2383,
+   "pxThatDifferInTheRimsBesideTheBand": 462,
+   "pxThatDiffer": 1950,
+   "pxChangedMoreThanSEEN": 1798,
+   "greatestChangeOf255": 48,
+   "middleChangeOf255": 29.0,
+   "meanChangeOf255": 31.1,
+   "ringRadiusMeanPx": 73.2,
+   "middleFittedFromTheStatedPlacePx": [
+    4.4,
+    -2.5
+   ],
+   "arcsRead": [
+    "right",
+    "below",
+    "left",
+    "above"
+   ],
+   "oneStepOfTheFoeOnTheScreenPx": [
+    -4.5,
+    2.5
+   ],
+   "middleFittedFromThePlaceOfTheStepBeforePx": [
+    -0.1,
+    -0.1
+   ],
+   "pxOverTheCapTimes255": 0,
+   "pxThatDifferInTheZoneOffTheRing": 365,
+   "sha256": {
+    "with": "536b4661662425d71227ec8421491a2976083929cce29ac1ac6c932ef67111ec",
+    "without": "bafb65b561994daf5574169b8ac5b279c2dc4ff4de55d7b16f523f82aa7879d8"
+   }
+  },
+  {
+   "tick": 5824,
+   "which": "old",
+   "markId": 930,
+   "statedShareOfTheCap": 0.5667,
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "statedPlacePx": [
+    274.3,
+    642.3
+   ],
+   "ringRadiusStatedPx": 73.9,
+   "pxPerL": 123.21502004543936,
+   "pxThatDifferOnTheWholeBand": 3229,
+   "pxThatDifferInTheRimsBesideTheBand": 1031,
+   "pxThatDiffer": 1602,
+   "pxChangedMoreThanSEEN": 1448,
+   "greatestChangeOf255": 46,
+   "middleChangeOf255": 27.0,
+   "meanChangeOf255": 29.0,
+   "ringRadiusMeanPx": 72.8,
+   "middleFittedFromTheStatedPlacePx": [
+    4.5,
+    -2.4
+   ],
+   "arcsRead": [
+    "right",
+    "below",
+    "left",
+    "above"
+   ],
+   "oneStepOfTheFoeOnTheScreenPx": [
+    -4.4,
+    2.4
+   ],
+   "middleFittedFromThePlaceOfTheStepBeforePx": [
+    0.1,
+    0.0
+   ],
+   "pxOverTheCapTimes255": 0,
+   "pxThatDifferInTheZoneOffTheRing": 895,
+   "sha256": {
+    "with": "ca263a057e87f7fe511d8e5b04ce378a69104918afc79e592e60d36b8749eeb3",
+    "without": "8966a04d6985c5cc1e27756baa9da4c5987e4374bedcb6e5a93438833ca2b719"
+   }
+  },
+  {
+   "tick": 5825,
+   "which": "old",
+   "markId": 930,
+   "statedShareOfTheCap": 0.5333,
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "statedPlacePx": [
+    269.9,
+    644.7
+   ],
+   "ringRadiusStatedPx": 73.9,
+   "pxPerL": 123.21299094286019,
+   "pxThatDifferOnTheWholeBand": 3752,
+   "pxThatDifferInTheRimsBesideTheBand": 1909,
+   "pxThatDiffer": 1163,
+   "pxChangedMoreThanSEEN": 1010,
+   "greatestChangeOf255": 43,
+   "middleChangeOf255": 26.0,
+   "meanChangeOf255": 26.5,
+   "ringRadiusMeanPx": 72.1,
+   "middleFittedFromTheStatedPlacePx": [
+    4.4,
+    -2.6
+   ],
+   "arcsRead": [
+    "right",
+    "below",
+    "left",
+    "above"
+   ],
+   "oneStepOfTheFoeOnTheScreenPx": [
+    -4.4,
+    2.4
+   ],
+   "middleFittedFromThePlaceOfTheStepBeforePx": [
+    -0.0,
+    -0.2
+   ],
+   "pxOverTheCapTimes255": 0,
+   "pxThatDifferInTheZoneOffTheRing": 2715,
+   "sha256": {
+    "with": "4335d9d25835cdda19733d46a60afc0d7ca867997e8015c60061b38eb1b57b44",
+    "without": "95b0332b937b2642ccb000fa965e892439be6b9266f90328435199ffd34db86d"
+   }
+  },
+  {
+   "tick": 5826,
+   "which": "old",
+   "markId": 930,
+   "statedShareOfTheCap": 0.5,
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "statedPlacePx": [
+    265.6,
+    647.1
+   ],
+   "ringRadiusStatedPx": 73.9,
+   "pxPerL": 123.21096159700484,
+   "pxThatDifferOnTheWholeBand": 4213,
+   "pxThatDifferInTheRimsBesideTheBand": 2090,
+   "pxThatDiffer": 900,
+   "pxChangedMoreThanSEEN": 752,
+   "greatestChangeOf255": 41,
+   "middleChangeOf255": 23.0,
+   "meanChangeOf255": 23.6,
+   "ringRadiusMeanPx": 70.7,
+   "middleFittedFromTheStatedPlacePx": [
+    4.3,
+    -2.6
+   ],
+   "arcsRead": [
+    "right",
+    "left",
+    "above"
+   ],
+   "oneStepOfTheFoeOnTheScreenPx": [
+    -4.3,
+    2.4
+   ],
+   "middleFittedFromThePlaceOfTheStepBeforePx": [
+    -0.0,
+    -0.2
+   ],
+   "pxOverTheCapTimes255": 0,
+   "pxThatDifferInTheZoneOffTheRing": 4524,
+   "sha256": {
+    "with": "a7a11067f0f8501c364643fac40f525ac3ef8f61c096aee49b6f1c08e42991bd",
+    "without": "e24a2173f6b04a93e0e2563c7d82b2d63909c770ad68271a56751f8bd3183c1e"
+   }
+  },
+  {
+   "tick": 5827,
+   "which": "old",
+   "markId": 930,
+   "statedShareOfTheCap": 0.4667,
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "statedPlacePx": [
+    261.3,
+    649.6
+   ],
+   "ringRadiusStatedPx": 73.9,
+   "pxPerL": 123.20893200795628,
+   "pxThatDifferOnTheWholeBand": 3157,
+   "pxThatDifferInTheRimsBesideTheBand": 2119,
+   "pxThatDiffer": 556,
+   "pxChangedMoreThanSEEN": 450,
+   "greatestChangeOf255": 35,
+   "middleChangeOf255": 20.0,
+   "meanChangeOf255": 20.4,
+   "ringRadiusMeanPx": 69.6,
+   "middleFittedFromTheStatedPlacePx": [
+    3.8,
+    -3.5
+   ],
+   "arcsRead": [
+    "left"
+   ],
+   "oneStepOfTheFoeOnTheScreenPx": [
+    -4.3,
+    2.4
+   ],
+   "middleFittedFromThePlaceOfTheStepBeforePx": [
+    -0.5,
+    -1.1
+   ],
+   "pxOverTheCapTimes255": 0,
+   "pxThatDifferInTheZoneOffTheRing": 7080,
+   "sha256": {
+    "with": "4b2a6643fdb926cf76840331dc7c758be687766189f4064fac00b99b24b2160a",
+    "without": "5c9d01413dcf136714d4210bc21315b39e2e9696fae348ea08202868282983ee"
+   }
+  },
+  {
+   "tick": 5828,
+   "which": "new",
+   "markId": 971,
+   "statedShareOfTheCap": 1.0,
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "statedPlacePx": [
+    257.0,
+    652.0
+   ],
+   "ringRadiusStatedPx": 73.9,
+   "pxPerL": 123.20690217579747,
+   "pxThatDifferOnTheWholeBand": 2109,
+   "pxThatDifferInTheRimsBesideTheBand": 432,
+   "pxThatDiffer": 1197,
+   "pxChangedMoreThanSEEN": 1164,
+   "greatestChangeOf255": 78,
+   "middleChangeOf255": 45.0,
+   "meanChangeOf255": 50.5,
+   "ringRadiusMeanPx": 76.1,
+   "middleFittedFromTheStatedPlacePx": [
+    7.7,
+    3.2
+   ],
+   "arcsRead": [
+    "right",
+    "below",
+    "left",
+    "above"
+   ],
+   "oneStepOfTheFoeOnTheScreenPx": [
+    -4.2,
+    2.4
+   ],
+   "middleFittedFromThePlaceOfTheStepBeforePx": [
+    3.4,
+    5.6
+   ],
+   "pxOverTheCapTimes255": 0,
+   "pxThatDifferInTheZoneOffTheRing": 5007,
+   "sha256": {
+    "with": "34c2d48f11168545e9da25d9dea23f8bab5b13980758461a7addc9274faf5c84",
+    "without": "0ee2f694ff378df1dc18892a5782883c8076c8663b63e9e65b4fd3553543dc28"
+   }
+  },
+  {
+   "tick": 5829,
+   "which": "new",
+   "markId": 971,
+   "statedShareOfTheCap": 1.0,
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "statedPlacePx": [
+    252.9,
+    654.4
+   ],
+   "ringRadiusStatedPx": 73.9,
+   "pxPerL": 123.20487210061138,
+   "pxThatDifferOnTheWholeBand": 2424,
+   "pxThatDifferInTheRimsBesideTheBand": 808,
+   "pxThatDiffer": 1920,
+   "pxChangedMoreThanSEEN": 1877,
+   "greatestChangeOf255": 80,
+   "middleChangeOf255": 48.0,
+   "meanChangeOf255": 52.9,
+   "ringRadiusMeanPx": 73.5,
+   "middleFittedFromTheStatedPlacePx": [
+    4.3,
+    -2.4
+   ],
+   "arcsRead": [
+    "right",
+    "below",
+    "left"
+   ],
+   "oneStepOfTheFoeOnTheScreenPx": [
+    -4.2,
+    2.4
+   ],
+   "middleFittedFromThePlaceOfTheStepBeforePx": [
+    0.1,
+    0.0
+   ],
+   "pxOverTheCapTimes255": 0,
+   "pxThatDifferInTheZoneOffTheRing": 4832,
+   "sha256": {
+    "with": "27f21a3cd478de696679d16ab3dfb2dabbe273dcadfc20199c3e47d9449ecfd8",
+    "without": "4964381e824de59d647e30059589783efebf9dc8c3fbb7feec88cc433443b5f4"
+   }
+  },
+  {
+   "tick": 5830,
+   "which": "new",
+   "markId": 971,
+   "statedShareOfTheCap": 1.0,
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "statedPlacePx": [
+    250.7,
+    653.8
+   ],
+   "ringRadiusStatedPx": 73.9,
+   "pxPerL": 123.20284178248092,
+   "pxThatDifferOnTheWholeBand": 2683,
+   "pxThatDifferInTheRimsBesideTheBand": 946,
+   "pxThatDiffer": 1929,
+   "pxChangedMoreThanSEEN": 1900,
+   "greatestChangeOf255": 80,
+   "middleChangeOf255": 49.0,
+   "meanChangeOf255": 53.1,
+   "ringRadiusMeanPx": 74.4,
+   "middleFittedFromTheStatedPlacePx": [
+    2.2,
+    0.7
+   ],
+   "arcsRead": [
+    "right",
+    "below",
+    "left"
+   ],
+   "oneStepOfTheFoeOnTheScreenPx": [
+    -2.2,
+    -0.6
+   ],
+   "middleFittedFromThePlaceOfTheStepBeforePx": [
+    -0.0,
+    0.1
+   ],
+   "pxOverTheCapTimes255": 0,
+   "pxThatDifferInTheZoneOffTheRing": 4976,
+   "sha256": {
+    "with": "0dc6a7bbba72cab61ce227cc5efe34140702bf25b0b609f8cde60db980277f50",
+    "without": "00f72b5da453043be2ea8c658c6be340bee83af6fae91ec510ee3f1b56f0d889"
+   }
+  },
+  {
+   "tick": 5831,
+   "which": "new",
+   "markId": 971,
+   "statedShareOfTheCap": 1.0,
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "statedPlacePx": [
+    248.5,
+    653.2
+   ],
+   "ringRadiusStatedPx": 73.9,
+   "pxPerL": 123.20081122148908,
+   "pxThatDifferOnTheWholeBand": 3381,
+   "pxThatDifferInTheRimsBesideTheBand": 1062,
+   "pxThatDiffer": 1728,
+   "pxChangedMoreThanSEEN": 1728,
+   "greatestChangeOf255": 84,
+   "middleChangeOf255": 49.0,
+   "meanChangeOf255": 53.8,
+   "ringRadiusMeanPx": 74.8,
+   "middleFittedFromTheStatedPlacePx": [
+    2.0,
+    0.6
+   ],
+   "arcsRead": [
+    "right",
+    "below",
+    "left"
+   ],
+   "oneStepOfTheFoeOnTheScreenPx": [
+    -2.2,
+    -0.6
+   ],
+   "middleFittedFromThePlaceOfTheStepBeforePx": [
+    -0.2,
+    -0.0
+   ],
+   "pxOverTheCapTimes255": 0,
+   "pxThatDifferInTheZoneOffTheRing": 4920,
+   "sha256": {
+    "with": "d755d4d5b70b119e52ed8c8dc50850fe5f3397c5046c9158fe91505d67cef5ad",
+    "without": "23fa1674977dcfae7cb07503ed09a3503b8c5a982429264cf5dff79d7a57b330"
+   }
+  },
+  {
+   "tick": 5832,
+   "which": "new",
+   "markId": 971,
+   "statedShareOfTheCap": 1.0,
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "statedPlacePx": [
+    246.3,
+    652.7
+   ],
+   "ringRadiusStatedPx": 73.9,
+   "pxPerL": 123.19878041771875,
+   "pxThatDifferOnTheWholeBand": 4115,
+   "pxThatDifferInTheRimsBesideTheBand": 1319,
+   "pxThatDiffer": 1637,
+   "pxChangedMoreThanSEEN": 1637,
+   "greatestChangeOf255": 81,
+   "middleChangeOf255": 49.0,
+   "meanChangeOf255": 54.1,
+   "ringRadiusMeanPx": 74.8,
+   "middleFittedFromTheStatedPlacePx": [
+    2.2,
+    0.6
+   ],
+   "arcsRead": [
+    "right",
+    "below",
+    "left"
+   ],
+   "oneStepOfTheFoeOnTheScreenPx": [
+    -2.2,
+    -0.5
+   ],
+   "middleFittedFromThePlaceOfTheStepBeforePx": [
+    0.0,
+    0.1
+   ],
+   "pxOverTheCapTimes255": 0,
+   "pxThatDifferInTheZoneOffTheRing": 4959,
+   "sha256": {
+    "with": "b3eb069c928f97bc742f3115e462331fd9d39d901e32bbaf7919b4f178ad9b78",
+    "without": "ce96c9c5b437dcfdca949bfe15e39631645984dd4717383e5163c1acbace389e"
+   }
+  },
+  {
+   "tick": 5833,
+   "which": "new",
+   "markId": 971,
+   "statedShareOfTheCap": 1.0,
+   "bodiesNear": 2,
+   "dangerMarksOverIt": [],
+   "statedPlacePx": [
+    244.1,
+    652.2
+   ],
+   "ringRadiusStatedPx": 73.9,
+   "pxPerL": 123.19674937125289,
+   "pxThatDifferOnTheWholeBand": 4326,
+   "pxThatDifferInTheRimsBesideTheBand": 1750,
+   "pxThatDiffer": 1623,
+   "pxChangedMoreThanSEEN": 1623,
+   "greatestChangeOf255": 84,
+   "middleChangeOf255": 50.0,
+   "meanChangeOf255": 54.4,
+   "ringRadiusMeanPx": 74.9,
+   "middleFittedFromTheStatedPlacePx": [
+    2.1,
+    0.6
+   ],
+   "arcsRead": [
+    "right",
+    "below",
+    "left"
+   ],
+   "oneStepOfTheFoeOnTheScreenPx": [
+    -2.2,
+    -0.5
+   ],
+   "middleFittedFromThePlaceOfTheStepBeforePx": [
+    -0.1,
+    0.1
+   ],
+   "pxOverTheCapTimes255": 0,
+   "pxThatDifferInTheZoneOffTheRing": 4630,
+   "sha256": {
+    "with": "797b875c08b8f70ba26402dd3cbbcd5ce3160138c0e9f6c9dc681b281bff2799",
+    "without": "c235362a62095939c88c2d84d1f1547aea4d4156c7111e94b9581fbb19be5833"
+   }
+  }
+ ],
+ "leastPxBetweenTwoCutsWith": 51579,
+ "leaf": {
+  "file": "Dusk Knight - A mark of the Wild Hunt laid again while the old one fades, every tick from 5822, with and without, Borderland Keep level 2, the upright phone, the page of 4615030c - main c8fa7029 - 5026x2155.jpg",
+  "bytes": 2794764
+ },
+ "faults": "(1) FLICKER OR POP: on tick 5828 the ring goes from a middle move of 20 of 255 to 45 in ONE tick (2.25 times; hunt.ts states 47 and 100 of 100 of the cap): the row's fault as it was stated, now seen. It falls on the tick of the dive's hit, with the foe's white flash and the falcon over him: a fresh eye takes it for the hit, by my eye. (2) FLICKER OR POP: on that same tick the ring stands +3.4 px across and +5.6 px down from where the ticks before and after draw it against its foe: one step of his walk ahead of him, for one tick. (3) EMPTY OR UNFINISHED AREA: the old ring in its fade (63 down to 47 of 100 of the cap; a middle move of 31 down to 20 of 255 on grass) is hardly found at the window's own size. MY PICK: nothing is cured. (1) stays my pick of Dec 10: the jump says the truth, the mark IS renewed, and a painter holds no state of the old ring's strength; to be judged in motion after the look sample. (2) is not this folder's (the drawing between two steps); whether the game's own loop does the same is UNKNOWN; it goes to the lead with my pick: nothing, one tick. (3) is the plan's fade and the cap. NOT ON THIS LEAF: a film; the other three windows (the computer's ride of 14,000 steps holds no mark laid again while the old one was in its fade)."
+}
