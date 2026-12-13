@@ -21,6 +21,8 @@ const SMALL: readonly (readonly [number, number])[] = [[1, 0.5], [0.5, 1], [1, 2
 const TIMES = 40;
 /** Shapes for the laws of the fitted box: far flatter and far taller than any mark's box, and even. */
 const SHAPES: readonly (readonly [number, number])[] = [[400, 10], [10, 400], [64, 64], [1, 40], [40, 1]];
+/** How many shapes of a mark's own box in other numbers are asked, and of one twice as flat and one twice as tall: 2 to 41 times its two lengths. */
+const OWN = 40;
 const near = (box: StatusBox): Record<keyof StatusBox, unknown> => ({ x0: expect.closeTo(box.x0, DIGITS), y0: expect.closeTo(box.y0, DIGITS), x1: expect.closeTo(box.x1, DIGITS), y1: expect.closeTo(box.y1, DIGITS) });
 
 describe('where a picture lies in a status mark (statusPictureBox)', () => {
@@ -46,6 +48,24 @@ describe('where a picture lies in a status mark (statusPictureBox)', () => {
       expect((box.x1 - box.x0) * h, `${look}, the shape`).toBeCloseTo((box.y1 - box.y0) * w, DIGITS - 3);
       expect(Math.max(code.x0 - box.x0, box.x1 - code.x1, code.y0 - box.y0, box.y1 - code.y1), `${look}, within`).toBeLessThan(10 ** -DIGITS);
       expect(Math.min(code.x1 - code.x0 - (box.x1 - box.x0), code.y1 - code.y0 - (box.y1 - box.y0)), `${look}, the largest`).toBeLessThan(10 ** -DIGITS);
+    }
+  });
+
+  // The code's own written line (status.ts, in statusPictureBox): "The side that fills the box is the box's own,
+  // to the last digit; the other as the shape gives." A cut tool lays these lengths unrounded into a pack
+  // (src/world/marks/dev/status-cut.mjs), so the digit is kept. Asked with the sums of the code's own box.
+  it('the side that fills the code\'s box is the box\'s own, to the last digit: at the box\'s own shape, a flatter and a taller', () => {
+    for (const look of STATUS_MARK_LOOKS) {
+      const code = statusMarkBox(look);
+      const broad = code.x1 - code.x0;
+      const tall = code.y1 - code.y0;
+      const mx = (code.x0 + code.x1) / 2;
+      const my = (code.y0 + code.y1) / 2;
+      for (let t = 2; t < 2 + OWN; t++) for (const [w, h] of [[broad * t, tall * t], [broad * t * 2, tall * t], [broad * t, tall * t * 2]] as const) {
+        const box = statusPictureBox(look, w, h);
+        if (broad / w <= tall / h) expect([box.x0, box.x1], `${look}, ${w} by ${h}: the breadth fills`).toEqual([mx - broad / 2, mx + broad / 2]);
+        else expect([box.y0, box.y1], `${look}, ${w} by ${h}: the height fills`).toEqual([my - tall / 2, my + tall / 2]);
+      }
     }
   });
 });
