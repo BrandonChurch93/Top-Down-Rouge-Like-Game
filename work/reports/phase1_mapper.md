@@ -1,5 +1,60 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 13, 8:58 AM MT: rev 322 frozen at 8:52 AM and in the making; rows O3688 to O3690 set aside; picks 2649, 2650; lots BOF to BON dealt; every asker answered
+
+Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; no file of the game was touched; src/data/MANIFEST.json was not moved. Main is named by its full sha: 48c727d8190b75617725200e34f229c76987478a, MEASURED by my ls-remote in the call of this push.
+
+### MEASURED by me in this stretch
+
+- Every sheet that came is kept under its md5 as its mail gave it (md5sum on my seat): BNT, BNU, BNW, BNY, BML part 1, the mend of BMU, O3682 part one, the core math builder's three files of file 5.
+- LOT BOM, seven open rows whose cure reads under main, cut by script from the store of rev 321 with each cell whole.
+- bf1c550a81dad4e340328cb5f230b573786cdbe4 (the head of row O1992) reads under 48c727d8 in my ancestry file (md5 2defd2b42494f4a0905bb755de14c3e5).
+- The store of rev 321 read under the words of the forecast: row O3342 (the kit builder's measure, in the lead's column) holds the forecast of the first land against the bound of the picture record. So no new row is laid for the lead's lb240y; K1's line of 8:57 AM goes on O3342.
+
+### The lead's words of this stretch and what I do by them
+
+- g2s203: row O3566 closes on the four stills of main by his word. It came a minute after the freeze of rev 322, so the close is laid in rev 323.
+- sb116: pick 2 of the cure of O3654 stands as a working pick; laid on O3654 and O3685 at rev 323.
+- sh3bn: the head of O2170 at the larger size is a working size; the pip's form is the marks painter's; rows for G3's (7) (b) and (c) only if he asks them.
+- tb224: the tools builder's thirteenth is in the lead's list; the four starts through npx stand.
+
+### MY PICKS of this stretch that reach a row (each with its reason)
+
+- Pick 2649: floor reader 8 takes six lots (the rows of the contract, capture and scaffold builders; of the data, lords and elites builders; the 109 of the phase; the 136 not owed; the 133 of Brandon in two). Reason: kp134 (2), six lots at once; these columns had no reader.
+- Pick 2650: floor reader 10 takes three lots of rides on main, each the line a close would name (BOL, BOM, BON). I named three and not six: no more rides were mine to cut before floor reader 6's REV 14. Floor reader 6 then read BOL as five files, two that may ride.
+- Row O3690: the capture builder's sweep of the teeth of his own test files, taken by him under kp133 (7). Row O3689: the scaffold builder's one test more in his saves guard. Row O3688: the capture builder's path of row O3656.
+- O2482: the dev page is not the built site; the one still of the app's own window stays owed, its maker the bodies builder. Reason: the row's cell names the built page; the sample mapper left the pick to me.
+- The freeze of rev 322 stays at 8:52 AM though two closes came after it (O3566 by g2s203, O2841 by the ride of 8:54 AM): a rev that waits for the next mail is never cut. They are first in rev 323.
+
+### Seats and their next (kp80)
+
+- Floor reader 3: the lists of O3677, then BNB. Floor reader 4: BOA, BOC, BOE. Floor reader 5: BNA, BNC behind his passes. Floor reader 6: REV 14 (BMY and BMZ sent him). Floor reader 7: BML part 2, BNV, BNX, BNZ, BOB, BOD. Floor reader 8: BOJ, BOK, BOH, BOI, BOF, BOG. Floor reader 9: BMB. Floor reader 10: BOL, BOM, BON. The sample mapper: O3682 part two.
+- The scaffold builder: his sweep of his test files outside tests/app/save. The capture builder: O3688, then O3690. G2: O3651, O3652, then O3683. The lords builder: the text of cause (B). The data builder: O3488.
+
+### NOT DONE
+
+- Rev 322: frozen, its store not yet made. The ten oldest rows of kinds (c) to (f) for the lead come with it, from floor reader 4's BNW and BNY as far as they reach.
+- O3187, which half is left: owed to the contract builder. O1708, my own row, not read whole. The find of floor reader 8 on O3030 (two lines of the lead that stand in no rev of the row): not yet read by me.
+
+### My picks and what I sent, as the ledger holds them (each pick with its reason; the plan line where one stands)
+
+- KEEPER, Dec 13 (clock read 8:48 AM MT, Dec 13 in the call that wrote the letter, the sending in a later call): ROW SET ASIDE: O3688 (the capture builder's; the sixth path of row O3656 made a row of its own, MY PICK; the ledger, the store and the reserved files read under first-pictures-page-check, plainPage, openLivePage: O3656 holds the path among six with no owner named, O3077 and O3484 are its neighbours and not it). To the capture builder (HIGH, copy m101_capture_0850d13.txt): the number; pr289 (4) (ii) as this ledger holds it (l.5133), with my reading that it is another sweep than his of cap103 (2). FOR REV 322: a line on O3656 that its sixth path stands as O3688. Counters: next pick 2649; next lot BOF; next free row O3689; next letter copy m102.
+
+- KEEPER, Dec 13 (clock read 8:51 AM MT, Dec 13 in the call that wrote the letters, the sending in a later call): FOUR LETTERS, copies /tmp/o/out/m102 to m105 (_0853d13.txt). PICK 2649 to floor reader 8 (HIGH): BNN and BNO held; SIX LOTS by kp134 (2), each row with its cell whole and its last words: LOT BOJ: ROWS-BOJ-seats-A-I-V1-O2-to-O3660-321.txt (md5 f1a29ead32ab4939f3738d46c76986ba, 78 rows, 279514 B); LOT BOK: ROWS-BOK-seats-DATA-L1-D2-O127-to-O3650-321.txt (md5 03a7d9d8fb0614810b352dab9975b7ea, 82 rows, 261522 B); LOT BOH: ROWS-BOH-phase-O95-to-O3621-321.txt (md5 2d39849d7eefb653952cb3ae4ac266a4, 109 rows, 393841 B); LOT BOI: ROWS-BOI-not-owed-O21-to-O3660-321.txt (md5 cd7cacbc8f4c5c5a461089ce833284bd, 136 rows, 477944 B); LOT BOF: ROWS-BOF-brandon-O88-to-O1328-321.txt (md5 4ff610dcb531068d708be70269fd8bf7, 67 rows, 217127 B); LOT BOG: ROWS-BOG-brandon-O1329-to-O3555-321.txt (md5 4ced2f3fffae11bde1d5a4750dfb1359, 66 rows, 217578 B). The asks: BOJ and BOK, the open rows of the six seats that asked me a row this hour (state; free to begin now), since my NONE to four of them rests on cells; BOH the phase's rows (has the event come); BOI the rows not owed (still right, now owed, or a note to close); BOF and BOG Brandon's rows (what is asked of him, is the thing to show him made). To floor reader 4 (HIGH): LOT BNS held by its sum. To the scaffold builder (HIGH): O3685 named; O3689 set aside for row 39 of his saves sweep; no row that surely wants no ride by my store; O3547 and O3134 named as texts for his judgment; else kp133 (7). To K1 (low): the forecast of lb240y: his one line with the figures asked, a row laid only if none holds it. ROW SET ASIDE: O3689 (the ledger read under row 39, saves sweep, saves-teeth: O3670 is the file itself, no line holds the one test more). Counters: next pick 2650; next lot BOL; next free row O3690; next letter copy m106.
+
+- KEEPER, Dec 13 (clock read 8:52 AM MT, Dec 13 in the call that wrote the letter, the sending in a later call): ROW SET ASIDE: O3690 (the capture builder's sweep of the teeth of his own test files, as O3675 to O3677 and O3681). To him (low, copy m106_capture_0855d13.txt): O3077 held as handed in; O3690. Counters: next pick 2650; next lot BOL; next free row O3691; next letter copy m107.
+
+- KEEPER, Dec 13 (clock read 8:53 AM MT, Dec 13 in the call that wrote the letter, the sending in a later call): PICK 2650 to floor reader 10 (HIGH, copy m107_fr10_2650_0857d13.txt): BMZ, the six and BNU held; THREE LOTS of rides on 48c727d8, each the line a close would name: LOT BOL (the one file each of the eight rows floor reader 6 names as lacking one: O35, O1948, O2004, O2371, O3202, O3296, O3377, O3594; the paths asked of floor reader 6, kp134 (3)); LOT BOM (send/ROWS-BOM-seven-cures-under-main-321.txt md5 321fe4b48dceb8ce088e314d621cd62f: seven rows whose cure reads under main: O1225, O1520, O2517, O3130, O3148, O3187, O3459); LOT BON (the files REV 14 of floor reader 6's book names not ridden, when it stands). I name three and not six: no more rides are mine to cut before REV 14. O636: its ride on 48c727d8 STANDS (floor reader 10's BMX, 8:03 AM, exit 0, all passed): to go to the lead with the hand-in of rev 322, the close his (kp133 (5)). Counters: next pick 2651; next lot BOO; next free row O3691; next letter copy m108.
+
+- KEEPER, Dec 13 (clock read 8:54 AM MT, Dec 13 in the call that wrote the letter, the sending in a later call): to G2 (low, copy m108_g2_0858d13.txt): the id of his reach probe is O3683; O3566 closes by g2s203 in rev 323 (the word came after the freeze of rev 322). Counters: next pick 2651; next lot BOO; next free row O3691; next letter copy m109.
+
+- KEEPER, Dec 13 (clock read 8:54 AM MT, Dec 13 in the call that wrote the letter, the sending in a later call): to floor reader 4 (low, copy m109_fr4_0859d13.txt): LOT BNW held by its sum. Counters unchanged but the letter: next letter copy m110.
+
+- KEEPER, Dec 13 (clock read 8:56 AM MT, Dec 13 in the call that wrote the letters, the sending in a later call): to the sample mapper (HIGH, copy m110_sample_0900d13.txt): BNT and O3682 part one held; sent for part two: the capture builder's sweep list (md5 de633f9b681ce6fd02c4a04dff139c45) and row O3682's words (send/ROW-O3682-as-set-aside.txt md5 5b1025f3e4f049708d286c23dbdcaf7c); his point (2) to the lead as kind (f) with the hand-in of rev 322; MY PICK on O2482: the dev page is not the built site, the one still of the app's own window stays owed, its maker the bodies builder. To floor reader 6 (HIGH, copy m111_fr6_0900d13.txt): BMY and BMZ stand and are sent him as they came; BOL read as five files; no close of the five rows of BMH part 1 before each is read whole. Counters: next pick 2651; next lot BOO; next free row O3691; next letter copy m112.
+
+- KEEPER, Dec 13 (clock read 8:58 AM MT, Dec 13 in this call): THE FORECAST OF THE LEAD'S lb240y HAS ITS ROW: O3342 (the kit builder's measure, in the lead's column: the picture record's own forecast of the first land whole against its bound); MEASURED by my read of the store of rev 321 under the forecast's words. So NO NEW ROW is laid; K1's line of 8:57 AM (k1_0857d13, his figures whole in mail_k1_0857d13.txt) goes on row O3342 at rev 323. One low line to K1 owed.
+
+
 ## Dec 13, 8:46 AM MT: rev 321 pushed and handed in (ca266c637debe346bce11203fc1b19d7eb2bc11d); kp132, kp133, kp134 taken up; rows O3683 to O3687 set aside; picks 2643 to 2648; lots BNS to BOE dealt
 
 Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; no file of the game was touched; src/data/MANIFEST.json was not moved. Main is named by its full sha: 48c727d8190b75617725200e34f229c76987478a, MEASURED by my ls-remote at 8:31 AM and again in the call of this push.
