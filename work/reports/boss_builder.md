@@ -1,5 +1,37 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 193: A MOVER (THE HEAD, BY J 188 UNDER IT; THIS COMMIT IS THE RED OF O3479 GROWN BY TWO CLAUSES AND A RECORD ALONE, A RED WITHOUT ITS CURE: IT RIDES IN NO ROUND BY ITSELF; ITS CURE IS J 194 ON TOP). O3479: HER GUARDS NEVER STEP BACKWARD, THE JOINT'S STEP TOO
+
+WRITTEN 10:11 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o3030-one`, ONE commit over
+536f20590e6070c7d543caa4f10c3e3d068be05b (J 192, local, not yet closed). Never rebased, never forced, no join.
+
+### WHY
+
+The lead's bb113 (10:08 PM), (7): "The two heads go to the prober as a PAIR, and the pair owes ONE test on the
+two joined: her guards never step backward. That test is yours, your half comes second." And my deputy (floor
+reader 9, 10:02 PM), (3): the tick the pause ends on "is a number typed in the rules ... the red's clause must
+be what holds it, say which clause". NO CLAUSE OF J 191 HELD IT: its (C) and (D) read the steps on which the
+bag still named the guard after the step, so the step that takes the facing away (the joint's) was read by none.
+
+### WHAT THIS COMMIT IS
+
+`tests/sim/boss/warlord-la2-guards-stand-at-entry.test.ts` alone (my own; 191 lines to 237, md5
+713bab03d2a721ad989d1af5871e86c6) and this record. NO FILE OF src MOVES in this commit. Two clauses more:
+- (E) NEVER BACKWARD: on no step BEFORE which the bag held a told facing of a guard does that guard move
+  against it (the move and the told way multiplied part by part and summed, under nought: a PICK, one line).
+  The joint's step is among them: the enemies move before the boss on a step, so the guard takes it with the
+  facing still told. This is the clause that holds the tick the pause ends on.
+- (F) THEN IT COMES: the word left on a guard on the step its entry ends does not hold its next step.
+
+### MEASURED on 536f2059 with the file so turned, the file alone, niced, --fsModuleCache=false
+
+- `stand-red-2` (src/sim/boss/warlord-la2.ts at HEAD's bytes, md5 e3294ef2a760204353bf4a7139c863d3): 3 failed,
+  3 passed (6), exit 1, low 2,288 MB. 4 fights, 8 rides, 51 guards. (C) RED 51 of 51 (1785 of 1785 steps);
+  (D) RED 51 of 51; (E) RED 51 of 51: 1836 of 1836 steps taken with a facing told go against it (1785 and the
+  51 joint steps). (A), (B), (F) green ((F) is green there: nothing pauses a guard, so nothing holds it after).
+- (F) NOT SEEN RED: no tree was ridden on which a pause outlasts the entry.
+- tsc, 0 lines, exit 0 (`tsc-5`, with the cure of J 194 laid beside).
+
 ## J 192: NO MOVER BY ITSELF (A TEST AND A RECORD ALONE, GREEN AS WRITTEN; THE HEAD IS A MOVER BY J 188 UNDER IT, AND J 190 AND J 191 UNDER IT ARE REDS WITHOUT THEIR CURES). O3489: EIGHT SOUNDS OF A FIRST ENTRY KEY ARE ASKED BY THEIR BODY'S SPAWN LINE, ON THE LOCK'S TICK
 
 WRITTEN 10:08 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o3030-one`, ONE commit over

@@ -37,6 +37,16 @@
 //       (`pausedAt`, src/sim/contract/sent.ts, of the tick the step played). Written beside (C) so that a
 //       cure by another road than the lead's is seen.
 //
+//   (E) NEVER BACKWARD, the joint's step too (the lead's bb113 of Dec 12, 2026, 10:08 PM MT, (7): "the pair
+//       owes ONE test on the two joined: her guards never step backward. That test is yours"): on no step
+//       before which the bag held a told facing of a guard does that guard move against it. The step the
+//       signature takes the facing away on is among them: the enemies move before the boss on a step, so
+//       the guard takes that step with the facing still told (the enemies' builder's word, 9:52 PM MT).
+//       PICK ("backward" names no measure): a move with a part against the facing the bag told, the two
+//       multiplied part by part and summed, under nought. To undo: the one line of `back` below.
+//   (F) THEN IT COMES: the word left on a guard on the step its entry ends does not hold its next step
+//       (`pausedAt` of the tick after that step): the guard stands not one step longer than its entry.
+//
 // NOT HELD: what the guard does after its entry (the role's own play: its keep in her tells, a beat's
 // sending); the guard's arc; the step of entry itself (the test of O3010).
 //
@@ -75,6 +85,12 @@ interface Guard {
   came: number;
   /** The steps of its entry after the first on which the contract's word did not say it paused (clause D). */
   unpaused: number;
+  /** The steps before which the bag held its told facing and on which it moved against it (clause E). */
+  back: number;
+  /** The steps before which the bag held its told facing, the step that took it away among them. */
+  told: number;
+  /** True where the word left on it on the step its entry ended still holds its next step (clause F). */
+  held: boolean;
   /** True once the bag named it no more while it lived. */
   ended: boolean;
   /** True where the bag named it again after its entry ended. */
@@ -106,6 +122,8 @@ function guards(): Guard[] {
       /** Where each guard and the rider stood after the step before. */
       let before = new Map<number, { x: number; y: number }>();
       let riderBefore = { x: state.rider.pos.x, y: state.rider.pos.y };
+      /** The facings the bag held after the step before: each guard's id and the way told. */
+      let toldBefore = new Map<number, { x: number; y: number }>();
       // The guard of the ride: as long as the level's waves last, a length of the data.
       const cap = ticksOf(row.lengthS);
       for (let steps = 0; steps < cap && state.run.end === null; steps++) {
@@ -115,20 +133,33 @@ function guards(): Guard[] {
         const fight = state.boss;
         const now = new Map<number, { x: number; y: number }>();
         if (fight !== null && fight.fight === where.fight) {
-          const faced = fight.stage === 'fight' ? huntOwn(fight).faced.map((f) => f.id) : [];
+          const bag = fight.stage === 'fight' ? huntOwn(fight).faced : [];
+          const faced = bag.map((f) => f.id);
           for (const e of state.enemies) {
             if (e.form !== 'helper' || e.gone) continue;
             now.set(e.id, { x: e.pos.x, y: e.pos.y });
             const named = faced.includes(e.id);
             let g = known.get(e.id);
             if (g === undefined) {
-              g = { tag: `${where.level} fight ${where.fight}, seed ${seed}, tick ${tick}, guard ${e.id}`, named, steps: named ? 1 : 0, moved: 0, came: 0, unpaused: 0, ended: false, again: false };
+              g = { tag: `${where.level} fight ${where.fight}, seed ${seed}, tick ${tick}, guard ${e.id}`, named, steps: named ? 1 : 0, moved: 0, came: 0, unpaused: 0, back: 0, told: 0, held: false, ended: false, again: false };
               known.set(e.id, g);
               out.push(g);
               continue;
             }
+            // Clause (E): a step taken with a facing told, as the bag held it before the step.
+            const way = toldBefore.get(e.id);
+            const stood = before.get(e.id);
+            if (way !== undefined && stood !== undefined) {
+              g.told += 1;
+              const back = (e.pos.x - stood.x) * way.x + (e.pos.y - stood.y) * way.y < 0;
+              if (back) g.back += 1;
+            }
             if (!named) {
-              if (g.named && !g.ended) g.ended = true;
+              if (g.named && !g.ended) {
+                g.ended = true;
+                // Clause (F): the word left on it now, read as the enemies read it on their next step.
+                g.held = pausedAt(e, tick + 1);
+              }
               continue;
             }
             if (g.ended) {
@@ -151,6 +182,7 @@ function guards(): Guard[] {
         }
         before = now;
         riderBefore = { x: state.rider.pos.x, y: state.rider.pos.y };
+        toldBefore = new Map(fight !== null && fight.fight === where.fight && fight.stage === 'fight' ? huntOwn(fight).faced.map((f): [number, { x: number; y: number }] => [f.id, { x: f.x, y: f.y }]) : []);
         if (fight !== null && fight.fight === where.fight && fight.stage === 'fight' && (warlordOwn(fight)?.loop ?? 0) >= LOOPS) break;
       }
     }
@@ -187,5 +219,19 @@ describe('the Wolfmother Thane\'s guards stand at their mark for the length of t
 
   it('(D) THE TOOL: on every step of its entry after the first the contract\'s word says the guard paused', () => {
     expect(guards().filter((g) => g.unpaused > 0).map((g) => `${g.tag}: ${g.unpaused} of ${g.steps - 1} steps`)).toEqual([]);
+  });
+
+  it('(E) NEVER BACKWARD: on no step taken with a facing told, the step that takes it away among them, does a guard move against it', () => {
+    const all = guards();
+    console.log(`THE WOLFMOTHER'S GUARDS NEVER STEP BACKWARD, the real loop: ${sum(all, (g) => g.told)} steps taken with a facing told; of them against it: ${sum(all, (g) => g.back)}; guards whose pause still held the step after their entry: ${all.filter((g) => g.held).length} of ${all.filter((g) => g.ended).length} ended`);
+    // Not idle: each ended entry holds one told step more than its steps after the first, the step that took the facing away.
+    expect(sum(all, (g) => g.told)).toBeGreaterThan(sum(all, (g) => g.steps) - all.filter((g) => g.named).length);
+    expect(all.filter((g) => g.back > 0).map((g) => `${g.tag}: ${g.back} of ${g.told} steps`)).toEqual([]);
+  });
+
+  it('(F) THEN IT COMES: the word left on a guard on the step its entry ends does not hold its next step', () => {
+    const all = guards();
+    expect(all.filter((g) => g.ended).length).toBeGreaterThan(0);
+    expect(all.filter((g) => g.held).map((g) => g.tag)).toEqual([]);
   });
 });
