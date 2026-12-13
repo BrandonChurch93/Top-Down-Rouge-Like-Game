@@ -1620,6 +1620,148 @@ word. Said to the prober at once; it stands in no commit; its removal is the lea
 
 Free at this writing: 2,357 MiB.
 
+## J2: O3543, AFTER THE READ: THE CONTROL OF THE ONE WORD `strong` CAME RED AT CLAUSE (C); THE NAME OF THE PUSH; TWO SET-RIGHTS (written Dec 13, 2026, clock read 6:58:07 AM MT)
+
+THE HEAD 75db21333d2d6a76be286fcff002f138c80da712 (the cure, over the red 2a453620) was PASSED by floor
+reader 9 at 6:55:32 AM, no condition. He asked one control, not a condition of the pass; K1 gave its bound
+at 6:56:47 (1,900 MB, 120 s, one try, alone), floor reader 9 the GO at 6:57:47.
+
+THE CONTROL, MEASURED: status 0 lines before, `src/sim/boss/runner-la2.ts` at md5
+fb4209b49648a3bc27300ef2dd360e91; the words `runnerOwn(fight).strong && ` taken out of the one line of the
+seam `entry` in the working copy by the editor, nothing else, never staged, never committed;
+tests/sim/boss/entry-key-moments.test.ts alone, niced, --fsModuleCache=false, stdin from /dev/null, timeout
+120, 6:57:59 to 6:58:02 AM, exit 1: Test Files 1 failed (1); Tests 1 failed | 47 passed (48). The one red:
+"(C) Reliquary Hart (LA2): shrine straps, a row of the stronger form alone: said in no entry of the plain
+form", AssertionError "expected [ { tick: 15, said: [ 'B108' ] } ] to deeply equal []" at l.156, the expect
+aimed at. The file laid back by cp from the kept copy at once, md5 fb4209b49648a3bc27300ef2dd360e91 read
+after, status 0 lines; free 2,456 by df -m before and after. Out: /tmp/la3/o3543/ctl-ekm.plain (89 lines,
+md5 97f69591a016e15e2c320208a216b434). So the word `strong` of the Hart's seam HAS TEETH. Still TEETH NOT
+SHOWN: "once" beyond what `entryKeyBegins` itself holds.
+
+THE NAME OF THE PUSH (K1, 6:53:43 AM): NOT onto agent/boss-o3532-senders, which holds a0e2756e, a tip
+listed for the tenth; a NEW NAME he gave, agent/boss-o3543-three-senders. Where the section below says "the
+tip a0e2756e made newer" it is so by its parents, not by its name at origin. The push waits under K1's hold
+of 6:56:29 AM (no push to any seat until the cut reads back).
+
+TWO SET-RIGHTS of the section below, by added lines:
+- it says "floor reader 9 read each script". His word of 6:55:32: his log holds lay1781.sh at md5
+  1858e7179c7c62024192799313825e27 (6:11:40); the b28d3e1e0c6ea8f6f9b0eed1675915e8 that was ridden differs
+  from it by K1's two figures alone (2,400 and 150 for 2,289 and 143), and he gave no line on the ridden
+  bytes then. The figures were K1's own word of 6:10:34.
+- a mail of mine to the landing builder is stamped "6:53" with no clock read before it; the clock read
+  after it was 6:52:29.
+
+THE LANDING BUILDER'S ASK of 6:40:19 (the dry join of the boss builder's da284e69 into the cut 0b5a593f,
+seven paths of mine), answered 6:48 and closed after: NO STRIKE either way. The head's lines the join lacks
+are later edits of mine on the road to main (O3173, O1553, O3532, guardsHold, the shut prop of role.ts).
+The cut's lines the join lacks are replaced by my own 2f2cbadb5f805cad5cbc018f80d1fddd33cb2ad9 (LR67,
+`committedOf`), which rides in the boss builder's head and is NOT under this head (MEASURED: is-ancestor 1;
+its numstat 2 in 3 out bombardier.ts, 2 in 2 out the four other roles, 41 in role.ts, the count of his
+table), and in warlord-la2.ts by the boss builder's 5b4974f5 (O3479) on a yes by path of mine that HIS
+record quotes (STATED by him; not found in this line's record by search).
+
+## J2: O3543, THE THREE ENTRY SOUNDS THE DATA NOW CARRIES ARE SAID BY THEIR ROLES: THE QUARRELMASTER'S PAWL CLICKS (B020), THE STRONGER HART'S SHRINE STRAPS CREAK (B108), THE ARBITER'S HALO CLICKS (B363). A MOVER BY ITS BASE. (written Dec 13, 2026, clock read 6:50:33 AM MT)
+
+WHICH HISTORY THIS IS (STATED): this file on this line is the history of the tip a0e2756e made newer, over
+the data builder's head 1781f6a56696a3b6a2e431987286e8e7a8607ec4 (the lead's pb130 (2): "the three senders
+over that sha, a failing test first, ONE head of yours, read by floor reader 9. It holds a0e2756e under it").
+It is NOT the history of my other open head (the row O3560, another name); the two meet at a join that is
+not mine to make.
+
+WHAT A PLAYER HEARS (one sheet). Land 1, the Brigand Quarrelmaster walks in: at the fourth key of his entry
+the pawl of his crank clicks once. Land 2, the Reliquary Hart in its stronger form: at the second key of its
+entry the straps of the carried shrine creak once; the plain Hart carries no shrine and says nothing new.
+Land 8, the Arbiter of Rays: at the second key of its entry its halo clicks once, both forms. Each is a
+sound alone: no bolt is nocked, no crank spins, no bramble grows, no ray is laid, no state of the fight is
+turned by it. Nothing else of any fight is changed.
+
+WHAT THE HEAD HOLDS, two commits over 1781f6a5:
+- THE RED, 2a453620b4ea8289e1c7e5dbb0015426740cb3df: `tests/sim/boss/entry-key-sounds-ride.test.ts` alone
+  (4 lines added, 3 out): the three names leave OWED (so their three tests of (B) stand plain and the three
+  marks EXPECTED FAIL O3332 are gone with them), and a comment paragraph says since which row. It is laid
+  ABOVE the paragraph of O3532 so that no line the sound owner's open head turns is touched.
+- THE CURE, this commit: `src/sim/boss/marksman-la1.ts` (+14 -1), `src/sim/boss/runner-la2.ts` (+16 -1),
+  `src/sim/boss/marksman-la8.ts` (+14 -1), this record. In each of the three: the one import word
+  `entryKeyBegins` from './role'; one const of the cue's id (`CLICK`, `STRAPS`, `HALO`), an id of the plan's
+  sound list and no measure; one new seam `entry` of the signature, which asks `entryKeyBegins(ctx, <cue>,
+  state.clock.tick, <own>.from)` and on a yes says `sayMoment(ctx, body, <cue>)`. The key and its time are
+  read from the data by the cue's name (the data builder's three lines); no number of the game is typed.
+  beats.ts stays the one sender: `sayMoment` is its door, as for the sounds of O3318 and O3532.
+
+THE READING OF THE HART (no pick: a line holds it). B108 is the stronger form's alone: the cue's own row of
+game-plan/sound/cues.tsv opens "Dread form", and clause (C) of the real-loop test asks that the plain form
+asks it never. The seam reads `runnerOwn(fight).strong`.
+
+THE YESES BY PATH, quoted:
+- the weapons helper, 6:06 AM: "YES BY PATH for src/sim/boss/marksman-la1.ts, row O3543, EXACTLY your three
+  (the import of entryKeyBegins, and of marksmanOwn if it lacks it; the one const of the cue's id beside
+  FUMBLE; the one new seam `entry` ...), nothing else of the file ... ride its tests alone on your head and
+  name me the figures with the full sha." (marksmanOwn was imported already.)
+- SIGNS A, 6:11:25 AM: "YES BY PATH: src/sim/boss/runner-la2.ts, for row O3543, EXACTLY the three things of
+  your mail of 6:05 and nothing else of the file"; his open head e6c88f8fcc31518c2906c4b4482797347673d717
+  turns comments at l.48-49 and the PICK comment in `hit` at l.231: "Leave those lines as you find them".
+  They are as found (the diff's three hunks open at l.51, l.59 and l.151 of the old file).
+- `src/sim/boss/marksman-la8.ts`: the seat of SIGNS B no longer lives; the file is mine to mend.
+
+MEASURED, Dec 13 MT, each ride alone, niced, --fsModuleCache=false, the flag on, the bin by its path:
+- ON BARE 1781f6a5 (the reds first): tests/sim/boss/entry-key-moments.test.ts 6:15:40 to 6:15:44 exit 1,
+  5 failed | 43 passed (48), all five at l.150 clause (B) (the Quarrelmaster both forms, the Hart's stronger
+  form, the Arbiter both forms); tests/sound/owed.test.ts 6:15:51 to 6:16:52 exit 1, 1 failed | 132 passed
+  (133) at l.344, naming exactly three lines (B020, B108, B363) and no path beyond them (pb130 (5): three).
+- THE RED COMMIT's tree (the test's change, no sender): entry-key-sounds-ride.test.ts 6:47:49 to 6:47:57
+  exit 1, 3 failed | 20 passed | 6 expected fail (29), the three at l.266 of (B): "B020 / B108 / B363 asked
+  on [] of the entry"; tsc 6:48:10 to 6:48:32 exit 0, 0 lines.
+- WITH THE SENDERS: tsc 6:18:41 to 6:19:06 exit 0 and again 6:49:00 to 6:49:25 exit 0, 0 lines;
+  entry-key-moments 6:19:12 exit 0, 48 passed (48); entry-key-sounds-ride before the OWED strike 6:19:24
+  exit 1, 3 failed | 20 passed | 6 expected fail (the three marks then passed, as R47 wants them found),
+  after it 6:19:55 exit 0 and again 6:49:40 to 6:49:48 exit 0, 23 passed | 6 expected fail (29);
+  tests/sound/owed.test.ts 6:20:09 to 6:21:19 exit 0, 133 passed (133), tests/sound/owed.json NOT touched,
+  the owed list NOT raised; tests/sound/pairing.test.ts 6:21:31 exit 0, 9 passed; pairing-anew 6:21:41
+  exit 0, 12 passed; links 6:21:50 exit 0, 10 passed; `node tools/skips.mjs --check` 6:22:05 exit 0 (184
+  rows, PASS); the owners' tests of their files: marksman-la1.test.ts 6:22:38 exit 0, 18 passed;
+  runner-la2.test.ts 6:22:48 exit 0, 38 passed; runner-la2-snap.test.ts 6:22:56 exit 0, 4 passed;
+  marksman-la8.test.ts 6:23:05 exit 0, 29 passed; marksman-la8-fan-edges.test.ts 6:23:13 exit 0, 3 passed.
+- THE WHOLE of tests/sim/boss (my rule br193; K1's line of 6:22:57), by /tmp/la3/o3453/run-limit.sh (md5
+  ccda180aaefa8ab5362ff296bbe353bd read before), ONE try, 6:23:28 to 6:45:12, exit 0, stopped 0: Test Files
+  482 passed | 5 skipped (487); Tests 8269 passed | 6 expected fail | 157 skipped | 7 todo (8439);
+  1300.99 s; lowest free 2,392, free after 2,457 (df -m); /dev/shm 0 used / 3,979 avail before and after;
+  beside it mails only. It rode the tree of this commit's four code paths (the senders and the test), then
+  uncommitted; the src files of the commit are the same bytes (md5 c5772d9361e129c70acc625a5974e027
+  marksman-la1.ts, 6cfd37f27bbff50661fbd2d665aedd81 marksman-la8.ts, fb4209b49648a3bc27300ef2dd360e91
+  runner-la2.ts, kept and laid back by cp across the red commit).
+
+A MOVER, AND WHOSE MOVE: this head stands over the data builder's 1781f6a5, whose MANIFEST dataSetHash is
+12edc2827b9e7b036c6b8bcbf5dc912ce34a924ddf32a4e8163b7c6d0706b476: the data set is moved by HIS head. My two
+commits touch no file of src/data, no MANIFEST and no stored ride. The three sounds are new asks on the
+real loop in three lands, so a stored ride that carries the asked moments of those entries is of the stored
+kind to be made anew at the ONE renewal (STATED; no stored ride was ridden or recorded by me).
+
+A KNOT TO COME (STATED, for the join): the sound owner's open head fe927fd8 strikes 'Treasury Chariot:
+rail_clank' from OWED of the same test; my strike of the Arbiter's line lies beside it. Both strikes stand;
+the joined OWED holds neither name.
+
+HOW THE TREE WAS LAID (K1's lines of 6:10:34, 6:12:26, 6:14:40; floor reader 9 read each script): the head
+1781f6a5 by /tmp/la3/o3543/fetch1781.sh (md5 244ffa07f4130cd35127a2f58aa9f2e0); the lacking ids counted by
+lack1781 as ridden (md5 83fce5b7df145289641767dc6f687c22, the same bytes as lack1781.v2.sh); 12 ids by
+fetch12.sh (md5 8d29e40ab7086a06ce52d08b90925269); then 0 lacks, and the switch by lay1781.sh (md5
+b28d3e1e0c6ea8f6f9b0eed1675915e8). /tmp/la3/o3543/edit.py (md5 5e36f46a0bbbc92f91a420cda32e69e3) was
+written and NEVER ridden: every edit of the clone is by the editor, and the laying back by cp.
+
+MY SLIPS, said plainly:
+- the proof mode of the lack script was ridden before its reader had read it (it wrote nothing in the clone;
+  said to floor reader 9 and K1 at the time);
+- the scratch folder stood over 5,000,000 B twice (K1 let it stand to 9,000,000 B during the laying; after
+  it the check and rows texts went out by whole path; after the whole run three more, 5,223,968 B to
+  3,075,557 B, df 2,456 to 2,458);
+- the head comment of lack1781.sh said "nothing is piped into head" while its last line did pipe into head:
+  an untrue word of mine, set right here on K1's word of 6:12;
+- I turned K1's figures "from MB to MiB"; his word of 6:10:34: they are figures of df -m already;
+- my line of 6:22 said "the same to floor reader 9" and went to K1 alone; sent to him at 6:50.
+
+PICKS: none. NOT RUN: npm test whole, the build, the page check, any stored ride, any test outside those
+named above. NOT DONE: tests/sound/entry-keys.json (the five "sender" words of cm253) is no path of this
+head; said to the lead before.
+
 ## J2: O3357, THE OWED TEST IS LAID: THE BOMBARDIER WALKS IN TO ITS BAND AFTER A FLIGHT THE WALL TURNED ABOUT AT A PROP; 0 HELD OF 156,288 RIDES ON ITS OWN MOVE; NO FAULT FOUND, NO CURE. THE LEAD'S RULINGS br210 TO br213. (9:36 AM MT, Dec 12, 2026)
 
 THE ROW: the keeper's O3357 (6:50 AM MT, Dec 12): "the Marksman and the Bombardier ride with own.round

@@ -182,6 +182,12 @@ hand	B006	Dread form is named: second horn layer	bossWarning.dread
 hand	B007	Runner: escape bar, last five seconds, one tick	bossBeat	*|lastSeconds
 hand	B008	Runner: Sprint burst	bossBeat	*|sprint
 hand	B019	Siege-Breaker Ogre (LA1): ogre_maul_whirl	bossBeat	enemy_la1_siege_breaker_ogre|B019
+hand	B020	Brigand Quarrelmaster (LA1): quarrel_click	attackBeat	enemy_la1_brigand_quarrelmaster|Tracking Burst|tell
+hand	B020	Brigand Quarrelmaster (LA1): quarrel_click	bossBeat	enemy_la1_brigand_quarrelmaster|B020
+hand	B047	Skull-Banner Warchief (LA1): warchief_stamp	attackBeat	enemy_la1_skull_banner_warchief|Call to Arms|tell
+hand	B047	Skull-Banner Warchief (LA1): warchief_stamp	bossBeat	enemy_la1_skull_banner_warchief|B047
+hand	B057	Fox Plunder-Rider (LA1): boar_hoof_skid	attackBeat	enemy_la1_fox_plunder_rider|Wheel and Gore|tell
+hand	B057	Fox Plunder-Rider (LA1): boar_hoof_skid	bossBeat	enemy_la1_fox_plunder_rider|B057
 hand	B064	Giant Boar Raider (LA1): giant_boar_snort	attackBeat	enemy_la1_giant_boar_raider|Warcry Rally|recovery
 hand	B064	Giant Boar Raider (LA1): giant_boar_snort	bossBeat	enemy_la1_giant_boar_raider|B064
 hand	B065	Giant Boar Raider (LA1): cleaver_on_shield	attackBeat	enemy_la1_giant_boar_raider|Warcry Rally|tell
@@ -189,12 +195,18 @@ hand	B065	Giant Boar Raider (LA1): cleaver_on_shield	bossBeat	enemy_la1_giant_bo
 hand	B069	Giant Gargoyle Hound (LA1): hound_snarl	bossBeat	enemy_la1_giant_gargoyle_hound|B069
 hand	B071	Giant Gargoyle Hound (LA1): hound_land	attackBeat	enemy_la1_giant_gargoyle_hound|Pounce Chain|strike
 hand	B071	Giant Gargoyle Hound (LA1): hound_land	bossBeat	enemy_la1_giant_gargoyle_hound|B071
+hand	B108	Reliquary Hart (LA2): shrine straps	attackBeat	enemy_la2_reliquary_hart|Cart Fishtail|tell
+hand	B108	Reliquary Hart (LA2): shrine straps	bossBeat	enemy_la2_reliquary_hart|B108
 hand	B122	Drowned Colossus (LA3): bell lip rasp	attackBeat	enemy_la3_drowned_colossus|Breaker Charge|tell
 hand	B122	Drowned Colossus (LA3): bell lip rasp	bossBeat	enemy_la3_drowned_colossus|B122
 hand	B219	Avalanche Ettin (LA5): twin-voice frost roar	attackBeat	enemy_la5_avalanche_ettin|Quake Stomp|tell
 hand	B219	Avalanche Ettin (LA5): twin-voice frost roar	bossBeat	enemy_la5_avalanche_ettin|B219
+hand	B226	Icebound Mortarman (LA5): stone mortar thump	attackBeat	enemy_la5_icebound_mortarman|Keg Lob|strike
+hand	B226	Icebound Mortarman (LA5): stone mortar thump	bossBeat	enemy_la5_icebound_mortarman|B226
 hand	B246	Giant Glacial Ram (LA5): Heavy cloven-hoof stomp	attackBeat	enemy_la5_giant_glacial_ram|Wall Breaker|tell
 hand	B246	Giant Glacial Ram (LA5): Heavy cloven-hoof stomp	bossBeat	enemy_la5_giant_glacial_ram|B246
+hand	B262	Marshal of Ruin (LA6): iron banner shaft slam	attackBeat	enemy_la6_marshal_of_ruin|Call to Arms|strike
+hand	B262	Marshal of Ruin (LA6): iron banner shaft slam	bossBeat	enemy_la6_marshal_of_ruin|B262
 hand	B275	Giant Iron Juggernaut (LA6): Heavy iron-greave stomp	attackBeat	enemy_la6_giant_iron_juggernaut|Wall Breaker|tell
 hand	B275	Giant Iron Juggernaut (LA6): Heavy iron-greave stomp	bossBeat	enemy_la6_giant_iron_juggernaut|B275
 hand	B281	Briar Boggart (LA7): boggart_moss_tear	attackBeat	enemy_la7_briar_boggart|Breaker Charge|tell
@@ -218,6 +230,10 @@ hand	B345	Giant Gloam Hound (LA7): gloamhound_bound	attackBeat	enemy_la7_giant_g
 hand	B345	Giant Gloam Hound (LA7): gloamhound_bound	bossBeat	enemy_la7_giant_gloam_hound|B345
 hand	B346	Giant Gloam Hound (LA7): gloamhound_land	bossBeat	enemy_la7_giant_gloam_hound|B346
 hand	B353	Gold-Seam Titan (LA8): titan_grind_step	bossBeat	enemy_la8_gold_seam_titan|B353
+hand	B363	Arbiter of Rays (LA8): arbiter_halo_click	attackBeat	enemy_la8_arbiter_of_rays|Fan Volley|tell
+hand	B363	Arbiter of Rays (LA8): arbiter_halo_click	bossBeat	enemy_la8_arbiter_of_rays|B363
+hand	B373	Smoke-Chain Bearer (LA8): censer_swing_whoosh	attackBeat	enemy_la8_smoke_chain_bearer|Keg Lob|tell
+hand	B373	Smoke-Chain Bearer (LA8): censer_swing_whoosh	bossBeat	enemy_la8_smoke_chain_bearer|B373
 hand	B414	Giant Brazen Eye-Wheel (LA8): eyewheel_spin_up	attackBeat	enemy_la8_giant_brazen_eye_wheel|Pounce Chain|tell
 hand	B414	Giant Brazen Eye-Wheel (LA8): eyewheel_spin_up	bossBeat	enemy_la8_giant_brazen_eye_wheel|B414
 hand	B417	Giant Brazen Eye-Wheel (LA8): rim_sparks	attackBeat	enemy_la8_giant_brazen_eye_wheel|Pounce Chain|strike
@@ -226,6 +242,7 @@ hand	B420	Giant Dawn Lancer (LA8): lancer_stamp	attackBeat	enemy_la8_giant_dawn_
 hand	B420	Giant Dawn Lancer (LA8): lancer_stamp	bossBeat	enemy_la8_giant_dawn_lancer|B420
 hand	B430	family coin_spill: the Runner spills coins at each fifth of health	bossBeat	*|coins
 hand	B430	family coin_spill: the Runner spills coins at each fifth of health	bossBeat	enemy_la7_hob_horse_thief|B430
+hand	B430	family coin_spill: the Runner spills coins at each fifth of health	bossBeat	enemy_la1_fox_plunder_rider|B430
 hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la1_giant_gargoyle_hound|B441
 hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la2_giant_dire_wolf|B441
 hand	B441	family pant3: a giant pack beast pants before or after its Pounce Chain	bossBeat	enemy_la4_giant_jackal_raider|B441

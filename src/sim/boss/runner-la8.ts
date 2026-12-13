@@ -52,12 +52,16 @@
 import type { BossFight, Ctx, Json, Solid, Vec } from '../contract/index';
 import { CLOCKWISE, firstHit, leftOf, rightOf, solidGap } from '../contract/index';
 import { sayBeat, sayMoment } from './beats';
-import { angleTo, dist, footingOf, laySignOwn, namedOrNull, noRound, roundSolids, signOwn, unitOf } from './role';
+import { angleTo, dist, entryKeyBegins, footingOf, laySignOwn, namedOrNull, noRound, roundSolids, signOwn, unitOf } from './role';
 import type { Ring, Signature } from './role';
+import { runnerOwn } from './runner';
 import type { RunnerSeams } from './runner';
 
 /** The key of fight.own this signature keeps its state under. */
 export const RAILS_KEY = 'runner.la8';
+
+/** A wheel dropping onto a gold rail (game-plan/sound/cues.tsv, rail_clank), as the Chariot's entry says it: the cue's id, no measure. */
+const RAIL_CLANK = 'B403';
 
 /** The signature's name on its card (l.197), and the name its tell is said under. */
 const NAME = 'Rails';
@@ -385,6 +389,17 @@ export function rails(): Signature<RunnerSeams> {
       begin(_state, _ctx, fight) {
         const own: RailsOwn & Record<string, Json> = { on: false, leg: null, glint: null, visit: 0, up: false };
         laySignOwn(fight, RAILS_KEY, own);
+      },
+
+      /**
+       * The clank of its entry (game-plan/sound/cues.tsv, B403: "Entry key 4, and each time it rolls back
+       * onto a rail after Leap the Rail"; the map of the shared entry sound, game-plan/sound/coverage.tsv:
+       * "Treasury Chariot (LA8) with rail_clank at entry key 4 (line 184)"): said once under the cue's own
+       * id for this body, on the first tick of the key its row names; both forms'. No rail is entered and
+       * no leg taken by it: the state of the rails is `begin`'s and `stride`'s, as before.
+       */
+      entry(state, ctx, fight, body) {
+        if (entryKeyBegins(ctx, RAIL_CLANK, state.clock.tick, runnerOwn(fight).from)) sayMoment(ctx, body, RAIL_CLANK);
       },
 
       /**

@@ -584,6 +584,22 @@ export function runnerOwn(fight: BossFight): RunnerOwn {
   return ownOf<RunnerOwn>(fight, RUNNER_KEY);
 }
 
+/** The family's spilled coins (game-plan/sound/cues.tsv, coin_spill), as a Runner's entry says them: the cue's id, no measure. */
+const ENTRY_COINS = 'B430';
+
+/**
+ * The coins of a Runner's entry (the map of the shared entry sound, game-plan/sound/coverage.tsv: "<card>
+ * (<land>) with coin_spill at entry key <n>"): the family's cue, said once under the cue's own id for this
+ * body, on the first tick of the key its row names, of the entry begun on the bag's `from`. No coin is
+ * spilled by it: the coins of a fifth of its health are the role's own (`coins`). The kit says nothing on
+ * an entry key by itself: a land's signature whose card the map names calls this from its `entry`
+ * (beat.ts, BeatSeams.entry), and the cue is named here alone (the lead's ruling of Dec 4, 2026, 8:58 PM
+ * MT: a cue at one place of the folder).
+ */
+export function sayEntryCoins(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+  if (entryKeyBegins(ctx, ENTRY_COINS, state.clock.tick, runnerOwn(fight).from)) sayMoment(ctx, body, ENTRY_COINS);
+}
+
 /**
  * O158, WHAT OF A RUNNER OUTLIVES A FIGHT MADE ANEW AT A TAKE-UP FROM THE STORE (game-plan/
  * GAME-PLAN-exact-rules.md l.125, H4: "Preserve the saved Runner live-time budget: a running countdown

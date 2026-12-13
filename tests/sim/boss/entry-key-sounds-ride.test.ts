@@ -75,22 +75,26 @@ const ONE = 1;
 /**
  * THE SOUNDS OWED (R47; the keeper's row O3332): "<card>: <sound>", the map's own words. Each is asked today
  * at another moment than its key, or not in the entry at all (MEASURED by this file, Dec 12, 2026; the
- * record names the tick of each). OUT OF THE LIST since the keeper's row O3345 (the lead's br210, "ONCE, ON
- * ITS KEY"): the Hollow Herald's stilt step, the Treasury Chariot's rail clank and the Drowned Bell-Captain's
- * boot suction, whose lines of the data now name a moment on their key; they are held by (B).
+ * record names the tick of each).
+ *
+ * OUT OF IT since the keeper's row O3345 (the lead's br210, "ONCE, ON ITS KEY"): the Hollow Herald's stilt
+ * step, the Treasury Chariot's rail clank and the Drowned Bell-Captain's boot suction, whose lines of the
+ * data name a moment on their key; they are plain tests of (B).
+ *
+ * OUT OF IT since the head of the row O3543 (Dec 13, 2026; the data's three lines, then the roles' senders):
+ * the Quarrelmaster's click, the Hart's shrine straps (the stronger form's alone) and the Arbiter's halo
+ * click; they are plain tests of (B).
+ *
+ * OUT OF IT since the head of the row O3532 (Dec 13, 2026; the data's lines of the cues with their keys, then
+ * the roles' senders): the Warchief's stamp, the Fox's coins and hoof skid, the Mortarman's thump, the
+ * Marshal's shaft slam and the Bearer's censer swing; they are plain tests of (B).
+ *
+ * THE LIST AS THE TWO LINES JOIN (the lead's br224, Dec 13, 2026): what both lines took out is out. No
+ * sound is made an expected fail by the join.
  */
 const OWED: readonly string[] = [
-  'Brigand Quarrelmaster: quarrel_click',
-  'Skull-Banner Warchief: warchief_stamp',
-  'Fox Plunder-Rider: coin_spill',
-  'Fox Plunder-Rider: boar_hoof_skid',
-  'Reliquary Hart: shrine straps',
   'Marsh-Gas Ferryman: jar tick',
-  'Icebound Mortarman: stone mortar thump',
-  'Marshal of Ruin: iron banner shaft slam',
   'Ember Wyrm: clinking collar chains',
-  'Smoke-Chain Bearer: censer_swing_whoosh',
-  'Arbiter of Rays: arbiter_halo_click',
   'Seraph of the Long Watch: seraph_wingbeat_turn',
 ];
 
