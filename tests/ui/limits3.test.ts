@@ -20,10 +20,17 @@ import { READS_FILES_MS } from './fit/patience';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const BINDERS = join(HERE, 'binders');
+/** The tests of the kit's register (src/ui/kit-register.ts, G3's by the lead's ruling) stand in a folder of their own: every test file of it is G3's. */
+const KIT_REGISTER = join(HERE, 'kit-register');
 const TEST_FILE = /\.test\.ts$/;
-/** G3's binder tests are the ones that stand on G3's helpers; the painter's tests and these are the rest. */
+/**
+ * G3's binder tests are the ones that stand on G3's helpers; the rest are known by their names: the painter's
+ * tests, the seat's (src/ui/seat.ts), the tests of a word's middle on its container (tests/ui/words-middle.mjs)
+ * and these.
+ */
 const MINE_BY_IMPORT = /from '\.\/(?:binders\/)?screens3_helpers'/;
-const MINE_BY_NAME = /^(?:paint-.+|line-break|kit_lacking|own-words|limits3)\.test\.ts$/;
+const MINE_BY_NAME = /^(?:paint-.+|line-break|kit_lacking|own-words|limits3|seat(?:-.+|ed-caps)?|words-middle(?:-.+)?)\.test\.ts$/;
+const mineByName = (name: string): boolean => MINE_BY_NAME.test(name);
 /** The first import of a file, whatever it is. */
 const FIRST_IMPORT = /^import\b[^;]*;/m;
 // The least of a test that reads the carried files, or the longer least of one that rides the real loop
@@ -75,8 +82,8 @@ const testFilesOf = (dir: string): string[] =>
   readdirSync(dir).filter((name) => TEST_FILE.test(name)).map((name) => join(dir, name));
 const mine = (): string[] => {
   const byImport = [...testFilesOf(BINDERS), ...testFilesOf(HERE)].filter((path) => MINE_BY_IMPORT.test(readFileSync(path, 'utf8')));
-  const byName = testFilesOf(HERE).filter((path) => MINE_BY_NAME.test(path.slice(HERE.length + 1)));
-  return [...new Set([...byImport, ...byName])].sort();
+  const byName = testFilesOf(HERE).filter((path) => mineByName(path.slice(HERE.length + 1)));
+  return [...new Set([...byImport, ...byName, ...testFilesOf(KIT_REGISTER)])].sort();
 };
 const short = (path: string): string => path.slice(HERE.length + 1);
 /** The text of the module a file takes the least from; nothing where it takes none. */
@@ -126,6 +133,31 @@ describe("the time limit of G3's tests", () => {
       return hooksOnVitestsOwn(text, takenBy(path, text)).map((hook) => `${short(path)} ${hook}`);
     });
     expect(bare).toEqual([]);
+  });
+});
+
+describe("the list of G3's test files the guard reads", () => {
+  it("holds the seat's tests, the tests of a word's middle and the kit register's folder beside the binders' and the painter's", () => {
+    const names = mine().map(short);
+    const kinds: [string, (name: string) => boolean][] = [
+      ['binders', (name) => name.startsWith(`${short(BINDERS)}/`)],
+      ['kit-register', (name) => name.startsWith(`${short(KIT_REGISTER)}/`)],
+      ['paint', (name) => name.startsWith('paint-')],
+      ['seat', (name) => name.startsWith('seat')],
+      ['words-middle', (name) => name.startsWith('words-middle')],
+    ];
+    console.log(`limits3: the guard reads ${names.length} test files of G3: ${kinds.map(([kind, is]) => `${kind} ${names.filter(is).length}`).join(', ')}`);
+    expect(kinds.filter(([, is]) => !names.some(is)).map(([kind]) => kind)).toEqual([]);
+    // Every test file of the kit register's folder is on the list, and this file is.
+    expect(testFilesOf(KIT_REGISTER).map(short).filter((name) => !names.includes(name))).toEqual([]);
+    expect(names).toContain(short(fileURLToPath(import.meta.url)));
+  });
+
+  it('a made name: a test file of the seat, of the seated capitals, of a word\'s middle and of the painter is G3\'s; a file that is no test, or another\'s by its name, is not', () => {
+    const test = (name: string): string => `${name}.test.ts`;
+    expect(['seat', 'seat-made', 'seated-caps', 'words-middle', 'words-middle-made', 'paint-made', 'line-break'].map(test).filter((name) => !mineByName(name))).toEqual([]);
+    expect(['seats', 'seated', 'words-middles', 'words', 'paint', 'kit-made', 'made'].map(test).filter(mineByName)).toEqual([]);
+    expect(['seat-made.ts', 'words-middle.mjs', 'seat-made.test.tsx'].filter(mineByName)).toEqual([]);
   });
 });
 
