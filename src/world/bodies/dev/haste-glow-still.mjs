@@ -55,10 +55,14 @@ const WAYS = { narrow: 2, wide: 4 };
 const BREATHS_A_HASTE = 3, LOW = 0.5;
 /**
  * The page's own: how the glow is made of shapes (dev.ts, outlineStill). STEPS shapes round in each of ROUNDS rounds; PEAK is the
- * strength aimed at hard at the body's edge at the breath's highest. A shape's own strength follows from it: about half the shapes
- * lie over a pixel just outside a straight edge, and strengths laid over one another multiply what they leave through.
+ * strength aimed at hard at the body's edge at the breath's highest. A shape's own strength follows from it: COVER of the shapes
+ * lie over a pixel just outside the edge, and strengths laid over one another multiply what they leave through.
+ * PICK, the sheet's own (kit/REQUESTS.md l.158, R142, gives the look, "a soft glow", and is silent on any reckoning of it): COVER
+ * is a fifth. STATED (the first run of these stills, Dec 13, 2026, with a half in its place: on flat black, one pixel outside the
+ * body, the strength came to 0.34 to 0.37 in the narrow way and 0.48 to 0.49 in the wide one, not to PEAK: about a sixth and a
+ * quarter of the shapes lay over such a pixel of this small, round body); a fifth lies between the two. Undo: another share here.
  */
-const STEPS = 12, ROUNDS = 4, PEAK = 0.75;
+const STEPS = 12, ROUNDS = 4, PEAK = 0.75, COVER = 1 / 5;
 /** The page's own: how far apart the three stand, as a share of the two neighbours' stills alone (each stands clear of the other). */
 const APART = 0.9;
 /** The three ticks of one breath the sheet shows, as shares of the breath. */
@@ -109,8 +113,8 @@ try {
         shown: BREATHS.map(([word, part]) => ({ word, tick: period * part, share: LOW + (1 - LOW) * (1 - Math.cos(2 * Math.PI * part)) / 2 })),
       };
       if (breath.shown.some((s) => !Number.isSafeInteger(s.tick))) throw new Error(`a breath of ${period} ticks: its quarter and its half are not whole ticks`);
-      // one shape's strength for a strength of PEAK * share hard at the body's edge (half of the shapes lie over such a pixel)
-      glowOf = (way, share) => ({ rgb: named.rgb, alpha: 1 - (1 - PEAK * share) ** (2 / (STEPS * ROUNDS)), reachPx: ways[way].reachPx, rounds: ROUNDS, steps: STEPS });
+      // one shape's strength for a strength of PEAK * share hard at the body's edge (COVER of the shapes lie over such a pixel)
+      glowOf = (way, share) => ({ rgb: named.rgb, alpha: 1 - (1 - PEAK * share) ** (1 / (STEPS * ROUNDS * COVER)), reachPx: ways[way].reachPx, rounds: ROUNDS, steps: STEPS });
     }
     for (const place of PLACES) {
       const f = FLOORS[name]?.[place];
@@ -169,7 +173,7 @@ try {
   writeFileSync(at(`${OUT}/HASTE-GLOW.json`), JSON.stringify({
     browser: version, drawing, seed, floors: { file: FLOORS_FILE, sha256: sha(readFileSync(at(FLOORS_FILE))) },
     bodies: { plain: GUARD, hasted: GUARD, elite: ELITE },
-    glow: { rgb: named.rgb, goldRgb: named.goldRgb, paleRgb: named.paleRgb, share: named.share, steps: STEPS, rounds: ROUNDS, peak: PEAK, shapesAGuard: STEPS * ROUNDS, ways },
+    glow: { rgb: named.rgb, goldRgb: named.goldRgb, paleRgb: named.paleRgb, share: named.share, steps: STEPS, rounds: ROUNDS, peak: PEAK, cover: COVER, shapesAGuard: STEPS * ROUNDS, ways },
     rim: named.rim, breath, apart: APART, windows,
   }, null, 1));
   console.log(`bodies haste glow: ${version}, ${drawing}`);
