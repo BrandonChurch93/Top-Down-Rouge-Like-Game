@@ -778,6 +778,25 @@ export function stickStep(aim: { x: number; y: number } | null, leaned: boolean)
   if (aim === null || leaned || aim.y === 0 || Math.abs(aim.y) < Math.abs(aim.x)) return 0;
   return aim.y > 0 ? 1 : -1;
 }
+/**
+ * NO PRESS CHANGES A THING THE PLAYER CANNOT SEE (the lead's term on O3110, Dec 12, 2026, 4:09 PM MT: "while the
+ * focus stands outside the window, an arrow or a press of confirm first turns the list to the focus and changes
+ * nothing by that press"). After a page the ring may stand on a control its list shows whole no more (the app's
+ * builder's pick: the ring stays on its control). The places the lists take INSTEAD of the press, or null where
+ * the press goes its way: no page stood the list off the focus (`paged`), the intent is neither an arrow
+ * (`focus`) nor confirm, or the control stands whole (`moved` null: ./lists `placesFor` of the control in
+ * focus, the road the focus moves a list by).
+ * PICK (the term names "an arrow or a press of confirm"): the arrows of both ways and the stick's step, all
+ * `focus`; confirm; and A KEY THAT A ROW HOLDS (the type `Intent`: `confirms`, `moves`), which the taker turns
+ * into confirm or the focus's move on a screen that does not read the row (the app's builder's word of Dec 12,
+ * 4:16 PM MT). PICK, his: such a key turns the list first on a screen that reads its row too, wider by a hair.
+ * Every other intent (back, a tab, a page more) goes its way. PICK: asked after a page alone; a list a
+ * wheel or a finger moved off the focus is as it was before this row (LEAD-RULINGS.md LR363: "a wheel or a drag
+ * after it moves the list freely"). To undo: return null.
+ */
+export function shownFirst(intent: Intent, paged: boolean, moved: Record<string, number> | null): Record<string, number> | null {
+  return paged && (intent.kind === 'focus' || intent.kind === 'confirm' || intent.confirms === true || intent.moves !== undefined) ? moved : null;
+}
 /** The control of the tab that is open on a screen of the Store's kind or of the Codex; undefined on every other screen. */
 function openTab(core: Core, screen: ScreenNow): string | undefined {
   if (STOCK_SCREENS.includes(screen.id)) {

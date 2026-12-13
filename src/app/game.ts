@@ -74,7 +74,7 @@ import { HeardSession, createSoundDoor } from './sound-door';
 import { roleAmong } from './sound-signals';
 import { wireDoorways } from './doors';
 import { asksAtLift, boxPressed, pasteHeard, pasteKeys } from './code-hand';
-import { Focus, listens, oneEach, pageList, pageStep, pagedTo, stickStep, tabbed, takeIntent } from './inputs/intents';
+import { Focus, listens, oneEach, pageList, pageStep, pagedTo, shownFirst, stickStep, tabbed, takeIntent } from './inputs/intents';
 import { WHEEL_REST_S, alongOf, barDragged, carriedFrom, barPressed, caughtOn, dragged, openedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, travelOf, wheelReader, wheeled } from './inputs/lists';
 import { reasonPress, tipOverPage } from './paused-reason';
 import type { Intent } from './inputs/intents';
@@ -594,6 +594,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let padAim: { x: number; y: number } | null = null;
   /** The right stick was out of its rest at the read before: it steps no list until it has been at rest (src/app/inputs/intents.ts, `stickStep`). */
   let aimLeaned = true;
+  /** The screen whose list a page stood (`pageBy`), until the next arrow or confirm has been answered (./inputs/intents, `shownFirst`). */
+  let paged: string | null = null;
   /** The lean of the controller's stick or D-pad as last read; null: no controller is there (src/app/steer-rest.ts `Held.lean`). */
   let padLean: { x: number; y: number } | null = null;
   /** The steer the page's devices told last, and the rest owed for it (src/app/steer-rest.ts). */
@@ -1618,14 +1620,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   function intent(i: Intent): void {
     refresh();
+    // AFTER A PAGE, THE FOCUS OUT OF SIGHT (the lead's term on O3110): an arrow or confirm first turns the list to
+    // the focus and changes nothing by that press (./inputs/intents, `shownFirst`).
+    const shown = shownFirst(i, paged === core.screen().id, focusPlaces());
+    if (shown !== null) { paged = null; scrollAt = shown; refresh(); return; }
     if (i.kind === 'confirm') pressedOn(focus.peek(core.screen(), controlsNow()));
     // A PAGE OF THE LIST (the keeper's row O3110, floor reader 7's fault 40; GAME-PLAN-settings.md l.296: on the
     // Codex's three "Arrows/`PageUp`/`PageDown` scroll" and "D-pad/Right Stick/`LT`/`RT` scroll"): Page Up, Page
     // Down and, where no plinth stands, the row "Turn plinth left / Page up" and its fellow (l.264, l.265). Which
     // screen, which list and how far are src/app/inputs/intents.ts's (`pageStep`, `pageList`, `pagedTo`); the
-    // list is stood here as the wheel stands it. The focus stays where it was: the next arrow moves the list to it.
+    // list is stood here as the wheel stands it. The focus stays where it was: the next arrow or confirm turns the list to it and does no more (`shownFirst`).
     const page = pageStep(core.screen().id, controlsNow(), i);
     if (page !== 0) { pageBy(page); return; }
+    paged = null;
     takeIntent(core, focus, controlsNow(), i);
   }
   /** Stand the list of the screen a page on (`intent`, above); nothing where no list is longer than its box. */
@@ -1633,7 +1640,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (composed === null || stale) return;
     const id = focus.peek(core.screen(), controlsNow());
     const list = pageList(composed.scrolls, composed.controls.find((c) => c.id === id)?.list);
-    if (list !== null) standAt(list.name, pagedTo(list, scrollAt[list.name] ?? 0, step));
+    if (list !== null) { standAt(list.name, pagedTo(list, scrollAt[list.name] ?? 0, step)); paged = core.screen().id; }
+  }
+  /** The places that show the control in focus whole, or null where it stands whole or no screen is composed (src/app/inputs/lists.ts, `placesFor`). */
+  function focusPlaces(): Record<string, number> | null {
+    if (composed === null || stale) return null;
+    const id = focus.peek(core.screen(), controlsNow());
+    return placesFor(composed.controls.find((c) => c.id === id && c.enabled), scrollAt);
   }
   /** The hand that stands, as one word: a key lifted under another hand, or under none, chooses nothing. */
   function handKey(): string {
