@@ -2,6 +2,20 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## Dec 12, 2026, 7:39 PM MT: O3451, A GUARD TEST: A BOSS'S, A GIANT'S AND THE RUNNER'S RING KEEP THE FIELD'S FLOWERS AND SMALL STONES; GREEN AT ITS BIRTH, SAID PLAINLY; THE PAIR'S HEAD 2740be23 STANDS AT ORIGIN
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE PAIR'S HEAD: 2740be23416ea5b84adf4a7061ff9a618c0304f5 on origin agent/floors_builder-o244-lord-ring (PASSED by floor reader 2 at 7:35:02 PM MT; pushed forward over 61eb1c97 at 7:35:50 PM MT, read back). Mailed to the lead at 7:36 PM MT with the three pictures. HIS fb90 of 7:37 PM MT: the pictures are in his hands, "I have NOT looked at them yet, and the pick is not shown on the phone before I have."
+- THE ROW: O3451 of the keeper's list (rev 316), the lead's pick fb89 (1): "a boss ring, a giant ring and the Runners ring stay as they are, the fields flowers and small stones standing; no code now. It goes to Brandon as an open pick". A WORKING PICK, NOT APPROVED.
+- THE TEST: tests/world/floors/other-rings-keep-tufts.test.ts, new, one file, no code of the game. GREEN AT ITS BIRTH: the rule holds today, so there is no red to show and no cure; it is a guard that goes red when a ring of another role is handed to the floor or the floor clears on something else than the ring it is handed. Through the scene's own list (SceneModel on the scene's stored picture, at a view of 1 by name, the three windows) and the floor's own painter it holds: (1) for every role word the data's levels give a giant (the first word of `giantOf`) and a boss (`role`), and for a role not told, a LOCKED ring leaves the ground's item without a ring and otherwise the same; (2) the floor painted from it has small stones and flowers inside that ring; (3) the contrast: the lord's word on the same state hands the ring and the floor painted from it has neither, every other picture the same. It types no number of the game (the radius is boss_arena_radius_L of the data).
+- MEASURED by it (`OTHER_RINGS=say`, held by no expect but the counts above zero): ten role words (four giants', six bosses', the Runner among them); in each of the three windows 3 pictures of small stones and 5 of flowers reach inside the ring and stand; with the lord's word the ground lays 8 pictures fewer (413 to 405 wide, 397 to 389 iPad, 391 to 383 upright phone).
+- NOT PROVEN, said plainly: I did not turn the scene's file to see this guard go red (src/scenes/level/ is not mine); what bites is clause (3), the same state with the lord's word.
+- RUN, each alone, niced, `--fsModuleCache=false`: the new file 1 file, 2 passed, 0 failed, 0 skipped (7:37:33 PM MT, and once more with the print); tsc --noEmit exit 0, no line; `node tools/skips.mjs --check` exit 0, PASS (170 rows; this file adds none). NOT RUN: the whole npm test, the build, the packer. Disk 3,146 MB free at 7:37 PM MT.
+- THE LEAD'S fb90 on my question: YES to my pick: "First make frames.json smaller in your own folder: a row of yours behind O3451, a failing test of its bytes first, ONE head. When it stands, say its bytes before and after, as source and as the first load sends them. THE MOVE to the levels start is NOT ordered now". The keeper's row: O3454. NEXT of mine.
+- O2869's AFTER STILLS: the prober, 7:38:11 PM MT: "after the whole test of the ninth is through; send me your makers call then and I place it on a seat that lays the pack; no second tree on yours."
+- NOT DONE: O3454; O2869's after stills; the six old-pack clauses of O244's test stay VOID, named, until the pack lands; the lead's look at the upright pair.
+
 ## Dec 12, 2026, 7:33 PM MT: O244, THE PAIR ON THE UPRIGHT PHONE IS LAID (1482x6365 px), A WORKING LOOK ON THE PACK OF TODAY, NOT APPROVED, NOT FINISHED; THE TWELVE .f32 OF MY SEAT ARE GONE (3,182 MB FREE); ROW O3451 IS MY NEXT
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
