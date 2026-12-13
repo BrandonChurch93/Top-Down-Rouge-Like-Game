@@ -31,7 +31,10 @@
 // PICK (src/sim/boss/skylord-la7.ts l.101 holds the cloud the Moth is lost at past its life; no line says how a cloud that was already thinning looks then):
 // it stands whole while the Moth is lost at it, since the knight hidden in it must be seen to be in it; it comes back as softly as it came where the item
 // tells the tick the search began at (`value`), and at once where it tells none. Undone by taking `back` out of dustCloudPuffs.
-// NO TAKE AND NO NEW FRAME: the two pieces are the steel part's kept dust (`fx-steel/dust-1`, `fx-steel/dust-2`: the pack every land shares), as the Ogre's
+// THE CLOUD'S OWN PUFFS (Dec 13, 2026; the lead's pr269, 2:42 AM MT: "YES, ONE take for a grey puff of the clouds own"): where the pack holds the six pieces
+// of the take (DUST_CLOUD_PUFFS) the cloud is made of them, each laid as its picture alone; where it does not (a pack made before the take), of the two kept
+// pieces of dust as written next, so that nothing is laid by a name the pack does not hold.
+// THE FIRST TAKE, NO NEW FRAME: the two pieces are the steel part's kept dust (`fx-steel/dust-1`, `fx-steel/dust-2`: the pack every land shares), as the Ogre's
 // shuffle dust (ogre.ts). The pack holds each piece at ONE size; a cloud this wide is many pieces, each laid larger than its own (DUST_CLOUD.large, marked there). THE GREY. PICK (the
 // card's "soft grey", l.132, with no value of it in the plan; the kept pieces are a warm tan): each piece's own SHAPE in a soft grey (WorldSink.shapeOf) with
 // the piece itself thin over it for its grain; a sink that makes no shape is laid the piece alone, greyed. Undone by `grey`, `tint` and their strengths.
@@ -117,8 +120,8 @@ export const DUST_CLOUD = {
   ownSmall: 1.1, ownLarge: 1.7, ownAlpha: 1, ownTint: 0xffffff, ownWhole: 4,
 } as const;
 
-/** One puff as it is laid: the piece, its place, its breadth (below 0: mirrored) and height in L, its turn, and its strength in 0..1 (0: not laid); `own`: a puff of the cloud's own, laid as its picture alone (declared, said of no puff yet). */
-export interface Puff { name: string; x: number; y: number; sx: number; h: number; rot: number; ax: number; ay: number; strength: number; own?: boolean }
+/** One puff as it is laid: the piece, its place, its breadth (below 0: mirrored) and height in L, its turn, and its strength in 0..1 (0: not laid); `own`: a puff of the cloud's own, laid as its picture alone. */
+export interface Puff { name: string; x: number; y: number; sx: number; h: number; rot: number; ax: number; ay: number; strength: number; own: boolean }
 
 /**
  * The puffs of one cloud at one moment, in the order they are laid (the upper first; an order that never changes while the cloud hangs).
@@ -127,8 +130,12 @@ export interface Puff { name: string; x: number; y: number; sx: number; h: numbe
 export function dustCloudPuffs(item: WorldItem, book: FrameBook, lifeTicks: number, now: number): Puff[] {
   const D = DUST_CLOUD;
   const R = item.size;
-  const frames = DUST_CLOUD_FRAMES.map((name) => ({ name, f: book(name) })).filter((p) => p.f);
+  // the cloud's own puffs where the pack holds all of them; else the two kept pieces of dust, never the two mixed
+  const puffs = DUST_CLOUD_PUFFS.map((name) => ({ name, f: book(name) }));
+  const own = puffs.every((p) => p.f);
+  const frames = own ? puffs : DUST_CLOUD_FRAMES.map((name) => ({ name, f: book(name) })).filter((p) => p.f);
   if (!(R > 0) || frames.length === 0) return [];
+  const small = own ? D.ownSmall : D.small, large = own ? D.ownLarge : D.large;
   const still = (item.flags & REDUCE_MOTION) !== 0;
   const fanned = item.state === DUST_CLOUD_FANNED;
   // the Moth is lost at it: the scene says no `until` (kinds.ts, PICK (d))
@@ -139,7 +146,7 @@ export function dustCloudPuffs(item: WorldItem, book: FrameBook, lifeTicks: numb
   let boxW = 0, boxArea = 0;
   for (const p of frames) { boxW += p.f!.wL / frames.length; boxArea += (p.f!.wL * p.f!.hL) / frames.length; }
   // a puff of the middle size
-  const mid = (D.small + D.large) / 2;
+  const mid = (small + large) / 2;
   boxW *= mid; boxArea *= mid * mid;
   const n = Math.max(1, Math.round((D.cover * Math.PI * R * R) / boxArea));
   const reach = Math.max(0, R - boxW * D.rimIn);
@@ -151,10 +158,12 @@ export function dustCloudPuffs(item: WorldItem, book: FrameBook, lifeTicks: numb
   const out: (Puff & { order: number })[] = [];
   for (let k = 0; k < n; k++) {
     const s = (w: number): number => shareOf(item.id, k, w);
-    const piece = frames[Math.floor(s(0) * frames.length) % frames.length]!, f = piece.f!;
     const rho = Math.sqrt((k + 0.5) / n), th = k * GOLDEN + whole; // the even place, the whole lay turned by the cloud's own share
     const rim = clamp01((rho - D.rimFrom) / (1 - D.rimFrom));
-    const size = mix(D.small, D.large, s(2));
+    // of the cloud's own puffs the tattered ones lie at the rim alone
+    const among = own && !(rim > 0) ? Math.min(D.ownWhole, frames.length) : frames.length;
+    const piece = frames[Math.floor(s(0) * among) % among]!, f = piece.f!;
+    const size = mix(small, large, s(2));
     const w = f.wL * size, h = f.hL * size;
     const ja = s(3) * TURN, jr = s(4) * D.jitter * between;
     const push = (s(5) * 2 - 1) * D.ragged * boxW * rim;
@@ -196,7 +205,7 @@ export function dustCloudPuffs(item: WorldItem, book: FrameBook, lifeTicks: numb
       strength *= Math.max(came, back) * (1 - gone);
     }
     if (!(strength > 0)) continue;
-    out.push({ name: piece.name, x, y, sx: s(16) < 0.5 ? -w : w, h, rot: (s(17) * 2 - 1) * D.turn, ax: f.ax, ay: f.ay, strength, order: by });
+    out.push({ name: piece.name, x, y, sx: s(16) < 0.5 ? -w : w, h, rot: (s(17) * 2 - 1) * D.turn, ax: f.ax, ay: f.ay, strength, own, order: by });
   }
   out.sort((a, b) => a.order - b.order);
   return out;
@@ -207,7 +216,8 @@ export function dustCloud(book: FrameBook, lifeTicks: number): WorldPainter {
   const D = DUST_CLOUD;
   return (item: WorldItem, sink: WorldSink): void => {
     for (const p of dustCloudPuffs(item, book, lifeTicks, sink.now ?? 0)) {
-      if (sink.shapeOf) {
+      if (p.own) sink.picture(p.name, p.x, p.y, p.sx, p.h, p.rot, D.ownTint, D.ownAlpha * p.strength, p.ax, p.ay);
+      else if (sink.shapeOf) {
         sink.shapeOf(p.name, p.x, p.y, p.sx, p.h, p.rot, D.grey, D.greyAlpha * p.strength, p.ax, p.ay);
         sink.picture(p.name, p.x, p.y, p.sx, p.h, p.rot, D.tint, D.pieceAlpha * p.strength, p.ax, p.ay);
       } else sink.picture(p.name, p.x, p.y, p.sx, p.h, p.rot, D.tint, D.aloneAlpha * p.strength, p.ax, p.ay);

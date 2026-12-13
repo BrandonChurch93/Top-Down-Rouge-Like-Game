@@ -107,7 +107,8 @@ if (typeof a.packed === 'string') {
         const name = `scratch-${part}-${piece.name}.png`;
         writeFileSync(at(`${OUT}/assets/${pack}/${name}`), bytes);
         json.sheets.push({ file: name, width: piece.size[0], height: piece.size[1], bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') });
-        json.frames[`${part}/${piece.name}`] = { sheet: json.sheets.length - 1, x: 0, y: 0, w: piece.size[0], h: piece.size[1], wL: piece.size[0] / json.pxPerL, hL: piece.size[1] / json.pxPerL, ax: piece.root_share[0], ay: piece.root_share[1], from: [from] };
+        // a piece that says its own `wL` and `hL` (assets-src/fx-steel/puff_scratch.mjs: a frame as the pack's own script cuts it, sharper than the pack's px a L) keeps them
+        json.frames[`${part}/${piece.name}`] = { sheet: json.sheets.length - 1, x: 0, y: 0, w: piece.size[0], h: piece.size[1], wL: piece.wL ?? piece.size[0] / json.pxPerL, hL: piece.hL ?? piece.size[1] / json.pxPerL, ax: piece.root_share[0], ay: piece.root_share[1], from: [from] };
       }
       writeFileSync(file, JSON.stringify(json));
       console.log(`effects still: ${index.pieces.length} scratch pieces of ${folder} listed in the copied pack ${pack} as ${part}/<name> (in no pack of the game)`);
