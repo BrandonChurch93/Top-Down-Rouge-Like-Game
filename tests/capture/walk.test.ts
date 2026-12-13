@@ -3,6 +3,7 @@
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { afterAll, describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { LAYOUTS, NOT_IN_PLAN, againstPlan, composedCounts, composedScreens, layoutNames, planScreens, readLayoutName, stillName, walkSteps } from '../../tools/lib/walk-list.mjs';
 import { pngSize, windowNames, windowsAsked } from '../../tools/lib/game-page.mjs';
 import { contactSheet, main, textAsked, wordsAsked } from '../../tools/walk.mjs';

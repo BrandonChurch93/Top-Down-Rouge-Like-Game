@@ -1,0 +1,255 @@
+{
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "tool": "assets-src/fx-flare/flash_guide.py",
+ "sources": {
+  "W": "https://www.w3.org/TR/WCAG22/ (2.3.1; general flash and red flash thresholds; relative luminance)",
+  "U": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+  "G": "https://www.w3.org/WAI/WCAG22/Techniques/general/G176"
+ },
+ "terms": {
+  "changeOfRelativeLuminance": 0.1,
+  "theDarkerStateBelow": 0.8,
+  "flashesInASecondOver": 3,
+  "fieldCssPx": [
+   341,
+   256
+  ],
+  "shareOfTheField": 0.25,
+  "safeAreaCssPx2": 21824,
+  "saturatedRedShare": 0.8,
+  "redDifferenceInTheUcsDiagramOver": 0.2,
+  "blockCssPx": 10,
+  "stretchSteps": 180,
+  "stepsInASecond_byName_sim_step_hz": 60
+ },
+ "window": "phoneUpright",
+ "main": null,
+ "head": "8bceeb8ed4626d73cd32b632a3b2806433aee2d5",
+ "words": {
+  "on": {
+   "replay": "judged/la1-1-none-seed-20261202-phone-upright.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "flashing": "on",
+   "sceneReduce": false,
+   "pictures": 180,
+   "steps": [
+    47236,
+    47415
+   ],
+   "ticks": [
+    46330,
+    46509
+   ],
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "deviceScale": 3,
+   "blockPx": 30,
+   "fieldPx": [
+    1023,
+    768
+   ],
+   "safeAreaPx": 196416,
+   "mostFlashesOfABlockInAOneSecondPeriod": 5,
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 21600,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 11700,
+    "thatWithinOneField_px": 11700,
+    "thatWithinOneField_cssPx2": 1300,
+    "shareOfTheSafeArea": 0.06,
+    "thatSecondBeginsAtStep": 47237,
+    "over": false
+   },
+   "byTheMoment": {
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 84600,
+    "thatInCssPx2": 9400,
+    "shareOfTheSafeArea": 0.431,
+    "largeTransitions": 0,
+    "mostLargeFlashesInAOneSecondPeriod": 0,
+    "over": false
+   },
+   "red": {
+    "blockStatesOfSaturatedRed": 34,
+    "mostPxOfSaturatedRedOnOnePicture": 6428,
+    "redTransitions": 0,
+    "mostRedFlashesOfABlockInAOneSecondPeriod": 0,
+    "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
+    "thatWithinOneField_px": 0,
+    "shareOfTheSafeArea": 0.0,
+    "over": false
+   },
+   "atCoarserBlocks": {
+    "20 css px": {
+     "mostFlashes": 4,
+     "pxOverInOneSecond": 10800,
+     "withinOneField_px": 10800,
+     "largeTransitions": 0
+    },
+    "60 css px": {
+     "mostFlashes": 4,
+     "pxOverInOneSecond": 32400,
+     "withinOneField_px": 32400,
+     "largeTransitions": 0
+    }
+   },
+   "overTheGuidesBar": false,
+   "byTheScreenAndTheEye": {
+    "mmPerPx_fromThePlan": 0.0553,
+    "planLine": "game-plan/BALANCE-feel.md l.59",
+    "theWholeAreaOfTheWorstSecond_mm2": 35.8,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 79
+   }
+  },
+  "reduced": {
+   "replay": "judged/la1-1-none-seed-20261202-phone-upright.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "flashing": "reduced",
+   "sceneReduce": false,
+   "pictures": 180,
+   "steps": [
+    47236,
+    47415
+   ],
+   "ticks": [
+    46330,
+    46509
+   ],
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "deviceScale": 3,
+   "blockPx": 30,
+   "fieldPx": [
+    1023,
+    768
+   ],
+   "safeAreaPx": 196416,
+   "mostFlashesOfABlockInAOneSecondPeriod": 5,
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 11700,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 6300,
+    "thatWithinOneField_px": 6300,
+    "thatWithinOneField_cssPx2": 700,
+    "shareOfTheSafeArea": 0.032,
+    "thatSecondBeginsAtStep": 47265,
+    "over": false
+   },
+   "byTheMoment": {
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 86400,
+    "thatInCssPx2": 9600,
+    "shareOfTheSafeArea": 0.44,
+    "largeTransitions": 0,
+    "mostLargeFlashesInAOneSecondPeriod": 0,
+    "over": false
+   },
+   "red": {
+    "blockStatesOfSaturatedRed": 34,
+    "mostPxOfSaturatedRedOnOnePicture": 6496,
+    "redTransitions": 0,
+    "mostRedFlashesOfABlockInAOneSecondPeriod": 0,
+    "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
+    "thatWithinOneField_px": 0,
+    "shareOfTheSafeArea": 0.0,
+    "over": false
+   },
+   "atCoarserBlocks": {
+    "20 css px": {
+     "mostFlashes": 3,
+     "pxOverInOneSecond": 0,
+     "withinOneField_px": 0,
+     "largeTransitions": 0
+    },
+    "60 css px": {
+     "mostFlashes": 2,
+     "pxOverInOneSecond": 0,
+     "withinOneField_px": 0,
+     "largeTransitions": 0
+    }
+   },
+   "overTheGuidesBar": false,
+   "byTheScreenAndTheEye": {
+    "mmPerPx_fromThePlan": 0.0553,
+    "planLine": "game-plan/BALANCE-feel.md l.59",
+    "theWholeAreaOfTheWorstSecond_mm2": 19.3,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 58
+   }
+  },
+  "off": {
+   "replay": "judged/la1-1-none-seed-20261202-phone-upright.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "flashing": "off",
+   "sceneReduce": false,
+   "pictures": 180,
+   "steps": [
+    47236,
+    47415
+   ],
+   "ticks": [
+    46330,
+    46509
+   ],
+   "windowPx": [
+    1179,
+    2556
+   ],
+   "deviceScale": 3,
+   "blockPx": 30,
+   "fieldPx": [
+    1023,
+    768
+   ],
+   "safeAreaPx": 196416,
+   "mostFlashesOfABlockInAOneSecondPeriod": 5,
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 11700,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 6300,
+    "thatWithinOneField_px": 6300,
+    "thatWithinOneField_cssPx2": 700,
+    "shareOfTheSafeArea": 0.032,
+    "thatSecondBeginsAtStep": 47265,
+    "over": false
+   },
+   "byTheMoment": {
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 86400,
+    "thatInCssPx2": 9600,
+    "shareOfTheSafeArea": 0.44,
+    "largeTransitions": 0,
+    "mostLargeFlashesInAOneSecondPeriod": 0,
+    "over": false
+   },
+   "red": {
+    "blockStatesOfSaturatedRed": 34,
+    "mostPxOfSaturatedRedOnOnePicture": 6467,
+    "redTransitions": 0,
+    "mostRedFlashesOfABlockInAOneSecondPeriod": 0,
+    "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
+    "thatWithinOneField_px": 0,
+    "shareOfTheSafeArea": 0.0,
+    "over": false
+   },
+   "atCoarserBlocks": {
+    "20 css px": {
+     "mostFlashes": 3,
+     "pxOverInOneSecond": 0,
+     "withinOneField_px": 0,
+     "largeTransitions": 0
+    },
+    "60 css px": {
+     "mostFlashes": 2,
+     "pxOverInOneSecond": 0,
+     "withinOneField_px": 0,
+     "largeTransitions": 0
+    }
+   },
+   "overTheGuidesBar": false,
+   "byTheScreenAndTheEye": {
+    "mmPerPx_fromThePlan": 0.0553,
+    "planLine": "game-plan/BALANCE-feel.md l.59",
+    "theWholeAreaOfTheWorstSecond_mm2": 19.3,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 58
+   }
+  }
+ }
+}

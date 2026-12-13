@@ -176,3 +176,38 @@ test('word overrides: the data equals the plan plus the rows: the check names a 
   assert.deepEqual(silent.map((x) => x.split(': ')[0]), [key, key]);
   assert.ok(silent.some((x) => /the plan line does not hold the key and the string/.test(x)) && silent.some((x) => /changes the words and the data does not say so/.test(x)));
 });
+
+test('word overrides: on made words each fault of a curly bracket is told by its own words; a Room with a measure of nought or less is no Room; the longest form and the fit are said as they are', () => {
+  const says = (f, message) => assert.throws(f, (e) => { assert.ok(e instanceof WordOverrideError, e.stack); assert.equal(e.message, message); return true; }, message);
+  // the bracket that holds no name: the words from it on are said, 24 letters of them
+  const open = 'A {12 and many more words that run on}';
+  says(() => lay(head + row({ new_words: open })), `made.tsv:2: a curly bracket of zz.test.words stands open or holds no blank's name: ${JSON.stringify(open.slice(2, 26))}`);
+  says(() => lay(head + row({ new_words: 'A } b' })), 'made.tsv:2: a curly bracket of zz.test.words closes what was not opened');
+  says(() => lay(head + row({ new_words: '{n} } {n}' })), 'made.tsv:2: a curly bracket of zz.test.words closes what was not opened');
+  says(() => lay(head + row({ new_words: '{n, plural, one {a}' })), 'made.tsv:2: a curly bracket of zz.test.words stands open');
+  // a Room: each of its three measures alone at nought, under nought, or gone
+  for (const name of Object.keys(ROOM)) {
+    for (const v of [0, -1, undefined]) {
+      const p = plan(); p.provenance['zz.test.words'].room = { ...ROOM, [name]: v };
+      says(() => lay(head + row(), p), 'made.tsv:2: zz.test.words has no Room written as width/size/lines on plan/text.md:7, so the fit of its new words cannot be judged');
+    }
+  }
+  // the string at its longest: a blank at its value, a plural at the first of its longest whole forms, nothing after the last bracket
+  assert.equal(atLongest('A {n}', { n: '99' }), 'A 99');
+  assert.equal(atLongest('{n}', { n: '99' }), '99');
+  assert.equal(atLongest('{ n } b', { n: '99' }), '99 b');
+  assert.equal(atLongest('{n, plural, one {ab} other {cd}}', { n: '9' }), 'ab');
+  assert.equal(atLongest('{n, plural, one {ab} other {cde} few {xyz}}', { n: '9' }), 'cde');
+  assert.equal(atLongest('{n, plural, one {# {m}} other {#}} z', { n: '9', m: 'mm' }), '9 mm z');
+  assert.equal(atLongest('', {}), '');
+  // the fit: no words are one empty line; a word longer than a line does not fit though the lines are few
+  assert.deepEqual(fitOf('', ROOM, MODEL), { capitals: false, charsPerLine: 5, lines: 1, longestLine: 0, fits: true });
+  assert.deepEqual(fitOf('  ', ROOM, MODEL), { capitals: false, charsPerLine: 5, lines: 1, longestLine: 0, fits: true });
+  assert.deepEqual(fitOf('abcdefgh i', ROOM, MODEL), { capitals: false, charsPerLine: 5, lines: 2, longestLine: 8, fits: false });
+  assert.deepEqual(fitOf('i abcdefgh', ROOM, MODEL), { capitals: false, charsPerLine: 5, lines: 2, longestLine: 8, fits: false });
+  assert.deepEqual(fitOf('ab cd efg', ROOM, MODEL), { capitals: false, charsPerLine: 5, lines: 2, longestLine: 5, fits: true });
+  assert.deepEqual(fitOf('ab cd efg h', ROOM, MODEL), { capitals: false, charsPerLine: 5, lines: 2, longestLine: 5, fits: true });
+  assert.deepEqual(fitOf('ab cd efg hij', ROOM, MODEL), { capitals: false, charsPerLine: 5, lines: 3, longestLine: 5, fits: false });
+  assert.deepEqual(fitOf('AB 12', ROOM, MODEL), { capitals: true, charsPerLine: 2, lines: 2, longestLine: 2, fits: true });
+  assert.deepEqual(fitOf('12 34', ROOM, MODEL), { capitals: false, charsPerLine: 5, lines: 1, longestLine: 5, fits: true });
+});

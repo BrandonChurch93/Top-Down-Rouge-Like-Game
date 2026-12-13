@@ -11,6 +11,7 @@ import { bestiaryClasses, bestiaryLore, catalogue, lordFightOfLand, planTable, r
 import { hasWords, nameOf } from '../words';
 import { growHead, growOwnWords, needOf, ownNeeds, panesOf, reachHead, saidBy, wordWidth, type Way } from '../own-words';
 import type { FrameIn, Picked } from '../own-words';
+import { restCut } from '../chips-rest';
 import { COMMITTED, frameIn } from '../kit-register';
 import type { LayoutFile } from '../layouts';
 import { controlOf, entryOf, isDark, tabStep, wear } from './codex_armoury';
@@ -995,6 +996,8 @@ const bindView: Binder = (elements, ctx) => {
  */
 export const bind: Binder = codexHead((elements, ctx) => {
   bindView(elements, ctx);
+  // The land row rests with a cut chip at its edge where the nine do not fit (LR247 (19); ../chips-rest.ts).
+  restCut(named(elements, CHIPS), ctx.file);
   layPointedRules(elements);
 });
 

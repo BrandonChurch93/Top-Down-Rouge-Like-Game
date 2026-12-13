@@ -25,7 +25,12 @@ export async function openTs() {
     root: ROOT,
     logLevel: 'error',
     appType: 'custom',
-    server: { middlewareMode: true, hmr: false, watch: null },
+    // `ws: false` beside `hmr: false` (row O3107, the sheets builder's find of Dec 11, 2026, 5:51 AM MT): in the
+    // pinned Vite a server in middleware mode has no http server of its own, and with `hmr: false` alone it
+    // still opens its WebSocket server on a port of its own; a second loader open at the same time, in this
+    // command or in another, then writes "WebSocket server error: Port ... is already in use" on stderr.
+    // Vite gives the empty one only for `server.ws === false`. The loader serves no page and needs none.
+    server: { middlewareMode: true, hmr: false, ws: false, watch: null },
     optimizeDeps: { noDiscovery: true, include: [] },
   }));
   return {

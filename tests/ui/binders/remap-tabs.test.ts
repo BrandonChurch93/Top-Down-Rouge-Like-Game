@@ -30,6 +30,7 @@ import type { Device, RemapView } from '../../../src/ui/binders/remap_keys';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { carried, laps, pressable, ruled, uncontrolled, FAMILIES, TEXT_SIZES } from './g2-kit';
+import { unfixed } from './remap-fixed';
 import type { Carried } from './g2-kit';
 
 const SCREEN = screens[0];
@@ -141,7 +142,8 @@ describe('Remap keys by what is attached (GAME-PLAN-settings.md l.309)', () => {
     expect(untold.device).toBe(KEYBOARD);
     for (const { family, size } of WINDOWS) {
       const of = opening(family, size);
-      expect(uncontrolled(shown(of, untold)), of.name).toEqual(ruled(of.file.elements));
+      // But for the switch on a fixed binding's slot (./remap-fixed; fault 44).
+      expect(unfixed(uncontrolled(shown(of, untold))), of.name).toEqual(ruled(of.file.elements));
     }
   });
 

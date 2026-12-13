@@ -18,14 +18,17 @@ import { standInPart } from '../compose';
 import { ITEM_IDS, itemOf as pictureItem, showItem } from '../item-art';
 import { inkAslantOf, sizeOf, tallnessOf } from '../item-shapes';
 import { COMMITTED } from '../kit-register';
+import { heldLayout, layoutPath } from '../layouts';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { linesTold } from '../line-break';
 import { lineCount, needOf, wordWidth } from '../own-words';
 import { layPointedRules } from '../pointed-rule';
 import { sizeAt } from '../text-size';
 import { designBox, ownMargin } from '../window-rule';
+import type { Family } from '../window-rule';
 import { nameOf, words as said } from '../words';
-import { firstChestLesson, firstChestLessonBox, layFirstChestLesson } from './g2/first-chest-lesson';
+import { firstChestCollectLesson, firstChestLesson, firstChestLessonBox, layFirstChestCollectLesson, layFirstChestLesson, roomForFirstChestCollectLesson } from './g2/first-chest-lesson';
+import { CHEST_COLLECT, holdsLesson } from './teach_captions';
 
 export const screens = ['chest'] as const;
 
@@ -1633,6 +1636,32 @@ export const bind: Binder = (elements, ctx) => {
   layWarPills(elements, isCut);
 };
 
+/**
+ * PICK C1 (src/ui/binders/g2/first-chest-lesson.ts; as src/ui/binders/first-hand-lesson.ts, H2): the chest's
+ * files are on hand under Node and in the dev page; in the built page they are read where the page holds them
+ * (src/ui/layouts.ts `heldLayout`; src/app/forms.ts holds every moment of the ride's screens).
+ */
+const WHOLE: boolean = import.meta.env.SSR || import.meta.env.DEV;
+const chestFiles: Record<string, LayoutFile> = WHOLE ? import.meta.glob<LayoutFile>('../layouts/chest/*.json', { import: 'default', eager: true }) : {};
+/** A file of the chest by its path of `layoutPath` (it begins at src/ui; from this folder the same file is one step further up), or null where it is not on hand. */
+const chestFile = (path: string): LayoutFile | null => chestFiles[`.${path}`] ?? heldLayout(path);
+
+/**
+ * THE APP'S QUESTION (src/app/core.ts, chestLessonStep; LR497: a lesson drawn without its plate is not marked
+ * as shown): whether the page of the screen that stands lays the plate of Collect's lesson. The answer is the
+ * binder's own: the screen's file of the family and Text size is bound as the page binds it and read. Null
+ * where it cannot be said: the lesson is not due, another screen stands over the chest (Pause), or the file
+ * is not on hand.
+ */
+export function firstChestCollectLaid(state: State, ui: RunUi, screen: { id: string; moment: string | null }, family: Family, textPct: number): boolean | null {
+  if (firstChestCollectLesson(state, ui) === null || screen.moment === null || !(screens as readonly string[]).includes(screen.id)) return null;
+  const file = chestFile(layoutPath(screen.id, screen.moment, family, textPct));
+  if (file === null) return null;
+  const elements = structuredClone(file.elements);
+  bind(elements, { screen: screen.id, state, ui, file, sibling: (moment) => chestFile(layoutPath(screen.id, moment, family, textPct)) });
+  return holdsLesson(elements, CHEST_COLLECT);
+}
+
 /** The file bound, all but whether its chest is drawn; the chest it holds, or null. */
 function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContext): LayoutElement | null {
   if (state === null) return null;
@@ -1641,6 +1670,12 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
   bindHud(elements, state);
   const overlay = chestOf(state);
   if (overlay === null) return null;
+  // The first chest's lesson of Collect, on its summary (addendum 030, rule 13: "`run.teach.first_chest_collect`
+  // stays on the summary as built"; GAME-PLAN-text.md l.119; row O1054, the chest's half: the cards and chests'
+  // builder's lines under the second screens helper's yes of Dec 10, 2026, 6:49 PM MT). Its room in a pane of
+  // cards is made here, before a row is laid: the rows rest in the pane as it stands under the lesson.
+  const collectDue = byKey(elements, KEY_SKIP).length === 0 && firstChestCollectLesson(state, ui) !== null;
+  if (collectDue) roomForFirstChestCollectLesson(elements, file, byKey(elements, KEY_COLLECT)[0]);
   // The chest at its one size and on its one foot line, before the cards are laid over it.
   const stand = oneChest(elements, file, sibling, peak);
   const chest = state.field.chests.find((c) => c.id === overlay.chestId);
@@ -1724,6 +1759,34 @@ function lay(elements: LayoutElement[], { state, file, ui, sibling }: BindContex
     // file's own box as it does to a card (the upright phone, whose plate stands under the landing's chest).
     const meets = (other: LayoutElement): boolean => boxOf(plate!)[X]! < right(other) - HAIR && boxOf(other)[X]! < right(plate!) - HAIR && boxOf(plate!)[Y]! < bottom(other) - HAIR && boxOf(other)[Y]! < bottom(plate!) - HAIR;
     if (plate !== null && (cards.some(meets) || (stand !== null && peak && meets(stand)))) elements.splice(elements.indexOf(plate), 1);
+  }
+  // The plate of Collect's lesson, when the summary's rows stand where they stay: as far from Collect as the
+  // lessons' file of the family and Text size lays it.
+  if (collectDue) {
+    const plate = layFirstChestCollectLesson(elements, file, byKey(elements, KEY_COLLECT)[0]);
+    if (plate !== null) {
+      /** What of the chest stands on the page beside the plate: shown, not pinned, with words of the text table. */
+      const others = elements.filter((el) => el !== plate && el.hidden !== true && el.pin === undefined && el.box !== undefined && hasTableWords(el));
+      const meets = (other: LayoutElement): boolean => besideX(boxOf(plate), boxOf(other)) && boxOf(plate)[Y]! < bottom(other) - HAIR && boxOf(other)[Y]! < bottom(plate) - HAIR;
+      // PICK C3 (the lessons' file of the upright phone lays the plate 0.5 of its units over the foot of the
+      // summary's cards as this binder stacks them: the file composed other cards; no rule says which gives
+      // way by so little): cards that end under the plate's top push the plate down, as far as the next thing
+      // under it leaves it room and no further. THE UNDO: take these four lines out; the plate then gives way
+      // by C4 on that phone.
+      const over = Math.max(0, ...others.filter((el) => meets(el) && boxOf(el)[Y]! < boxOf(plate)[Y]!).map((el) => bottom(el) - boxOf(plate)[Y]!));
+      const room = Math.min(...others.filter((el) => besideX(boxOf(plate), boxOf(el)) && boxOf(el)[Y]! >= bottom(plate) - HAIR).map((el) => boxOf(el)[Y]! - bottom(plate)));
+      if (over > HAIR && over <= room + HAIR) plate.box = [boxOf(plate)[X]!, boxOf(plate)[Y]! + over, boxOf(plate)[W]!, boxOf(plate)[H]!];
+      // PICK C4 (as L3 above: no rule lays a plate on a reward or on a button): where the plate still meets a
+      // thing of the chest (Redraw, where it is bought, stands in the plate's place beside Collect; the gold
+      // of a chest of the most places), or does not stand whole in the family's design box (a summary whose
+      // Collect stands elsewhere than the lessons' file has it), the plate is not laid, and the app does not
+      // mark the lesson (`firstChestCollectLaid`; LR497: "drawn without it, the lesson is not marked as
+      // shown"). THE UNDO: take the line out; the plate then lies where the lessons' file has it, on what
+      // stands there.
+      const design = designBox(file.shape);
+      const whole = boxOf(plate)[X]! >= design.x - HAIR && right(plate) <= design.x + design.width + HAIR && boxOf(plate)[Y]! >= design.y - HAIR && bottom(plate) <= design.y + design.height + HAIR;
+      if (!whole || others.some(meets)) elements.splice(elements.indexOf(plate), 1);
+    }
   }
   // The calm frame of Reduce Motion holds no Skip (addendum 030, rule 10: "No moment moves. The chest stands as
   // the calm open-chest frame, which fades ... into the next decision"; rule 8 gives Skip to "every moving

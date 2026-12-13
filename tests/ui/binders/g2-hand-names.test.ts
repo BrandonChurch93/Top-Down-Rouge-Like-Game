@@ -86,10 +86,17 @@ const CARDS: readonly HandCard[] = [
   fallbackCard('gold'),
 ];
 
-/** The rows of cards of a file and the pane beside them, shown or not, in the file's order, each with its name. */
+/**
+ * The rows of cards of a file and the pane beside them, shown or not, in the file's order, each with its name.
+ * The pane's press is none of them (src/ui/binders/hand-detail.ts `handPane`, PICK P5: one clear thing the
+ * binder lays after the pane, of the pane's name, with no words; the keeper's row O2923): it is the one thing
+ * of the name that says its own control, which no file gives a row or a pane, so a hand bound has the rows its
+ * file carries. MEASURED Dec 10, 2026, 10:41 PM MT without this line, tests/ui whole on 03be2b22: this file
+ * alone red ("hand_fallback_only_sideways_phone_t125.json: 3 rows carried, 4 bound").
+ */
 function rowsOf(elements: readonly LayoutElement[]): { row: LayoutElement; name: LayoutElement | undefined }[] {
   return [...each(elements as LayoutElement[])]
-    .filter((el) => (el.role === 'row' && el.name.startsWith(CARD_ROW)) || el.name === PANE)
+    .filter((el) => (el.role === 'row' && el.name.startsWith(CARD_ROW)) || (el.name === PANE && el.control === undefined))
     .map((row) => ({ row, name: kids(row).find((kid) => kid.name.endsWith(NAME_TAIL) && kid.size !== undefined) }));
 }
 /** The names a hand shows. */

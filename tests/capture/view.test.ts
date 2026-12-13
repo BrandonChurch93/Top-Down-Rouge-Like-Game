@@ -2,6 +2,7 @@
 // name, and the names of the files. The pictures themselves are drawn in the machine's Chromium
 // (`npm run view -- --replay <file> --tick <n>`), not here.
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { CLOCKS, DIAGNOSTICS, FLASHINGS, OUT, askOf, fileNames } from '../../tools/view.mjs';
 import { headlessHashes } from '../../tools/views.mjs';
 import { SCROLLS, afterEndSaid, windowNames } from '../../tools/lib/game-page.mjs';

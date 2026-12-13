@@ -34,6 +34,13 @@
 // 220), six with their health marks 94 -> 220 (110 -> 240), twelve 104 -> 240 (140 -> 260); beside, six
 // 148 -> 322 (200 -> 340), twelve 280 -> 612 (320 -> 640). The square cut is as it was, and where the
 // square cut takes something the faded one is still no more parts than it (the clause below).
+// THE PRICE OF THE CURE OF ROW O2707 ON THE RING WITH ITS GAP (Dec 10, 2026; shapes.ts, stroke: its outline
+// goes about the hole as a drop of its own, two round lines about the hole's corners and a second kite):
+// its whole lines are 24 parts where they were 16, and every count of it grew by those eight (a scratch
+// copy of these clauses printed them on both trees), before -> after: one body 44 -> 52, six 188 -> 196,
+// six with their health marks 220 -> 228, twelve 222 -> 230; beside, six 322 -> 330, twelve 612 -> 620; the
+// square cut 66 -> 74, 270 -> 278, 378 -> 386, 486 -> 494. One ceiling was under the new count and was
+// raised: one body, faded, 50 -> 56. No other shape's count moved.
 import { describe, expect, it, vi } from 'vitest';
 import type { LaidBox, WorldItem, WorldSink } from '../../../src/contracts/world';
 import { cardOf, paintNumbers } from '../../../src/world/marks/index';
@@ -61,7 +68,7 @@ const MOST_BESIDE = { six: 340, twelve: 640 } as const;
 // The most parts one mark's two lines may be, by how many bodies stand across its outline: with the cut
 // square at each box, and with the fade laid by the fading box.
 const MOST = {
-  one: { square: 80, faded: 50 },
+  one: { square: 80, faded: 56 },
   six: { square: 300, faded: 220 },
   sixBars: { square: 430, faded: 240 },
   twelve: { square: 560, faded: 260 },

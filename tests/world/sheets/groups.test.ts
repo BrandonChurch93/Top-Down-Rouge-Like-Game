@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { levels, settingNumber } from '../../../src/data/index';
+import { catalogue, levels, settingNumber } from '../../../src/data/index';
 import { FURTHER_PICTURE, bodyLook, tougherFromLevel } from '../../../src/scenes/level/kinds';
 import { buildData, parseLevelId } from '../../../src/sim/contract/index';
 import { levelBodies } from '../../../src/sim/director/index';
@@ -164,6 +164,37 @@ describe('what a level shows, read from the made data', () => {
     // every fight of the level whose card the catalogue names is a need of every form
     expect(first.filter((n) => n.form === null).length).toBeGreaterThanOrEqual(row.fights.filter((f) => f.cardName !== undefined).length);
     for (const slot of eliteSlotBodies(LAND, 1).filter((s) => !s.named)) expect(first.some((n) => n.form === 'elite'), slot.name).toBe(true);
+  });
+
+  it('needs every fight of every land and level in every form, by its CARD\'s name and the lord by the land\'s: no fight is left to the first sight', () => {
+    // the test's own reading of the catalogue: the entry of a land's code and a shown name
+    const entry = (code: string, name: string): string | null => {
+      for (const group of Object.values(catalogue)) {
+        for (const id of group.order) if (group.items[id]!['Land']?.raw === code && group.items[id]!['Shown name']?.raw === name) return id;
+      }
+      return null;
+    };
+    let fights = 0, another = 0;
+    for (const l of levels) {
+      if (!l.code) continue;
+      for (const row of l.levels) {
+        const needs = needsOf(`${l.code}.${row.level}`)!;
+        for (const fight of row.fights) {
+          const at = `${l.code}.${row.level}, ${fight.raw}`;
+          const name = fight.lord === true ? l.lord?.name : fight.cardName;
+          expect(name, at).toBeDefined();
+          const id = entry(l.code, name!);
+          expect(id, `${at}: the catalogue names ${name}`).not.toBeNull();
+          expect(needs, at).toContainEqual({ look: id, form: null, picture: null });
+          fights += 1;
+          // a fight that says a body beside its card (a stronger form's name) is needed by the card
+          if (fight.lord !== true && fight.body !== undefined && fight.body !== fight.cardName) another += 1;
+        }
+      }
+    }
+    expect(fights).toBeGreaterThan(0);
+    // the clause has seen fights whose body is said another way than the card: the card's name is the one read
+    expect(another).toBeGreaterThan(0);
   });
 
   it('gives a level the groups of its own bodies, and the whole pack where the level or the pack names none', () => {

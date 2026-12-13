@@ -51,3 +51,40 @@ test('lord rules: a sentence that no longer reads so, a list of another length t
   fails({ [at('baseRest')]: line('baseRest').replace(/base rest: [\d.]+ s less/, 'base rest: 9.99 s less') }, /the table shows/);
   fails({}, /steps and \d+ lands/, lands + 1);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('lord rules: a gate that is a setting already, a share that is the whole, two gates of one share, keys that do not rise, a key at the end of its time, a time that is no number of the data, a table that is gone or of another count of rows, a row of another number or with a rest that is no number, each by its own name; a table of other columns under the sentence is passed over', () => {
+  const at = (key) => prov[key].line, line = (key) => lines[at(key) - 1];
+  const read = (change, s) => { const md = parseMd(lines.map((l, i) => change[i + 1] ?? l).join('\n')); return readLordRules({ file: prov.file, lines: md.lines }, md.tables, lands, s); };
+  const stops = (change, words, s = settings) => assert.throws(() => read(change, s), (e) => e instanceof LordRuleError && words.test(e.message), String(words));
+  // the gates
+  const [first, second] = view.gateShares.order.map((n) => view.gateShares.shares[n]);
+  stops({}, new RegExp(`:${at('gateShares')}: ${second.name} is a setting already; the view must read the setting$`), { ...settings, [second.name]: {} });
+  const whole = /Use the (\w+) per-gate keys/.exec(line('gateKeys_s'))[1];
+  assert.equal(view.gateKeys_s.times_s.length, first.denominator, 'the count word of the keys is the count of the parts of the whole');
+  const wholeWords = first.words.replace(/^\w+/, whole);
+  stops({ [at('gateShares')]: line('gateShares').replace(`\`${first.name}\` = ${first.words}`, () => `\`${first.name}\` = ${wholeWords}`) }, new RegExp(`: ${first.name} = ${wholeWords} is no share of the whole$`));
+  stops({ [at('gateShares')]: line('gateShares').replace(`\`${first.name}\` = ${first.words}`, () => `\`${first.name}\` = ${second.words}`) }, /: the first gate does not stand above the second$/);
+  // the keys: two of one time; the last at the end of its time; the time no number of the data
+  for (const key of ['gateKeys_s', 'deathKeys_s']) {
+    const k = view[key], [a, b] = k.times_s.map((t) => written(t, 2)), last = k.times_s.at(-1);
+    stops({ [at(key)]: line(key).replace(`${a}, ${b}`, () => `${a}, ${a}`) }, /: the keys' times do not rise$/);
+    stops({}, new RegExp(`: the last key stands at ${last} s and ${k.within} is `), { ...settings, [k.within]: { ...settings[k.within], value: last } });
+    stops({}, new RegExp(`: the data holds no number ${k.within}$`), { ...settings, [k.within]: undefined });
+    stops({}, new RegExp(`: the data holds no number ${k.within}$`), { ...settings, [k.within]: { ...settings[k.within], value: String(settings[k.within].value) } });
+  }
+  // the table of the base rest
+  const head = prov.baseRest.tableLine, row = (i) => head + 2 + i, rest = view.baseRest;
+  stops({ [head]: lines[head - 1].replace(/\| /g, '| x') }, /: no table with a column ".*" follows the sentence$/);
+  stops({ [row(lands - 1)]: `${lines[row(lands - 1) - 1]}\n${lines[row(lands - 1) - 1]}` }, new RegExp(`:${head}: the table has ${lands + 1} rows and the plan ${lands} lands$`));
+  stops({ [row(0)]: lines[row(0) - 1].replace(/^\| \d+\. /, '| x. ') }, /: the row does not open with "1\. "$/);
+  stops({ [row(1)]: lines[row(1) - 1].replace(/^\| \d+\. /, () => `| ${lands + 1}. `) }, /: the row does not open with "2\. "$/);
+  const shown = `| ${written(rest.shown_s[0], 3)} |`;
+  assert.ok(lines[row(0) - 1].includes(shown));
+  stops({ [row(0)]: lines[row(0) - 1].replace(shown, () => `| x${written(rest.shown_s[0], 3)} |`) }, /: the base rest "x[\d.]+" is no number$/);
+  stops({ [at('baseRest')]: line('baseRest').replace(`${written(rest.start_s, 2)} s less`, () => `${written(rest.start_s + rest.drop_s, 2)} s less`) }, new RegExp(`:${row(0)}: the table shows ${written(rest.shown_s[0], 3)} and the sentence of line ${at('baseRest')} gives ${rest.start_s + rest.drop_s} for land 1$`));
+  // a table of other columns between the sentence and its own
+  const cells = lines[head - 1].split('|').slice(1, 3).map((c) => `x${c.trim()}`);
+  const other = [`| ${cells.join(' | ')} |`, `| ${cells.map(() => '---').join(' | ')} |`, `| ${cells.join(' | ')} |`];
+  assert.deepEqual(clone(read({ [at('baseRest')]: `${line('baseRest')}\n\n${other.join('\n')}\n` }, settings).value), view);
+});

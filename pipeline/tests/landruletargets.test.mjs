@@ -84,3 +84,39 @@ test('land rule targets: a heading, a column, a cell or a sentence that no longe
   fails(withLine(prov.reviewLine, (l) => l.replace(r.sampleLevels.raw, r.sampleLevels.raw.replace(` and ${r.sampleLevels.levels.at(-1)}`, ` and ${view.levels.to + 1}`))), /lies outside the table's levels/);
   fails(withLine(prov.reviewLine, (l) => `Other words. ${l}`), /0 lines under the table open with/);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('land rule targets: the section as the last of its file, a sentence said again outside its lines, a count from a number to itself are read; two tables, a column or a cell too many, a row with no rule, a table with no row and two counts of which one has no words stop the build, each by its own name', () => {
+  const view = views.landRuleTargets, first = view.order[0], row = prov.rules[first].line, r = view.review;
+  const cell = (n, at, f) => withLine(n, (l) => { const c = l.split('|'); c[at] = f(c[at]); return c.join('|'); });
+  // the section as the last of its file, the review its last line
+  const after = lines.findIndex((l, i) => i >= prov.headingLine && l.startsWith('#'));
+  const tail = lines.slice(0, after < 0 ? lines.length : after);
+  while (tail.at(-1).trim() === '') tail.pop();
+  assert.equal(tail.length, prov.reviewLine, 'the review is the last line of the section');
+  assert.deepEqual(made(tail.join('\n')).value, view);
+  // a sentence said once more where it is not looked for: above the heading, and in the line after the review
+  assert.deepEqual(made(withLine(prov.headingLine, (l) => `${view.levels.raw}\n${l}`)).value, view);
+  assert.deepEqual(made(withLine(prov.headingLine, (l) => `${view.lowLevels.raw}\n${l}`)).value, view);
+  assert.deepEqual(made(withLine(prov.reviewLine, (l) => `${l}\n${r.droughtS.raw}`)).value, view);
+  // a count of starts from a number to itself
+  const level = made(cell(row, 4, (c) => c.replace(/(\d+) to \d+/, (_, a) => `${a} to ${a}`))).value.rules[first].starts[0];
+  assert.equal(level.min, level.max);
+  assert.equal(level.min, view.rules[first].starts[0].min);
+  // the table: a second one, a column more, a row with a cell more, a row with no rule, no row
+  const tableLines = lines.slice(prov.line - 1, prov.rules[view.order.at(-1)].line);
+  fails(withLine(prov.reviewLine, (l) => `${l}\n\n${tableLines.join('\n')}\n`), /: 2 tables stand under /);
+  const wider = lines.map((l, i) => (i >= prov.line - 1 && i < prov.line - 1 + tableLines.length ? `${l}${l.split('|').at(-2)}|` : l)).join('\n');
+  fails(wider, new RegExp(`:${prov.line}: the table has ${tableLines[0].split('|').length - 1} columns; ${tableLines[0].split('|').length - 2} are read$`));
+  fails(withLine(row, (l) => `${l}${l.split('|').at(-2)}|`), new RegExp(`:${row}: the row has ${tableLines[0].split('|').length - 1} cells`));
+  fails(cell(row, 1, () => ' '), new RegExp(`:${row}: the row has `));
+  const rowLines = new Set(view.order.map((n) => prov.rules[n].line));
+  fails(lines.filter((_, i) => !rowLines.has(i + 1)).join('\n'), /the table under ".*" has no row$/);
+  // two counts, one of them with no words of what it counts
+  const count = /\d+ to \d+/.exec(lines[row - 1].split('|')[4])[0];
+  fails(cell(row, 4, () => ` ${count}; ${count} of these `), /gives 2 counts and one of them without the words of what it counts$/);
+  // a column that no longer reads so is named with the words it should read
+  const header = lines[prov.line - 1].split('|').map((c) => c.trim());
+  fails(cell(prov.line, 3, (c) => `${c.trimEnd()} more `), new RegExp(`column 3 reads "${header[3]} more" and no longer "${header[3]}"$`));
+  fails(cell(prov.line, 2, (c) => `${c.trimEnd()} more `), /column 2 reads ".* more" and no longer "[^"]*<n> to <n>"$/);
+});

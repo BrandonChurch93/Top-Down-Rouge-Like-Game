@@ -149,3 +149,57 @@ test('hand names: a line of the rule that is gone or reads otherwise in one of i
   // a file the clone and the plan commit do not hold: the reader's fault comes through
   assert.throws(() => made(() => { throw new Error('not in this clone'); }), /not in this clone/);
 });
+
+// A made-up rule and a made-up type scale: the ladder a rung at the floor and a step of one give, the lines of the
+// scale the reader takes, and each stop by its own words. No value of the game is typed here.
+test('hand names: on a made rule and a made scale a rung may stand at the floor, the floor is laid once, a step of one is a step, only the rows inside the table are rows, and every stop says its own words', () => {
+  const RULE = 'made/rule.md', SCALE = 'made/scale.py', WHERE = 'made.where.tsv';
+  const rule = ['# The names', '', 'The names step from `made_big` to `made_small`.', 'Then they go down three points at a time.', 'A name keeps a quarter of its size as air.', ''].join('\n');
+  const scale = [
+    "NAMES = ('narrow', 'wide',)", "FIXED = ('made_floor',)  # does not grow", '_TYPE = {',
+    "    'made_big': (20, 30),  # the large", "    'made_small': (14, 30),", "    'made_floor': (14, 16),  # the least a name may be", "    'made_other': (9, 9),",
+    '}', "    'made_after': (9, 9),  # the least a name may be, past the table", '',
+  ].join('\n');
+  const rows = { rungs: [RULE, 'step from <role> to <role>', 'made'], step: [RULE, 'go down <count> points at a time', 'made'], air: [RULE, 'keeps a <share> of its size', 'made'], floor: [SCALE, 'the least a name', 'made'] };
+  const whereOf = (r = rows) => `${WHERE_HEADER}\n${Object.entries(r).map(([part, cells]) => [part, ...cells].join('\t')).join('\n')}\n`;
+  const run = (files = {}, where = whereOf()) => readHandNames((f) => ({ [RULE]: rule, [SCALE]: scale, ...files })[f], { path: WHERE, text: where });
+  const says = (f, message) => assert.throws(f, (e) => { assert.ok(e instanceof HandNameError, e.stack); assert.equal(e.message, message); return true; }, message);
+  const got = run();
+  assert.deepEqual(got.value, {
+    order: ['narrow', 'wide'], roles: { rungs: ['made_big', 'made_small'], floor: 'made_floor' }, scales: { made_big: true, made_small: true, made_floor: false }, step: 3,
+    air: { parts: 4, share: 0.25, raw: 'quarter' },
+    // narrow: the second rung is the floor, laid once. wide: two rungs of one size are one, then three at a time, the floor last
+    shapes: { narrow: { rungs: [20, 14], floor: 14, ladder: [20, 14] }, wide: { rungs: [30, 30], floor: 16, ladder: [30, 27, 24, 21, 18, 16] } },
+  });
+  assert.deepEqual(got.files, [RULE, SCALE]);
+  assert.deepEqual(Object.keys(got.provenance.roles), ['made_big', 'made_small', 'made_floor']);
+  assert.deepEqual(got.provenance.parts.floor, { file: SCALE, line: 6, where: 5, raw: 'the least a name may be' });
+  // a step of one, and a step that lands on the floor
+  assert.deepEqual(run({ [RULE]: rule.replace('three', 'one') }).value.shapes.wide.ladder, [30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16]);
+  assert.equal(run({ [RULE]: rule.replace('three', 'one') }).value.step, 1);
+  assert.deepEqual(run({ [RULE]: rule.replace('three', 'seven') }).value.shapes.wide.ladder, [30, 23, 16]);
+  // the scale's lines of names
+  const names = (line) => ({ [SCALE]: scale.replace("NAMES = ('narrow', 'wide',)", line) });
+  says(() => run(names("NAMES = ('narrow', wide)")), `${SCALE}:1: "wide" of NAMES is no name in single marks`);
+  says(() => run(names("NAMES = ('narrow', , 'wide')")), `${SCALE}:1: "" of NAMES is no name in single marks`);
+  says(() => run(names('NAMES = ()')), `${SCALE}:1: NAMES holds no name`);
+  says(() => run(names("NAMES = ('narrow', 'wide', 'narrow')")), `${SCALE}:1: NAMES holds narrow twice`);
+  says(() => run(names('SHAPES = 2')), `${SCALE}: 0 lines of ${SCALE} read "NAMES = (...)"; one is needed`);
+  says(() => run(names("NAMES = ('narrow', 'wide')\nNAMES = ('narrow', 'wide')")), `${SCALE}: 2 lines of ${SCALE} read "NAMES = (...)" (lines 1, 2); one is needed`);
+  // the table
+  says(() => run({ [SCALE]: scale.replace('\n}\n', '\n)\n') }), `${SCALE}:3: the table _TYPE is not closed by a line "}"`);
+  says(() => run({ [SCALE]: scale.split('\n').filter((l) => !/^ {4}'made_(big|small|floor|other)'/.test(l)).join('\n') }), `${SCALE}:3: the table _TYPE holds no row that reads as a role and its sizes`);
+  // the floor
+  says(() => run({}, whereOf({ ...rows, floor: [SCALE, 'the most a name', 'made'] })), `${WHERE} line 5: 0 rows of the type scale of ${SCALE} open their comment with "the most a name"; one is needed`);
+  says(() => run({ [SCALE]: scale.replace('# the large', '# the least a name is') }), `${WHERE} line 5: 2 rows of the type scale of ${SCALE} open their comment with "the least a name" (made_big, made_floor); one is needed`);
+  says(() => run({ [RULE]: rule.replace('`made_small`', '`made_floor`') }), `${WHERE} line 5: the floor's role made_floor is a rung of the ladder`);
+  // a rung over the one before it, said with both
+  says(() => run({ [SCALE]: scale.replace("'made_small': (14, 30)", "'made_small': (21, 30)") }), `${SCALE}:5: on narrow the rung made_small (21) is larger than the rung before it, made_big (20); a ladder steps down`);
+  says(() => run({ [SCALE]: scale.replace("'made_small': (14, 30)", "'made_small': (13, 30)") }), `${SCALE}:5: on narrow the rung made_small (13) is under the floor made_floor (14); a name goes no further down than the floor`);
+  // the where file: one cell of four left empty, each in its turn
+  for (const part of PARTS) for (let i = 0; i < 3; i++) {
+    const cells = [...rows[part]]; cells[i] = '';
+    says(() => run({}, whereOf({ ...rows, [part]: cells })), `${WHERE} line ${PARTS.indexOf(part) + 2}: four columns are needed`);
+  }
+  says(() => run({}, whereOf().replace('rungs\t', '\t')), `${WHERE} line 2: four columns are needed`);
+});

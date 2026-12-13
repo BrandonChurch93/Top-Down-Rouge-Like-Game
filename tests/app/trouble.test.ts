@@ -16,7 +16,7 @@ import { bannerOf, GROUND_OF, NOTICE_DEED } from '../../src/app/trouble';
 import { emptyKept } from '../../src/ui/binders/g2/account';
 import { BANNERS } from '../../src/ui/binders/g2/trouble';
 import { momentOf as mainMoment, READ_ONLY, SHUT_READ_ONLY, UNSAVED, viewOf as mainView } from '../../src/ui/binders/main_menu';
-import { GROUNDS, OFFERS, press as pressNotice, TROUBLES } from '../../src/ui/binders/save_notices';
+import { CHANGED_OFFERS, GROUNDS, OFFERS, press as pressNotice, TROUBLES } from '../../src/ui/binders/save_notices';
 import { HELD, momentOf as titleMoment, STORAGE } from '../../src/ui/binders/title';
 import { composed, SEED, WINDOW_NAMES, windowOf } from './helpers';
 import { browser, shutDoor } from './stand-ins';
@@ -37,12 +37,14 @@ describe('the table between the save and the banners', () => {
     for (const ground of Object.values(GROUND_OF)) expect(GROUNDS).toContain(ground);
   });
   it('the deeds the app answers are the ones the notices\' offers ask', () => {
-    const deedOf = (trouble: (typeof BANNERS)[number], ground: (typeof GROUNDS)[number], control: string): unknown => {
-      const step = pressNotice({ trouble, ground }, control);
+    const deedOf = (trouble: (typeof BANNERS)[number], ground: (typeof GROUNDS)[number], control: string, changed = false): unknown => {
+      const step = pressNotice(changed ? { trouble, ground, changed } : { trouble, ground }, control);
       return step !== null && step.kind === 'deed' ? step.deed.type : null;
     };
-    const asked = [...OFFERS.storage.map((c) => deedOf('storage', 'title', c)), ...OFFERS.other_tab.map((c) => deedOf('other_tab', 'main', c))];
-    expect([...asked].sort()).toEqual(Object.values(NOTICE_DEED).sort());
+    // Each banner's offers, and the storage banner's in its changed state (sb47; `CHANGED_OFFERS`): each deed once.
+    const asked = [...OFFERS.storage.map((c) => deedOf('storage', 'title', c)), ...OFFERS.other_tab.map((c) => deedOf('other_tab', 'main', c)), ...CHANGED_OFFERS.map((c) => deedOf('storage', 'title', c, true))];
+    expect(asked).not.toContain(null);
+    expect([...new Set(asked)].sort()).toEqual(Object.values(NOTICE_DEED).sort());
   });
 });
 

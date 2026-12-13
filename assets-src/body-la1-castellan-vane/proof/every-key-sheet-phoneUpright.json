@@ -1,7 +1,7 @@
 {
  "made_by": "every-key-sheet.py",
  "stillsBy": "every-key-stills.mjs",
- "tree": "a865a618",
+ "tree": "763bd524",
  "window": "phoneUpright",
  "width": 1179,
  "height": 2556,
@@ -9,9 +9,11 @@
  "level": "LA1.10",
  "drawing": "software (SwiftShader)",
  "readWholeBeforeAPass": 1,
+ "riderDrawn": false,
  "rides": {
   "round": {
    "rider": "meet to the first step the page lays him at, then round",
+   "page": "src/world/rider/dev/bodies-unseen.html",
    "peek": 32,
    "firstStepTick": 62458,
    "lastTick": 139213,
@@ -170,6 +172,7 @@
   },
   "at": {
    "rider": "meet",
+   "page": "src/world/rider/dev/bodies-unseen.html",
    "peek": 8,
    "firstStepTick": 62458,
    "lastTick": 84656,
@@ -1740,8 +1743,8 @@
  "inTheGamesStillsElsewhere": {},
  "sheets": [
   {
-   "file": "Dusk Knight - Castellan Vane, every key the game lays in one fight, the game's own stills, his entry, Phase I and the first Last Gate, upright phone at 100 percent - 1900x3331.jpg",
-   "bytes": 1270897,
+   "file": "Dusk Knight - Castellan Vane, every key the game lays in one fight, the game's own stills, his entry, Phase I and the first Last Gate, upright phone at 100 percent - 1900x3355.jpg",
+   "bytes": 1311139,
    "percent": 100,
    "keys": [
     "entry-1",
@@ -1771,8 +1774,8 @@
    ]
   },
   {
-   "file": "Dusk Knight - Castellan Vane, every key the game lays in one fight, the game's own stills, Phase II and the second Last Gate, upright phone at 100 percent - 1900x2624.jpg",
-   "bytes": 1300577,
+   "file": "Dusk Knight - Castellan Vane, every key the game lays in one fight, the game's own stills, Phase II and the second Last Gate, upright phone at 100 percent - 1900x2648.jpg",
+   "bytes": 1338923,
    "percent": 100,
    "keys": [
     "p2-guard-1",
@@ -1804,8 +1807,8 @@
    ]
   },
   {
-   "file": "Dusk Knight - Castellan Vane, every key the game lays in one fight, the game's own stills, Phase III and his fall, upright phone at 100 percent - 1900x2447.jpg",
-   "bytes": 1269612,
+   "file": "Dusk Knight - Castellan Vane, every key the game lays in one fight, the game's own stills, Phase III and his fall, upright phone at 100 percent - 1900x2471.jpg",
+   "bytes": 1308847,
    "percent": 100,
    "keys": [
     "p3-move-1",

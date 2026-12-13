@@ -118,3 +118,23 @@ test('behaviour numbers: a measure of a behaviour\'s own line is read as a field
   other.cards[i].fields[BEHAVIOUR_FIELD] = { raw: 'words', measures: [], settings: [] };
   assert.throws(() => lined(undefined, other), (e) => e instanceof BehaviourLineError && /has a field Behaviour of its own/.test(e.message));
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026), on a made-up plan of
+// three lines so that each edge stands alone: no word of the game is in it.
+test('behaviour lines: the heading above the card and not the card\'s own, the first heading of the file, a line that is the file\'s last, and a card of another file', () => {
+  const own = (text, cards, lines) => { const md = parseMd(text); return withBehaviourLines({ cards }, { cards: lines.map((line) => ({ file, line, fields: {} })) }, { lines: md.lines, headings: md.headings }, file); };
+  const card = (over = {}) => ({ heading: 'A made-up behaviour', file, section: ['A made-up behaviour'], fields: {}, ...over });
+  // the behaviour's heading is the file's first heading; its card bears the same words as its heading, one line lower
+  const text = ['### A made-up behaviour', 'One line of words.', '#### A made-up behaviour', 'The card\'s own words.', '### Another'].join('\n');
+  const r = own(text, [card()], [3]);
+  assert.equal(r.cards.cards[0].fields[BEHAVIOUR_FIELD].raw, 'One line of words.');
+  assert.equal(r.prov.cards[0].fields[BEHAVIOUR_FIELD], 2);
+  assert.deepEqual(r.lines, { 'A made-up behaviour': { line: 2, heading: 1, cards: ['A made-up behaviour'] } });
+  // the behaviour's one line is the last line of the file, and no heading follows
+  const last = own(['### A made-up behaviour', 'One line of words.'].join('\n'), [card()], [3]);
+  assert.equal(last.cards.cards[0].fields[BEHAVIOUR_FIELD].raw, 'One line of words.');
+  // a card of another file takes no line, whatever its section says
+  const other = own(text, [card({ file: `${file}.other` })], [3]);
+  assert.ok(!Object.hasOwn(other.cards.cards[0].fields, BEHAVIOUR_FIELD));
+  assert.deepEqual(other.lines, {});
+});

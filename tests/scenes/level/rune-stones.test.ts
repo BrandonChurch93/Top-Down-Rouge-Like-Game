@@ -16,10 +16,15 @@
 // (E) HOW FAR A STONE HAS FLOWN SINCE ITS TURN (T55; the lead's yes of Dec 6, 2026, 6:34 PM MT: "build arc =
 //     WeaponShape.sinceTurn, 0 where absent, red first"; src/contracts/world.ts, at `shape`: "on a flown circle
 //     `arc` how far it has flown since its way last turned, in L, to its place on this tick
-//     (WeaponShape.sinceTurn ..., handed on as the rules say it) ...; `arc` 0: not told or nought, as on a
-//     circle of no flight"): the item's `arc` is the shape's own word at every picture; 0 where the rules say
-//     none, and on a circle of no flight whatever it says.
-//     RED before the row: `arc` 0 on every circle.
+//     (WeaponShape.sinceTurn ..., handed on as the rules say it)"): the item's `arc` is the shape's own word
+//     at every picture, and 0 on a circle of no flight whatever it says.
+//     NOT TOLD IS BELOW 0 (kit/REQUESTS.md R229; the lead's sc194 of Dec 10, 2026, 8:51 PM MT; the contract's
+//     sentence at the contract builder's 82078d3f, src/contracts/world.ts l.526 to l.532: "`arc` 0 on a flown
+//     circle: nought, the tick of a turn or of the release, and no trace is laid behind it on that tick.
+//     `arc` below 0 on a flown circle: not told (its shape says no `sinceTurn`), and the trace is then drawn
+//     as before the word; a circle of no flight carries 0 in `arc`, as before the word"): a flown circle
+//     whose shape says none says an `arc` below 0, and 0 is said at a turn alone.
+//     RED before the row: `arc` 0 on every circle. RED before R229: `arc` 0 on a flown circle that says none.
 // (D) the same against the weapon's REAL rules (the weapons' own bed, tests/sim/weapons/helper.ts): every bounce
 //     the stones make in a stone's life, one that tells a way and one that tells none.
 // The state is the scene's demo state; every length is the knight's radius, every time a named one. Neither
@@ -219,7 +224,7 @@ describe('the Rune Stones\' two lines', () => {
     expect(seen.notTold, 'a bounce that tells none').toBeGreaterThan(0);
   }, REAL_MS);
 
-  it('(E) a circle in flight says in `arc` how far the rules say it has flown since its turn; 0 where they say none, at a turn, and on a circle of no flight', () => {
+  it('(E) a circle in flight says in `arc` how far the rules say it has flown since its turn: 0 at a turn, below 0 where they say none (R229); a circle of no flight says 0', () => {
     const { state, model, events } = bed();
     const { x, y } = state.rider.pos;
     const tick = state.clock.tick;
@@ -234,7 +239,7 @@ describe('the Rune Stones\' two lines', () => {
     // Lengths of the bed, in the knight's radius: flown on, then nought at a turn, then on again.
     const flown = [R, R + R, 0, R / [R, R].length];
     model.tick(state, events);
-    expect(arcOf(ID.stone, 0), 'no word yet').toBe(0);
+    expect(arcOf(ID.stone, 0), 'no word yet: not told').toBeLessThan(0);
     for (const [n, far] of flown.entries()) {
       state.clock.tick++;
       stone.sinceTurn = far;
@@ -245,15 +250,21 @@ describe('the Rune Stones\' two lines', () => {
       // At the tick and between two ticks: the rules' word, handed on as they say it.
       for (const alpha of [0, 0.5]) {
         expect(arcOf(ID.stone, alpha), `step ${n}, alpha ${alpha}`).toBe(far);
-        // RED CONTROLS: a stone whose shape says none, and a circle of no flight.
-        expect(arcOf(ID.still, alpha), `step ${n}, alpha ${alpha}: no word`).toBe(0);
+        // A stone whose shape says none: not told, below 0 (R229). CONTROL: a circle of no flight, 0.
+        expect(arcOf(ID.still, alpha), `step ${n}, alpha ${alpha}: no word`).toBeLessThan(0);
         expect(arcOf(ID.notFlown, alpha), `step ${n}, alpha ${alpha}: no flight`).toBe(0);
       }
     }
-    // The word taken off again: 0, as before the word.
+    // The word taken off again: not told, below 0.
     state.clock.tick++;
     delete stone.sinceTurn;
     model.tick(state, []);
-    expect(arcOf(ID.stone, 0), 'the word taken off').toBe(0);
+    expect(arcOf(ID.stone, 0), 'the word taken off').toBeLessThan(0);
+    // CONTROL: 0 is said at a turn alone, by the stone that says the word 0.
+    state.clock.tick++;
+    stone.sinceTurn = 0;
+    model.tick(state, []);
+    expect(arcOf(ID.stone, 0), 'a turn').toBe(0);
+    expect(arcOf(ID.notFlown, 0), 'no flight').toBe(0);
   }, TEST_MS);
 });

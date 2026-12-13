@@ -12,19 +12,23 @@
 //  - the word is the way it MOVES: a body told to face another way (Enemy.facing) says the same word;
 //  - the word is one at every share of the way between two steps, and in a state the scene was never
 //    ticked with;
-//  - an item used again for a body that stands says none; no item of another kind says one; a dead body's none;
+//  - an item used again for a body that stands says none; no item of another kind says one; a dead body
+//    says the way it moved on its last step alive (the lead's sc192 of Dec 10, 2026, 7:20 PM MT; held whole
+//    in ./dead-way.test.ts);
 //  - a body that leaves through a gate (gate-leaving.ts) says the way out, by each of the four sides: the
 //    row's own case is the side up the screen;
 //  - an elite going off (eliteWithdrawn): none while he stands for the halt, then the way he goes.
 // THE WORD'S NAME is read here by one name (WORD): the contract's head may name it otherwise.
 // No number of the game is typed: the speeds are made from a body's own radius, the rest is read from the data.
 import { describe, expect, it } from 'vitest';
+import type { WorldPainter } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
 import type { Bounds, Enemy, SimEvent, Solid, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { ELITE_FORMS, MAP_GATE } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf } from './run';
 
 /** The limit of a test of this file, in milliseconds: it reads no pack and rides no loop (the lead's rule of Dec 4, 2026, 1:22 AM MT). */
@@ -149,7 +153,7 @@ describe('a living body\'s item says the way it moves on the ground in this step
     for (const it of standing) if (it.kind !== 'enemy') expect(said(it), it.kind).toBeUndefined();
   }, TEST_MS);
 
-  it('a dead body\'s item says none', () => {
+  it('a dead body\'s item says the way it moved on its last step alive (./dead-way.test.ts)', () => {
     const state = window0();
     const e = bodyOf(state, 'regular');
     e.vel = velOf(e, 0, -1);
@@ -159,8 +163,18 @@ describe('a living body\'s item says the way it moves on the ground in this step
     const killed: SimEvent = { type: 'enemyKilled', tick: state.clock.tick, id: e.id, body: e.body, form: e.form, weapon: state.meta.start.loadout.starter, credit: true, pos: { ...e.pos } };
     state.enemies = state.enemies.filter((o) => o.id !== e.id);
     model.tick(state, [killed]);
-    for (const it of model.list(state, 0)) if (it.kind === 'enemy' && it.deadAt !== undefined) expect(said(it)).toBeUndefined();
-    expect(itemOf(model.list(state, 0), e.id)).toBeUndefined();
+    const want = Math.atan2(e.vel.y, e.vel.x);
+    // The dead are listed for a painter alone (model.ts, the bodies that died): one stands in for every body.
+    const nothing: WorldPainter = () => undefined;
+    register('enemy', ANY, ANY, nothing);
+    try {
+      const dead = model.list(state, 0).filter((it) => it.kind === 'enemy' && it.deadAt !== undefined && it.id === e.id);
+      expect(dead.length).toBe(1);
+      expect(said(dead[0]!)).toBe(want);
+      expect(itemOf(model.list(state, 0), e.id)).toBeUndefined();
+    } finally {
+      unregister('enemy', ANY, ANY);
+    }
   }, TEST_MS);
 });
 

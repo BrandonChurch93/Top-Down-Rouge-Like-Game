@@ -13,7 +13,10 @@ import '../ui/fit/limit-loop';
 // THE BED: the app's own core (tests/app/helpers.ts), a ride on a quiet field, in every window of
 // config/showcase.json that is touched; the finger lands at the stick's rest place, by the page's own readers
 // (src/app/stick-look.ts `stickRest`, src/app/inputs/touch.ts `stickZoneTop`).
-// HELD: that the moment is deaf to the one landing and ENDS with it (the first red of the row, commit 42bec982
+// TURNED (the lead's sa90 of Dec 11, 2026: the moment is bound in time, no longer one press long; its length
+// and what ends it are held by tests/app/deaf-moment-timed.test.ts): here the landing heard again comes after
+// pictures that outlast the moment, and a key or a tap outside the zone ends nothing.
+// HELD: that the moment is deaf to the landing and ENDS (the first red of the row, commit 42bec982
 // of the second floor reader, says "NOT HELD HERE: how long the deaf moment is and that it ends"); that
 // nothing else is dropped; that the Pause of a page gone out of sight is not deaf (the PICK of
 // src/app/deaf-moment.ts); that the player's own Pause stays as it is; that each such Pause has its own moment;
@@ -77,6 +80,11 @@ function resumed(core: Core): void {
   core.step();
   expect(core.screen().id).toBe('hud');
 }
+/** Pictures of the page that outlast the moment: the first counts nothing, the next three are half its length each (the PICK of the length: src/app/core.ts `frame`). */
+function outlasted(core: Core): void {
+  const half = core.data.number('card_input_delay_s') / HALVES;
+  for (const _ of [core, core, core, core]) core.frame(half);
+}
 /** Where the steering thumb rests: in the stick's zone, by the page's own readers. */
 function thumb(core: Core): Place {
   const at = stickRest(core.window(), core.layout());
@@ -92,7 +100,7 @@ function under(core: Core, p: Place): string | null {
 }
 
 describe('the deaf moment of a Pause the player did not ask for, through the core', () => {
-  it('RED UNTIL THE CURE: the first landing in the stick\'s zone is dropped and the Pause stands; the next one is taken, and the button under it answers', () => {
+  it('the first landing in the stick\'s zone is dropped and the Pause stands; the one after the moment is taken, and the button under it answers', () => {
     expect(TOUCHED.length).toBeGreaterThan([0].length);
     const lies: string[] = [];
     for (const window of TOUCHED) for (const [why, lay] of UNASKED) {
@@ -104,31 +112,30 @@ describe('the deaf moment of a Pause the player did not ask for, through the cor
       if (first) lies.push(`${window}, ${why}: the first landing at the stick's rest (${Math.round(at.x)}, ${Math.round(at.y)}) is taken; the button under it is ${under(core, at) ?? 'none'}`);
       expect(core.screen().id, `${window}, ${why}: the Pause stands after the dropped landing`).toBe(PAUSE);
       expect(core.state()!.run.pause, `${window}, ${why}`).not.toBeNull();
-      // It ends: the same thumb's next landing is a press like any other.
-      expect(lands(core, at), `${window}, ${why}: the second landing`).toBe(true);
+      // It ends: after the moment the same thumb's landing is a press like any other.
+      outlasted(core);
+      expect(lands(core, at), `${window}, ${why}: the landing after the moment`).toBe(true);
       const on = under(core, at);
       if (on !== null) expect(core.act(on), `${window}, ${why}: ${on} under the second landing`).not.toBe('none');
     }
     expect(lies).toEqual([]);
   }, RIDES_REAL_LOOP_MS);
 
-  it('a key, a button of the controller and the mouse answer at once, and after such a press the finger is heard too', () => {
+  it('a key, a button of the controller and the mouse answer at once', () => {
     for (const window of TOUCHED) for (const [why, lay] of UNASKED) {
       const core = riding(window);
       lay(core);
       expect(pressesByKey(core), `${window}, ${why}: a press with no finger's place`).toBe(true);
-      expect(lands(core, thumb(core)), `${window}, ${why}: the finger after it`).toBe(true);
     }
   }, RIDES_REAL_LOOP_MS);
 
-  it('a tap outside the stick\'s zone answers at once, and after it a landing in the zone is heard too', () => {
+  it('a tap outside the stick\'s zone answers at once', () => {
     for (const window of TOUCHED) for (const [why, lay] of UNASKED) {
       const core = riding(window);
       lay(core);
       const out = aboveZone(core);
       expect(out.y, window).toBeLessThan(stickZoneTop(core.window().height));
       expect(lands(core, out), `${window}, ${why}: a landing above the zone`).toBe(true);
-      expect(lands(core, thumb(core)), `${window}, ${why}: the landing in the zone after it`).toBe(true);
     }
   }, RIDES_REAL_LOOP_MS);
 
@@ -150,7 +157,7 @@ describe('the deaf moment of a Pause the player did not ask for, through the cor
     }
   }, RIDES_REAL_LOOP_MS);
 
-  it('RED UNTIL THE CURE: the Pause of a window turned on its side under the thumb is deaf to the first landing in the new window\'s zone, and hears the next', () => {
+  it('the Pause of a window turned on its side under the thumb is deaf to the first landing in the new window\'s zone, and hears the one after the moment', () => {
     const lies: string[] = [];
     const turns: string[] = [];
     for (const from of TOUCHED) for (const to of TOUCHED) {
@@ -167,13 +174,14 @@ describe('the deaf moment of a Pause the player did not ask for, through the cor
       expect(core.screen().id, `${from} to ${to}`).toBe(PAUSE);
       const at = thumb(core);
       if (lands(core, at)) lies.push(`${from} to ${to}: the first landing at the stick's rest (${Math.round(at.x)}, ${Math.round(at.y)}) is taken; the button under it is ${under(core, at) ?? 'none'}`);
-      expect(lands(core, at), `${from} to ${to}: the second landing`).toBe(true);
+      outlasted(core);
+      expect(lands(core, at), `${from} to ${to}: the landing after the moment`).toBe(true);
     }
     expect(turns.length, 'the bed bites: a turn of these windows lays a Pause').toBeGreaterThan([0].length);
     expect(lies).toEqual([]);
   }, RIDES_REAL_LOOP_MS);
 
-  it('RED UNTIL THE CURE: each such Pause has its own moment: after one ended by Resume the player\'s own Pause hears at once, and the next one the ride lays is deaf again', () => {
+  it('each such Pause has its own moment: after one ended by Resume the player\'s own Pause hears at once, and the next one the ride lays is deaf again', () => {
     const lies: string[] = [];
     for (const window of TOUCHED) {
       const [[why, lay]] = UNASKED as [[string, (core: Core) => void]];

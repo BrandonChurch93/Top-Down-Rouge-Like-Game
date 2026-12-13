@@ -23,7 +23,7 @@
 // "never draw above this opacity anywhere, so a ground danger mark under them reads"), and two stamps that
 // lie on each other must hold that cap together, as one.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import { flareLaid } from './flare';
+import { flareShare, paintUnder } from './flare';
 import { BELL_PART, CENSER, CENSER_PART } from './open';
 import { clipShareOf, shareOf } from './steel';
 import { listed } from './weapons';
@@ -282,8 +282,9 @@ function turnFrames(book: FrameBook): TurnFrames | null {
 /** One picture of the trail: the paint, and the light added where the player's `flashing` lays it (flare.ts; game-plan/GAME-PLAN-settings.md l.36). */
 function layTrail(sink: WorldSink, frame: string, x: number, y: number, sx: number, sy: number, rot: number, alpha: number, ax: number, ay: number): void {
   if (!(alpha > 0)) return;
-  sink.picture(frame, x, y, sx, sy, rot, WHITE, alpha * TRAIL.body, ax, ay, false);
-  if (flareLaid(sink)) sink.picture(frame, x, y, sx, sy, rot, WHITE, alpha * TRAIL.glow, ax, ay, true);
+  const share = flareShare(sink);
+  sink.picture(frame, x, y, sx, sy, rot, WHITE, paintUnder(alpha * TRAIL.body, alpha * TRAIL.glow, share), ax, ay, false);
+  if (share > 0) sink.picture(frame, x, y, sx, sy, rot, WHITE, alpha * TRAIL.glow * share, ax, ay, true);
 }
 
 /** The end of another stamp, laid before in this picture and not yet joined, that lies at this place. */
@@ -475,9 +476,10 @@ export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: numb
       const v = !soft || name === 'trail' ? f : name === 'soft-ab' ? soft.softAB : name === 'soft-a' ? soft.softA : soft.softB;
       // every frame of the ends is the trail's own picture on the trail's own anchor: drawn at the trail's scale it lies px on px
       const sx = (over ? -len : len) * (v.wL / f.wL), sy = high * (v.hL / f.hL);
-      sink.picture(frameOf(name), x, y, sx, sy, rot, WHITE, st.alpha * TRAIL.body, v.ax, v.ay, false);
-      // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36)
-      if (flareLaid(sink)) sink.picture(frameOf(name), x, y, sx, sy, rot, WHITE, st.alpha * TRAIL.glow, v.ax, v.ay, true);
+      const share = flareShare(sink);
+      sink.picture(frameOf(name), x, y, sx, sy, rot, WHITE, paintUnder(st.alpha * TRAIL.body, st.alpha * TRAIL.glow, share), v.ax, v.ay, false);
+      // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36); with `on` at its share, the paint raised (FLARE)
+      if (share > 0) sink.picture(frameOf(name), x, y, sx, sy, rot, WHITE, st.alpha * TRAIL.glow * share, v.ax, v.ay, true);
       if (soft) {
         const mendOf = (left: boolean): MendOf => {
           const m = left ? soft.mendB : soft.mendA;
@@ -557,16 +559,16 @@ export function stormSparks(book: FrameBook, settings: SettingsOf): WorldPainter
     const first = shareOf(id, 0) * TURN;
     const u = 1 - t;
     const grow = k * (SPARKS.from + (1 - SPARKS.from) * (1 - u * u * u));
-    const lit = flareLaid(sink);
+    const share = flareShare(sink);
     for (let i = 0; i < n; i++) {
       const a = first + (i / n) * TURN;
       const x = item.x + Math.cos(a) * ring, y = item.y + Math.sin(a) * ring;
       const rot = shareOf(id, i + 1) * TURN;
       const sx = f.wL * grow * (i % 2 === 0 ? 1 : -1), sy = f.hL * grow;
       // the paint: at `body` under its light, at `bodyAlone` where the light is not laid (SPARKS)
-      sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * (lit ? SPARKS.body : SPARKS.bodyAlone), f.ax, f.ay, false);
-      // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36)
-      if (lit) sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.glow, f.ax, f.ay, true);
+      sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, share > 0 ? paintUnder(alpha * SPARKS.body, alpha * SPARKS.glow, share) : alpha * SPARKS.bodyAlone, f.ax, f.ay, false);
+      // the light, added: not laid under `flashing` reduced or off (flare.ts; game-plan/GAME-PLAN-settings.md l.36); with `on` at its share, the paint raised (FLARE)
+      if (share > 0) sink.picture(`${BELL_PART}/strike`, x, y, sx, sy, rot, WHITE, alpha * SPARKS.glow * share, f.ax, f.ay, true);
     }
   };
 }

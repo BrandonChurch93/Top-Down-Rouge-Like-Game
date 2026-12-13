@@ -164,11 +164,15 @@ describe('the boss in the loop, with the real rider, field, cards and chests', (
     const sim = createSim(firstRideStart(), SEED, 'computer', realRegistry());
     const fights = sim.data.level(sim.state.meta.start.level).fights;
     const seen: SimEvent[] = [];
+    // What the rider needs for his next level on the step the middle boss dies: its payment is fixed there.
+    let needAtKill: number | null = null;
     // The wave clock's length, the two warnings, and room for the fights and the overlays: twice the level.
     const bound = sim.ctx.ticks(fights.at(-1)!.atS) * fights.length;
     let calls = 0;
     while (sim.state.run.end === null && calls < bound) {
-      seen.push(...sim.step(answers(sim)).events);
+      const told = sim.step(answers(sim)).events;
+      seen.push(...told);
+      if (told.some((e) => e.type === 'bossKilled' && !e.last)) needAtKill = sim.ctx.modules.cards.xpForNextLevel(sim.state, sim.ctx);
       calls += 1;
     }
     const of = <T extends SimEvent['type']>(type: T) => seen.filter((e): e is Extract<SimEvent, { type: T }> => e.type === type);
@@ -183,8 +187,21 @@ describe('the boss in the loop, with the real rider, field, cards and chests', (
     const hits = of('riderHit');
     expect(hits.length).toBeGreaterThan(0);
     expect(new Set(hits.map((e) => e.from)).size).toBe(fights.length);
-    // Each fight paid once, through the real cards; the middle boss alone left a chest; both piles were banked.
-    expect(of('xpGained').filter((e) => e.source === 'boss').length).toBe(fights.length);
+    // Each fight paid once, through the real cards. The last boss is credited by the fight on its kill's step.
+    // The middle boss pays as a shower of gems that fly (row O2979; BALANCE.md l.369): nothing of it is
+    // credited on the step of its kill, and after it the real field credits every gem of the shower as a gem,
+    // their sum the payment as it stood at the death (no other gem lies in this run: the enemies are the stub's).
+    const middleKill = of('bossKilled').find((e) => !e.last)!.tick;
+    const byFight = of('xpGained').filter((e) => e.source === 'boss');
+    expect(byFight.length).toBe(fights.filter((f) => f.last).length);
+    expect(byFight.map((e) => e.tick)).toEqual(of('bossKilled').filter((e) => e.last).map((e) => e.tick));
+    const gems = of('pickupCollected').filter((e) => e.kind === 'gem');
+    expect(gems.length).toBe(sim.data.number('runner.escape_gem_count'));
+    for (const gem of gems) expect(gem.tick).toBeGreaterThan(middleKill);
+    expect(needAtKill).not.toBeNull();
+    expect(gems.reduce((sum, e) => sum + e.amount, 0)).toBeCloseTo(sim.data.number('boss_payout_levels') * needAtKill!);
+    expect(of('xpGained').filter((e) => e.source === 'gem').length).toBe(gems.length);
+    // The middle boss alone left a chest; both piles were banked.
     expect(of('chestDropped').map((e) => e.source)).toEqual(['boss']);
     expect(of('pickupCollected').filter((e) => e.kind === 'boss_gold_pile').length).toBe(fights.length);
     // No hand opens at or after the last kill (exact-rules F1, J7): the hand of the middle payout came before.

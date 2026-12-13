@@ -83,3 +83,28 @@ test('elite trim numbers: a card that bears no trim, a field that is not Changes
   const two = clone(trims); two.strikeClasses[withOnce] = [...classWords.slice(0, 2)];
   fails(whereTxt, /must say which is the trim's/, undefined, two);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('elite trim numbers: a row with no card or no read, a table with no row, a class row whose pattern does not compile or finds no words, each by its own name; a fault that is not the reader\'s own is not renamed; an elite with no row is left out; a class the Changes write once and the row reads alike is read', () => {
+  const rows = whereTxt.trimEnd().split('\n').slice(1).map((l) => l.split('\t'));
+  const [card, key, read] = rows.find((r) => r[1] !== 'class'), head = whereTxt.split('\n')[0];
+  fails(`${whereTxt}\t${key}\t${read}\n`, /three columns are needed/);
+  fails(`${whereTxt}${card}\tx_${key}\t\n`, /three columns are needed/);
+  fails(`${head}\n`, /: no row$/);
+  const classRow = rows.find((r) => r[1] === 'class'), classLine = classRow.join('\t');
+  fails(whereTxt.replace(classLine, [classRow[0], classRow[1], 'Changes/(/'].join('\t')), /the pattern of the read "Changes\/\(\/" does not compile/);
+  fails(whereTxt.replace(classLine, [classRow[0], classRow[1], 'Changes/these words stand nowhere (\\w+)/'].join('\t')), /no longer hold the words of the pattern .* \(the class of the trim of /);
+  // a fault of another kind, from within the reader of the numbers, comes out as it is
+  const thrown = new RangeError('a fault of another kind');
+  const faulty = clone(enemyCards);
+  Object.defineProperty(faulty.cards.find((x) => x.file === prov.file && x.heading === card), 'fields', { get() { throw thrown; } });
+  assert.throws(() => readEliteTrimNumbers(faulty, enemyProv, cardMeasures.cards ?? cardMeasures, prov.file, trims, classWords, { path: wherePath, text: whereTxt }), (e) => e === thrown);
+  // an elite none of whose card's rows stand in the table is no elite of the view; the others are read
+  const gone = view.order.find((n) => trims.elites[n].card !== classRow[0] && n !== view.order[0]);
+  const without = whereTxt.split('\n').filter((l) => l.split('\t')[0] !== trims.elites[gone].card).join('\n');
+  assert.deepEqual(run(without).value.order, view.order.filter((n) => n !== gone));
+  // the class of the row is the one the Changes write once
+  const named = trims.cards[classRow[0]], agreed = clone(trims);
+  agreed.strikeClasses[named] = [view.elites[named].class];
+  assert.deepEqual(clone(run(whereTxt, undefined, agreed).value), view);
+});

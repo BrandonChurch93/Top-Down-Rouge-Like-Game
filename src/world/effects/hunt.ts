@@ -23,7 +23,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { paintNumbers } from '../marks/numbers';
 import { widths } from '../marks/paint';
 import { FALCON_CUT, FALCON_STRIKE } from './falcons';
-import { flareLaid } from './flare';
+import { flareShare, paintUnder } from './flare';
 import { LONGBOW_PART } from './starters';
 import { shareOf } from './steel';
 import type { FrameBook, SettingsOf } from './steel';
@@ -108,14 +108,14 @@ export function huntArrow(book: FrameBook, settings: SettingsOf, arrowRadiusL: n
     const shaft = f.wL * k * f.ax;
     const id = Number(item.id) || 0;
     const beat = Math.floor((sink.now ?? item.until ?? 0) / HUNT.sparkTicks);
-    const lit = flareLaid(sink);
+    const share = flareShare(sink);
     for (let i = 0; i < HUNT.sparks; i++) {
       const salt = beat * HUNT.sparks * 2 + i * 2;
       const back = (HUNT.sparkFrom + (1 - HUNT.sparkFrom) * ((i + shareOf(id, salt)) / HUNT.sparks)) * shaft;
       const x = item.x - cos * back, y = item.y - sin * back;
       const rot = shareOf(id, salt + 1) * TURN;
-      sink.picture(HUNT_SPARK, x, y, c.wL * s, c.hL * s, rot, WHITE, HUNT.sparkBody * bright, c.ax, c.ay, false);
-      if (lit) sink.picture(HUNT_SPARK, x, y, c.wL * s, c.hL * s, rot, WHITE, HUNT.sparkGlow * bright, c.ax, c.ay, true);
+      sink.picture(HUNT_SPARK, x, y, c.wL * s, c.hL * s, rot, WHITE, paintUnder(HUNT.sparkBody * bright, HUNT.sparkGlow * bright, share), c.ax, c.ay, false);
+      if (share > 0) sink.picture(HUNT_SPARK, x, y, c.wL * s, c.hL * s, rot, WHITE, HUNT.sparkGlow * bright * share, c.ax, c.ay, true);
     }
   };
 }

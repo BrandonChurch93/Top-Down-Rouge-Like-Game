@@ -21,7 +21,7 @@ import { layItem, standInIdsLeft } from './table';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
 import { frame as worldFrame, frameInfo, lookFor } from '../../world/index';
 import { endGateTick, isKnight, shotLiftL, groundAlphaMax, groundShownAt, groundUnderSmokeAt, isGroundShape, isSmokeLook, listedInMarkShare, markWashCap, smokeAlphaMax, smokeInMarkShare, smokeShownAt, MARK_OVERLAP_PAINT } from './kinds';
-import { EDGED_KINDS, LIGHT_CLASS, MARK_KINDS, litColour } from './kinds';
+import { EDGED_KINDS, LIGHT_CLASS, MARK_KINDS, litColour, litPlus } from './kinds';
 import type { DrawItem } from './kinds';
 import type { GroundRect, HiddenDanger } from './hidden-mark';
 import { WashGate, WASH_TURN } from './wash';
@@ -518,17 +518,65 @@ export class LevelView implements LevelScene {
   private litFlat = false;
   /** The sink of an item the light reaches: the picture's own, each part's colour taken through the item's tint. Made at the first such item. */
   private litSinkMade: LevelView['sink'] | null = null;
+  /** The light a weapon adds to the item being laid, 0xRRGGBB (LevelLight.more); 0: none. */
+  private litMore = 0;
+  /**
+   * The added laying of a picture is no second picture of its item: while it is laid, no box of a body, of a
+   * cover or of the knight and no standing solid's stretch is noted twice. The words that were on, as bits.
+   */
+  private hush(): number {
+    const held = (this.bodyLaying ? 1 : 0) | (this.riderLaying ? 2 : 0) | (this.coverLaying ? 4 : 0) | (this.solidLaying ? 8 : 0);
+    this.bodyLaying = false;
+    this.riderLaying = false;
+    this.coverLaying = false;
+    this.solidLaying = false;
+    return held;
+  }
+  private unhush(held: number): void {
+    this.bodyLaying = (held & 1) !== 0;
+    this.riderLaying = (held & 2) !== 0;
+    this.coverLaying = (held & 4) !== 0;
+    this.solidLaying = (held & 8) !== 0;
+  }
   private litSink(): LevelView['sink'] {
     if (this.litSinkMade) return this.litSinkMade;
     const s = this.sink;
-    const of = (colour: number): number => (this.litFlat ? this.lit : litColour(colour, this.lit));
+    // In the view `light` a part is laid in the tint and the added light together (kinds.ts, litPlus).
+    const of = (colour: number): number => (this.litFlat ? litPlus(this.lit, this.litMore) : litColour(colour, this.lit));
+    // THE LIGHT A WEAPON ADDS (src/contracts/level-scene.ts, LevelLight.more): a picture is laid once more
+    // right over itself, added, in its own colour times the answer, at its own strength. PICK (the light's
+    // owner's words were "lays that item's parts once more, right over the item and under the next"): each
+    // picture right over ITSELF and not the whole item again, since laid after the whole item the hidden
+    // share of an under picture (the horse under the knight) would light the picture that covers it. To
+    // undo: lay the item a second time through a sink that adds. A picture that is itself laid added (a
+    // glow) is not laid again, nor is a flat shape (`add`, `wash`: a stand-in's, or a painter's coded
+    // shadow), which has no added blend; not in the view `light`, whose parts are flat shapes.
+    const again = (add: boolean | undefined): boolean => this.litMore !== 0 && add !== true && !this.litFlat;
     // The picture's measures and its moment are read through to the picture's own sink, as it holds them now.
     const sink = Object.create(s) as LevelView['sink'];
     sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => s.add(shape, x, y, sx, sy, rot, of(colour), alpha, p0, p1);
     sink.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => s.wash(shape, x, y, sx, sy, rot, of(colour), alpha, p0, p1);
-    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => s.picture(frame, x, y, sx, sy, rot, of(tint), alpha, ax, ay, add, cutFoot);
-    sink.shapeOf = (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add) => s.shapeOf(frame, x, y, sx, sy, rot, of(rgb), alpha, ax, ay, add);
-    sink.part = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot) => s.part(frame, x, y, sx, sy, rot, of(tint), alpha, ax, ay, add, x0, y0, x1, y1, cutFoot);
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
+      s.picture(frame, x, y, sx, sy, rot, of(tint), alpha, ax, ay, add, cutFoot);
+      if (!again(add)) return;
+      const held = this.hush();
+      s.picture(frame, x, y, sx, sy, rot, litColour(tint, this.litMore), alpha, ax, ay, true, cutFoot);
+      this.unhush(held);
+    };
+    sink.shapeOf = (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add) => {
+      s.shapeOf(frame, x, y, sx, sy, rot, of(rgb), alpha, ax, ay, add);
+      if (!again(add)) return;
+      const held = this.hush();
+      s.shapeOf(frame, x, y, sx, sy, rot, litColour(rgb, this.litMore), alpha, ax, ay, true);
+      this.unhush(held);
+    };
+    sink.part = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot) => {
+      s.part(frame, x, y, sx, sy, rot, of(tint), alpha, ax, ay, add, x0, y0, x1, y1, cutFoot);
+      if (!again(add)) return;
+      const held = this.hush();
+      s.part(frame, x, y, sx, sy, rot, litColour(tint, this.litMore), alpha, ax, ay, true, x0, y0, x1, y1, cutFoot);
+      this.unhush(held);
+    };
     this.litSinkMade = sink;
     return sink;
   }
@@ -736,6 +784,7 @@ export class LevelView implements LevelScene {
   setQuality(word: string | null): void {
     if (word === null) delete this.sink.quality;
     else this.sink.quality = word;
+    this.light?.setWords?.({ quality: word });
   }
 
   /**
@@ -752,6 +801,7 @@ export class LevelView implements LevelScene {
     if (pct === null) delete this.sink.brightnessPct;
     else if (!(pct >= 0)) throw new Error(`The brightness of the effects is 0 or more hundredths, got ${pct}`);
     else this.sink.brightnessPct = pct;
+    this.light?.setWords?.({ brightnessPct: pct });
   }
 
   /**
@@ -782,6 +832,7 @@ export class LevelView implements LevelScene {
     this.model.setFlashing(word);
     if (word === null) delete this.sink.flashing;
     else this.sink.flashing = word;
+    this.light?.setWords?.({ flashing: word });
   }
 
   /**
@@ -1192,9 +1243,13 @@ export class LevelView implements LevelScene {
       if (apart && (view === 'marks' ? !MARK_KINDS.includes(it.kind) : view === 'edges' ? !EDGED_KINDS.includes(it.kind) : lightClass === 'after')) continue;
       // The item's tint: asked once, at its place, by its kind. The ground is lit by the light's node over
       // it, and an item after the light is not changed by it (kit/03-METHOD.md l.152): neither is asked.
-      this.lit = asks && lightClass !== 'after' && it.kind !== 'ground' ? light!.at(it.x, it.y, it.kind) : WHITE;
+      const reached = asks && lightClass !== 'after' && it.kind !== 'ground';
+      this.lit = reached ? light!.at(it.x, it.y, it.kind) : WHITE;
+      // The light a weapon adds (LevelLight.more): asked right after the tint, with the same words; a
+      // light with no such line adds nothing.
+      this.litMore = reached && light!.more ? light!.more(it.x, it.y, it.kind) & WHITE : 0;
       this.litFlat = view === 'light';
-      const sink = this.litFlat || this.lit !== WHITE ? this.litSink() : this.sink;
+      const sink = this.litFlat || this.lit !== WHITE || this.litMore !== 0 ? this.litSink() : this.sink;
       // A run of listed things that follow each other in one layer is laid twice, about the dim's bit.
       const ground = isGroundLook(it);
       const listed = dims && thins(it);
@@ -1230,6 +1285,7 @@ export class LevelView implements LevelScene {
     this.into = layer;
     if (lightNode && !lightPlaced) this.placeLight(layer, lightNode);
     this.lit = WHITE;
+    this.litMore = 0;
     this.litFlat = false;
     this.bodyLaying = false;
     this.riderLaying = false;
@@ -2182,7 +2238,10 @@ export class LevelView implements LevelScene {
     if (this.light === light) return;
     this.dropLightNodes();
     this.light = light;
-    if (light) light.setShown(lightShownIn(this.diagnostic));
+    if (!light) return;
+    light.setShown(lightShownIn(this.diagnostic));
+    // The player's three words as they stand (LevelLight.setWords): null for one never said.
+    light.setWords?.({ brightnessPct: this.sink.brightnessPct ?? null, flashing: this.sink.flashing ?? null, quality: this.sink.quality ?? null });
   }
 
   /** The light's nodes are the light's own: taken out of the pictures, never destroyed here. */

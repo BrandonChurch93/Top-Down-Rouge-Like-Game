@@ -147,6 +147,28 @@ export function lessOf(sides: readonly [number, number, number][]): Cutter {
   return { meets: (p, least) => meets(p, sides, least), parts: (p, least) => minus(p, sides, least) };
 }
 
+/**
+ * What takes all of a shape but the part inside these lines (each `nx * x + ny * y` at most `c`): the
+ * other way about from `lessOf`. For a fill that has come as far as some lines and no farther (paint.ts, front).
+ */
+export function keepOf(lines: readonly (readonly [number, number, number])[]): Cutter {
+  const kept = (p: Poly): Poly => {
+    let cur = p;
+    for (const [nx, ny, c] of lines) {
+      cur = side(cur, nx, ny, c, 1);
+      if (cur.length < 6) return [];
+    }
+    return cur;
+  };
+  return {
+    meets: (p, least) => area(p) - area(kept(p)) > least,
+    parts: (p, least) => {
+      const cur = kept(p);
+      return cur.length >= 6 && area(cur) > least ? [cur] : [];
+    },
+  };
+}
+
 /** Several that cut, as one: it meets what any of them meets, and takes what each takes, in their order. */
 export function allOf(cutters: readonly Cutter[]): Cutter {
   if (cutters.length === 1) return cutters[0]!;

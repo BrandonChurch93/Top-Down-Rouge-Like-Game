@@ -13,6 +13,8 @@ import sunderPart from '../../../assets-src/fx-sunder/part.json';
 import sunderPieces from '../../../assets-src/fx-sunder/pieces/index.json';
 import flailPieces from '../../../assets-src/fx-flail/pieces/index.json';
 import arrowPieces from '../../../assets-src/fx-longbow/pieces/index.json';
+import { FLARE } from '../../../src/world/effects/flare';
+import { raised, wholeLight } from './flare-pairs';
 
 // Every test of this file reads a carried file, the pack's register or the data: its time limit is a named number of its own (the lead's
 // rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 ms for a test that reads a pack or a carried file; none stands on vitest's own).
@@ -102,16 +104,18 @@ describe("the Knight's Lance's thrust", () => {
     for (const t of [0, 0.3, 0.6, 1]) {
       const l = tips(thrust({ t }));
       expect(l.map((p) => p.add)).toEqual([false, true]);
-      expect(l[0]!.alpha * LANCE.glow).toBeCloseTo(l[1]!.alpha * LANCE.body, 12);
+      // the light at its share with Flashing on, the paint raised by what the light gave up (flare.ts, FLARE)
+      const whole = wholeLight(l[1]!.alpha);
+      expect(l[0]!.alpha).toBeCloseTo(raised((whole / LANCE.glow) * LANCE.body, whole), 12);
       expect(l[0]!.alpha).toBeGreaterThan(0);
     }
-    expect(tips(thrust({ t: 1 }))[0]!.alpha).toBeCloseTo(LANCE.fadeTo * LANCE.body, 12);
+    expect(tips(thrust({ t: 1 }))[0]!.alpha).toBeCloseTo(raised(LANCE.fadeTo * LANCE.body, LANCE.fadeTo * LANCE.glow), 12);
   });
   it('shows its afterimage only late, under the thrust, growing to the end', () => {
     expect(afters(thrust({ t: LANCE.fadeFrom }))).toEqual([]);
     const late = thrust({ t: 1 });
     expect(late[0]!.frame.endsWith('/after')).toBe(true);
-    expect(afters(late)[0]!.alpha).toBeCloseTo(LANCE.after * LANCE.body, 12);
+    expect(afters(late)[0]!.alpha).toBeCloseTo(raised(LANCE.after * LANCE.body, LANCE.after * LANCE.glow), 12);
     expect(afters(thrust({ t: 0.8 }))[0]!.alpha).toBeLessThan(afters(late)[0]!.alpha);
   });
   it('turns with the lane: facing left it is the mirror about the knight; any way, it lies along the lane', () => {
@@ -235,8 +239,9 @@ describe("the Sunder's burst (the evolved Lance)", () => {
     const l = burst({ t: 0 });
     expect(l.map((p) => p.add)).toEqual([false, true]);
     for (const p of l) { expect([p.x, p.y]).toEqual([7, 2]); expect(p.frame).toBe(`${SUNDER_PART}/burst`); }
-    expect(l[0]!.alpha).toBeCloseTo(SUNDER.body);
-    expect(l[1]!.alpha).toBeCloseTo(SUNDER.glow);
+    // the light at its share with Flashing on, the paint raised by what the light gave up (flare.ts, FLARE)
+    expect(l[0]!.alpha).toBeCloseTo(raised(SUNDER.body, SUNDER.glow));
+    expect(l[1]!.alpha).toBeCloseTo(SUNDER.glow * FLARE.share);
   });
   it('is thrown open to the circle that hurts and never past it: the rim lies on it from the share the picks name', () => {
     // the book's canvas is three radii across: the rim is at a third of the width from the middle
@@ -248,10 +253,13 @@ describe("the Sunder's burst (the evolved Lance)", () => {
     expect(rim(0.9)).toBeCloseTo(BURST);
   });
   it('is whole until its fade begins, then goes out, and is gone on its last tick', () => {
-    expect(burst({ t: SUNDER.fadeFrom })[0]!.alpha).toBeCloseTo(SUNDER.body);
-    const mid = burst({ t: (1 + SUNDER.fadeFrom) / 2 })[0]!.alpha;
-    expect(mid).toBeLessThan(SUNDER.body);
-    expect(mid).toBeGreaterThan(0);
+    expect(burst({ t: SUNDER.fadeFrom })[0]!.alpha).toBeCloseTo(raised(SUNDER.body, SUNDER.glow));
+    // it goes out: its light is weaker in the middle of the fade, and its paint, raised under the light and held at 1, no stronger
+    const [midPaint, midLight] = burst({ t: (1 + SUNDER.fadeFrom) / 2 }).map((p) => p.alpha);
+    expect(midLight).toBeLessThan(SUNDER.glow * FLARE.share);
+    expect(midLight).toBeGreaterThan(0);
+    expect(midPaint).toBeLessThanOrEqual(raised(SUNDER.body, SUNDER.glow));
+    expect(midPaint).toBeGreaterThan(0);
     expect(burst({ t: 1 })).toEqual([]);
     expect(burst({ t: 4 })).toEqual([]);
   });
@@ -259,8 +267,8 @@ describe("the Sunder's burst (the evolved Lance)", () => {
     expect(burst({ t: 0.6, size: BURST * 2 })[0]!.sx).toBeCloseTo(burst({ t: 0.6 })[0]!.sx * 2);
     expect(burst({ t: 0.6, angle: 1.25 }).map((p) => p.rot)).toEqual([1.25, 1.25]);
     const d = burst({ t: 0 }, sunderBurst(book, dim, BURST));
-    expect(d[0]!.alpha).toBeCloseTo(SUNDER.body * 0.5);
-    expect(burst({ t: 0 }, sunderBurst(book, () => ({ blood: true, brightness: 2 }), BURST))[0]!.alpha).toBeCloseTo(SUNDER.body);
+    expect(d[0]!.alpha).toBeCloseTo(raised(SUNDER.body * 0.5, SUNDER.glow * 0.5));
+    expect(burst({ t: 0 }, sunderBurst(book, () => ({ blood: true, brightness: 2 }), BURST))[0]!.alpha).toBeCloseTo(raised(SUNDER.body, SUNDER.glow));
   });
   it('is a function of its item alone, and its life is whole ticks of the data', () => {
     expect(burst({ t: 0.37 })).toEqual(burst({ t: 0.37 }));

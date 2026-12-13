@@ -18,6 +18,19 @@
 //      to the toppled standard and while it raises it (kit/addenda/014-the-hierarchs-standard.md, rule 5;
 //      LA1-borderland-keep.md l.149). It is kept, and nothing stands open (the changes: the strike, the
 //      gate and the standard were broken).
+// The second sample of the sweep (br180 of Dec 10, 2026, 5:52 PM MT, "a fourth head, the other three roles"):
+//   4. A HIT'S ANSWER THAT IS A BEAT, TOLD IN THE OPENING, ENDS THE OPENING ON THAT TICK (the hosts' `cut`:
+//      "if (fight.open) setOpen(..., false, ...)"; ENEMIES-bosses.md l.146, a tell is no opening): the role
+//      stands open no more from the tick the beat's tell begins, on every role (the change, on the
+//      Marksman: it stood open into the beat's tell, to the role's next step).
+// The fifth head (br182 of Dec 10, 2026, 7:00 PM MT, "YES to a fifth head: the 21 ring sums and the rest
+// lines, tests alone"):
+//   5. WHAT ENDS AN OPENING ENDS IT ON THAT TICK (each role's "if (fight.open) setOpen(..., false, ...)"):
+//      a Rise again (lead ruling LR34; ENEMIES-bosses.md l.196, the boss rests), on every role; the
+//      Runner's escape clock run out in its opening (l.542, l.550: "No opening while it is running for the
+//      gate"); the Warlord's standard toppled in its opening (LA1-borderland-keep.md l.149, it "breaks off
+//      what it was doing to run and raise it"). The role stands open no more from that tick (the change:
+//      the line gone, it stood open into its rest, its run for the gate, its run to the standard).
 // No number of the game is typed here: the test's own seconds and lengths are stand-ins.
 import { describe, expect, it, vi } from 'vitest';
 import { hypot } from '../../../src/core/math';
@@ -193,6 +206,21 @@ describe.each(CASES)('3. a hit on the $name its signature answers, told in a str
   });
 });
 
+describe.each(CASES)('4. a hit on the $name its signature answers with a beat, told in its opening', (c) => {
+  it('ends the opening on that tick: the beat\'s tell begins, and it stands open no more', () => {
+    const seams: BeatSeams = {};
+    const f = fixture(c, seams);
+    run(f, driver(c, f), () => bag(f).phase === 'opening' && f.fight.open, 'the opening');
+    seams.hit = (_state, _ctx, _fight, body) => beatOf(body);
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, ONE);
+    seams.hit = undefined;
+    expect(bag(f).phase).toBe('beat');
+    expect(bag(f).inter).toMatchObject({ name: 'B', part: 'tell' });
+    expect(bag(f).queued).toBeNull();
+    expect(f.fight.open).toBe(false);
+  });
+});
+
 describe('3. a hit on the Runner its signature answers (ENEMIES-bosses.md l.542)', () => {
   const C = CASES.find((c) => c.name === 'Runner')!;
   /** The Runner on the last tick of its escape clock (the clock read by name), the rider in the ring's lower half. */
@@ -287,5 +315,57 @@ describe('3. a hit on the Warlord its signature answers, its standard toppled (a
     expect(own(f).queued).toEqual(END);
     expect(own(f)).toMatchObject({ phase: 'raise', inter: null });
     expect({ open: f.fight.open, until: f.fight.openUntil }).toEqual(open);
+  });
+});
+
+describe.each(CASES)('5. a Rise again while the $name stands open (LR34; ENEMIES-bosses.md l.196)', (c) => {
+  it('ends the opening on that tick: it stands open no more, then or on the tick after', () => {
+    const f = fixture(c, {});
+    run(f, driver(c, f), () => bag(f).phase === 'opening' && f.fight.open, 'the opening');
+    expect(f.fight.openUntil).toBeGreaterThan(f.state.clock.tick);
+    f.role.rest(f.state, f.ctx, f.fight, f.body, f.data.number('revive_boss_rest_s'));
+    expect({ open: f.fight.open, until: f.fight.openUntil }).toEqual({ open: false, until: f.state.clock.tick });
+    const ended = f.state.clock.tick;
+    tick(f);
+    expect({ open: f.fight.open, until: f.fight.openUntil }).toEqual({ open: false, until: ended });
+  });
+});
+
+describe('5. the Runner\'s escape clock runs out while it stands open (ENEMIES-bosses.md l.542, l.550)', () => {
+  const C = CASES.find((c) => c.name === 'Runner')!;
+
+  it('ends the opening on the tick it turns for the gate: no opening while it is running for the gate', () => {
+    const f = fixture(C, {});
+    run(f, driver(C, f), () => bag(f).phase === 'opening' && f.fight.open, 'the opening');
+    // The opening is longer than the tick the test gives it: it would stand open on the next tick.
+    expect(f.fight.openUntil).toBeGreaterThan(f.state.clock.tick + ONE);
+    // The last tick of its escape clock (the clock read by name).
+    runnerOwn(f.fight).lived = f.ctx.ticks(f.data.number('runner.escape_s')) - ONE;
+    tick(f);
+    expect(bag(f).phase).toBe('gate');
+    expect({ open: f.fight.open, until: f.fight.openUntil }).toEqual({ open: false, until: f.state.clock.tick });
+  });
+});
+
+describe('5. the Warlord\'s standard topples while it stands open (LA1-borderland-keep.md l.149)', () => {
+  it('ends the opening on that tick: it breaks off the opening and runs for the standard, open no more', () => {
+    const keep = strikeTheStandard();
+    const f = roleFixture((frame) => warlord(frame, [keep]), 'Warlord', false, keep.land);
+    f.answer = () => true;
+    const own = warlordOwn(f.fight);
+    until(f, () => own.phase === 'opening' && f.fight.open, 'the opening');
+    expect(f.fight.openUntil).toBeGreaterThan(f.state.clock.tick + ONE);
+    const part = f.state.enemies.find((e) => e.id === own.standard)!;
+    expect(part).toBeDefined();
+    // A stage of the test: the Warlord stands half the ring's radius off its standard, on the side the ring's middle is.
+    const ring = f.fight.ring!;
+    const side = own.banner.x > ring.x ? -ONE : ONE;
+    const place = { x: own.banner.x + (side * ring.r) / TWICE, y: own.banner.y };
+    f.body.pos = { ...place };
+    f.body.prev = { ...place };
+    part.hp = NONE;
+    tick(f);
+    expect(own).toMatchObject({ toppled: true, phase: 'toBanner', brokeOpening: true });
+    expect({ open: f.fight.open, until: f.fight.openUntil }).toEqual({ open: false, until: f.state.clock.tick });
   });
 });

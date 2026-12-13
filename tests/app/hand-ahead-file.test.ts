@@ -81,8 +81,11 @@ describe('the file laid ahead of the hand holds no sample number', () => {
   }, READS_FILES_MS);
 
   it('the page keeps what this test keeps: a control\'s own word and a card\'s rank words', () => {
+    // The page lays the hand's file ahead through src/app/hand-ahead-dress.ts (row O2086), which keeps them.
     const page = readFileSync(join('src', 'app', 'game.ts'), 'utf8');
-    expect(page).toContain('aheadFile(file, (el) => takesPress(el) || RANK_WORDS.test(el.name))');
+    expect(page).toContain('compose(handAheadFile(file, ');
+    const dress = readFileSync(join('src', 'app', 'hand-ahead-dress.ts'), 'utf8');
+    expect(dress).toContain('aheadFile(file, (el) => takesPress(el) || RANK_WORDS.test(el.name))');
   }, READS_FILES_MS);
 
   it('a number is a number or a word that holds a figure; a name holds none', () => {

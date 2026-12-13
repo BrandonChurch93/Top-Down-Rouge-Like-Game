@@ -7,6 +7,18 @@
 // five places stand in the kept list tests/tools/skips.list.ts. The fault stands as written under this line; the
 // cure that follows the lead's ruling turns `it.fails` back to `it` and takes the five rows out in the same commit.
 // A test of these that passes is red: that is the sign the cure has come.
+// THE FORK IS RULED (the lead's sb34 of Dec 10, 2026, 7:11 PM MT) AND THE CURE COMES IN TWO HALVES. The core's
+// half (the scaffold builder's, `Core.banner` of src/app/core.ts: which notice stands on the screen showing, and
+// its offers taken on every ground) turned ONE of the five to a plain test and took its row out, by floor reader
+// 6's word of 7:25 PM and 7:45 PM MT: "Retry save does its work from each of them", which asks the press and the
+// store and no word composed. The other four ask the words and the offers composed, which is the shell's half
+// (src/ui, the screens app builder's): they stay `it.fails` with their four rows until it lays the banner.
+// THE SHELL'S HALF, FIRST PART (the scaffold builder's, on the screens app builder's lend of Dec 10, 2026, 10:59 PM
+// MT and the lead's sb41 of 11:04 PM MT; src/ui/save-banner.ts): the banner is laid over the Pause in the four
+// windows, so the TWO tests of the Pause are plain tests and their two rows are out, by the rows' own word ("the
+// cure that follows it turns the test and takes this row out"). The two that ask every screen Main opens stay
+// `it.fails` in the four windows with their two rows: the World map, the Store, the Upgrades and the Settings
+// take no banner yet (MEASURED on that head; named to the lead, not forced).
 //
 // WHAT A PLAYER SEES WHERE THIS FILE FAILS. The storage refuses. On Main the banner says "Progress cannot be
 // saved" with Retry save and Export code. The player opens the Store, the Upgrades, the World map or the
@@ -132,7 +144,7 @@ describe('a page whose storage refuses: the banner stands on every screen that i
       expect(silent.map(({ by, at }) => `${at.core.screen().id} (by ${by})`), `screens with no banner, of ${screens.map(({ at }) => at.core.screen().id).join(', ')}`).toEqual([]);
     }, TEST_MS);
 
-    it.fails(`${window}: Retry save does its work from each of them: once the storage takes writes the store holds what the page held, and the banner goes with no press`, async () => {
+    it(`${window}: Retry save does its work from each of them: once the storage takes writes the store holds what the page held, and the banner goes with no press`, async () => {
       const screens = await opened(window, refuse);
       const failed: string[] = [];
       for (const { by, at } of screens) {
@@ -146,7 +158,7 @@ describe('a page whose storage refuses: the banner stands on every screen that i
       expect(failed).toEqual([]);
     }, TEST_MS);
 
-    it.fails(`${window}: a ride paused under it: Pause is no live play, and says it with its two offers`, async () => {
+    it(`${window}: a ride paused under it: Pause is no live play, and says it with its two offers`, async () => {
       // A first ride under the banner (H7: "keep playing in memory").
       const store = lastingStore();
       const web = browser();
@@ -181,7 +193,7 @@ describe('a page that reads only: the notice stands on every screen that is no l
       expect(silent.map(({ by, at }) => `${at.core.screen().id} (by ${by})`), `screens with no notice, of ${screens.map(({ at }) => at.core.screen().id).join(', ')}`).toEqual([]);
     }, TEST_MS);
 
-    it.fails(`${window}: a ride that loses the profile stands on Pause, which says it and offers "${words(TAKE_OVER)}"; pressed there, this page writes again and the notice goes`, async () => {
+    it(`${window}: a ride that loses the profile stands on Pause, which says it and offers "${words(TAKE_OVER)}"; pressed there, this page writes again and the notice goes`, async () => {
       const store = lastingStore();
       const web = browser();
       const a = await openPage(store.door(), web.tab());

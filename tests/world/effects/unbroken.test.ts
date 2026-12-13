@@ -13,6 +13,7 @@ import { LANCE_PART_SETTING, lanceThrust } from '../../../src/world/effects/star
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { CHARGE_LOOK, CHARGE_WAVE, unbrokenWave } from '../../../src/world/effects/unbroken';
 import { AFTER, DIM_IN_MARK, TELL } from '../../../src/world/effects/weapons';
+import { raised, wholeLight } from './flare-pairs';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
@@ -105,7 +106,9 @@ describe('the Unbroken Charge in the weapons\' register (O961)', () => {
         expect(p.sx).toBeCloseTo((2 * front * CHARGE_WAVE.warmAt) / painted, 12);
         expect(p.sy).toBeCloseTo(p.sx, 12);
       }
-      expect(warm[0]!.alpha / warm[1]!.alpha).toBeCloseTo(CHARGE_WAVE.warmBody / CHARGE_WAVE.warmGlow, 12);
+      // the light at its share with Flashing on, the paint raised by what the light gave up (flare.ts, FLARE)
+      const whole = wholeLight(warm[1]!.alpha);
+      expect(warm[0]!.alpha).toBeCloseTo(raised((whole / CHARGE_WAVE.warmGlow) * CHARGE_WAVE.warmBody, whole), 12);
     }
     expect(CHARGE_WAVE.warmAt).toBeGreaterThan(0);
     expect(CHARGE_WAVE.warmAt).toBeLessThan(1);

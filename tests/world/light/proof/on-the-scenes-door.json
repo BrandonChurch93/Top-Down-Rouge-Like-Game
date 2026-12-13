@@ -1,0 +1,51 @@
+{
+ "what": "The light on the scene's own door (R2): the twelve files of src that the scene builder's head changes, laid over this tree for one run of tests/world/light/dev/light-still.mjs and restored after it; nothing of his is committed here.",
+ "his_head": "ccd498f8fc12124424edb8d2220d8dd20a4f56b0",
+ "files_laid": [
+  "src/contracts/level-scene.ts",
+  "src/scenes/level/bodies.ts",
+  "src/scenes/level/gate-leaving.ts",
+  "src/scenes/level/give-way.ts",
+  "src/scenes/level/kegs.ts",
+  "src/scenes/level/kinds.ts",
+  "src/scenes/level/measure.ts",
+  "src/scenes/level/model.ts",
+  "src/scenes/level/standin-style.ts",
+  "src/scenes/level/stood-cut.ts",
+  "src/scenes/level/table.ts",
+  "src/scenes/level/view.ts"
+ ],
+ "made": "node tests/world/light/dev/light-still.mjs --windows wide --hold 20 --view data --cost 15 --out out/work/light/s4",
+ "browser": "159.0.8154.6",
+ "drawing": "software (SwiftShader)",
+ "r2": "the scene's own door",
+ "held": {
+  "tick": 1200,
+  "clockS": 20,
+  "enemies": 11,
+  "gems": 18,
+  "shapes": [
+   "greatsword live sector",
+   "knight_lance live capsule",
+   "censer live circle"
+  ],
+  "overlay": null,
+  "end": null
+ },
+ "cost_ms_median_of_15": {
+  "today": 267.7,
+  "light": 307.2,
+  "fallback": 268.7
+ },
+ "today_again_same": true,
+ "page_said": [],
+ "against_the_stand_in_of_the_first_sheet_wide_window": {
+  "px_of_the_picture": 2073600,
+  "px_the_two_heads_draw_alike_as_today": 2064284,
+  "of_those_px_whose_lit_picture_differs": 444,
+  "by_at_most_of_255": 2,
+  "of_those_px_whose_fallback_differs": 0,
+  "note": "His head draws 9,316 px about the knight otherwise than main as today (his own rows); the 444 lie in that box."
+ },
+ "label": "MEASURED once by the still tool and a comparison of its stills; STATED until a test holds it."
+}

@@ -25,7 +25,13 @@ function counts(): number[] {
   return Object.keys(value as Record<string, number>).map(Number).sort((a, b) => a - b);
 }
 
-export function showData(): ShowData {
+/**
+ * `inputDelayS`: the guard the app counts on the summary its own end draws (rule 7), the player's Card input
+ * delay as the rules hold it for the ride that stands (fault 46, the keeper's row O3146; the rules'
+ * `optionNumber`), handed by the app (src/app/core.ts); where none is handed, the data's start value, which is
+ * what the rules count where the player gave none.
+ */
+export function showData(inputDelayS: number = settingNumber('card_input_delay_s')): ShowData {
   return {
     counts: counts(),
     lengthS(cue) {
@@ -34,7 +40,7 @@ export function showData(): ShowData {
       return length;
     },
     loops: (cue) => isLoop(cueOf(cue)),
-    inputDelayS: settingNumber('card_input_delay_s'),
+    inputDelayS,
     fadeS: settingNumber('chest_reduce_motion_fade_s'),
     flashesMost: settingNumber('chest_flashes_most_per_s'),
   };

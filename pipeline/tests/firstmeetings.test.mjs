@@ -83,3 +83,28 @@ test('first meetings: the reader stops by name when the heading, the sentence of
     stops({ rosters: r }, /the table's last column is level/);
   }
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('first meetings: a second table under the heading, a table of the land alone or with no row, and an event\'s body past the last level each stop the reader by their own name; the faults name their own column, level and roles; a line above the heading or the table\'s own header that says the order words is no line between the two', () => {
+  const first = view.order[0], lastRow = Math.max(...Object.values(prov.rows));
+  const tableLines = [prov.table, prov.table + 1, ...Object.values(prov.rows)];
+  stops({ plan: withLine(lastRow, (l) => `${l}\n\n| one | two |\n|---|---|\n| a | b |`) }, /2 tables stand under/);
+  const cut = (cells) => planLines.map((l, i) => (tableLines.includes(i + 1) ? l.split('|').slice(0, cells + 1).join('|') + '|' : l)).join('\n');
+  stops({ plan: cut(1) }, /the table has 1 columns; the land and a level at least are read/);
+  // the land and one level are enough for the table to be read: the fault is another, further on
+  assert.throws(() => made({ plan: cut(2) }), (e) => e instanceof FirstMeetingsError && !/the table has \d+ columns/.test(e.message));
+  stops({ plan: planLines.filter((_, i) => !Object.values(prov.rows).includes(i + 1)).join('\n') }, /the table has no row/);
+  // the faults say which column, which level and which roles
+  stops({ plan: withLine(prov.table, (l) => l.replace(`| ${view.columns[0].name} |`, `| ${view.columns[0].words} |`)) }, /column 2 reads ".*" and not "L<n>, <words>"/);
+  stops({ plan: withLine(prov.table, (l) => l.replace(`| ${view.columns[0].name} |`, '| @ |').replace(`| ${view.columns[1].name} |`, `| ${view.columns[0].name} |`).replace('| @ |', `| ${view.columns[1].name} |`)) }, /column 2 reads ".*"; the levels are read one after another from 1, and this is the place of level 1$/);
+  const both = [...two.e.roles].sort().join(', ');
+  stops({ plan: withLine(prov.rows[two.land], (l) => l.replace(`| ${two.e.raw} |`, `| ${two.e.roles[0]} |`)) }, new RegExp(`the cell names ${two.e.roles[0]}; the roster of ${two.land} first meets ${both} on level ${two.e.level}; the two differ`));
+  // the order words above the heading, and in the first cell of the table's header: the one line between stays the one
+  assert.deepEqual(made({ plan: withLine(prov.line, (l) => `${planLines[prov.orderLine - 1]}\n${l}`) }).value, view);
+  assert.deepEqual(made({ plan: withLine(prov.table, (l) => l.replace(/^\|([^|]*)\|/, (_, c) => `|${c}${ORDER_WORDS} |`)) }).value, view);
+  // past the table's last level: the body of an event stops the reader, a body of no role does not
+  const last = view.columns[view.columns.length - 1].level;
+  const past = (behaviour) => { const r = copy(), land = r.lands.find((l) => l.code === first); const extra = JSON.parse(JSON.stringify(land.bodies[0])); extra.name = `${extra.name} ${extra.name}`; extra.fields[BEHAVIOUR].raw = behaviour; extra.fields[FIRST_MET].level = last + 1; land.bodies.push(extra); return r; };
+  stops({ rosters: past(eventBehaviour(roles[roles.length - 1])) }, /the table's last column is level/);
+  assert.deepEqual(made({ rosters: past('A behaviour of no role') }).value, view);
+});

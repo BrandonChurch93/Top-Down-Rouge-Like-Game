@@ -29,3 +29,9 @@ Made again:
     python3 assets-src/fx-flare/wing_rooted_sheet.py sheet <main sha, short> <the sha under the work, short>
 
 The stills are not committed (out/work/wr_*).
+
+## The cure of the flashes as it is built: every step of two moments before and after (Dec 11, 2026)
+
+The lead's ruling of 1:12 PM MT: "BUILD THE OFFER (the weapons added light at 0.33 of itself, the paint raised) as a working look". What is built is src/world/effects/flare.ts (FLARE, flareShare, paintUnder) and the painters that ask it. The sheet of the head is made by `flash_cure_built.py` (its head says the runs and the command): three runs of the head on the stretch of the sheet of the offer (`head-on` with `--guidepics 108:124,138:146`, `head-reduced`, `head-off`; one job at a time, about four minutes each) beside the runs of that sheet in the same folder. It proves before it writes: the same steps of the same ride, no dev word in a run of the head, no two stills set one over the other equal pixel for pixel, and the head beside the offer and beside the game before under reduced and off block for block, said equal or not as measured. The faults of a fresh eye are in `faults/flash-cure-built.txt`; the record of the measures lies beside the sheet in `proof/`.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

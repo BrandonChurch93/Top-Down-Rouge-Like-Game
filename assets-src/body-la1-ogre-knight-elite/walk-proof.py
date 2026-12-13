@@ -42,6 +42,14 @@ def load(name):
 
 look, kp = load('look-proof'), load('keys-proof')
 BODY, REF, SHOWN = look.NAME, look.REF, kp.SHOWN
+# --windows a,b: the sheet in two other windows of the four (row O1534: the iPad and the sideways phone); the sheet's
+# name and its file of measures say which, and a run removes only the sheet of its own windows.
+OWN_WINDOWS = '--windows' in sys.argv
+if OWN_WINDOWS:
+    SHOWN = tuple(sys.argv[sys.argv.index('--windows') + 1].split(','))
+IN = ' and '.join(S.WINDOWS[w] for w in SHOWN)
+# --kept: the sheets laid anew from the stills of the last run (play-walk-<kind>/, with their PLAY.json), no still made.
+KEPT = '--kept' in sys.argv
 OUT = 'out/work/bodies'      # the dev page reads its packs there (dev.ts, PACK_BASE)
 FLOORS = 'play-floors'
 EVERY = 3           # a still every this many ticks
@@ -105,6 +113,12 @@ def main():
     json.dump(floors, open(os.path.join(out, FLOORS, 'floors.json'), 'w'), indent=1)
     plays = {}
     for kind, (folder, _) in PARTS.items():
+        keep = os.path.join(out, f'play-walk-{kind}')
+        if KEPT:
+            plays[kind] = json.load(open(os.path.join(keep, 'PLAY.json')))
+            if {s['window'] for s in plays[kind]['stills']} != set(SHOWN):
+                sys.exit(f'STOPPED, no sheet written: the kept stills of {kind} are not of the windows {SHOWN}')
+            continue
         for f in os.listdir(out):
             if f.startswith('play-') and f.endswith('.png'):
                 os.remove(os.path.join(out, f))
@@ -114,22 +128,26 @@ def main():
         if run.returncode != 0:
             sys.exit(f'STOPPED, no sheet written: the page\'s stills of {kind} failed: {run.stderr[-600:]}')
         play = json.load(open(os.path.join(out, 'PLAY.json')))
-        keep = os.path.join(out, f'play-walk-{kind}')
         shutil.rmtree(keep, ignore_errors=True)
         os.makedirs(keep)
         for s in play['stills']:
             moved = os.path.join(keep, os.path.basename(s['file']))
             shutil.move(os.path.join(ROOT, s['file']), moved)
             s['file'] = moved
+        json.dump(play, open(os.path.join(keep, 'PLAY.json'), 'w'))
         plays[kind] = play
     approved = S.trimmed(Image.open(os.path.join(REG, 'passed-in', f'{REF}-crop-alpha.png')))
     small, head, big = ImageFont.load_default(size=11), ImageFont.load_default(size=18), ImageFont.load_default(size=22)
     measures, rows100, rows300, said = {}, [], [], []
+    cut = {}
     for w in SHOWN:
+        cut[w] = [len(rows100), len(rows300)]
         firsts, table, px_l, zoom, foot, got, ref = {}, {}, None, None, None, None, None
+        feet = {}   # the feet's line of each body's own cell: the page's cell grows with the body, so the two differ
         for kind, (folder, word) in PARTS.items():
             stills = [s for s in plays[kind]['stills'] if s['window'] == w]
             px_l, zoom, foot = stills[0]['pxPerL'], stills[0]['zoom'], stills[0]['footPx']
+            feet[kind] = foot
             ground = tuple((stills[0]['ground'] >> sh) & 255 for sh in (16, 8, 0))
             flat = sorted([s for s in stills if s['floor'] is None], key=lambda s: s['file'])
             wanted = set(size[kind]['looks'][0]['sets']['move'])
@@ -151,7 +169,7 @@ def main():
         want = {k: size[k]['size']['L'] * px_l for k in PARTS}
         mean = {p: tuple(int(v) for v in np.asarray(Image.open(os.path.join(ROOT, floors[w][p]['file'])).convert('RGB')).reshape(-1, 3).mean(axis=0)) for p in floors[w]}
         ref, got = S.at_length(approved, want['regular'], True, mean['palest'], f'{BODY}, {w}')
-        measures[w] = {'pxPerL': px_l, 'zoom': zoom, 'planPx': {k: round(v, 1) for k, v in want.items()}, 'approvedPx': got, 'footPx': foot, 'floor': found_at[w], 'walk': table}
+        measures[w] = {'pxPerL': px_l, 'zoom': zoom, 'planPx': {k: round(v, 1) for k, v in want.items()}, 'approvedPx': got, 'footPx': feet, 'floor': found_at[w], 'walk': table}
         at_window = f'{S.WINDOWS[w].upper()} at 100 percent, {px_l:.2f} px a L, zoom {zoom:.2f}: the regular\'s length {want["regular"]:.1f} px, the Elite\'s {want["elite"]:.1f} px, the approved {REF} painted {got} px. '
         for place in ('palest', 'darkest'):
             cells, bigs = [], []
@@ -173,12 +191,12 @@ def main():
             floor = Image.open(os.path.join(ROOT, floors[w][place]['file'])).convert('RGB')
             cw, ch = cells[0][2].size
             first = floor.crop(((floor.width - cw) // 2, (floor.height - ch) // 2, (floor.width - cw) // 2 + cw, (floor.height - ch) // 2 + ch))
-            first.paste(ref, (cw // 2 - ref.width // 2, round(foot) - ref.height), ref)
+            first.paste(ref, (cw // 2 - ref.width // 2, round(feet[cells[0][0]]) - ref.height), ref)
             lined = []
             for kind, n, c, words in cells:
                 c = c.copy()
                 # the sheet's own hairline: the plan's length of that body above the feet's line
-                ImageDraw.Draw(c).line([(0, round(foot - want[kind])), (6, round(foot - want[kind]))], fill=LINE, width=1)
+                ImageDraw.Draw(c).line([(0, round(feet[kind] - want[kind])), (6, round(feet[kind] - want[kind]))], fill=LINE, width=1)
                 lined.append(captioned(c, words, small))
             rows100.append(titled(look.row_of([captioned(first, [REF, 'approved, not built', f'{got} px'], small)] + lined), f'{at_window}THE WALK, the first still of each key, on the {place} place of the floor', head))
             pick = [(c, words) for kind, n, c, words in cells if (kind == 'regular' and n == 0) or (kind == 'elite' and n in BIG)]
@@ -203,16 +221,22 @@ def main():
     folder = os.path.join(HERE, 'proof')
     os.makedirs(folder, exist_ok=True)
     stem = f'Dusk Knight - {BODY} elite, the walk at the Elite\'s length with the rim beside its regular on land 1\'s painted floor'
-    for f in os.listdir(folder):
-        if f.startswith(stem):
-            os.remove(os.path.join(folder, f))
     main_of = S.main_of()
-    sheet = S.legend(kp.stack(rows100 + rows300), f'{BODY.upper()} ELITE, THE FIRST SHEET: the walk at the Elite\'s length with the rim, beside its regular, at the game\'s size on land 1\'s painted floor; wide and upright phone at 100 and {ZOOM}00 percent ({main_of}; each row is named over it)', lines)
-    name = f'{stem}, wide and upright phone at 100 and {ZOOM}00 percent ({main_of}) - {sheet.width}x{sheet.height}.jpg'
-    got = S.write(sheet, os.path.join(folder, name))
-    print(f'{name}  {got} bytes')
-    json.dump({'tree': S.tree(), 'main': main_of, 'every': EVERY, 'stepHz': hz, 'browser': plays['elite']['browser'], 'windows': measures, 'sheet': {'name': name, 'bytes': got}},
-              open(os.path.join(folder, 'walk-measures.json'), 'w'), indent=1)
+    # a sheet a window where the windows are the run's own (the two together pass the limit of a sheet's bytes), else the one sheet
+    ends = [cut[w] for w in SHOWN[1:]] + [[len(rows100), len(rows300)]]
+    groups = [(S.WINDOWS[w], rows100[cut[w][0]:e[0]], rows300[cut[w][1]:e[1]]) for w, e in zip(SHOWN, ends)] if OWN_WINDOWS else [(IN, rows100, rows300)]
+    wrote = []
+    for words, r100, r300 in groups:
+        for f in os.listdir(folder):
+            if f.startswith(f'{stem}, {words} at '):
+                os.remove(os.path.join(folder, f))
+        sheet = S.legend(kp.stack(r100 + r300), f'{BODY.upper()} ELITE, THE FIRST SHEET: the walk at the Elite\'s length with the rim, beside its regular, at the game\'s size on land 1\'s painted floor; {words} at 100 and {ZOOM}00 percent ({main_of}; each row is named over it)', lines)
+        name = f'{stem}, {words} at 100 and {ZOOM}00 percent ({main_of}) - {sheet.width}x{sheet.height}.jpg'
+        got = S.write(sheet, os.path.join(folder, name))
+        print(f'{name}  {got} bytes')
+        wrote.append({'name': name, 'bytes': got})
+    json.dump({'tree': S.tree(), 'main': main_of, 'every': EVERY, 'stepHz': hz, 'browser': plays['elite']['browser'], 'windows': measures, **({'sheets': wrote} if OWN_WINDOWS else {'sheet': wrote[0]})},
+              open(os.path.join(folder, 'walk-measures-' + '-'.join(SHOWN) + '.json' if OWN_WINDOWS else 'walk-measures.json'), 'w'), indent=1)
 
 
 if __name__ == '__main__':

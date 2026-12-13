@@ -894,9 +894,11 @@ function ownOf(state: State): RiderOwn {
  *
  * The grace is the safety a landed hit starts, tick for tick: it is on at the move of every tick at which
  * no hit can land yet, and off at the move of the tick at which he can be hurt again.
- * PICK (BALANCE-feel.md l.251, "during post-hit grace"): only a hit that landed starts it. The safety of a
- * Rise again (revive_safety_s) and of the closed rewards (overlay_safety_s) is no post-hit grace and frees
- * him of no body.
+ * PICK (BALANCE-feel.md l.251, "during post-hit grace"): only a hit that landed starts it, and a hit the
+ * shield turned is the landed hit of 0 and starts it as the hit it stopped would have (the lead's ruling of
+ * Dec 10, 2026, 11:02 AM MT, row O2720; the pick at the asking of `weapons.block` in `land`). The safety of
+ * a Rise again (revive_safety_s) and of the closed rewards (overlay_safety_s) is no post-hit grace and
+ * frees him of no body.
  */
 export function phasing(state: State): boolean {
   return state.clock.tick < ownOf(state).graceUntil;
@@ -977,6 +979,38 @@ export function speedShareOfTilt(ctx: Ctx, tilt: number): number {
  * l.497): a body's touch, an attack of a lord, of a boss (or of a boss's helper, which the boss module
  * owns), or a telegraphed attack of the wave.
  */
+/**
+ * ROW O2842: true where a live mark is the standing strike of a body that is held on this tick, so that it
+ * lands no hit in the knight's step and is not spent. The lead's ruling ct72 (2) of Dec 10, 2026, 3:24 PM
+ * MT: "a Freeze laid after the enemies move leaves a standing strike live for the riders step of that same
+ * step. LR80 says a Freeze stops the body and all its clocks, so that strike should not land";
+ * game-plan/ENEMIES-behaviours.md l.28: "Freeze on a regular or elite pauses the body and its clocks,
+ * including warning fill and attack poses. Keep the mark at its paused state and resume from exactly there
+ * on thaw; shots already released continue"; game-plan/BALANCE-build.md l.94.
+ * WHY HERE: the loop's order (src/sim/loop/sim.ts) lays a weapon's or the Phial's Freeze after the bodies'
+ * move of its step, so the enemies' own hold of the mark (holdStrikes) begins a step late; this is that
+ * one step, and every step of the hold after it, by the same words (the enemies' builder's ask of 5:06 PM
+ * MT that day, his yes to this shape at 5:36 PM MT).
+ * By the contract's words alone: the mark is the enemies'; its maker is a body of the state, not gone, held
+ * now (tick < Enemy.stunUntil, the one clock of a stun and a Freeze); the maker's Enemy.act says `strike`;
+ * the mark is of one hit (`once`); and it is no shot in flight: it writes no `prev` (H9) and prints no
+ * missile's line (H7, `mark.kind` 'boltLine').
+ * PICK (ENEMIES-behaviours.md l.28, "shots already released continue", gives no word by which a mark says
+ * it is released): a live mark is a shot loosed where it writes `prev` (the enemies' own shots and rays:
+ * their builder's word of Dec 10, 2026, 5:36 PM MT) or prints 'boltLine' (every shot of a named elite: it
+ * is `once`, writes no `prev` and flies inside its caster's Strike; the elites' builder's word of 9:18 PM
+ * MT that day; src/sim/enemies/elites/play.ts, `loosed`, "it flies on whatever holds its caster
+ * (ENEMIES-elites.md l.20)"; H7, "So a reader tells the line from a missile"); so are a pool that stays
+ * and the mark of a maker that stands in no strike. Every other mark of one hit whose maker stands in its
+ * strike is read as the strike itself and waits for the thaw. To undo: a word of the contract on the
+ * Hazard that says "released", read here in place of the two.
+ */
+function heldStrike(state: State, h: Hazard, now: number): boolean {
+  if (h.owner !== 'enemies' || !h.once || h.prev !== undefined || h.mark?.kind === 'boltLine' || h.ownerId < 0) return false;
+  const maker = enemyById(state, h.ownerId);
+  return maker !== undefined && !maker.gone && now < maker.stunUntil && maker.act?.state === 'strike';
+}
+
 function kindOf(state: State, contact: boolean, from: number, owner: 'enemies' | 'boss' | null): HitKind {
   if (contact) return 'contact';
   const maker = from >= 0 ? enemyById(state, from) : undefined;
@@ -1694,6 +1728,22 @@ function remember(r: State['rider'], own: RiderOwn, steered: boolean, back: numb
   else delete own.rode;
 }
 
+/**
+ * No minus zero is left in the rider's velocity (row O3224 of the keeper's list; the bodies' plainZeros,
+ * src/sim/enemies/index.ts, says the same of a body). Step 5 makes one where a direction below zero meets a
+ * speed of nothing (every knight who rode left or up and stands), and where a body or a solid takes his whole
+ * step (a velocity below zero times a share of nothing). The state's hash reads a minus zero as zero
+ * (src/sim/contract/hash.ts, rule 4), but the text of a save holds it as a plain zero, and a reader that takes
+ * atan2 of his velocity reads the sign of a zero (src/core/math.ts): the state would not come back from that
+ * text as it went. Adding a zero makes a minus zero a plain one and leaves every other number as it is.
+ * It is laid once, where the velocity of the step is final; nothing of the step before it reads otherwise
+ * than it did. To undo: drop the call in step 5 and the `+ 0` of `steer`.
+ */
+function plainVel(r: State['rider']): void {
+  r.vel.x += 0;
+  r.vel.y += 0;
+}
+
 function carriedStep(state: State, ctx: Ctx): void {
   const r = state.rider;
   const carry = r.carry!;
@@ -2237,7 +2287,9 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
 
   /** Step 1: the steering of this tick, on the grid of STEER_GRID. */
   steer(state, _ctx, input) {
-    const clamp = (v: number) => Math.max(-STEER_GRID, Math.min(STEER_GRID, Math.round(v)));
+    // `+ 0` (row O3224): a tilt between a half below zero and zero rounds to a minus zero, and a stick told
+    // as one stays one; the stick is stored as a plain zero (plainVel says why none is kept).
+    const clamp = (v: number) => Math.max(-STEER_GRID, Math.min(STEER_GRID, Math.round(v))) + 0;
     state.rider.steer.x = clamp(input.x);
     state.rider.steer.y = clamp(input.y);
   },
@@ -2320,6 +2372,8 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
       // What is solid to him holds him last, so no shove ends inside a solid or through the wall.
       holdBySolids(state, ctx);
     }
+    // His velocity of this step is final here: no minus zero is left in it (row O3224).
+    plainVel(r);
     // The picture flips left or right only when the sideways input passes facing_flip_deadzone; else he
     // keeps the last facing ridden, also standing still (FEEL l.263; SYS l.92).
     const flip = ctx.data.number('facing_flip_deadzone');
@@ -2415,6 +2469,8 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
       // order of Dec 3, 2026, 5:31 PM MT): it does not hurt at a place whose line of no width from the
       // shape's centre to his ground pivot is cut by a wall. The one reading is the contract's.
       if (h.clip !== undefined && clippedAt(state, h, r.pos.x, r.pos.y)) continue;
+      // ROW O2842: the strike of a body held on this tick is passed over, and not spent (heldStrike).
+      if (heldStrike(state, h, now)) continue;
       const clock = overlapClock(h);
       if (clock !== null) touched.push(clock);
       (strikes ??= []).push({ height: ctx.data.number(classSetting(h.class)), hazard: h, at, body: null });

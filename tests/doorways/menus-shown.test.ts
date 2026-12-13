@@ -5,9 +5,11 @@
 // card; a fetch alone does not pass. This file holds the telling of that on made counts and a made page
 // (tests/doorways/menus-shown.mjs; the played check, tests/doorways/picture-memory-check.mjs, uses it on the
 // real one). A row is told by its OWN FILE alone: no row passes by a texture of its size.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
-import { LAID_DOOR, LAID_SCRIPT, NOT_ASKED, NOT_LAID, menusMade, mostHeld } from './menus-shown.mjs';
+import { FREEING_DOOR, FREEING_SCRIPT, LAID_DOOR, LAID_SCRIPT, LIBRARY_DOOR, NOT_ASKED, NOT_LAID, freeingStopped, menusMade, mostHeld, sameReading } from './menus-shown.mjs';
 
 // The file's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT).
 const OWN_MS = 60_000;
@@ -139,5 +141,121 @@ describe('the page tells a picture a worker fetched for it by its file too (LAID
     second.answer({ data: other, uuid: 3, id: 'made' });
     card.texImage2D(0, 0, 0, 0, 0, other);
     expect(Object.keys(window[LAID_DOOR] as object)).not.toContain('assets/art/mine.webp');
+  }, OWN_MS);
+});
+
+// THE ROW IS THE SAME ON EVERY MACHINE (the lead's ruling of Dec 10, 2026, 5:43 PM MT; MEASURED 5:09 to 5:54 PM:
+// the canvas library looks every half minute and frees a picture not drawn for a minute, so the most held
+// through a showing of a minute and a half turned with the machine's speed). The check reads the row on a page
+// where the library frees nothing during the showing: the library's own switch, turned off through the showing
+// and given back after it, on the renderer the library hands to its own door for tools.
+describe('the library\'s freeing is stopped through the showing by the library\'s own switch (FREEING_SCRIPT)', () => {
+  // A made library: a renderer with the switch and the look, as the library's own carries them; no card is asked.
+  const renderer = (on = true) => { const r = { looks: 0, gc: { enabled: on, run(): void { r.looks += 1; } } }; return r; };
+  type Told = { renderers: number; off: number };
+  const page = (before?: (...a: unknown[]) => void) => {
+    const window: Record<string, unknown> = {};
+    const world: Record<string, unknown> = { window };
+    if (before) world[LIBRARY_DOOR] = before;
+    world.globalThis = world;
+    runInNewContext(FREEING_SCRIPT, world);
+    const made = (r: unknown) => (world[LIBRARY_DOOR] as (r: unknown, version: string) => void)(r, 'made');
+    return { made, freeing: window[FREEING_DOOR] as { stop(): Told; go(): Told; told(): Told } };
+  };
+
+  it('RED FIRST: a renderer the library hands to its door is stopped by its own switch, and given back as it was with one look of the library\'s own', () => {
+    const { made, freeing } = page();
+    const r = renderer();
+    made(r);
+    expect(freeing.told()).toEqual({ renderers: 1, off: 0 });
+    expect(freeing.stop()).toEqual({ renderers: 1, off: 1 });
+    expect(r.gc.enabled).toBe(false);
+    expect(r.looks, 'no look is run while it is stopped').toBe(0);
+    expect(freeing.go()).toEqual({ renderers: 1, off: 0 });
+    expect(r.gc.enabled).toBe(true);
+    expect(r.looks, 'what the library would have freed by now it frees now, by its own look, once').toBe(1);
+  }, OWN_MS);
+
+  it('a switch that was off before stays off after, with no look; every renderer the library made is stopped', () => {
+    const { made, freeing } = page();
+    const on = renderer();
+    const off = renderer(false);
+    made(on); made(off);
+    expect(freeing.stop()).toEqual({ renderers: 2, off: 2 });
+    expect(freeing.go()).toEqual({ renderers: 2, off: 1 });
+    expect([on.gc.enabled, off.gc.enabled]).toEqual([true, false]);
+    expect([on.looks, off.looks]).toEqual([1, 0]);
+  }, OWN_MS);
+
+  it('a door another script holds is still called, and a thing with no switch is no renderer of the count', () => {
+    const heard: unknown[] = [];
+    const { made, freeing } = page((...a: unknown[]) => { heard.push(a); });
+    const r = renderer();
+    made(r); made({}); made(null);
+    expect(heard).toEqual([[r, 'made'], [{}, 'made'], [null, 'made']]);
+    expect(freeing.stop()).toEqual({ renderers: 1, off: 1 });
+  }, OWN_MS);
+
+  it('go without a stop before it changes nothing and runs no look', () => {
+    const { made, freeing } = page();
+    const r = renderer();
+    made(r);
+    expect(freeing.go()).toEqual({ renderers: 1, off: 0 });
+    expect(r.looks).toBe(0);
+  }, OWN_MS);
+});
+
+describe('the showing was read with the library\'s freeing stopped, or it is not read (freeingStopped)', () => {
+  it('RED FIRST: stopped at the showing\'s beginning and still stopped at its end, on every renderer: the row is read', () => {
+    expect(freeingStopped({ stopped: { renderers: 1, off: 1 }, ended: { renderers: 1, off: 1 } })).toEqual({ ok: true, why: '' });
+  }, OWN_MS);
+
+  it('the red controls: no telling; no renderer at the door; one not stopped; one turned on meanwhile; one made meanwhile', () => {
+    expect(freeingStopped({ stopped: null, ended: null })).toMatchObject({ ok: false, why: expect.stringContaining(FREEING_DOOR) });
+    expect(freeingStopped({ stopped: { renderers: 0, off: 0 }, ended: { renderers: 0, off: 0 } })).toMatchObject({ ok: false, why: expect.stringContaining(LIBRARY_DOOR) });
+    expect(freeingStopped({ stopped: { renderers: 2, off: 1 }, ended: { renderers: 2, off: 1 } }).ok).toBe(false);
+    expect(freeingStopped({ stopped: { renderers: 1, off: 1 }, ended: { renderers: 1, off: 0 } }).ok).toBe(false);
+    expect(freeingStopped({ stopped: { renderers: 1, off: 1 }, ended: { renderers: 2, off: 1 } }).ok).toBe(false);
+    expect(freeingStopped({ stopped: { renderers: 1, off: 1 }, ended: null }).ok).toBe(false);
+  }, OWN_MS);
+});
+
+describe('two readings of the row are the same to the byte, or they are apart (sameReading)', () => {
+  it('RED FIRST: the same bytes at the same moment are the same; a byte more, a byte less or another moment is apart, and no tenth forgives it', () => {
+    expect(sameReading({ held: 5000, at: 'one/a' }, { held: 5000, at: 'one/a' })).toEqual({ same: true, apart: 0 });
+    expect(sameReading({ held: 5001, at: 'one/a' }, { held: 5000, at: 'one/a' })).toEqual({ same: false, apart: 1 });
+    expect(sameReading({ held: 4999, at: 'one/a' }, { held: 5000, at: 'one/a' })).toEqual({ same: false, apart: -1 });
+    expect(sameReading({ held: 5000, at: 'one/b' }, { held: 5000, at: 'one/a' })).toEqual({ same: false, apart: 0 });
+  }, OWN_MS);
+
+  it('a reading that is none is a throw: no row is the same as nothing', () => {
+    expect(() => sameReading({ held: Number.NaN, at: 'one/a' }, { held: 1, at: 'one/a' })).toThrow(/held/);
+    expect(() => sameReading({ held: 1, at: 'one/a' }, undefined as never)).toThrow(/row/);
+  }, OWN_MS);
+});
+
+describe('the played check reads the menus\' row with the library\'s freeing stopped', () => {
+  const text = readFileSync(resolve(__dirname, 'picture-memory-check.mjs'), 'utf8');
+  it('RED FIRST: it lays the script on the window\'s pages, stops the freeing before the showing and gives it back after, and judges that it stayed stopped', () => {
+    expect(text).toMatch(/import \{[^}]*\bFREEING_SCRIPT\b[^}]*\} from '\.\/menus-shown\.mjs'/);
+    expect(text).toMatch(/addInitScript\(FREEING_SCRIPT\)/);
+    const stop = text.indexOf('.stop()');
+    const shown = text.indexOf('shown = await show(true');
+    const go = text.indexOf('.go()');
+    expect(stop, 'stopped').toBeGreaterThan(0);
+    expect(shown, 'before every moment is shown').toBeGreaterThan(stop);
+    expect(go, 'and given back after it').toBeGreaterThan(shown);
+    expect(text).toMatch(/\bfreeingStopped\(/);
+  }, OWN_MS);
+
+  it('RED FIRST: a machine made slower (--slow) rests in that showing too, and its reading is held to the row to the byte', () => {
+    expect(text).toMatch(/\bsameReading\(/);
+    expect(text, 'the showing rests under --slow').toMatch(/await show\(false, slowMs\)/);
+    expect(text).toMatch(/await show\(true, slowMs\)/);
+  }, OWN_MS);
+
+  it('the check names no door of the library by its letters: the names are the module\'s', () => {
+    expect(text.includes(LIBRARY_DOOR)).toBe(false);
+    expect(text.includes(FREEING_DOOR)).toBe(false);
   }, OWN_MS);
 });

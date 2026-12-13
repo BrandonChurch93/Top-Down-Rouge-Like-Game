@@ -160,3 +160,243 @@ test('attack cards: a shot\'s strike_s is the body\'s strike (the source\'s stri
     assert.ok(!/L maximum travel in [\d.]+ s\b/.test(first), `${p.card}: its strike_s is read from a sentence that times a travel`);
   }
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+// First the words of the marks on a made-up plan and a made-up where file: no file, term or shape of the game.
+const MADE_DIR = 'made-up', MADE_FILE = 'made-up/A.md', MADE_WHERE = 'made-up.where.tsv';
+const MADE_LINES = [
+  '**Lords**: the line of the lords, made here.',
+  'A mark shows a hit before it lands: cone, lane or ring. Every attack has one.',
+  'Elsewhere it is said again, before it lands: and no more.',
+  'No mark on Alpha (the first), Beta and the bite in Gamma; each keeps its shape.',
+];
+const MADE_ROWS = [
+  ['shapes', 'A.md', 'before it lands: <…>. Every attack', ''],
+  ['regularList', 'A.md', 'No mark on <…>; each keeps', ''],
+  ['treatments', 'A.md', '**Lords**:', ''],
+  ['mark', 'Cone', 'Cone | Cones', 'cone'],
+  ['mark', 'Lane', 'Lane | Lanes', 'lane'],
+  ['regular', 'none for a regular', 'No mark for a regular | has no mark', ''],
+  ['elite', 'the elite\'s mark', 'Mark when an elite uses it', ''],
+  ['neutral', 'no danger', 'No danger mark | no danger mark', ''],
+  ['treatment', 'way A', 'Way A:', ''],
+];
+const madeWords = (rows = MADE_ROWS, header = 'kind\tname\twords\tshape') => readMarkWords(new Map([[MADE_FILE, parseMd(MADE_LINES.join('\n'))]]), MADE_DIR, { path: MADE_WHERE, text: `${[header, ...rows.map((r) => r.join('\t'))].join('\n')}\n` });
+/** The made-up rows with the row of this kind changed, left out (null) or followed by more. */
+const rowsWith = (kind, f) => MADE_ROWS.flatMap((r) => (r[0] === kind && r === MADE_ROWS.find((x) => x[0] === kind) ? (f === null ? [] : f(r)) : [r]));
+const stopsWith = (f, message) => assert.throws(f, (e) => { assert.ok(e instanceof AttackCardError, String(e.stack)); assert.equal(e.message, message); return true; });
+const rowAt = (kind) => `${MADE_WHERE} line ${MADE_ROWS.findIndex((r) => r[0] === kind) + 2}`;
+
+test('attack cards, made-up: the words of the marks are the rows of the where file, the shapes and the names of the list the words between the plan\'s own, and the line of the lords the line from its opening words', () => {
+  const v = madeWords();
+  assert.deepEqual(v.shapes, ['cone', 'lane', 'ring']);
+  // the line that says the opening words again without the closing ones is not the sentence
+  assert.deepEqual(v.shapesAt, { file: MADE_FILE, line: 2, how: 'the list between the plan\'s words "before it lands: " and ". Every attack"' });
+  // a bracket is left out, and a name after " in " is the card's
+  assert.deepEqual(v.regularList, ['Alpha', 'Beta', 'Gamma']);
+  assert.deepEqual(v.regularListAt, { file: MADE_FILE, line: 4, how: 'the names between the plan\'s words "No mark on " and "; each keeps"; a name after " in " is the card\'s' });
+  // words that open their line are found there
+  assert.equal(v.treatmentsLine, MADE_LINES[0]);
+  assert.deepEqual(v.treatmentsAt, { file: MADE_FILE, line: 1 });
+  assert.deepEqual(v.marks, [{ term: 'Cone', shape: 'cone', words: ['Cone', 'Cones'], at: rowAt('mark') }, { term: 'Lane', shape: 'lane', words: ['Lane', 'Lanes'], at: `${MADE_WHERE} line 6` }]);
+  assert.deepEqual(v.regular, [{ name: 'none for a regular', words: 'No mark for a regular', at: rowAt('regular') }, { name: 'none for a regular', words: 'has no mark', at: rowAt('regular') }]);
+  assert.deepEqual(v.elite, [{ name: 'the elite\'s mark', words: 'Mark when an elite uses it', at: rowAt('elite') }]);
+  assert.deepEqual(v.neutral, [{ name: 'no danger', words: 'No danger mark', at: rowAt('neutral') }, { name: 'no danger', words: 'no danger mark', at: rowAt('neutral') }]);
+  assert.deepEqual(v.treatments, [{ name: 'way A', words: 'Way A:', at: rowAt('treatment') }]);
+  assert.equal(v.where, MADE_WHERE);
+  assert.deepEqual([...v.termOf.keys()], ['Cone', 'Cones', 'Lane', 'Lanes']);
+});
+
+test('attack cards, made-up: the marks a text names, each term once in the order of its first place with the words that name it, and the count written before it: a number word or a bare whole number with plain words between, never across a joining word, another mark or a measure', () => {
+  const v = madeWords();
+  const cone = (more) => ({ term: 'Cone', shape: 'cone', ...more }), lane = (more) => ({ term: 'Lane', shape: 'lane', ...more });
+  assert.deepEqual(marksIn('A Cone here', v), [cone({ words: ['Cone'] })]);
+  assert.deepEqual(marksIn('Cones, then a Cone and more Cones beside a Lane', v), [cone({ words: ['Cones', 'Cone'] }), lane({ words: ['Lane'] })]);
+  // the count: a number word, with a capital or without, and the plain words between; a bare whole number
+  assert.deepEqual(marksIn('Two Cones', v), [cone({ words: ['Cones'], count: 2, countWords: 'Two' })]);
+  assert.deepEqual(marksIn('It lays three long thin Lanes', v), [lane({ words: ['Lanes'], count: 3, countWords: 'three long thin' })]);
+  assert.deepEqual(marksIn('4 Cones', v), [cone({ words: ['Cones'], count: 4, countWords: '4' })]);
+  // the count of the first place stands; a later place gives none where the first had none
+  assert.deepEqual(marksIn('Two Cones, then five Cones', v), [cone({ words: ['Cones'], count: 2, countWords: 'Two' })]);
+  assert.deepEqual(marksIn('A Cone, then five Cones', v), [cone({ words: ['Cone', 'Cones'], count: 5, countWords: 'five' })]);
+  // no count across a joining word, across another mark, or from a number that is a measure
+  assert.deepEqual(marksIn('Two bites and Cones', v), [cone({ words: ['Cones'] })]);
+  assert.deepEqual(marksIn('Two Lanes beside Cone', v), [lane({ words: ['Lanes'], count: 2, countWords: 'Two' }), cone({ words: ['Cone'] })]);
+  assert.deepEqual(marksIn('3 s Cone', v), [cone({ words: ['Cone'] })]);
+  assert.deepEqual(marksIn('3 s wide Cone', v), [cone({ words: ['Cone'] })]);
+  assert.deepEqual(marksIn('12 3rd Cones', v), [cone({ words: ['Cones'] })]);
+  // a number with plain words that are no measure is a count
+  assert.deepEqual(marksIn('3 wide Cones', v), [cone({ words: ['Cones'], count: 3, countWords: '3 wide' })]);
+  assert.deepEqual(marksIn('no mark of the list', v), []);
+});
+
+test('attack cards, made-up: a where file of another header, a plan file that is not there, words that stand no once, a row short of a column, a mark with no shape or a shape that is not the plan\'s, a kind of no list, a needed row left out and a word under two marks each stop the build with their own words', () => {
+  stopsWith(() => madeWords(MADE_ROWS, 'kinds\tname\twords\tshape'), `${MADE_WHERE}: the header must be kind, name, words, shape`);
+  stopsWith(() => madeWords(rowsWith('shapes', (r) => [[r[0], 'Z.md', r[2], r[3]]])), `${rowAt('shapes')}: ${MADE_DIR}/Z.md is not in the plan`);
+  stopsWith(() => madeWords(rowsWith('shapes', (r) => [[r[0], r[1], 'no such words<…>. Every attack', r[3]]])), `${rowAt('shapes')}: the words "no such words" stand 0 times in ${MADE_FILE}, not once (the sentence of the shapes)`);
+  stopsWith(() => madeWords(rowsWith('shapes', (r) => [[r[0], r[1], 'before it lands: ', r[3]]])), `${rowAt('shapes')}: the words "before it lands: " stand 2 times in ${MADE_FILE}, not once (the sentence of the shapes)`);
+  stopsWith(() => madeWords(rowsWith('regularList', (r) => [[r[0], r[1], 'No mark at <…>; each keeps', r[3]]])), `${rowAt('regularList')}: the words "No mark at " stand 0 times in ${MADE_FILE}, not once (the list of the cards a regular lays no mark for)`);
+  stopsWith(() => madeWords(rowsWith('treatments', (r) => [[r[0], r[1], '**Ladies**:', r[3]]])), `${rowAt('treatments')}: the words "**Ladies**:" stand 0 times in ${MADE_FILE}, not once (the line of the lords' marks)`);
+  // a row whose words open with the gap: the closing words at the head of their line close an empty list
+  stopsWith(() => madeWords(rowsWith('shapes', (r) => [[r[0], r[1], '<…>**Lords**', r[3]]])), `${rowAt('mark')}: the shape "cone" is not one of the plan's (: ${MADE_FILE}:1)`);
+  const last = `${MADE_WHERE} line ${MADE_ROWS.length + 2}`;
+  for (const short of [['', 'Ring', 'Ring', 'ring'], ['mark', '', 'Ring', 'ring'], ['mark', 'Ring', '', 'ring']]) stopsWith(() => madeWords([...MADE_ROWS, short]), `${last}: kind, name and words are needed`);
+  stopsWith(() => madeWords([...MADE_ROWS, ['mark', 'Ring', 'Ring', '']]), `${last}: a mark needs a shape`);
+  stopsWith(() => madeWords([...MADE_ROWS, ['colour', 'Ring', 'Ring', 'ring']]), `${last}: the kind is shapes, regularList, treatments, mark, treatment, neutral, regular or elite`);
+  for (const kind of ['shapes', 'regularList', 'treatments']) stopsWith(() => madeWords(rowsWith(kind, null)), `${MADE_WHERE}: the rows shapes, regularList and treatments are needed`);
+  stopsWith(() => madeWords(rowsWith('mark', (r) => [[r[0], r[1], r[2], 'blob']])), `${rowAt('mark')}: the shape "blob" is not one of the plan's (cone, lane, ring: ${MADE_FILE}:2)`);
+  for (const kind of ['regular', 'elite']) stopsWith(() => madeWords(rowsWith(kind, null)), `${MADE_WHERE}: the rows regular and elite are needed`);
+  stopsWith(() => madeWords([...MADE_ROWS, ['mark', 'Ring', 'Ring | Cone', 'ring']]), `${MADE_WHERE}: a word stands under two marks`);
+});
+
+// Then the reader of the cards on the data as made, with one thing of it changed at a time. What is put in the
+// place of the plan's is made here and said so; every other word is read from the where files, the plan or the made data.
+const inputs = () => ({ byPath: byPath(), planDir, settings, settingsProv, enemyCards, enemyProv, kitCards, kitProv, bossCards, bossProv, planTables: planTables() });
+const runWith = (over = {}, marks = marksText, cards = cardsText) => readAttackCards({ ...inputs(), ...over }, { path: marksPath, text: marks }, { path: cardsPath, text: cards });
+const cardRows = cardsText.split('\n').filter((l) => l !== '');
+const markRows = marksText.split('\n').filter((l) => l !== '');
+/** The where file of the marks with a second way of saying the elite's mark, made here: words that stand in no card. */
+const twoWaysOfTheElite = `${markRows.map((r) => { const c = r.split('\t'); if (c[0] === 'elite') c[2] = `${c[2]} | words of no card, made here`; return c.join('\t'); }).join('\n')}\n`;
+assert.notEqual(twoWaysOfTheElite, marksText);
+/** The plan with one line changed. */
+const planWithLine = (file, n, f) => { const plan = byPath(), md = plan.get(file); plan.set(file, { ...md, lines: md.lines.map((l, i) => (i === n - 1 ? f(l) : l)) }); return plan; };
+/** The enemy cards with the card of this heading changed. */
+const enemyWith = (heading, f) => { const changed = clone(enemyCards); f(changed.cards.find((c) => c.heading === heading)); return changed; };
+
+test('attack cards: the where file of the cards with another header, a row short of a column and a card that stands twice each stop the build with their own words; so does a class of the strike that is no setting', () => {
+  stopsWith(() => runWith({}, marksText, cardsText.replace(/^set\t/, 'sets\t')), `${cardsPath}: the header must be set, card, form, mark`);
+  const last = `${cardsPath} line ${cardRows.length + 1}`, [set, card, form, mark] = cardRows[1].split('\t');
+  for (const short of [['', 'made here', form, mark], [set, '', form, mark], [set, 'made here', '', mark], [set, 'made here', form, '']]) stopsWith(() => runWith({}, marksText, `${cardRows.join('\n')}\n${short.join('\t')}\n`), `${last}: four columns are needed`);
+  stopsWith(() => runWith({}, marksText, `${cardRows.join('\n')}\n${cardRows[1]}\n`), `${last}: the card "${card}" of ${set} stands twice`);
+  // the class of the rally's strike: no such setting, a setting that is no word, a word that is no setting
+  const noClass = 'attack cards: rally_strike_class does not name a damage class that is a setting';
+  const { rally_strike_class: cls, ...rest } = settings;
+  stopsWith(() => runWith({ settings: rest }), noClass);
+  stopsWith(() => runWith({ settings: { ...rest, rally_strike_class: { ...cls, kind: 'number' } } }), noClass);
+  stopsWith(() => runWith({ settings: { ...rest, rally_strike_class: { ...cls, value: 'made_here_no_class' } } }), noClass);
+});
+
+test('attack cards: a card with a Tell and no Strike is no attack card; a card with no Recovery has no time of it and none unclear; two times beside the word cooldown are told as unclear, no time beside it is not; a field of the elite\'s mark on a card that lays its own mark is not kept as the elite\'s', () => {
+  const plain = made.cards.find((c) => c.set === 'behaviours' && !c.groundMark.regularNone);
+  const row = cardRows.findIndex((r) => r.split('\t')[0] === plain.set && r.split('\t')[1] === plain.card) + 1;
+  // with its Strike gone the card is not read, and its row of the where file names no card
+  stopsWith(() => runWith({ enemyCards: enemyWith(plain.card, (c) => { delete c.fields.Strike; }) }), `${cardsPath} line ${row}: no card of the plan is "${plain.set}" of "${plain.card}"`);
+  const of = (r) => r.value.cards.find((c) => c.set === plain.set && c.card === plain.card);
+  const base = of(runWith());
+  assert.equal(typeof base.recovery_s, 'number');
+  const noRecovery = of(runWith({ enemyCards: enemyWith(plain.card, (c) => { delete c.fields.Recovery; }) }));
+  assert.ok(!('recovery_s' in noRecovery));
+  assert.deepEqual(noRecovery.unclear, base.unclear.filter((u) => u.name !== 'recovery_s'));
+  // the cooldown
+  const cool = made.cards.find((c) => c.set !== 'kit' && typeof c.cooldown_s === 'number'), when = enemyCards.cards.find((c) => c.heading === cool.card).fields.When.raw;
+  const ofCool = (r) => r.value.cards.find((c) => c.set === cool.set && c.card === cool.card);
+  const twice = ofCool(runWith({ enemyCards: enemyWith(cool.card, (c) => { c.fields.When.raw = `${when} ${when}`; }) }));
+  assert.ok(!('cooldown_s' in twice));
+  assert.deepEqual(twice.unclear.filter((u) => u.name === 'cooldown_s'), [{ name: 'cooldown_s', field: 'When', why: '2 times stand beside the word cooldown', words: `${when} ${when}` }]);
+  const none = ofCool(runWith({ enemyCards: enemyWith(cool.card, (c) => { c.fields.When.raw = 'Made here: when it likes.'; }) }));
+  assert.ok(!('cooldown_s' in none));
+  assert.deepEqual(none.unclear.filter((u) => u.name === 'cooldown_s'), []);
+  // the field of the elite's mark, put here on a card that lays its own mark: the made data and its places stand as they were
+  const label = markRows.find((r) => r.startsWith('elite\t')).split('\t')[2].split(' | ')[0];
+  assert.ok(!Object.keys(enemyCards.cards.find((c) => c.heading === plain.card).fields).some((k) => k.toLowerCase() === label.toLowerCase()));
+  const withField = runWith({ enemyCards: enemyWith(plain.card, (c) => { c.fields[label] = { raw: 'Made here.' }; }) });
+  assert.deepEqual(clone(withField.value), made);
+  assert.deepEqual(clone(withField.provenance), prov);
+  // a second way of saying the elite's mark in the where file leaves every card as it was
+  const more = runWith({}, twoWaysOfTheElite);
+  assert.deepEqual(clone(more.value), made);
+  // the counts handed to the build
+  const r = runWith();
+  assert.deepEqual(r.counts, {
+    cards: made.cards.length, ...Object.fromEntries(made.sets.map((s) => [s, made.cards.filter((c) => c.set === s).length])),
+    bossCards: made.bosses.length, bossAttacks: made.bosses.reduce((n, b) => n + b.attacks.length, 0),
+    withMark: made.cards.filter((c) => c.groundMark.lays).length, withoutMark: made.cards.filter((c) => !c.groundMark.lays).length,
+  });
+  assert.equal(r.counts.withMark + r.counts.withoutMark, r.counts.cards);
+});
+
+test('attack cards: a card whose Tell says a regular lays no mark, and that names no mark for an elite either, lays none', () => {
+  const none = made.cards.find((c) => c.groundMark.regularNone && c.groundMark.marks.length === 0);
+  const label = markRows.find((r) => r.startsWith('elite\t')).split('\t')[2].split(' | ')[0];
+  const says = markRows.find((r) => r.startsWith('regular\t')).split('\t')[2].split(' | ')[0];
+  const rowNo = cardRows.findIndex((r) => r.split('\t')[0] === none.set && r.split('\t')[1] === none.card);
+  // the Tell is the plan's words that say so and nothing more (made here); the field of the elite's mark is gone; the row of the where file says the same
+  const changed = enemyWith(none.card, (c) => { c.fields.Tell.raw = `${says}.`; for (const k of Object.keys(c.fields)) if (k.toLowerCase() === label.toLowerCase()) delete c.fields[k]; });
+  const cards = cardRows.map((r, i) => (i === rowNo ? [...r.split('\t').slice(0, 3), 'none for a regular; when elite: '].join('\t') : r)).join('\n') + '\n';
+  const g = runWith({ enemyCards: changed }, marksText, cards).value.cards.find((c) => c.set === none.set && c.card === none.card).groundMark;
+  assert.deepEqual(g, { lays: false, regularNone: true, laysForRegular: false, marks: [], eliteMarks: [], neutral: [] });
+  // a sentence of the elite's mark in the Tell itself (made here, with the first mark of the where file): the mark is the elite's and
+  // not the regular's, by any one of the ways the where file says it (a second way is made here, and stands in no sentence)
+  const [, term, words, shape] = markRows.find((r) => r.startsWith('mark\t')).split('\t'), word = words.split(' | ')[0];
+  const inTell = enemyWith(none.card, (c) => { c.fields.Tell.raw = `${says}. ${label}: ${word}.`; for (const k of Object.keys(c.fields)) if (k.toLowerCase() === label.toLowerCase()) delete c.fields[k]; });
+  const cardsOf = (mark) => cardRows.map((r, i) => (i === rowNo ? [...r.split('\t').slice(0, 3), mark].join('\t') : r)).join('\n') + '\n';
+  for (const marks of [marksText, twoWaysOfTheElite]) {
+    const e = runWith({ enemyCards: inTell }, marks, cardsOf(`none for a regular; when elite: ${term}`)).value.cards.find((c) => c.set === none.set && c.card === none.card).groundMark;
+    assert.deepEqual(e, { lays: true, regularNone: true, laysForRegular: false, marks: [], eliteMarks: [{ term, shape, words: [word] }], neutral: [] });
+  }
+});
+
+test('attack cards: the line of the lords\' marks: a sentence with the words of two treatments, a lord card the line does not name, a code of no lord card, and a lord whose mark and treatment do not go together each stop the build with their own words; a lord with a neutral treatment beside another still lays its mark', () => {
+  const at = prov.lordMarks, where = `${at.file}:${at.line}`, text = line(at.file, at.line);
+  const head = markRows.find((r) => r.startsWith('treatments\t')).split('\t')[2];
+  const treatments = markRows.filter((r) => r.startsWith('treatment\t')).map((r) => r.split('\t'));
+  // the first sentence of the line that holds a treatment's words, and a row made here with the sentence's own opening as its words
+  const first = text.slice(text.indexOf(head)).split(/(?<=[.;]) /).find((s) => treatments.some((t) => s.includes(t[2])));
+  stopsWith(() => runWith({}, `${markRows.join('\n')}\ntreatment\tmade here\t${first.slice(0, 12)}\t\n`), `${where}: the sentence "${first.slice(0, 60)}" holds the words of 2 treatments`);
+  // a lord card whose code the line does not name (the code is made here, and the card's row with it)
+  const lords = made.cards.filter((c) => c.set === 'lords'), lord = lords.find((c) => c.groundMark.lays), code = 'Z9';
+  assert.ok(!lords.some((c) => c.code === code) && !new RegExp(`\\b${code}\\b`).test(text));
+  const renamed = lord.card.replace(lord.code, code), tellLine = prov.cards.find((p) => p.set === 'lords' && p.card === lord.card).groundMark.line;
+  const cards = cardRows.map((r) => (r.split('\t')[0] === 'lords' && r.split('\t')[1] === lord.card ? r.replace(lord.card, renamed) : r)).join('\n') + '\n';
+  stopsWith(() => runWith({ enemyCards: enemyWith(lord.card, (c) => { c.heading = renamed; }) }, marksText, cards), `${lord.file}:${tellLine}: the lord card "${renamed}" is not named in the line of the lords' marks (${where})`);
+  // a sentence made here at the line's end with the words of the neutral treatment
+  const neutral = treatments.find((t) => t[1] === 'neutral')[2];
+  const withSentence = (c) => planWithLine(at.file, at.line, (l) => `${l} ${c} ${neutral}.`);
+  stopsWith(() => runWith({ byPath: withSentence(code) }), `${where}: the line names ${code}, no lord card has that code`);
+  // the same sentence for a lord that lays a mark: its treatments are the plan's and the neutral one, and it still lays its mark
+  const mixed = runWith({ byPath: withSentence(lord.code) }).value.cards.find((c) => c.code === lord.code);
+  assert.deepEqual(mixed.lordMark, [...lord.lordMark, { treatment: 'neutral' }]);
+  assert.equal(mixed.groundMark.lays, true);
+  // the first treatment of that lord named neutral in the where file: the first lord card of that treatment alone names a danger mark and is given none
+  const name = lord.lordMark[0].treatment;
+  assert.notEqual(name, 'neutral');
+  const turned = lords.find((c) => c.lordMark.every((t) => t.treatment === name || t.treatment === 'neutral') === c.groundMark.lays);
+  const marks = markRows.map((r) => (r.startsWith(`treatment\t${name}\t`) ? r.replace(`treatment\t${name}\t`, 'treatment\tneutral\t') : r)).join('\n') + '\n';
+  const turnedLine = prov.cards.find((p) => p.set === 'lords' && p.card === turned.card).groundMark.line;
+  stopsWith(() => runWith({}, marks), `${turned.file}:${turnedLine}: "${turned.card}" names a danger mark and ${where} gives it ${turned.lordMark.map(() => 'neutral').join(', ')}`);
+  // a name made here at the head of the plan's list of the cards a regular lays no mark for
+  const list = prov.regularList, listHead = markRows.find((r) => r.startsWith('regularList\t')).split('\t')[2].split('<…>')[0];
+  const mine = made.cards.filter((c) => c.groundMark.regularNone).map((c) => c.card);
+  stopsWith(() => runWith({ byPath: planWithLine(list.file, list.line, (l) => l.replace(listHead, `${listHead}Made Here, `)) }), `${list.file}:${list.line}: the plan's list of ground_mark_for_regular = none (${['Made Here', ...list.names].join(', ')}) is not the cards whose Tell says so (${mine.join('; ')})`);
+});
+
+test('attack cards: the giants\' table gone, a row of it that names no kit card, a kit card of no such code or a move of no card, a giant no row names, a boss card with no table of its attacks and an attack of no kit card each stop the build with their own words; a table of another header before the giants\' or before a boss\'s attacks is not read in its place', () => {
+  const slug = Object.keys(planTablesProv).find((s) => planTablesProv[s].file === kitCards.file);
+  const tablesWith = (f) => { const t = clone(planTables()); f(t.values[slug].tables, t.provenance[slug].tables); return t; };
+  const isGiants = (t) => t.header[0] === 'Giant';
+  const giants = planTables().values[slug].tables.find(isGiants), giantsAt = planTablesProv[slug].tables[giants.id];
+  assert.equal(giantsAt.headerLine, prov.giantsTable.line);
+  stopsWith(() => runWith({ planTables: tablesWith((tables) => { tables.splice(tables.findIndex(isGiants), 1); }) }), `${kitCards.file}: no table whose first column is Giant`);
+  const rowStop = `${kitCards.file}:${giantsAt.rowLines[0]}: the row "${giants.rows[0][0]}" does not name one inherited card and one kit card`;
+  const giantRow = (f) => ({ planTables: tablesWith((tables) => { const r = tables.find(isGiants).rows[0]; f(r); }) });
+  stopsWith(() => runWith(giantRow((r) => { r[2] = 'Made here, with no card'; })), rowStop);
+  stopsWith(() => runWith(giantRow((r) => { r[2] = r[2].replace(/\(card [A-Za-z]+\d\)/, '(card Zz9)'); })), rowStop);
+  stopsWith(() => runWith(giantRow((r) => { r[1] = `Made Here${r[1].slice(r[1].indexOf(':'))}`; })), rowStop);
+  // a table of three columns made here, before the giants': the made data stands as it was
+  const before = runWith({ planTables: tablesWith((tables) => { tables.unshift({ id: 'made-here', header: ['A', 'B', 'C'], rows: [] }); }) });
+  assert.deepEqual(clone(before.value), made);
+  // a giant whose behaviour no row names
+  const lands = Object.keys(bossCards).sort(), land = lands.find((la) => bossCards[la].some((b) => b.giantOf)), gi = bossCards[land].findIndex((b) => b.giantOf);
+  const bossesWith = (la, i, f) => { const b = clone(bossCards), p = clone(bossProv); f(b[la][i], p[la][i]); return { bossCards: b, bossProv: p }; };
+  const gp = bossProv[land][gi];
+  stopsWith(() => runWith(bossesWith(land, gi, (b) => { b.giantOf = 'Made Here'; })), `${gp.file}:${gp.line}: "${bossCards[land][gi].name}" is the giant of "Made Here", which 0 rows of the giants' table name (${kitCards.file}:${giantsAt.headerLine})`);
+  // a boss
+  const bl = lands.find((la) => bossCards[la].some((b) => !b.giantOf)), bi = bossCards[bl].findIndex((b) => !b.giantOf), boss = bossCards[bl][bi], bp = bossProv[bl][bi];
+  stopsWith(() => runWith(bossesWith(bl, bi, (b) => { b.tables = []; })), `${bp.file}:${bp.line}: the boss card "${boss.name}" holds no table of its attacks (columns Kit card and Mark)`);
+  const ti = boss.tables.findIndex((t) => t.header.includes('Kit card') && t.header.includes('Mark')), attack = boss.tables[ti].rows[0];
+  stopsWith(() => runWith(bossesWith(bl, bi, (b) => { b.tables[ti].rows[0]['Kit card'].raw = 'Zz9'; })), `${bp.tables[ti].file}:${bp.tables[ti].rowLines[0]}: the kit card "Zz9" of "${attack.Attack.raw}" is no kit card of ${kitCards.file}`);
+  // a table with a Mark column and no Kit card column, made here, before the boss's attacks: the made data stands as it was
+  const other = runWith(bossesWith(bl, bi, (b, p) => { b.tables.unshift({ file: bp.file, heading: b.name, header: ['Mark', 'Made here'], rows: [] }); p.tables.unshift({ file: bp.file, headerLine: 0, rowLines: [] }); }));
+  assert.deepEqual(clone(other.value), made);
+  assert.deepEqual(clone(other.provenance), prov);
+});

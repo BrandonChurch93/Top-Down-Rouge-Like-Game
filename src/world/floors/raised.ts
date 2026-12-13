@@ -9,8 +9,8 @@
 //     spine, the higher on the screen first. Past the row's ends nothing: the gap between two rows stays bare.
 //   - THE RISE by the part's keys from the tick the row came (`since`; none: it stands whole); THE SINKING, the
 //     same keys last to first, over the last ticks before its end (`until`) while it still blocks, or, after an
-//     early end, from the tick it went (the scene's kept item, `brokenAt`, `state` shattered). A row whose time
-//     ran out has sunk already: its kept item lays nothing.
+//     early end, from the tick it went (the scene's kept item, `brokenAt`, `state` shattered, or sunk where the
+//     rules tell the end a sinking, R181). A row whose time ran out has sunk already: its kept item lays nothing.
 //   - THE BAND, a flat piece under each clump, in the scene's slot under every body (the item of the form
 //     `foot`): from the clump's first tick to its last, fading in over the part's first ticks and out over its
 //     last. After an early end the scene keeps no foot (its T48): the band then lies with the sinking clumps.
@@ -90,7 +90,7 @@ function clumpsOf(item: WorldItem): Clump[] {
 
 /** The ticks left of a row at `now`: to its end while it stands; of the sinking after an early end; none where neither is said. */
 function leftOf(item: WorldItem, now: number): number | undefined {
-  if (item.brokenAt !== undefined) return item.state === RAISED.shattered ? item.brokenAt + PIKE_SINK_TICKS - now : 0;
+  if (item.brokenAt !== undefined) return item.state === RAISED.shattered || item.state === RAISED.sunk ? item.brokenAt + PIKE_SINK_TICKS - now : 0;
   return item.until === undefined ? undefined : item.until - now;
 }
 

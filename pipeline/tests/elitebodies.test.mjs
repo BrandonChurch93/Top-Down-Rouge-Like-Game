@@ -68,3 +68,40 @@ test('a band kept on a condition with no row of its word, words that are gone, a
   fails([WHEN_ROW, 'Lash, Keeper\tbandWhen\tClass words/(Hit)/'], /holds no number of the view/);
   fails([WHEN_ROW, WHEN_ROW], /twice/);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('a number read on a card that is no section, a named elite in two sections, a number read from another card, each by its own name; a fault that is not the reader\'s own comes out as it is', () => {
+  const fails = (c, p, rows, re) => assert.throws(() => readEliteBodies(c, p, file, where(rows)), (e) => e instanceof EliteBodyError && re.test(e.message), String(re));
+  const words = cards.cards[0].fields['Class words'].raw, lead = /^.*`\w+`/.exec(words.slice(words.indexOf('. ') + 2))[0], field = Object.keys(cards.cards[0].fields)[0];
+  const read = `${field}~${lead}`;
+  // a card of the file that is no section, holding the section's own words and number
+  const part = cards.cards[2].heading, parted = { cards: cards.cards.map((c) => (c.heading === part ? card(part, words) : c)) };
+  fails(parted, prov, [`${part}\tbandFrom_L\t${read}`], new RegExp(`^w\\.tsv: "${part}" is no section of a named elite `));
+  // the elite's name in a second section
+  const again = CALLER.replace(/\. \w+ \(/, () => `. ${/\. (\w+) \(/.exec(KEEPER)[1]} (`);
+  const twice = { cards: [...cards.cards, card(again, words)] }, twiceProv = { cards: [...prov.cards, prov.cards[0]] };
+  fails(twice, twiceProv, [`${KEEPER}\tbandFrom_L\t${read}`, `${again}\tbandFrom_L\t${read}`], /^w\.tsv: the named elite \w+ stands twice$/);
+  // a number of the Caller, read as the Keeper's
+  const callerWords = cards.cards[1].fields[field].raw, callerLead = /^.*?`\w+`/.exec(callerWords)[0];
+  fails(cards, prov, [`${KEEPER}\tbandFrom_L\t${CALLER}|${field}~${callerLead}`], /^w\.tsv line 2: the key bandFrom_L of \w+ is read from another card; /);
+  const thrown = new RangeError('a fault of another kind');
+  const faulty = { cards: cards.cards.map((c, i) => (i === 0 ? Object.defineProperty({ ...c }, 'fields', { get() { throw thrown; } }) : c)) };
+  assert.throws(() => readEliteBodies(faulty, prov, file, where([`${KEEPER}\tbandFrom_L\t${read}`])), (e) => e === thrown);
+});
+
+test('a table of words with another header, a row with one cell empty, a section with no number, an elite of the view under another heading, a read that is no read by a pattern, a field the section has not and a pattern that does not compile each stop the read by its own name', () => {
+  const fails = (rows, re, w = where(rows)) => assert.throws(() => readEliteBodies(cards, prov, file, numbers, w), (e) => e instanceof EliteBodyError && re.test(e.message), String(re));
+  const [heading, key, read] = WHEN_ROW.split('\t'), field = read.slice(0, read.indexOf('/'));
+  fails([WHEN_ROW], /^w\.tsv: the header must be card, key, read$/, { path: 'w.tsv', text: `${HEAD.trimEnd()}\tmore\n${WHEN_ROW}\n` });
+  for (const row of [['', key, read], [heading, '', read], [heading, key, '']]) fails([row.join('\t')], /line 2: three columns are needed$/);
+  // a section of the plan's form whose elite holds no number of the view; an elite of the view under a heading that is not its own
+  const none = heading.replace(/\. \w+ \(/, '. Nobody ('), moved = heading.replace(/^\d+/, (n) => `${n}${n}`);
+  fails([[none, key, read].join('\t')], /holds no number of the view; a word of a body stands beside its numbers \(w\.tsv\)$/);
+  fails([[moved, key, read].join('\t')], /holds no number of the view; a word of a body stands beside its numbers \(w\.tsv\)$/);
+  // the read: no field before the pattern, no closing mark, no pattern between the marks
+  for (const how of [read.slice(field.length), read.slice(0, -1), `${field}//`]) fails([[heading, key, how].join('\t')], /is no read by a pattern \(Field\/pattern\/\)$/);
+  // a field of one letter and the shortest pattern are reads by a pattern: their faults are the field's and the words'
+  fails([[heading, key, `${field[0]}/(x)/`].join('\t')], new RegExp(`"${heading.replace(/[.()]/g, '\\$&')}" has no field ${field[0]}$`));
+  fails([[heading, key, `${field}/x/`].join('\t')], /no longer holds the words of the pattern \/x\/ /);
+  fails([[heading, key, `${field}/(/`].join('\t')], /the pattern of the read ".*" does not compile: /);
+});

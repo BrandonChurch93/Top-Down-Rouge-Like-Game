@@ -20,6 +20,15 @@
 //      a strike of the kit it is kept (`queued`), and nothing stands open; told in a recovery it stands at once;
 //   5. AT A RISE AGAIN IT STANDS (LR34; `rest`): its speed is nought on that tick, whatever it was doing (the
 //      one test of it called the rest in a tell, where it stood already).
+// The second sample of the sweep (br180 of Dec 10, 2026, 5:52 PM MT, "a fourth head, the other three roles"):
+//   6. THE SAME WHERE THE RING IS NOT ABOUT THE WORLD'S MIDDLE: the landing spot of 3 with the whole scene
+//      laid elsewhere (the fixture locks its ring about the world's middle, where a sum that adds the
+//      ring's place and one that takes it away are one; the change: a spot off the ring, by twice the
+//      ring's place);
+//   7. STAGGERED ON THE TICK ITS MARKS GO LIVE (l.160, "its marks not yet live are cleared; marks already
+//      striking finish"): the lines and the mark beside them are live on that tick; they are not cleared
+//      and the bag holds them (the change: the mark beside the lines was cleared on its first live tick);
+//      and so of the Landing rings of a Fall Back, staggered on the tick they go live.
 // No number of the game is typed here: the test's own seconds and lengths are stand-ins.
 import { describe, expect, it, vi } from 'vitest';
 import { hypot } from '../../../src/core/math';
@@ -47,7 +56,7 @@ const THRICE = 3;
 /** The places a length is compared to. */
 const PLACES = 9;
 /** The test's own seconds and lengths: stand-ins, no number of the game. */
-const T = { open: 1, pool: 1 / 2 };
+const T = { open: 1, pool: 1 / 2, off: 7 / 2 };
 /** Half a turn. */
 const HALF_TURN = Math.PI;
 
@@ -99,6 +108,37 @@ function fallBack(f: F, body: Vec, toward: number): { body: Vec; straight: Vec }
   return { body, straight: at(body, toward + HALF_TURN, leapL()) };
 }
 const landing = (f: F): Vec => ({ x: own(f).leap.x1, y: own(f).leap.y1 });
+/** The whole scene (the ring, the Marksman, the rider) laid the test's own length along both of the world's lines from where the fixture lays it. */
+function moved(f: F): void {
+  for (const p of new Set<Vec>([f.fight.ring!, f.body.pos, f.body.prev, f.state.rider.pos, f.state.rider.prev])) {
+    p.x += T.off;
+    p.y += T.off;
+  }
+}
+/**
+ * A leap longer than the ring holds (retreatL), the Marksman off the ring's middle and off its level line:
+ * the landing spot the role tells, and the spot the card's words give (the card's length inside the wall, on
+ * the line from the ring's middle to the spot straight away).
+ */
+function longLeap(elsewhere: boolean): { to: Vec; card: Vec } {
+  const seams: MarksmanSeams = {};
+  const f = fixture(seams);
+  if (elsewhere) moved(f);
+  const ring = f.fight.ring!;
+  const long = ring.r * THRICE;
+  seams.retreatL = () => long;
+  const body = at(ring, TWICE / THRICE, ring.r / TWICE);
+  const toward = ONE / THRICE;
+  lastTickOf(f, 'recovery', 'fan');
+  stage(f, body, at(body, toward, within() / TWICE));
+  tick(f);
+  expect(own(f)).toMatchObject({ phase: 'tell', attack: 'fallback' });
+  const straight = at(body, toward + HALF_TURN, long);
+  const most = ring.r - insideL();
+  const gap = far(straight, ring);
+  expect(gap).toBeGreaterThan(ring.r);
+  return { to: landing(f), card: { x: ring.x + ((straight.x - ring.x) / gap) * most, y: ring.y + ((straight.y - ring.y) / gap) * most } };
+}
 
 describe('edges of the Marksman the sweep found unheld (marksman.ts; br176)', () => {
   it('1a. a Landing ring of a Fall Back is \'tell\' on every tick before its tell ends, and live on the tick it ends (l.338)', () => {
@@ -165,24 +205,74 @@ describe('edges of the Marksman the sweep found unheld (marksman.ts; br176)', ()
   }
 
   it('3. a leap longer than the ring holds (retreatL): the landing spot is the card\'s length inside the wall, on the line from the ring\'s middle to the spot straight away', () => {
+    const { to, card } = longLeap(false);
+    expect(to.x).toBeCloseTo(card.x, PLACES);
+    expect(to.y).toBeCloseTo(card.y, PLACES);
+  });
+
+  it('6. the same with the ring laid elsewhere than about the world\'s middle: the landing spot is the card\'s length inside that ring\'s wall, on the line from its middle', () => {
+    const { to, card } = longLeap(true);
+    expect(to.x).toBeCloseTo(card.x, PLACES);
+    expect(to.y).toBeCloseTo(card.y, PLACES);
+  });
+
+  it('7. staggered on the tick its marks go live: the lines and the mark beside them are live, none is cleared and the bag holds them (l.160)', () => {
     const seams: MarksmanSeams = {};
     const f = fixture(seams);
-    const ring = f.fight.ring!;
-    const long = ring.r * THRICE;
-    seams.retreatL = () => long;
-    const body = at(ring, TWICE / THRICE, ring.r / TWICE);
-    const toward = ONE / THRICE;
-    lastTickOf(f, 'recovery', 'fan');
-    stage(f, body, at(body, toward, within() / TWICE));
+    const pool: Shape = { kind: 'circle', x: middle(f).x, y: middle(f).y, r: T.pool };
+    seams.lines = (_s, _c, _f, _b, attack, _nth, lines) => (attack === 'fan' ? { lines, also: [{ shape: pool, class: 'Graze' }] } : null);
+    f.answer = () => true;
+    until(f, () => {
+      park(f);
+      return own(f).also.length > NONE;
+    }, 'a Fan Volley with a mark beside it');
+    const also = hazardById(f, own(f).also[NONE]!.id);
+    const lines = own(f).shots.map((s) => hazardById(f, s.id));
+    expect(lines.length).toBeGreaterThan(NONE);
+    const liveAt = also.liveAt;
+    for (const h of lines) expect(h.liveAt).toBe(liveAt);
+    while (f.state.clock.tick < liveAt - ONE) {
+      park(f);
+      tick(f);
+    }
+    let armed = true;
+    seams.staggers = () => {
+      if (!armed) return null;
+      armed = false;
+      return { openS: T.open };
+    };
+    park(f);
     tick(f);
-    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'fallback' });
-    const straight = at(body, toward + HALF_TURN, long);
-    const most = ring.r - insideL();
-    const gap = far(straight, ring);
-    expect(gap).toBeGreaterThan(ring.r);
-    const to = landing(f);
-    expect(to.x).toBeCloseTo(ring.x + ((straight.x - ring.x) / gap) * most, PLACES);
-    expect(to.y).toBeCloseTo(ring.y + ((straight.y - ring.y) / gap) * most, PLACES);
+    expect(f.state.clock.tick).toBe(liveAt);
+    expect(armed).toBe(false);
+    expect(own(f).phase).toBe('beat');
+    expect(also.phase).toBe('live');
+    for (const h of lines) expect(h.phase).toBe('live');
+    expect(own(f).also.map((p) => p.id)).toEqual([also.id]);
+    expect(own(f).shots.map((p) => p.id)).toEqual(lines.map((h) => h.id));
+  });
+
+  it('7. staggered on the tick the Landing rings of a Fall Back go live: they are live, none is cleared and the bag holds them (l.160)', () => {
+    const seams: MarksmanSeams = {};
+    const f = fixture(seams);
+    fallBack(f, middle(f), TWICE / THRICE);
+    const rings = own(f).patches.map((p) => hazardById(f, p.id));
+    expect(rings.length).toBeGreaterThan(NONE);
+    const liveAt = rings[NONE]!.liveAt;
+    for (const h of rings) expect(h.liveAt).toBe(liveAt);
+    while (f.state.clock.tick < liveAt - ONE) tick(f);
+    let armed = true;
+    seams.staggers = () => {
+      if (!armed) return null;
+      armed = false;
+      return { openS: T.open };
+    };
+    tick(f);
+    expect(f.state.clock.tick).toBe(liveAt);
+    expect(armed).toBe(false);
+    expect(own(f).phase).toBe('beat');
+    for (const h of rings) expect(h.phase).toBe('live');
+    expect(own(f).patches.map((p) => p.id)).toEqual(rings.map((h) => h.id));
   });
 
   describe('4. a hit\'s answer told to its signature (beat.ts, `hit`)', () => {

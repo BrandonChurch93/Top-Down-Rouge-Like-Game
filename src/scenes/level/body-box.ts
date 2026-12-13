@@ -129,6 +129,8 @@ function bodyItem(state: State, e: Enemy): DrawItem {
   if (fight && fight.openIds !== undefined && fight.openIds.includes(e.id)) it.flags |= FLAG.open;
   if (e.tougher === true) it.picture = FURTHER_PICTURE;
   else if (fight && fight.enemyId === e.id && fight.role === LORD_ROLE && fight.phase !== undefined && fight.phase > FIRST_PICTURE) it.picture = fight.phase;
+  // A boss that is no lord, in its stronger form (kit/REQUESTS.md R164; model.ts, pictureOf).
+  else if (fight && fight.enemyId === e.id && fight.role !== LORD_ROLE && fight.stronger === true) it.picture = FURTHER_PICTURE;
   if (e.form === BOSS_FORM) it.pose = poseWord(e.pose);
   if (fight && fight.enemyId === e.id) it.spin = crankSpinOf(fight);
   const act = e.act;

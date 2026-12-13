@@ -18,19 +18,28 @@
 // or say nothing he steers at the nearest loose food, and with none loose at the nearest food breakable.
 // Two rides of his on the bed's two seeds, where the food is the field's own; and THE STAGE, a third ride
 // on the bed's first seed, a half of the level, on which THE TEST'S HAND, by the contract's own door for it (`field.place`), just
-// before the field's `collect` of a step, puts food at the knight's feet: when none lies loose and a while
-// has run since its last round (the length of `food_carrier_fallback_s`: the stage's own choice of a while
-// the data names, no rule of the food), on a few steps in a row, as many foods as the field takes while his
-// health is short, and one where it is full. So the stage meets by its build a heal of the whole amount, a
-// heal the missing health cuts short, and a food taken at full health.
+// before the field's `collect` of a step, puts food at the knight's feet: when none lies loose, a while has
+// run since its last round (the length of `food_carrier_fallback_s`: the stage's own choice of a while the
+// data names, no rule of the food) and his health is whole or short by the heal or more, on a few steps in a
+// row, as many foods as the cap leaves room for while his health is short, and one where it is whole. So
+// the stage meets by its build a heal of the whole amount, a heal the missing health cuts short, and a food
+// that lies in his touch where he misses nothing.
+// THE RULING OF O1949 (the lead's, Dec 11, 2026, 8:00 AM MT, quoted by the field's cure 6f30c7fa: "RULED YES
+// on the plans own line ... a knight who misses nothing leaves the Roast Haunch lying"; the plan's line is
+// game-plan/GAME-PLAN-systems.md l.132, "Pickups stay on the ground until taken; they never time out, so a
+// heal can be saved for later (D12)"). This file was written over a field that took every food in his touch,
+// and its stage laid one "taken at full health"; turned to the ruling Dec 12, 2026: the touch asks what the
+// ruling says, and the stage's food at full health is the food LEFT LYING, taken later where he is short.
+// OVER A FIELD WITHOUT THAT CURE the touch's clause and the last test are red on the stage, as they should be.
 // THE WATCH stands on four doors of the real modules (the field's `collect`, `drop` and `hitProp`, the
 // rider's `heal`); it calls each real door with what it was given and writes nothing of the state.
 // WHAT IS ASKED of each ride, one clause a test (see the tests' own names):
 //   the ride is whole;
 //   l.122, the heal: every heal of a food is asked inside the field's `collect`, of `food_heal`, and gives
 //     the lesser of that and the health missing, no more ("not a percent; no bonus from regen");
-//   the touch (feel l.193): a food within the touch of the knight as `collect` begins is gone after it,
-//     told once and healed once; a food out of his touch lies where it lay;
+//   the touch (feel l.193) and the ruling of O1949: a heal is asked of every food within the touch of the
+//     knight as `collect` begins; as many of them are gone and told as heals gave health; one whose heal
+//     gave none lies where it lay, untold; a food out of his touch lies where it lay;
 //   the loop's word of a heal: one `riderHealed` of the food for each heal that gave health, of what it gave;
 //   l.130, "gives food only": a food breakable broken (by a weapon's hit, `hitProp`, or at the knight's
 //     touch in `collect`) is told broken at its place and leaves one food of `food_heal` within its own
@@ -45,7 +54,8 @@
 //   every food that comes to lie comes of one of those: a body's leaving, a breakable gone, the hand;
 //   l.122, the cap (the two rides the hand has no part in): food breakables and loose foods are never more
 //     than `food_field_cap`.
-// And of the rides together: a food was touched; the stage met its three heals.
+// And of the rides together: a food was touched; the stage met its three heals, a food left lying at full
+// health, and one left so that was taken later ("saved for later").
 // NOT HELD HERE: the mark itself and its ten seconds (the field's own bag is not read: a carrier's food is
 // seen as it falls); a skipped opportunity at the cap; "in stable order"; the breakable's place (off the
 // screen, tests/sim/field); what breaks a breakable (the field's pick: a weapon's hit, the knight's touch); the on-kill
@@ -149,6 +159,8 @@ interface Seen {
   heals: Heal[]; sources: Source[];
   /** Foods told taken; food breakables broken by a weapon's hit, at the knight's touch in a `collect`, and gone by neither; foods the hand laid; steps the wave clock was held on; the most food breakables and loose foods on one step. */
   told: number; hits: number; breaks: number; cleared: number; laid: number; held: number; most: number;
+  /** The ruling of O1949: foods that lay in his touch through a call and were left; of those, the ones gone in a later call. */
+  left: number; saved: number;
   /** The clauses' finds, each a line. */
   touch: string[]; word: string[]; broke: string[]; carrier: string[]; hold: string[]; stray: string[]; cap: string[];
 }
@@ -157,7 +169,7 @@ interface Seen {
 function watched(hand?: (state: State, ctx: Ctx, real: Modules) => number[]): { modules: Modules; seen: Seen } {
   const real = buildModules();
   const seen: Seen = {
-    heals: [], sources: [], told: NONE, hits: NONE, breaks: NONE, cleared: NONE, laid: NONE, held: NONE, most: NONE,
+    heals: [], sources: [], told: NONE, hits: NONE, breaks: NONE, cleared: NONE, laid: NONE, held: NONE, most: NONE, left: NONE, saved: NONE,
     touch: [], word: [], broke: [], carrier: [], hold: [], stray: [], cap: [],
   };
   /** The heals of the `collect` that runs; null outside one. */
@@ -167,6 +179,8 @@ function watched(hand?: (state: State, ctx: Ctx, real: Modules) => number[]): { 
   let cratesWere = new Map<number, Crate>();
   /** The food breakables ever seen. */
   const known = new Set<number>();
+  /** The foods that lay in his touch through a call and were left lying (the ruling of O1949). */
+  const lying = new Set<number>();
   /** The foods a body's leaving laid, and the hand's, since the last `collect` ended. */
   let dropped = new Set<number>();
   /** The wave clock as the last `collect`s began, the latest last. */
@@ -280,7 +294,8 @@ function watched(hand?: (state: State, ctx: Ctx, real: Modules) => number[]): { 
         dropped = new Set();
         waves.push(wave);
 
-        // THE CALL.
+        // THE CALL. The field takes nothing but in a live run, of a living knight (its own first lines).
+        const works = state.run.phase === 'live' && state.rider.hp > NONE;
         const from = eventsOf(ctx).length;
         const heals: Heal[] = [];
         inCall = heals;
@@ -290,19 +305,28 @@ function watched(hand?: (state: State, ctx: Ctx, real: Modules) => number[]): { 
         const after = foodsOf(state);
         const cratesAfter = cratesOf(state);
 
-        // THE TOUCH: a food within his touch is gone, told once and healed once; a food out of it lies where it lay.
+        // THE TOUCH, by the ruling of O1949: a heal is asked of every food within his touch; as many of them are
+        // gone and told as heals gave health; one left lies where it lay; a food out of his touch lies where it lay.
         const taken: Food[] = [];
+        let near = NONE;
         for (const b of foods) {
           const a = after.find((p) => p.id === b.id);
           const within = inTouch(b, him);
+          if (within && works) near += ONCE;
           if (a === undefined) taken.push(b);
-          if (within && a !== undefined) seen.touch.push(`the step ${tick}: the food ${b.id} lay ${far(b, him)} from the knight, within his touch (${TOUCH}), and lies there still`);
-          else if (!within && a === undefined) seen.touch.push(`the step ${tick}: the food ${b.id} lay ${far(b, him)} from the knight, out of his touch (${TOUCH}), and is gone`);
-          else if (a !== undefined && (a.x !== b.x || a.y !== b.y)) seen.touch.push(`the step ${tick}: the food ${b.id} lay at ${b.x},${b.y}, out of his touch, and lies at ${a.x},${a.y}`);
+          if (!within && a === undefined) seen.touch.push(`the step ${tick}: the food ${b.id} lay ${far(b, him)} from the knight, out of his touch (${TOUCH}), and is gone`);
+          else if (a !== undefined && (a.x !== b.x || a.y !== b.y)) seen.touch.push(`the step ${tick}: the food ${b.id} lay at ${b.x},${b.y}, ${within ? 'within' : 'out of'} his touch, was left, and lies at ${a.x},${a.y}`);
+          if (within && works && a !== undefined && !lying.has(b.id)) {
+            lying.add(b.id);
+            seen.left += ONCE;
+          }
+          if (a === undefined && lying.delete(b.id)) seen.saved += ONCE;
         }
         const told = news.flatMap((event) => (event.type === 'pickupCollected' && event.kind === PICKUP.food ? [event] : []));
         seen.told += told.length;
-        if (told.length !== taken.length || heals.length !== taken.length) seen.touch.push(`the step ${tick}: ${taken.length} foods are gone in the call; ${told.length} were told taken, ${heals.length} heals were asked`);
+        const fed = heals.filter((h) => h.got > NONE).length;
+        if (heals.length !== near) seen.touch.push(`the step ${tick}: ${near} foods lay within his touch (${TOUCH}) as the call began; ${heals.length} heals were asked`);
+        if (taken.length !== fed || told.length !== taken.length) seen.touch.push(`the step ${tick}: ${taken.length} foods are gone in the call; ${fed} heals gave health, ${told.length} foods were told taken`);
         for (const event of told) {
           if (!taken.some((b) => b.x === event.pos.x && b.y === event.pos.y && b.amount === event.amount)) seen.touch.push(`the step ${tick}: a food of ${event.amount} is told taken at ${event.pos.x},${event.pos.y}, where no food that went lay`);
         }
@@ -330,9 +354,11 @@ function watched(hand?: (state: State, ctx: Ctx, real: Modules) => number[]): { 
 }
 
 /**
- * The stage's hand: when no food lies loose and the stage's while has run since its last round, on ROUND
- * steps in a row it lays food at the knight's feet by the contract's door: as many as the field takes
- * (to the cap) while his health is short, and one where it is full, which ends the round. No ring locked.
+ * The stage's hand: when no food lies loose, the stage's while has run since its last round, and his health
+ * is whole or short by the heal or more, on ROUND steps in a row it lays food at the knight's feet by the
+ * contract's door: as many as the cap leaves room for (the loose foods and the food breakables counted)
+ * while his health is short, and one where it is whole, which ends the round. No ring locked. By the ruling
+ * of O1949 the foods he has no need of lie where the hand laid them, and are his where he is short again.
  */
 function handOf(): (state: State, ctx: Ctx, real: Modules) => number[] {
   /** The step the hand may begin a round on; the steps left of the round that runs. */
@@ -341,12 +367,15 @@ function handOf(): (state: State, ctx: Ctx, real: Modules) => number[] {
   return (state, ctx, real) => {
     const tick = state.clock.tick;
     if (state.run.phase !== 'live' || state.rider.hp <= NONE || ringLocked(state)) return [];
-    if (left === NONE && tick >= next && foodsOf(state).length === NONE) left = ROUND;
+    const missing = state.rider.maxHp - state.rider.hp;
+    if (left === NONE && tick >= next && foodsOf(state).length === NONE && (missing <= NONE || missing >= HEAL)) left = ROUND;
     if (left === NONE) return [];
     const him = state.rider.pos;
     const were = new Set(foodsOf(state).map((p) => p.id));
-    const full = state.rider.hp >= state.rider.maxHp;
-    for (let n = NONE; n < (full ? ONCE : CAP); n++) real.field.place(state, ctx, { kind: 'pickup', pos: { x: him.x, y: him.y }, pickup: PICKUP.food, amount: HEAL });
+    const full = missing <= NONE;
+    // The cap is kept by the hand too: a food breakable that breaks where the loose foods are at the cap lays none (the field's placePickup).
+    const room = Math.max(NONE, CAP - foodsOf(state).length - cratesOf(state).length);
+    for (let n = NONE; n < Math.min(room, full ? ONCE : CAP); n++) real.field.place(state, ctx, { kind: 'pickup', pos: { x: him.x, y: him.y }, pickup: PICKUP.food, amount: HEAL });
     left = full ? NONE : left - ONCE;
     if (left === NONE) next = tick + WHILE;
     return foodsOf(state).filter((p) => !were.has(p.id)).map((p) => p.id);
@@ -397,7 +426,7 @@ describe.each(RIDES)(`the Roast Haunch on ${LEVEL}: $how, seed $seed`, ({ how, s
       `the Roast Haunch on ${LEVEL}, ${how}, seed ${seed}: ${run.steps} steps, ${sought} askings steered at food; steps the wave clock was held on ${seen.held}`,
       `  food sources of the field ${seen.sources.length} (${seen.sources.map((s) => `${s.kind} on ${s.tick}, wave ${s.wave}`).join('; ') || 'none'}); the clock of the opportunities ${EVERY}`,
       `  food breakables broken by a weapon's hit ${seen.hits}, at the knight's touch ${seen.breaks}, gone by neither ${seen.cleared}; foods the hand laid ${seen.laid}; foods told taken ${seen.told}; the most on one step ${seen.most} (the cap ${CAP})`,
-      `  heals ${seen.heals.length}: of the whole amount ${whole(seen)}, cut short ${short(seen)}, of none ${none(seen)}; the knight's least health before a heal ${seen.heals.length > NONE ? Math.min(...seen.heals.map((h) => h.before)) : 'no heal'}`,
+      `  heals ${seen.heals.length}: of the whole amount ${whole(seen)}, cut short ${short(seen)}, of none ${none(seen)}; foods left lying in his touch ${seen.left}, of them taken later ${seen.saved}; the knight's least health before a heal ${seen.heals.length > NONE ? Math.min(...seen.heals.map((h) => h.before)) : 'no heal'}`,
     ].join('\n'));
     expect(run.steps).toBe(steps);
     if (!hand) expect(run.faults).toEqual([]);
@@ -416,7 +445,7 @@ describe.each(RIDES)(`the Roast Haunch on ${LEVEL}: $how, seed $seed`, ({ how, s
     }), 'a heal of a food that is not the plan\'s');
   });
 
-  it('BALANCE-feel.md l.193, the touch: a food within the touch of the knight as collect begins is gone after it, told once and healed once; a food out of his touch lies where it lay', () => {
+  it('BALANCE-feel.md l.193, the touch, and the ruling of O1949 (GAME-PLAN-systems.md l.132, "a heal can be saved for later"): a heal is asked of every food within the touch of the knight as collect begins; as many are gone and told as heals gave health; one whose heal gave none lies where it lay; a food out of his touch lies where it lay', () => {
     clear(seen.touch, 'a touch that is not the plan\'s');
   });
 
@@ -455,7 +484,7 @@ describe.each(RIDES)(`the Roast Haunch on ${LEVEL}: $how, seed $seed`, ({ how, s
 });
 
 describe('the rides of the Roast Haunch together', () => {
-  it('a food was touched; and the stage met a heal of the whole amount, a heal cut short and a food taken at full health', () => {
+  it('a food was touched; and the stage met a heal of the whole amount, a heal cut short, a food left lying where he misses nothing, and one left so that was his later', () => {
     const stage = RIDES.filter((r) => r.hand);
     console.log(`the three rides: foods told taken ${RIDES.map((r) => r.seen.told).join(', ')}; not asked: food sources of the field ${RIDES.map((r) => r.seen.sources.length).join(', ')}, of them carriers ${RIDES.map((r) => r.seen.sources.filter((s) => s.kind === 'carrier').length).join(', ')}; breaks by a weapon's hit ${RIDES.map((r) => r.seen.hits).join(', ')}, at the knight's touch ${RIDES.map((r) => r.seen.breaks).join(', ')}; steps held ${RIDES.map((r) => r.seen.held).join(', ')}`);
     expect(RIDES.reduce((n, r) => n + r.seen.told, NONE)).toBeGreaterThan(NONE);
@@ -463,6 +492,8 @@ describe('the rides of the Roast Haunch together', () => {
       expect(whole(r.seen)).toBeGreaterThan(NONE);
       expect(short(r.seen)).toBeGreaterThan(NONE);
       expect(none(r.seen)).toBeGreaterThan(NONE);
+      expect(r.seen.left).toBeGreaterThan(NONE);
+      expect(r.seen.saved).toBeGreaterThan(NONE);
     }
   });
 });

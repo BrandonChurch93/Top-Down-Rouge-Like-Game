@@ -18,6 +18,15 @@ No look is built here and no line of `src/` is moved by it. It holds the scripts
 6. Read each leaf at true size, a leaf a read. Write what a fresh eye would fault, by the kinds of `kit/FAULTS.md`, a line a weapon, into `arsenal_verdicts.json`; make the leaves anew with `--verdicts` (no browser: the cells are kept).
 7. `rm -rf assets-src/fx-*/__pycache__` before the commit.
 
+## The other three windows (row O400 of the keeper's list)
+
+The same seven steps, a window after a window, with the window's name of `config/showcase.json` (`ipad`, `phoneUpright`, `phoneSideways`; `wide` is the computer, the first leaf pair) and a folder of scratch a window:
+
+- the rides: `--window <w> --out out/work/arsenal/<w>/rides`; the moments: `python3 assets-src/fx-arsenal/arsenal_moments.py out/work/arsenal/<w>/rides --window <w> > out/work/arsenal/<w>/moments.json`; the cells: `--out out/work/arsenal/<w>/cells`.
+- A RIDE IS THE WINDOW'S OWN: the view is the window's, so the foes come by other ways and the picked step of a weapon is not the computer's step. A leaf of one window is not laid beside a leaf of another as the same moment.
+- the leaves: `arsenal_sheet.py` reads the window from `cells.json`, says it in the leaf's head line and in the leaf's name, and writes `arsenal-first-minutes-<w>.measures.json` (the computer's record keeps its first name). The eye's lines of a window are `arsenal_verdicts-<w>.json`.
+- every cell is cut at 440 px of the window's own picture at true size, so a cell of a window with more pixels to a length of the game holds less ground: a weapon's reach against the cell is read from the twin's lines, never from one leaf against another.
+
 ## What is measured and what is not
 
 - MEASURED by the sheet's script: no two cells equal pixel for pixel; every cell as large as its cut; every page clean and of the head's game.

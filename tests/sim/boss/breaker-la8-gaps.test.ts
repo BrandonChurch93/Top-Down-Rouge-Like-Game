@@ -27,10 +27,10 @@
 //    and the Quake's hits on the kiter are printed (`READING ...`): read, not held.
 //
 // No number of the game is typed. The width is read HERE off the card's cell "Mark" in the data ("four gaps
-// of 40 degrees"), and by the signature off its cell "Overrides" ("40 degrees each"): two cells of the plan
-// that say one number, read apart. The data holds the count as a word alone and the width in no view (the
-// pipeline builder is asked for it, by the lead's bb16); the compass points are a quarter of a turn apart
-// (geometry); the radii are the plan's.
+// of 40 degrees"). The signature asks the data for it by name (`titan.quake_gap_deg`, and the count by
+// `titan.quake_gaps`: the pipeline reads both off the cell "Overrides", "four, 40 degrees each"; the keeper's
+// row O2480, 35ef224d, now in main): two cells of the plan that say one number, read apart. The compass
+// points are a quarter of a turn apart (geometry); the radii are the plan's.
 import { describe, expect, it, vi } from 'vitest';
 import { riderStart } from '../../../bots/riders';
 import { bossCards, cardOverride, levels } from '../../../src/data/index';

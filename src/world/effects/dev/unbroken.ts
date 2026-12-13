@@ -25,6 +25,7 @@
 // is a share (of the wave's radius, of the knight's body, of a turn, of a light).
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { proseNumber, settingNumber } from '../../../data/index';
+import { flareShare, paintUnder } from '../flare';
 import { BULWARK, BULWARK_PART, BULWARK_PART_SETTING, bulwarkWave } from '../open';
 import { LANCE_PART_SETTING, lanceThrust } from '../starters';
 import { PULSE_PART, WINGS } from '../mutations';
@@ -159,8 +160,10 @@ export function chargePainter(book: FrameBook, settings: SettingsOf, words: () =
       const a = (1 - late * (1 - BULWARK.fadeTo)) * left;
       const k = (front * CHARGE.warmAt) / painted;
       if (a > 0) {
-        sink.picture(waveName, item.x, item.y, f.wL * k, f.hL * k, 0, WINGS.tint, a * CHARGE.warmBody, f.ax, f.ay, false);
-        sink.picture(waveName, item.x, item.y, f.wL * k, f.hL * k, 0, WINGS.tint, a * CHARGE.warmGlow, f.ax, f.ay, true);
+        // as the game lays it (unbroken.ts; flare.ts, FLARE): the light at its share with Flashing on, the paint under it raised; not laid under `reduced` and `off`
+        const share = flareShare(sink);
+        sink.picture(waveName, item.x, item.y, f.wL * k, f.hL * k, 0, WINGS.tint, paintUnder(a * CHARGE.warmBody, a * CHARGE.warmGlow, share), f.ax, f.ay, false);
+        if (share > 0) sink.picture(waveName, item.x, item.y, f.wL * k, f.hL * k, 0, WINGS.tint, a * CHARGE.warmGlow * share, f.ax, f.ay, true);
       }
       return;
     }

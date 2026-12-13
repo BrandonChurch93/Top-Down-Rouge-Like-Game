@@ -1,7 +1,7 @@
 {
  "made_by": "every-key-sheet.py",
  "stillsBy": "every-key-stills.mjs",
- "tree": "2c0c2527",
+ "tree": "e58b3cf4",
  "window": "wide",
  "width": 1920,
  "height": 1080,
@@ -9,9 +9,11 @@
  "level": "LA1.10",
  "drawing": "software (SwiftShader)",
  "readWholeBeforeAPass": 1,
+ "riderDrawn": false,
  "rides": {
   "round": {
    "rider": "meet to the first step the page lays him at, then round",
+   "page": "src/world/rider/dev/bodies-unseen.html",
    "peek": 32,
    "firstStepTick": 60547,
    "lastTick": 115787,
@@ -185,6 +187,7 @@
   },
   "at": {
    "rider": "meet",
+   "page": "src/world/rider/dev/bodies-unseen.html",
    "peek": 8,
    "firstStepTick": 60547,
    "lastTick": 76635,
@@ -1743,8 +1746,8 @@
  },
  "sheets": [
   {
-   "file": "Dusk Knight - Castellan Vane, every key the game lays in one fight, the game's own stills, his entry, Phase I and the first Last Gate, wide window at 100 percent - 1900x2112.jpg",
-   "bytes": 888886,
+   "file": "Dusk Knight - Castellan Vane, every key the game lays in one fight, the game's own stills, his entry, Phase I and the first Last Gate, wide window at 100 percent - 1900x2136.jpg",
+   "bytes": 928526,
    "percent": 100,
    "keys": [
     "entry-1",
@@ -1774,8 +1777,8 @@
    ]
   },
   {
-   "file": "Dusk Knight - Castellan Vane, every key the game lays in one fight, the game's own stills, Phase II and the second Last Gate, wide window at 100 percent - 1900x2070.jpg",
-   "bytes": 907993,
+   "file": "Dusk Knight - Castellan Vane, every key the game lays in one fight, the game's own stills, Phase II and the second Last Gate, wide window at 100 percent - 1900x2094.jpg",
+   "bytes": 948160,
    "percent": 100,
    "keys": [
     "p2-guard-1",
@@ -1807,8 +1810,8 @@
    ]
   },
   {
-   "file": "Dusk Knight - Castellan Vane, every key the game lays in one fight, the game's own stills, Phase III and his fall, wide window at 100 percent - 1900x1769.jpg",
-   "bytes": 882916,
+   "file": "Dusk Knight - Castellan Vane, every key the game lays in one fight, the game's own stills, Phase III and his fall, wide window at 100 percent - 1900x1793.jpg",
+   "bytes": 922496,
    "percent": 100,
    "keys": [
     "p3-move-1",

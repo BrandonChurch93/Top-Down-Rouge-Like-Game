@@ -4,7 +4,7 @@
 //   npm run art -- --check           writes nothing; exit 0 only when what lies in public/assets/ is whole and
 //                                     was made from the sources as they are now
 //   --src <dir> --out <dir>           other folders (the test part: pipeline/art/test-part into out/work/)
-//   --format webp|png                 the sheets' file format (webp: lossless; PACK.md, the measure)
+//   --format webp|png                 the sheets' file format (webp: lossless; PACK.md, the measure); any other word is REFUSED, exit 2 (flagsOf)
 // The pack reads only the files a part.json names. It never reads a clock and no random number: the same
 // sources give the same bytes.
 import { createHash } from 'node:crypto';
@@ -105,7 +105,7 @@ export const SHARED_ALWAYS = 'always';
 export function sharedGroupsOf(root = ROOT) {
   const path = join(root, SHARED_GROUPS);
   if (!existsSync(path)) return {};
-  const table = JSON.parse(readFileSync(path, 'utf8'));
+  let table; try { table = JSON.parse(readFileSync(path, 'utf8')); } catch (e) { throw new Error(`${SHARED_GROUPS} is not JSON (${e.message})`); }
   const ids = (w) => Array.isArray(w) && w.length > 0 && w.every((id) => typeof id === 'string' && id.length > 0);
   const ok = table !== null && typeof table === 'object' && !Array.isArray(table) && Object.values(table).every((w) => w === SHARED_ALWAYS || ids(w));
   if (!ok) throw new Error(`${SHARED_GROUPS}: a part's word is "${SHARED_ALWAYS}" or the ids of the weapons that draw it, one at least`);
@@ -131,8 +131,8 @@ export function sharpest(root = ROOT) {
   const area = settings.view_area_L2.value, lo = settings.view_min_aspect.value, hi = settings.view_max_aspect.value;
   let best = { name: '', pxPerL: 0 };
   const all = {};
-  for (const [name, w] of Object.entries(windows)) {
-    if (!w || typeof w !== 'object' || !(w.width > 0)) continue;
+  for (const [name, w] of Object.entries(windows ?? {})) {
+    if (!w || typeof w !== 'object' || !(w.width > 0) || !(w.height > 0)) continue;
     const ar = w.width / w.height;
     const clamped = Math.min(hi, Math.max(lo, ar));
     let widthL = Math.sqrt(area * clamped);
@@ -157,8 +157,8 @@ export function sharpest(root = ROOT) {
  */
 export function closeView(root = ROOT, start) {
   const settings = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'));
-  const zoom = start ?? settings.field_zoom_start.value;
-  if (!(zoom > 0)) throw new Error(`closeView: a zoom of ${zoom} shows nothing`);
+  const zoom = start ?? settings.field_zoom_start?.value;
+  if (zoom === undefined) throw new Error('closeView: src/data/settings.json holds no field_zoom_start, and no start was handed in'); if (!(zoom > 0)) throw new Error(`closeView: a zoom of ${zoom} shows nothing`);
   const cut = sharpest(root);
   /** @type {Record<string, { pxPerL: number, times: number }>} */
   const windows = {};
@@ -181,9 +181,9 @@ export function closeView(root = ROOT, start) {
 export function heldOf(root = ROOT) {
   const file = join(root, 'pipeline/art/held.json');
   if (!existsSync(file)) return [];
-  const rows = JSON.parse(readFileSync(file, 'utf8')).held;
+  const rows = heldFile(file).held;
   if (!Array.isArray(rows)) throw new Error('pipeline/art/held.json must hold "held", a list of { part, frames, why }');
-  for (const r of rows) if (typeof r.part !== 'string' || !Array.isArray(r.frames) || !r.frames.length || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row needs "part", "frames" (names) and "why"');
+  for (const r of rows) if (typeof r?.part !== 'string' || !Array.isArray(r.frames) || !r.frames.length || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row needs "part", "frames" (names) and "why"');
   return rows;
 }
 
@@ -195,9 +195,9 @@ export function heldOf(root = ROOT) {
 export function passedOf(root = ROOT) {
   const file = join(root, 'pipeline/art/held.json');
   if (!existsSync(file)) return [];
-  const rows = JSON.parse(readFileSync(file, 'utf8')).passed ?? [];
+  const rows = heldFile(file).passed ?? [];
   if (!Array.isArray(rows)) throw new Error('pipeline/art/held.json: "passed" must be a list of { part, why }');
-  for (const r of rows) if (typeof r.part !== 'string' || !r.part || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row of "passed" needs "part" (a folder of assets-src) and "why"');
+  for (const r of rows) if (typeof r?.part !== 'string' || !r.part || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row of "passed" needs "part" (a folder of assets-src) and "why"');
   return rows;
 }
 
@@ -211,9 +211,9 @@ export function passedOf(root = ROOT) {
 export function closerWaitsOf(root = ROOT) {
   const file = join(root, 'pipeline/art/held.json');
   if (!existsSync(file)) return [];
-  const rows = JSON.parse(readFileSync(file, 'utf8')).closer_waits ?? [];
+  const rows = heldFile(file).closer_waits ?? [];
   if (!Array.isArray(rows)) throw new Error('pipeline/art/held.json: "closer_waits" must be a list of { part, why }');
-  for (const r of rows) if (typeof r.part !== 'string' || !r.part || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row of "closer_waits" needs "part" (a folder of assets-src) and "why"');
+  for (const r of rows) if (typeof r?.part !== 'string' || !r.part || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row of "closer_waits" needs "part" (a folder of assets-src) and "why"');
   return rows;
 }
 
@@ -246,7 +246,7 @@ export function readPart(dir, root = ROOT) {
   const folder = posix(relative(root, dir));
   const file = join(dir, 'part.json');
   let m;
-  try { m = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { return { part: null, faults: [`${folder}/part.json: ${e.message}`] }; }
+  try { m = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { return { part: null, faults: [`${folder}/part.json: ${e.message}`] }; } if (m === null || typeof m !== 'object' || Array.isArray(m)) return { part: null, faults: [`${folder}/part.json: holds no manifest (a { } with "part", "pack", "size" and "frames")`] };
   const say = (t) => faults.push(`${folder}/part.json: ${t}`);
   const name = dir.split(/[\\/]/).pop();
   if (m.part !== name) say(`"part" is ${JSON.stringify(m.part)}; it must be the folder's name, "${name}"`);
@@ -255,14 +255,14 @@ export function readPart(dir, root = ROOT) {
   // the size: how many L a count of the source's pixels stands for
   let sizeL = null, unitL = null;
   const s = m.size;
-  if (!s || !(s.px > 0)) say('"size" must hold "px", the count of source pixels that stands for the size');
+  if (!s || typeof s.px !== 'number' || !(s.px > 0)) say('"size" must hold "px", the count of source pixels that stands for the size');
   else if (typeof s.setting === 'string') {
     const settings = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'));
     const row = settings[s.setting];
     if (!row || row.kind !== 'number' || row.unit !== 'L') say(`"size.setting" ${s.setting} is no length in L of src/data/settings.json`);
     else { unitL = row.value; sizeL = row.value * (s.times ?? 1); }
-    if (s.times !== undefined && !(s.times > 0)) say('"size.times" must be above 0');
-  } else if (s.L > 0) {
+    if (s.times !== undefined && !(typeof s.times === 'number' && s.times > 0)) say('"size.times" must be above 0');
+  } else if (typeof s.L === 'number' && s.L > 0) {
     if (typeof s.pick !== 'string' || !s.pick.trim()) say('"size.L" is a value typed by hand: "size.pick" must say why, with the file and the line');
     sizeL = s.L;
   } else say('"size" must hold "setting" (a name of src/data/settings.json, unit L) or "L" with "pick"');
@@ -287,7 +287,7 @@ export function readPart(dir, root = ROOT) {
   const seen = new Set();
   if (!Array.isArray(m.frames) || !m.frames.length) say('"frames" must name at least one frame');
   for (const f of Array.isArray(m.frames) ? m.frames : []) {
-    if (typeof f.name !== 'string' || !NAME.test(f.name)) { say(`a frame's "name" ${JSON.stringify(f.name)} must be small letters, digits, - and _`); continue; }
+    if (f === null || typeof f !== 'object' || Array.isArray(f)) { say('a frame is no { } of its own (with its "name" and its "file" or "sheet")'); continue; } if (typeof f.name !== 'string' || !NAME.test(f.name)) { say(`a frame's "name" ${JSON.stringify(f.name)} must be small letters, digits, - and _`); continue; }
     const src = f.file ?? f.sheet;
     if (typeof src !== 'string' || (f.file && f.sheet)) { say(`the frame ${f.name} must name one "file" or one "sheet"`); continue; }
     if (!/\.png$/i.test(src) || src.includes('..') || src.startsWith('/')) { say(`the frame ${f.name}: "${src}" must be a PNG inside the part's folder`); continue; }
@@ -316,9 +316,9 @@ export function readPart(dir, root = ROOT) {
     if (f.sheet && (f.lies !== undefined || f.top !== undefined)) say(`the frame ${f.name}: a sheet of cells says no "lies" and no "top" (one picture a frame)`);
     frames.push({ from, name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0, repeat: f.repeat === true || f.repeat === 'x' || f.repeat === 'y' ? f.repeat : false, lies: f.lies, top: f.top });
   }
-  const looks = [];
+  const looks = []; if (m.looks !== undefined && !Array.isArray(m.looks)) say('"looks" is a list of looks, or is not said');
   for (const l of Array.isArray(m.looks) ? m.looks : []) {
-    if (!KINDS.includes(l.kind)) { say(`a look's "kind" ${JSON.stringify(l.kind)} is no kind of src/contracts/world.ts`); continue; }
+    if (l === null || typeof l !== 'object' || Array.isArray(l)) { say('a look is no { } of its own (with its "kind", "look", "form" and "sets")'); continue; } if (!KINDS.includes(l.kind)) { say(`a look's "kind" ${JSON.stringify(l.kind)} is no kind of src/contracts/world.ts`); continue; }
     if (typeof l.look !== 'string' || typeof l.form !== 'string') { say('a look needs "look" and "form" ("*" for every one)'); continue; }
     const sets = {};
     for (const [set, list] of Object.entries(l.sets ?? {})) {
@@ -338,7 +338,7 @@ export function readPart(dir, root = ROOT) {
   if (m.size?.upTo !== undefined) {
     const settings = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'));
     const row = settings[m.size.upTo];
-    if (!row || row.unit !== 'L' || !unitL) say('"size.upTo" must be a length in L of src/data/settings.json, beside "size.setting"');
+    if (!row || row.kind !== 'number' || row.unit !== 'L' || !unitL) say('"size.upTo" must be a length in L of src/data/settings.json, beside "size.setting"');
     else upTo = Math.max(1, row.value / unitL);
   }
   // THE WORD OF THE CLOSER CUT (the lead's order of Dec 6, 2026, 1:56 AM MT, on the knight painter's proposal;
@@ -371,7 +371,7 @@ export function readPart(dir, root = ROOT) {
   // the frames held back (pipeline/art/held.json): out of the part, with every look that shows one of them
   const held = [];
   let rows = [];
-  try { rows = heldOf(root).filter((r) => r.part === name); } catch (e) { faults.push(e.message); }
+  try { rows = heldOf(root).filter((r) => r.part === name); } catch (e) { if (!faults.includes(e.message)) faults.push(e.message); }
   for (const r of rows) {
     for (const n of r.frames) {
       const at = frames.findIndex((f) => !f.isSheet && f.name === n);
@@ -403,7 +403,7 @@ export function buildPart(part, target, root = ROOT) {
   const sources = {};
   const warnings = [];
   const srcPxPerL = part.px / part.sizeL;
-  const want = cutOf(part, target);
+  const want = cutOf(part, aTarget(target));
   const k = want / srcPxPerL;
   sources[posix(relative(root, part.manifest))] = sha256(readFileSync(part.manifest));
   const originals = {};
@@ -452,7 +452,7 @@ export function buildPart(part, target, root = ROOT) {
  */
 export function buildAll({ src, format = 'webp', root = ROOT, passed = null, pad = PAD, shared = null }) {
   const faults = [], warnings = [];
-  const target = sharpest(root);
+  const target = sharpest(root); if (!(target.pxPerL > 0)) faults.push('config/showcase.json names no window of a width and a height: the pack has no size to cut at');
   const parts = [];
   // the parts passed by whole are left out by their folder's name (`passed`: a list given in the place of the file's, for a test)
   let by = [];
@@ -581,11 +581,11 @@ export function mine(dir) {
 }
 
 /** No pack may take the name of another script's folder. */
-export function foreign(out, names) {
+export function foreign(out, names, root = ROOT) {
   const faults = [];
   for (const name of names) {
     const dir = join(out, name);
-    if (existsSync(dir) && statSync(dir).isDirectory() && !mine(dir) && readdirSync(dir).length) faults.push(`${posix(relative(ROOT, dir))} is another script's folder (no pack.json of this packer): no part may name the pack "${name}"`);
+    if (existsSync(dir) && statSync(dir).isDirectory() && !mine(dir) && readdirSync(dir).length) faults.push(`${posix(relative(root, dir))} is another script's folder (no pack.json of this packer): no part may name the pack "${name}"`);
   }
   return faults;
 }
@@ -640,7 +640,7 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
     }
     if (!existsSync(join(d, 'part.json'))) { notes.push(`${posix(relative(root, d))}: the folder holds no part.json, so the pack takes nothing from it`); continue; }
     const r = readPart(d, root);
-    faults.push(...r.faults);
+    faults.push(...r.faults.filter((f) => !faults.includes(f)));
     if (r.part) parts.push(r.part);
   }
   const want = new Map();
@@ -652,7 +652,7 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
     if (mine(join(out, name))) faults.push(`${rel(join(out, name))}: no part goes to this pack any more; run npm run art`);
     else notes.push(`${rel(join(out, name))}: it holds no pack.json of this packer, so it is another script's and the check leaves it alone`);
   }
-  faults.push(...foreign(out, want.keys()));
+  faults.push(...foreign(out, want.keys(), root));
   if (list !== null && (!existsSync(list) || readFileSync(list, 'utf8') !== listText(want.keys()))) faults.push(`${rel(list)} does not name the packs of ${rel(out)} (${[...want.keys()].sort().join(', ') || 'none'}); run npm run art`);
   let sheets = 0, frames = 0, bytes = 0;
   // What the check reads of assets-src/: each file ONCE, its hash kept by its path (an original stands behind
@@ -673,7 +673,7 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
   for (const [name, list] of [...want].sort()) {
     const dir = join(out, name);
     if (!mine(dir)) { if (!existsSync(dir) || !readdirSync(dir).length) faults.push(`${rel(dir)}/pack.json is not there; run npm run art`); continue; }
-    const json = JSON.parse(readFileSync(join(dir, 'pack.json'), 'utf8'));
+    const json = JSON.parse(readFileSync(join(dir, 'pack.json'), 'utf8')); json.sources ??= {}; json.frames ??= {}; json.sheets ??= [];
     if (json.packer !== PACKER) faults.push(`${rel(dir)}/pack.json was made by packer ${json.packer}, this is ${PACKER}; run npm run art`);
     // the sources: each one named by a manifest stands in the JSON with its hash of now, and no other
     const now = {};
@@ -712,7 +712,7 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
       sheets++; bytes += b.length;
       if (sha256(b) !== s.sha256) faults.push(`${rel(path)} is not the file pack.json names (sha256 differs)`);
       let w = s.width, h = s.height;
-      try { [w, h] = dimensions(b, s.file); } catch (e) { faults.push(e.message); }
+      try { [w, h] = dimensions(b, rel(path)); } catch (e) { faults.push(e.message); }
       if (w !== s.width || h !== s.height) faults.push(`${rel(path)} is ${w} by ${h}; pack.json says ${s.width} by ${s.height}`);
       if (w > MAX_SIDE || h > MAX_SIDE) faults.push(`${rel(path)} is ${w} by ${h}, over ${MAX_SIDE} a side`);
       if (b.length >= maxBytes) faults.push(`${rel(path)} is ${b.length} bytes, the limit of ${maxBytes} or more`);
@@ -726,16 +726,68 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
   return { faults, notes, parts: parts.length, packs: want.size, sheets, frames, bytes, read };
 }
 
+/**
+ * The target buildPart is handed: the pixels for 1 L, a number above 0, or a throw that says what came instead.
+ * `sharpest()` answers an object that holds that number by the name `pxPerL`; handed whole it made the cut no
+ * number and every frame's picture no number wide and of no byte, with no word (read on the counted pass of
+ * Dec 10, 2026; nine files of the effects' tests did so). tests/world/sheets/pack-refuses-target.test.ts.
+ */
+function aTarget(target) {
+  if (Number.isFinite(target) && target > 0) return target;
+  const told = typeof target === 'number' ? `the number ${target}` : target === undefined ? 'nothing' : target === null ? 'null' : Array.isArray(target) ? 'a list' : typeof target === 'string' ? `the text "${target}"` : typeof target === 'object' ? 'an object' : `a ${typeof target}`;
+  throw new Error(`buildPart takes the pixels for 1 L, a number above 0 (the \`pxPerL\` of what sharpest() answers), and was handed ${told}`);
+}
+
+/** pipeline/art/held.json as it is written: refused by the file's name where it is no JSON or holds no { } of its own. */
+function heldFile(file) {
+  let json;
+  try { json = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { throw new Error(`pipeline/art/held.json is not JSON (${e.message})`); }
+  if (json === null || typeof json !== 'object' || Array.isArray(json)) throw new Error('pipeline/art/held.json holds no { } of its own (with "held", a list of { part, frames, why })');
+  return json;
+}
+
+/** The flags of the command that take a word after them, each with what the word is. */
+const FLAG_WORDS = { src: 'a folder', out: 'a folder', format: 'webp or png' };
+
+/**
+ * The words typed after the command, read BEFORE anything is done: the folders, the format and whether it is
+ * the check. `fault` is null, or the first word that cannot be read, by name: a word that is no flag of the
+ * pack (the command took `--help` for nothing and PACKED: the sheets builder's slip of Dec 10, 2026; a
+ * mistyped `--check` wrote where a check was meant), a flag with no word after it (it fell back to the game's
+ * own folder), a flag twice, a format that is neither of the two. tests/world/sheets/pack-command.test.ts.
+ * @param {string[]} argv
+ * @returns {{ src: string | null, out: string | null, format: string | null, check: boolean, fault: string | null }}
+ */
+export function flagsOf(argv) {
+  const got = { src: 'assets-src', out: 'public/assets', format: 'webp', check: false, fault: null };
+  // a fault carries no folder: a caller that went on past it has nothing to pack into
+  const stop = (fault) => ({ src: null, out: null, format: null, check: false, fault });
+  const seen = new Set();
+  for (let i = 0; i < argv.length; i++) {
+    const word = argv[i];
+    const key = word.startsWith('--') ? word.slice(2) : '';
+    if (key !== 'check' && !Object.hasOwn(FLAG_WORDS, key)) return stop(`"${word}" is no flag of the pack: the flags are --check, --src <dir>, --out <dir> and --format webp|png`);
+    if (seen.has(key)) return stop(`--${key} stands twice`);
+    seen.add(key);
+    if (key === 'check') { got.check = true; continue; }
+    const value = argv[i + 1];
+    if (!value || value.startsWith('--')) return stop(`--${key} wants ${FLAG_WORDS[key]} after it`);
+    if (key === 'format' && value !== 'webp' && value !== 'png') return stop(`--format is webp or png, not ${value}`);
+    got[key] = value;
+    i += 1;
+  }
+  return got;
+}
+
 function main() {
-  const argv = process.argv.slice(2);
-  const opt = (k, d) => { const i = argv.indexOf(`--${k}`); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
-  const src = resolve(ROOT, opt('src', 'assets-src'));
-  const out = resolve(ROOT, opt('out', 'public/assets'));
-  const format = opt('format', 'webp');
+  const flags = flagsOf(process.argv.slice(2));
+  if (flags.fault !== null) { console.error(`pack: ${flags.fault}`); process.exit(2); }
+  const src = resolve(ROOT, flags.src);
+  const out = resolve(ROOT, flags.out);
+  const format = flags.format;
   // the list of the packs is the game's: written and held only for the game's own folder
   const list = out === resolve(ROOT, 'public/assets') && src === resolve(ROOT, 'assets-src') ? resolve(ROOT, LIST) : null;
-  if (format !== 'webp' && format !== 'png') { console.error(`pack: --format is webp or png, not ${format}`); process.exit(2); }
-  if (argv.includes('--check')) {
+  if (flags.check) {
     const r = checkAll({ src, out, list });
     for (const n of r.notes) console.warn(`pack --check: NOTE ${n}`);
     for (const f of r.faults) console.error(`pack --check: ${f}`);

@@ -159,8 +159,8 @@
       ],
       "parts": 73,
       "by_state": {
-        "built": 47,
-        "stand-in": 25,
+        "built": 50,
+        "stand-in": 22,
         "fallback": 1
       }
     },
@@ -272,8 +272,8 @@
       ],
       "parts": 150,
       "by_state": {
-        "built": 26,
-        "stand-in": 124
+        "built": 29,
+        "stand-in": 121
       }
     },
     {
@@ -376,8 +376,8 @@
       "film": 1
     },
     "by_state": {
-      "built": 323,
-      "stand-in": 1969,
+      "built": 326,
+      "stand-in": 1966,
       "fallback": 12
     }
   },
@@ -1037,8 +1037,8 @@
     {"id":"stable.159","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"store.145","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"title.100","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null,"sample":true},
-    {"id":"title.101","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null,"sample":true},
-    {"id":"title.102","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null,"sample":true},
+    {"id":"title.101","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null,"sample":true},
+    {"id":"title.102","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null,"sample":true},
     {"id":"world_map.180","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"world_map.181","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"world_map.182","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
@@ -1072,7 +1072,7 @@
     {"id":"level_up.136","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"stand-in","file":null,"hash":null,"sample":true},
     {"id":"level_up.137","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"stand-in","file":null,"hash":null,"sample":true},
     {"id":"level_up.138","kind":"screen_stand_in","row":"screens_run","unit":"screens-run","state":"stand-in","file":null,"hash":null,"sample":true},
-    {"id":"settings.172","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null,"sample":true},
+    {"id":"settings.172","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null,"sample":true},
     {"id":"settings.174","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"built","file":null,"hash":null,"sample":true},
     {"id":"abandon_confirm.63","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},
     {"id":"codex_bestiary.115","kind":"screen_stand_in","row":"screens_menus","unit":"screens-menus","state":"stand-in","file":null,"hash":null},

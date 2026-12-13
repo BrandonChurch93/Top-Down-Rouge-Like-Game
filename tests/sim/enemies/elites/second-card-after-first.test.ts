@@ -300,7 +300,7 @@ describe('a second card "after" the first: once the first has been made in this 
   it('the arrival is a making of the first card for the Judicator alone (l.502, "Marches straight onto"): no other card of the hand bears the word', () => {
     for (const veteran of [false, true]) {
       const bed = makeEliteBed(JUDICATOR.elite, false, veteran);
-      const all = eliteCards(bed.ctx.ticks, bed.data.stepHz, veteran);
+      const all = eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, veteran);
       expect(all.filter((c) => c.arrives).map((c) => c.heading)).toEqual([JUDICATOR.first]);
     }
   }, LIMIT_MS);
@@ -452,7 +452,7 @@ describe('a second card "after" the first: once the first has been made in this 
   it('the second card comes in the first card\'s stead for those four alone: not for the Jarl\'s Drag (l.317, no such knight), nor the Judicator\'s Cross (his arrival is the March), nor Pack Snarl (l.119)', () => {
     for (const veteran of [false, true]) {
       const bed = makeEliteBed(JUDICATOR.elite, false, veteran);
-      const all = eliteCards(bed.ctx.ticks, bed.data.stepHz, veteran);
+      const all = eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, veteran);
       expect(all.filter((c) => c.instead).map((c) => c.heading).sort()).toEqual(FREED.map((f) => f.second).sort());
       for (const c of all.filter((o) => o.instead)) expect(c.after, `${c.heading} names the card it comes in the stead of`).not.toBeNull();
     }

@@ -18,6 +18,7 @@ import {
   checkFile, committedReplays, comparePlay, differenceWords, gatherParts, isRefusal, jobsAsked, knownWords, openRules, partAsked, partRecord, partsOf,
   pictureRates, playFile, playParts, readReplay, ridesWithSteps, shownName,
 } from './lib/replay-run.mjs';
+import { refuseDataOnDisk } from './lib/judged-data.mjs';
 
 const a = args();
 // --twice and --all-rates take no value: a file named right after one of them is a file to play (so that
@@ -110,6 +111,9 @@ async function main() {
   // Here and not where the words are read above: tools/rates.mjs and the tests load this file for its
   // exports, with words of their own. Before anything is played: a word that is not the command's is refused.
   knownWords(a, WORDS, { tool: 'npm run replay', bare: Infinity, head: 'tools/replay.mjs' });
+  // Then, before a ride is played, drawn or stored: the data on disk is the data set the MANIFEST names, or
+  // the command ends here with NOT JUDGED (row O2013; tools/lib/judged-data.mjs).
+  refuseDataOnDisk();
   const part = partAsked(a.part);
   const jobs = jobsAsked(a.jobs, part);
   const { rates, from } = ratesAsked();

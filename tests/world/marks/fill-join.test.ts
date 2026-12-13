@@ -14,10 +14,10 @@
 // shape and on none outside it (marks.test.ts, "the grown footprint", holds that; one case is asked again
 // here beside the law, on the cone with the hole).
 //
-// NOT ASKED, AND SAID: a wedge wider than a half turn whose hole stays open but too narrow for the paint
-// (wedgeBuild: `closing`, with a hole): its closed part is two triangles from the apex, and the sector's
-// inner end lies on the first one's side. The last test holds that as it stands. No case of this file's
-// cones of the game is one.
+// ASKED TOO, SINCE O2707: a wedge wider than a half turn whose hole stays open but too narrow for the paint
+// (wedgeBuild: `closing`, with a hole). Its gap is laid in pieces of its own (shapes.ts gapFill); the last
+// tests hold the law on them, where the two grown sides meet over the gap and where they do not. No case
+// of this file's cones of the game is one. The cover of those pieces is cone-hole-shut.test.ts's.
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldSink } from '../../../src/contracts/world';
 import { cutSink, cutting, lessOf, type Cutter } from '../../../src/world/marks/hole';
@@ -334,12 +334,21 @@ describe("a cone's fill through a sink that cuts it: the cut learns the three pi
   }
 });
 
-describe("a cone's fill: what is not asked", () => {
-  it('THE FAULT AS IT STANDS: a closing wedge with an open hole has the sector end on the side of its closed part', () => {
-    // Wider than a half turn; the hole is open under the paint, and too narrow at the apex to be left open.
-    const g = n.outsetL;
-    const card: Wedge = { kind: 'wedge', x: 0, y: 0, r: 4, half: 2.6, dir: 0.7, hole: g * 1.5 };
-    expect(wedgeBuild(card, g)).toBe('closing');
-    expect(faults(laid(card, g)).length).toBeGreaterThan(0);
+describe("a cone's fill: a hole too narrow for the paint", () => {
+  // Wider than a half turn; the hole is open under the paint, and its gap too narrow to be left open.
+  const card: Wedge = { kind: 'wedge', x: 0, y: 0, r: 4, half: 2.6, dir: 0.7, hole: n.outsetL * 1.5 };
+  for (const [how, g] of GROWN) {
+    it(`a closing wedge with an open hole, grown ${how}: no piece ends on the middle of another's side`, () => {
+      expect(wedgeBuild(card, g)).toBe('closing');
+      expect(card.hole - g).toBeGreaterThan(0);
+      const parts = laid(card, g);
+      expect(parts.length).toBeGreaterThan(9);
+      expect(faults(parts)).toEqual([]);
+    });
+  }
+  it('a guard: the two grown sides meet over the gap in the one case and not in the other', () => {
+    const q = card.hole * Math.tan(Math.PI - card.half);
+    expect(n.outsetL).toBeGreaterThan(q);
+    expect(under).toBeLessThan(q);
   });
 });

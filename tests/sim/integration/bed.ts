@@ -26,6 +26,7 @@ import type { PlaceFacts } from './place';
 import { newSolidFacts, newSolidWatch, solidFaults, solidLine } from './solid-to-be';
 import type { SolidFacts } from './solid-to-be';
 import { newWayFacts, noteWay, wayLine } from './way';
+import type { EventsHeld } from './events-held';
 import type { WayFacts } from './way';
 
 export const data = buildData();
@@ -131,7 +132,7 @@ export function spyOn(modules: Modules): Spy {
 /** The functions of the registry a world tick runs, in the order of STEPS (steps 2 to 15; "loop" is the loop's own). */
 const WORLD: string[] = STEPS.filter((s) => s.n >= 2).flatMap((s) => s.calls as readonly string[]).filter((c) => !c.startsWith('loop.'));
 /** Those the contract words for every live tick, whatever is due: the steps with one call of a module and no condition. */
-const ALWAYS: string[] = WORLD.filter((c) => !['field.quarter', 'field.beginClear', 'chests.open', 'cards.openHand', 'boss.warning'].includes(c));
+const ALWAYS: string[] = WORLD.filter((c) => !['field.quarter', 'field.beginClear', 'chests.open', 'boss.falling', 'cards.openHand', 'boss.warning'].includes(c));
 /** The steps skipped once the level is cleared in step 8. */
 const AFTER_CLEAR: string[] = STEPS.filter((s) => s.skippedAfterClear).flatMap((s) => s.calls as readonly string[]);
 /**
@@ -145,7 +146,7 @@ const AT_A_VIEW = 'field.solidsWindow';
 /** What the gate may call (steps 0 and 1, what opens after a closed overlay, and the solids' window at a view). */
 const GATE: string[] = [
   ...STEPS.filter((s) => s.n < 2).flatMap((s) => s.calls as readonly string[]).filter((c) => !c.startsWith('loop.')),
-  'chests.open', 'cards.openHand', 'rider.rewardsClosed', 'field.endRun', AT_A_VIEW,
+  'chests.open', 'boss.falling', 'cards.openHand', 'rider.rewardsClosed', 'field.endRun', AT_A_VIEW,
 ];
 
 function inOrder(calls: string[], order: string[]): boolean {
@@ -527,7 +528,12 @@ export interface Facts {
   loop: { steps: number; worldTicks: number; end: string; endTick: number; waveS: number; checkpoints: Record<string, number> };
   rider: { ridden: number; hits: number; taken: number; hitsTaken: number; healed: number; lowestHp: number; maxHp: number; revivePrompts: number; revived: number };
   director: { spawned: Record<string, number>; mostBodies: number; elitesArrived: number; events: number };
-  enemies: { hazards: number; killed: number; helpersKilled: number; removed: number; kills: number; leftAtEnd: number };
+  /**
+   * `foeHits`: the events enemyHit that say `source: 'enemy'` (CONTRACT 3, H13, src/sim/contract/events.ts:
+   * a hit no weapon of the rider dealt, the Sapper's blast, the Dead Fuse). Such a hit is landed by the
+   * enemies themselves with no call of enemies.damage, so it is no hit of `weapons.hits` and none of `landed`.
+   */
+  enemies: { hazards: number; killed: number; helpersKilled: number; removed: number; kills: number; leftAtEnd: number; foeHits: number };
   weapons: { hits: number; dealt: number; byWeapon: Record<string, number>; carried: string[]; relics: string[]; evolved: number; fused: number };
   boss: {
     warnings: number; fieldCleared: number; ringsLocked: number; openings: number; killed: number; startTicks: number[]; killTicks: number[];
@@ -577,6 +583,10 @@ export interface Facts {
   posts: PostFacts;
   /** The fights in which no place passed for the Hierarch's standard (place.ts; addendum 014, rule 4). */
   place: PlaceFacts;
+  /** The ride's field events, started and not held, by kind and by why (events-held.ts). */
+  held: EventsHeld;
+  /** A walled level: the field laid bounds on the state at the run's start. */
+  walled: boolean;
 }
 
 function newFacts(): Facts {
@@ -584,7 +594,7 @@ function newFacts(): Facts {
     loop: { steps: 0, worldTicks: 0, end: 'none', endTick: 0, waveS: 0, checkpoints: {} },
     rider: { ridden: 0, hits: 0, taken: 0, hitsTaken: 0, healed: 0, lowestHp: 0, maxHp: 0, revivePrompts: 0, revived: 0 },
     director: { spawned: {}, mostBodies: 0, elitesArrived: 0, events: 0 },
-    enemies: { hazards: 0, killed: 0, helpersKilled: 0, removed: 0, kills: 0, leftAtEnd: 0 },
+    enemies: { hazards: 0, killed: 0, helpersKilled: 0, removed: 0, kills: 0, leftAtEnd: 0, foeHits: 0 },
     weapons: { hits: 0, dealt: 0, byWeapon: {}, carried: [], relics: [], evolved: 0, fused: 0 },
     boss: { warnings: 0, fieldCleared: 0, ringsLocked: 0, openings: 0, killed: 0, startTicks: [], killTicks: [], escapes: [], bodyLast: null, openTicks: [], rallyTicks: [], mostHelpers: 0, helpersAtOpen: [], hitsBy: {}, takenBy: {}, marks: [], lastHazard: -1, standing: [], helpersLast: 0 },
     cards: { xp: 0, levels: 0, runLevel: 0, hands: 0, picks: 0, skips: 0, tools: 0 },
@@ -600,6 +610,8 @@ function newFacts(): Facts {
     solids: newSolidFacts(),
     posts: newPostFacts(),
     place: newPlaceFacts(),
+    held: { started: {}, notHeld: {} },
+    walled: false,
   };
 }
 
@@ -616,7 +628,12 @@ function countEvents(facts: Facts, events: readonly SimEvent[]): void {
         if (e.form === 'helper' && facts.boss.rallyTicks[facts.boss.rallyTicks.length - 1] !== e.tick) facts.boss.rallyTicks.push(e.tick);
         break;
       case 'eliteArrived': facts.director.elitesArrived += 1; break;
-      case 'eventStarted': facts.director.events += 1; break;
+      case 'eventStarted': facts.director.events += 1; bump(facts.held.started, e.kind); break;
+      case 'eventNotHeld': {
+        const row = (facts.held.notHeld[e.kind] ??= {});
+        row[e.why] = (row[e.why] ?? 0) + 1;
+        break;
+      }
       case 'enemyKilled': {
         const kind = killKind(e);
         if (kind === 'removal') facts.enemies.removed += 1;
@@ -624,7 +641,11 @@ function countEvents(facts: Facts, events: readonly SimEvent[]): void {
         if (kind === 'helperKill') facts.enemies.helpersKilled += 1;
         break;
       }
-      case 'enemyHit': facts.weapons.hits += 1; facts.weapons.dealt += e.amount; break;
+      case 'enemyHit':
+        // A foe's hit on a foe is told by the same event and is none of the weapons' (Facts.enemies.foeHits).
+        if (e.source === 'enemy') facts.enemies.foeHits += 1;
+        else { facts.weapons.hits += 1; facts.weapons.dealt += e.amount; }
+        break;
       case 'evolved': facts.weapons.evolved += 1; break;
       case 'fused': facts.weapons.fused += 1; break;
       case 'riderHit': facts.rider.hits += 1; facts.rider.taken += e.taken; break;
@@ -1462,6 +1483,7 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
   const sim = createSim(options.start ?? start, seed, options.capRow ?? 'computer', spy.modules);
   spy.take(); // the inits
   const facts = newFacts();
+  facts.walled = sim.state.field.bounds !== undefined;
   const faults: string[] = [];
   let faultCount = 0;
   const zeros: string[] = [];

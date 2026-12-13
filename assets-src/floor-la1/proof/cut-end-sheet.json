@@ -1,0 +1,914 @@
+{
+ "made_by": "assets-src/floor-la1/proof_cut_end.py",
+ "the_pieces_as_they_were": "5fbfda3d2a0d31cda472b0a039482dab47a3f147",
+ "this_tree": "5fbfda3d2a0d31cda472b0a039482dab47a3f147",
+ "pick": {
+  "grow": 1,
+  "fade": 2
+ },
+ "pieces": 35,
+ "pieces_that_ended_straighter_than_their_group_before": 23,
+ "now": 0,
+ "longest_upright_end_px": {
+  "was": 14,
+  "now": 5
+ },
+ "longest_level_end_px": {
+  "was": 10,
+  "now": 6
+ },
+ "shown": [
+  "paving_c_p6",
+  "paving_c_p7",
+  "paving_c_p3",
+  "paving_a_p5"
+ ],
+ "rows": [
+  {
+   "piece": "paving_a_p1",
+   "px_was": [
+    52,
+    52
+   ],
+   "px_now": [
+    54,
+    55
+   ],
+   "ends_was": {
+    "upright": 8,
+    "level": 9
+   },
+   "ends_now": {
+    "upright": 4,
+    "level": 3
+   },
+   "the_groups_own": {
+    "upright": 5,
+    "level": 6
+   },
+   "paint_px_was": 1667,
+   "paint_px_now": 1807
+  },
+  {
+   "piece": "paving_a_p2",
+   "px_was": [
+    78,
+    37
+   ],
+   "px_now": [
+    80,
+    39
+   ],
+   "ends_was": {
+    "upright": 7,
+    "level": 9
+   },
+   "ends_now": {
+    "upright": 5,
+    "level": 4
+   },
+   "the_groups_own": {
+    "upright": 5,
+    "level": 6
+   },
+   "paint_px_was": 1666,
+   "paint_px_now": 1813
+  },
+  {
+   "piece": "paving_a_p3",
+   "px_was": [
+    36,
+    46
+   ],
+   "px_now": [
+    40,
+    50
+   ],
+   "ends_was": {
+    "upright": 2,
+    "level": 3
+   },
+   "ends_now": {
+    "upright": 0,
+    "level": 1
+   },
+   "the_groups_own": {
+    "upright": 5,
+    "level": 6
+   },
+   "paint_px_was": 899,
+   "paint_px_now": 1095
+  },
+  {
+   "piece": "paving_a_p4",
+   "px_was": [
+    59,
+    48
+   ],
+   "px_now": [
+    63,
+    50
+   ],
+   "ends_was": {
+    "upright": 7,
+    "level": 4
+   },
+   "ends_now": {
+    "upright": 1,
+    "level": 4
+   },
+   "the_groups_own": {
+    "upright": 5,
+    "level": 6
+   },
+   "paint_px_was": 1479,
+   "paint_px_now": 1632
+  },
+  {
+   "piece": "paving_a_p5",
+   "px_was": [
+    78,
+    68
+   ],
+   "px_now": [
+    82,
+    70
+   ],
+   "ends_was": {
+    "upright": 12,
+    "level": 5
+   },
+   "ends_now": {
+    "upright": 4,
+    "level": 4
+   },
+   "the_groups_own": {
+    "upright": 5,
+    "level": 6
+   },
+   "paint_px_was": 3219,
+   "paint_px_now": 3510
+  },
+  {
+   "piece": "paving_a_p6",
+   "px_was": [
+    65,
+    35
+   ],
+   "px_now": [
+    68,
+    37
+   ],
+   "ends_was": {
+    "upright": 3,
+    "level": 10
+   },
+   "ends_now": {
+    "upright": 2,
+    "level": 6
+   },
+   "the_groups_own": {
+    "upright": 5,
+    "level": 6
+   },
+   "paint_px_was": 1243,
+   "paint_px_now": 1439
+  },
+  {
+   "piece": "paving_a_p7",
+   "px_was": [
+    71,
+    69
+   ],
+   "px_now": [
+    75,
+    72
+   ],
+   "ends_was": {
+    "upright": 12,
+    "level": 10
+   },
+   "ends_now": {
+    "upright": 2,
+    "level": 3
+   },
+   "the_groups_own": {
+    "upright": 5,
+    "level": 6
+   },
+   "paint_px_was": 2862,
+   "paint_px_now": 3250
+  },
+  {
+   "piece": "paving_a_p8",
+   "px_was": [
+    51,
+    54
+   ],
+   "px_now": [
+    53,
+    54
+   ],
+   "ends_was": {
+    "upright": 3,
+    "level": 3
+   },
+   "ends_now": {
+    "upright": 3,
+    "level": 3
+   },
+   "the_groups_own": {
+    "upright": 5,
+    "level": 6
+   },
+   "paint_px_was": 1357,
+   "paint_px_now": 1505
+  },
+  {
+   "piece": "paving_b_p1",
+   "px_was": [
+    61,
+    47
+   ],
+   "px_now": [
+    63,
+    47
+   ],
+   "ends_was": {
+    "upright": 5,
+    "level": 5
+   },
+   "ends_now": {
+    "upright": 5,
+    "level": 5
+   },
+   "the_groups_own": {
+    "upright": 5,
+    "level": 6
+   },
+   "paint_px_was": 1782,
+   "paint_px_now": 1870
+  },
+  {
+   "piece": "paving_b_p2",
+   "px_was": [
+    46,
+    33
+   ],
+   "px_now": [
+    50,
+    35
+   ],
+   "ends_was": {
+    "upright": 3,
+    "level": 4
+   },
+   "ends_now": {
+    "upright": 0,
+    "level": 3
+   },
+   "the_groups_own": {
+    "upright": 5,
+    "level": 6
+   },
+   "paint_px_was": 777,
+   "paint_px_now": 915
+  },
+  {
+   "piece": "paving_b_p3",
+   "px_was": [
+    68,
+    45
+   ],
+   "px_now": [
+    72,
+    47
+   ],
+   "ends_was": {
+    "upright": 2,
+    "level": 4
+   },
+   "ends_now": {
+    "upright": 1,
+    "level": 4
+   },
+   "the_groups_own": {
+    "upright": 5,
+    "level": 6
+   },
+   "paint_px_was": 1799,
+   "paint_px_now": 1954
+  },
+  {
+   "piece": "paving_b_p4",
+   "px_was": [
+    59,
+    54
+   ],
+   "px_now": [
+    63,
+    55
+   ],
+   "ends_was": {
+    "upright": 3,
+    "level": 8
+   },
+   "ends_now": {
+    "upright": 1,
+    "level": 4
+   },
+   "the_groups_own": {
+    "upright": 5,
+    "level": 6
+   },
+   "paint_px_was": 1478,
+   "paint_px_now": 1679
+  },
+  {
+   "piece": "paving_b_p5",
+   "px_was": [
+    42,
+    30
+   ],
+   "px_now": [
+    45,
+    33
+   ],
+   "ends_was": {
+    "upright": 7,
+    "level": 8
+   },
+   "ends_now": {
+    "upright": 2,
+    "level": 2
+   },
+   "the_groups_own": {
+    "upright": 5,
+    "level": 6
+   },
+   "paint_px_was": 687,
+   "paint_px_now": 813
+  },
+  {
+   "piece": "paving_b_p6",
+   "px_was": [
+    48,
+    53
+   ],
+   "px_now": [
+    52,
+    55
+   ],
+   "ends_was": {
+    "upright": 7,
+    "level": 6
+   },
+   "ends_now": {
+    "upright": 3,
+    "level": 2
+   },
+   "the_groups_own": {
+    "upright": 5,
+    "level": 6
+   },
+   "paint_px_was": 1270,
+   "paint_px_now": 1481
+  },
+  {
+   "piece": "paving_b_p7",
+   "px_was": [
+    69,
+    44
+   ],
+   "px_now": [
+    70,
+    44
+   ],
+   "ends_was": {
+    "upright": 6,
+    "level": 6
+   },
+   "ends_now": {
+    "upright": 3,
+    "level": 6
+   },
+   "the_groups_own": {
+    "upright": 5,
+    "level": 6
+   },
+   "paint_px_was": 1845,
+   "paint_px_now": 1922
+  },
+  {
+   "piece": "paving_c_p1",
+   "px_was": [
+    75,
+    55
+   ],
+   "px_now": [
+    77,
+    56
+   ],
+   "ends_was": {
+    "upright": 3,
+    "level": 5
+   },
+   "ends_now": {
+    "upright": 2,
+    "level": 3
+   },
+   "the_groups_own": {
+    "upright": 2,
+    "level": 4
+   },
+   "paint_px_was": 1683,
+   "paint_px_now": 1791
+  },
+  {
+   "piece": "paving_c_p2",
+   "px_was": [
+    53,
+    45
+   ],
+   "px_now": [
+    56,
+    46
+   ],
+   "ends_was": {
+    "upright": 6,
+    "level": 5
+   },
+   "ends_now": {
+    "upright": 1,
+    "level": 2
+   },
+   "the_groups_own": {
+    "upright": 2,
+    "level": 4
+   },
+   "paint_px_was": 1242,
+   "paint_px_now": 1424
+  },
+  {
+   "piece": "paving_c_p3",
+   "px_was": [
+    53,
+    51
+   ],
+   "px_now": [
+    56,
+    52
+   ],
+   "ends_was": {
+    "upright": 10,
+    "level": 3
+   },
+   "ends_now": {
+    "upright": 1,
+    "level": 3
+   },
+   "the_groups_own": {
+    "upright": 2,
+    "level": 4
+   },
+   "paint_px_was": 1441,
+   "paint_px_now": 1622
+  },
+  {
+   "piece": "paving_c_p4",
+   "px_was": [
+    48,
+    40
+   ],
+   "px_now": [
+    52,
+    41
+   ],
+   "ends_was": {
+    "upright": 9,
+    "level": 3
+   },
+   "ends_now": {
+    "upright": 1,
+    "level": 2
+   },
+   "the_groups_own": {
+    "upright": 2,
+    "level": 4
+   },
+   "paint_px_was": 899,
+   "paint_px_now": 1043
+  },
+  {
+   "piece": "paving_c_p5",
+   "px_was": [
+    59,
+    37
+   ],
+   "px_now": [
+    61,
+    40
+   ],
+   "ends_was": {
+    "upright": 2,
+    "level": 5
+   },
+   "ends_now": {
+    "upright": 1,
+    "level": 4
+   },
+   "the_groups_own": {
+    "upright": 2,
+    "level": 4
+   },
+   "paint_px_was": 1062,
+   "paint_px_now": 1205
+  },
+  {
+   "piece": "paving_c_p6",
+   "px_was": [
+    71,
+    64
+   ],
+   "px_now": [
+    75,
+    64
+   ],
+   "ends_was": {
+    "upright": 14,
+    "level": 5
+   },
+   "ends_now": {
+    "upright": 2,
+    "level": 4
+   },
+   "the_groups_own": {
+    "upright": 2,
+    "level": 4
+   },
+   "paint_px_was": 2260,
+   "paint_px_now": 2463
+  },
+  {
+   "piece": "paving_c_p7",
+   "px_was": [
+    64,
+    46
+   ],
+   "px_now": [
+    66,
+    46
+   ],
+   "ends_was": {
+    "upright": 14,
+    "level": 4
+   },
+   "ends_now": {
+    "upright": 1,
+    "level": 4
+   },
+   "the_groups_own": {
+    "upright": 2,
+    "level": 4
+   },
+   "paint_px_was": 1634,
+   "paint_px_now": 1721
+  },
+  {
+   "piece": "paving_d_p1",
+   "px_was": [
+    91,
+    58
+   ],
+   "px_now": [
+    93,
+    58
+   ],
+   "ends_was": {
+    "upright": 5,
+    "level": 7
+   },
+   "ends_now": {
+    "upright": 2,
+    "level": 2
+   },
+   "the_groups_own": {
+    "upright": 6,
+    "level": 5
+   },
+   "paint_px_was": 2326,
+   "paint_px_now": 2483
+  },
+  {
+   "piece": "paving_d_p2",
+   "px_was": [
+    60,
+    46
+   ],
+   "px_now": [
+    63,
+    50
+   ],
+   "ends_was": {
+    "upright": 5,
+    "level": 8
+   },
+   "ends_now": {
+    "upright": 2,
+    "level": 5
+   },
+   "the_groups_own": {
+    "upright": 6,
+    "level": 5
+   },
+   "paint_px_was": 1626,
+   "paint_px_now": 1821
+  },
+  {
+   "piece": "paving_d_p3",
+   "px_was": [
+    19,
+    13
+   ],
+   "px_now": [
+    20,
+    15
+   ],
+   "ends_was": {
+    "upright": 5,
+    "level": 6
+   },
+   "ends_now": {
+    "upright": 5,
+    "level": 5
+   },
+   "the_groups_own": {
+    "upright": 6,
+    "level": 5
+   },
+   "paint_px_was": 168,
+   "paint_px_now": 212
+  },
+  {
+   "piece": "paving_d_p4",
+   "px_was": [
+    51,
+    31
+   ],
+   "px_now": [
+    55,
+    34
+   ],
+   "ends_was": {
+    "upright": 3,
+    "level": 5
+   },
+   "ends_now": {
+    "upright": 3,
+    "level": 2
+   },
+   "the_groups_own": {
+    "upright": 6,
+    "level": 5
+   },
+   "paint_px_was": 861,
+   "paint_px_now": 1033
+  },
+  {
+   "piece": "paving_d_p5",
+   "px_was": [
+    65,
+    61
+   ],
+   "px_now": [
+    68,
+    63
+   ],
+   "ends_was": {
+    "upright": 6,
+    "level": 6
+   },
+   "ends_now": {
+    "upright": 5,
+    "level": 2
+   },
+   "the_groups_own": {
+    "upright": 6,
+    "level": 5
+   },
+   "paint_px_was": 2252,
+   "paint_px_now": 2466
+  },
+  {
+   "piece": "paving_d_p6",
+   "px_was": [
+    56,
+    55
+   ],
+   "px_now": [
+    58,
+    55
+   ],
+   "ends_was": {
+    "upright": 4,
+    "level": 4
+   },
+   "ends_now": {
+    "upright": 4,
+    "level": 4
+   },
+   "the_groups_own": {
+    "upright": 6,
+    "level": 5
+   },
+   "paint_px_was": 1621,
+   "paint_px_now": 1744
+  },
+  {
+   "piece": "paving_e_p1",
+   "px_was": [
+    62,
+    45
+   ],
+   "px_now": [
+    64,
+    47
+   ],
+   "ends_was": {
+    "upright": 2,
+    "level": 8
+   },
+   "ends_now": {
+    "upright": 2,
+    "level": 2
+   },
+   "the_groups_own": {
+    "upright": 4,
+    "level": 5
+   },
+   "paint_px_was": 1465,
+   "paint_px_now": 1657
+  },
+  {
+   "piece": "paving_e_p2",
+   "px_was": [
+    61,
+    36
+   ],
+   "px_now": [
+    65,
+    38
+   ],
+   "ends_was": {
+    "upright": 4,
+    "level": 8
+   },
+   "ends_now": {
+    "upright": 1,
+    "level": 4
+   },
+   "the_groups_own": {
+    "upright": 4,
+    "level": 5
+   },
+   "paint_px_was": 1264,
+   "paint_px_now": 1418
+  },
+  {
+   "piece": "paving_e_p3",
+   "px_was": [
+    62,
+    65
+   ],
+   "px_now": [
+    64,
+    67
+   ],
+   "ends_was": {
+    "upright": 4,
+    "level": 3
+   },
+   "ends_now": {
+    "upright": 4,
+    "level": 3
+   },
+   "the_groups_own": {
+    "upright": 4,
+    "level": 5
+   },
+   "paint_px_was": 1792,
+   "paint_px_now": 2128
+  },
+  {
+   "piece": "paving_e_p4",
+   "px_was": [
+    75,
+    71
+   ],
+   "px_now": [
+    77,
+    72
+   ],
+   "ends_was": {
+    "upright": 4,
+    "level": 5
+   },
+   "ends_now": {
+    "upright": 1,
+    "level": 5
+   },
+   "the_groups_own": {
+    "upright": 4,
+    "level": 5
+   },
+   "paint_px_was": 2704,
+   "paint_px_now": 2903
+  },
+  {
+   "piece": "paving_f_p1",
+   "px_was": [
+    94,
+    52
+   ],
+   "px_now": [
+    94,
+    52
+   ],
+   "ends_was": {
+    "upright": 3,
+    "level": 3
+   },
+   "ends_now": {
+    "upright": 3,
+    "level": 3
+   },
+   "the_groups_own": {
+    "upright": 4,
+    "level": 4
+   },
+   "paint_px_was": 2254,
+   "paint_px_now": 2266
+  },
+  {
+   "piece": "paving_f_p2",
+   "px_was": [
+    40,
+    29
+   ],
+   "px_now": [
+    40,
+    31
+   ],
+   "ends_was": {
+    "upright": 1,
+    "level": 3
+   },
+   "ends_now": {
+    "upright": 1,
+    "level": 3
+   },
+   "the_groups_own": {
+    "upright": 4,
+    "level": 4
+   },
+   "paint_px_was": 703,
+   "paint_px_now": 740
+  },
+  {
+   "piece": "paving_f_p3",
+   "px_was": [
+    84,
+    52
+   ],
+   "px_now": [
+    86,
+    52
+   ],
+   "ends_was": {
+    "upright": 4,
+    "level": 4
+   },
+   "ends_now": {
+    "upright": 4,
+    "level": 4
+   },
+   "the_groups_own": {
+    "upright": 4,
+    "level": 4
+   },
+   "paint_px_was": 2185,
+   "paint_px_now": 2254
+  }
+ ],
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - the paving cut soft, four pieces laid without their neighbours, as they were cut and as they are cut now - 1858x2348.jpg",
+   "bytes": 1171680,
+   "quality": 92,
+   "size": [
+    1858,
+    2348
+   ]
+  }
+ ]
+}

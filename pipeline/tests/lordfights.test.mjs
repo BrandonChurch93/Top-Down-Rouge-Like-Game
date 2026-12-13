@@ -90,3 +90,24 @@ test('lord fights: a line that no longer reads so stops the reader by name; noth
   const noLord = clone(levels.lands); delete noLord[0].lord;
   fails({ lands: noLord }, /has no lord's section/);
 });
+
+// The places a sweep of one-line changes found no test for (the lead's pb51, Dec 10, 2026).
+test('lord fights: a bullet on the last line of the section is read; the first of the count words is a count like the others', () => {
+  // the section of the first lord, ended on its own last bullet
+  const lp = clone(levelsProv.lands), sec = lp[0].lord;
+  const last = Math.max(...Object.values(prov.lords[view.order[0]]).filter((n) => Number.isInteger(n)));
+  assert.ok(last > sec.line && last < sec.endLine && lines[last - 1].startsWith('- **'), 'the last bullet the reader asks for');
+  sec.endLine = last;
+  const cut = readLordFights({ file: view.file, lines }, levels.lands, lp, bodyId, mounts);
+  assert.deepEqual(cut.value, view);
+  // the first word of the reader's own list of count words (no word of the game)
+  const zero = 'zero';
+  const withHelpers = view.order.find((n) => view.lords[n].helpers !== null), hp = prov.lords[withHelpers], h = view.lords[withHelpers].helpers;
+  const first = run({ lines: swap(hp.helpers, (l) => l.replace(/\*\*: [A-Z][a-z]+ base /, `**: ${zero[0].toUpperCase()}${zero.slice(1)} base `)) }).value.lords[withHelpers].helpers;
+  assert.equal(first.count, 0);
+  const capped = view.order.find((n) => view.lords[n].helpers?.capBy.startsWith('cap '));
+  assert.ok(capped, 'a lord whose helpers bear a cap');
+  const c = view.lords[capped].helpers;
+  const none = run({ lines: swap(prov.lords[capped].helpers, (l) => l.replace(`, ${c.capBy};`, `, cap ${zero};`)) }).value.lords[capped].helpers;
+  assert.deepEqual([none.cap, none.capBy], [0, `cap ${zero}`]);
+});

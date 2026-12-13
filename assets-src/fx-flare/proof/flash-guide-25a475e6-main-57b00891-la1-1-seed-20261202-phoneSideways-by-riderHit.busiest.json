@@ -1,0 +1,21 @@
+{
+ "window": "phoneSideways",
+ "replay": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+ "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+ "seed": 20261202,
+ "span": 180,
+ "first": 44467,
+ "events": 2,
+ "eventsOfTheRide": 21,
+ "by": "riderHit",
+ "played": 49038,
+ "rideEnd": {
+  "end": "reached",
+  "tick": 48070,
+  "step": 49038,
+  "hz": 60,
+  "enemies": 0,
+  "pxPerL": 93.99775071056088
+ },
+ "theFilesSteps": 49038
+}

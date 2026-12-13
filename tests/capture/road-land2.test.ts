@@ -35,6 +35,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { SEAM } from '../../tools/playproof.mjs';
 import { checkFile, differenceWords } from '../../tools/lib/replay-run.mjs';
 import { configWindows } from '../../tools/lib/views-read.mjs';

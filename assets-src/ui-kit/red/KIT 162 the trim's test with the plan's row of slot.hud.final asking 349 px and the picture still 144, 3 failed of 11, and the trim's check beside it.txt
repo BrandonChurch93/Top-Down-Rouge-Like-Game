@@ -1,0 +1,103 @@
+KIT 162, THE RED OF THE COMMITTED TREE (written 9:02 AM MT, Dec 11, 2026, by the clock).
+The plan's one row made by 'node pipeline/art/ui_kit.trim.mjs --only kit/slot.hud.final.png' over the 24 layouts (asked.json: 144 x 144 to 349 x 349, widest pause/pause_key_caps_computer_t150 in 3840 x 2160), the picture not yet cut again. 'npx vitest run tests/world/kit/ui_kit.trim.test.ts', then the check.
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.trim.test.ts (11 tests | 3 failed) 1314ms
+   ❯ the pictures cut wider than any window draws them (11)
+     ✓ have a plan, written from the measure, that names the eight largest and the icons cut again 3ms
+     ✓ the kit builds with no fault, with its trims and without 1ms
+     × every picture of the plan ships at the size the plan asks, made of the file the kit shipped before 48ms
+     ✓ no stretch of a picture between two of its cuts holds fewer px than its widest draw, every cut on a whole px, and none grows 9ms
+     × every row of a trimmed picture gives its size and its cuts in the made file's px, each cut where the plan lays it, and says what it was 44ms
+     ✓ no picture is left as cut for a test of the screens any more; the page's frame, trimmed by KIT 40, ships no more, and the frame drawn anew in its place is of no plan and says no trim 1ms
+     ✓ no track with a well's mask is trimmed, nor its mask: the plan leaves both and says why 2ms
+     ✓ the icons cut again from their takes ship at the height of their widest draw, and are no row of the trims 0ms
+     ✓ a plate the record cuts at two heights is taken at the larger: the level's plate is the record's plate.level.h145, its row and its file, and its row says so 3ms
+     ✓ the base's table says of no picture shipped with a short run and its ends px for px that its original holds the px of a larger draw 1ms
+     × the kit's own script finds every trimmed file whole, pixel for pixel, where python3 with Pillow answers 1201ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.trim.test.ts > the pictures cut wider than any window draws them > every picture of the plan ships at the size the plan asks, made of the file the kit shipped before
+AssertionError: kit/slot.hud.final.png as it ships: expected [ 144, 144 ] to deeply equal [ 349, 349 ]
+
+- Expected
++ Received
+
+  [
+-   349,
+-   349,
++   144,
++   144,
+  ]
+
+ ❯ tests/world/kit/ui_kit.trim.test.ts:79:59
+     77|       if (GONE.includes(file)) { expect(ships, `${file} ships no more`…
+     78|       expect(ships, `${file} ships`).toBeDefined();
+     79|       expect(sizeOf(ships!, file), `${file} as it ships`).toEqual(a.si…
+       |                                                           ^
+     80|       expect(Buffer.from(ships!).equals(readFileSync(join(ROOT, SRC, m…
+     81|       // What it was made of is what the kit ships with no trim: the o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/world/kit/ui_kit.trim.test.ts > the pictures cut wider than any window draws them > every row of a trimmed picture gives its size and its cuts in the made file's px, each cut where the plan lays it, and says what it was
+AssertionError: slot.hud.final: expected [ 144, 144 ] to deeply equal [ 349, 349 ]
+
+- Expected
++ Received
+
+  [
+-   349,
+-   349,
++   144,
++   144,
+  ]
+
+ ❯ tests/world/kit/ui_kit.trim.test.ts:143:30
+    141|       }
+    142|       const [w, h] = a.size;
+    143|       expect(row.size, name).toEqual(a.size);
+       |                              ^
+    144|       expect(row.frame, name).toEqual({ x: 0, y: 0, w, h });
+    145|       expect(row.trimmed?.from, name).toEqual(a.from);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/world/kit/ui_kit.trim.test.ts > the pictures cut wider than any window draws them > the kit's own script finds every trimmed file whole, pixel for pixel, where python3 with Pillow answers
+AssertionError: trim: trim/trim.json is not what the plan and its pictures give now
+trim: trim/slot.hud.final.png is not the picture the plan gives now, pixel for pixel
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/world/kit/ui_kit.trim.test.ts:299:54
+    297|   it.skipIf(!pillow)('the kit\'s own script finds every trimmed file w…
+    298|     const ran = spawnSync('python3', [join(ROOT, SRC, 'trim/make.py'),…
+    299|     expect(ran.status, `${ran.stdout}${ran.stderr}`).toBe(0);
+       |                                                      ^
+    300|     expect(ran.stdout).toContain('whole');
+    301|   }, TRIM_CHECK_MS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 8 passed (11)
+   Start at  16:02:22
+   Duration  6.80s (import 80%, tests 20%)
+
+
+=== node pipeline/art/ui_kit.trim.mjs --check (the 24 layouts laid)
+trim: NOTE: the measure would now ask another size of 2 pictures (kit/plate.boss_name.png, kit/panel.frame.webp); none is a fault while no picture is under its widest draw
+trim: NOTE: kit/card.frame.default.png has a short run and its ends as the record cuts them, drawn at 1.7059 times that cut (3840 x 2160; banish_confirm/banish_carried_computer): the record's cut, not the trim's
+trim: FAULT: assets-src/ui-kit/trim/trim.json is not made of assets-src/ui-kit/trim/asked.json as it stands (run assets-src/ui-kit/trim/make.py)
+trim: FAULT: kit/slot.hud.final.png is drawn at 2.4236 times its cut (3840 x 2160; pause/pause_key_caps_computer_t150): under its widest draw (run pipeline/art/ui_kit.trim.mjs, then assets-src/ui-kit/trim/make.py or assets-src/ui-kit/pieces/make.py)
+trim: 65 trimmed pictures and 7 pieces cut again, the largest drawn at 2.4236 times its cut; 8 painted again larger, the largest drawn at 1.0000 times its cut in a judged window; 117143 places the page gives a picture of the kit compared with them and with the record's
+exit 1

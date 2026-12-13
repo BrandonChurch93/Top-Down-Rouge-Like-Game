@@ -1,0 +1,21 @@
+{
+ "window": "phoneUpright",
+ "replay": "judged/la1-1-none-seed-20261202-phone-upright.json",
+ "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+ "seed": 20261202,
+ "span": 180,
+ "first": 7627,
+ "events": 1,
+ "eventsOfTheRide": 13,
+ "by": "riderHit",
+ "played": 47487,
+ "rideEnd": {
+  "end": "reached",
+  "tick": 46581,
+  "step": 47487,
+  "hz": 60,
+  "enemies": 0,
+  "pxPerL": 96.44169222903548
+ },
+ "theFilesSteps": 47487
+}

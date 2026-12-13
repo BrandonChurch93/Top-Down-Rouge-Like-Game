@@ -94,10 +94,10 @@ describe('O1168: the frame\'s callback under a catch', () => {
     expect(underCatch({ riding: () => true, tell: () => { order.push('told'); }, halt: () => { order.push('halted'); } }, () => { throw FAULT; })).toBe(false);
     expect(order).toEqual(['told', 'halted']);
   });
-  it('a throw with no ride on hand is not this plate\'s: it is thrown on as before, nothing told and nothing halted', () => {
+  it('a throw with no ride on hand is caught the same way (row O1379; tests/app/fault-no-ride.test.ts): told once, halted once, and not thrown on', () => {
     const { seen, doors: d } = doors(false);
-    expect(() => underCatch(d, () => { throw FAULT; })).toThrow(FAULT);
-    expect([seen.told, seen.halts]).toEqual([[], 0]);
+    expect(underCatch(d, () => { throw FAULT; })).toBe(false);
+    expect([seen.told, seen.halts]).toEqual([[FAULT], 1]);
   });
 });
 
@@ -225,9 +225,8 @@ describe('O1168: the loop throws in a ride', () => {
     expect(core.state()!.run.pause).not.toBeNull();
   }, RIDES_LOOP_MS);
 
-  it('with no save the same plate and the same one action; with no ride on hand `halt` halts nothing', () => {
+  it('with no save the same plate and the same one action (with no ride on hand `halt` halts too, row O1379: tests/app/fault-no-ride.test.ts)', () => {
     const core = makeCore(WINDOWS[0]!, SEED, quietField);
-    core.halt();
     expect(core.halted()).toBe(false);
     expect(core.screen().id).toBe('title');
     expect(core.act(RIDE)).toBe('screen');

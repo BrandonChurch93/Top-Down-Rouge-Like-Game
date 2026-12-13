@@ -8,15 +8,21 @@ for the look sample. One state alone, so nothing is set side by side with anothe
     python3 assets-src/body-la1-castellan-vane/every-key-sheet.py
     python3 assets-src/body-la1-castellan-vane/every-key-sheet.py --window phoneUpright     (after the two rides with --windows phoneUpright)
 
+THE PAGE'S RIDER NOT DRAWN (Dec 10, 2026, 6:55 PM MT): in the first sheets the page's plain rider stood over him in
+eleven cells of the upright phone's. Two rides made with the word --norider (the head of every-key-stills.mjs) say
+`riderDrawn: false`; the sheets and the record then say that he is not drawn, and no sheet mixes a ride with him and
+a ride without.
+
 One window a run, the wide window where no word is given. Each window has its own record and its own sheets, and a
 run removes and writes the sheets of its own window alone.
 
 This script lays no figure: every cell is the rectangle the riding script cut out of a still of the game about the
-place the page itself gives for his feet. A key stilled by both rides is shown from the ride ROUND him, where the
-page's rider stands off him and hides less of him; a key that ride did not still is shown from the ride AT him, and
-every label says which.
+place the page itself gives for his feet. A key stilled by both rides is shown from the ride ROUND him (where the
+page's rider is drawn he stands off him there and hides less of him); a key that ride did not still is shown from the
+ride AT him, and every label says which.
 IT PROVES BEFORE IT WRITES, and stops with `NOT PROVEN` where one does not hold:
-  - the two rides are of one seed, level and drawing, in the window asked, the rider kept alive, one of each way;
+  - the two rides are of one seed, level and drawing, in the window asked, the rider kept alive, one of each way,
+    and both with the page's rider drawn or both without;
   - each still is of a key of the part's index, named for it, taken while the page said no hit's flash lay on him,
     not before its key's first tick, its cell whole in the window, and the picture is the cell's size;
   - no two cells of the sheets are one picture;
@@ -50,6 +56,9 @@ WIDE = 1900                            # the sheet's width
 NARROW = 176                           # a cell's least width, for the two lines under it
 # other sheets of the game's own stills in this folder, by the files that name their clips: a key these rides did not still may stand there
 ELSEWHERE = ['open-stills.json', 'rec-stills.json', 'look-stills.json']
+# THE PAGES a ride may be of (every-key-stills.mjs, `PAGE`): the bodies' own, which a ride made before the word --norider does not name, and mine that hides the knight
+BODIES_PAGE = 'src/world/bodies/dev/index.html'
+UNSEEN_PAGE = 'src/world/rider/dev/bodies-unseen.html'
 # the order of the keys in a row, by the pieces of the key's own name: the walk and the stand, then a card's tell, strike and recoveries
 ORDER = ['move', 'guard', 'rest', 'flinch', 'open', 'tell', 'strike', 'rec', 'recopen']
 # THE SHEETS: which keys stand on which, by the first piece of the key's own name (keys/index.json); no key is typed.
@@ -105,6 +114,11 @@ def main(WINDOW):
     for way, (e, _) in rides.items():
         for k in ('seed', 'level', 'drawing', 'readWholeBeforeAPass'):
             if e[k] != first[k]: stop(f'the rides differ in {k}')
+        # a ride made before the word --norider says nothing of it: its rider was drawn
+        if e.get('riderDrawn', True) is not first.get('riderDrawn', True): stop("one ride drew the page's rider and the other did not")
+    drawn = first.get('riderDrawn', True)
+    for way, (e, _) in rides.items():
+        if e.get('page', BODIES_PAGE) != (BODIES_PAGE if drawn else UNSEEN_PAGE): stop(f"{way}: the ride is of the page {e.get('page', BODIES_PAGE)}, which does not fit a rider {'drawn' if drawn else 'not drawn'}")
     shown = {}
     for way in WAYS:
         e, r = rides[way]
@@ -152,18 +166,21 @@ def main(WINDOW):
     says = [
         f"NOTHING IS CUT HERE AND NO TAKE WAS MADE: WORKING PICTURES FOR THE LOOK SAMPLE, EVERY KEY AS IT LIES, AT THE SIZE OF THE GAME (100 percent, the {LABEL_W} {cfg['width']}x{cfg['height']}, drawn at {' and '.join(str(p) for p in per)} px a L"
         + (f"; the rules' camera stands back by {' and '.join(f'{z:.3g}' for z in zooms)}" if zooms and zooms != [1] else '') + "). "
-        f"THE GAME'S OWN STILLS (every-key-stills.mjs on the bodies' dev page: the real rules of {first['level']}, seed {first['seed']}, the page's rider kept alive, the game's floor and marks, the lord laid by the game's code from a pack of assets-src/). "
+        f"THE GAME'S OWN STILLS (every-key-stills.mjs on the bodies' dev page: the real rules of {first['level']}, seed {first['seed']}, the page's rider kept alive{'' if drawn else ' and NOT DRAWN (nor his bar of health)'}, the game's floor and marks, the lord laid by the game's code from a pack of assets-src/). "
         "This script lays no figure: each cell is the rectangle of a still about the place the page gives for his feet. Under each cell stands the key's own name, the ride it is from and the tick.",
         f"TWO RIDES OF ONE FIGHT EACH: {'. '.join(LK.cap(x) for x in ride_says)}. A step of his fight read whole once, every key of it stilled, is passed after, drawn only at its peeks "
         "(the head of every-key-stills.mjs says what that can miss).",
-        f"{len(shown)} OF THE PART'S {len(all_keys)} KEYS ARE SHOWN ON THESE SHEETS, from the ride round him where it stilled the key (the page's rider stands off him there and hides less of him)" + (f"; from the ride at him, the ride round him not having stilled them: {', '.join(from_round)}" if from_round else '') + '. '
+        f"{len(shown)} OF THE PART'S {len(all_keys)} KEYS ARE SHOWN ON THESE SHEETS, from the ride round him where it stilled the key" + (" (the page's rider stands off him there and hides less of him)" if drawn else '') + (f"; from the ride at him, the ride round him not having stilled them: {', '.join(from_round)}" if from_round else '') + '. '
         + (f"NOT STILLED BY EITHER RIDE ({len(lacking)}): "
            + (f"laid at no tick drawn of either ride: {', '.join(not_laid)}. " if not_laid else '')
            + ''.join(f'{n} ({why}). ' for n, why in lacking.items() if n not in not_laid)
            + ''.join(f"{n} stands in the game's own stills on the sheets of {' and '.join(sorted(set(fs)))} in this folder. " for n, fs in elsewhere.items())
            + "The first read of a step draws every tick, so a key named here was laid in no step's first read and at no peek; RECIPE.md says which of them the tools' builder's count of a fight under Node names as never laid." if lacking else 'None is lacking.'),
         "A still is taken at the first tick drawn of its key at which the page says no hit's flash lies on him, the key's cell lies whole in the window and the picture holds no white flash. "
-        "What else stands in a cell is the game's (a number of a hit, the marks on the ground, a body of the level, coins) or the page's (its rider, a plain white figure on a plain mount, no picture of the knight).",
+        "What else stands in a cell is the game's (a number of a hit, the marks on the ground, a body of the level, coins) or the page's "
+        + ("(its rider, a plain white figure on a plain mount, no picture of the knight)." if drawn else
+           "(the plain lines of its rider's weapon). THE PAGE'S RIDER IS NOT DRAWN IN THESE STILLS, NOR THE BAR OF HEALTH UNDER HIS MOUNT: he rides and stands where the rules have him, often on the lord himself, and the page names for him "
+           "and for his bar a painter that lays nothing (src/world/rider/dev/unseen.ts), so that no key is hidden by a plain figure that is no picture of the game. In the game the knight stands there."),
     ]
     foot = [f"Ridden on one working tree (git's HEAD as this sheet was made: {tree}). Drawing: {first['drawing']}. {LS.STATUS}"]
     f_t, f_h, f_b, f_s = (ImageFont.truetype(LS.BOLD, 30), ImageFont.truetype(LS.BOLD, 20), ImageFont.truetype(LS.FONT, 18), ImageFont.truetype(LS.FONT, 14))
@@ -174,8 +191,8 @@ def main(WINDOW):
     LABEL = 38                         # two lines under a cell
 
     record = dict(made_by='every-key-sheet.py', stillsBy='every-key-stills.mjs', tree=tree, window=WINDOW, width=cfg['width'], height=cfg['height'], seed=first['seed'], level=first['level'], drawing=first['drawing'],
-                  readWholeBeforeAPass=first['readWholeBeforeAPass'],
-                  rides={way: dict(rider=rides[way][0]['rider'], peek=rides[way][0]['peek'], firstStepTick=rides[way][1]['firstStepTick'], lastTick=rides[way][1]['lastTick'], ended=rides[way][1]['ended'], ticksDrawn=rides[way][1]['ticksDrawn'],
+                  readWholeBeforeAPass=first['readWholeBeforeAPass'], riderDrawn=drawn,
+                  rides={way: dict(rider=rides[way][0]['rider'], page=rides[way][0].get('page', BODIES_PAGE), peek=rides[way][0]['peek'], firstStepTick=rides[way][1]['firstStepTick'], lastTick=rides[way][1]['lastTick'], ended=rides[way][1]['ended'], ticksDrawn=rides[way][1]['ticksDrawn'],
                                    ticksPassed=rides[way][1]['ticksPassed'], ticksJumped=rides[way][1]['ticksJumped'], peeks=rides[way][1]['peeks'], stepsReadWhole=sum(s['readWhole'] for s in rides[way][1]['steps'].values()),
                                    stepsPassed=sum(s['passedUndrawn'] for s in rides[way][1]['steps'].values()), keysDrawn=sorted(rides[way][1]['keys'].keys()), keysStilled=sorted(s['key'] for s in rides[way][1]['stills'])) for way in WAYS},
                   keys={n: dict(way=v['way'], flash=v['still']['at']['flash'], tick=v['still']['tick'], keyFirstTick=v['still']['keyFirstTick'], cell=v['still']['cell'], facing=v['still']['at']['facing'],

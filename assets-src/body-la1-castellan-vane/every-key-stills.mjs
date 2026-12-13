@@ -7,7 +7,7 @@
 // the code lays him (src/world/bodies/lord.ts) from the pack the page makes of assets-src/. Nothing of the rules is
 // touched, no picture is laid by this script, and it reads the state and changes nothing in it.
 //   node assets-src/body-la1-castellan-vane/every-key-stills.mjs --way at --windows wide --out out/work/bodies-q4/every/at-wide
-//        [--way round] [--seed 1] [--level LA1.10] [--within 1500] [--peek 8] [--most 120000] [--nopack]
+//        [--way round] [--seed 1] [--level LA1.10] [--within 1500] [--peek 8] [--most 120000] [--nopack] [--norider]
 // THE WAY: `at`, the page's own `meet` (at a lord where no painted elite lives); `round`, the page's `meet` until the
 // first step at which the page lays him, then the page's slow `round` (as clip-stills.mjs --round). The record names it.
 // HOW: from the first step at which the page lays him it rides on a tick at a time to the run's end, draws each tick
@@ -23,6 +23,11 @@
 // own cell (the box of keys/index.json about the place the page gives for his feet, with the floor the sheets keep
 // about it) lies whole in the window, and (3) the picture holds no white flash in the box over his feet. Only that
 // cell is written (a small PNG, pixel for pixel), so a ride of ninety keys leaves little on the disk.
+// THE PAGE'S RIDER NOT DRAWN (`--norider`, Dec 10, 2026, 6:55 PM MT): in the first sheets the page's plain rider stood
+// over him in eleven cells of the upright phone's. With this word the ride is of src/world/rider/dev/bodies-unseen.html,
+// which loads the bodies' page as it stands and names, for the knight's own line of the register and his mount's bar of health alone, a painter that
+// lays nothing (src/world/rider/dev/unseen.ts). The rules ride the same and the rider still stands where he stood: he
+// is not drawn, and the record says so (`riderDrawn`). His weapon's pictures, the marks and the numbers are laid as before.
 // Writes <out>/key-<window>-<way>-<key>.png and <out>/EVERY.json: each key seen, the ticks it was drawn at, its first,
 // how many of them lay under a flash or not whole in the window, and its still (tick, his place, the cell).
 import { spawnSync } from 'node:child_process';
@@ -44,6 +49,10 @@ const seed = typeof a.seed === 'string' ? Number(a.seed) : 1;
 const level = typeof a.level === 'string' ? a.level : 'LA1.10';
 const within = typeof a.within === 'string' ? Number(a.within) : 1500;
 const WINDOWS = typeof a.windows === 'string' ? a.windows.split(',') : ['wide'];
+/** Whether the page's rider is drawn: not with the word `--norider` (the head of this file). */
+const RIDER_DRAWN = !a.norider;
+/** The page ridden: the bodies' own, or my page that loads it and adds the hand that hides the knight. */
+const PAGE = RIDER_DRAWN ? 'src/world/bodies/dev/index.html' : 'src/world/rider/dev/bodies-unseen.html';
 /** The script's own peek and stop, in ticks of the rules' clock: no number of the game. A step passed is still drawn every PEEK ticks. */
 const PEEK = typeof a.peek === 'string' ? Number(a.peek) : 8;
 const MOST = typeof a.most === 'string' ? Number(a.most) : 120000;
@@ -88,7 +97,7 @@ if (!a.nopack) {
 const server = await createServer({
   configFile: false, root: ROOT, logLevel: 'error',
   server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
-  optimizeDeps: { entries: ['src/world/bodies/dev/index.html'] }, cacheDir: at('out/work/bodies/.vite'),
+  optimizeDeps: { entries: [PAGE] }, cacheDir: at('out/work/bodies/.vite'),
 });
 const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
 let failed = false;
@@ -109,9 +118,10 @@ try {
     });
     page.on('pageerror', (e) => errors.push(String(e.message ?? e)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-    await page.goto(`${base}/src/world/bodies/dev/index.html`);
+    await page.goto(`${base}/${PAGE}`);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 120000 });
     await page.evaluate(() => window.bodiesDev.load());
+    if (!RIDER_DRAWN && (await page.evaluate(() => window.riderUnseen.hide())) !== true) { failed = true; console.error(`vane every key: ${name}: the page did not hide its rider`); await context.close(); continue; }
     await page.evaluate(() => { window.bodiesDev.floorOn(); window.bodiesDev.marksOn(); });
     const hz = await page.evaluate(() => window.bodiesDev.setting('sim_step_hz'));
     await page.evaluate(([s, r, l]) => { window.bodiesDev.ride('meet'); window.bodiesDev.startRun(r, s, true, null, l); window.bodiesDev.paint('on'); }, [seed, row, level]);
@@ -242,7 +252,7 @@ try {
     rides.push({ window: name, width, height, capRow: row, firstStepTick: entry.tick, lastTick: tick, ended, ticksDrawn: drawn, ticksPassed: passed, ticksJumped: jumped, peeks, steps, keys: Object.fromEntries(Object.keys(seen).sort().map((key) => [key, seen[key]])), stills });
     await context.close();
   }
-  writeFileSync(at(`${OUT}/EVERY.json`), JSON.stringify({ browser: version, drawing, seed, level, way: WAY, rider: WAYS[WAY], keptAlive: true, peek: PEEK, readWholeBeforeAPass: WHOLE, windows: WINDOWS, rides }, null, 2) + '\n');
+  writeFileSync(at(`${OUT}/EVERY.json`), JSON.stringify({ browser: version, drawing, seed, level, way: WAY, rider: WAYS[WAY], riderDrawn: RIDER_DRAWN, page: PAGE, keptAlive: true, peek: PEEK, readWholeBeforeAPass: WHOLE, windows: WINDOWS, rides }, null, 2) + '\n');
   console.log(`vane every key: ${version}, ${drawing}`);
 } finally {
   await browser.close();

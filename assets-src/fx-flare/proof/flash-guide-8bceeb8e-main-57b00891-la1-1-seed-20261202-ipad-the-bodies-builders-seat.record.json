@@ -1,0 +1,255 @@
+{
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "tool": "assets-src/fx-flare/flash_guide.py",
+ "sources": {
+  "W": "https://www.w3.org/TR/WCAG22/ (2.3.1; general flash and red flash thresholds; relative luminance)",
+  "U": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+  "G": "https://www.w3.org/WAI/WCAG22/Techniques/general/G176"
+ },
+ "terms": {
+  "changeOfRelativeLuminance": 0.1,
+  "theDarkerStateBelow": 0.8,
+  "flashesInASecondOver": 3,
+  "fieldCssPx": [
+   341,
+   256
+  ],
+  "shareOfTheField": 0.25,
+  "safeAreaCssPx2": 21824,
+  "saturatedRedShare": 0.8,
+  "redDifferenceInTheUcsDiagramOver": 0.2,
+  "blockCssPx": 10,
+  "stretchSteps": 180,
+  "stepsInASecond_byName_sim_step_hz": 60
+ },
+ "window": "ipad",
+ "main": null,
+ "head": "8bceeb8ed4626d73cd32b632a3b2806433aee2d5",
+ "words": {
+  "on": {
+   "replay": "judged/la1-1-none-seed-20261202-ipad.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "flashing": "on",
+   "sceneReduce": false,
+   "pictures": 180,
+   "steps": [
+    48303,
+    48482
+   ],
+   "ticks": [
+    47519,
+    47698
+   ],
+   "windowPx": [
+    2048,
+    1536
+   ],
+   "deviceScale": 2,
+   "blockPx": 20,
+   "fieldPx": [
+    682,
+    512
+   ],
+   "safeAreaPx": 87296,
+   "mostFlashesOfABlockInAOneSecondPeriod": 6,
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 33600,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 12400,
+    "thatWithinOneField_px": 12400,
+    "thatWithinOneField_cssPx2": 3100,
+    "shareOfTheSafeArea": 0.142,
+    "thatSecondBeginsAtStep": 48343,
+    "over": false
+   },
+   "byTheMoment": {
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 59200,
+    "thatInCssPx2": 14800,
+    "shareOfTheSafeArea": 0.678,
+    "largeTransitions": 0,
+    "mostLargeFlashesInAOneSecondPeriod": 0,
+    "over": false
+   },
+   "red": {
+    "blockStatesOfSaturatedRed": 242,
+    "mostPxOfSaturatedRedOnOnePicture": 2845,
+    "redTransitions": 0,
+    "mostRedFlashesOfABlockInAOneSecondPeriod": 0,
+    "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
+    "thatWithinOneField_px": 0,
+    "shareOfTheSafeArea": 0.0,
+    "over": false
+   },
+   "atCoarserBlocks": {
+    "20 css px": {
+     "mostFlashes": 5,
+     "pxOverInOneSecond": 8000,
+     "withinOneField_px": 8000,
+     "largeTransitions": 0
+    },
+    "60 css px": {
+     "mostFlashes": 3,
+     "pxOverInOneSecond": 0,
+     "withinOneField_px": 0,
+     "largeTransitions": 1
+    }
+   },
+   "overTheGuidesBar": false,
+   "byTheScreenAndTheEye": {
+    "mmPerPx_fromThePlan": 0.0962,
+    "planLine": "game-plan/BALANCE-feel.md l.58",
+    "theWholeAreaOfTheWorstSecond_mm2": 114.9,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 142
+   }
+  },
+  "reduced": {
+   "replay": "judged/la1-1-none-seed-20261202-ipad.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "flashing": "reduced",
+   "sceneReduce": false,
+   "pictures": 180,
+   "steps": [
+    48303,
+    48482
+   ],
+   "ticks": [
+    47519,
+    47698
+   ],
+   "windowPx": [
+    2048,
+    1536
+   ],
+   "deviceScale": 2,
+   "blockPx": 20,
+   "fieldPx": [
+    682,
+    512
+   ],
+   "safeAreaPx": 87296,
+   "mostFlashesOfABlockInAOneSecondPeriod": 6,
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 23600,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 10000,
+    "thatWithinOneField_px": 10000,
+    "thatWithinOneField_cssPx2": 2500,
+    "shareOfTheSafeArea": 0.115,
+    "thatSecondBeginsAtStep": 48344,
+    "over": false
+   },
+   "byTheMoment": {
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 58800,
+    "thatInCssPx2": 14700,
+    "shareOfTheSafeArea": 0.674,
+    "largeTransitions": 0,
+    "mostLargeFlashesInAOneSecondPeriod": 0,
+    "over": false
+   },
+   "red": {
+    "blockStatesOfSaturatedRed": 243,
+    "mostPxOfSaturatedRedOnOnePicture": 2905,
+    "redTransitions": 0,
+    "mostRedFlashesOfABlockInAOneSecondPeriod": 0,
+    "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
+    "thatWithinOneField_px": 0,
+    "shareOfTheSafeArea": 0.0,
+    "over": false
+   },
+   "atCoarserBlocks": {
+    "20 css px": {
+     "mostFlashes": 4,
+     "pxOverInOneSecond": 3200,
+     "withinOneField_px": 3200,
+     "largeTransitions": 0
+    },
+    "60 css px": {
+     "mostFlashes": 3,
+     "pxOverInOneSecond": 0,
+     "withinOneField_px": 0,
+     "largeTransitions": 1
+    }
+   },
+   "overTheGuidesBar": false,
+   "byTheScreenAndTheEye": {
+    "mmPerPx_fromThePlan": 0.0962,
+    "planLine": "game-plan/BALANCE-feel.md l.58",
+    "theWholeAreaOfTheWorstSecond_mm2": 92.6,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 127
+   }
+  },
+  "off": {
+   "replay": "judged/la1-1-none-seed-20261202-ipad.json",
+   "rideAs": "as recorded: the file's own start and view (this window is the one it was made in)",
+   "flashing": "off",
+   "sceneReduce": false,
+   "pictures": 180,
+   "steps": [
+    48303,
+    48482
+   ],
+   "ticks": [
+    47519,
+    47698
+   ],
+   "windowPx": [
+    2048,
+    1536
+   ],
+   "deviceScale": 2,
+   "blockPx": 20,
+   "fieldPx": [
+    682,
+    512
+   ],
+   "safeAreaPx": 87296,
+   "mostFlashesOfABlockInAOneSecondPeriod": 6,
+   "byThePlace": {
+    "pxOfBlocksOverThreeFlashes_anySecondLaidTogether": 23200,
+    "pxOfBlocksOverThreeFlashes_inOneAndTheSameSecond": 9600,
+    "thatWithinOneField_px": 9600,
+    "thatWithinOneField_cssPx2": 2400,
+    "shareOfTheSafeArea": 0.11,
+    "thatSecondBeginsAtStep": 48344,
+    "over": false
+   },
+   "byTheMoment": {
+    "mostPxOfTransitionsOfOneDirectionOnOnePictureWithinOneField": 58400,
+    "thatInCssPx2": 14600,
+    "shareOfTheSafeArea": 0.669,
+    "largeTransitions": 0,
+    "mostLargeFlashesInAOneSecondPeriod": 0,
+    "over": false
+   },
+   "red": {
+    "blockStatesOfSaturatedRed": 244,
+    "mostPxOfSaturatedRedOnOnePicture": 2621,
+    "redTransitions": 0,
+    "mostRedFlashesOfABlockInAOneSecondPeriod": 0,
+    "pxOfBlocksOverThreeRedFlashes_inOneAndTheSameSecond": 0,
+    "thatWithinOneField_px": 0,
+    "shareOfTheSafeArea": 0.0,
+    "over": false
+   },
+   "atCoarserBlocks": {
+    "20 css px": {
+     "mostFlashes": 4,
+     "pxOverInOneSecond": 3200,
+     "withinOneField_px": 3200,
+     "largeTransitions": 0
+    },
+    "60 css px": {
+     "mostFlashes": 2,
+     "pxOverInOneSecond": 0,
+     "withinOneField_px": 0,
+     "largeTransitions": 1
+    }
+   },
+   "overTheGuidesBar": false,
+   "byTheScreenAndTheEye": {
+    "mmPerPx_fromThePlan": 0.0962,
+    "planLine": "game-plan/BALANCE-feel.md l.58",
+    "theWholeAreaOfTheWorstSecond_mm2": 88.9,
+    "underAQuarterOfTheFieldFromThisDistanceOfTheEyeOn_mm": 125
+   }
+  }
+ }
+}

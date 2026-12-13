@@ -8,6 +8,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { gameCalls } from '../../src/capture/game-interface';
 import { buildData, createSim, firstRideStart } from '../../src/sim/index';
 import type { InputBody, ReplayFile, State } from '../../src/sim/index';

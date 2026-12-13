@@ -24,6 +24,8 @@ import { FIREBALL_PART, FIREBALL_PART_SETTING, HORN_PART } from '../../../src/wo
 import { pyreRing } from '../../../src/world/effects/pyre';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
+import { FLARE } from '../../../src/world/effects/flare';
+import { expectPaintStays } from './flare-pairs';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
 const OWN_LIMIT_MS = 60_000;
@@ -42,6 +44,8 @@ function sink(now: number, over: Partial<WorldSink> = {}): { laid: Laid[]; sink:
     },
   };
 }
+/** The sink's word under which a blow's light is not laid and its paint stands at its own strength (flare.ts). */
+const ALONE = { flashing: 'reduced' } as Partial<WorldSink>;
 const HALVES = [`${HORN_PART}/front-a`, `${HORN_PART}/front-b`];
 const FLAME = `${TRAIL_PART}/front`;
 const EMBERS = `${FIREBALL_PART}/embers`;
@@ -263,7 +267,8 @@ describe('the ice ring', () => {
   it('THE RING IS CLOSED: once it has left the knight the chords of every count are long enough to lie over each other at the foot, and a ring in a change of count is as strong as one that is not', () => {
     for (const last of LASTS) {
       for (const into of steps()) {
-        const got = paint(lay(ice(last, into), 400 + into));
+        // the paint's own strength, read where the light is not laid: with `on` the paint under its light is raised (flare.ts, FLARE; the clause of the glint below holds the two to each other)
+        const got = paint(lay(ice(last, into), 400 + into, ALONE));
         const groups = byCount(got);
         expect(groups.length).toBeLessThanOrEqual(2);
         for (const group of groups) {
@@ -281,7 +286,8 @@ describe('the ice ring', () => {
 
   it('IT GROWS OUT OF THE KNIGHT AND DOES NOT POP IN: on its first step it shows, fainter than whole; it is whole before a quarter of its growth; from one step to the next its strength never falls while the rules list it', () => {
     for (const last of LASTS) {
-      const strength = (into: number): number => byCount(paint(lay(ice(last, into), 400 + into))).reduce((s, g) => s + g[0]!.alpha, 0);
+      // the paint's own strength, read where the light is not laid (as above)
+      const strength = (into: number): number => byCount(paint(lay(ice(last, into), 400 + into, ALONE))).reduce((s, g) => s + g[0]!.alpha, 0);
       expect(strength(0)).toBeGreaterThan(0);
       expect(strength(0)).toBeLessThan(ICE.body);
       expect(strength(Math.floor(SPAN / 4))).toBeCloseTo(ICE.body, 9);
@@ -294,10 +300,13 @@ describe('the ice ring', () => {
       const got = lay(ice(LASTS[0]!, into), 400 + into);
       const p = paint(got), g = light(got);
       expect(g.length).toBe(p.length);
+      // with Flashing on the glint is laid at its share and the paint under it raised by what it gave up, held at 1 (flare.ts, FLARE): the paint's own strength is the paint alone
+      const alone = paint(lay(ice(LASTS[0]!, into), 400 + into, ALONE));
+      expectPaintStays(got, alone, `step ${into}`);
       g.forEach((l, i) => {
         const under = p[i]!;
         expect([l.frame, l.x, l.y, l.sy, l.rot, Math.sign(l.sx)]).toEqual([under.frame, under.x, under.y, under.sy, under.rot, Math.sign(under.sx)]);
-        expect(l.alpha).toBeCloseTo((under.alpha / ICE.body) * ICE.glow, 9);
+        expect(l.alpha).toBeCloseTo((alone[i]!.alpha / ICE.body) * ICE.glow * FLARE.share, 9);
         expect(Math.abs(l.sx)).toBeLessThanOrEqual(Math.abs(under.sx) + 1e-9);
       });
     }
@@ -307,17 +316,26 @@ describe('the ice ring', () => {
     for (const into of [0, 12, SPAN - 1]) {
       const on = lay(ice(LASTS[0]!, into), 400 + into, { flashing: 'on' } as Partial<WorldSink>);
       expect(on).toEqual(lay(ice(LASTS[0]!, into), 400 + into));
-      for (const word of ['reduced', 'off']) expect(lay(ice(LASTS[0]!, into), 400 + into, { flashing: word } as Partial<WorldSink>), word).toEqual(paint(on));
+      for (const word of ['reduced', 'off']) {
+        const got = lay(ice(LASTS[0]!, into), 400 + into, { flashing: word } as Partial<WorldSink>);
+        expect(light(got), word).toEqual([]);
+        expectPaintStays(on, got, word);
+      }
     }
   });
 
   it('the player\'s brightness dims all of it and none of it shows at none', () => {
     const it = ice(LASTS[0]!, 20);
-    const at = (brightness: number): Laid[] => { const s = sink(420); iceRing(book, () => ({ blood: true, brightness }))(item(it), s.sink); return s.laid; };
+    const at = (brightness: number, over: Partial<WorldSink> = {}): Laid[] => { const s = sink(420, over); iceRing(book, () => ({ blood: true, brightness }))(item(it), s.sink); return s.laid; };
     const whole = at(1), half = at(0.5);
     expect(whole.length).toBeGreaterThan(0);
     expect(half.length).toBe(whole.length);
-    for (let i = 0; i < whole.length; i++) expect(half[i]!.alpha).toBeCloseTo(whole[i]!.alpha / 2, 9);
+    // the light halves; the paint alone (the light not laid) halves; the paint under the half light is raised from that half, held at 1 (flare.ts, FLARE)
+    for (let i = 0; i < whole.length; i++) if (whole[i]!.add) expect(half[i]!.alpha).toBeCloseTo(whole[i]!.alpha / 2, 9);
+    const wholeAlone = at(1, ALONE), halfAlone = at(0.5, ALONE);
+    expect(wholeAlone.length).toBeGreaterThan(0);
+    for (let i = 0; i < wholeAlone.length; i++) expect(halfAlone[i]!.alpha).toBeCloseTo(wholeAlone[i]!.alpha / 2, 9);
+    expectPaintStays(half, halfAlone, 'half');
     expect(at(0)).toEqual([]);
   });
 
@@ -325,20 +343,26 @@ describe('the ice ring', () => {
     const end = ice(LASTS[0]!, SPAN - 1);
     const endAt = end.until!;
     const most = (laid: Laid[]): number => Math.max(0, ...paint(laid).map((l) => l.alpha));
-    const alive = most(lay(end, endAt));
+    // the paint's own strength, read where the light is not laid: it goes out evenly. With `on` the paint under its light is raised and held at 1
+    // (flare.ts, FLARE): it never rises from one kept tick to the next, and is under what it was alive by the last
+    const alive = most(lay(end, endAt, ALONE)), aliveLit = most(lay(end, endAt));
     expect(alive).toBeGreaterThan(0);
     for (const kept of [1, 6, SPAN]) {
       const gone = { ...end, endAt, keptUntil: endAt + kept };
-      let before = alive;
+      let before = alive, litBefore = aliveLit;
       for (let j = 1; j <= kept; j++) {
-        const got = lay(gone, endAt + j);
+        const got = lay(gone, endAt + j, ALONE);
         const now = most(got);
         expect(now, `kept ${kept} tick ${j}`).toBeCloseTo(alive * (1 - j / (kept + 1)), 9);
         expect(now).toBeLessThan(before);
+        const lit = most(lay(gone, endAt + j));
+        expect(lit, `kept ${kept} tick ${j}, with on`).toBeLessThanOrEqual(litBefore);
+        litBefore = lit;
         // where it ended: the same chords in the same places
         expect(paint(got).map((l) => [l.frame, l.x, l.y, l.sx, l.sy, l.rot])).toEqual(paint(lay(end, endAt)).map((l) => [l.frame, l.x, l.y, l.sx, l.sy, l.rot]));
         before = now;
       }
+      expect(litBefore, `kept ${kept}, with on`).toBeLessThan(aliveLit);
       expect(most(lay(gone, endAt + kept))).toBeGreaterThan(0);
       expect(lay(gone, endAt + kept + 1)).toEqual([]);
     }

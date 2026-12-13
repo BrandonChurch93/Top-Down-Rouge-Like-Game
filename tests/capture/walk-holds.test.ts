@@ -4,6 +4,7 @@
 // No browser here: the files of src/ui/layouts/ as they stand, and the record's lines from rows made for the test.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { FILE_HOLDS, FOCUS_KEY, LAYOUTS, SCROLL_KEYS, fileHolds, fileHoldsOf, layoutFile, layoutNames, sameAsCounts, sameElements } from '../../tools/lib/walk-list.mjs';
 import { contactSheet, flatStills, stateWords } from '../../tools/walk.mjs';
 import { windowNames } from '../../tools/lib/game-page.mjs';

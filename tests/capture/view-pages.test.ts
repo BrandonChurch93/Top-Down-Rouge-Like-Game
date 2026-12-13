@@ -21,6 +21,7 @@
 // not here.
 import { rmSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import './not-judged.setup';
 import { at } from '../../tools/lib.mjs';
 import { windowsAsked } from '../../tools/lib/game-page.mjs';
 import { pagesOf, writeWindow } from '../../tools/views.mjs';

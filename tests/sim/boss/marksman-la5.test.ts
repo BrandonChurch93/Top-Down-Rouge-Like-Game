@@ -449,6 +449,35 @@ describe('Happens (l.55): after the tell the two shards streak back along their 
     expect(said(f, SNAP)).toEqual([]);
   });
 
+  it('a shard that reaches him in a stagger already begun: the role asks for none on a tick of an opening (marksman-la5.ts, WAITS), and a shard whose flight is over by the stagger\'s end staggers him no second time; the snap is said once', () => {
+    const d = draugr();
+    const f = d.f;
+    const line = square(d);
+    // He stands on the wall impact itself: a pair reaches him on the first tick of its flight.
+    stage(f, { x: line.x1, y: line.y1 }, middle(f));
+    const first = shatter(d, line, 'burst', 0);
+    f.state.clock.tick += 1;
+    const second = shatter(d, line, 'burst', 2);
+    const began = first[0]!.liveAt;
+    f.state.clock.tick = began;
+    d.tick();
+    expect(d.staggers()).toEqual({ openS: n(f, 'frostbow.rebound_stun_s') });
+    const over = began + f.ctx.ticks(n(f, 'frostbow.rebound_stun_s'));
+    // The later pair flies its whole flight inside the stagger.
+    expect(second[0]!.liveAt).toBeGreaterThan(began);
+    expect(second[0]!.endAt).toBeLessThan(over);
+    // Through the stagger the role asks nothing; the later pair reaches him on its own first tick.
+    for (let t = began + 1; t < over; t++) {
+      f.state.clock.tick = t;
+      d.tick();
+      if (t === second[0]!.liveAt) expect(mine(f).snapBy).toBe(second[0]!.endAt);
+    }
+    f.state.clock.tick = over;
+    d.tick();
+    expect(d.staggers()).toBeNull();
+    expect(said(f, SNAP)).toEqual([began]);
+  });
+
   it('a shard reaches him where it is on the tick, not where it has been: he steps onto its line behind it and is not reached; nor is he reached dead', () => {
     const d = draugr();
     const f = d.f;

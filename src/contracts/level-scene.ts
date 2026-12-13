@@ -62,13 +62,30 @@ export interface LevelLightView {
  * `at` answers a tint as 0xRRGGBB; white (0xffffff) changes nothing. `kind` is the scene's kind of the item
  * (src/scenes/level/kinds.ts, ITEM_KINDS), `x` and `y` its place in L of the world.
  * `setShown(false)`: both nodes hidden and `at` white (the view `albedo`).
+ * `more` (R2's one line more, the lead's ruling of Dec 10, 2026, 5:52 PM MT; the form agreed with the light's
+ * owner, 5:53 and 5:55 PM MT; kit/03-METHOD.md l.152): a tint can only darken, so the light a weapon throws
+ * on the things near it is ADDED. The scene asks `more` once for an item right after `at`, with the same
+ * three words, for the same items. It answers that light as 0xRRGGBB; 0 adds nothing. Where it is not 0 the
+ * scene lays each picture of the item once more, right over that picture and under the item's next, ADDED,
+ * in the picture's own colour times the answer, at the picture's own strength. A picture that is itself laid
+ * added is not laid again, nor is a flat shape of a stand-in. The outline pair is baked into a body's
+ * picture and takes the answer with it: the cap is the light's to keep. Not asked in the views `albedo`,
+ * `marks` and `edges`; in the view `light`, where an item is laid as flat shapes in its tint alone, each
+ * shape is laid in the tint and the answer together (their sum, each channel held at full). Absent: nothing
+ * is added, and every picture is as it is without the line.
+ * `setWords`: the player's three words the scene hands its painters (`setBrightness`, `setFlashing` and the
+ * word of the graphics quality), told to the light where the scene is told them, and all three as they
+ * stand when the scene takes a light. An absent key is left as it was; null is the setting's start. Absent:
+ * the light is not told.
  */
 export interface LevelLight {
   readonly node: Container;
   readonly nodeBefore: Container;
   begin(state: State, alpha: number, view: Readonly<LevelLightView>, before: boolean): void;
   at(x: number, y: number, kind: string): number;
+  more?(x: number, y: number, kind: string): number;
   setShown(on: boolean): void;
+  setWords?(words: { brightnessPct?: number | null; flashing?: string | null; quality?: string | null }): void;
 }
 
 export interface LevelScene {

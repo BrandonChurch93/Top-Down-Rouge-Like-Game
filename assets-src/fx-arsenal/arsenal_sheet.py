@@ -10,7 +10,8 @@ Nine weapons a leaf, three by three, every cell at true size (a px of the window
 before a leaf is written, else the script stops: no two cells equal pixel for pixel; every cell as large as its
 cut; every page clean and of the head (or of a commit after it between which only this folder's scripts, the
 ride's script and the record moved). The lines of the twins are WORKED from the rules' shapes, and the leaf says
-so. The record goes to <out>/arsenal-first-minutes.measures.json.
+so. The record goes to <out>/arsenal-first-minutes.measures.json (the computer) or
+<out>/arsenal-first-minutes-<window>.measures.json (the window is read from cells.json: the moments' --window).
 """
 import json
 import os
@@ -26,6 +27,8 @@ from snare_sheet import BOLD, DIM, FONT, GROUND, INK, PARTNER, WARN, head_of, sa
 GUARD = 'A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.'
 OWN = ('assets-src/fx-arsenal/', 'assets-src/fx-curse/rooted_ride.mjs', 'work/reports/effects_painter.md')
 GAP, PAD = 14, 16
+# the windows' words on a leaf and in its name; the names are config/showcase.json's own (the four judged windows)
+WINDOWS = {'wide': 'the computer', 'ipad': 'the iPad', 'phoneUpright': 'the upright phone', 'phoneSideways': 'the sideways phone'}
 
 
 def arg(name, default=None):
@@ -60,6 +63,9 @@ def main():
     cells = [c for c in src['cells'] if not c.get('none')]
     none = [c for c in src['cells'] if c.get('none')]
     CELL = src['cell']
+    if src['window'] not in WINDOWS:
+        raise SystemExit(f"arsenal sheet: no word for the window {src['window']}")
+    where = WINDOWS[src['window']]
     # THE PROOFS
     pics = {}
     for c in cells:
@@ -87,7 +93,7 @@ def main():
     for li, group in enumerate(leaves):
         first, last = group[0]['number'], group[-1]['number']
         head_lines = [
-            (f"Each weapon as the STARTER on Borderland Keep level 1 ({src['level']}), the computer's window {group[0]['windowPx'][0]}x{group[0]['windowPx'][1]}, seed {src['seed']}, the real rules, the riders' own rider. "
+            (f"Each weapon as the STARTER on Borderland Keep level 1 ({src['level']}), {where}, its picture {group[0]['windowPx'][0]}x{group[0]['windowPx'][1]} px, seed {src['seed']}, the real rules, the riders' own rider. "
              f"LEFT of a pair: the game's own page at the step named, cut {CELL}x{CELL} px at true size. RIGHT: the same cut with the rules' own shapes of that weapon as lines "
              f"(a live shape cyan, a tell pale, a cross at the knight's place on the ground).", INK),
             ('THE STEP: of the steps on which he carries the starter alone and the rules list a live shape of it, those with the most live shapes; of those the latest unbroken run (the foes have come by then); its middle step '
@@ -143,7 +149,7 @@ def main():
                     d.text((x, vy), text, font=font, fill=ink)
                     vy += 22
             y += top + CELL + bottom + GAP
-        name = f"Dusk Knight - The arsenal as the game draws it in the first minutes, each weapon as the starter, weapons {first} to {last}, Borderland Keep level 1, the computer - main {main_sha} - {width}x{height}.jpg"
+        name = f"Dusk Knight - The arsenal as the game draws it in the first minutes, each weapon as the starter, weapons {first} to {last}, Borderland Keep level 1, {where} - main {main_sha} - {width}x{height}.jpg"
         os.makedirs(os.path.join(ROOT, out), exist_ok=True)
         q = save_under(leaf, os.path.join(ROOT, out, name))
         made.append({'file': name, 'bytes': os.path.getsize(os.path.join(ROOT, out, name)), 'quality': q})
@@ -157,7 +163,9 @@ def main():
                                      'stepsWithALiveShape', 'stepsOfTheRide', 'cut', 'knightAt', 'per', 'page', 'sha256')} | {'verdict': verdicts.get(c['weapon'])} for c in cells],
         'leaves': made,
     }
-    json.dump(record, open(os.path.join(ROOT, out, 'arsenal-first-minutes.measures.json'), 'w'), indent=1)
+    # the computer's record keeps its first name; every other window's carries the window's
+    record_name = 'arsenal-first-minutes.measures.json' if src['window'] == 'wide' else f"arsenal-first-minutes-{src['window']}.measures.json"
+    json.dump(record, open(os.path.join(ROOT, out, record_name), 'w'), indent=1)
     for m in made:
         print(f"{m['bytes']:>9} B  q{m['quality']}  {m['file']}")
 
