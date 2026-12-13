@@ -21,6 +21,11 @@ export interface RiderRuns {
 export interface TableInput {
   levelId: string;
   level: LevelFacts;
+  /**
+   * The fights of the level as the data's rows hold them (`data.level(id).fights`): the writer lays the lines on
+   * harm from them (harmNotes), so that no table of rides is written without them, whoever calls (row O3437).
+   */
+  fights: readonly FightRow[];
   seedFrom: number;
   seeds: number;
   dataHash: string;
@@ -538,6 +543,14 @@ export function printTable(input: TableInput, eventTypes: readonly string[] = []
   out.push('');
   out.push(`${input.seeds} seeds a rider (seeds ${input.seedFrom} to ${last}), data ${input.dataHash}, build ${input.buildCommit || 'not known'}, cap row ${input.capRow.name}.`);
   if (input.note) out.push('', input.note);
+  // PICK (the lead's rulings of Dec 6, 2026, 3:56 PM and 5:29 PM MT say that every table that counts harm
+  // carries the lines, and not who lays them; row O3437 of work/OWED.md): the writer lays, under the caller's
+  // note, each line on harm of its level that the note does not hold as a line of its own. So the table of a
+  // caller who says nothing of harm carries them, and the table of the command (bots/command.ts, whose note
+  // holds them among its own) reads letter for letter as before.
+  // To undo: take these two lines and the field `fights` out; the lines on harm are then the caller's alone to lay.
+  const said = new Set((input.note ?? '').split('\n'));
+  for (const line of harmNotes([{ id: input.levelId, fights: input.fights }])) if (!said.has(line)) out.push('', line);
   out.push('', `The words of LR93: met, the reading is inside its band; at the edge, it is outside but its 95% interval reaches the band; not met, the whole interval is outside. A row that reads not met is no failed check: it is listed with its lever and not tuned. The interval of a rate is Wilson's; the interval of a median is of its order statistics.`);
   for (const modelWay of [false, true]) {
     const group = input.runs.filter((r) => r.modelWay === modelWay);

@@ -43,7 +43,7 @@ function fallen(seed: number): RunRecord {
 
 /** The table's input; `fights` is what the writer is told of the level's fights (the data's own rows where the test names none). */
 const input = (more: Partial<TableInput> & { fights?: readonly FightRow[] } = {}): TableInput => ({
-  levelId: LEVEL_ID, level, seedFrom: 0, seeds: 1, dataHash: data.hash, buildCommit: 'abc', capRow: data.capRow(CAP_ROW), targets, model, plan, balanceText,
+  levelId: LEVEL_ID, level, fights: data.level(LEVEL_ID).fights, seedFrom: 0, seeds: 1, dataHash: data.hash, buildCommit: 'abc', capRow: data.capRow(CAP_ROW), targets, model, plan, balanceText,
   runs: RIDER_NAMES.map((rider) => ({ rider, modelWay: false, records: [fallen(0)] })), ...more,
 });
 /** The lines of a table before its first section: its head. */
