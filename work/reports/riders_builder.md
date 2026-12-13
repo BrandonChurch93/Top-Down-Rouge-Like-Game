@@ -3,6 +3,42 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-CK, Dec 12, 2026: THE TABLE AT THE GATE MADE ANEW ON THE THIRD CUT (the lead's rb49 of 9:44 PM MT), ef507dd3905d8e09bfa19baef7a2136ec5580163 on agent/riders-gate3. NO READING MOVED: IN
+
+The lead's order: tests/bots/table-data.test.ts l.21 red on the cut 70f9d3264fa46b34023b39523bdfcc3f21f10be6 (STATED by him; not ridden on the bare cut by me), because the cut's data set is no longer the one the stored table's head names. The table is made anew by its own maker and its own settings, nothing else touched. No number is turned, no lever pulled, RIDES_WITH is empty.
+
+### 1. What was done, in the prober's four steps of 9:46:42 PM (MEASURED)
+
+- The fetch of the cut by its full sha, 9:47:10 to 9:47:12 PM, exit 0: two packs of 888,184 B and 888,213 B. A SLIP OF MINE, named to the prober at 9:48 PM and taken: this first fetch went in my own form and not the standing one (no filter word in the call, and a fetch head of 148 B was written in the worktree's git folder; it stays, nothing in a store is removed by hand).
+- The ids the sparse laying lacked, by reads alone: diff-tree --no-renames of 94079a64fceda9c7b2c8eb54a83a65d3ca8cea56 against the cut: 460 paths (305 A, 151 M, 4 D), 391 inside my sparse set, 388 blobs missing, 381 ids apart. Fetched by id in the standing form, 9:48:27 to 9:48:29 PM, exit 0, one pack of 5,996,789 B; 381 of 381 held after.
+- The laying: `git switch -c riders-gate3 70f9d3264fa46b34023b39523bdfcc3f21f10be6` in /tmp/t85/cut, 9:48:38 to 9:48:41 PM, exit 0, no object lacked. package.json and package-lock.json equal to my last head's.
+- The rides: `node bots/run.mjs --level LA1.1 --seeds 20 --out bots/out/LA1.1.md`, alone, niced, 9:48:56 to 10:23:50 PM: exit 0, 60 runs played of 60, 2,090.3 s of wall time (34.84 s a run); free disk 2,045 MB at each of the watcher's reads.
+
+### 2. The new table beside the stored one (MEASURED: `git diff --no-renames`, 2 lines in and 2 out of 288)
+
+- Line 3, the head: data d80155b58700ba2f52243ff717e38b78db807565d62f1bc4519e5ffa92f58628 for bfd6a73f2a82a5a624b765465db4d13acfcf172e4d946427bf8ec866d407f4d6; build 70f9d3264 for 5403845b1.
+- Line 13, the rules under the riders: main 02dfdff035c829feb1a1b9021385ca3a125d15e6 for e6621f0fdf6f2c4562263d43346b18fddb1ead77; the boss module's last commit 3182a8bf7 for ce20b778b.
+- Every other line, so every row of every table, is equal to the stored one to the character. The same in both, riders none / expected / all, with the table's own word of LR93:
+
+| Row (BALANCE.md line) | none | expected | all |
+| --- | --- | --- | --- |
+| Clear rate, first attempt (l.45) | 85%, met (85% or more) | 85%, at the edge (90% or more) | 100%, met (95% or more) |
+| Health lost a minute, median (l.51) | 4.8%, not met (25 to 40%) | 4.8%, at the edge (15 to 30%) | 0.4%, not met (5 to 30%) |
+| Worst single minute, median (l.52) | 19.1%, not met (60 to 90%) | 19.1%, not met (50 to 100%) | 2.2%, met (under 90%) |
+| Gold banked on a clear, median (no band) | 1172 (model 1166) | 1172 (model 1166) | 1433.5 (model 1417) |
+
+- THE WORD: IN, in this sense alone: no reading left or entered a band between the stored table and the new one. The rows that read not met are the stored ones, each listed in the table with its lever; none is tuned. The harm these rows count is that of a test rider who is blind to a wind-up with no mark.
+- NOT EXPLAINED, said so that no one reads more into it: the boss module moved between the two trees (twelve files under src/sim/boss by diff-tree, src/sim/boss/runner.ts and warlord.ts among them) and the data set's hash moved, yet no figure of 60 rides of LA1.1 moved. WHY is not measured; the moved data files by name are sound-triggers and views with their provenance and the MANIFEST.
+
+### 3. The commit, its tests, its road (MEASURED)
+
+- ONE commit over the tip of the cut, bots/out/LA1.1.md alone (diff-tree --name-status: one line M); tree 1d6c771cc4042b4fe2af0db874cc0018cb2beaaa equal to the index tree by write-tree --missing-ok; both idents Brandon's; trailer once and last. No second made file was forced by a test.
+- Each alone, `--fsModuleCache=false`, niced, 0 node beside, on the commit: tests/bots/table-data.test.ts exit 0, 2 of 2; tests/bots/check.test.ts exit 0, 6 of 6; tests/bots/elites.test.ts exit 0, 8 of 8; tests/bots/main-held.test.ts exit 0, 8 of 8. `node_modules/.bin/tsc --noEmit` exit 0, no line, 36 s, on the same tree before the commit.
+- Read whole and PASSED by floor reader 2 at 10:28:53 PM. Pushed 10:29 PM to the new name agent/riders-gate3 and read back; main 02dfdff035c829feb1a1b9021385ca3a125d15e6 and trial/t69c 70f9d3264fa46b34023b39523bdfcc3f21f10be6 unmoved. A CROSSING, named at once to the prober and the reader: the reader's HOLD of 10:29:29 PM (the push of a head on the road to main is the prober's to give) reached my seat after the push was made on his PASSED and S6 terms of 10:28:53 PM. The prober's word of 10:34:11 PM: the name stands, nothing is undone, the landing builder joins it; a push to a new name waits his line from now.
+- Also answered by reads on the tree of the cut, 10:25 PM (the lead's rb50): no riders table under tests/lands rides a rise in a level of Land 3 (13 tables of tests/lands/la3/rides, the 26 rows revivePrompt and revived all 0 | 0). Tables with a rise taken stand in la5 (5 files), la6 (2), la7 (7), la8 (3); whether a pool of Lingering Bile can lie in those levels was NOT read.
+
+NOT RUN: the whole npm test; any test file but the four named; tools/skips.mjs --check; tools/picks.mjs; a build; any browser or stills run; table-data on the bare cut; the O3381 rides; the keeper's PICK 1689. OWED AGAIN: this table after the ninth's renewal moves the data set (the lead's rb49, known and taken).
+
 ## RIDERS-CJ, Dec 12, 2026: O3021, THE SECOND MEASURE OF O2980 (WHAT A FIRST DEFEAT PAYS), LA1.1 on 53f5d2b580be95b35a7461b6b1b02f6f3f0699fa (data bfd6a73f), ridden 9:21:20 to 9:33:38 PM MT. A MEASURE, NO CURE
 
 The keeper's PICK 1622 (2) of 7:41 PM MT: "say what stands of it and what it waits on, then make it if nothing holds it". Nothing held it but a line for the ride; it is made. No number is turned, no mark is added, no row is closed by me, no lever is pulled or proposed. RIDES_WITH is empty; no stored ride, no table of bots/out/ and no MANIFEST moved; nothing of the ride is in the tree. The harm these rows count is that of a test rider who is blind to a wind-up with no mark.
