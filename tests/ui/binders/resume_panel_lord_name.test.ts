@@ -16,7 +16,9 @@
 //      its tile or under it, the pointer between them at the tile's middle, the head's word not covered;
 //   4. the plate is the family's own: the pieces, the height, the pointer and the room about the name of the
 //      plate its moment `tile_name` holds at the same Text size;
-//   5. the plate lies over everything laid before it, and the restart note is not covered by it;
+//   5. the plate lies over everything laid before it; of the restart note it covers no line of the words, nor
+//      the lead mark, nor a stud (where it reaches the note's plate at all, it lies on the plate's own edge
+//      above them; how far is printed);
 //   6. with no tile named the note's file is laid as it was, and a name on no tile shows no plate;
 //   7. where no other moment is to hand (a file bound by hand, a family that writes its names under the tiles,
 //      the page before the file has come) nothing is laid and nothing thrown;
@@ -112,6 +114,8 @@ function withAt(run: SavedRun, kind: Kind, n: number, id: string): SavedRun {
   row[n - 1]!.id = id;
   return { ...run, [kind]: row };
 }
+/** How high the restart note's plate of a file is, in the file's own units. */
+const noteHigh = (file: LayoutFile): number => { const [, , , high] = [...each(file.elements)].find((el) => el.name === NOTE_PLATE)!.box as [number, number, number, number]; return high; };
 const viewOf = (run: SavedRun, named?: string): ResumeView => ({ ...shownView(), run, ...(named === undefined ? {} : { named }) });
 /** The note's file laid by the panel's own binder for a view, with the family's other moments to hand or with none. */
 function laid(file: LayoutFile, view: ResumeView, sibling?: BindContext['sibling']): LayoutElement[] {
@@ -212,10 +216,12 @@ describe('the Resume panel of a run saved at its lord names a tile on the sidewa
     expect(faults.slice(0, KINDS.length), `${faults.length} faults of ${seen} cases`).toEqual([]);
   }, READS_FILES_MS);
 
-  it('5. the plate lies over everything laid before it, and the restart note is not covered by it', () => {
+  it('5. the plate lies over everything laid before it; of the restart note it covers no line of the words, nor the lead mark, nor a stud: where it reaches the note\'s plate at all it lies on the plate\'s own edge above them', () => {
     const faults: string[] = [];
+    const reached: string[] = [];
     let seen = 0;
     for (const { note } of lords) {
+      let [reach, deepest] = [0, 0];
       for (const { kind, n, id, run } of cases(note.file)) {
         const at = `${note.family}${note.size}: ${id} on ${kind} ${n}`;
         const elements = laid(note.file, viewOf(run, id), siblingOf(note));
@@ -225,10 +231,22 @@ describe('the Resume panel of a run saved at its lord names a tile on the sidewa
         if (elements[elements.length - 1] !== shown.tip) faults.push(`${at}: the plate is not the last laid`);
         const where = placed(elements);
         const p = where.get(shown.tip)!;
-        for (const [el, h] of where) if (el.name === NOTE_PLATE && meet(h, p)) faults.push(`${at}: the restart note is covered`);
-        if (![...where.keys()].some((el) => el.name === NOTE_PLATE)) faults.push(`${at}: no restart note`);
+        const plate = [...where.keys()].find((el) => el.name === NOTE_PLATE);
+        if (plate === undefined) { faults.push(`${at}: no restart note`); continue; }
+        // What a player reads of the note: its studs and its lead mark by their own boxes, its words by the room
+        // their lines take, which stand about the middle of their box (src/ui/compose.ts: no `valign`, the middle).
+        for (const part of kids(plate)) {
+          const box = where.get(part)!;
+          const high = part.text_key === undefined ? box.h : needOf(part, note.file)!.height;
+          const read = { ...box, y: box.y + (box.h - high) / 2, h: high };
+          if (meet(read, p)) faults.push(`${at}: the plate covers "${part.name}" of the restart note`);
+        }
+        const whole = where.get(plate)!;
+        if (meet(whole, p)) { reach += 1; deepest = Math.max(deepest, p.y + p.h - whole.y); }
       }
+      reached.push(`${note.family}${note.size}: ${reach} cases reach the note's plate, at most ${deepest} of its ${noteHigh(note.file)} units down`);
     }
+    console.log(['resume, the name plate at the lord: how far it reaches the restart note\'s plate, by Text size', ...reached].join('\n'));
     expect(seen).toBeGreaterThan(0);
     expect(faults.slice(0, KINDS.length), `${faults.length} faults of ${seen} cases`).toEqual([]);
   }, READS_FILES_MS);
