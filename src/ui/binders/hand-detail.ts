@@ -71,7 +71,7 @@ const CAPTION = { part: 'tooltip', style: 'small', lines: 2 } as const;
 const READ = 'read';
 
 /** The pieces of a bound card a sheet's lines are set by (src/ui/binders/level_up.ts, `cardParts`: the same names). */
-function patternsOf(card: LayoutElement): { name?: LayoutElement; rank?: LayoutElement; kind?: LayoutElement; stat?: LayoutElement; rule?: LayoutElement; pad: number } {
+function patternsOf(card: LayoutElement): { name?: LayoutElement; rank?: LayoutElement; kind?: LayoutElement; stat?: LayoutElement; rule?: LayoutElement; pad: number; face: boolean } {
   const all = kids(card);
   const shown = all.filter((el) => el.hidden !== true);
   const insets = all.filter((el) => el.box !== undefined && el.box[X]! > 0 && !el.name.startsWith('badge ')).map((el) => el.box![X]!);
@@ -83,6 +83,8 @@ function patternsOf(card: LayoutElement): { name?: LayoutElement; rank?: LayoutE
     rule: all.find((el) => / rule$/.test(el.name) && el.fill !== undefined && el.box !== undefined && el.box[W]! > el.box[H]!),
     // The card's own air: the least any piece of it stands in from its left edge.
     pad: insets.length === 0 ? 0 : Math.min(...insets),
+    // A face a script has laid, told by its piece ` kind word` (the name src/ui/hand-face.ts l.32 lays): it holds no piece of the rank's words or of an element, by rule 4 of 037.
+    face: all.some((el) => / kind word$/.test(el.name)),
   };
 }
 
@@ -295,7 +297,10 @@ type Patterns = ReturnType<typeof patternsOf>;
  * What a card says on demand, in groups, each line a copy of `text` or of the card's own piece of that kind:
  * what it is; every stat line; the stage card; the evolve line. `name` begins every line's name.
  * `whole` (the sheet, which hides its card): the card's name stands first, the stage card under a rule of the
- * card's own, and a line whose kind the card lays no piece for is not said (as the sheet stood before the strip).
+ * card's own, and a line whose kind the card lays no piece for is not said (as the sheet stood before the strip),
+ * BUT `New` or the rank and the element of a face a script has laid: that face holds no piece of either (rule 4
+ * of 037: on demand and nowhere else, and on demand is the sheet where a finger rests), so its sheet sets both
+ * as `text`, as the strip does. Written by the screens app builder on G2's yes by path of Dec 13, 2026, 9:10 AM MT.
  * Not `whole` (the strip, beside its card): the card's name is not said again, no rule is laid, and `New` or
  * the rank and the element are set as `text` where the card lays no piece of theirs (rule 4 of 037 has them on
  * demand, and the card's face of 037 holds neither).
@@ -306,8 +311,8 @@ function saysOf(p: Patterns, text: LayoutElement, name: string, c: HandCard, tol
   // The stage's id is the door's to tell (`MountTold.id`, "the id its card's text keys hold"): none is worked out here.
   const stage = told.mount === null || !hasWords(stageName(told.mount.id)) ? undefined : told.mount.id;
   const partner = partnerLine(c.kind, c.item);
-  const rank = p.rank ?? (whole ? undefined : text);
-  const kind = p.kind ?? (whole ? undefined : text);
+  const rank = p.rank ?? (whole && !p.face ? undefined : text);
+  const kind = p.kind ?? (whole && !p.face ? undefined : text);
   return [
     // What it is: its name as the card shows it, `New` or its rank, its element.
     [
