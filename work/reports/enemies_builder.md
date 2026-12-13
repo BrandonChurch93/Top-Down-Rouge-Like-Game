@@ -1,5 +1,129 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 13, 2026, 7:21 AM MT. The mover head handed (D en133, a0732811); the flanker's cure taken by ONE merge of my own (pr303 (4), 07ddd8d8); the guard of pb131 (3) committed over it, green (b3e3fddb)
+
+Labels as in the entry below. Every time is Mountain Time by `TZ=America/Boise date`, read in a step of its own.
+
+### SET RIGHT: an untrue line of the entry below, section (8)
+
+It says of agent/enemies-tenth and agent/enemies-huntsman-narrow "neither is at origin". UNTRUE for
+agent/enemies-tenth: K1 MEASURED at 6:37:31 AM that origin held fccf97ced30ee9714dbf4e017358824882c6da60 at
+that name (piece (A), D en123). MEASURED by me at 6:40 AM, no network: that id is held, it lies under
+a07328119a6b02ece401e4d4c3f3b81ee6a70dcb (merge-base --is-ancestor exit 0), 226 commits stand over it. Only
+agent/enemies-huntsman-narrow was a new name. Floor reader 9 took his own word of it back at 6:41:09 AM. No
+amend: this line stands after the untrue one.
+Also of that entry, by floor reader 9 (6:39:47 AM): its first quote of pr301 ends on words ("is so read from
+now") that he does not hold in that form: STATED, from my copy of the mail.
+
+### (1) The pushes and the hand-in
+
+- 6:41 AM, on K1's yes: agent/enemies-huntsman-narrow, a new name, at
+  20317674d8d2d595d98da8bb915bed9433022f08 (ls-remote of the exact name right before: empty; read back).
+- 6:41 AM, on K1's second yes after my read above: agent/enemies-tenth forward from fccf97ce... to
+  a07328119a6b02ece401e4d4c3f3b81ee6a70dcb (ls-remote right before: fccf97ce...; the trailer check over main
+  48c727d8190b75617725200e34f229c76987478a: 239 commits, 0 with an empty field; read back). K1 read both names
+  back at 6:42:33 AM. No force in either.
+- D en133, 6:42:14 AM: the hand-in of a0732811 to the lead, a MOVER for the round after the tenth; the three
+  picks named, l.170 first; the TEETH NOT SHOWN floor reader 9 named; the untrue line named as untrue.
+- The lead's pr303 (6:45 AM): (1) the ride at the view of 1 counts for pr292 (a) "as the measure of a probe and
+  named so"; FROM NOW a ride at another view than the data's goes by the row the ride carries
+  (RunStart.fieldZoomStart) in a scratch copy; a data file is turned by hand only on K1's line given for that.
+  (2) The hold of pr292 ends; that the fourth red comes from the course of the fight "stays a probes word held
+  by no test, in every paper". (3) The pick of l.170 stands as a WORKING PICK; the picks of l.164 and l.161
+  stand; the teeth at the view of 1 stay NOT SHOWN until a control there stands. (4) The flanker's cure: I take
+  the contract builder's line WHOLE by ONE merge of my own, nothing laid over main. (5) The guard: ONE commit of
+  tests alone OVER my merge, green there.
+- ct143 to ct145 (6:48 to 6:53 AM): the four commits of O158 under the contract line were read anew by floor
+  reader 9 (PASSED 6:52:20 AM, STATED to me); the hold on laying either head in a list ended with it.
+
+### (2) The controls of the guard's five green clauses (floor reader 9's TEETH NOT SHOWN of l.164, l.165, l.174, l.175, l.180)
+
+On the head a07328119a6b02ece401e4d4c3f3b81ee6a70dcb of /tmp/wtmain, WITHOUT the cure, under K1's standing
+leaves S3 and S4 (told after, 6:47:54 AM). mkc.py (md5 47f8099d...) wrote a copy of the guard (text aecb3c94...)
+as tests/sim/enemies/zz-ring-wall-control.test.ts with ONE hand turn; gc.sh (f2dca680...) rode the four one at a
+time, 6:45:41 to 6:46:06 AM, each RIDE EXIT 1 as looked for, then removed the copy by its whole path. In no
+commit. The standing red of l.182 (the Pack Flanker, no cure) rides along in A, B and C.
+- A, the last land dropped from LANDS: red at the guard's l.164, "expected 7 to be 8". 8 failed, 7 passed (15).
+- B, LA1's Pack Flanker left out of KINDS: red at the guard's l.165 ("LA1 holds a Pack Flanker") and at l.174
+  ("the Pack Flanker walked"). 9 failed, 8 passed (17).
+- C, every kind but the Pack Flanker given a watch of 0 ticks: red at l.175 in all 8 lands. 16 failed, 1 passed.
+- D, HALF turned to 1 (the helper's middle on the wall): red at l.180 in all 8 lands; beside it l.175 red in 4
+  lands (a Plunderer, and in LA1 the Carrion Crow-Swarm, set on the wall walked on neither half): a side red of
+  the control's own scene, read no further. 12 failed, 5 passed.
+Floor reader 9 (6:57:47 AM) made the four control texts anew by the same turns, the same four sums, and says
+THEY ARE ENOUGH for the five clauses of the text aecb3c94... NAMED by him: l.174 is shown red by a flanker out
+of the list, not by one that stood still; the controls hold for that text alone.
+One line of the guard's head was set right before (l.20, "every body of its roster that is no elite"): the text
+83902f97... became aecb3c94..., ridden once more without the cure, 6:42:52 to 6:43:01 AM: the same 8 red.
+
+### (3) The merge of pr303 (4): 07ddd8d8482c95fd5de7a10d2c8631362ce02522
+
+Every script read whole by K1 before its one run; the join's script and message read by floor reader 9 too.
+- f7.sh (52fc7a33...), 6:52:05 AM: ONE fetch of 4d9badb3f8c9d267e0bf66cc3a431ee3cecaaffa by its full sha, no
+  blob, no depth, no ref written, K1's watcher (not begun under 2,600 MB; ended under 2,400, at a fall of 200,
+  at a pack past 60,000,000 B, at 300 s): exit 0, 2 s, no fall. Reads after: ONE base,
+  53fd4b19014bbaf96c530dae5dda0c2abeedd91d (the contract's door; main is not under the cure); 12 commits, none
+  a merge; their side turned 13 paths over the base (3 added, 10 changed), mine 526; BOTH turned ONE,
+  src/sim/enemies/index.ts; 12 blobs lacking.
+- f8.sh (ca65455c...), 6:57:36 AM: ONE fetch of those 12 ids (exit 0, 2 s), then A DRY READ of the join by
+  git merge-tree --write-tree -X no-renames into scratch objects, the store read before and after and equal:
+  CLOSED BY GIT, 0 paths not closed, tree a1aff07f12f981104c7966b2690f754477fb0f1d; 13 paths against my head;
+  each of the other 12 his text whole; index.ts as joined 3311 lines, md5 c238c06d..., against mine 54 in and 2
+  out, which is his line's own turn of it over the base: the cure and nothing else.
+- j7.sh (2c3cd325...), 7:03:40 AM, on K1's GO and floor reader 9's line, 3358 MB free right before: git merge
+  --no-ff --no-commit -X no-renames; the staged list byte for byte the dry read's 13, the index's tree the dry
+  tree, index.ts by sum and blob; then the commit by -F. NEW HEAD 07ddd8d8482c95fd5de7a10d2c8631362ce02522,
+  parents a07328119a6b02ece401e4d4c3f3b81ee6a70dcb and 4d9badb3f8c9d267e0bf66cc3a431ee3cecaaffa, tree
+  a1aff07f..., the message b423a035... as written and as stored, the trailer once. No line by hand.
+  PASSED by floor reader 9 at 7:06:04 AM (the git facts STATED to him).
+- The 12 commits it brings are the contract builder's, each under a PASSED of floor reader 9 (STATED by him).
+  Files of other owners in it (src/sim/contract/README.md, modules.ts, types.ts; src/sim/weapons/resumed.ts;
+  tests/sim/boss/resumed.test.ts; two files of tests/sim/contract; tests/sim/enemies/elites/take-up-elite.test.ts;
+  tests/sim/integration/stub-beside-real.test.ts; work/INTEGRATION.md) came in by the merge alone, as pr303 (4)
+  rules; no line of them is written by me.
+
+### (4) MEASURED on 07ddd8d8, r7.sh (bfce8da0...), each alone, niced, --fsModuleCache=false, no git beside a ride
+
+- tsc NARROW (a sparse tree), 7:04:10 to 7:04:18 AM: exit 1, 197 lines, md5 728f04a0f4f4c09d1cd92f9938caf418,
+  the baseline's sum: no line more by the merge.
+- tests/sim/enemies/flanker-ring-wall.test.ts, 7:04:18 to 7:04:24 AM: 17 of 17 (log feadd81d...).
+- tests/sim/enemies/ring-wall-pursuers.test.ts (the guard, then untracked), 7:04:24 to 7:04:31 AM: 17 of 17
+  (log 20da8fda...); every kind walked in every land. GREEN WITH THE CURE; 8 red without it.
+- tests/sim/weapons/steel_pulse_loop.test.ts (pb129 (5)), 7:04:31 to 7:18:56 AM: 12 of 12, 863.18 s (log
+  a963f5fa...). The wall's own bed is green. NAMED: 37 s under the file's own limit of 900,000 ms on this seat.
+  NOT MEASURED: whether my head turned that clause red without the cure.
+- tests/lands/la7/huntsman-snap.test.ts at the settings' view, 7:18:56 to 7:20:21 AM: 24 of 24 (log
+  f51253b1...): BAND and PAST, 2 seeds taken, 2 meet, hurt 1, turned 1.
+NOT RUN on it: the whole list, the build, the view of 1, tests/sim/enemies/rally-under-strip-count.test.ts
+(the contract builder's STATED red at l.187 on his line and on his foot; the same blob stood in my head before).
+
+### (5) The guard's commit: b3e3fddbb81f270cb8eaba1b34ef17aa54546fac
+
+ONE commit of tests alone over 07ddd8d8 (S5, told after, 7:20:51 AM): tests/sim/enemies/ring-wall-pursuers.test.ts,
+184 lines in, blob 2e44ccbc6637fc0df3fd65a48ac896c32ccbdf01, the text aecb3c94... that floor reader 9 read and
+the controls rode; tree 1f54756cebff88f3dbecdb28f57d23a2e498fbec, equal to write-tree --missing-ok read before;
+the message 1c3f945e...; the trailer once. Nothing run on b3e3fddb itself: its tree is the merge's with the file
+the ride of 7:04:24 AM rode.
+MY FOUR PICKS in it, each marked in the file with its undo (working picks under pr247 by floor reader 9's read):
+the kinds are every body of the roster that is no elite, as helpers; no elite is ridden; both halves of the
+knight's line; the bed's floor is that every kind walks.
+WHAT A PLAYER SEES of this piece: in a boss's locked ring, with the knight pressed on the wall, the pack's
+flankers that circle to his side no longer stand outside the wall where he cannot come to them; they stop
+against it from inside. No other kind stood outside it in the guard's rides.
+
+### (6) NOT DONE
+
+- The push of agent/enemies-tenth at the guard's commit (and this record over it): K1's to give, after floor
+  reader 9's PASSED by full sha.
+- ONE control at the view of 1 for tests/lands/la7/huntsman-snap.test.ts, asked by floor reader 9 (6:57:47 AM,
+  pr247): the undo of the pick of l.170 (aimOf returns its first point), ridden at the view of 1 by the row the
+  ride carries in a scratch copy (pr303 (1)), red wanted at the floor's expect; its script to him first, the
+  ride on K1's line. It gates no head already passed. Until it stands the green at 1 is a ride, no proof of teeth.
+- TEETH NOT SHOWN, as before: l.805, l.806, BAND l.815 to l.838, PAST l.851 to l.854 of the Huntsman's file.
+- The whole list and the build on this head: NOT RUN (the rides of the round are the list's proof, ct145).
+- The O3149 join on my seat (the round after the tenth); O3536 and O3521 wait on others; the tier's head
+  66091cc9 stays out of main.
+
 ## Dec 13, 2026, 6:36 AM MT. The narrowing of BAND and PAST (pr290 (4), pr292): built, probed on main, passed, joined into the movers; green at both views
 
 Labels as in the entry below. Every time is Mountain Time by `TZ=America/Boise date`, read in a step of its own.
