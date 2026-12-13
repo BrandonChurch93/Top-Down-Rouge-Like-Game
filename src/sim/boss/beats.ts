@@ -67,6 +67,11 @@ export type BeatsOwn = {
   recovered: boolean;
   /** The name and the class of the mark last said, for the class of its card's 'recovery'. */
   last: { attack: string; class: DamageClass | 'none' } | null;
+  /**
+   * The id of the copy a land's rule laid for the fight's body, while it stands (index.ts, sayCopy): kept so
+   * that its end is said once. Absent where none stands, and for a body the data pairs no fading with.
+   */
+  copy?: number;
 };
 
 export function beatsBegin(): BeatsOwn {
@@ -176,6 +181,11 @@ export function sayKeyedBeat(ctx: Ctx, body: { id: number; body: DataId }, attac
   return true;
 }
 
+/** Whether the data pairs a moment with this body, or with every body: what `sayMoment` sends by. For a file that keeps a memory for a moment and would keep none for a body that never says it. */
+export function keyedMoment(body: DataId, moment: string): boolean {
+  return MOMENTS.has(body + SOUND_KEY_JOIN + moment) || MOMENTS.has(SOUND_KEY_ANY + SOUND_KEY_JOIN + moment);
+}
+
 /**
  * A moment of the boss that no attack's beat carries. Each word is a cue's id of the plan's sound list (or
  * the short name the data keys the moment by); it is sent where the data pairs it with this body, or with
@@ -183,7 +193,7 @@ export function sayKeyedBeat(ctx: Ctx, body: { id: number; body: DataId }, attac
  */
 export function sayMoment(ctx: Ctx, body: { id: number; body: DataId }, ...moments: readonly string[]): void {
   for (const moment of moments) {
-    if (!MOMENTS.has(body.body + SOUND_KEY_JOIN + moment) && !MOMENTS.has(SOUND_KEY_ANY + SOUND_KEY_JOIN + moment)) continue;
+    if (!keyedMoment(body.body, moment)) continue;
     ctx.emit({ type: 'bossBeat', id: body.id, body: body.body, moment });
   }
 }

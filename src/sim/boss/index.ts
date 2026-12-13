@@ -11,7 +11,7 @@ import { addEnemy, addHazard, clippedAt, enemyById, firstHit, hitGuarded, hitKin
 import { landMult, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { AnyShape, Barrier, BossFight, BossModule, Bounds, BoxShape, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardMark, HazardShape, LaidShape, LandRuleStart, PickupKind, Shape, Solid, SolidHit, SolidShape, State, Tick, ToldBlow, Vec } from '../contract/index';
-import { PIECE_OF, beatsBegin, kitCodeOf, kitNameOf, sayAct, sayChain, sayMarks, sayMoment, sayRuleTells } from './beats';
+import { PIECE_OF, beatsBegin, keyedMoment, kitCodeOf, kitNameOf, sayAct, sayChain, sayMarks, sayMoment, sayRuleTells } from './beats';
 import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
@@ -5067,6 +5067,38 @@ function playingOf(state: State, ctx: Ctx, fight: BossFight, body: Enemy): Playi
 }
 
 /**
+ * The threads of the Giant Gloam Hound's copy fade (LA7, B347: game-plan/sound/cues.tsv, "land rule Fae
+ * Glamour (a giant has no signature): the copy pops, is used or ends, and its threads fade";
+ * ENEMIES-behaviours.md l.598, "At pop, use, source death or exit, drop the outline"). Said in `sayCopy`.
+ */
+const COPY_FADES = 'B347';
+
+/**
+ * The end of the copy a land's rule laid for the fight's body, said once (`COPY_FADES`). The copy is the
+ * enemies' to lay and to end (src/sim/enemies/glamour.ts); the frame reads it as `stepBegan` does: a hazard
+ * of owner 'enemies' whose ownerId is the body's, a round one, not spent. The look keeps the id of the one
+ * that stands (BeatsOwn.copy) and says the moment at the first look that finds it spent or gone: on the tick
+ * the rule ended it, since the rule ends a copy in the enemies' step before the boss's or inside the boss's
+ * own asking, and at the giant's death in the look after the hit (the enemies spend a body's marks as it
+ * leaves the list).
+ * PICK (the cue's words "pops, is used or ends" against the enemies' own word of a pop, A062, sent "at no
+ * other end of a copy"): the moment is said at EVERY end, the pop among them, where both then sound: the
+ * giant's row names the pop first of its three. To undo: read `own['out']` of the spent copy and leave out
+ * 'pop' (a copy already off the list has no word left, so the look would have to keep it too).
+ * PICK (no line names a memory for it): the id is kept only for a body the data pairs the moment with
+ * (beats.ts, keyedMoment), so that no other fight's bag changes; it is gone from the bag once the copy has
+ * ended. To undo: the first line of the body.
+ */
+function sayCopy(state: State, ctx: Ctx, mem: BeatsOwn): void {
+  const who = mem.who;
+  if (who === null || !keyedMoment(who.body, COPY_FADES)) return;
+  const stands = state.hazards.find((h) => h.owner === 'enemies' && h.ownerId === who.id && h.phase !== 'spent' && h.shape.kind === 'circle');
+  if (mem.copy !== undefined && mem.copy !== stands?.id) sayMoment(ctx, who, COPY_FADES);
+  if (stands === undefined) delete mem.copy;
+  else mem.copy = stands.id;
+}
+
+/**
  * One look of the sender, round a step of the module: the marks, and after the frame's own step what the
  * body plays. `hit` is what an end found at this look is said as (beats.ts): true before a step, where
  * another module's step ended the mark; false after it.
@@ -5082,6 +5114,7 @@ function sayFight(state: State, ctx: Ctx, fight: BossFight, hit: boolean, acts: 
   // further fans of a Quake with a land's own gap set name their first in their own bag (PIECE_OF, layTell),
   // by which the look says them as one mark. The bag holds no list of them.
   sayMarks(state, ctx, mem, [], hit);
+  sayCopy(state, ctx, mem);
   if (acts && body && fight.stage === 'fight') sayAct(ctx, body, mem, playingOf(state, ctx, fight, body));
 }
 
