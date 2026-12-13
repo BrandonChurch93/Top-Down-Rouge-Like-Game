@@ -159,6 +159,13 @@ export interface DrawItem {
    * model.ts and in tests/scenes/level/move-way.test.ts (WORD).
    */
   moveAngle: number | undefined;
+  /**
+   * kind shape, a sector whose `arc` is pi or more (a whole round; row O3674, the lead's scene248 of Dec 13,
+   * 2026, 7:56 AM MT; src/contracts/world.ts, WorldItem.firstAngle): the angle the shape had on the first tick
+   * the scene listed it (model.ts, SeenShape.firstAngle), the same while the rules turn `angle`. `undefined`
+   * on every other shape and every other kind.
+   */
+  firstAngle: number | undefined;
   since: number | undefined;
   /** kind rider: the tick of his turn before `since` (src/contracts/world.ts, WorldItem.sinceBefore; kit/REQUESTS.md R22). */
   sinceBefore: number | undefined;
@@ -770,7 +777,7 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, moveAngle: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, sweepFacing: undefined, sweepAngle: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined, thinIn: undefined,
+    speed: undefined, moveAngle: undefined, firstAngle: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, sweepFacing: undefined, sweepAngle: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined, thinIn: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, diedIn: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     pose: undefined, poseSince: undefined, spin: undefined, joined: undefined, nth: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, board: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, by: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, entryForm: undefined, strikeBeat: undefined, heldSince: undefined, heldUntil: undefined, heldTicks: undefined, path: undefined, roots: undefined,

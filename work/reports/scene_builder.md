@@ -5,6 +5,45 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O3674: A WHOLE ROUND SAYS THE ANGLE OF ITS FIRST TICK, `firstAngle` (the keeper's row O3674 of 7:59 AM MT; the effects painter's ask of Dec 13, 2026, 7:54:10 AM MT; the lead's scene248 of 7:56 AM MT, YES as a working pick, his YES BY PATH for src/contracts/world.ts)
+
+- WHAT STOOD: the rules turn a whole round with the knight's facing on every step (src/sim/weapons/greatsword.ts l.79: the circle reads the facing anew), so the item's `angle` turns under a painter that sweeps once round from it. No word told where the round began.
+- THE CURE, three files (43 lines in, 3 out):
+  - src/contracts/world.ts (12 in, 0 out; 80d3a4858959ebd7703a0a94c147d0ef42aca540 to f6b61ff22f592cda040e2882fad4dfd1732872da): ONE optional field line `firstAngle` (l.175) under the line of moveAngle (l.163), with a comment of its own (l.164 to l.174). The words are the lead's of scene248, read clause for clause by floor reader 2 against the mail whole (his word of 8:51:03 AM MT).
+  - src/scenes/level/kinds.ts (8 in, 1 out; 8d30d0150341d82fca15a952df5aad7fcbe1a5ac to 63c6efaad2c502deedb4828b941867941b7e047d): DrawItem.firstAngle (l.168, its comment above) and the blank item (l.780).
+  - src/scenes/level/model.ts (23 in, 2 out; 38a9b01b2d9926d4b2677c664be43ce48a52b708 to 2eb8cc65f5c6e0afbca89bdc6dc69598c721021a): l.2324 the word is kept on the first tick the scene sees the shape; l.4003 an item begins with no word; l.5997 the listed shape says it (a scene that has not seen the shape says the angle as it stands: scene248, "a ride taken up again"); l.6049 the steps after it left the rules' list say it; l.7331 SeenShape.firstAngle; l.7526 roundAngle.
+- NO PICK: every line rests on a sentence of scene248 (floor reader 2: MEASURED by his read). Two readings said plainly: the word is of the SHAPE (its id), so a round of a strike says the angle of ITS first tick, not that of its tell (the rules lay tell and strike as two shapes); "pi or more" is the half angle, halfAngle >= Math.PI, as model.ts sweepSense, in-mark.ts l.138 and src/world/effects/reach.ts l.166 read it. TO UNDO THE WORD: the field line and its comment in world.ts, the field and the blank in kinds.ts, the six places of model.ts named above and the word in the entry's literal (l.2291).
+- NOT HELD BY A TEST: the comment in kinds.ts; the words of the contract beyond the eleven clauses T6 binds. ONE LINE MORE (floor reader 2's ask of 8:48:36 AM MT): the word is kept from the shape's first tick, so a shape whose half angle the rules turned across pi inside its life would keep what its first tick said (a round that shrinks still says the word; a sector that grows to a round says none); no test holds either. By a read at 0612c978 (STATED): three files of src/sim/weapons lay a sector (greatsword.ts l.92, shown as `tell<i>@<start>` and `cut<i>@<start>`; frost_horn.ts l.29; mutation.ts l.487, a flash named by its tick); none turns the half angle of a shape by its own code. UNKNOWN: whether a row can turn inside an attack (a level gained in the middle of one) so that one name is laid with another half angle on a later tick; the values of the data were not read.
+- THE NEW TEST tests/scenes/level/first-angle.test.ts (184 l, six tests, 15 lines with an expect: l.84, 91, 92, 102, 105, 118, 119, 134, 135, 149, 153, 157, 163, 168, 182; 75055835e97de9ce14a0fe0bfc708bbbd3c82a6f).
+- THE RIDES, 24, named to floor reader 2 before the first (his GO with K1's yes of 8:50:56, at 8:51:03 AM MT), each once, alone, niced, the free disk read before each, ALL AS LOOKED FOR (K1's sparse step for the new test's path: tree2-more21.sh, 8:47:42 to 8:47:50 AM MT, 7352 paths, ids lacking 0):
+  - 1 RED; 8:51:44 AM; 10 s; exit 1 low 1991; T1 l.84, T2 l.102, T3 l.119, T4 l.135, T5 l.149, T6 l.163 | AS LOOKED FOR
+  - 2 world-move-angle BEFORE; 8:51:59 AM; 6 s; exit 0 low 2005; 3 passed (3) | AS LOOKED FOR
+  - 3 GREEN; 8:52:25 AM; 9 s; exit 0 low 1991; T1 green, T2 green, T3 green, T4 green, T5 green, T6 green | AS LOOKED FOR
+  - 4 TYPES; ended 8:52:45 AM df 2007; exit 1 seconds 12 faults 1: in the control 1, elsewhere 0 | AS LOOKED FOR
+  - 5 CONTROL A; 8:53:03 AM; 10 s; exit 1 low 1986; T1 l.91, T2 l.105, T3 l.119, T4 green, T5 l.157, T6 green | AS LOOKED FOR
+  - 6 CONTROL B; 8:53:19 AM; 9 s; exit 1 low 1991; T1 l.92, T2 green, T3 green, T4 green, T5 green, T6 green | AS LOOKED FOR
+  - 7 CONTROL C; 8:53:32 AM; 8 s; exit 1 low 1991; T1 green, T2 green, T3 l.119, T4 green, T5 green, T6 green | AS LOOKED FOR
+  - 8 CONTROL D; 8:53:47 AM; 8 s; exit 1 low 1989; T1 green, T2 green, T3 green, T4 l.135, T5 green, T6 green | AS LOOKED FOR
+  - 9 CONTROL E; 8:54:00 AM; 8 s; exit 1 low 1992; T1 l.84, T2 green, T3 green, T4 green, T5 green, T6 green | AS LOOKED FOR
+  - 10 CONTROL F; 8:54:14 AM; 9 s; exit 1 low 1992; T1 green, T2 green, T3 green, T4 l.135, T5 green, T6 green | AS LOOKED FOR
+  - 11 CONTROL G; 8:54:28 AM; 8 s; exit 1 low 1992; T1 green, T2 green, T3 green, T4 l.134, T5 green, T6 green | AS LOOKED FOR
+  - 12 CONTROL H; 8:54:41 AM; 8 s; exit 1 low 1991; T1 green, T2 green, T3 l.118, T4 green, T5 green, T6 green | AS LOOKED FOR
+  - 13 CONTROL K; 8:54:55 AM; 8 s; exit 1 low 1990; T1 green, T2 green, T3 green, T4 green, T5 l.149, T6 green | AS LOOKED FOR
+  - 14 CONTROL L; 8:55:08 AM; 8 s; exit 1 low 1990; T1 green, T2 green, T3 green, T4 green, T5 l.153, T6 green | AS LOOKED FOR
+  - 15 CONTROL I; 8:55:21 AM; 8 s; exit 1 low 1990; T1 green, T2 green, T3 green, T4 green, T5 green, T6 l.168 | AS LOOKED FOR
+  - 16 CONTROL J; 8:55:35 AM; 8 s; exit 1 low 1991; T1 green, T2 green, T3 green, T4 green, T5 green, T6 l.182 | AS LOOKED FOR
+  - 17 NEIGHBOUR sweep-sense-kept; 8:55:53 AM; 8 s; exit 0 low 1990; 5 passed (5) | AS LOOKED FOR
+  - 18 NEIGHBOUR weapon-shapes; 8:56:08 AM; 8 s; exit 0 low 1992; 7 passed (7) | AS LOOKED FOR
+  - 19 NEIGHBOUR under-knight-shapes; 8:56:23 AM; 8 s; exit 0 low 1992; 3 passed (3) | AS LOOKED FOR
+  - 20 NEIGHBOUR light-layers; 8:56:39 AM; 10 s; exit 0 low 1985; 10 passed (10) | AS LOOKED FOR
+  - 21 NEIGHBOUR wing-sweep; 8:56:54 AM; 8 s; exit 0 low 1990; 10 passed (10) | AS LOOKED FOR
+  - 22 NEIGHBOUR wing-sweep-laid; 8:57:09 AM; 8 s; exit 0 low 1990; 7 passed (7) | AS LOOKED FOR
+  - 23 NEIGHBOUR world-sweep-at; 8:57:20 AM; 4 s; exit 0 low 2005; 4 passed (4) | AS LOOKED FOR
+  - 24 NEIGHBOUR world-move-angle AFTER; 8:57:34 AM; 6 s; exit 0 low 2002; 3 passed (3) | AS LOOKED FOR
+  - With the RED ride each of the test's 15 lines with an expect is the first red of at least one ride (l.84 RED, E; l.91 A; l.92 B; l.102 RED; l.105 A; l.118 H; l.119 RED, A, C; l.134 G; l.135 RED, D, F; l.149 RED, K; l.153 L; l.157 A; l.163 RED; l.168 I; l.182 J).
+- NOT RUN: the whole test list, the pipeline, the type check of the project (K1's, on a whole tree, as for every head that moves the contract), any still, sweep-under, tests/world, tests/ui. MANIFEST: NOT MOVED, STATED (no rule, no data touched). The stored rides and pictures: UNKNOWN whether one moves; a stored list that holds a whole round of a weapon gains one word on that item, no other item turns.
+- WHAT A PLAYER SEES: nothing yet by this head alone; it gives the painter of the Greatsword's whole round the angle the round began at, so that its one sweep round can start where the cut started and not leap when he turns. The painter's own piece that reads the word is the effects painter's row after this head.
+
 ## O3669: THE SENSE OF A SECTOR'S SWEEP IS SAID ONCE FOR THE CUT'S LIFE (the keeper's row O3669; the effects painter's find of Dec 13, 2026, 7:45:58 AM MT; the lead's scene245 (5) of 7:47 AM MT and scene248 of 7:56 AM MT; over 8f2f55f39e2f63423a2686f8557620da35a836c6)
 
 - WHAT STOOD: the scene said the sense of a sector's sweep (the item's `facing`) anew from the knight's aim of each tick (model.ts l.2315). The rules keep a side cut's facing from the first step of its wind-up (src/sim/weapons/greatsword.ts, `faced`), so the cut's middle stands while his aim turns: once he had turned past it, the sense was its mirror inside the cut.
@@ -11064,3 +11103,34 @@ on eliteWithdrawn; the ring's would-be spot through the warning (J, same field, 
 - Dec 13, 8:23 AM MT, O3669: next act: WRITING /tmp/gsense/msg-red.mid and msg-cure.mid (the measures, from RIDES.txt), then the two messages put together by cat.
 - Dec 13, 8:24 AM MT, O3669: next act: WRITING /tmp/gsense/entry.md (entry.head, the 15 rows from RIDES.txt, what a player sees) by a command; then LAYING it into work/reports/scene_builder.md before the head of O2121.
 - Dec 13, 8:24 AM MT, O3669: the entry is laid above (l.8). next acts: /tmp/gsense/STAGED.txt in scratch, the texts to floor reader 2, then the two commits by /tmp/o2146/commit.sh and the CLOSE; no line more is laid in this record before the CURE commit (the foot lines after it ride with the next head).
+- Dec 13, 8:29 AM MT, O3669: the two commits are made (RED 866e53c7e3ca8dc8c9bd1a2f55a453f476a3d1c4, CURE 0612c97899551d12103958e9aa88afe933cd957e); the close is with floor reader 2. next act: WRITING /tmp/gsense/PIECE.md (the finished piece for the lead), in one short piece.
+- Dec 13, 8:33 AM MT, O3669: PUSHED 8:32:58 AM (agent/scene-dust-cloud-keep 8f2f55f3 to 0612c978); the piece is with the lead. The row is done on this seat; scratch /tmp/gsense stays.
+- Dec 13, 8:36 AM MT, O3674: begun (scene248, keeper 7:59 AM). Act: write the test tests/scenes/level/first-angle.test.ts in scratch /tmp/fangle, piece 1 (head, bed, helpers).
+- Dec 13, 8:36 AM MT, O3674: act: test piece 2 (bed, round, lay, step, read) into /tmp/fangle/t2.txt.
+- Dec 13, 8:36 AM MT, O3674: act: test piece 3 (T1, T2, T3) into /tmp/fangle/t3.txt.
+- Dec 13, 8:37 AM MT, O3674: act: test piece 4 (T4, T5) into /tmp/fangle/t4.txt.
+- Dec 13, 8:37 AM MT, O3674: act: test piece 5 (T6, the contract's line and words) into /tmp/fangle/t5.txt.
+- Dec 13, 8:37 AM MT, O3674: act: the cure's texts in scratch, piece w (world.ts comment and field line) into /tmp/fangle/cure-w.txt.
+- Dec 13, 8:38 AM MT, O3674: act: the cure's texts in scratch, model pieces /tmp/fangle/cure-m1..m4.txt (no file of the tree touched).
+- Dec 13, 8:38 AM MT, O3674: act: the laying script /tmp/fangle/cure.py (scratch; ridden on a dry copy first).
+- Dec 13, 8:38 AM MT, O3674: act: scratch lines173.txt (172 and ONE line more, the new test) and the count of paths in them, a read.
+- Dec 13, 8:39 AM MT, O3674: act: scratch tree2-more21.sh, the text of tree2-more20.sh turned (not ridden; K1's to give).
+- Dec 13, 8:39 AM MT, O3674: act: scratch tsconfig17.json and types17.sh, the texts of 16 turned (not ridden; the deputy's to read).
+- Dec 13, 8:41 AM MT, O3674: act: test piece 4 written anew (T4 one line that names which items say the word, T5 three lines), each clause with a control in view.
+- Dec 13, 8:41 AM MT, O3674: act: test piece 5 written anew (T6 three lines) and the test put together.
+- Dec 13, 8:41 AM MT, O3674: act: scratch turn.py piece 1 (head and the texts to take) for the twelve controls.
+- Dec 13, 8:42 AM MT, O3674: act: scratch turn.py piece 2 (the twelve controls) and its tail from the old text; the check on the dry copy.
+- Dec 13, 8:42 AM MT, O3674: act: scratch got.py and ctl.sh (texts of /tmp/gsense turned), the kept copies in keep/, ids.txt.
+- Dec 13, 8:44 AM MT, O3674: act: scratch cure.diff, scripts.diff and ORDER.md piece 1 (the texts) for the deputy.
+- Dec 13, 8:44 AM MT, O3674: act: ORDER.md piece 2 (the rides, 24) and piece 3 (risks).
+- Dec 13, 8:47 AM MT, O3674: act: K1's YES 8:47:37 AM; the sparse step tree2-more21.sh ridden ONCE (173 lines, 7352 looked for).
+- Dec 13, 8:49 AM MT, O3674: act: scratch scene248-held.txt (the lead's words as my notes hold them, for the deputy) and NOT-HELD-more.txt.
+- Dec 13, 8:51 AM MT, O3674: act: GO 8:51:03 AM (K1's YES 8:50:56 through floor reader 2). The new test laid by cp (the tree's first new file of the row); ride 1 of 24, RED.
+- Dec 13, 8:52 AM MT, O3674: act: rides 1 (RED, 6 failed as looked for) and 2 (world-move-angle before, 3 of 3) done. The cure laid by cp of the three cured copies of /tmp/fangle/keep (model.ts, kinds.ts, world.ts), each proven at its id.
+- Dec 13, 8:52 AM MT, O3674: rides 3 (GREEN 6 of 6) and 4 (narrow types: 1 fault in the control, elsewhere 0) as looked for. Act: twelve controls by ctl.sh, each lays ONE turn and lays the four files back by cp.
+- Dec 13, 8:58 AM MT, O3674: 24 rides done 8:51:44 to 8:57:34 AM, all as looked for (RIDES.txt). Act: the record's entry written in scratch /tmp/fangle/entry.md, piece 1 (head, cure, not held).
+- Dec 13, 8:58 AM MT, O3674: act: entry.md piece 2 (the rides' rows by a command from RIDES.txt, not run, what a player sees).
+- Dec 13, 8:58 AM MT, O3674: act: the entry laid in the record above the entry of O3669 (one insert by a command).
+- Dec 13, 8:58 AM MT, O3674: act: scratch msg-red.txt (the RED commit's message).
+- Dec 13, 8:59 AM MT, O3674: act: scratch msg-cure.txt (the CURE commit's message).
+- Dec 13, 8:59 AM MT, O3674: act: the two commits by /tmp/o2146/commit.sh on floor reader 2's CLEARED (RED: the test alone; CURE: world.ts, kinds.ts, model.ts and this record as it lies at this line). No foot line more before the CURE commit is made.

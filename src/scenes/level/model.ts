@@ -2288,7 +2288,7 @@ export class SceneModel {
       const again = seen !== undefined && seen.tick === now;
       const first = seen === undefined;
       if (!seen) {
-        seen = { tick: now, dx: 0, dy: 0, sense: 1, item: blankItem(), until: sh.until, show: false, runs: false, base: 0, left: -1, nth: NO_STAMP, before: NO_STAMP, after: NO_STAMP };
+        seen = { tick: now, dx: 0, dy: 0, sense: 1, firstAngle: undefined, item: blankItem(), until: sh.until, show: false, runs: false, base: 0, left: -1, nth: NO_STAMP, before: NO_STAMP, after: NO_STAMP };
         this.shapesSeen.set(sh.id, seen);
       }
       const it = seen.item;
@@ -2317,6 +2317,11 @@ export class SceneModel {
       // (src/sim/weapons/greatsword.ts, `faced`), so its middle stands while his aim turns; read anew on each
       // tick the sense turned to its mirror inside the cut. To undo: say it on every tick, as before.
       if (first) seen.sense = senseFirstSeen(sh, this.shapesSeen, now, aimAngle(state));
+      // A WHOLE ROUND KEEPS THE ANGLE OF ITS FIRST TICK (row O3674; the lead's scene248 of Dec 13, 2026,
+      // 7:56 AM MT; src/contracts/world.ts, WorldItem.firstAngle): the rules turn a whole round with his
+      // facing on every step (src/sim/weapons/greatsword.ts), so a painter that sweeps once round from `angle`
+      // would begin anew at each turn. `angle` stays the rules' own. To undo: this line and the word's lines.
+      if (first) seen.firstAngle = roundAngle(sh);
       if (follows) {
         seen.dx = it.x - px;
         seen.dy = it.y - py;
@@ -3995,7 +4000,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.moveAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
+    it.speed = undefined; it.moveAngle = undefined; it.firstAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
     it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.heldTicks = undefined; it.path = undefined; it.roots = undefined; it.by = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined; it.joined = undefined; it.nth = undefined;
@@ -5986,6 +5991,10 @@ export class SceneModel {
       } else {
         it.facing = sweepSense(sh, aimAngle(state));
       }
+      // A whole round says the angle of the first tick the scene listed it (row O3674; scene248): kept from
+      // that tick (tick, SeenShape.firstAngle); a scene that has not seen the shape says the angle as it
+      // stands, the angle of the tick it first lists it on (scene248: "a ride taken up again").
+      it.firstAngle = seen !== undefined ? seen.firstAngle : roundAngle(sh);
       // A box of a wing sweep says his facing and his way of the sweep's tick (row O2121; fx174 (1)(b),
       // scene242), under every word of Flashing; no other shape says them.
       // PICK 1 (O2121): fx174 (1)(b) and scene242 are silent on a box of the look that the rules list with
@@ -6037,6 +6046,7 @@ export class SceneModel {
       it.stateSince = from.stateSince === undefined ? undefined : from.stateSince - off;
       it.until = from.until === undefined ? undefined : from.until - off;
       it.facing = seen.sense;
+      it.firstAngle = seen.firstAngle;
       // A box of a wing sweep says his facing and his way of the sweep's tick (row O2121; fx174 (1)(b),
       // scene242), under every word of Flashing; no other shape says them.
       // PICK 2 (O2121): fx174 (1)(b) names "the one-tick box of reduced and off" and is silent on the short
@@ -7317,6 +7327,8 @@ interface WingBox { id: number; slot: number; form: string; x: number; y: number
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
   tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem;
+  /** A whole round's angle on the first tick the scene saw it (roundAngle; row O3674), `undefined` on every other shape. */
+  firstAngle: number | undefined;
   /**
    * The rules' `until` of it at `tick`; whether it is a short show of the rules (SceneModel.isShortShow); and
    * whether it RUNS OUT on the scene's own clock where the world stands (kinds.ts, SHOW_RUNS_OUT_WHEN).
@@ -7504,6 +7516,15 @@ function senseFirstSeen(sh: WeaponShape, seenAll: ReadonlyMap<number, SeenShape>
     }
   }
   return sweepSense(sh, face);
+}
+
+/**
+ * The angle a whole round says as its first (DrawItem.firstAngle; row O3674, the lead's scene248 of Dec 13,
+ * 2026, 7:56 AM MT): the middle of a sector whose half angle is pi or more, as the rules say it on this
+ * tick (the item's `angle`, shapeInto); `undefined` for every other shape.
+ */
+function roundAngle(sh: WeaponShape): number | undefined {
+  return sh.shape.kind === 'sector' && sh.shape.halfAngle >= Math.PI ? sh.shape.dir : undefined;
 }
 
 /** Under this sine a sector's middle is on the facing or straight behind it: a rounding of an angle, not a side. */

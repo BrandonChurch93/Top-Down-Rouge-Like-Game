@@ -161,6 +161,18 @@ export interface WorldItem {
    * it is nought. A painter that does not read it lays the body as before the word.
    */
   readonly moveAngle?: number | undefined;
+  /**
+   * kind shape (the effects' painter's ask of Dec 13, 2026, 7:54:10 AM MT; the keeper's row O3674; the lead's
+   * ruling scene248 of Dec 13, 2026, 7:56 AM MT, YES as a working pick): on a weapon's shape that is a sector
+   * whose `arc` is pi or more, the angle that shape had on the first tick the scene listed it, in radians as
+   * `angle` is, the same on every picture of its life and of the steps it is listed on after it left the
+   * rules' list. Written by the scene; a reader reads it and never writes it. `angle` stays the rules' own on
+   * every tick. Absent on every other shape and every other kind. A round begun straight to the right is
+   * told as 0, so a reader asks whether the word is there, never whether it is nought. A painter that does
+   * not read it lays the shape as before the word. Where the scene first lists a shape in the middle of its
+   * life (a ride taken up again), the word is the angle of that tick. To undo: the field line and its comment.
+   */
+  readonly firstAngle?: number | undefined;
   readonly arc: number;
   /**
    * 1: it looks to the right; -1: to the left. On a ring of the look `shuffleDust` (see `look`): the sign of
