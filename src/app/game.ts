@@ -79,7 +79,7 @@ import { Focus, listens, oneEach, pageList, pageStep, pagedTo, shownFirst, stick
 import { WHEEL_REST_S, alongOf, barDragged, carriedFrom, barPressed, caughtOn, dragged, openedAt, pagedAt, placesFor, pressedAt, secondFinger, sliderOf, slides, travelOf, wheelReader, wheeled } from './inputs/lists';
 import { reasonPress, tipOverPage } from './paused-reason';
 import type { Intent } from './inputs/intents';
-import { placesAs } from './places-under';
+import { placesAs, pressedPlaces } from './places-under';
 import type { PlacesUnder } from './places-under';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
@@ -1281,8 +1281,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // land into view" (src/ui/layouts/world_map/realm_save_a_upright_phone.json, `proposals`).
       const sameScreen = scrollOf.slice(0, scrollOf.indexOf('/')) === screen.id;
       const places = sameScreen && composed !== null ? composed.scrolls.filter((sc) => sc.place === true && sc.lead === undefined && scrollAt[sc.name] !== undefined).map((sc) => [sc.name, scrollAt[sc.name]!] as const) : [];
+      // A PRESS THAT MAKES THE MOMENT: the list the pressed control stood in begins where it stood, so that the
+      // asking after a press (`pressedAt`, below) takes the shortest move from there and none where the control
+      // stands whole (game-plan/rulings/LR511.md l.173, (ad); src/app/places-under.ts `pressedPlaces`; row O3186:
+      // the Bestiary's grid jumped under the pointer as a tile was pressed). A moment of the same screen alone.
+      const held = sameScreen && composed !== null && pressed !== null && pressed.on === screen.id ? pressedPlaces(composed.controls.find((c) => c.id === pressed!.id), scrollAt) : {};
       // The Buy prompt's CANCEL, or its BUY, back to the moment it was opened over: the lists where they stood (src/app/places-under.ts; row O3038).
-      const kept = placesAs(stands, scrollOf, scrollAt, Object.fromEntries(places), placesUnder, (id) => (BUY_SCREENS as readonly string[]).includes(id));
+      const kept = placesAs(stands, scrollOf, scrollAt, { ...held, ...Object.fromEntries(places) }, placesUnder, (id) => (BUY_SCREENS as readonly string[]).includes(id));
       scrollOf = stands;
       scrollAt = kept.at;
       placesUnder = kept.under;
