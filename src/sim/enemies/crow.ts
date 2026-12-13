@@ -93,7 +93,7 @@ function flyingOf(state: State, sweep: number): Enemy[] {
 /**
  * The lock (l.117, "straight from entry edge to the opposite camera boundary sampled at lock"): the lane runs
  * along the flock's heading through the middle of its head row, from where that line enters the view to
- * where it leaves it. The mark is laid for the stampede's warning (l.116) and the band is live from its end
+ * where it leaves it. The mark is laid for the stampede's warning (l.115) and the band is live from its end
  * for the crossing's time, "the locked distance divided by that speed".
  * The lane is its card's rectangle and the band the rectangle across it, as deep as the band (the manager's
  * BUILD-36 of Dec 3, 2026: "nothing of a lane hurts beyond its card's rectangle"; GAME-PLAN-settings.md

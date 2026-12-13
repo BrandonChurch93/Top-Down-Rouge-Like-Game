@@ -4,7 +4,7 @@
 //   progress for resuming combat."; l.125, H4: "For waves, place the saved enemy counts at legal screen-edge
 //   positions, in stable order".
 //   game-plan/ENEMIES-behaviours.md l.114: "One sweep per wave block (`crow_sweep_limit_per_block`); one event
-//   in play. The group forms outside one screen edge, not in the middle of a crowd"; l.116, the lane is marked
+//   in play. The group forms outside one screen edge, not in the middle of a crowd"; l.115, the lane is marked
 //   for the stampede's warning; l.118: "Recovery: 0.40 s after crossing, harmless and outside the screen."
 // THE ROW O158, clause 2: "a warned event of the director begins its warning again whole".
 // WHAT STOOD: O158 took a sweep for its flock's own and let every crow of it rest and leave at a take-up,
@@ -22,7 +22,11 @@
 //   4. a flock that was launched at the save flies no second sweep, as O158 has it: its bodies are put on
 //      spawn places with the others, nothing is said, no band is laid, they rest and leave (green before the
 //      cure and after: the guard of what O158 keeps);
-//   5. the same save taken up twice gives the same state, and the two rides stay one ride.
+//   5. the same save taken up twice gives the same state, and the two rides stay one ride;
+//   6. the word the enemies lay in the bag of a kept crow and the word the director's door reads are one
+//      word, by their two names (the director does not import the enemies' folder, so the word stands twice;
+//      1 to 3 fail if the two part, this clause says why). Clauses 0 and 5 are green before the cure and
+//      after, as 4 is: 0 a witness, 5 the guard of the door's one answer.
 // NOT HELD HERE: the enemies' half on their own bed (tests/sim/enemies/resumed.test.ts, 9 and 12 to 14); a
 // flock between walls; a flock whose rider moved between the save's warning and the take-up (the bed's rider
 // stands). Not a test of the view: the bed is laid at a view of 1 by name. No number of the game is typed.
@@ -31,7 +35,8 @@ import { levels } from '../../../src/data/index';
 import { ZOOM_NONE, levelId, stubModules } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard, LevelId, Modules, SimEvent, State } from '../../../src/sim/contract/index';
 import { director } from '../../../src/sim/director/index';
-import { SWEEP_ROLE, sweepBody } from '../../../src/sim/director/sweep';
+import { SWEEP_KEPT, SWEEP_ROLE, sweepBody } from '../../../src/sim/director/sweep';
+import { KEPT_FLOCK } from '../../../src/sim/enemies/crow';
 import { enemies } from '../../../src/sim/enemies/index';
 import { resumeRide } from '../../../src/sim/loop/index';
 import type { Sim } from '../../../src/sim/loop/index';
@@ -203,5 +208,9 @@ describe('O3475, the director\'s half: a crow flock not launched at the save is 
       second.step();
     }
     expect(first.hash()).toBe(second.hash());
+  });
+
+  it('6. the word the enemies lay in the bag of a kept crow and the word the director\'s door reads are one word', () => {
+    expect(SWEEP_KEPT).toBe(KEPT_FLOCK);
   });
 });
