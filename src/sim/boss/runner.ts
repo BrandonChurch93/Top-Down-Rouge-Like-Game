@@ -271,8 +271,6 @@ const POUCHES = 'B559';
 const PURSE = 'B660';
 /** The Gold-Thief passes the gate (LA4). */
 const THROUGH = 'B201';
-/** The Treasury Chariot's wheel drops onto its rail on its entry (LA8), both forms'. */
-const RAIL_CLANK = 'B403';
 /** The seconds of the bar's end in which it ticks ("last five seconds"): the number the data names in the cue's row (views.cueNumbers). */
 const LAST_SECONDS = /* @__PURE__ */ (() => momentCount(LAST, 'lastSeconds'))();
 
@@ -1575,16 +1573,11 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     },
 
     /**
-     * A tick of the entry (role.ts, `entry`; ENEMIES-bosses.md l.227): the moments the plan names by an entry
-     * key. The Treasury Chariot's rail clank ("Entry key 4", game-plan/sound/cues.tsv, rail_clank; the map of
-     * the shared entry sound, coverage.tsv: "Treasury Chariot (LA8) with rail_clank at entry key 4"; the
-     * keeper's row O3345, the lead's ruling of Dec 12, 2026, 8:20 AM MT, "ONCE, ON ITS KEY"): once, on the
-     * first tick of its key, for the body the data keys the cue to and for no other (beats.ts, sayMoment).
-     * The land's signature is asked after, and says the moments its own card's sounds name by a key
-     * (beat.ts, BeatSeams.entry).
+     * A tick of the entry (role.ts, `entry`; ENEMIES-bosses.md l.227): the kit itself says nothing on an entry
+     * key; the land's signature is asked, and says the moments its card's sounds name by one (beat.ts,
+     * BeatSeams.entry).
      */
     entry(state, ctx, fight, body) {
-      if (entryKeyBegins(ctx, RAIL_CLANK, state.clock.tick, runnerOwn(fight).from)) sayMoment(ctx, body, RAIL_CLANK);
       seamsFor(state)?.entry?.(state, ctx, fight, body);
     },
 
