@@ -161,8 +161,15 @@ export function layHand(family, moment, scale) {
   // `band_pt`, else the floor's inset, at the corner's scale); the ink as the browser lays it, the face's own rise
   // and fall in the middle of the line's height and the deepest tail under the baseline (face-ink.json), which
   // leaves `air` of the line's box under the tail. The foot is never less than a step.
+  // PICK (the lead's sa150 (1) says what a card says stays over the foot band and is silent on where the saying
+  // ends; kit/addenda/038-level-up-keeps-one-margin.md l.63 measures the upper gap to the ink, not to the text's
+  // box, and the foot is read the same): the foot is measured to the INK of the last line. Read by the deputy,
+  // no line against (floor reader 5, Dec 13, 2026, 1:24 AM MT). Undo: take `- air` out of `footOf`, the foot
+  // is then measured to the text's box and every card is `air` higher; lay anew (node src/ui/lay-hand.mjs).
   const air = (p.line_height - ((p.line_height - ink.rise - ink.fall) / 2 + ink.rise) - TAIL) * f.line_pt * scale;
-  // One grain more: the card's height and the line's place are each laid to the grain, and the ink may not cross.
+  // PICK (sa150 and the plan are silent on it): one grain more than the band, since the card's height and the
+  // line's place are each laid to the grain and the ink may not cross. Read by the deputy, no line against.
+  // Undo: take `+ GRAIN` out of `footOf` and lay anew (node src/ui/lay-hand.mjs).
   const footOf = (el) => Math.max(p.step_min_pt, bandOf(el) - air + GRAIN);
   const foot = Math.max(...cards.map(({ el }) => footOf(el)));
   const needOf = () => Math.max(...cards.map(({ says }) => rise + stack(says).reduce((a, b) => a + b, 0) + stack(says).length * p.step_min_pt + foot));
