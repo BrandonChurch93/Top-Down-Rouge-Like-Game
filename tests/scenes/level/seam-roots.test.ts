@@ -165,6 +165,9 @@ describe('the roots under the horse at the seam: the scene keeps the knight\'s p
         const roots = kept(got.seam!);
         expect(roots?.length, `${what}, crossed, move ${k}: one root`).toBe(1);
         expectGrowing(roots![0]!, crossedAt, got.rider, `${what}, crossed, move ${k}, alpha ${alpha}`);
+        // On this straight ride no place lies behind the one before it: a place kept at this very tick is
+        // not listed before the horse is drawn on it (the first place, the crossing's, stands from its tick).
+        if (k > 0) for (let i = 1; i < roots![0]!.length; i++) expect(roots![0]![i]!.x, `${what}, crossed, move ${k}, alpha ${alpha}: place ${i} is not behind place ${i - 1}`).toBeGreaterThanOrEqual(roots![0]![i - 1]!.x - NEAR);
         most = Math.max(most, roots![0]!.length);
         // No other item of the picture carries the word.
         for (const o of got.others) expect(rootsOf(o), `${what}: ${o.kind} ${o.look} carries no root`).toBeUndefined();
