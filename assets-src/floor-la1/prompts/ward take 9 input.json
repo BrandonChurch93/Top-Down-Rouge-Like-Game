@@ -1,0 +1,107 @@
+{
+ "what": "the first picture passed in with the ward's take 9: a court of level courses of unlike slabs laid by script of take 6's own slabs, a picture shown to the tool, not a picture of the game",
+ "row": "O1565, fault (10)",
+ "first": {
+  "file": "ward take 9 input take 6 slabs laid in level courses of unlike slabs - 1254x1254.jpg",
+  "bytes": 833270,
+  "sha256": "fe6205080921e072659ab32c98ac514ae09d56ac0203ac369a5af1775bd4a9c7",
+  "px": [
+   1254,
+   1254
+  ],
+  "jpeg_quality": 95,
+  "made_of": "assets-src/floor-la1/original/ward_look_t6.png",
+  "its_sha256": "2fc9b9ee868301e4fea1c400a3df69d7eba97687b4c1c18a352ee6c79fbad604",
+  "its_mode_as_given": "RGB",
+  "by": "as assets-src/floor-la1/ward_take8_input.py (its shear, its sieve, its joints 2 px wide and its dark lower side, each px times 0.55, taken from it), the court alone turned: a slab's length is its course's height times a figure drawn by the seed 20261202 between 1.0 and 2.6, never over 0.75 of the knight's length; here and there a slab lies through two courses, never through the joint on the ring's level line; no other colour turned",
+  "pillow": "13.0.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "the_lie_of_the_take_read_from": "assets-src/floor-la1/prompts/ward take 7 input.json",
+  "the_map": [
+   [
+    0.718251,
+    -0.855978
+   ],
+   [
+    0.445562,
+    1.024723
+   ]
+  ],
+  "the_sheared_take_px": [
+   1975,
+   1844
+  ],
+  "patches_found": 367,
+  "slabs_in_the_pool": 108,
+  "the_middle_slab_of_the_take_px_breadth_and_height": [
+   136.0,
+   82.0
+  ],
+  "smaller": 2.3,
+  "the_knights_length_read_from": "assets-src/floor-la1/proof/ward-take8-sheet.json",
+  "the_knights_length_px_of_the_plate": 128.1,
+  "no_slab_is_longer_or_higher_than_px": 96,
+  "the_middle_slab_of_the_court_is": "the middle of the lengths and of the heights of the slabs laid, each with its joint",
+  "the_middle_slab_of_the_court_px_breadth_and_height": [
+   63.0,
+   40.0
+  ],
+  "courses": 32,
+  "course_heights_px_least_and_most": [
+   29,
+   53
+  ],
+  "places": 599,
+  "slab_lengths_px_least_and_most_with_the_joint": [
+   24,
+   96
+  ],
+  "slabs_that_lie_through_two_courses": 49,
+  "their_heights_px_least_and_most_with_the_joint": [
+   62,
+   96
+  ],
+  "slabs_longer_than_high_by_less_than_a_quarter": 196,
+  "the_rings_middle_read_from": "assets-src/floor-la1/prompts/ward take 1 input.json",
+  "the_rings_middle_in_this_picture_px": [
+   627.0,
+   802.11
+  ],
+  "a_course_joint_lies_on_the_rows": [
+   801,
+   802
+  ],
+  "the_joints_line_is_y": 802,
+  "it_lies_this_many_px_from_the_level_line_through_the_rings_middle": 0.11,
+  "the_joints_colour": [
+   126,
+   101,
+   57
+  ],
+  "the_dark_lower_side_px_least_and_most": [
+   2,
+   6
+  ],
+  "a_slab_of_the_pool_lies_this_often_least_and_most": [
+   1,
+   9
+  ],
+  "mean_colour_of_the_take": [
+   191.2,
+   161.4,
+   128.6
+  ],
+  "mean_colour_of_this_picture": [
+   182.9,
+   154.2,
+   123.1
+  ]
+ },
+ "picks": {
+  "1": "a course is 0.8 to 1.5 of the middle height of take 6 made 2.3 times smaller",
+  "2": "a slab is 1.0 to 2.6 times as long as its course is high, even in the logarithm; never over 0.75 of the knight's length nor under 0.8 of the course's height; upright joints at least 9 px from those of the course above",
+  "3": "of the slabs a share 0.3 by the seed lies through two courses where the two are not higher than 0.75 of the knight's length and the slab is at least 0.75 times as long as high; never through the joint on the ring's level line",
+  "4": "a slab drawn from the 12 of nearest shape that do not already lie against its place, of those from the ones that lie least often; no slab of the pool lies against itself"
+ }
+}

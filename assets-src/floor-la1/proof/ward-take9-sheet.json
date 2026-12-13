@@ -1,0 +1,274 @@
+{
+ "sheet": "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones, tenth sheet",
+ "row": "O1565 (10)",
+ "tree": "d8c58cfb05be5e3015c5296f14c88a94c11f11cf",
+ "takes_made_for_this_sheet": 1,
+ "the_ward_takes_made": 9,
+ "the_plan": {
+  "file": "game-plan/ENEMIES-lords.md",
+  "line": 53,
+  "the_arena": "Sunlit ward inside the broken gate. Flagstone seams help judge lanes; grass and whole pieces of rubble stay beyond the rim. No hidden spikes under grass."
+ },
+ "the_take": {
+  "take": 9,
+  "kind": "the ward alone",
+  "file": "assets-src/floor-la1/original/ward_look_t9.png",
+  "bytes": 3286050,
+  "sha256": "57e3d31dfd1f2597379b09a0c3dbb003c7b9af50dcb233f935779e3cc4a464b8",
+  "px": [
+   1254,
+   1254
+  ],
+  "mode": "RGB",
+  "made": "Dec 13, 2026, 12:35 PM MT, by the workspace's picture tool, generate_image, model gpt_image_2_6_sunburst named in the call, 1:1 and an opaque ground asked, ONE call, ONE try, inside the lead's grant of 12 takes (fb105 (3): \"A take inside its twelve is your own pick with your deputys read (pr247) and needs no word of mine.\"); my pick for it was told to the lead at 12:08 PM MT with the ninth sheet. The call went on K1's word given through floor reader 2 (his line of 12:31:51 PM MT: \"THE ONE CALL OF THE PICTURE TOOL, K1's word of 12:29:55: as take 8's, once, one try, no second call on a look you do not like without a new word.\"). The prompt and the script of the first picture were read whole by floor reader 2 as drafts (12:28:00 PM MT) and their turns by his own diff (12:31:51 PM MT, \"NO LINE AGAINST\"), and laid with the drafts' bytes (cmp). The first picture was made by ONE run of that script (12:34:48 PM MT); before the call floor reader 2 had seen a view of the same court from a call of the script's build() in memory, not the file itself. The name was given to the tool without its ending; the tool laid the file under its name, no mv.",
+  "prompt": "assets-src/floor-la1/prompts/prompt ward take 9.txt",
+  "the_prompts_sha256": "ffb2dede066d45c6156a7a361f92a1d4bccc19223c5d294d52c08d98800fa8c4",
+  "record": "assets-src/floor-la1/prompts/ward take 9.json"
+ },
+ "the_look": {
+  "file": "original/ward_look_t6.png",
+  "sha256": "2fc9b9ee868301e4fea1c400a3df69d7eba97687b4c1c18a352ee6c79fbad604",
+  "kind": "the ward alone",
+  "short": "TAKE 6",
+  "label": "The ward's take 6 (the seventh sheet's), the plate whose slabs the guide is laid of and the better stone by the lead's eye (fb107); take 8 (the ninth sheet's) is the plate before in time and stands on its own sheet. NOT APPROVED.",
+  "sheet": "the seventh sheet"
+ },
+ "the_still": {
+  "record": "assets-src/floor-la1/proof/lord-ring-sheet.json",
+  "file": "Dusk Knight - Working - one lords locked ring without and with the ring - the whole still WITH the ring - 2048x1536.jpg",
+  "bytes": 1769807,
+  "window": "ipad",
+  "size": [
+   2048,
+   1536
+  ]
+ },
+ "the_approved_picture": {
+  "file": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
+  "sha256": "cf5179cb4859f71e782269ed8f6b6c1e0a7bbea61c0ea6743a26c254bc3f98a0",
+  "cut": [
+   836,
+   0,
+   1672,
+   470
+  ]
+ },
+ "made": {
+  "the_plates_px": [
+   1254,
+   1254
+  ],
+  "the_plates_mode_as_given": "RGB",
+  "brought_to_px": [
+   1400,
+   1400
+  ],
+  "the_square_of_the_still": [
+   324,
+   136,
+   1724,
+   1536
+  ],
+  "a_px_of_the_plate_is_this_many_px_of_the_still": [
+   1.1164,
+   1.1164
+  ],
+  "laid_inside_the_rings_line_by_px": 3,
+  "the_stills_px_a_L": 78.8276,
+  "the_rings_radius_L": 8,
+  "mean_colour_of_the_plate_inside_the_rings_line": [
+   177.0,
+   145.8,
+   112.3
+  ],
+  "mean_colour_of_the_plate_before_inside_the_rings_line": [
+   191.3,
+   161.5,
+   129.0
+  ],
+  "mean_colour_of_the_whole_plate_before": [
+   191.2,
+   161.4,
+   128.6
+  ],
+  "mean_colour_of_the_whole_plate": [
+   176.1,
+   145.1,
+   111.7
+  ],
+  "mean_colour_of_the_plates_four_corners_a_tenth_of_its_side_each": [
+   [
+    169.9,
+    140.1,
+    105.7
+   ],
+   [
+    170.4,
+    140.0,
+    107.8
+   ],
+   [
+    177.0,
+    145.2,
+    111.6
+   ],
+   [
+    175.8,
+    145.1,
+    112.3
+   ]
+  ],
+  "the_lords_keys_drawn": [
+   "p1-guard-1",
+   "edge-p1-guard-1"
+  ],
+  "the_knights_key": "gallop-2",
+  "the_bodies_stand_at_L_from_the_rings_middle": {
+   "lord": [
+    0.0,
+    -2.6
+   ],
+   "knight": [
+    -2.6,
+    0.6
+   ]
+  },
+  "level": {
+   "a_level_seam_is_a_run_of_rows_with_this_share_of_seam_px": 0.5,
+   "the_sieve": "assets-src/floor-la1/ward_take7_input.py, seams(), DARKER and BREADTH_TAKE",
+   "level_seams_found": 31,
+   "their_places_y_of_the_plate": [
+    11.5,
+    51.0,
+    84.0,
+    119.5,
+    166.0,
+    202.0,
+    233.5,
+    279.5,
+    309.0,
+    342.0,
+    391.0,
+    435.5,
+    485.0,
+    533.0,
+    565.0,
+    618.0,
+    661.5,
+    712.0,
+    749.0,
+    801.5,
+    839.0,
+    872.0,
+    902.0,
+    950.5,
+    989.0,
+    1029.0,
+    1059.0,
+    1105.0,
+    1146.0,
+    1188.0,
+    1227.0
+   ],
+   "the_level_diameter_through_the_rings_middle_y_of_the_plate": 802.11,
+   "the_nearest_level_seam_y": 801.5,
+   "it_lies_from_the_diameter_px_of_the_plate": 0.61,
+   "it_lies_from_the_diameter_px_of_the_still": 0.68,
+   "it_lies_from_the_diameter_L": 0.009,
+   "course_heights_between_the_seams_found_px_least_and_most": [
+    29.5,
+    53.0
+   ],
+   "the_knights_box_of_px_of_alpha_this_and_over": 128,
+   "the_knights_box": [
+    750,
+    973,
+    893,
+    1086
+   ],
+   "the_knights_length_px_of_the_still": 143,
+   "the_knights_length_px_of_the_plate": 128.1,
+   "the_guides_record": "assets-src/floor-la1/prompts/ward take 9 input.json",
+   "the_guides_middle_slab_px_of_the_plate": 63.0,
+   "the_knight_is_this_many_of_them_long": 2.03,
+   "the_guides_longest_slab_px_of_the_plate": 96,
+   "it_is_this_share_of_the_knights_length": 0.75,
+   "RIM": [
+    1290,
+    690,
+    1942,
+    1000
+   ]
+  }
+ },
+ "picks": {
+  "from": "assets-src/floor-la1/proof_ward.py",
+  "CLOSE": [
+   365,
+   600,
+   1683,
+   1140
+  ],
+  "EDGE": [
+   430,
+   395,
+   1082,
+   705
+  ],
+  "TWICE": [
+   700,
+   830,
+   1359,
+   1030
+  ],
+  "INSIDE_PX": 3,
+  "WHOLE_WIDE": 652,
+  "LORD_AT": [
+   0.0,
+   -2.6
+  ],
+  "LORD_KEY": "p1-guard-1",
+  "KNIGHT_AT": [
+   -2.6,
+   0.6
+  ],
+  "KNIGHT_KEY": "gallop-2",
+  "LEVEL_SHARE": 0.5,
+  "OPAQUE": 128,
+  "RIM": [
+   1290,
+   690,
+   1942,
+   1000
+  ]
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones, tenth sheet, page 1 of 2, the ward's take 9, unlike slabs, what was asked, what the tool was handed and gave and my faults, beside the approved picture - 1374x5223.jpg",
+   "bytes": 2774236,
+   "quality": 92,
+   "size": [
+    1374,
+    5223
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones, tenth sheet, page 2 of 2, the ward's take 9, unlike slabs, laid by script in the ring under the game's own lord and knight, beside take 6 - 1374x3099.jpg",
+   "bytes": 1435261,
+   "quality": 92,
+   "size": [
+    1374,
+    3099
+   ]
+  }
+ ],
+ "two_pages": {
+  "why": "AS THE EIGHTH AND NINTH SHEETS: one page of all the blocks would weigh more than the page-maker's limit (assets-src/walls-la1/proof35.py l.327, 3,000,000 B; the eighth sheet's one page came to 3,466,343 B at its first run and wrote nothing). The limit is not turned; nothing is left off and no picture is made smaller: PAGE 1 holds the legend, the approved cut, and what the tool was handed and gave; PAGE 2 holds both plates laid by script inside the ring (the whole stills, the ring's middle at 100 percent, each px twice) and the ring's line beside the land's own lot.",
+  "blocks_on_the_first": 2,
+  "names": [
+   "page 1 of 2, the ward's take 9, unlike slabs, what was asked, what the tool was handed and gave and my faults, beside the approved picture",
+   "page 2 of 2, the ward's take 9, unlike slabs, laid by script in the ring under the game's own lord and knight, beside take 6"
+  ],
+  "second": "PAGE 2 OF 2 of the tenth sheet: THE WARD'S TAKE 6 AND TAKE 9, BOTH LAID BY SCRIPT inside the ring's line under the game's own kept lord and knight; last, THE RING'S LINE AT ITS RIGHT with a lot of the land's own slabs close outside the stakes (the lead's fb107 (5): whether the two lies jar there). What the take is, how it was made, how it is laid, what is asserted and measured (the level seams and the knight's length with it), the approved picture and MY LIST OF FAULTS stand on page 1 and are not said again here. WORKING, NOT APPROVED. Nothing of it is in the game: the game draws no ward."
+ }
+}
