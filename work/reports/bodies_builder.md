@@ -8,6 +8,75 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 12:59 PM MT, ROW O3774: THE ICE'S ALLOWANCE MEASURED: A LAY'S SUMS ARE ASKED AGAINST ITS OWN CASES (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: 185bcdebcf67301abd0817b44a4400a1d532fd2e (row O3770 and its entry, below) was
+pushed at 12:49:45 to 12:49:47 PM MT (my clock) to agent/world-bodies-o1607 (8baa7ae0 to 185bcdeb, MEASURED by
+ls-remote before and after in the script's print, the AFTER line read by me against the sha) behind floor
+reader 2's PASSED of the tip and his own line (12:49:16 by his clock), under the standing leave as K1 set it
+right (12:45:45 by his clock); K1 read it back at 12:52:14 PM by his clock. The lead has it as bod272, the
+keeper by its full sha (held for his rev 326).
+
+SLIPS, mine, since the entry below: TWO.
+(1) The entry below said in its l.34, when I sent it, "his PASS of the commit is asked with this entry"; floor
+reader 2 had PASSED that commit minutes before and I had taken it. He caught it (12:47:21 by his clock); the
+line was turned to his words before the entry was laid. What I do now: an entry is written after the PASS of
+its commit has come, and says its hour.
+(2) One line of my notes went to a wrong file name in my own scratch (/tmp/w/o-im/notes-dummy); the file was
+removed by its whole path and the line written anew into the notes. Nothing of the tree or the store touched.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+ROW O3774 (12:53 PM by his clock): tests/world/bodies/ice-mark-proof.test.ts, read whole (l.1 to l.95, 5 cases
+by a search of the whole file). Its (b) says the game's picture hides no patch and asks of a lay of the record
+its SUMS alone (the hidden, the cases that hold, the patches); its (a) lets a case hide as many patches as the
+lay with no cluster hides in that case. No line asked that a lay's sums are the sums of its own cases: a
+record whose case hides a patch under a sum of none was green.
+THE CURE, a test alone, ONE new case after (b), 9 lines after l.86 (8 of the case, 1 blank), THREE expects in
+a walk of every lay of the record: the patches hidden (l.90), the patches (l.91), the cases that hold (l.92),
+each against the lay's own sum, the lay's name in the line. The case count goes 5 to 6; no expect out. No
+source of the game, no byte of the record and no file of another seat is turned.
+BY READING, before the rides, STATED: the record as it lies (assets-src/body-ice/proof/mark-measures.json,
+26f3d1c9…, 991 l) has nine lays of 8 cases each; in each the cases' patches come to 554 and their hidden and
+their holds to the lay's sums (shell sums of mine); the four sources' sha256 stand in it.
+
+THE COMMIT: ac9f2378b7882e7e73bd324557a370041dd1720f over 185bcdeb, one path, 9 lines in and none out. The new
+text, the two diffs, the runner (the runner of row O3758 with its names turned by sed, one control name more)
+and the looked-for were read whole by floor reader 2 before the rides (12:55:45 by his clock); the message and
+the staged list CLEARED by him (12:58:52 by his clock); his PASSED of the commit, 12:59:54 by his clock.
+
+MEASURED, Dec 13, 2026, MT (my clock), the file ONE call alone each time, niced, --fsModuleCache=false, node 0
+before each, free room 3,711 then 3,710 MB; six calls, each once, each as written before it rode:
+- OLD, the text as it lay (8f565373…): 5 of 5 (12:56:10 to 12:56:12 PM).
+- GREEN, the new text (4d9e1cba…): 6 of 6 (12:56:26 to 12:56:28 PM).
+- THREE CONTROLS, one a clause: EACH TURNED A COPY OF A RECORD AND NO CODE OF THE GAME. The record is a made
+  file of a maker (mark-proof.py over a browser's measure). Each control is a copy of it with ONE line turned,
+  a sum of the lay row25, which no line of the test names; laid over the record by cp for the one ride and the
+  record laid back by its sum in the same step by the runner, the sum read once more by me; never staged; the
+  maker not run. Named anew to K1 before any call (his YES, once, 12:53:16 by his clock; the kind he gave his
+  yes to for row O3758) and read by floor reader 2 with the runner (12:55:45 by his clock, NO LINE AGAINST).
+  cA, the hidden 0 to 1: RED at l.90 and at no other (12:56:37 to 12:56:40 PM).
+  cB, the patches 554 to 555: RED at l.91 and at no other (12:56:50 to 12:56:52 PM).
+  cC, the cases that hold 8 to 7: RED at l.92 and at no other (12:57:03 to 12:57:06 PM).
+  Each in one clause, ONE AssertionError and no other kind of error, 1 failed and 5 passed, at the line written
+  before its ride. The status before the first call: clean; after the last: the test file alone; the record in
+  no status line at any read.
+- The type check once, alone, after the last turn: exit 0, the compiler wrote no line (12:57:18 to 12:57:32 PM).
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and
+held.test.ts (bod235); the controls on the OLD text (that the old text passes them is STATED by reading); the
+maker and its browser's measure.
+NOT SEEN RED: a CASE's figure turned under an unturned sum (the controls turn the sum; the expect is the same
+line either way, STATED by reading).
+NOT ASKED by the new case: that every lay has eight cases (l.60 asks it of the game's two lays alone); that
+the cases of two lays bear the same names.
+STILL HELD, seen in files read whole and not taken yet (the entry below): tests/world/bodies/ice-come.test.ts,
+two things; each comes to floor reader 2 and the keeper as a row of its own before anything is laid.
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): NOTHING IS LAID and no test of it is
+committed before the lead's word on the effects painter's sheet. Not come by this entry.
+BESIDE, the lead's kp138 (12:49 PM by his clock), read: the hold that begins a43c9 (rows O421 with O1022) is
+not of the tenth's list; after the tenth moves main I make the ONE joining of main into it on K1's line, floor
+reader 2 reads it; not before.
+
 ## Dec 13, 2026, 12:45 PM MT, ROW O3770: THE CLUSTER GIVES WAY FOR HELD BODIES ALONE: A DYING HELD BODY PUTS NO ASK TO THE MARKS (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
 
 BEFORE THIS ROW, owed to this file: 8baa7ae0b4bcf704ac29d5e86eb8177034509612 (row O3762 and its entry, below) was
