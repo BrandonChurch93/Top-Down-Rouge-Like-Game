@@ -1,5 +1,146 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 12, 2026, 8:30 PM (clock read 8:30:15) MT. D en101 and en102: O158, THE TWO DOORS OF A TAKE-UP FROM THE STORE (exact-rules l.119 H1, l.125 H4), failing tests first; and what came between 6:04 PM and now
+
+Every tree is named by its full sha. MANIFEST NOT MOVED. No stored ride made by me. No new skip, todo or expected
+fail. No path outside src/sim/enemies, src/sim/director and their tests.
+
+### A. THE PIECE: 25ddbd9ddf7c4f4ef7bbce7b810164a4927942b4 at origin under agent/enemies-resumed (pushed and read back 8:28 PM, handed as en102), THREE commits over the contract builder's 2a936579c9e6b1841db1837f16546f7027b4df8e (agent/contract-resume-ride)
+
+1. e5cada41d91614e9163dcdba6d1735a136871e56, THE RED TESTS ALONE (tree f81a850a08f9cf320ca1fc350ba58bdcf9129ddf):
+   tests/sim/enemies/resumed.test.ts (285 lines, 11 clauses, the enemies' own bed) and
+   tests/sim/director/resumed.test.ts (198 lines, 7 clauses, the real loop). Each bed at a view of 1 by name, each
+   limit a named number, every loop bounded. MEASURED RED at 0.75: enemies 11 failed (11), 7:48 PM; director
+   7 failed (7), 7:51 PM.
+2. 96b558a2585ef939e1f2c8019998ad3dc4ca2388, THE CLAUSE (tree 12841dd379327a8f9209c5d44d6573f363de9247):
+   src/sim/director/index.ts 94 in 1 out; src/sim/enemies/index.ts 88 in 9 out; crow.ts 14 in; frame.ts 9 in
+   1 out; plunderer.ts 11 in; splitter.ts 8 in.
+   - enemies.resumed: every hazard of the enemies goes, cancelled and not ended; a land rule lets go what
+     stood in the field for one (rulesSpent: a ridge's crest is lowered by the field's own door); a planted
+     part is removed silently; every other body keeps its id, kind, health and place in the list and is given
+     the bag of a body newly born by the one maker spawn now uses too (newAi, the keys in the order of the
+     birth); the status bag, a knock, a slow, a stun and `shown` go.
+   - Hand.anew (frame.ts), a new optional door of a hand: splitter (a child of a brood stays one), plunderer
+     (a runner that has kicked has kicked), crow (a body of a sweep under way rests its Recovery and leaves).
+   - director.resumed: each body in id order on a spawn place of its own, two numbers of `spawn.place` a body
+     (spawnPlace split into spawnBearing and placeOnBearing, the same two draws, the same place), an elite's
+     passed on from the top edge; between walls with no legal place past the edge the place on the drawn
+     bearing is brought inside the walls. An event that waited for its landing lets its marks go and is warned
+     again whole on the first tick the events run (warnAgain): said again, marked again, a whole warning long.
+3. 25ddbd9ddf7c4f4ef7bbce7b810164a4927942b4 (tree 36c5ec1e50fd493bd3967c54c16950973d09e3f3), by two remarks of
+   floor reader 9: src/sim/director/index.ts 5 in (the third PICK of warnAgain, pick 12 below);
+   tests/sim/enemies/resumed.test.ts 6 in 2 out (two counts given named lists). No rule and no expect moves.
+
+THE CLOSES: floor reader 9 PASSED 96b558a2 at 8:18:13 PM (the word that hung, origin's hold of 2a936579 under
+agent/contract-resume-ride, read by the prober at 8:20 PM) and 25ddbd9d at 8:27:40 PM. His remarks on 96b558a2
+that stand as written and are not cured: (b) the row's words in quote marks in both tests are the contract
+builder's wording of 6:48 PM, as the headers say, not letter for letter work/INTEGRATION.md l.1535; (d) ten of
+the enemies' eleven clauses fail on the red at one and the same throw (the door is not there), so what shows
+each clause can fail by itself is its witness lines and the cure's text, not the red.
+
+### B. MEASURED, each file alone, niced, --fsModuleCache=false, on the clause's tree, Dec 12 MT
+
+| what | view | result | clock |
+| --- | --- | --- | --- |
+| tests/sim/enemies/resumed.test.ts | 0.75, 1.00 | 11 passed (11), EXIT 0, both | 7:52 PM |
+| tests/sim/director/resumed.test.ts | 0.75 | 7 passed (7), EXIT 0 | 7:54 PM |
+| tests/sim/director/resumed.test.ts | 1.00 | 7 passed (7), EXIT 0 | 7:56 PM |
+| tests/sim/loop/resume-ride.test.ts (the contract builder's) | 0.75 | 8 passed (8), EXIT 0 | 7:57 PM |
+| tests/sim/director/events.test.ts | 0.75 | 11 passed (11), EXIT 0 | 7:57 PM |
+| tests/sim/director/legal-place.test.ts | 0.75 | 5 passed (5), EXIT 0 | 7:58 PM |
+| a probe of my own (not in the head) playing replays/la1-1-all-seed-0.json | 0.75 | last played tick 28894, hash 3c38e2dab8df9bf6: EQUAL to the same probe on 2a936579 (7:20 PM) | 7:59 PM |
+| tests/sim/enemies/resumed.test.ts ON 25ddbd9d's tree | 0.75, 1.00 | 11 passed (11), EXIT 0, both | 8:21 PM |
+| tests/sim/director/resumed.test.ts ON 25ddbd9d's tree | 0.75, 1.00 | 7 passed (7), EXIT 0, both | 8:21 to 8:26 PM |
+| tsc ON 25ddbd9d's tree | - | NARROW, 174 lines, none in a file of mine | 8:21 PM |
+| tsc | - | NARROW (the tree is cut by its sparse lines, tests/app not laid): 174 errors, all of unlaid folders, none in a file of mine; the list equal line for line before and after the clause | 7:51 PM |
+
+The rows without a tree's name are of 96b558a2's tree. NOT RUN: the whole list; the enemies' and the director's
+folders; the build; tests/app (V1's resume-from-store-field.test.ts among them); views other than named;
+resume-ride, events and legal-place again on 25ddbd9d (its code is 96b558a2's but for a comment). A RIDE'S HASH: the one ride above is not
+moved; the other stored rides are UNKNOWN by measure, STATED not moved by the reading (no door is called but by
+resumeRide; spawn's bag and spawnPlace's draws are as they were).
+
+### C. THE PICKS (each marked PICK where it stands, with its plan line and how to undo it)
+
+Enemies:
+1. Every hazard of the enemies goes, the ones that outlive a strike too (a pool, a birth told): a child told
+   and not yet born is not born. Undo: keep the hazards whose `own.stays` is true.
+2. A hazard dropped at a take-up was cancelled, not ended: no shot is said to have missed, no land rule is
+   told an end, no beat is sent.
+3. A part (a thing an elite planted) goes silently with the strike that planted it.
+4. `Enemy.shown` is taken off with the status bag; the weapons write it again on their next step.
+5. A stampede's heading, a ring's gap, a file's word, a rally's link, a land rule's note, a place of the
+   land's count go with the old bag: the body goes on by its role alone.
+6. Plunderer: `kicked` is kept; the clock of its escape begins when it is next seen.
+7. CROW, A DEVIATION PUT TO THE LEAD: a sweep under way at the take-up, one still in its warning too, is
+   over; the body rests and leaves, no second sweep. The row's "a warned event begins its warning again whole"
+   is read as the director's events alone. Undo: leave the bag new, and the bodies form a flock again.
+Director:
+8. The director writes `pos` and `prev` of a body itself (the contract has no door that places a body).
+9. Between walls with no legal edge place: the drawn bearing's edge point brought inside, the body a radius
+   clear of a wall's face, then freePlace; no draw more.
+10. The warning begins again on the first tick the events run after the take-up, not at the door, so the
+    state a take-up gives holds no hazard of an enemy before its first step.
+11. Every word of the waiting event stands as saved (size, body, place, bearing): nothing is drawn again.
+12. The gap between events (BALANCE.md l.330) still counts from the FIRST telling of an event that is told
+    twice: after a take-up the next event may be told sooner after the second telling than the gap, by one
+    warning at the most. Undo: set `lastEvent` in warnAgain.
+
+### D. WHAT A PLAYER SEES
+
+He takes up a ride from the store. Every enemy that was on the field comes in again from past the screen's
+edge, as many, of the same kinds, with the health they had; none is mid-swing, none is burning, frozen or
+thrown; no shot hangs in the air, no pool lies on the ground, no ring of a strike stands. If an ambush, a ring
+or a stampede had been warned, its warning shows again from its start and it lands a whole warning later.
+The same save taken up twice gives the same field.
+
+### E. WHAT CAME BETWEEN (6:04 PM to now), by my mails
+
+- en95 to en97: THE FIGURE OWED (row O1041, a measure, no rule, not a mover): d55dadbae594ed504aed21285a6764d11899ea47
+  on agent/enemies-event-size, taken by the lead at 7:08 PM. Floor reader 1's ride of it on
+  02dfdff035c829feb1a1b9021385ca3a125d15e6 (7:29 PM): EXIT 0, 26 passed; stampede told 84, landed 49, cut 0;
+  ring told 41, landed 41, cut 0; ambush told 40, landed 40, born under 1, cut 4 (carried to the lead as en100).
+  The lead's en98: a cut ambush is a fault by the plan, its cause UNKNOWN. The header's owed words: en101 below.
+- en99: the prober's ride of my probe at the join 2e4c1a5be51f91ce54aba392a624b75e1cbb9499 and at 2a936579:
+  EQUAL AT BOTH (the contract's door moves nothing of that ride). The lead's en98: the join is a MOVER; it and
+  all over it land with the ONE renewal of the stored rides. No cure of mine must reach the play copy sooner.
+- MY FAULT, named to the prober: the first red log of the enemies' file (7:33 PM) was overwritten by the
+  director's (one tag, both basenames `resumed`); the red was ridden again under its own tag at 7:48 PM.
+
+- en101, THE FIGURE'S OWED COMMIT: 36007f9f4d035f543de30df5291f9514bde6e805 at origin under
+  agent/enemies-event-size (over d55dadba; pushed and read back 8:27 PM), tests alone:
+  tests/sim/director/event-size-counter.ts (the counter a file of its own),
+  tests/sim/director/event-size-counter.test.ts (13 tests, the counter on made rides with known answers),
+  tests/sim/director/events-under-size-count.test.ts (the header's holds; the four orders that cannot fail no
+  more asked; the unmeasured why of `cut` out). MEASURED alone on that tree (/tmp/wtm, cut by 9 sparse lines):
+  tsc EXIT 0; the counter's test 13 passed at 0.75 and 1.00; the figure's file with no word 3 passed. On
+  96b558a2 with the same texts: the counter turned wrong on purpose gave 6 failed of 13 (clauses 3 and 4 of
+  every kind). NOT RUN there: the figure with the word all. PASSED by floor reader 9 at 8:23:42 PM; his
+  remarks, standing uncured: (a) the message's "word for word" is not exact (makeCounter lays the event bodies
+  that stand at its start into `seen`; the low end comes by the caller's low(kind)); (b) that clauses 1, 2 and
+  5 can fail is by reading; (c) with the word all and NO ride of the tree's data set the last test passes over
+  too, which the header does not say.
+- THE CUT'S CAUSE (O1041): a probe of mine (md5 7e7a47bf5731c7325260fb36314f18b9, 279 lines, not in a head)
+  ridden on 96b558a2 with the word all: 23 rides, ambush told 2, cut 0 on that tree: nothing to read there.
+  The prober sent it to floor reader 1 to ride on 02dfdff035c829feb1a1b9021385ca3a125d15e6 (8:10 PM); its
+  CUT-CAUSE lines are not back yet. UNKNOWN.
+- O3402, MEASURED on 96b558a2 at view 0.75, each file alone (8:14 to 8:15 PM), mailed to the keeper:
+  tests/sim/boss/m9.test.ts 34 passed (the 4 inherited giant moves among its 44 rows played);
+  tests/sim/enemies/m9.test.ts 38; giant.test.ts 13; giant-flanker.test.ts 23; giant-charger.test.ts 20;
+  giant-heavy.test.ts 19. NOT RUN: on 02dfdff0, at 1.00, m9-roles. The row is the keeper's to close.
+- MY FAULTS, named to the prober: rides between 7:37 and 8:10 PM were started by npx before the word "no npx
+  for a ride" reached me (the bin by its path since); giant.test.ts and giant-flanker.test.ts went in one call.
+- NEIGHBOURS TOLD (8:29 PM): the contract builder (the sha for his ONE head); the elites builder (no `anew` on
+  the second hand: an elite's bag is dropped whole, a part goes silently); the weapons builder (`shown`,
+  status, slow, stun go at the door); through the keeper: V1 (a count of bodies may differ by the parts) and
+  the owner of ridges.ts (a crest is lowered once through LandRule.spent).
+
+### F. NOT DONE, in my order
+
+1. The ambush's cut (O1041): the cause read from floor reader 1's lines, then a failing test, then the cure.
+2. The lead's word on the CROW (pick 7).
+3. The next open rows of the keeper's list.
+
 ## Dec 12, 2026, 6:04 PM MT (clock read 6:03:37). D en94: O559, THE REST, THE RESERVATION OF A FAE GLAMOUR STEP (ENEMIES-behaviours.md l.595), a failing test first; and what came between 11:15 AM and now
 
 Every tree here is over e6621f0fdf6f2c4562263d43346b18fddb1ead77, named by its full sha; nothing of
