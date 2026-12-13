@@ -8,6 +8,56 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 4:00 PM MT, ROW O3792 (pr289 (4) (ii)): FOUR THIN TEETH OF THE THAW'S TIME TEST, OVER THE FENCE'S RED
+
+BEFORE THIS ROW, owed to this file: cb28a4e16e41ec3b545b51b5bacbc6e826750d60 (head (A) and its entry, below) went to
+agent/world-bodies-o1607 in the push of 3:47:37 to 3:47:40 PM MT (my clock), forward only from 067b9aa3 (MEASURED by
+ls-remote before and after in the script's print, the AFTER line read by me against the sha), behind floor reader 2's
+PASSED of the tip (3:47:09 by his clock) and K1's yes (3:47:18 by his). The trailer check before it: 75 of 75.
+
+WHAT: tests/world/bodies/ice-thaw-time.test.ts, nine lines in, none out, no expect out (112 l). The file's head
+says more than its lines asked of the made record assets-src/body-ice/proof/thaw-time-measures.json:
+(1) l.67: nothing is still held in view on the thaw's own tick, in thawFirst and thawFirstReduced;
+(2) l.83: no fewer thaws are handed than bodies were held in view ("of each of them");
+(3) l.89: the cap of pictures a body (THAW.pictures, by its name) holds under reduced Flashing too;
+(4) l.108, l.109: the two 95th quotients the record holds beside the four asked ones.
+No file of src/ is turned; the record is not made anew; the maker (it plays a stored ride) was not run.
+
+THE FENCE'S RED, CARRIED, NOT CURED: the file's first case is red at l.35 before and after this row: the record
+holds the sum of src/world/bodies/regular.ts of before the cure 067b9aa3 and waits the lead's GO for the one
+renewal. So the row's green is 4 passed, 1 failed of 5, and NO ride of this row read 5 of 5.
+PICK (mine, read by floor reader 2 at 3:54:03 PM by his clock, a working pick, pr247): the row was ridden over
+that red and judged by the places, not held for the renewal. Ground: the nine lines lie in the cases 3 to 5; the
+red of case 1 reads the record's tree, freeze and sources alone, none of the values a control turns. To undo:
+take the nine lines out again (git revert of this row's commit); nothing else hangs on them.
+
+MEASURED, each ONE call alone, node 0 before each, by /tmp/w/o-tt2/row2.sh over /tmp/w/o1995/rides.sh (the bin by
+its path, niced, the cache word off, one try), looked-for lines written at 3:51:32 PM before any ride, K1's yes
+and floor reader 2's line before call 1; 3:54:22 to 3:55:43 PM:
+- the OLD text and the NEW text on the record as made: red at :35 alone; 1 failed, 4 passed; one AssertionError.
+- FIVE CONTROLS, each a COPY of the made record with ONE value turned on ONE line (the case wide), laid by cp for
+  the one ride, back by its sum in the same call, never staged: thawFirstReduced.thawPictures 409 to 484: red at
+  :35 and :89; thawFirstReduced.thawedItems 161 to 160: :35 and :83; thawFirst.heldInView 0 to 1: :35 and :67;
+  thawOverSameTick.ninetyFifth 0.957 to 0.958: :35 and :108; thawOverFree.ninetyFifth 0.958 to 0.959: :35 and
+  :109. Each 2 failed, 3 passed, two AssertionErrors, no other place.
+- THE OLD TEXT OVER EACH OF THE FIVE COPIES: red at :35 alone, 1 failed, 4 passed: the old text let each through.
+- the type check once, alone, last: exit 0, no line (3:55:52 to 3:56:07 PM).
+NOT RUN: the whole npm test, the build, every other test file (this row turns one test file and no source).
+
+SEEN AND LEFT, read of the record alone, for the lead (a question of the head's mail): the file's head and the
+plan's line (BUILD-56 1 (e)) say "a whole pack at each window's cap". The record's packs beside its caps: wide
+162 of 300, iPad 139 of 220, upright phone 147 of 150, sideways phone 150 of 150 (the caps are cap_computer,
+cap_ipad, cap_phone by their names, read from the page by the maker). The words are borne by the sideways phone
+alone. The record's cap and capRow are asked by no line of the test. A row of its own; a ride at the cap would be
+a stored ride made anew and waits the lead's GO.
+
+SLIPS, mine, since the entry below (numbered on from its nineteen): TWO; nothing of the tree or the store moved by it.
+20. In call 4 (the control cB) I piped the runner into cut, so the exit I printed was cut's and the runner's own
+    was not read. Its line reads AS LOOKED FOR, which it prints only where it returns 0, and the record and the
+    test came back by their sums. Not ridden again; told to K1 and floor reader 2. From call 5 on no pipe.
+21. A LINE NUMBER COUNTED, NOT READ: the looked-for sheet named its own lines "l.41 to l.48"; read by sed they are
+    l.42 to l.48. Set right by a line under its own clock (3:51:41 PM) before the sheet was sent and before any ride.
+
 ## Dec 13, 2026, 3:41 PM MT, ROWS O2983 (b) AND O3790: HEAD (A) OF fx192: THE WHITE OF A HIT FOE UNDER FLASHING ON AT HIT_LOOK.onAlpha OF THE WHOLE FORM (THE BODIES THIS SEAT LAYS; NOTHING UNDER big/); THE MARK'S RECORD MADE ANEW; FIVE REDS NAMED BY THE FENCE; THE FREEZE'S MEASURE (O3790)
 
 BEFORE THIS ROW, owed to this file: 48df85ca84cfcd2598c1f93e5dc46de5586b68bd (row O3785 and its entry, below)
