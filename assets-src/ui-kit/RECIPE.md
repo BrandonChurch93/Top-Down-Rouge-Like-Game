@@ -2,6 +2,22 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 202, THE LOT OF ROW O1615 DRAWS BY THE KIT'S HELPER AND KEEPS THE DRAW'S FAULT: THE LAST OF THE SIX FILES KIT 190 LEFT, AND THE LIST OF THE FILES THAT DRAW BY THEIR OWN HAND IS HELD EMPTY; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (my own row, left NOT DONE by KIT 190 and KIT 197 to KIT 201; written Dec 13, 2026, MT)
+
+THE TURN OF THE FILE, `tests/world/kit/ui_kit.lot_O1615.test.ts`, as KIT 197 to KIT 200, by `drawBy` (the file reads nothing of what the stills tool said): its own `spawn` out, `const draw = drawBy(TOOL, ROOT)` for it; its own `let broke` out, the body of its `beforeAll` the body of `kept(...)`, the keeper's own given to its one `beforeAll`; `drawn.said();` where a row threw the kept fault by hand. No expect is taken away or turned and no row's name moves. Its two rows that wait a browser stay skipped by name where a host has none; no row of this file may wait as an expected fail (`waits: 0`).
+
+TWO PLACES ARE NOT WORD FOR WORD, both WORKING picks of mine, each marked PICK with its undo at its line in the file:
+- THE FOLDER OF THE STILLS IS REMOVED WHETHER THE DRAW HELD OR FELL, by a `finally`. Before, the file caught the fault by its own hand and removed `out/work/tests/lot_O1615` after the catch. The keeper must be given the fault, so the catch is out, and the removal stands in `} finally { rmSync(DIR, …); }`: the same reading as before. TO UNDO: take the `finally` out and lay the removal after the draw's loop; where the draw fell the folder then stays until the file's `afterAll` removes it.
+- ONE ROW ASKS MORE THAN BEFORE: the first row of the describe that draws (his row and the carried layouts, read with no still) asked nothing of the draw and now asks the keeper first, so that every row of that describe is red where the draw fell (the holding test asks it of every row). TO UNDO: take that one `drawn.said();` out; the holding test is then red at its count of rows.
+
+THE HOLDING TEST, `tests/world/kit/ui_kit.draw_said.test.ts`: `WAITING`, the named list of the files that still start the stills tool by their own hand, is EMPTY and stays, typed `string[]`: a new file of the kit that starts the tool by its own hand is red at its first row of the list. `TURNED` holds six rows. A NEW TEST OF THE KIT THAT DRAWS takes `drawBy` (or `answerBy` where it reads what the tool said) and `kept` of `tests/world/kit/drawn.mjs`, and a row of `TURNED`.
+
+MEASURED ON THE FILE ITSELF (a control, not kept in the tree): with `tests/world/kit/fixtures/draw_said/ends_at_once.mjs` in the tool's place, each of the five rows of the file is red in the json report and holds the tool's code and its own last line, and the folder of the stills is gone after.
+
+A FACT OF THE TREE, MEASURED ON THIS PIECE (Dec 13, 2026, 8:23:59 AM MT): vite 8.4.1 makes a `.ts` test into code by Oxc (`transformWithOxc`; the tree holds no esbuild) AND LEAVES ITS COMMENT LINES STANDING IN WHAT IT MAKES. So two texts of a test that differ by a comment alone do NOT make the same bytes of code (here 26,675 and 27,545), and the lead's sb111 (a long ride stands for a text differing by comment alone where both make the same code) cannot hold for a test file of this tree: a comment turned after a long ride owes the ride anew. LAY THE `PICK` MARKS BEFORE THE LONG RIDE. The tree's typescript (7.0.2) gives a script no function that emits; its `tsc` bin alone.
+
+NOT MOVED: the helper and the keeper (`tests/world/kit/drawn.mjs`), the stills tool, the six other test files that draw by the helper, `tests/tools/skips.list.ts`, every picture, the pack, the register. The rides and the controls: the record of this rev in `work/reports/kit_builder.md`.
+
 ## KIT 201, THE TEST OF THE TWO PAGE PICTURES DRAWS BY THE KIT'S HELPER AND KEEPS THE DRAW'S FAULT, AND THE HELPER'S ONE RUN GIVES WHAT THE TOOL SAID: THE FIFTH OF THE SIX FILES KIT 190 LEFT; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (my own row, left NOT DONE by KIT 190 and KIT 197 to KIT 200; written Dec 13, 2026, MT)
 
 WHY THIS FILE WAS NOT THE TURN OF KIT 197 TO KIT 200 WORD FOR WORD: `tests/world/kit/ui_kit.page_strips.test.ts` READS WHAT THE STILLS TOOL SAID (its second drawn row asks how often the tool answered a row's file from the trial's own bytes), and the helper's run, `drawBy` of `tests/world/kit/drawn.mjs`, resolved with nothing.
