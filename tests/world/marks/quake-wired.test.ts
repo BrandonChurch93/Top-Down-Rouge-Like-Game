@@ -64,6 +64,10 @@
 //   Both green the day they were written (see the record, MARKS 210, for the teeth). NOT held: the ivory
 //   line's breadth (hole.test.ts, by hand); the line where the ring's wall cuts it (on this ride the band
 //   ends short of the wall along the strip); the stronger Boggart; Reduce Motion and the hole together.
+//   THE LAST TWO ARE HELD SINCE (the keeper's row O2627, two of its three cells): the laws of the strip are
+//   asked on three rides, the plain Boggart's, the stronger Boggart's (the land's first level whose Breaker
+//   the data calls the stronger form; the rules' fight says so) and the plain one's with the scene's Reduce
+//   Motion on (every listing says the bit). Still NOT held: the line's breadth; the line at the ring's wall.
 // No number of the game is typed: the band is read off the rules' hazard, the ticks' sizes off numbers.ts.
 import { describe, expect, it, vi } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -112,6 +116,8 @@ interface Seen {
   every: WorldItem[];
   /** The ring's wall as the rules hold it on the tick. */
   ring: { x: number; y: number; r: number; locked: boolean };
+  /** Whether the rules' fight says its boss is in the stronger form. */
+  stronger: boolean;
 }
 
 function bandOf(s: HazardShape | undefined, what: string): Band {
@@ -119,13 +125,13 @@ function bandOf(s: HazardShape | undefined, what: string): Band {
   return s;
 }
 
-/** How a ride is asked: with the scene's Reduce Motion on; with the rider put behind the Boggart's stone as the Quake locks. */
-interface Ask { reduce?: boolean; shelter?: boolean }
+/** How a ride is asked: with the scene's Reduce Motion on; with the rider put behind the Boggart's stone as the Quake locks; of the land's first Breaker the data calls the stronger form. */
+interface Ask { reduce?: boolean; shelter?: boolean; stronger?: boolean }
 
 /** A land's Breaker in its ring (the first such fight of the land), from the Quake's first tick of the tell to its strike's last; the scene's model ticked beside the rules' loop. */
 function ride(land: number, ask: Ask = {}): Seen[] {
   for (const lv of levels.find((l) => l.number === land)!.levels) {
-    const fight = lv.fights.findIndex((x) => x.role === 'Breaker');
+    const fight = lv.fights.findIndex((x) => x.role === 'Breaker' && (ask.stronger !== true || x.strongerForm === true));
     if (fight < 0) continue;
     const f = bossFixture({ level: `LA${land}.${lv.level}` as LevelId });
     const model = new SceneModel();
@@ -182,6 +188,7 @@ function ride(land: number, ask: Ask = {}): Seen[] {
         shots: all.reduce((sum, list) => sum + list.filter((it) => it.kind === 'shot').length, 0),
         every: all[0]!.filter((it) => it.kind === 'hazard'),
         ring: { x: ring.x, y: ring.y, r: ring.r, locked: ring.locked },
+        stronger: f.state.boss!.stronger === true,
       });
       step();
     }
@@ -192,7 +199,7 @@ function ride(land: number, ask: Ask = {}): Seen[] {
 
 const rides = new Map<string, Seen[]>();
 function rideOf(land: number, ask: Ask = {}): Seen[] {
-  const key = `${land} ${ask.reduce === true} ${ask.shelter === true}`;
+  const key = `${land} ${ask.reduce === true} ${ask.shelter === true} ${ask.stronger === true}`;
   let r = rides.get(key);
   if (!r) rides.set(key, (r = ride(land, ask)));
   return r;
@@ -471,11 +478,18 @@ function unholed(it: WorldItem): WorldItem {
   return rest as WorldItem;
 }
 
-describe('MARKS 210: the strip behind the Boggart\'s stone, the hole of the Quake\'s mark, in the rules\' ride (LA7-gloaming-glade.md l.53, l.56)', () => {
+/** The rides the laws of the strip are asked on (the keeper's row O2627): the plain Boggart's; the stronger Boggart's; the plain one's under the scene's Reduce Motion. */
+const HOLE_RIDES: { name: string; ask: Ask }[] = [
+  { name: '', ask: {} },
+  { name: ', THE STRONGER BOGGART', ask: { stronger: true } },
+  { name: ', REDUCE MOTION AND THE STRIP TOGETHER', ask: { reduce: true } },
+];
+
+describe.each(HOLE_RIDES)('MARKS 210: the strip behind the Boggart\'s stone, the hole of the Quake\'s mark, in the rules\' ride (LA7-gloaming-glade.md l.53, l.56)$name', ({ ask }) => {
   /** The steps of the grid a hole is looked at by, along and across: the test's own. */
   const ALONG = 48;
   const CROSS = 24;
-  const sheltered = (): Seen[] => rideOf(STONE_LAND, { shelter: true });
+  const sheltered = (): Seen[] => rideOf(STONE_LAND, { shelter: true, ...ask });
   const holeOf = (s: Seen): HoleSaid => {
     const h = s.items[0]![0]!.hole;
     if (!h) throw new Error(`${s.step} ${s.k}: the ground item says no hole`);
@@ -487,6 +501,11 @@ describe('MARKS 210: the strip behind the Boggart\'s stone, the hole of the Quak
     const all = sheltered();
     expect(all.filter((s) => s.step === 'tell').length).toBeGreaterThan(0);
     expect(all.filter((s) => s.step === 'strike').length).toBeGreaterThan(0);
+    // The ride is the one asked: the rules' fight says the stronger form, and every listing the bit of Reduce Motion, where asked and nowhere else.
+    for (const s of all) {
+      expect(s.stronger, `${s.step} ${s.k}: the stronger form`).toBe(ask.stronger === true);
+      for (const it of [...s.every, ...s.items.flat()]) expect((it.flags & REDUCE_MOTION_BIT) !== 0, `${s.step} ${s.k}: the bit of Reduce Motion`).toBe(ask.reduce === true);
+    }
   });
 
   it('at every tick of the tell and the strike the rules\' shape has its hole, and every listing of the hazard says it: the rules\' box, the same from the first tick to the last', () => {
