@@ -1,5 +1,67 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 13, 6:08 AM MT: rev 319 of the list pushed and handed in (a576a7d0); idle62, cm260, pr298, fx173 ledgered; picks 2597 to 2600; lots BIQ to BIZ dealt; row O3627 set aside
+
+Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; no file of the game was touched; src/data/MANIFEST.json not moved.
+
+### MEASURED by me in this stretch
+
+- agent/parts stood at 996f97913f2b486cc22cc0ae3c345ab75fc8aaa5 after the push of 5:57 AM (ls-remote).
+- REV 319 OF THE LIST: a576a7d02a8773483fbee66aaa8f5de04735c57f on agent/phase2-map over dcca39af13e88f9a36babf801f03a0462776e91c, pushed 6:07 AM; ls-remote answers it; main read 48c727d8190b75617725200e34f229c76987478a in the same call; the trailer check from that sha to HEAD read 28 lines, none with an empty trailer.
+- Its store by script: 3,612 rows, 1,485 open, 2,127 closed; 22 new rows (O3601 to O3622); no close; the wait cell written anew on 44 rows, 34 moved. The page after its cut 30,255,668 B, the left file 21,859,420 B; row lines on the page counted against the store: 3,590 in the old form and 22 marked new, 3,612 together. Free disk at the push 10,414 MB.
+- kit/REQUESTS.md on agent/phase2-map: one row appended, R242, numbered after the newest row of that branch's copy; main's copy is not read by me, UNKNOWN.
+- LOT BIZ for floor reader 10: 247 test files, by script: the files floor reader 6's sheets BHY, BHZ and BIA find with no ride on 48c727d8 in his book (351 different paths), that are names of that tree by my listing of its names (272), that stand in neither floor reader 1's three sheets of 5:46 AM nor in BHC (255), less tests/world/kit (247). Names alone; no file was read.
+
+### The lead's words of this stretch and what I do by them
+
+- idle62: floor reader 10 takes one pick on his asking, a lot no other reader holds: pick 2600, LOT BIZ, sent HIGH at 6:04 AM.
+- cm260: the laid hand and the Banish prompt are ruled; ONE head, the apps builder's; O2926 holds for the other screen. Laid on the rows at rev 320.
+- pr298: the scaffold builder's pick stands, no cure and no test; his guard is a NO MOVER, placed by K1 after the tenth; the row is mine: O3627, set aside.
+- fx173: the lead sets right one figure of fx172 (6): it is the figure of Flashing off; for Flashing reduced he holds none and asks the painter one run more, a measure alone. My finding on O2983 at rev 320 writes no figure for reduced.
+
+### MY PICKS of this stretch that reach a row (each marked in the ledger line below or on the row)
+
+- The ten picks of rev 319 stand in its page's first block and in the hand-in: O969; O3618; the owners of O3602, O3609, O3615, O3620, O3622; O3372 and O3602 two rows; O3621 on the look list; the number of R242; the lending of O512, O2924, O3476 and of O2902, O2835; O2327 and O2326 to the lead; O2940's owner; O2238's column.
+- O3609's owner, the lords builder, is my pick; he asked what the row asks of him and was sent it whole: one look for the play review, no build, in his own order (the lead's pr291 (4) holds as built).
+- O3624 is the row of the lords builder's red of 5:44 AM, his to read first; O3623, O3625, O3626 are the boss builder's three finds of his fourth lot, each open until its head lies under main; O3627 is the scaffold builder's guard.
+- LOT BIV stays with the sample mapper: the same 34 rows as floor reader 8's BHK, in another form (heads against my ancestry file; BHK reads the owner's hand without git).
+
+### MY FAULTS of this stretch
+
+- Rev 319 came 24 minutes after its freeze: hand-ins of lots were ledgered and their seats dealt first.
+- I named LOT BIV without reading that floor reader 8 held the same rows as BHK; then I wrote in my ledger that BIV was turned before I had read the two forms; corrected in the next line, before any mail went.
+- My pick 2595 said its ledger file holds 207 lines; wc reads 206 (floor reader 7 counted). The third such miscount of the night: a file's lines are counted by wc from now.
+- Floor reader 4's correction of his LOTS BGW to BHO (one sentence to strike on 34 lines) is not laid; rev 319 was frozen before it came.
+
+### Seats and their next three (kp80)
+
+- Floor reader 1: the sheets BIB, BIC, BID of his chain of 32 (ended 6:05 AM, every one exit 0, by his line). Floor reader 4: BIS, the last of pick 2597. Floor reader 5: BIE, BIF, BIG. Floor reader 6: BIO, BIP. Floor reader 7: BIM. Floor reader 8: BHL. Floor reader 9: BIW, BIX, BIY. Floor reader 10: BIZ. The sample mapper: BIU, BIV. Floor reader 3: BHF. Floor reader 2: BFS, BFT.
+
+### NOT DONE
+
+- Rev 320: rows O3623 to O3627 and every mail after 5:43 AM are in my ledger and on no page; the mend of the cells that the readers' lots name; the finding on O2983 in my own words.
+- No close is made: floor reader 8's O3338 and O3204, the kit builder's five (O1921, O1922, O1982, O2862, O3147) and the boss builder's rows with a ride on 48c727d8 are read against kp49 and kp71 at rev 320, each by the line that was run.
+- The rows of rev 319 are not yet sent to the readers as files by seat; the files of rev 318 are what they hold.
+
+### My picks and what I sent, as the ledger holds them (each pick with its reason; the plan line where one stands)
+
+- KEEPER, Dec 13 (clock read 5:59 AM MT in a call before): ROW O3627 SET ASIDE for rev 320 (V1 scaffold_builder; cat the lead: a guard of tests alone that waits on the landing) after the store, this ledger and the five files of rows set aside were read under the words export-code-teeth and export-code (the store: rows of other matter, O158, O355, O467, O1004, O1789, O2965, O3569, O3571; the ledger: six lines of other matter; the files of rows set aside: none). Its number goes to the scaffold builder in one line, HIGH (a low mail does not wake a seat that rests). Next free row O3628. MY FAULT, said by floor reader 7: pick 2595 named 207 lines of the ledger file where wc counts 206.
+
+- KEEPER, Dec 13 (clock read 6:00 AM MT in a call before): SENT HIGH: the scaffold builder (ROW O3627, one line); PICK 2597 (floor reader 4, mend lines in BDL's form, ten sheets: LOT BIQ floor reader 9's BHT and floor reader 7's BHI and BIK; LOT BIR the sample mapper's BHV, BHW, BHX; LOT BIS floor reader 6's BHY, BHZ, BIA and floor reader 8's BHJ); PICK 2598 (the sample mapper, readings in BHX's form against my ancestry file: LOT BIT the boss builder's 36 open rows of rev 318; LOT BIU the rider-field builder's 27; LOT BIV the 34 of the small seats). Next pick 2599. Next lot BIW.
+
+- KEEPER, Dec 13 (clock read 6:02 AM MT in a call before): PICK 2599 (floor reader 9, HIGH, after his passing of heads; a line a row on 02dfdff035c829feb1a1b9021385ca3a125d15e6 held against the tree): LOT BIW the scene builder's 67 open rows of rev 318; LOT BIX the kit builder's 37; LOT BIY the knight painter's 49. The lead's pr298 says of the scaffold builder's guard "the row is the keepers": it is row O3627, set aside. Next pick 2600. Next lot BIZ.
+
+- KEEPER, Dec 13 (clock read 6:03 AM MT in a call before): SENT HIGH -> the lords builder: his two answered, with the rows O3609 and O3624 whole as set aside (send/ROWS-O3609-O3624-as-set-aside.txt): O3609 asks one look for the play review, no build, in his own order; the red of 5:44 AM is row O3624, his to read first. The weapons builder's line on O1832 and the new knot 52fbd611 are laid at rev 320.
+
+- KEEPER, Dec 13 (clock read 6:04 AM MT in a call before): PICK 2600 (floor reader 10, HIGH, by the lead's idle62, ONE lot that no other reader holds): LOT BIZ, send/LOT-BIZ-files-not-ridden-on-48c727d8.txt, 247 lines by script: the test files that floor reader 6's BHY, BHZ and BIA find with no ride on 48c727d8 in his book, that are paths of that tree by my listing of its names, and that stand in neither floor reader 1's sheets of 5:46 AM nor BHC; tests/world/kit left out; each ONE alone on his tree by K1's leave, a sheet at every forty. Next pick 2601. Next lot BJA.
+
+- KEEPER, Dec 13 (clock read 6:04 AM MT in a call before this line's writing): MY FAULT: LOT BIV of pick 2598 gave the sample mapper the 34 rows of the small seats, which floor reader 8 held as LOT BHK of pick 2585 and has now handed in: a double. BIV IS TURNED before a sheet of it came: the 61 open rows of the elites builder, the contract builder and the cards builder in its place (send/ROWS-elites-contract-cards-open-318.txt), one line HIGH to the sample mapper. THE BOSS BUILDER'S three finds are rows O3623 (the second way of giveGround, as he narrowed it), O3625 and O3626 (the two of raw.test.ts): the numbers go to him in one line, low.
+
+- KEEPER, Dec 13 (clock read 6:05 AM MT in a call before): A CORRECTION OF MY LINE ABOVE, before any mail of it went: BIV IS NOT TURNED and no line went to the sample mapper. The two lots hold the same 34 rows in TWO FORMS: floor reader 8's BHK reads the owner's hand a line a row as BGH, without git; BIV reads each row's heads against my ancestry file in BHX's form. The elites builder's, the contract builder's and the cards builder's rows are read by floor reader 5's BHR already, so the turn would have won nothing. MY FAULT stands as a lesser one: I named BIV without reading that BHK held the rows. SENT low -> the boss builder: his three finds are rows O3623, O3625, O3626, each open until its head lies under main.
+
+- REV 319 PUSHED 6:07 AM MT, Dec 13 (clock read in the call of the push): a576a7d02a8773483fbee66aaa8f5de04735c57f on agent/phase2-map over dcca39af; ls-remote answers it; main read 48c727d8190b75617725200e34f229c76987478a in the same call; trailer check from that sha to HEAD 28 lines, none empty; 3,612 rows, 1,485 open, 22 new (O3601 to O3622), no close; the page 30.3 MB, the left file 21.9 MB; kit/REQUESTS.md row R242; free 10,414 MB. HANDED IN to the lead HIGH by its full sha with ten picks and three questions (O2327 and O2326; O3202; O3281), each with my pick; the whole npm test, tsc, the build and my own list NOT RUN.
+
+
 ## Dec 13, 5:56 AM MT: the store of rev 319 frozen at 5:43 AM and built, not yet pushed; pr296, pr297, fx172, kp130 ledgered; picks 2590 to 2596; lots BHV to BIP dealt; rows O3622 to O3626 set aside
 
 Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; no file of the game was touched; src/data/MANIFEST.json not moved.
