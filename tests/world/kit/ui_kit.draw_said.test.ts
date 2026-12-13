@@ -51,7 +51,6 @@ const ASKS_WHILE_PLAIN = /^\s+if \(!?[A-Za-z]+\) drawn\.said\(\);\n\s+if \(drawn
 const WAITING = [
   'ui_kit.lot_O1615.test.ts',
   'ui_kit.page_strips.test.ts',
-  'ui_kit.stills_alone.test.ts',
 ];
 /**
  * THE FILES TURNED SINCE KIT 190, each gone off the list above with a ride of its own: the file, how the describe
@@ -62,6 +61,7 @@ const TURNED: { file: string; opens: string; waits: number }[] = [
   { file: 'ui_kit.lot_O1922.test.ts', opens: 'describe(\'row O1922:', waits: 0 }, // KIT 197
   { file: 'ui_kit.lot_O1921.test.ts', opens: 'describe(\'row O1921:', waits: 1 }, // KIT 198: the row that holds the rule waits where OPEN is true
   { file: 'ui_kit.lot_O1794.test.ts', opens: 'describe(\'row O1794, what is left:', waits: 1 }, // KIT 199: the rule's row of each of its rows waits where that row is open
+  { file: 'ui_kit.stills_alone.test.ts', opens: 'describe(\'the stills tool draws a moment the same,', waits: 0 }, // KIT 200
 ];
 
 type Row = { status: string; title: string; failureMessages: string[] };
