@@ -181,6 +181,8 @@ export interface Mind {
   breaksAway: boolean;
   /** Whether a heading that a stop slows is left out where a free heading leads the same way farther (MindOptions.ridesAlong); false: every heading is judged, the rider of every stored ride. */
   ridesAlong: boolean;
+  /** Whether he comes to the stand beside an elite as to a thing he takes (MindOptions.takesStand); false: a stand nearer than half a look ahead holds him where he is, the rider of every stored ride. */
+  takesStand: boolean;
   /** The When he keeps on this step in the fight that stands (whenKept, by the data he was made with, where keepsNow says so); null where the fight has none and through a move of the giant. Asked only while keepsWhen is on. */
   whenOf: (state: State) => KeptWhen | null;
 }
@@ -317,6 +319,20 @@ export interface MindOptions {
    * turns it on.
    */
   ridesAlong?: boolean;
+  /**
+   * A named switch, off when absent (row O3749 of work/OWED.md, the riders' own record RIDERS-CX, the fault F2:
+   * "he takes the stand 1.69 beside a named elite for his goal and stands there"; the lead's rb52 and rb54 of
+   * Dec 13, 2026, as above). Off, the stand beside an elite (goalOf) is judged by the place a whole look ahead
+   * on, as every goal that is no thing lying: from half a look ahead off it no heading's place lies nearer it
+   * than he stands, and he stands where he is, anywhere in a stretch a look ahead across about the stand: as
+   * near the elite as its body's charge lets him, or where his weapon does not reach it. On, the stand is
+   * judged as a thing he takes is, by the place that far along the heading, and from the elite's side he
+   * comes to within one thought's ride of it (steerOf, the PICK there). From beyond the stand a heading at
+   * the elite is charged as before for the elite's body at the place a whole look ahead on (placeCost), and
+   * he comes only as near as that charge lets him: that is not cured here. The stand itself is not moved. It
+   * is his mind's alone: nothing of the rules moves. No command of bots/ turns it on.
+   */
+  takesStand?: boolean;
 }
 
 /**
@@ -360,6 +376,7 @@ export function makeMind(options: MindOptions): Mind {
     keepsWhen: options.keepsWhen ?? false,
     breaksAway: options.breaksAway ?? false,
     ridesAlong: options.ridesAlong ?? false,
+    takesStand: options.takesStand ?? false,
     whenOf: (state) => (keepsNow(state) ? whenKept(state, options.data) : null),
   };
 }
@@ -803,7 +820,7 @@ export function pickupsToTake(state: State): State['field']['pickups'] {
 }
 
 /** Where the rider wants to go when nothing threatens: a chest, then what lies in sight, then round the boss, then the nearest body. Null: nowhere. */
-export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
+export function goalOf(state: State, mind: Mind, strike = 0, told?: { stand: boolean }): Vec | null {
   const p = state.rider.pos;
   const nearest = <T extends { pos: Vec }>(things: readonly T[]): T | null => {
     let best: T | null = null;
@@ -855,6 +872,9 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
     const stand = elite.radius + strike * OWN.eliteStand;
     const ux = d > 0 ? (p.x - elite.pos.x) / d : 1;
     const uy = d > 0 ? (p.y - elite.pos.y) / d : 0;
+    // Told to the one who asks (steerOf, the switch Mind.takesStand): the goal given is this stand. Every
+    // caller below gives the stand back as the goal where it is one.
+    if (told) told.stand = true;
     return { x: elite.pos.x + ux * stand, y: elite.pos.y + uy * stand };
   };
   const reach = state.build.derived.pickupRadius;
@@ -1257,7 +1277,8 @@ export function steerOf(state: State, mind: Mind): Vec {
   // are what they were: the goal itself and the straight place.
   const solids = OWN.roundSolids > 0 ? solidsOf(state) : [];
   const about = stops(state, mind, solids, reach);
-  const wanted = goalOf(state, mind, strike);
+  const told = { stand: false };
+  const wanted = goalOf(state, mind, strike, told);
   let goal = wanted;
   if (wanted && solids.length > 0) {
     const beside = wayRound(solids, p, wanted, senses.bodyR, senses.bodyR * OWN.solidClear);
@@ -1370,7 +1391,21 @@ export function steerOf(state: State, mind: Mind): Vec {
       // taken at the touch alone, game-plan/BALANCE-build.md l.118). A goal a look ahead off or farther, and a
       // goal that is no thing lying (the place beside an elite, round the boss, a body) are judged as before.
       // To undo: `near` = 1.
-      const near = taken && goalD < reach ? goalD / reach : 1;
+      // THE STAND TAKEN (the switch Mind.takesStand, off in every stored, judged and table ride; row O3749 of
+      // work/OWED.md, the fault F2): the stand beside an elite (goalOf, fightElite) is judged as a thing to
+      // take is, by the place that far along the heading, from one thought's ride off it on; nearer than
+      // that he is at it and it is judged as before, so he stands.
+      // PICK (the plan gives the rider no rule of steering and no stand beside an elite; the stand is the
+      // PICK in goalOf): off, a stand nearer than half a look ahead holds him where he is, as a food did
+      // (above): every heading's place lies farther from it than he stands. So the stand he chose is a
+      // stretch of a look ahead across, from deep under the elite's walk to where his weapon does not
+      // reach it, and he stands anywhere in it (LA2.5, seeds 1 and 2 of the stored record of Dec 12, 2026:
+      // the stand his goal in 38 and 66 of the 80 thoughts before the alpha's first touch, he 1.08 from
+      // its middle where the stand is 1.69, no steer at all in 34 of the 80; work/reports/riders_builder.md,
+      // RIDERS-CX and RIDERS-CZ). Where the stand lies behind a solid his goal is the place beside the
+      // solid (above) and this does not hold. To undo: the switch off.
+      const stood = mind.takesStand && told.stand && goal === wanted && goalD >= state.build.derived.mountSpeed / OWN.thinksPerS;
+      const near = (taken || stood) && goalD < reach ? goalD / reach : 1;
       // PICK (the plan gives the rider no rule of steering): the way a heading makes toward such a near thing is counted as the same share of a whole look ahead
       // (divided by `near`): the thing pulls as hard at any distance inside the look ahead as it does one
       // look ahead off. Counted in L as it was, its pull shrank as he neared it, and gems that the place one
