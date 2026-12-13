@@ -1,5 +1,254 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 221: NO MOVER (ONE NEW TEST FILE AND THIS RECORD; NO LINE OF THE RULES). THE KEEPER'S LIST OF 2:31 AM (3), THE REST: 40 CONTROLS OVER 12 TEST FILES, 38 RED AT THE EXPECT AIMED AT, ONE GREEN (p2), ONE THAT DID NOT END (l3, NO VERDICT); THE GREEN ONE ANSWERED BY A NEW GUARD, part-left-standing.test.ts
+
+WRITTEN 3:29 AM MT, Dec 13, 2026 (clock read 3:29:25). Branch `agent/boss_builder-o3030-one`, one commit over
+9bdfce0cda56c5e5c154fcef9f2d10312dcc1f81 (J 220). Never rebased, never forced, no amend. NO MOVER: one new
+test file and this record; no line of src, no stored ride, MANIFEST not touched.
+
+### WHAT IS IN THE COMMIT
+
+- `tests/sim/boss/part-left-standing.test.ts` (NEW, mine, in my own folder): 118 lines, 2 clauses, md5
+  591968e37c98d8d2acd44c4e748b6932. It asks the frame's own fade of a part its role left standing
+  (`src/sim/boss/index.ts` clearMade, l.4628 to l.4635), which no test asked before (control p2 below). The
+  part is one no role knows: the test lays it beside the Warlord's standard through the roles' own `addPart`
+  (role.ts, J2's; read, not changed), under a name of the test's, a target as the planted standard is, of
+  the standard's own radius and health. No number of the game is typed. It sets a named limit of 240,000 ms.
+  MY CHOICE, no pick against a card: to undo, the one file is taken out.
+- This record.
+
+No file of another owner is changed. The new file imports `addPart` and `isPart` (role.ts) and `warlordOwn`
+(warlord.ts), J2's: said to him in one line at the push.
+
+### UNDER WHOSE LINES THE CONTROLS RODE
+
+Tree of every ride: 9bdfce0cda56c5e5c154fcef9f2d10312dcc1f81, with the one turn named at each line; from
+3:26 AM with the new file laid (not yet in a commit). Each ride ONE test file alone by
+node_modules/.bin/vitest with --fsModuleCache=false, niced, nothing beside it. Controls in NO commit; after
+each the turned file laid back and its md5 read back (`src/sim/boss/index.ts`
+749f35761bfb55bbb2b4bd24cd445465 every time), status `?? node_modules` alone (from 3:26 AM with the new file).
+
+- K1's line of 12:35:03 AM (by floor reader 9): "a clause that was green on its first ride and has no
+  control has shown no teeth ... It is OWED: one control for each ... new clause, a single ride each under
+  S3 with one line of his own test or of the thing it asks turned and laid back, in no commit, each looked
+  for red; the figures into his next record."
+- Floor reader 9's line of 3:09:29 AM (READ): "one file alone, niced, not under 1,900 MB free ... nothing
+  beside it, one try a control, NOT if your seat is asked for or rides a part of a cut: then the step is
+  K1s". The controls b1 to b3 rode at 3:00 to 3:01 AM, before his PASSED of 3:01:14 AM and that line, under
+  the line I STATED from my notes as his of 1:51:03 AM (he holds no note of that minute).
+- From 3:22:44 AM, K1's bound: "THE BOUND IS 120 SECONDS for one control on your seat ... by the timeout
+  tool with its kill 10 s after, never by hand." Laid as `timeout -s TERM -k 10 120` round the one vitest.
+  l4 to l6, bs1 to bs4 and n1 to n5 rode under it; none was ended by it.
+- Floor reader 9, 3:21:39 AM: before a control that takes out a line which ends a state or a wait, the
+  test's loop is read for what bounds it. Read so for l4 (below); none of the others after it takes out
+  such a line.
+
+SET RIGHT, a figure I gave K1 at 3:21:46 AM: I wrote "the 33 controls that ended took 3 to 10 seconds
+each". By this record and J 220's it was 34 controls (8 of J 220, 26 of this record before l3), and by
+the clock read before and after each (with the three seconds my script waits) they took 3 to 18 seconds
+(b1 18 s, k1 15 s). The bound of 120 seconds is K1's and stands; told to him and floor reader 9.
+
+### THE CONTROLS, FILE BY FILE (the keeper's order)
+
+"aimed" is the expect the turn was aimed at; "red at" is where it came red (the lead's bb120 (3)). Where a
+turn reddened more expects than the one aimed at, each is named. Lows are the least free disk of the ride.
+
+`tests/sim/boss/entry-first-key-holds-the-spawn-line.test.ts` (93947543b628f3b6e4ec204d6dc7fb95; 12
+clauses), its clause (B):
+
+| control | hours | the turn | exit | aimed | red at | low |
+|---|---|---|---|---|---|---|
+| b1 | 3:00:08 to 3:00:26 AM | index.ts l.831, the stage 'fight' to 'warning' | 1 | l.232 | 11 failed, 1 passed of 12: (B) at l.232 "expected false to be true"; the ten (C) at l.246 | 2,245 MB |
+| b2 | 3:00:39 to 3:00:51 AM | index.ts l.830, the fight's enemyId set to -1 | 1 | l.233 | 11 failed of 12: (B) at l.233 "expected '' not to be ''"; the ten (C) at l.242 | 2,245 MB |
+| b3 | 3:01:00 to 3:01:12 AM | the test's l.179, the span without the key (`span = w.entry`) | 1 | l.234 | 1 failed, 11 passed: (B) alone at l.234 "expected 60 to be greater than 60" | 2,245 MB |
+
+NOT SHOWN RED of (B): l.226, l.227, l.231 (the lock is found: a ride with no lock runs each level to its
+cap; not ridden).
+
+`tests/sim/boss/giant-helper-child.test.ts` (c20c4d6b2b75b22d2cf829447df685b6; 4 clauses):
+
+| control | hours | the turn | exit | aimed | red at | low |
+|---|---|---|---|---|---|---|
+| h1 | 3:02:19 to 3:02:25 AM | index.ts l.3578, the room one less (`cap - live - 1`) | 1 | clause 1, l.66 | 4 failed of 4: clause 1 at l.66 "expected 5 to be 6"; clause 2 at l.76; clause 3 at l.89; clause 4 at l.107 | 2,265 MB |
+
+NOT SHOWN RED of clause 1: l.64, l.67.
+
+`tests/sim/boss/sinkhole-two-disks.test.ts` (995240fffb6af95faff31bd63274b053; 42 clauses), its three soft
+expects:
+
+| control | hours | the turn | exit | aimed | red at | low |
+|---|---|---|---|---|---|---|
+| s1 | 3:03:15 to 3:03:21 AM | the test's l.216, three faults laid on one line (`r.end = tick + r.gone.push('control') + r.late.push('control')`) | 1 | l.257, l.258, l.261, each where the other two fail | 36 failed, 6 passed of 42: l.257, l.258 and l.261 each in all 36 (l.257 in 25 blocks of the log, their messages differ; l.258 and l.261 once each under 36 FAIL heads) | 2,259 MB |
+
+NOT SHOWN RED where another fails: l.252, l.254.
+
+`tests/sim/boss/breaker-la8.test.ts`, O679's three clauses: NOT RIDDEN in this lot. SET RIGHT for the
+keeper's sheet 3 (its A5): they are SHOWN RED by this report's own words at 9bdfce0c l.14546, "MEASURED to
+bite, three mutants of index.ts `stuns`, 3 of 3 red". STATED from the record, an older tree, not ridden now.
+
+`tests/sim/boss/escape-gems.test.ts` (530026784556db9c8d72fee46ed1e8f6; 11 clauses; the sheet's old l.124
+is now l.166 and l.167):
+
+| control | hours | the turn | exit | aimed | red at | low |
+|---|---|---|---|---|---|---|
+| e1 | 3:04:15 to 3:04:22 AM | the test's l.165, the reach negated | 1 | l.166 | 2 failed, 9 passed of 11, both at l.166 "expected 0.001 to be less than -1.5" | 2,258 MB |
+
+NOT SHOWN RED: l.167. READ: it cannot come red where l.154 and l.166 hold.
+
+`tests/sim/boss/field-walls.test.ts` (3bc59ffd6d01564b8cb4a12a8161f305; 11 clauses):
+
+| control | hours | the turn | exit | aimed | red at | low |
+|---|---|---|---|---|---|---|
+| f1 | 3:05:00 to 3:05:06 AM | index.ts l.718, the band negated (w6's turn of J 220) | 1 | l.320 | 1 failed, 10 passed: the lattice clause at l.320, the row Walled Courtyard LA1.3 Breaker | 2,259 MB |
+| f2 | 3:05:19 to 3:05:25 AM | index.ts l.718, the band negated for a Runner alone | 1 | l.320, a Runner's row | 1 failed, 10 passed: l.320, the row Walled Courtyard LA1.3 Runner; the two Breaker rows before it read green | 2,258 MB |
+| f3 | 3:05:34 to 3:05:40 AM | the test's l.442, `giantOf !==` to `===` | 1 | l.445 | 1 failed, 10 passed, at l.445 | 2,258 MB |
+
+SET RIGHT for the keeper's sheet 3 (its A8): the two Twin clauses were red by four mutants (this report at
+9bdfce0c l.13686, "4 of 4 red"; STATED from the record). The giant's clause and the Runner's rows had none:
+f2 and f3 now. NOT TURNED: the wait at l.302 reads as the wait of ringspot-wall-solids read before J 220
+(the ring stands from the warning's first tick); it is left, a lattice of thousands of places where the
+knight does not move.
+
+`tests/sim/boss/middle-boss-fall.test.ts` (5623c4f52cb751bd0993229ae993855d; 8 clauses), index.ts `falling`
+(l.4803) turned, never the switch (the lead's pr249 (7)):
+
+| control | hours | the turn | exit | aimed | red at | low |
+|---|---|---|---|---|---|---|
+| m1 | 3:06:34 to 3:06:40 AM | l.4810, `<` to `<=` | 1 | l.55 | 4 failed, 4 passed of 8: the giant, the two caught Runners and "after a Runner", each at l.55 "the tick the fall ends" | 2,260 MB |
+| m2 | 3:06:46 to 3:06:52 AM | l.4805 without `|| state.clock.held === 'cleared'` | 1 | l.119 | 1 failed, 7 passed: the last boss, l.119 | 2,257 MB |
+| m3 | 3:06:57 to 3:07:03 AM | l.4807, the first kill for the last | 1 | l.51 (called at l.131) | 1 failed, 7 passed: "after a Runner that got away", l.51 "tick 0 of the fall" | 2,259 MB |
+| m4 | 3:07:21 to 3:07:27 AM | l.4677, the escape pushes the tick and not GOT_AWAY | 1 | l.104 | 1 failed, 7 passed: "a Runner that got away", l.104 | 2,258 MB |
+| m5 | 3:07:34 to 3:07:40 AM | l.4808 taken out | 1 | l.79 | 1 failed, 7 passed: the giant's clause at l.79 | 2,260 MB |
+
+NOT SHOWN RED: clause 1 (the switch; not turned); clause 2 (l.66, l.71, l.73); l.49, l.54, l.57, l.78,
+l.81, l.101, l.102, l.113, l.118, l.127, l.129.
+
+`tests/sim/boss/part-death.test.ts` (4f4924a2969f25acd6939b20b831eb55; 6 clauses):
+
+| control | hours | the turn | exit | aimed | red at | low |
+|---|---|---|---|---|---|---|
+| p1 | 3:08:08 to 3:08:14 AM | index.ts l.4634, `departs(state, part, false, null);` taken out | 1 | l.78 (the ONE record of the part) | 6 failed of 6, each at l.78 "expected [] to deeply equal [ { enemyId: 2, …(8) } ]" (called at l.111, l.122, l.129) | 2,258 MB |
+| p2 | 3:08:20 to 3:08:26 AM | index.ts l.4632, the frame's fade of a part (`ctx.modules.enemies.remove(state, ctx, part.id, 'faded');`) taken out | 0 | l.74, l.94 | NOTHING: 6 PASSED of 6. NOT AS LOOKED FOR | 2,259 MB |
+
+p2 was named at once to floor reader 9 and K1 (3:08:37 AM) and to the lead (3:09:54 AM); floor reader 9,
+3:09:29 AM: no stop. Its cause, READ and not measured: the Warlord's own `died` (warlord.ts l.2351) calls
+`fadePart`, and role.ts l.1654 hands the standard to enemies.remove before the frame comes to it, so the
+frame's line is never reached for that part. So: index.ts l.4630 to l.4633 are NOT SHOWN RED by
+part-death.test.ts, and no teeth are claimed for that fade from that file. The new guard below is red on it.
+
+`tests/sim/boss/plain-kit-count.test.ts` (bae00321ab7d06e66fd9ed2bcea3654e; 2 clauses; the real loop),
+`src/sim/boss/roles.ts` (mine; 94b6b8e677d7ab43be2b448b4bae547c, laid back and read back) turned:
+
+| control | hours | the turn | exit | aimed | red at | low |
+|---|---|---|---|---|---|---|
+| k1 | 3:09:30 to 3:09:45 AM | roles.ts l.86, `looseDrum()` out of the Breakers' signs | 1 | l.158, l.198 | 2 failed of 2: the table at l.158 "expected [ …(5) ] to deeply equal []"; the play at l.198 "expected [ 'LA8.3 Gold-Seam Titan (Breaker)' ] to deeply equal []" | 2,249 MB |
+
+NOT SHOWN RED: l.138, l.139, l.140, l.159, l.161, l.196, l.197, l.199.
+
+`tests/sim/boss/call-marks-birth.test.ts` (c676c620f9383fd7e07faffa47cf751d; 6 clauses), index.ts
+marksAtBirth (l.3612) and entryOf (l.3694):
+
+| control | hours | the turn | exit | aimed | red at | low |
+|---|---|---|---|---|---|---|
+| c1 | 3:10:20 to 3:10:27 AM | l.3615, `<= e.radius` to `<` | 1 | l.176 | 5 failed, 1 passed of 6: l.136, l.144, l.150, l.176 and l.194 (clause 4 green). Red at the expect aimed at, and at four more | 2,259 MB |
+| c2 | 3:10:46 to 3:10:49 AM (by the times of the diff's and the log's writing: I cut the clock off the screen) | l.3615, `!e.gone &&` out | 1 | l.150 | 2 failed, 4 passed: l.150 and l.156 | 2,258 MB |
+| c3 | 3:11:08 to 3:11:14 AM | l.3618, `kept.length === 0` to `< 0` | 1 | l.156 | 1 failed, 5 passed: clause 4 at l.156 "expected [] to be null" | 2,259 MB |
+| c4 | 3:11:19 to 3:11:25 AM | l.3622, `told.marks = kept` to `told.marks = told.marks` | 1 | l.144 | 3 failed, 3 passed: l.144, l.150 and l.185 | 2,259 MB |
+| c6 | 3:11:30 to 3:11:37 AM | l.3699, `>=` to `>` | 1 | l.193 | 1 failed, 5 passed: clause 6 at l.193 | 2,257 MB |
+| c7 | 3:11:41 to 3:11:48 AM | l.3699 without the clearance of the mark | 1 | l.203 | 1 failed, 5 passed: clause 6 at l.203 | 2,258 MB |
+| c8 | 3:11:54 to 3:12:00 AM | l.3702, `+ EDGE` to `- EDGE` | 1 | l.205 | 1 failed, 5 passed: clause 6 at l.205 "expected 1.9999999990686774 to be greater than or equal to 2" | 2,258 MB |
+
+No c5 was ridden. NOT SHOWN RED: l.92, l.95, l.97, l.134, l.135, l.143, l.149, l.155, l.157, l.163, l.173,
+l.174, l.175, l.184, l.192, l.202, l.206.
+
+`tests/sim/boss/loop.test.ts` (d58c661be4993419093cbb7ded17a466; 3 clauses):
+
+| ride | hours | the turn | exit | aimed | red at | low |
+|---|---|---|---|---|---|---|
+| l1 | 3:12:24 to 3:12:30 AM | index.ts l.4819, `state.fightsDone.push(fight.fight);` out | 1 | l.100 | 2 failed, 1 passed of 3: clause 2 at l.100, clause 3 at l.185 | 2,259 MB |
+| l2 | 3:12:45 to 3:12:54 AM | index.ts l.5325, `state.clock.held = 'warning';` out | 1 | l.72 | 2 failed, 1 passed: clause 1 at l.72 "expected 'none' to be 'warning'", clause 2 at l.97 "expected 18180 to be 18000"; clause 3 green | 2,248 MB |
+| l3 | 3:13:00 to 3:20:43 AM | index.ts l.5315, `state.due.bossWarning = null;` out | 143 | l.73 | NO VERDICT. The ride DID NOT END: ended by my own TERM to the one vitest at 3:20:41 AM, after 7 min 41 s; the log holds the RUN head alone | 2,249 MB |
+| base | 3:22:41 to 3:22:50 AM | none: the file as it lies | 0 | - | 3 passed of 3, Duration 5.05 s | 2,233 MB |
+| l4 | 3:22:59 to 3:23:08 AM | index.ts l.4903, `state.clock.held = 'none';` out | 1 | l.98 | 2 failed, 1 passed: clause 2 at l.98 "expected 'fight' to be 'none'", clause 3 at l.181 "expected undefined to be 'clear'" | 2,233 MB |
+| l5 | 3:23:22 to 3:23:28 AM | index.ts l.4899, the middle boss's `chests.drop` out | 1 | l.205 | 1 failed, 2 passed: clause 3 at l.205 "expected [] to deeply equal [ 'boss' ]" | 2,243 MB |
+| l6 | 3:23:34 to 3:23:40 AM | index.ts l.4861, `xp: worth / places.length` to `xp: worth` | 1 | l.202 | 1 failed, 2 passed: clause 3 at l.202 "expected 288 to be close to 12" | 2,243 MB |
+
+l3, A READ NOT AS LOOKED FOR: named at once to floor reader 9 (HIGH), K1 and the lead (3:20:58 AM). MEASURED:
+begun 3:13:00 AM, ended by TERM 3:20:41 AM, exit 143, no verdict; nothing removed; index.ts laid back and
+its md5 read back; nothing alive after. Its cause is UNKNOWN (K1, 3:22:15 AM; floor reader 9, 3:22:26 AM).
+My reading beside it, a reading and no cause: with the due never cleared the warning is entered anew on
+every step, and the test's `stepUntil` is bound in ticks and not in time. It is not ridden again as it
+stands (floor reader 9, 3:21:39 AM). l.73 is NOT SHOWN RED. The base ride rode under K1's first line of
+3:22:15 AM, before his second reached me. l4 takes out a line that ends a hold: READ before the ride, clause
+2 ends at its first read after the kill, and clause 3's loop is bound in calls and is fed nothing anew; it
+ended in nine seconds.
+
+NOT SHOWN RED: l.71, l.73, l.77, l.78, l.79, l.81, l.82, l.86, l.87, l.88, l.99, l.103, l.107, l.110,
+l.182, l.183, l.184, l.188, l.189, l.196, l.197, l.199, l.200, l.201, l.203, l.206, l.209, l.210, l.212,
+l.216.
+
+`tests/sim/boss/barrier-sides-six-signatures.test.ts` (a0f4d5a2498b41cb1421f65b8c00f6f5; 4 clauses; its
+clause 4 asks the judge's own teeth inside the file):
+
+| control | hours | the turn | exit | aimed | red at | low |
+|---|---|---|---|---|---|---|
+| bs1 | 3:23:52 to 3:23:58 AM | the test's l.84, the roles' makers without 'skylord.ts' | 1 | l.278 | 1 failed, 3 passed of 4: clause 1 at l.278 | 2,242 MB |
+| bs2 | 3:24:10 to 3:24:16 AM | `src/sim/boss/breaker-la7.ts` (mine) l.139, the stone's radius `/ 2` to `/ 4` | 1 | l.261 | 1 failed, 3 passed: clause 3 at l.261 (the judge, called at l.318) "a solid's depth against its maker's least, standing stone, land 7: expected 0.75 to be greater than or equal to 1.499999999" | 2,242 MB |
+| bs3 | 3:24:30 to 3:24:36 AM | the test's l.225, the mirror's two lengths in the other order | 1 | l.301 | 1 failed, 3 passed: clause 2 at l.301 "mirror: long against deep: expected 0.3 to be greater than or equal to 1" | 2,243 MB |
+| bs4 | 3:24:55 to 3:25:01 AM | breaker-la7.ts l.154, `!placeFree` to `placeFree` (no stone is driven in) | 1 | l.316 | 1 failed, 3 passed: clause 3 at l.316 "standing stone, land 7: raised: expected 0 to be greater than 0" | 2,242 MB |
+
+breaker-la7.ts laid back after each, md5 21e6e39fadb361d6af267bc7f9c6c9ca read back. NOT SHOWN RED: l.114,
+l.130, l.151, l.155, l.164, l.165, l.177, l.211, l.257, l.258, l.259, l.262, l.263 (by a maker; the judge's
+own refusals are asked by clause 4), l.275, l.280, l.281, l.289, l.290, l.295, l.297, l.298, l.317.
+
+### THE NEW GUARD, `tests/sim/boss/part-left-standing.test.ts`
+
+Two clauses, a middle boss and the level's last boss: on the tick the Warlord is killed, the part no role
+knows is off the field (l.98), no target (l.99), handed to enemies.remove once as faded (l.100), has ONE
+record in state.departed, whole (l.102), is never handed to enemies.kill (l.106) and is named by no
+enemyKilled (l.107); the standard beside it goes as before (l.110 to l.112).
+
+| ride | hours | the tree | exit | aimed | result | low |
+|---|---|---|---|---|---|---|
+| first 1 | 3:26:09 to 3:26:15 AM | the first text (115 lines, fdc48ee3a08ea0a6343bc584027430ac) | 0 | - | 2 passed of 2 | 2,244 MB |
+| n1 | 3:26:24 to 3:26:30 AM | first text; index.ts l.4630 to l.4633 out | 1 | its l.95 (now l.98) | 2 failed of 2, both at its l.95 "the part no role knows is off the field: expected false to be true" | 2,242 MB |
+| n2 | 3:26:36 to 3:26:42 AM | first text; index.ts l.4632 out (p2's turn) | 1 | its l.95 (now l.98) | 2 failed of 2, both at its l.95 | 2,242 MB |
+| final 1 | 3:26:54 to 3:27:00 AM | the text of the commit (118 lines, 591968e3) | 0 | - | 2 passed of 2, Duration 2.23 s | 2,243 MB |
+| n3 | 3:27:08 to 3:27:14 AM | final text; index.ts l.4631, `part.targetable = false;` out | 1 | l.99 | 2 failed of 2, both at l.99 "the part no role knows is no target: expected true to be false" | 2,242 MB |
+| n4 | 3:27:20 to 3:27:26 AM | final text; index.ts l.4634, `departs(state, part, false, null);` out | 1 | l.102 | 2 failed of 2, both at l.102 "its one record: expected [] to deeply equal [ { enemyId: 3, …(8) } ]" | 2,242 MB |
+| n2b | 3:27:31 to 3:27:37 AM | final text; index.ts l.4632 out (p2's turn) | 1 | l.98 | 2 failed of 2, both at l.98 | 2,242 MB |
+| n5 | 3:27:50 to 3:27:57 AM | final text; index.ts l.4632, 'faded' to 'clearedOnScreen' | 1 | l.100 | 2 failed of 2, both at l.100 "expected [ { id: 3, how: 'clearedOnScreen' } ] to deeply equal [ { id: 3, how: 'faded' } ]" | 2,243 MB |
+
+Between the first text and the final one: the part is made a target as the standard is (one line and its
+comment) and one expect reads that before the kill (l.82), so that l.99 can come red (n3). The turn that
+part-death.test.ts stayed green under (p2, l.4632 out) is RED here, on the final text (n2b, l.98).
+NOT SHOWN RED: l.66, l.80, l.81, l.82, l.83, l.84, l.85, l.92, l.106, l.107, l.110, l.111, l.112, l.114,
+l.115.
+
+The type check, alone: 3:28:04 to 3:28:28 AM, node_modules/.bin/tsc --noEmit -p ., exit 0, no line; free
+2,248 MB before and after.
+
+### EVERY FILE RIDDEN IN THIS LOT
+
+entry-first-key-holds-the-spawn-line, giant-helper-child, sinkhole-two-disks, escape-gems, field-walls,
+middle-boss-fall, part-death, plain-kit-count, call-marks-birth, loop, barrier-sides-six-signatures,
+part-left-standing (all under tests/sim/boss, each alone), and the type check once. Of these, ridden with
+nothing turned: loop.test.ts once and the new file twice; the other ten were ridden with a turn alone, in
+this lot. NOT RUN: tools/skips.mjs (no skip is laid or lifted), breaker-la8.test.ts, the whole list, any
+folder, the browser, the stills tool, tests/ui/carry.test.ts and carried-blanks.test.ts.
+
+### THE COUNT
+
+40 controls: b1 to b3, h1, s1, e1, f1 to f3, m1 to m5, p1, p2, k1, c1 to c4 and c6 to c8, l1 to l6, bs1 to
+bs4, n1, n2, n3, n4, n2b, n5. 38 came red at the expect aimed at. p2 came green. l3 gave no verdict.
+MEASURED on 9bdfce0cda56c5e5c154fcef9f2d10312dcc1f81 with the turn named at each, Dec 13, 3:00 to 3:28 AM.
+
+### WHAT STAYS OPEN, BY NAME
+
+- loop.test.ts l.73: NOT SHOWN RED (l3 did not end). An aim that ends is named to floor reader 9 first.
+- field-walls.test.ts l.302: the early wait, not turned.
+- The expects listed NOT SHOWN RED under each file.
+
 ## J 220: NO MOVER (ONE TEST FILE AND THIS RECORD; NO LINE OF THE RULES). THE KEEPER'S LIST OF 2:31 AM (3), ITS FIRST TWO FILES: CONTROLS FOR ring-gate AND ringspot-wall-solids; ONE CLAUSE HAD NO TEETH UNDER FOUR AIMS, SHOWN RED UNDER THE FIFTH; ITS WAIT SET RIGHT
 
 WRITTEN 2:58 AM MT, Dec 13, 2026 (clock read). Branch `agent/boss_builder-o3030-one`, one commit over
