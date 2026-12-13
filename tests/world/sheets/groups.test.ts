@@ -284,6 +284,10 @@ describe('the game\'s own pack of land 1', () => {
 
   // The three clauses below ask nothing where the land's pack is not on disk (a land passed by whole). That is so
   // only while the list of the packs does not name the land: a land the list names and the folder lacks is a fault.
+  // PICK (src/world/sheets/load.ts l.159, of `PACKS`, "The app's door asks for a pack of this list alone"): `and only
+  // there` is asked too, of this land alone: its pack on disk with the list not naming it is a pack no page asks
+  // for, and it is called a fault here. No line of the plan says so. To undo: the one expect below asks the first
+  // half alone, `if (list.includes('la1')) expect(json).not.toBeNull();`.
   it('lies on disk where the list of the packs names the land, and only there', () => {
     const list = (JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs;
     expect(json !== null).toBe(list.includes('la1'));
