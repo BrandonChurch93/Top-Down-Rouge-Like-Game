@@ -4,6 +4,70 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O3561, THE HEAD: the tests commit made, the four made commits of the kit's round, the picture memory (written 8:10:05 AM Dec 13, 2026, a clock read)
+
+All LOCAL when this was written; no push before floor reader 5's PASSED of the last sha and K1's list.
+
+| what | sha | paths, in and out |
+|---|---|---|
+| the red | `2dfa767f9a2e3416bf9048401de696b0563a869d` | the failing test first |
+| the cure | `531b1d90ee89df7f62ec1f23aa0f6c9e2fd0afce` | 174 paths, 201,007 in, 7 out |
+| its record | `545f5598e90dbf2dfdb8843e695556db7ea5f571` | this file, 78 in |
+| the tests commit | `884451954a688681a8a576387a5721421be0cfdc` | `tests/ui/binders/store.test.ts` 63 in 21 out; this file 124 in |
+| made 1, the kit's maker | `f438e87dd89e0b4b269c558749dc30983f558e42` | `public/assets/ui/kit/register.json` 2 in 0 out; `public/assets/ui/pack.json` 2 in 2 out |
+| made 2, the owed table | `294ec65564d68b7fb9977bb2f24a1053673ad6e3` | `assets-src/ui-kit/owed/ICONS-OWED.md` 4 in 4 out |
+| made 3, the base table | `ed7c9ab74d982bb97a50f7b166187421fafea5c1` | `assets-src/ui-kit/BASE-TABLE.md` 1 in 1 out |
+| made 4, the parts' screens | `c206d56a727a0148d81a23e0bba509d9b0c50a64` | `parts/SCREENS.md` 2 in 2 out |
+
+THE CLOCKS OWED BY THE ENTRY BELOW. Floor reader 5's GO for the tests commit: 7:55:25 AM; its script ran 7:55:36 to 7:55:39 AM, exit 0.
+The plain ride after maker (D) is written below as ended 7:49:22 AM: that is the clock read in the same call right after the ride
+ended; the ride's own print holds no clock. K1's YES by the five sums: 7:58:12 AM, live at 7:59:00 AM when the kit builder's answer lay
+with him; floor reader 5's GO for the four calls: 7:59:13 AM; the calls ended 7:59:30, 7:59:41, 7:59:49, 7:59:59 AM, each exit 0, tree
+equal to write-tree, the status after the fourth 0 lines.
+
+THIS HEAD CARRIES MORE THAN THIS ROW. It stands over `a5112acefe1ac0190abd6d057e8799db2944668d` (the record of O3467). MEASURED on my
+tree: `src/ui/layouts/main_menu` holds 1,020 files; the kit builder reads 300 on his tree with main `48c727d8` under it (STATED, his,
+7:56:52 AM). Floor reader 5, 8:01:05 AM: "K1 has said 645d1f08 does not lie under main". What lies under main is K1's to read for the
+list; on my seat it is UNKNOWN (I fetch nothing).
+
+THE TRIM CHECK'S ONE TIME THAT DIFFERS (E). On my tree: "kit/button.gold.png [...] drawn at 1.1000 times that cut (3840 x 2160;
+main_menu/cannot_save_longest_not_approved_computer_t150)"; on the kit builder's 1.0800. That file was last moved by
+`645d1f080a62a3ce2855e832333cbceb00a87722`, not by this row. The kit builder's words:
+
+```text
+--- THE KIT BUILDER to G2, 7:55:54 AM MT Dec 13, on (E), the trim check (its opening and close, word for word) ---
+"O3561 (E), the trim check: NO STOP BY MY TERM 3. THE SEVEN NOTES STOOD SO BEFORE YOUR HEAD: MEASURED in my own print of that check on my seat (/tmp/k10/trim_check.out, written 1:52 AM MT today on b61cf833, the kit's line with main 48c727d8 under it; exit 0) [...] the same last line but for ONE count: mine read 124769 places, yours 194825. [...] My owner's yes stands; the rest is K1's and floor reader 5's."
+--- THE KIT BUILDER to G2, 7:56:52 AM MT Dec 13, on the one time that differs (word for word, its core) ---
+"O3561 (E), button.gold at 1.1000: NOT A STOP by my terms. It is a NOTE of a check that ended 0 [...] MEASURED on my tree now (9ac79c56… with main 48c727d8 under it): src/ui/layouts/main_menu holds 300 files and NOT cannot_save_longest_not_approved_computer_t150.json; my widest draw of that picture was kit_swatch/swatch_computer at 1.0800. So the 1.1000 is of a carried layout your head holds and mine does not (your 645d1f08, not of O3561, as you say), and the 70,056 more places agree with trees that differ by more than this row. It is MINE TO READ when that layout lies under main, as a row of my own [...] My owner's yes for the four made files stands; go on by K1's and floor reader 5's lines."
+```
+
+THE PICTURE MEMORY. `node src/app/doorways/picture-memory.mjs --check` on `c206d56a727a0148d81a23e0bba509d9b0c50a64` (K1's line, 7:58:12 AM;
+public laid whole, 446 paths, 0 not laid), ended 8:00:13 AM: EXIT 1, "pipeline/PICTURE-MEMORY.tsv is not current: make it again", peak
+290.5 MB of 300 MB, one line SAID ("pipeline/PICTURE-MEMORY.page.json is a record of another tree: played on 16f82feeb90c, this tree is
+60417d28a458"). Made anew on K1's line of 8:02:26 AM (exit 0, 10 in 10 out, check after exit 0 "PASS", the peak unmoved), read, and PUT
+BACK on his line of 8:09:04 AM by `git restore` of that one path (md5 5d335524ce792abb3f97211455a80766 again, status 0 lines, 8:09:11 AM):
+"NO fifth commit". In one sentence: **the ledger stands not current under this head since the kit's commit
+`600659c0b37886a60e510df3819fb27c858cc609` ("KIT 185 pack: [...] the round seat of a button's icon at 337 x 330"), not of this row,
+K1's to place with the kit's line.** MEASURED: all ten lines that the making moved follow from `assets/ui/kit/button.seat.webp` (241 x
+236 in the ledger, 337 x 330 on this tree); the ledger's last making `600012b6314e6d71055b6979aa9273ebff9108a3` lies under `600659c0`;
+no file of `src/ui/layouts/store` names that picture. THE HEAD IS A MOVER all the same (the pack's row of the register moved).
+
+THE HEAD'S NOTE (for the hand-in g2s210):
+- 84 new carried files of the Store, 2,219,149 B (MEASURED, the makers' print), fetched with the Store alone (READ: the glob of
+  `src/app/map_store.ts`, `src/ui/layouts.ts` l.190 to l.213); 28 lines more in `src/ui/layout-names.json`, which is in the first load.
+- One row of the stock under the notice on the 2556 x 1179 window: 161 px at the first Text size, 315 px at the largest (page facts of
+  my stills run 2, `/tmp/g2u/facts.json.txt`: STATED, a builder's probe, no test holds the figures).
+- A press is taken where at least half a row is in sight (READ: `src/ui/compose.ts`, `IN_SIGHT = 1/2`).
+- THE KEYS AND THE PAD: one path, `src/app/game.ts` l.1546 to l.1562 `placesFor(on, scrollAt)`. By my scratch probe, ridden alone at
+  7:25 AM (exit 0, 2 passed; its text 57 lines kept at `/tmp/g2w/zz-probe-reach.test.ts.txt` md5 cf1b63652b674302572253fde39c970a, its
+  log md5 3e45a6c3b66782329f67299861b925d4), under the storage's notice 1,356 of 1,356 controls of the Upgrades' lists that are not
+  whole at rest are brought whole by the focus's one move, in all 12 groups of window and Text size (0 not brought); the first single
+  buy, Revive, 144 of 144. STATED: a probe taken out of the tree again, held by no test; it can be laid as one.
+- Borne out beside it and given to the keeper (rows O3651, mine, and O3652, 6:54 AM): the buy prompt of a single purchase lays its first
+  sentence over its box; the picked Level Up card does not fly at larger Text sizes on computer and iPad.
+- NOT DONE, named gaps of the cure: under the other tab's notice no form of the Store is composed; `focus_tab_stock_buy` and
+  `preview_turned` under the storage's notice are bound from the calm file.
+
 ## O3561, THE TESTS COMMIT ON TOP: a clause of tests/ui/binders/store.test.ts turned (pr238), my slip, the owners' yeses (written 7:52:34 AM Dec 13, 2026, a clock read)
 
 ONE COMMIT of two paths (`tests/ui/binders/store.test.ts`, this file) on top of `545f5598e90dbf2dfdb8843e695556db7ea5f571`, made only on
