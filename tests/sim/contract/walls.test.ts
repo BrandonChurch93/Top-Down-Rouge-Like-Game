@@ -97,9 +97,13 @@ describe("the walls' seam: the clip of a mark (the gate's rev brought it to the 
 
   it('the words write nothing: a state hashes as before', () => {
     const fx = makeFixture({});
+    // Row O3813: the two words are handed things of the STATE itself (its bounds; its solids, one that stops a
+    // flier and one that does not), so that a word that wrote what it was handed would move the hash.
+    fx.state.field.bounds = { x0: 0 - HALF, y0: 0 - HALF, x1: HALF, y1: HALF };
+    fx.state.field.solids = [solid('pillar', 0), solid('wall', 1)];
     const before = hashState(fx.state);
     insideBounds(fx.state.field.bounds, 0, 0, BODY);
-    fliersSolids([]);
+    fliersSolids(fx.state.field.solids);
     expect(hashState(fx.state)).toBe(before);
   });
 });
