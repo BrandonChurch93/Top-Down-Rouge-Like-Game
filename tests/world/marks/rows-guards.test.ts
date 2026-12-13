@@ -38,7 +38,7 @@ import { ANY } from '../../../src/world/index';
 import { fieldPictures } from '../../../src/world/marks/field';
 import { MARK_ROWS, STATUS_ROWS, guarded, installField, painterFaults } from '../../../src/world/marks/index';
 import { FACING, FACING_KIND } from '../../../src/world/marks/facing';
-import { FORK_TRAIL, NEUTRAL } from '../../../src/world/marks/numbers';
+import { FORK_TRAIL, GRAFT_SEAM, NEUTRAL } from '../../../src/world/marks/numbers';
 import { item } from './raster';
 import { READ_LIMIT_MS } from './limits';
 
@@ -88,6 +88,7 @@ const sized = (kind: WorldKind, more: Partial<WorldItem>): WorldItem =>
 const QUIET: readonly (readonly [string, WorldKind, string, WorldItem])[] = [
   ['the facing blade', FACING_KIND, FACING.look, sized(FACING_KIND, { look: FACING.look, angle: 0.2 })],
   ['the fork\'s trail', 'warning', FORK_TRAIL.look, { ...sized('warning', { look: FORK_TRAIL.look, x2: AT.x + 6, y2: AT.y - 5, value: 1 }), shape: 'capsule' } as WorldItem],
+  ['the graft\'s seam', 'warning', GRAFT_SEAM.look, { ...sized('warning', { look: GRAFT_SEAM.look, x2: AT.x + 2, y2: AT.y + 1, value: 1 }), shape: 'capsule' } as WorldItem],
   ...STATUS_ROWS.map(([kind, look]) => [`the status row "${look}"`, kind, look, sized(kind, { look, form: 'regular' })] as const),
 ];
 
@@ -101,9 +102,9 @@ describe('the guards of the marks\' rows (index.ts)', () => {
     }
   });
 
-  it('the test asks the rows that are no danger: the blade, the trail and every status row, more than the two', () => {
+  it('the test asks the rows that are no danger: the blade, the trail, the seam and every status row, more than the three', () => {
     expect(STATUS_ROWS.length).toBeGreaterThan(1);
-    expect(QUIET.length).toBe(STATUS_ROWS.length + 2);
+    expect(QUIET.length).toBe(STATUS_ROWS.length + 3);
     expect(new Set(QUIET.map(([, kind, look]) => `${kind} ${look}`)).size).toBe(QUIET.length);
     for (const [, , look] of QUIET) expect(look).not.toBe(ANY);
   });

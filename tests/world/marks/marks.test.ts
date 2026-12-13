@@ -9,7 +9,7 @@ import { comingHold, type ComingPart } from '../../../src/scenes/level/model';
 import * as sceneKinds from '../../../src/scenes/level/kinds';
 import { CUT_BEHIND, keptLane, laneOf } from '../../../src/scenes/level/footprint';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
-import { ACCENT_TICKS, CHEVRON, COMING, FORK_TRAIL, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, edgeLook, eliteRadiusL, flashes, paintLook, spawnMarginL } from '../../../src/world/marks/numbers';
+import { ACCENT_TICKS, CHEVRON, COMING, FORK_TRAIL, GLOW_STEPS, GOING, GRAFT_SEAM, NEUTRAL, coneShare, diskShare, edgeLook, eliteRadiusL, flashes, paintLook, spawnMarginL } from '../../../src/world/marks/numbers';
 import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, SOLID_LOOK, arena, coming, comingTopL, going, hazard, strikesNow, warning } from '../../../src/world/marks/paint';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../../../src/world/bodies/plan';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
@@ -565,7 +565,8 @@ describe('the rows', () => {
     expect(STATUS_ROWS.length).toBeGreaterThan(0);
     expect(seen.slice(dangers).every((row) => row.startsWith('status|') && row.endsWith(`|${ANY}`))).toBe(true);
     // After the facing blade the Sand-Khan's entry trails (MARKS 209; fork-trail.ts): a fight's neutral ground, a look of its own of the kind warning.
-    expect(seen.slice(0, dangers)).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|going|*', 'ring|coming|*', 'warning|facing|*', 'warning|forkTrail|*']);
+    // After them the seam of Crossed Graft (O1835; graft-seam.ts): the second neutral ground of a fight.
+    expect(seen.slice(0, dangers)).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|going|*', 'ring|coming|*', 'warning|facing|*', 'warning|forkTrail|*', `warning|${GRAFT_SEAM.look}|*`]);
     // The ring of a hit on the rider is no row of this part since MARKS 13 (index.ts, MARK_ROWS).
     expect(seen.join(' ')).not.toContain('riderHit');
     try {
@@ -843,8 +844,8 @@ describe('the source', () => {
 // scene's own list (src/scenes/level/table.ts, casesOf: "every look and form a kind's row can be asked to
 // draw, as the model writes them"); none is typed here.
 describe('every look the scene can lay on a mark has a case and draws', () => {
-  /** The look of the one ground of a fight this part paints (numbers.ts, FORK_TRAIL). */
-  const GROUND_LOOK: string = FORK_TRAIL.look;
+  /** The looks of the grounds of a fight this part paints (numbers.ts, FORK_TRAIL, GRAFT_SEAM). */
+  const GROUND_LOOKS: readonly string[] = [FORK_TRAIL.look, GRAFT_SEAM.look];
   const geometry = { x: 3, y: 4, x2: 6, y2: 5, size: 2, size2: 1, angle: 0.3, arc: 0.6, t: 0.5, value: 1 };
   for (const [kind, look, painter] of MARK_ROWS) {
     const listed = casesOf(kind as ItemKind);
@@ -866,8 +867,8 @@ describe('every look the scene can lay on a mark has a case and draws', () => {
     const aheadStatus = isList && kind === 'status' && !listed.some(([l]) => l === look);
     // A fight's neutral ground (MARKS 209, the Sand-Khan's entry trails; src/scenes/level/model.ts, fightGrounds) is
     // an item of the scene's own too, listed by the ground's word and by no table of looks: asked for its own look
-    // (fork-trail.test.ts holds the rest, the scene's listing with it).
-    const aheadGround = isList && kind === 'warning' && look === GROUND_LOOK && !listed.some(([l]) => l === look);
+    // (fork-trail.test.ts and graft-seam.test.ts hold the rest, the scene's listing with it).
+    const aheadGround = isList && kind === 'warning' && GROUND_LOOKS.includes(look) && !listed.some(([l]) => l === look);
     const ahead = aheadFacing || aheadStatus || aheadGround || (isList && look === COMING_LOOK && !('RING_COMING' in sceneKinds) && !listed.some(([l]) => l === look));
     const cases: [string, string][] = isList && !ahead ? listed.filter(([l]) => look === ANY || l === look) : look === ANY ? [] : [[look, '']];
     it(`the row ${kind}${look === ANY ? '' : ` ${look}`}: the scene names its looks, ${cases.length} cases`, () => {
@@ -883,8 +884,8 @@ describe('every look the scene can lay on a mark has a case and draws', () => {
         // The row's painter is guarded: a throw caught there would hide here, so none may have been caught.
         expect(painterFaults().slice(caught), `${kind} look "${l}" form "${form}" threw nothing`).toEqual([]);
         // The facing blade is no danger mark and has no card (facing.ts).
-        // Nor has a fight's neutral ground (fork-trail.ts).
-        if ((kind === 'hazard' || kind === 'warning') && l !== ENTRY_LOOK && l !== 'facing' && l !== GROUND_LOOK) expect(() => cardOf(it0), `cardOf, ${kind} look "${l}"`).not.toThrow();
+        // Nor has a fight's neutral ground (fork-trail.ts, graft-seam.ts).
+        if ((kind === 'hazard' || kind === 'warning') && l !== ENTRY_LOOK && l !== 'facing' && !GROUND_LOOKS.includes(l)) expect(() => cardOf(it0), `cardOf, ${kind} look "${l}"`).not.toThrow();
       }
     });
   }
