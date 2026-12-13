@@ -14,8 +14,8 @@
 // HOW: the ride of ./held-scene.test.ts (the elites' own real loop, tests/sim/enemies/elites/real-loop.ts,
 // /root/boss_builder's, read and not written; the scene's model, src/scenes/level/model.ts, the scene's seat's,
 // read and not written, ticked with every step): each of this folder's two named elites on the tree's seed,
-// plain from his land's first level and a VETERAN from the level the data names; a free ride until both cards
-// were told and he walks again, then for every state of every card and each of two places in it (its first
+// plain from his land's first level and a VETERAN from the level the data names; a free ride until every card of his
+// was told and he walks again, then for every state of every card and each of two places in it (its first
 // tick and its middle) the same ride with a Freeze laid there by the weapons' own `freeze`, called as
 // tests/sim/weapons/lr67_real_fight.test.ts calls it, and the weapons' own `showStatuses` after it. The
 // weapons lay a Freeze inside a step and write what every body shows "once a tick at the end of step 7"; here
@@ -30,7 +30,7 @@
 // by the box and never by the shapes of its look").
 //
 // WHAT IS HELD:
-//  (1) the free ride meets a tell, a strike and a recovery of both cards; nothing holds him and no ice is
+//  (1) the free ride meets a tell, a strike and a recovery of every card of his; nothing holds him and no ice is
 //      listed on it;
 //  (2) frozen, from the tick the Freeze was laid on to the tick before the body's `stunUntil`, and on no other
 //      tick: his item is listed once and the ice right after it; his item says `heldSince`, the tick it was
@@ -123,14 +123,14 @@ interface Row { readonly now: number; readonly stun: number; readonly st: string
 
 describe('the weapons\' own Freeze on a named elite on the real loop, as the scene lists it: his item, the ice after him, the box his line tells it, the thaw', () => {
   for (const { name, body, what, veteran, from, near } of CASES) {
-    it(`${name}, ${what}: frozen in every state of both cards he and his ice say the hold, he stands on one key in one box of ice, and thawed he goes on from there`, { timeout: REAL_LOOP_MS }, () => {
+    it(`${name}, ${what}: frozen in every state of every card of his he and his ice say the hold, he stands on one key in one box of ice, and thawed he goes on from there`, { timeout: REAL_LOOP_MS }, () => {
       const { clips, part, id: look } = body();
       const cards = cardsOfElite((s) => probe.ctx.ticks(s), probe.data.stepHz, name, veteran);
       const far = near ? half(eliteNumber(LASH, 'rangeFrom_L') + eliteNumber(LASH, 'range_L')) : Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
       /**
        * His ride from its first tick, the scene's model ticked with it. `freezeAt`: the tick of the ride (from 0)
        * the weapons' Freeze is laid on, and the ride goes `most` ticks; null for the free ride, which goes until
-       * both cards were told and he walks again, at most the time the level's first slot would have taken to fall due.
+       * every card of his was told and he walks again, at most the time the level's first slot would have taken to fall due.
        */
       const ridden = (freezeAt: number | null, most: number): { rows: Row[]; level: string } => {
         const { ride, level } = rideTo(name, from, far, SEED);

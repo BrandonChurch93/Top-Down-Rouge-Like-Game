@@ -10,7 +10,7 @@
 // HOW: the elites' own real loop (tests/sim/enemies/elites/real-loop.ts, /root/boss_builder's, read and not
 // written), as ./rules-word-ride.test.ts rides it: each of this folder's two named elites on the tree's seed,
 // plain from his land's first level and a VETERAN from the level the data names, the knight on his circle. A
-// free ride goes until both cards were told and he walks again, and names the ticks each state of each card
+// free ride goes until every card of his was told and he walks again, and names the ticks each state of each card
 // begins at and how long it runs. Then, for every such state and each of two places in it (its first tick and
 // its middle), the same ride again with a hold laid there, as long as the card's own tell, on the body's
 // `stunUntil`, the word the weapons write a Freeze and a stun in (src/sim/weapons/frame.ts: "The body stops
@@ -20,7 +20,7 @@
 // (src/world/bodies/big/dev/rules-word.ts: the hand's bag).
 //
 // WHAT IS HELD:
-//  (1) the free ride meets what the test means to hold, a tell, a strike and a recovery of both cards, and
+//  (1) the free ride meets what the test means to hold, a tell, a strike and a recovery of every card of his, and
 //      nothing holds him on it;
 //  (2) the hold holds him for its own length and the tick it was laid on;
 //  (3) through the hold he shows ONE pose, the key and the clip's tick of the tick the hold was laid on, at the
@@ -69,13 +69,13 @@ const said = (clips: EliteClips, m: EliteMoment, now: number): string => {
 
 describe('a named elite held on the real loop: his painter by the item\'s word and by the page\'s', () => {
   for (const { name, body } of ELITES) for (const { what, veteran, from } of RIDES) {
-    it(`${name}, ${what}: held in every state of both cards he stands on one pose, the page says the same, and thawed he goes on from there`, { timeout: REAL_LOOP_MS }, () => {
+    it(`${name}, ${what}: held in every state of every card of his he stands on one pose, the page says the same, and thawed he goes on from there`, { timeout: REAL_LOOP_MS }, () => {
       const clips = body().clips;
       const cards = cardsOfElite((s) => probe.ctx.ticks(s), probe.data.stepHz, name, veteran);
       const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
       /**
        * His ride from its first tick. `holdAt`: the tick of the ride (from 0) a hold of `hold` ticks is laid on, and
-       * the ride goes `most` ticks; null for the free ride, which goes until both cards were told and he walks
+       * the ride goes `most` ticks; null for the free ride, which goes until every card of his was told and he walks
        * again, at most the time the level's first slot would have taken to fall due.
        */
       const ridden = (holdAt: number | null, hold: number, most: number): { rows: Row[]; level: string } => {
