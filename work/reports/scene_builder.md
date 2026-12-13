@@ -5,6 +5,33 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O3480: A FOE'S SHOT OVER HIS WEAPONS' SHAPES ON THE REAL LOOP, a guard of rule 22 and eleven controls (the keeper's row O3480 and his yes of Dec 13, 2:42 AM MT; the sample mapper's draft; written Sunday Dec 13, 2026, 4:01 AM MT by the machine's clock)
+
+- THE ROW: kit/addenda/054-what-is-drawn-under-the-knight-and-what-over-him.md, rule 22. Both halves stand built under this head (252b519148dc7b574277434c875989c0b88ab63f, 8ffddee189d68a0299aa703e792059fac91eb8f0; cures fba54a5d7847f9300474667dcfba8febbf44949b, 67f190fde446e990f691524fa31dca6548116b21). Nothing of src is touched here.
+- THE TEST, tests/lands/look/foes-shots-over-the-weapons-shapes.test.ts (new, 214 lines, md5 b0c84191ae5a7abe55246684a716fcf7): the sample mapper's draft (212 lines, md5 cac022b400b005ffeab26aa3f5ce9206, his mail of 2:39 AM MT; drafted before the cure under the withdrawn row O3550) with its head mended by me to the row and the cure (a diff of 32 lines, comments and the name of the describe alone). It rides beside tests/scenes/level/shot-over-shapes.test.ts, which holds the rule on a made state.
+- WHAT IT HOLDS, on the real loop (the plan's rider of no upgrades, four rides: the first level of the first land on two seeds, the level after it on two seeds; the scene's own list on every tick of the world): l.199 no shape of his weapons is listed after a shot; l.203 no shot is listed before the knight; l.204 every missile of the rules is listed; l.209 on the two rides named to meet it, a shot and a shape over him stand in one list. Its first test (l.176 to l.182) holds the rider and the table of rides.
+- A GUARD: it lies over the cure, so no failing test can be had. MEASURED, the file alone, niced: a first try 2:45:17 to 2:45:27 AM MT ended at the load with no test begun (the read of tests/bots/files.ts l.9 opened game-plan/BALANCE.md, not laid on my seat: my cause; eight lines more laid on K1's word); then 2:47:17 to 2:52:57 AM MT, 340 s: exit 0, 11 passed of 11. On the first level, both seeds: no shot listed. On the level after it, both seeds: the shots of four attacks listed, a shape after a shot 0 times.
+- ITS TEETH, eleven controls, each alone, one turn each, the turned file laid back by its id after each (MEASURED Dec 13; ended, seconds, the red):
+  - A (src/scenes/level/model.ts: the shots' call laid before the over shapes, l.5599 and l.5665): 2:59:34 AM, 340 s: 2 failed 9 passed, at l.199.
+  - B (model.ts l.6778: shots of an odd id not listed): 3:05:29 AM, 338 s: 2 failed 9 passed, at l.204.
+  - C (model.ts l.5665: the shots' call off): 3:11:25 AM, 338 s: 2 failed 9 passed, at l.209.
+  - D (model.ts: the shots' call laid before the shapes under the knight, l.5411, and l.5665 off): 3:17:22 AM, 342 s: 4 failed 7 passed, at l.199 and l.203.
+  - E (bots/riders.ts l.193: the rider `none` handed firstRun false): 3:25:30 AM, 355 s: 1 failed 10 passed, at l.176.
+  - F (src/sim/contract/fixture.ts l.35: firstRideStart hands firstRun false): 3:31:42 AM, 360 s: 1 failed 10 passed, at l.177.
+  - G (fixture.ts l.35: firstRideStart hands keptAlive true): 3:37:27 AM, 334 s: 1 failed 10 passed, at l.178.
+  - H (the test's own startOn hands firstRun false): 3:43:51 AM, 348 s: 1 failed 10 passed, at l.179.
+  - I (the test's RIDES, row 2 to the level after the first): 3:50:02 AM, 360 s: 1 failed 10 passed, at l.180.
+  - J (RIDES, row 3 to the first level and meets false): 3:55:41 AM, 328 s: 1 failed 9 passed of 10, at l.181.
+  - K (RIDES, both meets false): 4:01:30 AM, 338 s: 1 failed 8 passed of 9, at l.182.
+  E, F and G turn files that are not mine, in scratch alone, never committed. Lowest free in a ride: 1922 MB, in K 1910 MB.
+- READ, a limit of l.204: on a tick with no shot in the list the test leaves the tick (l.139) before it counts a missile not listed, so l.204 alone does not catch a list empty of shots; l.209 does (control C).
+- MEASURED, the types, NARROW (/tmp/o3550/types11.sh, floor reader 2's GO of 3:28:48 AM MT; the new test, tests/scenes/level/shot-over-shapes.test.ts and what they reach, not the project): 4:01:42 to 4:01:44 AM MT, once: 1 fault, in the control 1, elsewhere 0; 1422 files read, 499 of the tree outside node_modules, 14 under tests/.
+- SLIPS, told: the count of controls was not named to floor reader 2 before the first rode (owned 3:31 AM MT); the first try's cause above.
+- PICKS, the sample mapper's in the test, taken as mine with the file: (1) l.20, THE RIDES: no line of the plan names a ride for a row of the list; undo: other rides in RIDES. (2) l.15, WHICH SHOT CAN HURT HIM: every item of the kind `shot` in the scene's list; undo: a narrower reading at isShot (src/scenes/level/footprint.ts). Both stand in the drafter's words ("my PICK", "my reading") and do not open with the word PICK: the form is mended with the marks after the tenth (the keeper's word of 2:42 AM MT), so the ridden bytes stay.
+- STATED, a stale word left as it is: the comment at src/scenes/level/model.ts l.7664 still says the over shapes lie over the shots; the code does not (l.5599, l.5665).
+- NOT RUN: the whole type check, every other test file, the whole npm test, npm run build, the page, every stored ride, any still.
+- MANIFEST, the stored rides, pictures: none moved (one test file and this record). A PLAYER SEES nothing new: a foe's bolt stays drawn over the knight's own weapon shapes, now held on a real ride as well.
+
 ## O3498: A POOL KEPT THROUGH A RISE IS SHOWN AS IT WAS, a guard and two controls (the keeper's row O3498 and his word of Dec 13, 2:15 AM MT; written Sunday Dec 13, 2026, 2:25 AM MT by the machine's clock)
 
 - THE ROW: G2's last clause (game-plan/GAME-PLAN-exact-rules.md l.95, "Reinstate a surviving pool's edge marker before it can harm again") is held in the state by the rider and field builder (tests/sim/rider/rise-pool-ride.test.ts, clause (3), read by me as a file of e5bfadded79b7ad0c778441e1738f801045bd6d0, blob 1a98d6a4f8f52257d78b49b101b63796ba47f879; not in my store) and by no test in the picture.
