@@ -7,7 +7,7 @@ import { CAP_ROW_NAMES, hudRowFoot, stepSeconds, ticksOf } from '../../sim/contr
 import { stepHz } from '../../sim/contract/ticks';
 import { eliteSlotBodies } from '../../sim/director/plan';
 import riderRig from '../../world/rider/rig.json';
-import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, NeutralMarkKind, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossStage, Bounds, CheckpointWhy, DamageClass, Enemy, EnemyAct, EnemyBeat, EnemyForm, EnemyPose, Hazard, NeutralMarkKind, ShownStatus, SimEvent, SolidClass, State, WeaponBeat, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 import type { GivePart, GiveWay } from './give-way';
@@ -1787,6 +1787,38 @@ export function isNeutralHazard(h: Hazard): boolean {
  */
 export function isPlainNeutral(h: Hazard): boolean {
   return h.effect !== undefined && !isSolidHazard(h);
+}
+
+/**
+ * Whether the tell of a patch that hurts nobody is listed OVER its own maker while he stands on it (the
+ * keeper's row O1730; the lead's ruling of Dec 12, 2026, 6:58 PM MT: "a fault; owner the scene builder").
+ * game-plan/ENEMIES-elites.md l.111: the Alpha Dire Wolf's Briar Snag is laid "at the final completed lunge
+ * stop", where he stands, a "warned neutral amber root patch", 0.90 L across under a body 0.86 L across: as
+ * a `warning` among the marks it lay under his body for its whole tell, and the first a player saw of it was
+ * when he stepped off.
+ * ON: such a tell is listed once, not among the marks but after every body (model.ts, list: right before the
+ * lines of the danger marks, so under them, under every health mark, under the knight and all after him),
+ * the same item with the same fields; a painter lays it as before, over the body. From its first live tick
+ * it is listed among the marks again, as every patch is.
+ * To undo: this one word; with it off the list is as it was (SceneModel.tellOverMaker reads it; a test turns
+ * it by name). tests/scenes/level/snag-over-maker.test.ts holds it.
+ */
+export const TELL_OVER_ITS_MAKER: boolean = true;
+
+/**
+ * True for a hazard whose tell its own maker hides (TELL_OVER_ITS_MAKER): in its tell, of the enemies'
+ * module, with an effect that is no solid (isPlainNeutral: it hurts nobody), a whole circle, and the body
+ * that made it (Hazard.ownerId) still among the enemies with his circle touching it.
+ * PICK (the row names the wolf on his own snag): the maker alone, no other body; his circle of the rules
+ * (Enemy.radius) at his place of the tick, not his picture's box, which the model does not know; a circle
+ * alone, the one shape a body lays under itself today. To undo each: the clause of its name below.
+ */
+export function isTellUnderItsMaker(h: Hazard, enemies: readonly Enemy[]): boolean {
+  if (h.phase !== 'tell' || h.owner !== 'enemies' || !isPlainNeutral(h)) return false;
+  const s = h.shape;
+  if (s.kind !== 'circle') return false;
+  for (const e of enemies) if (e.id === h.ownerId) return Math.hypot(e.pos.x - s.x, e.pos.y - s.y) < e.radius + s.r;
+  return false;
 }
 
 /** True for a hazard whose effect is solid (EFFECT_SOLID). */

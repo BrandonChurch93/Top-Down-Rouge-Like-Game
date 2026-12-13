@@ -63,6 +63,7 @@ import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, must
 import { NO_FADES, PatchFades } from './patch-fades';
 import { arenaBandL } from './kinds';
 import { isSpentStone, stoneSpentTicks } from './kinds';
+import { TELL_OVER_ITS_MAKER, isTellUnderItsMaker } from './kinds';
 import { reachesBand } from './wall-solids';
 import type { WallSolid } from './wall-solids';
 import { FIGURE_FORM, FIGURE_ID, figureFacing, figureLook, figureRadius, figureStrength, lordFiguresOf, rowFiguresOf } from './row-figures';
@@ -880,6 +881,10 @@ export class SceneModel {
    * the game never turns it. A dev page and a test do, to set the two pictures side by side.
    */
   markEdges: boolean = MARK_EDGES_LISTED;
+  /** Whether a harmless patch's tell is listed over its own maker while he stands on it (kinds.ts, TELL_OVER_ITS_MAKER; row O1730): a test takes it off or on by name. */
+  tellOverMaker: boolean = TELL_OVER_ITS_MAKER;
+  /** The tells of the picture being made that are listed after the bodies and not among the marks (list; kinds.ts, isTellUnderItsMaker). */
+  private readonly raised: Hazard[] = [];
   /** Whether a land rule's patch that ran out is listed on through its fade (kinds.ts, PATCH_FADE_LISTED): a test takes it off or on by name. */
   patchFade: boolean = PATCH_FADE_LISTED;
   /**
@@ -4388,7 +4393,15 @@ export class SceneModel {
     this.castsOf(marks);
     this.boardsOf(marks);
     this.fenceOf(state);
+    const raised = this.raised;
+    raised.length = 0;
     for (const h of marks) {
+      // A harmless patch's tell its own maker stands on (kinds.ts, TELL_OVER_ITS_MAKER; row O1730): not
+      // here, under him, but once after the bodies (below, before the lines).
+      if (this.tellOverMaker && isTellUnderItsMaker(h, state.enemies)) {
+        raised.push(h);
+        continue;
+      }
       const from = this.out.length;
       const it = this.hazard(h, now, a, false, state.enemies);
       // A patch in its fade: the first tick it is listed no more (kinds.ts, DrawItem.keptUntil).
@@ -5198,6 +5211,13 @@ export class SceneModel {
     // a line that warns (kit/addenda/029, rule 5: the line "lies above every body"). To undo: move this one
     // line below the lines'.
     for (const fx of this.effects) if (isDeadFuseShown(fx, DEAD_FUSE_SMOKE)) this.effect(fx, flashNow, a, rx, ry);
+    // THE TELL OF A HARMLESS PATCH ITS OWN MAKER STANDS ON (kinds.ts, TELL_OVER_ITS_MAKER; row O1730): here
+    // and not among the marks, the same item it would have been there, in the marks' own order.
+    // PICK (no line of the plan or the kit orders it): over every body and the Dead Fuse's smoke, as a line
+    // that warns is; under the danger marks' lines, so a mark that hurts is never hidden by one that does
+    // not; and so under every health mark and under the knight (game-plan/ENEMIES-lords.md l.31, "never over
+    // the rider"). To undo: move this one line.
+    for (const h of this.raised) this.hazard(h, now, a, false, state.enemies);
     for (const i of this.lined) this.lineOf(i, bounds !== undefined);
 
     // The health marks (kit/REQUESTS.md R38): one for each living body that has one, an item of its own, over
