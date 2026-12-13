@@ -1,5 +1,109 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 188: A MOVER (EVERY FIGHT A BOSS'S WARNING COMES BEFORE). THE KEEPER'S ROW O3030 JOINED INTO MY ONE LINE; AND THREE WORDS OF J 187 SET RIGHT
+
+WRITTEN 8:58 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o3030-one` (local), two commits over
+the head of J 187, 921b0e426755e7d03422c96824b1c73ff76a8311 (at origin as `agent/boss_builder-b247` since
+8:50 PM): the join d0a8695505e50f04bc4fd7ed1a954ce571e4077f (tree 1f85012871090ea427a8e9b02388252c8b16387d;
+its second parent 8c674cccdb2f12a8c5fc8333064bf0709df0deeb, `agent/boss_builder-o3030`), and this record.
+A merge, never a rebase, never forced.
+
+### WHY
+
+The keeper's PICK 1655 (2), 8:33 PM MT: "ROW O3030, MARKED: the always-on marker at the edge a boss rides in
+by: your half stands on 8c674ccc and waits a join: lay it into your one line (a merge, never a rebase), its
+test green on the joined tree, and say what the app builder's half still owes, to him direct." The line for
+the join: floor reader 9, my deputy by the lead's pr228, 8:52:59 PM MT, on the prober's bound of 8:52:24 PM
+("not begun under 2,230 MB free ... One try, nothing beside it, renames off in the join, the staged list
+and the tree read before the commit, a knot is a stop").
+
+### WHAT CAME IN (seven paths, no knot, nothing mended by hand)
+
+- `src/sim/boss/index.ts`, the one path turned on both sides, joined by git itself: the ring a warning makes
+  gains `gate: atan2(0, own.side)` (the rules' half, a7b42134). 5,494 lines, md5
+  109ab09ada348e1354282fd1a20bed4b, the same as a dry `git merge-file -p` of its three texts read before.
+- `src/ui/binders/boss_warning.ts` (the app's builder's file: floor reader 7's patch, laid on that head on
+  the app's builder's YES of Dec 12, 1:53 AM MT), `tests/sim/boss/ring-gate.test.ts`,
+  `tests/sim/boss/warning-gate.test.ts` (floor reader 1's), `tests/sim/boss/warning.test.ts`,
+  `tests/ui/warning-entry-marker.test.ts` (floor reader 1's),
+  `tests/ui/warning-marker-stands-on-its-side.test.ts` (floor reader 7's): each 8c674ccc's blob to the letter.
+
+### MEASURED (each file alone, niced, `node_modules/.bin/vitest run --fsModuleCache=false`; df 2,263 MB before each)
+
+- BEFORE the join's commit, on the joined tree: `tests/sim/boss/ring-gate.test.ts` 33 of 33;
+  `tests/sim/boss/warning-gate.test.ts` 3 of 3; `tests/sim/boss/warning.test.ts` 9 of 9;
+  `tests/ui/warning-entry-marker.test.ts` 8 of 8; `tests/ui/warning-marker-stands-on-its-side.test.ts` 16
+  of 16; `node_modules/.bin/tsc --noEmit` exit 0. Lowest free disk 2,234 MB.
+- AFTER it, at d0a86955: `tests/sim/boss/ring.test.ts` 6 of 6; `tests/sim/boss/beats.test.ts` 38 of 38;
+  `tests/sim/boss/giant-trot-clank.test.ts` 5 of 5.
+- ring-gate's count is 33 here; 8c674ccc's own message says 35 on its tree. The test makes one test a kind
+  of arrival of the data; which two kinds my line's data lacks beside that tree's is NOT READ.
+- BY READING, not ridden: of the test files my line turned or added since caf5e0f3 (1,273 paths), none
+  compares the ring the frame makes letter for letter but `tests/sim/boss/warning.test.ts` (which came in
+  with the gate); five others type a ring of their own into a state they build.
+
+### A MOVER
+
+By the hash alone: the state's hash holds the ring, so a stored ride that reaches a boss's warning reads
+another hash from that checkpoint on. 8c674ccc's own record, on its tree: of 23 stored rides 20 move from
+their first warning on, 3 do not; in all 23 the count of checkpoints and the end stood. NOT RUN on this
+tree: any stored ride (`tests/sim/boss/land-rule-stored.test.ts`, replays/, judged/), the whole of
+tests/sim/boss, the whole test list. In no round by itself.
+
+### WHAT THE APP'S HALF STILL OWES (said to the app's builder direct, 8:58 PM)
+
+By the tests nothing: both files of tests/ui are green on the joined tree. OPEN, none mine to pick: (1) the
+ONE PICK of floor reader 7's in `src/ui/binders/boss_warning.ts` (l.173: on the top and the bottom the marker
+stands at the middle of the side, on the top under the banner) is the lead's to rule; (2) NOT HELD by any
+test, by the test's own words: where along a side the marker stands, what it lies over, its place on the top
+and the bottom past the safe box; (3) no still of the marker was made on any side: the look is not seen.
+
+### THREE WORDS OF J 187 SET RIGHT (found by floor reader 5, 8:43 PM; his PASSED of 921b0e42 stands)
+
+1. "in two places" (J 187, and l.18 of the message of 7c98656880e0e73e7d89c78023746e9f450fdc8a): it is THREE
+   by the diff. The red c5e346a9 read every second tick in three places (the entry; the tell to the rest; the
+   rest), each an `until` of the fixture round a `step` of the test's own; the cure turns all three into
+   `each`. My miscount. The message stands as written: no amend.
+2. Clause 5 of `tests/sim/boss/giant-trot-clank.test.ts` (l.213, a giant the data does not pair the cue with)
+   had never been seen red. TWO CONTROLS, ridden 8:46 PM on 921b0e42, each turned in the working tree and laid
+   back (md5 of both source files equal after), nothing committed: (i) the pairing's guard of `sayMoment`
+   out (`src/sim/boss/beats.ts` l.201): 5 of 5 GREEN STILL, because `sayTrot` holds a guard of its own
+   (`src/sim/boss/index.ts`, `keyedMoment`); (ii) both guards out: 1 failed of 5, clause 5 alone, at l.218,
+   12 moments said by the other giant. So clause 5 is proven by a red, and it takes both guards out to fail
+   it. What I had told floor reader 5 at 8:44 PM by reading ("a sender that emitted by itself would turn it
+   red") was half the truth.
+3. Clause 1 (the ground, l.132) stays a guard unproven by a red: it holds the data and the fixture, not the
+   sender.
+
+The readers' remarks on J 186 and J 187 that stand open, none barred: clause 3's only red is the entry's
+l.158 seen while the cure was written; the real loop of B247 has one red (l.134) and 0 clinks (thin);
+`2 * cap` in the B347 test and in the B247 test has no word of whose it is; no test holds the kit's gait
+against the roster's (J 187's pick 2); floor reader 9's (b) on B347 (a copy in the save would be said as
+ended at the first look after a take-up unless the fight's bag is made anew first) goes with O158 clause 3.
+
+### THE SEAT, SAID
+
+- 8:34 PM: my wrapper killed ONE ride (`tests/sim/boss/giant-entry-key-sounds-first-land.test.ts`) at 2,199
+  MB free, one under my line; named to the prober at 8:36 PM, nothing removed before his line. On his YES of
+  8:39 PM: the killed ride's temp folder and four old files of my own scratch out by their whole paths, df
+  2,197 to 2,264 MB.
+- The keeper's PICK 1655 (1), row O3332, my half, MEASURED 8:40 PM on 921b0e42: the first land's file 5 of 5,
+  `tests/sim/boss/frame-entry-key-sounds-every-land.test.ts` 21 of 21 (19 rows of 14 cards in 26 fights).
+  Four sounds of a family stay rows of their own: the Gargoyle Hound's chain_clatter (O3344), the Drowned
+  Colossus's stone wade (O3379), the Giant Frost Draugr's and the Avalanche Ettin's snow crunch (O3469, the
+  pairing owed by the data's builder, who says none of it stands on a head of his).
+
+### FILES OF ANOTHER HAND
+
+Changed by me in this head: none. Came by the join as 8c674ccc holds them: `src/ui/binders/boss_warning.ts`
+(the app's builder's), `tests/sim/boss/warning-gate.test.ts` and `tests/ui/warning-entry-marker.test.ts`
+(floor reader 1's), `tests/ui/warning-marker-stands-on-its-side.test.ts` (floor reader 7's).
+
+### NOT DONE
+
+No stored ride played anew; no whole folder; no still; nothing pushed: the name at origin is asked in the
+close.
+
 ## J 187: A MOVER. THE CUE B247: THE IRON FETLOCK CUFFS OF THE GIANT GLACIAL RAM CLANK ON THE STEPS OF ITS TROT
 
 WRITTEN 8:27 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-b247`, three commits over the head of
