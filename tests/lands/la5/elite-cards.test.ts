@@ -94,9 +94,27 @@
 // on 24 of those she stood and on none she went toward him; the clause as it stood was red there ("steps
 // inside the retreat that did not back off: expected 24 to be +0"). Such a step (`Step.walled`) may stand
 // and is held to no way toward him; every other step inside her retreat backs off as before.
+//
+// ROW O3136 opened again by the lead's lb252 of Dec 13, 2026, 12:26 PM MT, (2)(a): A FAILING TEST, laid
+// before its cure (the cure is the elites' builder's, in keepBand, for a round after the tenth). The plan
+// names the solid after all: ENEMIES-behaviours.md l.25, "Every ground foe picks a goal as its card says,
+// walks straight if clear, and otherwise keeps the nearer free side of a solid object until the goal
+// opens." So here the game gives way and not the watch: on a step with a solid at her back (`Step.walled`)
+// and a side of hers free (`Step.side`) she is not to stand; she makes way to a free side. Where no side
+// is free she may stand (the lead's pick, lb252 (2)(a)). RED on the game as it is: by Host.step she stands.
+//
+// THE MADE RETREAT TO A SOLID (row O3136; the lead's ld227 and his ld232 (1) of Dec 13, 2026, 3:05 PM MT:
+// "where the steered ride no longer brings that step about, the test brings it about by its own making").
+// MEASURED Dec 13, 2026, 3:03 PM MT, with this test over the contract builder's head 401e7a78: the steered
+// ride of the veteran level holds no step of hers inside the retreat with a solid at her back and a side
+// free, so the clause held nothing there. So BESIDE the two whole rides the level of the veteran trim is
+// ridden once more, from its first step to the step the steer of `wallSteer`, below, lets go: it rides to
+// where her backing off takes her into a solid of the field. The clauses of a solid at her back read the
+// steps of that ride with those of the steered one; every other test of the file reads the two whole rides
+// as before.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { sharedStatus } from '../../../src/sim/contract/index';
-import type { DamageClass, Enemy, HazardShape, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
+import type { DamageClass, Enemy, HazardShape, LevelId, SimEvent, Solid, State, Vec } from '../../../src/sim/contract/index';
 import { firstHit, solidGap, solidsOf, stopsShot } from '../../../src/sim/contract/index';
 import { eliteBand, eliteClass, eliteNumber, eliteTrimOf } from '../../../src/sim/enemies/elites/reads';
 import { planNumber } from '../../../src/sim/enemies/index';
@@ -170,13 +188,17 @@ interface Cast { card: string; at: number; pos: Vec; rider: Vec; dir: Vec; phase
  * stood within the pursuit's feelers of his body (see `edged`), so the step may be a walk along its edge.
  * `walled`: as the step began a solid of the field stood in the body's straight way FROM the rider within a
  * Slow stride, and the body was not leaving it (see `stops`; this file's head, row O3136).
+ * `side`: on a walled step with a side of hers free, the most way the step made to a free side, in L (her
+ * two sides: square to the line from the rider through her, to her left and to her right; free: no solid
+ * of the field stops a Slow stride to it, see `stops`); null on a step that is not walled, and on a walled
+ * step with no side free (this file's head, row O3136, lb252).
  * `grace`: the tick the body's grace counts from on this step (Enemy.onScreenTick): a body left far behind
  * comes back to the edge with a fresh one (l.18), so the steps of one grace are the steps of one such tick.
  * `pushed`: the length in L of the push that waited on the body as the step began (the contract's
  * SharedStatus.push, "The body's owner applies it whole, in one tick, at the top of its next move"), nought
  * where none waited.
  */
-interface Step { before: number; after: number; toward: number; moved: number; seen: boolean; slow: number; pressed: boolean; crowded: boolean; resuming: boolean; edged: boolean; walled: boolean; grace: number; pushed: number }
+interface Step { before: number; after: number; toward: number; least: number; moved: number; seen: boolean; slow: number; pressed: boolean; crowded: boolean; resuming: boolean; edged: boolean; walled: boolean; side: number | null; grace: number; pushed: number }
 /** One stay of an elite on the field: from its arrival or its return to its death, its withdrawal or the ride's end. */
 interface Stay {
   id: number; name: string; from: number; returned: boolean; veteran: boolean; arrived: boolean;
@@ -240,7 +262,89 @@ function retreatSteer(): Steer {
   }, (body) => (band.retreat + body.radius + landData.number('rider_body_radius_L')) / 2, band.retreat - stride);
 }
 
-function ride(level: LevelId, steer?: Steer): Seen {
+/**
+ * THE STEER OF THE MADE RETREAT TO A SOLID (row O3136; this file's head; the lead's ld232 (1)). An input as
+ * a player gives one (./ride.ts, `closeOn`): no body is placed, no clock is set, no health is written. On a
+ * step she is on the floor in view, the grace of her arrival and of a coming back over, it rides to the spot
+ * from which her backing off (straight away from him: src/sim/enemies/elites/play.ts, keepBand) goes INTO
+ * the solid of the field that stood nearest her when it first took the reins: the spot on the line from the
+ * nearest place of that solid's spine through her, as far beyond her as `retreatSteer` stands off her
+ * (halfway between her retreat's edge and a touch). He stands there, and rides to it anew as she walks.
+ * PICKS of this steer (the lead's ld232 (1): "how, is your pick with floor reader 9"; the plan names no
+ * such ride), no number of the game: it keeps the one solid for as long as that solid stands and
+ * she is the same body; it stands within one stride of his of the spot and rides anew two strides off it;
+ * it lets go for good, and the ride ends there (`over`), once on a second's steps of her own (no card, no
+ * stun, no push waiting) he stood inside her retreat and a solid stood straight at her back within a Slow
+ * stride (the watch's own measure of `Step.walled`, by his place as the step begins), or once it has held
+ * the reins on a minute's steps. To undo: take the made ride out of the veteran describe; the clauses of a
+ * solid at her back then read the steered ride alone, as before the lead's ld232.
+ */
+function wallSteer(): { steer: Steer; over: () => boolean } {
+  const band = eliteBand(CALLER)!;
+  const slow = (landData.number('speed_slow') * landData.number('knight_ride_speed_L_s')) / landData.stepHz;
+  const room = landData.number('knight_ride_speed_L_s') / landData.stepHz;
+  const grace = ticksOf(landData.number('arrival_grace_s'));
+  const enough = landData.stepHz;
+  const most = 60 * landData.stepHz;
+  const first = new Map<number, number>();
+  let kept: { her: number; solid: number } | null = null;
+  let shown = 0;
+  let held = 0;
+  const over = (): boolean => shown >= enough || held >= most;
+  /** From a place to the nearest place of a solid's spine (a circle's is its centre). */
+  const toSpine = (shape: Solid['shape'], p: Vec): Vec => {
+    if (shape.kind === 'circle') return { x: shape.x - p.x, y: shape.y - p.y };
+    const long = shape.hx * shape.hx + shape.hy * shape.hy;
+    const along = long > 0 ? Math.max(-1, Math.min(1, ((p.x - shape.x) * shape.hx + (p.y - shape.y) * shape.hy) / long)) : 0;
+    return { x: shape.x + along * shape.hx - p.x, y: shape.y + along * shape.hy - p.y };
+  };
+  const steer = closeOn((state) => {
+    const tick = state.clock.tick;
+    const view = state.view;
+    let found: Enemy | null = null;
+    for (const e of state.enemies) {
+      if (e.form !== 'namedElite' || e.gone || BODY[e.body] !== CALLER) continue;
+      if (!first.has(e.id)) first.set(e.id, tick);
+      if (found || tick < Math.max(first.get(e.id)!, e.onScreenTick) + grace) continue;
+      if (Math.abs(e.pos.x - view.x) <= view.w / 2 && Math.abs(e.pos.y - view.y) <= view.h / 2) found = e;
+    }
+    if (found === null || over()) return null;
+    const her: Enemy = found;
+    const solids = solidsOf(state);
+    const gap = (s: Solid): number => solidGap(s.shape, her.pos.x, her.pos.y, her.radius);
+    const last = kept !== null && kept.her === her.id ? kept.solid : null;
+    let solid: Solid | undefined = last === null ? undefined : solids.find((s) => s.id === last);
+    if (!solid) {
+      for (const s of solids) if (!solid || gap(s) < gap(solid)) solid = s;
+      if (!solid) return null;
+      kept = { her: her.id, solid: solid.id };
+    }
+    const way = toSpine(solid.shape, her.pos);
+    const far = Math.hypot(way.x, way.y);
+    if (!(far > 0)) return null;
+    held += 1;
+    // A step of her own with him inside her retreat and a solid straight at her back, as the watch reads it.
+    const apart = dist(her.pos, state.rider.pos);
+    if (!(her.act && her.act.state !== 'move') && her.stunUntil <= tick && !sharedStatus(her).push && apart > 0 && apart < band.retreat - slow) {
+      const ux = (her.pos.x - state.rider.pos.x) / apart;
+      const uy = (her.pos.y - state.rider.pos.y) / apart;
+      const backed = solids.some((s) => {
+        const hit = firstHit([s], her.pos.x, her.pos.y, her.pos.x + ux * slow, her.pos.y + uy * slow, her.radius);
+        return hit !== null && (hit.t > 0 || !(hit.nx * ux + hit.ny * uy > 0));
+      });
+      if (backed) shown += 1;
+    }
+    const off = (band.retreat + her.radius + landData.number('rider_body_radius_L')) / 2;
+    return { pos: { x: her.pos.x - (way.x / far) * off, y: her.pos.y - (way.y / far) * off }, radius: 0 };
+  }, () => room, room + room);
+  return { steer, over };
+}
+
+/**
+ * `until`: asked at the end of every step; true ends the ride there (./ride.ts, Watch). None when not given,
+ * and the level is ridden whole.
+ */
+function ride(level: LevelId, steer?: Steer, until?: () => boolean): Seen {
   const stays = new Map<number, Stay>();
   const seen: Seen = { stays: [], came: [], left: [], back: [] };
   const marks = new Set<number>();
@@ -349,11 +453,24 @@ function ride(level: LevelId, steer?: Steer): Seen {
         const to = away > 0 ? { x: (rider.x - before.pos.x) / away, y: (rider.y - before.pos.y) / away } : { x: 0, y: 0 };
         const step = { x: e.pos.x - before.pos.x, y: e.pos.y - before.pos.y };
         // Straight from the rider, by his place before the step or after it.
-        const walled = [rider, state.rider.pos].some((r) => {
+        const ways = [rider, state.rider.pos].flatMap((r) => {
           const far = dist(before.pos, r);
-          return far > 0 && stops(state, e, before.pos, (before.pos.x - r.x) / far, (before.pos.y - r.y) / far);
+          return far > 0 ? [{ x: (before.pos.x - r.x) / far, y: (before.pos.y - r.y) / far }] : [];
         });
-        stay.steps.push({ before: away, after: dist(before.pos, state.rider.pos), toward: step.x * to.x + step.y * to.y, moved: Math.hypot(step.x, step.y), seen: before.seen, slow: e.slowMult, pressed: pressers(state, e).length > 0, crowded: crowders(state, e).length > 0, resuming: stay.returned && (e.onScreenTick < 0 || tick < e.onScreenTick + grace), edged: edged(state, e), walled, grace: e.onScreenTick, pushed: before.pushed });
+        const walled = ways.some((u) => stops(state, e, before.pos, u.x, u.y));
+        // A FREE SIDE OF HERS (row O3136, lb252 (2)(a); this file's head).
+        // PICK (ENEMIES-behaviours.md l.25 names "the nearer free side of a solid object" and no measure of
+        // a free side): her two sides are square to the line from the rider through her, to her left and to
+        // her right, by his place before the step or after it; a side is free where no solid of the field
+        // stops a Slow stride to it (`stops`, as for her back). To undo: write `side: null` on the step
+        // below; a walled step may then stand whatever stands beside her, as before lb252.
+        const sides = ways.flatMap((u) => [{ x: 0 - u.y, y: u.x }, { x: u.y, y: 0 - u.x }]).filter((d) => !stops(state, e, before.pos, d.x, d.y));
+        const side = walled && sides.length > 0 ? Math.max(...sides.map((d) => step.x * d.x + step.y * d.y)) : null;
+        // Her way toward him by his place before the step and by his place after it, the lesser of the two
+        // (`Step.least`): a stride all along a side is square to the line from ONE of his two places and
+        // reads a hair toward him by the other, as far as he turned round her on that tick.
+        const least = ways.length > 0 ? Math.min(...ways.map((u) => 0 - (step.x * u.x + step.y * u.y))) : 0;
+        stay.steps.push({ before: away, after: dist(before.pos, state.rider.pos), toward: step.x * to.x + step.y * to.y, least, moved: Math.hypot(step.x, step.y), seen: before.seen, slow: e.slowMult, pressed: pressers(state, e).length > 0, crowded: crowders(state, e).length > 0, resuming: stay.returned && (e.onScreenTick < 0 || tick < e.onScreenTick + grace), edged: edged(state, e), walled, side, grace: e.onScreenTick, pushed: before.pushed });
       }
       const waits = sharedStatus(e).push;
       was.set(e.id, { pos: { ...e.pos }, acting: act !== null, seen: inView(e.pos), tick, pushed: waits ? Math.hypot(waits.x, waits.y) : 0 });
@@ -434,6 +551,7 @@ function ride(level: LevelId, steer?: Steer): Seen {
     gems = new Set(state.field.gems.map((g) => g.id));
     coins = new Set(state.field.coins.map((c) => c.id));
     rider = { ...state.rider.pos };
+    return until !== undefined && until();
   }, undefined, steer);
   return seen;
 }
@@ -668,8 +786,13 @@ function jarl(seen: () => Seen): void {
   });
 }
 
-/** The Caller's two cards but the Fan's waves, which the trim changes (l.336 to l.356), and her band (l.331). */
-function caller(seen: () => Seen): void {
+/**
+ * The Caller's two cards but the Fan's waves, which the trim changes (l.336 to l.356), and her band (l.331).
+ * `made`: the ride of the made retreat to a solid (`wallSteer`; this file's head), where the level has one:
+ * the clauses of a solid at her back read its steps with the whole ride's, and the two together are to hold
+ * a walled step with a free side (row O3136, the lead's ld227 and ld232 (1)).
+ */
+function caller(seen: () => Seen, made?: () => Seen): void {
   it('Crystal Hail Fan, When: the rider is in the card\'s range (l.338)', () => {
     const casts = castsOf(seen(), FAN);
     expect(casts.length).toBeGreaterThan(0);
@@ -782,12 +905,28 @@ function caller(seen: () => Seen): void {
     expect(far.some((s) => !s.crowded), 'steps beyond the band with no body of the crowd by her').toBe(true);
     expect(far.reduce((sum, s) => sum + s.toward, 0), 'the way she made toward the rider beyond the band').toBeGreaterThan(0);
     expect(far.filter((s) => !s.edged && s.toward < -stride / 2).length, 'steps beyond the band straight away from the rider, by no solid\'s edge').toBe(0);
-    // Inside the retreat she backs off. One step of it is not hers to take (this file's head, row O3136): a
-    // solid straight at her back (`Step.walled`) stops her stride with no slide; she may stand, and goes no
-    // way toward him.
+    // Inside the retreat she backs off. One step of it is not hers to take straight (this file's head, row
+    // O3136): a solid straight at her back (`Step.walled`) stops that stride; there she goes no way toward
+    // him, by his place before the step or after it (`Step.least`, as her back and her sides are read).
     expect(near.some((s) => !s.walled), 'steps inside the retreat with no solid at her back').toBe(true);
     expect(near.filter((s) => !s.walled && s.toward >= 0).length, 'steps inside the retreat that did not back off').toBe(0);
-    expect(near.filter((s) => s.walled && s.toward > SLACK).length, 'steps inside the retreat, a solid at her back, toward the rider').toBe(0);
+    // The clauses of a solid at her back read, with these, the steps of the made retreat to a solid where
+    // the level has that ride (`made`; this file's head): her own steps of it in view, no push waiting,
+    // the rider inside her retreat, as `near` is read.
+    const walls = made === undefined ? near : [...near, ...staysOf(made(), CALLER).flatMap((s) => s.steps).filter((s) => s.seen && s.pushed === 0 && Math.max(s.before, s.after) < band.retreat - stride)];
+    expect(walls.filter((s) => s.walled && s.least > SLACK).length, 'steps inside the retreat, a solid at her back, toward the rider').toBe(0);
+    // With a solid at her back and a side of hers free she does not stand (ENEMIES-behaviours.md l.25, "walks
+    // straight if clear, and otherwise keeps the nearer free side of a solid object"; the lead's lb252 (2)(a):
+    // "a walled step with a free side moves along that side"): a step of that kind makes way to a free side,
+    // more than this file's SLACK (a place that creeps by its last digit is no way made).
+    // PICK (the lead's, lb252 (2)(a): "where NO side is free she may stand (my pick, logged)"; l.25 names no
+    // foe with no side free): a walled step with no side free (`Step.side` null) is held to no way of hers.
+    // To undo: hold those steps too, by a clause of their own.
+    // The steered ride and the made one together are to hold steps of that kind, or the clause after this
+    // one would hold nothing (the lead's ld227: where the steered ride brings none about, the test brings
+    // one about by its own making). The plain ride has neither and is asked for none.
+    if (made !== undefined) expect(walls.some((s) => s.side !== null), 'steps inside the retreat, a solid at her back and a side of hers free').toBe(true);
+    expect(walls.filter((s) => s.side !== null && !(s.side > SLACK)).length, 'steps inside the retreat, a solid at her back and a side of hers free, with no way made to a free side').toBe(0);
     // In the band she stands. A step of it toward him on which a body of her weight or more may have parted her
     // (`Step.pressed`) is the crowd's parting and none of hers (this file's head, the fifth join, (2)): it is
     // no longer than the parting's most of one step (BALANCE-feel.md l.248), with no stride of hers in it.
@@ -885,11 +1024,18 @@ describe(`Land 5, ${VETERAN}: the two named elites in veteran trim, on the real 
   // Her retreat is brought about by the ride's own steer (`retreatSteer`, lb253 (3)).
   beforeAll(() => { seen = ride(VETERAN, retreatSteer()); }, RIDE_LIMIT_MS);
   const got = (): Seen => seen;
+  // The made retreat to a solid (`wallSteer`; this file's head, row O3136): the level once more, to the step
+  // that steer lets go.
+  let made!: Seen;
+  beforeAll(() => {
+    const wall = wallSteer();
+    made = ride(VETERAN, wall.steer, wall.over);
+  }, RIDE_LIMIT_MS);
 
   body(got, JARL, true);
   body(got, CALLER, true);
   jarl(got);
-  caller(got);
+  caller(got, () => made);
 
   it('Glacial Cleave, veteran: five splinters or none, ahead and the trim\'s two spreads to each side, the trim\'s class, the trim\'s tell (l.302, l.313)', () => {
     const trim = eliteTrimOf(CLEAVE)!;
