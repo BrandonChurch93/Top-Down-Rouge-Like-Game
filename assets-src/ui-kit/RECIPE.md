@@ -2,6 +2,22 @@
 
 Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pipeline/art/ui_kit.*`, `tests/world/kit/`.
 
+## KIT 201, THE TEST OF THE TWO PAGE PICTURES DRAWS BY THE KIT'S HELPER AND KEEPS THE DRAW'S FAULT, AND THE HELPER'S ONE RUN GIVES WHAT THE TOOL SAID: THE FIFTH OF THE SIX FILES KIT 190 LEFT; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (my own row, left NOT DONE by KIT 190 and KIT 197 to KIT 200; written Dec 13, 2026, MT)
+
+WHY THIS FILE WAS NOT THE TURN OF KIT 197 TO KIT 200 WORD FOR WORD: `tests/world/kit/ui_kit.page_strips.test.ts` READS WHAT THE STILLS TOOL SAID (its second drawn row asks how often the tool answered a row's file from the trial's own bytes), and the helper's run, `drawBy` of `tests/world/kit/drawn.mjs`, resolved with nothing.
+
+THE HELPER, ONE RUN UNDER TWO NAMES. `answerBy(tool, root)` is the run: the body `drawBy` had, and where the tool ends with 0 it resolves with ALL THE TOOL SAID, both of its streams. `drawBy(tool, root)` is that same run with the answer let go, and resolves with nothing as before. A tool that ends in a fault is the same Error with the same words by either name ("stills.mjs <the words> ended with <code>: <its last six lines>"). A test that reads the tool's answer draws by `answerBy`; every other by `drawBy`.
+
+A PICK (mine, a WORKING pick): A SECOND NAME, not another shape of `drawBy`. No line of the plan, of an addendum or of a ruling says how a kit's test reads what the stills tool said. Five test files name `drawBy` a run that resolves with nothing, and the type check gives no yes to a run that resolves with words under that name. The mark stands in the head comment of `tests/world/kit/drawn.mjs`. TO UNDO: take `answerBy` out and give `drawBy` its body back; `ui_kit.page_strips.test.ts` then starts the tool by its own hand again and goes back on `WAITING` of `tests/world/kit/ui_kit.draw_said.test.ts`, its row of `TURNED` and that file's last row out.
+
+THE TURN OF THE FILE: its own `spawn` out, `const draw = answerBy(TOOL, ROOT)` for it; its own `let broke` and the `try` of its `beforeAll` out, the body of that `try` the body of `kept(...)`, the keeper's own given to its one `beforeAll`; `drawn.said();` where a row threw the kept fault by hand. ONE ROW ASKS MORE THAN BEFORE: the first row of the describe that draws asked nothing of the draw and now asks the keeper first, so that every row of that describe is red where the draw fell. No expect is taken away or turned and no row's name moves. No row of this file may wait as an expected fail (`waits: 0`).
+
+THE HOLDING TEST, `tests/world/kit/ui_kit.draw_said.test.ts`: every row of `TURNED` names the helper's name its file draws by (`by`), and the two clauses that read the import and the call read them by that name; `WAITING` holds ONE name (`ui_kit.lot_O1615.test.ts`); a sixth row holds the helper itself with two scripts in the tool's place, `tests/world/kit/fixtures/draw_said/says_and_ends.mjs` (new: it says a line on each stream and ends with 0) and `ends_at_once.mjs` (KIT 190), with no browser and no stills tool.
+
+MEASURED ON THE FILE ITSELF (a control, not kept in the tree): with `tests/world/kit/fixtures/draw_said/ends_at_once.mjs` in the tool's place, each of the six rows of the describe that draws is red in the json report and holds the tool's code and its own last line; the six rows of the file's other describe, which draws nothing, pass.
+
+NOT MOVED: the keeper (`kept`), the stills tool, the five test files that draw by `drawBy`, every picture, the pack, the register. The rides and the controls: the record of this rev in `work/reports/kit_builder.md`.
+
 ## KIT 200, THE TEST OF A MOMENT'S STILL ASKED ALONE DRAWS BY THE KIT'S HELPER AND KEEPS THE DRAW'S FAULT: THE FOURTH OF THE SIX FILES KIT 190 LEFT; NO PICTURE, NO PACK, NO ROW OF THE REGISTER MOVES (my own row, left NOT DONE by KIT 190 and KIT 197 to KIT 199; written Dec 13, 2026, MT)
 
 THE TURN is KIT 197's, KIT 198's and KIT 199's (below), word for word: the file's own `spawn` out, `const draw = drawBy(TOOL, ROOT)` for it, the body of its `beforeAll` the body of `kept(...)`, the keeper's own given to its one `beforeAll`, `drawn.said();` the first line of each plain row. No expect is taken away or turned and no row's name moves.
