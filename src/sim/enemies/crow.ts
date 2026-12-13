@@ -16,6 +16,14 @@ const SWEEP = 'Crow Sweep, Carrion Crow-Swarm event only';
 const BAND = 'crow.band';
 
 /**
+ * The word in the bag of a crow whose flock a take-up found before its launch (O3475; `anew`, below): true
+ * from the door to the body's first thought after it, absent on every other body. The director reads it by
+ * the same word in its own door, which runs after this module's (src/sim/director/sweep.ts, SWEEP_KEPT): it
+ * leaves such a body where its flock formed and says the sweep again.
+ */
+export const KEPT_FLOCK = 'flockKept';
+
+/**
  * The hand's bag on a body: the sweep it flies in (the tick its flock formed); how far its crossing takes
  * it from where it stood at the lock and how far of that it has flown (L); the tick its recovery ends (-1
  * until its crossing has ended). A body a root stopped in its flight carries `short` 1 beside them from that
@@ -85,7 +93,7 @@ function flyingOf(state: State, sweep: number): Enemy[] {
 /**
  * The lock (l.117, "straight from entry edge to the opposite camera boundary sampled at lock"): the lane runs
  * along the flock's heading through the middle of its head row, from where that line enters the view to
- * where it leaves it. The mark is laid for the stampede's warning (l.116) and the band is live from its end
+ * where it leaves it. The mark is laid for the stampede's warning (l.115) and the band is live from its end
  * for the crossing's time, "the locked distance divided by that speed".
  * The lane is its card's rectangle and the band the rectangle across it, as deep as the band (the manager's
  * BUILD-36 of Dec 3, 2026: "nothing of a lane hurts beyond its card's rectangle"; GAME-PLAN-settings.md
@@ -164,15 +172,41 @@ function lockSweep(state: State, ctx: Ctx, host: Host, lane: Lane, sweep: number
 }
 
 export const crowSweep: Hand = {
-  // O158 (Hand.anew): a body of a sweep that was under way at a take-up flies no second sweep.
-  // PICK (the row's "a warned event of the director begins its warning again whole" speaks of the events the
-  // director marks; a sweep is its flock's own, formed at an edge with one heading, and the take-up puts each
-  // body on a place of its own, so the flock that would fly it is no more; ENEMIES-behaviours.md l.118 gives
-  // the flock its end, "after crossing, harmless ... disperses"): the body's crossing is over. It rests its
-  // card's Recovery where the take-up puts it, harmless, and leaves as every crow does (Host.escape: no kill,
-  // no reward); the next sweep comes at its own time. To undo: leave the bag new, and the bodies of one
-  // birth tick form a flock again on their first tick, each from the place it was put.
-  anew(state: State, ctx: Ctx, e: Enemy): void {
+  // O158 (Hand.anew), and the keeper's row O3475 behind it: what a take-up from the store makes of a sweep.
+  // A FLOCK THAT WAS LAUNCHED (a body of it stood in its strike or past it at the save) flies no second
+  // sweep. PICK (the row's "a warned event of the director begins its warning again whole" speaks of the
+  // events the director marks; a sweep under way is its flock's own, and the take-up puts each body on a
+  // place of its own, so the flock that flew it is no more; ENEMIES-behaviours.md l.118 gives the flock its
+  // end, "after crossing, harmless ... disperses"): the body's crossing is over. It rests its card's Recovery
+  // where the take-up puts it, harmless, and leaves as every crow does (Host.escape: no kill, no reward);
+  // the next sweep comes at its own time. A crow that was held back while its flock was launched goes with
+  // its flock.
+  // A FLOCK NOT YET LAUNCHED (O3475: "a crow flock not launched at the save is warned again whole and sweeps
+  // once"; exact-rules l.119, H1, "Do not attempt to save ... tell progress": the tell is not kept, the
+  // sweep is): the body's bag is left new, so on its first thought it forms its flock again with the bodies
+  // of its birth tick, heading as the director told it (the heading of its bag, which the door keeps), and
+  // the flock's first body marks the lane anew for a whole warning of the stampede from that tick (think,
+  // below). The word KEPT_FLOCK tells the director to leave the body where its flock formed.
+  // PICK (H4, "place the saved enemy counts at legal screen-edge positions", l.125, speaks of the waves; a
+  // flock stands formed "outside one screen edge", ENEMIES-behaviours.md l.114, which is such a place, and a
+  // flock put on drawn places is no flock): it stands where it formed, and its lane is locked on the view of
+  // the tick it is marked on, as a flock whose lock waited is. To undo: ask the director for a new plan of
+  // the flock (pickSweep) in its door.
+  // PICK (no line names a flock of which one crow alone was not launched and every launched one is gone at
+  // the save): that crow is a flock not launched, of one. To undo: a word of the sweep kept in the bag of
+  // each body at its launch.
+  // The door lays the bodies anew one after another in the list's order: a body before this one in the
+  // list is read by its new bag (rested here: `rest` set), one after it by the bag it was saved with.
+  anew(state: State, ctx: Ctx, e: Enemy, old: JsonObject): void {
+    const launched = (bag: JsonObject): boolean => {
+      const flew = bag['crow'] as Play | undefined;
+      return bag['st'] === 'strike' || bag['st'] === 'recover' || (flew !== undefined && flew.rest >= 0);
+    };
+    const flock = state.enemies.filter((o) => o.owner === 'enemies' && !o.gone && o.role === ROLE && o.spawnTick === e.spawnTick);
+    if (!flock.some((o) => launched(o === e ? old : o.ai))) {
+      e.ai[KEPT_FLOCK] = true;
+      return;
+    }
     const play = playOf(e);
     play.sweep = e.spawnTick;
     play.rest = state.clock.tick + ctx.ticks(num(SWEEP, 'recovery_s'));
@@ -229,7 +263,10 @@ export const crowSweep: Hand = {
       // The body's first tick: its flock is the bodies that formed with it, its heading the director's.
       // The heading is SpawnRequest.heading (contract 3, E1), which the module wrote into the body's
       // facing at its spawn.
+      // After a take-up before the launch (O3475, `anew`) this is the flock's first tick again: the word
+      // the director read in its door has done its work.
       play.sweep = e.spawnTick;
+      delete e.ai[KEPT_FLOCK];
       lock(e, { x: k.fx, y: k.fy });
       e.vel = { x: 0, y: 0 };
       k.st = 'tell';

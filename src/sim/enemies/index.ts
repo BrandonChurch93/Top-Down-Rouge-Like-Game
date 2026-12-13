@@ -60,6 +60,13 @@ interface Ai {
   /** The way the body faces (the guard reads it). */
   fx: number;
   fy: number;
+  /**
+   * A facing another hand told on the body (Enemy.facing, E4), as this module last read it there
+   * (toldNoted): while both stand, the body carries that facing and this module writes none of its own.
+   * Both absent on a body no other hand told, which is every body but a boss's helper in its entry today.
+   */
+  toldX?: number;
+  toldY?: number;
   /** The Pack Flanker's side, 1 or -1. */
   side: number;
   /** The slot of the request. */
@@ -128,6 +135,42 @@ interface Ai {
 }
 
 const aiOf = (e: Enemy): Ai => e.ai as unknown as Ai;
+
+/**
+ * A FACING ANOTHER HAND TOLD ON A BODY OF THIS MODULE (the keeper's row O3479; Enemy.facing, E4: "its owner
+ * writes it"). This module writes each body's facing from its own keys at the end of its move and changes
+ * the keys nowhere else between two moves, so at the top of a move a facing that is not the keys' was
+ * written by another hand since (a boss on its helper at its entry: src/sim/boss/warlord-la2.ts, `called`).
+ * It is noted in the body's bag, and the move leaves it alone until that hand takes it away or tells
+ * another. The note, and not the comparison alone, carries it on: a body's keys may come to hold the very
+ * way it was told, and the told way would be lost on that tick.
+ * PICK (the lead's, kp103 (3) of Dec 12, 2026, 9:05 PM MT, on game-plan/boss-cards/LA2-blackwood-weald.md
+ * l.124, "Face each away from an occupied path at entry", which names no length and no writer): "a body in
+ * its entry keeps the facing its entry gave it until the entry ends, and the writer of each steps facing
+ * leaves it alone". To undo: the one condition at the facing's write in `move`.
+ * PICK (the same line says nothing of where the body walks): a told facing steers nothing. The keys, the
+ * walk, the cards and the side of the picture's word (`face`) go on by the body's own thought; the guard
+ * alone reads the told way (damage), for ENEMIES-behaviours.md l.163 centres it "on its facing".
+ * PICK (no line speaks of a take-up from the store inside an entry): the told facing goes with the bag, as
+ * `resumed` lays every body anew. To undo: copy the two keys and leave the facing there.
+ * Called at the top of the move, before any rule or hand of this module thinks.
+ */
+function toldNoted(e: Enemy): void {
+  const ai = aiOf(e);
+  const told = e.facing;
+  if (told !== undefined) {
+    if (ai.toldX !== undefined && told.x === ai.toldX && told.y === ai.toldY) return;
+    if (told.x !== ai.fx || told.y !== ai.fy) {
+      ai.toldX = told.x;
+      ai.toldY = told.y;
+      return;
+    }
+  }
+  if (ai.toldX !== undefined) {
+    delete ai.toldX;
+    delete ai.toldY;
+  }
+}
 
 /** The setting that holds each class's damage in land 1, level 1. */
 const CLASS_SETTING = { Graze: 'graze', Hit: 'hit', Heavy: 'heavy', Crushing: 'crushing' } as const;
@@ -2602,6 +2645,8 @@ export const enemies: EnemiesModule = {
     book = openBook(state, ctx);
     try {
       const tick = state.clock.tick;
+      // A facing another hand told since the last move (toldNoted), before anything here turns a body.
+      for (const e of state.enemies) if (e.owner === 'enemies' && !e.gone && !isPart(e)) toldNoted(e);
       // A shot a step that is not this module's spent since the last clean-up, before any of this move's ends.
       shotsNoted(state, 'other');
       for (const h of state.hazards) {
@@ -2661,7 +2706,8 @@ export const enemies: EnemiesModule = {
         setPose(state, ctx, e, def, hand);
         setAct(state, ctx, e, def, hand);
         // Contract 3, E4 (ENEMIES-behaviours.md l.163): the way the body faces, the one its guard is measured by.
-        e.facing = { x: ai.fx, y: ai.fy };
+        // A facing another hand told stands until that hand takes it away (toldNoted, O3479).
+        if (ai.toldX === undefined || e.facing === undefined) e.facing = { x: ai.fx, y: ai.fy };
         settlePlace(state, ctx, e, def, hand);
       }
       heldByBounds(state, ctx, host);
@@ -2932,7 +2978,10 @@ export const enemies: EnemiesModule = {
     const half = guardHalfOf(e, def);
     const pose = handOf(e) ? (e.ai['elite'] as unknown as EliteBag | undefined)?.guard ?? 'up' : ai.st === 'recover' ? 'down' : 'up';
     const up = half > 0 && pose === 'up';
-    const guarded = up && hitGuarded(state, hit, e.pos, ai.fx, ai.fy, half);
+    // The guard is centred on the body's facing (l.163): the way another hand told while it stands noted
+    // (toldNoted, from this module's next move after the telling on), else the body's own keys.
+    const way = ai.toldX !== undefined && e.facing !== undefined ? e.facing : { x: ai.fx, y: ai.fy };
+    const guarded = up && hitGuarded(state, hit, e.pos, way.x, way.y, half);
     if (guarded) amount *= def.guardMult;
     const dealt = Math.min(amount, e.hp);
     e.hp -= dealt;

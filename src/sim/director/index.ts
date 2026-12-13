@@ -14,7 +14,7 @@ import { lessonBeatS, stampedeLaneWidthL } from './plan';
 import { planRing } from './ring';
 import type { RingAsk, RingPlan } from './ring';
 import { ruleActing } from './rule-met';
-import { SWEEP_EDGES, SWEEP_ROLE, maySweep, noteSweep, pickSweep, slideInside, sweepBody, sweepLaneWidthL, sweepLimitPerBlock } from './sweep';
+import { SWEEP_EDGES, SWEEP_KEPT, SWEEP_ROLE, maySweep, noteSweep, pickSweep, slideInside, sweepBody, sweepLaneWidthL, sweepLimitPerBlock } from './sweep';
 import type { SweepBook } from './sweep';
 import { shownNow, tierOfArrival } from './tier';
 import type { TierBook } from './tier';
@@ -152,6 +152,11 @@ interface Own {
   sweeps?: SweepBook;
   /** A sweep that is due and waits for a safe start: its size and the edge its flock tries first, drawn once. */
   sweepDue?: { size: number; edge: number };
+  /**
+   * O3475 (the door `resumed`): true from a take-up that found a flock formed and not yet launched to the
+   * next tick the events run, where its sweep is said again (warnAgain). Absent at every other time.
+   */
+  sweepAgain?: true;
   /**
    * On a level with walls: the last ground stampede that landed, its tick and the length of its crossing in
    * L (stampedeGroup). The enemies read it (a stand-in, as `gap` is: SpawnRequest holds no such word).
@@ -1198,6 +1203,15 @@ function warnAgain(state: State, ctx: Ctx): void {
     markEvent(state, ctx, p);
     ctx.emit({ type: 'eventStarted', kind: p.kind });
   }
+  // O3475: a Crow Sweep whose flock a take-up found formed and not yet launched. Its flock stands where it
+  // formed and marks its own lane anew for a whole warning (the enemies' crow.ts, `anew`); it is said again
+  // here, on the same tick as the events above and by their two picks: the tick, and `lastEvent`, which is
+  // not moved. Nothing is drawn and the sweep is not counted a second time in its wave block (own.sweeps).
+  const own = ownOf(state);
+  if (own.sweepAgain === true) {
+    delete own.sweepAgain;
+    ctx.emit({ type: 'eventStarted', kind: 'stampede' });
+  }
 }
 
 /** The events: a kind that is due starts its warning; a warning that is over lands its bodies. */
@@ -1988,6 +2002,11 @@ export const director: DirectorModule = {
    * undo: the body of `inner` below.
    * THE EVENTS: an event that waits for its landing lets its marks go and is warned again whole on the next
    * tick the events run (warnAgain, above, and its two picks).
+   * A CROW SWEEP NOT YET LAUNCHED (the keeper's row O3475: "a crow flock not launched at the save is warned
+   * again whole and sweeps once"): the bodies of its flock carry the enemies' word of it (SWEEP_KEPT). They
+   * are NOT moved and take no number of the stream: the flock stands where it formed, outside its edge
+   * (ENEMIES-behaviours.md l.114), and marks its lane anew itself; the sweep is said again with the events
+   * (warnAgain). The picks stand with the word's writer (src/sim/enemies/crow.ts, `anew`).
    * It sends no event, steps no clock and takes no number of a body.
    */
   resumed(state: State, ctx: Ctx): void {
@@ -2001,7 +2020,9 @@ export const director: DirectorModule = {
       const held = { x: within(at.x, b?.x0, b?.x1, r), y: within(at.y, b?.y0, b?.y1, r) };
       return ctx.modules.field.freePlace?.(state, ctx, held, r) ?? held;
     };
-    const inOrder = bodies(state).sort((x, y) => x.id - y.id);
+    const flock = (e: Enemy): boolean => e.ai[SWEEP_KEPT] === true;
+    if (bodies(state).some(flock)) ownOf(state).sweepAgain = true;
+    const inOrder = bodies(state).filter((e) => !flock(e)).sort((x, y) => x.id - y.id);
     for (const e of inOrder) {
       const angle = spawnBearing(state, ctx);
       const drawn = placeOnBearing(state, ctx, angle, e.radius);
