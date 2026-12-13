@@ -5,6 +5,25 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## THE ONE HEAD: d29394d4, O2878's holding test and O2866's cure, by two joins (the lead's scene222 (3) of 7:08 PM; the keeper's order of 6:48 PM; written Saturday Dec 12, 2026, 7:15 PM MT)
+
+Over main 02dfdff035c829feb1a1b9021385ca3a125d15e6 (tree 96936bf2063fac71f997e80711d4142ae7f3422b; the merge-base read to be it). No rebase, no force.
+- JOIN 1: 4c28357d1fc8b386ed4789821c6d83909f11a615 (tree f59200e7c74872429b40a214682c942e77ac63bc), parents d29394d443ecb71b136ebf915e3dcd2ccf958cd2 and eb9361d6890ad9acfdb37f2f7bdfe8860d888e17. Against its first parent: 126 0 tests/scenes/level/bolt-over-blood.test.ts, 24 0 this record.
+- JOIN 2: 17d0c23433baf8de66debc3bbf20908f98e394af (tree 51bde7de7a722b8c3b5229b66eb55d9023c45212), parents 4c28357d and c120dcd3783690160b050663bcb48577ea66fbbb. Against its first parent: 26 0 src/scenes/level/kinds.ts, 5 0 src/scenes/level/model.ts, 170 0 tests/scenes/level/stone-spent-kept.test.ts, 26 0 this record.
+- THE ONE KNOT of each join: this record, at l.8, where every head lays its entry. Untied by text: every entry of both sides kept whole, the newer on top; no line of either side dropped (the two texts were built beforehand and their ids read after the laying: 1f99519ad2c10679c8302e4f2c62676b936dfc07, bc5207cbeab7b857e3336f46c2989e3e45dbe4e2). kinds.ts and model.ts joined by themselves, to the ids read beforehand by merge-file (d4eb76016b3e382ed4c0ace9c069e019a00439ea, 6d602b20243e68b55ef6032c655c6d4bf4811486).
+- AGAINST 02dfdff0 (MEASURED by diff --no-renames --numstat): 39 paths, 3728 lines added, 90 removed; 76 commits. The 37 paths of d29394d4 and the two new test files; no path of d29394d4 turned by a join but kinds.ts, model.ts and this record.
+
+MEASURED on 17d0c234 (this seat, each file alone, the module cache off, niced), exit 0 each:
+bolt-over-blood 28 passed of 28; stone-spent-kept 5 of 5; stone-under-knight 3 of 3; under-knight-shapes 3 of 3; rune-stones 6 of 6; kept-until 1 of 1; weapon-shapes 7 of 7; lance-lane-kept 3 of 3; volley-burst-kept 3 of 3; sweep-under 7 of 7; aim-way 15 of 15 (all tests/scenes/level). The types NARROW (a scratch tsconfig over these files and what they read: 1355 files, 435 of the tree, 9 of tests): 0 errors.
+
+NOT RUN on 17d0c234: the type check of the whole project; every other test file, also the other tests of d29394d4 (they were measured on d29394d4, see its entries below); tests/world/effects/stones.test.ts and stone-reads.test.ts (the pictures' source is not laid here; the prober places them on another seat); npm run build; the page.
+
+MANIFEST, stored rides, pictures: none moved by the joins; none in the 39 paths (read: no path of a manifest, a ride or a picture among them). parts/PARTS.json is d29394d4's own (O2370), unmoved by the joins.
+
+PICKS: one. The order of the joins (O2878's test first, then O2866's cure), because the first adds one file alone and makes the second's knot the record alone. Undo: none needed; either order gives the same files.
+
+WHAT A PLAYER SEES: nothing new by the joins. What the three heads each said: see their entries below.
+
 ## O2866: A SPENT RUNE STONE IS LISTED ON FOR THE TIME OF ITS OWN CUE (the effects' painter's ask of Dec 12, 6:17 PM MT; the keeper's LOT AIV; written Saturday Dec 12, 2026, 6:59 PM MT)
 
 Over main 02dfdff035c829feb1a1b9021385ca3a125d15e6 (tree 96936bf2063fac71f997e80711d4142ae7f3422b), straight, no join.
