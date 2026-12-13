@@ -1,5 +1,94 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 195: NO MOVER BY ITSELF (A RECORD ALONE; THE HEAD IS A MOVER BY J 188 AND J 194 UNDER IT). THE CONTROL OF O3489 BY NAME, O3495 BY THE PATCH WAY, O3497 ANSWERED
+
+WRITTEN 10:26 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o3030-one`, ONE commit over
+5b4974f5834b7c1cb06c04d949d6d7cc02f49247 (J 194, PASSED by floor reader 9 at 10:15:35 PM and at origin, read
+back 10:15:55 PM). Never rebased, never forced, no join. No file of src or of tests is touched.
+
+### THE CONTROL OF THE FILE OF THE EIGHT (O3489; the lead's bb114 (2), 10:16 PM; his idle13, 10:25 PM)
+
+The deputy's remark on J 192: the file tests/sim/boss/entry-first-key-holds-the-spawn-line.test.ts was never
+seen red. The lead: "YES, ride it alone now. One ride of a scratch copy with a pair of a later key laid in
+its list; nothing committed, the copy taken out after"; and: "What it did not show red goes into your record
+by name, as NOT SHOWN RED; none of the eight is struck on it."
+
+MEASURED, my tree at 5b4974f5…, the file alone, 10:17 PM: a scratch copy with TWO pairs of a later key laid
+in its list (Marshal of Ruin with B262, the map's key 2; Hollow Herald with B323, the map's key 3):
+3 failed, 9 passed of 12, exit 1; 31 fights, 62 rides. The copy was taken out by its whole path; status
+`?? node_modules` alone; the head unchanged.
+
+- SHOWN RED: (A), for the Herald: "a sound at the first entry key on the map: expected 0 to be greater than
+  0". (C), its first half, for B262 and for B323: the cue "holds a line enemySpawned.body of" its body:
+  "expected [] to include" it.
+- NOT SHOWN RED: (B), not idle (the ring locks, the body stands, the entry is ridden through).
+- NOT SHOWN RED: (C), its second half: "asked on the tick the ring locks, on no other tick of the entry".
+  The control fell on the first half before it reached that line.
+- Green beside them: (B) and the eight (C) of the eight. None of the eight is struck on it.
+
+A SCRATCH MEASURE beside it, for the sound owner (10:14 PM, my tree, two seeds each, not committed): B447,
+Drowned Bell-Captain, LA3.4, 3.6, 3.8, 3.10: asked on ticks [0, 60] from the lock, the entry 60 ticks; B322,
+Hollow Herald, LA7.4, 7.6, 7.8, 7.10: asked on [0] alone. Both are pairs of key 2 by the map and are asked
+on the lock's tick, a key early. What asks B447 the second time I did not read.
+
+### O3495 (H4), BY THE PATCH WAY: STATED, NOTHING OF IT MEASURED BY ME
+
+The lead's bb113 (4): "at a take-up the fight is made anew at full health and the opening phase ... and a
+one-time grant is never paid a second time". The prober's word by my deputy (10:16:41 PM): "the patch way
+... and no fetch on his seat. The door row goes as a patch to the contract builders seat ... only with that
+owners yes; each owner makes the commit on his own name." The contract builder's YES, 10:18 PM, with six
+files whole as they stand at his door 53fd4b19014bbaf96c530dae5dda0c2abeedd91d (md5 of each equal to his
+words, MEASURED here).
+
+Sent to him as texts at 10:21 PM. My tree holds neither his door nor O158: NOTHING WAS RIDDEN OR
+TYPE-CHECKED ON MY SEAT; every result is his to measure, and the close comes from his seat.
+
+- THE RED, a new file tests/sim/boss/taken-up-says-cleared-before.test.ts (215 lines, md5
+  d5c98e03967f048ea0e263ed3e0258ea), 16 tests, on the boss's fixture, the three rows of resumed.test.ts.
+  LOOKED FOR before the cure: 9 failed, 7 passed; after: 16 of 16. (A) a fight of play says no key; (B) a
+  fight under way taken up: the key stands on the tick of the take-up, on every tick of the warning laid
+  anew, and at the fight's start; (C) a take-up inside the warning after its clearing: the same; (D) before
+  its clearing: no key, the clearing runs; (E) a second take-up writes it again, a save keeps it.
+- THE CURE, o3495-cure.patch (26 lines, md5 334cadb3dcad09a5f1d7cb287a8f75f7): in src/sim/boss/index.ts,
+  layWarning, one line of code in state.boss, `...(again?.cleared === true ? { clearedBefore: true as const }
+  : {})`, with five lines of comment; in src/sim/contract/types.ts the WRITER line of BossFight.clearedBefore
+  turned to name src/sim/boss/index.ts, as the contract builder asked it.
+- PICK (the keeper's PICK 1723, as I read it, said to him 10:21 PM): "the first tick" of the warning laid
+  anew is the state the door leaves, read before any step. To undo: two lines of the test.
+- A MOVER OR NOT: READ, not ridden: no fight of play carries the key, so a stored ride moves only if one
+  takes up from a store. The contract builder's to say.
+
+### O3497, THE BREAKERS' FOUR CALLS OF field.lower THAT SAY NO WORD: READ, answered to the keeper 10:23 PM
+
+Read on my tree at 5b4974f5…; kit/addenda first: no addendum names field.lower, a sinking, or one of these.
+
+- breaker-la3.ts l.221 (`over`): ends the sinkhole's disk where the fight ends. The plan names no sinking
+  (LA3 l.33 its life; ENEMIES-bosses.md l.111). No word: right.
+- breaker-la7.ts l.108 (`hauled`; from `looped`, `rose`, `over`): takes the stone's solid off. No sinking:
+  the Boggart hauls it out (LA7 l.41). At `looped` and `rose` nothing ended: the stone is in its hand.
+- breaker-la8.ts l.247 (the push): takes the lying drum's solid off; nothing ended, the drum rolls on.
+- breaker-la8.ts l.362 (`over`): ends each drum still lying. No sinking named. No word: right.
+- PICK, a working pick: no word is laid now. Where nothing ended (the haul between loops, the push) a row
+  drawn flat as spent may show the thing twice: NOT MEASURED. The contract's 'moved' fits by half ("nothing
+  ended"), not by "raises the thing again in that tick": the word is the contract builder's. To undo:
+  nothing was changed.
+
+### OTHER LINES OF THE HOUR
+
+- O2911 (lent, PICK 1679): the cards' builder, 10:21:29 PM, MEASURED on his seat, STATED to me: his head
+  61d971b1… touches six paths, none under src/sim, and its content stands in 02dfdff0… by his read. Asked of
+  the keeper 10:21 PM: what the row still wants. NOT BEGUN.
+- O3190, O1829 (lent): WAIT for the ninth, the prober's word.
+- O3030, the stills: HELD by the prober (10:13 PM) until the head lies over the ninth by a join of main's
+  full sha on his line. The foot: I name no page and no script that sets the marker there; the keeper
+  writes his line beside the row (bb113 (1)).
+- The prober, 10:20:58 PM: the tools' builder's dry sweep reads a knot between this head and the ninth cut
+  in my row O1137; mine to untie after main has moved, on the seat and hour he names.
+
+### NOT RUN
+
+The stored rides, tests/lands/la2/level-6-kiter.test.ts, the whole list, the build. Nothing of O3495.
+
 ## J 194: A MOVER (LAND 2'S WARLORD: HER GUARDS NEITHER WALK NOR BEGIN AN ATTACK THROUGH THEIR ENTRY, SO EVERY FIGHT OF HERS AND EVERY RIDE THROUGH ONE MOVES; AND THE HEAD BY J 188 UNDER IT). NOT FINISHED ALONE: IT LANDS IN ONE ROUND WITH THE ENEMIES' BUILDER'S fc518cf8 OR NOT AT ALL. O3479: THE WOLFMOTHER'S GUARDS STAND AT THEIR MARK FOR THE LENGTH OF THEIR ENTRY
 
 WRITTEN 10:12 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-o3030-one`, ONE commit over
