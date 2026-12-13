@@ -151,26 +151,49 @@ export function layHand(family, moment, scale) {
   // THE CARDS between them: what a card says, top to bottom, and the height that needs.
   const cards = hand.elements.filter((el) => el.name.startsWith('card ')).map((el) => ({ el, says: cardSays(el) }));
   const rise = p.tag_rise_pt * scale;
-  const kindH = p.kind_pt * scale, nameH = f.name_pt, lineH = f.line_lines * f.line_pt * p.line_height * scale;
+  const kindH = p.kind_pt * scale, nameH = f.name_pt;
+  // What a card says under its name: the letters' size and a line's height at this Text size. Its box is NEVER
+  // LOWER THAN ITS LINES, laid up to the grain: the page sets a block of lines by its ink only where the box holds
+  // them (src/ui/strip-words.ts `capsOnPlates`: a block higher than its box is left as laid), and at Text 150 two
+  // lines of 22.425 pt in a box rounded to 44.8 pt were left so.
+  const lineSize = f.line_pt * scale, linePitch = lineSize * p.line_height;
+  const lineH = r1(f.line_lines * linePitch) < f.line_lines * linePitch ? r1(f.line_lines * linePitch) + GRAIN : r1(f.line_lines * linePitch);
   // The picture well of a card at its plan's side (`icon_pt`); see THE WELL GIVES below for where it stands smaller.
   let wellH = f.icon_pt;
   const stack = (says) => [kindH, wellH, nameH, ...(says.rank ? [p.pip_pt] : []), lineH];
   // THE FOOT OF A CARD (found on the first still, Dec 13, 2026: a statement of two lines ran under the frame's
   // foot): the frame's own band lies inside the card's box, so the last line's ink ends over it. The band as the
   // kit's register tells it at the card's corner (src/ui/kit-register.ts `frameIn`: the widest of the row's
-  // `band_pt`, else the floor's inset, at the corner's scale); the ink as the browser lays it, the face's own rise
-  // and fall in the middle of the line's height and the deepest tail under the baseline (face-ink.json), which
-  // leaves `air` of the line's box under the tail. The foot is never less than a step.
+  // `band_pt`, else the floor's inset, at the corner's scale).
+  // THE INK AS THE PAGE SETS IT (found on the stills after the first cure, the lead's sa151 (3) of Dec 13, 2026,
+  // 1:32 AM MT: "at Text 100 the tails of the lower line reach the inner dark line of the rim, no clear row
+  // between"; the first cure reckoned the ink as a browser lays a line, the face in the middle of the line's
+  // height, and MEASURED on the stills the last baseline stood 2 pt lower). The page's own sums, mirrored here as
+  // `bandOf` mirrors `frameIn` (src/ui/strip-words.ts `capsOnPlates`, the lead's ruling (A) of Dec 7, 2026: "a
+  // block of lines by the top of its first capitals and its last baseline"; src/ui/paint.ts `wordPlace`): the
+  // middle of the block's ink, from the top of the first line's capitals (drawn on the rows of their height and
+  // one more, in the window's own pixels) to the last baseline, stands on the middle of the box; the first
+  // baseline is then put on a whole point, so it may stand half a point lower; the deepest tail of the face
+  // (face-ink.json) hangs under the last baseline. `air` is what of the box is left under that tail: less than
+  // nothing where the tail hangs out of the box. Reckoned for a box full of lines, the lowest a saying can end:
+  // a saying of fewer lines ends higher, and every card of every hand has one foot.
   // PICK (the lead's sa150 (1) says what a card says stays over the foot band and is silent on where the saying
   // ends; kit/addenda/038-level-up-keeps-one-margin.md l.63 measures the upper gap to the ink, not to the text's
   // box, and the foot is read the same): the foot is measured to the INK of the last line. Read by the deputy,
   // no line against (floor reader 5, Dec 13, 2026, 1:24 AM MT). Undo: take `- air` out of `footOf`, the foot
-  // is then measured to the text's box and every card is `air` higher; lay anew (node src/ui/lay-hand.mjs).
-  const air = (p.line_height - ((p.line_height - ink.rise - ink.fall) / 2 + ink.rise) - TAIL) * f.line_pt * scale;
-  // PICK (sa150 and the plan are silent on it): one grain more than the band, since the card's height and the
-  // line's place are each laid to the grain and the ink may not cross. Read by the deputy, no line against.
-  // Undo: take `+ GRAIN` out of `footOf` and lay anew (node src/ui/lay-hand.mjs).
-  const footOf = (el) => Math.max(p.step_min_pt, bandOf(el) - air + GRAIN);
+  // is then measured to the text's box; lay anew (node src/ui/lay-hand.mjs).
+  const capRows = (Math.round(CAPS * lineSize * shape.px_per_pt) + 1) / shape.px_per_pt;
+  const air = lineH / 2 - ((capRows + (f.line_lines - 1) * linePitch) / 2 + 1 / 2 + TAIL * lineSize);
+  // PICK OF THE LEAD'S (sa151 (3): "my wish is that no tail touches that line at any Text size (one clear point,
+  // or what your rule gives)"): `foot.clear_pt` of the inputs stands clear between the deepest tail and the band.
+  // Undo: that one figure. PICK of mine with it (no file tells where the frame's inner dark line lies; MEASURED
+  // on the stills it lies inside the band, 6.5 to 6.8 pt over the card's foot, the band 7.2 pt): the clear is
+  // measured over the register's band, so the tail stands at least that far over the line. Undo: tell the line's
+  // place in the kit's register and measure from it in `footOf`.
+  // PICK (sa150 and the plan are silent on it): one grain more than the band and its clear, since the card's
+  // height and the line's place are each laid to the grain and the ink may not cross. Read by the deputy, no
+  // line against. Undo: take `+ GRAIN` out of `footOf` and lay anew (node src/ui/lay-hand.mjs).
+  const footOf = (el) => Math.max(p.step_min_pt, bandOf(el) + INPUTS.foot.clear_pt - air + GRAIN);
   const foot = Math.max(...cards.map(({ el }) => footOf(el)));
   const needOf = () => Math.max(...cards.map(({ says }) => rise + stack(says).reduce((a, b) => a + b, 0) + stack(says).length * p.step_min_pt + foot));
   let need = needOf();

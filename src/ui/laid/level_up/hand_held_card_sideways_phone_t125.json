@@ -1224,7 +1224,7 @@
    "name": "hint shade",
    "box": [
     256.7,
-    92,
+    90.5,
     338.7,
     21.3
    ],
@@ -1236,7 +1236,7 @@
    "name": "hint",
    "box": [
     256.7,
-    95.7,
+    94.3,
     338.7,
     13.8
    ],
@@ -1254,9 +1254,9 @@
    "name": "card Greatsword",
    "box": [
     116,
-    131.8,
+    130.4,
     196,
-    171.7
+    174.6
    ],
    "pin": "centre",
    "children": [
@@ -1278,10 +1278,10 @@
      "part": "well.art",
      "name": "Greatsword well",
      "box": [
-      65,
+      65.1,
       27.1,
-      66,
-      66
+      65.9,
+      65.9
      ]
     },
     {
@@ -1289,10 +1289,10 @@
      "fit": "contain",
      "name": "Greatsword art",
      "box": [
-      67,
+      67.1,
       29.1,
-      62,
-      62
+      61.9,
+      61.9
      ]
     },
     {
@@ -1300,7 +1300,7 @@
      "fit": "contain",
      "name": "Greatsword evo 1",
      "box": [
-      135,
+      134.9,
       27.1,
       16,
       16
@@ -1310,7 +1310,7 @@
      "name": "Greatsword name",
      "box": [
       10,
-      95.1,
+      95,
       176,
       19
      ],
@@ -1324,7 +1324,7 @@
      "name": "Greatsword rank",
      "box": [
       65,
-      116.1,
+      116,
       66,
       10
      ],
@@ -1390,7 +1390,7 @@
      "name": "Greatsword line",
      "box": [
       10,
-      128.1,
+      128,
       176,
       37.4
      ],
@@ -1432,9 +1432,9 @@
    "name": "card Knight's Lance",
    "box": [
     328,
-    131.8,
+    130.4,
     196,
-    171.7
+    174.6
    ],
    "pin": "centre",
    "children": [
@@ -1456,10 +1456,10 @@
      "part": "well.art",
      "name": "Knight's Lance well",
      "box": [
-      65,
+      65.1,
       27.1,
-      66,
-      66
+      65.9,
+      65.9
      ]
     },
     {
@@ -1467,10 +1467,10 @@
      "fit": "contain",
      "name": "Knight's Lance art",
      "box": [
-      67,
+      67.1,
       29.1,
-      62,
-      62
+      61.9,
+      61.9
      ]
     },
     {
@@ -1478,7 +1478,7 @@
      "fit": "contain",
      "name": "Knight's Lance evo 1",
      "box": [
-      135,
+      134.9,
       27.1,
       16,
       16
@@ -1488,7 +1488,7 @@
      "name": "Knight's Lance name",
      "box": [
       10,
-      95.1,
+      95,
       176,
       19
      ],
@@ -1502,7 +1502,7 @@
      "name": "Knight's Lance rank",
      "box": [
       65,
-      116.1,
+      116,
       66,
       10
      ],
@@ -1568,7 +1568,7 @@
      "name": "Knight's Lance line",
      "box": [
       10,
-      128.1,
+      128,
       176,
       37.4
      ],
@@ -1620,9 +1620,9 @@
    "name": "card Whetstone",
    "box": [
     540,
-    131.8,
+    130.4,
     196,
-    171.7
+    174.6
    ],
    "pin": "centre",
    "children": [
@@ -1644,10 +1644,10 @@
      "part": "well.art",
      "name": "Whetstone well",
      "box": [
-      65,
+      65.1,
       27.1,
-      66,
-      66
+      65.9,
+      65.9
      ]
     },
     {
@@ -1655,10 +1655,10 @@
      "fit": "contain",
      "name": "Whetstone art",
      "box": [
-      67,
+      67.1,
       29.1,
-      62,
-      62
+      61.9,
+      61.9
      ]
     },
     {
@@ -1666,7 +1666,7 @@
      "fit": "contain",
      "name": "Whetstone evo 1",
      "box": [
-      135,
+      134.9,
       27.1,
       16,
       16
@@ -1677,7 +1677,7 @@
      "fit": "contain",
      "name": "Whetstone evo 2",
      "box": [
-      135,
+      134.9,
       47.1,
       16,
       16
@@ -1687,7 +1687,7 @@
      "name": "Whetstone name",
      "box": [
       10,
-      95.1,
+      95,
       176,
       19
      ],
@@ -1701,7 +1701,7 @@
      "name": "Whetstone rank",
      "box": [
       65,
-      116.1,
+      116,
       66,
       10
      ],
@@ -1767,7 +1767,7 @@
      "name": "Whetstone line",
      "box": [
       10,
-      128.1,
+      128,
       176,
       37.4
      ],
