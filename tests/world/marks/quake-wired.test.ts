@@ -67,7 +67,12 @@
 //   THE LAST TWO ARE HELD SINCE (the keeper's row O2627, two of its three cells): the laws of the strip are
 //   asked on three rides, the plain Boggart's, the stronger Boggart's (the land's first level whose Breaker
 //   the data calls the stronger form; the rules' fight says so) and the plain one's with the scene's Reduce
-//   Motion on (every listing says the bit). Still NOT held: the line's breadth; the line at the ring's wall.
+//   Motion on (every listing says the bit). Still NOT held: the line's breadth.
+//   THE LINE AT THE RING'S WALL IS HELD SINCE (O2627, its third cell): a fourth ride, the plain Boggart's,
+//   waits for a stone planted in the ring's outer half (a Charge's lane's end) and puts the rider between
+//   it and the wall; the Quake's band then reaches beyond the wall behind the stone. All the laws of the
+//   strip are asked on it, and one more on all four rides: no ivory line beyond the wall's face but for a
+//   hair, and on the fourth ride the band lies over such places (the cut is no empty word there).
 // No number of the game is typed: the band is read off the rules' hazard, the ticks' sizes off numbers.ts.
 import { describe, expect, it, vi } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -125,8 +130,8 @@ function bandOf(s: HazardShape | undefined, what: string): Band {
   return s;
 }
 
-/** How a ride is asked: with the scene's Reduce Motion on; with the rider put behind the Boggart's stone as the Quake locks; of the land's first Breaker the data calls the stronger form. */
-interface Ask { reduce?: boolean; shelter?: boolean; stronger?: boolean }
+/** How a ride is asked: with the scene's Reduce Motion on; with the rider put behind the Boggart's stone as the Quake locks; of the land's first Breaker the data calls the stronger form; with that stone one planted in the ring's outer half. */
+interface Ask { reduce?: boolean; shelter?: boolean; stronger?: boolean; wall?: boolean }
 
 /** A land's Breaker in its ring (the first such fight of the land), from the Quake's first tick of the tell to its strike's last; the scene's model ticked beside the rules' loop. */
 function ride(land: number, ask: Ask = {}): Seen[] {
@@ -155,14 +160,32 @@ function ride(land: number, ask: Ask = {}): Seen[] {
         const b = (f.state.field.barriers ?? []).find((x) => x.shape.kind === 'circle');
         return b && b.shape.kind === 'circle' ? b.shape : undefined;
       };
-      for (let i = 0; !(stone() && own(f).phase === 'rest' && own(f).until - f.state.clock.tick <= 1); i++) {
+      // With `wall` the stone waited for is one planted in the ring's outer half (a Charge's lane's end,
+      // breaker-la7.ts): the Quake's band then reaches beyond the wall behind it, and the strip ends on the wall.
+      const near = (): boolean => {
+        const st = stone();
+        const ring = f.state.boss!.ring;
+        return st !== undefined && (ask.wall !== true || (!!ring && Math.hypot(st.x - ring.x, st.y - ring.y) > ring.r / 2));
+      };
+      for (let i = 0; !(near() && own(f).phase === 'rest' && own(f).until - f.state.clock.tick <= 1); i++) {
         if (i > WAIT_LIMIT) throw new Error('no stone stood at the end of a rest');
         step();
       }
       const st = stone()!;
       const from = bossBody(f).pos;
       const away = Math.hypot(st.x - from.x, st.y - from.y);
-      const beyond = st.r + f.data.number('boggart.lee_width_L') / 2;
+      let beyond = st.r + f.data.number('boggart.lee_width_L') / 2;
+      if (ask.wall) {
+        // Beside the wall the strip is short: he stands midway between the stone's far side and the wall's face on that line.
+        const ring = f.state.boss!.ring!;
+        const ux = (st.x - from.x) / away;
+        const uy = (st.y - from.y) / away;
+        const bx = st.x - ring.x;
+        const by = st.y - ring.y;
+        const along = bx * ux + by * uy;
+        const toWall = -along + Math.sqrt(Math.max(0, along * along - (bx * bx + by * by - ring.r * ring.r)));
+        beyond = (st.r + toWall) / 2;
+      }
       rideTo(f, { x: st.x + ((st.x - from.x) / away) * beyond, y: st.y + ((st.y - from.y) / away) * beyond });
       step();
       if (!quake()) throw new Error(`the attack after the stone's is no Quake but ${own(f).attack}`);
@@ -199,7 +222,7 @@ function ride(land: number, ask: Ask = {}): Seen[] {
 
 const rides = new Map<string, Seen[]>();
 function rideOf(land: number, ask: Ask = {}): Seen[] {
-  const key = `${land} ${ask.reduce === true} ${ask.shelter === true} ${ask.stronger === true}`;
+  const key = `${land} ${ask.reduce === true} ${ask.shelter === true} ${ask.stronger === true} ${ask.wall === true}`;
   let r = rides.get(key);
   if (!r) rides.set(key, (r = ride(land, ask)));
   return r;
@@ -478,11 +501,12 @@ function unholed(it: WorldItem): WorldItem {
   return rest as WorldItem;
 }
 
-/** The rides the laws of the strip are asked on (the keeper's row O2627): the plain Boggart's; the stronger Boggart's; the plain one's under the scene's Reduce Motion. */
+/** The rides the laws of the strip are asked on (the keeper's row O2627): the plain Boggart's; the stronger Boggart's; the plain one's under the scene's Reduce Motion; the plain one's with the stone beside the ring's wall. */
 const HOLE_RIDES: { name: string; ask: Ask }[] = [
   { name: '', ask: {} },
   { name: ', THE STRONGER BOGGART', ask: { stronger: true } },
   { name: ', REDUCE MOTION AND THE STRIP TOGETHER', ask: { reduce: true } },
+  { name: ', THE STONE BESIDE THE RING\'S WALL', ask: { wall: true } },
 ];
 
 describe.each(HOLE_RIDES)('MARKS 210: the strip behind the Boggart\'s stone, the hole of the Quake\'s mark, in the rules\' ride (LA7-gloaming-glade.md l.53, l.56)$name', ({ ask }) => {
@@ -512,7 +536,9 @@ describe.each(HOLE_RIDES)('MARKS 210: the strip behind the Boggart\'s stone, the
     const all = sheltered();
     const first = holeOf(all[0]!);
     expect(first.size).toBeGreaterThan(0);
-    expect(first.size2).toBeGreaterThan(first.size);
+    // Along the strip the hole is longer than it is wide, but beside the wall, where the strip is as short as the room behind the stone.
+    if (ask.wall === true) expect(first.size2).toBeGreaterThan(0);
+    else expect(first.size2).toBeGreaterThan(first.size);
     for (const s of all) {
       const at = `${s.step} ${s.k}`;
       const shape = s.rule.shape;
@@ -649,5 +675,39 @@ describe.each(HOLE_RIDES)('MARKS 210: the strip behind the Boggart\'s stone, the
     }
     expect(lined, 'places of a side in the mark').toBeGreaterThan(0);
     expect(bare, 'places of a side beyond the grown rim').toBeGreaterThan(0);
+  });
+
+  it('where the ring\'s wall cuts a long side of the hole the ivory line ends at the wall\'s face: none beyond it but for a hair; and on the ride with the stone beside the wall the band lies over such places', () => {
+    let beyond = 0;
+    let banded = 0;
+    for (const s of sheltered()) {
+      const at = `${s.step} ${s.k}`;
+      const h = holeOf(s);
+      const shape = s.rule.shape;
+      if (shape.kind !== 'holed') throw new Error(`${at}: no shape with a hole`);
+      const band = bandOf(s.step === 'tell' ? s.rule.mark?.shape : shape.of, at);
+      const ivory = reader(laid(s.items[0]![0]!).filter((p) => p.colour === STRIP.line));
+      for (const side of [-1, 1]) {
+        for (let i = 0; i <= ALONG * 4; i++) {
+          const u = (h.size2 - HAIR) * ((2 * i) / (ALONG * 4) - 1);
+          const on = inHole(h, u, side * h.size);
+          const p = inHole(h, u, side * (h.size - HAIR / 2));
+          // A place of the side, and the place half a hair inside it, both beyond the wall's face by a hair.
+          if (Math.min(Math.hypot(on.x - s.ring.x, on.y - s.ring.y), Math.hypot(p.x - s.ring.x, p.y - s.ring.y)) < s.ring.r + HAIR) continue;
+          beyond++;
+          expect(ivory(p.x, p.y), `${at}: an ivory line beyond the wall's face, ${u.toFixed(3)} L along`).toBe(0);
+          expect(ivory(on.x, on.y), `${at}: an ivory line on the side beyond the wall's face, ${u.toFixed(3)} L along`).toBe(0);
+          // Whether the band lies over the place, as the law above reckons it: there a line would stand but for the wall.
+          const d = Math.hypot(on.x - band.x, on.y - band.y);
+          const a = Math.atan2(on.y - band.y, on.x - band.x);
+          if ((band.halfAngle - Math.abs(near(a - band.dir))) * d < n.outsetL + HAIR) continue;
+          if (Math.max(0, band.rInner - d, d - band.rOuter) < n.outsetL - HAIR) banded++;
+        }
+      }
+    }
+    if (ask.wall === true) {
+      expect(beyond, 'places of a side beyond the wall\'s face').toBeGreaterThan(0);
+      expect(banded, 'of them, places the band lies over').toBeGreaterThan(0);
+    }
   });
 });
