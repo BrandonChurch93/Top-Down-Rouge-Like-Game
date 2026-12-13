@@ -6,7 +6,7 @@
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
 import { fieldZoomStep } from './field-zoom';
 import { lordSeenStep } from './lord-seen';
-import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, fieldZoomStart, harmlessAt, hitPlace, hudFoot, isRegenHeld, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
+import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, fieldZoomStart, harmlessAt, hitPlace, hudFoot, isRegenHeld, markFamilyOf, optionNumber, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
 import { hurts, isSpent, mayLand, ofSpentGroup, overlapClock, slowShare, spend, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
 import type { Bounds, Ctx, DamageClass, Enemy, Hazard, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
@@ -801,6 +801,17 @@ function camera(state: State, ctx: Ctx, rides = true): void {
  * R96): the rectangle that stands on the map's middle line where it is larger than the map and the overscan
  * on both sides is the one under the same foot, the tray's where there is one. To undo: hand the strip's
  * foot to the middle line alone.
+ * PICK (BALANCE-feel.md l.175, "the camera clamps so the outer wall stops at camera_wall_overscan_L ... inside
+ * the screen edge", and l.172, the rest position, do not say which of the two rules where his rest place by
+ * itself keeps the wall nearer the foot than the overscan; kit/addenda/016-the-hold-under-the-strip.md, rule
+ * 1, says "the camera stops"): THE HOLD IS A LIMIT and no place of its own. The rectangle is moved only where
+ * his rest place would show more past a wall than the overscan (`least`, `most`); where it shows less the
+ * camera rests on him and the hold does not bite. So it is in a low window at a close row of the field's
+ * view (the sideways phone at the closest row of field_zoom_start_choices, under a captioned or a twin bar):
+ * a player sees less past the top wall there, never more, and no part of him is under the foot. Rows O3205,
+ * O3206 and O3215 of the keeper's list; a working pick by the lead's mail of Dec 12, 2026, 10:58 PM MT. To
+ * undo: none is built; the other reading lays `at` on `least` wherever he rides within the hold's reach of a
+ * top wall, and moves the camera off his rest place toward the wall.
  */
 function heldAtEdge(ctx: Ctx, at: number, span: number, lo: number | null, hi: number | null, strip = 0): number {
   const over = ctx.data.number('camera_wall_overscan_L');
@@ -835,6 +846,23 @@ function heldAtEdge(ctx: Ctx, at: number, span: number, lo: number | null, hi: n
  * is left of the way: his body is clear of it while the change is no more than the overscan, his paint as he
  * rides while it is no more than the overscan and his body less his paint's reach (tests/sim/rider/
  * camera-foot-ease.test.ts).
+ * PICK (the order eases "the held edge" and names no window the hold does not bite in; BALANCE-feel.md l.172
+ * beside l.175, the pick of heldAtEdge): the eased foot is a limit as the hold is. Through a change the
+ * rectangle stands at the lower of two places, the hold's under the eased foot and his rest place's. Where
+ * his rest place is the lower under both feet the change moves nothing he sees; where it is the lower under
+ * one of them the camera leaves it, or comes to rest on it, by no step greater than the ease's own. To undo:
+ * with the pick of heldAtEdge alone; nothing of this function moves.
+ * PICK (the order's "no step may move the held camera more than the rider's own fastest step does" and R96,
+ * no part of the painted knight under the top interface, cannot both hold for a foot told deeper than the
+ * room over his paint, and neither says which gives way): THE STEP'S LIMIT IS KEPT. Where a foot is told
+ * deeper than that room his paint lies over the told foot's line for a part of the ease: by no more than
+ * what is past the room, and for less than the ease's time. The room over his paint after a hit and in the
+ * fall of the death moment is less than as he rides, so a foot told deeper passes those sooner. LEFT AS
+ * BUILT (row O1393 of the keeper's list; this builder's records of Dec 5 and Dec 10, 2026): the rules ease
+ * from the step the foot is told and cannot know when the app draws the deeper bar.
+ * tests/sim/rider/camera-foot-ease.test.ts, clause (5), holds both bounds and names the changes past the
+ * room. To undo or cure: the app shows the deeper bar the ease's time after it tells it; or the hold stands
+ * deeper by his paint's reach (camera_wall_overscan_L is the plan's, l.175).
  */
 function heldFoot(state: State, cam: CameraOwn, easeTicks: number, still: boolean): number {
   const base = state.view.base;
@@ -1028,6 +1056,18 @@ function heldStrike(state: State, h: Hazard, now: number): boolean {
   if (h.owner !== 'enemies' || !h.once || h.prev !== undefined || h.mark?.kind === 'boltLine' || h.ownerId < 0) return false;
   const maker = enemyById(state, h.ownerId);
   return maker !== undefined && !maker.gone && now < maker.stunUntil && maker.act?.state === 'strike';
+}
+
+/** The family of a mark that is lingering ground (the contract's types.ts, DANGER_MARK_KINDS, 'patch'). */
+const GROUND_FAMILY = 'patch';
+
+/**
+ * True for a hazard its maker marked as lingering ground: a pool, a bile, a snag, a crack (row O3361; the
+ * contract's markFamilyOf: "A reader that asks whether a mark is of a family (a patch, a sweep) asks this
+ * and compares no pointed word by name"). The rise keeps such a thing where it would clear a shot.
+ */
+function isLingeringGround(h: Hazard): boolean {
+  return h.mark !== undefined && markFamilyOf(h.mark.kind) === GROUND_FAMILY;
 }
 
 function kindOf(state: State, contact: boolean, from: number, owner: 'enemies' | 'boss' | null): HitKind {
@@ -1993,11 +2033,25 @@ function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitRes
   return { landed: true, taken, waived: false };
 }
 
-/** The count of gate ticks an answer to the revive prompt is refused for. */
-function promptGuard(ctx: Ctx): number {
+/** The count of gate ticks an answer to the revive prompt is refused for, laid when the prompt opens. */
+function promptGuard(state: State, ctx: Ctx): number {
   // PICK (game-plan/GAME-PLAN-exact-rules.md l.123, H3: "with fresh input guard"): the plan names no guard
-  // of its own for the revive prompt; the guard of a hand, card_input_delay_s, is used.
-  return ctx.ticks(ctx.data.number('card_input_delay_s'));
+  // of its own for the revive prompt; the guard of a hand, card_input_delay_s, is used
+  // (game-plan/STORES.md l.637: "the input guard of the card hands applies, so a press meant for the fight
+  // starts nothing"). The kit says the same and goes before the plan: kit/addenda/037-level-up-is-a-moment.md,
+  // rule 10, "it is the rules' guard of the hand, of a chest's decisions and of the revive prompt, and a
+  // longer value would hold all three".
+  // PICK (game-plan/GAME-PLAN-settings.md l.58, the player's row "Card input delay", whose choices go down
+  // to nothing; l.18, "Every setting takes effect immediately without restarting a run"): no line says what
+  // the prompt's guard is where the player set the hand's under the data's number, and no addendum does
+  // (rule 10 above speaks of a longer value alone). The greater of the two is taken,
+  // the lead's working pick (his rf72 of Dec 11, 2026; the keeper's row O3164): a longer row is
+  // the longer guard at his fall too, and a shorter one, or none, never lets the press of the fight spend
+  // or throw away a charge (l.637). The player's number is read by the contract's one reader of it. To
+  // undo: return the ticks of `chosen` alone (the row rules), or of `least` alone (the row is the hand's).
+  const least = ctx.data.number('card_input_delay_s');
+  const chosen = optionNumber(state, ctx.data, 'cardInputDelayS');
+  return ctx.ticks(Math.max(least, chosen));
 }
 
 /**
@@ -2020,12 +2074,20 @@ function holdInRing(state: State, ctx: Ctx): boolean {
   const dx = r.pos.x - ring.x;
   const dy = r.pos.y - ring.y;
   const out = Math.sqrt(dx * dx + dy * dy);
+  // PICK (ENEMIES-bosses.md l.84 and BALANCE-feel.md l.191 give the wall its place and not the side a centre
+  // exactly on it falls on): he is inside. Nothing is put back, no bump is told and his speed is left whole on
+  // that step; the next step past the wall is held. The sweep of this builder's record found no test that
+  // holds the side. To undo: `<` here.
   if (out <= most || out === 0) return false;
   const nx = dx / out;
   const ny = dy / out;
   r.pos.x = ring.x + nx * most;
   r.pos.y = ring.y + ny * most;
   const outward = r.vel.x * nx + r.vel.y * ny;
+  // PICK (ENEMIES-bosses.md l.84 stops him against the wall and gives no speed for the one step a ring locks
+  // or slides over him while he rides in): only the outward part is taken; a speed toward the ring's middle
+  // stays whole. The sweep's survivor H06. To undo: the part along the line to the middle taken whichever
+  // way it points.
   if (outward > 0) {
     r.vel.x -= outward * nx;
     r.vel.y -= outward * ny;
@@ -2621,7 +2683,7 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     delete r.carry;
     if (r.reviveLeft > 0) {
       // Exact-rules G1: freeze and show Rise again or Fall. Nothing is settled and no gold is taken.
-      state.run.overlay = { kind: 'revive', inputFrom: state.run.gateTick + promptGuard(ctx) };
+      state.run.overlay = { kind: 'revive', inputFrom: state.run.gateTick + promptGuard(state, ctx) };
       ctx.emit({ type: 'revivePrompt' });
       ctx.checkpoint('revivePrompt');
       return;
@@ -2672,7 +2734,21 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     // Dec 6, 2026, 4:06 PM MT names the hit alone): a `once` hazard its maker laid to be seen to its end is
     // cleared with the others, by its phase, hurting or spent by the word: a rise is no hit of it. To undo:
     // `&& h.seen === undefined` on the live ones here, and the rider's safety covers what stays.
-    for (const h of state.hazards) if (h.phase === 'tell' || (h.phase === 'live' && h.once)) h.phase = 'spent';
+    // ROW O3361 (the keeper's list; the lead's word rf122 of Dec 12, 2026, 9:09 PM MT: "A live pool that
+    // grazes once and is taken off the field at a rise is A FAULT ... a live thing whose mark is lingering
+    // ground is kept; one still in its tell is cleared as now"): G2's "existing pools keep their remaining
+    // lives and are harmless to the rider during `revive_safety_s`" and game-plan/ENEMIES-bosses.md l.196,
+    // "Lingering pools, clouds and caltrop patches stay but cannot hurt during the safety window", name no
+    // making of a pool. A pool that lands once (the contract's types.ts at 'patch': "a patch that lands
+    // once (`once` true: a pool, a bile)") is `once` as a shot in flight is, and went with the shots. It is
+    // told from a shot by its maker's own word of its footprint, the mark of the family of lingering ground
+    // (markFamilyOf, 'patch'), and it lies on to its own end. Its one hit is the rider's to turn away while
+    // the safety stands (land(), below): a hit turned away spends no hazard, so the pool can graze him once
+    // after it, as G2's "before it can harm again" says. Held by tests/sim/rider/rise-pool-ride.test.ts.
+    for (const h of state.hazards) {
+      if (h.phase === 'tell') h.phase = 'spent';
+      else if (h.phase === 'live' && h.once && !isLingeringGround(h)) h.phase = 'spent';
+    }
     // Near enemies are pushed back (exact-rules G2, "reduced by the push rules in BALANCE-build.md ...
     // limited to legal space"). Revision 1 of the contract: the push is the enemies module's, which reduces
     // it by the rules of each body's class and pose and leaves it for the body's owner to apply.

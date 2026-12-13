@@ -229,6 +229,13 @@ function placeGem(state: State, ctx: Ctx, pos: Vec, xp: number): number | null {
  * of a share that flies and joins a gem at the cap of gem_merge_over): THE GEM JOINED FLIES, with all the XP
  * it held before, from wherever it lies (BALANCE.md l.369: "gems that all fly to him"). A player sees it: a
  * large gem far off comes to him with the shower. To undo: `place` pulls the id only where the gem is new.
+ * PICK (BALANCE.md l.369 and the contract's word give the flight no end of its own): a flying gem follows
+ * him until it lands, the Clear settles it or the run ends; no time and no reach ends it (BALANCE-feel.md
+ * l.194: the pull "always overtakes" the knight, "so magnetized gems never orbit behind him"). To undo: an
+ * age or a reach past which step 9 takes the id out of flyGems, and the gem lies.
+ * PICK (no number of the plan names a speed for it; the contract's words are "as the Rallying Horn pulls a
+ * gem in view"): its speed is the pull's own (pullSpeed, the pull's two numbers of BALANCE-feel.md l.194),
+ * none of its own. To undo: another speed for an id of this door, where step 9 moves it.
  */
 function pullGem(state: State, id: number): void {
   const own = ownOf(state);
@@ -309,6 +316,9 @@ function placePickup(state: State, ctx: Ctx, pos: Vec, kind: PickupKind, amount:
   const at = freePlace(state, ctx, pos, 0);
   state.field.pickups.push({ id: takeId(state, 'pickup'), pos: at, kind, amount });
   // Contract 3 (R7; SOUND.md, P014: "A tactical item or food drops to the ground"): where it came to lie.
+  // PICK (src/sim/contract/events.ts, itemDropped, gives the event a `pos` and does not say which place it
+  // is): the place the pickup came to lie (freePlace), not the place it was asked at. The sweep's survivor
+  // K06. To undo: `pos` for `at` in the line below.
   ctx.emit({ type: 'itemDropped', kind, pos: { x: at.x, y: at.y } });
   return true;
 }
@@ -618,6 +628,10 @@ function clearBand(state: State, ctx: Ctx): void {
   /** Whether a circle at a place reaches between the band's two reaches. */
   const inBand = (pos: Vec, radius: number): boolean => {
     const d = Math.sqrt(distSq(pos, ring));
+    // PICK (BALANCE-feel.md l.132 gives the band a width and not the side its two exact reaches fall on): a
+    // circle that only touches the rim from inside, or the outer reach from outside, is not in the band, and a
+    // centre exactly on either is not. No ride lands on an exact reach but by a bed built to; the sweep of
+    // this builder's record found no test that holds the side. To undo: `>=` and `<=` here.
     return d + radius > ring.r && d - radius < outer;
   };
   /** The nearest free place inside the ring for a thing at a place: on its own line to the middle. */
@@ -828,6 +842,9 @@ function flyToward(pos: Vec, to: Vec, step: number, touch: number): boolean {
   const dx = to.x - pos.x;
   const dy = to.y - pos.y;
   const d = hypot(dx, dy);
+  // PICK (BALANCE-feel.md l.193 gives the touch a length, pickup_collect_radius_L, and not the side the exact
+  // length falls on): a thing at exactly the touch and one step from him arrives. The sweep of this builder's
+  // record found no test that holds the side. To undo: `<` here.
   if (d <= touch + step) return true;
   pos.x += (dx / d) * step;
   pos.y += (dy / d) * step;
@@ -1065,6 +1082,9 @@ export const field: BuiltField = {
     // it is shown (heldChest).
     const held = heldChest(state, ctx);
     for (const c of f.chests) {
+      // PICK (BALANCE-feel.md l.193, the same length, and not the side the exact length falls on): a chest at
+      // exactly his touch is touched. The sweep of this builder's record found no test that holds the side. To
+      // undo: `>=` here.
       if (c.opened || c.touched || distSq(c.pos, at) > touchSq) continue;
       if (c.id === held) continue;
       c.touched = true;
@@ -1078,6 +1098,9 @@ export const field: BuiltField = {
       for (let i = f.props.length - 1; i >= 0; i--) {
         const p = f.props[i]!;
         const r = body + p.radius;
+        // PICK (the pick above names the two circles and not the side of their exact touch): a prop whose
+        // circle meets his at one point breaks. The sweep of this builder's record found no test that holds
+        // the side. To undo: `<` here.
         if (distSq(p.pos, at) <= r * r) breakProp(state, ctx, i);
       }
     }
@@ -1090,6 +1113,11 @@ export const field: BuiltField = {
     if (state.run.phase !== 'live') return;
     // A gem is merged where it is placed, so the ground never holds more than gem_merge_over. This pass
     // holds the same for a list another hand has filled: the newest gems join by the same rule.
+    // PICK (the contract's `flies` is a word of `place`, src/sim/contract/modules.ts, GroundThing; no line
+    // says what this pass does with a gem in flight): the word is read at `place` alone. A flying gem taken
+    // off and laid anew here lies, or joins a gem that lies, and is not pulled again. No hand of the game
+    // fills the list past the cap (`place` holds the cap itself), so it is no path of play; no test holds
+    // it. To undo: pullGem on the id placeGem gives, where the gem taken off stood in flyGems.
     const f = state.field;
     const cap = ctx.data.number('gem_merge_over');
     while (f.gems.length > cap) {
