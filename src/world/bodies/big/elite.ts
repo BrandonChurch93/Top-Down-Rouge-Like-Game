@@ -19,7 +19,7 @@ import type { Clip } from '../clip';
 import { easeInOut, easeOut, keyAt, tellLoad } from '../clip';
 import { glassStands, holdEndAt, iceOverMark, iceTint, iceVeil, layIce, noteBody } from '../ice';
 import type { CodeMotion } from '../plan';
-import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
+import { HIT_LOOK, edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook, Line } from '../regular';
 import { SHADOW_FRAME, eliteLines, mixRgb, veteranBit } from '../regular';
 import { boxOf } from './painter';
@@ -408,11 +408,14 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
     if (f.baked !== true) lay(`${body.part}/edge-${pose.frame}`, WHITE, alpha);
     if (pose.rim > 0) lay(`${body.part}/rim-${pose.frame}`, towards(body.rimDarkRgb, pose.rimDark), alpha * pose.rim);
     // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the whole
-    // shape in the pulse's colour (./plan.ts, hitPulseRgb: the data's `HitFlash_rgb`, addendum 047); under `flashing` reduced the bodies' tint in its place, for the tint's own time from the hit
-    // where the moment gives the hit's tick, else for the flag's length; under off nothing.
+    // shape in the pulse's colour (./plan.ts, hitPulseRgb: the data's `HitFlash_rgb`, addendum 047) at the strength
+    // the bodies' plan holds for the white with Flashing on (../plan.ts, HIT_LOOK.onAlpha: the lead's fx192, read
+    // here and typed nowhere in this folder; the lead's bod276b (2)(B): a captain is of no capped form, so this is
+    // the line his hit reaches); under `flashing` reduced the bodies' tint in its place, for the tint's own time
+    // from the hit where the moment gives the hit's tick, else for the flag's length; under off nothing.
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
-      if (hit === 'white') shape(pulse, alpha);
+      if (hit === 'white') shape(pulse, alpha * HIT_LOOK.onAlpha);
       else if (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks)) shape(tint.rgb, alpha * tint.alpha);
     }
     // He tells the box of the key he stands in, free or held (src/world/bodies/ice.ts, noteBody), as the bodies'

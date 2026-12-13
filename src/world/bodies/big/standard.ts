@@ -55,7 +55,7 @@ import { ticksOf } from '../../../sim/contract/ticks';
 import { FLAG } from '../../index';
 import { RING_WALL } from '../../floors/look';
 import { easeOut } from '../clip';
-import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
+import { HIT_LOOK, edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import { STRONGER_PICTURE, deathShares, deathStrength } from './big';
 import type { FrameBook, FrameFacts } from '../regular';
 import { SHADOW_FRAME } from '../regular';
@@ -725,11 +725,16 @@ export function layStandard(body: StandardBody, frames: FrameBook): WorldPainter
     sink.picture(`${body.part}/${key}`, x, item.y, f.wL * grow * mirror, f.hL * grow, rot, WHITE, pose.alpha, f.ax, f.ay);
     const edge = frames(`${body.part}/edge-${key}`);
     if (edge) sink.picture(`${body.part}/edge-${key}`, x, item.y, edge.wL * grow * mirror, edge.hL * grow, rot, WHITE, pose.alpha, edge.ax, edge.ay);
-    // the hit, as the big bodies' painter lays it (./painter.ts): the white shape; under `reduced` the tint for its own time; under `off` nothing
+    // the hit, as the big bodies' painter lays it (./painter.ts): the white shape; under `reduced` the tint for its own time; under `off` nothing.
+    // PICK (the giants painter's, RULE 24; the lead's bod277a (5), his default, the keeper's row O3803): the part is
+    // of no capped form, so with Flashing on its white is laid at the strength the bodies' plan holds for it
+    // (../plan.ts, HIT_LOOK.onAlpha: the lead's fx192), read here and typed nowhere in this folder. A working look,
+    // not approved. THE OTHER COURSE, not taken here: the boss's capped pulse for the part (a later head of its own).
+    // To undo: the `1` again in the place of HIT_LOOK.onAlpha in the line below.
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
       const shown = hit === 'white' || (hit === 'tint' && (item.hitAt === undefined || now - item.hitAt < tint.ticks));
-      if (shown) layShape(sink, frames, body.part, key, f, (p) => [p.wL * grow * mirror, p.hL * grow], x, item.y, rot, hit === 'tint' ? tint.rgb : pulse, (hit === 'tint' ? tint.alpha : 1) * pose.alpha);
+      if (shown) layShape(sink, frames, body.part, key, f, (p) => [p.wL * grow * mirror, p.hL * grow], x, item.y, rot, hit === 'tint' ? tint.rgb : pulse, (hit === 'tint' ? tint.alpha : HIT_LOOK.onAlpha) * pose.alpha);
     }
   };
 }

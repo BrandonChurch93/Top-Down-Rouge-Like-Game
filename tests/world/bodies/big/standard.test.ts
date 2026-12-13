@@ -14,7 +14,7 @@ import { PART_FORM } from '../../../../src/sim/boss/role';
 import { buildData } from '../../../../src/sim/contract/data';
 import { ticksOf } from '../../../../src/sim/contract/ticks';
 import { FLAG } from '../../../../src/world/index';
-import { edgeAndShadow, reducedHitTint } from '../../../../src/world/bodies/plan';
+import { HIT_LOOK, edgeAndShadow, reducedHitTint } from '../../../../src/world/bodies/plan';
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { BODIES, FURTHER, LINES, TOPS, WAITING, bigDeathBoxL, bigTopL } from '../../../../src/world/bodies/big/index';
@@ -158,12 +158,14 @@ describe('the Warchief\'s standard: a part of the boss with a painter of its own
     expect(run({ size: 0 })).toEqual(plain);
   });
 
-  it('lays the hit as the big bodies do: the key\'s white shape, the tint for its own time under `reduced`, nothing under `off`', () => {
+  it('lays the hit as the big bodies do: the key\'s white shape at the plan\'s strength, the tint for its own time under `reduced`, nothing under `off`', () => {
     const tint = reducedHitTint();
     const run = (flashing: string | undefined, over: Record<string, unknown>, now = 0, word = true): Call[] => { const s = sinkOf(now, flashing, word); standardPainter(body, book)(itemOf({ flags: FLAG.flash, ...over }), s.sink); return s.calls; };
     const on = run(undefined, {});
     expect(on).toHaveLength(4);
-    expect(on[3]).toEqual({ by: 'shapeOf', frame: `${P}/stand-1`, numbers: [3 + body.radiusL, 4, 2, 4, 0, hitPulseRgb(), 1, 0.5, 0.875] });
+    // the white's strength with Flashing on is the bodies' plan's (HIT_LOOK.onAlpha: the lead's fx192, bod277a (5)),
+    // typed nowhere here: the part is of no capped form
+    expect(on[3]).toEqual({ by: 'shapeOf', frame: `${P}/stand-1`, numbers: [3 + body.radiusL, 4, 2, 4, 0, hitPulseRgb(), HIT_LOOK.onAlpha, 0.5, 0.875] });
     const reduced = run('reduced', { hitAt: 0 });
     expect(reduced[3]).toEqual({ by: 'shapeOf', frame: `${P}/stand-1`, numbers: [3 + body.radiusL, 4, 2, 4, 0, tint.rgb, tint.alpha, 0.5, 0.875] });
     expect(run('reduced', { hitAt: 0 }, tint.ticks)).toHaveLength(3);
@@ -441,8 +443,9 @@ describe('the Warchief\'s standard: how it stands, by the word of its item, and 
     const T0 = body.hold, run = (over: Record<string, unknown>, now: number): Call[] => { const s = sinkOf(now); standardPainter(body, book)(itemOf({ flags: FLAG.flash, ...worded(over) }), s.sink); return s.calls; };
     const falling = run({ state: 'lie', stateSince: T0 }, T0 + 2);
     expect(falling).toHaveLength(4);
-    // the picture's own numbers, but for its colour: the pulse's (addendum 047, `HitFlash_rgb`)
-    const pulsed = (c: Call): Call => ({ ...c, by: 'shapeOf', numbers: c.numbers.map((n, i) => (i === 5 ? hitPulseRgb() : n)) });
+    // the picture's own numbers, but for its colour, the pulse's (addendum 047, `HitFlash_rgb`), and for its
+    // strength, the picture's own by the plan's share of the white (HIT_LOOK.onAlpha)
+    const pulsed = (c: Call): Call => ({ ...c, by: 'shapeOf', numbers: c.numbers.map((n, i) => (i === 5 ? hitPulseRgb() : i === 6 ? HIT_LOOK.onAlpha * n : n)) });
     expect(falling[3]).toEqual(pulsed(falling[1]!));
     expect(rot(falling[3]!)).toBeGreaterThan(0);
     const lying = run({ state: 'lie' }, 0);

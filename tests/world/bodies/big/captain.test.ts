@@ -11,7 +11,7 @@ import { bodyDef } from '../../../../src/sim/enemies/bodies';
 import { cardsOfElite } from '../../../../src/sim/enemies/elites/index';
 import { FLAG } from '../../../../src/world/index';
 import { icedBox } from '../../../../src/world/bodies/ice';
-import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteRim, reducedHitTint, stepHz, veteranRing } from '../../../../src/world/bodies/plan';
+import { HIT_LOOK, bodyOfPlan, codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteRim, reducedHitTint, stepHz, veteranRing } from '../../../../src/world/bodies/plan';
 import { SHADOW_FRAME, veteranBit } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { CAPTAIN_PART, captainBody, elitePainter, elitePoseAt, eliteRingSteps } from '../../../../src/world/bodies/big/index';
@@ -207,16 +207,18 @@ describe('the Captain\'s painter', () => {
     expect(gone.laid).toEqual([]);
   });
 
-  it('shows a hit by the word of `flashing`: white with none or on, the bodies\' tint under reduced, nothing under off', () => {
+  it('shows a hit by the word of `flashing`: white at the plan\'s strength with none or on, the bodies\' tint under reduced, nothing under off', () => {
     const look = edgeAndShadow(), tint = reducedHitTint();
     const hitOf = (flashing: string | undefined, flags: number, more: Record<string, unknown> = {}, now = 0) => {
       const s = sink(now);
       elitePainter(body, every)(item({ flags, ...more }), { ...s.sink, flashing } as WorldSink);
       return s.laid.find((l) => l.frame.startsWith(`${P}/flash-`));
     };
-    // the pulse's colour is the data's (addendum 047, `HitFlash_rgb`), read by the big bodies' one reader
-    expect(hitOf(undefined, FLAG.flash)).toMatchObject({ tint: hitPulseRgb(), alpha: 1 });
-    expect(hitOf('on', FLAG.flash)).toMatchObject({ tint: hitPulseRgb(), alpha: 1 });
+    // the pulse's colour is the data's (addendum 047, `HitFlash_rgb`), read by the big bodies' one reader; its
+    // strength with Flashing on is the bodies' plan's (HIT_LOOK.onAlpha: the lead's fx192, bod276b (2)(B)), typed
+    // nowhere here: a captain is of no capped form and his white is laid at that strength
+    expect(hitOf(undefined, FLAG.flash)).toMatchObject({ tint: hitPulseRgb(), alpha: HIT_LOOK.onAlpha });
+    expect(hitOf('on', FLAG.flash)).toMatchObject({ tint: hitPulseRgb(), alpha: HIT_LOOK.onAlpha });
     // the tint is the bodies' own (src/world/bodies/plan.ts, reducedHitTint): its colour and its strength are held
     // there and by the bodies' own tests, and this painter lays whatever it gives (the lead's ruling of Dec 4, 2026,
     // 6:12 AM MT changes them; the bodies' painter's mail of 6:22 AM MT)
