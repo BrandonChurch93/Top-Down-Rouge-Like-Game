@@ -31,6 +31,7 @@ const book: FrameBook = (name) => {
 };
 const bright = (): EffectSettings => ({ blood: true, brightness: 1 });
 const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'ring', id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: 'heal', form: '', t: 0, value: 0, flags: 0, ...over } as WorldItem);
+// the test's own place for the heal in the field, in L: no number of the game; any place serves, the clauses below read places off it alone
 const X = 3, Y = 4;
 function heal(t: number, flags = 0): Laid[] {
   const laid: Laid[] = [];

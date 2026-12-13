@@ -208,7 +208,9 @@ describe('another shadow, for a sheet', () => {
 
 describe('a stone the rules have let go', () => {
   it('goes out over the time the scene lists it on, tick by tick and never stronger than an even fall would leave it, its shadow with it, and is not drawn after', () => {
-    const endAt = BORN + 179;
+    // THE STAGE of this clause, not a thing it holds: the last tick of a stone's life after its birth, by the plan's own names (`w_runestones_life_s` at `sim_step_hz`); until Dec 12, 2026
+    // the figure 179 stood typed here. The clause holds the fall FROM endAt on, whatever endAt is (MEASURED that day: with endAt one tick late it stays green; read one tick early it is red).
+    const endAt = BORN + Math.round(settingNumber('w_runestones_life_s') * settingNumber('sim_step_hz')) - 1;
     for (const kept of [1, 6, 12]) {
       const gone = { endAt, keptUntil: endAt + kept };
       let last = 1;
