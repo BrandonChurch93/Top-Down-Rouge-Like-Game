@@ -41,7 +41,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
-
+sys.dont_write_bytecode = True   # a run leaves no bytecode beside the script of another folder loaded below
 
 def load(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
@@ -307,13 +307,13 @@ def build(approved_path):
         if b[0] < 0 or b[1] < 0 or b[2] > W or b[3] > H:
             stop(f'the {part} reaches the edge of the picture under it')
         im = Image.fromarray(canvas[b[1]:b[3], b[0]:b[2]], 'RGBA')
-        im.save(os.path.join(HERE, FILES[part]), optimize=True)
         paint = canvas[..., 3] >= PAINT
         fur_under = own[part] & ~front[part]
         bare = fur_under & ~paint
         covered = 1 - int(bare.sum()) / int(fur_under.sum())
         if covered < LEAST_COVER:
             stop(f'the {part} covers {covered:.3f} of the mount\'s own, under {LEAST_COVER}')
+        im.save(os.path.join(HERE, FILES[part]), optimize=True)   # written only once the layer has passed the stop above
         size = [b[2] - b[0], b[3] - b[1]]
         layers[part] = dict(file=FILES[part], sha256=sha(os.path.join(HERE, FILES[part])), px=size, atPx=[b[0], b[1]],
                             shareOfTheArt=rnd([b[0] / W, b[1] / H, size[0] / W, size[1] / H]),
