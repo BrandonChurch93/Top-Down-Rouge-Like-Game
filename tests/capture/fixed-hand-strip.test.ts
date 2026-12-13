@@ -44,7 +44,7 @@
 import '../ui/fit/limit-loop';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
@@ -58,6 +58,15 @@ import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { textScales } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
 import { SEED, WINDOW_NAMES, layoutFile, stepTo, windowOf } from '../app/helpers';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game (the lead's rule of Dec 4, 2026, 1:22 AM MT: at least 240,000 for a test that rides the real loop, none
+ * on the runner's own limit; tests/capture/time-limits.test.ts holds the folder to this one form). The first
+ * import (tests/ui/fit/limit-loop) gave the tests the same least and the hooks none.
+ */
+const RIDE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: RIDE_LIMIT_MS, hookTimeout: RIDE_LIMIT_MS });
 
 const RIDE = 'menu.title.ride';
 /** The pin of a piece of the top strip's centre (src/ui/window-rule.ts `PINS`; src/ui/binders/hand-parts.ts `CENTRE_PIN`). */
