@@ -1,5 +1,90 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 202: NO MOVER BY ITSELF (A RECORD ALONE; THE HEAD IS A MOVER BY J 188 AND J 194 UNDER IT). THE SWEEP ROW O1220 WAITED ON (BUILD-55 1 (c)), ANEW ON TODAY'S CODE; THE LEAD'S RULING bb117
+
+WRITTEN 11:27 PM MT, Dec 12, 2026 (clock read 11:27 PM). Branch `agent/boss_builder-o3030-one`, ONE commit
+over 2c6d6ed42507831f2a22445d4e6900960224f60c (J 201; PASSED by floor reader 9 at 11:08:38 PM, at origin since
+11:08 PM, read back by ls-remote). Never rebased, never forced, no join. This record alone: no line of src
+and no test.
+
+### THE ORDER (the lead's bb116, 11:16 PM MT)
+
+"THE SWEEP THAT ROW O1220 WAITS ON ... for each class of prop, the farthest place from the point of its gate
+at which a Runner is through, in L, with the width of the drawn gap beside it, and a still of the worst.
+Figures alone, by a script on the files of main; no line of src moves." (work/manager/BUILD-55.md l.10 to
+l.12; rule 8 of kit/addenda/007.)
+
+### WHAT STOOD MADE ALREADY (READ, said to the lead at 11:18 PM)
+
+- The sweep, the roles' builder's, Dec 4: work/reports/boss_roles_builder.md l.9222 to l.9231 (0.35, 0.42,
+  1.32 L; 26,136 rides on that day's code).
+- The step BUILD-55 1 (d), ruled by the manager in work/manager/BUILD-57.md l.10 (1 (c)): "A RUNNER'S RING IS
+  NOT LOCKED WHERE A SOLID MAKES THE RUNNER LEAVE OUTSIDE THE DRAWN GAP OF A GATE." Built by me Dec 4 (J 51;
+  src/sim/boss/index.ts ringSpot, ringGates l.672, gateShut l.581); the hunt with the gap is the roles'
+  builder's kept test, tests/sim/boss/runner-gap-hunt.test.ts.
+
+### MEASURED on my tree at 2c6d6ed4 (NOT main: 02dfdff035c829feb1a1b9021385ca3a125d15e6 is not in my store), three rides, each one file alone, niced, exit 0
+
+1. By a scratch test of mine (tests/sim/boss/zz-gate-mouth.scratch.test.ts, laid, ridden twice, 2 of 2, taken
+   out by its whole path, NOT COMMITTED; md5 735eac55b5b5dbe9c330fd159942d8c2, 163 lines; kept in my scratch
+   and mailed to the lead): a prop of each class about the top gate, 22 rooms between its edge and the wall,
+   161 places along the wall, the Long at 8 turns: 35,420 props. The place is the role's own word (runner.ts
+   l.314, runnerLeaves), no ride ridden. The Runner's body 0.600 L; the painted gap 2.700 L
+   (src/world/floors/look.ts l.355, RING_GATE.widthL, the floors' painter's pick, not in the data).
+   - THE RING ROUND THE KNIGHT (no lock), the prop's edge way_out_clear_L or more from the wall (no pocket):
+     the farthest place from the gate's own place: Small 0.323 L, Medium 0.394 L, Long along the wall
+     1.231 L, Long turned 0.314 L; the worst of each on the gate's axis with its edge at way_out_clear_L. A
+     gap that holds the worst whole: 1.846, 1.988, 3.662, 1.828 L.
+   - The same with a pocket (rule 2 slides the ring off it): 1.153, 1.563, 1.911, 1.778 L.
+   - The painted gap holds a body 0.750 L to the side: the Small, the Medium and the Long turned by the
+     picture alone; the Long along the wall not (0.477 L of the body outside the posts' clear way).
+   - THE LOCK AS IT STANDS (half the gap = the Runner's body): off the gate's own place at 0 of 35,420; a
+     gate left shut at 0; the ring slides at 15,776. WITH THE PAINTED GAP READ: a part of the body outside
+     at 0; slides at 15,655 (121 fewer, 0.3%); the farthest 0.750 L.
+2. THE WIDEST RUNNER, by the role's own bodySize, 8 lands, both forms: every body 0.600 L, hurt 0.800 L.
+3. The kept hunt, its share (3 of 3, 27,744 rides): ABOUT THE GATE and ON MADE GROUND, every class: a gate
+   left shut at 0 locks, to an open gate 0 rides outside the gap. THE LEVELS' OWN FIELDS: Open Field 0 of
+   1,059 locks; Walled Courtyard 16 of 952; Bridge 8 of 537; both gates at 0; the ring whole inside the
+   map's walls at 0 of the 24 (the map's wall at rule 5's limit, no prop); the other gate open and the
+   knight's body come to it at all 24; the rides to the shut gate through 0.251 L (Courtyard) and 0.824 L
+   (Bridge) off at the most.
+NOT RUN: the whole hunt (RUNNER_HUNT=all, 1,281,576 rides); a stored ride; the whole list; the page.
+
+### THE STILL
+
+A DRAWING TO SCALE from the sim's own numbers (my script, python matplotlib, no browser and no stills tool;
+worst-long-at-mouth.png, md5 d0dc86254b94e7049dbe2061e5509dee, mailed to the lead, not committed): the Long
+solid at the mouth, the ring round the knight. NO FRAME OF THE GAME: the game makes no such frame where a
+spot exists. READ FROM IT: the gate's own place there is clear, but no way leads to it: past each end of the
+prop the way is way_out_clear_L, less than the body's width.
+
+### THE LEAD'S RULING, bb117 (11:25 PM MT)
+
+- (1) "YES, YOUR PICK: no new rule ... BUILD-55 (d) stands answered by BUILD-57 1 (c) as built." Row O1220
+  closes on these figures; the whole hunt is asked of the prober only when a line of the lock moves.
+- (2) THE WIDTH: "YES, your pick, and MY PICK with it, logged: one name in the data, runner_ring_gate_width_L,
+  2.7 L ... and THE LOCK KEEPS ITS STRICT READING, the Runner on the gates own point." The data's line is the
+  data builder's and rides with the one renewal; the floors' builder reads the name after it; "until then the
+  comment over ringGates in src/sim/boss/index.ts stands as the marked pick." To undo the strict reading: the
+  one line of ringGates reads half the named width.
+- (3) A way for a boss's body: no new number, its own body radius from the data, as built.
+- (4) Both gates shut at one lock: 0 in every measure; nothing built; the ruling's last clause stands.
+
+### OWED BY ME, each waiting on the prober's hour for the join of 2e6ba7aef68d745d0d62da26e1cf42739fd0d7af
+
+- The comment over `falling` (row O3029's function; not under this head). The lords' builder's ld206 of
+  11:23 PM reads right, READ by me by git show of 2e6ba7ae:src/sim/boss/index.ts l.4284 to l.4303: it says a
+  lord is NOT TOUCHED, "the clock is held 'cleared' from that tick"; as built the door reads the last of
+  state.stats.bossKillTicks and the lords' frame pushes a lord's lock tick there
+  (src/sim/boss/lords/frame.ts l.1696), so it says true for the hitstop and the fall after a lord's lock. A
+  comment alone, in the commit after that join (the lead's bb117 (5)(a); said to him at 11:26 PM).
+- NOT MINE NOW: the cards builder's reading of O2391, the guarded call `landRuleCalled?.` at
+  src/sim/boss/index.ts l.3581 on this tree: the contract's word is optional (src/sim/contract/modules.ts
+  l.802), so the guard is right while it is.
+- The lead's fr10zk and bb117 (5)(b): floor reader 10 reads main for what statuses a giant or a boss of a
+  level keeps when a saved ride is taken up; if one is kept, the failing test and the cure are mine, ONE
+  head, begun when his sheet is in my hand. The take-up is not in src/sim of this head (READ).
+
 ## J 201: NO MOVER BY ITSELF (COMMENTS ALONE AND A RECORD; THE HEAD IS A MOVER BY J 188 AND J 194 UNDER IT). A FAULT OF MY WORDS MENDED: THE PLAN'S LINE FOR WHAT A BOSS MADE IS l.161, NOT l.111
 
 WRITTEN 11:06 PM MT, Dec 12, 2026 (clock read 11:06:32 PM). Branch `agent/boss_builder-o3030-one`, ONE commit
