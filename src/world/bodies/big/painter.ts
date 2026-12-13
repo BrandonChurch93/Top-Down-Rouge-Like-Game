@@ -41,6 +41,12 @@ export interface BigBody {
    */
   readonly behind?: ((frames: FrameBook, shadow: string) => Behind) | undefined;
   /**
+   * What the body holds before it, of a book of frames (./fox.ts: the near coins of the ring of the Fox's death):
+   * laid after every key of the body, its edges and the shapes of a hit, and under the spray of its death, wherever
+   * the body is painted. Absent: nothing. A painter given a `behind` of its own still lays the body's own `before`.
+   */
+  readonly before?: ((frames: FrameBook, shadow: string) => Behind) | undefined;
+  /**
    * Its death ends in the spray the effects painter painted (src/world/effects/big.ts, bigDeathSpray: dark red,
    * or grit for a body of stone and with blood off). Said by the body's own file with the line of its card.
    * Absent: none; the cards of the other lands name other elements (sap, venom mist, sand, sparks), which are
@@ -91,6 +97,7 @@ export type Behind = (item: WorldItem, sink: WorldSink, pose: BigPose, scale: nu
 export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned), behind?: Behind): WorldPainter {
   const look = edgeAndShadow(), tint = reducedHitTint(), pulse = hitPulseRgb();
   const back = behind ?? body.behind?.(frames, SHADOW_FRAME);
+  const front = body.before?.(frames, SHADOW_FRAME);
   const spray = deathSprayOf(body, frames);
   return (given: WorldItem, sink: WorldSink): void => {
     const at = moment(given), now = sink.now ?? 0;
@@ -159,6 +166,8 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
         if (over && top) layShape(sink, frames, body.part, over.frame, top, (p) => [p.wL * scale * item.facing, p.hL * scale * tall], ox, oy, rot, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
       }
     }
+    // what the body holds before it (BigBody.before), over its keys
+    if (front) front(item, sink, pose, scale, alpha);
     // the spray its death ends in (deathSprayOf below), over the body
     if (spray) spray(item, sink, pose, f, scale, tall);
     // A stunned body tells the box of the key it stands in (src/world/bodies/ice.ts, noteBody), so that the

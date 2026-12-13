@@ -23,7 +23,11 @@ import { codeMotionOfBig, landOf } from '../../../../src/world/bodies/big/plan';
 import { drawnTopL, partReach } from '../../../../src/world/bodies/big/top';
 
 const P = FOX_PART;
-const body = foxBody();
+/**
+ * The body told no painted ring: the ring of the one coin, whatever list the part names (O2607: the painted ring
+ * is held by ./fox-ring.test.ts and its list by ./fox-ring-list.test.ts; this file holds the one coin).
+ */
+const body = foxBody(P, []);
 /** The body with nothing held behind it: the big bodies' painter of it lays the body alone. */
 const bare = { ...body, behind: undefined };
 const clips = body.clips;

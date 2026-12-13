@@ -1,5 +1,5 @@
 {
- "note": "MADE BY src/world/bodies/big/saddles.mjs from assets-src/<part>/layers.json, part.json and keys/index.json. Never edit by hand. `down`: how far the rider layer is laid from the mount key's feet, in L of the picture's own space, above 0 down the screen. `coins`: the one coin's key and, for each key that hangs loose coins, each coin's middle from the part's ground point, [out, down] in L, out above 0 toward the side the key faces.",
+ "note": "MADE BY src/world/bodies/big/saddles.mjs from assets-src/<part>/layers.json, part.json and keys/index.json. Never edit by hand. `down`: how far the rider layer is laid from the mount key's feet, in L of the picture's own space, above 0 down the screen. `coins`: the one coin's key and, for each key that hangs loose coins, each coin's middle from the part's ground point, [out, down] in L, out above 0 toward the side the key faces. `coins.ring`, where the part names one: the frames of the painted coins of the ring laid about its wreck, in the part's own order.",
  "parts": {
   "body-la1-fox-plunder-rider": {
    "rider": "rider",
