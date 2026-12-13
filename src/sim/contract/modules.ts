@@ -801,6 +801,29 @@ export interface EnemiesModule {
    */
   landRuleCalled?(state: State, ctx: Ctx, body: Enemy, born: readonly Enemy[]): void;
   /**
+   * The land's rule at a giant's arrival (the keeper's row O3141; the lead's kp133 (2) and ct151 of Dec 13,
+   * 2026, 8:41 AM MT; game-plan/boss-cards/LA8-dawnreach-terrace.md l.220, the Giant Marble Acolyte: "It
+   * enters as a file under the neutral broken ivory file bracket", "marches at Walk straight along the grid
+   * bearing with no attack", and "is released to its loop"). The sixth of the family of R89 above, and for
+   * the same reason: the giant is the boss's body, the rules live with the enemies. Asked by the boss once
+   * a tick for a giant it owns, first on the tick of its birth, the body in state.enemies already, and on
+   * each tick after while the answer before was true.
+   * TRUE: the land's rule holds the body in its entrance on this tick: the rule moved it and keeps its
+   * bracket and its own note in the giant's bag; the boss runs nothing of its own for it and starts no
+   * card. The FIRST FALSE ends it for that body for good: the body is the boss's loop's from that tick and
+   * the word is not asked for it again. When a rule lets a body go is the rule's to answer, by a false,
+   * each time by the card's own words. A body that carries no rule is answered false.
+   * That the answer before was true is a note of the boss's, kept where it keeps its other notes of a
+   * giant, so that a stored ride resumed in the middle of an entrance asks on as before. Optional, and the
+   * stub holds none: absent is false, and a caller that finds none goes on as ever.
+   * RULED (the lead's ct151; l.220 gives the entrance to the rule and names no call by which the boss
+   * learns that the rule holds its body): a new word and not `landRuleCarry` again, which is tied to the
+   * 'step' answer of `landRuleStart` and has the card tried at once on its first false; l.220 says neither
+   * of a file. One word asked each tick, whose first asking is the arrival. To undo: drop the call; no
+   * state is kept by it.
+   */
+  landRuleArrival?(state: State, ctx: Ctx, body: Enemy): boolean;
+  /**
    * R97 (kit/REQUESTS.md; the lead's order of Dec 4, 2026, 9:16 AM MT; the manager's BUILD-53, point 10 (b),
    * work/manager/BUILD-53.md l.60: "THE PROMISE IS OF THE BIRTH: the count told is the count born. What the
    * director lays between the tell and the birth may not break it (the told places counted as taken from
