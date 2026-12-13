@@ -8,11 +8,18 @@
 // handed in: where a solid stands whole is where a node of the solid at full strength holds the place, and
 // where the line lies is where the picture with the line holds one node more than the same picture without.
 // No number of the game is typed: every length is a solid's own size, a setting, or a count of the test's own.
+//
+// AT EVERY LEGAL ROW OF THE VIEW (row O3289 of the keeper's list; the keeper's pick 1651 of Dec 12, 2026,
+// 8:30 PM MT: "red at another legal row of the view (field_zoom_start of src/data/settings.json) and green
+// at the row as merged"). The demo's bed is laid out by the view, so where its solids stand by one another
+// turns with the row the field starts at: each picture is asked at every row of the data's
+// field_zoom_start_choices, the one the data starts at among them, and none of them is typed.
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Container } from 'pixi.js';
 import { addHazard } from '../../../src/sim/contract/index';
 import type { Hazard, Solid, State } from '../../../src/sim/contract/index';
 import type { WorldPainter } from '../../../src/contracts/world';
+import { settingNumbers } from '../../../src/data/settings';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { BARRIER, SOLID_CLASSES, STANDING_SOLIDS, blankItem } from '../../../src/scenes/level/kinds';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
@@ -86,9 +93,12 @@ function mark(state: State, x: number, y: number, r: number): Hazard {
   });
 }
 
-/** The demo scene with no mark but the test's, and the solid of a class. */
-function bed(name: (typeof PHASE_1_WINDOWS)[number], cls: string): { dev: ReturnType<typeof demoScene>; so: Solid; r: number } {
-  const dev = demoScene(aspectOf(name));
+/** Every row the field may start at (the data's field_zoom_start_choices): the legal rows of the view. */
+const VIEW_ROWS = settingNumbers('field_zoom_start_choices');
+
+/** The demo scene at a row of the view, with no mark but the test's, and the solid of a class. */
+function bed(name: (typeof PHASE_1_WINDOWS)[number], cls: string, row: number): { dev: ReturnType<typeof demoScene>; so: Solid; r: number } {
+  const dev = demoScene(aspectOf(name), undefined, row);
   dev.state.hazards.length = 0;
   const so = dev.state.field.solids!.find((s) => s.class === cls)!;
   return { dev, so, r: so.shape.r };
@@ -157,10 +167,11 @@ afterAll(() => {
 
 describe('no line of a danger mark where a raised solid stands (the lead, Dec 5, 2026, 7:43 AM MT)', () => {
   it('lays a painter\'s line less every picture a standing solid laid at full strength, turned or not, in every window of Phase 1; over a fainter picture the line stays', () => {
-    for (const name of PHASE_1_WINDOWS) {
-      for (const cls of ['small', 'long'] as const) {
-        const label = `${name}, ${cls}`;
-        const { dev, so, r } = bed(name, cls);
+    expect(VIEW_ROWS.length).toBeGreaterThan(1);
+    for (const [name, row, cls] of PHASE_1_WINDOWS.flatMap((n) => VIEW_ROWS.flatMap((z) => (['small', 'long'] as const).map((c) => [n, z, c] as const)))) {
+      {
+        const label = `${name}, row ${row}, ${cls}`;
+        const { dev, so, r } = bed(name, cls, row);
         const { source } = paintedSolids();
         // A mark under the whole picture of the solid, and a painter of its line: straight lines across the picture.
         const sx = so.shape.x;
@@ -201,10 +212,10 @@ describe('no line of a danger mark where a raised solid stands (the lead, Dec 5,
 
   it('lays the stand-in\'s line of a round mark less a painted solid, and less a stand-in\'s solid, round and long', () => {
     const name = PHASE_1_WINDOWS[0];
-    for (const painted of [true, false]) {
+    for (const [row, painted] of VIEW_ROWS.flatMap((z) => [true, false].map((p) => [z, p] as const))) {
       for (const cls of ['small', 'long'] as const) {
-        const label = `${painted ? 'painted' : 'stand-in'}, ${cls}`;
-        const { dev, so, r } = bed(name, cls);
+        const label = `row ${row}, ${painted ? 'painted' : 'stand-in'}, ${cls}`;
+        const { dev, so, r } = bed(name, cls, row);
         const source = painted ? paintedSolids().source : null;
         // A round mark whose rim runs through the solid: up through its picture where it is painted, through its foot where it is not.
         const reach = HIGH * r;
