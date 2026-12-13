@@ -3,6 +3,26 @@
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
 
+## Dec 13, 2026, 1:33 AM MT: O1735, THE EIGHTEENTH WORKING SHEET: THE LOWER RUN, A TAKE OF ITS OWN (TAKE 16), LOW GROWTH ALONE, AND THE LOWER TWO CORNERS BY SCRIPT, CUT IN SCRATCH ALONE. ONE TAKE MADE. A WORKING LOOK ONLY
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE ORDER: the lead's fb95 (b) and (c) (the lower run, a take of its own; the lower two corners with it) and fb99 (4) ("Go on with the slabs (takes 13 and 14) and the lower run"), on a sheet beside the approved picture with my own list of faults.
+- WHAT MOVED: new: `assets-src/walls-la2/original/rim_run_low_t1.png` (take 16), `assets-src/walls-la2/take16_input.py`, `prompts/take16_input.json`, `prompts/take16_input_approved_lower_right.png`, `prompts/take16_run_low.txt`, `proof_eighteenth.py`, `eighteenth-sheet-faults.txt`, two pages and `eighteenth-sheet.json` under `proof/`. `assets-src/walls-la2/RECIPE.md`: the EIGHTEENTH SHEET's section, lines added only. `ASSETS.md`: one row at the end of table `Pictures`, in this commit with the picture and its recipe. This report. No file of src, no test, no piece of make.py, no key, nothing in a pack; `src/data/MANIFEST.json` does not move.
+- TAKE 16: 2172x724, 2,592,146 B, sha256 `36bbe41e5d8794d4a41f1353565245080524e6d3457301c9bc3ca2a12c9dc1f1`, generated Dec 13, 2026, 1:08 AM MT (the file's own stamp), ONE call: three strips of low growth seen from above, no trunk, no crown, no stone (my pick of its kind, RECIPE.md).
+- CUT IN SCRATCH: turned top for bottom and cut as the upper run is: the run 65 px (0.6597 L) deep, 22.0025 L long; the feet [73, 89, 120] px deep, NOT HELD. The lower two corners by script, no piece and no take: the lower run laid through, a side ending at the lower line; left wall take 4's as cut today, right wall the sixteenth sheet's.
+- MEASURED BY THE SCRIPT: every still laid and proved, turned over, as proof_third.py's `measure` proves an upper left corner; the ground's share read 0.7809, the test's 0.7809. WRITTEN, NOT ASSERTED: the lower foot reaches 1.219 L and 1.162 L past the lower line in the corners.
+- SEEN BY ME, by eye: the worst fault: the log lies in the foot, under every body; a level band of flat dark under the run (the lowest 0.84 L of a still); a shut hedge where the picture is loose; no join found at the game's own px.
+- MY PICKS (RECIPE.md, EIGHTEENTH SHEET): (1) take 16 kept as a working take; (2) low growth alone; (3) the foot under the bodies, not held; (4) ASKED: the working lower run is pieces a and b, the log's strip left out, until the lead's word on one take more; my pick: no take now; (5) the corners by script until the look sample.
+- TWO whole runs of the sheet's script, each alone and niced, exits 0 and 0 (the second named to floor reader 2 before it ran). The first run's two pages and my scratch folder's last two files were taken out, each by its whole path, on floor reader 2's lines of 1:31 AM MT (K1's bound of 1:30 AM MT).
+- A FAULT OF FORM OF MINE, named by floor reader 2 (1:14 AM and 1:19 AM MT): runs 2, 3 and 5 of the seventeenth's script came after a stop and were not named to him first; seven pages of its earlier runs left `proof/` by whole path without a line. Nothing found harmed. From now: one line to him before a run after a stop, and a line a path for a removal inside the clone.
+- SINCE THE LAST BLOCK: the seventeenth (`8262a70ed39aea46730255093a529e0f33a08997`) PASSED by floor reader 2 at 1:14 AM MT, pushed 1:15 AM MT and read back; his read of its picks (1), (2), (5), (6) under pr247 (1): each stands; (3) and (4) are the lead's. Read: the lead's fb99 and pb121; the data builder's two mails on O3535 (the data holds `runner_ring_gate_width_L` in `fb40e08ad73d3f2b0aee0775ceef3d64111fea04` at origin `agent/pipeline_builder-o3535-gate-width`, STATED by him; I may lay over it); K1's word of 1:24 AM MT on the fetch and the switch for it. NOT BEGUN: the head that takes the typed figure out of `src/world/floors/look.ts`.
+- THE SQUAT SLABS STAND, NOT CURED IN THE REPO: take 2's in the upper run, take 4's in the left wall.
+- COUNTED: this sheet 1 made, 1 kept as working; the rim 16 made, 16 kept as working; land 2 in all 27 made, 27 kept as working, 0 approved.
+- NOT RUN: tsc, the whole npm test, a build. No file of TypeScript moves.
+- NOT DONE: nothing is cut into a piece of the repo; the lower run's joins lapped; the take of pick (4); the take of the seventeenth's pick (4); the band of shade (NOT NOW).
+
+
 ## Dec 13, 2026, 1:03 AM MT: O1735, THE SEVENTEENTH WORKING SHEET: THE SQUAT SLABS' CURE, ONE NEW TAKE EACH: TAKE 13 (THE UPPER RUN WITH THE ONE GROUP OF STANDING STONES) AND TAKE 14 (THE LEFT SIDE WITH NO STONE), BOTH CUT IN SCRATCH ALONE. NO TAKE MADE. A WORKING LOOK ONLY
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
