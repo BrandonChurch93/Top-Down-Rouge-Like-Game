@@ -7611,7 +7611,7 @@
   "cueNumbers": {
     "counts": {
       "cues": 23,
-      "numbers": 24
+      "numbers": 25
     },
     "cues": {
       "B007": {
@@ -7663,7 +7663,7 @@
             "read": "entry_map/\\bcleaver_on_shield at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 24
+              "line": 25
             }
           }
         }
@@ -7683,7 +7683,7 @@
             "read": "entry_map/\\bhound_land at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 25
+              "line": 26
             }
           }
         }
@@ -7927,7 +7927,7 @@
             "read": "entry_map/\\bgloamhound_bound at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 21
+              "line": 22
             }
           }
         }
@@ -7947,7 +7947,7 @@
             "read": "entry_map/\\bgloamhound_land at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 22
+              "line": 23
             }
           }
         }
@@ -7985,7 +7985,7 @@
             "read": "entry_map/\\bcoin_spill at entry key (\\d+)/",
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
-              "line": 23
+              "line": 24
             }
           }
         }
@@ -8006,6 +8006,20 @@
             "where": {
               "file": "pipeline/cue-numbers.where.tsv",
               "line": 20
+            }
+          },
+          "stoneWadeEntryKey": {
+            "field": "entry_map",
+            "file": "game-plan/sound/coverage.tsv",
+            "how": "the plan's words at the group of the pattern /\\bstone wade at entry key (\\d+)/",
+            "line": 1707,
+            "lines": [
+              1707
+            ],
+            "read": "entry_map/\\bstone wade at entry key (\\d+)/",
+            "where": {
+              "file": "pipeline/cue-numbers.where.tsv",
+              "line": 21
             }
           }
         }

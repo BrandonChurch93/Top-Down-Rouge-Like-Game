@@ -366,8 +366,8 @@ const BY_HAND: Record<string, Pair[]> = {
   // Three sounds of a boss's entry heard once, on the key the plan's map gives: the birth line goes out (O3345; the lead's pb90 (2); the data's hand rows).
   B322: [pair('bossBeat', key('enemy_la7_hollow_herald', 'B322'))],
   B403: [pair('bossBeat', key('enemy_la8_treasury_chariot', 'B403'))],
-  // A family of two cards (O3345; the lead's pb90 (2)): the Drowned Bell-Captain's at its key; the Drowned Colossus's stays at the body's setting down until its sender stands (the lead's pb92).
-  B447: [pair('bossBeat', key('enemy_la3_drowned_bell_captain', 'B447')), pair('enemySpawned.body', 'enemy_la3_drowned_colossus')],
+  // A family of two cards, each heard once, on its own key (O3345, the lead's pb90 (2): the Drowned Bell-Captain's; O3379, the lead's pb92 and pb97: the Drowned Colossus's too, its birth line out).
+  B447: [pair('bossBeat', key('enemy_la3_drowned_bell_captain', 'B447')), pair('bossBeat', key('enemy_la3_drowned_colossus', 'B447'))],
   // Three cues of Land 1's two giants heard also at a key of the giant's own entry: the line each had stays (O3332; the data's hand rows).
   B064: [pair('attackBeat', key('enemy_la1_giant_boar_raider', 'Warcry Rally', 'recovery')), pair('bossBeat', key('enemy_la1_giant_boar_raider', 'B064'))],
   B065: [pair('attackBeat', key('enemy_la1_giant_boar_raider', 'Warcry Rally', 'tell')), pair('bossBeat', key('enemy_la1_giant_boar_raider', 'B065'))],

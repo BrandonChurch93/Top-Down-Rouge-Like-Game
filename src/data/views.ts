@@ -832,7 +832,8 @@ export type CueNumberCue =
 export type CueNumberName =
   | "entryKey"
   | "lastSeconds"
-  | "lostInTheDustKey";
+  | "lostInTheDustKey"
+  | "stoneWadeEntryKey";
 export interface CueNumbers { cue: CueNumberCue; file: string; name: string; numbers: Partial<Record<CueNumberName, number>> }
 /** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */
 /** A named elite whose body's numbers the view holds, by the name in the heading of its section. */

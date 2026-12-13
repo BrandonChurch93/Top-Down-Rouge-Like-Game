@@ -3,6 +3,42 @@
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
 
+## O3379, THE SECOND CARD OF B447 AT ITS OWN KEY: red 8209beb3, then this cure (Dec 12, 2026, 4:52 PM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3379-stone-wade`, over 4dd8f2e16d65e230d3226d93bdd50930261f02dc (the cure of O3345): the RED 8209beb33023de02ba09464c24f231d2eb8ae6a8 (made 2:41 PM MT; one path, `tests/data/once-on-entry-key.test.ts`, 27 lines in, 16 out), then this cure as ONE commit. NEITHER pushed at this writing: the reads go to the prober first. This head does NOT hold 02dfdff035c829feb1a1b9021385ca3a125d15e6. No file of `pipeline/lib` was opened or changed: the maker took the new name from its row alone.
+
+THE RULING (STATED). The lead's pb92 (Dec 12, 8:28 AM MT): "the second card goes to its key too." His pb96 (2:23 PM MT): yes to the pick, over the head of O3345. His pb97 (4:09 PM MT): the second half with it (1 row of `pipeline/sound-triggers.where.tsv`, 1 line of `tests/sound/gen/pairing-gen.ts`); 0 of `tests/sound/owed.json` is written; `tests/sound/owed.test.ts` is named red with its file, line and row; this head rides in no round alone; the bosses' builder lays it under his one head with his sender. The core maths builder's yes for the one pair and its comment in his file: 2:25 PM MT.
+
+WHAT IT HOLDS, 9 paths and this record:
+1. `pipeline/cue-numbers.where.tsv`, 1 row in at l.21: B447 `stoneWadeEntryKey`, read from the field `entry_map` by the pattern `\bstone wade at entry key (\d+)`. The number is the plan's (`game-plan/sound/coverage.tsv` l.1707: "Drowned Colossus (LA3) with stone wade at entry key 1"); none is typed.
+2. `pipeline/sound-triggers.where.tsv`, l.203 turned: the Drowned Colossus's hand row of B447 was `enemySpawned.body enemy_la3_drowned_colossus` and is `bossBeat enemy_la3_drowned_colossus|B447`.
+3. `tests/sound/gen/pairing-gen.ts` l.369 to l.370 (the core maths builder's file, by his yes): the comment and the second pair of B447 in `BY_HAND`, now `bossBeat` with the key of the Colossus.
+4. `pipeline/README.md`, 2 lines in (one paragraph, THE SECOND CARD OF B447, under the paragraph of O3345).
+5. Made by `node pipeline/data.mjs` (exit 0 both times: 2:45 PM MT after the row of 1, 4:23 PM MT after the row of 2), never by hand: `src/data/sound-triggers.json`, `src/data/views.json`, `src/data/views.ts`, `src/data/provenance/views.json`, `src/data/MANIFEST.json`.
+
+THE MADE DATA, MEASURED by a script against 8209beb3 (every leaf of each file compared):
+- `src/data/sound-triggers.json`: 3 leaves of 4,994 differ. B447's second line: key `enemy_la3_drowned_colossus` to `enemy_la3_drowned_colossus|B447`, trigger `enemySpawned.body` to `bossBeat`. The count of `enemySpawned.body` 32 to 31. The count of `bossBeat` stays 159 (B447 held a bossBeat line already). NO line of B447 is asked at `enemySpawned.body` any more.
+- `src/data/views.json`: 2 leaves more (10,945 to 10,947), none changed: `cueNumbers.cues.B447.numbers.stoneWadeEntryKey` = 1 and the name `stoneWadeEntryKey` in `cueNumbers.names`. B447's `entryKey` stays 2 (the Bell-Captain's).
+- `src/data/views.ts`: the type `CueNumberName` gains `"stoneWadeEntryKey"` (2 lines in, 1 out).
+- `src/data/provenance/views.json`: 8 leaves more for the new name (file `game-plan/sound/coverage.tsv`, line 1707, the row `pipeline/cue-numbers.where.tsv` l.21); the count of numbers 24 to 25; the line of the where row of 5 cues behind the new row moves by one (B345, B346, B430, B065, B071).
+- `src/data/MANIFEST.json`: 7 leaves differ of 678: the count above, the hashes of the 3 made files, the hash of `views.ts`, the provenance hash, and the data set, a4463a8d... to fc046cec51839403913d76bda173351043fb7b4c11acb5c32229b06a9e2a0cc4.
+
+CHECKS, MEASURED on 8209beb3 with this cure in the worktree, each alone, no write switch set:
+- `npx tsc --noEmit` exit 0, 0 lines (4:23 PM MT). `node pipeline/data.mjs --check` exit 0, "src/data/ equals a fresh build, 99 files" (4:39 PM MT). `node --test pipeline/tests/`: 501 of 501 ON MY WORKTREE (4:39 to 4:40 PM MT; with my uncommitted `pipeline/tests/soundtriggers.test.mjs`; the committed tree holds fewer).
+- 176 files (all of tests/data and tests/sound; list md5 ac26de11befdb2d2c4e0e6ebad3a7d2c), three rides with `--fsModuleCache=false`: 174 together (4:40 to 4:48 PM MT), `tests/data/limits.test.ts` alone (2 of 2), `tests/data/mutation-pictures.test.ts` alone (16 of 16). 1,411 tests, 1,407 passed, 4 failed in 3 files. The four, each with its row:
+  1. `tests/data/once-on-entry-key.test.ts` l.87, B384: the row O3398 (mine, behind this one). It was l.79 in the record of O3345; the red moved the lines of the file.
+  2. `tests/sound/owed.test.ts` l.344: the row O3379. A RED THAT GREW BY ONE LINE: its list holds 27 lines (26 on the head of O3345), the new one "LA3 Drowned Colossus: B447 bossBeat enemy_la3_drowned_colossus|B447". It goes green when the bosses' builder's sender stands and `tests/sound/owed.json` is made anew by its maker's road; 0 of that file is written here.
+  3. `tests/sound/pairing.test.ts` l.27 and
+  4. l.37: B283 alone, as before this head (the lead's to order). `src/sound/pairing-ahead.json` is NOT moved.
+- The red file alone: on 8209beb3 before the cure 2 of 4 red (l.92 B447, l.87 B384); with the cure 1 of 4 red (l.87, B384). Alone also: `tests/data/cue-entry-keys.test.ts` 4 of 4; `tests/sound/ends.test.ts` 12 of 12; `tests/sound/callers.test.ts` 10 of 10; `tests/sound/deaf.test.ts` 36 of 36; `tests/sound/arms.test.ts` 51 of 51.
+- Of the core maths builder's four made files (`tests/sound/owed.json`, `tests/sound/owed-calls.json`, `src/sound/ends.json`, `src/sound/pairing-ahead.json`): NONE moved (by `git diff --name-only`).
+
+A SLIP, said: at 4:24 PM MT I rode `tests/sound/pairing.test.ts` with its write switch set before a plain ride; it wrote a line of B283 into `src/sound/pairing-ahead.json` (a plain ride at 4:24 PM MT over that written file read 9 of 9 and counts for nothing). Undone at 4:26 PM MT on the prober's and the core maths builder's yes (the file is the blob of 8209beb3 again, 0967ef42...). The tsc, the red file alone and `cue-entry-keys` alone rode before the slip (4:23 to 4:24 PM MT); every other ride named above came after the undo; none of them with a switch.
+
+NOT RUN: the whole list beyond these 176; tests/world, tests/ui, tests/sim, tests/lands. The 176 were NOT ridden on 8209beb3 without the cure (only the red file alone). NOT MEASURED: the stored rides of the lands that name B447: by pb93 they are ridden on the joined head, not on this one, and none is stored anew without the word of the owner of its file. NOT DONE: the comment above `CueNumberName` in `src/data/views.ts` names `entryKey` and `lostInTheDustKey` only; its words are made inside `pipeline/lib`, which rests. B384 (O3398) and B283 are not in this head.
+
+UNDO: `git revert` of this commit (the red of 8209beb3 at l.92 then fails again); or take the row of 1 out, turn the row of 2 and the pair of 3 back, and run `node pipeline/data.mjs`.
+
 ## O3345, ONCE, ON ITS KEY: three of the four ids built, B384 HELD (Dec 12, 2026, 9:05 AM MT, clock read)
 
 MOVES MANIFEST. Branch `agent/pipeline_builder-o3345-entry-once`, over 41f2e014 (the head of O3332): the RED cfc58fc1 (pushed 8:32 AM MT on the prober's GO), then this cure as ONE commit. NOT pushed at this writing: the reads go to the prober first. No file of `pipeline/lib` was opened or changed. This head rides in no round by itself (the lead's pb93): the boss roles' builder lays it under his ONE head after the eighth is main, and the MANIFEST is made anew by its maker once, on that joined tree, never untied by hand.

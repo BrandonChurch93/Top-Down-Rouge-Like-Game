@@ -5096,7 +5096,8 @@
         "file": "game-plan/sound/cues.tsv",
         "name": "family steps_LA3: heavy steps in the Mire",
         "numbers": {
-          "entryKey": 2
+          "entryKey": 2,
+          "stoneWadeEntryKey": 1
         }
       },
       "B612": {
@@ -5119,7 +5120,8 @@
     "names": [
       "entryKey",
       "lastSeconds",
-      "lostInTheDustKey"
+      "lostInTheDustKey",
+      "stoneWadeEntryKey"
     ],
     "order": [
       "B007",

@@ -62,7 +62,7 @@
       "enemyKilled.body": 12,
       "enemyKilled.form": 1,
       "enemyKilled.weapon": 6,
-      "enemySpawned.body": 32,
+      "enemySpawned.body": 31,
       "enemySpawned.form": 2,
       "evolved": 1,
       "fieldCleared": 1,
@@ -3929,8 +3929,8 @@
         "trigger": "bossBeat"
       },
       {
-        "key": "enemy_la3_drowned_colossus",
-        "trigger": "enemySpawned.body"
+        "key": "enemy_la3_drowned_colossus|B447",
+        "trigger": "bossBeat"
       }
     ],
     "B448": [
