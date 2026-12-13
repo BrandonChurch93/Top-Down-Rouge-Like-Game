@@ -5,6 +5,7 @@
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
 import { fieldZoomStep } from './field-zoom';
+import { lordSeenStep } from './lord-seen';
 import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, VIEW_UNITS_PER_L, ZOOM_NONE, clippedAt, enemyById, fieldZoomStart, harmlessAt, hitPlace, hudFoot, isRegenHeld, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
 import { hurts, isSpent, mayLand, ofSpentGroup, overlapClock, slowShare, spend, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
@@ -145,6 +146,12 @@ interface CameraOwn {
    */
   lift?: number;
   liftAt?: number;
+  /**
+   * A lord's death seen on the upright phone (lord-seen.ts, LordSeenKept; row O3245): how far the rectangle's
+   * middle stands off the camera's own for it, while it does; and the tick the way back counts from.
+   */
+  gaze?: Vec;
+  gazeAt?: number;
   /** The aim of the last tick was a warning's (the ring not locked): the lock's first tick starts the one way from it. */
   faint?: true;
   /** From a locked ring's centre to the aim, while the aim is on its one way there after the lock (camera, "The aim at a ring"). */
@@ -738,6 +745,18 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   if (ground !== undefined) {
     x = heldAtEdge(ctx, x, w, ground.x0, ground.x1);
     y = heldAtEdge(ctx, y, h, ground.y0, ground.y1, heldFoot(state, cam, easeTicks, still) * zoom);
+  }
+  // A LORD'S DEATH IS SEEN, IN EVERY WINDOW (lord-seen.ts; row O3245, the lead's ruling of Dec 11, 2026,
+  // 8:02 PM MT, for the upright phone; row O3274, his word of Dec 12, 4:09 PM MT, one rule for the sideways
+  // windows too): in his death the rectangle made above goes to the nearest place that holds his picture
+  // whole under the top strip, and back after it. The last word on the middle, after the hold at a map's
+  // wall: he stands inside the walls, his picture no farther past a wall's face than the overscan the hold
+  // leaves, so the two are never at odds where a map has walls. Nothing where no lord dies or where he
+  // stands whole in it already: the middle is the one of above.
+  const seen = lordSeenStep(state, ctx, cam, x, y, w, h, strip);
+  if (seen !== null) {
+    x = seen.x;
+    y = seen.y;
   }
   view.x = x;
   view.y = y;
@@ -1729,6 +1748,44 @@ function remember(r: State['rider'], own: RiderOwn, steered: boolean, back: numb
 }
 
 /**
+ * A lord's death (row O3265 of the keeper's list; game-plan/ENEMIES-lords.md l.847, the Level clear: "Hold
+ * through the visible six-pose death and ring release (`lord_death_s`, 3.0 s), then the `victory_settle_s`
+ * pickup cue, before opening Victory (exact rules F4). The rider does not move during the finish."). The
+ * contract tells it as the fight's stage 'dying' (src/sim/contract/types.ts, BossStage: "'dying' runs for
+ * lord_death_s after victory locks, with damage stopped"), a stage a lord alone has. After it the ring breaks
+ * and the level settles, where no step 5 runs.
+ */
+function lordDying(state: State): boolean {
+  return state.boss !== null && state.boss.stage === 'dying';
+}
+
+/**
+ * Step 5 through a lord's death: the rider does not move (lordDying). His steering is taken in step 1 as ever
+ * and is not read here. He stands at once, where the killing hit found him: his riding speed and his velocity
+ * are nothing, his prev is his pos, and that he stopped is told once (riderMoved, as where his speed runs out).
+ * PICK (ENEMIES-lords.md l.847 says "does not move" and names no time for the stop): at once, and not over
+ * rider_stop_s, in which he would ride on for some ticks of the finish. To undo: let the stop of step 5 run by
+ * a steer read as nothing here.
+ * PICK (ENEMIES-lords.md l.847 does not say whether he turns): he turns no way: his way forward (rider.dir),
+ * the side his picture shows and a told side stand as the hit found them, and the let-go looks back at nothing
+ * across the finish, as across a carry. To undo: take the facing's lines of step 5 in here.
+ * The camera goes on by its own rule.
+ */
+function finishStep(state: State, ctx: Ctx): void {
+  const r = state.rider;
+  const own = ownOf(state);
+  const wasRiding = own.speedUnits > 0;
+  own.speedUnits = 0;
+  delete own.rode;
+  r.vel.x = 0;
+  r.vel.y = 0;
+  r.prev.x = r.pos.x;
+  r.prev.y = r.pos.y;
+  afterStep(state, ctx, false, wasRiding, r.facing);
+  camera(state, ctx);
+}
+
+/**
  * No minus zero is left in the rider's velocity (row O3224 of the keeper's list; the bodies' plainZeros,
  * src/sim/enemies/index.ts, says the same of a body). Step 5 makes one where a direction below zero meets a
  * speed of nothing (every knight who rode left or up and stands), and where a body or a solid takes his whole
@@ -2314,6 +2371,11 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
       // first ride after one is kept as built, as a run's first is. To undo: drop this line.
       delete own.rode;
       carriedStep(state, ctx);
+      return;
+    }
+    // The finish of a lord's fight: through his death the step is the finish's alone (finishStep).
+    if (lordDying(state)) {
+      finishStep(state, ctx);
       return;
     }
     const wasRiding = own.speedUnits > 0;
