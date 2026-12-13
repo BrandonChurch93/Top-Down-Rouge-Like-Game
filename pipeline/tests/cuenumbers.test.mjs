@@ -170,6 +170,13 @@ test('cue numbers: a cue the list does not hold, a column the list has not, word
       const first = re.exec(mapLines[at[0]])[1];
       const oneKey = mapLines.map((l, i) => { const m = at.includes(i) ? re.exec(l) : null; return m ? l.replace(m[0], m[0].replace(m[1], first)) : l; }).join('\n');
       failsBuild({ map: oneKey }, new RegExp(`${key} of ${cue} is read by body, and every body the map names for it stands on the one key ${first}`));
+      // one body on two lines with two numbers (its own line laid once more with another key), and a key that is no place from one (nought): the build stops by name (floor reader 5's remark of Dec 12, 2026, 10:49 PM MT)
+      const body = Object.entries(prov.cues[cue].names[key].byBody).find(([, l]) => l === at[0] + 1)[0];
+      const m0 = re.exec(mapLines[at[0]]), other = String(Number(first) + 1), nought = String(Number(first) - Number(first));
+      const twice = [...mapLines.slice(0, at[0] + 1), mapLines[at[0]].replace(m0[0], m0[0].replace(m0[1], other)), ...mapLines.slice(at[0] + 1)].join('\n');
+      failsBuild({ map: twice }, new RegExp(`${key} of ${cue} is ${first} on line ${at[0] + 1} of .* and "${other}" on line ${at[0] + 2}, for the one body ${body}`));
+      const noPlace = mapLines.map((l, i) => (i === at[0] ? l.replace(m0[0], m0[0].replace(m0[1], nought)) : l)).join('\n');
+      failsBuild({ map: noPlace }, new RegExp(`${key} of ${cue} on line ${at[0] + 1} of .* is no place from one: "${nought}"`));
       continue;
     }
     if (column === CUE_ENTRY_MAP) {
