@@ -1,5 +1,106 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 203: A MOVER (THE FALL OF A MIDDLE BOSS, BY ROW O2979 UNDER IT; EVERY FIGHT A BOSS'S WARNING COMES BEFORE, BY J 188; LAND 2'S WARLORD, BY J 194). MY O3059 LINE JOINED INTO MY ONE HEAD, FOUR KNOTS UNTIED BY THEIR OWNERS' WORDS; THE COMMENT OVER `falling` SET RIGHT; EIGHT READINGS OF THIS RECORD MARKED PICK IN THE CODE
+
+WRITTEN 11:54 PM MT, Dec 12, 2026 (clock read 11:54 PM). Branch `agent/boss_builder-o3030-one`. Three commits over
+c864ce091341a042353459ed7eadb5a60bc9d094 (J 202): the join, the comments, this record. Never rebased, never
+forced, nothing fetched. Not over main 02dfdff035c829feb1a1b9021385ca3a125d15e6 (that join waits the
+prober's line). It rides in no round before the stored rides are made anew.
+
+### THE JOIN: 11616fc6f8f0cc0f63d176ef4698f9083954026a
+
+- By the lead's bb115 (1) and pr242 and the prober's hour of 11:29:26 PM: a merge of the full sha
+  2e6ba7aef68d745d0d62da26e1cf42739fd0d7af (my O3059 line: rows O2979, O3029, O3059; J 138 and J 164 below)
+  into c864ce09…, renames off, on my own seat. Base e6621f0fdf6f2c4562263d43346b18fddb1ead77, one.
+- MEASURED from the commit: two parents (c864ce09…, 2e6ba7ae…); tree
+  7e8918b8c87617eff0c6010c3ac19d3db50e7e50, equal to write-tree before it; author and committer Brandon
+  Church with the noreply address; 29 paths staged, the 29 the second parent turned since the base, each
+  once; the type check once, alone, on the joined tree before the commit: exit 0.
+- PASSED by floor reader 9 at 11:50:09 PM; pushed 11:50 PM by the prober's standing leave S6, forward over
+  c864ce09… (ls-remote right before), read back 11:50:27 PM.
+
+FOUR KNOTS, foreseen by a dry join in my scratch and named to the prober BEFORE the run. His ruling of
+11:33:08 PM: "a knot is untied by its owners word and not by mine or yours". In each, both lines had laid a
+new block at one place; both blocks are kept, this head's first, that line's after, no line of either
+turned. Each text was made in my scratch, read by floor reader 9 (11:38:50 PM) and laid by cp at its sum:
+- src/sim/boss/lords/index.ts (the doors `committed` and `falling`; ONE LINE BY HAND between them, the
+  closer "  },"), md5 4196b07c1af73cb45822d0f36891066b, 78 lines: THE LORDS' BUILDER'S YES, 11:35:37 PM.
+  His two comment lines over `falling` there stay to the letter and are his.
+- src/sim/contract/modules.ts (`committed?` and `falling?` of BossModule; ONE LINE BY HAND, the opener
+  "  /**"), md5 43f283b570e2c9c97a3bf5f9f11482c2, 1002 lines: THE CONTRACT BUILDER'S YES, 11:35:45 PM.
+- tests/tools/skips.list.ts (two notes of the head comment; none by hand), md5
+  8818b4389aa7b3665cd6594aac41b71d, 861 lines: THE TOOLS' BUILDER'S YES, 11:36:45 PM. He foresees the same
+  place knots again at the join with main 02dfdff0…; the same untying has his YES if shown by sum.
+- work/reports/boss_builder.md, my own (one blank line by hand), md5 3e2a0b32295c2c8e6eb3fa12d2d0fbd0.
+
+THE ORDER OF THIS FILE, by "ours first" (floor reader 9's remark of 11:38:50 PM): J 164 and J 138, the
+records of the joined line, lie UNDER J 132 and so out of "newest on top". Nothing of them is turned. My
+sheet of the knots said loosely "J 100 to J 202"; the block of this head there is J 202 down to J 132.
+
+A STOP BEFORE IT, MY FAULT: the first text of the script, on the prober's GO of 11:42:18 PM, ENDED 20 before
+any merge. Its check asked every blob of the 14 commits of the line, and seven blobs of three middle
+commits (f5d8afa7…, 06368c15…, b1c05c81…) are not in my store. A join reads the tip, the base and ours:
+MEASURED, none of the seven lies in the tip's tree and nothing the join reads was missing. Named at once to
+the prober, floor reader 9 and the lead; nothing mended; the prober ruled "No fetch" and passed the turned
+text (it looks for those seven by name and for no other), 11:46:08 PM. The second try ENDED 0.
+
+### MEASURED ON 11616fc6…'s TREE (each alone, niced, --fsModuleCache=false; low 2,275 MB)
+
+- tests/sim/boss/middle-boss-shower-run-end.test.ts (row O3059, the lead's bb115 (1)): exit 0, 6 of 6.
+- `node tools/skips.mjs --check`: exit 0, 171 rows, PASS (said to the tools' builder).
+- tests/sim/boss/middle-boss-fall.test.ts: exit 0, 8 of 8. tests/sim/loop/boss-falling.test.ts: 9 of 9.
+- NOT RUN: the other files of the joined line; the whole list; the build; a stored ride; the page.
+
+### THE COMMENTS: 336756cbe3c88fa3067da027766dc8e3a625f95d (NO MOVER BY ITSELF; no line of code)
+
+src/sim/boss/index.ts (+32, -5), src/sim/boss/breaker-la2.ts (+4): every line a comment's. tsc exit 0.
+
+THE COMMENT OVER `falling` (the lead's bb117 (5) (a) and bb118 (1), (2)). It said a lord's kill clears the
+level on its tick. READ in the code: the lords' frame writes the tick of a lord's LOCK into
+state.stats.bossKillTicks and holds the clock 'cleared' only at his death's end (`finish`); so `falling`
+says true after a lord's lock too, for the same count of ticks or until his death ends. Found by the
+lords' builder. The lead ruled it stays as built; the comment says what the code does. NOT MEASURED by a
+ride. STATED by them: the lords' builder turns his own two lines, the contract builder the last two of
+`falling?` in modules.ts.
+
+EIGHT MARKS (the lead's bb118 (4); tools/picks.mjs l.11 to l.13). I read my own files of the boss against
+the picks of this record. Each of these stood as a pick here alone; each is now marked, with its undo:
+- index.ts `lingers`: the clock of lingering ground is read off the mark, `again` with an `every` (J 156).
+- index.ts `callHelpers`: the count of a giant's helpers sees a helper's child (row O966, addendum 017).
+- index.ts `owes`: an opening paid as an open stand ends keeps that stand's facing (J 119, pick 3).
+- index.ts `clearTold`: a stun spends the boss's own marks alone (J 146, pick 1).
+- index.ts `sayTrot`, three: the gait is the kit's; the clink waits for a tick the body stands on; a tick
+  that begins in the entry is no step (J 187, picks 2, 4, 5).
+- breaker-la2.ts `beat`: the rounding of the sums; a ride round an end is no crossing (J 111, pick 2).
+MEASURED by the tool's own pattern: index.ts 106 marks before, 113 after; breaker-la2.ts 6, then 7.
+work/PICKS.md is the lead's and is not touched: its check is red here by these eight.
+READ AND FOUND MARKED already: the picks of J 103 to J 202 that lie in index.ts, beats.ts, beat.ts, kit.ts,
+role.ts (`entryKeyBegins`) and breaker-la1.ts to breaker-la8.ts, by section of this record.
+NOT READ for this: the records older than J 103 (they stood under the tool's check as they were made); the
+roles' files and the lords' folder (not mine); my tests.
+
+### NOT SHOWN RED, BY NAME (the lead's idle13)
+
+- The clause of row O158, "a fight under way, its body slowed, stunned, its bag filled, every status shown:
+  the body that enters again holds none of it" (tests/sim/boss/resumed.test.ts, my patch
+  o158-3-status.patch, md5 1e0c36123e7c8964bf0011146f09b22f): the contract builder laid it on his head
+  927cfda0da09c81ebd36b2a454cf4b0d3093d17a and rode it GREEN AS WRITTEN, 20 of 20 (his measure, STATED,
+  11:45 PM). A holding test: it was never red. No cure of mine is owed for it.
+- The comments' commit has no failing test before it: no code is turned.
+- The lord's `falling` (above) is READ, held by no test of mine.
+
+### FILES OF ANOTHER HAND
+
+In the join, each by its owner's YES to the sum: src/sim/boss/lords/index.ts (the lords' builder),
+src/sim/contract/modules.ts (the contract builder), tests/tools/skips.list.ts (the tools' builder). The
+other paths of the joined line come as that line held them (J 138, J 164). In the comments' commit: none.
+
+### STILL WAITING, NOT MINE TO BEGIN
+
+The join with main by its full sha (the prober's line: the knot of row O1137; skips.list.ts; the Muster's
+seed); the stills on floor reader 10's seat; cm251's three bodies; O3190 and O1829; the pair's ride with
+the enemies' builder; the data's name `runner_ring_gate_width_L` (bb117 (2)). Free 2,290 MB.
+
 ## J 202: NO MOVER BY ITSELF (A RECORD ALONE; THE HEAD IS A MOVER BY J 188 AND J 194 UNDER IT). THE SWEEP ROW O1220 WAITED ON (BUILD-55 1 (c)), ANEW ON TODAY'S CODE; THE LEAD'S RULING bb117
 
 WRITTEN 11:27 PM MT, Dec 12, 2026 (clock read 11:27 PM). Branch `agent/boss_builder-o3030-one`, ONE commit
