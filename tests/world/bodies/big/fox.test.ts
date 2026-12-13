@@ -422,7 +422,10 @@ describe('his line, and his top', () => {
     // the top the scene asks: every key with both limits whole and the saddle's highest rise over it (./index.ts, TOP_LINES)
     expect(bigTopL(k.look, k.form)).toBe(partWholeTopL(P) + saddleRiseL(P) * (1 + codeMotionOfBig().squashShare));
   });
-  it('stands no higher than every key with both limits whole and the saddle\'s highest rise over it', () => {
+  // Until Dec 13, 2026 this case was named `stands no higher than every key with both limits whole and the saddle's
+  // highest rise over it`. That sum is asked to the figure in the case above (`bigTopL ... toBe`); the two lines
+  // here ask that neither term of it is nothing, and the name says so (found by reading, O3694).
+  it('has a top of two terms that both count: the highest key with both limits whole, and the saddle\'s highest rise, are each over 0', () => {
     expect(saddleRiseL(P)).toBeGreaterThan(0);
     expect(partWholeTopL(P)).toBeGreaterThan(0);
   });
