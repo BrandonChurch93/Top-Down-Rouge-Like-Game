@@ -1,5 +1,26 @@
 # effects_painter: report (newest on top)
 
+## Dec 13, 2026, 7:26 AM MT: THE DISK, the lead's fx177: the nine folders of the dead stills of O2121 named, a line each: EIGHT GO, THE NINTH STAYS. Nothing is removed by this entry; the yes and its hour are K1's.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE WORD: the lead's fx177 of Dec 13, 2026, 7:25 AM MT: "THE EIGHT: before they go, one line each in his record (the folder, its size, the script and the call that makes it anew). THE NINTH: it goes only if its look is KEPT ELSEWHERE BY A COMMIT ... he writes the line that says so (folder, size, the figure, the sheet and its place)"; "no file under them is named by path in a row, a record, a test or a sheet that stands; floor reader 2 or you read that by a search before the yes."
+- THE HEAD THEY WERE DRAWN FOR: a8ff101ac183ed48d59bf8b775b833d0679de7a2 on agent/world-effects-wing-light, read back at origin by K1 at 7:24:41 AM MT. The folders lie under the clone's ignored out folder; sizes by `du -sb`, read 7:23:27 AM MT. The script: `assets-src/fx-flare/wing_game_stills.sh` (committed in that head), which draws a job only where its folder holds no still, level 1.5, seed 20261202, by `node src/world/effects/dev/still.mjs`.
+- THE EIGHT, each made anew by its call:
+  - out/work/o2121/told, 60,208,823 B, 12 files: `bash assets-src/fx-flare/wing_game_stills.sh told`.
+  - out/work/o2121/reduced, 60,204,558 B, 12 files: `bash assets-src/fx-flare/wing_game_stills.sh reduced`.
+  - out/work/o2121/built, 60,196,230 B, 12 files: `bash assets-src/fx-flare/wing_game_stills.sh built`.
+  - out/work/o2121/twin, 60,202,782 B, 12 files: `bash assets-src/fx-flare/wing_game_stills.sh twin`.
+  - out/work/o2121/none, 16,413,391 B, 4 files: `bash assets-src/fx-flare/wing_game_stills.sh none`.
+  - out/work/o2121/left, 26,599,391 B, 6 files: `bash assets-src/fx-flare/wing_game_stills.sh left`.
+  - out/work/o2121/lefttwin, 26,596,501 B, 6 files: `bash assets-src/fx-flare/wing_game_stills.sh lefttwin`.
+  - out/work/o2121/phone, 38,601,481 B, 6 files: `bash assets-src/fx-flare/wing_game_stills.sh phone`.
+- THE NINTH: out/work/o2121/told-first, 60,207,925 B, 12 files (ten stills of ticks 523 to 532, one stand-in still, one facts file): the job `told` as it was drawn at 6:48:44 to 6:48:58 AM MT, BEFORE the strength was raised, at THE FIGURES `tipShare` 0.28, the feather's paint 0.45, its light 0.5 (named as the undo at src/world/effects/mutations.ts l.931). WHAT A COMMIT KEEPS OF IT, said as it is: ONE of its ten stills, tick 527, as a cut about the knight, in the committed sheet `assets-src/fx-flare/proof/Dusk Knight - the light of the wing sweep, a working look - 1920x2395.png`, the fourth strip (LARGER), the second cell from the left, under the words AS FIRST LAID; and of EVERY picture of it the figures in the committed `assets-src/fx-flare/proof/wing-game-measures.json` (each row's `asFirstLaid`: the px unlike the look, the px of light, the mean lift; and `asFirstLaidMeanLiftStepsOf255` 31.7). The other nine stills are in no commit. Made anew only by hand: the three undo figures laid at l.931, then `bash assets-src/fx-flare/wing_game_stills.sh told`, the folder then named told-first; the script draws no job of that name. It STAYS by floor reader 2's reading of fx177 of 7:28:57 AM MT.
+- WHAT GOES WITH THEM, said: `assets-src/fx-flare/wing_game_sheet.py` reads all nine folders; with them gone it lays no sheet until the jobs are drawn anew, and with told-first gone not without that hand step.
+- NAMED BY PATH IN WHAT STANDS, my own search (`rg -n "out/work/o2121"` over the tree but for out, dist and node_modules; the reading that counts is floor reader 2's or K1's): six lines, each names a FOLDER and none a file under it: this record's entry of 7:11 AM MT (two lines: the trial folder; "the nine folders of stills stand under out/work/o2121"), wing_game_stills.sh l.18 and l.25, wing_game_sheet.py l.23 and l.37. No test names them. The names of the stills (level-wide-t5..., FACTS-t5...) stand in no file of assets-src/fx-flare, of tests/world/effects or of this record.
+- THE TRIAL'S TWO, superseded by the files in the tree and named to K1 with their sums: out/work/o2121/sheet-trial/Dusk Knight - the light of the wing sweep, a working look - 1920x2395.png (2,605,082 B) and out/work/o2121/sheet-trial/wing-game-measures.json (8,885 B); they differ from the committed two in the tree's sha, the clock of the drawing and the sheet's bytes alone.
+- THE DISK: 2,395 MB free at 7:23 AM MT; /dev/shm 635 MB, untouched.
+
 ## Dec 13, 2026, 7:11 AM MT: ROW O2121, THE LIGHT OF THE WING SWEEP: the game's own painter of the working look (the lead's fx171, fx174 (1), scene242), a failing test first, its sheet on the palest paving. With it: the four runs of O2983 of 5:54 to 6:09 AM MT. No take.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
