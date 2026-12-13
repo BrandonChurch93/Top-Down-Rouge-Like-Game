@@ -176,10 +176,14 @@ export function runnerCard(card: string): boolean {
  * its line. A Runner's: the bar with the gate clock. A stronger form's: the bar in its band. The rest: the
  * plain bar, the level's last fight too where it is no lord's.
  * `Level clear` (game-plan/GAME-PLAN-text.md l.199; src/ui/flow.ts lays boss_bar/bar_level_clear there) comes
- * when the boss is dead, in its composed place, over the frame as it stands: no strip input at the finish and
- * no move of the camera for it. So under a boss that is no lord its row may end below the strip the camera was
- * fitted to; game-plan/SCREENS-run.md l.993 ("never covers ... arena floor") is not kept to its letter at the
- * finish, and that is on Brandon's list, not the build's to mend.
+ * when the boss is dead, over the frame as it stands: no strip input at the finish and no move of the camera
+ * for it. THE LEAD'S RULING of Dec 10, 2026, 12:29 PM MT (the keeper's row O1992): "under a boss that is no
+ * lord, Level clear stands inside the strip in the place of the name line; no strip grows and no camera moves;
+ * a lords stays as its file says, in the caption row under the bar." So game-plan/SCREENS-run.md l.993 ("never
+ * covers ... arena floor") is kept at the finish too: the boss bar's binder lays it so
+ * (src/ui/binders/boss_bar.ts `clearOf`) and tests/ui/clear-in-strip.test.ts holds it under every last fight.
+ * (Struck by that ruling: this comment's former word that the row may end below the strip under a boss that is
+ * no lord, left on Brandon's list.)
  * (Struck by BUILD-43, 3: this file's former PICK that every level's last fight carries the captioned number.)
  * PICK (game-plan/SCREENS-run.md l.973 and l.975, l.976 name the band, the gate clock and the Twins' line each
  * alone; of a stronger form that is a Runner's or the Twins' the composed layouts hold one sample of one

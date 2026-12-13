@@ -159,6 +159,12 @@ let weaveFrom = -1;
 /** From this tick the page's rider stands still (`halt`); -1: never. */
 let haltFrom = -1;
 const WEAVE_TURN = (4 * Math.PI) / 5;
+/**
+ * From this tick the page's rider rides straight legs, each turned `veerDeg` degrees from the leg before, a new leg every
+ * `veerLegStamps` stamps of the fire line's trail (`veer`); -1: never. For a still of the trail at a sharp turn with a
+ * length of trail on either side of it (`weave` turns at every stamp and lays next to no trail).
+ */
+let veerFrom = -1, veerDeg = 0, veerLegStamps = 1;
 /** From this tick the page's rider rides at the bodies nearest him (`meet`); -1: never. The bodies whose middle he steers at: his way of riding. */
 let meetFrom = -1;
 /** Where the living bodies stood at the last `blowNow`, each with its radius. */
@@ -194,6 +200,13 @@ function inputs(state: State, hz: number): InputBody[] {
   if (weaveFrom >= 0 && state.clock.tick >= weaveFrom) {
     const leg = Math.floor((state.clock.tick - weaveFrom) / Math.max(1, trailStampTicks()));
     const a = (weaveFrom / (ROUND_S * hz)) * 2 * Math.PI + leg * WEAVE_TURN;
+    return [{ type: 'steer', x: Math.round(Math.cos(a) * STEER_GRID) + 0, y: Math.round(Math.sin(a) * STEER_GRID) + 0 }];
+  }
+  // `veer`: from that tick the rider rides straight legs, each turned by the degrees asked from the leg before, a new
+  // leg every so many stamps of the fire line's trail (another ride than without from that tick on; said in the facts).
+  if (veerFrom >= 0 && state.clock.tick >= veerFrom) {
+    const leg = Math.floor((state.clock.tick - veerFrom) / Math.max(1, trailStampTicks() * veerLegStamps));
+    const a = (veerFrom / (ROUND_S * hz)) * 2 * Math.PI + (leg * veerDeg * Math.PI) / 180;
     return [{ type: 'steer', x: Math.round(Math.cos(a) * STEER_GRID) + 0, y: Math.round(Math.sin(a) * STEER_GRID) + 0 }];
   }
   // `meet`: from that tick the rider steers at the middle of the living bodies nearest him (MEET_BODIES of them): he rides INTO the crowd in place of round it, so
@@ -240,6 +253,8 @@ let held: number[] = [];
 let stood: { tick: number; shapes: unknown[] } | null = null;
 /** `chargeHere`: the words the sheet's painter of the Unbroken Charge reads (dev/unbroken.ts). */
 let chargeWords: ChargeWords = CHARGE_WORDS;
+/** `blockOn`: the tick of the ride on which the page hands the scene a beat `block` of the Unbroken Charge beside the rules' own events (dev alone; under 0: none). */
+let blockOnTick = -1;
 /** The bodies the last `pulseHere` laid a capsule by (dev alone). */
 let pulsedBodies: { id: number; x: number; y: number; r: number }[] = [];
 
@@ -1808,7 +1823,12 @@ const effectsDev = {
       const shown = spreads.length || burstShapes.length
         ? ({ ...sim.state, shapes: [...(sim.state.shapes ?? []), ...burstShapes, ...spreads.map((p, i) => ({ id: Number.MAX_SAFE_INTEGER - 1000 - (rotAt.size * 8 + i), slot: -1, weapon: MUTATION_BLIGHT, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: rotR } }))] } as unknown as State)
         : sim.state;
-      scene.tick(withWingLast(withReachTwins(shown)), reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
+      const told = reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events;
+      // `blockOn`: the fusion's beat `block` as the rules send it (src/sim/weapons/unbroken_charge.ts, block), handed by the page on its tick: the state is not written
+      const blocked = blockOnTick === sim.state.clock.tick
+        ? [...told, { type: 'weaponFired' as const, tick: sim.state.clock.tick, slot: 0, weapon: CHARGE_LOOK, form: 'fusion' as const, beat: 'block' as const, pos: { ...sim.state.rider.pos } }]
+        : told;
+      scene.tick(withWingLast(withReachTwins(shown)), blocked as typeof report.events);
     }
     const v = sim.state.view;
     return { end, tick: sim.state.clock.tick, step: played, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
@@ -3409,6 +3429,15 @@ const effectsDev = {
     };
   },
   /**
+   * THE UNBROKEN CHARGE'S BLOCK, A STRIP'S STAND-IN (the keeper's row O2951): on the tick `tick` of the ride the
+   * page hands the scene, beside the rules' own events of that step, the beat `block` of the fusion at the
+   * knight's place, as the rules send it when the shield takes a hit. The ITEM is the scene's own
+   * (src/scenes/level/kinds.ts, CHARGE_BLOCK) and its PAINTER the game's own line (unbroken.ts, unbrokenBlock):
+   * the page names no painter. No ride of the page carries the fusion and takes a hit couched in time; the
+   * state of the rules is not written, the knight carries what the ride gave him. Under 0: none.
+   */
+  blockOn(tick: number): number { blockOnTick = Number.isFinite(tick) ? tick : -1; return blockOnTick; },
+  /**
    * THE UNBROKEN CHARGE, A SHEET'S STILLS, NOTHING OF THEM IN THE GAME (the mapper's row O961; dev/unbroken.ts).
    * The scene is shown, in a copy of the list for this tick, the shapes the rules lay for the fusion
    * (src/sim/weapons/unbroken_charge.ts: the lane `lane@`, the wave's circle `wave@`, their wind-ups `tell@`
@@ -3666,6 +3695,8 @@ const effectsDev = {
   },
   /** From this tick the page's rider weaves across his own way (`inputs`); -1: never. Said before the run is ridden. */
   weave(fromTick: number): number { weaveFrom = fromTick; return weaveFrom; },
+  /** From this tick the page's rider rides straight legs, each turned `deg` degrees from the leg before, a new leg every `legStamps` stamps of the fire line's trail (`inputs`); -1: never. Said before the run is ridden. */
+  veer(fromTick: number, deg: number, legStamps: number): number { veerFrom = fromTick; veerDeg = deg; veerLegStamps = Math.max(1, Math.floor(legStamps)); return veerFrom; },
   /** From this tick the page's rider stands still (`inputs`); -1: never. Said before the run is ridden. */
   halt(fromTick: number): number { haltFrom = fromTick; return haltFrom; },
   /** From this tick the page's rider rides at the bodies nearest him (`inputs`); -1: never. Said before the run is ridden. */

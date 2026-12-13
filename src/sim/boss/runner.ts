@@ -17,7 +17,11 @@
 // Named by the data since DV47 (main 739c642a): what the stronger form's cart spills as it thumps down, land
 // by land (the view `runnerStrongerSpill`; `runnerKit`, the cart).
 // Named by the data for every land (src/data/settings.json on main 739c642a holds the eight): the time out of
-// reach, `<runner>.unreachable_max_s`, read by the Runner's word of the view `runnerLand` (`runnerKit`).
+// reach, `<runner>.unreachable_max_s`, under the Runner's word of the view `runnerLand`. It is the card's
+// statement (l.542 "Every Runner card states the longest time it can be out of reach in one go") and no
+// number of this role: the clock stands on every tick the body is no target, however long (LR63), and the
+// plan writes no cap on the standing bar, so the kit carries none (the keeper's row O1553). That no Runner
+// breaks its card's statement is held on the real loop (tests/sim/boss/runner-out-of-reach-lands-ride.test.ts).
 // The names once asked for here are all held; nothing of this role waits for a name.
 //
 // ON CONTRACT 3:
@@ -50,8 +54,12 @@
 //   (kit/addenda/007, rule 5). The lead's ruling of Dec 4, 2026, 10:11 PM MT (`toGate`, below): where the
 //   gate farthest from the knight is shut so and the other is not, the other unbars; where both are shut
 //   the farthest unbars and the ride ends on the nearest free place to it (role.ts, freeSpot). The gates
-//   stay at the top and the bottom of the ring (LR277); the question once put to the manager here, whether a
-//   Bridge's gates go left and right, is not open under that ruling.
+//   stay at the top and the bottom of the ring (LR277), but for one place, by the lead's bb59 of Dec 10,
+//   2026, 10:39 PM MT (the keeper's row O2683, a working pick of his): "where no spot the lock may take has
+//   a top or a bottom gate to leave by without a pocket more for the knight, the two gates lie left and
+//   right. Everywhere else LR277 stands to the letter". The lock says so (index.ts, ringSides), by writing
+//   `ring.gates` at the ring's left and right on its tick; this role reads the gates' places off that word
+//   and keeps it (`runnerGates`, `runnerGatePoints`, `sayGates`). Built by the boss' builder, lent by name.
 //   A gate that opens onto a wall (the lead's br168 of Dec 10, 2026): a ring at rule 5's limit beside a wall
 //   of its map leaves the band's width behind that gate; such a gate, with no room for the Runner's whole
 //   body beyond the band, is blind and gives way to a gate that is neither shut nor blind
@@ -60,15 +68,14 @@
 // - The weapon point of the body card (l.153): the data names none; the knives leave the edge of its body
 //   (`startFlick`) and the cart is hitched at its back edge (`startCart`).
 import { TAU } from '../../core/math';
-import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, runnerLand, runnerStrongerSpill } from '../../data/index';
-import type { SettingName } from '../../data/index';
+import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, runnerStrongerSpill } from '../../data/index';
 import { addHazard } from '../contract/index';
 import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { sayMoment } from './beats';
 import { rad } from './kit';
-import { angleTo, boltMark, boltTold, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, boltMark, boltTold, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, lyingOf, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, spendButLying, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Flight, Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -126,14 +133,6 @@ export interface RunnerKit extends RoleKit {
   burstS: number;
   /** The live seconds of the fight after which it leaves (l.542). */
   escapeS: number;
-  /**
-   * The longest it can be out of reach in one go; nothing when it is always hittable (LR63): the land's own
-   * `<runner>.unreachable_max_s`, where `<runner>` is the word the data's view runnerLand gives for the
-   * land's Runner. Every land has one: the two cards that write no name of it in their own words
-   * (boss-cards/LA2-blackwood-weald.md l.172 and boss-cards/LA3-blighted-mire.md l.173, "unreachable time is
-   * zero (LR63)") are named by the data all the same (`hart.unreachable_max_s`, `smuggler.unreachable_max_s`).
-   */
-  unreachableMaxS: number;
   helperCap: number;
   helper: string;
   /** The live seconds of the fight at which the helpers are let loose. */
@@ -212,8 +211,21 @@ function ofLandCard(data: SimData, land: number, ending: string): number {
  * drawn as barred gaps in the wall"), as the contract's `ring.gates` holds them: each at its angle from the
  * ring's centre, the top of the screen first (where y is least). `open` names the one that unbarred, if any.
  */
-export function runnerGates(open: 'top' | 'bottom' | null = null): { dir: number; open: boolean }[] {
+export function runnerGates(open: 'top' | 'bottom' | null = null, sides = false): { dir: number; open: boolean }[] {
+  // The lead's bb59: the two at the ring's left and right, the left first (where x is least), under the same two names.
+  if (sides) return [{ dir: TAU / 2, open: open === 'top' }, { dir: 0, open: open === 'bottom' }];
   return [{ dir: -TAU / 4 + 0, open: open === 'top' }, { dir: TAU / 4, open: open === 'bottom' }];
+}
+
+/**
+ * Do a ring's gates lie left and right (the lead's bb59 of Dec 10, 2026; index.ts, ringSides): true where
+ * the contract's list holds the two angles `runnerGates` says for the sides. A ring with no list, or with
+ * the top and the bottom, has them as the card does (LR277).
+ */
+export function runnerGatesTurned(gates: readonly { dir: number }[] | undefined): boolean {
+  if (gates === undefined) return false;
+  const sides = runnerGates(null, true);
+  return gates.length === sides.length && gates.every((g, k) => g.dir === sides[k]!.dir);
 }
 
 
@@ -261,8 +273,13 @@ const LAST_SECONDS = /* @__PURE__ */ (() => momentCount(LAST, 'lastSeconds'))();
 /**
  * The two gates' points on the ring's wall (l.540): the top of the screen is where y is least. These are
  * the very places the Runner's own state holds as its gate.
+ * WHERE THE RING'S GATES LIE LEFT AND RIGHT (the lead's bb59; `runnerGatesTurned` of the ring's own list):
+ * the key `top` holds the LEFT point (where x is least) and the key `bottom` the RIGHT one, the first and
+ * the second of `ring.gates` as `top` and `bottom` are where they are not turned. A ring with no list (a
+ * place asked of before a lock) has the top and the bottom, bit for bit as before.
  */
-export function runnerGatePoints(ring: Ring): { top: Vec; bottom: Vec } {
+export function runnerGatePoints(ring: Ring & { gates?: readonly { dir: number }[] }): { top: Vec; bottom: Vec } {
+  if (runnerGatesTurned(ring.gates)) return { top: { x: ring.x - ring.r, y: ring.y }, bottom: { x: ring.x + ring.r, y: ring.y } };
   return { top: { x: ring.x, y: ring.y - ring.r }, bottom: { x: ring.x, y: ring.y + ring.r } };
 }
 
@@ -360,8 +377,10 @@ function sayFight(ctx: Ctx, fight: BossFight, own: { gate: { x: number; y: numbe
 function sayGates(fight: BossFight, gate: { x: number; y: number } | null): void {
   const ring = fight.ring;
   if (!ring) return;
-  const open = gate === null ? null : gate.y < ring.y ? 'top' : 'bottom';
-  const gates = runnerGates(open);
+  // Turned gates (the lead's bb59) are kept as the lock wrote them: the first is the left one, where x is least.
+  const turned = runnerGatesTurned(ring.gates);
+  const open = gate === null ? null : (turned ? gate.x < ring.x : gate.y < ring.y) ? 'top' : 'bottom';
+  const gates = runnerGates(open, turned);
   const now = ring.gates;
   if (!now || now.length !== gates.length || now.some((g, k) => g.dir !== gates[k]!.dir || g.open !== gates[k]!.open)) ring.gates = gates;
 }
@@ -410,7 +429,6 @@ export function runnerKit(data: SimData, land: number): RunnerKit {
     burstEveryS: data.number('runner.burst_every_s'),
     burstS: data.number('runner.burst_s'),
     escapeS: data.number('runner.escape_s'),
-    unreachableMaxS: data.number(`${runnerLand(`LA${land}`).runner}.unreachable_max_s` as SettingName),
     helperCap: bossHelperCap('Runner'),
     helper: HELPER,
     helpersAtS: data.number('runner.helpers_at_s'),
@@ -1163,6 +1181,17 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const worse = (gate: Vec): number => (runnerGateShut(footing, ring, r, gate) ? 2 : blind(gate) ? 1 : 0);
     own.gate = worse(other) < worse(farthest) ? other : farthest;
     if (fight.open) setOpen(state, ctx, fight, false, tick);
+    /**
+     * PICK (l.542 "If its way to the gate is blocked by a solid block, it steers round it along the wall"
+     * names no word of a prop it was already rounding as it fled): the ride for the gate begins its round
+     * anew. The side kept round a prop is kept for a way (role.ts, steer: the solid's edge, to the kept hand
+     * of the way it wishes), and the gate's way is another: the hand that led it round the prop as it fled
+     * leads it into the wall on the way to the gate, and a round the wall has turned once is not turned
+     * again. MEASURED before it (tests/sim/boss/flee-prop-by-wall.test.ts (D), red first, and
+     * runner-ring.test.ts on LA5.5: with the flight's round kept, row O3339) it stood beside a prop by its
+     * gate until the level ended. To undo: this one line.
+     */
+    own.round = noRound();
     own.attack = '';
     own.phase = 'gate';
     own.from = tick;
@@ -1480,6 +1509,15 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       seamsFor(state)?.begin?.(state, ctx, fight, body);
     },
 
+    /**
+     * A tick of the entry (role.ts, `entry`; ENEMIES-bosses.md l.227): the kit itself says nothing on an entry
+     * key; the land's signature is asked, and says the moments its card's sounds name by one (beat.ts,
+     * BeatSeams.entry).
+     */
+    entry(state, ctx, fight, body) {
+      seamsFor(state)?.entry?.(state, ctx, fight, body);
+    },
+
     move(state, ctx, fight, body) {
       const kit = kitFor(state, ctx);
       const own = runnerOwn(fight);
@@ -1556,18 +1594,26 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     },
 
     /**
-     * A Rise again (LR34; l.196): its marks are spent, an opening closes, it rests for the seconds given and
-     * starts its loop again from the first attack, with plain tells. The escape clock keeps its count, and a
-     * Runner on its way to the gate rides on.
+     * A Rise again (LR34; l.196): its marks are spent and its caltrops that landed lie on (row O3173), an
+     * opening closes, it rests for the seconds given and starts its loop again from the first attack, with
+     * plain tells. The escape clock keeps its count, and a Runner on its way to the gate rides on.
      */
     rest(state, ctx, fight, body, seconds) {
       const own = runnerOwn(fight);
       const tick = state.clock.tick;
       if (own.phase === 'start') return;
-      for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
+      // What lies stays (l.196 "Lingering pools, clouds and caltrop patches stay"; role.ts, lyingOf): its caltrops
+      // that landed, on their own clock as before; a spill still in its tell is a mark and goes. (The Runner
+      // lays no ground of a signature beside its loop: beat.ts, `ground`, has no caller here.)
+      const stays = lyingOf(state, own.patches.map((p) => p.id));
+      spendButLying(state, body, stays);
       own.hazards = [];
-      own.patches = [];
+      own.patches = own.patches.filter((p) => stays.includes(p.id));
       // The wall goes with the marks: its barriers are taken off the field on this tick (`raiseWall`).
+      // PICK (ENEMIES-bosses.md l.196 names pools, clouds and caltrop patches as what stays; the wall of a
+      // neutral spill is a solid that never hurts, boss-cards/LA2-blackwood-weald.md l.168, and no patch):
+      // the wall goes at a Rise again, as it did before the row O3173, so that no solid of the boss stands
+      // about a knight who has just risen. To undo: lower it only where its rings are not yet raised.
       lowerWall(state, ctx, own);
       own.knives = [];
       own.tipped = false;

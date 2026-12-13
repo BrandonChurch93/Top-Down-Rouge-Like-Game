@@ -18,7 +18,7 @@
 // No number of the game is typed: every length and time is a setting's, a sum of settings or the level's own.
 import { describe, expect, it, vi } from 'vitest';
 import { levels, planTable, settingNumber } from '../../../src/data/index';
-import { levelId, solidGap, ticksOf, viewOf } from '../../../src/sim/contract/index';
+import { buildData, fieldZoomChoices, levelId, solidGap, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { Enemy, LevelId, RunPhase, SolidShape, Vec } from '../../../src/sim/contract/index';
 import { PICKUP, PROP, field } from '../../../src/sim/field/index';
 import { OPEN_FIELD, WALLED_COURTYARD } from '../../../src/sim/field/maps';
@@ -57,6 +57,8 @@ const WIDEST: number = Math.max(...planTables('BALANCE-feel').find((t) => t.head
   const size = /`(\d+)x(\d+)`/.exec(row[0]!)!;
   return Number(size[1]) / Number(size[2]);
 }));
+/** The rows a ride may start its field's view at (the data's list field_zoom_start_choices), every one. */
+const ROWS: readonly number[] = fieldZoomChoices(buildData());
 /** The seeds tried for a bed, in order: the test's own count, no number of the game. */
 const SEEDS_TRIED = 16;
 const FIRST_SEED = 1;
@@ -128,8 +130,8 @@ describe('where a breakable is laid (BALANCE-build.md l.122, l.132; BALANCE-feel
    * The first breakable of a level on a seed, laid with nothing in its way, and the fixture it was laid on.
    * Null where one of the level's own solids stands within `reach` of the place: that seed is no bed.
    */
-  function firstLaid(level: LevelId, seed: number, reach: number, view?: ReturnType<typeof viewOf>): { f: FieldFixture; at: Vec } | null {
-    const f = fieldFixture(view === undefined ? { level } : { level, view }, {}, seed);
+  function firstLaid(level: LevelId, seed: number, reach: number, view?: ReturnType<typeof viewOf>, row?: number): { f: FieldFixture; at: Vec } | null {
+    const f = fieldFixture({ level, ...(view === undefined ? {} : { view }), ...(row === undefined ? {} : { fieldZoomStart: row }) }, {}, seed);
     tick(f, EVERY);
     const p = f.state.field.props[0];
     if (p === undefined) return null;
@@ -173,12 +175,13 @@ describe('where a breakable is laid (BALANCE-build.md l.122, l.132; BALANCE-feel
   /**
    * A walled yard on a seed whose first breakables stand beside the rectangle shown (not past a corner of
    * it), with a solid laid just past the first one's place, so that the solid pushes that prop back until
-   * its edge is in sight: by half its radius.
+   * its edge is in sight: by half its radius. `row`: the row of the list the ride gives as its field's view
+   * (RunStart.fieldZoomStart).
    */
-  function yardBed(seed: number): { f: FieldFixture; barrier: number; at: Vec; twin: FieldFixture } | null {
+  function yardBed(seed: number, row: number): { f: FieldFixture; barrier: number; at: Vec; twin: FieldFixture } | null {
     const view = viewOf(WIDEST);
     // No solid of the level within the solid laid here and the prop's way out of it.
-    const twin = firstLaid(COURT_LEVEL, seed, (MARGIN + PROP_R + PROP_R + wayClear(ONE.ctx)) * TWO, view);
+    const twin = firstLaid(COURT_LEVEL, seed, (MARGIN + PROP_R + PROP_R + wayClear(ONE.ctx)) * TWO, view, row);
     if (twin === null) return null;
     const v = twin.f.state.view;
     const dx = Math.abs(twin.at.x - v.x) - v.w / TWO;
@@ -186,7 +189,7 @@ describe('where a breakable is laid (BALANCE-build.md l.122, l.132; BALANCE-feel
     // Beside the rectangle: past one edge of it and within the other two.
     if (dx > 0 === dy > 0) return null;
     const out = dx > 0 ? { x: Math.sign(twin.at.x - v.x), y: 0 } : { x: 0, y: Math.sign(twin.at.y - v.y) };
-    const f = fieldFixture({ level: COURT_LEVEL, view }, {}, seed);
+    const f = fieldFixture({ level: COURT_LEVEL, view, fieldZoomStart: row }, {}, seed);
     // The solid's radius is the margin and the prop's own: its push is then MARGIN + PROP_R / 2 back, which
     // leaves the prop's centre out of the rectangle and its edge in it.
     const r = MARGIN + PROP_R;
@@ -195,38 +198,66 @@ describe('where a breakable is laid (BALANCE-build.md l.122, l.132; BALANCE-feel
     return { f, barrier, at: twin.at, twin: twin.f };
   }
 
-  it('on a walled yard a breakable that a solid moves into sight is not laid: it waits, the ones due after it wait behind it with no draw, and all are laid oldest first when the place is free', () => {
-    let beds = 0;
-    for (let seed = FIRST_SEED; seed < FIRST_SEED + SEEDS_TRIED; seed++) {
-      const bed = yardBed(seed);
-      if (bed === null) continue;
-      beds += 1;
-      const { f, twin } = bed;
-      const stream = f.ctx.stream('prop.drop');
-      // The first food opportunity: with it the breakables of all the time before are due on one tick, and
-      // then the food, a food prop.
-      const due = Math.floor(FOOD / EVERY);
-      expect(due, 'the bed: more than one standard prop is due before the first food').toBeGreaterThan(1);
-      twin.state.field.props = [];
-      (twin.state.field.own as unknown as { propNext: number }).propNext = 1;
-      twin.state.clock.wave = FOOD - 1;
-      f.state.clock.wave = FOOD - 1;
-      const before = stream.draws;
-      tick(f);
-      // The first is drawn (one draw, its bearing), moved into sight by the solid, and not laid; no other is drawn.
-      expect(f.state.field.props, `seed ${seed}: laid in sight at ${JSON.stringify(f.state.field.props.map((p) => p.pos))}`).toEqual([]);
-      expect(stream.draws - before, `seed ${seed}: the draws of the tick`).toBe(1);
-      const waiting = [...Array.from({ length: due }, () => PROP.standard as string), PROP.food];
-      expect(own(f).propOwed, `seed ${seed}`).toEqual(waiting);
-      // The solid is gone: on the next tick of the wave clock every one that waited is laid, oldest first,
-      // each with its whole body out of the rectangle shown.
-      expect(field.lower(f.state, f.ctx, bed.barrier)).toBe(true);
-      tick(f);
-      expect(own(f).propOwed, `seed ${seed}`).toBeUndefined();
-      expect(kinds(f), `seed ${seed}`).toEqual(waiting);
-      for (const p of f.state.field.props) expect(past(f, p.pos), `seed ${seed}`).toBeGreaterThan(p.radius);
+  // RIDDEN AT EVERY ROW of field_zoom_start_choices (row O3209 of the keeper's list, found by floor reader 5 on
+  // Dec 11, 2026). Every try of one that waits draws its bearing anew (src/sim/field/index.ts, owedProps and
+  // placeProp), and a place drawn beside one of the yard's own pillars is moved by it; where that moves it
+  // into sight it waits again, and the ones behind it with it. At the wider rows the grown rectangle passes
+  // the pillars so, and a bed that asked every one laid on the first tick stood on the stored row. What the
+  // rule says at every row: tick by tick the ones laid are the oldest of those that waited, in their order,
+  // and the rest wait in theirs; none is laid in sight; all are laid before the next standard prop is due.
+  it('on a walled yard, at every start of the field\'s view, a breakable that a solid moves into sight is not laid: it waits, the ones due after it wait behind it with no draw, and when the place is free they are laid oldest first, tick by tick, none in sight, all before the next is due', () => {
+    for (const row of ROWS) {
+      let beds = 0;
+      let atOnce = 0;
+      for (let seed = FIRST_SEED; seed < FIRST_SEED + SEEDS_TRIED; seed++) {
+        const bed = yardBed(seed, row);
+        if (bed === null) continue;
+        beds += 1;
+        const at = `a start of ${row}, seed ${seed}`;
+        const { f, twin } = bed;
+        const stream = f.ctx.stream('prop.drop');
+        // The first food opportunity: with it the breakables of all the time before are due on one tick, and
+        // then the food, a food prop.
+        const due = Math.floor(FOOD / EVERY);
+        expect(due, 'the bed: more than one standard prop is due before the first food').toBeGreaterThan(1);
+        twin.state.field.props = [];
+        (twin.state.field.own as unknown as { propNext: number }).propNext = 1;
+        twin.state.clock.wave = FOOD - 1;
+        f.state.clock.wave = FOOD - 1;
+        const before = stream.draws;
+        tick(f);
+        // The first is drawn (one draw, its bearing), moved into sight by the solid, and not laid; no other is drawn.
+        expect(f.state.field.props, `${at}: laid in sight at ${JSON.stringify(f.state.field.props.map((p) => p.pos))}`).toEqual([]);
+        expect(stream.draws - before, `${at}: the draws of the tick`).toBe(1);
+        const waiting = [...Array.from({ length: due }, () => PROP.standard as string), PROP.food];
+        expect(own(f).propOwed, at).toEqual(waiting);
+        // The solid is gone: from the next tick of the wave clock on, the ones that waited are laid, oldest
+        // first, each with its whole body out of the rectangle shown on the tick it is laid.
+        expect(field.lower(f.state, f.ctx, bed.barrier)).toBe(true);
+        // The ticks until the next standard prop falls due: the ones that waited are all laid by then.
+        const room = (due + 1) * EVERY - f.state.clock.wave;
+        expect(room, `${at}: the bed, ticks before the next prop is due`).toBeGreaterThan(1);
+        let ticks = 0;
+        let seen = 0;
+        while (own(f).propOwed !== undefined && ticks < room - 1) {
+          tick(f);
+          ticks += 1;
+          // Oldest first, none passed over: the ones laid and the ones that wait are the list, in its order.
+          expect([...kinds(f), ...(own(f).propOwed ?? [])], `${at}, tick ${ticks} after the solid went`).toEqual(waiting);
+          // None in sight on the tick it is laid (nothing of the fixture moves the rectangle shown).
+          for (const p of f.state.field.props.slice(seen)) expect(past(f, p.pos), `${at}, tick ${ticks} after the solid went`).toBeGreaterThan(p.radius);
+          seen = f.state.field.props.length;
+        }
+        expect(own(f).propOwed, `${at}: after ${ticks} ticks of ${room - 1}`).toBeUndefined();
+        expect(kinds(f), at).toEqual(waiting);
+        for (const p of f.state.field.props) expect(past(f, p.pos), at).toBeGreaterThan(p.radius);
+        if (ticks === 1) atOnce += 1;
+      }
+      // The bed, row by row: more than one seed is a bed, and on one of them at least every one that waited
+      // is laid on the first tick the place is free.
+      expect(beds, `a start of ${row}: beds`).toBeGreaterThan(1);
+      expect(atOnce, `a start of ${row}: beds where all are laid on the first tick`).toBeGreaterThan(0);
     }
-    expect(beds).toBeGreaterThan(1);
   });
 });
 

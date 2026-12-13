@@ -121,6 +121,11 @@ describe('the chosen tile of the chest\'s locks: a ride holds the cut alone, and
     expect(LOCK_WELL).toBe(LOCK);
     // HELD AS IT IS DRAWN: no ride draws the large picture, so it is not held through one.
     expect(parts[LARGE]!.hold, `${LARGE}: its hold`).not.toBe(RUN);
+    // THE WORD ITSELF (KIT 163; the keeper's row O1982, what it leaves: "the test of the word"): the large picture is
+    // held for the menus, by name, and so is the file it ships as. (It stood so from KIT 116; the clause above asked
+    // only that it be no picture of a ride. Green at its first run: no red of it exists.)
+    expect(parts[LARGE]!.hold, `${LARGE}: its hold`).toBe(MENUS);
+    expect(ships.register.parts[LARGE]!.hold, `${LARGE}: its hold as it ships`).toBe(MENUS);
     // One let go at a land's load ships as the lossless WebP of its PNG (KIT 108).
     expect(parts[LARGE]!.file.endsWith('.png')).toBe(true);
     expect(ships.register.parts[LARGE]!.file, `${LARGE}: the file it ships as`).toBe(parts[LARGE]!.file.replace(/\.png$/, '.webp'));

@@ -13,7 +13,10 @@ import { levelLooks } from '../scenes/level/level-looks';
 import type { State } from '../sim/contract/index';
 import { lostOverLive } from '../ui/flow';
 import type { RunUi } from '../ui/flow';
+import type { LayoutElement } from '../ui/layouts';
 import type { BarFrame, ListedBar, Shown } from '../ui/small-bar-part';
+import { pinnedRect } from '../ui/window-rule';
+import type { Family, Pin, WindowLayout } from '../ui/window-rule';
 import * as world from '../world/index';
 import { FIELD_UNIT_SETTING, HEALTH_FRAMES } from '../world/marks/field';
 
@@ -199,6 +202,41 @@ export interface TakesFieldHalted { setFieldHalted?(on: boolean): void }
  */
 export function tellFieldHalted(scene: TakesFieldHalted, state: State | null, ui: Pick<RunUi, 'controllerLost'>): void {
   scene.setFieldHalted?.(state !== null && lostOverLive(state, ui));
+}
+/** A box of the window as the scene's door takes it (src/contracts/level-scene.ts `setCovered`): the canvas's device pixels, from the window's top left. */
+export interface CoveredBox { x: number; y: number; w: number; h: number }
+/** The part of a scene that takes the boxes the page covers the field with (src/contracts/level-scene.ts `setCovered`). Absent on a scene that holds nothing from under a box. */
+export interface TakesCovered { setCovered?(figures: readonly CoveredBox[] | null, standing?: readonly CoveredBox[] | null): void }
+/** The name of the run's clock's part in the layouts of the screens over a ride (src/ui/layouts: at each file's top level, its words the key `run.hud.clock`). */
+export const RUN_CLOCK = 'clock';
+/**
+ * THE BOX OF THE RUN'S CLOCK, TOLD TO THE SCENE BEFORE EACH DRAWING (the keeper's row O2577; the lead's pm171 of
+ * Dec 10, 2026, 1:51 AM MT: "on the sideways phone at the fields top the runs clock is drawn across the upper
+ * gates spikes of land 1 ... it is the interfaces place, not the walls"; src/contracts/level-scene.ts
+ * `setCovered`: "`standing`, the boxes under which it draws its standing pictures thin (the run's clock ...)",
+ * "in the canvas's device pixels, as `resize` has them", "Told by the page (src/app/) at a frame"; lent to the
+ * scene's builder by the app's builder, Dec 11, 2026, 8:40 PM and 8:48 PM MT).
+ * `laid`: the screen as the page last laid it, with the family it was laid for (src/app/game.ts `laidNow`);
+ * `lay`: the window's layout. The clock is the laid part named RUN_CLOCK at the list's top level, and its box
+ * is where the window's rule places it (src/ui/window-rule.ts `pinnedRect`, which the composer places a pinned
+ * part by), handed as the second list. The box is taken back (null) where no screen is laid, where the screen
+ * laid shows no such part with a box and a pin, and where the screen was laid for another family than the
+ * window's (a phone turned: the page lays the screen again steps later). A scene without the door is told nothing.
+ * PICK (the door says "the run's clock" and names no part): THE CLOCK'S OWN BOX ALONE, not its two flourishes
+ * beside it. Why: the row is of the numerals on the spikes; the flourishes are small and stand lower. To undo:
+ * hand the flourishes' boxes with it.
+ * PICK (the door takes two lists in one call): THE FIRST LIST IS HANDED null, AS IT STOOD: no file of the page
+ * tells the figures' boxes (the keeper's row O893 (iii), not this row), and null "takes a list back", which
+ * for a list never told changes nothing. To undo: hand the banner's boxes here when that row is built.
+ * PICK: TOLD AT EVERY PICTURE, as `tellFieldHalted` is: the scene keeps the word through reset(), and the same
+ * word told again changes nothing in it. To undo: tell at a change of the screen alone.
+ */
+export function tellCovered(scene: TakesCovered, laid: { laid: { elements: readonly LayoutElement[] }; family: Family } | null, lay: WindowLayout): void {
+  const clock = laid === null || laid.family !== lay.family ? undefined : laid.laid.elements.find((el) => el.name === RUN_CLOCK && el.box !== undefined && el.pin !== undefined);
+  if (clock === undefined) { scene.setCovered?.(null, null); return; }
+  const [x, y, width, height] = clock.box as [number, number, number, number];
+  const rect = pinnedRect(lay, { x, y, width, height }, clock.pin as Pin);
+  scene.setCovered?.(null, [{ x: rect.x, y: rect.y, w: rect.width, h: rect.height }]);
 }
 /**
  * The part of a scene that takes the player's Guide arrows (the level's view, `setGuideArrows`; the scene agent's

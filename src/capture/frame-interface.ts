@@ -62,10 +62,18 @@ declare global {
   interface Window { showcase: FrameInterface }
 }
 
-function namedWindow(name: string): WindowSpec {
-  const w = config.windows[name];
+/**
+ * What an object HOLDS under a name, and nothing it inherits: a plain lookup finds `constructor`, `toString`
+ * and the like in every object, so a mistyped name was given a "window" of no width (row O3307;
+ * tests/capture/frame-window-name.test.ts).
+ */
+const held = <T>(of: Record<string, T>, name: string): T | undefined => (Object.hasOwn(of, name) ? of[name] : undefined);
+
+/** A window of the config by its name, with its reference shape's scale and touch; a name that is none is refused with the names there are. */
+export function namedWindow(name: string): WindowSpec {
+  const w = held(config.windows, name);
   if (!w) throw new Error(`There is no window "${name}". The windows are: ${Object.keys(config.windows).join(', ')}.`);
-  const ref = referenceShapes[name];
+  const ref = held(referenceShapes, name);
   if (!ref) throw new Error(`The window "${name}" has no reference shape in the plan (game-plan/BALANCE-feel.md, section 1).`);
   return { name, width: w.width, height: w.height, deviceScale: ref.deviceScale, touch: ref.touch, insets: noInsets() };
 }
@@ -229,7 +237,7 @@ export function installFrameInterface(canvas: HTMLCanvasElement, address: Addres
       scene?.setDiagnostic(diagnostic);
     },
     setTier(name) {
-      if (!(name in config.tiers)) throw new Error(`There is no tier "${name}". The tiers are: ${Object.keys(config.tiers).join(', ')}.`);
+      if (!Object.hasOwn(config.tiers, name)) throw new Error(`There is no tier "${name}". The tiers are: ${Object.keys(config.tiers).join(', ')}.`);
       tier = name;
     },
     async renderFrame(frame, _options) {

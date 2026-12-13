@@ -51,6 +51,7 @@
     "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO7-1 - Giant Boar option 1 of 3 on sheet MO7 - 1672x941.png": "996d9dacc5e3d57bffcb79dffa36ba1b962b98fb4873c1d2b4952d7eba88e7a1",
     "assets-src/ui-kit/original/picked/Dusk Knight - Approved - MO9-3 - Sabre Cat spotted option 3 of 3 on sheet MO9 - 1672x941.png": "0c7ca93848c70d5e952e9100f465966ca38a4eec6bbc17747de2b36255ed4a69",
     "assets-src/ui-kit/original/picked/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png": "d3bcec1eb0ec4af48c7573f1dbca2bb40e9123b4689ef3d8a43cb9b1856d84af",
+    "assets-src/ui-kit/original/picked/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png": "8d4c7cfdaf7c5b0372c72edb1e3871b51f191f063654051b6cef7749944090c7",
     "assets-src/ui-kit/original/picked/Rouge lite Game - Round 3 UI9-4 - Clean - 1254x1254.png": "eef13a28b15d9b16f5beec65d7c7a641b27af3ab3d2a24e25f9341f37c19cc34",
     "assets-src/ui-kit/original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png": "9d9f8591d318082fb6c8bb56d2fd35756ce8177348c8134adfeac1fbe01dc976",
     "assets-src/ui-kit/original/picked/Rouge lite Game - Round 5 MO15-1 - Clean - 1515x1038.webp": "9636e0d9f3904046d0b67521efaf6ef3334baf94e4e000eec7b123c4002f58b7",
@@ -63,6 +64,7 @@
     "assets-src/ui-kit/original/redraw/badge.gold.png": "2fe34b895cc75e51aeb757aa2e1e41e6903363e0fa35d330d7ec3799be2b8987",
     "assets-src/ui-kit/original/redraw/banner.danger.plate.png": "9e600d4f3352dd37c7b22c856a5d748f33d67677b9a41f20a4da7e1b5ffce131",
     "assets-src/ui-kit/original/redraw/banner.save.plate.png": "ab3f3ccfa1d2c8a3f2c23a4fa325fc2a7be129781e47d3953623a30e531ba5e0",
+    "assets-src/ui-kit/original/redraw/bar.bestlord.track.track.png": "54d0a19bda05f5b7124e9210fbac3b12abe619ab21bbcf8706490e546dbdc069",
     "assets-src/ui-kit/original/redraw/bar.boss.dread.png": "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681",
     "assets-src/ui-kit/original/redraw/bar.boss.track.track.png": "43a6c26b76bb40e6351c451f73b636985180ee54a18decb309d612c808a68b28",
     "assets-src/ui-kit/original/redraw/bar.boss.twin.pin.png": "beab44c4619b9c280be50f23ecbc4fdae37950224a04d93e77c57f7f5f44a0e4",
@@ -221,11 +223,16 @@
     "assets-src/ui-kit/original/takes/icon_coin_t2.png": "7bb376eb41251f6add1a9b5532e37a3fdb47f54662bb1f968450c33ef20ea048",
     "assets-src/ui-kit/original/takes/icon_crossed_swords_t2.png": "0c54934aa7def4dbf20419fb0b18a076ff7744d1abe754e32c555865210d5149",
     "assets-src/ui-kit/original/takes/icon_guide_arrow_t1.png": "07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b",
+    "assets-src/ui-kit/original/takes/icon_hits_taken_t1.png": "1c433cc52e7e9da286c1bc21aecbb924cc0f24dc13af4c970e04cb12ca8032c6",
     "assets-src/ui-kit/original/takes/icon_quit_t1.png": "022ba8b2958141c4f1f6a13c81f12df9bbac4ba8d7f74231e66400cc469491d3",
     "assets-src/ui-kit/original/takes/icon_restart_t1.png": "b23b0149d54080f299bcf5309e1d5d25e09f76c7e88f1d20d612b44c2f8b4c4f",
     "assets-src/ui-kit/original/takes/icon_resume_t1.png": "476c0175c31441c5a2a1d27adc3817cda1b953a902bb430d4eac44655d5acf6f",
     "assets-src/ui-kit/original/takes/icon_seat_t1.png": "38b5b5ba005212bb5f34f23be323e0d4c950da10f5171157596075dfba7adc02",
+    "assets-src/ui-kit/original/takes/icon_warning_t1.png": "cfd901d45931c4b53c8f3e18b092d39ac3498aba78d0e40c095d11013bf4343b",
     "assets-src/ui-kit/original/takes/light_ray_t1.png": "fc4ab791f16ec1e64bfa24004bc5e2d0c7b248eeba46115ab68a5fb9959101df",
+    "assets-src/ui-kit/original/takes/pill_dark_plain_h160_t2.png": "166af2fcaef9def87a5709560acd5c243e75e4c391fbbbb846fb376f2bc482f5",
+    "assets-src/ui-kit/original/takes/plate_note_t5.png": "8c4e125aa0f9a69548bcb5b35133817fd5d307f6a61ae7f2ec7e66c7cfed737f",
+    "assets-src/ui-kit/original/takes/strip_parchment_t1.png": "aee01cbacd8578705717d4dd17b4ff291e791ced9bd921bba090f63ddea8e492",
     "assets-src/ui-kit/original/takes/title_ipad_t3.png": "4aa921d9d369ae3fae6a06784bc1b196b9e6ed5f0201ef660944176d3b436445",
     "assets-src/ui-kit/original/takes/title_tall_t7.png": "226764af7ee2e046202282d07a5d3154c2d9be32762433bc0ce73afbc61562ac",
     "assets-src/ui-kit/original/takes/title_wide_t1.png": "9d5ec76a6f0d6d8dedede3913ef25dbd7a0d01a1dbd29f1d4c5d98b1be4e767e",
@@ -369,6 +376,142 @@
         "resume_panel",
         "save_notices",
         "settings",
+        "title"
+      ],
+      "hold": "menus"
+    },
+    "art.title.lettering.computer": {
+      "file": "kit/art.title.lettering.computer.webp",
+      "size": [
+        796,
+        99
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 796,
+        "h": 99
+      },
+      "kind": "piece",
+      "window": "computer",
+      "in_word_box": [
+        0,
+        12,
+        796,
+        99
+      ],
+      "status": "not approved",
+      "bound": "KIT 164 (the keeper's row O2371; the kit builder's pick, mailed to the lead on Dec 11, 2026, 10:30 AM MT). THE TITLE'S PAINTED LETTERING, the words DUSK KNIGHT, for the computer family: a WORKING LOOK, NOT APPROVED IN ITS PLACE. The take is Brandon's pick (take 1, the capitals of one height; his words of Dec 9, 2026, 5:23 PM MT, relayed by Partner and by the lead, gp5; game-plan/LEAD-RULINGS.md LR246 (3): \"The game's own title lettering stays painted art and stays Brandon's to choose\"); the cut as it lies in the game he has not seen, so the row says not approved. The piece is the giants' painter's cut, byte for byte (lettering/make.py; his record, copied beside it as lettering/cuts.json, says its sha256, its size and its place): the take's letters with their soft edge whole, made smaller in one step to the px of the family's judged window, no px painted or mended. The kit paints, cuts and scales nothing of it. The take is his file under references/working/, the tool's file untouched, taken byte for byte to original/picked/ (take_from); its row of ASSETS.md is his and names its model, gpt_image_2_6_flare. The name is the screens app builder's word of Dec 9, 2026, 5:30 PM MT, and the hold is the menus', as the paintings' (the painter's record, `names`). The row carries `window`: a window of another family neither fetches nor decodes it (the lead's ruling of Dec 4, 2026, 11:30 PM MT). It carries the cut's place in the box `lettering word` (`in_word_box`: left, top, width, height in the layout's own units), read from the record by the kit's script (`cuts`) and typed nowhere: the place is the one of the carried files of the Title, where a px of the cut is a px of the judged window; in the smaller box of the Main menu and of the save's screens the record says no place, and the laying there is the screens app builder's pick. No carried layout names the row (the files hold the words set by code in that box, the stand-in): it stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, awaited by the screens whose files hold the game's name in the box, and the laying is the screens app builder's line in src/app/title-art.ts. UNTIL THAT LINE LANDS THE TITLE SHOWS THE WORDS SET BY CODE AND NO PX OF THIS ROW. A box of the same name on the Campaign ending holds other words and is no place of it.",
+      "take": "original/picked/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices",
+        "title"
+      ],
+      "hold": "menus"
+    },
+    "art.title.lettering.ipad": {
+      "file": "kit/art.title.lettering.ipad.webp",
+      "size": [
+        1741,
+        216
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1741,
+        "h": 216
+      },
+      "kind": "piece",
+      "window": "ipad",
+      "in_word_box": [
+        53,
+        0,
+        870.5,
+        108
+      ],
+      "status": "not approved",
+      "bound": "KIT 164 (the keeper's row O2371; the kit builder's pick, mailed to the lead on Dec 11, 2026, 10:30 AM MT). THE TITLE'S PAINTED LETTERING, the words DUSK KNIGHT, for the ipad family: a WORKING LOOK, NOT APPROVED IN ITS PLACE. The take is Brandon's pick (take 1, the capitals of one height; his words of Dec 9, 2026, 5:23 PM MT, relayed by Partner and by the lead, gp5; game-plan/LEAD-RULINGS.md LR246 (3): \"The game's own title lettering stays painted art and stays Brandon's to choose\"); the cut as it lies in the game he has not seen, so the row says not approved. The piece is the giants' painter's cut, byte for byte (lettering/make.py; his record, copied beside it as lettering/cuts.json, says its sha256, its size and its place): the take's letters with their soft edge whole, made smaller in one step to the px of the family's judged window, no px painted or mended. The kit paints, cuts and scales nothing of it. The take is his file under references/working/, the tool's file untouched, taken byte for byte to original/picked/ (take_from); its row of ASSETS.md is his and names its model, gpt_image_2_6_flare. The name is the screens app builder's word of Dec 9, 2026, 5:30 PM MT, and the hold is the menus', as the paintings' (the painter's record, `names`). The row carries `window`: a window of another family neither fetches nor decodes it (the lead's ruling of Dec 4, 2026, 11:30 PM MT). It carries the cut's place in the box `lettering word` (`in_word_box`: left, top, width, height in the layout's own units), read from the record by the kit's script (`cuts`) and typed nowhere: the place is the one of the carried files of the Title, where a px of the cut is a px of the judged window; in the smaller box of the Main menu and of the save's screens the record says no place, and the laying there is the screens app builder's pick. No carried layout names the row (the files hold the words set by code in that box, the stand-in): it stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, awaited by the screens whose files hold the game's name in the box, and the laying is the screens app builder's line in src/app/title-art.ts. UNTIL THAT LINE LANDS THE TITLE SHOWS THE WORDS SET BY CODE AND NO PX OF THIS ROW. A box of the same name on the Campaign ending holds other words and is no place of it.",
+      "take": "original/picked/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices",
+        "title"
+      ],
+      "hold": "menus"
+    },
+    "art.title.lettering.sideways_phone": {
+      "file": "kit/art.title.lettering.sideways_phone.webp",
+      "size": [
+        903,
+        112
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 903,
+        "h": 112
+      },
+      "kind": "piece",
+      "window": "sideways_phone",
+      "in_word_box": [
+        2.666667,
+        4,
+        301,
+        37.333333
+      ],
+      "status": "not approved",
+      "bound": "KIT 164 (the keeper's row O2371; the kit builder's pick, mailed to the lead on Dec 11, 2026, 10:30 AM MT). THE TITLE'S PAINTED LETTERING, the words DUSK KNIGHT, for the sideways_phone family: a WORKING LOOK, NOT APPROVED IN ITS PLACE. The take is Brandon's pick (take 1, the capitals of one height; his words of Dec 9, 2026, 5:23 PM MT, relayed by Partner and by the lead, gp5; game-plan/LEAD-RULINGS.md LR246 (3): \"The game's own title lettering stays painted art and stays Brandon's to choose\"); the cut as it lies in the game he has not seen, so the row says not approved. The piece is the giants' painter's cut, byte for byte (lettering/make.py; his record, copied beside it as lettering/cuts.json, says its sha256, its size and its place): the take's letters with their soft edge whole, made smaller in one step to the px of the family's judged window, no px painted or mended. The kit paints, cuts and scales nothing of it. The take is his file under references/working/, the tool's file untouched, taken byte for byte to original/picked/ (take_from); its row of ASSETS.md is his and names its model, gpt_image_2_6_flare. The name is the screens app builder's word of Dec 9, 2026, 5:30 PM MT, and the hold is the menus', as the paintings' (the painter's record, `names`). The row carries `window`: a window of another family neither fetches nor decodes it (the lead's ruling of Dec 4, 2026, 11:30 PM MT). It carries the cut's place in the box `lettering word` (`in_word_box`: left, top, width, height in the layout's own units), read from the record by the kit's script (`cuts`) and typed nowhere: the place is the one of the carried files of the Title, where a px of the cut is a px of the judged window; in the smaller box of the Main menu and of the save's screens the record says no place, and the laying there is the screens app builder's pick. No carried layout names the row (the files hold the words set by code in that box, the stand-in): it stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, awaited by the screens whose files hold the game's name in the box, and the laying is the screens app builder's line in src/app/title-art.ts. UNTIL THAT LINE LANDS THE TITLE SHOWS THE WORDS SET BY CODE AND NO PX OF THIS ROW. A box of the same name on the Campaign ending holds other words and is no place of it.",
+      "take": "original/picked/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices",
+        "title"
+      ],
+      "hold": "menus"
+    },
+    "art.title.lettering.upright_phone": {
+      "file": "kit/art.title.lettering.upright_phone.webp",
+      "size": [
+        992,
+        123
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 992,
+        "h": 123
+      },
+      "kind": "piece",
+      "window": "upright_phone",
+      "in_word_box": [
+        15.333333,
+        5,
+        330.666667,
+        41
+      ],
+      "status": "not approved",
+      "bound": "KIT 164 (the keeper's row O2371; the kit builder's pick, mailed to the lead on Dec 11, 2026, 10:30 AM MT). THE TITLE'S PAINTED LETTERING, the words DUSK KNIGHT, for the upright_phone family: a WORKING LOOK, NOT APPROVED IN ITS PLACE. The take is Brandon's pick (take 1, the capitals of one height; his words of Dec 9, 2026, 5:23 PM MT, relayed by Partner and by the lead, gp5; game-plan/LEAD-RULINGS.md LR246 (3): \"The game's own title lettering stays painted art and stays Brandon's to choose\"); the cut as it lies in the game he has not seen, so the row says not approved. The piece is the giants' painter's cut, byte for byte (lettering/make.py; his record, copied beside it as lettering/cuts.json, says its sha256, its size and its place): the take's letters with their soft edge whole, made smaller in one step to the px of the family's judged window, no px painted or mended. The kit paints, cuts and scales nothing of it. The take is his file under references/working/, the tool's file untouched, taken byte for byte to original/picked/ (take_from); its row of ASSETS.md is his and names its model, gpt_image_2_6_flare. The name is the screens app builder's word of Dec 9, 2026, 5:30 PM MT, and the hold is the menus', as the paintings' (the painter's record, `names`). The row carries `window`: a window of another family neither fetches nor decodes it (the lead's ruling of Dec 4, 2026, 11:30 PM MT). It carries the cut's place in the box `lettering word` (`in_word_box`: left, top, width, height in the layout's own units), read from the record by the kit's script (`cuts`) and typed nowhere: the place is the one of the carried files of the Title, where a px of the cut is a px of the judged window; in the smaller box of the Main menu and of the save's screens the record says no place, and the laying there is the screens app builder's pick. No carried layout names the row (the files hold the words set by code in that box, the stand-in): it stands on pipeline/art/ui_kit.mjs `LAID_BY_CODE`, awaited by the screens whose files hold the game's name in the box, and the laying is the screens app builder's line in src/app/title-art.ts. UNTIL THAT LINE LANDS THE TITLE SHOWS THE WORDS SET BY CODE AND NO PX OF THIS ROW. A box of the same name on the Campaign ending holds other words and is no place of it.",
+      "take": "original/picked/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png",
+      "from": "assets-src/ui-kit/original/picked/Dusk Knight - Working - Title lettering DUSK KNIGHT - take 1 - 2172x724.png",
+      "asked_by": [],
+      "awaited_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices",
         "title"
       ],
       "hold": "menus"
@@ -815,13 +958,13 @@
     "banner.save": {
       "file": "kit/banner.save.png",
       "size": [
-        1337,
+        124,
         285
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1337,
+        "w": 124,
         "h": 285
       },
       "kind": "plate",
@@ -829,7 +972,7 @@
         30,
         30
       ],
-      "run": 1277,
+      "run": 64,
       "clear_from": [
         14,
         14
@@ -839,6 +982,32 @@
         14,
         14
       ],
+      "trimmed": {
+        "from": [
+          1337,
+          285
+        ],
+        "of": "assets-src/ui-kit/original/redraw/banner.save.plate.png",
+        "scale": 1.4742199008972812,
+        "widest": {
+          "window": "1290 x 2796",
+          "layout": "main_menu/cannot_save_not_approved_upright_phone_t150",
+          "how": "composed"
+        },
+        "short": 64,
+        "before": {
+          "caps": [
+            30,
+            30
+          ],
+          "run": 1277,
+          "clear_from": [
+            14,
+            14
+          ]
+        },
+        "says": "made of 1337 x 285 px at 124 x 285: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/banner.save.plate.png",
       "asked_by": [
         "main_menu",
@@ -847,6 +1016,54 @@
         "title"
       ],
       "hold": "run"
+    },
+    "bar.bestlord.track": {
+      "file": "kit/bar.bestlord.track.webp",
+      "size": [
+        2048,
+        95
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 2048,
+        "h": 95
+      },
+      "kind": "plate",
+      "caps": [
+        66,
+        51
+      ],
+      "run": 1931,
+      "well": [
+        26,
+        16,
+        25,
+        17
+      ],
+      "clear_from": [
+        32,
+        31
+      ],
+      "status": "not judged",
+      "narrowed": {
+        "from": [
+          2076,
+          95
+        ],
+        "by": 28,
+        "original": "assets-src/ui-kit/original/redraw/bar.bestlord.track.track.png",
+        "says": "narrowed by 28 px of 2076 to 2048: the run alone squeezed, the two ends pixel for pixel, the height the same; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
+      "rim": "kit/bar.bestlord.track.rim.webp",
+      "well_under": "kit/bar.bestlord.track.well.under.webp",
+      "under": 1,
+      "from": "assets-src/ui-kit/original/redraw/bar.bestlord.track.track.png",
+      "asked_by": [],
+      "awaited_by": [
+        "land_view"
+      ],
+      "hold": "menus"
     },
     "bar.boss.dread": {
       "file": "kit/bar.boss.dread.png",
@@ -1383,26 +1600,51 @@
     "button.danger.c.t1": {
       "file": "kit/button.danger.c.t1.webp",
       "size": [
-        1589,
-        300
+        971,
+        183
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1589,
-        "h": 300
+        "w": 971,
+        "h": 183
       },
       "kind": "plate",
       "caps": [
-        150,
-        150
+        92,
+        92
       ],
-      "run": 1289,
+      "run": 787,
       "clear_from": [
-        105,
-        105
+        64,
+        64
       ],
       "status": "fault",
+      "trimmed": {
+        "from": [
+          1589,
+          300
+        ],
+        "of": "assets-src/ui-kit/original/redraw/button.danger.plate_c_t1.webp",
+        "scale": 0.6091666666666666,
+        "widest": {
+          "window": "2752 x 2064",
+          "layout": "delete_save/step2_ipad",
+          "how": "composed"
+        },
+        "before": {
+          "caps": [
+            150,
+            150
+          ],
+          "run": 1289,
+          "clear_from": [
+            105,
+            105
+          ]
+        },
+        "says": "made of 1589 x 300 px at 971 x 183: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/button.danger.plate_c_t1.webp",
       "asked_by": [
         "delete_save"
@@ -1548,13 +1790,13 @@
     "button.gold": {
       "file": "kit/button.gold.png",
       "size": [
-        842,
+        244,
         300
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 842,
+        "w": 244,
         "h": 300
       },
       "kind": "plate",
@@ -1562,7 +1804,7 @@
         90,
         90
       ],
-      "run": 662,
+      "run": 64,
       "clear_from": [
         84,
         84
@@ -1579,6 +1821,32 @@
         39,
         37
       ],
+      "trimmed": {
+        "from": [
+          842,
+          300
+        ],
+        "of": "assets-src/ui-kit/original/redraw/button.gold.normal.png",
+        "scale": 1.08,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "kit_swatch/swatch_computer",
+          "how": "composed"
+        },
+        "short": 64,
+        "before": {
+          "caps": [
+            90,
+            90
+          ],
+          "run": 662,
+          "clear_from": [
+            84,
+            84
+          ]
+        },
+        "says": "made of 842 x 300 px at 244 x 300: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/button.gold.normal.png",
       "asked_by": [
         "chest",
@@ -1831,13 +2099,13 @@
     "button.small": {
       "file": "kit/button.small.iron.png",
       "size": [
-        1115,
+        256,
         192
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1115,
+        "w": 256,
         "h": 192
       },
       "kind": "plate",
@@ -1845,7 +2113,7 @@
         96,
         96
       ],
-      "run": 923,
+      "run": 64,
       "clear_from": [
         17,
         17
@@ -1855,6 +2123,32 @@
         19,
         19
       ],
+      "trimmed": {
+        "from": [
+          1115,
+          192
+        ],
+        "of": "assets-src/ui-kit/original/redraw/button.small.iron.normal.png",
+        "scale": 1.1197916666666667,
+        "widest": {
+          "window": "2752 x 2064",
+          "layout": "chest/chest_summary_one_ipad",
+          "how": "composed"
+        },
+        "short": 64,
+        "before": {
+          "caps": [
+            96,
+            96
+          ],
+          "run": 923,
+          "clear_from": [
+            17,
+            17
+          ]
+        },
+        "says": "made of 1115 x 192 px at 256 x 192: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/button.small.iron.normal.png",
       "states": {
         "gold": "button.small.gold",
@@ -1869,13 +2163,13 @@
     "button.small.gold": {
       "file": "kit/button.small.gold.png",
       "size": [
-        1146,
+        262,
         172
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1146,
+        "w": 262,
         "h": 172
       },
       "kind": "plate",
@@ -1883,7 +2177,7 @@
         99,
         99
       ],
-      "run": 948,
+      "run": 64,
       "clear_from": [
         13,
         12
@@ -1901,6 +2195,7 @@
           "layout": "banish_confirm/banish_carried_ipad",
           "how": "composed"
         },
+        "short": 64,
         "before": {
           "caps": [
             110,
@@ -1912,7 +2207,7 @@
             13
           ]
         },
-        "says": "made of 1278 x 192 px at 1146 x 172: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 1278 x 192 px at 262 x 172: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "from": "assets-src/ui-kit/original/redraw/button.small.gold.normal.png",
       "asked_by": [
@@ -1923,13 +2218,13 @@
     "button.small.iron": {
       "file": "kit/button.small.iron.png",
       "size": [
-        1115,
+        256,
         192
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1115,
+        "w": 256,
         "h": 192
       },
       "kind": "plate",
@@ -1937,7 +2232,7 @@
         96,
         96
       ],
-      "run": 923,
+      "run": 64,
       "clear_from": [
         17,
         17
@@ -1947,6 +2242,32 @@
         19,
         19
       ],
+      "trimmed": {
+        "from": [
+          1115,
+          192
+        ],
+        "of": "assets-src/ui-kit/original/redraw/button.small.iron.normal.png",
+        "scale": 1.1197916666666667,
+        "widest": {
+          "window": "2752 x 2064",
+          "layout": "chest/chest_summary_one_ipad",
+          "how": "composed"
+        },
+        "short": 64,
+        "before": {
+          "caps": [
+            96,
+            96
+          ],
+          "run": 923,
+          "clear_from": [
+            17,
+            17
+          ]
+        },
+        "says": "made of 1115 x 192 px at 256 x 192: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/button.small.iron.normal.png",
       "asked_by": [
         "level_up"
@@ -2031,6 +2352,7 @@
       },
       "from": "assets-src/ui-kit/original/cap.bumper.cap.webp",
       "asked_by": [
+        "pause",
         "buy_confirm",
         "controller_lost",
         "outfitter",
@@ -2071,6 +2393,7 @@
       },
       "from": "assets-src/ui-kit/original/cap.round.cap.webp",
       "asked_by": [
+        "pause",
         "banish_confirm",
         "buy_confirm",
         "controller_lost",
@@ -3213,13 +3536,13 @@
     "header.plate": {
       "file": "kit/header.plate.png",
       "size": [
-        1390,
+        304,
         240
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1390,
+        "w": 304,
         "h": 240
       },
       "kind": "plate",
@@ -3227,7 +3550,7 @@
         120,
         120
       ],
-      "run": 1150,
+      "run": 64,
       "clear_from": [
         41,
         41
@@ -3242,13 +3565,39 @@
       "band": [
         77,
         34,
-        1237,
+        151,
         171
       ],
       "face_inset": [
         34,
         35
       ],
+      "trimmed": {
+        "from": [
+          1390,
+          240
+        ],
+        "of": "assets-src/ui-kit/original/redraw/header.plate.plate.png",
+        "scale": 1.2458333333333333,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "chest/chest_burst_computer",
+          "how": "composed"
+        },
+        "short": 64,
+        "before": {
+          "caps": [
+            120,
+            120
+          ],
+          "run": 1150,
+          "clear_from": [
+            41,
+            41
+          ]
+        },
+        "says": "made of 1390 x 240 px at 304 x 240: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/header.plate.plate.png",
       "asked_by": [
         "level_up",
@@ -3686,7 +4035,7 @@
       "hold": "run"
     },
     "icon.chevrons.danger": {
-      "file": "kit/icon.chevrons.danger.webp",
+      "file": "kit/icon.chevrons.danger.png",
       "size": [
         134,
         102
@@ -3713,7 +4062,7 @@
         "found_banner",
         "land_rules"
       ],
-      "hold": "menus"
+      "hold": "run"
     },
     "icon.close": {
       "file": "kit/icon.close.png",
@@ -4194,18 +4543,37 @@
     "icon.hits_taken": {
       "file": "kit/icon.hits_taken.png",
       "size": [
-        33,
-        36
+        68,
+        74
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 33,
-        "h": 36
+        "w": 68,
+        "h": 74
       },
       "kind": "piece",
-      "status": "not judged",
-      "from": "assets-src/ui-kit/original/redraw/icon.stat.hits_taken.png",
+      "status": "not approved",
+      "take": "original/takes/icon_hits_taken_t1.png",
+      "redrawn": {
+        "from": [
+          33,
+          36
+        ],
+        "of": "assets-src/ui-kit/original/redraw/icon.stat.hits_taken.png",
+        "of_sha256": "9982ce3034ea148027e2b96e9c623519a8660741a9dde2edd8ff4c50afbc2905",
+        "scale": 2.0416666666666665,
+        "widest": {
+          "window": "2556 x 1179",
+          "layout": "controller_lost/ctrl_lost_over_overlay_sideways_phone_t150",
+          "how": "composed"
+        },
+        "before": {
+          "status": "not judged"
+        },
+        "says": "painted for 33 x 36 px at 68 x 74: painted again from a kept take at the largest size a judged window draws it at, the same design, its cut lines where the record's lay; the record's file is untouched under original/; this file is a working picture, generated by a machine, NOT APPROVED"
+      },
+      "from": "assets-src/ui-kit/original/takes/icon_hits_taken_t1.png",
       "asked_by": [
         "pause",
         "controller_lost",
@@ -4423,7 +4791,7 @@
       },
       "kind": "piece",
       "status": "not approved",
-      "bound": "KIT 118. THE LAND BADGE OF RIME GLAIVE, THE WEAPON FOUND AT THE THIRD LEVEL OF LA5: a WORKING PICTURE, NOT APPROVED, and nothing generated or painted (the lead's order of Dec 8, 2026, 4:39 AM MT: \"SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... builds against THESE NAMES, ruled now ... YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved\"). The piece is made by assets-src/ui-kit/badges/make.py and by no hand: the coin is the kit's own badge of the flame (this row's take, the record's picture, which stays as it came) with its glyph painted over in the field's own fitted colour, no px past the field touched; the dark shape is the weapon's own icon as the game ships it (public/assets/items/rime_glaive.webp, the items' painter's, read and never written; its sha256 in the script and in badges/index.json), the px of it at least half drawn as one flat shape, brought down so that it reaches as far from the coin's centre as the flame's own glyph, in the flame's own dark. The same size as the flame badge px for px. No carried layout names it: the Land view's binder lays it by code on the seal of the level where the weapon is found (the second screens helper's lane, O2028 and O2029), the carried layouts staying byte for byte. PICK of the kit's builder, said to the lead in the hand-in: the weapon's own shape by code, not a generated emblem (the plan's E1, LR418: \"the dark shape on that level's seal becomes the weapon's own icon\"); what that costs is under the sheet (assets-src/ui-kit/proof/) and in RECIPE.md, KIT 118. KIT 139 (Dec 10, 2026; O2050, the lead's line of Dec 8, 2026, 6:27 AM MT: \"the hatchet and the glaive badges alike at a glance on the phones\"): THIS ONE'S SHAPE IS LAID LEFT FOR RIGHT (badges/make.py `MIRRORED`): the icon's own px, none redrawn, thickened, thinned or turned, its head now at the upper left, since the two icons are painted in one pose; on the coin the glaive leans the other way than its icon does in the hand. A PICK of the kit's builder, a working picture as before, NOT APPROVED.",
+      "bound": "KIT 118. THE LAND BADGE OF RIME GLAIVE, THE WEAPON FOUND AT THE THIRD LEVEL OF LA5: a WORKING PICTURE, NOT APPROVED, and nothing generated or painted (the lead's order of Dec 8, 2026, 4:39 AM MT: \"SIX LAND BADGES for the Land views lane. The kit holds two (icon.land_badge.flame at level 5 of Land 1 for Pyre Nova, icon.land_badge.tower at level 8 for Rune Stones). The plan (game-plan/GAME-PLAN-exact-rules.md l.67, read by me): a found weapon stands at the third level of LA2 through LA7, in this order: Iron Snares, Plague Mire, Cinder Hatchets, Rime Glaive, Saints Ray, Storm Falcons; the map marks the appropriate dark silhouette with a find hint. ... builds against THESE NAMES, ruled now ... YOURS: the six pictures in the hand, size and weight of the two that stand (the dark shape of the weapon, read at the seals size in the four windows), working pictures, not approved\"). The piece is made by assets-src/ui-kit/badges/make.py and by no hand: the coin is the kit's own badge of the flame (this row's take, the record's picture, which stays as it came) with its glyph painted over in the field's own fitted colour, no px past the field touched; the dark shape is the weapon's own icon as the game ships it (public/assets/items/rime_glaive.webp, the items' painter's, read and never written; its sha256 in the script and in badges/index.json), the px of it at least half drawn as one flat shape, brought down so that it reaches as far from the coin's centre as the flame's own glyph, in the flame's own dark. The same size as the flame badge px for px. No carried layout names it: the Land view's binder lays it by code on the seal of the level where the weapon is found (the second screens helper's lane, O2028 and O2029), the carried layouts staying byte for byte. PICK of the kit's builder, said to the lead in the hand-in: the weapon's own shape by code, not a generated emblem (the plan's E1, LR418: \"the dark shape on that level's seal becomes the weapon's own icon\"); what that costs is under the sheet (assets-src/ui-kit/proof/) and in RECIPE.md, KIT 118.",
       "take": "original/redraw/icon.land_badge.flame.png",
       "from": "assets-src/ui-kit/original/redraw/icon.land_badge.flame.png",
       "asked_by": [],
@@ -5507,18 +5875,37 @@
     "icon.warning": {
       "file": "kit/icon.warning.png",
       "size": [
-        99,
-        86
+        175,
+        152
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 99,
-        "h": 86
+        "w": 175,
+        "h": 152
       },
       "kind": "piece",
-      "status": "not judged",
-      "from": "assets-src/ui-kit/original/redraw/icon.warning.png",
+      "status": "not approved",
+      "take": "original/takes/icon_warning_t1.png",
+      "redrawn": {
+        "from": [
+          99,
+          86
+        ],
+        "of": "assets-src/ui-kit/original/redraw/icon.warning.png",
+        "of_sha256": "dcddfc1aef954613cb7ceebf98d632869ae4a67f2e1bbb41bf39e5c187e32615",
+        "scale": 1.7575757575757576,
+        "widest": {
+          "window": "2556 x 1179",
+          "layout": "resume_panel/boss_note_sideways_phone_t150",
+          "how": "composed"
+        },
+        "before": {
+          "status": "not judged"
+        },
+        "says": "painted for 99 x 86 px at 175 x 152: painted again from a kept take at the largest size a judged window draws it at, the same design, its cut lines where the record's lay; the record's file is untouched under original/; this file is a working picture, generated by a machine, NOT APPROVED"
+      },
+      "from": "assets-src/ui-kit/original/takes/icon_warning_t1.png",
       "asked_by": [
         "import_save",
         "main_menu",
@@ -6024,29 +6411,29 @@
     "panel.parchment.frame": {
       "file": "kit/panel.parchment.frame.webp",
       "size": [
-        721,
-        720
+        556,
+        553
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 721,
-        "h": 720
+        "w": 556,
+        "h": 553
       },
       "kind": "frame",
       "slice": {
-        "left": 30,
-        "top": 43,
-        "right": 29,
-        "bottom": 40
+        "left": 24,
+        "top": 33,
+        "right": 23,
+        "bottom": 31
       },
       "slice_pt": 10,
       "floor": "floor.parchment",
       "floor_inset_pt": 3.3,
       "inner_shadow_pt": 9.9,
       "run": [
-        662,
-        637
+        509,
+        489
       ],
       "status": "fault",
       "band_pt": [
@@ -6056,12 +6443,44 @@
         6.98
       ],
       "band_px": [
-        30,
-        29,
-        29,
-        30
+        24,
+        22,
+        23,
+        23
       ],
       "band_from": "picture",
+      "trimmed": {
+        "from": [
+          721,
+          720
+        ],
+        "of": "assets-src/ui-kit/original/panel.parchment.frame.frame.webp",
+        "scale": 0.7633587786259541,
+        "widest": {
+          "window": "1290 x 2796",
+          "layout": "buy_confirm/single_purchase_upright_phone",
+          "how": "composed"
+        },
+        "before": {
+          "slice": {
+            "left": 30,
+            "top": 43,
+            "right": 29,
+            "bottom": 40
+          },
+          "band_px": [
+            30,
+            29,
+            29,
+            30
+          ],
+          "run": [
+            662,
+            637
+          ]
+        },
+        "says": "made of 721 x 720 px at 556 x 553: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/panel.parchment.frame.frame.webp",
       "asked_by": [
         "buy_confirm",
@@ -6073,17 +6492,32 @@
     "panel.parchment.ornament": {
       "file": "kit/panel.parchment.ornament.webp",
       "size": [
-        216,
-        162
+        109,
+        82
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 216,
-        "h": 162
+        "w": 109,
+        "h": 82
       },
       "kind": "piece",
       "status": "not judged",
+      "trimmed": {
+        "from": [
+          216,
+          162
+        ],
+        "of": "assets-src/ui-kit/original/redraw/panel.parchment.ornament.corner.png",
+        "scale": 0.5014843087362171,
+        "widest": {
+          "window": "1290 x 2796",
+          "layout": "buy_confirm/single_purchase_upright_phone",
+          "how": "composed"
+        },
+        "before": {},
+        "says": "made of 216 x 162 px at 109 x 82: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/panel.parchment.ornament.corner.png",
       "asked_by": [
         "buy_confirm",
@@ -6622,36 +7056,65 @@
     "pill.dark.plain.h160": {
       "file": "kit/pill.dark.plain.h160.png",
       "size": [
-        847,
-        160
+        594,
+        432
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 847,
-        "h": 160
+        "w": 594,
+        "h": 432
       },
       "kind": "plate",
       "caps": [
-        98,
-        98
+        265,
+        265
       ],
-      "run": 651,
+      "run": 64,
       "clear_from": [
-        20,
-        20
+        54,
+        54
       ],
-      "status": "not judged",
+      "status": "not approved",
       "face_inset": [
-        22,
-        21
+        59,
+        53
       ],
       "caps_record": [
         98,
         367
       ],
       "caps_says": "the right cap as short as the left: the record's caps left a box under 2.9 times its height no run, and the two caps met",
-      "from": "assets-src/ui-kit/original/redraw/pill.dark.plain_h160.png",
+      "take": "original/takes/pill_dark_plain_h160_t2.png",
+      "redrawn": {
+        "from": [
+          847,
+          160
+        ],
+        "of": "assets-src/ui-kit/original/redraw/pill.dark.plain_h160.png",
+        "of_sha256": "6c8e74252fb38fefc84e1eb9602d99c440fb85848996aa2a995481bffa90d67f",
+        "scale": 2.7,
+        "widest": {
+          "window": "1179 x 2556",
+          "layout": "fusion/fusion_m4_upright_phone_t150",
+          "how": "composed"
+        },
+        "before": {
+          "caps": [
+            98,
+            98
+          ],
+          "run": 651,
+          "clear_from": [
+            20,
+            20
+          ],
+          "status": "not judged"
+        },
+        "short": 64,
+        "says": "painted for 847 x 160 px at 594 x 432, its two caps and its height at that draw and the run between them 64 px long (the painter stretches a run along every box, so no drawing shows it at its painted length): painted again from a kept take at the largest size a judged window draws it at, the same design, its cut lines where the record's lay; the record's file is untouched under original/; this file is a working picture, generated by a machine, NOT APPROVED"
+      },
+      "from": "assets-src/ui-kit/original/takes/pill_dark_plain_h160_t2.png",
       "asked_by": [
         "evolution",
         "fusion"
@@ -7315,31 +7778,60 @@
     "plate.note": {
       "file": "kit/plate.note.png",
       "size": [
-        1066,
-        150
+        191,
+        395
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1066,
-        "h": 150
+        "w": 191,
+        "h": 395
       },
       "kind": "plate",
       "caps": [
-        28,
-        20
+        74,
+        53
       ],
-      "run": 1018,
+      "run": 64,
       "clear_from": [
-        6,
-        6
+        16,
+        16
       ],
-      "status": "not judged",
+      "status": "not approved",
       "face_inset": [
-        6,
-        9
+        17,
+        17
       ],
-      "from": "assets-src/ui-kit/original/redraw/plate.note.plate.png",
+      "take": "original/takes/plate_note_t5.png",
+      "redrawn": {
+        "from": [
+          1066,
+          150
+        ],
+        "of": "assets-src/ui-kit/original/redraw/plate.note.plate.png",
+        "of_sha256": "26414d86bddca89fc6db9e5d09f166b46600a3c86da384dccb0d031bd5f724cf",
+        "scale": 2.63,
+        "widest": {
+          "window": "1179 x 2556",
+          "layout": "import_save/focus_cancel_upright_phone_t150",
+          "how": "composed"
+        },
+        "before": {
+          "caps": [
+            28,
+            20
+          ],
+          "run": 1018,
+          "clear_from": [
+            6,
+            6
+          ],
+          "status": "not judged"
+        },
+        "short": 64,
+        "says": "painted for 1066 x 150 px at 191 x 395, its two caps and its height at that draw and the run between them 64 px long (the painter stretches a run along every box, so no drawing shows it at its painted length): painted again from a kept take at the largest size a judged window draws it at, the same design, its cut lines where the record's lay; the record's file is untouched under original/; this file is a working picture, generated by a machine, NOT APPROVED"
+      },
+      "from": "assets-src/ui-kit/original/takes/plate_note_t5.png",
       "asked_by": [
         "chest"
       ],
@@ -7562,17 +8054,32 @@
     "plinth": {
       "file": "kit/plinth.webp",
       "size": [
-        1712,
-        414
+        1034,
+        251
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 1712,
-        "h": 414
+        "w": 1034,
+        "h": 251
       },
       "kind": "piece",
       "status": "not judged",
+      "trimmed": {
+        "from": [
+          1712,
+          414
+        ],
+        "of": "assets-src/ui-kit/original/redraw/plinth.turning_t1.webp",
+        "scale": 0.6038647342995169,
+        "widest": {
+          "window": "3840 x 2160",
+          "layout": "abandon_confirm/abandon_and_ride_computer",
+          "how": "composed"
+        },
+        "before": {},
+        "says": "made of 1712 x 414 px at 1034 x 251: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/plinth.turning_t1.webp",
       "asked_by": [
         "abandon_confirm",
@@ -8217,13 +8724,13 @@
     "section.pill": {
       "file": "kit/section.pill.png",
       "size": [
-        800,
+        168,
         120
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 800,
+        "w": 168,
         "h": 120
       },
       "kind": "plate",
@@ -8231,7 +8738,7 @@
         52,
         52
       ],
-      "run": 696,
+      "run": 64,
       "clear_from": [
         47,
         48
@@ -8241,6 +8748,32 @@
         18,
         18
       ],
+      "trimmed": {
+        "from": [
+          800,
+          120
+        ],
+        "of": "assets-src/ui-kit/original/redraw/section.pill.pill.png",
+        "scale": 1.0638020833333333,
+        "widest": {
+          "window": "2752 x 2064",
+          "layout": "abandon_confirm/abandon_and_ride_ipad_t150",
+          "how": "composed"
+        },
+        "short": 64,
+        "before": {
+          "caps": [
+            52,
+            52
+          ],
+          "run": 696,
+          "clear_from": [
+            47,
+            48
+          ]
+        },
+        "says": "made of 800 x 120 px at 168 x 120: its ends as the trim lays them, each by itself so that no cut moves, and the run between them made 64 px long, across and of a frame down: the painter stretches a run along every box, so no drawing shows it at its painted length; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/redraw/section.pill.pill.png",
       "asked_by": [
         "hud",
@@ -8438,13 +8971,13 @@
       "file": "kit/section.strip.iron.tall.webp",
       "size": [
         1896,
-        230
+        250
       ],
       "frame": {
         "x": 0,
         "y": 0,
         "w": 1896,
-        "h": 230
+        "h": 250
       },
       "kind": "plate",
       "caps": [
@@ -8452,7 +8985,7 @@
         153
       ],
       "status": "not approved",
-      "bound": "KIT 71. THE TALL CHEST RIBBON: a WORKING PICTURE, NOT APPROVED (the lead's row of Dec 6, 2026, 10:17 AM MT: \"EVERY CHEST RIBBON IS TOO LOW FOR A NAME WITH A TAIL ... THE FACE GROWS, THE WORD DOES NOT SHRINK: a tall kind of the chest ribbon whose flat face holds capitals + tail + 2 clear rows on both sides in the four windows at Text 100 and 150\"; his word of 10:42 AM MT: \"Q1 THE TALL CHEST RIBBON WHOLE: YES, build it now, the kept ribbon staying until the third helper has wired every place ... lay the rows un-mirrored from another stretch of the same ribbon ... no wiring before I have looked. Q2 the name section.strip.iron.tall, a working picture NOT APPROVED, bound like plate.boss_name.tall: YES\"). No tool's take and nothing generated, painted, blended, stretched or mirrored: the kept ribbon as the kit ships it (`trim/section.strip.iron.webp`, 1896 x 198, the trimmed copy of its `take` here, the kit's own picture under original/, which stays as it came) made 32 rows higher by assets-src/ui-kit/tall/ribbon.py (run by tall/make.py): every px is one px of the kept ribbon moved whole rows down and whole columns along, the pieces joined along the cut on which they differ least; the head and the foot are the kept ribbon's own where they stood, both studs stand with their shade as far from the middle row as they stood, and the rows laid in are the field of another stretch of the same ribbon; its caps are the kept ribbon's (held by the make). No layout names it and no code lays it yet: the kept ribbon stays in every place until the third screens helper has wired it, and nothing is wired before the lead has looked (his word above). It is to be laid in the place of `section.strip.iron` at the kept ribbon's own scale (its box as high as the kept ribbon's box times 230 over 198), so rim and studs are alike (pipeline/art/ui_kit.mjs `LAID_BY_CODE`).",
+      "bound": "KIT 71. THE TALL CHEST RIBBON: a WORKING PICTURE, NOT APPROVED (the lead's row of Dec 6, 2026, 10:17 AM MT: \"EVERY CHEST RIBBON IS TOO LOW FOR A NAME WITH A TAIL ... THE FACE GROWS, THE WORD DOES NOT SHRINK: a tall kind of the chest ribbon whose flat face holds capitals + tail + 2 clear rows on both sides in the four windows at Text 100 and 150\"; his word of 10:42 AM MT: \"Q1 THE TALL CHEST RIBBON WHOLE: YES, build it now, the kept ribbon staying until the third helper has wired every place ... lay the rows un-mirrored from another stretch of the same ribbon ... no wiring before I have looked. Q2 the name section.strip.iron.tall, a working picture NOT APPROVED, bound like plate.boss_name.tall: YES\"). No tool's take and nothing generated, painted, blended, stretched or mirrored: the kept ribbon as the kit ships it (`trim/section.strip.iron.webp`, 1896 x 198, the trimmed copy of its `take` here, the kit's own picture under original/, which stays as it came) made 52 rows higher (KIT 155; 32 until then) by assets-src/ui-kit/tall/ribbon.py (run by tall/make.py): every px is one px of the kept ribbon moved whole rows down and whole columns along, the pieces joined along the cut on which they differ least; the head and the foot are the kept ribbon's own where they stood, both studs stand with their shade as far from the middle row as they stood, and the rows laid in are the field of another stretch of the same ribbon; its caps are the kept ribbon's (held by the make). No layout names it and no code lays it yet: the kept ribbon stays in every place until the third screens helper has wired it, and nothing is wired before the lead has looked (his word above). It is to be laid in the place of `section.strip.iron` at the kept ribbon's own scale (its box as high as the kept ribbon's box times 250 over 198), so rim and studs are alike (pipeline/art/ui_kit.mjs `LAID_BY_CODE`). KIT 155 (Dec 11, 2026; row O1921 of the keeper's list): 250 rows high for 230, by the same maker and nothing else (`high` and `band` of tall/ribbon.json). The composer's lift for a tail is capped at 2 px since the lead's ruling (B) of Dec 7, 2026, 1:05 PM MT (a tail that then keeps fewer than 2 clear rows \"is LISTED as a row of the kit (plate too low for its letters, D2), not lifted further\"), and on a face of 230 rows a tail's room kept fewer than 2 rows under it on the computer at Text 100, 125 and 150 and on the iPad at Text 150. At 250 rows every name asked a tail's room keeps its 2 rows in the four windows at the three sizes, on the computer at Text 150 exactly 2 (held by tests/world/kit/ui_kit.lay.test.ts and ui_kit.lot_O1921.test.ts). The plate grows upward alone; the item's picture over it gives the rows (the composer's `tallKinds`).",
       "take": "original/section.strip.iron.webp",
       "face": [
         97,
@@ -8462,7 +8995,7 @@
       ],
       "face_inset": [
         38,
-        37
+        39
       ],
       "from": "assets-src/ui-kit/original/section.strip.iron.webp",
       "asked_by": [],
@@ -8475,13 +9008,13 @@
       "file": "kit/section.strip.iron.tall.bare.webp",
       "size": [
         1896,
-        230
+        250
       ],
       "frame": {
         "x": 0,
         "y": 0,
         "w": 1896,
-        "h": 230
+        "h": 250
       },
       "kind": "plate",
       "caps": [
@@ -8489,7 +9022,7 @@
         153
       ],
       "status": "not approved",
-      "bound": "KIT 120. THE CHEST'S RIBBON WITH NO RIVETS: a WORKING PICTURE, NOT APPROVED (the look sample's line chest.282, the second screens helper's ask of Dec 9, 2026, 2:09 PM MT: the approved picture of the chest shows its ribbons with no rivets, and the kit's three ribbons all carry two; the lead's yes of 2:15 PM MT, (B): \"a working picture by script, marked not approved, no generated take ... It stays a working look under the guard until Brandon approves the look sample\"). No tool's take and nothing generated, painted, blended, stretched or mirrored: the tall chest ribbon `section.strip.iron.tall` (KIT 71: the kept ribbon made higher of its own px; its `take` is this row's, the kit's own picture under original/, which stays as it came) with the field of another stretch of itself, in its own rows, laid over each stud and its shade by assets-src/ui-kit/bare/make.py, joined along the cut on which the two differ least (the tall ribbon's own first step, tall/ribbon.py); every px outside the two ends is the tall ribbon's where it stood, no alpha moves, and its caps are the tall ribbon's (held by the make). No layout names it and no code lays it yet: the chest's binder or the composer's table of tall kinds is to lay it in the place of `section.strip.iron.tall` on the chest (pipeline/art/ui_kit.mjs `LAID_BY_CODE`), and until that rev it is let go at a land's load (`NOT_DRAWN_YET`). Its face is measured on its own picture (faces/faces.json, faces/insets.json).",
+      "bound": "KIT 120. THE CHEST'S RIBBON WITH NO RIVETS: a WORKING PICTURE, NOT APPROVED (the look sample's line chest.282, the second screens helper's ask of Dec 9, 2026, 2:09 PM MT: the approved picture of the chest shows its ribbons with no rivets, and the kit's three ribbons all carry two; the lead's yes of 2:15 PM MT, (B): \"a working picture by script, marked not approved, no generated take ... It stays a working look under the guard until Brandon approves the look sample\"). No tool's take and nothing generated, painted, blended, stretched or mirrored: the tall chest ribbon `section.strip.iron.tall` (KIT 71: the kept ribbon made higher of its own px; its `take` is this row's, the kit's own picture under original/, which stays as it came) with the field of another stretch of itself, in its own rows, laid over each stud and its shade by assets-src/ui-kit/bare/make.py, joined along the cut on which the two differ least (the tall ribbon's own first step, tall/ribbon.py); every px outside the two ends is the tall ribbon's where it stood, no alpha moves, and its caps are the tall ribbon's (held by the make). No layout names it and no code lays it yet: the chest's binder or the composer's table of tall kinds is to lay it in the place of `section.strip.iron.tall` on the chest (pipeline/art/ui_kit.mjs `LAID_BY_CODE`), and until that rev it is let go at a land's load (`NOT_DRAWN_YET`). Its face is measured on its own picture (faces/faces.json, faces/insets.json). KIT 155 (Dec 11, 2026): made anew over the tall ribbon of 250 rows; `field` of bare/bare.json follows it, nothing else moved.",
       "take": "original/section.strip.iron.webp",
       "face": [
         49,
@@ -8499,7 +9032,7 @@
       ],
       "face_inset": [
         38,
-        37
+        39
       ],
       "from": "assets-src/ui-kit/original/section.strip.iron.webp",
       "asked_by": [],
@@ -8585,14 +9118,14 @@
     "slot.hud.final": {
       "file": "kit/slot.hud.final.png",
       "size": [
-        144,
-        144
+        349,
+        349
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 144,
-        "h": 144
+        "w": 349,
+        "h": 349
       },
       "kind": "piece",
       "fixed": true,
@@ -8603,19 +9136,20 @@
           440
         ],
         "of": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png",
-        "scale": 0.32727272727272727,
+        "scale": 0.7931818181818182,
         "widest": {
           "window": "3840 x 2160",
-          "layout": "fusion/fusion_m4_computer",
+          "layout": "pause/pause_key_caps_computer_t150",
           "how": "composed"
         },
         "before": {},
-        "says": "made of 440 x 440 px at 144 x 144: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+        "says": "made of 440 x 440 px at 349 x 349: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
       },
       "not_a_part": "references/drafts/round-7/kit/proofs/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png",
       "from": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png",
       "asked_by": [
-        "level_up"
+        "level_up",
+        "pause"
       ],
       "hold": "run"
     },
@@ -8690,31 +9224,60 @@
     "strip.parchment": {
       "file": "kit/strip.parchment.png",
       "size": [
-        771,
-        93
+        758,
+        261
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 771,
-        "h": 93
+        "w": 758,
+        "h": 261
       },
       "kind": "plate",
       "caps": [
-        210,
-        37
+        590,
+        104
       ],
-      "run": 524,
+      "run": 64,
       "clear_from": [
-        6,
-        6
+        17,
+        17
       ],
-      "status": "not judged",
+      "status": "not approved",
       "face_inset": [
-        8,
-        8
+        21,
+        19
       ],
-      "from": "assets-src/ui-kit/original/redraw/strip.parchment.strip.png",
+      "take": "original/takes/strip_parchment_t1.png",
+      "redrawn": {
+        "from": [
+          771,
+          93
+        ],
+        "of": "assets-src/ui-kit/original/redraw/strip.parchment.strip.png",
+        "of_sha256": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4",
+        "scale": 2.806451612903226,
+        "widest": {
+          "window": "1179 x 2556",
+          "layout": "evolution/evolution_m4_upright_phone_t150",
+          "how": "composed"
+        },
+        "before": {
+          "caps": [
+            210,
+            37
+          ],
+          "run": 524,
+          "clear_from": [
+            6,
+            6
+          ],
+          "status": "not judged"
+        },
+        "short": 64,
+        "says": "painted for 771 x 93 px at 758 x 261, its two caps and its height at that draw and the run between them 64 px long (the painter stretches a run along every box, so no drawing shows it at its painted length): painted again from a kept take at the largest size a judged window draws it at, the same design, its cut lines where the record's lay; the record's file is untouched under original/; this file is a working picture, generated by a machine, NOT APPROVED"
+      },
+      "from": "assets-src/ui-kit/original/takes/strip_parchment_t1.png",
       "asked_by": [
         "chest"
       ],
@@ -9098,29 +9661,29 @@
     "tooltip": {
       "file": "kit/tooltip.webp",
       "size": [
-        759,
-        314
+        501,
+        208
       ],
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 759,
-        "h": 314
+        "w": 501,
+        "h": 208
       },
       "kind": "frame",
       "slice": {
-        "left": 45,
-        "top": 44,
-        "right": 45,
-        "bottom": 46
+        "left": 30,
+        "top": 29,
+        "right": 30,
+        "bottom": 31
       },
       "slice_pt": 8.8,
       "floor_inset_pt": 3.2,
       "floor_fill": "#16120d",
       "inner_shadow_pt": 7.2,
       "run": [
-        669,
-        224
+        441,
+        148
       ],
       "status": "not judged",
       "band_pt": [
@@ -9130,12 +9693,44 @@
         9.2
       ],
       "band_px": [
-        45,
-        45,
-        45,
-        46
+        30,
+        30,
+        30,
+        31
       ],
       "band_from": "picture",
+      "trimmed": {
+        "from": [
+          759,
+          314
+        ],
+        "of": "assets-src/ui-kit/original/tooltip.plate.webp",
+        "scale": 0.6564885496183206,
+        "widest": {
+          "window": "1290 x 2796",
+          "layout": "settings/save_export_done_upright_phone",
+          "how": "composed"
+        },
+        "before": {
+          "slice": {
+            "left": 45,
+            "top": 44,
+            "right": 45,
+            "bottom": 46
+          },
+          "band_px": [
+            45,
+            45,
+            45,
+            46
+          ],
+          "run": [
+            669,
+            224
+          ]
+        },
+        "says": "made of 759 x 314 px at 501 x 208: made smaller once to the largest size any window the game is shown or recorded in draws it at, each slice by itself so that no cut moves; the original is untouched; this file is a working picture, not byte for byte its original"
+      },
       "from": "assets-src/ui-kit/original/tooltip.plate.webp",
       "asked_by": [
         "main_menu",
@@ -9187,6 +9782,7 @@
       ],
       "fixed": true,
       "status": "not judged",
+      "well_mask": "kit/well.art.well.png",
       "from": "assets-src/ui-kit/original/redraw/well.art.normal.png",
       "asked_by": [
         "level_up",
@@ -9214,6 +9810,7 @@
         13
       ],
       "status": "not judged",
+      "well_mask": "kit/well.art.chosen.well.webp",
       "from": "assets-src/ui-kit/original/redraw/well.art.chosen.png",
       "asked_by": [
         "chest",
@@ -9407,6 +10004,7 @@
         13
       ],
       "status": "not judged",
+      "well_mask": "kit/well.art.locked.well.webp",
       "from": "assets-src/ui-kit/original/redraw/well.art.locked.png",
       "asked_by": [
         "abandon_confirm",

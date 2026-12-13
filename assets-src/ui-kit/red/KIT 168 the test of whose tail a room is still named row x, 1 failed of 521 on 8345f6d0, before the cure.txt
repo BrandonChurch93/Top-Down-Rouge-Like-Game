@@ -1,0 +1,25 @@
+KIT 168, a red of the kit builder's own cure 8345f6d0a3ed5e1720f3b045ae7862913d29baf1, found by the whole run of the kit's list (73 files), alone, begun 6:40:32 PM MT and ended 6:57:48 PM MT, Dec 11, 2026. The run was stopped by the kit builder's hand at 7:01 PM MT after this list, before the focus list had ended: no figure of it is kept but this one.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.lay_share.test.ts > rows (u), (v), (x): a tail's room is the deepest tail of the cell's own window, on made stills (KIT 158) > the rows of the table that give a tail's room say in their rule whose tail it is
+AssertionError: x: expected '2 rows of the lit flat face clear ove…' to contain 'the deepest tail of the cell\'s own w…'
+
+Expected: "the deepest tail of the cell's own window"
+Received: "2 rows of the lit flat face clear over the capital and as many under a tail's room; a word with no tail by its middle, the capitals' middle within 2 px of the face's (the rows clear over and under no more than 4 apart); in the three moments and the four windows"
+
+ ❯ tests/world/kit/ui_kit.lay_share.test.ts:149:49
+    147|     const rows = (measure.ROWS as { row: string; rule: string }[]).fil…
+    148|     expect(rows.map((r) => r.row)).toEqual(['u', 'v', 'x']);
+    149|     for (const r of rows) expect(r.rule, r.row).toContain('the deepest…
+       |                                                 ^
+    150|   });
+    151| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 72 passed (73)
+      Tests  1 failed | 504 passed | 16 expected fail (521)
+   Start at  01:40:34
+   Duration  1034.07s (tests 88%, import 12%)

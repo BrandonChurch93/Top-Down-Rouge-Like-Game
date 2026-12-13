@@ -2,6 +2,898 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 12, 2026, 8:40:26 PM MT: a cut carries no half of the sound pairing: nine boss cues say again the beats of their cards until the simulation's side comes (the lead's lb234 (2) and lb235). THE DATA SET MOVES: `src/data/MANIFEST.json` made anew, dataSetHash d80155b58700ba2f52243ff717e38b78db807565d62f1bc4519e5ffa92f58628 (it was 89d544b7d19f1337a78ac5f193c2767dda687645ca566cfac09362dffca99517 on the base).
+
+**Why.** STATED (the lead, lb234 (2), 8:13 PM MT): "THE RULE OF THE NINTH: it carries NO HALF of the sound pairing. For every cue whose bossBeat sender the cut does not hold, the cut says it as main says it today. ... A line whose sender IS under the cut stays as the cut has it." And lb235 (8:19 PM): "your ONE head puts back mains line for the cues without a sender under the cut and for no other ... Your own list rules, cue by cue, each with the place under src/sim you searched; a cue you find sent under the cut stays." My head `agent/pipeline_builder-o3364-wyrm-chain` (80fbfaf6cd17305d81baa4471497348285f88417) went out of the ninth round (lb232); 22 of its 41 commits lie under the cut already, ending at 38b6dba3649200a77877b2d4fe0b33dc0599d59a, and with them the data's half of the pairing for 14 cues.
+
+**MY LIST, cue by cue** (MEASURED: a word search of every file under `src/sim` of the base 3e055b4dfe96f5d32483c874dcfe04b98ac8fdd1, 216 files, and of `src` outside `src/data`).
+- NO sender under the cut, main's line back: B019, B069, B281, B283, B288, B344, B345, B346, B441 (nine cues): named in no file of `src/sim` and in no file of `src` outside `src/data`. STATED: the senders of B019, B281, B288, B344, B345, B441 are the bosses' builder's (his tip 53774c45f898765f789d42a80c4e701d902674bf), of B283 the sound owner's 179d70867ea52dff3356343de2d9913f0ad589fb; of B069 and B346 no owner is named in my mail (UNKNOWN to me); all come with row 3 of the renewal.
+- A sender under the cut, the line STAYS as the cut has it: B292 and B293 (`src/sim/boss/marksman-la7.ts`), B315 (`src/sim/boss/skylord.ts`), B323 (`src/sim/boss/warlord-la7.ts`), B430 (`src/sim/boss/runner-la7.ts`); the boss roles' builder's f9abfc1c084dc6ed32c85eec49ca36f01a8d1c75.
+- NOT a line of the trigger `bossBeat`, NOT turned: the ten lines `ringLocked` of B001 that row O3297 took out (the cards the plan's map marks "[its own]") stay out, as the cut has them.
+
+**What moved.** On `agent/pipeline_builder-lb234-no-half`, over the base. The red first, its own commit: 10342c7f9d1ddc3344382cbdd549655c177cbc82, `tests/data/sound-triggers.test.ts` (41 lines in, 9 out): the rows of the nine out of five tables, and one new table of nine rows that asks of each the beats of its card as main 02dfdff035c829feb1a1b9021385ca3a125d15e6 says them, no line of `bossBeat`, no hand row. The cure:
+- `pipeline/sound-triggers.where.tsv`: 16 hand rows out (B019 1, B069 1, B281 2, B283 2, B288 1, B344 1, B345 2, B346 1, B441 5); the ten hand rows of the five and the 38 of B001 stay.
+- `tests/sound/gen/pairing-gen.ts` (the sound owner's; his yes of 8:13 PM MT for these rows and no other line, turned for the five at 8:19 PM): 22 lines out, the rows of B344, B069, B346, B345, B441, B281, B288, B019 in `BY_HAND` with their comments; the row of the five and the lines of O3297 stay. B283 holds no row there, on the cut as on main.
+- MADE by the maker (`node pipeline/data.mjs`, never by hand): `src/data/sound-triggers.json`, `src/data/provenance/sound-triggers.json`, `src/data/MANIFEST.json`. MEASURED by a read of the made file against the blobs of main (069f4091) and of the base (65dc27b7): the nine equal main, 9 of 9; the five equal the base, 5 of 5; 13 lines of `bossBeat` out and 11 lines of `attackBeat` in (the beats of B281 Breaker Charge, B283 and B345 stood already); against main the made file differs at B001 and the five alone; the counts read 2,187 lines (main 2,192, the base 2,189); by trigger `bossBeat` 142 (main 138, the base 151: the nine cues fewer) and `attackBeat` 616 (main 616, the base 610: six cues more); loose 126 as before.
+- NOT turned: `pipeline/README.md` (its lines on the nine name the pairing by a moment of the cue, true again when row 3 lays these lines back; it is read by no test); `tests/data/cue-entry-keys.test.ts` (it reads the view of the cues' numbers, not the trigger lines); no file of `src/sound`, no write switch of the sound owner set.
+
+**MEASURED** (Dec 12 MT; ONE vitest a ride by `node_modules/.bin/vitest`, `--fsModuleCache=false`, no write switch). The red on the base: `tests/data/sound-triggers.test.ts` alone, exit 1, 9 failed and 16 passed of 25 (8:31:04 to 8:31:08 PM); the type check exit 0 (8:30:25 to 8:30:55 PM). The maker: `node pipeline/data.mjs` exit 0 (8:35:56 to 8:36:05 PM), three paths moved and no fourth; `node pipeline/data.mjs --check` exit 0, "src/data/ equals a fresh build, 99 files" (8:36:25 to 8:36:32 PM); `node --test pipeline/tests/` exit 0, 506 of 506 (8:36:32 to 8:37:24 PM; my uncommitted `pipeline/tests/soundtriggers.test.mjs` lay in the tree and rode with it). THE JUDGES, each alone, with the cure: `tests/sound/owed.test.ts` 133 passed of 133, with NO line put on the owed list (no file of the list is touched; 8:37:34 to 8:38:34 PM); `tests/sound/pairing.test.ts` 9 of 9 (8:38:34 to 8:38:39 PM); `tests/data/sound-triggers.test.ts` 25 of 25 (8:38:39 to 8:38:42 PM); `tests/data/cue-entry-keys.test.ts` 4 of 4 (8:38:42 to 8:38:45 PM). The type check with the cure: exit 0 (8:39:40 to 8:40:08 PM). A word search of `tests`, `pipeline`, `tools` and `bots` for the nine: 18 files; the test files among them are the two of `tests/data` above, `tests/sound/gen/pairing-gen.ts`, and ONE more, `tests/lands/la1/maul-whirl-second-tell.test.ts` (the landing builder's commit 99b11bf0): ridden alone with the cure it is RED, 3 failed and 11 passed of 14 (its part (C), l.248, at LA1.5, LA1.8 and LA1.10: with main's line the whirl is heard in the first lane's tell; 8:39:13 to 8:39:29 PM). It is not in this head: it goes out by the landing builder's revert of 99b11bf0, the step after this head in his order, and comes back with row 3. The other 13 are stored rides and lists (`tests/lands/*/rides/*.md`, `bots/out/levels.md`), `pipeline/README.md` and `pipeline/cue-numbers.where.tsv`: none is turned.
+
+**For row 3 of the renewal** (the lead's pb112, the contract builder joins it): git's join keeps this removal wherever 80fbfaf6 did not turn the same lines again, so row 3 lays the lines back: the three source paths to their text at 80fbfaf6, the maker by me, and the proof that `src/data/sound-triggers.json` is the blob 550e30627dac0ab9033c480809b6b4ce0b665dc1.
+
+**Owed from the push of O3185** (`agent/pipeline_builder-o3185-credits-focus`, f9e08c25188ecaf421812c4a02998c83d19c65e8, pushed 8:25:00 PM MT; floor reader 2's word of 8:16:42 PM): among the 100 files ridden alone there (2,325 passed), `tests/app/locked-seal-focus.test.ts` reads "16 passed | 4 expected fail (20)": the 4 expected fails are all in that file.
+
+**NOT DONE, NOT MEASURED.** The whole `npm test`; any page check, any picture, any stored ride; `tests/lands/la1/maul-whirl-second-tell.test.ts` on the base itself, before the cure (UNKNOWN); any test file beyond the five named; The join of this head with the landing builder's tip.
+
+## Dec 12, 2026, 12:31:13 PM MT: the key cap on a tool of the hand reads the key the player set (O3081, the keeper's pick 1338, the second row of the cure lot lent by the app's builder). No file of the data moves; `src/data/MANIFEST.json` does not move.
+
+**Why.** STATED (the keeper's pick 1338 of 10:30 AM MT, Dec 12): "O3063 FIRST, then O3081, one head a row over e6621f0f, the failing test first, inside the lent files alone." The rule: `game-plan/GAME-PLAN-settings.md` l.303 (the actions of the keyboard a player may set anew, Reroll, Banish, Hold and Skip among them, each with two slots) and l.308: "Every on-screen prompt, tooltip and teaching caption updates immediately to show the bound key." Floor reader 5's find on a built page (STATED by the keeper): the cap on the hand's Reroll still read R after the key was set to K. Read on e6621f0fdf6f2c4562263d43346b18fddb1ead77: the hand's file of the computer (`src/ui/layouts/level_up/hand_standard_computer.json`) bears a square cap with a written letter on each of its four tools, and no binder was told the keys the core holds (`Core.bindings`).
+
+**What moved.** On `agent/pipeline_builder-o3081-hand-cap`, over e6621f0fdf6f2c4562263d43346b18fddb1ead77 (read 11:54:20 AM MT, Dec 12): the red first, 9c51a98792f44f06751504001f4c8a292c926ab4, `tests/app/hand-cap-bound-key.test.ts` alone (floor reader 3's file to the byte from ac0f75b008f9cfbfa09b6dbebb0294eaa1f38e69, blob aced53a52c30adfcd0ee5eda8d5b1bd3c4cbf9bb). The cure, on the road the Banish prompt's caps already take (`RunFacts.promptCaps`), the owner's YES of 11:52 AM MT to the shape: `src/ui/run-moments.ts` (11 lines: the fact `RunFacts.toolKeys`, the keyboard's keys by row as the player set them, absent where none was set); `src/app/core.ts` (3 lines at the head of `ui()`: the fact said from `bindings.keyboard` at the asking); `src/ui/binders/level_up.ts` (34 lines: `bindToolKeys` after `bindCaps`, and its one call in the hand's binder after `bindBuildStrip`). `src/ui/bind.ts`, `src/ui/bound.ts`, `src/app/game.ts` and `tests/app/helpers.ts` are not touched: the fade and the screen at rest are laid from the core's facts and carry it by themselves. A FIND in the carried file, cured inside the function and the file not turned (the owner's word of 12:18 PM MT): Skip's button bears its key of words on a piece of its own (`tool skip word`), the three others on the button; the row is read from either. New, in the owner's folder on his yes of 12:18 PM MT: `tests/app/hand-cap-key-roads.test.ts`.
+
+**PICKS, working, the owner's YES of 11:52 AM MT, named to the lead as picks at 12:32:10 PM MT by count and path** (both marked PICK above `bindToolKeys` in `src/ui/binders/level_up.ts`, each with its undo): (a) a row has two slots and a button one cap: the cap reads the first slot that holds a key; undo: take another of `slots` for `shown`. (b) A row neither of whose slots holds a key (no road of the game makes one today): the cap is hidden and the button gives up the room its file kept for it, as `bindCaps` does; undo: drop the `else`.
+
+**THE JOIN, PROVED IN SCRATCH** (the owner's term): each of the three files with the cure, e6621f0f's and the owner's of `agent/screens-o3226` = 72f47541b4487dad33775dfd2770bbd4a2e2166b (blobs 1242a7c7b7dfe14354946f32015955cdd808d660, 11b3bc445c4aec49a6c50aff7cb0d1ad04967347, 533a9cd216bd0ad91c5a6c2c15e5fd33f1c159f0; fetched on the prober's line at 12:01:52 PM and 12:04:06 PM MT, laid nowhere): `git merge-file -p` exit 0, no knot, and the joined text equal by cmp to the cure laid straight on the owner's file. `src/app/core.ts` is one of the 21 knots of the second screens helper's join with 02dfdff035c829feb1a1b9021385ca3a125d15e6 (STATED by the prober, 11:23 AM MT): NOT MEASURED against that join.
+
+**MEASURED** (each over 9c51a987 plus the cure unless it says otherwise, ONE vitest, `--fsModuleCache=false`): `tests/app/hand-cap-bound-key.test.ts` alone: on 9c51a987 4 of 5 red, each at l.116 (11:54:34 AM MT); with the cure 5 of 5 green (12:09:28 PM MT). `tests/app/hand-cap-key-roads.test.ts` alone: 5 of 5 green with the cure (12:15:17 PM MT); without it 3 of 5 red at l.133, l.154 and l.174 (12:19:17 PM MT). `tsc --noEmit`: 0 (12:09 PM MT with the cure; once more with the new test file, 12:30:26 PM MT). The 81 test files that name the hand, its binders, the keys or the facts of the run (36 of tests/app, 39 of tests/ui, 3 of tests/lands, and one each of tests/world, tests/scenes and tests/tools; RUN B, 12:21:39 PM to 12:28:58 PM MT, 436.26 s, the lowest free 2,723 MB): 80 files green and 1 red; 1,211 tests: 1,156 passed, 53 red, 1 expected fail (the one `it.fails` of `tests/lands/look/level-up-card-pieces.test.ts`), 1 skipped (`tests/ui/binders/g2-hand-names-made.test.ts`, by its own condition, not read further). THE ONE RED FILE, NOT RUN FOR THE TREE: `tests/world/bodies/big/keys.test.ts`, 53 of 158 (26 at l.100, 26 at l.114, 1 at l.180), the same once more alone (12:29:41 PM MT). Each of the 53 is a picture this seat does not hold (ENOENT on `assets-src/body-*/original/*.png`, `existsSync` false on `keys/*.png`, `src/world/bodies/big/keys.mjs` l.44): the tree of 9c51a987 holds 34 entries in `assets-src/body-la1-giant-boar-raider/keys/`, this seat's sparse rules lay 1. The file names none of the three files of the cure and stood in the list by the word "keys" in its name. NOT MEASURED: that file without the cure, and on a seat that holds the pictures.
+
+**A MEASURE, AND THE LEAD'S WORD ON IT** (the keeper's row O3377 of 12:19 PM MT): the square cap's room is 35.5 wide and its word stands at size 26. A letter fits (W, the widest, 25.8). The two keys of more marks than one that a slot is ever handed (`src/app/inputs/keyboard.ts` `keyIntent`: Esc, Enter, Space and Tab never are) do not: PageUp measures 92.6 (over by 57.1), PageDown 129.5 (over by 94.0), by `tests/ui/fit/measure.ts` `judge` on the wide window at the first Text size (12:14:55 PM MT). The cure writes the word; a wider cap is the composed files' work. STATED (the lead, pb95, 12:41 PM MT, Dec 12): O3081 closes on the four caps reading the key; the two word keys stay a row of their own under the owner of the files of the hand; no cap that overflows is shown as finished; nothing is built for it here.
+
+**NOT DONE, NOT MEASURED.** The two larger Text sizes and the three other shapes (their hands bear no key cap). A key set while a hand stands open (Remap keys is not reached from an open hand on the roads I walked). The caps of any other screen. The built page in a browser: not opened. The whole of tests/: not run; the 81 files alone. Four files of `tests/world/kit` that name a binder in a comment were left out of the list and not run (the prober's line of 12:19:06 PM MT: one that starts the stills tool or a browser rides alone and not in the list). Nothing was run on 02dfdff035c829feb1a1b9021385ca3a125d15e6. ONE KNOT OF MY OWN, MEASURED in scratch (`git merge-file`, 12:31 PM MT): this record against my head of O3063, 7a03a0656b061c160a21497b365d6514b4313323, both rows a section at the same place over e6621f0f; the cure is both sections kept, this one above.
+
+## O3341 cured: the true peak read with its sign; the reader learns a written minus (Dec 12, 2026, 8:11 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3341-peak`, over 6c430d4d (the record of the ruling; the failing test 0e2770bb under it). By the lead's pb88, road (A).
+
+THE ONE FILE OF `pipeline/lib`: `pipeline/lib/views.mjs`, opened after the record stood at origin (pushed 7:52 AM MT on the prober's GO). Its path I had from `pipeline/README.md`; no other file of that folder was opened and the folder was not searched. 4 lines added, 1 taken: three lines of comment and one line of the reader. Its take-back: `git restore --source=HEAD --worktree -- pipeline/lib/views.mjs` on the commit before this one (blob 4f061415).
+
+WHAT THE READER LEARNED, AND NOTHING ELSE. Where a row of `pipeline/views.where.tsv` writes a minus before `<n>`, at the start of its words or after a space, the minus is the number's and the value is read with its sign. `<n>` alone takes none; a hyphen after a letter, a figure or another place is the plan's own word, as before. The sign known is the plain hyphen the plan writes.
+
+THE ROW: `sound_true_peak_max_dB`, `SOUND.md`, "with the true peak not above -<n> dB", at l.157 of the where file, beside the other row of the loudness. The value: -1, unit empty (held by the name's end, as the three other names of that unit), read from `game-plan/SOUND.md` l.176; `proseNumber('sound_true_peak_max_dB')`. No number is typed.
+
+WHY NOT THE WORDS ALONE (measured on the way): with the minus in the row's words and the reader as it stood, the build does not stop: it reads the figure WITHOUT its sign. That is the fault road (A) closes.
+
+THE CLAUSE "EVERY OTHER ROW STAYS THE SAME", measured. (1) `src/data/views.json` is the same as before but the one new name (215 names of the prose, 214 before; numstat 6 0). (2) `src/data/provenance/views.json`: numstat 9 3. The 3 taken are the records of `sound_music_drop_dB`, `sound_music_drop_recover_s` and `sound_music_pause_drop_dB`, each changed in one thing alone: the line of the where file its row stands at (157 to 158, 158 to 159, 159 to 160), because the new row stands above them. With the new name out and those three numbers put back, the file is the same as before (a script of mine, not kept). I had told the prober "0 taken" before the build; that was wrong and I said so with the reads. (3) No other row of the where file writes a minus before a place: held by the new test. (4) The reader without the peak's row gives the made data less that one name: held by the new test.
+
+TESTS. `pipeline/tests/views.test.mjs`: one new test ("a written minus"), red first with the reader as it stood (36 of 37, at l.874), then 37 of 37; it holds the peak's value against the plan's own line, that `<n>` alone finds a number below nought nowhere, that a hyphen between two figures is no minus, that a minus the plan does not write is not found, and (3) and (4) above. Two older tests of that file and one of `tests/data/views4.test.ts` read the figures of every value's words again by a pattern that knew no minus: each now counts a figure written below nought too (my files; said to the prober before `views4.test.ts` was turned). `tests/data/sound-true-peak.test.ts` (the red of 0e2770bb): 3 of 3, not turned.
+
+MEASURED, with all laid but this section: `--check` exit 0; node --test pipeline/tests/ 502 of 502, counted with my uncommitted `pipeline/tests/soundtriggers.test.mjs` in the worktree, which is in no commit; tsc --noEmit exit 0 (run again after the word in `views4.test.ts`); vitest tests/data and tests/sound whole (8:00 to 8:09 AM MT): 178 files, 1,398 tests, 2 failed in 2 files: `tests/data/views4.test.ts` l.171 (cured after it: that file and `sound-true-peak.test.ts` ridden alone, 35 of 35) and `tests/sound/plan-budget.test.ts` 1 of 7 at l.104. The whole list was NOT ridden again after the word in `views4.test.ts`.
+
+STILL RED ON THIS HEAD, NOT MINE TO TURN: `tests/sound/plan-budget.test.ts` l.104, on `sound_music_drop_dB`. It is the core math's builder's file. A RED THAT GROWS UNDER THE SAME LINE: by my reading of `src/sound/budget.ts` and the data (not ridden on the parent), 6 names of the sound are neither read by the budget nor named as waiting on 6c430d4d, 7 on this head (the new one is the peak); the expect stops at the first, the same name on both. His `agent/core_math_builder-q7-budget-day` (16018388) holds the mend and reads the peak by this name. This head rides in no round and no join by itself until his rows stand over it.
+
+MOVES `src/data/MANIFEST.json`. It stands beside `agent/pipeline_builder-sound-gate-fade` (18dc5821), both over 8ffe3f6b; whoever joins the two makes the MANIFEST and the records of the where file's lines anew by the build.
+
+NOT RUN: tests/lands, tests/sim, tests/app, tests/ui, tests/world, tests/scenes; the kit's checks.
+
+## O3341, the cure's road ruled; this record before the one file is opened (Dec 12, 2026, 7:49 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3341-peak`, over 0e2770bb (the failing test of O3341, the section below). This commit: this file alone.
+
+WHY THE CURE WAITED. At the red I did not know whether the reader of the plan's words takes a number written with a minus. Measured after it (4:20 AM MT, not committed): with a row for the peak in `pipeline/views.where.tsv` the build stops, the row's words "stand 0 times" in the plan; the reader takes no minus. I sent the lead two roads: (A) the reader learns a written minus, one file of `pipeline/lib`; (B) no file of `pipeline/lib`, the row reads the number without its sign under another name. My pick was (A).
+
+THE LEAD'S RULING (pb88, 7:38 AM MT): road (A). One file of `pipeline/lib`, by the road of his pb76 (3): the failing test first (0e2770bb, it stands), this record pushed before the file is opened; the reader learns a written minus and nothing else, with a clause that every other row stays the same; the name is `sound_true_peak_max_dB`.
+
+WHAT IS RED ON THIS LINE UNTIL THE CURE: `tests/data/sound-true-peak.test.ts`, 2 of 3, at l.47 and l.63 (measured at the red; not run again for this commit). It is pushed red, under its own name, so that the record stands at origin before the file is opened; it rides in no round and no join as it is.
+
+WHERE IT STANDS. 0e2770bb and `agent/pipeline_builder-sound-gate-fade` (18dc5821, O3354) both stand over 8ffe3f6b, side by side: neither holds the other. Both add rows to `pipeline/views.where.tsv` and move `src/data/MANIFEST.json` and this file; whoever joins the two makes the MANIFEST anew.
+
+A MEND: the header of the section below said 4:18 AM MT; the clock I read for it was 4:17:10 AM MT. It says 4:17 now.
+
+NOT RUN for this commit: anything. It turns no file that a check reads.
+
+## RED O3341: the true peak of the mix as a value of the prose (Dec 12, 2026, 4:17 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3341-peak`, over 8ffe3f6b (the tip of `agent/pipeline_builder-o3335-drum`; the keeper's row of 4:00 AM MT, behind O3335). This commit is the test only; the data is as on 8ffe3f6b.
+
+THE ASK. The core math's builder (3:56 AM MT) builds the limiter on the master and wants the peak it holds by name, no number typed in src. The plan writes it once, `game-plan/SOUND.md` l.176, a PROPOSAL line of the part on loudness: "with the true peak not above ... dB", a number written below nought. THE NAME: `sound_true_peak_max_dB`. I first gave him the end `_db` with a small b (3:58 AM MT): MY FAULT, corrected at 4:17 AM MT before any commit; the three names of that unit in the data end `_dB` as the plan writes it, and he reads the unit from the name's end. He builds on `_dB` (his word of 4:16 AM MT).
+
+RED, MEASURED (`tests/data/sound-true-peak.test.ts` alone, on this tree): 2 failed of 3, at l.47 (no row of `pipeline/views.where.tsv` names it) and l.63 (the prose holds no value of that name). The third (the plan writes the peak once, in a list line under the heading of the loudness, with a minus) is green. Nothing else was run for this commit.
+
+UNKNOWN at this commit: whether the reader of the plan's words takes a number written with a minus; no row of the where file reads one today. The test holds the value to the plan's number WITH its sign.
+
+## O3354 BUILT: two times of the sound under what covers the whole screen, read from the plan's words (Dec 12, 2026, 6:35 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-sound-gate-fade`, over 8ffe3f6b (O3335): the RED b760fe1b, then this cure. NOT pushed at this writing: the reads go to the prober first. No file of `pipeline/lib` opened.
+
+THE ROWS: two rows at the end of `pipeline/views.where.tsv` (l.160, l.161), both of `game-plan/SOUND.md` l.218: `sound_ad_rise_gate_wait_max_s` ("waits for the gate, <n> s at most"; unit s) and `sound_purchase_sheet_fade_s` ("they fade out in about <n> seconds and come back the same way"; the plan writes the word out, so the data holds no unit and the name's end says it, as `sound_music_drop_recover_s`). `pipeline/README.md`: one paragraph. No number is typed anywhere. WORKING names (pb66): the core math's builder reads them; a new name later is one row here and one in his budget.
+
+A TEST OF MINE MENDED in this commit: `tests/data/sound-voice-budget.test.ts` took every row of the sound file whose line of the plan does not open on a dash as "no line of a list", and so took the two new rows of the numbered point (and failed at its l.75 on the second, a time without a unit that is no whole number). A line of a list opens on a dash or on a number and a point (its `LIST_LINE`); the names it holds are the 10 it held before (counted both ways). The two new names are held by `tests/data/sound-cover-times.test.ts`.
+
+MEASURED on the worktree (the cure uncommitted, each alone): `node pipeline/data.mjs` exit 0, data set sha256 begins ef02dfe3; `--check` 0; node 501 of 501 (pipeline/tests/, with my own uncommitted `pipeline/tests/soundtriggers.test.mjs` in the worktree, not in this commit); tsc 0. tests/data and tests/sound, the whole list BEFORE the mend of the one test: 178 files, 1,398 tests, 2 failed (the one mended, and `tests/sound/plan-budget.test.ts` 1 of 7 at l.104). AFTER the mend: tsc 0 again; four files alone (`tests/data/sound-voice-budget.test.ts` 3 of 3, `tests/data/sound-cover-times.test.ts` 3 of 3, `tests/data/sound-typed-numbers.test.ts` 5 of 5, `tests/sound/plan-budget.test.ts` 1 failed of 7); the whole list NOT run again after the mend.
+
+A RED THAT CHANGED, said to the prober before the push: `tests/sound/plan-budget.test.ts` l.104 stays 1 failed of 7 (on 8ffe3f6b too), but the first name it stops on is now `sound_ad_rise_gate_wait_max_s` (it was `sound_music_drop_dB`): the test wants every `sound_` value read by the budget or named as waiting, and the two new names are neither until the core math's builder lays his rows (his word of 6:15 AM MT: after this sha stands at origin). His l.95 wants a unit of time under a field whose name ends on S: `sound_purchase_sheet_fade_s` has none (said to him).
+
+NOT RUN: tests/lands, tests/sim, tests/app, tests/ui, tests/world; the kit's checks. This head is over O3335 beside the stack of O3296, O3318, O3332: all move `src/data/views.json` and the MANIFEST; at a join the data is made anew (`node pipeline/data.mjs`), never merged by hand.
+
+UNDO: `git revert` of this commit takes the two rows, the paragraph, the mend and the made data out together; then `node pipeline/data.mjs --check` reads 0.
+
+## RED O3354: two times of the sound under what covers the whole screen (Dec 12, 2026, 6:20 AM MT, clock read)
+
+The keeper's row O3354 (6:15 AM MT), asked by the core math's builder (his mails of 5:02 and 5:21 AM MT): two numbers of `game-plan/SOUND.md`, the point that begins "Under a full-screen ad the game makes no sound" (l.218), as values of the plan's prose under names of their own: `sound_ad_rise_gate_wait_max_s` ("waits for the gate, <n> s at most") and `sound_purchase_sheet_fade_s` ("they fade out in about <n> seconds and come back the same way"). WORKING names, said to him at 6:13 AM MT; his field `gateWaitS` of `src/sound/budget.ts` waits for the first.
+
+Branch `agent/pipeline_builder-sound-gate-fade`, over 8ffe3f6b (O3335). This commit: the failing test alone, `tests/data/sound-cover-times.test.ts`, and this section.
+
+MEASURED on the worktree, each alone: tsc 0; the test file alone: 3 tests, 2 failed, at l.51 (no row of `pipeline/views.where.tsv` names the first) and l.69 (no value of the prose has the name); 1 passes (each pattern stands once in the plan's file, on the one line). NOT RUN: anything else.
+
+UNDO: `git revert` of this commit; nothing else reads the test.
+
+## O3335 BUILT: the warning drum's two times, read from the plan's words (Dec 12, 2026, 4:13 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3335-drum`, over 9bccd7a2: the RED 90042c1e, then this cure. NOT pushed at this writing: the reads go to the prober first. No file of `pipeline/lib` opened.
+
+THE ROW: one row of `pipeline/views.where.tsv` (its l.4, beside the row of the time the field clears), two names: `boss_warning_drum_first_at_s`, `boss_warning_drum_second_at_s`, of `game-plan/ENEMIES-bosses.md`, "then two drum beats at <n> s and <n> s" (l.59; the words stand once in that file, counted): 1 and 2, unit s. `pipeline/README.md`: one paragraph. No number is typed anywhere.
+
+MEASURED on the worktree (the cure uncommitted, each alone): `node pipeline/data.mjs` exit 0, data set sha256 begins 7e3353b0; `--check` 0; node 501 of 501 (pipeline/tests/, with my own uncommitted `pipeline/tests/soundtriggers.test.mjs` in the worktree, not in this commit); tsc 0; tests/data and tests/sound: 177 files, 1,395 tests, 1 failed: `tests/sound/plan-budget.test.ts` 1 of 7 at l.104, the SAME red as on 9bccd7a2 (176 files, 1,392 tests, 1 failed; it fails on `sound_music_drop_dB`, the first of Q7's six, the core math's builder's to cure). `tests/data/warning-drum-times.test.ts` 3 of 3.
+
+NOT RUN: tests/lands, tests/sim, tests/app, tests/ui, tests/world; the kit's checks. This head is over main beside the stack of O3296, O3318, O3332: all move `src/data/views.json` and the MANIFEST; made anew at the landing, never chosen by hand.
+
+UNDO: take the one row out of `pipeline/views.where.tsv`, run `node pipeline/data.mjs`; or revert this commit and its red.
+
+
+## RED O3335: the warning drum's two times as values of the prose (Dec 12, 2026, 4:02 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3335-drum`, over 9bccd7a2 (the tip of `agent/pipeline_builder-q7-sound-values`, 4 over main e6621f0f; the keeper's row of 3:35 AM MT, behind O3332). This commit is the test only; the data is as on 9bccd7a2.
+
+THE ASK. The core math's builder (3:31 AM MT) sends the warning drum and wants its two times by name, no number typed in src. The plan writes them in `game-plan/ENEMIES-bosses.md` l.59 ("then two drum beats at ... s and ... s") and again in the sound list's row of the drum (`game-plan/sound/cues.tsv` l.1341, S017). The names told to him at 3:34 AM MT as a working pick: `boss_warning_drum_first_at_s`, `boss_warning_drum_second_at_s`.
+
+RED, MEASURED (`tests/data/warning-drum-times.test.ts` alone, on this tree): 2 failed of 3, at l.44 (no row of `pipeline/views.where.tsv` names the two) and l.69 (the prose holds no value of the first name). The third (the plan writes the two times once, the first before the second) is green. Nothing else was run for this commit.
+
+
+## Q7 BUILT: six numbers of the sound's mix, read from the plan's words (Dec 12, 2026, 1:38 AM MT, clock read)
+
+Branch `agent/pipeline_builder-q7-sound-values` (the name said to the lead by the prober at 1:27 AM; NOT pushed at this writing: the reads go to the prober first), over 9a5fda18 (O3303): the RED 1c5e4c9e, then this cure. Asked by the core math's builder (his Q7, 1:01 AM; the lead's pb83 (5): "no number is typed in src"). No file of pipeline/lib opened.
+
+THE ROWS: five rows at the end of `pipeline/views.where.tsv`, all of game-plan/SOUND.md, six names:
+- `sound_varied_rate_min`, `sound_varied_rate_max`: "play at a random rate between <n> and <n>" (l.136): 0.94, 1.06.
+- `sound_varied_loudness_dB`: "and within about <n> dB of loudness" (l.136): 2.
+- `sound_music_drop_dB`: "the music drops <n> dB under a warning and the level-up hand" (l.187): 6.
+- `sound_music_drop_recover_s`: "with <w> second to recover" (l.187): 1.
+- `sound_music_pause_drop_dB`: "The drop is <n> dB, the value under the level-up hand" (l.188): 6, `agrees_with` sound_music_drop_dB: the pipeline stops when the two differ.
+Each pattern stands once in the plan's file (counted). The names are mine, taken by the asker (1:09 AM, and again at 1:29 AM with the opening `sound_`).
+
+THE UNIT: the reader of the plan's words knows no dB, so `unit` is empty for all six in the data; the unit stands in the name. Teaching it a unit would be a file of pipeline/lib: not asked, not done. The asker reads the unit from the name's end (his pick).
+
+NOT IN THE DATA, the plan gives no number: "and further under the chest" (l.187); the dulling on Pause (l.188). NOT IN THE DATA, the list has no column: WHICH cues are the "hits, shots and footfalls" of l.136 (MEASURED on game-plan/sound/cues.tsv, 1,356 cues: takes 1 on 932, over 1 on 424, of which 404 one-shots; `takes` and `loop` are in the data for every cue today). The asker takes the column's reading as his own pick inside src/sound, named to the lead.
+
+TESTS: `tests/data/sound-typed-numbers.test.ts` (new; 5 failed of 5 at the red, 5 of 5 now; at the cure its three lines on the unit were changed to hold the plan's words, since the data holds no dB). `tests/data/sound-voice-budget.test.ts` MENDED: it took every row of the where file that reads the sound file for a rule of the part on how many sounds play at once (2 failed of 3 with the new rows); it now takes the rows whose line stands under that part's heading and the rows whose line is no list line. 3 of 3.
+
+MEASURED on this tree (one seat, sparse, no pictures): `node pipeline/data.mjs --check` exit 0; node tests 501 of 501 on the worktree (491 committed); tsc --noEmit exit 0; vitest tests/data tests/sound: 176 files, 1,392 tests, 1 failed: `tests/sound/plan-budget.test.ts` 1 of 7 (l.99 to l.107: every value whose name begins `sound_` is read by the budget or named as waiting; the six are in neither). That file and src/sound/budget.ts are the core math's builder's; he keeps the opening and takes this red as the one he writes his cure to (his mail of 1:29 AM). Data set sha256 begins 5ab7310e.
+
+NOT RUN: the whole list; tests/lands; tests/world; the kit's checks. The stored rides are not answered here: the MANIFEST is made anew at the landing. This head and the stack of O3296 both move views.json and the MANIFEST: made anew, never chosen by hand.
+
+UNDO: take the five rows out of `pipeline/views.where.tsv`, run `node pipeline/data.mjs`; or revert this commit and its red.
+
+## O3303: three numbers of the weapons the plan writes only in its words (Dec 12, 2026, 12:36 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3303-weapon-keys`, over main e6621f0f, laid by the switch road (6 blobs proven, no fetch, no merge). The keeper's row of 11:56 PM.
+
+THE READING. None of the three stood in the made data under another name. Settings: `w_bulwark_bleed_evolved` (yes) and `w_bulwark_bleed` (five no) hold no count; `w_glaive_chill` (no, no, yes, yes, yes) and `w_glaive_chill_evolved` (yes) hold no count; the starter has `price_starter_weapon` alone. Views held `w_bulwark_wave_*` and `mutation_ranked_stage_rank`, none of the three. Each is a number of the game, not a unit: the plan writes it (BALANCE-weapons.md l.575, l.528; GAME-PLAN-systems.md l.66), a hand at the plan could write another, and the neighbours hold the same kind as a setting (`w_greatsword_bleed_stacks_per_hit`, `w_snares_bleed_stacks_per_hit`, `w_horn_chill_stacks`, `w_longbow_chill_stacks`); a rank the plan names is held the same way already (`mutation_ranked_stage_rank`).
+
+THE KEYS (three rows of `pipeline/views.where.tsv`, l.151 to l.153; read by `proseNumber(name)`):
+- `w_bulwark_bleed_stacks_per_hit_evolved` = 1, BALANCE-weapons.md l.575, "Evolved Bleed: <n> stack per wave hit."
+- `w_glaive_chill_from_rank` = 3 and `w_glaive_chill_stacks` = 1, BALANCE-weapons.md l.528, "Chill from rank <n>: <n> stack per hit." The first is the second place of what `w_glaive_chill` holds (a row may type no number); the test holds it to the first yes of the setting.
+- `starter_weapon_rank` = 1, GAME-PLAN-systems.md l.66, "with the starter weapon at rank <n>."
+The unit of each is empty (the words give "stack", which the reader of units does not take). No file of pipeline/lib was opened.
+
+WHERE THE CODE TYPES THEM (main; the weapons' builder's files, not touched): src/sim/weapons/frame.ts l.1013 (`addBleed`, stacks = 1), l.1221 (`addChill`, stacks = 1; the keeper's l.1294 is `push` on main), src/sim/weapons/index.ts l.43 (rank: 1).
+
+RED FIRST: a46ce895, `tests/data/weapon-typed-numbers.test.ts`, 4 failed of 4 on main. GREEN: 4 of 4.
+
+FILES: pipeline/views.where.tsv (3 rows), pipeline/README.md (one section), src/data/views.json, src/data/views.ts, src/data/provenance/views.json, src/data/MANIFEST.json (made anew by `node pipeline/data.mjs`; views.prose 202 to 206 names; data set sha256 begins e9b1796b), tests/data/weapon-typed-numbers.test.ts, this record. The data set moves: stored rides are refused on this head and answered at the landing, with the MANIFEST made anew by the landing builder.
+
+CHECKS on this tree: `node pipeline/data.mjs --check` exit 0; `node --test pipeline/tests/` 0 failed (491 for the committed tree; my worktree reads 501 by the uncommitted file); `tsc --noEmit` exit 0, alone; vitest `tests/data tests/sound`: 175 files, 1,387 tests, 0 failed. NOT RUN: whole list, tests/sim, tests/world, tests/ui, no build. Free 2949 MB.
+
+OWED AFTER: the weapons' builder reads the three by name. Not begun: O3296 (the lead's yes of pb83 (3)), B069 (pb83 (4)), the core math builder's Q7, O1254.
+
+## O3318, two more of the boss roles BUILT: B315 and B323 (Dec 12, 2026, 2:36 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3318-bound`, over 13505d36: the RED 5c2d1335, then this cure. NOT pushed at this writing: the reads go to the prober first. The boss roles' builder's yes of 2:26 AM (both are said by the role's entry at their keys). The same form as the three before: two hand rows each, the line the cue had first: B315 (`attackBeat enemy_la7_deaths_head_moth|Rookery Call|strike`, `bossBeat enemy_la7_deaths_head_moth|B315`), B323 (`attackBeat enemy_la7_hollow_herald|Call to Arms|tell`, `bossBeat enemy_la7_hollow_herald|B323`). Two rows of `BY_HAND` in `tests/sound/gen/pairing-gen.ts` by the core math's builder's yes (2:24 AM, given for the case of the roles' builder's yes). The made data: 2,189 lines (2,187 on 13505d36), bossBeat 151 (149), attackBeat 610 as before; data set sha256 begins 708462c8. `tests/data/sound-triggers.test.ts`: red first 2 failed of 25, now 25 of 25. ONE ID FOR EACH BODY: the stronger form is the same body (STATED by the roles' builder, not measured). B322 stays HELD for the lead's word and is laid nowhere. No file of pipeline/lib opened.
+
+MEASURED on 13505d36 (the three before), each alone, on the committed tree: data --check 0; node 491 of 491; tsc 0; tests/data and tests/sound: 175 files, 1,400 tests, 3 failed in 2 files (tests/sound/pairing.test.ts 2 of 9 on B283; tests/sound/owed.test.ts 1 of 133, 16 lines without a sender: the 12 of fd874b5b, B345 and the three).
+
+UNDO: take a cue's two rows out and run `node pipeline/data.mjs`; take its row out of `BY_HAND`.
+
+## O3318, the boss roles' half BUILT: B292, B293 and B430 paired also with a moment told by the cue; B322 HELD (Dec 12, 2026, 2:25 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3318-bound`, over 47dfa391 (the bosses' half, pushed 2:24 AM on the prober's GO, read back at origin): the RED 789bdd92, then this cure. NOT pushed at this writing: the reads go to the prober first. Asked by the boss roles' builder (2:14 AM) for his four keys of the row. No file of pipeline/lib opened.
+
+THE ROWS: six hand rows in `pipeline/sound-triggers.where.tsv`, two for each cue, the line it had first: B292 (`attackBeat enemy_la7_lantern_courtier|Follow Her Through|tell`, `bossBeat enemy_la7_lantern_courtier|B292`), B293 (`attackBeat enemy_la7_lantern_courtier|Fall Back|strike`, `bossBeat enemy_la7_lantern_courtier|B293`), B430 (`bossBeat *|coins`, `bossBeat enemy_la7_hob_horse_thief|B430`). The made data: 2,187 lines (2,184 on 47dfa391), bossBeat 149 (147), attackBeat 610 as before; data set sha256 begins 41373296.
+
+A THING TO KNOW (the core math's builder's word, and true of my rows too): a hand row takes the place of the line read from the plan's words, so the line each cue had is now written out and no longer follows those words if they turn.
+
+ANOTHER OWNER'S FILE, by his yes (the core math's builder, 2:24 AM): three rows of `BY_HAND` in `tests/sound/gen/pairing-gen.ts`; B430's star by its name `ANY`, as he turned it.
+
+TEST: `tests/data/sound-triggers.test.ts`, red first 3 failed of 23, now 23 of 23.
+
+HELD ALONE for the lead's word (sent 2:23 AM): B322, asked at its entry key 2 in the place of its line at the body's spawn. ASKED of the roles' builder, no word yet: whether B315 and B323 want a moment's line beside their beats; whether a second form of a body has an id of its own (my made file holds one id for each body).
+
+NOT TOUCHED: B340 and B612 (the lead's to rule); the Fox Plunder-Rider's coins at its own key.
+
+UNDO: take a cue's two rows out and run `node pipeline/data.mjs`; take its row out of `BY_HAND`.
+
+## O3318 BUILT: the bound B345 paired also with a moment told by the cue (Dec 12, 2026, 2:12 AM MT, clock read)
+
+MOVES MANIFEST. Branch `agent/pipeline_builder-o3318-bound` (the name said to the lead by the prober at 2:10 AM; NOT pushed at this writing: the reads go to the prober first), over fd874b5b (`agent/pipeline_builder-b069-chain`): the RED 15c11006, then this cure. Asked by the bosses' builder (2:07 AM) for his half of the keeper's row O3318 (the core math's builder's red test of Land 7, `tests/lands/la7/entry-key-sounds.test.ts`, STATED by both, not in my store, not ridden by me). No file of pipeline/lib opened.
+
+THE ROWS: two hand rows for B345 in `pipeline/sound-triggers.where.tsv`, in the form of B281 and B283: `attackBeat enemy_la7_giant_gloam_hound|Pounce Chain|strike` (the line the cue had from its words; a hand row replaces a cue's derived lines, so it is written out) and `bossBeat enemy_la7_giant_gloam_hound|B345`. The made data: 2,184 lines (was 2,183), bossBeat 147 (was 146), attackBeat 610 as before; data set sha256 begins 61af9cdf.
+
+ANOTHER OWNER'S FILE, by his yes (the core math's builder, 2:10 AM): one row for B345 in `BY_HAND` of `tests/sound/gen/pairing-gen.ts`, the strike first, then the moment, as the made file gives them. Nothing else of his folder.
+
+TEST: `tests/data/sound-triggers.test.ts`, red first 1 failed of 20, now 20 of 20. The older test of the landing (O3298) reads the bound's beat of the card apart and stands.
+
+WHAT A PLAYER HEARS: nothing new until the bosses' builder's sender stands (his `src/sim/boss/index.ts`, not yet pushed, STATED); the strike's line is unmoved.
+
+NOT TOUCHED, his offer and no row's ask: B340 and B612 (they start at the ring's locking). Turning them moves when a player hears them: a point for the lead, not picked by me.
+
+UNDO: take the two rows out and run `node pipeline/data.mjs`; take the one row out of `BY_HAND`.
+
+## O3298 BUILT: the Giant Gloam Hound's landing, at the end of a lunge (Dec 12, 2026, 1:24 AM MT, clock read)
+
+Same branch `agent/pipeline_builder-b069-chain` (NOT pushed at this writing; the reads go to the prober first), over the cure of B069 (093728a2): the RED bed521c1, then this cure. Asked by the bosses' builder (1:04 AM and 1:12 AM: both lines in ONE head), who took the road the core math's builder's stand-in took.
+
+THE RULING, as the core math's builder's red test of Land 7 writes it (tests/lands/la7/pounce-lunge-sounds.test.ts, f1cff548; read here from the store, the one blob fetched by its id): the lead, Dec 11, 2026, 11:36 PM MT, cm224 (5): "the landing sound belongs at the end of the lunge, where the body lands; the bound at the release." The ruling did not come to this seat by a mail of the lead; it is quoted from that file and from the bosses' builder's mail.
+
+THE RED (bed521c1): tests/data/sound-triggers.test.ts, a table AT_A_LUNGES_END with the row O3298: B346 ("landing or hit of G2") holds one line `bossBeat <its body>|B346` and one hand row; the bound B345 ("release or travel of G2") stays `attackBeat <its body>|Pounce Chain|strike`. 1 failed of 19 before the cure.
+
+THE CURE:
+- `pipeline/sound-triggers.where.tsv`, one hand row after B344's: `hand	B346	Giant Gloam Hound (LA7): gloamhound_land	bossBeat	enemy_la7_giant_gloam_hound|B346`. The derived line `attackBeat enemy_la7_giant_gloam_hound|Pounce Chain|strike` of B346 is gone; B345's stands.
+- `tests/sound/gen/pairing-gen.ts`: one comment and the one row of B346 in BY_HAND after B069's, on the YES of its owner (the core math's builder, 1:09 AM). tests/sound/pairing.json did NOT move.
+- the data made anew: src/data/sound-triggers.json, src/data/provenance/sound-triggers.json, src/data/MANIFEST.json. Data set sha256 begins d70ff627.
+- `pipeline/README.md`: one paragraph, THE LANDING OF A LUNGE.
+
+MEASURED on this tree (one seat, sparse, no pictures): `node pipeline/data.mjs --check` exit 0; node tests 501 of 501 on the worktree (491 on the committed tree); tsc --noEmit exit 0; vitest tests/data tests/sound: 175 files, 1,396 tests, 3 failed, known and none of this piece: tests/sound/pairing.test.ts 2 of 9 (B283 alone) and tests/sound/owed.test.ts 1 of 133, which names 12 lines without a sender on this head, B069's and B346's among them (the senders are the bosses' builder's). tests/data/sound-triggers.test.ts 19 of 19.
+
+NOT RUN: the whole list; tests/lands (not on this seat: the bosses' builder measured floor reader 5's file 6 of 6 and Land 7's 4 of 4 with these two lines and his own, on his seat); the kit's checks. The stored rides are not answered here: the MANIFEST is made anew at the landing.
+
+WHAT A PLAYER HEARS with this head alone: no snarl of the Giant Gargoyle Hound at its Chain and no landing of the Giant Gloam Hound, until the bosses' builder's senders stand; so it lands with his head or after it.
+
+NOT RULED, NOT TOUCHED: the landing sounds of the other giants of a Pounce Chain.
+
+UNDO: drop the one row of the where file and the row of BY_HAND, run `node pipeline/data.mjs`; or revert this commit and its red.
+
+## B069 BUILT: the Giant Gargoyle Hound's snarl, once a Chain (Dec 12, 2026, 1:12 AM MT, clock read)
+
+Branch `agent/pipeline_builder-b069-chain` (the name was said to the lead by the prober at 1:01 AM; NOT pushed at this writing: the reads go to the prober first, the push on his line). Over ff727233 (O3296): the RED 012611c3, then this cure.
+
+THE RULING: the lead's pb83 (4), 12:29 AM: B069 is RULED once a Chain, at the first lane's tell (game-plan/ENEMIES-bosses.md l.638; game-plan/SOUND.md l.652 and l.1024); its pairing with every lane's tell is a fault of the data. The other half is the bosses' builder's (his sender beside B344 and B441; the red of the lands is floor reader 5's clause (D) of tests/lands/la1/pounce-tell-pants.test.ts, ced8ce36, NOT on this seat and NOT RUN here).
+
+THE RED (012611c3): tests/data/sound-triggers.test.ts, B069 laid in the table ONCE_A_CHAIN with the row 'pb83 (4)'; the premise takes the giant's own words too ("warning (tell) of G2"). 1 failed of 18 before the cure.
+
+THE CURE:
+- `pipeline/sound-triggers.where.tsv`, one hand row after B019's: `hand	B069	Giant Gargoyle Hound (LA1): hound_snarl	bossBeat	enemy_la1_giant_gargoyle_hound|B069`. A hand row replaces the cue's derived line, so `attackBeat enemy_la1_giant_gargoyle_hound|Pounce Chain|tell` is gone.
+- `tests/sound/gen/pairing-gen.ts`: one comment and the one row of B069 in BY_HAND beside B344's, on the YES of its owner (the core math's builder, 1:00 AM). tests/sound/pairing.json did NOT move by it.
+- the data made anew by `node pipeline/data.mjs`: src/data/sound-triggers.json, src/data/provenance/sound-triggers.json (the where file's line numbers below the new row move by one), src/data/MANIFEST.json. Data set sha256 begins f1dbf9ed. 2,183 lines as before.
+- `pipeline/README.md`, one sentence: B069 is said as ruled.
+
+MEASURED on this tree (one seat, sparse, no pictures): `node pipeline/data.mjs --check` exit 0; node tests 501 of 501 on the worktree (491 on the committed tree: the uncommitted edit of pipeline/tests/soundtriggers.test.mjs stays out); tsc --noEmit exit 0; vitest tests/data tests/sound: 175 files, 1,395 tests, 3 failed, all three known and none of this piece: tests/sound/pairing.test.ts 2 of 9 (B283 alone, the stack's) and tests/sound/owed.test.ts 1 of 133 (no sender yet). tests/data/sound-triggers.test.ts 18 of 18.
+
+NOT RUN: the whole list; tests/lands (not on this seat); the kit's checks. The stored rides are not answered here: the data set moves, so the MANIFEST is made anew at the landing.
+
+NOT RULED, NOT TOUCHED: seven other cues still hold a line `...|Pounce Chain|tell`, said at every lane: B115, B116, B208, B272, B414, B442, B564. Named to the lead as one point, held.
+
+UNDO: drop the one row of the where file and the row of BY_HAND, run `node pipeline/data.mjs`; or revert this commit and the red.
+
+## O3296 BUILT: the entry key of six sounds, read from the map (Dec 12, 2026, 12:59 AM MT, clock read)
+
+Same branch, over the RED c91514fd (pushed on the prober's line at 12:42 AM, read back at origin, BEFORE the file of pipeline/lib was opened).
+
+THE ONE FILE OF pipeline/lib OPENED AND CHANGED: `pipeline/lib/build.mjs` (the call stands there, as the record below guessed; 38 lines added, 3 changed). No other file of pipeline/lib opened: the reader itself (`elitenumbers.mjs`) is unchanged and unread.
+
+WHAT IT DOES: the build gives every cue one more field beside the columns of its row, `entry_map`: the first cell of each line of game-plan/sound/coverage.tsv that holds " at entry key " (36 lines; `cueEntryMap`). Six rows of `pipeline/cue-numbers.where.tsv` (l.17 to l.22) read it by a pattern that names the cue's sound. After the reader, `holdCueMapReads` sets each such number's record to the map's file, `lines` and `line`, and stops the build by name when a line of the map gives the same words another key.
+
+THE SIX, as made: B292 = 1 (map l.1687), B293 = 2 (l.1687), B322 = 2 (l.1688), B345 = 1 (l.1690), B346 = 2 (l.1690), B430 = 1 (l.1647 and l.1673: the Fox Plunder-Rider's and the Hob Horse-Thief's lines, the same key). They are the core math builder's six of 11:44 PM, number for number. views.cueNumbers: 15 numbers on 14 cues before, 21 on 20 now. Data set sha256 begins 7a476ec3.
+
+A LIMIT, said: the view holds the key a sound plays on, not the card it plays for. A family's sound on two cards holds one number only while the map gives both the same; the build stops when it does not.
+
+FILES: pipeline/lib/build.mjs, pipeline/cue-numbers.where.tsv, pipeline/data.mjs (one log line), pipeline/README.md (one section), pipeline/tests/cuenumbers.test.mjs (the six against the map's own lines; the words gone; another key on a family's second line), tests/data/seam-names.test.ts (l.150 on: a read that names no column of the list is held to the map's lines), src/data/views.json, src/data/views.ts, src/data/provenance/views.json, src/data/MANIFEST.json, this record.
+
+CHECKS on this tree: `node pipeline/data.mjs --check` exit 0; `node --test pipeline/tests/` 0 failed (491 for the committed tree; 501 on my worktree); `tsc --noEmit` exit 0, 0 lines, alone; `tests/data/cue-entry-keys.test.ts` 4 of 4 (red first 2 failed of 4). Vitest `tests/data tests/sound`, ridden once: 175 files, 1,394 tests, 4 failed: the stack's three (tests/sound/pairing.test.ts 2 of 9 on B283; tests/sound/owed.test.ts 1 of 133) and one of mine, tests/data/seam-names.test.ts 1 of 4 (it held every read to a column of the list); that one mended and its file ridden again with its two neighbours: 3 files, 13 of 13. The whole list was NOT ridden again after the mend. NOT RUN: tests/lands (the core math builder's red b192bc65 is not on my seat), tests/sim, tests/world, tests/ui, no build. Free 2946 MB.
+
+THE DATA SET MOVES: stored rides are refused on this head; MANIFEST anew at the landing.
+
+## O3296 BEGUN: the entry key of six sounds, from the map of the shared entry sound (Dec 12, 2026, 12:40 AM MT, clock read)
+
+Branch `agent/pipeline_builder-o3296-entry-keys`, over e7950ae7 (my O3293 head, the top of the stack), laid by the switch road (12 blobs proven, no fetch, no merge). The core math builder's row; the lead's yes of pb83 (3).
+
+MEND of the section below: the header of O3293 reads "12:17 AM", typed ahead; the clock read 12:14 AM at its push.
+
+THE ASK: `views.cueNumbers.cues[<cue>].numbers.entryKey` for B292 (vine_arch_grow), B293 (vine_arch_step), B322 (herald_stilt_step), B345 (gloamhound_bound), B346 (gloamhound_land), B430 (family coin_spill). Their own rows of game-plan/sound/cues.tsv name no entry key; the plan writes it in the row of B001 (SOUND.md l.1940), whose lines stand one a card in game-plan/sound/coverage.tsv (l.1673, l.1687, l.1688, l.1690: "<card> with <sound> at entry key <n> (line <l>)"). coin_spill stands on two lines of the map (36 lines hold "at entry key"), both on the same key.
+
+RED FIRST: `tests/data/cue-entry-keys.test.ts`, 2 failed of 4 on e7950ae7 (the view holds none of the six; no record of where). The two that pass are the ground: the map names each of the six on one key, and the cue's own row names none.
+
+THE FILE OF pipeline/lib THIS ROW NEEDS, NOT YET OPENED: `pipeline/lib/build.mjs` (the one file `pipeline/data.mjs` calls to make the data; `pipeline/tests/cuenumbers.test.mjs` l.22 says the view is made by "the reader as the build calls it": a cue for a card, a column of its row for a field). `pipeline/cue-numbers.where.tsv` reads a pattern over a column of the cue's own row alone, so the map's words must be given to the reader where the build calls it. I open that one file after this record stands at origin (pb76 (3)). If the call does not stand in it, I stop and name the path to the lead. NOT opened: nocomment.mjs, soundtriggers.mjs, the scratch copy of the sweep. Free 2948 MB.
+
+## O3293: the Ogre's maul whirl B019 is told by a moment of its own, the data's half (Dec 12, 2026, 12:17 AM MT)
+
+Row O3293 of the keeper (the lead's bb92 (1); the bosses' builder's ask of Dec 11, 11:52 PM MT; floor reader 5's red `tests/lands/la1/maul-whirl-second-tell.test.ts`, not in my store). Branch `agent/pipeline_builder-o3293-whirl`, over O3297's head 64192e43 (the stack: O3277, O3278, O3281, O3297, this).
+
+- THE PLAN: `game-plan/sound/cues.tsv` l.331, "Dread form, the second tell of B4 Twin Charge (1.1 s, between the two runs)": one lane of a card, as B288 (O3278).
+- BEFORE: `attackBeat enemy_la1_siege_breaker_ogre|Twin Charge|tell`, asked at both lanes' tells. AFTER: `bossBeat enemy_la1_siege_breaker_ogre|B019` alone. counts.lines 2183 (as before), bossBeat 143 to 144, attackBeat 613 to 612.
+- RED FIRST: `tests/data/sound-triggers.test.ts`, B019 in the table B288 stands in; the test reads the plan's second wording of the moment (l.297 of the file: the pattern gains "the (first|second) tell of"). 1 failed of 17, then 17 of 17.
+- THE CURE: one `hand` row, `pipeline/sound-triggers.where.tsv` l.179. UNDO: the row out, `node pipeline/data.mjs`.
+- THE MAKER (`tests/sound/gen/pairing-gen.ts`, its owner's YES of 12:01 AM): one row B019 in BY_HAND after B288's, that row alone.
+- THE OTHER HALF is the bosses' builder's: 'B019' said beside 'B288' where the second lane is told. Until it stands the maul whirl plays nowhere, so this head lands WITH his line or after it.
+- MADE ANEW: `src/data/sound-triggers.json`, its provenance, `src/data/MANIFEST.json`; the data set moves. `pipeline/README.md`: B019 in the section of O3277, O3278, O3281.
+- CHECKS: data --check 0; node tests 491 of 491 for the committed tree; tsc 0; vitest of `tests/data`, `tests/sound` and 16 named files of `tests/sim/boss` and `tests/lands/la7`: 190 files, 188 passed; 1,840 tests, 3 failed, 1 todo. The 3: `tests/sound/pairing.test.ts` 2 of 9 on B283 alone (after the maker's row), `tests/sound/owed.test.ts` 1 of 133 (the lines that wait on a sender, B019's among them now).
+- NOT RUN: the whole list, `tests/world`, `tests/ui`, `tests/lands/la1` (not on this seat), stored rides.
+
+## O3297: the shared entry sound B001 leaves the ten cards the map marks as their own (Dec 11, 2026, 11:59 PM MT)
+
+Row O3297 of the keeper (the lead's pm298 (c); the core math's builder's LAND-7 70, cm224 (4)). Branch `agent/pipeline_builder-o3297-own`, over O3281's head 631d6506 (the stack: O3277, O3278, O3281, this).
+
+- THE PLAN: B001 is "for a body that comes through the wall and names no entry sound" (`game-plan/sound/cues.tsv` l.313; `game-plan/SOUND.md` l.584, l.150). The map lays 48 cards under it (`game-plan/sound/coverage.tsv` l.1644 to l.1691) and marks ten `[its own]` (l.1682 to l.1691).
+- BEFORE: 48 lines `ringLocked <card>`, the ten with them. AFTER: 38 lines, the map's order, no key changed, none added. `src/data/sound-triggers.json` counts.lines 2193 to 2183.
+- RED FIRST: `tests/data/sound-triggers.test.ts`, one test more (16 in the file), 1 failed of 16 before the cure, 16 of 16 after. It reads the members and the mark from the map; no card is typed.
+- THE CURE: 38 `hand` rows in `pipeline/sound-triggers.where.tsv` (l.135 to l.172). PICK: by hand, held to the map by the test, because a cue's hand rows stand in place of its lines and the reader of the shared entry knows no mark (the reader was not opened: `pipeline/lib` rests but for O35 and O2004). UNDO: the 38 rows out, `node pipeline/data.mjs`. The lasting form (the reader leaves a marked member out) is OWED, not begun.
+- THE MAKER (`tests/sound/gen/pairing-gen.ts`, the core math's builder's, his YES of 11:44 PM): B001's branch leaves out the members the map marks; that branch alone.
+- MADE ANEW: `src/data/sound-triggers.json`, `src/data/provenance/sound-triggers.json`, `src/data/MANIFEST.json` (`node pipeline/data.mjs`); the data set moves, so stored rides are refused on this head until the landing. `pipeline/README.md`: a section of its own.
+- CHECKS: `node pipeline/data.mjs --check` 0; `node --test pipeline/tests/` 491 of 491 for the committed tree; `npx tsc --noEmit` 0; vitest of `tests/data`, `tests/sound` and the 25 test files of `tests/sim`, `tests/lands`, `tests/app` that name `ringLocked`: 199 files, 197 passed; 1,676 tests, 3 failed, 28 skipped. The 3 are the ones the stack carries (B283 alone: `tests/sound/pairing.test.ts` 2 of 9, `tests/sound/owed.test.ts` 1 of 133), none of this row.
+- NOT RUN: the whole list, `tests/world`, `tests/ui`, stored rides. Eleven ride reports under `tests/lands/*/rides/` name B001 (other owners' files, not touched).
+- WHAT A PLAYER HEARS: no wall burst at the ring's locking of the ten. Their own entry sounds are other cues (O3296 and after).
+
+## Dec 11, 2026, 11:33 PM MT: the growl (B344) and the family's three pants (B441) of a Pounce Chain's Tell leave the card's tell beat for a moment of their own, once a Chain (O3281). THE DATA SET MOVES. NO GROWL AND NO PANTS ON FIVE GIANTS UNTIL THE SENDER STANDS: it lands with the bosses' builder's line or after it. The snarl is not touched.
+
+**Why.** STATED (the keeper, 11:11 PM MT; the core math's builder, 11:15 PM MT; floor reader 5's test `tests/lands/la1/pounce-tell-pants.test.ts`, read here from his commit ced8ce36, not run): the card G2 writes one sound for the Tell, the loop says the card's tell beat as each lane of a Chain is shown, and the data paired both cues with that beat, so each was asked once a lane. The pick of the two of us: the data's half, as O3277. That the two are once a Chain is the core math's builder's MARKED PICK; the lead's word on it is not yet given. The giants' snarls (B069 of Land 1) stay as they are: a question at the lead, by the keeper.
+
+**What.** Branch `agent/pipeline_builder-o3281-pants`, over my O3278 head b91899e5 (6 commits over main e6621f0f), the TOP of the stack so that it can be left out alone. RED first: `tests/data/sound-triggers.test.ts`, two tests more (2 failed, 13 passed of 15); they read the bodies from the cue's name or the plan's map and their ids from the catalogue. Cure: six `hand` rows of `pipeline/sound-triggers.where.tsv` (B344 at l.146; B441 at l.147 to l.151, the five giants of the map in its order), then `node pipeline/data.mjs`. `pipeline/README.md`: a paragraph in the section of O3277, with the undo. ANOTHER OWNER'S FILE, by his yes (the core math's builder, 11:15 PM MT: "your rows in your own line, those rows alone, away from the table's end and from l.336 to l.341"): `tests/sound/gen/pairing-gen.ts`, the same lines in `BY_HAND` after P014's row, 11 lines.
+
+**The made data.** MEASURED: `src/data/sound-triggers.json` (B344 one line, B441 five; counts.lines stays 2193, byTrigger.bossBeat 141 to 143, byTrigger.attackBeat 615 to 613, loose stays 126), its provenance (B441 holds `whereLines` and no `mapLines` now: the tie to the map's five rows is held by the test instead), `src/data/MANIFEST.json` made anew: dataSetHash `2962c38b2b8f64b745389b9a35a7d2780a79a1fbb5e850b19e064fbcf520157c`, strings 818. STATED (the bosses' builder, 11:18 PM MT, on b91899e5): a stored ride is refused on a head whose data set moved (`ReplayDataSetError`); so on this one too. The stored rides are answered for at the landing, as for every head of mine that moves the data.
+
+**Checks, each alone.** MEASURED on this seat: `node pipeline/data.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `node --test pipeline/tests/` green (501 on my worktree, 491 for the committed tree); `npx vitest run tests/data tests/sound` and the 47 files of tests/sim and tests/lands that name the pairings, the cards or the two sounds: 221 files, 219 passed, 2 failed; 2,702 tests, 2,665 passed, 3 failed, 33 skipped, 1 todo. NOT RUN: the whole list, tests/world, tests/ui, the stored rides, the rest of tests/sim, the two red tests of the lands (not on this tree).
+
+**The three red, the same three tests as on b91899e5.** `tests/sound/pairing.test.ts` 2 of 9: B283 alone reads "ahead" (its owner's row, over O3277). `tests/sound/owed.test.ts` 1 of 133: nine lines no ride asks for: the six of this head (`bossBeat <giant>|B441` five times, `bossBeat enemy_la7_giant_gloam_hound|B344`) and the three of the Briar Boggart. Free 2957 MB.
+
+## Dec 11, 2026, 11:07 PM MT: the moss tear (B281) and the chain whirl (B288) of the Briar Boggart leave the Twin Charge's tell for moments of their own (O3278). THE DATA SET MOVES. IT SILENCES BOTH SOUNDS AT THE TWIN'S TELLS UNTIL THE BOSSES' BUILDER SAYS THE TWO MOMENTS: it lands with his lines or after them.
+
+**Why.** STATED (the core math's builder, 10:06 PM MT; the bosses' builder, 10:06 PM MT): B281 keeps `attackBeat enemy_la7_briar_boggart|Breaker Charge|tell`, and its line at the Twin Charge's tell turns into `bossBeat enemy_la7_briar_boggart|B281`; B288's one line at the Twin Charge's tell turns into `bossBeat enemy_la7_briar_boggart|B288`. The plan's rows: `game-plan/sound/cues.tsv` l.593 (the first lane's tell, in brackets) and l.600 (the second lane's tell). The core math's builder's red test `tests/lands/la7/twin-lane-sounds.test.ts` is on his own line, NOT in my store and NOT RUN here.
+
+**What.** Branch `agent/pipeline_builder-o3278-twin`, over my O3277 head 696a545f (4 commits over main e6621f0f). RED first: `tests/data/sound-triggers.test.ts`, two tests more (2 failed, 11 passed of 13). Cure: three `hand` rows of `pipeline/sound-triggers.where.tsv` (B281 at l.141 and l.142, B288 at l.145; B283's two move to l.143 and l.144), then `node pipeline/data.mjs`. `pipeline/README.md`: the section of O3277 carries both cues and what a player hears until the moments are said. ANOTHER OWNER'S FILE, by his yes (the core math's builder, owner of tests/sound, 10:53 PM MT: "those two rows alone in that file"): `tests/sound/gen/pairing-gen.ts`, two rows of `BY_HAND` (B281, B288) with a comment, 4 lines, so the sound's maker makes the lines the view holds and the cues do not read "ahead".
+
+**The made data.** MEASURED: `src/data/sound-triggers.json` (B281 two lines, B288 one; counts.lines stays 2193, byTrigger.bossBeat 139 to 141, byTrigger.attackBeat 616 to 615, loose stays 126), its provenance, `src/data/MANIFEST.json` made anew: dataSetHash `0a19b18059aa5d278aaba014f7e26d20667f0ae8d577d1f23e939e891b8ac44c`, strings 818.
+
+**Checks, each alone.** MEASURED on this seat: `node pipeline/data.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `node --test pipeline/tests/` 501 on my worktree, which is 491 for the committed tree (see the section below); `npx vitest run tests/data tests/sound` and the 35 files of tests/sim and tests/lands that name the pairings or the three cards: 209 files, 207 passed, 2 failed; 2,232 tests, 2,228 passed, 3 failed, 1 todo. NOT RUN: the whole list, tests/world, tests/ui, the stored rides, the rest of tests/sim.
+
+**The three red, the same three tests as on 696a545f.** `tests/sound/pairing.test.ts` 2 of 9: B283 alone reads "ahead" (its maker's row is the owner's to write over my O3277 head; B281 and B288 do not read ahead). `tests/sound/owed.test.ts` 1 of 133: three lines no ride asks for, `bossBeat enemy_la7_briar_boggart|B281`, `...|B283`, `...|B288`: the senders are the bosses' builder's (B281, B288) and the core math's builder's (B283). Free 2960 MB.
+
+## Dec 11, 2026, 10:52 PM MT: the stone's thud of the Briar Boggart (B283) starts at a moment of its own beside the Overhead Smash's strike (O3277). THE DATA SET MOVES. THREE TESTS OF THE SOUND ARE RED ON THIS HEAD, each named below with its cure and its owner.
+
+**Why.** STATED (the core math's builder, 10:06 PM MT, by the lead's word to him that the pairing lines are this pipeline's): the cue B283 keeps `attackBeat enemy_la7_briar_boggart|Overhead Smash|strike` and gains `bossBeat enemy_la7_briar_boggart|B283`, the second moment its row's brackets name (`game-plan/sound/cues.tsv` l.595); his red test is `tests/lands/la7/stone-thud.test.ts` on his own line, NOT in my store and NOT RUN here.
+
+**What.** Branch `agent/pipeline_builder-o3277-thud`, over main e6621f0f. RED first: `tests/data/sound-triggers.test.ts`, one test more (1 failed, 10 passed of 11 on main). Cure: two `hand` rows of `pipeline/sound-triggers.where.tsv` (l.141, l.142, after B008's), then `node pipeline/data.mjs`. MEASURED before the cure, by one row laid and taken out again: a cue's `hand` rows stand in place of what the reader takes from its words, so the card's beat is written again as the first row. `pipeline/README.md`: one section more, with the undo.
+
+**The made data.** MEASURED: `src/data/sound-triggers.json` (B283 two lines; counts.lines 2192 to 2193, byTrigger.bossBeat to 139, loose stays 126), its provenance (B283 `how` "read by hand from the row's words", `whereLines` 141 and 142; every later line number of the where file moves by two), `src/data/MANIFEST.json` made anew: dataSetHash `09a51e9fc31ca5758721b1321e8aa4f02c3f0ec170b00d4499d80ae96f0830ca`, strings 818. At a join with any other head that moves the data, the MANIFEST is made again by `node pipeline/data.mjs` on the joined tree, never by hand.
+
+**Checks, each alone.** MEASURED on this seat: `node pipeline/data.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `node --test pipeline/tests/` 501 of 501 ON MY WORKTREE, of which 23 are of `pipeline/tests/soundtriggers.test.mjs` as it stands here with an edit of mine that is committed on no head; that file as committed holds 13 (run apart on this tree: 13 of 13), so THE COMMITTED TREE HOLDS 491 (G3 measured 491 of 491 on his join at 10:25 PM MT; every "501" of mine this night reads 491 for the committed tree). `npx vitest run tests/data tests/sound` and the 24 files of tests/sim and tests/lands that name the pairings: 198 files, 196 passed, 2 failed; 1,981 tests, 1,978 passed, 3 failed. NOT RUN: the whole list, tests/world, tests/ui, the stored rides, and the rest of tests/sim (a first run over all of tests/sim/boss and tests/sim/enemies was stopped by my hand at 75 of 878 files for its length; none of the 75 was red).
+
+**The three red, all in the sound owner's folder, none cured by me.**
+1. `tests/sound/pairing.test.ts`, 2 of 9: the sound's own maker (`tests/sound/gen/pairing-gen.ts`) makes B283 one line, so the cue reads as "ahead" and `src/sound/pairing-ahead.json` does not hold it. If that file were written by its tool as things stand, the maker's one line would be laid over the view and the new moment would never play. The cure is one row of the maker's `BY_HAND` table with the same two lines. MEASURED in my worktree and taken out again: with that row, 9 of 9 and "0 ahead". Not my file: asked of its owner.
+2. `tests/sound/owed.test.ts`, 1 of 133: "LA7 Briar Boggart: B283 bossBeat enemy_la7_briar_boggart|B283" is a line no ride asks for and the owed list does not hold. That is the test doing its work: the sender is the core math's builder's part, built over this head.
+
+So this head is a HALF: it lands with the head that says the moment and with the maker's row, not alone. Free 2962 MB.
+
+## Dec 11, 2026, 8:39 AM MT: the sentence of a press on the export where nothing reads (O3134), ONE commit over the scaffold builder's e9a3e00b. THE DATA SET MOVES: one string more, `c21d8cf6681dd23ba6fe28d3f00c177ba70d020527421c5f3b15d64dc40f7750` to `469877f59f8665cdf85c8ab9a70dc7791091dba053dde660b68ae558a2c877db`.
+
+Asked by the scaffold builder at 8:14 AM MT (the keeper's row O3134), on the lead's ruling of 8:00 AM MT to him (sb59 (2)), which I hold only as his line carries it. Named to the lead by its row id at 8:14 AM MT before it was begun.
+
+What: one new string, `menu.save.export_none`, "Nothing of this save can be read.", a row of `pipeline/words.picks.tsv` (l.18). It is the one sentence the full view of a save this build cannot read says after a press on `menu.save.export_code` where nothing of the store reads and no code is made. `menu.save.export_done` is not moved. No number, no rule, no other key is touched.
+
+Why these words: floor reader 4's line of 8:13 AM MT gives the sentence, from its own notes and not from the text of its mail of 7:45 AM MT, which I do not hold. WORKING WORDS by the lead's ruling; where the lead's copy differs by a word, his is right and the row is turned. The key's name is my pick on the scaffold builder's proposal. Where on the view the words stand is his and the lead's; no cell of the row says it.
+
+Files: `pipeline/words.picks.tsv` (row 18), `pipeline/words-unread.read.tsv` (one row, not built), `pipeline/README.md` (one paragraph), `tests/data/save-export-none-words.test.ts` (new), and the made files `src/data/text.json`, `src/data/text.ts`, `src/data/provenance/text.json`, `src/data/MANIFEST.json`.
+
+Why over e9a3e00b and not over my own 00773e94: I made it first over 00773e94 (dde3aa68, pushed 8:26 AM MT, line `agent/pipeline_builder-o3134-words`) and then MEASURED, by `git merge-tree` and no merge, that dde3aa68 does not lay clean under e9a3e00b: 4 paths in conflict (`pipeline/README.md`, `pipeline/words.picks.tsv`, `src/data/MANIFEST.json`, this record). e9a3e00b is one commit over main 567ee9a4 made on the scaffold builder's seat and does not hold ec5dee1e (`git merge-base --is-ancestor`: no). So the same row is laid here as one commit over e9a3e00b; the five data files of this commit are byte for byte those of dde3aa68. dde3aa68 is laid nowhere.
+
+MEASURED on this seat, over e9a3e00b:
+- red first: the new test, 5 of 5 failed before the row was written (and 5 of 5 at 8:15 AM MT over 00773e94);
+- after: `tests/data`, 150 files, 939 of 939 (the new file's 5 among them);
+- `node pipeline/data.mjs --check`: equals a fresh build, 99 files; data set sha256 469877f5 as the heading names it;
+- `node pipeline/words-unread.mjs`: named by no file 9 to 10, read by hand 127 of 128 to 128 of 129, not built 8 to 9; this key has its reading;
+- `pipeline/tests`: 492 of 492 (the sound triggers' file as HEAD holds it; my uncommitted lines of it are in no commit);
+- `npx tsc --noEmit`: 0.
+
+FOUND and NOT CURED here, standing in e9a3e00b's tree before my row and after it alike (the three lists are lists and no gates; each ends 0): `words-unread` 101 readings that no longer stand and 1 key with no reading; `data-unread` 5 that no longer stand and 3 of an offer a file now takes; `settings-unread` 16 that no longer stand and 2 of a name the list now places. Over my 00773e94 all three read None. Whether my 717b67ba (`agent/pipeline_builder-read-upkeep`) cures all of them over this main is NOT MEASURED here.
+
+NOT RUN: every other folder of `tests/` (no file outside the data and the lists is moved); the view's own tests. NOT MEASURED: whether the sentence fits its place on the view at any width; the test holds only that it is no longer than the longest line its cell names (`menu.save.unreadable`).
+
+Owed after: when the scaffold builder's view names the key in a tree I build over, the row of `pipeline/words-unread.read.tsv` and the README's last sentence go in one commit.
+
+Undo: revert this one commit; the data builds back to c21d8cf6 by `node pipeline/data.mjs`.
+
+## Dec 11, 2026, 9:21 PM MT: the words of addendum 053 are read (O3218, the lead's pb81). THE DATA SET MOVES: one string more.
+
+**The order.** The lead's pb81 (9:10 PM): his addendum `kit/addenda/053-a-reserve-the-rules-let-go-is-told-in-one-line.md` stands as one commit over main e6621f0fdf6f2c4562263d43346b18fddb1ead77 on `agent/lead-addendum-053`. Mine, on a head of my own cut over his: the row of `pipeline/addenda-words.where.tsv`, the data made anew by the reader (no letter typed), my own checks each alone, the head handed in to him and to the landing builder.
+
+**This head.** Branch `agent/pipeline_builder-o3218-words`, cut at the lead's commit (1 over main e6621f0f). Two commits of mine:
+
+1. RED 05339493a0a2ecf0eeb8691b5a9e2312c584014b: `tests/data/addenda-words.test.ts`, a fourth test ("leaves no table of words of an addendum unread ..."). On the lead's commit alone: 1 failed, 3 passed of 4.
+2. THE CURE, this commit: 7 paths.
+   - `pipeline/addenda-words.where.tsv`: row 4, three columns (the file's name, the heading `## The words`, the why), as the rows of 038 and 040 stand.
+   - Made anew by `node pipeline/data.mjs` (exit 0, "Dusk Knight data: OK"): `src/data/text.json` (+1 line, the key `run.card.hold_released`), `src/data/text.ts` (+1), `src/data/provenance/text.json` (+21: file `kit/addenda/053-a-reserve-the-rules-let-go-is-told-in-one-line.md`, line 13, heading `## The words`, room 340/11/2), `src/data/MANIFEST.json` (15 lines in, 9 out).
+   - `pipeline/README.md`: 2 lines, the paragraph "The fourth: ...".
+   - This record.
+
+**src/data/MANIFEST.json IS MADE ANEW.** strings 818 to 819; stringsFromAddenda 3 to 4; planFilesRead 84 to 85; dataSetHash c21d8cf6681d... to dfd52753dc57793561fbc237f7481c464fb277f50f05c5a3f5d61b7803d99b57. It clashes in that one file with every other head that moves the data set (mine: 8cab9691 of O3161, a46370cf of O35); at a join the MANIFEST is made anew by `node pipeline/data.mjs`, never merged by hand. No stored ride, no pack and nothing under public/ moves on this head. A stored ride that names the data set wants storing anew after the landing; none was stored anew here.
+
+**Why not the plan file.** The cards' builder first set the row in `game-plan/GAME-PLAN-text.md` (ccc2f926725cda1a81bdee1f36a432ed69702982, later 5f6c8e8dee98e1dea0d68b8d0cb6ca1a2ff99af1). On ccc2f926 `node pipeline/data.mjs --check` read exit 1 (my reading of 8:26 PM): the plan files are the files of `plan.commit` (config/showcase.json). New words come by an addendum and a row of the where-file. The lead wrote the addendum; nothing of the plan file is on this head.
+
+**Checks, each alone, on this tree (9:13 to 9:20 PM).**
+
+| Check | Figure |
+| --- | --- |
+| `node pipeline/data.mjs --check` | exit 0 |
+| `node --test pipeline/tests/` | 501 of 501, exit 0 |
+| `npx tsc --noEmit` | exit 0 |
+| `tests/data/addenda-words.test.ts` | 4 of 4 |
+| vitest, one run: `tests/data` whole, `tests/ui/fit.test.ts`, `tests/ui/fit-measure.test.ts`, `tests/doorways/app-wordings.test.ts`, `tests/page/boot-mark.test.ts`, `tests/tools/parts.test.ts`, `tests/ui/binders/results-first-buy.test.ts` | 155 files, 1,044 of 1,044 |
+
+The node run read my worktree's own uncommitted `pipeline/tests/soundtriggers.test.mjs` (never committed, not on this head); the committed copy of that one file was not run apart.
+
+**NOT RUN.** The whole vitest list; `tests/world/kit/ui_kit.lay.test.ts`; any stored ride; the kit's five checks. Nothing binds the key yet: the cards and chests' builder reads it under `run.card.hold_released`.
+
+**The fit.** The reader judges no fit. `pipeline/README.md` carries my measure of 8:26 PM (75 characters with the longest `{item}`, both lines of 340/11/2); it was not measured anew at this commit.
+
+**Undo.** Remove row 4 of `pipeline/addenda-words.where.tsv`, run `node pipeline/data.mjs`; or revert this commit. The RED then stands red again, as it should while the addendum's table is unread.
+
+**Owed, not begun.** `tests/data/seam-names.test.ts` l.173 to 174 (a comment, on 8cab9691, stale once the sample mapper's 2f6dd86c lands). The owed test and cure of pb55 stay owed.
+
+
+## Dec 11, 2026, 4:51 PM MT (begun), 5:10 PM MT (built): rows O35 and O2004, the two health classes of a tougher tier named in the data: `views.tougherTiers`, reader `tougherTierClasses(card)`. THE DATA SET MOVES: one view more, no value any reader held before changes, `c8487065332d` to `f79ae297a42f356fd66603b85156b04e7058f9d87ec32e93e078279958a73ae8`. The files of `pipeline/lib` opened for it, one at a time, each named here and pushed BEFORE it is opened.
+
+**Why.** The enemies builder's ask of 10:59 AM MT (rows O35, O2004; the lead's en36 of Dec 10): for each of the thirteen cards of `game-plan/ENEMIES-behaviours.md` whose Changes opens "Tougher tier", the class of the plain body and the class of the tougher one, as words of the plan's class table; his pick of the shape, `tougherTierClasses(card): { from: string; to: string } | null`. His stand-in reads `Changes.raw` in `src/sim` (`agent/enemies-tier` 66091cc9).
+
+**By whose word a file of `pipeline/lib` is opened.** The lead's pb76 (3) of 4:30 PM MT: the files those two rows need, one at a time, the record pushed before each; not `pipeline/lib/nocomment.mjs` and not the scratch copy of the sweep, which rest. No file of the folder is searched as a whole.
+
+**The line.** `agent/pipeline_builder-o35-tier`, over 8cab9691 (row O3161's head, one commit over main c8fa7029): both move the data set, and row O3161 is named for the lot after the seventh.
+
+**MEASURED before any file is opened (from `src/data/enemy-cards.json`, made by the pipeline).** 13 cards open their Changes so: 8 read "Tougher tier X to Y", 4 "Tougher tier stays X", 1 names no class and says "as Raise" ('Fairy-ring Raise, LA7 Ring-Weaver').
+
+**Opened, in order.**
+1. `pipeline/lib/elitesummons.mjs` (my own reader of Dec 9, 2026: how a card's class word is held to the settings' health classes). Pushed as a4b61e9b before it was opened; read whole, 75 lines; not changed.
+2. `pipeline/lib/views.mjs` (where a reader of a view is called and its typed reader written, by `pipeline/README.md` l.33). Pushed as a029c5e3 before it was opened; read by its `import` and `export` lines alone (516 lines; it names no `eliteSummons`: the reader is called elsewhere); not changed.
+3. `pipeline/lib/build.mjs` (the one `pipeline/data.mjs` l.10 calls: where the readers of the views are called). Pushed as 6c45055e before it was opened; read by the lines that name `eliteSummons` and the typed modules alone (l.50, l.540 to l.552, l.1207). CHANGED: 9 lines more (the import, l.51; the reader's call after the one of `eliteSummons`, l.552 to l.559).
+4. `pipeline/lib/indexts.mjs` (`makeIndexTs`: where the typed reader of a view is written, by `pipeline/README.md` l.52). Pushed as cd47ce79 before it was opened; read by the lines that name `eliteSummon` alone (l.391 to l.393, l.449 to l.451, l.854 to l.860). CHANGED: 8 lines more (the interface `TougherTierClasses`, the field `tougherTiers` of the views, the reader `tougherTierClasses`).
+5. NEW, not opened but written: `pipeline/lib/toughertiers.mjs` (78 lines). No other file of the folder was opened; none was searched as a whole.
+
+**What stands.** `views.tougherTiers` = `{ order, cards }`, a card's heading to `{ from, to }`: `from` the plain body's class, `to` the tougher one's, as the words of the plan's class table. Three readings of the Changes line, in this order: "Tougher tier X to Y" gives the two; "Tougher tier stays X" gives X twice; else the first sentence must end " as <name>" and the card takes the two of the ONE other card of the view whose heading opens with that name (the provenance names it, `as`). A class is a capitalised word the settings hold a health for (`hp_<word>`), as in `views.eliteSummons`. Typed reader in `src/data/views.ts`: `tougherTierClasses(card: string): TougherTierClasses | null` (null for a card that names no tougher tier), the shape the enemies builder picked.
+
+**The thirteen, as made (plan lines of `game-plan/ENEMIES-behaviours.md` in `src/data/provenance/views.json`).** Fodder to Light 1; Light to Medium 6 (one of them by "as Raise": 'Fairy-ring Raise, LA7 Ring-Weaver' takes 'Raise, Summoner'); Medium to Heavy 2; stays Heavy 1; stays Medium 2; stays Light 1.
+
+**PICK (mine, inside my folders; pb66).** (a) The name of the view and of the reader, the second being the asker's own. (b) "as <name>" is read as the card of that name, by the lead's en36 as the asker quoted it ("l.395 resolved to Raise's two"); where the name opens no card of the view or two, or the card named names another in its turn, the build STOPS and guesses none. (c) A line that opens "Tougher tier" and reads by none of the three STOPS the build; found by the test: my first writing passed such a line by in silence when a comma followed the two words, cured before the commit (`opens`). UNDO: `pipeline/lib/toughertiers.mjs`, its 9 lines of `pipeline/lib/build.mjs` and 8 of `pipeline/lib/indexts.mjs`, the two tests, one name in `pipeline/tests/views.test.mjs` l.31, the README's two paragraphs, and the data made anew.
+
+**Tests.** NEW `pipeline/tests/toughertiers.test.mjs` (4 tests: the view is what the reader makes and the words are the line's own; each stop by name, the faults made from the made data's own words) and NEW `tests/data/tougher-tier-classes.test.ts` (5 clauses, each read anew from the plan's line). `pipeline/tests/views.test.mjs` l.31: the view joins the ones made after `readViews` (6 of its tests were red by the new view until then). Red first: NOT RUN as a run over the tree without the view (the typed reader is not exported there, so the file would not load).
+
+**MEASURED on this seat.** tsc exit 0, 0 lines. `tests/data` 150 of 150 files, 939 of 939 tests. The pipeline's tests 496 of 496 (the tree's `pipeline/tests/soundtriggers.test.mjs` left out, HEAD's run in its place). `node pipeline/data.mjs --check` OK, exit 0. The whole list of the tests: NOT RUN. The kit's three checks (`node pipeline/art/ui_kit.trim.mjs --check`, `ui_kit.mjs --check`, `ui_kit.base_table.mjs --check`): NOT RUN, no layout and no picture moves.
+
+**FOR ITS OWNER, not done by me.** `src/sim` is not touched: the enemies builder's stand-in `tierClassOf` (`agent/enemies-tier` 66091cc9) may be swapped for `tougherTierClasses(card)` from `src/data`. The line lies over 8cab9691 (row O3161), so it lands after it, and the MANIFEST is made anew by the landing builder as for O3161. Whether a stored ride holds the data set's hash is not read by me.
+
+## Dec 11, 2026, 4:17 PM MT: row O3161, the Geometric Formation's two sideways bounds named in the data (`boltSide_L`, `ramSide_L`). THE DATA SET MOVES: two numbers more, none changed, `c8487065332d`
+
+Asked by the keeper (12:14 PM MT, row O3161): `formationMeasures` of `src/sim/enemies/formation.ts` (l.94 to l.101 at the time) reads the Cantor's and the Lancer's sideways bounds by their PLACE among the lengths of the card's When, because the data holds them as `within_L` twice, unclear by name. Over main `c8fa7029` on a new line, `agent/pipeline_builder-o3161-names`.
+
+- LAID: two rows of `pipeline/landrule-numbers.where.tsv` for the card `Geometric Formation, LA8 Swarmer, Skirmisher and Charger`: `boltSide_L` (When, "a clear ground-axis ray within <n> L sideways of the rider"), `ramSide_L` (When, "a legal grid-axis Ram from <n> to <n> L and within <n> L sideways of its lane centre"). `node pipeline/data.mjs`: `views.landRuleAttacks` of that card now holds `boltSide_L` 0.45 and `ramSide_L` 0.6 beside `fileGap_L`, `fileMost`, `parallelLancers`, `release_L`; `src/data/views.json`, `src/data/views.ts` (two names more in `LandRuleAttackMeasure`), `src/data/provenance/views.json`, `src/data/MANIFEST.json`.
+- PICK (mine, inside my folders): the two names, after the code's own fields `boltSide` and `ramSide` with the unit; the plan names neither. UNDO: the two rows, and the data made anew.
+- THE DATA SET MOVES: `dataSetHash` `c21d8cf6681d` to `c8487065332d`; two numbers more, no value any reader held before changes. The Ram's `from_L` and `to_L` stand named as they were (`enemyCardNumber(card, 'When', 'from_L')`).
+- TEST: `tests/data/seam-names.test.ts`, two rows more in its list of the land rules' cards (the plan's words read again), and the two values are the second and the fourth length of the When and differ; proved red by asking the third place (0.6 against 3).
+- FOR ITS OWNER, not done by me: `formationMeasures` may now ask `landRuleAttackNumber(CARD, 'boltSide_L')` and `landRuleAttackNumber(CARD, 'ramSide_L')` in place of `whenLength(1)` and `whenLength(3)`; the values are equal today (0.45, 0.6), so no behaviour changes by it.
+- MEASURED on this seat: tsc 0, 0 lines. `tests/data` 149 of 149 files (934 tests); the pipeline's tests 492 of 492; `node pipeline/data.mjs --check` OK, 99 files; `tests/sim/enemies/formation.test.ts`, `formation.aims.test.ts`, `formation.giant.test.ts` 115 of 115. The whole list of the tests: NOT RUN.
+
+## Dec 11, 2026, 7:36 PM MT: O3191, the second commit: the two made files, made anew (MY SLIP in 86f6f6d0)
+
+MY SLIP: 86f6f6d0 carried 18 layouts and did not run the two makers that a carry owes. Found by my own hand at 7:20 PM, said to the keeper and the app's builder at once; 86f6f6d0 is not the last word of the row, this commit is.
+
+What this commit holds, three paths and no other:
+
+- `parts/SCREENS.md`, made anew by `PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts`: carried files 3639 to 3657, pieces listed and laid painted 148,425 to 149,079; the row of `teach_captions` 99 to 117 files, 4618 to 5272 pieces. `tests/tools/parts-screens.test.ts` after it: 6 passed of 6.
+- `assets-src/ui-kit/owed/ICONS-OWED.md`, made anew by `python3 -B assets-src/ui-kit/owed/make.py`: 3 lines moved. `make.py --check` said FAULT before ("is not what the tree gives now") and says "owed icons: whole" after. `tests/world/kit/ui_kit.owed.test.ts` after it: 3 passed of 3.
+- this record.
+
+What does not move, and how I know:
+
+- `assets-src/ui-kit/well.lined.json`: the 18 files hold no well.
+- `assets-src/ui-kit/trim/asked.json`: it keeps the widest draw of each picture alone. The two mouse icons are cut 70 x 102 px for `teach_captions/teach_ride_mouse_hold_computer_t150` at 3840 x 2160 (51 units, 102 px). The 18 new files draw them at most 88.7 px (iPad, 33 units at 2752 x 2064) and 85.3 px (both phones, 26 units at 1290 x 2796): under the cut, so the widest draw stays where it is. BY ARITHMETIC ONLY: `node pipeline/art/ui_kit.trim.mjs --check` gives no verdict on this seat (below).
+
+Run on this seat after the makers: `npx vitest run tests/tools tests/world/kit`, 106 files: `tests/tools` whole, 0 failed; `tests/world/kit` 54 files failed, 270 tests, and NONE OF THEM IS A VERDICT HERE: this seat does not hold the kit's originals under `assets-src/ui-kit/original/` (sparse, without blobs), so the kit does not build ("its original is not there"). `tests/world/kit/ui_kit.hands.test.ts`, `tests/world/kit/ui_kit.trim.test.ts` and `tests/world/kit/ui_kit.test.ts` (its row of the two mouse icons, which reads `asked_by` of the register) are OWED A RUN ON A WHOLE SEAT: asked of the second seat of the row (floor reader 1) with the sha.
+
+Seat's own: one sparse line added to this clone (`/assets-src/ui-kit/owed/`), one blob fetched by the prober's road (b2f6b338d0, 15,088 B), no main laid, nothing forced.
+
+Undo: `git revert` of this commit puts both made files back as main holds them; they are made files, so the makers give them again from the tree.
+
+## Dec 11, 2026, 7:14 PM MT: the mouse's two lessons of the ride on the three touch families (the keeper's row O3191, the app's builder's ask of 6:08 PM; the lead's ruling sa104 (2)). NOT APPROVED. No number of the data moves.
+
+Branch `agent/pipeline_builder-o3191-mouse`, one commit over main c8fa7029. It stands apart from 62eab43d and 013697aa.
+
+- ASKED: `teach_ride_mouse_hold_not_approved` and `teach_ride_mouse_point_not_approved` for the iPad, the sideways phone and the upright phone at the three Text sizes, 18 files, so that the binder's `rideMoment` (`src/ui/binders/teach_captions.ts` l.46) finds the build's moment of the mouse in a touch window.
+- RED FIRST: `tests/ui/mouse-lesson-touch-carried.test.ts`, 8 failed, 1 passed of 9 on c8fa7029. GREEN with the carry: 9 of 9.
+- COMPOSED: `pipeline/compose/moments/teach_captions.py` `more()` asks each of the planning's two mouse moments of every shape its list leaves out, in the listed moment's own state. Gate before it: `--prove` against c8fa7029, 96 equal, 0 differ. Laid: 33 files in `pipeline/compose/layouts/teach_captions/` (15 before; the 15 byte-equal), lint PASS.
+- CARRIED: `node src/ui/carry-screen.mjs teach_captions`: 117 layouts (99 before), 33 of them the build's own; `src/ui/carry/teach_captions.json` `build.moments` holds 4 (2 before). `CARRY.json` and `MANIFEST.json` are not written.
+- PICK (mine, inside `pipeline/compose/`): on a touch shape the state names `device='keys'` beside `mouse`, and the file is held against the picture the touch shapes' lesson is held against. MEASURED: each of the 18 differs from `teach_ride_keys_not_approved` of its window in the lesson's own element and the screen's name, in no other line. UNDO: drop `MOUSE_AS` from the state in `pipeline/compose/moments/teach_captions.py`, lay and carry again.
+- TWO TESTS OF OTHERS MET, each cured in its own way: `tests/ui/turned-pieces.test.ts` counted anew, 4339 to 4387 (48 more, the four corner tiles of the field in the twelve files of the iPad and the sideways phone, none with children); `tests/ui/patience.test.ts` asks `import './fit/limit-files';` of a test that reads the carried files, and the new test has it.
+- RUN: `tests/ui` whole, 408 files: 403 passed, 1 skipped, 4 failed: the two above (cured, then green: 5 files, 82 passed, 3 skipped), and 25 tests of `tests/ui/paint-title.test.ts` (24) and `tests/ui/binders/codex_bestiary.test.ts` (1), which name originals under `assets-src/ui-kit/` that this seat's clone does not hold: NOT RUN TO A VERDICT here, the seat's, not the change's. `tests/app/teach-flow.test.ts` 26 passed. `tests/page/boot-mark-scripts.test.ts` 10 passed on the game's own build with the 18 files in (clause 1: no script over the limit); the bytes of the layouts' map were NOT READ. `tsc --noEmit` clean.
+- NOT DONE HERE: the app's side (which device the lesson takes where a pointer is attached) and floor reader 7's red 8db0a3f1 are the app's builder's to lay and prove.
+
+## Dec 11, 2026, 8:37 PM MT: the record made whole: the owners' yes for the paths outside my folders (the lead's pb80 (3)), the lots handed to the keeper as files, three rows read and not built. The record alone, 1 path
+
+Line `agent/pipeline_builder-o2919-keys-only`, one commit over d77d5634205a5d2c2fe377616e2bdeb8192ea64f; no other file moves.
+
+### The owners' yes (the lead's pb80 (3)), for fd1a1524 (O3191) and d77d5634 (O2919)
+
+- `src/ui/carry/teach_captions.json` (fd1a1524) and `src/ui/carry/settings.json` (d77d5634): the app's builder's (src/ui is his folder; the two are
+  written by my carry tool alone). HIS YES, 8:35 PM MT: yes to both moves, "and yes standing to every move of src/ui/carry/*.json made by your carry".
+- `parts/SCREENS.md` (both heads): the keeper's (parts/ and tests/tools/parts*.test.* are his; his pick 811). HIS YES, 8:25 PM MT, to both, with ONE
+  BOUND: both heads move the same sums line, so at their join the table is MADE ANEW by the tool on the joined tree
+  (`PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts`), not mended by hand. Said to the landing's builder at 8:26 PM MT,
+  with the same for `assets-src/ui-kit/owed/ICONS-OWED.md` (`python3 -B assets-src/ui-kit/owed/make.py`, then `--check`).
+- `assets-src/ui-kit/owed/ICONS-OWED.md` (both heads): the kit's builder's. HIS YES, 7:41 PM MT, to the file as its own maker makes it (the lead's kt56).
+- The 3 twins under `src/ui/layouts/settings/` and `tests/ui/controls-without-controller-carried.test.ts` (d77d5634): the app's builder's order of
+  7:51 PM MT; at 8:35 PM MT he takes them by blob when he binds, after O3254.
+- The kit's five checks on fd1a1524 (four files of tests/world/kit and `node pipeline/art/ui_kit.trim.mjs --check`): NOT RUN FOR THE TREE; they ride
+  on the landing's builder's seat with the cut of the lot after the seventh (the lead's pr124, pb80 (1) and (2)). STATED by the app's builder
+  (8:15 PM MT, on his lay 7e413377 of fd1a1524 by bytes): `ui_kit.trim.test.ts` 11 passed; `ui_kit.hands.test.ts` 7 passed, 1 skipped; `ui_kit.test.ts`
+  27 passed, 1 failed, 1 expected fail; the trim check exit 1, one fault (`slot.hud.final.png` in `pause/pause_key_caps_computer_t150`); both reds
+  stand the same on his head before my files (ffffbe9c), so their cause is not the mouse's 18 files. Not measured by me.
+
+### The four answers to the keeper of 5:13 PM MT (rows taken by rule 24)
+
+1. O3114: HELD ALREADY by 013697aa (`agent/pipeline_builder-o3170-caps`): `pipeline/compose/layouts/pause/pause_stats_{keys,pad}_not_approved_<family>[_t125|_t150].json`,
+   24 files, 4 families, carried. On no main; behind rule C's two cures (the lead's pb76 (2), pb77).
+2. O1254: NO, nothing of the data's is left: `shipped_picture_side_max_px` 2048 px in settings.json on main c8fa7029; `pipeline/addenda.where.tsv` l.5;
+   `tests/data/shipped-picture-side.test.ts`.
+3. O3015: no change of a setting is planned by me; the data moves a setting only when the plan's line moves.
+4. The chest's luck bonus (not yet a row): NO view wanted. The data holds `views.gamblersBonesChestShift` (perRank 3 and 1 points) and the setting
+   `luck_chest_shift_cap`; the points moved hang on the relic's rank in the state, a reader of `src/sim/chests/index.ts` (`dropOdds`, l.49 to l.69), its owner's.
+
+### Three rows read and not built (Dec 11, 8:26 PM to 8:36 PM MT)
+
+- O3218 (the cards and chests' builder's key `run.card.hold_released`): HELD, one point with the lead since 8:26 PM MT. MEASURED on his
+  ccc2f926725cda1a81bdee1f36a432ed69702982: `node pipeline/data.mjs --check` exit 1 (`pipeline/WORDS-OVERRIDES.tsv:2` reads
+  `game-plan/GAME-PLAN-text.md:429`, his new row moved the line to 430); with that line mended the build stops because the file is not the file of
+  `plan.commit` 540d55cd (`config/showcase.json` l.29). The road as written is `pipeline/README.md` l.377: an addendum under `kit/addenda/` with
+  `## The words`, laid by the lead, and one row of `pipeline/addenda-words.where.tsv`. MEASURED by the plan's own rule (`game-plan/model/check_text.py`,
+  `fits()`, copied, the script not run): the words with the plan's longest `{item}` (GAME-PLAN-text.md l.64, 30 characters) are 75 characters,
+  2 lines of 2 at 56 characters a line in the room 340/11/2. Local line `agent/pipeline_builder-o3218-key` at ccc2f926, nothing committed.
+- O3254, the composed half (the keeper's pick 812): NOTHING TO COMPOSE; the cure is `src/app/core.ts` alone (the form asked again at a change of the
+  window's family), the app's builder's, who agreed at 8:35 PM MT. MEASURED on the trees of 9fa3fcf926c64842dcb5250f95d4ec14d189d80e (floor reader 7's
+  four reds e6e93be1, af67a3c4, ba95d42a, e449c827 lie one commit over it; 0 calls at GitHub), 3 Text sizes apiece: `resume_panel` `tile_name` is the
+  sideways phone's alone by the planning (composer `screens/resume_panel.py` l.49 to l.51, P2C-81 (d)) and every family holds `panel`; `outfitter`
+  `locked_look_lord` (upright phone) and `locked_look_lord_not_approved` (the other three) both stand; `settings` `save_from_pause_reason` and
+  `save_from_pause_reason_delete` are the sideways phone's alone by the planning (composer `screens/settings.py` l.111 to l.118, P2C-82 (b)) and
+  `save_from_pause` stands on all four; `group_controls_computer` (computer, iPad) and `group_controls_computer_not_approved` (the two phones) both stand.
+- O3267 (the keeper's pick 814, a cure in `src/ui/binders/codex_armoury.ts`): STOPPED on the owner's NO (the third screens' helper, 8:35 PM MT: the
+  binder stands open on his line, 117 lines from main). Nothing committed, nothing pushed. Read and no more: floor reader 7's red
+  574d85839b56452e34d21525cd21d5cc89606926 and l.238, l.337 to l.339, l.488 of the binder on main.
+- The keeper's cure lot of 8:14 PM MT (O3245, O3265, `src/sim/rider/index.ts`): withdrawn by him at 8:21 PM MT; nothing was begun.
+- LOT KC (O2812): stopped; the screens' second helper holds the row in 9a2b6e90. Local line `agent/pipeline_builder-o2812-tip` at c8fa7029, nothing committed.
+- OWED, small, not begun: `tests/data/seam-names.test.ts` l.173 to l.174 on 8cab9691 says formation.ts "reads them by place"; stale once the sample
+  mapper's swap (STATED: 2f6dd86c563a0b17af341d052fa08fb250f20ab6, two commits over 8cab9691) lands; the two heads land together.
+
+### LOT HZ, as handed to the keeper at 5:54 PM MT (the file whole)
+
+### LOT HZ: the reds of LOT HE at the start views 0.67, 0.83 and 1.00, by reading alone
+
+The data's builder to the keeper, Dec 11, 2026, 5:54 PM MT (clock read). Nothing cured, no file turned, nothing committed.
+
+#### How it was read
+
+- Each red line was read in its test and in the src it stands on (the line read is named in each row below).
+- The failure's own words were read from runs of each file alone, niced, one at a time, under a scratch config outside the clone (`/tmp/hz/vitest.config.ts`): it lays the row over `src/data/settings.json` IN MEMORY as the module is loaded (`field_zoom_start`, its raw and its value alone). No file of the clone was turned; `git status` holds the one line it held before (` M pipeline/tests/soundtriggers.test.mjs`).
+- Tree: my head a46370cf. Against c8fa7029, `tests/sim`, `src/sim` and `src/data/settings.json` differ in 0 paths. 20 of 20 runs of a red file at its row give the cards' builder's counts and failing lines (9 files at 0.67, 6 at 0.83, 4 at 1.00, and six-rides at 1.00). `stored-rides` alone answers otherwise here, and is said apart below.
+- A test that reads the settings from disk would not see a row laid in memory. Of the fifteen files only `stored-rides` stands on the disk (through the setup of row O2013).
+- Six probe runs (copies of four test files in `/tmp/hz/probes/`, a `console.log` added, run under the same config), and one run of run-clear at the stored row, gave the figures marked MEASURED. What is marked NOT MEASURED was read and not ridden.
+
+#### The sum
+
+- 22 red lines in 14 files, and O3214 beside: 22 of 22 are (1) THE TEST. 0 are (2) THE GAME. 0 are UNKNOWN in their class; 3 causes inside a ride are NOT MEASURED and say so (rows 8, 11, 13).
+- No (2) that a new save meets on Level 1 in its first ten minutes was found. Level 1 is an Open Field (`game-plan/GAME-PLAN-systems.md` l.439), so the ten lines of the held edge and the walled yard (O3205, O3206, O3209, O3212, O3215) cannot be met there.
+- Three things the game does at a turned view, each by a rule as it is written, are named under "Beside" for the lead's eye. None is a red line's cause to cure in src.
+
+#### One line a red line
+
+Row / file and line / class, with the line read / owner / what a player would see.
+
+1. O3202 / `tests/sim/field/settle-held.test.ts` l.250 (0.67) / (1) THE TEST: l.242 types the coin's place from the view's size (`-view.w`, `view.h`: -12.06, 12.06 at 0.67); `src/sim/field/index.ts` l.230 lays a coin through `freePlace` (`src/sim/field/solids.ts` l.612), which moved it to -12.127, 11.739, and l.250 asks the typed place back / the rider and field builder (ce00b82723) / nothing: the amount, the kind and the count are as asked.
+2. O3203 / `tests/sim/field/walls.test.ts` l.149 (0.67) / (1) THE TEST: `moved` is 0, a count over the bed's two seeds of places a pillar moved; the test's own l.147 to l.148 say that such a change shows on this line / the rider and field builder (7945cd6fef) / nothing.
+3. O3204 / `tests/sim/integration/bed-look.test.ts` l.103 (0.67) / (1) THE TEST: l.100 rides the data's own start, l.101 the list's closest row (`tests/sim/contract/field-zoom-data.ts` l.18, `CLOSER`); with the stored row the closest the two are one view ("expected 6.03 to be less than 6.03") / the contract builder, the bed (67edee6f60) / nothing.
+4. O3205 / `tests/sim/rider/camera-foot-ease-clauses.test.ts` l.118 (0.67) / (1) THE TEST: l.109 reads the hold's foot back from the window shown, which is true only where the hold is reached; on phoneSideways under the captioned bar it is not (MEASURED, see row 7) / the rider and field builder (4aa533ac5b) / see Beside (a).
+5. O3205 / the same file l.129 (0.67) / (1) THE TEST: the same read back on every step of the ease ("phoneSideways bar to captioned, step 71") / the same owner / see Beside (a).
+6. O3205 / the same file l.149 (0.67) / (1) THE TEST: the same read back ("phoneSideways captioned to bar and back, step 48") / the same owner / see Beside (a).
+7. O3206 / `tests/sim/rider/camera-tray-windows.test.ts` l.193 (0.67; 4 tests: Walled Courtyard and Bridge, phoneSideways, captioned and twin) / (1) THE TEST: l.193 asks the wall's face at the hold's most (`mostUnder`, l.112) once he rests at the top wall. MEASURED: the view is 17.757 by 8.191 L; the hold's bound (`src/sim/rider/index.ts` l.788) lies at y -17.979 (captioned) and -17.999 (twin), the window's middle rests at -17.968 and the bound does not touch it: the hold is not reached, and the wall's face stands 1.489 and 1.468 L under the foot where the hold stops it at 1.5. On the same window the runner's bar is held at 1.5, and at 0.75 all three are / the rider and field builder (75c6d39a4a) / see Beside (a). The test counts 105, 106 and 108 are the list of l.309 (`BITTEN`), which reads the zoom a run starts at.
+8. O3207 / `tests/sim/rider/holed-ride.test.ts` l.243 (0.67) / (1) THE TEST: l.243 sets the patched ride beside a twin with no patch and takes the twin's speed for his own. MEASURED on tick 119: the patched knight rides 3.4 (the share 0.85 of the 4.0 the twin rode on the ticks before, as `src/sim/rider/words.ts` l.81 to l.93 says), the twin 3.68, and the twin is hit on that tick (a Graze by contact, from body 4) / the rider and field builder (fcb5830fa7) / see Beside (c). What takes 0.32 of the twin's speed on the tick of the hit: NOT MEASURED.
+9. O3208 / `tests/sim/rider/ridge-ride.test.ts` l.234 (0.67, seed 20261202) / (1) THE TEST: the door of the asking is laid in no state (the head, l.24 to l.25; l.126 to l.143). MEASURED at the ridge's end, tick 274: a live hazard of an enemy's card stands in the state (Hook, live from tick 270 to 276), and with the test's door there is no way out; on seed 20261203 there is none such, and a way out / the rider and field builder (7382682fef) / nothing: a player never meets the door.
+10. O3209 / `tests/sim/field/schedule-held.test.ts` l.225 (0.83, seed 3) / (1) THE TEST: l.225 asks every waiting breakable laid on the one tick after the test's solid is gone; the bed (l.178 to l.196) proves the first one's place alone, and each one tried again has a draw of its own (`src/sim/field/index.ts` l.444, l.481 to l.488). MEASURED: one is laid, the next finds no legal place off the screen on that tick and waits with the food behind it (l.442 or l.461, which of the two NOT MEASURED; l.419 to l.420: "tried again on the next tick of the wave clock"); one tick later all three lie / the rider and field builder (93a332f05b) / a breakable one tick of the wave clock later, as the rule says.
+11. O3210 / `tests/sim/integration/chest-lift-ride.test.ts` l.249 (0.83, seed 20261203) / (1) THE TEST: a count of the ticks on which the never-told knight of one seed still rides the velocity he rode in on (3, asked more than 4); the test's own l.243 to l.245 say where it does not hold. The file is green at 0.67 and at 1.00 / the contract builder, the bed (fa41cfdf5d) / nothing. What turned him inside the watch: NOT MEASURED.
+12. O3210 / the same file l.268 (0.83, the same seed) / (1) THE TEST: by its own name "AS BUILT, no rule of the plan" (l.36 to l.37, l.260); it follows from row 11 / the same owner / nothing.
+13. O3211 / `tests/sim/integration/director-words-ride.test.ts` l.126 (0.83) / (1) THE TEST: a count of what one seed's ride of the bed's kiter met (the head, l.9 to l.12: "counted and not typed ... or a claim is empty"). The beat ran and named its role (l.124, l.125 green); no body of that role stood in its tell inside a beat (`src/sim/director/index.ts` l.90 to l.99), and no line I read asks one. The kiter looks a share of the view (`tests/sim/integration/bed.ts` l.827 to l.829), so his ride is another at each view; green at 0.67 and 1.00 / the contract builder, the bed (9601569105) / nothing. Which body told when: NOT MEASURED.
+14. O3212 / `tests/sim/integration/ring-walled-ride.test.ts` l.134 (0.83, the Computer's window, seed 20261203) / (1) THE TEST: a fact of one seed's ride under the test's own cap of steps (l.113, l.127): the kept-alive kiter does not kill the first boss in 25,200 steps (the rest 12,218 ticks); seed 20261202 kills it on tick 16,673. Every clause of the camera in the file is green (20 of 21) / the contract builder, the bed (0ab451e3b1) / nothing.
+15. O3213 / `tests/sim/integration/run-clear.test.ts` l.78 (0.67, 0.83) / (1) THE TEST: one pinned seed, `CLEAR_SEED` of l.44, found among sixty "at the data's own start" (the head, l.13 to l.16, l.24 to l.26); the gatherer of that seed dies (wave clock 496.68 s at 0.67, 522.37 s at 0.83). The head's l.29: "the gatherer is the bed's rider and no measure of balance (R50)". Stored: a Clear in 54,929 calls / the contract builder, the bed (d10454abf0) / nothing.
+16. O3213 / the same file l.91 (0.67, 0.83) / (1) THE TEST: 1 boss of 2 killed on the same ride; it follows from row 15 / the same owner / nothing.
+17. O3213 / the same file l.99 (0.67, 0.83) / (1) THE TEST: his lowest health 0 on the same ride; it follows from row 15 / the same owner / nothing.
+18. O3215 / `tests/sim/rider/camera-foot-ease.test.ts` l.229 (0.67) / (1) THE TEST: l.229 asks the end of the ease "to the bit" against a run held under the new view; on phoneSideways from bar to captioned neither is held (row 7), and the two windows differ by 0.0000012 L / the rider and field builder (83e5baf101) / see Beside (a).
+19. O3215 / the same file l.248 (0.67) / (1) THE TEST: the same pair under Reduce motion, 0.0000001 L / the same owner / see Beside (a).
+20. O3215 / the same file l.292 (0.83) / (1) THE TEST: a claim typed of "the data's own start" (l.259, l.292: "at the data's own start no pair is such a one"); the pair it names, phoneUpright from bar to dread, is held by the same loop at the row 0.83 by name (l.264) and is green on the stored tree / the same owner / see Beside (b).
+
+#### Said apart: the four red at 1.00 too
+
+21. O3209 l.225 at 1.00 (seed 2): (1) THE TEST, the same as row 10. MEASURED: the food waits one tick more, then all three lie.
+22. O3212 l.134 at 1.00: (1) THE TEST, the same as row 14 (20 of 21 green; the boss not killed inside the test's cap).
+23. O3213 l.78, l.91, l.99 at 1.00: (1) THE TEST, the same as rows 15 to 17; the gatherer dies at the wave clock 600 s, in 46,589 calls.
+24. O3215 l.292 at 1.00: (1) THE TEST, the same as row 20 and the same pair (phoneUpright from bar to dread).
+25. O3215 l.341 at 1.00, new: (1) THE TEST: a claim typed of the data's own start (l.339, l.341: "At the data's own start every one is of a window taller than wide"). At 1.00 six pairs of windows not taller than wide are such: ipad from bar and from dread to captioned and to twin, phoneSideways from bar and from dread to twin, for his paint in the fall of the death moment. The same six are held by the same loop at the row 1.00 by name (l.313) and are green on the stored tree / the rider and field builder / see Beside (b).
+
+#### Said apart: O3214, stored-rides
+
+- What skips both tests: `tests/capture/not-judged.setup.ts` (row O2013; the runner's `setupFiles`, `vite.config.ts` l.73; 0643fca9fd). Where a file of the data set on disk is other bytes than the MANIFEST names, it skips the cases of any test file from its first reading of a stored ride on. `stored-rides.test.ts` reads `replays/` and `judged/` at l.50 to l.57, before its cases, so both are skipped, with the reason NOT JUDGED.
+- Whether that hides a red: NO red of the game. The red floor reader 5 had at l.103 is a ride made at 0.75 played on other settings under a MANIFEST that still names the old data; the setup's head (l.5 to l.11) names that case, and the lead's ruling for it is "NOT JUDGED, by name ... never as a pass".
+- What the skip costs: the first test (l.93 to l.95, "there are stored rides to hold") plays nothing and would pass at every row; it is skipped with the other (the setup's head names this cost).
+- MEASURED here, with the row in memory and the disk as the MANIFEST names it: 1 passed, 1 skipped at each of the three rows. On this head the data set is another than the stored rides' (rows O3161, O35, O2004), so the loop refuses each by name and l.97 skips the play (`skipIf`). That is what a row turned WITH the MANIFEST made anew gives on main too: no stored ride of the new data set until the rides are made anew.
+- What stays unproved at a turned row: that a ride made at that row plays back to its own checkpoints. No stored ride of such a data set exists.
+
+#### Said apart: O3177, six-rides l.405 at 1.00
+
+- (1) THE TEST, one pinned seed: I read it as the bosses' builder does. `PARTING_SEEDS[0]` (l.136, used at l.398) is "the first seed on from the bed's whose lock rule 2 slides", found by a scout at the stored view (the head, l.48).
+- The run's own line at 1.00: seed 20261206, the kiter, the ring locked on tick 18,180, 0.00 L off the knight, rule 2's spot 0.00 L off him. The ring locks round him (l.403 green); rule 2 slides nothing on this ride, so l.405 has nothing to show.
+- Owner: the bosses' builder (cb514fc8b4). A player sees nothing: the ring is where the rule puts it.
+
+#### Beside: what the game does at a turned view, by a rule as written
+
+(a) At 0.67 on a sideways phone, Walled Courtyard and Bridge (levels 3, 5, 6, 8, 9; not Level 1), under the captioned and the twin bar: the top interface's foot is 3.84 and 3.87 L at 1.00x, 2.57 and 2.59 L of the window's 8.19 L. The knight at the top wall rests with the wall's face 1.489 and 1.468 L under the foot; the hold (`src/sim/rider/index.ts` l.786 to l.792; BALANCE-feel.md l.175) would stop it at 1.5 and is not reached. The wall comes no farther in than the rule allows. A player sees 0.011 to 0.032 L less of the parapet than the hold's 1.5 L.
+
+(b) At 0.83 and 1.00 the limit of the ease that row O1393 holds "left as built" (`tests/sim/rider/camera-foot-ease.test.ts` l.253 to l.258) reaches pairs it does not reach at 0.75: at the top wall of a walled map, when the bar is told deeper by more than the room over his paint, his paint is over the new foot's line by no more than what is past that room, for less than the ease's time. At 0.83 and 1.00: phoneUpright from bar to dread, as he rides. At 1.00: the six pairs of row 25, in the fall of the death moment. At no row is it a change the level LA1.3 itself tells (l.293, green at each row).
+
+(c) At 0.67 on the bed's first level the view is 12.06 L square, its edge 6.03 L from the start. The twin of row 8 rides straight down from his first step and is grazed by a body's contact on tick 119, at 0.35, 6.03, he at 5.66. The spawn's place follows the screen's edge at every view; at 0.67 that edge is nearer. Whether 0.75 leaves the same ride clear by much: NOT MEASURED.
+
+#### Scratch
+
+- `/tmp/hz` (1 MB; the config, three scripts, `out/`, `pout/`, `probes/`, a link to the clone's `node_modules`): outside the clone, mine, of this lot. It stays until K1 says yes to its removal.
+- Free disk 3,077 MB.
+
+### LOT IV, as handed to the keeper at 6:32 PM MT (the file whole)
+
+### LOT IV, the data's builder to the keeper
+
+Tree read: my seat's, which differs from main c8fa7029 in 0 paths under `tests/lands`, `src/sim`, `tests/sim`. Every run is in memory (the row `field_zoom_start` laid over `src/data/settings.json` as the module loads; a line's files laid over `src/` the same way); no file of the clone is turned. Nothing is cured. MEASURED means a run of mine this evening; READ means lines read, no run.
+
+#### Part 1, my own rows
+
+- O3161, the data's first half: BUILT, the hand-in is `8cab969176` on `agent/pipeline_builder-o3161-names` (pushed; noted by the lead in pb76 (1) and pb77 for the lot after the seventh). `views.landRuleAttacks` holds `boltSide_L` 0.45 and `ramSide_L` 0.6; 8 files; red first in `tests/data/seam-names.test.ts` (+8 lines); `src/sim/enemies/formation.ts` not touched: the swap is the sample mapper's. The data set moves by it, so by pb76 (1) it lands with the MANIFEST made anew. Head `a46370cf` (rows O35, O2004) sits 5 commits over it.
+- O3114, which test holds it: `tests/ui/door-twins-carried.test.ts` (new in `013697aa`, 155 lines), its entry l.83 `{ row: 'O3150', screen: 'pause', list: ofShared('pause'), whole: true, of: ['pause_build', 'pause_stats'] }` with its four clauses l.116, l.124, l.137, l.146. It stands there under the row name O3150 (the Pause's second half), not O3114; the commit carries 48 `pause_stats` layout files (24 under `pipeline/compose/layouts/pause/`, 24 under `src/ui/layouts/pause/`). `013697aa` is HELD by rule C's two cures (pb76 (2)).
+
+#### Part 2, the reading: 6 red lines, all THE TEST, none THE GAME
+
+### tests/lands/la5/twin-second-lane.test.ts (row O3148): 3 red lines, on the enemies' builder's line alone
+
+Runs at this file (28 clauses):
+
+| src laid | row 1.00 | row 0.75 (stored) |
+|---|---|---|
+| main's | 28 of 28 | (floor reader 1: 28 of 28) |
+| main's + the 12 files of `src/sim/enemies/**` of f6d80445 | 28 of 28 | 28 of 28 |
+| main's + `src/sim/director/index.ts` of f6d80445 alone (joined with main's by a three-way join in memory, 0 clashes, 82 lines) | 28 of 28 | not run |
+| main's + all 13 | 25 of 28, 3 failed | 28 of 28 |
+
+So the red is met only with BOTH halves of f6d80445 laid, at 1.00 alone. It is the same three clauses floor reader 5 names (the card's l.292, l.294, l.296; the test's l.207, l.238, l.260).
+
+MEASURED in that ride (LA5.8, the cast of tick 30636): the second lane the game lays is the contract's box, middle 263.128, -8.032, half-length 0.7531 L, half-width 0.8 L: 1.506 L long and 1.6 L wide, beginning 0.8 L from the Ettin's middle on the rider's side (he stands at 264.351, -8.988 from tick 30773 through the tell); told 78 ticks, run 12 ticks, he stops 0.8 L short of its far end, then the open Wall Stun (ticks 30864 to 30972). The first lane's box: half-width 0.8.
+
+1. l.218 ("the second lane's near end from the Ettin's middle": 1.5538 for 1.5062) / THE TEST: the reader `laneLine` of `tests/lands/la5/boss-cards.ts` l.101 to l.106 takes a box whose half-length is less than its half-width as a line ACROSS it (l.105, l.106), so the short lane is read a quarter turn round, with r 0.7531 for 0.8. The box itself begins at the body's front and runs at the rider. Owner: land 5's builder (`boss-cards.ts` 6b8d5ef5c9; the test ba0d2ca058). A player meets a short lane from the Ettin's front toward the rider, as wide as the first.
+2. l.255 ("the Ettin's place at the second run's end, from the lane's far end": 0.0663 for 0.001 at most) / THE TEST: the same reader: the far end it gives is the turned line's. By the box he ends 0.8 L (his half-width) short of the box's far end, as on every lane. The same owner. A player meets the run ending at the wall and the Wall Stun.
+3. l.273 ("the second runs of the ride that ended short of it": 0) / THE TEST: a count of one steered ride (l.260: "the steered ride shows both"): this ride has 1 cast with a second lane and it ends at the wall. The same owner. A player meets nothing.
+
+Whether his head or the test is the cause: BOTH TOGETHER. His line moves the ride (the director's half changes when things come; with it alone the ride at 1.00 already shows 3 casts with a second lane where main's shows 4); on the moved ride a second lane shorter than it is wide is met, and the test's reader cannot read such a box. NOT MEASURED: which of the 12 files of the enemies moves the ride the last step; whether main can lay so short a second lane on another seed (the reader would turn it the same way: the fault is not his line's).
+
+### tests/lands/la7/huntsman-snap.test.ts (row O3234): 3 red lines at 1.00 on main (3 failed, 15 passed of 18; green at 0.75)
+
+MEASURED at 1.00 on LA7.6 (the map's bounds -18 to 18 each way, the view 18.00 L square, its middle held at 10.5 by the wall so it shows 1.5 L past the wall):
+
+4. l.446 (seed 20261203, BAND: 0 Orbits for 1) / THE TEST: the clause asks that the bed's rider is told an Orbit on every ride (the head, l.29 to l.31: "MEASURED Dec 9 ... is told one Orbit in that time, seldom two", a ride's fact of the stored row). At 1.00 the bed's rider keeps to the map's right wall (his middle at x 17.64) and the Huntsman follows along it at x 17.57, 0.43 L from the wall. The card's When held on 669 ticks (the knight within 3.10 L on each; first tick 803) and on each of the 669 the start was refused by one gate alone, `inFull` (`src/sim/enemies/elites/play.ts` l.1184 to l.1192; ENEMIES-behaviours.md l.37, "A tell starts only when the full hurt shape is readable"): the ring's painted box (3.10 + `mark_paint_outset_L` 0.47) would reach x 21.14, past the view's edge at 19.5. He told 4 Glamour Spear-Vaults and was withdrawn at tick 2701 (the boss's warning). At 0.75 the same seed is told its Orbit at tick 207, near the map's middle. Owner: land 7's builder (6fbf0cfccc). A player meets: a Huntsman who vaults and tells no Orbit while he stands that near the wall; see Beside (d).
+5. l.473 (seed 20261203, PAST: 0 Orbits for 1) / THE TEST: the same ride as 4 up to the Orbit that never comes / the same owner / the same.
+6. l.475 (seed 20261202, PAST: "expected 3.385 to be greater than 3.42") / THE TEST: the steer of the PAST knight (l.209 to l.213) rides the line from the boots through where he stood, with no reading of the map's bounds. The Orbit is told at tick 1956 with the knight at 17.424, 13.235 (2.862 L from the boots at 15.187, 15.021), 0.576 L from the right wall; the point 3.74 L out lies past the wall (x 18.11), he stops on the wall at x 17.64 and slides to y 12.688, 3.385 L from the boots, and stands there from tick 2004. The Orbit lands on him once at tick 2013 (his hurt circle, 0.32, reaches 3.065, inside the band's rim 3.10): the card's rule. The hand held the start 4 ticks for a place (ticks 1952 to 1955) and began it on 1956. Owner: land 7's builder. A player meets: an Orbit told with the wall close behind him; straight back is shut, along the wall is open (0.05 L more along it clears his hurt circle: he stood 9 ticks before the strike), and the dive inside 2.10 L is open (the card's l.456 names both ways).
+
+Floor reader 5 counts 20 clauses, main's file gathers 18 (floor reader 1 and I both): UNKNOWN why, I do not hold his head.
+
+#### The three causes of LOT HZ I called NOT MEASURED
+
+- O3207 (`tests/sim/rider/holed-ride.test.ts` l.243, 0.67), what takes 0.32 of the twin's speed on tick 119: READ, by the numbers: 4.0 x `rider_small_crowd_mult` 0.92 = 3.68, one small body overlapping him (`src/sim/rider/stand.ts` l.98; BALANCE-feel.md l.249, "Each simultaneous small-body overlap multiplies knight speed by rider_small_crowd_mult = 0.92"); the body is the one whose contact grazes him on that tick (body 4). No probe was run for it.
+- O3210 l.249 (`tests/sim/integration/chest-lift-ride.test.ts`, 0.83, seed 20261203), what turned the never-told knight inside the watch: MEASURED: nothing turned him. His way is the same on all 14 ticks of the watch (0.99875, -0.04999). His velocity is the one he rode in on (3.995, -0.200: 4.0) on 3 ticks (7542, 7544 and one more) and 3.6754, -0.1840 (4.0 x 0.92) on the 11 others (7543, 7545 to 7554): one small body overlaps him, the same rule as O3207. The test's l.243 to l.245 name "a solid ... in his way" as where the count does not hold; here it is a small body's overlap. Still THE TEST: a count of one seed's ride (3, asked more than 4).
+- O3211 (`tests/sim/integration/director-words-ride.test.ts` l.126, 0.83), which body told when: MEASURED: the lesson's beat (role Pack Flanker) ran ticks 3600 to 4679; up to 11 bodies of the role stood in it, the nearest 1.69 L from the knight, and none was in a tell on any call of the beat (11,718 body-calls, all with no act). The role's first tell came at tick 5312, 632 ticks after the beat's end. At 0.75: 16 bodies, the nearest 0.53 L, the first tell at tick 4038 (noted 4039). Still THE TEST: a count of what one seed's ride of the bed's kiter met.
+
+#### Beside: one more thing the game does by a rule as written, for the lead to weigh
+
+(d) Row O3234, `src/sim/enemies/elites/play.ts` l.1184 to l.1192 (ENEMIES-behaviours.md l.37) beside ENEMIES-elites.md l.453 ("Clipped at solid boundary walls only"): a Huntsman who stands nearer a map's wall than 2.07 L (3.10 + 0.47 of paint, less the 1.5 L the window shows past the wall) tells no Chain-Snare Orbit, because the ring would not lie whole in the window; the part that keeps it out is the part the wall clips. MEASURED at 1.00 on LA7.6 (669 ticks refused, none begun). At the other rows: READ, not run (the 1.5 L past the wall is the camera's at every row). A player who keeps to the wall is never told the Orbit by a Huntsman who follows him along it.
+
+#### Scratch
+
+- `/tmp/hz` (2 MB: the config, the scripts `iv.sh` to `iv8.sh`, `out/`, `pout/`, `probes/`, `en/` and `mf/` (the 13 files of f6d80445 written from my own store), `pl/` (a copy of play.ts with counters), a link to the clone's `node_modules`): outside the clone, mine, of lots HZ and IV. It stays until K1 says yes.
+- One fetch was made by K1's road: 1 blob (a1d98576cb, `src/sim/enemies/index.ts` of f6d80445, 181,472 B), free 3,057 MB before and after. f6d80445 itself stood in my store; no line was fetched, no ref moved.
+- Free disk 3,076 MB.
+
+### LOT KF, as handed to the keeper at 7:45 PM MT (the file whole)
+
+### LOT KF: a reading of 15 rows in the data's builder's store
+
+Read Dec 11, 2026, 7:38 PM to 7:45 PM MT by the data's builder (`/root/pipeline_builder`), for the keeper. Nothing built, nothing closed, no fetch.
+
+#### How it was read, and what that cannot say
+
+- Store: `/home/user/workspace/dusk-knight`, whole history, not shallow, 725 lines of `origin` as last read (not read anew: a line pushed since my last fetch is NOT in this reading). Main: c8fa7029d88c70e47457b27133c6221084672c38.
+- Per row: (1) every commit of any line whose message names the row's id, each tried by `git merge-base --is-ancestor <sha> c8fa7029`; (2) the paths of those commits; (3) the names of the files under `pipeline/compose` and `src/ui/layouts` on main and on each head of my store that is not main; (4) where a test holds the matter on main, its last run on my seat tonight (tests/ui whole, on main + my 18 lesson files).
+- LIMIT: a commit that builds a row without naming its id in its message is not found by (1). A carry made anew as one commit (as `agent/screens-2-seventh` is) is another sha: NOT UNDER by ancestry says nothing of whether main holds the same content; where I say main holds or lacks a file, I read main's tree for that path.
+- NOT HELD in my store, so nothing said of them: 9a2b6e9044be30002c6783d7991711bcd9662077 (G2's carry of O2812), dab8950b (floor reader 7's line), 8a551dcc.
+
+#### The heads of my store that are not main and hold composed forms or carried layouts
+
+| Name here | Head | What it is | Over | Composed forms and carried layouts it holds that main lacks |
+|---|---|---|---|---|
+| A | 7590b63af39182dff47488960c700947f5b4c6aa | the app's builder's head for the seventh ("Report: the head for the seventh, acc95496"); held in my store under my join eb31f55a; its own line's name is not a line of my store: UNKNOWN | merge-base with main d3fe094b; 317 commits not under main | `pipeline/compose/layouts/settings/` 60 A and `src/ui/layouts/settings/` 60 A (5 Save forms, not approved: `save_cannot_save_export_done`, `save_no_run_cannot_save_export_done`, `save_no_run_cannot_save`, `save_no_run_export_done`, `save_no_run_read_only`; G2's 8 commits of O2812 ending 30a866cf); `src/ui/layouts/pause/` 24 A (O3043); `pipeline/compose/moments/settings.py`, `src/ui/carry/settings.json` M |
+| C1 | c610375e (`agent/pipeline_builder-o3150-chest`), mine | O3150, over A by the join eb31f55a (`agent/pipeline_builder-o3150-join`) | A | over A: `chest` 312 + 312 (26 forms `chest_*_keys_not_approved`, `chest_*_pad_not_approved`), `level_up` 192 + 192 (16 forms `hand_*_keys/_pad_not_approved`), `settings` 450 + 450 (the groups', the focus's and the Save forms' `_keys/_pad_not_approved`) |
+| C2 | 62eab43d (`agent/pipeline_builder-o3154-caps`), mine, HELD by rule C | O3154, over C1 | A | C1's and `loadout` 48, `outfitter` 210, `stable` 273, `store` 634, `world_map` 138 composed, with their carried twins |
+| C3 | 013697aa (`agent/pipeline_builder-o3170-caps`), mine, HELD by rule C | O3170, over C2 | A | C2's and `campaign_ending` 21, `credits` 84, `delete_save` 42, `import_save` 126, `mount_won` 168, `pause` 48, `remap_keys` 21 and more |
+| C0 | 4ee57b0f (`agent/pipeline_builder-o3150-caps`), mine | O3150 before the join | 567ee9a4 | `level_up` 192, `settings` 378, `pause` 24 |
+| L | fd1a1524b700641f3820dcfc1eba5881f4dca4e6 (`agent/pipeline_builder-o3191-mouse`), mine | O3191 | c8fa7029 | `teach_captions` 18 + 18 (the mouse's two lessons of the ride on the three touch families) |
+
+C1, C2, C3, C0 and L build caps and device twins (rows O3150, O3154, O3170, O3191). None of them was built for a row of this lot; where one touches a row's matter it is said in the row.
+
+#### The 15 rows
+
+Each line: row / BUILT on a head of my store that is not main / its paths under `pipeline/compose` or `src/ui/layouts` / what main c8fa7029 holds / what is left and whose hand, by my reading. MEASURED unless marked.
+
+| Row | Commits naming it (under main / not under) | Built on a head that is not main | Paths of `pipeline/compose`, `src/ui/layouts` | Main c8fa7029 holds | Left, and whose hand |
+|---|---|---|---|---|---|
+| O583 | 0 / 0 (the shas of its own line, 95925efa, 75e199a7, 12e25f35, f44de1ea, are all UNDER main) | NO, none found | on main: `pipeline/compose/layouts/main_menu/view_victory_not_approved_*` 12, `other_tab_view_victory_not_approved_*` 12, `cannot_save_view_victory_not_approved_*` 12, each with its twin in `src/ui/layouts/main_menu/` | YES: the 12 copies that name the row `seal` stand composed and carried (36 files of the three forms name `"icon": "seal"`); the planning's 12 `view_victory_*` still name the path `references/kit/parts/redraw/seal.seal.png` (12 files, byte for byte as the pick asks); `src/ui/binders/main_menu.ts` l.137 names `view_victory_not_approved` | Nothing of the composer or of a carry. Left by the row's own line: the pictures rendered and the planning's approval of the 12 copies (the planning's, through the lead). Whether the built page shows the seal: not read by me, UNKNOWN |
+| O904 | 1 / 1 (791638a5 under main: `tests/ui/O904-held.test.ts`; 79d86f6b on A names it only in passing, its one path `tests/ui/O573-held.test.ts`) | NO | none | The composer reads gradients (`src/ui/compose.ts`: `radialOf`, `washOf`, `edgeBands`, the sweep). `tests/ui/O904-held.test.ts` passed tonight and printed: 2626 carried files hold a plain element with a gradient fill; 19,056 told as a gradient, 84 flat: `boss_bar` 24 (repeating, 24 files), `chest` 60 (a stroke of its own, 12 files) | 84 pieces of two kinds, both in `src/ui/compose.ts`: the chest's ribbons (the app's builder's PICK there, "until its own rev") and the boss bar's repeating fill. The app's builder's hand. No composed form asked |
+| O1503 | 4 / 0 (22fe3d2f RED, 28ce04ca, c4b4bfb5, 6e1dfd5c: built by me as the hand lent, landed) | NO | none (`src/ui/menu-pictures.ts`, `src/ui/art-fill.ts`, `src/ui/item-art.ts`) | YES: the Land view's ground is its land's picture of the menus' pack, filling its box (`src/ui/menu-pictures.ts` l.25, l.78); held by `tests/ui/menu-pictures-fill.test.ts` (8 passed), `tests/ui/menu-pictures-laid.test.ts` (5 passed), `tests/ui/menu-pictures.test.ts` (7 passed), tonight | By my reading nothing of the build is left. Its close: a reader's still of the built page, which I have not seen (UNKNOWN), and the app's builder's one line as owner |
+| O1523 | 4 / 1 (ea103c64, 58376e6c, ed0d69d4, b1d403e0 under main; 02b016e3 on A) | IN PART: A holds 02b016e3, one path `tests/app/lists-finger-page-check.mjs` (a measure on the built page; main lacks the file) | none | `src/app/inputs/lists.ts`, `src/app/inputs/tap.ts`, `src/app/game.ts` with the two cures (a second finger on a list, a slider a finger drags); `tests/app/tap.test.ts`, `tests/app/slider-drag.test.ts` | The page check rides with A (the app's builder's line; who runs it: floor reader 8 by the row). What the owner still names not done of the touch lists: UNKNOWN to my store. No composed form asked |
+| O1549 | 0 / 1 (c13647cd, a report alone, `work/reports/cards_chests_builder.md`, on `origin/agent/signs-a-b093` c9214138) | NO for the show. BESIDE IT, not the row: C1 (c610375e, mine, O3150) holds 312 + 312 chest files, the caps' twins of the 13 moments | main: `src/ui/layouts/chest/` 156 files, 13 moments, the three peaks among them (`chest_peak_one`, `chest_peak_three`, `chest_peak_five`) | The composed forms of every moment, carried. `src/ui/binders/chest.ts` names the peaks, the lock-in and the burst (9 lines), `src/ui/flow.ts` 1 | The show itself (`src/ui/flow.ts`, `src/app/game.ts`, `src/ui/paint.ts`): whether main plays the moments in order is not read by me: UNKNOWN; the app's builder's, and the rules' side the cards and chests' builder's, by the row. No composed form is lacking |
+| O1722 | 1 / 0 (df803fd7, a record of the sheets' builder alone) | NO | main: `src/ui/layouts/codex_bestiary/` 140 files | The carried layouts with their wells; no picture bound (not read further) | Not the composer's: the sheets (the sheets' builder; his road asked of the lead, by the row), then the app's builder's binding. Whether any head holds the sheets: UNKNOWN |
+| O1723 | 1 / 0 (the same df803fd7) | NO for the pictures. BESIDE IT: C2 (62eab43d, mine, O3154, held by rule C) holds 210 `outfitter` and 634 `store` composed files, caps' twins, no picture | main: `src/ui/layouts/outfitter/` 120 files | The carried layouts; no picture bound (not read further) | As O1722: the sheets' builder, then the app's builder. UNKNOWN whether any head holds the cosmetics' pictures |
+| O1733 | 0 / 1 (29cc5423 on A) | IN PART, part (b): A holds 29cc5423, one path `tests/packs/sample-hit.test.ts` (main lacks it): the sample hit numbers of a pack page's made-up field are never drawn, held for the packs' own files | none | No file of `tests`, `src/ui`, `src/app` names the row | The one rule in one place for the 630 files of 16 screens (`src/ui/compose.ts`, the binders): not found on any head by the row's id; the app's builder's. What floor reader 3 named as left at rev 247 is not in my store: UNKNOWN |
+| O2373 | 6 / 0 (843d7130 RED, 6895dbb9 CURE 14 binders, f00d2a31, 467d2c67, 09518037, 28ab9a2f) | NO | none (binders, `src/ui/own-rules.ts`, tests) | 17 of 44 files of `src/ui/binders` call `layPointedRules`; `tests/ui/binders/g2-pointed-rule.test.ts` | How many of the thirty screens still lay the rule by code after the thirteen: not counted by me, UNKNOWN; G2's own. No composed form asked |
+| O2662 | 6 / 0 (ac671f3b RED, 1819e1f4 GREEN, 64345bd4, 5b48da8a and two more) | NO | none (`src/ui/compose.ts`, `tests/ui/compose-fade.test.ts`) | The cure 1819e1f4 and `tests/app/row-fade-follows-owed.test.ts` (the same blob on main and on A); no line of `tests/tools/skips.list.ts` names the row | By my store the cure is on main. A run of `tests/app/row-fade-follows-owed.test.ts` on main closes it or names what is left: not run by me (UNKNOWN); the app's builder's, or a floor reader's run |
+| O2673 | 4 / 0 (34cb4279 RED, a682d5d7 the cure by the shift, 3e9a1d46, and a rev of the list) | NO | main: `src/ui/layouts/teach_captions/teach_first_hand_*` 12, `teach_second_hand_*` 12, the planning's, not moved | The shift (the hand under a lesson starts lower) and ONE place of expected fails: `tests/tools/skips.list.ts` l.644, `EXPECTED FAIL O2673` of `tests/app/first-hand-lesson-windows.test.ts`, 15 tests (4 + 2 + 9 cells), lifted by O2747 | The 15 cells: a file that holds the plate where the hand now stands. By l.644 either the composing of `level_up.py` carried into the build (not ordered) or the planning's own `teach_second_hand_*` with a tools' plate. A not-approved copy composed by the build would be MINE (`pipeline/compose/moments/teach_captions.py`), on an order; none is built on any head. NOTE: C1 holds 192 `level_up` hand forms (caps' twins, O3150): they do not move the hand |
+| O2750 | 6 / 0 (0cbe3b34 RED, 4435a925 the cure, 604b18af, and records) | NO | none (2 binders, `tests/ui/binders/first-hand-lesson.test.ts`) | The cure: the build strip under a lesson's plate is not drawn on that hand (the owner's PICK), 4435a925 | By my store the cure is on main; its owner's one line or a run on main closes it (the lead's pm262 says the same). Nothing of the composer |
+| O2755 | 6 / 0 (85ad9e81 RED, 867483c2, dd1d4335, d47ca0e8 and two revs of the list) | NO | none (binders; `tests/ui/level-pane-own-card.test.ts`, `tests/ui/banish-pane-own-card.test.ts`) | The cure: the pane beside the rows says the player's own card, dd1d4335 over 867483c2 | As O2750: by my store on main; G2's one line or a run closes it. Nothing of the composer |
+| O2799 | 0 / 5 (40da4746 CURE, d1a54b46 RED, 2aecf068, 9f29d804, 1f813622: all on A; c0565e72 of its line is UNDER main) | YES: A, 7590b63af39182dff47488960c700947f5b4c6aa. 40da4746 holds `src/app/save-group.ts` (main lacks the file), `src/app/core.ts`, 4 tests of `tests/app`; the composed forms it shows are G2's of O2812 on the same head | on A: the 60 + 60 Save forms named above (`save_no_run_*`, `save_cannot_save_export_done`) | The planning's `save_cannot_save`, `save_read_only`, `save_browser_scope`, `save_no_run` carried (12 each). `src/app/core.ts` l.1850 to l.1863 opens a form by the save's trouble and says `save_no_run` is NOT OPENED, waiting "for a composed form that holds both" | The landing of A's 40da4746 with the Save forms of O2812. Whether G2's carry 9a2b6e90 holds 40da4746's content too: not in my store, UNKNOWN (G2's or the lead's line). No further composed form asked of me |
+| O2919 | 2 / 0 by id (two revs of the list). By its matter, not its id: a1a7c9a2 (floor reader 7's RED, carried, `tests/app/controller-rows-by-attached.test.ts`, 2 tests) and b76bda9f (CURE, `src/app/core.ts`: on a touch window the controller is asked before the keyboard): both on A, not under main | IN PART: A holds the first two tests and their cure. The THIRD test (the rows shown with no controller attached) was left on dab8950b, which my store does not hold | none on A for it. On main, the Controls forms: `group_controls_computer`, `group_controls_touch` (planning's), `group_controls_computer_not_approved`, `group_controls_touch_remap_not_approved` (`pipeline/compose/moments/settings.py` l.8 to l.17). C1 adds only their `_keys`/`_pad` twins | Main lacks `tests/app/controller-rows-by-attached.test.ts`. No form of main or of any head of my store is named for "no controller attached" on the computer and the iPad; which rows each form of main holds I read from the notes of `settings.py` alone, not from the files | The composed forms of the Settings without the controller's four rows are NOT BUILT on any head of my store. By the row's own line they are mine (the data's builder), with the app's builder for the binding; the row stands under the lead and has not been ordered of me. If it is laid on me: red first with floor reader 7's third test |
+
+#### In short
+
+- Built on a head that is not main, whole or in part: O2799 (A), O2919 in part (A), O1523 in part (A, a page check), O1733 in part (A, part (b)). All four on ONE head: 7590b63af39182dff47488960c700947f5b4c6aa, the app's builder's head for the seventh.
+- By my store already on main, awaiting a line or a run and no build: O583, O1503, O2662, O2750, O2755.
+- On main in part, with a named rest: O904 (84 pieces), O2673 (15 cells, expected fails under O2747), O2373 (count UNKNOWN).
+- Not the composer's matter by my reading: O1549 (the show), O1722, O1723 (the sheets).
+- Would fall to my hand if ordered: O2919 (the Controls forms without the controller's rows); O2673's not-approved copies, if that road is picked.
+
+### LOT KU, as handed to the keeper at 8:24 PM MT (the file whole)
+
+### LOT KU, the data's builder to the keeper (Dec 11, 2026, 8:24 PM MT)
+
+Free disk 3012 MB. Calls at GitHub in the lot: 4 (two reads of dab8950b's test, one tree, one compare). No fetch of main.
+
+#### (1) O3114: BUILT, on a head HELD by rule C; not on main
+
+- MEASURED in my store: `pipeline/compose/layouts/pause/pause_stats_keys_not_approved_*` 12 files and
+  `pause_stats_pad_not_approved_*` 12 files, with their carried twins under `src/ui/layouts/pause/`, on
+  013697aa (`agent/pipeline_builder-o3170-caps`, mine). Its test: `tests/ui/door-twins-carried.test.ts` l.83.
+- That head is HELD by rule C (the lead's pb76 (2), pb77) until the two cures ordered of the app's builder and the
+  sheets' builder stand under it. It rides in no round until then.
+- MEASURED on main c8fa7029: no `pipeline/compose/layouts/pause/` at all.
+- A SECOND MAKING stands beside mine, by the lead's pb69: the screens' second helper's
+  `pause_stats_key_caps_not_approved` (12) and `pause_stats_focus_tab_not_approved` (12), each also behind the two
+  doors (`cannot_save_`, `other_tab_`: 12 apiece). MEASURED at GitHub (one tree call): the folder
+  `pipeline/compose/layouts/pause` of bdb795d31b68e9d028f5c0e414f820b6081cbc40 (`agent/screens-2-chest-show` by
+  ls-remote) holds 10 moments, 120 files; that head is 162 commits ahead of main, 0 behind. Not in my store.
+- So the row names two heads, not none: 013697aa (mine, held) and bdb795d3 (his). Which of the two names stands is
+  not mine to pick. A head over main with my 24 files alone is possible on order; NOT begun.
+
+#### (2) O3161: YES, names given, the swap built on them
+
+- Names: `boltSide_L` (0.45) and `ramSide_L` (0.6) in `views.landRuleAttacks` (`src/data/views.json`; type
+  `LandRuleAttackMeasure` in `src/data/views.ts`). Head 8cab969176a0e91e98670a226d1c2020de58bef1 on
+  `agent/pipeline_builder-o3161-names`, 1 commit over c8fa7029, 8 paths, the data set moves (the lead's pb76 (1):
+  noted for the lot after the seventh, with the MANIFEST made anew by the landing builder).
+- Said to the sample mapper direct at 7:47 PM. STATED by him (8:03 and 8:05 PM): the swap stands over my head as
+  b4e2d77fb22768e579c8f48422c6b10340ebf8e5, his line `agent/land-rules-o3161` reads
+  2f6dd86c563a0b17af341d052fa08fb250f20ab6 (two commits over 8cab9691); my test 4 of 4 on his head; on my head ALONE
+  his `tests/sim/enemies/land-rule-measures-by-name.test.ts` fails 1 of 8, SO THE TWO HEADS LAND TOGETHER.
+- OWED BY ME, small: `tests/data/seam-names.test.ts` l.173 to l.174 says formation.ts "reads them by place"; stale
+  once his lands. Not begun.
+
+#### (3) O2919, the composed half: BUILT, red first, one head over main
+
+- Line `agent/pipeline_builder-o2919-keys-only`, 2 commits over c8fa7029:
+  RED 8a6cbb437c84784ebd3bde716f36a9e1ff4e444c (the test alone), CURE d77d5634205a5d2c2fe377616e2bdeb8192ea64f.
+- The app's builder's one line (7:51 PM): YES, the name stands: `group_controls_keys_only_not_approved`, the computer
+  alone, 3 files, not approved; his `settingsMoment` will ask the end `_keys_only` first on a window with no touch and
+  no controller. The binding and floor reader 7's third test (dab8950bd06cd097a2dcffab9ff49dec37f9c285) are his.
+  A touch window with nothing attached asks the planning's `controls_touch_only` (on main): his half, no composing.
+- RED: `tests/ui/controls-without-controller-carried.test.ts`, on main 2 failed, 1 passed of 3. After the cure 3 of 3.
+- THE CURE, 12 paths: `pipeline/compose/moments/settings.py` (one moment), 3 files under
+  `pipeline/compose/layouts/settings/` and 3 twins under `src/ui/layouts/settings/`
+  (`group_controls_keys_only_not_approved_computer[.json|_t125.json|_t150.json]`), `src/ui/carry/settings.json`
+  (30 moments, 287 layouts, 36 the build's own), `pipeline/compose/README.md`, `parts/SCREENS.md` and
+  `assets-src/ui-kit/owed/ICONS-OWED.md` (each by its own maker), my record.
+- MEASURED on my seat: gate `--prove` 302 equal to c8fa7029, 0 differ; lint PASS; the new test 3 of 3;
+  turned-pieces 53 of 53 (TURNED unmoved, 4339); carry 9 passed, 3 skipped of 12; parts-screens 6 of 6;
+  `ui_kit.owed.test.ts` 3 of 3; boot-mark-scripts and 8 files of tests/app on Settings and the remap 130 of 130;
+  `tsc --noEmit` clean. The whole of `tests/ui`: 405 files passed, 1 skipped, 2 failed (`paint-title.test.ts` 24 tests and the
+  `beforeAll` of `binders/codex_bestiary.test.ts`: the same two as on plain main on this seat, which holds no kit
+  originals; no verdict from here on those two).
+- NOT RUN FOR THE TREE: the kit's other tests and `node pipeline/art/ui_kit.trim.mjs --check` (no kit originals on
+  this seat; the lead's pr124 and pb80).
+- NOT PROVED: that a window asks the 3 files; nothing does until the app's builder binds.
+- PATHS OUTSIDE MY OWN FOLDERS on this head (the lead's pb80 (3) asks the owner's yes for each in my record):
+  `src/ui/carry/settings.json` and the 3 twins under `src/ui/layouts/settings/` and the test under `tests/ui/`
+  (the app's builder's: asked at the push), `assets-src/ui-kit/owed/ICONS-OWED.md` (the kit's builder's: YES at
+  7:41 PM, made by its own maker), `parts/SCREENS.md` (ONE QUESTION TO YOU: whose file is it, that I may ask the yes?).
+
+#### Next
+
+O3218 (the cards and chests' builder's key `run.card.hold_released`, by the pipeline over his
+ccc2f926725cda1a81bdee1f36a432ed69702982): begun now. Your cure lot of 8:14 PM (O3245, O3265) was withdrawn at 8:21 PM: nothing of it
+was begun, no file of src/sim/rider/ was opened for it. Then a row from you.
+
+## Dec 11, 2026, 7:56 PM MT: the Controls of the computer with no controller attached (O2919, the composed half; the keeper's LOT KU). 3 files composed, 3 carried, NOT APPROVED
+
+Line `agent/pipeline_builder-o2919-keys-only`, over main c8fa7029d88c70e47457b27133c6221084672c38: the red test alone
+(8a6cbb437c84784ebd3bde716f36a9e1ff4e444c), then this commit.
+
+- THE FINDING (floor reader 7, Dec 10; the lead's ruling as the row gives it): `game-plan/GAME-PLAN-settings.md` l.51 to l.54 show
+  the controller's four rows "while a controller is attached (LR394)". The app shows the Controls group by a composed form
+  (`settingsMoment`, src/app/core.ts), and every Controls form the computer could take held the four, so a player with no
+  controller was shown them.
+- RED FIRST: `tests/ui/controls-without-controller-carried.test.ts` (3 tests, on the carried files alone, first import
+  `./fit/limit-files`, no setting, family or number typed). On main: 2 failed, 1 passed of 3 (the computer at Text 100, 125, 150
+  holds no Controls form without the controller's rows; the other rows of `group_controls_computer_computer[_t125|_t150]`,
+  `mouse_control_mode`, `mouse_steer_hold_required`, `key_bindings`, stand in no form alone). After: 3 of 3.
+- THE CURE: one moment in `pipeline/compose/moments/settings.py`, `group_controls_keys_only_not_approved`, the computer alone,
+  state `group: controls, inputs: [pointer, keyboard]`, laid by the planning's composer as it lays a pointer and a keyboard:
+  Mouse control, Hold click to steer (with its reason line), REMAP KEYS. 3 files under `pipeline/compose/layouts/settings/` and
+  their 3 twins under `src/ui/layouts/settings/`; `src/ui/carry/settings.json` now 30 moments, 287 layouts, 36 the build's own.
+  Gate `lay.py settings --prove --ref c8fa7029`: 302 equal, 0 differ. Lint PASS. A row in the table of `pipeline/compose/README.md`.
+- MY PICK, WITH ITS UNDO (addendum 052, rules 1 and 2): the name `group_controls_keys_only_not_approved`. The app's builder said
+  yes to it at 7:51 PM MT (his `settingsMoment` asks the end `_keys_only` first on a window with no touch and no controller).
+  Undo: take the moment out of `settings.py`, remove the 6 files, `node src/ui/carry-screen.mjs settings`, run the two makers.
+- NOT MINE, NOT DONE HERE: the binding in `settingsMoment` and floor reader 7's third test (on dab8950bd06cd097a2dcffab9ff49dec37f9c285)
+  are the app's builder's; until he binds, no window asks the 3 files. A touch window with nothing attached asks the planning's
+  `controls_touch_only` (9 files, on main), no composing. A touch shape of the computer's size is not laid here.
+- MADE FILES, by their makers: `parts/SCREENS.md` (3639 to 3642 carried files, settings 284 to 287) and
+  `assets-src/ui-kit/owed/ICONS-OWED.md` (`make.py --check`: whole). `tests/ui/turned-pieces.test.ts`: TURNED stays 4339.
+- MEASURED on this seat: the new test 3 of 3; `tests/ui/turned-pieces.test.ts` 53 of 53; `tests/ui/carry.test.ts` 9 passed,
+  3 skipped of 12; `tests/tools/parts-screens.test.ts` 6 of 6; `tests/world/kit/ui_kit.owed.test.ts` 3 of 3;
+  `tests/page/boot-mark-scripts.test.ts` and 8 files of tests/app that name Settings or the remap: 130 of 130; `tsc --noEmit` clean.
+  The whole of `tests/ui` (408 files): 405 passed, 1 skipped, 2 failed, 24 tests failed: `tests/ui/paint-title.test.ts` (24) and
+  the `beforeAll` of `tests/ui/binders/codex_bestiary.test.ts`, the same two that fail on this seat on plain main for the kit's
+  originals it does not hold. No verdict from this seat on those two.
+- NOT RUN: `node src/ui/layout-names.mjs` (the app's builder's ffffbe9c, not on main; the file is not in this tree). It is owed
+  after this carry wherever the head is laid over his.
+- PATHS OUTSIDE MY OWN FOLDERS ON THIS HEAD, with the owner and his word (the lead's pb80 (3)): `src/ui/carry/settings.json`,
+  the 3 twins under `src/ui/layouts/settings/` and the test under `tests/ui/`: the app's builder's, who ordered the head ("lay it
+  red first over main and name me the sha", 7:51 PM MT) and whose terms of tests/ui the test keeps; `assets-src/ui-kit/owed/ICONS-OWED.md`:
+  the kit's builder's, YES at 7:41 PM MT to the file as its own maker makes it (the lead's kt56); `parts/SCREENS.md`: made by
+  `tests/tools/parts-screens.test.ts` alone, its owner asked of the keeper at the hand-in, the yes NOT YET HAD.
+- THE SAME FOR fd1a1524 (O3191, `agent/pipeline_builder-o3191-mouse`, which stays as it is): `src/ui/carry/teach_captions.json`: the
+  app's builder's, who laid the head by bytes on his line (7e413377) and handed it in (6dc74c7b1b8566091e0bdb59819c603d0fb6d627,
+  8:15 PM MT); his yes in so many words is asked at this push. `assets-src/ui-kit/owed/ICONS-OWED.md`: the kit's builder's, YES at
+  7:41 PM MT. `parts/SCREENS.md`: as above, asked, NOT YET HAD.
+- NOT RUN FOR THE TREE: the kit's other tests and `node pipeline/art/ui_kit.trim.mjs --check` (this seat holds no kit originals;
+  the lead's pr124: they ride with the cut of the lot in which the tip is laid).
+- STILL OWED INTO THIS RECORD (handed to the keeper as files, not yet written here): the four answers of 5:13 PM, LOT HZ, LOT IV,
+  LOT KF, LOT KC (stopped: the screens' second helper holds O2812), and the rest of LOT KU (O3114 built on 013697aa, held by
+  rule C; O3161 yes, names `boltSide_L` and `ramSide_L`, on 8cab9691).
+
+## Dec 12, 2026, 11:37 AM MT: a new thing tapped in the Store is new no longer (O3063, the keeper's pick 1338, a cure lot lent by the app's builder). No file of the data moves; `src/data/MANIFEST.json` does not move.
+
+**Why.** STATED (the keeper's pick 1338 of 10:30 AM MT, Dec 12): "O3063 FIRST, then O3081, one head a row over e6621f0f, the failing test first, inside the lent files alone." The rule: `game-plan/LEAD-RULINGS.md` LR430 (l.553), its point (1) as `game-plan/rulings/LR511.md` (17)(ae) amends it: "a thing is NEW from the moment it is revealed, won or granted until it has stood whole in view once in its own place ...; a focus or a tap on it counts as that. ... The tag keeps its place until that tab is left or the screen is closed ... A tab's NEW and Main's entry clear when nothing under them is new." MEASURED on e6621f0fdf6f2c4562263d43346b18fddb1ead77: no line of src took an id out of the account's `fresh`.
+
+**What moved.** On `agent/pipeline_builder-o3063-new-goes`, over e6621f0fdf6f2c4562263d43346b18fddb1ead77 (read 11:17 AM MT, Dec 12): the red first, 91cca2f9d2ab024ea377b6a4b30571df2e0d5634, `tests/app/new-badge-goes.test.ts` alone (floor reader 3's file to the byte from 127aec77bd9bd1330c98d9274a4aeb5d1595a7b7, blob 1f49aac55d0b9363b2b9c71c2e58282738d4481a). The cure: `src/ui/binders/store.ts` (`StoreView.tagged`; `SEEN_NEW`; `wearsTag`; `press`: the tile of a new thing asks the deed `{ type: SEEN_NEW, thing }` and keeps its tag, another tab drops the tags; `show`, `tabMoment`, `viewOf`), `src/app/core.ts` (one import; one branch of `done` between the kept ride's discard and `BIND_KEY`: the id leaves `fresh`, in the account kept in memory or through `saves.changeAccount`; a page that reads only writes nothing), and a new test of mine in the app's folder, `tests/app/new-badge-seen-roads.test.ts` (the owner's two asks of 11:21 AM MT and a third: a Confirm on the tile in focus; a page that reads only; a page without a save).
+
+**PICKS, the lead's to rule** (both marked PICK above `wearsTag` in `src/ui/binders/store.ts`, each with its undo; read by the owner of `src/app/core.ts` at 11:21 AM and 11:33 AM MT; named to the lead at 11:31 AM MT): (1) the tile keeps its tag after the tap until its tab is left or the Store is closed; undo: `press` gives the tile's step no `tagged`. (2) The NEW of the tab that stands keeps its place as long as a tile under it does; Main's entry clears at the tap; undo: `show` asks `isNew` alone. MEASURED why (2): the red's l.89 asks NEW drawn after the tap; in the wide window the found weapon's tile lies at y 727 in a stock 654 high, so its tag is laid and not drawn, and without (2) l.89 is red (11:22:30 AM MT).
+
+**MEASURED** (each over 91cca2f9 plus the cure, ONE vitest, `--fsModuleCache=false`): `tests/app/new-badge-goes.test.ts` alone: on 91cca2f9 3 of 3 red at l.93, l.104, l.116 (11:17:05 AM MT); with the cure 3 of 3 green (11:27:51 AM MT). `tests/app/new-badge-seen-roads.test.ts` alone: 3 of 3 green with the cure (11:29:24 AM MT); without it 2 of 3 red at l.94 and l.128 (11:30:11 AM MT). `tsc --noEmit` exit 0 (11:29:40 AM MT). The 44 test files that name the Store, its view, Main's badge, the sound's signals or the deeds beside the new one (list md5 c26cb6a47e3d24475021c8299dcf3c91): 44 of 44 files, 549 of 549 tests as the json counts them (548 passed and 1 expected fail as the reporter says it: `tests/ui/binders/wallet-room.test.ts` l.209, `it.fails`, not of this row), 11:31:14 to 11:37:07 AM MT.
+
+**NOT DONE, NOT MEASURED.** A thing that stood whole in view and was not tapped (the core knows no scroll; what stands in view is the page's to tell). A focus that only rests on a tile (the new test says in a line that it is not seen). The NEW of the Stable and of the Codex (the keeper's row O833). The built page in a browser: not opened. The whole of tests/: not run; the 44 files alone. Nothing was read or run on 02dfdff035c829feb1a1b9021385ca3a125d15e6; `src/app/core.ts` is one of the 21 knots of the second helper's join with it (STATED by the prober, 11:23 AM MT).
+
+**Owed lines of earlier pushes** (STATED here from my own reads at the push): O3341, `agent/pipeline_builder-o3341-peak` = caad137c at origin, pushed 8:16 AM MT, Dec 12; O3364, `agent/pipeline_builder-o3364-wyrm-chain` = 80fbfaf6cd17305d81baa4471497348285f88417 at origin, pushed 10:14:42 AM MT, Dec 12 (it moves `src/data/MANIFEST.json`).
+
 ## Dec 11, 2026, 3:01 AM MT: the banner's sentence is its first sentence alone (O2851, the lead's pb65). THE DATA SET MOVES: one string shorter, `b72d2bc3a41308c6a3e264a84d745f91f56c107f4e702f40383a4e5f05e9b982` to `c21d8cf6681dd23ba6fe28d3f00c177ba70d020527421c5f3b15d64dc40f7750`.
 
 **Why.** STATED (the lead's pb65 of 2:53 AM MT, Dec 11): "turn the pick of the key menu.save.changed in pipeline/words.picks.tsv to its first sentence alone, Saved progress changed., with its rows of pipeline/words-unread.read.tsv, in ONE commit". "Why: the scaffold builders measure of the banner; the plan (H7, game-plan/GAME-PLAN-exact-rules.md l.131) rules the case and gives no words, so the words stay a pick on row O2851." The measure is the scaffold builder's (his mail of 1:48 AM MT, STATED, not measured by me): "the sentence whole is set smaller by the painter in 110 of the banner's 156 carried files; \"Saved progress changed.\" alone fits as today's".
@@ -115,6 +1007,37 @@ Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = n
 **MEASURED after.** The three readers say 0 under every heading of the hand-read part (words 128 of 128 keys read, data 22 of 22, settings 143 of 143). pipeline/tests (the head's own text of soundtriggers.test.mjs): 331 of 331. `node pipeline/data.mjs --check`: src/data/ equals a fresh build, 99 files. NOT RUN: the game's tests (no file of the game or of its tests is changed; the three lists are read by no test: \"a list and no gate\").
 
 **The undo.** `git revert` of this one commit; the lists then say what they said before.
+## Dec 11, 2026, 4:52 AM MT: row O3043, the carry: the planning's `pause_key_caps` is carried for all four families at the three Text sizes (12 files). Head `agent/pipeline_builder-o3043-carry` over main caf5e0f3. NOT FOR MAIN ALONE: two cases of tests/ui/turned-pieces.test.ts are red on it by a held count that is the app builder's to turn.
+
+**Since then (written Dec 11, 2026, 6:19 AM MT).** (1) Main 567ee9a4 (round T65) is laid under this head by ONE merge, 98194ce3, on the prober's word of 5:59 AM MT: parts/SCREENS.md made anew by its tool (3651 carried files, 149,007 pieces; pause 36 files, 1573 of 1573); this record joined with both sides whole on the landing builder's word of 6:02 AM MT; `--check` 1236 layouts, 24,244,504 B, 0 without a source, 0 copies differ. (2) The count is turned, on the app builder's word of 6:14 AM MT ("yours on my word, so your head is green alone"): tests/ui/turned-pieces.test.ts, TURNED 4339 (main's) to 4375, with its note; MEASURED: the 36 more are the four corner tiles of the field, turned by 180, in nine files. tests/ui/turned-pieces.test.ts and tests/ui/turned-groups.test.ts: 106 of 106. So the words NOT FOR MAIN ALONE of the heading above no longer hold for the count; the moment is still shown by nothing until a binder reads it. MEASURED on the merged tree besides: tsc exit 0; tests/ui/pause-caps-carried.test.ts 15 of 15; tests/app/forms.test.ts 16 of 16; tests/ui/carry.test.ts 9 passed, 3 skipped; tests/ui/carry-screen.test.ts 6 of 6; tests/tools/parts-screens.test.ts 6 of 6. UNDER WAY when this was written, not ended: the whole of tests/ui, tests/tools, tests/packs and tests/page on the merged tree.
+
+**The controller's caps carried beside the keys' (written Dec 11, 2026, 6:44 AM MT; on the second screens helper's pick of 6:26 AM MT, "carry pause_focus_tab beside pause_key_caps", and the lead's ruling of 6:20 AM MT on the row).** First, of the paragraph above: the whole run named there as under way was STOPPED by me, not ended, after 76 files were read (reds read in it: turned-pieces before the count's turn; paint-title and binders/codex_bestiary by my sparse tree). What stands in its place is the run named below. WHAT: one line `"pause_focus_tab"` in `screens.pause` of src/ui/layouts/CARRY.json and the carry's own run: 12 files under src/ui/layouts/pause/ (`pause_focus_tab_*`, 405,557 B together, copies of the planning's research/round7/compose/layouts/pause/), 48 lines more in src/ui/layouts/MANIFEST.json; `node src/ui/carry-layouts.mjs --check`: 1248 layouts (1236 before), 24,650,061 B (24,244,504 before), 0 named without a file in the source, 0 copies differ. parts/SCREENS.md made again by its own test: 3663 carried files, 149,622 pieces listed and as many laid painted; pause 48 files, 2188 of 2188. THE TEST, red first: tests/ui/pause-caps-carried.test.ts now asks its three things of both devices (keyboard, parts named `key.`; controller, parts named `cap.`); on 0c9913ec 14 of its 30 cases failed, all of the controller; with the carry 30 of 30. THE COUNT: tests/ui/turned-pieces.test.ts TURNED 4375 to 4411 with its note; MEASURED: 36 more, the four corner tiles of the field turned by 180 in nine of the twelve files (none in the three of the upright phone), none with children, so the groups' count stays. The first turn of that count was on the app builder's word; this one is by the same word's reason (the head green alone) and told to him, not asked first. MEASURED on this tree: tsc exit 0; the 140 test files that list the carried layouts (tests/ui/turned-pieces, turned-groups, carry, carry-screen, pause-caps-carried, tests/app/forms and tests/tools/parts-screens among them): 139 files passed, 1 failed; 1370 cases passed, 7 expected fail, 3 skipped, 1 todo; 812 s. The one red file is tests/world/sheets/title-rider-stands.test.ts, 0 cases run: it opens assets-src/rider/title/rider.png, which the head's tree holds and my sparse tree does not lay (no fault of the carry; NOT MEASURED by me on a whole tree). NOT RUN on this tree: the other test files of tests/, tests/capture, pipeline/tests. WHAT A PLAYER FEELS: nothing shown (no binder reads either moment yet); `pause` is a screen held before a ride, so each window's ride now holds two forms more than main's, about 34 KB each as files. THE UNDO of this step alone: take the line `"pause_focus_tab"` out of `screens.pause`, `node src/ui/carry-layouts.mjs` (`--check` then reads 1236 layouts, 24,244,504 B, as measured on 0c9913ec), TURNED back to 4375 with its note, the controller's line out of `DEVICES` in the test, `PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts` (pause back to 36 files, 1573 of 1573); or `git revert` of this step's commit. The undo of both moments: the steps of the undo written below, with both lines out. STILL OWED, not mine alone: the second screens helper's clause of the save's banner (tests/ui/binders/g2-banner-room.test.ts on his head, not on this one) wants the roomed twins of each carried calm moment of the Pause, 24 files a moment; he lays them with his composer once this head lies under his line. The Stats tab with caps (the lead's ruling): its composed file is not made; the owner I named is the second screens helper, the lead's word pending.
+
+**A red of my own test found by the rest of the run, and cured (written Dec 11, 2026, 7:46 AM MT).** I ran what the paragraph above names as not run: the other 364 test files of tests/ui, tests/tools, tests/packs and tests/page, then the other 249 of tests/app and tests/capture, on 1f79efc3. FOUND: tests/ui/patience.test.ts 1 of 5 failed: main's guard of the tests' time limits (new to this line by the merge of main 567ee9a4; it was no file of the old main) asks that no test of tests/ui holds less than 60,000 ms outside its kept list, and the first case of tests/ui/pause-caps-carried.test.ts named no limit of its own, once per device: 2 cases under the least. So my words "green alone" of 6:13, 6:19 and 6:46 AM MT were NOT TRUE for that file: red on 1f79efc3 (MEASURED), and by reading red on 98194ce3 and 0c9913ec with one case (NOT MEASURED there). THE CURE: that case names the file's own limit (one line of the test). MEASURED after it: tests/ui/patience.test.ts 5 of 5 (634 files, 7,449 tests asked; 5 tests in 1 file under the least, the kept list's one file) and tests/ui/pause-caps-carried.test.ts 30 of 30; tsc exit 0. THE REST OF THAT RUN on 1f79efc3: of the 364 files 360 passed, 1 skipped, 3 failed (patience, cured here; tests/ui/paint-title.test.ts 24 cases and tests/ui/binders/codex_bestiary.test.ts 1 case, both as before the carry and both by files my sparse tree does not lay: NOT MEASURED by me on a whole tree); 4,173 cases passed, 9 expected fail, 8 skipped. Of the 249 files of tests/app and tests/capture: 249 passed; 3,684 cases passed, 35 expected fail, 8 skipped. NOT RUN on this line: tests/sim, tests/world, tests/scenes, tests/data, tests/lands, tests/bots, tests/doorways, tests/sound and the few files at the top of tests/ (but one file of tests/sim: tests/sim/boss/giant-death-land-rules.test.ts, 12 of 12 on this tree, whose src/sim and tests/sim are main 567ee9a4's by `git diff`, run for the keeper's row O2805 at his line of 7:19 AM MT), and pipeline/tests; the carry changes no file they read by my reading, NOT MEASURED.
+
+**Why.** The keeper's row O3043 (his line of 3:41 AM MT, by the lead's pm249 (4)): on the touch windows the Pause holds no legend when a keyboard is in use; the cure is three hands, and the carried forms are mine. The plan: game-plan/LEAD-RULINGS.md l.525, LR402 (M25). MEASURED on main caf5e0f3: the carry held two moments of the Pause (`pause_build`, `pause_stats`); both hold four caps on the family computer and none on ipad, upright_phone and sideways_phone at 100, 125 and 150. READ: the planning holds one moment of the Pause with caps on every family, `pause_key_caps` (research/round7/compose/layouts/pause/, 12 files), a whole arrangement of the Build tab. STATED (the app builder, 3:48 AM MT): his binder reads the three of touch; carry all four by the three sizes; lay it over main as my own head.
+
+**What was done.**
+- `src/ui/layouts/CARRY.json`: `pause_key_caps` named under `screens.pause` (3 lines changed, 1 more).
+- `node src/ui/carry-layouts.mjs`: 12 files `src/ui/layouts/pause/pause_key_caps_<family>[_t125|_t150].json`, 386,118 B, copies of the planning's; `src/ui/layouts/MANIFEST.json` +48 lines. `--check` before: 1116 layouts, 23,036,774 B, 0 differ. After: 1128 layouts, 23,422,892 B, 204 the build's own (as before), 0 without a source, 0 copies differ.
+- `parts/SCREENS.md`, made by its own command (PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts), never by hand: 3531 to 3543 carried files, 145,885 to 146,467 pieces listed and laid painted; the row of pause 24 files 991 of 991 to 36 files 1573 of 1573.
+- `tests/ui/pause-caps-carried.test.ts`, new, 15 cases; no moment, cap or letter is typed in it. RED FIRST, MEASURED on main: 11 failed, 4 passed. After the carry: 15 of 15.
+
+**What the carry changes in the built game (READ, not shown by a run).** `pause` is one of `RUN_SCREENS` (src/ui/flow.ts l.161), and the app holds every layout of those screens before a ride's first step (src/app/forms.ts l.60, `rideForms`). So each window holds one form more before a ride: 30,394 B to 33,507 B by family and size. Nothing shows it: src/ui/flow.ts l.256 names the Pause's moment itself, and names this one nowhere. The binder is the app builder's.
+
+**MEASURED on the head's tree (my sparse tree).**
+- tests/ui, 336 files: 332 passed, 1 skipped, 3 failed; 3535 cases passed, 26 failed.
+  - tests/ui/turned-pieces.test.ts, 2 cases, BY THE CARRY: the count held at l.44 is 4315, the carried files now hold 4351; of them with children 146, as before. The 36 more: four elements turned by 180 in each of nine files (computer, ipad, sideways_phone at the three sizes), none in the three of upright_phone, none with children. The second case follows the first (4205 for 4169). The count and its lines are the app builder's (G2's); told to him with the numbers, not turned by me.
+  - tests/ui/paint-title.test.ts (24 cases) and tests/ui/binders/codex_bestiary.test.ts (1 suite): NOT BY THE CARRY. Both say the originals under assets-src/ui-kit/ are not there; my sparse tree leaves them out. UNKNOWN on a whole tree: not run by me on one.
+- tests/app (141 files), tests/packs (9), tests/page (3), tests/tools (41) and the 5 files of tests/data and tests/sim that name the layouts: 199 files, 197 passed, 1 skipped, 1 failed before the table was made (tests/tools/parts-screens.test.ts, `the committed table is what is read here`); after it was made by its command, that file 6 of 6.
+- tests/capture: 43 of 43 files, 734 of 734 cases.
+- pipeline/tests (the head's own text of soundtriggers.test.mjs): 322 of 322, 0 failed.
+- `npx tsc --noEmit`: exit 0.
+- NOT RUN: the rest of tests/data and tests/sim (they name no carried layout), the page in a browser.
+
+**A working pick, with its undo (written Dec 11, 2026, 5:48 AM MT, by the lead's pb66 of 5:45 AM MT: a pick inside my own piece stands as a working pick with its undo in my record).** The pick: `pause_key_caps` is carried now, before the binder reads it and before the lead's word on the Stats tab. THE UNDO, three steps, no hand edit of a made file: (1) take the line `"pause_key_caps"` out of `screens.pause` in src/ui/layouts/CARRY.json; (2) `node src/ui/carry-layouts.mjs` (it takes the 12 files and their 48 lines of MANIFEST.json away; `--check` then reads 1116 layouts, 23,036,774 B), and delete tests/ui/pause-caps-carried.test.ts; (3) `PARTS_SCREENS_WRITE=1 npx vitest run tests/tools/parts-screens.test.ts` (pause back to 24 files, 991 of 991). Or as one step: `git revert 7c3c0973f799f06dc76a532df55266169dbf9db6`. NOT MEASURED: that step (2) removes the files by itself; if it does not, `git rm src/ui/layouts/pause/pause_key_caps_*.json` before it.
+
+**Left, and whose.** The Stats tab on a family of touch with keys last used: the planning holds no file of it; the app builder will not compose one and asks the lead for a composed file or his word that it shows none (his line of 3:48 AM MT, passed on). The binder that shows the moment: the app builder's. The failing test of the row: floor reader 5's, tests/app/pause-key-caps.test.ts on `agent/floor_reader_5-o3043` c0307db0 (not on this head).
 
 ## Dec 10, 2026, 6:28 PM MT: the words of the plate of a page that threw with no ride: two marked picks (the keeper's row O1379 and his new row of the words). The data set moves.
 

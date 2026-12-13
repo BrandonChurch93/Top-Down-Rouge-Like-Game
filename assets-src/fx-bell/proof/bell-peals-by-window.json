@@ -1,0 +1,94 @@
+{
+ "what": "the ticks on which the strikes of the Thunder Bell begin in each window's OWN run (the dev page's own first ride of Borderland Keep level 1, the Bell as the starter, seed 20261202), to tick 1200",
+ "by": "node src/world/effects/dev/still.mjs --starter thunder_bell --shapes 600,1200 --windows <name> --packed public/assets (its shapescan-<name>.json), at 40a700af",
+ "theComputers": "not scanned here: assets-src/fx-bell/bell_reads_sheet.py l.54 to l.60 (a peal every 84 ticks from tick 75; the peal shown from tick 327)",
+ "windows": {
+  "ipad": {
+   "seed": 20261202,
+   "strikesBegun": 28,
+   "pealsFirstTicks": [
+    75,
+    159,
+    243,
+    327,
+    411,
+    495,
+    579,
+    663,
+    747,
+    831,
+    915,
+    999,
+    1083,
+    1167
+   ],
+   "strikesAPeal": [
+    2
+   ],
+   "ticksBetweenPeals": [
+    84
+   ],
+   "aStrikeStandsTicks": [
+    5
+   ]
+  },
+  "phoneSideways": {
+   "seed": 20261202,
+   "strikesBegun": 28,
+   "pealsFirstTicks": [
+    75,
+    159,
+    243,
+    327,
+    411,
+    495,
+    579,
+    663,
+    747,
+    831,
+    915,
+    999,
+    1083,
+    1167
+   ],
+   "strikesAPeal": [
+    2
+   ],
+   "ticksBetweenPeals": [
+    84
+   ],
+   "aStrikeStandsTicks": [
+    5
+   ]
+  },
+  "phoneUpright": {
+   "seed": 20261202,
+   "strikesBegun": 26,
+   "pealsFirstTicks": [
+    111,
+    195,
+    279,
+    363,
+    447,
+    531,
+    615,
+    699,
+    783,
+    867,
+    951,
+    1035,
+    1119
+   ],
+   "strikesAPeal": [
+    2
+   ],
+   "ticksBetweenPeals": [
+    84
+   ],
+   "aStrikeStandsTicks": [
+    5
+   ]
+  }
+ },
+ "line": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
+}

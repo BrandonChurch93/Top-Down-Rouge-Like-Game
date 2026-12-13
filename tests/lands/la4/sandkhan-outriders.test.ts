@@ -10,6 +10,12 @@
 //   1. every Outrider of a fork that stands is a Jackal Raider (l.157);
 //   2. the guards a call brings beside its Outriders are Sand Skitterers or Sandstone Golems (l.148).
 // Clause 1 is red on the day it was written (Dec 9, 2026); clause 2 holds on this ride and stands for the cure.
+// CURED (Dec 11, 2026, the boss roles' builder, by the lead's ruling br202 (4) of 3:50 PM MT, which gave him
+// the cure; the keeper's row O2379; in the sha of the cure): src/sim/boss/warlord-la4.ts answers the role's
+// seam `guardAt` (src/sim/boss/warlord.ts): at the first mark of each arm a Jackal Raider, at the others a
+// Sand Skitterer or a Sandstone Golem, and names as Outrider the Jackal Raider that came by each arm. Clause 1
+// is a plain test since, its mark and its row of tests/tools/skips.list.ts out (R47). The same clauses for
+// seeds, on every level of the Khan and on the role's fixture: tests/sim/boss/khan-outrider-bodies.test.ts.
 // WHY THEY ARE ASKED: the rides of LA4.4 and LA4.6 (tests/lands/la4/rides/read-LA4.4.json, read-LA4.6.json,
 // STATED) held 3 calls with 6 Sand Skitterers, 3 Jackal Raiders, 3 Sandstone Golems and 5 calls with 10, 5
 // and 5: a call of the role brings its guards by the kit's rule (ENEMIES-bosses.md l.105 "one of each kind
@@ -23,7 +29,7 @@
 // no guard falls. A call is read on the first tick the signature's own state holds its Outriders.
 // No number of the game is typed: the bodies are named by the plan's words, the level, the fight and the
 // warning's length are the data's.
-// CARRIED AS AN EXPECTED FAIL (the lead's rule R47 of Dec 9, 2026, 3:41 PM MT: "a land head rides a round only
+// WAS CARRIED AS AN EXPECTED FAIL UNTIL THE CURE (the lead's rule R47 of Dec 9, 2026, 3:41 PM MT: "a land head rides a round only
 // green. Each difference is an expected fail (it.fails) named EXPECTED FAIL Dn (plan lines; whose cure it is):
 // what it holds"; its row stands in tests/tools/skips.list.ts). The clause asserts what the plan asks and fails
 // FOR ITS OWN REASON; no expect is loosened. THE OWNER OF THE CURE takes the mark and the row out in the sha of
@@ -121,7 +127,7 @@ const told = (r: { id: LevelId; calls: Call[] }): string =>
   `${KHAN} on ${r.id}, ${r.calls.length} calls: ${r.calls.map((c, i) => `call ${i + 1} Outriders [${c.riders.join(', ')}], guards [${c.guards.join(', ')}]`).join('; ')}`;
 
 describe('LA4: the Outrider Summons of the Sand-Khan of the Jackals (boss-cards/LA4-scorched-wastes.md l.148, l.157)', () => {
-  it.fails('EXPECTED FAIL D4 (game-plan/boss-cards/LA4-scorched-wastes.md l.157; the cure is of the Land 4 team, src/sim/boss/warlord-la4.ts, once the seam of src/sim/boss/warlord.ts (the boss roles builder) names the helpers of a land card): every Outrider of a fork is a Jackal Raider', () => {
+  it('every Outrider of a fork that stands is a Jackal Raider (l.157; D4 of the Land 4 team, the keeper\'s row O2379, cured)', () => {
     const r = ride();
     const says = told(r);
     console.log(`  ${says}`);

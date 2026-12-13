@@ -307,9 +307,11 @@ describe.each(RIDES)(`the Shield Shoves of ${ID} beside a knight who $how, seed 
     expect(recovered.length).toBeGreaterThan(NONE);
     expect(out.length).toBeGreaterThan(NONE);
     expect(struck.some((c) => of(c, 'strike').some((r) => r.laid.length > NONE))).toBe(true);
-    // (A body's second Shield Shove inside the watch is the ride's luck: it is printed below and asked of the
-    // rides together, at the file's foot. Turned Dec 11, 2026, on the rider and field builder's word of
-    // 1:11 AM MT: over his O2842 the fighter's ride of the bed's first seed met none.)
+    // (A body's second Shield Shove inside the watch is the ride's luck: it is printed below and asked as no
+    // rule of these rides. The count is asked of a stage built to meet it, in the sibling
+    // shield-shove-again-ride.test.ts (the lead's order ct104 of Dec 11, 2026, 12:24 PM MT; row O3183):
+    // the clause that stood at this file's foot and counted them over the rides together is taken out
+    // with it, Dec 11, 2026.)
     expect(apart.length).toBeGreaterThan(NONE);
     /** The Shield Shoves whose body stood on another place on some step of a state than on the step before it. */
     const moved = (st: string): number => shoves.filter((c) => c.rows.some((r, i) => i > NONE && r.st === st && (r.pos[NONE] !== c.rows[i - ONCE]!.pos[NONE] || r.pos[ONCE] !== c.rows[i - ONCE]!.pos[ONCE]))).length;
@@ -412,12 +414,5 @@ describe.each(RIDES)(`the Shield Shoves of ${ID} beside a knight who $how, seed 
 
   it.fails('EXPECTED FAIL O2718 (the lead\'s ruling of Dec 10, 2026, 9:50 AM MT, RULING 2; the row by the keeper\'s mail of 10:10 AM MT; the cure is the enemies\' builder\'s, in src/sim/enemies/index.ts, `capOf`): l.167, "one active, with a second allowed from LA6 onward": on no step of this land, which lies before that one, is more than one body in a Shield Shove', () => {
     expect(watcher.most).toBeLessThanOrEqual(ONCE);
-  });
-});
-
-describe(`the Shield Shoves of ${ID}, the rides together`, () => {
-  it('a body came out of a Shield Shove alive and began a second one inside the watch, so the clause of the cooldown is not empty', () => {
-    const second = RIDES.flatMap(({ watcher }) => watcher.shoves.filter((c) => of(c, 'recover').length > NONE && c.end === 'out' && watcher.shoves.some((n) => n.id === c.id && n.rows[NONE]!.tick > c.rows[NONE]!.tick)));
-    expect(second.length).toBeGreaterThan(NONE);
   });
 });

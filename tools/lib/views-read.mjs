@@ -77,10 +77,26 @@ export const RIDE_ROUTE = 'first';
 export const RIDDEN_ROUTE = 'returning';
 
 /**
+ * HOW THE RIDE OF A ROAD'S SAVE MAY BE LEFT (the mapper's row O2409; the lead's R59 of Dec 9, 2026, 5:12 PM MT:
+ * "a ride left midway by Save and leave", for the still of Main's Resume card). A ridden road may say `left`, a
+ * word of this list. `midway`: the stored ride is ridden on the page to the half of its file's steps, with the
+ * file's inputs before that step and no other, and left there as a player leaves a ride, by three presses of
+ * the window's device on the controls the page shows: Pause, Leave, Save and leave (tools/views.mjs, LEFT_AT,
+ * rideOnPage). What the page keeps then is a save with a ride kept in it.
+ * PICK (R59 says "the three rides are the capture builders to make and store"; the app's Save and leave tells
+ * the rules nothing, src/app/core.ts saveAndLeave, so a ride left is a stored ride's first part and three
+ * presses of the page): NO NEW FILE IS STORED for it; the ride left is a stored ride of the judged set, named
+ * by the road as every ridden road names its ride, and the config says where it is left by this word and by
+ * no number. To undo: store the tape the page holds at the Pause as a ride of its own and name it in `ridden`.
+ */
+export const ROAD_LEFT = ['midway'];
+
+/**
  * What the `road` of a view lacks: a list of words, empty when it is whole. A road is { route, presses }: a
  * route of ROAD_ROUTES and the names of the controls pressed after the route's first screen, in their order
  * (none where that screen is the view's own). It may name `ridden` as well, the path of a stored ride (see
- * RIDDEN_ROUTE): its route is then the route a save is met on.
+ * RIDDEN_ROUTE): its route is then the route a save is met on. A road that names a ride may say `left`, how
+ * the ride is left before its end (ROAD_LEFT); with no such word the ride is ridden to its end.
  */
 export function roadLacks(road) {
   if (road === null || typeof road !== 'object' || Array.isArray(road)) return ['road as { route, presses } (the route it begins on and the controls pressed after its first screen)'];
@@ -90,6 +106,10 @@ export function roadLacks(road) {
   if (road.ridden !== undefined) {
     if (typeof road.ridden !== 'string' || road.ridden === '') lacks.push('ridden as the path of a stored ride (the ride the save is made by on the page)');
     else if (ROAD_ROUTES.includes(road.route) && road.route !== RIDDEN_ROUTE) lacks.push(`the route ${RIDDEN_ROUTE} (a page that holds a save stands on that route's first screen; the road names "${road.route}")`);
+  }
+  if (road.left !== undefined) {
+    if (!ROAD_LEFT.includes(road.left)) lacks.push(`left as a word of the list (it names "${String(road.left)}"; the ways a ride is left are ${ROAD_LEFT.join(', ')})`);
+    else if (road.ridden === undefined) lacks.push(`ridden (the road says its ride is left ${road.left} and names no ride)`);
   }
   return lacks;
 }

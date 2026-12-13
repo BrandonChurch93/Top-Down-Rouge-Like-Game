@@ -18,13 +18,24 @@
 //      gives a way out through the door, and he rides across the footprint.
 // An asking changes nothing of the state (its hash is the same before and after).
 //
+// THE RIDGE ALONE (row O3208 of the keeper's list, found by floor reader 5 on Dec 11, 2026): the ride is the
+// real loop's, and what else the land sends at him hangs on the view (the director lays its bodies round
+// the rectangle shown). At the closest row of field_zoom_start_choices, on the bed's first seed, a carrier's
+// own blow (its Hook) is live on him on the tick the ridge ends: no place is a way out of a hit that lands
+// now, door or no door, and the asking as the field stands gives none. That is no word of the ridge. So
+// each asking that looks for a way (2, with the word taken; 5, at the end) is made twice more, the state
+// the same: with every hazard but the ridge taken away for the asking, where the way through the door is
+// held at every row and seed; and with no door laid at all. As the field stands, the asking gives a way
+// through the door too, or it gives none where it gives none with no door laid either: something of the
+// land is on him, and neither the door nor the ridge shuts him in. Every clause is ridden at every row.
+//
 // What the measure's hand does, and nothing else: the level is the first of the carriers' land; the rule's
 // three carriers are put round the knight by the enemies' own spawn; his health is filled before each tick;
 // he stands until a ridge tells (an overlay he answers as the bed's rider does), in its tell he rides to a
 // place beside it, and from the raise at its middle. The door is laid in no state: it is the `laid` of the
 // asking alone. No number of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
-import { STEER_GRID, hashState, levelId, shapeBox, solidGap } from '../../../src/sim/contract/index';
+import { STEER_GRID, fieldZoomChoices, hashState, levelId, shapeBox, solidGap } from '../../../src/sim/contract/index';
 import type { Barrier, Hazard, InputBody, LaidShape, State, Vec, WayOut } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { RIDGE, RIDGE_CARRIERS, ridgeMeasures } from '../../../src/sim/enemies/ridges';
@@ -39,6 +50,8 @@ const TWO = 1 + 1;
 const BODY = data.number('rider_body_radius_L');
 /** Half of EscapeGap: a disk's middle stands this far from a damage shape (LR471 (1), point 1). */
 const FROM_DAMAGE = data.number('EscapeGap') / TWO;
+/** The rows a ride may start its field's view at (the data's list field_zoom_start_choices), every one. */
+const ROWS: readonly number[] = fieldZoomChoices(data);
 
 /** The carriers' land and its first level. */
 function whereOf(): { code: string; level: ReturnType<typeof levelId> } {
@@ -71,9 +84,16 @@ interface Told {
   inTellBare: WayOut | null | undefined;
   raised: WayOut | null | undefined;
   ended: WayOut | null | undefined;
+  /** The two askings that look for a way, with every hazard but the ridge taken away for the asking; and with no door laid. */
+  bareAlone: WayOut | null | undefined;
+  endedAlone: WayOut | null | undefined;
+  bareOpen: WayOut | null | undefined;
+  endedOpen: WayOut | null | undefined;
   /** The side of the line the knight stood on at each asking (+1 or -1), and the place's distance across it on that scale. */
   bareAcross: number;
   endedAcross: number;
+  bareAloneAcross: number;
+  endedAloneAcross: number;
   /** True where every asking left the state's hash as it was. */
   pure: boolean;
   /** The barrier: whether it was raised with the hazard's end as its `until`; the ticks it stood. */
@@ -88,9 +108,9 @@ interface Told {
   crossedAt: number;
 }
 
-function ride(seed: number): Told {
+function ride(seed: number, row: number): Told {
   const where = whereOf();
-  const sim = createSim({ ...start, level: where.level, firstRun: false }, seed, 'computer', buildModules());
+  const sim = createSim({ ...start, level: where.level, firstRun: false, fieldZoomStart: row }, seed, 'computer', buildModules());
   const { state, ctx } = sim;
   const bed = new EveryTickRider(seed);
   const m = ridgeMeasures();
@@ -104,6 +124,7 @@ function ride(seed: number): Told {
   });
   const told: Told = {
     tellTicks: 0, tellBarriers: 0, inTell: undefined, inTellBare: undefined, raised: undefined, ended: undefined, bareAcross: 0, endedAcross: 0,
+    bareAlone: undefined, endedAlone: undefined, bareOpen: undefined, endedOpen: undefined, bareAloneAcross: 0, endedAloneAcross: 0,
     pure: true, until: -1, endAt: -1, stoodTicks: 0, leastGap: Infinity, touchTicks: 0, lowered: false, crossedAt: -1,
   };
   let ridge: Hazard | undefined;
@@ -141,12 +162,19 @@ function ride(seed: number): Told {
     };
     return [wall(1), wall(-1), flood];
   };
-  /** One asking of the rider's module; `bare`: the hazard's word is taken for the asking and put back. */
-  const ask = (h: Hazard, l: Line, bare: boolean): WayOut | null => {
+  /**
+   * One asking of the rider's module; `bare`: the hazard's word is taken for the asking and put back.
+   * `how`: as the field stands; 'alone', every hazard but the ridge taken away for the asking and put back;
+   * 'open', as the field stands with no door laid.
+   */
+  const ask = (h: Hazard, l: Line, bare: boolean, how: 'stands' | 'alone' | 'open' = 'stands'): WayOut | null => {
     const before = hashState(state);
     const word = h.effect;
+    const all = state.hazards;
     if (bare) h.effect = 'none';
-    const answer = sim.modules.rider.wayOut!(state, ctx, door(l));
+    if (how === 'alone') state.hazards = all.filter((o) => o === h);
+    const answer = sim.modules.rider.wayOut!(state, ctx, how === 'open' ? [] : door(l));
+    state.hazards = all;
     h.effect = word;
     if (hashState(state) !== before) told.pure = false;
     return answer;
@@ -187,6 +215,9 @@ function ride(seed: number): Told {
         told.inTell = ask(ridge, l, false);
         told.inTellBare = ask(ridge, l, true);
         if (told.inTellBare !== null) told.bareAcross = across(l, told.inTellBare.place) * side(l);
+        told.bareAlone = ask(ridge, l, true, 'alone');
+        if (told.bareAlone !== null) told.bareAloneAcross = across(l, told.bareAlone.place) * side(l);
+        told.bareOpen = ask(ridge, l, true, 'open');
       }
     }
     if (wall !== undefined) {
@@ -204,41 +235,79 @@ function ride(seed: number): Told {
       told.lowered = wall === undefined;
       told.ended = ask(ridge, l, false);
       if (told.ended !== null) told.endedAcross = across(l, told.ended.place) * side(l);
+      told.endedAlone = ask(ridge, l, false, 'alone');
+      if (told.endedAlone !== null) told.endedAloneAcross = across(l, told.endedAlone.place) * side(l);
+      told.endedOpen = ask(ridge, l, false, 'open');
     }
     if (tick > ridge.endAt && footprint !== undefined && solidGap(footprint, state.rider.pos.x, state.rider.pos.y) < 0) told.crossedAt = tick;
   }
   return told;
 }
 
-describe('the ride with the Sand Ridges\' ridge laid as a solid to be and raised, in the real loop with every real module', () => {
-  for (const seed of BED_SEEDS) {
-    it(`seed ${seed}: no solid in its tell, read by the way out as the solid it will be, a barrier that stops him, open ground at its end`, () => {
-      const t = ride(seed);
-      // 1. The ridge told, and in its tell the field held no barrier of it.
-      expect(t.tellTicks).toBeGreaterThan(0);
-      expect(t.tellBarriers).toBe(0);
-      // 2. On the tell's last tick: no way out through the door as the hazard stands; one with its word taken, on the far side.
-      expect(t.inTell).toBe(null);
-      expect(t.inTellBare).not.toBe(null);
-      expect(t.inTellBare).not.toBe(undefined);
-      expect(t.bareAcross).toBeLessThanOrEqual(-FROM_DAMAGE + HAIR);
-      // 3. Raised by the field until the hazard's end; the barrier is read in the hazard's place: no way out.
-      expect(t.until).toBe(t.endAt);
-      expect(t.raised).toBe(null);
-      // 4. It stood for the solid's time; he was stopped at it, and came to touch it.
-      expect(t.stoodTicks).toBe(t.until - (t.endAt - ridgeTicks()));
-      expect(t.leastGap).toBeGreaterThanOrEqual(-HAIR);
-      expect(t.touchTicks).toBeGreaterThan(0);
-      // 5. At its end the barrier is gone, the door is a way out, and he rides across the footprint.
-      expect(t.lowered).toBe(true);
-      expect(t.ended).not.toBe(null);
-      expect(t.ended).not.toBe(undefined);
-      expect(t.endedAcross).toBeLessThanOrEqual(-FROM_DAMAGE + HAIR);
-      expect(t.crossedAt).toBeGreaterThan(t.endAt);
-      // No asking changed the state.
-      expect(t.pure).toBe(true);
-    });
+/**
+ * An asking that looks for a way through the door: with the ridge alone on the field there is one, on the far
+ * side; as the field stands there is one on the far side too, or none where there is none with no door laid.
+ */
+function wayHeld(at: string, stands: WayOut | null | undefined, standsAcross: number, alone: WayOut | null | undefined, aloneAcross: number, open: WayOut | null | undefined): void {
+  expect(alone, `${at}, the ridge alone`).not.toBe(null);
+  expect(alone, `${at}, the ridge alone`).not.toBe(undefined);
+  expect(aloneAcross, `${at}, the ridge alone`).toBeLessThanOrEqual(-FROM_DAMAGE + HAIR);
+  expect(stands, at).not.toBe(undefined);
+  expect(open, `${at}, no door laid`).not.toBe(undefined);
+  if (stands === null) {
+    // Not the door's and not the ridge's doing: with no door laid there is no way out either.
+    expect(open, `${at}: none as the field stands, and with no door laid`).toBe(null);
+    return;
   }
+  expect(standsAcross, at).toBeLessThanOrEqual(-FROM_DAMAGE + HAIR);
+}
+
+describe('the ride with the Sand Ridges\' ridge laid as a solid to be and raised, in the real loop with every real module, at every start of the field\'s view', () => {
+  // Each ride is ridden once, whichever test asks for it first.
+  const rides = new Map<string, Told>();
+  const rideOf = (seed: number, row: number): Told => {
+    const key = `${row} ${seed}`;
+    const had = rides.get(key);
+    if (had !== undefined) return had;
+    const t = ride(seed, row);
+    rides.set(key, t);
+    return t;
+  };
+  for (const row of ROWS) {
+    for (const seed of BED_SEEDS) {
+      it(`a start of ${row}, seed ${seed}: no solid in its tell, read by the way out as the solid it will be, a barrier that stops him, open ground at its end`, () => {
+        const at = `a start of ${row}, seed ${seed}`;
+        const t = rideOf(seed, row);
+        // 1. The ridge told, and in its tell the field held no barrier of it.
+        expect(t.tellTicks).toBeGreaterThan(0);
+        expect(t.tellBarriers).toBe(0);
+        // 2. On the tell's last tick: no way out through the door as the hazard stands; one with its word taken, on the far side.
+        expect(t.inTell).toBe(null);
+        wayHeld(`${at}, the tell's last tick, the word taken`, t.inTellBare, t.bareAcross, t.bareAlone, t.bareAloneAcross, t.bareOpen);
+        // 3. Raised by the field until the hazard's end; the barrier is read in the hazard's place: no way out.
+        expect(t.until).toBe(t.endAt);
+        expect(t.raised).toBe(null);
+        // 4. It stood for the solid's time; he was stopped at it, and came to touch it.
+        expect(t.stoodTicks).toBe(t.until - (t.endAt - ridgeTicks()));
+        expect(t.leastGap).toBeGreaterThanOrEqual(-HAIR);
+        expect(t.touchTicks).toBeGreaterThan(0);
+        // 5. At its end the barrier is gone, the door is a way out, and he rides across the footprint.
+        expect(t.lowered).toBe(true);
+        wayHeld(`${at}, the ridge's end`, t.ended, t.endedAcross, t.endedAlone, t.endedAloneAcross, t.endedOpen);
+        expect(t.crossedAt).toBeGreaterThan(t.endAt);
+        // No asking changed the state.
+        expect(t.pure).toBe(true);
+      });
+    }
+  }
+
+  it('the bed of the rows: at every start of the list, on a seed of the bed, each of the two askings finds its way through the door as the field stands', () => {
+    for (const row of ROWS) {
+      const told = BED_SEEDS.map((seed) => rideOf(seed, row));
+      expect(told.some((t) => t.inTellBare !== null && t.inTellBare !== undefined), `a start of ${row}: the tell's last tick, the word taken`).toBe(true);
+      expect(told.some((t) => t.ended !== null && t.ended !== undefined), `a start of ${row}: the ridge's end`).toBe(true);
+    }
+  });
 });
 
 /** The solid's time in ticks, as the rule's card gives it. */

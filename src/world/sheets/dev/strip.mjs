@@ -4,7 +4,7 @@
 // painter lays a key not laid before is kept and cut about the body; the strip (strip.py, a proof sheet: JPEG
 // of quality 92) lays the cuts in the order they were drawn, each with its key and its tick.
 //   node src/world/sheets/dev/strip.mjs --look enemy_la1_siege_breaker_ogre --what "Siege-Breaker Ogre" \
-//     --replay judged/la1-1-none-seed-20261202-wide.json --teller boss --card B1 --clips charge
+//     --replay judged/la1-1-none-seed-20261203-wide.json --teller boss --card B1 --clips charge
 //   --clips charge       the keys looked for: every key of the body's part in the pack whose clip's name begins so
 //   --act 0              which of the card's acts on the ride (0 the first)
 //   --ticks 900          the most ticks ridden after the act's first before it gives up

@@ -3,6 +3,7 @@
 // the app must keep. Pure: no page, no clock of the machine.
 import type { SimEvent, State, Tick } from '../sim/contract/index';
 import type { LessonFacts, LessonNow } from './binders/teach_captions';
+import type { Keys } from './binders/remap_keys';
 import type { HandMomentNow } from './hand-moment';
 import type { RunUi } from './flow';
 
@@ -98,6 +99,32 @@ export interface RunFacts {
    */
   handFocus?: { card: number } | { tool: string } | null;
   /**
+   * THE OPEN CHOICE OF THE HAND (research/round7/compose/look/level_up/RULES.md l.87, ruling 10: "The first
+   * choice is open when the hand arrives. A tap on a closed choice opens it; a tap on the open one takes it (in
+   * a pick step: picks it); with a controller or keys, moving the focus opens and confirm takes"; the lead's
+   * cm192 of Dec 10, 2026, 7:34 PM MT): the visible place of the choice that is open, in the count of
+   * `handFocus`, of the cards laid (the hand before it through a choice). The app's alone (src/app/core.ts
+   * `handOpens`): no state of the rules, in no save. Kept while a hand's cards are laid on a shape at a Text
+   * size whose hand is one open (src/app/hand-open.ts `oneOpenAt`: the two phones past the first Text size and
+   * the iPad at the last); read where the hand's file lays a list and a pane (src/ui/binders/hand-detail.ts
+   * `handPane`: the rim and the pane follow it). Null or absent: no hand is laid or the hand is not one open,
+   * the rim stands where the file lays it and a tap takes a card at once.
+   */
+  handOpen?: number | null;
+  /**
+   * THE HAND'S PLACE IN ITS CHAIN (the keeper's row O3228; the lead's ruling sa107 of Dec 11, 2026, 5:22 PM MT:
+   * "a chain of three reads 1 of 3, 2 of 3, 3 of 3"; game-plan/GAME-PLAN-text.md l.138, `run.card.queue`, "Hand
+   * number in a chain and chain length."): `from` is the number of the hand the rules hold among the hands of
+   * its chain, `to` the chain's length. A chain is the hands that follow one another with no riding between:
+   * it begins at a hand that opens while none stood, counts that hand and those the rules still owe, grows
+   * where a level more is earned while it stands, and ends when no hand is held, none is owed and the frame
+   * lays no hand that went before. The app's alone (src/app/core.ts `handChains`): the rules keep the hands
+   * still owed and each hand's number in the ride, not where a chain began; in no save. Null or absent: no
+   * chain is known (no hand since the ride began or was taken up; a bind with no app behind it), and the
+   * hand's binder counts the hand on show the first of those still owed.
+   */
+  handChain?: { from: number; to: number } | null;
+  /**
    * THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS (the lead's ruling of Dec 6, 2026, 10:23 PM MT: "CANCEL the cap
    * of Back always, BANISH the cap of the confirm key only in focus"; game-plan/SCREENS-run.md l.1050 to l.1051;
    * "by the finger no cap is drawn"): `by` is the device whose caps are drawn, the keyboard's or the
@@ -108,6 +135,16 @@ export interface RunFacts {
    * screens helper laid in the build's files of the prompt.
    */
   promptCaps?: { by: 'keys' | 'pad'; on: string | null } | null;
+  /**
+   * THE KEYS OF THE KEYBOARD AS THE PLAYER SET THEM (row O3081; game-plan/GAME-PLAN-settings.md l.308: "Every
+   * on-screen prompt, tooltip and teaching caption updates immediately to show the bound key."): the slots of
+   * each row by the row's name, a slot that holds no key null (src/ui/binders/remap_keys.ts `Keys`). The core
+   * says it from what it holds for the readers of the keys (src/app/core.ts `ui`, `Core.bindings`). The app's
+   * alone: no state of the rules, in no save of a ride. Absent: no key was set (or a state bound by hand), and
+   * a cap keeps the letter its file bears, the row's own key. Drawn by src/ui/binders/level_up.ts
+   * `bindToolKeys` on the key caps of the hand's four tools.
+   */
+  toolKeys?: Keys;
   /**
    * WHAT AN END OF THE RIDE BY THE PLAYER'S WORD WOULD BANK NOW (the lead's order of Dec 9, 2026, 12:53 AM MT,
    * row O2199: "the three say what the end will bank; the rate read from the data, no 0.75 written in the
@@ -136,6 +173,14 @@ export interface RunFacts {
    * third screens helper's YES of Dec 9, 2026, 3:47 AM MT).
    */
   foundFrom?: number;
+  /**
+   * THE LOOKS THE SAVE WEARS AS THE RIDE BEGINS (row O3262; game-plan/GAME-PLAN-exact-rules.md l.29, B5: "Use
+   * the equipped cosmetic Card Frame even in a mixed hand"): the save's own record of them, a kind to the data
+   * id worn (src/app/save/account.ts `Account.look`), as the app holds it on the ride's first step. Absent: the
+   * app holds no save (a test's core, a still's page), and nothing is worn. Read by the hand's binder for the
+   * name of the Card Frame on its cards (src/ui/binders/level_up.ts `wearFrame`); by nothing else.
+   */
+  look?: Readonly<Record<string, string>>;
 }
 export type RunUiFacts = RunUi & RunFacts;
 

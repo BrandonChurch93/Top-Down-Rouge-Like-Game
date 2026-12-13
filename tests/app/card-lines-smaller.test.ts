@@ -63,6 +63,11 @@ interface Counts { plain: number; mount: number; risen: number }
  * mount, how many only under one, and how many hold whole only by the foot rule's rise. MEASURED, Dec 10, 2026,
  * on agent/screens-t64-slot cddea1b7 by this file's own walk. A row that moves is laid here anew from the red
  * test's message, by whoever moved a card's words, a hand's file or the fitting, with a line of why.
+ * MOVED, Dec 12, 2026 (row O3316, on agent/screens-o3316): `upright_phone at 1.5` and `sideways_phone at 1`, one
+ * more card each with no line of the mount, and it is Heal in the first place beside an item (the standard
+ * file's hand). WHY: the cure of row O3316 in src/ui/binders/level_up.ts (a body line is laid with the lines the
+ * face's own widths break its words into, and the tag of a word the file draws nowhere is as wide as its word
+ * needs); which of the two sets Heal smaller is NOT MEASURED.
  */
 const HELD: Record<string, Counts> = {
   'computer at 1': { plain: 0, mount: 4, risen: 56 },
@@ -73,8 +78,8 @@ const HELD: Record<string, Counts> = {
   'ipad at 1.5': { plain: 0, mount: 0, risen: 0 },
   'upright_phone at 1': { plain: 20, mount: 13, risen: 93 },
   'upright_phone at 1.25': { plain: 2, mount: 0, risen: 0 },
-  'upright_phone at 1.5': { plain: 0, mount: 2, risen: 0 },
-  'sideways_phone at 1': { plain: 46, mount: 84, risen: 0 },
+  'upright_phone at 1.5': { plain: 1, mount: 2, risen: 0 },
+  'sideways_phone at 1': { plain: 47, mount: 84, risen: 0 },
   'sideways_phone at 1.25': { plain: 0, mount: 0, risen: 0 },
   'sideways_phone at 1.5': { plain: 0, mount: 0, risen: 0 },
 };
