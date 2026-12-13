@@ -8,6 +8,63 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 12:45 AM MT, TWO PICK MARKS AND THREE WORDS SET RIGHT, OVER 157f5336 (comments and this report alone; local, not pushed when this was written)
+
+WHAT THIS HEAD HOLDS: comments in two test files of mine and this entry. No line of code, no clause of a test, no
+picture, no made file. It moves no stored ride and no loaded picture (STATED: comments alone).
+
+PICKS, 2, each marked where it governs (the lead's pr247 (1) and pr250 of Dec 13: the mark in the code, the undo, the
+name in the record; work/PICKS.md is the lead's and is not written by me):
+1. tests/world/bodies/keys.test.ts l.26 to l.32, at the list BLAST_OWED. The Siege Sapper's six blast keys are packed
+   as WORKING PICTURES with their faults named, no second take before the look sample; none is called finished. The
+   plan: game-plan/ENEMIES-behaviours.md l.283 to l.285 asks the six and is silent on loading a picture not yet
+   approved. Read by floor reader 2 at 12:40 AM MT against the plan, the addenda, addendum 052 l.31 (7), AGENTS.md
+   l.196 and pr247 (3): PASSED as a working pick, no line found against it. TO UNDO: the six keys and their rows out
+   of the part's keys.json and part.json by its makers; the part's name back into the list.
+2. tests/world/bodies/tougher.test.ts l.13 to l.18. The mapper's row O1815: the darks of the tougher Brigand
+   Crossbowman are not lifted by a script. The plan: game-plan/ENEMIES-rosters.md l.985 (DR-4) asks a darker form
+   and gives no measure. It stood in this report alone (Dec 9, 3:29 PM MT, point 6); the keeper asked the mark at
+   11:33 PM MT, Dec 12. TO UNDO: the trial of two strengths (cd7e8d3567646250a415cd4c56bd87d242d6333a, on no main)
+   becomes one step of that part's recipe by its owner, the knight's painter. This second pick is NOT yet read by
+   floor reader 2 under pr247 (1): asked with this head.
+
+THREE WORDS SET RIGHT
+- THE SHEET OF THE BLAST AND THE LEAD'S RULING OF DEC 5, 8:24 AM MT ("beside the effects painter's burst and the
+  giants' painter's keg on one sheet"). The sheet of the entry below holds both as PICTURES OF THE PACK at the pack's
+  own length: fx-keg/stand-1, puff-1, puff-2, splinter-1 and body-la1-powder-badger/lob-tell-3 (blast-proof.py l.44).
+  It does NOT hold the effects' burst as the game's code lays and sizes it at a blast (src/world/effects/kegs.ts,
+  deadfuse.ts): no still of a played blast was made. So the ruling is met by his keg's pictures, not by a burst in
+  play. Asked by floor reader 2 at 12:40 AM MT and answered so.
+- THE CLAUSE "names bodies of this file alone, each a regular" of keys.test.ts (now l.427 to l.429): with the list
+  empty it walks no name and cannot fail (floor reader 2, 11:57 PM MT, Dec 12). It holds nothing today; a comment
+  over it (l.424 to l.425) says so. The clause itself is not turned.
+- The comment of keys.test.ts l.18 names the plan's lines as l.284 to l.286; on this tree they stand at l.283 to
+  l.285. Said in the comment (l.24 to l.25); the old words are left as they were.
+
+MEASURED, each alone, niced, no module cache, on this tree after the last turn (12:43 to 12:44 AM MT):
+tests/world/bodies/keys.test.ts 1 file, 84 passed, 23 skipped, exit 0; tests/world/bodies/tougher.test.ts 1 file,
+11 passed, exit 0; tsc exit 0; node tools/skips.mjs --check exit 0 (PASS).
+NOT RUN, by name: the whole npm test; the build; `npm run picks -- --check` (that my two marks are gathered by
+tools/picks.mjs is STATED from a read of its l.31 and l.11 to l.17, not run); tests/tools/picks.test.ts; every other
+file of tests/world/bodies; tests/ui/carry.test.ts; tests/ui/carried-blanks.test.ts.
+STILL RED UNDER THIS HEAD, as in the entry below, untouched by it: tests/world/sheets/passed.test.ts and
+tests/world/sheets/held.test.ts until the sheets builder's pack; tests/world/bodies/outline-judge.test.ts until the
+judge has run on the packed head.
+
+THE ROOM ROUND (floor reader 2's GO of 12:40 AM MT, by S10): /tmp/o1607-out1 (9,227,967 B) and /tmp/o1607-out1b
+(19,123,653 B) removed, each by its whole path, each read before (a folder, no link, the bytes named) and after (no
+such file). Free 4,524 MB after. Left and named: assets-src/body-ice/__pycache__ (old, untracked, K1: it stays);
+/tmp/n9seat/df3eea3a and /tmp/n9seat/c99e962d (records).
+
+FOR THE TENTH (the lead's lb239 and pr247 (5)): main is 48c727d8 by the lead's mail; my seat has fetched nothing
+since, and this head is NOT over it. One line went to K1 at 12:38 AM MT: the head rides as it stands on the seat he
+names, inside the sheets builder's pack cut, or I merge 48c727d8 on his seat and hour. No answer when this was
+written.
+
+OWED STILL: the stale comment of src/world/bodies/index.ts l.82 to l.84 (with the two records that hold that file's
+hash made anew); any later run of blast-proof.py needs K1's line first (its l.140 to l.142 remove by the beginning of
+a name: floor reader 2, 11:54 PM MT, Dec 12).
+
 ## Dec 12, 2026, 11:38 PM MT, ROW O1607: THE SIEGE SAPPER'S SIX BLAST KEYS, WORKING PICTURES; RED UNTIL THE PACK AND THE JUDGE (local, not pushed when this was written)
 
 Trees by full sha. The Hound's head: 0c73d9b704bad626af0c90a4d831a1f89f015b7b (pushed 10:49:39 PM MT as

@@ -10,6 +10,12 @@
 // picture, and the first picture's keys for an item without one, of a picture it holds no part for, of a form the pack
 // names no further picture for, and where the book holds no frame of the further part ("A painter that has no further
 // picture of a body draws its first"). No number of the game is typed here.
+// PICK (the mapper's row O1815; game-plan/ENEMIES-rosters.md l.985, DR-4, `darker or recoloured stage variants`: the
+// plan asks a darker form and gives no measure of how dark it may stand on the floor): the darks of the tougher
+// Brigand Crossbowman are NOT lifted by a script; his keys are drawn as his painter laid them. Reason: no painted look
+// is judged before the look sample is approved, and the part's folder is the knight's painter's. TO UNDO: the trial of
+// two strengths (its sheet and record at cd7e8d3567646250a415cd4c56bd87d242d6333a, on no main) becomes one step of
+// that part's recipe by its owner, and this comment goes.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';

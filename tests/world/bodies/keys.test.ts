@@ -21,6 +21,15 @@ vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
  * the day they are painted the name comes off and the plan's count holds it as every other body.
  * ROW O1607 of work/OWED.md: the scene's item of the blast stands (src/scenes/level/bodies.ts, BlastBody), so the
  * Sapper's name is off the list and the plan's count holds his strike and his recovery, 3 and 3. The list is empty.
+ * (The plan's three lines stand at l.283 to l.285 of that file on the tree this was written on; `l.284 to l.286`
+ * above is one line off.)
+ * PICK (game-plan/ENEMIES-behaviours.md l.283 to l.285, `3 / 3 / 3`: the plan asks the six keys and is silent on
+ * whether a picture not yet approved may be loaded; the lead's pr247 (1) and (3) of Dec 13, 2026, 12:37 AM MT, read
+ * against the plan and the addenda by floor reader 2 at 12:40 AM MT, no line found against it): the six keys of the
+ * Sapper's blast are packed as WORKING PICTURES, their faults named in assets-src/body-la1-siege-sapper/RECIPE.md,
+ * with no second take before the look sample is approved; none of them is called finished. TO UNDO: the six keys
+ * and their rows go out of the part's keys.json and part.json by its makers, and the part's name comes back into
+ * this list.
  */
 const BLAST_OWED: readonly string[] = [];
 
@@ -412,6 +421,8 @@ describe(`the ${B.name}'s keys`, () => {
 });
 }
 
+// With the list empty (row O1607) the clause below walks no name and so cannot fail (floor reader 2's read of Dec 12,
+// 2026, 11:57 PM MT): it holds nothing today and stands for the day a name comes back, by the undo written at the list.
 describe('the list of parts whose blast is owed (BLAST_OWED)', () => {
   it('names bodies of this file alone, each a regular', () => {
     for (const part of BLAST_OWED) expect(BODIES.filter((b) => b.part === part && b.of === '').map((b) => b.part), part).toEqual([part]);
