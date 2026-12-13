@@ -1,3 +1,101 @@
+## Dec 13, 2026, 1:54 AM MT: ROW O3361, A POOL THAT STAYS, RIDDEN AT A RISE (e02415ca, A TEST ALONE); rf124, rf125 TAKEN
+
+A NEW NAME, agent/rider-rise-pool-stays, over 97ab83ff47760ec248020be606384959c6af329c (my rules head of the
+tenth, at origin; I add nothing more to that name). The first of a chain of three names K1 said yes to at
+1:48:50 AM: this one, then agent/rider-field-o3546-barrel over it, then agent/rider-field-o2980-first-defeat.
+PICK OF MINE, the chain: one head a row and each over the last, so that no join of my own lies between them
+and the lead takes the three in their order or the first alone. To undo: none is joined to another's.
+
+1. WHAT e02415caf2dd428eda34af119a2059cf8259768b HOLDS (tree 7f111c5c06b6b31bcd8b0429603f1c7160ddadab =
+   write-tree): ONE path, tests/sim/rider/rise-pool-ride.test.ts, 181 in, 6 out. No file of src. NO MOVER.
+   The next open clause of row O3361, taken by my own pick under rule 24 (6): the file's head said until now
+   that a pool that STAYS and lands again (a named elite's wake, `again: 'overlap'`) was NOT HELD at a fall.
+   A third knight (`STAYS`) kites beside every pool that lands once and falls beside one that stays; after
+   his rise he rides into it. Clauses (13) to (17), both seeds of the bed, both views, the real loop:
+   (13) the meeting; (14) the pool lies after the call of his answer as it lay, to its end; (15) no hit
+   lands and no health falls inside the safety; (16) a pool he was clear of after his rise and stands in on
+   the tick before the safety's end lands its hit on the first tick at or past it; (17) the witnesses of
+   (15) and (16), of the two views together.
+   THE DESIGN, each my pick inside my own test, with its reason:
+   - the pool is told by the contract's word `once` alone (`!p.once`), no card's name typed;
+   - every pool of a fall is read by its own id from the first tick to its end, so two pools of one maker
+     are never read as one;
+   - "clear" (`clearOf`): (16) asks its hit only of a pool he was clear of after his rise. A pool he was
+     never clear of since his rise may hold the overlap of BEFORE his fall, whose one Graze is spent
+     (ENEMIES-elites.md l.177), so no hit is owed there and none is asked;
+   - NOT ASKED: a SECOND hit after he has left and come back. The pool's attack carries its maker's card's
+     name, which that maker's other hits carry too, so the events alone do not show a second hit of that
+     name to be the pool's. tests/sim/rider/rise.test.ts and life.test.ts hold that on their stage.
+   - (17) is of the two views together and no clause of the view, for the reason of (12): few are met.
+   Figures of my probes before the clauses were written are STATED and not carried here: no test holds them.
+
+2. THE CONTROLS, MEASURED Dec 13, 2026, MT, each alone, niced, the flag set, --fsModuleCache=false, with
+   -t "stays and lands again.*the data"; one line of src/sim/rider/index.ts turned on disk and restored from
+   HEAD each time (md5 4395e88f68408d430f2f8c0ff1d1995e before and after each):
+   A. the rise spends every live hazard (`else if (h.phase === 'live') h.phase = 'spent';`): exit 1, 1 failed
+      (clause (14)) | 3 passed | 28 skipped (1:33:12 to 1:34:52 AM);
+   B. the safety turns away a body's touch alone: exit 1, 1 failed (clause (15), 45 faults) | 3 passed | 28
+      skipped (1:35:05 to 1:37:24 AM);
+   C. a turned touch of a pool that stays read as its landed hit
+      (`if (result.landed || result.blocked === true || !h.once)`): exit 1, 1 failed (clause (16): "LA3.1,
+      seed 20261202 ... nothing landed at 5733") | 3 passed | 28 skipped (1:37:45 to 1:39:24 AM).
+   Logs: /tmp/o-box/close11/ctl.A.log, ctl.B.log, ctl.C.log.
+
+3. MEASURED ON THE TREE OF e02415ca before its commit, each alone, nothing beside it (the file's md5
+   69aaad67087a69248d2db9b88f0cff4c before and after):
+   - the file whole: exit 0, 32 passed of 32, 0 failed, 0 skipped, 614.20 s (1:41:34 to 1:51:50 AM);
+   - the whole type check, node_modules/.bin/tsc --noEmit: exit 0 (1:52:43 to 1:53:11 AM). No narrow one.
+   NOT RUN: npm test whole, the build, skips --check, picks --check, the stored rides, the play proof, any
+   picture. src/data/MANIFEST.json is not moved. No stored ride can move: no code moves.
+
+4. BEFORE IT, SINCE THE ENTRY BELOW (STATED from my mail; the shas are read from the store):
+   - rf135, the hand-in of the two heads of the tenth after floor reader 9's PASSED: agent/rider-field-tenth-
+     tests 378825c5fb9be93d31eade6b11ab1bef806e3970 and agent/rider-field-tenth-rules
+     97ab83ff47760ec248020be606384959c6af329c, both at origin, the last push 1:19:42 AM;
+   - the keeper's lot of 1:02 AM answered; rf136 to the lead;
+   - the contract builder's line on row O3540: his aac2b10cac21a6dff96bd849ec11521eedee5779 over
+     bb9f9b5beb24ce2018b5565372f3bbe22466df98 is true to the opening only with my 79faa370 (STATED).
+
+5. THE LEAD'S rf124 (1:27 AM) AND rf125 (1:38 AM), TAKEN: two rows for my piece, each a failing test first,
+   each a MOVER, each in a head over my rules head.
+   - ROW O3546, THE BARREL, ruled by rf125: no new setting; the rule reads despawn_far_margin_L and
+     despawn_far_delay_s; measured from the visible screen edge (BALANCE-feel.md l.400); a food breakable
+     more than the margin beyond it, unbroken, continuously for the delay, is silently removed with no
+     rewards, a scripted removal in the sense of BALANCE-build.md l.132; nothing placed in its stead at once.
+     The data builder's two names of 1:33:43 AM fall by it.
+   - ROW O2980 WITH O3021, THE GOLD OF A FIRST DEFEAT: the bank of the ride is the larger of the day's sum
+     and one setting. The data builder's name, his pick: `first_defeat_least_gold` (addendum 060; no head of
+     his at origin when this was written).
+   THE YESES BY PATH, each asked direct and answered Dec 13, 2026, MT:
+   - the contract builder, 1:35 AM: `defeatedBefore?: boolean` on RunStart after `clearedBefore`; "Absent =
+     not told: the rules read it as told true". His head agent/contract-o2980-given =
+     cb27ab963afc52795a0376ec266ef8ed109d4894 (tree 1e65253cb376e2c10ed784ba2415d13da9c282cb, one commit over
+     02dfdff035c829feb1a1b9021385ca3a125d15e6), PASSED by floor reader 9 at 1:46:10 AM;
+   - the riders builder, 1:42:46 AM: bots/riders.ts with HIS pick, the start says the key only on the
+     caller's word; his lines word for word, laid by me in my head and named his;
+   - the apps builder, 1:43:39 AM: src/app/core.ts, beside `start.clearedBefore`; he lays it himself;
+   - the scaffold builder, 1:45:29 and 1:46:19 AM: NO NEW KEY of the save: the account holds a receipt for
+     every settled run with its route (src/app/save/account.ts), read by the apps builder;
+   - floor reader 1, 1:33:20 AM: his red test tests/bots/first-defeat-pays.test.ts whole (148 lines, md5
+     f1064cc805f323c7609e3e6a6dfb4cf2, at 80528bb99e7a70f99f7b4b09b3d04d3959805b12).
+   K1's two fetches for the third name, each by a script read whole by him first, each once, alone:
+   /tmp/o-box/o2980/fetch.sh (md5 70c6bdcd396abac4556e9353485b911c) of cb27ab96, exit 0 (1:52:02 to 1:52:04
+   AM, df 10,385 MB before and after); /tmp/o-box/o2980/fetchb.sh (md5 65a619fb97451257bb45f985d438a924) of
+   the three blobs of its three paths, exit 0, 0 still lacking (1:53:30 to 1:53:32 AM). No join is made yet.
+
+6. MY SLIPS, said as they are:
+   a. a line to K1 was stamped "1:18 AM (clock read)" when the clock had last been read at 1:16:37 AM;
+   b. rf136 and two mails (the keeper, floor reader 1) were stamped "clock read 1:30:51 AM", which was the
+      end stamp of a ride's log; the clock itself was read at 1:32:27 AM;
+   c. a mail to the apps builder said "clock read 1:45:30 AM, before this mail and the two before it": one
+      true reading, used for three mails;
+   d. the rule of a push every 30 minutes: work that is not committed and not PASSED cannot be pushed; the
+      last push was 1:19:42 AM and this head is the next.
+   The clock is read before every stamp since.
+
+NOT DONE: rows O3546 and O2980 (no line of code yet; a draft of O3546's test lies in scratch, never run);
+the lead's two lines of rf125 (6); the join of cb27ab96; the riders builder's lines.
+
 ## Dec 13, 2026, 1:15 AM MT: THE TENTH: TWO HEADS OVER THE NINTH 48c727d8, EACH A MERGE OF MY OWN (TESTS: 378825c5, NO MOVER; RULES: 46376bcb, A MOVER BY ROW O3265, TWO KNOTS CLOSED BY HAND); THE KEEPER'S LOTS READ; MY SLIPS; MANIFEST NOT MOVED; NO STORED RIDE RIDDEN
 
 THE TWO HEADS FOR THE TENTH, both local, neither at origin when this was written; each a merge of my own over
