@@ -3,6 +3,122 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-CQ, Dec 13, 2026, 2:32 to 2:39 AM MT: THE PICK MARKS OF bots/, ONE LINE A MARK (THE KEEPER'S THIRD OF 2:31 AM, BY THE LEAD'S idle12). A READING ONLY: NO FILE OF bots/ MOVED, NO RIDE
+
+READ on a7185b38c4a4f20c5e8b32e7f76fc50966fc0600 as laid in /tmp/t85/cut (agent/riders-haunch; the lead's main 48c727d8190b75617725200e34f229c76987478a is not held on this seat), by rg and by two scripts of my scratch that write nothing in a tree (/tmp/t97/picks/sheet.mjs, md5 4a79a3c7c0b2cd7288b587b4f6903456; /tmp/t97/picks/quotes.mjs, md5 425599056fff040db40174e88c690096), each exit 0, beside the Land 5 campaign and no ride themselves. `tools/picks.mjs` NOT RUN (the lead's tool; it counts a mark by its own rule, tools/picks.mjs l.32, and work/PICKS.md as this tree holds it says "bots (95)" of an older bots/: the difference to my count is UNKNOWN). The mend is not made: it waits until the tenth has landed (the keeper's line; the lead's pr260 (2)).
+
+WHAT IS COUNTED (MEASURED): a mark is a sentence of a comment that opens with the word and a bracket. 117 lines of bots/ hold the word; 100 marks stand on them: 99 in the code (17 files; policy.ts 39, levels-ride.ts 11, command.ts 8, play.ts 8, campaign-ride.ts 4, plan.ts 4, held.ts 3, record.ts 3, riders.ts 3, table.ts 3, and 2 or 1 in seven more) and 1 in bots/README.md l.131, which says again the mark of play.ts l.140. The other 17 lines only point at a mark ("the PICK there"). tests/bots holds the word on 3 lines of 2 files: not read here.
+
+THE COUNTS (MEASURED by the script, each line then read by me):
+- THE UNDO: 55 of the 99 say it ("To undo: ..."), 44 DO NOT. The 44 are the mend the lead's pr250 asks (a mark says how to undo it): campaign.mjs l.97; command.ts l.59, l.146, l.200, l.346, l.373, l.443, l.478; levels-ride.ts l.156, l.282, l.368, l.988; levels.mjs l.164, l.193; plan.ts l.400; play.ts l.20, l.103, l.185, l.191, l.217, l.270, l.275; policy.ts l.10, l.42, l.147, l.544, l.598, l.665, l.807, l.840, l.854, l.914, l.1153; record.ts l.4, l.214, l.215; riders.ts l.11; run.mjs l.67, l.103; stand-ride.ts l.34, l.41; table.ts l.171, l.277, l.445. (policy.ts l.665 shares the one undo written after l.667.)
+- THE GROUND (counted from the sheet's own rows by grep): 41 of the 99 name a line of the plan by file and number. Of the other 58, 17 open by saying plainly that the plan has no line (the rows that begin NO PLAN LINE) and 41 name something else: a ruling, a mail, an addendum, the kit, the map, the contract or the model. In 14 rows the comment says nothing of the plan at all (the third column reads NOT said). TWELVE NAME NEITHER a plan line, nor an addendum, nor a ruling or mail by tag or date, NOR say plainly that the plan has no line: campaign-ride.ts l.241 (the model's own seeds alone); command.ts l.346 ("the gate"); held.ts l.50 and l.86 ("the lead's ruling", no date, no tag); levels.mjs l.193 ("the gate reads one record"); play.ts l.270 (a row of the targets by its words, no file, no line); record.ts l.4, l.214, l.215 ("the replays' ruling", no date; "as above"); riders.ts l.11 (the contract); run.mjs l.67 ("the gate's ruling does not say"); policy.ts l.501 (the contract's types.ts).
+- ONE GROUND POINTS AT A FILE THIS TREE DOES NOT HOLD (MEASURED by `git ls-tree a7185b38… research/round8/model/`, 7 files, none of that name): play.ts l.185 names research/round8/model/balance_model.py l.609 to 611; the three lines it means stand at game-plan/model/balance_model.py l.609 to l.611 (read: the level and the kills at each whole minute).
+- THE QUOTES (MEASURED): of the words a mark quotes right after a numbered line of a file of the plan or the kit, 25 were sought at that line of that file on this tree: 24 stand there; the 25th is no quote of the plan (levels-ride.ts l.597: the words of the lead's ruling mp236 after the plan's line numbers; my script's reach, not a fault of the mark). A mark that names a line and quotes nothing, and the lines of a ruling or a mail, are NOT CHECKED against their source: UNKNOWN.
+- Three name a file of the plan with NO line number: plan.ts l.400 (BALANCE.md, "Targets met or not"), levels-ride.ts l.156 (BALANCE.md, On-screen caps, in the sentence before the mark), levels-ride.ts l.791 (SAMPLE_FILE, a name of the code).
+
+THE SHEET (file and line | the ground the comment names | whether it says the plan has no line | the undo). "lack said" = the bracket says in plain words that the plan, the ruling or the contract gives no line for it; "gap said" = it names a line and says what that line does not settle.
+- bands.ts l.99 | game-plan/BALANCE.md l.45, l.47, l.49, l.50 | gap said | undo SAID
+- bands.ts l.112 | game-plan/BALANCE.md l.49 | gap said | undo SAID
+- campaign-ride.ts l.79 | NO PLAN LINE ("the plan names no count of seeds"); the model's `def campaign`, no path, no line | lack said | undo SAID
+- campaign-ride.ts l.178 | NO PLAN LINE ("no line of the plan says"); BALANCE.md l.39 (no folder); row O2416 | lack said | undo SAID
+- campaign-ride.ts l.241 | the model's `def campaign` alone; no word of the plan | NOT said | undo SAID
+- campaign-ride.ts l.457 | game-plan/BALANCE.md l.47 | gap said | undo SAID
+- campaign.mjs l.97 | NO PLAN LINE ("no line of the plan") | lack said | undo NOT said
+- command.ts l.59 | the lead's ruling of Dec 2, 2026, 9:34 PM MT, (b), and ruling O1, in the sentence before; the bracket: "the gate's count stands in no setting" | NOT said of the plan | undo NOT said
+- command.ts l.146 | kit/addenda/004-the-model-corrected.md, rule 3 (after the bracket); the bracket: the data gives no flag | NOT said of the plan | undo NOT said
+- command.ts l.200 | the lead's ruling of Dec 2, 2026, 9:34 PM MT, (b), no tag | gap said | undo NOT said
+- command.ts l.346 | "the gate", no date, no tag | NOT said of the plan | undo NOT said
+- command.ts l.373 | NO PLAN LINE ("the plan names no window and no cap row for the riders") | lack said | undo NOT said
+- command.ts l.443 | NO PLAN LINE ("no line of the plan") | lack said | undo NOT said
+- command.ts l.478 | work/PHASE-1-MAP.md 5.4 | gap said | undo NOT said
+- command.ts l.509 | game-plan/BALANCE.md l.39; "no line of the plan says" | lack said | undo SAID
+- held.ts l.25 | "the lead's ruling", no date, no tag; "no line of the plan" | lack said | undo SAID
+- held.ts l.50 | "the lead's ruling", no date, no tag; the enemies' builder's mail of Dec 4, 2026, 9:14 AM MT | NOT said of the plan | undo SAID
+- held.ts l.86 | "the lead's ruling", no date, no tag | NOT said of the plan | undo SAID
+- levels-ride.ts l.156 | game-plan/BALANCE.md, On-screen caps, no line number; LR515 (i); the bracket: the app's function cannot be called | NOT said of the plan | undo NOT said
+- levels-ride.ts l.282 | kit/07-QUALITY-BAR.md, M6; the lead's mail of Dec 3, 2026, 12:27 AM MT | gap said | undo NOT said
+- levels-ride.ts l.368 | kit/07-QUALITY-BAR.md, M6; game-plan/BALANCE.md l.297; the lead's ruling mp236 by a pointer | gap said | undo NOT said
+- levels-ride.ts l.413 | NO PLAN LINE ("the plan names no such count"); game-plan/ENEMIES-bosses.md l.78; row O1042 | lack said | undo SAID
+- levels-ride.ts l.597 | the lead's ruling mp236 of Dec 12, 2026, 11:26 PM MT; game-plan/BALANCE.md l.295 to l.301, l.309; game-plan/ENEMIES-behaviours.md l.340; kit/07-QUALITY-BAR.md, M6 | lack said | undo SAID
+- levels-ride.ts l.673 | game-plan/GAME-PLAN-exact-rules.md l.69, E2 | gap said | undo SAID
+- levels-ride.ts l.791 | SAMPLE_FILE (the plan's file by a name of the code, no line number); the manager's BUILD-41B, 8 (b) | gap said | undo SAID
+- levels-ride.ts l.954 | the lead's mail of Dec 3, 2026, 1:28 AM MT; "the plan numbers no waves"; game-plan/BALANCE.md l.215 | lack said | undo SAID
+- levels-ride.ts l.988 | the lead's mail of Dec 3, 2026, 1:28 AM MT; "no line of the plan says" | lack said | undo NOT said
+- levels-ride.ts l.1091 | game-plan/ENEMIES-behaviours.md l.168; the lead's ruling of Dec 6, 2026, 3:56 PM MT; row O3437 | gap said | undo SAID
+- levels-ride.ts l.1311 | the lead's mail of Dec 3, 2026, 1:28 AM MT | gap said | undo SAID
+- levels.mjs l.164 | NO PLAN LINE ("no line of the plan"); "the lead's mail", no date | lack said | undo NOT said
+- levels.mjs l.193 | "the gate reads one record", no date, no tag | NOT said of the plan | undo NOT said
+- main-held.ts l.10 | NO PLAN LINE ("no line of the plan"); the lead's word of Dec 9, 2026, 2:26 PM MT | lack said | undo SAID
+- main-held.ts l.24 | NO PLAN LINE ("no line of PLAN.md"); the lead's RB15 of Dec 10, 2026, 8:51 PM MT | lack said | undo SAID
+- plan.ts l.157 | game-plan/BALANCE.md l.57, l.58 | gap said | undo SAID
+- plan.ts l.257 | game-plan/BALANCE.md l.520 to l.522; the lead's order of Dec 9, 2026, 1:51 PM MT | gap said | undo SAID
+- plan.ts l.400 | game-plan/BALANCE.md, "Targets met or not", no line number; LR93 | gap said | undo NOT said
+- plan.ts l.550 | game-plan/BALANCE.md l.39; "no line says" | lack said | undo SAID
+- play.ts l.20 | NO PLAN LINE ("no line of the plan") | lack said | undo NOT said
+- play.ts l.103 | the manager's mail of Dec 2, 2026, 10:43 PM MT, part 3 | gap said | undo NOT said
+- play.ts l.140 | the lead's ruling of Dec 6, 2026, 2:27 AM MT; src/sim/boss/index.ts, `leave`; "the contract names no word for it" | lack said (of the contract) | undo SAID
+- play.ts l.185 | "the plan's rows do not say at which clock", no file; research/round8/model/balance_model.py l.609 to 611: NOT ON THIS TREE (see above) | lack said | undo NOT said
+- play.ts l.191 | "the plan gives the model's pickup share and no way to measure it", no file, no line | lack said | undo NOT said
+- play.ts l.217 | ruling O10 | gap said | undo NOT said
+- play.ts l.270 | the target row "Health lost per minute", no file, no line | gap said | undo NOT said
+- play.ts l.275 | NO PLAN LINE ("no line of the plan"); as the model counts | lack said | undo NOT said
+- policy.ts l.10 | ruling O10 | gap said | undo NOT said
+- policy.ts l.42 | ruling O10 | gap said | undo NOT said
+- policy.ts l.147 | ruling O10 | gap said | undo NOT said
+- policy.ts l.363 | row O2553; the manager's addendum 011 in the sentence before; "no line of the plan says" | lack said | undo SAID
+- policy.ts l.398 | game-plan/ENEMIES-bosses.md l.637, l.647; "the plan gives the rider no place" | lack said | undo SAID
+- policy.ts l.448 | game-plan/model/balance_model.py l.257 | gap said | undo SAID
+- policy.ts l.501 | the contract's types.ts, BoxShape | NOT said of the plan | undo SAID
+- policy.ts l.523 | game-plan/boss-cards/LA7-gloaming-glade.md l.53; row O1847 | gap said | undo SAID
+- policy.ts l.544 | the contract's types.ts, Shape, quoted; the lead's mail of Dec 3, 2026, 5:27 PM MT | NOT said of the plan | undo NOT said
+- policy.ts l.598 | BALANCE-feel.md l.251 (no folder) in the sentence before; "the contract names no field for it"; agent B's mail of Dec 2, 2026, 8:22 PM MT | lack said (of the contract) | undo NOT said
+- policy.ts l.642 | game-plan/ENEMIES-behaviours.md l.542 | gap said | undo SAID
+- policy.ts l.644 | game-plan/ENEMIES-behaviours.md l.564 | gap said | undo SAID
+- policy.ts l.655 | game-plan/boss-cards/LA7-gloaming-glade.md l.76; ruling O10 | gap said | undo SAID
+- policy.ts l.665 | ruling O10 | gap said | undo NOT said of its own (the one after l.667 serves both)
+- policy.ts l.667 | the lead's ruling of Dec 4, 2026, 5:24 AM MT | gap said | undo SAID
+- policy.ts l.753 | the lead's rb33 of Dec 12, 2026, 2:42 AM MT; rows O3326, O1949; game-plan/GAME-PLAN-systems.md l.132 | gap said | undo SAID
+- policy.ts l.786 | NO PLAN LINE ("the plan gives the rider no order of goals"); game-plan/ENEMIES-bosses.md l.637, l.647; row O2553 | lack said | undo SAID
+- policy.ts l.798 | NO PLAN LINE ("no order of goals in the plan"); game-plan/ENEMIES-bosses.md l.78 | lack said | undo SAID
+- policy.ts l.807 | NO PLAN LINE ("the plan gives the rider no order of goals") | lack said | undo NOT said
+- policy.ts l.826 | NO PLAN LINE ("no order of goals in the plan"); game-plan/ENEMIES-bosses.md l.78 | lack said | undo SAID
+- policy.ts l.840 | NO PLAN LINE ("no order of goals in the plan") | lack said | undo NOT said
+- policy.ts l.854 | NO PLAN LINE ("no order of goals in the plan") | lack said | undo NOT said
+- policy.ts l.879 | NO PLAN LINE ("the plan gives the rider no way round a boss") | lack said | undo SAID
+- policy.ts l.896 | NO PLAN LINE (the same words); game-plan/ENEMIES-bosses.md l.78 | lack said | undo SAID
+- policy.ts l.914 | NO PLAN LINE ("no order of goals in the plan") | lack said | undo NOT said
+- policy.ts l.930 | NO PLAN LINE ("the plan gives the rider no rule for a body on his way"); game-plan/BALANCE.md l.45 | lack said | undo SAID
+- policy.ts l.966 | game-plan/BALANCE-feel.md l.188; "the plan gives the rider no rule of steering"; row O1941 | lack said | undo SAID
+- policy.ts l.991 | NO PLAN LINE ("the plan gives the rider no rule of steering"); game-plan/ENEMIES-bosses.md l.330; the lead's ruling of Dec 6, 2026, 5:29 PM MT, row RIDERS-P3-2 | lack said | undo SAID
+- policy.ts l.998 | "the same line of the plan, which gives the rider no rule of steering" | lack said | undo SAID
+- policy.ts l.1071 | the lead's ruling of Dec 7, 2026, 5:20 AM MT; game-plan/BALANCE-feel.md l.263 | gap said | undo SAID
+- policy.ts l.1077 | "the same ruling"; game-plan/BALANCE-weapons.md l.124 | gap said | undo SAID
+- policy.ts l.1099 | game-plan/BALANCE-feel.md l.250; game-plan/ENEMIES-bosses.md l.128 | gap said | undo SAID
+- policy.ts l.1145 | NO PLAN LINE ("the plan gives the rider no fight rule"); game-plan/GAME-PLAN-systems.md l.92 | lack said | undo SAID
+- policy.ts l.1153 | game-plan/BALANCE-feel.md l.316 to l.332 | gap said | undo NOT said
+- policy.ts l.1177 | NO PLAN LINE ("no order of goals in the plan"); game-plan/ENEMIES-bosses.md l.78; game-plan/BALANCE-build.md l.118 in the sentence before | lack said | undo SAID
+- policy.ts l.1205 | game-plan/GAME-PLAN-systems.md l.92; the lead's ruling of Dec 7, 2026, 4:11 AM MT | gap said | undo SAID
+- policy.ts l.1227 | the manager's addendum 010, rule 6; "the plan gives the rider no rule of steering"; row O2553 | lack said | undo SAID
+- policy.ts l.1266 | NO PLAN LINE ("the plan gives the rider no rule of steering"); game-plan/BALANCE-build.md l.118 | lack said | undo SAID
+- policy.ts l.1273 | NO PLAN LINE (the same words) | lack said | undo SAID
+- record.ts l.4 | "the replays' ruling", no date, no tag; the lead's order of Dec 5, 2026, 2:24 AM MT for the two things a line may say more | NOT said of the plan | undo NOT said
+- record.ts l.214 | "as above" (the mark of l.4) | NOT said | undo NOT said
+- record.ts l.215 | "as above" (the mark of l.4) | NOT said | undo NOT said
+- riders.ts l.11 | "the contract's permanentRanks names no keys"; BALANCE.md, section 11, no folder, no line | lack said (of the contract) | undo NOT said
+- riders.ts l.183 | game-plan/GAME-PLAN-exact-rules.md l.67, E1, and l.75, E5; "no line says" | lack said | undo SAID
+- riders.ts l.233 | game-plan/BALANCE.md l.39 | gap said | undo SAID
+- run.mjs l.67 | "the gate's ruling does not say", no date, no tag | NOT said of the plan | undo NOT said
+- run.mjs l.103 | the lead's mail of Dec 3, 2026, 1:28 AM MT, order 2, in the line before | gap said | undo NOT said
+- solids.ts l.32 | game-plan/BALANCE-feel.md l.330 | gap said | undo SAID
+- solids.ts l.117 | game-plan/BALANCE-feel.md l.316 to l.332 | gap said | undo SAID
+- stand-ride.ts l.34 | NO PLAN LINE ("no line of the plan"); "the lead's order", no date | lack said | undo NOT said
+- stand-ride.ts l.41 | NO PLAN LINE ("no line of the plan") | lack said | undo NOT said
+- table.ts l.171 | LR88 | gap said | undo NOT said
+- table.ts l.277 | ruling O10 | gap said | undo NOT said
+- table.ts l.445 | the lead's mail of Dec 2, 2026, 10:47 PM MT; the manager's of 10:43 PM MT, part 3 | gap said | undo NOT said
+
+NOT DONE AND NOT RUN: no mark is mended; `tools/picks.mjs`, any test, tsc: NOT RUN for this reading (no file of the tree moved). A line number above is of a7185b38… and moves with the next commit of that file.
+
 ## RIDERS-CP, Dec 13, 2026, 1:55 to 2:17 AM MT: THE FIRST REAL FIGURES OF THE STAND COUNT (O1042), AND THE KEEPER'S THREE OF 1:56 AM: O3437 (A FAILING TEST IN DRAFT OVER THE TABLES' WRITER), O3436 (THE ONE MEASURE THAT WOULD PART THE CAUSE, BY READING), O1129 (LA7.7 SEED 2 RIDDEN ALONE). A REPORT ONLY
 
 Every ride below was ridden ALONE, niced, by the prober's line, in /tmp/t85/cut at a7185b38c4a4f20c5e8b32e7f76fc50966fc0600 (agent/riders-haunch), data bfd6a73f2a82a5a624b765465db4d13acfcf172e4d946427bf8ec866d407f4d6. MAIN IS NOT HELD ON THIS SEAT: the lead's main 48c727d8190b75617725200e34f229c76987478a is no object here, so the sentence "The tree holds main 02dfdff035c829feb1a1b9021385ca3a125d15e6" in the head of each table made below is VOID (it is the word of what this clone holds, not of the lead's main; the prober's line of 2:06:34 AM, floor reader 9's of 2:06:06 AM). The test rider is blind to a wind-up with no mark. RIDES_WITH is empty; no lever pulled or proposed; no number of the game turned; no stored ride, no table of bots/out/ and no MANIFEST moved; nothing committed but this report.
