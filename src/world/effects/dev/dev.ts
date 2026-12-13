@@ -1723,12 +1723,13 @@ const effectsDev = {
   },
   /**
    * `rideToStep`: the ride played on until so many steps of the rules are played (the count of an input of a
-   * replay: tools/view.mjs, `--clock step`, its default), world tick by world tick. The world tick stands
-   * still while a hand of cards is open, so the step asked for may lie in such a stand: the answer names the
-   * step and the world tick reached.
+   * replay: tools/view.mjs, `--clock step`, its default), the steps that lack and no more (steps.ts, toTheStep).
+   * The world tick stands still while a hand of cards is open, so the step asked for may lie in such a stand:
+   * it is reached there (row O3486; before it the page rode on world tick by world tick and passed over the
+   * stand), and the answer names the step and the world tick reached.
    */
   rideToStep(step: number): { end: string; tick: number; step: number; hz: number; enemies: number; pxPerL: number } {
-    return toTheStep({ now: () => this.rideToTick(need().state.clock.tick), toTick: (tick) => this.rideToTick(tick), on: (n) => this.rideOn(n) }, step);
+    return toTheStep({ now: () => this.rideToTick(need().state.clock.tick), on: (n) => this.rideOn(n) }, step);
   },
   rideToTick(tick: number): { end: string; tick: number; step: number; hz: number; enemies: number; pxPerL: number } {
     const sim = need();
