@@ -10,7 +10,7 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { artAddress, artLaid } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { wonGround } from './menu-pictures';
-import { linesTold, platedWords, toldMeet } from './line-break';
+import { linesDrawn, linesTold, platedWords, toldMeet } from './line-break';
 import { besideInk, besideRows, boxedPlates, capRooms, capsOf, capsOnPlates, coinFigures, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
 import { headTitles } from './head-room';
@@ -1882,7 +1882,9 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         // `taken`): none of it under an icon that stands over the words; not told where the page gives no width.
         const taken = mark !== null || beside === null || options.iconWidth === undefined ? undefined
           : beside.side === 'top' ? 0 : (options.iconWidth(beside.piece, beside.h) + beside.gap) / scale;
-        const broken = mark !== null ? null : linesTold(el, file, words, taken);
+        // The lines are told as the painter draws them (`linesDrawn`, pick J94): a line keeps the record's no-break
+        // space where its plain space would make it wider than its room.
+        const broken = mark !== null ? null : linesDrawn(el, file, words, taken);
         // A word given fewer lines than its own (clearLines: a word under it starts inside its box) is not told the
         // breaker's lines where they are more than stand clear AND meet a word under it on its own ground
         // (src/ui/line-break.ts `toldMeet`, by the boxes of their lines): the breaker counts by the element's own
@@ -1912,7 +1914,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
           // The mark stays only on a word alone in the middle of a plate (`capsOnPlates`, after everything is laid).
           ...((told === null || told.length <= 1) && el.valign !== 'top' && el.valign !== 'bottom' && (beside === null || beside.side !== 'top') ? { caps: true as const } : {}),
           // Such a word wider than its room, by the widths' table: the share of its size the painter draws it at (the tail rule counts its tail so).
-          ...((told === null || told.length <= 1) && el.valign !== 'top' && el.valign !== 'bottom' && (beside === null || beside.side !== 'top') && shrunk(el, words, sizeAt(el, file) * scale, room.width) !== null ? { fit: shrunk(el, words, sizeAt(el, file) * scale, room.width)! } : {}),
+          // Measured as it is drawn: its told line where it is told one.
+          ...((told === null || told.length <= 1) && el.valign !== 'top' && el.valign !== 'bottom' && (beside === null || beside.side !== 'top') && shrunk(el, told !== null && told.length === 1 ? told[0]! : words, sizeAt(el, file) * scale, room.width) !== null ? { fit: shrunk(el, told !== null && told.length === 1 ? told[0]! : words, sizeAt(el, file) * scale, room.width)! } : {}),
           // The words of another colour (the found weapon's name in its banner). A dead label is its state's ink, whole: it tells none.
           ...(ink === null && highlit(el, paint.plain) !== null ? { hl: highlit(el, paint.plain)! } : {}),
           // The room between letters, in em of the word's size: the element's own, else its style's (styles.json
