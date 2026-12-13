@@ -33,6 +33,10 @@ WHAT IT DOES: it reads, and changes nothing of the game. Which look is which fig
 (src/data/catalogue.json, the tab's group, column `Picture`: `<sheet>-<n>`): the n-th figure of the sheet in reading
 order. What a figure is, and how it is cut, is the first piece's (cut.py `figures`, `cut_of`): nothing is scaled and
 no pixel of a figure is changed. A look of the group that is not cut is named in the record with its reason.
+A ROUND PICTURE THAT IS ONE LOOK (the second lot, the armours of Round 4): where the words file's key is the
+`<sheet>-<n>` whole (CO9-3; the catalogue's `CO9-1 take 2` is the key CO9-1 and the file of that take), the store
+holds one file for that one look. It must hold ONE figure, which is the look; its file's name must hold the
+catalogue's `Picture` whole; two rows of the catalogue naming it, or another count of figures, is a stop.
 
 THE ROOMS are the carried layouts' (the words file's `layout`): the box named `preview art <id>` over the plinth and
 the box `look <name> picture` on a tile, in each window's own pixels (src/data/ui/rules.json, `shapes`). A cut is laid
@@ -75,6 +79,9 @@ NO_ROW = 'no row of the approved list: a WORKING look by the lead\'s kp128 (1) o
 NOT_OF = 'its Picture names a Round picture that is none of this words file'
 NOT_ASKED = 'its picture is a row of the approved list and no Round picture of this piece'
 NO_FIGURE = 'its Picture names no figure of a Round picture'
+BY_ROW = 'its picture is a row of the approved list and is cut by that row in another piece of the Outfitter, not here'
+ONE_LOOK = re.compile(r'[A-Z]+\d+-\d+')                          # a key that is a picture and its number whole: one look
+ASKED = 'art/cache/{}.webp'                                      # what a tile asks of the layout for a picture of its own
 
 
 def stop(why):
@@ -122,15 +129,21 @@ def main():
         if key in rows:
             stop(f'{APPROVED} holds a row {key}: that Round picture is cut by its row, by cut.py or dyes.py, and not here')
 
-    wanted, not_cut = {}, []
+    wanted, not_cut, whole_raw = {}, [], {}
     for item in group['order']:
         raw, name = group['items'][item][COLUMN]['raw'], group['items'][item]['Shown name']['raw']
         m = re.match(r'([A-Z]+\d+)-(\d+)', raw)
-        if m and m[1] in keys:
+        if m and m[0] in keys:                       # a Round picture that is one look: its one figure
+            if m[0] in wanted:
+                stop(f'the catalogue names {m[0]} for two looks, and it is one look by its key')
+            wanted[m[0]] = {1: item}
+            whole_raw[m[0]] = raw
+        elif m and m[1] in keys:
             wanted.setdefault(m[1], {})[int(m[2])] = item
         else:
             row = None if not m else m[0] if m[0] in rows else m[1] if m[1] in rows else None    # the list keys a picture alone or a picture and its figure
-            why = NO_FIGURE if not m else NOT_OF if row is None else NOT_ASKED
+            own = asked.get(name) == ASKED.format(item)                                           # its tile asks a picture of its own: another piece's cut
+            why = NO_FIGURE if not m else NOT_OF if row is None else BY_ROW if own else NOT_ASKED
             not_cut.append(dict(id=item, name=name, picture=raw, row=row, why=why, layoutPicture=asked.get(name)))
 
     sources, cuts, pictures, files, opened = [], {}, {}, {}, {}
@@ -144,6 +157,10 @@ def main():
         im = Image.open(path).convert('RGBA')
         opened[key] = im
         marks, solid, order, small = figures(im)
+        if ONE_LOOK.fullmatch(key) and len(order) != 1:
+            stop(f'{key} is one look by its key and holds {len(order)} figures')
+        if key in whole_raw and f' {whole_raw[key]} - ' not in os.path.basename(s['file']):
+            stop(f'{s["file"]} does not name the catalogue\'s Picture {whole_raw[key]} whole')
         haze = np.asarray(im.getchannel('A'))
         sources.append(dict(key=key, approvedRow=None, standing=NO_ROW, file=s['file'], blob=s['blob'], sha256=sha(path), bytes=os.path.getsize(path),
                             px=list(im.size), figures=len(order), cut=len(wanted.get(key, {})),
@@ -219,11 +236,11 @@ def main():
         for key in keys:
             src = opened[key]
             whole.append(Image.alpha_composite(Image.new('RGBA', src.size, ground + (255,)), src).convert('RGB').resize((src.width // 2, src.height // 2), Image.LANCZOS))
-        W = max(W, sum(im.width for im in whole) + M * (len(whole) + 1))
+        W = max([W] + [sum(im.width for im in whole[k:k + per]) + M * (len(whole[k:k + per]) + 1) for k in range(0, len(whole), per)])
         reasons = sorted({n['why'] for n in not_cut})
         auto = ('MEASURED by unlisted.py: ' + '; '.join(f'{s["key"]} ({s["px"][0]}x{s["px"][1]} px, NO ROW of the approved list) holds {s["figures"]} figures, {s["cut"]} cut'
                                                          + (f', its figures {s["notCut"]} no look of the catalogue\'s group' if s['notCut'] else '') for s in sources)
-                + '. In order: ' + ', '.join(f'{cuts[i]["name"]} ({cuts[i]["sheet"]}-{cuts[i]["figure"]}, {cuts[i]["px"][0]}x{cuts[i]["px"][1]} px, {cuts[i]["seenPx"]} pixels seen)' for i in items)
+                + '. In order: ' + ', '.join(f'{cuts[i]["name"]} ({cuts[i]["sheet"] if ONE_LOOK.fullmatch(cuts[i]["sheet"]) else str(cuts[i]["sheet"]) + "-" + str(cuts[i]["figure"])}, {cuts[i]["px"][0]}x{cuts[i]["px"][1]} px, {cuts[i]["seenPx"]} pixels seen)' for i in items)
                 + (f'. NOT CUT, {len(not_cut)} of the catalogue\'s {len(group["order"])} {KIND}: '
                    + '; '.join(f'{sum(1 for n in not_cut if n["why"] == why)} since {why} ({", ".join(n["name"] + " " + n["picture"].split(" ")[0] for n in not_cut if n["why"] == why)})' for why in reasons)
                    if not_cut else f'. Every one of the catalogue\'s {len(group["order"])} {KIND} is cut')
@@ -235,7 +252,7 @@ def main():
         H = sum(fo.size + 7 for fo, _ in lines) + M
         for text, pre, til in bands:
             H += LABEL + sum(max(im.height for im in pre[k:k + per]) + M for k in range(0, len(pre), per)) + sum(til[0].height + M for k in range(0, len(til), per))
-        H += LABEL + max(im.height for im in whole) + M
+        H += LABEL + sum(max(im.height for im in whole[k:k + per]) + M for k in range(0, len(whole), per))
         sheet = Image.new('RGB', (W, H), PAPER)
         pen = ImageDraw.Draw(sheet)
         y = M // 2
@@ -258,9 +275,11 @@ def main():
                 y += til[0].height + M
         pen.text((M, y), 'THE ROUND PICTURES WHOLE, at half their pixels, on the same ground, NO ROW OF THE APPROVED LIST: ' + ', '.join(keys), font=f_s, fill=INK)
         y += LABEL
-        x = M
-        for im in whole:
-            sheet.paste(im, (x, y)); x += im.width + M
+        for k in range(0, len(whole), per):
+            x = M
+            for im in whole[k:k + per]:
+                sheet.paste(im, (x, y)); x += im.width + M
+            y += max(im.height for im in whole[k:k + per]) + M
         if a.look:
             sheet.save(a.look, quality=MAKE.QUALITY)
             print(f'looked at alone: {a.look}, {sheet.width}x{sheet.height}, {os.path.getsize(a.look)} B; no cut, no record and no sheet written')

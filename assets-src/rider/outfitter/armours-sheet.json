@@ -1,0 +1,31 @@
+{
+ "record": "armours-unlisted.json",
+ "cuts": "armours-unlisted",
+ "group": "Store and Outfitter / Armour",
+ "layout": "src/ui/layouts/outfitter/owned_equip_{family}.json",
+ "kind": "armours",
+ "what": "The Outfitter, seventh piece, its second lot: the armours of Round pictures that hold no row of the approved list, each the one figure of its Round picture, cut whole at its own pixels and laid in the two rooms of the Outfitter's armour tab in the four windows.",
+ "standing": "references/approved/APPROVED.tsv holds no row for these Round pictures: its CO keys are CO1 to CO4, and the armours of Round 4 are CO9 and CO10. They are cut as WORKING looks by the lead's kp128 (1) of Dec 13, 2026, 3:47 AM MT, each shown as not approved, and are named to Brandon in a status.",
+ "sheets": [
+  {
+   "key": "CO9-1",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO9-1 take 2 - Clean - 1515x1038.png",
+   "blob": "2208f4f5fa218bb013e882c95fa0c45466fe118f"
+  },
+  {
+   "key": "CO9-2",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO9-2 - Clean - 1515x1038.png",
+   "blob": "86a36a94758e7be944c167490422ecacb2569929"
+  },
+  {
+   "key": "CO9-3",
+   "file": "references/drafts/round-4/clean/Rouge lite Game - Round 4 CO9-3 - Clean - 1515x1038.png",
+   "blob": "126beb52cda02ab9652640876ee313663057cf1d"
+  }
+ ],
+ "aRow": 3,
+ "title": "THE OUTFITTER, SEVENTH PIECE, SECOND LOT: armours of Round 4, each a Round picture of its own which holds NO ROW OF THE APPROVED LIST, cut by a script and laid in the two rooms of the Outfitter's armour tab in the four windows. A WORKING SHEET, NOT APPROVED.",
+ "says": "WHAT THIS IS: each is the one figure of its own Round picture, the WHOLE rider in that armour with his lance, his cape and the horse in its cloth, every pixel as the Round picture has it, cut by its own alpha; nothing is painted and no take is made. Each is laid whole, as the game lays a picture whole today (in the middle of its room, never larger than its file), in the room over the plinth and on a tile, in each window at 100 percent. It is BOUND NOWHERE: the game draws a plain plate in both rooms today. The names are the catalogue's (game-plan/GAME-PLAN-catalogue.md l.43 to l.54). THIS SHEET HOLDS THREE OF THE NINE armours of Round 4 (CO9-1 take 2, CO9-2, CO9-3): the other six (CO9-4, CO9-5, CO9-6, CO10-1, CO10-2, CO10-3) are not yet on the painter's seat and are named below as not cut. The armours of CO1 and CO2 are rows of the approved list and are the first piece's cuts, on its own sheet.",
+ "faults": "(1) ONE THING READS AS ANOTHER, the gravest, on a tile in every window and worst on the computer's: the armour is the rider's own body, a small part of the figure, and the red cape, the lance, the horse and its red cloth are the same in every one and fill the tile. On the computer's tile, at about a twentieth of the file, each armour is a grey spot some pixels across: the Lion Knight is told by its red plume and its brass head, the Winged Lancer and the Tourney Champion are told from each other only by one who knows already which is which. What the eye meets first on every tile is the red cape. On the phones' and the iPad's tiles the three are told apart by the shape at the shoulder (feathers, a tall guard, a mane and a plume). (2) DOES NOT MATCH: there is no approved picture of these armours to match (CO9 and CO10 hold no row of the approved list); each is at the gallop, lance couched and cape streaming, over a plinth that stands still; and each is laid by its own box, not on the one canvas of the approved armours and the dyes, so in this one tab, from an approved armour to one of these, the same horse stands at another size and another place. By the catalogue's line the Tourney Champion's guard has gold-and-ivory edging: the gold edge is seen, the guard's face reads as blue steel and no ivory was told at the game's size. The Lion Knight carries a tall red plume which the catalogue's line does not name and the other two do not carry. (3) VISIBLE SEAM OR EDGE: the lance's point and the cape's tail are the two ends of a cut and stand against the room's two sides with no air in all four windows; the Lion Knight's plume stands near the room's top; a hard edge on a plain ground and no shade under the hooves; no edge of a cut's box and no haze was seen on the dark fill at 100 percent; not looked at on a light ground. (4) FLICKER OR POP between armours: seen. The three files are of nearly one width and of three heights, so each is drawn by its width and laid by the middle of its own box: the horse stands lower in its room under the Tourney Champion and the Lion Knight, whose guard and plume stand high, than under the Winged Lancer, by the painter's eye some twentieth of the room's height, not measured; the horse's size holds (the spreads are in each window's line). (5) BLURRY: none seen; no cut is drawn larger than its file. NOT JUDGED: how they stand on the plinth itself and under the page's plates, which are not drawn here; an armour under a dye, a banner or another horse cloth, which no picture shows; the six armours not yet on the painter's seat. SEEN BY THE PAINTER: the sheet whole once, reduced; at 100 percent the three rooms and the three tiles of each of the four windows; the Round pictures whole at half their pixels. WHAT THE PAINTER WOULD DO NEXT, not done here: lay them on the one canvas of the approved armours and the dyes, as the default was laid (the sixth piece), which cures the step from armour to armour and the pop of (4); give the tile one box of that canvas, the rider's head and shoulders, which eases (1).",
+ "file": "Armours of Round 4, Round pictures with no row of the approved list, cut by a script and laid in the Outfitter's two rooms in the four windows, a working sheet not approved"
+}
