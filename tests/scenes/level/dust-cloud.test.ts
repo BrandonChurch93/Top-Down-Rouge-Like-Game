@@ -1,5 +1,5 @@
 // THE MOTH'S DUST CLOUD IN THE PICTURE (the keeper's row O338; the effects' painter's ask of Dec 12, 2026,
-// 11:56 PM MT, row O3531, set right Dec 13, 12:38 AM MT; the card, game-plan/boss-cards/LA7-moonlit-glade.md
+// 11:56 PM MT, row O3531, set right Dec 13, 12:38 AM MT; the card, game-plan/boss-cards/LA7-gloaming-glade.md
 // l.137, "a soft grey dust cloud hangs where the ring was for `deathshead.cloud_life_s`", l.138, "Then it
 // fans the cloud away with its wings", l.140, "the cloud never moves, never slows the knight, and never
 // hides a mark"; the todo of tests/sim/boss/skylord-la7.test.ts, "any mark inside the cloud is drawn on top

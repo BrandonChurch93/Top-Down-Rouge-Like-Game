@@ -1643,7 +1643,7 @@ export function shuffleDustTicks(): number {
 export const RING_HOOF_DUST = 'hoofDust';
 /**
  * THE MOTH'S DUST CLOUD (the keeper's row O338; the effects' painter's ask of Dec 12, 2026, 11:56 PM MT, row
- * O3531, set right Dec 13, 12:38 AM MT; game-plan/boss-cards/LA7-moonlit-glade.md l.137, "a soft grey dust
+ * O3531, set right Dec 13, 12:38 AM MT; game-plan/boss-cards/LA7-gloaming-glade.md l.137, "a soft grey dust
  * cloud hangs where the ring was for `deathshead.cloud_life_s` = 3.0 s", l.138, "Then it fans the cloud away
  * with its wings", l.140, "the cloud never moves, never slows the knight, and never hides a mark"):
  * THE ITEM: kind `ring`, look `dustCloud`, a look of its own on the kind (a painter is named for it by

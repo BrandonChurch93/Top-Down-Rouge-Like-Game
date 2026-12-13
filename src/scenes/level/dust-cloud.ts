@@ -1,6 +1,6 @@
 // THE MOTH'S DUST CLOUD IN THE PICTURE: what the scene keeps of the clouds from tick to tick (the keeper's
 // row O338; the effects' painter's ask of Dec 12, 2026, 11:56 PM MT, row O3531; the card,
-// game-plan/boss-cards/LA7-moonlit-glade.md l.137, "a soft grey dust cloud hangs where the ring was for
+// game-plan/boss-cards/LA7-gloaming-glade.md l.137, "a soft grey dust cloud hangs where the ring was for
 // `deathshead.cloud_life_s`", l.138, "Then it fans the cloud away with its wings", l.140, "the cloud never
 // moves ... and never hides a mark"). The item itself is worded at kinds.ts, RING_DUST_CLOUD.
 //

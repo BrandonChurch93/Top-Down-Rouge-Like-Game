@@ -4435,7 +4435,7 @@ export class SceneModel {
     // names no order between the two dusts, and no fight of the plan holds both): after the Ogre's, each in
     // the order it was born. To undo: move this one line.
     for (const fx of this.effects) if (isHoofDust(fx)) this.effect(fx, flashNow, a, rx, ry);
-    // The Moth's dust clouds (kinds.ts, RING_DUST_CLOUD; game-plan/boss-cards/LA7-moonlit-glade.md l.140, "the
+    // The Moth's dust clouds (kinds.ts, RING_DUST_CLOUD; game-plan/boss-cards/LA7-gloaming-glade.md l.140, "the
     // cloud ... never hides a mark"): the clouds that hang, then a cloud fanned away, here, over the floor and
     // before the first mark's fill. Listed only where a painter is named for the look by a line of its own (as
     // fightGrounds asks: no stand-in look).
