@@ -2571,6 +2571,20 @@ function packSide(state: State, role: string, request: SpawnRequest, id: number)
   return last === null ? own : -aiOf(last).side;
 }
 
+/**
+ * The machine of a body as it is born (enemies.spawn) and as a take-up from the store lays it anew
+ * (enemies.resumed): in no card, every cooldown over, with the way it faces, its side and its slot. One
+ * maker, so that the two never part; the keys stand in the order they stood in at the birth.
+ */
+function newAi(cds: number[], fx: number, fy: number, side: number, slot: number): Ai {
+  return {
+    st: 'move', until: 0, cds, card: 0, cut: 0, dx: 0, dy: 0,
+    fx, fy,
+    side,
+    slot, ox: 0, oy: 0, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0, gap: 0, gx: 0, gy: 0, left: [], round: 0, roundOf: -1,
+  };
+}
+
 export const enemies: EnemiesModule = {
   init(): void {
     // Nothing to set: the lists start empty and every body carries its own machine.
@@ -2727,6 +2741,76 @@ export const enemies: EnemiesModule = {
     if (state.hazards.some((h) => h.phase === 'spent')) state.hazards = state.hazards.filter((h) => h.phase !== 'spent');
   },
 
+  /**
+   * O158, the enemies' half of the row's clause 2 (the contract's Resumable.resumed, called by the loop's
+   * resumeRide alone, before the director's own door; game-plan/GAME-PLAN-exact-rules.md l.119, H1: "Do not
+   * attempt to save moving attack shots or tell progress for resuming combat"; l.125, H4: "Respawn them with
+   * their matching saved type and current health"; the row: "its id, kind and health kept; its strike in
+   * progress, a status on it and a knock on it are dropped (\"a respawn by H4\")"). WHERE a body stands
+   * after is the director's (src/sim/director/index.ts, resumed): this door moves none.
+   * THE HAZARDS: every hazard of the enemies goes, whoever of them laid it (a body's strike, a shot in
+   * flight, a pool, a brood's circle, a land rule's effect, an event's mark), and what stands in the field
+   * for one is let go with it by its rule's own word (LandRule.spent: a ridge's crest).
+   * PICK (H1 names "moving attack shots or tell progress" and no word for a thing that outlives its strike,
+   * a pool or a birth told): each is a thing of a strike and goes too; a child told and not yet born is not
+   * born. To undo: keep the hazards whose `own.stays` is true.
+   * PICK (no line says whether a hazard dropped at a take-up ended): it was cancelled, not ended, as at the
+   * field's clearing in a boss's warning (move, above): no shot is said to have missed, no land rule is told
+   * an end, no beat is sent. To undo: note the shots (shotsNoted) and say their ends before they go.
+   * THE BODIES, in the list's order: a part (contract 3A3) goes with the strike that planted it, by the
+   * module's own silent removal. PICK (H4 speaks of enemies; a part is "a thing an elite planted", no body
+   * of the field, and its card's state goes with the card): to undo, keep it and its holder's bag.
+   * Every other body of the module keeps what it IS (its id, body, role, class, form, sizes, health, touch
+   * class, coin, birth tick, parent and tier; the words a boss wrote on it are the boss's) and is given the
+   * bag of a body newly born (newAi), with the side and the slot it came with, the way it faces, and what it
+   * is by its birth: a child's parent, a Small Child's word, a summon's. Its hand copies what is its own
+   * (Hand.anew). The status bag, a knock in it, a slow and a stun go; it stands still, may be hit, touches
+   * nothing until its move says so, and its arrival's grace counts anew from when it is next seen.
+   * PICK (the row says "a status on it" is dropped; `Enemy.shown` is the weapons' word of the statuses a
+   * body shows, written from the bag this door empties): it is taken off with them, so that the state a
+   * take-up gives shows no status that is not there; the weapons write it again on their next step. To
+   * undo: leave the key.
+   * PICK (the row names a strike, a status and a knock; a body carries more that is neither: a stampede's
+   * kept heading, a ring's gap, a file's word, a rally's link, a land rule's note, a place of the land's
+   * count): each belongs to an arrival or a card that is not restored and goes with the old bag; the body
+   * goes on by its role alone. To undo: copy the word in the loop below.
+   * It gives out no number, draws from no stream, sends no event and pays nothing.
+   */
+  resumed(state: State, ctx: Ctx): void {
+    for (const h of state.hazards) if (h.owner === 'enemies' && h.phase !== 'spent') h.phase = 'spent';
+    rulesSpent(state, ctx, () => hostOf(state, ctx));
+    state.hazards = state.hazards.filter((h) => h.owner !== 'enemies');
+    for (const e of state.enemies.slice()) if (e.owner === 'enemies' && !e.gone && isPart(e)) enemies.remove(state, ctx, e.id, 'silent');
+    state.enemies = state.enemies.filter((e) => e.owner !== 'enemies' || !e.gone);
+    for (const e of state.enemies) {
+      if (e.owner !== 'enemies') continue;
+      const old = e.ai;
+      const was = aiOf(e);
+      const hand = handOf(e);
+      const ai = newAi(hand ? [0] : bodyDef(ctx.data, e.body, e.form).cards.map(() => 0), was.fx, was.fy, was.side, was.slot);
+      if (was.face !== undefined) ai.face = was.face;
+      if (was.parent !== undefined) ai.parent = was.parent;
+      if (was.small !== undefined) ai.small = was.small;
+      e.ai = ai as unknown as Enemy['ai'];
+      if (old['summon'] !== undefined) e.ai['summon'] = old['summon'];
+      e.vel = { x: 0, y: 0 };
+      e.slowMult = 1;
+      e.stunUntil = 0;
+      e.status = {};
+      e.contact = false;
+      e.targetable = true;
+      e.onScreenTick = -1;
+      delete e.pose;
+      delete e.facing;
+      delete e.act;
+      delete e.shown;
+      delete e.rallyUntil;
+      delete e.rallyRefreshedAt;
+      delete e.passesGates;
+      hand?.anew?.(state, ctx, e, old);
+    }
+  },
+
   // R97 (src/sim/contract/modules.ts, EnemiesModule.promisedBirths; BUILD-53, point 10 (b)): the births the
   // casts that stand have promised and not yet borne, one for each place told. It reads and moves nothing.
   promisedBirths: (state: State): number => promisedBirths(state, null),
@@ -2745,15 +2829,10 @@ export const enemies: EnemiesModule = {
     const toRider = { x: state.rider.pos.x - at.x, y: state.rider.pos.y - at.y };
     const len = hypot(toRider.x, toRider.y);
     const id = state.nextId.enemy;
-    const ai: Ai = {
-      st: 'move', until: 0, cds: def.cards.map(() => 0), card: 0, cut: 0, dx: 0, dy: 0,
-      fx: len > 0 ? toRider.x / len : 1, fy: len > 0 ? toRider.y / len : 0,
-      // Row O2253 (ENEMIES-behaviours.md l.125, "on the side assigned at spawn, alternating members by arrival
-      // order"; the lead's ruling en44 of Dec 10, 2026: "a packs sides alternate by the order of its own
-      // arrivals (l.125), not by the parity of the id"): packSide, above.
-      side: packSide(state, def.role, request, id),
-      slot: request.slot, ox: 0, oy: 0, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0, gap: 0, gx: 0, gy: 0, left: [], round: 0, roundOf: -1,
-    };
+    // Row O2253 (ENEMIES-behaviours.md l.125, "on the side assigned at spawn, alternating members by arrival
+    // order"; the lead's ruling en44 of Dec 10, 2026: "a packs sides alternate by the order of its own
+    // arrivals (l.125), not by the parity of the id"): packSide, above.
+    const ai = newAi(def.cards.map(() => 0), len > 0 ? toRider.x / len : 1, len > 0 ? toRider.y / len : 0, packSide(state, def.role, request, id), request.slot);
     const e = addEnemy(state, {
       body: request.body, role: def.role, hpClass: def.hpClass, form: request.form, owner: 'enemies',
       pos: { x: at.x, y: at.y }, prev: { x: at.x, y: at.y }, vel: { x: 0, y: 0 },

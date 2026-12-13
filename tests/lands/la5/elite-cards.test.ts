@@ -60,6 +60,20 @@
 // BUILD-28, 2e, "a shot ends where its disk first meets a wall" (src/sim/enemies/elites/play.ts, `shaped`).
 // The clause now: a splinter is splinter_L long, or it is shorter and its end's disk stands at a wall; no
 // splinter has a wall before its end; one of the ride at least is whole (`Mark.wall`, `Mark.met`).
+//
+// THE RIDES LINE 2e4c1a5b (row O3541 of the keeper), one reading of the watch widened, no value of the game
+// changed and no line of src (the elites' builder's words, Dec 13, 2026; found, measured and laid by the
+// contract builder; lent by the lords' builder for the clause): "the Caller, her band" was red on LA5.2, 1
+// failed of 56 ("expected 0.05000000000000091 to be less than or equal to 0.030001000000000003"). On tick
+// 11456 the Caller 273, not held, with no card and no push waiting on her, went the parting's most of one
+// step, moved by the held Rime Javelineer 506, a body lighter than she (the contract builder's probe of Dec
+// 13, 2026). The enemies' builder's ec6494e1 (`separate`, src/sim/enemies/index.ts) holds the lead's ruling
+// of Dec 10, 2026, 1:16 PM MT under BALANCE-build.md l.94 (LR80), the separation "moves no frozen body, the
+// neighbour takes the whole parting under the same cap"; the lead's ct142 of Dec 13, 2026, 1:00 AM MT:
+// "also where the held body is the lighter of the two". So a held body of ANY weight may part a body that
+// is not held, and the watch counts it among the bodies that pressed him (`pressers`, `Step.pressed`). His
+// own stride is held as before on the steps no body may have parted him on. The names of the two tests "in
+// the crowd" and one label of "her band" still say "of his weight or more": they hold the held body too.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { sharedStatus } from '../../../src/sim/contract/index';
 import type { DamageClass, Enemy, HazardShape, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
@@ -127,8 +141,8 @@ interface Child { id: number; at: number; body: string; hpClass: string | null; 
 interface Cast { card: string; at: number; pos: Vec; rider: Vec; dir: Vec; phases: Phase[]; marks: Mark[]; born: Child[]; beat: boolean; open: boolean }
 /**
  * One step of a body between its cards: where the rider stood, and how the body moved. `pressed`: at the
- * step's end a body of the crowd no lighter than he stood so near him that the crowd's parting may have
- * moved him on this step (see `pressers`). `crowded`: at the step's end a body of the crowd of ANY weight
+ * step's end a body of the crowd no lighter than he, or a held body of any weight, stood so near him that the
+ * crowd's parting may have moved him on this step (see `pressers`). `crowded`: at the step's end a body of the crowd of ANY weight
  * stood so near him that the pack may have left him no room for his stride (see `crowders`). `resuming`: a body that came back, on a step before the fresh
  * grace of its return is over (ENEMIES-elites.md l.18, "re-enters ... with ... fresh `arrival_grace_s`"; the
  * grace counts from the first tick it is on screen again). `edged`: at the step's end a solid of the floor
@@ -180,11 +194,21 @@ function ride(level: LevelId): Seen {
   // weight, src/sim/enemies/pack.ts). A body that parted him on a step stood nearer than the parting's distance
   // before it and each of the two was moved by no more than the cap, so at the step's end it stands within that
   // distance and twice the cap: every body that pressed him is among these, and a body beyond pressed him not.
+  // A HELD BODY PARTS HIM WHATEVER ITS WEIGHT (row O3541; src/sim/enemies/index.ts, `separate`: "none for a
+  // held body, whatever its weight, and all of it for its neighbour that is not held"). The hold is read as
+  // `separate` reads it, Enemy.stunUntil past the tick, here at the step's end; a step of his own is a step
+  // on which he is not held (the watch below, `e.stunUntil <= tick`), so of the two he is the one moved.
+  // PICK (ENEMIES-behaviours.md l.26, "Heavy weight pushes light weight, never the other way around", and
+  // BALANCE-build.md l.94, LR80, "its body and all its clocks stop", do not say who yields where the held
+  // body is the lighter; the lead's ruling of Dec 10, 2026, his ct65 (a), and his ct142 of Dec 13, 2026,
+  // 1:00 AM MT, "also where the held body is the lighter of the two"): a held body of any weight is counted
+  // among the bodies that may have parted him. To undo: take the clause `|| o.stunUntil > state.clock.tick`
+  // out of `pressers` again.
   const sep = landData.number('enemy_sep_factor');
   const push = landData.number('enemy_sep_push_L_s') / landData.stepHz;
   const light = Math.max(landData.number('enemy_fodder_body_radius_L'), landData.number('enemy_light_body_radius_L'), landData.number('enemy_medium_body_radius_L'));
   const weight = (radius: number): number => Math.max(radius, light);
-  const pressers = (state: State, e: Enemy): Enemy[] => state.enemies.filter((o) => o !== e && !o.gone && weight(o.radius) >= weight(e.radius)
+  const pressers = (state: State, e: Enemy): Enemy[] => state.enemies.filter((o) => o !== e && !o.gone && (weight(o.radius) >= weight(e.radius) || o.stunUntil > state.clock.tick)
     && dist(o.pos, e.pos) < (o.radius + e.radius) * sep + push + push + SLACK);
 
   // THE PACK (src/sim/enemies/pack.ts, on BALANCE-feel.md l.248 and the lead's ruling quoted at its head: "a

@@ -6,6 +6,7 @@ import { dotGate, tickMutations } from './mutation';
 import type { Fire } from './frame';
 import { applyRecipe, readyRecipes, updateMutation } from './recipes';
 import { weaponOf } from './registry';
+import { resumeWeapons } from './resumed';
 import { shapeHits } from './shape_hits';
 import { rebuildDerived } from './stats';
 
@@ -103,4 +104,13 @@ export const weapons: WeaponsModule = {
 
   // The reader of a weapon's shape (O580; the contract's WeaponsModule.shapeHits): shape_hits.ts.
   shapeHits,
+
+  /**
+   * O158, clause 6 (the contract's Resumable.resumed; resumed.ts): a take-up from the store drops every
+   * shape under way and a pool that lingers; the cooldown of a weapon whose shape was under way begins
+   * anew, a cooldown that was running stands as saved. The weapons' own keys alone.
+   */
+  resumed(state, _ctx) {
+    resumeWeapons(state);
+  },
 };

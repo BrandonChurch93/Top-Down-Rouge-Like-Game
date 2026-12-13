@@ -13,6 +13,7 @@ import {
   figureStrays, frontStrays, gatePassStrays, groundStrays, makerStrays, partStandStrays, pieceStrays, resumeSim, riderDirStrays, riderHitPosStrays, seenStrays, sentStrays, shapeShowStrays, shapeWhatStrays, shotStrays, strikeBeatStrays, sinceTurnStrays, sweepStrays, solidGap, solidsOf, stubModules, teethStrays, ticksOf,
 } from '../../../src/sim/index';
 import type { CapRowName, InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec, WeaponShape } from '../../../src/sim/index';
+import { clearedBeforeStrays } from '../../../src/sim/contract/cleared';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
 import type { FillFacts } from './fills';
 import { markFaults, markLine, newMarkFacts, newMarkWatch } from './marks';
@@ -394,6 +395,8 @@ function stateFaults(state: State, worldTick: boolean, watch: Watch, zeros: stri
   for (const fault of seenStrays(state.hazards)) faults.push(`at the world tick ${state.clock.tick}: ${fault}`);
   // T52, the word teeth: on a lane alone, and written by no maker but a lord's.
   for (const hazard of state.hazards) for (const fault of teethStrays(hazard, state.boss)) faults.push(`hazard ${hazard.id} (${hazard.attack}) at the world tick ${state.clock.tick}: ${fault}`);
+  // O158, BossFight.clearedBefore: the presence is true or absent (cleared.ts, clearedBeforeStrays).
+  for (const fault of clearedBeforeStrays(state.boss)) faults.push(`at the world tick ${state.clock.tick}: ${fault}`);
   // T49, Barrier.from: a barrier was raised at or before this tick and before its own end.
   for (const barrier of state.field.barriers ?? []) if (barrierStrays(barrier, state.clock.tick)) faults.push(`barrier ${barrier.id} says it was raised at tick ${String(barrier.from)}, at the world tick ${state.clock.tick}, with its end at ${barrier.until}`);
   // T49, BossFight.entryMarks: a call's marks hold a point and their ticks never run backwards. T50: and
