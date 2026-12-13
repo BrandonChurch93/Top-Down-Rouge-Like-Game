@@ -15,6 +15,7 @@ import type { Deed, Step } from '../road';
 import type { Kept } from './g2/account';
 import { DEED, INTO } from './g2/deeds';
 import { cleared } from './g2/prompt-clear';
+import { layPromptLines } from './g2/prompt-lines';
 import { headed, priced } from './g2/row-ink';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
@@ -160,9 +161,28 @@ export function newSaveView(over: BuyView['over'], tab?: string): BuyView {
   return { over, gold: null, mount: start.loadout.mount, starter: start.loadout.starter, thing: first?.id ?? start.loadout.starter };
 }
 
+/** The composer's name of a sentence of the prompt (research/round7/compose/screens/buy_confirm.py l.138: `buy prompt line <n>`). */
+const SENTENCE = 'buy prompt line';
 const laid: Binder = (elements, ctx) => {
   const given = viewIn<BuyView>(ctx), over = overOn(elements);
-  show(elements, given ?? newSaveView(over, over === 'store' ? tabOn(split(elements).under) : undefined));
+  const view = given ?? newSaveView(over, over === 'store' ? tabOn(split(elements).under) : undefined);
+  show(elements, view);
+  // THE SENTENCES OF A SINGLE PURCHASE STAND AT THEIR FULL SIZE ON THE LINES THEY NEED (the map's row O3651).
+  // The planning composed the prompt of a single purchase once, for the single of the shortest sentence;
+  // `showPrompt` says the picked single's own sentence into that box, and a longer one ran over the sentence
+  // under it.
+  // PICK O3651-1 (game-plan/GAME-PLAN-text.md l.34: "a row or card grows in height ... never smaller type, an
+  // ellipsis, an overlap"; it is silent on where a prompt that grew then stands): the prompt grows as the
+  // prompts of row O2284 do (./g2/prompt-lines.ts): the sentence's box takes the height of its lines, what the
+  // prompt lays under it goes down by as much, the panel grows by as much, and the whole prompt goes up by
+  // half of it, inside the design box. Where every sentence stands on the lines the file gave it nothing
+  // moves. The row's own reach and no wider: the purchase of a single. A rank, a weapon and a look stand in
+  // the boxes their files composed, and so does a file bound with no view (a new save's forge: a rank).
+  // UNDO: take this call out; the sentences then stand in the boxes the file composed.
+  const id = thingOf(view);
+  if (view.over !== 'upgrades' || id === undefined || !isSingle(id)) return;
+  const said = split(elements).over.filter((el) => el.hidden !== true && el.name.startsWith(SENTENCE)).flatMap((el) => (el.text_key === undefined ? [] : [el.text_key]));
+  layPromptLines(elements, ctx.file, said);
 };
 /** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), the head's row and the price set by their ink (./g2/row-ink.ts), and the prompt set clear of the head of the panel dimmed under it (./g2/prompt-clear.ts). */
 // The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).

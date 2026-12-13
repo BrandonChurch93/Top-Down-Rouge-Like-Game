@@ -4,6 +4,184 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O3651: A SINGLE PURCHASE'S SENTENCES ON THE LINES THEY NEED; O3566 CLOSED ON FOUR STILLS; OVER MAIN 48c727d8 (9:08 AM Dec 13, 2026 MT, clock read)
+
+One head over main 48c727d8190b75617725200e34f229c76987478a on the name agent/screens-2-o3651; its full sha is
+in the mail. src/data/MANIFEST.json NOT moved; no made file, no layout, no stored ride, no picture moved.
+THIS RECORD STANDS OVER MAIN'S RECORD OF MINE, whose newest entry is O2812 of Dec 10: my entries of Dec 11 to
+Dec 13 (O1789, O3466, O3467, O3561) stand in the head 84302c42a600f8c4bc3803dfb99d9aed555c5622 (row O3561,
+handed in, not in main). Where the two heads are joined this file knots at its top: both entries are kept.
+
+ROW O3651 (the keeper's words: "ITS FIRST SENTENCE TAKES MORE LINES THAN ITS BOX HOLDS ... A failing test first"):
+- THE FAULT, MEASURED by the test below on main's binder: of the twelve files of `single_purchase` (four families, three Text
+  sizes), ten views of a single read a first sentence higher than its box: `single_revive` two lines in a box of one on
+  computer_t125, computer_t150, ipad_t125, ipad_t150, upright_phone, upright_phone_t125, sideways_phone_t125,
+  sideways_phone_t150, three lines on upright_phone_t150; `single_extra_reroll` two lines on upright_phone_t150.
+  The second and the third sentence never.
+- THE TEST, RED FIRST (tests/ui/binders/buy-single-lines.test.ts, 3 clauses, 154 lines): (1) for every single of
+  the data in every family and Text size, bound by the page's `bind`, each sentence in sight has a box as high
+  as its words need (`needOf`); (2) the prompt stays a prompt: its things as laid from side to side, what stood
+  under a thing still under it, all in the design box where the file's was, and some prompt grew; (3) the
+  control on both sides: in the boxes the planning's file composed, the single it composed for reads not over
+  in every file, and some other single reads over. MEASURED on main's binder (ride o3651e): exit 1, 2 failed,
+  1 passed (3): clause 1 the ten views, clause 2 "expected 0 to be greater than 0", the control green.
+- THE CURE (src/ui/binders/buy_confirm.ts, `laid`): where the thing is a single, the sentences in sight go
+  through `layPromptLines` of ./g2/prompt-lines.ts (row O2284's own tool): the sentence's box takes the height
+  of its lines, what the prompt lays under it goes down, the panel grows, the prompt goes up by half of it
+  inside the design box. PICK O3651-1 at its line (game-plan/GAME-PLAN-text.md l.34 says a card grows in height
+  and is silent on where a grown prompt then stands), with its undo.
+- NO CLAUSE TURNED. The first cure grew every prompt of the screen; tests/ui/binders/prompt-over-head.test.ts
+  then read red (1 failed, 3 passed of 4): the files single_purchase_upright_phone_t125 and _t150 bound with no
+  view show a new save's forge, a RANK on the single's file, whose sentence grew. The cure was narrowed to the
+  row's own reach (the thing is a single); that test reads green as it stood, untouched.
+- NOT IN THIS HEAD: a rank, a weapon or a look whose own sentence is longer than its file's sample (not asked
+  by the row, not measured: UNKNOWN); a still of the grown prompt (none taken); the tests of tests/app and of
+  tests/capture that open the prompt (not mine to ride: K1's lists).
+- MEASURED, each file alone (S3), the cure in: buy-single-lines 3 passed (3); buy_confirm 15 (15);
+  prompt-over-head 4 (4); prompt-and-head-in-box 2 (2); g2-prompt-lines 4 (4); g2-pointed-rule 3 (3);
+  g2-row-ink 4 (4); g2-limits 2 (2); wallet-room 4 passed, 1 expected fail (5); upgrades-stack 3 (3); g2-view
+  10 (10); g2-road 5 (5); loadout-road 12 (12): 13 files, 71 passed, 1 expected fail, 0 failed. tsc alone exit 0.
+  The whole `npm test` and the build NOT run by me (no owner runs them: K1's line).
+
+ROW O3566 (one still a window of a new save's map with a locked land picked): CLOSED by the lead's g2s203 of
+8:53 AM Dec 13 on the four stills of main 48c727d8 (run two, /tmp/g2n/out, 8 pictures; floor reader 5 read all
+eight, no line against the sheet). His three yeses: "IN PLACE OF reads INSTEAD OF"; the dot dropped where the
+second line breaks is the kit's rule (src/ui/line-break.ts); the record rides in this head. No file of the
+build was changed for it. His eye's note, no order: on the sideways phone the lock lines stand in the upper
+middle of a tall plate; NOT TAKEN UP in this head.
+
+THE LOG OF THE STEPS, as written after each (clock times of Dec 13, 2026, AM, MT):
+- O3561 AFTER THE RECORD OF THE HEAD (for the next entry of the record):
+- floor reader 5's PASSED of 84302c42a600f8c4bc3803dfb99d9aed555c5622: 8:14:26 AM.
+- K1's list (8:17:19 AM): 20 files each alone on that tree, 8:17:5x to 8:23:38 AM: 20 exit 0, 283 passed, 1
+  expected fail, 0 failed; lowest free 3,398 MB; a line a file /tmp/g2w/list-o3561.out.txt md5
+  f34ee92b8c472a2dee91c5803501c3c1. MY MISCOUNT: "24 files" in my mails were 24 rides of 21 files (store.test.ts
+  four times).
+- the push: origin read 8:24:12 AM d4ebf13c538b41cd4be426977a438fee6d25c321 (ancestor exit 0, 1,258 under); push
+  exit 0 8:24:22 AM; origin after 84302c42...; K1's read back 8:24:38 AM. Hand-in g2s210 to the lead 8:24:41 AM.
+- K1's placing: a MOVER, the round after the tenth; no round while picture-memory --check reads exit 1 (the
+  kit's 600659c0 came to my head "by your own join", lies under the seat cut's tip; K1 8:22:20 AM).
+- --- after the hand-in g2s210 (written 8:28 AM Dec 13) ---
+- Lead g2s202 8:26 AM: O3561 on his list as a MOVER, enters no round while picture-memory --check reads 1; the
+  reach probe is to be laid as a test of mine, its own row after O3651 and O3652, keeper gives the id, green
+  with one control that shows it red; figures of the probe STATED until then.
+- K1 8:26:16: next row's base main 48c727d8190b75617725200e34f229c76987478a, a new local name; my store lacks
+  the commit (cat-file -e exit 1): stop named 8:26:23, no switch.
+- K1 8:26:58: fetch in two steps. Step one sent 8:27:52: /tmp/g2w/fetch-main.sh (55 lines, md5
+  0f15ef49e22ab920d8d7289471b16faf), NOT run; waits on K1's yes.
+- Row O3566 read whole (rows-g2-320.txt l.2, 12,379 B): owed is ONE STILL A WINDOW of a new save's map with a
+  locked land picked (lead pr265 (4), pr278 (c)), read against SCREENS-menus.md l.517, l.551, l.580; no mend
+  seen by any reader; fr7's measure 4 of 4 is no still; the still wants a page and K1's line through fr5.
+- Read 8:2x: plan l.517, l.551, l.580 on head 84302c42 (not main); world_map.ts 384 lines, momentOf l.82-85; 12
+  layouts locked_land_tooltip (4 windows x Text 100/125/150).
+- Fetch run ONCE on K1's yes (8:28:44): begun 8:28:56, ended 8:28:59, exit 0, 2 s; name
+  refs/fetched/g2-next-row/main = 48c727d8...; 4 new pack files 989,570 B; HEAD, status, origin/main unmoved.
+  Read after: main's tree 81,370 blobs; 24,030 paths in my patterns (22,477 distinct objects); 22,106 held, 371
+  LACKING (378 paths; list /tmp/g2w/main-lacking.txt md5 e0beb2c61eaf6c62865a7bd997afda85): a stop named to K1,
+  nothing mended, no switch.
+- SLIP: /tmp/g2w stood at 23,122,052 B (over the 5,000,000 of S2) from the read of main's tree until six made
+  lists were removed by whole path; said to K1.
+- K1 8:31:54: fetch of main taken; the 371 in the same two steps. Step one sent 8:32:31: /tmp/g2f/fetch-371.sh
+  (63 lines, md5 688f99d113578e3c2287eab91d51f848), NOT run; waits on K1's yes. Said: one git fetch -h read
+  without the flag.
+- Second fetch run ONCE on K1's yes (8:33:40): begun 8:33:48, ended 8:33:52, exit 0, 3 s; lacking of the 371:
+  371 before, 0 after; 4 new pack files 28,024,815 B; names' md5 f1328c18a673bff79c3b13f24de0f725 before and
+  after. Whole read after: 81,370 blobs, 24,030 paths in patterns, 22,477 distinct, all held.
+- THE SWITCH (script /tmp/g2f/switch-o3566.sh md5 3732c9bce2410387628815fd6a15c42e), once: begun 8:34:39, ended
+  8:34:41, exit 0; HEAD 48c727d8190b75617725200e34f229c76987478a on agent/screens-2-o3566 (new local name, row
+  O3566 alone); status 0 lines; index 81,370, skipped 57,340; free 3,399 -> 3,478 MB; old name
+  agent/screens-2-o1789 still 84302c42.
+- Lead lb240x 8:34 (10): the bar on 84302c42 lifts by a measure of exit 0 of the picture-memory check over a tip
+  that holds K1's cure, on K1's line.
+- K1 8:36:28: taken (371 fetched, lacking 0, names equal, switch exit 0).
+- O3566, the stills script written as scratch, NOT run: /tmp/g2m/map-stills.mjs (115 lines, md5
+  74d92e65d778a48d53b86cb82ecc76a3), /tmp/g2m/map-stills.sh (50 lines, md5 8d9babfb61a31e41ecc58d4df49a2a22):
+  one dev server, one browser, 4 windows, new save (capture page keeps no save), road by clicks Title -> Main ->
+  map -> the first locked land's plaque; 2 shots a window (as it opens at half; locked land picked at whole);
+  facts: moment, ENTER's box, shownTexts, capsShown. Sent to floor reader 5 and K1 for the line.
+- O3651 first read on main (8:38): src/ui/binders/buy_confirm.ts 204 lines (showPrompt l.111, show l.136, bind
+  l.169); 132 layouts, 11 moments x 12; tests/ui/binders/buy_confirm.test.ts stands. Nothing ridden. WAIT: floor
+  reader 5's read and K1's line for the map stills (mails 8:37:47).
+- Floor reader 5 8:39:51: stills texts READ WHOLE, NO LINE AGAINST; three words, none a hold: (1) scratch bounds
+  measured after, not during; (2) l.94 says 'no locked land' where the read of lands faults (the fault is in the
+  facts); (3) Text 100 is STATED unless a fact names it. The stills go to his read when they stand. WAIT: K1's
+  line and bounds.
+- K1 8:41:03: YES once for the stills run by the two sums. RUN ONE (begun 8:41:14, ended 8:42:07, 53 s): node
+  exit 3, NOT AS LOOKED FOR by its own clauses: in all four windows the road came to no map; 4 pictures of the
+  Title (602,750 B), page faults 0. CAUSE, READ: the capture page's profile has no ride begun, its Title stands
+  at first_ride and offers RIDE alone (texts shown: DUSK KNIGHT, RIDE; 2 controls); title.ts l.74, l.75: MAIN
+  MENU is a returning profile's. MY MISREADING of the road, no fault of the build. After: status 0, HEAD
+  48c727d8; /tmp/g2m 640,492 B; /tmp/g2m-vite 6,055,938 B; free lowest 3,469, end 3,471; shm 0 MB; browsers
+  alive 0. Nothing removed.
+- RUN TWO written, NOT run: /tmp/g2n/map-stills-2.mjs (125 lines, md5 f21d6b0b05c5ec7b72b3838cfccafc44),
+  map-stills-2.sh (51 lines, md5 aabed4a36dbee748059edaaf89c1a934); diffs mjs.diff.txt (35 l.,
+  bf8302b1884432cb8f68cd9be59bdff7), sh.diff.txt (35 l., 5481210e1f08776cc711be7a6cd0e8ea). Change: the Title of
+  a save opened first by game.openScreen(title, returning_main) (core.ts l.3806-3808; hasSave -> rides at least
+  ONE_RIDE, core.ts l.1759/1761), no first ride ridden; clauses added: one land open alone, the Title not fixed;
+  facts add text_size_pct; fr5's word (2) mended.
+- Floor reader 5 8:46:04: run two texts READ WHOLE, NO LINE AGAINST; his miss in run one's read said; word (1):
+  the account reads as one ride begun and nothing won, the sheet names it so; whether the row is met is the
+  lead's when the stills stand. WAIT: K1's line for run two.
+- O3651 read (8:48): buy_confirm.ts showPrompt l.111-134: l.122 lays the thing's own _desc key into the sample's
+  element (say), l.121 single_note shown for a single; the box is the composed sample's.
+- K1 8:47:37: YES once for run two. RUN TWO (begun 8:47:45, ended 8:49:23, 98 s): node exit 0, AS LOOKED FOR: 8
+  shots, 8 pictures 1,740,196 B, page faults 0; status 0, HEAD 48c727d8; free 3,471 start, lowest 3,464, end
+  3,470; shm 0 MB; browsers 0; /tmp/g2n 1,871,050 B (with sheet and copies), /tmp/g2m 642,462, /tmp/g2m-vite
+  6,055,938. In all four windows: Title first_ride -> returning_main by the door, fixed false; clicks to Main,
+  map, LA2; open LA1 alone; moment locked_land_tooltip; ENTER not composed; texts BLACKWOOD WEALD / Beat
+  Castellan Vane / Borderland Keep • Level 10; Text 100. SEEN: phoneSideways draws the second line on two lines
+  without the dot (line-break.ts l.36, l.52-53 separator_dot_rule) and ENTER's place at the panel's foot stands
+  empty. Sheet /tmp/g2n/sheet.txt (50 lines, md5 55fe503928f594c4daa0674eb8a12a88). K1 8:49:40: standing yes
+  L1-L4 (light steps, told after). Lead lb240y: K1 makes the picture memory once a round; no builder makes it.
+- O3651 PROBE ON MAIN 48c727d8 (S3, one file alone, laid as tests/ui/binders/zz-probe-buy-lines.test.ts md5
+  ae9883fba9c421535de750c1aa879572, removed after; log /tmp/g2r/o3651p.log): exit 0, 1 passed; 12 files of
+  buy_confirm single_purchase, 108 sentences asked, 10 VIEWS OVER THEIR ROOM: single_revive line 1 needs 2 lines
+  of 1 on computer t125, t150; ipad t125, t150; sideways_phone t125, t150; upright_phone t100, t125 (2 of 1),
+  t150 (3 of 1); single_extra_reroll on upright_phone t150 (2 of 1). Lines 2 and 3 never over. STATED (a probe)
+  until a test holds it. free lowest 3,455.
+- Floor reader 5 8:52:33: stills READ, all eight seen, NO LINE AGAINST THE SHEET; may go to the lead; his word
+  (3) mended on the sheet (now 55 lines?); two readings of 'in place of' for the lead.
+- 8:52:48 g2s212 to lead: O3566 stills shown, three questions with picks. 8:53:12: L1 new local name
+  agent/screens-2-o3651 at main 48c727d8, status 0; told K1, fr5, keeper.
+- Lead g2s203 8:53: THREE TIMES YES: (a) in place of = instead of, no fault, ROW O3566 CLOSES on the four stills
+  of main 48c727d8 (keeper closes by his word); (b) the dot dropped at the break: no fault, the kit's rule; (c)
+  the record of O3566 rides in the head of O3651. His eye's note, no order: on the sideways phone the lock lines
+  stand in the upper middle of a tall plate whose lower half is bare; whether set in the middle of the room
+  under the rule is my pick (pr247), with a still if taken.
+- K1 8:53:44: yes to remove the cache and run one's folder by whole paths after fr5's read; done (run one's note
+  kept as /tmp/g2n/run-one.stills.note.txt md5 79a76e6afe9cad62fd6e6f8a59795250).
+- Keeper 8:54: O3683 = the reach probe laid as a test (after O3651, O3652); O3566's close laid in the rev after
+  322.
+- O3651 step 1 (failing test first): tests/ui/binders/buy-single-lines.test.ts (99 lines, 6,577 B, md5
+  8b61abde99f6bdc4ea91c5e2b15eb9c0) laid on agent/screens-2-o3651 over main 48c727d8. Ride o3651a alone
+  8:57:42-8:57:50 AM: exit 1, files 1 failed, tests 1 failed 1 passed (2); lowest free 3,462 MB. Clause 1 red
+  with 10 views (single_revive line 1: 2 lines on computer_t125/_t150, ipad_t125/_t150, upright_phone,
+  upright_phone_t125, sideways_phone_t125/_t150; 3 lines on upright_phone_t150; single_extra_reroll 2 lines on
+  upright_phone_t150); the control green. Log /tmp/g2r/o3651a.txt.
+- O3651 step 2: test rewritten to bind by `bind` (the page's) with three clauses (145 lines, 10,865 B, md5
+  47f91cea3d513d701a3b5c1ca34d9db5). Ride o3651b on the binder as main has it (md5
+  b408e7f5c3907874721c5cc8769a7512), 9:01:12-9:01:20 AM: exit 1, tests 2 failed 1 passed (3): clause 1 ten
+  views, clause 2 "expected 0 to be greater than 0" (no prompt grew), control green. THE CURE:
+  src/ui/binders/buy_confirm.ts (md5 3fabc80c46e8cff9c5ed85f41a97f2a4): `laid` calls layPromptLines of
+  ./g2/prompt-lines.ts with the keys of the sentences in sight; PICK O3651-1 at its line. Ride o3651c with the
+  cure, 9:01:26-9:01:34 AM: exit 0, 3 passed (3), lowest free 3,461 MB.
+- O3651 step 3: first cure made tests/ui/binders/prompt-over-head.test.ts red (ride 9:02:04-9:02:12, exit 1, 1
+  failed 3 passed of 4: single_purchase_upright_phone_t125/_t150 bound with no view, a rank's sentence on the
+  single's file, grew). No clause turned: the cure narrowed to the row's reach (the thing is a single); binder
+  md5 938c4acba716114437281d84f760c494, 224 lines. Floor reader 5 9:02:19 read the first test text (no line
+  against; two words: (1) a made case that fits bound into the control: TAKEN; (2) [].length: kept, the frame's
+  rule). Final test 154 lines, 11,731 B, md5 dff288cec1ced3a0cacbc11611d5daf2. Rides: o3651d buy-single-lines
+  with cure 9:03:26-9:03:34 exit 0, 3 passed (3); prompt-over-head 9:03:34-9:03:42 exit 0, 4 passed (4); o3651e
+  final test on main's binder 9:03:53-9:04:01 exit 1, 2 failed 1 passed (3) (ten views; no prompt grew), control
+  green.
+- O3651 step 4, neighbours with the cure (binder 938c4acb), each file alone, o3651f-*: buy_confirm
+  9:04:11-9:04:23 exit 0 15 passed (15); prompt-and-head-in-box 9:04:24-9:04:32 exit 0 2 (2); g2-prompt-lines
+  9:04:32-9:04:44 exit 0 4 (4); g2-pointed-rule 9:04:44-9:04:58 exit 0 3 (3); g2-row-ink 9:04:58-9:05:15 exit 0
+  4 (4); g2-limits 9:05:15-9:05:23 exit 0 2 (2); wallet-room 9:05:30-9:05:54 exit 0 4 passed 1 expected fail
+  (5); upgrades-stack 9:05:54-9:06:04 exit 0 3 (3); g2-view 9:06:04-9:06:16 exit 0 10 (10); g2-road
+  9:06:16-9:06:25 exit 0 5 (5); loadout-road 9:06:25-9:06:35 exit 0 12 (12). tsc alone 9:06:35-9:06:52 exit 0, 0
+  lines. Lowest free of all 3,444 MB; after 3,475 MB.
+
 ## O2812: THE SAVE GROUP'S FORMS OF TWO THINGS AT ONCE; THE APP BUILDER'S LOT TAKEN (5:53 PM Dec 10, 2026 MT, clock read)
 
 THE FORMS ARE CARRIED AND NOT APPROVED: the build composed them (moments ending `_not_approved`); no look of
