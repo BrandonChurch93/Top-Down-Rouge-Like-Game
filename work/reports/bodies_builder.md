@@ -8,6 +8,56 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 9:37 AM MT, ROWS O3706 AND O3707: A HIT LAYS ITS PULSE AND NOTHING ELSE, ASKED OF EVERY COLOUR (TESTS ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THESE ROWS, owed to this file: 96b9e025622e15e3827e48d48ebe707469f6de50 (row O3691, the entry below) was
+pushed on K1's YES of 9:23:39 AM MT at 9:23:49 to 9:23:51 AM to agent/world-bodies-o1607 (be680c9c to 96b9e025,
+MEASURED by ls-remote before at 9:23:43 and after at 9:23:56) and handed to the lead as bod253. The lead's
+bod249b (9:24 AM): YES to both questions of bod250 (the stills once more on the ninth main after the pack, on
+K1's line; the finds of the sweep as rows of mine, tests alone); the 23 stored rides wait his GO, which does not
+come before the tenth lands.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (ii)): the two tests of a
+boss's hit kept, of the flash pictures a hit body lays, those of the pulse's colour alone
+(tests/world/bodies/boss-hit-cap.test.ts, ofHit; boss-hit-door.test.ts, hitOf). A flash picture of another colour
+laid by a hit passed both unseen; the cap asked nothing of a regular, an elite or a captain under Flashing off,
+the door nothing under off at all. The same kind as the O1914 case of frozen.test.ts (O3687).
+
+THE COMMIT: 11fc1dfdf516b86a100e55c023d3fa02aba3c3d4 over 96b9e025, two paths: boss-hit-cap.test.ts (15 lines in, 2 out)
+and boss-hit-door.test.ts (24 in, 5 out). Every old expect stands. Each file reads what the same painter lays of
+the same body NOT hit (no flash flag) and asks that a hit adds to it pictures of the pulse's colour alone, and
+under off nothing: cap l.118, l.129 (the lines of the form boss and giant), l.138, l.151 (every other line); door
+l.87, l.89 (bosses and giants as the register holds them), l.101, l.102 (the lines of another form). No source of
+the game is turned.
+
+MEASURED, Dec 13, 2026, MT, each file ONE call alone, niced, --fsModuleCache=false, node 0 before; the sums of
+the three scripts read before the rows (row.sh 263f6395…, rides.sh aafcc822…, tsc.sh 50880581…):
+- GREEN: boss-hit-cap 7 of 7 (9:33:38 to 9:33:42 AM); boss-hit-door 2 of 2 (9:33:47 to 9:33:52).
+- EIGHT CONTROLS, four ridden on each file. Not one word turned: ONE CALL added on one line of a copy of a painter
+  of this folder, which lays a flash picture one bit off the pulse's colour; laid over by cp and back by its sum
+  after each. c1 lord.ts l.370 (under off), c2 lord.ts l.370 (beside the capped tint), c3 regular.ts l.406
+  (beside the tint under reduced), c4 regular.ts l.402 (under off). Each RED in one clause, ONE AssertionError, at
+  the line written before the first ride and at no other: cap c1 l.129, c2 l.118, c3 l.138, c4 l.151 (each 1
+  failed, 6 passed; 9:33:57 to 9:34:28 AM); door c1 l.89, c2 l.87, c3 l.101, c4 l.102 (each 1 failed, 1 passed;
+  9:34:32 to 9:35:03).
+- The type check once, alone, after the last turn: exit 0, 0 lines (9:35:12 to 9:35:25 AM).
+- The lowest free disk 3,734 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the four controls on the OLD texts (that the old texts pass them is STATED by reading).
+NOT HELD BY A CONTROL: door l.101's words on and not handed (c3 bends the tint's line, reached by a regular under
+reduced alone); the painters other than lord.ts and regular.ts (battlement.ts, the great bodies' of big/): their
+lines are walked by the eight expects and no control bends one of them.
+STATED by reading, not held by a test of its own: that every painter lays the same flash pictures hit and not hit
+but for the pulse (the hit's block read in regular.ts, lord.ts, battlement.ts and the six of big/ that lay a hit);
+the two green rides are its measure for the lines of the register as they stand.
+
+TWO MORE FINDS of the same sweep, by reading alone, NOT BEGUN (the keeper's O3708, O3709, mine):
+tests/world/bodies/reduced-hit.test.ts, hitOf l.59, hands back the first flash picture alone; baked.test.ts,
+washOf l.86 and the filter of l.133, keep the ice's colour alone.
+
+MY SLIP: I named to the keeper at 9:23 a fellow of the cap's off expect in the case of the other lines; there
+was none (read at 9:24:49 and taken back in the same minute).
+
 ## Dec 13, 2026, 9:19 AM MT, ROW O3691: FIVE MORE TESTS OF THE BODIES READ THE PROOF SHEET'S LIMIT BY ITS NAME (TESTS ALONE; NOTHING OF THE BUILT GAME TURNED)
 
 BEFORE THIS ROW, owed to this file: be680c9cf2f0362319aa0872289abc2070a23743 (row O3687, the entry below) was
