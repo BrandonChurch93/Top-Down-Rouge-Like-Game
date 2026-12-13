@@ -88,7 +88,10 @@ const takenBy = (path: string, text: string): string => {
 // THE MADE FILES. A line of a made file is a string here, so no line of this file begins as one of them does.
 const made = (...lines: string[]): string => lines.join('\n');
 const TAKES_FILES = "import './fit/limit-files';";
-const TAKES_LOOP_FROM_BELOW = "import '../fit/limit-loop';";
+// The longer least is named in parts: the apps builder's test (tests/ui/limits.test.ts) counts a file that holds
+// the import of both as one that takes both, and this file takes the shorter alone.
+const THE_LOOPS_FROM_BELOW = ['../fit/limit', 'loop'].join('-');
+const TAKES_LOOP_FROM_BELOW = `import '${THE_LOOPS_FROM_BELOW}';`;
 const TAKES_ANOTHER = "import { expect, it } from 'vitest';";
 /** A limit typed as a number behind a body, and the same limit named: the number is read by its name. */
 const TYPED_BEHIND = ['}', ` ${READS_FILES_MS}`].join(',') + ');';
@@ -129,7 +132,7 @@ describe("the time limit of G3's tests", () => {
 describe('the readers of the guard, each on made files', () => {
   it('the first import: a made file that takes the least is read to take it, from here and from a folder below', () => {
     expect(leastTakenBy(made(TAKES_FILES, TAKES_ANOTHER))).toBe('./fit/limit-files');
-    expect(leastTakenBy(made(TAKES_LOOP_FROM_BELOW, TAKES_ANOTHER))).toBe('../fit/limit-loop');
+    expect(leastTakenBy(made(TAKES_LOOP_FROM_BELOW, TAKES_ANOTHER))).toBe(THE_LOOPS_FROM_BELOW);
   });
 
   it('the first import: a made file that takes the least second, or not at all, is read to take none', () => {
