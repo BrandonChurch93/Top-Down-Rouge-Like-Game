@@ -7,6 +7,16 @@
 // Two held cards are met: the card picked by Hold in this hand, through the app's own controls; and the card kept
 // from the last hand, as the rules make it (`itemCard` with its held word). What else a card tells is asked of the
 // rules' door on the same state (`cardTold`). No item, rank, word or place is typed here.
+//
+// TWO CLAUSES TURNED (the apps builder, Dec 13, 2026; the door of the laid hand). BEFORE: the kind was read among
+// the card's tags (the pieces named `badge ...`) and `New` on the card's own rank line (` rank words`). That
+// asked of a face a script has laid what no rule says: kit/addenda/037-level-up-is-a-moment.md l.130, rule 4,
+// gives the face "Its tags on the top edge, only those that matter ... (`Held` in the place of `New` ...). Its
+// kind in one word", five pips for the rank, and has "`New` or `Rank {from} to {to}`" stand "on demand and
+// nowhere else", on demand being "the sheet over the card, wherever a finger rests on a card". NOW: a carried
+// card is asked as before; of a laid face the kind is read where it stands, its one word (` kind word`), first
+// of what the card wears, and the rank's words are read on the sheet over the card. Both are asked ALL they
+// were: the same keys in the same order, never New beside Held, and the rank line still reads `New`.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { settingNumber, weapons } from '../../src/data/index';
@@ -16,8 +26,9 @@ import type { HandCard, Slot, State } from '../../src/sim/contract/index';
 import { factsOf } from '../../src/sim/weapons/recipes';
 import { FOUND, MOST_TAGS, tagsOf } from '../../src/ui/binders/level_up';
 import { bound } from '../../src/ui/bound';
+import { isFace } from '../../src/ui/hand-face';
 import type { RunUi } from '../../src/ui/flow';
-import type { LayoutElement } from '../../src/ui/layouts';
+import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { FAMILIES, textScales } from '../../src/ui/window-rule';
 import { layoutFile, makeCore, toHand } from './helpers';
 
@@ -42,9 +53,27 @@ function cardsOf(elements: LayoutElement[]): LayoutElement[] {
   return out;
 }
 /** The keys of a card's shown tags, left to right. */
-const tagKeys = (card: LayoutElement): (string | undefined)[] => kidsOf(card).filter((k) => k.name.startsWith('badge ') && shown(k)).sort((a, b) => a.box![X]! - b.box![X]!).map((k) => k.text_key);
+/** What a card wears, in its order: the kind (a laid face's one word; a carried card's is the first of its tags), then its tags from the left. */
+const tagKeys = (card: LayoutElement): (string | undefined)[] => [
+  ...kidsOf(card).filter((k) => / kind word$/.test(k.name) && shown(k)).map((k) => k.text_key),
+  ...kidsOf(card).filter((k) => k.name.startsWith('badge ') && shown(k)).sort((a, b) => a.box![X]! - b.box![X]!).map((k) => k.text_key),
+];
 /** The key of the words under a card's name. */
 const rankKey = (card: LayoutElement): string | undefined => kidsOf(card).find((k) => / rank words$/.test(k.name) && shown(k))?.text_key;
+/** Every piece under these, itself and its children. */
+function allOf(elements: LayoutElement[]): LayoutElement[] {
+  const out: LayoutElement[] = [];
+  const walk = (el: LayoutElement): void => { out.push(el); for (const k of kidsOf(el)) walk(k); };
+  for (const el of elements) walk(el);
+  return out;
+}
+/** The rank's words of the card of a place, where the card says them: its own rank line, or, of a laid face, the sheet over it (on demand). */
+function rankSaid(file: LayoutFile, state: State, ui: RunUi, place: number): string | undefined {
+  const card = cardsOf(bound('level_up', file, state, ui, true).elements)[place]!;
+  if (!isFace(card)) return rankKey(card);
+  const over = bound('level_up', file, state, { ...ui, handDetail: { card: place } } as RunUi, true).elements;
+  return allOf(over).find((k) => / rank$/.test(k.name) && shown(k) && k.text_key !== undefined)?.text_key;
+}
 
 function handOf(state: State): HandCard[] {
   const overlay = state.run.overlay;
@@ -96,11 +125,12 @@ describe('the card picked by Hold in this hand', () => {
     expect(c.held, 'the rules hold the card').toBe(true);
     expect(c.isNew).toBe(true);
     for (const family of FAMILIES) for (const scale of textScales()) {
-      const card = cardsOf(bound('level_up', layoutFile('level_up', HELD_MOMENT, family, scale), core.state()!, core.ui(), true).elements)[place]!;
+      const file = layoutFile('level_up', HELD_MOMENT, family, scale);
+      const card = cardsOf(bound('level_up', file, core.state()!, core.ui(), true).elements)[place]!;
       const where = `${family} at ${scale}`;
       expect(tagKeys(card), where).toEqual(wornHeld(core.state()!, c));
       expect(tagKeys(card), where).not.toContain(NEW);
-      expect(rankKey(card), where).toBe(RANK_NEW);
+      expect(rankSaid(file, core.state()!, core.ui(), place), where).toBe(RANK_NEW);
     }
   });
 });
@@ -146,7 +176,7 @@ describe('the card kept by Hold from the last hand', () => {
           if (keys.includes(MUTATION)) seen.mutation += 1;
           if (keys.includes(NEW)) found.push(`${where}: New beside Held (${keys.join(', ')})`);
           if (JSON.stringify(keys) !== JSON.stringify(wornHeld(state, kept))) found.push(`${where}: wears ${keys.join(', ')}; the plan's are ${wornHeld(state, kept).join(', ')}`);
-          if (kept.isNew && rankKey(cards[0]!) !== RANK_NEW) found.push(`${where}: the rank line reads ${rankKey(cards[0]!)}`);
+          if (kept.isNew && rankSaid(file, state, ui, [].length) !== RANK_NEW) found.push(`${where}: the rank line reads ${rankSaid(file, state, ui, [].length)}`);
           // The same item not held wears New where it is new: Held alone takes New's place.
           for (const card of cards.slice(1).filter(shown)) if (tagKeys(card).includes(NEW) !== plain.isNew) found.push(`${where}: not held, New ${tagKeys(card).includes(NEW) ? 'shown' : 'not shown'} on an item ${plain.isNew ? 'new' : 'carried'}`);
         }

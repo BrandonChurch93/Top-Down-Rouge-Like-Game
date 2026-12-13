@@ -19,11 +19,20 @@
 // NOT HELD HERE: how much room a pill keeps beside its word (the files' own pills keep theirs; whose pick the
 // other four are is the cure's), and where the pill stands in the head (tests/app/card-element.test.ts).
 // No item, word, size or place is typed here.
+//
+// A CLAUSE TURNED (the apps builder, Dec 13, 2026; the door of the laid hand). BEFORE: a pill of the element
+// on every card of every file. That asked of a face a script has laid (src/ui/hand-face.ts, `isFace`) what no
+// rule says: kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, has the element "on demand and nowhere
+// else", and on demand is "the sheet over the card, wherever a finger rests on a card". NOW: a carried card is
+// asked as before; a laid face holds no pill of the element, and with the sheet over it the sheet's line of
+// the element is asked ALL the pill is asked: it is one, its word is the rules', and the painter draws it at
+// its full size in its own room. That the sheet says it on the real loop: tests/app/laid-hand-element-on-demand.test.ts.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { weapons } from '../../src/data/index';
 import type { HandCard, State } from '../../src/sim/contract/index';
 import { factsOf } from '../../src/sim/weapons/recipes';
 import { bound } from '../../src/ui/bound';
+import { isFace } from '../../src/ui/hand-face';
 import type { RunUi } from '../../src/ui/flow';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { FAMILIES, textScales } from '../../src/ui/window-rule';
@@ -42,6 +51,13 @@ const KEY = 'card.element.';
 /** The painter's share of a word drawn at its full size. */
 const WHOLE = 1;
 const NONE = 0;
+/** Every piece under these, itself and its children. */
+function allOf(elements: LayoutElement[]): LayoutElement[] {
+  const out: LayoutElement[] = [];
+  const walk = (el: LayoutElement): void => { out.push(el); for (const k of kidsOf(el)) walk(k); };
+  for (const el of elements) walk(el);
+  return out;
+}
 
 const kidsOf = (el: LayoutElement): LayoutElement[] => el.children ?? [];
 const shown = (el: LayoutElement): boolean => el.hidden !== true && el.box !== undefined;
@@ -91,12 +107,31 @@ describe('the element\'s word stands at its full size on its pill, in every hand
           const made = bound('level_up', file, state, ui, true);
           const key = `${KEY}${element.toLowerCase()}`;
           const word = words(key);
-          const pills = cardsOf(made.elements).flatMap((card) => kidsOf(card).filter((k) => / kind$/.test(k.name) && shown(k)));
-          expect(pills.length, `${moment} ${element}: a pill a card`).toBe(places);
+          const cards = cardsOf(made.elements);
+          const faces = cards.filter(isFace);
+          const pills = cards.flatMap((card) => kidsOf(card).filter((k) => / kind$/.test(k.name) && shown(k)));
+          // A carried card wears its pill; a laid face holds none (rule 4 of 037).
+          expect(pills.length, `${moment} ${element}: a pill a carried card, none on a laid face`).toBe(places - faces.length);
+          // ON DEMAND: the sheet over each laid face says the element in one line, asked all a pill is asked.
+          for (const [at, card] of cards.entries()) {
+            if (!isFace(card)) continue;
+            const over = bound('level_up', file, state, { ...ui, handDetail: { card: at } } as RunUi, true);
+            const lines = allOf(over.elements).filter((k) => / element$/.test(k.name) && shown(k));
+            expect(lines.length, `${moment} ${element}, ${card.name}: the sheet's one line of the element`).toBe([card].length);
+            const line = lines[NONE]!;
+            expect(line.text_key, `${moment} ${element}, ${card.name}: the sheet's word is the rules'`).toBe(key);
+            const said = composed(over).filter((item): item is Word => item.kind === 'text' && item.text === word);
+            expect(said.length, `${moment} ${element}, ${card.name}: the word is composed once with the sheet over the card`).toBe([card].length);
+            for (const item of said) {
+              seen += 1;
+              const block = blockOf(item, line, linesOf(item, line, over));
+              if (block.fit < WHOLE) found.push(`${moment}, ${element} (${id}), the sheet over ${card.name}: the word at ${item.sizePx} px is ${(item.rect.width / block.fit).toFixed(1)} px wide in a room of ${item.rect.width.toFixed(1)} px`);
+            }
+          }
           for (const pill of pills) expect(pill.text_key, `${moment} ${element}: the pill's word is the rules'`).toBe(key);
           // The word as the app composes it: its size in the window and its room.
           const drawn = composed(made).filter((item): item is Word => item.kind === 'text' && item.text === word);
-          expect(drawn.length, `${moment} ${element}: the word is composed on every card`).toBeGreaterThanOrEqual(places);
+          expect(drawn.length, `${moment} ${element}: the word is composed on every card that wears its pill`).toBeGreaterThanOrEqual(pills.length);
           for (const item of drawn) {
             seen += 1;
             const pill = pills[NONE]!;
