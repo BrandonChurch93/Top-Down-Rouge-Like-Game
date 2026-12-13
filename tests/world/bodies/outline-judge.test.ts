@@ -202,7 +202,12 @@ const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid:
   // judge's one run of Dec 12, 2026, 10:34 to 11:03 PM MT, on his seat by this painter's leave) the sideways phone's
   // figure is 1.98 where it stood at 1.95: the same place (1001, 444), the same solid, the same still; the upright
   // phone's row and every other row stand to the digit. MEASURED by that run's record; this painter has not run the
-  // judge on that tree. NOT MEASURED: which line of O3439 moved it. Both rows stay under the gate and stay OPEN (O3363).
+  // judge on that tree. THE CAUSE, in the sheets builder's words (MEASURED by his reads of the two packs and the two
+  // trees, Dec 12, 2026, 11:16 PM MT; the lead's pr241 of 11:17 PM MT: a figure made anew, the bar not moved): the
+  // giants painter's O3439 narrowed the gaps of his own edge frames (39 edge pictures of this part painted anew,
+  // 22,327 pixels of them differ, ink taken off); no key picture of his and no neighbour moved (his 26 key frames are
+  // the same to the pixel in both packs, his sheet holds his part alone), and the packer did not move. NOT MEASURED:
+  // the pair ridden with and without that pack. Both rows stay under the gate and stay OPEN (O3363).
   { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.88', px: [312, 1133], solid: 'small 5', still: 'over-small' },
   { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneSideways', p10: '1.98', px: [1001, 444], solid: 'small 5', still: 'over-small' },
 ];
