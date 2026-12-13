@@ -80,6 +80,7 @@ import { asked as handAsked, shown as handShownOf, start as handStart } from './
 import type { Player as HandPlayer } from './hand-moment/index';
 import { partsOf } from './hand-moment/parts';
 import { oneOpenAt } from './hand-open';
+import { bindResultOf } from './result-fit';
 import { laysNew } from '../ui/binders/hand-parts';
 import { seenOf } from './hand-moment/seen';
 import { stageOf } from './hand-moment/stage';
@@ -95,7 +96,7 @@ import { CONTINUE as MOUNT_CONTINUE } from '../ui/binders/mount_won';
 import { screens as ENDING_SCREENS } from '../ui/binders/campaign_ending';
 import { OPENS } from '../ui/binders/g2/deeds';
 import { knownIds, landCode } from './save/index';
-import type { RunRead, Saves } from './save/index';
+import type { EndedRide, RunRead, Saves } from './save/index';
 import { savedStore } from './saved-store';
 import { doorsEarned } from './earned-doors';
 import type { Stages } from './earned-doors';
@@ -1544,8 +1545,12 @@ export function createCore(options: CoreOptions): Core {
    */
   function firstBuy(): FirstBuy | null {
     if (saves === null || sim === null || settledRun === null || settledUi !== ui || sim.state.run.end?.route !== DEATH) return null;
-    const own = saves.account();
-    const mine = own.receipts[settledRun];
+    return buysAfter(saves, settledRun);
+  }
+  /** `firstBuy` of a run by its receipt, as the save stands at the asking: the page's own asking, and the trial's of a result left open (`resultFits`). */
+  function buysAfter(kept: Saves, run: string): FirstBuy {
+    const own = kept.account();
+    const mine = own.receipts[run];
     const firstDefeat = mine !== undefined && mine.route === DEATH && !Object.values(own.receipts).some((receipt) => receipt.route === DEATH && receipt.run_id !== mine.run_id);
     const forge = forgeOf(own), stock = storeOf(own);
     const kinds = UPGRADE_KINDS.filter((kind) => kind.id.startsWith(KIND_ID) && forgePays(forge, forgePrice(forge, kind.id))).map((kind) => kind.id.slice(KIND_ID.length));
@@ -1624,6 +1629,32 @@ export function createCore(options: CoreOptions): Core {
    * making, src/app/game.ts); the sounds are told of none; what the ride showed of the page's own (the weapon
    * revealed in it, RunFacts.revealedNow) is not kept, so the result's moment is the one of the state alone.
    */
+  /** The bar's word of an ended state on hand, as the opening of its result tells it (`openResult`). */
+  const barAheadOf = (state: State): BarKind => barKindAhead(data.level(state.meta.start.level).fights, state.boss === null ? null : state.boss.fight, state.fightsDone);
+  /**
+   * THE PAGE'S TRIAL OF A RESULT LEFT OPEN (the keeper's row O3571; src/app/save/saves.ts `ResultTrial`,
+   * `Saves.resultTriedBy`; the lead's sb103 (1) of Dec 13, 2026: "The save takes an ended record as a result
+   * left open only where the pages trial of it does not throw", and sb104 (2): "an UNFIT ended record STAYS
+   * in the store as it is, unseen: it is not opened as a result, the save does not let it go, and no throw
+   * holds the player"). What the page does to open on the result and to lay its first picture, done to the
+   * save's own copy of the ended ride and let go: the state taken up by the rules' door, the bar's word read
+   * of it (`openResult`), and the result the flow reads of it bound once on its carried file as the page
+   * binds it (src/app/result-fit.ts `bindResultOf`), with the facts a fresh run tells and what the first
+   * defeat's gold can buy as `Core.ui` tells it of that run. Its answer is whether it throws.
+   * NOTHING OF THE PAGE IS CHANGED AND NOTHING MADE LATER IS RESTED ON: no ride is on hand after it that was
+   * not before, the facts are made anew and not the page's, the save is asked and told nothing but its
+   * account, and neither `leaveResult` nor `discardRun` is called.
+   * NOT TRIED, said: the painting of the scene under the result and the composing of the bound file, which
+   * are the page's with its canvas (src/app/game.ts) and read the file and the land, not the state's lines.
+   */
+  function resultFits(ended: EndedRide): void {
+    if (saves === null) return;
+    const tried = resumeSim(ended.state, modules(), { data }).state;
+    barAheadOf(tried);
+    const facts = runUi() as RunUiFacts & { firstBuy?: FirstBuy };
+    if (tried.run.end?.route === DEATH) facts.firstBuy = buysAfter(saves, ended.runId);
+    bindResultOf(tried, facts, lay.family, store.textSizePct());
+  }
   function openResult(): void {
     if (saves === null || readsOnly()) return;
     const kept = saves.result();
@@ -1638,7 +1669,7 @@ export function createCore(options: CoreOptions): Core {
     ours = false;
     last = { start: structuredClone(start), capRow: capRow.name };
     ui = runUi();
-    bar = { told: barKindAhead(data.level(start.level).fights, ended.state.boss === null ? null : ended.state.boss.fight, ended.state.fightsDone), owedSince: null };
+    bar = { told: barAheadOf(ended.state), owedSince: null };
     // The scene's count and the result's first picture, as the step that ended the ride lays them (`stepRules`).
     sinceEnd = 0;
     settledRun = kept.runId;
@@ -4030,7 +4061,9 @@ export function createCore(options: CoreOptions): Core {
   });
   const walk = core.act;
   core.act = (control, along) => watch.press(control, () => walk(control, along));
-  // The first screen of a page whose save holds a result left open is that result (O2973; `openResult`).
+  // The first screen of a page whose save holds a result left open is that result (O2973; `openResult`), where
+  // the page's trial takes it (O3571; `resultFits`): the save is handed the trial by the core given the word alone.
+  if (saves !== null && options.resultLeftOpen === true) saves.resultTriedBy(resultFits);
   openResult();
   return core;
 }

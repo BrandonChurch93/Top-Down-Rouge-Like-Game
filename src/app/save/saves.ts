@@ -207,6 +207,21 @@ export interface Settlement {
 
 export type ImportPreview = { ok: true; preview: Preview; migratedFrom: number | null } | { ok: false; reason: CodeFault; why: string };
 
+/** An ended ride kept for a result left open (`Saves.result`). */
+export interface EndedRide { runId: string; state: State }
+/**
+ * THE PAGE'S TRIAL OF A RESULT LEFT OPEN (the keeper's row O3571; `Saves.resultTriedBy`). A record's check is
+ * this code's own sum and its state is the rules', not the save's: `readRun` asks the record's version, id,
+ * data set and count, the save asks its receipt and that the ride has an end, and neither can say whether
+ * the page can take the state up and show its result. The page can: it is handed the ended ride as its own
+ * copy and does with it what it does to open on the result. Its answer is whether it throws; what it returns
+ * is not read. IT RUNS AT THE CALLER'S MOMENT, inside each `result()` after `resultTriedBy` and inside a
+ * later reading of the store, so it must change nothing of the page and rest on nothing that is made later
+ * than its handing: a record whose trial throws for a cause of the page, and not of the record, is not
+ * opened by that page either.
+ */
+export type ResultTrial = (ended: EndedRide) => void;
+
 export interface Saves {
   /** Test the store, load the settings and the account, and say whether a ride can be taken up. Before the first frame (exact-rules l.141, I1). */
   open(): Promise<Opened>;
@@ -296,6 +311,16 @@ export interface Saves {
    * Nothing where none is kept. A write refused does not bring it back in this page.
    */
   leaveResult(): Promise<Saved>;
+  /**
+   * The page hands its trial of a result left open (`ResultTrial`; row O3571; the lead's sb103 (1) and sb104
+   * (2)). From then on an ended record is a result left open only where the trial does not throw (work/
+   * manager/BUILD-55.md, 2 (d): a throw "must not hold the player"), tried on a reading of its own and tried
+   * anew only where the record is another than the last one tried. A record the trial throws on is not
+   * opened and is not let go: it stays in the store as it is, unseen. Its pay stands in its receipt and
+   * nothing is paid again (l.127, H5). A fit one is opened again as before. Nothing is written at the call.
+   * A save that was handed no trial reads as before.
+   */
+  resultTriedBy(trial: ResultTrial): void;
   /** The account as its export code (the account only, never the ride; allowed from Pause, H8). */
   exportCode(): string;
   /** When the local data is invalid or newer: what of it can be read, as a code; null when nothing can (H9). */
@@ -1082,11 +1107,54 @@ export function createSaves(options: SavesOptions): Saves {
    * The ended ride a record's body holds (O2973): a ride of this build whose receipt the account holds and
    * whose state the rules ended; null for every other body. No notice is made of a body that does not read.
    */
-  function endedIn(body: string): { runId: string; state: State } | null {
+  function endedOf(body: string): EndedRide | null {
     const read = readRun(body, rules);
     if (read.kind !== 'ready' || account.receipts[read.runId] === undefined) return null;
     const run = (read.state as { run?: { end?: unknown } | null }).run;
     return run === undefined || run === null || run.end === undefined || run.end === null ? null : { runId: read.runId, state: read.state };
+  }
+  /** The ended ride of a record as a result left open: `endedOf`, and the page's trial of it where one was handed. */
+  function endedIn(body: string): EndedRide | null {
+    const ended = endedOf(body);
+    // PICK (row O3571; the lead's sb103 (1) as his sb104 (2) turned it: no line of exact-rules l.127, H5, l.141,
+    // I1, SCREENS-menus.md l.575 or BUILD-55 2 (d) says what becomes of an ended record that cannot be shown;
+    // l.135, H9, speaks by its letter of a ride of an older version and of data `readRun` refuses, and this
+    // record is read as ready, but it is the nearest written line and its sense is that what the game cannot
+    // use is kept until the player's own deed): an ended record the page's trial throws on is no result left
+    // open, and it STAYS in the store as it is, unseen (`readStore`). A ride begun later lays its own record in
+    // its place, as today: the store holds one record of a ride. `leaveResult` and `discardRun` ask nothing of
+    // the trial: they are the page's doors for the player's own deeds (Back on a result shown; Discard,
+    // confirmed, of a ride offered), and the page calls neither where `result()` says none and no ride is
+    // offered. To undo: this one line, and every ended record is a result again. The way of sb103 (1), where
+    // such a record goes, is the undo at `readStore` and one line more: `resultTriedBy` leaves what stood as
+    // a result before the trial (`leaveResult`).
+    if (ended !== null && !showable(body)) return null;
+    return ended;
+  }
+  /** The page's trial of a result left open (`resultTriedBy`); null where the page handed none. */
+  let resultTrial: ResultTrial | null = null;
+  /** The last ended record tried, by its body, and whether the trial took it: one alone is kept. */
+  let resultTried: { body: string; fit: boolean } | null = null;
+  /**
+   * Whether the page's trial takes the ended ride of a record (row O3571). The trial has a reading of its
+   * own, which it may spend: the reading `endedIn` answers is not touched. True where no trial was handed.
+   */
+  function showable(body: string): boolean {
+    if (resultTrial === null) return true;
+    if (resultTried === null || resultTried.body !== body) {
+      let fit = false;
+      try {
+        const own = readRun(body, rules);
+        if (own.kind === 'ready') {
+          resultTrial({ runId: own.runId, state: own.state });
+          fit = true;
+        }
+      } catch {
+        fit = false;
+      }
+      resultTried = { body, fit };
+    }
+    return resultTried.fit;
   }
 
   /** Memory is what the store holds. Nothing is written here. */
@@ -1153,7 +1221,12 @@ export function createSaves(options: SavesOptions): Saves {
           // No ride under way, or no record of it: nothing to offer. A settled record goes, but for the ended
           // ride of a result left open (`result`): that one stays, at this page's first reading alone, where it
           // is the newest whole record and no torn place lies beside it.
-          const stays = !readBefore && activeRun === null && ride.kept !== null && ride.torn.length === 0 && endedIn(ride.kept.body) !== null;
+          // PICK (row O3571; the lead's sb104 (2): an unfit ended record "STAYS in the store as it is, unseen",
+          // "the save does not let it go"): at a later reading too, where every other ended record goes, the
+          // one the page's trial throws on stays; at the first reading every ended record stays, tried or not,
+          // as before. To undo: `false` in place of `unshown(ride.kept.body)`, and `endedIn` for `endedOf` after it.
+          const unshown = (body: string): boolean => endedOf(body) !== null && endedIn(body) === null;
+          const stays = activeRun === null && ride.kept !== null && ride.torn.length === 0 && (readBefore ? unshown(ride.kept.body) : endedOf(ride.kept.body) !== null);
           if (!stays && (ride.kept !== null || ride.torn.length > 0 || ride.strays.length > 0)) runClearPending = true;
           if (activeRun !== null) { activeRun = null; accountDirty = true; }
         } else {
@@ -1472,6 +1545,11 @@ export function createSaves(options: SavesOptions): Saves {
         runClearPending = true;
       }
       return queued(commitAll);
+    },
+
+    resultTriedBy(given) {
+      resultTrial = given;
+      resultTried = null;
     },
 
     exportCode: () => exportCode(account, rules),
