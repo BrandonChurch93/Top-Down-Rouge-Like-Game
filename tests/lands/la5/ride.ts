@@ -18,9 +18,19 @@
 // when the steer lets go the rider's last steering is said again. It is an input as a player gives one: no
 // body is placed, no clock is set, no health is written.
 //
-// No number of the game is typed: the levels, the seeds and the windows are read from their files.
+// THE START OF THE FIELD'S ZOOM A RIDE CARRIES (the keeper's row O3012: tests of this folder went red when
+// `field_zoom_start` of src/data/settings.json was turned on disk to another row of its list, the capture's
+// builder's find). A ride may carry a row of that list in its start: "the working copy lets Brandon pick
+// the start by playing" (src/sim/contract/types.ts, RunStart.fieldZoomStart), so a ride at another row is a ride
+// a player can take, and it is ridden here with no disk turned. `startsAt(row)` lays the row into the start
+// of every ride this module makes from then on, as tests/lands/la6/ride.ts lays its own; not called, the
+// start carries none and the setting stands, as before this word. `otherStarts()` reads the rows a twin
+// file may ask for. A twin (./<name>.start-<n>.test.ts) calls startsAt and then asks the file it is the
+// twin of, whole and unchanged; ./starts.test.ts holds that every other row has its twin.
+//
+// No number of the game is typed: the levels, the seeds, the windows and the rows are read from their files.
 import * as simIndex from '../../../src/sim/index';
-import { STEER_GRID } from '../../../src/sim/contract/index';
+import { STEER_GRID, fieldZoomChoices } from '../../../src/sim/contract/index';
 import type { InputBody, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
 import type { SimApi } from '../../../bots/command';
 import { TEST_RIDER, levelRide, levelsSetup, rideWindows } from '../../../bots/levels-ride';
@@ -63,6 +73,26 @@ export const secondsOf = (state: State): number => state.clock.tick / data.stepH
 const rule = appRule('tests/lands/la5/ride.ts');
 const seed = readModelSeeds(read(MODEL_FILE)).value.from;
 
+/** The setting the field's zoom starts at when a ride carries no row. */
+const START_SETTING = 'field_zoom_start';
+
+/** The row the rides of this module carry as their start (above); none until `startsAt` is called. */
+let carried: number | undefined;
+
+/** The rows of the list a ride may carry that are not the setting's own, in the list's order. */
+export function otherStarts(): number[] {
+  const set = data.number(START_SETTING);
+  return fieldZoomChoices(data).filter((row) => row !== set);
+}
+
+/**
+ * From now every ride of this module carries `row` as the start of the field's zoom. A row that is no row
+ * of the list is the rules' to turn away (src/sim/contract/state.ts, fieldZoomStart: it throws).
+ */
+export function startsAt(row: number): void {
+  carried = row;
+}
+
 /** The names of the windows a level can be ridden in, in the order of config/showcase.json. */
 export function windowNames(): string[] {
   return rideWindows(simIndex, { read }, data, rule).map((w) => w.name);
@@ -76,8 +106,8 @@ export function windowNames(): string[] {
 export function rideLevel(level: LevelId, watch: Watch, windowName?: string, steer?: Steer): LevelRide {
   const watched: SimApi = {
     ...simIndex,
-    createSim: (...args) => {
-      const sim = simIndex.createSim(...args);
+    createSim: (start, ...rest) => {
+      const sim = simIndex.createSim(carried === undefined ? start : { ...start, fieldZoomStart: carried }, ...rest);
       const step = sim.step.bind(sim);
       /** The test rider's last steering, and whether the steer held the reins on the step before. */
       let riders: InputBody | null = null;
