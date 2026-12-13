@@ -1,5 +1,41 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 12, 9:23 PM MT: picks 1669 and 1670, rows O3479 to O3486 set aside, the lead's kp103 to kp107, sm101, sm102, scene227, cap99, pr230, kt110, the room round
+
+Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; no file of the game was touched. The list stands at rev 315 (c6dc048fec08035b155872c0c6b71f6552a8c034 on agent/phase2-map, MEASURED earlier); rev 316 waits for the landing by the lead's kp87.
+
+MEASURED by me in this stretch:
+- The room round on K1's yes: free disk 9,532 MB before, 11,517 MB after (df -m /). Removed, each by its own whole path: 88 older stores and 25 older written copies under /tmp/o, 19 folders /tmp/parts-struck-*. Kept: /tmp/v2 and /home/user/workspace/verify-p1map, each holds a store of its own (K1's bound).
+- The store of rev 315 holds no open row under the lots RT, UK, AHX, AGH by the words LOT <name>; under VL two (O1634, O2925), ADQ one (O3106), SI two (O1856, O2474), UV four (O1501, O1502, O1549, O2114). A count by a search of words, not a reading of each row.
+
+PICKS (dealt by the lead's kp80, each with its reason):
+- PICK 1669, floor reader 4: LOT APG (the reading of the probe's output), LOT APH (rows resting on stills of hand3), LOT API (the 88 marked rows against the lead's kp103). Reason: he wrote the probe and held the marked list. All three came in.
+- PICK 1670, the knight's painter: three readings between his rides. Came in whole; he asked three more.
+- O3479 dealt to the enemies builder (the file that writes the facing is his, the lead's kp103 (3)); he took it.
+- HIGH at 9:14 PM: the apps builder's order O3186, O3400, O3473, O3099 (the first ten minutes first); the weapons helper O3456's one test; the roles builder one line on 2a946e5b; the scaffold builder the owners of five files.
+
+ROWS SET ASIDE FOR REV 316 (in my scratch list, none written to the list yet):
+- O3479: the guards of the Warlord of Land 2 face the knight from the step after entry; the enemies builder; no mark.
+- O3480: a shot that can hurt is drawn under the knight's weapon shapes of the over layer; the scene builder (the lead's scene227 (i)); the mark by reach is not set: whether a foe that shoots is met on Level 1 of a new save is UNKNOWN to me until it is read from the data by name.
+- O3481: one measure of the lead's sm102 (h); no owner builds until it is read; no mark.
+- O3482: the measure of the lead's cap99 (2); the capture builder; no mark until its figure.
+- O3483: the finer hold of the page paintings (the lead's kt110 (4)). MY PICK of owner: the apps builder by the file (the app's loader; kin O2694), lent as a cure lot to the scaffold builder. Reason: the scaffold builder wrote twice that no row of his can go on, the apps builder holds four ordered rows, and the lead's kp107 (g) gives the scaffold builder a row. The measure's half lies in the prober's file; his yes is asked in one line.
+- O3484: the tools' fault of the lead's kp107 (e). MY PICK of owner: the capture builder for the one opener tools/lib/game-page.mjs, the probe's half lent to its writer, floor reader 4. Reason: hand3 takes its window from that opener (floor reader 1's lines), and O3482 is the capture builder's already.
+- O3485: the screens lay art.ending by family on the Ending and the Credits (the lead's kp106 (2)). MY PICK of owner: the apps builder (kin O3458, O3285).
+- O3486: the effects' stills tool takes no picture inside a stand of the world tick under a hand; the effects painter's own tool and pick; he asked a number.
+
+THE LEAD'S RULINGS TAKEN IN, for rev 316:
+- kp103 with kp106 (1): the mark is for what the ride of Level 1 of a new save itself puts before a player; the Title as a new save opens it and the first press of Ride are inside. Fifteen rows lose the mark (O2012, O2114, O3099, O3261, O1597, O3268, O3237, O3271, O3264, O1501, O1502, O2968, O2969, O3038, O3235); O2417 and O3065 lose it; O3220, O3078, O1615 keep it; O904 keeps it for the screens of the ride; O3150 for the hand and the Pause. O1786, O1788, O2491, O1401 are mine to place by each row's full words: NOT DONE yet.
+- kp104, kp107: the stills of hand3. STATED by floor reader 1, MEASURED by him at 9:21 PM on 02dfdff035c829feb1a1b9021385ca3a125d15e6: the driven address lays the window's own family at scale 1; the live address lays ipad at scale 2, upright_phone at scale 2 and, in the sideways phone's pixels, the iPad's family at 1.535. So the lead's kp107 (b) does not hold as written and is his to rule anew; I mark nothing on it before his word.
+- kp105: O3456 as built with one test; O3400 a fault, its mark stands, O3476 closes into it (the boss builder's measure of 9:18 PM, on 6464c0deb72665817e3a2b6443a4ad3652241942, not on main); O3414: the pair of O244 serves as the one sheet; O2652 no mark; O3161 placed.
+- kp106 (3): O369 closes on tests/world/rider/hit-steps.test.ts ridden on main when the knight's painter's head is under it, with one clause that holds the replay's name; O2417 stays the apps builder's.
+- kp107 (g) with the data builder's line of 9:18 PM: 8cab969176a0e91e98670a226d1c2020de58bef1 moves src/data/MANIFEST.json (MEASURED by him), so it and b4e2d77fb22768e579c8f48422c6b10340ebf8e5 go with the one renewal.
+- sm101 (e): O1831, the scene builder's pick stands at every moment. scene227 (h): O2552 as built stands.
+
+LOTS IN (each a reading, none closes a row): APB, APC (floor reader 8), APD, APE, APF (floor reader 7), APG, APH, API (floor reader 4), AOS (the sample mapper). Floor reader 1's fr1s368: 24 files each alone on 02dfdff0, all exit 0; the closes of O609, O1666, O1802, O1906, O2703 now rest on run lines.
+
+NOT DONE: rev 316 itself; the placing of the four rows above; the mark of O3480; the row for the pool's edge marker of the lead's rf122 (waits on the rider builder's line whether a test holds it); the answer to floor reader 2 on his ten folders of stills.
+
 ## Dec 12, 8:59 PM MT: picks 1660 to 1665, rows O3473 to O3477 set aside, the lead's kp101, kp102, en105, sp3, sp4, cm248, OWED 315d
 
 State (STATED by my own ledger `/tmp/o/numbered303.txt` unless a line says MEASURED):
