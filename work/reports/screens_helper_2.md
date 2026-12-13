@@ -4,6 +4,95 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## O3466: the Store and the Upgrades under the save's banner, where a panel stands beside the list (written 2:11:09 AM Dec 13, 2026, a clock read)
+
+Row O3466 is mine by the keeper's order of 1:17 AM Dec 13 (kp80), the lead's sb94 (5)(b). Two commits over
+9e3a579740eeed76232768b2e0bebf267b88e732: RED 9a434883d3bdaeb5e536903cc645254b6b6caa67 (one new test file),
+CURE 003de15123a7d57d889c5475a5e8c8df8d0a1a4a (tree dda5afaca337660111349a547215717fe0141cab). Both read by floor
+reader 5 (his line of 2:03:48 AM names 003de151 over its failing test), pushed by S6 at 2:09 AM on his GO and
+K1's word: origin holds 003de15123a7d57d889c5475a5e8c8df8d0a1a4a on agent/screens-2-o3360-pill-line (read back).
+The forms are NOT APPROVED by anyone: a builder's forms from the library's own banner.
+
+### The fault (MEASURED by tests/ui/binders/column-banner.test.ts on the RED tree: 6 failed, 4 passed, exit 1)
+
+- On the computer, the iPad and the sideways phone the Store and the Upgrades hold a panel beside their list, as
+  high as the list. The banner's law (src/ui/save-banner.ts, the scaffold builder's) moves down what begins under
+  the header and lets the list give the room; the panel gives none, so the law left every such file as it was.
+  The banner was laid on 0 of them: a player whose storage refuses, or whose profile another page took, read
+  nothing of it in the shop and at the forge and had neither Retry save nor Export code there.
+
+### The cure (the row's own words: the panel does not move; the banner over the column of the list alone)
+
+- `src/ui/binders/g2/column-banner.ts`: `columnForm`, `underColumnBanner`, `columnBannered`. Where a piece stands
+  beside the list, the banner takes the top of the list's own window, as wide as it; the list begins the banner's
+  height and the shape's space lower and is shorter by as much. Nothing else of the view moves. The law finds the
+  banner laid and leaves the file (its way OWN), still turning it to its changed state.
+- `src/ui/binders/g2/column-banners.json`: 38 forms, MADE, not typed, by `pipeline/compose/column_banner.py`
+  (the library's own banner composed at every width a list of the two screens has in a carried file; `--check`
+  says whether the file is what the maker gives: exit 0, "38 form(s): ... is what is laid", lint PASS of 38).
+  The test holds the table only as to FIT (a list's width with no form is a fault of the walk); that the file IS
+  what the maker gives is STATED by `--check`, held by no test.
+- `src/ui/binders/store.ts` (+6 -2: `STOCK`, the bind wrapped), `src/ui/binders/upgrades.ts` (+5 -1: `LIST`, the
+  bind wrapped), `pipeline/compose/README.md` (+4). No layout file, no carry file, no word, no number of the game.
+- src/data/MANIFEST.json NOT moved. No carry moved, no stored ride moved. No skipIf. Nothing of work/PICKS.md.
+
+### PICKS (4, each marked at its line in src/ui/binders/g2/column-banner.ts; floor reader 5 read the close)
+
+- PICK O3466-1: the banner as wide as a list is the library's own banner composed at that width, not the page's
+  made narrower (l.511 is silent on a banner narrower than the page). STATED by a probe of the stretch before
+  (not held by a test): the page's banner narrowed holds its sentence on 180 of 540 of the Store's files and
+  banners; the library's own at that width is laid on 494. Undo: take `columnBannered` out of the two binders.
+- PICK O3466-2: the column is the list's own window; the frame around it is not moved. Undo: as above.
+- PICK O3466-3: where the list would be left lower than its tallest row the banner is NOT LAID and the view is as
+  with no trouble (the law's own bound). This one goes to the lead by name as NOT DONE (floor reader 5, 1:53 AM).
+- PICK O3466-4: where no piece stands beside the list (the upright phone) this hand lays nothing; the law lays
+  the banner under the header as before.
+
+### Measures (MEASURED, each file alone by vitest with --fsModuleCache=false, lacking ids 0 before each; tree 003de151)
+
+- column-banner 10 passed; store 17; upgrades 15; wallet-room 4 passed and 1 expected fail; wallet-own-line 3;
+  g2-banner-room 15; buy_confirm 15; data-tables 9 (all tests/ui/binders); tests/ui/turned-pieces 53;
+  tests/app: no-dead-control 6, list-boxes 5, road-walk 16, banner-door 48, unread-save-other-tab 11,
+  mount-road-read-only 2. 15 files, 229 passed, 0 failed, 1 expected fail, every exit 0. tsc --noEmit exit 0.
+- NOT RUN: the whole npm test, the build, the page check, the kit's tests (K1's to give).
+- THE TEST'S PRINTED COUNT (its ride of 1:39 AM; printed, not asserted): 732 of a file with a piece beside its
+  list and a trouble; laid on 686 (Store: computer 180, iPad 180, sideways phone 134; Upgrades: computer 48,
+  iPad 72, sideways phone 72); not laid on 46; 280 of a file with no piece beside a list left to the law; 0
+  faults. ASSERTED: no fault, and the 46 by name exactly (a file more or one less is told).
+
+### NOT DONE (by name)
+
+- THE STORE OF THE SIDEWAYS PHONE, 46 of file and trouble where BN asks a banner and none is laid: every moment
+  at the first Text size under the storage's banner (30); under the other tab's at the first size 5; at the third
+  size under the storage's 2 and under the other tab's 9. Cause at the first size: the stock is a grid of cards;
+  the list's window is 221 high, its tallest row 149, and the storage's banner at that width (84) with the space
+  (8) leaves 129. A cure would be a composed form of that window (way 1), not a binder's.
+- THE COMPUTER'S UPGRADES AT THE FIRST TEXT SIZE: no list stands (row O3467, next on my order).
+- THE UPRIGHT PHONE is left to the law with its own refusals (not counted again here).
+- A PROMPT OVER THE STORE OR THE UPGRADES (the buy's question): STATED by my read of the stretch before, held by
+  no test and not cured: the view under the prompt is bound calm while the banner stands at the top of the page.
+
+### What a player sees: the stills (K1's GO of 1:56 AM, run ONCE, alone, 2:03 to 2:07 AM, tree 003de151)
+
+- /tmp/g2r/o3466/stills.sh: exit 0; 24 pictures, 4 windows by 6 shots; 20 under a banner, 17 with the offers in
+  the facts, 0 calm with offers, 0 page faults; lowest free 3,454 MB; 201 seconds.
+- BESIDE THEM, K1's two sentences: the approved pictures are NOT CHECKED on a narrowed tree (172 of 172 files of
+  references/approved not checked out); TWO SWAPS STOOD IN MEMORY for the run (src/app/game.ts troubled,
+  src/app/core.ts openLive, each found at its one place); no file of the clone was turned.
+- The 3 of 20 under a banner with no offers are the three named above (computer Upgrades Text 100; Store
+  sideways phone Text 100 under the storage's; Upgrades upright phone Text 150, the law's refusal).
+- THE SHEET for Brandon's eye: /tmp/g2s/sheet-o3466-cure-2642129B.png (2128 x 1282, 12 of the 24, md5
+  62b876a1fd1b28a322cd52dcde2fc6b8), not committed. Seen on it and not of this row: the iPad's Upgrades shows the
+  plate "ART OWED: forge art" in its panel.
+
+### A stop of my own (named to K1 at 2:02:09 AM; "no harm is done", K1 2:03:23 AM)
+
+- A scratch probe for row O3467 staged the composer over the Store as well as the Upgrades and cached 72 of the
+  Store's pictures: /tmp/g2r stood at 6,889,612 B, over the 5,000,000 B of leave S2. Killed by one TERM (its
+  output lost), named at once. On K1's YES the 72 files went, each by its whole path. Since then by his rule: a
+  read that makes a cache names where the cache goes and how big before it runs. The stills' own cache
+  /tmp/g2r-vite (6,055,938 B) went by its one whole path after its size was said.
+
 ## O3253: a row of the Pause's build stood a line too high (written 1:13:30 AM Dec 13, 2026, a clock read)
 
 Row O3253 is mine by the keeper's word of 10:59 PM Dec 12 and bears the first-ten-minutes mark. Three commits over
