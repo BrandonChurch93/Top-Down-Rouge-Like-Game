@@ -607,8 +607,11 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     // KIT 186: the Ending's painting is one more a family, the pieces of the folder `ending/`, each one box of a kept take at the take's own px; the `take` of each is the tool's file as it came (ui_kit.ending.test.ts). Read from the binds, not typed.
     const ENDING = taken.filter(([, b]) => b.piece!.startsWith('ending/')).map(([name]) => name);
     expect(ENDING.length).toBeGreaterThan(0);
+    // KIT 192: the round tools of Level up are one more a cut, the pieces of the folder `tool_round/`, each one piece of a kept sheet made smaller once by code; the `take` of each is the tool's file as it came (ui_kit.tool_round.test.ts). Read from the binds, not typed.
+    const TOOL_ROUND = taken.filter(([, b]) => b.piece!.startsWith('tool_round/')).map(([name]) => name);
+    expect(TOOL_ROUND.length).toBeGreaterThan(0);
     const PICKED = [...CUT, ...PORTRAITS, ...STATUS, ...OF_PICKED, ...LANDS, ...LETTERING];
-    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, ...TALLER, ...BARE, ...HANDS, ...LIT, ...LOCK, ...STATUS, ...BADGES, ...TREASURE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', ...RESTYLED, 'icon.close', 'icon.guide_arrow', 'icon.guide_arrow.elite', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS, ...LANDS, ...LETTERING, ...ENDING].sort());
+    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, ...TALLER, ...BARE, ...HANDS, ...LIT, ...LOCK, ...STATUS, ...BADGES, ...TREASURE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', ...RESTYLED, 'icon.close', 'icon.guide_arrow', 'icon.guide_arrow.elite', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS, ...LANDS, ...LETTERING, ...ENDING, ...TOOL_ROUND].sort());
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {
