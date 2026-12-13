@@ -45,7 +45,9 @@ import { FLICK_LEG_KIND, FLICK_LEG_LOOK, FlickLegs, flickLegHalfWide } from './f
 import { hasBar } from './standard-bar';
 import { BEAT_STRIKE, HAUL_BOSS, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
+import { DustClouds } from './dust-cloud';
 import { hoofDustBorn } from './hoof-dust';
+import { DUST_CLOUD_FANNED, DUST_CLOUD_HANGS, RING_DUST_CLOUD, dustCloudTicks, dustFanTicks } from './kinds';
 import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, stripStandingL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { BODY_SLIVER_SHARE, blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, shownShare, standTop, standsOver, stepGive, strengthsAt, topsOf } from './give-way';
 import type { GiveWay } from './give-way';
@@ -73,6 +75,7 @@ import { SEAM_LOOK, SeamRoots } from './seam-roots';
 import type { CutPiece } from './wall-clip';
 import { statusRowLook, statusRowStacks } from './status-row';
 import { lookFor } from '../../world/index';
+import { dustKept } from '../../sim/boss/skylord-la7';
 import { coming as marksComing, comingTopL } from '../../world/marks/paint';
 import { aimAt } from '../../world/rider/index';
 import { strideTicks } from '../../world/effects/hoof';
@@ -152,6 +155,8 @@ interface Effect {
   way?: 1 | -1;
   /** A kick of the Badger's hoof dust (kinds.ts, RING_HOOF_DUST): the facing the knight's own item says on the stride's tick. Absent on every other mark. */
   faced?: 1 | -1;
+  /** A cloud of the Moth's dust that was fanned away (kinds.ts, RING_DUST_CLOUD): the word of its item's `state`. Absent on every other mark. */
+  said?: string;
   /**
    * A number whose body is on the field (O1633; the lead's ruling of Dec 5, 2026, 12:21 PM MT: "while its
    * body lives a numbers foot starts at the pills top over the BODYS own place, never the blows"): the body's
@@ -801,6 +806,10 @@ export class SceneModel {
   private readonly dustLife = shuffleDustTicks();
   /** How many ticks a kick of the Badger's hoof dust is listed: one stride of the gallop (kinds.ts, RING_HOOF_DUST; the effects' painter's strideTicks). */
   private readonly hoofLife = strideTicks();
+  /** The Moth's dust clouds as the scene saw them on the last tick (dust-cloud.ts), how many ticks one hangs and how many a fanned one is listed (kinds.ts, RING_DUST_CLOUD). */
+  private readonly dustClouds = new DustClouds();
+  private readonly cloudLife = dustCloudTicks();
+  private readonly fanLife = dustFanTicks();
   /** The words of the mount's mutation in the knight's item (mount-look.ts; kit/REQUESTS.md R120). */
   private readonly mountLook = new MountLook();
   /** The moment of the picture being listed, in ticks of the rules and the share between two (list). */
@@ -1402,6 +1411,7 @@ export class SceneModel {
     this.fadeHeld = false;
     this.effects = [];
     this.strayCoins.reset();
+    this.dustClouds.reset();
     this.flickLegs.reset();
     this.cutoffArrows.reset();
     this.nextEffectId = 1;
@@ -1873,6 +1883,22 @@ export class SceneModel {
       const fx = this.add('ring', RING_HOOF_DUST, flashTick, this.hoofLife, r.pos.x, r.pos.y, 0, 0, this.riderR, 0, 0, false);
       fx.since = now;
       fx.faced = r.facing;
+    }
+    // The Moth's dust clouds (kinds.ts, RING_DUST_CLOUD; dust-cloud.ts): what the rules keep of them is read
+    // once a tick of the rules, and a cloud fanned away on this tick is listed on as a mark of the scene's
+    // own, for the length of the fan's cue: its place, its size and the id of its hanging item, the tick, and
+    // the way from the Moth to it (kinds.ts, the PICKS (a) and (b) there).
+    if (worldNew) {
+      const fanned = this.dustClouds.tick(state.boss, now, () => this.nextEffectId++);
+      if (fanned !== null) {
+        const moth = state.boss === null ? undefined : enemyById(state, state.boss.enemyId);
+        const fx = this.add('ring', RING_DUST_CLOUD, flashTick, this.fanLife, fanned.x, fanned.y, 0, 0, fanned.r, 0, 0, false);
+        fx.itemId = fanned.item;
+        fx.since = now;
+        fx.said = DUST_CLOUD_FANNED;
+        fx.wayTold = moth !== undefined;
+        fx.angle = moth ? atan2(fanned.y - moth.pos.y, fanned.x - moth.pos.x) : 0;
+      }
     }
     // THE CAMP LOOTER'S STRAY COINS (stray-coins.ts; kit/REQUESTS.md R162): a burst of the look `coin_stray`
     // on each tick of his Sprint burst the painter names, at his ground point, with his radius and his way,
@@ -4409,6 +4435,16 @@ export class SceneModel {
     // names no order between the two dusts, and no fight of the plan holds both): after the Ogre's, each in
     // the order it was born. To undo: move this one line.
     for (const fx of this.effects) if (isHoofDust(fx)) this.effect(fx, flashNow, a, rx, ry);
+    // The Moth's dust clouds (kinds.ts, RING_DUST_CLOUD; game-plan/boss-cards/LA7-gloaming-glade.md l.140, "the
+    // cloud ... never hides a mark"): the clouds that hang, then a cloud fanned away, here, over the floor and
+    // before the first mark's fill. Listed only where a painter is named for the look by a line of its own (as
+    // fightGrounds asks: no stand-in look).
+    // By the PICK (e) of kinds.ts at RING_DUST_CLOUD (no line orders the cloud with the splash, the Level Up ring and the two dusts; kinds.ts, (e)
+    // there): after them, under the knight's weapons' shapes. To undo: move these lines.
+    if (dustCloudPainted()) {
+      if (fight) this.dustCloudsHang(fight, now, a);
+      for (const fx of this.effects) if (isDustCloud(fx)) this.effect(fx, flashNow, a, rx, ry);
+    }
     // The knight's weapons' shapes that lie on the ground under the marks (kinds.ts, SHAPES_UNDER_THE_MARKS: the
     // Pyre Nova's ring; the effects' painter's ask of Dec 6, 2026, 2:18 AM MT): after the floor and what lies
     // flat on it, before the first mark's fill, so under every hazard's fill, every body and the knight.
@@ -5590,7 +5626,7 @@ export class SceneModel {
     // the shots' own comment and call, so they stay over the marks' edges as before and lie now UNDER the
     // gold cues, the keg in the air, the leg of the Runner's knives and the Hart's arrow, which they lay
     // over. To undo: move this one loop.
-    for (const fx of this.effects) if (fx.kind !== 'number' && (this.sparksLie === SPARKS_LIE.onTop || !isOfBody(fx)) && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isTakeRing(fx) && !isSplash(fx) && !isDeadFuse(fx) && !isStrayCoin(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
+    for (const fx of this.effects) if (fx.kind !== 'number' && (this.sparksLie === SPARKS_LIE.onTop || !isOfBody(fx)) && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isDustCloud(fx) && !isTakeRing(fx) && !isSplash(fx) && !isDeadFuse(fx) && !isStrayCoin(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
 
     // THE NUMBERS, over the scene's other marks and UNDER THE SHOTS (the lead's ruling of Dec 12, 2026,
     // 10:37 PM MT, scene231: "the damage numbers are of the field and lie UNDER a foes missile, since a
@@ -6127,6 +6163,32 @@ export class SceneModel {
       it.look = TRAIL_LOOK;
       it.path = places;
       return;
+    }
+  }
+
+  /**
+   * THE MOTH'S DUST CLOUDS THAT HANG (kinds.ts, RING_DUST_CLOUD; the keeper's row O338): one ring of the look
+   * `dustCloud` for each cloud the rules keep, read through its owner's reader (dustKept), with the id the
+   * scene gave it when it first saw it (dust-cloud.ts). A pure reading of the state but for that id.
+   */
+  private dustCloudsHang(fight: BossFight, now: number, a: number): void {
+    const kept = dustKept(fight);
+    if (kept === null) return;
+    for (const c of kept.clouds) {
+      // A cloud the scene was not told of yet (a state shown by hand before its tick is told) has no id to carry.
+      const id = this.dustClouds.itemOf(c.id);
+      if (id === null) continue;
+      const it = this.item('ring', id, c.x, c.y, c.r);
+      const born = c.until - this.cloudLife;
+      it.look = RING_DUST_CLOUD;
+      it.t = clamp01((now - born + a) / this.cloudLife);
+      it.state = DUST_CLOUD_HANGS;
+      it.stateSince = born;
+      // By the PICK (d) of kinds.ts at RING_DUST_CLOUD: the cloud the Moth is lost at says no end. To undo: this condition.
+      // Lost at it, it says the tick the search began at, as the scene saw it (dust-cloud.ts, the PICK 3 there).
+      if (kept.lost === null || kept.lost.cloud !== c.id) it.until = c.until;
+      else it.value = this.dustClouds.lostSinceOf(c.id);
+      if (this.reduceMotion) it.flags = FLAG.reduceMotion;
     }
   }
 
@@ -7093,6 +7155,7 @@ export class SceneModel {
     if (fx.way !== undefined) it.facing = fx.way;
     if (fx.faced !== undefined) it.facing = fx.faced;
     if (fx.line !== undefined) it.state = fx.line;
+    if (fx.said !== undefined) it.state = fx.said;
     return it;
   }
 }
@@ -7622,6 +7685,17 @@ function isShuffleDust(fx: { kind: string; look: string }): boolean {
 /** True for a kick of the Badger's hoof dust (kinds.ts, RING_HOOF_DUST): listed on the ground under the marks, with the shuffle dust (list). */
 function isHoofDust(fx: { kind: string; look: string }): boolean {
   return fx.kind === 'ring' && fx.look === RING_HOOF_DUST;
+}
+
+/** True for a cloud of the Moth's dust that was fanned away (kinds.ts, RING_DUST_CLOUD): listed on the ground under the marks, with the clouds that hang (list). */
+function isDustCloud(fx: { kind: string; look: string }): boolean {
+  return fx.kind === 'ring' && fx.look === RING_DUST_CLOUD;
+}
+
+/** True where a painter is named for the Moth's dust cloud by a line of its own, and not the painter that answers a ring of no look (fightGrounds asks a ground's the same way). */
+function dustCloudPainted(): boolean {
+  const painter = lookFor('ring', RING_DUST_CLOUD, '');
+  return painter !== null && painter !== lookFor('ring', '', '');
 }
 
 /** An angle brought into the half turn each way, as the rules bring a turn (src/sim/boss/breaker-la1.ts, wrap). */

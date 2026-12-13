@@ -1,6 +1,6 @@
 // THE HELPERS' PAGE RIDE, ITS READING (the mapper's row O665; the keeper's line of Dec 12, 2026, 12:24 AM MT).
 // The page's ride is src/scenes/level/dev/helper-ride.ts (helperRideOf), called by the dev page
-// (dev.ts, helperRide) and asked by dev/helper-ride.mjs. This file holds that reading in memory: the same
+// (dev.ts, helperRide) and asked by dev/helper-ride-page.mjs. This file holds that reading in memory: the same
 // function, the scene's own model for the list, the rules' own level.
 // WHAT STANDS WHERE THIS FILE FAILS. No player sees a difference: a dev tool's reading. Where the first test
 // fails the page's ride would count no strike of a helper, or count one with no warning in its tell (the
