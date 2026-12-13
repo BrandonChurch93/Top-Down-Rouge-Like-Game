@@ -1019,7 +1019,8 @@
         "restart_confirm",
         "save_notices",
         "settings",
-        "title"
+        "title",
+        "upgrades"
       ],
       "hold": "run"
     },
@@ -5928,7 +5929,8 @@
         "resume_panel",
         "save_notices",
         "settings",
-        "title"
+        "title",
+        "upgrades"
       ],
       "hold": "run"
     },
