@@ -9,7 +9,7 @@
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
 import { GATE_PASSER, addEnemy, addHazard, clearedBeforeOf, crossingAt, enemyById, firstHit, fliersSolids, hitGuarded, hitKindTold, hudOverGround, insideBounds, lessonOf, moveRound, noteDeparture, pausedAt, promisedBodies, ringGapAt, sentTo, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wayForward, wholeOf } from '../contract/index';
-import type { AnyShape, BoxShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Solid, SolidHit, SpawnRequest, State, ToldBlow, Vec } from '../contract/index';
+import type { AnyShape, BoxShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, LaidShape, LandRuleEnd, LandRuleStart, RemoveHow, Solid, SpawnRequest, State, ToldBlow, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
 import { burrower, underground } from './burrower';
@@ -31,6 +31,7 @@ import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesCalled, rulesDi
 import { SHOVE_CARD, SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, shoveCap, startGapS, warningBudget } from './plan';
 import { escapes, escaping, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, has, markTougher, marked, num, tougher } from './reads';
+import { feel, stepRound } from './near';
 import { oneWeight, openPack, packMoved, packStep, weightOf } from './pack';
 import type { Pack } from './pack';
 import { keptOut, onPost, outward, postOf, roundShare, wayPast } from './post';
@@ -77,7 +78,11 @@ interface Ai {
   hz: number;
   /** 1 from a pair's first rush that a solid or a root stopped short until its recovery ends; absent on any other. */
   cutShort?: number;
-  /** The last tick a land rule's step carried the body (LandRule.step): through it the place stays its own. */
+  /**
+   * The last tick a land rule's step carried the body (LandRule.step): through it the place stays its own, and
+   * no other body of its behaviour takes a place (takePlace, the step's reservation). Absent on a body that
+   * is in no step: the note goes on the tick the step is over.
+   */
   ruleStep?: number;
   /**
    * The ticks a Freeze or a stun held the body inside its arrival grace, and the Enemy.onScreenTick they are
@@ -672,6 +677,9 @@ function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean, laid?: (
       if (began !== undefined && tick < began + gap) return false;
     }
   }
+  // The reservation of a land rule's step (Fae Glamour, l.595): beside StartGap, and a refusal of the same
+  // kind (stepHolds).
+  if (stepHolds(state, e)) return false;
   const mine = ofLesson(b, e);
   if (mine && b.held > 0) return false;
   const reserve = b.beat !== '' && !b.told && b.held === 0;
@@ -721,6 +729,65 @@ function freePlace(e: Enemy): void {
   if (book && ai.place !== undefined && ofLesson(book, e)) book.held -= 1;
   delete ai.place;
   delete ai.off;
+}
+
+/**
+ * The reservation of a land rule's step (ENEMIES-behaviours.md l.595, Fae Glamour: "Otherwise reserve the
+ * ordinary attack place and lock the copy's current ground point for a separate `GlamourStep` ... The
+ * reservation prevents a new same-kind tell until this attempt cancels or the true tell starts and its
+ * normal `StartGap` runs"): true while another body of the asking body's behaviour is in a rule's step, so
+ * that no place is taken beside it, for a tell or for a step of its own. Asked in takePlace beside StartGap
+ * and as StartGap is: the refusal notes no claim, for the body is not ready while the step runs (l.595, "If
+ * a slot or `StartGap` is the only thing missing, keep approaching with the copy and try again normally").
+ * A step is known by the body's own note (Ai.ruleStep): written on every tick the step carries the body or a
+ * Freeze holds it in the step (standStill; l.597, "Freeze pauses a regular or elite's step at its current
+ * pose and progress"), and taken away on the tick the step is over (stepOver), whether it landed or was cut
+ * short (l.597, "end the step at the last legal foot point"): "until this attempt cancels".
+ * The two halves: this one holds the others through the step, however long a Freeze makes it; startAnew
+ * holds them for StartGap after the true tell.
+ * PICK (l.595 says "a new same-kind tell" and names no kind): the kind is the behaviour, as it is for the
+ * StartGap the same sentence names (l.38, "between starts of different enemies in the same behaviour, even
+ * when two places exist"): Enemy.role, an elite and a regular of it together. To undo: ask the card's name
+ * here (capCard) in place of the role.
+ * PICK (l.595 says "prevents" and no count): no other body of the behaviour begins, whatever room the
+ * behaviour's own cap has left (capOf); the step is not one more attack counted under that cap. To undo:
+ * count a stepping body in `active` and in ./hand.ts inProgress, and take this asking out.
+ * NOT ASKED where StartGap is not asked: an elite that still holds its place of the land asks none anew
+ * (./elites/play.ts, takePlace), and a giant holds no place of this module (./glamour.ts, GLAMOUR_GIANTS).
+ */
+function stepHolds(state: State, e: Enemy): boolean {
+  const tick = state.clock.tick;
+  for (const o of state.enemies) {
+    if (o.owner !== 'enemies' || o.gone || o.id === e.id || o.role !== e.role) continue;
+    const at = aiOf(o).ruleStep;
+    // The note of this tick (the body thought before the asking one) or of the tick before (it thinks after).
+    if (at !== undefined && at >= tick - 1) return true;
+  }
+  return false;
+}
+
+/**
+ * A land rule's step that carried the body on the tick before is over on this one (the rule answered no, or
+ * began none): its note goes, and with it the reservation (stepHolds). True where there was such a step.
+ */
+function stepOver(state: State, e: Enemy): boolean {
+  const ai = aiOf(e);
+  const was = ai.ruleStep === state.clock.tick - 1;
+  delete ai.ruleStep;
+  return was;
+}
+
+/**
+ * The true tell after a land rule's step is a start of its behaviour, and StartGap runs from it
+ * (ENEMIES-behaviours.md l.595, "until ... the true tell starts and its normal `StartGap` runs"; l.596, "The
+ * step adds time; it never replaces any warning key or time"): the place was taken when the step began, and
+ * the start was noted then; it is noted anew on the tick the card begins, the plain card after a step that
+ * was cut short as well (l.597, "Try the plain attack from there with its full warning if legal").
+ */
+function startAnew(state: State, ctx: Ctx, e: Enemy): void {
+  const tick = state.clock.tick;
+  aiOf(e).began = tick;
+  bookOf(state, ctx).starts.set(e.role, { tick, id: e.id });
 }
 
 /**
@@ -1169,15 +1236,9 @@ function wayRound(solids: readonly Solid[], e: Enemy, ai: Ai, to: Vec, ux: numbe
   if (met === null) {
     const ahead = Math.min(planNumber('feeler_ahead_L'), d);
     const rays = planNumber('feeler_rays');
-    // The side +1 of the straight way is (-uy, ux); the rays stand from the body's one side to the other.
-    let near: SolidHit | null = null;
-    for (let i = 0; i < rays; i++) {
-      const off = rays > 1 ? e.radius * ((2 * i) / (rays - 1) - 1) : 0;
-      const x0 = e.pos.x - uy * off;
-      const y0 = e.pos.y + ux * off;
-      const hit = firstHit(solids, x0, y0, x0 + ux * ahead, y0 + uy * ahead);
-      if (hit !== null && (near === null || hit.t < near.t)) near = hit;
-    }
+    // The rays stand from the body's one side to the other (./near.ts, feel: the helper is asked of no solid
+    // the body is far from, row O706, and of the others as before).
+    const near = feel(solids, e.pos.x, e.pos.y, e.radius, ux, uy, ahead, rays);
     if (near === null || goalIn(solids, near.solid, to, e.radius)) return { x: ux, y: uy };
     met = near.solid;
     // Which side of the straight way the solid's middle lies on: over 0 the side +1.
@@ -1669,7 +1730,7 @@ function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
     const ux = way.x;
     const uy = way.y;
     const was = e.pos;
-    const laid = moveRound(solids, was.x, was.y, e.radius, ux * stepLen, uy * stepLen);
+    const laid = stepRound(solids, was.x, was.y, e.radius, ux * stepLen, uy * stepLen);
     // The room of the crowd (./pack.ts): the stride as it was laid where it comes under no body's distance,
     // else turned along the body ahead, or not taken where the turn has no room.
     const held = pack ? packStep(pack, was, laid, solids, ux === straight.x && uy === straight.y ? to : null, way) : laid;
@@ -1883,6 +1944,9 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     ai.ruleStep = tick;
     return;
   }
+  // No step, or one that is over on this tick: its reservation ends (stepOver), and a card the body begins
+  // now is the start StartGap counts from (startAnew).
+  const stepped = stepOver(state, e);
   // A land rule marches the body (LandRule.march; Geometric Formation, l.606): its touch stands.
   if (rulesMarch(state, ctx, host, e)) return;
 
@@ -1919,6 +1983,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       // The land's place, asked last: a body that is refused goes on in pursuit ("Waiting bodies continue
       // to reposition", l.38).
       if (!takePlace(state, ctx, e, !next.mark, () => cardLaid(state, ctx, e, next, dir))) continue;
+      if (stepped) startAnew(state, ctx, e);
       active.set(under.name, (active.get(under.name) ?? 0) + 1);
       startTell(state, ctx, e, def, at, dir.x, dir.y);
       return;
@@ -1967,6 +2032,8 @@ function thinkHand(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand, h
     ai.ruleStep = tick;
     return;
   }
+  // No step, or one that is over on this tick: as in `think` (stepOver, startAnew).
+  const stepped = stepOver(state, e);
   // OWED O297, the hands' own walks (Hand.walks): where its boss stands this body still or sends it, the place
   // it stands on is kept before the hand is asked. The one reading of the two words: pausedAt and sentTo.
   const led = hand.walks === true && (pausedAt(e, tick) || sentTo(e) !== undefined) ? { x: e.pos.x, y: e.pos.y } : null;
@@ -1976,6 +2043,8 @@ function thinkHand(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand, h
     e.contact = false;
     return;
   }
+  // The card the hand began where the step ended: the start StartGap counts from (startAnew).
+  if (stepped && ai.st !== 'move') startAnew(state, ctx, e);
   // No touch through a strike, as for the module's own cards: the strike's hazard is the hit.
   if (ai.st === 'strike') e.contact = false;
   if (e.gone) return;
@@ -2697,7 +2766,7 @@ export const enemies: EnemiesModule = {
       for (const e of mine) {
         const def = bodyDef(ctx.data, e.body, e.form);
         const solids = solidsFor(state, ctx, e, def);
-        if (solids.length > 0) e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
+        if (solids.length > 0) e.pos = stepRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
         plainZeros(e);
         const hand = handOf(e);
         const ai = aiOf(e);
