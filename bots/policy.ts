@@ -177,6 +177,8 @@ export interface Mind {
   rulesReach: boolean;
   /** Whether he keeps the distance at which a giant's added attack begins (MindOptions.keepsWhen); false: he fights a giant from where his weapon reaches it, the rider of every stored ride. */
   keepsWhen: boolean;
+  /** Whether a body that is on him is charged by the gap a heading leaves him (MindOptions.breaksAway); false: every heading alike, the rider of every stored ride. */
+  breaksAway: boolean;
   /** The When he keeps on this step in the fight that stands (whenKept, by the data he was made with, where keepsNow says so); null where the fight has none and through a move of the giant. Asked only while keepsWhen is on. */
   whenOf: (state: State) => KeptWhen | null;
 }
@@ -279,6 +281,23 @@ export interface MindOptions {
    * with the switch off. It is his mind's alone: nothing of the rules moves. No command of bots/ turns it on.
    */
   keepsWhen?: boolean;
+  /**
+   * A named switch, off when absent (row O3749 of work/OWED.md, the riders' own record RIDERS-CX, the fault F1;
+   * the lead's rb52 of Dec 13, 2026, 1:15 PM MT: "YES, THE CURE IS BUILT, the way rows O1941 and O2553 went: as
+   * a NAMED SWITCH of the riders mind, OFF in every ride a file of bots/ makes ... THE SWITCH GOES ON ONLY BY MY
+   * GO, together with the ONE renewal of the stored rides and the table"). Off, a body that is on him charges
+   * every heading alike: the nearest the two come is read from his next thought on with the body holding its
+   * course (bodyGap), a body on him is still on him then whichever way he rides, and every such pass costs the
+   * same (OWN.leastGap). So nothing of that body tells one heading from another: under a body alone he stands,
+   * with a goal he rides at it and stops, and in a ride he turns at every other thought, in the touch of a body
+   * that walks slower than he rides till he dies (LA2.5, seeds 1, 2 and 5 of the stored record of Dec 12,
+   * 2026: 34 touches of an Alpha Dire Wolf; work/reports/riders_builder.md, RIDERS-CX). On, a body on him is
+   * charged by the gap a heading leaves him at the end of the look ahead, the body reckoned as walking at him
+   * all the way at the pace it has now (onHimCost): the deeper it is still on him there, the more; so he rides
+   * straight off its middle and holds that way while it is on him. A body that is not on him is charged as
+   * with the switch off. It is his mind's alone: nothing of the rules moves. No command of bots/ turns it on.
+   */
+  breaksAway?: boolean;
 }
 
 /**
@@ -320,6 +339,7 @@ export function makeMind(options: MindOptions): Mind {
     bossBody: options.bossBody ?? false,
     rulesReach: options.rulesReach ?? false,
     keepsWhen: options.keepsWhen ?? false,
+    breaksAway: options.breaksAway ?? false,
     whenOf: (state) => (keepsNow(state) ? whenKept(state, options.data) : null),
   };
 }
@@ -949,10 +969,40 @@ export function bodyGap(from: Vec, to: Vec, b: Seen['bodies'][number], senses: S
 }
 
 /**
+ * Whether a body is on him where he stands: the gap between the two bodies is under the least gap he counts
+ * (OWN.leastGap), the gap at which bodyGap's charge stops telling a nearer pass from a farther one.
+ */
+export function onHim(p: Vec, b: Seen['bodies'][number], senses: Senses): boolean {
+  return hypot(b.x - p.x, b.y - p.y) - b.r - senses.bodyR < OWN.leastGap;
+}
+
+/**
+ * What a body that is on him charges the place a heading takes him to in one look ahead (the switch
+ * Mind.breaksAway): by the gap left between the two bodies there, the body reckoned as walking at him all the
+ * way at the pace it has now. A gap of OWN.leastGap or more costs what a body that near costs with the switch
+ * off (one over the gap squared, times OWN.bodyWeight); under it, that charge at the least gap and as much
+ * again for every L the gap falls short of it: the charge of a mark by its depth (placeCost, `whole`), on the
+ * bodies' own scale. So of two headings the one that leaves him less deep under the body costs less, at any
+ * depth.
+ * PICK (the plan gives the rider no rule for a body that is on him; game-plan/BALANCE.md l.45 is the share
+ * a touch is measured by): the body is read as walking at him, not as holding its course as bodyGap reads a
+ * body that is not on him. A body that is on him follows him: charged by a gap with its course held, the
+ * heading back through its middle would part the two fastest (his speed and its own add up), the body would
+ * turn after him, and the heading back again would part them fastest in its turn. Read as walking at him,
+ * every heading is left the same pace behind and the way straight off its middle leaves him farthest: he
+ * holds it. To undo: the switch off.
+ */
+export function onHimCost(to: Vec, b: Seen['bodies'][number], senses: Senses): number {
+  const left = hypot(b.x - to.x, b.y - to.y) - hypot(b.vx, b.vy) * senses.lookS - b.r - senses.bodyR;
+  const least = Math.max(OWN.leastGap, left);
+  return (OWN.bodyWeight / (least * least)) * (1 + (least - left));
+}
+
+/**
  * The cost of riding from where he is to a place after the look ahead: the marks on the way there (so that of
  * two ways out of a mark the shorter one costs less), the bodies and the locked ring at the place itself.
  */
-function placeCost(x: number, y: number, seen: Seen, state: State, senses: Senses, laneClock: boolean, laneDread: boolean, rulesReach: boolean): number {
+function placeCost(x: number, y: number, seen: Seen, state: State, senses: Senses, laneClock: boolean, laneDread: boolean, rulesReach: boolean, breaksAway: boolean): number {
   let cost = 0;
   // THE RULES' REACH (the switch Mind.rulesReach, off in every stored, judged and table ride; row O1941 of
   // work/OWED.md). The rules hurt him by his hurt radius alone (game-plan/BALANCE-feel.md l.188: "used for
@@ -1012,6 +1062,13 @@ function placeCost(x: number, y: number, seen: Seen, state: State, senses: Sense
   // the pack, and a body counts only from the moment the grace is over (the place at the end always counts).
   const grace = OWN.graceUse > 0 ? graceLeftS(state, senses) : 0;
   for (const b of seen.bodies) {
+    // A BODY ON HIM (the switch Mind.breaksAway, off in every stored, judged and table ride; row O3749 of
+    // work/OWED.md, the fault F1): charged by the gap the heading leaves him (onHimCost), not by the nearest
+    // pass, which is the same for every heading while the body is on him.
+    if (breaksAway && onHim(p, b, senses)) {
+      cost += onHimCost({ x, y }, b, senses);
+      continue;
+    }
     const least = Math.max(OWN.leastGap, bodyGap(p, { x, y }, b, senses, grace));
     cost += OWN.bodyWeight / (least * least);
   }
@@ -1240,7 +1297,7 @@ export function steerOf(state: State, mind: Mind): Vec {
   let bestCost = Infinity;
   const judge = (sx: number, sy: number) => {
     const { x, y } = landsAt(about, p, senses.bodyR, reach, sx, sy);
-    let cost = placeCost(x, y, seen, state, senses, mind.laneClock, mind.laneDread, mind.rulesReach);
+    let cost = placeCost(x, y, seen, state, senses, mind.laneClock, mind.laneDread, mind.rulesReach, mind.breaksAway);
     if (when && giant) {
       let out = 0;
       for (let i = 1; i <= OWN.pathSamples; i++) {
