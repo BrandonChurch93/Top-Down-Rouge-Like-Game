@@ -559,6 +559,7 @@ export const GIT_READERS = [
   { file: 'tests/tools/git-hold.test.ts', not: OWN_REPO },
   { file: 'tests/tools/git-reads.test.ts', not: OWN_REPO },
   { file: 'tests/ui/binders/chest-lesson.test.ts', calls: 1, not: 'it asks whether the clone holds one file of the planning\'s layouts of the lessons (`cat-file -e`, with GIT_NO_LAZY_FETCH set): it reads no blob and fetches none; the script it then starts, src/ui/carry-first-chest-lesson.mjs, has a row of its own' },
+  { file: 'tests/ui/carry-asks-no-remote.test.ts', not: 'it calls no true git: it starts Node alone, on a copy of the carry under the machine\'s temp folder, with a stand-in named git that the test itself writes and sets first on the PATH; the lines counted are words of the stand-in\'s text and the reading of what the stand-in was asked, and no object of any clone is read' },
   { file: 'tests/ui/fit/face-widths.py', not: BY_HAND },
   { file: 'tests/ui/stills/lit-sheet.py', not: BY_HAND },
   { file: 'tests/ui/stills/rows3.py', not: BY_HAND },

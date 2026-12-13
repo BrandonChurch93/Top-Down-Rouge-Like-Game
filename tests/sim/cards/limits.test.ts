@@ -26,8 +26,11 @@ const SIGNS = readdirSync(join(import.meta.dirname, '..', 'boss')).filter((name)
 const ROLES = ['skylord', 'warlord', 'runner', 'marksman', 'bombardier'];
 /** The number a file gives a name at its head, in ms. */
 const numberOf = (text: string, name: string) => [...text.matchAll(new RegExp(`^const ${name} = ([\\d_]+);$`, 'gm'))].map((m) => Number(m[1]!.replace(/_/g, '')));
-/** A file rides the real rules when it makes a sim of them, itself or through the chests' fixtures. */
-const rides = (text: string) => /\bcreateSim\b/.test(text) || /from '\.\/fixtures'/.test(text);
+/**
+ * A file rides the real rules when it makes a sim of them: itself, through the chests' fixtures, or through
+ * the lords' union ride (tests/sim/boss/lords/union-ride.ts, lordRide: the real loop with the built modules).
+ */
+const rides = (text: string) => /\bcreateSim\b/.test(text) || /from '\.\/fixtures'/.test(text) || /\blordRide\b[^;]* from '\.\.\/boss\/lords\/union-ride'/.test(text);
 
 describe('the time limits of the tests of the cards and of the chests', () => {
   it('the two limits are the lead\'s: the ride\'s the longer', () => {
