@@ -22,7 +22,9 @@
 //
 // A clause that holds is the rule as built. A clause that FAILS says the build stands otherwise than the
 // rule as it is read here; whether that is a fault, and whose, is not this file's to say (the keeper names
-// the owner; the lead and the manager rule). No line of src/ is moved by this file.
+// the owner; the lead and the manager rule). No line of src/ is moved by this file. The clauses of (b) that
+// read rules 1 and 3 as "a helper takes no place of the device's row" are this file's reading, and are
+// marked READING where they stand: a ruling that a helper does take one turns each by one line.
 //
 // No number of the game is typed: the cap is the row's, read by its name; every other count is a count of
 // this file's own bodies, a card's measure by its name, or a length of the test's own patience.
@@ -265,6 +267,18 @@ describe('(b) the helpers of a fight, born by the enemies\' door, beside a field
     expect(eventOn(f.state)).toBe(false);
   });
 
+  // READING (rules 1, 3 and 4 together): the count M6 is judged by is of the bodies the director lays, and a
+  // helper is held by its own cap, so the helpers are not in it.
+  it('the count the row is judged by holds no helper: with the helpers alone over it and no event body alive, it does not stand over the ordinary cap (rules 1, 3 and 4)', { timeout: LIMIT_MS }, () => {
+    const f = makeFixture({ capRow: ROW, modules: { enemies } });
+    const cap = f.state.meta.capRow.ordinary;
+    const body = waveBody(f.data, f.state);
+    bear(f.state, f.ctx, body, 'regular', cap);
+    bear(f.state, f.ctx, body, 'helper', HELPERS, TAU / 3);
+    expect(eventOn(f.state)).toBe(false);
+    expect(laid(f.state)).toBeLessThanOrEqual(cap);
+  });
+
   /** A made field under the real director: `regulars` of the waves' form and `helpers`, then one minute of the waves. */
   function wavesBeside(regulars: number, helpers: number): { cap: number; born: number; stopped: number; most: number } {
     const sim = createSim(firstRideStart(), SEED, ROW, { ...stubModules(), enemies, director });
@@ -293,5 +307,14 @@ describe('(b) the helpers of a fight, born by the enemies\' door, beside a field
     const r = wavesBeside(cap, 0);
     expect(r.born).toBe(0);
     expect(r.stopped).toBeGreaterThan(0);
+  });
+
+  // READING (rules 1 and 3 together): the room of the device's row is the director's bodies', so the waves
+  // fill it beside the helpers.
+  it('the helpers take no place of the device\'s row: with the waves\' bodies the helpers\' count short of the cap and the helpers standing, the waves send into the room (rules 1 and 3)', { timeout: LIMIT_MS }, () => {
+    const cap = makeFixture({ capRow: ROW, modules: { enemies } }).state.meta.capRow.ordinary;
+    const r = wavesBeside(cap - HELPERS, HELPERS);
+    expect(r.born).toBeGreaterThan(0);
+    expect(r.most).toBeLessThanOrEqual(r.cap);
   });
 });
