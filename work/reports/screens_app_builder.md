@@ -1,3 +1,55 @@
+## Dec 12, 2026, 9:36 PM MT. O3186 CURED: a press that changes the moment leaves its list where it stood
+
+Branch agent/screens-page-join, over 88e5989efa354876dc42ea6b2f4dba58926f41f3 (the section below).
+src/data/MANIFEST.json and the stored rides: NOT MOVED by these commits.
+
+WHAT A PLAYER MET (floor reader 7's finds): on a computer or an iPad the Bestiary's grid, scrolled far down,
+jumped under the pointer as a tile was pressed and its page opened beside the grid.
+
+THE COMMITS, in their order:
+- 4946a6a6a1bd971f16feda70a2c94bacba3a1f0a: tests/app/list-jumps-page-check.mjs alone (317 in), floor reader 7's
+  check of the built page, RED at 88e5989e.
+- ccd8052e842097152361d8ed4e093f4f0ba1944e: tests/app/pressed-keeps-its-list-place.test.ts alone (134 in), the
+  same fault under Node, RED: 3 failed of 6.
+- 7aac66c36e627269e0c9fedb06bb95f815366748: THE CURE. src/app/places-under.ts (28 in): `pressedPlaces`, pure, the
+  places of the list or lists the pressed control stood in. src/app/game.ts (7 in, 2 out), `refresh`: where a
+  moment of the SAME screen comes after a press, those places are given to `placesAs`. One more use of
+  `placesAs`, no second keeper (the lead's sa136). The plan: game-plan/rulings/LR511.md l.173, (ad).
+- 518a016ffa27969e3257a09f127b375ebb7fa730: the Node test mended (8 in, 3 out): every window is walked and none
+  passes with nothing asked (floor reader 5's remark at his read).
+
+PICK: the place is kept by the list's NAME; a list of the same name that no longer holds the control is not
+spoken of by the plan. To undo: the page gives `placesAs` no place of a press.
+
+MEASURED on my seat, each alone, niced:
+- The Node test: 3 failed of 6 on ccd8052e; 6 of 6 on the cure and on the mend.
+- Neighbours on the cure: tests/app/buy-cancel-keeps-list-place.test.ts 10 of 10; pressed-brought 8 of 8;
+  pressed-brings 10 of 10; export-notice-list-moved 13 of 13; tests/ui/patience.test.ts 5 of 5 (350 s; a first
+  ride ended at my own limit of 250 s, exit 124, and judged nothing); the type check 0.
+- THE BUILT PAGE, BEFORE (88e5989e's build, 9:03:57 to 9:04:32 PM MT), the check's own line, word for word:
+  "list-jumps: FAIL  wide, codex_bestiary: THE LIST JUMPS under a press that changes the moment: 3 of 6"
+  ("bodies" at its end, 19758 of 19758; after the press the list stands at 19411; 347 dots apart). The check
+  says 3 of 6; my commit message of ccd8052e says three of the Node test's six clauses: two counts of two things.
+- THE BUILT PAGE, AFTER (one script on floor reader 5's line under the prober's terms, 9:33:11 to 9:34:41 PM MT,
+  HEAD 518a016f, one try): the build exit 0 (20 s, 1 MB); the check wide exit 0 and ipad exit 0, each
+  "THE LIST STANDS BY THE SHORTEST MOVE under a press that changes the moment: 0 of 6", last line
+  "list-jumps: PASS"; hostcheck --no-build PASS. Free disk 4,179 MB at its lowest; no browser left alive.
+- A SCRATCH WALK under Node, in no commit: the six screens of the row in the four windows, each moving list at
+  its end, its first and last whole control pressed. 358 presses changed the moment: at 296 the list stood; at
+  30 it moved by the shortest move (the control's place in the list was another); at 32 the control stood in
+  that list no more, and at none of those did a list of that name move (the pick's case: 0).
+
+NOT MEASURED, said plainly:
+- The built page was ridden NARROWED (Bestiary, the grid, a list at its end, 3 presses a moment, wide and ipad).
+  The check says itself: a PASS of this ride is no green of the row. The other five screens and the two phones
+  stand on the Node walk alone.
+- A press by the keys or by a controller on the built page.
+- The quick list and the whole npm test: NOT RUN. The whole page check: NOT RUN on this head.
+
+SLIPS OF MINE, in the record:
+- The message of 518a016f says "6 in 3 out"; the commit is 8 in, 3 out. It also names a time I had not read.
+- The tree was not read by write-tree before the first two commits of this piece (the prober's ruling took it).
+
 ## Dec 12, 2026, 8:34 PM MT. OVER THE JOINED HEAD: one draw() lays the screen that stands (O2984), and the cause of the `face` line that fell (the lead's sa137, sa140 (2))
 
 Branch agent/screens-page-join, over afc1d3fce4987191999601f5ed7109f6930aaff8 (the section below).
