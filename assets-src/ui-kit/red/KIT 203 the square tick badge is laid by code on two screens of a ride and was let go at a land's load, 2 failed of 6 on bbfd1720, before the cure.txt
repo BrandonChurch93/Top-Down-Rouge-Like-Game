@@ -1,0 +1,142 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.badge.test.ts (6 tests | 2 failed) 1093ms
+   ❯ the square tick badge, in the place of the record's long iron badge (6)
+     ✓ builds with no fault 3ms
+     ✓ is asked by the layouts in a square box under the tick and nowhere else; the gold badge is drawn long with no mark 939ms
+     × stands as the row of that state, a plate made of its take, not approved; the record's row and its file stay in the kit untouched 11ms
+     × is laid by code on the two screens of the hand, awaited by them and so held for a run, and ships as its PNG: in no row of the lossless index, and so in the register as shipped (KIT 203) 13ms
+     ✓ as cut is the piece byte for byte: a cornered plate with nothing on its face, its corners whole in its caps, the right cap the left one mirrored 120ms
+     ✓ ships reduced once to its widest draw of every window by the trim's plan of a plate, and a square box leaves it a run 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.badge.test.ts > the square tick badge, in the place of the record's long iron badge > stands as the row of that state, a plate made of its take, not approved; the record's row and its file stay in the kit untouched
+AssertionError: badge.iron: expected 'menus' to be 'run' // Object.is equality
+
+Expected: "run"
+Received: "menus"
+
+ ❯ tests/world/kit/ui_kit.badge.test.ts:125:30
+    123|       expect(row.from, name).toBe(`${SRC}/${b.take as string}`);
+    124|       // KIT 203: held for a run. (Before: `toBe(HOLDS[2])`, `menus`: …
+    125|       expect(row.hold, name).toBe(RUN);
+       |                              ^
+    126|       expect(typeof row.bound, name).toBe('string');
+    127|       // What the record's row held: its file lies where it lay, byte …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.badge.test.ts > the square tick badge, in the place of the record's long iron badge > is laid by code on the two screens of the hand, awaited by them and so held for a run, and ships as its PNG: in no row of the lossless index, and so in the register as shipped (KIT 203)
+AssertionError: LAID_BY_CODE: badge.iron, its screens: expected [] to deeply equal [ 'banish_confirm', 'level_up' ]
+
+- Expected
++ Received
+
+- [
+-   "banish_confirm",
+-   "level_up",
+- ]
++ []
+
+ ❯ tests/world/kit/ui_kit.badge.test.ts:152:89
+    150|     // UNDO: write `expect` for each `expect.soft` of this test; nothi…
+    151|     const laid = (LAID_BY_CODE as Record<string, { screens: string[]; …
+    152|     expect.soft([...(laid?.screens ?? [])].sort(), `LAID_BY_CODE: ${RO…
+       |                                                                                         ^
+    153|     expect.soft(laid?.what, `LAID_BY_CODE: ${ROW}, what it is`).toBe('…
+    154|     expect.soft([...(parts[ROW]!.awaited_by ?? [])].sort(), `${ROW}: a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.badge.test.ts > the square tick badge, in the place of the record's long iron badge > is laid by code on the two screens of the hand, awaited by them and so held for a run, and ships as its PNG: in no row of the lossless index, and so in the register as shipped (KIT 203)
+AssertionError: LAID_BY_CODE: badge.iron, what it is: expected undefined to be 'part' // Object.is equality
+
+- Expected:
+"part"
+
++ Received:
+undefined
+
+ ❯ tests/world/kit/ui_kit.badge.test.ts:153:65
+    151|     const laid = (LAID_BY_CODE as Record<string, { screens: string[]; …
+    152|     expect.soft([...(laid?.screens ?? [])].sort(), `LAID_BY_CODE: ${RO…
+    153|     expect.soft(laid?.what, `LAID_BY_CODE: ${ROW}, what it is`).toBe('…
+       |                                                                 ^
+    154|     expect.soft([...(parts[ROW]!.awaited_by ?? [])].sort(), `${ROW}: a…
+    155|     // A picture of a run stays the PNG the kit cuts (pipeline/art/ui_…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.badge.test.ts > the square tick badge, in the place of the record's long iron badge > is laid by code on the two screens of the hand, awaited by them and so held for a run, and ships as its PNG: in no row of the lossless index, and so in the register as shipped (KIT 203)
+AssertionError: badge.iron: awaited_by: expected [] to deeply equal [ 'banish_confirm', 'level_up' ]
+
+- Expected
++ Received
+
+- [
+-   "banish_confirm",
+-   "level_up",
+- ]
++ []
+
+ ❯ tests/world/kit/ui_kit.badge.test.ts:154:83
+    152|     expect.soft([...(laid?.screens ?? [])].sort(), `LAID_BY_CODE: ${RO…
+    153|     expect.soft(laid?.what, `LAID_BY_CODE: ${ROW}, what it is`).toBe('…
+    154|     expect.soft([...(parts[ROW]!.awaited_by ?? [])].sort(), `${ROW}: a…
+       |                                                                                   ^
+    155|     // A picture of a run stays the PNG the kit cuts (pipeline/art/ui_…
+    156|     const png = parts[ROW]!.file;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.badge.test.ts > the square tick badge, in the place of the record's long iron badge > is laid by code on the two screens of the hand, awaited by them and so held for a run, and ships as its PNG: in no row of the lossless index, and so in the register as shipped (KIT 203)
+AssertionError: assets-src/ui-kit/lossless/index.json: expected [ 'kit/art.defeat.knight.png', …(121) ] to not include 'kit/badge.iron.png'
+ ❯ tests/world/kit/ui_kit.badge.test.ts:158:69
+    156|     const png = parts[ROW]!.file;
+    157|     const index = JSON.parse(readFileSync(join(ROOT, SRC, LOSSLESS), '…
+    158|     expect.soft(Object.keys(index.files), `${SRC}/${LOSSLESS}`).not.to…
+       |                                                                     ^
+    159|     // PICK (the kit builder's, a WORKING pick, KIT 203; as tests/worl…
+    160|     // last clause reads the register AS SHIPPED, on disk, so it is re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/world/kit/ui_kit.badge.test.ts > the square tick badge, in the place of the record's long iron badge > is laid by code on the two screens of the hand, awaited by them and so held for a run, and ships as its PNG: in no row of the lossless index, and so in the register as shipped (KIT 203)
+AssertionError: public/assets/ui/kit/register.json: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "kit/badge.iron.png",
+-     "run",
++     "kit/badge.iron.webp",
++     "menus",
+    ],
+    [
+-     "kit/badge.iron.png",
+-     "run",
++     "kit/badge.iron.webp",
++     "menus",
+    ],
+  ]
+
+ ❯ tests/world/kit/ui_kit.badge.test.ts:164:110
+    162|     // a run. UNDO: take the two lines below out; the clauses above ho…
+    163|     const shipped = (JSON.parse(readFileSync(join(ROOT, OUT, REGISTER)…
+    164|     expect.soft([ROW, PART].map((name) => [shipped[name]?.file, shippe…
+       |                                                                                                              ^
+    165|   });
+    166|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  16:38:12
+   Duration  7.46s (import 81%, tests 15%, transform 3%, setup 1%)
+

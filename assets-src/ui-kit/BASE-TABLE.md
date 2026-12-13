@@ -2,12 +2,12 @@
 
 Made by `node pipeline/art/ui_kit.base_table.mjs` from the kit as built and the carried layouts; never edited by hand. MEASURED on the files; the times a screen stands in a ride are PICKS of the script (its `WHEN`, with their places). A picture costs its width times its height times 4 bytes while it is loaded; MB is 1,000,000 bytes, as in the picture ledger.
 
-THE BASE OF THE KIT: 135 files, 57,849,604 B (57.8 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
+THE BASE OF THE KIT: 136 files, 57,872,356 B (57.9 MB): every picture of the pack whose hold is `run`, and the pictures with no hold.
 
 | When it is first needed in a ride | Files | Bytes loaded | MB |
 |---|---:|---:|---:|
 | LIVE: the ride goes on under it | 56 | 12,633,940 | 12.6 |
-| OPENS OUT OF PLAY: in one step, the ride standing still under it | 72 | 42,496,176 | 42.5 |
+| OPENS OUT OF PLAY: in one step, the ride standing still under it | 73 | 42,518,928 | 42.5 |
 | FROM AN OPEN PAUSE only | 1 | 1,241,280 | 1.2 |
 | THE RIDE'S END only | 0 | 0 | 0.0 |
 | OUTSIDE A RIDE ALONE: no moment of a ride names it | 6 | 1,478,208 | 1.5 |
@@ -18,7 +18,7 @@ OF WHAT OPENS OUT OF PLAY, named by the chest's three alone (evolve_fuse_choice,
 
 KIT 107 (the lead's ruling of Dec 7, 2026, 1:33 PM MT: "A: YES, by the hold menus, your pick: rows and files stay"). 14 files, 7,646,508 B loaded, 1,153,126 B as fetched: held for the menus, so let go at a land's load, though a carried layout of a ride names the row or a ride's screen waits for it. Why none is drawn, each by its own proof: `pipeline/art/ui_kit.mjs` (`NOT_DRAWN_YET`, each row with its proof; `src/ui/tail-plates.json`, the composer's table of tall kinds; `LAID_AS`, a part a screen's binder lays under another row's name, with `tests/world/kit/ui_kit.lock.test.ts`) and `tests/world/kit/ui_kit.let_go.test.ts`.
 
-MEASURED here by the game's own composer on every carried layout in every window of its family (the windows below): of the 150 pictures of the pack that are not of a run, none is drawn on a carried layout that stands in a ride which has let it go, but where the table below says the screen's binder lays it under another row's name; this script and its --check stop where one is. NOT SEEN by this measure: a picture a painter lays by code at a ride's own moment from the game's state, which no carried layout holds (so banner.danger.tall, which the composer lays for a boss's name of two lines and no carried sample asks for, is of a run by its row, not by this table).
+MEASURED here by the game's own composer on every carried layout in every window of its family (the windows below): of the 149 pictures of the pack that are not of a run, none is drawn on a carried layout that stands in a ride which has let it go, but where the table below says the screen's binder lays it under another row's name; this script and its --check stop where one is. NOT SEEN by this measure: a picture a painter lays by code at a ride's own moment from the game's state, which no carried layout holds (so banner.danger.tall, which the composer lays for a boss's name of two lines and no carried sample asks for, is of a run by its row, not by this table).
 
 | File | px | Bytes loaded | Bytes as fetched | Rows | Named by the carried layouts of | Waited for by | Why it is not drawn | Carried layouts the composer draws it on |
 |---|---|---:|---:|---|---|---|---|---:|
@@ -59,9 +59,9 @@ MEASURED by the game's own composer and its own rule of laying a picture (`pipel
 
 The widest draw of a file is its own width times the largest scale it is drawn at (px of the screen for one px of the file). A whole picture: its drawn size over its own. A frame or a plate, whose middle is stretched by design: the scale of its corners and caps. A floor, laid at its own scale and cropped: that scale, and how much of the file is ever shown. `stand-in`: the page draws a stand-in still, and the picture is laid in the stand-in's box. `role`: the page draws no picture for the role yet, and the picture is laid by the record's rule. The px a file has over its widest draw is its width less that: under 0, the file is drawn larger than it is cut.
 
-CUT WIDER THAN ANY USE: 22 files, 10,212,084 B loaded (10.2 MB). REASONED from the measure, nothing cut: each at its widest draw would load 8,525,808 B, 1,686,276 B less (1.7 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 51 files.
+CUT WIDER THAN ANY USE: 22 files, 10,212,084 B loaded (10.2 MB). REASONED from the measure, nothing cut: each at its widest draw would load 8,525,808 B, 1,686,276 B less (1.7 MB). Beside them, cut wider than any use in the four judged windows and drawn at their own size or larger in a window of the stores or of the film: 52 files.
 
-DRAWN LARGER THAN CUT in some window: 52 files; in a judged window: 24. AT ITS OWN SIZE: 39. NOT DRAWN by the page: 22.
+DRAWN LARGER THAN CUT in some window: 52 files; in a judged window: 24. AT ITS OWN SIZE: 40. NOT DRAWN by the page: 22.
 
 The largest free trims, by the bytes a cut to the widest draw would give back:
 
@@ -271,6 +271,7 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/icon.reroll.png` | 90 x 84 | 30,240 | 116 (1.280; 2752 x 2064; chest/chest_summary_one_ipad) | 90 | -26 |  | banish_confirm, chest, level_up, teach_captions |  |  |  |
 | `kit/icon.close.png` | 86 x 86 | 29,584 | 86 (1.000; 2752 x 2064; banish_confirm/banish_carried_ipad) | 78 | 0 |  | banish_confirm, level_up |  |  |  |
 | `kit/icon.banish.png` | 78 x 78 | 24,336 | 86 (1.103; 2752 x 2064; level_up/hand_fallback_only_ipad) | 78 | -8 |  | banish_confirm, level_up, teach_captions |  |  |  |
+| `kit/badge.iron.png` | 79 x 72 | 22,752 | 79 (1.000; 3840 x 2160; stable/earned_mount_computer) | 66 | 0 |  | banish_confirm (awaited), level_up (awaited) |  |  |  |
 | `kit/icon.hits_taken.png` | 68 x 74 | 20,128 | 93 (1.365; 3840 x 2160; controller_lost/ctrl_lost_over_overlay_computer_t150) | 68 | -25 |  | controller_lost, pause | end_run_confirm, leave_prompt, restart_confirm |  |  |
 | `kit/icon.hold.png` | 64 x 78 | 19,968 | 71 (1.103; 2752 x 2064; banish_confirm/banish_carried_ipad) | 64 | -7 |  | banish_confirm, level_up, teach_captions |  |  |  |
 | `kit/icon.skip.png` | 75 x 62 | 18,600 | 105 (1.387; 2752 x 2064; chest/chest_burst_ipad) | 95 | -30 |  | banish_confirm, chest, evolution, fusion, level_up, teach_captions |  |  |  |
