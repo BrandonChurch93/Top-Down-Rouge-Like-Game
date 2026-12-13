@@ -301,6 +301,10 @@ export function pathsNamedIn(text) {
  * path whole: the name stands for the root, as the code writes it. A template with a second `${}` names no one
  * file and is not read. What it gives is what a text names: whether the commit holds such a file is asked of
  * the commit.
+ * PICK (row O3510 of work/OWED.md names the fault and no cure, and kit/08-BUILD-ORDER.md has no line on it): the
+ * naming reads templates too, and a run on a narrowed clone says NOT RUN FOR THE TREE for a test left out for
+ * want of such a file. To undo: take out this function and its one use in namedNotWritten, and
+ * notRunForTheTree and forTheTreeWords with their two calls (tools/gate.mjs, tools/gate-record.mjs).
  * @param {string} text @returns {string[]}
  */
 export function pathsInTemplates(text) {

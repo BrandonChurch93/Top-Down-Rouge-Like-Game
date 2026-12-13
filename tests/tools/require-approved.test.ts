@@ -71,7 +71,7 @@ describe('the config under the word, on this clone and on one that did not lay t
   it('still sees the word where a call hands a word of another row beside its own (the shape row O3300 calls with)', () => {
     // The fault this clause holds is SILENT (floor reader 5's ask of Dec 12, 2026, 11:56 PM MT): were the object a
     // caller hands read as the environment, the word would never be seen and nothing would be red.
-    const handed = { memory: 'test-run', envOf: narrowed };
+    const handed = { memory: 'test-run' as const, envOf: narrowed };
     const had = process.env[REQUIRE_APPROVED];
     process.env[REQUIRE_APPROVED] = '1';
     try {

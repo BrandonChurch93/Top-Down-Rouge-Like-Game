@@ -158,3 +158,10 @@ describe('the tool on a ride of the runner itself, in a folder of its own (row O
     }
   });
 });
+
+describe('the tool is asked by its name (the lead\'s tl39 (2)(a) of Dec 13, 2026; the line of package.json is lent by the scaffold builder\'s yes by path)', () => {
+  it('package.json names the tool once in its scripts: `skipped` runs node tools/skipped.mjs', () => {
+    const scripts = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).scripts as Record<string, string>;
+    expect(Object.entries(scripts).filter(([, runs]) => runs.includes('tools/skipped.mjs'))).toEqual([['skipped', 'node tools/skipped.mjs']]);
+  });
+});
