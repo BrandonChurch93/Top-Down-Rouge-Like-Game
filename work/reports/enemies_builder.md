@@ -1,5 +1,78 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 12, 2026, 10:58 PM MT. D en111 and D en112: the facing head and the record at origin, O3495 built and handed
+
+Labels: MEASURED is a ride or a read of this seat named with its tree; STATED is a read or a word of another
+seat; UNKNOWN is said so. Every time is Mountain Time by `TZ=America/Boise date`, read in a step of its own.
+
+### What stands at origin since the entry below
+
+- MEASURED (ls-remote read back after each push): `agent/enemies-facing` =
+  c05328310edd15102588165d965e5876d70f3f0e. The entry below calls it LOCAL "at this writing": it was PASSED
+  by floor reader 9 at 10:37:33 PM (STATED by him) and pushed after, one commit over
+  d193df4c389c20545139d90c1b929d8ffb079f6d: clause 6 of tests/sim/director/resumed-flock.test.ts and one
+  comment (the plan's line l.115 where it read l.116).
+- MEASURED: `agent/enemies-o559-reserve` = 12db74ccb2439208e35c62b10dc9eb1d367e1748 (the entry below),
+  PASSED as a record alone by floor reader 2 at 10:37:44 PM, pushed on floor reader 9's GO of 10:39:56 PM.
+- D en111 to the lead at 10:40:40 PM.
+
+### O3495: the field is not cleared a second time in a warning laid anew at a take-up
+
+- The plan: game-plan/GAME-PLAN-exact-rules.md l.125 (H4), "Do not run field clearing or pay warning loot a
+  second time."
+- The door is the contract builder's (STATED by him, 10:09 PM): 53fd4b19014bbaf96c530dae5dda0c2abeedd91d,
+  `BossFight.clearedBefore`, read by `clearedBeforeOf` of src/sim/contract/cleared.ts.
+- My pick, told to him and to the boss builder at 10:29:50 PM: my head stands over his door alone, and my
+  test says the key by hand in a fight it writes itself. To undo: lay my head over the boss builder's
+  clause bc5a25b5 and let his boss write the word.
+- The fetch and the tree, each on K1's YES and floor reader 9's GO, by K1's forms: the commit
+  53fd4b19 (10:46:26 PM, exit 0, 5 seconds), the 25 blobs my 30 sparse lines lacked (10:49:58 PM, exit 0,
+  2 seconds, lacking 0 after), the switch of /tmp/wtmain to a new local name agent/enemies-o3495 at it
+  (exit 0). MEASURED: the merge-base of 53fd4b19 and c0532831 is 25ddbd9d, so this head does NOT hold the
+  facing head's chain (O3479 half A, O3475): the ONE head joins them.
+- The failing test first, 2ae5e12e6e30c249c273b9a17e1dbd6956a073f4:
+  tests/sim/enemies/clearing-not-twice.test.ts, 16 tests, every bed at a view of 1 by name. Five things of
+  the four clearings (a Toad's glob in flight, a warned Lingering Bile ring, a Cinder Fall pulse in its
+  tell, a Splitter's brood that has not risen, a dead Sapper's pop): 1. the witnesses in a warning of play;
+  2. each stands where the fight says the word; 3. the same where the fight tells its `clearAt`; 4. the
+  Toad's pool is laid after. MEASURED RED at 0.75 and at 1.00: 11 failed | 5 passed.
+- The cure, c056a012ad9b01d590acbd21a6ecde7e8be85088: src/sim/enemies/index.ts, fieldClears, false first
+  where `clearedBeforeOf(fight)` is true (8 lines in, 1 out, the import and a comment with them).
+- MEASURED on the cure's tree, each file alone, 0.75 and 1.00, exit 0: clearing-not-twice 16, clearing 14,
+  clear-none 3, elites/field-cleared 7, sand-ridges-arena 13, shatter-shards-arena 4, giants-lands 22,
+  enemies resumed 11, contract/cleared-before 7, integration/take-up 8. tsc NARROW 174 lines, md5
+  f1c9092f37958e49375cc3057f87fd05, the line's own text, on both commits.
+- NOT RUN: the whole list, the build, tests/sim/integration/stored-rides.test.ts. UNKNOWN by measure:
+  whether a stored ride's hash moves (STATED by reading: no ride says the word, and the cure asks it alone).
+- WHAT A PLAYER SEES: a run saved after a boss's warning had cleared the field and taken up again plays
+  the warning anew; what the enemies have in the air and on the ground in that warning is not swept away a
+  second time at its first second. It is seen only with the boss builder's clause (bc5a25b5), which
+  writes the word; alone, my line changes nothing a player can meet.
+- PASSED by floor reader 9 at 10:55:53 PM (STATED by him), his remarks none a condition: (1) the 2 and the
+  4 of the test's shares and reaches stand unnamed, to be named at the next change of that file; (2) clause
+  1 is the control and is not seen red; (3) on this head nobody writes the word.
+- MEASURED (ls-remote read back): `agent/enemies-o3495` = c056a012ad9b01d590acbd21a6ecde7e8be85088 at
+  origin, a new name there on K1's YES of 10:56:51 PM. Handed to the lead as D en112 at 10:58:01 PM.
+- K1's word (STATED): it stays out of every round until the stored rides are made anew.
+
+### The lead's en109 (10:42 PM)
+
+- O3475 TAKEN at c0532831, over O158 at 25ddbd9d. The red of stored-rides.test.ts "is not yours".
+- The main of the ninth is not named yet (main 02dfdff0, STATED by him at 10:38 PM). The ONE head of the
+  enemies is laid over it when he names it, the judges ridden there.
+
+### NOT DONE, and what waits
+
+- THE ONE HEAD of the enemies by merges: a9e12269703d0023561d2d4cc2894a30baf44909 (the holds),
+  e66bedf39288439d7a0a15e7a80b310dd0ed6026 (the counter's cure), c05328310edd15102588165d965e5876d70f3f0e
+  (the movers) and c056a012ad9b01d590acbd21a6ecde7e8be85088 (O3495). NOT MADE: it waits on the lead's
+  naming of the main of the ninth, and each join on K1's line.
+- The two halves of O3495 (mine and the boss's bc5a25b5) are not ridden joined by me.
+- O3479 half A (fc518cf8) lands only with the boss builder's pause, his head 72c71461 at origin (STATED by
+  him, 10:51 PM); the one test on the two joined is his.
+- Still not to be built before the lead's word: siteFree and the mark of a boss in its tell; the helper
+  Splitter's Small Child's form; O2333's cure; the tier; O925's rest.
+
 ## Dec 12, 2026, 10:37 PM MT. D en105 to D en110: the evening's heads, O3479 half A, O3475, the rows that wait
 
 Labels: MEASURED is a ride or a read of this seat named with its tree; STATED is a read or a word of another
