@@ -204,6 +204,8 @@ describe('the Moth\'s dust cloud is an item of the picture, a ring of the look d
     // The knight rides into the cloud and stays: the Moth loses him at its next Swoop.
     let lostTicks = 0;
     let past = 0;
+    // The tick the search began at, as this ride saw it: the first tick the rules say the Moth lost.
+    let lostAt = -1;
     const limit = f.ctx.ticks(f.data.number('level_length_s'));
     let steps = 0;
     while (dustOwn(f.fight).clouds.some((c) => c.id === cloud.id)) {
@@ -218,11 +220,14 @@ describe('the Moth\'s dust cloud is an item of the picture, a ring of the look d
       expect(it.t, `tick ${now}: the share of its life gone, 1 at the most`).toBeCloseTo(Math.min(1, (now - born) / life), 9);
       if (lost !== null) {
         lostTicks += 1;
+        if (lostAt < 0) lostAt = now;
         expect(lost.cloud, `tick ${now}: the Moth is lost at this cloud`).toBe(cloud.id);
         expect(it.until, `tick ${now}: lost at it, no end is said`).toBeUndefined();
+        expect(it.value, `tick ${now}: lost at it, the tick the search began at`).toBe(lostAt);
         if (now >= cloud.until) past += 1;
       } else {
         expect(it.until, `tick ${now}: its end is said`).toBe(cloud.until);
+        expect(it.value, `tick ${now}: not lost at it, no tick of a search`).toBe(0);
       }
       rideTo(f, { x: cloud.x, y: cloud.y });
       step(f, model);
@@ -255,7 +260,7 @@ describe('the Moth\'s dust cloud is an item of the picture, a ring of the look d
       rideTo(f, outOf(f, cloud));
       step(f, model);
     }
-    console.log(`dust-cloud: fanned: born ${born}, its time ${cloud.until}, the fan ${fan}, ${lostTicks} ticks lost, ${past} past its time, ${fanned} ticks fanned`);
+    console.log(`dust-cloud: fanned: born ${born}, its time ${cloud.until}, the fan ${fan}, the search from ${lostAt}, ${lostTicks} ticks lost, ${past} past its time, ${fanned} ticks fanned`);
     expect(cloudsIn(copy(model.list(f.state, 0))).filter((o) => o.id === id).length, 'the fan\'s length over, no item').toBe(0);
   });
 
