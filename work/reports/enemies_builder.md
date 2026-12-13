@@ -1,5 +1,177 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 12, 2026, 6:04 PM MT (clock read 6:03:37). D en94: O559, THE REST, THE RESERVATION OF A FAE GLAMOUR STEP (ENEMIES-behaviours.md l.595), a failing test first; and what came between 11:15 AM and now
+
+Every tree here is over e6621f0fdf6f2c4562263d43346b18fddb1ead77, named by its full sha; nothing of
+02dfdff035c829feb1a1b9021385ca3a125d15e6 (main at origin by K1's read of 10:22 AM) is fetched, laid, merged or ridden
+on this seat. MANIFEST NOT MOVED. A MOVER ON LA7 (B below): no stored ride is made anew by me. ONE EXPECTED FAIL IS
+REMOVED with its row of tests/tools/skips.list.ts; no new skip, todo or expected fail. No contract path.
+
+### A. THE PIECE: 8ac89227c4e9811e295721527117888988fedc39 on agent/enemies-o559-reserve, TWO commits over 6f3a5d9d405f8df323bc831d84bbe7306bbf6c68, and this record over it (the lead's en93 (2): "build the reservation (ENEMIES-behaviours.md l.595), one head over 6f3a5d9d")
+
+1. 9a83053888755a4ef2e842f556bc3b0261534fd1, THE RED TESTS ALONE: tests/sim/enemies/glamour-step-reserve.test.ts
+   (new, 193 lines, 5 tests, a limit of 240,000 ms by name, its bed at a view of 1 BY NAME; every loop bounded).
+   Two Gloam Hounds outside a lesson's beat, the cap of the behaviour 2 and the places of the land 3 (so the cap
+   and the places have room for the second, which the lesson's scene of floor reader 9's file has not: cap 1).
+   Clauses: the bed's premise; the control (the first held at its whole copy, the second takes a place); through
+   a step that a Freeze holds past StartGap no other body of the behaviour takes a place; the true tell begins
+   as the step lands and the other takes its place StartGap after it and no sooner; a step that a Root cuts
+   short, of a carrier that cannot act, ends the reservation on that tick with no StartGap after it.
+   RED on this commit, 3 of 5, the same at 0.75 and at 1.00: "expected [ 107 ] to deeply equal []" (the second
+   began 25 ticks into the held step), "expected [ 107, 350 ] to have a length of 1 but got 2", "expected
+   [ 107, 350 ] to deeply equal [ 127 ]".
+2. 8ac89227c4e9811e295721527117888988fedc39, THE CURE: src/sim/enemies/index.ts alone of the game (75 in, 1 out):
+   - stepHolds (l.715), asked in takePlace beside StartGap (l.639): while another live body of the asking body's
+     behaviour is in a land rule's step (Ai.ruleStep of this tick or of the one before; standStill keeps the note
+     through a Freeze, l.1462), no place is taken, for a tell or for a step of its own. No claim is noted, as for
+     StartGap, so the body keeps approaching (l.595: "If a slot or `StartGap` is the only thing missing, keep
+     approaching").
+   - stepOver (l.730), in `think` (l.1899) and in `thinkHand` (l.1986): the note goes on the tick the step is
+     over, landed or cut short, and with it the reservation ("until this attempt cancels").
+   - startAnew (l.744): a card the body begins on the tick its step is over is the start StartGap counts from
+     ("the true tell starts and its normal `StartGap` runs"). Before the cure StartGap counted from the tick the
+     place was taken, BEFORE the step, so a step longer than StartGap (a Freeze on it) let a second tell begin
+     inside the step and gave no gap at all after the true tell.
+   ./hand.ts is NOT touched. THIS IS NOT THE DESIGN MY RECORD NAMED EARLIER (a stepping body counted as one
+   attack under the cap): the plan's letter says "prevents a new same-kind tell", not "counts"; see the picks.
+   In the same commit, by their owners' yes (C below): the expected fail of tests/sim/enemies/
+   glamour-reservation.test.ts l.158 is a plain test (13 in, 7 out; no expect changed), and its one row of
+   tests/tools/skips.list.ts is out (0 in, 1 out).
+3. Over it, one commit: this record, nothing else.
+
+PICKS (inside my piece; none a number of the game; both marked PICK at stepHolds, for the lead's work/PICKS.md at
+the landing, nothing of that file in my commits):
+(a) l.595 says "a new same-kind tell" and names no kind: the kind is the behaviour (Enemy.role), an elite and a
+    regular of it together, as for the StartGap the same sentence names (l.38). To undo: ask the card's name
+    (capCard) in place of the role.
+(b) l.595 says "prevents" and no count: no other body of the behaviour begins, whatever room the behaviour's cap
+    has left; the step is not one more attack counted under the cap. To undo: count a stepping body in `active`
+    and in ./hand.ts inProgress, and take the asking out.
+NOT ASKED where StartGap is not asked: an elite that still holds its place of the land (./elites/play.ts,
+takePlace), a giant (./glamour.ts, GLAMOUR_GIANTS).
+
+WHAT A PLAYER SEES: in the Fae land (LA7), while one carrier of the Glamour (in the four rides below: the Gloam
+Hound and the Will-o'-Wisp) steps out of its copy toward the knight, no other of its kind begins a warning; the
+next of its kind begins one StartGap (0.25 s by l.38; 15 ticks by the test's read of the data) after the
+stepper's own warning begins, where before it could begin during the step. It shows
+mostly when a Freeze holds the step: unheld, a step (14 ticks in the lesson's scene) is shorter than StartGap.
+In four whole levels of LA7 (the figure of floor reader 9's file, after the cure, the same line at both views):
+41 steps, held by a Freeze or a stun 0, another body of the kind began its tell inside 0.
+
+### B. MEASURED, each alone, niced, --fsModuleCache=false, on /tmp/wtm (sparse 9 lines md5 a154cf13c89da6948927bbc165e21071), each list named to K1 before its first ride, Dec 12 PM
+
+On 9a830538 (the red): `npx tsc --noEmit` exit 0 (4:36:42 to 4:36:58 PM), NARROW: the tree is cut by its sparse
+lines. glamour-step-reserve.test.ts 3 failed, 2 passed at 0.75 (4:31:12 to 4:31:16) and at 1.00 (4:31:16 to
+4:31:20), on the bytes then committed.
+On 8ac89227 (the cure), the first six on the working tree whose write-tree is the commit's tree 0c999125:
+- `npx tsc --noEmit` exit 0 (4:39:18 to 4:39:35 PM), NARROW.
+- `node tools/skips.mjs --check` exit 0 (4:39:35 to 4:39:38 PM): PASS, 167 places, 167 rows.
+- R2, 0.75 | 1.00: glamour-step-reserve 5 | 5 passed; glamour-reservation 8 | 8 passed (176 s and 177 s: four
+  whole levels of LA7 a view); tests/tools/skips.test.ts 14 | 14 passed (4:39:43 to 4:46:29 PM).
+- R3, the Glamour's own files, 0.75 (4:51:46 to 4:52:32) | 1.00 (4:52:32 to 4:53:14), the same at each view:
+  glamour 62, glamour.cuts 44, glamour.giant 34, glamour.giant.loop 3, glamour.hold 18, glamour.hounds 16,
+  glamour.weapon 42, elites/glamour-pair 4 and 1 skipped (that file's own skip), elites/glamour-step 12; 0 failed.
+- R4, my two folders whole, 327 test files (275 and 52), on 8ac89227: THE TWO KNOWN REDS AND NO OTHER.
+  0.75: tests/sim/enemies (4:56:02 to 5:10:00 PM) exit 1, 274 of 275 files; 7,080 passed, 1 failed, 1 skipped,
+  1 todo: tests/sim/enemies/rally-under-strip-count.test.ts l.187, "the last checkpoint of the ride played
+  against the file's: expected false to be true" (judged/la1-5-none-seed-20261203-phone-sideways.json).
+  tests/sim/director (5:10:00 to 5:20:08 PM) exit 1, 51 of 52 files; 624 passed, 1 failed:
+  tests/sim/director/walls-ride.test.ts l.310, "expected { index: 14, recorded: { …(4) }, …(1) } to be null"
+  (replays/la1-1-death.json). Both of the stored kind, f80c9c4a's, as this record has them (the section of en85).
+  1.00: tests/sim/enemies (5:20:08 to 5:34:35 PM) exit 0, 275 of 275; 7,077 passed, 3 skipped, 1 todo.
+  tests/sim/director (5:34:35 to 5:42:29 PM) exit 0, 52 of 52; 620 passed, 5 skipped (the two stored files
+  are not judged at 1.00, 7 tests). No expected fail in the four logs.
+- R5, tests/lands/la7 whole (24 files; not my files, read only), on 8ac89227:
+  0.75 (5:43:03 to 5:45:15 PM) exit 1: 1,052 passed, 1 failed, the known one: huntsman-snap.test.ts l.412,
+  "a Snap is told on the tick the Orbit ends", "expected 262 to be 240".
+  1.00 (5:45:15 to 5:50:44 PM) exit 1: 1,044 passed, 9 failed in 2 files: countess-echo.test.ts 5 (l.363,
+  l.442 twice, l.408, l.419) and huntsman-snap.test.ts 4 (l.539, l.560, l.568, l.566).
+  R5b, TO SETTLE THE NINE BY MEASURE (K1's yes of 5:53 PM): the same path at 1.00 with src/sim/enemies/index.ts
+  laid as 6f3a5d9d has it (blob b1521f11, by git restore; back at 0e71273a after, status clean), 5:53:41 to
+  5:58:55 PM, exit 1: 1,044 passed, 9 failed; the FAIL lines, the assertion lines, the places and the totals
+  of the two logs are 27 lines each and equal (md5 dd0e1b27...). THE NINE ARE NOT THE CURE'S. By this record's
+  measure of Dec 11 (the section of en79, B) eight of them are red over main e6621f0f's own src and l.560 is of
+  my line.
+- R6, `npm run build` once on 8ac89227, at 0.75 (5:59:45 to 6:00:40 PM): exit 0, built in 25.63 s; dist 1,037
+  files, 155.55 MiB (as on this seat's builds before); it stood on the 9 sparse lines.
+- R7, on 8ac89227, 0.75 (they read src as text and no view; 6:03:19 to 6:03:32 PM), exit 0 each:
+  tests/no-clock.test.ts 3 of 3, tests/engine-math.test.ts 15 of 15.
+NOT RUN on this head: the whole `npm test`; tests/sim/integration; the 23 stored rides (`npm run replay`: they
+replay on main's src alone until the ONE recording); tests/sim/boss, tests/sim/lords, the other Lands' folders;
+tests/ui/carry.test.ts and tests/ui/carried-blanks.test.ts (pr145).
+A MOVER: a ride of LA7 in which a body steps out of a copy may hash anew (the note `ai.ruleStep` is now deleted
+at a step's end and is part of the state; `ai.began` and the book's start move to the true tell; a second body's
+tell may begin later). WHETHER a stored ride moves is NOT MEASURED here. It must land with
+6f3a5d9d under it, in the movers' round, before the ONE recording by the capture builder.
+
+### C. THE YESES AND THE LINES (Dec 12, MT)
+
+- The lead's en93, 4:09 PM: (1) O969 a first-ten-minutes fault, the movers' round NEXT after the ninth (6f3a5d9d
+  with d07176aa and 637c51a8 beside it, 42a8b133 as named, only with their cures in the same round); (2) O559's
+  rest: YES, one head over 6f3a5d9d; (3) O2014's rest and O1041 stand as built, ONE FIGURE OWED, no hurry (on the
+  stored rides, how many events were born under the low end of their size, by kind); (4) the tier (66091cc9) and
+  the rest of O925 are not in the ninth.
+- Floor reader 9 (the author of glamour-reservation.test.ts), 4:19:58 PM: YES to the mark at l.158 from it.fails
+  to it, the title without "O559 OWED: ", the header's lines set to what stands, no expect changed.
+- The tools' builder, 4:20 PM: YES to take the one row of tests/tools/skips.list.ts out in the cure's head,
+  nothing else of the file, and to ride tests/tools/skips.test.ts and `node tools/skips.mjs --check` on it.
+- K1: 4:22:45 PM yes to the local name, the red first as its own commit; 4:26, 4:31, 4:36 PM yes to tsc, R1,
+  R1b, R1c and to commit 1; 4:39 PM the patch (md5 436aca43...) by git apply and the script of the mark read
+  whole; 4:50 PM yes to commit 2 after the message was read whole; 4:51 PM R3; 4:55 PM R4, R5, R6; 5:53 PM R5b;
+  6:03 PM R7.
+- NOT PUSHED as this is written: the new name agent/enemies-o559-reserve at origin and the push wait on K1's
+  line; the hand-in is the full sha by mail (D en94).
+
+### D. SLIPS OF MINE, said as they were found
+
+1. The fifth test's first scene did not make "a carrier that cannot act" (the carrier could begin a card on the
+   tick the Root cut its step): the test's fault, mended with Enemy.holdAttackUntil before commit 1 and ridden
+   red again (R1b) before the cure was probed (R1c, uncommitted, index.ts laid back after).
+2. Two figures typed from memory in a mail to K1 ("7 whole levels", "44 lines"), corrected to him at 4:37:38 PM
+   (4 whole levels a view; the script is 43 lines).
+3. The message of commit 2 named to K1 and not attached (4:47 PM); attached at 4:48 PM.
+4. R5's known reds named to K1 short: one red at 1.00 (huntsman-snap l.560) where this record has nine in
+   two files; the ride stopped by his term, the nine were read to the record and then settled by R5b.
+
+### E. WHAT CAME BETWEEN 11:15 AM AND 4:09 PM (nothing built; answers from the record and by read)
+
+- 11:11 to 11:15 AM: 6f3a5d9d405f8df323bc831d84bbe7306bbf6c68 (the record of en89 over 77798f78) made on K1's
+  yes and pushed on his GO to agent/enemies-cites; handed in to the lead (D en89) and the keeper.
+- The lead's en88, 11:38 AM: 6f3a5d9d on his list with c66fa501; my figures taken as STATED; f80c9c4a,
+  c66fa501 and 6f3a5d9d come into a round only with their cures (the contract builder's 2dbc0ff6, run-clear
+  seeded anew); final_wave_quiet_s: no setting added, the 3 s typed nowhere in code.
+- D en90, 11:40 AM, from the record, nothing ridden: the reds known on my line said whole; my picks (O559 built
+  over 6f3a5d9d; O2014 stands as built; O1041 none; the tier and O925 not in the ninth).
+- The boss builder, 11:54 AM and 12:09 PM: three Land files red on his join with my line (twin-second-lane,
+  giants-added-move l.97, huntsman-snap l.412), answered from the record; green on his own 815ef2e9 by his
+  measure: of my line. His one head c8c80272d7c123ca4dd2b37eeec5e1d40674dcf8.
+- Floor reader 10 (the keeper's pick 1340, a second seat on my heads), 11:59 AM, 12:27 PM, 2:26 PM:
+  rally-under-strip-count l.187 and ram-ride 13 on c66fa501, both known and answered with their causes; by his
+  measure l.187 is 1 failed of 2 on c66fa501 and f80c9c4a and 2 of 2 over e6621f0f.
+- The keeper's pick 1438, 2:31 PM: O969 is built under f80c9c4a (red 7a08a3b0, cure 8d451c07). O970's recount
+  is tests/sim/enemies/rally-under-strip-count.test.ts with RALLY_STRIP_RIDES=all and waits on the ONE
+  recording. A SLIP, small: I offered that row before I had read it; taken back a minute after.
+- The keeper's pick 1451, 3:00 PM: floor reader 1 on the built page of 02dfdff0: the elite Boar Raider of LA1
+  stands on the knight's place. READ by GitHub's raw path, no fetch: 02dfdff0's src/sim/enemies/index.ts is
+  e6621f0f's blob (no `touching`); the cure is O969, under f80c9c4a. Mailed the lead (D en92, a first-ten
+  line) and the keeper at 3:01 PM on one clock read for the two: a small slip of form.
+- The contract builder, 5:46 PM: on the lead's ct122 he joins his 2dbc0ff6f64c936a3d3f57390db083da69badd15
+  with 02dfdff0 and asks my yes to turn the O2253 mark of tests/sim/integration/flanker-sides-ride.test.ts
+  (l.163) in the join's commit; by his measure the cure holds there (2 "Expect test to fail"). ANSWERED YES,
+  5:48 PM, with the note that the same turn stands at 92312eb6f8992ebed5fcc2d7c93b5d5c5fdd9b97 on my line
+  (his yes of Dec 11) and my pick to keep those lines where the sides meet; the cure's sha
+  7f986ea29c6de92debe49a276f9aafdb4a29f7c4 (under 92312eb6 and under f80c9c4a by is-ancestor) sent at 5:51 PM.
+
+### F. NOT DONE, OWED
+
+- THE FIGURE of en93 (3): events born under the low end of their size on the stored rides, by kind. A measure
+  test on the model of tests/sim/enemies/rally-under-strip-count.test.ts is DRAFTED outside the clone, NOT RUN
+  (not even tsc): the stored rides replay on main e6621f0f's src alone, so it is a head of its own over main,
+  tests alone, and its list and its tree go to K1 first. On main's src a part is told at runEvents
+  (`Math.min(range.from + ..., room)`), at a flock's forming and again at a landing; the draft counts each.
+- Not to be built before the lead's word, as before: siteFree and the mark of a boss in its tell; the Small
+  Child's form; O2333's cure; the tier (en35, en36); O925's rest. O827 is not mine to build.
+
 ## Dec 12, 2026, 11:09 AM MT (clock read 11:08:53). D en89: THE CITES OF THE MINUTE'S PLAN (left NOT DONE in O827's hand-in): a failing test first, seven comment lines mended; and what came between 7:16 and 11:00 AM (O706 taken, the boss builder's join ridden, O827's head, the eighth is main, the keeper's LOT ACL)
 
 Every tree here is over e6621f0fdf6f2c4562263d43346b18fddb1ead77, named by its full sha; nothing of
