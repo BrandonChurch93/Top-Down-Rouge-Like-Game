@@ -5,6 +5,21 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O3480 (ii): THE SHOTS LIE OVER THE TRACES, SPARKS, BURSTS AND THE RINGS THAT ARE NO GOLD CUE (the lead's scene228 (2)(ii); written Saturday Dec 12, 2026, 10:20 PM MT)
+
+- THE RULING (Dec 12, 2026, 9:57 PM MT), a fault of mine of the same kind: PICK 2 of the entry below is ruled in two halves. (i) The numbers and the two gold cues of an elite stay over the shots. (ii) "The traces, the sparks, the bursts and every ring that is no gold cue ... THE SHOTS GO OVER THEM" (game-plan/BALANCE-feel.md l.205, l.206).
+- THE RED FIRST, then the cure, over 252b519148dc7b574277434c875989c0b88ab63f: ffb1d59ec3ac6d28092b7121a6515394478118e2 (one new case in tests/scenes/level/shot-over-shapes.test.ts, 47 in 2 out; the table of model.test.ts turned, 11 in 4 out), then 67f190fde446e990f691524fa31dca6548116b21 (src/scenes/level/model.ts, 16 in 4 out).
+- THE CURE: the ONE loop that lists the scene's own marks is moved from right before the numbers to l.5460 of model.ts, right before the shots' call (l.5471). The order now: shapes, marks' edges, these effects, shots, gold cues, the keg in the air, the leg of the Runner's knives, the Hart's arrow, numbers. No other line of code.
+- MEASURED (this seat, each file alone, niced): red, shot-over-shapes.test.ts exit 1, 1 failed 2 passed of 3; model.test.ts exit 1, 1 failed 20 passed of 21. With the cure: 3 of 3 and 21 of 21. With the cure laid for a trial before the red was committed, all green: coming 11, going 12, cued-going 3, cutoff-arrow 5, flick-leg 5, edge-order 2, splash-order 1, weapon-shapes 7, keg-shadow 4, kegs-lob-set 4, guide-arrows 4, hazard-mark 8, safety-ring 6, weapon-trace-fallback 3, rune-stones 6.
+- MEASURED over 67f190fde446e990f691524fa31dca6548116b21, twelve files more laid for it (10:15:57 PM to 10:20:10 PM), all green: spark-with-body 14 of 14, burst-under-knight 85 of 85, death-burst-life 2 of 2, revive-floor 4 of 4, take-rings 3 of 3, great-barrel 3 of 3, keg-roll 2 of 2, maelstrom-shatter 4 of 4, spark-body 6 of 6, cued 3 of 3, shuffle-dust 9 of 9, hoof-dust 10 of 10.
+- TYPES NARROW (the two test files with weapon-shapes.test.ts and what they reach, 1321 files): 0 errors on the red and on the cure; red control with one wrong line: 2 errors.
+- NOT RUN: every other test file; the stored rides and pictures; the whole type check; npm run build; the page. No still.
+- A STORED RIDE does not move (the list's order is drawing alone). A STORED PICTURE: UNKNOWN, not measured on this seat; it can move where a shot, a gold cue, a keg in the air, the leg or the arrow crosses a trace, a burst or a ring that is no gold cue.
+- PICK 1: the loop stands right before the shots, after the marks' edges; the effects stay over the shapes and the edges as before. Undo: move the one loop.
+- PICK 2: the ruling orders the effects against the shots, the gold cues and the numbers alone; by the move they lie now also under the keg in the air, the leg of the Runner's knives and the Hart's arrow, which they lay over. Undo: move those three blocks before the shots' call (they would then lie under the shots).
+- PICK 3: with the sparks' switch on one of its two old words (kinds.ts, SPARKS_LIE; nothing of the game sets them) the sparks and the death bursts stay under the shots too; the new case rides all three words.
+- WHAT A PLAYER SEES: a foe's missile is drawn over the line of the knight's blow, over the burst of a death and over a stone's bounce ring; the gold cue of an elite and the damage numbers stay over the missile. Not seen by me: no still.
+
 ## O3480: A SHOT THAT CAN HURT LIES OVER THE KNIGHT'S WEAPONS' SHAPES (the lead's scene227 (i); written Saturday Dec 12, 2026, 9:32 PM MT)
 
 - THE RULING (Dec 12, 2026, 9:12 PM MT), a fault of mine: "a shot that can hurt the knight is listed after every weapon shape and is drawn over them"; my old pick (the shapes "over the bodies, the knight and the shots") goes out. Plan: game-plan/BALANCE-feel.md l.205.
