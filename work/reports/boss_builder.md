@@ -1,5 +1,93 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 186: A MOVER. THE CUE B347: THE BOSS SAYS THE FADING OF THE THREADS WHEN THE GIANT GLOAM HOUND'S COPY ENDS
+
+WRITTEN 8:02 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-b347`, three commits over the head of
+J 185, 53774c45f898765f789d42a80c4e701d902674bf: the test red ed48e570e7f6825c4f54dd83eb13e4ead2e9858a, the
+sender eb03885f6ef269d0bbc49c50709d2e3e3c7fc516, this record on top. Main at origin is
+02dfdff035c829feb1a1b9021385ca3a125d15e6 by the prober's word of 10:22 AM; it is not in my store and this
+head is not joined with it.
+
+THE ORDER. The lead's bb109 (2) and bb111 ("Next rows by the keepers table"); the keeper's word of 7:34 PM:
+"B611, B347, B247 are yours by bb109 (2)." The cue (game-plan/sound/cues.tsv l.659, a must): "Giant Gloam
+Hound (LA7): glamour_thread_fade", "land rule Fae Glamour (a giant has no signature): the copy pops, is used
+or ends, and its threads fade". The data's line: `enemy_la7_giant_gloam_hound|B347`, a bossBeat
+(src/data/sound-triggers.json l.3024). The card: ENEMIES-behaviours.md l.598, "At pop, use, source death or
+exit, drop the outline"; boss-cards/LA7-gloaming-glade.md l.229, the giant's "Sounds needed".
+
+WHAT WAS WRONG. Nobody said it. The copy is the enemies' to lay and to end (src/sim/enemies/glamour.ts, `drop`:
+the hazard's phase 'spent', taken off the list at the tick's clean-up); they say a word for a pop alone (A062).
+A bossBeat of a middle boss has one sender, the boss, and the frame had no line for this one.
+
+THE CURE, two files of mine.
+- `src/sim/boss/index.ts`: the name `COPY_FADES` and `sayCopy`, called in `sayFight` after the marks, so at
+  every look of the sender. It reads the copy as `stepBegan` does (a hazard of owner 'enemies' whose ownerId
+  is the body's, a round one, not spent), keeps the id of the one that stands, and says the moment once at
+  the first look that finds it spent or gone. The boss imports nothing of the enemies.
+- `src/sim/boss/beats.ts`: `BeatsOwn.copy`, a number that is in the bag only while a copy stands, and
+  `keyedMoment`, the question `sayMoment` sends by, so that the frame keeps the id only for a body the data
+  pairs the moment with.
+No number of the game, no rules math, no draw, no clock, no file of another owner.
+
+WHEN IT IS SAID. Every end of a copy is made in the enemies' step, which runs before the boss's, or inside
+the boss's own asking of the rule (landRuleStart, landRuleCarry): so the look of the same tick finds it. At
+the giant's death the enemies spend a body's marks as it leaves the list (src/sim/enemies/index.ts l.757) and
+the frame looks once more after the hit: READ, NOT RIDDEN, no test kills the giant with a copy standing.
+
+MY PICKS (rule 24), each with its undo in the code.
+1. The moment is said at EVERY end of the copy, the pop among them, where the enemies' own A062 sounds too:
+   the giant's row names the pop first of its three ("pops, is used or ends"). TO UNDO: read `own['out']` of
+   the spent copy and leave out 'pop'.
+2. The id is kept for the paired body alone, and is gone from the bag once the copy has ended: no other
+   fight's bag changes. TO UNDO: the first line of `sayCopy`.
+
+A MOVER: the Giant Gloam Hound's fight of LA7 gains a bossBeat on the tick its copy ends and one number in
+its bag while the copy stands. Its stored rides are the lead's to rule; it rides in no round by itself.
+
+THE TESTS, both new and mine, in my folder.
+- `tests/sim/boss/giant-copy-fades.test.ts` (185 lines, 8 tests): on the fixture, a copy laid and ended by
+  the test's own hand as the rule does it. Spent: one word on that tick, never again, and the bag keeps no
+  copy after. Off the list: one word. Spent then taken off: one word, not two. A second copy: a second word.
+  No copy, a mark of another body, a mark that is not round, a giant the data does not pair: silence.
+- `tests/sim/boss/giant-copy-fades-real.test.ts` (111 lines, 1 test): the real loop, every real module, the
+  data's first fight of the rule's giant, the bed's AwayRider 'far', the copy read by the enemies' own
+  `copyOf`: every tick a copy that stood stands no more, and no other, says the moment once.
+
+MEASURED, each file alone with --fsModuleCache=false, niced, on the laid tree, 7:52 to 8:01 PM MT:
+- RED FIRST, on the tree of 53774c45 with the test laid: giant-copy-fades.test.ts 4 failed of 8 (l.97, l.111,
+  l.125, l.139). The type check 0.
+- With the cure: giant-copy-fades.test.ts 8 of 8; giant-copy-fades-real.test.ts 1 of 1 (1 copy shown in 90 s,
+  1 ended, 0 of them a pop, 1 moment: THIN, one end, and it is a used copy; no pop and no plain end is
+  ridden on the real loop).
+- The real test with the two files of src/sim/boss put back as they stood: 1 failed of 1 at l.108.
+- beats.test.ts 38 of 38; land-rule-ask.test.ts 75 of 75; land-rule-real.test.ts 2 of 2;
+  land-rule-stored.test.ts 4 passed, 3 skipped; giant-step-key.test.ts 6 of 6; giant-step-key-real.test.ts
+  1 of 1; the type check 0.
+- tests/sound/owed.test.ts 1 failed of 133 at l.344: the six LA7 lines known before (B283, B292, B293, B315,
+  B323, B430), none this cue's. tests/sound/owed.json is untouched: the row B347 stands owed there and is
+  the sound builder's to lower with his act.
+- Free disk: 2,220 MB at rest; the lowest a ride read was 2,203 MB (owed.test.ts), the kill line 2,200.
+NOT RUN: the folder, the whole list, any stored ride but land-rule-stored.test.ts, the browser.
+
+FILES OF ANOTHER OWNER: none.
+
+SINCE J 185.
+- 7:47 PM: floor reader 2 gave PASSED 53774c45f898765f789d42a80c4e701d902674bf for the prober. 7:48 PM: pushed
+  to agent/boss_builder-b611, a new name, forward only, read back. Told to the prober, the contract's builder
+  (he joins my chain's tip with his 2e4c1a5b, by his YES of 7:46 PM), the sound's builder and the keeper.
+- 7:45 PM, the lead's bb111: c8c80272d7c123ca4dd2b37eeec5e1d40674dcf8 is OUT of the ninth and lands in the
+  renewal as one head with the contract builder's join. No part of it was claimed for the tenth.
+- 7:57 PM, the prober: tests/sound/owed.test.ts reads 28 lines at l.344 on the ninth's head
+  a32528f495f3ce19d81f1b5d17824cbc5b216776. MY ANSWER of 7:59 PM, by reads alone, to the prober, the lead and
+  the landing's builder: 27 of the 28 have their sender in c8c80272 (23 cue words, each first named by a
+  commit of mine of J 166 to J 172, O3332 and O3351 1 to 11); the 28th, B283, has none on my tree either;
+  02dfdff0 is not in my store, so main itself is UNKNOWN by my read; on caf5e0f39584da7758476ae93e2bed3e05424660,
+  the main I hold, the data pairs none of them as a bossBeat. The pairing landed without its sender. Nothing
+  is cured before the lead's word.
+
+OPEN, mine: B247 next (the Giant Glacial Ram's hooves), over this head. B447 waits on the prober's dry join;
+O158 clause 3 on the roles' builder's head.
+
 ## J 185: A MOVER. THE CUE B611: THE BOSS SAYS THE FIRST KEY OF THE STEP THE FAE GLAMOUR BEGINS FOR THE GIANT GLOAM HOUND
 
 WRITTEN 7:44 PM MT, Dec 12, 2026 (clock read). Branch `agent/boss_builder-b611`, three commits over the head of
