@@ -72,11 +72,9 @@ describe('what the code names by a template and a clone has not written out (row
     const asks = text.includes(`\${ROOT}${THE_FILE}\``);
     // The test is its owner's: where he turns how it asks, this line has nothing to hold and says so.
     if (!asks) console.log(`named-templates: ${THE_TEST} asks for ${THE_FILE} by a template no longer: nothing held on this tree`);
-    else {
-      expect(pathsInTemplates(text)).toContain(THE_FILE);
-      console.log(`named-templates: ${THE_TEST} asks for ${THE_FILE}; on this seat it is ${existsSync(join(ROOT, THE_FILE)) ? 'written out' : 'NOT WRITTEN OUT: the line is left out here'}`);
-    }
-    expect(typeof asks).toBe('boolean');
+    else console.log(`named-templates: ${THE_TEST} asks for ${THE_FILE}; on this seat it is ${existsSync(join(ROOT, THE_FILE)) ? 'written out' : 'NOT WRITTEN OUT: the line is left out here'}`);
+    // ONE line, and one that can fail: red where the test asks by the template and the naming does not hold the file.
+    expect({ asks, held: !asks || pathsInTemplates(text).includes(THE_FILE) }).toEqual({ asks, held: true });
   });
 });
 
