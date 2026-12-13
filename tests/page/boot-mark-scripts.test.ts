@@ -80,7 +80,10 @@ describe('the names of the layouts\' scripts', () => {
     }
   });
 
-  it('the devices and the end are the composer\'s own words, and each device names a file of the tree', () => {
+  it('each device names a file of the tree, and where the composer\'s file lies in the tree the devices and the end are its own words', () => {
+    // THE COMPOSER'S HALF ASKS NOTHING TODAY (the keeper's row O3717): pipeline/compose/device_twins.py lies in no
+    // tree under main; it lies on the data agent's head 62eab43db37bf50b7626d10ef8771d5803dfe57a, which is held, and
+    // the lines of this `if` wake of themselves with the head that brings the file under main.
     // where the composer's file lies in the tree (it came with the twins), its two lines say the same words: `END`
     // a word, `DEVICES` a row of rows whose first word is the device (a row of words alone is read as well)
     if (existsSync(COMPOSER)) {
