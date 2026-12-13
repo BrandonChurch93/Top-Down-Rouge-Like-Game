@@ -1,0 +1,162 @@
+{
+ "sheet": "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones, first sheet",
+ "row": "O1565 (10)",
+ "tree": "436325dbeb41e55c36b4ed2d5bcaf03112064b51",
+ "takes_made_for_this_sheet": 0,
+ "the_ward_takes_made": 0,
+ "the_plan": {
+  "file": "game-plan/ENEMIES-lords.md",
+  "line": 53,
+  "the_arena": "Sunlit ward inside the broken gate. Flagstone seams help judge lanes; grass and whole pieces of rubble stay beyond the rim. No hidden spikes under grass."
+ },
+ "the_still": {
+  "record": "assets-src/floor-la1/proof/lord-ring-sheet.json",
+  "file": "Dusk Knight - Working - one lords locked ring without and with the ring - the whole still WITH the ring - 2048x1536.jpg",
+  "bytes": 1769807,
+  "window": "ipad",
+  "size": [
+   2048,
+   1536
+  ],
+  "made_by": "node tests/world/floors/dev/lord-ring-still.mjs --tree 8e004c11dd94dbc8130bbd667ca4c7b3b1a9a8ed"
+ },
+ "the_approved_picture": {
+  "file": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
+  "sha256": "cf5179cb4859f71e782269ed8f6b6c1e0a7bbea61c0ea6743a26c254bc3f98a0",
+  "cuts": {
+   "the_bridge_and_its_path": [
+    1010,
+    70,
+    1660,
+    320
+   ],
+   "loose_groups": [
+    610,
+    600,
+    1260,
+    850
+   ]
+  }
+ },
+ "made": {
+  "the_rings_radius_L": 8,
+  "the_stills_px_a_L": 78.8276,
+  "the_tiles_px_a_L": 98.5344,
+  "the_paving_is_brought_to_this_share_of_its_px": 0.8,
+  "slabs_laid": 4859,
+  "courses": 86,
+  "unlike_slabs_laid": 46,
+  "unlike_slabs_cut": 46,
+  "slabs_in_each_class_of_width": [
+   13,
+   19,
+   14
+  ],
+  "a_slabs_width_px_of_the_group_least_median_most": [
+   28,
+   36,
+   47
+  ],
+  "a_slabs_width_L_least_median_most": [
+   0.284,
+   0.365,
+   0.477
+  ],
+  "the_ward_ends_inside_the_radius_by_L": 0.15,
+  "share_of_px_under_a_slab_a_slabs_width_inside_the_wards_end": 0.9988,
+  "share_of_px_under_a_slab_inside_the_rings_line": 0.9819,
+  "the_lords_keys_drawn": [
+   "p1-guard-1",
+   "edge-p1-guard-1"
+  ],
+  "the_knights_key": "gallop-2",
+  "from_the_commits_store_not_the_tree": [
+   "assets-src/body-la1-castellan-vane/edge/p1-guard-1.png",
+   "assets-src/body-la1-castellan-vane/keys/p1-guard-1.png",
+   "assets-src/mount-destrier/edge/horse-gallop-2.png",
+   "assets-src/mount-destrier/edge/mane-1.png",
+   "assets-src/mount-destrier/edge/tail-1.png",
+   "assets-src/mount-destrier/keys/horse-gallop-2.png",
+   "assets-src/mount-destrier/keys/mane-1.png",
+   "assets-src/mount-destrier/keys/tail-1.png",
+   "assets-src/rider/edge/cape-1.png",
+   "assets-src/rider/edge/knight.png",
+   "assets-src/rider/keys/cape-1.png",
+   "assets-src/rider/keys/knight.png",
+   "assets-src/rider/rigdraw.py"
+  ]
+ },
+ "picks": {
+  "GROUPS": "abcdef",
+  "SLAB_TOP": [
+   200,
+   12,
+   330,
+   260,
+   3
+  ],
+  "SLAB_WIDE": [
+   [
+    28,
+    33
+   ],
+   [
+    34,
+    38
+   ],
+   [
+    39,
+    47
+   ]
+  ],
+  "SLOPE": 0.5222222222222223,
+  "SEAM": 1.0,
+  "TONE": [
+   0.95,
+   1.04
+  ],
+  "RIM_IN_L": 0.15,
+  "INSIDE_PX": 3,
+  "COVER_LEAST": 0.97,
+  "LORD_AT": [
+   0.0,
+   -2.6
+  ],
+  "LORD_KEY": "p1-guard-1",
+  "KNIGHT_AT": [
+   -2.6,
+   0.6
+  ],
+  "KNIGHT_KEY": "gallop-2",
+  "WHOLE_WIDE": 652,
+  "CLOSE": [
+   365,
+   600,
+   1683,
+   1140
+  ],
+  "EDGE": [
+   430,
+   395,
+   1082,
+   705
+  ],
+  "TWICE": [
+   700,
+   830,
+   1359,
+   1030
+  ]
+ },
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones, first sheet, the kept paving laid shut inside the lord's locked ring by script, beside today's arena and the approved picture's paving - 1374x5075.jpg",
+   "bytes": 2800041,
+   "quality": 92,
+   "size": [
+    1374,
+    5075
+   ]
+  }
+ ]
+}
