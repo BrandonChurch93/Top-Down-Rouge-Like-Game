@@ -1,5 +1,98 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 223: NO MOVER (THIS RECORD ALONE; NO LINE OF THE RULES, NO TEST CHANGED). ELEVEN MORE CONTROLS ON loop.test.ts, ALL ELEVEN RED AT THE EXPECT AIMED AT; ONE EXPECT NOT RIDDEN, WITH THE REASON READ (l.79); AND ONE SENTENCE OF J 222 SET RIGHT (B1)
+
+WRITTEN 4:08 AM MT, Dec 13, 2026 (clock read 4:08:59). Branch `agent/boss_builder-o3030-one`, one commit over
+6f0d0814500f34769ecde845f7ba9dce8e51b719 (J 222). Never rebased, never forced, no amend. NO MOVER: this
+record alone; no line of src, no test, no stored ride, MANIFEST not touched.
+
+### WHAT IS IN THE COMMIT
+
+- This record, `work/reports/boss_builder.md`. Nothing else. No file of another owner is changed.
+
+### A SENTENCE OF J 222 SET RIGHT (found by floor reader 9, 4:04:58 AM)
+
+J 222, under B1, says four marks quote "every tell and strike of its own is spent" "as LR34's". That is
+true of three: breaker-la3.ts l.226, breaker-la7.ts l.354, breaker-la8.ts l.353. The fourth, beats.ts l.36,
+names ENEMIES-bosses.md l.196 for it. READ on 6f0d0814500f34769ecde845f7ba9dce8e51b719: l.196 of that file
+does not hold the sentence either ("every enemy attack in flight ... is removed, and every mark is
+cleared"); the words are mine (index.ts l.5526). So the find stands for all four; the record's words were
+short. My findings sheet had it whole; I cut it in the record. J 222 stands as committed, no amend.
+
+Also of J 222: where it says floor reader 9 "found no line against" F2, F3, F5, A3, A4, B1 to B3, C1 to C3
+and D, that is STATED by me from his mails of 3:54:56 and 3:57:31 AM. He says of it (4:04:58 AM): "a no-line
+of mine on a draft is no PASSED, and the mend is read WHOLE at its close."
+
+### UNDER WHOSE LINES THE CONTROLS RODE
+
+Tree of every ride: 6f0d0814500f34769ecde845f7ba9dce8e51b719 (my head since 4:02:31 AM, at origin since
+4:05:21 AM), with the one turn named at each line. Each ride tests/sim/boss/loop.test.ts
+(d58c661be4993419093cbb7ded17a466) alone by node_modules/.bin/vitest with --fsModuleCache=false, niced,
+nothing beside it (alive 0 read before each), the whole file. Controls in NO commit; after each
+`src/sim/boss/index.ts` laid back and its md5 read back (749f35761bfb55bbb2b4bd24cd445465 every time),
+status `?? node_modules` alone. Scripts not changed: ctlb.sh 13cf1fa6ae95d2f78ccf23a94d60b7de, rideb.sh
+3fc7e1c5f167162c2aa915bb72a832c4.
+
+- K1's bound of 3:22:44 AM, 120 seconds, laid as `timeout -s TERM -k 10 120`. None was ended by it: the
+  longest took nine seconds.
+- Floor reader 9's standing lines of 3:09:29 AM (one file alone, niced, not under 1,900 MB free, nothing
+  beside it, one try a control) and of 3:21:39 AM (a bound in seconds; read the test's loop before a turn
+  that takes out a line which ends a state or a wait). Both STATED by me from his mails.
+- READ before the rides that take out such a line: l14 (the clock's `'fight'`): the boss module reads the
+  hold in `falling` alone, and clause 1 reads it right after the wait for `ringLocked`, which is still
+  told. l18 (`state.boss = null`): clause 2 reads it right after the wait for `bossKilled`; the next
+  warning lays a new fight over the old.
+- l8, l9, l10 ended (4:05:03 AM) before the push of J 222 began (4:05:10 AM). Nothing rode beside the push.
+- Free disk before the first 2,247 MB, after the last 2,246 MB. K1's floor for a control is 1,900 MB.
+
+### THE ELEVEN CONTROLS
+
+All on Dec 13, 2026, MT. Every turn is ONE place of `src/sim/boss/index.ts`. The file has three clauses.
+
+| name | hours | the turn | exit | aimed | result | low |
+|---|---|---|---|---|---|---|
+| l8 | 4:04:31 to 4:04:37 AM | l.789, `ringLocked` told twice | 1 | l.183 | 1 failed, 2 passed: clause 3 at l.183 "expected 4 to be 2" | 2,241 MB |
+| l9 | 4:04:45 to 4:04:51 AM | l.4905, the middle boss's `bossKilled`, `last: false` to `last: true` | 1 | l.184 | 1 failed, 2 passed: clause 3 at l.184 "expected [ true, true ] to deeply equal [ false, true ]" | 2,240 MB |
+| l10 | 4:04:56 to 4:05:03 AM | l.4864, the pile laid for the last boss alone (`if (fight.last)` before it) | 1 | l.206 | 1 failed, 2 passed: clause 3 at l.206 "expected 1 to be 2" | 2,240 MB |
+| l11 | 4:06:10 to 4:06:19 AM | l.4879, the last boss's `enemyKilled`, `credit: true` to `credit: false` | 1 | l.212 | 1 failed, 2 passed: clause 3 at l.212 "expected false to be true" | 2,231 MB |
+| l12 | 4:06:33 to 4:06:39 AM | l.4840, `fight.last ||` out (the undo the PICK at l.4841 names) | 1 | l.196 | 1 failed, 2 passed: clause 3 at l.196 "expected +0 to be 1" | 2,241 MB |
+| l13 | 4:06:44 to 4:06:50 AM | l.4860, one gem at the body's place (the undo the PICK at l.4854 names) | 1 | l.199 | 1 failed, 2 passed: clause 3 at l.199 "expected 1 to be 24" | 2,240 MB |
+| l14 | 4:07:35 to 4:07:44 AM | l.832, `state.clock.held = 'fight';` out | 1 | l.78 | 1 failed, 2 passed: clause 1 at l.78 "expected 'warning' to be 'fight'" | 2,231 MB |
+| l16 | 4:07:50 to 4:07:56 AM | l.5407, a plain `bossWarning` told twice | 1 | l.88 | 2 failed, 1 passed: clause 1 at l.88 "expected 2 to be 1" (the aim); clause 3 at l.182 (beside the aim) | 2,240 MB |
+| l17 | 4:08:04 to 4:08:10 AM | l.5407, a plain `bossWarning` told twice for a fight after the first (`if (index > 0)`) | 1 | l.182 | 1 failed, 2 passed: clause 3 at l.182 "expected [ +0, 1, 1 ] to deeply equal [ +0, 1 ]" | 2,240 MB |
+| l18 | 4:08:16 to 4:08:25 AM | l.4904, `state.boss = null;` out (the middle boss's) | 1 | l.99 | 1 failed, 2 passed: clause 2 at l.99 "expected { fight: +0, last: false, …(12) } to be null" | 2,231 MB |
+| l19 | 4:08:36 to 4:08:45 AM | l.4592, no `enemyHit` for the hit that kills (`|| enemy.hp <= 0`) | 1 | l.103 | 1 failed, 2 passed: clause 2 at l.103 "expected 24 to be 25" | 2,231 MB |
+
+THE COUNT: 11 controls, 11 red at the expect aimed at, in the clause aimed at; none green, none without a
+verdict. MEASURED on 6f0d0814500f34769ecde845f7ba9dce8e51b719 with the turn named at each. No l15 was
+ridden (below).
+
+SEEN BESIDE, named and not counted: under l18 the whole run of clause 3 stayed GREEN. With the middle
+boss's fight left in the state after its death, the run still ends by Clear with every count as written:
+clause 3 does not ask that the state holds no fight between the two. Clause 2 asks it (l.99), and
+part-left-standing.test.ts l.115 (n9, J 222).
+
+### loop.test.ts NOW, BY EXPECT
+
+- SHOWN RED at the aim: l.72 (l2, J 221), l.73 (l7, J 222), l.78 (l14), l.88 (l16), l.98 (l4, J 221), l.99
+  (l18), l.100 (l1, J 221), l.103 (l19), l.182 (l17), l.183 (l8), l.184 (l9), l.196 (l12), l.199 (l13),
+  l.202 (l6, J 221), l.205 (l5, J 221), l.206 (l10), l.212 (l11).
+- NOT RIDDEN, WITH THE REASON READ: l.79 (`fight.stage` is 'fight'). The turn would be index.ts l.831 out.
+  The stage would stay 'warning', the stand-in of clause 2 hits only in stage 'fight' (the test's l.42), so
+  its wait for `bossKilled` would run to its bound, which is in ticks, with the fight begun anew on every
+  step. That is the shape of l3, which did not end. NOT SHOWN RED.
+- NOT SHOWN RED, not turned: l.71, l.86, l.107 (the wave clock: the loop's, not this module's); l.77 (the
+  warning's length); l.81, l.82 (the body's owner and health at the lock); l.87; l.110, l.216 (the same run
+  again from its file); l.185 (red beside the aim under l1; not aimed at); l.188, l.189 (the rider's hits);
+  l.197, l.200, l.201, l.203, l.209, l.210.
+
+### EVERY FILE RIDDEN IN THIS LOT
+
+tests/sim/boss/loop.test.ts, eleven times, each alone, each with a turn; none without a turn. NOT RUN: the
+type check (no file of code or test is in the commit; its last ride is J 221's, 3:28:04 AM, exit 0, on the
+same `src/sim/boss/index.ts` 749f35761bfb55bbb2b4bd24cd445465), tools/skips.mjs, the whole list, any
+folder, the browser, the stills tool, tests/ui/carry.test.ts and carried-blanks.test.ts.
+
 ## J 222: NO MOVER (THIS RECORD ALONE; NO LINE OF THE RULES, NO TEST CHANGED). EIGHT MORE CONTROLS OVER THREE TEST FILES, ALL EIGHT RED AT THE EXPECT AIMED AT: loop.test.ts l.73 IS NOW SHOWN RED. AND THE MEND OF MY PICK MARKS, DRAFTED IN SCRATCH, NOT LAID
 
 WRITTEN 4:02 AM MT, Dec 13, 2026 (clock read 4:02:00). Branch `agent/boss_builder-o3030-one`, one commit over
