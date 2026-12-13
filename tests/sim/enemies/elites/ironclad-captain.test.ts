@@ -67,7 +67,7 @@ describe('Ironclad Captain (ENEMIES-elites.md l.32)', () => {
   // strikes shield boss once as broken bone-gold aura ring locks at 3.00 L" (l.44); "**Strike**: 0.20 s, zero
   // direct damage" (l.45).
   it('Shield-Wall Rally: the locked ring stands through the Strike, live for the card\'s own Strike time and no longer, and hurts nobody inside it (l.44, l.45; R71)', () => {
-    ringPrintsAura('Shield-Wall Rally, Ironclad Captain');
+    ringPrintsAura('Shield-Wall Rally, Ironclad Captain', 'aura');
   });
   it('Heavy Cleave: a cone at his feet', () => {
     prove({

@@ -9,7 +9,7 @@
 import { atan2, cos, hypot, sin } from '../../../core/math';
 import { proseNumber, settingNumber } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
-import { shapeBox } from '../../contract/index';
+import { markFamilyOf, shapeBox } from '../../contract/index';
 import type { AnyShape, BoxShape, DamageClass, DangerMarkKind, Enemy, HazardClip, NeutralMarkKind, Shape, State, Vec } from '../../contract/index';
 import { eliteChild, eliteClass, eliteHas, eliteListed, eliteNumber, eliteTrimOf } from './reads';
 import type { Trim } from './reads';
@@ -527,6 +527,8 @@ function turn(ux: number, uy: number, a: number): Vec {
  * PICK (ENEMIES-elites.md l.74 "to left, right and forward-left of his boots": the plan gives no sign): left
  * is the bearing turned against atan2's sense, so on a ground whose y runs down the screen it is the body's
  * own left. To undo: swap LEFT and RIGHT.
+ * PICK (l.74 and l.349 say "forward-left" of a site and name no angle): as far ahead as to the left, halfway
+ * between AHEAD and LEFT. To undo: FORWARD_LEFT.
  */
 const AHEAD = 0;
 const LEFT = -PI / 2;
@@ -613,6 +615,12 @@ interface MarkInit {
   chevrons?: boolean;
   make(l: Lock): Laid;
 }
+/**
+ * The plain word of the aura's family (the contract's NEUTRAL_MARK_KINDS): the Captain's ring, and the family
+ * the four other rallies' words are of ('aura.howl', 'aura.toll', 'aura.sun', 'aura.chime'; the keeper's row
+ * O1738). Whether a ring is an aura is asked of the family (the contract's `markFamilyOf`), never of the word.
+ */
+const AURA: NeutralMarkKind = 'aura';
 /** The one word of the walls' clip (the contract's HAZARD_CLIPS). */
 const WALLS: HazardClip = 'walls';
 /** A mark's time of harm that is its impact alone: the hazard is live for the one step it lands on (../play `lay`). */
@@ -765,8 +773,9 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         // An aura's locked ring stands through the card's Strike (the lead's ruling of Dec 5, 2026, 6:15 AM MT):
-        // its live time is the Strike's; a ring with no word ends with its tell.
-        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: look === 'aura' ? ticks(n('strike_s')) : 0, ...(look ? { neutral: look } : {}), make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
+        // its live time is the Strike's; a ring with no word ends with its tell. An aura: a word of the aura's
+        // family, the plain one or a card's own (O1738).
+        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: look !== null && markFamilyOf(look) === AURA ? ticks(n('strike_s')) : 0, ...(look ? { neutral: look } : {}), make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
       rally: { who, reach: n('reach_L'), targets, ticks: ticks(seconds), speedOnly, refresh: refreshKey ? ticks(n(refreshKey)) : 0, pushCap },
       // `other` (l.119, "while Triple Briar Lunge is on cooldown"): AS BUILT, the look's `cool`, and not the
@@ -911,11 +920,14 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       again: (look) => (look.d <= n('again_L') ? look.lock() : null),
     });
     const s = 'Pack Snarl, Alpha Dire Wolf';
-    // The ring of its tell is the contract's neutral 'aura' (R71): "No red danger mark. Broken warm-ivory howl
+    // The ring of its tell is the contract's neutral 'aura.howl', of the aura's family (the keeper's row O1738;
+    // the contract's NEUTRAL_MARK_KINDS: "the aura of one card each, where the plan dresses it otherwise than
+    // the Captain's ... Its MAKER writes it in place of 'aura', on that card alone"):
+    // "No red danger mark. Broken warm-ivory howl
     // ring, radius 3.20 L, pulses outward with jagged fang-notches for 0.80 s" (l.120), "plus howling ring and
     // ally speed-streak overlay" (l.124); the lead's ruling of Dec 5, 2026, 5:56 AM MT, "both 'aura' ... each a
     // broken ring that never hurts". The fang notches are the painter's, by the card.
-    rallyCard(s, 117, snarlPack(s), eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), true, 0, 'rally, speed only', ['the link on the bodies it reaches (l.122): host.link'], false, '', null, 'aura');
+    rallyCard(s, 117, snarlPack(s), eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), true, 0, 'rally, speed only', ['the link on the bodies it reaches (l.122): host.link'], false, '', null, 'aura.howl');
   }
 
   // 4. Elder Briar Witch (l.130).
@@ -1025,6 +1037,10 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       // ("while Stampede is on cooldown" as the lead ruled the word, `Card.after`: after the first card). With no
       // Stampede ever made and none that may begin, "the rest of its own When" is the nearer ring (`Card.instead`):
       // the wider one counts from a Stampede's Recovery (`fresh`), and there was none.
+      // PICK (l.185, "closes inside 1.80 L", says not whether a rider AT that length is inside): he is, `<=`
+      // of near_L below, as the card's other ring is read. The Blizzard Caller's "closes inside 2.00 L"
+      // (l.331) is read the other way (./play.ts, `keepBand`). A place a rider stands on for no time. To
+      // undo: the sign.
       after: 0, instead: true,
       when: (look) => ((look.fresh === 0 && look.d <= n('range_L')) || look.d <= n('near_L') ? look.lock() : null),
     });
@@ -1040,11 +1056,13 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       heading: h, line: 204, form: 'summon', forms: 'summon + rally', waits: [],
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
-        // The ring about her raft is the contract's neutral 'aura' (R71): "plus one broken bone-green aura circle
+        // The ring about her raft is the contract's neutral 'aura.toll', of the aura's family (the keeper's row
+        // O1738; the contract's NEUTRAL_MARK_KINDS: "Its MAKER writes it in place of 'aura', on that card
+        // alone"): "plus one broken bone-green aura circle
         // (3.00 L radius) for 1.20 s" (l.207); the lead's ruling of Dec 5, 2026, 5:55 AM MT, "with the two auras
         // (LA3 Drowned Toll, LA8 Harmonic Cadence)". Her children's circles are the summon's (../play, 'spot').
         // It stands locked through the card's Strike (the lead's ruling of 6:15 AM MT): its live time is the Strike's.
-        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: ticks(n('strike_s')), neutral: 'aura', make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
+        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: ticks(n('strike_s')), neutral: 'aura.toll', make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
       summon,
       rally: { who: WALKERS, reach: n('reach_L'), targets: n('targets'), ticks: ticks(n('duration_s')), speedOnly: false, refresh: 0, pushCap: null },
@@ -1147,14 +1165,17 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   // 8. Sun-Priestess (l.262).
   {
     const s = 'Solar Standard, Sun-Priestess';
-    // The ring of its tell is the contract's neutral 'aura' (R71): "No red danger mark. Broken warm bone-gold
+    // The ring of its tell is the contract's neutral 'aura.sun', of the aura's family (the keeper's row O1738;
+    // the contract's NEUTRAL_MARK_KINDS: "the aura of one card each, where the plan dresses it otherwise than
+    // the Captain's ... Its MAKER writes it in place of 'aura', on that card alone"):
+    // "No red danger mark. Broken warm bone-gold
     // sunburst ring, radius 3.20 L, unfolds radially around her planted staff point for 0.90 s" (l.273),
     // "anchoring a fixed ground aura zone (radius 3.20 L)" (l.275), "the 3.20 L gold circle" (l.278); the lead's
     // ruling of Dec 5, 2026, 5:56 AM MT, "both 'aura' ... its mark's shape is the zone's own and not her
     // body's": the ring is laid where she stands in her tell, the place the staff is planted at on the strike's
     // first tick (../play, bag.zone), and the mark's shape is a copy that follows nobody.
     rallyCard(s, 270, OWN_WALKERS, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), false, -1, 'rally, a zone that stays',
-      [], true, '', null, 'aura');
+      [], true, '', null, 'aura.sun');
     const h = 'Sunburst Split-Orb, Sun-Priestess';
     const n = (k: string): number => eliteNumber(h, k);
     // "Level 6 veteran trim upgrades a legal Stage 2 stop into a Four-Way Solar Cross (adds 1.80 L forward and
@@ -1447,6 +1468,10 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       // l.507: in range and within axis_L of one of the four cardinal axes from his boots; the march runs down that axis.
       // l.502, "Marches straight onto an unblocked terrace inlay line": his arrival is this card once made, for
       // the Cross that comes after it (`Card.arrives`, the lead's ruling). Its own cooldown is not begun by it.
+      // PICK (l.507 names "one of the four terrace cardinal axes" and none for a rider within the width of
+      // two, which he is only on a diagonal of the boots): the axis he is farther down; level on two, the one
+      // that comes first in CARDINALS, going round from the ground's +x through +y. To undo: `along > far`
+      // below. Held by ./sweep-edges.test.ts ("stands on two of the Judicator's axes at once").
       arrives: true,
       when: (look) => {
         if (!inRange(h, look)) return null;
@@ -1542,10 +1567,13 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });
     const c = 'Harmonic Cadence, Chime Caller';
-    // The ring of its tell is the contract's neutral 'aura' (R71): "No red danger mark. Crisp geometric octagonal
+    // The ring of its tell is the contract's neutral 'aura.chime', of the aura's family (the keeper's row O1738;
+    // the contract's NEUTRAL_MARK_KINDS: "the aura of one card each, where the plan dresses it otherwise than
+    // the Captain's ... Its MAKER writes it in place of 'aura', on that card alone"):
+    // "No red danger mark. Crisp geometric octagonal
     // broken bone-gold aura, radius 3.40 L, unfolds from Chime Caller's shadow under all danger marks for
     // 0.92 s" (l.552); the lead's ruling of Dec 5, 2026, 5:55 AM MT. The octagon is the painter's, by the card.
-    rallyCard(c, 549, OWN_WALKERS, eliteNumber(c, 'targets'), eliteNumber(c, 'duration_s'), false, -1, 'rally', ['the link on the bodies it reaches (l.554): host.link'], false, 'refresh_s', null, 'aura');
+    rallyCard(c, 549, OWN_WALKERS, eliteNumber(c, 'targets'), eliteNumber(c, 'duration_s'), false, -1, 'rally', ['the link on the bodies it reaches (l.554): host.link'], false, 'refresh_s', null, 'aura.chime');
   }
 
   return cards;
