@@ -73,6 +73,19 @@ const DROPPED = [
   'startAt', 'loosed', 'dropped', 'landed', 'quiver', 'couched', 'burst', 'hitIds', 'aimed',
   'arrows', 'hatchets', 'glaives', 'stones', 'blasts', 'bolts', 'snares', 'pools', 'rings', 'sweeps',
   'threads', 'marks', 'gust', 'side', 'circle', 'faced', 'waves', 'waved', 'waveAt', 'waveIds', 'dives',
+  // PICK (the lead's lb240w (4) of Dec 13, 2026, 8:12 AM MT: kept or dropped is the weapons' builder's; neither
+  // the plan nor the row names a key of a weapon): the two words of a bird that waits (storm_falcons.ts, row
+  // O2951) GO, as the door has them go (resumed.ts, layAnew: neither is named in RESUME_KEPT).
+  // THE PLAN, for both: game-plan/GAME-PLAN-exact-rules.md l.125 (H4) names what a take-up restores, "the saved
+  // wave clock, health, build, position, facing, XP and gold"; a shape of a weapon is not among them, and the
+  // plan has no line more for either word.
+  // `perched`, since which tick each waiting bird's shape stands, is the birth of a shape under way (the row,
+  // as resumed.ts l.3 quotes it: "every shape under way is dropped"): kept, a shape the door dropped would be
+  // listed again with a birth before the take-up.
+  // `perchedOf`, the count that list was made for, says nothing without the list; the flock's `count` is read
+  // anew each tick from the build, which H4 restores.
+  // To undo: both words out of this list and into KEPT, and into RESUME_KEPT of src/sim/weapons/resumed.ts.
+  'perched', 'perchedOf',
   'gate',
 ];
 /** The keys of the weapons' bag that is no slot's (state.build.own; frame.ts, writeShapes). */
