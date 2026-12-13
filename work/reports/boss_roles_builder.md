@@ -101,6 +101,143 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3453, MOVER BY KIND: THE WARLORD'S GUARDS KEEP OFF THE KNIGHT UNTIL THE MUSTER LINE'S ROW HAS PASSED HIM. A FAILING TEST FIRST. NO LINE OF THE DATA, NO LINE OF THE CONTRACT. (10:03 PM MT, Dec 12, 2026)
+
+THE ORDER: the keeper's row O3453, named by the prober's line of 8:19:13 PM MT ("then the record there and
+O3453") and by the lead's br221 (my own open rows first). The fault was found by the riders' builder (his mail of
+Dec 12, 2026, 8:20 PM MT, STATED by him: LA3.8, seeds 0 to 7, 18 hits by Mire Troll guards on a knight in
+the Muster Line's aisle, 12 by touch and 6 by a Shield Shove, 17 of them while the row marched, none in the
+tell). The plan: game-plan/ENEMIES-bosses.md l.485, "Only one guard attack is allowed at a time, and none
+may cut off the rider's way out. During the Warlord's own tells, guards keep their distance (2 L) and do
+not attack."; card W4, l.519 to l.528 ("one clear aisle", "ride to the gap", "Behind the row the mark
+clears as the row passes").
+
+THE HEADS, on agent/boss-2-rows over 79c9d50caa3377644669d9719c5e304e4b569e45:
+- 5336592e9ab9937f57a56b76e12ee264155245de, THE RED, its own commit: two new files of mine,
+  tests/sim/boss/warlord-way-out-march.test.ts (319 lines) and tests/sim/boss/warlord-march.ts (52 lines:
+  the reader of a marching row from the bands that hurt). MEASURED 8:43:37 to 8:43:51 PM MT, alone: 5
+  failed, 1 passed of 6.
+- 5bc856a054d13bee61faab7d7325e43745605a11, THE CURE: src/sim/boss/warlord.ts (53 in, 5 out),
+  tests/sim/boss/warlord-guards-keep.test.ts (14 in, 1 out), tests/sim/boss/warlord-way-out-march.test.ts
+  (15 in, 11 out).
+- 36e851c386296d12a1102e4150f4d8c70aedd75a, THE SEED OF A MET RIDE SOUGHT ANEW: the bosses' builder's file
+  tests/sim/boss/wayout-real-reader.test.ts (12 in, 1 out), its one constant MUSTER_SEEDS_ON and its
+  comment, LENT by him by name (his yes of 9:27 PM MT: "no clause moved").
+
+WHY IT HAPPENED: the hold of a tell (`guardsHeldUntil = own.until`) ends with the tell. The enemies' move
+runs before the boss's in a tick, so the guards' step of the row's first marching tick was already free,
+and from there on nothing held them: they walked to the knight where he stood in the aisle and began
+their cards on him while the row still closed on him from the front.
+
+THE CURE: `rowAhead(state, fight, kit, own)` is true through the Muster Line's tell and in its strike for
+as long as the row's back has not passed the knight's ground point along the march; the row's place is
+reckoned as the strike lays it (`rowReach` from the strike's share), nothing new is kept in the bag. While
+it is true `writeGuards` treats the guards as in a tell of the Warlord's own: each carries its place
+warlord.guard_keep_L off him, its touch deals nothing, and `guardsHeldUntil` is run on tick for tick to
+the tick after the guards' next step (as `sendGuards` runs a beat's sending), before the turn is asked.
+On the tick the row has passed him every word is taken off and the guards are free. A card a guard had
+under way runs out, as in a tell (the lead's ruling of Dec 7, 2026, 3:11 AM MT: BEGIN NO ATTACK). No
+number of the game is typed. The head comment of the file that said the end of l.485 "is not built" is
+set right.
+
+PICK (ENEMIES-bosses.md l.485; src/sim/boss/warlord.ts at `rowAhead`): the plan names no measure of a way
+cut off, and holds the guards off "During the Warlord's own tells" by name. My pick: the hold of the tell
+lasts on into the Muster Line's strike until the row's back has passed the knight, and no longer; the
+other strikes are as before. Reason: the aisle is the one way out the card shows, and until the row has
+passed him the knight cannot leave it; a guard on him there is a way cut off by any reading. The other
+reading, the whole march to its end, would hold the guards off a knight who already rides free behind the
+row. Wrong toward the plain reading (tells alone) this eases the stronger Warlord for the length of a
+march at most. To undo: the lines of `writeGuards` that ask `rowAhead`. It keeps the words of the plan and
+of the addendum (br168): no word of them is asked changed.
+
+THE MEASURES, each file alone with --fsModuleCache=false, niced, nothing beside it, on the laid tree:
+- tests/sim/boss/warlord-way-out-march.test.ts: 6 passed of 6 (8:47:10 to 8:47:22 PM MT). The fixture
+  (land 3, the stronger Warlord, 7 Muster Lines marched with living guards): 3,992 guard-ticks before the
+  row passed the knight, no place 0, a place off the keep 0, a touch that hurts 0, a next step free for a
+  card 0; 3,620 after it passed him, still sent or harmless 0, the turn awry 0. The four rides of LA3.8
+  (seeds 20261202 and 20261203, the knight who rides and the one who stands still, 3 Muster Lines each):
+  his hits by a guard's touch before the row passed him 0, cards begun there 0; cards begun from the first
+  Muster Line's end on 9, 15, 7, 14.
+- tests/sim/boss/warlord-guards-keep.test.ts: 4 failed, 13 passed of 17 with the cure and before its mend
+  (8:47:27 to 8:47:39 PM MT: the four rides of the stronger form, "the muster's tell ... expected 4 to be
+  +0" and "expected 3 to be +0", guards still kept on the tick the tell ended, which is the cure itself);
+  17 passed of 17 after its mend (8:48:43 to 8:48:57 PM MT).
+- Unchanged, 8:49 to 9:01 PM MT: warlord.test.ts 40 passed, 1 todo of 41; warlord-guards-turns 36 of 36;
+  warlord-guards-way-out 20 of 20; warlord-stored-rides 9 of 9; warlord-sent-ride 9 of 9; warlord-ride 2
+  passed, 8 skipped of 10; warlord-la3 30 of 30; warlord-muster-row 2 of 2; warlord-edges 9 of 9.
+- tsc --noEmit exit 0 (8:48 PM MT, after the last change of a file).
+- THE WHOLE of tests/sim/boss on 5bc856a0 (my rule br193; floor reader 9's GO of 9:03:00 PM MT), alone,
+  9:03:33 to 9:24:58 PM MT, lowest free 2,264 MiB: 1 FAILED, 485 passed, 5 skipped of 491 files; 1 failed,
+  8,264 passed, 12 expected fail, 157 skipped, 7 todo of 8,441 tests. A STOP, told to the deputy and the
+  lead. MY FORECAST to the deputy, 461 files, was wrong: the folder holds 491 test files on this tree. THE
+  ONE RED: tests/sim/boss/wayout-real-reader.test.ts, clause 2, "the real fight and its twin never differed
+  in 18000 ticks of the fight: the reader turned no lock". It is the mover's own sign: that clause is a ride
+  that was met by a scan of seeds, and its header says "a change of the enemies, the rider or the role that
+  moves this ride may leave it without such a lock ... the mend is a new search, never a softer clause".
+- THE SCAN (a probe, never committed: a copy of that file with clause 2 asked of the 30 seeds from the
+  bed's first, every line of the clause as it stands; the prober's line of 9:31:17 PM MT; laid, its id
+  235098389899a4ff6cbfc3e63f9b82d7a4984d73 read, ridden alone 9:31:37 to 9:36:44 PM MT, taken out by its
+  one path): 7 passed, 24 failed of 31. The lock is turned at 3, 15, 19, 24, 27 and 29 on; 23 seeds meet
+  no lock in 18,000 ticks; one (28 on) differs first where the real fight tells no Muster Line. Taken: 29
+  on, which turned on the cut of the eighth round too. The file alone after: 2 passed of 2 (9:37:13 to
+  9:37:33 PM MT); tsc --noEmit exit 0 (9:38 PM MT).
+- THE WHOLE of tests/sim/boss on 36e851c386296d12a1102e4150f4d8c70aedd75a (the prober's GO of 9:39:50 PM
+  MT), alone, 9:39:57 to 10:01:15 PM MT, 1,278 s, lowest free 2,462 MiB: 486 passed, 5 skipped of 491
+  files, 0 failed; 8,265 passed, 12 expected fail, 157 skipped, 7 todo of 8,441 tests. The five skipped
+  are the five .measure files.
+- node tools/skips.mjs --check exit 0 on that tree (10:02 PM MT: 184 rows, "PASS: the kept list holds every
+  one"). No mark is added or taken by this piece.
+
+THE TESTS MENDED, no check taken away:
+- warlord-way-out-march.test.ts (mine, new in the red): the turn is asked in the fixture alone (in a
+  ridden game a guard's card under way from before the tell holds the turn, rightly); the control "after a
+  Muster Line they begin their cards again" counts from the end of the ride's FIRST Muster Line on (the
+  first window, a march's length after the last, gave 0 for the rider of seed 20261202 with the cure: the
+  ride was cut too short to show a card there); the ride ends a march's length after the third.
+- warlord-guards-keep.test.ts (mine): a Muster Line's keep is read to last through its marching ticks
+  while the row has not passed the knight (./warlord-march), and every clause of the file (a place, the
+  keep's length, the harmless touch, no card begun, no touch, the turn on the tick it ends) is asked of
+  those ticks too. On a tick on which the row's back crosses him (within one tick's march of his ground
+  point) nothing is asked.
+
+FOR THE HAND THAT JOINS: the bosses' builder's own line (6464c0deb72665817e3a2b6443a4ad3652241942 on
+agent/boss_builder-o3030-one, his word of 9:27 PM MT, not read by me) holds a newer text of
+wayout-real-reader.test.ts with another seed. Where the two lines meet, MUSTER_SEEDS_ON knots; it is not
+picked by hand: the scan is ridden once more on the joined tree and its seed written there.
+
+THE DATA SET AND THE STORED RIDES: no file of src/data is touched; the MANIFEST does not move. A MOVER BY
+KIND: the guards behave otherwise in every Muster Line marched with living guards, so a stored ride
+through one can move. Which move is UNKNOWN: none is played against its record here. The candidates are
+the five stored rides of a level with a Warlord's fight (warlord-stored-rides.test.ts, MEASURED 8:56 to
+9:00 PM MT: judged/la1-8-none-seed-20261204-wide, -20261205-ipad, -20261205-phone-sideways,
+-20261206-phone-upright and judged/la1-10-all-seed-20261204-ipad; all five already "made on another data
+set" on this tree). No stored ride is recorded.
+
+FIRST TEN MINUTES: no. A new save, level 1 alone, meets no Warlord.
+
+ONE SHEET OF WHAT A PLAYER SEES: the Warlord calls the Muster Line; the row of pikes forms on the far side
+with one clear aisle, and the guards step back from the knight as in every tell. Before: when the row
+began to march the guards came straight back at him, stood on him in the aisle and struck there, so that
+the gap the card tells him to ride to was the place he was hit. Now: the guards stay a keep's length off
+him and strike nothing until the row has gone by him; the moment its back is past him they come on again
+as before. The aisle is ridden against the row alone.
+
+A LOOK IS OWED (ld3o: the guards' places in the march change). NOT MADE: tools/still.mjs draws the test
+scene alone, which holds no Warlord; a look of LA3.8's Muster Line needs a ridden game on a built page,
+which is not a step of my leaves. My pick: the look rides with the look sample of the round this head
+lands in, the lead's to name.
+
+NOT RUN on this head: npm test, the build, the page check, the stills, the stored rides against their
+records, the riders' builder's measure of LA3.8 (his to ride again on this sha).
+
+STILL OPEN OF MINE after this: O3357, O2379 (the keeper's order); the skips row's wording "15" for 12; the
+pose-words test after fe68830f is in main; B403's second moment; O3263 held.
+NEW ON MY LIST since 9:40 PM MT, behind this piece: the keeper's PICK 1687 (O3477, O3489 to O3491: the
+senders of the entry-key sounds of bodies my files hold, Land 1 first: the Warchief B047 key 3, the Fox
+B057 key 2); the keeper's row O3497 (the calls that tell the scene a row is lowered: skylord.ts
+`holdBlock`, the scene builder's word); the bosses' builder's O3479 (en108) is laid by him in
+src/sim/boss/warlord-la2.ts on my yes of 10:02 PM MT.
+
 ## J2: O158, CLAUSE 4, THE BOSS ROLES AT A TAKE-UP FROM THE STORE: `Role.resumed`, THE ROLES' DOOR; EVERY SOLID OF THE BOSS LOWERED; THE RUNNER KEEPS ITS ESCAPE CLOCK, ITS LEAVING AND ITS PAID SPILLS. NO CALLER YET (THE FRAME'S PATCH COMES OVER THIS HEAD); NO STORED RIDE MOVED BY IT; ITS BASE IS A MOVER. (written 8:25 PM MT, Dec 12, 2026, clock read)
 
 THE ORDER: the keeper's row O158, clause 4 (work/INTEGRATION.md, "O158, the row for the mapper": "THE BOSS
