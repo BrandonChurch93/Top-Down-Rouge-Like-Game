@@ -25,6 +25,14 @@
 // out in the sha of the cure"). It fails for its own reason: the tests beside it hold that the Stag is seen,
 // is not killed, and stands its whole clock beside a knight who stands. TO LIFT IT: write `it` for
 // `it.fails`, take EXPECTED FAIL and its brackets out of the name, and take its row out of the kept list.
+// LIFTED (Dec 9, 2026, 8:25 PM MT, c608199a, "D9 is cured: Land 2's expected fail is a plain test, its row out of the
+// kept list"): the cure is the enemies' (src/sim/enemies/index.ts, cleanUp: "on any field (l.29, \"Do not cull
+// ... a Plunderer in its own escape sequence\"; row O2466)"); the mark and its row are out here, and the three
+// tests below are plain tests. What is written above of the build is how it stood before that cure.
+//
+// THE FLOOR OF THE CLOCK (the keeper's row O3633): "not gone before its clock is over" is held of a ride that
+// REACHED the clock's end: the tick the Stag left, or with a Stag that stands still the last tick ridden, is
+// no sooner than the tick its clock is over. A ride that ended sooner says nothing of the clock, and is red.
 //
 // The bed is the real loop with the real modules but the director, the weapons and the cards (their stubs: no
 // wave, no shot and no hand of cards, so the Stag is alone with the knight), on the first level of Land 2, from the one
@@ -60,6 +68,8 @@ interface Ridden {
   goneAt: number;
   /** The first tick its clock is over. */
   over: number;
+  /** The last tick ridden. */
+  last: number;
   /** True when its leaving is noted as a kill the knight earned. */
   killed: boolean;
   /** The knight's health at the end, of his most. */
@@ -111,8 +121,11 @@ function ride(inputs: InputBody[]): Ridden {
     if (seenAt >= NONE && state.clock.tick > seenAt + clock + ctx.ticks(ONE)) break;
   }
   const left = state.departed.find((d) => d.enemyId === e.id);
-  return { seenAt, goneAt, over: seenAt + clock, killed: left?.credit === true, riderHp: state.rider.hp / state.rider.maxHp };
+  return { seenAt, goneAt, over: seenAt + clock, last: state.clock.tick, killed: left?.credit === true, riderHp: state.rider.hp / state.rider.maxHp };
 }
+
+/** The tick the ride says of the Stag's clock: the tick it left, or with a Stag that stands still the last tick ridden. */
+const stoodTo = (r: Ridden): number => (r.goneAt >= NONE ? r.goneAt : r.last);
 
 describe('Land 2, the Open Field: the Relic Stag is not taken from the field while its escape clock runs (ENEMIES-behaviours.md l.29, l.488; the keeper\'s row O2397)', () => {
   it('beside a knight who stands, the Stag is seen, is not killed, and is not gone before its clock is over', { timeout: LIMIT_MS }, () => {
@@ -120,7 +133,7 @@ describe('Land 2, the Open Field: the Relic Stag is not taken from the field whi
     expect(r.seenAt).toBeGreaterThanOrEqual(NONE);
     expect(r.killed).toBe(false);
     expect(r.riderHp).toBeGreaterThan(NONE);
-    if (r.goneAt >= NONE) expect(r.goneAt).toBeGreaterThanOrEqual(r.over);
+    expect(stoodTo(r), 'the tick the Stag left, or the last tick ridden with it standing').toBeGreaterThanOrEqual(r.over);
   });
 
   it('ridden away from at full tilt, the Stag is seen and is not killed, and the knight lives', { timeout: LIMIT_MS }, () => {
@@ -132,6 +145,7 @@ describe('Land 2, the Open Field: the Relic Stag is not taken from the field whi
 
   it('ridden away from at full tilt, the Stag is not gone before its clock is over', { timeout: LIMIT_MS }, () => {
     const r = ride(AWAY);
-    if (r.goneAt >= NONE) expect(r.goneAt).toBeGreaterThanOrEqual(r.over);
+    expect(r.seenAt, 'the Stag is seen, so its clock runs').toBeGreaterThanOrEqual(NONE);
+    expect(stoodTo(r), 'the tick the Stag left, or the last tick ridden with it standing').toBeGreaterThanOrEqual(r.over);
   });
 });

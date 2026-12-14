@@ -1,13 +1,21 @@
 // Chime Caller (game-plan/ENEMIES-elites.md l.529): one test a card. It reads, it lays its tell, it hurts where
 // the plan says, it ends. The bed and the proof are ./bed.ts; every place below is made of the card's own
 // numbers, read by their keys.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../../src/data/index';
 import type { DataId, Enemy, EnemyHit, Hazard } from '../../../../src/sim/contract/index';
 import { eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import { beatsOf, cued, half, makeEliteBed, momentsOf, NEVER, prove, runOut, start, stepWhile } from './bed';
 import { ringPrintsAura } from './looks';
 import type { EliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 describe('Chime Caller (ENEMIES-elites.md l.529)', () => {
   it('Resonant Chime-Staff: an arc round the planted staff, open on the rider', () => {

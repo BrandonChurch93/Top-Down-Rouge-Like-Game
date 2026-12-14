@@ -17,8 +17,8 @@
 //   the live phase before the same footprint may host another instance (any intersection of shapes counts
 //   as the same site)"; game-plan/ENEMIES-elites.md l.143, the glyph: "obeying `LandRule.SiteRest` 1.50 s").
 //   The rest is read from the data by its name.
-//   D6: the kiter's ride of the sixth level shows a snag laid on the site of the Witch's glyph sooner than
-//   the rest after the glyph's end; carried there as an expected fail.
+//   D6: the kiter's ride of the sixth level showed a snag laid on the site of the Witch's glyph sooner than
+//   the rest after the glyph's end; it was carried there as an expected fail, and is a plain test today.
 // - D3, NO SLOWING PATCH IS LAID OVER ANOTHER (ENEMIES-behaviours.md l.519: "Newly placed rule effects may
 //   not overlap another pending or live rule footprint, or obscure another mark"; ENEMIES-elites.md l.143,
 //   the glyph: "obeying `LandRule.SiteRest` 1.50 s, no overlap ... 1.16 L to a solid or another patch").
@@ -46,6 +46,9 @@
 // TO FLIP ONE (the owner of the cure, in the sha of the cure): take the difference's entry out of the level
 // file's `carried`, or write `it` for its `it.fails` and take EXPECTED FAIL and its bracket off the title;
 // and take its row out of tests/tools/skips.list.ts. Until then vitest reds the expected fail that passes.
+// TODAY (read Dec 13, 2026; the keeper's row O3632): no file of this folder writes an `it.fails` and none
+// hands landLevel a `carried`: each of D1 to D6 is flipped, and every clause here is a plain test. The words
+// above and the making below stand for a difference a later ride may find.
 // No number of the game is typed.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -56,7 +59,7 @@ import { eliteAttackNumber } from '../../../src/data/index';
 import { NO_TICK, ticksOf } from '../../../src/sim/index';
 import { SEED, landRide, levelAt } from './ride';
 import type { LandRide, LandRider, SeenHazard } from './ride';
-import { burstFaults, goldMinutes, goldSlotKept, lastWaveOf, lessonCompany, minuteOf, offTheRow, ordinaryOf, runnerTimes, runnersAtOnce, slotsUnsent, strangersOf } from './waves';
+import { burstFaults, goldMinutes, goldSlotKept, lastWaveOf, lessonCompany, minuteOf, offTheRow, ordinaryOf, runnerTimes, runnersAtOnce, runnersOwed, slotsUnsent, strangersOf } from './waves';
 
 const NONE = 0;
 const ONE = 1;
@@ -80,7 +83,7 @@ const meet = (a: Patch, b: Patch): boolean => Math.hypot(a.shape.x - b.shape.x, 
 const pairOf = (a: Patch, b: Patch): string =>
   `${b.attack} of ${String(b.makerBody)} (${String(b.makerForm)}) laid on tick ${b.tick} over ${a.attack} of ${String(a.makerBody)} (${String(a.makerForm)}) laid on tick ${a.tick}, live to tick ${a.endAt}`;
 
-/** The differences of the plan and the game this land's rides found that stand uncured, by their codes in work/reports/land-2.md. */
+/** The differences of the plan and the game this land's rides found that a clause of this file may carry, by their codes in work/reports/land-2.md (none is carried today). */
 export type Difference = 'D1' | 'D2' | 'D3' | 'D4' | 'D6';
 
 /** Each difference's lines of the plan (files under game-plan/) and the owner of the folder its cure is made in. */
@@ -227,7 +230,7 @@ export function landLevel(place: number, carried: Carried = {}, rider: LandRider
     it('the gold runner keeps its place (ENEMIES-behaviours.md l.488, l.500, l.648, l.661; BALANCE.md l.328, l.330): none before the level that first meets it, each in the order of the level\'s times and not before its own, one at a time, alone with the companion in its lesson\'s beat, the slot its event takes sends no body while it stands, and each burst and its rest are the tier\'s', () => {
       const w = { level, seen: ride.seen };
       const runners = ride.seen.runners;
-      console.log(`  ${level.id}: ${runners.length} gold runners, on the wave's ticks ${runners.map((r) => r.wave).join(', ') || 'none'}; ${runners.reduce((n, r) => n + r.bursts.length, NONE)} bursts seen; a runner stood in the minutes ${goldMinutes(w).join(', ') || 'none'} of a gold event's slot`);
+      console.log(`  ${level.id}: ${runners.length} gold runners, on the wave's ticks ${runners.map((r) => r.wave).join(', ') || 'none'}; ${runners.reduce((n, r) => n + r.bursts.length, NONE)} bursts seen; a runner stood in the minutes ${goldMinutes(w).join(', ') || 'none'} of a gold event's slot; the floor of the runners asks ${runnersOwed(w)}`);
       expect(runnerTimes(w)).toEqual([]);
       expect(runnersAtOnce(w)).toEqual([]);
       expect(lessonCompany(w)).toEqual([]);

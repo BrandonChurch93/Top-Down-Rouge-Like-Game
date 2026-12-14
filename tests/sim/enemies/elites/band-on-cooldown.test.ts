@@ -21,11 +21,19 @@
 // measured with the typed list changed in my checkout for one run, committed nowhere and put back (the
 // report, ELITES 73).
 // No test of this file is about the view: the hand's own bed lays none. No number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { enemyCards } from '../../../../src/data/index';
 import { eliteBand, eliteCards } from '../../../../src/sim/enemies/elites/index';
 import { makeBed } from '../driver';
 import { atWindowItself, half, makeEliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const probe = atWindowItself(makeBed());
 const names = [...new Set(eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz).map((c) => c.elite))];

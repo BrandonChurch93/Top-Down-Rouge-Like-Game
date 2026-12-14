@@ -26,11 +26,19 @@
 //
 // Every length and time is the data's, read by its name. The bed's view is 1 by name (./bed), and its window
 // is moved with the lay.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { HazardShape, Vec } from '../../../../src/sim/contract/index';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { beatsOf, makeEliteBed, PLAYS, start } from './bed';
 import type { Play } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 /** A test of this file rides beds made of the data's views: the rule's least for one that reads a carried file. */
 const LIMIT_MS = 60_000;

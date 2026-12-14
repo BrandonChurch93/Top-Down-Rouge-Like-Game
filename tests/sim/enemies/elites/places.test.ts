@@ -8,10 +8,18 @@
 // and the bed asks on every tick of every test of this folder that a mark that hurts holds the place
 // (./bed.ts, placeHolds). Here: a refusal, the cards of several strikes and the chained card with a rider who
 // is struck, a shot in flight past the recovery, a held body, a body that leaves, a rally and a summon.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { canHurtNow, half, makeEliteBed, NEVER, runOut, start, stepWhile } from './bed';
 import type { EliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 /** A bed with the rider where the card's "When" has him. */
 function bedFor(heading: string, where: (n: (key: string) => number) => number, takes = false): EliteBed {

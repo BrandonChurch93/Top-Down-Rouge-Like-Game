@@ -6,13 +6,21 @@
 // elites/play.ts `lay`): here a named elite plays in the real module on the first level of the first land
 // and on the first level of the first land the factor moves, and each hit it warned holds the level's raw.
 // Every expected number is read from the data or made of settings.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { landMult, levels, settingNumber } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
 import type { DamageClass } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { hazardsOf, makeBed } from '../driver';
 import { atWindowItself, idByName } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const probe = atWindowItself(makeBed());
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);

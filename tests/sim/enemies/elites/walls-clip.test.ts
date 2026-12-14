@@ -14,12 +14,20 @@
 // The key is read by the contract's one reading (src/sim/contract/clip.ts): a place is cut off when the line
 // of no width from the shape's centre to it meets a wall, and never by a pillar. Every place below is made
 // of the shape the card itself laid; no size is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { clipCentre, clippedAt, clipStrays, isHazardClip } from '../../../../src/sim/contract/index';
 import type { Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
 import { eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import { half, loopBound, makeEliteBed, NEVER, PLAYS, polar, runOut, start } from './bed';
 import type { EliteBed, Play } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const eliteOf = (heading: string): string => heading.slice(heading.indexOf(',') + 1).trim();
 const playOf = (heading: string): Play => {

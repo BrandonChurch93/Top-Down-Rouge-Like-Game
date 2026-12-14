@@ -2,13 +2,21 @@
 // tell's first tick. The bed asks on every tick of every test of this folder that `act` reads as the module's
 // keys do (./bed.ts, actHolds), and each card's own test asks the tell's first tick (./bed.ts, prove). Here:
 // a card of several strikes, a chained card, a held body, a body that leaves, and the real module on LA1.1.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { EnemyAct } from '../../../../src/sim/contract/index';
 import type { CardKeys } from '../../../../src/sim/enemies/frame';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { hazardsOf, makeBed } from '../driver';
 import { atWindowItself, half, idByName, makeEliteBed, runOut, start, walkerOf } from './bed';
 import type { EliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 /** The runs of the body's `act` over a card: each state with its card and its first tick, in order. */
 function runs(bed: EliteBed, heading: string): { state: EnemyAct['state']; card: string; since: number; at: number }[] {

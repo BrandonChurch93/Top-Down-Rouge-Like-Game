@@ -31,7 +31,7 @@
 // (floor reader 7's count, 82 of 455 tells, STATED, is the enemies' builder's to land).
 // The Captain and the regular are held where they are put (slowMult none): the test's hand, so that the
 // case stands for the whole watch. No number of the game is typed: each is read by its name.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { setViewBase } from '../../../../src/sim/contract/index';
 import type { Enemy, Hazard } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
@@ -39,6 +39,13 @@ import { VIEW_OF_ONE, closerViews, hazardsOf, makeBed } from '../driver';
 import type { Bed } from '../driver';
 import { half, idByName } from './bed';
 import { REAL_LOOP_MS } from './real-loop';
+
+/**
+ * The time limit of every test of this file that names none beside its own title: the real loop's, a named
+ * number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own; the keeper's
+ * row O3634). No number of the game.
+ */
+vi.setConfig({ testTimeout: REAL_LOOP_MS });
 
 const probe = makeBed(undefined, VIEW_OF_ONE);
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);

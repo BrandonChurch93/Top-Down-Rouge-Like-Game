@@ -45,6 +45,8 @@ import { LAND_PLACE } from './ride';
 
 /** The time limit of a test of this file, in the machine's milliseconds: each rides the real loop; no number of the game. */
 const LIMIT_MS = 600_000;
+/** The time limit of the one test that rides nothing and reads the made data alone (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own; the keeper's row O3634). No number of the game. */
+const READS_DATA_MS = 60_000;
 /** Counts and places of the tests, no number of the game. */
 const NONE = 0;
 const ONE = 1;
@@ -96,7 +98,7 @@ describe('Land 2: what the land gives, through the app and the save (the keeper\
     expect(FOUND.map((f) => `${LAND.code}.${f.opens.level}`)).toEqual([String(LENT.level)]);
     expect(OF_THE_LORD.map((f) => f.opens.level)).toEqual(OF_THE_LORD.map(() => LAST_LEVEL));
     expect(OF_THE_LORD.map((f) => f.opens.table).sort()).toEqual(['mounts', 'store']);
-  });
+  }, READS_DATA_MS);
 
   it('the found weapon: by the road of the screens the land\'s level to win next is the lending one; its first hand shows the loan, and on that step the save holds the reveal and the Store sells it at the data\'s price, not before', { timeout: LIMIT_MS }, async () => {
     const weapon = String(LENT.weapon);
