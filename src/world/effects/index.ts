@@ -24,7 +24,7 @@ import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterBand } from
 import { greatswordReach, lanceBand } from './reach';
 import { guardSpark, hitSpark, PART, steelDeath } from './steel';
 import { PER_CENT, STONE, effects, packedUpToL, paintedForL } from './said';
-import { WINGS, frostBreath, mutationShapeLines, pushStreak, rotBurst, sporePuff, steelPulse, stormSparks, trailFire, wingLight } from './mutations';
+import { FROST_PLACES, WINGS, frostBreath, mutationShapeLines, pushStreak, rotBurst, sporePuff, steelPulse, stormSparks, trailFire, wingLight } from './mutations';
 import type { BodyBox, BodyBoxOf, FrostStage } from './mutations';
 import { RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS, rallyPennant, statusMark } from './status';
 import type { PennantFacts } from './status';
@@ -444,7 +444,7 @@ export function trailPainter(book: FrameBook): WorldPainter {
 export function mutationLines(book: FrameBook): ShapeLine[] {
   return mutationShapeLines({
     trail: (s) => trailFire(book, s, settingNumber('weapon_ground_alpha_max'), trailStampTicks(), trailBandL()),
-    gust: (s) => frostBreath(book, s, frostStagesOfTheData()),
+    gust: (s) => frostBreath(book, s, frostStagesOfTheData(), FROST_PLACES, settingNumber('rider_body_radius_L')),
     wave: (s) => steelPulse(book, s, pulseRadiusL(), bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING))),
     sparks: (s) => stormSparks(book, s),
     wing: (s) => greatswordCut(book, s, [wingArcDeg()], swingPaintedForL(), WINGS.tint, WINGS),

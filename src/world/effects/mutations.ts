@@ -1489,6 +1489,17 @@ export const FROST_PLACES: { readonly madeBy: string; readonly muzzleL: readonly
  * keys begin: at the rider's body's round (ROW O1147, cut.py: one more plume from the cone's point).
  * `stages`: the stages of the data, for each of which cut.py made four keys named by the stage's angle: the
  * whole key, its front (the near part), its tail (the far part), and the fall.
+ * `roundL`: the radius of the rider's body (`rider_body_radius_L`), which the game's painter is handed (index.ts, mutationLines);
+ * absent, the keys are sized from the cone's point as they were baked.
+ * AT A REACH THAT IS NOT THE STAGE'S OWN (ROW O1147, the second head; the rules' reach of a breath runs between the two bounds of
+ * `mutation_reach_mult_bounds`): ALONG the cone the keys are stretched FROM THE RIDER'S ROUND, not from the cone's point, so the
+ * place of the key that stands on the round at its own size stands on the round at every reach, and the key's place at the stage's
+ * length stands at the rules' reach. ACROSS they are as broad as the reach makes the cone, as before, so the far end fills the
+ * rules' cone to its sides. A reach no longer than the round lays nothing.
+ * PICK of the effects painter (no line of the plan says how the breath's paint follows a reach other than the stage's own; a working
+ * look's, under the lead's fx20 and fx196a (3)): along from the round, across by the reach. What it costs: between the round and the
+ * far end the key's sides stand off the rules' two lines, most at the round, by (the reach's share - 1) x roundL x tan(the half
+ * angle), outside at a grown reach and inside at a lesser, and nothing at the far end. To undo: hand no `roundL` in index.ts.
  * THE CONE (the hit shape, which stays the rules': BUILD-57, point 8): the keys of the stage whose angle is
  * nearest are laid from the knight's place along the cone, at the size of the rules' length and made wider or
  * narrower by what is left of the angle, so the frost fills the cone of the rules and no more; nothing of a key
@@ -1511,7 +1522,7 @@ export const FROST_PLACES: { readonly madeBy: string; readonly muzzleL: readonly
  * keys lays nothing (until Dec 10, 2026 it was answered with the Frost Horn's gust; that fall-back is gone, O2533:
  * no line that is no weapon's asks a weapon's picture).
  */
-export function frostBreath(book: FrameBook, settings: SettingsOf, stages: readonly FrostStage[], places: { readonly muzzleL: readonly number[] } = FROST_PLACES): WorldPainter {
+export function frostBreath(book: FrameBook, settings: SettingsOf, stages: readonly FrostStage[], places: { readonly muzzleL: readonly number[] } = FROST_PLACES, roundL = 0): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (stages.length === 0) return;
     const asked = (item.arc * 2) / DEG;
@@ -1527,6 +1538,11 @@ export function frostBreath(book: FrameBook, settings: SettingsOf, stages: reado
     const bright = clamp01(settings(sink).brightness);
     if (bright <= 0) return;
     const k = item.size / stage.lengthL;
+    // along the cone the keys are stretched from the rider's round (the PICK is marked in the note over this painter); no round, or one
+    // as long as the stage's own length: from the cone's point, and then `along` is `k` to the letter
+    const round = roundL > 0 && roundL < stage.lengthL ? roundL : 0;
+    if (!(item.size > round)) return;
+    const along = (item.size - round) / (stage.lengthL - round);
     const half = (stage.deg * DEG) / 2;
     const wide = Math.tan(item.arc) / Math.tan(half);
     // right or left: a cone to the left is the right one's mirror, turned by what its direction lacks of straight left
@@ -1540,7 +1556,9 @@ export function frostBreath(book: FrameBook, settings: SettingsOf, stages: reado
     // the picture over it: what is wanting for the two as one to be `most`
     const second = under < most ? (most - under) / (1 - under) : 0;
     const lay = (name: string, f: { wL: number; hL: number; ax: number; ay: number }, alpha: number): void => {
-      if (alpha > 0) sink.picture(name, item.x, item.y, side * f.wL * k, f.hL * k * wide, rot, WHITE, alpha, f.ax, f.ay, false);
+      // the anchor that keeps the key's place `round` L from its own anchor at `round` L from the cone's point; at the stage's own reach the key's own
+      const ax = f.ax + (round / f.wL) * (1 - 1 / along);
+      if (alpha > 0) sink.picture(name, item.x, item.y, side * f.wL * along, f.hL * k * wide, rot, WHITE, alpha, ax, f.ay, false);
     };
     lay(names.whole, whole, under);
     if (t < FROST.outBy) lay(names.front, front, second);
