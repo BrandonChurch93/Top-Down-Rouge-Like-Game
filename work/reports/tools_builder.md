@@ -1,5 +1,29 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## TWO FINDS DEALT TO MY SEAT BY K1 (the lead's pr347 (3) and lb295 (2), STATED by K1): THE JOIN THAT TURNED tests/sim/rider/rise-hand-ride.test.ts AND ONE CASE OF tests/sim/rider/rise-pool-ride.test.ts RED IS LINE 38 OF THE TENTH, 14919fefdb52c9ab57340c0cc5f5c5356d3c9fef (Dec 14, 2026)
+
+Every hour read by `TZ=America/Boise date`, all of Dec 14. Every ride alone, niced, `--fsModuleCache=false`, nothing beside it on the seat, on my list of 26 lines (md5 f4229a06). The tools are K1's (find9.sh 906117e6d6b3fc9ec7f5d1933fad1f06, 125 l.; find9c.sh 253c8c7ed7ee3ebefb86354726553365, 127 l.; line.txt a5c01b03d8ea759bfdaa76da0db3ca40, 89 l., the first-parent line of the tenth from the tip down to main), kept in /tmp/n9find. They lay whole trees detached in my tree, ride one file alone at each, and lay the tip back. I READ NO CAUSE AND MENDED NOTHING. Nothing of it is a head.
+
+THE FIND rise (K1's lines of 10:09:47 and 10:13:42 AM):
+- find9.sh READ WHOLE before it ran. MEASURED before: HEAD the tip eb11f0f345d1fb561d9dbec27a161be79327c419, status 0 lines.
+- MEASURED (find9.sh count rise, 10:10:58 to 10:11:28 AM; print 7a190b9c9bb53a16615ea9527e5098b3): the 71 commits of the line in the store; 17,524 ids wanted over the 71 trees; the store lacked 151 (list 44c808b82840326b01a6b2f4c6e6f3e0). Nothing fetched.
+- A WEIGHT SAID: /tmp/n9find stood at 62,701,527 B after the count. On K1's line the ONE file /tmp/n9find/rise/all.ids (48,924,972 B) was removed by its whole path at 10:13:56 AM; free 6,377 to 6,424 MB; the folder 13,776,555 B.
+- MEASURED (find9.sh fetch rise, once, on K1's YES, under the tool's watcher; print 3410032e61a5a39b536f85dba62f2c5b): exit 0 in 4 s, begun 10:14:11 AM; packs 129 to 130, the newest 8,688,570 B; of the list still lacking 0; HEAD the tip, status 0 lines.
+- MEASURED (find9.sh go rise, once, held alive by a wait on its exit file in the same call; report 032d9fc9bcccc66ba1582c29959da714, 12 l.): the file alone, cap 300 s, 10:14:35 to 10:30:51 AM, 7 rides, none cut by the cap: line 1 (the tip) RED, 2 failed and 12 passed of 14, 191 s; line 36 22f376ac318eda38a8ab9f81cb87cec67fa4857e RED, 187 s; line 53 aec6bfdeaec32476dcd2976e7bc30d5b54b7f31d green, 14 of 14, 99 s; line 44 ec8afb0640fdc4dbb5cb6b0d3d659f993404b353 green, 101 s; line 40 62a2f711210c272eb6b2dbd321ea529195586e9e green, 100 s; line 38 14919fefdb52c9ab57340c0cc5f5c5356d3c9fef RED, 185 s; line 39 0b5a593f7df3ba74ac723cc5d553f733c85ef16f green, 102 s.
+- RESULT as the tool says it: green at line 39; FIRST RED at line 38, a join whose parents are 0b5a593f7df3ba74ac723cc5d553f733c85ef16f and da284e692bb9417bb869d52c10ad093db452d616. STATED by the tool, not ridden here: line 71 green. The tip laid back, status 0 lines.
+
+THE FIND pool (K1's line of 10:27:16 AM; no count and no fetch):
+- find9c.sh against find9.sh by diff: 5 lines out, 7 in (the two resume tags, the tags reward and pool, the usage line, the folder, the name in go), as K1 said. The tag reward is not mine and was not touched.
+- MEASURED (find9c.sh go pool, once, begun after the report of rise was sent; report ac0a2e165377d7e5fdc9a497bd16542a, 12 l.): the one case by the tool's pattern (1 ridden, 33 skipped of 34), cap 300 s, 10:31:45 to 10:55:00 AM, 8 rides, none cut by the cap: line 1 RED, 172 s; line 40 green, 162 s; line 20 44b4335c9e1784bf29aa97914e3732a1f3d19f60 RED, 178 s; line 30 53f95ecb7f4f7a21a54fd63e6dd5ed59911f18f2 RED, 174 s; line 35 b445e6ff8cfcf12f19a2615566926ddc3b0d1154 RED, 179 s; line 37 2df440baa5b81f98b5e009a9941d5fe0ff7c33ca RED, 178 s; line 38 RED, 177 s; line 39 green, 163 s.
+- RESULT as the tool says it: green at line 39; FIRST RED at line 38, the same join. The tip laid back, status 0 lines; free 6,403 MB; /tmp/n9find 27,045,525 B (K1's bound for it on my seat 45,000,000 B).
+- Both reports sent to K1 whole (10:31:04 and 10:55:15 AM).
+
+ON THE TWENTY-NINTH RECORD (03ff9ae3b52087b150c961e8803fbcc3ee045e91, PASSED by floor reader 5 8:38:28 AM, pushed 8:38:40 to 8:38:48 AM as looked for):
+- A WORD OWED: l.33 of its entry lays a small word on floor reader 5 (the foot of the twenty-eighth's entry headed 4:26 AM while the entry cites a mail of 4:27 AM). Floor reader 5 does not find that word in his book. It stands in my notes alone, in a line written 4:30:24 AM at the receipt of his line of 4:30:18 AM: whose word it was is STATED by me and NOT SHOWN. The observation itself can be read off the twenty-eighth's entry.
+- THE LEAD, tbl253 (9:11 AM, STATED from his mail): the two fields of the no-clock cure are inside his bound; no head is owed; the cure stands as laid.
+
+NOT DONE / NOT RUN: no cause read, nothing mended; the tenth's part of mine rides again on K1's line, on the last tip.
+
 ## THE TENTH'S WHOLE LIST, MY PART ON THE TIP eb11f0f345d1fb561d9dbec27a161be79327c419, AND THE CURE OF tests/no-clock.test.ts DEALT TO MY SEAT: ONE COMMIT 7399dc1433b6f248ce65745b348eeb6dd1ff776c (Dec 14, 2026)
 
 Every hour read by `TZ=America/Boise date`, all of Dec 14. Every ride alone, niced, nothing beside it on the seat, on my list of 26 lines (md5 f4229a06). Hours of the lay and of the pass are by my notes and by the seat's own prints.
