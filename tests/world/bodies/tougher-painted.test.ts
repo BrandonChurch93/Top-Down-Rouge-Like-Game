@@ -16,6 +16,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
+import { enemyCards } from '../../../src/data/index';
+import { bodyOfPlan } from '../../../src/world/bodies/plan';
 import { levelAfter, needsOf } from '../../../src/world/sheets/levels';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own, and none stands on
@@ -24,7 +26,7 @@ const LIMIT_MS = 120_000;
 vi.setConfig({ testTimeout: LIMIT_MS });
 
 const ROOT = join(__dirname, '..', '..', '..');
-const REGULARS = ['body-la1-boar-raider', 'body-la1-ogre-knight'] as const;
+const REGULARS = ['body-la1-boar-raider', 'body-la1-ogre-knight', 'body-la1-siege-sapper'] as const;
 /** The picture tool's models a take may name (the lead's word: every take names its model, never the default choice). */
 const MODELS = ['gpt_image_2_6_flare', 'gpt_image_2_6_sunburst', 'nano_banana_2_1', 'nano_banana_pro'];
 /** A pixel counts as paint above this alpha: make.py's own line (`paint`), a unit of the picture, not of the game. */
@@ -51,6 +53,49 @@ const paint = (rel: string): { width: number; height: number; tall: number } => 
   }
   return { width: p.width, height: p.height, tall: bottom + 1 - top };
 };
+
+// THE KEYS ON WHICH NO BODY STANDS (the lead's word of Dec 14, 2026, 3:15 AM MT, bod298a (2) and (3)): "the first gate
+// is asked of every key on which the body stands, and of no other", and such a key is told by the first of his two
+// roads of (3), said here in my words and not quoted: the game's own word, where the data already says that the body
+// dies at its own strike; then this file reads that, and no mark is needed in any part's files. The data
+// says it of a body in two fields of its own card (src/data/enemy-cards.json, the plan's words of
+// game-plan/ENEMIES-behaviours.md): the Strike names the still at which it dies (`Self dies at S<n>`) and the Recovery
+// says `no body left to hit or push`. Only a body whose card says BOTH has such keys, and they are only the keys of
+// its set `strike` behind that still and the keys of its set `recovery` (the lead's bounds). No key and no body is
+// listed in this file; every other clause is asked of those keys as it lies (bod298a (4)).
+const DIES_AT = /\bSelf dies at S(\d+)\b/;
+const NO_BODY_LEFT = 'no body left to hit or push';
+const STRIKE_SET = 'strike', RECOVERY_SET = 'recovery';
+interface CardWords { heading: string; strike: string; recovery: string }
+/** A body's cards as the data holds them: the headings its role plays (plan.ts, bodyOfPlan), each with those two fields. */
+const cardsOf = (look: string): CardWords[] => bodyOfPlan(look).cards.map((heading) => {
+  const card = enemyCards.find((c) => c.heading === heading);
+  return { heading, strike: card?.fields['Strike']?.raw ?? '', recovery: card?.fields['Recovery']?.raw ?? '' };
+});
+/** The keys on which no body stands, each with the data's own words that say so. */
+const noBodyKeys = (cards: CardWords[], sets: Record<string, string[]>): Map<string, string> => {
+  const gone = new Map<string, string>();
+  for (const c of cards) {
+    const said = c.strike.match(DIES_AT);
+    if (!said?.[1] || !c.recovery.includes(NO_BODY_LEFT)) continue;
+    // the stills of a set are its keys in their order: the keys behind the still it dies at
+    for (const key of (sets[STRIKE_SET] ?? []).slice(Number(said[1]))) gone.set(key, `${c.heading}, Strike: \`${said[0]}\``);
+    for (const key of sets[RECOVERY_SET] ?? []) gone.set(key, `${c.heading}, Recovery: \`${NO_BODY_LEFT}\``);
+  }
+  return gone;
+};
+/**
+ * The lead's bounds of bod298a (3), in my words: such a key is only a key of the strike behind its first or a key of the
+ * recovery. A word that points anywhere else is named by this, and the case that asks it turns red.
+ */
+const outOfBounds = (gone: Map<string, string>, sets: Record<string, string[]>): string[] => {
+  const [, ...behind] = sets[STRIKE_SET] ?? [];
+  const may = new Set([...behind, ...(sets[RECOVERY_SET] ?? [])]);
+  return [...gone.keys()].filter((key) => !may.has(key));
+};
+/** The keys that are asked the plan's first gate and do not clear its line. */
+const underFirstGate = (g: Gates, gone: Map<string, string>): string[] =>
+  Object.entries(g.keys).filter(([key, row]) => !gone.has(key) && row.pairGreyPct < g.lines.pairGreyPct).map(([key]) => key);
 
 describe.each(REGULARS)('%s: its tougher form', (regular) => {
   const plain = join('assets-src', regular);
@@ -161,10 +206,17 @@ describe.each(REGULARS)('%s: its tougher form', (regular) => {
     for (const [key, row] of Object.entries(g.keys)) expect(row.floorSepPct, key).toBeGreaterThanOrEqual(g.lines.floorSepPct);
   });
 
-  it('clears the plan\'s first gate on every key: it differs from the regular\'s key of the same name', () => {
-    // the lead's ruling of Dec 5, 2026, 10:04 AM MT: "no held list and no judge moved"
+  it('clears the plan\'s first gate on every key on which the body stands: it differs from the regular\'s key of the same name', () => {
+    // the lead's ruling of Dec 5, 2026, 10:04 AM MT: "no held list and no judge moved": it stands for every key on which
+    // the body stands (the lead, Dec 14, 2026, 3:15 AM MT, bod298a (2): "the judge is not moved, and this is no held
+    // list"). A key on which no body stands is told by the game's own word alone (noBodyKeys, above) and is NEVER
+    // SILENT: each is printed here by its name with the data's words that say so.
+    const look = first().looks[0]!;
+    const gone = noBodyKeys(cardsOf(look.look), look.sets);
+    for (const [key, why] of gone) console.info(`${regular}-tougher ${key}: the plan's first gate is NOT ASKED, no body stands on this key (${why})`);
     const g = gates();
-    expect(Object.entries(g.keys).filter(([, row]) => row.pairGreyPct < g.lines.pairGreyPct).map(([key]) => key)).toEqual([]);
+    expect([...gone.keys()].filter((key) => !Object.hasOwn(g.keys, key))).toEqual([]);
+    expect(underFirstGate(g, gone)).toEqual([]);
   });
 
   it('every take in original/ was asked by a row that names its model, and every row has its take', () => {
@@ -203,5 +255,53 @@ describe.each(REGULARS)('%s: its tougher form', (regular) => {
     }
     // the control: the first figure's own factor is NOT the sheet's on every sheet (were it, this test would hold nothing)
     expect(Object.values(mine.size.sheets).some((row) => row.factor !== row.firstFigureFactor)).toBe(true);
+  });
+});
+
+describe('the keys on which no body stands are told by the game\'s own word alone (the lead, bod298a (3))', () => {
+  const lookOf = (regular: string): Look => json<Part>(join('assets-src', regular, 'part.json')).looks[0]!;
+  /** A MADE record of gates in which every key lies under a made line: no file's, no measure of the game. */
+  const allUnder = (names: string[]): Gates => ({
+    lines: { pairGreyPct: 1, floorSepPct: 0, heightWithin: 0 },
+    keys: Object.fromEntries(names.map((name) => [name, { pairGreyPct: 0, floorSepPct: 0, taller: 0, sha256: '', regularSha256: '', passes: false }])),
+  });
+
+  it.each(REGULARS)('%s: such keys are only keys of its strike behind its first and keys of its recovery; MADE CONTROL: less one of the two sentences every key is asked', (regular) => {
+    const look = lookOf(regular);
+    const cards = cardsOf(look.look), gone = noBodyKeys(cards, look.sets);
+    const all = [...new Set(Object.values(look.sets).flat())].sort();
+    expect(outOfBounds(gone, look.sets), 'a word that points elsewhere than behind the first of the strike or into the recovery').toEqual([]);
+    // with the body's own cards a record that lies under the line on every key is named red on every key but those
+    const under = allUnder(all);
+    expect(underFirstGate(under, gone).sort()).toEqual(all.filter((key) => !gone.has(key)));
+    // THE MADE CONTROL: the same cards less ONE of the two sentences: no key is left unasked, and the record is red on all
+    const less: ((c: CardWords) => CardWords)[] = [
+      (c) => ({ ...c, strike: c.strike.replace(DIES_AT, '') }),
+      (c) => ({ ...c, recovery: c.recovery.replace(NO_BODY_LEFT, '') }),
+    ];
+    for (const cut of less) {
+      const made = noBodyKeys(cards.map(cut), look.sets);
+      expect([...made.keys()]).toEqual([]);
+      expect(underFirstGate(under, made).sort()).toEqual(all);
+    }
+  });
+
+  it('MADE CONTROL: a word that points elsewhere is caught: a made card whose body dies before its first still would take the first key of the strike, and that key is named', () => {
+    // MADE: no body's sets and no body's card; the words of the two sentences are the plan's, the stills are made
+    const sets: Record<string, string[]> = { [STRIKE_SET]: ['made-1', 'made-2'], [RECOVERY_SET]: ['made-3'], other: ['made-4'] };
+    const card = (strike: string): CardWords => ({ heading: 'a made card', strike, recovery: NO_BODY_LEFT });
+    const atFirst = noBodyKeys([card('Self dies at S1')], sets);
+    expect([...atFirst.keys()]).toEqual(['made-2', 'made-3']);
+    expect(outOfBounds(atFirst, sets)).toEqual([]);
+    const before = noBodyKeys([card('Self dies at S0')], sets);
+    expect(outOfBounds(before, sets)).toEqual(['made-1']);
+    // and a key of no such set, were one ever named, is caught as well
+    expect(outOfBounds(new Map([['made-4', 'made']]), sets)).toEqual(['made-4']);
+  });
+
+  it('the control holds something: a body of this file\'s list has such keys, and one has none', () => {
+    const counts = REGULARS.map((regular) => noBodyKeys(cardsOf(lookOf(regular).look), lookOf(regular).sets).size);
+    expect(counts.some((n) => n > 0)).toBe(true);
+    expect(counts.some((n) => n === 0)).toBe(true);
   });
 });
