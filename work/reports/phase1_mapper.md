@@ -1,5 +1,44 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 14, 12:27 AM MT: picks 2842 to 2845 dealt; the mails of 12:05 AM to 12:25 AM ledgered whole (batch 1821); the store of rev 340 built, its page not yet made; row O3864 not made
+
+Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me; of git I asked the names of main and of my own two branches at the source and nothing else. No PICK of the plan was made by hand in the game; the picks below are the keeper's own, of the list alone, each with its reason.
+
+- Free disk 4302 MB at the writing of this record (MEASURED).
+- The record before this one: a9a9a11194b263bb36c7f88ec08aa195d2315afd on agent/parts, pushed 12:06 AM MT, Dec 14 and read back at the source.
+- THE STORE OF REV 340 IS BUILT, NOT PUSHED (MEASURED by its script, exit 0): 3,853 rows, 1,588 open, 2,265 closed; 22 closes laid, 2 new rows (O3862, O3863). The page is not made; rev 339 (9afd5b12259a21c9a42b7e23c7147f692c0fafc3) is the newest rev at the source.
+
+### MY PICKS of this stretch that reach a row or the list (each with its reason)
+
+- FOUR PICKS DEALT, six lots each: 2842 (floor reader 10: local reads of his tree of main), 2843 (floor reader 8: second readings, the planning batch as a draft, the look list as a draft), 2844 (floor reader 4), 2845 (floor reader 5). Reason: the readers first, six lots at once (kp134); floor reader 4 asked at 12:19:47 AM and floor reader 5 at 12:21:47 AM, both served in one call at 12:24 AM.
+- ROW O3864 IS NOT MADE: the lead's mp246 takes back the row his mp245 asked (if it is not made yet, it is not made). The number, set aside at 12:04 AM, is not used again. The cell of row O1978 at rev 340 says so; the cell on mp246 and mp247 is of rev 341, asked of floor reader 5 first (LOT DCA).
+- THE CELLS THE LEAD ORDERS BY kp158 (3) (row O3315), by mp247 (row O1978) and by pr322 (5) with br231 (4) (row O3863) are cells of rev 341: each came after the freeze, each is written by a reader first (LOTS DBZ, DCA, DCB). Reason: a cell of mine alone has no second reader.
+- O2803, which of the two expected fails is the lead's one: floor reader 4 (LOT DBF) and floor reader 10 (LOT DBK) both find his word fits both; it goes to the lead with rev 340, kind (f).
+- The boss roles builder's FIND A is laid on row O2473 since rev 340, a closed row whose close it does not move; whether it gets a row of its own is picked at rev 341 with his FINDS E, J and K, after floor reader 4's LOT DBY.
+- The second sight of floor reader 5's LOT DBB (the fill of the experience bar asked by name in no test he found) rides in the same row as its opening. Reason: one row a test file.
+- kp159 (6): no row of the 42 leaves Brandon's column before the lead has read floor reader 8's sheet; nothing of it is turned at rev 340.
+
+### MY FAULTS of this stretch
+
+- A number (O3864) was set aside for a row whose ruling was turned ten minutes later; the number is lost, no row is.
+- The lead's kp156 was named in pick 2837 and not attached; mended by my letter to floor reader 7 at 12:08 AM.
+- The path of floor reader 10's fifth find was wrong in my file of the finds; the file stands at tests/sim/weapons/stops_shots.test.ts (his LOT CZL, floor reader 8's LOT DBR).
+- The lot name DBY of pick 2844 has no rows file while DBZ has one: the order of the names is not the order of the files; the letter says which is which.
+- The freeze line of rev 340 says fifty-six minutes where the clocks give fifty-one; said on the page of rev 340.
+
+### NOT DONE
+
+- The page, push and hand-in of rev 340; the third file work/OWED-LEFT-3.md; the look list of Phase 3 as a section of its own on the page.
+- The numbers for the finds (floor reader 10's five, the boss roles builder's, the core math builder's two, the find on tools/browser.mjs) and for the new rows of kp155 (3) and kp156 (1); the planning batch as a file; the ONE letter to K1 of the rides; the letters to the app's builder, the riders builder, floor reader 2, the sample mapper, the kit builder, the core math builder, the scene builder and the boss roles builder.
+- My read of the two doubts of O2638 for the lead (floor reader 7's LOT DAH came at 12:26 AM MT, Dec 14, saved whole, not yet read by me and not yet ledgered).
+
+### My picks and what I sent, as the ledger holds them (each pick with its reason; the plan line where one stands)
+
+- PUSHED 12:06 AM, Dec 14 MT (clock read in the call of the push): the record a9a9a11194b263bb36c7f88ec08aa195d2315afd on agent/parts, one commit over cf57d3f21fa0a1b7cf4f8c1daa83fdd8ae01bdfd, work/reports/phase1_mapper.md alone; main read at the source before the push as 48c727d8190b75617725200e34f229c76987478a (MEASURED, lsr_rec0010.txt, exit 0); the trailer check from that sha to HEAD: 282 commits, none with an empty trailer (MEASURED); read back at the source equal (MEASURED).
+
+- KEEPER, Dec 13 (this line written 12:26 AM MT, Dec 14): forty-seven lines ledgered, of rev 341 (they came after the freeze of rev 340, 11:39 PM MT, Dec 13); rev 340 is NOT PUSHED at this hour: its store is built (3,853 rows, 1,588 open, MEASURED by its script), its page is not made; the readers and the asking seats went first (kp134). ROW O3864, SET ASIDE at 12:04 AM for the lead's mp245, IS NOT MADE: the lead's mp246 takes the row back (if it is not made yet, it is not made); the number is not used again. MY FAULTS, said here: (1) a number was set aside for a row before its ruling stood an hour. (2) the lead's kp156 was named in pick 2837 and not attached; mended by my letter m772. (3) the path of floor reader 10's fifth find was wrong in my file of the finds; the file stands at tests/sim/weapons/stops_shots.test.ts (his LOT CZL). (4) one command of mine printed the whole file of the rows set aside into my own context; no harm to a tree, a waste. (5) floor reader 4's ask of 12:19:47 AM was served at 12:24 AM, inside the ten minutes; floor reader 5's ask of 12:21:47 AM in the same call. (6) the lot name DBY of pick 2844 names no rows file (three openings from the boss roles builder's finds); its row lot is DBZ. MY PICKS: (a) the three lines of kp158 (3), mp247 and br231 (4) are cells of rev 341, each asked of a reader first (LOTS DBZ, DCA, DCB). (b) the boss roles builder's FIND A is laid on row O2473 since rev 340 by the ledger's line bossroles_2322d13, a closed row whose close it does not move; whether it gets a row of its own is picked at rev 341 with his FINDS E, J and K, after floor reader 4's LOT DBY. (c) the second sight of floor reader 5's LOT DBB rides in the same row as its opening, one row a test file. (d) O2803, which of the two expected fails: to the lead with rev 340, kind (f). (e) kp159 (6): no row of the 42 leaves Brandon's column; nothing of it is turned at rev 340. NOT DONE: the page of rev 340 and its push; the one letter to K1 of the rides; the letters to the owners named in my record. Counters: next pick 2846; next lot DCG; next free row O3865; next letter copy m777; next batch 1822.
+
+
 ## Dec 14, 12:05 AM MT: picks 2835 to 2841 dealt; the mails of 11:43 PM to 12:04 AM ledgered whole (batch 1820); row O3864 set aside; the store of rev 340 not yet built
 
 Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me; of git I asked the names of main and of my own two branches at the source and nothing else. No PICK of the plan was made by hand in the game; the picks below are the keeper's own, of the list alone, each with its reason.
