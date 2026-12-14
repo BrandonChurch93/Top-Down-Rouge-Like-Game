@@ -8,6 +8,60 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 14, 2026, 5:56 AM MT, ROW O1426: THE TOUGHER SIEGE SAPPER (EN7-5): NINE TAKES, SEVEN WORKING SHEETS, NOT BAKED; THREE ROWS ON THE PASSED LIST; FOUR HEADS AT ORIGIN, THE LAST TWO RED BY NAME
+
+NOT A REV. The body waits red for its look sample, as the tougher Boar Raider does (the lead's bod297a (1), bod300a (4) of Dec 14, 5:12 AM MT). Working pictures: the look sample of Phase 3 is not approved, no key is called passed, no picture is finished. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE HEADS, each PASSED by floor reader 2 by its full sha, at origin on `agent/world-bodies-o1607` since 5:54:34 AM MT (ONE push on K1's line, forward, no force; the name stood at 17d783c3c7289d055ea34af559e313b5f24650c1 before):
+
+| head | what it holds | state |
+|---|---|---|
+| 4755e93a5de22044b70f0c726770de0aab7d571b | the failing test of this body; the keys on which no body stands, by the game's own word (`tests/world/bodies/tougher-painted.test.ts`) | red, a failing test first |
+| d7ce8810a7c29f452e6846fe0e069eebd36a58ad | the failing test of the fit: a sheet's one factor is fitted from the keys on which the body stands (the same file) | red, a failing test first |
+| 0b341641ac643f5fd268397f12fed51981f78776 | `assets-src/body-la1-siege-sapper-tougher/` (98 files, new) and the body's name on RULED and RECORD_OWED of `tests/world/bodies/baked.test.ts` | RED BY NAME: nine cases, each with its cause in the commit's message |
+| 43ed041063367e1cd43aae193b52f8e607fc2561 | three rows on the passed list of `pipeline/art/held.json` (the lead's bod301a) and one line of the body's RECIPE.md | RED BY NAME: eight cases, the same but the danger test's |
+
+WHERE THE BODY STANDS (the whole of it is `assets-src/body-la1-siege-sapper-tougher/RECIPE.md`; nothing of it is typed anew here):
+- Nine takes of the body's sixteen are spent, each naming its model in the call; seven sheets are kept as working pictures; the wind-up's first take and the recovery's first take are entered and not kept. Seven takes are left and none is asked: no take of this body without a new word of the lead.
+- THREE DEBTS NAMED FOR THE LOOK SAMPLE by the lead's bod300a: the first two keys of the wind-up, NOT PASSED by the plan's first gate (their figures in RECIPE.md and gates.json); the smoke of the strike's third key, not as his words ask. My pick for the wind-up was NOT taken. The recovery is closed, its second take kept, with its five debts.
+- Not baked: `baked/` holds no picture while a key the first gate is asked of is red. The part is in no pack and no round.
+- make.py is the Boar Raider's tougher form's with the fit of a sheet turned (the lead's bod298a, bod299a (3) and (4)): which keys carry no body it reads from the game's own data; none is listed.
+
+MEASURED by the bodies builder, each file alone, each ride once (the whole `npm test`: NOT RUN):
+- `tests/world/bodies/tougher-painted.test.ts`, behind the folder's last write, 5:25 AM MT: 54 cases, 6 FAILED, 48 passed (this body's three and the Boar Raider's three).
+- `tests/world/bodies/baked.test.ts`, 5:26 AM MT: 39 cases, 2 FAILED, 37 passed (the two bodies' one case each).
+- `tests/world/bodies/danger.test.ts`: RED at 5:23 AM MT, 7 cases, 1 FAILED, 6 passed; behind the three rows, 5:42:56 to 5:43:12 AM MT: 7 passed of 7.
+- `tests/data/passed-packs.test.ts`, 5:43:29 to 5:43:30 AM MT: 2 passed of 2. Floor reader 2's fact: it skips every part whose pack lies in public/assets, and la1 lies there; it says little of the three rows.
+- The type check: clean, 5:06 AM MT, once, before commit 0b341641; no .ts file is turned after it.
+- NOT RIDDEN: `tests/world/sheets/passed.test.ts`, the packer's whole check and the test that holds the three rows. K1 gave it no bound on this machine; by the lead's bod302a (2) the round that takes the piece rides it before main moves. That it is green at this head: UNKNOWN.
+- The two red tests were not ridden again at 43ed0410: their last ride is of 5:25 to 5:26 AM MT.
+
+THE DANGER FINDING (the keeper's row O3890). `danger.test.ts` asks a frame in its pack of every part that says `dangerTest` and is not on the passed list; the three painted tougher forms (Ogre-Knight, Boar Raider, Siege Sapper) say the word and lie in no pack. That the test was red at origin before my heads is RECKONED, not ridden. I offered two cures and picked the second; THE LEAD RULED THE FIRST (bod301a, 5:29 AM MT): one row each on the passed list, each with his why; a row leaves on his word alone; no word of the test is turned, the word stays in the three part files. The data builder's ONE read: YES for the file at md5 84354062aaa2328a3d250539eebde36f (5:45:53 AM MT); that the three folders hold a part.json is STATED by me to him, measured by `ls` on my tree. THE COUNT: ten rows stood on this branch, not the nine of bod301a (the tenth, the Battering Rammer's tougher form, of 21b72f58e; its word, STATED by its own why: the lead's mails of Dec 12, 2026, 6:11 and 6:27 AM MT); thirteen now.
+
+SLIPS, all mine but where said:
+- SLIP 63 AND ITS CAUSE (commit 17d783c3c7289d055ea34af559e313b5f24650c1, the report alone): the close's print held 11 lines where 10 were looked for. I stopped, told K1 first and floor reader 2 then, and mended nothing. THE CAUSE, read in the texts: the closing tool takes the lines of a commit that begin with `parent `; a line of my message began with that word, so the tool took it for a second parent. The commit has ONE parent (MEASURED by a read; floor reader 2 made the commit anew from its texts and read the same sha). K1's ruling of 2:13:58 AM MT: the commit STANDS, nothing amended; since then no line of a message of mine begins with a head word of a commit.
+- THE LEAD'S mp248 (3) and (4), 2:09 AM MT, carried: the find at the tougher Ogre-Knight's first still of the tell is taken as a working pick, no cure and no take, for the eye at the look sample; a head that ends red on the tougher Boar Raider's rows alone is taken as such, NOT a finished head, and nothing lands from it before its look sample.
+- SLIP 64 (2:31 AM): one git READ typed without the two flags. It printed one short sha; the status after, under the flag, was as before. Told to K1 and floor reader 2 at 2:33 AM MT. Nothing mended.
+- SLIP 65 (2:33 AM): I typed the sum of a diff by hand in a mail and typed it wrong (the paper attached to the same mail held the true one). A sum is copied from its print, never typed.
+- SLIP 66 (3:53 AM): a look for live processes before a ride was not named to K1 beforehand; he noted it.
+- SLIP 67 (4:06 AM): a mail of one word, sent to K1 by mistake; corrected at once.
+- SLIP 68 (4:29 AM): I gave small-sheet.py as 163 lines, unmeasured; it has 186. Floor reader 2 counted it.
+- SLIP 69 (4:36 AM): the failing test's paper said "50 cases become 53"; by his count 54. A count by hand.
+- SLIP 70 (4:39 AM): a ride's looked-for count was reckoned from a ride that lay BEFORE the maker's run. MEASURED then: 54 cases, 10 failed, 44 passed. A STOP by the count, to K1 first; nothing mended, not run again.
+- 5:13 AM (his finds in RECIPE.md's first text): his hour mail written as of 5:08 AM, it went at 5:07:40 AM; all five of the recovery's debts given as his, the fourth (the speck) was mine; "below, the wind-up" where the section lies above. Turned before the laying.
+- 5:46:56 AM, A STOP: the commit's first text ended 7 at its `git add`: the store's own exclude file names `pipeline/art/` (not mine, not touched); git staged the tracked file, warned and ended 1. Nothing committed, nothing mended. By K1 and floor reader 2: a second text with NO add that held the staged list, the counts and the two staged ids before the one commit (5:50:03 AM MT). My paper had not asked what the store ignores.
+- The count's line of take 7 says "strike 1 of 1" (bod298a (1)); bod300a (3) speaks of two takes left of that sheet. Both are written as they stand, nothing reckoned between them.
+
+NOT DONE:
+- The look sample: no eye has judged the 23 keys at the size of the game but for the recovery's three (the small sheet) and the strike's two with no body (floor reader 2's look on flat tones). No figure of the look is held as a pass.
+- ASSETS.md carries no row for the takes of the three painted tougher forms: owed by me for all three.
+- Whether a painted tougher form needs the cure of `assets-src/body-common/rim-gaps.py`: UNKNOWN, not read.
+- Which other test files that read assets-src from the disk the new folder turns red: UNKNOWN beyond the four ridden above.
+- The capture builder's line of 5:42:26 AM MT (nothing asked): `assets-src/body-ice/proof/turn-measures.json`, a record, names a judged ride that left with the tenth cut of the stored rides. Whether that measure is taken anew on a ride the tree holds is the lead's and mine to say once the tenth is in.
+- No picture is attached: no new picture was made since the recovery's small sheet of 4:34 AM MT, read by floor reader 2 (his last word on it 4:36:48 AM MT).
+
+NEXT: the Camp Looter's tougher form (EN8-5), then the Rookery Gargoyle's and the Crow Swarm's; the Gargoyle Hound last; the Boar Raider and the Siege Sapper wait for their look sample.
+
 ## Dec 14, 2026, 2:07 AM MT, ROW O1426: THE TOUGHER OGRE-KNIGHT (EN7-3): EIGHT WORKING SHEETS, BAKED; ITS HEAD AT ORIGIN, RED BY THE BOAR RAIDER'S ROWS ALONE
 
 STATE: origin `agent/world-bodies-o1607` = 8967316024307220c71925a4e40681646b42beb9 (pushed 2:06:37 to 2:06:44 AM MT,
