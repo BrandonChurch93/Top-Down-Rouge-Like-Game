@@ -1,0 +1,224 @@
+{
+ "madeBy": "assets-src/fx-frost/reach_sheet.py; never typed by hand",
+ "ride": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.json",
+ "sets": {
+  "before": {
+   "720": "bd3dd8e41dfc0deeb69cf754fcba871e",
+   "722": "c7fb18149d7ada12f4b64bb79c778842",
+   "724": "87febc8d4a8af265d2e9150e7ba3da92",
+   "726": "befa264705e00a1300b904839357f834",
+   "1443": "ee163ff3f24e5b1d39f9c19c67906ce6"
+  },
+  "after": {
+   "720": "bd3dd8e41dfc0deeb69cf754fcba871e",
+   "722": "8e870c0bfaa8f16ea110533cb9b7904e",
+   "724": "e33f96a7c85fa4c47dfa95959662550a",
+   "726": "a19d05c993f04bf88959d248158b1ce9",
+   "1443": "6343efdff322af49dc7ecfc3f231cc25"
+  },
+  "without": {
+   "720": "bd3dd8e41dfc0deeb69cf754fcba871e",
+   "722": "1b8287026791702e27fa5de9b369735c",
+   "724": "dd03ff14da29d23d80264a5e4d614784",
+   "726": "35e4d838fe0a009c2d49a9ac02c7b39c",
+   "1443": "3cb118a1f42bc9dcd9775ecdc51be992"
+  }
+ },
+ "how": {
+  "seen": 12,
+  "roomPx": 3,
+  "middleDeg": 4.0,
+  "knightL": 0.9,
+  "padL": 0.3,
+  "times": 2
+ },
+ "trees, STATED by the one who ran it": {
+  "before and without": "3176ead3ea90adee61eb67de04b4ce0555e22757",
+  "after": "9055f013241d7e9014b199ccfc8dd6b023f107cc"
+ },
+ "riderBodyRadiusL": 0.36,
+ "theStagesOwnLengthL": 1.6,
+ "breaths": [
+  {
+   "ruledTick": 721,
+   "what": "aimed down and to the left",
+   "wayDeg": 112.51,
+   "halfAngleDeg": 22.5,
+   "reachL": 2,
+   "reachAsAShareOfTheStagesOwn": 1.25,
+   "pxPerL": 106.66666666666667,
+   "ticks": [
+    {
+     "tick": 720,
+     "listed": false,
+     "before": {
+      "pxSeen": 0
+     },
+     "after": {
+      "pxSeen": 0
+     }
+    },
+    {
+     "tick": 722,
+     "listed": true,
+     "before": {
+      "pxSeen": 12446,
+      "beginsOnTheMiddleL": 0.456,
+      "beginsL": 0.574,
+      "nearestSeenPxL": 0.13,
+      "reachShare": 0.972,
+      "insideShare": 0.9858
+     },
+     "after": {
+      "pxSeen": 13151,
+      "beginsOnTheMiddleL": 0.366,
+      "beginsL": 0.496,
+      "nearestSeenPxL": 0.13,
+      "reachShare": 0.969,
+      "insideShare": 0.9865
+     }
+    },
+    {
+     "tick": 724,
+     "listed": true,
+     "before": {
+      "pxSeen": 13219,
+      "beginsOnTheMiddleL": 0.459,
+      "beginsL": 0.566,
+      "nearestSeenPxL": 0.121,
+      "reachShare": 0.985,
+      "insideShare": 0.9853
+     },
+     "after": {
+      "pxSeen": 13792,
+      "beginsOnTheMiddleL": 0.408,
+      "beginsL": 0.531,
+      "nearestSeenPxL": 0.121,
+      "reachShare": 0.981,
+      "insideShare": 0.9859
+     }
+    },
+    {
+     "tick": 726,
+     "listed": true,
+     "before": {
+      "pxSeen": 10342,
+      "beginsOnTheMiddleL": 0.507,
+      "beginsL": 0.709,
+      "nearestSeenPxL": 0.136,
+      "reachShare": 0.975,
+      "insideShare": 0.9976
+     },
+     "after": {
+      "pxSeen": 10792,
+      "beginsOnTheMiddleL": 0.504,
+      "beginsL": 0.67,
+      "nearestSeenPxL": 0.136,
+      "reachShare": 0.971,
+      "insideShare": 0.9977
+     }
+    }
+   ],
+   "cutPx": [
+    772,
+    426,
+    1095,
+    823
+   ]
+  },
+  {
+   "ruledTick": 1441,
+   "what": "aimed level, to the right",
+   "wayDeg": 0.0,
+   "halfAngleDeg": 22.5,
+   "reachL": 2,
+   "reachAsAShareOfTheStagesOwn": 1.25,
+   "pxPerL": 106.65165402109399,
+   "ticks": [
+    {
+     "tick": 1443,
+     "listed": true,
+     "before": {
+      "pxSeen": 14102,
+      "beginsOnTheMiddleL": 0.461,
+      "beginsL": 0.64,
+      "nearestSeenPxL": 0.456,
+      "reachShare": 0.982,
+      "insideShare": 0.9291
+     },
+     "after": {
+      "pxSeen": 14820,
+      "beginsOnTheMiddleL": 0.376,
+      "beginsL": 0.566,
+      "nearestSeenPxL": 0.368,
+      "reachShare": 0.978,
+      "insideShare": 0.9325
+     }
+    }
+   ],
+   "cutPx": [
+    819,
+    457,
+    1193,
+    714
+   ]
+  }
+ ],
+ "theStillsDiffer": [
+  {
+   "tick": 720,
+   "listed": false,
+   "before against after, px that differ": 0,
+   "before against without, px that differ": 0,
+   "after against without, px that differ": 0
+  },
+  {
+   "tick": 722,
+   "listed": true,
+   "before against after, px that differ": 14636,
+   "before against without, px that differ": 14207,
+   "after against without, px that differ": 14992
+  },
+  {
+   "tick": 724,
+   "listed": true,
+   "before against after, px that differ": 14755,
+   "before against without, px that differ": 14465,
+   "after against without, px that differ": 15041
+  },
+  {
+   "tick": 726,
+   "listed": true,
+   "before against after, px that differ": 13930,
+   "before against without, px that differ": 13842,
+   "after against without, px that differ": 14404
+  },
+  {
+   "tick": 1443,
+   "listed": true,
+   "before against after, px that differ": 14958,
+   "before against without, px that differ": 15525,
+   "after against without, px that differ": 16247
+  }
+ ],
+ "sheet": [
+  {
+   "file": "Dusk Knight - The mounts frost breath stage 1 at a grown reach before and after the cure that is code beside the same ticks without the look Borderland Keep level 1 the computer a working look page 1 of 2 - 2447x3481.jpg",
+   "bytes": 2229914,
+   "px": [
+    2447,
+    3481
+   ],
+   "md5": "02607abce10e0168a43625a04cf96521"
+  },
+  {
+   "file": "Dusk Knight - The mounts frost breath stage 1 at a grown reach before and after the cure that is code beside the same ticks without the look Borderland Keep level 1 the computer a working look page 2 of 2 - 2447x2501.jpg",
+   "bytes": 828167,
+   "px": [
+    2447,
+    2501
+   ],
+   "md5": "ef9765d39f8ea73c3c271c90ebdfaf9d"
+  }
+ ]
+}
