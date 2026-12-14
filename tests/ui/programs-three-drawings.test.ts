@@ -5,9 +5,10 @@
 // the three drawings is measured in a ride with no program made inside it, or a test holds it"; the packs'
 // order, NO WAIT INSIDE A RIDE).
 // HOW: the library's own renderer (`createStage` of src/core/renderer.ts, as the app makes it) stands on a MADE
-// CARD: a card that answers every question the library asks of one and draws nothing. The recorder of the
-// programs check (tests/ui/programs-made.mjs, the same text the built page is given) is laid on that card's
-// class, so every program the library asks the card to link is kept with the step told last. Before the
+// CARD (tests/ui/made-card.ts): a card that answers every question the library asks of one and draws nothing.
+// The recorder of the programs check (tests/ui/programs-made.mjs, the same text the built page is given) is
+// laid on that card's class, so every program the library asks the card to link is kept with the step told
+// last. Before the
 // ride's first step the stage draws what the app draws before it: the land's first picture with no step
 // taken (the scene's own warm pictures stand in it) and the painter's root, after whose first drawing the
 // painter gives the renderer its programs' picture (src/ui/paint.ts, PROGRAMS_BEFORE_A_RIDE). Then the step
@@ -50,6 +51,7 @@ import type { Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { CENSER_FRAME } from '../../src/world/effects/open';
 import { READS_FILES_MS } from './fit/patience';
+import { Context, FIRST_WORD, Older, cardOf } from './made-card';
 import { FIRST_STEP, KEEP, judge, recorder } from './programs-made.mjs';
 import { PCT, SHOWN, WINDOWS, barBound, barState, fightOfKind, windowOf } from './stills/over3.case';
 
@@ -81,10 +83,6 @@ type Flat = typeof import('../../src/scenes/level/flat-picture');
 interface Made { step: number; ended: boolean; screen: string | null; texts: string[]; links: number }
 interface Seen { list: Made[]; step: number; ended: boolean; screen: string | null }
 
-/** The made card's own numbers: what it answers of every limit, how fine it says it counts, and the first of the numbers it names its words by. No number of the game. */
-const LIMIT = 16;
-const PRECISION = 23;
-const FIRST_WORD = 1;
 /** The time of a test that makes a stage and draws a few pictures on it, and of the one that reads the packs (the least of a test that reads carried files). No number of the game. */
 const DRAWS_MS = READS_FILES_MS;
 /** The test's own sizes of the made smoke and of where the foe stands, in the knight's body. No number of the game. */
@@ -106,69 +104,6 @@ const REGULAR = PHASE_1_BODIES.find((spec) => spec.form === 'regular')!;
 const FURTHER_LOOKS = levelLooks(LEVEL).filter((row) => row.form === REGULAR.form && row.picture === FURTHER_PICTURE).map((row) => row.look);
 /** The Censer's id of the data: the look its smoke is listed by. */
 const CENSER = 'censer';
-
-/**
- * The card's class: the three calls the recorder reads stand on it by name; every other question is answered
- * by `cardOf`. It keeps the programs in the order of their first link (the order of the recorder's list), the
- * program in use, and, while `counts`, the corners it is given to draw by each.
- */
-class Context {
-  readonly linked: object[] = [];
-  readonly corners = new Map<object, number>();
-  counts = false;
-  private used: object | null = null;
-  shaderSource(_shader: object, _text: string): void { /* the card keeps no text: the recorder does */ }
-  attachShader(_program: object, _shader: object): void { /* the card keeps no part: the recorder does */ }
-  linkProgram(program: object): void { if (!this.linked.includes(program)) this.linked.push(program); }
-  useProgram(program: object | null): void { this.used = program; }
-  private given(count: number): void { if (this.counts && this.used !== null) this.corners.set(this.used, (this.corners.get(this.used) ?? 0) + count); }
-  drawElements(_mode: number, count: number): void { this.given(count); }
-  drawArrays(_mode: number, _first: number, count: number): void { this.given(count); }
-  drawElementsInstanced(_mode: number, count: number): void { this.given(count); }
-  drawArraysInstanced(_mode: number, _first: number, count: number): void { this.given(count); }
-}
-/** The older card's class, which the library asks its adapter for to tell the two apart: nothing is one. */
-class Older {}
-
-/** A made card: it answers every question the library asks of a card and draws nothing. */
-function cardOf(canvas: object, width: number, height: number): Context {
-  const named = new Map<string, number>([['NO_ERROR', 0], ['NONE', 0], ['ZERO', 0]]);
-  const word = (name: string): number => {
-    let n = named.get(name);
-    if (n === undefined) { n = FIRST_WORD + named.size; named.set(name, n); }
-    return n;
-  };
-  // The counts the library asks of a linked program: the made card tells of none.
-  const COUNTS = ['ACTIVE_UNIFORMS', 'ACTIVE_ATTRIBUTES', 'ACTIVE_UNIFORM_BLOCKS'];
-  const answers: Record<string, (...a: unknown[]) => unknown> = {
-    getParameter: () => LIMIT,
-    getExtension: () => null,
-    getSupportedExtensions: () => [],
-    getContextAttributes: () => ({ alpha: true, antialias: false, depth: true, stencil: true, premultipliedAlpha: true }),
-    getShaderPrecisionFormat: () => ({ precision: PRECISION, rangeMin: PRECISION, rangeMax: PRECISION }),
-    getProgramParameter: (_program, name) => (COUNTS.some((count) => word(count) === name) ? 0 : true),
-    getShaderParameter: () => true,
-    getShaderInfoLog: () => '',
-    getProgramInfoLog: () => '',
-    getError: () => 0,
-    isContextLost: () => false,
-    checkFramebufferStatus: () => word('FRAMEBUFFER_COMPLETE'),
-    getAttribLocation: () => 0,
-    getUniformBlockIndex: () => 0,
-    getUniformLocation: () => ({}),
-  };
-  const fixed: Record<string, unknown> = { canvas, drawingBufferWidth: width, drawingBufferHeight: height, then: undefined };
-  return new Proxy(new Context(), {
-    get(target, key, receiver) {
-      if (typeof key !== 'string' || key in target) return Reflect.get(target, key, receiver) as unknown;
-      if (key in fixed) return fixed[key];
-      if (/^[A-Z][A-Z0-9_]*$/.test(key)) return word(key);
-      if (answers[key]) return answers[key];
-      if (key.startsWith('create')) return () => ({});
-      return () => undefined;
-    },
-  });
-}
 
 /** What of the three a ride draws after its step. */
 interface Three { curls: boolean; tougher: boolean; row: boolean }
