@@ -23,6 +23,7 @@ import crowdRide from './dev/courtyard-crowd.json';
 import closerRide from './dev/courtyard-crowd-closer.json';
 import { PARTS, crowdAbout, crowdStands, partOf, pillarWhole, pillarsOf, rideToCrowd, startCourtyard, wayIn } from './dev/courtyard-ride';
 import type { CrowdWay, StartView } from './dev/courtyard-ride';
+import { withoutLineComment } from './code';
 import { READ_MS, RIDE_MS } from './limits';
 
 const DEV = join(import.meta.dirname, 'dev');
@@ -94,7 +95,7 @@ describe('the Walled Courtyard\'s pillars from the rules to the painter', () => 
   it('the dev page and its still script read no clock of the machine and no unseeded random number', { timeout: READ_MS }, () => {
     const forbidden = [/Math\s*\.\s*random/, /Date\s*\.\s*now/, /performance\s*\.\s*now/, /new\s+Date\s*\(/, /\bsetInterval\s*\(/, /\bsetTimeout\s*\(/, /crypto\s*\.\s*getRandomValues/];
     for (const file of ['courtyard.ts', 'courtyard-ride.ts', 'courtyard-still.mjs']) {
-      const hits = readFileSync(join(DEV, file), 'utf8').split('\n').map((line) => line.replace(/\/\/.*$/, '')).filter((code) => forbidden.some((re) => re.test(code)));
+      const hits = readFileSync(join(DEV, file), 'utf8').split('\n').map(withoutLineComment).filter((code) => forbidden.some((re) => re.test(code)));
       expect(hits, file).toEqual([]);
     }
   });

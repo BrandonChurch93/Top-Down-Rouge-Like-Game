@@ -118,6 +118,24 @@ function follow(path: string): { shows: Show[]; steps: number } {
   return { shows, steps: file.steps };
 }
 
+/**
+ * Clause a. of every show, apart from the ride: the props that broke, each read at the last step it stood, and what
+ * it was laid as there held against its standing picture (row O3999 of work/OWED.md: the clause is asked only of a
+ * prop the scene listed at that step, `stoodAs`; it stood inside the walk of the shows, behind that word).
+ */
+function stoodWhole(shows: readonly Pick<Show, 'id' | 'look' | 'at' | 'stoodAs'>[], things: readonly Thing[]): { broke: number; looked: number; faults: string[] } {
+  const faults: string[] = [];
+  let looked = 0;
+  for (const s of shows) {
+    const thing = things.find((t) => t.look === s.look);
+    if (!thing || s.stoodAs === undefined) continue;
+    looked++;
+    // a. whole at the last step it stood
+    if (s.stoodAs.length !== 1 || s.stoodAs[0] !== thing.frame) faults.push(`prop ${s.id} "${s.look}" broken at tick ${s.at}: at the step before it was laid as [${s.stoodAs.join(', ')}], not its standing picture`);
+  }
+  return { broke: shows.length, looked, faults };
+}
+
 describe('a prop the rules break on a stored ride of land 1\'s first level leaves by the scene\'s show, laid by the floors\' painter (O248)', () => {
   beforeAll(() => {
     for (const p of PACKS) hold(p);
@@ -137,15 +155,14 @@ describe('a prop the rules break on a stored ride of land 1\'s first level leave
     // e. the test bites
     expect(BREAKABLE.length).toBeGreaterThan(0);
     for (const thing of BREAKABLE) expect(shows.filter((s) => s.look === thing.look).length, `breaks of the prop "${thing.look}" on the ride`).toBeGreaterThan(0);
-    const faults: string[] = [];
+    // a. whole at the last step it stood: of every show, before the walk of its steps (its faults are the list's first)
+    const faults: string[] = stoodWhole(shows, BREAKABLE).faults;
     let followed = 0;
     for (const s of shows) {
       const who = `prop ${s.id} "${s.look}" broken at tick ${s.at}`;
       const thing = BREAKABLE.find((t) => t.look === s.look);
       if (!thing) { faults.push(`${who}: no thing of the floors with break frames answers for its look`); continue; }
       const [burst, wreck] = thing.breaks!;
-      // a. whole at the last step it stood
-      if (s.stoodAs !== undefined && (s.stoodAs.length !== 1 || s.stoodAs[0] !== thing.frame)) faults.push(`${who}: at the step before it was laid as [${s.stoodAs.join(', ')}], not its standing picture`);
       let last = -1;
       let wrecked = false;
       const wreckAlphas: number[] = [];
@@ -188,5 +205,19 @@ describe('a prop the rules break on a stored ride of land 1\'s first level leave
     expect(faults).toEqual([]);
     // e. again: a whole show of each look was followed from its first step to its last
     expect(followed).toBeGreaterThanOrEqual(BREAKABLE.length);
+  });
+
+  // THE CONTROL (row O3999 of work/OWED.md; a find of the floors' builder's own sweep of his tests' teeth, Dec 14,
+  // 2026, by reads): clause a. is asked only of a prop the scene listed at the step before it broke; were none
+  // listed there, the clause passes with not one prop looked at. WHO NEEDS IT: clause a. of WHAT IS HELD in the
+  // head of this file, "at the last step it stood, it was listed whole and laid as its standing picture", held
+  // "for every prop the rules break on the ride". Made here, of no ride: a prop of each look that breaks, none
+  // read at the step before.
+  it('THE CONTROL (row O3999): of props that broke and none read at the step before, clause a. is a fault and no pass', () => {
+    const made = BREAKABLE.map((t, id) => ({ id, look: t.look, at: 1, stoodAs: undefined }));
+    expect(made.length).toBeGreaterThan(0);
+    const got = stoodWhole(made, BREAKABLE);
+    expect([got.broke, got.looked]).toEqual([made.length, 0]);
+    expect(got.faults).toEqual([expect.stringContaining('clause a. looked at none')]);
   });
 });

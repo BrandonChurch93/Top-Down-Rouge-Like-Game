@@ -46,6 +46,28 @@ const kindOf = (name: string): (typeof DECALS)[number] | undefined => DECALS.fin
 const over = (d: FloorPart, start: number): number => ((Math.abs(d.sx) / sizes[nameOf(d)]!.wL) * SHARPEST) / meta.pxPerL / start;
 /** The greatest share of its painted sides a kind is laid at (look.ts, `sizes`; none: as painted). */
 const greatest = (kind: (typeof DECALS)[number]): number => kind.sizes?.[1] ?? 1;
+/**
+ * What the case of a start asks of one kind, by how much larger than cut each of its decals is drawn there (`drawn`):
+ * the two asks of that case, lifted here sign for sign so that the control can hand them a list of its own (row O3990
+ * of work/OWED.md).
+ */
+function askKind(kind: (typeof DECALS)[number], drawn: readonly number[], start: number): void {
+  const most = Math.max(...drawn);
+  // never more than its greatest share over the start (a piece under a lot lies smaller, never larger)
+  expect(most, kind.name).toBeLessThanOrEqual(greatest(kind) / start + EPS);
+  // a kind laid as painted is drawn at the start's own measure: one px of the cut over `start` px of the window
+  if (kind.sizes === undefined) expect(most, kind.name).toBeCloseTo(1 / start, 5);
+}
+/**
+ * What the case of a start asks of a lay (`all`), whole: which kinds are drawn larger than cut there, then the two
+ * asks of each kind. Lifted here sign for sign so that the control can hand it a lay of its own (row O3990).
+ */
+function askStart(all: readonly FloorPart[], start: number): void {
+  const left = DECALS.filter((kind) => all.some((d) => kindOf(nameOf(d)) === kind && over(d, start) > 1 + EPS)).map((kind) => kind.name);
+  // by the rows of look.ts alone: the kinds whose greatest share is over the start
+  expect(left).toEqual(DECALS.filter((kind) => greatest(kind) > start + EPS).map((kind) => kind.name));
+  for (const kind of DECALS) askKind(kind, all.filter((d) => kindOf(nameOf(d)) === kind).map((d) => over(d, start)), start);
+}
 
 describe('O1842, what is left of it: at the closer start the tile is drawn no larger than cut, the decals are', () => {
   const BIG = 40 * TILE_L;
@@ -64,16 +86,23 @@ describe('O1842, what is left of it: at the closer start the tile is drawn no la
     });
 
     it(`at ${said}: a kind is drawn larger than cut exactly where its greatest share of its painted sides is over the start, and by no more than that share over the start`, { timeout: SUMS_MS }, () => {
-      const left = DECALS.filter((kind) => all.some((d) => kindOf(nameOf(d)) === kind && over(d, start) > 1 + EPS)).map((kind) => kind.name);
-      // by the rows of look.ts alone: the kinds whose greatest share is over the start
-      expect(left).toEqual(DECALS.filter((kind) => greatest(kind) > start + EPS).map((kind) => kind.name));
-      for (const kind of DECALS) {
-        const most = Math.max(...all.filter((d) => kindOf(nameOf(d)) === kind).map((d) => over(d, start)));
-        // never more than its greatest share over the start (a piece under a lot lies smaller, never larger)
-        expect(most, kind.name).toBeLessThanOrEqual(greatest(kind) / start + EPS);
-        // a kind laid as painted is drawn at the start's own measure: one px of the cut over `start` px of the window
-        if (kind.sizes === undefined) expect(most, kind.name).toBeCloseTo(1 / start, 5);
-      }
+      askStart(all, start);
+    });
+
+    // THE CONTROL (row O3990 of work/OWED.md; a find of the floors' builder's own sweep of his tests' teeth, Dec 14,
+    // 2026, by reads; narrowed twice that day: by the first ride of this control, 12:35 PM MT, and by floor reader
+    // 2's read of 12:39 PM MT): of a kind the lay held no decal of, the greatest of none is less than every figure,
+    // and the first ask of a kind passes on it. The case is a fault all the same where the kind's greatest share is
+    // over the start (the kind is then looked for among those drawn larger than cut) and for a kind laid as painted
+    // (no `sizes` in its row of look.ts: the second ask, in words that name no cause). It passes with nothing asked
+    // for a kind with `sizes` at a start its greatest share is not over.
+    // WHO NEEDS IT: the title of the case above, "a kind is drawn larger than cut
+    // exactly where ...", and LEFT in the head of this file, which names "the decals of the field (the worn earth,
+    // the paving, the small stones, the flowers)" each as laid. Made here: for each kind by itself, the lay with
+    // every decal of that kind taken out, handed to the case whole; the kinds the case passes without are named.
+    it(`THE CONTROL (row O3990), at ${said}: of a lay that holds no decal of a kind, the case is a fault and no pass`, { timeout: SUMS_MS }, () => {
+      const passed = DECALS.filter((kind) => { try { askStart(all.filter((d) => kindOf(nameOf(d)) !== kind), start); return true; } catch { return false; } }).map((kind) => kind.name);
+      expect(passed, 'the kinds the case passes without one decal of').toEqual([]);
     });
   }
 

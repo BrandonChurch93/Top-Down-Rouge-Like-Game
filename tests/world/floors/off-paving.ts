@@ -43,6 +43,32 @@ export function ofKind(parts: readonly FloorPart[], name: string): FloorPart[] {
 }
 
 /**
+ * A kind's decals of a lay read against the paving of the same lay (stones-off-paving.test.ts and
+ * flowers-off-paving.test.ts, the Open Field and the Walled Courtyard; row O3987 of work/OWED.md: each of the two
+ * typed this reading for itself, the stones' with a copy of FIELD_PAVING).
+ */
+export interface OverPaving {
+  /** How many decals of the kind the lay holds. */
+  readonly mine: number;
+  /** How many pictures of paving of the lay they were held against. */
+  readonly paving: number;
+  /** The kind's decals whose box lies over the box of one of those, as a failure names them. */
+  readonly over: readonly string[];
+}
+/** The decals `mine` of the lay `parts` held, box to box, against the pictures of the lay that `paving` tells by their short names. */
+export function overPaving(parts: readonly FloorPart[], mine: readonly FloorPart[], paving: RegExp = FIELD_PAVING): OverPaving {
+  const pieces = parts.filter((p) => paving.test(short(p.frame))).map(box);
+  return { mine: mine.length, paving: pieces.length, over: mine.filter((m) => { const b = box(m); return pieces.some((q) => over(b, q)); }).map(named) };
+}
+/** What the cases of the field and of the Courtyard ask of such a reading, as the faults found: none is the pass. `first` is how many of the decals over the paving a failure names. */
+export function overPavingFaults(got: OverPaving, first: number): string[] {
+  const faults: string[] = [];
+  if (!(got.mine > 0)) faults.push('the lay holds no decal of the kind at all');
+  if (got.over.length > 0) faults.push(`${got.over.length} of ${got.mine} lie over the paving; the first: ${got.over.slice(0, first).join('; ')}`);
+  return faults;
+}
+
+/**
  * THE ROW AS ITS CELLS TRY IT: the game's row with no kind kept off the paving (look.ts, `offLots`, the word of the
  * cure; before the cure the row has no such word and this is the row itself). Every other word of every kind is
  * today's, so a kind keeps its own cells and what the game lays of it is held against this, decal for decal.

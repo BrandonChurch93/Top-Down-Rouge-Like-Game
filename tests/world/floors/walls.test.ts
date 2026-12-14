@@ -21,6 +21,7 @@ import { lookFor } from '../../../src/world/index';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import { PHASE_1_WINDOWS, aspectOf } from '../../scenes/level/run';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
+import { withoutLineComment } from './code';
 import { READ_MS, SUMS_MS } from './limits';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
@@ -677,7 +678,7 @@ describe('the map wall is IN the game: the switch', () => {
   it('the painter, its dev page and its still script read no clock of the machine and no unseeded random number', { timeout: READ_MS }, () => {
     const forbidden = [/Math\s*\.\s*random/, /Date\s*\.\s*now/, /performance\s*\.\s*now/, /new\s+Date\s*\(/, /\bsetInterval\s*\(/, /\bsetTimeout\s*\(/, /crypto\s*\.\s*getRandomValues/];
     for (const file of [join('src', 'world', 'floors', 'walls.ts'), join('tests', 'world', 'floors', 'dev', 'walls.ts'), join('tests', 'world', 'floors', 'dev', 'walls-still.mjs')]) {
-      const hits = readFileSync(join(ROOT, file), 'utf8').split('\n').map((line) => line.replace(/\/\/.*$/, '')).filter((code) => forbidden.some((re) => re.test(code)));
+      const hits = readFileSync(join(ROOT, file), 'utf8').split('\n').map(withoutLineComment).filter((code) => forbidden.some((re) => re.test(code)));
       expect(hits, file).toEqual([]);
     }
   });

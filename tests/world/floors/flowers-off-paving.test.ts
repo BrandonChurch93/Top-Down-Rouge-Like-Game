@@ -19,7 +19,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/settings';
 import { decals, feetOf, keepShare, type FloorPart } from '../../../src/world/floors/layout';
 import { SUMS_MS } from './limits';
-import { FIELD_PAVING, box, key, named, ofKind, onDeck, over, short } from './off-paving';
+import { key, named, ofKind, onDeck, overPaving, overPavingFaults, type OverPaving } from './off-paving';
 
 const KIND = 'flowers';
 // The test's own, none a number of the game: the boxes of the Open Field read (a middle and two sides, in L; the
@@ -29,20 +29,13 @@ const FIELDS: readonly (readonly [number, number, number, number])[] = [[0, 0, 4
 const STRETCHES: readonly (readonly [number, number])[] = [[0, 400], [-812.5, 400], [1203.75, 400]];
 const NAMED = 6;
 
-/** The tufts of flowers of a lay whose box lies over a picture of the field's paving of the same lay. */
-function flowersOverPaving(parts: readonly FloorPart[]): { flowers: number; over: string[] } {
-  const flowers = ofKind(parts, KIND);
-  const paving = parts.filter((p) => FIELD_PAVING.test(short(p.frame))).map(box);
-  const found = flowers.filter((f) => { const b = box(f); return paving.some((q) => over(b, q)); }).map(named);
-  return { flowers: flowers.length, over: found };
-}
+/** The tufts of flowers of a lay read against the field's paving of the same lay (off-paving.ts, overPaving: one reading for both kinds, row O3987; its control is the last case of stones-off-paving.test.ts). */
+const flowersOverPaving = (parts: readonly FloorPart[]): OverPaving => overPaving(parts, ofKind(parts, KIND));
 
 describe('the flowers keep off the paving (look.ts, DECALS; layout.ts, lay)', () => {
   it('on the Open Field no tuft of flowers lies with its box over a picture of a lot of paving', { timeout: SUMS_MS }, () => {
     for (const [cx, cy, w, h] of FIELDS) {
-      const got = flowersOverPaving(decals(cx, cy, w, h, keepShare('high')));
-      expect(got.flowers, 'the box holds flowers at all').toBeGreaterThan(0);
-      expect({ box: [cx, cy, w, h], flowers: got.flowers, over_paving: got.over.length, the_first: got.over.slice(0, NAMED) }).toEqual({ box: [cx, cy, w, h], flowers: got.flowers, over_paving: 0, the_first: [] });
+      expect(overPavingFaults(flowersOverPaving(decals(cx, cy, w, h, keepShare('high'))), NAMED), `the box about ${cx}, ${cy}, ${w} by ${h} L`).toEqual([]);
     }
   });
 
@@ -50,9 +43,7 @@ describe('the flowers keep off the paving (look.ts, DECALS; layout.ts, lay)', ()
     const half = settingNumber('courtyard_size_L') / 2;
     const feet = feetOf({ x0: 0 - half, y0: 0 - half, x1: half, y1: half });
     expect(feet, 'the Courtyard has its pillars\' feet').toBeDefined();
-    const got = flowersOverPaving(decals(0, 0, 2 * half, 2 * half, keepShare('high'), [], undefined, feet));
-    expect(got.flowers, 'the Courtyard holds flowers at all').toBeGreaterThan(0);
-    expect({ flowers: got.flowers, over_paving: got.over.length, the_first: got.over.slice(0, NAMED) }).toEqual({ flowers: got.flowers, over_paving: 0, the_first: [] });
+    expect(overPavingFaults(flowersOverPaving(decals(0, 0, 2 * half, 2 * half, keepShare('high'), [], undefined, feet)), NAMED), 'the Courtyard').toEqual([]);
   });
 
   it('nor on a Bridge\'s deck: its row tries flowers at all, the rule takes each of them off, and the deck holds none', { timeout: SUMS_MS }, () => {

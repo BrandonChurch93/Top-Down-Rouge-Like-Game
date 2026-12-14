@@ -128,6 +128,18 @@ function groundOf(state: State): RingGround | null {
 const stands = (s: Solid): boolean => s.class !== 'wall' && s.class !== 'gate';
 
 type Side = 'top' | 'bottom';
+/**
+ * What the frame said of its gates beside the gate read open, tick by tick of part (3) (row O4001 of work/OWED.md):
+ * `read`, the ticks the frame's gates were read on; `fights`, the fights that held such a tick; `not`, the ticks its
+ * open gates were not the one read open alone.
+ */
+interface Said { read: number; fights: number; not: string[] }
+/** How many of the ticks not as read a failure names: the test's own. */
+const SAID_NAMED = 6;
+/** What part (3) asks of that tally, as the faults found: none is the pass. `first` is how many a failure names. */
+function saidFaults(said: Said, first: number): string[] {
+  return said.not.length === 0 ? [] : [`${said.not.length} of ${said.read} ticks the frame's open gates were not the gate read open; the first: ${said.not.slice(0, first).join('; ')}`];
+}
 const SIDES: readonly Side[] = ['top', 'bottom'];
 /** The way out of a gate: the top of the screen is where y is least. */
 const outOf = (side: Side): number => (side === 'top' ? -1 : 1);
@@ -462,6 +474,8 @@ describe('the blind gates of a Runner\'s ring, counted (fb20; ENEMIES-bosses.md 
     const lines: string[] = [];
     /** The copy of the rule of the unbarring (part 2) beside the rule itself, on the tick a gate unbars: printed, not held. */
     const copy = { read: 0, same: 0, not: [] as string[] };
+    /** What the frame says of its gates beside the gate read open: held at the end, over every fight (saidFaults). */
+    const said: Said = { read: 0, fights: 0, not: [] };
     const byShape = new Map<string, { rides: number; away: number; blind: number; clears: number[]; top: number; bottom: number }>();
     for (const level of RUNNER_LEVELS) {
       for (let seed = 1; seed <= RIDES; seed += 1) {
@@ -490,10 +504,11 @@ describe('the blind gates of a Runner\'s ring, counted (fb20; ENEMIES-bosses.md 
         let open: Side | null = null;
         let away = false;
         let began = false;
+        let saidHere = 0;
         for (let i = 0; i < cap && state.run.end === null; i += 1) {
           state.rider.hp = state.rider.maxHp;
-          const said = sim.step(kiter.inputs(state)).events;
-          if (said.some((e) => e.type === 'bossEscaped')) away = true;
+          const events = sim.step(kiter.inputs(state)).events;
+          if (events.some((e) => e.type === 'bossEscaped')) away = true;
           const fight = state.boss;
           if (fight === null) { if (began) break; continue; }
           began = true;
@@ -516,9 +531,12 @@ describe('the blind gates of a Runner\'s ring, counted (fb20; ENEMIES-bosses.md 
           // What the frame says of its gates on the tick one unbars: the one the Runner rides for, open.
           if (open !== null && fight.ring?.gates) {
             const saidOpen = fight.ring.gates.filter((g) => g.open).map((g) => (Math.sin(g.dir) < 0 ? 'top' : 'bottom'));
-            expect(saidOpen, `${level.id}, seed ${seed}`).toEqual([open]);
+            said.read += 1;
+            saidHere += 1;
+            if (saidOpen.length !== 1 || saidOpen[0] !== open) said.not.push(`${level.id}, seed ${seed}, tick ${state.clock.tick}: said open [${saidOpen.join(', ')}], read open ${open}`);
           }
         }
+        if (saidHere > 0) said.fights += 1;
         if (!away || ring === null || open === null) {
           lines.push(`BLIND GATES ridden ${level.id}, ${shape}, seed ${seed}: the fight did not end got away (${away ? 'away with no gate read' : state.boss === null && began ? 'ended otherwise' : 'not ended in the cap'})`);
           continue;
@@ -537,6 +555,16 @@ describe('the blind gates of a Runner\'s ring, counted (fb20; ENEMIES-bosses.md 
     }
     lines.push(`BLIND GATES ridden, the copy (${RULE_BLIND === null ? 'before form A' : 'with form A'}) beside the rule on the tick a gate unbars: the same gate in ${copy.same} of ${copy.read}${copy.not.length === 0 ? '' : `; not in ${copy.not.join('; ')}`}`);
     console.log(lines.join('\n'));
+    expect(saidFaults(said, SAID_NAMED)).toEqual([]);
     expect([...byShape.values()].reduce((n, k) => n + k.rides, 0)).toBe(RUNNER_LEVELS.length * RIDES);
   }, RIDES_MS);
+
+  // THE CONTROL (row O4001 of work/OWED.md; a find of the floors' builder's own sweep of his tests' teeth, Dec 14,
+  // 2026, by reads): the one ask of part (3) stood behind two words (a gate read open, the frame saying its gates);
+  // were they true on no tick of no fight, the part passes with nothing asked. WHO NEEDS IT: the title of part (3),
+  // "a fight that ended got away left by a gate the frame said open", and (3) RIDDEN in the head of this file.
+  // Made here, of no ride: a tally of no tick read.
+  it('THE CONTROL (row O4001): of rides on which the frame\'s gates were read on no tick, part (3) is a fault and no pass', () => {
+    expect(saidFaults({ read: 0, fights: 0, not: [] }, SAID_NAMED)).toEqual([expect.stringContaining('read on no tick')]);
+  });
 });

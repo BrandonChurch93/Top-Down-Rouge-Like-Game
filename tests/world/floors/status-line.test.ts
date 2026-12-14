@@ -59,4 +59,15 @@ describe('the status line in the floors\' scripts (row O2083)', () => {
       expect(p.fits, p.script).toBe(true);
     }
   });
+
+  // THE SWEEP REACHES THE WHOLE PIECE (row O3986 of work/OWED.md; a find of the floors' builder's own sweep of his
+  // tests' teeth, Dec 14, 2026, by reads): the list of this file names nine folders where its sister file
+  // git-words.test.ts names twelve, so the scripts of the light and of the look are read by neither case above.
+  // WHO NEEDS IT: the first clause of THE RULE HELD HERE, "no script of the floors' folders", and the sister's list,
+  // which holds these three among the floors' folders. The three are named here once more, as the row's own memory.
+  it('the sweep reaches the scripts of the light and of the look too, as its sister file git-words.test.ts does (row O3986)', () => {
+    for (const folder of ['tests/world/light', 'src/world/light', 'src/core/look']) {
+      expect(ALL.map(rel).filter((p) => p.startsWith(`${folder}/`)).length, `${folder}: its scripts in the sweep`).toBeGreaterThan(0);
+    }
+  });
 });

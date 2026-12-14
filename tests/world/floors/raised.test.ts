@@ -75,6 +75,23 @@ function laidFor(painter: typeof paintRaised, item: WorldItem, now: number, pack
 }
 
 const pictures = (laid: Laid[]): Laid[] => laid.filter((l) => l.kind === 'picture');
+
+/**
+ * The figures of look.ts (PIKE_ROW.pitch, and the frames it names) asked of the knights' painter's part as it lies
+ * in the folder `dir`: the asks of the row's last case, lifted here sign for sign so that the case's control can
+ * hand them a folder of its own (row O3988 of work/OWED.md).
+ */
+function askPart(dir: string): void {
+  const pitch = PIKE_ROW.pitch;
+  if (!existsSync(join(dir, 'part.json'))) return;       // his part is not on this tree yet: the figures above are STATED
+  const part = JSON.parse(readFileSync(join(dir, 'part.json'), 'utf8')) as { size: { px: number; L?: number }; frames: { name: string }[] };
+  const keys = JSON.parse(readFileSync(join(dir, 'keys', 'index.json'), 'utf8')) as { clumpPitchPx: number };
+  expect(keys.clumpPitchPx).toBe(pitch.px);
+  expect(part.size.px).toBe(pitch.sizePx);
+  if (part.size.L !== undefined) expect(part.size.L).toBe(pitch.sizeL);
+  const names = part.frames.map((f) => f.name);
+  for (const n of [...PIKE_ROW.rise, PIKE_ROW.stand, ...PIKE_ROW.band]) expect(names, n).toContain(n);
+}
 const frameOf = (l: Laid): string => l.what.slice(l.what.indexOf('/') + 1);
 
 // A row of the Pike Wall's own length, across the screen: its half spine and its radius are the test's own
@@ -259,15 +276,19 @@ describe('the pike row of land 1: clumps side by side on the row\'s spine, one r
     expect(PIKE_ROW.pitchL).toBeCloseTo(pitch.px * pitch.sizeL / pitch.sizePx, 12);
     // The bar runs off both sides of a clump: a step is narrower than the canvas.
     expect(pitch.px).toBeLessThan(CANVAS.w);
-    const dir = join(ROOT, 'assets-src', PIKE_ROW.part);
-    if (!existsSync(join(dir, 'part.json'))) return;       // his part is not on this tree yet: the figures above are STATED
-    const part = JSON.parse(readFileSync(join(dir, 'part.json'), 'utf8')) as { size: { px: number; L?: number }; frames: { name: string }[] };
-    const keys = JSON.parse(readFileSync(join(dir, 'keys', 'index.json'), 'utf8')) as { clumpPitchPx: number };
-    expect(keys.clumpPitchPx).toBe(pitch.px);
-    expect(part.size.px).toBe(pitch.sizePx);
-    if (part.size.L !== undefined) expect(part.size.L).toBe(pitch.sizeL);
-    const names = part.frames.map((f) => f.name);
-    for (const n of [...PIKE_ROW.rise, PIKE_ROW.stand, ...PIKE_ROW.band]) expect(names, n).toContain(n);
+    askPart(join(ROOT, 'assets-src', PIKE_ROW.part));
+  });
+
+  // THE CONTROL (row O3988 of work/OWED.md; a find of the floors' builder's own sweep of his tests' teeth, Dec 14,
+  // 2026, by reads): the case above leaves by its early way out where the part's part.json does not stand, and so it
+  // passes with not one of its figures asked. WHO NEEDS IT: the case's own title, "takes its step from the knights'
+  // painter's part"; look.ts, PIKE_ROW, "copied here and held to that part by a test (tests/world/floors/
+  // raised.test.ts)"; raised.ts, which names every frame it lays by PIKE_ROW.part. Made here: the name of a folder
+  // that does not stand; no file is written.
+  it('THE CONTROL (row O3988): asked of a folder that holds no part, the case is a fault and no pass', { timeout: READ_MS }, () => {
+    const made = join(ROOT, 'assets-src', `${PIKE_ROW.part}-no-such-part`);
+    expect(existsSync(made), 'the made folder does not stand').toBe(false);
+    expect(() => askPart(made)).toThrow('the part\'s part.json stands');
   });
 });
 

@@ -9,9 +9,14 @@ import { describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { withoutLineComment } from './code';
 import { packAnswer, PACKS_AT } from './dev/source-site.mjs';
 
 const ROOT = join(__dirname, '..', '..', '..');
+/** What the door and the still script may not read: a clock of the machine, an unseeded random number. */
+const FORBIDDEN = [/Math\s*\.\s*random/, /Date\s*\.\s*now/, /performance\s*\.\s*now/, /new\s+Date\s*\(/, /\bsetInterval\s*\(/, /crypto\s*\.\s*getRandomValues/];
+/** The lines of a script's text, each without its comment, that read one of those. */
+const clockLines = (text: string): string[] => text.split('\n').map(withoutLineComment).filter((line) => FORBIDDEN.some((re) => re.test(line)));
 
 function scratch(): string {
   const dir = mkdtempSync(join(tmpdir(), 'floors-source-site-'));
@@ -66,14 +71,27 @@ describe('the door of the game\'s own page served from the source (tests/world/f
   });
 
   it('the door and the still script read no clock of the machine and no unseeded random number, and write nothing into public/ nor dist/', () => {
-    const forbidden = [/Math\s*\.\s*random/, /Date\s*\.\s*now/, /performance\s*\.\s*now/, /new\s+Date\s*\(/, /\bsetInterval\s*\(/, /crypto\s*\.\s*getRandomValues/];
     for (const file of ['source-site.mjs', 'game-still.mjs']) {
-      const code = readFileSync(join(ROOT, 'tests', 'world', 'floors', 'dev', file), 'utf8').split('\n').map((line) => line.replace(/\/\/.*$/, ''));
-      expect(code.filter((line) => forbidden.some((re) => re.test(line))), file).toEqual([]);
+      const text = readFileSync(join(ROOT, 'tests', 'world', 'floors', 'dev', file), 'utf8');
+      const code = text.split('\n').map(withoutLineComment);
+      expect(clockLines(text), file).toEqual([]);
       expect(code.filter((line) => /(writeFileSync|mkdirSync|rmSync|copyFileSync)\s*\([^)]*['"`](public|dist)\b/.test(line)), file).toEqual([]);
     }
     const still = readFileSync(join(ROOT, 'tests', 'world', 'floors', 'dev', 'game-still.mjs'), 'utf8');
     expect(still, 'the still script can be asked for the page from the source').toMatch(/a\.source/);
     expect(still, 'from the source no site is built').toMatch(/if \(!FROM_SOURCE\) ensureBuilt\(\);/);
+  });
+
+  // THE CONTROL (row O3991 of work/OWED.md; a find of the floors' builder's own sweep of his tests' teeth, Dec 14,
+  // 2026, by reads): the cut takes a line from its first two slashes on, an address's too, so what a line reads
+  // after an address is never read (the door's own l.75 holds such an address; no clock stands after it today).
+  // WHO NEEDS IT: THE RULE HELD HERE, "the door reads no clock and no random number"; and the same case of
+  // courtyard.test.ts and walls.test.ts, which read by this cut. Made here, of no file: a line that reads the
+  // clock after an address, the call put together from pieces.
+  it('THE CONTROL (row O3991): a clock read after an address on a line is found, and a comment is still left alone', () => {
+    const call = ['Date', 'now()'].join('.');
+    expect(clockLines(`const base = 'http://127.0.0.1/'; const t = ${call};`), 'after an address').toHaveLength(1);
+    expect(clockLines(`const base = 1; // ${call}`), 'in a comment').toEqual([]);
+    expect(clockLines(`const t = ${call};`), 'on a line of its own').toHaveLength(1);
   });
 });
