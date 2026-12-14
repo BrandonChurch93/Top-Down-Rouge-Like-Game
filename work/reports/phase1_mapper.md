@@ -1,5 +1,48 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 14, 2:57 AM MT: BATCHES 1840 AND 1841 LEDGERED (14 lines: the mails of 2:32 to 2:41 AM and my send of 2:36 AM); REV 342 FROZEN at 2:42 AM; picks 2871, 2872, 2873 dealt (floor readers 1, 8, 3); the scripts of rev 342 written, its store built once on trial
+
+Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in the game; the picks below are the keeper's own, of the list alone, each with its reason.
+
+- Free disk 3466 MB at the writing of this record (MEASURED).
+- The record before this one: 4a05d12897be25f48e7a83dbf23543a239b200e8 on agent/parts, pushed 2:33 AM MT, Dec 14 and read back at the source.
+- REV 341 stands as pushed: f9aa5c20086876c15c08c21244d1add0f1126bc5 on agent/phase2-map. REV 342 IS FROZEN at 2:42 AM MT, Dec 14 (l.8765 of my ledger); nothing of it is committed yet.
+- MEASURED by my read of the source at 2:47 AM MT, Dec 14 (lsr0247.txt): main 48c727d8190b75617725200e34f229c76987478a; agent/phase2-map f9aa5c20086876c15c08c21244d1add0f1126bc5; agent/parts 4a05d12897be25f48e7a83dbf23543a239b200e8; agent/tools-o3799-hatchets 6ec792ae08478131d7ae8a3f40ec10ebd915800b.
+- MEASURED by me at 2:40 AM MT, Dec 14, on my own clone under the flag: 339f1d5c10edf886d675eadf53364945bd128e58 (the cure of O2700) is an ancestor of 48c727d8190b75617725200e34f229c76987478a, the ancestry check of git, exit 0.
+- THE TRIAL BUILD OF THE STORE OF REV 342 (MEASURED by my script at 2:50 AM, the file not yet the pushed one): 3,863 rows, 1,586 open, 2,277 closed; five closes (O3000 and O2737 on the lead's kp163 (i) and (iii); O3082 as a double of O2765 on kp167 (1); O2700 on the line run with its head under main; O1938 as a note by my pick); two new rows (O3873 the apps builder, O3874 the tools builder); three rows moved by column (O3853, O3800, O3799); 16 cells of the readers laid.
+- MEASURED BY ME by the answer of each send: pick 2871 (floor reader 1, LOTS DHV to DIA, 2:45 AM), pick 2872 (floor reader 8, LOTS DIB to DIG, 2:55 AM), pick 2873 (floor reader 3, LOTS DIH to DIM, 2:55 AM): each delivered.
+- CAME AFTER THE FREEZE, held to the letter and not yet ledgered (of rev 343): floor reader 4 LOTS DHQ to DHU; floor reader 1 LOTS DGJ, DHV, DHW; floor reader 8 LOTS DHM, DHN; floor reader 7 LOT DFK; floor reader 10 LOTS DGA, DGB, DGC; floor reader 3 LOT DGV; floor reader 5 LOT DHD and his line on the reader of O3874; floor reader 9's line of 2:49 AM (a find for the weapons builder and the passed head of O3866); the core math builder's finished piece of 2:54 AM on O3675; the lead's el218a, tbl250, pr328, lb282 (one new row, mine to number: the named red of the walls ride, owner the enemies builder), mp249 (the cell of O1978).
+
+### MY PICKS of this stretch
+
+- O3868: the owner named, the boss roles builder (the seat that holds the two lines in hand, by his own line); to undo by one line of that seat or the lead.
+- O3874: the column stays nothing; the reader is floor reader 5 by the lead's tbl250, written into the cell.
+- O3865: floor reader 8's MEND TWO taken; the sentence that the row rests on the lead's telling KEPT; the sha written where a tree is named by a word.
+- O3869: THE SHORT WAY of floor reader 4's LOT DHR taken; the opening goes to be written whole once more (floor reader 8, LOT DIE).
+- O3866: the column stays nothing; floor reader 1's cell goes to a second reader (floor reader 3, LOT DIL) with the lead's el218a and pr328.
+- O3818, O2257, O333 (its head), O3049, O3527, O3843: no cell laid at rev 342 where the head is not under main or the question is mine to read; named NOT DONE in the hand-in.
+
+### MY FAULTS of this stretch
+
+- The closes of O2700 and O1938 were owed at rev 341 and were not in its script; they are in the script of rev 342, and the close of each says so.
+- The first run of the deal of 2:55 AM stopped on a held mail I do not hold under that name (kp152); the files it had written were taken away and the deal made again without it; nothing was sent twice.
+
+### NOT DONE
+
+- Rev 342: its page, its three left files, the commit and the hand-in.
+- The planning batch as a file (kp152 (5)), a push of its own (its second reading is out, LOT DIM); the look list's section.
+- The new row of lb282, the cell of O1978 (mp249 (3)), the core math builder's line of data for the weapons builder: of rev 343.
+- Floor reader 4 asks his next six (2:55 AM): owed inside ten minutes.
+- The ONE letter to K1; the letters to the app's builder, the cards builder, the riders builder, the floors builder, the kit builder, the knight painter, the bodies builder, floor reader 2, the sample mapper, the scene builder and the boss roles builder.
+- lb279: one line under O1264 when the forward head stands. pr327: one cell on O3743 when K1's line is in.
+
+### My picks and what I sent, as the ledger holds them
+
+- KEEPER, Dec 13 (this line written 2:41 AM MT, Dec 14): 12 lines ledgered, of rev 342 (the mails of 2:32 to 2:39 AM MT, Dec 14, and my own send of 2:36 AM). MY PICKS: (a) row O3425 gets floor reader 4's three words more; what l.567 of the screens file holds goes to a reader who holds the plan. (b) the cell of O3423 takes his one word. (c) the line of O2737 stays as floor reader 8 gives it. (d) floor reader 5's one change not asked on O2925 is kept: it is the lead's own read, set where the clause wants it. (e) the lead's lb281: no row is opened for the line of work/PICKS.md, by his word. (f) on O3865 floor reader 8's reading of MEND TWO is taken, and the sentence that the row rests on the lead's telling is KEPT behind it, since the row has no other ground yet; the sha is written where a tree is named by a word. (g) the closes of O2700 and O1938 are written into the script of rev 342 from floor reader 8's mended lines (his file of 11:25 PM MT, Dec 13) with floor reader 1's LAY THE CLOSE of LOTS CYV and CYW; MEASURED by me at 2:40 AM MT, Dec 14, on my tree: the head 339f1d5c10edf886d675eadf53364945bd128e58 that O2700 names lies under 48c727d8190b75617725200e34f229c76987478a (git merge-base --is-ancestor, exit 0). STILL UNDEALT: floor reader 3's LOT DGS (ROW A, ROW B) and LOT DGT (FIND E, FIND J, the twin); floor reader 5's points of LOT DFX; floor reader 1's things of LOT DGI; floor reader 7's cells of LOT DFJ for a second eye where he mended; floor reader 3's LOT DGU on O3049, whose question of the column is mine to read. Counters: next pick 2871; next lot DHV; next free row O3875; next letter copy m815; next batch 1841.
+
+- FROZEN FOR REV 342, 2:42 AM MT, Dec 14 (clock read in the call that wrote this line): every line above this one and after the freeze of rev 341 is of rev 342; what comes after is of rev 343. THE KEEPER'S PICK, with its reason: rev 342 is frozen now, one hour and twenty-three minutes after rev 341, so that the closes the lead's kp163 and kp167 order (O3000, O2737, O3082), the two closes rev 341 left unwritten (O2700, O1938), the two new rows of kp167 (3) and kp168 (3) (O3873, O3874) and the cells his kp166, kp169, el216a and el217a name stand on the page. Sheets still out (the second readings of picks 2867, 2868 and 2870, the openings of the boss roles builder's finds, the rows not yet numbered) are of rev 343; a close or a cell that waits on one of them is NOT laid in this rev and is named NOT DONE in the hand-in. Floor reader 4's sheet of LOT DHQ (2:42 AM) came in the minute of the freeze and is of rev 343.
+
+
 ## Dec 14, 2:32 AM MT: BATCH 1839 LEDGERED (74 lines: the mails of 1:49 to 2:30 AM and my sends); picks 2867, 2868, 2869 dealt (floor readers 5, 8, 10); O3873 and O3874 set aside; the tools builder told that O3874 is open
 
 Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in the game; the picks below are the keeper's own, of the list alone, each with its reason.
