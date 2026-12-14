@@ -15,7 +15,7 @@ a quarter of the icon's height between them (a pick of this sheet's, the game's 
 
 Nothing is typed of the game: the boxes, heights and sizes are read from src/ui/layouts/pause by the node's
 name, the inks from src/data/ui/styles.json, the words from src/data/text.json, the plates' caps from kit.json.
-A kit icon this folder does not hold yet is read from the planning record on origin/main by `git show` (the
+A kit icon this folder does not hold yet is read from the planning record at HEAD by `git show` (the
 record is never checked out whole). Needs Pillow and git. Reads no clock and no random number.
 """
 import io, json, os, re, subprocess
@@ -64,10 +64,10 @@ def word(key):
 
 
 def picture(path):
-    """A file of this folder; a kit icon it does not hold yet comes from the planning record on origin/main."""
+    """A file of this folder; a kit icon it does not hold yet comes from the planning record at HEAD (KIT 195, row O2899)."""
     for p in (os.path.join(SRC, path), os.path.join(SRC, 'original/redraw', path)):
         if os.path.exists(p): return Image.open(p).convert('RGBA')
-    got = subprocess.run(['git', '-C', ROOT, 'show', f'origin/main:{RECORD}{path}'], capture_output=True, check=True).stdout
+    got = subprocess.run(['git', '-C', ROOT, 'show', f'HEAD:{RECORD}{path}'], capture_output=True, check=True).stdout
     return Image.open(io.BytesIO(got)).convert('RGBA')
 
 

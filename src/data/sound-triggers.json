@@ -35,7 +35,7 @@
       "app.weaponRevealed": 1,
       "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 165,
+      "bossBeat": 176,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -62,7 +62,7 @@
       "enemyKilled.body": 12,
       "enemyKilled.form": 1,
       "enemyKilled.weapon": 6,
-      "enemySpawned.body": 32,
+      "enemySpawned.body": 31,
       "enemySpawned.form": 2,
       "evolved": 1,
       "fieldCleared": 1,
@@ -90,7 +90,7 @@
       "riderMoved": 3,
       "riderMoved.mount": 3,
       "riderTurned": 1,
-      "ringLocked": 11,
+      "ringLocked": 10,
       "ringLocked.land": 10,
       "ringLocked.lord": 2,
       "runBegins": 1,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2199,
+    "lines": 2208,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -925,6 +925,10 @@
       {
         "key": "enemy_la1_brigand_quarrelmaster|Tracking Burst|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_brigand_quarrelmaster|B020",
+        "trigger": "bossBeat"
       }
     ],
     "B021": [
@@ -1087,6 +1091,10 @@
       {
         "key": "enemy_la1_skull_banner_warchief|Call to Arms|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_skull_banner_warchief|B047",
+        "trigger": "bossBeat"
       }
     ],
     "B048": [
@@ -1147,6 +1155,10 @@
       {
         "key": "enemy_la1_fox_plunder_rider|Wheel and Gore|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_fox_plunder_rider|B057",
+        "trigger": "bossBeat"
       }
     ],
     "B058": [
@@ -1465,6 +1477,10 @@
       {
         "key": "enemy_la2_reliquary_hart|Cart Fishtail|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la2_reliquary_hart|B108",
+        "trigger": "bossBeat"
       }
     ],
     "B109": [
@@ -2229,6 +2245,10 @@
       {
         "key": "enemy_la5_icebound_mortarman|Keg Lob|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la5_icebound_mortarman|B226",
+        "trigger": "bossBeat"
       }
     ],
     "B227": [
@@ -2461,6 +2481,10 @@
       {
         "key": "enemy_la6_marshal_of_ruin|Call to Arms|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la6_marshal_of_ruin|B262",
+        "trigger": "bossBeat"
       }
     ],
     "B263": [
@@ -2859,8 +2883,8 @@
     ],
     "B322": [
       {
-        "key": "enemy_la7_hollow_herald",
-        "trigger": "enemySpawned.body"
+        "key": "enemy_la7_hollow_herald|B322",
+        "trigger": "bossBeat"
       }
     ],
     "B323": [
@@ -3115,6 +3139,10 @@
       {
         "key": "enemy_la8_arbiter_of_rays|Fan Volley|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la8_arbiter_of_rays|B363",
+        "trigger": "bossBeat"
       }
     ],
     "B364": [
@@ -3175,6 +3203,10 @@
       {
         "key": "enemy_la8_smoke_chain_bearer|Keg Lob|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la8_smoke_chain_bearer|B373",
+        "trigger": "bossBeat"
       }
     ],
     "B374": [
@@ -3353,8 +3385,8 @@
     ],
     "B403": [
       {
-        "key": "Treasury Chariot",
-        "trigger": "ringLocked"
+        "key": "enemy_la8_treasury_chariot|B403",
+        "trigger": "bossBeat"
       }
     ],
     "B404": [
@@ -3596,6 +3628,10 @@
       },
       {
         "key": "enemy_la7_hob_horse_thief|B430",
+        "trigger": "bossBeat"
+      },
+      {
+        "key": "enemy_la1_fox_plunder_rider|B430",
         "trigger": "bossBeat"
       }
     ],
@@ -3949,11 +3985,11 @@
     ],
     "B447": [
       {
-        "key": "enemy_la3_drowned_colossus",
-        "trigger": "enemySpawned.body"
+        "key": "enemy_la3_drowned_bell_captain|B447",
+        "trigger": "bossBeat"
       },
       {
-        "key": "enemy_la3_drowned_bell_captain",
+        "key": "enemy_la3_drowned_colossus",
         "trigger": "enemySpawned.body"
       }
     ],

@@ -49,6 +49,19 @@ describe('the Longbow: aim, pierce, statuses, relics', () => {
     expect(fx.hits.length).toBeGreaterThan(0);
   });
 
+  // Row O3675: the bed above stands its foe past the arrow's flight, so it cannot tell a bow that holds from one
+  // that looses short. Here the foe stands past the reach and inside the flight, half way between the two lengths
+  // of the data (game-plan/BALANCE-weapons.md l.312, l.68: the reach is measured centre to centre).
+  it('holds with a foe past the reach and inside the arrow\'s flight', () => {
+    const flight = settingNumber('w_longbow_range_L');
+    expect(flight).toBeGreaterThan(reach);
+    const fx = weaponFixture(ID, r.rank, r.form);
+    still(fx, (reach + flight) / 2, 0);
+    attack(fx, r);
+    attack(fx, r);
+    expect(fx.hits.length).toBe(0);
+  });
+
   it('aims at the nearer foe, and of two as near at the older', () => {
     const fx = weaponFixture(ID, r.rank, r.form);
     still(fx, 0, reach / 2);

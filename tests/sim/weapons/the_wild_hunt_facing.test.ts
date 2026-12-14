@@ -33,6 +33,8 @@ const ID = 'the_wild_hunt';
 const r = fusionRow(ID);
 const volleyS = settingNumber('f_wildhunt_arrow_cooldown_s');
 const range = settingNumber('w_longbow_range_L');
+// Row O3675: the Hunt's own pierce count; with it at 1 or more each arrow's hit says `pierces`, a dive's none.
+const pierce = settingNumber('f_wildhunt_pierce');
 
 /** The directions ridden, each of length 1, as the rider keeps one. Null: a run's start, no direction laid. */
 const unit = (x: number, y: number): Vec => ({ x: x / Math.hypot(x, y), y: y / Math.hypot(x, y) });
@@ -59,6 +61,8 @@ interface Seen {
   shown: number;
   /** The hits the body on the knight took. */
   hits: number;
+  /** Of those, the hits that pierce: the arrows' (the_wild_hunt.ts, `fly`); a falcon's dive says none. */
+  pierced: number;
 }
 
 /** The knight stands, having last ridden along `d`, one body on him: where the Hunt's arrows were seen. */
@@ -69,7 +73,7 @@ function loosed(d: Vec | null): Seen {
   const way = d ?? START;
   const knight = { ...fx.state.rider.pos };
   const foe = still(fx, 0, 0);
-  const seen: Seen = { ahead: 0, behind: 0, off: 0, shown: 0, hits: 0 };
+  const seen: Seen = { ahead: 0, behind: 0, off: 0, shown: 0, hits: 0, pierced: 0 };
   const ticks = fx.ctx.ticks(volleyS) * COOLDOWNS;
   for (let i = 0; i < ticks; i++) {
     run(fx, 1);
@@ -88,6 +92,7 @@ function loosed(d: Vec | null): Seen {
     }
   }
   seen.hits = fx.hits.filter((h) => h.enemyId === foe.id).length;
+  seen.pierced = fx.hits.filter((h) => h.enemyId === foe.id && h.pierces === true).length;
   return seen;
 }
 
@@ -105,6 +110,13 @@ describe('the Wild Hunt, a foe on the knight himself: the arrows leave on the di
       expect(seen.behind).toBeLessThan(ROUND * Math.max(1, range));
       expect(Math.abs(seen.ahead - range)).toBeLessThan(ROUND * Math.max(1, range));
       expect(seen.hits).toBeGreaterThan(0);
+    });
+
+    // Row O3675: the count above holds the falcons' dives too, so it cannot tell an arrow that passes the body
+    // on the knight from one that hits it. Here only the hits that pierce are counted: the arrows' own.
+    it(`ridden ${way.name}: an arrow of the volley hits the body on him`, () => {
+      expect(pierce).toBeGreaterThan(0);
+      expect(loosed(way.d).pierced).toBeGreaterThan(0);
     });
   }
 });

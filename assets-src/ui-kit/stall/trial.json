@@ -1,0 +1,75 @@
+{
+  "note": "The stall behind the mount of the Stable, four cuts of ONE take, each of the shape of the stand-in in one carried layout of its family, WORKING PICTURES, NOT APPROVED: the rows of the kit's trial of the painter (tests/world/kit/stills.mjs --trial), by which the working sheet is made. Bound in no row of the kit and cut into no pack (the lead's kt100 (4) and kt110 (5) of Dec 12, 2026).",
+  "times": {
+    "art.stall.computer": 1.0,
+    "art.stall.ipad": 1.0,
+    "art.stall.upright_phone": 1.0,
+    "art.stall.sideways_phone": 1.0
+  },
+  "parts": {
+    "art.stall.computer": {
+      "file": "trial/art.stall.computer.webp",
+      "size": [
+        1080,
+        387
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1080,
+        "h": 387
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/stall/art.stall.computer.webp"
+    },
+    "art.stall.ipad": {
+      "file": "trial/art.stall.ipad.webp",
+      "size": [
+        874,
+        518
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 874,
+        "h": 518
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/stall/art.stall.ipad.webp"
+    },
+    "art.stall.upright_phone": {
+      "file": "trial/art.stall.upright_phone.webp",
+      "size": [
+        993,
+        582
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 993,
+        "h": 582
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/stall/art.stall.upright_phone.webp"
+    },
+    "art.stall.sideways_phone": {
+      "file": "trial/art.stall.sideways_phone.webp",
+      "size": [
+        1101,
+        669
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1101,
+        "h": 669
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/stall/art.stall.sideways_phone.webp"
+    }
+  }
+}

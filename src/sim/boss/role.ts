@@ -592,6 +592,35 @@ export function entryKeyBegins(ctx: Ctx, cue: CueNumberCue, tick: Tick, from: Ti
   return tick === from + ctx.ticks((cueNumber(cue, ENTRY_KEY) - 1) * ctx.data.number('boss_entry_key_s'));
 }
 
+/**
+ * The data's door of a number that a cue's row holds by the body that plays it (the keeper's row O3496; the
+ * data builder's `cueNumberOfBody(cue, name, body)`, as he wrote it on Dec 12, 2026): the number, or none
+ * where the row names none for that body. This tree holds no such door of the data yet, so the caller hands
+ * it in; where it stands it is this word's own default (the lead's br223 (2) and (4), 11:25 PM MT).
+ */
+export type NumberByBody = (cue: CueNumberCue, name: CueNumberName, body: DataId) => number | undefined;
+
+/**
+ * The entry key a cue plays on at the entry of this body: the body's own where the data holds the cue's key
+ * by body (one cue that two bodies play, each at a key pose of its own entry), else the cue's own as
+ * entryKeyOf reads it; none (0) where neither names one. A cue the view does not hold is not asked of the
+ * door.
+ */
+export function entryKeyOfBody(cue: string, body: DataId, byBody: NumberByBody): number {
+  if (!isNumbered(cue)) return 0;
+  return byBody(cue, ENTRY_KEY, body) ?? entryKeyOf(cue);
+}
+
+/**
+ * entryKeyBegins, for the body whose entry it is: the first tick of the entry key the data names for this
+ * body at the cue, else of the cue's own. A role that asks it of a cue whose row names an entry key
+ * neither for this body nor of its own is stopped aloud.
+ */
+export function entryKeyBeginsFor(ctx: Ctx, cue: CueNumberCue, body: DataId, tick: Tick, from: Tick, byBody: NumberByBody): boolean {
+  const key = byBody(cue, ENTRY_KEY, body) ?? cueNumber(cue, ENTRY_KEY);
+  return tick === from + ctx.ticks((key - 1) * ctx.data.number('boss_entry_key_s'));
+}
+
 /** The ticks a cue of the plan's sound list plays, by its own length there; 0 where the list holds no such cue or names no length. */
 export function cueTicks(ctx: Ctx, cue: string): number {
   const s = Number((soundCues as Record<string, Record<string, string | number | null>>)[cue]?.['length_s'] ?? 0);

@@ -5,7 +5,7 @@
 // place (ACID_CENTRE_IN), which the test of the centre names.
 //
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Hydra's loop
-// run through the role's maker itself (`marksman(frame, [acidBackwash()])`: roles.ts does not hand it yet),
+// run through the role's maker itself (`marksman(frame, [acidBackwash()])`: alone, not the list of roles.ts),
 // to prove the ring, the pool and the opening are played.
 import { describe, expect, it, vi } from 'vitest';
 import { kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';

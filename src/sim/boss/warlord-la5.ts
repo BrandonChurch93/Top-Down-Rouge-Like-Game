@@ -44,8 +44,12 @@
 // - The two Javelineers as bodies: the card counts them in the Warlord's cap (l.132, l.135) and gives them
 //   no card of their own, no health and no way to fall but the rattle. Here they are no body among the
 //   enemies: their two places are kept out of the role's cap (`riders`), and the lines belong to the Mammoth.
-// - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
+//
+// THE PLACE OF A HIT (l.133 "lands a hit on the Mammoth's flank or rump"): the seam `hit` is told the hit itself
+// (beat.ts, BeatSeams.hit), and its flank or its rump is read from the place the blow comes from, by the
+// contract's word (hits.ts, hitOrigin).
 import { PI, atan2, cos, sin } from '../../core/math';
+import { hitOrigin } from '../contract/index';
 import type { BossFight, Json, Shape, Vec } from '../contract/index';
 import { sayMoment } from './beats';
 import { rad } from './kit';
@@ -214,19 +218,26 @@ export function platformCrew(): Signature<WarlordSeams> {
        * Happens (l.133), Can do (l.134): a hit on its flank or its rump while the crew recovers rattles the
        * platform: the beat ends, the Mammoth stands open `mammoth.platform_stagger_s`, at most once a loop,
        * and the crew misses its next beat. A silent beat has no such window (its name is not the crew's).
-       * PICK (the role's `hit` tells no place of the blow, WAITS): the blow comes from where the rider is.
-       * PICK (l.133 "the Mammoth's flank or rump" names no angle): he is at its flank or its rump when he
-       * is no further ahead of its middle, along its facing, than he is to its side: all of it but the
-       * quarter before its tusks.
+       * Where the hit lands: the place it comes from, by the contract's word for the hit the seam is told
+       * (hits.ts, hitOrigin; the keeper's row O2432). Where the frame hands no hit, and for a hit that says
+       * neither a place nor a kind, that is where the rider is.
+       * PICK (LA5-frostpeak-pass.md l.133 "lands a hit on the Mammoth's flank or rump" names no reading of a
+       * strike with no place on the ground, a bolt from the sky): it lands on no flank and rattles nothing.
+       * To undo: one line here.
+       * PICK (l.133 "the Mammoth's flank or rump" names no angle): the hit is on its flank or its rump when
+       * the place it comes from is no further ahead of its middle, along its facing, than it is to its side:
+       * all of it but the quarter before its tusks.
        */
-      hit(state, ctx, fight, body, _dealt, now) {
+      hit(state, ctx, fight, body, _dealt, now, blow) {
         if (!now || now.name !== PLATFORM_CREW || now.phase !== 'recovery') return null;
         const own = crewOwn(fight);
         const bag = warlordOwn(fight);
         if (own.rattled === bag.loop) return null;
+        const from = blow ? hitOrigin(state, blow) : state.rider.pos;
+        if (from === null) return null;
         const u = unitOf(bag.aim);
-        const dx = state.rider.pos.x - body.pos.x;
-        const dy = state.rider.pos.y - body.pos.y;
+        const dx = from.x - body.pos.x;
+        const dy = from.y - body.pos.y;
         const ahead = dx * u.x + dy * u.y;
         const aside = Math.abs(dy * u.x - dx * u.y);
         if (ahead > aside) return null;

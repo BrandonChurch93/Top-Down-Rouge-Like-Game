@@ -218,6 +218,10 @@
     "assets-src/ui-kit/original/takes/chest_open_t1.png": "4bc8f3fa57e6279f6396dcfaa77aba6f150bbbd0f1e2ec2088ebda3e27a473d9",
     "assets-src/ui-kit/original/takes/coin_single_t1.png": "403704f9fcfe53abb1cda299172eb76de715c4cef0bdbec7c22fe4d1a0a407cb",
     "assets-src/ui-kit/original/takes/divider_t1.png": "dec9cde8c7a0d159237bba2bc994d3d4b46796966ceddbfe4d95b2f960fc2dbb",
+    "assets-src/ui-kit/original/takes/ending_ipad_t1.png": "87c47e281b6fabc4c40d10898e8f4ecf929440684488f969284e9d6d35f806de",
+    "assets-src/ui-kit/original/takes/ending_sideways_t1.png": "e3fdb9bfb5a25af861ac88d1fe1f12c75a6a6a2c594e64adbd25aa6478fafd70",
+    "assets-src/ui-kit/original/takes/ending_tall_t2.png": "340a1d3cb4a2d002c5053dda1ac4752d796c9f7a250776fb0c57e8a70fc581f3",
+    "assets-src/ui-kit/original/takes/ending_wide_t1.png": "bf459c19b04cba9bbf72a9111b88eb4f5b8457c7be8fa4d9a579b6d182b1724d",
     "assets-src/ui-kit/original/takes/icon_castle_t2.png": "cca5f608bfa6d8b6c417558a3ed6f1354f89a5d44c8afa420b33946b107e1273",
     "assets-src/ui-kit/original/takes/icon_close_t2.png": "8e0fbe2622b5ecf34607359ec4bfccb010af20309863b59af6ebf1cfdd755a10",
     "assets-src/ui-kit/original/takes/icon_coin_t2.png": "7bb376eb41251f6add1a9b5532e37a3fdb47f54662bb1f968450c33ef20ea048",
@@ -236,6 +240,8 @@
     "assets-src/ui-kit/original/takes/title_ipad_t3.png": "4aa921d9d369ae3fae6a06784bc1b196b9e6ed5f0201ef660944176d3b436445",
     "assets-src/ui-kit/original/takes/title_tall_t7.png": "226764af7ee2e046202282d07a5d3154c2d9be32762433bc0ce73afbc61562ac",
     "assets-src/ui-kit/original/takes/title_wide_t1.png": "9d5ec76a6f0d6d8dedede3913ef25dbd7a0d01a1dbd29f1d4c5d98b1be4e767e",
+    "assets-src/ui-kit/original/takes/tool_icons_sheet_t1.png": "cd48b84abdee68ab0cfbd63588641aebef92addfc81f7518e39a3689a5f11000",
+    "assets-src/ui-kit/original/takes/tool_round_sheet_t1.png": "0cc986d1413ec8a63c627172320317bbf27718bc8b6a0e35891593893e191178",
     "assets-src/ui-kit/original/tooltip.plate.webp": "95f0fb3de9920641a9f0d1bbf9dd2a15abde40efa20b13528b375e96c2791b80",
     "assets-src/ui-kit/original/tooltip.pointer.webp": "fbc7bac744b9188f503a513ea7bc07e2b76dfe8bc183623d923f24c779600f6f"
   },
@@ -318,6 +324,102 @@
       ],
       "hold": "over"
     },
+    "art.ending.computer": {
+      "file": "kit/art.ending.computer.webp",
+      "size": [
+        1672,
+        940
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1672,
+        "h": 940
+      },
+      "kind": "piece",
+      "window": "computer",
+      "status": "not approved",
+      "bound": "The Ending's painting for the computer family, a WORKING PICTURE, NOT APPROVED: Brandon has not seen it (KIT 186; the keeper's rows O1727 and O1744; the lead's kt100 (1), kt102, kt103 and kt106 of Dec 12, 2026: \"Rows art.ending by family, as art.title stands\"; \"THE ROWS say the model and the pixels of each take and how many times the page enlarges it in each window\"). THE TAKE: gpt_image_2_6_flare, take 1 of 2 of the window (the second, of nano_banana_pro, drifts and is not kept); 1672 x 941 px, the px of the Round 5 picture passed in (UI46 moment 4 of this window), which is that picture painted again with the six things of the interface taken out (words, seal, rule, arrow, CONTINUE, iron edge); the tool's file, untouched, under original/takes/; its row of ASSETS.md and its words in RECIPE.md, KIT 186. THE PIECE: one box of the take of the window's shape AT THE TAKE'S OWN PX, 1672 x 940, cut by ending/make.py; no pixel repainted and NONE ENLARGED by the kit; a WebP of the script's named quality. THE PAGE DRAWS IT 1.148 times on the computer (1920 x 1080); in the four judged windows the four paintings are drawn 1.148 (computer), 1.414 (iPad), 1.384 (upright phone) and 1.385 (sideways phone) times, each under the bar of a picture owed a larger cut (pipeline/art/ui_kit.trim.mjs `OWED_LARGER_AT`). A KNOWN FAULT, named: a computer window of 3840 x 2160 draws it 2.297 times, over the bar; no judged window is that one, and a larger painting is a new painting, ordered by nobody. The row carries `window`: a window of another family neither fetches nor decodes it. The carried layouts of the Ending hold a placeholder of one name, which stands for this row in the files of this family (ui_kit.mjs, `ENDING_AT`, `stoodFor`) until the screens' binder lays it (kit/REQUESTS.md); the page's own lettering, rule and CONTINUE are drawn over it. Its hold is `over`: the Ending stands over the ended run (ui_kit.mjs, OVER_A_RUN).",
+      "take": "original/takes/ending_wide_t1.png",
+      "from": "assets-src/ui-kit/original/takes/ending_wide_t1.png",
+      "asked_by": [
+        "campaign_ending",
+        "credits"
+      ],
+      "hold": "over"
+    },
+    "art.ending.ipad": {
+      "file": "kit/art.ending.ipad.webp",
+      "size": [
+        1448,
+        1086
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1448,
+        "h": 1086
+      },
+      "kind": "piece",
+      "window": "ipad",
+      "status": "not approved",
+      "bound": "The Ending's painting for the ipad family, a WORKING PICTURE, NOT APPROVED: Brandon has not seen it (KIT 186; the keeper's rows O1727 and O1744; the lead's kt100 (1), kt102, kt103 and kt106 of Dec 12, 2026: \"Rows art.ending by family, as art.title stands\"; \"THE ROWS say the model and the pixels of each take and how many times the page enlarges it in each window\"). THE TAKE: gpt_image_2_6_flare, take 1 of 1 of the window; 1448 x 1086 px, the px of the Round 5 picture passed in (UI46 moment 4 of this window), which is that picture painted again with the six things of the interface taken out (words, seal, rule, arrow, CONTINUE, iron edge); the tool's file, untouched, under original/takes/; its row of ASSETS.md and its words in RECIPE.md, KIT 186. THE PIECE: one box of the take of the window's shape AT THE TAKE'S OWN PX, 1448 x 1086, cut by ending/make.py; no pixel repainted and NONE ENLARGED by the kit; a WebP of the script's named quality. THE PAGE DRAWS IT 1.414 times on the iPad (2048 x 1536); in the four judged windows the four paintings are drawn 1.148 (computer), 1.414 (iPad), 1.384 (upright phone) and 1.385 (sideways phone) times, each under the bar of a picture owed a larger cut (pipeline/art/ui_kit.trim.mjs `OWED_LARGER_AT`). A FAULT OF LAY, not of the painting, named to the keeper for the layouts' owner (the lead's kt106 (b)): the carried layout lays the word over the knight's plume and the rule across his helm. The row carries `window`: a window of another family neither fetches nor decodes it. The carried layouts of the Ending hold a placeholder of one name, which stands for this row in the files of this family (ui_kit.mjs, `ENDING_AT`, `stoodFor`) until the screens' binder lays it (kit/REQUESTS.md); the page's own lettering, rule and CONTINUE are drawn over it. Its hold is `over`: the Ending stands over the ended run (ui_kit.mjs, OVER_A_RUN).",
+      "take": "original/takes/ending_ipad_t1.png",
+      "from": "assets-src/ui-kit/original/takes/ending_ipad_t1.png",
+      "asked_by": [
+        "campaign_ending",
+        "credits"
+      ],
+      "hold": "over"
+    },
+    "art.ending.sideways_phone": {
+      "file": "kit/art.ending.sideways_phone.webp",
+      "size": [
+        1846,
+        852
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1846,
+        "h": 852
+      },
+      "kind": "piece",
+      "window": "sideways_phone",
+      "status": "not approved",
+      "bound": "The Ending's painting for the sideways_phone family, a WORKING PICTURE, NOT APPROVED: Brandon has not seen it (KIT 186; the keeper's rows O1727 and O1744; the lead's kt100 (1), kt102, kt103 and kt106 of Dec 12, 2026: \"Rows art.ending by family, as art.title stands\"; \"THE ROWS say the model and the pixels of each take and how many times the page enlarges it in each window\"). THE TAKE: gpt_image_2_6_flare, take 1 of 1 of the window; 1846 x 852 px, the px of the Round 5 picture passed in (UI46 moment 4 of this window), which is that picture painted again with the six things of the interface taken out (words, seal, rule, arrow, CONTINUE, iron edge); the tool's file, untouched, under original/takes/; its row of ASSETS.md and its words in RECIPE.md, KIT 186. THE PIECE: one box of the take of the window's shape AT THE TAKE'S OWN PX, 1846 x 852, cut by ending/make.py; no pixel repainted and NONE ENLARGED by the kit; a WebP of the script's named quality. THE PAGE DRAWS IT 1.385 times on the sideways phone (2556 x 1179); in the four judged windows the four paintings are drawn 1.148 (computer), 1.414 (iPad), 1.384 (upright phone) and 1.385 (sideways phone) times, each under the bar of a picture owed a larger cut (pipeline/art/ui_kit.trim.mjs `OWED_LARGER_AT`). The row carries `window`: a window of another family neither fetches nor decodes it. The carried layouts of the Ending hold a placeholder of one name, which stands for this row in the files of this family (ui_kit.mjs, `ENDING_AT`, `stoodFor`) until the screens' binder lays it (kit/REQUESTS.md); the page's own lettering, rule and CONTINUE are drawn over it. Its hold is `over`: the Ending stands over the ended run (ui_kit.mjs, OVER_A_RUN).",
+      "take": "original/takes/ending_sideways_t1.png",
+      "from": "assets-src/ui-kit/original/takes/ending_sideways_t1.png",
+      "asked_by": [
+        "campaign_ending",
+        "credits"
+      ],
+      "hold": "over"
+    },
+    "art.ending.upright_phone": {
+      "file": "kit/art.ending.upright_phone.webp",
+      "size": [
+        852,
+        1846
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 852,
+        "h": 1846
+      },
+      "kind": "piece",
+      "window": "upright_phone",
+      "status": "not approved",
+      "bound": "The Ending's painting for the upright_phone family, a WORKING PICTURE, NOT APPROVED: Brandon has not seen it (KIT 186; the keeper's rows O1727 and O1744; the lead's kt100 (1), kt102, kt103 and kt106 of Dec 12, 2026: \"Rows art.ending by family, as art.title stands\"; \"THE ROWS say the model and the pixels of each take and how many times the page enlarges it in each window\"). THE TAKE: gpt_image_2_6_flare, take 2 of 2 of the window (the first grew the birch up behind the lettering and is not kept); 852 x 1846 px, the px of the Round 5 picture passed in (UI46 moment 4 of this window), which is that picture painted again with the six things of the interface taken out (words, seal, rule, arrow, CONTINUE, iron edge); the tool's file, untouched, under original/takes/; its row of ASSETS.md and its words in RECIPE.md, KIT 186. THE PIECE: one box of the take of the window's shape AT THE TAKE'S OWN PX, 852 x 1846, cut by ending/make.py; no pixel repainted and NONE ENLARGED by the kit; a WebP of the script's named quality. THE PAGE DRAWS IT 1.384 times on the upright phone (1179 x 2556); in the four judged windows the four paintings are drawn 1.148 (computer), 1.414 (iPad), 1.384 (upright phone) and 1.385 (sideways phone) times, each under the bar of a picture owed a larger cut (pipeline/art/ui_kit.trim.mjs `OWED_LARGER_AT`). A NAMED FAULT of the working picture (the lead's kt107 (a)): the lower third of D, U and S of the page's word stands on the topmost birch leaves, gold on gold; the word reads. The row carries `window`: a window of another family neither fetches nor decodes it. The carried layouts of the Ending hold a placeholder of one name, which stands for this row in the files of this family (ui_kit.mjs, `ENDING_AT`, `stoodFor`) until the screens' binder lays it (kit/REQUESTS.md); the page's own lettering, rule and CONTINUE are drawn over it. Its hold is `over`: the Ending stands over the ended run (ui_kit.mjs, OVER_A_RUN).",
+      "take": "original/takes/ending_tall_t2.png",
+      "from": "assets-src/ui-kit/original/takes/ending_tall_t2.png",
+      "asked_by": [
+        "campaign_ending",
+        "credits"
+      ],
+      "hold": "over"
+    },
     "art.title.computer": {
       "file": "kit/art.title.computer.webp",
       "size": [
@@ -338,6 +440,7 @@
       "from": "assets-src/ui-kit/original/takes/title_wide_t1.png",
       "asked_by": [
         "abandon_confirm",
+        "credits",
         "delete_save",
         "import_save",
         "main_menu",
@@ -369,6 +472,7 @@
       "from": "assets-src/ui-kit/original/takes/title_ipad_t3.png",
       "asked_by": [
         "abandon_confirm",
+        "credits",
         "delete_save",
         "import_save",
         "main_menu",
@@ -602,6 +706,7 @@
       "from": "assets-src/ui-kit/original/takes/title_wide_t1.png",
       "asked_by": [
         "abandon_confirm",
+        "credits",
         "delete_save",
         "import_save",
         "main_menu",
@@ -633,6 +738,7 @@
       "from": "assets-src/ui-kit/original/takes/title_tall_t7.png",
       "asked_by": [
         "abandon_confirm",
+        "credits",
         "delete_save",
         "import_save",
         "main_menu",
@@ -719,6 +825,56 @@
         "loadout",
         "outfitter",
         "stable"
+      ],
+      "hold": "menus"
+    },
+    "badge.count": {
+      "file": "kit/badge.count.webp",
+      "size": [
+        153,
+        153
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 153,
+        "h": 153
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The round count plate of a Level up tool, at the buttons' own scale. A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride holds its px; the kept bytes of its file stand in the ledger's peak, as those of every picture of the menus do. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "take": "original/takes/tool_round_sheet_t1.png",
+      "from": "assets-src/ui-kit/original/takes/tool_round_sheet_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "level_up"
+      ],
+      "hold": "menus"
+    },
+    "badge.count.wide": {
+      "file": "kit/badge.count.wide.webp",
+      "size": [
+        399,
+        153
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 399,
+        "h": 153
+      },
+      "kind": "plate",
+      "caps": [
+        76,
+        76
+      ],
+      "status": "not approved",
+      "bound": "The plate of what Skip gives on Level up, a plate with two round ends, as high as the round count plate so that the two stand on one line at one sharpness. A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride holds its px; the kept bytes of its file stand in the ledger's peak, as those of every picture of the menus do. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "take": "original/takes/tool_round_sheet_t1.png",
+      "from": "assets-src/ui-kit/original/takes/tool_round_sheet_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "level_up"
       ],
       "hold": "menus"
     },
@@ -2022,6 +2178,81 @@
         "pause"
       ],
       "hold": "run"
+    },
+    "button.round.gold": {
+      "file": "kit/button.round.gold.webp",
+      "size": [
+        212,
+        212
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 212,
+        "h": 212
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The round button of a Level up tool with a charge left, gold (game-plan/rulings/LR487.md l.251: gold while a charge is left, iron for Skip). A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride holds its px; the kept bytes of its file stand in the ledger's peak, as those of every picture of the menus do. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "take": "original/takes/tool_round_sheet_t1.png",
+      "from": "assets-src/ui-kit/original/takes/tool_round_sheet_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "level_up"
+      ],
+      "hold": "menus"
+    },
+    "button.round.iron": {
+      "file": "kit/button.round.iron.webp",
+      "size": [
+        212,
+        212
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 212,
+        "h": 212
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The round button of Skip on Level up, iron (game-plan/rulings/LR487.md l.251: gold while a charge is left, iron for Skip); the spent button of a tool is this one dimmed by the page (the lead's kt116 (1): \"the iron one dimmed by the page, no further take\"). A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride holds its px; the kept bytes of its file stand in the ledger's peak, as those of every picture of the menus do. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "take": "original/takes/tool_round_sheet_t1.png",
+      "from": "assets-src/ui-kit/original/takes/tool_round_sheet_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "level_up"
+      ],
+      "hold": "menus"
+    },
+    "button.round.lit": {
+      "file": "kit/button.round.lit.webp",
+      "size": [
+        264,
+        264
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 264,
+        "h": 264
+      },
+      "kind": "piece",
+      "bleed": {
+        "left": 26,
+        "top": 26,
+        "right": 26,
+        "bottom": 26
+      },
+      "status": "not approved",
+      "bound": "The round button of a Level up tool whose card is being picked, lit. Its light lies AROUND the rim, outside the box, in the picture's `bleed` (read from the maker's record, `bleed_of`): the take's fault (b), \"the ring of light inside the rim where it was asked around it\", cured BY CODE OVER THE CUT (PICK; the lead's kt116 (3): \"yours to cure inside the piece, by code over the cut or by one more take, your pick\"): the circle's own shape made soft, in the take's own lightest colour, laid under the cut. The painted light inside the rim stays as painted (a fault of the take, named on the sheet). It carries its own light, so the page lays no glow of a state on it. A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride holds its px; the kept bytes of its file stand in the ledger's peak, as those of every picture of the menus do. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "take": "original/takes/tool_round_sheet_t1.png",
+      "from": "assets-src/ui-kit/original/takes/tool_round_sheet_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "level_up"
+      ],
+      "hold": "menus"
     },
     "button.seat": {
       "file": "kit/button.seat.webp",
@@ -3444,7 +3675,13 @@
         "campaign_ending",
         "mount_won"
       ],
-      "hold": "over"
+      "hold": "over",
+      "strips": {
+        "left": 61,
+        "top": 28,
+        "right": 61,
+        "bottom": 29
+      }
     },
     "frame.page.rails.t1": {
       "file": "kit/frame.page.rails.t1.webp",
@@ -3465,7 +3702,13 @@
         "campaign_ending",
         "mount_won"
       ],
-      "hold": "over"
+      "hold": "over",
+      "strips": {
+        "left": 55,
+        "top": 32,
+        "right": 56,
+        "bottom": 33
+      }
     },
     "frame.ready": {
       "file": "kit/frame.ready.webp",
@@ -5854,6 +6097,98 @@
       "ink_colour": "#0c0906",
       "asked_by": [
         "codex_achievements"
+      ],
+      "hold": "menus"
+    },
+    "icon.tool.banish": {
+      "file": "kit/icon.tool.banish.webp",
+      "size": [
+        212,
+        212
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 212,
+        "h": 212
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The icon of Banish on its round tool button. ONE FLAT INK (PICK, taken by the lead, kt116 (6): \"One flat ink an icon, tinted by the page: your pick, taken\"): the take's own shape in the one dark ink of the kit's icons (src/data/ui/styles.json, icon_colors), on the one square canvas of the four so that one box lays all four at the sizes they were painted to each other. A row of its own beside the kit's icon of today, which stays. Its light copy, the same picture inked by the page, is bound in the rev that takes this row off NOT_DRAWN_YET. A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride holds its px; the kept bytes of its file stand in the ledger's peak, as those of every picture of the menus do. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "take": "original/takes/tool_icons_sheet_t1.png",
+      "from": "assets-src/ui-kit/original/takes/tool_icons_sheet_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "level_up"
+      ],
+      "hold": "menus"
+    },
+    "icon.tool.hold": {
+      "file": "kit/icon.tool.hold.webp",
+      "size": [
+        212,
+        212
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 212,
+        "h": 212
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The icon of Hold on its round tool button. ONE FLAT INK (PICK, taken by the lead, kt116 (6): \"One flat ink an icon, tinted by the page: your pick, taken\"): the take's own shape in the one dark ink of the kit's icons (src/data/ui/styles.json, icon_colors), on the one square canvas of the four so that one box lays all four at the sizes they were painted to each other. A row of its own beside the kit's icon of today, which stays. Its light copy, the same picture inked by the page, is bound in the rev that takes this row off NOT_DRAWN_YET. A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride holds its px; the kept bytes of its file stand in the ledger's peak, as those of every picture of the menus do. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "take": "original/takes/tool_icons_sheet_t1.png",
+      "from": "assets-src/ui-kit/original/takes/tool_icons_sheet_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "level_up"
+      ],
+      "hold": "menus"
+    },
+    "icon.tool.reroll": {
+      "file": "kit/icon.tool.reroll.webp",
+      "size": [
+        212,
+        212
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 212,
+        "h": 212
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The icon of Reroll on its round tool button. ONE FLAT INK (PICK, taken by the lead, kt116 (6): \"One flat ink an icon, tinted by the page: your pick, taken\"): the take's own shape in the one dark ink of the kit's icons (src/data/ui/styles.json, icon_colors), on the one square canvas of the four so that one box lays all four at the sizes they were painted to each other. A row of its own beside the kit's icon of today, which stays. Its light copy, the same picture inked by the page, is bound in the rev that takes this row off NOT_DRAWN_YET. A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride holds its px; the kept bytes of its file stand in the ledger's peak, as those of every picture of the menus do. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "take": "original/takes/tool_icons_sheet_t1.png",
+      "from": "assets-src/ui-kit/original/takes/tool_icons_sheet_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "level_up"
+      ],
+      "hold": "menus"
+    },
+    "icon.tool.skip": {
+      "file": "kit/icon.tool.skip.webp",
+      "size": [
+        212,
+        212
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 212,
+        "h": 212
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The icon of Skip on its round tool button. ONE FLAT INK (PICK, taken by the lead, kt116 (6): \"One flat ink an icon, tinted by the page: your pick, taken\"): the take's own shape in the one dark ink of the kit's icons (src/data/ui/styles.json, icon_colors), on the one square canvas of the four so that one box lays all four at the sizes they were painted to each other. A row of its own beside the kit's icon of today, which stays. Its light copy, the same picture inked by the page, is bound in the rev that takes this row off NOT_DRAWN_YET. A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride holds its px; the kept bytes of its file stand in the ledger's peak, as those of every picture of the menus do. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3)).",
+      "take": "original/takes/tool_icons_sheet_t1.png",
+      "from": "assets-src/ui-kit/original/takes/tool_icons_sheet_t1.png",
+      "asked_by": [],
+      "awaited_by": [
+        "level_up"
       ],
       "hold": "menus"
     },
@@ -10202,6 +10537,7 @@
   "lacking": [],
   "over_screens": [
     "buy_confirm",
+    "campaign_ending",
     "credits",
     "defeat",
     "mount_won",

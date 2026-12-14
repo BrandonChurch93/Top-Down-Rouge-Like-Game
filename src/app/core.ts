@@ -2661,15 +2661,24 @@ export function createCore(options: CoreOptions): Core {
         return send({ type: 'pick', position });
       }
       const c = state.charges;
+      // A DIM TOOL TAKES NO PRESS (row O3225; game-plan/SCREENS-run.md l.1049: "dimmed tools ignore input";
+      // game-plan/GAME-PLAN-exact-rules.md l.33, C1: "On a fallback-only hand show all four dimmed, leave counts
+      // unchanged, and require a fallback pick"). Hold and Banish open their pick step where the rules' door
+      // tells them ready and nowhere else (src/sim/cards/told.ts `toolTold`): the screen dims a tool by the same
+      // word (src/ui/binders/level_up.ts), so the step opens exactly where the tool is not dim. A charge spent
+      // is told there too (`used`), so no charge is asked here. Before, a charge left was all that was asked,
+      // and on a hand of supplies alone the dim tool opened a step in which no card could be chosen.
+      // NOT TOUCHED: Reroll and Skip, which open no step (the rules drop them where they tell no `ready`).
+      const told = toolTold(state, overlay);
       switch (control) {
         case 'run.card.tool_reroll': return ui.handMode === 'pick' && c.reroll > 0 ? send({ type: 'reroll' }) : 'none';
         case 'run.card.tool_hold':
           if (ui.handMode === 'hold') { ui.handMode = 'pick'; return 'screen'; }
-          if (ui.handMode === 'pick' && c.hold > 0) { ui.handMode = 'hold'; return 'screen'; }
+          if (ui.handMode === 'pick' && told.hold === 'ready') { ui.handMode = 'hold'; return 'screen'; }
           return 'none';
         case 'run.card.tool_banish':
           if (ui.handMode === 'banish') { ui.handMode = 'pick'; return 'screen'; }
-          if (ui.handMode === 'pick' && c.banish > 0) { ui.handMode = 'banish'; return 'screen'; }
+          if (ui.handMode === 'pick' && told.banish === 'ready') { ui.handMode = 'banish'; return 'screen'; }
           return 'none';
         case 'run.card.tool_skip': return ui.handMode === 'pick' ? send({ type: 'skip' }) : 'none';
         default: return 'none';

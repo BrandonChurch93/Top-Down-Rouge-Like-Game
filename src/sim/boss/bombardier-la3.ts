@@ -38,9 +38,11 @@
 // tick after its clocks (the roles' owner's door, bombardier.ts) and lays what is answered beside the loop.
 // WAITS (the same list, A2): "first touches" is the blast's impact; the role tells a signature of a ring
 // when its strike is over (`burst`), so a pocket's warning begins the ring's strike after the touch.
-// WAITS (A1's kind, the frame's): "If there is no legal path away from both warnings, leave the pair inert":
-// each warning is checked for a way out by the role when it is laid, the first alone and the partner alone;
-// a warning with none is not laid and its pocket stays inert.
+// WAITS (A1's kind and still the frame's, though A1 itself is built: `Frame.wayOut`, role.ts, counts the
+// marks of one tell as one and the solids a mark will raise, `raised`; it has no word for a warning that
+// follows another's): "If there is no legal path away from both warnings, leave the pair inert": each
+// warning is checked for a way out by the role when it is laid, the first alone and the partner alone; a
+// warning with none is not laid and its pocket stays inert.
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 import { TAU, cos, hypot, sin } from '../../core/math';
@@ -94,8 +96,8 @@ export function mooringsOwn(fight: BossFight): MooringsOwn {
 }
 
 /**
- * The Bombardier's seams and the door the roles' owner named for ground laid on a tick of the signature's
- * own (`lays`, asked once a tick after the role's clocks; a PROPOSAL of Dec 3, 2026, 8:59 PM MT).
+ * The Bombardier's seams and the roles' owner's door for ground laid on a tick of the signature's own
+ * (`lays`, bombardier.ts: asked once on every tick the Bombardier is moved, after the role's clocks).
  */
 export interface MooringsSeams extends BombardierSeams {
   lays(state: State, ctx: Ctx, fight: BossFight, body: Enemy): Ground[] | null;

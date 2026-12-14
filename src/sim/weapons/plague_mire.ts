@@ -22,7 +22,7 @@ interface Pool extends JsonObject { x: number; y: number; openAt: Tick; life: nu
  * The spots of one cast (w_mire_place_rule, l.948): the densest spot; then for each pool more the next
  * densest spot at least the rule's share of the radius from the others; if none, the densest again.
  * PICK (BALANCE-weapons.md l.948, "from the others", names no set): the others are the pools of the same
- * cast; a pool of an earlier cast may be overlapped (l.948, "pools that land on the same spot overlap").
+ * cast; a pool of an earlier cast may be overlapped (l.948, "pools that land on the same spot overlap"). To undo: the list handed to `spotsNear` in `spots`.
  */
 function spots(f: Fire, first: Vec, radius: number): Vec[] {
   const out: Vec[] = [first];
@@ -35,7 +35,7 @@ function tick(f: Fire): void {
   const radius = sized(f, row(f, 'radius_L'));
   const pools = ownList<Pool>(f.own, 'pools');
   // PICK (BALANCE-weapons.md l.141, l.968): the spots are chosen as the cast starts, the tick the cooldown
-  // is over (as the Fireball's, fireball.ts).
+  // is over (as the Fireball's, fireball.ts). To undo: call `spots` on the tick `openAt`, where the pools open, not in the `cycle` branch.
   const first = densestSpot(f, radius);
   if (cycle(f, row(f, 'cooldown_s'), first !== undefined) && first) {
     // "A pool bubbles for 0.30 s ... then ticks every 0.50 s for its life" (l.141). "Attack speed shortens
@@ -73,7 +73,7 @@ function tick(f: Fire): void {
     });
     if (f.now < p.nextAt) continue;
     // PICK (BALANCE-weapons.md l.141, "then ticks every 0.50 s for its life", names no first tick): the
-    // first tick falls as the pool opens, each later one a tick time after the one before, while it lives.
+    // first tick falls as the pool opens, each later one a tick time after the one before, while it lives. To undo: the first `nextAt` of a pool, where it is pushed.
     p.nextAt = f.now + every;
     // "radius 1.40 L growing 0.4 L over a 4.0 s life" (l.966): evenly with the pool's age.
     const reach = radius + (spread * age) / p.life;
@@ -89,7 +89,7 @@ function tick(f: Fire): void {
   // "Rot from rank 1 on every tick" (l.951).
   // PICK (BALANCE-weapons.md l.951 names no order of a tick's hit and its Rot): the Rot is laid when every
   // pool's tick of this simulation tick is dealt, so the pools of one cast do not raise each other's tick
-  // on a body that carried no Rot; the ticks after it are raised as all damage is.
+  // on a body that carried no Rot; the ticks after it are raised as all damage is. To undo: lay the Rot inside the loop of the pools, at each hit.
   for (const e of ticked) addRot(f, e, rotS);
   // The beat `end` (game-plan/SOUND.md l.333, "A pool reaches the end of its life"); `last` is true on the
   // one after which no pool of this weapon is open (contract 3, V8; SOUND.md l.332, "While any pool is open").

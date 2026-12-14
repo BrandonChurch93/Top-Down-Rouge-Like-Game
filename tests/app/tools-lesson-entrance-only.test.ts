@@ -70,6 +70,7 @@ import { textScales } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { SEED, WINDOW_NAMES as NAMED, composed, handLimit, windowOf } from './helpers';
+import { oweHand } from './next-hand';
 
 /** The windows of the showcase (its list holds a note beside them). */
 const WINDOW_NAMES = NAMED.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
@@ -142,6 +143,8 @@ function tell(window: string, scale: number): Hand[] {
   const hands: Hand[] = [];
   for (const name of HANDS) {
     const after = hands.length === 0 ? FIRST - 1 : hands[hands.length - 1]!.no;
+    // The second hand is owed by the test's hand, not waited for from the fight (./next-hand.ts; lb257, row O3780).
+    if (hands.length !== 0) oweHand(core);
     until(core, () => { const hand = handOf(core); return hand !== null && hand.handNo > after; }, `the ${name} hand of the ride stands`);
     hands.push(readHand(core));
   }

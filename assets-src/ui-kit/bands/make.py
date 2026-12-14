@@ -7,7 +7,10 @@ AS DRAWN, not the record's function's figure ... band_pt is a list of four numbe
 right, bottom"; asked by the third screens agent, whose painter reads it).
 
     python3 assets-src/ui-kit/bands/make.py                      writes bands.json
-    python3 assets-src/ui-kit/bands/make.py --rev origin/main    the commit the record's walk is read from
+    python3 assets-src/ui-kit/bands/make.py --rev <commit>       the commit the record's walk is read from; with
+                                                                 no word, HEAD, the commit the seat stands on
+                                                                 (KIT 195, row O2899: the PICK at `take` of
+                                                                 pipeline/art/ui_kit.mjs)
     python3 assets-src/ui-kit/bands/make.py --check              writes nothing; exit 1 when bands.json is not
                                                                  what the frames' pictures and the walk it names
                                                                  give now
@@ -141,7 +144,7 @@ def make(text, measure):
 
 def main(argv):
     check = '--check' in argv
-    rev = argv[argv.index('--rev') + 1] if '--rev' in argv else 'origin/main'
+    rev = argv[argv.index('--rev') + 1] if '--rev' in argv else 'HEAD'
     index_path = os.path.join(HERE, INDEX)
     if check:
         # The walk bands.json names, read by its own blob: the same text, whatever main holds now.

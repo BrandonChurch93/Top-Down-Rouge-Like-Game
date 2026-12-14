@@ -29,6 +29,11 @@
 //      elite's slot due once more on its first step (as ./real-loop.ts names a slot due): the same watch
 //      says that his slot arrived again. It shows that the watch of clauses 1 and 2 can see a dead elite
 //      come back; it holds nothing of the game.
+//   4. THE SECOND CONTROL, at a view of 1 (floor reader 9's remark of Dec 12, 2026, 11:57 PM MT: clause 2
+//      had none and was seen red by no ride): the save of clause 2 taken up by modules whose enemies heal
+//      every elite whole after their own door `resumed`: the same compare tells him from the save, by his
+//      health alone. It shows that the compare of clause 2 can see a health that is not the save's; it
+//      holds nothing of the game.
 // NOT HELD HERE: where a body stands after a take-up (tests/sim/director/resumed.test.ts); what the enemies
 //   drop of a body (tests/sim/enemies/resumed.test.ts); an elite withdrawn at a boss's warning and held in
 //   `state.director.heldElites` at the save; a slot due and not yet arrived at the save; the app's road.
@@ -179,6 +184,21 @@ function namedDueAgain(slot: number): Modules {
   };
 }
 
+/** The game's modules with the enemies healing every elite whole at a take-up, after their own door. */
+function healedAtTakeUp(): Modules {
+  const built = buildModules();
+  return {
+    ...built,
+    enemies: {
+      ...built.enemies,
+      resumed(state, ctx) {
+        built.enemies.resumed?.(state, ctx);
+        for (const e of elitesOf(state)) e.hp = e.maxHp;
+      },
+    },
+  };
+}
+
 describe.each(VIEWS)('H4, the elites at a take-up, at %s (game-plan/GAME-PLAN-exact-rules.md l.125)', (_view, from) => {
   it('a ride saved after its first elite is dead and taken up from the store: he does not come again, and the next elite is the next slot\'s', () => {
     const save = savedDead(from);
@@ -217,7 +237,7 @@ describe.each(VIEWS)('H4, the elites at a take-up, at %s (game-plan/GAME-PLAN-ex
   }, LIMIT_MS);
 });
 
-describe('H4, the elites at a take-up: the control of the watch', () => {
+describe('H4, the elites at a take-up: the controls', () => {
   it('the save of a dead elite taken up by modules that name his slot due once more: the watch says that he arrived again', () => {
     const [, from] = VIEWS[VIEWS.length - 1]!;
     const save = savedDead(from);
@@ -225,5 +245,15 @@ describe('H4, the elites at a take-up: the control of the watch', () => {
     const end = hourOf(NEXT);
     while (after.against.length === 0 && after.state.clock.wave < end) after.step('the control\'s elite');
     expect(after.against[0]).toBe(`the elite of slot ${FIRST} arrived again`);
+  }, LIMIT_MS);
+
+  it('the save of a living elite taken up by modules that heal him whole: the compare says a health that is not the save\'s, and nothing else', () => {
+    const [, from] = VIEWS[VIEWS.length - 1]!;
+    const save = savedLiving(from);
+    const was = elitesOf(save.state).map(kept);
+    const after = resumeRide(structuredClone(save.state), healedAtTakeUp());
+    const now = elitesOf(after.state).map(kept);
+    expect(now, 'the compare of clause 2 is not blind to his health').not.toEqual(was);
+    expect(now, 'his health alone differs').toEqual(was.map((e) => ({ ...e, hp: e.maxHp })));
   }, LIMIT_MS);
 });

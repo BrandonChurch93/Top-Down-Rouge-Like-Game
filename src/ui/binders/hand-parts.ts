@@ -418,6 +418,28 @@ function remade(list: LayoutElement[], made: Map<LayoutElement, LayoutElement>):
 const RESTING: CardShare = { light: WHOLE, rise: WHOLE, pulse: null, fall: NONE };
 
 /**
+ * A HAND AT REST SHOWS NO PIECE OF THE STRIP'S CENTRE, ON EVERY ROAD (row O3401; the lead's ruling cap97 of
+ * Dec 12, 2026, 8:46 PM MT: "ONE RULE ON EVERY ROAD: a Level Up hand at rest shows no piece pinned to the centre
+ * of the top strip. ... A hand at rest is a hand open. So the driven page, the tool that walks the screens, a
+ * core of a test and a hand opened from outside show what the live hand shows at rest: no timer";
+ * kit/addenda/037, rule 7). LINES LENT to the capture builder by that ruling ("ONE small function beside ...
+ * PICK W4 ..., called ... where no shares are given and the hand is returned as laid, and at src/ui/bound.ts
+ * ... for the hands screens opened from outside at a fixed moment. The live road keeps [PICK W4] as it is").
+ * The live road takes the centre away by its frame's light (PICK W4 in `handParts`). Where no frame is said the
+ * hand stands at rest, and this gives its list with every piece pinned to the centre not there, laid as that
+ * light's none lays it (`lit`). The list given is never changed: a new list where a piece goes, the list
+ * itself where none does.
+ * `handParts` below is not touched by it: with no frame it gives the very elements given, as its tests hold;
+ * the one place that calls this is src/ui/bound.ts, for a hand's screen on which no frame is said.
+ * TO UNDO: this function, and in src/ui/bound.ts `hand`, `handAtRest`, their two uses and the three imports they read.
+ */
+export function handRestStrip(elements: LayoutElement[]): LayoutElement[] {
+  const made = new Map<LayoutElement, LayoutElement>();
+  for (const el of elements) if (el.pin === CENTRE_PIN && shown(el)) made.set(el, lit(el, NONE));
+  return remade(elements, made);
+}
+
+/**
  * The hand of a frame. `elements` is the hand as laid, never changed; `shares` the frame's shares; `steady`
  * is said by who calls where Flashing is reduced or off; `frame` what else of the moment the frame is drawn
  * by (`HandFrame`: the words and the light of the strip's centre, who was chosen; null or absent: the words

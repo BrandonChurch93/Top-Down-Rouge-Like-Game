@@ -84,7 +84,7 @@ function tick(f: Fire): void {
     // is the side of the growing angle.
     // PICK (BALANCE-weapons.md l.124, "a full circle starting on the facing and turning clockwise"): the
     // circle's whole round is live for its window, as a side cut's whole arc is for its own, so no body is
-    // hit sooner or later by the turn's way; the turn is the picture's (the contract's CLOCKWISE).
+    // hit sooner or later by the turn's way; the turn is the picture's (the contract's CLOCKWISE). To undo: the `lo` and the `hi` of a circle.
     const grows = (i % 2 === 0 ? 1 : -1) * LEFT > 0;
     const lo = isCircle ? facing : grows ? facing - over : facing - arc + over;
     const hi = isCircle ? facing + TURN : grows ? facing + arc - over : facing + over;
@@ -98,7 +98,7 @@ function tick(f: Fire): void {
       // reads it and the cut keeps its start. To undo: this one `show`.
       // PICK (BALANCE-weapons.md l.124 gives each cut its window, "hit from 0.12 to 0.27 s; cut 2 ...", and no
       // wind-up of its own to the later cuts): the first cut is told from the attack's start; each later cut
-      // from the tick the cut before it ends, so one arc is told at a time, each on its own side.
+      // from the tick the cut before it ends, so one arc is told at a time, each on its own side. To undo: the `tellFrom` of this `show`.
       show(f, `tell${i}@${startAt}`, arcOf, { from: tellFrom, until: hitFrom - 1, phase: 'tell' });
       continue;
     }

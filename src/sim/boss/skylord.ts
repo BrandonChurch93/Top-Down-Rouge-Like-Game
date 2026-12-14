@@ -345,13 +345,17 @@ function keepBlocks(state: State, ctx: Ctx, own: { blocks: Block[]; gone?: GoneB
  * The block keeps the first tick a lane ended at it (`lanedAt`), for its picture (LA1-borderland-keep.md
  * l.121 "a Swoop lane drawn through a fallen block ends at the block"): written once, at that lane's lock,
  * and it stands though the lane is given up (a Rise again).
+ * O3497 (R181: types.ts, BARRIER_ENDS, "'moved': where NOTHING ENDED: the owner takes the solid off because
+ * the thing goes on, raised again by its owner in that tick to stand longer or in another place (a block a
+ * lane ends at ...)"): the taking off says moved, so that no end of the block is shown; the bag names none
+ * gone. To undo: say no word, and the field tells it lowered as before.
  */
 function holdBlock(state: State, ctx: Ctx, body: Enemy, own: { blocks: Block[] }, id: number, until: Tick): void {
   const block = id < 0 ? undefined : own.blocks.find((b) => b.id === id);
   if (!block) return;
   if (block.lanedAt === undefined) block.lanedAt = state.clock.tick;
   if (block.until >= until) return;
-  if (block.solid !== undefined) ctx.modules.field.lower?.(state, ctx, block.solid);
+  if (block.solid !== undefined) ctx.modules.field.lower?.(state, ctx, block.solid, 'moved');
   raiseBlock(state, ctx, body, block, until);
 }
 

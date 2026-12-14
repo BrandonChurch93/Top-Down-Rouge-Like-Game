@@ -1,0 +1,75 @@
+{
+  "note": "The Ending's painting, four cuts, WORKING PICTURES, NOT APPROVED: the rows of the kit's trial of the painter (tests/world/kit/stills.mjs --trial), by which the working sheet is made. `times`: how many times the page enlarges the cut in its judged window. No register of the game: the rows of the game are `art.ending.<family>` of binds.json, each bound to one of these cuts, byte for byte. Written by ending/make.py.",
+  "times": {
+    "art.ending.wide": 1.148,
+    "art.ending.ipad": 1.414,
+    "art.ending.upright": 1.384,
+    "art.ending.sideways": 1.385
+  },
+  "parts": {
+    "art.ending.wide": {
+      "file": "trial/art.ending.wide.webp",
+      "size": [
+        1672,
+        940
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1672,
+        "h": 940
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/ending/art.ending.wide.webp"
+    },
+    "art.ending.ipad": {
+      "file": "trial/art.ending.ipad.webp",
+      "size": [
+        1448,
+        1086
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1448,
+        "h": 1086
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/ending/art.ending.ipad.webp"
+    },
+    "art.ending.upright": {
+      "file": "trial/art.ending.upright.webp",
+      "size": [
+        852,
+        1846
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 852,
+        "h": 1846
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/ending/art.ending.upright.webp"
+    },
+    "art.ending.sideways": {
+      "file": "trial/art.ending.sideways.webp",
+      "size": [
+        1846,
+        852
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1846,
+        "h": 852
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/ending/art.ending.sideways.webp"
+    }
+  }
+}

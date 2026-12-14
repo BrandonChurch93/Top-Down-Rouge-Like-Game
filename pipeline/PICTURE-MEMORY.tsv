@@ -165,6 +165,10 @@ menus	assets/pictures/land1.webp	1672	941	6293408	671308
 menus	assets/ui/icon/icon-any-512.png	512	512	1048576	454285
 over	assets/ui/kit/art.defeat.knight.sword.webp	410	194	318160	62648
 over	assets/ui/kit/art.defeat.knight.webp	410	153	250920	55336
+over	assets/ui/kit/art.ending.computer.webp	1672	940	6286720	518178
+over	assets/ui/kit/art.ending.ipad.webp	1448	1086	6290112	592704
+over	assets/ui/kit/art.ending.sideways_phone.webp	1846	852	6291168	550118
+over	assets/ui/kit/art.ending.upright_phone.webp	852	1846	6291168	483224
 menus	assets/ui/kit/art.title.computer.webp	1920	1080	8294400	354070
 menus	assets/ui/kit/art.title.ipad.webp	2048	1536	12582912	298924
 menus	assets/ui/kit/art.title.lettering.computer.webp	796	99	315216	131734
@@ -174,6 +178,8 @@ menus	assets/ui/kit/art.title.lettering.upright_phone.webp	992	123	488064	187272
 menus	assets/ui/kit/art.title.rider.webp	1382	1050	5804400	1153964
 menus	assets/ui/kit/art.title.sideways_phone.webp	2048	945	7741440	257822
 menus	assets/ui/kit/art.title.upright_phone.webp	945	2048	7741440	197018
+menus	assets/ui/kit/badge.count.webp	153	153	93636	26068
+menus	assets/ui/kit/badge.count.wide.webp	399	153	244188	70610
 base	assets/ui/kit/badge.gold.png	652	72	187776	0
 menus	assets/ui/kit/badge.iron.webp	79	72	22752	4036
 base	assets/ui/kit/banner.danger.png	715	153	437580	0
@@ -213,6 +219,9 @@ base	assets/ui/kit/button.gold.png	244	300	292800	0
 base	assets/ui/kit/button.iconbox.pause.png	250	245	245000	0
 base	assets/ui/kit/button.iconbox.png	176	176	123904	0
 base	assets/ui/kit/button.iron.png	1500	156	936000	0
+menus	assets/ui/kit/button.round.gold.webp	212	212	179776	51822
+menus	assets/ui/kit/button.round.iron.webp	212	212	179776	44112
+menus	assets/ui/kit/button.round.lit.webp	264	264	278784	56020
 menus	assets/ui/kit/button.seat.webp	337	330	444840	110132
 menus	assets/ui/kit/button.second2.webp	1242	222	1102896	211092
 base	assets/ui/kit/button.small.gold.png	262	172	180256	0
@@ -241,8 +250,8 @@ menus	assets/ui/kit/field.text.webp	969	154	596904	104636
 base	assets/ui/kit/floor.iron.webp	1536	1024	6291456	0
 base	assets/ui/kit/floor.parchment.webp	1530	969	5930280	0
 over	assets/ui/kit/flourish.rule.webp	791	48	151872	22412
-over	assets/ui/kit/frame.page.corners.t2.webp	1500	800	4800000	144302
-over	assets/ui/kit/frame.page.rails.t1.webp	1499	800	4796800	106842
+over	assets/ui/kit/frame.page.corners.t2.webp	1502	187	1123496	137708
+over	assets/ui/kit/frame.page.rails.t1.webp	1501	184	1104736	102770
 base	assets/ui/kit/frame.ready.webp	168	166	111552	0
 over	assets/ui/kit/header.bar.webp	1363	216	1177632	211088
 base	assets/ui/kit/header.plate.png	304	240	291840	0
@@ -322,6 +331,10 @@ base	assets/ui/kit/icon.status.shock.png	48	51	9792	0
 base	assets/ui/kit/icon.step_left.png	51	66	13464	0
 base	assets/ui/kit/icon.step_right.png	51	66	13464	0
 menus	assets/ui/kit/icon.tick.webp	73	66	19272	4260
+menus	assets/ui/kit/icon.tool.banish.webp	212	212	179776	6778
+menus	assets/ui/kit/icon.tool.hold.webp	212	212	179776	3262
+menus	assets/ui/kit/icon.tool.reroll.webp	212	212	179776	5862
+menus	assets/ui/kit/icon.tool.skip.webp	212	212	179776	2824
 menus	assets/ui/kit/icon.turn_left.webp	76	90	27360	8348
 base	assets/ui/kit/icon.warning.png	175	152	106400	0
 base	assets/ui/kit/key.square.webp	102	100	40800	0
@@ -435,21 +448,24 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # left out	assets/ui/icon/icon-maskable-192.png	192	192	147456	manifest.webmanifest, icons
 # left out	assets/ui/icon/icon-maskable-512.png	512	512	1048576	manifest.webmanifest, icons
 # left out	6 files	1.5 MB	the browser's own: a picture the page's head or its manifest names and no pack holds; the browser fetches it for itself (the tab, the home screen), never a texture
+# another window's	assets/ui/kit/art.ending.computer.webp	1672	940	6286720	computer
+# another window's	assets/ui/kit/art.ending.sideways_phone.webp	1846	852	6291168	sideways_phone
+# another window's	assets/ui/kit/art.ending.upright_phone.webp	852	1846	6291168	upright_phone
 # another window's	assets/ui/kit/art.title.computer.webp	1920	1080	8294400	computer
 # another window's	assets/ui/kit/art.title.lettering.computer.webp	796	99	315216	computer
 # another window's	assets/ui/kit/art.title.lettering.sideways_phone.webp	903	112	404544	sideways_phone
 # another window's	assets/ui/kit/art.title.lettering.upright_phone.webp	992	123	488064	upright_phone
 # another window's	assets/ui/kit/art.title.sideways_phone.webp	2048	945	7741440	sideways_phone
 # another window's	assets/ui/kit/art.title.upright_phone.webp	945	2048	7741440	upright_phone
-# another window's	6 files	25.0 MB	a window loads the pictures of its own family alone (a pack's `window`), so of the pictures that carry the word the sums and the peak count those of the window that stands highest; these rows are another window's and are in no sum; their files' kept bytes are counted (a window that changes its family keeps what it fetched)
-# window	computer	2 files	8.6 MB	in no sum
-# window	ipad	2 files	14.1 MB	counted: the heaviest
-# window	sideways_phone	2 files	8.1 MB	in no sum
-# window	upright_phone	2 files	8.2 MB	in no sum
+# another window's	9 files	43.9 MB	a window loads the pictures of its own family alone (a pack's `window`), so of the pictures that carry the word the sums and the peak count those of the window that stands highest; these rows are another window's and are in no sum; their files' kept bytes are counted (a window that changes its family keeps what it fetched)
+# window	computer	3 files	14.9 MB	in no sum
+# window	ipad	3 files	20.4 MB	counted: the heaviest
+# window	sideways_phone	3 files	14.4 MB	in no sum
+# window	upright_phone	3 files	14.5 MB	in no sum
 # sum	base	148 files	80.6 MB
-# sum	over	41 files	17.5 MB
+# sum	over	42 files	16.4 MB
 # sum	asked	74 files	37.6 MB
-# sum	menus	110 files	108.9 MB
+# sum	menus	119 files	110.6 MB
 # sum	LA1	34 files	186.8 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
@@ -463,19 +479,19 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # level	LA5	LA5.1	7.9 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 19.6 MB whole
 # level	LA7	LA7.1	7.4 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 20.2 MB whole
 # level	LA8	LA8.2	7.6 MB	the land's heaviest level by pipeline/art/LEVELS.tsv (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its 20.6 MB whole
-# kept	the files of the menus, as fetched	116 files	14.5 MB
-# kept	the files marked over, as fetched	41 files	1.5 MB
+# kept	the files of the menus, as fetched	125 files	14.8 MB
+# kept	the files marked over, as fetched	45 files	3.6 MB
 # kept	the files marked asked, as fetched	74 files	3.7 MB
 # page	the textures the page makes itself, as the played check measured them (pipeline/PICTURE-MEMORY.page.json)	with the menus shown 24.6 MB (ipad)	in a ride 9.8 MB (ipad)
-# peak	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10	290.5 MB	of 300 MB
-# menus	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and the menus	288.9 MB	TOLD, not judged: the sum by rule of the menus' side holds every picture of the menus at once, which no page does; that side is judged by its played row (the lines `menus played`), the peak above is the lands' side
+# peak	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and LA1 by its heaviest level LA1.10	291.9 MB	of 300 MB
+# menus	the base, the pictures marked over, the pictures marked asked, the kept bytes of the let-go files, the page's own textures and the menus	292.0 MB	TOLD, not judged: the sum by rule of the menus' side holds every picture of the menus at once, which no page does; that side is judged by its played row (the lines `menus played`), the peak above is the lands' side
 # played	what a ride begun after the menus were shown holds beside its land's own sheets at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), as the played check measured it (pipeline/PICTURE-MEMORY.page.json); it moves no sum and no peak	wide 118.3 MB at pause/pause_build, ipad 126.1 MB at chest/chest_lands, phoneUpright 126.2 MB at pause/pause_build, phoneSideways 125.6 MB at chest/chest_summary_one	NOT COUNTED: the canvas's own buffers, the browser's (wide 1920 by 1080 px, 8.3 MB a buffer, ipad 2048 by 1536 px, 12.6 MB a buffer, phoneUpright 1179 by 2556 px, 12.1 MB a buffer, phoneSideways 2556 by 1179 px, 12.1 MB a buffer, at 4 bytes a pixel; how many of them the browser holds is UNKNOWN)
 # played	judged: ipad 126.1 MB beside its land, with the heaviest land (LA1, its heaviest level LA1.10, 125.3 MB)	251.4 MB	of the tripwire of 290 MB
 # menus played	what the page holds in all at the most with every moment of every screen of the menus shown, as the played check measured it (pipeline/PICTURE-MEMORY.page.json); it moves no sum and no peak	wide 183.2 MB at codex_bestiary/land_page_lord_entry_not_approved (356 moments), ipad 198.3 MB at codex_bestiary/land_page_lord_entry_not_approved (357 moments), phoneUpright 186.1 MB at codex_bestiary/focus_cell (356 moments), phoneSideways 177.0 MB at settings/save_no_run_read_only_not_approved (357 moments)	JUDGED by window against the tripwire of 290 MB: what it held, and the bytes of every row of the menus of that window the showing made no picture of (the lines `never made`), counted as if held: no row passes by a screen not shown
-# menus played	judged: wide 183.2 MB held in all, and 45 of its 110 rows of the menus never made, 47.0 MB	230.2 MB	of the tripwire of 290 MB
-# menus played	judged: ipad 198.3 MB held in all, and 47 of its 110 rows of the menus never made, 48.6 MB	246.9 MB	of the tripwire of 290 MB
-# menus played	judged: phoneUpright 186.1 MB held in all, and 53 of its 110 rows of the menus never made, 48.9 MB	235.0 MB	of the tripwire of 290 MB
-# menus played	judged: phoneSideways 177.0 MB held in all, and 48 of its 110 rows of the menus never made, 47.1 MB	224.1 MB	of the tripwire of 290 MB
+# menus played	judged: wide 183.2 MB held in all, and 54 of its 119 rows of the menus never made, 48.7 MB	231.9 MB	of the tripwire of 290 MB
+# menus played	judged: ipad 198.3 MB held in all, and 56 of its 119 rows of the menus never made, 50.3 MB	248.6 MB	of the tripwire of 290 MB
+# menus played	judged: phoneUpright 186.1 MB held in all, and 62 of its 119 rows of the menus never made, 50.6 MB	236.7 MB	of the tripwire of 290 MB
+# menus played	judged: phoneSideways 177.0 MB held in all, and 57 of its 119 rows of the menus never made, 48.8 MB	225.8 MB	of the tripwire of 290 MB
 # never made	assets/mutations/mutation_blight_blight_veins.webp	2025408	wide, ipad, phoneUpright, phoneSideways
 # never made	assets/mutations/mutation_blight_blightborn.webp	2022120	wide, ipad, phoneUpright, phoneSideways
 # never made	assets/mutations/mutation_blight_plague_hide.webp	2022120	wide, ipad, phoneUpright, phoneSideways
@@ -497,11 +513,16 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # never made	assets/ui/kit/art.title.lettering.ipad.webp	1504224	ipad
 # never made	assets/ui/kit/art.title.lettering.sideways_phone.webp	404544	phoneSideways
 # never made	assets/ui/kit/art.title.lettering.upright_phone.webp	488064	phoneUpright
+# never made	assets/ui/kit/badge.count.webp	93636	wide, ipad, phoneUpright, phoneSideways
+# never made	assets/ui/kit/badge.count.wide.webp	244188	wide, ipad, phoneUpright, phoneSideways
 # never made	assets/ui/kit/bar.bestlord.track.rim.webp	778240	wide, ipad, phoneUpright, phoneSideways
 # never made	assets/ui/kit/bar.bestlord.track.webp	778240	wide, ipad, phoneUpright, phoneSideways
 # never made	assets/ui/kit/bar.bestlord.track.well.under.webp	45220	wide, ipad, phoneUpright, phoneSideways
 # never made	assets/ui/kit/button.danger.c.t1.webp	710772	phoneUpright
 # never made	assets/ui/kit/button.danger.webp	551616	wide, ipad, phoneSideways
+# never made	assets/ui/kit/button.round.gold.webp	179776	wide, ipad, phoneUpright, phoneSideways
+# never made	assets/ui/kit/button.round.iron.webp	179776	wide, ipad, phoneUpright, phoneSideways
+# never made	assets/ui/kit/button.round.lit.webp	278784	wide, ipad, phoneUpright, phoneSideways
 # never made	assets/ui/kit/button.seat.webp	444840	phoneUpright
 # never made	assets/ui/kit/icon.achievement.all_six_ablaze.webp	207936	phoneUpright
 # never made	assets/ui/kit/icon.achievement.bound_in_union.webp	207936	wide, ipad, phoneUpright, phoneSideways
@@ -518,6 +539,10 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # never made	assets/ui/kit/icon.land_badge.ray.webp	20448	wide, ipad, phoneUpright, phoneSideways
 # never made	assets/ui/kit/icon.land_badge.snare.webp	20448	wide, ipad, phoneUpright, phoneSideways
 # never made	assets/ui/kit/icon.laurel_padlock.webp	64680	wide, ipad, phoneUpright
+# never made	assets/ui/kit/icon.tool.banish.webp	179776	wide, ipad, phoneUpright, phoneSideways
+# never made	assets/ui/kit/icon.tool.hold.webp	179776	wide, ipad, phoneUpright, phoneSideways
+# never made	assets/ui/kit/icon.tool.reroll.webp	179776	wide, ipad, phoneUpright, phoneSideways
+# never made	assets/ui/kit/icon.tool.skip.webp	179776	wide, ipad, phoneUpright, phoneSideways
 # never made	assets/ui/kit/light.ray.not_approved.webp	602112	wide, ipad, phoneUpright, phoneSideways
 # never made	assets/ui/kit/medallion.element.webp	56640	phoneSideways
 # never made	assets/ui/kit/picture.land2.webp	549328	wide, ipad, phoneUpright, phoneSideways
@@ -587,7 +612,7 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA1	FORECAST	level 8	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Brigand Quarrelmaster	as sheets 108.5 to 109.4 MB	with the flash made at the draw 101.7 to 102.6 MB
 # forecast	LA1	FORECAST	level 9	the land's own pack and Powder-Badger, Battlement Gargoyle, Skull-Banner Warchief	as sheets 113.2 to 114.1 MB	with the flash made at the draw 106.4 to 107.3 MB
 # forecast	LA1	FORECAST	level 10	the land's own pack and Skull-Banner Warchief, Siege-Breaker Ogre, Castellan Vane	as sheets 135.2 to 136.1 MB	with the flash made at the draw 128.4 to 129.3 MB
-# forecast	LA1	FORECAST	the heaviest level, 10, beside the 165.3 MB this ledger counts beside a land	300.5 to 301.3 MB of 300 MB	with the flash made at the draw 293.7 to 294.5 MB of 300 MB
+# forecast	LA1	FORECAST	the heaviest level, 10, beside the 166.6 MB this ledger counts beside a land	301.8 to 302.7 MB of 300 MB	with the flash made at the draw 295.0 to 295.9 MB of 300 MB
 # forecast	LA1	FORECAST	the heaviest level, 10, beside the 126.1 MB the played ride held beside its land (ipad)	261.3 to 262.2 MB of the tripwire of 290 MB	with the flash made at the draw 254.5 to 255.4 MB of the tripwire of 290 MB
 # forecast	LA4	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.928 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA4	MEASURED	ground		0 frames	0.0 MB
@@ -639,7 +664,7 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA4	FORECAST	level 8	the land's own pack and Giant Dune Scorpion, Sand-Khan of the Jackals, Cinder Dung-Roller	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Giant Dune Scorpion, Sand-Khan of the Jackals, Cinder Dung-Roller
 # forecast	LA4	FORECAST	level 9	the land's own pack and Great Roc, Jackal Sun-Archer, Sand-Khan of the Jackals	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Great Roc, Jackal Sun-Archer, Sand-Khan of the Jackals
 # forecast	LA4	FORECAST	level 10	the land's own pack and Cinder Dung-Roller, Giant Dune Scorpion, Pharaoh of Dust	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Cinder Dung-Roller, Giant Dune Scorpion, Pharaoh of Dust
-# forecast	LA4	FORECAST	the heaviest level, 4, beside the 165.3 MB this ledger counts beside a land	174.0 MB of 300 MB	with the flash made at the draw 174.0 MB of 300 MB
+# forecast	LA4	FORECAST	the heaviest level, 4, beside the 166.6 MB this ledger counts beside a land	175.3 MB of 300 MB	with the flash made at the draw 175.3 MB of 300 MB
 # forecast	LA4	FORECAST	the heaviest level, 4, beside the 126.1 MB the played ride held beside its land (ipad)	134.8 MB of the tripwire of 290 MB	with the flash made at the draw 134.8 MB of the tripwire of 290 MB
 # forecast	LA5	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.918 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA5	MEASURED	ground		0 frames	0.0 MB
@@ -691,7 +716,7 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA5	FORECAST	level 8	the land's own pack and Icebound Mortarman, Avalanche Ettin, Crag Wyvern Matriarch	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Icebound Mortarman, Avalanche Ettin, Crag Wyvern Matriarch
 # forecast	LA5	FORECAST	level 9	the land's own pack and Mammoth Bull, Frostbow Draugr, Icebound Mortarman	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Mammoth Bull, Frostbow Draugr, Icebound Mortarman
 # forecast	LA5	FORECAST	level 10	the land's own pack and Crag Wyvern Matriarch, Avalanche Ettin, The Winter Sovereign	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Crag Wyvern Matriarch, Avalanche Ettin, The Winter Sovereign
-# forecast	LA5	FORECAST	the heaviest level, 1, beside the 165.3 MB this ledger counts beside a land	173.1 MB of 300 MB	with the flash made at the draw 173.1 MB of 300 MB
+# forecast	LA5	FORECAST	the heaviest level, 1, beside the 166.6 MB this ledger counts beside a land	174.4 MB of 300 MB	with the flash made at the draw 174.4 MB of 300 MB
 # forecast	LA5	FORECAST	the heaviest level, 1, beside the 126.1 MB the played ride held beside its land (ipad)	133.9 MB of the tripwire of 290 MB	with the flash made at the draw 133.9 MB of the tripwire of 290 MB
 # forecast	LA7	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.913 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA7	MEASURED	ground		0 frames	0.0 MB
@@ -743,7 +768,7 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA7	FORECAST	level 8	the land's own pack and Spore Duchess, Lantern Courtier, Hollow Herald	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Spore Duchess, Lantern Courtier, Hollow Herald
 # forecast	LA7	FORECAST	level 9	the land's own pack and Briar Boggart, Death's-Head Moth, Spore Duchess	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Briar Boggart, Death's-Head Moth, Spore Duchess
 # forecast	LA7	FORECAST	level 10	the land's own pack and Hollow Herald, Briar Boggart, The Gloaming Queen	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Hollow Herald, Briar Boggart, The Gloaming Queen
-# forecast	LA7	FORECAST	the heaviest level, 1, beside the 165.3 MB this ledger counts beside a land	172.7 MB of 300 MB	with the flash made at the draw 172.7 MB of 300 MB
+# forecast	LA7	FORECAST	the heaviest level, 1, beside the 166.6 MB this ledger counts beside a land	174.0 MB of 300 MB	with the flash made at the draw 174.0 MB of 300 MB
 # forecast	LA7	FORECAST	the heaviest level, 1, beside the 126.1 MB the played ride held beside its land (ipad)	133.6 MB of the tripwire of 290 MB	with the flash made at the draw 133.6 MB of the tripwire of 290 MB
 # forecast	LA8	every body the plan lists for the land, at the pack's scale (98.534446 px a L) and, as sheets, at its fill today (0.913 of the sheets' pixels are frames); judges nothing: no line of it moves a sum, the peak or a fault of this ledger
 # forecast	LA8	MEASURED	ground		0 frames	0.0 MB
@@ -795,5 +820,5 @@ over	assets/ui/kit/well.lined.webp	100	100	40000	446
 # forecast	LA8	FORECAST	level 8	the land's own pack and Gold-Seam Titan, Smoke-Chain Bearer, Arbiter of Rays	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Gold-Seam Titan, Smoke-Chain Bearer, Arbiter of Rays
 # forecast	LA8	FORECAST	level 9	the land's own pack and Seraph of the Long Watch, Gold-Seam Titan, Hierarch of the Host	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Seraph of the Long Watch, Gold-Seam Titan, Hierarch of the Host
 # forecast	LA8	FORECAST	level 10	the land's own pack and Smoke-Chain Bearer, Gold-Seam Titan, The Dawn Archon	as sheets 0.0 MB	with the flash made at the draw 0.0 MB	UNKNOWN and in no sum: Smoke-Chain Bearer, Gold-Seam Titan, The Dawn Archon
-# forecast	LA8	FORECAST	the heaviest level, 2, beside the 165.3 MB this ledger counts beside a land	172.9 MB of 300 MB	with the flash made at the draw 172.9 MB of 300 MB
+# forecast	LA8	FORECAST	the heaviest level, 2, beside the 166.6 MB this ledger counts beside a land	174.2 MB of 300 MB	with the flash made at the draw 174.2 MB of 300 MB
 # forecast	LA8	FORECAST	the heaviest level, 2, beside the 126.1 MB the played ride held beside its land (ipad)	133.7 MB of the tripwire of 290 MB	with the flash made at the draw 133.7 MB of the tripwire of 290 MB

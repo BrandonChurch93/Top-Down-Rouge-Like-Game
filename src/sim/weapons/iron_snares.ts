@@ -74,7 +74,7 @@ function places(f: Fire): Vec[] {
  * it, toward the ring's middle; an unlocked or absent ring changes nothing"). Found by a probe of that day
  * (work/reports/weapons_helper.md): with the knight at the ring's wall the Maw's jaws on the wall's side lay
  * wholly past it, where no foe of the ground comes, and none sprang.
- * PICK (the ruling, where l.134 gives the places): the same line as a map's wall, the trigger circle's rim
+ * PICK (the ruling, where BALANCE-weapons.md l.134 gives the places): the same line as a map's wall, the trigger circle's rim
  * on the wall, the place moved along its own line to the ring's middle. The wall is the one a push reads
  * (frame.ts, ringLeaves): a ring that is locked, of a fight that is not dead; a gate of the ring lies on the
  * wall and is the wall here. A map's wall is held first, then the ring's. To undo: take `inRing` out of `laid`.
@@ -107,7 +107,7 @@ export function drop(f: Fire, snares: Snare[]): void {
   const armAt = f.now + f.ctx.ticks(planWord('w_snares_armed_after_s'));
   // "a snare that is not sprung vanishes after this; Duration lengthens it" (l.619).
   // PICK (BALANCE-weapons.md l.619 names the setting the armed life and no start): the life runs from the
-  // tick the snare arms.
+  // tick the snare arms. To undo: the tick `until` is counted from.
   const until = armAt + f.ctx.ticks(num('w_snares_armed_s') * f.d.durationMult);
   for (const p of places(f).map((place) => laid(f, place))) {
     // "the oldest unsprung snare vanishes when a new one would pass this" (l.620).
@@ -142,7 +142,7 @@ function snap(f: Fire, s: Snare, damage: number, bleedS: number): void {
  * the jaw"; the time is the data's view w_snares_pull_s_evolved).
  * PICK (BALANCE-weapons.md l.622 names the distance and the time, and not who is pulled once the pull has
  * begun): the distance is asked in equal steps, one on each tick of the time, of every foe that stands
- * within the pull radius on that tick.
+ * within the pull radius on that tick. To undo: the foes `pull` asks on each tick.
  */
 function pull(f: Fire, s: Snare, ticks: number): void {
   const at: Vec = { x: s.x, y: s.y };
@@ -215,7 +215,7 @@ export function spring(f: Fire, snares: Snare[], damage: number, bleedS: number,
       pull(f, s, pullTicks);
     }
     // PICK (BALANCE-weapons.md l.623, "time between the three bites", names no time of the first): the
-    // first bite begins on the tick the jaw springs, each later one a gap after the one before.
+    // first bite begins on the tick the jaw springs, each later one a gap after the one before. To undo: the test of this `while`.
     const into = f.now - s.sprungAt;
     while (s.bites < bites && into >= s.bites * gap) {
       s.bites += 1;

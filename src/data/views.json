@@ -4938,6 +4938,30 @@
           "lastSeconds": 5
         }
       },
+      "B020": {
+        "cue": "B020",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Brigand Quarrelmaster (LA1): quarrel_click",
+        "numbers": {
+          "entryKey": 4
+        }
+      },
+      "B047": {
+        "cue": "B047",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Skull-Banner Warchief (LA1): warchief_stamp",
+        "numbers": {
+          "entryKey": 3
+        }
+      },
+      "B057": {
+        "cue": "B057",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Fox Plunder-Rider (LA1): boar_hoof_skid",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B064": {
         "cue": "B064",
         "file": "game-plan/sound/cues.tsv",
@@ -4958,6 +4982,14 @@
         "cue": "B071",
         "file": "game-plan/sound/cues.tsv",
         "name": "Giant Gargoyle Hound (LA1): hound_land",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B108": {
+        "cue": "B108",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Reliquary Hart (LA2): shrine straps",
         "numbers": {
           "entryKey": 2
         }
@@ -4984,6 +5016,14 @@
         "name": "Avalanche Ettin (LA5): twin-voice frost roar",
         "numbers": {
           "entryKey": 3
+        }
+      },
+      "B226": {
+        "cue": "B226",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Icebound Mortarman (LA5): stone mortar thump",
+        "numbers": {
+          "entryKey": 2
         }
       },
       "B246": {
@@ -5103,6 +5143,22 @@
         "cue": "B353",
         "file": "game-plan/sound/cues.tsv",
         "name": "Gold-Seam Titan (LA8): titan_grind_step",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B363": {
+        "cue": "B363",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Arbiter of Rays (LA8): arbiter_halo_click",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B373": {
+        "cue": "B373",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Smoke-Chain Bearer (LA8): censer_swing_whoosh",
         "numbers": {
           "entryKey": 2
         }
@@ -5228,11 +5284,18 @@
       "B403",
       "B612",
       "B696",
+      "B020",
+      "B047",
+      "B057",
+      "B108",
+      "B226",
       "B292",
       "B293",
       "B322",
       "B345",
       "B346",
+      "B363",
+      "B373",
       "B430",
       "B429",
       "B447",

@@ -383,12 +383,14 @@ describe('the sound triggers', () => {
   // body's id. The Lantern Courtier's two arches and the Hob Horse-Thief's coins are the boss roles' builder's keys
   // of the same row (Dec 12, 2026, 2:14 AM MT); the family's line of the coins stays for every Runner. The Moth's
   // squeak and the Herald's crack are said by the role's entry at their keys too (the same builder, 2:26 AM MT).
+  // Row O3532 (the keeper's, Dec 12, 2026, 11:30 PM MT) gives the family's coins a second card, the Fox
+  // Plunder-Rider at its own entry key: one moment more, after the first, by one hand row more (`alsoOf`).
   const BODY = '<body>';
-  const ALSO_AT_ITS_ENTRY_KEY: readonly { row: string; id: string; stands: readonly string[]; card?: string }[] = [
+  const ALSO_AT_ITS_ENTRY_KEY: readonly { row: string; id: string; stands: readonly string[]; card?: string; alsoOf?: readonly { row: string; card: string }[] }[] = [
     { row: 'O3318', id: 'B345', stands: ['attackBeat', BODY, 'Pounce Chain', 'strike'] },
     { row: 'O3318', id: 'B292', stands: ['attackBeat', BODY, 'Follow Her Through', 'tell'] },
     { row: 'O3318', id: 'B293', stands: ['attackBeat', BODY, 'Fall Back', 'strike'] },
-    { row: 'O3318', id: 'B430', stands: ['bossBeat', SOUND_KEY_ANY, 'coins'], card: 'LA7|Hob Horse-Thief' },
+    { row: 'O3318', id: 'B430', stands: ['bossBeat', SOUND_KEY_ANY, 'coins'], card: 'LA7|Hob Horse-Thief', alsoOf: [{ row: 'O3532', card: 'LA1|Fox Plunder-Rider' }] },
     { row: 'O3318', id: 'B315', stands: ['attackBeat', BODY, 'Rookery Call', 'strike'] },
     { row: 'O3318', id: 'B323', stands: ['attackBeat', BODY, 'Call to Arms', 'tell'] },
     // Land 1's two giants, the first a new save meets: the Giant Boar Raider's snort and his cleaver on the shield,
@@ -416,7 +418,7 @@ describe('the sound triggers', () => {
     { row: 'O3351', id: 'B417', stands: ['attackBeat', BODY, 'Pounce Chain', 'strike'] },
     { row: 'O3351', id: 'B420', stands: ['attackBeat', BODY, 'Wall Breaker', 'tell'] },
   ];
-  it.each(ALSO_AT_ITS_ENTRY_KEY)('asks the cue $id at the line it had and also at a moment told by the cue, for the one body, where the plan gives it an entry key (row $row)', ({ id, stands, card }) => {
+  it.each(ALSO_AT_ITS_ENTRY_KEY)('asks the cue $id at the line it had and also at a moment told by the cue, for the one body, where the plan gives it an entry key (row $row)', ({ id, stands, card, alsoOf }) => {
     const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
     expect(cueNumberHas(id as CueNumberCue, 'entryKey'), `${id}: an entry key in the view of the cues' numbers`).toBe(true);
     const own = /^(.+?) \((LA\d+)\): /.exec(cue[id]!.name);
@@ -429,13 +431,16 @@ describe('the sound triggers', () => {
     }
     const body = ids.get(named!);
     expect(body, `${id}: ${named!} in the catalogue`).toBeDefined();
+    const more = (alsoOf ?? []).map((a) => ({ row: a.row, card: a.card, body: ids.get(a.card) }));
+    for (const m of more) expect(m.body, `${id}: ${m.card} in the catalogue (row ${m.row})`).toBeDefined();
     const [trigger, ...parts] = stands;
     const lines = soundTriggerLines(id);
     expect(lines.map((l) => `${l.trigger} ${l.key}`), id).toEqual([
       `${trigger!} ${parts.map((part) => (part === BODY ? body! : part)).join(SOUND_KEY_JOIN)}`,
       `bossBeat ${[body!, id].join(SOUND_KEY_JOIN)}`,
+      ...more.map((m) => `bossBeat ${[m.body!, id].join(SOUND_KEY_JOIN)}`),
     ]);
-    expect(prov.cues[id]!.whereLines?.length, `${id}: its two hand rows`).toBe(2);
+    expect(prov.cues[id]!.whereLines?.length, `${id}: its two hand rows, and one more for each card a later row gives`).toBe(2 + more.length);
   }, READS_MADE_DATA_MS);
 
   // A giant's cue whose whole row is its entry key ("Entry key 2"). RULED by the plan (the lead, pb85 (2), Dec 12,

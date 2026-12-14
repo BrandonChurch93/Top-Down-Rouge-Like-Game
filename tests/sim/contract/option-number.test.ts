@@ -10,8 +10,8 @@
 //     the data's start value stands, at a change what stood before;
 //   the hash, rule 7: a number given is hashed, the data's own value too; none given is hashed as before.
 // NOT HELD HERE: that the cards' and the chests' guards read the reader (theirs, the cards and chests
-// builder's tests); that the app sends it (the app builder's); the Revive prompt's guard, which keeps the
-// data's number by the lead's working pick; a number the plan's row does not name but that is finite and
+// builder's tests); that the app sends it (the app builder's); the Revive prompt's guard, the greater of the
+// data's number and his (rows O3164 and O3540); a number the plan's row does not name but that is finite and
 // not below zero: it is taken as given (the rules hold no list of the row's values).
 import { describe, expect, it } from 'vitest';
 import {

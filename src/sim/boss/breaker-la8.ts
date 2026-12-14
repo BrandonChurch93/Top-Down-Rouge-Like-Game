@@ -160,12 +160,24 @@ function quakeGaps(body: string): BreakerGaps | null {
 export function looseDrum(): BreakerSignature {
   const none = (): LooseDrumOwn => ({ armed: false, x: 0, y: 0, r: 0, line: 0, drums: [], hit: false, brokeAt: -1, brokeX: 0, brokeY: 0, brokeOn: '' });
 
+  // "drum_roll_rumble: release or travel of Loose Drum" (game-plan/sound/cues.tsv, the cue B358, a loop). Its
+  // ends by the data are the moments of a drum's two breaks (B359, B666). The moment is named here, at one
+  // place, and said at the release (the push) and for the travel that goes on past another drum's break.
+  const rumbles = (ctx: Ctx, boss: Enemy): void => sayMoment(ctx, boss, 'B358');
+
   const breaks = (state: State, ctx: Ctx, boss: Enemy, own: LooseDrumOwn, drum: Drum, on: string): void => {
     // The drum's two ends (game-plan/sound/cues.tsv): B359, "drum_hit_shins", where it breaks on the Titan;
     // B666, "the rolling drum reaches the ring of light or a helper and breaks", on all else it breaks on.
     if (on === 'titan') sayMoment(ctx, boss, 'B359');
     else sayMoment(ctx, boss, 'B666');
     own.drums = own.drums.filter((d) => d !== drum);
+    // PICK (game-plan/sound/cues.tsv, B358: "release or travel of Loose Drum"; the loop's ends are moments
+    // of the Titan and name no drum, and a loop has one voice): two drums can roll at once (a drum pushed
+    // late in its time still rolls when the next Smash leaves its drum, the sooner after a Rise again), and
+    // the break of one ends the rumble of both. Where another drum still rolls its travel is said again,
+    // after the end, so the rumble lasts as long as a drum rolls. To undo: drop this line; the test is
+    // tests/sim/boss/breaker-la8-two-drums.test.ts.
+    if (own.drums.some((d) => d.way !== 0)) rumbles(ctx, boss);
     own.brokeAt = state.clock.tick;
     own.brokeX = drum.x;
     own.brokeY = drum.y;
@@ -250,9 +262,8 @@ export function looseDrum(): BreakerSignature {
     delete drum.solid;
     drum.way = way;
     drum.shown = true;
-    // "drum_roll_rumble: release or travel of Loose Drum" (the cue B358, a loop): the tick the push starts
-    // the roll. It ends where the drum breaks (B359, B666).
-    sayMoment(ctx, boss, 'B358');
+    // The release: the tick the push starts the roll.
+    rumbles(ctx, boss);
   };
 
   /** A drum that broke on the Titan staggers it, once, on the first tick the frame asks. */

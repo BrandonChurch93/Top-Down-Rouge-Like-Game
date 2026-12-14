@@ -46,8 +46,15 @@ import type { BossFight, Ctx, Enemy, Json, SolidShape, Tick, Vec } from '../cont
 import { sayMoment } from './beats';
 import { bombardierKit, bombardierOwn } from './bombardier';
 import type { Blast, BombardierAttack, BombardierSeams } from './bombardier';
-import { laySignOwn, signOwn } from './role';
+import { entryKeyBegins, laySignOwn, signOwn } from './role';
 import type { Signature } from './role';
+
+/**
+ * The stone mortar's thump (game-plan/sound/cues.tsv, "stone mortar thump"), as the Mortarman's entry says
+ * it: the cue's id, no measure (laid by the roles' builder for the row O3532, by SIGNS A's yes by path of
+ * Dec 13, 2026, 2:46 AM MT; the file stays SIGNS A's).
+ */
+const ENTRY_THUMP = 'B226';
 
 /** The key of fight.own this signature keeps its state under. */
 export const ICE_SPIKE_BOX_IN_KEY = 'bombardier.la5';
@@ -135,6 +142,16 @@ export function iceSpikeBoxIn(): Signature<BombardierSeams> {
       begin(_state, _ctx, fight) {
         const own: BoxInOwn & Record<string, Json> = { spikes: [], lobs: 0, shut: 0, boxed: false, gave: -1, glint: -1 };
         laySignOwn(fight, ICE_SPIKE_BOX_IN_KEY, own);
+      },
+
+      /**
+       * The thump of its entry (the map of the shared entry sound, game-plan/sound/coverage.tsv: "Icebound
+       * Mortarman (LA5) with stone mortar thump at entry key 2 (line 66)"; game-plan/SOUND.md l.150): said
+       * once under the cue's own id for this body, on the first tick of the key its row names; both forms'.
+       * No shell is thrown and no cluster raised by it.
+       */
+      entry(state, ctx, fight, body) {
+        if (entryKeyBegins(ctx, ENTRY_THUMP, state.clock.tick, bombardierOwn(fight).from)) sayMoment(ctx, body, ENTRY_THUMP);
       },
 
       /**

@@ -57,7 +57,7 @@ export function swing(f: Fire, periodRow: number, balls: number, chain: number, 
       gate[e.id] = f.now + gateTicks;
       // For a guard: a direct hit from the ball's place, no pierce.
       // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying or turning body's place at the
-      // hit"): of the ball's path this tick, the place it came from (the tick's start), as the arrow's.
+      // hit"): of the ball's path this tick, the place it came from (the tick's start), as the arrow's. To undo: the `from` of this `hit`.
       const result = hit(f, e, damage, { from: { x: x0, y: y0 } });
       onHit(e, result.basis, x1, y1);
     }
