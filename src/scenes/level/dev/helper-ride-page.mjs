@@ -79,9 +79,9 @@ try {
     world = await page.evaluate((lv) => window.sceneDev.enterWorld(lv), level);
     if (!world.shared || world.faults.length) throw new Error(`the packs did not stand (shared ${world.shared}, land ${world.land}; ${world.faults.join(' | ') || 'no fault given'})`);
   }
-  const started = Date.now();
+  const started = process.hrtime.bigint();
   const got = await page.evaluate(([r, lv, s, m, l, n]) => window.sceneDev.helperRide(r, lv, s, m, l, n), [ROW, level, seed, most, lengths, enough]);
-  const facts = { playersRide: false, handSet: HAND_SET, window: name, width, height, browser: version, drawing, main, line: lineWord(branch), head, packs, world, rideMs: Date.now() - started, ride: got };
+  const facts = { playersRide: false, handSet: HAND_SET, window: name, width, height, browser: version, drawing, main, line: lineWord(branch), head, packs, world, rideMs: Math.round(Number(process.hrtime.bigint() - started) / 1e6), ride: got };
   console.log(`helper ride: HAND-SET: ${HAND_SET}`);
   console.log(`helper ride: ${name}, ${got.level}, seed ${got.seed}${packs ? ', the packs entered' : ', stand-ins'}: ${got.end} after ${got.steps} steps of ${got.most}, tick ${got.tick}; strikes of helpers ${got.strikes}, their tell in the picture ${got.seen}`);
   for (const r of got.rows) {

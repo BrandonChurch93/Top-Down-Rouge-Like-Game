@@ -41,11 +41,11 @@ function vitest(shadow, files, limitMs) {
     const json = `${A}/${shadow}/out/r.json`;
     rmSync(json, { force: true });
     const child = spawn('node', ['node_modules/vitest/vitest.mjs', 'run', ...files, '--bail', '1', '--no-cache', '--maxWorkers', '2', '--fsModuleCachePath', `${A}/${shadow}/out/vcache`, '--reporter', 'json', '--outputFile', json], { cwd: `${A}/${shadow}`, detached: true, stdio: 'ignore' });
-    const started = Date.now();
+    const started = process.hrtime.bigint();
     const timer = setTimeout(() => { try { process.kill(-child.pid, 'SIGKILL'); } catch { /* gone */ } }, limitMs);
     child.on('exit', (exitCode, signal) => {
       clearTimeout(timer);
-      const ms = Date.now() - started;
+      const ms = Math.round(Number(process.hrtime.bigint() - started) / 1e6);
       if (signal) return resolve({ status: 'timeout', ms });
       let failed = null; let failedTest = null; let timedOut = false;
       try {
@@ -82,7 +82,7 @@ async function worker(shadow) {
     appendFileSync(outFile, JSON.stringify({ n: m.n, line: m.line, op: m.op, was: m.was, ...res, fast: fast.length, heavy }) + '\n');
   }
 }
-const t0 = Date.now();
+const t0 = process.hrtime.bigint();
 // The ground first: the unchanged file, every test of this pass, in one shadow. A test that fails there (a
 // shadow has no .git and no out/) kills nothing and is left out, by name.
 const only = process.env.TESTS ? new Set(process.env.TESTS.split(',')) : null;
@@ -95,11 +95,11 @@ if (queue.length > 0 && ground.length > 0) {
   await new Promise((resolve) => spawn('node', ['node_modules/vitest/vitest.mjs', 'run', ...ground, '--no-cache', '--fsModuleCachePath', `${A}/${SHADOWS[0]}/out/vcache`, '--reporter', 'json', '--outputFile', json], { cwd: `${A}/${SHADOWS[0]}`, stdio: 'ignore' }).on('exit', resolve));
   const r = JSON.parse(readFileSync(json, 'utf8'));
   for (const t of r.testResults) if (t.status !== 'passed') out0.add(t.name.replace(`${A}/${SHADOWS[0]}/`, ''));
-  console.log(`${f}: the ground: ${ground.length} test files, ${out0.size} left out: ${[...out0].join(' ')}; ${Math.round((Date.now() - t0) / 1000)} s`);
+  console.log(`${f}: the ground: ${ground.length} test files, ${out0.size} left out: ${[...out0].join(' ')}; ${Math.round(Number(process.hrtime.bigint() - t0) / 1e9)} s`);
 }
 await Promise.all(SHADOWS.map(worker));
 // Every shadow holds the true file again.
 for (const s of SHADOWS) if (readFileSync(`${A}/${s}/${rel}`, 'utf8') !== code) throw new Error(`${s}: the file was not put back`);
 const rows = readFileSync(outFile, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
 const count = (s) => rows.filter((r) => r.status === s).length;
-console.log(`${f}${HEAVY ? ' heavy' : ''}: ${rows.length} mutants; killed ${count('killed')}, timeout ${count('timeout')}, survived ${count('survived')}, unreached ${count('unreached')}; ${Math.round((Date.now() - t0) / 1000)} s`);
+console.log(`${f}${HEAVY ? ' heavy' : ''}: ${rows.length} mutants; killed ${count('killed')}, timeout ${count('timeout')}, survived ${count('survived')}, unreached ${count('unreached')}; ${Math.round(Number(process.hrtime.bigint() - t0) / 1e9)} s`);
