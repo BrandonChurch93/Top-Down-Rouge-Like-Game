@@ -666,6 +666,66 @@ describe('the frost line\'s breath, from its keys', () => {
       }
     }
   });
+  it('ROW O3839 (the lead\'s scene254, Dec 13, 2026, 7:24 PM MT: "you read muzzle only where it is there"): where the breath\'s item carries `muzzle`, the place where the horse\'s muzzle is DRAWN, the fall\'s anchor is on it and not on x2, y2 (the rules\' muzzle turned to the breath\'s way); a `muzzle` that does not stand over the cone\'s upper side has no fall, whatever x2, y2; THE GUARD of that word ("x2 and y2 of the breath stay filled as they are today. Where the breath BEGINS stays ... at aimAt"): the cone\'s own pictures are the same with `muzzle` and without it, and the item is read and never written; an item without `muzzle` has its fall on x2, y2 as before', () => {
+    const painter = frostBreath(book, bright, stages);
+    const [mx, my] = frostPlaces.muzzleL as [number, number];
+    // a share of the breath's life at which the whole key stands alone and the fall is as strong as it
+    const t = FROST.outBy;
+    // the bare figures below are the test's own, none the game's: 2 and 3 are the place the helper `cone` of this block gives the knight (x: 2, y: 3),
+    // and 12 and 9 are the closeness asked, as in the two cases over this one
+    for (const s of stages) {
+      const half = (s.deg * Math.PI) / 360;
+      /** How far over the cone's upper side a place stands, in the key's own frame (ahead, down). */
+      const over = (x: number, y: number): number => -(Math.cos(half) * y + Math.sin(half) * x);
+      for (const side of [1, -1]) {
+        let drawnOver = 0;
+        // aims off the level, down the screen and up it, by the stage's own half angle and by half of it
+        for (const a of [half / 2, half, -half / 2, -half]) {
+          const angle = side > 0 ? a : Math.PI - a, rot = side > 0 ? a : -a;
+          const c = Math.cos(rot), sn = Math.sin(rot);
+          // what the scene fills today: the keys' own muzzle TURNED about the knight to the breath's way
+          const turned = { x2: 2 + c * side * mx - sn * my, y2: 3 + sn * side * mx + c * my };
+          // where the muzzle is drawn: the keys' own muzzle on the rider as he is painted, right or left, not turned
+          const drawn = { x: 2 + side * mx, y: 3 + my };
+          const ahead = side * (c * (drawn.x - 2) + sn * (drawn.y - 3)), down = -sn * (drawn.x - 2) + c * (drawn.y - 3);
+          const without = cone(s, t, { angle, ...turned });
+          const withIt = cone(s, t, { angle, ...turned, muzzle: drawn });
+          const asGiven = structuredClone(withIt);
+          const laidWithout = run(painter, without), laid = run(painter, withIt);
+          // THE GUARD: the item is read, never written; the cone's own pictures do not know the word
+          expect(withIt).toEqual(asGiven);
+          expect(ofCone(laid).length).toBeGreaterThan(0);
+          expect(ofCone(laid)).toEqual(ofCone(laidWithout));
+          // an item without the word: its fall on x2, y2, as before
+          const old = fallOf(laidWithout);
+          expect(old.length).toBe(1);
+          expect(old[0]!.x).toBeCloseTo(turned.x2, 12);
+          expect(old[0]!.y).toBeCloseTo(turned.y2, 12);
+          // with the word: the fall on the drawn muzzle where that stands over the cone's upper side, else none
+          const fall = fallOf(laid);
+          if (!(over(ahead, down) > 0)) { expect(fall).toEqual([]); continue; }
+          drawnOver += 1;
+          expect(fall.length).toBe(1);
+          const p = fall[0]!, f = book(p.frame)!;
+          expect(p.x).toBeCloseTo(drawn.x, 12);
+          expect(p.y).toBeCloseTo(drawn.y, 12);
+          expect(p.rot).toBeCloseTo(rot, 12);
+          const scale = over(ahead, down) / over(mx, my);
+          expect(p.sx).toBeCloseTo(side * f.wL * scale, 9);
+          expect(p.sy).toBeCloseTo(f.hL * scale, 9);
+          expect([p.ax, p.ay]).toEqual([f.ax, f.ay]);
+          expect(p.alpha).toBeCloseTo(old[0]!.alpha, 12);
+        }
+        // the case is not empty: at this stage and on this side the drawn muzzle stands over the cone's upper side at one of the aims at the least
+        expect(drawnOver).toBeGreaterThan(0);
+        // a `muzzle` inside the cone, on its middle line, while x2, y2 stands over the upper side: no fall, the cone alone
+        const inside = { x: 2 + side * Math.abs(mx), y: 3 };
+        const laid = run(painter, cone(s, t, { angle: side > 0 ? 0 : Math.PI, x2: 2 + side * mx, y2: 3 + my, muzzle: inside }));
+        expect(fallOf(laid)).toEqual([]);
+        expect(ofCone(laid).length).toBeGreaterThan(0);
+      }
+    }
+  });
   it('runs out, stands, and goes from the knight outward: the front alone on the tick it is laid, the whole key from FROST.outBy, and from FROST.tailFrom the near part thins while the far part stays, the whole losing FROST.fade of its opacity by its end', () => {
     const s = stages[stages.length - 1]!;
     const painter = frostBreath(book, bright, stages);
