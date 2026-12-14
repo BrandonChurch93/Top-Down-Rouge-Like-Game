@@ -8,12 +8,12 @@
 //     nothing (the rule as it was: a body counts as hidden when none of its box shows) gives way with the
 //     named share too (src/scenes/level/give-way.ts, BODY_SLIVER_SHARE).
 // NOT HELD HERE: that on some step a solid gives way by the named share alone. It is a fact of one ride,
-// which is recorded anew at every round, and no rule: the ride stored for the fifth round has no such step.
+// which is recorded anew at every round, and no rule: the ride this file played at the fifth round had none.
 // The rule itself, that a share counts a sliver as hidden and nothing does not, is held on hand-laid states
 // (sliver-hidden.test.ts, 'over the painted top' and 'beside the solid').
 // A GUARD against a green for nothing: the ride plays as it was stored (every checkpoint's hash the
 // file's), and on it solids do give way with the share at nothing.
-// PICK (the lead's "cheaply"): the shortest of the stored rides alone, not the six. To undo: a list.
+// PICK (the lead's "cheaply"; his lb279 of Dec 14, 2026): the shortest stored ride on which that guard held when picked, alone, not the six. To undo: a list.
 // Not a test of the view: the ride is played at the view it was recorded at (stored-ride.ts).
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -26,11 +26,11 @@ import { storedRide } from './stored-ride';
 
 /** The limit of a test that rides the real loop, in milliseconds (the lead's rule: at least 240,000). */
 const RIDE_MS = 600_000;
-const RIDE = 'replays/la1-1-death.json';
+const RIDE = 'replays/la1-1-all-seed-0.json';
 /** The packs the ride's land is painted from: the solids' frames say what stands and how high. */
 const PACKS = ['la1', 'common'].map((name) => JSON.parse(readFileSync(`public/assets/${name}/pack.json`, 'utf8')) as PackJson);
 
-describe('the stored ride of land 1 that ends in a death: the sliver\'s share only adds solids that give way (O1264)', () => {
+describe('the stored ride of the first level by the all-upgrades rider: the sliver\'s share only adds solids that give way (O1264)', () => {
   beforeAll(() => {
     for (const p of PACKS) hold(p);
     registerSolids();
