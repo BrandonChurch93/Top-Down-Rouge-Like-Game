@@ -51,7 +51,11 @@ export interface EliteBag {
   adds: number[];
   /** The guard's pose this tick; the module reads it in enemies.damage. */
   guard: GuardPose;
-  /** What was left of each cooldown when the body left (ENEMIES-bosses.md l.71). */
+  /**
+   * What was left of each cooldown when the body left (ENEMIES-bosses.md l.71); `NEVER_MADE` for a card that
+   * another waits on (`Card.after`) and that it had not made (`made`), so that such a card made and cooled,
+   * with nought left, is told from it when the body is back.
+   */
   left: number[];
   /**
    * The bodies the last rally linked, the tick it first laid their links to, and the tick of its one refresh
@@ -1888,6 +1892,20 @@ function leastOf(card: Card): number | null {
  * (`Card.arrives`, the Judicator's March: the lead's ruling of 7:58 PM MT the same day) is made from the
  * arrival's end: the hand asks this only where the host lets a card begin (`mayStart`), so always.
  */
+/**
+ * The hand's word in `left` for a card never made when the body left, where another card waits on its making
+ * (`Card.after`: there alone the return reads it; every other card's entry is its remainder, as it was):
+ * under nought, which no remainder is.
+ * PICK (game-plan/ENEMIES-elites.md l.19 names the cooldowns' remainders alone as preserved and is silent on
+ * how a card's making is kept; the lead's el202a (2) of Dec 13, 2026, 4:32 PM MT, row O3827: "the hands leave
+ * marks what was made, the hands return reads the mark", "The cure carries MADE alone"): the body come back
+ * is a new body with a new bag, of the old one its `left` alone (../index.ts, the contract's CARRY_WORDS), so
+ * the making is said in that list: a number as its others, the list's length as it was (the module makes
+ * the new bag by it); nought left stays the word of a card made and cooled. To undo: `Math.max(0, c - tick)`
+ * for every card in `leave`, and nought read as never made in `playOn`.
+ */
+const NEVER_MADE = -1;
+
 function made(bag: EliteBag, cards: Card[], at: number): boolean {
   return cards[at]!.arrives || (bag.cds[at] ?? 0) > 0;
 }
@@ -2087,10 +2105,11 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
   // l.71): the remainders count from the first tick the host lets the body start a card again.
   if (bag.left.length > 0) {
     if (!host.mayStart(e)) return 'free';
-    // A card never made that another waits on (`Card.after`) is still never made when he is back: "in this
-    // fight" is his whole time on the field, away and back. Every other card counts as it did.
-    const was = bag.cds;
-    bag.cds = bag.left.map((left, at) => (left === 0 && (was[at] ?? 0) === 0 && cards.some((c) => c.after === at) ? 0 : tick + left));
+    // A card never made that another waits on (`NEVER_MADE`, the hand's own word as he left, `leave`) is
+    // still never made when he is back, and one made before he left is still made, its cooldown over or
+    // not: "in this fight" is his whole time on the field, away and back. The old note of the cooldown
+    // cannot say which: the one come back is a new body, its bag new. Every other card counts as it did.
+    bag.cds = bag.left.map((left) => (left < 0 ? 0 : tick + left));
     bag.left = [];
   }
   refresh(state, ctx, e, host, bag);
@@ -2572,7 +2591,7 @@ export const elites: Hand = {
       }
     }
     // "Killing Houndmaster during Wind-up cancels all pending births" (l.77): the sites go with the attack.
-    bag.left = bag.cds.map((c) => Math.max(0, c - tick));
+    bag.left = bag.cds.map((c, at) => (c > 0 || !cards.some((x) => x.after === at) ? Math.max(0, c - tick) : NEVER_MADE));
     bag.hz = [];
     bag.later = [];
     bag.landed = [];
