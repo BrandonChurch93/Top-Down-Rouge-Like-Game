@@ -897,6 +897,18 @@
 // gone for good and four have other bytes). The cure is the knight painter's and not on the road of the tenth:
 // both sheets and both records made anew on the landed main; each flag turns red by itself that day. The rows
 // name him as the owner by that ruling: READ from it, not asked of him.
+//
+// ADDED (Dec 14, 2026, the capture's builder, over the list head 445f6058 of the renewal of the stored rides, by
+// the lead's rulings lb287 (2) and (3) of 4:42 AM MT and lb288 of 4:47 AM MT, FLAGGED, NOT BENT, and by the rule
+// above, TO ADD A SKIP): 1 place new, the `it.fails` EXPECTED FAIL O3885 of tests/scenes/level/bar-eases.test.ts,
+// one case of five, no expect weakened and no clause taken out: the case of the stored ride
+// replays/la1-1-all-seed-0.json, whose ask "the ride holds a hit that landed inside a pose of the count or more"
+// finds none on the ride stored anew. The same case is green on the ride of the old bytes at the tip of the cut,
+// one src on both (the control of lb287 (1), the sandbox prober's, on the landing builder's seat). THE LOSS
+// (lb288 (2)): until the cure no stored ride holds that ask; what else holds the bar at such a hit is not read
+// and is claimed by no one. The cure is not on the road of the tenth: the pick of the ride for that ask made
+// anew on the landed main; the flag turns red by itself the day its body passes again. The row names the scene
+// builder as the owner by the keeper's line of 4:43 AM MT and lb287 (3): READ from them, not asked of him.
 export const KEPT = [
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'scaffold_builder', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.other_tab!)}" stands with "${words(TAKE_OVER)}" (kept), and on every screen Main opens there', owner: 'scaffold_builder', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
@@ -919,6 +931,7 @@ export const KEPT = [
   { file: 'tests/capture/not-judged.setup.ts', how: 'ctx.skip', name: 'ctx.skip(reason);', owner: 'capture_replay_builder', lifts: 'none: it skips only where a file of the data set (src/data) is other bytes on disk than its MANIFEST names; it is ridden on the MANIFEST\\\'s own data, which is every hand-in\\\'s' },
   { file: 'tests/capture/not-judged.setup.ts', how: 'now.ctx.skip', name: 'now.ctx.skip(why);', owner: 'capture_replay_builder', lifts: 'none: the same skip as the row above, at the reading of a stored ride: it skips only where a file of the data set (src/data) is other bytes on disk than its MANIFEST names; it is ridden on the MANIFEST\'s own data, which is every hand-in\'s' },
   { file: 'tests/capture/road-land2.test.ts', how: 'describe.runIf', name: 'a player\\\'s own save reaches a run\\\'s start in the land after the first by his own road', owner: 'lords_builder', lifts: 'none: the whole road of a land by the rider with what the gold buys, a measure of twenty and more whole rides; it rides only when asked, by ROAD_LAND2=ride (the head of the file says so); the door into the land after is ridden always by the same file' },
+  { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.fails', name: 'EXPECTED FAIL (lb287 of the lead, Dec 14, 2026, 4:42 AM MT, row O3885: at the renewal of the rides on the road of the tenth this ride was stored anew under the name it had, and the ride stored anew holds no hit on an elite inside a pose of the count or more; the pick of the ride for that ask is made anew on the landed main): on the stored ride replays/la1-1-all-seed-0.json of land 1, to its end: an elite\\\'s bar leaves its rest for no spell shorter than the ruling\\\'s count, never moves more in a step than the ease allows, and stands clear of a pose that reaches it for the count or more (a hit lands inside such a pose: true)', owner: 'scene_builder', lifts: 'O3885 of the mappers\' list (the keeper\'s line of Dec 14, 2026, 4:43 AM MT): the lead\'s lb287 of Dec 14, 2026, 4:42 AM MT (flagged, not bent): the pick of the ride for that ask made anew on the landed main, by the rule of its picks, so that the ride holds such a hit, for the round after the tenth; the flag and its row go out in that sha' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },
