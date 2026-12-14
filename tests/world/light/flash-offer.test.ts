@@ -179,11 +179,68 @@ const standingOf = (word: string): Standing => {
   return st;
 };
 
+/**
+ * The two levels of (a), in the lead's words quoted at l.6 and l.7 above: "on level 1 and on level 5". They are his
+ * counts of the levels of the land, typed here beside his words and held by the first case and its control; the
+ * offer's file holds no key for them, since a file that names its own bar holds nothing.
+ * A WORKING PICK of this seat inside its piece (the second reader's question of Dec 14, 2026, 2:25 PM MT);
+ * the undo: this line, the one loop of askLevels that reads it and the control of the first case go out.
+ */
+const LEADS_LEVELS = ['1', '5'] as const;
+
+/**
+ * What the first case asks of the levels a list of stretches names: lifted from the case, each expect as it stood
+ * there, so that its control can hand it a made list. It throws where an expect does not hold.
+ */
+const askLevels = (stretches: Stretch[]): void => {
+  const levels = [...new Set(stretches.map((s) => s.level))].sort();
+  expect(levels.length).toBeGreaterThanOrEqual(2);
+  expect(levels.every((l) => l.toUpperCase().startsWith(`${offer.land}.`))).toBe(true);
+  // the computer first: each level named has its stretch there
+  for (const level of levels) expect(stretches.some((s) => s.level === level && s.window === 'wide'), `${level} on the computer`).toBe(true);
+};
+
+/** The lights the stretches' records hold: every word of a record but the game without the light. */
+const measured = [...new Set(records.flatMap(({ record }) => (record === null ? [] : Object.keys(record.words))))].filter((w) => w !== offer.without);
+
+/**
+ * What the last case asks of a list of lights tried: lifted from the case, each expect and each fault as it stood
+ * there, so that its control can hand it a list that lacks a light. It gives the faults it finds.
+ */
+const triedFaults = (list: Tried[]): string[] => {
+  const faults: string[] = [];
+  expect(new Set(list.map((t) => t.word)).size).toBe(list.length);
+  for (const t of list) {
+    if (t.word === offer.without) faults.push(`${t.word}: the game without the light is no light tried`);
+    if (t.look !== null && !existsSync(join(ROOT, t.look))) faults.push(`${t.word}: ${t.look}: no such file of its lines`);
+    // line for line what the records say: where it is not measured, what it reads, where it fails, where its places are not counted, where it lays a blink
+    expect(t.standing, `${t.word}: its standing in the offer's file is not what the records say`).toEqual(standingOf(t.word));
+    if (standingOf(t.word).blinksTheLightLays.length > 0 && (typeof t.saidToTheLead !== 'string' || t.saidToTheLead.trim() === '')) {
+      faults.push(`${t.word}: lays more transitions than the game in a place, and the file does not say where that was said to the lead (fb54, term 2)`);
+    }
+  }
+  if (nothingLaid) {
+    // no light pass at all, the game as on main: no look is laid, nothing is laid over the game, and no light is offered
+    expect(offer.light.look, 'the game without the light names no look').toBeNull();
+    expect(offer.offered, 'the game without the light is no light: the file may not say a light is offered').toBe(false);
+  } else {
+    const own = list.find((t) => t.word === offer.light.word);
+    if (own === undefined) faults.push(`${offer.light.word}: the light offered is not named among the lights tried`);
+    else {
+      if (own.look !== offer.light.look) faults.push(`${offer.light.word}: the light offered and its line among the lights tried name two looks`);
+      const st = standingOf(own.word);
+      if (st.notMeasuredOn.length > 0) faults.push(`${own.word}: offered, and not measured on ${st.notMeasuredOn.join('; ')}`);
+      if (st.failsBOn.length > 0) faults.push(`${own.word}: offered, and fails (b) on ${st.failsBOn.join('; ')}`);
+      if (st.placesNotCountedOn.length > 0) faults.push(`${own.word}: offered, and its places are not counted on ${st.placesNotCountedOn.join('; ')}`);
+      if (st.blinksTheLightLays.length > 0) faults.push(`${own.word}: offered, and lays more transitions than the game in ${st.blinksTheLightLays.length} places: the lead's (fb54, term 2)`);
+    }
+  }
+  return faults;
+};
+
 describe('the light that is offered, by the one method\'s records (the lead\'s fb53, (a) and (b))', () => {
   it('names a stretch of the first level and of level 5, each with a record of the method on the computer that holds the game without the light and with it', () => {
-    const levels = [...new Set(offer.stretches.map((s) => s.level))].sort();
-    expect(levels.length).toBeGreaterThanOrEqual(2);
-    expect(levels.every((l) => l.toUpperCase().startsWith(`${offer.land}.`))).toBe(true);
+    askLevels(offer.stretches);
     const faults: string[] = [];
     for (const { stretch, record } of records) {
       if (record === null) { faults.push(`${stretch.record}: no such record in the proof folder`); continue; }
@@ -196,8 +253,15 @@ describe('the light that is offered, by the one method\'s records (the lead\'s f
       }
     }
     expect(faults).toEqual([]);
-    // the computer first: each level named has its stretch there
-    for (const level of levels) expect(offer.stretches.some((s) => s.level === level && s.window === 'wide'), `${level} on the computer`).toBe(true);
+  });
+
+  it('CONTROL of the case above (a find of this seat\'s sweep of its own tests, Dec 14, 2026): a list of stretches that names another level of the land in the place of one the lead names is refused', () => {
+    // the file's own stretches, the name of the lead's second level turned into another of the land: as many levels of the land as before, each on the computer
+    const named = `${offer.land}.${LEADS_LEVELS[LEADS_LEVELS.length - 1]}`;
+    const made = offer.stretches.map((s) => (s.level.toUpperCase() === named ? { ...s, level: `${offer.land}.another` } : s));
+    expect(made.some((s, k) => s.level !== offer.stretches[k]!.level), 'the bed: the file names the level that is turned').toBe(true);
+    expect(new Set(made.map((s) => s.level)).size, 'the bed: the made list names as many levels as the file').toBe(new Set(offer.stretches.map((s) => s.level)).size);
+    expect(() => askLevels(made), 'a list without a stretch of a level the lead names (fb53, (a)) passed what the case asks of the levels').toThrow();
   });
 
   it('(b) by the place: at the bar\'s block the light lays no more px of flashing blocks in one field, in the worst second, than the game has without it, on any stretch', () => {
@@ -292,33 +356,15 @@ describe('the light that is offered, by the one method\'s records (the lead\'s f
   });
 
   it('what stands as the offer holds (b), and no light tried is said better than its records: no light pass at all, or a light measured on every stretch that fails (b) on none and lays more transitions than the game in no place', () => {
-    const faults: string[] = [];
-    expect(new Set(tried.map((t) => t.word)).size).toBe(tried.length);
-    for (const t of tried) {
-      if (t.word === offer.without) faults.push(`${t.word}: the game without the light is no light tried`);
-      if (t.look !== null && !existsSync(join(ROOT, t.look))) faults.push(`${t.word}: ${t.look}: no such file of its lines`);
-      // line for line what the records say: where it is not measured, what it reads, where it fails, where its places are not counted, where it lays a blink
-      expect(t.standing, `${t.word}: its standing in the offer's file is not what the records say`).toEqual(standingOf(t.word));
-      if (standingOf(t.word).blinksTheLightLays.length > 0 && (typeof t.saidToTheLead !== 'string' || t.saidToTheLead.trim() === '')) {
-        faults.push(`${t.word}: lays more transitions than the game in a place, and the file does not say where that was said to the lead (fb54, term 2)`);
-      }
-    }
-    if (nothingLaid) {
-      // no light pass at all, the game as on main: no look is laid, nothing is laid over the game, and no light is offered
-      expect(offer.light.look, 'the game without the light names no look').toBeNull();
-      expect(offer.offered, 'the game without the light is no light: the file may not say a light is offered').toBe(false);
-    } else {
-      const own = tried.find((t) => t.word === offer.light.word);
-      if (own === undefined) faults.push(`${offer.light.word}: the light offered is not named among the lights tried`);
-      else {
-        if (own.look !== offer.light.look) faults.push(`${offer.light.word}: the light offered and its line among the lights tried name two looks`);
-        const st = standingOf(own.word);
-        if (st.notMeasuredOn.length > 0) faults.push(`${own.word}: offered, and not measured on ${st.notMeasuredOn.join('; ')}`);
-        if (st.failsBOn.length > 0) faults.push(`${own.word}: offered, and fails (b) on ${st.failsBOn.join('; ')}`);
-        if (st.placesNotCountedOn.length > 0) faults.push(`${own.word}: offered, and its places are not counted on ${st.placesNotCountedOn.join('; ')}`);
-        if (st.blinksTheLightLays.length > 0) faults.push(`${own.word}: offered, and lays more transitions than the game in ${st.blinksTheLightLays.length} places: the lead's (fb54, term 2)`);
-      }
-    }
-    expect(faults).toEqual([]);
+    expect(triedFaults(tried)).toEqual([]);
+  });
+
+  it('CONTROL of the case above (a find of this seat\'s sweep of its own tests, Dec 14, 2026): a light the stretches\' records hold and the list of lights tried leaves out is a fault', () => {
+    // a light of the records that is not the one the file names as standing: the list as the file gives it, that light left out
+    const left = measured.find((w) => w !== offer.light.word);
+    expect(left, 'the bed: the records of the stretches hold a light beside the game without it and the one that stands').toBeDefined();
+    const lacking = tried.filter((t) => t.word !== left);
+    expect(lacking.length, 'the bed: the file\'s list names that light once').toBe(tried.length - 1);
+    expect(triedFaults(lacking).filter((f) => f.startsWith(`${left}:`)), `${left} is measured in a record of a stretch and left out of the list of lights tried: no fault names it`).not.toEqual([]);
   });
 });

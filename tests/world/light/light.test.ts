@@ -181,6 +181,8 @@ function inView(state: State): State['enemies'] {
   const v = state.view;
   return state.enemies.filter((e) => Math.abs(e.pos.x - v.x) < v.w / 2 && Math.abs(e.pos.y - v.y) < v.h / 2);
 }
+/** Whether a gem of the field lies in the view (lifted from the case of the gems' light, as it stood there). */
+const gemInView = (s: State): boolean => s.field.gems.some((g) => Math.abs(g.pos.x - s.view.x) < s.view.w / 2 && Math.abs(g.pos.y - s.view.y) < s.view.h / 2);
 const rgb = (c: number): [number, number, number] => [(c >> 16) & 255, (c >> 8) & 255, c & 255];
 const luma = (c: number): number => rgb(c).reduce((a, b) => a + b, 0);
 /** A place of the view far from every live shape: the corner of the view farthest from them all. */
@@ -476,7 +478,6 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
     // the bed ridden on until a gem lies in the view beside a live shape
     const sim = bed();
     const hz = settingNumber('sim_step_hz');
-    const gemInView = (s: State): boolean => s.field.gems.some((g) => Math.abs(g.pos.x - s.view.x) < s.view.w / 2 && Math.abs(g.pos.y - s.view.y) < s.view.h / 2);
     for (let k = 0; k < WAIT_S * hz && !(ready(sim.state) && gemInView(sim.state)); k++) sim.step([]);
     const state = sim.state, view = viewOfState(state, 1920, 1080);
     expect(ready(state) && gemInView(state), 'the bed: a live shape, a body and a gem in the view').toBe(true);
@@ -753,6 +754,8 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
 
     it('Effect brightness: a weapon\'s light is its light times the slider, a gem\'s is not touched, and the start is the setting\'s own', () => {
       const sim = bed();
+      // a find of this seat's sweep of its own tests, Dec 14, 2026: the gem's half of the title is asked of something only where the bed holds a gem in the view
+      expect(gemInView(sim.state), 'the bed: a gem lies in the view, so that a gem\'s light is asked of something').toBe(true);
       const start = settingNumber('vfx_brightness_pct');
       const whole = bytesOf(sim, dusk), none = bytesOf(sim, duskAt(0));
       expect(alike(whole, none), 'the bed bites: the weapon lights something').toBe(false);
