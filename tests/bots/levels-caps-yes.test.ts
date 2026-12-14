@@ -57,7 +57,9 @@ describe(`the verdict of every cap in ${LEVELS_TABLE}`, () => {
     if (OWED.some((o) => o.row === c.row && o.kind === c.kind)) {
       it.fails(`EXPECTED FAIL O3521 (the rest of the field stands over the ordinary cap after the last body of an event dies; the lead's ruling mp236 of Dec 12, 2026: as built stands, and the table's question is the riders' builder's to write anew): ${title}`, asks, PACK_MS);
     } else {
-      it(title, asks, PACK_MS);
+      it(title, () => {
+        asks();
+      }, PACK_MS);
     }
   }
 });
