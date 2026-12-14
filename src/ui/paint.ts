@@ -1596,9 +1596,9 @@ const WARM_THING_PX = 4;
 
 /**
  * One of each thing the painter draws by a program of the card other than the library's batch: a part under a
- * colour matrix and a blur (`inState`, an icon's ink), a thing masked by a picture's alpha (`Shaped`, `Faded`,
- * a lit word), a shape the library does not batch (a screen's many shapes in one `Graphics`), and a mesh the
- * library does not batch.
+ * colour matrix and a blur (`inState`, an icon's ink), a thing masked by a picture's alpha (`Shaped`, `Faded`),
+ * a shape the library does not batch (a screen's many shapes in one `Graphics`), and a mesh the library does
+ * not batch; and one of each way the painter asks the card's stencil: its masks that are a shape.
  * THE MESH (the lead's order of Dec 8, 2026, 5:02 AM MT, the trial of T59: "MADE INSIDE THE RIDE: step 16307,
  * screen chest: a program of 2045 + 700 letters ...; words new with it: mesh, uTextureMatrix"; "the program
  * is made before the ride, where the other 11 are made, for every Mesh the app draws"). The library lays a
@@ -1606,6 +1606,18 @@ const WARM_THING_PX = 4;
  * the card made at the first chest: the lights of the Treasure show (src/app/chest-show-paint.ts) are such a
  * mesh. The program is one for every mesh that brings no program of its own, whatever its picture and its
  * corners, so one small mesh named `no-batch` makes it for all of them.
+ * THE MASKS THAT ARE A SHAPE (row O3863; STATED by the scene's builder, his mail to the keeper of Dec 12, 2026,
+ * 2:13 AM MT, the built page of main e6621f0f, the software card, one run of tests/ui/programs-page-check.mjs:
+ * "Step 1: 400 ms against 17, with 3 stencil questions first asked inside the ride (the check's red)"). A
+ * thing masked by a `Graphics` is drawn under the card's stencil (the library's StencilMaskPipe), and what
+ * the card is asked of it is told by whether the mask is plain or turned inside out and by how many such
+ * masks stand about it already. The painter makes a `Cut` (plain, about what an item with a clip draws) and
+ * a `LitWord` (the lit copy under a plain mask, the word under the same bands inside out), which may stand
+ * inside a `Cut`. So the picture holds the two parts of a lit word alone, and a `Cut` of the painter's own
+ * about a thing and the same two parts. The parts are flat pictures and no words: the mask and what it asks
+ * are the same over both, and no letter is drawn for it.
+ * UNKNOWN until that page check is run on a built page: whether a mask drawn into this small texture off the
+ * screen spares the canvas its first question.
  */
 export function warmPicture(): Container {
   const picture = new Container();
@@ -1633,7 +1645,21 @@ export function warmPicture(): Container {
     texture: Texture.WHITE,
   });
   mesh.geometry.batchMode = 'no-batch';
-  picture.addChild(inState, masked, shape, mesh);
+  // The masks that are a shape. A band the size of a thing, and the two parts of a lit word twice as wide (a
+  // word reaches past its lit run), so each part has pixels to show: the copy inside the band, the word past it.
+  const band = (): Graphics => new Graphics().rect(WARM_THING_PX, WARM_THING_PX, WARM_THING_PX, WARM_THING_PX).fill();
+  const lit = (): Container => {
+    const pair = new Container();
+    const [word, copy] = [thing(), thing()];
+    const [inside, outside] = [band(), band()];
+    for (const part of [word, copy]) part.setSize(far, WARM_THING_PX);
+    pair.addChild(word, copy, inside, outside);
+    copy.mask = inside;
+    word.setMask({ mask: outside, inverse: true });
+    return pair;
+  };
+  const cut = new Cut({ x: WARM_THING_PX, y: WARM_THING_PX, width: far, height: WARM_THING_PX }, [thing(), lit()]);
+  picture.addChild(inState, masked, shape, mesh, lit(), cut);
   return picture;
 }
 

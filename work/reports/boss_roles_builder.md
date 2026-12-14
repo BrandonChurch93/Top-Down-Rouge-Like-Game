@@ -101,6 +101,120 @@ and never the key. The Bombardier's own loop-start helpers and land 5's Runner's
 write no key (the lead's ruling of 2:37 AM MT).
 
 
+## J2: O3863 (LENT BY THE APP'S BUILDER), THE PAINTER'S MASKS THAT ARE A SHAPE STAND IN THE PICTURE DRAWN BEFORE A RIDE: A CUT, THE TWO PARTS OF A LIT WORD, AND THE SAME TWO INSIDE A CUT. WHETHER THIS SPARES STEP 1 ITS LONG PICTURE IS UNKNOWN: NO PAGE CHECK IS RUN. (11:55 PM MT, Dec 13, 2026)
+
+ONE head over main 48c727d8190b75617725200e34f229c76987478a, name `agent/o3863-warm-shape-masks`, two commits:
+the failing test first (8e00e97d5a1b9f10bef9e8b6b02cfd8c7f9d4705), the cure and this entry on top.
+
+**THE ROW (the keeper's words; every figure in it STATED by its writer, none measured by me).** "THE LONG
+PICTURE AT STEP 1 OF A RIDE, WITH THREE FIRST QUESTIONS OF THE CARD ASKED INSIDE THE RIDE", marked for the
+first ten minutes. The scene's builder (his mail to the keeper of Dec 12, 2026, 2:13 AM MT, as the keeper's
+page holds it; the built page of main e6621f0f, the software card, the wide window, one run of
+`tests/ui/programs-page-check.mjs --window=wide --firsts=judged`): "Step 1: 400 ms against 17, with 3 stencil
+questions first asked inside the ride (the check's red)". Owner: the app's builder; LENT to me by his yes by
+path (his mail of 11:22 PM Dec 13; his terms in my words, I hold no copy of it letter for letter):
+`src/ui/paint.ts` at `warmPicture` and its comment alone; his own test stands, or one new file under tests/ui
+whose first import is `./fit/limit-files`; a failing test first, the cure a commit on top; floor reader 5
+reads it before it is named.
+
+**WHAT I READ (no ride in it).**
+- `src/ui/paint.ts`: `Cut` masks itself by a `Graphics` (its window); `LitWord` masks its lit copy by a
+  `Graphics` and its word by the same bands turned inside out (`setMask({ inverse: true })`). The painter
+  wraps what an item with a clip draws in a `Cut`, and what it draws may be a `LitWord`, or a `Shaped` that
+  holds a rim's `Cut`: a mask that is a shape can stand inside one, two deep; no third depth found.
+  `warmPicture` held none of them (its comment named a lit word under the alpha's mask; `LitWord` has none).
+- The library (pixi.js 8.23.0, `rendering/mask/stencil/StencilMaskPipe`, `renderers/gl/GlStencilSystem`,
+  `renderers/gpu/state/GpuStencilModesToPixi`): a thing masked by a `Graphics` is drawn under the card's
+  stencil; the card is asked a compare and a count when the mask is laid, when it is active and when it is
+  taken away, and what is asked is told by whether the mask is plain or inside out and by how many such
+  masks stand about it on the thing drawn into.
+- `tests/ui/programs-made.mjs` and `programs-page-check.mjs`: a question of the card is first asked where
+  its words come with arguments not said before in that context; `--firsts=judged` makes one inside the ride
+  a fault. The check wants a built page and a browser: it is no test of `npm test`.
+- `src/scenes/level/view.ts` (the scene's own warm, under main): its layer is laid ON the canvas, clear of
+  its first corner, and into the cap's own texture; its comment holds figures of a layer on the canvas.
+
+**THE CURE (`src/ui/paint.ts`, `warmPicture` and its comment alone; 30 lines added, 4 taken away).** The
+picture now also holds: the two parts of a lit word alone (a copy under a plain band, a word under the same
+band inside out), and a `Cut` of the painter's own class about a thing and the same two parts. So each way
+the painter can ask the stencil is asked once by the picture: plain and inside out, with no mask about it
+and with one. Every band is a child of a holder in the picture. No import is new; no number is typed (the
+sizes are `WARM_THING_PX` and the `far` the mesh already had). The comment's "a lit word" is moved from the
+alpha's masks to a paragraph of its own, THE MASKS THAT ARE A SHAPE, which ends with the UNKNOWN below.
+
+**THE TEST (`tests/ui/paint-warm-shape-masks.test.ts`, new, 7 cases, 16 expects; first import
+`./fit/limit-files`).** The picture holds the painter's own `Cut` under its window, not inside out, with a
+thing in it; a part under a plain shape and one under a shape inside out with no shape about them; the same
+two inside a holder under a shape; every shape that masks is a `Graphics` and a child of a holder in the
+picture; the picture is let go whole. `tests/ui/paint-warm.test.ts` is not touched.
+
+**MEASURED, each ride alone, niced, on K1's standing leave (the vitest bin by its path, one file,
+`--fsModuleCache=false`); the prints lie in my scratch by their sums.**
+- On main 48c727d8 with the test laid (the tree the first commit then took, a5054015a594248538e26c61b66454b8c87d9b05):
+  `tsc --noEmit` exit 0, 0 lines (ridden twice; the second for a record,
+  8607dba65af781d5deb27fcd4ef76d6e). The new file: exit 1, Test Files 1 failed (1), Tests 7
+  failed (7), seven `AssertionError: expected 0 to be greater than 0` at l.65, 77, 81, 85, 89, 95, 104, no
+  throw (log 4cbed6fc97aa2d4e2f9aadf4b58f55fa): the red looked for.
+- On the cure's tree (`src/ui/paint.ts` 93398f86a0b31ed9efd55d16acd769ad): `tsc --noEmit` exit 0, 0 lines
+  (record eec19f9902e7d73ba2b0ac2da5242c4f). The new file: exit 0, Test Files 1 passed (1), Tests 7 passed
+  (7) (log afce7da2cb004a2af52411f5f8c7d0d3). `tests/ui/paint-warm.test.ts`: exit 0, Test Files 1 passed
+  (1), Tests 17 passed (17) (log da0d67936170f334d5d064190d5c158f). `node tools/skips.mjs --check`: exit 0,
+  PASS (3084e3963fa2fa80050cfbd85b948228).
+- By `rg -l` over src, tests and tools: three files name `warmPicture` or `PROGRAMS_BEFORE_A_RIDE`: the two
+  tests above and `src/ui/paint.ts`.
+
+**THE NINE CONTROLS (floor reader 9's word: the 9 expects the red did not reach want a control each).**
+Named before any was ridden (controls-named.txt 9aadd9440666ac7d5391d78f3a2d9240, sent to him first). Each
+is one line of the cure turned or added in `warmPicture`, the test untouched, ridden alone, the cure's file
+laid back by cp and read by its sum in the same call. ALL NINE FELL AS NAMED; none stayed green.
+
+| Control | The expect | The wrong cure | Fell (MEASURED) | Log |
+| --- | --- | --- | --- | --- |
+| C68 | l.68 | the cut masked by a flat picture | 3 failed, 4 passed: l.68, l.85, l.89 | 0e6eff5c7d3a8ee086caec71b52b5b8b |
+| C69 | l.69 | the cut masked by another shape than its window | 1 failed, 6 passed: l.69 | e3f99bd6977bc8951e27f117ff0797fb |
+| C70 | l.70 | the cut's mask turned inside out | 1 failed, 6 passed: l.70 | 9e4ddce22de0981f760bad9314fe71ee |
+| C72 | l.72 | a cut with nothing in it but its window | 3 failed, 4 passed: l.72, l.85, l.89 | 34d712409738afe04017c4cde79e484b |
+| C96 | l.96 | the copy masked by a holder of the band, no `Graphics` | 1 failed, 6 passed: l.96 | 92c8565cd99ce344d49b3b0b46c55b7e |
+| C97 | l.97 | the inside band left out of the picture | 1 failed, 6 passed: l.97 | 47cad35eb79cc03af0f41f152b470559 |
+| C98 | l.98 | the inside band made a child of the word | 3 failed, 4 passed: l.81, l.89, l.98 | ed2f3c297f7d1819493cdaacb538413f |
+| C105 | l.105 | a cut whose letting go throws | 1 failed, 6 passed: l.105 | d40baa33a0a4207e1c96a8a6020247f6 |
+| C106 | l.106 | a cut whose letting go does nothing | 1 failed, 6 passed: l.106 | 3664ef337f7f3bbe1690ffd5c964a393 |
+
+With the 7 first expects seen red on the first commit, all 16 expects of the file are shown to bite. At C98
+the library's own warning ("addChild: Only Containers will be allowed to add children") stands on stderr
+with a line 64 of the test in its stack: no fall.
+
+**UNKNOWN, and it stays so until it is measured.**
+- Whether a mask drawn into the small texture off the screen spares the canvas its first question. By the
+  recorder's own rule (the same words with the same arguments in the same context) my READING is that it
+  does; the TIME of step 1 is another thing: the scene's own warm is laid on the canvas, and whether the
+  software card makes its work anew for the canvas after the same question over a texture is not known to me.
+- Which three questions the page check named at step 1: I hold no line of a run.
+- Whether the fault stands on main 48c727d8 at all: measured by no one. The page check on a built page is
+  K1's, by his word behind the cut of the tenth; I ride nothing of it.
+
+**PICKS (3). No line of PLAN.md or game-plan holds "first showing" or "wait inside a ride" by my search
+(`rg -n -i`, 0 lines); the picks stand
+under the lead's ruling of Dec 4, 2026, 11:29 PM MT as `tests/ui/paint-warm.test.ts` l.1 to l.4 holds it,
+"(a) every program made before a ride", and the packs' order it names there, NO WAIT INSIDE A RIDE: "nothing
+a ride can show ... is loaded or made at its first showing" (the three dots are the file's own).**
+1. The two parts of the lit word in the picture are flat pictures and no `Text`: the mask and what it asks
+   of the card are the same over both, and no letter is drawn or measured for the picture. The other way: the
+   painter's own `LitWord` about two words. Cost of a wrong pick: one line of `warmPicture`.
+2. The masks two deep are in the picture (a lit word's parts inside a `Cut`), since the painter can make
+   them; they ask with a count one higher. The other way: one depth alone.
+3. One new test file, and the app's builder's own test left as it is.
+
+**NOT RUN, named.** The whole `npm test`; any other file of tests/ui or of the repo than the two named; the
+build; `tests/ui/programs-page-check.mjs` (a built page and a browser); any ride in a browser or on a card.
+NOT DONE: nothing on the canvas itself (outside my leave: `warmPicture` alone).
+
+**MY SLIPS in this row, as told to K1 and floor reader 9.** My scratch stood over the 5,000,000 B of a
+scratch folder by a list of names I wrote (removed by its whole path, told after); a file of my scratch
+removed in a read with no note before it; two rides of a sleep probe chained in one call; my first tsc ride
+kept its exit in my call's print alone (ridden again for a record); a git status piped into cut (read again
+with no pipe).
+
 ## J2: O3357, THE OWED TEST IS LAID: THE BOMBARDIER WALKS IN TO ITS BAND AFTER A FLIGHT THE WALL TURNED ABOUT AT A PROP; 0 HELD OF 156,288 RIDES ON ITS OWN MOVE; NO FAULT FOUND, NO CURE. THE LEAD'S RULINGS br210 TO br213. (9:36 AM MT, Dec 12, 2026)
 
 THE ROW: the keeper's O3357 (6:50 AM MT, Dec 12): "the Marksman and the Bombardier ride with own.round
