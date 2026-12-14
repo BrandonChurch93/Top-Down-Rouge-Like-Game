@@ -1,0 +1,345 @@
+{
+ "madeBy": "assets-src/fx-frost/muzzle_sheet.py; never typed by hand",
+ "ride": "out/work/frost-o3839r/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.json",
+ "sets": {
+  "before": {
+   "720": "bb6961505fbdf5668812034e35ecd5b8",
+   "724": "85a877d35abb317f94aac65b61a6200b",
+   "6964": "d331495b9ab8844f2c2d8e5401462f52",
+   "1924": "50a714677f49aafae2997666f568f30c"
+  },
+  "after": {
+   "720": "bb6961505fbdf5668812034e35ecd5b8",
+   "724": "712512b4b4f548a779641490fde410c7",
+   "6964": "8741b2206547b1620a59527da3453c5b",
+   "1924": "aeecd70c4ce8010cef45f44055d9fee5"
+  },
+  "without": {
+   "720": "bb6961505fbdf5668812034e35ecd5b8",
+   "724": "a607f0c5aa3eeb848facd0ef4851f62e",
+   "6964": "272f28d2d3821572765d696d9d80432a",
+   "1924": "01a771584862434c545134f2c81a00f5"
+  },
+  "bare": {
+   "720": "3162988a5873af9d2bc0ec1cc8e89e89",
+   "724": "2f60d7fb0a4ab2c1ab54a19b879c9201",
+   "6964": "1f22da20e59b7440a7ad236b0eda30c7",
+   "1924": "c848c72eb3cdcb89f6400a0c6239a5ed"
+  }
+ },
+ "how": {
+  "seen": 12,
+  "roomPx": 3,
+  "nearL": 0.1,
+  "bandPx": 3,
+  "knightL": 0.9,
+  "padL": 0.3,
+  "headL": 0.7,
+  "times": 4
+ },
+ "trees, STATED by the one who ran it": {
+  "the painter of before": "054ee5075b37dac4642fa0a277012c21ff1d66e9",
+  "after, without and bare": "78f40cdcd8df7df3198d1f8300d3d20d17f46240"
+ },
+ "breaths": [
+  {
+   "ruledTick": 721,
+   "wayDeg": 112.51,
+   "halfAngleDeg": 22.5,
+   "reachL": 2,
+   "pxPerL": 106.66666666666667,
+   "ticks": [
+    {
+     "tick": 720,
+     "listed": false,
+     "beforeAgainstAfterPxThatDiffer": 0
+    },
+    {
+     "tick": 724,
+     "listed": true,
+     "beforeAgainstAfterPxThatDiffer": 377,
+     "told, in the picture's px": {
+      "point": [
+       966.7,
+       564.42
+      ],
+      "muzzle": [
+       1015.21,
+       523.78
+      ],
+      "x2y2": [
+       946.04,
+       560.49
+      ],
+      "knight": [
+       961.25,
+       577.55
+      ]
+     },
+     "before": {
+      "pxSeen": 13792,
+      "fromTheToldMuzzlePx": 76.17,
+      "fromTheToldMuzzleL": 0.714,
+      "seenWithinNearOfIt": 0,
+      "fromX2Y2Px": 3.94,
+      "outsideTheRulesShapePx": 194
+     },
+     "after": {
+      "pxSeen": 13508,
+      "fromTheToldMuzzlePx": 96.17,
+      "fromTheToldMuzzleL": 0.902,
+      "seenWithinNearOfIt": 0,
+      "fromX2Y2Px": 45.02,
+      "outsideTheRulesShapePx": 0
+     },
+     "theKnightsPaintFromTheToldMuzzlePx": 0.41,
+     "theKnightsPaintAheadOfItPx": 1.29,
+     "theSideTheMuzzleLiesFromHisPlace": "right",
+     "theSideTheBreathGoesTo": "left",
+     "theKnightIsDrawnToTheBreathsSide": false,
+     "headCutPx": [
+      886,
+      449,
+      1090,
+      653
+     ]
+    }
+   ],
+   "cutPx": [
+    783,
+    436,
+    1095,
+    810
+   ]
+  },
+  {
+   "ruledTick": 6961,
+   "wayDeg": 0.0,
+   "halfAngleDeg": 27.5,
+   "reachL": 3.125,
+   "pxPerL": 100.17568819413141,
+   "ticks": [
+    {
+     "tick": 6964,
+     "listed": true,
+     "beforeAgainstAfterPxThatDiffer": 1612,
+     "told, in the picture's px": {
+      "point": [
+       936.8,
+       584.84
+      ],
+      "muzzle": [
+       1002.62,
+       528.95
+      ],
+      "x2y2": [
+       989.26,
+       528.95
+      ],
+      "knight": [
+       950.16,
+       584.84
+      ]
+     },
+     "before": {
+      "pxSeen": 39290,
+      "fromTheToldMuzzlePx": 1.04,
+      "fromTheToldMuzzleL": 0.01,
+      "seenWithinNearOfIt": 160,
+      "fromX2Y2Px": 3.56,
+      "outsideTheRulesShapePx": 1032
+     },
+     "after": {
+      "pxSeen": 38850,
+      "fromTheToldMuzzlePx": 1.93,
+      "fromTheToldMuzzleL": 0.019,
+      "seenWithinNearOfIt": 100,
+      "fromX2Y2Px": 14.46,
+      "outsideTheRulesShapePx": 672
+     },
+     "theKnightsPaintFromTheToldMuzzlePx": 0.47,
+     "theKnightsPaintAheadOfItPx": 1.88,
+     "theSideTheMuzzleLiesFromHisPlace": "right",
+     "theSideTheBreathGoesTo": "right",
+     "theKnightIsDrawnToTheBreathsSide": true,
+     "headCutPx": [
+      880,
+      458,
+      1073,
+      655
+     ]
+    }
+   ],
+   "cutPx": [
+    816,
+    410,
+    1280,
+    760
+   ]
+  },
+  {
+   "ruledTick": 1921,
+   "wayDeg": -157.49,
+   "halfAngleDeg": 27.5,
+   "reachL": 3.125,
+   "pxPerL": 106.53565414714889,
+   "ticks": [
+    {
+     "tick": 1924,
+     "listed": true,
+     "beforeAgainstAfterPxThatDiffer": 252,
+     "told, in the picture's px": {
+      "point": [
+       978.72,
+       590.51
+      ],
+      "muzzle": [
+       909.81,
+       525.64
+      ],
+      "x2y2": [
+       927.18,
+       509.71
+      ],
+      "knight": [
+       965.6,
+       585.07
+      ]
+     },
+     "before": {
+      "pxSeen": 42956,
+      "fromTheToldMuzzlePx": 1.57,
+      "fromTheToldMuzzleL": 0.015,
+      "seenWithinNearOfIt": 181,
+      "fromX2Y2Px": 8.42,
+      "outsideTheRulesShapePx": 107
+     },
+     "after": {
+      "pxSeen": 42779,
+      "fromTheToldMuzzlePx": 1.57,
+      "fromTheToldMuzzleL": 0.015,
+      "seenWithinNearOfIt": 181,
+      "fromX2Y2Px": 16.72,
+      "outsideTheRulesShapePx": 0
+     },
+     "theKnightsPaintFromTheToldMuzzlePx": 0.34,
+     "theKnightsPaintAheadOfItPx": 1.31,
+     "theSideTheMuzzleLiesFromHisPlace": "left",
+     "theSideTheBreathGoesTo": "left",
+     "theKnightIsDrawnToTheBreathsSide": true,
+     "headCutPx": [
+      835,
+      451,
+      1041,
+      660
+     ]
+    }
+   ],
+   "cutPx": [
+    614,
+    303,
+    1107,
+    719
+   ]
+  }
+ ],
+ "theStillsDiffer": [
+  {
+   "tick": 720,
+   "listed": false,
+   "before against after, px that differ": 0,
+   "before against without, px that differ": 0,
+   "after against without, px that differ": 0,
+   "without against bare, px that differ": 14934
+  },
+  {
+   "tick": 724,
+   "listed": true,
+   "before against after, px that differ": 377,
+   "before against without, px that differ": 15041,
+   "after against without, px that differ": 14664,
+   "without against bare, px that differ": 14901
+  },
+  {
+   "tick": 6964,
+   "listed": true,
+   "before against after, px that differ": 1612,
+   "before against without, px that differ": 42314,
+   "after against without, px that differ": 41747,
+   "without against bare, px that differ": 13143
+  },
+  {
+   "tick": 1924,
+   "listed": true,
+   "before against after, px that differ": 252,
+   "before against without, px that differ": 46247,
+   "after against without, px that differ": 46027,
+   "without against bare, px that differ": 14987
+  }
+ ],
+ "theCuts": [
+  {
+   "file": "Dusk Knight - The fall of the mounts frost breath at the drawn muzzle before and after the cure beside the same ticks without the look the computer a working look a cut of page 1 its first large band at the pages own pixels - 2498x918.png",
+   "bytes": 185446,
+   "px": [
+    2498,
+    918
+   ],
+   "md5": "fe241ea252f84c2171bd19397b437f07",
+   "ofPage": 1,
+   "boxOfThePagePx": [
+    0,
+    1998,
+    2498,
+    2916
+   ],
+   "row": "TICK 724, the knight's head, 4 times the window's size, not smoothed: BEFORE, AFTER, and AFTER with the sheet's marks (377 px of the window differ between the two)"
+  },
+  {
+   "file": "Dusk Knight - The fall of the mounts frost breath at the drawn muzzle before and after the cure beside the same ticks without the look the computer a working look a cut of page 2 its first large band at the pages own pixels - 2366x890.png",
+   "bytes": 180827,
+   "px": [
+    2366,
+    890
+   ],
+   "md5": "ba1b9b8c83b223be9fa29920417ebff2",
+   "ofPage": 2,
+   "boxOfThePagePx": [
+    0,
+    1978,
+    2366,
+    2868
+   ],
+   "row": "TICK 6964, the knight's head, 4 times the window's size, not smoothed: BEFORE, AFTER, and AFTER with the sheet's marks (1612 px of the window differ between the two)"
+  }
+ ],
+ "sheet": [
+  {
+   "file": "Dusk Knight - The fall of the mounts frost breath at the drawn muzzle before and after the cure beside the same ticks without the look the computer a working look page 1 of 3 - 2498x2926.jpg",
+   "bytes": 1614048,
+   "px": [
+    2498,
+    2926
+   ],
+   "md5": "c3ff3a025f78057e80349273bc84e629"
+  },
+  {
+   "file": "Dusk Knight - The fall of the mounts frost breath at the drawn muzzle before and after the cure beside the same ticks without the look the computer a working look page 2 of 3 - 2366x2878.jpg",
+   "bytes": 1524997,
+   "px": [
+    2366,
+    2878
+   ],
+   "md5": "9400c367ad4deecc0238b859bbb47143"
+  },
+  {
+   "file": "Dusk Knight - The fall of the mounts frost breath at the drawn muzzle before and after the cure beside the same ticks without the look the computer a working look page 3 of 3 - 2522x3098.jpg",
+   "bytes": 1590191,
+   "px": [
+    2522,
+    3098
+   ],
+   "md5": "0004be189bc1e18701fc83a13de1d537"
+  }
+ ]
+}
