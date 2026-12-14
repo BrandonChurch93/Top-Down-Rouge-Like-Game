@@ -13,16 +13,18 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { atan2 } from '../../../src/core/math';
 import { settingNumber } from '../../../src/data/index';
 import { ticksOf, wayForward } from '../../../src/sim/contract/index';
-import type { AnyShape, Overlay, SimEvent, State, Vec, WeaponShape } from '../../../src/sim/contract/index';
+import type { AnyShape, Barrier, Bounds, Overlay, SimEvent, State, Vec, WeaponShape } from '../../../src/sim/contract/index';
 import { aimAngle, angleOfWay } from '../../../src/scenes/level/aim';
 import * as aim from '../../../src/scenes/level/aim';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import {
-  BREATH_FROM_THE_MUZZLE, CHARGE_BLOCK, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, DAMAGE_CLASSES, FACING_MARK, FACING_MARK_LOOK, HORN_LOOK, SHAPES_UNDER_THE_KNIGHT,
+  BARRIER, BREATH_FROM_THE_MUZZLE, CHARGE_BLOCK, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, DAMAGE_CLASSES, FACING_MARK, FACING_MARK_LOOK, HORN_LOOK, MAP_WALL,
+  SHAPES_UNDER_THE_KNIGHT,
   asWorldItem, isKnight, isShapeUnderTheKnight, riderRadius,
 } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { BARRIER_FOOT_FORM, STONE_FOOT_CLASSES, STONE_FOOT_FORM, WALL_FOOT_FORM } from '../../../src/scenes/level/wall-foot';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { aimAt, muzzleAt } from '../../../src/world/rider/index';
 import type { WorldPainter } from '../../../src/contracts/world';
@@ -88,6 +90,23 @@ function paintTheMark(): void {
   painted.push(['warning', FACING_MARK_LOOK, '']);
 }
 afterEach(() => { for (const p of painted.splice(0)) unregister(...p); });
+
+const feetPainted: [look: string, form: string][] = [];
+/**
+ * Painters of a test's own for the feet (the keeper's row O4052): the model lists the foot of a standing
+ * stone and of a raised barrier only where a painter of the foot's own answers, another one than the look's
+ * (model.ts; wall-foot.ts). Each is a function of its own; no painter of the look itself is named. The foot
+ * of a map's wall asks no painter: it is listed where the field has a legal ground.
+ */
+function paintTheFeet(): void {
+  for (const cls of STONE_FOOT_CLASSES) {
+    register('solid', cls, STONE_FOOT_FORM, () => undefined);
+    feetPainted.push([cls, STONE_FOOT_FORM]);
+  }
+  register('solid', BARRIER, BARRIER_FOOT_FORM, () => undefined);
+  feetPainted.push([BARRIER, BARRIER_FOOT_FORM]);
+}
+afterEach(() => { for (const [look, form] of feetPainted.splice(0)) unregister('solid', look, form); });
 
 describe('the direction the knight\'s forward weapons take, as the scene reads it (aim.ts)', () => {
   it('reads State\'s word rider.dir and never the rider\'s private pair (addendum 036, rule 1); a side the player tells stands over it, level (rules 2 and 5)', () => {
@@ -409,6 +428,59 @@ describe('(c) the quiet mark of his facing', () => {
           // The picture is a full one: danger marks and bodies stand in it.
           for (const kind of ['hazard', 'enemy', 'rider'] as const) expect(list.some((i) => i.kind === kind), `${where}: ${kind}`).toBe(true);
         }
+      }
+    }
+  }, AIM_TEST_MS);
+
+  // THE KEEPER'S ROW O4052 (Dec 14, 2026): the case above steps over every solid that has a form of its
+  // own, names no painter of a foot and lays no legal ground, so no line asked the mark against a foot,
+  // though the model lays it right after the feet (model.ts: the feet of a map's walls, of the standing
+  // stones, of the raised barriers, the shadow of a block that falls; then the mark). Here feet are in the
+  // picture and each is asked before the mark:
+  //  - the feet of a map's walls, by a legal ground set by hand, the middle half of the view each way, as
+  //    edge-order.test.ts and standing-under-clock.test.ts set one;
+  //  - the feet of the standing stones, the demo state's own;
+  //  - the foot of a raised barrier, laid by hand as the field holds one: its lengths are his radius, it
+  //    lasts the stretch a shape of this file lasts (`laid`).
+  // PICK (the scene builder's, Dec 14, 2026; the row O4052 says "the feet" and not which): the three feet
+  // above are asked, and the shadow of a block that falls is NOT ASKED HERE. It is listed only while a
+  // Block Drop is in the state, which takes a ride of the real loop into that fight, and this file reads
+  // the list of a state laid by hand and rides no loop. Its home is block-drop-shadow.test.ts, which
+  // rides that fight. To undo: floor reader 2's or the lead's word; then a line of the shadow is added.
+  it('lies over the feet: the foot of each of the map\'s walls, of each standing stone and of a raised barrier in the picture is listed before the mark (row O4052)', () => {
+    expect(FACING_MARK).toBe(true);
+    paintTheMark();
+    paintTheFeet();
+    const isWallFoot = (it: DrawItem): boolean => it.kind === 'solid' && it.look === MAP_WALL && it.form === WALL_FOOT_FORM;
+    const isStoneFoot = (it: DrawItem): boolean => it.kind === 'solid' && it.form === STONE_FOOT_FORM && (STONE_FOOT_CLASSES as readonly string[]).includes(it.look);
+    for (const name of PHASE_1_WINDOWS) {
+      const { state, model, events } = begin(name);
+      ride(state, NOT_LEVEL[0]![1]);
+      const v = state.view;
+      const bounds: Bounds = { x0: v.x - v.w / 4, y0: v.y - v.h / 4, x1: v.x + v.w / 4, y1: v.y + v.h / 4 };
+      state.field.bounds = bounds;
+      const at0 = state.rider.pos;
+      const row: Barrier = {
+        id: -1 - (state.field.barriers?.length ?? 0), class: 'barrier', shape: { kind: 'capsule', x: at0.x, y: at0.y + R * 2, hx: R * 6, hy: 0, r: R / 2 },
+        until: state.clock.tick + ticksOf(settingNumber('arrival_grace_s')), owner: 'boss',
+      };
+      state.field.barriers = [row, ...(state.field.barriers ?? [])];
+      model.tick(state, events);
+      for (const alpha of ALPHAS) {
+        const list = copy(model.list(state, alpha));
+        const where = `${name}, alpha ${alpha}`;
+        const got = marks(list);
+        expect(got.length, where).toBe(1);
+        const at = list.indexOf(got[0]!);
+        // THE PREMISE: feet of the three kinds are in the picture, so that the line below passes on no empty list.
+        const wallFeet = list.filter(isWallFoot);
+        const stoneFeet = list.filter(isStoneFoot);
+        const barrierFeet = list.filter((it) => it.kind === 'solid' && it.look === BARRIER && it.form === BARRIER_FOOT_FORM && it.id === row.id);
+        expect(wallFeet.length, `${where}: the feet of the map's walls`).toBeGreaterThan(0);
+        expect(stoneFeet.length, `${where}: the feet of the standing stones`).toBeGreaterThan(0);
+        expect(barrierFeet.length, `${where}: the foot of the raised barrier`).toBe(1);
+        // THE ROW: every foot lies under the mark.
+        for (const foot of [...wallFeet, ...stoneFeet, ...barrierFeet]) expect(list.indexOf(foot), `${where}: the foot of ${foot.look} ${foot.id}`).toBeLessThan(at);
       }
     }
   }, AIM_TEST_MS);
