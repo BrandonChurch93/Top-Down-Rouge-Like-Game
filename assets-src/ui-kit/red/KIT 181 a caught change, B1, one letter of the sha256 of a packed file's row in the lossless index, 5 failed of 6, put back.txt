@@ -1,0 +1,119 @@
+KIT 181, TERM 4 OF THE LEAD'S pr153 (3) ("one caught change is shown"), B1: assets-src/ui-kit/lossless/index.json turned by hand, the sha256 of the row of kit/frame.page.corners.t2.png (a file that ships as a pack), its first letter 6 made 7. nice npx vitest run tests/world/kit/ui_kit.lossless.test.ts --fsModuleCache=false, alone, on 94804c03 (the two files of KIT 182 turned in the worktree; neither is read by this test), Dec 12, 2026, 8:31:11 to 8:31:24 AM MT: exit 1, 5 failed, 1 passed (6). CAUGHT, but not at the turned clause: the build faults the row first and the test stops at l.79. The file was put back by git restore and reads blob fdf964cc again.
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.lossless.test.ts (6 tests | 5 failed) 4044ms
+   ❯ the pictures the kit lets go ship as lossless WebP (KIT 108) (6)
+     × builds with no fault 9ms
+     × no picture held for the menus or for a screen over a land ships as PNG, but the ones the script names with a reason 2ms
+     × every PNG the kit cuts for them is a lossless WebP by its header and by its name; a WebP of the kit's own ships as before; no row names a file that does not ship 2ms
+     × the index names each with the PNG it was made of, as the kit cuts it today, and with the bytes that ship; each is fewer bytes than its PNG 239ms
+     × every pixel is the one of the PNG: the script's own check decodes each WebP again and holds it px for px 3767ms
+     ✓ nothing else of the register moves: with the step left out every row is the same but the names of the files 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.lossless.test.ts > the pictures the kit lets go ship as lossless WebP (KIT 108) > builds with no fault
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "kit/frame.page.corners.t2.png: assets-src/ui-kit/lossless/kit/frame.page.corners.t2.webp is not the file assets-src/ui-kit/lossless/index.json holds (sha256)",
++   "kit/frame.page.corners.t2.png: assets-src/ui-kit/lossless/index.json holds a row of it, and the kit lets no such PNG go now (run node pipeline/art/ui_kit.lossless.mjs)",
++   "kit/frame.page.corners.t2.png: written as strips, and assets-src/ui-kit/strips/index.json holds no row of it (run node pipeline/art/ui_kit.strips.mjs)",
++   "kit/frame.page.corners.t2.webp: assets-src/ui-kit/strips/index.json holds a row of it, and the kit writes no such picture as strips now (run node pipeline/art/ui_kit.strips.mjs)",
++ ]
+
+ ❯ tests/world/kit/ui_kit.lossless.test.ts:44:25
+     42| describe('the pictures the kit lets go ship as lossless WebP (KIT 108)…
+     43|   it('builds with no fault', () => {
+     44|     expect(made.faults).toEqual([]);
+       |                         ^
+     45|   });
+     46|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.lossless.test.ts > the pictures the kit lets go ship as lossless WebP (KIT 108) > no picture held for the menus or for a screen over a land ships as PNG, but the ones the script names with a reason
+AssertionError: expected [ 'icon/icon-any-512.png', …(1) ] to deeply equal [ 'icon/icon-any-512.png' ]
+
+- Expected
++ Received
+
+  [
+    "icon/icon-any-512.png",
++   "kit/frame.page.corners.t2.png",
+  ]
+
+ ❯ tests/world/kit/ui_kit.lossless.test.ts:50:17
+     48|     expect(letGo.length).toBeGreaterThan(0);
+     49|     const png = letGo.filter((s) => isPng(made.files.get(s.file)!)).ma…
+     50|     expect(png).toEqual(Object.keys(LEFT_AS_PNG).sort());
+       |                 ^
+     51|     for (const why of Object.values(LEFT_AS_PNG)) expect(why.length).t…
+     52|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.lossless.test.ts > the pictures the kit lets go ship as lossless WebP (KIT 108) > every PNG the kit cuts for them is a lossless WebP by its header and by its name; a WebP of the kit's own ships as before; no row names a file that does not ship
+AssertionError: kit/frame.page.corners.t2.webp: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/world/kit/ui_kit.lossless.test.ts:57:42
+     55|     expect(turned.length).toBeGreaterThan(0);
+     56|     for (const file of turned) {
+     57|       expect(made.files.has(file), file).toBe(true);
+       |                                          ^
+     58|       expect(isLosslessWebp(made.files.get(file)!), file).toBe(true);
+     59|       expect(letGo.some((s) => s.file === file), file).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.lossless.test.ts > the pictures the kit lets go ship as lossless WebP (KIT 108) > the index names each with the PNG it was made of, as the kit cuts it today, and with the bytes that ship; each is fewer bytes than its PNG
+AssertionError: kit/frame.page.corners.t2.png: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.lossless.test.ts:79:24
+     77|     for (const [was, row] of Object.entries(index)) {
+     78|       const cut = made.asCut!.get(row.ships);
+     79|       expect(cut, was).toBeDefined();
+       |                        ^
+     80|       expect(isPng(cut!), was).toBe(true);
+     81|       expect(kitScript.sha256(Buffer.from(cut!)), was).toBe(row.from_s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/world/kit/ui_kit.lossless.test.ts > the pictures the kit lets go ship as lossless WebP (KIT 108) > every pixel is the one of the PNG: the script's own check decodes each WebP again and holds it px for px
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "kit/frame.page.corners.t2.png: assets-src/ui-kit/lossless/kit/frame.page.corners.t2.webp is not the file assets-src/ui-kit/lossless/index.json holds (sha256)",
++ ]
+
+ ❯ tests/world/kit/ui_kit.lossless.test.ts:97:25
+     95|     const script = (await import('../../../pipeline/art/ui_kit.lossles…
+     96|     const said = script.checkLossless(ROOT);
+     97|     expect(said.faults).toEqual([]);
+       |                         ^
+     98|     expect(said.files).toBe(turned.length);
+     99|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 passed (6)
+   Start at  15:31:13
+   Duration  10.73s (import 60%, tests 38%, transform 1%)
+

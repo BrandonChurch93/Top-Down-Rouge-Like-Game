@@ -1,0 +1,109 @@
+{
+  "note": "The forge behind Upgrades, four cuts, and the small forge art of its detail card, two cuts (art.forge_card.<family>), WORKING PICTURES, NOT APPROVED: the rows of the kit's trial of the painter (tests/world/kit/stills.mjs --trial), by which the working sheet is made. Bound in no row of the kit and cut into no pack (the lead's kt110 and kt111 of Dec 12, 2026); the rows to come are art.forge.<family>, one a family, as art.ending.<family> stands. `times`: how many times the page enlarges the cut in its judged window (the most of across and down). No register of the game. Written by forge/make.py.",
+  "times": {
+    "art.forge.wide": 1.499,
+    "art.forge.ipad": 1.499,
+    "art.forge.upright": 1.499,
+    "art.forge.sideways": 1.499,
+    "art.forge_card.ipad": 1.0,
+    "art.forge_card.computer": 1.0
+  },
+  "parts": {
+    "art.forge.wide": {
+      "file": "trial/art.forge.wide.webp",
+      "size": [
+        1281,
+        721
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1281,
+        "h": 721
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/forge/art.forge.wide.webp"
+    },
+    "art.forge.ipad": {
+      "file": "trial/art.forge.ipad.webp",
+      "size": [
+        1366,
+        1025
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1366,
+        "h": 1025
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/forge/art.forge.ipad.webp"
+    },
+    "art.forge.upright": {
+      "file": "trial/art.forge.upright.webp",
+      "size": [
+        787,
+        1705
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 787,
+        "h": 1705
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/forge/art.forge.upright.webp"
+    },
+    "art.forge.sideways": {
+      "file": "trial/art.forge.sideways.webp",
+      "size": [
+        1705,
+        787
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1705,
+        "h": 787
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/forge/art.forge.sideways.webp"
+    },
+    "art.forge_card.ipad": {
+      "file": "trial/art.forge_card.ipad.webp",
+      "size": [
+        792,
+        256
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 792,
+        "h": 256
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/forge/art.forge_card.ipad.webp"
+    },
+    "art.forge_card.computer": {
+      "file": "trial/art.forge_card.computer.webp",
+      "size": [
+        406,
+        156
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 406,
+        "h": 156
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/forge/art.forge_card.computer.webp"
+    }
+  }
+}

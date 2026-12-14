@@ -1,5 +1,11 @@
 // THE TURN OF THE STILLS TOOL (KIT 150): no more than TURNS runs of tests/world/kit/stills.mjs draw at one time on
-// a seat. A run is a server of the source and a browser of its own; the files of tests/world/kit that draw before
+// a seat. SINCE KIT 173 THAT IS ONE (the keeper's row O3308; the lead's pr136 and pr137 of Dec 12, 2026): two runs
+// at one time did not paint every px alike (MEASURED Dec 11, 2026, in the stills of row O1615's test: 22 px of a
+// button one step of one channel apart in 3 of 8 stills of one window; the cause is UNKNOWN), so a file that asks
+// two runs at once (`Promise.all`) has the second wait for the first, and no file's run draws beside another's.
+// What follows is KIT 150's own account, of the time when two drew at once.
+//
+// A run is a server of the source and a browser of its own; the files of tests/world/kit that draw before
 // their tests each ask two runs at one time, and one list rides those files at once. Eight runs on a seat of 4
 // cores and 8 GB ended a run of the lay test's with 1 (MEASURED Dec 10, 2026; assets-src/ui-kit/red/, KIT 150).
 //
@@ -14,9 +20,10 @@ import { mkdirSync, readdirSync, renameSync, rmdirSync, rmSync, writeFileSync } 
 import { join } from 'node:path';
 import { ROOT } from '../../../tools/lib.mjs';
 
-/** How many runs of the tool draw at one time on a seat: the two a file asks for (its stills with their words
- * and without), the load the lay test has always ridden alone. */
-export const TURNS = 2;
+/** How many runs of the tool draw at one time on a seat: ONE since KIT 173 (it was two until then: the two a file
+ * asks for, its stills with their words and without). Held by ui_kit.stills_turn.test.ts: two draws asked at one
+ * time are never two alive. */
+export const TURNS = 1;
 /** The seat's folder of turns. */
 export const TURN_DIR = join(ROOT, 'out', 'work', 'stills-turn');
 /** How long a run that found every turn held waits before it looks again, in ms. */

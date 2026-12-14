@@ -3,11 +3,13 @@
 //
 //   node pipeline/art/ui_kit.mjs             the parts the kit's screens name, out of assets-src/ui-kit/
 //                                            into public/assets/ui/ with one index, kit/register.json
+//                                            (only the files that differ are written and only the files no
+//                                            longer made are removed: KIT 191, `write`)
 //   node pipeline/art/ui_kit.mjs --check     writes nothing; exit 0 only when what lies in public/assets/ui/
 //                                            is whole and was made from the sources as they are now
 //   node pipeline/art/ui_kit.mjs --list      the parts, the parts made by code and the parts the kit lacks
 //   node pipeline/art/ui_kit.mjs --take      renews assets-src/ui-kit/ (kit.json, original/) from the planning
-//        [--rev origin/main]                 record: the slicing record and the kit's own files, read from git
+//        [--rev <commit>]                    record: the slicing record and the kit's own files, read from git
 //                                            one file at a time (references/ and research/ are never checked out)
 //
 // WHAT IT TAKES. The names: every `part` (with its `state`) and every `icon` of the layouts of the kit's
@@ -43,7 +45,7 @@
 // It reads no clock and no random number: the same sources give the same bytes.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -184,6 +186,34 @@ export const TITLE_LETTERING = (family) => `art.title.lettering.${family}`;
 export const TITLE_LETTERING_AT = 'lettering word';
 export const CUTS_KEY = 'cuts';
 export const IN_WORD_BOX = 'in_word_box';
+/**
+ * KIT 192, THE BLEED A PIECE'S MAKER SAYS OF IT (`BLEED_KEY`; the keeper's row O3525; the lead's kt116 of Dec 12, 2026,
+ * 11:25 PM MT, (3): "the ring of light inside the rim where it was asked around it: yours to cure inside the piece, by
+ * code over the cut"). A piece whose picture is larger than the box it is laid in (a light, a shadow round it) says
+ * so by its `bleed`, four sides in px of the picture (src/ui/kit-register.ts l.27), and until now only a hand's record
+ * gave one (`HAND_KEY`). A bind that names the record its maker writes beside the piece (`bleed_of`, a path under
+ * assets-src/ui-kit/: the lit round button's is tool_round/cut.json, by tool_round/make.py) takes the bleed from it
+ * and types none of it. The record is held to the file: under `cuts`, by the bind's own name, its sha256 is the
+ * piece's and its size the picture's (the maker makes his picture and his record together), and its `bleed` is four
+ * sides of whole px that leave something of the picture between them. tests/world/kit/ui_kit.tool_round.test.ts.
+ */
+export const BLEED_KEY = 'bleed_of';
+/**
+ * The bleed a maker's record says of a piece, or a throw where the record is not of that piece or says none.
+ * @param {string} bound the bind's name, by which the record holds the piece under `cuts`
+ * @param {string} path the record's path as the bind names it (for the words of a refusal)
+ * @param {unknown} said the record as read
+ * @param {{ sha256: string, size: number[] }} row the piece as the kit read it
+ * @returns {{ left: number, top: number, right: number, bottom: number }}
+ */
+export function bleedSaid(bound, path, said, row) {
+  const cut = said?.cuts?.[bound];
+  if (cut === null || typeof cut !== 'object' || cut.sha256 !== row.sha256 || !Array.isArray(cut.size) || cut.size[0] !== row.size[0] || cut.size[1] !== row.size[1]) throw new Error(`${BINDS}: ${bound}: the maker's record ${path} is not of this piece (sha256, size): the maker makes his picture and his record together`);
+  const whole = (n) => Number.isInteger(n) && n >= 0;
+  const bleed = cut.bleed;
+  if (bleed === null || typeof bleed !== 'object' || Object.keys(bleed).sort().join() !== [...SIDES].sort().join() || !SIDES.every((k) => whole(bleed[k])) || bleed.left + bleed.right >= row.size[0] || bleed.top + bleed.bottom >= row.size[1]) throw new Error(`${BINDS}: ${bound}: the maker's record ${path} says a bleed that is not four sides of whole px inside its picture`);
+  return Object.fromEntries(SIDES.map((k) => [k, bleed[k]]));
+}
 /** The placeholder a family's layouts hold for the painting: named by the px of the family's reference window. */
 export function titlePaintingAt(family, root = ROOT) {
   const shape = JSON.parse(readFileSync(join(root, RULES), 'utf8')).shapes[family];
@@ -232,21 +262,52 @@ export function landscapeAt(family, root = ROOT) {
 }
 export const LANDSCAPE_STOOD_FOR = Object.fromEntries(familiesOf(ROOT).map((family) => [landscapeAt(family, ROOT), TITLE_ROW(family)]));
 const FAMILIES_OF_THE_RULE = new Set(familiesOf(ROOT));
-/** Whether an element is the ground of the menu landscape (KIT 120), under either of its names. */
+/**
+ * KIT 189, THE SAME GROUND BEHIND THE CREDITS OPENED FROM A MENU (the lead's kt100 (3) of Dec 12, 2026: "the kept
+ * menu landscape"; "where an approved Round picture holds the thing it is cut and laid and nothing is painted
+ * anew"). The carried layouts of the Credits hold, on the moment opened from Settings out of a menu, a ground of
+ * another name with no size (research/round7/compose/STAND-INS.md l.371: "credits 76 | The menu's landscape |
+ * `from_settings`, all four shapes | A marked ground under black 60% (`w.backdrop(S, owed='the menu landscape')`) |
+ * Art owed, not kit ...: the scene behind Settings"). The scene behind Settings is the ground above
+ * (game-plan/SCREENS-menus.md l.496; l.590: "Credits open from Settings only, wherever Settings was opened
+ * (LR457)"), so the name stands for the painting of its file's OWN family (`layout.shape`), `art.title.<family>`,
+ * and for nothing in a file of no family. NOTHING IS PAINTED and no row is added.
+ * A NAME OF ITS OWN, in no list: the app holds its lists equal to `TITLE_STOOD_FOR` and `LANDSCAPE_STOOD_FOR`
+ * (tests/app/title-art.test.ts, tests/app/menu-landscape.test.ts), so neither takes it; the kit reads it by
+ * `stoodFor`. The binder that lays the row where the name stands is the app's (kit/REQUESTS.md).
+ * IT IS THE GROUND (`isLandscape`): asked, and never held by a ride, though the Credits are a row of OVER_A_RUN.
+ */
+export const CREDITS_GROUND_AT = 'PLACEHOLDER backdrop owed: the menu landscape';
+/** Whether an element is the ground of the menu landscape (KIT 120), under any of its names (KIT 189: the Credits'). */
 export function isLandscape(e) {
-  return e.part === undefined && typeof e.name === 'string' && (e.name === LANDSCAPE_AT || Object.hasOwn(LANDSCAPE_STOOD_FOR, e.name));
+  return e.part === undefined && typeof e.name === 'string' && (e.name === LANDSCAPE_AT || e.name === CREDITS_GROUND_AT || Object.hasOwn(LANDSCAPE_STOOD_FOR, e.name));
 }
 /**
+ * KIT 186, THE ENDING'S PAINTING (the keeper's rows O1727 and O1744; the lead's kt100 (1) and kt102 of Dec 12,
+ * 2026: "Rows art.ending by family, as art.title stands"). WORKING PICTURES, NOT APPROVED, bound in binds.json,
+ * one a family, each carrying the word of its window (`WINDOW_KEY`). The carried layouts of the Ending
+ * (src/ui/layouts/campaign_ending/, every file of the four families) hold the painting as ONE placeholder of
+ * one name with no size, `ENDING_AT`; it stands for the painting of its file's OWN family (`layout.shape`), and
+ * for nothing in a file of no family. A LIST OF ITS OWN, as the ground's is: the app holds its lists equal to
+ * `STOOD_FOR` and `TITLE_STOOD_FOR`, so the name is in neither, nor in `EVERY_STOOD_FOR`; the kit reads it by
+ * `stoodFor`. The binder that lays the row where the placeholder stands is the screens' (kit/REQUESTS.md).
+ * ITS HOLD is worked out, not typed: the Ending is a row of OVER_A_RUN (see there), so the painting is `over`.
+ */
+export const ENDING_AT = 'PLACEHOLDER backdrop owed: the Ending painting';
+export const ENDING_ROW = (family) => `art.ending.${family}`;
+/**
  * The row a placeholder stands for: an element that names no part and whose name is of the Defeat's list, the
- * Title's or the ground's (KIT 120). `shape` is its file's own (`layout.shape`): the ground with no size stands
- * for the painting of that family, and for nothing in a file of no family.
+ * Title's, the ground's (KIT 120; KIT 189, the Credits') or the Ending's (KIT 186). `shape` is its file's own
+ * (`layout.shape`): the ground with no size and the Ending's painting stand for the painting of that family, and
+ * for nothing in a file of no family.
  * @returns {string | undefined}
  */
 export function stoodFor(e, shape) {
   if (e.part !== undefined || typeof e.name !== 'string') return undefined;
   if (Object.hasOwn(EVERY_STOOD_FOR, e.name)) return EVERY_STOOD_FOR[e.name];
   if (Object.hasOwn(LANDSCAPE_STOOD_FOR, e.name)) return LANDSCAPE_STOOD_FOR[e.name];
-  if (e.name === LANDSCAPE_AT && FAMILIES_OF_THE_RULE.has(shape)) return TITLE_ROW(shape);
+  if ((e.name === LANDSCAPE_AT || e.name === CREDITS_GROUND_AT) && FAMILIES_OF_THE_RULE.has(shape)) return TITLE_ROW(shape);
+  if (e.name === ENDING_AT && FAMILIES_OF_THE_RULE.has(shape)) return ENDING_ROW(shape);
   return undefined;
 }
 /**
@@ -471,6 +532,7 @@ export function placedAt(e, mark, screen) {
  * place of `banner.danger` where a boss's name takes two lines (src/ui/compose.ts, the third screens helper's
  * binding; the one-line plate's `words` name it, `taller`). It is a part, not an icon (`what`).
  */
+const TOOLS_LAID = 'the layout of the round tools of Level up, not laid yet (the screens app builder\'s); the lead\'s sa145 (3) and kt116 (2) of Dec 12, 2026, 11:25 PM MT; the keeper\'s row O3525';
 export const LAID_BY_CODE = {
   'icon.chevrons.danger': { screens: ['hud', 'boss_bar', 'boss_warning', 'teach_captions', 'post_revive', 'found_banner', 'land_rules'], by: 'src/ui/flow.ts LIVE_SCREENS; game-plan/BALANCE-feel.md l.127' },
   'icon.guide_arrow.elite': { screens: ['hud', 'boss_bar', 'boss_warning', 'teach_captions', 'post_revive', 'found_banner', 'land_rules'], by: 'src/ui/flow.ts LIVE_SCREENS; src/ui/edge-marker.ts guideMarkers; game-plan/LEAD-RULINGS.md l.96' },
@@ -565,6 +627,17 @@ export const LAID_BY_CODE = {
   // alone. NOT LAID YET: the laying is the screens app builder's line in src/app/title-art.ts; no row of NOT_DRAWN_YET, which is of the
   // pictures a ride's screen waits for.
   ...Object.fromEntries(familiesOf(ROOT).map((family) => [TITLE_LETTERING(family), { screens: ['abandon_confirm', 'main_menu', 'resume_panel', 'save_notices', 'title'], what: 'part', by: 'src/app/title-art.ts, the screens app builder\'s laying of the painted lettering in the box `lettering word` (not laid yet); the giants\' painter\'s record, references/working/, `names`' }])),
+  // KIT 192: THE ROUND TOOLS OF LEVEL UP, the cuts of the two sheets (assets-src/ui-kit/tool_round/make.py and cut.json): WORKING
+  // PICTURES, NOT APPROVED (the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): "after the red test you cut the pieces into the kit as
+  // WORKING pictures, one head, one finished piece"; his sa145 (3): "They are drawn to the boxes the layout names and swapped in by
+  // name, moving no box"). The round button of a tool with a charge left (gold), of Skip (iron; the spent one is the iron one dimmed
+  // by the page, kt116 (1)) and of a tool whose card is being picked (lit, its light around it in its `bleed`); the round count plate
+  // and the wide plate of what Skip gives; the four icons, each one flat ink (PICK, taken by the lead in kt116 (6): "One flat ink an
+  // icon, tinted by the page"). No carried file names a row: Level up lays button.small.gold, button.small.iron and the kit's four
+  // icons of today, which stay. NOT LAID YET: the laying is the screens app builder's layout of Level up; each stands on
+  // NOT_DRAWN_YET below, of the menus until then. tests/world/kit/ui_kit.tool_round.test.ts.
+  ...Object.fromEntries(['button.round.gold', 'button.round.iron', 'button.round.lit', 'badge.count', 'badge.count.wide'].map((name) => [name, { screens: ['level_up'], what: 'part', by: TOOLS_LAID }])),
+  ...Object.fromEntries(['icon.tool.reroll', 'icon.tool.hold', 'icon.tool.banish', 'icon.tool.skip'].map((name) => [name, { screens: ['level_up'], by: TOOLS_LAID }])),
 };
 /**
  * THE ROOMS OF THE WORDS LAID ON A PLATE (KIT 47; the lead's order of Dec 5, 2026, 7:55 PM MT: "its record names
@@ -784,6 +857,13 @@ export const OVER_A_RUN = [
   { screen: 'upgrades', app: APP_ROAD },
   { screen: 'refund_confirm', app: APP_ROAD },
   { screen: 'buy_confirm', moments: ['upgrade_rank', 'single_purchase', 'focus_trap'], app: APP_ROAD },
+  // KIT 186, PICK (src/app/core.ts, `ending`: "`over`: it stands over the ended run, whose Victory is its way
+  // back"; game-plan/SCREENS-menus.md l.40: "After Gryphon reveal and before credits. Back returns to Victory;
+  // the ending stays pending and the grant is kept"): the Ending of a Victory that owes it stands with the land
+  // loaded under it, whole (no moment named). So what it names is let go at no time it can show: its painting
+  // is `over`, awaited beside the land before its first frame. THE SAFE SIDE as above: `menus` would be a
+  // painting released under a screen that stands.
+  { screen: 'campaign_ending', app: APP_ROAD },
 ];
 /**
  * THE SCREENS THAT ASK THE STATE `over` (KIT 26; the packs' builder's line to the four owners, Dec 4, 2026,
@@ -828,6 +908,7 @@ export const asksOver = (screen) => RIDE_OVER.includes(screen) || OVER_A_RUN.som
  */
 export const TALL_TABLE = 'src/ui/tail-plates.json';
 const A_RULED = 'the lead\'s ruling of Dec 7, 2026, 1:33 PM MT ("A: YES, by the hold menus, your pick: rows and files stay"), and the kit builder\'s mending of 1:39 PM MT (five pictures)';
+const TOOLS_RULED = 'the lead\'s kt116 of Dec 12, 2026, 11:25 PM MT, (2) ("after the red test you cut the pieces into the kit as WORKING pictures"), by his precedent of Dec 9, 2026, 4:26 PM MT, for the hands ("each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET; the swap on a screen is the screens helpers rev")';
 export const NOT_DRAWN_YET = {
   'plate.boss_name.tall': { by: A_RULED, proof: 'src/ui/strip-words.ts namePlates lays a name of two lines on the kept plate on a higher box ("PICK ...: the kept plate on the higher box ...; the kit\'s taller picture is not approved (KIT 53)"); no row of the register names it and no file of code under src does', until: 'the composer lays a boss\'s name of two lines on this picture' },
   'light.ray.not_approved': { by: A_RULED, proof: 'the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "the show\'s lights are meshes filled in code, no kit picture"; no row of the register names it and no file of code under src does', until: 'the Treasure show draws its rays from this picture' },
@@ -866,6 +947,11 @@ export const NOT_DRAWN_YET = {
   // binder gives a tile the name where the register holds the row and builds the name from pieces (src/ui/binders/chest.ts
   // `LOCK_WELL`, the second screens helper's), which nothing here sees. A ROW A PAINTER DRAWS BY THE REGISTER'S WORD ALONE IS
   // NEVER SET ON THIS LIST: it is held as its waiter holds it from the rev that brings the row.
+  // KIT 192: the nine cuts of the round tools of Level up, working pictures no code lays yet (LAID_BY_CODE above). Each is of the
+  // menus until the rev that lays it, and is taken off IN THAT REV (or in a child before it, as the hands' rows were): the base of a
+  // ride does not grow by a picture no ride draws. The light copies of the four icons are bound in that rev too: a row of this list
+  // may be named by no other row (`letGoFaults`), and a light copy names the picture it is a copy of.
+  ...Object.fromEntries(['button.round.gold', 'button.round.iron', 'button.round.lit', 'badge.count', 'badge.count.wide', 'icon.tool.reroll', 'icon.tool.hold', 'icon.tool.banish', 'icon.tool.skip'].map((name) => [name, { by: TOOLS_RULED, proof: 'no carried layout names it: the layouts of Level up lay button.small.gold, button.small.iron and the kit\'s four icons of today; no row of the register names it and no file of code under src does (tests/world/kit/ui_kit.let_go.test.ts)', until: 'the layout of the round tools of Level up lays it (the screens app builder\'s; the keeper\'s row O3525)' }])),
 };
 /**
  * KIT 116, (3) LAID BY A BINDER UNDER ANOTHER ROW'S NAME, typed, each with its proof (the lead's ruling of Dec 8, 2026,
@@ -973,6 +1059,41 @@ export const LEFT_AS_PNG = {
 };
 /** The PNG bytes of a picture as the kit cut it, where it ships as a lossless WebP; else the file as it ships. For a reader of pixels that reads PNG alone. */
 export const cutOf = (made, file) => made.asCut?.get(file) ?? made.files.get(file);
+/**
+ * THE PICTURES WRITTEN AS THE STRIPS OF THEIR BAND (KIT 181; kit/REQUESTS.md R210, line 1, the kit's half; the lead's
+ * ruling kt90 of Dec 12, 2026, 6:27 AM MT: "YES TO THE KITS HALF [...] as a working look under the guard: the two page
+ * pictures as packs by R210 line 1"). A picture loaded costs its width times its height, its clear middle as much as
+ * its band. A row that carries `strips` names ONE file, the pack, which holds the band alone as four strips, and
+ * keeps every number of the whole picture; the register's reader lays by it and the painter draws its crops
+ * (src/ui/kit-register.ts `stripBoxes`, src/ui/paint.ts; the third screens' helper's half, on main). This is the
+ * index of the packs under assets-src/ui-kit/, made by pipeline/art/ui_kit.strips.mjs: each with the sha256 of the
+ * whole picture it was made of, as the kit ships it whole (the step before this one), so a picture cut otherwise
+ * since is a fault of the build and never an old pack shipped. The pack unpacked is that whole px for px (the
+ * script's --check; tests/world/kit/ui_kit.page_strips.test.ts). It is the last step of the WHOLE build alone,
+ * after LOSSLESS; `cutOf` gives a reader of pixels the whole as cut, as before, and `made.whole` the file as it
+ * shipped whole.
+ */
+export const STRIPS = 'strips/index.json';
+/** The pictures written so, each with why. What is not named here ships whole. */
+export const WRITTEN_AS_STRIPS = {
+  'frame.page.corners.t2': 'the corners of the riveted frame at the page\'s edge (Mount won, the campaign\'s ending): a picture of the page\'s whole size whose middle is clear; the lead\'s ruling kt90 of Dec 12, 2026, 6:27 AM MT, a working look under the guard',
+  'frame.page.rails.t1': 'the rails of the same frame: a picture of the page\'s whole size whose middle is clear; the same ruling',
+};
+/** The px of the whole picture a strip of a pack carries about it (src/ui/kit-register.ts `STRIP_APRON`; tests/ui/kit-register/strips.py `APRON`): the test of the packs holds the three to each other by the pack's size. */
+export const STRIP_APRON = 1;
+/** The size of the pack of a picture `size` px large whose strips reach `strips` px in, as the register's reader lays by it (`stripBoxes`): the two strips across one under the other, the two side strips lying turned under them, an apron about each. */
+export const packOf = ([w, h], { left, top, right, bottom }) => [Math.max(w, h - top - bottom) + 2 * STRIP_APRON, top + bottom + left + right + 8 * STRIP_APRON];
+/** Why a row cannot be written as strips, as the register's reader says it (`stripsFault`); null where it can. */
+export const stripsFaultOf = (row, strips) => {
+  if (strips === null || typeof strips !== 'object' || !SIDES.every((side) => Number.isInteger(strips[side]) && strips[side] >= 0)) return 'its strips are no four whole lengths';
+  if (SIDES.every((side) => strips[side] === 0)) return 'its strips are of no thickness';
+  if (strips.left + strips.right > row.size[0] || strips.top + strips.bottom > row.size[1]) return 'its strips are wider or higher than its picture';
+  if (row.kind === 'plate') return 'it is a plate (a piece laid whole and a frame are written so)';
+  if (row.turned === true) return 'it is turned';
+  if (row.ink !== undefined) return 'it is drawn in one ink';
+  if (row.kind === 'piece' && row.px_per_pt !== undefined) return 'it is a floor';
+  return null;
+};
 /** The shape of the register. Raised when a reader of an older register would read it wrong. */
 export const VERSION = 1;
 /** The states the kit makes by code from the one painted piece: the rows of `states` of the styles (LR239; styles.json, `states`: a filter, an effect, a label's treatment). */
@@ -1638,8 +1759,16 @@ function recordFile(root, rev, path) {
  * --take: renew assets-src/ui-kit/ from the planning record. For every name the screens ask, the record's
  * row, the rows it leans on (the states of a row of states, the piece a tinted copy is made of, the floor of
  * a hollow frame) and the kit's file of each, byte for byte, under original/ by its own name.
+ *
+ * PICK (KIT 195, the keeper's line under row O2899; no line of the plan or of an addendum says which commit a tool
+ * of the kit reads): WHERE NO COMMIT IS NAMED, THE RECORD IS READ FROM HEAD, the commit the seat stands on. Before,
+ * it was the remote's name for main, which a seat that fetches main by its full sha never moves: such a take read an
+ * OLD main and said nothing. `--rev` still names another commit. The same pick stands in bands/make.py,
+ * wells/make.py, proof_defeat_art.py, title/standin.py, proof_title.py and proof_pause.py of assets-src/ui-kit/, and
+ * tests/world/kit/ui_kit.rev.test.ts holds the seven to it. TO UNDO: the one word in each of the seven and in that
+ * test's `STANDS`.
  */
-export function take(root = ROOT, rev = 'origin/main') {
+export function take(root = ROOT, rev = 'HEAD') {
   const recordBytes = recordFile(root, rev, RECORD);
   const record = JSON.parse(recordBytes.toString('utf8'));
   const want = new Set();
@@ -1847,6 +1976,13 @@ export function take(root = ROOT, rev = 'origin/main') {
         row.on_painting[family] = Object.fromEntries(ON_PAINTING.map((k) => [k, says[k]]));
       }
       row[HAND_KEY] = b[HAND_KEY];
+    }
+    // KIT 192. What the maker's record says of the picture's bleed (BLEED_KEY): the four sides of it that lie outside the box it is laid in.
+    if (b[BLEED_KEY] !== undefined) {
+      const at = typeof b[BLEED_KEY] === 'string' ? join(dir0, b[BLEED_KEY]) : null;
+      if (boundKind !== 'piece' || at === null || !existsSync(at) || typeof b.piece !== 'string' || b[HAND_KEY] !== undefined) throw new Error(`${BINDS}: ${bound} names a maker's record of its bleed that is not there, or is no piece, or is a hand's (whose own record says its bleed)`);
+      row.bleed = bleedSaid(bound, b[BLEED_KEY], readJson(at), row);
+      row[BLEED_KEY] = b[BLEED_KEY];
     }
     // KIT 164. What the copy of a painter's record of cuts says of the piece (CUTS_KEY): where it lies in the box of the carried files.
     if (b[CUTS_KEY] !== undefined) {
@@ -2563,7 +2699,7 @@ export function build(root = ROOT, given = {}) {
   // so that two such builds are told apart by what they were given and by nothing else.
   const asCut = new Map();
   const wasOf = new Map();
-  const whole = Object.keys(given).every((word) => word === 'lossless');
+  const whole = Object.keys(given).every((word) => word === 'lossless' || word === 'strips');
   if (given.lossless ?? whole) {
     const index = existsSync(join(root, SRC, LOSSLESS)) ? readJson(join(root, SRC, LOSSLESS)).files ?? {} : {};
     const again = 'run node pipeline/art/ui_kit.lossless.mjs';
@@ -2590,6 +2726,37 @@ export function build(root = ROOT, given = {}) {
     }
     if (whole) for (const was of Object.keys(index)) if (!swapped.has(was)) faults.push(`${was}: ${SRC}/${LOSSLESS} holds a row of it, and the kit ${Object.hasOwn(LEFT_AS_PNG, was) ? 'leaves it as PNG (LEFT_AS_PNG)' : 'lets no such PNG go now'} (${again})`);
     for (const row of Object.values(parts)) for (const word of ['file', 'well_mask', ...RIM_FILES.map(([w]) => w)]) if (swapped.has(row[word])) row[word] = swapped.get(row[word]);
+  }
+  // THE PICTURES WRITTEN AS THE STRIPS OF THEIR BAND (STRIPS): the pack made of the picture as it ships whole, in its
+  // place and under its own name, and `strips` on every row that names it. After LOSSLESS, of the WHOLE build alone.
+  // `given.strips === false` is the making script's and a test's: the kit as it ships whole.
+  const wholeOf = new Map();
+  if (given.strips ?? given.lossless ?? whole) {
+    const index = existsSync(join(root, SRC, STRIPS)) ? readJson(join(root, SRC, STRIPS)).files ?? {} : {};
+    const again = 'run node pipeline/art/ui_kit.strips.mjs';
+    const packed = new Set();
+    for (const name of Object.keys(WRITTEN_AS_STRIPS)) {
+      const row = parts[name];
+      if (!row?.file || !files.has(row.file)) { faults.push(`${name}: written as strips (WRITTEN_AS_STRIPS), and the kit ships no picture of that name`); continue; }
+      const others = Object.entries(parts).filter(([other, r]) => other !== name && r.file === row.file).map(([other]) => other);
+      if (others.length > 0) { faults.push(`${name}: written as strips, and ${others.join(', ')} ${others.length === 1 ? 'names' : 'name'} its file ${row.file} too: a file is a pack for every row that names it or for none, and one row is ruled`); continue; }
+      const told = index[row.file];
+      const shipped = files.get(row.file);
+      if (!told || told.from_sha256 !== sha256(shipped)) { if (whole) faults.push(`${row.file}: written as strips, and ${SRC}/${STRIPS} holds ${told ? 'a pack made of another picture than the kit ships whole now' : 'no row of it'} (${again})`); continue; }
+      const cannot = stripsFaultOf(row, told.strips);
+      if (cannot) { faults.push(`${name}: written as strips, and ${cannot}`); continue; }
+      if (told.size?.join() !== row.size.join()) { faults.push(`${row.file}: its pack was made of a picture of ${told.size?.join(' x ')}, the row tells ${row.size.join(' x ')} (${again})`); continue; }
+      const path = join(root, SRC, String(told.file));
+      if (!existsSync(path)) { faults.push(`${row.file}: its pack ${SRC}/${told.file} is not there (${again})`); continue; }
+      const pack = readFileSync(path);
+      if (sha256(pack) !== told.sha256) { faults.push(`${row.file}: ${SRC}/${told.file} is not the file ${SRC}/${STRIPS} holds (sha256)`); continue; }
+      if (sizeOf(pack, told.file).join() !== packOf(row.size, told.strips).join()) { faults.push(`${row.file}: ${SRC}/${told.file} is ${sizeOf(pack, told.file).join(' x ')}, and the register's reader lays its strips by a pack of ${packOf(row.size, told.strips).join(' x ')} (${again})`); continue; }
+      wholeOf.set(row.file, shipped);
+      files.set(row.file, pack);
+      row.strips = Object.fromEntries(SIDES.map((side) => [side, told.strips[side]]));
+      packed.add(row.file);
+    }
+    if (whole) for (const file of Object.keys(index)) if (!packed.has(file)) faults.push(`${file}: ${SRC}/${STRIPS} holds a row of it, and the kit writes no such picture as strips now (${again})`);
   }
   // A ramp by code gives every number of its gloss: the screens' reader types none.
   faults.push(...rampFaultsOf(byCode));
@@ -2670,7 +2837,8 @@ export function build(root = ROOT, given = {}) {
     const cut = iconFiles.get(was);
     if (cut) { frames[`${path.slice(path.lastIndexOf('/') + 1, path.lastIndexOf('.'))}${path.endsWith('.ico') ? '.ico' : ''}/whole`] = { sheet: at, ...(path.endsWith('.ico') ? {} : { x: 0, y: 0, w: cut.size[0], h: cut.size[1] }), from: cut.from }; continue; }
     const name = rowOfShipped(path.slice('kit/'.length, path.lastIndexOf('.')));
-    const [w, h] = sizeOut(name);
+    // A picture written as strips (STRIPS): its frame on the sheet is the pack's own box; the whole's size is the register's.
+    const [w, h] = wholeOf.has(path) ? sizeOf(bytes, path) : sizeOut(name);
     frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: againFrom(was, name) ?? [kit.rows[name].take ? takeAt(kit.rows[name].take) : `${SRC}/${kit.rows[name].original}`] };
   }
   const pack = {
@@ -2684,7 +2852,7 @@ export function build(root = ROOT, given = {}) {
   files.set('pack.json', Buffer.from(json(pack)));
   let bytes = 0;
   for (const b of files.values()) bytes += b.length;
-  return { register, files, faults, bytes, sources, asCut, was: wasOf };
+  return { register, files, faults, bytes, sources, asCut, was: wasOf, whole: wholeOf };
 }
 
 const walk = (dir, under = '') => (existsSync(dir) ? readdirSync(dir).sort().flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n), `${under}${n}/`) : [`${under}${n}`])) : []);
@@ -2701,12 +2869,41 @@ export function check(root = ROOT, out = join(root, OUT), made = build(root)) {
   return { ...made, faults };
 }
 
-/** Write public/assets/ui/ whole: what was there and is no longer made goes. */
+/**
+ * Write public/assets/ui/: ONLY THE FILES THAT DIFFER, and what is no longer made goes (KIT 191, the keeper's row
+ * O3514; the lead's kt114 of Dec 12, 2026: "The make writes only the files that differ and removes only the files
+ * it no longer makes"). Before KIT 191 the folder was removed whole and every file written anew, 281 files for a
+ * change of two: a removal nobody asked for on a seat whose tree leaves pictures out, and every file's time moved
+ * though its bytes did not.
+ *
+ * THE RULE: a file under `out` that this build does not make is removed, and with it each folder that removal
+ * left empty (never `out` itself; an empty folder nobody made is not the make's and stays); then a file is
+ * written only where none lies or its bytes are other than the build's. A file left alone keeps its bytes, its
+ * time and its place on the disk; a second make right after the first writes nothing. What was done is said:
+ * `wrote` and `removed`, the paths from `out`, each sorted. A build at fault writes nothing and removes nothing,
+ * as before. Held by tests/world/kit/ui_kit.make_differs.test.ts.
+ */
 export function write(root = ROOT, out = join(root, OUT), made = build(root)) {
-  if (made.faults.length) return made;
-  rmSync(out, { recursive: true, force: true });
-  for (const [path, bytes] of made.files) { mkdirSync(dirname(join(out, path)), { recursive: true }); writeFileSync(join(out, path), bytes); }
-  return made;
+  if (made.faults.length) return { ...made, wrote: [], removed: [] };
+  const removed = walk(out).filter((path) => !made.files.has(path)).sort();
+  for (const path of removed) {
+    rmSync(join(out, path));
+    const under = path.split('/');
+    for (let n = under.length - 1; n > 0; n--) {
+      const dir = join(out, ...under.slice(0, n));
+      if (readdirSync(dir).length) break;
+      rmdirSync(dir);
+    }
+  }
+  const wrote = [];
+  for (const [path, bytes] of made.files) {
+    const at = join(out, path);
+    if (existsSync(at) && statSync(at).isFile() && Buffer.from(bytes).equals(readFileSync(at))) continue;
+    mkdirSync(dirname(at), { recursive: true });
+    writeFileSync(at, bytes);
+    wrote.push(path);
+  }
+  return { ...made, wrote: wrote.sort(), removed };
 }
 
 /** The list a reader wants: what is laid, what is by code, what the kit lacks. */
@@ -2726,7 +2923,7 @@ function main(argv) {
   const has = (flag) => argv.includes(flag);
   const value = (flag) => (argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : undefined);
   if (has('--take')) {
-    const t = take(ROOT, value('--rev') ?? 'origin/main');
+    const t = take(ROOT, value('--rev') ?? 'HEAD');
     console.log(`ui kit: took ${t.rows} rows (${t.rows - t.bound - t.glyphs} of ${RECORD}, ${t.bound} bound by ${BINDS}, ${t.glyphs} glyphs by code of ${GLYPHS}) and ${t.files} files into ${SRC}/`);
   }
   const made = has('--check') ? check(ROOT) : has('--list') ? build(ROOT) : write(ROOT); // the list alone writes nothing and asks nothing of the folder

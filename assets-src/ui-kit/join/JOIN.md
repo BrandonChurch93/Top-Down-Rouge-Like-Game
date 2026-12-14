@@ -48,7 +48,7 @@ THEN THE MEASURE, ALONE on the machine (about 27 minutes; it writes dist/ and ne
 
 ```
 M=/tmp/kit-join bash assets-src/ui-kit/join/measure.sh     # done when /tmp/kit-join/done is there
-git log origin/main..HEAD --format="%h|%(trailers:key=Co-authored-by,valueonly,separator=;)|%s" | awk -F'|' '$2==""'
+node tools/pre-push.mjs --trailers                         # the trailers alone; it asks main of the remote by its one ref
 ```
 
 ## WHAT MUST BE TRUE AFTER, for each of the three
