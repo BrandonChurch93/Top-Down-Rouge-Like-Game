@@ -20,6 +20,12 @@
 // its state is an ended one and no torn place lies beside it; every other record with no ride under way is
 // removed when next seen, as above. A page that ends between the two writes leaves the receipt and the ride
 // before its end: the result is lost there, the pay never.
+// THE PAGE THAT SETTLED IS GONE (the keeper's row O3601; the lead's sa162, Dec 13, 2026: "a page opened
+// after the page that settled is CLOSED is given the committed result"). Under the browser's claim the record
+// lies under the name of the page that wrote it, and the next page takes the profile from it (`seize`). A
+// page that is given the claim free at its opening brings that record under its own name with the account
+// where its state is an ended one, and reads it as every first reading does. A Take over brings none, as
+// above; the record of a ride that had begun and that the account never came to name is not brought: it goes.
 // PICK (H2 and H5 name the outcome, "together", and no way): that order, on stores that keep one key at a
 // time.
 //
@@ -700,9 +706,10 @@ export function createSaves(options: SavesOptions): Saves {
    * as one record; then the ride that account names; then the token is written; then the names of the
    * holders before are removed. False, and no token written, when the browser says the claim is not this
    * page's, or the store names another holder than the one this taking began with. `brought`, `account`:
-   * the ride's and the account's record this page's name then holds.
+   * the ride's and the account's record this page's name then holds. `free`: the claim came to this page
+   * at its opening with no page holding it (`stand`), and not by a Take over nor on a Retry save.
    */
-  async function seize(): Promise<{ brought: Kept | null; account: Kept | null } | null> {
+  async function seize(free = false): Promise<{ brought: Kept | null; account: Kept | null } | null> {
     const claim = tabs!.claim;
     if (!(await claim.holds())) return null;
     const before = await door.read(KEY.claim);
@@ -729,6 +736,27 @@ export function createSaves(options: SavesOptions): Saves {
       const ride = await rideUnder(rideName(before), named ?? null);
       if (ride.kept !== null) brought = await own.write(ride.kept.body, brought);
       else if (brought === null) for (const [i, at] of ride.torn.entries()) await door.write(keysOf(rideName(mine))[i]!, at.text);
+    } else if (free) {
+      // THE RECORD OF A RIDE THE ACCOUNT NO LONGER NAMES (row O3601; exact-rules l.141, I1: "If a result was
+      // left open with no active ride, reopening returns to the saved result"; addendum 015, rule 4: "finds
+      // the last successful save. That is the newest whole record of the holder before it"). The newest
+      // whole record under the name of the holder before comes under this page's name, where its state is
+      // an ended one (`endedState`) and no torn place lies beside it. Whether the account holds its receipt
+      // is the reading's to say (`readStore`, `stays`), as on a page with no claim: this page holds no
+      // account yet, and a record that is no result goes there with the next commit. The record of a ride
+      // that had begun and that the account never came to name is NOT brought (tests/app/save/hiding.test.ts,
+      // line 5 (d), the beginning: "Nothing was brought under the new holder's name"): it goes by the sweep
+      // below, as before this row. Without these lines the sweep removed the ended ride of a page that was
+      // closed too, and the page opened after it stood on its Title (tests/app/result-after-page-gone.test.ts).
+      // PICK (the lead's sa162 (2), Dec 13, 2026, keeps the expect that "a page TAKING the profile from a page
+      // STILL STANDING on its result is given none"; rule 4's letter names a Take over beside a launch, and
+      // no line says which page is given a result where two could be): a Take over brings no record of a
+      // ride the account does not name, as before this row, and neither does a Retry save, whose page holds
+      // a memory of its own. Undo: `free` out of this line and out of `stand`, so that every taking of an
+      // opening and of a Take over brings it; the taker has read the store before and `readStore` gives it
+      // none all the same.
+      const ride = await rideUnder(rideName(before), null);
+      if (ride.kept !== null && ride.torn.length === 0 && endedState(ride.kept.body) !== null) brought = await own.write(ride.kept.body, brought);
     }
     // 3. The token. It is the one write of a taking that names this page to every other, and it can wait:
     // the browser is asked again, and the store must still name the holder this taking began with.
@@ -1065,7 +1093,7 @@ export function createSaves(options: SavesOptions): Saves {
         status = 'elsewhere';
         return;
       }
-      if ((await seize()) === null) {
+      if ((await seize(!got)) === null) {
         token = null;
         tabs.claim.release();
         status = 'elsewhere';
@@ -1108,8 +1136,16 @@ export function createSaves(options: SavesOptions): Saves {
    * whose state the rules ended; null for every other body. No notice is made of a body that does not read.
    */
   function endedOf(body: string): EndedRide | null {
+    const ended = endedState(body);
+    return ended === null || account.receipts[ended.runId] === undefined ? null : ended;
+  }
+  /**
+   * The ride a record's body holds where it reads as a ride of this build and the rules ended its state; null
+   * for every other body. The account is not asked: `seize` reads by it before this page holds an account.
+   */
+  function endedState(body: string): { runId: string; state: State } | null {
     const read = readRun(body, rules);
-    if (read.kind !== 'ready' || account.receipts[read.runId] === undefined) return null;
+    if (read.kind !== 'ready') return null;
     const run = (read.state as { run?: { end?: unknown } | null }).run;
     return run === undefined || run === null || run.end === undefined || run.end === null ? null : { runId: read.runId, state: read.state };
   }
