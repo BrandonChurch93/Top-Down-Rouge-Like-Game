@@ -2,6 +2,81 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 14, 2026, 12:26 PM MT (clock read): ROW O3948, THE APP'S PART: UNDER ABANDON AND RIDE? THE ROAD HANDS THE LOADOUT'S OWN VIEW OF THE ACCOUNT
+
+Row O3948 is the keeper's number. The mapper closes the row, not I. With this head the row holds what the entry
+under this one named as lacking: the ONE line of src/app/roads.ts, by the apps builder's YES BY PATH.
+
+### What is laid, two commits over 4dd65ae6c2eca4e76ace330db87f5c9d95690e67
+- 8c207a1f2a38d6c8cb7960d3646a29ffae6cdb1c, RED BY INTENT (1 failed of 2): tests/app/abandon-ride-hands-loadout.test.ts,
+  new, 94 lines, md5 97d0f2777e616889ea8e8d8a1d0c1ee1. THE FILE IS THE APPS BUILDER'S BY PATH, written by me on his
+  YES of 12:09:04 PM MT and read whole by him at that sum at 12:12:29 PM MT. Two cases: (1) the prompt of the ride
+  road hands the ride asked and the Loadout's own view of the account for it; (2) the prompt of the Resume panel
+  asks no ride and is handed neither. Case (2) is green before the line and after it: NO RIDE SHOWS IT ABLE TO
+  FAIL (floor reader 5's word, 12:14:35 PM MT).
+- This head: src/app/roads.ts, row abandon_confirm, one line out and two in at l.146 (the hunk of
+  /tmp/b/c116/roads-ask.txt 858ac9246776ac3e1681b06b6afd086e, laid by /tmp/b/c118/lay-roads.py
+  673b2bc016fc73a867017743a951d1c5 and by no hand): where a ride is asked the view carries `loadout`, the
+  Loadout's `viewOf` the account at the ride's level with the ride's starter and mount; where none is asked the
+  row hands what it handed. THE ROADS LINE IS BY THE APPS BUILDER'S YES BY PATH of 12:09:04 PM MT, given for the
+  body 5e5580da9d1596a860ba6e9951054a4e3c89fbd5 alone (his line of 12:10:27 PM MT). The file went from 13,975 B
+  (md5 5cf2c43b4b90dcf0c993aabd39b003a2) to 14,124 B (md5 3c5af0fb3574f1fc71966912a56bbd5e).
+
+### MEASURED, each call alone, niced, nothing beside (K1's yes of 12:14:11 PM MT, his lines of 12:16:58, 12:18:21 and 12:21:01 PM MT)
+- On 4dd65ae6 with the new test laid and no line turned: the file 12:15:19 to 12:15:42 PM MT, vitest exit 1,
+  1 failed and 1 passed of 2, the red at l.78 alone ("the Loadout's view is handed: expected undefined to be
+  defined"); the type check 12:16:44 to 12:17:23 PM MT, exit 0, 0 lines.
+- 12:19:20 PM MT the first commit (PASSED by floor reader 5 12:20:41 PM MT; reckoned from its raw text by K1,
+  12:21:01 PM MT).
+- On 8c207a1f with the one line laid (12:21:13 PM MT: status one line, 2 in and 1 out), twelve files one behind
+  another, 12:21:18 to 12:25:07 PM MT, vitest exit 0 each: tests/app/abandon-ride-hands-loadout 2 of 2;
+  tests/ui/binders/abandon-ride-ground 5, abandon-ride-owned 4, abandon_confirm 8; tests/app/resume-road 36,
+  land-gate 33, old-tab-hand 20, records-written 7, deeds-kept 22, fault-resume-road 4, lord-best-kept 11,
+  tallies-kept 7. The type check 12:25:32 to 12:25:57 PM MT, exit 0, 0 lines. Free 3,455 or 3,456 MB at every
+  begin.
+- NOT RUN: any other test file, the whole list, the build, the page check, any stills run. No file of src/data
+  moved; MANIFEST.json not moved; no stored ride moved.
+- NOT MINE AND NOT DONE: the join with the trial tip eb11f0f345d1fb561d9dbec27a161be79327c419, which holds another
+  body of roads.ts (38525adc98b23a9fa0db5a3f8757d0f718a5d490). MEASURED BY K1 (12:11:19 PM MT): the line the hunk
+  takes out stands there to the letter, once, five lines higher. The apps builder's yes is not given for that
+  body.
+
+### The morning's close of the binder's part, and a slip
+- 11:54:49 AM K1: every `write-tree` of a script carries `--missing-ok` on a seat without blobs. MEASURED before
+  the scripts were mended (11:56:24 AM): my clone is partial (blob:none), 49,760 of 82,726 index entries name a
+  blob it lacks.
+- 11:57:58 AM commit 7b4eec56443534a6e00e7222d1e068c1aabfeb0f (RED BY INTENT, the two tests); 11:58:06 AM commit
+  4dd65ae6 (the binder's cure and the record). Both PASSED by floor reader 5, 11:59:44 AM.
+- 12:02:46 PM THE PUSH, once, on K1's yes of 12:01:57 PM and floor reader 5's no line against of 12:02:22 PM: NEW
+  name agent/screens-3-o3948 at 4dd65ae6, 16 objects, no force; the older name agent/screens-3-join-o2902 unmoved
+  at 8caabee98b87effae6d47883e2ab6f3844700db0; main printed as read, 48c727d8190b75617725200e34f229c76987478a.
+  K1 read the name back at GitHub, 12:04:23 PM.
+- 12:03:23 PM the six-point hand-in to the lead. A SLIP OF MINE IN IT: point (5) says "(12:50 line of mine,
+  11:50:11 AM)"; the words "12:50 line" name nothing; the clock of my line to the apps builder is 11:50:11 AM.
+- A SECOND SLIP: I wrote the type check's helper /tmp/b/names/tsc1.sh (a53a708f34da84c91b5329b56c42a771) as 17
+  lines to floor reader 5 and K1; it holds 16, as both counted (12:16:29 and 12:16:58 PM MT). Mended in my line
+  of 12:17:37 PM MT.
+- 12:10:19 and 12:11:19 PM K1: MY PICK of the line, taken by him: two commits over 4dd65ae6, the new test first
+  and red by intent, then the one line.
+
+### ROW O3951 (mine), not in this head: behind Delete Save and Import Save the save status says the store build's word
+- STATED, my probe of the tree by reading (no test holds it until the first case rides): 96 files in the two
+  folders; in the 84 of a moment a view has, the status value equals the Settings' `save_browser_scope` value in
+  every field but its key; the 12 of `focus_cancel` (Import Save) are of no view; 3 of them equal, 9 differ by
+  the box (ipad, upright phone, sideways phone, each Text size).
+- 12:09:39 PM texts to floor reader 5: the failing test tests/ui/binders/save-scope-behind-prompts.test.ts
+  2af9f265a8f747359a04049a3e70759d (128 lines, five cases); the cure: NEW src/ui/save-scope-behind.ts
+  138a24c56a8395f815dad376ac52591b, delete_save.ts adc955fdfbe02e2aa7272bbeb951abf5, import_save.ts
+  21ec723a6d63117b4194d61beb31edba. PICK J116. Read whole by him, no line against (12:16:29 PM MT); cases one and
+  four are green before the cure and after, no ride shows either able to fail. K1's order (12:17:20 PM MT):
+  nothing of it is laid, ridden or committed before row O3948 is through. NOT WHOLE without the road telling the
+  two views `scope` (the apps builder's path). NOT LAID: the row behind a prompt under a trouble of the save.
+
+### Read with no find this stretch (reads alone, the lead's sh3cc (3))
+level_up.ts l.1137 to l.1406; kit_swatch.ts, app_icon.ts whole; chest.ts l.261 to l.586 and l.1666 to l.1805;
+teach_captions.ts whole; seat.ts l.1 to l.80; main_menu.ts l.28 to l.40 and l.208 to l.218; delete_save.ts whole;
+import_save.ts l.1 to l.62 and l.128 to l.168; hand-detail.ts whole; hand-parts.ts whole.
+
 ## Dec 14, 2026, 11:46 AM MT (clock read): ROW O3948, MY OWN FIND: UNDER ABANDON AND RIDE? THE LOADOUT BEHIND THE PROMPT SHOWS THE RIDE ASKED AND WHAT THE ACCOUNT OWNS (PICK J115); the day's reads
 
 Row O3948 is the keeper's number (his line of 11:25 AM MT, rev 357; near: O3065). The mapper closes the row, not I.

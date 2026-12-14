@@ -143,7 +143,8 @@ export const ROADS: Readonly<Record<string, RoadScreen>> = {
     view: (account, was): AbandonAsked | null => {
       const run = rideOf(account), given = was as Partial<AbandonAsked> | null | undefined;
       if (run === undefined || given === null || given === undefined || (given.road !== 'resume' && given.road !== 'ride')) return null;
-      return { road: given.road, wallet: account.gold, open: openLevel(account), run, fresh: store.holdsNew(account), ...(given.ride === undefined ? {} : { ride: given.ride }) };
+      const asked = given.ride === undefined ? {} : { ride: given.ride, loadout: { ...loadout.viewOf(account, { level: given.ride.level }), starter: given.ride.starter, mount: given.ride.mount } };
+      return { road: given.road, wallet: account.gold, open: openLevel(account), run, fresh: store.holdsNew(account), ...asked };
     },
     press: (view, control) => (view === null ? null : abandon.press(view as AbandonAsked, control)),
     moment: (view) => (view === null ? null : abandon.abandonMoment((view as AbandonAsked).road)),
