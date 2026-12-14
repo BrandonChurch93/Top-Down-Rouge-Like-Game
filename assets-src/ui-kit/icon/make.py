@@ -84,8 +84,9 @@ INK = (255, 255, 255)
 PART = {'name': 'app.icon', 'file': 'icon/icon-any-512.png'}
 
 MONO = {}
-USE = ('A WORKING PICTURE, NOT APPROVED, shown to Brandon as that. The icon goes into nothing sold and no store listing before Brandon has named the account\'s plan; '
-       'nothing more is generated for it before then; it is outside the look sample of Decision 132 (Partner\'s ruling, by the lead\'s mail of Dec 4, 2026, 2:03 AM MT).')
+USE = ('A WORKING PICTURE, NOT APPROVED, shown to Brandon as that. Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. '
+       'Nothing of the game is sold, listed on a store or given a copyright line before Brandon\'s word in writing. '
+       'The icon is outside the look sample of Decision 132 (Partner\'s ruling, by the lead\'s mail of Dec 4, 2026, 2:03 AM MT).')
 
 rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 sha = lambda b: hashlib.sha256(b).hexdigest()

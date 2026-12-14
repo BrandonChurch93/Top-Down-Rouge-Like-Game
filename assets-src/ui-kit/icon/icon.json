@@ -2,7 +2,7 @@
   "note": "Written by `python3 assets-src/ui-kit/icon/make.py`; never by hand. The app's icon: the master (the original everywhere but its grey mask, the take there) and the exports of the ruling's list, each by its bytes and sha256. `ships` is the file's place under assets/ui/ in the built site; a file without it stays beside the sources (the stores' files).",
   "ruling": "game-plan/LEAD-RULINGS.md l.216 (LR159); the list: game-plan/SCREENS-menus.md l.428",
   "status": "not approved",
-  "use": "A WORKING PICTURE, NOT APPROVED, shown to Brandon as that. The icon goes into nothing sold and no store listing before Brandon has named the account's plan; nothing more is generated for it before then; it is outside the look sample of Decision 132 (Partner's ruling, by the lead's mail of Dec 4, 2026, 2:03 AM MT).",
+  "use": "A WORKING PICTURE, NOT APPROVED, shown to Brandon as that. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. The icon is outside the look sample of Decision 132 (Partner's ruling, by the lead's mail of Dec 4, 2026, 2:03 AM MT).",
   "keep_radius_px": 490,
   "grey": "#797773",
   "corner_px": 320,
