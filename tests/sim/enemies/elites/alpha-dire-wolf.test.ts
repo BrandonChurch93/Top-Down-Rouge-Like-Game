@@ -40,6 +40,19 @@ describe('Alpha Dire Wolf (ENEMIES-elites.md l.98)', () => {
       },
     });
   });
+  // "Lasts `SnarlDuration` ... or until Alpha Dire Wolf dies" (l.122). The case above reads the link's time from
+  // the card itself, so a card built with the time of another key passed it; here the time is the data's, by its key.
+  it('Pack Snarl: the link lasts the data\'s `duration_s` from the Strike\'s first tick (l.122)', () => {
+    prove({
+      heading: 'Pack Snarl, Alpha Dire Wolf',
+      rider: (n) => ({ x: n('reach_L'), y: 0 }),
+      setup: (bed, n) => void bed.regular(half(n('reach_L')), 0),
+      marks: () => 1,
+      after: (bed, seen, n) => {
+        expect(bed.links[0]!.until - seen.laid[0]!.liveAt).toBe(bed.ctx.ticks(n('duration_s')));
+      },
+    });
+  });
   // "No red danger mark. Broken warm-ivory howl ring, radius 3.20 L, pulses outward with jagged fang-notches
   // for 0.80 s" (l.120); "plus howling ring and ally speed-streak overlay" (l.124). The lead's ruling of Dec 5,
   // 2026, 5:56 AM MT: "YES, your pick, both 'aura' ... each a broken ring that never hurts" (R71: 'aura', "a
