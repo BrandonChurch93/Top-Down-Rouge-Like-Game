@@ -29,6 +29,8 @@
 //  (4) on the page of such a window the Pause under the shade is the Pause before the press, in its order, less
 //      pieces the prompt's seal would lie on, a word and a piece of its rule among them; in every other window it
 //      is the Pause part for part, as (2) says; and after Cancel the Pause stands whole again in every window.
+// NOT GREEN ON AN EMPTY RIDE (the deputy's ruling of Dec 14, 2026, 12:37:09 PM MT on the last count of a window's
+// test as it stood: it is given a bite): each count below is asked to be more than none before it is asked to be whole.
 // No number of the game is typed here.
 import { readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -74,11 +76,15 @@ function heads(name: string, file: LayoutFile): { dialog: number; prompt: number
 
 describe('a prompt over the Pause: the plan lays both, and the page draws what the plan lays', () => {
   it('every carried file of the Leave prompt, the Restart confirm and the discard prompt lays the dialog between two dims and the prompt over the second; the dialog\'s head word is out only in a file that stands in place of the planning\'s', () => {
+    // The bite of the list under it: with no prompt over the Pause it holds the discard prompt alone, and two of the three prompts this case names go unread.
+    expect(OVER_PAUSE.length, 'the prompts over the Pause in the list of this case, and not none').toBeGreaterThan(NONE);
     const PROMPTS = [...OVER_PAUSE.map((r) => ({ screen: r.screen, moment: r.screen })), { screen: 'resume_panel', moment: 'discard_prompt' }];
     const counted: string[] = [];
     const headOut: string[] = [];
     for (const { screen, moment } of PROMPTS) {
       const files = carried(screen, moment);
+      // The bite of the count under it: with no window or no Text size both sides of that count are nothing, and it holds.
+      expect(files.length, `${screen}/${moment}: carried files read, and not none`).toBeGreaterThan(NONE);
       expect(files.length, `${screen}/${moment}: carried files`).toBe(WINDOWS.length * textScales().length);
       for (const { name, file } of files) {
         const { dialog, prompt } = heads(name, file);
@@ -137,6 +143,8 @@ describe('a prompt over the Pause: the plan lays both, and the page draws what t
           n += [road].length;
         }
       }
+      // The bite of the count under it: with no prompt over the Pause or no Text size nothing was ridden, and it holds.
+      expect(n, `${window}: prompts ridden to, and not none`).toBeGreaterThan(NONE);
       expect(n).toBe(textScales().length * OVER_PAUSE.length);
       console.log(`prompt-over-dialog: ${window}: the Pause under a prompt less its head's word in ${left.length} of ${n}${left.length > NONE ? `: ${left.join('; ')}` : ''}`);
     }, RIDES_REAL_LOOP_MS);
