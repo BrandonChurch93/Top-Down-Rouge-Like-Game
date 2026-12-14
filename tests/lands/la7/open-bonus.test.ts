@@ -142,10 +142,14 @@ interface Blow {
   amount: number;
   crit: boolean;
 }
+/** A blow on the open boss, with the open stretch it fell in: its place in `stretches`, written as the blow is counted. */
+interface OpenBlow extends Blow {
+  stretch: number;
+}
 interface Ride {
   ticks: number;
   /** The blows of the weapon on the boss: while it stood open, while it did not, and on a tick the word changed. */
-  open: Blow[];
+  open: OpenBlow[];
   plain: Blow[];
   edge: Blow[];
   /** Each stretch the boss stood open: its first tick of the fight, its ticks, the blows in it. */
@@ -194,8 +198,10 @@ function ride(where: Where, seed: number): Ride {
       if (e.type !== 'enemyHit' || e.id !== id || e.weapon !== WEAPON || e.kind === 'status') continue;
       const blow: Blow = { tick: out.ticks, amount: e.amount, crit: e.crit };
       if (was && is) {
-        out.open.push(blow);
-        out.stretches[out.stretches.length - 1]!.blows += 1;
+        // The boss stood open as this tick ended, so the last stretch is the one this tick began or lengthened.
+        const stretch = out.stretches.length - 1;
+        out.open.push({ ...blow, stretch });
+        out.stretches[stretch]!.blows += 1;
       } else if (!was && !is) out.plain.push(blow);
       else out.edge.push(blow);
     }
@@ -259,13 +265,12 @@ describe('l.16 on the real loop: "Every open window below takes it"', () => {
         const plain = [...new Set(r.plain.filter((p) => p.crit === b.crit).map((p) => p.amount))];
         if (plain.length === 0) continue;
         judged += 1;
-        stretches.add(r.stretches.findIndex((s) => b.tick >= s.from && b.tick < s.from + s.ticks));
+        stretches.add(b.stretch);
         expect(plain.some((p) => near(b.amount, p * (1 + BONUS))), `the ${b.crit ? 'critical ' : ''}blow of ${b.amount} at tick ${b.tick} of the fight, against the plain ${plain.join(', ')}`).toBe(true);
       }
       expect(judged, 'blows judged').toBeGreaterThan(0);
-      expect(stretches.has(-1), 'a judged blow in no open stretch').toBe(false);
       // Every open stretch that took a blow whose kind the ride met plain was judged: none is passed over.
-      const struck = r.stretches.filter((s) => r.open.some((b) => !b.crit && b.tick >= s.from && b.tick < s.from + s.ticks)).length;
+      const struck = r.stretches.filter((_, i) => r.open.some((b) => !b.crit && b.stretch === i)).length;
       expect(stretches.size, 'open stretches judged, against those a plain-kind blow fell in').toBeGreaterThanOrEqual(struck);
     });
   });
