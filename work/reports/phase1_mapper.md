@@ -1,5 +1,43 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 14, 8:47 AM MT: REVS 347 TO 351 ARE PUSHED AND HANDED IN; rev 351 is bdb79b8d on agent/phase2-map (8:39 AM); picks 2914 to 2930 dealt; rev 352 is being gathered
+
+Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in this stretch.
+
+- Free disk 1437 MB at the writing of this record (MEASURED).
+- The record before this one: 484c66f849c037a2785ed9d318d9a822df948dbb on agent/parts, pushed 6:47 AM MT, Dec 14. THIS RECORD HAD NO ENTRY FOR REVS 348 TO 351 UNTIL NOW: my fault, said in each hand-in since.
+- THE FIVE REVS, each ONE commit over the one before, each on agent/phase2-map, each pushed, read back by `git ls-remote origin` and handed in by its full sha; main was 48c727d8190b75617725200e34f229c76987478a at every reading (MEASURED by `git ls-remote origin`, twice a rev); the trailer check from that sha to HEAD before each push, none without (MEASURED); no fetch and no merge of main under the list's head:
+  - rev 347, 328a49d905a0fd2f161e4c1a7dd28c6ebbabb60d, pushed 6:49 AM MT; frozen 6:23 AM; 3,880 rows, 1,603 open.
+  - rev 348, ac666c89c9c7e5b6a5d9b67d2faa5ec457984cb8, pushed 7:21 AM MT; frozen 6:57 AM; 3,884 rows, 1,607 open; new O3892 to O3895.
+  - rev 349, 85d0fd2963755774bfe572ef48e9c9f3f388d04d, pushed 7:43 AM MT; frozen 7:29 AM; 3,888 rows, 1,611 open; new O3896 to O3899.
+  - rev 350, d8fbbfff8376a1efd3985c1d52346dba2d1cfb8b, pushed 8:09 AM MT; frozen 7:56 AM; 3,904 rows, 1,627 open; new O3900 to O3915 (O3901 to O3915 one for each red of the early pass on the tip of the tenth round, by the lead's lb295 (1) and (7)).
+  - rev 351, bdb79b8db5b8b15f8f7d1e39614a6ff6d67c5bd5, pushed 8:39 AM MT; frozen 8:27 AM; 3,921 rows, 1,644 open, 2,277 closed; new O3916 to O3932; the owner set anew on 11 reds and the cell anew on 12, on the prober's finds; the page 28,454,821 B, OWED-LEFT.md 27,473,150 B, OWED-LEFT-2.md 4,733,176 B, OWED-LEFT-3.md 27,863,697 B (MEASURED against the blobs of the commit). Handed in by my letter m914.
+- No row closed in any of the five. The mark of the first ten minutes stands on 71 open rows, none gained and none ended (MEASURED by the store's script).
+- MEASURED BY ME by the answer of each send: picks 2914 to 2930 to the floor readers, six lots each from pick 2919 on (the lead's kp134 (2)); each reader who came whole was served inside ten minutes of his line.
+
+### MY PICKS of this stretch
+
+- ONE ROW FOR EACH RED of the early pass (O3901 to O3915), each under another owner; the owner field set at rev 351 on the prober's finds: the apps builder (O3901, O3913), the second screens helper (O3903, O3912, O3909), the third screens helper (O3904, O3908), the riders builder (O3906, O3907), the marks painter with the scene builder in the words (O3911, ONE row), the rider and field builder (O3915).
+- I MARK NO ROW FOR THE FIRST TEN MINUTES ON AN UNKNOWN: rows O3903, O3912 and O3909 are UNKNOWN by two readers (floor reader 8, floor reader 7); said to the lead in m914, and one load of the built page at the tip is asked of the prober (my line to him, sent by 8:46 AM).
+- ROW O3931 (the lead's cm275): the owner the scaffold builder by my reading of rows O3026 and O733. ROW O3933, set aside 8:35 AM for rev 352 (the lead's fr10zm (3): one test with a made fault for the wall of a Caltrop Spill): the owner the boss roles builder by my reading of rows O416, O1322, O2653 and O3173.
+- ROW O3894: my pick, said to the lead in m914, is that it closes at rev 352 by his fr10zm by its tag, the test owed standing on O3933; a reader's word on whether the row is the lot's row is out (LOT DUS).
+- O1978: the form of kp175 (4) over mp251 (2), asked of the lead since m895; no answer in my hand.
+- THE SCRIPT THAT TURNS THE NUMBER OF THE REV now leaves runs of hex signs as they are (shf.py), after rev 349 wrote one sum wrong by it.
+
+### FAULTS of mine in this stretch
+
+- REV 349 WROTE THE SUM OF ANCESTRY-325.txt WRONG AT ONE PLACE (three signs shifted by my script); the true sum is 4a63aa936deafcca8ed6922349a0cfb5; said in section 6 of rev 350.
+- THE READERS' CELLS AND OPENINGS OF 7:56 TO 8:27 AM ARE LAID AS LINES AND NOT WORKED INTO THEIR ROWS at rev 351 (twenty-two named in its section 6); m908 had said floor reader 10's cell of O1978 would be laid at rev 351, and it is not.
+- PICK 2922 NAMED SIX LINES OF THE MOTH LOOP TEST AS FROM A SHEET THAT DOES NOT NAME THEM (found by floor reader 1); whence I took them is UNKNOWN to me now.
+- THE FIFTEEN REDS AS I SET THEM ASIDE say at five places more than the lead's mails bear (floor reader 1, LOTS DTP to DTR); rows O3897 to O3900 and O3916 likewise by their readers; none mended yet.
+- MY SECOND NOTE UNDER THE CELL OF ROW O3882 says floor reader 8's cell bears the capture builder's line of 7:02 AM; it does not (his line of 8:40 AM).
+- PICK 2916 named a lot as floor reader 1's own where it was floor reader 7's; pick 2921 reached floor reader 3 five minutes after his WHOLE, after the push of rev 349.
+
+### NOT DONE
+
+- Rev 352: row O3933; the cells final that the readers sent since 8:27 AM (O3901, O3903, O3904, O3905 by floor reader 7; O3865 by floor reader 8; and those still out); the apps builder's two cures on rows O3901 and O3913; the prober's red of the tenth on row O158; the twenty-two of section 6 of rev 351.
+- ONE row for the second screens helper's two test files; the sweep of the older cells for the form of kp175 (4) (72 cells are with floor reader 10); the look list as a section of the page; one cell on O3743 (pr327: the line is not in my hand); the letter owed to K1; `work/LAND1.md` at its nineteenth cut.
+
 ## Dec 14, 6:46 AM MT: REV 347 IS FROZEN (6:23 AM) AND ITS STORE IS MADE, THE PAGE NOT PUSHED YET; picks 2909 to 2913 dealt; rev 346 stands handed in
 
 Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in this stretch.
