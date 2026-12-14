@@ -80,6 +80,14 @@ sheet that says a fresh eye's faults is written beside it, never over it). What 
     window (src/world/effects/dev/still.mjs; each set's record says the row in `rideAs`). The pages say so where all three
     records do: it is that window's VIEW of a ride held to the computer's cap row, and what the window's own cap row would
     turn in the ride is UNKNOWN.
+  - THE WINDOW'S OWN ROW (Dec 14, 2026): where its word --caprow is `window` the stills tool starts its ride on the row the
+    window rule gives that window and writes so into the record's `rideAs`. Where all three records say it, the pages say THE
+    ROW OF THE RIDE ON THIS WINDOW in the place of the limit, with the words of AFTER's record, and the files' names say
+    `on its own cap row` (a sheet made is not written over, here or where its pages are copied to). NOT DONE (RECIPE.md):
+    such sets are read where this window's sets lie and their sheet is written where this window's sheet is, so the script
+    stops where that folder stands; the pages' first line and the sheet's own record do not say the own row. The two
+    functions that decide it, `rows_read` and `row_said`, open no still: `row_said_check.py` beside this file runs them on
+    stand-in records and stops where they answer otherwise.
 
 Run from the repository's root:
   python3 -B assets-src/fx-knife/line_end_sheet.py [--window <its word>] <the full sha of the tree> <the id of the knife the sheet follows> ["what a fresh eye would fault"]
@@ -103,6 +111,7 @@ NAME_MOST = 255  # bytes: the most a file's name may hold on this disk (the firs
 WINDOW = (1920, 1080)   # the computer's window, one of the four the brief names; held against every still the sheet opens
 SETS = ('before', 'after', 'none')
 RECORD = 'keys-wide-bare.json'
+OWN_ROW = 'by the window rule (dev.ts, capRowOf)'   # what the stills tool writes into a record's rideAs where its word --caprow is `window` (src/world/effects/dev/still.mjs)
 FOX = 'enemy_la1_fox_plunder_rider'
 FRAME = 'fx-knife/knife'
 SEEN = 9         # of 255: a pixel is the missile's paint where a colour of it stands this far from its twin's (assets-src/fx-knife/lane_sheet.py)
@@ -183,6 +192,27 @@ def png_bytes(im):
     return b.getvalue()
 
 
+def rows_read(word, recs):
+    """What the three sets' records say of the cap row their ride went on, as two answers: (every record says the computer's row, every record says the window's own row by the rule). Both are no on the computer's window."""
+    # the limit of the ride on another window: said on the pages where every record says the cap row is the computer's
+    limit = word != 'wide' and all('cap row computer' in (recs[name][0].get('rideAs') or '') for name in SETS)
+    # the window's own row: said on the pages where every record says the ride went on the row the window rule gives
+    own = word != 'wide' and all(OWN_ROW in (recs[name][0].get('rideAs') or '') for name in SETS)
+    return limit, own
+
+
+def row_said(where, limit, own, ride_as):
+    """What the pages say of the cap row of the ride: the window's own row where every record says it; else the limit, where every record says the computer's row; else nothing."""
+    # PICK (row O2569, Dec 14, 2026; the plan and the kit say nothing of the words of a working sheet): the own row is asked FIRST, so that where a record says both, a window whose own row by the rule is the computer's, the pages say the window's own row: the ride went on the row that window's player gets. Undo: ask the limit first.
+    if own:
+        return [f'THE ROW OF THE RIDE ON THIS WINDOW: these three sets were ridden on this window\'s OWN cap row, the row the window rule gives it (the record of each says so in its rideAs; the stills tool, src/world/effects/dev/still.mjs, starts on that row where its word --caprow is `window`). '
+                f'The record of AFTER reads: {ride_as}. So this is {where}\'s ride on its OWN row. A tick named on a sheet of another row is not held to be the same moment here: each row wants its own search.']
+    if limit:
+        return [f'THE LIMIT OF THE RIDE ON THIS WINDOW: these three sets were ridden on the computer\'s cap row (the record of each says so in its rideAs; the stills tool, src/world/effects/dev/still.mjs, starts on that row where its word --caprow is left out). '
+                f'So this is {where}\'s VIEW of a ride held to the computer\'s cap row. What this window\'s own cap row would turn in the ride is UNKNOWN.']
+    return []
+
+
 def main():
     global WORK, OUT, WINDOW, RECORD
     args = sys.argv[1:]
@@ -222,8 +252,10 @@ def main():
     share = shares.pop()
     assert 0 < share <= 1, (share, 'the sets of this sheet are drawn after a tick\'s start: no sheet')
     assert all(s.get('window') == word for name in SETS for s in recs[name][1]), (word, 'a still\'s record names another window: no sheet')
-    # the limit of the ride on another window: said on the pages where every record says the cap row is the computer's
-    limit = word != 'wide' and all('cap row computer' in (recs[name][0].get('rideAs') or '') for name in SETS)
+    # the cap row of the ride, as every record says it: the limit on another window, or that window's own row
+    limit, own = rows_read(word, recs)
+    # PICK (row O2569, Dec 14, 2026; the plan and the kit say nothing of the names of a working sheet's files; it rests on this script's own line at its foot, that a sheet made is not written over): the files' names say the own row, since the pages are copied out by their names and an own-row sheet of the same window and page size would else bear the names of the other. Undo: own_tail out of here and out of the stem.
+    own_tail = ' on its own cap row' if own else ''
     # THE PROOF OF THE SHARE 0, from the sums of the first three sets: the computer's window alone has them
     if word == 'wide':
         first_sums = {name: sums_of(name) for name in SETS}
@@ -442,8 +474,7 @@ def main():
         for t in listed)
     body = [f'Stills of the game\'s own page on one ride of the page\'s own rider (not a stored one, not the build), level 6 of Land 1 (the Plunder Fox), {where}\'s window ({WINDOW[0]}x{WINDOW[1]}), seed {seed}. '
             f'No take: the kept piece {FRAME}. Nothing is laid by the page. The tree: {tree} (STATED by the one who ran the script).',
-            *([f'THE LIMIT OF THE RIDE ON THIS WINDOW: these three sets were ridden on the computer\'s cap row (the record of each says so in its rideAs; the stills tool, src/world/effects/dev/still.mjs, starts on that row where its word --caprow is left out). '
-               f'So this is {where}\'s VIEW of a ride held to the computer\'s cap row. What this window\'s own cap row would turn in the ride is UNKNOWN.'] if limit else []),
+            *row_said(where, limit, own, recs['after'][0].get('rideAs') or ''),
             f'EVERY STILL HERE IS DRAWN AT THE SHARE {share:g} OF ITS TICK' + (' (the END of the tick)' if share == 1 else '') + ': the scene lays a missile between the place it was and the place it is by the share of the tick a picture is drawn at. '
             + (f'AT THE SHARE 0, a tick\'s START, BEFORE and AFTER are ONE PICTURE on all {len(first_stills)} ticks: PROVED by the sums of the three sets made first (Dec 14, 2026: the lists of AFTER and BEFORE equal, sum for sum; NONE another picture on the '
             f'{len(first_stills) - len(first_same)} knife ticks and the same on the control). There the knife lies a whole step short of its line\'s end. ' if word == 'wide' else
@@ -503,7 +534,7 @@ def main():
     cut_data = png_bytes(cut_im)
     assert len(cut_data) <= MOST, (len(cut_data), 'the cut is over the line: no sheet')
     # ALL OR NOTHING: every name and every byte is made here; nothing is written before the last of them stands
-    stem = f'Dusk Knight - The Runners knife held at its lines end before and after at the end of each tick {where} a working look'
+    stem = f'Dusk Knight - The Runners knife held at its lines end before and after at the end of each tick {where}{own_tail} a working look'
     names, files = [], []
     for i, (data, pw, ph) in enumerate(made):
         name = f'{stem} page {i + 1} of {len(made)} - {pw}x{ph}.jpg'
