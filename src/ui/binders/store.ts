@@ -162,11 +162,11 @@ export const SEEN_NEW = 'seen_new';
  * (LR511 (17)(ae): "The tag keeps its place until that tab is left or the screen is closed, so no row changes
  * its height in view"). The tile's tag, the file of the tag's room (`tabMoment`) and the NEW of the tab that
  * stands (`show`) are held by this one reading.
- * PICK (the keeper's row O3063; the lead's to rule, LR430 (3) and LR511 (17)(ae) read both ways): (1) the tile
- * keeps its tag after the tap until its tab is left or the Store is closed. To undo: `press` gives the tile's
- * step no `tagged`. (2) The NEW of the tab that stands keeps its place as long as a tile under it does, where
- * LR430 (3) reads "each clears when nothing under it is new"; Main's entry clears at the tap. To undo: `show`
- * asks `isNew` alone for a tab's NEW.
+ * That the tile keeps its tag after the tap until its tab is left or the Store is closed is the plan's own
+ * letter, the line of LR511 (17)(ae) above, and no pick (the lead's g2s206 (2); the keeper's row O3063, part 1).
+ * PICK (the keeper's row O3063; LR430 (3) and LR511 (17)(ae) read both ways, a working pick): the NEW of the tab
+ * that stands keeps its place as long as a tile under it does, where LR430 (3) reads "each clears when nothing
+ * under it is new"; Main's entry clears at the tap. To undo: `show` asks `isNew` alone for a tab's NEW.
  */
 const wearsTag = (view: StoreView, id: string): boolean => view.fresh.includes(id) || (view.tagged ?? []).includes(id);
 export const stockOf = (view: StoreView): Item[] => ITEMS.filter((i) => i.tab === view.tab && (i.lock.kind !== 'reveal' || view.revealed.includes(i.id)));

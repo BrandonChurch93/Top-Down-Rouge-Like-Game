@@ -4,6 +4,24 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## ROW O3063 PART (1), ON ROW O3821: ONE PICK MARK TOO MANY OUT OF THE STORE'S BINDER, A COMMENT ALONE (6:05:04 PM Dec 13, 2026 MT, clock read)
+
+Over head 13541d1603ee30dcf6ba3eec77439c39fefa4bd0. One path beside this file: src/ui/binders/store.ts, 5 lines in
+and 5 out, all in the comment over `wearsTag`; no line of code.
+
+- THE WORD (the lead's fr5zq (6), 5:50 PM): "the mark too many at store.ts l.155 to l.159 (my g2s206 (2): the
+  tags stay is the plan, LR511 (17)(ae), no pick) comes out at HIS next head of that binder; one line laid on
+  row O3821, no new row." And of the mark's other half: "stays a working pick (pr247 (1))". Those lines are
+  main's (48c727d8); on my head the same words stood at l.165 to l.169.
+- BEFORE: one PICK mark naming two things, each with its undo: (1) the tile keeps its tag after the tap until
+  its tab is left or the Store is closed; (2) the NEW of the tab that stands keeps its place as long as a tile
+  under it does. NOW: (1) is said to be the plan's own letter, the line of LR511 (17)(ae) quoted in the same
+  comment, and no pick; its undo is gone with the mark. The PICK mark stands on (2) alone, a working pick, its
+  undo unmoved.
+- NO FAILING TEST FIRST: no line of code moves and no test can go red on a comment; ONE commit. MEASURED, each
+  alone: type check exit 0; tests/ui/binders/store.test.ts 17 passed, exit 0.
+- NOT RIDDEN BY ME: the whole `npm test`, the build, the page check (K1's lists).
+
 ## ROW O3742, CODEX'S LOCK TIP KEPT CLEAR OF STABLE'S BADGE BY THE COMPOSER; ONE CLAUSE TURNED (pr238); PICK O3742-1 (5:51:14 PM Dec 13, 2026 MT, clock read)
 
 Over head 5f2641c97456d44e26ae09f50a582a1b93eda8d5. The stamp is the clock at the entry's writing; the work ran
