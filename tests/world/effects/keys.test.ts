@@ -678,9 +678,18 @@ describe('the frost line\'s breath, from its keys', () => {
       /** How far over the cone's upper side a place stands, in the key's own frame (ahead, down). */
       const over = (x: number, y: number): number => -(Math.cos(half) * y + Math.sin(half) * x);
       for (const side of [1, -1]) {
-        let drawnOver = 0;
+        let drawnOver = 0, drawnUnder = 0;
         // aims off the level, down the screen and up it, by the stage's own half angle and by half of it
-        for (const a of [half / 2, half, -half / 2, -half]) {
+        // THE EDGE (ROW O3839, the stop of the cure's first ride, Dec 13, 2026, 10:18 PM MT): the keys' muzzle stands on the diagonal, so at a stage's angle one of
+        // these four aims can put the drawn muzzle ON the cone's upper side to the last bit; there this test's sum and the painter's fall on different sides of
+        // nought and neither clause below can say what is wanted. Such an aim is asked as TWO, one a little to each side of it, so no aim is left out and the
+        // steep aims stand on both sides of the cone's upper side. 1e-9 is the closeness asked of the sizes below (9) and 0.01 the little, in radians: the test's own
+        const heightAt = (a: number): number => {
+          const r = side > 0 ? a : -a;
+          return over(side * (Math.cos(r) * side * mx + Math.sin(r) * my), -Math.sin(r) * side * mx + Math.cos(r) * my);
+        };
+        const aims = [half / 2, half, -half / 2, -half].flatMap((a) => (Math.abs(heightAt(a)) < 1e-9 ? [a - 0.01, a + 0.01] : [a]));
+        for (const a of aims) {
           const angle = side > 0 ? a : Math.PI - a, rot = side > 0 ? a : -a;
           const c = Math.cos(rot), sn = Math.sin(rot);
           // what the scene fills today: the keys' own muzzle TURNED about the knight to the breath's way
@@ -703,7 +712,7 @@ describe('the frost line\'s breath, from its keys', () => {
           expect(old[0]!.y).toBeCloseTo(turned.y2, 12);
           // with the word: the fall on the drawn muzzle where that stands over the cone's upper side, else none
           const fall = fallOf(laid);
-          if (!(over(ahead, down) > 0)) { expect(fall).toEqual([]); continue; }
+          if (!(over(ahead, down) > 0)) { expect(fall).toEqual([]); drawnUnder += 1; continue; }
           drawnOver += 1;
           expect(fall.length).toBe(1);
           const p = fall[0]!, f = book(p.frame)!;
@@ -718,6 +727,8 @@ describe('the frost line\'s breath, from its keys', () => {
         }
         // the case is not empty: at this stage and on this side the drawn muzzle stands over the cone's upper side at one of the aims at the least
         expect(drawnOver).toBeGreaterThan(0);
+        // nor one-sided: at this stage and on this side a steep aim puts the drawn muzzle under the cone's upper side at the least once, and there is no fall
+        expect(drawnUnder).toBeGreaterThan(0);
         // a `muzzle` inside the cone, on its middle line, while x2, y2 stands over the upper side: no fall, the cone alone
         const inside = { x: 2 + side * Math.abs(mx), y: 3 };
         const laid = run(painter, cone(s, t, { angle: side > 0 ? 0 : Math.PI, x2: 2 + side * mx, y2: 3 + my, muzzle: inside }));
