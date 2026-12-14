@@ -1,5 +1,45 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 14, 6:46 AM MT: REV 347 IS FROZEN (6:23 AM) AND ITS STORE IS MADE, THE PAGE NOT PUSHED YET; picks 2909 to 2913 dealt; rev 346 stands handed in
+
+Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in this stretch.
+
+- Free disk 1660 MB at the writing of this record (MEASURED).
+- The record before this one: cfe5fe25a4bb2e9352724a04eb3aeff5ce5b9bc5 on agent/parts, pushed 6:19 AM MT, Dec 14 and read back at the source.
+- OWED stands at rev 346, e7676d3993509896b510fa418c32808365564484 on agent/phase2-map, pushed 6:17 AM MT, Dec 14 and handed in by its full sha (my letter m877). MEASURED by `git ls-remote origin` at 6:44 AM MT, Dec 14, exit 0: that head still stands at the source, and main is 48c727d8190b75617725200e34f229c76987478a.
+- THE STORE OF REV 347, frozen 6:23 AM MT, Dec 14 (MEASURED by the store's own script; NOT PUSHED at this writing, the page is being made): 3,880 rows, 1,603 open, 2,277 closed; one new row (O3891); no close; two open rows turn their column, each from nothing to the lead (O3873, O3867); the wait cell anew on 10 rows; twenty-one proposed cells or lines not laid.
+- LEDGERED (MEASURED by the ledger's script): batch 1856 (14 lines), batch 1857 (1 line), batch 1858 (33 lines, the mails of 6:23 to 6:44 AM, of rev 348).
+- MEASURED BY ME by the answer of each send: pick 2909 (floor reader 1), 2910 (floor reader 8), 2911 (floor reader 10, six reads of main on his disk), 2912 (floor reader 5), 2913 (floor reader 7); the letters m878 (the capture builder) and m880 (floor reader 1). Each reader who asked was served inside ten minutes of his line.
+
+### MY PICKS of this stretch
+
+- THE FREEZE OF REV 347 FELL AT 6:23 AM, twenty-five minutes after the last, with seventeen lots of picks 2904 to 2909 out: the row O3891, the cell of the lead's pr337 (2)(d) on row O3869, the column of row O3867 and the readers' final cells were owed, and a rev of the list alone asks no whole run.
+- ROW O3891 (the lead's en101 (3), on the enemies builder's NONE of 6:00 AM): under nothing, the enemies builder's own; NOT BUILT; not marked for the first ten minutes. It closes by the lead's kp49 and kp71 and no sooner. Floor reader 7's two mends of my own words are taken (LOT DQJ).
+- ROW O3873 TURNS FROM NOTHING TO THE LEAD (his pr334 (4); floor reader 3's reading, LOT DPM). ROW O3867 TURNS FROM NOTHING TO THE LEAD (his kp164 (3); LOT DPN); floor reader 1 reads the same (LOT DQR, after the freeze: TAKE 5 of 5).
+- ROW O3889: floor reader 7's mends A and B are worked into the cell (LOT DQK).
+- ROW O1264 (closed): floor reader 8's one adding is taken (LOT DQI): one line more under the row at rev 348, the close not moved; a second reader holds it (LOT DRL).
+- THE WALL ACROSS A KNIFE'S LINE (the effects painter, asked 6:25 AM, answered by his own read 6:30 AM; the lead's fx208a (3): one row): to be numbered at rev 348, after floor reader 8's opening (LOT DQZ), floor reader 10's read of main (LOT DRF) and my read of the ledger. The painter's pick is a row closed by his read; by the lead's kp71 the close is the lead's to give.
+- THE WEAPONS HELPER'S FIND (6:28 AM): to be numbered at rev 348; floor reader 10's read of main is in (LOT DRB): the line stands on main, two of six places at another line.
+- THE MOTH LOOP TEST FILE (the lead's cm274 (4), 6:39 AM): ONE row with the core math builder's four words, the number mine: at rev 348, the opening with floor reader 5 (LOT DRH). l.295 of that file takes NO ROW (floor reader 9's line of 6:39 AM; cm274 (2)).
+- THE ENEMIES BUILDER'S l.156 (his line of 6:37 AM, a line that cannot fail under any turn of src; whether it is a row he leaves to me): A ROW, his own, a test alone, by the standing line the lead words in cm273 (1) for the like find in another sweep; one line of the lead undoes it. The opening is with floor reader 7 (LOT DRN).
+- WHERE kp162 (6) AND kp175 (4) MEET IN A CELL: both words are kept (my pick of 6:41 AM in pick 2912); the lead's sa172 of 6:43 AM says the same for the four cells O718, O767, O768 and O796.
+- FLOOR READER 4 RESTS; no lot is named for him. The lot he held (DPJ, row O3880) is dealt anew to floor reader 1 (LOT DQP, in).
+- FLOOR READER 3's turn was ended by the platform on LOT DPQ (row O3882), by his line of 6:42 AM; nothing of it is half written; the lot stays his by the lead's idle287 (3) unless it ends his turn once more.
+
+### FAULTS of mine in this stretch
+
+- MY HAND-IN OF REV 345 (m873) SAID THE COLUMN OF ROW O3867 WOULD TURN AT REV 346; rev 346 did not turn it. It turns at rev 347.
+- REV 346 WENT UP 19 MINUTES AFTER ITS FREEZE; rev 347 is later still after its own: four picks of six lots each were dealt between, the readers first (kp134).
+- MY LETTER m880 says it was written at 6:23 AM; the clock had read 6:22 AM. Said in the ledger; the letter stands as sent.
+- CARRIED AND STILL NOT DONE: the head of row O3879 (floor reader 7's head final is in, a second reader holds it); the four places of LOT DND on row O3884 (with floor reader 7, LOT DRO); a line beside the close of row O3082; the cell of row O3049 (with floor reader 7, LOT DRP).
+
+### NOT DONE
+
+- The page of rev 347, its cut, its commit, its push and its hand-in.
+- Rev 348, which holds everything that came after 6:23 AM: the rows to number (the wall across a knife's line; the weapons helper's find; the moth loop file; the enemies builder's l.156; the finds of the boss roles builder; the two sums of the scene; the second screens helper's two test files; what the lead's fx208a (5) asks); one cell on row O2569 (K1's line of 6:26 AM); the cells final of O333, O2257, O3748, O3877, O3886, O3867, O3880 and O3884; the turns of the sweep for kp175 (4), 150 cells by floor reader 5's three lots.
+- One cell on O3743 (pr327): the line it waits for is not in my hand.
+- The look list as a section of the page; the letters owed to the owners; `work/LAND1.md` at its nineteenth cut.
+
 ## Dec 14, 6:19 AM MT: REV 346 IS PUSHED AND HANDED IN (e7676d3993509896b510fa418c32808365564484); picks 2907 and 2908 dealt; row O3891 set aside; rev 347 not begun
 
 Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in this stretch.
