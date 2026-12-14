@@ -95,4 +95,23 @@ describe('the door of the game\'s own page served from the source (tests/world/f
     expect(clockLines(`const base = 1; // ${call}`), 'in a comment').toEqual([]);
     expect(clockLines(`const t = ${call};`), 'on a line of its own').toHaveLength(1);
   });
+
+  // THE CONTROL (row O4015 of work/OWED.md; a find of floor reader 2, measured by him on Dec 14, 2026): the cut of
+  // code.ts keeps the code after an address of two slashes; it still cuts the code after an address of three
+  // (file:) and after two slashes typed inside a string, so a clock read there is not read. NOT CURED YET.
+  // WHO NEEDS IT: code.ts's own words, "so the code after an address on a line is read"; THE RULE HELD HERE, "the
+  // door reads no clock and no random number". Made here, of no file, the call put together from pieces. The
+  // last ask keeps a cut that never cuts from passing: a clock named in a true comment, after such an address
+  // and such a string, is not found.
+  it('THE CONTROL (row O4015): a clock read after an address of three slashes, or after two slashes inside a string, is found', () => {
+    const call = ['Date', 'now()'].join('.');
+    const read: [string, string][] = [
+      ['after an address of three slashes', `const at = 'file:///tmp/x'; const t = ${call};`],
+      ['after two slashes inside a string', `const sep = '//'; const t = ${call};`],
+      ['after two slashes inside a string of the two other kinds', `const sep = "a//b" + \`c//d\`; const t = ${call};`],
+      ['after two slashes inside a string that holds its own quote behind a backslash', `const sep = 'it\\'s//'; const t = ${call};`],
+    ];
+    expect(read.filter(([, line]) => clockLines(line).length !== 1).map(([what]) => what), 'the lines whose clock read the cut hides').toEqual([]);
+    expect(clockLines(`const at = 'file:///tmp/x'; const sep = '//'; // ${call}`), 'in a true comment after such an address and such a string').toEqual([]);
+  });
 });
