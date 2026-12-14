@@ -3,7 +3,7 @@
 // WHY THE WORD: the sheet of the Runner's knife held at its line's end was made on the computer's window alone. On the upright phone
 // one of the Fox's three lines ends inside the view; the script reads that window's three sets by the word, reads its size and name from
 // config/showcase.json, moves a cell that would run past the window to stand inside it and says by how much, says that no sets of the
-// share 0 were made there, and writes THE LIMIT OF THE RIDE on its pages: the stills tool rides every window on the computer's cap row.
+// share 0 were made there, and writes THE LIMIT OF THE RIDE on its pages where the sets were ridden on the computer's cap row (the stills tool starts on it where its word --caprow is left out).
 //
 // WHAT THIS FILE PROVES AND WHAT NOT: the script is python and makes pictures; no test of the quick list runs it. So the clauses read THE
 // SCRIPT'S OWN TEXT, as tests/world/effects/still-keys-share.test.ts reads the stills tool: where the word is read, what stays the
@@ -68,10 +68,13 @@ const SAID_2 = '{moved_words(t, HEAD_L)}';
 const NO_SHARE0 = 'NO SETS WERE MADE ON THIS WINDOW';
 /** What the pages say of the ride. */
 const LIMIT_SAID = 'THE LIMIT OF THE RIDE ON THIS WINDOW';
-/** The stills tool's own text the limit rests on: every call of the page's rider, the one word it hands it, and what it writes into a record. */
+/** The stills tool's own text the limit rests on: every call of the page's rider; the calls that hand it the computer's row; the ONE call that hands it the row of the word
+ *  --caprow; the reading of that word, the computer's row where it is left out; and what the tool writes into a record. */
 const TOOL_CALLS = 'effectsDev.startRun(';
 const TOOL_RIDES = "effectsDev.startRun('computer',";
-const TOOL_SAYS = 'cap row computer';
+const TOOL_ROW = 'effectsDev.startRun(r,';
+const TOOL_WORD = "const capRowWord = typeof a.caprow === 'string' ? a.caprow : 'computer';";
+const TOOL_SAYS = 'cap row ${row}';
 
 /** Where a landmark stands in a text; it stands once, or the clause fails. */
 function once(mark: string, where = text, name = 'the script'): number {
@@ -156,10 +159,13 @@ describe('the knife sheet\'s script: --window makes the sheet of another window,
   it('the limit of the ride is said where every record says it, and it rests on the stills tool\'s own text', () => {
     once(LIMIT);
     once(LIMIT_SAID);
-    // the stills tool hands the page's rider the one word wherever it starts a ride of its own, and writes it into the record of such a ride
+    // the stills tool hands the page's rider the computer's row wherever it starts a ride of its own, but for the ONE ride of a sheet's stills, which takes the row of the word
+    // --caprow, the computer's where the word is left out (tests/world/effects/still-cap-row.test.ts); and it writes the row into the record of that ride
     const calls = stills.split(TOOL_CALLS).length - 1;
     expect(calls, 'the stills tool starts no ride of the page\'s own rider').toBeGreaterThan(0);
-    expect(stills.split(TOOL_RIDES).length - 1, 'a ride of the stills tool is started on another cap row: the limit\'s words are read anew').toBe(calls);
+    once(TOOL_ROW, stills, 'the stills tool');
+    once(TOOL_WORD, stills, 'the stills tool');
+    expect(stills.split(TOOL_RIDES).length - 1, 'a ride of the stills tool is started on a row that is neither the computer\'s nor the word\'s: the limit\'s words are read anew').toBe(calls - 1);
     once(TOOL_SAYS, stills, 'the stills tool');
   });
 

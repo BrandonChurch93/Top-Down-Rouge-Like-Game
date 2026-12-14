@@ -76,8 +76,8 @@ sheet that says a fresh eye's faults is written beside it, never over it). What 
   - NO SETS OF THE SHARE 0 were made there: that proof is the computer's sheet's alone and is not read again;
   - a cell about the line's end that would run past the window is MOVED whole to stand inside it, by as many px as the row
     says (on the computer's window no cell ran past it; one that did was a stop);
-  - THE LIMIT OF THE RIDE: the stills tool rides every window on the computer's cap row (src/world/effects/dev/still.mjs:
-    the one word it hands the page's startRun; each set's record says it in `rideAs`). The pages say so where all three
+  - THE LIMIT OF THE RIDE: where its word --caprow is left out the stills tool starts its ride on the computer's cap row in every
+    window (src/world/effects/dev/still.mjs; each set's record says the row in `rideAs`). The pages say so where all three
     records do: it is that window's VIEW of a ride held to the computer's cap row, and what the window's own cap row would
     turn in the ride is UNKNOWN.
 
@@ -442,7 +442,7 @@ def main():
         for t in listed)
     body = [f'Stills of the game\'s own page on one ride of the page\'s own rider (not a stored one, not the build), level 6 of Land 1 (the Plunder Fox), {where}\'s window ({WINDOW[0]}x{WINDOW[1]}), seed {seed}. '
             f'No take: the kept piece {FRAME}. Nothing is laid by the page. The tree: {tree} (STATED by the one who ran the script).',
-            *([f'THE LIMIT OF THE RIDE ON THIS WINDOW: the stills tool rides every window on the computer\'s cap row (src/world/effects/dev/still.mjs; the record of each of the three sets says it in its rideAs). '
+            *([f'THE LIMIT OF THE RIDE ON THIS WINDOW: these three sets were ridden on the computer\'s cap row (the record of each says so in its rideAs; the stills tool, src/world/effects/dev/still.mjs, starts on that row where its word --caprow is left out). '
                f'So this is {where}\'s VIEW of a ride held to the computer\'s cap row. What this window\'s own cap row would turn in the ride is UNKNOWN.'] if limit else []),
             f'EVERY STILL HERE IS DRAWN AT THE SHARE {share:g} OF ITS TICK' + (' (the END of the tick)' if share == 1 else '') + ': the scene lays a missile between the place it was and the place it is by the share of the tick a picture is drawn at. '
             + (f'AT THE SHARE 0, a tick\'s START, BEFORE and AFTER are ONE PICTURE on all {len(first_stills)} ticks: PROVED by the sums of the three sets made first (Dec 14, 2026: the lists of AFTER and BEFORE equal, sum for sum; NONE another picture on the '

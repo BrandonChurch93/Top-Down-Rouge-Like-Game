@@ -75,6 +75,20 @@ const PAGE = '/src/world/effects/dev/index.html';
 /** The window whose field the rules play in, for every window asked: one run in the four windows. `--field own`: each window's own. */
 const field = typeof a.field !== 'string' || a.field === 'own' ? null : cfg.windows[a.field];
 if (typeof a.field === 'string' && a.field !== 'own' && (!field || typeof field !== 'object')) { console.error(`effects still: there is no window "${a.field}" in config/showcase.json`); process.exit(1); }
+/**
+ * --caprow computer | ipad | phone | window: the cap row the page's own rider is started on (dev.ts, startRun, which refuses a word that is
+ * no row). Left out: computer, the row every still before this word was ridden on. `window`: the row the window rule gives the window whose
+ * field the rules play in (src/core/window.ts, capRow: LR515, point (i); dev.ts, capRowOf), read as the plan lays that window (planWindow),
+ * so that a still of a phone's window is a still of the ride a phone is given. A replay rides its file's own row and reads no word of this.
+ * The other calls of startRun in this file are not turned by this word: they stay on the computer's row, as built.
+ * PICK (PLAN.md lays no word of a dev tool's own words; decided inside this piece by the lead's rule 24): left out, the row is the computer's,
+ * so that no script written before the word makes other stills than it made. Undone: the word after the colon in the line below.
+ * PICK (src/core/window.ts l.30 gives a window its row and names no window for a still whose field is another window's; the lead's rule 24):
+ * with --field, `window` is the row of the field's window, the one whose rules play. Undone: `name` alone handed to planWindow, further down.
+ */
+const capRowWord = typeof a.caprow === 'string' ? a.caprow : 'computer';
+/** A judged window as the plan lays it (src/scenes/test/plan-values.json, windows), in the window rule's own words (src/core/window.ts, WindowSpec): device pixels, the device scale, touch or none. */
+const planWindow = (name) => { const w = JSON.parse(readFileSync(at('src/scenes/test/plan-values.json'), 'utf8')).windows[name]; if (!w || typeof w !== 'object' || !(w.widthPx > 0) || !(w.heightPx > 0) || !(w.deviceScale > 0) || typeof w.touch !== 'boolean') throw new Error(`--caprow window: the plan lays no window "${name}" with its size, its device scale and its touch (src/scenes/test/plan-values.json, windows)`); return { width: w.widthPx, height: w.heightPx, deviceScale: w.deviceScale, touch: w.touch }; };
 /** The ground of the strips: the page's own flat colour (the median of FX7-1's grass, as the bodies' strips have it). */
 const GROUND = typeof a.ground === 'string' ? parseInt(a.ground, 16) : 0x626e24;
 /**
@@ -171,8 +185,10 @@ async function open(name) {
     const zoom = typeof a.zoom === 'string' ? Number(a.zoom) : null;
     // --starter rime_glaive: the ride begins with that weapon in the place of the first ride's (dev.ts, startRun)
     const starter = typeof a.starter === 'string' ? a.starter : null;
-    await page.evaluate(([s, f, l, z, st]) => window.effectsDev.startRun('computer', s, f ?? undefined, l ? { land: l[0], level: l[1] } : undefined, z ?? undefined, st ?? undefined), [seed, field ? field.width / field.height : null, lvl, zoom, starter]);
-    if (lvl) rideAs[name] = `NOT a stored ride: the page's own rider on level ${a.level}, seed ${seed}, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)${zoom ? `, the field's zoom at the start ${zoom}` : ''}${starter ? `, begun with the weapon ${starter} in the place of the first ride's starter` : ''}${meetAt >= 0 ? `, from tick ${meetAt} steered at the bodies nearest him (dev.ts, meet)` : ''}`;
+    // --caprow: the row of this ride is the word's; for `window`, the row the page says for the window whose field the rules play in (--field, or this window)
+    const row = capRowWord === 'window' ? await page.evaluate(([w]) => window.effectsDev.capRowOf(w), [planWindow(typeof a.field === 'string' && a.field !== 'own' ? a.field : name)]) : capRowWord;
+    await page.evaluate(([r, s, f, l, z, st]) => window.effectsDev.startRun(r, s, f ?? undefined, l ? { land: l[0], level: l[1] } : undefined, z ?? undefined, st ?? undefined), [row, seed, field ? field.width / field.height : null, lvl, zoom, starter]);
+    if (lvl) rideAs[name] = `NOT a stored ride: the page's own rider on level ${a.level}, seed ${seed}, cap row ${row}${capRowWord === 'window' ? ' by the window rule (dev.ts, capRowOf)' : ''}, kept alive by the contract's test switch keptAlive (dev.ts, startRun)${zoom ? `, the field's zoom at the start ${zoom}` : ''}${starter ? `, begun with the weapon ${starter} in the place of the first ride's starter` : ''}${meetAt >= 0 ? `, from tick ${meetAt} steered at the bodies nearest him (dev.ts, meet)` : ''}`;
   }
   const loaded = await page.evaluate(([b]) => window.effectsDev.load(b), [`/${OUT}/assets/`]);
   if (!loaded.effects) { failed = true; console.error(`effects still: ${name}: the effects' painters do not stand (${JSON.stringify(loaded)})`); }

@@ -23,6 +23,9 @@ import type { SettingName } from '../../../data/index';
 import { proseNumber, settingNumber, settingNumbers } from '../../../data/index';
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
 import type { CapRowName, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
+import { capRow } from '../../../core/window';
+import type { CapRow } from '../../../core/window';
+import { capRule } from '../../../scenes/test/plan';
 import { createLevelScene } from '../../../scenes/level/index';
 import { CHANNEL_WHOLE, GROUND_SHAPE_LOOKS, ITEM_KINDS, SHAPE_KEPT_S, deathBurstTicks, groundShownAt, isNeutralHazard, shapeCases } from '../../../scenes/level/kinds';
 import { isGround, isShot, laneOf, lineEndOf, printedOf } from '../../../scenes/level/footprint';
@@ -1721,6 +1724,15 @@ const effectsDev = {
     for (const look of STATUS_LOOKS) unregister(STATUS_KIND as WorldKind, look, ANY);
   },
   set(blood: boolean, brightnessPct: number, quality?: string): { blood: boolean; brightness: number; dust?: number } { setEffects(blood, brightnessPct, quality); return effects(); },
+  /**
+   * THE CAP ROW OF A WINDOW (the stills tool's word `--caprow window`): the row the window rule gives it (src/core/window.ts, capRow: LR515,
+   * point (i)), with the rule's number as the game reads it (src/app/core.ts, capRow: src/scenes/test/plan.ts, capRule). `win`: the window in
+   * device pixels, its device scale and whether it is a touch window, as the plan lays it (src/scenes/test/plan-values.json, windows). The
+   * rule reads no name and no inset: the tool hands in none and the call fills the two with none. It reads no run and keeps nothing.
+   */
+  capRowOf(win: { width: number; height: number; deviceScale: number; touch: boolean }): CapRow {
+    return capRow({ name: null, insets: { top: 0, right: 0, bottom: 0, left: 0 }, ...win }, capRule);
+  },
   /**
    * `fieldAspect`: the width over the height of the window whose field the rules play in (where enemies enter
    * and leave); absent: this window's own. One run shown in several windows is played in one field, as the
