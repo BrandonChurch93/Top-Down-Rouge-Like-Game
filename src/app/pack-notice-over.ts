@@ -152,3 +152,29 @@ export function underPackNotice(laid: LayoutFile, notice: Said | null, form: (id
   const plate = placed(laid, notice, held);
   return plate === null ? laid : { ...laid, elements: [...laid.elements, plate] };
 }
+
+/** What the page lays for the packs' notice, and what it owes for it (`pageUnderNotice`). */
+export interface NoticeLaid { laid: LayoutFile; owed: boolean; lost: boolean }
+/**
+ * THE PAGE'S DECIDING (src/app/game.ts calls it and decides nothing of the notice itself; the lead's sa172 of
+ * Dec 14, 2026, pick 3, a working pick of his: "The plate of files that did not come holds the Loadout or the
+ * map, with TRY AGAIN and the road back; the notice stays owed and stands when the form has come. No new state
+ * enters the core by this row"; tests/app/pack-notice-page.test.ts):
+ *  - under a plate of the page (`plated`: a land refused, or files that did not come) no notice is asked of
+ *    the core and no form of the door: what is laid is answered as it is;
+ *  - where the core names none, no form is asked;
+ *  - where Main's form has not come the screen is `owed`: the page lays nothing and asks again, as for a
+ *    sibling's file;
+ *  - where that form DID NOT COME (`failed`, asked after the form so that an asking begun now is on its way
+ *    and no failure) the screen is `lost` too: the page raises the plate of files that did not come, as for a
+ *    sibling that did not come (row O1494 (C)), under which the core names none and puts none away.
+ * Undo of the pick: `lost` answered false and the screen laid without the notice there, with the yes of the
+ * core's owner first (the core counts a notice it named as stood, src/app/core.ts `act`).
+ */
+export function pageUnderNotice(laid: LayoutFile, plated: boolean, named: () => Said | null, form: (id: string, moment: string) => LayoutFile | null, failed: (id: string, moment: string) => boolean): NoticeLaid {
+  const notice = plated ? null : named();
+  if (notice === null) return { laid, owed: false, lost: false };
+  const under = underPackNotice(laid, notice, form);
+  if (under !== null) return { laid: under, owed: false, lost: false };
+  return { laid, owed: true, lost: failed(NOTICE_FORM.id, NOTICE_FORM.moment) };
+}

@@ -68,6 +68,7 @@ import { underCatch } from './ride-fault';
 import type { ReviewDoor } from './review-door';
 import { overRide, withPaintings } from './title-art';
 import { underBanner } from './leave-banner';
+import { pageUnderNotice } from './pack-notice-over';
 import { LOST, stoodUnder, underLost } from './lost-over';
 import { DISPLAY_DOORS, DisplayDoors, valuesOf } from './display-doors';
 import type { DoorTold, TakesDoors } from './display-doors';
@@ -1235,12 +1236,25 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // THE SAVE'S BANNER ON A SCREEN WHOSE FILE HOLDS NONE (rule BN, game-plan/SCREENS-menus.md l.511; the tools
     // builder's faults 1b and 2b; src/ui/save-banner.ts, where the three ways it is laid are written): the banner
     // the core names for the screen showing (`Core.banner`: none over live play), from the notices' own composed
-    // form of this window's family and Text size, last of all that is laid. Until that form has come the screen
-    // is not laid, as with a sibling's file.
+    // form of this window's family and Text size, after all of the screen's own that is laid (the packs' notice
+    // alone lies after it, below). Until that form has come the screen is not laid, as with a sibling's file.
     const troubled = plated ? null : core.banner();
     const changedState = troubled !== null && core.saveChanged();
     const bannerForm = (id: string, from: string): LayoutFile | null => { const held = borrow(id, from, pct); if (held === null) owed = true; return held; };
     if (troubled !== null) laid = underSaveBanner(laid, troubled, bannerForm, changedState) ?? laid;
+    // THE PACKS' NOTICE OVER THE LOADOUT AND THE WORLD MAP (row O3869; game-plan/PACKS.md l.170: "The notices of
+    // states 8 and 10 stand on the first menu screen after the run"; src/app/pack-notice-over.ts, where its picks
+    // are written): the notice the core names for the screen showing (`Core.noticeOver`: none over a run), on
+    // Main's own notice plate of this window's family and Text size, laid after the save's banner so that it
+    // keeps off the banner too. THE DECIDING IS THE LAYER'S (`pageUnderNotice`, held by
+    // tests/app/pack-notice-page.test.ts, which reads this line too): none is asked under a plate; until
+    // Main's form has come the screen is not laid, as with a sibling's file; where it did not come the plate of
+    // files that did not come is raised, as for a sibling that did not come (row O1494 (C), above; the lead's
+    // sa172 of Dec 14, 2026, pick 3, a working pick of his).
+    const packs = pageUnderNotice(laid, plated, () => core.noticeOver(), (id, from) => borrow(id, from, pct), (id, from) => forms.owed(id, from, lay.family, pct));
+    laid = packs.laid;
+    if (packs.owed) owed = true;
+    if (packs.lost) lost = true;
     if (owed) { stale = true; if (lost && !plated && composed !== null) core.formAnswer(false); return; }
     // A binder that measures its own words asked for the widths' table before it had come (src/ui/own-words.ts,
     // G3's seam): the screen is not laid until it has, as with a sibling's file, and is laid again then.
