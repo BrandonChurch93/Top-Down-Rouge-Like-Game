@@ -1060,6 +1060,20 @@ export interface WorldItem {
    */
   readonly lineEnd?: { readonly x: number; readonly y: number } | undefined;
   /**
+   * WHERE THE MUZZLE IS PAINTED (row O3849; the effects painter's ask for row O3839, Dec 13, 2026, 7:18 PM
+   * MT; the lead's scene254 of 7:24 PM MT, a working pick). On the item of a breath that begins at the
+   * muzzle of the knight's picture (today the frost breath): the place where the muzzle of his picture of
+   * this very list is drawn, in L, in the axes of `x` and `y`. The scene types no number of its own for it:
+   * it is the answer of the rider's painter (src/world/rider/index.ts, muzzleAt) for the knight's item at
+   * the moment of the list. It is the painted point and no part of the hit: the breath's place, its sector,
+   * `x2` and `y2` stay as they are, and where the breath begins stays as before the word. Absent where no
+   * painter of a rider answers for the knight, where that painter answers no muzzle, after the run's end,
+   * and on every other item. By it a painter may stand the breath's puff on the head while he rides. A
+   * painter that does not read it lays the breath as before the word. Written by the scene from the rev
+   * that fills it. A reader reads it and never writes it. To undo: the field line and this comment.
+   */
+  readonly muzzle?: { readonly x: number; readonly y: number } | undefined;
+  /**
    * The path of a bolt of several pieces (the round after T53; the lead's ruling of Dec 6, 2026, 1:00 PM
    * MT, point 5, the file lent by name at 1:04 PM MT for this one word; the scene builder's sentence of
    * 1:00 PM MT and his (A) of 1:05 PM MT): the middle line of the one drawn thing as places on the ground

@@ -78,7 +78,7 @@ import { statusRowLook, statusRowStacks } from './status-row';
 import { lookFor } from '../../world/index';
 import { dustKept } from '../../sim/boss/skylord-la7';
 import { coming as marksComing, comingTopL } from '../../world/marks/paint';
-import { aimAt } from '../../world/rider/index';
+import { aimAt, muzzleAt } from '../../world/rider/index';
 import { strideTicks } from '../../world/effects/hoof';
 import { MOUNT_BAR_ID, MOUNT_BAR_LOOK, mountBar, mountBarAtStart, mountBarWay } from './mount-bar';
 import { bodyTopL } from '../../world/bodies/top';
@@ -4003,6 +4003,7 @@ export class SceneModel {
     it.speed = undefined; it.moveAngle = undefined; it.firstAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
     it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.heldTicks = undefined; it.path = undefined; it.roots = undefined; it.by = undefined; it.lineEnd = undefined;
+    it.muzzle = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined; it.joined = undefined; it.nth = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
@@ -5597,6 +5598,14 @@ export class SceneModel {
         way.y = Math.sin(it.angle);
         const m = aimAt(r, now + a, way, 'muzzle');
         if (m !== null) { it.x2 = it.x + (m.x - r.x); it.y2 = it.y + (m.y - r.y); }
+        // The muzzle as painted (src/contracts/world.ts, WorldItem.muzzle; row O3849, the lead's scene254 of
+        // Dec 13, 2026, 7:24 PM MT): the painter's own answer for the knight's item of this very list, no
+        // number of the scene's. `x2` and `y2` above are not touched by it.
+        // PICK (the scene's builder, row O3849): it is told as the place itself, where the muzzle is drawn,
+        // and is not laid off from the breath's own point as `x2` is, so that the puff stands on the head
+        // while he rides. To undo: `it.x + (d.x - r.x)` and `it.y + (d.y - r.y)` in the line below.
+        const d = muzzleAt(r, now + a);
+        it.muzzle = d === null ? undefined : { x: d.x, y: d.y };
       }
     }
 
