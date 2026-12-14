@@ -4,6 +4,62 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## ROW O3857: THE SEAM OF MY TEST OF THE FIXED PLATE AND THE TWO CONTROLS OF ITS CLAUSES (1) AND (3) (9:36:35 PM Dec 13, 2026 MT, clock read)
+
+By the lead's g2s260a (2) and (3) of 9:22 PM and pr317 (3) and (4); the row's number is the keeper's. ONE commit over
+650a66cefec256db1ceef648086670ad636c9311 on the local name `agent/screens-2-o3857`: ONE test file and this entry.
+
+**THE SEAM.** `tests/ui/binders/resume-fixed-plate-off-lines.test.ts`, 119 lines before
+(3f5c5d9d0d7a812e12458fbac95fee9c), 144 after (119a39248dca64c3d6122134390d0719): 3 lines out, 28 in. A word of the
+environment, `G2_RESUME_FIXED_PLATE_FILES`, may name a folder outside the working files; then the files of that folder
+that bear the moment's and the family's name are read in place of the three laid files, the Text size cut from the
+name, and ONE line is printed that names the place. With no word given the files come through `carried()` of
+`g2-kit.ts` as before. No clause, no expect and no helper is turned (pr238 is not called on); `g2-kit.ts` is not
+touched; no carried file is turned (pr305); no number of the game and no word of the game is typed.
+
+**THE COPIES, outside the working files, none committed (pr317 (3)).** Under `/tmp/g2bq/o3857`, made ONCE by a script
+that guards the three carried sums and turns no file of the tree; the working files' sums read the same after
+(f18578d9c2bbcce4598b2a8ce5783171, 68249bf283b94eb2365ec22d6db3eb55, 46b65d2f22e610224d92a8bd133dfcb6):
+
+- `c0`: the three files letter for letter (the seam's own check);
+- `c1`: the made fault for clause (1): the `_t150` file is lacking, the two others letter for letter;
+- `c3`: the made fault for clause (3): in the file without a Text size mark (03e14557d23f2bd34bb747b9efcb6fef) the
+  pointer of the plate stands one pt to the right, its box from [31, 0, 16, 8] to [32, 0, 16, 8]; the two others
+  letter for letter.
+
+**THE FIVE RIDES, MEASURED, each alone by vitest on the ONE test file, each on K1's line, `ids.sh` before each (exit 0,
+lacking 0), room 3,345 MB.** The tree of every ride: head 650a66cefec256db1ceef648086670ad636c9311, the working
+files as that head has them; the test file as the column says.
+
+| ride | clock | the test file | the word names | exit | Tests | the line of the place | the red |
+|---|---|---|---|---|---|---|---|
+| (p) | 9:28:55 to 9:29:05 PM | BEFORE the seam, 3f5c5d9d | `c1` | 0 | 3 passed (3) | none | none: the word is not heard |
+| (a) | 9:32:33 to 9:32:41 PM | AFTER the seam, 119a3924, not committed | no word | 0 | 3 passed (3) | none | none |
+| (b) | 9:34:20 to 9:34:30 PM | the same | `c0` | 0 | 3 passed (3) | one, naming `c0` | none |
+| (c) | 9:34:53 to 9:35:01 PM | the same | `c1` | 1 | 1 failed, 2 passed (3) | one, naming `c1` | clause (1) alone, at l.106 col 45 |
+| (d) | 9:35:34 to 9:35:42 PM | the same | `c3` | 1 | 1 failed, 2 passed (3) | one, naming `c3` | clause (3) alone, at l.142 col 20 |
+
+In (c) the ONE AssertionError says two Text sizes were found where three are asked; in (d) that one stray was found
+where none is asked. The logs' sums, in the order of the table: e4ec1b7da439b85694d2d160322bc912,
+9cdab05f1d73ddc9231d3482ee1a7e16, 87bab7f3da0f0e9c50419976acf1c790, 7cffc98d4ea016912b7a6b1064887a9f,
+64558d314dc5de3c20365fe8fca3c97c. The type check alone after the edit, 9:30:29 to 9:30:52 PM: exit 0, 0 lines.
+
+**WHAT THE CONTROLS SHOWED.** Clause (1) is SHOWN RED by a moment not carried at one Text size, and clause (3) by a
+pointer one pt off the middle of its tile, each alone, the two other clauses green beside it. So the two clauses
+named NOT SHOWN RED in the entry of ROW O3845 below are shown red here; clause (2) was shown red there, by the
+failing test 3dbf4f42cdce5fdc700d638695ddd9ddfd9f31e2.
+
+**THIS HEAD HOLDS NO COMMITTED FAILING TEST.** The lead's g2s260a (3) asks [a failing test first where the step can
+bite]. The step cannot bite on the tree itself: with no word given it changes nothing, so no committed test can turn
+red for it. Ride (p) is the state before, shown by a ride and not by a commit. This is my reading; floor reader 5
+weighed it at 9:28:04 PM and carries it to the lead, whose word stands.
+
+**NOT RUN on this head:** the whole `npm test`, the build, the page check, the stills, `tests/ui/carry.test.ts`, the
+makers' checks, and every test file but the one. What the entry of ROW O3845 measured was measured on its own heads.
+The MANIFEST is not moved by this commit; against main it stands moved as 650a66ce has it, by the third screens
+helper's side alone. PICKS: none new. The three folders of copies stood in my scratch at the writing; their removal
+is by K1's line, each file by its whole path.
+
 ## ROW O3845: THE LAYING TOGETHER WITH THE THIRD SCREENS HELPER'S HEAD, THE MAKERS' CHECKS AND THE MEASURE WHERE THE TWO MEET (9:00:46 PM Dec 13, 2026 MT, clock read)
 
 By the lead's g2s255a and g2s257a. The order of this head over a987309b1228a821f87cb506ac2ef36a09340f60: the failing

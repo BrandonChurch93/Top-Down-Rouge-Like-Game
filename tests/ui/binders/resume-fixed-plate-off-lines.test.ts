@@ -9,8 +9,16 @@
 //
 // The names of the elements are the planning's (research/round7/compose/screens/resume_panel.py: `saved run line
 // <n>`, `tile name, <id>`, `tile weapons tile <n>, <id>`); no word of the game and no number of the game is typed.
+//
+// WHERE THE FILES ARE READ (row O3857; the lead's pr317 (4) and g2s260a (2) of Dec 13, 2026): in the working files,
+// src/ui/layouts/resume_panel/, as every G2 test reads them, UNLESS the word of the environment named below names
+// a folder: then the files of that folder are read in their place, by the same names. So a control can lay a made
+// fault in a COPY outside the working files; no carried file is turned by hand (pr305). With no word given
+// nothing differs from before.
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { LayoutElement } from '../../../src/ui/layouts';
+import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { lineMeasure, widths } from '../../../src/ui/own-words';
 import { sizeAt } from '../../../src/ui/text-size';
 import { G2_READS_FILES_MS, TEXT_SIZES, carried, said } from './g2-kit';
@@ -44,8 +52,25 @@ const middle = (s: Span): number => (s.left + s.right) / HALF;
 const sharesHeight = (a: Span, b: Span): boolean => a.top < b.foot - HAIR && a.foot > b.top + HAIR;
 const sharesWidth = (a: Span, b: Span): boolean => a.left < b.right - HAIR && a.right > b.left + HAIR;
 
-/** The three carried files of the moment on the sideways phone, one a Text size. */
-const FILES: Carried[] = carried(SCREEN).filter((c) => c.moment === MOMENT && c.family === FAMILY);
+/** The word of the environment that names a folder of copies outside the working files (row O3857). */
+const PLACE_WORD = 'G2_RESUME_FIXED_PLATE_FILES';
+const OUTSIDE: string | undefined = process.env[PLACE_WORD];
+/** The files of a folder outside, read as `carried` reads the working folder: each file whose name is the moment's and the family's, its Text size what its name says after them. */
+function carriedOutside(folder: string): Carried[] {
+  const head = `${MOMENT}_${FAMILY}`;
+  const tail = '.json';
+  return readdirSync(folder).filter((f) => f.startsWith(head) && f.endsWith(tail)).map((name) => ({
+    name,
+    moment: MOMENT,
+    family: FAMILY,
+    size: name.slice(head.length, name.length - tail.length),
+    file: JSON.parse(readFileSync(join(folder, name), 'utf8')) as LayoutFile,
+  }));
+}
+if (OUTSIDE !== undefined) console.info(`${PLACE_WORD}: the files are read from ${OUTSIDE}, not from the working files`);
+
+/** The three carried files of the moment on the sideways phone, one a Text size: the working files' unless a folder outside is named. */
+const FILES: Carried[] = OUTSIDE === undefined ? carried(SCREEN).filter((c) => c.moment === MOMENT && c.family === FAMILY) : carriedOutside(OUTSIDE);
 
 /** The plate of a file: its group, its body and its pointer as spans, and the tile it names. */
 function plateOf(c: Carried): { name: string; body: Span; pointer: Span; tiles: Span[] } {
