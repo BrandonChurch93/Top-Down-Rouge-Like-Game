@@ -95,5 +95,8 @@ describe('the two words on every git of the floors\' scripts (row O3855)', () =>
   it('each old one named is a script that stands, calls git and still lacks a word; none is named twice', () => {
     expect(OLD.filter((p) => !existsSync(join(ROOT, p)) || calls(p) === 0 || !lacks(p))).toEqual([]);
     expect(OLD.length).toBe(new Set(OLD).size);
+    // K1's rule (l.1 to l.3 of this file) is of EVERY git of a script; the list excused a debt, row O3855, and the debt
+    // is asked PAID: the list is EMPTY and no name is set into it anew. This expect stays in the test after the cure.
+    expect(OLD).toEqual([]);
   });
 });
