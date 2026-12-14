@@ -64,6 +64,7 @@ export function overPaving(parts: readonly FloorPart[], mine: readonly FloorPart
 export function overPavingFaults(got: OverPaving, first: number): string[] {
   const faults: string[] = [];
   if (!(got.mine > 0)) faults.push('the lay holds no decal of the kind at all');
+  if (!(got.paving > 0)) faults.push('the reading found no picture of paving to hold the kind against');
   if (got.over.length > 0) faults.push(`${got.over.length} of ${got.mine} lie over the paving; the first: ${got.over.slice(0, first).join('; ')}`);
   return faults;
 }

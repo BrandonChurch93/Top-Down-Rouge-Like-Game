@@ -138,6 +138,7 @@ interface Said { read: number; fights: number; not: string[] }
 const SAID_NAMED = 6;
 /** What part (3) asks of that tally, as the faults found: none is the pass. `first` is how many a failure names. */
 function saidFaults(said: Said, first: number): string[] {
+  if (said.read === 0) return ['the frame\'s gates were read on no tick of no fight: nothing was held against the gate read open'];
   return said.not.length === 0 ? [] : [`${said.not.length} of ${said.read} ticks the frame's open gates were not the gate read open; the first: ${said.not.slice(0, first).join('; ')}`];
 }
 const SIDES: readonly Side[] = ['top', 'bottom'];
@@ -554,6 +555,8 @@ describe('the blind gates of a Runner\'s ring, counted (fb20; ENEMIES-bosses.md 
       lines.push(`BLIND GATES ridden ${shape}: ${k.rides} fights, ${k.away} got away (${k.top} by the top gate, ${k.bottom} by the bottom); the gate blind in ${k.blind} (${pct(k.blind, k.away)}); the ground behind it: least ${k.clears.length === 0 ? 'none' : f2(leastOf(k.clears))} L, median ${k.clears.length === 0 ? 'none' : reachWord(median(k.clears))} L`);
     }
     lines.push(`BLIND GATES ridden, the copy (${RULE_BLIND === null ? 'before form A' : 'with form A'}) beside the rule on the tick a gate unbars: the same gate in ${copy.same} of ${copy.read}${copy.not.length === 0 ? '' : `; not in ${copy.not.join('; ')}`}`);
+    // printed on every ride, both counts (row O4001): how often the ask of this part was asked at all
+    lines.push(`BLIND GATES ridden, the frame's gates beside the gate read open: read on ${said.read} ticks, in ${said.fights} of ${[...byShape.values()].reduce((n, k) => n + k.rides, 0)} fights; not the gate read open on ${said.not.length}`);
     console.log(lines.join('\n'));
     expect(saidFaults(said, SAID_NAMED)).toEqual([]);
     expect([...byShape.values()].reduce((n, k) => n + k.rides, 0)).toBe(RUNNER_LEVELS.length * RIDES);
@@ -561,7 +564,8 @@ describe('the blind gates of a Runner\'s ring, counted (fb20; ENEMIES-bosses.md 
 
   // THE CONTROL (row O4001 of work/OWED.md; a find of the floors' builder's own sweep of his tests' teeth, Dec 14,
   // 2026, by reads): the one ask of part (3) stood behind two words (a gate read open, the frame saying its gates);
-  // were they true on no tick of no fight, the part passes with nothing asked. WHO NEEDS IT: the title of part (3),
+  // were they true on no tick of no fight, the part passed with nothing asked; CURED: saidFaults asks a tick read.
+  // WHO NEEDS IT: the title of part (3),
   // "a fight that ended got away left by a gate the frame said open", and (3) RIDDEN in the head of this file.
   // Made here, of no ride: a tally of no tick read.
   it('THE CONTROL (row O4001): of rides on which the frame\'s gates were read on no tick, part (3) is a fault and no pass', () => {

@@ -83,8 +83,9 @@ describe('the door of the game\'s own page served from the source (tests/world/f
   });
 
   // THE CONTROL (row O3991 of work/OWED.md; a find of the floors' builder's own sweep of his tests' teeth, Dec 14,
-  // 2026, by reads): the cut takes a line from its first two slashes on, an address's too, so what a line reads
-  // after an address is never read (the door's own l.75 holds such an address; no clock stands after it today).
+  // 2026, by reads): the cut took a line from its first two slashes on, an address's too, so what a line reads
+  // after an address was never read (the door's own l.75 holds such an address; no clock stands after it today).
+  // CURED in code.ts: two slashes that follow a colon are no comment.
   // WHO NEEDS IT: THE RULE HELD HERE, "the door reads no clock and no random number"; and the same case of
   // courtyard.test.ts and walls.test.ts, which read by this cut. Made here, of no file: a line that reads the
   // clock after an address, the call put together from pieces.

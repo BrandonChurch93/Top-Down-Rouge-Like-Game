@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { PIECE_FOLDERS } from './piece-folders';
 
 const ROOT = join(__dirname, '..', '..', '..');
 const LINE = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.";
@@ -15,7 +16,6 @@ const LINE = "Generated pictures are in the game by Partner's ruling of Dec 4, 2
 const WITHDRAWN = ['Whether generated pictures may ship in the game that is sold', ' is open until Brandon names the acc', "ount's plan."].join('');
 /** The withdrawn sentence's last words, by their count of letters: a script that kept only its end is found too. */
 const TAIL = 'names the account.s plan.'.length;
-const FOLDERS = ['assets-src/floor-la1', 'assets-src/walls-la1', 'assets-src/props-la1', 'assets-src/floor-la2', 'assets-src/walls-la2', 'assets-src/props-la2', 'assets-src/ui-ribbon-card', 'tests/world/floors', 'src/world/floors'];
 const THREE = ['assets-src/floor-la1/proof_lay.py', 'assets-src/floor-la1/proof_crowd.py', 'assets-src/walls-la1/proof.py'];
 const RECORD = 'assets-src/floor-la1/proof/status-line-fit.json';
 
@@ -32,7 +32,7 @@ function words(file: string): string {
   return readFileSync(file, 'utf8').split("\\'").join("'").replace(/['"]\s*\n\s*f?['"]/g, '');
 }
 const rel = (p: string) => p.slice(ROOT.length + 1).split('\\').join('/');
-const ALL = FOLDERS.flatMap((f) => scripts(join(ROOT, f)));
+const ALL = PIECE_FOLDERS.flatMap((f) => scripts(join(ROOT, f)));
 
 describe('the status line in the floors\' scripts (row O2083)', () => {
   it('no script of the floors\' folders writes the withdrawn sentence', () => {
@@ -61,10 +61,11 @@ describe('the status line in the floors\' scripts (row O2083)', () => {
   });
 
   // THE SWEEP REACHES THE WHOLE PIECE (row O3986 of work/OWED.md; a find of the floors' builder's own sweep of his
-  // tests' teeth, Dec 14, 2026, by reads): the list of this file names nine folders where its sister file
-  // git-words.test.ts names twelve, so the scripts of the light and of the look are read by neither case above.
+  // tests' teeth, Dec 14, 2026, by reads): the list of this file named nine folders where its sister file
+  // git-words.test.ts names twelve, so the scripts of the light and of the look were read by neither case above.
   // WHO NEEDS IT: the first clause of THE RULE HELD HERE, "no script of the floors' folders", and the sister's list,
   // which holds these three among the floors' folders. The three are named here once more, as the row's own memory.
+  // CURED: both files read the one list of piece-folders.ts, and neither types its own.
   it('the sweep reaches the scripts of the light and of the look too, as its sister file git-words.test.ts does (row O3986)', () => {
     for (const folder of ['tests/world/light', 'src/world/light', 'src/core/look']) {
       expect(ALL.map(rel).filter((p) => p.startsWith(`${folder}/`)).length, `${folder}: its scripts in the sweep`).toBeGreaterThan(0);

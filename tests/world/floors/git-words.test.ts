@@ -8,10 +8,10 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { PIECE_FOLDERS } from './piece-folders';
 
 const ROOT = join(__dirname, '..', '..', '..');
 const SELF = 'tests/world/floors/git-words.test.ts';
-const FOLDERS = ['assets-src/floor-la1', 'assets-src/walls-la1', 'assets-src/props-la1', 'assets-src/floor-la2', 'assets-src/walls-la2', 'assets-src/props-la2', 'assets-src/ui-ribbon-card', 'tests/world/floors', 'tests/world/light', 'src/world/floors', 'src/world/light', 'src/core/look'];
 /** A call of git: a list that begins with its name, a child process called by its name, or a command line that begins with it. */
 const CALL = /\[\s*['"]git['"]\s*[,\]]|(?:execFileSync|execFile|spawnSync|spawn)\(\s*['"]git['"]|['"`]git [a-z]/g;
 const WORDS = ['gc.auto=0', 'maintenance.auto=false'];
@@ -31,7 +31,7 @@ const rel = (p: string) => p.slice(ROOT.length + 1).split('\\').join('/');
 const text = (p: string) => readFileSync(join(ROOT, p), 'utf8');
 const calls = (p: string) => (text(p).match(CALL) ?? []).length;
 const lacks = (p: string) => WORDS.some((w) => text(p).split(w).length - 1 < calls(p));
-const ALL = FOLDERS.flatMap((f) => scripts(join(ROOT, f))).map(rel).filter((p) => p !== SELF);
+const ALL = PIECE_FOLDERS.flatMap((f) => scripts(join(ROOT, f))).map(rel).filter((p) => p !== SELF);
 
 describe('the two words on every git of the floors\' scripts (row O3855)', () => {
   it('a script that calls git names both words as often as it calls it; none is excused', () => {

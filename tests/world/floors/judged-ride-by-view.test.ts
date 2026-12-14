@@ -10,7 +10,10 @@
 // new record of the rides moves the name in one place.
 // THE TEST BITES: the files read are more than one, and the reader finds such a name where one is typed (a line
 // made here, of no file).
-// NOT HELD HERE, said so: the rides of the other stored folder, whose names carry no window and no judged seed
+// NOT HELD HERE, said so (row O3989 of work/OWED.md, the reader as it reads, by words alone): a name that is not
+// one whole string beginning with the folder and ending in .json: one put together from pieces (a join of the
+// folder and a file, a string with a part filled in at its start), or one with anything before the folder; the
+// rides of the other stored folder, whose names carry no window and no judged seed
 // and which a record of the judged rides does not take out; the records under proof/ (JSON, what was measured
 // on which ride, not code); what a view names (the tests that ride it hold what they need of it by their own
 // biting clauses).
@@ -18,15 +21,16 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { withoutLineComment } from './code';
 
 const HERE = import.meta.dirname;
 const FOLDERS = [HERE, join(HERE, '..', 'light')];
 /** The judged rides' folder, as a path of the build begins with it (config/showcase.json, every view's `replay`). */
 const FOLDER = ['judged', '/'].join('');
 
-/** The code of a file without its comments: the blocks, then what follows two slashes on a line that are not part of an address. */
+/** The code of a file without its comments: the blocks, then what follows two slashes on a line that are not part of an address (code.ts, the one cut of the floors' tests; row O3991). */
 function code(text: string): string {
-  return text.replace(/\/\*[\s\S]*?\*\//g, '').split('\n').map((line) => line.replace(/(^|[^:])\/\/.*$/, '$1')).join('\n');
+  return text.replace(/\/\*[\s\S]*?\*\//g, '').split('\n').map(withoutLineComment).join('\n');
 }
 
 /** The strings of a piece of code that name a file of the judged rides' folder. */

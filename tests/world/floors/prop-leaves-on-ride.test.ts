@@ -133,6 +133,7 @@ function stoodWhole(shows: readonly Pick<Show, 'id' | 'look' | 'at' | 'stoodAs'>
     // a. whole at the last step it stood
     if (s.stoodAs.length !== 1 || s.stoodAs[0] !== thing.frame) faults.push(`prop ${s.id} "${s.look}" broken at tick ${s.at}: at the step before it was laid as [${s.stoodAs.join(', ')}], not its standing picture`);
   }
+  if (looked === 0) faults.push(`clause a. looked at none of the ${shows.length} props that broke: none was read at the step before`);
   return { broke: shows.length, looked, faults };
 }
 
@@ -156,7 +157,10 @@ describe('a prop the rules break on a stored ride of land 1\'s first level leave
     expect(BREAKABLE.length).toBeGreaterThan(0);
     for (const thing of BREAKABLE) expect(shows.filter((s) => s.look === thing.look).length, `breaks of the prop "${thing.look}" on the ride`).toBeGreaterThan(0);
     // a. whole at the last step it stood: of every show, before the walk of its steps (its faults are the list's first)
-    const faults: string[] = stoodWhole(shows, BREAKABLE).faults;
+    const stood = stoodWhole(shows, BREAKABLE);
+    // printed on every ride, both counts (row O3999): how many broke, and of how many clause a. was asked
+    console.log(`PROP LEAVES: ${RIDE}: ${stood.broke} props broke; clause a. (whole at the step before) looked at ${stood.looked} of them`);
+    const faults: string[] = stood.faults;
     let followed = 0;
     for (const s of shows) {
       const who = `prop ${s.id} "${s.look}" broken at tick ${s.at}`;
@@ -209,7 +213,8 @@ describe('a prop the rules break on a stored ride of land 1\'s first level leave
 
   // THE CONTROL (row O3999 of work/OWED.md; a find of the floors' builder's own sweep of his tests' teeth, Dec 14,
   // 2026, by reads): clause a. is asked only of a prop the scene listed at the step before it broke; were none
-  // listed there, the clause passes with not one prop looked at. WHO NEEDS IT: clause a. of WHAT IS HELD in the
+  // listed there, the clause passed with not one prop looked at; CURED: stoodWhole asks that it looked at one.
+  // WHO NEEDS IT: clause a. of WHAT IS HELD in the
   // head of this file, "at the last step it stood, it was listed whole and laid as its standing picture", held
   // "for every prop the rules break on the ride". Made here, of no ride: a prop of each look that breaks, none
   // read at the step before.

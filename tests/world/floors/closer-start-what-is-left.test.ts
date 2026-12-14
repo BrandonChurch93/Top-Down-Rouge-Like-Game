@@ -52,6 +52,7 @@ const greatest = (kind: (typeof DECALS)[number]): number => kind.sizes?.[1] ?? 1
  * of work/OWED.md).
  */
 function askKind(kind: (typeof DECALS)[number], drawn: readonly number[], start: number): void {
+  expect(drawn.length, `${kind.name}: the lay holds decals of the kind`).toBeGreaterThan(0);
   const most = Math.max(...drawn);
   // never more than its greatest share over the start (a piece under a lot lies smaller, never larger)
   expect(most, kind.name).toBeLessThanOrEqual(greatest(kind) / start + EPS);
@@ -92,10 +93,11 @@ describe('O1842, what is left of it: at the closer start the tile is drawn no la
     // THE CONTROL (row O3990 of work/OWED.md; a find of the floors' builder's own sweep of his tests' teeth, Dec 14,
     // 2026, by reads; narrowed twice that day: by the first ride of this control, 12:35 PM MT, and by floor reader
     // 2's read of 12:39 PM MT): of a kind the lay held no decal of, the greatest of none is less than every figure,
-    // and the first ask of a kind passes on it. The case is a fault all the same where the kind's greatest share is
+    // and the first ask of a kind passed on it. The case was a fault all the same where the kind's greatest share is
     // over the start (the kind is then looked for among those drawn larger than cut) and for a kind laid as painted
-    // (no `sizes` in its row of look.ts: the second ask, in words that name no cause). It passes with nothing asked
-    // for a kind with `sizes` at a start its greatest share is not over.
+    // (no `sizes` in its row of look.ts: the second ask, in words that named no cause). It passed with nothing asked
+    // for a kind with `sizes` at a start its greatest share is not over. CURED: askKind asks first, of every kind,
+    // that the lay holds one.
     // WHO NEEDS IT: the title of the case above, "a kind is drawn larger than cut
     // exactly where ...", and LEFT in the head of this file, which names "the decals of the field (the worn earth,
     // the paving, the small stones, the flowers)" each as laid. Made here: for each kind by itself, the lay with

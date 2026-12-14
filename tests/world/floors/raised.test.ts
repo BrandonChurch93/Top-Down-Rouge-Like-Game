@@ -14,9 +14,10 @@
 // `foot` under every body (R116's habit); `state: 'passing'` and `hole` while the rider stands in it, then
 // `stateSince` and the hole kept; a gone one with `brokenAt`, `t` and `state` 'shattered' or 'spent'. The scene of
 // this tree lists none of it yet (its T48): the items here are the test's own, made by those words.
-// The pikes' part is not on this tree (agent/body-vane, the knights' painter's): its frames here are the test's
-// own, at the sizes his part.json and keys/index.json name (STATED from reading 57b5e080; where his part stands
-// on the tree, the last test reads it).
+// The pikes' frames here are the test's own, at the sizes the knights' painter's part.json and keys/index.json
+// name (STATED from reading 57b5e080). His part stands on the tree (assets-src/body-la1-castellan-vane-pikes/):
+// the case "takes its step from the knights' painter's part" reads it there, and is a fault where it does not
+// stand (row O3988 of work/OWED.md; until then it passed there unasked).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -83,7 +84,7 @@ const pictures = (laid: Laid[]): Laid[] => laid.filter((l) => l.kind === 'pictur
  */
 function askPart(dir: string): void {
   const pitch = PIKE_ROW.pitch;
-  if (!existsSync(join(dir, 'part.json'))) return;       // his part is not on this tree yet: the figures above are STATED
+  expect(existsSync(join(dir, 'part.json')), `the part's part.json stands at ${dir}`).toBe(true);
   const part = JSON.parse(readFileSync(join(dir, 'part.json'), 'utf8')) as { size: { px: number; L?: number }; frames: { name: string }[] };
   const keys = JSON.parse(readFileSync(join(dir, 'keys', 'index.json'), 'utf8')) as { clumpPitchPx: number };
   expect(keys.clumpPitchPx).toBe(pitch.px);
@@ -280,9 +281,9 @@ describe('the pike row of land 1: clumps side by side on the row\'s spine, one r
   });
 
   // THE CONTROL (row O3988 of work/OWED.md; a find of the floors' builder's own sweep of his tests' teeth, Dec 14,
-  // 2026, by reads): the case above leaves by its early way out where the part's part.json does not stand, and so it
-  // passes with not one of its figures asked. WHO NEEDS IT: the case's own title, "takes its step from the knights'
-  // painter's part"; look.ts, PIKE_ROW, "copied here and held to that part by a test (tests/world/floors/
+  // 2026, by reads): the case above left by its early way out where the part's part.json did not stand, and so it
+  // passed with not one of its figures asked; CURED: askPart asks first that it stands.
+  // WHO NEEDS IT: the case's own title, "takes its step from the knights' painter's part"; look.ts, PIKE_ROW, "copied here and held to that part by a test (tests/world/floors/
   // raised.test.ts)"; raised.ts, which names every frame it lays by PIKE_ROW.part. Made here: the name of a folder
   // that does not stand; no file is written.
   it('THE CONTROL (row O3988): asked of a folder that holds no part, the case is a fault and no pass', { timeout: READ_MS }, () => {
