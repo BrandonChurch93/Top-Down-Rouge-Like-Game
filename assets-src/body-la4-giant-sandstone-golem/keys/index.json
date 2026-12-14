@@ -347,13 +347,14 @@
     831
    ],
    "factor": 0.47465,
+   "own": 1.1,
    "box": [
-    339,
-    414,
-    346,
-    326
+    322,
+    381,
+    381,
+    359
    ],
-   "stance": 173.0
+   "stance": 190.5
   },
   "slam-recovery-1": {
    "sheet": "original/t1_slamrecovery.png",

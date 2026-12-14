@@ -770,7 +770,7 @@
     "slam-tell-1": [[1.733252, 0.898058]],
     "slam-tell-2": [[2.281068, 0.884587]],
     "slam-tell-3": [[2.501092, 0.875607]],
-    "slam-strike-1": [[1.477306, 0.790291]],
+    "slam-strike-1": [[1.625485, 0.871117]],
     "slam-recovery-1": [[1.728762, 1.001335]],
     "slam-recovery-2": [[1.841019, 1.064199]],
     "slam-recovery-3": [[1.944296, 0.965413]],
@@ -786,7 +786,7 @@
     "flinch-1": [[1.912864, 1.149515]],
     "flinch-2": [[1.674879, 0.996845]]
    },
-   "framesSha256": "ad31fe160e74bec0e9d217f3a955b6e1ed9cad39a7dbeba33bc17fd62220efd7"
+   "framesSha256": "ad85d3553cb81d60e98a14ad9da855c8ee941deeaeeb470e4db69f9ac69579ef"
   },
   "body-la5-giant-frost-draugr": {
    "look": "enemy_la5_giant_frost_draugr",
