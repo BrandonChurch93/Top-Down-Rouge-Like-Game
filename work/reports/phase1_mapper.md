@@ -1,5 +1,46 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 14, 4:16 AM MT: REV 343 PUSHED AND HANDED IN (bcac3a20); the row of the lead's lb286 (7) numbered O3877 and named to the capture builder, K1 and the lead; picks 2881 to 2886 dealt
+
+Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in this stretch (0).
+
+- Free disk 2705 MB at the writing of this record (MEASURED).
+- The record before this one: 8b47f205ec60be2c47126eaa2caa5076ec470d3c on agent/parts, pushed 3:43 AM MT, Dec 14 and read back at the source.
+- MEASURED: OWED rev 343 is bcac3a20c31abdbe6bc905a74e223b93f0859960 on agent/phase2-map, one commit over rev 342 (374b029ec5245270cddcaf4da922398dcc901b7f), pushed 4:09 AM MT, Dec 14 and read back at the source; main 48c727d8190b75617725200e34f229c76987478a by my read of the names at the source at 3:56 AM and again before and after the push (exit 0 each); the trailer check from that full sha to HEAD, 52 commits, none without the trailer. The store by script: 3,865 rows, 1,588 open, 2,277 closed; no close; two new rows (O3875, O3876); the wait cell anew on 15 rows; a second reading on 40 old open rows. The page 28,327,246 B; OWED-LEFT.md 26,341,275 B; OWED-LEFT-2.md 4,534,052 B; OWED-LEFT-3.md 23,992,022 B.
+- MEASURED by my read of the names at the source at 4:01 AM MT, Dec 14 (exit 0): agent/world-marks-join8 is c0595b9812669368deed3350f2fda4c80d0137ab (it was dc0868b9f0b8f8797a4ee70979c86974e908509d at 3:32 AM); the lead's mp251 names the same head.
+- MEASURED BY ME by the answer of each send: pick 2881 and pick 2882 (3:47 AM), pick 2883 (3:48 AM), pick 2884 (floor reader 7, 3:55 AM), pick 2885 (floor reader 8, 3:57 AM), the letter to the apps builder naming the roads row O3869 (4:00 AM), the hand-in of rev 343 (4:10 AM), the number O3877 to the capture builder, K1 and the lead (4:13 AM), pick 2886 (floor reader 4, 4:15 AM): each delivered.
+- CAME AFTER THE FREEZE OF REV 343, held to the letter, of rev 344 (batch 1846, not yet ledgered; 38 files beside the mails by my count of the list of them): the lead's sa170, kp172, kp173, lb283, lb284, mp251, tbl251, lb286, cm271 and bod299a; the sheets of floor readers 1, 3, 4, 5, 7, 8 and 10 of picks 2876 to 2885 and 2879; the apps builder's mails of 3:40 and 4:00 AM; the core math builder's sweep of tests/lands/la7/boss-loop.test.ts (4:10 AM).
+
+### MY PICKS of this stretch
+
+- Rev 343 lays, though they came after its freeze, each said so in section 1 of the page: the lead's sa170 and the apps builder's count on O3873; his kp172 (1) and floor reader 9's line on O3866; his kp172 (3) behind the cells of O1329 and O1550; his mp251 behind the cell of O1978; his tbl251 (5) in the cell of O3876; floor reader 10's read of the two heads behind the cells of O2257 and O333; floor reader 5's ONE BEND behind the cell of O1426. Reason: the page should not carry a sentence that a mail in my hand has already mended.
+- O3877 is a row of its own and not a line of O3359: that row is the same owner's row of the same kind at the eighth; this one is of other rides and another landing and asks both bodies' sheets, both records and the list of removed rides.
+- O1426: the cell of floor reader 4 (LOT DJI) is laid at rev 343 with a note that the lead's mail governs where the clause differs from it, until floor reader 5's mended clause (LOT DKA) is laid at rev 344.
+- O3866: the lead's kp172 (1) is read as speaking of the source of the seven times; the four takes that floor readers 4 and 8 set into the cell go in at rev 344.
+- D1a is not numbered: floor reader 1 finds the finder's test file not on main 48c727d8, and floor reader 8 reads the head ee6a20d23694dd915670be2dfbf8274a3bba4758 of row O3863 as the place where it may lie (his reading, no text to the letter); the finder is asked first.
+
+### MY FAULTS of this stretch
+
+- Rev 343 went up 29 minutes after its freeze.
+- The script that names the copies of my letters gave two picks a number already used; each copy was renamed by hand before it was sent, and the script of the next picks takes the number as an argument.
+- Batch 1846 is not ledgered: the mails from 3:40 AM on stand held to the letter with their sums, and no line of the ledger names them yet.
+
+### NOT DONE
+
+- Batch 1846. The rows of the lead's kp173 (3) (two), lb283 (4) (two), lb284 (7) (one) and cm271 (4) (one): none numbered yet. The cells of bod299a, lb283 (4), lb284 (7), lb286 (7) and mp251.
+- My reading of the column of O3049; the planning batch as a file (kp152 (5); written whole by floor reader 3, its second reading out); the look list's section; the rows of the boss roles builder's finds, of the hound's beat, of D1a, B62p and B84a.
+- The ONE letter to K1; the letters to the cards builder, the riders builder, the floors builder, the kit builder, the knight painter, the bodies builder, floor reader 2, floor reader 9, the sample mapper, the scene builder (the full sha of the head of O333 and its branch) and the boss roles builder (which head holds his test file).
+- lb279: one line under O1264 when the forward head stands. pr327: one cell on O3743 when K1's line is in.
+
+### My picks and what I sent, as the ledger holds them
+
+- REV 343 PUSHED 4:09 AM MT, Dec 14 (clock read in the call of the push): bcac3a20c31abdbe6bc905a74e223b93f0859960 on agent/phase2-map, one commit over rev 342 (374b029ec5245270cddcaf4da922398dcc901b7f), read back at the source (lsr343c.txt); work/OWED.md 28,327,246 B, work/OWED-LEFT.md 26,341,275 B, work/OWED-LEFT-2.md 4,534,052 B, work/OWED-LEFT-3.md 23,992,022 B (the four sizes MEASURED again on my tree in this call, 4:15 AM MT, Dec 14); the store store.rev343.pushed.json md5 3e393f60d0bef329963e3bd7ffc85d43: 3,865 rows, 1,588 open, 2,277 closed; no close; two new rows O3875 and O3876; no owner set anew; no open row under another column; the wait cell anew on 15 rows; a second reading on 40 old open rows; frozen 3:40 AM, main read at the source 3:56 AM and again before the push and after it as 48c727d8190b75617725200e34f229c76987478a (MEASURED, exit 0 each); the trailer check from that full sha to HEAD (trailer343.txt): 52 commits, none without the trailer (MEASURED again in this call); free disk 2,631 MB after the push. THE WHOLE npm test, tsc AND THE BUILD: NOT RUN (the lead's word: no whole run for a rev of the list alone). THE LOG OF THE MAKING: mk_t344.log, gen344.log, cut343.log, each exit 0. HANDED IN by its full sha at 4:10 AM (letter copy m835_lead_handin343.txt, delivered).
+
+- SET ASIDE 4:12 AM MT, Dec 14 (clock read in the call that set it aside): O3877, the row of the lead's lb286 (7) (both sheets and both records of the crossbowman's tell made anew on the landed main, the three flags lifted, the list of removed rides written anew in that same head; owner the knight painter; a round after the tenth), in reserved322.txt, after the store of rev 343, this ledger and the files of the rows set aside were read under tell-after, skips.list, crossbowman and the three short heads of lb286: no row holds this thing; row O3359 is its kin of the eighth. SENT 4:13 AM: the number in one line to the capture builder, K1 and the lead (letter copy m836_row_O3877_number.txt, each delivered).
+
+- SENT 4:15 AM MT, Dec 14: PICK 2886 to floor reader 4 (letter copy m837_fr4_pick2886.txt, nine files, delivered), LOTS DLH to DLM, of rev 344, the rows of the store of rev 343: DLH O1978 (c), the cell whole with mp251; DLI O3875, the one cell of lb284 (7), and the new row of lb284 (7), one row or two with the second row of kp173 (3); DLJ the two rows of lb283 (4), which row is the row of tests/capture/removed-rides.test.ts (O1743, O3315, O3482 and O3484 sent), its one cell, and the cell of lb286 (7); DLK O1426 with floor reader 5's mended clause of LOT DKA; DLL O3876 with tbl251 and floor reader 7's two clauses of LOT DKV, O3874 in one line; DLM O3869 with the apps builder's word of 4:00 AM, O3867 with LOT DJZ against LOT DKG.
+
+
 ## Dec 14, 3:43 AM MT: REV 343 FROZEN at 3:40 AM; picks 2879 and 2880 dealt (floor readers 1 and 5); the new row of the lead's kp171 numbered O3876 and named to the tools builder; batches 1842 to 1845 ledgered
 
 Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in the game; the picks below are the keeper's own, of the list alone, each with its reason.
