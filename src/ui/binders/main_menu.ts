@@ -261,7 +261,7 @@ const halfNear = (n: number): number => Math.round(n * HALF) / HALF;
 /** The name of the receipt's plate on the page (no word a player reads). */
 const RECEIPT = 'receipt';
 /** The moment of a lock tip open on a Main at rest: the file that holds Main's own notice in each window. */
-const NOTICE_FILE: MainMoment = `locked_row_tooltip${TIP_END[EARNED[0]]}`;
+export const NOTICE_FILE: MainMoment = `locked_row_tooltip${TIP_END[EARNED[0]]}`;
 const isLockLine = (el: LayoutElement): boolean => EARNED.some((d) => el.text_key === lockKey(d));
 const controlled = (el: LayoutElement, control: string): boolean => el.role !== undefined && controlId(el, 0) === control;
 /** The room a word keeps free at its two ends (`pad`), as the composer reads it (src/ui/compose.ts). */
@@ -273,8 +273,8 @@ const padsOf = (el: LayoutElement): number => (Array.isArray(el.pad) ? (el.pad[0
  * (`plate.notice`); in the other windows the words wear their plate themselves (`tooltip`, in a holder with
  * its pointer, which a receipt has no use for: it points at nothing).
  */
-interface Notice { plate: LayoutElement; word: LayoutElement; left: number; right: number }
-function noticeOf(elements: LayoutElement[]): Notice | null {
+export interface Notice { plate: LayoutElement; word: LayoutElement; left: number; right: number }
+export function noticeOf(elements: LayoutElement[]): Notice | null {
   for (const holder of each(elements)) {
     const word = (holder.children ?? []).find(isLockLine);
     if (word === undefined || word.box === undefined) continue;
@@ -321,7 +321,7 @@ function layReceipt(elements: LayoutElement[], receipt: Receipt, view: MainView,
 }
 
 /** A line's plate at the foot of a room (the receipt's in the card's room): a copy of the model, fitted to the line it shows, under the name given. */
-function linePlate(model: Notice, told: Said, room: number[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, name: string): LayoutElement | null {
+export function linePlate(model: Notice, told: Said, room: number[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, name: string): LayoutElement | null {
   const { plate: of, word: wordOf, left, right } = model;
   if (of.box === undefined || wordOf.box === undefined) return null;
   const word: LayoutElement = { ...structuredClone(wordOf), text_key: told.key, vars: { ...told.vars } };
@@ -363,9 +363,9 @@ function linePlate(model: Notice, told: Said, room: number[], file: Pick<LayoutF
 /** The title's lettering, by its word's key in the data's text. */
 const LOGO = 'menu.title.logo';
 /** The name of the packs' notice's plate on the page (no word a player reads). */
-const PACK_NOTICE = 'pack notice';
+export const PACK_NOTICE = 'pack notice';
 /** An element's box on the page, wherever it is held (a held element's box is told from its holder's corner); null where none is such. */
-function boxOnPage(elements: LayoutElement[], is: (el: LayoutElement) => boolean, left = 0, top = 0): number[] | null {
+export function boxOnPage(elements: LayoutElement[], is: (el: LayoutElement) => boolean, left = 0, top = 0): number[] | null {
   for (const el of elements) {
     if (el.box === undefined) continue;
     const [x, y] = [left + el.box[X]!, top + el.box[Y]!];
@@ -394,7 +394,7 @@ function sightOnPage(elements: LayoutElement[], is: (el: LayoutElement) => boole
  * A thing's whole reach on the page: its box and whatever of its own stands out of it (the NEW badge over the top
  * of its door). A list that scrolls shows nothing out of its box.
  */
-function reachOnPage(el: LayoutElement, left = 0, top = 0): number[] {
+export function reachOnPage(el: LayoutElement, left = 0, top = 0): number[] {
   const [x, y] = [left + el.box![X]!, top + el.box![Y]!];
   const ends = [x, y, x + el.box![W]!, y + el.box![H]!];
   if (el.clip === undefined) for (const kid of el.children ?? []) {
@@ -412,7 +412,7 @@ function columnTop(elements: LayoutElement[]): number[] | null {
   return boxes.length === 0 ? null : boxes.reduce((top, box) => (box[Y]! < top[Y]! ? box : top));
 }
 /** Every control's box in sight on the page (a held control's box is told from its holder's corner); a list that scrolls and holds a control is one box, its own. */
-function controlBoxes(elements: LayoutElement[], left = 0, top = 0): number[][] {
+export function controlBoxes(elements: LayoutElement[], left = 0, top = 0): number[][] {
   return elements.flatMap((el) => {
     if (el.box === undefined) return [];
     const [x, y] = [left + el.box[X]!, top + el.box[Y]!];

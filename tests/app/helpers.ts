@@ -5,6 +5,7 @@ import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { underBanner } from '../../src/app/leave-banner';
+import { underPackNotice } from '../../src/app/pack-notice-over';
 import { stoodUnder, underLost } from '../../src/app/lost-over';
 import { buildModules, stepHz, stubBoss, stubDirector, stubEnemies } from '../../src/sim/index';
 import type { Modules, State } from '../../src/sim/index';
@@ -102,7 +103,9 @@ function composedAs(core: Core, shown: ScreenNow, state: State | null, said: Run
   const doored = stood === null ? reviewed : underLost(reviewed, bound(shown.id, layoutFile(shown.id, shown.moment ?? shown.id, lay.family, scale), state, said, true, lostSibling, core.view()));
   // The save's banner on a screen whose file holds none, as the page lays it (src/app/game.ts; src/ui/save-banner.ts).
   const laid = underSaveBanner(doored, core.banner(), (id, moment) => layoutFile(id, moment, lay.family, scale), core.saveChanged())!;
-  return compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut, ...(scroll === undefined ? {} : { scroll }) });
+  // The packs' notice over the Loadout and the World Map, last of all, as the page lays it (src/app/game.ts; src/app/pack-notice-over.ts; row O3869).
+  const noticed = underPackNotice(laid, core.noticeOver(), (id, moment) => layoutFile(id, moment, lay.family, scale))!;
+  return compose(noticed, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut, ...(scroll === undefined ? {} : { scroll }) });
 }
 
 const SECONDS_PER_MINUTE = 60; // a unit of time

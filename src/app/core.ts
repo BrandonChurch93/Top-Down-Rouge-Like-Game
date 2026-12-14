@@ -388,6 +388,14 @@ export interface Core {
    * How the banner is laid on a screen is the shell's (src/ui): the core says which, and takes the presses.
    */
   banner(): Banner | null;
+  /**
+   * The packs' notice that stands over the screen showing, where a run was left for the Loadout or the World
+   * Map (row O3869 of work/OWED.md; game-plan/PACKS.md l.170: "The notices of states 8 and 10 stand on the
+   * first menu screen after the run"); null where none stands. Main's own stands in Main's view
+   * (src/ui/binders/main_menu.ts). How it is laid over the screen is the shell's (src/app/pack-notice-over.ts):
+   * the core says which, and a press that screen takes puts it away.
+   */
+  noticeOver(): PackNotice | null;
   /** The controller that steered went away, or came back (SETTINGS l.311). */
   setControllerLost(lost: boolean): void;
   /**
@@ -783,6 +791,8 @@ export function createCore(options: CoreOptions): Core {
   let settledUi: RunUiFacts | null = null;
   /** The Victory whose earned presentation is being shown (the mount's reveal stands): the id of its run. */
   let showing: string | null = null;
+  /** The packs' notice a road took where it left a run for the Loadout or the World Map, held until it is told (`standsOn`, `noticeHere`; row O3869). */
+  let owedNotice: PackNotice | null = null;
   /** What is attached beside the window's own touch (setAttached). */
   let attached: { keyboard: boolean; controller: boolean; pad?: string } = { keyboard: false, controller: false };
   /** The family of the controller's caps: the setting's, or with the setting on its own the attached controller's (src/app/inputs/gamepad.ts, `promptsFamily`). */
@@ -1848,12 +1858,16 @@ export function createCore(options: CoreOptions): Core {
     return due[due.length - 1];
   }
   /**
-   * `onMain`: Main is where the player comes to stand, and the packs' notice stands on it. PICK (PACKS.md
-   * l.170, "the first menu screen after the run"): a road that only passes Main on its way to another screen
-   * (`toLoadout`, `toMap`) takes no notice, for Main's view is not kept there and a notice taken would be told
-   * on no screen; it stays owed, to the next Main a run is left for or to a pack's own page.
+   * `onMain`: Main is where the player comes to stand, and the packs' notice stands on it (row O206). Else the
+   * run is left for another screen and Main is only passed on the way (`toLoadout`, `toMap`): the notice is
+   * taken all the same, once, and answered to the road, which stands it on the screen the road ends on
+   * (`standsOn`). ROW O3869 of work/OWED.md (the lead's kp155 (3), kp163 (iv) and kp165 (1) to (3): PACKS.md
+   * l.170, "the first menu screen after the run", is the first screen where the player chooses, "the World
+   * Map, the Loadout or Main"). Before that row such a road took no notice and it stayed owed, to the next
+   * Main a run was left for or to a pack's own page (a pick of row O206). To undo: `onMain ? packNotice() :
+   * undefined` handed to `toMain` again, and nothing answered.
    */
-  function leaveRun(onMain = true): void {
+  function leaveRun(onMain = true): PackNotice | undefined {
     // A result left is no result left open (O2973; l.141, I1): the save lets the ended ride go. A page that reads
     // only is refused there and leaves all the same.
     if (options.resultLeftOpen === true && sim !== null && sim.state.run.end !== null && saves !== null) void saves.leaveResult();
@@ -1862,7 +1876,52 @@ export function createCore(options: CoreOptions): Core {
     aside = false;
     store.setHasSave(true);
     fixed = null;
-    toMain(onMain ? packNotice() : undefined);
+    owedNotice = null;
+    const notice = packNotice();
+    toMain(onMain ? notice : undefined);
+    return onMain ? undefined : notice;
+  }
+  /**
+   * THE PACKS' NOTICE ON A ROAD THAT ENDS A RUN INTO THE LOADOUT OR THE WORLD MAP (row O3869; PACKS.md l.170;
+   * l.154 and l.159: "One notice"). The lead's kp165 (1), a working pick of his: "Mount won, the map opening,
+   * the Campaign ending and the Credits bear NO packs notice", and "The notice stands on the first screen
+   * after them where the player chooses: the World Map, the Loadout or Main"; kp163 (iv): no screen of the
+   * run bears it. So the notice is taken where the RUN IS LEFT (on a lord's road at the map, after the show):
+   *  - where the road left the player on Main (its own screen did not open in this window's family), Main
+   *    bears it in its own view, as after a run left for Main;
+   *  - else it is HELD, and the page lays it over the first of the World Map and the Loadout that shows
+   *    (`noticeHere`, `Core.noticeOver`) until a press that screen takes puts it away (`act`);
+   *  - one held and not yet told when a press brings the player to Main is handed to Main there (`act`).
+   * It is let go untold where a run is left anew while it is still held (`leaveRun`: the pages' newest then
+   * takes its place) and by a screen opened from outside (`openScreen`, `openLive`), as a run is.
+   */
+  function standsOn(notice: PackNotice | undefined): void {
+    if (notice === undefined) return;
+    if (menu.id === MAIN) toMain(notice); else owedNotice = notice;
+  }
+  /** The screens that bear a held notice (kp165 (1)); Main bears its own in its view. */
+  const BEARS_NOTICE: readonly string[] = ['world_map', 'loadout'];
+  /**
+   * The notice that stands over the screen showing: the one held, on the World Map or the Loadout. None over
+   * a ride or a pause (PACKS.md l.170); none where a plate stands in the screen's place, a land is waited for
+   * or a moment is shown from outside, as with the save's banner (`bannerHere`): it stays held there, and
+   * stands when the screen itself does.
+   * PICK (kp165 (1): "the map opening" bears none, and the notice stands on "the first screen after them where
+   * the player chooses: the World Map"; the build holds no screen of the map opening: it is the World Map
+   * while its fog lifts, src/ui/binders/world_map.ts `momentOf`, and "the lifting is over at the first land
+   * picked", the same file's `press`): none stands while the view's fog lifts; it stands on the map once the
+   * lifting is over. To undo: the test of `lifting` out of the last line, and it stands on the lifting map.
+   * WHAT THE CORE CAN NOT SEE: it counts as standing what the page is to lay (src/app/pack-notice-over.ts). The
+   * layer answers a plate on every carried file of the two screens (tests/app/pack-notice-over.test.ts holds
+   * it); were it to answer none on a file, the next press that screen took would put the notice away untold.
+   * Where Main's form, which the plate is taken from, did not come, the page raises the plate of files that
+   * did not come (src/app/game.ts; `formAnswer`), under which none stands and none is put away.
+   */
+  function noticeHere(): PackNotice | null {
+    if (owedNotice === null || sim !== null || halted || fixed !== null || landAsked || wanted !== null || formless()) return null;
+    if (!BEARS_NOTICE.includes(menu.id)) return null;
+    const lifting = (menuView as { lifting?: number | null } | undefined)?.lifting;
+    return lifting === undefined || lifting === null ? owedNotice : null;
   }
 
   /** Open the Settings from the screen showing, which becomes their way back, on the first group of the rail. */
@@ -1912,11 +1971,14 @@ export function createCore(options: CoreOptions): Core {
     if (road === undefined) return false;
     const here = where('loadout'), moment = road.moment(seen('loadout', road, { level: levelName(land, level) }), here) ?? road.opensOn ?? null;
     if (moment === null || !here.moments.includes(moment)) return false;
-    leaveRun(false);
+    const notice = leaveRun(false);
     // A parent this family holds no layout of is left out of the way back; the Loadout then returns to the one before it.
     openTo('world_map', undefined, true, undefined);
     openTo('land_view', { land, level }, true, undefined);
-    return openTo('loadout', { level: levelName(land, level) }, true, { land, level }) === 'screen';
+    const opened = openTo('loadout', { level: levelName(land, level) }, true, { land, level }) === 'screen';
+    // The packs' notice of this leave is held for the Loadout (row O3869; `standsOn`).
+    standsOn(notice);
+    return opened;
   }
   /** What a settled run is still owed of its earned presentation, as the save keeps it; null where nothing is. */
   function owedOf(runId: string | null): { run_id: string; mount: string; land: string; ending: boolean } | null {
@@ -1985,9 +2047,12 @@ export function createCore(options: CoreOptions): Core {
    */
   function toMap(owed: { run_id: string; land: string } | null): Taken {
     showing = null;
-    if (sim !== null) leaveRun(false); else toMain();
+    let notice: PackNotice | undefined;
+    if (sim !== null) notice = leaveRun(false); else toMain();
     const lifting = owed === null || owed.land === '' ? undefined : LANDS_KEPT.find((l) => l.code === owed.land)?.number;
     if (openTo('world_map', lifting === undefined ? undefined : { lifting }, true, undefined) === 'screen' && owed !== null && lifting !== undefined) shown(owed.run_id, 'land');
+    // The packs' notice of this leave is held for the World Map, or Main bears it where the map did not open (row O3869; `standsOn`).
+    standsOn(notice);
     return 'screen';
   }
   /** The way back: the opener, as it was left, its view made again of the account (game-plan/SCREENS-menus.md l.571; the Title has none, l.575). */
@@ -3802,7 +3867,7 @@ export function createCore(options: CoreOptions): Core {
     screen: () => (halted ? at(RIDE_STOPPED, haltedRiding ? FAULT_MOMENT : NO_RIDE_MOMENT) : formless() ? at(LAND_REFUSED, PLATE_MOMENT) : wanted !== null && plate ? at(LAND_REFUSED, PLATE_MOMENT) : beneath()),
     fixed: () => fixed !== null,
     openScreen(id, moment) {
-      wanted = null; landAsked = false; plate = false;
+      wanted = null; landAsked = false; plate = false; owedNotice = null;
       // The two routes of the gate open here: the Title of a first launch and the Title of a save.
       if (id === 'title' && (moment === undefined || moment === 'first_ride' || moment === 'returning_main')) {
         if (moment !== undefined) store.setHasSave(moment === 'returning_main');
@@ -3820,7 +3885,7 @@ export function createCore(options: CoreOptions): Core {
       fixed = at(id, moment ?? id);
     },
     openLive(id, moment) {
-      wanted = null; landAsked = false; plate = false;
+      wanted = null; landAsked = false; plate = false; owedNotice = null;
       if (sim !== null) { sim = null; ui = freshRunUi(); endPacksRun(); }
       aside = false;
       toMain();
@@ -3894,6 +3959,7 @@ export function createCore(options: CoreOptions): Core {
     saveStands: () => (saves === null ? null : saves.status()),
     saveChanged: () => bannerHere() !== undefined && changedNow(),
     banner: () => bannerHere() ?? null,
+    noticeOver: () => noticeHere(),
     bindings: () => handed(),
     paste(text) {
       if (halted || fixed !== null || landAsked || wanted !== null || sim !== null || menu.id !== CODE_SCREEN) return false;
@@ -3939,6 +4005,9 @@ export function createCore(options: CoreOptions): Core {
       // The plate of a screen whose files did not come (`formAnswer`, row O1494 (C)): its two actions, and nothing
       // under it. TRY AGAIN lets it go and the page asks again at once; BACK lets it go and is the way back of
       // the screen under it, taken below as that screen takes it.
+      // Whether the packs' notice stood on the screen at this press (row O3869; below), read before a plate
+      // over the screen is let go by the press: under a plate it did not stand.
+      const stood = noticeHere() !== null;
       if (formless()) {
         if (control !== TRY_AGAIN && control !== BACK) return 'none';
         unformed = null;
@@ -3948,7 +4017,27 @@ export function createCore(options: CoreOptions): Core {
       // The control is named to a land's asking that this press begins (`atPress`), and to nothing after the press.
       acting = control;
       // An offer of the banner that stands on this screen is the save's, whatever the screen (`offerPressed`).
-      try { return offerPressed(control) ?? (sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along)); } finally { acting = null; tapped = false; }
+      // THE PACKS' NOTICE HELD FOR THE LOADOUT OR THE WORLD MAP, AT A PRESS (row O3869; `standsOn`).
+      // PICK (PACKS.md l.170 says where the notice stands and not how long; Main's own goes at the next press
+      // Main's reducer takes, src/ui/binders/main_menu.ts `press`, LR243 "one tip stand at a time", and an offer
+      // of the save's banner is not Main's): the same here in deed. A press its screen took while the notice
+      // STOOD there puts it away; an offer of the banner does not. A press taken while it did not stand (the
+      // press that laid it, the pick that ends the map's lifting, a press on another screen) leaves it held,
+      // so that it is never dropped untold; and where such a press brings the player to Main, Main bears it
+      // from there in its own view (kp165 (1): "the World Map, the Loadout or Main"), whatever the press was:
+      // the handing asks nothing of the offer (READ in `offered`: no offer changes the screen at its press).
+      // To undo: the one line of the press as it was (`return offerPressed(control) ?? ...`) in the place of
+      // the lines from `const offer` to `return taken`, and the line `const stood` above out with the two
+      // lines of comment over it; the notice then stands while its screen does.
+      try {
+        // `offer` is null where no offer of the banner was pressed (`offerPressed`).
+        const offer = offerPressed(control), taken = offer ?? (sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along));
+        if (owedNotice !== null && taken !== 'none') {
+          if (stood) { if (offer === null) owedNotice = null; }
+          else if (sim === null && menu.id === MAIN && menuView !== undefined) { menuView = { ...(menuView as MainView), notice: owedNotice }; owedNotice = null; }
+        }
+        return taken;
+      } finally { acting = null; tapped = false; }
     },
     turn(deg) {
       // Where `act`, above, hands a press to a menu's road, and nowhere else: not under the plate of a loop that
