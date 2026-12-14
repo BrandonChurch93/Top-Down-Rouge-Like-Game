@@ -768,14 +768,41 @@ export function thrownShot(item: WorldItem, sink: WorldSink, f: QuarrelFacts, na
   if (!(r > 0)) return;
   const n = paintNumbers(sink.highlightAttacks, sink.markPalette);
   layShadow(item, sink);
-  const at = drawnAt(item.x, item.y, f);
+  const at0 = drawnAt(item.x, item.y, f);
   const cos = Math.cos(f.way), sin = Math.sin(f.way);
   const len = Math.min(piece.wL, settingNumber('shot_body_max_len_L'));
   const parts = figureParts(fig, len, piece.hL, r);
-  layTail(item, sink, f, at, len, piece.hL * fig.tail, n.palette.core);
+  // HELD AT ITS LINE'S END (the keeper's row O2569; the scene's word `lineEnd`, row O3844, the lead's scene250 of Dec 13, 2026, 5:52 PM MT).
+  // PICK (game-plan/BALANCE-feel.md l.203 lays the disk under the missile's middle, "so its tip leads the disk by `0.14 L` at most", and is
+  // silent on a missile whose printed line ends before its tip; the contract's word, WorldItem.lineEnd: "By it a painter may end the missile's picture where the
+  // told line ends"): the piece is drawn back along its way, whole, so that its foremost painted place stands on the end of its line and no
+  // farther; the shadow stays on the ground point (l.198 "The shadow marks the ground point"; l.200 "the shadow is what can hit"). What it
+  // costs: over the last stretch of a line the disk leads the piece's middle by as much, and the fit of l.203 is not held there. A working
+  // look. To undo: `back` is 0.
+  const back = heldBack(item, at0, cos, sin, Math.max(len / 2, piece.wL * (1 - (piece.ax ?? 0.5))));
+  const at = back > 0 ? { x: at0.x - cos * back, y: at0.y - sin * back } : at0;
+  layTail(item, sink, back > 0 ? { ...f, travelled: Math.max(0, f.travelled - back) } : f, at, len, piece.hL * fig.tail, n.palette.core);
   const { bright, dark } = lineWidths(sink, n.highlight);
   for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, n.palette.rim, 1, bright + dark, QUARREL.rimCopies);
   for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, n.palette.bright, 1, bright, QUARREL.rimCopies);
   for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, p.colour, 1, 0, 0);
   sink.picture(name, at.x, at.y, piece.wL, piece.hL, f.way, WHITE, 1, piece.ax, piece.ay);
+}
+
+/**
+ * How far a thrown piece is drawn back along its way so that its foremost painted place, `lead` L before its drawn
+ * middle, stands no farther than the end of its line (thrownShot, HELD AT ITS LINE'S END): 0 where the item says no
+ * end, where the end lies at that place or beyond it, and where it lies behind the middle (a state the rules do not
+ * lay). `at`: the drawn middle and its height over the ground.
+ * A DEBT (the prober's ruling of Dec 13, 2026, 6:49 PM MT: no join of the scene's head under this one now): the word
+ * `lineEnd` stands in src/contracts/world.ts at the scene's head f943b4b3ebc48189067be71e2083fbebc9d4304c and not in
+ * the contract under this file, so it is read through the one narrow cast below. The cast goes out, and the type
+ * reading is made, when both heads lie under one tree.
+ */
+function heldBack(item: WorldItem, at: { x: number; y: number; height: number }, cos: number, sin: number, lead: number): number {
+  const end = (item as WorldItem & { readonly lineEnd?: { readonly x: number; readonly y: number } | undefined }).lineEnd;
+  if (!end) return 0;
+  // the way left from the ground place under the drawn middle to the line's end, along the missile's way
+  const left = (end.x - at.x) * cos + (end.y - (at.y + at.height)) * sin;
+  return left >= 0 && left < lead ? lead - left : 0;
 }
