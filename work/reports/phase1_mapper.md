@@ -1,5 +1,52 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 13, 8:14 PM MT: OWED rev 335 pushed and handed in; one more row set aside; the sheets of five readers ledgered
+
+Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by me; my picks below are picks of the list, each with its reason.
+
+### MEASURED by me in this stretch
+
+- The record before this one: 7687dc7bef79e7707c3076c54afed723f90dd121 on agent/parts, pushed 8:00 PM MT, Dec 13 and read back at the source.
+- OWED rev 335: e2f4c81a29f234640406cf5df231f963e3637f99 on agent/phase2-map, one commit over rev 334 (25077f0f55951bdfa0776e075b7da545242c5460), pushed and read back at the source 8:09 PM MT, Dec 13; it holds work/OWED.md, work/OWED-LEFT.md and work/OWED-LEFT-2.md alone. By script on its store: 3,840 rows; 1,612 open (the lead 479, another owner 207, the phase 122, Brandon 116, nothing 574, not owed 114); no close; 2 new rows (O3849, O3850); 1 open row moved to another column (O3742); 9 cells written anew; 77 marked; the look list 57; 385 rows changed. The page 26,164,921 B, the left file 44,896,475 B (under the bound of 50 MB), the second left file 4,350,253 B.
+- Main 48c727d8190b75617725200e34f229c76987478a by my ls-remote of 8:07 PM MT, Dec 13, again before the push and after it; the trailer check from that sha to the head, 44 commits, none with an empty field.
+- Every sheet that came in this stretch was copied from the mail and its md5 read equal to the sender's before its line was written.
+- Free disk 5552 MB at the writing of this record.
+
+### MY PICKS of this stretch that reach a row or the list (each with its reason)
+
+- Row O3856 set aside for rev 336 (the third screens helper's own find: the Banish prompt's two buttons show the same two letters under every family of controller), after the ledger, the store of rev 334 and the files of rows set aside were read by script under four words; it stands beside rows O3150 and O3854 and is neither. The lead's sh3bz gives it his yes and leaves the number to me: it is O3856, as the helper named it.
+- The hand-in of rev 335 (letter m663) asks three things with my pick on each: the mark on rows O3854 and O3856 (marked by my reading once each failing test stands); row O3853 (smaller groups, no figure raised); the marked rows O2656 and O2751 (the ride on the ninth main serves; they close on the lead's yes). With it the next ten rows of kinds (c) to (f), each with my pick: O1492, O2453, O2621, O3008, O3017, O3084, O3210, O3253, O3266, O3525: chosen by reading the sheets of this stretch and not by a script over every row.
+- The rows a reader gives to nothing but my close (O3320, O369, O444) are weighed at rev 336: each close names the line that was run or the lead's word by its tag. Row O3318 (one reader against three on whether a head lies under the ninth main) is measured by me at rev 336 by one ancestry call.
+- The rows the readers of this hour give to a landing alone with no line of the lead that takes the head go to the lead as ONE list with rev 336, counted to the landing and not asked row by row.
+
+### MY FAULTS of this stretch
+
+- In the ledger's line of floor reader 7's LOT CNW I first wrote a word of my own in place of a figure of his line; mended in the same stretch: the line now names his mail for the figure.
+- The ten rows of kinds (c) to (f) in the hand-in were chosen by reading, so whether an older row of those kinds waits unsent is UNKNOWN; the hand-in says so.
+- The lead's lb261, which floor reader 4 names, I hold under no file; his sh3bz and bod295a were written to files by my hand from the mail (held now).
+
+### NOT DONE
+
+- All of rev 336: the lead's scene255 (the cells of rows O3598 and O1978), sh3by (row O3854; one line for Brandon's list on row O3170), fb115 (row O3852), bod295a (row O1426); the six rows set aside (O3851 to O3856) enter; the weighing of the 18 rows of pick 2781 by floor reader 10's six sheets (no close on a part); the closes a reader names (O3320, O3324, O3405, O3459, O3491, O369, O444).
+- Floor reader 4 asks that five cells of his LOTS CNQ and CNR (O2453, O2776, O2777, O2956, O3057) be laid by none as sent: he sends both sheets again; his word came after the last batch and is ledgered next.
+- The letters owed to K1 (the rides the readers' sheets leave on his line; eight rows of LOTS COC and COD in which he stands and one alone shows he was asked), the lords builder, the bodies builder, and to K1 and floor reader 2 on the knight painter's sweep.
+- Floor reader 8's two reads that a seat must make first (the lead's statuses to Brandon; the notes of play review 1): before the lead since the hand-in of rev 334, not dealt before his word.
+
+### My picks and what I sent, as the ledger holds them (each pick with its reason; the plan line where one stands)
+
+- KEEPER, Dec 13 (this line written 8:01 PM MT, Dec 13): one mail ledgered, of rev 336; the record pushed. Counters: next pick 2787; next lot COS; next free row O3856; next letter copy m662; next batch 1706.
+
+- KEEPER, Dec 13 (this line written 8:06 PM MT, Dec 13; the one letter written in this call, its sending in a later call): eight mails ledgered, of rev 336. ONE ROW SET ASIDE FOR REV 336 in reserved320.txt: O3856 (the third screens helper's own: the Banish prompt's two buttons under every family of controller), after the ledger, the store of rev 334 and the files of rows set aside were read by script under four words; it stands beside rows O3150 and O3854; its number and that of O3854 go to him in one low line (m662). MY PICKS: (1) the mark on rows O3854 and O3856 is asked of the lead with the hand-in: each is a cap a player with such a controller would meet in a first ride; marked by my reading once the failing test stands. (2) The rows the readers of this hour give to a landing alone with no line of the lead that takes the head (O3467, O3503, O3505, O3514, O3515, O3164, O3211, O3212, O3303 among them) go to the lead as ONE list with rev 336, kind (b) by his kp133: counted to the landing, not asked row by row. Counters: next pick 2787; next lot COS; next free row O3857; next letter copy m663; next batch 1707.
+
+- KEEPER, Dec 13 (this line written 8:07 PM MT, Dec 13; m662 sent to the third screens helper in a call after the one that wrote it, delivered): three mails ledgered, of rev 336. MY PICKS: (1) row O3320 (floor reader 8: nothing but the keeper's close) is weighed at rev 336 against the line that was run, by kp71; no close in rev 335. (2) Row O3318 (one reader against three on whether f9abfc1c lies under the ninth main) is measured by me at rev 336 by one ancestry call under the flag, named to K1 with the others of that rev. (3) The prober's five rows of LOT COC with no line that told him (O3386, O3402, O3406 and the two of LOT COB, O3234, O3147) join the letter owed to K1. Counters: next pick 2787; next lot COS; next free row O3857; next letter copy m663; next batch 1708.
+
+- REV 335 PUSHED 8:09 PM MT, Dec 13: e2f4c81a29f234640406cf5df231f963e3637f99 on agent/phase2-map, one commit over rev 334 (25077f0f55951bdfa0776e075b7da545242c5460), read back at the source by ls-remote (lsr335c.txt); main 48c727d8190b75617725200e34f229c76987478a by ls-remote before the push (lsr335b.txt) and after it; the trailer check from that sha to HEAD in tr335.txt, 44 lines, none with an empty middle field; the page 26,164,921 B, the left file 44,896,475 B, the second left file 4,350,253 B (MEASURED); the store copied to store.rev335.pushed.json; the hand-in to the lead is letter m663 (out/m663_handin335.txt, HIGH, 15 lines, delivered): the full sha; the counts; NOT RUN; nine picks, seven faults; NOT DONE; three questions with picks (the mark on O3854 and O3856; O3853; the marked rows O2656 and O2751) and the next ten of kinds (c) to (f): O1492, O2453, O2621, O3008, O3017, O3084, O3210, O3253, O3266, O3525, each with my pick, chosen by reading and not by a script over every row.
+
+- KEEPER, Dec 13 (this line written 8:12 PM MT, Dec 13): REV 335 IS IN AND HANDED IN (m663); eight mails ledgered, of rev 336; the lead's sh3bz is held under its key. MY PICKS: (1) no line to the lead on sh3bz: the number is O3856 as the helper named it. (2) The rows a reader gives to nothing but the keeper's close (O3320, O369, O444) are weighed at rev 336 by kp71: each close names the line that was run or the lead's word by its tag. (3) The prober's eight rows of LOT COC and LOT COD with no line that told him join the one letter owed to K1, written with rev 336's dealing. Counters: next pick 2787; next lot COS; next free row O3857; next letter copy m664; next batch 1709.
+
+- KEEPER, Dec 13 (this line written 8:13 PM MT, Dec 13): two mails ledgered, of rev 336; the lead's bod295a is held under its key and lies on row O1426 at rev 336 (the cell of rev 335 holds his bod291a and bod294a). MY PICK: the four rows of LOT CNR whose word may be my own pick of the one list (O2776, O2777, O2956, O3057) are read by me against that list at rev 336 before any cell is laid; where two picks of mine differ (O2956), both go to the lead in one line. The lead's lb261, which floor reader 4 names, I hold under no file. Counters: next pick 2787; next lot COS; next free row O3857; next letter copy m664; next batch 1710.
+
+
 ## Dec 13, 8:00 PM MT: the store of rev 335 made (not pushed yet); five rows set aside; six lots each to floor readers 10, 4, 7 and 8 and to the sample mapper
 
 Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by me; my picks below are picks of the list, each with its reason.
