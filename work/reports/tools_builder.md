@@ -1,5 +1,60 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## ROW O3876 (the lead's kp171 points 3, 4 and 6, Dec 14, 2026, 3:37 AM MT; the row id given by the keeper 3:39 AM), l.15 OF THE ROOT ASSETS.md AND ITS TEST: THE HEAD agent/tools-o3876-assets-account fed601cdf926836f6695a4828bfa0ec9642ec31d, PASSED AND PUSHED; NOT LANDED
+
+Every hour read by `TZ=America/Boise date`, all of Dec 14. Every ride alone, niced, `--fsModuleCache=false`, nothing beside it on the seat, on my list of 26 lines (md5 f4229a06).
+
+THE FIRST READ (3:40 to 3:44 AM by my notes, reads alone, tree 9d3f9b3a753df76f2c27aca9c882dad74c3bbca3):
+- MEASURED by rg over my laid tree: the clause that Partner asks stands in kit/PROGRESS.md alone (Decision 134, l.975, a record); the words on a private place in 0 files; the cell's words (asked of Brandon on Dec 3) in pipeline/mutation-pictures.mjs l.437, kit/PROGRESS.md and work/reports/sheets_builder.md: they stay.
+- MEASURED: no test, tool or script reads l.15 or counts the lines of the head. STATED by its text: my test of row O3874 is not turned by a mend of l.15 (MEASURED later by the kin ride below).
+- UNKNOWN: scripts under assets-src and prompts, which my list does not hold.
+
+THE TEXTS (scratch /tmp/g/l15, controls /tmp/g/l15c):
+- A FIRST l.15 (c24f17fc, sent 3:48:07 AM) carried the words "since Dec 4, 2026". MEASURED: "since" stands in none of Decisions 255, 253 and 134. On the keeper's line of 3:48 AM (the letters of the cure are the kit's) the texts were TURNED before anything rode, told first (3:50 AM); K1's OPEN of 3:49:32 AM on the old sums was not used.
+- new15.txt 2961f6d77d6da363ed3de0f2ea730c6c (1 l., 345 B). PICK, undone by one line, the lead's to weigh: the sentence of Decision 255 (a) letter for letter up to its semicolon, as a sentence of its own, without the words "since Dec 4" that kp171 (4) carries after its colon.
+- mend/ASSETS.md 9f705e209b526144d98ab8160c37e7a6 (1,233 l., 1,920,350 B): 15c15 over the ledger of the O3874 head (c355281e), 1 line out, 1 in.
+- test/assets-head-account.test.ts, a new file tests/tools/assets-head-account.test.ts: 3 cases; both clauses read from the kit (Decisions 134 and 255), none typed, held letter for letter. PICK (marked in the test): "the table" is read as the first table line of the file. Its first text that rode: c324033f005843961e2f32f453496ee5 (89 l.).
+- PICK: the head stands over my head of O3874 (81da12e2d00a120c4b6bc0114daaed73157f22f1, not landed), which turned l.18 of the same file, so that the two lie in without a clash.
+
+THE FIRST RIDING (floor reader 10's line by name 3:52:26 AM, K1's OPEN 3:51:41 AM; o3876.rides.sh 01c0d537a6c37f4fb604096a432bb2f0 run once, alone, 3:53:07 to 3:54:34 AM; print 44ea2e13c5d32afdc161f9e19b4531ff, 59 l.): MEASURED all as looked for (PFF, PPP, the kin test PPP, the type check 0, six controls each red in case 1). It is OVERTAKEN: floor reader 10 read that case 2 asked the sentence once anywhere above the first table, not in the bullet of the account.
+
+THE LEAD'S tbl251 (4:01 AM): (2) my text of l.15 STANDS, without a date: his words "since Dec 4" were a gloss and no text for the file; (3) the test should hold the old clause nowhere in the head and the Decision's sentence once IN THE BULLET OF THE ACCOUNT, in the same piece. A make that K1 had allowed (4:01:46 AM) was HELD by me and not used; before it, one word of the first message had been turned on the reader's word (the keeper gave the row its id; "opened" was not backed).
+
+THE TEST TURNED: 603e9e7ae17d0c220c8c1607951b269e (104 l.). PICK (marked in the test, tbl251 point 3): the bullet is told by the words it opens with; of the ledger these words alone are typed. Case 1 asks besides that the head has that bullet once; case 2 holds the sentence to that one line and to no other of the head.
+
+THE SECOND RIDING (floor reader 10's line by name 4:06:58 AM, K1's OPEN 4:07:05 AM; o3876.ridesc.sh dd8d15bdbeaf62f260eca7cdd3e90623 run once, alone, 4:07:23 to 4:09:02 AM; print 47e76964e333c4bcca4269ad7302664b, 70 l.). Rides of my tree 9d3f9b3a with three files laid, NOT RUN FOR THE TREE of the head:
+- MEASURED: the test on the ledger as the O3874 head carries it (c355281e): exit 1, 3 cases, 1 passed, 2 failed (case 2: the sentence nowhere, the bullet at l.15; case 3: the ended clause at l.15).
+- MEASURED: on the mended ledger (9f705e20): exit 0, 3 passed. The test of row O3874 (8160fb56) on the mended ledger: exit 0, 3 passed. The type check once: exit 0, 0 lines, 40 s.
+- MEASURED, the six asks of case 1 SHOWN by seven made controls, each exit 1 with case 1 red: A FPF (Decision 253 asked for the ended clause), F FFF (the kit read twice over), B FFP (253 asked for the standing clause), C FPF (the standing clause read in the ended one's place), D FFP (a table line before the head), E FFF (no table line), G FFP (the opening words of l.15 turned: no bullet).
+- MEASURED, the place asked by case 2 SHOWN by a made control, H: the sentence out of l.15 and at the end of l.16: exit 1, PFP.
+- MEASURED after: the ledger back at f1835850, both tests taken out, status 0 lines, staged 0, HEAD the same.
+- STATED by floor reader 10 (his own reckoning by hand on main 48c727d8, no ride): the same ten patterns; and three more, not made as rides: the sentence twice in the bullet PFP; in the bullet and on the next line PFP; the bullet twice in the head FFP.
+- NOT HELD by the test (floor reader 10's note, 4:06 AM), and asked of no test: what kp171 (3) says stays of l.15.
+
+THE MAKE (floor reader 10's line by name 4:12:27 AM, K1's YES TO MAKE 4:13:35 AM; make-o3876.sh 82678742c9a5c218b103588dc0637f6e run once, 4:13:49 to 4:13:52 AM; print c3470011a021500da1390c99d6f96092, 19 l.). NO INDEX (an index of a whole tree stands over the 5,000,000 B of S2): the three listings on the way from the parent, one line added or turned in each, mktree --missing; both trees held against the parent's before either commit; no update-ref:
+- MEASURED: one read of origin, exit 0: the name of my head of O3874 at 81da12e2d00a120c4b6bc0114daaed73157f22f1.
+- MEASURED: child 1 6386afde8894095cad7aef4b6ee2c16d157fffae over it: A tests/tools/assets-head-account.test.ts, numstat 104 0 (blob a3c45b773265a2b6ac4dbc1293f673d2442e8407); message 3c4244faa192956d1b772be1ddd8130d.
+- MEASURED: child 2 fed601cdf926836f6695a4828bfa0ec9642ec31d over child 1: M ASSETS.md, numstat 1 1 (blob b3055dd6c504047447c8541c443c1b9437e95017); message b3e92813349441058bf39bd0ae7b5273.
+- MEASURED: both idents Brandon's with the noreply address in each; the trailer once and last in each; my clone, its index and its status the same; no local name on a child.
+- NOT RUN FOR THE TREE of either child: the rides are those of my tree 9d3f9b3a with three files laid.
+
+THE PASSED AND THE PUSH:
+- floor reader 10, 4:17:11 AM: PASSED as far as his read reached (the print, both blobs held by their own sums, the test reckoned by hand on both ledgers); the head itself STATED by the print, his store holding none of the three commits.
+- K1, 4:19:03 AM: one round more, reads alone: each child as cat-file prints the commit and the listing of each tree that changed (child 1: the top, tests, tests/tools; child 2: the top), six texts by sum (sent 4:19:16 AM). MEASURED by K1 (4:20:27 AM) and by floor reader 10 (4:21:26 AM), each in python from the texts: both commits and the four trees come out as named. floor reader 10: PASSED, fed601cdf926836f6695a4828bfa0ec9642ec31d, measured by him, without the reach; and MEASURED by him: the tree of child 1 is main 48c727d8190b75617725200e34f229c76987478a but for three paths (ASSETS.md and the two tests).
+- THE LEAD, pr332 (4:22 AM, STATED from his mail): YES to the one new name agent/tools-o3876-assets-account for the one head of this row; the second message stands as a message; no ride for this head alone is ordered now: the whole list, the type check, the build and the page check ride on it with the round after the tenth.
+- K1's GO 4:24:09 AM; push-o3876.sh f98ac77cc285f24c5a216f8da554ad16 run once, alone; print 56ca231ede26f4afaf2906e066a06a38, 10 l. MEASURED: before, 4:24:19 AM, exit 0, one line: the name of my head of O3874 at 81da12e2, the new name not there; the push, 4:24:25 AM, exit 0, a new branch; after, 4:24:26 AM, exit 0, one line: fed601cdf926836f6695a4828bfa0ec9642ec31d at refs/heads/agent/tools-o3876-assets-account. One try. PICK said in the script: the push to the name origin let git note the new name in my clone.
+- STATED by K1 (his read back at origin, 4:25:14 AM): the name holds the head; two commits ahead of 81da12e2 and none behind; two files in all, every other path the parent's.
+- THE ONE LINE of kp171 (6): tb256 to the lead and the same words to the keeper, 4:25:07 AM.
+- THE LEAD, kp174 (4:27 AM, STATED from his mail): the head read by him at GitHub, no slip against tbl251 (2) and (3); it is on his list for the round after the tenth and lands on his word. What kp171 (3) says stays of l.15 is measured by him by the comparison of the one line; it is NOT held by the test, and no second piece is ordered for it (kp174 (5)): the limit stands here.
+
+NOT DONE / NOT RUN: the whole test list and the build (K1's); the head is not landed: it waits for a round after the tenth, on the lead's word.
+
+### NOT DONE ON THE SEAT (Dec 14, 4:26 AM)
+- O2076 doubt 3 (tools/gate.mjs l.119, --net=judged): no head; the one run of the page check on main stays behind the renewal on K1's line (I wait on K1 since Dec 13, 5:28 PM); a draft lies in scratch.
+- The tbl249 head (my 5 lines of tests/tools/skips.list.ts out, the text of the test as landed): waits on the lead's word.
+- tests/tools/skipped.kept.json after the last head; the read of the kit builder's row of skips.list.ts; O89 (waits on the lead's GO).
+- Not landed, heads of mine at origin: agent/tools-seventeenth-focus cd44ee4abc1eb2357aeba0c3819b36c8eddf13f2, agent/tools-eighteenth-starter 9d3f9b3a753df76f2c27aca9c882dad74c3bbca3, agent/tools-o3799-hatchets 6ec792ae08478131d7ae8a3f40ec10ebd915800b, agent/tools-o3874-assets-head 81da12e2d00a120c4b6bc0114daaed73157f22f1, agent/tools-o3876-assets-account fed601cdf926836f6695a4828bfa0ec9642ec31d (over the head of O3874).
+
 ## ROW O3874 (the lead's kp168 point 4, Dec 14, 2026, 2:14 AM MT; opened by the keeper 2:28 AM), l.18 OF THE ROOT ASSETS.md AND ITS TEST: THE HEAD agent/tools-o3874-assets-head 81da12e2d00a120c4b6bc0114daaed73157f22f1, PASSED AND PUSHED; NOT LANDED
 
 Every hour read by `TZ=America/Boise date`, all of Dec 14. Every ride alone, niced, `--fsModuleCache=false`, nothing beside it on the seat, on my list of 26 lines (md5 f4229a06).
