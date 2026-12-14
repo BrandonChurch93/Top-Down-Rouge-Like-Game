@@ -1,0 +1,69 @@
+{
+ "take": 12,
+ "kind": "the ward alone",
+ "what_this_is": "the record of the ward's take 12, the last (the ward alone, a plate of flags: take 11's own guide, unturned, with the words turned to flat flags with square worn corners), written by me after the call; read by assets-src/floor-la1/proof_ward_plate.py",
+ "row": "O1565, fault (10)",
+ "file": "original/ward_look_t12.png",
+ "bytes": 2946042,
+ "sha256": "bfb0978f157d1dde57a066f546f3aa1bb97661fd67d29c2af2e7a9e5bfdc7033",
+ "the_files_own_stamp": "Dec 13, 2026, 5:29:18 PM MT (by stat of the file as the tool wrote it into scratch, read at 5:29:28 PM MT; the file here is its copy by cp, its bytes equal)",
+ "made": "Dec 13, 2026, 5:28 PM MT, by the workspace's picture tool, generate_image, model gpt_image_2_6_sunburst named in the call, 1:1 and an opaque ground asked, inside the lead's grant of 12 takes (fb105 (3)) and on his fb112 of 5:19 PM MT ((1): \"Take 12 is take 11s own court, its guide unturned, with the words turned as you name them\"). ONE CALL, ONE PICTURE (begun 5:28:39 PM MT, ended 5:29:19 PM MT). Floor reader 2 read the prompt whole and its diff against take 11's (5:26:15 PM MT, \"NO LINE AGAINST THE WORDS\") and the call's text; the call checked the prompt's sum and its count of signs and both pictures' sums before the tool's line. A first text of the call threw before that line (5:26:47 PM MT: no picture asked, none made). The picture was laid here by one cp from scratch (5:34:43 PM MT, cmp equal). How it went, step by step, stands in RECIPE.md.",
+ "prompt": "prompts/prompt ward take 12.txt",
+ "the_prompts_sha256": "af3a7ad46f715354a08d4637fb053b750e1581880f55763a83817b1f9b64ff61",
+ "turned": "THE GUIDE IS TAKE 11's OWN, UNTURNED (the lead's fb112 (1): \"One thing turned between two takes.\"): the first picture passed in is the file take 11 was handed, its bytes and its record the committed ones (prompts/ward take 11 input.json); no script ran for this take. By that record: 311 flags of 43 kinds, 72 to 108 px broad and 48 to 84 high, every kind broader than high, level, no course, 84 tufts of green. THE WORDS ARE TAKE 11's, TURNED IN SEVEN PLACES: a new paragraph second of all, \"AND SECOND, WHAT YOU MUST NOT PAINT EITHER: NO ROUNDED STONES. These are FLAT FLAGSTONES WITH SQUARE WORN CORNERS\"; point 3: \"a broad heavy one nearly as high as broad\" out, \"a shorter, deeper one\" in; point 4: \"corners are worn round or broken off\" and \"an edge bows a little\" out, \"the corners stay square but are nicked\" in; point 5: \"the face is as flat as a table top\"; point 6: \"a few shallow pits\" out, \"NO dimple, NO round pit, NO ring-mark\" in; point 7: \"ONLY ABOUT 84 TUFTS IN THE WHOLE PICTURE\"; the style: \"heavy, flat, square-cornered\". WHY NOT \"the lay of take 11 with the flags of take 10\" (the lead's fb110 (2), taken back in his fb112 (2)): nine probes of the tier lay in scratch, with flags no higher than take 10's, found no court; each ended on the lay's own assert, too many dead ends (STATED: probes, held by no test). THE LEVEL JOINTS BY THE FLAGS THAT STAND ON THEM (the lead's fb111), counted by one scratch call of the committed script's court (STATED): whole in the picture, one flag 0, two flags 117, three 0; cut by the picture's edge 18, 21 and 1. An upright joint passes one flag 15 times, two flags 138 times; the faces are 96 to 252 cells (the same call's print).",
+ "passed_in": [
+  {
+   "file": "prompts/ward take 11 input take 6 slabs laid level tier under tier by the seed - 1254x1254.jpg",
+   "sha256": "091db494cddfb39834329c1accb727a92da443bac3e24a2d0a8078d5f83a7508",
+   "what": "take 11's own guide, unturned: a court of level flags with no course running through, laid by script of the ward's take 6's own slabs: a picture shown to the tool, not a picture of the game"
+  },
+  {
+   "file": "prompts/ward take 1 input approved bridge and path - 836x470.png",
+   "sha256": "c9f4183c918b2dc960d56116b5d7e5f1a467398f6a4d5062ac91cc5daa296fc2",
+   "what": "a cut of the approved picture, key LA1, its px untouched; as with takes 1 to 11"
+  }
+ ],
+ "handed": {
+  "file": "prompts/ward take 11 input take 6 slabs laid level tier under tier by the seed - 1254x1254.jpg",
+  "sha256": "091db494cddfb39834329c1accb727a92da443bac3e24a2d0a8078d5f83a7508",
+  "record": "prompts/ward take 11 input.json",
+  "label": "What the tool was handed first, take 11's own guide, unturned: take 6's own slabs laid by script as level flags of many sizes with no course running through. Not a picture of the game. NOT APPROVED."
+ },
+ "the_look": {
+  "file": "original/ward_look_t10.png",
+  "sha256": "7225fe384953e52e12d984809622fdf68852a6d97219855b7782b7def8022b66",
+  "kind": "the ward alone",
+  "short": "TAKE 10",
+  "label": "The ward's take 10 (the eleventh sheet's), the ward's working look (the lead's fb109 (1), fb110 (1)): by his eye it \"READS AS A FLOOR, level, with no course, and it keeps the stone of take 9\"; against it he saw \"one even net over the whole court, flags near one size, the pale line round every flag\". NOT APPROVED.",
+  "sheet": "the eleventh sheet"
+ },
+ "level": "The lead's fb111 (Dec 13, 2026, 5:04 PM MT): \"WHAT STAYS A BOUND: the slabs lie level; no course runs from rim to rim; large flags alone, each wider than high (fb108 (1)); none small (fb109 (1)).\" SO NO COURSE IS LOOKED FOR HERE, as on the eleventh and twelfth sheets: a level seam by the measure below is a row of the plate that is seam over half its breadth or more, a course running through; NONE FOUND is what this take was asked for.",
+ "line": "The lead's fb109 (2): \"THE JOINT BY THE LEVEL LINE, weighed and not laid: taken. Where no course runs through, no joint can lie on that line from the gap to the rim; my wish of fb108 (2) was no bound and is met as far as such a court can meet it. The lords builder reads this for his wall; nothing is asked of him now.\" IN THE GUIDE OF THIS TAKE THE LINE STEERS NOTHING (PICK 4 of ward_take11_input.py): no flag was moved for it. ON ITS NET the guide's script measured a level joint ON the line over 0.0 of the left outer part and 0.354 of the right, within 12 px of it (a cell of take 10's net) over 0.0 and 0.515, within half a flag (30 px) over 0.657 and 1.0, and over the gap none on it (0.0). Take 10's guide, which was steered by the line, had a joint ON it over 0.343 of the left outer part and 0.318 of the right. On the plate the least run counted as a level joint stays 12 px, a cell of take 10's guide, so that the two sheets are measured alike; the cut at the foot of page 2 shows the line itself.",
+ "colour": {
+  "why": "Floor reader 2's fault on the take (his mail of Dec 13, 2026, 5:34 PM MT, in my words): the stone reads warm orange-tan to him where the prompt asks \"a pale grey-tan stone\" as light as the approved path's slabs. His own note of it (5:43:17 PM MT): \"the colour to be settled by script against the approved cut.\" SO THE STONE IS MEASURED BESIDE THAT PATH and beside takes 10 and 11.",
+  "others": [
+   {
+    "file": "original/ward_look_t11.png",
+    "sha256": "bff4969ec9bd100757a435f428372036f8ec5267c289019234b41d521c8f90e4",
+    "short": "TAKE 11"
+   }
+  ]
+ },
+ "sheet": "thirteenth sheet",
+ "name": "the ward's take 12, the last, take 11's court with the words turned, laid by script in the ring under the game's own lord and knight, beside take 10 and the approved picture",
+ "title": "THE WARD'S TAKE 12, THE LAST: TAKE 11's COURT WITH THE WORDS TURNED TO FLAT FLAGS WITH SQUARE WORN CORNERS, LAID BY SCRIPT INSIDE THE RING UNDER THE GAME'S OWN LORD AND KNIGHT, beside take 10 and the approved picture",
+ "what": "Take 10 is the ward's working look (the lead's fb109 (1), fb110 (1)). Take 11 was laid unlike, tier under tier by the seed, and by his eye \"is calmer and has no pale rim, but its flags read as setts\" (fb110 (1)). For this take, THE LAST of the twelve (fb109 (5)), ONE THING WAS TURNED: THE WORDS. The tool was handed take 11's own guide, unturned, and was told second of all, after the pale line, to paint NO ROUNDED STONES: flat flagstones with square worn corners, no pillow, no dimple, every flag broader than high (the lead's fb112 (1)). This sheet lays BOTH plates, take 10 and take 12, by the same lines inside the same locked ring under the same kept lord and knight, side by side, on its second page, and shows there the ring's line at its right beside the land's own lot and THE RING'S LEVEL LINE FROM RIM TO RIM (the lords builder reads that line for his Pike Wall). Take 11 is not shown again: it stands on the twelfth sheet. Judged by me; floor reader 2 opened the take whole before the run.",
+ "takes": "The ward: 12 made (take 1 on the second sheet, take 2 on the third, take 3 on the fourth, take 4 on the fifth, take 5 on the sixth, take 6 on the seventh, take 7 on the eighth, take 8 on the ninth, take 9 on the tenth, take 10 on the eleventh, take 11 on the twelfth, this one), 12 kept as working looks, 0 approved. THE TWELVE ARE SPENT (tripwire 12 a piece): after this take no further take; floor reader 2 and I hold ONE take for the look sample and it goes to the lead's eye, or the piece stops (the lead's fb109 (5)). For this take the tool was called once.",
+ "the_ward_takes_made": 12,
+ "faults": "ward-take12-sheet-faults.txt",
+ "sheets_record": "ward-take12-sheet.json",
+ "two_pages": {
+  "why": "AS THE EIGHTH, NINTH, TENTH, ELEVENTH AND TWELFTH SHEETS: one page of all the blocks would weigh more than the page-maker's limit (assets-src/walls-la1/proof35.py l.327, 3,000,000 B; the eighth sheet's one page came to 3,466,343 B at its first run and wrote nothing). The limit is not turned; nothing is left off and no picture is made smaller: PAGE 1 holds the legend, the approved cut, and what the tool was handed and gave; PAGE 2 holds both plates laid by script inside the ring (the whole stills, the ring's middle at 100 percent, each px twice) the ring's line beside the land's own lot and the ring's level line from rim to rim.",
+  "blocks_on_the_first": 2,
+  "names": [
+   "page 1 of 2, take 12, words turned, what was asked, what the tool got and gave and my faults, beside the approved picture",
+   "page 2 of 2, take 12, words turned, laid by script in the ring under the game's own lord and knight, beside take 10"
+  ],
+  "second": "PAGE 2 OF 2 of the thirteenth sheet: THE WARD'S TAKE 10 AND TAKE 12, BOTH LAID BY SCRIPT inside the ring's line under the game's own kept lord and knight; then THE RING'S LINE AT ITS RIGHT with a lot of the land's own slabs close outside the stakes (the lead's fb107 (5)); last, THE RING'S LEVEL LINE FROM RIM TO RIM at 100 percent (where the Pike Wall's rows would break through). What the take is, how it was made, how it is laid, what is asserted and measured, the approved picture and MY LIST OF FAULTS stand on page 1 and are not said again here. WORKING, NOT APPROVED. Nothing of it is in the game: the game draws no ward."
+ }
+}

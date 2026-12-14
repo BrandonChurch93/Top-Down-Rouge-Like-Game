@@ -95,6 +95,14 @@ LEVEL_SHARE, OPAQUE, RIM = 0.5, 128, (1290, 690, 1942, 1000)
 # measured it on its net. (b) ONE CUT MORE at 100 percent: the ring's level line from rim to rim, LINE_BAND px of the
 # still over and under it, the line at the cut's middle height; nothing is drawn on it. Not numbers of the game.
 LINE_BAND = 90
+# PICK 7 (mine, a working pick; undo: take the key "colour" out of the take's record): WHERE A TAKE'S RECORD NAMES
+# "colour" (floor reader 2's fault on take 12, Dec 13, 2026, 5:34 PM MT, in my words: the stone reads warm orange-tan
+# where the prompt asks a pale grey-tan as light as the path of the approved picture; it is to be settled by script
+# against the approved cut), ONE THING MORE, WRITTEN, NOT ASSERTED: THE MEAN COLOUR OF THE SLAB PX of the approved picture's path, of the
+# take, of the plate before and of every plate the record names beside them. A slab px is a px that is no seam px by
+# ward_take7_input.py's sieve (as in PICK 5; its breadth of the cut for the path, of the take for a plate) and no green
+# px by ward_take11_input.py's sieve of the green (GREENER, taken from it). The path is ward_take7_input.py's own box
+# of the cut passed in (its PICK 1, PATH_BOX, taken from it). Nothing is typed here: no number of the game.
 
 
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -234,6 +242,24 @@ def build(n):
                       f"The Pike Wall's gap ({guide['the_pike_walls_gap_L']} L, read by the guide's script from {guide['the_pike_walls_gap_read_from']}) is {gapp} px of the plate: "
                       f"ON THE LEFT OUTER PART, from the gap to the rim, {say('left_outer_part_from_the_gap_to_the_rim')}; ON THE RIGHT OUTER PART {say('right_outer_part_from_the_gap_to_the_rim')}; OVER THE GAP {say('the_gap')}. "
                       "WRITTEN, NOT ASSERTED. NOT MEASURED: whether a joint found is one joint or the dark lower side of a flag beside a joint; a joint under a body is counted as it lies on the plate, the bodies are not on the plate.")
+    colour = tr.get('colour'); colour_words = None                                # PICK 7
+    if colour:
+        t7c, t11c = load('ward_take7_input'), load('ward_take11_input')            # for the seam sieve, the path's box and the green sieve alone: no main is called
+        def stone(im, breadth):                                                    # the slab px of a picture: their mean colour, its red over its blue, their share of the picture's px
+            a = np.asarray(im).astype(np.int64); keep = ~t7c.seams(a.astype(np.float64), breadth) & ~((a[..., 1] - a[..., 0] >= t11c.GREENER) & (a[..., 1] - a[..., 2] >= t11c.GREENER))
+            c = mean(a[keep]); return {'mean_colour_of_the_slab_px': c, 'red_over_blue': round(c[0] - c[2], 1), 'the_slab_px_share': round(float(keep.mean()), 3)}
+        cut_p = [p for p in tr['passed_in'] if 'approved' in p['file']]; assert len(cut_p) == 1, 'one cut of the approved picture is passed in'
+        beside = [(f'TAKE {n}', plate)] + ([(tr['the_look'].get('short') or 'THE PLATE BEFORE', look)] if look_is_plate else [])
+        for o in colour['others']:
+            o_raw = open(os.path.join(HERE, o['file']), 'rb').read(); assert sha(o_raw) == o['sha256'], ('a plate named for its colour is not the file named', o['file'])
+            beside.append((o['short'], Image.open(io.BytesIO(o_raw)).convert('RGB')))
+        got_c = {'THE APPROVED PATH': stone(Image.open(os.path.join(HERE, cut_p[0]['file'])).convert('RGB').crop(t7c.PATH_BOX), t7c.BREADTH_CUT), **{k: stone(v, t7c.BREADTH_TAKE) for k, v in beside}}
+        made['colour'] = {'a_slab_px_is': "a px that is no seam px by ward_take7_input.py's sieve and no green px by ward_take11_input.py's sieve of the green", 'the_cut': cut_p[0]['file'], 'the_paths_box_of_the_cut': list(t7c.PATH_BOX),
+                          'the_breadth_of_the_sieve_px_on_the_cut_and_on_a_plate': [t7c.BREADTH_CUT, t7c.BREADTH_TAKE], 'green_over_red_and_blue_by': t11c.GREENER, 'measured': got_c}
+        colour_words = (f"{colour['why']} A SLAB PX is a px that is no seam px (ward_take7_input.py's sieve, as in PICK 5) and no green px (its green over its red and over its blue by {t11c.GREENER} or more: ward_take11_input.py's sieve of the green). "
+                        f"THE APPROVED PATH is the box {list(t7c.PATH_BOX)} of the cut passed in (ward_take7_input.py's PICK 1). THE MEAN COLOUR OF THE SLAB PX, then its red over its blue, then the share of the px that are slab px: "
+                        + '; '.join(f"{k} {v['mean_colour_of_the_slab_px']}, {v['red_over_blue']}, {v['the_slab_px_share']}" for k, v in got_c.items())
+                        + ". WRITTEN, NOT ASSERTED. NOT MEASURED: the light the path lies in on the approved picture; whether its box holds slabs alone.")
     whole = lambda im: im.resize((WHOLE_WIDE, round(im.height * WHOLE_WIDE / im.width)), Image.LANCZOS)
     def px_twice(v, cut=TWICE):
         c = v.crop(cut); return c.resize((c.width * 2, c.height * 2), Image.NEAREST)
@@ -274,6 +300,7 @@ def build(n):
                "the ward without the ring; other windows than the iPad; the closer view; how the game would lay it (no file of src moves before the look sample)."),
               *([('THE LEVEL COURSES, MEASURED BY THIS SCRIPT (PICK 5)', level_words)] if level else []),
               *([("THE JOINT BY THE RING'S LEVEL LINE, MEASURED BY THIS SCRIPT (PICK 6)", line_words)] if line else []),
+              *([('THE COLOUR OF THE STONE BESIDE THE APPROVED PATH, MEASURED BY THIS SCRIPT (PICK 7)', colour_words)] if colour else []),
               ('TAKES', tr['takes']),
               ('SEEN ON THIS PAGE, AND MY PICKS', faults or 'NOT YET WRITTEN.')]
     blocks_look = [("THE APPROVED PICTURE (key LA1), px untouched: the cut that was passed in", [[("Approved by Brandon: the bridge, the path of slabs to it and the meadow.", second, [])]]),
