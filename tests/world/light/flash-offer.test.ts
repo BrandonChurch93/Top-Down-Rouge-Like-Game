@@ -67,7 +67,8 @@
 //      The fallback as laid is measured as a thing of its own, held by tests/world/light/flash-fallback.test.ts.)
 //
 // The bar's block and its share are the lead's (fb53), kept in the offer's file with his words, typed in no line
-// here; the guide's own terms (the field, its quarter) are read from each record's terms. No number of the game
+// here; the guide's own terms (the field, its quarter) are read from each record's terms. The two levels of (a)
+// are the lead's counts, typed once below beside his words (l.6 and l.7 above). No other number of the game
 // is here. Not about the view: no bed is laid.
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -183,8 +184,11 @@ const standingOf = (word: string): Standing => {
  * The two levels of (a), in the lead's words quoted at l.6 and l.7 above: "on level 1 and on level 5". They are his
  * counts of the levels of the land, typed here beside his words and held by the first case and its control; the
  * offer's file holds no key for them, since a file that names its own bar holds nothing.
- * A WORKING PICK of this seat inside its piece (the second reader's question of Dec 14, 2026, 2:25 PM MT);
- * the undo: this line, the one loop of askLevels that reads it and the control of the first case go out.
+ * PICK (a WORKING one of this seat inside its piece; kit/03-METHOD.md l.152 to l.154 name the light; the levels
+ * its offer is asked on are the lead's, his fb53 (a) of Dec 11, 2026, quoted at l.6 and l.7 above):
+ * the two levels stand in this test, typed once, and in no key of the offer's file. The second reader asked
+ * where they stand (Dec 14, 2026, 2:25 PM MT) and ruled that the word opens its sentence (2:59 PM MT).
+ * The undo: the const below, the one loop of askLevels that reads it and the control of the first case go out.
  */
 const LEADS_LEVELS = ['1', '5'] as const;
 
@@ -198,6 +202,8 @@ const askLevels = (stretches: Stretch[]): void => {
   expect(levels.every((l) => l.toUpperCase().startsWith(`${offer.land}.`))).toBe(true);
   // the computer first: each level named has its stretch there
   for (const level of levels) expect(stretches.some((s) => s.level === level && s.window === 'wide'), `${level} on the computer`).toBe(true);
+  // and the two the lead names, each with its stretch on the computer (a find of this seat's sweep of its own tests, Dec 14, 2026)
+  for (const n of LEADS_LEVELS) expect(stretches.some((s) => s.level.toUpperCase() === `${offer.land}.${n}` && s.window === 'wide'), `level ${n} of ${offer.land}, which the lead names (fb53, (a)), on the computer`).toBe(true);
 };
 
 /** The lights the stretches' records hold: every word of a record but the game without the light. */
@@ -219,6 +225,8 @@ const triedFaults = (list: Tried[]): string[] => {
       faults.push(`${t.word}: lays more transitions than the game in a place, and the file does not say where that was said to the lead (fb54, term 2)`);
     }
   }
+  // no light of the records is left out of the list (a find of this seat's sweep of its own tests, Dec 14, 2026)
+  for (const word of measured) if (!list.some((t) => t.word === word)) faults.push(`${word}: measured in a record of a stretch, and not named among the lights tried`);
   if (nothingLaid) {
     // no light pass at all, the game as on main: no look is laid, nothing is laid over the game, and no light is offered
     expect(offer.light.look, 'the game without the light names no look').toBeNull();

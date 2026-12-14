@@ -174,6 +174,13 @@ function bed(view: 'one' | 'data' = 'one'): Sim {
   }
   throw new Error(`no step of the first ${WAIT_S} s holds a live shape of a weapon and a body in view`);
 }
+/** The bed ridden on until a gem lies in the view beside a live shape (the walk of the case of the gems' light, lifted as it stood there); the case asks that it does. */
+function bedWithGem(): Sim {
+  const sim = bed();
+  const hz = settingNumber('sim_step_hz');
+  for (let k = 0; k < WAIT_S * hz && !(ready(sim.state) && gemInView(sim.state)); k++) sim.step([]);
+  return sim;
+}
 function ready(state: State): boolean {
   return state.run.overlay === null && state.shapes.some((s) => s.phase === 'live') && inView(state).length > 0;
 }
@@ -476,9 +483,7 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
 
   it('on the first land, a day land, a gem gives no light: the table and the glow are those of gems that give none, and a light that gives nothing is not counted', () => {
     // the bed ridden on until a gem lies in the view beside a live shape
-    const sim = bed();
-    const hz = settingNumber('sim_step_hz');
-    for (let k = 0; k < WAIT_S * hz && !(ready(sim.state) && gemInView(sim.state)); k++) sim.step([]);
+    const sim = bedWithGem();
     const state = sim.state, view = viewOfState(state, 1920, 1080);
     expect(ready(state) && gemInView(state), 'the bed: a live shape, a body and a gem in the view').toBe(true);
     const own = landLook(levelId(state.meta.level))!;
@@ -753,7 +758,7 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
     const alike = (a: number[], b: number[]): boolean => a.length === b.length && a.every((v, k) => Math.abs(v - b[k]!) <= 1);
 
     it('Effect brightness: a weapon\'s light is its light times the slider, a gem\'s is not touched, and the start is the setting\'s own', () => {
-      const sim = bed();
+      const sim = bedWithGem();
       // a find of this seat's sweep of its own tests, Dec 14, 2026: the gem's half of the title is asked of something only where the bed holds a gem in the view
       expect(gemInView(sim.state), 'the bed: a gem lies in the view, so that a gem\'s light is asked of something').toBe(true);
       const start = settingNumber('vfx_brightness_pct');
@@ -766,7 +771,7 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
       expect(alike(bytesOf(sim, dusk, { brightnessPct: half }), whole), 'and that is not the whole light').toBe(false);
       // at nothing of the slider the gems still light: the table is the one of a weapon that gives no light
       expect(bytesOf(sim, dusk, { brightnessPct: 0 })).toEqual(none);
-      expect(none.some((v, k) => k % 4 !== 3 && v !== none[k % 4]), 'a gem lights its place without the weapon').toBe(sim.state.field.gems.length > 0);
+      expect(none.some((v, k) => k % 4 !== 3 && v !== none[k % 4]), 'a gem lights its place without the weapon').toBe(true);
     }, RIDE_MS);
 
     it('Flashing: off lays none of a weapon\'s light, reduced the look\'s share of it, on all of it', () => {
@@ -945,6 +950,7 @@ describe('the light and the grade of a level (kit/03-METHOD.md l.152 to l.154; k
   }, RIDE_MS);
 
   it('the map covers the whole view, at the closer start of the field and at the whole view', () => {
+    // v.shakeL is nought here by viewOfState (src/world/light/table.ts l.94): this case asks the cover of a view held still; the cover of a view grown by a shake is asked on a ride, tests/world/light/light-ride.test.ts l.220 to l.225 and l.309
     for (const view of ['data', 'one'] as const) {
       const sim = bed(view);
       const light = createLevelLight();
