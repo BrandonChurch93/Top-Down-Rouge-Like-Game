@@ -391,9 +391,20 @@ function chainFaults(steps: readonly Step[]): string[] {
  * The real modules, but the window given at EVERY closing of a reward, onto another too: the rider's own
  * answer to the loop's call is made by the cards and the chests as soon as their reward closes. The third
  * control's, ridden till a reward closes onto another and his safety moves there.
+ *
+ * His view is `chainView`'s: a view of 1 as before where it holds such a closing with the window past his
+ * safety, the data's own start only where it holds none. Since the chase ends at the touch (row O969,
+ * the head 8d451c07b273bb33c629494be346ffe97ed9eecb) the rides of the bed moved: at a view of 1 the one such
+ * closing of the bed's first seed finds his safety the whole window ahead already, the call moves nothing
+ * there, and the control rode to his run's end as the fighter does (MEASURED Dec 14, 2026 at eb11f0f3: this
+ * clause's own ride, and probes 1 and 2 of row O969). The game stands and the watch gives ground (the lead's
+ * rf160 (3), the second of the three, Dec 14, 2026, 7:49 AM MT). The clause rests on the lines this file's
+ * head names, GAME-PLAN-exact-rules.md l.29 (B5), l.61 (D8) and l.230 (J24), which name no view; every
+ * expect of it stands for every seed of the bed, and the guard that nothing is held stands with one more
+ * before it.
  */
-function chainControl(seed: number): Step[] {
-  return once(`chain control ${seed}`, () => {
+function chainControl(view: View, seed: number): Step[] {
+  return once(`chain control ${view} ${seed}`, () => {
     const real = buildModules();
     const modules: Modules = {
       ...real,
@@ -412,9 +423,19 @@ function chainControl(seed: number): Step[] {
         },
       },
     };
-    return ride(KEPT.one, seed, { ...WHOLE, modules, pauseAt: null, stopAt: (s) => closedOntoOne(s) && s.safe1 !== s.safe0 });
+    return ride(KEPT[view], seed, { ...WHOLE, modules, pauseAt: null, stopAt: (s) => closedOntoOne(s) && s.safe1 !== s.safe0 });
   });
 }
+
+/**
+ * The view the third control of a seed is ridden at: a view of 1 first, the data's own start after it, the
+ * first of the two at which a reward of the seed's fighter closes onto another with the window reaching past
+ * his safety. Only there can a knight given the window be told from the fighter; where his safety stands the
+ * whole window ahead already, or further, that call moves nothing. None, where neither view holds such a
+ * closing: clause (11) falls on that.
+ */
+const CHAIN_VIEWS: readonly View[] = ['one', 'own'];
+const chainView = (seed: number): View | undefined => CHAIN_VIEWS.find((view) => fighter(view, seed).some((s) => closedOntoOne(s) && s.tick0 + OVER > s.safe0));
 
 const shown = (faults: readonly string[]): string => `${faults.length} such; the first: ${faults.slice(NONE, SHOWN).join('; ')}`;
 const sum = (list: readonly number[]): number => list.reduce((n, x) => n + x, NONE);
@@ -561,18 +582,20 @@ describe('the safety when the rewards close, on the real loop (GAME-PLAN-exact-r
     });
   });
 
-  describe.each(BED_SEEDS.map((seed) => ({ seed })))('THE RED CONTROL OF THE CHAIN at a view of 1, seed $seed', ({ seed }) => {
+  describe.each(BED_SEEDS.map((seed) => ({ seed })))('THE RED CONTROL OF THE CHAIN at a view of 1, or at the data\'s own start where a view of 1 holds no closing onto another with the window past his safety, seed $seed', ({ seed }) => {
     it('(11) a knight given the window at every closing, onto another reward too, built here from the rider\'s own answer: where a reward closes onto another his safety moves with no world tick run, and the readings of clauses (4) and (5) tell it; till there his ride is the fighter\'s, on whose ride that same call moved nothing', () => {
-      const steps = chainControl(seed);
+      const view = chainView(seed);
+      expect(view, 'at neither view does a reward of this seed close onto another with the window reaching past his safety: no control can be told from the fighter, and nothing is held').toBeDefined();
+      const steps = chainControl(view!, seed);
       const last = steps[steps.length - ONCE]!;
-      expect(last.end, 'the control rode to his run\'s end and no reward closed onto another with his safety moved').toBe(null);
+      expect(last.end, `the control rode to his run's end at ${VIEW_NAME[view!]} and no reward closed onto another with his safety moved`).toBe(null);
       expect(closedOntoOne(last)).toBe(true);
       expect(last.worldTick).toBe(false);
       expect(last.safe1).toBe(Math.max(last.safe0, last.tick0 + OVER));
       expect(last.safe1).toBeGreaterThan(last.safe0);
       expect(chainFaults(steps).length).toBeGreaterThan(NONE);
       expect(stillFaults(steps).length).toBeGreaterThan(NONE);
-      const twin = fighter('one', seed);
+      const twin = fighter(view!, seed);
       const before = (list: readonly Step[]): string[] => readsOf(list.filter((s) => s.tick1 <= last.tick0));
       expect(before(steps).length).toBeGreaterThan(NONE);
       expect(before(steps)).toEqual(before(twin));
