@@ -1,5 +1,59 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 13, 5:30 PM MT: rev 331 made, pushed and handed in; the ten oldest sent; what waits for rev 332
+
+Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was read or ridden by me. No PICK of the plan was made by me; my picks below are picks of the list, each with its reason.
+
+### MEASURED by me in this stretch
+
+- OWED rev 331 = 69a293205185a663dee1cedcca949d0adb11dafd on agent/phase2-map, one commit over 321a743ed5048203b0d726604327e0fa52fa4a75, pushed 5:26 PM MT, Dec 13 and read back by ls-remote. Main was 48c727d8190b75617725200e34f229c76987478a by ls-remote at 5:21 PM and at 5:26 PM, and again in the call that pushed this record.
+- The trailer check before that push, from the full sha of main to HEAD: 40 commits, none without the trailer, none with two.
+- By script on the store of rev 331 (md5 b6166da9d4bd4de63fcd6a0239360324): 3,831 rows, 1,629 open (another owner 198, the lead 489, the phase 118, Brandon 121, nothing 578, not owed 125); 14 new rows, O3828 to O3841; 18 closes; 25 cells written anew; 104 lines of my ledger and 670 lines of readers sheets laid on 349 open rows.
+- The page 25,981,522 B, the left file 41,917,403 B (its bound is 50 MB: it must be cut at rev 332), the second left file 4,265,508 B.
+- By my search of two ride sheets (floor reader 10's LOT BMX, floor reader 1's LOT BJA): each names the tree 48c727d8190b75617725200e34f229c76987478a for the ride that O1613's close rests on. The rides themselves are their riders': STATED.
+- The record before this one was pushed 5:12 PM MT, Dec 13: 7d20f3fdbb8652ccac5ffa1b5636a9fb50465d0e on agent/parts, read back.
+- Free disk 6518 MB at the writing of this record.
+
+### MY PICKS of this stretch that reach a row or the list (each with its reason)
+
+- CLOSED at rev 331, on two readers each and a ride of main the sheets name: O3119, O3161 (floor reader 8's LOT CCT, floor reader 4's LOT CFU; floor reader 10's rides of LOT CBM), O1613 (the sample mapper's LOT CDX, floor reader 8's LOT CFK on one condition, which the two ride sheets meet). Reason: the lead's kp71, a close names the line that was run.
+- CLOSED at rev 331 on the lead's word by its tag: O2141 (sh3bu (1); its head is NOT under main, so the landing is counted apart by kp49); fourteen rows of list D of kp77. None of the eighteen bore the mark or stood on the look list.
+- NOT CLOSED, against the list of my record before this one: O3459. Of the three judges the lead asked, the pairing has no ride in the row; by pm273 a close that rests on a line not run stays open.
+- HELD from list D until rev 332: O1441, O2517, O1167. Floor reader 3's three lines on them came at 5:25 PM, after the freeze: O1441 and O2517 close as rows of the list; O1167 stands in a part of kp77 I do not hold, and is asked of the lead with my pick (it closes with the two).
+- FOUR ROWS turned from nothing to the lead's column (O3819, O3825, O2143, O3765): each cure stands on a head that is not under main by its owner's word; what is left is a landing.
+- O3829 bears NO mark of the first ten minutes at rev 331: the lead's gp254 orders its cure and is silent on the mark, and a mark is his to set. Asked, my pick yes.
+- The ten oldest of kinds (c) to (f) for the lead, after O2514: O2525, O2553, O2557, O2572, O2582, O2583, O2604, O2605, O2606, O2610; O2527 and O2565 left out because his word is given on each. Where no reader gave a pick the pick is mine and is said to be mine (O2553, O2582).
+
+### MY FAULTS of this stretch
+
+- The cell of the marked row O2673 stood cut short since rev 320: mended at rev 331.
+- List D of the lead's kp77 lay unlaid since rev 316.
+- The page of rev 331 was made 33 minutes after its freeze.
+- Two faults of my own extraction, both found before the page was made: the first sheet of a lot of floor reader 7 was laid beside the sheet that replaced it, and six ride sheets of floor reader 10 that came in one mail were passed over. The store was built again.
+- My record of 5:12 PM named O3459 among the closes of rev 331; it is not closed (above).
+
+### NOT DONE
+
+- Rev 332: not frozen. It holds what came after 4:53 PM: row O3842 and its lists; the closes of O1441, O2517 (and O1167 on the lead's answer); O1426's turn with the lead's words; the heads handed in on O2627, O1428, O3833, O3841, O3827; the readers' lots since the freeze; a possible row for one file of the boss sweep that is skipped whole in a plain run (the ledger, the store and the reserved rows are to be read first).
+- Four lines I owe by my own picks of the ten: the contract builder's line on O2572, the prober's on O2583, two rides for floor reader 10 on O2557, the strike in the head of O2605.
+- Two answers that floor reader 5's CGD names (O286, O575); one line to the owner of O599; one line to floor reader 9 on O3595; O2751's close by kp67 against its mark.
+- The kinds (a) to (f) are marked in no field of a row; the F items of the scaffold builder's steps 10 to 16 and of his pass 2; floor reader 8's six points of LOT CCS; floor reader 4's (5) and floor reader 7's LOT CGS; the carried cells and mends as section 6 of the page names them.
+
+### My picks and what I sent, as the ledger holds them (each pick with its reason; the plan line where one stands)
+
+- KEEPER, Dec 13 (clock read 5:13 PM MT, Dec 13): the record pushed 5:12 PM (the line above). Two low mails ledgered, no letter. NOW: rev 331 is made. Counters: next pick 2757; next lot CIF; next free row O3843; next letter copy m610; next batch 1594.
+
+- KEEPER, Dec 13 (clock read 5:24 PM MT, Dec 13): fifteen mails ledgered, no letter: no reader is without a lot (floor reader 4: CHP, CHR; floor reader 5: CGG, CGH; floor reader 8: five; the sample mapper: five; floor reader 10: K1's two, then CIE). LIST 100 laid into the row set aside as O3842. MINE, owed: floor reader 4's (1) of LOT CHO on row O2751 (one read of my ledger of that hour); the turns of a column he names in LOTS CHO and CHN. REV 331: its store is made a third time (the first sheet of floor reader 7's LOT CEX taken out, his second replaces it; floor reader 10's six sheets of rides CGU to CGZ laid, which the script had passed over because my ledger's head of them reads '+six files': MY FAULT, found before the page was made); the page is being made. Counters: next pick 2757; next lot CIF; next free row O3843; next letter copy m610; next batch 1595.
+
+- KEEPER, Dec 13 (clock read 5:25 PM MT, Dec 13): five mails ledgered, no letter: no reader is without a lot. MINE, owed: my own word on the fold of row O3082 and my picks that rows O2453, O2776, O2777 and O2956 quote (floor reader 7's LOT CGS; floor reader 4's four rows are the same debt). Counters: next pick 2757; next lot CIF; next free row O3843; next letter copy m610; next batch 1596.
+
+- REV 331 PUSHED 5:26 PM MT, Dec 13 (clock read in the call of the push): OWED rev 331 = 69a293205185a663dee1cedcca949d0adb11dafd on agent/phase2-map, one commit over 321a743ed5048203b0d726604327e0fa52fa4a75, read back by ls-remote; main 48c727d8190b75617725200e34f229c76987478a by ls-remote before and after the push; the trailer check from that full sha to HEAD: 40 commits, none without the trailer, none with two; 3,831 rows, 1,629 open; 14 new (O3828 to O3841); 18 closes (O2141, O3119, O3161, O1613, and fourteen of list D of the lead's kp77); the store store.rev331.pushed.json md5 b6166da9d4bd4de63fcd6a0239360324; the page 26.0 MB, the left file 41.9 MB, the second left file 4.3 MB; whole npm test, tsc, build NOT RUN; free 6,518 MB.
+
+- KEEPER, Dec 13 (clock read 5:28 PM MT, Dec 13 in the call that wrote the letter, the sending in a later call): REV 331 IS PUSHED (the line above) and HANDED IN to the lead by its full sha, HIGH, fifteen lines (m610): the counts MEASURED by script, the whole run named NOT RUN, four questions each with my pick (Q1 the mark of O3829: yes; Q2 O1167 closes at rev 332 with O1441 and O2517; Q3 the marks of O3387, O3401 and O2751 stay until his line; Q4 O2664 and O2665 close at rev 332, a play review's term being a door; the turns of O437, O438, O447 laid at rev 332). Five mails ledgered. MY PICK, on floor reader 3's three lines: O1441 and O2517 close at rev 332 as rows of list D (what his lines leave beside the close is said in the close); O1167 with them unless the lead says otherwise (Q2). The batch head now reads the store of rev 331 as pushed. Counters: next pick 2757; next lot CIF; next free row O3843; next letter copy m611; next batch 1597.
+
+- KEEPER, Dec 13 (clock read 5:30 PM MT, Dec 13 in the call that wrote the letter, the sending in a later call): SENT 5:29 PM: the hand-in of rev 331 to the lead, HIGH, delivered (m610). NOW WRITTEN: the next ten oldest of kinds (c) to (f) to the lead, low (m611), each with the pick and whose it is: O2525, O2553, O2557, O2572, O2582, O2583, O2604, O2605, O2606, O2610; left out and said so: O2527 (the lead's word is given: my close, rev 332) and O2565 (one judging of a stored ride left, K1's). MINE BY THOSE PICKS: one line to the contract builder on Hazard.pieceOf (O2572), one line to the prober on the git cure (O2583), two rides for floor reader 10's next lot (O2557), the recovery's half struck from the head of O2605. Three mails ledgered. Counters: next pick 2757; next lot CIF; next free row O3843; next letter copy m612; next batch 1598.
+
+
 ## Dec 13, 5:12 PM MT: readers dealt (picks 2753 to 2756), row O3842 set aside and grown, rev 331 not yet made
 
 Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by me; my picks below are picks of the list, each with its reason.
