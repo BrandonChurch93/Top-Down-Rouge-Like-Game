@@ -2,6 +2,55 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 13, 2026, 6:51 PM MT (clock read): A REHEARSAL IN SCRATCH (the lead's sh3bw (3)): THE CAPS HEAD LAID OVER THIS HEAD ON A COPY, AND WHAT IS LEFT FOR THE DAY OF THE TRUE MERGE
+
+STATED AS A REHEARSAL throughout: nothing committed, no name made or moved, nothing pushed, nothing fetched; the copy goes out on K1's word.
+
+### What was ridden
+- My head ea0ecf3e576f0b2195a47a32de659e6a0d3511dc copied to /tmp/b/reh (reh.sh copy, 07d0b359), then the caps head
+  013697aa455e111152233a156f4ebbe456ba0eaa laid over it (reh.sh lay): its 2,141 paths under src/ and tests/ (2,127 added, 14
+  turned; 58,091,101 B), each proven by id against the caps head's tree. One base eb31f55a; the caps head takes no path away.
+- THE ONE CLASH under src/ and tests/: tests/ui/turned-pieces.test.ts, the caps head's WHOLE FILE taken (not its side of one place).
+- NOT LAID, 2,132 paths: pipeline/compose 2,130 (layouts 2,125; moments 2; lay.py; device_twins.py; README.md), parts/SCREENS.md 1,
+  work/reports/pipeline_builder.md 1. Three of them clash with my head and stood as mine. That no ride read one of them is a STATIC
+  read (the closure of the two tests, the setup file and vite.config.ts: 651 files, the same print on my head and on the laid copy;
+  globs not followed), checked by floor reader 5 against the list: STATED, not traced.
+- The rides gave the config's check my store to read (GIT_DIR): those reads answer for MY head, not for the meeting. After each
+  ride: files under my clone's .git newer than the mark 0, index and HEAD the same sum.
+
+### MEASURED on the copy (each alone, once)
+| file | my tree alone (control) | the caps head laid over |
+|---|---|---|
+| tests/app/caps-follow-the-device-doors-and-ending.test.ts | 24 failed, 38 passed of 62 | 5 failed, 57 passed of 62 |
+| tests/app/caps-follow-the-device-on-phones.test.ts | 56 failed, 33 passed of 89 | 2 failed, 87 passed of 89 |
+| tsc (the copy as laid, not the meeting) | | exit 0, 0 lines |
+
+### WHAT TURNS GREEN by the caps head's data alone (73 of 80)
+The doors file: A. the Credits (7), Delete save (3), Import save (3), the road B. on a keyboard and on the xbox and nintendo
+controllers (5 of 7), Remap keys' legend by a keyboard on the iPad (1 of 4). The phones file: 54 of 56.
+
+### WHAT IS LEFT (7 tests, two faults; both in the program half, both in files of mine)
+1. THE CONFIRM CAP OF THE ROAD KEEPS THE LETTER "A" UNDER A PLAYSTATION CONTROLLER (4 tests: the road B. on wide and on the iPad;
+   the road on each phone). Screens: Mount won, the ending, the Credits' first viewing. THE CAUSE IS READ, NOT MEASURED (no cure was ridden). Read on the copy: the caps head's pad twins
+   bear `cap A` before a line whose text key is `menu.mount_won.continue`, `menu.common.continue`, `menu.credits.to_map`;
+   src/ui/device-caps.ts l.74 `FIXED` names as Confirm's lines `menu.common.confirm` and `menu.map.enter` alone, so the cap is
+   not told the family's Confirm (Back's is: it draws the circle). CURE, mine, on the day: those three keys into `FIXED` as
+   Confirm's, red first by the two files themselves. PICK to be marked at the line (pick 2 of that file, widened).
+2. REMAP KEYS' LEGEND UNDER A CONTROLLER ALONE ON THE COMPUTER IS STILL TOLD Enter AND Esc (3 tests, one a family). The caps head
+   carries `list_pad_not_approved_computer.json` with the controller's caps in its legend; what is drawn is the keyboard's
+   legend. WHERE in the program it is lost: UNKNOWN, not read to the line (src/ui/binders/remap_keys.ts lays its own moment by
+   the device of its view, `MOMENT`; src/app/roads.ts `remap_keys.moment`). It is row O3444's ground, which waits on the data
+   builder's src/ui/key-caps.ts (row O3174), not under my head.
+
+### For the day of the true merge
+- ONE true merge of the owner's whole caps piece on a new name, after the lead's GO, on the main the tenth leaves.
+- The four clashing paths are then met for true: parts/SCREENS.md (2 places), pipeline/compose/README.md (not readable in my
+  store: 5 texts of the caps head's tip are lacking and must be fetched on K1's line), tests/ui/turned-pieces.test.ts (1),
+  work/reports/pipeline_builder.md (1). The rehearsal took none of them by hand.
+- Then: the two files alone (looked for: 5 and 2 failed, as here), cure 1 red first, cure 2 with row O3444; the other reds of
+  the line ridden again, since the laid twins may move them (NOT RUN in the rehearsal: every other test file).
+- Rows O3170 and O3171 stay open until the two files read green on a head that lies under main (the lead's sh3bw (4)).
+
 ## Dec 13, 2026, 6:21 PM MT (clock read): ROWS O3170 AND O3171 BEGUN (the keeper's pick of 6:02 PM MT: "O3170 NEXT, THEN O3171"): THEIR FINDER'S TWO FAILING TESTS STAND UNDER THIS HEAD BY TWO JOINS, EACH RED BY INTENT, RIDDEN HERE; NO FILE OF THE GAME MOVES. AND THE SMALL PAIR OF J109, MADE BY THE LIVE DOOR, WITH A FIND IN THE CARRIED FILES OF THE FIXED MOMENT
 
 Over e67a63d341fe2fd800b18e2003e6dc54fd2753fb. Two merge commits: 6067d5991b283a198ef41d1bee7e91f40737b63d (parents e67a63d3 and 0cab1aade386950f823478f31598a595dff61784, floor reader 8's head of row O3170) and e26817b4c6614561f155422157513b2db070dd39 (parents 6067d599 and 64500e237f3b3c7538118127807b7d292e6eb1e0, his head of row O3171); then this record, its own commit. Every ride named here: ONE test file alone, niced, nothing beside, free 3,480 MB or 3,479 MB (read from each print).
