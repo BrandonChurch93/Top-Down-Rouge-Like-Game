@@ -196,12 +196,50 @@ export function makeStaticShapes(): Record<StaticShape, GraphicsContext> {
 }
 
 /**
- * A shape made for its numbers, of outer radius 1 at angle 0: an annulus by its inner share (p0); a sector
- * by its half angle in radians (p0) and its inner share (p1).
+ * The four corners of a cut box (`fadeCut`, `boxCut`; src/contracts/world.ts, WorldShape; row O3598), as x, y
+ * pairs: the box one long and one wide about its middle, ONE corner of each end drawn in toward the middle
+ * along x. `p0` is the near end (x = -1/2), `p1` the far end (x = +1/2), each a share of the length: a plus
+ * number draws in the corner at y = +1/2, a minus number the corner at y = -1/2, 0 none.
+ * PICK (the scene's builder, the form settled with the marks' painter on Dec 13, 2026, 6:54 PM MT): a number
+ * is held between -1 and 1, so the cut only takes away; two corners of one side that would cross are held
+ * where they meet, each giving way by its own share; a number that is no number is 0. To undo: this
+ * function, its branch in makeDynamicShape below, the two names in table.ts, measure.ts, view.ts and
+ * src/contracts/world.ts, and tests/scenes/level/fade-slant-shape.test.ts.
+ * PICK (the scene's builder, the same day): any numbers are taken as they are asked, none rounded to a ladder of
+ * slants; the view makes ONE outline for each pair asked and keeps it as it keeps a ring's (view.ts,
+ * dynamicShape, DYNAMIC_SHAPES_KEPT). What the made outlines cost is NOT MEASURED. To undo: round p0 and
+ * p1 to steps in view.ts, dynamicShape, for these two names.
+ */
+export function cutBox(p0: number, p1: number): number[] {
+  const near = Number.isFinite(p0) ? Math.min(Math.max(p0, -1), 1) : 0;
+  const far = Number.isFinite(p1) ? Math.min(Math.max(p1, -1), 1) : 0;
+  let nearPlus = Math.max(near, 0);
+  let farPlus = Math.max(far, 0);
+  let nearMinus = Math.max(-near, 0);
+  let farMinus = Math.max(-far, 0);
+  if (nearPlus + farPlus > 1) { nearPlus /= nearPlus + farPlus; farPlus = 1 - nearPlus; }
+  if (nearMinus + farMinus > 1) { nearMinus /= nearMinus + farMinus; farMinus = 1 - nearMinus; }
+  return [-0.5 + nearMinus, -0.5, 0.5 - farMinus, -0.5, 0.5 - farPlus, 0.5, -0.5 + nearPlus, 0.5];
+}
+
+/**
+ * A shape made for its numbers. Of outer radius 1 at angle 0: an annulus by its inner share (p0); a sector
+ * by its half angle in radians (p0) and its inner share (p1). One long and one wide about its middle: a cut
+ * box by the slants of its near end (p0) and its far end (p1), `fadeCut` filled by the ramp of `fade` laid
+ * as on the whole box, `boxCut` white.
  */
 export function makeDynamicShape(shape: DynamicShape, p0: number, p1: number): GraphicsContext {
   const ctx = new GraphicsContext();
-  if (shape === 'annulus') {
+  if (shape === 'fadeCut' || shape === 'boxCut') {
+    if (shape === 'boxCut') ctx.poly(cutBox(p0, p1)).fill(WHITE);
+    else {
+      // The ramp as `fade` wears it (BUILD.fade above): the near edge of the WHOLE box on the middle of the
+      // first step and its far edge on the middle of the last, whatever the cut takes away.
+      const ramp = fadeRamp();
+      const span = 1 / (ramp.source.width - 1);
+      ctx.poly(cutBox(p0, p1)).fill({ texture: ramp, color: WHITE, textureSpace: 'global', matrix: new Matrix(span, 0, 0, 1, -0.5 - span / 2, -0.5) });
+    }
+  } else if (shape === 'annulus') {
     const inner = Math.min(Math.max(p0, 0), 1);
     if (inner <= 0) ctx.poly(round(64)).fill(WHITE);
     else ringOf(ctx, inner, 1, 8, 12);

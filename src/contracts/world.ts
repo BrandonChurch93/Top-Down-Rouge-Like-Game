@@ -1334,11 +1334,22 @@ export interface WorldItem {
  * about. ONE part of the picture. No `p0`, no `p1`. (The scene's builder's sentence of Dec 7, 2026, 5:38 AM
  * MT, asked by the marks' painter, MARKS 109: the faded ends of a mark's rim, one part an end in place of
  * three steps; the lead's row of Dec 7, 5:20 AM MT.)
+ * fadeCut: the box as `fade` lies, the ramp of the WHOLE box unchanged under it, with its ends cut aslant.
+ * boxCut: its flat twin, the box as `box` lies, one strength all over, with the same cut. For both, `p0` is
+ * the NEAR end (x = -1/2) and `p1` the FAR end (x = +1/2): how far ONE corner of that end is drawn in toward
+ * the middle, along x, as a share of the length. A plus number draws in the corner at y = +1/2, a minus
+ * number the corner at y = -1/2; 0 or absent is a square end, so both 0 is the picture of `fade` or of `box`.
+ * The cut only takes away: no corner lies past either end, and two corners of one side that would cross are
+ * held where they meet. A negative `sx` turns the shape about in x alone, as it does `fade`: `p0` stays the
+ * end where the strength is whole, and a plus number still draws in the corner at y = +1/2. Any numbers; the
+ * scene makes an outline for each pair asked. (The lead's pr289 (1) and scene253 of Dec 13, 2026, 6:57 PM
+ * MT, row O3598: the form settled by the scene's builder with the marks' painter, for a fade that goes
+ * round a bend in more runs than one. To undo: the two names and these words.)
  */
 export type WorldShape =
   | 'disc' | 'discBig' | 'half' | 'edge' | 'edgeThin' | 'dash' | 'arena' | 'box' | 'tri' | 'diamond' | 'tile0' | 'tile1' | 'tile2'
   | 'd0' | 'd1' | 'd2' | 'd3' | 'd4' | 'd5' | 'd6' | 'd7' | 'd8' | 'd9'
-  | 'annulus' | 'sector' | 'fade';
+  | 'annulus' | 'sector' | 'fade' | 'fadeCut' | 'boxCut';
 
 /**
  * Where a painter (and a row of the scene) lays its parts. The parts are drawn in the order they were laid,
