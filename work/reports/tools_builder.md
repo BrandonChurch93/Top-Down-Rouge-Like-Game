@@ -1,5 +1,51 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE TENTH'S WHOLE LIST, MY PART ON THE TIP eb11f0f345d1fb561d9dbec27a161be79327c419, AND THE CURE OF tests/no-clock.test.ts DEALT TO MY SEAT: ONE COMMIT 7399dc1433b6f248ce65745b348eeb6dd1ff776c (Dec 14, 2026)
+
+Every hour read by `TZ=America/Boise date`, all of Dec 14. Every ride alone, niced, nothing beside it on the seat, on my list of 26 lines (md5 f4229a06). Hours of the lay and of the pass are by my notes and by the seat's own prints.
+
+THE LAY (K1's lines of 6:04:02 and 6:11:56 AM; seat text /tmp/g/t10/seat9.sh addf5e47c958a3e1ca0715f29f326d4a; my part part10.tools.txt 0d2013cc00724a1868da77dcdeb4b5bf, 493 l.):
+- A STOP told first: three old local names behind origin (agent/tools-record, agent/knight-o3359-cure, main). K1: no stop.
+- MEASURED (lay.out 035f7894, 6:12:03 to 6:12:16 AM): two fetches by full sha; 493 of 493 files of the part on disk; write-tree 80dd8c4abe1596eea3e403e39edf83f7ae12c12b, as looked for. HEAD detached at the tip, name trial/t70.
+- MEASURED: package.json at the tip differs from my head 9d3f9b3a753df76f2c27aca9c882dad74c3bbca3 by one script line (app-checks); the lock is the same blob: no install.
+
+THE ONE PASS (K1's line of 6:49:58 AM: the plain played check of the tip was red, STATED by K1; my part rides once and counts for nothing toward the landing):
+- MEASURED (bash /tmp/g/t10/seat9.sh ride, 6:50:09 to 7:45:04 AM, 3,295 s, exit 1; report10.tools.txt 0fece16f0cdc74419eda369fd044dbf8; ride.json c31e205d under /tmp/n9seat/eb11f0f3): 493 files: 490 green, 3 red; 8,052 tests: 7,892 passed, 2 failed, 156 pending, 2 todo.
+- RED 1: tests/app/new-badge-seen-roads.test.ts, l.91 (pyre_nova not among the seen).
+- RED 2: tests/no-clock.test.ts, l.39: 7 finds: src/scenes/level/dev/helper-ride-page.mjs l.82 and 84; src/world/marks/dev/mutants/run.mjs l.44, 48, 85, 98 and 105.
+- RED 3: tests/ui/binders/refund_confirm.test.ts: the file fails on load (TypeError at src/ui/binders/store.ts l.452:29, columnBannered is not a function).
+- tests/ui/ride-list.test.ts green, 30 of 30.
+- Reported to K1 alone. K1 7:53:09 AM: HOLD: the tree stays laid, nothing rides, nothing is mended, no cause is searched unless dealt.
+
+THE CURE OF RED 2 (K1's road of 8:08:15 AM; taken by my own yes after I named two rules of mine first: src is not mine, and no cure by the seat that found the row; K1 named both to the lead; STATED by K1: the lead gave the yes in the marks painter's stead at 8:04 AM). ONE HEAD, TWO PATHS; the test is not turned (blob f65341f0b44b21da2dd454ffc2141e02374c33f1).
+- The papers (scratch /tmp/g/cure10): scene.new.mjs 3f5e04c5c6ea238bfb5c0fd0808a91dc (101 l., 7,434 B; blob ece9ac5df77fc74d54cc91318ad1158a1e1803bc, turned from 8620b6076577d9358b4ad434d815ec52e6a3adf6), written by the scene builder; marks.run.new.mjs 51d15dda676b9662aef8a07ab0c50d42 (105 l., 7,181 B; blob 6495a0f985e82322f702c01ec335fad663c6f0f7, turned from 599b3170db3ac57a34556063eb6c2e41d5e95000; 5 lines out, 5 in, at l.44, 48, 85, 98 and 105), written by me in scratch. Both read by floor reader 2, who said each STANDS FOR THE LAYING (8:10:13 and 8:13:11 AM).
+- MEASURED (bash /tmp/g/cure10/cure.rides.sh, once, exit 0; print 5a47bab1f05e1ba06da85e979113aea2, 10 l.): both papers laid by cp and proved by hash-object; status 2 lines; tests/no-clock.test.ts alone 8:13:24 to 8:13:26 AM, exit 0, 3 passed of 3; the type check alone 8:13:26 to 8:15:30 AM, 124 s, exit 0, 0 lines.
+- The commit's text cure.msg.txt 1ad9c9d625a8869c26a5647fe0f944cf (27 l.) CLEARED by floor reader 2 8:17:45 AM; K1's YES TO MAKE 8:18:25 AM.
+- MEASURED (bash /tmp/g/cure10/cure.make.sh, once, 8:18:35 to 8:18:47 AM, exit 0; print c6014ae522207bbc59409e5734c7ee36, 11 l.): the child 7399dc1433b6f248ce65745b348eeb6dd1ff776c, ONE parent, the tip; tree 554f577da4321002ea404729751441faab1f13c5; against the tip's: M the two paths, numstat 2 2 and 5 5; the message's md5 the cleared text's; the trailer once and last; no ref written, HEAD not moved.
+- NOT RUN: the two dev tools themselves; the whole list, the build and the page check on the child.
+- THE LEAD, tbl252 (8:20 AM, STATED from his mail): the list of the test is not widened; the cure by the process's own timer stands; the bound for the reader: the timer's value goes to the tool's own log and nowhere else; K1's dealing by copy stands; each piece names in its message who wrote the files and the seat that laid them (K1 8:20:53 AM: the message does).
+- A LOOK floor reader 2 asked before his word (8:24:57 AM), MEASURED by rg, whole word, over the code and json files of src, tests, tools and config (print cure.look.txt fb1506e88546e6d975169ea1f4d6605d, 31 l.; my disk held every such file of the tip: src 7,228 of 7,228, tests 4,688 of 4,688, tools 92 of 92, config 1 of 1): rideMs on 14 lines in 5 files (looked for: l.84 of the one file alone): NOT AS LOOKED FOR, a STOP told to him and to K1 at 8:27:00 AM, no push; o665 in the one file alone (l.19 and 39) and a20 on l.20 of src/world/marks/dev/mutants/ast.mjs alone, none under tests: as looked for. STATED by floor reader 2 (8:28:37 AM): the thirteen other lines are values of those four files' own; none names o665; his looked-for was too narrow.
+- PASSED 7399dc1433b6f248ce65745b348eeb6dd1ff776c by floor reader 2, 8:28:37 AM, with his word on the lead's bound: inside it (the milliseconds of path 2 go by its l.82 into the tool's own results file under out/work/marks/a20, those of path 1 into its own FACTS.json under out/work/scene/o665; both folders git ignores).
+- MEASURED, THE PUSH (bash /tmp/g/cure10/cure.push.sh with the child as its one argument, text 10212c7f1ba64a5dcac3ffaa2c09b5ca, on K1's YES of 8:20:53 AM behind that PASSED; print 864ad6f48bd8e14bf8785c90163d49aa, 12 l.): before 8:29:16 AM, exit 0, ONE line, trial/t70 at the tip, the new name not at origin; push 8:29:23 AM, exit 0, a new branch, forward, no force; after 8:29:25 AM, exit 0, ONE line: the child at refs/heads/agent/cure-t70-no-clock. One try. PICK (in the script's head): the push to the name origin let git note the new name in my clone.
+- STATED by floor reader 2 (his read at origin, 8:30:36 AM): the name holds the child, 1 ahead of the tip and 0 behind; main unmoved at 48c727d8190b75617725200e34f229c76987478a.
+- MEASURED, THE WAY BACK (K1's line of 8:20:53 AM; bash /tmp/g/cure10/cure.back.sh, text a0aa8cbf2d7de48a93691080a67de108; print 578f9c8133c68388ee5262a849e31a89, 6 l.; 8:29:42 to 8:29:46 AM): detached checkout of the child, exit 0, status 0 lines; detached checkout of the tip, exit 0, status 0 lines; the two paths on disk the tip's again. The seat rests on the tip.
+- tb260 to the lead, 8:30:26 AM: the hand-in by the full sha.
+
+THE TWENTY-EIGHTH RECORD (by my notes): its three texts read by floor reader 5 (4:30:18 AM: nothing against them); K1's YES TO MAKE for the way without an index, by name (4:30:27 and 4:32:26 AM); the child fc619e0e7c295691aece075dc479b5f116bed4d1 PASSED by floor reader 5 (4:35:08 AM); pushed 4:35:18 to 4:35:24 AM onto agent/tools-record, as looked for; read back by K1 4:36:38 AM.
+- ONE SMALL WORD of floor reader 5 on that entry, left as it stands: its foot is headed 4:26 AM and the entry cites a mail of 4:27 AM (the lead's kp174).
+
+SCRATCH ON THE SEAT (MEASURED by du -sb, Dec 14, 8:31:57 AM; nothing removed):
+- /tmp/g/lot05 43,580,503 B, 68 entries: closed as it is on K1's line of 4:37:16 AM until the round of the tenth has closed; then K1 rules.
+- /tmp/n9seat 77,599,795 B in five folders (four of the ninth, eb11f0f3 of the tenth); /tmp/g/t10 387,802 B; /tmp/g/cure10 1,438,679 B; /tmp/g/close28 1,015,321 B; /tmp/g/l15 2,376,682 B (it holds my notes and grows).
+
+NOT DONE / NOT RUN: on the cure's head: the whole list, the build, the page check, the two dev tools themselves. The tenth's part of mine rides again on K1's line, on the last tip. Reds 1 and 3 of the pass: not searched by me (K1's hold).
+
+### NOT DONE ON THE SEAT (Dec 14, 8:31 AM)
+- O2076 doubt 3 (tools/gate.mjs l.119, --net=judged): no head; the one run of the page check on main stays behind the renewal on K1's line (I wait on K1 since Dec 13, 5:28 PM); a draft lies in scratch.
+- The tbl249 head (my 5 lines of tests/tools/skips.list.ts out, the text of the test as landed): waits on the lead's word.
+- tests/tools/skipped.kept.json after the last head; the read of the kit builder's row of skips.list.ts; O89 (waits on the lead's GO).
+- Not landed, heads of mine at origin: agent/tools-seventeenth-focus cd44ee4abc1eb2357aeba0c3819b36c8eddf13f2, agent/tools-eighteenth-starter 9d3f9b3a753df76f2c27aca9c882dad74c3bbca3, agent/tools-o3799-hatchets 6ec792ae08478131d7ae8a3f40ec10ebd915800b, agent/tools-o3874-assets-head 81da12e2d00a120c4b6bc0114daaed73157f22f1, agent/tools-o3876-assets-account fed601cdf926836f6695a4828bfa0ec9642ec31d (over the head of O3874). Made by my seat, of other owners' paths: agent/cure-t70-no-clock 7399dc1433b6f248ce65745b348eeb6dd1ff776c.
+
 ## ROW O3876 (the lead's kp171 points 3, 4 and 6, Dec 14, 2026, 3:37 AM MT; the row id given by the keeper 3:39 AM), l.15 OF THE ROOT ASSETS.md AND ITS TEST: THE HEAD agent/tools-o3876-assets-account fed601cdf926836f6695a4828bfa0ec9642ec31d, PASSED AND PUSHED; NOT LANDED
 
 Every hour read by `TZ=America/Boise date`, all of Dec 14. Every ride alone, niced, `--fsModuleCache=false`, nothing beside it on the seat, on my list of 26 lines (md5 f4229a06).
