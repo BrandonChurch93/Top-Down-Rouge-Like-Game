@@ -138,6 +138,7 @@ describe('a ring\'s gates, a working look by code: barred gaps in the wall, and 
     expect(sill.colour).not.toBe(DARK);
     // On the way, from the wall's inner face to the band's outer edge, only the sill lies.
     const mid = RING_GATE.widthL / 2 * (1 - RING_GATE.leaf.share);
+    expect(-mid + STEP, 'the walk over the clear way takes no step').toBeLessThan(mid);
     for (let a = -mid + STEP; a < mid; a += STEP) {
       const angle = gates[1]!.dir + Math.asin(a / R);
       for (const radius of [R, R + BAND / 2, R + BAND]) {
