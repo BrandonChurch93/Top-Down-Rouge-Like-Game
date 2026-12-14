@@ -17,7 +17,7 @@ import { EVENT_FORM, LEVELS_RIDER, capHolds, capLines, everyLevel, levelRide, le
 import type { LevelRide, WindowRule } from '../../bots/levels-ride';
 import { DoubleSim, appRule } from './doubles';
 import { data, read } from './files';
-import { LOOP_MS } from './limits';
+import { LOOP_MS, PACK_MS } from './limits';
 
 const hz = data.stepHz;
 const first = everyLevel(data)[0]!;
@@ -90,7 +90,7 @@ const born = (state: State, n: number): void => {
 describe("the caps after an event's last body has died (the lead's ruling mp236)", () => {
   it('has room in the data for an event, its children and one more', () => {
     expect(room).toBeGreaterThan(2);
-  });
+  }, PACK_MS);
 
   it("judges what an event leaves standing over the ordinary cap under the event's cap, and the ordinary cap holds", () => {
     const { ride, holds, text } = ridden(room - 1, 0, () => {});
