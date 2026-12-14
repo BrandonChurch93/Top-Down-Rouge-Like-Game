@@ -1,5 +1,41 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 14, 10:14 AM MT: REV 354 IS PUSHED AND HANDED IN; it is f526bf9c on agent/phase2-map (10:06 AM); picks 2938 to 2941 dealt; rev 355 is being gathered
+
+Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in this stretch.
+
+- Free disk 1270 MB at the writing of this record (MEASURED).
+- The record before this one: b02e0f3fb84a74b86d25a86473ef41aff8ed76d1 on agent/parts.
+- REV 354, f526bf9c6362dbd733e904aac42921b25e4c6049, ONE commit over rev 353 (9e508be580ef36c012421f783545bf46ea766ce1) on agent/phase2-map; pushed 10:06 AM MT, read back by `git ls-remote origin`; frozen 9:40 AM; main was 48c727d8190b75617725200e34f229c76987478a at 9:55 AM and at 10:06 AM (MEASURED by `git ls-remote origin`); the trailer check from that sha to HEAD, 63 commits, none without (MEASURED); no fetch, no merge of main under the list's head. Handed in by my letter m936 (10:07 AM); the lead's kp182 (10:08 AM) says he measured the head at GitHub and that the picks of the hand-in stand.
+- MEASURED by the script of the store: 3,926 rows, 1,648 open, 2,278 closed; new O3936 and O3937, both NOT BUILT, not marked; no close; no column moved; the cell anew on 3 rows (O3902, O3904, O3908). The page 28,490,772 B, OWED-LEFT.md 27,846,314 B, OWED-LEFT-2.md 4,792,176 B, OWED-LEFT-3.md 28,405,082 B (MEASURED against the blobs of the commit).
+- The mark of the first ten minutes stands on 71 open rows, none gained and none ended (MEASURED by script against the store of rev 353).
+- MEASURED BY ME by the answer of each send: pick 2938 to floor reader 10 (9:44 AM), pick 2939 to floor reader 8 (9:51 AM), one read to floor reader 10 as pick 2940 (LOT DXT, 9:57 AM, the lead's kp181 (2)), pick 2941 to floor reader 1 (10:11 AM, three minutes after his WHOLE); two rows more to floor reader 10 on his ask (10:12 AM).
+- THE LEDGER: batch 1878, 48 mails of 9:40 AM to 10:13 AM, of rev 355 (MEASURED: 49 lines written by the script).
+
+### MY PICKS of this stretch
+
+- ROW O3936 (the enemies builder's find of 9:03 AM) is a row of its own; its cell is floor reader 8's whole.
+- ROW O3937 (the cure of the mark on a tab of the Store, the lead's pr345 (1), (2)) is a row of its own; the owner field is the second screens helper BY MY READING of whose file the binder is; its cell is my own.
+- ROW O3937 IS NOT MARKED for the first ten minutes while the second half is UNKNOWN (floor reader 10: a player can reach the Store's tabs then, one whose first ride ends by a fall; whether a thing is new there then is not read). One line went to the lead at once (m934); his kp181 lets the pick stand and orders one read, dealt as LOT DXT.
+- ROW O1978 stays open by the lead's kp180.
+- ROWS O3904 AND O3908: the word NOT BUILT by the form of the lead's kp175 (4), where the cell's writer says none of the three fits.
+- THE LEAD'S cm276 (3) as one line on rows O3929, O3930 and O3323, each on a reader's YES.
+- FOR REV 355, each told to the lead in m936 and left standing by his kp182 (2): the Keg case stays on row O3914, the owner set to the data builder, no second row; ONE new row for the red of tests/sim/rider/rise-pool-ride.test.ts (rows O3905 and O3915 hold the other two ride reds, MEASURED in my store); the column of rows O3927 and O3928 set to nothing; row O3935 keeps both of the owner's lines; the core math builder's two marked picks as his line on rows O3892 and O3883; one row for the second screens helper's two test files; one row for the word of the owner of src/sim/boss; one row for the four field zoom tests over 300 seconds (the lead's pr346 (5)).
+- THE CURE OF THE BOTS LIMITS IS THE CURE OF ROW O3906: the FILE cell of that row names tests/bots/limits.test.ts (MEASURED in my store of rev 354); the read the lead's fr10zn (2) leaves to me; one clause at rev 355.
+
+### MY FAULTS of this stretch
+
+- The push of rev 354 fell 35 minutes after the push of rev 353 on that branch; this record 36 minutes or more after its last. A first making of the page fell on two words of my own script that named the wrong rev (found before the push); a third making was needed because my text of section 6 named the prober's reading of 8:35 AM as not in my hand, where I hold it (found before the push).
+- My line of rev 353 said the column of rows O3927 and O3928 turns at rev 354; it does not.
+- My letter m919 had the enemies builder's find a line of row O3676; turned to a row of its own.
+- My letter m931 told floor reader 10 that his sheets were of rev 354; they are of rev 355; said to him in m935.
+- The hand-in m936 says 30 files from seven senders came after the freeze: counted by eye, not measured; the ledger of batch 1878 holds the mails by name.
+- Thirty-two proposed cells and lines are not laid at rev 354; section 6 of the page names each.
+
+### NOT DONE, MINE
+
+- Those thirty-two; the 48 mails of batch 1878 and what they ask; the rows named above for rev 355; the sweep for the lead's kp175 (4); the look list as a section; the one cell of pr327 on row O3743 (the lead's kp182 (3) gives pr327 whole; K1's line of the push is not in my hand); the letter owed to the prober.
+
 ## Dec 14, 9:38 AM MT: REVS 352 AND 353 ARE PUSHED AND HANDED IN; rev 353 is 9e508be5 on agent/phase2-map (9:31 AM); picks 2931 to 2937 dealt; rev 354 is being gathered
 
 Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in this stretch.
