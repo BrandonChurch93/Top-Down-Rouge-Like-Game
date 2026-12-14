@@ -35,6 +35,12 @@ const clear = (): Picture => {
   for (let y = 4; y < 12; y++) img.data.set([180, 80, 60, 128], (y * W + 16) * 4);
   return img;
 };
+/** The test's opaque picture for the opaque writer's quality: every px opaque, its colour moving with x and y. */
+const grained = (): Picture => {
+  const img = blank(W, H) as Picture;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) img.data.set([(x * 37 + y * 11) % 256, (x * 5 + y * 29) % 256, (x * y * 3) % 256, 255], (y * W + x) * 4);
+  return img;
+};
 const PNG = encodePng(clear()) as Buffer;
 const AT = `${PICTURES.part}/made/clear.png`;
 const ORIGINAL = 'references/made/first.txt';
@@ -100,6 +106,21 @@ describe('a picture with a clear ground, written lossy with its alpha kept whole
     expect(sha(built.files.get('clear.webp')!)).toBe(sha(encodeWebpLossy(opaque, QUALITY) as Buffer));
     expect(built.json!.sheets[0]).toMatchObject({ file: 'clear.webp', lossy: QUALITY });
     expect(Object.hasOwn(built.json!.sheets[0], 'method')).toBe(false);
+  }, SLOW_MS);
+
+  it('an opaque lossy file is the opaque writer\'s at the row\'s quality, and at no other: not one under, not the lossless one', () => {
+    // FOUND by the sweep of the teeth (Dec 13, 2026, 9:22 AM MT; row O3704): the clause above holds the file to the
+    // opaque writer's at the row's quality on a picture where one quality under writes the same bytes, and had no
+    // control beside it as the clear kind has; the script turned to one quality under read all passed.
+    const png = encodePng(grained()) as Buffer;
+    const { method: _left, ...row } = ROW;
+    const bytesOf = (quality: number): string => sha((buildPictures(rootOf({ ...row, quality, sha256: sha(png) }, png)) as Built).files.get('clear.webp')!);
+    const asked = sha(encodeWebpLossy(grained(), QUALITY) as Buffer);
+    const under = sha(encodeWebpLossy(grained(), OTHER_QUALITY) as Buffer);
+    // the red control: on this picture the row's quality, and the writer chosen, tell in the bytes
+    expect(new Set([asked, under, sha(encodeWebp(grained()) as Buffer)]).size).toBe(3);
+    expect(bytesOf(QUALITY)).toBe(asked);
+    expect(bytesOf(OTHER_QUALITY)).toBe(under);
   }, SLOW_MS);
 
   it('the same row without the method keeps its old answer: a lossy file is for an opaque picture alone', () => {
