@@ -334,6 +334,27 @@ describe('the line of a mark that is cut (addendum 029 rule 7; WorldItem.hole an
       expect(past).toBeGreaterThan(0);
     });
 
+    it(`${shape} with a hole, cut at a ring wall: above the bodies both lines end at the wall as they do under them, part for part`, () => {
+      const bare = { ...base, form: 'live', t: 1, liveAt: LIVE_AT } as WorldItem;
+      const hole = holeAt(bare);
+      const holed = { ...bare, hole } as WorldItem;
+      const c = cardOf(bare);
+      const ivoryOf = (parts: readonly Part[]): string => JSON.stringify(parts.filter((p) => p.colour === IVORY));
+      const uncut = ivoryOf(lineOf(holed, LATER));
+      // Two ring walls, one after the other: each one's face runs through the mark's middle, across the
+      // hole; the first leaves the ground toward the hole's first end, the second toward its other end. So
+      // at whichever end the mark's paint lies beside the hole, one of the two walls cuts the ivory line.
+      let bitten = 0;
+      for (const toward of [1, -1]) {
+        const paintCut = { ring: { x: c.x - toward * 4 * Math.cos(hole.angle), y: c.y - toward * 4 * Math.sin(hole.angle), r: 4 } };
+        const mark = { ...holed, paintCut } as WorldItem;
+        const line = lineOf(mark, LATER);
+        expect(line, `the wall's ground toward ${toward}`).toEqual(lastOf(laid(hazard, mark, LATER).parts, N.edge));
+        if (ivoryOf(line) !== uncut) bitten++;
+      }
+      expect(bitten).toBeGreaterThan(0);
+    });
+
     it(`${shape} with a hole and a maker's box: both lines end at the box`, () => {
       const bare = { ...base, form: 'live', t: 1, liveAt: LIVE_AT } as WorldItem;
       const mark = { ...bare, hole: holeAt(bare) } as WorldItem;
