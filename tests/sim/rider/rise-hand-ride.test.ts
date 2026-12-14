@@ -34,7 +34,14 @@
 //    of the state (structuredClone, taken up by resumeSim on the real modules) he rides a look's length
 //    down each of a handful of courses (at each of the nearest gems out of his reach, at the nearest body,
 //    standing, and the eight ways), and where a copy ends in his fall with the prompt up and a hand
-//    queued, he rides that course. The look's length is the hit's own safety and his run-up and stop, of
+//    queued, he rides that course. Where a course ends in his fall with the hand not yet earned, he
+//    looks a second time. (Since row O969 a body stands at his circle and hits him only where he rides
+//    into it; the hit that fells him comes when the safety of the hit before it ends; and the level is
+//    paid most often by the death of the very body on him, a tick or two too late.) Down that course to
+//    his first hit, then at a lying gem at a part of the whole tilt until a tick, then down that course
+//    again: the tick and the part are sought, on copies, so that the gem comes in on the very tick of the
+//    hit that fells him (pickups are step 9, the hits step 10 of one tick: src/sim/contract/README.md),
+//    and he rides the first such course; the three legs together are no longer than one look. The look's length is the hit's own safety and his run-up and stop, of
 //    the data; all his looks together spend no more ticks of copies than the ride's own cap. After his
 //    rise he rides at the nearest body, two safeties of the rise long, and the ride ends there.
 //  - UNDER THE PROMPT he sends, call by call: both answers turn by turn while the prompt's guard stands;
@@ -138,17 +145,25 @@ const SLANT = Math.sqrt(ONCE / (ONCE + ONCE));
 const WAYS: readonly (readonly [number, number])[] = [[ONCE, NONE], [-ONCE, NONE], [NONE, ONCE], [NONE, -ONCE], [SLANT, SLANT], [SLANT, -SLANT], [-SLANT, SLANT], [-SLANT, -SLANT]];
 
 /** A course of a look: at a gem, at a body, or one steady way (none is standing). */
-type Course = { kind: 'gem'; id: number } | { kind: 'body'; id: number } | { kind: 'steady'; x: number; y: number };
+type Course =
+  | { kind: 'gem'; id: number }
+  | { kind: 'body'; id: number }
+  | { kind: 'steady'; x: number; y: number }
+  /** Two legs: `first` (at `share` of the whole tilt) before the world tick `from`, `then` from it on. */
+  | { kind: 'late'; from: number; share: number; first: Course; then: Course };
+/** The parts of a whole tilt the leg at a gem is tried at: as many as the ways. */
+const PARTS = WAYS.length;
 
 /** What he sends down a course: straight at its gem or its body where it still is, else he stands. */
-function along(state: State, c: Course): InputBody[] {
-  if (c.kind === 'steady') return steer(c.x, c.y);
+function along(state: State, c: Course, share: number = ONCE): InputBody[] {
+  if (c.kind === 'late') return state.clock.tick < c.from ? along(state, c.first, c.share) : along(state, c.then);
+  if (c.kind === 'steady') return steer(c.x * share, c.y * share);
   const at = state.rider.pos;
   const aim = c.kind === 'gem' ? state.field.gems.find((g) => g.id === c.id) : state.enemies.find((e) => e.id === c.id && !e.gone);
   if (aim === undefined) return STAND;
   const d = far(aim.pos.x - at.x, aim.pos.y - at.y);
   if (!(d > NONE)) return STAND;
-  return steer((aim.pos.x - at.x) / d, (aim.pos.y - at.y) / d);
+  return steer(((aim.pos.x - at.x) / d) * share, ((aim.pos.y - at.y) / d) * share);
 }
 
 /** THE HUNTER (the header says how he rides). */
@@ -208,6 +223,8 @@ class HandRider {
     if (body !== undefined) courses.push({ kind: 'body', id: body.id });
     courses.push({ kind: 'steady', x: NONE, y: NONE });
     for (const [x, y] of WAYS) courses.push({ kind: 'steady', x, y });
+    /** The courses of this look that ended in his fall with the hand not yet earned. */
+    const fells: Course[] = [];
     for (const c of courses) {
       const fork = resumeSim(structuredClone(state), buildModules());
       for (let n = NONE; n < AHEAD; n++) {
@@ -218,7 +235,48 @@ class HandRider {
           this.going = c;
           return along(state, c);
         }
+        if (o !== null && o.kind === 'revive') fells.push(c);
         if (o !== null || fork.state.run.end !== null || fork.state.rider.hp <= NONE) break;
+      }
+    }
+    // The second look (the header says why): down a course that fell to his first hit, then at a lying gem at a
+    // part of the whole tilt until a tick, then down that course again; all inside one look's length.
+    const gems = courses.filter((c) => c.kind === 'gem');
+    for (const fell of fells) {
+      const lead = resumeSim(structuredClone(state), buildModules());
+      let hit: number | null = null;
+      for (let n = NONE; n < AHEAD && hit === null; n++) {
+        const hp = lead.state.rider.hp;
+        lead.step(along(lead.state, fell));
+        this.spent += ONCE;
+        if (lead.state.run.overlay !== null || lead.state.run.end !== null || lead.state.rider.hp <= NONE) break;
+        if (lead.state.rider.hp < hp) hit = n + ONCE;
+      }
+      if (hit === null) continue;
+      const from = lead.state.clock.tick;
+      for (const gem of gems) {
+        for (let part = PARTS; part > NONE; part--) {
+          const share = part / PARTS;
+          const leg = resumeSim(structuredClone(lead.state), buildModules());
+          for (let s = hit + ONCE; s < AHEAD; s++) {
+            if (this.spent >= CAP) return away;
+            leg.step(along(leg.state, gem, share));
+            this.spent += ONCE;
+            if (leg.state.run.overlay !== null || leg.state.run.end !== null || leg.state.rider.hp <= NONE) break;
+            const back: Course = { kind: 'late', from, share: ONCE, first: fell, then: { kind: 'late', from: leg.state.clock.tick, share, first: gem, then: fell } };
+            const fork = resumeSim(structuredClone(leg.state), buildModules());
+            for (let n = s; n < AHEAD; n++) {
+              fork.step(along(fork.state, back));
+              this.spent += ONCE;
+              const o = fork.state.run.overlay;
+              if (o !== null && o.kind === 'revive' && fork.state.xp.handQueue.length > NONE && fork.state.field.touchedChests.length === NONE) {
+                this.going = back;
+                return along(state, back);
+              }
+              if (o !== null || fork.state.run.end !== null || fork.state.rider.hp <= NONE) break;
+            }
+          }
+        }
       }
     }
     return away;
