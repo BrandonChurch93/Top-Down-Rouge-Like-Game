@@ -1,5 +1,89 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 13, 9:51 PM MT: rev 338 pushed and handed in (no close, one new row, two columns turned, one read of my own store on row O3293); five seats dealt six lots each; the mails after the freeze ledgered for rev 339
+
+Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in the game; the picks below are the keeper's own, of the list alone, each with its reason.
+
+- Free disk 4894 MB at the writing of this record (MEASURED).
+- The record before this one: eee65c56ca59b011b8bbe886dbadc96a6ca00ba3 on agent/parts, pushed 9:28 PM MT, Dec 13 and read back at the source.
+- OWED rev 338 IS PUSHED AND HANDED IN: d80873e278ee0799b9154df40c94c68082593d21 on agent/phase2-map, one commit over rev 337 (6ea0e269b30a93259d559902fd46bdc98195ec19), pushed 9:46 PM MT, Dec 13 and read back at the source (MEASURED); frozen 9:30 PM; main named by my ls-remote at 9:41 PM, before the push and after it, as 48c727d8190b75617725200e34f229c76987478a (MEASURED); the trailer check read from that sha to HEAD, 47 commits, none with an empty trailer (MEASURED). The hand-in went to the lead by mail, HIGH, with the full sha.
+- WHAT REV 338 HOLDS (MEASURED by script on the store of the rev): 3,849 rows; 1,615 open: the lead 463, another owner 209, the phase 135, Brandon 116, nothing 574, not owed 118; 2,234 closed. work/OWED.md 26,120,021 B, work/OWED-LEFT.md 47,382,154 B, work/OWED-LEFT-2.md 4,415,680 B (MEASURED on the commit; each under 50 MB).
+- MEASURED BY ME ON MY OWN STORE, with no fetch (row O3293): the finder's red 99b11bf0c9001a2b5a6c40a880168b4ed940046d is under main 48c727d8190b75617725200e34f229c76987478a and adds tests/lands/la1/maul-whirl-second-tell.test.ts; that path is no path of that main's tree; the commit 70f9d3264fa46b34023b39523bdfcc3f21f10be6, under that main, took it out again; the cure d180f96d84937a080d793a753d88d79f1e6ccb78 is not held by my store (exit 128): UNKNOWN, never a no.
+- Every sheet that came in this stretch was copied from the mail and its md5 read equal to the sender's before its line was written (MEASURED).
+
+### MY PICKS of this stretch that reach a row or the list (each with its reason)
+
+- The picks of rev 338 stand in section 6 of work/OWED.md at that rev, (a) to (i), each marked. The heaviest are told again here.
+- ROW O3852 MOVED FROM NOTHING TO NOT OWED. Reason: the lead's scene259 (4): the row stays open with the keeper and rests until a fault that a player sees is shown or he rules a probe; nothing is owed by a seat while it rests. Sent to the lead as a question with the hand-in.
+- THE SCAFFOLD BUILDER'S SEVEN ROWS KEEP THEIR COLUMNS (O3198, O2941, O2617, O3189, O3306 held by him, each now waiting on K1's placing after the tenth; O3186 and O3184 given back to the app's builder). Reason: his line names a wait and no ruling. Floor reader 5 has since read the column of O2941 as not right (another owner): weighed at rev 339.
+- FLOOR READER 4'S FIRST SHEETS OF LOTS CRF AND CRG WERE NOT LAID at rev 338, though they came inside its window. Reason: he replaced both after the freeze; the second sheets are laid at rev 339.
+- NO ROW CLOSED at rev 338. Reason: the closes are weighed first: floor reader 8 (pick 2799) and floor reader 7 (pick 2800) lay out what each close would stand on; the sample helper (pick 2804, by the lead's pr319 (4)) measures on his whole clone whether each cure lies under main and each test file is a path of its tree. kp71, pm273, kp49.
+- FIVE SEATS WERE DEALT SIX LOTS EACH inside ten minutes of their word (kp134): floor reader 7 pick 2800 (18 closes to weigh), floor reader 1 pick 2801 (five cells that are floor reader 4's own proposals, for another reader; eleven rows to read against the list of the look sample), floor reader 5 pick 2802 (the eleven cells of rev 338 and its new row), floor reader 4 pick 2803 (the cell whole as proposed on the twenty rows of floor reader 5's lots CNA and CNB), the sample helper pick 2804.
+- The ten rows of kinds (c) to (f) sent with the hand-in, each with my pick: O1932, O2015, O2113, O2296, O2530, O3221, O2730, O2778, O2791, O2780; taken from the sheets of floor readers 5, 7 and 8, not by a script over every row (said so in the mail). Reason: the lead's kp133 (6).
+- A THIRD FILE beside work/OWED-LEFT.md opens at rev 340 at the latest, before that file reaches 50 MB (it stands at 47,382,154 B and grew 618,765 B in this rev, MEASURED).
+
+### MY FAULTS of this stretch
+
+- The clauses TO UNDO: one line of the lead, and that nothing more is built before the planning side answers, which rev 337 wrote into seven cells of the planning batch (O2361, O2775, O3175, O3178, O3423, O3424, O3431), are MY OWN WORDS and stand in no mail of the lead; floor reader 1 found it. Not mended at rev 338; marked as mine at rev 339. So are a clause of a rest on O198 and the lagging openings of the cells of O1977 and O3229.
+- Floor reader 4's proposal of the cell of O3827, which I laid at rev 337, lags behind the lead's el213a (the listed head is taken): his own find; mended at rev 339.
+- I wrote two ledger lines that name files of the lead's mails (pr319, sa167) before the files stood; they were typed from the mails in the next call.
+- A slip of my own script turned one row's id into another's while I made the script of rev 338 from the last one's: found by the script's own check before any store was made.
+- The 188 lines of readers' sheets in rev 338 are laid and NOT WEIGHED by me.
+
+### NOT DONE
+
+- Rev 339: every mail since 9:30 PM MT, Dec 13 is ledgered and none is on the page yet: the lead's pr319 (5) (cells on O3843, O3845, O3857) and sa167 (7) (one cell on O2754); the sheets of lots CRC to CRE, CRF and CRG (second sheets), CRH to CRJ, CRK to CRO, CRQ, CRW to CRY, CQT, CQW to CQZ, CNB, CSC, CSI, CSJ; floor reader 2's line on O407.
+- The weighing of the closes (it waits on the last sheets of picks 2799 and 2800 and on the sample helper's measure); the columns of O914, O1042, O1386, O1720, O2320, O2437.
+- The planning side's batch as a file of its own (O2361, O3175, O3178, O3423, O3424, O3431, O3457, O2775, the pill of O1977, (4) of O3521): mine to keep, the lead's to send when the tenth is whole.
+- The letters owed to K1 (the rides and page checks the readers' sheets leave on his line), the bodies builder, floor reader 5, the app's builder, and the owners whom a sheet says no line told.
+
+### My picks and what I sent, as the ledger holds them (each pick with its reason; the plan line where one stands)
+
+- KEEPER, Dec 13 (this line written 9:30 PM MT, Dec 13): one mail ledgered, of rev 338. -> O3293 rev 338: THE THING AT ODDS ON ROW O3293 IS READ BY ME ON MY OWN STORE (floor reader 8 named it to me alone, LOT CQF; my store holds the commits and trees of main, no blobs; every call under GIT_NO_LAZY_FETCH=1; read 9:28 PM to 9:29 PM MT, Dec 13), MEASURED: (1) the finder's red 99b11bf0c9001a2b5a6c40a880168b4ed940046d IS UNDER main 48c727d8190b75617725200e34f229c76987478a (merge-base --is-ancestor, exit 0); (2) that commit ADDS the one file tests/lands/la1/maul-whirl-second-tell.test.ts (diff-tree: A); (3) that path is NO PATH OF THE TREE of 48c727d8190b75617725200e34f229c76987478a (ls-tree, exit 0, no line; no file of that name anywhere in the tree by a whole listing; no folder tests/lands/la1 there); (4) WHY: commit 70f9d3264fa46b34023b39523bdfcc3f21f10be6, a revert of the red, committed Dec 12 by its own date, UNDER that main (is-ancestor, exit 0), takes the file out: its message says it reverts the red in the ninth by the lead's lb234 (3) and lb227 (1), since the file is red alone for want of its sender, which is not in the ninth, and that the file and its sender come back together in the renewal. So the three lines of the row do not differ: all three are right, and floor reader 8's first guess holds (a later commit under the tree took the file out). The cure d180f96d84937a080d793a753d88d79f1e6ccb78: my store does not hold it (exit 128, a failed check): under main UNKNOWN, never a no. NOT RUN: any test. The row stays open in its column; its cell gets one clause at rev 338. MY PICK on floor reader 4's three rows that want another reader (O3565, O3627, O3791) and O3513: they go to the next reader who comes free, other than him. Counters: next pick 2800; next lot CRQ; next free row O3860; next letter copy m691; next batch 1769.
+
+- KEEPER, Dec 13 (this line written 9:30 PM MT, Dec 13): one mail ledgered, of rev 338. Counters: next pick 2800; next lot CRQ; next free row O3860; next letter copy m691; next batch 1770.
+
+- KEEPER, Dec 13 (this line written 9:30 PM MT, Dec 13): one mail ledgered, of rev 338. Counters: next pick 2800; next lot CRQ; next free row O3860; next letter copy m691; next batch 1771.
+
+- FROZEN FOR REV 338, 9:30 PM MT, Dec 13 (clock read in the call that wrote this line): every line above this one and after the freeze of rev 337 is of rev 338; what comes after is of rev 339. THE KEEPER'S PICK, with its reason: rev 338 is frozen now, short, so that the sheets that came since 9:03 PM (twenty-three lots), the lead's fb117, lb266 (8), lb267, scene259 and g2s260a, the floors builder's two reads of row O3852, row O3859 and my own read of the thing at odds on row O3293 stand on the page inside the hour; the weighing of the closes waits on the six sheets of pick 2799 and is of rev 339. No whole run for a rev of the list alone (the lead's word).
+
+- KEEPER, Dec 13 (this line written 9:32 PM MT, Dec 13): one mail ledgered, the first of rev 339. REV 338 IS FROZEN at 9:30 PM MT, Dec 13 (the line above). The first sheets of LOTS CRF and CRG (THE LEDGER'S LINES fr4_2126d13 and fr4_2129d13) lie inside rev 338 and ARE NOT LAID, by their writer's own word; the second sheets are of rev 339. Counters: next pick 2800; next lot CRQ; next free row O3860; next letter copy m691; next batch 1772.
+
+- KEEPER, Dec 13 (this line written 9:32 PM MT, Dec 13): one mail ledgered, of rev 339. Counters: next pick 2800; next lot CRQ; next free row O3860; next letter copy m691; next batch 1773.
+
+- KEEPER, Dec 13 (this line written 9:34 PM MT, Dec 13): one mail ledgered, of rev 339. Counters: next pick 2800; next lot CRQ; next free row O3860; next letter copy m691; next batch 1774.
+
+- KEEPER, Dec 13 (this line written 9:35 PM MT, Dec 13): one mail ledgered, of rev 339. The clauses TO UNDO and nothing more is built before the planning side answers, on the rows of the planning batch, are MY OWN WORDS and stand in no mail of the lead (read by me in mail_kp148_2028.txt: neither stands there): they are marked as the keeper's own on those rows at rev 339. Counters: next pick 2800; next lot CRQ; next free row O3860; next letter copy m691; next batch 1775.
+
+- KEEPER, Dec 13 (this line written 9:37 PM MT, Dec 13): three mails ledgered, of rev 339. FLOOR READER 7 AND FLOOR READER 1 ARE FREE: each is dealt inside ten minutes (kp134). Counters: next pick 2800; next lot CRQ; next free row O3860; next letter copy m691; next batch 1776.
+
+- KEEPER, Dec 13 (this line written 9:37 PM MT, Dec 13): two mails ledgered and one deal laid, of rev 339. Floor reader 1 is free and is dealt next. Counters: next pick 2801; next lot CRW; next free row O3860; next letter copy m692; next batch 1777.
+
+- KEEPER, Dec 13 (this line written 9:39 PM MT, Dec 13): one mail ledgered and one deal laid, of rev 339. Counters: next pick 2802; next lot CSC; next free row O3860; next letter copy m693; next batch 1778.
+
+- KEEPER, Dec 13 (this line written 9:40 PM MT, Dec 13): one mail ledgered, of rev 339. Of O3852: his sheet reads the cell of rev 337; the floors builder's reads came after it and the lead's scene259 rules the row since: the cell of rev 338 is written anew on those and the row rests. Counters: next pick 2802; next lot CSC; next free row O3860; next letter copy m693; next batch 1779.
+
+- KEEPER, Dec 13 (this line written 9:41 PM MT, Dec 13): one mail ledgered, of rev 339. Counters: next pick 2802; next lot CSC; next free row O3860; next letter copy m693; next batch 1780.
+
+- KEEPER, Dec 13 (this line written 9:41 PM MT, Dec 13): one mail ledgered, of rev 339. Counters: next pick 2802; next lot CSC; next free row O3860; next letter copy m693; next batch 1781.
+
+- KEEPER, Dec 13 (this line written 9:42 PM MT, Dec 13): three mails ledgered, of rev 339. FLOOR READER 4 AND FLOOR READER 5 ASK THEIR NEXT LOTS: each is dealt inside ten minutes (kp134). The page of rev 338 is in the making (gen339.py, niced, detached); main read 48c727d8190b75617725200e34f229c76987478a by ls-remote at 9:41 PM MT, Dec 13. Counters: next pick 2802; next lot CSC; next free row O3860; next letter copy m693; next batch 1782.
+
+- KEEPER, Dec 13 (this line written 9:44 PM MT, Dec 13): one mail ledgered and two deals laid, of rev 339. O3798 stays with floor reader 1, MY PICK: he says where he is no fresh reader, and no line is sent him for it. Counters: next pick 2804; next lot CSO; next free row O3860; next letter copy m695; next batch 1783.
+
+- KEEPER, Dec 13 (this line written 9:45 PM MT, Dec 13): one mail ledgered, of rev 339. Counters: next pick 2804; next lot CSO; next free row O3860; next letter copy m695; next batch 1784.
+
+- REV 338 PUSHED 9:46 PM MT, Dec 13 (clock read in the call of the push): d80873e278ee0799b9154df40c94c68082593d21 on agent/phase2-map, one commit over rev 337 (6ea0e269b30a93259d559902fd46bdc98195ec19), read back at the source (lsr338c.txt); work/OWED.md 26,120,021 B, work/OWED-LEFT.md 47,382,154 B, work/OWED-LEFT-2.md 4,415,680 B, alone; main 48c727d8190b75617725200e34f229c76987478a by my ls-remote of 9:41 PM (lsr338.txt), again before the push (lsr338b.txt) and after it; the trailer check from that sha to the head in tr338.txt, 47 commits, none with an empty field; the store copied to store.rev338.pushed.json (md5 c1a8604923d83918c4301a3160d0dc85); free 4,895 MB after the push; no whole run (NOT RUN). THE HAND-IN went to the lead HIGH in a later call, letter copy m695_handin338.txt, with two questions and ten rows of kinds (c) to (f), each with the keeper's pick: O1932, O2015, O2113, O2296, O2530, O3221, O2730, O2778, O2791, O2780.
+
+- KEEPER, Dec 13 (this line written 9:48 PM MT, Dec 13): rev 338 pushed and handed in; two words of the lead and four sheets ledgered, of rev 339. BY pr319 (4) THE SAMPLE HELPER'S NEXT IS THE KEEPER'S PICK: it is dealt next. BY pr319 (5) AND sa167 (7): cells on rows O3843, O3845, O3857 and O2754 at rev 339. Counters: next pick 2804; next lot CSO; next free row O3860; next letter copy m696; next batch 1785.
+
+- KEEPER, Dec 13 (this line written 9:49 PM MT, Dec 13): two sheets ledgered, of rev 339. The lead's pr319 and sa167 are held whole as mail_pr319_2145.txt and mail_sa167_2147.txt, typed from the mails as they came. Counters: next pick 2804; next lot CSO; next free row O3860; next letter copy m696; next batch 1786.
+
+- KEEPER, Dec 13 (this line written 9:50 PM MT, Dec 13): two sheets ledgered and one deal laid, of rev 339. Counters: next pick 2805; next lot CSU; next free row O3860; next letter copy m697; next batch 1787.
+
+- KEEPER, Dec 13 (this line written 9:51 PM MT, Dec 13): one sheet ledgered, of rev 339. The three rows went to the lead in the ten of rev 338 (O1932, O2015, O2113), each with the keeper's pick. Counters: next pick 2805; next lot CSU; next free row O3860; next letter copy m697; next batch 1788.
+
+
 ## Dec 13, 9:28 PM MT: rev 337 pushed and handed in (five closes on the lead's word, two new rows, thirteen columns turned); six lots of closes to weigh dealt; the mails after the freeze ledgered for rev 338
 
 Every line here is STATED from the mails I hold in my ledger unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in the game; the picks below are the keeper's own, of the list alone, each with its reason.
