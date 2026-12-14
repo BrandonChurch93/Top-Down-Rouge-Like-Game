@@ -2360,6 +2360,11 @@ try {
     // out of the copy the scene is shown, and its lane, that hazard's mark, goes with it (MEASURED Dec 11, 2026, between 5:23 PM and 5:28 PM MT: about 199,000 px of each flight still of the
     // Fox's flick). The twin of such a missile's own paint is a local trial whose painter lays nothing (assets-src/fx-knife/lane_sheet.py, NONE).
     const keepShots = a.keepshots === true || a.keepshots === 'true';
+    // --keysshare 1: each still of the keys is drawn at that share of its tick (0, its start, is the word left out: the stills as they were); the missile of a still is laid
+    // between the place it was and the place it is by it (src/scenes/level/model.ts, hazard: lerp), so the END of a tick, the share 1, is where a thrown piece stands nearest
+    // its line's end (the keeper's row O2569). Written into each still's record as `share`.
+    const keysShare = typeof a.keysshare === 'string' ? Number(a.keysshare) : 0;
+    if (!(keysShare >= 0 && keysShare <= 1)) throw new Error(`--keysshare ${a.keysshare}: a share of a tick from 0 to 1 is wanted`);
     const hideShots = keepShots && (a.noshots === true || a.noshots === 'true');
     for (const name of names) {
       const w = await open(name);
@@ -2389,11 +2394,11 @@ try {
           : await w.page.evaluate(([f]) => window.effectsDev.flashHere(f), [[l.what]]);
         for (const k of l.after ?? after) {
           await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [l.tick + k]);
-          const shot = await w.page.evaluate(() => { window.effectsDev.show(0); return { url: window.effectsDev.png(0), rider: window.effectsDev.riderNow(), shapes: window.effectsDev.shapesListed(), bodies: window.effectsDev.bodies(), shots: window.effectsDev.shotsListed() }; });
+          const shot = await w.page.evaluate(([sh]) => { window.effectsDev.show(sh); return { url: window.effectsDev.png(sh), rider: window.effectsDev.riderNow(), shapes: window.effectsDev.shapesListed(), bodies: window.effectsDev.bodies(), shots: window.effectsDev.shotsListed() }; }, [keysShare]);
           const file = `${OUT}/keys-${name}-t${l.tick}-${l.what}-a${k}${bare ? '-bare' : ''}${hideShots ? '-noshots' : ''}.png`;
           const bytes = pngBytes(shot.url);
           writeFileSync(at(file), bytes);
-          said.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), window: name, width: w.width, height: w.height, tick: l.tick + k, laidAt: l.tick, what: l.what, after: k, bare, riderAtLay: at0, rider: shot.rider, laid, shapes: shot.shapes.filter((x) => String(x.look ?? '').startsWith('mutation_') || keepLooks.includes(String(x.look ?? ''))), bodies: shot.bodies, ...(keepShots ? { shots: shot.shots, noShots: hideShots } : {}) });
+          said.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), window: name, width: w.width, height: w.height, tick: l.tick + k, laidAt: l.tick, what: l.what, after: k, share: keysShare, bare, riderAtLay: at0, rider: shot.rider, laid, shapes: shot.shapes.filter((x) => String(x.look ?? '').startsWith('mutation_') || keepLooks.includes(String(x.look ?? ''))), bodies: shot.bodies, ...(keepShots ? { shots: shot.shots, noShots: hideShots } : {}) });
           console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${l.tick + k}`);
         }
       }

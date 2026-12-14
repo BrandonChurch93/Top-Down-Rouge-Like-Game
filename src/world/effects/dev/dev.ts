@@ -25,7 +25,7 @@ import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRid
 import type { CapRowName, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import { CHANNEL_WHOLE, GROUND_SHAPE_LOOKS, ITEM_KINDS, SHAPE_KEPT_S, deathBurstTicks, groundShownAt, isNeutralHazard, shapeCases } from '../../../scenes/level/kinds';
-import { isGround, isShot } from '../../../scenes/level/footprint';
+import { isGround, isShot, laneOf, lineEndOf, printedOf } from '../../../scenes/level/footprint';
 import { hazardsOf, inHazardItem, inMark, markOver } from '../../../scenes/level/in-mark';
 import type { DrawItem } from '../../../scenes/level/kinds';
 import { LANDS } from '../../floors/index';
@@ -600,8 +600,29 @@ function watchPops(st: State): void {
  * of the rules' missiles while it rode, read after each step and never written: the tick each hazard the scene lists as
  * a shot (isShot) first stood live, the body of the data that loosed it (the rules' `ownerId`, the body of that id on that
  * tick) and its disk's radius. `shotsBegun` hands them to a search of still.mjs (--shotscan).
+ * AND WHERE ITS LINE ENDS (the keeper's row O2569, for the sheet of the knife held at its line's end): `last`, the last
+ * tick it stood live, and as they stand on that tick `laneL`, the length of its printed line, and `leftL`, how far
+ * along its way the line's end lies beyond its head (lineLeft, by the scene's own reading: footprint.ts, printedOf,
+ * laneOf, lineEndOf): a search says by them which missile's line a wall cut short and on which tick it ends.
  */
-type ShotSeen = { id: number; tick: number; body: string; r: number };
+type ShotSeen = { id: number; tick: number; body: string; r: number; last: number; laneL: number | null; leftL: number | null };
+/**
+ * A live missile's printed line on this tick, read and never written: its length in L and how far along the missile's
+ * way (the step from the place it was to the place it is, as the scene reads an item's `angle`) the line's end lies
+ * beyond the place it is. null: no printed line that is a lane, or (for `leftL`) a step of no length.
+ */
+function lineLeft(h: State['hazards'][number]): { laneL: number | null; leftL: number | null } {
+  const told = printedOf(h);
+  const lane = told !== null ? laneOf(told.shape) : null;
+  if (lane === null) return { laneL: null, leftL: null };
+  const laneL = Math.hypot(lane.x1 - lane.x0, lane.y1 - lane.y0);
+  if (h.shape.kind !== 'capsule') return { laneL, leftL: null };
+  const stepX = h.shape.x1 - h.shape.x0, stepY = h.shape.y1 - h.shape.y0;
+  if (stepX === 0 && stepY === 0) return { laneL, leftL: null };
+  const way = Math.atan2(stepY, stepX);
+  const end = lineEndOf(h, way);
+  return { laneL, leftL: end ? (end.x - h.shape.x1) * Math.cos(way) + (end.y - h.shape.y1) * Math.sin(way) : null };
+}
 const shotsSeen = new Map<number, ShotSeen>();
 let shotsWatchedAt = -1;
 function watchShots(st: State): void {
@@ -609,10 +630,13 @@ function watchShots(st: State): void {
   if (now < shotsWatchedAt) shotsSeen.clear();
   shotsWatchedAt = now;
   for (const h of st.hazards) {
-    if (h.phase !== 'live' || shotsSeen.has(h.id) || !isShot(h)) continue;
+    if (h.phase !== 'live' || !isShot(h)) continue;
+    // one seen before: its last live tick and its line as they stand on this tick (row O2569), and no more
+    const seen = shotsSeen.get(h.id);
+    if (seen) { seen.last = now; Object.assign(seen, lineLeft(h)); continue; }
     const owner = (h as unknown as { ownerId?: number }).ownerId;
     const body = owner === undefined ? '' : String(st.enemies.find((e) => e.id === owner)?.body ?? '');
-    shotsSeen.set(h.id, { id: h.id, tick: now, body, r: h.shape.kind === 'capsule' ? h.shape.r : 0 });
+    shotsSeen.set(h.id, { id: h.id, tick: now, body, r: h.shape.kind === 'capsule' ? h.shape.r : 0, last: now, ...lineLeft(h) });
   }
 }
 /**
@@ -4372,7 +4396,7 @@ const effectsDev = {
    * place of each head and the place it was, in px of the picture, its radius in L and its way. A sheet's script
    * reads the DRAWN shot against these places.
    */
-  shotsListed(): { id: number; groundPx: [number, number]; wasPx: [number, number]; r: number; way: number | null; by: string | null; angle: number; flown: number | null }[] {
+  shotsListed(): { id: number; groundPx: [number, number]; wasPx: [number, number]; lineEndPx?: [number, number]; r: number; way: number | null; by: string | null; angle: number; flown: number | null }[] {
     const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
     const cam = model.camera;
     const k = Math.max(width / cam.w, height / cam.h);
@@ -4387,10 +4411,13 @@ const effectsDev = {
       way: it.x !== it.x2 || it.y !== it.y2 ? Math.atan2(it.y - it.y2, it.x - it.x2) + shake.roll : null,
       // whose missile the scene says it is (WorldItem.by), its way as the scene says it (with the picture's roll) and the way it has flown, in L
       by: it.by ?? null, angle: it.angle + shake.roll, flown: it.flown ?? null,
+      // where the scene says its printed line ends (src/contracts/world.ts, WorldItem.lineEnd; row O3844), on the item that carries it: its place in this
+      // picture by the same camera and shake, for a sheet's script that sets the drawn point of a thrown piece beside it (row O2569). An item without the word says no key.
+      ...(it.lineEnd ? { lineEndPx: place(it.lineEnd.x, it.lineEnd.y) } : {}),
     }));
   },
-  /** The missiles the page saw begin while it rode (watchShots): each one's first live tick, its shooter's body of the data, its disk's radius in L. Read only. */
-  shotsBegun(): { id: number; tick: number; body: string; r: number }[] {
+  /** The missiles the page saw begin while it rode (watchShots): each one's first live tick, its shooter's body of the data, its disk's radius in L; and its last live tick with its printed line's length and what was left of it then (row O2569). Read only. */
+  shotsBegun(): { id: number; tick: number; body: string; r: number; last: number; laneL: number | null; leftL: number | null }[] {
     return [...shotsSeen.values()];
   },
   listed(kind: string): Record<string, number> {
