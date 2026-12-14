@@ -122,6 +122,31 @@ describe.each(REGULARS)('%s: its tougher form', (regular) => {
     }
   });
 
+  it('brings a key the regular cuts to the height of another key to that key\'s height here, its own form\'s, to the pixel', () => {
+    // The regular's keys.json, `toHeightOf` (the Ogre-Knight's first key of the wind-up, cut to the height of its idle: the
+    // lead's ruling of Dec 6, 2026, 7:09 PM MT, in that file's note). The regular's cut-keys.py writes a key's height as
+    // the last number of its `box` and names the other key in its row. A regular that names no such key asks nothing here.
+    interface Row { box: number[]; toHeightOf?: string }
+    const like = json<{ toHeightOf?: { keys: Record<string, string> } }>(join(plain, 'keys.json')).toHeightOf?.keys ?? {};
+    const index = json<{ keys: Record<string, Row> }>(join(dir, 'keys', 'index.json')).keys;
+    for (const [key, other] of Object.entries(like)) {
+      expect(index[key]?.toHeightOf, key).toBe(other);
+      expect(index[other]?.box[3], other).toBeGreaterThan(0);
+      expect(index[key]?.box[3], key).toBe(index[other]?.box[3]);
+    }
+  });
+
+  it('sets every key on the canvas as the regular\'s key is set, by the rear heel or by the stance, name for name', () => {
+    // The regular's keys.json, `rearHeel`: the sheets whose keys the regular's cut-keys.py sets on the canvas by the rear
+    // heel (the Ogre-Knight: the card's wind-up, strike and recovery, that script's head), every other by the middle of the
+    // stance; it reads the list by the sheet's name as it is given and writes which it was in each row's `setBy`. What is
+    // held here is that word of the index, not the place of the paint. Of a body whose indexes carry no `setBy` it asks the keys' names alone.
+    interface Row { setBy?: string }
+    const mine = json<{ keys: Record<string, Row> }>(join(dir, 'keys', 'index.json')).keys;
+    const theirs = json<{ keys: Record<string, Row> }>(join(plain, 'keys', 'index.json')).keys;
+    expect(Object.keys(mine).sort().map((key) => [key, mine[key]?.setBy])).toEqual(Object.keys(theirs).sort().map((key) => [key, theirs[key]?.setBy]));
+  });
+
   it('has its gates measured on the keys as they lie, here and in the regular\'s folder', () => {
     const g = gates();
     expect(Object.keys(g.keys).sort()).toEqual(keys(part()));
@@ -163,11 +188,14 @@ describe.each(REGULARS)('%s: its tougher form', (regular) => {
 
   it('RED CONTROL: holds each sheet to ONE factor, the first figure\'s over the sheet\'s fit, and no sheet is fitted by more than the line of the height', () => {
     const mine = json<Keys>(join(dir, 'keys.json'));
-    interface Index { keys: Record<string, { sheet: string; factor: number }> }
+    interface Index { keys: Record<string, { sheet: string; factor: number; sheetFactor?: number }> }
     const index = json<Index>(join(dir, 'keys', 'index.json')).keys;
     expect(Object.keys(mine.size.sheets).sort()).toEqual(Object.keys(mine.sheets).sort());
     for (const [sheet, row] of Object.entries(mine.size.sheets)) {
-      const factors = new Set(Object.values(index).filter((k) => k.sheet === `original/${sheet}`).map((k) => k.factor));
+      // A key the regular cuts to the height of another key (keys.json, `toHeightOf`) carries two factors in the index:
+      // `factor`, the product, and `sheetFactor`, its sheet's own (the regular's cut-keys.py). The sheet's ONE factor is
+      // the second. A key with no `sheetFactor` is asked what it was asked before this line was turned: its `factor`.
+      const factors = new Set(Object.values(index).filter((k) => k.sheet === `original/${sheet}`).map((k) => k.sheetFactor ?? k.factor));
       expect([...factors], sheet).toEqual([row.factor]);
       expect(Math.abs(row.factor - row.firstFigureFactor / row.fit) / row.factor, sheet).toBeLessThan(0.005);
       // a fit far from one would say the take is no redraw of the regular's sheet at all: that is a new take, not a scale
