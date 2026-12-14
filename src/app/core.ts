@@ -46,7 +46,7 @@ import { pctOf } from '../ui/chest-extras';
 import type { FormsState } from './forms';
 import type { WindowLayout } from '../ui/window-rule';
 import { windowRestS, windowSideChangeShare } from './open';
-import { buildModules, createSim, frame, frameRules, resumeSim } from './rules';
+import { buildModules, createSim, frame, frameRules, resumeRide, resumeSim } from './rules';
 import type { FrameRules, Sim } from './rules';
 import { SoundSession } from '../sound/session';
 import { GOLD_LOST, createAppSounds, roleOn, watchApp } from './sound-signals';
@@ -1596,18 +1596,26 @@ export function createCore(options: CoreOptions): Core {
   /**
    * The saved ride is the ride on hand (l.125, H4: "Resume restores the saved wave clock, health, build,
    * position, facing, XP and gold; no offline simulation"): the state the store holds, read anew and so this
-   * page's own, wrapped by the rules' own door (src/sim/loop/sim.ts `resumeSim`: no module's init runs and
-   * nothing is drawn). No ride is counted and none begun in the save: the ride under way there is this one, and
-   * its checkpoints are the profile's again. What the page tells first: the window as it stands, and a stick
-   * and a facing at rest (l.195, I6: "always clear stale input"). NOT DONE here, the rules' own: what H4 asks
-   * of the world at the first live step (the saved bodies at the screen's edge, a boss's warning played again).
+   * page's own, wrapped by the rules' own door of a take-up from the store (OWED O158, the app's clause; src/
+   * sim/loop/sim.ts `resumeRide`: "FOR WHOM: the app, for a take-up from the store alone."). No module's init
+   * runs. What H4 asks of the world at a take-up (the saved bodies at the screen's edge, a boss's warning
+   * played again) is the rules' own and no line of it is here: that door calls each module's own clause
+   * (`resumed`) before the first step. This is the ONE call of that door in the app: a Pause closed in one
+   * sitting sends the rules their own `resume` and takes nothing up from the store.
+   * PICK (the lead's ruling pr352 (3) of Dec 14, 2026, names the take-up alone; no line names the two other
+   * reads of the store): `openResult` (a ride that is over, where that door lays nothing either) and
+   * `settleKept` (a kept ride ended at an Abandon, never ridden on) are no take-up and keep `resumeSim`, as
+   * they stood. Undo: the door's name at either call.
+   * No ride is counted and none begun in the save: the ride under way there is this one, and its checkpoints
+   * are the profile's again. What the page tells first: the window as it stands, and a stick and a facing at
+   * rest (l.195, I6: "always clear stale input").
    */
   function takeUp(): void {
     if (saves === null || readsOnly()) return;
     const read = saves.run();
     if (read.kind !== 'ready') return;
     let taken: Sim;
-    try { taken = resumeSim(read.state, modules(), { data }); } catch { return; }
+    try { taken = resumeRide(read.state, modules(), { data }); } catch { return; }
     const { start, seed, capRow } = read.state.meta;
     begin(start, seed, capRow.name, undefined, taken);
     // The kills of before the ride was left (OWED O354): the count its record holds.

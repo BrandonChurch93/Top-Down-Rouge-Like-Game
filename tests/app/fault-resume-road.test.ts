@@ -13,7 +13,7 @@
 //   throw   a ride of the profile, its checkpoint written at a Pause, rides on and the loop throws: caught,
 //           the page halted, nothing of the store moved; the plate's one action asks the launch anew;
 //   launch  a page opened on the store is offered that ride, at that checkpoint;
-//   Resume  Main's card, the panel, RESUME: the ride stands as the store holds it;
+//   Resume  Main's card, the panel, RESUME: the ride stands as the rules' door of a take-up lays what the store holds;
 //   throw   it rides on and throws again: caught, the page halted, the store as it stood before the throw,
 //           the checkpoint the same one;
 //   launch  a page opened on the store is offered the ride still, and Main's card is live;
@@ -33,7 +33,8 @@ import type { Core } from '../../src/app/core';
 import { underCatch } from '../../src/app/ride-fault';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import type { Saves } from '../../src/app/save/index';
-import { hashState, stepHz } from '../../src/sim/index';
+import { hashState, resumeRide, stepHz } from '../../src/sim/index';
+import type { State } from '../../src/sim/index';
 import { ACTION } from '../../src/ui/binders/abandon_confirm';
 import { RESUME_CARD } from '../../src/ui/binders/main_menu';
 import { ABANDON, RESUME } from '../../src/ui/binders/resume_panel';
@@ -71,10 +72,36 @@ async function launch(window: string, map: Map<string, string>): Promise<Page> {
   const doors = { riding: () => core.state() !== null && core.state()!.run.end === null, tell: (fault: unknown) => { told.push(fault); }, halt: () => core.halt() };
   return { saves, core, map, told, launched: () => launches, frame: () => underCatch(doors, () => { core.frame(frameS()); }) };
 }
-/** What a page opened on a copy of the store is offered of the ride: why it was kept, its tick and its hash; null where none can be taken up. */
-async function offered(map: Map<string, string>): Promise<{ why: string; tick: number; hash: string } | null> {
+/**
+ * What a take-up keeps to the letter, each at its own place of the state (game-plan/GAME-PLAN-exact-rules.md
+ * l.125, H4: "Resume restores the saved wave clock, health, build, position, facing, XP and gold"; "Preserve
+ * depleted revive charges"; J23's spent charge). LEFT OUT, and nothing else of the build: the `own` of each
+ * weapon's slot (src/sim/contract/types.ts, `Slot`: "The weapons module's own timers and counters for this
+ * slot."), which the rules' door of a take-up lays anew; measured on the quiet field on Dec 14, 2026, four
+ * places of the first weapon's: startAt, side, circle, faced. The hash asked beside this holds them.
+ */
+const named = (state: State) => ({
+  clock: state.clock,
+  health: [state.rider.hp, state.rider.maxHp],
+  build: { ...state.build, weapons: state.build.weapons.map((slot) => ({ item: slot.item, rank: slot.rank, form: slot.form, since: slot.since })) },
+  position: state.rider.pos,
+  facing: state.rider.facing,
+  xp: state.xp,
+  gold: state.gold,
+  revives: state.rider.reviveLeft,
+  charges: state.charges,
+});
+/**
+ * What a page opened on a copy of the store is offered of the ride: why it was kept, its tick and its hash; what
+ * the plan names as kept (`named`); and `taken`, the hash of that state as the rules' own door of a take-up from
+ * the store lays it (row O158; src/sim/loop/sim.ts `resumeRide`; exact-rules l.125, H4, orders the field laid
+ * anew there), called here on a copy with the modules the page rides with. Null where none can be taken up.
+ */
+async function offered(map: Map<string, string>): Promise<{ why: string; tick: number; hash: string; named: ReturnType<typeof named>; taken: string } | null> {
   const opened = await createSaves({ door: memoryDoor(new Map(map)) }).open();
-  return opened.run.kind === 'ready' ? { why: opened.run.why, tick: opened.run.state.clock.tick, hash: hashState(opened.run.state) } : null;
+  if (opened.run.kind !== 'ready') return null;
+  const state = opened.run.state;
+  return { why: opened.run.why, tick: state.clock.tick, hash: hashState(state), named: named(state), taken: hashState(resumeRide(structuredClone(state), quietField()).state) };
 }
 /** The ride that stands under Pause rides on, and the loop throws at its next step: what the page is left as. The tick the ride stood at when it threw. */
 async function thrown(at: Page): Promise<number> {
@@ -137,7 +164,8 @@ describe('O1748, BUILD-55 2 (d): a ride that throws again from its checkpoint do
     expect(second.core.screen().id).toBe('resume_panel');
     expect(second.core.act(RESUME), 'RESUME takes the ride up').toBe('screen');
     expect(second.core.state(), 'the ride taken up is on hand').not.toBeNull();
-    expect(hashState(second.core.state()!), 'the ride stands as the store holds it').toBe(checkpoint!.hash);
+    expect(hashState(second.core.state()!), 'the ride stands as the rules\' door of a take-up lays what the store holds').toBe(checkpoint!.taken);
+    expect(named(second.core.state()!), 'what H4 names stands as the store holds it').toEqual(checkpoint!.named);
 
     // THROW AGAIN, from its checkpoint.
     const secondAt = await thrown(second);
