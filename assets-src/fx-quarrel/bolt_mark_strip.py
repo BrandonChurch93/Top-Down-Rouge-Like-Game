@@ -2,7 +2,7 @@
 """
 A BOLT OF THE QUARRELMASTER'S TRACKING BURST OVER THE NEXT LINE'S MARK, TICK BY TICK (the keeper's row O1612; the
 look sample's list, LOT IG, e-bolt-mark: "a bolt of the Tracking Burst over the next line's mark, tick by tick").
-(src/world/effects/shots.ts, the arrowed shot: its two lines by game-plan/BALANCE-feel.md l.200, a dark rim in the
+(src/world/effects/shots.ts, the arrowed shot: its two lines by game-plan/BALANCE-feel.md l.201, a dark rim in the
 palette's rim colour and inside it a bright line in the palette's bright colour; the marks on the ground are the
 scene's and carry the same two colours by the plan.)
 NOTHING OF THE GAME MOVES HERE: no file of src/, no take.

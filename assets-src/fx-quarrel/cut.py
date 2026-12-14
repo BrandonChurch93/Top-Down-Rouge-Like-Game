@@ -11,9 +11,9 @@ What it does, and nothing else:
      for pixel (the haze outside paint is set clear; nothing is repainted, scaled or turned);
   3. pieces/quarrel-mask.png: the same box and the same alpha with every colour white: the quarrel's own
      outline as a shape, which the code tints and lays pushed out round the quarrel as the plan's two lines
-     (game-plan/BALANCE-feel.md l.200: "Two lines round the painted missile, laid by code, never painted");
+     (game-plan/BALANCE-feel.md l.201: "Two lines round the painted missile, laid by code, never painted");
   4. MEASURES the quarrel's length (the box of alpha over HALF, tip to nock) and writes it into part.json as
-     the pixels that stand for `shot_body_max_len_L` (l.202: "a painted missile is at most
+     the pixels that stand for `shot_body_max_len_L` (l.203: "a painted missile is at most
      `shot_body_max_len_L` long"), with its breadths at the vanes, the shaft and the head into
      pieces/index.json.
 """

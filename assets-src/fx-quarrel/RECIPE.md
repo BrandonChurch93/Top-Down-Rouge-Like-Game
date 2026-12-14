@@ -8,7 +8,7 @@ The picture of `original/` was generated, by the model `gpt_image_2_6_flare` (Op
 
 ## What it is for
 
-The missile of an enemy's shot (`game-plan/BALANCE-feel.md` l.196 to l.216): the Crossbowman's quarrel first (`game-plan/ENEMIES-behaviours.md`, W3). The code lays the two rim lines and the tail round it; the piece carries no danger colour of its own.
+The missile of an enemy's shot (`game-plan/BALANCE-feel.md` l.196 to l.208): the Crossbowman's quarrel first (`game-plan/ENEMIES-behaviours.md`, W3). The code lays the two rim lines and the tail round it; the piece carries no danger colour of its own.
 
 ## What is here
 
@@ -174,7 +174,7 @@ A working look under the guard: no painted look is called finished or judged bef
 
 No take; nothing of the game moved. Written Dec 11, 2026, 7:16 PM MT (clock read).
 
-- THE QUESTION (the lead, Dec 5: it stays on the look list): does a bolt of the Brigand Quarrelmaster's Tracking Burst keep its outline where it flies over the mark of the line after it? By the plan (game-plan/BALANCE-feel.md l.200) a shot carries a dark rim and a bright line round it; a mark's edge carries the same two colours.
+- THE QUESTION (the lead, Dec 5: it stays on the look list): does a bolt of the Brigand Quarrelmaster's Tracking Burst keep its outline where it flies over the mark of the line after it? By the plan (game-plan/BALANCE-feel.md l.201) a shot carries a dark rim and a bright line round it; a mark's edge carries the same two colours.
 - THE STILLS (not committed; removed once the leaf was made): on the clean tree of bbc46171 over main c8fa7029, the dev page's own rider on Borderland Keep level 4, seed 20261202, the computer 1920x1080 (80 px a L). `node src/world/effects/dev/still.mjs --windows wide --packed public/assets --level 1.4 --shotscan 600,30000 --out <scan>` names the burst (missiles 186, 187, 188, first live at ticks 13074, 13104, 13134); then `--level 1.4 --slowed 13072..13083,13102..13113,13132..13143 --bareonly --noshots --out <stills>`: 72 stills, each tick `bare` (the game as it is) and `noshots` (the page leaves the missile out, and the mark of its own line goes with it; the other lines' marks stay).
 - THE LEAF: `python3 assets-src/fx-quarrel/bolt_mark_strip.py --dir <stills under out/work> --main c8fa7029d88c70e47457b27133c6221084672c38 --faults "<my list>"` (`--look` makes a trial leaf beside the stills and writes nothing here). It dies where a proof fails. `proof/Dusk Knight - A bolt of the Tracking Burst over the next lines mark, every tick, with the shot and without, Borderland Keep level 4 from tick 13072, the computer, the page of bbc46171 - main c8fa7029 - 3530x2659.png` (2,095,763 B); `proof/bolt-mark-wide-bbc46171.measures.json`.
 - HOW THE BOLT IS READ FROM THE DRAWN PICTURE (never from the state): near the ground point the page states, the pixels of the head's colour (shots.ts, QUARREL.head, by name); the two colours most often found about them are its two lines' (read: dark (36, 8, 18), bright (255, 158, 181)); its bright line is the connected piece of the bright colour against the head. The twin without the shot holds no pixel of the head's colour in that box. Its outline is every piece of the dark colour that lies against that bright line; JOINED = one of them runs on to the edge of a field 24 px wider than the cut.

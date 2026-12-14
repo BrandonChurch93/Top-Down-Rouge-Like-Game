@@ -4,7 +4,7 @@
     node src/world/effects/dev/still.mjs --quarrel floor:<T> --quarrelways 16 --shafts 0.7,0.75,0.8 --points <release.json> --windows <w> --level 1.5 --out out/work/q16_<w>
 (sixteen stand-in flights in a copy of the state, each on its own way a sixteenth of a turn apart, drawn by the
 GAME's painter src/world/effects/shots.ts with the shaft named; the game's file is not touched) and measures, on the
-drawn stills alone, the rule of game-plan/BALANCE-feel.md l.205 (`shot_fit_tolerance_L`): the disk's farthest point
+drawn stills alone, the rule of game-plan/BALANCE-feel.md l.203 (`shot_fit_tolerance_L`): the disk's farthest point
 from a drawn pixel of the shot, the measure of sheet_proof.measure_flight unchanged (pixels' middles), and beside
 it the same distance to the drawn pixel's SQUARE (told, no gauge). Stops where two stills set side by side are equal.
     python3 assets-src/fx-quarrel/ways16_measure.py [--as=quarrelmaster] wide:q16_wide ipad:q16_ipad phoneSideways:q16_side phoneUpright:q16_up

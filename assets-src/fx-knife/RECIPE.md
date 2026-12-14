@@ -16,7 +16,7 @@ The knives of the Runner's Knife Flick (kit card R2) on their leg from his hand 
 
 - `original/t1_knife_leaf.png`, `original/t2_knife_kite.png`: the pictures as the tool handed them, bytes untouched (sha256 in the table of takes; never saved again by a program, so each still carries its content credentials block `caBX`). `original/prompts.json` holds both prompts whole.
 - `cut.py`: cuts the kept take by its alpha (alpha 1 to 11 left out), writes `pieces/knife.png` and `pieces/index.json` with what it measured, and `part.waits.json`.
-- `part.waits.json`: the part for the packer, WAITING (the packer reads `part.json` alone). Its length stands for the setting `shot_body_max_len_L`, read by name; no size is typed. PICK K1 (`game-plan/BALANCE-feel.md` l.202: "a painted missile is at most `shot_body_max_len_L` long"): the knife takes the whole of it, as the quarrel does.
+- `part.waits.json`: the part for the packer, WAITING (the packer reads `part.json` alone). Its length stands for the setting `shot_body_max_len_L`, read by name; no size is typed. PICK K1 (`game-plan/BALANCE-feel.md` l.203: "a painted missile is at most `shot_body_max_len_L` long"): the knife takes the whole of it, as the quarrel does.
 - `knife_sheet.py` and `proof/`: the sheet of the knife beside the quarrel on the leg and what was measured on its stills (`proof/knife-measured.json`).
 
 ## Tool, model, pictures passed in
