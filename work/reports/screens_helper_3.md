@@ -2,6 +2,77 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 13, 2026, 7:09 PM MT (clock read): CURE 1 OF WHAT THE REHEARSAL LEFT: THE CAP BEFORE A LEGEND'S LINE THAT WORDS CONFIRM FOLLOWS THE FAMILY ON MOUNT WON, THE ENDING AND THE CREDITS' FIRST VIEWING (PICK J113)
+
+It moves no row. Rows O3170 and O3171 stay open as the lead ruled (sh3bw (4)): the two files read green on no head under main yet.
+
+### What stood
+- Fault (1) of the rehearsal below (4 tests of the finder's two files, under a PlayStation controller): its cause was READ there, NOT
+  MEASURED. It is MEASURED now, on this line, with no data of the caps head: src/ui/device-caps.ts `FIXED` named as Confirm's
+  lines `menu.common.confirm` and `menu.map.enter` alone, so the cap before `menu.mount_won.continue` (Mount won),
+  `menu.common.continue` (the ending) and `menu.credits.to_map` (the Credits' first viewing) said no action the app names and
+  kept the letters of its file, while Back's beside it bore the app's word.
+
+### Red first
+- de9cc1c4700bdb692127ff67f66ecea70442da6c: tests/ui/confirm-lines.test.ts alone (new, 98 lines), three clauses over the carried files of the three screens, no app:
+  1 CONTROL the files are read; 2 with the app's word of the two fixed buttons Confirm's letters stand on the cap before the
+  screen's line and Back's on the cap before Back's; 3 with no word of the two nothing moves.
+- MEASURED on afd7144fa0ad38054f23be9308e2fc6cc80ca1d8 with the file, alone, 6:58:49-6:58:54 PM: vitest exit 1, 3 failed and 6
+  passed of 9 (the three of clause 2, one a screen). tsc alone 6:58:59-6:59:14 PM: exit 0.
+
+### The cure
+- src/ui/device-caps.ts, `FIXED` (13 lines in, 2 out): the three keys are Confirm's lines too. No other file of code turned.
+- PICK J113, marked at the line (game-plan/GAME-PLAN-settings.md l.254 "On-screen prompts always display the active device
+  family's short label", and its table l.258 Confirm, l.259 Back: the plan gives Confirm one cap in each family and names no
+  line of a legend). A legend words Confirm as the deed it does on its screen; each such line is Confirm's. To undo: take the
+  three keys out of `FIXED` again.
+
+### MEASURED with the cure (the tree of this commit but for this record), each ride alone, nothing beside
+| file | when (PM MT) | read | exit |
+|---|---|---|---|
+| tests/ui/confirm-lines.test.ts | 6:59:48-6:59:53 | 9 passed (9) | 0 |
+| tests/ui/screen-caps.test.ts | 6:59:57-7:00:05 | 11 passed (11) | 0 |
+| tests/ui/device-caps.test.ts | 7:00:09-7:00:15 | 11 passed (11) | 0 |
+| tests/ui/root-caps.test.ts | 7:00:19-7:00:25 | 6 passed (6) | 0 |
+| tests/app/device-caps-told.test.ts | 7:00:29-7:00:39 | 28 passed (28) | 0 |
+| tests/app/legend-pair-roads.test.ts | 7:00:43-7:00:58 | 21 passed (21) | 0 |
+| tests/ui/binders/settings.test.ts | 7:01:45-7:02:02 | 16 passed (16) | 0 |
+| tests/app/caps-follow-the-device-doors-and-ending.test.ts | 7:02:05-7:02:52 | 24 failed, 38 passed (62) | 1, as it stood |
+| tests/app/caps-follow-the-device-on-phones.test.ts | 7:02:56-7:03:39 | 56 failed, 33 passed (89) | 1, as it stood |
+| tests/ui/binders/mount_won.test.ts | 7:03:43-7:03:51 | 9 passed (9) | 0 |
+| tests/ui/binders/campaign_ending.test.ts | 7:03:55-7:04:03 | 5 passed (5) | 0 |
+| tests/ui/binders/credits.test.ts | 7:04:06-7:04:17 | 8 passed (8) | 0 |
+| tests/app/ending-road.test.ts | 7:04:40-7:05:12 | 8 passed (8) | 0 |
+| tests/app/mount-road.test.ts | 7:05:15-7:05:38 | 6 passed (6) | 0 |
+| tsc --noEmit | 7:04:20-7:04:35 | log 0 lines | 0 |
+| tests/ui/confirm-lines.test.ts, again over the red-first commit | 7:09:28-7:09:33 | 9 passed (9) | 0 |
+| tsc --noEmit, again, with this record in the tree | 7:09:57-7:10:11 | log 0 lines | 0 |
+
+- The two files of rows O3170 and O3171 read on this head as they stood (24 of 62 and 56 of 89 failed): the pad twins are not
+  under it. On the caps head the cure is looked for to take fault (1)'s 4 tests: NOT MEASURED (no copy stands; the day of the
+  true merge rides it).
+- A probe of mine, STATED (no test holds it): over the 4,387 files of src/ui/layouts on this head, the three keys follow a cap
+  in 30 places, all on the three screens (mount_won 24, campaign_ending 3, credits 3); everywhere else they are a button's own
+  line with no cap before (mount_won 96, campaign_ending 12, credits 12, delete_save 12, import_save 48). The data's builder's
+  line of 7:05:53 PM reads on the caps head 013697aa the same FIVE lines after a cap of the letter A, and no sixth.
+
+### The controls of clauses 1 and 3 (a made fault each, never committed; each ridden alone over the red-first commit with the cure in the file)
+- Clause 3 can fail: `lettersOf` made to answer null for a fixed line with no word (`?? null` for `?? undefined`, the made file
+  md5 8748d0d6e1b34e2f38c7cd2bbeb94f88): 7:08:59-7:09:04 PM, 3 failed and 6 passed of 9, the three of clause 3. The cure laid back
+  by cp (md5 acaf4dfcce71825c244d2779bcb85a07, read).
+- Clause 1 can fail: the test's own `capBefore` made to find no cap (the made test md5 c18fb3cdfe97a07f515efb28e5349ed3):
+  7:09:15-7:09:20 PM, 3 failed and 6 passed of 9, the three of clause 1, each "expected 0 to be greater than 0"; clauses 2 and 3
+  pass there over no file, which is why clause 1 stands. The test laid back by cp (md5 c80fcb418ee964cdbbde83398a1d2e6a, read).
+
+### NOT DONE, and a find for the day of the true merge
+- Fault (2) (Remap keys' legend under a controller alone on the computer told Enter and Esc, 3 tests): where it is lost UNKNOWN.
+- A FIND, READ, NOT MEASURED: the caps head's pad twins of the chest hold a cap of the letter A as the only child of a button
+  (`COLLECT cap A` in 72 files, `Skip cap A` in 84: the data's builder's count, 7:05:53 PM). On my reading of
+  src/ui/device-caps.ts `lettersOf` such a cap says no action the app names (its name does not begin with `cap `, no line
+  follows it), so it would keep the letter A under every family. This head holds no cap in a chest file (156 files read, 0), so
+  nothing of it can be shown here; no test of the finder's two files rides the chest.
+- NOT RUN on this head: the whole list, the build, the page check, the stills.
+
 ## Dec 13, 2026, 6:51 PM MT (clock read): A REHEARSAL IN SCRATCH (the lead's sh3bw (3)): THE CAPS HEAD LAID OVER THIS HEAD ON A COPY, AND WHAT IS LEFT FOR THE DAY OF THE TRUE MERGE
 
 STATED AS A REHEARSAL throughout: nothing committed, no name made or moved, nothing pushed, nothing fetched; the copy goes out on K1's word.

@@ -70,8 +70,19 @@ const BUILT = '_not_approved';
  */
 export const deviceMoment = (moment: string, by: DeviceCaps['by']): string => `${moment.endsWith(BUILT) ? moment.slice(0, moment.length - BUILT.length) : moment}_${by}${BUILT}`;
 
-/** The lines of a legend that name a fixed button, by their text keys (pick 2): Back's, and Confirm's (the World map's legend words Confirm as the deed it does there, entering the land). */
-const FIXED: Readonly<Record<string, 'back' | 'confirm'>> = { 'menu.common.back': 'back', 'run.pause.resume': 'back', 'menu.common.confirm': 'confirm', 'menu.map.enter': 'confirm' };
+/**
+ * The lines of a legend that name a fixed button, by their text keys (pick 2): Back's, and Confirm's.
+ * PICK J113 (game-plan/GAME-PLAN-settings.md l.254 and l.258 give Confirm one cap in each family and name no
+ * line of a legend): a legend words Confirm as the deed it does on its screen, and each such line is Confirm's
+ * here: entering the land on the World map, going on from Mount won and from the ending, and to the map from
+ * the Credits' first viewing (tests/ui/confirm-lines.test.ts). Before it the last three kept the letters of
+ * their file under every family (found in a rehearsal of the data's builder's caps head, rows O3170 and
+ * O3171). To undo: take the three keys out again.
+ */
+const FIXED: Readonly<Record<string, 'back' | 'confirm'>> = {
+  'menu.common.back': 'back', 'run.pause.resume': 'back',
+  'menu.common.confirm': 'confirm', 'menu.map.enter': 'confirm', 'menu.mount_won.continue': 'confirm', 'menu.common.continue': 'confirm', 'menu.credits.to_map': 'confirm',
+};
 const REMAP = 'menu.remap.';
 const CAP = 'cap ';
 const TOOL = 'tool ';
