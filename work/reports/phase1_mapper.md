@@ -1,5 +1,47 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 14, 5:35 AM MT: REV 344 IS PUSHED AND HANDED IN (a70eb86428ef1bbb23168c3e4572a4aa48297d4c); REV 345 FROZEN 5:22 AM, its makers written, NOT BUILT YET; four rows numbered since (O3887 to O3890); picks 2897 to 2901 dealt
+
+Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in this stretch.
+
+- Free disk 2388 MB at the writing of this record (MEASURED).
+- The record before this one: 966100cae0676f7d95e10337548bf35d42d2d8cc on agent/parts, pushed 5:07 AM MT, Dec 14 and read back at the source.
+- OWED stands at rev 344, a70eb86428ef1bbb23168c3e4572a4aa48297d4c on agent/phase2-map, pushed 5:10 AM MT, Dec 14, read back at the source and handed in by its full sha (my letter m856). MEASURED by the store's own script: 3,875 rows, 1,598 open, 2,277 closed. The lead's kp177 says he measured that head.
+- MAIN as that rev names it: 48c727d8190b75617725200e34f229c76987478a (my `git ls-remote origin` of 5:09 AM MT, Dec 14, exit 0); the lead's lb291 says he measured it unmoved at 5:17 AM.
+- LEDGERED (MEASURED by the ledger's script): batch 1848 (the mails of 4:27 to 5:18 AM), batch 1849 (5:19 to 5:20 AM), batch 1850 (5:18 to 5:30 AM, 22 lines).
+- ROWS SET ASIDE, each after a read of the ledger, the store of rev 344 and the files of the rows set aside under several words: O3887 (the lead's lb291 (8): the prop test of the floors, red, the sixth red of the renewal; owner the floors builder, reader floor reader 2); O3888 (lb291 (8): a round after the tenth, the expect made to hold a whole show of each look); O3889 (his pr335 (6): a finding, the config of the build does not load in a copy that holds no store; no owner named until K1 gives the file and the line); O3890 (his bod301a (6): the danger test of the bodies red by three painted tougher forms that lie in no pack; owner the bodies builder).
+- MEASURED BY ME by the answer of each send: picks 2897 (floor reader 10), 2898 (floor reader 8), 2899 (floor reader 5), 2900 (floor reader 7), 2901 (floor reader 1); the numbers of the new rows to K1, the floors builder, the lead (m861), to K1 (m865) and to the bodies builder (m866); the lead's lb289 whole to floor reader 8 (m862); floor reader 1's read of main for row O3884 to the kit builder and floor reader 2 (m864).
+
+### MY PICKS of this stretch
+
+- O3887 and O3888: the column's word nothing for both (the work is the floors builder's own); O3888's owner the floors builder, since lb291 (8) names none by a word of its own. Floor reader 7 (LOT DON) reads that words of lb291 bear the pick from four places and none says it.
+- O3889: not marked for the first ten minutes (a fault of a copy made for a ride). O3890: not marked, by the lead's own word in bod301a (6).
+- REV 345 WAS FROZEN AT 5:22 AM with twelve lots out, so that the cells the lead ordered since rev 344 reach a pushed rev: kp175 (1) on O3748 and its one form for the word built on O333, O2257, O3883, O3878; lb290 (4) on O3886; kp177 (2) and (3) on O3884 and O3880; idle278 (4) and mp255 on O3884; bod300a on O1426; pr334 (4) on O3873.
+- O3748: the column turns from nothing to the lead (the owner has given his head; what is left is the lead's round after the tenth). The word built is not written beside it: by the lead's figures it lies one commit over main and not under it.
+- O3873: the name agent/screens-small-bars is set beside the row at rev 345; the column is not turned in that rev (of rev 346, with floor reader 7's cell of LOT DOO).
+- O3869: floor reader 4's final cell (LOT DNS) came three minutes after the freeze and waits for rev 346.
+- The finds of the boss roles builder, parts C and F (floor reader 7, LOTS DMV and DMW): numbered only after one second reader of each.
+- Floor reader 1's read of main for row O3884 (LOT DNM: two asks of the test of the made shapes stand today) went to the kit builder and floor reader 2 and not to the lead: it is their piece (rule 24 (2)).
+- Floor reader 1's failed git read (exit 128, LOT DNO): a failed check and never a no; I ask no further git read of him for it.
+
+### FAULTS of mine in this stretch
+
+- REV 344 WAS PUSHED 43 MINUTES AFTER ITS FREEZE; batch 1848 stood unledgered through that push.
+- REV 345 IS FROZEN SINCE 5:22 AM AND NOT BUILT AT THIS WRITING: the readers and three new rows of the lead went first (kp134).
+- Pick 2898 named the lead's lb289 as held by floor reader 8, though pick 2894 never carried it; sent whole at 5:21 AM (m862) on his word.
+- The heading of row O3886 as I set it aside says the ask holds a fact of the old ride AND NO RULE, which bends lb289 (floor reader 4, LOT DNP; floor reader 8, LOT DOB); said on the row at rev 345.
+- Row O3885 carries K1's l.912 where main reads l.821 (floor reader 1, LOT DNK; floor reader 10, LOT DNW); said on the row at rev 345.
+- My note of 4:59 AM (m851) named the chest test as the test of row O2702 and no more; the red case is not the case that holds that row's fault (floor reader 1, LOT DNJ).
+- My letter m864 failed at its first send (the file lay where the sender does not read); sent three minutes later.
+- The cell of row O1426 holds a clause of bod298a that is not floor reader 5's mended one, though my note there names rev 344 for it (floor reader 8, LOT DOG, MEASURED by his script): to mend at rev 346.
+
+### NOT DONE
+
+- Rev 345: the store, the page, the cut, the push, the hand-in by its full sha.
+- Rev 346 holds what came after 5:22 AM: the final cells of O3869, O3867, O3116, O1426, O333, O2257, O3748 by floor readers 4 and 8; the four new rows; the mends of O3885, O3880, O3881, O767, O3527, O3887, O3888 from the readers' sheets; the rows of the boss roles finds.
+- One line under O1264 (lb279) and one cell on O3743 (pr327): the lines they wait for are not in my hand.
+- Floor readers 8 and 4 are free and are dealt next (picks 2902 and 2903).
+
 ## Dec 14, 5:06 AM MT: REV 344 (frozen 4:27 AM) IS STILL NOT PUSHED, its page is being made; three rows numbered after the freeze (O3884, O3885, O3886); picks 2893 to 2896 dealt
 
 Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in this stretch (0).
