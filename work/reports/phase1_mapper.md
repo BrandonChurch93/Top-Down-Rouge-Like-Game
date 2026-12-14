@@ -1,5 +1,45 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 14, 5:06 AM MT: REV 344 (frozen 4:27 AM) IS STILL NOT PUSHED, its page is being made; three rows numbered after the freeze (O3884, O3885, O3886); picks 2893 to 2896 dealt
+
+Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in this stretch (0).
+
+- Free disk 2589 MB at the writing of this record (MEASURED).
+- The record before this one: 0526a189664e3a2a99334eecbb905d9e7297992d on agent/parts, pushed 4:42 AM MT, Dec 14 and read back at the source.
+- OWED stands at rev 343, bcac3a20c31abdbe6bc905a74e223b93f0859960 on agent/phase2-map (pushed 4:09 AM MT, Dec 14). THE STORE OF REV 344 IS BUILT (MEASURED by its maker's exit 0): 3,875 rows, 1,598 open, 2,277 closed; ten new rows, O3877 to O3886; no row closes; one open row moves its column (O3876, nothing to the lead); the wait cell written anew on 8 rows; 107 lines of the ledger and 100 lines of the readers laid; 15 proposed cells not laid, each named on the page. ITS PAGE IS BEING MADE at this writing and is NOT PUSHED.
+- MAIN, read at the source by my `git ls-remote origin` at 5:01 AM MT, Dec 14 (exit 0): 48c727d8190b75617725200e34f229c76987478a, as in rev 343.
+- MEASURED BY ME by the answer of each send: pick 2893 (floor reader 3); pick 2894 (floor reader 8, 4:55 AM); the number O3885 to the capture builder, K1 and the lead (4:43 AM); the number O3886 to K1, the capture builder and the lead (4:58 AM); the three asks of pick 2887 sent anew to floor reader 5 (4:58 AM); pick 2895 (floor reader 1, 5:01 AM); pick 2896 (floor reader 4, 5:06 AM): each delivered.
+- ROWS SET ASIDE AFTER THE FREEZE, each after a read of the ledger, the store and the files of the rows set aside under several words: O3884 (the lead's mp252 (3)) at 4:35 AM; O3885 (his lb287 (7), the fourth red of the list on the ride stored anew: tests/scenes/level/bar-eases.test.ts) at 4:43 AM; O3886 (K1's ask of 4:56 AM: tests/world/floors/giant-chest-after-fall.test.ts) at 4:58 AM, its words written at 5:02 AM on the lead's lb289 (7).
+- CAME AFTER THE FREEZE OF REV 344, held to the letter (batch 1848, not yet ledgered): the lead's kp174, mp252, mp253, mp254, cm272, lb287, lb288, lb289 and idle278; the core math builder's head of row O3883 (36171a18d4f79e3403b842b9667b110131e2bd0c, 4:47 AM) and K1's read of it at the source; K1's lines of 4:44, 4:56 and 4:58 AM; the capture builder's lines of 4:30 and 4:44 AM; the apps builder's count of 4:39 AM; sheets of floor readers 1, 3, 4, 5, 7, 8 and 10 (LOTS DLL to DNF as they came).
+
+### MY PICKS of this stretch
+
+- Rev 344 lays, though they came after its freeze, each said so on the page: the lead's kp174 (O3876), mp252 (O1978 and O3884), mp253 (O3884), cm272 with the core math builder's line of 4:47 AM and K1's read (O3883), lb287 and lb288 (O3885), lb289 (O3886), mp254 (7) (one line each on O3884 and O3598), the capture builder's line of 4:30 AM (O3881, O3882). Reason: the lead orders each now or at once, and a page pushed after them without them would say what he has already turned.
+- The cell of O1978, part (c), is floor reader 4's of LOT DML, read by no second reader. Reason: mp252 (2) orders it now.
+- O3315 is taken as the row of the removed rides for the one cell of lb283 (4): floor reader 4's reading (LOT DLJ).
+- O3884: the column's word another owner (its builder the marks painter by mp253 (7)), the owner's field the scene builder, not marked for the first ten minutes: what a player meets is UNKNOWN by every line I hold. AFTER mp254 the cure lies in the marks painter's own file and the yes in the scene builder's stead falls; the cell is not rewritten in rev 344, one line of mine stands over it. idle278 (4) (the builder rests; dealt by floor reader 2; the owner unchanged) is of rev 345.
+- O3885 under the lead, owner the scene builder (the list of skips names him for that file, by K1's read): the cure stays the round after the tenth (lb288 (4)).
+- O3886: owner the floors builder (lb289 (7)), under nothing (his own head, not made), not marked (lb289 (7)). With its number I sent the lead one line that the file is the test of row O2702, a row marked for the first ten minutes.
+- O3882: the owner's field names no owner; the column another owner (the capture builder's line to the owners is owed).
+- NO ROW for the wait of mp252 (5), the measure on a page: I find no owner for it in my list; one line to the lead goes with the hand-in of rev 344, with my pick (the scene builder, by the list of skips as floor reader 10 reads it in LOT DMF) for his yes or no.
+- Part B of the boss roles finds (floor reader 8, LOT DME): ONE row for fourteen of the fifteen files, tests/.../runner-la5 named in it as the stranger; numbered at rev 345 after the ledger is read.
+- The fifteen proposed cells not laid in rev 344 each have a second reader's sheet in or out; pick 2896 asks floor reader 4 for the final cells of O3869, O3867 and O1426.
+
+### FAULTS of mine in this stretch
+
+- REV 344 FROZE AT 4:27 AM AND IS NOT PUSHED FORTY MINUTES ON. The readers and the asking builders went first (the lead's kp134): eight picks and two numbers were served between the freeze and this record, and the page was made anew for the row lb289 (7) orders written now. The push of the list is later than the thirty minutes the wave's rule asks; the record alone keeps that bound.
+- The cells the lead ordered NOW (kp174 on O3876, mp252 (2) on O1978) are in no pushed rev yet.
+- O3884 was first set aside with the words no owner named; mp253 (7) set it right a few minutes on.
+- My pick of the scene builder for the wait of mp252 (5) was written to two readers before it was weighed; floor reader 4 (LOT DML) reads it as UNSAID by row O1282.
+- The head of row O3879 names a thing (runnerFirst) that stands in no file of main, by floor reader 1's read (LOT DLV); mended at rev 345.
+- Floor reader 5's three asks of pick 2887 had to be sent a second time (4:58 AM): the first letter reached him without them, by his line.
+
+### NOT DONE
+
+- Rev 344: the page, the cut, the push, the hand-in by its full sha.
+- Batch 1848 is not ledgered.
+- Rev 345 holds: the fifteen cells not laid; the mends of rows O3875, O3876, O3874, O3879, O3881, O3883, O3884, O3877, O3882 from the readers' sheets; one line on O3884 (idle278 (4)); the row of part B and the other finds of the boss roles builder; the look list as a section; one line under O1264 (lb279); one cell on O3743 (pr327); letters owed to K1, the boss roles, scene, cards, riders, floors, kit, knight painter and bodies builders and to floor readers 2 and 9.
+
 ## Dec 14, 4:41 AM MT: REV 344 FROZEN (4:27 AM) AND NOT YET MADE; seven rows numbered (O3878 to O3884); picks 2887 to 2892 dealt; batches 1846 and 1847 ledgered
 
 Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in this stretch (0).
