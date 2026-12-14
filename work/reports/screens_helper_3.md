@@ -2,6 +2,89 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 14, 2026, 3:10 PM MT (clock read): ROW O4007: BEHIND DELETE SAVE AND IMPORT SAVE, UNDER A TROUBLE OF THE SAVE, THE SAVE STATUS SAYS THE TROUBLE AS THE SETTINGS SAY IT
+
+Row O4007 is the keeper's number, named by me as a find of row O3951 (the entry under this one, NOT HELD). The
+mapper closes the row, not I.
+
+### What a player saw, and sees now
+His storage refuses a write. The Settings say "Progress cannot be saved" and no word of a kept save (row O2771).
+He pressed Delete Save or Import Save: the prompt opened, and behind its dim the Save status row said "Saved on
+this device", the word H7 asks to avoid (game-plan/GAME-PLAN-exact-rules.md l.131: "avoid a saved check mark").
+MEASURED by the road test's red ride in the four windows of config/showcase.json that hold a size, on both
+prompts. Now the row behind the prompt says the trouble's word and stands as the Settings' own row stands,
+through both steps of Delete Save and back, and with the box of Import Save empty, with a code in it and on its
+preview. NOT LOOKED AT in a browser by me.
+
+### What is laid, three commits over ed33368627a5096b28631937fc572d66f97b30a7
+- 635661558ff251511c2e8e78e12d88211f269348, RED BY INTENT (3 failed of 4): the binders' test,
+  tests/ui/binders/save-trouble-behind-prompts.test.ts, new, 166 lines, mine. PASSED by floor reader 5 at
+  2:58:33 PM MT.
+- c768b62136a929d28d9f6e03cbbc166135e72137, RED BY INTENT (8 failed of 9): the road test,
+  tests/app/save-trouble-behind-prompts-road.test.ts, new, 152 lines, md5 9ace8736d0a4efac12cdc8f008edb8c5: THE
+  APPS BUILDER'S BY PATH, written by me on his YES BY PATH bound to that sum (3:02:50 PM MT).
+- the cure, this commit: src/ui/save-scope-behind.ts (40 in, 7 out, md5 8f89a80fcf952cee9f926959f5172ed3),
+  src/ui/save-rows-told.json (new, 101 lines, md5 0a7fad87817f5021c28e8281ed215c35), and this record. No file of
+  another owner.
+
+### The cure
+PICK J117 (game-plan/GAME-PLAN-exact-rules.md l.131, H7; no line of the plan says what stands behind a prompt;
+src/ui/own-rules.ts l.9): told the trouble as the Settings' view is (`save`), the row behind the prompt is laid
+as the Settings' own row is, its word and its rows, by the Settings' own layer (`laySaveStatus`,
+src/ui/save-status-row.ts, not turned) and nothing else. To undo: the branch of `save` in
+src/ui/save-scope-behind.ts.
+The layer asks the Settings' files for the plain group and for the group composed for the trouble. A prompt's
+file has no such neighbours, so the binder answers from a table, src/ui/save-rows-told.json: of each family at
+each Text size, the names of the list's parts and, for the plain group and each trouble's group, the height of
+the rows, each part's box and each part's lines. The table is made from src/ui/layouts/settings/ and HELD equal
+to those files by the third case of the binders' test: a file composed anew that the table does not follow is
+a red. A carried file is not turned by hand: the table is read, the files are not written.
+THE DOOR, not mine and not turned: src/app/core.ts, `view`, l.4071, hands the two prompts `save: troubleNow()`
+beside the scope (the apps builder's cure of row O3951). Until this row no test held that on the road under a
+trouble; the road test holds it now for a page whose storage refuses.
+
+### MEASURED, each call alone, nothing beside (K1's lines; floor reader 5 read the prints)
+On ed33368627a5096b28631937fc572d66f97b30a7 with the binders' test laid: the test 2:46:01 PM MT, vitest exit 1,
+3 failed and 1 passed of 4 (l.106, l.125, l.151); the type check 2:46:27 to 2:46:46 PM MT, exit 0, 0 lines.
+With the cure laid:
+- the binders' test 2:47:32 PM MT: exit 0, 4 of 4;
+- seventeen files more, each exit 0, 2:49:20 to 2:53:51 PM MT, 225 cases passed and none failed:
+  tests/ui/binders/delete_save 7, g3-pointed-rules 5, import_save 17, save-scope-behind-prompts 5;
+  tests/app/delete-back-step 12, export-notice-list-moved 13, export-notice-over-words 8, import-paste-hand 12,
+  import-save-takes-a-code 5, import-through-save 25, keys-kept 14, save-scope-behind-prompts-road 9,
+  save-wiring 13, settings-save-status 14, unread-save-answer 22, unread-save-other-tab 11,
+  unread-save-road 33;
+- the type check 2:53:56 to 2:54:15 PM MT: exit 0, 0 lines.
+THE CONTROL FOR THE FOURTH CASE of the binders' test (floor reader 5's ask; green before the cure and after):
+a form of src/ui/save-scope-behind.ts in which the file's own list answers for the plain group, so the bound of
+the shape is lifted (md5 47b239003d8765d649e545248d67010f, in no head), laid, the test alone 3:04:54 to
+3:04:59 PM MT: exit 1, 1 failed and 3 passed of 4, the one red the fourth case ("import_save/focus_cancel ipad
+under storage"); the cure's form laid back and read at its sum. So each of the four cases has been seen red.
+THE ROAD TEST, laid over 635661558ff251511c2e8e78e12d88211f269348 (the tree of c768b621 and, with the cure, of
+this commit less the record):
+- with the head's form of src/ui/save-scope-behind.ts, 3:05:31 to 3:05:43 PM MT: exit 1, 8 failed and 1 passed
+  of 9, the falls at l.118 and l.137, the first stand of each prompt; the type check of that tree 3:07:09 to
+  3:07:27 PM MT, exit 0, 0 lines;
+- with the cure's form, 3:05:54 to 3:06:05 PM MT: exit 0, 9 of 9; the type check 3:06:10 to 3:06:28 PM MT,
+  exit 0, 0 lines.
+NOT SHOWN RED BY ANY RIDE: the later stands of the road test (the second step, back on the first, a code in
+the box, the preview, the Settings again), for a case ends at its first fall; and its first case, which stands
+on nothing of the door.
+NOT RUN BY ME on this tree: any other test file, the folders tests/app and tests/ui whole (K1's to place), the
+whole list, the build, the page check, any stills run. No file of src/data moved; MANIFEST.json not moved.
+UNKNOWN until the folders ride: whether a stored ride or a picture holds a moment of the two prompts under a
+trouble of the save; such a one would say the trouble's word now.
+
+### NOT HELD, NOT DONE
+- A page that reads only (the game open in another tab): the binders' test holds its word and its rows behind
+  both prompts; the road test does not walk it, for its Settings open neither prompt (READ: src/app/core.ts
+  l.2954, the rows of NOT_IN_RUN take no press there).
+- A trouble that begins while a prompt already stands: not walked by any test of mine. READ, NOT MEASURED: the
+  door reads the trouble at each view, so the row would say it at the next frame.
+- Nine carried files of Import Save (the moment focus_cancel on the iPad and both phones) do not carry the plain
+  group; the road does not show that moment. Under a trouble their word is the trouble's and their rows stand
+  as carried (the fourth case).
+
 ## Dec 14, 2026, 1:19 PM MT (clock read): ROW O3951, THE APP'S PART: AT ITS DOOR THE PAGE TELLS DELETE SAVE AND IMPORT SAVE WHAT IT TELLS THE SETTINGS OF THE SAVE
 
 Row O3951 is the keeper's number. The mapper closes the row, not I. With this head the row holds what the entry

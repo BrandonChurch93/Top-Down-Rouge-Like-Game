@@ -1,0 +1,101 @@
+{
+ "note": "THE SETTINGS' SAVE ROWS, by family and Text size (`<shape>|<text_scale>` of a carried file): the parts of the list that holds the Save status row, in the file's order (the list first), and of each moment that list is composed in (the plain group; the group composed for each trouble of the save: src/ui/save-status-row.ts `PLAIN_MOMENT`, `STATUS_MOMENT`) the height of all its rows (`rows_h`: the list's `content_h`), each part's box and each part's lines (null where it bears none). Made from src/ui/layouts/settings/; tests/ui/binders/save-trouble-behind-prompts.test.ts holds it to those files, row for row. Do not edit by hand. Read by src/ui/save-scope-behind.ts, which lays the Settings' rows behind a prompt of another screen (the keeper's row O4007).",
+ "rows": {
+  "computer|1": {
+   "parts": ["save rows", "Save status block", "Save status", "Save status 1", "Save status 1 label", "Save status 1 line", "Save status 1 value", "Save status version", "Save status scope", "EXPORT SAVE CODE", "IMPORT SAVE CODE", "DELETE SAVE", "CREDITS"],
+   "told": {
+    "group_save": {"rows_h": 690, "boxes": [[615.5, 240, 1031, 690], [7, 7, 999.5, 100], [0, 0, 999.5, 63], [0, 0, 999.5, 63], [20, 11, 157, 41], [188, 11, 1, 41], [200, 11, 779.5, 41], [0, 68.5, 189, 31.5], [283.5, 68.5, 716, 31.5], [27, 118, 959.5, 90], [27, 219, 959.5, 90], [27, 320, 959.5, 90], [27, 421, 959.5, 90]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_cannot_save": {"rows_h": 585, "boxes": [[615.5, 345, 1031, 585], [7, 7, 999.5, 100], [0, 0, 999.5, 63], [0, 0, 999.5, 63], [20, 11, 157, 41], [188, 11, 1, 41], [200, 11, 779.5, 41], [0, 68.5, 189, 31.5], [283.5, 68.5, 716, 31.5], [27, 118, 959.5, 90], [27, 219, 959.5, 90], [27, 320, 959.5, 90], [27, 421, 959.5, 90]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_read_only": {"rows_h": 585, "boxes": [[615.5, 345, 1031, 585], [7, 7, 999.5, 100], [0, 0, 999.5, 63], [0, 0, 999.5, 63], [20, 11, 157, 41], [188, 11, 1, 41], [200, 11, 779.5, 41], [0, 68.5, 189, 31.5], [283.5, 68.5, 716, 31.5], [27, 118, 959.5, 90], [27, 219, 959.5, 90], [27, 320, 959.5, 90], [27, 421, 959.5, 90]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]}
+   }
+  },
+  "computer|1.25": {
+   "parts": ["save rows", "Save status block", "Save status", "Save status 1", "Save status 1 label", "Save status 1 line", "Save status 1 value", "Save status line 1", "Save status line 2", "EXPORT SAVE CODE", "IMPORT SAVE CODE", "DELETE SAVE", "CREDITS"],
+   "told": {
+    "group_save": {"rows_h": 680.5, "boxes": [[615.5, 242, 1031, 680.5], [7, 7, 999.5, 156], [0, 0, 999.5, 72], [0, 0, 999.5, 72], [20, 11, 195, 50], [226, 11, 1, 50], [238, 11, 741.5, 50], [0, 77.5, 999.5, 39], [0, 116.5, 999.5, 39], [27, 174, 959.5, 90], [27, 275, 959.5, 90], [27, 376, 959.5, 90], [27, 477, 959.5, 90]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_cannot_save": {"rows_h": 575.5, "boxes": [[615.5, 347, 1031, 575.5], [7, 7, 999.5, 156], [0, 0, 999.5, 72], [0, 0, 999.5, 72], [20, 11, 195, 50], [226, 11, 1, 50], [238, 11, 741.5, 50], [0, 77.5, 999.5, 39], [0, 116.5, 999.5, 39], [27, 174, 959.5, 90], [27, 275, 959.5, 90], [27, 376, 959.5, 90], [27, 477, 959.5, 90]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_read_only": {"rows_h": 575.5, "boxes": [[615.5, 347, 1031, 575.5], [7, 7, 999.5, 156], [0, 0, 999.5, 72], [0, 0, 999.5, 72], [20, 11, 195, 50], [226, 11, 1, 50], [238, 11, 741.5, 50], [0, 77.5, 999.5, 39], [0, 116.5, 999.5, 39], [27, 174, 959.5, 90], [27, 275, 959.5, 90], [27, 376, 959.5, 90], [27, 477, 959.5, 90]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]}
+   }
+  },
+  "computer|1.5": {
+   "parts": ["save rows", "Save status block", "Save status", "Save status 1", "Save status 1 label", "Save status 1 line", "Save status 1 value", "Save status line 1", "Save status line 2", "EXPORT SAVE CODE", "IMPORT SAVE CODE", "DELETE SAVE", "CREDITS"],
+   "told": {
+    "group_save": {"rows_h": 670.5, "boxes": [[615.5, 244, 1031, 670.5], [7, 7, 999.5, 228], [0, 0, 999.5, 81], [0, 0, 999.5, 81], [20, 11, 234, 59], [265, 11, 1, 59], [277, 11, 702.5, 59], [0, 86.5, 999.5, 47], [0, 133.5, 999.5, 94], [27, 246, 959.5, 90], [27, 347, 959.5, 90], [27, 448, 959.5, 90], [27, 549, 959.5, 90]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_cannot_save": {"rows_h": 705, "boxes": [[615.5, 349, 1031, 565], [7, 7, 999.5, 228], [0, 0, 999.5, 81], [0, 0, 999.5, 81], [20, 11, 234, 59], [265, 11, 1, 59], [277, 11, 702.5, 59], [0, 86.5, 999.5, 47], [0, 133.5, 999.5, 94], [27, 252, 959.5, 90], [27, 359, 959.5, 90], [27, 464, 959.5, 90], [27, 565, 959.5, 90]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_read_only": {"rows_h": 706, "boxes": [[615.5, 349, 1031, 565.5], [7, 7, 999.5, 288], [0, 0, 999.5, 140], [0, 0, 999.5, 140], [20, 11, 234, 118], [265, 11, 1, 118], [277, 11, 702.5, 118], [0, 145.5, 999.5, 47], [0, 192.5, 999.5, 94], [27, 306, 959.5, 90], [27, 407, 959.5, 90], [27, 508, 959.5, 90], [27, 609, 959.5, 90]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]}
+   }
+  },
+  "ipad|1": {
+   "parts": ["save rows", "Save status block", "Save status", "Save status 1", "Save status 1 label", "Save status 1 line", "Save status 1 value", "Save status version", "Save status scope", "EXPORT SAVE CODE", "IMPORT SAVE CODE", "DELETE SAVE", "CREDITS"],
+   "told": {
+    "group_save": {"rows_h": 511, "boxes": [[298, 190, 672, 511], [0, 0, 656, 70], [0, 0, 656, 42.5], [0, 0, 656, 42.5], [14, 8, 105, 26.5], [127, 8, 1, 26.5], [136, 8, 506, 26.5], [0, 46.5, 131, 22], [159, 46.5, 497, 22], [14, 78, 628, 68], [14, 154, 628, 68], [14, 230, 628, 68], [14, 306, 628, 68]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_cannot_save": {"rows_h": 439, "boxes": [[298, 262, 672, 439], [0, 0, 656, 70], [0, 0, 656, 42.5], [0, 0, 656, 42.5], [14, 8, 105, 26.5], [127, 8, 1, 26.5], [136, 8, 506, 26.5], [0, 46.5, 131, 22], [159, 46.5, 497, 22], [14, 78, 628, 68], [14, 154, 628, 68], [14, 230, 628, 68], [14, 306, 628, 68]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_read_only": {"rows_h": 439, "boxes": [[298, 262, 672, 439], [0, 0, 656, 70], [0, 0, 656, 42.5], [0, 0, 656, 42.5], [14, 8, 105, 26.5], [127, 8, 1, 26.5], [136, 8, 506, 26.5], [0, 46.5, 131, 22], [159, 46.5, 497, 22], [14, 78, 628, 68], [14, 154, 628, 68], [14, 230, 628, 68], [14, 306, 628, 68]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]}
+   }
+  },
+  "ipad|1.25": {
+   "parts": ["save rows", "Save status block", "Save status", "Save status 1", "Save status 1 label", "Save status 1 line", "Save status 1 value", "Save status line 1", "Save status line 2", "EXPORT SAVE CODE", "IMPORT SAVE CODE", "DELETE SAVE", "CREDITS"],
+   "told": {
+    "group_save": {"rows_h": 509.5, "boxes": [[298, 191.5, 672, 509.5], [0, 0, 656, 108], [0, 0, 656, 48.5], [0, 0, 656, 48.5], [14, 8, 131, 32.5], [153, 8, 1, 32.5], [162, 8, 480, 32.5], [0, 52.5, 656, 27], [0, 79.5, 656, 27], [14, 116, 628, 68], [14, 192, 628, 68], [14, 268, 628, 68], [14, 344, 628, 68]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_cannot_save": {"rows_h": 437.5, "boxes": [[298, 263.5, 672, 437.5], [0, 0, 656, 108], [0, 0, 656, 48.5], [0, 0, 656, 48.5], [14, 8, 131, 32.5], [153, 8, 1, 32.5], [162, 8, 480, 32.5], [0, 52.5, 656, 27], [0, 79.5, 656, 27], [14, 116, 628, 68], [14, 192, 628, 68], [14, 268, 628, 68], [14, 344, 628, 68]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_read_only": {"rows_h": 437.5, "boxes": [[298, 263.5, 672, 437.5], [0, 0, 656, 108], [0, 0, 656, 48.5], [0, 0, 656, 48.5], [14, 8, 131, 32.5], [153, 8, 1, 32.5], [162, 8, 480, 32.5], [0, 52.5, 656, 27], [0, 79.5, 656, 27], [14, 116, 628, 68], [14, 192, 628, 68], [14, 268, 628, 68], [14, 344, 628, 68]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]}
+   }
+  },
+  "ipad|1.5": {
+   "parts": ["save rows", "Save status block", "Save status", "Save status 1", "Save status 1 label", "Save status 1 line", "Save status 1 value", "Save status line 1", "Save status line 2", "EXPORT SAVE CODE", "IMPORT SAVE CODE", "DELETE SAVE", "CREDITS"],
+   "told": {
+    "group_save": {"rows_h": 508, "boxes": [[298, 193, 672, 508], [0, 0, 656, 156], [0, 0, 656, 54.5], [0, 0, 656, 54.5], [14, 8, 157, 38.5], [179, 8, 1, 38.5], [188, 8, 454, 38.5], [0, 58.5, 656, 32.5], [0, 91, 656, 65], [14, 164, 628, 68], [14, 240, 628, 68], [14, 316, 628, 68], [14, 392, 628, 68]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_cannot_save": {"rows_h": 482.5, "boxes": [[298, 265, 672, 436], [0, 0, 656, 156], [0, 0, 656, 54.5], [0, 0, 656, 54.5], [14, 8, 157, 38.5], [179, 8, 1, 38.5], [188, 8, 454, 38.5], [0, 58.5, 656, 32.5], [0, 91, 656, 65], [14, 164, 628, 68], [14, 240, 628, 68], [14, 316, 628, 68], [14, 392, 628, 68]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_read_only": {"rows_h": 521, "boxes": [[298, 265, 672, 436], [0, 0, 656, 196], [0, 0, 656, 93], [0, 0, 656, 93], [14, 8, 157, 77], [179, 8, 1, 77], [188, 8, 454, 77], [0, 97, 656, 32.5], [0, 129.5, 656, 65], [14, 206, 628, 68], [14, 284, 628, 68], [14, 360, 628, 68], [14, 436, 628, 68]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]}
+   }
+  },
+  "upright_phone|1": {
+   "parts": ["save rows", "Save status block", "Save status", "Save status 1", "Save status 1 label", "Save status 1 line", "Save status 1 value", "Save status line 1", "Save status line 2", "EXPORT SAVE CODE", "IMPORT SAVE CODE", "DELETE SAVE", "CREDITS"],
+   "told": {
+    "group_save": {"rows_h": 451.5, "boxes": [[35, 304.5, 323, 451.5], [0, 0, 311, 92], [0, 0, 311, 35.5], [0, 0, 311, 35.5], [12, 8, 85, 19.5], [105, 8, 1, 19.5], [114, 8, 185, 19.5], [0, 39.5, 311, 17], [0, 56.5, 311, 34], [0, 100, 311, 52], [0, 160, 311, 52], [0, 220, 311, 52], [0, 280, 311, 52]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_cannot_save": {"rows_h": 359.5, "boxes": [[35, 396.5, 323, 359.5], [0, 0, 311, 110], [0, 0, 311, 54.5], [0, 0, 311, 54.5], [12, 8, 85, 38.5], [105, 8, 1, 38.5], [114, 8, 185, 38.5], [0, 58.5, 311, 17], [0, 75.5, 311, 34], [0, 118, 311, 52], [0, 178, 311, 52], [0, 238, 311, 52], [0, 298, 311, 52]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_read_only": {"rows_h": 382, "boxes": [[35, 420.5, 323, 335.5], [0, 0, 311, 110], [0, 0, 311, 54.5], [0, 0, 311, 54.5], [12, 8, 85, 38.5], [105, 8, 1, 38.5], [114, 8, 185, 38.5], [0, 58.5, 311, 17], [0, 75.5, 311, 34], [0, 118, 311, 52], [0, 178, 311, 52], [0, 238, 311, 52], [0, 298, 311, 52]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]}
+   }
+  },
+  "upright_phone|1.25": {
+   "parts": ["save rows", "Save status block", "Save status", "Save status 1", "Save status 1 label", "Save status 1 line", "Save status 1 value", "Save status line 1", "Save status line 2", "EXPORT SAVE CODE", "IMPORT SAVE CODE", "DELETE SAVE", "CREDITS"],
+   "told": {
+    "group_save": {"rows_h": 450, "boxes": [[35, 306, 323, 450], [0, 0, 311, 132], [0, 0, 311, 64], [0, 0, 311, 64], [12, 8, 105, 48], [125, 8, 1, 48], [134, 8, 165, 48], [0, 68, 311, 21], [0, 89, 311, 42], [0, 140, 311, 52], [0, 200, 311, 52], [0, 260, 311, 52], [0, 320, 311, 52]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_cannot_save": {"rows_h": 380, "boxes": [[35, 432, 323, 324], [0, 0, 311, 132], [0, 0, 311, 64], [0, 0, 311, 64], [12, 8, 105, 48], [125, 8, 1, 48], [134, 8, 165, 48], [0, 68, 311, 21], [0, 89, 311, 42], [0, 142, 311, 52], [0, 204, 311, 52], [0, 264, 311, 52], [0, 324, 311, 52]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_read_only": {"rows_h": 404, "boxes": [[35, 432, 323, 324], [0, 0, 311, 156], [0, 0, 311, 88], [0, 0, 311, 88], [12, 8, 105, 72], [125, 8, 1, 72], [134, 8, 165, 72], [0, 92, 311, 21], [0, 113, 311, 42], [0, 164, 311, 52], [0, 224, 311, 52], [0, 284, 311, 52], [0, 344, 311, 52]], "lines": [null, null, null, null, 2, null, 3, null, 2, null, null, null, null]}
+   }
+  },
+  "upright_phone|1.5": {
+   "parts": ["save rows", "Save status block", "Save status", "Save status 1", "Save status 1 label", "Save status 1 line", "Save status 1 value", "Save status line 1", "Save status line 2", "EXPORT SAVE CODE", "IMPORT SAVE CODE", "DELETE SAVE", "CREDITS"],
+   "told": {
+    "group_save": {"rows_h": 448.5, "boxes": [[35, 307.5, 323, 448.5], [0, 0, 311, 154], [0, 0, 311, 74], [0, 0, 311, 74], [12, 8, 126, 58], [146, 8, 1, 58], [155, 8, 144, 58], [0, 78, 311, 25.5], [0, 103.5, 311, 50.5], [0, 162, 311, 52], [0, 222, 311, 52], [0, 282, 311, 52], [0, 342, 311, 52]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_cannot_save": {"rows_h": 443.5, "boxes": [[35, 443.5, 323, 312], [0, 0, 311, 184], [0, 0, 311, 102.5], [0, 0, 311, 102.5], [12, 8, 126, 86.5], [146, 8, 1, 86.5], [155, 8, 144, 86.5], [0, 106.5, 311, 25.5], [0, 132, 311, 50.5], [0, 192, 311, 52], [0, 252, 311, 52], [0, 312, 311, 52], [0, 372, 311, 52]], "lines": [null, null, null, null, 2, null, 3, null, 2, null, null, null, null]},
+    "save_read_only": {"rows_h": 443.5, "boxes": [[35, 443.5, 323, 312], [0, 0, 311, 184], [0, 0, 311, 102.5], [0, 0, 311, 102.5], [12, 8, 126, 86.5], [146, 8, 1, 86.5], [155, 8, 144, 86.5], [0, 106.5, 311, 25.5], [0, 132, 311, 50.5], [0, 192, 311, 52], [0, 252, 311, 52], [0, 312, 311, 52], [0, 372, 311, 52]], "lines": [null, null, null, null, 2, null, 3, null, 2, null, null, null, null]}
+   }
+  },
+  "sideways_phone|1": {
+   "parts": ["save rows", "Save status block", "Save status", "Save status 1", "Save status 1 label", "Save status 1 line", "Save status 1 value", "Save status version", "Save status scope", "EXPORT SAVE CODE", "IMPORT SAVE CODE", "DELETE SAVE", "CREDITS"],
+   "told": {
+    "group_save": {"rows_h": 176.5, "boxes": [[82, 169.5, 688, 176.5], [0, 0, 676, 58], [0, 0, 676, 35.5], [0, 0, 676, 35.5], [10, 8, 85, 19.5], [103, 8, 1, 19.5], [112, 8, 554, 19.5], [0, 39.5, 103, 17], [289, 39.5, 387, 17], [10, 62, 324, 52], [342, 62, 324, 52], [10, 122, 324, 52], [342, 122, 324, 52]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_cannot_save": {"rows_h": 174, "boxes": [[82, 233.5, 688, 112.5], [0, 0, 676, 58], [0, 0, 676, 35.5], [0, 0, 676, 35.5], [10, 8, 85, 19.5], [103, 8, 1, 19.5], [112, 8, 554, 19.5], [0, 39.5, 103, 17], [289, 39.5, 387, 17], [10, 62, 324, 52], [342, 62, 324, 52], [10, 122, 324, 52], [342, 122, 324, 52]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_read_only": {"rows_h": 174, "boxes": [[82, 233.5, 688, 112.5], [0, 0, 676, 58], [0, 0, 676, 35.5], [0, 0, 676, 35.5], [10, 8, 85, 19.5], [103, 8, 1, 19.5], [112, 8, 554, 19.5], [0, 39.5, 103, 17], [289, 39.5, 387, 17], [10, 62, 324, 52], [342, 62, 324, 52], [10, 122, 324, 52], [342, 122, 324, 52]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]}
+   }
+  },
+  "sideways_phone|1.25": {
+   "parts": ["save rows", "Save status block", "Save status", "Save status 1", "Save status 1 label", "Save status 1 line", "Save status 1 value", "Save status version", "Save status scope", "EXPORT SAVE CODE", "IMPORT SAVE CODE", "DELETE SAVE", "CREDITS"],
+   "told": {
+    "group_save": {"rows_h": 182, "boxes": [[82, 171, 688, 175], [0, 0, 676, 66], [0, 0, 676, 40], [0, 0, 676, 40], [10, 8, 105, 24], [123, 8, 1, 24], [132, 8, 534, 24], [0, 44, 128, 21], [193, 44, 483, 21], [10, 70, 324, 52], [342, 70, 324, 52], [10, 130, 324, 52], [342, 130, 324, 52]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_cannot_save": {"rows_h": 182, "boxes": [[82, 235, 688, 111], [0, 0, 676, 66], [0, 0, 676, 40], [0, 0, 676, 40], [10, 8, 105, 24], [123, 8, 1, 24], [132, 8, 534, 24], [0, 44, 128, 21], [193, 44, 483, 21], [10, 70, 324, 52], [342, 70, 324, 52], [10, 130, 324, 52], [342, 130, 324, 52]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_read_only": {"rows_h": 182, "boxes": [[82, 235, 688, 111], [0, 0, 676, 66], [0, 0, 676, 40], [0, 0, 676, 40], [10, 8, 105, 24], [123, 8, 1, 24], [132, 8, 534, 24], [0, 44, 128, 21], [193, 44, 483, 21], [10, 70, 324, 52], [342, 70, 324, 52], [10, 130, 324, 52], [342, 130, 324, 52]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]}
+   }
+  },
+  "sideways_phone|1.5": {
+   "parts": ["save rows", "Save status block", "Save status", "Save status 1", "Save status 1 label", "Save status 1 line", "Save status 1 value", "Save status line 1", "Save status line 2", "EXPORT SAVE CODE", "IMPORT SAVE CODE", "DELETE SAVE", "CREDITS"],
+   "told": {
+    "group_save": {"rows_h": 242, "boxes": [[82, 172.5, 688, 168], [0, 0, 676, 100], [0, 0, 676, 45], [0, 0, 676, 45], [10, 8, 126, 29], [144, 8, 1, 29], [153, 8, 513, 29], [0, 49, 676, 25.5], [0, 74.5, 676, 25.5], [10, 108, 324, 52], [342, 108, 324, 52], [10, 168, 324, 52], [342, 168, 324, 52]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_cannot_save": {"rows_h": 216, "boxes": [[82, 236.5, 688, 104], [0, 0, 676, 100], [0, 0, 676, 45], [0, 0, 676, 45], [10, 8, 126, 29], [144, 8, 1, 29], [153, 8, 513, 29], [0, 49, 676, 25.5], [0, 74.5, 676, 25.5], [10, 104, 324, 52], [342, 104, 324, 52], [10, 164, 324, 52], [342, 164, 324, 52]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]},
+    "save_read_only": {"rows_h": 216, "boxes": [[82, 236.5, 688, 104], [0, 0, 676, 100], [0, 0, 676, 45], [0, 0, 676, 45], [10, 8, 126, 29], [144, 8, 1, 29], [153, 8, 513, 29], [0, 49, 676, 25.5], [0, 74.5, 676, 25.5], [10, 104, 324, 52], [342, 104, 324, 52], [10, 164, 324, 52], [342, 164, 324, 52]], "lines": [null, null, null, null, 2, null, 2, null, 2, null, null, null, null]}
+   }
+  }
+ }
+}
