@@ -112,12 +112,23 @@ const TITLE = 'title';
  * the Title's cells first, since his place in a window is read from all of them before any other cell is. The
  * folder is read after each group is drawn and before it is removed; a test below holds every reading under
  * HOLD_MOST_BYTES, the figure the lay test names for its own folder. Figures of this test's own, none of the game.
- * WHY 22. MEASURED by this test itself, Dec 12, 2026, 11:54 AM to 12:26 PM MT, alone, a window's cells whole a
- * group (KIT 184's red, assets-src/ui-kit/red/): twelve groups, ten over the named figure, the largest 401.0 MB
- * (the sideways phone, 43 cells: 9.3 MB a cell, with him and without). 22 cells of that window are about 205 MB
- * of the 268.4 named, and today no window holds more than twice 22 cells at a size: two groups each, 24 a run.
+ * WHY 22 AT FIRST (KIT 184). MEASURED by this test itself, Dec 12, 2026, 11:54 AM to 12:26 PM MT, alone, a
+ * window's cells whole a group (KIT 184's red, assets-src/ui-kit/red/): twelve groups, ten over the named figure,
+ * the largest 401.0 MB (the sideways phone, 43 cells: 9.3 MB a cell, with him and without). 22 cells of that
+ * window were about 205 MB of the 268.4 named, and that day no window held more than twice 22 cells at a size.
+ * WHY 16 NOW (KIT 205, the keeper's row O3853; the lead's kt125 of Dec 13, 2026, 8:26 PM MT: "SMALLER GROUPS,
+ * yours to cut; the figure is not raised"). The carried layouts grew. MEASURED Dec 13, 2026, 9:54 PM MT, by a
+ * count of the cells in this file's own way, no ride, run by the landing builder on his seat (its laid tree
+ * 19164bdb37e28cace0ba497dddac2510cba775c0: the cut 7507e15a2d28f5835e6482d1a4fbb1a6a4a2d1e9 with one commit over
+ * it): 1,157 cells, 67 to 103 a window at a size, 8 of the Title in each window. STATED by the print of this
+ * file's ride on that seat (alone, 5,318 s, the cut 0fc64c840ccf2bd39575770653d131ddf3dfa72f): at 22 a group 58
+ * groups, the largest 229.1 MB of the 268.4 named (the sideways phone at t125, 22 cells: 10.4 MB a cell).
+ * PICK (the kit builder's, a WORKING pick; no line of the plan or of a ruling names a count of cells): 16 a
+ * group, which makes 79 groups of those cells. What a group of 16 weighs is not typed here: it is MEASURED in
+ * assets-src/ui-kit/RECIPE.md, KIT 205. The Title's cells of a window, 8, still stand in its first group.
+ * TO UNDO: 22 here. The figure below is not moved.
  */
-const CELLS_AT_A_TIME: number = 22;
+const CELLS_AT_A_TIME: number = 16;
 const HOLD_MOST_BYTES = 256 * 1024 * 1024;
 
 const browser = (() => { try { return findBrowser() as { path: string; from: string }; } catch { return null; } })();
