@@ -125,10 +125,27 @@
 //    rise moves nothing of the pool's mark in the state, so the state has nothing to reinstate;
 //  - a boss's own lying ground at a rise (rows O3173 and O3182 of the keeper's list).
 //
+// THE TURN OF ROW O3361 (Dec 14, 2026; floor reader 9's ruling of 1:51 PM MT: the second of the three, the case
+// asked more than the plan's line; the game stands). Five reds at the tip of trial t70, each read on a print:
+//  - (9): a pool that lands once landed its hit on the tick his BODY first reached it, his centre outside it
+//    the tick before. The plan's word is the overlap of the rider, not of his centre (ENEMIES-behaviours.md
+//    l.268, "Graze once to the first eligible rider overlap"). `hitOf` now takes such a hit too, and ties it
+//    to the pool by four words, not one: its attack, its maker, its damage class and its raw;
+//  - (11): another attack's hit of a higher class took the first tick past the safety. The plan's order is
+//    asked of it (ENEMIES-behaviours.md l.27: "apply the highest eligible damage class, then attack before
+//    body on a tie, ...; never stack"): such a pool is `other` in harmOf, and a hit that took the tick from
+//    BELOW the pool's class, or a body's touch of the pool's own class, is a fault;
+//  - (13), (14), (17): G2 (GAME-PLAN-exact-rules.md l.95) says what a pool that lies at a rise keeps and when
+//    it may harm again; it promises no knight a meeting with one, and the rides no longer chanced on one. The
+//    knight of (13) to (17) now SEEKS the maker of such a pool (ENEMIES-elites.md l.164 and l.172 to l.177,
+//    the Bile-Belly Troll's Acid Stampede, whose wake the pools are) and holds the reach that card strikes
+//    from (l.174, its `When`). Every expect of (13) to (17) stands as it stood: the witnesses are found anew
+//    on the real loop and none is let go.
+//
 // No number of the game is typed here: the safety, the charge and the guard's end are read from the data
 // and the state.
 import { describe, expect, it, vi } from 'vitest';
-import { settingNumber, strings, views } from '../../../src/data/index';
+import { enemyCardNumber, settingNumber, strings, views } from '../../../src/data/index';
 import { hypot } from '../../../src/core/math';
 import { MODULE_NAMES, STEER_GRID, ZOOM_NONE, buildModules, createSim, levelId, markFamilyOf, ticksOf } from '../../../src/sim/index';
 import type { Hazard, InputBody, LevelId, RunStart, SimEvent, State } from '../../../src/sim/index';
@@ -199,6 +216,39 @@ const STAYS: Wanted = (p) => !p.once;
 /** The radius of his body that a hit is read at (game-plan/BALANCE-feel.md l.188, `rider_hurt_radius_L`). */
 const HURT = settingNumber('rider_hurt_radius_L');
 
+/**
+ * Row O3361, the turn: the card whose wake is the pool that stays, by the plan's own heading
+ * (game-plan/ENEMIES-elites.md l.172, "Acid Stampede", under l.164's Bile-Belly Troll), as the elites' own
+ * tests name a card. It steers the knight of (13) to (17) and tells no pool: a pool is told by `once` alone.
+ */
+const WAKE_CARD = 'Acid Stampede, Bile-Belly Troll';
+/** Its maker's name, the heading's second part (src/sim/enemies/elites/cards.ts reads the first so). */
+const WAKE_MAKER = WAKE_CARD.slice(WAKE_CARD.indexOf(',') + ONCE).trim();
+/** The body of that name in the data's bestiary; a throw here says the data names none. */
+const MAKER_BODY = Object.values(views.bestiaryWords.entries).find((e) => e.name === WAKE_MAKER)!.id;
+/** The far end of the reach the card strikes from (ENEMIES-elites.md l.174, "within 1.20 to 3.40 L": its `When`, `to_L`). */
+const REACH_TO = enemyCardNumber(WAKE_CARD, 'When', 'to_L');
+
+/** How high a damage class stands: its damage in the data (src/sim/rider/index.ts, classSetting; BALANCE.md l.83 to l.86). */
+const heightOf = (cls: string): number => settingNumber(cls.toLowerCase() as Parameters<typeof settingNumber>[typeof NONE]);
+/** The attack a body's touch is told by (src/sim/rider/index.ts, takeHits: `attack: 'contact'`). */
+const TOUCH = 'contact';
+
+/** A round pool as it lay before a step: its id, its middle, and how far from it his BODY reaches it. */
+interface Lay { id: number; x: number; y: number; reach: number }
+const layOf = (h: Hazard): Lay[] => (h.shape.kind === 'circle' ? [{ id: h.id, x: h.shape.x, y: h.shape.y, reach: h.shape.r + HURT }] : []);
+/**
+ * How near his way from `a` to `b` came to a pool's middle. The game reads the touch SWEPT, from where he
+ * stood to where he stands (src/sim/rider/index.ts, takeHits: shapeTouchesRider of his `prev` and his `pos`).
+ */
+function nearOf(a: { x: number; y: number }, b: { x: number; y: number }, p: Lay): number {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const long = dx * dx + dy * dy;
+  const along = long > NONE ? Math.min(ONCE, Math.max(NONE, ((p.x - a.x) * dx + (p.y - a.y) * dy) / long)) : NONE;
+  return hypot(p.x - (a.x + along * dx), p.y - (a.y + along * dy));
+}
+
 /** How far his centre is from the middle of a round pool; null for a shape that is no circle. */
 function farOf(state: State, h: Hazard): number | null {
   const shape = h.shape;
@@ -235,11 +285,15 @@ interface PoolSeen {
   attack: string;
   once: boolean;
   endAt: number;
+  /** Row O3361, the turn: its damage class, its raw and its maker, by the contract's words. */
+  cls: string;
+  raw: number | undefined;
+  owner: number;
   /** Its phase, its ticks, its raw, its shape and its mark, as one text. */
   whole: string;
 }
 const seenOf = (h: Hazard): PoolSeen => ({
-  id: h.id, attack: h.attack, once: h.once, endAt: h.endAt,
+  id: h.id, attack: h.attack, once: h.once, endAt: h.endAt, cls: h.class, raw: h.raw, owner: h.ownerId,
   whole: JSON.stringify({ phase: h.phase, liveAt: h.liveAt, endAt: h.endAt, once: h.once, raw: h.raw, shape: h.shape, mark: h.mark }),
 });
 
@@ -261,6 +315,10 @@ interface After {
   turned: number;
   /** The attacks of the hits told in it. */
   hits: string[];
+  /** Row O3361, the turn: those hits whole: attack, damage class, raw and the body they came from. */
+  told: { attack: string; cls: string; raw: number; from: number }[];
+  /** Row O3361, the turn: of the round pools that lay live BEFORE this tick's step, the ones his BODY reached in it (nearOf). */
+  touched: number[];
 }
 
 interface PoolRide {
@@ -280,7 +338,7 @@ class PoolRider {
   private health: number | null = null;
   private hardest = NONE;
 
-  constructor(seed: number, private readonly wanted: Wanted) {
+  constructor(seed: number, private readonly wanted: Wanted, private readonly maker: string | null = null) {
     this.kiter = new EveryTickRider(seed);
     this.at = new AtRider(seed);
   }
@@ -301,7 +359,29 @@ class PoolRider {
     }
     if (state.stats.rises > NONE) return aim === undefined ? this.at.inputs(state) : this.into(state, aim, near);
     const low = this.hardest > NONE && now <= this.hardest;
-    return low && aim === undefined ? this.kiter.inputs(state) : this.at.inputs(state);
+    if (!low || aim !== undefined) return this.at.inputs(state);
+    return this.maker === null ? this.kiter.inputs(state) : this.seek(state, this.maker);
+  }
+
+  /**
+   * Row O3361, the turn: low, and no wanted pool lying, the knight who seeks a maker does not ride off from
+   * it. Farther from the nearest body of that maker than the reach its card strikes from, he rides at it;
+   * inside that reach, and on a field without it, he is the bed's rider as before.
+   */
+  private seek(state: State, maker: string): InputBody[] {
+    const wander = this.kiter.inputs(state);
+    const from = state.rider.pos;
+    let aim: State['enemies'][number] | undefined;
+    let near = NONE;
+    for (const e of state.enemies) {
+      if (e.body !== maker) continue;
+      const far = hypot(e.pos.x - from.x, e.pos.y - from.y);
+      if (aim !== undefined && far >= near) continue;
+      aim = e;
+      near = far;
+    }
+    if (aim === undefined || near <= REACH_TO) return wander;
+    return [{ type: 'steer', x: Math.round(((aim.pos.x - from.x) / near) * STEER_GRID) + NONE, y: Math.round(((aim.pos.y - from.y) / near) * STEER_GRID) + NONE }];
   }
 
   /** To the pool's middle; well inside it he stands. `+ 0` as the bed's riders do: no minus zero goes into an input. */
@@ -324,12 +404,12 @@ function metOf(state: State): { met: number; turned: number } {
   return { met, turned };
 }
 
-function ride(view: Partial<RunStart>, seed: number, id: LevelId, wanted: Wanted): PoolRide {
+function ride(view: Partial<RunStart>, seed: number, id: LevelId, wanted: Wanted, maker: string | null = null): PoolRide {
   // A level after the bed's own is ridden by a save that has ridden before (tests/sim/integration/level-ride.ts).
   const begun: RunStart = { ...start, ...view, level: id, firstRun: false, purchases: { ...start.purchases, revive: true } };
   const sim = createSim(begun, seed, 'computer', buildModules());
   const length = ticksOf(data.level(id).lengthS);
-  const rider = new PoolRider(seed, wanted);
+  const rider = new PoolRider(seed, wanted, maker);
   const out: PoolRide = { fall: null, rise: null, after: [], rises: NONE };
   // A ride ends with its run or at its stop below; the cap is the bed's own, twice the level's length.
   const cap = length + length;
@@ -339,6 +419,8 @@ function ride(view: Partial<RunStart>, seed: number, id: LevelId, wanted: Wanted
     const hp0 = before.rider.hp;
     const hits0 = before.stats.hitsTaken;
     const met0 = metOf(before);
+    const pos0 = { x: before.rider.pos.x, y: before.rider.pos.y };
+    const lay0 = out.fall === null ? [] : before.hazards.filter(lies).flatMap(layOf);
     const sent = !prompt ? rider.inputs(before) : before.run.gateTick < before.run.overlay!.inputFrom ? [] : [RISE];
     const report = sim.step(sent);
     const state = sim.state;
@@ -353,11 +435,14 @@ function ride(view: Partial<RunStart>, seed: number, id: LevelId, wanted: Wanted
     if (out.rise !== null && report.worldTick) {
       const met1 = metOf(state);
       const live = state.hazards.filter(lies);
+      const told = report.events.filter((e): e is Extract<SimEvent, { type: 'riderHit' }> => e.type === 'riderHit');
       out.after.push({
         tick: state.clock.tick, live: live.map((h) => h.id), inside: live.filter((h) => standsIn(state, h)).map((h) => h.id),
         clear: live.filter((h) => clearOf(state, h)).map((h) => h.id),
         hp0, hp1: state.rider.hp, landed: state.stats.hitsTaken - hits0, met: met1.met - met0.met, turned: met1.turned - met0.turned,
-        hits: report.events.filter((e): e is Extract<SimEvent, { type: 'riderHit' }> => e.type === 'riderHit').map((e) => e.attack),
+        hits: told.map((e) => e.attack),
+        told: told.map((e) => ({ attack: e.attack, cls: e.class, raw: e.raw, from: e.from })),
+        touched: lay0.filter((p) => nearOf(pos0, state.rider.pos, p) <= p.reach).map((p) => p.id),
       });
       // THE STOP: past the safety and past the end of every pool of his fall nothing more is asked.
       const last = out.fall === null ? NONE : out.fall.live.reduce((most, p) => Math.max(most, p.endAt), NONE);
@@ -373,11 +458,16 @@ function ride(view: Partial<RunStart>, seed: number, id: LevelId, wanted: Wanted
  * The world tick on which a pool that lands once landed its hit: a hit of its attack is told and lands, he
  * stood in it on the tick before, and it lies no more (`lies`: live and not seen to its end; the word is of
  * the state's own marks, and no clause asks that it is gone from state.hazards). Undefined where it never did.
+ * Row O3361, the turn (ENEMIES-behaviours.md l.268, "the first eligible rider overlap"): where his centre
+ * was not in it the tick before, the hit is the pool's where his BODY reached it on the tick itself and the
+ * hit told is the pool's by its attack, its maker, its damage class and its raw together.
  */
 function hitOf(r: PoolRide, pool: PoolSeen): After | undefined {
   return r.after.find((t, i) => {
     const before = r.after[i - ONCE];
-    return t.tick <= pool.endAt && t.landed > NONE && t.hits.includes(pool.attack) && !t.live.includes(pool.id) && before !== undefined && before.inside.includes(pool.id);
+    if (!(t.tick <= pool.endAt && t.landed > NONE && t.hits.includes(pool.attack) && !t.live.includes(pool.id))) return false;
+    if (before !== undefined && before.inside.includes(pool.id)) return true;
+    return t.touched.includes(pool.id) && t.told.some((e) => e.attack === pool.attack && e.from === pool.owner && e.cls === pool.cls && e.raw === pool.raw);
   });
 }
 
@@ -532,11 +622,17 @@ function bodyMet(at: string, view: Partial<RunStart>): { name: string; r: PoolRi
  * Clause (11) and (12), read of one view: `faults`, a hit before the safety's end, or none on the first
  * world tick at or past it from a pool he stood in, live; `grazed`, the pools that landed on that tick;
  * `ended`, the pools whose life ended before it or that he had left.
+ * Row O3361, the turn: `other`, the pools he stood in there while ANOTHER attack's hit landed on that tick
+ * (his timers are that hit's, as in staysHarm). The plan's order is asked of that hit (ENEMIES-behaviours.md
+ * l.27, "apply the highest eligible damage class, then attack before body on a tie, ...; never stack"): one
+ * of a class BELOW the pool's, or a body's touch of the pool's own class, is a fault. Of two attacks of one
+ * class the plan puts the older first, which the events do not tell, and nothing is asked of it here.
  */
-function harmOf(at: string, view: Partial<RunStart>): { faults: string[]; grazed: string[]; ended: string[] } {
+function harmOf(at: string, view: Partial<RunStart>): { faults: string[]; grazed: string[]; ended: string[]; other: string[] } {
   const faults: string[] = [];
   const grazed: string[] = [];
   const ended: string[] = [];
+  const other: string[] = [];
   for (const { name, r, rise, pools } of bodyMet(at, view)) {
     for (const pool of pools) {
       const hit = hitOf(r, pool);
@@ -552,11 +648,15 @@ function harmOf(at: string, view: Partial<RunStart>): { faults: string[]; grazed
       // A hit of its attack that lands on that tick while the pool lies on is a fault with words of its own.
       const liesOn = first.landed > NONE && first.hits.includes(pool.attack) && first.live.includes(pool.id);
       if (liesOn) faults.push(`${name}: the pool ${pool.id} landed a hit at ${first.tick} and lies on after it: a pool that lands once lands once`);
-      else if (hit === undefined || hit.tick !== first.tick) faults.push(`${name}: he stood in the pool ${pool.id} at ${before.tick}, the safety ends at ${rise.until}, its end is ${pool.endAt}, and ${hit === undefined ? 'it never landed' : `it landed at ${hit.tick}`}`);
+      else if (first.landed > NONE && !first.hits.includes(pool.attack)) {
+        const under = first.told.filter((e) => heightOf(e.cls) < heightOf(pool.cls) || (heightOf(e.cls) === heightOf(pool.cls) && e.attack === TOUCH));
+        if (under.length > NONE || first.told.length === NONE) faults.push(`${name}: he stood in the pool ${pool.id} (${pool.cls}) at ${before.tick} and at ${first.tick} a hit of ${first.told.map((e) => `${e.attack} (${e.cls})`).join(', ')} landed in its stead: the highest class lands first, an attack before a body`);
+        else other.push(`${name}: ${pool.id}, a hit of ${first.told.map((e) => `${e.attack} (${e.cls})`).join(', ')}`);
+      } else if (hit === undefined || hit.tick !== first.tick) faults.push(`${name}: he stood in the pool ${pool.id} at ${before.tick}, the safety ends at ${rise.until}, its end is ${pool.endAt}, and ${hit === undefined ? 'it never landed' : `it landed at ${hit.tick}`}`);
       else grazed.push(`${name}: ${pool.id} at ${hit.tick}`);
     }
   }
-  return { faults, grazed, ended };
+  return { faults, grazed, ended, other };
 }
 
 describe.each(VIEWS)('O3361: the pool a body leaves, none of the land\'s rule, at a knight\'s fall and inside his safety, on the real loop (GAME-PLAN-exact-rules.md l.95, G2); %s', (at, view) => {
@@ -614,10 +714,10 @@ describe.each(VIEWS)('O3361: the pool a body leaves, none of the land\'s rule, a
   });
 
   it('(11) G2, "before it can harm again"; "Graze once to the first eligible rider overlap" (ENEMIES-behaviours.md l.268): no such pool lands a hit before the safety\'s end; one that he stands in on the first world tick at or past it, live, lands its one hit on that tick and lies no more from it', () => {
-    const { faults, grazed, ended } = harmOf(at, view);
+    const { faults, grazed, ended, other } = harmOf(at, view);
     expect(faults, shown(faults)).toEqual([]);
-    // Every pool of a fall is one or the other; which of them a view meets is clause (12)'s.
-    expect(grazed.length + ended.length).toBe(met().reduce((sum, { pools }) => sum + pools.length, NONE));
+    // Every pool of a fall is one of the three (row O3361, the turn: `other`); which a view meets is clause (12)'s.
+    expect(grazed.length + ended.length + other.length).toBe(met().reduce((sum, { pools }) => sum + pools.length, NONE));
   });
 });
 
@@ -639,7 +739,7 @@ function staysRides(at: string, view: Partial<RunStart>): { name: string; r: Poo
     const key = `${at}: ${name}`;
     let r = STAYS_RIDDEN.get(key);
     if (r === undefined) {
-      r = ride(view, seed, id, STAYS);
+      r = ride(view, seed, id, STAYS, MAKER_BODY);
       STAYS_RIDDEN.set(key, r);
     }
     return { name, r };
