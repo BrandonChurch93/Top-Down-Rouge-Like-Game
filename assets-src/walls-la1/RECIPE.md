@@ -8,6 +8,14 @@
 - The stills of the wall in the real level: on a scratch union that holds the scene's fill (R80), `node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --gate --own-view --in 3.2,3.0 --out out/work/floors/walls-switch` and `--windows wide --corner right --own-view --in 3.6,3.0`; then `python3 assets-src/walls-la1/proof4.py out/work/floors/walls-switch <the right corner's still before the mends>` writes the three JPEG of quality 92 and `proof/fourth-stills.json`.
 - Made again: `python3 assets-src/walls-la1/make.py`; `--check` says "all as made".
 
+## THE TWO WORDS ON EVERY GIT OF A SCRIPT (row O3855 of work/OWED.md): `proof25.py` CURED, THE REST OF THIS FOLDER'S SCRIPTS THAT CALL GIT OWED AND NOT RUN BEFORE THEIR CURE. NO TAKE; NO PICTURE MOVES (Dec 13, 2026; the head of the ward's first sheet made again, told in `../floor-la1/RECIPE.md`)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- `proof25.py`: its helper `git` names `-c gc.auto=0 -c maintenance.auto=false` on every call; one line turned, the env it hands on as before. Nothing else of it moves; it was not run by itself for this (it is loaded by `../floor-la1/proof_ward.py`, whose one run is told in `../floor-la1/RECIPE.md`).
+- OWED: the scripts of this folder named in `OLD` of `tests/world/floors/git-words.test.ts`. A SCRIPT OF `OLD` IS NOT RUN BEFORE ITS CURE. `make.py` is among them: its git call stands in `la1_middles`, reached from `build()`; by which ways a load reaches it is UNKNOWN, so a script that loads it is run only under the counter written in `../floor-la1/RECIPE.md`.
+- THE LINE OF LR229 BELOW ("a wall is OUTSIDE the look sample") IS MENDED IN PLACE by the lead's fb117 (3): the clause that waited on the naming of the account's plan is out of it, and the sentence that stands since Partner's ruling of Dec 4, 2026 is in its place. What the line says else stands as it stood.
+
 ## THE GATE'S WAY PAST A WALL, BEFORE AND MENDED: A SHEET (Dec 10, 2026, 6:33 to 6:47 AM MT; the sandbox prober's sheet of 6:10 AM MT, his d41ebcc4, fault 5; the lead's fb21 of 6:19 AM MT; row O2668)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
@@ -201,7 +209,7 @@ WORKING pictures, not approved. No take: both are made by `python3 assets-src/wa
 | the Bridge's look (the rail and the river painted over a still of the Bridge today) | 1 | 0: a reference alone; never a game picture | the ninth | far |
 | the Bridge's rail (four rows: three plain, one with posts) | 1 | 0 (WORKING, in the part) | the twelfth | far |
 
-LR229 (at most 3 tries a piece, never the same way twice): one try a piece so far. By the ruling of 3:45 AM MT (Partner's, the manager's BUILD-45 and the lead's) a wall is OUTSIDE the look sample: no picture model is called for it until Brandon names the account's plan; it is made by script from the pictures in hand, or waits prepared up to the take. By the lead's ruling of Dec 4, 2026, 2:31 AM MT no new take is made until Brandon's or the manager's word on this look: 2 of the 6 stay unspent, and the second sheet is made of these same takes by script alone.
+LR229 (at most 3 tries a piece, never the same way twice): one try a piece so far. By the ruling of 3:45 AM MT (Partner's, the manager's BUILD-45 and the lead's) a wall is OUTSIDE the look sample. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. It is made by script from the pictures in hand, or waits prepared up to the take. By the lead's ruling of Dec 4, 2026, 2:31 AM MT no new take is made until Brandon's or the manager's word on this look: 2 of the 6 stay unspent, and the second sheet is made of these same takes by script alone.
 
 ## The tool's files, kept as they came (bytes untouched, never saved again)
 

@@ -36,7 +36,7 @@ ENV = {**os.environ, 'GIT_NO_LAZY_FETCH': '1'}
 
 def blob(rel):
     """A file of this commit, from the store (no fetch: a blob the store lacks fails here)."""
-    return subprocess.run(['git', 'show', 'HEAD:' + rel], capture_output=True, check=True, env=ENV, cwd=ROOT).stdout
+    return subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'show', 'HEAD:' + rel], capture_output=True, check=True, env=ENV, cwd=ROOT).stdout
 
 
 FROM_STORE = []

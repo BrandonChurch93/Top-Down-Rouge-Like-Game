@@ -1,9 +1,10 @@
 {
  "sheet": "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones, first sheet",
  "row": "O1565 (10)",
- "tree": "436325dbeb41e55c36b4ed2d5bcaf03112064b51",
+ "tree": "306b544df56dadccbf71015a5bcd1b45e272f577",
  "takes_made_for_this_sheet": 0,
  "the_ward_takes_made": 0,
+ "a_word_on_the_ward_takes": "0 is the ward's count at the hour this sheet was first made (Dec 13, 2026); the takes made since stand in the records of the ward's later sheets",
  "the_plan": {
   "file": "game-plan/ENEMIES-lords.md",
   "line": 53,
@@ -150,12 +151,12 @@
  },
  "pages": [
   {
-   "file": "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones, first sheet, the kept paving laid shut inside the lord's locked ring by script, beside today's arena and the approved picture's paving - 1374x5075.jpg",
-   "bytes": 2800041,
+   "file": "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones, first sheet, the kept paving laid shut inside the lord's locked ring by script, beside today's arena and the approved picture's paving - 1374x5106.jpg",
+   "bytes": 2846456,
    "quality": 92,
    "size": [
     1374,
-    5075
+    5106
    ]
   }
  ]

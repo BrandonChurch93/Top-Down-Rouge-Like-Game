@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """assets-src/floor-la1/proof_ward.py: THE LORD'S WARD OF FLAGSTONES, A FIRST WORKING LOOK BY SCRIPT, NO TAKE (row
-O1565, fault (10); the keeper's kp129 (b) of Dec 13, 2026, 5:23 AM MT: "THE LORDS WARD OF FLAGSTONES HAS AN OWNER: THE
+O1565, fault (10); the lead's kp129 (b) of Dec 13, 2026, 5:23 AM MT: "THE LORDS WARD OF FLAGSTONES HAS AN OWNER: THE
 FLOORS BUILDER ... the ward is yours, a working look in your own order (rule 24), the bounds of idle57 standing:
 nothing into a pack, no key and no file of src before the look sample is approved, 12 takes a piece, the count of
 takes into my status."; the plan: game-plan/ENEMIES-lords.md, the line PLAN_LINE, read by this script and laid on the
@@ -60,7 +60,7 @@ T = "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagston
 NAME_MOST = 235
 # PICKS (the plan draws the ward in one line, PLAN l.PLAN_LINE; no approved picture shows a ground wholly paved; each a
 # WORKING PICK under the lead's pr247 (1), to be read by floor reader 2)
-# PICK 1: THE WARD IS LAID BY SCRIPT OF THE KEPT PAVING, NO TAKE (the keeper's kp129 (a): "a fault whose cure is code
+# PICK 1: THE WARD IS LAID BY SCRIPT OF THE KEPT PAVING, NO TAKE (the lead's kp129 (a): "a fault whose cure is code
 # or a script over pictures already kept, with no new take, may be built now as a working look"). TO UNDO: a take.
 GROUPS = 'abcdef'
 # How a slab is found on a group as painted, the script's own measure, no number of the game: a px is of a slab's top
@@ -216,8 +216,8 @@ def build():
             'the_ward_ends_inside_the_radius_by_L': RIM_IN_L, 'share_of_px_under_a_slab_a_slabs_width_inside_the_wards_end': round(cover, 4), 'share_of_px_under_a_slab_inside_the_rings_line': round(cover_all, 4),
             'the_lords_keys_drawn': drawn, 'the_knights_key': KNIGHT_KEY, 'from_the_commits_store_not_the_tree': sorted(set(p11.FROM_STORE))}
     faults = open(FAULT, encoding='utf-8').read().strip() if os.path.exists(FAULT) else None
-    under_t = f"WORKING pictures, not approved. No take made for this sheet (the ward: 0 takes made of the tripwire's 12). By script over pictures already kept; no key, nothing in a pack, no file of src. Tree {here}."
-    legend = [('WHAT THIS SHEET IS', f"Row O1565, fault (10): THE LORD'S WARD OF FLAGSTONES (the keeper's kp129 (b): the ward is the floors builder's). A FIRST WORKING LOOK ONLY, BY SCRIPT, NO TAKE: the land's kept paving laid shut inside one lord's locked ring, "
+    under_t = f"WORKING pictures, not approved. No take made for this sheet (the ward had 0 takes made of the tripwire's 12 when this sheet was first made; the takes made since stand on the ward's later sheets). Made again with words turned by the lead's fb105 (5): kp129 is the lead's, and fault (3)'s word of moss. By script over pictures already kept; no key, nothing in a pack, no file of src. Tree {here}."
+    legend = [('WHAT THIS SHEET IS', f"Row O1565, fault (10): THE LORD'S WARD OF FLAGSTONES (the lead's kp129 (b): the ward is the floors builder's). A FIRST WORKING LOOK ONLY, BY SCRIPT, NO TAKE: the land's kept paving laid shut inside one lord's locked ring, "
                "on the committed still of that ring, beside today's arena and beside the approved picture's paving. NOT APPROVED; judged by nobody but me. Nothing of it is in the game: the game draws no ward."),
               (f"THE PLAN'S WORD ({PLAN} l.{PLAN_LINE}, read by this script)", f"\"{arena}\" NO APPROVED PICTURE SHOWS A GROUND WHOLLY PAVED: the approved LA1 and SC1 show loose groups of slabs in grass; EN6 shows the lord on black, no floor. "
                "The nearest thing approved is LA1's bridge and the path to it, where the slabs lie shut (the first cut below). So this look is made from the plan's line and the approved slab, not from a picture of a ward."),
@@ -232,7 +232,7 @@ def build():
                f"WRITTEN, NOT ASSERTED: inside the whole ring's line {round(cover_all, 4)} of the px lie under a slab (the rest is the grass of the base tile at the ward's end). "
                "NOT MEASURED: whether a seam helps to judge a lane; whether a body, a warning, a pickup or a number reads on the paving as it reads on grass; the ward without the ring (before the lock and after the lord's death); "
                "other windows than the iPad; the closer view; how the game would lay it (no file of src moves before the look sample)."),
-              ('TAKES', "The ward: 0 made, 0 kept (tripwire 12 a piece). No slab wider than the kept groups hold exists in the repo: a ward of larger flags is a take, none asked on this sheet."),
+              ('TAKES', "The ward when this sheet was first made: 0 made, 0 kept (tripwire 12 a piece); the takes made since are counted on the ward's later sheets, not here. No slab wider than the kept groups hold exists in the repo: a ward of larger flags is a take, none asked on this sheet."),
               ('SEEN ON THIS PAGE, AND MY PICKS', faults or 'NOT YET WRITTEN.')]
     blocks = [("THE APPROVED PICTURE (key LA1), px untouched: where its slabs lie shut, and where they lie loose",
                [[("Approved by Brandon: the bridge and the path to it. The one place where slabs lie shut together.", deck, []), ("Approved by Brandon: loose groups of slabs in the grass, as on its whole meadow.", loose, [])]]),
@@ -243,7 +243,7 @@ def build():
               ("EACH PX TWICE: THE SLABS AND THEIR SEAMS BETWEEN THE LORD AND THE KNIGHT", [[("THE WARD BY SCRIPT: the knight's head and lance at the lower left; the lord stands above this cut.", twice, [])]])]
     name = f"{T}, the kept paving laid shut inside the lord's locked ring by script, beside today's arena and the approved picture's paving"
     title = f"{T}: THE KEPT PAVING LAID SHUT INSIDE ONE LORD'S LOCKED RING, BY SCRIPT, NO TAKE, beside today's arena and the approved picture's paving"
-    numbers = {'sheet': T, 'row': 'O1565 (10)', 'tree': here, 'takes_made_for_this_sheet': 0, 'the_ward_takes_made': 0,
+    numbers = {'sheet': T, 'row': 'O1565 (10)', 'tree': here, 'takes_made_for_this_sheet': 0, 'the_ward_takes_made': 0, 'a_word_on_the_ward_takes': "0 is the ward's count at the hour this sheet was first made (Dec 13, 2026); the takes made since stand in the records of the ward's later sheets",  # A WORKING PICK (the lead's fb105 (5); floor reader 2's line of Dec 13, 2026, 10:07:22 PM MT): the key keeps its name and its 0 as its siblings in the other records have it, one key beside it says of which hour. TO UNDO: drop the key beside it.
                'the_plan': {'file': PLAN, 'line': PLAN_LINE, 'the_arena': arena},
                'the_still': {'record': 'assets-src/floor-la1/proof/' + RING_RECORD, 'file': rec['the_whole_stills']['with']['file'], 'bytes': rec['the_whole_stills']['with']['bytes'], 'window': rec['window'], 'size': rec['size'], 'made_by': rec['the_stills_were_made_by']},
                'the_approved_picture': {'file': APPROVED, 'sha256': sha(appr_raw), 'cuts': {'the_bridge_and_its_path': list(APPROVED_DECK), 'loose_groups': list(APPROVED_LOOSE)}},

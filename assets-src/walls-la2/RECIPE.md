@@ -340,3 +340,10 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 - NOT DONE: nothing is cut into a piece of the repo; the take of the lower run's depth (not asked); the purple taken out of the clumps behind (not tried); the right corner and the other windows; the squat slabs; the cap under the strip. Nothing here is called finished before the look sample is approved.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+## THE TWO WORDS ON EVERY GIT OF A SCRIPT (row O3855 of work/OWED.md; Dec 13, 2026; the head of the ward's first sheet made again, told in `../floor-la1/RECIPE.md`): `proof_eleventh.py` CURED, THE REST OF THIS FOLDER'S SCRIPTS THAT CALL GIT OWED AND NOT RUN BEFORE THEIR CURE. NO TAKE; NO PICTURE MOVES; NOTHING CUT INTO A PIECE OF THE REPO
+
+- `proof_eleventh.py`: its helper `blob` names `-c gc.auto=0 -c maintenance.auto=false`; one line turned, the env it hands on as before. It was not run by itself for this (it is loaded by `../floor-la1/proof_ward.py`, whose one run is told in `../floor-la1/RECIPE.md`).
+- OWED: the scripts of this folder named in `OLD` of `tests/world/floors/git-words.test.ts`. A SCRIPT OF `OLD` IS NOT RUN BEFORE ITS CURE; one that loads an old one is run only under the counter written in `../floor-la1/RECIPE.md`.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
