@@ -168,6 +168,7 @@
       "single_purchase": "single_purchase_seal_clear_not_approved",
       "upgrade_rank": "upgrade_rank_seal_clear_not_approved"
     },
+    "resume_panel": { "tile_name": "tile_name_plate_clear_not_approved" },
     "refund_confirm": { "refund_with_saved_run": "refund_with_saved_run_seal_clear_not_approved" }
   },
   "_held_back_note": "Moments of a screen carried by its folder (src/ui/carry-screen.mjs, src/ui/carry/<screen>.json) that are not carried yet, each with why. The day the reason is gone the line is taken out and the screen carried again.",

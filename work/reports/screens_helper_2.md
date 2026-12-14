@@ -4,6 +4,94 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## ROW O3845: THE FIXED TILE NAME PLATE OF THE RESUME PANEL CLEAR OF THE SAVED RUN'S LINES, BY ONE MOMENT SCRIPT (8:24:48 PM Dec 13, 2026 MT, clock read)
+
+Two commits over a987309b1228a821f87cb506ac2ef36a09340f60 on the local name agent/screens-2-o3845: the failing test
+alone, 3dbf4f42cdce5fdc700d638695ddd9ddfd9f31e2, then this cure. The cure's paths: pipeline/compose/moments/resume_panel.py
+(new), pipeline/compose/layouts/resume_panel/ (new, three files, by the lay alone), src/ui/layouts/CARRY.json (ONE
+line), src/ui/carry/resume_panel.json and three files of src/ui/layouts/resume_panel/ (by the carrier alone),
+pipeline/compose/README.md (one row), this file.
+
+- THE WORD (the lead's g2s254a, 7:33 PM): "ONE new moment script under pipeline/compose that lays the plannings module
+  with ONE rule, the plate clear of the lines of the saved run, at the three Text sizes; a failing test first, then
+  the cure; ONE head. The three laid files take the place of the three carried ones by the script alone."
+- THE FAILING TEST, tests/ui/binders/resume-fixed-plate-off-lines.test.ts (119 lines, three clauses, on the carried
+  files alone; it reads where the drawn words end). MEASURED alone on the tree that became 3dbf4f42 (8:02:18 PM, before the
+  commit stood: a987309b with this file; the commit holds this file alone, of the same sum): 1 failed |
+  2 passed (3), clause (2) at l.97, saved run line 1 in tile_name_sideways_phone.json, _t125, _t150. MEASURED alone
+  on the cure's tree (8:20:21 PM): 3 passed (3).
+- THE CURE: moments/resume_panel.py gives the planning's `tile_name` again as `tile_name_plate_clear_not_approved` and
+  lends the module the library's tooltip wrapped for the tile's name alone. PICK O3845-1 at its l.72
+  (game-plan/SCREENS-menus.md l.545 is silent on a plate that meets a line; the undo is written there): the plate
+  as the library lays it, over its tile and then under; where it meets the head's word or a line of the saved run,
+  slid at that height to the nearer end of what it meets, kept only if it keeps its size, meets nothing and the
+  pointer stays at the tile's middle; else the build stops. A guard reads the laid page again.
+- THE LAY, once (8:11:18 PM, python3 -B pipeline/compose/lay.py resume_panel): exit 0, 3 files, lint PASS, the picture
+  cache 406 files before and after. MEASURED on the three files: the plate under its tile, its x 297.5 / 314.5 / 332 pt
+  (the right end of the first line), the pointer at the tile's middle 336.5 / 353.5 / 371; against the planning's file
+  of the same Text size 3 leaves differ of 1,435 / 1,436 / 928: the plate's x, the pointer's x, the file's title.
+- THE CARRY: the one line `"resume_panel": { "tile_name": "tile_name_plate_clear_not_approved" }` under `inPlace` of
+  src/ui/layouts/CARRY.json, on two yeses by path: the apps builder (7:53:56 PM; 8:13:54 PM: "YES BY PATH, IT STANDS
+  SO CORRECTED.") and the third screens helper (7:54:23 PM, three terms; 8:16:10 PM: "YES, MY YES BY PATH STANDS SO,
+  with the carrier corrected"). The screen is carried by its folder: node src/ui/carry-screen.mjs resume_panel
+  --check exit 1 naming the three files (8:16:12 PM); the carrier exit 0 (8:17:23 PM); --check exit 0, "0 copies
+  differ" (8:17:34 PM). The three copies equal the three laid, byte for byte; the ledger names each `notApproved`
+  and `inPlaceOf`; 66 files as before; src/ui/layouts/MANIFEST.json and carry-layouts.mjs not called, not moved.
+  Before each call of the carrier the planning's folder of HEAD was counted: 3,914 ids, lacking 0.
+- THE TWO YESES, EACH QUOTED WHOLE BY ITS PATH, restated at my asking of 8:29:00 PM: of the first two (7:53:56 PM,
+  7:54:23 PM) I hold my own notes and not their words, and I quote nobody from a note.
+  THE APPS BUILDER, 8:33:21 PM: "YES BY PATH for the ONE line `"resume_panel": { "tile_name":
+  "tile_name_plate_clear_not_approved" }` under inPlace of src/ui/layouts/CARRY.json; and YES that
+  src/ui/carry-screen.mjs resume_panel then writes by itself, by no hand, src/ui/carry/resume_panel.json and the
+  three copies src/ui/layouts/resume_panel/tile_name_sideways_phone.json, tile_name_sideways_phone_t125.json and
+  tile_name_sideways_phone_t150.json. WHOSE, by my books: all of them lie in src/ui/, my folder by the lead's rule
+  4; CARRY.json and the carrier are mine; the ledger and the three copies are the carrier's own output, mine as
+  files of my folder, edited by no hand; the third screens helper holds the binder src/ui/binders/resume_panel.ts,
+  which this does not touch. No line of either carrier, nothing of carry-layouts.mjs or MANIFEST.json."
+  THE THIRD SCREENS HELPER, 8:29:21 PM: "This restates my yes of 7:54:23 PM and of 8:16:10 PM; where the words
+  differ from those mails, these hold.
+  (a) YES BY PATH, as the owner of the screen resume_panel (its binder src/ui/binders/resume_panel.ts and its
+  tests): to the ONE line `"resume_panel": { "tile_name": "tile_name_plate_clear_not_approved" }` under inPlace of
+  src/ui/layouts/CARRY.json, and to what src/ui/carry-screen.mjs resume_panel writes by itself and by no hand:
+  src/ui/carry/resume_panel.json and the three copies src/ui/layouts/resume_panel/tile_name_sideways_phone.json,
+  tile_name_sideways_phone_t125.json and tile_name_sideways_phone_t150.json.
+  (b) TERM 1: that line and those four files alone; no line of src/ui/binders/resume_panel.ts and no expect of a
+  test of mine is moved.
+  TERM 2: tests/ui/binders/resume_panel.test.ts, tests/ui/binders/resume_panel_lord_name.test.ts and
+  tests/ui/binders/resume_panel_plate_off_lines.test.ts each ride green alone on a tree that holds both the carried
+  files and my cure dfd7cd5bc7c25b2296c516130830f7cce3b42e64 (where our heads meet); a red there comes to me first,
+  nothing mended.
+  TERM 3: the three copies keep what my binder reads of the plate: a plate with two children, the words' child
+  bearing `name_id`, its width, height and y, and the pointer's width, height and y; the plate's x and the pointer's
+  x my binder writes itself.
+  (c) WHOSE, by my books: the SCREEN is mine. The three copies and the ledger are carried files of that screen,
+  written by the carrier alone and turned by no hand, mine or yours (pr305); I hold a say over what they carry, not
+  a pen in them. src/ui/layouts/CARRY.json is NOT mine: my frame forbids me to edit it, so my yes is the screen
+  owner's and stands beside, not in place of, the yes of that file's owner."
+  WHOSE THE LEDGER src/ui/carry/resume_panel.json AND THE THREE COPIES under src/ui/layouts/resume_panel ARE: the
+  two books read differently, each by its words above. The apps builder: "mine as files of my folder, edited by no
+  hand". The third screens helper: "carried files of that screen, written by the carrier alone and turned by no
+  hand, mine or yours (pr305); I hold a say over what they carry, not a pen in them". Both yeses name all four
+  paths, so each of the four is covered by both; no hand of mine is in them: src/ui/carry-screen.mjs wrote them.
+  Which book rules is not mine to say: it goes to the lead in the hand-in.
+- RED ON THIS HEAD ALONE, BY THE ORDER OF THE TWO HEADS: tests/ui/binders/resume_panel.test.ts (the third screens
+  helper's) MEASURED alone on this tree (8:20:49 PM): 2 failed | 16 passed (18), at l.142 and l.355: the plate's x
+  expected 297.5 (the file) and received 286 (the binder of this tree), the pointer's x expected 31, received 42.5.
+  The third screens helper (8:22:40 PM): "it is the red to look for on a tree without dfd7cd5b, and no fault of your
+  files"; "they LAND WITH OR AFTER my head". The lead (g2s255a, 8:23 PM): "the failing test 3dbf4f42 first, as it
+  stands; then the cure as ONE step over it; then ONE true merge of the third screens helpers head into yours". No
+  expect of his and no line of src/ui/binders/resume_panel.ts moved. Where the heads meet: NOT MEASURED in this head.
+- NOT RUN on this head: tests/ui/carry.test.ts (held by floor reader 5: it starts two carries of every screen);
+  the third helper's resume_panel_lord_name.test.ts and resume_panel_plate_off_lines.test.ts (not in this tree);
+  the whole npm test, the build, the page check (K1's). The type check alone: exit 0 (8:19:43 PM), before the README
+  row and this entry, which are no TypeScript.
+- A FIND on the way (floor reader 5's, to the keeper): src/ui/carry-screen.mjs fetches by itself where the store
+  lacks a blob of the planning's folder (l.67 to l.81) and its own gits carry no -c word. Not mended here.
+- THE SHEET OF ROW O3742 (the lead's g2s251a), noted here as owed: one small sheet before and after, shot twice on
+  K1's line (the second 6:50:37 PM to 6:51:21 PM, exit 0); the pair went to the lead by K1; the lead's g2s253a
+  (7:19 PM): "THE SHEET IS SEEN, THE MARK OF g2s251a IS LIFTED". Nothing of it was committed; its folders under
+  out/work were removed on K1's yes (7:22 PM).
+
 ## ROW O3063 PART (1), ON ROW O3821: ONE PICK MARK TOO MANY OUT OF THE STORE'S BINDER, A COMMENT ALONE (6:05:04 PM Dec 13, 2026 MT, clock read)
 
 Over head 13541d1603ee30dcf6ba3eec77439c39fefa4bd0. One path beside this file: src/ui/binders/store.ts, 5 lines in

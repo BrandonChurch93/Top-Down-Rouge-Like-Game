@@ -1,5 +1,5 @@
 {
- "screen": "Resume Run panel, tile_name",
+ "screen": "Resume Run panel, tile_name_plate_clear_not_approved",
  "screen_id": "resume_panel",
  "shape": "sideways_phone",
  "proposals": [
@@ -2235,7 +2235,7 @@
   {
    "name": "tile name, greatsword",
    "box": [
-    286.0,
+    297.5,
     190.5,
     101.0,
     51.0
@@ -2261,7 +2261,7 @@
     {
      "name": "tile name, greatsword pointer",
      "box": [
-      42.5,
+      31.0,
       0.0,
       16.0,
       8.0
