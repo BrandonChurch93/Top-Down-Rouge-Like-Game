@@ -19,8 +19,10 @@
 // ROUND A BEND a fade is straight boxes: a run of a ring's part no longer than keeps its middle within the
 // allowed way off the ring (`pad`), one box a run; on a rim of the game a fade is one run. A run that does
 // not end in nothing (a fade round a corner, in more runs than one) is a flat box of its lower strength and
-// a `fade` of the rest over it. Two straight boxes that meet on a bend lie over one another, or apart, by a
-// sliver beside their ends and are nowhere apart (arcRun): KNOWN, named in the report.
+// a `fade` of the rest over it. Two straight boxes that meet on a bend would lie over one another by a
+// sliver beside their ends (arcRun; sideRun at a corner): a run laid whole is cut along the way there (runOn: `boxCut`,
+// `fadeCut`, row O1978 (c)), so the two meet on it. The steps of a run through a sink that cuts so near are
+// square boxes still and lie over the part beside them by that sliver: KNOWN, row O1978 (e).
 // WHOLE STRETCHES OF A RING'S PART are laid as a true sector between the lines of a ladder of ways (so the
 // sectors made for a crowd that moves are few made shapes: src/scenes/level/view.ts keeps a made shape by
 // its numbers) and straight boxes for what is left to either side; a stretch that holds no step of the
@@ -293,9 +295,11 @@ function endAt(p: EdgePiece, end: 0 | 1): Pt {
 
 /**
  * A straight run of a line: where its ways are counted from (`ox`, `oy`), the way along it (`tx`, `ty`) and
- * across it (`ex`, `ey`), the share `c` its breadths are laid at, and its two ends along.
+ * across it (`ex`, `ey`), the share `c` its breadths are laid at, and its two ends along. `slant0`, `slant1`:
+ * of a run round a bend, how far the way at that end goes along the run for one across it (the tangent of
+ * half the bend), where the end lies on that way; none, or 0, where an end is square or drawn in.
  */
-interface Run { readonly ox: number; readonly oy: number; readonly tx: number; readonly ty: number; readonly ex: number; readonly ey: number; readonly c: number; readonly t0: number; readonly t1: number; readonly rot: number }
+interface Run { readonly ox: number; readonly oy: number; readonly tx: number; readonly ty: number; readonly ex: number; readonly ey: number; readonly c: number; readonly t0: number; readonly t1: number; readonly rot: number; readonly slant0?: number; readonly slant1?: number }
 
 /** The run of a bar from the way `a` to the way `b` along it. */
 function barRun(p: Extract<EdgePiece, { kind: 'bar' }>, a: number, b: number): Run {
@@ -310,7 +314,8 @@ function barRun(p: Extract<EdgePiece, { kind: 'bar' }>, a: number, b: number): R
  * meet the band's outer radius: so a run reaches the way at its end on the band's whole breadth and lies
  * over the part beside it by a sliver, never apart from it (a sliver laid twice is a little stronger; a
  * sliver left bare is a break in the line). `in0`, `in1`: that end is drawn in to where the way meets the
- * least radius, so no corner of the box lies beyond the way (a fade's end at a box).
+ * least radius, so no corner of the box lies beyond the way (a fade's end at a box). An end not drawn in
+ * carries its `slant`: a fade's whole run is laid cut along the way there and lies over nothing (runOn).
  */
 function arcRun(p: Extract<EdgePiece, { kind: 'arc' }>, a: number, b: number, in0: boolean, in1: boolean): Run {
   const am = (a + b) / 2;
@@ -319,7 +324,7 @@ function arcRun(p: Extract<EdgePiece, { kind: 'arc' }>, a: number, b: number, in
   const th = Math.tan(h);
   const ex = Math.cos(am);
   const ey = Math.sin(am);
-  return { ox: p.x, oy: p.y, tx: -ey, ty: ex, ex, ey, c, t0: -c * (in0 ? p.inner : p.outer) * th, t1: c * (in1 ? p.inner : p.outer) * th, rot: am + Math.PI / 2 };
+  return { ox: p.x, oy: p.y, tx: -ey, ty: ex, ex, ey, c, t0: -c * (in0 ? p.inner : p.outer) * th, t1: c * (in1 ? p.inner : p.outer) * th, rot: am + Math.PI / 2, slant0: in0 ? 0 : th, slant1: in1 ? 0 : th };
 }
 
 /** The corners the scene makes of a round laid shape: the way round of the first, the way from one to the next, and how many steps lie between the first and the last (a whole ring: none, they go round). */
@@ -444,7 +449,10 @@ type RunEnd = 'out' | 'in' | 'square';
  * that breadth asks, never apart from it); `in`, it stops where the way first meets that breadth (no
  * corner beyond the way: a fade's end at a box); `square`, it is cut square to the side where the way
  * crosses the band's middle: two runs of ONE step that meet at one way so lie side by side, neither over
- * the other nor apart (two fades that meet between two bodies).
+ * the other nor apart (two fades that meet between two bodies). An end `out` AT A CORNER of the step (its
+ * way is the step's own end) also carries the slant of that way, the tangent of half the step: a layer
+ * that reads it (`runOn`) cuts the end along the way, so two sides that meet round the corner lie side
+ * by side; a layer that does not (the plain box, with its lap) lays the run as before.
  */
 function sideRun(p: Extract<EdgePiece, { kind: 'arc' }>, am: number, h: number, u: number, v: number, e0: RunEnd, e1: RunEnd, lo = p.inner, hi = p.outer): Run {
   const c = Math.cos(h);
@@ -453,7 +461,10 @@ function sideRun(p: Extract<EdgePiece, { kind: 'arc' }>, am: number, h: number, 
   const mid = (p.outer + p.inner) / 2;
   const r0 = e0 === 'square' ? mid : u - am >= 0 === (e0 === 'in') ? hi : lo;
   const r1 = e1 === 'square' ? mid : v - am >= 0 === (e1 === 'in') ? lo : hi;
-  return { ox: p.x, oy: p.y, tx: -ey, ty: ex, ex, ey, c, t0: c * r0 * Math.tan(u - am), t1: c * r1 * Math.tan(v - am), rot: am + Math.PI / 2 };
+  const k = Math.tan(h);
+  const slant0 = e0 === 'out' && am - u >= h - SAME ? k : 0;
+  const slant1 = e1 === 'out' && v - am >= h - SAME ? k : 0;
+  return { ox: p.x, oy: p.y, tx: -ey, ty: ex, ex, ey, c, t0: c * r0 * Math.tan(u - am), t1: c * r1 * Math.tan(v - am), rot: am + Math.PI / 2, slant0, slant1 };
 }
 
 /** A breadth drawn in by `lap` on either side; as it came where it is no broader than twice the lap. */
@@ -488,8 +499,48 @@ function boxOn(sink: WorldSink, shape: 'box' | 'fade', run: Run, t0: number, t1:
 }
 
 /**
+ * A part on a WHOLE run (row O1978 (c)). Where an end of the run lies on a way round the ring (`slant0`,
+ * `slant1`), the part ends ON that way: its box ends where the way meets the line's own outer side, and the
+ * corner on its inner side (y = +1/2: a run's turn is a quarter past its middle way, so its +y looks to the
+ * ring's middle) is drawn in to where the way meets that side (`boxCut`, `fadeCut`: src/contracts/world.ts,
+ * WorldShape). So two runs side by side meet on the way between them: neither lies over the other, nothing
+ * is bare. The share drawn in holds the line's two radii alone and no bend: (outer - inner) / (2 outer)
+ * between two such ends. Where the ways meet one another, or a way the run's other end, BEFORE the inner
+ * side (a run shorter than its corner is drawn in), the part is laid only as broad as the ways have come by
+ * then, from the outer side: the true three-cornered part, its shares one in sum, so no share laid ever
+ * passes one (the form would hold such a corner at the end, off the way). A run with no such end is laid
+ * as `boxOn` lays it, number for number.
+ */
+function runOn(sink: WorldSink, shape: 'box' | 'fade', run: Run, over: Across, colour: number, alpha: number, back = false): void {
+  const k0 = run.slant0 ?? 0;
+  const k1 = run.slant1 ?? 0;
+  if (!(k0 > 0) && !(k1 > 0)) {
+    boxOn(sink, shape, run, run.t0, run.t1, over, colour, alpha, back);
+    return;
+  }
+  const inner = over[0] * run.c;
+  const outer = over[1] * run.c;
+  const t0 = k0 > 0 ? -outer * k0 : run.t0;
+  const t1 = k1 > 0 ? outer * k1 : run.t1;
+  const long = t1 - t0;
+  const broad = outer - inner;
+  if (!(long > 0) || !(broad > 0) || !(alpha > 0)) return;
+  // How deep from the outer side the two ways meet one another, or the one way the other end.
+  const deep = long / (k0 + k1);
+  const held = deep < broad;
+  const wide = held ? deep : broad;
+  const t = (t0 + t1) / 2;
+  const e = held ? outer - wide / 2 : (inner + outer) / 2;
+  const c0 = held ? k0 / (k0 + k1) : (wide * k0) / long;
+  const c1 = held ? k1 / (k0 + k1) : (wide * k1) / long;
+  // A part turned about has its NEAR end at the run's last end: the two cuts change places with it.
+  sink.add(shape === 'box' ? 'boxCut' : 'fadeCut', run.ox + run.tx * t + run.ex * e, run.oy + run.ty * t + run.ey * e, back ? -long : long, wide, run.rot, colour, alpha, back ? c1 : c0, back ? c0 : c1);
+}
+
+/**
  * One run of a fade: the strength `s0` at its first end and `s1` at its last, even between. Through a sink
- * that cuts so near, flat steps; else one `fade`, over a flat box where its weaker end is not nothing.
+ * that cuts so near, flat steps; else one `fade`, over a flat box where its weaker end is not nothing, each
+ * laid by `runOn` (cut along the way where an end of the run lies on one).
  */
 function fadeOn(sink: WorldSink, run: Run, over: Across, colour: number, at0: number, at1: number, steps: number): void {
   // A strength reckoned along a run may come a hair over the whole by rounding (1 + 2e-14 measured at a
@@ -509,16 +560,16 @@ function fadeOn(sink: WorldSink, run: Run, over: Across, colour: number, at0: nu
     return;
   }
   if (hi - lo <= SAME) {
-    boxOn(sink, 'box', run, run.t0, run.t1, over, colour, hi);
+    runOn(sink, 'box', run, over, colour, hi);
     return;
   }
   // The near end of a `fade` is its strong one: a fade that rises along the run is laid turned about.
   if (lo > SAME) {
-    boxOn(sink, 'box', run, run.t0, run.t1, over, colour, lo);
-    boxOn(sink, 'fade', run, run.t0, run.t1, over, colour, (hi - lo) / (1 - lo), s1 > s0);
+    runOn(sink, 'box', run, over, colour, lo);
+    runOn(sink, 'fade', run, over, colour, (hi - lo) / (1 - lo), s1 > s0);
     return;
   }
-  boxOn(sink, 'fade', run, run.t0, run.t1, over, colour, hi, s1 > s0);
+  runOn(sink, 'fade', run, over, colour, hi, s1 > s0);
 }
 
 /** The widest run of a ring's part of the outer radius `r` that a straight box stands for, its middle no farther than `off` from the ring. */

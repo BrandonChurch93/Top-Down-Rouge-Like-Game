@@ -137,6 +137,14 @@ function drawn(p: Part, px: number, parts: number): Drawn {
     return { xs, ys, x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
   };
   if (p.shape === 'box' || p.shape === 'fade') return { outlines: [place([-0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5])], colour: p.colour };
+  // The cut twins (src/contracts/world.ts, WorldShape; row O1978 (c)): p0 is the end at x = -1/2, p1 the end at x = +1/2, each in
+  // shares of the length: "A plus number draws in the corner at y = +1/2, a minus number the corner at y = -1/2"; the other stays.
+  if (p.shape === 'boxCut' || p.shape === 'fadeCut') {
+    if (Math.abs(p.p0) > 1 || Math.abs(p.p1) > 1 || (p.p0 * p.p1 > 0 && Math.abs(p.p0 + p.p1) > 1)) throw new Error('the test reads no cut whose corners pass an end or cross');
+    const low = (n: number): number => (n < 0 ? -n : 0);
+    const high = (n: number): number => (n > 0 ? n : 0);
+    return { outlines: [place([-0.5 + low(p.p0), -0.5, 0.5 - low(p.p1), -0.5, 0.5 - high(p.p1), 0.5, -0.5 + high(p.p0), 0.5])], colour: p.colour };
+  }
   // A piece beside a wall's cut (hole.ts lays such a part as boxes and corners): the scene's own corner (shapes.ts, `tri`).
   if (p.shape === 'tri') return { outlines: [place([0.5, 0, -0.5, -0.5, -0.5, 0.5])], colour: p.colour };
   if (p.shape === 'annulus') return { outlines: madeOutlines('annulus', p.p0, 0).map(place), colour: p.colour };

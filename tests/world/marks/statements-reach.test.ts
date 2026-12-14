@@ -31,7 +31,7 @@ import { PATCH } from '../../../src/world/marks/numbers';
 import { hazard } from '../../../src/world/marks/paint';
 import { stroke, type Lay } from '../../../src/world/marks/shapes';
 import { READ_LIMIT_MS } from './limits';
-import { count, item, recorder, strengthAt, type Part } from './raster';
+import { count, item, kindOf, recorder, strengthAt, type Part } from './raster';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
@@ -143,7 +143,7 @@ describe('edge-fade.ts: a round piece whose corners are not known (a round that 
     expect(sector.p0).toBeLessThan(Math.PI);
     // A straight box beside the sector at each of its ends, at full strength.
     expect(flat(parts).filter((p) => p.alpha === 1).length).toBeGreaterThanOrEqual(2);
-    expect(parts.some((p) => p.shape === 'fade')).toBe(true);
+    expect(parts.some((p) => kindOf(p.shape) === 'fading')).toBe(true);
     expect(fadesFrom(parts, [box], Math.PI, Math.PI)).toBeGreaterThan(0);
     within(parts);
   });
@@ -347,7 +347,7 @@ describe('paint.ts', () => {
     expect(whole.length).toBeGreaterThan(0);
     for (const p of whole) expect(p.alpha).toBe(1);
     const cut = painted(box);
-    const steps = cut.filter((p) => p.shape !== 'fade' && p.alpha > SAME && p.alpha < 1 - SAME);
+    const steps = cut.filter((p) => kindOf(p.shape) !== 'fading' && p.alpha > SAME && p.alpha < 1 - SAME);
     expect(steps.length).toBeGreaterThan(0);
     // More than one step of the fade, and no part stronger than the line.
     expect(new Set(steps.map((p) => p.alpha.toFixed(6))).size).toBeGreaterThan(1);
@@ -356,7 +356,7 @@ describe('paint.ts', () => {
     for (let y = box.y0 + 0.01; y < box.y1; y += 0.0213) for (let x = box.x0 + 0.01; x < box.x1; x += 0.0213) expect(seen(cut, x, y), `in the box: ${x.toFixed(3)}, ${y.toFixed(3)}`).toBe(0);
     // All else is the sink's own, the player's word of `flashing` too: on the strike's first tick a step
     // wears the dark edge pale where the word is on, and dark where it is not (the setting's start is on).
-    const faintOf = (word: string): Part[] => painted(box, ring.liveAt, word).filter((p) => p.shape !== 'fade' && p.alpha > SAME && p.alpha < 1 - SAME);
+    const faintOf = (word: string): Part[] => painted(box, ring.liveAt, word).filter((p) => kindOf(p.shape) !== 'fading' && p.alpha > SAME && p.alpha < 1 - SAME);
     expect(faintOf('on').length).toBeGreaterThan(0);
     expect(faintOf('on').filter((p) => p.colour === N.edge).length).toBe(0);
     expect(faintOf('reduced').filter((p) => p.colour === N.edge).length).toBeGreaterThan(0);
@@ -440,7 +440,7 @@ describe('edge-fade.ts: the ground\'s lay of a rim that has ends of its own (a c
     };
     const whole = painted(null);
     const cut = painted(box);
-    expect(cut.some((p) => p.shape === 'fade')).toBe(true);
+    expect(cut.some((p) => kindOf(p.shape) === 'fading')).toBe(true);
     const colours = [...new Set(whole.map((p) => p.colour))];
     let away = 0;
     let lined = 0;

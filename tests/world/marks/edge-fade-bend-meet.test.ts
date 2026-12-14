@@ -2,8 +2,9 @@
 // MT: "your cure of O1978 (c) that calls them: a failing test first"; his idle228 (3) of 7:50 PM MT: "a
 // failing test of your own first").
 //
-// THE WRITTEN LINES IT ASKS FOR. src/world/marks/edge-fade.ts, the file's head, names the fault as KNOWN:
-// "Two straight boxes that meet on a bend lie over one another, or apart, by a sliver beside their ends".
+// THE WRITTEN LINES IT ASKS FOR. src/world/marks/edge-fade.ts, the file's head, named the fault as KNOWN
+// before this row's cure: "Two straight boxes that meet on a bend lie over one another, or apart, by a sliver
+// beside their ends"; it names the cure there now (runOn).
 // src/contracts/world.ts (WorldShape, `fadeCut` and `boxCut`, row O3598) gives the form made for its cure:
 // the box "with its ends cut aslant", "for a fade that goes round a bend in more runs than one".
 //

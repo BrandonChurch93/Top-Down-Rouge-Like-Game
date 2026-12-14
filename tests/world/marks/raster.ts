@@ -24,6 +24,24 @@ function cutIn(p: number, v: number): number {
   return p >= 0 ? p * (v + 0.5) : -p * (0.5 - v);
 }
 
+/** Whether the place u, v of the unit box lies in a `boxCut` or a `fadeCut` (one hand for `inPart` and `reader`). */
+function inCut(p: Part, u: number, v: number): boolean {
+  if (Math.abs(p.p0) > 1 || Math.abs(p.p1) > 1 || (p.p0 * p.p1 > 0 && Math.abs(p.p0 + p.p1) > 1)) throw new Error('the test reads no cut whose corners pass an end or cross');
+  return Math.abs(v) <= 0.5 && u >= cutIn(p.p0, v) - 0.5 && u <= 0.5 - cutIn(p.p1, v);
+}
+
+/**
+ * A part's KIND by its shape's name: 'flat' for `box` and its cut twin `boxCut`, 'fading' for `fade` and its
+ * cut twin `fadeCut`, else null. For a test that asks WHAT a part is and not which of the twins was laid.
+ * PICK: the plan is silent on how the older tests of this piece learn the two cut names (the lead's scene253
+ * of Dec 13, 2026, 6:57 PM MT adds them; row O1978 (c)), so they learn them by this one reader (read by
+ * floor reader 2, 9:48:31 PM MT, as a working pick). To undo: this function and its calls; each call was a
+ * compare with a plain name.
+ */
+export function kindOf(shape: string): 'flat' | 'fading' | null {
+  return shape === 'box' || shape === 'boxCut' ? 'flat' : shape === 'fade' || shape === 'fadeCut' ? 'fading' : null;
+}
+
 /** Whether a place lies in a part. */
 export function inPart(p: Part, x: number, y: number): boolean {
   const dx = x - p.x;
@@ -38,10 +56,7 @@ export function inPart(p: Part, x: number, y: number): boolean {
     case 'box': case 'fade': return Math.abs(u) <= 0.5 && Math.abs(v) <= 0.5;
     // The box with its ends cut aslant: `p0` the NEAR end (x = -1/2), `p1` the FAR one. A cut whose corner
     // would pass an end, or two of one side that would cross, is not read here (no caller lays one).
-    case 'boxCut': case 'fadeCut': {
-      if (Math.abs(p.p0) > 1 || Math.abs(p.p1) > 1 || (p.p0 * p.p1 > 0 && Math.abs(p.p0 + p.p1) > 1)) throw new Error('the test reads no cut whose corners pass an end or cross');
-      return Math.abs(v) <= 0.5 && u >= cutIn(p.p0, v) - 0.5 && u <= 0.5 - cutIn(p.p1, v);
-    }
+    case 'boxCut': case 'fadeCut': return inCut(p, u, v);
     case 'disc': case 'discBig': return d <= 1;
     case 'half': return u >= 0 && d <= 1;
     case 'tri': return u >= -0.5 && u <= 0.5 && Math.abs(v) <= 0.5 * (0.5 - u);
@@ -60,7 +75,8 @@ export function inPart(p: Part, x: number, y: number): boolean {
  */
 export function strengthAt(p: Part, x: number, y: number): number {
   if (!inPart(p, x, y)) return 0;
-  if (p.shape !== 'fade') return p.alpha;
+  // A `fadeCut` falls as `fade` does: "the ramp of the WHOLE box unchanged under it" (WorldShape).
+  if (p.shape !== 'fade' && p.shape !== 'fadeCut') return p.alpha;
   const dx = x - p.x;
   const dy = y - p.y;
   const u = (dx * Math.cos(-p.rot) - dy * Math.sin(-p.rot)) / p.sx;
@@ -84,6 +100,7 @@ export function reader(parts: readonly Part[]): (x: number, y: number) => number
       let inside: boolean;
       switch (p.shape) {
         case 'box': case 'fade': inside = Math.abs(u) <= 0.5 && Math.abs(v) <= 0.5; break;
+        case 'boxCut': case 'fadeCut': inside = inCut(p, u, v); break;
         case 'disc': case 'discBig': inside = d2 <= 1; break;
         case 'half': inside = u >= 0 && d2 <= 1; break;
         case 'tri': inside = u >= -0.5 && u <= 0.5 && Math.abs(v) <= 0.5 * (0.5 - u); break;

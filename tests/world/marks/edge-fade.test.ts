@@ -77,7 +77,7 @@ import { hazard } from '../../../src/world/marks/paint';
 import { stroke, type Lay } from '../../../src/world/marks/shapes';
 import { holeOf, sideLines } from '../../../src/world/marks/hole';
 import { lengthOf as pieceLength, pieceOf, type EdgePiece } from '../../../src/world/marks/edge-ends';
-import { grid, inPart, item, reader, recorder, strengthAt, type Part } from './raster';
+import { grid, inPart, item, kindOf, reader, recorder, strengthAt, type Part } from './raster';
 import { fromTriangle, placeOf, walk, type Triangle, type Walked } from './edge-walk';
 import { READ_LIMIT_MS } from './limits';
 
@@ -210,7 +210,7 @@ function lister(parts: readonly Part[]): (x: number, y: number) => Part[] {
 }
 
 /** A part of a fade: the scene's fading box, or a flat part under the whole strength. */
-const fadedPart = (p: Part): boolean => p.shape === 'fade' || p.alpha < 1;
+const fadedPart = (p: Part): boolean => kindOf(p.shape) === 'fading' || p.alpha < 1;
 
 /** A line as shapes lay it: its pieces, the triangles of its joins (law 10), and those triangles join by join (the triangles that share a corner are one join, a kite). */
 interface Line { readonly pieces: EdgePiece[]; readonly join: Triangle[]; readonly joins: Triangle[][] }
@@ -448,7 +448,7 @@ const joinOf = (mark: WorldItem): ReturnType<typeof joinIn> => joinIn(mark);
  */
 function flatHeld(mark: WorldItem, cut: readonly Part[], n: typeof N = N, w: typeof W = W): void {
   const { joins } = lineBy((lay) => stroke(lay, cardOf(mark), n.outsetL, w.dark + w.pale));
-  const fades = cut.filter((p) => p.shape === 'fade');
+  const fades = cut.filter((p) => kindOf(p.shape) === 'fading');
   /** The join a place lies on, by its number; -1: none. */
   const joinAt = (x: number, y: number): number => joins.findIndex((j) => j.some((t) => fromTriangle(t, x, y) < SAME));
   // Of each join the strength of its triangles under the whole: one a join.
@@ -463,7 +463,7 @@ function flatHeld(mark: WorldItem, cut: readonly Part[], n: typeof N = N, w: typ
   for (const p of cut) {
     expect(p.alpha, 'a strength').toBeGreaterThan(0);
     expect(p.alpha, 'a strength').toBeLessThanOrEqual(1);
-    if (p.shape === 'fade' || p.alpha === 1) continue;
+    if (kindOf(p.shape) === 'fading' || p.alpha === 1) continue;
     if (p.shape === 'tri') continue;
     // What a round side's line reaches into a join is a sector at the join's strength (edge-fade.ts, the file's head).
     // A sector is asked at the middle of its arc and of its breadth, a box at its own middle.
@@ -471,7 +471,7 @@ function flatHeld(mark: WorldItem, cut: readonly Part[], n: typeof N = N, w: typ
     const strength = faint.get(joinAt(p.x + Math.cos(p.rot) * mid, p.y + Math.sin(p.rot) * mid));
     const onJoin = strength !== undefined && Math.abs(p.alpha - strength) <= SAME;
     if (p.shape === 'sector' && onJoin) continue;
-    expect(p.shape, 'a flat part under the whole strength is a box').toBe('box');
+    expect(kindOf(p.shape), 'a flat part under the whole strength is a box').toBe('flat');
     expect(onJoin || fades.some((f) => f.colour === p.colour && inPart(f, p.x, p.y)), 'a flat box lies under a fading box, or on the join at its strength').toBe(true);
   }
 }
@@ -508,7 +508,7 @@ describe('a line cut at the knight\'s box ends in a fade (the lead\'s order of D
         // A box farther from every line than the length changes nothing (law 7); a nearer one fades the
         // lines in the scene's fading box. Every part laid is whole, or the fading box, or a flat part
         // under one (law 6).
-        const fades = cut.filter((p) => p.shape === 'fade');
+        const fades = cut.filter((p) => kindOf(p.shape) === 'fading');
         if (!seen.near) {
           expect(cut).toEqual(whole);
           continue;
@@ -549,7 +549,7 @@ describe('a line cut at the knight\'s box ends in a fade (the lead\'s order of D
       expect(seen.near, 'the box stands nearer a line than the length').toBe(true);
       expect(fadedIn(seen), 'places of the fade beside the box were asked').toBeGreaterThan(0);
       expect(seen.whole).toBeGreaterThan(0);
-      expect(cut.some((p) => p.shape === 'fade'), 'the fade is laid as the scene\'s fading box').toBe(true);
+      expect(cut.some((p) => kindOf(p.shape) === 'fading'), 'the fade is laid as the scene\'s fading box').toBe(true);
       flatHeld(mark, cut);
     });
   }
@@ -560,7 +560,7 @@ describe('a line cut at the knight\'s box ends in a fade (the lead\'s order of D
     // A box across the rim's rightmost place, narrow: the two lines end at it twice, above it and under it.
     const box = boxAbout(card.x + card.r + N.outsetL - (W.dark + W.pale) / 2, card.y, 0.2, 0.15);
     const cut = edges(mark, LATER, rider(box));
-    const fades = cut.filter((p) => p.shape === 'fade');
+    const fades = cut.filter((p) => kindOf(p.shape) === 'fading');
     // The steps of the ring's corners a fade may lie in: its length along the rim over a step's, and the
     // two it may begin and end in the midst of.
     const rim = card.r + N.outsetL;
@@ -584,7 +584,7 @@ describe('a line cut at the knight\'s box ends in a fade (the lead\'s order of D
     expect(fades.filter((p) => p.colour === N.edge).length).toBe(fades.filter((p) => p.colour === N.palette.bright).length);
     // A flat part under the whole strength lies under a fading part of its colour alone: about the same
     // middle, turned alike, as long and as broad.
-    const flat = cut.filter((p) => p.shape !== 'fade' && p.alpha < 1);
+    const flat = cut.filter((p) => kindOf(p.shape) !== 'fading' && p.alpha < 1);
     for (const f of flat) {
       const on = fades.filter((p) => p.colour === f.colour && Math.hypot(p.x - f.x, p.y - f.y) <= SAME && Math.abs(p.rot - f.rot) <= SAME && Math.abs(Math.abs(p.sx) - Math.abs(f.sx)) <= SAME && Math.abs(p.sy - f.sy) <= SAME);
       expect(on.length).toBe(1);
@@ -691,7 +691,7 @@ describe('a closing wedge: its line holds a join, the kite where its two sides m
       expect(strength).toBeLessThan(1 - NEAR);
       for (const p of join) expect(p.alpha).toBeCloseTo(strength, 9);
       // The fades are the scene's fading box, on the far side of the join too: one that begins at the join's strength.
-      const fades = cut.filter((p) => p.shape === 'fade');
+      const fades = cut.filter((p) => kindOf(p.shape) === 'fading');
       expect(fades.length).toBeGreaterThan(0);
       const other = placeAlong(mark, sides[1]!, LENGTH / 6);
       expect(fades.some((f) => inPart(f, other.x, other.y)), 'a fading box on the other side of the join').toBe(true);
@@ -709,7 +709,7 @@ describe('a closing wedge: its line holds a join, the kite where its two sides m
       const seen = held(mark, whole, cut, [box]);
       expect(seen.inside).toBeGreaterThan(0);
       expect(fadedIn(seen)).toBeGreaterThan(0);
-      const fades = cut.filter((p) => p.shape === 'fade');
+      const fades = cut.filter((p) => kindOf(p.shape) === 'fading');
       for (const side of sides) {
         const at = placeAlong(mark, side, LENGTH / 2);
         // Across the side near its two edges: the fading box of the dark edge on the one, of the pale line on the other (law 8: never both on one place).
@@ -733,7 +733,7 @@ describe('a closing wedge: its line holds a join, the kite where its two sides m
       expect(places.some((w) => w.covered), 'the box covers a place of the lines').toBe(true);
       expect(places.every((w) => w.piece >= 0 || w.way >= LENGTH), 'every place of the join a whole way').toBe(true);
       const cut = edges(mark, LATER, rider(box));
-      expect(cut.some((p) => p.shape === 'fade')).toBe(true);
+      expect(cut.some((p) => kindOf(p.shape) === 'fading')).toBe(true);
       expect(tris(cut)).toEqual(tris(whole));
     });
 
@@ -769,7 +769,7 @@ describe('a closing wedge: its line holds a join, the kite where its two sides m
         const places = walk(line.pieces, [box], W.pale * STRIP.rimOff, { step: WALK_STEP, across: WALK_ACROSS, joint: (W.dark + W.pale) / 4 }, line.joins);
         expect(places.every((p) => p.piece !== -1 - which || p.way >= LENGTH), 'every place of this join a whole way').toBe(true);
         const cut = edges(mark, LATER, rider(box));
-        expect(cut.some((p) => p.shape === 'fade')).toBe(true);
+        expect(cut.some((p) => kindOf(p.shape) === 'fading')).toBe(true);
         expect(on(cut, join)).toEqual(on(whole, join));
         const onWhole = lister(whole);
         const onCut = lister(cut);
@@ -833,7 +833,7 @@ describe('a closing wedge: its line holds a join, the kite where its two sides m
         for (const q of edges(mark, LATER, rider(box))) {
           expect(q.alpha, `a strength (${q.shape})`).toBeGreaterThan(0);
           expect(q.alpha, `a strength (${q.shape})`).toBeLessThanOrEqual(1);
-          if (q.shape === 'fade') fades++;
+          if (kindOf(q.shape) === 'fading') fades++;
         }
       }
       expect(fades, 'fading boxes met on the walk').toBeGreaterThan(boxes.length);
@@ -850,7 +850,7 @@ describe('a closing wedge: its line holds a join, the kite where its two sides m
       const n = paintNumbers(true);
       const w = widths(n, POINT_L, true);
       const wide = edges(mark, LATER, { ...rider(box), ...sets });
-      expect(wide.some((p) => p.shape === 'fade')).toBe(true);
+      expect(wide.some((p) => kindOf(p.shape) === 'fading')).toBe(true);
       held(mark, edges(mark, LATER, { ...NO_RIDER, ...sets }), wide, [box], { n, w, length: lengthOf(w), near: NEAR, accent: false, sets });
     });
   }
@@ -870,7 +870,7 @@ describe('a closing wedge: its line holds a join, the kite where its two sides m
         const { sides } = joinIn(turned, N, W, 0);
         const box = boxOnSide(turned, sides[0]!, LENGTH / 3);
         const cut = edges(turned, LATER, rider(box));
-        expect(cut.some((p) => p.shape === 'fade'), `the way ${i}`).toBe(true);
+        expect(cut.some((p) => kindOf(p.shape) === 'fading'), `the way ${i}`).toBe(true);
         flatHeld(turned, cut);
       }
     });
@@ -932,9 +932,9 @@ describe('all that the edges\' listing lays fades alike', () => {
       // The flat parts the strip leaves (a flat part UNDER a fading box is that box's own: law 6): on a ring
       // a run a step of its corners is one flat part where the cut is near (law 3), cut by the strip. Each
       // wears the strength of its middle (`held` above, by the oracle); the nearer the box the weaker.
-      const fades = cut.filter((p) => p.colour === colour && p.shape === 'fade');
+      const fades = cut.filter((p) => p.colour === colour && kindOf(p.shape) === 'fading');
       const under = (f: Part): boolean => fades.some((p) => Math.hypot(p.x - f.x, p.y - f.y) <= SAME && Math.abs(p.rot - f.rot) <= SAME && Math.abs(Math.abs(p.sx) - Math.abs(f.sx)) <= SAME);
-      const flat = cut.filter((p) => p.colour === colour && p.shape !== 'fade' && p.alpha < 1 - SAME && !under(p));
+      const flat = cut.filter((p) => p.colour === colour && kindOf(p.shape) !== 'fading' && p.alpha < 1 - SAME && !under(p));
       expect(flat.length).toBeGreaterThanOrEqual(1);
       for (const p of flat) expect(turnOf(p)).toBeLessThan(at);
       const fall = [...flat].sort((x, y) => turnOf(y) - turnOf(x));
@@ -1010,7 +1010,7 @@ describe('a faded part of the dark edge never lies on the pale line (law 8)', ()
         for (const box of boxesOn(mark)) {
           const all = edges(mark, now, rider(box));
           const listed = lister(all.filter(fadedPart));
-          const flat = all.filter((p) => p.shape !== 'fade' && p.alpha < 1);
+          const flat = all.filter((p) => kindOf(p.shape) !== 'fading' && p.alpha < 1);
           for (const [x, y] of grid(cardOf(mark), REACH, W.pale * STEP_SHARE)) {
             if (faults.length > 8) break;
             // Deep in the pale line's breadth alone: a place beside its sides is not judged.
@@ -1129,7 +1129,7 @@ describe('the list of boxes: every body laid in the picture and every health mar
 describe('the whole stretches beside a fade: one across a ring\'s seam, laid over their neighbours by the lap, never straight for more than a sixteenth of a turn', () => {
   const LAP = POINT_L * STRIP.lap;
   const lapped = (mark: WorldItem, box: LaidBox): Part[] => edges(mark, LATER, { ...rider(box), pixelL: POINT_L } as Partial<WorldSink>);
-  const wholeBox = (p: Part): boolean => p.shape === 'box' && p.alpha === 1;
+  const wholeBox = (p: Part): boolean => kindOf(p.shape) === 'flat' && p.alpha === 1;
   /** A part is another's, all but its place and its length. */
   const butPlace = (p: Part, b: Part): void => expect({ ...p, x: 0, y: 0, sx: 0 }).toEqual({ ...b, x: 0, y: 0, sx: 0 });
 
@@ -1165,7 +1165,7 @@ describe('the whole stretches beside a fade: one across a ring\'s seam, laid ove
       if (Math.abs(p.sx - b.sx) <= SAME) {
         // A fade, or a flat step of one: as it was but for its breadth, drawn in by the lap on either side
         // about the same middle (edge-fade-pixels.test.ts, law 2). Every other part as it was.
-        if (wholeBox(p) || (p.shape !== 'fade' && p.shape !== 'box')) expect(p).toEqual(b);
+        if (wholeBox(p) || (kindOf(p.shape) !== 'fading' && kindOf(p.shape) !== 'flat')) expect(p).toEqual(b);
         else {
           expect({ ...p, sy: 0 }).toEqual({ ...b, sy: 0 });
           expect(Math.abs(b.sy) - Math.abs(p.sy)).toBeCloseTo(LAP * 2, 9);
@@ -1193,7 +1193,7 @@ describe('the whole stretches beside a fade: one across a ring\'s seam, laid ove
       const y = b.y + uy * far + ux * across;
       expect(inPart(p, x, y)).toBe(true);
       expect(inPart(b, x, y)).toBe(false);
-      expect(over.some((f) => f.shape === 'fade' && f.colour === p.colour && inPart(f, x, y))).toBe(true);
+      expect(over.some((f) => kindOf(f.shape) === 'fading' && f.colour === p.colour && inPart(f, x, y))).toBe(true);
     });
     // Two stretches a line, two lines; and their fades.
     expect(grown).toBe(4);
@@ -1217,12 +1217,21 @@ describe('the whole stretches beside a fade: one across a ring\'s seam, laid ove
         // A sector of whole steps as it was; a fade, and the flat part under one, as it was but for its
         // breadth, drawn in by the lap on either side about the same middle, and for its ends, each where
         // the way of a corner meets the breadth so drawn in: the lap by the tangent of half a step, at most.
-        if (p.shape !== 'fade' && p.shape !== 'box') {
+        if (kindOf(p.shape) !== 'fading' && kindOf(p.shape) !== 'flat') {
           expect(p).toEqual(b);
           return;
         }
         const ENDS = LAP * Math.tan(RING_MADE.stepRad / 2);
-        expect({ ...p, sx: 0, sy: 0, x: 0, y: 0 }).toEqual({ ...b, sx: 0, sy: 0, x: 0, y: 0 });
+        // THE SLANT OF AN END (the lead's pr323): the end's cut number by the size of the part's length over the
+        // size of its breadth. The lap turns a part's length and its breadth, and with them its two cut numbers
+        // (`p0`, `p1`); MEASURED on this ring as built: of 30 such pairs read, the first cut number differs in 26
+        // and the second in 24, and the slants in none. So the cut numbers are set to nought on both sides here,
+        // beside the place and the sizes, and each end's slant is asked, the lapped part's against the bare
+        // part's; a part whose cut number is nought has the slant nought on both sides.
+        const slant = (q: Part, cut: number): number => (cut * Math.abs(q.sx)) / Math.abs(q.sy);
+        expect({ ...p, sx: 0, sy: 0, x: 0, y: 0, p0: 0, p1: 0 }).toEqual({ ...b, sx: 0, sy: 0, x: 0, y: 0, p0: 0, p1: 0 });
+        expect(slant(p, p.p0)).toBeCloseTo(slant(b, b.p0), 9);
+        expect(slant(p, p.p1)).toBeCloseTo(slant(b, b.p1), 9);
         expect(Math.abs(Math.abs(p.sx) - Math.abs(b.sx))).toBeLessThanOrEqual(ENDS * 2 + SAME);
         expect(Math.hypot(p.x - b.x, p.y - b.y)).toBeLessThanOrEqual(ENDS + SAME);
         expect(Math.abs(b.sy) - Math.abs(p.sy)).toBeCloseTo(ACROSS * 2, 9);
@@ -1257,9 +1266,9 @@ describe('the whole stretches beside a fade: one across a ring\'s seam, laid ove
     for (const turn of [0, 0.7, 2.9, 4.4]) {
       const box = boxAbout(card.x + rim * Math.cos(turn), card.y + rim * Math.sin(turn), 0.05, 0.05);
       const cut = edges(mark, LATER, { ...rider(box), ...far });
-      expect(cut.some((p) => p.shape === 'fade')).toBe(true);
+      expect(cut.some((p) => kindOf(p.shape) === 'fading')).toBe(true);
       for (const p of cut) {
-        if (p.colour !== N.edge || (p.shape !== 'box' && p.shape !== 'fade')) continue;
+        if (p.colour !== N.edge || (kindOf(p.shape) !== 'flat' && kindOf(p.shape) !== 'fading')) continue;
         straight++;
         // The outer corner at each end, seen from the ring's middle: the way round the part stands for.
         const ways = [-1, 1].map((end) => {
@@ -1300,6 +1309,15 @@ describe('a body that walks onto a line and off it: the line comes back as evenl
   // How much more than the walk in's greatest step a step of the walk out may move a place: the paint lays a
   // fade in straight runs, so near the law as NEAR says, and a step may differ by a share of that.
   const HAIR = NEAR / 4;
+  // How far from a place its two sides lie, along its line and against it, where a place is asked by its sides
+  // (the walk down the notch, below): 0.0004 in the picture's own measure, a hundredth of one step of the body.
+  const FLANK = 0.0004;
+  // How far from a place its two sides are read, along its line and against it, where at a step the place lies
+  // on the line on which two cut parts meet (`walked`, below): 1e-9 in the picture's own measure, a
+  // forty-millionth of one step of the body; it is not to be made larger.
+  const SEAM = 1e-9;
+  // The shapes of a cut part, by their names.
+  const CUTS: readonly string[] = ['boxCut', 'fadeCut'];
   // How far over the law's own step (the step over the length) one step may move a place: a fade is laid
   // in straight runs fitted to the law, so a place may read a fit's breadth under the law before a step
   // and as much over it after; and on a tight bend a run is a straight box, whose strength off the middle
@@ -1342,12 +1360,13 @@ describe('a body that walks onto a line and off it: the line comes back as evenl
    * The asked places of a mark's lines: along every piece of the band, two across it; and the middle of its
    * join. Of them, those on which the whole lines lie at full strength (where two pieces meet at a corner,
    * the breadth across the end of the one reaches beyond the other, and no line lies there).
+   * A place on a piece carries the way across its line there (`nx`, `ny`); a join's middle carries none.
    */
-  function placesOf(mark: WorldItem): { x: number; y: number }[] {
+  function placesOf(mark: WorldItem): { x: number; y: number; nx?: number; ny?: number }[] {
     const line = lineBy((lay) => stroke(lay, cardOf(mark), N.outsetL, W.dark + W.pale));
     const whole = edges(mark, LATER, NO_RIDER);
-    const all: { x: number; y: number }[] = [];
-    const out = { push: (p: { x: number; y: number }): void => { all.push(p); } };
+    const all: { x: number; y: number; nx?: number; ny?: number }[] = [];
+    const out = { push: (p: { x: number; y: number; nx?: number; ny?: number }): void => { all.push(p); } };
     for (const piece of line.pieces) {
       const len = pieceLength(piece);
       const n = Math.max(1, Math.round(len / ((W.dark + W.pale) * APART)));
@@ -1355,7 +1374,7 @@ describe('a body that walks onto a line and off it: the line comes back as evenl
       // says whether a place lies in a part that ends there.
       for (let k = 0; k < n; k++) {
         const at = placeOf(piece, (len * (k + 0.5)) / n);
-        for (const t of [-at.half * EDGE_SHARE, at.half * EDGE_SHARE]) out.push({ x: at.x + at.nx * t, y: at.y + at.ny * t });
+        for (const t of [-at.half * EDGE_SHARE, at.half * EDGE_SHARE]) out.push({ x: at.x + at.nx * t, y: at.y + at.ny * t, nx: at.nx, ny: at.ny });
       }
     }
     const kept = all.filter((p) => strong(whole, p.x, p.y) > 1 - ONE);
@@ -1372,13 +1391,14 @@ describe('a body that walks onto a line and off it: the line comes back as evenl
    * A body walked from place to place: of every asked place, the greatest move of its strength from a step
    * to the next, over the steps `from` to `to` of the walk; and the strengths at the first and the last.
    */
-  function walked(mark: WorldItem, places: readonly { x: number; y: number }[], at: (k: number) => { x: number; y: number }, from: number, to: number): { most: number[]; single: number[]; first: number[]; last: number[]; asked: number; lapped: number } {
+  function walked(mark: WorldItem, places: readonly { x: number; y: number; nx?: number; ny?: number }[], at: (k: number) => { x: number; y: number }, from: number, to: number): { most: number[]; single: number[]; first: number[]; last: number[]; asked: number; lapped: number } {
     const most = places.map(() => 0);
     const single = places.map(() => 0);
     let asked = 0;
     let lapped = 0;
     let before: { box: LaidBox; strengths: number[]; laps: boolean[] } | null = null;
     let first: number[] = [];
+    let seamsWas: ({ v: number; lap: boolean }[] | null)[] = [];
     const under = (b: LaidBox, p: { x: number; y: number }): boolean => p.x > b.x0 - W.pale && p.x < b.x1 + W.pale && p.y > b.y0 - W.pale && p.y < b.y1 + W.pale;
     for (let k = from; k <= to; k++) {
       const c = at(k);
@@ -1386,10 +1406,48 @@ describe('a body that walks onto a line and off it: the line comes back as evenl
       const parts = edges(mark, LATER, rider(box));
       const strengths = places.map((p) => strong(parts, p.x, p.y));
       const laps = places.map((p) => lap(parts, p.x, p.y));
+      // A PLACE ON THE LINE ON WHICH TWO CUT PARTS MEET (the lead's mp244 (1), road C; row O1978 (c)): a clause
+      // turned. BEFORE, the walk read every place at the place itself, at every step; a place that at a step
+      // lies on the very line on which two cut parts meet is held by neither there and read 0. NOW a place
+      // that at a step is held by no part, while the two points `SEAM` from it along its line and against it
+      // are EACH held by a cut part, is read at that step at each side: two reads for one. Each side is judged
+      // by itself against the read of the step before and of the step after (below), so both sides must hold
+      // the bound the place held. Where such a step is the walk's first or last, the weaker of the two reads
+      // stands for it: it is laid into the step's own read here. A place that carries no way of a line (a
+      // join's middle) and every place not on such a line are read as before, number for number.
+      const seams = places.map((p, i) => {
+        const n = p.nx === undefined || p.ny === undefined ? 0 : Math.hypot(p.nx, p.ny);
+        if (!(n > 0) || strengths[i] !== 0 || parts.some((q) => inPart(q, p.x, p.y))) return null;
+        const pair = [1, -1].map((s) => ({ x: p.x - (s * SEAM * p.ny!) / n, y: p.y + (s * SEAM * p.nx!) / n }));
+        if (!pair.every((s) => parts.some((q) => CUTS.includes(q.shape) && inPart(q, s.x, s.y)))) return null;
+        const reads = pair.map((s) => ({ v: strong(parts, s.x, s.y), lap: lap(parts, s.x, s.y) }));
+        strengths[i] = Math.min(reads[0]!.v, reads[1]!.v);
+        return reads;
+      });
       if (before) {
         const was = before;
+        const wasSeams = seamsWas;
         places.forEach((p, i) => {
           if (under(box, p) || under(was.box, p)) return;
+          // Where this step or the step before is read at two sides: each side by itself. The greater move of
+          // the two feeds the figure of every step; a side outside a sliver feeds the figure outside a sliver;
+          // the step is counted asked once, and in a sliver if either side is.
+          const now = seams[i] ?? null;
+          const then = wasSeams[i] ?? null;
+          if (now || then) {
+            const a = now ?? [{ v: strengths[i]!, lap: laps[i]! }, { v: strengths[i]!, lap: laps[i]! }];
+            const b = then ?? [{ v: was.strengths[i]!, lap: was.laps[i]! }, { v: was.strengths[i]!, lap: was.laps[i]! }];
+            let sliver = false;
+            for (const s of [0, 1]) {
+              const moved = Math.abs(a[s]!.v - b[s]!.v);
+              most[i] = Math.max(most[i]!, moved);
+              if (a[s]!.lap || b[s]!.lap) sliver = true;
+              else single[i] = Math.max(single[i]!, moved);
+            }
+            asked++;
+            if (sliver) lapped++;
+            return;
+          }
           const moved = Math.abs(strengths[i]! - was.strengths[i]!);
           most[i] = Math.max(most[i]!, moved);
           asked++;
@@ -1398,6 +1456,7 @@ describe('a body that walks onto a line and off it: the line comes back as evenl
         });
       } else first = strengths;
       before = { box, strengths, laps };
+      seamsWas = seams;
     }
     return { most, single, first, last: before ? before.strengths : [], asked, lapped };
   }
@@ -1432,6 +1491,23 @@ describe('a body that walks onto a line and off it: the line comes back as evenl
     for (const i of [last, ...places.keys()]) {
       // Of every step, as the order says it; and again of the steps outside a sliver alone (below).
       if (walkOut.most[i]! > walkIn.most[i]! + HAIR) faults.push(`${i === last ? 'the join' : 'the place'} (${places[i]!.x.toFixed(3)}, ${places[i]!.y.toFixed(3)}): of every step, a step of the walk out moves it by ${walkOut.most[i]!.toFixed(3)}, the greatest step of the walk in by ${walkIn.most[i]!.toFixed(3)}`);
+      // A PLACE ASKED BY ITS SIDES (the lead's mp246 and mp247, row O1978 (c)): a clause turned, for one kind of
+      // place alone. The kind: a place that moves in the walk in, but in slivers alone, so that its own figure
+      // outside a sliver is nothing. BEFORE, such a place was asked like every other: its steps of the walk out
+      // outside a sliver against its own figure, nothing, plus HAIR. NOW it takes its figure from its two sides,
+      // the points `FLANK` from it along its line and against it, each walked through the walk in as a place
+      // is: the SMALLER of the two sides' figures, plus HAIR. Where a side has no figure of its own either, the
+      // smaller is nothing and the bound is the one the place had. Every other place is asked in the line below,
+      // word for word as before; a join's middle carries no way of a line and is never of the kind. The line of
+      // every step, above, asks such a place too. The sides' walks are not counted into the share of slivers.
+      const spot = places[i]!;
+      const across = spot.nx === undefined || spot.ny === undefined ? 0 : Math.hypot(spot.nx, spot.ny);
+      if (walkIn.single[i]! === 0 && walkIn.most[i]! > 0 && across > 0) {
+        const flanks = [1, -1].map((s) => ({ x: spot.x - (s * FLANK * spot.ny!) / across, y: spot.y + (s * FLANK * spot.nx!) / across }));
+        const bySides = Math.min(...walked(UP, flanks, at, -STEPS_IN, 0).single);
+        if (walkOut.single[i]! > bySides + HAIR) faults.push(`the place (${spot.x.toFixed(3)}, ${spot.y.toFixed(3)}), asked by its sides (${FLANK} along its line and against it): a step of the walk out moves it by ${walkOut.single[i]!.toFixed(3)}, the smaller of its two sides' greatest steps of the walk in by ${bySides.toFixed(3)}`);
+        continue;
+      }
       if (walkOut.single[i]! > walkIn.single[i]! + HAIR) faults.push(`${i === last ? 'the join' : 'the place'} (${places[i]!.x.toFixed(3)}, ${places[i]!.y.toFixed(3)}): a step of the walk out moves it by ${walkOut.single[i]!.toFixed(3)}, the greatest step of the walk in by ${walkIn.single[i]!.toFixed(3)}`);
     }
     expect(faults.slice(0, 8)).toEqual([]);
@@ -1465,7 +1541,7 @@ describe('a body that walks onto a line and off it: the line comes back as evenl
       if (k === 0) {
         expect(seen.near).toBe(true);
         expect(fadedIn(seen)).toBeGreaterThan(0);
-        expect(cut.some((p) => p.shape === 'fade')).toBe(true);
+        expect(cut.some((p) => kindOf(p.shape) === 'fading')).toBe(true);
         // Beside the body's middle the rim wears about its gap over the length, and never nothing.
         const here = places.filter((p) => Math.abs(p.y - card.y) < W.pale && p.x > card.x + card.r - (W.dark + W.pale)).map((p) => strong(cut, p.x, p.y));
         expect(here.length).toBeGreaterThan(0);

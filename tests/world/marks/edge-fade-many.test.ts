@@ -26,6 +26,7 @@ import { edgeEnds, pieceOf } from '../../../src/world/marks/edge-ends';
 import { cutSink, lessOf, type CutShape, type Cutter } from '../../../src/world/marks/hole';
 import { RING_MADE } from '../../../src/world/marks/numbers';
 import { READ_LIMIT_MS } from './limits';
+import { kindOf } from './raster';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
 vi.setConfig({ testTimeout: READ_LIMIT_MS });
@@ -810,7 +811,7 @@ describe('row 5 of the sweep of edge-fade.ts: the ground\'s lay of a cut ring, a
           const a1 = r.to / MID / STEP + first;
           const edge = out ? 99 : 90;
           const span = (out ? a1 - 99 : 90 - a0) * STEP;
-          expect(calls.map((c) => c[0])).toEqual(['box', 'fade']);
+          expect(calls.map((c) => kindOf(c[0]))).toEqual(['flat', 'fading']);
           const [flat, fade] = calls as [Call, Call];
           expect(flat[7]).toBeCloseTo(r.at + ((r.end - r.at) * (edge - a0)) / (a1 - a0), 9);
           expect(fade[7]).toBe(1);

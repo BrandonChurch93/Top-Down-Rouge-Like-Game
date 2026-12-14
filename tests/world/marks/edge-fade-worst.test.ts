@@ -44,7 +44,7 @@ import { kitCardNumber, settingNumber } from '../../../src/data/index';
 import { cardOf, paintNumbers } from '../../../src/world/marks/index';
 import { ACCENT_TICKS, EDGE_FADE } from '../../../src/world/marks/numbers';
 import { edgesLess } from '../../../src/world/marks/paint';
-import { item, recorder, type Part } from './raster';
+import { item, kindOf, recorder, type Part } from './raster';
 import { leastTimes } from './least-time';
 import { READ_LIMIT_MS } from './limits';
 
@@ -180,9 +180,9 @@ describe('the worst rim of the game with and without the fade, in parts (the Qua
     // stands beside it: the nearest-box law of Dec 7, 2026, 11:01 AM MT; edge-fade.ts) or a flat run between
     // two bodies, so there are no more of them than fading boxes. Before that law there was none.
     const parts = lay(along(RULED_ON.n, OUTER + N.outsetL), EDGE_FADE.steps);
-    const fades = parts.filter((p) => p.shape === 'fade').length;
+    const fades = parts.filter((p) => kindOf(p.shape) === 'fading').length;
     expect(fades).toBeGreaterThan(0);
-    expect(parts.filter((p) => p.shape !== 'fade' && p.alpha < 1).length).toBeLessThanOrEqual(fades);
+    expect(parts.filter((p) => kindOf(p.shape) !== 'fading' && p.alpha < 1).length).toBeLessThanOrEqual(fades);
   });
 
   for (const crowd of [RULED_ON, DEAREST]) {

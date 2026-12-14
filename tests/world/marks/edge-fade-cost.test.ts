@@ -46,7 +46,7 @@ import type { LaidBox, WorldItem, WorldSink } from '../../../src/contracts/world
 import { cardOf, paintNumbers } from '../../../src/world/marks/index';
 import { ACCENT_TICKS, EDGE_FADE } from '../../../src/world/marks/numbers';
 import { edgesLess } from '../../../src/world/marks/paint';
-import { item, recorder, type Part } from './raster';
+import { item, kindOf, recorder, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
@@ -108,7 +108,7 @@ function ring(mark: WorldItem, n: number, r: number, halfWide: number, halfHigh:
 /** The radius of a mark's outline: its card grown by the outset. */
 const outline = (mark: WorldItem): number => cardOf(mark).r + N.outsetL;
 /** The parts of a fade: the scene's fading box, and every flat part under full strength. */
-const faint = (parts: readonly Part[]): number => parts.filter((p) => p.shape === 'fade' || p.alpha < 1).length;
+const faint = (parts: readonly Part[]): number => parts.filter((p) => kindOf(p.shape) === 'fading' || p.alpha < 1).length;
 
 describe('the cost of the fade at a cut end, in parts (edgesLess; numbers.ts, EDGE_FADE)', () => {
   for (const [name, mark] of Object.entries(SHAPES)) {
@@ -143,7 +143,7 @@ describe('the cost of the fade at a cut end, in parts (edgesLess; numbers.ts, ED
         if (square.length === whole.length) continue;
         fadedSome++;
         expect(faint(faded), word).toBeGreaterThan(0);
-        expect(faded.some((p) => p.shape === 'fade'), word).toBe(true);
+        expect(faded.some((p) => kindOf(p.shape) === 'fading'), word).toBe(true);
         expect(faded.length, word).toBeLessThanOrEqual(MOST[word].faded);
         expect(faded.length, word).toBeLessThanOrEqual(square.length);
       }
@@ -163,7 +163,7 @@ describe('the cost of the fade at a cut end, in parts (edgesLess; numbers.ts, ED
         expect(square, word).toEqual(whole);
         const faded = lay(mark, boxes, EDGE_FADE.steps);
         expect(faint(faded), word).toBeGreaterThan(0);
-        expect(faded.some((p) => p.shape === 'fade'), word).toBe(true);
+        expect(faded.some((p) => kindOf(p.shape) === 'fading'), word).toBe(true);
         expect(faded.length, word).toBeLessThanOrEqual(MOST_BESIDE[word]);
       }
     });

@@ -77,9 +77,10 @@
 //     on the ring's own corners, a box a step on the ring's own side, drawn in by the lap as here).
 //     NOT ASKED, AND SAID: the shapes of a join (`tri`).
 //
-// (2) THE SLIVER WHERE TWO STRAIGHT RUNS OF A FADE MEET ON A BEND (edge-fade.ts, the file's head: "Two
-//     straight boxes that meet on a bend lie over one another ... by a sliver beside their ends and are
-//     nowhere apart (arcRun): KNOWN"). The report said "about 1 to 3 px" (STATED). COUNTED HERE: the device
+// (2) THE SLIVER WHERE TWO STRAIGHT RUNS OF A FADE MEET ON A BEND (edge-fade.ts, the file's head, as it said
+//     until Dec 13, 2026: "Two straight boxes that meet on a bend lie over one another ... by a sliver beside
+//     their ends and are nowhere apart (arcRun): KNOWN"; it says now that a run laid whole is cut along the
+//     way at such an end, row O1978 (c)). The report said "about 1 to 3 px" (STATED). COUNTED HERE: the device
 //     pixels whose middle two runs of one colour lie on, how many of them hang together at one meeting, how
 //     much stronger such a pixel stands than the stronger run alone, and that no pixel deep in the line is
 //     left bare between two runs (the quarter of a device pixel ACROSS the line between the dark fade and
@@ -95,6 +96,9 @@
 //     NO CURE HERE: a box cannot be cut askew; a mitre would be one part more a meeting and a line, laid
 //     over its neighbours by the lap, which is the sliver again. Named in the report as a fault of the kind
 //     "visible seam or edge", the lead's to rule.
+//     SINCE Dec 13, 2026 (row O1978 (c)): the scene has the box with its ends cut aslant, the runs of a fade
+//     are laid so, and NO SLIVER IS LEFT TO COUNT here: the greatest count is nothing. The ceilings above
+//     stand slack since (they hold at nothing) and are kept as they were.
 //
 // The sizes and places here are the test's own and reach no picture of the game.
 import { describe, expect, it, vi } from 'vitest';
@@ -102,7 +106,7 @@ import type { LaidBox, WorldItem, WorldSink } from '../../../src/contracts/world
 import { cardOf, paintNumbers } from '../../../src/world/marks/index';
 import { ACCENT_TICKS, STRIP } from '../../../src/world/marks/numbers';
 import { hazard } from '../../../src/world/marks/paint';
-import { inPart, item, recorder, strengthAt, type Part } from './raster';
+import { inPart, item, kindOf, recorder, strengthAt, type Part } from './raster';
 import { READ_LIMIT_MS } from './limits';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
@@ -136,7 +140,7 @@ function edges(mark: WorldItem, px: number, points: number, box: LaidBox | null)
 }
 const bodyAt = (x: number, y: number): LaidBox => ({ x0: x - BODY.halfWide, y0: y - BODY.halfHigh, x1: x + BODY.halfWide, y1: y + BODY.halfHigh });
 const same = (a: Part, b: Part): boolean => a.shape === b.shape && a.x === b.x && a.y === b.y && a.sx === b.sx && a.sy === b.sy && a.rot === b.rot && a.colour === b.colour && a.alpha === b.alpha && a.p0 === b.p0 && a.p1 === b.p1;
-const wholeBox = (p: Part): boolean => p.shape === 'box' && p.alpha === 1;
+const wholeBox = (p: Part): boolean => kindOf(p.shape) === 'flat' && p.alpha === 1;
 
 describe('a whole stretch of a cut straight piece is as broad as its piece came, and a fade of it lies inside the bare part of the line as it came, by the lap on either side (laws 1, 1b and 2)', () => {
   // Marks with straight sides longer than a body: a lane, a cone, a lane with round ends.
@@ -199,7 +203,7 @@ describe('a whole stretch of a cut straight piece is as broad as its piece came,
             let mine = 0;
             let fading = 0;
             for (const p of cut) {
-              if ((p.shape !== 'box' && p.shape !== 'fade') || p.colour !== colour || whole.some((w) => same(w, p))) continue;
+              if (kindOf(p.shape) === null || p.colour !== colour || whole.some((w) => same(w, p))) continue;
               // A stretch of the side: turned as the side, its middle on the side (a ring's whole stretches
               // are straight boxes too, about other middles: not asked, the file's head).
               const at = against(side, p.x, p.y);
@@ -310,7 +314,7 @@ describe('a whole stretch of a cut straight piece is as broad as its piece came,
   });
 });
 
-describe('the sliver where two straight runs of a fade meet on a bend: counted, pixel by pixel (KNOWN; the ceilings are the test\'s own)', () => {
+describe('the sliver where two straight runs of a fade meet on a bend: counted, pixel by pixel (none since row O1978 (c); the ceilings are the test\'s own)', () => {
   // Marks with a bend: a ring, a ring with its gap, a disk, a small disk.
   const MARKS: Record<string, WorldItem> = {
     'a ring': item('hazard', { look: 'ring.Heavy', ...AT, size: 1.5, size2: 0.6, ...LIVE }),
@@ -332,23 +336,41 @@ describe('the sliver where two straight runs of a fade meet on a bend: counted, 
   // Arithmetic's: 1 - (1 - a)(1 - b) stands over the greater of a and b by no more than a quarter.
   const QUARTER = 1 / 4;
 
-  const faded = (p: Part): boolean => p.shape !== 'tri' && (p.shape === 'fade' || p.alpha < 1);
+  const faded = (p: Part): boolean => p.shape !== 'tri' && (kindOf(p.shape) === 'fading' || p.alpha < 1);
   const strengthOf = (parts: readonly Part[], x: number, y: number): number => {
     let bare = 1;
     for (const p of parts) bare *= 1 - strengthAt(p, x, y);
     return 1 - bare;
   };
 
-  interface Count { lay: number; meeting: number; over: number; bare: number; fades: number }
+  interface Count { lay: number; meeting: number; over: number; bare: number; fades: number; twins: number; read: number }
+  /** Whether a part carries a cut name (`boxCut`, `fadeCut`). */
+  const cutName = (p: Part): boolean => p.shape === 'boxCut' || p.shape === 'fadeCut';
+  /** A part by its PLAIN name: a cut twin as its whole, uncut box (`boxCut` to `box`, `fadeCut` to `fade`); any other part as it is. */
+  const plainOf = (p: Part): Part => (p.shape === 'boxCut' ? { ...p, shape: 'box', p0: 0, p1: 0 } : p.shape === 'fadeCut' ? { ...p, shape: 'fade', p0: 0, p1: 0 } : p);
   /** One lay counted: the pixels two runs lie on, the greatest group of them, the greatest strength over the stronger run, the pixels left bare deep in the line. */
-  function count(mark: WorldItem, px: number, points: number, turn: number, off: number): Count {
+  function count(mark: WorldItem, px: number, points: number, turn: number, off: number, plain = false): Count {
     const card = cardOf(mark);
     const rim = card.r + N.outsetL + off;
     const box = bodyAt(card.x + rim * Math.cos(turn), card.y + rim * Math.sin(turn));
-    const cut = edges(mark, px, points, box);
+    const laid = edges(mark, px, points, box);
+    // The twins: the fades of the lay AS LAID that carry a cut name. Read: how many of them hold the middle of
+    // at least one device pixel by `inPart` (the reader finds the twin). Both are taken before any renaming.
+    const twins = laid.filter(faded).filter(cutName);
+    let read = 0;
+    for (const p of twins) {
+      const r = Math.hypot(p.sx, p.sy) / 2;
+      let held = false;
+      for (let i = Math.floor((p.x - r) * px); i <= Math.ceil((p.x + r) * px) && !held; i++) {
+        for (let j = Math.floor((p.y - r) * px); j <= Math.ceil((p.y + r) * px) && !held; j++) held = inPart(p, (i + 0.5) / px, (j + 0.5) / px);
+      }
+      if (held) read++;
+    }
+    // PLAIN: each part of the lay with a cut name is counted by its plain name, the uncut box.
+    const cut = plain ? laid.map(plainOf) : laid;
     const whole = edges(mark, px, points, null);
     const fades = cut.filter(faded);
-    const got: Count = { lay: 0, meeting: 0, over: 0, bare: 0, fades: fades.length };
+    const got: Count = { lay: 0, meeting: 0, over: 0, bare: 0, fades: fades.length, twins: twins.length, read };
     if (fades.length === 0) return got;
     let x0 = Infinity;
     let y0 = Infinity;
@@ -381,6 +403,9 @@ describe('the sliver where two straight runs of a fade meet on a bend: counted, 
           const each = [...mine.values()];
           got.over = Math.max(got.over, 1 - each.reduce((a, b) => a * (1 - b), 1) - Math.max(...each));
         }
+        // PICK: a lay counted PLAIN is asked for its pixels laid twice alone, so the bare pixels (the heaviest
+        // part of the count) are not counted for it and `bare` stays 0 there. To undo: drop the line below.
+        if (plain) continue;
         // Bare: nothing of the cut lay where the whole line lies, off the box, a line on either side along
         // the rim and the whole line on either side across it; and nothing of the cut lay twice the lap
         // nearer the mark's middle or farther from it either (the file's head: between the dark fade and the
@@ -432,9 +457,42 @@ describe('the sliver where two straight runs of a fade meet on a bend: counted, 
           }
         }
       }
-      // A guard: fades were laid on most of the lays, and the sliver is there to count.
+      // A guard: fades were laid on most of the lays. And no sliver is left to count:
       expect(lays).toBeGreaterThan((Object.keys(MARKS).length * TURNS.length * OFF.length) / 2);
+      // PICK: this line asked that the sliver is there to count (more than nothing); row O1978 (c) takes the
+      // sliver away (the lead's scene253 of Dec 13, 2026, 6:57 PM MT; read by floor reader 2, 10:03 PM MT, as
+      // a working pick), so it asks that none is left. To undo: `expect(most).toBeGreaterThan(0)`, the law's
+      // name and the words of law (2) in the head as they were.
+      // The made case below holds the guard: the same count, with PLAIN parts, does find pixels laid twice.
+      expect(most).toBe(0);
+    });
+  }
+
+  // THE MADE CASE (the lead's mp243, as floor reader 2's notes hold it). The last ask above was turned from
+  // over nought to nought, since the cure leaves no sliver; by itself it would pass as well if the count saw
+  // nothing at all. Three asks a window, over the same marks, turns and offs, show that the count does see:
+  //  - the greatest lay counted PLAIN is over nought: with the uncut boxes pixels ARE laid twice, and the
+  //    count finds them;
+  //  - the twins in sum are over nought: the lays do carry cut names, so the plain count renamed something;
+  //  - the read in sum is over nought: the reader (`inPart`) finds twins on the middles of device pixels.
+  for (const [window, px, points] of WINDOWS) {
+    it(`on ${window}, a made case: the same lays counted with PLAIN parts are laid twice somewhere; the lays carry cut twins, and the reader finds them`, () => {
+      let most = 0;
+      let twins = 0;
+      let read = 0;
+      for (const mark of Object.values(MARKS)) {
+        for (const turn of TURNS) {
+          for (const off of OFF) {
+            const got = count(mark, px, points, turn, off, true);
+            most = Math.max(most, got.lay);
+            twins += got.twins;
+            read += got.read;
+          }
+        }
+      }
       expect(most).toBeGreaterThan(0);
+      expect(twins).toBeGreaterThan(0);
+      expect(read).toBeGreaterThan(0);
     });
   }
 });
