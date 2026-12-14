@@ -1,0 +1,207 @@
+{
+ "madeBy": "assets-src/fx-knife/line_end_sheet.py; never typed by hand",
+ "row": "O2569",
+ "seed": 20261202,
+ "window": [
+  1179,
+  2556
+ ],
+ "the tree, STATED by the one who ran it": "4b5975a6d4b96bac83df104f33f31551546a7115",
+ "theKnifeFollowed": 218,
+ "theShareOfTheTickTheStillsAreDrawnAt": 1,
+ "theWindowsWord": "phoneUpright",
+ "atTheShare0": "NO SETS OF THE SHARE 0 WERE MADE ON THIS WINDOW: that proof is the sheet of the computer's window alone",
+ "everyRecordSaysTheCapRowIsTheComputers": true,
+ "how": {
+  "seen": 9,
+  "roomPx": 3,
+  "cutL": 1.3,
+  "headL": 0.75,
+  "times": 4
+ },
+ "byName": {
+  "shot_flight_height_L": 0.38,
+  "shot_settle_L": 0.5,
+  "shot_rim_dark_L": 0.031,
+  "shot_rim_bright_L": 0.021,
+  "shot_shadow_w_share": 1,
+  "shot_shadow_h_share": 0.5,
+  "shot_shadow_feather_L": 0.02,
+  "theFrame": {
+   "w": 49,
+   "h": 10,
+   "wL": 0.500266,
+   "hL": 0.097977
+  },
+  "theLaidLengthL": 0.5,
+  "theLeadL": 0.250133
+ },
+ "sets": {
+  "before": {
+   "14538": "b43cae2bd760c4c907b3ba3872638746",
+   "14539": "69c62955b6fb7df46b2cc9f4bf5ed24c"
+  },
+  "after": {
+   "14538": "07a692122cf8d9dd151e00abfad98843",
+   "14539": "69c62955b6fb7df46b2cc9f4bf5ed24c"
+  },
+  "none": {
+   "14538": "ab356b49df423932a370d9b75b17a3ec",
+   "14539": "69c62955b6fb7df46b2cc9f4bf5ed24c"
+  }
+ },
+ "ticks": [
+  {
+   "tick": 14538,
+   "missilesListed": 3,
+   "before against after, px that differ": 1260,
+   "before against none, px that differ": 1549,
+   "after against none, px that differ": 1555,
+   "pxPerL": 96.44169222903548,
+   "theTwoLinesPx": 6,
+   "knives": [
+    {
+     "id": 216,
+     "wayDeg": 6.95,
+     "flownL": 16.00939783712265,
+     "groundPx": [
+      1378.73,
+      1636.06
+     ],
+     "wasPx": [
+      1287.72,
+      1624.97
+     ],
+     "stepPx": 91.68,
+     "reckoned, STATED": {
+      "leftPx": 12.06,
+      "leadPx": 24.12,
+      "holdDuePx": 12.07,
+      "theHoldIsSeenOverThisShareOfTheTick": 0.1316
+     },
+     "lineEndPx": [
+      1390.69,
+      1637.52
+     ],
+     "notMeasured": "its band runs past the window"
+    },
+    {
+     "id": 217,
+     "wayDeg": 21.95,
+     "flownL": 16.47490658019003,
+     "groundPx": [
+      1319.8,
+      2043.15
+     ],
+     "wasPx": [
+      1231.99,
+      2007.76
+     ],
+     "stepPx": 94.67,
+     "reckoned, STATED": {
+      "leftPx": 12.06,
+      "leadPx": 24.12,
+      "holdDuePx": 12.07,
+      "theHoldIsSeenOverThisShareOfTheTick": 0.1275
+     },
+     "lineEndPx": [
+      1330.98,
+      2047.65
+     ],
+     "notMeasured": "its band runs past the window"
+    },
+    {
+     "id": 218,
+     "wayDeg": 36.95,
+     "flownL": 15.987329368698514,
+     "groundPx": [
+      1078.3,
+      2376.07
+     ],
+     "wasPx": [
+      1005.14,
+      2321.05
+     ],
+     "stepPx": 91.54,
+     "reckoned, STATED": {
+      "leftPx": 12.06,
+      "leadPx": 24.12,
+      "holdDuePx": 12.07,
+      "theHoldIsSeenOverThisShareOfTheTick": 0.1318
+     },
+     "lineEndPx": [
+      1087.93,
+      2383.32
+     ],
+     "before": {
+      "pxOfPaintInTheBand": 1072,
+      "farthestPaintBeyondTheLinesEndPx": 17.05,
+      "farthestPaintAheadOfTheGroundPlacePx": 29.11
+     },
+     "after": {
+      "pxOfPaintInTheBand": 882,
+      "farthestPaintBeyondTheLinesEndPx": 5.65,
+      "farthestPaintAheadOfTheGroundPlacePx": 17.71
+     },
+     "movedBackPx": 11.4
+    }
+   ],
+   "knivesReckoned": 3,
+   "holdsDue": 3
+  },
+  {
+   "tick": 14539,
+   "missilesListed": 0,
+   "before against after, px that differ": 0,
+   "before against none, px that differ": 0,
+   "after against none, px that differ": 0,
+   "pxPerL": 96.44169222903548,
+   "theTwoLinesPx": 6,
+   "knives": [],
+   "knivesReckoned": 0,
+   "holdsDue": 0
+  }
+ ],
+ "theCut": {
+  "file": "Dusk Knight - The Runners knife held at its lines end before and after at the end of each tick the upright phone a working look a cut of page 2 the band of tick 14538 - 2396x704.png",
+  "bytes": 110773,
+  "px": [
+   2396,
+   704
+  ],
+  "md5": "8d018ecde819b7ac630afa6820cfeefb",
+  "ofPage": 2,
+  "boxOfThePagePx": [
+   0,
+   880,
+   2396,
+   1584
+  ],
+  "tick": 14538
+ },
+ "sheet": [
+  {
+   "file": "Dusk Knight - The Runners knife held at its lines end before and after at the end of each tick the upright phone a working look page 1 of 2 - 1500x2088.jpg",
+   "bytes": 1051170,
+   "px": [
+    1500,
+    2088
+   ],
+   "md5": "32388723fc88d3d42f31e121467de5be"
+  },
+  {
+   "file": "Dusk Knight - The Runners knife held at its lines end before and after at the end of each tick the upright phone a working look page 2 of 2 - 2396x1594.jpg",
+   "bytes": 1216625,
+   "px": [
+    2396,
+    1594
+   ],
+   "md5": "ff71bd9c4f3f50f3535236b91cd7f689"
+  }
+ ],
+ "theControlTicks": 1,
+ "ticksBeforeIsNotAfter": 1,
+ "theTickOfTheFarthestHold": 14538,
+ "theHoldIsSeenOverThisShareOfThatTick, STATED": 0.1318,
+ "faults": "LOOKED AT by the painter on the two pages of the first making (the same stills), after floor reader 2 had opened them. One thing reads as another: at the window's own size the knife is a small pale sliver in a heavy pink and dark outline, lying on a red lane close to its outline's colour, and the hold is not told from BEFORE without the enlarged page; the shadow is a dark blot on the lane well off the knife and reads as a stain on the ground, not as the knife's. Parts pass through each other: BEFORE, enlarged, the knife's point and the lines about it come to lie against the dark edge line at the lane's round end; AFTER I find none at this place on the enlarged page. Visible seam or edge: enlarged, the outline and the lane's edge are stepped in hard pixels. Flat or plastic material: the lane is one flat red band laid over the grass; the shadow is a faint smudge. Motion that stutters or floats, flicker or pop: UNKNOWN, these are stills; on the next tick the knife and the lane are gone together, and a film alone can show how that reads. Does not match the approved picture: UNKNOWN, no look is approved yet. OF THE SHEET ITSELF, not of the game (named by floor reader 2, left as the computer's sheet is laid so that the two are read alike): on page 1 the cells fill about the left third of the row and the rest is bare; the text says tick(s) where one tick is meant."
+}

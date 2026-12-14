@@ -68,8 +68,21 @@ past the window.
 No number of the game is typed here: the height, the settle, the lines, the length's cap and the shadow's shares are the
 data's by name (src/data/settings.json), the frame the pack's (public/assets/common/pack.json).
 
+ANOTHER WINDOW (`--window <its word>`, Dec 14, 2026; left out, the computer's, and the sheet of that window is made as it was).
+The word is one of `windows` in config/showcase.json; the window's size and name are read there by that word. The three sets
+then lie under out/work/knife-o2569/<the word>/<set>/ with the record keys-<the word>-bare.json, and the sheet is written
+under out/work/knife-o2569/sheet-<the word>/ (a first making, run with no faults said, under sheet-<the word>-first/: the
+sheet that says a fresh eye's faults is written beside it, never over it). What turns on such a window, each said on the pages:
+  - NO SETS OF THE SHARE 0 were made there: that proof is the computer's sheet's alone and is not read again;
+  - a cell about the line's end that would run past the window is MOVED whole to stand inside it, by as many px as the row
+    says (on the computer's window no cell ran past it; one that did was a stop);
+  - THE LIMIT OF THE RIDE: the stills tool rides every window on the computer's cap row (src/world/effects/dev/still.mjs:
+    the one word it hands the page's startRun; each set's record says it in `rideAs`). The pages say so where all three
+    records do: it is that window's VIEW of a ride held to the computer's cap row, and what the window's own cap row would
+    turn in the ride is UNKNOWN.
+
 Run from the repository's root:
-  python3 -B assets-src/fx-knife/line_end_sheet.py <the full sha of the tree> <the id of the knife the sheet follows> ["what a fresh eye would fault"]
+  python3 -B assets-src/fx-knife/line_end_sheet.py [--window <its word>] <the full sha of the tree> <the id of the knife the sheet follows> ["what a fresh eye would fault"]
 (the tree is STATED by the one who runs it: the script reads no git; the sha is written on the pages and in the measures.
 The knife's id is the search's, `--shotscan`: of the Fox's knives the one that stands whole in the window, the nearest to level.
 Whether a wall cuts any of their lines is UNKNOWN from the search.)
@@ -171,10 +184,24 @@ def png_bytes(im):
 
 
 def main():
+    global WORK, OUT, WINDOW, RECORD
     args = sys.argv[1:]
+    # the window: left out, the computer's, as the sheet was first made
+    word, where = 'wide', 'the computer'
+    if args[:1] == ['--window']:
+        assert len(args) >= 2, 'after --window its word is wanted, one of `windows` in config/showcase.json'
+        word, args = args[1], args[2:]
+    if word != 'wide':
+        wins = json.load(open(os.path.join(ROOT, 'config', 'showcase.json')))['windows']
+        assert word in wins, (word, sorted(wins), 'config/showcase.json names no such window: no sheet')
+        WINDOW = (wins[word]['width'], wins[word]['height'])
+        where = 'the ' + wins[word]['name']
+        WORK, OUT, RECORD = os.path.join(FIRST, word), os.path.join(FIRST, 'sheet-' + word), f'keys-{word}-bare.json'
     assert len(args) in (2, 3), 'wanted: the full sha of the tree, the id of the knife the sheet follows, and (if looked at) what a fresh eye would fault'
     tree, follow = args[0], int(args[1])
     faults = args[2] if len(args) == 3 else 'NOT YET LOOKED AT: a first making into the clone\'s ignored folder.'
+    if word != 'wide' and len(args) == 2:
+        OUT += '-first'   # a first making stands apart: the sheet that says the faults is written beside it, never over it
     assert len(tree) == 40 and all(c in '0123456789abcdef' for c in tree), 'a full sha is wanted'
     # the data's and the pack's, by name
     lift_l, settle_l = setting('shot_flight_height_L'), setting('shot_settle_L')
@@ -194,21 +221,28 @@ def main():
     assert len(shares) == 1 and None not in shares, (shares, 'the stills do not all say one share of their tick: no sheet')
     share = shares.pop()
     assert 0 < share <= 1, (share, 'the sets of this sheet are drawn after a tick\'s start: no sheet')
-    # THE PROOF OF THE SHARE 0, from the sums of the first three sets
-    first_sums = {name: sums_of(name) for name in SETS}
-    assert first_sums['after'] == first_sums['before'], 'at the share 0 `after` and `before` are not one list of sums: the head says they are: no sheet'
-    assert set(first_sums['none']) == set(first_sums['after']), 'the first sets do not hold the same names: no sheet'
-    first_stills = sorted(f for f in first_sums['after'] if f.endswith('.png'))
-    first_same = [f for f in first_stills if first_sums['none'][f] == first_sums['after'][f]]
-    assert len(first_stills) == len(ticks) and len(first_same) == 1, (first_stills, first_same, 'at the share 0 `none` is not another picture on every tick but the one control: no sheet')
+    assert all(s.get('window') == word for name in SETS for s in recs[name][1]), (word, 'a still\'s record names another window: no sheet')
+    # the limit of the ride on another window: said on the pages where every record says the cap row is the computer's
+    limit = word != 'wide' and all('cap row computer' in (recs[name][0].get('rideAs') or '') for name in SETS)
+    # THE PROOF OF THE SHARE 0, from the sums of the first three sets: the computer's window alone has them
+    if word == 'wide':
+        first_sums = {name: sums_of(name) for name in SETS}
+        assert first_sums['after'] == first_sums['before'], 'at the share 0 `after` and `before` are not one list of sums: the head says they are: no sheet'
+        assert set(first_sums['none']) == set(first_sums['after']), 'the first sets do not hold the same names: no sheet'
+        first_stills = sorted(f for f in first_sums['after'] if f.endswith('.png'))
+        first_same = [f for f in first_stills if first_sums['none'][f] == first_sums['after'][f]]
+        assert len(first_stills) == len(ticks) and len(first_same) == 1, (first_stills, first_same, 'at the share 0 `none` is not another picture on every tick but the one control: no sheet')
     w, h = WINDOW
     ys, xs = np.mgrid[0:h, 0:w]
     measures = {'madeBy': 'assets-src/fx-knife/line_end_sheet.py; never typed by hand', 'row': 'O2569', 'seed': seed, 'window': list(WINDOW),
                 'the tree, STATED by the one who ran it': tree, 'theKnifeFollowed': follow, 'theShareOfTheTickTheStillsAreDrawnAt': share,
-                'atTheShare0, the first three sets by their sums': {'afterAndBeforeOneListOfSums': True, 'stills': len(first_stills), 'noneTheSameAsAfterOn': first_same,
+                **({'atTheShare0, the first three sets by their sums': {'afterAndBeforeOneListOfSums': True, 'stills': len(first_stills), 'noneTheSameAsAfterOn': first_same,
                                                                      'md5OfAfterMd5': hashlib.md5(open(os.path.join(FIRST, 'after.md5'), 'rb').read()).hexdigest(),
                                                                      'md5OfBeforeMd5': hashlib.md5(open(os.path.join(FIRST, 'before.md5'), 'rb').read()).hexdigest(),
-                                                                     'md5OfNoneMd5': hashlib.md5(open(os.path.join(FIRST, 'none.md5'), 'rb').read()).hexdigest()},
+                                                                     'md5OfNoneMd5': hashlib.md5(open(os.path.join(FIRST, 'none.md5'), 'rb').read()).hexdigest()}}
+                   if word == 'wide' else
+                   {'theWindowsWord': word, 'atTheShare0': 'NO SETS OF THE SHARE 0 WERE MADE ON THIS WINDOW: that proof is the sheet of the computer\'s window alone',
+                    'everyRecordSaysTheCapRowIsTheComputers': limit}),
                 'how': {'seen': SEEN, 'roomPx': ROOM, 'cutL': CUT_L, 'headL': HEAD_L, 'times': TIMES},
                 'byName': {'shot_flight_height_L': lift_l, 'shot_settle_L': settle_l, 'shot_rim_dark_L': dark_l, 'shot_rim_bright_L': bright_l, 'shot_shadow_w_share': shadow_w,
                            'shot_shadow_h_share': shadow_h, 'shot_shadow_feather_L': feather_l, 'theFrame': {k: fr[k] for k in ('w', 'h', 'wL', 'hL')}, 'theLaidLengthL': len_l, 'theLeadL': lead_l},
@@ -319,12 +353,24 @@ def main():
     ground_end = {t: tuple(mine[t]['lineEndPx']) for t in listed}
     nearest = lambda t: min(listed, key=lambda q: abs(q - t))   # noqa: E731
 
+    moved_by = {}   # a cell's tick and half breadth in L to the px it was moved by, across and down
+
     def box(t, half_l):
         ex, ey = end_at[nearest(t)]
         half = half_l * per
         b = (math.floor(ex - half), math.floor(ey - half), math.ceil(ex + half), math.ceil(ey + half))
+        # a cell that would run past the window is moved whole to stand inside it, and its row says by how much; on the computer's
+        # window, the sheet first made, one that ran past was a stop and none did: there it stays a stop
+        sx, sy = min(0, w - b[2]) - min(0, b[0]), min(0, h - b[3]) - min(0, b[1])
+        assert word != 'wide' or (sx, sy) == (0, 0), (t, b, 'a cell about the line\'s end runs past the window: no sheet')
+        b = (b[0] + sx, b[1] + sy, b[2] + sx, b[3] + sy)
+        moved_by[(t, half_l)] = (sx, sy)
         assert b[0] >= 0 and b[1] >= 0 and b[2] <= w and b[3] <= h, (t, b, 'a cell about the line\'s end runs past the window: no sheet')
         return b
+
+    def moved_words(t, half_l):
+        sx, sy = moved_by[(t, half_l)]
+        return '' if (sx, sy) == (0, 0) else f'; THE CELL IS MOVED {sx:+d} px across and {sy:+d} px down the window to stand inside it: the end of the line is not at its middle'
 
     f_small, f_text, f_head = font(15), font(20), font(30)
 
@@ -359,7 +405,7 @@ def main():
     for t in ticks:
         b = box(t, CUT_L)
         cells = [(f'{name.upper()}, {said(t, name)}', pics[t][name].crop(b)) for name in SETS]
-        rows1.append((f'TICK {t}: BEFORE, AFTER and NONE at the window\'s own size, nothing smoothed; a cut of {b[2] - b[0]}x{b[3] - b[1]} px about the lifted end of the line', band_of(cells, b[2] - b[0], b[3] - b[1])))
+        rows1.append((f'TICK {t}: BEFORE, AFTER and NONE at the window\'s own size, nothing smoothed; a cut of {b[2] - b[0]}x{b[3] - b[1]} px about the lifted end of the line{moved_words(t, CUT_L)}', band_of(cells, b[2] - b[0], b[3] - b[1])))
     # PAGE 2: enlarged, the listed ticks of the followed knife
     rows2, cut_row = [], None
     for t in listed:
@@ -380,7 +426,7 @@ def main():
         cells = [(f'BEFORE, {said(t, "before")}' + (' (0 px differ): not drawn beside it' if one else ''), None if one else large('before')),
                  (f'AFTER, {said(t, "after")}', large('after')), (words, marked), (f'NONE, {said(t, "none")}', large('none'))]
         band_im = band_of(cells, gw, gh)
-        rows2.append((f'TICK {t}, the end of the line, {TIMES} times the window\'s size, not smoothed: BEFORE, AFTER, AFTER with the sheet\'s marks, NONE ({rows_of[t]["before against after, px that differ"]} px of the window differ between the first two)', band_im))
+        rows2.append((f'TICK {t}, the end of the line, {TIMES} times the window\'s size, not smoothed: BEFORE, AFTER, AFTER with the sheet\'s marks, NONE ({rows_of[t]["before against after, px that differ"]} px of the window differ between the first two){moved_words(t, HEAD_L)}', band_im))
         if t == most:
             cut_row = len(rows2) - 1
     assert cut_row is not None, 'the tick of the farthest hold has no band: no cut: no sheet'
@@ -394,11 +440,14 @@ def main():
         + (f"MEASURED, the farthest paint against the lifted end of the line: {mine[t]['before']['farthestPaintBeyondTheLinesEndPx']:+.2f} px BEFORE, {mine[t]['after']['farthestPaintBeyondTheLinesEndPx']:+.2f} px AFTER "
            f"(above 0 is beyond the end; the two lines about the figure are {rows_of[t]['theTwoLinesPx']} px)." if 'after' in mine[t] else f"not measured ({mine[t].get('notMeasured')}).")
         for t in listed)
-    body = [f'Stills of the game\'s own page on one ride of the page\'s own rider (not a stored one, not the build), level 6 of Land 1 (the Plunder Fox), the computer\'s window ({WINDOW[0]}x{WINDOW[1]}), seed {seed}. '
+    body = [f'Stills of the game\'s own page on one ride of the page\'s own rider (not a stored one, not the build), level 6 of Land 1 (the Plunder Fox), {where}\'s window ({WINDOW[0]}x{WINDOW[1]}), seed {seed}. '
             f'No take: the kept piece {FRAME}. Nothing is laid by the page. The tree: {tree} (STATED by the one who ran the script).',
+            *([f'THE LIMIT OF THE RIDE ON THIS WINDOW: the stills tool rides every window on the computer\'s cap row (src/world/effects/dev/still.mjs; the record of each of the three sets says it in its rideAs). '
+               f'So this is {where}\'s VIEW of a ride held to the computer\'s cap row. What this window\'s own cap row would turn in the ride is UNKNOWN.'] if limit else []),
             f'EVERY STILL HERE IS DRAWN AT THE SHARE {share:g} OF ITS TICK' + (' (the END of the tick)' if share == 1 else '') + ': the scene lays a missile between the place it was and the place it is by the share of the tick a picture is drawn at. '
-            f'AT THE SHARE 0, a tick\'s START, BEFORE and AFTER are ONE PICTURE on all {len(first_stills)} ticks: PROVED by the sums of the three sets made first (Dec 14, 2026: the lists of AFTER and BEFORE equal, sum for sum; NONE another picture on the '
-            f'{len(first_stills) - len(first_same)} knife ticks and the same on the control). There the knife lies a whole step short of its line\'s end. '
+            + (f'AT THE SHARE 0, a tick\'s START, BEFORE and AFTER are ONE PICTURE on all {len(first_stills)} ticks: PROVED by the sums of the three sets made first (Dec 14, 2026: the lists of AFTER and BEFORE equal, sum for sum; NONE another picture on the '
+            f'{len(first_stills) - len(first_same)} knife ticks and the same on the control). There the knife lies a whole step short of its line\'s end. ' if word == 'wide' else
+               'AT THE SHARE 0, a tick\'s START, NO SETS WERE MADE ON THIS WINDOW: that BEFORE and AFTER are ONE PICTURE there is PROVED on the computer\'s window alone (the sheet of that window) and is not proved here. ')
             + (f'SO THE HOLD IS SEEN ONLY LATE IN THE KNIFE\'S LAST TICK: reckoned (STATED, not measured on a still) over {100 * hold_share:.1f} percent of tick {most}, its end: a player meets it only in a picture the game draws in that part of that one tick. How many pictures the game draws a tick is not read here.'
                if hold_share is not None else 'For how much of the tick the hold is seen is not reckoned for the followed knife.'),
             'WHAT IT IS: the Fox flicks its knives down their printed lines. Near the end of its line the knife\'s point was drawn past the line\'s end. AFTER, the piece is drawn back along its way, whole, '
@@ -420,7 +469,7 @@ def main():
     made, cut = [], None
     for i, (what, rows) in enumerate((('WHAT A PLAYER SEES: the window\'s own size', rows1), (f'THE END OF THE LINE, {TIMES} times the window\'s size', rows2))):
         width = max(max(band_im.width for _, band_im in rows) + GAP, 1500)
-        first = f'Dusk Knight: the Runner\'s knife held at its line\'s end, before and after (row O2569). Page {i + 1} of 2: {what}. A WORKING LOOK; nothing is called finished.'
+        first = f'Dusk Knight: the Runner\'s knife held at its line\'s end, before and after (row O2569){"" if word == "wide" else ", " + where}. Page {i + 1} of 2: {what}. A WORKING LOOK; nothing is called finished.'
         head_lines = wrapped(first, f_head, width - 2 * GAP)
         body_lines = [line for para in body for line in wrapped(para, f_text, width - 2 * GAP)]
         title_lines = [wrapped(title, f_text, width - 2 * GAP) for title, _ in rows]
@@ -454,7 +503,7 @@ def main():
     cut_data = png_bytes(cut_im)
     assert len(cut_data) <= MOST, (len(cut_data), 'the cut is over the line: no sheet')
     # ALL OR NOTHING: every name and every byte is made here; nothing is written before the last of them stands
-    stem = 'Dusk Knight - The Runners knife held at its lines end before and after at the end of each tick the computer a working look'
+    stem = f'Dusk Knight - The Runners knife held at its lines end before and after at the end of each tick {where} a working look'
     names, files = [], []
     for i, (data, pw, ph) in enumerate(made):
         name = f'{stem} page {i + 1} of {len(made)} - {pw}x{ph}.jpg'
