@@ -116,6 +116,7 @@ DEAD = 'Resume card, unreadable run'      # the name the module gives the dark c
 # `doors()` for the badge and at `badge_room` for the room over the doors' row). Handed to the module in build().
 NEW_VIEW = 'early_new'
 BADGE = 'NEW badge'           # the name the module gives the badge (screens/main_menu.py, docks())
+STORE_DOOR, STABLE_DOOR = 'store', 'stable'       # the doors' own names in the module (doors(); docks() returns their boxes by them)
 # (the banner's part of the id, the tip's, the entry, the state beside the view, the twin that lays it without NEW)
 NEW_ON = (
     ('early', '', 'The early menu', {}, 'early_locked'),
@@ -149,18 +150,27 @@ def build(mod, S, m):
     other side, else the notice of P2C-147 (g)."""
     if m['state']['view'] == NEW_VIEW and NEW_VIEW not in mod.VIEWS:      # the module's own `early`, told `new`, for this build alone
         mod.VIEWS[NEW_VIEW] = dict(mod.VIEWS['early'], new=True)
-        docks, lock_tip = mod.docks, mod.lock_tip; badge = []
+        docks, lock_tip = mod.docks, mod.lock_tip; badge = []; place = []
 
         def docks_(*a, **k):
             made, dc = docks(*a, **k); found = mod._find(made, BADGE)
             badge[:] = [found.b] if found is not None else []
+            # PICK O3742-1 (game-plan/SCREENS-menus.md l.576 speaks of a control under the tooltip, LEAD-RULINGS.md LR430
+            # (2) of where a badge stands; of a badge the binder lays under a tooltip laid here neither says a word):
+            # the tooltip is kept clear also of the place STABLE's badge takes when the Stable holds a new mount: the
+            # file's own badge carried from STORE's door to STABLE's, as far in from the door's right side and as high
+            # over it (src/ui/binders/main_menu.ts `layStableBadge`, its PICK O2722-1). Not for STABLE's own tooltip
+            # (a Stable that is locked holds no new mount: the place lies on that door). To undo: `place` stays empty.
+            here, there = dc.get(STORE_DOOR), dc.get(STABLE_DOOR)
+            place[:] = [mod.Box(found.b.x + there.x1 - here.x1, found.b.y + there.y - here.y, found.b.w, found.b.h)] if all(x is not None for x in (found, here, there)) else []
             return made, dc
 
         def lock_tip_(S_, door, words, lap=0, over=(), page=None):
-            pg = page or S_.box; kept = list(over) + badge
+            spots = badge + [p for p in place if not _laps(p, door)]
+            pg = page or S_.box; kept = list(over) + spots
             tip = lock_tip(S_, door, words, lap, over=over, page=page)       # the module's own, where it lies on no badge
-            if tip is None or not any(_laps(_plate(mod, tip), b) for b in badge): return tip
-            for b in badge:           # else beside the badge: the page's room from the badge's far side, S.gap clear of it
+            if tip is None or not any(_laps(_plate(mod, tip), b) for b in spots): return tip
+            for b in spots:           # else beside the badge: the page's room from the badge's far side, S.gap clear of it
                 side = mod.Box(b.x1 + S_.gap, pg.y, pg.x1 - b.x1 - S_.gap, pg.h) if b.cx < door.cx else mod.Box(pg.x, pg.y, b.x - S_.gap - pg.x, pg.h)
                 tip = lock_tip(S_, door, words, lap, over=kept, page=side)
                 if tip is not None: return tip

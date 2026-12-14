@@ -4,6 +4,86 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## ROW O3742, CODEX'S LOCK TIP KEPT CLEAR OF STABLE'S BADGE BY THE COMPOSER; ONE CLAUSE TURNED (pr238); PICK O3742-1 (5:51:14 PM Dec 13, 2026 MT, clock read)
+
+Over head 5f2641c97456d44e26ae09f50a582a1b93eda8d5. The stamp is the clock at the entry's writing; the work ran
+from 4:31 PM on (the lead's g2s247a (3), g2s249a: "NEXT: O3742"). TWO commits: the new test alone, red by
+intent; over it the cure, the six pages laid again and carried, the turned clause and this entry.
+
+- THE ROW (the keeper's, Dec 13): on the sideways phone, with CODEX locked and its lock tip open, the tip lay in
+  the room beside STORE's `NEW` badge, which is the place STABLE's badge takes when the Stable holds a new
+  mount. My binder (PICK O2722-2, src/ui/binders/main_menu.ts l.263) laid no badge on STABLE while that tip was
+  open. MEASURED before the cure (ride o3742-a3 of the new test): 18 pages wear none (the two moments of the
+  open tip over CODEX, three Text sizes, the Store's mark three ways); 1 failed, 2 passed.
+- THE CURE, in the composer, not the binder: pipeline/compose/moments/main_menu.py l.153-177. `docks_` tells
+  `place`, the file's own badge carried from STORE's door to STABLE's (l.164-165); `lock_tip_` keeps the tip
+  clear of the badge AND of that place, but not for STABLE's own tip (l.169). PICK O3742-1 at l.158, with its
+  undo. The moment file is lent to me (the lead's fr5zp, 5:40 PM: "the files of pipeline/compose/moments are
+  his"). The binder's code is NOT touched: one comment says what is true now (l.269-272).
+- WHAT MOVED, MEASURED by the whole dry lay into scratch and its read (/tmp/g2bi, 216 files, lint PASS): 210
+  equal to the tree, SIX differ: {tooltip_codex, cannot_save_tooltip_codex}_new_not_approved_sideways_phone at
+  the three Text sizes. In each the tooltip alone moves (8 lines of a file: its box, its plate, its pointer).
+  The plate: [629,265,164,44] to [651,253,142,56]; t125 [594,265,199,44] to [651,245,142,64]; t150
+  [559,261.5,234,47.5] to [651,236.5,142,72.5]. It lay on STABLE's place and lies on nothing now (my read of
+  the dry lay, /tmp/g2bg/real-read.py). Then the real lay (the same six under
+  pipeline/compose/layouts/main_menu) and the carry by `node src/ui/carry-layouts.mjs` (1248 layouts; `--check`
+  exit 1 with the six names before, exit 0 after): the same six under src/ui/layouts/main_menu and
+  src/ui/layouts/MANIFEST.json (numstat 10 in, 10 out, all in the six rows), made by the script alone, no line
+  by hand, on the apps builder's YES BY PATH of 5:22:53 PM. CARRY.json not moved; src/data/MANIFEST.json not
+  moved. HOW THE PLATE LOOKS is a look and no test's: PICK O3742-1 stays a working pick until the look is seen.
+- ONE CLAUSE TURNED, tests/ui/binders/main-new-over-stable.test.ts clause (2), by the five letters of pr238:
+  (a) THE RULE: game-plan/LEAD-RULINGS.md l.553, LR430 (2): the badge "stands on the thing, on a tab that
+      holds one ..., and on Main's entry to that screen". The pages now do that: STABLE wears it on every page
+      with an earned Stable holding a new mount. The clause at the head (l.113-118, "no badge under the open
+      tip"; l.140-142, a yield must be found and be the lesser part) asked that some page wear NONE: that was
+      my PICK O2722-2, read from game-plan/SCREENS-menus.md l.576, which speaks of a control under the tooltip
+      and of no badge. No rule says a page must go without.
+  (b) THE STEPS LET THROUGH ARE ASKED ALL THEIR NEIGHBOURS ARE: the 18 pages no longer leave the loop early;
+      they fall through l.134-146, the same asks as every other page (one badge on STABLE, its place, its
+      size, over no other control, over no word).
+  (c) ITS TEETH, by made cases, a failing test first: clause (2) l.133 now asks that NO carried file lays an
+      open tip on STABLE's place; ride o3742-red3 before the lay (2 failed, 3 passed): red at l.133 on the
+      sideways phone, tip codex, and (2b) red at l.169 of that text on the same page ("as carried, STORE's
+      and STABLE's: expected 1 to be 2"). A new made case (2b), l.154-177, moves a carried tip onto the
+      place and asks that STABLE then wears none: the binder's guard, with no stored page on that path.
+      Its second made control (ctl2: the guard taken out of the binder in the tree, laid back after by its
+      sum): MEASURED, ride o3742-ctl2:
+      (2b) red at l.171 ("the tip on the place, STORE's alone: expected 2 to be 1"), 1 failed, 4 passed; the
+      binder back by its sum. The first red ride was shown on the text 94fd55de, before (2b) counted its
+      windows; that later turn (the holder asked on every page with an open tip, l.163; the count, l.175-176)
+      adds asks that do not hang on the cure.
+  (d) THE RIDE THAT TAKES THE NEW PATH, MEASURED GREEN after the carry: ride o3742-g3 of the test as
+      committed (f710e8f3, 187 lines): exit 0, 5 passed (5).
+  (e) A CLAUSE TURNED. BEFORE: "none where an open lock tip would lie on it", with a count that some page
+      yields. NOW: "and no open lock tip of a carried file lies on its place"; every page wears the badge; the
+      yield is held by the made case (2b) alone, which counts every window times every page with an open tip.
+- THE FAILING TEST FIRST, tests/ui/binders/main-tip-clear-of-stable.test.ts (new, 102 lines, 3 clauses): the
+  fixture; (1) STABLE wears its badge in every window at every Text size with a tip open (l.83-84); (2) no word
+  lies on a badge but one that stands whole in a door (l.99-100). A FIRST TRY of (2), "no word at all on a
+  badge", was red on 102 pages (a door's own label under its badge) and was dropped before any commit ask.
+  First made control (the binder's yield off): (1) green, (2) red on the 18: SHOWN TO BITE.
+- A STOP OF MINE, 5:29 PM: the first red-first ride (o3742-red2) was red in (2b) at another line than looked for,
+  on the iPad. CAUSE: my made case told the place from a composed page's rectangles (pixels) and moved a
+  file's boxes (pt). Told to floor reader 5 and K1, nothing mended before their word; mended by telling the
+  place from the file's boxes alone; red first again (o3742-red3) as looked for. LESSON: never mix the two
+  measures in one test.
+- MEASURED, each ride alone under K1's standing leave or line, the type check alone exit 0 before each:
+  main-tip-clear-of-stable 3 passed; main-new-over-stable 5 passed; main_menu 20; main-new-badge 6;
+  main-pack-notice 2; main-dark-card 5; main-receipt 7; g2-limits 2; g2-pointed-rule 3; g2-view 10; wallet-room
+  4 passed and 1 expected fail (its own `it.fails`, l.209, not of this row); tests/ui/carry.test.ts 9 passed
+  and 3 skipped (the three that ask research/ or a commit, by name); tests/ui/turned-pieces 53;
+  tests/ui/element-line-rules 6; tests/ui/carried-blanks 7. Each exit 0, ids 22514 lacking 0 before each.
+- NOT RIDDEN BY ME: the whole `npm test`, the build, the page check (K1's lists). NOT DONE: the look of the six
+  pages at the lead's eye (a sheet, on K1's line, if asked).
+- O2143, WHAT CAME AFTER ITS ENTRY (head 5f2641c9, nothing of it in this head): (d) MEASURED on that head: type
+  check exit 0; upgrades-one-laying 5 passed, upgrades 15, buy_confirm 15. THE SHEET, one run on K1's line
+  (4:50:50 to 4:51:39 PM): as looked for by its own clauses; before, one list laid two ways; after, one. Its
+  folder /tmp/g2bf ran OVER the bound of 5,000,000 B (5,856,940 B): told at once; six cut pictures, proven
+  equal to the sheet's own pixels, taken out by whole path on K1's YES (2,724,699 B). A SLIP OF WAY: the
+  build's scratch /tmp/g2bd went out by one removal of the folder, where K1's line asks each file by its one
+  whole path; told. The lead's g2s249b (4:57 PM): the sheet seen, the head listed for a round after the
+  tenth, the three picks working picks.
+
 ## ROW O2143, ONE LAYING IN ONE LIST OF UPGRADES; FOUR ASKS TURNED (pr238); PICKS O2143-1, -2, -3 (4:22:36 PM Dec 13, 2026 MT, clock read)
 
 Over head 53318720718bb241983cab24579cb69b937047c9. The stamp is the clock at the entry's writing; the work

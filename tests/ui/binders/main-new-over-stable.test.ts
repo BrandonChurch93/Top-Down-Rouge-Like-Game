@@ -10,8 +10,11 @@
 //   2. told so, with STABLE earned, every Main whose doors take a press shows the badge once across STABLE's top
 //      edge, inside its sides, over no other control and no other word: as large as the file's own badge over
 //      STORE, as far in from its door's right side and as high over its door's top; and STORE wears its own or
-//      none as the Store's mark says, as before. Where a lock tip open in the file would lie on that place (the
-//      binder's second PICK), STABLE wears none while the tip is open, and that only where a tip is open.
+//      none as the Store's mark says, as before. No lock tip open in a carried file lies on that place (row
+//      O3742: the composer keeps the tip clear of it, pipeline/compose/moments/main_menu.py, `place`), so STABLE
+//      wears its badge under every open tip.
+//   2b. a made case, the guard the binder keeps (its second PICK): a file whose open lock tip is moved onto that
+//      place, and STABLE wears none while that tip is open; the same file unmoved wears it.
 //   3. a STABLE that is not earned wears none, whatever the account's list holds.
 // NOT HELD HERE: the page as drawn; the Main under the other tab's banner (no file there wears a badge and no
 // door there takes a press: tests/ui/binders/main-new-badge.test.ts, clause 4). No word and no number of the game
@@ -23,7 +26,7 @@ import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { emptyKept, openLevel } from '../../../src/ui/binders/g2/account';
 import type { Kept } from '../../../src/ui/binders/g2/account';
-import { ABANDONED, EARNED, STORE, UNSAVED, bind, doorKey, momentOf, screens, viewOf } from '../../../src/ui/binders/main_menu';
+import { ABANDONED, EARNED, STORE, UNSAVED, bind, doorKey, lockKey, momentOf, screens, viewOf } from '../../../src/ui/binders/main_menu';
 import type { Door, MainView, Pending } from '../../../src/ui/binders/main_menu';
 import { MOUNTS, screens as stableScreens } from '../../../src/ui/binders/stable';
 import { ITEMS } from '../../../src/ui/binders/store';
@@ -77,6 +80,19 @@ function pageOf(win: (typeof WINDOWS)[number], view: MainView): { badges: Rect[]
   return { badges: said.map((item) => item.rect), store: door(STORE), stable: door(STABLE_KEY), controls: page.controls, words: page.items.filter((item) => item.kind === 'text' && !said.includes(item)).map((item) => item.rect), count: badgesOf(elements).length };
 }
 const right = (r: Rect): number => r.x + r.width;
+/** The holder of a lock tip's line: what the binder reads as the open tip (src/ui/binders/main_menu.ts, layStableBadge). */
+const holdsLine = (el: LayoutElement): boolean => (el.children ?? []).some((kid) => EARNED.some((door) => kid.text_key === lockKey(door)));
+/** An element with its corner on the page (a held element's box is told from its holder's corner); null where none is such. */
+function onPage(list: LayoutElement[], is: (el: LayoutElement) => boolean, left = NONE, top = NONE): { el: LayoutElement; x: number; y: number } | null {
+  for (const el of list) {
+    if (el.box === undefined) continue;
+    const [x, y] = [left + el.box[NONE]!, top + el.box[ONE]!];
+    if (is(el)) return { el, x, y };
+    const held = onPage(el.children ?? [], is, x, y);
+    if (held !== null) return held;
+  }
+  return null;
+}
 
 describe('the NEW badge over Main\'s STABLE (row O2722, piece C; LEAD-RULINGS.md LR430)', () => {
   it('the fixture: the Stable\'s door is one of Main\'s earned doors, there are mounts, and the Store has a thing of its own', () => {
@@ -96,8 +112,8 @@ describe('the NEW badge over Main\'s STABLE (row O2722, piece C; LEAD-RULINGS.md
     for (const kept of [emptyKept(), account({ fresh: [] }), account({ revealed: [FOUND.id], fresh: [FOUND.id] }), account({ fresh: [SCREEN] })]) expect('freshStable' in viewOf(kept)).toBe(false);
   });
 
-  it('(2) told so, with STABLE earned, every Main whose doors take a press shows the badge once across STABLE\'s top edge, as STORE wears its own; none where an open lock tip would lie on it', () => {
-    let [seen, yielded, tipped] = [NONE, NONE, NONE];
+  it('(2) told so, with STABLE earned, every Main whose doors take a press shows the badge once across STABLE\'s top edge, as STORE wears its own; and no open lock tip of a carried file lies on its place', () => {
+    let [seen, tipped] = [NONE, NONE];
     for (const win of WINDOWS) for (const show of SHOWS) for (const fresh of [true, false, undefined]) {
       const store = fresh === undefined ? {} : { fresh }, at = `${win.key}: ${told(show)} store ${String(fresh)}`;
       // The page as it is today with the Store's mark set: the measure of the file's own badge over STORE.
@@ -113,14 +129,8 @@ describe('the NEW badge over Main\'s STABLE (row O2722, piece C; LEAD-RULINGS.md
       const tip = show.tip !== null && own!.words.some((word) => !laps(word, own!.stable) && laps(place, word));
       if (show.tip !== null) tipped += ONE;
       expect(page!.badges.filter((badge) => laps(badge, page!.store)).length, `${at}: STORE's own`).toBe(fresh === false ? NONE : ONE);
-      if (tip) {
-        // The second PICK: the open tip keeps its ground and STABLE wears none.
-        expect(over.length, `${at}: no badge under the open tip`).toBe(NONE);
-        expect(page!.count, `${at}: badges in the file`).toBe(fresh === false ? NONE : ONE);
-        yielded += ONE;
-        seen += ONE;
-        continue;
-      }
+      // Row O3742: the composer keeps an open lock tip clear of this place, so no carried file makes the binder yield (2b holds the yield).
+      expect(tip, `${at}: an open tip on STABLE's place`).toBe(false);
       expect(over.length, `${at}: one badge on STABLE`).toBe(ONE);
       expect(page!.count, `${at}: badges in the file`).toBe(fresh === false ? ONE : ONE + ONE);
       const badge = over[NONE]!;
@@ -137,9 +147,33 @@ describe('the NEW badge over Main\'s STABLE (row O2722, piece C; LEAD-RULINGS.md
       seen += ONE;
     }
     expect(seen).toBe(WINDOWS.length * SHOWS.length * [true, false, undefined].length);
-    // The yield is the lesser part of the open tips, and there is one: neither half of the clause is idle.
-    expect(yielded).toBeGreaterThan(NONE);
-    expect(yielded).toBeLessThan(tipped - yielded);
+    // There are open tips among them: the clause is not idle.
+    expect(tipped).toBeGreaterThan(NONE);
+  }, G2_READS_FILES_MS);
+
+  it('(2b) a made case, the guard the binder keeps: a file whose open lock tip is moved onto STABLE\'s place, and STABLE wears none while that tip is open', () => {
+    let made = NONE;
+    const tipped = SHOWS.filter((s) => s.tip !== null);
+    for (const win of WINDOWS) for (const show of tipped) {
+      const view = { ...show, fresh: true, freshStable: true } as MainView, at = `${win.key}: ${told(show)}`;
+      const c = win.files.find((f) => f.moment === momentOf(view, win.moments));
+      expect(c, at).toBeDefined();
+      const moved = structuredClone(c!.file.elements);
+      const [tip, store, stable, badge] = [onPage(moved, holdsLine), onPage(moved, (el) => el.text_key === STORE), onPage(moved, (el) => el.text_key === STABLE_KEY), onPage(moved, isBadge)];
+      expect(tip !== null && store !== null && stable !== null && badge !== null, `${at}: the tip's holder, the two doors and STORE's badge in the file`).toBe(true);
+      if (tip === null) continue;
+      // The made file, in the file's own units (its boxes; the composed page is in pixels): the tip's holder moved so that its
+      // corner stands on the corner of STORE's badge carried from STORE's door to STABLE's, right side to right side, top to top.
+      const wide = (found: { el: LayoutElement }): number => { const [, , w] = found.el.box!; return w!; };
+      const [x, y, ...size] = tip.el.box!;
+      tip.el.box = [x! + badge!.x + (stable!.x + wide(stable!)) - (store!.x + wide(store!)) - tip.x, y! + badge!.y + stable!.y - store!.y - tip.y, ...size];
+      expect(badgesOf(shown(c!, view)).length, `${at}: as carried, STORE's and STABLE's`).toBe(ONE + ONE);
+      expect(badgesOf(shown({ ...c!, file: { ...c!.file, elements: moved } }, view)).length, `${at}: the tip on the place, STORE's alone`).toBe(ONE);
+      made += ONE;
+    }
+    // Every window, every page with an open lock tip: none is passed over.
+    expect(tipped.length).toBeGreaterThan(NONE);
+    expect(made).toBe(WINDOWS.length * tipped.length);
   }, G2_READS_FILES_MS);
 
   it('(3) a STABLE that is not earned wears none: the page is the page it is without the mark', () => {

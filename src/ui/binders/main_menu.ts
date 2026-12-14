@@ -266,8 +266,10 @@ function placeOf(list: LayoutElement[], is: (el: LayoutElement) => boolean): { l
  * badge (the sideways phone, the tip over CODEX), the badge is not laid while that tip is open; the next tap
  * puts the tip away (LR243) and the badge stands again. Why: the composer keeps a lock tip clear of a badge
  * by laying the tip in the room beside it (pipeline/compose/moments/main_menu.py, `lock_tip_`, the pick of row
- * O2418), and a binder lays no tip: its words are the library's to break. NOT DONE: the files composed with that
- * tip beside STABLE's badge. To undo: take the lines of `tip` out.
+ * O2418), and a binder lays no tip: its words are the library's to break. Since row O3742 the composer keeps the
+ * tip clear of STABLE's place too (the same file, `place`), so no carried file yields here; the line stays as the
+ * guard of a file that does not keep clear, held by a made case (tests/ui/binders/main-new-over-stable.test.ts,
+ * 2b). To undo: take the lines of `tip` out.
  */
 function layStableBadge(elements: LayoutElement[]): void {
   const pair = placeOf(elements, (el) => (el.children ?? []).some(isStore) && (el.children ?? []).some(isBadge));

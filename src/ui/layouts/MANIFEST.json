@@ -4757,18 +4757,18 @@
    "notApproved": true
   },
   "main_menu/tooltip_codex_new_not_approved_sideways_phone.json": {
-   "sha256": "1d92cd3affb47a3ef3874ac240c599b8314404b20c03289bb87d79fc238bc3a2",
+   "sha256": "eac7a6c086b1f41a684fd9376a15cc59d87eaab1dbc731ae2bd0d26d87c6eaa0",
    "bytes": 7224,
    "notApproved": true
   },
   "main_menu/tooltip_codex_new_not_approved_sideways_phone_t125.json": {
-   "sha256": "22074dab122217a1c28ef58ed17d9b845b639d3240b0dd41ab87e542881ad726",
-   "bytes": 7226,
+   "sha256": "6963780831f755b2c20a21e8d6556ccbd8ad7977cb1374fb5085dffa01a1a84b",
+   "bytes": 7225,
    "notApproved": true
   },
   "main_menu/tooltip_codex_new_not_approved_sideways_phone_t150.json": {
-   "sha256": "ce70ae59a3a8c481d156904d623fec7a8836bb047b411b4ba285edbd8398b8f8",
-   "bytes": 7225,
+   "sha256": "849f23f3ef1c0a7c32dfade57c1f8490707dad4c18d2a7a4ab1ae823a814e26b",
+   "bytes": 7224,
    "notApproved": true
   },
   "main_menu/cannot_save_new_not_approved_computer.json": {
@@ -4937,18 +4937,18 @@
    "notApproved": true
   },
   "main_menu/cannot_save_tooltip_codex_new_not_approved_sideways_phone.json": {
-   "sha256": "e2a2ecb1e8e29e4f5b42a0504c961277ebd811d3e6e249290f5e86886b8c0bc9",
+   "sha256": "30c72eb721940506fbe5322b5e8be4c1cc273d4a6db3bd42b7724db5707cecf1",
    "bytes": 8327,
    "notApproved": true
   },
   "main_menu/cannot_save_tooltip_codex_new_not_approved_sideways_phone_t125.json": {
-   "sha256": "e12ac8cc5dc9f5200adf23f944a4015a665ac914902ed4e9f80d5a39ae4d6f7b",
-   "bytes": 8329,
+   "sha256": "26a5cac0da6908cfdefc3deb2ae3368ea3ea8048d6982e6ed93c8c621961ab83",
+   "bytes": 8328,
    "notApproved": true
   },
   "main_menu/cannot_save_tooltip_codex_new_not_approved_sideways_phone_t150.json": {
-   "sha256": "48c9eba439c860069e284e595cb5656742ffcdcb5902fd152c6acf03c6ee517b",
-   "bytes": 8328,
+   "sha256": "158a0abab59a0ac5c2b94619871ae2f2f93376ffc95beac62eaf671470739f06",
+   "bytes": 8327,
    "notApproved": true
   },
   "main_menu/cannot_save_unreadable_not_approved_computer.json": {
