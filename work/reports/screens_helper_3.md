@@ -2,6 +2,79 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 14, 2026, 12:57 PM MT (clock read): ROW O3951, THE BINDERS' PART: BEHIND DELETE SAVE AND IMPORT SAVE THE SAVE STATUS SAYS WHERE THE PAGE KEEPS ITS SAVE, WHERE THE BINDER IS TOLD
+
+Row O3951 is the keeper's number. The mapper closes the row, not I. THE ROW IS NOT WHOLE BY THIS HEAD: this is
+the binders' part alone. The road's part is the apps builder's place (his line of 12:36:52 PM MT: the door by
+which the page takes the view, `view` of src/app/core.ts); until it is laid no page tells a prompt's binder the
+scope and a player sees what he saw. It is asked and in flight (below).
+
+### What a player sees
+In a browser the Settings' Save status says "Saved in this browser" (row O2811). He presses Delete Save or Import
+Save: the prompt opens over the Settings and behind its dim the same row says "Saved on this device". The word
+changes at the press. READ: all 96 carried files of the two prompts (delete_save 24, import_save 72) hold the
+Settings' status value with the key menu.settings.save_ok.
+
+### What is laid, two commits over 654d2cb9a71064fdc55339d8760fa9def7ecfb86
+- bcb329be7c3b76e0ebb9371f66279987a6959846, RED BY INTENT (2 failed of 5):
+  tests/ui/binders/save-scope-behind-prompts.test.ts, new, 135 lines, md5 4ab79f979d8f79a1cb99ea42d51682eb. PASSED
+  by floor reader 5 at 12:46:31 PM MT.
+- the cure, this commit: src/ui/save-scope-behind.ts (new, 41 lines, md5 cd494f2ae599b5198e76726c84371820);
+  src/ui/binders/delete_save.ts (7 in, 2 out; md5 472cec875fe37d70ec524d7db49c3fc0): one import, the binder calls
+  the new file before it lays the rule; src/ui/binders/import_save.ts (4 in; md5
+  6d0bb0823aa38b6bf7e2f92ee78c751e): one import, one call; and this record. The two binders are mine by path.
+
+### PICK J116 (game-plan/STORES.md l.932, the row of the Save status; game-plan/GAME-PLAN-settings.md l.67)
+Where the view given to a prompt's binder says the scope of the page (`scope`, as the Settings' view says it), the
+status value behind the prompt says that scope's word, in the same box. Told none (a page with no save; a still
+of the file), the file stands as carried. Under a trouble of the save (`save` told) the scope's word is not laid
+(game-plan/GAME-PLAN-exact-rules.md l.131, H7). The ground, held by case one: every file of a moment the road
+shows carries the value as the Settings' file composed with that word carries it, in every field but its key.
+To undo: the call in the two binders.
+The views' types and Delete Save's press are NOT turned (a first form of this cure did): by the apps builder's
+place the kept view is not touched, so no reducer and no trail carries the field.
+
+### MEASURED, each call alone, nothing beside (K1's steps; floor reader 5 read the prints)
+On 654d2cb9a71064fdc55339d8760fa9def7ecfb86 with the test alone laid:
+- the test 12:39:55 to 12:40:03 PM MT: vitest exit 1, 2 failed and 3 passed of 5, the second and the third red, at
+  l.94 and l.104; the type check 12:40:10 to 12:40:35 PM MT: exit 0, 0 lines.
+On bcb329be7c3b76e0ebb9371f66279987a6959846 with the cure laid (status three lines):
+- THE CONTROL FOR CASE FIVE (asked by floor reader 5, given by K1): with the two binders' cure and the FIRST form
+  of the new file (md5 138a24c56a8395f815dad376ac52591b: the new one less its leaving under a trouble) in the new
+  file's place, the test 12:52:34 to 12:52:41 PM MT: vitest exit 1, 1 failed and 4 passed of 5, THE FIFTH RED and
+  no other ("delete_save/step1 computer under storage: expected [ { ...(7) } ] to deeply equal []"). The new form
+  was laid back by one cp and proven by its sum (12:52:46 PM MT) before anything else rode. So case five IS SHOWN
+  ABLE TO FAIL. Cases one and four are green before the cure and after; NO RIDE SHOWS THEM ABLE TO FAIL.
+- fifteen files, each exit 0, 12:52:52 to 12:57:10 PM MT, 227 cases passed and none failed:
+  tests/ui/binders/save-scope-behind-prompts 5, delete_save 7, import_save 17, g3-pointed-rules 5;
+  tests/ui/delete-step2-danger-clear 25; tests/app/delete-back-step 12, import-through-save 25,
+  import-save-takes-a-code 5, import-paste-hand 12, unread-save-answer 22, settings-save-browser 21, keys-kept 14,
+  save-wiring 13, unread-save-road 33, unread-save-other-tab 11.
+- the type check 12:57:18 to 12:57:39 PM MT: exit 0, 0 lines.
+NOT RUN on this tree: any other test file, the whole list, the build, the page check, any stills run. No file of
+src/data moved; MANIFEST.json not moved; no stored ride moved.
+K1's reads before the rides, mine: my index marks 65,917 of 82,730 entries as left out of the work tree
+(research 34,733; references 19,382; assets-src 11,678; tests/world/light 116; prompts 8), none under src,
+config, tools, work, game-plan, pipeline or public; the two patterns of src that reach outside src
+(src/world/bodies/top.ts l.19, sight.ts l.23) find 14 and 3 files in git and on disk alike; the fifteen test
+files and the eleven helper files they import read by the file system no path that is left out.
+
+### NOT HELD, NOT DONE
+- THE ROAD'S PART (not in this head). Asked of the apps builder and answered YES BY PATH (12:49:08 PM MT): one
+  const and one branch at the door `view` of src/app/core.ts (the difference at md5
+  00e966624ae5bb0b10a9a3e9010c42d8), and a new test tests/app/save-scope-behind-prompts-road.test.ts, his by path,
+  written by me (md5 d5ceab6034be83f1d8de0b2ffff447dd, 148 lines). READ, NOT MEASURED: that door makes the view of
+  Import Save bear one field more on a page that saves, and seven whole-view expects of
+  tests/app/import-through-save.test.ts (the saves builder's) would go red. Settled by the two owners as way (a):
+  the saves builder turns his helper of l.84 by his own hand (the two fields taken out by name), no expect of his
+  moved, and my road test asks at the door the kept fields and the two told and nothing else. Its laying and its
+  rides are K1's lines.
+- A FIND OF ITS OWN, named to the keeper on Dec 14, 2026: under a trouble of the save the carried word of a kept
+  save stands behind the two prompts, where the Settings say the trouble's own word (H7). READ, NOT MEASURED; no
+  player meets it in his first ten minutes; neither this test nor this cure turns it; no test holds it.
+- A SLIP OF MINE, told to K1 at 12:49 PM MT: I wrote one read of the index (6,537,259 B) to my scratch without
+  weighing first; removed by its whole path on his line at 12:50:53 PM MT.
+
 ## Dec 14, 2026, 12:26 PM MT (clock read): ROW O3948, THE APP'S PART: UNDER ABANDON AND RIDE? THE ROAD HANDS THE LOADOUT'S OWN VIEW OF THE ACCOUNT
 
 Row O3948 is the keeper's number. The mapper closes the row, not I. With this head the row holds what the entry

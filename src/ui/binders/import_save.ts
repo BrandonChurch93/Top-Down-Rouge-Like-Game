@@ -11,6 +11,7 @@ import type { CodeFacts } from './fixtures/account';
 import { levels } from '../../data/index';
 import type { Step } from '../road';
 import { layPointedRules } from '../pointed-rule';
+import { laySaveScopeBehind } from '../save-scope-behind';
 
 export const screens = ['import_save'] as const;
 
@@ -140,6 +141,9 @@ export const bind: Binder = (elements, ctx) => {
   show(elements, given ?? viewOf(elements, saveBCode()));
   const words = named(elements, BOX_WORDS);
   if (given !== undefined && given.pasted !== '' && words !== null) setText(words, boxLines(words, ctx.file, given.pasted, sample).join(LINE_END));
+  // The Settings' Save status behind the prompt says where the page keeps its save, where the view given to the
+  // binder says so (the keeper's row O3951, PICK J116: src/ui/save-scope-behind.ts).
+  laySaveScopeBehind(elements, ctx);
   // Every stand-in of the pointed rule in the tree is laid from the kit (src/ui/pointed-rule.ts: arm, star, arm
   // mirrored in the rule's own box), after the view.
   layPointedRules(elements);
