@@ -85,7 +85,7 @@ Run from the repository's root:
   python3 -B assets-src/fx-knife/line_end_sheet.py [--window <its word>] <the full sha of the tree> <the id of the knife the sheet follows> ["what a fresh eye would fault"]
 (the tree is STATED by the one who runs it: the script reads no git; the sha is written on the pages and in the measures.
 The knife's id is the search's, `--shotscan`: of the Fox's knives the one that stands whole in the window, the nearest to level.
-Whether a wall cuts any of their lines is UNKNOWN from the search.)
+By the rules every knife's line ends at the first wall, the ring's or the map's (`toFirstWall`, src/sim/boss/role.ts); which wall, the script does not read.)
 """
 import hashlib, io, json, math, os, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -463,7 +463,7 @@ def main():
             + (f'On tick {most} the piece is MEASURED drawn {k_most["movedBackPx"]:+.2f} px back against BEFORE where the reckoning gives a hold of {reck(k_most)["holdDuePx"]} px: {short:+.2f} px between the two. '
                'WHY IS NOT PROVED (my reading: the measure counts only paint that stands SEEN off its twin, and the knife\'s dark line over a dark ground is not counted). ' if short is not None else '')
             + FINDER,
-            'NOT SHOWN: any window but this one; any other flick or knife; a line a wall cuts short (whether one of these is cut is UNKNOWN from the search); any share of the tick but the one named; a knife that flies steeply down the picture (its shadow lies in its way and it is not measured); how it reads at speed (this is no film).',
+            'NOT SHOWN: any window but this one; any other flick or knife; a line that ends at a wall other than the one that ends the followed knife\'s line (STATED by the rules, not read by this script: every knife\'s line ends at the first wall, the ring\'s or the map\'s, by toFirstWall of src/sim/boss/role.ts); any share of the tick but the one named; a knife that flies steeply down the picture (its shadow lies in its way and it is not measured); how it reads at speed (this is no film).',
             'WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md; no number): ' + faults] + list(STANDING)
     probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
     made, cut = [], None
