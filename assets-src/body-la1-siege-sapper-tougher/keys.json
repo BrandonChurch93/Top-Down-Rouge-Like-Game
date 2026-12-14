@@ -1,0 +1,99 @@
+{
+ "note": "Made by make.py from assets-src/body-la1-siege-sapper/keys.json and own.json, never typed: the regular's own keys.json with this form's sheets and its approved figure (EN7-5). Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of EN1-5; it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. reference.heightPx: the height of EN1-5's paint on the approved sheet by the cutter's own rule (passed-in/EN1-5-crop-alpha.png; rows that hold more than one pixel over the cutter's alpha), the fuse's spark with it, as the cutter measures the 'cal' figure of each sheet. THE STRIKE AND THE RECOVERY (the Lit Fuse's blast, game-plan/ENEMIES-behaviours.md l.284 to l.286) are not here: they are painted once the scene's item of the blast stands (the lead's word of Dec 5, 2026, 8:24 AM MT).",
+ "reference": {
+  "key": "EN7-5",
+  "heightPx": 417
+ },
+ "canvas": {
+  "width": 768,
+  "height": 640,
+  "footX": 384,
+  "footY": 600
+ },
+ "sheets": {
+  "t1_move.png": [
+   "cal",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4"
+  ],
+  "t1_idlehit.png": [
+   "cal",
+   "idle-1",
+   "idle-2",
+   "hit-1",
+   "hit-2"
+  ],
+  "t1_arrival.png": [
+   "cal",
+   "arrival-1",
+   "arrival-2",
+   "arrival-3"
+  ],
+  "t2_windup.png": [
+   "cal",
+   "windup-1",
+   "windup-2",
+   "windup-3"
+  ],
+  "t1_death.png": [
+   "cal",
+   "death-1",
+   "death-2",
+   "death-3"
+  ],
+  "t1_strike.png": [
+   "cal",
+   "strike-1",
+   "strike-2",
+   "strike-3"
+  ],
+  "t2_recovery.png": [
+   "cal",
+   "recovery-1",
+   "recovery-2",
+   "recovery-3"
+  ]
+ },
+ "size": {
+  "rule": "a sheet is cut by the regular's cut-keys.py with ONE factor: its first figure's (the regular's rule) divided by `fit`, the middle value, over the sheet's keys on which the body stands (over all its keys where none shows a body; which those are is the game's own word, read by make.py), of sqrt(painted pixels of this key / of the regular's key of the same name), both measured on the first cut (alpha over 24). Made by make.py, never typed.",
+  "sheets": {
+   "t1_move.png": {
+    "firstFigureFactor": 0.90652,
+    "fit": 0.98899,
+    "factor": 0.91661
+   },
+   "t1_idlehit.png": {
+    "firstFigureFactor": 0.86875,
+    "fit": 0.96437,
+    "factor": 0.90085
+   },
+   "t1_arrival.png": {
+    "firstFigureFactor": 0.89677,
+    "fit": 0.99882,
+    "factor": 0.89784
+   },
+   "t2_windup.png": {
+    "firstFigureFactor": 0.79885,
+    "fit": 1.02186,
+    "factor": 0.78176
+   },
+   "t1_death.png": {
+    "firstFigureFactor": 0.82411,
+    "fit": 0.98397,
+    "factor": 0.83753
+   },
+   "t1_strike.png": {
+    "firstFigureFactor": 0.98118,
+    "fit": 1.06797,
+    "factor": 0.91873
+   },
+   "t2_recovery.png": {
+    "firstFigureFactor": 0.7809,
+    "fit": 1.02174,
+    "factor": 0.76428
+   }
+  }
+ }
+}
