@@ -83,14 +83,20 @@ sheet that says a fresh eye's faults is written beside it, never over it). What 
   - THE WINDOW'S OWN ROW (Dec 14, 2026): where its word --caprow is `window` the stills tool starts its ride on the row the
     window rule gives that window and writes so into the record's `rideAs`. Where all three records say it, the pages say THE
     ROW OF THE RIDE ON THIS WINDOW in the place of the limit, with the words of AFTER's record, and the files' names say
-    `on its own cap row` (a sheet made is not written over, here or where its pages are copied to). NOT DONE (RECIPE.md):
-    such sets are read where this window's sets lie and their sheet is written where this window's sheet is, so the script
-    stops where that folder stands; the pages' first line and the sheet's own record do not say the own row. The two
-    functions that decide it, `rows_read` and `row_said`, open no still: `row_said_check.py` beside this file runs them on
-    stand-in records and stops where they answer otherwise.
+    `on its own cap row` (a sheet made is not written over, here or where its pages are copied to); the pages' first line
+    and the sheet's own record say it too. The two functions that decide it, `rows_read` and `row_said`, open no still:
+    `row_said_check.py` beside this file runs them on stand-in records and stops where they answer otherwise.
+  - OWN-ROW SETS HAVE A WORD AND FOLDERS OF THEIR OWN (`--caprow window` after the window's word, Dec 14, 2026; the lead's
+    fx209a (2)), so that an own-row sheet stands beside the other. The word is the stills tool's own and `window` its one
+    value here. With it the three sets are read under out/work/knife-o2569/<the word>-ownrow/<set>/ (the record's name as
+    before) and the sheet is written under out/work/knife-o2569/sheet-<the word>-ownrow/ (a first making under that and
+    -first). A FOLDER HOLDS ONE KIND OF SETS: the script stops where the three records and the word do not agree, so
+    own-row sets are read with the word alone and the others without it. The old folders and their sheets stay where they
+    stand. The two functions that decide it, `own_word` and `own_places`, open nothing: `own_sets_check.py` beside this
+    file runs them on stand-in words. NOT DONE (RECIPE.md): no three sets of a window's own row exist, and no such sheet.
 
 Run from the repository's root:
-  python3 -B assets-src/fx-knife/line_end_sheet.py [--window <its word>] <the full sha of the tree> <the id of the knife the sheet follows> ["what a fresh eye would fault"]
+  python3 -B assets-src/fx-knife/line_end_sheet.py [--window <its word> [--caprow window]] <the full sha of the tree> <the id of the knife the sheet follows> ["what a fresh eye would fault"]
 (the tree is STATED by the one who runs it: the script reads no git; the sha is written on the pages and in the measures.
 The knife's id is the search's, `--shotscan`: of the Fox's knives the one that stands whole in the window, the nearest to level.
 By the rules every knife's line ends at the first wall, the ring's or the map's (`toFirstWall`, src/sim/boss/role.ts); which wall, the script does not read.)
@@ -112,6 +118,8 @@ WINDOW = (1920, 1080)   # the computer's window, one of the four the brief names
 SETS = ('before', 'after', 'none')
 RECORD = 'keys-wide-bare.json'
 OWN_ROW = 'by the window rule (dev.ts, capRowOf)'   # what the stills tool writes into a record's rideAs where its word --caprow is `window` (src/world/effects/dev/still.mjs)
+# PICK (row O2569, Dec 14, 2026; the lead's fx209a (2) gives own-row sets a folder of their own and names none; the plan and the kit say nothing of a working sheet's folders): the tail `-ownrow` on the window's two folders, so that they stand beside the others under one name's opening. Undo: another tail here; nothing else names it. The tool that gathers the marks reads no python: this one is gathered from the head of tests/world/effects/line-end-sheet-own-sets.test.ts.
+OWN_SETS = '-ownrow'   # the tail of the two folders of sets ridden on a window's own cap row: the sets' and their sheet's
 FOX = 'enemy_la1_fox_plunder_rider'
 FRAME = 'fx-knife/knife'
 SEEN = 9         # of 255: a pixel is the missile's paint where a colour of it stands this far from its twin's (assets-src/fx-knife/lane_sheet.py)
@@ -213,6 +221,21 @@ def row_said(where, limit, own, ride_as):
     return []
 
 
+def own_word(word, args):
+    """Whether the words after the window's open with the word of own-row sets, `--caprow window`, and the words left after it: (yes or no, the rest). It opens nothing; it stops on the computer's window and on any other value."""
+    # PICK (row O2569, Dec 14, 2026; the lead's fx209a (2) gives own-row sets a word and names none): the word is the stills tool's own, --caprow, and its one value here `window` (src/world/effects/dev/still.mjs writes OWN_ROW into a record for that value alone), so that one word names the row from the ride to the sheet. Undo: another word here and in the head. The tool that gathers the marks reads no python: this one is gathered from the head of tests/world/effects/line-end-sheet-own-sets.test.ts.
+    if args[:1] != ['--caprow']:
+        return False, args
+    assert word != 'wide', ('the computer\'s window has one cap row, its own: --caprow wants --window <its word> before it: no sheet')
+    assert args[1:2] == ['window'], (args[1:2], 'after --caprow this script takes the one value `window`; sets of the computer\'s cap row are read with the word left out: no sheet')
+    return True, args[2:]
+
+
+def own_places(work, out):
+    """Where the sets ridden on a window's own cap row lie and where their sheet is written: the window's two folders, each with the tail OWN_SETS, beside the others. It opens nothing."""
+    return work + OWN_SETS, out + OWN_SETS
+
+
 def main():
     global WORK, OUT, WINDOW, RECORD
     args = sys.argv[1:]
@@ -227,6 +250,10 @@ def main():
         WINDOW = (wins[word]['width'], wins[word]['height'])
         where = 'the ' + wins[word]['name']
         WORK, OUT, RECORD = os.path.join(FIRST, word), os.path.join(FIRST, 'sheet-' + word), f'keys-{word}-bare.json'
+    # own-row sets: their word after the window's; with it the sets and their sheet lie in folders of their own
+    own_sets, args = own_word(word, args)
+    if own_sets:
+        WORK, OUT = own_places(WORK, OUT)
     assert len(args) in (2, 3), 'wanted: the full sha of the tree, the id of the knife the sheet follows, and (if looked at) what a fresh eye would fault'
     tree, follow = args[0], int(args[1])
     faults = args[2] if len(args) == 3 else 'NOT YET LOOKED AT: a first making into the clone\'s ignored folder.'
@@ -254,6 +281,8 @@ def main():
     assert all(s.get('window') == word for name in SETS for s in recs[name][1]), (word, 'a still\'s record names another window: no sheet')
     # the cap row of the ride, as every record says it: the limit on another window, or that window's own row
     limit, own = rows_read(word, recs)
+    # PICK (row O2569, Dec 14, 2026; the lead's fx209a (2): an own-row sheet stands beside the other; of a folder that holds both kinds it says nothing): A FOLDER HOLDS ONE KIND OF SETS. Sets whose every record says the window's own row are read with --caprow window alone, the others without it; so an own-row sheet is written under the own-row folder and nowhere else. Undo: this line out; own-row sets lying in the window's old folder are then sheeted there, as under e76c122e414424d82769f3aea08156a4cbc3015b. The tool that gathers the marks reads no python: this one is gathered from the head of tests/world/effects/line-end-sheet-own-sets.test.ts.
+    assert own == own_sets, (WORK, own, own_sets, 'the records of these three sets and the word --caprow do not agree: sets ridden on a window\'s own cap row lie under <its word>' + OWN_SETS + ' and are read with --caprow window, the others without it: no sheet')
     # PICK (row O2569, Dec 14, 2026; the plan and the kit say nothing of the names of a working sheet's files; it rests on this script's own line at its foot, that a sheet made is not written over): the files' names say the own row, since the pages are copied out by their names and an own-row sheet of the same window and page size would else bear the names of the other. Undo: own_tail out of here and out of the stem.
     own_tail = ' on its own cap row' if own else ''
     # THE PROOF OF THE SHARE 0, from the sums of the first three sets: the computer's window alone has them
@@ -274,7 +303,7 @@ def main():
                                                                      'md5OfNoneMd5': hashlib.md5(open(os.path.join(FIRST, 'none.md5'), 'rb').read()).hexdigest()}}
                    if word == 'wide' else
                    {'theWindowsWord': word, 'atTheShare0': 'NO SETS OF THE SHARE 0 WERE MADE ON THIS WINDOW: that proof is the sheet of the computer\'s window alone',
-                    'everyRecordSaysTheCapRowIsTheComputers': limit}),
+                    'everyRecordSaysTheCapRowIsTheComputers': limit, 'everyRecordSaysTheWindowsOwnCapRow': own}),
                 'how': {'seen': SEEN, 'roomPx': ROOM, 'cutL': CUT_L, 'headL': HEAD_L, 'times': TIMES},
                 'byName': {'shot_flight_height_L': lift_l, 'shot_settle_L': settle_l, 'shot_rim_dark_L': dark_l, 'shot_rim_bright_L': bright_l, 'shot_shadow_w_share': shadow_w,
                            'shot_shadow_h_share': shadow_h, 'shot_shadow_feather_L': feather_l, 'theFrame': {k: fr[k] for k in ('w', 'h', 'wL', 'hL')}, 'theLaidLengthL': len_l, 'theLeadL': lead_l},
@@ -500,7 +529,7 @@ def main():
     made, cut = [], None
     for i, (what, rows) in enumerate((('WHAT A PLAYER SEES: the window\'s own size', rows1), (f'THE END OF THE LINE, {TIMES} times the window\'s size', rows2))):
         width = max(max(band_im.width for _, band_im in rows) + GAP, 1500)
-        first = f'Dusk Knight: the Runner\'s knife held at its line\'s end, before and after (row O2569){"" if word == "wide" else ", " + where}. Page {i + 1} of 2: {what}. A WORKING LOOK; nothing is called finished.'
+        first = f'Dusk Knight: the Runner\'s knife held at its line\'s end, before and after (row O2569){"" if word == "wide" else ", " + where + own_tail}. Page {i + 1} of 2: {what}. A WORKING LOOK; nothing is called finished.'
         head_lines = wrapped(first, f_head, width - 2 * GAP)
         body_lines = [line for para in body for line in wrapped(para, f_text, width - 2 * GAP)]
         title_lines = [wrapped(title, f_text, width - 2 * GAP) for title, _ in rows]
