@@ -1,5 +1,31 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## LOTS 05 AND 06 OF ROW O3675, THE TEETH OF tests/sim/weapons: RIDDEN, NO HEAD, NOTHING IN THE TREE; TWO FINDS, BOTH THE KEEPER'S ROWS; O2076 DOUBT 3 DRAFTED IN SCRATCH
+
+Every hour read by `TZ=America/Boise date`, all of Dec 13. Every ride alone, niced, `--fsModuleCache=false`, nothing beside it on the seat, on my list of 26 lines (md5 f4229a06), on 9d3f9b3a753df76f2c27aca9c882dad74c3bbca3 (the eighteenth, handed in, not landed), by one script, /tmp/g/lot05/list.sh (md5 6b38ff9ecf2ea2d4d79b825476d7a167), on the prober's bound (not begun under 1,900 MB, 300 s a ride, one try, one ride alive, at most 50 rides a list, each turned file back bit for bit) and on floor reader 9's GO by sum for each list. A control is one line of a src file turned in the working tree for one ride and laid back; nothing was staged, nothing committed, nothing pushed.
+
+### 1. THE WAY (the lead's idle152, row O3675; floor reader 9 deals the lots)
+- A clause is a case; one control a clause; each control named to floor reader 9 before it rides, as files: the list, ctl.diff, looked.txt (what is looked for, said before any ride). Results to floor reader 3, who rebuilt every turned text from the diff and read every print. A find is a row through the keeper, its owner the weapons builder; no cure is built by the seat that finds it.
+- The premise classes are the lead's idle170: (1) the instrument's own check; (2) holds the data. Neither owes a ride.
+
+### 2. LOT 05 (nine test files)
+- MEASURED from the prints (/tmp/g/lot05/lot-table.txt): 24 lists, 132 rides, the first begun 1:50:31 PM, the last ended 3:15:40 PM. Taken by floor reader 9 at 3:18:22 PM (by my note: "taken as dry"); told to the lead in tb244.
+- Its largest file, longbow_clauses.test.ts: 7 lists, 42 rides, 35 of 35 controls as looked for, no find by a ride (by my note of 3:15:52 PM).
+
+### 3. LOT 06 (ten test files; the sheet /tmp/g/lot06/sheet.txt, md5 be3a13ddec905c01fc8a23714fc34507, 64 l.)
+- MEASURED from the prints (/tmp/g/lot06/lot-table.txt): 18 lists, 153 rides, 3:26:23 PM to 5:26:29 PM; none over 50 rides (the most 28); the longest ride 132 s; none ended by the 300 s; the 18 folders 11,935,593 B in all, the largest 2,375,484 B. After: status 0 lines, staged 0, HEAD the same, free 6,742 MB.
+- By the sum of the sheet's lines: 293 of 299 aims red at the line said: made_7a 3 of 3; made_7b 2 of 2; made_7d 2 of 2; made_7e 6 of 6; mutation 62 of 63; part_bar 15 of 15; part_smite 30 of 30; part_thing 73 of 73; plague_mire 90 of 91; plague_mire.real 10 of 14.
+- THE FINDS (floor reader 9's, through the keeper): mutation.test.ts case 13 (aim l.366), green under its control: ROW O3832. plague_mire.real.test.ts l.34 (the ceiling of the damage a second), green under a tick a million times the row's hit: his line under O3675. By reading (STATED; floor reader 3 read the same) the event tells the lesser of the hit and the health left (src/sim/enemies/index.ts l.2573, l.2578).
+- TEETH NOT SHOWN, NO FIND: mutation.test.ts case 3 (green with two guards out in one line; the third guard by floor reader 9's reading).
+- MY MISSES, each told at once and set right: a control's red said at l.195 that came at l.196 (plague_mire.test.ts; one control more, G29, on the prober's yes, showed l.195); a control too narrow (R5: the form boss alone where the ride counts by owner; R7 by owner showed l.29); a figure 14 for 12 in a mail (taken back in the next); l.269 for l.270 in a looked.txt.
+
+### 4. O2076 DOUBT 3 (the lead's kp144 (5)): DRAFT ONLY, /tmp/g/o2076/draft.md
+- STATED by reading: tools/gate.mjs l.119 rides tests/ui/programs-page-check.mjs with `--window=all` and without `--net=judged`; tests/tools/gate-record.test.ts l.259 holds the gate's word against itself and has no tooth for it. The failing test and the one-line cure are drafted; nothing is in the tree.
+- WAITS ON THE PROBER (5:28:29 PM): the one run of the page check with --net=judged on main is placed after the tenth and is his to give.
+
+### 5. NOT DONE
+- No head for O2076 doubt 3. tests/tools/skipped.kept.json by my one command after the last head. The row-by-row read of the kit builder's skips.list.ts against blobs my store does not hold.
+
 ## THE EIGHTEENTH, agent/tools-eighteenth-starter 9d3f9b3a753df76f2c27aca9c882dad74c3bbca3, PASSED AND PUSHED: ONE STARTER FOR THE PAGE CHECKS OF tests/app (THE LEAD'S kp139 (2), ROW O3724), A FAILING TEST FIRST; THE TWENTY-FOURTH RECORD PUSHED
 
 Every hour read by `TZ=America/Boise date`, all of Dec 13. Every ride alone, niced, `--fsModuleCache=false`, nothing beside it on the seat, on my list of 26 lines (md5 f4229a06), on the tree named with it. A turned file stood in the laid tree for its one ride, was laid back and proven by its sum in the same call, never staged, never committed.
