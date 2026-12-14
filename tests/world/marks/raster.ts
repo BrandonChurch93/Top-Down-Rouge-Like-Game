@@ -15,6 +15,15 @@ export function recorder(pointL = 0, now = 0): { sink: WorldSink; parts: Part[] 
   return { sink, parts };
 }
 
+/**
+ * How far an end of a `boxCut` or a `fadeCut` is drawn in at the height v, in shares of the length
+ * (src/contracts/world.ts, WorldShape): "A plus number draws in the corner at y = +1/2, a minus number the
+ * corner at y = -1/2"; the other corner of that end stays.
+ */
+function cutIn(p: number, v: number): number {
+  return p >= 0 ? p * (v + 0.5) : -p * (0.5 - v);
+}
+
 /** Whether a place lies in a part. */
 export function inPart(p: Part, x: number, y: number): boolean {
   const dx = x - p.x;
@@ -27,6 +36,12 @@ export function inPart(p: Part, x: number, y: number): boolean {
   switch (p.shape) {
     // The fading box lies as `box` does (src/contracts/world.ts, WorldShape).
     case 'box': case 'fade': return Math.abs(u) <= 0.5 && Math.abs(v) <= 0.5;
+    // The box with its ends cut aslant: `p0` the NEAR end (x = -1/2), `p1` the FAR one. A cut whose corner
+    // would pass an end, or two of one side that would cross, is not read here (no caller lays one).
+    case 'boxCut': case 'fadeCut': {
+      if (Math.abs(p.p0) > 1 || Math.abs(p.p1) > 1 || (p.p0 * p.p1 > 0 && Math.abs(p.p0 + p.p1) > 1)) throw new Error('the test reads no cut whose corners pass an end or cross');
+      return Math.abs(v) <= 0.5 && u >= cutIn(p.p0, v) - 0.5 && u <= 0.5 - cutIn(p.p1, v);
+    }
     case 'disc': case 'discBig': return d <= 1;
     case 'half': return u >= 0 && d <= 1;
     case 'tri': return u >= -0.5 && u <= 0.5 && Math.abs(v) <= 0.5 * (0.5 - u);
