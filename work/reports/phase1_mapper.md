@@ -1,5 +1,39 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 14, 10:49 AM MT: REV 355 IS PUSHED AND HANDED IN; it is fe287b33 on agent/phase2-map (10:41 AM); picks 2942 to 2948 dealt; rev 356 is being gathered
+
+Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in this stretch.
+
+- Free disk 1141 MB at the writing of this record (MEASURED).
+- The record before this one: 1011a9fcc92d11b54d1c7d63df89bee6df8c4dd8 on agent/parts.
+- REV 355, fe287b3393293e708cd2894295c62f8072ece842, ONE commit over rev 354 (f526bf9c6362dbd733e904aac42921b25e4c6049) on agent/phase2-map; pushed 10:41 AM MT, read back by `git ls-remote origin`; frozen 10:23 AM; main was 48c727d8190b75617725200e34f229c76987478a at 10:36 AM and at 10:41 AM (MEASURED by `git ls-remote origin`); the trailer check from that sha to HEAD, 64 commits, none without (MEASURED); no fetch, no merge of main under the list's head. Handed in by my letter m947 (written 10:43 AM, sent about 10:45 AM).
+- MEASURED by the script of the store: 3,930 rows, 1,652 open, 2,278 closed; new O3938 to O3941, each NOT BUILT, none marked; no close; the column of O3927 and O3928 turned from the lead to nothing; the owner field of O3914 set to the data builder; the cell anew on 13 rows. The page 28,678,191 B, OWED-LEFT.md 27,870,206 B, OWED-LEFT-2.md 4,813,168 B, OWED-LEFT-3.md 28,721,585 B (MEASURED against the blobs of the commit).
+- The mark of the first ten minutes stands on 71 open rows, none gained and none ended (MEASURED by the script of the store).
+- MEASURED BY ME by the answer of each send: picks 2942 to 2945 to floor readers 5, 8, 3 and 7 (10:19 AM and 10:21 AM); pick 2946 to floor reader 10 (10:39 AM, two minutes after his WHOLE); picks 2947 and 2948 to floor readers 8 and 7 (10:48 AM, three and two minutes after each WHOLE); the row's number to the weapons helper (m945, 10:35 AM, four minutes after his ask).
+- THE LEDGER: batch 1879 (10 mails of 10:14 AM to 10:22 AM, of rev 355) and batch 1880 (38 mails of 10:23 AM to 10:43 AM, of rev 356; MEASURED: 39 lines written by the script).
+
+### MY PICKS of this stretch
+
+- FOUR NEW ROWS at rev 355, each numbered after the ledger, the rows set aside and the store were read: O3938 (the red of tests/sim/rider/rise-pool-ride.test.ts, the lead's kp182 (2)), O3939 (the second screens helper's two test files), O3940 (the core math builder's word for the owner of src/sim/boss, the owner by my map of the file), O3941 (the four field zoom tests over 300 seconds, the lead's pr346 (5); the owner by my map and reading; the four paths not named by any text I hold).
+- ROW O3942, of rev 356, set aside at 10:34 AM on the weapons helper's ask: part 3 of src/sim/weapons/frame.ts, the sister of rows O3838 and O3916; owner the weapons builder by the finder's word; NOT BUILT; not marked (floor reader 10, LOT DYY, takes the NOT MARKED and reads 33 of 36 named places there on main, 3 not at their numbers).
+- ROW O3937 IS NOT MARKED on floor reader 10's answer to the lead's kp181 (2): no line bars two things and a first ride that falls meets neither by his reading; UNKNOWN is no mark.
+- ROW O3914: kind SECOND, the cure in the test alone (the lead's pr349 (6)); the owner field stays the data builder; the writer of the cure is the capture builder by the prober's line of 10:39 AM.
+- ROW O158: the names as the contract builder's line of 10:38 AM gives them; the apps part the apps builder's (the lead's pr352 (7)).
+- ROW O3894 STAYS CLOSED on the lead's kp178 (3) though the effects painter gives a head for it at 10:43 AM and holds it open; asked of the lead in m947 with that pick.
+- THE SWEEP for the lead's kp175 (4): each first reader's sheet goes to the other sweep reader for a second reading before any turn is laid by script (picks 2947 and 2948).
+
+### MY FAULTS of this stretch
+
+- The push of rev 355 fell 35 minutes after the push of rev 354 on that branch; this record 36 minutes or more after its last.
+- My hand-in m936 said the lead's pr327 was not in my hand for row O3743; it stands on the row since rev 342 (found by floor reader 8, LOT DYH). The same false line stands on the row at rev 355; it is struck at rev 356.
+- My hand-in m936 said 30 files from seven senders; the ledger holds 48 mails for that stretch.
+- I read the names of main's paths by one `git ls-tree` on my own clone for row O3941 and found no four files by name; the opening of the row says so.
+- Twenty-five proposed cells and lines are not laid at rev 355; section 6 of the page names each.
+
+### NOT DONE
+
+- Those twenty-five; the sheets that came since 10:23 AM (the sweep, parts 2, 3 and 6 to 9; the cells that say NOT BUILT and PART BUILT; the second and third readings); one row for the slow reward safety file (the lead's pr353 (4), 10:47 AM), not yet numbered; the low line to the prober for the four paths of row O3941; the low line to the lead after the ride of the control on l.524 (his cm279); the look list as a section.
+
 ## Dec 14, 10:14 AM MT: REV 354 IS PUSHED AND HANDED IN; it is f526bf9c on agent/phase2-map (10:06 AM); picks 2938 to 2941 dealt; rev 355 is being gathered
 
 Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in this stretch.
