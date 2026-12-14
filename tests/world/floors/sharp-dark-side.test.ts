@@ -68,6 +68,7 @@ describe('the step of sharpening digs no dark darker: its dark side is bounded (
     for (const name of ['base', ...WEAR]) {
       expect(was(name), `${name}: sharp-before.json holds no darkest lightness`).toBeGreaterThan(0);
       const now = darkest(name);
+      expect(Number.isFinite(now), `${name}: no px of its file was read`).toBe(true);
       if (now < was(name) - ROUNDING) under.push(`${name}: darkest ${now.toFixed(3)} today, ${was(name).toFixed(3)} before the step`);
     }
     expect(under, under.join('; ')).toEqual([]);
