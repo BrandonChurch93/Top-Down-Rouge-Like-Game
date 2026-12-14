@@ -2,6 +2,130 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 13, 2026, 8:29 PM MT (clock read): ROW O3856, MY OWN FIND: THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS BEAR THE LETTERS THE APP SAYS OF BACK AND OF CONFIRM (PICK J114)
+
+Row O3856 is the keeper's number (his line of 8:06 PM MT); the lead's sh3bz of 8:08 PM MT gives the find its row and the piece to
+me: "The failing test alone in the first commit, then the cure, ONE head". The mapper closes the row, not I.
+
+### What stood
+- The plan: game-plan/GAME-PLAN-settings.md l.254 "On-screen prompts always display the active device family's short label";
+  its table l.258, Confirm, and l.259, Back, a cap for each family; game-plan/SCREENS-run.md l.1051, Back activates `Cancel`
+  inside the Banish confirmation box.
+- src/ui/binders/level_up.ts `bindCaps` showed of each button's pair of caps the one the ruling asks and set no letters, by a
+  pick of mine written there when the app told no make of controller apart ("a controller's caps are the file's A and B
+  whatever is attached"). The app tells them apart now (src/app/cap-words.ts `capWords`, Back's and Confirm's letters by the
+  family, for the controller alone), and the screen's one line after the binder (src/ui/device-caps.ts `bindScreenCaps`,
+  `lettersOf`) names no action for a cap that stands alone on a button under no line. So under a PlayStation or a Nintendo
+  family the prompt's BANISH and CANCEL kept the letters their file was laid with.
+- HOW IT WAS FOUND: a read of mine of every cap of the carried files of 5d403650 against `lettersOf`, by a short program of
+  my own that copies its rules, STATED (no test holds it): 8,459 caps, 3,648 that `lettersOf` gives no word; of those
+  remap_keys 3,540 (its binder writes them itself), teach_captions 60 (the ride lesson's keys and stick: row O3174, the data's
+  builder's), banish_confirm 48 (the prompt's four button caps and the hand under it). NOT BUILT: a test that every cap of
+  every carried file is spoken for by a line of the program.
+
+### Red first
+- 908a0a21e466bd908eb2dd3f76b4052e19706eec: tests/ui/banish-caps-family.test.ts alone (new, 139 lines), four clauses over the
+  built files of the prompt that hold caps; no letter of a cap is typed (the app's word is given as made letters no file bears).
+  1 CONTROL the files are read; 2 a controller leading, with the app's word of both: Back's cap bears Back's letters wherever
+  the ring stands, the confirm's cap Confirm's under the ring; 3 no word of the two, or none of the caps at all: both keep
+  their file's letters; 4 a word of the other device is written on no cap, held on the binder alone.
+- MEASURED on 5d403650561da716430efe555b12eae9c3f39d17 with the file, alone, 8:06:57-8:07:07 PM: vitest exit 1, 1 failed and 3
+  passed of 4; clause 2 at its first expect (l.122), B and A received where the made letters were asked. tsc alone
+  8:08:01-8:08:15 PM: exit 0.
+- CLAUSE 4 WAS TURNED BEFORE ANY COMMIT, AND WHY. The first form of the file (126 lines, md5 c3f9494b38da6c45ef7e41f3918f1076,
+  kept in scratch beside its log) held clause 4 by the whole road of a screen (src/ui/bound.ts `bound`). Its one ride,
+  8:03:12-8:03:24 PM, read 2 failed and 2 passed where 1 and 3 were looked for: clause 4 red, no cap standing at all. That
+  was a STOP, told to floor reader 5 and the lead; K1's word of 8:05:45 PM gave one cp of the turned text and one ride. The
+  cause is my reading, READ, NOT MEASURED BY A CONTROL: the screen's one line draws no cap of another device than the app's
+  word names (src/ui/device-caps.ts l.148 to l.150), and the app says the prompt's fact and the caps' word of one device
+  (src/app/game.ts l.1849, l.1851; src/app/cap-words.ts `capWords`), so the clause asked a state the app does not make. The
+  turned clause holds the same thing on the binder alone, where a wrong cure can turn it red (control f1 below).
+
+### The cure
+- src/ui/binders/level_up.ts alone (18 lines in, 8 out): `bindCaps` takes what the app said of the caps (`capsSaid`, of my own
+  src/ui/device-caps.ts) and writes on the ONE cap it shows the letters said of Back (on CANCEL) or of Confirm (on a button
+  under the ring), only where that word is of the device that leads and is not null. Nothing of the laying moves (the lead's
+  sh3bz (4), his cm260 (B) (i)): the same cap of the pair is shown, in its own part and box; `cap.text` alone is written.
+  SAID PLAINLY: the lead's (4) words the cure as one that "changes which cap the pair shows"; this one writes the letters of
+  the cap shown. Floor reader 5 names that difference to the lead as a reading.
+- PICK J114, marked at the line (game-plan/GAME-PLAN-settings.md l.254, l.258, l.259, l.309; the plan names no cap of the
+  prompt's two buttons). It UNDOES the written pick it replaces. To undo: drop `letters` and the one write of `cap.text`.
+- Floor reader 5's question, answered by a read: a bind by the screen's road starts each time from a copy of a file's own
+  elements (src/ui/bound.ts l.33; src/ui/device-caps.ts l.214), so a cap once written is not met again. NOT MEASURED by a
+  clause that binds twice; he asked none.
+- READ, NOT MEASURED: under the Xbox family the app's two letters equal the file's B and A (src/app/inputs/gamepad.ts
+  `padCap`); a PlayStation face comes as one mark (gamepad.ts l.25, l.79) on the round cap. No picture of the prompt under a
+  PlayStation or a Nintendo family was drawn or looked at: the browser and the stills are K1's to give.
+- It touches none of the four paths where this head and the caps head clash (the lead's sh3bw (3)).
+
+### MEASURED with the cure (HEAD 908a0a21, the cure in the file, md5 d04d293c3767234232f10a63feacaf4d), each ride alone, nothing beside
+| file | when (PM MT) | read | exit |
+|---|---|---|---|
+| tests/ui/banish-caps-family.test.ts | 8:17:00-8:17:12 | 4 passed (4) | 0 |
+| CONTROL f1 (the test of the device dropped), same file | 8:17:20-8:17:31 | 1 failed (clause 4 alone), 3 passed | 1, as looked for |
+| CONTROL f2 (Confirm's letters on every button), same file | 8:17:39-8:17:50 | 1 failed (clause 2 alone), 3 passed | 1, as looked for |
+| CONTROL f3 (a null word written as empty letters), same file | 8:17:58-8:18:09 | 2 failed (clauses 3 and 4), 2 passed | 1, as looked for |
+| tests/ui/banish-caps-family.test.ts, the cure laid back (sum read) | 8:18:17-8:18:28 | 4 passed (4) | 0 |
+| tsc --noEmit | 8:18:32-8:18:47 | log 0 lines | 0 |
+| tests/ui/banish-caps-bind.test.ts | 8:23:01-8:23:14 | 6 passed (6) | 0 |
+| tests/ui/banish-caps.test.ts | 8:23:19-8:23:22 | 25 passed (25) | 0 |
+| tests/ui/banish-caps-form.test.ts | 8:23:27-8:23:32 | 4 passed (4) | 0 |
+| tests/ui/binders/banish-rules.test.ts | 8:23:37-8:23:48 | 4 passed (4) | 0 |
+| tests/ui/level-banish-hand.test.ts | 8:24:26-8:24:39 | 4 passed (4) | 0 |
+| tests/ui/confirm-lines.test.ts | 8:24:43-8:24:48 | 9 passed (9) | 0 |
+| tests/ui/device-caps.test.ts | 8:24:53-8:24:59 | 11 passed (11) | 0 |
+| tests/ui/screen-caps.test.ts | 8:25:05-8:25:13 | 11 passed (11) | 0 |
+| tests/ui/root-caps.test.ts | 8:25:19-8:25:25 | 6 passed (6) | 0 |
+| tests/app/prompt-caps.test.ts | 8:25:31-8:25:42 | 2 passed (2) | 0 |
+| tests/app/banish-panel-keys.test.ts | 8:25:47-8:26:27 | 37 passed (37) | 0 |
+| tests/app/hand-caps-follow-the-device.test.ts | 8:26:33-8:26:51 | 29 passed (29) | 0 |
+| tests/app/hand-open.test.ts | 8:26:55-8:28:14 | 13 passed (13) | 0 |
+| tests/app/banish-over-own-hand.test.ts | 8:28:20-8:28:40 | 13 passed (13) | 0 |
+
+- The three controls are made faults never committed, each one line off the cure, laid by cp and laid back with the sum read
+  (f1 08dd0989f23a741985e2157a63b7d576, f2 b36042ff90f7b6aeab5e9f988c920447, f3 d602eb5f4cf78854aa7a71f3529528fd). Clause 1 is
+  the control that the files are read.
+- THE FOURTEEN NEIGHBOURS (from tests/ui/banish-caps-bind.test.ts down) rode as a list K1 gave at 8:17:18 PM MT, each its own
+  call, each once, under a wrapper of mine in scratch (n.sh: 300 s a ride and a fall of 300 MB end a ride and the list; both
+  ends READ, NOT MEASURED, no fall and no slow ride was made): 174 tests passed in the fourteen, no red, the list's stop mark
+  never laid, free 3,465 MB from first to last.
+- tsc was not ridden again with this record in the tree: no line of code moved after the ride of 8:18:32 PM.
+
+### Owed corrections of this record, made true here
+- The entry of 6:51 PM below says of fault (2) (Remap keys' legend under a controller alone on the computer) "It is row
+  O3444's ground" and, for the day of the true merge, "cure 2 with row O3444". NOT SO. Row O3444 is the lesson plate's hidden
+  key cap, owed with row O3174 (the data's builder's `bindKeyCaps`, not under my head). Remap keys' legend belongs to ROW
+  O3170. The lead read the correction and ordered it made true on my next head (his sh3by (3)).
+- Fault (2)'s cause stays READ, NOT MEASURED: src/app/core.ts l.1771 to l.1774, src/ui/device-caps.ts `screenElements` and
+  `bindScreenCaps`, src/ui/binders/remap_keys.ts l.281 to l.288; the caps head carries no moment of the list's two tabs for a
+  controller on the computer.
+
+### Rulings taken (told here in my words, not quoted), parked until the twins lie under my head (the lead's sh3by of 7:54 PM MT; floor reader 5's read of 8:00 PM MT)
+- THE CHEST (row O3854, the keeper's number): the cap on COLLECT and Skip of the chest twins. Mine, in src/ui/device-caps.ts:
+  a failing test of my own first, ONE head, begun on the day the twins lie under my head; until then reads alone. Floor
+  reader 5's term for the test: which deed each of the two buttons does is not read by my own word; the test first reads the
+  deed of each from the data or the plan and names the line, and types no cap by guess.
+- REMAP KEYS under a controller on the computer (row O3170): (i) the data: a pad twin of list_tabs_not_approved on the
+  computer, made by the data's builder as one further step after his making whole, after the lead's GO; (ii) the program:
+  mine, in my binder, a failing test first, ONE head, begun on that day; looked for: the finder's three tests pass with no
+  expect moved. It waits on the twin and the lead's GO. (iii) No expect of floor reader 8 moves.
+- ROW O3845 (the second screens helper's): my YES BY PATH to one data line of src/ui/layouts/CARRY.json for resume_panel, with
+  three terms (no line of my binder and no expect of mine moved; my three tests of the panel ride green alone where his head
+  and mine meet, a red comes to me first; his files keep what my binder reads). His carrier is src/ui/carry-screen.mjs
+  resume_panel. READ, NOT MEASURED by me: my binder writes the plate's x and the pointer's x and reads neither from the file.
+  His ride of tests/ui/binders/resume_panel.test.ts on his tree, which lacks my cure dfd7cd5b, read 2 failed of 18 (his measure
+  of 8:21 PM MT, STATED to me); by my read that is the red to look for on a tree without the cure. The lead's g2s255a of 8:23 PM
+  MT orders one true merge of my head into his and the measure where the two meet. The x my binder lays for the plate there,
+  READ from my head's three files by the rule of my test's `slid` (no ride): 297.5, 314.5 and 332 at Text 100, 125 and 150,
+  the pointer at 31 in its plate: his three values.
+
+### Known reds of the line, as under 5d403650 (NOT RIDDEN again on this head but where the table says)
+- tests/app/caps-follow-the-device-doors-and-ending 24 of 62 and caps-follow-the-device-on-phones 56 of 89 (red by intent, rows
+  O3170 and O3171), tests/app/menu-caps-follow-the-device 35 of 77, legend-caps-follow-the-device 3 of 16, small-bar-ride 5 of
+  7, tests/ui/hand-pictures-played 2 of 14, ride-list 6 of 30, words-made 6 (carried, not ridden); the page check FAILs at
+  Text 100: ipad (5), phoneUpright (3), phoneSideways (5). This head rides in no round and no join by itself.
+- NOT RUN on this head: the whole list (npm test), the build, the page check, any browser or stills run.
+
 ## Dec 13, 2026, 7:09 PM MT (clock read): CURE 1 OF WHAT THE REHEARSAL LEFT: THE CAP BEFORE A LEGEND'S LINE THAT WORDS CONFIRM FOLLOWS THE FAMILY ON MOUNT WON, THE ENDING AND THE CREDITS' FIRST VIEWING (PICK J113)
 
 It moves no row. Rows O3170 and O3171 stay open as the lead ruled (sh3bw (4)): the two files read green on no head under main yet.

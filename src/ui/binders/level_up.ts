@@ -31,7 +31,8 @@ import { layHandKills } from './hand-kills';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
 import { HAND_STANDARD } from '../flow';
-import { bindDeviceCaps } from '../device-caps';
+import { bindDeviceCaps, capsSaid } from '../device-caps';
+import type { DeviceCaps } from '../device-caps';
 
 export const screens = ['level_up', 'banish_confirm'] as const;
 
@@ -1253,17 +1254,26 @@ const BACK_BUTTON = 'run.card.cancel';
  * composer lays a button whose sample shows none; beside a cap shown, the word's room ends at the cap by the
  * composing's own rule (src/ui/strip-words.ts `capRooms`), with the file's room or without. A file that holds
  * no caps (the two phones) is left as it is.
- * PICK (game-plan/GAME-PLAN-settings.md l.309: "controller `A` Confirm and `B` Back stay fixed in menus"; l.303,
- * the keys that can be remapped, name neither Back nor the confirm): the letters on the caps are the file's
- * own (Esc, Enter, B, A), and none is set here. The app tells no make of controller apart (the Remap view
- * shows one set of caps): a controller's caps are the file's A and B whatever is attached.
+ * PICK J114 (game-plan/GAME-PLAN-settings.md l.254: "On-screen prompts always display the active device
+ * family's short label"; its table l.258, Confirm, and l.259, Back, a cap for each family; l.309: "controller
+ * `A` Confirm and `B` Back stay fixed in menus"; the plan names no cap of the prompt's two buttons): the cap
+ * shown on Back's button bears the letters the app says of Back, and the cap shown on a button under the ring
+ * those it says of Confirm, where the app's word of the caps (`capsSaid`) is of the device that leads. The
+ * app says the two for the controller alone, by the family attached (src/app/cap-words.ts `capWords`), so the
+ * keys' caps stand as the file bears them (Esc, Enter), and so does every cap where the app says nothing: a
+ * bind with no app behind it is as it was. Nothing of the laying moves: the same cap of the pair is shown, in
+ * its own part and box. Before it (a pick written here when the app told no make of controller apart) a
+ * controller's caps were the file's A and B whatever was attached (row O3856, my find of Dec 13, 2026;
+ * tests/ui/banish-caps-family.test.ts). To undo: drop `letters` and the one write of `cap.text`.
  */
-function bindCaps(panel: LayoutElement[], caps: RunUiFacts['promptCaps']): void {
+function bindCaps(panel: LayoutElement[], caps: RunUiFacts['promptCaps'], said: DeviceCaps | null): void {
   for (const button of each(panel)) {
     const held = (button.children ?? []).filter((kid) => CAP_DEVICES.some((by) => kid.name === capName(button, by)));
     if (held.length === 0) continue;
     const led = caps === null || caps === undefined || (button.text_key !== BACK_BUTTON && button.text_key !== caps.on) ? null : capName(button, caps.by);
-    for (const cap of held) { if (cap.name === led) delete cap.hidden; else cap.hidden = true; }
+    // Pick J114: the letters of the cap shown, where the app says them of the device that leads.
+    const letters = said === null || caps === null || caps === undefined || said.by !== caps.by ? null : button.text_key === BACK_BUTTON ? said.back : said.confirm;
+    for (const cap of held) { if (cap.name !== led) cap.hidden = true; else { delete cap.hidden; if (letters !== null) cap.text = letters; } }
     if (!held.some((cap) => cap.name === led)) delete button.pad;
   }
 }
@@ -1325,7 +1335,7 @@ function bindBanish(elements: LayoutElement[], ctx: BindContext & { state: NonNu
   for (const key of ['run.card.banish_title', 'run.card.banish_carried', 'run.card.banish_new']) setVars(elements, key, { item: name, name, weapon: name });
   // The panel's own picture is the item's (src/ui/item-art.ts `showItem`; the rules ask for no fallback, exact-rules C4).
   if (c.item !== null) for (const el of each(elements.slice(hand.length))) showItem(el, c.item);
-  bindCaps(elements.slice(hand.length), (ctx.ui as RunUiFacts).promptCaps);
+  bindCaps(elements.slice(hand.length), (ctx.ui as RunUiFacts).promptCaps, capsSaid(ctx.ui));
 }
 /**
  * The hand bound as `bind` binds it, and what the fitting of each card shown came to, in the cards' order. `tell`
