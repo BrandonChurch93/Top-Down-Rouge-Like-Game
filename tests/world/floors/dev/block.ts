@@ -122,6 +122,18 @@ function report(): { clockS: number; tick: number; x: number; y: number; facing:
   return { clockS: st.clock.tick / settingNumber('sim_step_hz'), tick: st.clock.tick, x: st.rider.pos.x, y: st.rider.pos.y, facing: st.rider.facing, radius: settingNumber('rider_body_radius_L'), enemies: st.enemies.length };
 }
 
+/** The canvas's own clear colour as the stage was made with it, kept at the first call of `groundBare` (the sheet of the ward under the game's own marks). */
+let bareBack: number | null = null;
+/** The base and the digits a colour is said in (`groundBare`'s answer): no number of the game. */
+const HEX = 16;
+const HEX_DIGITS = 6;
+/** The middle of a hazard's shape, for the question whether it lies in a ring (`onGround`): a holed shape's is its whole shape's, a capsule's lies between its ends. */
+function middleOf(s: Hazard['shape']): { x: number; y: number } {
+  if (s.kind === 'holed') return middleOf(s.of);
+  if (s.kind === 'capsule') return { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
+  return { x: s.x, y: s.y };
+}
+
 /** The card of Castellan Vane's Pike Wall, by its heading in the lords' file (game-plan/ENEMIES-lords.md l.83). */
 const PIKE_WALL = 'V3. Pike Wall, Castellan Vane';
 
@@ -530,6 +542,54 @@ const blockDev = {
     // the one tick, and a still would show whatever the call before had left of it.
     shown = { ...copy, field: { ...copy.field, solids: [...(copy.field.solids ?? [])] } } as State;
     return { solid: { id, class: cls, x: at.x, y: at.y, r }, body: { id: he.id, body: he.body, hpClass: he.hpClass, form: String(he.form), x: place.x, y: place.y, radius: he.radius }, tick: st.clock.tick };
+  },
+  /**
+   * FOR THE SHEET OF THE WARD UNDER THE GAME'S OWN MARKS alone (row O1565): `startRun`, line for line, but that
+   * the ride starts at `zoom` in the place of the setting `field_zoom_start` (RunStart.fieldZoomStart,
+   * src/sim/contract/types.ts l.165 to l.174): a row of the data's list `field_zoom_start_choices`, read from the
+   * data by the caller and typed nowhere; makeState throws at any other. For the closer view (the lead's rule: what
+   * holds at the setting's start holds at the closest row as well).
+   */
+  startRunAtZoom(row: string, seed: number, number: number, zoom: number): { level: string; view: { w: number; h: number }; bounds: Bounds | null; keptAlive: boolean; fieldZoomStart: number | null } {
+    if (!(CAP_ROW_NAMES as readonly string[]).includes(row)) throw new Error(`There is no cap row "${row}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
+    const level = levelId({ land: levels[0]!.number, level: number });
+    run = createSim({ ...firstRideStart(), level, view: viewOf(width / height, undefined, strip()), keptAlive: true, fieldZoomStart: zoom }, seed, row as CapRowName, buildModules());
+    shown = null;
+    scene.reset();
+    const b = run.state.field.bounds;
+    return { level, view: { w: run.state.view.w, h: run.state.view.h }, bounds: b ? { ...b } : null, keptAlive: run.state.meta.start.keptAlive === true, fieldZoomStart: run.state.meta.start.fieldZoomStart ?? null };
+  },
+  /**
+   * FOR THE SHEET OF THE WARD UNDER THE GAME'S OWN MARKS alone (row O1565; the lead's fb114 (4) of Dec 13, 2026,
+   * dealt by floor reader 2): the ground's line named with a painter that LAYS NOTHING, and the canvas cleared to
+   * `rgb` (a colour of the still's maker, no number of the game), so that one state is drawn over flat grounds
+   * and a script can lay a plate under everything the game draws over its ground (the marks, the bodies, what
+   * lies to be picked up), each px as the game blends it. `null`: the game's own painter of the ground and the
+   * canvas's own clear colour again. The item, the state and the scene are not touched; nothing but the ground's
+   * line is named anew. Called after `world` stood. Says which was named.
+   */
+  groundBare(rgb: number | null): string {
+    if (bareBack === null) bareBack = stage.renderer.background.color.toNumber();
+    for (const land of LANDS) register('ground', land, ANY, rgb === null ? paintGround : () => { /* nothing is laid */ });
+    stage.renderer.background.color = rgb === null ? bareBack : rgb;
+    return rgb === null ? 'the game\'s own painter of the ground' : `no ground laid, the canvas cleared to ${rgb.toString(HEX).padStart(HEX_DIGITS, '0')}`;
+  },
+  /**
+   * FOR THAT SHEET alone, read only: what the rules hold on the ground at this tick: every hazard (a `tell` is a
+   * warning, a `live` one a strike) with its shape and the middle of it, and what lies to be picked up (the gems,
+   * the coins, the pickups, the chests), each at its place in L.
+   */
+  onGround(): { tick: number; hazards: { id: number; attack: string; owner: string; phase: string; liveAt: number; endAt: number; x: number; y: number; shape: Hazard['shape'] }[];
+    gems: { x: number; y: number }[]; coins: { x: number; y: number }[]; pickups: { x: number; y: number; kind: string }[]; chests: { x: number; y: number; opened: boolean }[] } {
+    const st = need().state;
+    return {
+      tick: st.clock.tick,
+      hazards: st.hazards.map((h) => ({ id: h.id, attack: h.attack, owner: h.owner, phase: h.phase, liveAt: h.liveAt, endAt: h.endAt, ...middleOf(h.shape), shape: h.shape })),
+      gems: st.field.gems.map((g) => ({ x: g.pos.x, y: g.pos.y })),
+      coins: st.field.coins.map((c) => ({ x: c.pos.x, y: c.pos.y })),
+      pickups: st.field.pickups.map((p) => ({ x: p.pos.x, y: p.pos.y, kind: String(p.kind) })),
+      chests: st.field.chests.map((c) => ({ x: c.pos.x, y: c.pos.y, opened: c.opened })),
+    };
   },
   viewNow(): { x: number; y: number; w: number; h: number; zoom: number; pxPerL: number } {
     const v = now().view;

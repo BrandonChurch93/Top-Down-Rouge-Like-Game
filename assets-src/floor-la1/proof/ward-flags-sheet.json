@@ -1,0 +1,1698 @@
+{
+ "sheet": "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones, fourteenth sheet",
+ "row": "O1565",
+ "tree": "db56c6067615d968d25898a69eaac81061d37a7c",
+ "handSet": true,
+ "playersRide": false,
+ "takes_made_for_this_sheet": 0,
+ "the_ward_takes_made": 12,
+ "the_take": {
+  "take": 12,
+  "kind": "the ward alone",
+  "file": "assets-src/floor-la1/original/ward_look_t12.png",
+  "bytes": 2946042,
+  "sha256": "bfb0978f157d1dde57a066f546f3aa1bb97661fd67d29c2af2e7a9e5bfdc7033",
+  "px": [
+   1254,
+   1254
+  ],
+  "record": "assets-src/floor-la1/prompts/ward take 12.json"
+ },
+ "the_facts": {
+  "file": "out/work/floors/ward-flags/FACTS-ward-flags.json",
+  "sha256": "5251d6271b733ea780e4895b8ceb387fc69d14c9888e3e32aa89861373a78673",
+  "made": "node tests/world/floors/dev/ward-flags-still.mjs --tree db56c6067615d968d25898a69eaac81061d37a7c --views ipad,ipad+closer,wide,phoneUpright,phoneSideways",
+  "tree_told": "db56c6067615d968d25898a69eaac81061d37a7c",
+  "served": {
+   "src/world/floors/index.ts": "b4942e7d033ee5ee3e02502674ebcea4395fea8b204883709585b5ea4ced50c7",
+   "src/world/floors/layout.ts": "bd352e7b4565487c23fcdbfd0933e7ab8324404835899cc20fc7af8af7df7364",
+   "src/world/floors/look.ts": "3f49a06598cd00bf6f5cc09d6a2544ee4e41089b5a6b7f9e2b808a44efeb064c",
+   "tests/world/floors/dev/block.ts": "c5793c74572ec8832b7c43bccdbf96fff245ded893ede57ae900c463907cd3ae"
+  },
+  "pack": {
+   "asked": "/assets/",
+   "folder": "public/assets/",
+   "record": "public/assets/la1/pack.json",
+   "sha256": "e9796fb48e6e8e1040fa780cd38df9efa7495b904f168f3663e7e8b1f6ae5033"
+  },
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "seed": 20261202,
+  "way": {
+   "awayL": 1.6,
+   "angle": 1.5707963267948966,
+   "insideL": 3.2,
+   "untilS": 1500,
+   "pastS": 600,
+   "after": 90,
+   "search": 1800
+  },
+  "flat": {
+   "black": 0,
+   "dim": 4210752,
+   "grey": 8421504,
+   "pale": 12632256,
+   "white": 16777215
+  },
+  "views": [
+   {
+    "name": "ipad",
+    "window": "ipad",
+    "closer": false
+   },
+   {
+    "name": "ipad-closer",
+    "window": "ipad",
+    "closer": true
+   },
+   {
+    "name": "wide",
+    "window": "wide",
+    "closer": false
+   },
+   {
+    "name": "phoneUpright",
+    "window": "phoneUpright",
+    "closer": false
+   },
+   {
+    "name": "phoneSideways",
+    "window": "phoneSideways",
+    "closer": false
+   }
+  ],
+  "said": [
+   {
+    "view": "ipad",
+    "window": "ipad",
+    "closer": false,
+    "lookedFor": [
+     "warning",
+     "strike",
+     "pickup"
+    ],
+    "ended": "all it looked for is pictured",
+    "theWallStoodAtTick": 65191,
+    "theLastTick": 65290,
+    "pictured": [
+     "strike",
+     "pickup",
+     "warning"
+    ],
+    "notPictured": []
+   },
+   {
+    "view": "ipad-closer",
+    "window": "ipad",
+    "closer": true,
+    "lookedFor": [
+     "warning",
+     "strike"
+    ],
+    "ended": "all it looked for is pictured",
+    "theWallStoodAtTick": 63155,
+    "theLastTick": 63256,
+    "pictured": [
+     "strike",
+     "pickup",
+     "warning"
+    ],
+    "notPictured": []
+   },
+   {
+    "view": "wide",
+    "window": "wide",
+    "closer": false,
+    "lookedFor": [
+     "warning",
+     "strike"
+    ],
+    "ended": "all it looked for is pictured",
+    "theWallStoodAtTick": 64753,
+    "theLastTick": 64852,
+    "pictured": [
+     "strike",
+     "pickup",
+     "warning"
+    ],
+    "notPictured": []
+   },
+   {
+    "view": "phoneUpright",
+    "window": "phoneUpright",
+    "closer": false,
+    "lookedFor": [
+     "warning",
+     "strike"
+    ],
+    "ended": "all it looked for is pictured",
+    "theWallStoodAtTick": 65369,
+    "theLastTick": 65468,
+    "pictured": [
+     "strike",
+     "pickup",
+     "warning"
+    ],
+    "notPictured": []
+   },
+   {
+    "view": "phoneSideways",
+    "window": "phoneSideways",
+    "closer": false,
+    "lookedFor": [
+     "warning",
+     "strike"
+    ],
+    "ended": "all it looked for is pictured",
+    "theWallStoodAtTick": 64818,
+    "theLastTick": 64917,
+    "pictured": [
+     "strike",
+     "pickup",
+     "warning"
+    ],
+    "notPictured": []
+   }
+  ],
+  "the_closest_row": 1,
+  "the_settings_start": 0.75
+ },
+ "the_approved_picture": {
+  "file": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
+  "sha256": "cf5179cb4859f71e782269ed8f6b6c1e0a7bbea61c0ea6743a26c254bc3f98a0",
+  "cut": [
+   836,
+   0,
+   1672,
+   470
+  ]
+ },
+ "the_rings_radius_L": 8,
+ "the_check_fails_where_it_must": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  true
+ ],
+ "captures": [
+  {
+   "view": "ipad",
+   "capture": 1,
+   "tick": 65191,
+   "shows": [
+    "strike",
+    "pickup"
+   ],
+   "first_pictured_here": [
+    "strike",
+    "pickup"
+   ],
+   "size": [
+    2048,
+    1536
+   ],
+   "px_a_L": 78.8276,
+   "the_views_zoom": 1.25,
+   "the_ride_began_at_zoom": 0.75,
+   "shake": {
+    "x": -0.009304541015895043,
+    "y": -0.012553451402391226,
+    "roll": -0.0022125127436263834
+   },
+   "the_fight": {
+    "stage": "Castellan Vane fight",
+    "phase": 1,
+    "card": "V1",
+    "step": "strike"
+   },
+   "in_the_ring": {
+    "in_their_tell": 0,
+    "live": 1,
+    "lying": [
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "coin",
+     "coin",
+     "coin",
+     "coin",
+     "pickup phial",
+     "chest",
+     "chest"
+    ]
+   },
+   "the_plate_brought_to_px": [
+    1400,
+    1400
+   ],
+   "px_inside_the_rings_line": 1174181,
+   "px_of_them_the_plate_does_not_reach": 0,
+   "px_laid": 1174181,
+   "px_of_them_where_the_game_laid_something": 115155,
+   "share_inside_the_rings_line_where_the_canvas_comes_through": 0.9477,
+   "px_off_inside_the_rings_line": 7119,
+   "share_off_inside_the_rings_line": 0.006063,
+   "px_in_a_thousand_off_inside_the_rings_line": 6.1,
+   "over_the_bound_set_aside": true,
+   "px_off_in_the_cut": 2956,
+   "px_off_in_the_whole_still": 7119,
+   "px_laid_whose_line_is_at_its_top_before_dim": 645,
+   "most_slope": 1.0,
+   "least_slope": 0.0,
+   "marks": [
+    {
+     "id": 1371,
+     "attack": "Gate Sweep",
+     "owner": "boss",
+     "phase": "live",
+     "shape": "sector",
+     "px_measured": 2156,
+     "px_of_the_shape_inside_the_rings_line": 42153,
+     "off_its_ground_on_the_games_own": 32.6,
+     "off_its_ground_on_the_plate": 23.1,
+     "lighter_than_its_ground_on_the_games_own": 32.1,
+     "lighter_than_its_ground_on_the_plate": 22.1,
+     "the_ground_under_it_the_games_own_mean": [
+      171.3,
+      134.4,
+      64.4
+     ],
+     "the_ground_under_it_the_plate_mean": [
+      184.5,
+      149.5,
+      121.9
+     ]
+    }
+   ],
+   "the_cut": [
+    699,
+    626,
+    1351,
+    1026
+   ],
+   "cut_about": "strike",
+   "stills": {
+    "game": {
+     "file": "out/work/floors/ward-flags/ipad-ward-flags-1-game.png",
+     "sha256": "77901ad6cc74cae0da27e1416d61d7e1303c39d2c977ddfb62850a1540ee3189",
+     "bytes": 8474980,
+     "ground": "the game's own painter of the ground"
+    },
+    "black": {
+     "file": "out/work/floors/ward-flags/ipad-ward-flags-1-black.png",
+     "sha256": "ff3e894a017737f8dfaa42c230dd8b4347d4ac95ec5a3946f11a683717f5d947",
+     "bytes": 903064,
+     "ground": "no ground laid, the canvas cleared to 000000"
+    },
+    "dim": {
+     "file": "out/work/floors/ward-flags/ipad-ward-flags-1-dim.png",
+     "sha256": "c10cca02e398a5ab64d7b56bf1d5e63edf7137f459b6db03724f72887fd218df",
+     "bytes": 898234,
+     "ground": "no ground laid, the canvas cleared to 404040"
+    },
+    "grey": {
+     "file": "out/work/floors/ward-flags/ipad-ward-flags-1-grey.png",
+     "sha256": "375468c168c0adc2e627775d4a8f701e3d4a3b44724060d9d2c53f4692797e79",
+     "bytes": 899333,
+     "ground": "no ground laid, the canvas cleared to 808080"
+    },
+    "pale": {
+     "file": "out/work/floors/ward-flags/ipad-ward-flags-1-pale.png",
+     "sha256": "3561808236d2630d026da09f9a4bceb79010912bee1ed80e19a931d98fbe41a9",
+     "bytes": 902227,
+     "ground": "no ground laid, the canvas cleared to c0c0c0"
+    },
+    "white": {
+     "file": "out/work/floors/ward-flags/ipad-ward-flags-1-white.png",
+     "sha256": "3af109aef532c316b161e2b2b5d7a624cb47ac34cdb746e77d7ec52bc5601bb6",
+     "bytes": 900495,
+     "ground": "no ground laid, the canvas cleared to ffffff"
+    }
+   }
+  },
+  {
+   "view": "ipad",
+   "capture": 2,
+   "tick": 65290,
+   "shows": [
+    "warning",
+    "pickup"
+   ],
+   "first_pictured_here": [
+    "warning"
+   ],
+   "size": [
+    2048,
+    1536
+   ],
+   "px_a_L": 78.8276,
+   "the_views_zoom": 1.25,
+   "the_ride_began_at_zoom": 0.75,
+   "shake": {
+    "x": 0,
+    "y": 0,
+    "roll": 0
+   },
+   "the_fight": {
+    "stage": "Castellan Vane fight",
+    "phase": 1,
+    "card": "V1",
+    "step": "tell"
+   },
+   "in_the_ring": {
+    "in_their_tell": 1,
+    "live": 0,
+    "lying": [
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "coin",
+     "coin",
+     "coin",
+     "coin",
+     "pickup phial",
+     "chest",
+     "chest"
+    ]
+   },
+   "the_plate_brought_to_px": [
+    1400,
+    1400
+   ],
+   "px_inside_the_rings_line": 1119080,
+   "px_of_them_the_plate_does_not_reach": 0,
+   "px_laid": 1119080,
+   "px_of_them_where_the_game_laid_something": 129436,
+   "share_inside_the_rings_line_where_the_canvas_comes_through": 0.9519,
+   "px_off_inside_the_rings_line": 26876,
+   "share_off_inside_the_rings_line": 0.024016,
+   "px_in_a_thousand_off_inside_the_rings_line": 24.0,
+   "over_the_bound_set_aside": true,
+   "px_off_in_the_cut": 25553,
+   "px_off_in_the_whole_still": 26876,
+   "px_laid_whose_line_is_at_its_top_before_dim": 1018,
+   "most_slope": 1.0,
+   "least_slope": 0.0,
+   "marks": [
+    {
+     "id": 1372,
+     "attack": "Gate Sweep",
+     "owner": "boss",
+     "phase": "tell",
+     "shape": "sector",
+     "px_measured": 31694,
+     "px_of_the_shape_inside_the_rings_line": 42154,
+     "off_its_ground_on_the_games_own": 35.7,
+     "off_its_ground_on_the_plate": 23.2,
+     "lighter_than_its_ground_on_the_games_own": 29.4,
+     "lighter_than_its_ground_on_the_plate": 12.5,
+     "the_ground_under_it_the_games_own_mean": [
+      153.2,
+      131.7,
+      51.7
+     ],
+     "the_ground_under_it_the_plate_mean": [
+      183.7,
+      149.1,
+      120.5
+     ]
+    }
+   ],
+   "the_cut": [
+    698,
+    551,
+    1350,
+    951
+   ],
+   "cut_about": "warning",
+   "stills": {
+    "game": {
+     "file": "out/work/floors/ward-flags/ipad-ward-flags-2-game.png",
+     "sha256": "08dbb22dc2e484e44affcc80058ebcf278577074efc28c9d4350e36175a5c511",
+     "bytes": 8472047,
+     "ground": "the game's own painter of the ground"
+    },
+    "black": {
+     "file": "out/work/floors/ward-flags/ipad-ward-flags-2-black.png",
+     "sha256": "80e753552d6dd7cfc366f033d5e634ae1119ea27714636e9897e4f38a1202eae",
+     "bytes": 871532,
+     "ground": "no ground laid, the canvas cleared to 000000"
+    },
+    "dim": {
+     "file": "out/work/floors/ward-flags/ipad-ward-flags-2-dim.png",
+     "sha256": "6c25beeac3221685928808156f11909e26d392fa6b00c08c82419f2eb03af129",
+     "bytes": 868697,
+     "ground": "no ground laid, the canvas cleared to 404040"
+    },
+    "grey": {
+     "file": "out/work/floors/ward-flags/ipad-ward-flags-2-grey.png",
+     "sha256": "50bd5d79d15f797fe27249345b2395310860226edfe1990e72f9f396f8da41b8",
+     "bytes": 868990,
+     "ground": "no ground laid, the canvas cleared to 808080"
+    },
+    "pale": {
+     "file": "out/work/floors/ward-flags/ipad-ward-flags-2-pale.png",
+     "sha256": "4a5d6cccd704aaa449f4f536ae0428fdc5e23f293d0c66082769c6f5158c6926",
+     "bytes": 868637,
+     "ground": "no ground laid, the canvas cleared to c0c0c0"
+    },
+    "white": {
+     "file": "out/work/floors/ward-flags/ipad-ward-flags-2-white.png",
+     "sha256": "37a9130e09dace01cd87ee1aaac8317b8d2a7b5bc32c811ecc2b6bab3ab3025a",
+     "bytes": 871168,
+     "ground": "no ground laid, the canvas cleared to ffffff"
+    }
+   }
+  },
+  {
+   "view": "ipad-closer",
+   "capture": 1,
+   "tick": 63155,
+   "shows": [
+    "strike",
+    "pickup"
+   ],
+   "first_pictured_here": [
+    "strike"
+   ],
+   "size": [
+    2048,
+    1536
+   ],
+   "px_a_L": 78.8276,
+   "the_views_zoom": 1.25,
+   "the_ride_began_at_zoom": 1,
+   "shake": {
+    "x": 0.03940264842437455,
+    "y": -0.04574127702500313,
+    "roll": -0.0023347197483042956
+   },
+   "the_fight": {
+    "stage": "Castellan Vane fight",
+    "phase": 1,
+    "card": "V1",
+    "step": "strike"
+   },
+   "in_the_ring": {
+    "in_their_tell": 0,
+    "live": 1,
+    "lying": [
+     "gem",
+     "coin",
+     "coin",
+     "coin",
+     "coin",
+     "pickup phial",
+     "chest",
+     "chest"
+    ]
+   },
+   "the_plate_brought_to_px": [
+    1400,
+    1400
+   ],
+   "px_inside_the_rings_line": 1180460,
+   "px_of_them_the_plate_does_not_reach": 5952,
+   "px_laid": 1174508,
+   "px_of_them_where_the_game_laid_something": 107404,
+   "share_inside_the_rings_line_where_the_canvas_comes_through": 0.9504,
+   "px_off_inside_the_rings_line": 2,
+   "share_off_inside_the_rings_line": 2e-06,
+   "px_in_a_thousand_off_inside_the_rings_line": 0.0,
+   "over_the_bound_set_aside": false,
+   "px_off_in_the_cut": null,
+   "px_off_in_the_whole_still": 2,
+   "px_laid_whose_line_is_at_its_top_before_dim": 1263,
+   "most_slope": 1.0,
+   "least_slope": 0.0,
+   "marks": [
+    {
+     "id": 1340,
+     "attack": "Gate Sweep",
+     "owner": "boss",
+     "phase": "live",
+     "shape": "sector",
+     "px_measured": 767,
+     "px_of_the_shape_inside_the_rings_line": 38141,
+     "off_its_ground_on_the_games_own": 30.4,
+     "off_its_ground_on_the_plate": 20.7,
+     "lighter_than_its_ground_on_the_games_own": 29.7,
+     "lighter_than_its_ground_on_the_plate": 20.0,
+     "the_ground_under_it_the_games_own_mean": [
+      171.0,
+      133.0,
+      71.7
+     ],
+     "the_ground_under_it_the_plate_mean": [
+      185.9,
+      150.6,
+      125.3
+     ]
+    }
+   ],
+   "the_cut": [
+    695,
+    618,
+    1347,
+    1018
+   ],
+   "cut_about": "strike",
+   "stills": {
+    "game": {
+     "file": "out/work/floors/ward-flags/ipad-closer-ward-flags-1-game.png",
+     "sha256": "df444d4deefa603ef12395a978959f9b5a2c2d77a3ee9f72b05c467de15fb94a",
+     "bytes": 8536284,
+     "ground": "the game's own painter of the ground"
+    },
+    "black": {
+     "file": "out/work/floors/ward-flags/ipad-closer-ward-flags-1-black.png",
+     "sha256": "1a20e67e20582b9971cfcd8d0f69b793c63ab417420233a89a39754f43c299d0",
+     "bytes": 1139360,
+     "ground": "no ground laid, the canvas cleared to 000000"
+    },
+    "dim": {
+     "file": "out/work/floors/ward-flags/ipad-closer-ward-flags-1-dim.png",
+     "sha256": "448df415722be60a1f92cf6e8d32c04e7ee8a1e17b59dd16e015a03eb804756b",
+     "bytes": 1141024,
+     "ground": "no ground laid, the canvas cleared to 404040"
+    },
+    "grey": {
+     "file": "out/work/floors/ward-flags/ipad-closer-ward-flags-1-grey.png",
+     "sha256": "40cb5a286da79a448b789c7749ea546be94778874b55671e8a038253c11dd1f7",
+     "bytes": 1150335,
+     "ground": "no ground laid, the canvas cleared to 808080"
+    },
+    "pale": {
+     "file": "out/work/floors/ward-flags/ipad-closer-ward-flags-1-pale.png",
+     "sha256": "3bececc4cc1cc4a89289c9f39f5ac6e33ae06082037ab29d25cfee1ccc4e67e1",
+     "bytes": 1159523,
+     "ground": "no ground laid, the canvas cleared to c0c0c0"
+    },
+    "white": {
+     "file": "out/work/floors/ward-flags/ipad-closer-ward-flags-1-white.png",
+     "sha256": "2eb1496c98fb4c8f53c0c713e6be32631fbd99ce6559c1e7ec0783b7119f4185",
+     "bytes": 1161492,
+     "ground": "no ground laid, the canvas cleared to ffffff"
+    }
+   }
+  },
+  {
+   "view": "ipad-closer",
+   "capture": 2,
+   "tick": 63256,
+   "shows": [
+    "warning",
+    "pickup"
+   ],
+   "first_pictured_here": [
+    "warning"
+   ],
+   "size": [
+    2048,
+    1536
+   ],
+   "px_a_L": 78.8276,
+   "the_views_zoom": 1.25,
+   "the_ride_began_at_zoom": 1,
+   "shake": {
+    "x": 0,
+    "y": 0,
+    "roll": 0
+   },
+   "the_fight": {
+    "stage": "Castellan Vane fight",
+    "phase": 1,
+    "card": "V1",
+    "step": "tell"
+   },
+   "in_the_ring": {
+    "in_their_tell": 1,
+    "live": 0,
+    "lying": [
+     "gem",
+     "coin",
+     "coin",
+     "coin",
+     "coin",
+     "pickup phial",
+     "chest",
+     "chest"
+    ]
+   },
+   "the_plate_brought_to_px": [
+    1400,
+    1400
+   ],
+   "px_inside_the_rings_line": 1119356,
+   "px_of_them_the_plate_does_not_reach": 0,
+   "px_laid": 1119356,
+   "px_of_them_where_the_game_laid_something": 127700,
+   "share_inside_the_rings_line_where_the_canvas_comes_through": 0.9492,
+   "px_off_inside_the_rings_line": 0,
+   "share_off_inside_the_rings_line": 0.0,
+   "px_in_a_thousand_off_inside_the_rings_line": 0.0,
+   "over_the_bound_set_aside": false,
+   "px_off_in_the_cut": null,
+   "px_off_in_the_whole_still": 0,
+   "px_laid_whose_line_is_at_its_top_before_dim": 998,
+   "most_slope": 1.0,
+   "least_slope": 0.0,
+   "marks": [
+    {
+     "id": 1341,
+     "attack": "Gate Sweep",
+     "owner": "boss",
+     "phase": "tell",
+     "shape": "sector",
+     "px_measured": 32803,
+     "px_of_the_shape_inside_the_rings_line": 42160,
+     "off_its_ground_on_the_games_own": 17.9,
+     "off_its_ground_on_the_plate": 15.2,
+     "lighter_than_its_ground_on_the_games_own": 5.2,
+     "lighter_than_its_ground_on_the_plate": -5.5,
+     "the_ground_under_it_the_games_own_mean": [
+      153.0,
+      130.8,
+      55.4
+     ],
+     "the_ground_under_it_the_plate_mean": [
+      183.6,
+      149.1,
+      120.4
+     ]
+    }
+   ],
+   "the_cut": [
+    698,
+    551,
+    1350,
+    951
+   ],
+   "cut_about": "warning",
+   "stills": {
+    "game": {
+     "file": "out/work/floors/ward-flags/ipad-closer-ward-flags-2-game.png",
+     "sha256": "3fe3adb9bbe5a268cff79e6139b6b7123024fdffa132ca25b8944215707889e1",
+     "bytes": 8503890,
+     "ground": "the game's own painter of the ground"
+    },
+    "black": {
+     "file": "out/work/floors/ward-flags/ipad-closer-ward-flags-2-black.png",
+     "sha256": "894e5dc6f845c3c9b3858f4f2d956ea9dd018da7af37e6e986f4de0f536eaf6b",
+     "bytes": 988888,
+     "ground": "no ground laid, the canvas cleared to 000000"
+    },
+    "dim": {
+     "file": "out/work/floors/ward-flags/ipad-closer-ward-flags-2-dim.png",
+     "sha256": "df499b4d763e23c1431abb4fd9c46c2be4092de8bb3ba44f201fc05c2e87bcf8",
+     "bytes": 994262,
+     "ground": "no ground laid, the canvas cleared to 404040"
+    },
+    "grey": {
+     "file": "out/work/floors/ward-flags/ipad-closer-ward-flags-2-grey.png",
+     "sha256": "4d78abb33e3f3fd80e56a277563343b7d796ccd24ef0d93e773e47d068e78c51",
+     "bytes": 1005524,
+     "ground": "no ground laid, the canvas cleared to 808080"
+    },
+    "pale": {
+     "file": "out/work/floors/ward-flags/ipad-closer-ward-flags-2-pale.png",
+     "sha256": "07b711f649d9256df6075521ee88d2f1bdee6a7f6e1f98f5b4bcc56616f9b714",
+     "bytes": 1014025,
+     "ground": "no ground laid, the canvas cleared to c0c0c0"
+    },
+    "white": {
+     "file": "out/work/floors/ward-flags/ipad-closer-ward-flags-2-white.png",
+     "sha256": "215601302339df580860229e6e139759aee77a7d72fb11391e93431cab0e0739",
+     "bytes": 1021685,
+     "ground": "no ground laid, the canvas cleared to ffffff"
+    }
+   }
+  },
+  {
+   "view": "wide",
+   "capture": 1,
+   "tick": 64753,
+   "shows": [
+    "strike",
+    "pickup"
+   ],
+   "first_pictured_here": [
+    "strike"
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "px_a_L": 64,
+   "the_views_zoom": 1.25,
+   "the_ride_began_at_zoom": 0.75,
+   "shake": {
+    "x": 0.01502803182857469,
+    "y": -0.009607444895457434,
+    "roll": -0.0022093580842259784
+   },
+   "the_fight": {
+    "stage": "Castellan Vane fight",
+    "phase": 1,
+    "card": "V1",
+    "step": "strike"
+   },
+   "in_the_ring": {
+    "in_their_tell": 0,
+    "live": 1,
+    "lying": [
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "coin",
+     "coin",
+     "coin",
+     "pickup phial",
+     "chest",
+     "chest"
+    ]
+   },
+   "the_plate_brought_to_px": [
+    1137,
+    1137
+   ],
+   "px_inside_the_rings_line": 724023,
+   "px_of_them_the_plate_does_not_reach": 0,
+   "px_laid": 724023,
+   "px_of_them_where_the_game_laid_something": 108950,
+   "share_inside_the_rings_line_where_the_canvas_comes_through": 0.9293,
+   "px_off_inside_the_rings_line": 8277,
+   "share_off_inside_the_rings_line": 0.011432,
+   "px_in_a_thousand_off_inside_the_rings_line": 11.4,
+   "over_the_bound_set_aside": true,
+   "px_off_in_the_cut": 5736,
+   "px_off_in_the_whole_still": 8277,
+   "px_laid_whose_line_is_at_its_top_before_dim": 898,
+   "most_slope": 1.0,
+   "least_slope": 0.0,
+   "marks": [
+    {
+     "id": 1403,
+     "attack": "Gate Sweep",
+     "owner": "boss",
+     "phase": "live",
+     "shape": "sector",
+     "px_measured": 11310,
+     "px_of_the_shape_inside_the_rings_line": 27786,
+     "off_its_ground_on_the_games_own": 51.0,
+     "off_its_ground_on_the_plate": 35.6,
+     "lighter_than_its_ground_on_the_games_own": 51.0,
+     "lighter_than_its_ground_on_the_plate": 35.6,
+     "the_ground_under_it_the_games_own_mean": [
+      164.3,
+      132.0,
+      61.6
+     ],
+     "the_ground_under_it_the_plate_mean": [
+      190.5,
+      154.6,
+      123.7
+     ]
+    }
+   ],
+   "the_cut": [
+    633,
+    374,
+    1285,
+    774
+   ],
+   "cut_about": "strike",
+   "stills": {
+    "game": {
+     "file": "out/work/floors/ward-flags/wide-ward-flags-1-game.png",
+     "sha256": "c2bdd1b020c51d45d2a65e3299d57eee3e7c1418497d84d7dff1b1ea76a96ab7",
+     "bytes": 5744004,
+     "ground": "the game's own painter of the ground"
+    },
+    "black": {
+     "file": "out/work/floors/ward-flags/wide-ward-flags-1-black.png",
+     "sha256": "555aa9ecbfca2300b12596b9971c7e62a22858d869f99fa81f1f3258ba204e53",
+     "bytes": 678923,
+     "ground": "no ground laid, the canvas cleared to 000000"
+    },
+    "dim": {
+     "file": "out/work/floors/ward-flags/wide-ward-flags-1-dim.png",
+     "sha256": "367dd2680e4f7c5e85a6dafa897e7e4491c833e41948f531df37aecb83506880",
+     "bytes": 677318,
+     "ground": "no ground laid, the canvas cleared to 404040"
+    },
+    "grey": {
+     "file": "out/work/floors/ward-flags/wide-ward-flags-1-grey.png",
+     "sha256": "9f6b43d96b3c95399e7d4416f7fdc4b3fc91b7d1fe8d54871e5e05139c6f84a8",
+     "bytes": 678224,
+     "ground": "no ground laid, the canvas cleared to 808080"
+    },
+    "pale": {
+     "file": "out/work/floors/ward-flags/wide-ward-flags-1-pale.png",
+     "sha256": "6f04f1c07ef5f5c4a4a3e135525e02d589a098f1756c6f4ce67e779c9115728c",
+     "bytes": 680280,
+     "ground": "no ground laid, the canvas cleared to c0c0c0"
+    },
+    "white": {
+     "file": "out/work/floors/ward-flags/wide-ward-flags-1-white.png",
+     "sha256": "3fbbd356db7c96395f33a2af5e08b07bd531ba9a67f5d59d1d7a7818dfe22992",
+     "bytes": 675537,
+     "ground": "no ground laid, the canvas cleared to ffffff"
+    }
+   }
+  },
+  {
+   "view": "wide",
+   "capture": 2,
+   "tick": 64852,
+   "shows": [
+    "warning",
+    "pickup"
+   ],
+   "first_pictured_here": [
+    "warning"
+   ],
+   "size": [
+    1920,
+    1080
+   ],
+   "px_a_L": 64,
+   "the_views_zoom": 1.25,
+   "the_ride_began_at_zoom": 0.75,
+   "shake": {
+    "x": 0,
+    "y": 0,
+    "roll": 0
+   },
+   "the_fight": {
+    "stage": "Castellan Vane fight",
+    "phase": 1,
+    "card": "V1",
+    "step": "tell"
+   },
+   "in_the_ring": {
+    "in_their_tell": 1,
+    "live": 0,
+    "lying": [
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "coin",
+     "coin",
+     "coin",
+     "pickup phial",
+     "chest",
+     "chest"
+    ]
+   },
+   "the_plate_brought_to_px": [
+    1137,
+    1137
+   ],
+   "px_inside_the_rings_line": 680508,
+   "px_of_them_the_plate_does_not_reach": 0,
+   "px_laid": 680508,
+   "px_of_them_where_the_game_laid_something": 75671,
+   "share_inside_the_rings_line_where_the_canvas_comes_through": 0.9742,
+   "px_off_inside_the_rings_line": 1,
+   "share_off_inside_the_rings_line": 1e-06,
+   "px_in_a_thousand_off_inside_the_rings_line": 0.0,
+   "over_the_bound_set_aside": false,
+   "px_off_in_the_cut": null,
+   "px_off_in_the_whole_still": 1,
+   "px_laid_whose_line_is_at_its_top_before_dim": 504,
+   "most_slope": 1.0,
+   "least_slope": 0.0,
+   "marks": [
+    {
+     "id": 1404,
+     "attack": "Gate Sweep",
+     "owner": "boss",
+     "phase": "tell",
+     "shape": "sector",
+     "px_measured": 21035,
+     "px_of_the_shape_inside_the_rings_line": 27786,
+     "off_its_ground_on_the_games_own": 18.2,
+     "off_its_ground_on_the_plate": 14.0,
+     "lighter_than_its_ground_on_the_games_own": 7.9,
+     "lighter_than_its_ground_on_the_plate": -2.9,
+     "the_ground_under_it_the_games_own_mean": [
+      159.6,
+      132.0,
+      58.7
+     ],
+     "the_ground_under_it_the_plate_mean": [
+      183.7,
+      149.1,
+      120.4
+     ]
+    }
+   ],
+   "the_cut": [
+    634,
+    313,
+    1286,
+    713
+   ],
+   "cut_about": "warning",
+   "stills": {
+    "game": {
+     "file": "out/work/floors/ward-flags/wide-ward-flags-2-game.png",
+     "sha256": "7156664abf2a4a54cb59a182ce34d3acb13390f74c4538927dcea8ed5b743f34",
+     "bytes": 5757567,
+     "ground": "the game's own painter of the ground"
+    },
+    "black": {
+     "file": "out/work/floors/ward-flags/wide-ward-flags-2-black.png",
+     "sha256": "3b86cb96151d7ac80929b760bdf25933ff165cc03bccaa0932766273157245e8",
+     "bytes": 643770,
+     "ground": "no ground laid, the canvas cleared to 000000"
+    },
+    "dim": {
+     "file": "out/work/floors/ward-flags/wide-ward-flags-2-dim.png",
+     "sha256": "1d93cb0f35707c1f0414031877f6f569cd1351df0625cb0e6485c60251497dce",
+     "bytes": 642264,
+     "ground": "no ground laid, the canvas cleared to 404040"
+    },
+    "grey": {
+     "file": "out/work/floors/ward-flags/wide-ward-flags-2-grey.png",
+     "sha256": "750d1fc9f41b66778471833e2bdd40a6cb2baa37ff5fdbdf00509c6cc0c49e35",
+     "bytes": 645836,
+     "ground": "no ground laid, the canvas cleared to 808080"
+    },
+    "pale": {
+     "file": "out/work/floors/ward-flags/wide-ward-flags-2-pale.png",
+     "sha256": "287272adbaf06b9b2936a82324003f46022ae7f13c49c2b45f91c3409dd32533",
+     "bytes": 648974,
+     "ground": "no ground laid, the canvas cleared to c0c0c0"
+    },
+    "white": {
+     "file": "out/work/floors/ward-flags/wide-ward-flags-2-white.png",
+     "sha256": "06385728654060321620f60d52279b8378361a2baf435fd154d1423b9d261149",
+     "bytes": 652346,
+     "ground": "no ground laid, the canvas cleared to ffffff"
+    }
+   }
+  },
+  {
+   "view": "phoneUpright",
+   "capture": 1,
+   "tick": 65369,
+   "shows": [
+    "strike",
+    "pickup"
+   ],
+   "first_pictured_here": [
+    "strike"
+   ],
+   "size": [
+    1179,
+    2556
+   ],
+   "px_a_L": 96.4417,
+   "the_views_zoom": 1,
+   "the_ride_began_at_zoom": 0.75,
+   "shake": {
+    "x": -0.03805851412077318,
+    "y": 0.006452831601348735,
+    "roll": 0.0010397686455744675
+   },
+   "the_fight": {
+    "stage": "Castellan Vane fight",
+    "phase": 1,
+    "card": "V1",
+    "step": "strike"
+   },
+   "in_the_ring": {
+    "in_their_tell": 0,
+    "live": 1,
+    "lying": [
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "coin",
+     "pickup keg",
+     "pickup food",
+     "pickup phial",
+     "chest",
+     "chest"
+    ]
+   },
+   "the_plate_brought_to_px": [
+    1713,
+    1713
+   ],
+   "px_inside_the_rings_line": 1614055,
+   "px_of_them_the_plate_does_not_reach": 94837,
+   "px_laid": 1519218,
+   "px_of_them_where_the_game_laid_something": 264216,
+   "share_inside_the_rings_line_where_the_canvas_comes_through": 0.9207,
+   "px_off_inside_the_rings_line": 24658,
+   "share_off_inside_the_rings_line": 0.015277,
+   "px_in_a_thousand_off_inside_the_rings_line": 15.3,
+   "over_the_bound_set_aside": true,
+   "px_off_in_the_cut": 10672,
+   "px_off_in_the_whole_still": 24658,
+   "px_laid_whose_line_is_at_its_top_before_dim": 2003,
+   "most_slope": 1.0,
+   "least_slope": 0.0,
+   "marks": [
+    {
+     "id": 1413,
+     "attack": "Gate Sweep",
+     "owner": "boss",
+     "phase": "live",
+     "shape": "sector",
+     "px_measured": 23873,
+     "px_of_the_shape_inside_the_rings_line": 63099,
+     "off_its_ground_on_the_games_own": 52.0,
+     "off_its_ground_on_the_plate": 37.2,
+     "lighter_than_its_ground_on_the_games_own": 52.0,
+     "lighter_than_its_ground_on_the_plate": 37.2,
+     "the_ground_under_it_the_games_own_mean": [
+      164.5,
+      132.0,
+      61.6
+     ],
+     "the_ground_under_it_the_plate_mean": [
+      189.3,
+      153.6,
+      122.8
+     ]
+    }
+   ],
+   "the_cut": [
+    267,
+    1156,
+    919,
+    1556
+   ],
+   "cut_about": "strike",
+   "stills": {
+    "game": {
+     "file": "out/work/floors/ward-flags/phoneUpright-ward-flags-1-game.png",
+     "sha256": "1bf54bb1d6e7e31e2d6d7fc1e424d170808b6ac55462071b75a915cb4dd72248",
+     "bytes": 7785754,
+     "ground": "the game's own painter of the ground"
+    },
+    "black": {
+     "file": "out/work/floors/ward-flags/phoneUpright-ward-flags-1-black.png",
+     "sha256": "72c52fb1d14b9593c7c4aadd59c928c31e090c88127e8e49934d1daaee66d036",
+     "bytes": 976018,
+     "ground": "no ground laid, the canvas cleared to 000000"
+    },
+    "dim": {
+     "file": "out/work/floors/ward-flags/phoneUpright-ward-flags-1-dim.png",
+     "sha256": "88d0da99acf4a497a05b459a5962c75577a28602f44a4ff13821f0d306b98234",
+     "bytes": 965317,
+     "ground": "no ground laid, the canvas cleared to 404040"
+    },
+    "grey": {
+     "file": "out/work/floors/ward-flags/phoneUpright-ward-flags-1-grey.png",
+     "sha256": "2038009774268006a3be66212563875849f65e6dbc8033572d97439adb214f4b",
+     "bytes": 963942,
+     "ground": "no ground laid, the canvas cleared to 808080"
+    },
+    "pale": {
+     "file": "out/work/floors/ward-flags/phoneUpright-ward-flags-1-pale.png",
+     "sha256": "0b7d1b6b30bce782b5bc6121bf9bab7f25d4beba8120aa17668f96fc3acc3a0b",
+     "bytes": 965756,
+     "ground": "no ground laid, the canvas cleared to c0c0c0"
+    },
+    "white": {
+     "file": "out/work/floors/ward-flags/phoneUpright-ward-flags-1-white.png",
+     "sha256": "3bc97a187cff0dae6b9448dfc8de40ae04ef13fddc61f0020e67ed29c66e6b22",
+     "bytes": 955538,
+     "ground": "no ground laid, the canvas cleared to ffffff"
+    }
+   }
+  },
+  {
+   "view": "phoneUpright",
+   "capture": 2,
+   "tick": 65468,
+   "shows": [
+    "warning",
+    "pickup"
+   ],
+   "first_pictured_here": [
+    "warning"
+   ],
+   "size": [
+    1179,
+    2556
+   ],
+   "px_a_L": 96.4417,
+   "the_views_zoom": 1,
+   "the_ride_began_at_zoom": 0.75,
+   "shake": {
+    "x": 0,
+    "y": 0,
+    "roll": 0
+   },
+   "the_fight": {
+    "stage": "Castellan Vane fight",
+    "phase": 1,
+    "card": "V1",
+    "step": "tell"
+   },
+   "in_the_ring": {
+    "in_their_tell": 1,
+    "live": 0,
+    "lying": [
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "coin",
+     "pickup keg",
+     "pickup food",
+     "pickup phial",
+     "chest",
+     "chest"
+    ]
+   },
+   "the_plate_brought_to_px": [
+    1713,
+    1713
+   ],
+   "px_inside_the_rings_line": 1614065,
+   "px_of_them_the_plate_does_not_reach": 94529,
+   "px_laid": 1519536,
+   "px_of_them_where_the_game_laid_something": 170726,
+   "share_inside_the_rings_line_where_the_canvas_comes_through": 0.9659,
+   "px_off_inside_the_rings_line": 0,
+   "share_off_inside_the_rings_line": 0.0,
+   "px_in_a_thousand_off_inside_the_rings_line": 0.0,
+   "over_the_bound_set_aside": false,
+   "px_off_in_the_cut": null,
+   "px_off_in_the_whole_still": 0,
+   "px_laid_whose_line_is_at_its_top_before_dim": 1325,
+   "most_slope": 1.0,
+   "least_slope": 0.0,
+   "marks": [
+    {
+     "id": 1414,
+     "attack": "Gate Sweep",
+     "owner": "boss",
+     "phase": "tell",
+     "shape": "sector",
+     "px_measured": 47915,
+     "px_of_the_shape_inside_the_rings_line": 63103,
+     "off_its_ground_on_the_games_own": 17.9,
+     "off_its_ground_on_the_plate": 15.3,
+     "lighter_than_its_ground_on_the_games_own": 6.4,
+     "lighter_than_its_ground_on_the_plate": -3.7,
+     "the_ground_under_it_the_games_own_mean": [
+      158.9,
+      131.8,
+      58.4
+     ],
+     "the_ground_under_it_the_plate_mean": [
+      183.7,
+      149.1,
+      120.5
+     ]
+    }
+   ],
+   "the_cut": [
+    264,
+    1019,
+    916,
+    1419
+   ],
+   "cut_about": "warning",
+   "stills": {
+    "game": {
+     "file": "out/work/floors/ward-flags/phoneUpright-ward-flags-2-game.png",
+     "sha256": "d6da6c270920150da96e863cff9546e37e9ccbe0f2403293530464cbc2d36fa6",
+     "bytes": 7806083,
+     "ground": "the game's own painter of the ground"
+    },
+    "black": {
+     "file": "out/work/floors/ward-flags/phoneUpright-ward-flags-2-black.png",
+     "sha256": "7bd37f9cffe88e0d153d2116e37f3cf2fcfd23c94b88f9d094f0743398c4ac54",
+     "bytes": 876663,
+     "ground": "no ground laid, the canvas cleared to 000000"
+    },
+    "dim": {
+     "file": "out/work/floors/ward-flags/phoneUpright-ward-flags-2-dim.png",
+     "sha256": "7f4b2728455dfb945ccd4491428541efc76eaf65a9712c17ee589fe2119b2e73",
+     "bytes": 876356,
+     "ground": "no ground laid, the canvas cleared to 404040"
+    },
+    "grey": {
+     "file": "out/work/floors/ward-flags/phoneUpright-ward-flags-2-grey.png",
+     "sha256": "56190a0dff477ad910986cda941d86593e4a1f8b4916092eb341342d8bf43703",
+     "bytes": 880291,
+     "ground": "no ground laid, the canvas cleared to 808080"
+    },
+    "pale": {
+     "file": "out/work/floors/ward-flags/phoneUpright-ward-flags-2-pale.png",
+     "sha256": "a7d3fc8954235a2cd83d71f04e4f236a6ead0e72df9a795cece902d331fda159",
+     "bytes": 887174,
+     "ground": "no ground laid, the canvas cleared to c0c0c0"
+    },
+    "white": {
+     "file": "out/work/floors/ward-flags/phoneUpright-ward-flags-2-white.png",
+     "sha256": "fbd99f07ceb68bc00942f3eac8af859655213a49641b04466fefb77b1241850a",
+     "bytes": 903249,
+     "ground": "no ground laid, the canvas cleared to ffffff"
+    }
+   }
+  },
+  {
+   "view": "phoneSideways",
+   "capture": 1,
+   "tick": 64818,
+   "shows": [
+    "strike",
+    "pickup"
+   ],
+   "first_pictured_here": [
+    "strike"
+   ],
+   "size": [
+    2556,
+    1179
+   ],
+   "px_a_L": 77.1534,
+   "the_views_zoom": 1.25,
+   "the_ride_began_at_zoom": 0.75,
+   "shake": {
+    "x": -0.027995305688938564,
+    "y": 0.025325956873041677,
+    "roll": -0.0007710155707346401
+   },
+   "the_fight": {
+    "stage": "Castellan Vane fight",
+    "phase": 1,
+    "card": "V1",
+    "step": "strike"
+   },
+   "in_the_ring": {
+    "in_their_tell": 0,
+    "live": 1,
+    "lying": [
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "coin",
+     "coin",
+     "coin",
+     "pickup phial",
+     "pickup phial",
+     "chest",
+     "chest"
+    ]
+   },
+   "the_plate_brought_to_px": [
+    1370,
+    1370
+   ],
+   "px_inside_the_rings_line": 994520,
+   "px_of_them_the_plate_does_not_reach": 0,
+   "px_laid": 994520,
+   "px_of_them_where_the_game_laid_something": 112437,
+   "share_inside_the_rings_line_where_the_canvas_comes_through": 0.9387,
+   "px_off_inside_the_rings_line": 3309,
+   "share_off_inside_the_rings_line": 0.003327,
+   "px_in_a_thousand_off_inside_the_rings_line": 3.3,
+   "over_the_bound_set_aside": false,
+   "px_off_in_the_cut": null,
+   "px_off_in_the_whole_still": 3309,
+   "px_laid_whose_line_is_at_its_top_before_dim": 958,
+   "most_slope": 1.0,
+   "least_slope": 0.0,
+   "marks": [
+    {
+     "id": 1418,
+     "attack": "Gate Sweep",
+     "owner": "boss",
+     "phase": "live",
+     "shape": "sector",
+     "px_measured": 2689,
+     "px_of_the_shape_inside_the_rings_line": 40387,
+     "off_its_ground_on_the_games_own": 37.8,
+     "off_its_ground_on_the_plate": 26.1,
+     "lighter_than_its_ground_on_the_games_own": 37.3,
+     "lighter_than_its_ground_on_the_plate": 25.3,
+     "the_ground_under_it_the_games_own_mean": [
+      170.3,
+      132.8,
+      68.0
+     ],
+     "the_ground_under_it_the_plate_mean": [
+      187.3,
+      151.6,
+      124.3
+     ]
+    }
+   ],
+   "the_cut": [
+    954,
+    430,
+    1606,
+    830
+   ],
+   "cut_about": "strike",
+   "stills": {
+    "game": {
+     "file": "out/work/floors/ward-flags/phoneSideways-ward-flags-1-game.png",
+     "sha256": "a6e5b258bcd062a8395985c78a0ace3331cd6e949b998d34ef49e8c52d59ed6a",
+     "bytes": 8169364,
+     "ground": "the game's own painter of the ground"
+    },
+    "black": {
+     "file": "out/work/floors/ward-flags/phoneSideways-ward-flags-1-black.png",
+     "sha256": "e5543b434c8903140b74df89274b1d4d5470f296421b12491fab5ffd7ddae702",
+     "bytes": 892893,
+     "ground": "no ground laid, the canvas cleared to 000000"
+    },
+    "dim": {
+     "file": "out/work/floors/ward-flags/phoneSideways-ward-flags-1-dim.png",
+     "sha256": "bc26efe5e7dd45a3b5c1d226a87a3927844b40324555eff5a8c21b837349e456",
+     "bytes": 890762,
+     "ground": "no ground laid, the canvas cleared to 404040"
+    },
+    "grey": {
+     "file": "out/work/floors/ward-flags/phoneSideways-ward-flags-1-grey.png",
+     "sha256": "b2f72aa97ab059addc870bead0225c99d07ce88010dbb82e427058e9563b1bf8",
+     "bytes": 893936,
+     "ground": "no ground laid, the canvas cleared to 808080"
+    },
+    "pale": {
+     "file": "out/work/floors/ward-flags/phoneSideways-ward-flags-1-pale.png",
+     "sha256": "5a63a149cd646959fba81ea5842b951a784fc866fa77870d4ccf8987f0ff7dcc",
+     "bytes": 896326,
+     "ground": "no ground laid, the canvas cleared to c0c0c0"
+    },
+    "white": {
+     "file": "out/work/floors/ward-flags/phoneSideways-ward-flags-1-white.png",
+     "sha256": "614bfdb357e23b3008bd5d05a8d9aaa5e52ea61787c7df57bf376102f4d8cf54",
+     "bytes": 893857,
+     "ground": "no ground laid, the canvas cleared to ffffff"
+    }
+   }
+  },
+  {
+   "view": "phoneSideways",
+   "capture": 2,
+   "tick": 64917,
+   "shows": [
+    "warning",
+    "pickup"
+   ],
+   "first_pictured_here": [
+    "warning"
+   ],
+   "size": [
+    2556,
+    1179
+   ],
+   "px_a_L": 77.1534,
+   "the_views_zoom": 1.25,
+   "the_ride_began_at_zoom": 0.75,
+   "shake": {
+    "x": 0,
+    "y": 0,
+    "roll": 0
+   },
+   "the_fight": {
+    "stage": "Castellan Vane fight",
+    "phase": 1,
+    "card": "V1",
+    "step": "tell"
+   },
+   "in_the_ring": {
+    "in_their_tell": 1,
+    "live": 0,
+    "lying": [
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "gem",
+     "coin",
+     "coin",
+     "coin",
+     "pickup phial",
+     "pickup phial",
+     "chest",
+     "chest"
+    ]
+   },
+   "the_plate_brought_to_px": [
+    1370,
+    1370
+   ],
+   "px_inside_the_rings_line": 922706,
+   "px_of_them_the_plate_does_not_reach": 0,
+   "px_laid": 922706,
+   "px_of_them_where_the_game_laid_something": 171673,
+   "share_inside_the_rings_line_where_the_canvas_comes_through": 0.9207,
+   "px_off_inside_the_rings_line": 54541,
+   "share_off_inside_the_rings_line": 0.05911,
+   "px_in_a_thousand_off_inside_the_rings_line": 59.1,
+   "over_the_bound_set_aside": true,
+   "px_off_in_the_cut": 51859,
+   "px_off_in_the_whole_still": 54541,
+   "px_laid_whose_line_is_at_its_top_before_dim": 1736,
+   "most_slope": 1.0,
+   "least_slope": 0.0,
+   "marks": [
+    {
+     "id": 1419,
+     "attack": "Gate Sweep",
+     "owner": "boss",
+     "phase": "tell",
+     "shape": "sector",
+     "px_measured": 30647,
+     "px_of_the_shape_inside_the_rings_line": 40388,
+     "off_its_ground_on_the_games_own": 30.7,
+     "off_its_ground_on_the_plate": 17.6,
+     "lighter_than_its_ground_on_the_games_own": 27.9,
+     "lighter_than_its_ground_on_the_plate": 10.7,
+     "the_ground_under_it_the_games_own_mean": [
+      148.9,
+      132.5,
+      46.5
+     ],
+     "the_ground_under_it_the_plate_mean": [
+      183.3,
+      148.8,
+      120.2
+     ]
+    }
+   ],
+   "the_cut": [
+    952,
+    359,
+    1604,
+    759
+   ],
+   "cut_about": "warning",
+   "stills": {
+    "game": {
+     "file": "out/work/floors/ward-flags/phoneSideways-ward-flags-2-game.png",
+     "sha256": "3ee2a5042a2b5d239f7e1153b22e0232ceb70bfc372c96c95a4b43b785afae6b",
+     "bytes": 8135591,
+     "ground": "the game's own painter of the ground"
+    },
+    "black": {
+     "file": "out/work/floors/ward-flags/phoneSideways-ward-flags-2-black.png",
+     "sha256": "65f90acf617a2fcf10189003d9a48c1c994830586008ce01f7ee7bd65cc828c7",
+     "bytes": 836007,
+     "ground": "no ground laid, the canvas cleared to 000000"
+    },
+    "dim": {
+     "file": "out/work/floors/ward-flags/phoneSideways-ward-flags-2-dim.png",
+     "sha256": "d7dc0dee0e5dc38ce4a41ee18815c42478832534dd1a05bac290a8c83aa39976",
+     "bytes": 837860,
+     "ground": "no ground laid, the canvas cleared to 404040"
+    },
+    "grey": {
+     "file": "out/work/floors/ward-flags/phoneSideways-ward-flags-2-grey.png",
+     "sha256": "b935bc83adc9dca3d4f090b4e63bba729489eef8feeb29f2d9feb9369f8804ca",
+     "bytes": 837274,
+     "ground": "no ground laid, the canvas cleared to 808080"
+    },
+    "pale": {
+     "file": "out/work/floors/ward-flags/phoneSideways-ward-flags-2-pale.png",
+     "sha256": "60c058592242e57e28eead291b657f18116cc19cd967f2618853d9b85b7b87ea",
+     "bytes": 824922,
+     "ground": "no ground laid, the canvas cleared to c0c0c0"
+    },
+    "white": {
+     "file": "out/work/floors/ward-flags/phoneSideways-ward-flags-2-white.png",
+     "sha256": "f93aa4f455b8db035ffa73705fbad8bd963d8d76f41c04d9f9947eabd7010a2d",
+     "bytes": 821086,
+     "ground": "no ground laid, the canvas cleared to ffffff"
+    }
+   }
+  }
+ ],
+ "the_bound_set_aside": {
+  "by": "the lead, fb115 of Dec 13, 2026, 7:48 PM MT, (1)",
+  "his_words": "Your bound of 0.005 is SET ASIDE BY MY WORD for this ONE sheet of this working look, and for nothing else",
+  "OFF_MOST": 0.005,
+  "captures_over_it": 5,
+  "captures": 10,
+  "the_cause": "UNKNOWN",
+  "the_keepers_row_for_the_find": "O3852",
+  "every_page_says": [
+   "SET ASIDE BY THE LEAD",
+   "fb115",
+   "IN A THOUSAND",
+   "THE CAUSE IS UNKNOWN",
+   "NO STILL OF THE GAME"
+  ],
+  "MARK": [
+   0,
+   255,
+   255
+  ]
+ },
+ "the_draws_probe": {
+  "file": "out/work/floors/ward-flags-draws/SUMS-ward-flags-draws.json",
+  "sha256": "91ba69947ad5bbcd9d12909721b99427cf56e20d128e0d34b70e90f597b3f989",
+  "made": "node tests/world/floors/dev/ward-flags-draws.mjs --tree db56c6067615d968d25898a69eaac81061d37a7c --view ipad",
+  "sums": 45,
+  "draws": 70,
+  "not_held": [],
+  "exit": 0
+ },
+ "picks": {
+  "TOL": 3,
+  "OFF_MOST": 0.005,
+  "SEEN": 0.5,
+  "SEEN_LEAST": 0.5,
+  "PAGE_FILL": 0.8,
+  "CUT": [
+   652,
+   400
+  ],
+  "S_LEAST": 0.2,
+  "INSIDE_PX": 3,
+  "WHOLE_WIDE": 652,
+  "the_plates_square": {
+   "from": "assets-src/floor-la1/prompts/ward take 1 input.json",
+   "box_of_the_view": [
+    324,
+    136,
+    1724,
+    1536
+   ],
+   "the_rings_middle_px": [
+    1024.0,
+    1031.5
+   ],
+   "px_a_L": 78.8275567533569
+  }
+ },
+ "pictures_weighed_a_block_a_page_B": [
+  [
+   201076,
+   737031
+  ],
+  [
+   731298,
+   534188,
+   532336
+  ],
+  [
+   629428,
+   456385,
+   528929,
+   391556
+  ],
+  [
+   410064,
+   556497
+  ]
+ ],
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "pages": [
+  {
+   "file": "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones, fourteenth sheet, take 12 under the game's own warning, strike and pickup, page 1 of 4 - 1374x5318.jpg",
+   "bytes": 2758090,
+   "quality": 92,
+   "size": [
+    1374,
+    5318
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones, fourteenth sheet, take 12 under the game's own warning, strike and pickup, page 2 of 4 - 1374x5033.jpg",
+   "bytes": 2642106,
+   "quality": 92,
+   "size": [
+    1374,
+    5033
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones, fourteenth sheet, take 12 under the game's own warning, strike and pickup, page 3 of 4 - 1374x7033.jpg",
+   "bytes": 2998659,
+   "quality": 92,
+   "size": [
+    1374,
+    7033
+   ]
+  },
+  {
+   "file": "Dusk Knight - Working - Land 1 Borderland Keep, the lord's ward of flagstones, fourteenth sheet, take 12 under the game's own warning, strike and pickup, page 4 of 4 - 1374x3487.jpg",
+   "bytes": 1730209,
+   "quality": 92,
+   "size": [
+    1374,
+    3487
+   ]
+  }
+ ]
+}
