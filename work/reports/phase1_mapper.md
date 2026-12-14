@@ -1,5 +1,39 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 14, 2:19 AM MT: REV 341 PUSHED AND HANDED IN (f9aa5c20086876c15c08c21244d1add0f1126bc5 on agent/phase2-map); picks 2863 to 2866 dealt (floor readers 1, 8, 3, 4); the mails of 1:49 AM to 2:17 AM saved whole, NOT YET LEDGERED
+
+Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in the game; the picks below are the keeper's own, of the list alone, each with its reason.
+
+- Free disk 3567 MB at the writing of this record (MEASURED).
+- The record before this one: 802e1bef788eac3ace0d8195de8b528a9efbfc7a on agent/parts, pushed 1:51 AM MT, Dec 14 and read back at the source.
+- REV 341 (MEASURED): one commit f9aa5c20086876c15c08c21244d1add0f1126bc5 over rev 340 0bad0e0e1a52a895f37d3686897606daba991114 on agent/phase2-map; pushed 2:16 AM MT, Dec 14 (clock read in the call of the push); read back at the source by ls-remote; main 48c727d8190b75617725200e34f229c76987478a by ls-remote at 2:07 AM, at 2:16 AM before the push and after it; the trailer check from that full sha to HEAD, 50 commits, none with an empty field; no fetch, no merge. The store: 3,861 rows, 1,589 open, 2,272 closed, md5 1757dbd460def6d4db10484186a450e0, by script. Files: work/OWED.md 27,972,108 B, work/OWED-LEFT.md 25,613,672 B, work/OWED-LEFT-2.md 4,486,423 B, work/OWED-LEFT-3.md 22,489,470 B. Brandon's column 78 after the turn of kp162, 116 before, by the script of the store.
+- THE HAND-IN went to the lead at 2:18 AM MT, Dec 14, 14 lines, delivered (MEASURED by the answer of the send; my copy m808).
+- MEASURED BY ME by the answer of each send: pick 2863 (floor reader 1), pick 2864 (floor reader 8), the letters to the boss roles builder and the cards builder, pick 2865 (floor reader 3, 2:05 AM), pick 2866 (floor reader 4, 2:11 AM): each delivered.
+
+### MY PICKS of this stretch that reach a row or the list (each with its reason)
+
+- THE NEW ROW of the lead's kp167 (3) (the page's list of stand-ins does not name the stand-ins written in the carried layouts; under the apps builder; no mark) is O3873; its opening is with floor reader 4 (LOT DGX), who also reads whether O1503 holds it. Reason: the lead orders one new row; the number is the next free one of my ledger.
+- THE NEW ROW of the lead's kp168 (3) (the head of the root ASSETS.md at l.18 states the withdrawn rule of Dec 3; under the tools builder; no mark) is O3874, OPEN FROM MY LINE TO THE LEAD so that the tools builder need not wait for the push of rev 342; its opening goes to floor reader 10. MEASURED by my search of the store of rev 341, my ledger and the files of the rows set aside: no row holds l.18 of that head; the kin beside it are O3818, O2084, O3504 and O3511.
+- O3082 closes at rev 342 as a double of O2765 in floor reader 4's close line (LOT DGW), by the lead's kp167 (1); my earlier pick that the close waits on three mended clauses is overtaken by that word; the knight marker's clause is worked in.
+- kp164 (4), row O2803, my one line to the lead: no word of his is asked. The owner is told by my letter to the kit builder; the laying in the five screens I ask of the apps builder direct, a row only if none of his holds it; the line of the close is the row's own test file with both expected fails turned, K1's to give. Reason: each of floor reader 5's three lines is inside my piece or is another owner's to answer direct (rule 24).
+- O3866 at rev 342: the end of the lead's el216a laid as he wrote it; the Blight doubt closed with AS PLANNED BY READING and his pick of el217a (5); floor reader 9's three points NOT READ or NOT MEASURED and the extra HP of the first Ride held as they are.
+- O3868 at rev 342: its owner is the boss roles builder, by his own line (MINE by the piece); the cards builder owns the file of the words and would lend a line. A second name on the file of the move (floor reader 3, LOT DGQ) is noted UNKNOWN.
+- The two words of the close of O1784 are given to the comment by name in one clause at its foot at rev 342 (floor reader 4, LOT DFQ). B117a waits on the finder's line; the made control of B62p is laid on no seat before the owner's line.
+
+### MY FAULTS of this stretch
+
+- The closes of O2700 and O1938 are not written in rev 341; they are of rev 342.
+- The record's push stood 28 minutes behind the one before it, and the mails of 1:49 AM to 2:17 AM are saved whole but not ledgered: the ledger's lines follow in the next record.
+- Twice in this stretch I printed a search too wide to read (a search of the store for the root file's name; the keys of the store). No harm to a file; the time was lost.
+
+### NOT DONE
+
+- The ledger of batch 1839 (some fifty mails).
+- The planning batch as a file (kp152 (5)), a push of its own; floor reader 8's file of 24 lines is in hand.
+- The one look in my ledger for the owner of the line of the game of ROW B.
+- The ONE letter to K1; the letters to the app's builder, the riders builder, the floors builder, the kit builder, the knight painter (O1784, O1550), the bodies builder (O1329), the tools builder (O3874), floor reader 2, the sample mapper, the scene builder and the finder of B117a.
+- lb279: one line under O1264 when the forward head stands.
+
 ## Dec 14, 1:50 AM MT: the readers served: picks 2859 to 2862 dealt (floor readers 7, 4, 5, 10); forty-odd mails of 1:26 AM to 1:49 AM ledgered whole (batches 1836 to 1838); the closes of rev 341 written and tried by script, the rev not yet built or pushed
 
 Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in the game; the picks below are the keeper's own, of the list alone, each with its reason.
