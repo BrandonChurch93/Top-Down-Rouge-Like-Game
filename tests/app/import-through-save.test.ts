@@ -81,7 +81,17 @@ function toImport(core: Core): void {
   expect(core.act(OPEN_IMPORT), 'Import opens').toBe('screen');
   expect(core.screen().id).toBe(SCREEN);
 }
-const view = (core: Core): ImportView => core.view() as ImportView;
+/**
+ * The view Import Save KEEPS. At its door the core tells the two save prompts, beside the view each keeps, what it
+ * tells the Settings of the save (the keeper's row O3951; src/app/core.ts, `view`; the plan's rows of the Save
+ * status, game-plan/STORES.md l.932 and game-plan/GAME-PLAN-settings.md l.67). The fields it tells are taken out
+ * here BY NAME (two names of the code, typed) and no other is: a field that no one named still fails every clause
+ * below that holds the whole view. What the door tells of the save, those fields and nothing else, is held by
+ * tests/app/save-scope-behind-prompts-road.test.ts.
+ */
+const TOLD_OF_THE_SAVE = ['save', 'scope'];
+const view = (core: Core): ImportView =>
+  Object.fromEntries(Object.entries(core.view() as object).filter(([field]) => !TOLD_OF_THE_SAVE.includes(field))) as unknown as ImportView;
 const stored = (at: Page): string => JSON.stringify([...at.map.entries()].sort());
 
 describe('OWED O355, SCREENS-menus.md l.547: the box of Import Save takes a code', () => {
