@@ -72,36 +72,39 @@ async function launch(window: string, map: Map<string, string>): Promise<Page> {
   const doors = { riding: () => core.state() !== null && core.state()!.run.end === null, tell: (fault: unknown) => { told.push(fault); }, halt: () => core.halt() };
   return { saves, core, map, told, launched: () => launches, frame: () => underCatch(doors, () => { core.frame(frameS()); }) };
 }
+/** The one place of a weapon's slot that the rules' door of a take-up lays anew (src/sim/contract/types.ts, `Slot`). */
+const LAID_ANEW = 'own';
 /**
- * What a take-up keeps to the letter, each at its own place of the state (game-plan/GAME-PLAN-exact-rules.md
- * l.125, H4: "Resume restores the saved wave clock, health, build, position, facing, XP and gold"; "Preserve
- * depleted revive charges"; J23's spent charge). LEFT OUT, and nothing else of the build: the `own` of each
- * weapon's slot (src/sim/contract/types.ts, `Slot`: "The weapons module's own timers and counters for this
- * slot."), which the rules' door of a take-up lays anew; measured on the quiet field on Dec 14, 2026, four
- * places of the first weapon's: startAt, side, circle, faced. The hash asked beside this holds them.
+ * The hash of the state of a ride WHOLE, by the rules' own hash as this file asked it before the door was turned,
+ * with what the rules' door of a take-up lays anew LEFT OUT BY NAME and nothing else: `LAID_ANEW` of each weapon's
+ * slot, laid empty in a copy, so that it is the same on both sides of a compare. The door (src/sim/loop/sim.ts,
+ * `resumeRide`) calls each module's own clause of a take-up and lays nothing itself; with the modules this file
+ * rides with (`quietField`) the places that differ after it were measured on Dec 14, 2026: four, all of the first
+ * weapon's (startAt, side, circle, faced), and no other. Every other place the hash holds is asked as the store
+ * holds it (game-plan/GAME-PLAN-exact-rules.md l.125, H4:
+ * "Resume restores the saved wave clock, health, build, position, facing, XP and gold";
+ * "Restore existing loot and ground chests without duplication"; "keep the encounter cursor";
+ * "Preserve depleted revive charges"; "A cleared boss does not restart"; J23's spent charge).
+ * The enemies, the director and the boss ride here in their stubs: what H4 has their clauses place, respawn and
+ * replay anew at a take-up is not of this file.
  */
-const named = (state: State) => ({
-  clock: state.clock,
-  health: [state.rider.hp, state.rider.maxHp],
-  build: { ...state.build, weapons: state.build.weapons.map((slot) => ({ item: slot.item, rank: slot.rank, form: slot.form, since: slot.since })) },
-  position: state.rider.pos,
-  facing: state.rider.facing,
-  xp: state.xp,
-  gold: state.gold,
-  revives: state.rider.reviveLeft,
-  charges: state.charges,
-});
+const kept = (state: State): string => {
+  const copy = structuredClone(state);
+  for (const slot of copy.build.weapons) slot[LAID_ANEW] = {};
+  return hashState(copy);
+};
 /**
- * What a page opened on a copy of the store is offered of the ride: why it was kept, its tick and its hash; what
- * the plan names as kept (`named`); and `taken`, the hash of that state as the rules' own door of a take-up from
- * the store lays it (row O158; src/sim/loop/sim.ts `resumeRide`; exact-rules l.125, H4, orders the field laid
- * anew there), called here on a copy with the modules the page rides with. Null where none can be taken up.
+ * What a page opened on a copy of the store is offered of the ride: why it was kept, its tick and its hash; `kept`,
+ * the hash of the state the store holds, whole but for what the door lays anew; and `taken`, the hash of that state
+ * as the rules' own door of a take-up from the store lays it (row O158; src/sim/loop/sim.ts `resumeRide`;
+ * exact-rules l.125, H4, orders the field laid anew there), called here on a copy with the modules the page rides
+ * with. Null where none can be taken up.
  */
-async function offered(map: Map<string, string>): Promise<{ why: string; tick: number; hash: string; named: ReturnType<typeof named>; taken: string } | null> {
+async function offered(map: Map<string, string>): Promise<{ why: string; tick: number; hash: string; kept: string; taken: string } | null> {
   const opened = await createSaves({ door: memoryDoor(new Map(map)) }).open();
   if (opened.run.kind !== 'ready') return null;
   const state = opened.run.state;
-  return { why: opened.run.why, tick: state.clock.tick, hash: hashState(state), named: named(state), taken: hashState(resumeRide(structuredClone(state), quietField()).state) };
+  return { why: opened.run.why, tick: state.clock.tick, hash: hashState(state), kept: kept(state), taken: hashState(resumeRide(structuredClone(state), quietField()).state) };
 }
 /** The ride that stands under Pause rides on, and the loop throws at its next step: what the page is left as. The tick the ride stood at when it threw. */
 async function thrown(at: Page): Promise<number> {
@@ -165,7 +168,7 @@ describe('O1748, BUILD-55 2 (d): a ride that throws again from its checkpoint do
     expect(second.core.act(RESUME), 'RESUME takes the ride up').toBe('screen');
     expect(second.core.state(), 'the ride taken up is on hand').not.toBeNull();
     expect(hashState(second.core.state()!), 'the ride stands as the rules\' door of a take-up lays what the store holds').toBe(checkpoint!.taken);
-    expect(named(second.core.state()!), 'what H4 names stands as the store holds it').toEqual(checkpoint!.named);
+    expect(kept(second.core.state()!), 'the ride stands whole as the store holds it, less what the door lays anew').toBe(checkpoint!.kept);
 
     // THROW AGAIN, from its checkpoint.
     const secondAt = await thrown(second);
