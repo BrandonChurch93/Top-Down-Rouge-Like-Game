@@ -198,6 +198,18 @@ function ruledLaid(src: string, ruled: readonly string[]): string[] {
   return [...ruled];
 }
 
+/**
+ * The baked parts of a tree that hold no trail (`marks.json` beside the part.json), for the clause of the sources below.
+ * PICK (row O3841 of work/OWED.md, Dec 13, 2026, 4:59 PM MT; rule 24 (1), the seat's own test): the clause of each baked
+ * part that asks its trail stands inside `if (existsSync(marksFile))`, so a baked part with no marks.json passed it
+ * having asked nothing of the trail (the maker lets such a part through too: assets-src/body-common/bake.py l.70).
+ * Every baked part holds its trail, by name. UNDO: take out this function, its two cases and the one case of the
+ * sources that calls it; the clauses that stood before are not touched.
+ */
+function noTrail(src: string, dirs: readonly string[]): string[] {
+  return dirs.filter((d) => !existsSync(join(src, d, 'marks.json')));
+}
+
 describe('the ruled parts a tree lays for the clauses of the baked sources to look at (row O3353)', () => {
   /** A folder under the system's temp place, made and removed here, with a part.json for each name given. */
   const tree = (laid: readonly string[], ask: (src: string) => void): void => {
@@ -220,6 +232,29 @@ describe('the ruled parts a tree lays for the clauses of the baked sources to lo
   });
   it('a tree that lays some of the ruled parts is NOT RUN FOR THE TREE too', () => {
     tree(['a'], (src) => expect(() => ruledLaid(src, ['a', 'b'])).toThrow(`NOT RUN FOR THE TREE: ${join(src, 'b', 'part.json')} is not laid`));
+  });
+});
+
+describe('the baked parts of a tree that hold no trail (row O3841)', () => {
+  /** A folder under the system's temp place, made and removed here: a part.json for each name, and a marks.json for those of `trailed`. */
+  const tree = (laid: readonly string[], trailed: readonly string[], ask: (src: string) => void): void => {
+    const src = mkdtempSync(join(tmpdir(), 'dusk-baked-trail-'));
+    try {
+      for (const d of laid) {
+        mkdirSync(join(src, d));
+        writeFileSync(join(src, d, 'part.json'), '{}');
+        if (trailed.includes(d)) writeFileSync(join(src, d, 'marks.json'), '{}');
+      }
+      ask(src);
+    } finally {
+      rmSync(src, { recursive: true, force: true });
+    }
+  };
+  it('a tree whose every part holds its marks.json names none', () => {
+    tree(['a', 'b'], ['a', 'b'], (src) => expect(noTrail(src, ['a', 'b'])).toEqual([]));
+  });
+  it('a part with a part.json and no marks.json is named, and it alone', () => {
+    tree(['a', 'b'], ['a'], (src) => expect(noTrail(src, ['a', 'b'])).toEqual(['b']));
   });
 });
 
@@ -302,6 +337,12 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     });
   }
 
+  // ROW O3841 (noTrail, above): the clause of the trail in the case of each part is asked only where a marks.json stands
+  it('every baked part holds its trail: a marks.json beside its part.json', () => {
+    ruledLaid(SRC, RULED);
+    expect(noTrail(SRC, withWordOf.map((p) => p.dir)), 'baked, and no marks.json: the trail of its baked keys is asked of nothing').toEqual([]);
+  });
+
   // THE FIGURE OF THE LEDGER (the lead, Dec 6, 2026, 12:49 AM MT: "the megabytes MEASURED by the ledger before and
   // after ... Red first where a test can hold it (the figure of the ledger ...)"). The record is written by
   // `python3 assets-src/body-common/baked-proof.py ledger <two|baked>` on a tree where the packer, the levels and the
@@ -345,6 +386,18 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     }
   });
 
+  /**
+   * THE PARTS THE PACK CUTS AT ANOTHER SIZE THAN THE RECORD'S: their bytes are not judged below until the record is
+   * made anew over that pack. Each line opens with its date, as OWED's, and names its row and what is owed.
+   * PICK (row O3841 of work/OWED.md, Dec 13, 2026, 4:59 PM MT; rule 24 (1), the seat's own test): the case below
+   * passed over a part of the record the pack does not name and over a part cut at another size, and asked at its end
+   * only that one part or more was held. Now a part of the record the pack does not name is red (the record is made
+   * of a pack), and the parts at another size are these lines, name for name: a part at another size with no line
+   * is red, and so is a line whose part stands at the record's size. UNDO: take out this list, the two lists the
+   * case fills and its three last lines; the clauses that stood before are not touched.
+   */
+  const OTHER_SIZE: Record<string, string> = {
+  };
   it('the pack of this tree agrees with the ledger\'s record: each part\'s frames on the side the pack\'s word says, and its sheets\' bytes the record\'s of one lay where it is cut at the record\'s size', () => {
     const packFile = resolve('public/assets/la1/pack.json');
     const led = JSON.parse(readFileSync(LEDGER, 'utf8')) as Ledger;
@@ -352,9 +405,10 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     const pack = JSON.parse(readFileSync(packFile, 'utf8')) as { parts: Record<string, { sizeL: number; pxPerL: number; edge?: string }>; frames: Record<string, unknown>; groups: Record<string, { memoryBytes: number }> };
     let held = 0;
     const lays = new Set<string>();
+    const notNamed: string[] = [], otherSize: string[] = [];
     for (const [name, part] of Object.entries(led.parts)) {
       const said = pack.parts[name];
-      if (said === undefined) continue;
+      if (said === undefined) { notNamed.push(name); continue; }
       const side = said.edge === 'baked' ? part.baked : part.two;
       const names = Object.keys(pack.frames).filter((n) => n.startsWith(`${name}/`));
       // A PART AHEAD OF THE RECORD (AHEAD): its head's layers were cut after the record was made, and the record is
@@ -381,11 +435,15 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
         expect(`${name} ${bytes}: ${lay}`, `the record says ${side.bytes}${before ? `, before ${before.bytes}` : ''}`).not.toBe(`${name} ${bytes}: neither`);
         // a side the record holds no `Before` of was not moved by the new lay or was not measured on it: it tells no lay
         if (before !== undefined && lay !== 'either') lays.add(lay);
-      }
+      } else otherSize.push(name);
       held++;
     }
     expect(held).toBeGreaterThan(0);
     // ONE PACK, ONE LAY: no pack holds some parts of the record and some of the record before
     expect([...lays].sort().join(' and ')).not.toBe('before and now');
+    // ROW O3841 (OTHER_SIZE, above): what the case passed over is said, by name
+    for (const why of Object.values(OTHER_SIZE)) expect(why).toMatch(/^[A-Z][a-z]{2} \d{1,2}, \d{4}, \d{1,2}:\d{2} [AP]M MT, \S/);
+    expect(notNamed, 'the record names it and the pack of this tree does not').toEqual([]);
+    expect(otherSize.sort(), 'cut at another size than the record\'s: its bytes are not judged; each such part has its line of OTHER_SIZE, and no other part has one').toEqual(Object.keys(OTHER_SIZE).sort());
   });
 });
