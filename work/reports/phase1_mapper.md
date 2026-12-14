@@ -1,5 +1,40 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 14, 9:38 AM MT: REVS 352 AND 353 ARE PUSHED AND HANDED IN; rev 353 is 9e508be5 on agent/phase2-map (9:31 AM); picks 2931 to 2937 dealt; rev 354 is being gathered
+
+Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in this stretch.
+
+- Free disk 1589 MB at the writing of this record (MEASURED).
+- The record before this one: 3f1dbc4ec8ca270f1f720e7b1c9b4211025d515e on agent/parts. THIS RECORD HAD NO ENTRY FOR REV 352 UNTIL NOW: my fault, said in its hand-in.
+- THE TWO REVS, each ONE commit over the one before, each on agent/phase2-map, each pushed, read back by `git ls-remote origin` and handed in by its full sha; main was 48c727d8190b75617725200e34f229c76987478a at every reading (MEASURED by `git ls-remote origin`, twice a rev); the trailer check from that sha to HEAD before each push, 61 and 62 commits, none without (MEASURED); no fetch and no merge of main under the list's head:
+  - rev 352, e5480a3c50308f711c5cdc7df778a560d150784a, pushed 9:05 AM MT; frozen 8:54 AM; 3,922 rows, 1,644 open, 2,278 closed; new O3933; ONE CLOSE, O3894, on the lead's kp178 (3), which came after the freeze and orders the close at that rev. Handed in by my letter m919.
+  - rev 353, 9e508be580ef36c012421f783545bf46ea766ce1, pushed 9:31 AM MT; frozen 9:15 AM; 3,924 rows, 1,646 open, 2,278 closed; new O3934 and O3935, both NOT BUILT, not marked; no close; no column moved; the owner set anew on O3928; the cell anew on 10 rows; the page 28,393,788 B, OWED-LEFT.md 27,798,971 B, OWED-LEFT-2.md 4,771,658 B, OWED-LEFT-3.md 28,177,800 B (MEASURED against the blobs of the commit). Handed in by my letter m926.
+- The mark of the first ten minutes stands on 71 open rows, none gained and none ended (MEASURED by script against the store of rev 352).
+- MEASURED BY ME by the answer of each send: picks 2931 to 2937 to the floor readers, six lots each; each reader who came whole was served inside ten minutes of his line.
+
+### MY PICKS of this stretch
+
+- THE ROW OF THE LEAD'S pr343 (1) is O3735 (the Stable) with its Store half, O3821: one line on each, the apps builder as finder.
+- ROW O3934 (the case more for the NEW tag and the Confirm, the lead's pr342 (2), kp179, pr343 (3)) STAYS ONE ROW, re-aimed, not dropped; its cell written from pr343; the opening not yet mended (a reader's eight mends are in hand, of rev 354).
+- ROW O3910 keeps the red of the badge test; the closed row O3063 bears one line that points there.
+- ROW O3927 keeps the owner field NO OWNER NAMED: four owners stand in its cell, the list holds one name a row.
+- ROW O1978 is not closed by me on the lead's kp178 (3): the form of my pick is laid; the close is his to say.
+- THE LEAD'S cm276 (3) goes as one line on a row only where a reader says YES of its ground; no line on an UNKNOWN.
+- A PICK TURNED: I told the lead in m919 one clause on row O3676 and no new row for the enemies builder's find of 9:03 AM; on floor reader 10's reading (the practice of the row's own cell; the test file no path of main, STATED by him) it is ONE NEW ROW, O3936, set aside 9:30 AM for rev 354, the enemies builder, NOT BUILT. Told to the lead in m926.
+
+### MY FAULTS of this stretch
+
+- The cell of row O3910 at rev 352 bore a green ride its rider had voided two minutes after the freeze; turned at rev 353.
+- The commit of rev 352 says nine of eleven cells are a reader's whole cell: counted by hand, not by the script.
+- I set row O3934 aside in words the lead's kp179 overtook four minutes later.
+- I dealt floor reader 7 the enemies builder's line of 8:21 AM as a line with no row, though row O3932 held it; told to him in pick 2935.
+- Rev 352 names the hour of one reading of main without zone or day; written whole at rev 353.
+- Twenty-eight proposed cells and lines are not laid at rev 353; section 6 of the page names each.
+
+### NOT DONE, MINE
+
+- Those twenty-eight; the sheets that came after 9:15 AM; the sweep for the lead's kp175 (4); the look list as a section; the one cell of pr327 on row O3743 (the line is not in my hand); the letter owed to the prober.
+
 ## Dec 14, 8:47 AM MT: REVS 347 TO 351 ARE PUSHED AND HANDED IN; rev 351 is bdb79b8d on agent/phase2-map (8:39 AM); picks 2914 to 2930 dealt; rev 352 is being gathered
 
 Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in this stretch.
