@@ -363,7 +363,7 @@ def la1_middles():
     """The middle hue and saturation of LA1's ruins' stone and moss. The file is read from the tree, or, in a
     clone that does not hold the references' pictures, from the commit that stands (never written)."""
     path = os.path.join(ROOT, LA1)
-    data = open(path, 'rb').read() if os.path.exists(path) else subprocess.run(['git', '-C', ROOT, 'show', 'HEAD:' + LA1], check=True, stdout=subprocess.PIPE).stdout
+    data = open(path, 'rb').read() if os.path.exists(path) else subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-C', ROOT, 'show', 'HEAD:' + LA1], check=True, stdout=subprocess.PIPE).stdout
     la = np.asarray(Image.open(io.BytesIO(data)).convert('RGB'))
     px = np.concatenate([la[y0:y1, x0:x1].reshape(-1, 3) for x0, y0, x1, y1 in LA1_BOXES])
     return middles(px), hashlib.sha256(data).hexdigest(), spread(px)

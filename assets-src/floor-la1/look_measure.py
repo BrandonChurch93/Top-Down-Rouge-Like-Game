@@ -37,7 +37,7 @@ HUE_BINS = [(20, 30), (30, 40), (40, 50), (50, 60)]
 
 def la1():
     """The approved LA1's meadow at the wide window's pixels a L (uint8 RGB), read from the commit."""
-    b = subprocess.run(['git', '-C', ROOT, 'show', 'HEAD:' + LA1], check=True, capture_output=True).stdout
+    b = subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-C', ROOT, 'show', 'HEAD:' + LA1], check=True, capture_output=True).stdout
     im = Image.open(io.BytesIO(b)).convert('RGB').crop(LA1_BOX)
     f = WIDE_PX_PER_L / LA1_PX_PER_L
     return np.asarray(im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS))

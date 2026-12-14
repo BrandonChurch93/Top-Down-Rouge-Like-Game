@@ -347,3 +347,11 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 - OWED: the scripts of this folder named in `OLD` of `tests/world/floors/git-words.test.ts`. A SCRIPT OF `OLD` IS NOT RUN BEFORE ITS CURE; one that loads an old one is run only under the counter written in `../floor-la1/RECIPE.md`.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+## ROW O3855, THE REST (Dec 14, 2026): THE 4 SCRIPTS OF THIS FOLDER THAT WERE OWED THE TWO WORDS ARE CURED; `OLD` IS EMPTY AND HELD EMPTY. NO TAKE; NO PICTURE MOVES; NOTHING CUT INTO A PIECE OF THE REPO; NONE OF THEM WAS RUN
+
+- CURED, each call of git given `-c gc.auto=0 -c maintenance.auto=false`, one line a call: `proof_sixth.py`, `proof_seventh.py`, `take13_input.py`, `take16_input.py`. Turned by one script of sed with the other folders' scripts, 51 in all; the whole of it, its counts, its sums and the failing test first are told in `../floor-la1/RECIPE.md`.
+- NOT RUN: none of the 4, before its cure or after it. Each text was parsed (python `ast.parse`), which is no run: the first run of each after this head is its proof.
+- THE LINE ABOVE, "A SCRIPT OF `OLD` IS NOT RUN BEFORE ITS CURE", binds no more: the list is empty. It stays as it lies.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

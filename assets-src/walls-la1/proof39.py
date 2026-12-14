@@ -76,7 +76,7 @@ class PartAt:
 
     def read(self, name):
         if self.sha is None: return open(os.path.join(HERE, name), 'rb').read()
-        r = subprocess.run(['git', 'show', f'{self.sha}:assets-src/walls-la1/{name}'], cwd=ROOT, capture_output=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
+        r = subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'show', f'{self.sha}:assets-src/walls-la1/{name}'], cwd=ROOT, capture_output=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
         assert r.returncode == 0, (self.sha, name, r.stderr[:200])
         return r.stdout
 

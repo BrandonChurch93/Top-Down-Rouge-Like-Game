@@ -147,7 +147,7 @@ try {
     if (errors.length) { failed = true; console.error(`raised still: errors of the page at ${name}: ${errors.join(' | ')}`); }
     await context.close();
   }
-  const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
+  const tree = spawnSync('git', ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
   if (!a.probe) writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/raised-still.mjs ${process.argv.slice(2).join(' ')}`, tree, browser: version, drawing, alpha: 1, seed, way: WAY, ride: 'the page\'s own rider, by inputs alone; no state set by hand; no committed replay', facts }, null, 1));
   console.log(`raised still: ${version}, ${drawing}; the tree ${tree}`);
 } catch (e) {

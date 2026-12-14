@@ -134,7 +134,7 @@ def with_corner(take, make, which):
 
 def fifth_left():
     """The left side's pieces as the fifth sheet's tree holds them, into SCRATCH."""
-    show = lambda path: subprocess.run(['git', 'show', f'{FIFTH}:assets-src/walls-la2/{path}'], cwd=ROOT, capture_output=True, check=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}).stdout
+    show = lambda path: subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'show', f'{FIFTH}:assets-src/walls-la2/{path}'], cwd=ROOT, capture_output=True, check=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}).stdout
     old = json.loads(show('make.json'))['side_left']
     for p in old['pieces']:
         for key in ('run', 'foot'):

@@ -68,7 +68,7 @@ BROKEN = 3                       # px: in the offer the edge's rows spread this 
 
 
 def git(*a):
-    return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
+    return subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', *a], cwd=ROOT, capture_output=True, text=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
 
 
 def read(folder, gate, window):

@@ -148,7 +148,7 @@ def main():
     scratch = ImageDraw.Draw(Image.new('RGB', (10, 10)))
     numbers = {'note': 'Written by look.py: what it proved on the stills before it wrote the page.', 'windows': {}}
     env = {**os.environ, 'GIT_NO_LAZY_FETCH': '1'}
-    head = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True, env=env).stdout.strip()
+    head = subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True, env=env).stdout.strip()
     files = {name: sha(HERE / name) for name in ('ribbon.card.png', 'ribbon.json', 'measured.json', 'make.py', 'trial.json', 'look.json', 'lay.py')}
     numbers['made_on'] = {'head': head, 'files_of_this_folder': files, 'the_take_it_is_made_of': {J['of']['file']: sha(ROOT / J['of']['file'])}}
     blocks = []  # (kind, payload)

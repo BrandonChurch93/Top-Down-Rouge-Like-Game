@@ -113,8 +113,8 @@ try {
     if (errors.length) { failed = true; console.error(`block mark still: errors of the page at ${name}: ${errors.join(' | ')}`); }
     await context.close();
   }
-  const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-  const dirty = spawnSync('git', ['status', '--porcelain'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim().split('\n').filter(Boolean);
+  const tree = spawnSync('git', ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
+  const dirty = spawnSync('git', ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'status', '--porcelain'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim().split('\n').filter(Boolean);
   writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/block-mark-still.mjs ${process.argv.slice(2).join(' ')}`, tag: TAG, tree, notAsCommitted: dirty, painters: PAINTERS, browser: version, drawing, alpha: 1, seed, level: LEVEL, way: WAY, marks: MARKS, facts }, null, 1));
   console.log(`block mark still: ${version}, ${drawing}; the tree ${tree}; raised.ts ${PAINTERS['src/world/floors/raised.ts']}`);
 } catch (e) {

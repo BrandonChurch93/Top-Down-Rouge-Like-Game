@@ -48,7 +48,7 @@ MODEL_BLOCK = 'gpt_image_2_6_sunburst'
 
 def sha_at(rev, path):
     import hashlib
-    r = subprocess.run(['git', 'show', f'{rev}:{path}'], cwd=ROOT, capture_output=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
+    r = subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'show', f'{rev}:{path}'], cwd=ROOT, capture_output=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
     assert r.returncode == 0, (rev, path, r.stderr[:200])
     return hashlib.sha256(r.stdout).hexdigest()
 

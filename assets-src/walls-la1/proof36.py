@@ -63,7 +63,7 @@ ROW_PHONE = (2.9, 2.9, 1.2, 2.6)
 
 def git_bytes(tree, path):
     import subprocess
-    r = subprocess.run(['git', 'show', f'{tree}:{path}'], cwd=ROOT, capture_output=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
+    r = subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'show', f'{tree}:{path}'], cwd=ROOT, capture_output=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
     assert r.returncode == 0, (tree, path, r.stderr.decode()[:200])
     return r.stdout
 

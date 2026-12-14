@@ -125,8 +125,8 @@ try {
     if (outside.length) { failed = true; console.error(`foot still: ${name}: requests to another site: ${outside.length}`); }
     await context.close();
   }
-  const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-  const dirty = spawnSync('git', ['status', '--porcelain', '--untracked-files=no'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim().split('\n').filter(Boolean);
+  const tree = spawnSync('git', ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
+  const dirty = spawnSync('git', ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'status', '--porcelain', '--untracked-files=no'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim().split('\n').filter(Boolean);
   writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/foot-still.mjs --windows ${names.join(',')} --in ${inside.join(',')} --near ${near} --seconds ${seconds} --seed ${seed} --share ${share} --class ${cls}`, tree, changedFilesOfTheTree: dirty, browser: version, drawing, ring: RING, lane: LANE, stills: facts }, null, 1) + '\n');
   console.log(`foot still: ${version}, ${drawing}; the tree ${tree}${dirty.length ? `, with ${dirty.length} changed files` : ''}`);
 } catch (e) {

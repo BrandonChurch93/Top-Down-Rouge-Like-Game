@@ -87,7 +87,7 @@ def load(folder, way, win, kind):
 
 
 def git(*args):
-    return subprocess.run(['git', *args], cwd=HERE, capture_output=True, text=True, check=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}).stdout.strip()
+    return subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', *args], cwd=HERE, capture_output=True, text=True, check=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}).stdout.strip()
 
 
 def files(folder, facts_a, facts_c):
@@ -262,7 +262,7 @@ def main():
         cells.append((wname, win, pics, n))
     numbers['the_sheet_is_made_on'] = here
     numbers['moved_between_the_stills_tree_and_this_one'] = same_tree(numbers['tree'], here)
-    subprocess.run(['git', 'merge-base', '--is-ancestor', main_sha, numbers['tree']], cwd=HERE, check=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
+    subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'merge-base', '--is-ancestor', main_sha, numbers['tree']], cwd=HERE, check=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
     numbers['the_tree_holds_main'] = main_sha
     dw, du = numbers['windows']['wide'], numbers['windows']['phoneUpright']
     fl = numbers['files']

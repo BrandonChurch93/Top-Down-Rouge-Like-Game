@@ -64,3 +64,10 @@ MEASURED: `tests/world/kit/stills.mjs` as main 988badfcc1f3260a6bc346f61221a67ce
 - No row of ASSETS.md: the sha holds this folder and the floors builder's record alone (the lead, Dec 9, 3:17 PM MT). A row is due when the picture is bound.
 - Text 125 and 150, the phones (they keep the pill) and a state Found are not drawn.
 - The approved pictures are not in a sparse tree: the script then reads them from out/work/approved/ under the same names (its head says how they are got), held to the same sha256.
+
+## The two words on every git of a script (row O3855 of work/OWED.md; Dec 14, 2026). No take, no picture changed, the script not run
+
+- K1's rule for the seats: every git, in a script as by hand, carries `-c gc.auto=0 -c maintenance.auto=false`. CURED in this folder: `look.py`, its one call, one line. Turned by one script of sed with the scripts of the floors' folders, 51 in all; the whole of it, its counts, its sums and the failing test first are told in `../floor-la1/RECIPE.md`.
+- NOT RUN, before its cure or after it. Its text was parsed (python `ast.parse`), which is no run: its first run after this head is its proof.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

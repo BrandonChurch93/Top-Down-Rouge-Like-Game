@@ -146,7 +146,7 @@ try {
     if (errors.length) { failed = true; console.error(`barrier still: errors of the page at ${tag}: ${errors.join(' | ')}`); }
     await context.close();
   }
-  const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
+  const tree = spawnSync('git', ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
   writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/barrier-still.mjs ${process.argv.slice(2).join(' ')}`, tree, browser: version, drawing, alpha: 1, seed, level: LEVEL, way: WAY, placesMade: places.made, mapTree: places.map_tree, strip: places.strip, facts }, null, 1));
   console.log(`barrier still: ${version}, ${drawing}; the tree ${tree}`);
 } catch (e) {

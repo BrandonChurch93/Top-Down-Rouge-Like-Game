@@ -49,7 +49,7 @@ DEEPER = 1                        # of 255: a px is laid deeper from so much ove
 
 
 def frames_was(sha):
-    return json.loads(subprocess.check_output(['git', 'show', f'{sha}:{FRAMES}'], cwd=ROOT, env=dict(os.environ, GIT_NO_LAZY_FETCH='1')))
+    return json.loads(subprocess.check_output(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'show', f'{sha}:{FRAMES}'], cwd=ROOT, env=dict(os.environ, GIT_NO_LAZY_FETCH='1')))
 
 
 def alpha_of(a):
@@ -108,7 +108,7 @@ def measure(read, frames):
 def main():
     sha = sys.argv[1]
     assert len(sha) == 40, 'the full sha of the commit that holds the pieces as they were'
-    here = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, env=dict(os.environ, GIT_NO_LAZY_FETCH='1')).decode().strip()
+    here = subprocess.check_output(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'rev-parse', 'HEAD'], cwd=ROOT, env=dict(os.environ, GIT_NO_LAZY_FETCH='1')).decode().strip()
     tile = np.array(Image.open(os.path.join(HERE, 'base.png')).convert('RGB'))
     f_was, f_now = frames_was(sha), json.load(open(os.path.join(ROOT, FRAMES)))
     keep_was, keep_now = {}, {}

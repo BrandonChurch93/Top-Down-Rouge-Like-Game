@@ -215,7 +215,7 @@ def main():
         moved = []
         if tree != here:
             told = p25.git('diff', '--name-only', tree, here)
-            assert told.returncode == 0, ('git could not set the two trees side by side', told.stderr)
+            assert told.returncode == 0, ('the two trees could not be set side by side by git', told.stderr)
             moved = told.stdout.split('\n')
         moved = [m for m in moved if m.strip()]
         assert all(m in NO_STILL_READS for m in moved), ('the stills are of another tree than this script runs on', tree, here, moved)

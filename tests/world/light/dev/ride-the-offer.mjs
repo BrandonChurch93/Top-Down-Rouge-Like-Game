@@ -209,7 +209,7 @@ if (a.fallback) {
   for (const s of stretches) {
     const here = `${s.level} on ${WINDOW_SAID[s.window] ?? s.window}, steps ${s.steps[0]} to ${s.steps[1]}`;
     const bytes = readFileSync(join(ROOT, s.ride));
-    const now = { sha256: sha256(bytes), gitBlob: execFileSync('git', ['hash-object', join(ROOT, s.ride)], { cwd: ROOT, encoding: 'utf8' }).trim() };
+    const now = { sha256: sha256(bytes), gitBlob: execFileSync('git', ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'hash-object', join(ROOT, s.ride)], { cwd: ROOT, encoding: 'utf8' }).trim() };
     if (now.sha256 !== s.rideSha256) throw new Error(`ride the offer: ${here}: ${s.ride} in this tree is not the ride the stretch was measured on: the stretch first, then its fallback`);
     const name = a.kept ?? `offer-${s.level.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${s.window}-${s.steps[0]}-${now.gitBlob.slice(0, 8)}`;
     const folder = join(TREE, `guide-${name}`);
@@ -286,7 +286,7 @@ for (const s of stretches) {
   if (!existsSync(file)) throw new Error(`ride the offer: ${s.ride}: no such ride in this tree`);
   const bytes = readFileSync(file);
   const ride = JSON.parse(bytes.toString('utf8'));
-  const now = { sha256: sha256(bytes), gitBlob: execFileSync('git', ['hash-object', file], { cwd: ROOT, encoding: 'utf8' }).trim(), steps: ride.steps };
+  const now = { sha256: sha256(bytes), gitBlob: execFileSync('git', ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'hash-object', file], { cwd: ROOT, encoding: 'utf8' }).trim(), steps: ride.steps };
   const same = onMain ? now.gitBlob === s.gitBlobNamed : now.sha256 === s.rideSha256;
   console.log(`\n== ${here}\n   the ride ${s.ride}: ${now.steps} steps, sha256 ${now.sha256}, git blob ${now.gitBlob}${same ? ' (the ride the stretch names)' : ' (ANOTHER ride than the stretch names)'}`);
   if (onMain && !same) throw new Error(`ride the offer: ${here}: ${s.ride} in this tree is git blob ${now.gitBlob}, and the ride named for main ${offer.toRideOnMain.main} is ${s.gitBlobNamed}. Is main under this head? Was the ride stored anew since? Nothing ridden: the stretch is asked of the method's owner anew.`);

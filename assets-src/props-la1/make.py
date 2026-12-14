@@ -182,7 +182,7 @@ def phone_px_per_L():
     return w['width'] / width_l
 
 # --- the danger window: the measure and the remedy of research/round6/tools/danger_check.py (read by
-# `git show`, its sums unchanged), with the plan's own numbers read from the plan's line.
+# git show, its sums unchanged), with the plan's own numbers read from the plan's line.
 _W = np.array([0.95047, 1.0, 1.08883])
 _M = np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]])
 

@@ -158,7 +158,7 @@ def body_read(win, row, laid, with_im, base_im, paving):
 
 def main():
     folder, pick, fault = sys.argv[1], sys.argv[2], sys.argv[3]
-    here = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=HERE, capture_output=True, text=True, check=True).stdout.strip()
+    here = subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'rev-parse', 'HEAD'], cwd=HERE, capture_output=True, text=True, check=True).stdout.strip()
     fl = files(folder)
     numbers = {'made': 'python3 assets-src/walls-la1/proof23.py', 'pick': {'box': BOX, 'cut': CUT, 'zoom': ZOOM, 'panel': PANEL, 'body_box_L': BODY_BOX_L, 'differ': p12.DIFFER, 'min_px': p12.MIN_PX, 'ground_pct': p12.GROUND_PCT},
                'files': fl, 'windows': {}}

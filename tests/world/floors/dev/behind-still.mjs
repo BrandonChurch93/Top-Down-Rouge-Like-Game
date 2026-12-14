@@ -124,8 +124,8 @@ try {
     if (errors.length) { failed = true; console.error(`behind still: errors of the page at ${name}: ${errors.join(' | ')}`); }
     await context.close();
   }
-  const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-  const dirty = spawnSync('git', ['status', '--porcelain'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim().split('\n').filter(Boolean);
+  const tree = spawnSync('git', ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
+  const dirty = spawnSync('git', ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'status', '--porcelain'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim().split('\n').filter(Boolean);
   writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/behind-still.mjs ${process.argv.slice(2).join(' ')}`, tag: TAG, tree, notAsCommitted: dirty, served: SERVED, pack: PACK_OUT, browser: version, drawing, alpha: 1, seed, stills: facts }, null, 1) + '\n');
   console.log(`behind still: ${version}, ${drawing}; the tree ${tree}; model.ts ${SERVED['src/scenes/level/model.ts'].slice(0, 12)}`);
 } catch (e) {

@@ -239,7 +239,7 @@ try {
       await context.close();
     }
   }
-  const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
+  const tree = spawnSync('git', ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
   const file = a.map ? 'MAP.json' : `FACTS${typeof a.tag === 'string' ? `-${a.tag}` : ''}.json`;
   writeFileSync(at(`${OUT}/${file}`), JSON.stringify({ made: `node tests/world/floors/dev/ring-still.mjs ${process.argv.slice(2).join(' ')}`, tree, browser: version, drawing, alpha: 1, seed, way: WAY, subjects: SUBJECTS, shares: SHARES, facts }, null, 1));
   console.log(`ring still: ${version}, ${drawing}; the tree ${tree}`);

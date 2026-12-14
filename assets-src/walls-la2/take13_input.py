@@ -37,7 +37,7 @@ def main():
     keep = a[..., 3] >= SOFT; out[keep] = a[..., :3][keep]
     Image.fromarray(out).save(os.path.join(HERE, NAME + '.png'), optimize=True)
     env = dict(os.environ, GIT_NO_LAZY_FETCH='1')
-    raw = subprocess.run(['git', 'show', 'HEAD:' + APPROVED], capture_output=True, check=True, env=env, cwd=ROOT).stdout
+    raw = subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'show', 'HEAD:' + APPROVED], capture_output=True, check=True, env=env, cwd=ROOT).stdout
     Image.open(io.BytesIO(raw)).convert('RGB').crop(STONES).save(os.path.join(HERE, NAME_STONES + '.png'), optimize=True)
     rec = {'no_stone': {'of': 'assets-src/walls-la2/' + OF, 'box': list(BOX), 'the_takes_soft_px_left_out': f'alpha under {SOFT} (the pale haze)', 'on': list(ON),
                         'px': [BOX[2] - BOX[0], BOX[3] - BOX[1]], 'holds_no_stone': 'by eye at its own px, not measured', 'sha256': sha(os.path.join(HERE, NAME + '.png'))},

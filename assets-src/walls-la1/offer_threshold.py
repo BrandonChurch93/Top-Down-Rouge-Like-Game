@@ -85,7 +85,7 @@ def main():
         # Held to git: each piece that differs from today's is, byte for byte, the piece of BEFORE.
         import subprocess
         for n in differ:
-            got = subprocess.run(['git', 'show', f'{BEFORE}:assets-src/walls-la1/{n}'], cwd=os.path.dirname(os.path.dirname(HERE)), capture_output=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
+            got = subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'show', f'{BEFORE}:assets-src/walls-la1/{n}'], cwd=os.path.dirname(os.path.dirname(HERE)), capture_output=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
             assert got.returncode == 0 and hashlib.sha256(got.stdout).hexdigest() == differ[n], n
         facts['as_it_was'] = {'before': BEFORE, 'the_pieces_that_differ_are_the_same_bytes_as_git_holds_at_before': True}
     facts['differ'] = px

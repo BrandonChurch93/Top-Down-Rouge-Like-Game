@@ -30,7 +30,7 @@ def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 
 def main():
     env = dict(os.environ, GIT_NO_LAZY_FETCH='1')
-    raw = subprocess.run(['git', 'show', 'HEAD:' + APPROVED], capture_output=True, check=True, env=env, cwd=ROOT).stdout
+    raw = subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'show', 'HEAD:' + APPROVED], capture_output=True, check=True, env=env, cwd=ROOT).stdout
     whole = Image.open(io.BytesIO(raw)).convert('RGB')
     cut = whole.crop(LOWER_RIGHT); cut.save(os.path.join(HERE, NAME + '.png'), optimize=True)
     back = Image.open(os.path.join(HERE, NAME + '.png')).convert('RGB')

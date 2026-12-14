@@ -92,7 +92,7 @@ def main():
         print(json.dumps(numbers, indent=1)); sys.exit(1)
 
     path = os.path.join(ROOT, mk.LA1)                      # read from the tree, or, in a sparse tree, from the commit (as make.py reads it)
-    data = open(path, 'rb').read() if os.path.exists(path) else subprocess.run(['git', '-C', ROOT, 'show', 'HEAD:' + mk.LA1], check=True, stdout=subprocess.PIPE).stdout
+    data = open(path, 'rb').read() if os.path.exists(path) else subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-C', ROOT, 'show', 'HEAD:' + mk.LA1], check=True, stdout=subprocess.PIPE).stdout
     la1 = Image.open(io.BytesIO(data)).convert('RGB')
     w_, u_ = numbers['windows']['wide'], numbers['windows']['phoneUpright']
     pad, margin, gap = 28, 300, 40

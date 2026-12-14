@@ -129,7 +129,7 @@ try {
     if (errors.length) { failed = true; console.error(`block still: errors of the page at ${name}: ${errors.join(' | ')}`); }
     await context.close();
   }
-  const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
+  const tree = spawnSync('git', ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
   writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/block-still.mjs ${process.argv.slice(2).join(' ')}`, tree, browser: version, drawing, alpha: 1, seed, level: LEVEL, way: WAY, marks: MARKS, pieces: PIECES, facts }, null, 1));
   console.log(`block still: ${version}, ${drawing}; the tree ${tree}`);
 } catch (e) {

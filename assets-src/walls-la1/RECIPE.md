@@ -8,6 +8,14 @@
 - The stills of the wall in the real level: on a scratch union that holds the scene's fill (R80), `node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --gate --own-view --in 3.2,3.0 --out out/work/floors/walls-switch` and `--windows wide --corner right --own-view --in 3.6,3.0`; then `python3 assets-src/walls-la1/proof4.py out/work/floors/walls-switch <the right corner's still before the mends>` writes the three JPEG of quality 92 and `proof/fourth-stills.json`.
 - Made again: `python3 assets-src/walls-la1/make.py`; `--check` says "all as made".
 
+## ROW O3855, THE REST (Dec 14, 2026): THE 13 SCRIPTS OF THIS FOLDER THAT WERE OWED THE TWO WORDS ARE CURED; `OLD` IS EMPTY AND HELD EMPTY. NO TAKE; NO PICTURE MOVES; NONE OF THEM WAS RUN
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- CURED, each call of git given `-c gc.auto=0 -c maintenance.auto=false`, one line a call: `make.py`, `offer_threshold.py`, `proof5.py`, `proof22.py`, `proof23.py`, `proof24.py` (two calls), `proof36.py`, `proof38.py`, `proof39.py`, `proof48.py`, `proof49.py`, `proof_block_shadow.py`, `ring.py`. Turned by one script of sed with the other folders' scripts, 51 in all; the whole of it, its counts, its sums and the failing test first are told in `../floor-la1/RECIPE.md`.
+- NOT RUN: none of the 13, before its cure or after it. Each text was parsed (python `ast.parse`), which is no run: the first run of each after this head is its proof.
+- THE LINE BELOW, "THE REST OF THIS FOLDER'S SCRIPTS THAT CALL GIT OWED AND NOT RUN BEFORE THEIR CURE", binds no more: none is owed. It stays as it lies.
+
 ## THE TWO WORDS ON EVERY GIT OF A SCRIPT (row O3855 of work/OWED.md): `proof25.py` CURED, THE REST OF THIS FOLDER'S SCRIPTS THAT CALL GIT OWED AND NOT RUN BEFORE THEIR CURE. NO TAKE; NO PICTURE MOVES (Dec 13, 2026; the head of the ward's first sheet made again, told in `../floor-la1/RECIPE.md`)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

@@ -38,8 +38,8 @@ STATUS = ("Generated pictures are in the game by Partner's ruling of Dec 4, 2026
 
 
 def main():
-    raw = subprocess.run(['git', 'cat-file', 'blob', BLOB], cwd=ROOT, capture_output=True, check=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}).stdout
-    named = subprocess.run(['git', 'hash-object', '--stdin'], cwd=ROOT, input=raw, capture_output=True, check=True).stdout.decode().strip()
+    raw = subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'cat-file', 'blob', BLOB], cwd=ROOT, capture_output=True, check=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}).stdout
+    named = subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'hash-object', '--stdin'], cwd=ROOT, input=raw, capture_output=True, check=True).stdout.decode().strip()
     assert named == BLOB, ('not the blob named', named)
     sha = hashlib.sha256(raw).hexdigest()
     old = Image.open(io.BytesIO(raw)).convert('RGB')
@@ -50,7 +50,7 @@ def main():
     assert HEAD[0] == 0 and HEAD[1] == UPPER[0] and UPPER[1] == LOWER[0] and LOWER[1] == H, 'the cuts do not cover the sheet'
     for at in (HEAD[1], UPPER[1]): assert not holds[at - 1] and not holds[at], ('a cut runs through a row that holds something', at)
     ink, pale = (236, 236, 236), (190, 190, 190)
-    here = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, check=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}).stdout.decode().strip()
+    here = subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, check=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}).stdout.decode().strip()
     record = {'made': 'python3 assets-src/floor-la1/proof_ref_pages.py', 'tree': here, 'the_old_sheet': {'file': OLD, 'commit': COMMIT, 'blob': BLOB, 'sha256': sha, 'bytes': len(raw), 'size': [W, H]},
               'the_cut_rows': {'head': list(HEAD), 'upper': list(UPPER), 'lower': list(LOWER)}, 'takes_made': 0, 'pages': []}
     for old_page in os.listdir(OUT):

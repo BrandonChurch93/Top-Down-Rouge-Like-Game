@@ -11,7 +11,7 @@ sees are made from it").
   python3 assets-src/floor-la1/proof_dark.py out/work/floors/dark-mild-stills out/work/floors/dark-bound "<main, in words>" <the faults' file> <the file of what is seen>
 
 `offer`: the tile and the five pieces of wear AS THEY WERE WITH THE MILD STEP (the files of the commit MILD_COMMIT, read
-by `git show`, each held to the sha256 the sheet of the worn earth wrote down when they were looked at:
+by git show, each held to the sha256 the sheet of the worn earth wrote down when they were looked at:
 proof/wear-sheet.json) into a folder of out/, with offer.json. No file of the game is changed by it.
 
 The stills are the floors' dev page's (tests/world/floors/dev/courtyard.ts), as proof_wear.py's: the same ride, the
@@ -77,7 +77,7 @@ def offer(folder):
     os.makedirs(os.path.join(ROOT, folder), exist_ok=True)
     files = {}
     for n in SIX:
-        got = subprocess.run(['git', 'show', f'{MILD_COMMIT}:assets-src/floor-la1/{n}'], cwd=ROOT, capture_output=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
+        got = subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'show', f'{MILD_COMMIT}:assets-src/floor-la1/{n}'], cwd=ROOT, capture_output=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'})
         assert got.returncode == 0, (n, got.stderr.decode()[:200])
         assert hashlib.sha256(got.stdout).hexdigest() == want[n], (n, 'the file of the commit is not the one that was looked at')
         open(os.path.join(ROOT, folder, n), 'wb').write(got.stdout)

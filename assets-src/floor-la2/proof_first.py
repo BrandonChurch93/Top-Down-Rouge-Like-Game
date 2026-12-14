@@ -65,8 +65,8 @@ def packer():
 
 
 def approved():
-    b = subprocess.run(['git', 'show', f'HEAD:{APPROVED}'], cwd=ROOT, capture_output=True, check=True).stdout
-    rows = subprocess.run(['git', 'show', 'HEAD:references/approved/APPROVED.tsv'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    b = subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'show', f'HEAD:{APPROVED}'], cwd=ROOT, capture_output=True, check=True).stdout
+    rows = subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'show', 'HEAD:references/approved/APPROVED.tsv'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     assert sh256(b) in rows, 'the approved picture is not the bytes APPROVED.tsv names'
     return Image.open(io.BytesIO(b)).convert('RGB'), sh256(b)
 

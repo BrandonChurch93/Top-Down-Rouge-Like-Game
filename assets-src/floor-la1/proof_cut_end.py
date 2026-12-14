@@ -37,7 +37,7 @@ GRASS_AT = (300, 420)  # where in base.png the grass under the panels is taken (
 
 def was(sha, name):
     env = dict(os.environ, GIT_NO_LAZY_FETCH='1')
-    return np.array(Image.open(io.BytesIO(subprocess.check_output(['git', 'show', f'{sha}:assets-src/floor-la1/{name}.png'], cwd=ROOT, env=env))).convert('RGBA'))
+    return np.array(Image.open(io.BytesIO(subprocess.check_output(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'show', f'{sha}:assets-src/floor-la1/{name}.png'], cwd=ROOT, env=env))).convert('RGBA'))
 
 
 def now(name):
@@ -64,7 +64,7 @@ def ends(a):
 def main():
     sha = sys.argv[1]
     assert len(sha) == 40, 'the full sha of the commit that holds the pieces as they were'
-    here = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, env=dict(os.environ, GIT_NO_LAZY_FETCH='1')).decode().strip()
+    here = subprocess.check_output(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'rev-parse', 'HEAD'], cwd=ROOT, env=dict(os.environ, GIT_NO_LAZY_FETCH='1')).decode().strip()
     tile = np.array(Image.open(os.path.join(HERE, 'base.png')).convert('RGB'))
     grass_of = lambda w: tile[GRASS_AT[1]:GRASS_AT[1] + PANEL[1], GRASS_AT[0] - (w - PANEL[0]) // 2:GRASS_AT[0] - (w - PANEL[0]) // 2 + w]  # noqa: E731
     rows, worst = [], []

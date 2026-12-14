@@ -32,9 +32,9 @@ PALE = (219, 212, 206)
 LA1_PX_PER_L = 150.0
 
 def approved(code):
-    names = subprocess.check_output(['git', '-C', ROOT, 'ls-tree', '-r', '--name-only', 'HEAD', '--', 'references/approved'], text=True).splitlines()
+    names = subprocess.check_output(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-C', ROOT, 'ls-tree', '-r', '--name-only', 'HEAD', '--', 'references/approved'], text=True).splitlines()
     path = next(n for n in names if f' - Approved - {code} - ' in n)
-    return Image.open(io.BytesIO(subprocess.check_output(['git', '-C', ROOT, 'show', 'HEAD:' + path]))).convert('RGB')
+    return Image.open(io.BytesIO(subprocess.check_output(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-C', ROOT, 'show', 'HEAD:' + path]))).convert('RGB')
 
 def font(size):
     for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', '/usr/share/fonts/dejavu/DejaVuSans.ttf'):

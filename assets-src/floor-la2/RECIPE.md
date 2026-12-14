@@ -208,3 +208,10 @@ PROVED before the page is written: the mock is not the still without the layers 
 WHAT A FRESH EYE WOULD FAULT: `dusk-mock-faults.txt`, word for word on the page.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+## THE TWO WORDS ON EVERY GIT OF A SCRIPT (row O3855 of work/OWED.md; Dec 14, 2026). NO TAKE; NO PICTURE MOVES; THE SCRIPT WAS NOT RUN
+
+- K1's rule for the seats: every git, in a script as by hand, carries `-c gc.auto=0 -c maintenance.auto=false`. CURED in this folder: `proof_first.py`, two calls, one line each. Turned by one script of sed with the other folders' scripts, 51 in all; the whole of it, its counts, its sums and the failing test first are told in `../floor-la1/RECIPE.md`.
+- NOT RUN, before its cure or after it. Its text was parsed (python `ast.parse`), which is no run: its first run after this head is its proof.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

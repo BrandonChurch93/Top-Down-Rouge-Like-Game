@@ -143,7 +143,7 @@ def main():
     fault, seen = sys.argv[1], sys.argv[2]
     here = p25.git('rev-parse', 'HEAD').stdout.strip()
     sha = lambda b: hashlib.sha256(b).hexdigest()
-    was_file = sha(p25.git_bytes(WAS, PAINTER)) if hasattr(p25, 'git_bytes') else sha(__import__('subprocess').run(['git', 'show', f'{WAS}:{PAINTER}'], cwd=ROOT, capture_output=True, check=True).stdout)
+    was_file = sha(p25.git_bytes(WAS, PAINTER)) if hasattr(p25, 'git_bytes') else sha(__import__('subprocess').run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'show', f'{WAS}:{PAINTER}'], cwd=ROOT, capture_output=True, check=True).stdout)
     now_file = sha(open(os.path.join(ROOT, PAINTER), 'rb').read())
     assert was_file != now_file
     subjects = {'boss': ("A BOSS'S RING", list(WINDOWS)), 'runner': ("A RUNNER'S RING", ['phoneUpright'])}

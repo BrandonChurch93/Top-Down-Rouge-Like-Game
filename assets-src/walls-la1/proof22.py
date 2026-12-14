@@ -132,7 +132,7 @@ def main():
     roots = {'old': sys.argv[1], 'new': sys.argv[2]}
     shas = {'old': sys.argv[3], 'new': sys.argv[4]}
     answer, fault = sys.argv[5], sys.argv[6]
-    here = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=HERE, capture_output=True, text=True, check=True).stdout.strip()
+    here = subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'rev-parse', 'HEAD'], cwd=HERE, capture_output=True, text=True, check=True).stdout.strip()
     numbers = {'made': 'python3 assets-src/walls-la1/proof22.py', 'trees': shas, 'the_stills_script_is_of': here, 'pick': {'box': BOX, 'field': FIELD, 'cut': CUT, 'zoom': ZOOM, 'solid_alpha': SOLID}, 'deck': {}, 'field': {}}
     cells = []
     for win, wname in WINDOWS:

@@ -226,7 +226,7 @@ def main():
     cut(px_per_l, clear_l, write, said, False)
 
     # THE STAND-IN RUNNER (proof13.py, runner): the sheet's own alpha, without its neighbour's part.
-    en5 = subprocess.run(['git', 'show', f'HEAD:{EN5}'], cwd=ROOT, capture_output=True, check=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': ''}).stdout
+    en5 = subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'show', f'HEAD:{EN5}'], cwd=ROOT, capture_output=True, check=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': ''}).stdout
     f = np.asarray(Image.open(io.BytesIO(en5)).convert('RGBA').crop(FOX_BOX))
     ink = f[..., 3] > JOINED
     lab, n = ndimage.label(ink)

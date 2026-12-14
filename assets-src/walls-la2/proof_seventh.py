@@ -194,7 +194,7 @@ def in_window(mask, size, pxl, line_x, line_y, cut):
 
 def sixth_side(key):
     """A side's pieces as the sixth sheet's tree holds them, into SCRATCH."""
-    show = lambda path: subprocess.run(['git', 'show', f'{SIXTH}:assets-src/walls-la2/{path}'], cwd=ROOT, capture_output=True, check=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}).stdout
+    show = lambda path: subprocess.run(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'show', f'{SIXTH}:assets-src/walls-la2/{path}'], cwd=ROOT, capture_output=True, check=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}).stdout
     old = json.loads(show('make.json'))
     for p in old[key]['pieces']:
         for k in ('run', 'foot'):

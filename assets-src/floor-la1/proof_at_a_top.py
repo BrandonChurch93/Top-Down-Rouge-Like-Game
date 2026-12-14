@@ -69,7 +69,7 @@ def end_px(a, longer_than):
 def main():
     sha = sys.argv[1]
     assert len(sha) == 40, 'the full sha of the commit that holds the pieces as they were'
-    here = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, env=dict(os.environ, GIT_NO_LAZY_FETCH='1')).decode().strip()
+    here = subprocess.check_output(['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'rev-parse', 'HEAD'], cwd=ROOT, env=dict(os.environ, GIT_NO_LAZY_FETCH='1')).decode().strip()
     tile = np.array(Image.open(os.path.join(HERE, 'base.png')).convert('RGB'))
     rows, moved = [], []
     for g, k in pc.PICK['pieces'].items():

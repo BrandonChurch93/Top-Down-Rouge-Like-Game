@@ -239,7 +239,7 @@ try {
     if (errors.length) { failed = true; console.error(`ring game still: errors of the page at ${name}: ${errors.join(' | ')}`); }
     await context.close();
   }
-  const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
+  const tree = spawnSync('git', ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
   if (!a.probe) writeFileSync(at(`${OUT}/FACTS-${subject}-${where}.json`), JSON.stringify({ made: `node tests/world/floors/dev/ring-game-still.mjs ${process.argv.slice(2).join(' ')}`, tree, painter: { file: PAINTER, sha256: painterSha }, browser: version, drawing, alpha: 1, seed, way: WAY, ride: 'the page\'s own rider, by inputs alone; no committed replay', stills: facts }, null, 1));
   console.log(`ring game still: ${version}, ${drawing}; the tree ${tree}`);
 } catch (e) {
