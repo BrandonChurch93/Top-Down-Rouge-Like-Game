@@ -284,7 +284,7 @@ describe('a thrown piece at the end of its line (the keeper\'s row O2569; src/co
   function held(end: number | null, way: number, over: Partial<WorldItem> = {}): ReturnType<typeof sinkOf> {
     const s = sinkOf();
     const lineEnd = end === null ? undefined : { x: AT.x + Math.cos(way) * end, y: AT.y + Math.sin(way) * end };
-    shotPainter(both)(shot({ by: FOX, lineEnd, ...over } as Partial<WorldItem>, way), s.sink);
+    shotPainter(both)(shot({ by: FOX, lineEnd, ...over }, way), s.sink);
     return s;
   }
   /** The foremost painted place of the knife along its way, from the lifted disk's middle: its figure's point or its picture's front. */
@@ -353,7 +353,7 @@ describe('a thrown piece at the end of its line (the keeper\'s row O2569; src/co
     const book: FrameBook = (name) => (name === THORN ? THORN_FRAME : null) as ReturnType<FrameBook>;
     for (const way of WAYS) for (const end of [R, most / 4]) {
       const s = sinkOf();
-      shotPainter(book)(shot({ by: 'enemy_la2_thorn_archer', lineEnd: { x: AT.x + Math.cos(way) * end, y: AT.y + Math.sin(way) * end } } as Partial<WorldItem>, way), s.sink);
+      shotPainter(book)(shot({ by: 'enemy_la2_thorn_archer', lineEnd: { x: AT.x + Math.cos(way) * end, y: AT.y + Math.sin(way) * end } }, way), s.sink);
       expect(s.pics.map((p) => p.frame)).toEqual([THORN]);
       const pic = s.pics[0]!;
       expect(frame(way).along(pic.x, pic.y) + pic.sx * (1 - THORN_FRAME.ax), `way ${way}, the end ${end}`).toBeCloseTo(end, 9);

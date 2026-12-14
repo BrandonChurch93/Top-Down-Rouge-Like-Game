@@ -794,13 +794,12 @@ export function thrownShot(item: WorldItem, sink: WorldSink, f: QuarrelFacts, na
  * middle, stands no farther than the end of its line (thrownShot, HELD AT ITS LINE'S END): 0 where the item says no
  * end, where the end lies at that place or beyond it, and where it lies behind the middle (a state the rules do not
  * lay). `at`: the drawn middle and its height over the ground.
- * A DEBT (the prober's ruling of Dec 13, 2026, 6:49 PM MT: no join of the scene's head under this one now): the word
- * `lineEnd` stands in src/contracts/world.ts at the scene's head f943b4b3ebc48189067be71e2083fbebc9d4304c and not in
- * the contract under this file, so it is read through the one narrow cast below. The cast goes out, and the type
- * reading is made, when both heads lie under one tree.
+ * `lineEnd` is the contract's own word (src/contracts/world.ts, WorldItem.lineEnd; the scene builder's row O3844), read
+ * as it is typed there. The narrow cast it was read through while the word lay in another head (THE DEBT of the lead's
+ * fx200a, Dec 13, 2026) is out since both heads lie under one tree (the join 68c0a5c63adc5dcf80df24f87b32cc6b1189daa4).
  */
 function heldBack(item: WorldItem, at: { x: number; y: number; height: number }, cos: number, sin: number, lead: number): number {
-  const end = (item as WorldItem & { readonly lineEnd?: { readonly x: number; readonly y: number } | undefined }).lineEnd;
+  const end = item.lineEnd;
   if (!end) return 0;
   // the way left from the ground place under the drawn middle to the line's end, along the missile's way
   const left = (end.x - at.x) * cos + (end.y - (at.y + at.height)) * sin;
