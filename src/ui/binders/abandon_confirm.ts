@@ -7,6 +7,11 @@ import type { LayoutElement } from '../layouts';
 import { saveA } from './fixtures/account';
 import type { SavedRun } from './fixtures/account';
 import { show as showResume } from './resume_panel';
+import { show as showLoadout } from './loadout';
+import type { LoadoutView } from './loadout';
+import { MOUNTS } from './stable';
+import { firstRide } from './g2/ride';
+import type { Ride } from './g2/ride';
 import { layOwnPointedRules } from '../own-rules';
 import type { Step } from '../road';
 import { viewIn } from './g2/view';
@@ -22,6 +27,29 @@ export interface AbandonView {
   road: AbandonRoad; wallet: number; open: { land: string; level: number }; run: SavedRun;
   /** Whether the Store holds a new thing, handed on to the Resume panel's `show` for the menu behind (its `fresh`). */
   fresh?: boolean;
+  /** The ride asked for, on the road of a Ride (./g2/ride.ts, `rideStep`: the prompt is opened with its road and that ride). */
+  ride?: Ride;
+  /** The Loadout's own view of the account for that ride, where the road hands it: the starters owned and the mounts won are the account's. */
+  loadout?: LoadoutView;
+}
+
+/**
+ * The Loadout behind the prompt of a Ride: the level, the starter and the mount of the ride asked.
+ * PICK J115 (game-plan/SCREENS-menus.md l.579 names the requested ride and no line says what stands behind
+ * the prompt; src/ui/own-rules.ts l.9, "nothing behind a prompt changes its look the moment the prompt
+ * opens"; the keeper's row O3948): the copy of the Loadout the prompt's files carry is laid by the Loadout's
+ * own `show`, so behind the dim stands the Loadout the player left. Where the road hands the Loadout's view
+ * it is that one; where it hands the ride alone, what every account owns (the first ride's starter, the
+ * mounts no land locks) and what the ride names are shown owned, and nothing else. To undo: `behind` and its
+ * one call in `show`.
+ */
+function behind(view: AbandonView): LoadoutView | null {
+  if (view.loadout !== undefined) return view.loadout;
+  const ride = view.ride;
+  if (ride === undefined) return null;
+  const starters = [...new Set([firstRide().starter, ride.starter])];
+  const mounts = [...new Set([...MOUNTS.filter((m) => m.land === null).map((m) => m.id), ride.mount])];
+  return { gold: view.wallet, level: ride.level, starter: ride.starter, mount: ride.mount, starters, mounts, focus: null, run: true };
 }
 
 /**
@@ -51,6 +79,11 @@ export function show(elements: LayoutElement[], view: AbandonView): void {
   // LINES LENT BY G3, 4:42 AM Dec 12, 2026, row O3065 (V1's red 49bf7623404a558164968082070a3a0161a85059): `fresh`.
   showResume(elements, { wallet: view.wallet, open: view.open, run: view.run, ...(view.fresh === undefined ? {} : { fresh: view.fresh }) });
   setVars(elements, BODY, { amount: count(view.run.kept) });
+  // The Loadout behind the prompt of a Ride is the ride asked (PICK J115, `behind`): laid after the menu's
+  // values, so the land line says the level to ride and not the open one; only on a file composed for that
+  // road, which alone carries the Loadout's copy.
+  const loadout = behind(view);
+  if (loadout !== null && roadOf(elements) === 'ride') showLoadout(elements, loadout);
 }
 
 /**

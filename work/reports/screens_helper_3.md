@@ -2,6 +2,155 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 14, 2026, 11:46 AM MT (clock read): ROW O3948, MY OWN FIND: UNDER ABANDON AND RIDE? THE LOADOUT BEHIND THE PROMPT SHOWS THE RIDE ASKED AND WHAT THE ACCOUNT OWNS (PICK J115); the day's reads
+
+Row O3948 is the keeper's number (his line of 11:25 AM MT, rev 357; near: O3065). The mapper closes the row, not I.
+THE ROW IS NOT WHOLE BY THIS HEAD: it still lacks the apps builder's ONE line on src/app/roads.ts (below).
+
+### What stood (READ, then MEASURED by the two red tests)
+- The plan: game-plan/SCREENS-menus.md l.579, the Abandon confirm's row: the caller is the attempted Ride and the confirm
+  from Ride starts the requested ride; l.546, the prompt's two titles; l.582, the Loadout's row. No line says what stands
+  behind the prompt. The rule of src/ui/own-rules.ts l.9: nothing behind a prompt changes its look the moment the prompt
+  opens.
+- The 12 files src/ui/layouts/abandon_confirm/abandon_and_ride_*.json carry a copy of the Loadout as the lists composed
+  it. `show` of src/ui/binders/abandon_confirm.ts laid on it the wallet, the gold kept and the land line alone, and that
+  by the account's open level. So behind the dim stood the lists' sample: its level, its starter and mount, its starters
+  priced and its mounts under a padlock, whatever the player had picked and whatever the account owns.
+- Not a fault of the first ten minutes for a plain new player (the prompt asks a saved run and a second Ride).
+
+### The cure, one file of code
+- src/ui/binders/abandon_confirm.ts, 33 lines in, none out (md5 d7f9a30ef931474dbe725a8ba0faaa1a): two optional fields on
+  `AbandonView`, `ride` (the ride asked; src/app/roads.ts l.80 already hands it beside the view) and `loadout` (the
+  Loadout's own view of the account for that ride); `behind(view)`; and in `show`, after the menu's values, the Loadout's
+  own `show` on a file composed for the road of a Ride, which alone carries the copy.
+- PICK J115, marked at the line (`behind`): the copy behind the prompt is laid by the Loadout's own `show`. Where the road
+  hands the Loadout's view it is that one; where it hands the ride alone, what every account owns (the first ride's
+  starter, the mounts no land locks) and what the ride names are shown owned, and nothing else. To undo: `behind` and its
+  one call in `show`.
+- The second screens helper's files are READ BY IMPORT, no line of them turned (floor reader 5's word of 11:23:32 AM):
+  `show` and `LoadoutView` of ./loadout, `MOUNTS` of ./stable, `firstRide` and `Ride` of ./g2/ride. His yes to the read
+  was asked at 11:33:28 AM; no answer in hand when this was written.
+- THE APPS BUILDER'S LINE IS NOT IN THIS HEAD. His YES BY PATH in the minute of 11:30 AM (the second not held: his mail
+  is not before my seat again, and my note of the hour gave it the very second my first red ride began, 11:30:16 AM,
+  which I do not trust; floor reader 5's word of 11:52:15 AM): ONE optional field `loadout` on the view
+  of the row abandon_confirm of src/app/roads.ts where `given.ride` is there, made by the Loadout's own `viewOf`; his
+  terms: my hunk to him for reading against the tip's body before it lies; his seat lays and rides nothing; one head
+  over the tip on K1's line, failing test first, under a keeper's row. Until that line lies the road hands the ride
+  alone and the binder shows the ride asked with what every account owns: the level, the starter and the mount are
+  right; a starter or a mount the account owns beyond those still stands priced or locked behind the dim.
+
+### MEASURED, each call alone on 8caabee98b87effae6d47883e2ab6f3844700db0 (my head: not main, not the tip), others 0, free 3,460 MB
+- RED FIRST, the old binder (md5 7939be7dbaccdac69a334e2d76087137): tests/ui/binders/abandon-ride-ground.test.ts
+  (md5 ba9ebd55cfb1ab1be0eb97f99f2771b3, 121 lines) 11:30:16 to 11:30:25 AM MT: 3 failed, 2 passed of 5 (clauses 2, 3, 4);
+  tests/ui/binders/abandon-ride-owned.test.ts (md5 97be902b5fb44f543e673498d8202b10, 116 lines) 11:40:18 to 11:40:24 AM
+  MT: 3 failed, 1 passed of 4 (clauses 2, 3, 4 at l.95, l.103, l.111). Both as looked for.
+- WITH THE CURE LAID (K1's list of twelve, his line of 11:40:08 AM), 11:40:58 to 11:44:10 AM MT, every vitest exit 0:
+  abandon-ride-ground 5 of 5; abandon-ride-owned 4 of 4; tests/ui/binders/abandon_confirm.test.ts 8 of 8;
+  tests/app/resume-road 36 of 36; land-gate 33 of 33; old-tab-hand 20 of 20; records-written 7 of 7; deeds-kept 22 of 22;
+  fault-resume-road 4 of 4; lord-best-kept 11 of 11; tallies-kept 7 of 7; the type check (tsc) exit 0, 0 lines.
+  The prints in one file of scratch: /tmp/b/c116/o3948-list-prints.txt 2365f2079b27dff52ac0694e4ba0a81d.
+- NOT RUN: the whole list; the build; the page check; any stills run (UNKNOWN whether a stored look uses a ride); the
+  type check on the tree of the red-first commit alone (it rode with the cure's binder under it). Every other file
+  that binds this prompt without a ride (gold-words-bound, words-with-gold, wallet-room-others, g3-pointed-rules,
+  g2-prompt-lines, seat-moments and the rest) is not green by my reading: they ride in the whole list of the round this
+  head enters (K1's word).
+- No file of src/data moved; MANIFEST.json not moved; no stored ride or look moved.
+
+### Earlier this day
+THE CURE OF THE KIT STRIPS TESTS (the lead's lb295, pr341; rows O3904 and O3908).
+- My head db31aa7e62c67c8b18c311e2bfb226d36c4a9aee (Dec 12; tests alone, three paths) was not in the tenth's
+  early pass; its two test files stood red there once the kit's head came in. PASSED by floor reader 5 at
+  8:15:51 AM (some items STATED on my word). The lead's pr341, 8:51 AM: yes once to its ONE loosened expect.
+- By K1's line of 8:53:31 AM the three files were laid by cp on the bodies builder's seat over the tip
+  eb11f0f345d1fb561d9dbec27a161be79327c419 and committed there ONCE at 9:02:25 AM on floor reader 5's word by the
+  sum of my text (32d272c90c952fe23497b50f252d3c42, 82 lines): e7d096799f943e9f6e195c8277156ceba6dd42dc, one
+  parent, the tip; tree 52d2893758d3dab3d75dc7e9dd4db01e2b32fd60; three paths, 121 in and 10 out (67/8, 11/2,
+  43/0). PASSED by floor reader 5 at 9:05:59 AM. Its push onto agent/cure-t70-strips is K1's line: UNKNOWN to
+  me whether it stands at origin.
+- MEASURED BY K1 (his seat, the tip, each file alone): red first, strips-readers 2 failed of 5, strips 1 failed
+  of 13; with the three laid, 5 of 5 and 13 of 13. MEASURED ON THE LAYING SEAT before the commit (prints
+  cure3-ride-row.txt fd2c546279bd2c296507b81cc9b7183f, cure3-tsc.txt 598c1c389d5cac45d0a6d3a7d29abf95): 5 passed
+  of 5, 13 passed of 13, the type check exit 0 and 0 lines. NOT RUN BY ME: anything; my seat read only.
+- ONE CORRECTION against the body of db31aa7e: it gave the second turned clause as l.60 to l.65 before; READ in
+  the blobs the tip holds (618e792acab6de084ffea7d231ed182c87792e82, 48238bfc44e8287aaad09f1fe2f8276c4f3cea20):
+  the clause stands at l.58 to l.63, its red at l.60. The new commit's text says so.
+- A SLIP OF MINE, told to K1 at once: a path list of 6,209,039 B written to scratch unweighed (over the bound of
+  5,000,000 B a folder) for under half a minute, removed by its whole path.
+
+READS OF MY OWN BINDERS for a fault a player meets in the first ten minutes (the lead's sh3cc (3)); reads
+alone, every figure of a probe STATED until a test holds it. NO FIND.
+- save_notices.ts against exact rules H6, H7, H9 and LEAD-RULINGS BN: the offers and their order as the lines
+  give them (the export first on a save that cannot be read).
+- resume_panel.ts: READ on the 66 carried files: 42 hold tiles, each of those holds two empty relic slots, so a
+  run of one weapon and no relic finds its sample in every file; 24 hold neither (the moments of a run that
+  cannot be read). The tests of the panel already hold one weapon and no relic, every cell full, and every item
+  on every cell under the name plate.
+- codex_bestiary.ts: an account with no body met is held by tests (codex_bestiary_unmet, codex_bestiary_pairs).
+- Dec 13 night (STATED, no test): of the carried layout files, the only caps src/ui/device-caps.ts cannot name
+  were banish_confirm's two buttons (cured, PICK J114), Remap keys' slot caps (their own binder) and the lesson
+  plate's caps (rows O3444, O3174); every quoted text key in src/ui stands in src/data/text.json.
+- codex_achievements.ts, codex_armoury.ts, credits.ts: read with the names of their tests' cases; a new save
+  (no record of any task; an entry not met; no name of the credits) is held by a case in each. No find.
+
+### 11:22 to 11:26 AM, a find by reading: row O3948 (READ, NOT MEASURED)
+- Under the prompt ABANDON AND RIDE? the Loadout behind the dim is the lists' sample, not the player's: the
+  12 files src/ui/layouts/abandon_confirm/abandon_and_ride_*.json hold a copy of the Loadout as composed, and
+  `show` of src/ui/binders/abandon_confirm.ts (l.49 to l.54) lays only the wallet, the gold kept and the land
+  line (by the open level, src/ui/binders/resume_panel.ts l.404; the Loadout says the level to ride, l.173).
+- Plan line: game-plan/SCREENS-menus.md l.579 (I first wrote l.578 beside it: that is the Resume card's row;
+  corrected to floor reader 5 at 11:25:59 AM). Not a first-ten-minutes fault for the plain new player.
+- Told: floor reader 5 11:22:56 AM (taken 11:23:32 AM), the keeper 11:23:43 AM (row O3948, 11:25 AM), the
+  apps builder 11:23:43 AM (one field on the view of src/app/roads.ts, his yes by path asked, not waited on).
+- The failing test's text, scratch only: /tmp/b/c116/abandon-ride-ground.test.ts
+  (8d01f119a8ca0533b9e0aaf140b1e338, 103 lines), sent to floor reader 5 11:25:59 AM; no ride yet. PICK J115.
+- 11:27:50 AM floor reader 5: the test read whole, no line against, two small words (picks by an expect; the
+  made state said). Turned to ba9ebd55cfb1ab1be0eb97f99f2771b3 (121 lines); sent again with the call of its
+  one ride at 11:28:53 AM, and the ride asked of K1 in the same minute. Nothing begun.
+
+### 11:27 AM, a second find by reading: row O3951 (READ, NOT MEASURED)
+- Behind DELETE SAVE and behind IMPORT SAVE the Settings' save status says the store's word on a browser's
+  page: 24 of 24 files of src/ui/layouts/delete_save/ and 72 of 72 of import_save/ hold
+  `menu.settings.save_ok` (counted by search), my two binders lay nothing on that row, and the Settings itself
+  is turned to `menu.settings.save_browser` by src/ui/save-status-row.ts `laySaveStatus` (settings.ts l.237).
+- Plan lines: game-plan/STORES.md l.932, game-plan/GAME-PLAN-settings.md l.67 (as the head of
+  tests/app/settings-save-browser.test.ts quotes them); src/ui/own-rules.ts l.9. Not a first-ten-minutes fault.
+- Told: floor reader 5 and the keeper 11:27:57 AM (row O3951, 11:29 AM). Reads with no find: import_save.ts
+  whole (168 lines), delete_save.ts whole (44 lines).
+- O3948, 11:30:16 to 11:30:25 AM: the red MEASURED on my head 8caabee98b87effae6d47883e2ab6f3844700db0 (not
+  main, not the tip), the test laid untracked at ba9ebd55cfb1ab1be0eb97f99f2771b3: 3 failed, 2 passed of 5
+  (clauses 2, 3, 4 at l.92, l.100, l.108); log /tmp/b/names/o3948-red.log cdfab1ed6a25baa62e09abecb144d1d8.
+  The apps builder's yes by path in the minute of 11:30 AM (one optional field `loadout`). The cure's text
+  (/tmp/b/c116/abandon_confirm.ts d7f9a30ef931474dbe725a8ba0faaa1a) and a second test
+  (/tmp/b/c116/abandon-ride-owned.test.ts 97be902b5fb44f543e673498d8202b10) to floor reader 5 at 11:34:00 AM.
+- O3951, a correction of my pick, READ: `laySaveStatus` reads the Settings' own composed moments by
+  `ctx.sibling` (save_browser_scope, group_save, save_cannot_save, save_read_only), which the folders
+  delete_save and import_save do not hold; called from my binders as it stands it would lay nothing. The cure
+  needs the Settings' carried file of the same family and size in hand, or the app's `sibling` for it.
+- A stale line number seen: the head note of src/ui/binders/loadout.ts names the Loadout's plan row l.583; in
+  my tree it stands at game-plan/SCREENS-menus.md l.582. Told to the second helper 11:33:28 AM, his to weigh.
+
+### 11:36 AM, a third find by reading, a sleeping one (READ, NOT MEASURED)
+- `menu.settings.save_version` ("Save version {version}") is bound by no line of src and held by no test: the
+  number shown is each carried file's own (354 files of src/ui/layouts/settings/, 24 of delete_save/, 72 of
+  import_save/, 12 of save_notices/), the build's is the data's `account_schema_version`
+  (src/data/settings.json l.88; src/app/save/numbers.ts l.93). Both say the same today.
+  Told to floor reader 5 11:36:28 AM; a row only by his word.
+- Reads with no find: campaign_ending.ts whole; chest.ts l.1 to l.260 and l.1565 to l.1631; the literal texts
+  and vars of my folders by search (the sample hits of the field are compose's, src/ui/compose.ts l.403 to
+  l.409; ART OWED is the app's, src/app/title-art.ts).
+- The keeper: O3963 for the save version's words, owner the second helper (11:38 AM); my 108 copies with O3951.
+- O3951, a probe of my own by reading the files (STATED): of the 96 copies of delete_save/ and import_save/, 87
+  hold the status value in the very box of the Settings' `group_save` and `save_browser_scope` of the same
+  family and Text size; 9 do not (import_save `focus_cancel` on the iPad and the sideways phone among them:
+  the value 10 to 12 narrower). A cure that takes the browser's key only where the composed look is the same
+  box leaves those 9 as they are.
+- Reads with no find: first-hand-lesson.ts whole (l.121 to l.482); level_up.ts l.1100 to l.1176 (the tools, the
+  counter, the lesson's plates); src/sim/cards/told.ts `toolTold`; the starting charges (src/sim/contract/state.ts
+  l.376 to l.381, from the data).
+- The tools of the first hand, READ: `toolTold` tells a tool `used` only where its charge is spent, and none of the
+  three starts spent by the data (`starting_rerolls`, `starting_banishes`, `starting_holds`, src/data/settings.json
+  l.6761 to l.6781): a new player's first hand does not say a tool was used. No find.
+
 ## Dec 13, 2026, 8:29 PM MT (clock read): ROW O3856, MY OWN FIND: THE CAPS OF THE BANISH PROMPT'S TWO BUTTONS BEAR THE LETTERS THE APP SAYS OF BACK AND OF CONFIRM (PICK J114)
 
 Row O3856 is the keeper's number (his line of 8:06 PM MT); the lead's sh3bz of 8:08 PM MT gives the find its row and the piece to
