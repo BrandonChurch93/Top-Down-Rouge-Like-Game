@@ -9,9 +9,9 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const at = (p) => fileURLToPath(new URL(`../../../../${p}`, import.meta.url));
-const WIDE = 'judged/la1-1-none-seed-20261202-wide.json';
+const WIDE = 'judged/la1-1-none-seed-20261203-wide.json';
 // the elite Boar Raider tells on no ride of level 1 that is committed today (acts.mjs, Dec 10): once on level 5's wide ride
-const FIVE = 'judged/la1-5-none-seed-20261202-wide.json';
+const FIVE = 'judged/la1-5-none-seed-20261203-wide.json';
 const ROWS = [
   ['Boar Raider', ['--look', 'enemy_la1_boar_raider', '--what', 'Boar Raider', '--replay', WIDE, '--teller', 'regular', '--forms', 'regular,event,helper']],
   ['Gargoyle Hound', ['--look', 'enemy_la1_gargoyle_hound', '--what', 'Gargoyle Hound', '--replay', WIDE, '--teller', 'regular', '--forms', 'regular,event,helper']],

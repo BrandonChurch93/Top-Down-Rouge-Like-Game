@@ -195,9 +195,10 @@ function nearest<T extends { id: number; pos: Vec }>(list: readonly T[], from: V
  * Put a gem on the ground. At the cap of gem_merge_over the new raw XP joins the nearest large gem (tie:
  * older, then id), or promotes the nearest gem if none is large; the source's place is the origin of the
  * distance and nothing moves (BALANCE-build.md l.134; BALANCE.md l.353). No XP is lost.
+ * Given back: the id of the gem laid or joined; null where the XP is not above nothing and no gem is laid.
  */
-function placeGem(state: State, ctx: Ctx, pos: Vec, xp: number): void {
-  if (!(xp > 0)) return;
+function placeGem(state: State, ctx: Ctx, pos: Vec, xp: number): number | null {
+  if (!(xp > 0)) return null;
   const gems = state.field.gems;
   if (gems.length >= ctx.data.number('gem_merge_over')) {
     const large = ctx.data.numbers('gem_tier_breaks').length;
@@ -205,10 +206,37 @@ function placeGem(state: State, ctx: Ctx, pos: Vec, xp: number): void {
     if (into) {
       into.xp += xp;
       into.tier = large;
-      return;
+      return into.id;
     }
   }
-  gems.push({ id: takeId(state, 'gem'), pos: freePlace(state, ctx, pos, 0), xp, tier: gemTier(ctx, xp) });
+  const id = takeId(state, 'gem');
+  gems.push({ id, pos: freePlace(state, ctx, pos, 0), xp, tier: gemTier(ctx, xp) });
+  return id;
+}
+
+/**
+ * A gem laid with the contract's word `flies` (GroundThing, src/sim/contract/modules.ts; R235 of
+ * kit/REQUESTS.md, the lead's rf64 of Dec 11, 2026, 12:27 AM MT; BALANCE.md l.369, a middle boss pays "one
+ * shower of gems that all fly to him"): it is pulled to the rider from the tick it is laid, wherever it lies,
+ * in view or out of it, and is credited on arrival as any gem (exact-rules B1, "Apply XP when collected").
+ * The pull is the Horn's own lines (usePickup): the id stands in flyGems, the ids sorted and the ages read
+ * anew; an id that flies already keeps its age. So it flies as every pulled gem flies, at pullSpeed
+ * (BALANCE-feel.md l.194, l.486), and step 9 is its one reader: nothing flies while the knight is down or the
+ * run is not live, a gem in flight at the Clear is settled with every dropped gem (beginClear, F4), and one
+ * in flight at any other end is not credited (settleRun, G3). These lines were first written by the bosses'
+ * builder (his mail of Dec 11, 2026, 12:31 AM MT) and are taken as mine.
+ * PICK (BALANCE-build.md l.134, "merge new raw XP into the nearest large gem ... No XP is lost", says nothing
+ * of a share that flies and joins a gem at the cap of gem_merge_over): THE GEM JOINED FLIES, with all the XP
+ * it held before, from wherever it lies (BALANCE.md l.369: "gems that all fly to him"). A player sees it: a
+ * large gem far off comes to him with the shower. To undo: `place` pulls the id only where the gem is new.
+ */
+function pullGem(state: State, id: number): void {
+  const own = ownOf(state);
+  const fly = agesOf(own.flyGems, own.flyGemAge);
+  if (fly.has(id)) return;
+  fly.set(id, 0);
+  own.flyGems = [...fly.keys()].sort((a, b) => a - b);
+  own.flyGemAge = own.flyGems.map((flying) => fly.get(flying)!);
 }
 
 /**
@@ -615,11 +643,21 @@ function clearBand(state: State, ctx: Ctx): void {
 // ---------------------------------------------------------------------------------------------------
 // The pickups' effects
 
-function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at: Vec): void {
+/**
+ * A pickup in his touch does its work. True where it is taken; false where it is left lying, which is the
+ * Roast Haunch of a knight who misses no health and nothing else.
+ */
+function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at: Vec): boolean {
   if (kind === PICKUP.food) {
     // food_heal of missing health, not a share (BALANCE-build.md l.122).
-    ctx.modules.rider.heal(state, ctx, amount, PICKUP.food);
-  } else if (kind === PICKUP.horn) {
+    // A KNIGHT WHO MISSES NOTHING LEAVES IT LYING (row O1949; the lead's ruling of Dec 11, 2026, 8:00 AM MT, his
+    // and no pick: "RULED YES on the plans own line", GAME-PLAN-systems.md l.132, "Pickups stay on the ground
+    // until taken; they never time out, so a heal can be saved for later (D12)"). The rider's heal says what
+    // it gave back (src/sim/contract/modules.ts, `heal`: "gives what was healed"): where that is nothing the
+    // haunch is not taken, not told, and lies as it lay, one of food_field_cap still.
+    return ctx.modules.rider.heal(state, ctx, amount, PICKUP.food) > 0;
+  }
+  if (kind === PICKUP.horn) {
     // Every visible floor XP gem, merged ones too, is pulled to the rider and picked up as ordinary XP on
     // arrival. No gold, chest, food or gem outside the screen (BALANCE-build.md l.123).
     const own = ownOf(state);
@@ -683,7 +721,7 @@ function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at:
     // time. To undo: a list of ticks in place of the one.
     ownOf(state).thawAt = state.clock.tick + ctx.ticks(freezeS);
     const freeze = ctx.modules.weapons.freeze;
-    if (freeze === undefined) return;
+    if (freeze === undefined) return true;
     const hardSlow = ctx.data.number('phial_hard_body_slow');
     const hardSlowS = ctx.data.number('phial_hard_body_slow_s');
     for (const e of [...state.enemies]) {
@@ -691,6 +729,7 @@ function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at:
       freeze(state, ctx, e.id, freezeS, hardSlow, hardSlowS, PICKUP.phial);
     }
   }
+  return true;
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -1006,11 +1045,17 @@ export const field: BuiltField = {
 
     const touchSq = touch * touch;
     if (f.pickups.length > 0) {
-      const taken = f.pickups.filter((p) => distSq(p.pos, at) <= touchSq);
-      if (taken.length > 0) {
-        f.pickups = f.pickups.filter((p) => distSq(p.pos, at) > touchSq);
-        for (const p of taken) {
-          usePickup(state, ctx, pickupKind(p.kind), p.amount, p.pos);
+      const near = f.pickups.filter((p) => distSq(p.pos, at) <= touchSq);
+      if (near.length > 0) {
+        // All in his touch but the Roast Haunch leave the list before any does its work, as ever. A haunch
+        // leaves it at its own turn and only if it is taken (usePickup; row O1949): one left lying never left
+        // the list, so it keeps its place in it and its place under food_field_cap through the work of a Keg
+        // beside it (a carrier of food the Keg fells lays none where the limit is full).
+        const haunch = (p: { kind: string }): boolean => pickupKind(p.kind) === PICKUP.food;
+        f.pickups = f.pickups.filter((p) => haunch(p) || distSq(p.pos, at) > touchSq);
+        for (const p of near) {
+          if (!usePickup(state, ctx, pickupKind(p.kind), p.amount, p.pos)) continue;
+          if (haunch(p)) f.pickups = f.pickups.filter((x) => x.id !== p.id);
           ctx.emit({ type: 'pickupCollected', kind: p.kind, amount: p.amount, pos: { x: p.pos.x, y: p.pos.y } });
         }
       }
@@ -1111,8 +1156,10 @@ export const field: BuiltField = {
 
   /** For any module: put one thing on the ground. A coin's gold is raw land-1 gold. */
   place(state, ctx, thing: GroundThing) {
-    if (thing.kind === 'gem') placeGem(state, ctx, thing.pos, thing.xp);
-    else if (thing.kind === 'coin') placeCoin(state, ctx, thing.pos, thing.gold, thing.line);
+    if (thing.kind === 'gem') {
+      const id = placeGem(state, ctx, thing.pos, thing.xp);
+      if (id !== null && thing.flies === true) pullGem(state, id);
+    } else if (thing.kind === 'coin') placeCoin(state, ctx, thing.pos, thing.gold, thing.line);
     else placePickup(state, ctx, thing.pos, pickupKind(thing.pickup), thing.amount);
   },
 

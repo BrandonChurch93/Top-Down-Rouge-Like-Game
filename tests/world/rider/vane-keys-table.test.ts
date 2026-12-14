@@ -21,6 +21,8 @@
 // proof/keys-by-table.json and compared to it; and why a key has none. What is NOT held here: that the rules take no
 // other step than this table (tests/world/rider/vane-keys-no-road.test.ts runs the rules themselves and holds the
 // same seven); whether a player can bring a moment that waits on `no way out`.
+// (Since Dec 11, 2026: tests/world/rider/vane-seventh-key.test.ts runs the rules at every place of a grid inside the
+// ring at each lock of Phase II and holds that none leaves the knight without a way out.)
 // The record is made by this file: VANE_KEYS_TABLE=write npx vitest run tests/world/rider/vane-keys-table.test.ts
 // No number of the game is typed: the order, the cards, the ring and the times are the data's and the rules'.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';

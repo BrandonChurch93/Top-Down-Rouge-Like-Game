@@ -2637,6 +2637,93 @@ Over `27c58ea8` and the marks' painter's `78f019ec` (merged here: his key `ticks
 - GREEN (MEASURED, dk-pair, niced, 5:27:37 to 5:31:29 PM MT): the file and `tests/sim/integration/bed-gather.test.ts` with the two guards of the quick list: 4 files, 40 passed, 4 skipped, exit 0; the ride of seed 20261237 ended by a Clear at tick 54905, 55,025 calls, 16,975 unspent, the rider's lowest health 42.23 of 120.
 - NOT HELD: room against a death (no seed can give it; the gatherer is the bed's rider and no measure of balance, R50 (b)); why a seed clears or not; any figure of balance; the rider's build as a second way to the seat (not taken: the seeds gave it).
 
+### The bed's named Clear, seated anew once on the candidate of the movers' round (Dec 12, 2026, 6:02 AM MT; `tests/sim/integration/run-clear.test.ts`; the lead's ct98 and his ct118 (3) of 5:13 AM MT; row O3058 of work/OWED.md)
+
+- THE ORDER (ct118 (3)): the join of the eighth is the candidate of ct98; "Read the seat NOW, on your lay of the cut 13e37adf"; "the same sixty seeds from the beds first on, then sixty more, the files own rule, rules and data untouched, the room named in the test and in the table".
+- WHY: on the cut of the eighth the ride of the seat of Dec 9, seed 20261237, ends by a death in the second fight with one boss of two down (the landing builder's rehearsal, 3 red of 21; the same in this read). The movers of the round moved the gatherer's ride; no rule and no number of the game is touched to get a seat.
+- THE READ (MEASURED): the same sixty seeds, 20261202 to 20261261, the same ride (the gatherer on the wide window under the composed block at the data's own start), by a probe that is not committed, on a lay of the cut `13e37adf` (three processes side by side by the lead's leave for this one read, each niced, each with `--fsModuleCache=false` by the prober's word; 5:27:34 to 6:01:06 AM MT; bed faults 0 in every ride, no minus zero, no revive). The landing builder's line of 5:15 AM MT: no path under `src/sim`, `src/data` or `bots` differs between the cut and the join.
+
+| seed | the end | calls | bosses killed | the fights began at | the kills at | lowest health | of |
+|---|---|---|---|---|---|---|---|
+| 20261202 | death | 37,884 | 1 | 18180 | 22311 | 0 | 100 |
+| 20261203 | death | 43,536 | 1 | 18180 | 28734 | 0 | 100 |
+| 20261204 | death | 53,923 | 1 | 18180, 48371 | 30191 | 0 | 100 |
+| 20261205 | death | 35,217 | 1 | 18180 | 24078 | 0 | 100 |
+| 20261206 | death | 55,048 | 0 | 18180 | none | 0 | 100 |
+| 20261207 | capped | 72,000 | 0 | 18180 | none | 29.5 | 100 |
+| 20261208 | capped | 72,000 | 0 | 18180 | none | 38 | 100 |
+| 20261209 | capped | 72,000 | 0 | 18180 | none | 28.5 | 100 |
+| 20261210 | death | 50,967 | 1 | 18180, 48105 | 29925 | 0 | 100 |
+| 20261211 | capped | 72,000 | 0 | 18180 | none | 95 | 100 |
+| 20261212 | death | 50,929 | 1 | 18180, 49440 | 31260 | 0 | 100 |
+| 20261213 | death | 56,878 | 1 | 18180, 51486 | 33306 | 0 | 100 |
+| 20261214 | CLEAR | 52,792 | 2 | 18180, 43351 | 25171, 52580 | 85 | 100 |
+| 20261215 | death | 68,983 | 0 | 18180 | none | 0 | 100 |
+| 20261216 | death | 71,026 | 1 | 18180, 59601 | 41421 | 0 | 100 |
+| 20261217 | capped | 72,000 | 1 | 18180 | 60465 | 40 | 100 |
+| 20261218 | CLEAR | 60,891 | 2 | 18180, 47742 | 29562, 60659 | 30 | 100 |
+| 20261219 | capped | 72,000 | 0 | 18180 | none | 10 | 100 |
+| 20261220 | capped | 72,000 | 0 | 18180 | none | 24.5 | 100 |
+| 20261221 | death | 39,052 | 1 | 18180 | 27231 | 0 | 100 |
+| 20261222 | capped | 72,000 | 0 | 18180 | none | 60 | 100 |
+| 20261223 | capped | 72,000 | 0 | 18180 | none | 61.25 | 100 |
+| 20261224 | death | 43,774 | 1 | 18180 | 27930 | 0 | 100 |
+| 20261225 | death | 41,914 | 0 | 18180 | none | 0 | 100 |
+| 20261226 | capped | 72,000 | 0 | 18180 | none | 30 | 100 |
+| 20261227 | capped | 72,000 | 1 | 18180 | 68276 | 15 | 100 |
+| 20261228 | capped | 72,000 | 0 | 18180 | none | 80 | 100 |
+| 20261229 | CLEAR | 51,873 | 2 | 18180, 45920 | 27740, 51560 | 40 | 100 |
+| 20261230 | death | 60,036 | 1 | 18180, 48527 | 30347 | 0 | 100 |
+| 20261231 | death | 49,067 | 1 | 18180, 42247 | 24067 | 0 | 100 |
+| 20261232 | capped | 72,000 | 0 | 18180 | none | 8 | 100 |
+| 20261233 | capped | 72,000 | 0 | 18180 | none | 30 | 100 |
+| 20261234 | death | 42,474 | 1 | 18180, 42142 | 23962 | 0 | 100 |
+| 20261235 | death | 67,731 | 1 | 18180, 60976 | 42796 | 0 | 100 |
+| 20261236 | death | 44,296 | 0 | 18180 | none | 0 | 100 |
+| 20261237 | death | 50,833 | 1 | 18180, 44531 | 26351 | 0 | 120 |
+| 20261238 | capped | 72,000 | 0 | 18180 | none | 34 | 100 |
+| 20261239 | death | 49,790 | 1 | 18180, 46325 | 28145 | 0 | 100 |
+| 20261240 | death | 63,118 | 1 | 18180, 58746 | 40566 | 0 | 100 |
+| 20261241 | death | 32,282 | 1 | 18180 | 25755 | 0 | 100 |
+| 20261242 | death | 48,286 | 1 | 18180, 46385 | 28205 | 0 | 100 |
+| 20261243 | CLEAR | 57,158 | 2 | 18180, 46439 | 28259, 56966 | 40 | 100 |
+| 20261244 | death | 50,262 | 1 | 18180, 47783 | 29603 | 0 | 100 |
+| 20261245 | death | 38,211 | 1 | 18180 | 27529 | 0 | 100 |
+| 20261246 | CLEAR | 53,558 | 2 | 18180, 43817 | 25637, 53306 | 9.5 | 100 |
+| 20261247 | CLEAR | 55,558 | 2 | 18180, 43566 | 25386, 55385 | 60 | 100 |
+| 20261248 | death | 48,002 | 1 | 18180, 42501 | 24321 | 0 | 100 |
+| 20261249 | capped | 72,000 | 0 | 18180 | none | 55 | 100 |
+| 20261250 | capped | 72,000 | 1 | 18180 | 63474 | 20 | 100 |
+| 20261251 | death | 54,670 | 0 | 18180 | none | 0 | 100 |
+| 20261252 | death | 53,309 | 1 | 18180, 47651 | 29471 | 0 | 100 |
+| 20261253 | death | 48,029 | 0 | 18180 | none | 0 | 100 |
+| 20261254 | death | 51,615 | 1 | 18180 | 37109 | 0 | 100 |
+| 20261255 | death | 56,919 | 1 | 18180, 49165 | 30985 | 0 | 110 |
+| 20261256 | capped | 72,000 | 0 | 18180 | none | 25.25 | 100 |
+| 20261257 | death | 55,113 | 1 | 18180, 48443 | 30263 | 0 | 100 |
+| 20261258 | death | 49,525 | 1 | 18180, 43683 | 25503 | 0 | 110 |
+| 20261259 | death | 48,160 | 1 | 18180, 46325 | 28145 | 0 | 110 |
+| 20261260 | CLEAR | 61,866 | 2 | 18180, 50295 | 32115, 61553 | 70 | 100 |
+| 20261261 | capped | 72,000 | 0 | 18180 | none | 8 | 100 |
+
+- THE SIXTY (MEASURED): Clear 7, death 34, capped 19. The 7 Clears, with THE ROOM of each under the bed's cap of 72,000 calls; the room asked is a tenth of the cap, 7,200 calls, and every one of them leaves it:
+
+| seed | calls | unspent under the cap | the fights began at | the kills at | the rider's lowest health | of |
+|---|---|---|---|---|---|---|
+| 20261214 | 52,792 | 19,208 | 18180, 43351 | 25171, 52580 | 85 | 100 |
+| 20261218 | 60,891 | 11,109 | 18180, 47742 | 29562, 60659 | 30 | 100 |
+| 20261229 | 51,873 | 20,127 | 18180, 45920 | 27740, 51560 | 40 | 100 |
+| 20261243 | 57,158 | 14,842 | 18180, 46439 | 28259, 56966 | 40 | 100 |
+| 20261246 | 53,558 | 18,442 | 18180, 43817 | 25637, 53306 | 9.5 | 100 |
+| 20261247 | 55,558 | 16,442 | 18180, 43566 | 25386, 55385 | 60 | 100 |
+| 20261260 | 61,866 | 10,134 | 18180, 50295 | 32115, 61553 | 70 | 100 |
+
+- THE PICK, by the file's own rule (of the Clears with the room, the one whose rider keeps the most health at his lowest): seed 20261214. Its rider's lowest health is 85 of 100; it ends at 52,792 calls and leaves 19,208 unspent, more than twice the room asked. To undo: the seed's line (`CLEAR_SEED`).
+- THE SECOND SIXTY (20261262 to 20261321) WERE NOT READ: the first sixty give a seat with the room, and the file's rule picks among the sixty it names. My reading of "then sixty more" as the next step where the first sixty give none; the lead's to turn.
+- THE ROOM stays as it was asked: `ROOM_PARTS`, a tenth of the bed's cap. Nothing of the test is changed but the seed, its sentence and the head's account of this read.
+- THE FILE'S RIDE (MEASURED on the lay of the cut `13e37adf` with the seed turned, alone, 6:02:36 to 6:06:36 AM MT, `--fsModuleCache=false`): `npx tsc --noEmit` exit 0; `node tools/skips.mjs --check` PASS; `tests/sim/integration/run-clear.test.ts` 17 passed and 4 not run (the suite's `more` clauses, as before: this suite does not ask them) of 21, with `tests/sim/integration/limits.test.ts` 3 of 3. The three clauses red on the cut with the old seed are green: THE RIDE ENDS BY A CLEAR (tick 52,652), THE CLEAR HAS ROOM (52,792 calls, 19,208 unspent, 7,200 asked), every boss of the level is killed (2; the fights began at 18180 and 43351, the kills at 25171 and 52580). Bed faults 0; revived 0; the end's hash `99327483366f485c`.
+- NOT HELD, as before: room against a death (R50: the gatherer is the bed's rider and no measure of balance).
+
 ### One name more in the sentence of `WeaponShape.what`: the Stormward Snares' `bolt` (Dec 9, 2026, 6:08 PM MT; `tests/sim/contract/shape-what.test.ts`; the weapons' builder's ask of 5:17 PM MT, with the lead's yes wb28 of 3:52 PM MT to him, STATED by him)
 
 - THE PLAN: `game-plan/BALANCE-weapons.md` l.1107, "Each snap calls a bolt on the snared spot". The bolt's circle was listed as its snares' circles are, so the scene drew it on the ground as a snare (the weapons' builder's words in his test file).

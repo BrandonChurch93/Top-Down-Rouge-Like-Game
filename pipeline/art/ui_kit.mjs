@@ -167,6 +167,23 @@ export function familiesOf(root = ROOT) {
 export const TITLE_ROW = (family) => `art.title.${family}`;
 export const TITLE_RIDER = 'art.title.rider';
 export const TITLE_RIDER_AT = 'rider layer (knight; Greatsword rider owed)';
+/**
+ * KIT 164, THE TITLE'S PAINTED LETTERING (the keeper's row O2371; game-plan/LEAD-RULINGS.md LR246 (3): "The game's own
+ * title lettering stays painted art and stays Brandon's to choose"; Brandon's pick of Dec 9, 2026, take 1). One row a
+ * family, `art.title.lettering.<family>` (the screens app builder's name, in the giants' painter's record), each the
+ * painter's cut byte for byte (assets-src/ui-kit/lettering/make.py), a working look not approved in its place, of its
+ * window alone (`WINDOW_KEY`) and of the menus, as the paintings.
+ * A bind that names the copy of the painter's record (`CUTS_KEY`, lettering/cuts.json) takes from it, and types none
+ * of it, WHERE THE CUT LIES IN THE BOX OF THE CARRIED FILES (`IN_WORD_BOX`; the box is `TITLE_LETTERING_AT`): left,
+ * top, width and height in the layout's own units, from the box's corner. The record is held to the files: its
+ * sha256 of the cut is the piece's, its take's the take's, its size the picture's, its family the bind's window.
+ * No carried file names a row (the box holds the words set by code, the stand-in): the rows stand on `LAID_BY_CODE`
+ * and the laying is the screens app builder's (src/app/title-art.ts). tests/world/kit/ui_kit.lettering.test.ts.
+ */
+export const TITLE_LETTERING = (family) => `art.title.lettering.${family}`;
+export const TITLE_LETTERING_AT = 'lettering word';
+export const CUTS_KEY = 'cuts';
+export const IN_WORD_BOX = 'in_word_box';
 /** The placeholder a family's layouts hold for the painting: named by the px of the family's reference window. */
 export function titlePaintingAt(family, root = ROOT) {
   const shape = JSON.parse(readFileSync(join(root, RULES), 'utf8')).shapes[family];
@@ -288,11 +305,20 @@ export function roledOf(e) {
  * (bar.boss.dread.floor, the floor under the Dread bar's clear well: the record calls it "a stand-in"; its row
  * of the register says `not_a_part`), and one a ramp by code the record calls a PROPOSAL (bar.fill.steel; its
  * row of `by_code` keeps the record's words, `proposal`, as bar.fill.gold's does).
+ * KIT 152, the track of the best lord's bar on the Land view (work/OWED.md row O2012; asked by the second
+ * screens helper by mail of Dec 10, 2026, 8:38 PM MT: his binder lays the bar on `bar.boss.track` as a stand-in,
+ * "the planning's module names `bar.bestlord.track` ... and the build's register holds no row of that name";
+ * asked of the lead with my pick at 9:47 PM MT). The record's own row and picture
+ * (references/kit/parts/redraw/bar.bestlord.track.track.png, status "not judged"), carried as the seven were:
+ * nothing generated. The record's layout names beside it two marks at the thirds as `bar.boss.notch` with the
+ * note "STAND-IN (K): bar.bestlord, the diamond mark at a third of the bar; it is not loaded": that mark has no
+ * row of the record and is NOT taken here.
  */
 const BOSS_BAR = 'research/round7/compose/layouts/boss_bar/';
 export const AWAITED = {
   'bar.boss.dread': `${BOSS_BAR}bar_dread_computer.json`,
   'bar.boss.dread.floor': `${BOSS_BAR}bar_dread_computer.json`,
+  'bar.bestlord.track': 'research/round7/compose/layouts/land_view/lord_level_best_bar_computer.json',
   'bar.boss.twin': `${BOSS_BAR}bar_twin_computer.json`,
   'bar.escape.track': `${BOSS_BAR}bar_runner_escaping_computer.json`,
   'bar.fill.steel': `${BOSS_BAR}bar_runner_paused_computer.json`,
@@ -532,6 +558,13 @@ export const LAID_BY_CODE = {
   // pictures are held with the menus. Drawn by the page from the rev that brings them: no row of NOT_DRAWN_YET. The codes are the
   // data's lands less the one the menus' pack holds; tests/world/kit/ui_kit.lands.test.ts holds this list and the screens to both.
   ...Object.fromEntries(['LA2', 'LA3', 'LA4', 'LA5', 'LA6', 'LA7', 'LA8'].map((code) => [`picture.${code}`, { screens: ['abandon_confirm', 'main_menu', 'resume_panel', 'save_notices'], what: 'part', by: 'src/ui/binders/resume_panel.ts showLand, the saved run\'s land on the Resume card and on the panel of the saved run; src/ui/menu-pictures.ts rowAddress' }])),
+  // KIT 164 (O2371): the Title's painted lettering, one row a family (`TITLE_LETTERING`). No carried layout names one: the files hold
+  // the words set by code in the box `lettering word`, the stand-in. The screens are those whose carried files hold the game's name in
+  // that box (tests/world/kit/ui_kit.lettering.test.ts holds this list to the files; the Campaign ending holds other words in a box of
+  // the same name and is none of them). They are screens of the menus, so the cuts are held with the menus, each in its window's family
+  // alone. NOT LAID YET: the laying is the screens app builder's line in src/app/title-art.ts; no row of NOT_DRAWN_YET, which is of the
+  // pictures a ride's screen waits for.
+  ...Object.fromEntries(familiesOf(ROOT).map((family) => [TITLE_LETTERING(family), { screens: ['abandon_confirm', 'main_menu', 'resume_panel', 'save_notices', 'title'], what: 'part', by: 'src/app/title-art.ts, the screens app builder\'s laying of the painted lettering in the box `lettering word` (not laid yet); the giants\' painter\'s record, references/working/, `names`' }])),
 };
 /**
  * THE ROOMS OF THE WORDS LAID ON A PLATE (KIT 47; the lead's order of Dec 5, 2026, 7:55 PM MT: "its record names
@@ -798,7 +831,12 @@ const A_RULED = 'the lead\'s ruling of Dec 7, 2026, 1:33 PM MT ("A: YES, by the 
 export const NOT_DRAWN_YET = {
   'plate.boss_name.tall': { by: A_RULED, proof: 'src/ui/strip-words.ts namePlates lays a name of two lines on the kept plate on a higher box ("PICK ...: the kept plate on the higher box ...; the kit\'s taller picture is not approved (KIT 53)"); no row of the register names it and no file of code under src does', until: 'the composer lays a boss\'s name of two lines on this picture' },
   'light.ray.not_approved': { by: A_RULED, proof: 'the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "the show\'s lights are meshes filled in code, no kit picture"; no row of the register names it and no file of code under src does', until: 'the Treasure show draws its rays from this picture' },
-  'icon.chevrons.danger': { by: A_RULED, proof: 'src/ui/edge-marker.ts lays the attack-entry chevron from the composed marker of the carried HUD, not from this row; the apps\' builder\'s mail of Dec 7, 2026, 1:38 PM MT: "named in src/ui/part-edges.json alone"; no row of the register names it and no file of code under src does', until: 'the HUD\'s painter lays the chevron from this picture' },
+  // KIT 107 held the attack-entry chevrons (icon.chevrons.danger) here, "not drawn yet": src/ui/edge-marker.ts laid the chevron from the
+  // composed marker of the carried HUD, not from the row. KIT 169 takes it off BEFORE the painter's piece joins (the scene builder's ask
+  // of Dec 11, 2026, 6:56 PM MT, for the keeper's row O1371, lent to him by the app's builder: his cure lays the lane's entry chevron
+  // from the row, "the page hands the row to src/ui/lane-entry.ts chevronsInKitLook", and the lanes are entered in a ride; the lead's
+  // precedent of KIT 111, 120c, 121 and 127: "YES, the child first"). The row's word goes back to `run` by itself, and the base of a
+  // ride grows by it (assets-src/ui-kit/BASE-TABLE.md counts it). It lands TOGETHER with his head, neither alone.
   // KIT 107 held the elite's arrow (icon.guide_arrow.elite) here, "not drawn yet". KIT 120c takes it off BEFORE the painter's piece
   // joins (the screens app builder's ask of Dec 9, 2026, 3:25 PM MT: his src/ui/edge-marker.ts `guideMarkers` and `withdrawCues` lay
   // the row whole, by the lead's order of 3:17 PM MT on hud.160, "the elites marker is that gold arrow alone, no box", and his chain
@@ -961,6 +999,13 @@ const MADE = 'made/part.json';
  * own measure and lie in that folder; this script ships each beside its track as kit/<name>.well.png, names it
  * on the track's row and gives the row the mask's own bounds as `well` (where they are not the record's, the
  * record's stay beside them as `well_record`).
+ *
+ * THREE TILES HAVE A SHAPE TOO (KIT 154; the lead's ruling of Dec 10, 2026, 10:57 PM MT: "the row of the tiles
+ * well shape with its slanted corners (well.art, well.art.chosen, well.art.locked) ..., no picture moved"): the
+ * same word on the row, the same file name beside the tile, made by the same script (its head, THE THREE TILES).
+ * A picture laid to cover a tile's well is shown inside the shape and so stays off the rim at the four slanted
+ * corners. The shape's bounds are the row's own `well`, so `well` does not move; a tile has no rim picture
+ * (assets-src/ui-kit/rims/rims.json, `none`, says why by name).
  */
 export const WELLS = 'wells/wells.json';
 export const WELL_FILE = (name) => `kit/${name}.well.png`;
@@ -1200,6 +1245,8 @@ export const DRAWN_ANEW = 'drawn_anew_in_the_place_of_the_record';
 const DRAWN_ANEW_KEEPS = ['slice_pt', 'floor', 'floor_inset_pt', 'inner_shadow_pt', 'effect'];
 /** What a redrawn row says of itself, after its numbers. */
 const REDRAWN_SAYS = 'painted again from a kept take at the largest size a judged window draws it at, the same design, its cut lines where the record\'s lay; the record\'s file is untouched under original/; this file is a working picture, generated by a machine, NOT APPROVED';
+/** What a plate painted again with a short run says of its size, before the rest (KIT 165; pipeline/art/ui_kit.trim.mjs `REDRAW_SHORT`). */
+const REDRAWN_SHORT_SAYS = (px) => `, its two caps and its height at that draw and the run between them ${px} px long (the painter stretches a run along every box, so no drawing shows it at its painted length)`;
 /** What a row made again larger by code says of itself, after its numbers (KIT 136: no take, the record's own picture; pipeline/art/ui_kit.trim.mjs `ENLARGE`). */
 const BY_CODE_SAYS = 'made again larger by code of the record\'s own picture at the largest size a judged window draws it at, the same design canvas on canvas, its edge brought back to the record\'s sharpness; no take, nothing new was drawn; the record\'s file is untouched under original/; this file is a working picture, NOT APPROVED';
 /** The status of a redrawn row: a working picture Brandon has not seen (a picture bound from a take says the same word). */
@@ -1240,7 +1287,7 @@ export function overSide(files, side = SIDE_MOST) {
 export const LARGER_CUT = { 'plate.level': 'plate.level.h145' };
 /** The word of a bound row whose picture is painted in a style's colour (KIT 42): the name of a treatment of STYLES, whose `color` the face is. */
 export const FILL_OF = 'fill_of';
-const CARRIED = [WINDOW_KEY, 'bleed', 'on_painting', 'head', 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row', FILL_OF];
+const CARRIED = [WINDOW_KEY, 'bleed', 'on_painting', IN_WORD_BOX, 'head', 'larger_cut', 'painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'unit', 'stud', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take', 'record_row', FILL_OF];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 // `stretch` (release 6 of the record, research/round7/compose/SCHEMA.md l.634: one picture resampled whole to its
 // box, once, never cut, mirrored or tiled; one row holds it, bar.boss.dread.floor): PICK (KIT 23): the register's
@@ -1801,6 +1848,17 @@ export function take(root = ROOT, rev = 'origin/main') {
       }
       row[HAND_KEY] = b[HAND_KEY];
     }
+    // KIT 164. What the copy of a painter's record of cuts says of the piece (CUTS_KEY): where it lies in the box of the carried files.
+    if (b[CUTS_KEY] !== undefined) {
+      const at = typeof b[CUTS_KEY] === 'string' ? join(dir0, b[CUTS_KEY]) : null;
+      if (boundKind !== 'piece' || at === null || !existsSync(at) || typeof b.piece !== 'string' || b[WINDOW_KEY] === undefined) throw new Error(`${BINDS}: ${bound} names a record of cuts that is not there, or is no piece of one window`);
+      const said = readJson(at), cut = said.cuts?.[bound];
+      if (cut === null || typeof cut !== 'object' || cut.sha256 !== row.sha256 || said.take?.sha256 !== row.take_sha256 || !Array.isArray(cut.size) || cut.size[0] !== row.size[0] || cut.size[1] !== row.size[1] || cut.family !== b[WINDOW_KEY]) throw new Error(`${BINDS}: ${bound}: the record of cuts ${b[CUTS_KEY]} is not of this piece, this take and this window (sha256, size, family): the painter makes his cut and his record together, and the kit takes both byte for byte`);
+      const box = cut[IN_WORD_BOX];
+      if (!Array.isArray(box) || box.length !== ['left', 'top', 'width', 'height'].length || !box.every((n) => typeof n === 'number' && n >= 0) || !(box[2] > 0 && box[3] > 0)) throw new Error(`${BINDS}: ${bound}: the record of cuts says a place (${IN_WORD_BOX}) that is no box: left, top, width, height in the layout's units`);
+      row[IN_WORD_BOX] = [...box];
+      row[CUTS_KEY] = b[CUTS_KEY];
+    }
     rows[bound] = row;
   }
   // The icons the record has no row for and no bind holds: the compose tool's own glyph of that name, by code.
@@ -2063,7 +2121,8 @@ export function build(root = ROOT, given = {}) {
     const got = readFileSync(join(root, made));
     if (sha256(got) !== r.sha256) faults.push(`${out}: ${made} is not the file ${SRC}/${REDRAWN} holds (sha256)`);
     const size = sizeOf(got, made);
-    if (size[0] !== r.size?.[0] || size[1] !== r.size?.[1] || size[0] < was[0] || size[1] < was[1]) faults.push(`${out}: ${made} is ${size.join(' x ')}, and ${SRC}/${REDRAWN} says ${r.size?.join(' x ')} for a picture of ${was.join(' x ')}`);
+    // (KIT 165: a long plate painted again with a short run, `short`, is higher than the record's and may be less wide: its run is the plan's few px.)
+    if (size[0] !== r.size?.[0] || size[1] !== r.size?.[1] || (r.short === undefined && size[0] < was[0]) || size[1] < was[1]) faults.push(`${out}: ${made} is ${size.join(' x ')}, and ${SRC}/${REDRAWN} says ${r.size?.join(' x ')} for a picture of ${was.join(' x ')}`);
     return got;
   };
   /** The trimmed bytes of a shipped file, held to its index and to the bytes it was made of; null where the file is not trimmed. */
@@ -2332,7 +2391,7 @@ export function build(root = ROOT, given = {}) {
         before.status = out.status;
         out.status = REDRAWN_STATUS;
         if (again.take) out.take = again.take;
-        out.redrawn = { from: again.from, of: again.of, of_sha256: again.of_sha256, scale: again.scale, widest: again.widest, before, says: again.take ? `painted for ${again.from.join(' x ')} px at ${again.size.join(' x ')}: ${REDRAWN_SAYS}` : `${again.from.join(' x ')} px made ${again.size.join(' x ')}: ${BY_CODE_SAYS}` };
+        out.redrawn = { from: again.from, of: again.of, of_sha256: again.of_sha256, scale: again.scale, widest: again.widest, before, ...(again.short !== undefined ? { short: again.short } : {}), says: again.take ? `painted for ${again.from.join(' x ')} px at ${again.size.join(' x ')}${again.short !== undefined ? REDRAWN_SHORT_SAYS(again.short) : ''}: ${REDRAWN_SAYS}` : `${again.from.join(' x ')} px made ${again.size.join(' x ')}: ${BY_CODE_SAYS}` };
       }
     }
     // A row whose file the record holds outside the kit's parts (references/kit/parts/): a draft's or a proof's

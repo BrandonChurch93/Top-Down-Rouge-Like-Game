@@ -21,6 +21,13 @@ const DOOR = 'src/world/index.ts';
 const BIG_FIRST = "import { installBig } from './bodies/big/index';\nimport { installBodies } from './bodies/index';\nexport const install = () => [installBig, installBodies];\n";
 const LIST_FIRST = "import { installBodies } from './bodies/index';\nimport { installBig } from './bodies/big/index';\nexport const install = () => [installBig, installBodies];\n";
 
+describe('the step among the scripts of the package (row O2895)', () => {
+  it('is named once, by the step\'s own name, and runs the tool with no word of its own', () => {
+    const scripts = readJson('package.json').scripts as Record<string, string>;
+    expect(Object.entries(scripts).filter(([, runs]) => runs.includes('tools/page-opens.mjs'))).toEqual([[PAGE_OPENS.script, PAGE_OPENS.command]]);
+  });
+});
+
 describe('the words of the step', () => {
   it('takes the landed main once, and the one word that builds whatever moved', () => {
     expect(wordsOf(['abc123'])).toEqual({ main: 'abc123', always: false, fault: null });

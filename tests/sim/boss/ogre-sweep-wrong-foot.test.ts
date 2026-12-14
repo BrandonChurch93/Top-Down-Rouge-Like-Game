@@ -25,12 +25,35 @@
 //    The sweep's change told the rest that nothing was earned (`return true` to `return false` at the end of
 //    `earns`): it opened and walked its step of the rest on the same tick, kneeling.
 //
-// No number of the game is typed: the limit, the window and the opening are read by name, and the shares
-// are the tests' own.
+// SWEEP 5, three lines more:
+//
+// 4. THE OGRE FACES THE RIDER WHEREVER IN THE RING IT STANDS (game-plan/ENEMIES-bosses.md l.249 "always
+//    facing him"; the card's l.37 "It turns to face the rider"). The sweep's change turned the Ogre toward a
+//    place as far to the other side of the ring's middle line as it stood from it (`rider.y - boss.pos.y`
+//    to `+` in `earns`), and every fixture's Ogre stood on that line. The scene: the rider off both lines
+//    of the ring's middle at the lock, so that the Charge ends off them; in the recovery, where the Ogre
+//    stands and nothing else turns it, the rider rides round it and it is shown facing him on every tick.
+//
+// 5. "MORE THAN" THE LIMIT: A TURN OF THE LIMIT TO THE LAST BIT IS NO TRIP (the card's l.38 "has to turn
+//    more than `ogre.wrongfoot_turn_deg`"). The sweep's change tripped it at the limit itself (`<=` to `<`).
+//    The scene: the watch begins with the rider straight east of the Ogre, so that it faces nothing of a
+//    turn; he is put in one tick at a place whose bearing, by the game's own arithmetic, is the limit and
+//    not a bit more: no trip; a small turn more on the next tick: the trip.
+//
+// 6. A STEP AT THE STRIDE ITSELF (the card's l.37 "one step for every 30 degrees"; the PICK of
+//    breaker-la1.ts: a step is said each time the turn since the last step "reaches" the stride). The
+//    sweep's change said no step at the stride to the last bit (`>=` to `>`). The scene: as 5, with the
+//    stride for the limit: one shuffle step said on that tick and nothing left over.
+//
+// No number of the game is typed: the limit, the window, the stride and the opening are read by name, and
+// the shares are the tests' own.
 import { describe, expect, it, vi } from 'vitest';
-import { bossBody, bossFixture, enter, events, own, radians, rideRound, rideTo, tick, untilPhase } from './helpers';
+import { bossBody, bossFixture, enter, events, momentOf, moments, own, radians, rideRound, rideTo, tick, untilPhase } from './helpers';
+import { atan2 } from '../../../src/core/math';
 import { wrongFoot, wrongFootOwn } from '../../../src/sim/boss/breaker-la1';
+import { rad } from '../../../src/sim/boss/kit';
 import type { BossFixture } from './helpers';
+import type { Vec } from '../../../src/sim/contract/index';
 
 /**
  * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
@@ -68,6 +91,47 @@ function limitOf(f: BossFixture): number {
 
 function windowOf(f: BossFixture): number {
   return f.ctx.ticks(f.data.number('ogre.wrongfoot_window_s'));
+}
+
+/** The plan's own name of the shuffle step's cue (game-plan/sound/cues.tsv, by src/data/sound.json). */
+const SHUFFLE = /ogre_shuffle_step/;
+
+/** How many distances the search of `placeAtBearing` tries, and the share of the first that the last lies past it: the test's own. */
+const TRIES = 4096;
+
+/** The turn of a tilt off the ring's middle lines, as a share of a whole turn: the test's own, off the axes. */
+const TILT = 5 / 16;
+
+/**
+ * The rider straight east of the Ogre as the rest after its Smash begins: the watch begins there, and the
+ * Ogre faces a turn of nothing. Gives the Ogre's place and how far the rider stands.
+ */
+function watchedFromEast(f: BossFixture): { b: Vec; far: number } {
+  untilPhase(f, 'recovery', 'smash');
+  const far = away(f);
+  expect(far).toBeGreaterThan(0);
+  const b = { ...bossBody(f).pos };
+  rideTo(f, { x: b.x + far, y: b.y });
+  untilPhase(f, 'rest', 'smash');
+  expect(bossBody(f).pos).toEqual(b);
+  expect(wrongFootOwn(f.state.boss!).faceSet).toBe(true);
+  expect(wrongFootOwn(f.state.boss!).face).toBe(0);
+  expect(wrongFootOwn(f.state.boss!).stepped).toBe(0);
+  return { b, far };
+}
+
+/**
+ * A place whose bearing from `b`, by the game's own arithmetic (core/math atan2, on the two differences as
+ * breaker-la1.ts takes them), is `angle` to the last bit: searched among distances from `far` to twice it,
+ * as a place laid by a sine and a cosine lands a bit to either side. It throws where the search finds none.
+ */
+function placeAtBearing(b: Vec, angle: number, far: number): Vec {
+  for (let i = 0; i < TRIES; i++) {
+    const d = far * (1 + i / TRIES);
+    const p = { x: b.x + Math.cos(angle) * d, y: b.y + Math.sin(angle) * d };
+    if (atan2(p.y - b.y, p.x - b.x) === angle) return p;
+  }
+  throw new Error('no place at that bearing to the last bit');
 }
 
 describe('the sweep of changes over the Ogre of level 1: Wrong Foot (boss-cards/LA1-borderland-keep.md l.38)', () => {
@@ -154,5 +218,63 @@ describe('the sweep of changes over the Ogre of level 1: Wrong Foot (boss-cards/
       expect(own(f).phase).toBe('earned');
       expect(bossBody(f).pos).toEqual(stood);
     }
+  });
+
+  it('the Ogre that stands off the ring\'s middle lines is shown facing the rider on every tick of its recovery, as he rides round it', () => {
+    const f = ogre();
+    const ring = f.state.boss!.ring!;
+    // The rider off both lines of the ring's middle before the Charge is told: its lane ends off them.
+    rideTo(f, { x: ring.x + Math.cos(TILT * 2 * Math.PI) * (ring.r / 2), y: ring.y + Math.sin(TILT * 2 * Math.PI) * (ring.r / 2) });
+    untilPhase(f, 'recovery', 'charge');
+    expect(f.state.boss!.open).toBe(false);
+    const body = bossBody(f);
+    expect(Math.abs(body.pos.y)).toBeGreaterThan(body.radius);
+    expect(Math.abs(body.pos.x)).toBeGreaterThan(body.radius);
+    const step = limitOf(f) / windowOf(f) / 2;
+    let seen = 0;
+    while (own(f).phase === 'recovery') {
+      rideRound(f, away(f), bearing(f) + step);
+      tick(f);
+      if (own(f).phase !== 'recovery') break;
+      const far = away(f);
+      const to = { x: (f.state.rider.pos.x - body.pos.x) / far, y: (f.state.rider.pos.y - body.pos.y) / far };
+      const dir = body.act?.dir ?? { x: 0, y: 0 };
+      expect(dir.x * to.x + dir.y * to.y).toBeCloseTo(1);
+      expect(own(f).face).toBeCloseTo(bearing(f));
+      seen += 1;
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  it('a turn of ogre.wrongfoot_turn_deg to the last bit is not more than it: no trip; a small turn more trips it', () => {
+    const f = ogre();
+    const { b, far } = watchedFromEast(f);
+    const limit = rad(f.data.number('ogre.wrongfoot_turn_deg'));
+    rideTo(f, placeAtBearing(b, limit, far));
+    tick(f);
+    expect(own(f).phase).toBe('rest');
+    expect(wrongFootOwn(f.state.boss!).tripped).toBe(false);
+    expect(f.state.boss!.open).toBe(false);
+    expect(wrongFootOwn(f.state.boss!).turns).toEqual([limit]);
+    // A small turn more, inside the same window.
+    rideRound(f, away(f), bearing(f) + limit / windowOf(f));
+    tick(f);
+    expect(own(f).phase).toBe('earned');
+    expect(own(f).sign).toBe(wrongFoot().name);
+  });
+
+  it('a turn of ogre.turn_step_deg to the last bit is a shuffle step: one said on that tick, and nothing left over', () => {
+    const f = ogre();
+    const { b, far } = watchedFromEast(f);
+    const stride = rad(f.data.number('ogre.turn_step_deg'));
+    expect(stride).toBeLessThan(rad(f.data.number('ogre.wrongfoot_turn_deg')));
+    const shuffle = momentOf(f, SHUFFLE);
+    const before = moments(f, shuffle).length;
+    rideTo(f, placeAtBearing(b, stride, far));
+    tick(f);
+    expect(wrongFootOwn(f.state.boss!).turns).toEqual([stride]);
+    expect(moments(f, shuffle).slice(before)).toEqual([{ moment: shuffle, tick: f.state.clock.tick }]);
+    expect(wrongFootOwn(f.state.boss!).stepped).toBe(0);
+    expect(wrongFootOwn(f.state.boss!).tripped).toBe(false);
   });
 });

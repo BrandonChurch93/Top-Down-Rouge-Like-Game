@@ -113,7 +113,11 @@ describe('the drawing context is lost in a ride', () => {
     if (core.screen().id === 'pause') { expect(core.act('run.pause.resume')).not.toBe('none'); pictures(core); }
     expect(core.screen().id).toBe('level_up');
     expect(composed(core).controls.map((c) => c.id)).toEqual(cards);
-    expect(JSON.stringify(core.state()!.run.overlay)).toBe(overlay);
+    // After the Resume the decision is the same but for the tick its input is taken from: the rules may begin the
+    // card input delay anew at the Resume (the keeper's row O3188, the lead's rulings ct107 (3) and fr7r4 (B); the
+    // contract builder's f507d2e0). Held here on both sides of that cure: every other word of the decision as it was.
+    const butFrom = (text: string): string => JSON.stringify({ ...JSON.parse(text), inputFrom: null });
+    expect(butFrom(JSON.stringify(core.state()!.run.overlay))).toBe(butFrom(overlay));
     // The fresh press picks: the hand closes or the next opens, and the run goes on.
     const card = cards.find((id) => composed(core).controls.some((c) => c.id === id && c.enabled))!;
     const before = steps(core);

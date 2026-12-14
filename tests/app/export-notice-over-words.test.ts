@@ -29,13 +29,17 @@ import showcase from '../../config/showcase.json';
 import { createCore, SETTINGS_TAB } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
+import { saveForm } from '../../src/ui/binders/g2/save-forms';
+import { RIDE } from '../../src/ui/binders/title';
 import { pctOf } from '../../src/ui/chest-extras';
 import type { Composed, Item } from '../../src/ui/compose';
+import { layoutMoments } from '../../src/ui/layouts';
+import { SCOPE_MOMENT } from '../../src/ui/save-status-row';
 import { textScales } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
 import { everyElement } from '../ui/fit/walk';
 import { unknownChars, wrap } from '../ui/fit/measure';
-import { composed, layoutFile, SEED, WINDOW_NAMES, windowOf } from './helpers';
+import { composed, layoutFile, quietField, SEED, WINDOW_NAMES, windowOf } from './helpers';
 
 /** Each test reads carried layouts and the table of widths: a minute, named. */
 const READS_CARRIED_FILES_MS = 60_000;
@@ -45,8 +49,40 @@ const EXPORT = 'menu.settings.export';
 const NOTICE = 'menu.save.export_done';
 const PLATE = 'tooltip';
 const SCREEN = 'settings';
-const BEFORE = 'group_save';
-const AFTER = 'save_export_done';
+// THE FORMS OF THE SAVE GROUP ARE NAMED BY THE FILES THAT NAME THEM FOR THE APP, AND BOTH WAYS A SAVE STANDS ARE
+// ASKED (Dec 11, 2026, the join of the screens' line with main). Until then this rig opened a new save, never
+// ridden, and typed the two forms of a save with its ride kept (`group_save`, `save_export_done`). Since row O2812
+// the app shows a save with no ride kept the forms that hold the line of no ride (src/ui/binders/g2/save-forms.ts;
+// game-plan/SCREENS-menus.md l.544), before the code is copied and after, so every clause fell at the rig's own
+// line "the Save tab stands" (MEASURED on 5ba1fedb: 20 failed in the two files of this notice). Now each clause is
+// asked of a save with NO RIDE KEPT and of one with A RIDE KEPT (begun, paused, saved and left, the way of
+// tests/app/save-form-call.test.ts `page`), each on the forms the app itself names for it. What each clause asks
+// of the plate is unchanged.
+const WAYS = [false, true] as const;
+const told = (kept: boolean): string => (kept ? 'a ride kept' : 'no ride kept');
+const cases = (): { scale: number; kept: boolean }[] => textScales().flatMap((scale) => WAYS.map((kept) => ({ scale, kept })));
+const held = (core: Core): string[] => layoutMoments(core.layout().family).filter((m) => m.startsWith(`${SCREEN}/`)).map((m) => m.slice(SCREEN.length + 1));
+/** The Save group before the code is copied: with a ride kept the plain group as composed for a page that saves (src/ui/save-status-row.ts), with none the form of no ride. */
+const before = (core: Core, kept: boolean): string | null => (kept ? SCOPE_MOMENT.browser : saveForm({ kept, copied: false }, held(core)));
+/** The Save group with the tip of the code copied. */
+const after = (core: Core, kept: boolean): string | null => saveForm({ kept, copied: true }, held(core));
+/** The steps that keep a ride: Pause's way out with the ride saved. */
+const LEAVE = 'run.pause.leave', SAVE_AND_LEAVE = 'run.pause.leave_save_btn';
+async function keepRide(core: Core, saves: ReturnType<typeof createSaves>): Promise<void> {
+  await saves.retry();
+  expect(core.act(RIDE), 'Ride is taken').toBe('screen');
+  core.step();
+  core.act('pause');
+  core.step();
+  await saves.retry();
+  core.act(LEAVE);
+  core.step();
+  expect(core.act(SAVE_AND_LEAVE), 'Save and leave takes the press').not.toBe('none');
+  await saves.retry();
+  core.step();
+  expect(core.state(), 'the ride is left').toBeNull();
+  expect(saves.hasRun(), 'the ride is kept').toBe(true);
+}
 
 type TextItem = Extract<Item, { kind: 'text' }>;
 interface Box { x: number; y: number; width: number; height: number }
@@ -58,27 +94,28 @@ const meet = (a: Box, b: Box): Box | null => {
 const said = (b: Box): string => [b.x, b.y, b.width, b.height].map((n) => Math.round(n)).join(',');
 
 /** The core on the Save tab of Settings, as a player comes there, at one Text size. */
-async function onSaveTab(window: string, scale: number): Promise<Core> {
+async function onSaveTab(window: string, scale: number, kept: boolean): Promise<Core> {
   const saves = createSaves({ door: memoryDoor(new Map()) });
   await saves.open();
-  const core = createCore({ window: windowOf(window), seed: SEED, saves });
+  const core = createCore({ window: windowOf(window), seed: SEED, saves, modules: quietField });
   core.store.setSetting('text_size_pct', pctOf(scale));
+  if (kept) await keepRide(core, saves);
   core.act('menu.title.main_menu');
   expect(core.act(SCREEN), 'Settings opens').toBe('screen');
   for (const tab of composed(core).controls.map((c) => c.id).filter((id) => SETTINGS_TAB.test(id))) {
     if (composed(core).controls.some((c) => c.id === EXPORT)) break;
     core.act(tab);
   }
-  expect(`${core.screen().id}/${core.screen().moment}`, 'the Save tab stands').toBe(`${SCREEN}/${BEFORE}`);
+  expect(`${core.screen().id}/${core.screen().moment}`, `${told(kept)}: the Save tab stands`).toBe(`${SCREEN}/${String(before(core, kept))}`);
   return core;
 }
 
 /** The same, EXPORT SAVE CODE pressed and the code copied. */
-async function afterExport(window: string, scale: number): Promise<Core> {
-  const core = await onSaveTab(window, scale);
+async function afterExport(window: string, scale: number, kept: boolean): Promise<Core> {
+  const core = await onSaveTab(window, scale, kept);
   core.onExport = () => core.exported(true);
   expect(core.act(EXPORT), 'EXPORT SAVE CODE is taken').toBe('screen');
-  expect(`${core.screen().id}/${core.screen().moment}`, 'the after pane stands').toBe(`${SCREEN}/${AFTER}`);
+  expect(`${core.screen().id}/${core.screen().moment}`, `${told(kept)}: the after pane stands`).toBe(`${SCREEN}/${String(after(core, kept))}`);
   return core;
 }
 
@@ -118,32 +155,32 @@ describe('O2999: the notice of EXPORT SAVE CODE, on the driven core', () => {
   for (const window of WINDOWS) {
     describe(`in the window ${window}`, () => {
       it('CONTROL: before EXPORT SAVE CODE no notice stands, and after it the plate and its own words stand, at every Text size', async () => {
-        for (const scale of textScales()) {
-          const before = composed(await onSaveTab(window, scale));
-          expect(plateOf(before), `Text ${pctOf(scale)}: no plate before`).toBeNull();
-          expect(before.items.some((item) => item.kind === 'text' && item.text === words(NOTICE)), `Text ${pctOf(scale)}: no notice before`).toBe(false);
-          const after = composed(await afterExport(window, scale));
+        for (const { scale, kept } of cases()) {
+          const before = composed(await onSaveTab(window, scale, kept));
+          expect(plateOf(before), `${told(kept)}, Text ${pctOf(scale)}: no plate before`).toBeNull();
+          expect(before.items.some((item) => item.kind === 'text' && item.text === words(NOTICE)), `${told(kept)}, Text ${pctOf(scale)}: no notice before`).toBe(false);
+          const after = composed(await afterExport(window, scale, kept));
           const plate = plateOf(after);
-          expect(plate, `Text ${pctOf(scale)}: the plate after`).not.toBeNull();
+          expect(plate, `${told(kept)}, Text ${pctOf(scale)}: the plate after`).not.toBeNull();
           const own = after.items.findIndex((item) => item.kind === 'text' && item.text === words(NOTICE));
-          expect(own, `Text ${pctOf(scale)}: the notice's words are drawn over its plate`).toBeGreaterThan(plate!.at);
-          expect(meet(plate!.rect, after.items[own]!.rect), `Text ${pctOf(scale)}: the notice's words are on its plate`).not.toBeNull();
+          expect(own, `${told(kept)}, Text ${pctOf(scale)}: the notice's words are drawn over its plate`).toBeGreaterThan(plate!.at);
+          expect(meet(plate!.rect, after.items[own]!.rect), `${told(kept)}, Text ${pctOf(scale)}: the notice's words are on its plate`).not.toBeNull();
         }
       }, READS_CARRIED_FILES_MS);
 
       it('CONTROL (LR511 (m), (az)): the plate lies on no control but EXPORT SAVE CODE, and not on that control\'s own words, at every Text size', async () => {
-        for (const scale of textScales()) {
-          const core = await afterExport(window, scale);
+        for (const { scale, kept } of cases()) {
+          const core = await afterExport(window, scale, kept);
           const now = composed(core);
           const plate = plateOf(now)!;
           const on = now.controls.filter((c) => c.id !== EXPORT && meet(plate.rect, c.drawn) !== null).map((c) => `${c.id} ${said(c.drawn)}`);
-          expect(on, `Text ${pctOf(scale)}: plate ${said(plate.rect)}`).toEqual([]);
+          expect(on, `${told(kept)}, Text ${pctOf(scale)}: plate ${said(plate.rect)}`).toEqual([]);
           const label = now.items.find((item): item is TextItem => item.kind === 'text' && item.text === words(EXPORT));
-          expect(label, `Text ${pctOf(scale)}: the words of EXPORT SAVE CODE are drawn`).toBeDefined();
+          expect(label, `${told(kept)}, Text ${pctOf(scale)}: the words of EXPORT SAVE CODE are drawn`).toBeDefined();
           const style = stylesOf(core, scale).find((s) => s.like.test(label!.text))?.style;
-          expect(style, `Text ${pctOf(scale)}: the style of EXPORT SAVE CODE`).toBeDefined();
-          expect(unknownChars(label!.text, style!), `Text ${pctOf(scale)}: every letter has a width`).toEqual([]);
-          expect(inkOf(label!, style!).filter((ink) => meet(plate.rect, ink) !== null).map(said), `Text ${pctOf(scale)}: plate ${said(plate.rect)}`).toEqual([]);
+          expect(style, `${told(kept)}, Text ${pctOf(scale)}: the style of EXPORT SAVE CODE`).toBeDefined();
+          expect(unknownChars(label!.text, style!), `${told(kept)}, Text ${pctOf(scale)}: every letter has a width`).toEqual([]);
+          expect(inkOf(label!, style!).filter((ink) => meet(plate.rect, ink) !== null).map(said), `${told(kept)}, Text ${pctOf(scale)}: plate ${said(plate.rect)}`).toEqual([]);
         }
       }, READS_CARRIED_FILES_MS);
     });

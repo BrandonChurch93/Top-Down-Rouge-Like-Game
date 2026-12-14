@@ -33,10 +33,19 @@
 // the new family's painting is asked, the old one is let go AFTER the new has come, and the rider is neither
 // asked again nor let go. WHAT IS NOT HELD: a browser; the card's own bytes; the look.
 //
+// THE TITLE'S PAINTED LETTERING (the kit's KIT 164, the keeper's row O2371, Dec 11, 2026): the register holds four
+// rows more under the same head, `art.title.lettering.<family>`, each of its family's window alone and of the
+// menus, as the paintings are. This file counted the register of before them (the four paintings and the rider) and
+// was red on a tree that holds the kit's rows (MEASURED by the landing builder on the join of the eighth, Dec 12,
+// 2026: 5 failed of 6, first "expected [ 'art.title.computer', …(8) ] to deeply equal [ 'art.title.computer',
+// …(4) ]"). The loader did what the rows ask: a family loads its own painting, ITS OWN LETTERING and the rider.
+// So what a family holds is now those three, and a change of family asks the new family's painting and lettering
+// and lets the old two go after the new have come. The lettering's name is the kit's own (`TITLE_LETTERING`).
+//
 // No number of the game is typed: the rows, their sizes and the families are read.
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { sizeOf } from '../../../pipeline/art/ui_kit.mjs';
+import { TITLE_LETTERING, sizeOf } from '../../../pipeline/art/ui_kit.mjs';
 import { RIDER_ROW, paintingOf } from '../../../src/app/title-art';
 import { noWorld, WorldBoot } from '../../../src/app/world';
 import { COMMITTED, addressOf, heldIn, type Hold } from '../../../src/ui/kit-register';
@@ -65,7 +74,11 @@ const bytesOf = (row: string): number => COMMITTED.parts[row]!.size[NONE]! * COM
 const sum = (rows: readonly string[]): number => rows.reduce((all, row) => all + bytesOf(row), NONE);
 /** The rows of the Title's art among addresses, sorted. */
 const ofTitle = (addresses: readonly string[]): string[] => addresses.flatMap((address) => (rowAt.has(address) ? [rowAt.get(address)!] : [])).sort();
-const own = (family: Family): string[] => [paintingOf(family), RIDER_ROW].sort();
+/** The row of a family's painted lettering, by the kit's own name. */
+const letteringOf = (family: Family): string => (TITLE_LETTERING as (family: string) => string)(family);
+/** The two rows of one family's window: its painting and its lettering. */
+const ofWindow = (family: Family): string[] => [paintingOf(family), letteringOf(family)].sort();
+const own = (family: Family): string[] => [...ofWindow(family), RIDER_ROW].sort();
 const mib = (bytes: number): string => `${bytes.toLocaleString('en-US')} bytes (${(bytes / MIB).toFixed(1)} MiB)`;
 
 describe(`${ROW}: which files of art.title.* a family loads outside a ride, and what a change of family lets go`, () => {
@@ -93,9 +106,9 @@ describe(`${ROW}: which files of art.title.* a family loads outside a ride, and 
     return kit;
   };
 
-  it('the register holds a painting for each family, of that family\'s window alone and of the menus, and the rider of every window; each shipped file is of its row\'s size', () => {
-    expect(ROWS).toEqual([...FAMILIES.map((family) => paintingOf(family)), RIDER_ROW].sort());
-    for (const family of FAMILIES) expect(COMMITTED.parts[paintingOf(family)]!.window, family).toBe(family);
+  it('the register holds a painting and a lettering for each family, of that family\'s window alone and of the menus, and the rider of every window; each shipped file is of its row\'s size', () => {
+    expect(ROWS).toEqual([...FAMILIES.flatMap((family) => ofWindow(family)), RIDER_ROW].sort());
+    for (const family of FAMILIES) for (const row of ofWindow(family)) expect(COMMITTED.parts[row]!.window, row).toBe(family);
     expect(COMMITTED.parts[RIDER_ROW]!.window).toBeUndefined();
     for (const row of ROWS) {
       expect(COMMITTED.parts[row]!.hold, row).toBe(MENUS);
@@ -104,7 +117,7 @@ describe(`${ROW}: which files of art.title.* a family loads outside a ride, and 
     }
   }, READS_MS);
 
-  it('by the register\'s rule: at the menus a family holds its own painting and the rider alone; told no family, all of them; a ride and the time over one hold none', () => {
+  it('by the register\'s rule: at the menus a family holds its own painting, its own lettering and the rider alone; told no family, all of them; a ride and the time over one hold none', () => {
     for (const family of FAMILIES) {
       expect(ofTitle(heldIn(COMMITTED, MENUS, family)), family).toEqual(own(family));
       expect(ofTitle(heldIn(COMMITTED, RUN, family)), family).toEqual([]);
@@ -113,7 +126,7 @@ describe(`${ROW}: which files of art.title.* a family loads outside a ride, and 
     expect(ofTitle(heldIn(COMMITTED, MENUS, null))).toEqual(ROWS);
   }, READS_MS);
 
-  it('by the loader at boot: a kit told its family asks for its own painting and the rider and no other painting; a kit told none asks for all', async () => {
+  it('by the loader at boot: a kit told its family asks for its own painting, its own lettering and the rider and no other family\'s; a kit told none asks for all', async () => {
     for (const family of FAMILIES) {
       const log: string[] = [];
       await kitIn(() => family, log);
@@ -125,7 +138,7 @@ describe(`${ROW}: which files of art.title.* a family loads outside a ride, and 
     expect(since(log, NONE, 'load')).toEqual(ROWS);
   }, READS_MS);
 
-  it('by the loader of the played page (the kit in two parts, the rest told): the same, its own painting and the rider and no other', async () => {
+  it('by the loader of the played page (the kit in two parts, the rest told): the same, its own painting, its own lettering and the rider and no other', async () => {
     for (const family of FAMILIES) {
       const log: string[] = [];
       const kit = paint.kitOf(COMMITTED, ioOf(log), paint.CARD_FREED_AT_RIDE, () => family, true);
@@ -139,7 +152,7 @@ describe(`${ROW}: which files of art.title.* a family loads outside a ride, and 
     }
   }, READS_MS);
 
-  it('at a change of family at the menus the page tells the kit: the new family\'s painting is asked, the old one is let go after the new has come, the rider stays', async () => {
+  it('at a change of family at the menus the page tells the kit: the new family\'s painting and lettering are asked, the old two are let go after the new have come, the rider stays', async () => {
     for (const [i, family] of FAMILIES.entries()) {
       const next = FAMILIES[(i + ONE) % FAMILIES.length]!;
       const log: string[] = [];
@@ -153,11 +166,14 @@ describe(`${ROW}: which files of art.title.* a family loads outside a ride, and 
       const coming = world.holds(kit, MENUS, undefined, next);
       expect(coming, `${family} to ${next}`).not.toBeNull();
       await coming;
-      expect(since(log, from, 'load'), `${family} to ${next}`).toEqual([paintingOf(next)]);
-      expect(since(log, from, 'unload'), `${family} to ${next}`).toEqual([paintingOf(family)]);
-      expect(log.indexOf(`load ${at(paintingOf(next))}`), `${family} to ${next}`).toBeLessThan(log.indexOf(`unload ${at(paintingOf(family))}`));
-      expect(kit.texture(at(paintingOf(next))), next).toBeDefined();
-      expect(kit.texture(at(paintingOf(family))), family).toBeUndefined();
+      expect(since(log, from, 'load'), `${family} to ${next}`).toEqual(ofWindow(next));
+      expect(since(log, from, 'unload'), `${family} to ${next}`).toEqual(ofWindow(family));
+      // Every row of the new window has come before any row of the old one goes.
+      const came = Math.max(...ofWindow(next).map((row) => log.indexOf(`load ${at(row)}`)));
+      const went = Math.min(...ofWindow(family).map((row) => log.indexOf(`unload ${at(row)}`)));
+      expect(came, `${family} to ${next}`).toBeLessThan(went);
+      for (const row of ofWindow(next)) expect(kit.texture(at(row)), row).toBeDefined();
+      for (const row of ofWindow(family)) expect(kit.texture(at(row)), row).toBeUndefined();
       expect(kit.texture(at(RIDER_ROW))).toBeDefined();
     }
   }, READS_MS);
@@ -167,9 +183,9 @@ describe(`${ROW}: which files of art.title.* a family loads outside a ride, and 
     const lines: string[] = [];
     for (const family of FAMILIES) lines.push(`${family}: ${own(family).map((row) => `${COMMITTED.parts[row]!.file} (${size(row)}, ${mib(bytesOf(row))})`).join(' and ')}; together ${mib(sum(own(family)))}`);
     lines.push(`told no family (all ${ROWS.length} files, what no window of the page loads): ${mib(sum(ROWS))}`);
-    const turns = FAMILIES.flatMap((family) => FAMILIES.filter((other) => other !== family).map((other) => ({ family, other, bytes: sum([paintingOf(family), paintingOf(other), RIDER_ROW]) }))).sort((a, b) => a.bytes - b.bytes);
+    const turns = FAMILIES.flatMap((family) => FAMILIES.filter((other) => other !== family).map((other) => ({ family, other, bytes: sum([...ofWindow(family), ...ofWindow(other), RIDER_ROW]) }))).sort((a, b) => a.bytes - b.bytes);
     const [least, most] = [turns[NONE]!, turns[turns.length - ONE]!];
-    lines.push(`at a change of family the old painting stays until the new has come, then goes: the most held then ${mib(most.bytes)} (${most.family} and ${most.other}), the least ${mib(least.bytes)} (${least.family} and ${least.other})`);
+    lines.push(`at a change of family the old painting and lettering stay until the new have come, then go: the most held then ${mib(most.bytes)} (${most.family} and ${most.other}), the least ${mib(least.bytes)} (${least.family} and ${least.other})`);
     lines.push('in a ride and at the time over one: none of them is held');
     for (const turn of turns) expect(Number.isFinite(turn.bytes) && turn.bytes > NONE).toBe(true);
     console.log(`${ROW}, MEASURED (the bytes: each row's width by height by ${RGBA}, the sizes read from the register and held equal to the shipped files):\n${lines.join('\n')}`);

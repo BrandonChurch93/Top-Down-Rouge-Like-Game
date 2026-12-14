@@ -12,4 +12,6 @@ Geometric Formation, LA8 Swarmer, Skirmisher and Charger	release_L	Strike/releas
 Geometric Formation, LA8 Swarmer, Skirmisher and Charger	fileMost	When/up to (\w+) bodies per file/
 Geometric Formation, LA8 Swarmer, Skirmisher and Charger	fileGap_L	When/bodies per file, ([\d.]+) L apart/
 Geometric Formation, LA8 Swarmer, Skirmisher and Charger	parallelLancers	When/at most (\w+) parallel Lancers/
+Geometric Formation, LA8 Swarmer, Skirmisher and Charger	boltSide_L	When/a clear ground-axis ray within ([\d.]+) L sideways of the rider/
+Geometric Formation, LA8 Swarmer, Skirmisher and Charger	ramSide_L	When/a legal grid-axis Ram from [\d.]+ to [\d.]+ L and within ([\d.]+) L sideways of its lane centre/
 Fae Glamour, LA7 Flanker, Skirmisher and Splitter	lessonCap	When/cap (\w+) in lessons/

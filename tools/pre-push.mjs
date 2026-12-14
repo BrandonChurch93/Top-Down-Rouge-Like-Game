@@ -24,6 +24,8 @@
 //   node tools/pre-push.mjs --data-moves         the same, for a round that means to move the data set: a
 //                                                moved data set is then said and let by, and the last line
 //                                                prints the word
+//   node tools/pre-push.mjs --trailers           the trailers alone, no ride: seconds, for the moment
+//                                                before a push
 //
 // WHAT IT DOES: it rides each folder in a run of its own, one after the other, by the runner of the tests,
 // niced, with the runner's own print passed through, and reads each run's report by name. A red folder does
@@ -34,6 +36,13 @@
 // refused and why; the host (free disk, what rode beside); and PASS or REFUSED as its last line, a REFUSED
 // of several folders naming each folder that refused. Before the host's line it says the data set, EQUAL or
 // MOVED, and a guard that rode over a minute is named as no guard (said, not refused).
+//
+// THE TRAILERS (row O2899; the lead's ruling by mail, Dec 10, 2026, 9:58 PM MT, tb194 (4): "the trailer
+// check is typed against the full sha of main, read from GitHub by its one ref, and the line of the step
+// before a push is yours to build"): the call with no folder named also reads main from the remote by its
+// one ref and holds every commit of the head over that sha to rule 3, the trailer once and as the last
+// line (tools/lib/trailers.mjs). It says one line of it after the data set. The check as it was typed by
+// hand, `git log origin/main..HEAD`, read a ref that a seat which fetches main by its full sha never moves.
 //
 // WHAT IT LEAVES (the lead's yes by mail, Dec 7, 2026, 5:23 AM MT: "build-same out of the quick check into
 // the step after a push: YES if the whole npm test still rides it"): the files of PRE_PUSH.left are not
@@ -47,6 +56,8 @@
 //   - a folder named holds no test file, or the list of the guards is not read or names a file that does
 //     not stand (no run is started then);
 //   - the data set moved under a stored ride and `--data-moves` was not given, or the data set was not read;
+//   - a commit of the head over main does not end with the trailer once, or main or the commits were not
+//     read (the remote did not answer, or this clone does not hold the main it names);
 //   - a test that did not run says in its own words that this host could not ride it (the lead's ruling of
 //     Dec 6, 2026, 3:48 AM MT: "an unfit host never turns a step green"; tools/lib/gate-host.mjs).
 // It pushes nothing, writes nothing in the repo and changes no file: the push is its caller's.
@@ -59,6 +70,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { AS_MARKED_ENDING, asMarkedPathOf } from './lib/as-marked-reporter.mjs';
 import { boundOf, hostOf, NOT_MEASURED, redsOf } from './lib/gate-host.mjs';
 import { testsOf } from './lib/gate2.mjs';
+import { readTrailers } from './lib/trailers.mjs';
 
 /**
  * The folders the step rides where none is named, in their order (`folder` is the first, the tools' own),
@@ -81,7 +93,7 @@ export const PRE_PUSH = {
    * `why` the case. A row is a file under tests/ still: the whole run of the tests rides it.
    */
   left: [
-    { file: 'tests/tools/build-same.test.ts', reads: 'build', why: 'one test that bundles the site twice, 40.9 s of the 73 s of tests/tools (MEASURED on b83a273d); only what the bundle takes in can move it' },
+    { file: 'tests/tools/build-same.test.ts', reads: 'build', why: 'the tests that bundle the site (twice for a linked node_modules; twice more for a caller that carries NODE_ENV, row O2896), 40.9 s of the 73 s of tests/tools when it was the first alone (MEASURED on b83a273d); only what the bundle takes in can move it' },
   ],
   /**
    * The tests that failed as marked (`it.fails`): the reporter that lists them, from the repo's root, how its
@@ -93,6 +105,8 @@ export const PRE_PUSH = {
   manifest: 'src/data/MANIFEST.json',
   stored: ['replays', 'judged'],
   moves: '--data-moves',
+  /** The word that reads the trailers alone (row O2899). */
+  trailers: '--trailers',
 };
 
 /** What a guard reads: the words a row of the kept list may say. */
@@ -371,16 +385,20 @@ export function dataLineOf(d) {
 }
 
 /**
- * The words after the script's name: folders of tests, and the one word that lets a moved data set by.
- * @param {string[]} argv @returns {{ folders: string[], moves: boolean, fault: string | null }}
+ * The words after the script's name: folders of tests, the word that lets a moved data set by, and the
+ * word that reads the trailers alone (it stands alone: no folder and no other word beside it).
+ * @param {string[]} argv @returns {{ folders: string[], moves: boolean, trailers: boolean, fault: string | null }}
  */
 export function wordsOf(argv) {
-  const dashed = argv.filter((word) => word.startsWith('-') && word !== PRE_PUSH.moves);
+  const dashed = argv.filter((word) => word.startsWith('-') && word !== PRE_PUSH.moves && word !== PRE_PUSH.trailers);
   const folders = [...new Set(argv.filter((word) => !word.startsWith('-')).map((word) => word.replace(/\/+$/, '')))];
+  const trailers = argv.includes(PRE_PUSH.trailers);
   const fault = dashed.length > 0
-    ? `the step takes folders of tests named from the repo's root and the one word ${PRE_PUSH.moves} (node tools/pre-push.mjs [${PRE_PUSH.moves}] [folder ...]), not ${dashed.join(' ')}`
-    : null;
-  return { folders, moves: argv.includes(PRE_PUSH.moves), fault };
+    ? `the step takes folders of tests named from the repo's root and the words ${PRE_PUSH.moves} and ${PRE_PUSH.trailers} (node tools/pre-push.mjs [${PRE_PUSH.moves}] [folder ...], or node tools/pre-push.mjs ${PRE_PUSH.trailers}), not ${dashed.join(' ')}`
+    : trailers && argv.length > 1
+      ? `${PRE_PUSH.trailers} reads the trailers alone (node tools/pre-push.mjs ${PRE_PUSH.trailers}), with no folder and no other word`
+      : null;
+  return { folders, moves: argv.includes(PRE_PUSH.moves), trailers, fault };
 }
 
 /**
@@ -392,13 +410,16 @@ export function wordsOf(argv) {
  * nothing is no leave to push. Easy to undo: the line of 'NOT READ' below.
  * @param {{ ok: boolean, lines: string[] }} joined what `joinedOf` gave
  * @param {{ state: string, rides: number, words?: string }} data what `dataLineOf` gave @param {boolean} moves
+ * @param {{ ok: boolean, reason: string | null }} [trailers] what `readTrailers` gave, where the call read
+ *   them (the call with no folder named); a call that names its folders gives none
  * @returns {{ ok: boolean, last: string }}
  */
-export function closingOf(joined, data, moves) {
+export function closingOf(joined, data, moves, trailers) {
   const reasons = [];
   if (!joined.ok) reasons.push((joined.lines.at(-1) ?? '').replace(/^REFUSED: /, '').replace(/: no push$/, ''));
   if (data.state === 'NOT READ') reasons.push('the data set was not read');
   if (data.state === 'MOVED' && !moves) reasons.push(`the data set moved under ${plural(data.rides, 'stored ride')} (${PRE_PUSH.moves} lets by a round that means it)`);
+  if (trailers && !trailers.ok) reasons.push(trailers.reason ?? 'the trailers were not read');
   if (reasons.length > 0) return { ok: false, last: `REFUSED: ${reasons.join('; ')}: no push` };
   return {
     ok: true,
@@ -446,6 +467,19 @@ export async function main(argv) {
   if (asked.fault) {
     say(`REFUSED: ${asked.fault}: no push`);
     return 1;
+  }
+  /** Git in the repo, with its status and both prints: what the reader of the trailers is handed. */
+  const gitRun = (args, env = {}) => {
+    const r = spawnSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, ...env } });
+    return { status: r.status, stdout: r.stdout ?? '', stderr: r.stderr ?? (r.error ? r.error.message : '') };
+  };
+  if (asked.trailers) {
+    const head = gitRun(['rev-parse', 'HEAD']);
+    const read = readTrailers(gitRun);
+    say(`${hourOf(new Date())}, on ${head.status === 0 ? head.stdout.trim() : 'a head NOT READ'}: the trailers alone, no ride`);
+    say(read.line);
+    say(read.ok ? 'PASS: every commit of the head over main ends with the trailer once (the trailers alone: no test rode)' : `REFUSED: ${read.reason}: no push`);
+    return read.ok ? 0 : 1;
   }
   // PICK (the lead's ruling by mail of Dec 6, 2026, 6:34 PM MT, "the guards as a third run", does not say
   // whether a call that names its folders rides them): the guards ride on the call with no folder named,
@@ -508,13 +542,19 @@ export async function main(argv) {
   rmSync(dir, { recursive: true, force: true });
   const joined = joinedOf(rides);
   const data = dataLineOf(dataSetOf(root));
-  const closing = closingOf(joined, data, asked.moves);
+  // PICK (tb194 (4) names the line of the step; it does not say on which call): the trailers are read on
+  // the call with no folder named, the one made before a push, after its rides so that the main named is
+  // the remote's at the end; a call with folders named reads none (its rides are a builder's own, and a
+  // test starts it so) and says so in a line. Easy to undo: read them on every call.
+  const trailers = whole ? readTrailers(gitRun) : undefined;
+  const closing = closingOf(joined, data, asked.moves, trailers);
   say(`began ${hourOf(began)}, ended ${hourOf(ended)} (${Math.round((ended.getTime() - began.getTime()) / 1000)} s), on ${sha}` +
     `${changed === null ? ', the working tree NOT READ' : changed === 0 ? ', the working tree clean' : `, with ${plural(changed, 'path')} of the working tree changed or new: the run is of this tree, not of the head alone`}`);
   for (const l of joined.lines.slice(0, -1)) say(l);
   if (whole && guards.length === 0) say(`${PRE_PUSH.guardsName}: ${PRE_PUSH.guards} holds no row: none ridden`);
   if (!whole) say(`a ride of the folders named: the guards of ${PRE_PUSH.guards} are not ridden`);
   say(data.words);
+  say(trailers ? trailers.line : `a ride of the folders named: the trailers are not read (node tools/pre-push.mjs ${PRE_PUSH.trailers} reads them alone)`);
   const beside = !host.beside
     ? 'what rode beside was NOT READ'
     : host.beside.length === 0

@@ -194,12 +194,12 @@ describe('the last line: the folders, the guards and the data set together', () 
   const equal = { state: 'EQUAL', rides: 16, words: '' };
   const moved = { state: 'MOVED', rides: 16, words: '' };
 
-  it('takes the one word --data-moves and no other word that begins with a dash', () => {
+  it('takes the words --data-moves and --trailers and no other word that begins with a dash', () => {
     expect(PRE_PUSH.moves).toBe('--data-moves');
-    expect(wordsOf([])).toEqual({ folders: [], moves: false, fault: null });
-    expect(wordsOf(['--data-moves'])).toEqual({ folders: [], moves: true, fault: null });
-    expect(wordsOf(['tests/tools/', '--data-moves', 'tests/sim/contract', 'tests/tools'])).toEqual({ folders: ['tests/tools', 'tests/sim/contract'], moves: true, fault: null });
-    expect(wordsOf(['--force']).fault).toMatch(/^the step takes folders of tests .* and the one word --data-moves/);
+    expect(wordsOf([])).toEqual({ folders: [], moves: false, trailers: false, fault: null });
+    expect(wordsOf(['--data-moves'])).toEqual({ folders: [], moves: true, trailers: false, fault: null });
+    expect(wordsOf(['tests/tools/', '--data-moves', 'tests/sim/contract', 'tests/tools'])).toEqual({ folders: ['tests/tools', 'tests/sim/contract'], moves: true, trailers: false, fault: null });
+    expect(wordsOf(['--force']).fault).toMatch(/^the step takes folders of tests .* and the words --data-moves and --trailers .*, not --force$/);
   });
 
   it('lets the push go where all is green and the data set is equal, with or without the word', () => {

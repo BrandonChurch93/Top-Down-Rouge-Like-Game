@@ -31,6 +31,13 @@
 // told one Orbit in that time, seldom two.)
 // STAY and OUT are ridden on EVERY level of the veteran's that holds him, on the bed's two seeds; BAND and
 // PAST on the first of them.
+// THE CUT RIDE, a fifth way: he rides as STAY, on each level and seed whose STAY ride was told a Snap. THE
+// TEST'S HAND, the one hand this file adds to the ride suite's: on the tick the Snap is told, the wave's clock
+// is put one tick before the slot of the level's next fight (as `begin` put it one tick before the Huntsman's
+// own), so that fight's warning is due on the tick after, inside the Snap's tell. The rules do the rest: the
+// hand writes the clock and nothing of the Huntsman, of the mark or of the knight. This ride goes on after he
+// is withdrawn, to the tick the Snap's span would have been over, so that the ticks on which the Snap would
+// have struck are ridden with the knight standing where it would have struck him.
 //
 // A SNAP CUT BY THE BOSS'S WARNING (l.19, LR4: "The instant a boss or lord `boss_warning_s` 3.00 s warning
 // begins ..., every living elite halts, cancels any in-progress attack tell, active ground hazard ... and
@@ -41,6 +48,11 @@
 // ticks, its Snap told at 2700, the warning and `eliteWithdrawn` at 2701. On main 817cc4b7 the same ride told
 // no Orbit before the warning. Until then no ride of this file had a Snap cut, and the file read each told
 // Snap as one that struck.)
+// (MEASURED Dec 11, 2026 on main 567ee9a4: no STAY ride of the bed's two seeds has a Snap cut; the warning
+// meets none in its tell, so the test of the cut Snap below ran no expect of the Snap. A warning that falls
+// in a Snap's tell by the bed's own steering comes and goes with every change of a ride, so the cut is held
+// by the CUT rides, where the test's hand brings the warning into the tell; the STAY rides are still read
+// for one, and where one of them meets it the same test asks it of that ride as well.)
 //
 // A HIT TURNED BY THE KNIGHT'S SHIELD (game-plan/BALANCE-weapons.md l.572, `w_bulwark_block_rule`: "any one
 // enemy hit, any class (rule): a charged shield turns the next hit that would remove rider health into 0, then
@@ -121,7 +133,7 @@ const PAST_L = REACH + HURT + HURT;
 const OUT_L = (SNAP_R + HURT + REACH) / 2;
 const SLACK_L = HURT / 4;
 
-type Way = 'stay' | 'out' | 'band' | 'past';
+type Way = 'stay' | 'out' | 'band' | 'past' | 'cut';
 
 /** Every level of the veteran's that holds him, the first of them, and the first under them. */
 const VETERANS = meetingsOf(BODY, true);
@@ -198,10 +210,23 @@ interface Ride {
   /** The tick the rules said him withdrawn (`eliteWithdrawn`), and the marks of the card that stood once the ride was over. */
   withdrawn: number | null;
   marksLeft: number;
+  /** The tick a boss's warning was told (`bossWarning`); null where none was in the ride. */
+  warned: number | null;
+  /** The marks of the card seen standing on a tick on which he was withdrawn, his own tick of it among them. */
+  marksAfter: number;
+  /** The last tick ridden. */
+  last: number;
 }
 
 /** The first tick after the span in which an Orbit's Snap is, or would be, over. */
 const spanEnd = (o: Orbit): number => (o.snap !== null ? o.snap.endAt : o.ended + SNAP_TELL + SNAP_LIVE + SNAP_REST);
+
+/** The second of the wave's clock the data gives the level's next fight after a meeting: its warning is due there. */
+function nextFightS(at: Meeting): number {
+  const after = data.level(at.level).fights.map((f) => f.atS).filter((s) => s > at.atS);
+  if (after.length === 0) throw new Error(`the data names no fight of ${at.level} after the Huntsman's slot`);
+  return Math.min(...after);
+}
 
 /** The knight's inputs once the Huntsman has come; null where the bed's rider answers (a hand). */
 function inputs(state: State, way: Way, orbit: Orbit | undefined): InputBody[] | null {
@@ -216,7 +241,7 @@ function inputs(state: State, way: Way, orbit: Orbit | undefined): InputBody[] |
 function ride(at: Meeting, seed: number, way: Way): Ride {
   const { sim, bed, cap } = begin(at, seed);
   const state = sim.state;
-  const out: Ride = { seed, level: at.level, way, steps: 0, arrived: -1, veteran: false, orbits: [], classes: [], hits: [], stray: 0, tells: {}, view: '', withdrawn: null, marksLeft: 0 };
+  const out: Ride = { seed, level: at.level, way, steps: 0, arrived: -1, veteran: false, orbits: [], classes: [], hits: [], stray: 0, tells: {}, view: '', withdrawn: null, marksLeft: 0, warned: null, marksAfter: 0, last: 0 };
   const seen = new Set<number>();
   let id = -1;
   while (state.run.end === null && out.steps < cap) {
@@ -225,6 +250,7 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
     const events: readonly SimEvent[] = sim.step((id >= 0 ? inputs(state, way, last) : null) ?? bed.inputs(state)).events;
     out.steps += 1;
     const tick = state.clock.tick;
+    out.last = tick;
     for (const e of events) {
       if (e.type === 'eliteArrived' && e.body === BODY && id < 0) {
         id = e.id;
@@ -233,6 +259,7 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
         out.view = `${state.view.w.toFixed(2)}x${state.view.h.toFixed(2)}`;
       }
       if (e.type === 'eliteWithdrawn' && e.id === id && out.withdrawn === null) out.withdrawn = tick;
+      if (e.type === 'bossWarning' && out.warned === null) out.warned = tick;
       if (e.type === 'attackBeat' && e.id === id && e.beat === 'tell') {
         const said = `${e.attack}, ${e.class}`;
         out.tells[said] = (out.tells[said] ?? 0) + 1;
@@ -252,6 +279,7 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
     const knight = state.rider.pos;
     for (const h of state.hazards) {
       if (h.ownerId !== id || h.card !== ORBIT) continue;
+      if (out.withdrawn !== null) out.marksAfter += 1;
       if (seen.has(h.id)) {
         // A hold of his (a stun) slides a mark's ticks (the elites' `hold`): the mark is read as it stands now.
         const of = out.orbits.find((o) => o.hz === h.id || o.snap?.hz === h.id);
@@ -277,6 +305,8 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
         const of = out.orbits[out.orbits.length - 1];
         if (of === undefined || of.snap !== null) throw new Error(`a disk of "${ORBIT}" at tick ${tick} follows no Orbit of this ride`);
         of.snap = { hz: h.id, told: tick, tell: h.liveAt - tick, live: h.endAt - h.liveAt, liveAt: h.liveAt, endAt: h.endAt, x: h.shape.x, y: h.shape.y, r: h.shape.r, cls: h.class, clip: h.clip ?? null, at: null, cut: false };
+        // THE TEST'S HAND of the CUT ride (the head of this file): the wave's clock one tick before the next fight's slot.
+        if (way === 'cut') state.clock.wave = ticksOf(nextFightS(at)) - 1;
       } else {
         throw new Error(`a ${h.shape.kind} of "${ORBIT}" at tick ${tick}: no shape of the card this file knows`);
       }
@@ -299,7 +329,8 @@ function ride(at: Meeting, seed: number, way: Way): Ride {
       if (now.snap !== null && tick === now.snap.liveAt) now.snap.at = Math.hypot(knight.x - now.snap.x, knight.y - now.snap.y);
       if (out.orbits.length >= TIMES && tick >= spanEnd(now)) break;
     }
-    if (him === undefined) break;
+    // A ride ends on the tick he is gone; the CUT ride goes on to the tick its Snap's span would have been over (above).
+    if (him === undefined && (way !== 'cut' || now === undefined || now.snap === null)) break;
   }
   out.marksLeft = state.hazards.filter((h) => h.ownerId === id && h.card === ORBIT).length;
   // PICK (game-plan/ENEMIES-elites.md l.19 says "the instant" the warning begins; no line says whether a mark
@@ -326,6 +357,16 @@ const orbitsOf = (rides: readonly Ride[]): Orbit[] => rides.flatMap((r) => r.orb
 const struck = (o: Orbit): boolean => o.snap !== null && !o.snap.cut;
 const veterans = (way: Way): Ride[] => VETERANS.flatMap((at) => SEEDS.map(({ seed }) => ridden(at, seed, way)));
 const first = (way: Way): Ride[] => SEEDS.map(({ seed }) => ridden(VETERAN, seed, way));
+/** The CUT rides, each beside the STAY ride of its level and seed: one for every STAY ride that was told a Snap. */
+const cuts = (): { stay: Ride; cut: Ride; at: string }[] => VETERANS.flatMap((at) => SEEDS.flatMap(({ seed }) => {
+  const stay = ridden(at, seed, 'stay');
+  return stay.orbits.some((o) => o.snap !== null) ? [{ stay, cut: ridden(at, seed, 'cut'), at: `${at.level} seed ${seed}` }] : [];
+}));
+/** What of an Orbit and its Snap is settled by the tick the Snap is told. */
+const tillSnap = (o: Orbit | undefined): unknown => (o === undefined ? null : {
+  told: o.told, struck: o.struck, ended: o.ended, x: o.x, y: o.y, from: o.from, atStrike: o.atStrike, atEnd: o.atEnd, byOrbit: o.byOrbit,
+  snap: o.snap === null ? null : { told: o.snap.told, x: o.snap.x, y: o.snap.y, r: o.snap.r },
+});
 
 describe(`the veteran Huntsman's Inward Chain Snap on the real loop, ${VETERANS.map((at) => at.level).join(', ')} (ENEMIES-elites.md l.457, l.448 to l.456, l.24)`, () => {
   describe('the knight who dives into the hollow and stays (STAY), on every level of the veteran\'s that holds him', () => {
@@ -394,7 +435,9 @@ describe(`the veteran Huntsman's Inward Chain Snap on the real loop, ${VETERANS.
       }
     });
 
-    it('a Snap cut by a boss\'s warning is cancelled with him (l.19, LR4): told, never live, hurting no knight who stays, and no mark of the card stands once he is withdrawn', () => {
+    // What this one asks of a Snap it asks where a STAY ride meets a cut one, and on main today none does (the
+    // head of this file): that a cut Snap is met and what it is are held by the CUT rides below.
+    it('where a STAY ride has a Snap cut by a boss\'s warning it is cancelled with him (l.19, LR4): told, never live, hurting no knight who stays; and no mark of the card stands once he is withdrawn', () => {
       for (const r of veterans('stay')) {
         const at = `${r.level} seed ${r.seed}`;
         if (r.withdrawn !== null) expect(r.marksLeft, at).toBe(0);
@@ -408,6 +451,56 @@ describe(`the veteran Huntsman's Inward Chain Snap on the real loop, ${VETERANS.
 
     it('he tells the card once an Orbit and once a Snap, and no more', () => {
       for (const r of veterans('stay')) expect(r.tells[OF_CARD] ?? 0, `${r.level} seed ${r.seed}`).toBe(r.orbits.length + r.orbits.filter((o) => o.snap !== null).length);
+    });
+  });
+
+  describe('the knight who stays, and a boss\'s warning that begins in the Snap\'s tell (CUT), on each level and seed whose STAY ride was told a Snap (l.19, LR4)', () => {
+    beforeAll(() => {
+      cuts();
+    });
+
+    it('the rides hold such a Snap: one CUT ride for each STAY ride that was told a Snap, and some ride of them', () => {
+      expect(cuts().length).toBeGreaterThan(0);
+      expect(cuts().length).toBe(orbitsOf(veterans('stay')).filter((o) => o.snap !== null).length);
+    });
+
+    it('up to the tick the Snap is told the ride is the STAY ride of its level and seed: the hand moved nothing before it', () => {
+      for (const { stay, cut, at } of cuts()) {
+        expect({ arrived: cut.arrived, veteran: cut.veteran, orbits: cut.orbits.length, first: tillSnap(cut.orbits[0]) }, at)
+          .toEqual({ arrived: stay.arrived, veteran: stay.veteran, orbits: stay.orbits.length, first: tillSnap(stay.orbits[0]) });
+      }
+    });
+
+    it('the warning begins after the Snap is told and no later than its first live tick, and he is withdrawn on the warning\'s own tick ("The instant", l.19)', () => {
+      for (const { cut, at } of cuts()) {
+        const snap = cut.orbits[0]!.snap!;
+        expect(cut.warned, at).not.toBeNull();
+        expect(cut.warned!, at).toBeGreaterThan(snap.told);
+        expect(cut.warned!, at).toBeLessThanOrEqual(snap.liveAt);
+        expect(cut.withdrawn, at).toBe(cut.warned);
+        expect(snap.cut, at).toBe(true);
+      }
+    });
+
+    it('the Snap is cancelled with him: told with the trim\'s tell as every other, its mark gone on the tick he is withdrawn and never standing after', () => {
+      for (const { cut, at } of cuts()) {
+        const snap = cut.orbits[0]!.snap!;
+        expect({ tell: snap.tell, live: snap.live }, at).toEqual({ tell: SNAP_TELL, live: SNAP_LIVE });
+        expect(cut.tells[OF_CARD] ?? 0, at).toBe(cut.orbits.length + cut.orbits.filter((o) => o.snap !== null).length);
+        expect({ marksAfter: cut.marksAfter, marksLeft: cut.marksLeft }, at).toEqual({ marksAfter: 0, marksLeft: 0 });
+      }
+    });
+
+    it('it never strikes: the ride goes on through the ticks it would have been live, the knight stands where it would have struck him, and nothing of the card hurts him', () => {
+      for (const { cut, at } of cuts()) {
+        const o = cut.orbits[0]!;
+        const snap = o.snap!;
+        expect(cut.last, at).toBeGreaterThanOrEqual(snap.endAt);
+        // The knight was in the disk on what would have been its first live tick (as the STAY knight a Snap hurts is).
+        expect(snap.at, at).not.toBeNull();
+        expect(snap.at!, at).toBeLessThan(SNAP_R);
+        expect({ byOrbit: o.byOrbit, bySnap: o.bySnap, stray: cut.stray, hits: cut.hits, classes: cut.classes }, at).toEqual({ byOrbit: 0, bySnap: 0, stray: 0, hits: [], classes: [] });
+      }
     });
   });
 

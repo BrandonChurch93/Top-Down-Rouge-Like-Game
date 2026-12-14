@@ -151,12 +151,13 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
           const safe = hudSafe(v);
           expect([cue!.x2, cue!.y2]).toEqual([clamp(e.pos.x, safe.left, safe.right), clamp(e.pos.y, safe.top, safe.bottom)]);
           expect(Math.hypot(cue!.x2 - cue!.x, cue!.y2 - cue!.y)).toBeCloseTo(outBy(e) + borderIn(v, edge), 9);
-          // Among the scene's own marks: over every body, mark of health, the knight, shot and weapon's shape.
+          // Among the scene's own marks: over every body, mark of health, the knight, shot and weapon's shape,
+          // and over the numbers, which lie under the shots (the lead's ruling of Dec 12, 2026, 10:37 PM MT,
+          // scene231; shot-over-shapes.test.ts) while a gold cue stays over them.
           const list = model.list(state, 0);
           const at = list.findIndex((o) => o.kind === 'ring' && o.look === RING_COMING);
           for (const [i, o] of list.entries()) {
-            if (['enemy', 'health', 'rider', 'shot', 'shape'].includes(o.kind) || (o.kind === 'ring' && o.look === RING_GOING)) expect(i, o.kind).toBeLessThan(at);
-            if (o.kind === 'number') expect(i, o.kind).toBeGreaterThan(at);
+            if (['enemy', 'health', 'rider', 'shot', 'shape', 'number'].includes(o.kind) || (o.kind === 'ring' && o.look === RING_GOING)) expect(i, o.kind).toBeLessThan(at);
           }
           // Left behind farther out than the rules brought him on by more than his body's own allowance, he is not
           // the scene's to point at. He goes there by a step of his own (where he was is said, as the rules say

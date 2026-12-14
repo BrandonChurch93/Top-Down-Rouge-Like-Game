@@ -8,7 +8,8 @@
 //   --lead <n>         steps before the first that are laid with the light and not kept, so that the first
 //                      picture kept is a picture of a game in play (30 where none is named; the tool's own)
 //   --ways today,plain,eased  which ways (all three where none is named): `today` is the game as it is, no light
-//                      (`none`: the offers alone)
+//                      (`none`: the offers alone); `fallback`, named alone, is the plan's named fallback as the
+//                      light's code lays it (kit/03-METHOD.md l.154: no light map; the grade and the coded shadows)
 //   --offers <a.json,b.json>  after the ways named, one way more for each offer: the look settings' own with the
 //                      lines of that file laid over it, a line's own parts one by one (an OFFER of this seat for a
 //                      leaf, in no land's look); the way is named by the file's name
@@ -34,10 +35,11 @@ const RIDE = JSON.parse(readFileSync(at(a.ride), 'utf8'));
 const FROM = Number(a.from), STEPS = Number(a.steps);
 const LEAD = typeof a.lead === 'string' ? Number(a.lead) : 30;
 const WAYS = a.ways === 'none' ? [] : typeof a.ways === 'string' ? a.ways.split(',') : ['today', 'plain', 'eased'];
-for (const w of WAYS) if (!['today', 'plain', 'eased'].includes(w)) { console.error(`light film: no such way: ${w}`); process.exit(1); }
+const KNOWN = ['today', 'plain', 'eased', 'fallback'];
+for (const w of WAYS) if (!KNOWN.includes(w)) { console.error(`light film: no such way: ${w}`); process.exit(1); }
 /** The offers: the way's name is the file's, the lines are laid over the land's own look. */
 const OFFERS = new Map((typeof a.offers === 'string' ? a.offers.split(',') : []).map((f) => [basename(f, '.json'), JSON.parse(readFileSync(at(f), 'utf8'))]));
-for (const w of OFFERS.keys()) { if (WAYS.includes(w) || ['today', 'plain', 'eased'].includes(w)) { console.error(`light film: an offer may not be named as a way is: ${w}`); process.exit(1); } WAYS.push(w); }
+for (const w of OFFERS.keys()) { if (WAYS.includes(w) || KNOWN.includes(w)) { console.error(`light film: an offer may not be named as a way is: ${w}`); process.exit(1); } WAYS.push(w); }
 const BASE = typeof a.base === 'string' ? a.base : '/assets/';
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/light/film';
 /** The browser's own word for a JPEG's quality; of no rule of the game. */
@@ -106,7 +108,7 @@ try {
         if (!png) return window.lightDev.jpg(m, share, q);
         const g = window.lightDev.png(m, share);
         return { url: g.url, lights: g.facts.lights, tick: null };
-      }, [way === 'today' ? 'today' : 'light', QUALITY, PNG, SHARE]);
+      }, [way === 'today' ? 'today' : way === 'fallback' ? 'fallback' : 'light', QUALITY, PNG, SHARE]);
       if (step < FROM) continue;
       const file = `${way}/f-${String(step).padStart(6, '0')}.${PNG ? 'png' : 'jpg'}`;
       writeFileSync(at(`${OUT}/${file}`), Buffer.from(got.url.slice(got.url.indexOf(',') + 1), 'base64'));

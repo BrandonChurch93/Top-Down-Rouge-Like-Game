@@ -48,12 +48,14 @@ const ROOM = { about: 0.75, close: 1.25, times: 4, rimPx: 1, told: 8 };
 const ROW = 'computer';
 const OUT = 'out/work/scene/line-wall';
 const PAGE = '/src/scenes/level/dev/index.html';
-// Which commit the pictures are of, and which main it stands on: read from git, never typed.
+// Which commit the pictures are of: read from git, never typed. Which main it stands on: named by hand
+// (--main), the word `unnamed` where no hand names it: a clone that fetches no branch name holds a stale
+// name of the main.
 const SHORT = 8;
 const git = (...words) => execFileSync('git', words, { cwd: ROOT, env: { ...process.env, GIT_NO_LAZY_FETCH: '1' }, encoding: 'utf8' }).trim();
 const head = git('rev-parse', 'HEAD');
 const dirty = git('status', '--porcelain', '--untracked-files=no') !== '';
-const main = typeof a.main === 'string' ? git('rev-parse', a.main) : git('merge-base', 'HEAD', 'origin/main');
+const main = typeof a.main === 'string' ? git('rev-parse', a.main) : 'unnamed';
 const tag = `main${main.slice(0, SHORT)}-${head.slice(0, SHORT)}${dirty ? '-unsaved' : ''}`;
 
 const server = await createServer({

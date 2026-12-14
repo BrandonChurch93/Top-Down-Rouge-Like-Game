@@ -111,6 +111,32 @@ function nameElements(file: LayoutFile): LayoutElement[] {
   return out;
 }
 
+/**
+ * The rows of the cards a name is read from in a bound file, by the row's own name, as `nameElements` reads them.
+ *
+ * TURNED Dec 11, 2026 by the screens app builder, with the yes of this file's owner, the keeper of the look
+ * sample (5:13 PM MT). Since the cure of row O2925 (the cards builder's c722a735; the lead's cm192 and cm194)
+ * the pane of the sideways phone at the two larger Text sizes takes a press as the open choice does: it is a
+ * control whose id begins as a card's, standing after the last card (src/app/core.ts, the hand's cards: "The
+ * pane is the control after the last card"), and its role is no row's, so no name is read from it here. The
+ * road counted every control so begun and threw: "4 cards composed, 3 names in the bound file" (MEASURED, the
+ * file alone: 2 of 2 green on the app builder's d479baf9, 2 of 2 red on c722a735 and on the line over it). Now
+ * the controls judged are those laid on a row a name was read from, so a pane is judged where its name is read
+ * (the iPad at the largest Text) and left out where it is not; every name judged before is judged still.
+ * THE OWNER'S KEEPING, the first of his two: the throw keeps its force for a CARD. A control left out must
+ * stand past the cards the hand's own state offers; a card composed with no name read is red as before.
+ */
+function nameRows(file: LayoutFile): Set<string> {
+  const out = new Set<string>();
+  const walk = (el: LayoutElement, row: string | null): void => {
+    const at = row ?? (el.role === 'row' && el.name.startsWith(CARD_ROW) ? el.name : null);
+    if (at !== null && el.name.endsWith(NAME_TAIL) && el.text !== undefined && el.hidden !== true) out.add(at);
+    for (const kid of el.children ?? []) walk(kid, at);
+  };
+  for (const el of file.elements) walk(el, null);
+  return out;
+}
+
 let walked: { names: Named[]; hands: number; cards: number; sizes: number } | null = null;
 /** The first hand of a first ride in every judged window at every Text size, each name laid. Walked once. */
 function road(): { names: Named[]; hands: number; cards: number; sizes: number } {
@@ -132,8 +158,17 @@ function road(): { names: Named[]; hands: number; cards: number; sizes: number }
     const file = bound(screen.id, layoutFile(screen.id, moment, family, scale), core.state(), core.ui(), !core.fixed(), sibling, core.view());
     const now = composed(core);
     const words = now.items.filter((item): item is Word => item.kind === 'text');
-    const controls: Control[] = now.controls.filter((control) => control.id.startsWith(CARD));
+    const every: Control[] = now.controls.filter((control) => control.id.startsWith(CARD));
+    const rows = nameRows(file);
+    const controls = every.filter((control) => rows.has(control.name));
     const elements = nameElements(file);
+    // A control left out is no card's: it stands past the cards the hand's own state offers (the pane).
+    const overlay = core.state()?.run.overlay ?? null;
+    const offered = overlay !== null && overlay.kind === 'hand' ? overlay.cards.length : NONE;
+    for (const left of every) {
+      if (rows.has(left.name)) continue;
+      if (Number(left.id.slice(CARD.length)) < offered) throw new Error(`${window}, Text ${pctOf(scale)}: the card ${left.id} ("${left.name}") is composed and no name of it is read in the bound file`);
+    }
     if (elements.length !== controls.length) throw new Error(`${window}, Text ${pctOf(scale)}: ${controls.length} cards composed, ${elements.length} names in the bound file`);
     controls.forEach((control, index) => {
       cards += ONE;

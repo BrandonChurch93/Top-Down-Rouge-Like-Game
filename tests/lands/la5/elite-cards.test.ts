@@ -48,10 +48,22 @@
 //     src/sim/enemies/index.ts, the far return, sets Enemy.onScreenTick to -1, on main as on the join), so the
 //     Caller 683 that came back from a withdrawal had two graces (12 and 19 steps seen) and the Caller 2301
 //     five. The steps of EACH grace are held to the grace's ticks, not the stay's steps together.
+//
+// THE EIGHTH ROUND'S CUT (13e37adf; row O3320 of the keeper), one clause turned from a witness of its rides to
+// what the plan says, no value of the game changed and no line of src (the elites' builder, Dec 12, 2026;
+// lent by the lords' builder for the clause): "each splinter_L long" was red on the veteran ride, 1 failed of
+// 56 ("expected 2.2689293121090044 to be close to 2.3"). A Cleave of the Jarl 2381 laid its five splinters
+// at tick 35959 beside a wall, and two of them were laid shorter (2.2689 and 2.0583 L), each ending where
+// its disk met the wall (the gap of the end's disk to it nought to a float); the other eleven splinters of
+// the two rides are splinter_L long with no wall on their way. The plan: ENEMIES-elites.md l.20, "danger
+// marks and projectiles clip strictly at solid boundary walls ..., never at field pillars"; the manager's
+// BUILD-28, 2e, "a shot ends where its disk first meets a wall" (src/sim/enemies/elites/play.ts, `shaped`).
+// The clause now: a splinter is splinter_L long, or it is shorter and its end's disk stands at a wall; no
+// splinter has a wall before its end; one of the ride at least is whole (`Mark.wall`, `Mark.met`).
 import { beforeAll, describe, expect, it } from 'vitest';
 import { sharedStatus } from '../../../src/sim/contract/index';
 import type { DamageClass, Enemy, HazardShape, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
-import { solidGap, solidsOf } from '../../../src/sim/contract/index';
+import { firstHit, solidGap, solidsOf, stopsShot } from '../../../src/sim/contract/index';
 import { eliteBand, eliteClass, eliteNumber, eliteTrimOf } from '../../../src/sim/enemies/elites/reads';
 import { planNumber } from '../../../src/sim/enemies/index';
 import { ticksOf } from '../../../src/sim/index';
@@ -101,7 +113,15 @@ const sorted = (list: number[]): number[] => [...list].sort((a, b) => a - b);
 // What the watch writes down
 
 interface Phase { state: string; since: number; until: number; held: boolean }
-interface Mark { id: number; at: number; cls: DamageClass; liveAt: number; endAt: number; group: number | null; effect: string | null; shape: HazardShape }
+/**
+ * A mark as it was laid. Of a line (a capsule), read against the solids that stop a shot as they stood at the
+ * end of the step it was laid on (ENEMIES-elites.md l.20, "danger marks and projectiles clip strictly at
+ * solid boundary walls"): `wall`, the gap in L between the disk at the line's end and the nearest of them
+ * (Infinity where the floor has none; nought where the disk stands at a wall's face); `met`, how far along
+ * the line as laid its disk first meets one of them, null where it meets none. Of every other shape: Infinity
+ * and null.
+ */
+interface Mark { id: number; at: number; cls: DamageClass; liveAt: number; endAt: number; group: number | null; effect: string | null; shape: HazardShape; wall: number; met: number | null }
 /** A body born of a cast. `hpClass` null: it fell within the step of its birth, and was read from the step's events alone. */
 interface Child { id: number; at: number; body: string; hpClass: string | null; pos: Vec; touchAt: number | null }
 interface Cast { card: string; at: number; pos: Vec; rider: Vec; dir: Vec; phases: Phase[]; marks: Mark[]; born: Child[]; beat: boolean; open: boolean }
@@ -241,7 +261,16 @@ function ride(level: LevelId): Seen {
       if (!stay) continue;
       marks.add(h.id);
       const cast = stay.casts.filter((c) => c.card === `${h.attack}, ${stay.name}`).at(-1);
-      cast?.marks.push({ id: h.id, at: tick, cls: h.class, liveAt: h.liveAt, endAt: h.endAt, group: h.group ?? null, effect: h.effect ?? null, shape: structuredClone(h.shape) });
+      let wall = Infinity;
+      let met: number | null = null;
+      if (h.shape.kind === 'capsule') {
+        const line = h.shape;
+        const walls = solidsOf(state).filter(stopsShot);
+        for (const w of walls) wall = Math.min(wall, solidGap(w.shape, line.x1, line.y1, line.r));
+        const hit = firstHit(walls, line.x0, line.y0, line.x1, line.y1, line.r);
+        if (hit) met = hit.t * lengthOfLine(line);
+      }
+      cast?.marks.push({ id: h.id, at: tick, cls: h.class, liveAt: h.liveAt, endAt: h.endAt, group: h.group ?? null, effect: h.effect ?? null, shape: structuredClone(h.shape), wall, met });
     }
     for (const c of state.enemies) {
       if (c.parent === undefined) continue;
@@ -416,9 +445,16 @@ function jarl(seen: () => Seen): void {
     }
   });
 
-  it('Glacial Cleave, the Jarl Frost-Splinters: laid at the Strike\'s end, strictly after the ring, from the strike spot, each splinter_L long, a group of their own (l.309)', () => {
+  // A splinter flies as a shot (l.309, "0.18 L ice disks travelling 2.30 L"), and a shot's line is laid as far
+  // as its disk goes before it first meets a wall (l.20, "danger marks and projectiles clip strictly at solid
+  // boundary walls"; the manager's BUILD-28, 2e, "a shot ends where its disk first meets a wall"). So a
+  // splinter is splinter_L long, or it is shorter and the disk at its end stands at a wall; none has a wall
+  // before its end; and the ride lays one whole splinter at least (this file's head, the eighth round's cut).
+  it('Glacial Cleave, the Jarl Frost-Splinters: laid at the Strike\'s end, strictly after the ring, from the strike spot, each splinter_L long or cut short where its disk first meets a wall, never past one, a group of their own (l.309, l.20)', () => {
     const casts = castsOf(seen(), CLEAVE).filter((c) => clean(c) && lines(c.marks).length > 0);
     expect(casts.length).toBeGreaterThan(0);
+    const full = n(CLEAVE, 'splinter_L');
+    let whole = 0;
     for (const c of casts) {
       const rays = lines(c.marks);
       const ring = c.marks.find((m) => m.shape.kind === 'ring')!;
@@ -427,7 +463,14 @@ function jarl(seen: () => Seen): void {
         expect(m.at).toBe(phase(c, 'strike')!.until);
         expect(m.at).toBeGreaterThanOrEqual(ring.endAt);
         expect(dist({ x: m.shape.x0, y: m.shape.y0 }, spot)).toBeLessThanOrEqual(SLACK);
-        expect(lengthOfLine(m.shape)).toBeCloseTo(n(CLEAVE, 'splinter_L'), 6);
+        const long = lengthOfLine(m.shape);
+        if (long < full - SLACK) expect(Math.abs(m.wall), `the gap between a wall and the end's disk of a splinter ${long} L long`).toBeLessThanOrEqual(SLACK);
+        else {
+          expect(long).toBeCloseTo(full, 6);
+          whole += 1;
+        }
+        expect(m.wall, 'the gap between a wall and the disk at a splinter\'s end').toBeGreaterThanOrEqual(-SLACK);
+        expect(m.met ?? long, 'how far a splinter\'s disk goes before it first meets a wall').toBeGreaterThanOrEqual(long - SLACK);
         expect(m.shape.r).toBe(n(CLEAVE, 'splinterShot_L') / 2);
         expect(m.endAt - m.liveAt).toBe(ticksOf(n(CLEAVE, 'splinter_s')));
       }
@@ -435,6 +478,7 @@ function jarl(seen: () => Seen): void {
       expect(groupsOf(rays)[0]).not.toBeNull();
       expect(groupsOf(rays)[0]).not.toBe(ring.group);
     }
+    expect(whole, 'splinters of the ride that are splinter_L long').toBeGreaterThan(0);
   });
 
   it('Glacial Cleave, Recovery and Cooldown: recovery_s of Recovery, with the splinters or without them, and no Cleave again before cooldown_s after it (l.306, l.309, l.310)', () => {

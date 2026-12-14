@@ -1177,8 +1177,11 @@ export function viewsSet(unit, cfg, found, folder) {
   return out;
 }
 
+/** The words of a replay's line after which its views stand, and the mark that parts two of them. */
+const VIEWS_WORD = '. Its views: ';
+const VIEWS_PART = '; ';
 /** The line of a judged replay in the folder's README. */
-const rideLine = (r, hz, views) => `- \`${r.name}\`: level ${r.level}, rider ${r.rider}, seed ${r.seed}, window ${r.window}, cap row ${r.capRow}, data ${r.replay.dataHash}, ${r.replay.steps} steps (${secondOfStep(r.replay.steps, hz).toFixed(1)} s), ${r.replay.checkpoints.length} checkpoints, ends in ${r.replay.end.route} at tick ${r.replay.end.tick}${r.end ? `, on the screen ${r.end.title}` : ''}. Its views: ${views.join('; ')}.`;
+const rideLine = (r, hz, views) => `- \`${r.name}\`: level ${r.level}, rider ${r.rider}, seed ${r.seed}, window ${r.window}, cap row ${r.capRow}, data ${r.replay.dataHash}, ${r.replay.steps} steps (${secondOfStep(r.replay.steps, hz).toFixed(1)} s), ${r.replay.checkpoints.length} checkpoints, ends in ${r.replay.end.route} at tick ${r.replay.end.tick}${r.end ? `, on the screen ${r.end.title}` : ''}${VIEWS_WORD}${views.join(VIEWS_PART)}.`;
 
 /** The line under a replay that rides apart from the one seed: the view, the ruling, the seed it comes after and the seeds that lacked it. */
 export const apartLine = (a) => `  - Rides apart from the one seed for ${a.unit} ${a.view}, by ${a.said}: the first seed after ${a.after} whose ride in this window, with this rider, shows the view. ${a.lacked.length ? `Seeds that lacked it: ${a.lacked.join(' | ')}.` : 'No seed between lacked it.'}`;
@@ -1194,6 +1197,63 @@ export function readmeEntries(text) {
   return out;
 }
 
+const wordOf = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * The views a replay's line of the README names, in the line's order: each with its unit, its name and its
+ * words as they stand there. A view's own words may hold the mark that parts two views, so a view begins
+ * only where one of `units` and a view's name stand before "at second".
+ * @param {string} line  @param {string[]} units
+ * @returns {{ unit: string, view: string, text: string }[]}
+ */
+export function viewsOfLine(line, units) {
+  const from = String(line).indexOf(VIEWS_WORD);
+  if (from < 0 || units.length === 0) return [];
+  const head = `(${units.map(wordOf).join('|')}) ([a-z]+[0-9]*) at second `;
+  const words = String(line).slice(from + VIEWS_WORD.length).replace(/\.$/, '');
+  const out = [];
+  for (const text of words.split(new RegExp(`${wordOf(VIEWS_PART)}(?=${head})`))) {
+    const m = new RegExp(`^${head}`).exec(text);
+    if (m) out.push({ unit: m[1], view: m[2], text });
+  }
+  return out;
+}
+
+/**
+ * The views that a run carries into the line of a replay it rode again: those of the README before (`earlier`,
+ * as readmeEntries gives it) whose unit the run did not set and which the config still names from that replay,
+ * as its replay or as the ride of a route's level. A view of a unit the run set is found anew and not carried;
+ * a replay the run did not ride keeps its whole line (`kept` of readme).
+ * WHY (found Dec 11, 2026, on `node tools/judged.mjs --set arsenal`, row O2252): a run that set one unit alone
+ * wrote the line of every replay it rode with that unit's views only, and the views of the other units from
+ * the same replay fell out of the folder's list. The config held them all the while; `--check` holds each
+ * against its replay, carried or not.
+ * @param {Map<string, string[]>} earlier  @param {{ units?: Record<string, any> }} cfg  @param {string[]} setUnits
+ * @param {string} folder  @param {Set<string>} ridden
+ * @returns {Map<string, { unit: string, view: string, text: string }[]>}
+ */
+export function carriedViews(earlier, cfg, setUnits, folder, ridden) {
+  const units = Object.keys(cfg.units ?? {});
+  const out = new Map();
+  for (const [name, lines] of earlier) {
+    if (!ridden.has(name)) continue;
+    const path = `${folder}/${name}`;
+    const carried = viewsOfLine(lines[0], units).filter((v) => {
+      const view = cfg.units[v.unit]?.views?.[v.view];
+      return !setUnits.includes(v.unit) && (view?.replay === path || view?.ride === path);
+    });
+    if (carried.length > 0) out.set(name, carried);
+  }
+  return out;
+}
+
+/** The views of a line in the plan's order of units; a unit with no plan after them, each as it came. */
+function inPlanOrder(views) {
+  const order = Object.keys(PLAN);
+  const at = (v) => { const i = order.indexOf(v.unit); return i < 0 ? order.length : i; };
+  return views.map((v, i) => ({ v, i })).sort((x, y) => at(x.v) - at(y.v) || x.i - y.i).map((x) => x.v);
+}
+
 /** The words a README's last line begins with: when the folder's replays were last recorded, on which build and data. */
 export const LAST_RECORDED = 'Last recorded: ';
 /** The line of a README of this command that says when its replays were last recorded, or null where it holds none. */
@@ -1206,10 +1266,14 @@ export function lastRecordedOf(text) {
  * the config still names (Map(name -> lines), as readmeEntries gives them), so that setting one unit keeps
  * the others' lines. `last` is the line of the README before that says when its replays were last recorded
  * (lastRecordedOf): it stands where this run rode nothing, since a set of screens and routes alone records no
- * replay and the line names the build that recorded them.
+ * replay and the line names the build that recorded them. `carried` are the views of the units this run did
+ * not set that come from a replay it rode again (carriedViews): they stand in that replay's line as they
+ * stood, so that setting one unit alone keeps the other units' views of a shared replay in the list. The
+ * views of a line stand in the plan's order of units, as a run that sets every unit writes them.
  * @param {string | null} [last]
+ * @param {Map<string, { unit: string, view: string, text: string }[]>} [carried]
  */
-export function readme(rides, found, hz, buildCommit, dataHash, kept = new Map(), last = null) {
+export function readme(rides, found, hz, buildCommit, dataHash, kept = new Map(), last = null, carried = new Map()) {
   const lines = [
     '# The replays of the judged list',
     '',
@@ -1223,8 +1287,9 @@ export function readme(rides, found, hz, buildCommit, dataHash, kept = new Map()
   const entries = new Map(kept);
   for (const r of rides) {
     const views = [];
-    for (const [unit, vs] of Object.entries(found)) for (const [view, f] of Object.entries(vs)) if (f.ride === r) views.push(`${unit} ${view} at second ${f.second} (step ${f.step}; ${f.rule}: ${f.words})`);
-    entries.set(r.name, [rideLine(r, hz, views), ...(r.wayOut === undefined ? [] : [wayOutWords(r.wayOut)]), ...(r.passedOver?.length ? [`  - Seeds passed over, in every window at once: ${r.passedOver.join(' | ')}.`] : []), ...(r.apart ?? []).map(apartLine)]);
+    for (const [unit, vs] of Object.entries(found)) for (const [view, f] of Object.entries(vs)) if (f.ride === r) views.push({ unit, text: `${unit} ${view} at second ${f.second} (step ${f.step}; ${f.rule}: ${f.words})` });
+    views.push(...(carried.get(r.name) ?? []));
+    entries.set(r.name, [rideLine(r, hz, inPlanOrder(views).map((v) => v.text)), ...(r.wayOut === undefined ? [] : [wayOutWords(r.wayOut)]), ...(r.passedOver?.length ? [`  - Seeds passed over, in every window at once: ${r.passedOver.join(' | ')}.`] : []), ...(r.apart ?? []).map(apartLine)]);
   }
   for (const name of [...entries.keys()].sort()) lines.push(...entries.get(name));
   lines.push('', rides.length === 0 && typeof last === 'string' && last.startsWith(LAST_RECORDED) ? last : `${LAST_RECORDED}${mt()}, build ${buildCommit || 'not said'}, data ${dataHash}.`, '');
@@ -1300,7 +1365,9 @@ async function set(a) {
     const stood = existsSync(at(readmeFile)) ? readFileSync(at(readmeFile), 'utf8') : '';
     const earlier = readmeEntries(stood);
     const kept = new Map([...earlier].filter(([name]) => named.includes(name) && !ridden.has(name)));
-    writeFileSync(at(readmeFile), readme(made.rides, made.found, made.hz, buildCommit, rules.data.hash, kept, lastRecordedOf(stood)));
+    const carried = carriedViews(earlier, cfg, units, folder, ridden);
+    for (const [name, views] of carried) console.log(`judged:   ${folder}/${name}: ridden again; ${views.length} views of units not set in this run stand in its line as they stood (${views.map((v) => `${v.unit} ${v.view}`).join(', ')}): \`node tools/judged.mjs --check\` holds them against the replay`);
+    writeFileSync(at(readmeFile), readme(made.rides, made.found, made.hz, buildCommit, rules.data.hash, kept, lastRecordedOf(stood), carried));
     for (const file of readdirSync(at(folder))) {
       if (!file.endsWith('.json') || named.includes(file)) continue;
       rmSync(at(folder, file));

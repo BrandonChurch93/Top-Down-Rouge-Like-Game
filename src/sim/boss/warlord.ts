@@ -69,7 +69,7 @@
 //   of a way cut off.
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
-import { addHazard, enemyById } from '../contract/index';
+import { addHazard, enemyById, shapeBox } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, DataId, Enemy, HazardFigure, HazardMark, HazardShape, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import { groundAt, hideGround, showGround } from './grounds';
@@ -676,7 +676,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * for card G1 on l.628): evenly round the ring wall, the first half a step round from the line from the
    * ring's middle to the rider, so that he stands as far from the two nearest as he can; a mark nearer him
    * than the card's length is left out. A mark on whose point a guard cannot stand is told beside it on the
-   * wall, or left out (entryMarks).
+   * wall, or left out (entryMarks). No mark lies under the Warlord or under his standard's foot (the keeper's
+   * row O2935): the four are turned together by the least turn that clears the two (entryMarks).
    */
   function startCall(state: State, ctx: Ctx, fight: BossFight, body: Enemy, skipped: () => void): void {
     const kit = kitFor(state, ctx);
@@ -688,7 +689,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     // "it plants the standard's foot in the ground" (l.491): the banner stands where the Warlord stands, or
     // on the one place of its standard (plantAt).
     own.banner = plantAt(own, body);
-    own.marks = entryMarks(state, ctx, fight, kit, own.aim);
+    own.marks = entryMarks(state, ctx, fight, kit, own.aim, [body.pos, own.banner]);
     let tellS = tellSeconds(ctx.data, own, c.tellS);
     dropTrails(fight, own);
     const land = seamsFor(state)?.marksOf?.(state, ctx, fight, body) ?? null;
@@ -743,8 +744,33 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * (l.29). A mark nearer the rider than the card's length on its own point is left out as before, with no
    * walk. A field that answers no freePlace, or a land with no guard of a radius, has no solid to answer
    * for: the marks stand on their points.
+   *
+   * NO MARK UNDER THE WARLORD OR UNDER HIS STANDARD'S FOOT (the keeper's row O2935, found by the giants'
+   * painter; the lead's bb52 and bb53 of Dec 10, 2026: "a fault, not the card"). The fault: the four were
+   * laid from the rider's bearing alone, so a mark lay under the Warlord and his standard where he stands
+   * by the wall, where no player reads it, and a guard was born inside his body.
+   * PICK (the bosses' builder's, yes by the lead's bb53 as a working pick; ENEMIES-bosses.md l.490 "at four
+   * points of the ring, at least 2 L from the rider" names no other body the points keep clear of; l.491
+   * "it plants the standard's foot in the ground"; l.492 "the guards step in at the marks"; l.495 "their
+   * entry marks give 1.0 s of warning", which a mark under him does not give; boss-cards/
+   * LA1-borderland-keep.md l.134, l.142, where he stands at the stakes): the four marks stay even and are
+   * turned together round the wall by the least turn that leaves each at least the card's own length
+   * (l.490, `kit.call.clearL`) from each place of `keep`, his feet and the foot of his planted standard;
+   * of two turns of one size, the one to the side the bearing grows to. Where the old laying is clear the
+   * turn is none, and not a bit of it moves. A mark nearer the rider than the card's length is left out
+   * as before, after the turn; the walk off a solid tries no point nearer a kept place than that length.
+   * Should no turn clear them (a ring so small that the kept places leave no even laying: none of the
+   * data), the four are not turned, and a mark nearer a kept place than the length is left out (l.29).
+   * The least turn is also the kindest to the rider: the old laying sets the two nearest marks half a
+   * share from his bearing, as far as they can stand, and a turn brings the nearest that much of a bearing
+   * nearer him; so where the least turn leaves a mark nearer him than the length, every turn that clears
+   * the kept places does, and no other turn is tried for his sake.
+   * The land's own marks (seams, marksOf) are not turned; a caller that names no place to keep clear of
+   * has the old laying. The seam `helpers`, where no call has laid the marks, names his feet, and his
+   * standard's foot where it stands planted. To undo: `turn` below is always none, and no point is asked
+   * for `apart`.
    */
-  function entryMarks(state: State, ctx: Ctx, fight: BossFight, kit: WarlordKit, aim: number): { x: number; y: number }[] {
+  function entryMarks(state: State, ctx: Ctx, fight: BossFight, kit: WarlordKit, aim: number, keep: readonly Vec[] = []): { x: number; y: number }[] {
     const rider = state.rider.pos;
     const ring = fight.ring!;
     const from = angleTo(ring, rider, aim);
@@ -761,12 +787,64 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       const to = free(state, ctx, p, bodyR);
       return to.x === p.x && to.y === p.y;
     };
+    // The places the marks keep clear of (O2935), each once: his feet and his standard's foot are one place
+    // wherever he plants it where he stands.
+    const kept: Vec[] = [];
+    for (const q of keep) if (!kept.some((p) => p.x === q.x && p.y === q.y)) kept.push(q);
+    const apart = (p: Vec): boolean => kept.every((q) => dist(p, q) >= kit.call.clearL);
+    // The mark's own point, in the words it was always laid by (not a bit of a ride moves where none is covered).
+    const pointOf = (k: number): number => from + ((k + 1 / 2) * TAU) / kit.call.marks;
+    // True where the four, turned so, stand clear of every kept place. A turn that is made to set one mark
+    // at just the length from one place names the two (`onK`, `onQ`): that pair is not measured again, so
+    // that the last bit of the arithmetic cannot call it too near.
+    const clears = (by: number, onK: number, onQ: number): boolean => {
+      for (let k = 0; k < kit.call.marks; k++) {
+        const p = at(pointOf(k) + by);
+        for (let q = 0; q < kept.length; q++) {
+          if (k === onK && q === onQ) continue;
+          if (dist(p, kept[q]!) < kit.call.clearL) return false;
+        }
+      }
+      return true;
+    };
+    let turn = 0;
+    let turned = clears(0, -1, -1);
+    if (!turned) {
+      let best: number | null = null;
+      for (let q = 0; q < kept.length; q++) {
+        // The two points of the wall at just the length from this place: where the wall's circle and the
+        // circle of that length about the place meet. None where the wall is clear of it or within it all round.
+        const out = dist(kept[q]!, ring);
+        if (!(out > 0)) continue;
+        const along = (ring.r * ring.r - kit.call.clearL * kit.call.clearL + out * out) / (2 * out);
+        const aside = ring.r * ring.r - along * along;
+        if (aside < 0) continue;
+        const ux = (kept[q]!.x - ring.x) / out;
+        const uy = (kept[q]!.y - ring.y) / out;
+        const half = Math.sqrt(aside);
+        for (const way of [1, -1]) {
+          const edge = { x: ring.x + ux * along - way * uy * half, y: ring.y + uy * along + way * ux * half };
+          // The mark nearest that point of the wall, and the turn that sets it there: half a share at the most.
+          const off = angleTo(ring, edge, from) - pointOf(0);
+          const nearest = Math.round(off / share);
+          const by = off - nearest * share;
+          const onK = ((nearest % kit.call.marks) + kit.call.marks) % kit.call.marks;
+          if (!clears(by, onK, q)) continue;
+          if (best === null || Math.abs(by) < Math.abs(best) || (Math.abs(by) === Math.abs(best) && by > best)) best = by;
+        }
+      }
+      if (best !== null) {
+        turn = best;
+        turned = true;
+      }
+    }
     const marks: { x: number; y: number }[] = [];
     for (let k = 0; k < kit.call.marks; k++) {
-      // The mark's own point, in the words it was always laid by (not a bit of a ride moves where none is covered).
-      const point = from + ((k + 1 / 2) * TAU) / kit.call.marks;
+      const point = pointOf(k) + turn;
       const mark = at(point);
       if (dist(mark, rider) < kit.call.clearL) continue;
+      // No turn clears the kept places: a mark too near one is left out (the pick above).
+      if (!turned && !apart(mark)) continue;
       if (stands(mark)) {
         marks.push(mark);
         continue;
@@ -776,7 +854,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       for (let n = 1; found === null && (n + 1) * step <= share / 2; n++) {
         for (const way of [n, -n]) {
           const p = at(point + way * step);
-          if (dist(p, rider) >= kit.call.clearL && stands(p)) {
+          if (dist(p, rider) >= kit.call.clearL && apart(p) && stands(p)) {
             found = p;
             break;
           }
@@ -871,8 +949,10 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       const kit = kitFor(state, ctx);
       const own = warlordOwn(fight);
       let room = Math.min(count, capFor(state, ctx, fight, body) - liveHelpers(state));
-      // The role's own marks: those of its last Call to Arms, or, before the first, as that card lays them.
-      const marks = at ?? (own.marks.length > 0 ? own.marks : entryMarks(state, ctx, fight, kit, own.aim));
+      // The role's own marks: those of its last Call to Arms, or, before the first, as that card lays them:
+      // clear of his feet and of his standard's foot where it stands planted (O2935, entryMarks; the boss
+      // roles' builder's word of Dec 10, 2026, 10:09 PM MT). A standard not planted yet stands nowhere.
+      const marks = at ?? (own.marks.length > 0 ? own.marks : entryMarks(state, ctx, fight, kit, own.aim, own.planted ? [body.pos, own.banner] : [body.pos]));
       for (const mark of marks) {
         if (room <= 0) break;
         const guard = frame.helper(state, ctx, fight, behaviour, mark);
@@ -1061,43 +1141,50 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * the aisle's edge to the ring's wall (l.522 "reaches from wall to wall of the ring wherever it stands",
    * l.524 "The row hurts (Hit) along its whole length, between the guards as well as on them; the gap does
    * not", "where the round wall cuts the row short, those beyond the wall do not show").
-   * PICK (l.524 "The row hurts ... along its whole length ...; the gap does not" names no shape of the row's
-   * end at the gap): the band's end at the aisle is round and touches the aisle's edge, so that no part of
-   * the row reaches into the gap.
-   * PICK (l.522, l.524 name no shape of the row's end at a round wall; no reader takes a box yet, BUILD-36
-   * 1 (e)): a STAND-IN, a capsule across the march whose far round tip lies on the wall on the row's middle
-   * line (the lead's ruling of Dec 8, 2026, 6:12 AM MT, (b): "the stand-in capsule's far tip on the wall on
-   * the row's middle line, at both ends", which changes his word of Dec 3, 2026, 5:25 PM MT under BUILD-36,
-   * "cut at the wall", by which the capsule was drawn in to touch the wall from inside: "as built it was
-   * wrong against l.522", a guard that showed near the wall stood clear of what hurt). So the row hurts on
-   * its middle line from the aisle's edge to the wall, where its guards stand, and the capsule's round end
-   * lies in part beyond the round wall, where no body can stand; inside the wall it lies inside the row's
-   * strip, so nothing hurts beyond the row where a body can stand (BUILD-36, one, as the ruling reads it).
-   * Where the wall leaves less floor on that line beside the aisle than the band is deep, it is the disc
-   * from the aisle's edge to the wall on that line; where the aisle's edge lies at or beyond the wall on
-   * the row's middle line, the side has no floor on that tick: a point without size on that edge, which is
-   * no floor. The row's true shape, its strip cut by the round wall, is owed (a shape the contract's keeper
-   * has not given) and not built here. To undo: `far` below is the farthest middle of a disc of the band's
-   * radius that lies inside the wall.
+   * A BOX ACROSS THE MARCH (the contract's BoxShape, H1; the keeper's row O2045; the lead's order br196 of
+   * Dec 11, 2026, 7:54 AM MT: "the Muster row is laid as a box from the aisle's edge to the wall"): its
+   * middle line is the row's, its half width half the row's depth, its first end on the aisle's edge and
+   * its second the wall's, so its half-length vector points out of the gap. Its end at the aisle is square
+   * and lies on the aisle's edge: the row hurts into its corners there, and no part of it reaches into the
+   * gap. Until this order the row was a STAND-IN, a capsule across the march (the pick of BUILD-36 1 (e),
+   * "no reader takes a box yet", gone since Contract 3B; the lead's ruling of Dec 8, 2026, 6:12 AM MT, (b),
+   * set its far tip on the wall on the row's middle line): its round ends spared the row's corners at the
+   * aisle's edge and at the wall, a side whose floor on the middle line was shorter than the row is deep
+   * was a disc, and a side with floor on the row's inner line and none on its middle line was no row
+   * (tests/sim/boss/warlord-muster-row.test.ts, clause 6).
+   * PICK (l.522, l.524 and the order name no end of a box at a ROUND wall): the far end lies on the wall on
+   * the row's line nearest the ring's middle, where its floor between the walls is longest (`widest`): the
+   * shortest box that holds the row's whole floor. So one far corner lies on the round wall and the rest of
+   * that end beyond it, where no body stands; inside the wall the box is the row's strip and nothing more
+   * (BUILD-36, one), and the cut at the wall is the picture's (l.154), as the mark's. To undo: `b` below
+   * the ring's radius out, where the side's printed mark ends (sideMark), the row that mark's box cut to
+   * the row's depth.
+   * PICK (l.522, l.524 name no shape of a side with no floor; a box with no length has no way across, the
+   * contract's "unit normal of (hx, hy)"): where the aisle's edge lies at or beyond the wall on every line
+   * of the row, the side has no floor on that tick and is, as before the order, a point without size on
+   * that edge on the row's middle line, which is no floor. To undo: a box of no length there.
    */
-  function rowOf(fight: BossFight, kit: WarlordKit, aim: number, gap: number, side: number, front: number): Shape {
+  function rowOf(fight: BossFight, kit: WarlordKit, aim: number, gap: number, side: number, front: number): HazardShape {
     const ring = fight.ring!;
     // Along the march from the ring's middle: the band from its back to its front.
     const { from, to } = rowReach(fight, kit, front);
-    let r = (to - from) / 2;
-    const along = to - r;
-    // Across the march, counted outward on this side: the wall on the row's middle line, and the aisle's
-    // edge, no nearer than the other wall on that line (a side that holds the whole ring, the aisle beyond
-    // the far wall: from wall to wall).
-    const end = Math.sqrt(Math.max(0, ring.r * ring.r - along * along));
-    const edge = Math.max(side * gap + kit.muster.gapL / 2, -end);
-    // Less floor on the line than the band is deep: the disc from the aisle's edge to the wall; none: a point.
-    r = Math.max(0, Math.min(r, (end - edge) / 2));
-    const near = edge + r;
-    const far = Math.max(end - r, near);
-    const a = ringPoint(fight, aim, along, side * near);
-    const b = ringPoint(fight, aim, along, side * far);
-    return { kind: 'capsule', x0: a.x + 0, y0: a.y + 0, x1: b.x + 0, y1: b.y + 0, r };
+    const half = (to - from) / 2;
+    const along = to - half;
+    // Across the march, counted outward on this side: the aisle's edge.
+    const aisle = side * gap + kit.muster.gapL / 2;
+    // The wall on the row's line nearest the ring's middle, where its floor between the walls is longest.
+    const inner = Math.min(Math.max(0, from), to);
+    const widest = Math.sqrt(Math.max(0, ring.r * ring.r - inner * inner));
+    if (half <= 0 || aisle >= widest) {
+      // No floor on any line of the row: a point without size on the aisle's edge.
+      const at = ringPoint(fight, aim, along, side * aisle);
+      return { kind: 'capsule', x0: at.x + 0, y0: at.y + 0, x1: at.x + 0, y1: at.y + 0, r: 0 };
+    }
+    // From the aisle's edge, no nearer than the other wall on that line (a side that holds the whole ring,
+    // the aisle beyond the far wall: from wall to wall), to this wall on it.
+    const a = ringPoint(fight, aim, along, side * Math.max(aisle, -widest));
+    const b = ringPoint(fight, aim, along, side * widest);
+    return shapeBox(a.x + 0, a.y + 0, b.x + 0, b.y + 0, half);
   }
 
   /**

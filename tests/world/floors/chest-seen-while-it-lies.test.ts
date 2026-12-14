@@ -29,13 +29,16 @@ import { copy, recorder, windowPx } from '../../scenes/level/run';
 import { storedRide } from '../../scenes/level/stored-ride';
 import { LONG_RIDE_MS } from './limits';
 import { dropFloors, holdFloors } from './ride-sweep';
+import { rideOfView } from './showcase-ride';
 
 /** The sources whose chest waits for the show of a death (the lead's fb28; src/sim/contract/types.ts, ChestSource). */
 const WAITS: readonly ChestSource[] = ['boss', 'war'];
 /** The window a ride of each cap row is drawn into (config/showcase.json). */
 const WINDOW_OF: Record<string, string> = { computer: 'wide', ipad: 'ipad', phone: 'phoneUpright' };
-/** The land's last level, every pick: the stored ride on which elites die (judged/). */
-const RIDE = 'judged/la1-10-all-seed-20261203-ipad.json';
+/** The land's last level, every pick: the stored ride on which elites die (judged/), read by the view of the
+ *  showcase that names it (config/showcase.json: the land's lord on the iPad) and by no name of a file, so that a
+ *  new record of the stored rides moves it with the view (tests/world/floors/showcase-ride.ts). */
+const RIDE = rideOfView('land-1', 'still3');
 
 interface Followed {
   id: number; source: ChestSource; dropped: number; opened: number | null;

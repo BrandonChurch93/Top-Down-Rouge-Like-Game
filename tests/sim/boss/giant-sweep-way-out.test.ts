@@ -11,6 +11,10 @@
 //    (`now + shoved` to `-`): a blow that begins to hurt on the end of the shove's way just as he comes there
 //    was ridden out of before he had come. The scenes: no blow, a way; a blow from the tick after he comes
 //    there, none; the same blow begun only after a ride from there is clear of it, a way.
+//    THE TICK HE COMES THERE IS A TICK OF THE SHOVE'S WAY (wayOutOf: "he is read on the straight line from his
+//    place to its end, a tick a share"). Sweep 7's change left the way's last tick unread (`i <= shoved` to
+//    `<`): a blow that hurts at its end on that one tick alone, begun as he comes there and over on the tick
+//    after, refused nothing. The scene: that blow of one tick, none.
 //
 // 2. A BLOW HE IS CAUGHT IN, WAITED OUT WHERE HE STANDS (the lead's yes of Dec 7, 2026, 12:48 PM MT, Q2, and
 //    his ruling of 8:19 PM MT, as src/sim/boss/index.ts wayOutOf holds them: "he may wait where he stands and
@@ -33,6 +37,16 @@
 //    to `/`), and nothing asked for a knight who stands there. The scenes: at each far corner of a fan turned
 //    three ways, a knight on the line that halves the corner; with the reach that gets him to the round and
 //    not to the next nearest clear place, a way; with less than gets him to the round, none.
+//
+// 4. THE STAND AT A RIDE'S END, UP TO THE STRIKE (wayOutOf: "no tick of his way to the place, nor of his stand
+//    there to the strike, may be struck"; the lead's yes of Dec 7, 2026, 12:48 PM MT, Q3: a shape read by its
+//    ticks that hurts after he sets out "forbids its ground, grown by boss_safe_gap_L / 2"). Sweep 7's change
+//    read his stand up to a tick before the lock (`now + ctx.ticks(tellS)` to `-`), so no tick of it, and it
+//    stood: BY THE WIDTHS OF TODAY IT CHANGES NOTHING. He stands with his pivot no farther than half
+//    way_out_clear_L from a place that counts; every blow that hurts after he set out keeps that place half
+//    boss_safe_gap_L off; and half way_out_clear_L and his hurt circle together are less than that. The
+//    clause holds that fact by the settings' names: should a width move so that a blow can lie over such a
+//    stand, it turns red and the stand's ticks are owed a scene of their own.
 //
 // No number of the game is typed: every size is a share of the reach, of the knight's hurt circle, of the
 // boss's body or of a width of the settings. The angles are the test's own, off the axes so that both parts
@@ -98,9 +112,9 @@ function blow(s: Scene, shape: HazardShape, from: number, to: number): Hazard {
 }
 
 describe("the way-out check by time: the knight over the boss's body, and the blow he waits out (ENEMIES-bosses.md l.144; addendum 008 rule 3)", () => {
-  it("his ride on from the end of the shove's way begins when he has come there: a blow that hurts there from the tick after refuses him, and the same blow begun after a ride from there is clear of it does not", () => {
+  it("his ride on from the end of the shove's way begins when he has come there: a blow that hurts there from the tick after refuses him, one that hurts there on the one tick he comes refuses him, and the same blow begun after a ride from there is clear of it does not", () => {
     for (const turn of ANGLES) {
-      const lay = (which: 'no blow' | 'as he comes' | 'after he is clear'): boolean => {
+      const lay = (which: 'no blow' | 'as he comes' | 'on the one tick he comes' | 'after he is clear'): boolean => {
         const s = scene((ring) => at(ring, turn, ring.r / 4));
         const tellS = s.margin * TELLS;
         const reach = (tellS - s.margin) * s.speed;
@@ -120,11 +134,14 @@ describe("the way-out check by time: the knight over the boss's body, and the bl
         expect((ticks + clearOfIt + FEW * 2) * s.stride + r + s.fromDamage, which).toBeLessThan(reach);
         const strike = s.now + s.f.ctx.ticks(tellS);
         if (which === 'as he comes') blow(s, { kind: 'circle', x: way.at.x, y: way.at.y, r }, s.now + ticks + 1, strike + 1);
+        // The last tick of the shove's way and no other: it hurts as his circle comes there, and is over.
+        if (which === 'on the one tick he comes') blow(s, { kind: 'circle', x: way.at.x, y: way.at.y, r }, s.now + ticks, s.now + ticks + 1);
         if (which === 'after he is clear') blow(s, { kind: 'circle', x: way.at.x, y: way.at.y, r }, s.now + ticks + clearOfIt + FEW, strike + 1);
         return FRAME.wayOut(s.f.state, s.f.ctx, s.fight, knight, tellS, [mark]);
       };
       expect(lay('no blow'), `turn ${turn}`).toBe(true);
       expect(lay('as he comes'), `turn ${turn}`).toBe(false);
+      expect(lay('on the one tick he comes'), `turn ${turn}`).toBe(false);
       expect(lay('after he is clear'), `turn ${turn}`).toBe(true);
     }
   });
@@ -199,5 +216,14 @@ describe("the way out past a far corner of a fan (ENEMIES-bosses.md l.144: the c
         expect(asked(toRound - between), what).toBe(false);
       }
     }
+  });
+});
+
+describe("the stand at a ride's end and the ground a blow forbids (ENEMIES-bosses.md l.144; the lead's yes of Dec 7, 2026, 12:48 PM MT, Q3)", () => {
+  it('a knight who stands where his ride ended, his pivot half way_out_clear_L from a place that counts, is clear of every blow that forbids its ground: half boss_safe_gap_L is more than that and his hurt circle together', () => {
+    const s = scene((ring) => at(ring, ANGLES[0], ring.r / 4));
+    expect(s.half).toBeGreaterThan(0);
+    expect(s.hurt).toBeGreaterThan(0);
+    expect(s.half + s.hurt).toBeLessThan(s.fromDamage);
   });
 });

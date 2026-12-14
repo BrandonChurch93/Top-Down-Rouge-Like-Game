@@ -95,6 +95,14 @@
 // `picture-memory: NEVER MADE`), in each run; the bound under the tripwire; and the row: written with --write
 // (`menus` of the record, with the files made and never made), held to the page without it (a tenth of a MB
 // more held than the record says is red, and so is a file the record says made that this showing did not make).
+// THE ROW IS THE SAME ON EVERY MACHINE (the lead's ruling of Dec 10, 2026, 5:43 PM MT; MEASURED 5:09 to 5:54 PM:
+// the canvas library looks every half minute and frees a picture not drawn for a minute, so the most held in a
+// showing of a minute and a half turned with the machine's speed: the wide window read two numbers). The row is
+// read on a page where the library frees nothing during the showing: its own switch is turned off before the
+// first moment and given back after the last (FREEING_SCRIPT of tests/doorways/menus-shown.mjs, on the check's
+// pages alone; the play copy frees as it does). A showing whose freeing did not stay stopped is red and its
+// row is not measured. THE PROOF is a machine made slower: `--slow <ms>` rests after every moment of that
+// showing too, and its reading is held to the row to the byte and to its moment.
 //
 // Last line: `picture-memory: PASS` or `picture-memory: FAIL`; exit code 0 only on PASS. The measures are kept
 // in out/work/picture-memory/peak.json.
@@ -105,7 +113,7 @@ import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { BOTS, recordRide, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { openRules } from '../../tools/lib/replay-run.mjs';
-import { BASE, CHANNELS, CLOCK_DOOR, PACK_FILE, HOLD_FIELD, LEDGER, LEFT_OUT, MENUS, MENUS_ROW, MENUS_STATE, OVER, PAGE_GRAIN_BYTES, PAGE_RECORD, PAGE_STATES, PLAYED, PLAYED_STATE, SHIPS, TALLY_SCRIPT, TRIPWIRE, browsersOwn, holdsOf, mb, measure, menusJudged, menusOfWindow, readMenusRow, pageRecordText, pictureFiles, planLine, readPageRow, readPlayedRow } from '../../src/app/doorways/picture-memory.mjs';
+import { BASE, CHANNELS, CLOCK_DOOR, PACK_FILE, HOLD_FIELD, LEDGER, LEFT_OUT, MENUS, MENUS_ROW, MENUS_STATE, OVER, PAGE_GRAIN_BYTES, PAGE_RECORD, PAGE_STATES, PLAYED, PLAYED_STATE, SHIPS, TALLY_SCRIPT, TRIPWIRE, browsersOwn, holdsOf, mb, measure, menusJudged, menusOfWindow, readMenusRow, pageRecordText, pictureFiles, planLine, readPageRow, readPlayedRow, treeNamed } from '../../src/app/doorways/picture-memory.mjs';
 import { DOORS, HEAVY, besideTheLand, heavyRide } from './heavy-ride.mjs';
 import { heldOfFiles, toldSizes } from './land-held.mjs';
 import { CHANGE, DRAWS, RIDE_MS, SECONDS_AFTER, changeRide, levelRide } from './level-change.mjs';
@@ -114,7 +122,7 @@ import { liveScreens } from './live-screens.mjs';
 import { familyLine } from './window-opened.mjs';
 import { SEEN_SHARE, clockScript, givenBack, overLetGo, shortShowing, youngUnder } from './over-let-go.mjs';
 import { madeByThePage, overTheRow } from './page-made.mjs';
-import { LAID_DOOR, LAID_SCRIPT, menusMade, mostHeld } from './menus-shown.mjs';
+import { FREEING_DOOR, FREEING_SCRIPT, LAID_DOOR, LAID_SCRIPT, freeingStopped, menusMade, mostHeld, sameReading } from './menus-shown.mjs';
 
 ensureBuilt();
 const plan = planLine();
@@ -141,7 +149,9 @@ const WRITE = process.argv.includes('--write');
 // A MACHINE MADE SLOW (a check of the check; the lead's ruling of Dec 5, 2026, 2:16 AM MT: "red first by a
 // showing made slow"; "the same slow flag is run once on the HEAVY RIDE's own note"): `--slow <ms>` rests so
 // long after every moment of the showing of the screens over a ride and after every count of the heavy ride,
-// so the lines of a slow machine are read on a fast one. No row is written from a ride made slow.
+// so the lines of a slow machine are read on a fast one; and after every moment of the menus' showing (the
+// ruling of Dec 10, 2026, 5:43 PM MT), whose reading it holds to the row to the byte. No row is written from
+// a ride made slow.
 const SLOW_AT = process.argv.indexOf('--slow');
 const SLOW_MS = SLOW_AT < 0 ? 0 : Number(process.argv[SLOW_AT + 1]);
 if (!(SLOW_MS >= 0)) throw new Error(`--slow asks for a number of ms after it: ${process.argv[SLOW_AT + 1]}`);
@@ -252,6 +262,9 @@ try {
     await context.addInitScript(TALLY_SCRIPT);
     // Which file's picture a texture is laid from (tests/doorways/menus-shown.mjs): what the menus' played row is told by.
     await context.addInitScript(LAID_SCRIPT);
+    // The canvas library's freeing, stopped through the showing by its own switch (tests/doorways/menus-shown.mjs):
+    // the menus' played row is then the most the page can hold, the same on every machine.
+    await context.addInitScript(FREEING_SCRIPT);
     // Every file the window's pages ask of the site, by its path, each to its count; and, apart, what the
     // browser asks for itself: a request of the kind BROWSERS_KIND, which no script and no tag of the page
     // began and whose bytes no script reads (the tab's icon, fetched once as a page loads: MEASURED Dec 5,
@@ -340,13 +353,13 @@ try {
       const faults2 = [];
       second.on('pageerror', (e) => faults2.push(String(e.message)));
       await second.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
-      const w = await second.evaluate(async ({ steps, laidDoor, own, overScreens, overSizes, slowMs, shortMs, patienceMs, restMs, settleMs }) => {
+      const w = await second.evaluate(async ({ steps, laidDoor, freeingDoor, own, overScreens, overSizes, slowMs, shortMs, patienceMs, restMs, settleMs }) => {
         try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
         const g = window.game;
         const snap = () => ({ ...window.__pictureMemory, held: { ...window.__pictureMemory.held }, gone: undefined });
         // The page's count after each moment drawn, in order: what the menus' played row is read from.
         const counts = [];
-        const show = async (every) => {
+        const show = async (every, rest = 0) => {
           const seen = new Set();
           let shown = 0;
           for (const name of g.moments()) {
@@ -358,20 +371,29 @@ try {
             await g.draw();
             counts.push({ at: name, peakBytes: window.__pictureMemory.peakBytes, liveBytes: window.__pictureMemory.liveBytes });
             shown += 1;
+            if (rest > 0) await new Promise((done) => setTimeout(done, rest));
           }
           return shown;
         };
         try {
           const count = (held) => own.reduce((n, size) => n + (held[size] ?? 0), 0);
+          // THE LIBRARY FREES NOTHING THROUGH THIS SHOWING (the lead's ruling of Dec 10, 2026, 5:43 PM MT): its
+          // own switch is turned off before the first moment and given back after the last, with one look of
+          // its own, so the page goes on as it did (tests/doorways/menus-shown.mjs, FREEING_SCRIPT). A machine
+          // made slower (--slow) rests after every moment here too: its reading is held to the row to the byte.
+          const freeing = window[freeingDoor];
+          const stopped = freeing ? freeing.stop() : null;
           g.openScreen('title', 'first_ride');
           await g.draw();
           // Each screen's first moment first: what the same showing must hold again after the run.
-          let shown = await show(false);
+          let shown = await show(false, slowMs);
           const first = snap();
-          shown = await show(true);
+          shown = await show(true, slowMs);
           const stand = snap();
           // The menus' played row: the counts through this showing and the layings by file, as they are now.
           const through = counts.slice();
+          const ended = freeing ? freeing.told() : null;
+          if (freeing) freeing.go();
           const laid = { ...(window[laidDoor] ?? null) };
           const told = window[laidDoor] !== undefined;
           // L2: every moment of the screens over a ride, shown now: their pictures are drawn in this showing.
@@ -467,9 +489,9 @@ try {
           // showing's pictures stand.
           let shownAgain = 0, again = snap(), againFrom = performance.now();
           const againWait = await until(async () => { againFrom = performance.now(); shownAgain = await show(false); again = snap(); return Math.max(0, count(first.held) - count(again.held)); });
-          return { shown, first, stand, through, laid, told, overShown, overStand, overGoneMs, shortShown, shortTookMs, shortStand, overGone, atOnce, run, releasedWait, settled, settledMs, fellMs, shownAgain, again, againWait, againFrom };
+          return { shown, first, stand, through, stopped, ended, laid, told, overShown, overStand, overGoneMs, shortShown, shortTookMs, shortStand, overGone, atOnce, run, releasedWait, settled, settledMs, fellMs, shownAgain, again, againWait, againFrom };
         } catch (e) { return { fault: String(e.message ?? e) }; }
-      }, { steps: STEPS, laidDoor: LAID_DOOR, own: [...menusOwn, ...overOwn], overScreens: OVER_SCREENS, overSizes: overOwn, slowMs: SLOW_MS, shortMs: shortShowing(IDLE.idleMs), patienceMs: patienceLeft, restMs: REST_MS, settleMs: IDLE.idleMs + IDLE.everyMs });
+      }, { steps: STEPS, laidDoor: LAID_DOOR, freeingDoor: FREEING_DOOR, own: [...menusOwn, ...overOwn], overScreens: OVER_SCREENS, overSizes: overOwn, slowMs: SLOW_MS, shortMs: shortShowing(IDLE.idleMs), patienceMs: patienceLeft, restMs: REST_MS, settleMs: IDLE.idleMs + IDLE.everyMs });
       if (w.fault || faults2.length) say(false, `${name}: the menus shown: ${w.fault ?? faults2.join(' | ').slice(0, 300)}`);
       else {
         measures[measures.length - 1].menus = w;
@@ -501,15 +523,17 @@ try {
         // showing made a picture of (asked of the site by this window's pages AND a texture of its own picture
         // laid on the card; a fetch alone does not pass). The rows never made are printed by name with their
         // bytes in each run: their bytes count against the tripwire as if held (THE BOUND, `menusJudged`).
+        const still = freeingStopped({ stopped: w.stopped, ended: w.ended });
+        say(still.ok, `${name}: the canvas library freed nothing through the showing: its own switch stood off on ${w.stopped?.renderers ?? 0} renderer${w.stopped?.renderers === 1 ? '' : 's'} from before the first moment to after the last, so what the page held at each moment is the most it can hold there, on any machine${still.ok ? '' : `: ${still.why}; the menus' played row is not measured`}`);
         if (!w.told) say(false, `${name}: the page tells no layings by file: the menus' played row is not measured`);
-        else {
+        else if (still.ok) {
           const mine = menusOfWindow(written.rows, m.family, written.families);
           const told = menusMade({ rows: mine, asked: askedOf.keys(), laid: w.laid });
           const top = mostHeld(w.through);
           menusShown.push({ window: name, family: m.family, [MENUS_STATE]: top.held, at: top.at, moments: top.moments, made: told.made, never: told.never });
           measures[measures.length - 1].menusShown = { ...top, files: mine.length, made: told.made.length, never: told.never };
           const neverBytes = told.never.reduce((n, r) => n + r.bytes, 0);
-          say(top.moments >= w.shown && told.made.length > 0, `${name}: every moment of every screen is shown (${w.shown} moments; ${top.moments} counts read with each screen's first moment shown before them) and the page holds ${mb(top.held)} MB in all at the most, at ${top.at} (${top.held} bytes; ${mb(w.stand.liveBytes)} MB when the last was drawn); of this window's ${mine.length} rows of the ${MENUS} the showing made a picture of ${told.made.length} and never of ${told.never.length}, ${mb(neverBytes)} MB (${neverBytes} bytes), which count against the tripwire as if held`);
+          say(top.moments >= w.shown && told.made.length > 0, `${name}: every moment of every screen is shown (${w.shown} moments; ${top.moments} counts read with each screen's first moment shown before them) and the page holds ${mb(top.held)} MB in all at the most, at ${top.at} (${top.held} bytes; ${mb(w.stand.liveBytes)} MB when the last was drawn; the library freeing nothing meanwhile); of this window's ${mine.length} rows of the ${MENUS} the showing made a picture of ${told.made.length} and never of ${told.never.length}, ${mb(neverBytes)} MB (${neverBytes} bytes), which count against the tripwire as if held`);
           for (const r of told.never) console.log(`picture-memory: NEVER MADE  ${name}\t${r.file}\t${r.bytes}\t${r.why}`);
         }
         if (!w.releasedWait.met || !w.againWait.met) patienceLeft = 0;
@@ -695,7 +719,7 @@ try {
     if (WRITE) {
       // The record holds both rows or is not written: the page's own textures and what the heavy ride held beside its land.
       const whole = all && heavy.length === windows.length && heavy.every((h) => h.within) && menusShown.length === windows.length;
-      if (whole) writeFileSync(at(PAGE_RECORD), pageRecordText(Object.fromEntries(made.map((m) => [m.window, { shown: m.shown, ride: m.ride }])), Object.fromEntries(heavy.map((h) => [h.window, { [PLAYED_STATE]: h[PLAYED_STATE], at: h.at, canvas: h.canvas }])), menusRecord));
+      if (whole) writeFileSync(at(PAGE_RECORD), pageRecordText(Object.fromEntries(made.map((m) => [m.window, { shown: m.shown, ride: m.ride }])), Object.fromEntries(heavy.map((h) => [h.window, { [PLAYED_STATE]: h[PLAYED_STATE], at: h.at, canvas: h.canvas }])), menusRecord, treeNamed()));
       say(whole, `${PAGE_RECORD} is written from the ${made.length} of ${windows.length} windows measured (${made.map((m) => `${m.window}: ${mb(m.shown)} MB with the menus shown, ${mb(m.ride)} MB in a ride`).join('; ')}) and from the heavy ride of ${heavy.length} of them (\`${PLAYED}\`; ${heavy.map((h) => `${h.window}: ${mb(h[PLAYED_STATE])} MB beside the land at ${h.at}`).join('; ')})${whole ? '; make the ledger again (node src/app/doorways/picture-memory.mjs)' : ': NOT WRITTEN, a window was not measured, its heavy ride did not stand on every moment or outlasted the library\'s idle time'}`);
     } else {
       const record = readPageRow();
@@ -729,6 +753,13 @@ try {
         const mine = new Set([...w.made, ...w.never.map((r) => r.file)]);
         const unmade = says ? says.made.filter((f) => mine.has(f) && !now.has(f)) : [];
         say(over.length === 0 && unmade.length === 0, `${w.window}: with every moment shown the page holds no tenth of a MB more in all than the ledger's row says, and makes a picture of every file the row says made (${mb(w[MENUS_STATE])} MB at ${w.at}, ${w[MENUS_STATE]} bytes measured${says ? `, ${says[MENUS_STATE]} in the row at ${says.at}, ${w[MENUS_STATE] - says[MENUS_STATE]} apart; ${w.made.length} files made, ${says.made.length} in the row` : ''}${unmade.length > 0 ? `; NOT MADE now, made by the row: ${unmade.slice(0, 5).join(', ')}${unmade.length > 5 ? `, and ${unmade.length - 5} more` : ''}` : ''}; ${says ? `${PAGE_RECORD}, \`${MENUS_ROW}\`` : `${PAGE_RECORD} holds no such row of this window: write it (--write) and make the ledger again`}${over.length > 0 || unmade.length > 0 ? '; the mend is --write and the ledger made again, never a hand\'s edit' : ''})`);
+        // THE SAME ON EVERY MACHINE, PROVED BY A MACHINE MADE SLOWER (the lead's ruling of Dec 10, 2026, 5:43 PM
+        // MT, condition 2): under --slow the showing rested after every moment, and its reading is held to the
+        // row TO THE BYTE and to its moment; no tenth forgives it.
+        if (SLOW_MS > 0) {
+          const told = says ? sameReading({ held: w[MENUS_STATE], at: w.at }, { held: says[MENUS_STATE], at: says.at }) : null;
+          say(told !== null && told.same, `${w.window}: made slower by ${SLOW_MS} ms after every moment, the showing holds at the most what the row says, to the byte and at its moment (${w[MENUS_STATE]} bytes at ${w.at}${says ? `; the row ${says[MENUS_STATE]} at ${says.at}, ${told.apart} apart` : `; ${PAGE_RECORD} holds no such row of this window`})`);
+        }
       }
     }
   }

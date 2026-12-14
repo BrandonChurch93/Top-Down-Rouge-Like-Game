@@ -20,7 +20,7 @@ import { COMMITTED, frameIn, readRegister, sliceAsCut, type KitPart, type KitReg
 import * as kitScript from '../../../pipeline/art/ui_kit.mjs';
 import { freshRunUi } from '../../../src/ui/flow';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
-import { WINDOWS, asCarried, boundBy, everyFile, familyOf, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
+import { WINDOWS, asCarried, boundBy, everyFile, familyOf, fileOf, inWindow, momentsOf, rested, said, wordFaults } from './screens3_helpers';
 import { BACK, PAGED, WIDE_SAMPLE, closed, frameOf, padOf, pagedIn, press } from '../../../src/ui/binders/codex_bestiary';
 import { FAMILIES } from './screens3_helpers';
 import { TABS as TAB_SCREENS, controlOf } from '../../../src/ui/binders/codex_armoury';
@@ -84,7 +84,7 @@ describe('the binder of the Bestiary', () => {
     for (const c of files.filter((f) => f.moment === grid)) {
       expect(openIn(c.file.elements).sort()).toEqual([...a.met].sort());
       expect(laid(c.file.elements, a)).toEqual(c.file.elements);
-      expect(boundBy(bind, SCREEN, c.file)).toEqual(ruled(asCarried(c.file.elements)));
+      expect(boundBy(bind, SCREEN, c.file)).toEqual(ruled(rested(asCarried(c.file.elements), c.file)));
       expect(said(named(c.file.elements, 'count')!)).toBe(words('menu.codex.bestiary_count', { met: count(a.met.length), met_total: count(bodyIds().length) }));
     }
   });
@@ -146,7 +146,7 @@ describe('the binder of the Bestiary', () => {
         expect(said(named(elements, 'count')!)).toBe(words('menu.codex.bestiary_count', { met: count(more.met.length), met_total: count(bodyIds().length) }));
       }
       const entry = entryIn(file.elements);
-      if (entry !== null && !a.met.includes(entry)) expect(boundBy(bind, SCREEN, file)).toEqual(ruled(asCarried(file.elements)));
+      if (entry !== null && !a.met.includes(entry)) expect(boundBy(bind, SCREEN, file)).toEqual(ruled(rested(asCarried(file.elements), file)));
     }
   });
 

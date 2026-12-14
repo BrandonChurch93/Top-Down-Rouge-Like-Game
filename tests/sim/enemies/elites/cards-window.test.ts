@@ -394,6 +394,72 @@ function touch(state: State, to: number, paint: Box, hair: number): boolean {
   return false;
 }
 
+/**
+ * THE OTHER THREE SIDES (the same sweep's seed 35, Dec 11, 2026: "b.x0 - paint < p.x + p.w" with "<=" was
+ * caught by no case; the touch above is of a part to the paint's right. The line's two readings up and down
+ * the screen, "b.y1 + paint > p.y" with ">=" and "b.y0 - paint < p.y + p.h" with "<=", made by hand beside
+ * that sweep, were caught by none either: every part above lies the window's whole height).
+ * The window laid about the paint with a strip of the HUD along one of its sides, the whole length of that
+ * side, whose edge toward the paint lies at `to` on the ground:
+ *  - 'left', a strip along the window's left side whose RIGHT edge is at `to`; 'above', one along its top
+ *    whose LOWER edge is at `to` (y runs down the screen). The strip is some hairs wide, so that the
+ *    window's side lies near the line and the float keeps the two sums whole more often: that side is the
+ *    line less the strip's width as the hand reckons it, and the window's middle that side plus its half.
+ *  - 'below', a strip along the window's bottom whose UPPER edge is at `to`: laid as `touch` lays its part,
+ *    turned (the window's middle ON the line).
+ * Whether the edge is there to the last bit, as the hand reads it (the contract's hudOverGround: the part's
+ * `x` plus its `w`, its `y` plus its `h`, its `y`).
+ */
+type Strip = 'left' | 'above' | 'below';
+function strip(state: State, side: Strip, to: number, paint: Box, hair: number): boolean {
+  const v = state.view;
+  const zoom = v.zoom;
+  if (side === 'left') {
+    v.y = half(paint.y0 + paint.y1);
+    v.h = paint.y1 - paint.y0 + hair + hair;
+  } else {
+    v.x = half(paint.x0 + paint.x1);
+    v.w = paint.x1 - paint.x0 + hair + hair;
+  }
+  if (side === 'below') {
+    v.y = to;
+    for (let i = 1; i <= TOUCH_TRIES; i++) {
+      // The strip's place at 1.00x from the window's top, and that distance on the ground as the hand reckons it.
+      const y = (to - paint.y0 + i * hair) / zoom;
+      const far = y * zoom;
+      v.h = far + far;
+      v.base = { w: v.w / zoom, h: v.h / zoom, hudTop: 0, hudOver: [{ part: 'weapons', x: 0, y, w: v.w / zoom, h: v.h / zoom - y }] };
+      if (hudOverGround(state)[0]!.y === to) return true;
+    }
+    return false;
+  }
+  for (let i = 1; i <= TOUCH_TRIES; i++) {
+    // The strip's width at 1.00x, that width on the ground as the hand reckons it, and the window's side it lies along.
+    const w = (i * hair) / zoom;
+    const from = to - w * zoom;
+    for (let k = 1; k <= TOUCH_TRIES; k++) {
+      const far = (side === 'left' ? paint.x1 : paint.y1) - from + k * hair;
+      if (side === 'left') {
+        v.x = from + far;
+        v.w = far + far;
+        v.base = { w: v.w / zoom, h: v.h / zoom, hudTop: 0, hudOver: [{ part: 'weapons', x: 0, y: 0, w, h: v.h / zoom }] };
+      } else {
+        v.y = from + far;
+        v.h = far + far;
+        v.base = { w: v.w / zoom, h: v.h / zoom, hudTop: 0, hudOver: [{ part: 'weapons', x: 0, y: 0, w: v.w / zoom, h: w }] };
+      }
+      const part = hudOverGround(state)[0]!;
+      if (side === 'left' ? part.x === from && part.x + part.w === to : part.y === from && part.y + part.h === to) return true;
+    }
+  }
+  return false;
+}
+/** The edge of the strip that lies toward the paint, as the hand reads it. */
+const stripEdge = (state: State, side: Strip): number => {
+  const part = hudOverGround(state)[0]!;
+  return side === 'left' ? part.x + part.w : side === 'above' ? part.y + part.h : part.y;
+};
+
 describe('a part of the HUD whose edge only touches the paint of a shape hides nothing of it (the hand\'s PICK, play.ts `inFull`: "a box that only touches one being clear"; ENEMIES-behaviours.md l.37)', () => {
   it.each(VIEWS)('at a view of %s, a part along the window\'s right side whose left edge lies ON the right side of the paint: the card begins; the float\'s least step over the paint, it does not', (zoom) => {
     let made = 0;
@@ -429,6 +495,43 @@ describe('a part of the HUD whose edge only touches the paint of a shape hides n
     }
     expect(made, `the cards the touch is made on, ${viewName(zoom)}`).toBeGreaterThan(0);
   }, LIMIT_MS);
+
+  for (const side of ['left', 'above', 'below'] as const) {
+    it.each(VIEWS)(`at a view of %s, a strip along the window's side ${side} of the paint whose edge lies ON the paint's own side: the card begins; a hair of the float over the paint, it does not`, (zoom) => {
+      let made = 0;
+      for (const p of boundAt(zoom)) {
+        const first = set(p);
+        expect(begins(first, p.heading), `${p.heading} begins in the open`).toBe(true);
+        const told = first.asked.find((a) => a.how === 'place' && a.body === first.e.id)!.laid.map((l) => l.shape);
+        if (!told.every(plainBox)) continue;
+        const paint = round(told.map((shape) => grown(boxOf(shape), PAINT)));
+        // The line: the paint's own side that way; and a float a hair past it, into the paint.
+        const on = side === 'left' ? paint.x0 : side === 'above' ? paint.y0 : paint.y1;
+        const over = side === 'below' ? on - Math.abs(on) * half(Number.EPSILON) : on + Math.abs(on) * Number.EPSILON;
+        if (over === on) continue;
+        const beds = [set(p), set(p)] as const;
+        const hair = beds[0].e.radius;
+        // A touch the float does not keep whole at this card's ground is no touch: the card is left out.
+        if (!strip(beds[0].state, side, on, paint, hair) || !strip(beds[1].state, side, over, paint, hair)) continue;
+        made += 1;
+        for (const bed of beds) {
+          const v = bed.state.view;
+          const part = hudOverGround(bed.state)[0]!;
+          // The window holds the whole paint, and the strip lies along all of the paint's side, off it.
+          expect(v.x - half(v.w) < paint.x0 && v.x + half(v.w) > paint.x1 && v.y - half(v.h) < paint.y0 && v.y + half(v.h) > paint.y1, `${p.heading}: the window holds the paint`).toBe(true);
+          if (side === 'left') expect(part.x < paint.x0 && part.y < paint.y0 && part.y + part.h > paint.y1, p.heading).toBe(true);
+          else expect(part.x < paint.x0 && part.x + part.w > paint.x1 && (side === 'above' ? part.y < paint.y0 : part.y + part.h > paint.y1), p.heading).toBe(true);
+        }
+        expect(stripEdge(beds[0].state, side), `${p.heading}: the strip's edge is on the paint's side`).toBe(on);
+        expect(begins(beds[0], p.heading), `${p.heading}: a strip that only touches the paint hides none of it`).toBe(true);
+        expect(stripEdge(beds[1].state, side), `${p.heading}: the strip's edge is a hair over the paint`).toBe(over);
+        expect(begins(beds[1], p.heading), `${p.heading}: a hair over the paint, the card does not begin`).toBe(false);
+        expect(hurts(beds[1], p.heading), p.heading).toEqual([]);
+        expect(beds[1].held, `${p.heading}: no place of the land's count is taken`).toBe(false);
+      }
+      expect(made, `the cards the touch is made on, ${viewName(zoom)}`).toBeGreaterThan(0);
+    }, LIMIT_MS);
+  }
 });
 
 // A WINDOW'S SIDE THAT ONLY TOUCHES (a sweep of small changes over the hand, seed 31, Dec 11, 2026: "b.y1 +

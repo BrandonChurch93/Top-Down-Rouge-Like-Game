@@ -44,6 +44,11 @@ import type { Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } f
 
 /** The key of fight.own this role keeps its state under. */
 export const BOMBARDIER_KEY = 'bombardier';
+/**
+ * The word of the stun of a blast of its own: what the stand is taken up by (Role.go) and, while that stand
+ * stands, the pose its bag says beside its phase (role.ts, LoopOwn.pose), for its body's painter.
+ */
+const BLASTED = 'blasted';
 
 /**
  * How many ways round the spot of a Great Barrel are tried where a prop or a map's wall cuts its way across
@@ -721,7 +726,29 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const openS = seamsFor(state)?.blasted?.(state, ctx, fight, body, { ...blast, caught: body.id })?.openS ?? kit.stunS;
     if (openS === null) return;
     bt.cut(state, ctx, fight, body);
-    bt.stand(state, ctx, fight, body, openS, null, 'blasted', true);
+    bt.stand(state, ctx, fight, body, openS, null, BLASTED, true);
+    sayPose(own);
+  }
+
+  /**
+   * THE WORD OF THE STUN OF ITS OWN BLAST (the keeper's row O1558; the giants' painter's line in
+   * src/world/bodies/big/badger.ts: "A `beat` of his is the singed paw of Hold Still OR the stun of a blast of
+   * his own ... The self-blast's four keys are in the part and play under a word of their own (`blasted`, the
+   * word the role's stand already carries, bombardier.ts selfBlast), which no item says today"; the contract
+   * builder's line of Dec 11, 2026, 7:30 AM MT: the door stands, BossFight.pose with LoopOwn.pose, "the word
+   * is yours to write"). While the stand of its own blast stands the bag says `blasted` (LoopOwn.pose: the
+   * frame hands it to the scene in the place of the phase); the key goes when that stand is over, however it
+   * ended (its seconds, a Rise again, a beat laid over it). The phase's word, its ticks and the open flag stay
+   * as they were; no rule reads a pose. Called where a stand begins or may have ended: after the stun is
+   * laid, at the end of each tick, after a Rise again and after a hit.
+   * PICK (l.362 "stunned for 1.5 s, open" names the stun of its OWN blast; the painter's line names that
+   * stand alone): the stagger of a land's signature (the seam `staggers`, with a blast's share or without)
+   * and every beat say no word, and the phase is the pose there as before: what such a stand shows is its
+   * land's. To undo: say the word in `move` where `stagger.blast === true`.
+   */
+  function sayPose(own: BombardierOwn): void {
+    if (own.phase === 'beat' && own.inter !== null && own.inter.next === BLASTED) own.pose = BLASTED;
+    else if (own.pose !== undefined) delete own.pose;
   }
 
   // -------------------------------------------------------------------------------------------------
@@ -1174,7 +1201,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         case 'opening':
           if (!instead) return beginStep(state, ctx, fight, body, orderOf(own).length);
           return newLoop(state, ctx, fight, body);
-        case 'blasted':
+        case BLASTED:
           // The stun of its own blast took the place of the attack and of the rest after it.
           return beginStep(state, ctx, fight, body, Math.min(own.step + 1, orderOf(own).length));
         default:
@@ -1641,6 +1668,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         jarsOfTell(state, ctx, own, body);
         act(state, ctx, fight, body);
       });
+      // The word of its own blast's stun leaves with that stand, on a held tick as on any other (sayPose).
+      sayPose(own);
     },
 
     /**
@@ -1675,6 +1704,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       own.rose = true;
       body.vel.x = 0;
       body.vel.y = 0;
+      sayPose(own);
       seamsFor(state)?.ended?.(state, ctx, fight, body, 'rose');
     },
 
@@ -1696,6 +1726,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       const own = bombardierOwn(fight);
       if (own.phase === 'start') return;
       if (body.id === fight.enemyId) bt.hit(state, ctx, fight, body, dealt, hit);
+      sayPose(own);
     },
   }, { lob: 'Bo1', roll: 'Bo2', ring: 'Bo3', barrel: 'Bo4' });
 }

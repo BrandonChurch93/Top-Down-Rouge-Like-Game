@@ -13,8 +13,8 @@ import { frameInfo } from '../../world/index';
  * it; every other unit shape is of radius 1 (src/contracts/world.ts, WorldShape), so the whole of it.
  */
 function over(shape: WorldShape): number {
-  // The fading box lies as `box` does (shapes.ts).
-  return shape === 'box' || shape === 'fade' || DIGIT.test(shape) ? 0.5 : 1;
+  // The fading box lies as `box` does (shapes.ts), and so do the two cut boxes (row O3598).
+  return shape === 'box' || shape === 'fade' || shape === 'fadeCut' || shape === 'boxCut' || DIGIT.test(shape) ? 0.5 : 1;
 }
 
 /** A stand-in's digit is a box one tall about its middle (shapes.ts, "A digit in a box 1 tall"). */

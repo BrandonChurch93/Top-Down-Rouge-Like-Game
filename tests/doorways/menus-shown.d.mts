@@ -8,5 +8,12 @@ export const LAID_DOOR: string;
 export const NOT_ASKED: string;
 export const NOT_LAID: string;
 export const LAID_SCRIPT: string;
+export const LIBRARY_DOOR: string;
+export const FREEING_DOOR: string;
+export const FREEING_SCRIPT: string;
+/** The telling of the library's freeing on a page: the renderers taken at its door, and how many stand off. */
+export interface FreeingTold { renderers: number; off: number }
+export function freeingStopped(of: { stopped: FreeingTold | null; ended: FreeingTold | null }): { ok: boolean; why: string };
+export function sameReading(now: { held: number; at: string }, says: { held: number; at: string }): { same: boolean; apart: number };
 export function menusMade(of: { rows: readonly ShownRow[]; asked: Iterable<string>; laid: Record<string, number> }): { made: string[]; never: NeverMade[] };
 export function mostHeld(counts: readonly MomentCount[]): { held: number; at: string; moments: number };
