@@ -4,6 +4,59 @@ Branch `agent/screens-2`. Folders written: `src/ui/layouts/<screen>/`, `src/ui/c
 `src/ui/binders/<screen>.ts`, `tests/ui/binders/<screen>.test.ts`, `tests/ui/binders/g2-kit.ts` (what the G2
 tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a file says it) or UNKNOWN.
 
+## ROW O3845: THE LAYING TOGETHER WITH THE THIRD SCREENS HELPER'S HEAD, THE MAKERS' CHECKS AND THE MEASURE WHERE THE TWO MEET (9:00:46 PM Dec 13, 2026 MT, clock read)
+
+By the lead's g2s255a and g2s257a. The order of this head over a987309b1228a821f87cb506ac2ef36a09340f60: the failing
+test 3dbf4f42cdce5fdc700d638695ddd9ddfd9f31e2; the cure 4ec4a58058902c08a465fa89ace914d6e2835287 as one step; ONE true
+laying together, 93a479986d272abfda5bddb779f4a79f788055ed, parents 4ec4a580 first and
+5d403650561da716430efe555b12eae9c3f39d17 second (the third screens helper's head as K1 ruled it at 8:38:32 PM; his name
+at origin read 8caabee98b87effae6d47883e2ab6f3844700db0 by then, two commits further, NOT laid in); then this entry
+as a commit of its own. Never a rebase, nothing forced, nothing pushed before the measure.
+
+THE LAYING TOGETHER (MEASURED, 8:48:57 to 8:49:03 PM): tree 46580f68bf14590f62a175e001a7f94375c7c776; ONE path in
+conflict, pipeline/compose/README.md, laid as both kept: the base's 149 lines, his two rows and my two rows of the
+table, his empty line and his part of 7 lines, 161 lines, e6c9a4e5fc6ca0de0a42e3aed9a4d606; against his side 2 lines
+in and 0 out, against mine 10 in and 0 out; no hand on a line of either. Three made files were merged by git's own
+words without conflict: src/ui/layout-names.json, src/ui/layouts/CARRY.json, src/ui/layouts/MANIFEST.json. From my
+side the result differs in 1447 paths, from his in 102; files of the tree 81,440 before, 82,795 after.
+
+THE MAKERS' CHECKS ON THE RESULT (MEASURED, each once, each alone, each exit 0; in each the ids of both source
+folders counted anew, 3914 and 1628, lacking 0; the pack folder 16,160 files before and after; the three sums the
+same before and after; status 0 lines):
+- node src/ui/carry-layouts.mjs --check, 8:53:03 to 8:53:17 PM: 1440 layouts, 0 named in CARRY.json without a file
+  in the source, 0 copies differ.
+- node src/ui/carry-screen.mjs <the 28 screens with a ledger> --check, 8:53:32 to 8:53:56 PM: 28 of 28 lines end in
+  0 copies differ. The lines also count files of a moment the source does not hold, 627 summed (resume_panel 18);
+  the exit does not rest on that count (floor reader 5's read of the tool, STATED); whether it moved by the laying
+  together is NOT MEASURED.
+- node src/ui/layout-names.mjs --check, 8:55:26 PM: its line PASS.
+The sums: CARRY.json 452cb1df789ce8e96a1a05939c1bc358, MANIFEST.json 6cabc224fda10f975998405a3a19b03c,
+layout-names.json d4de7c6f30bf38699c0eecc62af77ecb. No made file was made anew; no step by g2s257a (2) was owed.
+
+THE MEASURE WHERE THE TWO MEET (g2s255a (2); MEASURED on 93a47998, each ridden alone, before each the ids of the
+ride counted, 23230, lacking 0):
+- tests/ui/binders/resume-fixed-plate-off-lines.test.ts (mine): 1 file, 3 passed, 0 failed, 0 skipped; 8:57:57 PM.
+- tests/ui/binders/resume_panel.test.ts (his, as his head brings it: 474 lines): 1 file, 18 passed, 0 failed,
+  0 skipped; 8:58:20 PM. BEFORE the laying together that file as it stands in 4ec4a580 (439 lines) read 2 failed
+  and 16 passed, at its l.142 and l.355, red by order. That ride ran at 8:20:49 PM on the working tree BEFORE the
+  cure's commit stood, and it was NOT ridden on 4ec4a580 itself: between the ride and the commit two files were
+  laid, pipeline/compose/README.md and this record, and no other (STATED, by my notes and the edit's text). His
+  head turns his file by 40 lines in and 5 out; the two that were red stand in it as he turned them, at l.166
+  and l.380, each with its name turned by him, and both are green here.
+- tests/ui/binders/resume_panel_lord_name.test.ts (his): 1 file, 9 passed, 0 failed, 0 skipped; 8:58:48 PM.
+- tests/ui/binders/resume_panel_plate_off_lines.test.ts (his): 1 file, 5 passed, 0 failed, 0 skipped; 8:59:14 PM.
+- the type check alone (tsc --noEmit): exit 0, an empty log; 8:59:40 to 9:00:01 PM.
+So the binder and my laid files agree (g2s255a (3)); g2s255a (4) was not taken; no expect of his was turned and no
+line of his code touched.
+
+NOT SHOWN RED (the lead's pr317 and g2s257a (3)): clauses (1) and (3) of my test were never shown red; a made fault
+in a carried working file is not given, and no control stands outside the tree yet. The seam in my test that lets
+a control lie outside the tree is a row of its own after this head.
+
+NOT RUN: tests/ui/carry.test.ts, the whole npm test, the build, the page check, any stills, any other test file on
+this tree. The look of the plate is a working pick until the look sample (PICK O3845-1,
+pipeline/compose/moments/resume_panel.py). This head rides in no round before the lead's word.
+
 ## ROW O3845: THE FIXED TILE NAME PLATE OF THE RESUME PANEL CLEAR OF THE SAVED RUN'S LINES, BY ONE MOMENT SCRIPT (8:24:48 PM Dec 13, 2026 MT, clock read)
 
 Two commits over a987309b1228a821f87cb506ac2ef36a09340f60 on the local name agent/screens-2-o3845: the failing test
