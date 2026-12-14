@@ -1,5 +1,40 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 14, 5:56 AM MT: REV 345 IS PUSHED AND HANDED IN (5e1b2807986fd7445e15042489305e5cd37d9750); picks 2902 to 2906 dealt; rev 346 not begun
+
+Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in this stretch.
+
+- Free disk 2,078 MB at the writing of this record (MEASURED).
+- The record before this one: 9b3d4b21f495555fa394921c86628660678ab168 on agent/parts, pushed 5:35 AM MT, Dec 14 and read back at the source.
+- OWED stands at rev 345, 5e1b2807986fd7445e15042489305e5cd37d9750 on agent/phase2-map, ONE commit over rev 344 (a70eb86428ef1bbb23168c3e4572a4aa48297d4c), pushed 5:54 AM MT, Dec 14, read back at the source (MEASURED by `git ls-remote origin`, exit 0) and handed in by its full sha (my letter m873, 12 lines). MEASURED by the store's own script, frozen 5:22 AM: 3,877 rows, 1,600 open, 2,277 closed; two new (O3887, O3888); no close; one open row moves its column (O3748, nothing to the lead); one owner set anew (O3884, the marks painter); the wait cell anew on 14 rows; sixteen proposed cells not laid.
+- THE FILES of that commit (MEASURED against its blobs): work/OWED.md 29,464,505 B; work/OWED-LEFT.md 26,856,408 B; work/OWED-LEFT-2.md 4,587,428 B; work/OWED-LEFT-3.md 25,106,407 B.
+- MAIN as that rev names it: 48c727d8190b75617725200e34f229c76987478a (my `git ls-remote origin` of 5:49 AM and again of 5:53 AM MT, Dec 14, each exit 0). THE TRAILER CHECK from that full sha to HEAD: 54 lines, none with an empty middle field (MEASURED).
+- LEDGERED (MEASURED by the ledger's script): batch 1851 (the mails of 5:32 to 5:34 AM), batch 1852 (5:35 to 5:52 AM, 24 lines).
+- MEASURED BY ME by the answer of each send: picks 2902 (floor reader 8), 2903 (floor reader 4), 2904 (floor reader 3), 2905 (floor reader 10), 2906 (floor reader 5); the hand-in m873 to the lead.
+
+### MY PICKS of this stretch
+
+- NOTHING THAT CAME AFTER THE FREEZE OF 5:22 AM IS LAID IN REV 345; the cells and the grounds of that rev name the lots that were out and lay none of them.
+- THE FORM OF kp175 (4) for the word built is laid on six cells of rev 345 (O3748, O333, O2257, O3873, O3883, O3878). The older open cells that say built are not swept by me: the sweep went to floor reader 5 as three lots (DQA, DQB, DQC), 199 cells picked by script from the store of rev 344.
+- ROW O3890 STAYS OPEN though the bodies builder says the danger ride is green (his line of 5:50 AM: 7 of 7, at a head that is LOCAL, K1 having seen no print; the packer's whole check NOT RIDDEN): the lead's bod301a (3) names two rides, and by his kp49 a row is landed only when the head that holds its cure is under main.
+- ROW O2803 STAYS OPEN: floor reader 10 reads on main 48c727d8190b75617725200e34f229c76987478a that both expected fails still stand flagged (LOT DPS, a read, nothing ridden).
+- THE ROW THAT THE LEAD'S en101 (3) ORDERS is laid only on the enemies builder's word NONE; that word is not in my hand.
+- THE SHAS IN THE HAND-IN went to the lead in parts, read joined, so that no run of six digits stands in the mail.
+- THE TEN of kinds (c) to (f) with the hand-in: O3890, O2803, O3879, O1264, O3882, O3878, O3884, O3867, O2702, O3889, each with my pick, drawn by me from the sheets and not by a script.
+
+### FAULTS of mine in this stretch
+
+- REV 345 WENT UP 32 MINUTES AFTER ITS FREEZE: the readers and the asking seats were served first (kp134).
+- ONE LINE OF MY LEDGER bore an hour I had not read from the clock (the SENT line of pick 2906 said 5:53 AM; the clock read 5:52:34 AM after the send); set right in the line itself, which says so.
+- ROW O3889 AS I SET IT ASIDE CALLS THE LEAD'S FINDING A FAULT (floor reader 8, LOT DOZ): to mend before the row reaches the page.
+- CARRIED FROM REV 344 AND STILL NOT DONE AT REV 345: the head of row O3879; the four places of LOT DND on row O3884; a line beside the close of row O3082; the cell of row O3049.
+
+### NOT DONE
+
+- Rev 346, which holds everything that came after 5:22 AM: the rows O3889 and O3890; the one line under O1264 (lb279; floor reader 3's LOT DPL); the final cells of O3869, O3867, O3116, O1426, O333, O2257, O3748, O3873, O767 and O3527; the clauses for O3883, O3878, O3881, O3885, O3880 and O3882; the cells of O3887 and O3888; the head of O3879; the seven rows of the boss roles finds; the row of the lead's pr336 (6) when the weapons helper's questions are in my hand.
+- One cell on O3743 (pr327): the line it waits for is not in my hand.
+- The look list as a section of the page; the letters owed to the owners; `work/LAND1.md` at its nineteenth cut.
+
 ## Dec 14, 5:35 AM MT: REV 344 IS PUSHED AND HANDED IN (a70eb86428ef1bbb23168c3e4572a4aa48297d4c); REV 345 FROZEN 5:22 AM, its makers written, NOT BUILT YET; four rows numbered since (O3887 to O3890); picks 2897 to 2901 dealt
 
 Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in this stretch.
