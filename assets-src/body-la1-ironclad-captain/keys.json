@@ -71,6 +71,12 @@
    "cal",
    "cleave-recovery-1",
    "cleave-recovery-2",
+   "unused"
+  ],
+  "t2_cleaverecovery.png": [
+   "cal",
+   "unused",
+   "unused",
    "cleave-recovery-3"
   ],
   "t1_hit.png": [

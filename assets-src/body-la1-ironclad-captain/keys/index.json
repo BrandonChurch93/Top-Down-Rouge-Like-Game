@@ -619,22 +619,22 @@
    "stance": 171.5
   },
   "cleave-recovery-3": {
-   "sheet": "original/t1_cleaverecovery.png",
-   "sheetSha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf",
+   "sheet": "original/t2_cleaverecovery.png",
+   "sheetSha256": "529f4e3ca3a1cea09838a11f8396ac78730541dd35cacf938879c11035afe0d8",
    "sheetBox": [
-    1375,
-    243,
-    1725,
-    667
+    1548,
+    162,
+    1933,
+    676
    ],
-   "factor": 0.84615,
+   "factor": 0.65845,
    "box": [
+    366,
     342,
-    321,
-    296,
-    359
+    254,
+    338
    ],
-   "stance": 158.5
+   "stance": 134.5
   },
   "hit-1": {
    "sheet": "original/t1_hit.png",

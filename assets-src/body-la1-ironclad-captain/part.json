@@ -322,7 +322,7 @@
     {
       "name": "cleave-recovery-3",
       "file": "baked/cleave-recovery-3.png",
-      "from": "original/t1_cleaverecovery.png",
+      "from": "original/t2_cleaverecovery.png",
       "of": [
         "keys/cleave-recovery-3.png",
         "edge/cleave-recovery-3.png"
@@ -564,7 +564,7 @@
     {
       "name": "rim-cleave-recovery-3",
       "file": "rim/cleave-recovery-3.png",
-      "from": "original/t1_cleaverecovery.png"
+      "from": "original/t2_cleaverecovery.png"
     },
     {
       "name": "rim-hit-1",

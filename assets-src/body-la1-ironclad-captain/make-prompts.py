@@ -244,6 +244,28 @@ P["t3_rallystrike"] = make(5,
     "5. He settles the shield back into guard: the shield drawn back in close in front of the chest and leading thigh, the "
     "falchion coming down beside the rear shoulder, the knees bending again.")
 
+# Round 4, the Cleave's last recovery key made right (row O3829; the lead's gp254 of Dec 13, 2026, 4:37 PM MT, (1)):
+# what take 1 lacks is its figure 4 alone. Its words asked "the blade lifted to shoulder height in the rear hand", and
+# the tool drew the falchion back behind the helm with the rear elbow high: the Heavy Cleave's own wind-up, which no
+# recovery key may move back toward (LR166; game-plan/ENEMIES-animation.md l.114). His card's R3 ("hoists falchion
+# and pulls kite shield back across chest") is kept by a blade hoisted off the ground and no higher than the hip.
+# The words changed: figure 4, and one line before the figures that keeps the blade low in all three (the words of
+# the waiting stance's take 2). Figures 2 and 3 are asked as they were.
+P["t2_cleaverecovery"] = make(4,
+    "Figures 2 to 4 are how he recovers after the cleave; he is unguarded: the shield is NOT in front of him in the first two. "
+    "The falchion stays LOW in all three: the rear hand never rises above the belt, the rear elbow never rises above the "
+    "ribs, and the blade never rises above his waist. Nothing of the falchion and nothing of the rear arm is ever seen "
+    "above or behind his shoulders or his helm.\n"
+    "2. The blade drags low: the falchion's tip trailing on the ground line in front of him, the rear arm hanging, the kite "
+    "shield swung wide open out to the side on the leading arm, his chest and flank exposed, the body bent forward.\n"
+    "3. He leans heavy over his front knee, breathing hard: the leading knee deeply bent, the torso sunk onto it, the helm "
+    "hanging, the falchion's tip still on the ground, the shield hanging low at his side with its point near the ground.\n"
+    "4. He hoists the falchion off the ground and pulls the kite shield back across his chest: standing up again, as tall "
+    "as in figure 1, the falchion lifted only as high as his hip: the rear hand beside the rear hip at the height of the "
+    "belt, the rear arm hanging with the elbow low against his side, the blade pointing forward and down toward the right "
+    "with its hooked tip a knee's height above the ground. The kite shield is drawn back in close in front of the chest. "
+    "Behind his back there is only the cloak.")
+
 os.makedirs(os.path.join(HERE, "original"), exist_ok=True)
 path = os.path.join(HERE, "original", "prompts.json")
 old = {}

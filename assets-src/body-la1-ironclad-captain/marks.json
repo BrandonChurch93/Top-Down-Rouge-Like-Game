@@ -102,20 +102,20 @@
    "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
   },
   "assets-src/body-la1-ironclad-captain/keys/cleave-recovery-3.png": {
-   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleaverecovery.png",
-   "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_cleaverecovery.png",
+   "sha256": "529f4e3ca3a1cea09838a11f8396ac78730541dd35cacf938879c11035afe0d8"
   },
   "assets-src/body-la1-ironclad-captain/edge/cleave-recovery-3.png": {
-   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleaverecovery.png",
-   "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_cleaverecovery.png",
+   "sha256": "529f4e3ca3a1cea09838a11f8396ac78730541dd35cacf938879c11035afe0d8"
   },
   "assets-src/body-la1-ironclad-captain/flash/cleave-recovery-3.png": {
-   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleaverecovery.png",
-   "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_cleaverecovery.png",
+   "sha256": "529f4e3ca3a1cea09838a11f8396ac78730541dd35cacf938879c11035afe0d8"
   },
   "assets-src/body-la1-ironclad-captain/rim/cleave-recovery-3.png": {
-   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleaverecovery.png",
-   "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_cleaverecovery.png",
+   "sha256": "529f4e3ca3a1cea09838a11f8396ac78730541dd35cacf938879c11035afe0d8"
   },
   "assets-src/body-la1-ironclad-captain/keys/cleave-strike-1.png": {
    "original": "assets-src/body-la1-ironclad-captain/original/t1_cleavestrike.png",
@@ -814,8 +814,8 @@
    "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
   },
   "assets-src/body-la1-ironclad-captain/baked/cleave-recovery-3.png": {
-   "original": "assets-src/body-la1-ironclad-captain/original/t1_cleaverecovery.png",
-   "sha256": "8aca7b762b741678b51ba2130dcbf6c788115188ad6031747053a8e9326d18bf"
+   "original": "assets-src/body-la1-ironclad-captain/original/t2_cleaverecovery.png",
+   "sha256": "529f4e3ca3a1cea09838a11f8396ac78730541dd35cacf938879c11035afe0d8"
   },
   "assets-src/body-la1-ironclad-captain/baked/hit-1.png": {
    "original": "assets-src/body-la1-ironclad-captain/original/t1_hit.png",

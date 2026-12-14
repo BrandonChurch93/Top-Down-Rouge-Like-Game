@@ -160,7 +160,7 @@
     "cleave-strike-4": [[1.017914, 0.656952]],
     "cleave-recovery-1": [[1.259759, 0.667781]],
     "cleave-recovery-2": [[1.086497, 0.660561]],
-    "cleave-recovery-3": [[1.339171, 0.613636]],
+    "cleave-recovery-3": [[1.263369, 0.523396]],
     "hit-1": [[1.245321, 0.57393]],
     "hit-2": [[1.212834, 0.736364]],
     "hit-3": [[1.169519, 0.570321]],
@@ -169,7 +169,7 @@
     "death-3": [[0.924064, 0.624465]],
     "death-4": [[0.462032, 0.826604]]
    },
-   "framesSha256": "88eae4d93d9debee2e9b682bc420531df2f8fc60f4690f54af59888955734f38"
+   "framesSha256": "1fa5439c82fbba09b73a9afcb5e70e28f6fbb1fc3a0cf830aad0d910c3153683"
   },
   "body-la1-giant-gargoyle-hound": {
    "look": "enemy_la1_giant_gargoyle_hound",
