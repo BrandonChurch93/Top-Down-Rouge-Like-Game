@@ -2176,8 +2176,8 @@ export interface BossFight {
   /**
    * The tick the field clears in the fight's warning (the lead's order of Dec 4, 2026, 1:41 AM MT, on the enemies' ask; game-plan/ENEMIES-bosses.md l.67,
    * "At 1.0 s into the warning every ordinary enemy on the screen dies at once (lead ruling LR33)", the setting-like row `boss_warning_field_clears_at_s`;
-   * ENEMIES-lords.md l.26, a lord's, "At 1.0 s into the warning, apply the shared field clearing"). Written by the boss module where the fight is made,
-   * beside `warningUntil`, and never moved after: the clearing is done on the first tick the clock stands on it or past it (the event fieldCleared says it
+   * ENEMIES-lords.md l.26, a lord's, "At 1.0 s into the warning, apply the shared field clearing"). Written where the fight is made, beside `warningUntil`, and never moved after, by a lord's frame alone (src/sim/boss/lords/frame.ts). The fight of a middle boss carries no key: its tick stands in its own bag (BossFight.own, src/sim/boss/index.ts), the tick the reader's count back lands on by the plan's same two values (read, not ridden).
+   * Read by the enemies' clearing alone (fieldClears of src/sim/enemies/index.ts), which turns a lord's warning away by `enemyId` one line before it reads the key: so no reader acts on a key that is written (row O3860; the lead's ruling of Dec 13, 2026, 10:08 PM MT: a debt named, no cure ordered). The clearing is done on the first tick the clock stands on it or past it (the event fieldCleared says it
    * was). A reader that must be ready by the clearing reads this tick and counts nothing back from `warningUntil`. Absent = not told: the reader counts
    * back as before. O158 (row O3494): a take-up from the store makes the fight anew (`Resumable.resumed` of modules.ts), and a writer that tells this tick
    * (a lord's frame) writes it again at that making, once: as saved, behind the world's tick, where the field was cleared before the save (H4: no second
