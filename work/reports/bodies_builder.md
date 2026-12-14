@@ -8,6 +8,96 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 13, 2026, 5:23 PM MT, ROW O3841 (the keeper's, mine): THE BAKED PARTS' TEST ASKS EVERY BAKED PART'S TRAIL AND PASSES OVER NO PART OF THE RECORD UNSAID
+
+BEFORE THIS ROW, owed to this file: e0f38bc406123dee90d91a4773259d05942731b6 (row O3828's fourth clause and its
+entry, below) went to agent/world-bodies-o1607 in the push of 4:41:54 to 4:41:56 PM MT (my clock), forward only
+from 8da1cda2 (MEASURED by ls-remote before and after in the script's print, the AFTER line read by me against the
+sha), behind floor reader 2's PASSED of the tip and K1's yes. The trailer check before it: 81 of 81. K1 read it
+back at origin (4:43:13 by his clock). bod283 went to the lead at 4:42 PM; his bod283a (5:05 PM): the head TAKEN,
+"a round after the tenth, (A) whole before (B)"; the owed measure takes the fuller pack too at his GO; where an
+event's bodies land against the view stays UNKNOWN and is named so in that measure; the five fenced reds wait.
+
+THE KEEPER'S TWO THINGS (4:53 PM): (1) one line owed to the lead and him, whether tougher pictures are owed or a
+fault stands (row O1426). bod284 (4:55 PM): PICTURES OWED, NO FAULT OF CODE: the catalogue names a tougher picture
+for each of ten regulars of land 1; two hold a further part and stand in the pack; seven are unpainted; the tougher
+Battering Rammer is painted (the giants painter's) and stands in no pack and no line (O3087). The lead's bod284a
+(5:00 PM), O1426: "MY WORD: PAINT THEM", each by its body's own painter, one body at a time; that work is BEGUN
+and is in no part of this head. (2) ROW O3841, this head.
+
+WHAT (commit c7c47ed51f6c3b239e54e066ebddb18ae23fac9f): tests/world/bodies/baked.test.ts alone, 60 lines in, 2 out
+(numstat), no expect out; 449 l. Found by the seat's own sweep of its test files (rule 24 (1)).
+- TOOTH 1. The clause that asks a baked part's trail stood inside `if (existsSync(marksFile))`: a baked part with
+  no marks.json passed, asked nothing (the maker lets such a part through too: assets-src/body-common/bake.py
+  l.70). NEW: the helper noTrail (l.201 to l.211), its two cases on a tree made and removed under the system's
+  temp place (l.238 to l.259), and the case of the sources: every baked part holds its trail (l.340 to l.344).
+- TOOTH 2. The pack case passed over, without a word, a part of the record the pack does not name and a part
+  whose pack size is not the record's. NEW (l.389 to l.400 and l.445 to l.447): a part the record names and the
+  pack does not hold is red; a part at another size is red unless it has its dated line of OTHER_SIZE (empty
+  today); a line for a part at the record's size, or without its date, is red.
+- TWO PICKS (pr250: each opens with the word and says how to undo it), for the seat's record: noTrail at l.203
+  (UNDO: the function, its two cases and the one case of the sources); OTHER_SIZE at l.392 (UNDO: the list, the two
+  lists the case fills and its three last lines). Read by floor reader 2 (5:07:59 PM: "The two PICK marks stand").
+- THE CROSSING, MY PICK, to the lead under pr247 (2)(b) (bod285, 5:02 PM), NOT ANSWERED when this was written: the
+  clause of tooth 1 asks a marks.json of every folder whose part.json says `baked`, the giants painter's and the
+  knight painter's among them. STATED (my own read, held by no count of a test): 18 such folders, 18 hold one.
+  The new case of the sources is green on them, so it asks nothing new of either seat today.
+
+MEASURED, ELEVEN CALLS, each one file alone, node 0 before each, the runner judging the read against a looked-for
+written before the ride (places, counts, AssertionErrors, the ride's exit); behind floor reader 2's GO and K1's yes:
+| Call | What | Read |
+|---|---|---|
+| 1 | the old text | 33 passed |
+| 2 | the new text | 36 passed |
+| 3 | control: the helper asks the part.json | 1 failed, 35 passed; red at l.257 |
+| 4 | control: a dated line of OTHER_SIZE for a part at the record's size | 1 failed, 35 passed; red at l.448 |
+| 5 | control: a line with no date | 1 failed, 35 passed; red at l.446 |
+| 6 | control: a copy of the record with one name more, that the pack does not hold | 2 failed, 34 passed; red at l.362 and l.446 |
+| 7 | control: a copy of the record with the Boar Raider at another size | 1 failed, 35 passed; red at l.447 |
+| 8 | the record's copy of call 6 under the OLD text | 1 failed, 32 passed; red at l.321 |
+| 9 | the record's copy of call 7 under the OLD text | 33 passed: the old text asked nothing of a part at another size |
+| 10b | tsc | exit 0, no lines |
+| 11 | control: the helper asks a file that stands nowhere | 3 failed, 33 passed; red at l.254, l.257 and l.343 |
+Call 11 is floor reader 2's line against (5:07:59 PM, pr271, one control a clause: no control showed l.343 red,
+the row's own clause, nor l.254); answered by the ride. After every control the test and the record came back by
+their sums. The controls of calls 6 to 9 bent COPIES of my own record assets-src/body-common/proof/baked-ledger.json
+in scratch, named to K1 before; no copy of the pack was bent.
+NOT RUN: the whole npm test, the build, every other test file.
+
+THE PUSH OF THIS HEAD: floor reader 2 CLEARED the papers (5:20:09 PM), read close 60 and PASSED the tip c7c47ed5
+(5:21:45 PM); the trailer check before the push: 82 of 82; the push once, alone, by full sha, forward only from
+e0f38bc4, 5:22:28 to 5:22:29 PM MT (my clock), the AFTER line of 5:22:29 PM read by me against the sha (MEASURED by
+ls-remote before and after in the script's print). The end line went to K1, floor reader 2 and floor reader 1, the
+full sha to the keeper, bod286 to the lead (5:22 PM). This entry is a text alone, laid after that push.
+
+(5) OF bod282a, AN ADDENDUM BY READING (4:47 PM), no ride: every body of an arrival and of an event is born off
+screen (src/sim/director/index.ts spawnPlace l.272 to l.275; the stampede l.1366 to l.1369; the ring l.1453 to
+l.1455, its reach at l.529) and comes in by its own motion; state.director.onScreen (l.1732) is written there and
+read by no cap of the director. So by reading nothing of the director bounds how many stand in view at once; only
+a ride can say. NOT READ: the enemies' motion; onScreen outside the director.
+
+FOR FLOOR READER 9, READS ALONE, nothing ridden, nothing written into a tree: the sheets of lists 74 (147 l.),
+80 (45 l.), 85 (38 l.) and 86 (33 l.), each to him and to floor reader 1, each checked by floor reader 1 at main.
+
+THE SEAT'S SWEEP OF ITS OWN TEST FILES (pr289 (4)(ii)), read whole since the last entry: baked (this row),
+battlement, boss-hit-cap, boss-hit-door, clip; crest-rides begun. Candidates kept in the seat's notes and not yet
+told as rows: clip.test.ts l.246 to l.249 (the elite's tell asked against the regular's own card, not the plan's
+least); the regular's cases there hold no key counts of move, idle, arrival, hit and death (keys.test.ts to be
+read first); l.120 types nine names.
+
+SLIPS, mine:
+28. The close of the last head: I typed "11 l" for a file of 10 lines. Found by floor reader 2.
+29. I told floor reader 9 that his lists come after the keeper's two things, and the keeper the reverse. Set right
+    at 4:56 PM: O3841 first.
+30. Sheet 74, two numbers of place: rows 178 and 184 are stubs.ts l.117, not l.118; row 269 is events.ts l.16
+    (l.351 is row 272's). Found by floor reader 1. Classes and counts stand.
+31. An unnamed `bash -n` of the runner row5.sh (it printed nothing, exit 0). Told K1 and floor reader 2.
+32. Sheet 85, two things of words: rows l.30 and l.39 say every case passes the helper, and cases 1 to 3 do,
+    case 4 calls neither; find 1's last sentence overstates (world.ts l.456 is code, and its opening turned would
+    redden l.30). Found by floor reader 1. Not yet set right on the sheet.
+33. Call 10: I typed the tsc script bare, not behind `bash`; it ended 126, "Permission denied", and did not run.
+    Told K1 first; ridden once anew on his yes as call 10b.
+
 ## Dec 13, 2026, 4:39 PM MT, ROW O3828, THE FOURTH CLAUSE (the lead's bod282a): THE PACK NO MORE THAN THE EVENT'S CAP OF ITS OWN ROW; THE GAP OF THE TWO COUNTS NAMED
 
 BEFORE THIS CLAUSE, owed to this file: 8da1cda2d7427c5aca1fd02bd9cfade592e9b6f3 (the row's three clauses and their
