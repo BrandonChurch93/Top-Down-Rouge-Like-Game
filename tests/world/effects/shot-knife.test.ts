@@ -14,7 +14,7 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { kitCardNumber, settingNumber } from '../../../src/data/index';
 import catalogue from '../../../src/data/catalogue.json';
-import { KNIFE, PAINTED, QUARREL, THROWN, shotPainter } from '../../../src/world/effects/shots';
+import { KNIFE, PAINTED, QUARREL, THORN, THROWN, shotPainter } from '../../../src/world/effects/shots';
 import { LEG_KNIFE, flickLeg } from '../../../src/world/effects/strays';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { paintNumbers } from '../../../src/world/marks/numbers';
@@ -262,5 +262,101 @@ describe('the knife as a shot in flight (game-plan/BALANCE-feel.md l.196 to l.20
     const { sink, parts, pics } = sinkOf();
     shotPainter(both)(shot({ by: FOX, size: 0 } as Partial<WorldItem>), sink);
     expect(parts.length + pics.length).toBe(0);
+  });
+});
+
+// ROW O2569 (the keeper's deal of Dec 13, 2026; seen by floor reader 7 on the boss roles' sheet, Knife Flick, level 6 of Land 1: "the knife's
+// painted point 14 px beyond its mark's end, over the ring wall"). The rules end a knife's line at the first wall and lay nothing of it beyond
+// the end (src/sim/boss/runner.ts, startFlick, toFirstWall; role.ts, boltOn: the far cap's rim is the line's end), so on its last tick the
+// disk's edge stands on the wall's face and a knife whose middle is on the disk (BALANCE-feel.md l.203) leads it over the wall by the plan's
+// own "0.14 L at most". The scene says the end since its word `lineEnd` (src/contracts/world.ts, WorldItem.lineEnd: the lead's scene250 of
+// Dec 13, 2026, 5:52 PM MT; the scene's builder's yes of 5:51 PM MT): "the farthest place of the hazard's printed line along the missile's way".
+describe('a thrown piece at the end of its line (the keeper\'s row O2569; src/contracts/world.ts, WorldItem.lineEnd)', () => {
+  const most = settingNumber('shot_body_max_len_L');
+  /** How far the knife's painted point stands before the disk's middle where nothing holds it: the farther of its figure's point and its picture's front. */
+  const LEAD = Math.max(Math.min(KNIFE_FRAME.wL, most) / 2, KNIFE_FRAME.wL * (1 - KNIFE_FRAME.ax));
+  const WAYS = [0, WAY, Math.PI];
+  /** The test's own: ends of the line before the knife's ground point along its way, each short of the unheld point: the disk's edge on the end (the row's still: the last tick), and halfway from there to the point. */
+  const SHORT = [R, (R + LEAD) / 2];
+  const own = (parts: Part[]): Part[] => parts.filter((p) => p.colour === KNIFE.steel);
+
+  /** The Runner's knife laid with the line's end `end` L before its ground point along its way; `null`: the item says no end. */
+  function held(end: number | null, way: number, over: Partial<WorldItem> = {}): ReturnType<typeof sinkOf> {
+    const s = sinkOf();
+    const lineEnd = end === null ? undefined : { x: AT.x + Math.cos(way) * end, y: AT.y + Math.sin(way) * end };
+    shotPainter(both)(shot({ by: FOX, lineEnd, ...over } as Partial<WorldItem>, way), s.sink);
+    return s;
+  }
+  /** The foremost painted place of the knife along its way, from the lifted disk's middle: its figure's point or its picture's front. */
+  function front(s: ReturnType<typeof sinkOf>, way: number): number {
+    const f = frame(way), pic = s.pics[0]!;
+    return Math.max(...own(s.parts).map((p) => f.along(p.x, p.y) + p.sx / 2), f.along(pic.x, pic.y) + pic.sx * (1 - KNIFE_FRAME.ax));
+  }
+
+  it('THE POINT STANDS ON THE END OF ITS LINE AND NO FARTHER, and no farther back than that (RED before the cure: the point leads the disk\'s middle by half the knife, over the wall)', () => {
+    for (const way of WAYS) {
+      expect(front(held(null, way), way)).toBeCloseTo(LEAD, 9);
+      for (const end of SHORT) expect(front(held(end, way), way), `way ${way}, the end ${end} L before the ground point`).toBeCloseTo(end, 9);
+    }
+  });
+
+  it('it is drawn straight back along its way, whole: the picture, the knife\'s own paint, the two lines and the tail by the same length, each part as it was; the shadow stays on the ground point (BALANCE-feel.md l.198, "The shadow marks the ground point"; l.200, "the shadow is what can hit") (RED before the cure: nothing is drawn back)', () => {
+    for (const way of WAYS) for (const end of SHORT) {
+      const free = held(null, way), now = held(end, way);
+      const back = LEAD - end, bx = Math.cos(way) * back, by = Math.sin(way) * back;
+      expect(now.order).toEqual(free.order);
+      expect(now.parts.length).toBe(free.parts.length);
+      now.parts.forEach((p, i) => {
+        const q = free.parts[i]!;
+        expect([p.shape, p.colour, p.alpha]).toEqual([q.shape, q.colour, q.alpha]);
+        expect(p.sx).toBeCloseTo(q.sx, 9);
+        expect(p.sy).toBeCloseTo(q.sy, 9);
+        expect(p.rot).toBeCloseTo(q.rot, 12);
+        const shadow = q.shape === 'disc';
+        expect(p.x, `part ${i}, ${q.shape}`).toBeCloseTo(shadow ? q.x : q.x - bx, 9);
+        expect(p.y, `part ${i}, ${q.shape}`).toBeCloseTo(shadow ? q.y : q.y - by, 9);
+      });
+      const a = now.pics[0]!, b = free.pics[0]!;
+      expect([a.frame, a.sx, a.sy, a.tint, a.alpha]).toEqual([b.frame, b.sx, b.sy, b.tint, b.alpha]);
+      expect(a.rot).toBeCloseTo(b.rot, 12);
+      expect(a.x).toBeCloseTo(b.x - bx, 9);
+      expect(a.y).toBeCloseTo(b.y - by, 9);
+    }
+  });
+
+  it('THE TAIL IS NEVER LAID BEHIND THE PLACE THE KNIFE LEFT (the painter\'s own law, src/world/effects/shots.ts, layTail: "never behind the place it left"; l.202 of the plan gives the length of the tail and is silent on it): on a flight shorter than the tail, a held knife\'s tail is shorter by what the knife is drawn back (RED before the cure)', () => {
+    const tailLen = settingNumber('shot_tail_len_L');
+    // the test's own: a way flown under the tail's whole length and over what the knife is drawn back
+    const flown = Math.min(tailLen, LEAD) * 0.9;
+    for (const way of WAYS) for (const end of SHORT) {
+      const from = { x: AT.x - Math.cos(way) * flown, y: AT.y - Math.sin(way) * flown };
+      const s = held(end, way, { from, flown } as Partial<WorldItem>);
+      const tail = s.parts.filter((p) => p.colour === palette.core);
+      expect(tail.reduce((sum, p) => sum + p.sx, 0), `way ${way}, the end ${end}`).toBeCloseTo(Math.max(0, flown - (LEAD - end)), 9);
+    }
+  });
+
+  it('AS BEFORE THE WORD, part for part: where the item says no end, where the end lies at the point or before it, and where it lies behind the knife\'s middle (a state the rules do not lay)', () => {
+    for (const way of WAYS) {
+      const free = held(null, way);
+      for (const end of [LEAD, LEAD + R, FLOWN, -R]) {
+        const s = held(end, way);
+        expect(s.parts, `way ${way}, the end ${end}`).toEqual(free.parts);
+        expect(s.pics, `way ${way}, the end ${end}`).toEqual(free.pics);
+      }
+    }
+  });
+
+  it('EVERY THROWN PIECE IS HELD BY THE SAME LAW: the Thorn Archer\'s thorn, its picture\'s front on the end of its line (RED before the cure)', () => {
+    // the test's own frame of a thorn, as long as the plan's most and anchored on its middle; the painter reads the book, never this
+    const THORN_FRAME = { wL: most, hL: 0.1, ax: 0.5, ay: 0.5 };
+    const book: FrameBook = (name) => (name === THORN ? THORN_FRAME : null) as ReturnType<FrameBook>;
+    for (const way of WAYS) for (const end of [R, most / 4]) {
+      const s = sinkOf();
+      shotPainter(book)(shot({ by: 'enemy_la2_thorn_archer', lineEnd: { x: AT.x + Math.cos(way) * end, y: AT.y + Math.sin(way) * end } } as Partial<WorldItem>, way), s.sink);
+      expect(s.pics.map((p) => p.frame)).toEqual([THORN]);
+      const pic = s.pics[0]!;
+      expect(frame(way).along(pic.x, pic.y) + pic.sx * (1 - THORN_FRAME.ax), `way ${way}, the end ${end}`).toBeCloseTo(end, 9);
+    }
   });
 });
