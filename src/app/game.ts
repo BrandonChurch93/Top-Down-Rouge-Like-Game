@@ -115,6 +115,7 @@ import { MARKED, PRESSED, pressTaken, takenView } from '../ui/press-taken';
 import type { PressTaken, Tally } from '../ui/press-taken';
 import { barsSeen, cuedOf, failedPacks, tellCovered, tellFieldHalted, tellSinceEnd, timeOf, WorldBoot } from './world';
 import { screenStandIns } from './screen-stand-ins';
+import { laidRows } from './layout-stand-ins';
 import type { ListsBars, NamesCued, TakesFieldHalted, TakesFlashing, TakesGuideArrows, TakesQuality, TakesSinceEnd, WorldReport } from './world';
 
 /** What the app adds to the contract's Game for its own page and its own checks. */
@@ -690,6 +691,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * ride's own pictures asked beside the land, and the share its bar shows. Null where no marked press waits.
    */
   let laidNow: { laid: LayoutFile; family: Family } | null = null;
+  /** The file the page drew last and what it was composed by, for the list of the stand-ins (row O3873; src/app/layout-stand-ins.ts): told wherever `composed` is set. */
+  const drawnLast = laidRows();
   /** What `edgeCues` answers: made anew at each laying, empty where the screen laid is no live one. */
   let edgeCuesNow: { cued: number[]; markers: string[] } = { cued: [], markers: [] };
   let taken: { mark: PressTaken; on: LayoutFile; family: Family; level: string; list: readonly string[]; /** The kit's pictures that had come at the press: what came since is the bar's (`takenParts`). */ kit: number } | null = null;
@@ -978,14 +981,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const pct = textPct();
     const file = plateForm();
     // The form has not come (it is asked for where a ride begins, below): the stilled field stands alone, and nothing can be pressed.
-    if (file === null) { stale = true; composed = null; return; }
+    if (file === null) { stale = true; composed = null; drawnLast.none(); return; }
     stale = false;
     // With no ride on hand when the page threw (row O1379) the plate is the one of src/app/fault-no-ride.ts, over the form's own floor.
     const noRide = core.screen().moment === NO_RIDE_MOMENT;
     const key = JSON.stringify([RIDE_STOPPED_KEY, noRide, lay, pct]);
     if (key === composedKey) return;
     composedKey = key;
-    composed = compose(noRide ? noRideView(file) : faultView(file), lay, { overScene: !noRide || core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
+    const plate = noRide ? noRideView(file) : faultView(file);
+    const by = { overScene: !noRide || core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut };
+    composed = compose(plate, lay, by);
+    drawnLast.drew(plate, lay, by);
     // The head's width was asked of the widths' table before it had come: the plate is laid again when it has.
     const late = widthsOwed();
     if (late !== null && !pending.has(late)) { pending.add(late); void late.finally(() => { pending.delete(late); composedKey = ''; }); }
@@ -1030,13 +1036,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // state, the bar); until then the screen pressed stays as it stood. Asked once a shape of the mark.
     const shape = JSON.stringify([TAKEN_KEY, taken.mark.control, lay]);
     if (early() && markOwed === shape) return;
-    const next = compose(view, lay, { overScene: false, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    const by = { overScene: false, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut };
+    const next = compose(view, lay, by);
     if (early() && !markStands.has(shape)) {
       if (!takes(next, () => { markOwed = shape; }, () => { if (markOwed === shape) markOwed = null; })) return;
       markStands.add(shape);
     }
     composedKey = key;
     composed = next;
+    drawnLast.drew(view, lay, by);
   }
 
   /** The screen that stands is laid (`layScreen`); where the page waits under a results screen that was rising, that screen is laid at rest, once (`risen`). */
@@ -1323,7 +1331,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (key === composedKey) return;
     // THE KIT IN TWO PARTS (`kitHolds`): the pictures this composing lacks are on their way; the picture before stays.
     if (lackingKey === key) { stale = true; return; }
-    const next = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    const by = { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut };
+    const next = compose(laid, lay, by);
     if (!kitHolds(next, key)) { stale = true; return; }
     composedKey = key;
     composed = next;
@@ -1331,6 +1340,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (framed && !fades) calmFrame = { key: calmKey, composed: next };
     laidAs = scrollOf;
     laidNow = { laid, family: lay.family };
+    drawnLast.drew(laid, lay, by);
     // A results screen composed with its rise not whole: how it is laid at rest if the page comes to wait under it (`risen`).
     risen = null;
     if (!plated && !core.fixed() && state !== null && ((facts as RunUiFacts).resultsRise ?? null) !== null) {
@@ -1340,7 +1350,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         if (review !== null) rest = review.lay(rest, screen, sibling);
         // The save's banner stands on the results at rest as on their rise (above).
         rest = underSaveBanner(rest, troubled, bannerForm, changedState) ?? rest;
-        composed = compose(rest, lay, { overScene: over, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+        const atRestBy = { overScene: over, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut };
+        composed = compose(rest, lay, atRestBy);
+        drawnLast.drew(rest, lay, atRestBy);
         // The key of no screen: the screen that comes is composed as any other.
         composedKey = `${key}${AT_REST}`;
         laidNow = { laid: rest, family: lay.family };
@@ -2456,6 +2468,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!core.halted()) return;
     letGo();
     composed = null;
+    drawnLast.none();
     composedKey = '';
     plateFor = '';
     plateWatch();
@@ -2632,6 +2645,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         kitFaults: kit.faults(),
         face: STAND_IN_FACE,
         marks: [CODE_MARKS.cross, CODE_MARKS.ring],
+        laid: drawnLast.rows(),
       }),
     }),
     seedNextRun(seed) { core.seedNextRun(seed); },

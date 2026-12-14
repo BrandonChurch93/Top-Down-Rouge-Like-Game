@@ -265,3 +265,45 @@ describe('O3873: the list of the screens holds the rows of the file the page com
     expect(screenStandIns({ ...BUILD, laid: [] })).toEqual(before);
   });
 });
+
+describe('O3873: the page\'s keeper of the file it drew last makes the rows when they are asked for, once a file', () => {
+  /** The keeper asked for (src/app/layout-stand-ins.ts `laidRows`; src/app/game.ts tells it wherever it sets what it draws). */
+  interface Keeper { drew(file: LayoutFile, lay: WindowLayout, options: ComposeOptions): void; none(): void; rows(): readonly SceneStandIn[] }
+  async function keeper(): Promise<Keeper> {
+    const mod = (await import(/* @vite-ignore */ PLACE).catch(() => ({}))) as { laidRows?: () => Keeper };
+    expect(typeof mod.laidRows, 'src/app/layout-stand-ins.ts exports laidRows').toBe('function');
+    return mod.laidRows!();
+  }
+  /** The carried files of the World Map, each with what it is composed by and the rows the maker gives for it. */
+  async function told(): Promise<{ file: LayoutFile; lay: WindowLayout; options: ComposeOptions; rows: readonly SceneStandIn[] }[]> {
+    const make = await maker();
+    expect(make, SAYS).not.toBeNull();
+    return layoutsOf(MAP_SCREENS[0]).map((one) => { const { lay, deviceScale } = windowFor(one.file); const options = optionsOf(HELD, false, deviceScale); return { file: one.file, lay, options, rows: make!(one.file, lay, options) }; });
+  }
+
+  it('with no file told, and after the page says it draws none, there is no row', async () => {
+    const kept = await keeper();
+    expect(kept.rows()).toEqual([]);
+    const one = (await told()).find((file) => file.rows.length > NONE)!;
+    kept.drew(one.file, one.lay, one.options);
+    expect(kept.rows().length).toBeGreaterThan(NONE);
+    kept.none();
+    expect(kept.rows()).toEqual([]);
+  });
+
+  it('the rows are the maker\'s for the file told last, and a second ask gives the rows made at the first', async () => {
+    const kept = await keeper();
+    const files = await told();
+    const first = files.find((file) => file.rows.length > NONE)!;
+    // A file whose rows are others: found by being there, not by a name.
+    const other = files.find((file) => JSON.stringify(file.rows) !== JSON.stringify(first.rows))!;
+    expect(other).toBeDefined();
+    kept.drew(first.file, first.lay, first.options);
+    const rows = kept.rows();
+    expect(rows).toEqual(first.rows);
+    expect(kept.rows()).toBe(rows);
+    kept.drew(other.file, other.lay, other.options);
+    expect(kept.rows()).toEqual(other.rows);
+    expect(kept.rows()).not.toEqual(first.rows);
+  });
+});

@@ -12,7 +12,10 @@
 //   app.land-parts  while the door of the lands names no count (`WorldDoor.coming` absent);
 //   ui.kit.file     a file of the kit that did not load (as before);
 //   ui.marks        the two marks drawn by code in their caps (as before, src/ui/compose.ts CODE_MARKS);
-//   ui.kit          while the register holds no part: every part is then a face by code.
+//   ui.kit          while the register holds no part: every part is then a face by code;
+//   ui.layout       a stand-in the page draws from a carried layout and has no painting for (row O3873; the
+//                   rows are made by src/app/layout-stand-ins.ts from the file the page drew last), after all
+//                   the rows above, one a name of the file.
 //
 // GONE: ui.chest-lines (a chest's row brings the lines of its rank, src/ui/binders/chest.ts `bodyLines` of
 // src/ui/card-lines.ts; tests/ui/binders/chest-lines.test.ts). NOT A ROW: the parts the register draws by code
@@ -39,6 +42,8 @@ export interface ScreenFacts {
   face: string;
   /** The marks drawn by code in their caps (src/ui/compose.ts CODE_MARKS). */
   marks: readonly string[];
+  /** The stand-ins of the file the page drew last, each a row already (src/app/layout-stand-ins.ts); none where the page tells none. */
+  laid?: readonly SceneStandIn[];
 }
 
 /** The stand-ins of the screens as they are drawn now, in the order the list always had. */
@@ -51,5 +56,6 @@ export function screenStandIns(facts: ScreenFacts): SceneStandIn[] {
   rows.push(...facts.kitFaults.map((address) => ({ id: 'ui.kit.file', what: `A file of the kit did not load, and what it paints is drawn as its stand-in: ${address}`, endsWhen: 'The file loads from the built site.' })));
   rows.push({ id: 'ui.marks', what: `The two marks of a PlayStation controller's caps (${facts.marks.join(' and ')}) are in no face of the plan: each is drawn by code in its cap, a ring and a cross of squares (src/ui/compose.ts, CODE_MARKS).`, endsWhen: 'The kit\'s cut caps bear the marks.' });
   if (facts.parts === 0) rows.push({ id: 'ui.kit', what: 'Every part of the kit is a face drawn by code in a colour of the data; every picture is a plain plate; every icon but Pause is a ring.', endsWhen: 'The kit\'s cut pieces and the pictures are in the build.' });
+  rows.push(...(facts.laid ?? []));
   return rows;
 }
