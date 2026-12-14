@@ -24,7 +24,7 @@ const LIMIT_MS = 120_000;
 vi.setConfig({ testTimeout: LIMIT_MS });
 
 const ROOT = join(__dirname, '..', '..', '..');
-const REGULARS = ['body-la1-boar-raider'] as const;
+const REGULARS = ['body-la1-boar-raider', 'body-la1-ogre-knight'] as const;
 /** The picture tool's models a take may name (the lead's word: every take names its model, never the default choice). */
 const MODELS = ['gpt_image_2_6_flare', 'gpt_image_2_6_sunburst', 'nano_banana_2_1', 'nano_banana_pro'];
 /** A pixel counts as paint above this alpha: make.py's own line (`paint`), a unit of the picture, not of the game. */
