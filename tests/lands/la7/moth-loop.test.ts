@@ -37,6 +37,24 @@
 //     every other one is held to the tick, and a tell and a dive always.
 //     PICK (LEAD-RULINGS.md l.93 names the hold, not how a test knows one): the cause of a held tick is
 //     read from the freezes the ride laid (statusLaid), not guessed from a late clock.
+//     ROW O3892 (Dec 14, 2026), four words of this test's own, no fault of the code in any:
+//     (a) l.427, "it lands in the middle of the ring": that the opening begins after the last perch's end
+//     is true of any ride as the test reads one (two stretches said open never touch), so that line could
+//     not fall. What the plan says of the way between them is held beside it: on the opening's first tick
+//     the Moth stands in the middle of the fight's ring.
+//     (b) The two bounds above alone let a hold that stood no clock at all go by (a late clock was asked to
+//     be no sooner than its time, and it was not). So such a stretch is held to be longer by no less than
+//     the ticks the Moth stood under a freeze LAID in it, after the tick it was laid on (sureOf), as
+//     ./boss-loop.test.ts has it since ROW O3883.
+//     (c) And they let a clock that stood a tick too long go by: the tick a freeze is laid on was counted
+//     as a tick stood. PICK (LEAD-RULINGS.md l.93 says the freeze holds, not whether the tick it is laid
+//     on is a tick held): it is none; the weapons lay the freeze when the body has moved on that tick, and
+//     the hold begins with the next. So such a stretch is longer by no more than its ticks that BEGAN
+//     under a freeze (mostOf). Where every freeze of a stretch was laid in it, the two bounds are one
+//     figure.
+//     (d) PICK, as src/sim/boss/index.ts (`frozen`) has it (LR67 names "walks, rests or recovers"; LR108
+//     gives the entry's keys their time): no freeze holds the entry. The first tell of the fight is held
+//     to the tick always, a freeze in the entry or none.
 //
 // THE HAND OF THE MEASURE is ./elite-ride.ts's: the bed's rider steers the knight till the fight's ring is
 // locked; from then, on every tick, he rides to KEEP_L of the Moth on his own side of it. His health and the
@@ -134,6 +152,10 @@ interface Ride {
   open: Stretch[];
   /** Each stretch the signature said the Moth lost (dustOwn(fight).lost): the same way. */
   lost: Stretch[];
+  /** ROW O3892 (a): the middle of the fight's ring, in L; null: the fight had none when the ring was locked. */
+  ring: { x: number; y: number } | null;
+  /** ROW O3892 (a): where the Moth stood on the first tick of each stretch said open: the tick and its place, in L. */
+  landed: { tick: number; x: number; y: number }[];
   /** The ticks at whose end the Moth stood under a freeze or a stun of the weapons' (Enemy.stunUntil). */
   held: number[];
   /** The freezes laid on the Moth (the event statusLaid): the tick and the weapon that laid it. */
@@ -144,7 +166,7 @@ interface Ride {
 function ride(f: Form, where: Where, seed: number): Ride {
   const { sim, bed, cap } = begin({ level: where.level, atS: where.atS }, seed);
   const state: State = sim.state;
-  const out: Ride = { strong: f.strong, seed, level: where.level, steps: 0, fought: -1, attacks: [], open: [], lost: [], held: [], froze: [], ended: 'the level\'s cap' };
+  const out: Ride = { strong: f.strong, seed, level: where.level, steps: 0, fought: -1, attacks: [], open: [], lost: [], ring: null, landed: [], held: [], froze: [], ended: 'the level\'s cap' };
   let id = -1;
   const mark = (list: Stretch[], on: boolean, tick: number): void => {
     const last = list[list.length - 1];
@@ -169,6 +191,7 @@ function ride(f: Form, where: Where, seed: number): Ride {
     if (id < 0 && fight !== null && fight.fight === where.fight && fight.stage === 'fight') {
       id = fight.enemyId;
       out.fought = tick;
+      out.ring = fight.ring === null ? null : { x: fight.ring.x, y: fight.ring.y };
     }
     let over = false;
     for (const e of events) {
@@ -192,6 +215,7 @@ function ride(f: Form, where: Where, seed: number): Ride {
     if (boss !== undefined && boss.stunUntil > tick) out.held.push(tick);
     const live = id >= 0 && fight !== null;
     mark(out.open, live && fight.open === true, tick);
+    if (boss !== undefined && out.open[out.open.length - 1]?.from === tick) out.landed.push({ tick, x: boss.pos.x, y: boss.pos.y });
     mark(out.lost, live && dustOwn(fight).lost !== null, tick);
     if (out.attacks.length > LOOPS * f.loop.length) {
       out.ended = 'loops';
@@ -211,6 +235,27 @@ const RIDES = new Map<string, Ride>();
 
 /** The first tick of each stretch the Moth stood held. */
 const heldFrom = (r: Ride): number[] => r.held.filter((t, i) => i === 0 || r.held[i - 1] !== t - 1);
+
+/**
+ * LR67, ROW O3892 (b): the ticks the Moth stood held FOR SURE in a stretch that runs from `from` and is over at
+ * `till`: of each run of ticks it stood under a freeze laid in that stretch (the run's first tick is no sooner
+ * than `from` and sooner than `till`), the ticks after its first that are sooner than `till`.
+ */
+const sureOf = (r: Ride, from: number, till: number): number => {
+  let first = -1;
+  let sure = 0;
+  for (const [i, t] of r.held.entries()) {
+    if (i === 0 || r.held[i - 1] !== t - 1) first = t;
+    else if (first >= from && first < till && t < till) sure += 1;
+  }
+  return sure;
+};
+
+/**
+ * LR67, ROW O3892 (c): the ticks of a stretch that runs from `from` and is over at `till` that BEGAN under a
+ * freeze, at the most: its ticks at whose end the Moth stood held, and at the end of the tick before as well.
+ */
+const mostOf = (r: Ride, from: number, till: number): number => r.held.filter((t, i) => t >= from && t <= till && i > 0 && r.held[i - 1] === t - 1).length;
 
 describe('the land\'s Skylord by the data', () => {
   it('the land holds it in its plain and in its stronger form; its rest is the land\'s (l.136 to l.141), its opening `boss_opening_s` (l.142), its perch shorter than its opening (l.427)', () => {
@@ -244,13 +289,13 @@ describe.each(FORMS.flatMap((f) => {
   const openIn = (r: Ride, from: number, before: number): Stretch[] => r.open.filter((o) => o.from >= from && o.from < before);
   /** The first tell of the loop after loop i. */
   const nextTold = (r: Ride, i: number): number => r.attacks[(i + 1) * N]!.tells[0]!;
-  /** LR67: a clock due at a tick came on it, or, where the Moth stood under a freeze in its span, no sooner and later by no more than the ticks so stood. */
+  /** LR67: a clock due at a tick came on it, or, where the Moth stood under a freeze in its span, later by no less than the ticks it stood held for sure (ROW O3892 (b)) and by no more than the ticks that began under a freeze (ROW O3892 (c)). */
   const due = (r: Ride, got: number, from: number, at: number, what: string): void => {
     const stood = r.held.filter((t) => t >= from - 1 && t <= got).length;
     if (stood === 0) expect(got, what).toBe(at);
     else {
-      expect(got, `${what} (under a freeze for ${stood} ticks)`).toBeGreaterThanOrEqual(at);
-      expect(got, `${what} (under a freeze for ${stood} ticks)`).toBeLessThanOrEqual(at + stood);
+      expect(got, `${what} (under a freeze for ${stood} ticks, held for sure for ${sureOf(r, from, got)} of them)`).toBeGreaterThanOrEqual(at + sureOf(r, from, got));
+      expect(got, `${what} (under a freeze for ${stood} ticks, ${mostOf(r, from, got)} of them begun under it)`).toBeLessThanOrEqual(at + mostOf(r, from, got));
     }
   };
   /** The perch after a dive struck at a tick: the first stretch said open from that tick on. It begins when the dive ends, no later than the longest dive (l.434), lasts the perch (l.427) and returns its end. */
@@ -298,7 +343,8 @@ describe.each(FORMS.flatMap((f) => {
   it.each(SEEDS)('$name, LR108, l.425 and l.445: the first loop begins when the entry ends; after a Block Drop the flight in the rest\'s place, then the Swoop is told; or, the Moth lost (LA7 l.138), it searches, open, and the Swoop is told as the search ends', ({ seed }) => {
     const r = of(seed);
     const loops = loopsOf(r);
-    due(r, loops[0]![0]!.tells[0]!, r.fought, r.fought + ticksOf(SK.entryS), 'the first tell of the fight, from the tick the ring was locked');
+    // ROW O3892 (d): no freeze holds the entry (the head of the file): to the tick, a freeze in it or none.
+    expect(loops[0]![0]!.tells[0]!, 'the first tell of the fight, from the tick the ring was locked').toBe(r.fought + ticksOf(SK.entryS));
     let searches = 0;
     for (const [i, loop] of loops.entries()) {
       const drop = loop[0]!;
@@ -371,6 +417,9 @@ describe.each(FORMS.flatMap((f) => {
       const perched = open[open.length - 2]!;
       // PICK (l.427 gives the flight to the middle of the ring no time): the opening begins after the last perch's end, how long after is not held.
       expect(o.from, `loop ${i + 1}: the first tick of the opening, after the last perch's end`).toBeGreaterThan(perched.to);
+      // ROW O3892 (a), l.427: it has landed in the middle of the ring (SLACK_L: how near is near enough, the test's own).
+      const stood = r.landed.find((l) => l.tick === o.from)!;
+      expect(Math.hypot(stood.x - r.ring!.x, stood.y - r.ring!.y), `loop ${i + 1}: the Moth on the first tick of the opening, from the middle of the ring, in L`).toBeLessThanOrEqual(SLACK_L);
       due(r, o.to, o.from, o.from + OPENING, `loop ${i + 1}: the end of the opening begun at tick ${o.from}`);
       expect(next, `loop ${i + 2}: its first tell, from the opening's end`).toBe(o.to);
     }
