@@ -8,6 +8,111 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 14, 2026, 2:07 AM MT, ROW O1426: THE TOUGHER OGRE-KNIGHT (EN7-3): EIGHT WORKING SHEETS, BAKED; ITS HEAD AT ORIGIN, RED BY THE BOAR RAIDER'S ROWS ALONE
+
+STATE: origin `agent/world-bodies-o1607` = 8967316024307220c71925a4e40681646b42beb9 (pushed 2:06:37 to 2:06:44 AM MT,
+forward, no force; floor reader 2's PASSED of each sha by its full name, 2:04:27 and 2:05:27 AM; K1's push line of
+2:06:29 AM, his line to the lead first). Three commits beyond acbb5477:
+- f67dbec0 (commit 64, pushed 9:29 PM Dec 13): the Ogre-Knight's name in the list of `tests/world/bodies/tougher-painted.test.ts`,
+  RED BY INTENT, laid before its first take.
+- 45168375 (commit 65): three asks of that test (T1 a clause TURNED, T2 and T3 new), RED BY INTENT, one path, 30 lines
+  in and 2 out. NOT MEASURED: that head's own tree; the red rides ran with the takes laid untracked.
+- 89673160 (commit 66): `assets-src/body-la1-ogre-knight-tougher/` (139 files, 47,065,328 B, the largest 1,677,777 B)
+  and `tests/world/bodies/baked.test.ts` (7 lines in, 0 out: the two names of pr325).
+THE HEAD ENDS RED on four rows, all of the tougher Boar Raider: three of tougher-painted.test.ts (its two of the bake
+and its first gate) and its own case of baked.test.ts. By the lead's bod297a (1) and pr325 (2) they stay red until its
+look sample. It was pushed and NOT mailed to the lead as a finished rev (a working pick; floor reader 2 names it).
+
+THE LEAD'S WORDS: bod297a (4) to (7) (the Ogre-Knight next; working pictures; three takes a clip, sixteen a body; the
+model the body's RECIPE.md names in every call); pr325 (both tougher forms ruled baked on the ground of gp195; the
+bodies builder the one writer of the list; the red shown once, then the names; which head the names stand over).
+
+MEASURED (each print read by floor reader 2 by his own sum):
+- 11 takes made of 16, each by ONE call that names `gpt_image_2_6_flare`; 8 KEPT AS WORKING PICTURES, one a sheet
+  of own.json; takes 1, 3 and 4 lie in original/ NOT KEPT; all eight clips CLOSED; 0 approved; no key called passed.
+- tougher-painted.test.ts, that one file, one ride each: T1 and T2 laid `Tests 16 failed | 12 passed (28)` (1:06 AM);
+  T3 beside them `Tests 17 failed | 13 passed (30)` (1:26 AM); after make.py's run `Tests 5 failed | 25 passed (30)`
+  (1:35 AM); after the bake `Tests 3 failed | 27 passed (30)` (1:46 AM): this body's fifteen green.
+- baked.test.ts, that one file: as it lay `Tests 2 failed | 36 passed (38)` (1:50 AM); with the two names
+  `Tests 1 failed | 37 passed (38)` (1:51 AM).
+- tsc: `tsc exit 0`, no line (1:52:53 to 1:53:06 AM), after both test texts lay.
+- the bake, once, exit 0 (1:44 AM): baked/ 27 pictures; part.json's content equal to make.py's by `jq -S`.
+- the trailer check over 0c73d9b7..HEAD: 88 commits, 88 with the one trailer once.
+A green mark is the test's measure on working pictures. It calls no key passed and no picture finished.
+
+STATED: make.py's one run, exit 0; the plan's tool's last line `27 keys, 0 fail`, the tool's word on working
+pictures, held as no pass of the look.
+
+A FIND (RECIPE.md, `A find`): the test's T2 holds the BOX of keys/index.json, not the paint over the alpha line. The
+idle's first key has one faint row at its head and one at its foot; the same faint edge rows lie on six keys of this
+form and on five of the regular's own. No painted pixel lies outside a box. No mend, T2 not turned: a working pick
+with floor reader 2's read (1:39:05 AM). UNKNOWN: why the edge rows are faint.
+
+THE LIST (pr325 (5)): on this head `RULED` holds EIGHTEEN names before mine (main's sixteen and the giants painter's
+two, the tougher Battering Rammer and the Ironclad Captain); my two stand in one line behind them; none is turned;
+each has its line in `RECORD_OWED`.
+
+NOT RUN on this head: the whole npm test, the build. No eye has judged the 27 keys at the size of the game.
+UNKNOWN: whether the danger test of this form's pictures is held anywhere (part.json carries the regular's word).
+
+SLIPS of this stretch (mine): 50 a line count of a runner typed unread; 51 a count of differing lines typed one
+short; 52 a looked-for's line count typed unread; 53 a look that named the regular's sheet in the wrong folder and
+ended 1; 54 a looked-for `no pyc` named without its scope; 55 two figures written from memory before a send; 56 a
+sheet's room compared without a read; 57 `tallest of any look` typed from notes, held only among kept sheets; 58 the
+strike's first words would have stopped the maker (found by floor reader 2 on paper); 59 figures by hand in a
+looked-for; 60 a compare typed with wrong line numbers; 61 not found by its number in my notes: UNKNOWN which it
+was; 62 the bake's argument worded with `assets-src/` in front (caught on paper). Each was told when found; none
+went into a record as a measure.
+
+NEXT, in the order I hold: the Siege Sapper, by the same bounds; then Camp Looter, Rookery Gargoyle, Crow Swarm; the
+Gargoyle Hound last. The Boar Raider waits as it lies for its look sample.
+
+## Dec 13, 2026, 9:07 PM MT, ROW O1426: THE TOUGHER BOAR RAIDER STOPS AT 16 TAKES WITH 4 KEYS RED; ITS SOURCES AT ORIGIN
+
+STATE: origin `agent/world-bodies-o1607` = acbb5477a0b2e78af5ebd519625deb30fb3c894d (pushed 9:07:14 PM MT, forward,
+no force; floor reader 2's PASSED of 9:04:16 PM, K1's yes of 9:06:56 PM). It carries two commits beyond e84494da:
+45fb2f46 (the failing test, `tests/world/bodies/tougher-painted.test.ts`, RED BY INTENT) and acbb5477 (the 98 files
+of `assets-src/body-la1-boar-raider-tougher/`, 32,901,833 B, WORKING FILES that enter no round and no pack). The
+head stands over the red test. No key is called passed. The part is registered nowhere and nothing of it is baked.
+
+THE LEAD'S WORDS: bod284a (PAINT THEM); bod289a (16 takes in all, three a clip); bod291a; bod294a (the ONE change
+is THE DARK, a working look in four bounds, a debt for the look sample); bod295a (take 14 lies in the map NOT KEPT;
+at 16 the body stops); bod296a (the eighth and ninth runs, no tenth, no seventeenth take); bod297a (the Boar waits
+as it lies for the look sample of Phase 3; no key is touched; the line 34.6 is not moved; the test stays red; the
+sources to origin are K1's to say; the Ogre-Knight is next, the cause first).
+
+MEASURED (the plan's tool through make.py, nine runs; the line of the first gate 34.6; each print read by floor
+reader 2 by his own sum):
+- 16 takes made of 16, each by ONE call that names `gpt_image_2_6_flare`; 5 KEPT AS WORKING PICTURES (t1_move,
+  t1_idlehit, t1_arrival, t1_windup, t3_strikeend); 0 approved.
+- after the ninth run: 23 keys, 19 PASS, 4 RED: strike-2 34.2 (take 14), death-1 34.4 (take 15), recovery-1 31.2
+  and recovery-2 32.8 (take 16). The second gate and the height hold on all 23.
+- three clips closed at three takes with no kept sheet: the strike, the death, the recovery. Takes 14, 15 and 16
+  lie in the map NOT KEPT. Take 16's paint also lies on the sheet's right edge (floor reader 2's measure).
+- the sixteen takes' sums (sha256) and the map's lie in the part's RECIPE.md, with every take's words.
+
+STATED (my own probe `cause.py`, one ride, exit 0; its pair equals gates.json's on 23 of 23 keys; no test holds
+its figures): a pixel counts only when its lightness moves by more than the tool's step, darker or lighter. The
+regular Boar's own dark paint is 39 to 53 in the hundred of an overlap and little of it counts (10 to 29 in the
+hundred); the lighter paint carries the measure. The red keys count less in every class of lightness and lose most
+at the feet and, on three of the four, at the top fifth. Short of the line: death-1 by 3 px, strike-2 by 5,
+recovery-2 by 25, recovery-1 by 50. Went to the lead as bod300 (8:52:56 PM MT).
+UNKNOWN: that the low top fifth is the regular's pale head kept by the maker's l.47; it is my reading.
+
+NOT RUN on this head: npm test, tsc, build, the bake (baked/ is empty while the maker ends 1 on a red key).
+READ, not run: the test's l.139-142 fail with any key under the line; its l.99-109 ask the baked pictures.
+
+DEBTS FOR THE LOOK SAMPLE (in RECIPE.md): the 4 red keys; the head (the regular's pale head on all 16 takes); the
+gear one step darker than the approved crop by intent (bod294a); the recovery's edge.
+
+SLIPS of this stretch (mine): 42 two `python3 -B -c` looks; 43 an empty python typed; 44 a sheet's size typed
+unread in a paper; 45 a cp of two texts not needed; 46 a `py_compile` named to nobody; 47 a 94 B diff written into
+scratch unnamed; 48 a time typed unread in a paper (mended before its sum); 49 a second unnamed `py_compile`
+(9:03:51 PM; its compiled file out on K1's word); two copies of the commit's papers laid in scratch unnamed.
+
+NEXT: the Ogre-Knight's tougher form (EN7-3), bod297a (4) to (7): the first words aim where the cause points: the
+approved figure's own values where his regular is light, its pale trims where his regular is dark.
+
 ## Dec 13, 2026, 5:23 PM MT, ROW O3841 (the keeper's, mine): THE BAKED PARTS' TEST ASKS EVERY BAKED PART'S TRAIL AND PASSES OVER NO PART OF THE RECORD UNSAID
 
 BEFORE THIS ROW, owed to this file: e0f38bc406123dee90d91a4773259d05942731b6 (row O3828's fourth clause and its
