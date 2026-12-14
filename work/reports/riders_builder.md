@@ -3,6 +3,115 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-DB, Dec 13, 2026, 3:57 to 5:06 PM MT: THE PROOF OF THE LEAD'S rb60 (3): THE RIDER WHO CHASES WITH THE SWITCH ON, IN SCRATCH, A REAL RUNNER UNDER THE RULES' OWN STEP (LA1.7, EIGHT FIRST ATTEMPTS)
+
+No number of the game turned, no lever pulled or proposed, no row closed by me, no file of the tree written by the rides. `RIDES_WITH` is empty and the switch `chases` stays OFF in every ride a file of `bots/` makes; it goes on only by the lead's GO, which follows floor reader 9's read of my one mail (rb60 (5), rb62). Nothing of this proof is written under `bots/records` or `bots/out` (rb60 (3)). Every figure is MEASURED on the tree 4541c51e643932106c7b4cb3dc470b02dc8126b1 (tree 023cd40adc9bd3c965b9532a851ce96985c2917d; data bfd6a73f, the eighth's; main is NOT held on my seat, and the data d80155b5 of 48c727d8190b75617725200e34f229c76987478a is newer), read from the probe's own files in `/tmp/t103/out12/` by two readers that only read and print (`sheet12.mjs` b2618bbbf1974abd8c882222eb5f77f4, its print 1546ac0577c388bd0e3b8a1485e240a6, 170 l.; `sums12.mjs` 8a92058ba0c973683203afe3f0e5894f, its print ad0652904187a6abfbba38d35aa3e3fd). The answers went to the lead in ONE mail (rb64, clock read 5:06:24 PM) and the sheet with every print to floor reader 9 at the same clock read. This section is that sheet.
+
+### 1. The ride
+
+- p33: `bash /tmp/t103/make.sh p33 -- timeout 4500 bash /tmp/t103/run12.sh`, BEGAN 4:19:09 PM MT, END 5:03:31 PM MT,
+  exit 0; each of the four modes "code 0" (head 4:30:09 PM, chase 4:41:14 PM, snares 4:52:18 PM, snares-chase 5:03:31 PM).
+  Alone; the watch read 2,010 MB free at each of its 45 reads; head and status of the tree equal before and after by cmp.
+- probe12.mjs 16432128cb9cd9d146d8c394dd2c66f5 (233 l.), run12.sh 6bf475ab4160b031e0570c5975d87225, read whole by K1 and
+  by floor reader 9 before and during the ride; policy.ts read by the probe: 63c6043837cc56ca142f29edf394b71e.
+- THE ELEVENTH (p32) IS VOID FOR THE QUESTIONS: its reader read no Runner fight (my script's fault: it looked for the
+  role word 'Runner' on the event ringLocked, where the rules write 'giant' or 'boss', and for an escape clock on the
+  lock's tick, where the Runner's own step writes it 60 ticks later). Ended on K1's line at 4:18:27 PM by one TERM each;
+  nothing removed. Its MODE head had ended (code 0, eight of eight the same as stored).
+- The level: LA1.7, the eight first attempts (seeds 0 to 7) of the stored campaign record
+  bots/records/campaign-la1-bfd6a73f-2026-12-12.json. It holds THREE rings on this data: Battlement Gargoyle (Skylord)
+  at 210 s, Fox Plunder-Rider (Runner) at 420 s, Powder-Badger (Bombardier) at 600 s. So ONE Runner fight a ride.
+- Four modes: head (switch off), chase (switch on), snares (off, evolved Iron Snares laid in memory at the rank cap from
+  the first tick), snares-chase (on, the same Snares).
+
+### 2. Floor reader 9's two things
+
+- MODE head and MODE chase hold SIX fights of the Runner each (seeds 0, 1, 2, 5, 6, 7). Seeds 3 and 4 die before the
+  Runner's lock in both (seed 3 inside the Skylord's ring, 16,920 steps; seed 4 after it, 23,437 steps), and those two
+  rides are the stored rides to the step in both modes (same as stored: true).
+- EQUAL TO THE TICK OF THE LOCK, BY A MEASURE: the digest at the Runner's lock (tick, his place x and y, his health, his
+  level, his kills, his weapons with rank and form) is equal, head against chase, in six of six (lock ticks 31713, 29710,
+  37919, 35355, 28185, 35946); the other two hold no digest in either and are equal as whole rides. Snares against
+  snares-chase: equal in eight of eight (lock ticks 28387, 27378, 28664, 27306, 27542, 28885, 27386, 28688).
+  MODE head is the stored campaign to the step: eight of eight the same as stored.
+- NO FIGURE OF THE TWO SNARES MODES IS THE ANSWER OF ROW O1060. That row is the core math builder's. The Snares here are
+  my PICK in scratch (`state.build.weapons.push({ item: 'iron_snares', rank: data.number('rank_cap'), form: 'evolved',
+  since: 0, own: {} })` before the first step), not the weapons builder's harness; a first look only.
+
+### 3. The four answers (Runner fights alone)
+
+| | head (off) | chase (ON) | snares (off) | snares-chase (ON) |
+|---|---|---|---|---|
+| rides / cleared / died | 8 / 6 / 2 | 8 / 6 / 2 | 8 / 8 / 0 | 8 / 8 / 0 |
+| Runner fights | 6 | 6 | 8 | 8 |
+| Runner escaped / killed | 6 / 0 | 6 / 0 | 7 / 1 | 5 / 3 |
+| thoughts in the fights | 4,204 | 4,270 | 5,612 | 5,290 |
+| thoughts with the goal at the body | 0 | 4,150 | 0 | 5,130 |
+| thoughts where the block's condition held | 4,084 | 4,150 | 5,452 | 5,130 |
+| ticks of fight | 12,628 | 12,829 | 16,901 | 15,890 |
+| ticks his first weapon's reach covers the body | 5,112 (40.5 %) | 4,848 (37.8 %) | 6,237 (36.9 %) | 5,866 (36.9 %) |
+| first tick in reach after the lock, by fight | 811 747 728 358 764 850 | 289 520 411 200 198 237 | 491 601 767 842 683 895 515 466 | 217 159 201 309 233 299 205 130 |
+| median distance of the middles, by fight | 3.35 3.5 3.56 2.77 2.98 3.95 | 2.88 2.86 2.84 3.01 2.83 2.94 | 2.99 3.51 3.08 7.13 3.22 3.24 3.78 2.92 | 2.86 2.87 2.84 4.22 3.03 2.88 2.98 3.12 |
+| health taken from the Runner (of 5,461.5 a fight) | 12,290.39 (37.5 %) | 19,848.98 (60.6 %) | 31,972.39 (73.2 %) | 38,768.08 (88.7 %) |
+| hits on him / harm on him | 3 / 33.6 | 3 / 51.3 | 1 / 11.2 | 1 / 23 |
+| what hit him | Knife Flick 3 | Wheel and Gore 2, contact 1 | Knife Flick 1 | Wheel and Gore 1 |
+| he died in a Runner fight | 0 | 0 | 0 | 0 |
+| his mean speed, by fight | 3.79 3.73 3.92 4.18 4.04 3.82 | 2.51 2.37 2.75 2.49 1.64 2.68 | 4.05 4.08 4.3 2.98 3.87 4.09 4.32 4.03 | 2.39 2.69 2.59 2.71 2.54 2.79 3.01 2.66 |
+
+1. DOES HE CHASE: YES. With the switch on, in every thought where the block's condition held (a locked ring whose fight
+   holds an escape clock, a body standing) the goal was the point at the body: 4,150 of 4,150 in six fights (5,130 of
+   5,130 in the eight with Snares). The 20 thoughts of each fight where it did not hold are the 60 ticks before the
+   Runner's own step first writes the escape clock; on those he went as before (elsewhere, to a pickup or a chest).
+   With the switch off: 0.
+2. DOES HE REACH THE BODY: HE COMES TO IT SOONER AND HARMS IT MORE, BUT HE DOES NOT HOLD IT LONGER AND HE DOES NOT STOP
+   THE ESCAPE. On: first within his first weapon's reach 198 to 520 ticks after the lock (off: 358 to 850); the median
+   distance 2.83 to 3.01 (off: 2.77 to 3.95); the health taken from the Runner 19,848.98 against 12,290.39, by fight
+   44.7, 73.6, 62.6, 44.4, 87.8, 50.3 % against 30.2, 50.2, 33.9, 35.2, 59.9, 15.7 %. But the ticks within reach are
+   4,848 of 12,829 against 5,112 of 12,628, not more; and THE RUNNER ESCAPED SIX OF SIX WITH THE SWITCH ON as with it off.
+3. DOES HE LIVE: YES in these rides. Six of six Runner fights lived on, as off. Hits on him 3 on (harm 51.3: Wheel and
+   Gore twice in seed 5, contact once in seed 6) against 3 off (33.6: Knife Flick three times). His lowest health at a
+   fight's end, on: 30.22 of 110 (seed 5, from 70.04 at the lock); off: 66.94 of 110. The two deaths of each mode are
+   before the Runner's lock and are the stored rides.
+4. DO THE EVOLVED SNARES BITE WITH IT ON: THEY BITE, AND LESS THAN WITH IT OFF. Seven of the eight rides hold the evolved
+   Iron Snares at the Runner's lock (seed 2 holds the fusion `stormward_snares` by then, in both modes: not a read of
+   the evolved form). In those seven the Runner's body took harm from the Snares in seven of seven both ways:
+   on 2,721.2 (407.37 623.51 276.15 611.17 381.55 101.89 319.56), off 5,631.5 (885.14 1,337.66 372.46 876.32 590.07
+   619.03 950.82). The Runner was killed in 3 of 8 on (seeds 1, 4, 6) and 1 of 8 off (seed 1). This is a first look and
+   answers nothing of row O1060.
+
+### 4. What these figures do not carry
+
+- Eight rides a mode claim no band; one level, one land's first attempts, one data set (bfd6a73f).
+- The test rider is BLIND to a wind-up with no mark; every count of harm here is that rider's.
+- "Reach" is my measure: the distance of the two middles under the body's radius and the reach of his FIRST weapon
+  (2.7 to 3.18 here), as the mind reads it. His other weapons reach farther or other ways; the harm table is by event.
+- The Snares modes change the WHOLE ride from the first tick, not the Runner fight alone: at the lock seed 0 holds
+  greatsword 5 evolved, iron_snares 5 evolved, longbow 5, censer 5, knight_lance 5, spiked_flail 1, against greatsword 5
+  base, longbow 4, censer 3, knight_lance 3 in head; eight of eight clear against six. No figure of them is a figure
+  of the stored campaign.
+- "Snares on all bodies" counts the word iron_snares alone (638,869.48 off, 626,344.12 on, the whole rides): seed 2's
+  harm after the fusion is not in it.
+- After the Runner's fight the rides with the switch on part from the stored ones (same as stored: false in the six),
+  as they must; the Bombardier's ring at 600 s was cleared in six of six both ways.
+- NOT RUN: any other level (LA1.3, LA1.6, LA2.3, LA2.5, LA2.7), any attempt after the first, the switch beside the
+  other three, anything on 48c727d8 or its data, any test file in this stretch, the whole npm test, any build.
+
+### 5. Faults of my own in this stretch
+
+- THE ELEVENTH PROBE'S READER (`/tmp/t103/probe11.mjs`, 18b01ee53e704c81f148f1b1a72d8756): sent to the prober and begun (4:06:31 PM) without its reader of a Runner fight ever having been set against the source. Found in its first mode's prints at 4:15 PM ("Runner fights none" on rides that cleared); told as a STOP to the prober, to floor reader 9 and to the lead (rb63) at the clock read 4:16:59 PM; ended on the prober's line at 4:18:27 PM by one TERM to each of its own processes, nothing removed. It cost about twelve minutes of the seat's one ride. The twelfth's reader was set against `src/sim/boss/index.ts` (`fightRole`), `src/sim/boss/runner.ts` (`sayFight`) and `src/data/boss-cards.json` before it was sent, and its first print line was read before the ride went on.
+- I told floor reader 9 the level as two rings (a Skylord at 3:30, the Runner at 7:00). The ride shows three on this data: a Bombardier's at 600 s as well. Named to him with the sheet.
+- The probe's count "Snares on all bodies" reads the word `iron_snares` alone, so seed 2's harm after its fusion is not in it. Left as it is and said in section 4; no figure of the four answers rests on it.
+
+### 6. Read on the seat on the way, told to the prober at once on his ask (4:21:21 PM)
+
+- The shared memory folder `/dev/shm` holds 1,167 MB of 3,979 MB (MEASURED by `df -m /dev/shm`; the same at 5:03:47 PM), all of it dated Dec 2 to Dec 9, none written in this stretch: `ms-playwright` 419 MB and `home-node_modules` 197 MB (two links of the home folder point to them), `dist-clone` 152 MB, `t43` 140 MB, `t41` 135 MB, `base` 125 MB. Whose the last four are is UNKNOWN by a read. The prober: "REMOVE NOTHING THERE"; he asks the lead. Nothing was removed or touched. My rides read none of it.
+- Free memory through the twelfth: lowest 5,452 MB at 4:39:04 PM by 149 reads of my own waiting loop, one each 15 s from 4:26:33 PM; before that loop three single reads (6,006, 5,668, 5,694 MB). Free disk 2,010 MB at each of the watch's 45 reads.
+
+### 7. NOT RUN
+
+Any test file in this stretch; the whole `npm test`; `node tools/skips.mjs --check`; `tools/picks.mjs`; the type check (no file of the tree turned); any build, browser or stills run; any level but LA1.7; any attempt after the first; the switch `chases` beside `breaksAway`, `ridesAlong` or `takesStand`; anything on 48c727d8 or on data d80155b5; row O1224's count (next, in my own order, a long ride on the prober's line).
+
+
 ## RIDERS-DA, Dec 13, 2026, 3:29 to 3:56 PM MT: ROW O2179 (THE LEAD'S kp146): THE RIDER WHO CHASES AS A NAMED SWITCH OF THE RIDER'S MIND, A FAILING TEST FIRST AS A MADE CASE, ONE HEAD, OFF IN EVERY RIDE
 
 No number of the game turned, no lever pulled or proposed, no row closed by me. `RIDES_WITH` is empty: the switch `chases` is OFF in every ride a file of `bots/` makes, no stored ride, no table and no record under `bots/records` or `bots/out` moved, and it goes on only by the lead's GO (kp146: "a NAMED SWITCH of the riders mind, OFF in every ride a file of bots/ makes; a failing test first as a made case, ONE head; on only by my GO; the ONE renewal does not wait for it"). Main is NOT held on the seat: nothing here was ridden on 48c727d8190b75617725200e34f229c76987478a. The data of the tree ridden is bfd6a73f (the eighth's), not d80155b5. The test rider is blind to a wind-up with no mark, with this switch on as with it off.
