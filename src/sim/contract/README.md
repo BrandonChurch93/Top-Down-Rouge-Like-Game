@@ -75,7 +75,7 @@ Every function takes `(state, ctx, ...)`. A step function changes the state in p
 | 10 | enemyDamage | `rider.takeHits` |
 | 11 | healing | `rider.regen` |
 | 12 | death | `rider.death` |
-| 13 | rewards | a touched chest first: `chests.open`; else the oldest queued hand: `cards.openHand`; then the checkpoint |
+| 13 | rewards | unless `boss.falling` says true (it is asked only where a chest or a hand waits): a touched chest first: `chests.open`; else the oldest queued hand: `cards.openHand`; then the checkpoint |
 | 14 | bossWarning | `boss.warning`, when `due.bossWarning` is set and no overlay opened in step 13 |
 | 15 | cleanUp | `enemies.cleanUp`, `field.cleanUp`, the periodic checkpoint |
 
@@ -248,8 +248,13 @@ Reduce motion and Quick Chests reach the rules as logged input, at the start and
 | `State.options: PlayerOptions` holds what the player gave and no key for what he did not: from `RunStart.options` (`optionsGiven`), then from each input (`setOptions`). Written by the loop alone | `types.ts`, `state.ts` |
 | `optionOn(state, data, name)` with `name` one of `OPTION_NAMES` (`'reduceMotion'`, `'quickChests'`; the type `OptionName`): what the player gave, else the data's default (`reduce_motion`, `quick_chests`). The one reader: no module reads `state.options` bare | `state.ts` |
 | The hash, rule 7: `options` with no key is hashed as if it were not there; an option given is hashed, on or off | `hash.ts` |
+| THE PLAYER'S NUMBER (Dec 11, 2026; fault 46, row O3146; the lead's ct102 of 10:27 AM MT): `PlayerNumbers` is `{ cardInputDelayS?: number }`, Card input delay in SECONDS (`game-plan/GAME-PLAN-settings.md` l.58). It rides in the same bag as the switches, `PlayerGiven = PlayerOptions & PlayerNumbers`: `RunStart.options?: PlayerGiven`, `State.options: PlayerGiven`, the input `{ type: 'options'; ...; cardInputDelayS?: number }` | `types.ts`, `inputs.ts` |
+| `optionNumber(state, data, name)` with `name` one of `OPTION_NUMBERS` (`'cardInputDelayS'`; the type `OptionNumberName`): the player's number where he gave one, else the data's start value (`card_input_delay_s`), in seconds. The one reader of a number of his | `state.ts` |
+| What is held: a number that is finite and not below 0, as it came (a zero is the player's own zero; a zero with a minus sign is held as plain zero). A number that is not finite or is below 0 is no number given: at the start the data's value stands, at a change what stood before (`optionsGiven`) | `state.ts` |
 
 PICKS: the shape is the lead's own offer; the input is taken at the gate and not in step 1 (Settings opens from Pause, where no world tick runs); `reduce_motion = auto` (the device's own setting, `BALANCE-feel.md` l.467) is not on in the rules, which read no machine: the app reads the device and gives what it found in `RunStart.options` or by the input.
+
+PICKS OF THE NUMBER (Dec 11, 2026): a number the plan's row does not name is taken as given where it is finite and not below 0, with no bound above, because the rules hold no list of the row's values (they live with the screen); `PlayerOptions` and `OPTION_NAMES` stay the two switches, and the number has a type of its own, because the app writes `Required<PlayerOptions>` for the switches it always sends; no new replay format: a file made before holds no such key and reads the data's start value, as it did. Who reads the number (theirs): the cards' guard of a hand (`src/sim/cards/index.ts`) and the chests' guard of a decision (`src/sim/chests/index.ts`) by `ctx.ticks(optionNumber(state, ctx.data, 'cardInputDelayS'))`; the Revive prompt's guard (`src/sim/rider/index.ts`) keeps the data's number, the lead's working pick; the app sends it at the start and at a change.
 
 Who reads it (theirs, not written here): the rider's camera (`optionOn(state, ctx.data, 'reduceMotion')`: the lead is 0 under it, `BALANCE-feel.md` l.173 and l.178); the chests (`optionOn(state, ctx.data, 'quickChests')` in place of `settingFlag('quick_chests')`, `src/sim/chests/index.ts` l.245); the app sends the input and fills the start; capture and replay carry both in the file as they carry every start and input.
 
@@ -1592,3 +1597,13 @@ The rule: `kit/addenda/014-the-hierarchs-standard.md`, rule 1: "A fight of the H
 - PICK (the ask named `rot`): a door that answers a number, and no key on `Enemy`. Reason: a key on the body is state, hashed, and moves every ride with Rot in it; the door is read only and moves none. To undo: the door, and a key of the body in its place.
 - Held by `tests/sim/contract/weapons-rot.test.ts` (5 tests). Red first: 2 of 5 at run time and 8 lines of tsc.
 - NOT HELD here: that the weapons' answer is the strongest unexpired mark (their test), that the field's hit is raised and capped (the field's test, and `tests/sim/integration/keg-ride.test.ts`, the expected failure of O2883, on the real loop).
+
+### A Hold let go because its item is no longer legal: the event `holdReleased` (Dec 11, 2026, 7:56 PM MT; the keeper's row O3218; the cards' builder's ask of 7:51 PM MT on the lead's order cch210 as he gives it)
+
+`game-plan/GAME-PLAN-exact-rules.md` l.37, C3: "Validate after each committed change and just before that hand opens. If no longer legal, release and refund the charge, show why, and draw normally."
+
+- THE WORD: `holdReleased { item, charges }` (`events.ts`, in `EVENT_TYPES`): `item` the item let go, `charges` the Hold charges left once the one came back.
+- Who sends it: the cards (`checkHold` of `src/sim/cards/index.ts`), once for each such release, in the tick the reserve is taken off. NOT SENT YET by this cut. Who reads it: whoever shows why (the screens).
+- WHAT MOVES: nothing by the word alone: no state, no hashed key. A table that prints a row for every name of `EVENT_TYPES` gains one row (the bots' tables). The sound's record of every event (`tests/sound/events.ts`, `EVERY_EVENT` and `theRest`) holds the name and one made event of it, two lines laid in this head by the contract's hand on the sound owner's yes (the core math builder's, Dec 11, 2026, 8:21 PM MT; the lead's ct111): without them tsc is red there by one line. It starts no cue today.
+- PICK (the plan names the showing and no word for it): an event, and no key of State for a picture. To undo: the row, its name in `EVENT_TYPES`, the sound's row, the cards' sending.
+- Held by `tests/sim/contract/hold-released.test.ts` (3 tests; the form alone). NOT HELD here: that the cards send it, when, and what the player is shown.

@@ -134,6 +134,23 @@ function ofPair(met: Met, pair: Pair): Seen | null {
   return all;
 }
 
+/**
+ * THE EXPECTED FAIL OF ROW O3326, FLAGGED AND NOT BENT (the lead's order by mail, Dec 12, 2026, 4:04 AM MT,
+ * sm82: "the red clause or clauses of weapon-shapes as the cut holds the file are turned to expected failures
+ * in the house form, each naming row O3326 ... no expect is touched"). On the cut of the eighth landing,
+ * 13e37adf, ONE clause of this file is red, MEASURED twice: on the ride that is not a new save's the Cathedral
+ * of Dawn is not met inside the ten minutes, because the plan's rider comes to stand on a food there (the
+ * keeper's row O3326; the lords' builder's measure, STATED to me by the lead). The cure is the rider and
+ * field's builder's (agent/riders-haunch, 5403845b), which opens the ninth landing; on it this file as the
+ * cut holds it rode 20 of 20 twice and the Cathedral was met. With the cure the mark turns red by itself:
+ * the hand that lands the cure takes this function's mark and the row of tests/tools/skips.list.ts out.
+ * The beams of the Cathedral under the knight stay held by tests/scenes/level/cathedral-ground.test.ts, which
+ * gives the fusion by its own hand.
+ */
+function owedO3326(plan: Plan, pair: Pair): boolean {
+  return !plan.newSave && pair === CATHEDRAL;
+}
+
 describe(`seven weapons' shapes are listed under the knight on the real loop, and a first ride meets them (rows ${PAIRS.map((p) => p.row).join(', ')})`, () => {
   it('the rider is the plan\'s own and the save a new one; the one ride that is not a new save\'s differs from it by its starter alone', () => {
     expect(planRiderStart()).toEqual(START);
@@ -193,14 +210,17 @@ describe(`seven weapons' shapes are listed under the knight on the real loop, an
       }, READ_MS);
 
       for (const pair of plan.meets) {
-        it(`row ${pair.row}: ${pair.what} is met inside the ten minutes${plan.newSave ? ' of a new save\'s first Ride' : ', on the ride that is not a new save\'s'}, and listed under him every time`, () => {
+        const title = `row ${pair.row}: ${pair.what} is met inside the ten minutes${plan.newSave ? ' of a new save\'s first Ride' : ', on the ride that is not a new save\'s'}, and listed under him every time`;
+        const body = (): void => {
           const s = ofPair(met, pair);
           expect(s, `${pair.look} ${pair.kind}`).not.toBeNull();
           expect(s!.first).toBeLessThan(TEN_MINUTES);
           expect(s!.row).toBe(true);
           expect(s!.under).toBeGreaterThan(NONE);
           expect(s!.over).toBe(NONE);
-        }, READ_MS);
+        };
+        if (owedO3326(plan, pair)) it.fails(`EXPECTED FAIL O3326 (the plan's rider stands on a food on this ride of the eighth landing's cut and the fusion is not met; the cure is the rider and field's builder's, agent/riders-haunch, and opens the ninth landing): ${title}`, body, READ_MS);
+        else it(title, body, READ_MS);
       }
     });
   }

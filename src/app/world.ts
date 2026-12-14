@@ -13,7 +13,10 @@ import { levelLooks } from '../scenes/level/level-looks';
 import type { State } from '../sim/contract/index';
 import { lostOverLive } from '../ui/flow';
 import type { RunUi } from '../ui/flow';
+import type { LayoutElement } from '../ui/layouts';
 import type { BarFrame, ListedBar, Shown } from '../ui/small-bar-part';
+import { pinnedRect } from '../ui/window-rule';
+import type { Family, Pin, WindowLayout } from '../ui/window-rule';
 import * as world from '../world/index';
 import { FIELD_UNIT_SETTING, HEALTH_FRAMES } from '../world/marks/field';
 
@@ -199,6 +202,59 @@ export interface TakesFieldHalted { setFieldHalted?(on: boolean): void }
  */
 export function tellFieldHalted(scene: TakesFieldHalted, state: State | null, ui: Pick<RunUi, 'controllerLost'>): void {
   scene.setFieldHalted?.(state !== null && lostOverLive(state, ui));
+}
+/** A box of the window as the scene's door takes it (src/contracts/level-scene.ts `setCovered`): the canvas's device pixels, from the window's top left. */
+export interface CoveredBox { x: number; y: number; w: number; h: number }
+/** The part of a scene that takes the boxes the page covers the field with (src/contracts/level-scene.ts `setCovered`). Absent on a scene that holds nothing from under a box. */
+export interface TakesCovered { setCovered?(figures: readonly CoveredBox[] | null, standing?: readonly CoveredBox[] | null): void }
+/** The name of the run's clock's part in the layouts of the screens over a ride (src/ui/layouts: at each file's top level, its words the key `run.hud.clock`). */
+export const RUN_CLOCK = 'clock';
+/** The name of the boss warning's banner's part in the layouts of the screens that show a warning (src/ui/layouts/boss_warning and the lessons' files of src/ui/layouts/teach_captions that lay it: at each file's top level, the kit's part `banner.danger`). */
+export const WARNING_BANNER = 'boss warning banner';
+/**
+ * THE BOX OF THE RUN'S CLOCK, TOLD TO THE SCENE BEFORE EACH DRAWING (the keeper's row O2577; the lead's pm171 of
+ * Dec 10, 2026, 1:51 AM MT: "on the sideways phone at the fields top the runs clock is drawn across the upper
+ * gates spikes of land 1 ... it is the interfaces place, not the walls"; src/contracts/level-scene.ts
+ * `setCovered`: "`standing`, the boxes under which it draws its standing pictures thin (the run's clock ...)",
+ * "in the canvas's device pixels, as `resize` has them", "Told by the page (src/app/) at a frame"; lent to the
+ * scene's builder by the app's builder, Dec 11, 2026, 8:40 PM and 8:48 PM MT).
+ * `laid`: the screen as the page last laid it, with the family it was laid for (src/app/game.ts `laidNow`);
+ * `lay`: the window's layout. The clock is the laid part named RUN_CLOCK at the list's top level, and its box
+ * is where the window's rule places it (src/ui/window-rule.ts `pinnedRect`, which the composer places a pinned
+ * part by), handed as the second list. The box is taken back (null) where no screen is laid, where the screen
+ * laid shows no such part with a box and a pin, and where the screen was laid for another family than the
+ * window's (a phone turned: the page lays the screen again steps later). A scene without the door is told nothing.
+ * PICK (the door says "the run's clock" and names no part): THE CLOCK'S OWN BOX ALONE, not its two flourishes
+ * beside it. Why: the row is of the numerals on the spikes; the flourishes are small and stand lower. To undo:
+ * hand the flourishes' boxes with it.
+ * THE BOX OF THE BOSS WARNING'S BANNER, IN THE FIRST LIST (the keeper's row O893 (iii); src/contracts/
+ * level-scene.ts `setCovered`: "`figures`, the boxes the scene holds its damage figures from under (the boss
+ * warning's banner ...)"; this one call lent to the scene's builder by the app's builder, Dec 12, 2026,
+ * 2:34 PM MT). The banner is the laid part named WARNING_BANNER at the list's top level, placed as the clock
+ * is; the first list is null where the screen laid shows no such part with a box and a pin, and under the
+ * same three takings back as the clock's. Each list is told by its own part: a warning with no clock hands
+ * the banner's box and null.
+ * PICK (the door says "the boss warning's banner" and names no part): THE BANNER'S OWN PLATE ALONE, not the
+ * name and the kind word laid on it. Why: the scene keeps a figure under a box's foot, and the plate is what
+ * hides a figure. To undo: hand the words' boxes with it.
+ * PICK: A BANNER A BINDER HAS HIDDEN IS NOT HANDED (src/ui/layouts.ts `hidden`: "leave the element and its
+ * children out"): what is not laid covers nothing. The clock's finding stays as it stood. To undo: drop the
+ * word `hidden` from the banner's finding.
+ * PICK: TOLD AT EVERY PICTURE, as `tellFieldHalted` is: the scene keeps the word through reset(), and the same
+ * word told again changes nothing in it. To undo: tell at a change of the screen alone.
+ */
+export function tellCovered(scene: TakesCovered, laid: { laid: { elements: readonly LayoutElement[] }; family: Family } | null, lay: WindowLayout): void {
+  const parts = laid === null || laid.family !== lay.family ? [] : laid.laid.elements;
+  const placed = (el: LayoutElement): boolean => el.box !== undefined && el.pin !== undefined;
+  const boxOf = (part: LayoutElement | undefined): CoveredBox[] | null => {
+    if (part === undefined) return null;
+    const [x, y, width, height] = part.box as [number, number, number, number];
+    const rect = pinnedRect(lay, { x, y, width, height }, part.pin as Pin);
+    return [{ x: rect.x, y: rect.y, w: rect.width, h: rect.height }];
+  };
+  const banner = parts.find((el) => el.name === WARNING_BANNER && placed(el) && el.hidden !== true);
+  const clock = parts.find((el) => el.name === RUN_CLOCK && placed(el));
+  scene.setCovered?.(boxOf(banner), boxOf(clock));
 }
 /**
  * The part of a scene that takes the player's Guide arrows (the level's view, `setGuideArrows`; the scene agent's

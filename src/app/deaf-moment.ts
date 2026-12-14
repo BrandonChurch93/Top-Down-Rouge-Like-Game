@@ -6,28 +6,20 @@
 // Pause that opens by itself under a held thumb: the lift presses nothing; the thumb's next tap at its place
 // opens Settings".
 //
-// PICK 1, HOW LONG (the ruling says "short" and names no length; game-plan/ names none either: the word is in
-// no file of it but an index line of game-plan/rulings/LR511.md l.235, and BALANCE-feel.md, SCREENS-run.md and
-// GAME-PLAN-exact-rules.md hold no guard of the Pause; `card_input_delay_s` (BALANCE-feel.md l.537) is the
-// hand's guard and `overlay_safety_s` the knight's, each another rule's number, and neither is borrowed). So
-// no number is typed and no clock is read: the moment is ONE PRESS long. It is deaf to the first landing of a
-// finger in the stick's zone after such a Pause opens, and to nothing else; that landing ends it. The screens
-// app builder's reading (his brief of Dec 10, 2026, 5:25 AM MT: "deaf to every finger that was down as it
-// opened and to the first landing in the stick's zone after it, and to nothing else (keys, controller, mouse
-// and a tap outside the zone answer at once)"). The plan's own way where it guards a screen that opens under
-// a hand is a fresh press and no count too (GAME-PLAN-exact-rules.md l.195, I6: "require Resume or return to
-// the still-frozen decision with a fresh press"; GAME-PLAN-settings.md l.318: "plus key release before
-// committing").
-//   THE COST: a player whose thumb was off the glass as the Pause opened, and who then taps a button in the
-//   lower share of the window, taps twice: the first tap does nothing and shows nothing.
-//   THE OTHER READING: a moment by the clock (so many steps of the page after the Pause opens, deaf to every
-//   finger in the zone). It costs nothing after the moment and drops every tap within it; it needs a number
-//   the plan must name first. Undone here by `hears` alone: the count would stand where `deaf` is let go.
-// PICK 2, WHAT ENDS IT BESIDE THAT LANDING (the brief says what it is deaf to, not what ends it): any press the
-// Pause takes (a key, a button of the controller, the mouse, a finger outside the zone) and the end of that
-// Pause. A player who has pressed the Pause has seen it: his next tap is meant. The other reading (it stands
-// until a landing in the zone is dropped, however long) would drop a tap minutes later, back from Settings;
-// "short" is against it. Undone by the one line of `hears` that lets go.
+// HOW LONG, RULED (the lead's sa90 of Dec 11, 2026, 4:32 AM MT, after floor reader 10's measure that the first
+// tap on RESUME was unheard however long the player waited): "a landing in the stick zone is dropped from the
+// opening of an unasked Pause until 0.4 s after the first picture of that Pause is drawn; after that the first
+// tap is taken." The moment was ONE PRESS long before (no number was named then); it is bound in TIME now, on
+// the app's own clock: the time the page hands the core at every picture (src/app/core.ts `frame`). A picture
+// is drawn after its frame, so the Pause's first picture is drawn after the frame that opened it and the
+// count begins with the frame after that one (`pictured`).
+// PICK 1, THE LENGTH: no number is typed here; the core hands it. It hands `card_input_delay_s`
+// (BALANCE-feel.md l.537), the plan's own guard of a screen that opens under a hand, READ of the data: the
+// ruling's own figure has no line of the plan or of the data yet. Undone by the one word of the core's call.
+// PICK 2, WHAT ENDS IT BESIDE THE TIME: the end of that Pause, and nothing else. By the ruling's letter every
+// landing in the zone is dropped until the time has passed; a key, a button of the controller, the mouse and
+// a finger outside the zone answer at once and end nothing (before the ruling such a press ended the moment).
+// Undone by one line of `hears`.
 // PICK 3, WHICH PAUSE (the ruling: "a Pause the player did not ask for"): the Pause the page lays while the
 // ride is under the thumb: a stalled frame, the window's focus lost (BALANCE-feel.md l.412: "Any single frame
 // stall longer than `0.50 s` (or tab/app backgrounding) triggers `pause_on_focus_loss = on`"), the window
@@ -65,12 +57,18 @@ export interface DeafMoment {
    */
   stepped(stood: boolean, stands: boolean): void;
   /**
+   * One picture's time on the page's clock: `seconds` since the frame before, `lengthS` the moment's length.
+   * The first call after the moment began counts nothing: the Pause's first picture was drawn within it. The
+   * moment is over where the time counted since has reached the length.
+   */
+  pictured(seconds: number, lengthS: number): void;
+  /**
    * A press of the player. `finger`: the place a finger landed at; none for a key, a button of the controller
    * and the mouse. `heightPx`: the window's height. `pauseStands`: whether a Pause stands now. False where the
-   * moment is deaf to it: the press is dropped. The moment is over with this press either way.
+   * moment is deaf to it: the press is dropped. No press ends the moment.
    */
   hears(finger: Place | undefined, heightPx: number, pauseStands: boolean): boolean;
-  /** True while the moment stands: the next landing in the stick's zone would be dropped. */
+  /** True while the moment stands: a landing in the stick's zone would be dropped. */
   deaf(): boolean;
 }
 
@@ -78,19 +76,25 @@ export function deafMoment(): DeafMoment {
   let owes = false;
   let asks = false;
   let deaf = false;
+  /** The time counted since the Pause's first picture; none until that picture's frame has passed. */
+  let since: number | null = null;
   return {
     owed() { owes = true; },
     asked() { asks = true; },
     stepped(stood, stands) {
       if (!stands) deaf = false;
-      else if (!stood && owes && !asks) deaf = true;
+      else if (!stood && owes && !asks) { deaf = true; since = null; }
       owes = false;
       asks = false;
     },
+    pictured(seconds, lengthS) {
+      if (!deaf) return;
+      if (since === null) { since = 0; return; }
+      since += seconds;
+      if (since >= lengthS) deaf = false;
+    },
     hears(finger, heightPx, pauseStands) {
-      const dropped = deaf && pauseStands && finger !== undefined && inStickZone(finger, heightPx);
-      deaf = false;
-      return !dropped;
+      return !(deaf && pauseStands && finger !== undefined && inStickZone(finger, heightPx));
     },
     deaf: () => deaf,
   };

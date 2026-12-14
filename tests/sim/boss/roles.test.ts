@@ -16,7 +16,7 @@ import { runnerOwn } from '../../../src/sim/boss/runner';
 import { warlordOwn } from '../../../src/sim/boss/warlord';
 import { levels } from '../../../src/data/index';
 import type { AnyShape, Enemy, EnemyHit, LevelId, Shape } from '../../../src/sim/contract/index';
-import { NEAR, TEST_WEAPON, body as otherBody, bossFixture, catalogueId, enter, events, hit, tick, until, warn } from './helpers';
+import { NEAR, TEST_WEAPON, body as otherBody, bossFixture, catalogueId, enter, events, hit, showerWorth, tick, until, warn } from './helpers';
 import type { BossFixture } from './helpers';
 import { awayFrom, fightOf, inside, roleFixture, tick as roleTick } from './role-helpers';
 
@@ -211,7 +211,9 @@ describe('a hit on a role\'s boss (role.ts, "A boss\'s part"; ENEMIES-bosses.md 
     expect(f.state.departed.find((d) => d.enemyId === part.id)).toMatchObject({ credit: false });
     expect(f.state.departed.find((d) => d.enemyId === b.id)).toMatchObject({ credit: true });
     expect(f.state.boss).toBeNull();
-    expect(f.calls.xp).toEqual([{ amount: f.data.number('boss_payout_levels') * f.xpNeed, source: 'boss' }]);
+    // Row O2979: a middle boss's payment is laid as gems that fly, nothing is credited on the tick of the kill.
+    expect(f.calls.xp).toEqual([]);
+    expect(showerWorth(f)).toBeCloseTo(f.data.number('boss_payout_levels') * f.xpNeed);
     expect(f.calls.chests).toEqual([{ pos: at, source: 'boss' }]);
     expect(f.state.hazards.every((h) => h.owner !== 'boss' || h.phase === 'spent')).toBe(true);
     expect(events(f, 'bossKilled')).toHaveLength(1);
@@ -308,7 +310,9 @@ describe('the two ends of a Runner (ENEMIES-bosses.md l.543, l.544; BALANCE.md l
     expect(hit(f, b.hp).killed).toBe(true);
     expect(f.calls.chests).toEqual([{ pos: at, source: 'war' }]);
     expect(f.calls.killed).toEqual([{ id: b.id, weapon: TEST_WEAPON }]);
-    expect(f.calls.xp).toEqual([{ amount: f.data.number('boss_payout_levels') * f.xpNeed, source: 'boss' }]);
+    // Row O2979: a middle boss's payment is laid as gems that fly, nothing is credited on the tick of the kill.
+    expect(f.calls.xp).toEqual([]);
+    expect(showerWorth(f)).toBeCloseTo(f.data.number('boss_payout_levels') * f.xpNeed);
     const pile = f.calls.placed.filter((t) => t.kind === 'coin' && t.line === 'boss_gold_pile');
     expect(pile).toHaveLength(1);
     expect(pile[0]).toMatchObject({ gold: f.data.number('boss_gold_pile'), pos: at });

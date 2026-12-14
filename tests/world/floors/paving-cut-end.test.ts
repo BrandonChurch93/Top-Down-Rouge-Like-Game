@@ -16,9 +16,17 @@
 // straight end is such px one after the other in one column (an upright end, its bare side to the left or to the
 // right) or in one row (a level end, bare above or below). It is the paint of the file that is read, at the
 // file's own px; what a window makes of it at its own px a L is not read here.
+//
+// AND AS THE PACKER CLEANS IT (row O2869 of work/OWED.md, Dec 11, 2026): the packer does not lay a file's alpha
+// as it is: it stretches it (pipeline/art/lib/image.mjs, cleanAlpha), and a px that lies just under the half line
+// in the file lies over it in the pack. Found on paving_c_p3 in the pack (paving-cut-end-pack.test.ts, which
+// reads the pack and is red until the pack is cut again from these files). So the same rule is asked here a
+// second time of each file's paint after the packer's own cleaning, by the packer's own function: the files
+// can then not pass while the pack cut from them fails by that step.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { cleanAlpha } from '../../../pipeline/art/lib/image.mjs';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import meta from '../../../src/world/floors/frames.json';
 import { READ_MS } from './limits';
@@ -85,5 +93,19 @@ describe("a piece of the paving laid without its neighbour (pieces.py, the lead'
       }
     }
     expect(longer, 'the pieces that end straighter than their group').toEqual([]);
+  });
+
+  it('nor after the packer has cleaned its alpha (cleanAlpha): no straight end longer than the longest its own group shows cleaned the same way', { timeout: READ_MS }, () => {
+    const cleaned = (frame: string): Picture => cleanAlpha(picture(frame)) as Picture;
+    const longer: string[] = [];
+    for (const [name, g] of groups) {
+      const own = ends(cleaned(name));
+      for (const p of g.pieces) {
+        const e = ends(cleaned(p.frame));
+        if (e.upright > own.upright) longer.push(`${p.frame}: an upright end of ${e.upright} px, its group's longest ${own.upright}`);
+        if (e.level > own.level) longer.push(`${p.frame}: a level end of ${e.level} px, its group's longest ${own.level}`);
+      }
+    }
+    expect(longer, 'the pieces that end straighter than their group, as the packer cleans them').toEqual([]);
   });
 });

@@ -88,7 +88,9 @@ describe('the rider\'s segment of a raised barrier (ENEMIES-lords.md l.87; the f
     for (const window of PHASE_1_WINDOWS) {
       const b = bed(window);
       // Not yet said to pass: none of the three.
-      for (const it of rows(copy(b.model.list(b.state, 1)))) expect([it.state, it.stateSince, it.hole], window).toEqual([undefined, undefined, undefined]);
+      const before = rows(copy(b.model.list(b.state, 1)));
+      expect(before.length, window).toBeGreaterThan(0);
+      for (const it of before) expect([it.state, it.stateSince, it.hole], window).toEqual([undefined, undefined, undefined]);
       b.barrier.passing = [RIDER_PASSING];
       ride(b, R * STEP);
       tick(b);
@@ -117,7 +119,9 @@ describe('the rider\'s segment of a raised barrier (ENEMIES-lords.md l.87; the f
       tick(b);
       const left = b.state.clock.tick;
       for (let i = 0; i < 3; i++) {
-        for (const it of rows(copy(b.model.list(b.state, 1)))) {
+        const after = rows(copy(b.model.list(b.state, 1)));
+        expect(after.length, window).toBeGreaterThan(0);
+        for (const it of after) {
           expect(it.state, window).toBeUndefined();
           expect(it.stateSince).toBe(left);
           expect(it.hole).toEqual(square(last.x, last.y));
@@ -142,7 +146,9 @@ describe('the rider\'s segment of a raised barrier (ENEMIES-lords.md l.87; the f
     }
     b.barrier.passing = [];
     tick(b);
-    for (const it of rows(copy(b.model.list(b.state, 1)))) expect([it.state, it.stateSince, it.hole]).toEqual([undefined, undefined, undefined]);
+    const none = rows(copy(b.model.list(b.state, 1)));
+    expect(none.length).toBeGreaterThan(0);
+    for (const it of none) expect([it.state, it.stateSince, it.hole]).toEqual([undefined, undefined, undefined]);
   }, TEST_MS);
 
   it('a state shown by hand (a scene that never saw him enter) says the passing as it stands, and nothing after it', () => {
@@ -150,12 +156,16 @@ describe('the rider\'s segment of a raised barrier (ENEMIES-lords.md l.87; the f
     b.barrier.passing = [RIDER_PASSING];
     const fresh = new SceneModel();
     const rider = b.state.rider;
-    for (const it of rows(copy(fresh.list(b.state, 1)))) {
+    const shown = rows(copy(fresh.list(b.state, 1)));
+    expect(shown.length).toBeGreaterThan(0);
+    for (const it of shown) {
       expect(it.state).toBe(BARRIER_PASSING);
       expect(it.hole).toEqual(square(rider.pos.x, rider.pos.y));
     }
     b.barrier.passing = [];
-    for (const it of rows(copy(fresh.list(b.state, 1)))) expect([it.state, it.stateSince, it.hole]).toEqual([undefined, undefined, undefined]);
+    const bare = rows(copy(fresh.list(b.state, 1)));
+    expect(bare.length).toBeGreaterThan(0);
+    for (const it of bare) expect([it.state, it.stateSince, it.hole]).toEqual([undefined, undefined, undefined]);
   }, TEST_MS);
 });
 

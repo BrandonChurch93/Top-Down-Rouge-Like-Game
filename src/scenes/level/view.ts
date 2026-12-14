@@ -1699,7 +1699,7 @@ export class LevelView implements LevelScene {
     if (sx === 0 || sy === 0 || alpha <= 0) return;
     // A standing solid's shape (a stand-in's solid is shapes alone), for the cut of a mark's line (stood-cut.ts).
     if (this.solidLaying) this.stood.shape(shape, x, y, sx, sy, rot, alpha);
-    const ctx = shape === 'annulus' || shape === 'sector' ? this.dynamicShape(shape, p0, p1) : this.shapes[shape];
+    const ctx = shape === 'annulus' || shape === 'sector' || shape === 'fadeCut' || shape === 'boxCut' ? this.dynamicShape(shape, p0, p1) : this.shapes[shape];
     if (!ctx) throw new Error(`The scene has no shape "${shape}"`);
     const layer = this.into;
     if (this.run) {

@@ -15,6 +15,8 @@
 import { Rectangle, Sprite, Texture } from 'pixi.js';
 import { artSize } from './art-size';
 import type { ArtSize } from './art-size';
+import { spotOf } from './menu-pictures';
+import type { PictureSpot } from './menu-pictures';
 
 /** A rectangle in px: a box of the screen, or a piece of a file. */
 export interface ArtRect { x: number; y: number; width: number; height: number }
@@ -22,13 +24,18 @@ export interface ArtRect { x: number; y: number; width: number; height: number }
 export interface ArtFill { cut: ArtRect; drawn: ArtRect }
 
 const MIDDLE = 1 / 2; // the spot that stays in view, of a side (SCHEMA.md l.96, the default)
+const MIDDLE_SPOT: PictureSpot = [MIDDLE, MIDDLE];
 const NONE: ArtFill = { cut: { x: 0, y: 0, width: 0, height: 0 }, drawn: { x: 0, y: 0, width: 0, height: 0 } };
 
 /**
- * A picture that fills its box: its shape kept, the box covered on both sides, what does not fit left out
- * evenly at the two ends of the longer side (the middle stays in view). A file or a box with no size draws nothing.
+ * A picture that fills its box: its shape kept, the box covered on both sides, what does not fit left out at
+ * the two ends of the longer side by the spot that stays in view: of what does not fit, the spot's share is
+ * left out at the left (at the top) and the rest at the right (at the bottom). `anchor` is the element's own
+ * word (row O2806; SCHEMA.md l.96; the planning's composer, research/round7/compose/compose.py l.1168:
+ * "dx, dy = (cw * sx - w) * a[0], (ch * sy - h) * a[1]"); with none, or a word that is no spot of the schema,
+ * it is the middle and what does not fit is left out evenly. A file or a box with no size draws nothing.
  */
-export function fillOf(box: ArtRect, file: ArtSize): ArtFill {
+export function fillOf(box: ArtRect, file: ArtSize, anchor?: readonly number[]): ArtFill {
   if (!(file.width > 0) || !(file.height > 0) || !(box.width > 0) || !(box.height > 0)) return NONE;
   // PICK (see the head of this file). TO UNDO IT, this one line is capped at the file's own size (a scale of one): the
   // picture then stands at its file's size in the middle of a box larger than it, as a picture laid whole does.
@@ -36,8 +43,9 @@ export function fillOf(box: ArtRect, file: ArtSize): ArtFill {
   const width = Math.min(box.width, file.width * scale);
   const height = Math.min(box.height, file.height * scale);
   const cut = { width: Math.min(file.width, width / scale), height: Math.min(file.height, height / scale) };
+  const [across, down] = spotOf(anchor) ?? MIDDLE_SPOT;
   return {
-    cut: { x: (file.width - cut.width) * MIDDLE, y: (file.height - cut.height) * MIDDLE, ...cut },
+    cut: { x: (file.width - cut.width) * across, y: (file.height - cut.height) * down, ...cut },
     drawn: { x: box.x + (box.width - width) * MIDDLE, y: box.y + (box.height - height) * MIDDLE, width, height },
   };
 }
@@ -67,10 +75,12 @@ function pieceOf(texture: Texture, cut: ArtRect): Texture {
 
 /**
  * The picture of a file laid in a box by a fit, as the painter draws it: whole (`fills` false) or filling
- * the box (`fills` true). The sprite stands where it is drawn, at the size it is drawn.
+ * the box (`fills` true), with the spot of it that stays in view where its element names one (`anchor`, as
+ * `artLaid` of src/ui/item-art.ts tells it; a picture laid whole has none). The sprite stands where it is
+ * drawn, at the size it is drawn.
  */
-export function artSprite(texture: Texture, box: ArtRect, fills: boolean): Sprite {
-  const laid = fills ? fillOf(box, texture) : wholeOf(box, texture);
+export function artSprite(texture: Texture, box: ArtRect, fills: boolean, anchor?: readonly number[]): Sprite {
+  const laid = fills ? fillOf(box, texture, anchor) : wholeOf(box, texture);
   const drawn = new Sprite(pieceOf(texture, laid.cut));
   drawn.setSize(laid.drawn.width, laid.drawn.height);
   drawn.position.set(laid.drawn.x, laid.drawn.y);

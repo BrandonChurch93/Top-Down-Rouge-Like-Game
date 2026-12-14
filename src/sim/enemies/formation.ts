@@ -34,7 +34,7 @@ import { CLOCKWISE, addHazard } from '../contract/index';
 import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import { hypot } from '../../core/math';
 import { enemyCardNumber, landRuleAttackNumber, proseNumber } from '../../data/index';
-import { measure, rosterBody } from './bodies';
+import { rosterBody } from './bodies';
 import type { Gait, Host, LandRule } from './frame';
 import { bagOf, inLesson, keysOf } from './hand';
 import { inView, ruleCap } from './landrule';
@@ -83,22 +83,16 @@ const onLand = (state: State, ctx: Ctx): boolean => onRuleLand(state, ctx, CARRI
  */
 export const GRID_AXES: readonly Vec[] = [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: -1 }];
 
-/** A length of the card's When, by its place among the lengths of that field. */
-function whenLength(n: number): number {
-  const v = measure(cardOf(CARD), 'When', 'L', n);
-  if (v === null) throw new Error(`The card "${CARD}" holds no length ${n} in its When`);
-  return v;
-}
-
 /**
- * The rule's measures (l.605). PICK (the data names `from_L` and `to_L` of the card's When and holds its
- * two sideways bounds as `within_L` twice, unclear by name): the Cantor's bound is read as the second length
- * of the When ("within 0.45 L sideways of the rider") and the Lancer's as the fourth ("within 0.60 L sideways
- * of its lane centre"), by place as the frame reads a card outside the view (bodies.ts, CARD_READS). To
- * undo: the two places below, when the data names them.
+ * The rule's measures (l.605). The Cantor's sideways bound ("within 0.45 L sideways of the rider") and the
+ * Lancer's ("within 0.60 L sideways of its lane centre") are asked of the data by their names
+ * (views.landRuleAttacks, `boltSide_L` and `ramSide_L`, `landRuleAttackNumber`; the map's row O3161), not
+ * read by their place among the lengths of the card's When, where the data held both as `within_L`
+ * (tests/sim/enemies/land-rule-measures-by-name.test.ts). The Lancer's two reaches are the card's own
+ * `from_L` and `to_L`.
  */
 export function formationMeasures(): { boltSide: number; ramSide: number; ramFrom: number; ramTo: number } {
-  return { boltSide: whenLength(1), ramSide: whenLength(3), ramFrom: enemyCardNumber(CARD, 'When', 'from_L'), ramTo: enemyCardNumber(CARD, 'When', 'to_L') };
+  return { boltSide: landRuleAttackNumber(CARD, 'boltSide_L'), ramSide: landRuleAttackNumber(CARD, 'ramSide_L'), ramFrom: enemyCardNumber(CARD, 'When', 'from_L'), ramTo: enemyCardNumber(CARD, 'When', 'to_L') };
 }
 
 /**

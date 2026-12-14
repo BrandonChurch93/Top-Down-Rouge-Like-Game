@@ -77,8 +77,8 @@ describe('WorldPainter.wholeOverFoes, read by the scene', () => {
         const s = b.solid.shape;
         // Behind it: north of the anchor, its whole picture inside the solid's (the picture holds it with room to spare, or this proves nothing).
         const behind = placeBody(b.state, PHASE_1_BODIES[0]!, s.x, s.y - s.r * 2);
-        expect(drawnHeightL(behind.radius)).toBeLessThan(WIDE * s.r);
-        expect(drawnHeightL(behind.radius)).toBeLessThan((HIGH - 2) * s.r);
+        expect(drawnHeightL(behind.radius)).toBeLessThan(Math.min(WIDE, HIGH - 2) * s.r);
+        // PICK (ONE bound for the two ways: WIDE and HIGH - 2 are one number here, and the scene takes a body's picture as wide as it is high, model.ts bodyBox): the lesser of the solid's width and of its height over the body's feet. To undo: the two expects of the text b07fdf28.
         const list = settle(b);
         const solids = solidsOf(list);
         expect(solids.length).toBe(1);

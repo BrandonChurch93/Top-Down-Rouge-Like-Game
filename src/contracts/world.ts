@@ -161,6 +161,18 @@ export interface WorldItem {
    * it is nought. A painter that does not read it lays the body as before the word.
    */
   readonly moveAngle?: number | undefined;
+  /**
+   * kind shape (the effects' painter's ask of Dec 13, 2026, 7:54:10 AM MT; the keeper's row O3674; the lead's
+   * ruling scene248 of Dec 13, 2026, 7:56 AM MT, YES as a working pick): on a weapon's shape that is a sector
+   * whose `arc` is pi or more, the angle that shape had on the first tick the scene listed it, in radians as
+   * `angle` is, the same on every picture of its life and of the steps it is listed on after it left the
+   * rules' list. Written by the scene; a reader reads it and never writes it. `angle` stays the rules' own on
+   * every tick. Absent on every other shape and every other kind. A round begun straight to the right is
+   * told as 0, so a reader asks whether the word is there, never whether it is nought. A painter that does
+   * not read it lays the shape as before the word. Where the scene first lists a shape in the middle of its
+   * life (a ride taken up again), the word is the angle of that tick. To undo: the field line and its comment.
+   */
+  readonly firstAngle?: number | undefined;
   readonly arc: number;
   /**
    * 1: it looks to the right; -1: to the left. On a ring of the look `shuffleDust` (see `look`): the sign of
@@ -289,6 +301,8 @@ export interface WorldItem {
   readonly sinceBefore?: number | undefined;
   readonly hitAt?: number | undefined;
   readonly sweepAt?: number | undefined;
+  readonly sweepFacing?: 1 | -1 | undefined;
+  readonly sweepAngle?: number | undefined;
   readonly flinchAt?: number | undefined;
   readonly deadAt?: number | undefined;
   /**
@@ -540,12 +554,21 @@ export interface WorldItem {
    * (game-plan/BALANCE-weapons.md l.124: a cut on the knight's left sweeps from his left to his right, the
    * cut on his right mirrors it, a whole round turns clockwise), told by the sector's middle beside the
    * knight's facing of the same tick; 1 on every other shape.
+   * The sense is said once: it is that of the first tick the scene listed the shape, the same on every tick
+   * and every picture of its life and of the steps it is listed on after it left the rules' list, however
+   * the knight turns under it (row O3669; a cut laid on the arc of its tell says its tell's: model.ts,
+   * senseFirstSeen).
    * A shape that follows the knight lies between two ticks as he does. A shape gone from the rules' list
-   * is listed on, where it last was, for a short time of the scene's (kinds.ts, SHAPE_KEPT_S; but one sort
-   * (kit/REQUESTS.md R91): a mutation line's circle whose first tick is its last is listed on the very
-   * ticks a burst born on its tick is, ticksOf(LIFE_S.burst)), with `endAt` the last tick it was in the
-   * list, `keptUntil` (below) the last tick the scene lists it and `t` 1: a painter fades it by `sink.now`
-   * less `endAt`. `endAt` is absent while it is in the list. `liveAt` is absent.
+   * is listed on, where it last was, for a short time of the scene's (kinds.ts, SHAPE_KEPT_S; but two sorts
+   * have a time of their own. One (kit/REQUESTS.md R91): a mutation line's circle whose first tick is its
+   * last is listed on the very ticks a burst born on its tick is, ticksOf(LIFE_S.burst). The other (row
+   * O2866 of work/OWED.md; held by tests/scenes/level/stone-spent-kept.test.ts): a circle whose `look` is
+   * the weapon `rune_stones`' own (kinds.ts, isSpentStone: that `look` and `shape` 'circle'; an evolved
+   * stone's look is none of it, nor a lane of that look: both keep the short time), gone from the list at
+   * a hit or on its told last tick, is listed on the ticks of the sound the data lays on that weapon's
+   * beat `end` (kinds.ts, stoneSpentTicks: ticksOf of that cue's length)), with `endAt` the last tick it
+   * was in the list, `keptUntil` (below) the last tick the scene lists it and `t` 1: a painter fades it by
+   * `sink.now` less `endAt`. `endAt` is absent while it is in the list. `liveAt` is absent.
    * TWO SHAPES OF THE SCENE'S OWN, EACH FROM A BEAT OF THE RULES (row O2500 of work/OWED.md; the lead's ruling
    * of Dec 9, 2026, 9:20 PM MT, one row for both). The rules send the beat (weaponFired of
    * src/sim/contract/events.ts) and lay no shape for it; the scene lists an item of the kind shape that is
@@ -568,14 +591,25 @@ export interface WorldItem {
    * of the look `mutation_holy` are not kept as every shape of one tick is: from the sweep's tick (the
    * rider's `sweepAt`) they are listed on every step before the knight's wing begins to close (the steps of
    * the rider's cue of the wing less its closing share, read from the rider's rig: kinds.ts, wingOpenSteps),
-   * each listed anew on each picture as the rules would lay it there: from the knight's shown place out
-   * across his way of that step, as long and as wide as the rules laid it; the rules' `id`, `form` and
+   * each listed where the rules laid it on the sweep's tick, from the knight's place and way of that tick,
+   * the same on every picture of that life, as long and as wide as the rules laid it (the lead's fx174 (1)
+   * of Dec 13, 2026, 6:16 AM MT, row O2121 of work/OWED.md: no longer anew from his shown place across his
+   * way of each step); the rules' `id`, `form` and
    * `value`; `state` live; `stateSince` the sweep's tick, `until` the step the wing begins to close, on which
    * it is listed no more, `t` the share of that life gone (0 on the sweep's tick, under 1 on its last
    * picture); `endAt` and `keptUntil` absent. It lies on the ground under the danger marks and is not of the
    * ground looks' capped layer. It runs out on the gate's ticks where the world stands: `stateSince` and
    * `until` are then earlier by the gate's ticks the world has stood since the sweep, as `sweepAt` is. Under
    * Flashing reduced and off nothing of this is listed: the boxes are given as every shape of one tick.
+   * THE TWO WORDS OF A SWEEP'S BOX (fx174 (1)(b); the lead's scene242 of Dec 13, 2026, 6:45 AM MT):
+   * `sweepFacing`, his facing as drawn, 1 or -1 as the rider's item's `facing` is, and `sweepAngle`, his way
+   * on the ground, in radians as `angle` is and as the block item of `unbroken_charge` says its `angle`;
+   * both of the sweep's tick and the same on every picture the box is listed in, under every word of
+   * Flashing: on the lit boxes, and on the one-tick box of reduced and off on its tick and while it is kept.
+   * A box of the look that is of no sweep says neither. Absent on every other look and every other kind; a
+   * way straight to the right is told as 0, so a reader asks whether the word is there, never whether it
+   * is nought. The box's `facing` and `angle` stay what they are on every box. To undo: the two field lines
+   * and these sentences.
    * WHILE THE WORLD STANDS (a hand, a pause, a chest: the gate's tick goes on, the world's does not, and
    * `sink.now` stands with the world; T51, the lead's ruling of Dec 6, 2026, 2:10 AM MT, turned by his
    * order of Dec 7, 2026, 2:23 AM MT: "a look of a shape stands by the WORLD's ticks while the world
@@ -1014,6 +1048,18 @@ export interface WorldItem {
    */
   readonly by?: string | undefined;
   /**
+   * WHERE THE PRINTED LINE OF A MISSILE ENDS (row O3844; the effects painter's ask for row O2569; the lead's
+   * scene250 of Dec 13, 2026, 5:52 PM MT, a working pick). On an item of kind `shot` whose hazard carries a
+   * printed footprint that is a lane (a capsule, or a box read as the capsule that lies in it): the farthest
+   * place of that printed line along the missile's way, its round end counted, in L, in the axes of `x`
+   * and `y`. It is of the line and not of the flight: the same at every share of a tick. Absent where the
+   * hazard prints no line, where the print is no lane, and on every other kind. By it a painter may end the
+   * missile's picture where the told line ends. A painter that does not read it lays the missile as before
+   * the word. Written by the scene from the rev that fills it; before it no shot says one. A reader reads
+   * it and never writes it. To undo: the key and the clause.
+   */
+  readonly lineEnd?: { readonly x: number; readonly y: number } | undefined;
+  /**
    * The path of a bolt of several pieces (the round after T53; the lead's ruling of Dec 6, 2026, 1:00 PM
    * MT, point 5, the file lent by name at 1:04 PM MT for this one word; the scene builder's sentence of
    * 1:00 PM MT and his (A) of 1:05 PM MT): the middle line of the one drawn thing as places on the ground
@@ -1152,6 +1198,26 @@ export interface WorldItem {
   readonly heldSince?: number | undefined;
   readonly heldUntil?: number | undefined;
   /**
+   * kind enemy, a living body: the ticks it has stood held since its `since` (row O3617 of work/OWED.md; the
+   * giants' painter's ask; the lead's ruling pr293 of Dec 13, 2026, 5:23 AM MT, the file lent by name for
+   * this one word). A held tick is a tick the scene was ticked with, after the tick of `since`, on which the
+   * rules hold the body (Enemy.stunUntil past the tick, as `heldSince` reads it). Raised by one on each such
+   * tick; `since` itself never moves for a hold. On the item listed for a held tick the count already holds
+   * that tick, and it is the same number in every picture of that tick (the giants' painter's word of Dec
+   * 13, 2026, 6:10 AM MT). Absent is 0. A reader of an arrival takes it off `sink.now`
+   * less `since`: the arrival stands still through a hold and goes on after it, and what is left is never
+   * under 0. Written by the scene from what the rules show; no rule reads it.
+   * SETTLED OTHERWISE than pr293 (2) reads it ("never lowered while the body lives"), as that ruling leaves
+   * to the giants' painter and the scene builder: the count is of THIS `since`. Where the rules give a
+   * living body a new one (an elite brought back, src/sim/enemies/index.ts; a burrower come up,
+   * src/sim/enemies/burrower.ts) the count begins anew at 0, else the new arrival would be read late.
+   * While the same `since` stands it is never lowered.
+   * Absent also: a body with no `since`, a dead body, an item of a scene that was not ticked with the
+   * state, and every other item.
+   * To undo: this word, its carry in src/scenes/level/kinds.ts and model.ts, and the count in bodies.ts.
+   */
+  readonly heldTicks?: number | undefined;
+  /**
    * The fox's dust trail (the lead's row of Dec 6, 2026, 1:14 PM MT, the file lent by name for this
    * second word; the marks painter's sentence and his yes on the shape, 1:19 PM MT). On an item of the
    * row `warning` with the look `trail` alone: the places the Runner will stand on, in L of the world,
@@ -1165,6 +1231,27 @@ export interface WorldItem {
    * then y; this is a list of places a body will stand on.
    */
   readonly path?: readonly { readonly x: number; readonly y: number }[] | undefined;
+  /**
+   * The roots under the horse at the Hollow Sentinel's seam (the keeper's row O3450; the scene
+   * builder's picks of Dec 12, 2026, 7:31 PM MT; the marks painter's yes on the name and the shape,
+   * 7:35 PM MT; game-plan/boss-cards/LA2-blackwood-weald.md l.33). On a warning whose `look` is the
+   * seam's alone (src/sim/boss/breaker-la2.ts, SEAM_KIND), from the first tick its `state` says
+   * 'crossed': one list of places or two, in L of the world. `roots[0]` is the first root, the
+   * rider's places since the `stateSince` of 'crossed'; `roots[1]` is the second root, his places
+   * since the `stateSince` of 'returned', and absent until that state. In each list the oldest place
+   * is first. The growing list is `roots[0]` while the state is 'crossed' and `roots[1]` after: its
+   * last place is the rider's place on this picture. From the return `roots[0]` stands and grows no
+   * more: its last place is the rider's at that `stateSince`, the first of `roots[1]`. The scene
+   * keeps the places itself (the rules hold no track of him: the seam's own state keeps its
+   * crossings alone) and begins them anew at a take-up of a stored run. A place is kept only at a
+   * step of `rider_body_radius_L` from the one kept before it, so the lists are bounded by the
+   * scene's step. They end with the item, at its `until`. Absent before the first crossing and on
+   * every other look. A list of fewer than two places: the painter lays nothing for it.
+   * No builder of the scene lists it yet and no painter reads it yet. It is not `path`: that is the
+   * places a body will stand on, as the rules hold them; these are places the rider has stood on, as
+   * the scene saw them.
+   */
+  readonly roots?: readonly (readonly { readonly x: number; readonly y: number }[])[] | undefined;
   /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
    * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's
@@ -1207,6 +1294,34 @@ export interface WorldItem {
    * the edge it stands on. Absent on both in a state that has no bounds.
    */
   readonly bounds?: { readonly x0: number | null; readonly y0: number | null; readonly x1: number | null; readonly y1: number | null } | undefined;
+  /**
+   * kind shape, a stamp of a trail: the Fire line's, the look `mutation_fire` with the shape `capsule` (the
+   * keeper's row O2797, the effects' painter's ask of Dec 13, 2026, 4:50 AM MT; the lead's ruling scene239
+   * of 5:15 AM MT, his yes by path for this word and `nth` alone). Which of the stamp's two ends is joined
+   * to a neighbour of its own unbroken run that the rules list on the picture's tick: `near` the end toward
+   * the stamp laid before it (the item's `x`, `y`), `far` the end toward the stamp laid after it (`x2`,
+   * `y2`), `both`, `none`. It says what stands at the step of the picture: an end whose neighbour has run
+   * out is no longer joined (scene239 (3) (d)), though the scene may list that neighbour a short time more.
+   * Given by the scene from the shapes the rules list (a stamp begins where the one before it ended; the
+   * first of a run begins where it ends: src/sim/weapons/mutation.ts, fire). No rule reads it, no stored
+   * ride moves by it. Read by the effects' painter; a reader reads it and never writes it.
+   * Absent: every item that is no stamp of a trail, and a stamp of a picture whose tick the scene was not
+   * told; a painter that reads none draws as before the word.
+   * To undo: this word and its carry taken out (src/scenes/level/kinds.ts, DrawItem.joined; model.ts,
+   * stampWords).
+   */
+  readonly joined?: 'none' | 'near' | 'far' | 'both' | undefined;
+  /**
+   * kind shape, a stamp of a trail, beside `joined` (the same row and ask; the lead's ruling scene239 (2):
+   * "nth, not row"): the stamp's number in its unbroken run, counted from 0 at the run's first stamp; a
+   * stop begins a new run at 0. It does not change while the stamp is listed: when older stamps run out
+   * the rest are NOT counted anew (scene239 (3) (c)). Counted by the scene once, on the tick it first sees
+   * the stamp (model.ts, countStamp). No rule reads it, no stored ride moves by it. Read by the effects'
+   * painter; a reader reads it and never writes it. Absent where `joined` is.
+   * To undo: this word and its carry taken out (src/scenes/level/kinds.ts, DrawItem.nth; model.ts,
+   * countStamp, stampWords).
+   */
+  readonly nth?: number | undefined;
 }
 
 /**
@@ -1219,11 +1334,22 @@ export interface WorldItem {
  * about. ONE part of the picture. No `p0`, no `p1`. (The scene's builder's sentence of Dec 7, 2026, 5:38 AM
  * MT, asked by the marks' painter, MARKS 109: the faded ends of a mark's rim, one part an end in place of
  * three steps; the lead's row of Dec 7, 5:20 AM MT.)
+ * fadeCut: the box as `fade` lies, the ramp of the WHOLE box unchanged under it, with its ends cut aslant.
+ * boxCut: its flat twin, the box as `box` lies, one strength all over, with the same cut. For both, `p0` is
+ * the NEAR end (x = -1/2) and `p1` the FAR end (x = +1/2): how far ONE corner of that end is drawn in toward
+ * the middle, along x, as a share of the length. A plus number draws in the corner at y = +1/2, a minus
+ * number the corner at y = -1/2; 0 or absent is a square end, so both 0 is the picture of `fade` or of `box`.
+ * The cut only takes away: no corner lies past either end, and two corners of one side that would cross are
+ * held where they meet. A negative `sx` turns the shape about in x alone, as it does `fade`: `p0` stays the
+ * end where the strength is whole, and a plus number still draws in the corner at y = +1/2. Any numbers; the
+ * scene makes an outline for each pair asked. (The lead's pr289 (1) and scene253 of Dec 13, 2026, 6:57 PM
+ * MT, row O3598: the form settled by the scene's builder with the marks' painter, for a fade that goes
+ * round a bend in more runs than one. To undo: the two names and these words.)
  */
 export type WorldShape =
   | 'disc' | 'discBig' | 'half' | 'edge' | 'edgeThin' | 'dash' | 'arena' | 'box' | 'tri' | 'diamond' | 'tile0' | 'tile1' | 'tile2'
   | 'd0' | 'd1' | 'd2' | 'd3' | 'd4' | 'd5' | 'd6' | 'd7' | 'd8' | 'd9'
-  | 'annulus' | 'sector' | 'fade';
+  | 'annulus' | 'sector' | 'fade' | 'fadeCut' | 'boxCut';
 
 /**
  * Where a painter (and a row of the scene) lays its parts. The parts are drawn in the order they were laid,

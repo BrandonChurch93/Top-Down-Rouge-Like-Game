@@ -324,6 +324,22 @@ try {
     if (w.outside.length) failed = true;
     await w.context.close();
   }
+  if (typeof a.shotscan === 'string') {
+    // --shotscan 600,9000 [--level 1.6]: a SEARCH, no picture: rides the first window's run and says, shooter by shooter (the body of the data that loosed
+    // each missile, dev.ts watchShots), the ticks its missiles first stood live; <out>/shotscan-<window>.json holds every one. For a strip of a shot by --keys.
+    const [from, to] = a.shotscan.split(',').map(Number);
+    const w = await open(names[0]);
+    let got = null;
+    for (let t = from; t <= to; t += 600) got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [Math.min(t, to)]);
+    if (!got || got.tick < to) got = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [to]);
+    const begun = await w.page.evaluate(() => window.effectsDev.shotsBegun());
+    const by = new Map();
+    for (const b of begun) { const k = `${b.body || 'no shooter'} r ${b.r}`; by.set(k, [...(by.get(k) ?? []), b.tick]); }
+    console.log(`effects still: the ride stands at tick ${got.tick} (${got.end}), ${got.enemies} bodies`);
+    for (const [k, ticks] of by) console.log(`effects still: ${k}: ${ticks.length} missiles, first live at ${[...new Set(ticks)].slice(0, 12).join(' ')}, last ${[...new Set(ticks)].slice(-6).join(' ')}`);
+    writeFileSync(at(`${OUT}/shotscan-${names[0]}.json`), JSON.stringify({ window: names[0], seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[names[0]] ?? null, from, to, end: got.end, tick: got.tick, begun }, null, 1) + '\n');
+    await w.context.close();
+  }
   if (typeof a.shapes === 'string') {
     // --shapes 600,15000: rides the wide window's run and says, weapon by weapon, the ticks its shapes began at
     const [from, to] = a.shapes.split(',').map(Number);
@@ -2125,6 +2141,17 @@ try {
     const lays = a.keys.split(',').map((x) => { const [t, w] = x.split(':'); const [what, own] = w.split('@'); return { tick: Number(t), what, after: own ? own.split('+').map(Number).sort((p, q) => p - q) : null }; }).sort((x, y) => x.tick - y.tick);
     const after = (typeof a.after === 'string' ? a.after : '2,5').split(',').map(Number).sort((x, y) => x - y);
     const bare = a.bare === true || a.bare === 'true';
+    // --keeplooks fireball,comet_flail: the shapes of those looks too are written beside each still as the scene lists them (shapesListed: the look, the size in L, the
+    // place in the picture's own px): a strip of a weapon the RIDE ITSELF fires (--starter), with nothing laid by the page (--bare and any key word), reads its circle from them
+    const keepLooks = typeof a.keeplooks === 'string' ? a.keeplooks.split(',') : [];
+    // --keepshots: the missiles in flight too are written beside each still as the scene lists them (dev.ts, shotsListed: the ground place of each head in the picture's
+    // own px, its radius in L, its way, the way flown and whose missile the scene says it is, WorldItem.by): a strip of an enemy's shot of the RIDE ITSELF reads its place
+    // from them. --noshots with it: the same ride and pictures WITHOUT the missiles (dev.ts, shotsHide; <...>-noshots.png): the still a script sets beside the first to
+    // find the shot's own paint on the DRAWN picture. NOT FOR A MISSILE THAT CARRIES ITS OWN LANE (the Runner's knife, a `boltLine`'s mark): the missile's hazard is left
+    // out of the copy the scene is shown, and its lane, that hazard's mark, goes with it (MEASURED Dec 11, 2026, between 5:23 PM and 5:28 PM MT: about 199,000 px of each flight still of the
+    // Fox's flick). The twin of such a missile's own paint is a local trial whose painter lays nothing (assets-src/fx-knife/lane_sheet.py, NONE).
+    const keepShots = a.keepshots === true || a.keepshots === 'true';
+    const hideShots = keepShots && (a.noshots === true || a.noshots === 'true');
     for (const name of names) {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
@@ -2134,6 +2161,7 @@ try {
       const keysReduce = a.scenereduce === true || a.scenereduce === 'true';
       const keysFlashing = typeof a.flashing === 'string' ? a.flashing : null;
       if (keysReduce || keysFlashing) await w.page.evaluate(([r, f]) => window.effectsDev.sceneMotion(r, f), [keysReduce, keysFlashing]);
+      if (hideShots) await w.page.evaluate(() => window.effectsDev.shotsHide(true));
       const said = [];
       for (const l of lays) {
         const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [l.tick]);
@@ -2152,15 +2180,15 @@ try {
           : await w.page.evaluate(([f]) => window.effectsDev.flashHere(f), [[l.what]]);
         for (const k of l.after ?? after) {
           await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [l.tick + k]);
-          const shot = await w.page.evaluate(() => { window.effectsDev.show(0); return { url: window.effectsDev.png(0), rider: window.effectsDev.riderNow(), shapes: window.effectsDev.shapesListed(), bodies: window.effectsDev.bodies() }; });
-          const file = `${OUT}/keys-${name}-t${l.tick}-${l.what}-a${k}${bare ? '-bare' : ''}.png`;
+          const shot = await w.page.evaluate(() => { window.effectsDev.show(0); return { url: window.effectsDev.png(0), rider: window.effectsDev.riderNow(), shapes: window.effectsDev.shapesListed(), bodies: window.effectsDev.bodies(), shots: window.effectsDev.shotsListed() }; });
+          const file = `${OUT}/keys-${name}-t${l.tick}-${l.what}-a${k}${bare ? '-bare' : ''}${hideShots ? '-noshots' : ''}.png`;
           const bytes = pngBytes(shot.url);
           writeFileSync(at(file), bytes);
-          said.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), window: name, width: w.width, height: w.height, tick: l.tick + k, laidAt: l.tick, what: l.what, after: k, bare, riderAtLay: at0, rider: shot.rider, laid, shapes: shot.shapes.filter((x) => String(x.look ?? '').startsWith('mutation_')), bodies: shot.bodies });
+          said.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), window: name, width: w.width, height: w.height, tick: l.tick + k, laidAt: l.tick, what: l.what, after: k, bare, riderAtLay: at0, rider: shot.rider, laid, shapes: shot.shapes.filter((x) => String(x.look ?? '').startsWith('mutation_') || keepLooks.includes(String(x.look ?? ''))), bodies: shot.bodies, ...(keepShots ? { shots: shot.shots, noShots: hideShots } : {}) });
           console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${l.tick + k}`);
         }
       }
-      writeFileSync(at(`${OUT}/keys-${name}${bare ? '-bare' : ''}.json`), JSON.stringify({ seed, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, by: bare ? 'nothing laid' : 'the dev page, into a copy of the list of shapes: no ride reaches the stages; the bodies are not moved and nobody is frozen', stills: said }, null, 1) + '\n');
+      writeFileSync(at(`${OUT}/keys-${name}${bare ? '-bare' : ''}${hideShots ? '-noshots' : ''}.json`), JSON.stringify({ seed, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, by: bare ? 'nothing laid' : 'the dev page, into a copy of the list of shapes: no ride reaches the stages; the bodies are not moved and nobody is frozen', stills: said }, null, 1) + '\n');
       await w.context.close();
     }
   }
@@ -2235,7 +2263,7 @@ try {
       if (sceneReduce || word !== 'on') await w.page.evaluate(([r, f]) => window.effectsDev.sceneMotion(r, f), [sceneReduce, word === 'on' ? null : word]);
       const unlit = typeof a.unlit === 'string' ? a.unlit.split(',').filter(Boolean) : [];
       const unlitLooks = unlit.length ? await w.page.evaluate(([l]) => window.effectsDev.unlightShapes(l), [unlit]) : [];
-      // --calm spark:reduced,number:mute,enemy:noflash: every thing of those KINDS painted by its own painter handed the word `reduced`, by nothing, or (a
+      // --calm spark:reduced,spark:off,number:mute,enemy:noflash: every thing of those KINDS painted by its own painter handed the word `reduced` or `off`, by nothing, or (a
       // body) as if not just hit (dev.ts, calmKinds), all else as it is: the run beside the run without tells whose paint a count was, another owner's too.
       const calm = typeof a.calm === 'string' ? a.calm.split(',').filter(Boolean) : [];
       const calmed = calm.length ? await w.page.evaluate(([l]) => window.effectsDev.calmKinds(l), [calm]) : [];

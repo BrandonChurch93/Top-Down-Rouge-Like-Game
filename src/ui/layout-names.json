@@ -1,0 +1,442 @@
+{
+ "tails": ["computer","computer_t125","computer_t150","ipad","ipad_t125","ipad_t150","sideways_phone","sideways_phone_t125","sideways_phone_t150","upright_phone","upright_phone_t125","upright_phone_t150"],
+ "screens": {
+  "abandon_confirm": {
+   "abandon": "xxxxxxxxxxxx",
+   "abandon_and_ride": "xxxxxxxxxxxx",
+   "focus_cancel": "xxxxxxxxxxxx"
+  },
+  "app_icon": {
+   "icon": "xxx---------"
+  },
+  "banish_confirm": {
+   "banish_carried": "xxxxxxxxxxxx",
+   "banish_carried_not_approved": "xxxxxxxxxxxx",
+   "banish_new": "xxxxxxxxxxxx",
+   "banish_new_not_approved": "xxxxxxxxxxxx"
+  },
+  "boss_bar": {
+   "bar_dread": "xxxxxxxxxxxx",
+   "bar_giant": "xxxxxxxxxxxx",
+   "bar_level_clear": "xxxxxxxxxxxx",
+   "bar_lord_guarded": "xxxxxxxxxxxx",
+   "bar_lord_phase": "xxxxxxxxxxxx",
+   "bar_runner_escaping": "xxxxxxxxxxxx",
+   "bar_runner_got_away": "xxxxxxxxxxxx",
+   "bar_runner_paused": "xxxxxxxxxxxx",
+   "bar_runner_running": "xxxxxxxxxxxx",
+   "bar_twin": "xxxxxxxxxxxx"
+  },
+  "boss_warning": {
+   "warning_boss": "xxxxxxxxxxxx",
+   "warning_giant": "xxxxxxxxxxxx"
+  },
+  "buy_confirm": {
+   "focus_trap": "xxxxxxxxxxxx",
+   "found_weapon_over_loadout": "xxxxxxxxxxxx",
+   "found_weapon_over_store": "xxxxxxxxxxxx",
+   "look": "xxxxxxxxxxxx",
+   "look_banners_not_approved": "xxxxxxxxxxxx",
+   "look_card_frames_not_approved": "xxxxxxxxxxxx",
+   "look_dyes_not_approved": "xxxxxxxxxxxx",
+   "look_horse_cloth_not_approved": "xxxxxxxxxxxx",
+   "single_purchase": "xxxxxxxxxxxx",
+   "starter_weapon": "xxxxxxxxxxxx",
+   "upgrade_rank": "xxxxxxxxxxxx"
+  },
+  "campaign_ending": {
+   "ending": "xxxxxxxxxxxx"
+  },
+  "chest": {
+   "chest_burst": "xxxxxxxxxxxx",
+   "chest_lands": "xxxxxxxxxxxx",
+   "chest_lock_in": "xxxxxxxxxxxx",
+   "chest_open": "xxxxxxxxxxxx",
+   "chest_overflow": "xxxxxxxxxxxx",
+   "chest_peak_five": "xxxxxxxxxxxx",
+   "chest_peak_one": "xxxxxxxxxxxx",
+   "chest_peak_three": "xxxxxxxxxxxx",
+   "chest_summary_no_redraw": "xxxxxxxxxxxx",
+   "chest_summary_one": "xxxxxxxxxxxx",
+   "chest_summary_redraw_0": "xxxxxxxxxxxx",
+   "chest_summary_redraw_1": "xxxxxxxxxxxx",
+   "chest_war_chest": "xxxxxxxxxxxx"
+  },
+  "codex_achievements": {
+   "list_save_a": "xxxxxxxxxxxx",
+   "list_save_b": "xxxxxxxxxxxx",
+   "list_scrolled": "------xxxxxx",
+   "one_done": "xxxxxxxxxxxx"
+  },
+  "codex_armoury": {
+   "early": "xxxxxxxxxxxx",
+   "focus_entry": "xxxxxxxxxxxx",
+   "focus_tab": "xxx------xxx",
+   "later_reveal": "xxxxxxxxxxxx",
+   "later_reveal_recipe": "xxxxxxxxxxxx",
+   "sections_scrolled": "xxxxxxxxxxxx"
+  },
+  "codex_bestiary": {
+   "elite_entry": "xxxxxxxxxxxx",
+   "entry": "xxxxxxxxxxxx",
+   "focus_cell": "xxxxxxxxxxxx",
+   "grid": "xxxxxxxxxxxx",
+   "grid_scrolled": "xxxxxxxxxxxx",
+   "land_filter_selected": "xxxxxxxxxxxx",
+   "land_filter_selected_elite_entry_not_approved": "xxxxxx------",
+   "land_filter_selected_lord_entry_not_approved": "xxxxxx------",
+   "land_page": "xxxxxxxxxxxx",
+   "land_page_elite_entry_not_approved": "xxxxxx------",
+   "land_page_entry_not_approved": "xxxxxx------",
+   "land_page_lord_entry_not_approved": "xxxxxx------",
+   "land_page_wide_not_approved": "----------xx",
+   "land_rule_entry": "xxxxxxxxxxxx",
+   "lord_entry": "xxxxxxxxxxxx"
+  },
+  "controller_lost": {
+   "ctrl_lost_live": "xxxxxxxxxxxx",
+   "ctrl_lost_over_overlay": "xxxxxxxxxxxx"
+  },
+  "credits": {
+   "first_viewing": "xxxxxxxxxxxx",
+   "from_settings": "xxxxxxxxxxxx",
+   "from_settings_paused": "xxxxxxxxxxxx",
+   "from_settings_seen": "xxxxxxxxxxxx"
+  },
+  "defeat": {
+   "defeat_boss_ring": "xxxxxxxxxxxx",
+   "defeat_standard": "xxxxxxxxxxxx",
+   "defeat_weapon_revealed": "xxxxxxxxxxxx"
+  },
+  "delete_save": {
+   "step1": "xxxxxxxxxxxx",
+   "step2": "xxxxxxxxxxxx"
+  },
+  "end_run_confirm": {
+   "end_run_confirm": "xxxxxxxxxxxx"
+  },
+  "evolution": {
+   "evolution_m1": "xxxxxxxxxxxx",
+   "evolution_m2": "xxxxxxxxxxxx",
+   "evolution_m3": "xxxxxxxxxxxx",
+   "evolution_m4": "xxxxxxxxxxxx"
+  },
+  "evolve_fuse_choice": {
+   "choice_many_scrolling": "xxxxxxxxxxxx",
+   "choice_one_evolution": "xxxxxxxxxxxx",
+   "choice_one_fusion": "xxxxxxxxxxxx",
+   "choice_two_changes": "xxxxxxxxxxxx"
+  },
+  "found_banner": {
+   "found_banner": "xxxxxxxxxxxx"
+  },
+  "fusion": {
+   "fusion_m1": "xxxxxxxxxxxx",
+   "fusion_m2": "xxxxxxxxxxxx",
+   "fusion_m3": "xxxxxxxxxxxx",
+   "fusion_m4": "xxxxxxxxxxxx"
+  },
+  "hud": {
+   "hud_chest_arrow": "xxxxxxxxxxxx",
+   "hud_guide_arrows_off": "xxxxxxxxxxxx",
+   "hud_levelups_waiting": "xxxxxxxxxxxx",
+   "hud_wave": "xxxxxxxxxxxx"
+  },
+  "import_save": {
+   "focus_cancel": "xxxxxxxxxxxx",
+   "invalid": "xxxxxxxxxxxx",
+   "paste_empty": "xxxxxxxxxxxx",
+   "preview_valid": "xxxxxxxxxxxx",
+   "rejected_newer": "xxxxxxxxxxxx",
+   "rejected_unknown": "xxxxxxxxxxxx"
+  },
+  "kit_swatch": {
+   "swatch": "xxx---------"
+  },
+  "land_rules": {
+   "land_rule_la2": "xxxxxxxxxxxx",
+   "land_rule_la3": "xxxxxxxxxxxx",
+   "land_rule_la4": "xxxxxxxxxxxx",
+   "land_rule_la5": "xxxxxxxxxxxx",
+   "land_rule_la6": "xxxxxxxxxxxx",
+   "land_rule_la7": "xxxxxxxxxxxx",
+   "land_rule_la8": "xxxxxxxxxxxx"
+  },
+  "land_view": {
+   "level_cleared": "xxxxxxxxxxxx",
+   "level_cleared_found_not_approved": "xxxxxxxxxxxx",
+   "level_locked": "xxxxxxxxxxxx",
+   "level_open": "xxxxxxxxxxxx",
+   "level_open_found_not_approved": "xxxxxxxxxxxx"
+  },
+  "leave_prompt": {
+   "leave_prompt": "xxxxxxxxxxxx"
+  },
+  "level_up": {
+   "hand_fallback_only": "xxxxxxxxxxxx",
+   "hand_held_card": "xxxxxxxxxxxx",
+   "hand_pick_banish": "xxxxxxxxxxxx",
+   "hand_pick_hold": "xxxxxxxxxxxx",
+   "hand_short_one_item_heal_gold": "xxxxxxxxxxxx",
+   "hand_short_two_items_heal": "xxxxxxxxxxxx",
+   "hand_standard": "xxxxxxxxxxxx",
+   "hand_tools_used_up": "xxxxxxxxxxxx"
+  },
+  "loadout": {
+   "focus_ride_out": "xxxxxxxxxxxx",
+   "save_a": "xxxxxxxxxxxx"
+  },
+  "main_menu": {
+   "cannot_save_new_not_approved": "xxxxxxxxxxxx",
+   "cannot_save_not_approved": "xxxxxxxxxxxx",
+   "cannot_save_saved_not_approved": "xxxxxxxxxxxx",
+   "cannot_save_tooltip_codex_new_not_approved": "xxxxxxxxxxxx",
+   "cannot_save_tooltip_codex_not_approved": "xxxxxxxxxxxx",
+   "cannot_save_tooltip_new_not_approved": "xxxxxxxxxxxx",
+   "cannot_save_tooltip_not_approved": "xxxxxxxxxxxx",
+   "cannot_save_unreadable_not_approved": "xxxxxxxxxxxx",
+   "cannot_save_view_victory_not_approved": "xxxxxxxxxxxx",
+   "early_locked": "xxxxxxxxxxxx",
+   "early_new_not_approved": "xxxxxxxxxxxx",
+   "locked_row_tooltip": "xxxxxxxxxxxx",
+   "locked_row_tooltip_codex": "xxxxxxxxxxxx",
+   "other_tab_not_approved": "xxxxxxxxxxxx",
+   "other_tab_tooltip_codex_not_approved": "xxxxxxxxxxxx",
+   "other_tab_tooltip_not_approved": "xxxxxxxxxxxx",
+   "other_tab_unreadable_not_approved": "xxxxxxxxxxxx",
+   "other_tab_view_victory_not_approved": "xxxxxxxxxxxx",
+   "saved": "xxxxxxxxxxxx",
+   "saved_unreadable": "xxxxxxxxxxxx",
+   "second_tab": "xxxxxxxxxxxx",
+   "tooltip_codex_new_not_approved": "xxxxxxxxxxxx",
+   "tooltip_new_not_approved": "xxxxxxxxxxxx",
+   "view_victory": "xxxxxxxxxxxx",
+   "view_victory_not_approved": "xxxxxxxxxxxx"
+  },
+  "mount_won": {
+   "aurochs_not_approved": "xxxxxxxxxxxx",
+   "giant_boar": "xxxxxxxxxxxx",
+   "gryphon": "xxxxxxxxxxxx",
+   "longest_name": "xxxxxxxxxxxx",
+   "sabre_cat_not_approved": "xxxxxxxxxxxx",
+   "war_bear_not_approved": "xxxxxxxxxxxx",
+   "war_wolf_not_approved": "xxxxxxxxxxxx",
+   "white_hart": "xxxxxxxxxxxx"
+  },
+  "outfitter": {
+   "focus_tab_grid": "xxxxxxxxxxxx",
+   "grid_scrolled": "xxxxxxxxxxxx",
+   "locked_look": "xxxxxxxxxxxx",
+   "locked_look_lord": "---------xxx",
+   "locked_look_lord_not_approved": "xxxxxxxxx---",
+   "look_turned_not_approved": "xxxxxxxxxxxx",
+   "owned_equip": "xxxxxxxxxxxx",
+   "tab_banners": "xxxxxxxxxxxx",
+   "tab_card_frames": "xxxxxxxxxxxx",
+   "tab_dyes": "xxxxxxxxxxxx",
+   "tab_horse_cloth": "xxxxxxxxxxxx"
+  },
+  "pause": {
+   "pause_build": "xxxxxxxxxxxx",
+   "pause_focus_tab": "xxxxxxxxxxxx",
+   "pause_key_caps": "xxxxxxxxxxxx",
+   "pause_stats": "xxxxxxxxxxxx"
+  },
+  "post_revive": {
+   "post_revive_safety": "xxxxxxxxxxxx"
+  },
+  "refund_confirm": {
+   "refund": "xxxxxxxxxxxx",
+   "refund_with_saved_run": "xxxxxxxxxxxx"
+  },
+  "remap_keys": {
+   "after_reset": "xxxxxx------",
+   "after_reset_not_approved": "------xxxxxx",
+   "capture": "xxxxxx------",
+   "capture_not_approved": "------xxxxxx",
+   "capture_pad": "xxxxxx------",
+   "capture_pad_not_approved": "------xxxxxx",
+   "controller_caps": "xxxxxx------",
+   "controller_caps_alone_not_approved": "xxxxxxxxxxxx",
+   "controller_caps_nintendo": "xxxxxx------",
+   "controller_caps_nintendo_alone_not_approved": "xxxxxxxxxxxx",
+   "controller_caps_nintendo_not_approved": "------xxxxxx",
+   "controller_caps_not_approved": "------xxxxxx",
+   "controller_caps_playstation": "xxxxxx------",
+   "controller_caps_playstation_alone_not_approved": "xxxxxxxxxxxx",
+   "controller_caps_playstation_not_approved": "------xxxxxx",
+   "key_caps": "xxxxxx------",
+   "key_caps_not_approved": "------xxxxxx",
+   "list": "xxxxxx------",
+   "list_not_approved": "------xxxxxx",
+   "list_tabs_not_approved": "xxxxxxxxxxxx",
+   "swap": "xxxxxx------",
+   "swap_not_approved": "------xxxxxx"
+  },
+  "restart_confirm": {
+   "restart_confirm": "xxxxxxxxxxxx"
+  },
+  "resume_panel": {
+   "boss_note": "xxxxxxxxxxxx",
+   "discard_prompt": "xxxxxxxxxxxx",
+   "focus_resume": "xxxxxxxxxxxx",
+   "incompatible": "xxxxxxxxxxxx",
+   "over_title": "---------xxx",
+   "panel": "xxxxxxxxxxxx",
+   "tile_name": "------xxx---"
+  },
+  "revive_prompt": {
+   "revive_prompt": "xxxxxxxxxxxx"
+  },
+  "save_notices": {
+   "cannot_save_banner": "xxxxxxxxxxxx",
+   "cannot_save_first_launch": "xxxxxxxxxxxx",
+   "controller_lost_menu": "xxxxxxxxxxxx",
+   "incompatible": "xxxxxxxxxxxx",
+   "other_tab": "xxxxxxxxxxxx",
+   "other_tab_read_only": "xxxxxxxxxxxx",
+   "unreadable": "xxxxxxxxxxxx"
+  },
+  "settings": {
+   "controls_touch_only": "---xxxxxxxxx",
+   "focus_group_tab": "xxxxxxxxxxxx",
+   "focus_group_tab_forced_zero_not_approved": "---xxxxxxxxx",
+   "focus_rail_and_row": "xxxxxxxxxxxx",
+   "focus_rail_and_row_forced_zero_not_approved": "---xxxxxxxxx",
+   "group_controls_computer": "xxxxxx------",
+   "group_controls_computer_not_approved": "------xxxxxx",
+   "group_controls_keys_only_not_approved": "xxx---------",
+   "group_controls_touch": "---xxxxxxxxx",
+   "group_controls_touch_remap_not_approved": "---xxxxxxxxx",
+   "group_danger": "xxxxxxxxxxxx",
+   "group_display": "xxxxxxxxxxxx",
+   "group_gameplay": "xxxxxxxxxxxx",
+   "group_save": "xxxxxxxxxxxx",
+   "group_sound": "xxxxxxxxxxxx",
+   "save_browser_scope": "xxxxxxxxxxxx",
+   "save_cannot_save": "xxxxxxxxxxxx",
+   "save_cannot_save_export_done_not_approved": "xxxxxxxxxxxx",
+   "save_export_done": "xxxxxxxxxxxx",
+   "save_from_pause": "xxxxxxxxxxxx",
+   "save_from_pause_reason": "------xxx---",
+   "save_from_pause_reason_delete": "------xxx---",
+   "save_no_run": "xxxxxxxxxxxx",
+   "save_no_run_cannot_save_export_done_not_approved": "xxxxxxxxxxxx",
+   "save_no_run_cannot_save_not_approved": "xxxxxxxxxxxx",
+   "save_no_run_export_done_not_approved": "xxxxxxxxxxxx",
+   "save_no_run_read_only_not_approved": "xxxxxxxxxxxx",
+   "save_read_only": "xxxxxxxxxxxx",
+   "scrolled_list": "---xxxxxxxxx",
+   "slider_forced_zero": "xxxxxxxxxxxx",
+   "slider_part_full": "xxxxxxxxxxxx",
+   "stepper_choice": "xxxxxxxxxxxx",
+   "text_size_125": "-x--x--x--x-",
+   "text_size_150": "--x--x--x--x",
+   "toggle_off": "xxxxxxxxxxxx"
+  },
+  "stable": {
+   "earned_mount": "xxxxxxxxxxxx",
+   "earned_mount_stepper_not_approved": "xxxxxxxxxxxx",
+   "focus_tile_row": "xxxxxxxxxxxx",
+   "focus_tile_row_b": "xxxxxxxxxxxx",
+   "horse_cloth": "xxxxxxxxxxxx",
+   "horse_cloth_stepper": "xxxxxxxxxxxx",
+   "locked_mount": "xxxxxxxxxxxx",
+   "locked_mount_stepper_not_approved": "xxxxxxxxxxxx",
+   "mutation_preview": "xxxxxxxxxxxx",
+   "mutation_preview_stepper_not_approved": "xxxxxxxxxxxx",
+   "preview_scrolled": "---xxx------",
+   "stall_save_a": "xxxxxxxxxxxx",
+   "stall_turned_not_approved": "xxxxxxxxxxxx",
+   "tiles_scrolled": "------xxxxxx",
+   "widest_mount": "xxx---------"
+  },
+  "store": {
+   "banners_item_owned_not_approved": "xxxxxxxxxxxx",
+   "banners_item_short_gold_not_approved": "xxxxxxxxxxxx",
+   "card_frames_item_owned_not_approved": "xxxxxxxxxxxx",
+   "card_frames_item_short_gold_not_approved": "xxxxxxxxxxxx",
+   "dyes_item_achievement_locked_not_approved": "xxxxxxxxxxxx",
+   "dyes_item_owned_not_approved": "xxxxxxxxxxxx",
+   "dyes_item_short_gold_not_approved": "xxxxxxxxxxxx",
+   "focus_tab_stock_buy": "xxxxxxxxxxxx",
+   "horse_cloth_item_owned_not_approved": "xxxxxxxxxxxx",
+   "horse_cloth_item_short_gold_not_approved": "xxxxxxxxxxxx",
+   "item_achievement_locked": "xxxxxxxxxxxx",
+   "item_lord_locked": "xxxxxxxxxxxx",
+   "item_owned": "xxxxxxxxxxxx",
+   "item_short_gold": "xxxxxxxxxxxx",
+   "new_badge": "xxxxxxxxxxxx",
+   "new_badge_item_owned_not_approved": "xxxxxxxxxxxx",
+   "new_badge_item_short_gold_not_approved": "xxxxxxxxxxxx",
+   "preview_turned": "xxxxxxxxxxxx",
+   "stock_scrolled": "xxxxxxxxxxxx",
+   "tab_armour": "xxxxxxxxxxxx",
+   "tab_banners": "xxxxxxxxxxxx",
+   "tab_card_frames": "xxxxxxxxxxxx",
+   "tab_dyes": "xxxxxxxxxxxx",
+   "tab_horse_cloth": "xxxxxxxxxxxx",
+   "tab_weapons": "xxxxxxxxxxxx",
+   "text_size_125": "----------x-",
+   "text_size_150": "-----------x",
+   "weapons_found_none": "xxxxxxxxxxxx",
+   "weapons_found_none_item_owned_not_approved": "xxxxxxxxxxxx",
+   "weapons_found_none_item_short_gold_not_approved": "xxxxxxxxxxxx",
+   "weapons_item_owned_not_approved": "xxxxxxxxxxxx",
+   "weapons_item_short_gold_not_approved": "xxxxxxxxxxxx"
+  },
+  "teach_captions": {
+   "teach_first_boss": "xxxxxxxxxxxx",
+   "teach_first_boss_alt": "xxxxxxxxxxxx",
+   "teach_first_chest_summary": "xxxxxxxxxxxx",
+   "teach_first_hand": "xxxxxxxxxxxx",
+   "teach_ride": "xxxxxxxxxxxx",
+   "teach_ride_controller": "xxx---xxx---",
+   "teach_ride_controller_not_approved": "---xxx---xxx",
+   "teach_ride_keys_not_approved": "---xxxxxxxxx",
+   "teach_ride_mouse_hold": "xxx---------",
+   "teach_ride_mouse_hold_not_approved": "---xxxxxxxxx",
+   "teach_ride_mouse_point": "xxx---------",
+   "teach_ride_mouse_point_not_approved": "---xxxxxxxxx",
+   "teach_second_hand": "xxxxxxxxxxxx"
+  },
+  "title": {
+   "first_ride": "xxxxxxxxxxxx",
+   "first_ride_cannot_save": "xxxxxxxxxxxx",
+   "first_ride_other_tab_not_approved": "xxxxxxxxxxxx",
+   "first_ride_starting": "xxxxxxxxxxxx",
+   "focus_ride": "xxxxxxxxxxxx",
+   "returning_cannot_save_not_approved": "xxxxxxxxxxxx",
+   "returning_main": "xxxxxxxxxxxx",
+   "returning_other_tab_not_approved": "xxxxxxxxxxxx"
+  },
+  "upgrades": {
+   "first_defeat_buy": "xxxxxxxxxxxx",
+   "focus_row_buy": "xxxxxxxxxxxx",
+   "forge_save_a": "xxxxxxxxxxxx",
+   "list_scrolled": "xxxxxxxxxxxx",
+   "longest_value": "xxxxxxxxxxxx",
+   "maxed_and_owned": "xxxxxxxxxxxx",
+   "refund_none": "xxxxxxxxxxxx",
+   "short_gold": "xxxxxxxxxxxx",
+   "short_none_bought_not_approved": "xxxxxxxxxxxx",
+   "single_none_bought_not_approved": "xxxxxxxxxxxx",
+   "single_owned_not_approved": "xxxxxxxxxxxx",
+   "single_selected": "xxxxxxxxxxxx"
+  },
+  "victory": {
+   "victory_first_clear": "xxxxxxxxxxxx",
+   "victory_unopened_chests": "xxxxxxxxxxxx",
+   "victory_weapon_revealed": "xxxxxxxxxxxx"
+  },
+  "world_map": {
+   "focus_land": "xxxxxxxxxxxx",
+   "fog_lifting": "xxxxxxxxxxxx",
+   "fully_open": "xxxxxxxxxxxx",
+   "locked_land_tooltip": "xxxxxxxxxxxx",
+   "realm_save_a": "xxxxxxxxxxxx",
+   "realm_save_b": "xxxxxxxxxxxx",
+   "scrolled": "------xxxxxx"
+  }
+ }
+}

@@ -1,0 +1,191 @@
+KIT 175. tests/lands/look/title-art-loaded.test.ts ALONE on the tree of af549a91 (src/, public/assets/ui and pipeline/art/ui_kit.mjs equal to d0fd67bc's by git diff), Dec 12, 2026, 3:02 AM MT, BEFORE THE CURE: npx vitest run tests/lands/look/title-art-loaded.test.ts, exit 1.
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+stdout | tests/lands/look/title-art-loaded.test.ts > O1615 (the price: what of the Title's art is loaded): which files of art.title.* a family loads outside a ride, and what a change of family lets go > prints the figures the row owes: by family the files loaded outside a ride and their bytes, what a kit told no family would load, and the most held at a change of family
+O1615 (the price: what of the Title's art is loaded), MEASURED (the bytes: each row's width by height by 4, the sizes read from the register and held equal to the shipped files):
+computer: kit/art.title.computer.webp (1920 x 1080 px, 8,294,400 bytes (7.9 MiB)) and kit/art.title.rider.webp (1382 x 1050 px, 5,804,400 bytes (5.5 MiB)); together 14,098,800 bytes (13.4 MiB)
+ipad: kit/art.title.ipad.webp (2048 x 1536 px, 12,582,912 bytes (12.0 MiB)) and kit/art.title.rider.webp (1382 x 1050 px, 5,804,400 bytes (5.5 MiB)); together 18,387,312 bytes (17.5 MiB)
+upright_phone: kit/art.title.rider.webp (1382 x 1050 px, 5,804,400 bytes (5.5 MiB)) and kit/art.title.upright_phone.webp (945 x 2048 px, 7,741,440 bytes (7.4 MiB)); together 13,545,840 bytes (12.9 MiB)
+sideways_phone: kit/art.title.rider.webp (1382 x 1050 px, 5,804,400 bytes (5.5 MiB)) and kit/art.title.sideways_phone.webp (2048 x 945 px, 7,741,440 bytes (7.4 MiB)); together 13,545,840 bytes (12.9 MiB)
+told no family (all 9 files, what no window of the page loads): 44,876,640 bytes (42.8 MiB)
+at a change of family the old painting stays until the new has come, then goes: the most held then 26,681,712 bytes (25.4 MiB) (ipad and computer), the least 21,287,280 bytes (20.3 MiB) (upright_phone and sideways_phone)
+in a ride and at the time over one: none of them is held
+
+ ❯ tests/lands/look/title-art-loaded.test.ts (6 tests | 5 failed) 348ms
+   ❯ O1615 (the price: what of the Title's art is loaded): which files of art.title.* a family loads outside a ride, and what a change of family lets go (6)
+     × the register holds a painting for each family, of that family's window alone and of the menus, and the rider of every window; each shipped file is of its row's size 9ms
+     × by the register's rule: at the menus a family holds its own painting and the rider alone; told no family, all of them; a ride and the time over one hold none 2ms
+     × by the loader at boot: a kit told its family asks for its own painting and the rider and no other painting; a kit told none asks for all 11ms
+     × by the loader of the played page (the kit in two parts, the rest told): the same, its own painting and the rider and no other 8ms
+     × at a change of family at the menus the page tells the kit: the new family's painting is asked, the old one is let go after the new has come, the rider stays 8ms
+     ✓ prints the figures the row owes: by family the files loaded outside a ride and their bytes, what a kit told no family would load, and the most held at a change of family 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/lands/look/title-art-loaded.test.ts > O1615 (the price: what of the Title's art is loaded): which files of art.title.* a family loads outside a ride, and what a change of family lets go > the register holds a painting for each family, of that family's window alone and of the menus, and the rider of every window; each shipped file is of its row's size
+AssertionError: expected [ 'art.title.computer', …(8) ] to deeply equal [ 'art.title.computer', …(4) ]
+
+- Expected
++ Received
+
+  [
+    "art.title.computer",
+    "art.title.ipad",
++   "art.title.lettering.computer",
++   "art.title.lettering.ipad",
++   "art.title.lettering.sideways_phone",
++   "art.title.lettering.upright_phone",
+    "art.title.rider",
+    "art.title.sideways_phone",
+    "art.title.upright_phone",
+  ]
+
+ ❯ tests/lands/look/title-art-loaded.test.ts:97:18
+     95|
+     96|   it('the register holds a painting for each family, of that family\'s…
+     97|     expect(ROWS).toEqual([...FAMILIES.map((family) => paintingOf(famil…
+       |                  ^
+     98|     for (const family of FAMILIES) expect(COMMITTED.parts[paintingOf(f…
+     99|     expect(COMMITTED.parts[RIDER_ROW]!.window).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/lands/look/title-art-loaded.test.ts > O1615 (the price: what of the Title's art is loaded): which files of art.title.* a family loads outside a ride, and what a change of family lets go > by the register's rule: at the menus a family holds its own painting and the rider alone; told no family, all of them; a ride and the time over one hold none
+AssertionError: computer: expected [ 'art.title.computer', …(2) ] to deeply equal [ 'art.title.computer', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "art.title.computer",
++   "art.title.lettering.computer",
+    "art.title.rider",
+  ]
+
+ ❯ tests/lands/look/title-art-loaded.test.ts:109:65
+    107|   it('by the register\'s rule: at the menus a family holds its own pai…
+    108|     for (const family of FAMILIES) {
+    109|       expect(ofTitle(heldIn(COMMITTED, MENUS, family)), family).toEqua…
+       |                                                                 ^
+    110|       expect(ofTitle(heldIn(COMMITTED, RUN, family)), family).toEqual(…
+    111|       expect(ofTitle(heldIn(COMMITTED, OVER, family)), family).toEqual…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/lands/look/title-art-loaded.test.ts > O1615 (the price: what of the Title's art is loaded): which files of art.title.* a family loads outside a ride, and what a change of family lets go > by the loader at boot: a kit told its family asks for its own painting and the rider and no other painting; a kit told none asks for all
+AssertionError: computer: expected [ 'art.title.computer', …(2) ] to deeply equal [ 'art.title.computer', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "art.title.computer",
++   "art.title.lettering.computer",
+    "art.title.rider",
+  ]
+
+ ❯ tests/lands/look/title-art-loaded.test.ts:120:48
+    118|       const log: string[] = [];
+    119|       await kitIn(() => family, log);
+    120|       expect(since(log, NONE, 'load'), family).toEqual(own(family));
+       |                                                ^
+    121|       expect(since(log, NONE, 'unload'), family).toEqual([]);
+    122|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/lands/look/title-art-loaded.test.ts > O1615 (the price: what of the Title's art is loaded): which files of art.title.* a family loads outside a ride, and what a change of family lets go > by the loader of the played page (the kit in two parts, the rest told): the same, its own painting and the rider and no other
+AssertionError: computer: expected [ 'art.title.computer', …(2) ] to deeply equal [ 'art.title.computer', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "art.title.computer",
++   "art.title.lettering.computer",
+    "art.title.rider",
+  ]
+
+ ❯ tests/lands/look/title-art-loaded.test.ts:137:48
+    135|       await kit.rest!();
+    136|       await kit.ready;
+    137|       expect(since(log, NONE, 'load'), family).toEqual(own(family));
+       |                                                ^
+    138|       expect(since(log, NONE, 'unload'), family).toEqual([]);
+    139|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/lands/look/title-art-loaded.test.ts > O1615 (the price: what of the Title's art is loaded): which files of art.title.* a family loads outside a ride, and what a change of family lets go > at a change of family at the menus the page tells the kit: the new family's painting is asked, the old one is let go after the new has come, the rider stays
+AssertionError: computer to ipad: expected [ 'art.title.ipad', …(1) ] to deeply equal [ 'art.title.ipad' ]
+
+- Expected
++ Received
+
+  [
+    "art.title.ipad",
++   "art.title.lettering.ipad",
+  ]
+
+ ❯ tests/lands/look/title-art-loaded.test.ts:156:64
+    154|       expect(coming, `${family} to ${next}`).not.toBeNull();
+    155|       await coming;
+    156|       expect(since(log, from, 'load'), `${family} to ${next}`).toEqual…
+       |                                                                ^
+    157|       expect(since(log, from, 'unload'), `${family} to ${next}`).toEqu…
+    158|       expect(log.indexOf(`load ${at(paintingOf(next))}`), `${family} t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 passed (6)
+   Start at  10:02:07
+   Duration  2.14s (transform 53%, import 27%, tests 18%, setup 2%)
+
+
+================================================================
+THE MENDED TEST, RED BY A CHANGE BY HAND OF public/assets/ui/kit/register.json (the lead's term of kt86; each run with --fsModuleCache=false, the register put back after each by a copy, sha256 equal, in no commit), 3:03 to 3:04 AM MT:
+
+--- A FAMILY LACKS ITS LETTERING: art.title.lettering.computer told the window sideways_phone
+AssertionError: art.title.lettering.computer: expected 'sideways_phone' to be 'computer' // Object.is equality
+ ❯ tests/lands/look/title-art-loaded.test.ts:111:114
+AssertionError: computer: expected [ 'art.title.computer', …(1) ] to deeply equal [ 'art.title.computer', …(2) ]
+ ❯ tests/lands/look/title-art-loaded.test.ts:122:65
+AssertionError: computer: expected [ 'art.title.computer', …(1) ] to deeply equal [ 'art.title.computer', …(2) ]
+ ❯ tests/lands/look/title-art-loaded.test.ts:133:48
+AssertionError: computer: expected [ 'art.title.computer', …(1) ] to deeply equal [ 'art.title.computer', …(2) ]
+ ❯ tests/lands/look/title-art-loaded.test.ts:150:48
+AssertionError: computer to ipad: expected [ 'art.title.computer' ] to deeply equal [ 'art.title.computer', …(1) ]
+ ❯ tests/lands/look/title-art-loaded.test.ts:170:66
+      Tests  5 failed | 1 passed (6)
+
+--- A FAMILY HOLDS ANOTHER FAMILY'S: art.title.lettering.ipad told the window computer
+AssertionError: art.title.lettering.ipad: expected 'computer' to be 'ipad' // Object.is equality
+ ❯ tests/lands/look/title-art-loaded.test.ts:111:114
+AssertionError: computer: expected [ 'art.title.computer', …(3) ] to deeply equal [ 'art.title.computer', …(2) ]
+ ❯ tests/lands/look/title-art-loaded.test.ts:122:65
+AssertionError: computer: expected [ 'art.title.computer', …(3) ] to deeply equal [ 'art.title.computer', …(2) ]
+ ❯ tests/lands/look/title-art-loaded.test.ts:133:48
+AssertionError: computer: expected [ 'art.title.computer', …(3) ] to deeply equal [ 'art.title.computer', …(2) ]
+ ❯ tests/lands/look/title-art-loaded.test.ts:150:48
+AssertionError: computer to ipad: expected [ 'art.title.ipad' ] to deeply equal [ 'art.title.ipad', …(1) ]
+ ❯ tests/lands/look/title-art-loaded.test.ts:169:64
+      Tests  5 failed | 1 passed (6)
+
+--- EVERY FAMILY HOLDS ONE FAMILY'S: art.title.lettering.ipad told no window
+AssertionError: art.title.lettering.ipad: expected undefined to be 'ipad' // Object.is equality
+ ❯ tests/lands/look/title-art-loaded.test.ts:111:114
+AssertionError: computer: expected [ 'art.title.computer', …(3) ] to deeply equal [ 'art.title.computer', …(2) ]
+ ❯ tests/lands/look/title-art-loaded.test.ts:122:65
+AssertionError: computer: expected [ 'art.title.computer', …(3) ] to deeply equal [ 'art.title.computer', …(2) ]
+ ❯ tests/lands/look/title-art-loaded.test.ts:133:48
+AssertionError: computer: expected [ 'art.title.computer', …(3) ] to deeply equal [ 'art.title.computer', …(2) ]
+ ❯ tests/lands/look/title-art-loaded.test.ts:150:48
+AssertionError: computer to ipad: expected [ 'art.title.ipad' ] to deeply equal [ 'art.title.ipad', …(1) ]
+ ❯ tests/lands/look/title-art-loaded.test.ts:169:64
+      Tests  5 failed | 1 passed (6)
+
+--- the register put back: 6 passed (6)

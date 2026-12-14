@@ -11,7 +11,8 @@
 // A ROW: `file` the file of tests, from the repo's root; `owner` the builder who answers for it (UNKNOWN is
 // allowed in a new row until he is asked; no row of the list holds it now: the boot mark's two files are the
 // sheets' builder's by his own word, his mail of Dec 10, 2026, 11:33 AM MT, row O1932 of work/OWED.md; the
-// lords' and the bodies' builders' rows are read from their folders and reports, confirmed by neither);
+// lords' and the bodies' builders' rows are theirs by their own word too, their mails of Dec 11, 2026, 2:40 PM
+// and 2:42 PM MT, the same row);
 // `reads` what it reads, one of READS below; `why` a line of the case that brought it here.
 // TO ADD A GUARD: one mail line to the lead or to the tools' builder; no builder edits this file, so the list
 // itself cannot part at a joining. A guard that rides over a minute is named by the step as no guard: a test

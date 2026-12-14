@@ -364,7 +364,7 @@ describe('the reader of the controller reads every row of its list from what the
       const borne = [...new Set(Object.values(keys).flat().filter((cap): cap is string => cap !== null))];
       const places = borne.map((cap) => placeOf(cap, caps));
       for (const cap of borne) {
-        expect(freshHeard(placeOf(cap, caps), bindings), `${moment}: the button ${cap} while a slot listens`).toEqual([{ kind: 'heard', key: cap }]);
+        expect(freshHeard(placeOf(cap, caps), bindings), `${moment}: the button ${cap} while a slot listens`).toEqual([{ kind: 'heard', key: cap, from: CONTROLLER }]);
         expect(reader.padCap?.(placeOf(cap, caps), caps), `${moment}: the word of the cap the button ${cap} bears`).toBe(cap);
         // With no slot listening no button is handed.
         for (const g of PAD_GROUNDS) expect(fresh(placeOf(cap, caps), g, bindings).map(kindOf), `${moment}: ${cap} on the ${g.name}, no slot listening`).not.toContain('heard');

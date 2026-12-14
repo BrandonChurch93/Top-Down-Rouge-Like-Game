@@ -9,25 +9,39 @@
 // endpoint"). The lead's ruling of Dec 7, 2026, 7:14 PM MT, Q1: "a guard's blow to come counts in the boss's
 // way-out check from the first frame of that blow's tell, by its locked shape with liveAt and endAt".
 //
-// WHAT IS RIDDEN. The first plain Warlord of the data, in the real loop with the registry's own modules
-// (buildModules: the real enemies, whose toldBlows is the contract's reader; nothing is laid on it and
-// nothing answers for it), by the bed's own rider (EveryTickRider), as the roles' builder's bed rides it.
-// Beside it rides a TWIN: the same fight, the same seed, the same rider, with the one call taken off its
-// enemies' module, which the contract lets a module leave out (src/sim/contract/modules.ts, `toldBlows?`;
-// src/sim/boss/index.ts, blowsOf: "an enemies' module that has none says no blow to come"). The twin is the
-// fight as it was before the reader.
+// WHAT IS RIDDEN. A Warlord of the data, in the real loop with the registry's own modules (buildModules: the
+// real enemies, whose toldBlows is the contract's reader; nothing is laid on it and nothing answers for it),
+// by the bed's own rider (EveryTickRider), as the roles' builder's bed rides it. Beside it rides a TWIN: the
+// same fight, the same seed, the same rider, with the one call taken off its enemies' module, which the
+// contract lets a module leave out (src/sim/contract/modules.ts, `toldBlows?`; src/sim/boss/index.ts,
+// blowsOf: "an enemies' module that has none says no blow to come"). The twin is the fight as it was before
+// the reader.
 //
-// WHAT IS HELD. The two fights are the same, step by step, up to one tick. On that tick a guard of the
-// Warlord's stands in the warning of a card that lays no mark: the reader says its blow, yet to hurt. The
-// twin's Warlord, who is told of no such blow, tells its Scimitar Reave at the knight; the Warlord of the
-// real fight finds no way out for him beside that blow and plays its plain attack in the Reave's place
-// (l.145; warlord.ts, startReave and plainInstead). A boss that does not read the reader plays the twin's
-// fight to the end of the ride: no tick turns, and the clause is red.
+// THE REAVE, ON A BED THAT SETS THE STATE UP (the lead's ruling bb73 of Dec 11, 2026, 7:54 AM MT: "the Reave
+// clause moves to a bed that sets the state up and says so in its name ... the bed sets the state alone ...
+// taken from one the real fight reached ... from that state on the REAL loop and the real reader run and the
+// clause reads what they tell; no outcome is set by hand").
+// WHY: this clause was a ride, the first plain Warlord on the seed 20 on, whose lock turned on tick 3,168.
+// The mover of row O2935 (85222ae1) moved where a Warlord's guards enter; it changed no rule of the Reave,
+// and the ride met the turn no more. NO RIDE OF 75 MEETS THE REAVE'S TURN AFTER O2935 (the seeds 0 to 74 on
+// from the bed's first, each ridden beside its twin, J 143; before it, 1 of 75): a later mover that makes
+// the turn common is seen by a new search, and the clause can then go back to a ride.
+// THE BED: wayout-real-reader.reave-bed.json, written by a probe, no value typed by hand: the whole state of
+// that old ride's real fight one step before its lock (the ride of this file as it stood at a672ab73d7),
+// and the inputs its rider gave on that step. The test lays that one state on the real fight and on the
+// twin and sets nothing else: no body is moved, nothing is told and no answer is given by it. Then ONE step
+// of the real loop is taken by each, with those inputs.
+// WHAT IS HELD: as laid, the two are the same. After the step, a guard of the Warlord's stands in the
+// warning of a card that lays no mark: the reader says its blow, yet to hurt. The twin's Warlord, who is
+// told of no such blow, tells its Scimitar Reave at the knight; the Warlord of the real fight finds no way
+// out for him beside that blow and plays its plain attack in the Reave's place (l.145; warlord.ts,
+// startReave and plainInstead). A boss that does not read the reader plays the twin's step: the clause is
+// red.
 //
-// THE COMMONER CASE (the lead's order of Dec 7, 2026, 11:56 PM MT: "one clause more in the same test
+// THE COMMONER CASE, A RIDE (the lead's order of Dec 7, 2026, 11:56 PM MT: "one clause more in the same test
 // for the commoner case, a Muster Line whose first aisle the reader refuses and another aisle is taken"):
-// the first stronger Warlord of the data, ridden the same way on another seed, beside its twin. On the tick
-// the two first differ both tell the Muster Line; the first aisle asked for is the same in both; the twin
+// the first stronger Warlord of the data, ridden beside its twin from the fight's first step. The two fights
+// are the same, step by step, up to one tick. On the tick the two first differ both tell the Muster Line; the first aisle asked for is the same in both; the twin
 // takes it, the real fight is refused it and takes a later one (warlord.ts, startMuster: the aisles tried
 // in turn, ENEMIES-bosses.md l.522). The askings are watched at the frame's own hand (FRAME.wayOut, which
 // every role asks through): the watch hands each asking on and answers nothing itself.
@@ -36,18 +50,19 @@
 // frame's bag: it keeps the place the last check found (bossOwn(fight).way), which a blow to come may move
 // with no lock turned (the report of J 92 with the real reader: the kept place alone).
 //
-// THE SEEDS were found by a search (work/reports/boss_builder.md): the bed's Warlords, lands 1 and 3, plain
-// and stronger, ridden and stood still, over thirty seeds after the bed's own. Each is a ride that was met,
-// not one that was laid: a change of the enemies, the rider or the role that moves this ride may leave it
-// without such a lock, and the clause then says so in its first line; the mend is a new search, never a
+// THE MUSTER'S SEED was found by a search (work/reports/boss_builder.md): the bed's Warlords, lands 1 and 3,
+// plain and stronger, ridden and stood still, over thirty seeds after the bed's own. It is a ride that was
+// met, not one that was laid: a change of the enemies, the rider or the role that moves this ride may leave
+// it without such a lock, and the clause then says so in its first line; the mend is a new search, never a
 // softer clause. The tick of the lock is found by the test, never typed. Every number of the game is read
-// by name.
+// by name; the bed's file holds a state of the game as a stored ride does, read whole and typed nowhere.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { kitCard } from '../../../src/data/index';
 import { FRAME, bossOwn } from '../../../src/sim/boss/index';
 import { WARLORD_KEY, warlordOwn } from '../../../src/sim/boss/warlord';
 import { ticksOf } from '../../../src/sim/contract/index';
-import type { BossFight, Modules, State, ToldBlow } from '../../../src/sim/contract/index';
+import type { BossFight, InputBody, LevelId, Modules, State, ToldBlow } from '../../../src/sim/contract/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import type { Sim } from '../../../src/sim/index';
 import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
@@ -61,9 +76,24 @@ import { fightOf } from './role-helpers';
 const REAL_RIDE_MS = 240_000;
 vi.setConfig({ testTimeout: REAL_RIDE_MS });
 
-/** The seeds of the two rides: so many on from the bed's first. Seeds of the test, no number of the game. */
-const REAVE_SEEDS_ON = 20;
-const MUSTER_SEEDS_ON = 15;
+/**
+ * The seed of the Muster's ride: so many on from the bed's first. A seed of the test, no number of the game.
+ * IT IS A NEW ONE, taken because a scan shows it turns (Dec 11, 2026, 7:04 to 7:16 AM MT; the
+ * bosses' builder's record J 143): O2935 moved where a Warlord's guards enter, the ride of the seed 15 on
+ * moved with it and met no such lock any more; of the 30 seeds from the bed's first, each ridden beside its
+ * twin, the stronger Warlord's lock is turned at 4, 18 and 23 on, a Muster Line each. The step is found by
+ * the test as before; no clause is moved.
+ * NEW AGAIN (Dec 12, 2026, 12:40 to 12:48 AM MT; the bosses' builder's record J 169; the lead's bb93 and
+ * bb94): on the cut of the eighth round (13e37adf) a mover joined after this file's head moved the ride of
+ * the seed 18 on, which met no such lock any more. The same scan on the cut's own files, the 30 seeds from
+ * the bed's first, each ridden beside its twin with every line of the clause asked: the lock is turned at
+ * 0, 4, 23 and 29 on. Taken: 4 on, which turns before those movers and after them. No clause is moved.
+ */
+const MUSTER_SEEDS_ON = 4;
+
+/** The bed of the Reave's clause: the state of a ride the real fight reached, and the inputs of its next step (the header says whose). */
+interface ReaveBed { level: LevelId; fight: number; seed: number; inputs: InputBody[]; state: State }
+const REAVE_BED = new URL('./wayout-real-reader.reave-bed.json', import.meta.url);
 
 /** An asking of the way out, as the watch saw it: whose fight, the shapes handed, the answer. */
 interface Asking {
@@ -138,18 +168,45 @@ function ride(strong: boolean, seedsOn: number, askings: Asking[] = []): { turne
   return { turned: null, fought, level: where.level };
 }
 
+/**
+ * THE BED THAT SETS THE STATE UP: the real fight and its twin, each a sim of the real loop on the bed's level
+ * and seed, the bed's one state laid on both (each its own copy, over the state the sim began with). It sets
+ * the state alone; every step after is the loop's.
+ */
+function laid(): { bed: ReaveBed; real: Sim; twin: Sim } {
+  const read = (): ReaveBed => JSON.parse(readFileSync(REAVE_BED, 'utf8')) as ReaveBed;
+  const bed = read();
+  const [real, twin] = [buildModules(), withoutReader()].map((modules) => {
+    const sim = createSim({ ...start, level: bed.level, firstRun: false }, bed.seed, 'computer', modules);
+    Object.assign(sim.state, read().state);
+    return sim;
+  });
+  return { bed, real: real!, twin: twin! };
+}
+
 describe("the real reader turns a lock (the lead's order of Dec 7, 2026, 11:19 PM MT; ENEMIES-bosses.md l.144, l.145, l.485)", () => {
-  it("a Warlord's guard in the warning of its blow as the Scimitar Reave would lock: the real fight plays the plain attack, its twin with no reader tells the Reave, and the two are the same up to that tick", () => {
-    const { turned, fought } = ride(false, REAVE_SEEDS_ON);
-    expect(turned, `the real fight and its twin never differed in ${fought} ticks of the fight: the reader turned no lock`).not.toBeNull();
-    const { tick, real, twin, same } = turned!;
-    const who = real.state.boss!.fight;
+  it("ON A BED THAT SETS THE STATE UP (a state the real fight reached, laid on both; one step of the real loop from it): a Warlord's guard in the warning of its blow as the Scimitar Reave would lock: the real fight plays the plain attack, its twin with no reader tells the Reave, and the two were the same as laid", () => {
+    const { bed, real, twin } = laid();
+    // The bed's fight is the first plain Warlord of the data, under way, and the two are the same as laid.
+    const where = fightOf('Warlord', false);
+    expect([bed.level, bed.fight], "the bed's fight").toEqual([where.level, where.fight]);
+    const who = bed.fight;
+    expect(fightIn(real.state, who), 'the fight is under way as laid').not.toBeNull();
+    expect(warlordOwn(fightIn(real.state, who)!).phase, 'the Warlord as laid is in no tell').not.toBe('tell');
+    expect(real.state.hazards.filter((h) => h.owner === 'boss').length, "the Warlord's marks as laid").toBe([].length);
+    expect(seen(real.state, who), 'the two as laid').toBe(seen(twin.state, who));
+    const before = real.state.clock.tick;
+
+    // ONE STEP OF THE REAL LOOP, each with the inputs the old ride's rider gave: nothing more is set.
+    for (const sim of [real, twin]) sim.step(bed.inputs);
+    const tick = real.state.clock.tick;
+    expect(tick, 'the step is one tick').toBe(before + [bed].length);
+    expect(twin.state.clock.tick).toBe(tick);
+    expect(seen(real.state, who), 'the two after the step').not.toBe(seen(twin.state, who));
     const fight = fightIn(real.state, who)!;
     const fightTwin = fightIn(twin.state, who)!;
     expect(fight, 'the fight is under way').not.toBeNull();
     expect(fightTwin, "the twin's fight is under way").not.toBeNull();
-    expect(same, 'steps the two fights were the same before it').toBeGreaterThan([].length);
-    expect(twin.state.clock.tick).toBe(tick);
 
     // THE TWIN, told of no blow to come: the Reave is told on this tick, its cone on the field in its tell.
     const reave = kitCard('W3').name;

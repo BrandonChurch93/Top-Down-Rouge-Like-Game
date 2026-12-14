@@ -8,11 +8,25 @@
 // handed in: where a solid stands whole is where a node of the solid at full strength holds the place, and
 // where the line lies is where the picture with the line holds one node more than the same picture without.
 // No number of the game is typed: every length is a solid's own size, a setting, or a count of the test's own.
+//
+// AT EVERY LEGAL ROW OF THE VIEW (row O3289 of the keeper's list; the keeper's pick 1651 of Dec 12, 2026,
+// 8:30 PM MT: "red at another legal row of the view (field_zoom_start of src/data/settings.json) and green
+// at the row as merged"). The demo's bed is laid out by the view, so where its solids stand by one another
+// turns with the row the field starts at: each picture is asked at every row of the data's
+// field_zoom_start_choices, the one the data starts at among them, and none of them is typed.
+//
+// A SEAM OF NO WIDTH IS NO GAP (the cure of that row; the test was narrow, the scene is not touched). The cut
+// parts a ring by slices of a turn (src/world/marks/hole.ts, `round`): the slices no solid meets are laid as
+// one true sector, a met one as straight pieces, and the two share a side. A place of the test that lies ON
+// that side is held by neither piece by the last digit of a number, though the line lies at once on both
+// sides of it. So a clear place where no shape was added is asked again at a ring a hair about it: the line
+// lies there where it lies at most of the ring. A gap as wide as the hair is still a gap (the last case).
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Container } from 'pixi.js';
 import { addHazard } from '../../../src/sim/contract/index';
 import type { Hazard, Solid, State } from '../../../src/sim/contract/index';
 import type { WorldPainter } from '../../../src/contracts/world';
+import { settingNumbers } from '../../../src/data/settings';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { BARRIER, SOLID_CLASSES, STANDING_SOLIDS, blankItem } from '../../../src/scenes/level/kinds';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
@@ -75,6 +89,19 @@ function shown(scene: { root: Container }): Container[] {
 /** How many shapes of the picture hold a place. */
 const shapesAt = (nodes: Container[], p: Place): number => nodes.reduce((n, c) => n + (c instanceof pixi.Graphics && holds(c, p) ? 1 : 0), 0);
 
+/** A hair: this share of a pixel; and how many places of a ring a hair about a place are asked: counts of the test's own. */
+const HAIR = 1 / 100;
+const RING = 8;
+
+/** The places of a ring about a place, none of them straight across or straight up from it. */
+const ringOf = (p: Place, far: number): Place[] => Array.from({ length: RING }, (_, k) => {
+  const turn = ((k + 1 / 2) * 2 * Math.PI) / RING;
+  return { x: p.x + far * Math.cos(turn), y: p.y + far * Math.sin(turn) };
+});
+
+/** How many shapes the line adds at places of the test's asking, in the same picture drawn again. */
+type Asked = (places: Place[]) => number[];
+
 /** The place and its four neighbours a slack away. */
 const about = (p: Place, slack: number): Place[] => [p, { x: p.x - slack, y: p.y }, { x: p.x + slack, y: p.y }, { x: p.x, y: p.y - slack }, { x: p.x, y: p.y + slack }];
 
@@ -86,9 +113,12 @@ function mark(state: State, x: number, y: number, r: number): Hazard {
   });
 }
 
-/** The demo scene with no mark but the test's, and the solid of a class. */
-function bed(name: (typeof PHASE_1_WINDOWS)[number], cls: string): { dev: ReturnType<typeof demoScene>; so: Solid; r: number } {
-  const dev = demoScene(aspectOf(name));
+/** Every row the field may start at (the data's field_zoom_start_choices): the legal rows of the view. */
+const VIEW_ROWS = settingNumbers('field_zoom_start_choices');
+
+/** The demo scene at a row of the view, with no mark but the test's, and the solid of a class. */
+function bed(name: (typeof PHASE_1_WINDOWS)[number], cls: string, row: number): { dev: ReturnType<typeof demoScene>; so: Solid; r: number } {
+  const dev = demoScene(aspectOf(name), undefined, row);
   dev.state.hazards.length = 0;
   const so = dev.state.field.solids!.find((s) => s.class === cls)!;
   return { dev, so, r: so.shape.r };
@@ -132,17 +162,28 @@ function paintedSolids(): { source: InstanceType<Pixi['TextureSource']> } {
   return { source };
 }
 
-/** What the test holds of a picture: no line deep in a whole part of a solid, the line everywhere clear of one. */
-function judge(places: Place[], added: number[], whole: (p: Place) => boolean, faint: (p: Place) => boolean, slack: number, label: string): { deep: number; clear: number; overFaint: number } {
-  const out = { deep: 0, clear: 0, overFaint: 0 };
+/**
+ * What the test holds of a picture: no line deep in a whole part of a solid, the line everywhere clear of one.
+ * A clear place where no shape was added is asked again (`again`) at a ring a hair about it: the line lies
+ * there where it lies at most of the ring (`seam`: so many places lay on a seam of no width).
+ */
+function judge(places: Place[], added: number[], whole: (p: Place) => boolean, faint: (p: Place) => boolean, slack: number, label: string, again: Asked, hair: number): { deep: number; clear: number; overFaint: number; seam: number } {
+  const out = { deep: 0, clear: 0, overFaint: 0, seam: 0 };
+  const near = places.map((p) => about(p, slack).map(whole));
+  const bare = places.flatMap((_, i) => (near[i]!.every((w) => !w) && !(added[i]! > 0) ? [i] : []));
+  const ring = bare.length > 0 ? again(bare.flatMap((i) => ringOf(places[i]!, hair))) : [];
+  const lined = new Map(bare.map((i, k) => [i, ring.slice(k * RING, (k + 1) * RING).filter((n) => n > 0).length]));
   places.forEach((p, i) => {
-    const near = about(p, slack).map(whole);
-    if (near.every((w) => w)) {
+    if (near[i]!.every((w) => w)) {
       out.deep++;
       expect(added[i], `${label}: a line at (${p.x}, ${p.y}), where a solid stands whole`).toBe(0);
-    } else if (near.every((w) => !w)) {
+    } else if (near[i]!.every((w) => !w)) {
       out.clear++;
-      expect(added[i], `${label}: no line at (${p.x}, ${p.y}), clear of every whole part of a solid`).toBeGreaterThan(0);
+      const about = lined.get(i);
+      if (about !== undefined) {
+        expect(about * 2, `${label}: no line at (${p.x}, ${p.y}), clear of every whole part of a solid, and at ${about} of ${RING} places a hair about it`).toBeGreaterThan(RING);
+        out.seam++;
+      }
       if (faint(p)) out.overFaint++;
     }
   });
@@ -157,10 +198,11 @@ afterAll(() => {
 
 describe('no line of a danger mark where a raised solid stands (the lead, Dec 5, 2026, 7:43 AM MT)', () => {
   it('lays a painter\'s line less every picture a standing solid laid at full strength, turned or not, in every window of Phase 1; over a fainter picture the line stays', () => {
-    for (const name of PHASE_1_WINDOWS) {
-      for (const cls of ['small', 'long'] as const) {
-        const label = `${name}, ${cls}`;
-        const { dev, so, r } = bed(name, cls);
+    expect(VIEW_ROWS.length).toBeGreaterThan(1);
+    for (const [name, row, cls] of PHASE_1_WINDOWS.flatMap((n) => VIEW_ROWS.flatMap((z) => (['small', 'long'] as const).map((c) => [n, z, c] as const)))) {
+      {
+        const label = `${name}, row ${row}, ${cls}`;
+        const { dev, so, r } = bed(name, cls, row);
         const { source } = paintedSolids();
         // A mark under the whole picture of the solid, and a painter of its line: straight lines across the picture.
         const sx = so.shape.x;
@@ -180,12 +222,18 @@ describe('no line of a danger mark where a raised solid stands (the lead, Dec 5,
         const pics = got.nodes.filter((c) => c instanceof pixi.Sprite && (c as InstanceType<Pixi['Sprite']>).texture.source === source);
         const whole = (p: Place): boolean => pics.some((c) => c.alpha >= 1 && holds(c, p));
         const faint = (p: Place): boolean => pics.some((c) => c.alpha < 1 && holds(c, p));
-        const seen = judge(places, got.added, whole, faint, got.pixel, label);
+        const more: { destroy(): void }[] = [];
+        const again: Asked = (ps) => {
+          const asked = drawn(name, dev, ps);
+          more.push(asked.scene);
+          return asked.added;
+        };
+        const seen = judge(places, got.added, whole, faint, got.pixel, label, again, got.pixel * HAIR);
         // The picture held all three: a line that would have crossed a whole part, a line clear of it, and a line over a fainter part.
         expect(seen.deep, label).toBeGreaterThan(0);
         expect(seen.clear, label).toBeGreaterThan(0);
         expect(seen.overFaint, label).toBeGreaterThan(0);
-        counts.push(`${label}: ${seen.deep} deep, ${seen.clear} clear, ${seen.overFaint} over a fainter part`);
+        counts.push(`${label}: ${seen.deep} deep, ${seen.clear} clear, ${seen.overFaint} over a fainter part, ${seen.seam} on a seam of no width`);
         // The cut's switch off (view.ts, lineCut; the cure's undo): the line lies over the whole part again.
         const deep = places.find((p) => about(p, got.pixel).every(whole))!;
         const cut = shapesAt(got.nodes, deep);
@@ -194,6 +242,7 @@ describe('no line of a danger mark where a raised solid stands (the lead, Dec 5,
         got.scene.draw(dev.state, 1);
         expect(shapesAt(shown(got.scene), deep), `${label}: the switch off`).toBeGreaterThan(cut);
         got.scene.destroy();
+        for (const scene of more) scene.destroy();
         for (const [kind, look, form] of lines.splice(0)) unregister(kind, look, form);
       }
     }
@@ -201,10 +250,10 @@ describe('no line of a danger mark where a raised solid stands (the lead, Dec 5,
 
   it('lays the stand-in\'s line of a round mark less a painted solid, and less a stand-in\'s solid, round and long', () => {
     const name = PHASE_1_WINDOWS[0];
-    for (const painted of [true, false]) {
+    for (const [row, painted] of VIEW_ROWS.flatMap((z) => [true, false].map((p) => [z, p] as const))) {
       for (const cls of ['small', 'long'] as const) {
-        const label = `${painted ? 'painted' : 'stand-in'}, ${cls}`;
-        const { dev, so, r } = bed(name, cls);
+        const label = `row ${row}, ${painted ? 'painted' : 'stand-in'}, ${cls}`;
+        const { dev, so, r } = bed(name, cls, row);
         const source = painted ? paintedSolids().source : null;
         // A round mark whose rim runs through the solid: up through its picture where it is painted, through its foot where it is not.
         const reach = HIGH * r;
@@ -225,14 +274,43 @@ describe('no line of a danger mark where a raised solid stands (the lead, Dec 5,
         const faint = (p: Place): boolean => parts.some((c) => c.alpha < 1 && holds(c, p));
         // A round shape is cut by straight sides laid about it: never inside it, and no farther out than this.
         const slack = got.pixel + (painted ? 0 : r * (1 / Math.cos(Math.PI / ROUND_SIDES) - 1));
-        const seen = judge(places, got.added, whole, faint, slack, label);
+        const more: { destroy(): void }[] = [];
+        const again: Asked = (ps) => {
+          const asked = drawn(name, dev, ps);
+          more.push(asked.scene);
+          return asked.added;
+        };
+        const seen = judge(places, got.added, whole, faint, slack, label, again, got.pixel * HAIR);
         expect(seen.deep, label).toBeGreaterThan(0);
         expect(seen.clear, label).toBeGreaterThan(0);
-        counts.push(`${label}: ${seen.deep} deep, ${seen.clear} clear, ${seen.overFaint} over a fainter part`);
+        counts.push(`${label}: ${seen.deep} deep, ${seen.clear} clear, ${seen.overFaint} over a fainter part, ${seen.seam} on a seam of no width`);
         got.scene.destroy();
+        for (const scene of more) scene.destroy();
         for (const [kind, look, form] of lines.splice(0)) unregister(kind, look, form);
       }
     }
+  }, TEST_MS);
+
+  it('reads a seam of no width as the line, and a gap as wide as a hair as a gap', () => {
+    // A picture of the test's own, with no solid in it: the line lies wherever `lies` says, and the one place asked is the middle.
+    const hair = HAIR;
+    const nowhere = (): boolean => false;
+    const middle: Place[] = [{ x: 0, y: 0 }];
+    const read = (lies: (p: Place) => boolean): { seam: number; clear: number } => {
+      const asked: Asked = (ps) => ps.map((p) => (lies(p) ? 1 : 0));
+      return judge(middle, asked(middle), nowhere, nowhere, hair, 'the test\'s own picture', asked, hair);
+    };
+    // The line everywhere: nothing is asked again.
+    expect(read(() => true)).toMatchObject({ clear: 1, seam: 0 });
+    // Two pieces that share a side straight through the place, which neither holds: the line.
+    expect(read((p) => p.x !== 0)).toMatchObject({ clear: 1, seam: 1 });
+    // The same side lying any other way through the place.
+    expect(read((p) => p.x !== p.y)).toMatchObject({ clear: 1, seam: 1 });
+    // A gap as wide as a hair through the place, and one twice as wide: no line, said so.
+    expect(() => read((p) => Math.abs(p.x) > hair / 2)).toThrow();
+    expect(() => read((p) => Math.abs(p.y) > hair)).toThrow();
+    // No line at all.
+    expect(() => read(() => false)).toThrow();
   }, TEST_MS);
 
   it('notes what stands and nothing else: a class that stands and a raised solid, not one being cleared, not one that is gone, not a wall of the map; a fainter part and a light are not kept', () => {

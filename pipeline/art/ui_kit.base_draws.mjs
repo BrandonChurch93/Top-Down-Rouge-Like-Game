@@ -68,7 +68,7 @@ export const WORDS = 'words';
 const NONE = 1e-6;
 
 /** The windows the game is shown or recorded in, each as the window rule lays it. */
-function windowsOf(root, W) {
+export function windowsOf(root, W) {
   const out = [];
   const add = (name, kind, spec) => { const lay = W.layoutWindow(spec); out.push({ name, kind, spec, lay, family: lay.family }); };
   const judged = JSON.parse(readFileSync(join(root, SHOWCASE), 'utf8')).windows;

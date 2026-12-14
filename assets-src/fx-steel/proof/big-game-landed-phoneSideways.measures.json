@@ -1,0 +1,712 @@
+{
+ "partner": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+ "guard": "A working look under the guard: no painted look is called finished or judged before Brandon has approved the look sample, Borderland Keep level 1.",
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "head": "8e0c8dadebf8e074576f9aeb9d8d27fbf07c4a8d",
+ "giants": null,
+ "pages": {
+  "before": {
+   "commit": "4c9e6ee651248a9365d772fcc22a3372a8af6d05",
+   "dirty": false,
+   "made": "Dec 11, 2026, 4:09 PM MT"
+  },
+  "after": {
+   "commit": "8e0c8dadebf8e074576f9aeb9d8d27fbf07c4a8d",
+   "dirty": false,
+   "made": "Dec 11, 2026, 4:06 PM MT"
+  }
+ },
+ "ride": {
+  "sha256": "04d2493c5d13dac36dfbe1aaca90db7a2b7ecf59232ece61c64eec7874d6935b",
+  "level": "LA1.1",
+  "seed": 20261202,
+  "window": "phoneSideways"
+ },
+ "picks": {
+  "TIMES": 2,
+  "SEEN": 12,
+  "EDGE": 2,
+  "EVERY": 2,
+  "CELL": [
+   240,
+   260
+  ]
+ },
+ "landed": true,
+ "proofs": {
+  "sameMoments": true,
+  "gameFilesThatDiffer": [
+   "src/world/effects/big.ts"
+  ],
+  "differOnSteps": [
+   26748,
+   26803
+  ],
+  "differOnTicks": [
+   26527,
+   26541
+  ],
+  "runLength": 15,
+  "heldSteps": 41,
+  "freeze": {
+   "tick": 26529,
+   "tickOfTheKey": 3,
+   "firstStep": 26750,
+   "heldSteps": [
+    26751,
+    26791
+   ],
+   "held": 41,
+   "screens": [
+    "chest"
+   ],
+   "ticksAfter": 12,
+   "heldThatDiffer": 13,
+   "heldEqual": 28,
+   "mostPlainlyHeld": 28
+  },
+  "lastKeyTicks": 15,
+  "equalBefore": 6,
+  "equalAfter": 6,
+  "boxOfWhatDiffers": [
+   1101,
+   557,
+   1267,
+   681
+  ],
+  "cell": [
+   1064,
+   489,
+   1304,
+   749
+  ],
+  "mostAtStep": 26801
+ },
+ "steps": [
+  {
+   "step": 26742,
+   "tick": 26521,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26743,
+   "tick": 26522,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26744,
+   "tick": 26523,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26745,
+   "tick": 26524,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26746,
+   "tick": 26525,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26747,
+   "tick": 26526,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26748,
+   "tick": 26527,
+   "differs": 9,
+   "plainly": 0,
+   "box": [
+    1237,
+    575,
+    1253,
+    581
+   ]
+  },
+  {
+   "step": 26749,
+   "tick": 26528,
+   "differs": 3,
+   "plainly": 0,
+   "box": [
+    1223,
+    582,
+    1254,
+    598
+   ]
+  },
+  {
+   "step": 26750,
+   "tick": 26529,
+   "differs": 89,
+   "plainly": 28,
+   "box": [
+    1183,
+    577,
+    1256,
+    600
+   ]
+  },
+  {
+   "step": 26751,
+   "tick": 26529,
+   "differs": 89,
+   "plainly": 28,
+   "box": [
+    1183,
+    577,
+    1256,
+    600
+   ]
+  },
+  {
+   "step": 26752,
+   "tick": 26529,
+   "differs": 89,
+   "plainly": 28,
+   "box": [
+    1183,
+    577,
+    1256,
+    600
+   ]
+  },
+  {
+   "step": 26753,
+   "tick": 26529,
+   "differs": 85,
+   "plainly": 11,
+   "box": [
+    1183,
+    577,
+    1256,
+    600
+   ]
+  },
+  {
+   "step": 26754,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26755,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26756,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26757,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26758,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26759,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26760,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26761,
+   "tick": 26529,
+   "differs": 89,
+   "plainly": 28,
+   "box": [
+    1183,
+    577,
+    1256,
+    600
+   ]
+  },
+  {
+   "step": 26762,
+   "tick": 26529,
+   "differs": 89,
+   "plainly": 28,
+   "box": [
+    1183,
+    577,
+    1256,
+    600
+   ]
+  },
+  {
+   "step": 26763,
+   "tick": 26529,
+   "differs": 89,
+   "plainly": 28,
+   "box": [
+    1183,
+    577,
+    1256,
+    600
+   ]
+  },
+  {
+   "step": 26764,
+   "tick": 26529,
+   "differs": 89,
+   "plainly": 28,
+   "box": [
+    1183,
+    577,
+    1256,
+    600
+   ]
+  },
+  {
+   "step": 26765,
+   "tick": 26529,
+   "differs": 89,
+   "plainly": 28,
+   "box": [
+    1183,
+    577,
+    1256,
+    600
+   ]
+  },
+  {
+   "step": 26766,
+   "tick": 26529,
+   "differs": 89,
+   "plainly": 28,
+   "box": [
+    1183,
+    577,
+    1256,
+    600
+   ]
+  },
+  {
+   "step": 26767,
+   "tick": 26529,
+   "differs": 89,
+   "plainly": 28,
+   "box": [
+    1183,
+    577,
+    1256,
+    600
+   ]
+  },
+  {
+   "step": 26768,
+   "tick": 26529,
+   "differs": 89,
+   "plainly": 28,
+   "box": [
+    1183,
+    577,
+    1256,
+    600
+   ]
+  },
+  {
+   "step": 26769,
+   "tick": 26529,
+   "differs": 89,
+   "plainly": 28,
+   "box": [
+    1183,
+    577,
+    1256,
+    600
+   ]
+  },
+  {
+   "step": 26770,
+   "tick": 26529,
+   "differs": 89,
+   "plainly": 28,
+   "box": [
+    1183,
+    577,
+    1256,
+    600
+   ]
+  },
+  {
+   "step": 26771,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26772,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26773,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26774,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26775,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26776,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26777,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26778,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26779,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26780,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26781,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26782,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26783,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26784,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26785,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26786,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26787,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26788,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26789,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26790,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26791,
+   "tick": 26529,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26792,
+   "tick": 26530,
+   "differs": 294,
+   "plainly": 135,
+   "box": [
+    1178,
+    573,
+    1265,
+    601
+   ]
+  },
+  {
+   "step": 26793,
+   "tick": 26531,
+   "differs": 403,
+   "plainly": 205,
+   "box": [
+    1170,
+    574,
+    1264,
+    602
+   ]
+  },
+  {
+   "step": 26794,
+   "tick": 26532,
+   "differs": 647,
+   "plainly": 418,
+   "box": [
+    1165,
+    574,
+    1263,
+    614
+   ]
+  },
+  {
+   "step": 26795,
+   "tick": 26533,
+   "differs": 1843,
+   "plainly": 545,
+   "box": [
+    1158,
+    574,
+    1263,
+    676
+   ]
+  },
+  {
+   "step": 26796,
+   "tick": 26534,
+   "differs": 2879,
+   "plainly": 1305,
+   "box": [
+    1151,
+    573,
+    1261,
+    677
+   ]
+  },
+  {
+   "step": 26797,
+   "tick": 26535,
+   "differs": 3935,
+   "plainly": 1957,
+   "box": [
+    1143,
+    573,
+    1266,
+    680
+   ]
+  },
+  {
+   "step": 26798,
+   "tick": 26536,
+   "differs": 4675,
+   "plainly": 2589,
+   "box": [
+    1136,
+    564,
+    1267,
+    681
+   ]
+  },
+  {
+   "step": 26799,
+   "tick": 26537,
+   "differs": 5219,
+   "plainly": 2997,
+   "box": [
+    1128,
+    559,
+    1266,
+    681
+   ]
+  },
+  {
+   "step": 26800,
+   "tick": 26538,
+   "differs": 5862,
+   "plainly": 3456,
+   "box": [
+    1121,
+    557,
+    1247,
+    681
+   ]
+  },
+  {
+   "step": 26801,
+   "tick": 26539,
+   "differs": 6254,
+   "plainly": 3726,
+   "box": [
+    1114,
+    557,
+    1247,
+    679
+   ]
+  },
+  {
+   "step": 26802,
+   "tick": 26540,
+   "differs": 6300,
+   "plainly": 3642,
+   "box": [
+    1107,
+    561,
+    1242,
+    676
+   ]
+  },
+  {
+   "step": 26803,
+   "tick": 26541,
+   "differs": 5844,
+   "plainly": 2566,
+   "box": [
+    1101,
+    568,
+    1244,
+    673
+   ]
+  },
+  {
+   "step": 26804,
+   "tick": 26542,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26805,
+   "tick": 26543,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26806,
+   "tick": 26544,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26807,
+   "tick": 26545,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26808,
+   "tick": 26546,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  },
+  {
+   "step": 26809,
+   "tick": 26547,
+   "differs": 0,
+   "plainly": 0,
+   "box": null
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - The spray of a big bodys death as the landed game draws it beside the same game without it, the Giant Boar Raider on level 1 of Borderland Keep, the sideways phone, the page of 8e0c8dad - main c8fa7029 - 3840x4361.jpg",
+  "bytes": 2842176,
+  "quality": 79,
+  "size": [
+   3840,
+   4361
+  ]
+ }
+}

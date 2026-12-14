@@ -9,7 +9,7 @@
 import { bossChestOddsFromLevel, gamblersBonesChestShift, levels, settingNumber, settingNumbers, settings, warChestOdds } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { Stream } from '../../core/rng';
-import { optionOn, takeId } from '../contract/index';
+import { optionNumber, optionOn, takeId } from '../contract/index';
 import type { ChestOverlay, ChestPlace, ChestsModule, Ctx, DataId, GroundChest, InputEvent, Recipe, State } from '../contract/index';
 
 /** The relic that moves the chest odds (BALANCE-build.md l.60; a relic's id is its setting name). */
@@ -70,6 +70,23 @@ export function dropOdds(state: State, source: GroundChest['source']): { count: 
 }
 
 /**
+ * The chest luck of a build, as the Pause's Stats tab reads it (game-plan/SCREENS-run.md l.765: "Chest luck bonus
+ * (percentage-point shift from eligible one-item rolls, not a generic Luck number)"): the percentage points the
+ * build moves away from a chest's smaller counts at its drop, by `dropOdds` itself: each count's points with no
+ * such relic carried, less its points as the build stands, where that is more than nothing. Nothing with no
+ * relic that moves a chest.
+ * PICK (game-plan/SCREENS-run.md l.765 says "eligible one-item rolls" and not which table of odds, where the
+ * rules hold more than one): the table of an elite's chest, `chest_odds`, the one every level rolls from; a
+ * later middle boss's own table and the Runner's are not read. To undo: the source named here.
+ */
+export function chestLuckShift(state: State): number {
+  const source: GroundChest['source'] = 'elite';
+  const bare = dropOdds({ ...state, build: { ...state.build, relics: state.build.relics.filter((slot) => slot.item !== BONES) } }, source);
+  const held = dropOdds(state, source);
+  return bare.reduce((sum, o, at) => sum + Math.max(0, o.points - held[at]!.points), 0);
+}
+
+/**
  * True on a level whose Runner is the stronger one (exact-rules D1: "The stronger Runner always uses
  * runner.dread_chest").
  * PICK (the contract's ChestSource says `war` and not which Runner was caught): read from the level ridden, by
@@ -123,9 +140,17 @@ function chestOf(state: State): ChestOverlay | null {
   return overlay !== null && overlay.kind === 'chest' ? overlay : null;
 }
 
-/** Fresh presses arm only after card_input_delay_s on opening or advancing a chest decision (exact-rules D7). */
+/**
+ * Fresh presses arm only after the Card input delay on opening or advancing a chest decision (exact-rules
+ * D7). Its length is THE PLAYER'S: the Settings' row Card input delay (game-plan/GAME-PLAN-settings.md l.58),
+ * read through the contract's one reader, which gives the data's `card_input_delay_s` where he gave none
+ * (fault 46, row O3146: this line read the data's number, so the row moved nothing).
+ * PICK (game-plan/GAME-PLAN-settings.md l.18, "Every setting takes effect immediately without restarting a
+ * run", names no step): the number is read as it stands when a guard opens, as Quick Chests is read at the
+ * touch; a guard that already stands keeps the tick it was given.
+ */
 function guard(state: State, ctx: Ctx): number {
-  return state.run.gateTick + ctx.ticks(ctx.data.number('card_input_delay_s'));
+  return state.run.gateTick + ctx.ticks(optionNumber(state, ctx.data, 'cardInputDelayS'));
 }
 
 /** A copy of the state whose build may be changed: the preview never touches the run (exact-rules D5). */

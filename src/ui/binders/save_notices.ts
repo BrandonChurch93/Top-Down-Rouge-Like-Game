@@ -10,6 +10,7 @@ import type { ResumeView } from './resume_panel';
 import { viewIn } from './g2/view';
 import { layOwnPointedRules } from '../own-rules';
 import type { Step } from '../road';
+import { sayAnswer } from '../view-answer';
 
 export const screens = ['save_notices'] as const;
 
@@ -76,6 +77,7 @@ export function shownView(): ResumeView {
 export const bind: Binder = (elements, ctx) => {
   // The view the road hands (the menu's own, behind the notice), or Save A where it hands none (the keeper's row O2687).
   show(elements, viewIn<ResumeView>(ctx) ?? shownView());
+  sayAnswer(elements, [SAYS.newer, SAYS.damaged], ctx.view);
   // Every stand-in of the pointed rule that is this screen's own is laid from the kit (src/ui/pointed-rule.ts:
   // arm, star, arm mirrored in the rule's own box), after the view; a rule of the screen copied behind it stays
   // as that screen's own binder leaves it (src/ui/own-rules.ts).
