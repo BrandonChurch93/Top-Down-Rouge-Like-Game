@@ -126,11 +126,52 @@ describe('the Frost line\'s breath opens on the direction last ridden', () => {
         expect(chill(behind)).toBe(0);
         expect(behind.status['freezeImmuneUntil']).toBeUndefined();
         expect(fx.hits.filter((h) => h.weapon === mutationId('frost')).length).toBe(0);
-        // Fewer stacks than a Freeze needs stand as stacks; as many are consumed by the Freeze.
-        if (stacks! < settingNumber('status_chill_stacks_to_freeze')) expect(chill(ahead)).toBeGreaterThanOrEqual(stacks!);
-        else expect(ahead.status['freezeImmuneUntil']).toBeDefined();
+        // Fewer stacks than a Freeze needs stand as stacks; as many are consumed by the Freeze. Which of the two the
+        // stage's breath does is the data's to say (the tuple's stacks against status_chill_stacks_to_freeze), and
+        // the Freeze is asked whichever it is: no arm waits on a move of the data (row O3743).
+        const takes = stacks! >= settingNumber('status_chill_stacks_to_freeze');
+        expect(ahead.status['freezeImmuneUntil'] !== undefined).toBe(takes);
+        if (!takes) expect(chill(ahead)).toBeGreaterThanOrEqual(stacks!);
       });
     }
+
+    // A MADE CASE (row O3743): as the data stands no stage's tuple holds as many stacks as a Freeze needs, so the
+    // breath alone crosses the threshold on no stage. Here each body bears, before the breath's tick, the stacks the
+    // stage lacks to a Freeze (the two figures of the data, by name): the one the breath reaches is taken by the
+    // Freeze, the one it does not reach keeps what it bore.
+    it(`stage ${stage}: a body ahead that bears the stacks the stage lacks to a Freeze is taken by the Freeze at the breath; a body behind that bears the same is not`, () => {
+      const [period, length, , stacks] = tuple(names[stage - 1]!);
+      const way = WAYS[0]!;
+      const lacking = Math.max(0, settingNumber('status_chill_stacks_to_freeze') - stacks!);
+      const fx = line('frost', stage);
+      ridden(fx, way.d.x, way.d.y);
+      const reach = length! * power(fx.state).G;
+      const ahead = still(fx, (way.d.x * reach) / 2, (way.d.y * reach) / 2, 'elite');
+      const behind = still(fx, (-way.d.x * reach) / 2, (-way.d.y * reach) / 2, 'elite');
+      // Before each tick every body bears the lacking stacks alone, each live past the test's end (the greatest
+      // whole number, no number of the game): what the line's own weapon lays is lifted with the rest.
+      const bear = (): void => {
+        for (const e of fx.state.enemies) {
+          delete e.status['chillShare']; delete e.status['frozenUntil']; delete e.status['freezeImmuneUntil'];
+          e.status['chill'] = Array.from({ length: lacking }, () => Number.MAX_SAFE_INTEGER);
+        }
+      };
+      let breathed = false;
+      // The breath comes once a period: no longer than two of them is waited (a bound of the loop).
+      const most = fx.ctx.ticks(period!) * (1 + 1);
+      for (let i = 0; i < most && !breathed; i++) {
+        bear();
+        run(fx, 1);
+        breathed = fx.state.shapes.some((s) => s.weapon === mutationId('frost') && s.shape.kind === 'sector');
+      }
+      expect(breathed).toBe(true);
+      // Ahead: the breath's stacks crossed the threshold, and all were consumed by the Freeze.
+      expect(ahead.status['freezeImmuneUntil']).toBeDefined();
+      expect(chill(ahead)).toBe(0);
+      // Behind: no breath reached it; what it bore stands and no Freeze took it.
+      expect(chill(behind)).toBe(lacking);
+      expect(behind.status['freezeImmuneUntil']).toBeUndefined();
+    });
   }
 });
 
