@@ -1259,6 +1259,8 @@ export function createCore(options: CoreOptions): Core {
    * (src/app/doorways/index.ts), so a page that saves is a browser's. To undo: the store build's doorway says its own.
    */
   const scopeNow = (): SaveScope | undefined => (saves === null ? undefined : BUILD_SCOPE);
+  /** The prompts that open over the Settings' Save group and carry it under their dim (the keeper's row O3951): told of the save what the Settings are, at the door by which the page takes the view (`view`). */
+  const OVER_SAVE: readonly string[] = NOT_IN_RUN.map((control) => SETTINGS_OPENS[control]!);
   /** The view of a screen of the road, made of the account, with the banner that stands now on the screens that carry one. */
   function seen(id: string, road: RoadScreen, was: unknown): unknown {
     const view = road.view(accountAt(id), was, where(id));
@@ -4066,7 +4068,7 @@ export function createCore(options: CoreOptions): Core {
       return ui;
     },
     fading,
-    view: () => (fixed !== null || (sim !== null && !aside) ? undefined : menu.id === SETTINGS ? settingsView() : menu.id === RECOVERY && answered !== null ? { ...noticeShown(), answer: answered } : menuView),
+    view: () => (fixed !== null || (sim !== null && !aside) ? undefined : menu.id === SETTINGS ? settingsView() : menu.id === RECOVERY && answered !== null ? { ...noticeShown(), answer: answered } : OVER_SAVE.includes(menu.id) && menuView !== null && typeof menuView === 'object' ? { ...menuView, save: troubleNow(), scope: scopeNow() } : menuView),
     packsFile,
     packsReady: () => { rowTend(); return rowComes; },
     state: () => (sim === null ? null : sim.state),

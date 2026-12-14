@@ -2,6 +2,75 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## Dec 14, 2026, 1:19 PM MT (clock read): ROW O3951, THE APP'S PART: AT ITS DOOR THE PAGE TELLS DELETE SAVE AND IMPORT SAVE WHAT IT TELLS THE SETTINGS OF THE SAVE
+
+Row O3951 is the keeper's number. The mapper closes the row, not I. With this head the row holds what the entry
+under this one named as lacking: the road's part, by the apps builder's YES BY PATH and the saves builder's.
+
+### What a player sees now
+In a browser the Settings' Save status says "Saved in this browser". He presses Delete Save or Import Save: the
+prompt opens and behind its dim the row says the same words, through both steps of Delete Save and back, and
+with the box of Import Save empty, with a code in it and on its preview. HELD by the road test in the four
+windows of config/showcase.json that hold a size, on a page of a browser. NOT LOOKED AT in a browser by me.
+
+### What is laid, two commits over 14e0629e5e73d8bc65be8416cc4833972a75cfc5
+- 9ac2dc7b1b88fa61e69952997e822a19c9f9ad33, RED BY INTENT (8 failed of 9), two files of tests/app, no code:
+  tests/app/save-scope-behind-prompts-road.test.ts, new, 148 lines, md5 d5ceab6034be83f1d8de0b2ffff447dd: THE APPS
+  BUILDER'S BY PATH, written by me on his YES BY PATH bound to that sum; and
+  tests/app/import-through-save.test.ts, 11 in and 1 out: THE SAVES BUILDER'S, THE TURN WRITTEN BY HIS HAND (the
+  lead's pr354 (4)), laid by me letter for letter from his difference and read back as blob
+  138169165be54d98750e16763802e3852dd6e1ae, the id his yes is bound to, in one commit with the road test, as he
+  bound it. PASSED by floor reader 5 at 1:14:01 PM MT.
+- the cure, this commit: src/app/core.ts, 3 in and 1 out (md5 05f9a8a3f471bfff5b128476efe3874b), THE APPS
+  BUILDER'S FILE, by his YES BY PATH of 12:49:08 PM MT bound to the difference at md5
+  00e966624ae5bb0b10a9a3e9010c42d8, laid by its layer and by no hand; and this record.
+
+### The hunk
+One const beside `scopeNow`: `OVER_SAVE`, the screens the Settings' rows of NOT_IN_RUN open (src/app/roads.ts), so
+no name of a screen is typed. And the door `view`: where the menu's screen is one of those and it keeps a view,
+the page takes that view with TWO names beside it, `save` (the trouble of the save, as the Settings are told it)
+and `scope` (where the page keeps its save). On a page that saves with no trouble ONE of the two bears a value.
+The kept view is not touched: no reducer, no trail and no press carries the two. (The entry under this one says
+"one field more"; the door tells two names, as floor reader 5 read it.)
+
+### What the saves builder's turn lets go (his paper, md5 e296536f9f6fcda5372687b8c1e11cfc)
+His helper of l.84 hands the view less the two names, taken out BY NAME and no other; no expect of his is taken
+out, moved or bent (113 lines with an expect before and after, his count and floor reader 5's). Let go: at the
+nine clauses where the helper stands whole inside an equal, whether the two stand in the view and with what.
+Asked in their stead by the road test at the door, for both prompts, by name: the kept fields, the two told and
+nothing else. Let go and asked by no clause: at l.232 of the old body, whether the two stayed as they were
+across a paste refused on the preview.
+
+### MEASURED, each call alone, nothing beside (K1's steps; floor reader 5 read the prints)
+On 14e0629e5e73d8bc65be8416cc4833972a75cfc5 with the two test files laid:
+- the road test 1:07:27 to 1:07:40 PM MT: vitest exit 1, 8 failed and 1 passed of 9; the first case green, the
+  eight window cases red at l.111 (Delete Save) and l.131 (Import Save);
+- tests/app/import-through-save.test.ts 1:07:45 to 1:07:57 PM MT: exit 0, 25 of 25;
+- the type check 1:08:04 to 1:08:24 PM MT: exit 0, 0 lines.
+On 9ac2dc7b1b88fa61e69952997e822a19c9f9ad33 with the hunk laid (status one line):
+- the road test 1:14:12 to 1:14:26 PM MT: exit 0, 9 of 9;
+- tests/app/import-through-save.test.ts 1:14:30 to 1:14:44 PM MT: exit 0, 25 of 25;
+- sixteen files more, each exit 0, 1:14:51 to 1:19:28 PM MT: tests/ui/binders/save-scope-behind-prompts 5,
+  delete_save 7, import_save 17, g3-pointed-rules 5; tests/ui/delete-step2-danger-clear 25;
+  tests/app/delete-back-step 12, import-save-takes-a-code 5, import-paste-hand 12, unread-save-answer 22,
+  settings-save-browser 21, keys-kept 14, save-wiring 13, unread-save-road 33, unread-save-other-tab 11,
+  paused-reason-turned-has-a-layout 13, settings-back-returns-to-opener 162. Eighteen files, 411 cases passed
+  and none failed;
+- the type check 1:19:36 to 1:19:56 PM MT: exit 0, 0 lines.
+NO RIDE SHOWS THE FIRST CASE OF THE ROAD TEST ABLE TO FAIL: it stands on nothing of the door.
+NOT RUN BY ME on this tree: any other test file, the folders tests/app and tests/ui whole (K1's to place), the
+whole list, the build, the page check, any stills run. No file of src/data moved; MANIFEST.json not moved.
+UNKNOWN until the folders ride: whether a stored ride or a picture holds a moment of the two prompts on a page
+that saves; such a one would say the browser's word now.
+
+### NOT HELD, NOT DONE
+- ROW O4007 (the keeper's number, mine, NOT BUILT): under a trouble of the save the carried word of a kept save
+  stands behind the two prompts, where the Settings say the trouble's own word (H7). The door tells the trouble
+  now and the binder leaves the file as carried under it. READ, NOT MEASURED; no player meets it in his first
+  ten minutes; no test holds it.
+- The store build's word: the page's scope is the build's (`scopeNow`, the apps builder's pick of Dec 10, 2026),
+  a browser's today; the road test rides a browser's page alone.
+
 ## Dec 14, 2026, 12:57 PM MT (clock read): ROW O3951, THE BINDERS' PART: BEHIND DELETE SAVE AND IMPORT SAVE THE SAVE STATUS SAYS WHERE THE PAGE KEEPS ITS SAVE, WHERE THE BINDER IS TOLD
 
 Row O3951 is the keeper's number. The mapper closes the row, not I. THE ROW IS NOT WHOLE BY THIS HEAD: this is
