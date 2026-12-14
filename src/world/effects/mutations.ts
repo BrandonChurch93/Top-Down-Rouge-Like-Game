@@ -1487,6 +1487,9 @@ export const FROST_PLACES: { readonly madeBy: string; readonly muzzleL: readonly
  * the rider's `aimAt(..., 'muzzle')`: the painted muzzle turned about his middle to the breath's way); where that point does
  * not stand over the cone's upper side there is NO FALL (below), so the breath a player sees then begins where the cone's own
  * keys begin: at the rider's body's round (ROW O1147, cut.py: one more plume from the cone's point).
+ * `muzzle` = WHERE THE MUZZLE IS DRAWN (src/contracts/world.ts, WorldItem.muzzle, the scene builder's row O3849), read
+ * only where the item carries it, and never written: then the fall's anchor is on it and not on x2, y2 (ROW O3839; the
+ * PICK is marked at the line that reads it). The cone knows nothing of the word: it begins where it began before it.
  * `stages`: the stages of the data, for each of which cut.py made four keys named by the stage's angle: the
  * whole key, its front (the near part), its tail (the far part), and the fall.
  * `roundL`: the radius of the rider's body (`rider_body_radius_L`), which the game's painter is handed (index.ts, mutationLines);
@@ -1570,8 +1573,15 @@ export function frostBreath(book: FrameBook, settings: SettingsOf, stages: reado
     if (!(near > 0)) return;
     const c = Math.cos(rot), s = Math.sin(rot);
     const named = item.x2 !== item.x || item.y2 !== item.y;
+    // PICK (ROW O3839): where the item carries `muzzle`, the place where the horse's muzzle is DRAWN, the fall's anchor is on it and not on x2, y2 (the
+    // muzzle turned to the breath's way), so the fall hangs from the head a player sees at a steep aim. It rests on the lead's ruling scene254 of Dec 13,
+    // 2026, 7:24 PM MT ("you read muzzle only where it is there") and src/contracts/world.ts, WorldItem.muzzle ("By it a painter may stand the breath's
+    // puff on the head while he rides."). THE GUARD of that ruling is kept: the word is read and never written, x2 and y2 are read as before where the
+    // word is not there, and the cone above is laid before this line and does not know it, so the breath begins where it began. A drawn muzzle that
+    // does not stand over the cone's upper side has no fall, by the rule of every muzzle (below). To undo: `drawn` out, and the two reads of it below.
+    const drawn = item.muzzle;
     // the muzzle on the ground plane of the screen, and the same in the key's own frame (ahead, down)
-    const mx = named ? item.x2 : item.x + c * side * ox - s * oy, my = named ? item.y2 : item.y + s * side * ox + c * oy;
+    const mx = drawn ? drawn.x : named ? item.x2 : item.x + c * side * ox - s * oy, my = drawn ? drawn.y : named ? item.y2 : item.y + s * side * ox + c * oy;
     const ahead = side * (c * (mx - item.x) + s * (my - item.y)), down = -s * (mx - item.x) + c * (my - item.y);
     // how far over the cone's upper side a place stands; the cone as laid is `wide` times the key across
     const over = (x: number, y: number): number => -(Math.cos(half) * y + Math.sin(half) * x);
