@@ -1,5 +1,47 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 14, 3:25 AM MT: REV 342 PUSHED at 3:16 AM (374b029ec5245270cddcaf4da922398dcc901b7f) AND HANDED IN at 3:19 AM; picks 2874 to 2878 dealt (floor readers 4, 10, 7, 4, 8); the new row of the lead's lb282 numbered O3875
+
+Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in the game; the picks below are the keeper's own, of the list alone, each with its reason.
+
+- Free disk 3093 MB at the writing of this record (MEASURED).
+- The record before this one: c486178732c03013ffd90d48d9d06e9f6e5a453d on agent/parts, pushed 2:57 AM MT, Dec 14 and read back at the source.
+- REV 342 (MEASURED): 374b029ec5245270cddcaf4da922398dcc901b7f on agent/phase2-map, one commit over rev 341 f9aa5c20086876c15c08c21244d1add0f1126bc5; pushed 3:16 AM MT, Dec 14, exit 0, read back at the source (lsr342c.txt); main read at the source at 3:09 AM and before the push as 48c727d8190b75617725200e34f229c76987478a; the trailer check from that full sha to HEAD: 51 commits, none without the trailer (trailer342.txt). The store: 3,863 rows, 1,586 open, 2,277 closed; five closes (O3000, O2737, O3082, O2700, O1938); two new rows (O3873, O3874); the wait cell anew on 18 rows; a second reading on 114 old open rows. The four files: work/OWED.md 28,136,857 B, work/OWED-LEFT.md 26,075,405 B, work/OWED-LEFT-2.md 4,510,126 B, work/OWED-LEFT-3.md 23,261,870 B. The scripts of its making each ended at exit 0 (mk_t343.log, gen343.log, cut342.log).
+- HANDED IN to the lead by its full sha at 3:19 AM MT, Dec 14 (letter copy m821_lead_handin342.txt), delivered (MEASURED by the answer of the send).
+- MEASURED BY ME by the answer of each send: pick 2874 (floor reader 4, LOTS DIN to DIS, 2:58 AM), pick 2875 (floor reader 10, LOTS DIT to DIY, 3:03 AM), pick 2876 (floor reader 7, LOTS DIZ to DJE, 3:03 AM), pick 2877 (floor reader 4, LOTS DJF to DJK, 3:24 AM), pick 2878 (floor reader 8, LOTS DJL to DJQ, 3:24 AM): each delivered. From pick 2877 the rows go out of the store of rev 342 as pushed.
+- THE NEW ROW OF THE LEAD'S lb282 IS O3875 (the named red of tests/sim/director/walls-ride.test.ts, its case WALLS: LA1.6 at l.233; owner the enemies builder; of the tenth round): numbered at 3:22 AM after my ledger, the store of rev 342 and the files of the rows set aside were searched under four words; no open row holds this red (kin by the file, closed at rev 305: O1157). Its opening and cell are with the readers (floor reader 4's LOT DIN; floor reader 10's read of LOT DIT; the lead's en99 and en100, K1's figures as MEASURED by K1). It is on no page yet: of rev 343.
+- CAME AFTER THE FREEZE OF REV 342, held to the letter and not yet ledgered (batch 1842, of rev 343): 45 files of sheets and the mails with them from 2:42 AM to 3:22 AM, among them the lead's el218a, tbl250, pr328, lb282, mp249, pr329, en99, pr330, en100, mp250 and bod298a; the tools builder's line of 3:12 AM (row O3874: the head 81da12e2d00a120c4b6bc0114daaed73157f22f1 under agent/tools-o3874-assets-head, STATED by him, passed by floor reader 5); the marks painter's line of 2:57 AM (row O1978, part (c): the head c0595b9812669368deed3350f2fda4c80d0137ab, local, STATED by him); the boss roles builder's second sweep and his find D1a; the core math builder's finished piece on row O3675.
+
+### MY PICKS of this stretch
+
+- O1938 closes as a note at rev 342, on the lead's yes that nothing is owed until a request names one of its three things; no line was run for it and none is asked; the close says so and how it is undone.
+- O3853 turns to the lead's column and O3800 to not owed, each on a reader's cell; neither new row of rev 342 bears the mark of the first ten minutes; each to undo by one line of the lead.
+- O1299: the cell says NOT BUILT and names no owner; the column stays as the lead's kp162 (1) has it (no line names a seat that owes it).
+- O1790 stays open: the lead's kp156 (5) names a close for O2154 alone (floor reader 1, LOT DHX).
+- O3425, the line of the planning batch: THE SHORTER WAY (floor reader 4's three words alone, l.567 left out), since the form says no more; floor reader 1's thing beside goes to the owner by my letter.
+- O1503: floor reader 4's third way, floor reader 5's clause as a line of the row and no word of the cell turned. O3873: the opening with the sentence that begins Else.
+- Floor reader 9's line of l.206 (tests/sim/weapons/whole_run.test.ts) is ONE point in the cell of O3866 and no row, the cure of that row meeting the same file (floor reader 8, LOT DIF).
+- The hound's beat: six places turned to name floor reader 10, not five (floor reader 4, LOT DIQ, his second sheet; the first is dropped by its sum).
+- THE TEN of the hand-in of rev 342 were drawn by me from the sheets of those minutes and not by a script over the store; the hand-in says so.
+
+### MY FAULTS of this stretch
+
+- Rev 342 went up 34 minutes after its freeze: the readers and the asking seats were served first (the lead's kp134), and the page waited.
+- A search of the store printed whole closed rows to my own screen (a wide print): nothing was sent and nothing written by it; the lesson stands (cut every print).
+
+### NOT DONE
+
+- Batch 1842 of the ledger (the mails and sheets of 2:42 AM on).
+- Rev 343: the row O3875; the cells of O1978 (c) (mp249 (3); no change before K1's line, mp250), O3748 (pr329), O3874 (pr330 (4)), O1426 (bod298a); the close of O2803 with the new row under the apps builder; my reading of the column of O3049; the mends the second readers named.
+- The planning batch as a file (kp152 (5)), a push of its own; the look list's section; the rows of the boss roles builder's finds (his parts B to F; his second sweep of 38 candidates lies on his seat, no sheet of it in my hand) and of the hound's beat.
+- The ONE letter to K1; the letters to the app's builder, the cards builder, the riders builder, the floors builder, the kit builder, the knight painter, the bodies builder, floor reader 2, floor reader 9, the sample mapper, the scene builder and the boss roles builder.
+- lb279: one line under O1264 when the forward head stands. pr327: one cell on O3743 when K1's line is in.
+
+### My picks and what I sent, as the ledger holds them
+
+- REV 342 PUSHED 3:16 AM MT, Dec 14 (clock read in the call of the push): 374b029ec5245270cddcaf4da922398dcc901b7f on agent/phase2-map, one commit over rev 341 (f9aa5c20086876c15c08c21244d1add0f1126bc5), read back at the source (lsr342c.txt); work/OWED.md 28,136,857 B, work/OWED-LEFT.md 26,075,405 B, work/OWED-LEFT-2.md 4,510,126 B, work/OWED-LEFT-3.md 23,261,870 B (the four sizes MEASURED again on my tree in this call, 3:18 AM MT, Dec 14); the store store.rev342.json md5 953194061331101b6c097093287e057f: 3,863 rows, 1,586 open, 2,277 closed (MEASURED again in this call); five closes (O3000, O2737, O3082, O2700, O1938); two new rows O3873 and O3874; one owner named (O3868); three open rows under another column (O3799, O3800, O3853); the wait cell anew on 18 rows; a second reading on 114 old open rows; frozen 2:42 AM, main read at the source 3:09 AM and again before the push as 48c727d8190b75617725200e34f229c76987478a (MEASURED, exit 0 each); the trailer check from that full sha to HEAD (trailer342.txt): 51 commits, none without the trailer (MEASURED again in this call); free disk 3,094 MB at this line. THE WHOLE npm test, tsc AND THE BUILD: NOT RUN (the lead's word: no whole run for a rev of the list alone). THE LOG OF THE MAKING: mk_t343.log, gen343.log, cut342.log, each exit 0.
+
+
 ## Dec 14, 2:57 AM MT: BATCHES 1840 AND 1841 LEDGERED (14 lines: the mails of 2:32 to 2:41 AM and my send of 2:36 AM); REV 342 FROZEN at 2:42 AM; picks 2871, 2872, 2873 dealt (floor readers 1, 8, 3); the scripts of rev 342 written, its store built once on trial
 
 Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me. No PICK of the plan was made by hand in the game; the picks below are the keeper's own, of the list alone, each with its reason.
