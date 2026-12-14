@@ -97,6 +97,41 @@ const outOfBounds = (gone: Map<string, string>, sets: Record<string, string[]>):
 const underFirstGate = (g: Gates, gone: Map<string, string>): string[] =>
   Object.entries(g.keys).filter(([key, row]) => !gone.has(key) && row.pairGreyPct < g.lines.pairGreyPct).map(([key]) => key);
 
+// THE FIT OF A SHEET (the lead's word of Dec 14, 2026, 4:13 AM MT, bod299a (3) and (4), said here in my words and not
+// quoted): make.py holds each sheet to ONE factor, its first figure's over the sheet's `fit`, and the fit is the middle
+// value of the keys' sizes against the regular's keys (the square root of a key's painted pixels over the regular's
+// key's). That middle value is taken over the keys on which the body stands and over no other: where a sheet holds
+// one key with the body and two of smoke, the middle of the three is a key of smoke, and the smoke alone would set the
+// size of the body. A sheet on which no key shows a body keeps the fit over all its keys. Which keys those are is the
+// game's own word (noBodyKeys, above): no list here, none in the maker, none in a part's files. What is held is the
+// fit's work on the keys as they lie: after it, the middle size of the keys it was taken from is one.
+/** How far that middle size may part from one: a unit of the picture, not of the game. A key is cut to whole pixels
+ *  and its paint is counted above an alpha, so a key cut twice parts from itself by a few in a thousand. */
+const FIT_WITHIN = 0.01;
+/** The painted pixels of a picture: make.py's own measure of a key's size (`area`). */
+const painted = (rel: string): number => {
+  const p = decodePng(readFileSync(join(ROOT, rel))) as { width: number; height: number; data: Uint8Array };
+  let count = 0;
+  for (let i = 3; i < p.data.length; i += 4) if (p.data[i]! > PAINT_ALPHA) count += 1;
+  return count;
+};
+/** The middle value as make.py takes it (numpy's median: of an even count, the mean of the two in the middle). */
+const middle = (values: number[]): number => {
+  const v = [...values].sort((a, b) => a - b), half = Math.floor(v.length / 2);
+  return v.length % 2 === 1 ? v[half]! : (v[half - 1]! + v[half]!) / 2;
+};
+/** The keys a sheet's fit is taken from: those on which the body stands; where there is none, all of them. */
+const fittedFrom = (names: string[], gone: Map<string, string>): string[] => {
+  const stood = names.filter((key) => !gone.has(key));
+  return stood.length > 0 ? stood : names;
+};
+/** A sheet whose fit was not taken from those keys, named with its figure. `sizes`: each key's painted pixels here over the regular's key's. */
+const unfitted = (sheet: string, sizes: Record<string, number>, gone: Map<string, string>): string[] => {
+  const from = fittedFrom(Object.keys(sizes), gone);
+  const mid = middle(from.map((key) => Math.sqrt(sizes[key]!)));
+  return Math.abs(mid - 1) <= FIT_WITHIN ? [] : [`${sheet}: the keys its fit is taken from (${from.join(', ')}) stand at ${mid.toFixed(3)} of the regular's size, not at one`];
+};
+
 describe.each(REGULARS)('%s: its tougher form', (regular) => {
   const plain = join('assets-src', regular);
   const dir = `${plain}-tougher`;
@@ -256,6 +291,24 @@ describe.each(REGULARS)('%s: its tougher form', (regular) => {
     // the control: the first figure's own factor is NOT the sheet's on every sheet (were it, this test would hold nothing)
     expect(Object.values(mine.size.sheets).some((row) => row.factor !== row.firstFigureFactor)).toBe(true);
   });
+
+  it('fits each sheet\'s one factor from the keys on which the body stands and from no other; a sheet on which no key shows a body keeps the fit over all its keys', () => {
+    // the lead, Dec 14, 2026, 4:13 AM MT, bod299a (3) and (4). NEVER SILENT: each key left out of a fit is printed by
+    // its name with the data's words that say so, and a sheet that keeps its fit over all its keys is printed by its name.
+    const mine = json<Keys>(join(dir, 'keys.json'));
+    const look = first().looks[0]!;
+    const gone = noBodyKeys(cardsOf(look.look), look.sets);
+    const faults: string[] = [];
+    for (const [sheet, names] of Object.entries(mine.sheets)) {
+      const cut = names.filter((name) => name !== 'cal' && name !== 'unused');
+      const from = fittedFrom(cut, gone);
+      if (from.length === cut.length && cut.some((key) => gone.has(key))) console.info(`${regular}-tougher ${sheet}: no key of this sheet shows a body: it keeps the fit over all its keys (${cut.join(', ')})`);
+      else for (const key of cut.filter((k) => gone.has(k))) console.info(`${regular}-tougher ${sheet}: ${key} is LEFT OUT of the sheet's fit, no body stands on this key (${gone.get(key)})`);
+      const sizes = Object.fromEntries(cut.map((key) => [key, painted(join(dir, 'keys', `${key}.png`)) / painted(join(plain, 'keys', `${key}.png`))]));
+      faults.push(...unfitted(sheet, sizes, gone));
+    }
+    expect(faults).toEqual([]);
+  });
 });
 
 describe('the keys on which no body stands are told by the game\'s own word alone (the lead, bod298a (3))', () => {
@@ -297,6 +350,32 @@ describe('the keys on which no body stands are told by the game\'s own word alon
     expect(outOfBounds(before, sets)).toEqual(['made-1']);
     // and a key of no such set, were one ever named, is caught as well
     expect(outOfBounds(new Map([['made-4', 'made']]), sets)).toEqual(['made-4']);
+  });
+
+  it('MADE CONTROL: a made sheet on which a key of smoke alone would set the factor is caught, and the same sheet fitted from its one key with a body is not', () => {
+    // MADE: no body's keys and no body's card; three keys by their painted pixels, the first with a body, two of smoke
+    // that the tool drew larger. `fitted` scales the made sheet by ONE factor, as the maker does: every key's painted
+    // pixels fall by the square of the fit, the middle value of the sizes of the keys it is taken from.
+    const sets: Record<string, string[]> = { [STRIKE_SET]: ['made-1', 'made-2', 'made-3'] };
+    const gone = noBodyKeys([{ heading: 'a made card', strike: 'Self dies at S1', recovery: NO_BODY_LEFT }], sets);
+    expect([...gone.keys()]).toEqual(['made-2', 'made-3']);
+    const regular = { 'made-1': 10000, 'made-2': 10000, 'made-3': 10000 }, drawn = { 'made-1': 11025, 'made-2': 12544, 'made-3': 14400 };
+    const names = Object.keys(drawn) as (keyof typeof drawn)[];
+    const fitted = (from: string[]): Record<string, number> => {
+      const fit = middle(from.map((key) => Math.sqrt(drawn[key as keyof typeof drawn] / regular[key as keyof typeof regular])));
+      return Object.fromEntries(names.map((key) => [key, drawn[key] / regular[key] / (fit * fit)]));
+    };
+    // fitted over ALL three, the middle is made-2, a key of smoke: the body's own key is left smaller than the regular's
+    const bySmoke = unfitted('made.png', fitted(names), gone);
+    expect(bySmoke).toHaveLength(1);
+    expect(bySmoke[0]).toContain('made-1');
+    // fitted from the key with the body alone, the sheet holds
+    expect(unfitted('made.png', fitted(fittedFrom(names, gone)), gone)).toEqual([]);
+    expect(fittedFrom(names, gone)).toEqual(['made-1']);
+    // a sheet on which no key shows a body keeps the fit over all its keys
+    const all = new Map<string, string>(names.map((key): [string, string] => [key, 'made']));
+    expect(fittedFrom(names, all)).toEqual(names);
+    expect(unfitted('made.png', fitted(names), all)).toEqual([]);
   });
 
   it('the control holds something: a body of this file\'s list has such keys, and one has none', () => {
