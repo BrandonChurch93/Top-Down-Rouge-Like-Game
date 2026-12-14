@@ -169,7 +169,7 @@ for (const m of MISSILES) {
     const own = (parts: Part[]): Part[] => parts.filter((p) => p.colour === fig?.dark && p.alpha === 1);
     const len = Math.min(m.size.wL, most);
 
-    it('has a figure of its own, and its dark paint under the picture is no colour of danger in any palette of the marks (l.200 "The painted missile itself carries no danger colour")', () => {
+    it('has a figure of its own, and its dark paint under the picture is no colour of danger in any palette of the marks (l.201 "The painted missile itself carries no danger colour")', () => {
       expect(fig).toBeDefined();
       for (const name of [undefined, 'deuteranopia', 'protanopia', 'tritanopia', 'high_contrast'] as (string | undefined)[]) {
         let p: ReturnType<typeof paintNumbers>['palette'];
@@ -179,14 +179,14 @@ for (const m of MISSILES) {
       expect(own(laid().parts).length).toBe(fig!.parts.length);
     });
 
-    it('keeps a shot\'s shadow, its tail in the palette\'s core and its two lines, the dark rim under the bright line, both under the missile\'s own paint and the picture last of all (l.199 to l.201)', () => {
+    it('keeps a shot\'s shadow, its tail in the palette\'s core and its two lines, the dark rim under the bright line, both under the missile\'s own paint and the picture last of all (l.200 to l.202)', () => {
       const { parts, order } = laid();
       const shadow = parts.filter((p) => p.shape === 'disc' && p.x === AT.x && p.y === AT.y);
       expect(shadow.length).toBe(QUARREL.shadowDiscs);
       const tail = parts.filter((p) => p.colour === palette.core);
       expect(tail.length).toBe(QUARREL.tailPieces);
       expect(tail.reduce((sum, p) => sum + p.sx, 0)).toBeCloseTo(settingNumber('shot_tail_len_L'), 9);
-      // the tail is as broad at its start as the missile's own butt, and never broader than the piece (l.201 "as wide as the missile at its start")
+      // the tail is as broad at its start as the missile's own butt, and never broader than the piece (l.202 "as wide as the missile at its start")
       const f = axes(WAY);
       const butt = own(parts).sort((p, q) => f.along(p.x, p.y) - half(p) - (f.along(q.x, q.y) - half(q)))[0]!;
       expect(Math.max(...tail.map((p) => p.sy))).toBeLessThanOrEqual(broad(butt) + 1e-12);

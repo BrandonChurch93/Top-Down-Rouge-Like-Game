@@ -154,7 +154,7 @@ describe('the knife as a shot in flight (game-plan/BALANCE-feel.md l.196 to l.20
   };
   const own = (parts: Part[]): Part[] => parts.filter((p) => p.colour === KNIFE.steel);
 
-  it('keeps a shot\'s shadow, its tail in the palette\'s core and its two lines, the dark rim under the bright line, both under the knife\'s own paint and the picture last of all (l.199 to l.201)', () => {
+  it('keeps a shot\'s shadow, its tail in the palette\'s core and its two lines, the dark rim under the bright line, both under the knife\'s own paint and the picture last of all (l.200 to l.202)', () => {
     const { parts, order } = laid();
     const shadow = parts.filter((p) => p.shape === 'disc');
     expect(shadow.length).toBe(QUARREL.shadowDiscs);
@@ -171,7 +171,7 @@ describe('the knife as a shot in flight (game-plan/BALANCE-feel.md l.196 to l.20
     expect(order.filter((o) => o === 'picture').length).toBe(1);
   });
 
-  it('carries no danger colour on the knife\'s own paint (l.200 "The painted missile itself carries no danger colour")', () => {
+  it('carries no danger colour on the knife\'s own paint (l.201 "The painted missile itself carries no danger colour")', () => {
     expect(DANGER).not.toContain(KNIFE.steel);
     const { parts } = laid();
     expect(own(parts).length).toBeGreaterThan(0);
