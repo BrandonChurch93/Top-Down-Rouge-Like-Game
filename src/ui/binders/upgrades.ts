@@ -256,7 +256,12 @@ const laid: Binder = (elements, ctx) => show(elements, viewIn<ForgeView>(ctx) ??
 // Under a trouble of the save the banner is laid over the list where the purchase picked stands beside it, last of all (./g2/column-banner.ts; row O3466).
 /** The list of the upgrades where a file holds one, by the name the layouts give it. */
 export const LIST = 'upgrades list';
-export const bind: Binder = columnBannered(pointed(headed(walleted(laid))), LIST);
+// ROW O3903: the banner's hand is taken WHEN THE BINDER IS CALLED, not as this file loads. ./g2/column-banner.ts stands
+// in a ring of imports with ./store.ts, which takes this file (by ../save-banner.ts, ./save_notices.ts, ./resume_panel.ts and ./main_menu.ts), and a
+// file that enters the ring elsewhere reaches this line before that file has run: the name then holds nothing yet. The
+// binder under it is made once, as before; the hand holds nothing of its own (its l.117). Undo: the one line as it was.
+const inner: Binder = pointed(headed(walleted(laid)));
+export const bind: Binder = (elements, ctx) => columnBannered(inner, LIST)(elements, ctx);
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 
