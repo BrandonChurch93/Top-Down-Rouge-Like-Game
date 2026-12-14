@@ -1,5 +1,43 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 14, 12:05 AM MT: picks 2835 to 2841 dealt; the mails of 11:43 PM to 12:04 AM ledgered whole (batch 1820); row O3864 set aside; the store of rev 340 not yet built
+
+Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me; of git I asked the names of main and of my own two branches at the source and nothing else. No PICK of the plan was made by hand in the game; the picks below are the keeper's own, of the list alone, each with its reason.
+
+- Free disk 4396 MB at the writing of this record (MEASURED).
+- The record before this one: cf57d3f21fa0a1b7cf4f8c1daa83fdd8ae01bdfd on agent/parts, pushed 11:45 PM MT, Dec 13 and read back at the source.
+- REV 340 IS FROZEN, NOT BUILT: the freeze line stands in the ledger at 11:39 PM MT, Dec 13; the store, the page and the push are next. Rev 339 (9afd5b12259a21c9a42b7e23c7147f692c0fafc3) is the newest rev at the source.
+
+### MY PICKS of this stretch that reach a row or the list (each with its reason)
+
+- SEVEN PICKS DEALT, six lots each: 2835 (floor reader 4: is it a row for the planning side, one line a row), 2836 (floor reader 8: the cells on the lead's kp155 and kp156), 2837 (floor reader 7: cells mended, the two doubts of O2638, the openings of three new rows), 2838 (floor reader 3: second reading of floor reader 7's cells and of the planning lines), 2839 (floor reader 1: reads on his tree and three single rides behind K1's GO), 2840 (floor reader 5), 2841 (floor reader 4). Reason: the readers first, six lots at once (kp134); each reader who asked was served inside ten minutes.
+- ROW O3864 SET ASIDE for the lead's mp245: the step beside place two of row O1978 (c), owner the marks painter, read by floor reader 2. Numbered after the ledger, the store of rev 339 and the files of the rows set aside were searched (MEASURED: no row holds it). It came after the freeze: it is of rev 341.
+- THE CLOSES OF kp155 (O1962, O2854 by its (7); O1054, O2635, O2636 by its (1) and (2)) are laid at rev 340 by his tag, said as come after the freeze. Reason: he names rev 340 himself for two of them, and kp152 (4) was laid so at rev 339.
+- O3457: the two clauses the lead's kp152 (4) struck on seven cells are struck on this cell too, at rev 340. Reason: floor reader 5 found them still standing; the cell bears the same word; a second reader (floor reader 4, LOT DBD) is asked for a ground against it.
+- O3424: the older bound of the lead's kp71 (2) stands as a bound of its own. Reason: kp152 (4) speaks of working picks that stand as built, and O3424 has none built. Carried to the lead with the rev as a doubt of kind (f).
+- O2482: the look is the look sample's and no part of the close; the close line is asked of floor reader 7. O2940: the second gap, the controller's rumble, is a line of its own in the planning batch.
+- kp157 (1): the clause of row O3730 is the lead's order of rest (the read of demo-state.ts NOT READ, with its reason); no seat owes me an open line for it. kp157 (2): the mover of rows O333 and O2257 is his move of main; the head of each is the scene builder's to name, UNKNOWN until he does.
+- THE FINDS OF FLOOR READER 10 (LOTS CZH, CZI, CZJ, CZK stand) are numbered at rev 341 when his sheets are all in. Reason: one sheet (CZL) is still out and a number before the read lays a double. The core math builder's sweep of tests/lands/la7 and his width of the lessons' expects: one row each, at rev 341.
+- No row for the ring at the chest of O914: the effects painter agrees with that pick; whether the ring still stands is UNKNOWN to him and to me.
+
+### MY FAULTS of this stretch
+
+- Rev 340 was frozen at 11:39 PM MT, Dec 13 and its store is not begun at the hour of this record: forty-nine mails and seven picks came first. Fifty-seven ledger lines of rev 341 already stand behind the freeze.
+- A command of mine printed the whole file of the rows set aside where a few lines were wanted; nothing was written wrongly by it.
+
+### NOT DONE
+
+- The store, page, push and hand-in of rev 340; the third file work/OWED-LEFT-3.md; the look list of Phase 3 as a section of its own on the page.
+- The numbers for the finds and for the new rows of kp155 (3) and kp156 (1); the planning batch as a file; the ONE letter to K1 of the rides; the letters to the app's builder, the riders builder, floor reader 2, the sample mapper, the kit builder and the core math builder.
+- My read of the two doubts of O2638 for the lead (floor reader 8's LOT DAB has written them out; floor reader 7's LOT DAH is still out).
+
+### My picks and what I sent, as the ledger holds them (each pick with its reason; the plan line where one stands)
+
+- PUSHED 11:45 PM, Dec 13 MT (clock read in the call of the push): the record cf57d3f21fa0a1b7cf4f8c1daa83fdd8ae01bdfd on agent/parts, one commit over fd045ccc51a49da02d5478ccbb99f19e6badf5f0, work/reports/phase1_mapper.md alone; main read at the source before the push as 48c727d8190b75617725200e34f229c76987478a (MEASURED); the trailer check from that full sha to HEAD: 281 commits, none without the trailer; read back at the source (MEASURED).
+
+- KEEPER, Dec 13 (this line written 12:04 AM MT, Dec 14): fifty-seven lines ledgered, of rev 341 (they came after the freeze of rev 340, 11:39 PM MT, Dec 13); rev 340 is NOT PUSHED at this hour: its store is in the making; the readers and the asking seats went first (kp134). ROW O3864 SET ASIDE for the lead's mp245 (the step beside place two of row O1978 (c), owner the marks painter, read by floor reader 2): numbered after this ledger, the store of rev 339 and the files of the rows set aside were read under the words place two, step k, bright strip and one run alone: no row holds it (MEASURED by that search). MY PICKS: (1) the closes the lead's kp155 names for rev 340 (O1962, O2854) and its YES, CLOSE rows (O1054, O2635, O2636) are laid at rev 340 by his tag, said as come after the freeze, as kp152 (4) was at rev 339. (2) O3457: the two clauses struck at rev 340. (3) O2482: the look is the look sample's and no part of the close; the close line asked of floor reader 7. (4) the finds of floor reader 10's LOTS CZH, CZI and CZJ stand and are numbered at rev 341, when his five sheets are in. (5) kp157 (1): the clause of O3730 is the lead's order of rest; floor reader 7's LOT DAF is told so. (6) the core math builder's width of the lessons' expects: a row, numbered at rev 341 with the row of his sweep. NOT DONE: rev 340; the one letter to K1 of the rides; my read of the two doubts of O2638 (floor reader 8's LOT DAB and floor reader 7's LOT DAH write them out first). Counters: next pick 2842; next lot DBI; next free row O3865; next letter copy m771; next batch 1821.
+
+
 ## Dec 13, 11:44 PM MT: rev 340 frozen (11:39 PM); picks 2830 to 2834 dealt; the mails of 11:25 to 11:43 PM ledgered whole; the store of rev 340 not yet built
 
 Every line here is STATED from the mails I hold unless it says MEASURED. No whole npm test was run by me (NOT RUN); tsc and build NOT RUN; my own list on the commit NOT RUN; nothing of the game was ridden by me; of git I asked the names of main and of my own two branches at the source and nothing else. No PICK of the plan was made by hand in the game; the picks below are the keeper's own, of the list alone, each with its reason.
