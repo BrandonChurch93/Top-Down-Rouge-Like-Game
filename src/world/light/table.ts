@@ -32,7 +32,7 @@
 // same table to a light that saw no tick before (tests/world/light/light.test.ts; rule 28 is the one memory).
 // THE PLAYER'S WORDS (`setWords`; game-plan/GAME-PLAN-settings.md): Effect brightness (l.34) dims a weapon's
 // light and nothing else; Flashing (l.36) `off` lays no weapon's light and `reduced` the look's share of it;
-// Graphics quality (l.41) `low` is the named fallback. The last two are PICKS of this seat.
+// Graphics quality (l.41) `low` is the named fallback. PICKS of this seat, the last two: that file's l.36 and l.41 name no light.
 // THE ONE MEMORY (rule 28): where a look names `ease`, the light remembers the weapons' light of each cell of the
 // ground as its last picture laid it and the rules' tick of that picture, and lets a cell move by no more than
 // the look's share of its most a tick: a light rises, falls and follows, and does not flash. A light that saw no

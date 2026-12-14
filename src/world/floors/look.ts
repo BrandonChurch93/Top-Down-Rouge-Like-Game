@@ -108,8 +108,8 @@ export interface DecalKind {
    * (tests/world/floors/flowers-off-paving.test.ts). ON A BRIDGE'S DECK, by the same mail ("YES, land it ... the deck
    * holds none"), such a kind keeps off the deck as the field's lots keep off it (layout.ts, lay: the deck and half
    * a cell of the deck's own row past it): the deck is paved in courses, so it holds none of such a kind
-   * (tests/world/floors/stones-off-deck.test.ts; a PICK in how it is held: box over the deck's pictures left one
-   * scatter of 265 in a gap of the courses). On the field, what is laid of such a kind is what its cells try for less
+   * (tests/world/floors/stones-off-deck.test.ts). PICK in how it is held: box over the deck's pictures left one
+   * scatter of 265 in a gap of the courses. On the field, what is laid of such a kind is what its cells try for less
    * exactly those over the paving (tests/world/floors/off-paving-laid.test.ts).
    */
   readonly offLots?: boolean;
@@ -268,8 +268,8 @@ export const KEEP: Readonly<Record<string, number>> = { high: 1, medium: 0.5, lo
 /**
  * How wide a thing's contact shadow is, as a share of its painted body's width, by its kind. The shadow's
  * colour, shape, opacity and soft edge are the plan's (game-plan/BALANCE-feel.md l.216, read by
- * assets-src/props-la1/make.py into things.json); the plan sizes it for a rider and an enemy only (0.75 L),
- * so its width under a thing is a PICK: a little wider than the body that stands on it, so that it shows
+ * assets-src/props-la1/make.py into things.json); the plan sizes it for a rider and an enemy only (0.75 L).
+ * PICK, its width under a thing (that l.216 names none): a little wider than the body that stands on it, so that it shows
  * round the foot of a thing seen from above (MEASURED in the scene's fixture: as wide as the body, the body
  * hides it whole), and narrower under a gem, which stands on its point.
  */
@@ -317,7 +317,7 @@ export const SOLID_SHADOW = { wide: 1.15 } as const;
  * 1.9 for the pillar alone ... a WORKING PICK"; at `SOLID_SHADOW.wide` the pillar "sits like a sticker", one
  * step narrower than this is "too faint to tell", one wider "a stain of its own"). The plan gives a contact
  * shadow for the rider alone (game-plan/BALANCE-feel.md l.216: "Shadows are for grounding, not substitutes for
- * outline contrast") and no width for a pillar: THE WIDTH IS THE BUILD'S PICK. The fallen block, the pikes and
+ * outline contrast") and no width for a pillar. PICK OF THE BUILD (that l.216 gives none): THE WIDTH. The fallen block, the pikes and
  * every other solid keep `SOLID_SHADOW.wide`.
  * TWO FAULTS THAT STAY, named with the ruling: the shadow is the plan's oval and the pillar's base a square block
  * seen cornerwise, so the dark shows as two wings beside the base and not before its near corner; and it darkens
@@ -415,7 +415,7 @@ export const RING_GATE = {
  * Keep, sharpened stakes and torn blue banners" (game-plan/ENEMIES-bosses.md l.83); "When the boss dies the
  * wall breaks apart ... and the band fades" (l.86); a Runner's gates l.540, l.542. A WORKING look: the
  * twenty-eighth sheet's, by the lead's word of Dec 5, 2026, 4:59 AM MT ("B's BANNERS, AND THE PICKET UNEVEN IN
- * HEIGHT ALONE, NO LEAN ... four of the five"). Every value a PICK of that sheet or of this build, a look the
+ * HEIGHT ALONE, NO LEAN ... four of the five"). PICKS of that sheet or of this build, every value, a look the
  * plan does not name:
  *  - `part`: the part of the land's pack that holds its pictures, the map wall's own (walls.ts, WALLS_PART; a test
  *    holds the two alike), named here so that no file but the solids' painter names the map wall's painter's.
@@ -426,7 +426,7 @@ export const RING_GATE = {
  *    body": it hides no floor of the ring).
  *  - `pitchShare`: how far two feet stand apart, as a share of a stake's width; `fine`: the places a turn the
  *    foot line is measured in.
- *  - `sinkL`: THE UNEVEN PICKET, PICK of the build (the lead, 4:59 AM MT: "the sizes drawn in closer, between
+ *  - `sinkL`: PICK of the build, THE UNEVEN PICKET (the lead, 4:59 AM MT: "the sizes drawn in closer, between
  *    0.92 and 1.06 of the picture's own ...; if a whole-pixel sink of the foot ... gives the uneven tips with
  *    no scaling at all, that is better still and yours to choose"): the sink is chosen. No stake is scaled or
  *    turned; each stands a whole number of device px down the screen from the neat line, at most `sinkL`: the
@@ -507,7 +507,7 @@ export const RAISED = { look: 'barrier', foot: 'foot', passing: 'passing', shatt
  *    clumps' bar runs off both sides of a clump and joins the next.
  *  - `bandTicks`: the ticks the band fades in over from a clump's first tick, and out over before its last (the
  *    lead's word: rise-1's three, the sinking's last three).
- * A PICK of the floors: `plain`, the row where the pack holds none of the part's frames (so that a solid that
+ * PICK of the floors (tests/world/floors/raised.test.ts holds it): `plain`, the row where the pack holds none of the part's frames (so that a solid that
  * stops a body is never unseen): a flat along the spine in the plain wall's colours (WALL_LOOK.plain).
  */
 const PIKE_PITCH = { px: 129.27, sizePx: 324, sizeL: 1.17 } as const;
@@ -527,7 +527,7 @@ export const PIKE_ROW = {
  * l.125; the lead's ruling of Dec 5, 2026, 9:02 AM MT: "the five pictures in land 1's pack, whole on landing,
  * cracked from the step a lane ends at it, then chunks, stones and grit as its life runs out, the contact
  * shadow as every solid of your painter"). Its frames in the walls' part (assets-src/walls-la1/block.py through
- * make.py), and the look values the plan does not name, PICKS of the floors:
+ * make.py). PICKS of the floors, the look values the plan does not name:
  *  - `shattered`: a block that went before its time (a dive ended against it, l.122, l.125 "the block bursting
  *    into chunks"): which heap lies over which share of the scene's show of a gone barrier (`t`): each heap
  *    until its share, the last to the end.
@@ -541,7 +541,7 @@ export const PIKE_ROW = {
  *    4:11 PM MT: "the faint first ticks go"). `shadowFrom`: the share of the lying block's shadow, in width and
  *    in darkness, that lies on the ground at THE TELL'S first tick (the same ruling: "the foot item is listed
  *    from the tells first tick ..., your painter grows the shadow through the tell"); it grows evenly to the
- *    whole as the block lands. A PICK of the floors: a small dark spot at first, so that it is seen to grow.
+ *    whole as the block lands. PICK of the floors (that l.442 names no share): a small dark spot at first, so that it is seen to grow.
  */
 export const FALLEN_BLOCK = {
   part: 'walls-la1',

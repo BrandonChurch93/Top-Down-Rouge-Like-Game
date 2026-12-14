@@ -136,11 +136,11 @@ export interface LandLook {
  *    its shape, as before.
  *  - shadow: THE THIRD WAY of the shadows' leaf (tests/world/light/proof/, "the coded shadow three ways on a
  *    crowd beside SC1"), the lead's fb41 of Dec 10, 2026, 6:35 PM MT: "YES, the third: the pool at the foot
- *    holds the body to the ground, and the thrown oval stays pale. A WORKING PICK, not approved". Its values
- *    are PICKS by eye from SC1 beside the game at the same size; each strength is a share of the plan's
+ *    holds the body to the ground, and the thrown oval stays pale. A WORKING PICK, not approved". PICKS by eye,
+ *    its values, from SC1 beside the game at the same size; each strength is a share of the plan's
  *    contact shadow's own (game-plan/BALANCE-feel.md l.216). `together`: THE CURE OF THE CROWD (rule 19 of the
  *    light's tests), offered to the lead on the leaf of the thickest crowd of the first level and asked in
- *    FB36 of Dec 10, 2026, 7:04 PM MT; built on until he says no. Its reach is a PICK by eye of that leaf
+ *    FB36 of Dec 10, 2026, 7:04 PM MT; built on until he says no. PICK by eye of the leaf of FB36, its reach
  *    (1, 1.5 and 2 looked at): at 1 a body at a horde's rim keeps its pool.
  */
 const LA1: LandLook = {
