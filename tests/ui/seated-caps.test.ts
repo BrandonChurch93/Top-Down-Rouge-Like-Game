@@ -21,6 +21,7 @@ import { COMMITTED, wellOf, type Piece } from '../../src/ui/kit-register';
 import type { LayoutFile } from '../../src/ui/layouts';
 import type { Kit } from '../../src/ui/paint';
 import { HAIR_PX, seatIn, seatOf, type SeatOf } from '../../src/ui/seat';
+import { tallOn } from './seat-tall';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family, Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
@@ -141,7 +142,7 @@ describe('(iv) a marked word on a seated plate stands by its capitals, as it doe
         if (item.kind !== 'text' || item.caps !== true) return;
         const plate = plateOf(items, i, of!);
         if (plate === null || !sockets.has(plate)) return;
-        const from = seatIn(plate.rect, of!, HAIR_PX).from;
+        const from = seatIn(plate.rect, of!, HAIR_PX, tallOn(items, plate, of!)).from;
         const label = paint.wordLabel(item, paint.STAND_IN_FACE);
         const mine = drawn.filter((node) => node.label === label && node.y >= plate.rect.y && node.y <= bottom(plate.rect) && node.x >= plate.rect.x && node.x <= right(plate.rect));
         if (mine.length !== 1) { faults.push(`${name}: "${item.text}": ${mine.length} such words drawn on its plate`); return; }
@@ -180,7 +181,7 @@ describe('(iv) a marked word on a seated plate stands by its capitals, as it doe
         if (item.kind !== 'text' || item.caps === true || item.lines !== 1 || (item.icon !== undefined && !of!.seat.icons.includes(item.icon.piece.part))) return;
         const plate = plateOf(items, i, of!);
         if (plate === null || !sockets.has(plate)) return;
-        const from = seatIn(plate.rect, of!, HAIR_PX).from;
+        const from = seatIn(plate.rect, of!, HAIR_PX, tallOn(items, plate, of!)).from;
         const label = paint.wordLabel(item, paint.STAND_IN_FACE);
         // A line's canvas begins over its letters: on a plate too short for two lines (the larger text sizes) the upper line's canvas begins over the plate's top, by less than the word's size.
         const mine = drawn.filter((node) => node.label === label && node.y >= plate.rect.y - item.sizePx && node.y <= bottom(plate.rect) && node.x >= plate.rect.x && node.x <= right(plate.rect));

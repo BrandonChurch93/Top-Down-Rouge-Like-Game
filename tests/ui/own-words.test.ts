@@ -363,7 +363,8 @@ describe('every entry of the Codex on the page of its kind', () => {
         armoury.onRoad(byShow, view, file);
         armoury.bind(byBinder, { screen: 'codex_armoury', state: null, ui, file, view });
         // O2068: the title of a short header in the middle of its room, as the binder lays it first.
-        expect(byBinder, `${id} ${file.shape} ${file.text_scale}`).toEqual(ruled(asCarried(byShow)));
+        // O2928: and the section row at rest with a cut chip at its edge (src/ui/chips-rest.ts), as `rested` lays it.
+        expect(byBinder, `${id} ${file.shape} ${file.text_scale}`).toEqual(ruled(rested(asCarried(byShow), file)));
         seen += 1;
       }
     }

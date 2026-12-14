@@ -17,7 +17,7 @@ import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
 import type { LayoutElement, LayoutFile } from './layouts';
 import namePlateRooms from './name-plates.json';
-import { LINE_HEIGHT, NBSP, WJ, breaks, clean, lineMeasure, over } from './own-words';
+import { LINE_HEIGHT, NBSP, WJ, breaks, clean, lineMeasure, linesBy, over } from './own-words';
 import { sizeAt } from './text-size';
 
 /** A line and its width, in the layout's units. */
@@ -170,6 +170,12 @@ const wrap = (t: string, w: Measure, room: number): Line[] => wrapEnds(t, w, roo
 
 const oneWord = (line: string): boolean => { const l = line.replace(/^ +| +$/g, ''); return l !== '' && !l.includes(' ') && !l.includes(NBSP); };
 
+// PICK J103 (LR512 (6): "the word before comes down with it, and the line count never changes"; the keeper's row
+// O3548): the paired words are wrapped as the record wraps them, so a text whose pair is narrower than its plain
+// words by the face's kerning may stand on ONE LINE FEWER than its plain words fall on (one name of the catalogue,
+// whole on one line in the room of an item's name on the Pause's build list). The count is never more; the lone
+// last word is gone; the painter draws the paired line (pick J94). Held by tests/ui/told-count-glued.test.ts. To
+// undo: hand `t` back here where `lw` is of fewer lines than `wrap(t, w, room)`.
 /** dk/measure.py _glue (G2R-13 point 41, P2C-114 (a), P2C-193): a no-break space for the last space, where the last two words hold one line. */
 function glue(t: string, w: Measure, room: number): string {
   const i = t.lastIndexOf(' ');
@@ -603,6 +609,11 @@ function grows(el: Told): boolean {
 const wordsOf = (text: string, dots: boolean): string[] => bare(text).split(/\s+/).filter((q) => q !== '' && !(dots && q.length === 1 && DOTS.includes(q)));
 
 const known = new Map<string, string[]>();
+/**
+ * By the same key as `known`: the lines of a text as the record hands them to a browser, where one of them is
+ * not the told line (`linesDrawn`). Empty for nearly every text.
+ */
+const handed = new Map<string, string[]>();
 /** The most answers kept: a count of entries of this module's own memory, no number of the game. */
 const KEPT = 16384;
 
@@ -625,6 +636,33 @@ export function linesTold(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 't
   if (plated !== undefined && plated.join(' ') === said) return [...plated];
   return told(el, file, said, false, taken);
 }
+
+/**
+ * THE LINES AS THE PAINTER DRAWS THEM (pick J94): `linesTold`'s lines, each as the record hands it to a browser
+ * (its no-break spaces kept: the last two words paired, a sentence's end glued) where the line with plain spaces
+ * is wider than the words' room and the record's own line is not. The record measures the words it hands on
+ * (dk/measure.py `_glue`), and a face may kern a letter and a space apart and the same letter and a no-break
+ * space not (the display face: an f and a space); such a line, told plain, is wider than its room on the canvas
+ * and the painter, which fits a line wider than its room by drawing it smaller, drew a name under its size that
+ * the record draws whole. Every other line is `linesTold`'s own, letter for letter, and the lines' count and
+ * words never differ: a binder that counts or measures by `linesTold` is not moved.
+ * PICK J94 (the record's own way is the reason, compose.py handing a browser the glued words; no line of the
+ * plan names the space a told line carries): a line is told as the record hands it only where the plain line
+ * does not hold its room, and to the painter alone; `linesTold` stays as it was.
+ * To undo: let the composer ask `linesTold` again (src/ui/compose.ts, the painter's `told`).
+ */
+export function linesDrawn(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string, taken?: number): string[] | null {
+  const plated = PLATED.get(el);
+  if (plated !== undefined && plated.join(' ') === said) return [...plated];
+  return told(el, file, said, false, taken, true);
+}
+
+// The grower of a row counts these lines (src/ui/own-words.ts `needOf`; the keeper's row O3253).
+// PICK J87 (O3253 names the fault and no way): the teller names itself there as this module loads, since this
+// module reads own-words and its constants as it loads and own-words cannot read it back. A test that loads
+// own-words and never this module counts by the breaker, as before the cure. To undo: take `teller` out of
+// `needOf`.
+linesBy(linesTold);
 
 /** The breaker alone, with none of the record's rules on top (dk/measure.py `wrap`): what a browser makes of the words in the same room. For a proof's control. */
 export function linesFallen(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string): string[] | null {
@@ -697,7 +735,7 @@ export function toldMeet(el: LayoutElement, siblings: readonly LayoutElement[], 
   });
 }
 
-function told(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string, alone: boolean, taken?: number): string[] | null {
+function told(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string, alone: boolean, taken?: number, drawn = false): string[] | null {
   const e: Told = el;
   const lines = e.lines ?? 1;
   if (!(lines > 1 || (file.text_scale > 1 && grows(e)))) return null;          // compose.py l.936: these words do not wrap
@@ -728,7 +766,7 @@ function told(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>,
   const cap = how !== null || dot ? lineCap(e.lines, e.break, height, size * (e.line_height ?? LINE_HEIGHT)) : null;
   const key = [e.style, e.weight, e.tracking_em, size, room, how, (e.hl ?? []).join('\u0001'), pair, dot, cap, alone, said].join('\u0002');
   const had = known.get(key);
-  if (had !== undefined) return had;
+  if (had !== undefined) return drawn ? handed.get(key) ?? had : had;
   const w: Measure = (line, hangs) => measure(line, size, hangs);
   const fallen = (): string[] => lay(clean(said), w, room)[1].map(([l]) => bare(l));
   let out: string[];
@@ -743,11 +781,18 @@ function told(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>,
       if (!(fault instanceof NotMade)) throw fault;
     }
     // compose.py l.840: nothing but the separator dot at a line's end may differ from the words given
-    out = laid !== null && same(wordsOf(plain(laid[0]), how !== null || dot), wordsOf(said, how !== null || dot)) ? laid[1].map(([l]) => bare(l)) : fallen();
+    const kept = laid !== null && same(wordsOf(plain(laid[0]), how !== null || dot), wordsOf(said, how !== null || dot));
+    out = kept ? laid![1].map(([l]) => bare(l)) : fallen();
+    // The record's own lines (the words it hands a browser, wrapped as it wraps them): kept for a line that is
+    // wider than the room with its plain spaces and not with the record's (`linesDrawn`).
+    if (kept && out.some((l) => over(w(l), room))) {
+      const record = laid![0].split('\n').flatMap((r) => wrap(r, w, room));
+      if (same(record.map(([l]) => plain(bare(l))), out)) handed.set(key, out.map((l, i) => (over(w(l), room) && !over(record[i]![1], room) ? bare(record[i]![0]) : l)));
+    }
   }
-  if (known.size >= KEPT) known.clear();
+  if (known.size >= KEPT) { known.clear(); handed.clear(); }
   known.set(key, out);
-  return out;
+  return drawn ? handed.get(key) ?? out : out;
 }
 
 // ---------- a plate that holds a name and its kind word (the two-line warning plate)

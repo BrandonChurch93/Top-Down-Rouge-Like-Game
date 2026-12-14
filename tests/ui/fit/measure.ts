@@ -10,7 +10,12 @@
 //   the lines     the lint lets a growing word one line more at 125% and 150%.
 //   the breaking  NOT the lint's. The lint breaks a sentence by the plan's rules of sentences and of a last word
 //                 left alone (broken, _lay: some 500 lines); here a text is broken as a browser breaks it and no
-//                 more (dk/measure.py _breaks, _wrap_ends), which gives the fewest lines. So a text that fits
+//                 more (dk/measure.py _breaks, _wrap_ends): the words as they are given and, where the rule pairs
+//                 the last two words (rules.json pair_last_word; dk/measure.py _glue), the words as the record
+//                 hands them to the browser, the last space a no-break space, MEASURED so (a face may kern a
+//                 letter and a space apart and the same letter and a no-break space not: the display face's f).
+//                 The fewer lines of the two are the count, and that is the fewest lines: the composer never
+//                 tells fewer (tests/ui/fit-judge-glued.test.ts; the keeper's row O3322). So a text that fits
 //                 only by a break the plan's rules forbid passes here: the check of record stays the plan's.
 // The constants below are the lint's own, each with its line; none is a number of the game.
 import { composeDefault } from '../../../src/data/index';
@@ -28,6 +33,7 @@ const rule = rules as unknown as {
   tab_label_inset_pt: number;
   text_scales: number[];
   text_grow_max: Record<string, number[]>;
+  pair_last_word?: boolean | string;
   shapes: Record<string, { scale?: number; tab_label?: { size: number; min: number }; tab_label_inset?: number }>;
 };
 
@@ -47,6 +53,13 @@ const LINE_HEIGHT = composeDefault('line_height');
 const SUB = 64;
 const WJ = '\u2060';
 const NBSP = '\u00a0';
+/** dk/measure.py _glue: a dash before the last space takes the space before it too. */
+const DASHES = '-\u2013\u2014';
+/** dk/measure.py _glue (P2C-193): from this many lines on, a word left alone on the line before the last undoes the glue. */
+const HOLE_FROM = 3;
+/** rules.json pair_last_word: the value that pairs the last two words of every text that may wrap; `true` pairs a centred text's alone. */
+const PAIR_ALL = 'all';
+const CENTRED = 'center';
 
 function faceOf(style: string): { face: Face; tracking: number; row: StyleRow } {
   const row = styleRows[style];
@@ -122,6 +135,31 @@ export function wrap(text: string, style: string, size: number, room: number): {
   return out;
 }
 
+const oneWord = (line: string): boolean => { const l = line.replace(/^ +| +$/g, ''); return l !== '' && !l.includes(' ') && !l.includes(NBSP); };
+
+/**
+ * dk/measure.py _glue (G2R-13 point 41, P2C-114 (a), P2C-193): the words the record hands a browser, a no-break
+ * space for the last space where the last two words hold one line of the room; the words as they are where they
+ * do not, or where that leaves one word alone in the middle of a longer text.
+ */
+function glue(text: string, style: string, size: number, room: number): string {
+  const t = clean(text);
+  const i = t.lastIndexOf(' ');
+  if (i < 0 || t.slice(i + 1).includes(NBSP)) return t;
+  const before = (at: number): number => (at <= 0 ? -1 : t.lastIndexOf(' ', at - 1));
+  let j = before(i);
+  let out = t.slice(0, i) + NBSP + t.slice(i + 1);
+  if (i > 0 && DASHES.includes(t[i - 1]!)) {
+    if (j < 0 || j !== i - 2) return t;
+    out = out.slice(0, j) + NBSP + out.slice(j + 1);
+    j = before(j);
+  }
+  if (over(lineWidth(out.slice(j + 1), style, size), room)) return t;
+  const laid = wrap(out, style, size, room);
+  if (laid.length >= HOLE_FROM && oneWord(laid[laid.length - 2]!.line)) return t;
+  return out;
+}
+
 /** dk/measure.py scales and size_at: whether the word grows with the Text size, and the size it is drawn at. */
 export function growsWith(el: LayoutElement): boolean {
   if (el.scales !== undefined) return el.scales;
@@ -172,7 +210,11 @@ export function judge(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_
   let widest: number;
   let overY: number;
   if (lines > 1 || larger) {
-    const laid = wrap(words, el.style!, size, roomW);
+    const given = wrap(words, el.style!, size, roomW);
+    // The record's own words for the browser (`glue`), measured as it draws them: where they take fewer lines, those are the lines.
+    const pairs = rule.pair_last_word === PAIR_ALL || (rule.pair_last_word === true && (el.align ?? CENTRED) === CENTRED);
+    const glued = pairs ? wrap(glue(words, el.style!, size, roomW), el.style!, size, roomW) : given;
+    const laid = glued.length < given.length ? glued : given;
     used = laid.length;
     widest = Math.max(...laid.map((l) => l.width));
     overY = used * lineH - Math.min(roomH, allowed * lineH) - HEIGHT_SLACK;

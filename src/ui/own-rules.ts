@@ -14,20 +14,33 @@
 // look. tests/ui/binders/g3-pointed-rules.test.ts reads from those binders, on their own files, which rules
 // they leave by code, and holds a copy to the same: the day one of them lays its rule that test turns red, and
 // the cure is to take the name out here (the whole file goes when the set is empty).
+// DEC 11, 2026 (the keeper's row O2885, the second helper's find): THE DAY'S STATE MOVED. The Loadout and Main
+// lay their pointed rules from the kit (src/ui/binders/g2/pointed.ts, row O2373), and Main's lettering with
+// them; the Title's binder still leaves the lettering's rule by code. Main and the Title hold that rule by
+// ONE name, so the name alone no longer tells: a copy of Main that kept it by code changed its drawing the
+// moment a panel opened over Main. A copied rule stays by code now only in A COPY OF THE TITLE.
+// PICK (rule 24 (1); J40): a copy of the Title is told as the files tell it, by the wallet: Main holds the
+// menu's wallet on every file and the Title on none (src/ui/binders/g2/wallet.ts `isWallet`, the second
+// helper's own telling of a wallet and of its twin above a prompt's dim). The test above holds the answer on
+// every carried file by where the rule stands, with no wallet in its reckoning, so a file that broke the
+// telling turns it red.
 // Pure: no canvas, no state.
 import { each } from './bind';
+import { isWallet } from './binders/g2/wallet';
 import type { LayoutElement } from './layouts';
 import { layPointedRules } from './pointed-rule';
 
-/** The pointed rules of other screens that files of mine carry a copy of, by the name the files give them. */
+/** The pointed rules that the Title's own binder leaves by code and files of mine carry a copy of, by the name the files give them. */
 export const COPIED_RULES: ReadonlySet<string> = new Set(['lettering divider']);
+/** Whether a tree is laid over a copy of the Title: it holds no wallet, where a copy of Main holds the menu's. */
+export const overTitle = (elements: LayoutElement[]): boolean => ![...each(elements)].some(isWallet);
 
 /**
  * Every stand-in of the pointed rule in a tree is laid as the kit's three parts (src/ui/pointed-rule.ts), but a
- * copied rule, which stays as the file has it. Tells how many it laid.
+ * rule copied from the Title, which stays as the file has it. Tells how many it laid.
  */
 export function layOwnPointedRules(elements: LayoutElement[]): number {
-  const copied = [...each(elements)].filter((el) => COPIED_RULES.has(el.name)).map((el) => ({ el, as: structuredClone(el) }));
+  const copied = overTitle(elements) ? [...each(elements)].filter((el) => COPIED_RULES.has(el.name)).map((el) => ({ el, as: structuredClone(el) })) : [];
   const laid = layPointedRules(elements);
   let back = 0;
   for (const { el, as } of copied) {

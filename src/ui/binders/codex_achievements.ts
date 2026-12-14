@@ -38,11 +38,18 @@ export function shownView(): AchievementsView {
  * The view of an account (the form the menus' screens share: src/app/roads.ts `row`; the keeper's row O2687):
  * the purse and how far each task has got are the account's own; the task chosen of the view it had stays,
  * and nothing else of that view.
+ * PICK (game-plan/GAME-PLAN-exact-rules.md I3, "Achievements shows tasks and progress before the first
+ * achievement"; LEAD-RULINGS.md LR139; game-plan/SCREENS-menus.md, "Rider of Every Beast is 0 of 9 in A"): an
+ * account is a save, and a save knows every task: one it holds no record of reads 0 of its target. The mark of no
+ * value stays `show`'s for a view that holds no figure of a task (a page with no save). To undo: the line of
+ * `done` below back to the bare record.
  * PICK (the account keeps how far a task has got and no list of grants; the Store reads a deed's prize as owned
  * where its record has reached its target, src/ui/binders/store.ts, a lock of the kind `deed`): a task at its target is granted.
  */
 export function viewOf(account: Kept, was?: AchievementsView): AchievementsView {
-  const done = { ...account.records.achievements };
+  // A task the account holds no record of has not moved: it stands at nought, as the settlement reads it
+  // (src/app/deeds.ts `layDeeds`) and as the Store and the Outfitter read the same record. The keeper's row O3257.
+  const done = { ...Object.fromEntries(achievementIds().map((id) => [id, 0])), ...account.records.achievements };
   return {
     wallet: account.gold, done, granted: achievementIds().filter((id) => (done[id] ?? 0) >= targetOf(id)),
     ...(was?.chosen === undefined ? {} : { chosen: was.chosen }),

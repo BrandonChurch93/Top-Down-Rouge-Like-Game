@@ -10,10 +10,12 @@ import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { artAddress, artLaid } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { wonGround } from './menu-pictures';
-import { linesTold, platedWords, toldMeet } from './line-break';
-import { besideInk, besideRows, capRooms, capsOf, capsOnPlates, coinFigures, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
+import { linesDrawn, linesTold, platedWords, toldMeet } from './line-break';
+import { besideInk, besideRows, boxedPlates, capRooms, capsOf, capsOnPlates, coinFigures, faceEnds, faceRows, frameRows, headWords, lineGroups, namePlates, noticePlates, pairWords, paintedClear, plateGroups, slotsClear, statWords, stripWords, tallKinds, tallPlates, wordInk, type GroupLines, type Inked, type PlateWords } from './strip-words';
 import { iconWidth } from './beside';
 import { headTitles } from './head-room';
+import { namesOnMiddle } from './name-middle';
+import { titleOnMiddle } from './one-middle';
 import { seatOf } from './seat';
 import { lookOf } from './state-look';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
@@ -37,6 +39,18 @@ export type { Piece } from './kit-register';
 /**
  * `clip`: a word or a mark that is kept in a window that cuts (a list, a pane) and reaches past it carries the
  * part of itself inside the window; the painter draws no more of it than that. An item whole in sight has none.
+ * `hid` on a part of the kit that a window cuts: its own words that the window leaves WHOLLY out of sight, as
+ * they were laid, carried with the part (row O3220 of work/OWED.md). Such a word is dropped from the list (`cut`)
+ * and never drawn; but a rule that reads a plate by the words it carries (src/ui/seat.ts `seatTall`: a plate
+ * grown for a further line under its word; src/ui/strip-words.ts `capsOnPlates`: two words alone on a button
+ * are one block) read a cut plate as another plate than the same one whole in sight, and the seat and the words
+ * leapt as the window crossed a line. A word is a part's own where the part is the last thing drawn before it
+ * that holds its middle, as the seat reads a word's plate. A part whole in sight, and one whose words are all
+ * in sight, has none.
+ * PICK J83 (row O2901's rule, a word stands a pixel higher for each pixel its list has moved, names no word
+ * out of sight): a part cut by a list's window carries those words, never drawn, and the seat and the block
+ * of two words read them, so nothing leaps as the list moves. To undo: leave `hid` unset where the window's
+ * words are cut.
  */
 /**
  * An icon that stands beside words (research/round7/compose/SCHEMA.md l.122 to l.124, l.136; compose.py l.1373 to
@@ -160,7 +174,7 @@ export interface Highlit { words: readonly string[]; color: Paint }
 export interface Line { from: { x: number; y: number }; to: { x: number; y: number }; cap: 'butt' | 'round'; dash?: readonly number[] }
 
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; ends?: SoftEnds; line?: Line }
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; ends?: SoftEnds; line?: Line; hid?: Item[] }
   | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** How many pixels to the right the painter moves a word and the icon beside it, as one group, so that their ink has its middle at the middle of `rect` (src/ui/strip-words.ts `besideInk`). */ across?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; /** How many pixels higher than the middle of `rect` the painter stands the picture beside a one-line word that is not set by its capitals, so that the picture's middle is on the middle of the word's capitals (src/ui/strip-words.ts `besideRows`). */ iconRise?: number; fade?: Fade; ends?: SoftEnds; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
@@ -1179,6 +1193,7 @@ function carry(item: Item, dx: number, dy: number): void {
   if (item.clip !== undefined) item.clip = moved(item.clip);
   if (item.about !== undefined) item.about = moved(item.about);
   if (item.kind === 'text') return;
+  if (item.hid !== undefined) for (const word of item.hid) carry(word, dx, dy);
   if (item.line !== undefined) item.line = { ...item.line, from: moved(item.line.from), to: moved(item.line.to) };
   if (item.well !== undefined) item.well = { ...item.well, rect: moved(item.well.rect) };
   if (item.glow !== undefined) item.glow = { ...item.glow, centre: moved(item.glow.centre), ...(item.glow.hold === undefined ? {} : { hold: { ...item.glow.hold, centre: moved(item.glow.hold.centre) } }) };
@@ -1240,13 +1255,27 @@ function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): vo
   // the two lengths in the two places below that ask this.
   const lost = (r: Rect, top: number, bottom: number, left: number, right: number): boolean => r.height - (bottom - top) > HAIR || r.width - (right - left) > HAIR;
   const kept: Item[] = [];
+  // THE WORDS OF A CUT PART THAT THE WINDOW HIDES (`hid`, row O3220): every thing of the window that is no word, in the order drawn, each with its box as it
+  // came; a word that is dropped whole is told to the last of them that holds its middle, where that is a part of the kit that stays.
+  const things: { item: Item; rect: Rect }[] = [];
+  const hidden = (word: Item): void => {
+    if (word.kind !== 'text') return;
+    const [midX, midY] = [word.rect.x + word.rect.width / 2, word.rect.y + word.rect.height / 2];
+    for (let i = things.length - 1; i >= 0; i -= 1) {
+      const { item: on, rect } = things[i]!;
+      if (!(midX >= rect.x && midX <= rect.x + rect.width && midY >= rect.y && midY <= rect.y + rect.height)) continue;
+      if (on.kind === 'rect' && on.piece !== undefined && kept.includes(on)) on.hid = [...(on.hid ?? []), word];
+      return;
+    }
+  };
   for (const item of items.splice(from)) {
     const r = item.rect;
+    if (item.kind !== 'text') things.push({ item, rect: r });
     const top = y ? Math.max(r.y, box.y) : r.y;
     const bottom = y ? Math.min(r.y + r.height, box.y + box.height) : r.y + r.height;
     const left = x ? Math.max(r.x, box.x) : r.x;
     const right = x ? Math.min(r.x + r.width, box.x + box.width) : r.x + r.width;
-    if (bottom <= top || right <= left) continue;
+    if (bottom <= top || right <= left) { hidden(item); continue; }
     // A plain plate with no edge of its own is the same picture cut or shrunk: it is cut to the window. One with a
     // border or rounded corners is not (shrunk, its border is drawn along the cut and half across it, and the
     // plate looks closed where it is only cut: work/OWED.md O876): it keeps its box and carries the part in sight
@@ -1288,7 +1317,7 @@ function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): vo
     // the part in sight goes with it, inside any window that cut it before.
     if (lost(r, top, bottom, left, right)) {
       const seen = sight(item.clip ?? r, box, y, x);
-      if (seen === null) continue;
+      if (seen === null) { hidden(item); continue; }
       item.clip = seen;
     }
     kept.push(item);
@@ -1373,6 +1402,19 @@ function crosses(part: Rect, box: Rect): boolean {
  */
 export const CHEST_GROUND = { screen: 'chest', says: 'play', lays: 'chest' } as const;
 
+/**
+ * A FILE WITH ITS BOXED PLATES LAID (src/ui/strip-words.ts `boxedPlates`; src/ui/tail-plates.json `boxed`), as `compose` lays it in a window before anything else:
+ * the word of a plate is the file's own (its key's words in the game's text, its size at the file's Text size in the window's pixels, its style's weight, its line's width by the widths' table).
+ */
+export function boxedIn<F extends LayoutFile>(carried: F, lay: WindowLayout, options: Pick<ComposeOptions, 'words' | 'nameOf'>): F {
+  return boxedPlates(carried, (el) => {
+    const said = el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null;
+    if (said === null || el.size === undefined) return null;
+    const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
+    return { said, sizePx: sizeAt(el, carried) * lay.pxPerUnit, weight: textPaint(el.style).weight, widePx: measure === null ? null : measure(said, sizeAt(el, carried)) * lay.pxPerUnit };
+  }, lay.pxPerUnit);
+}
+
 export function compose(carried: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
   // A plate that holds a name and its kind word lays them by the rooms its row of the register names, on the
   // taller plate where the name needs two lines (the lead's order of Dec 5, 2026, 7:55 PM MT; `platedWords`):
@@ -1389,7 +1431,12 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   // A plate the table names a tall kind for on this screen is laid as the tall kind, as much higher as its picture is higher, upward alone (its foot kept, the piece over it giving the rows)
   // (the lead's orders of Dec 6, 2026, 12:03 and 2:20 PM MT on the chest's ribbon; src/ui/strip-words.ts `tallKinds`): the two heights are the committed register's.
   const pictureHigh = (part: string, state?: string): number | null => rowOf(COMMITTED, { part, ...(state !== undefined ? { state } : {}), pt: 1 })?.row.size[1] ?? null;
-  const tall = tallPlates(tallKinds(slotsClear(headTitles(carried)), pictureHigh), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
+  // BEFORE ANYTHING ELSE a plate laid by its word's box is made as high as its letters ask, on the file, and takes no row from a piece over it or under it
+  // (the lead's order of Dec 6, 2026, 12:03 PM MT and his ruling of 2:20 PM MT; the keeper's row O3097; `boxedIn`, src/ui/strip-words.ts `boxedPlates`).
+  // FIRST OF ALL the name of the entry a Codex tab shows is taken off the foot of its box, on a file no binder laid as on a bound one
+  // (the kit's row (n); the lead's order of Dec 9, 2026, 11:14 AM MT: "fixed and by the road alike"; ./name-middle.ts `namesOnMiddle`).
+  // And the title of the hand stands on the window's middle with its counter beside it (the kit's row (p); ./one-middle.ts `titleOnMiddle`).
+  const tall = tallPlates(tallKinds(slotsClear(headTitles(boxedIn(titleOnMiddle(namesOnMiddle(carried)), lay, options))), pictureHigh), tallOf, (el) => (el.size === undefined ? null : sizeAt(el, carried)));
   const platedAs = platedWords(
     tall,
     (el) => (el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null),
@@ -1494,6 +1541,10 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; across?: { list: string; reach: number }; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
   const scrolls: Scroll[] = [];
+  /** The window that moves a thing, by its name: the innermost (a window inside tells first). Read by the words' pass alone (`PlateWords.moving`; row O2901). */
+  const movedBy = new Map<Item, string>();
+  /** What a window that moves a thing has left of it in sight, where that is not all of it (`PlateWords.seen`); `whole` false where the thing's box was cut down to it. */
+  const seenOf = new Map<Item, { top: number; foot: number; whole: boolean }>();
   /** Every element as it is walked: where its top stands before any list moved it, and how many controls were found before it (`Control.bringsTo`). */
   const stood: { el: LayoutElement; y: number; next: number }[] = [];
   /** The place of each element of a list that scrolls, by its name, the first of a name (`Control.bringsTo`). */
@@ -1840,7 +1891,9 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         // `taken`): none of it under an icon that stands over the words; not told where the page gives no width.
         const taken = mark !== null || beside === null || options.iconWidth === undefined ? undefined
           : beside.side === 'top' ? 0 : (options.iconWidth(beside.piece, beside.h) + beside.gap) / scale;
-        const broken = mark !== null ? null : linesTold(el, file, words, taken);
+        // The lines are told as the painter draws them (`linesDrawn`, pick J94): a line keeps the record's no-break
+        // space where its plain space would make it wider than its room.
+        const broken = mark !== null ? null : linesDrawn(el, file, words, taken);
         // A word given fewer lines than its own (clearLines: a word under it starts inside its box) is not told the
         // breaker's lines where they are more than stand clear AND meet a word under it on its own ground
         // (src/ui/line-break.ts `toldMeet`, by the boxes of their lines): the breaker counts by the element's own
@@ -1870,7 +1923,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
           // The mark stays only on a word alone in the middle of a plate (`capsOnPlates`, after everything is laid).
           ...((told === null || told.length <= 1) && el.valign !== 'top' && el.valign !== 'bottom' && (beside === null || beside.side !== 'top') ? { caps: true as const } : {}),
           // Such a word wider than its room, by the widths' table: the share of its size the painter draws it at (the tail rule counts its tail so).
-          ...((told === null || told.length <= 1) && el.valign !== 'top' && el.valign !== 'bottom' && (beside === null || beside.side !== 'top') && shrunk(el, words, sizeAt(el, file) * scale, room.width) !== null ? { fit: shrunk(el, words, sizeAt(el, file) * scale, room.width)! } : {}),
+          // Measured as it is drawn: its told line where it is told one.
+          ...((told === null || told.length <= 1) && el.valign !== 'top' && el.valign !== 'bottom' && (beside === null || beside.side !== 'top') && shrunk(el, told !== null && told.length === 1 ? told[0]! : words, sizeAt(el, file) * scale, room.width) !== null ? { fit: shrunk(el, told !== null && told.length === 1 ? told[0]! : words, sizeAt(el, file) * scale, room.width)! } : {}),
           // The words of another colour (the found weapon's name in its banner). A dead label is its state's ink, whole: it tells none.
           ...(ink === null && highlit(el, paint.plain) !== null ? { hl: highlit(el, paint.plain)! } : {}),
           // The room between letters, in em of the word's size: the element's own, else its style's (styles.json
@@ -1906,6 +1960,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
     /** The list's own bar where this is a list that scrolls, and null where it is none: what its soft ends are told by (`SoftEnds`). */
     let listBar: Set<Item> | null = null;
+    const windowsBefore = scrolls.length;
     if (el.clip === 'y') {
       let bottom = rect.y + rect.height;
       for (let i = from; i < items.length; i++) bottom = Math.max(bottom, items[i]!.rect.y + items[i]!.rect.height);
@@ -2039,7 +2094,18 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     if (el.clip !== undefined && el.clip !== false) {
       // The soft ends of a list that scrolls, read before the window cuts its things (a plain plate is shrunk to the window and a thing out of sight is dropped).
       const ends = listBar !== null && !banded.has(el) ? softEnds(items, from, listBar, rect, scale) : null;
+      // The boxes as they stand before the window cuts them, where the window moves its things (told the words' pass below).
+      const uncut = scrolls.length > windowsBefore ? new Map(items.slice(from).map((item) => [item, item.rect])) : null;
       cut(items, from, rect, el.clip !== 'x', el.clip !== 'y');
+      // What this window moves, and what it has cut of it, is told the words' pass: a word of a list is given no room on a thing that stands still, and none on a
+      // thing the window cuts but where the whole room is in sight (row O2901 of work/OWED.md; `PlateWords.moving`, `PlateWords.seen`).
+      if (uncut !== null) for (let i = from; i < items.length; i++) {
+        const item = items[i]!;
+        if (!movedBy.has(item)) movedBy.set(item, scrolls[scrolls.length - 1]!.name);
+        const was = uncut.get(item);
+        const part = item.clip ?? (was !== undefined && (was.height - item.rect.height > HAIR || was.width - item.rect.width > HAIR) ? item.rect : null);
+        if (part !== null && !seenOf.has(item)) seenOf.set(item, { top: part.y, foot: part.y + part.height, whole: item.clip !== undefined });
+      }
       // Told to the painter on each thing the list keeps but its bar (`SoftEnds`); a thing a window inside told first keeps that word.
       if (ends !== null && (ends.top || ends.bottom)) for (let i = from; i < items.length; i++) if (!listBar!.has(items[i]!)) items[i]!.ends ??= ends;
       // The fade of a window whose row scrolls sideways, told to the painter on each thing the window keeps (Fade).
@@ -2184,6 +2250,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     frame: (item) => (item.kind !== 'text' && item.piece !== undefined ? frameRows(layPart(COMMITTED, item.piece, item.rect), item.rect) : null),
     toggle: (item) => item.kind !== 'text' && item.piece?.part === TOGGLE_TRACK,
     wide: (item) => wides.get(item) ?? null,
+    moving: (item) => movedBy.get(item) ?? null,
+    seen: (item) => seenOf.get(item) ?? null,
     rows: (item) => {
       const drawn = item.kind !== 'text' && item.piece !== undefined ? layPart(COMMITTED, item.piece, item.rect) : null;
       return drawn !== null && drawn.kind === 'whole' ? { top: drawn.y, foot: drawn.y + drawn.height } : null;

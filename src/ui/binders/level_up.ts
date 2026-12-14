@@ -26,9 +26,12 @@ import { ITEMS, itemOf, kindOf } from './store';
 import { REASON, handDetail, handPane, handStrip } from './hand-detail';
 import { handNames } from './g2/hand-names';
 import { layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
+import { layBuildRows } from './first-hand-rows';
+import { layHandKills } from './hand-kills';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
 import { HAND_STANDARD } from '../flow';
+import { bindDeviceCaps } from '../device-caps';
 
 export const screens = ['level_up', 'banish_confirm'] as const;
 
@@ -848,6 +851,8 @@ const STATE_TAGS: readonly string[] = [NEW_TAG, FOUND, HELD_TAG, READY_TAG, MUTA
 const isLoan = (state: State, c: HandCard): boolean => c.item !== null && c.isNew && c.item === state.meta.start.loan;
 
 const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ');
+/** A tool of the hand, by its kind in a layout file (src/ui/binders/hand-parts.ts `isTool`). */
+const TOOL_KIND = 'tool';
 
 /** A place of the build strip: a slot's piece, by its number and the thing the file shows in it (`build strip slot 3, Spiked Flail`). */
 const STRIP_PLACE = /^(build strip slot \d+), /;
@@ -1053,6 +1058,10 @@ function layOneOpen(elements: LayoutElement[], cards: LayoutElement[], open: num
 }
 function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashing, sibling }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
   bindHud(elements, state);
+  // THE KILLS BESIDE THE GOLD where the hand's file holds the HUD's top only to the gold (the third screens helper's
+  // ./hand-kills.ts, PICK J100, row O3455, on the apps builder's lend of Dec 12, 10:13 PM MT; addendum 037, rule 7):
+  // laid before the room over the words is measured. To undo: the call.
+  layHandKills(elements, file, state);
   const overlay = state.run.overlay;
   if (overlay === null || overlay.kind !== 'hand') return;
   // THE MOMENT'S FRAME (kit/addenda/037 rule 9; RunFacts.handMoment): null or absent where the app counts none.
@@ -1067,6 +1076,8 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   lowerHandForLesson(elements, file, state, ui);
   const cards = [...each(elements)].filter(isCard);
   layOneOpen(elements, cards, (ui as RunUiFacts).handOpen);
+  // THE CAPS OF THE TOOLS AND THE CARDS ARE THE DEVICE'S USED LAST (floor reader 7's fault 47, row O3150; src/ui/device-caps.ts): by what the app says, the device's own taken from the standard hand's moment of it.
+  bindDeviceCaps([...each(elements)].filter((el) => el.kind === TOOL_KIND || isCard(el)), { ui, sibling }, HAND_STANDARD.moment);
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
   cards.forEach((el, i) => { const c = laid[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), tell(state, c), seen); });
@@ -1150,7 +1161,10 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // hold none; it stands again on the next hand that lays no plate over it"): the strip, with the frame the
   // file lays it in, where a plate laid on this frame meets it. To undo: these two lines.
   const under = underLesson(elements, plates, stripOf(elements));
-  if (under !== null) under.hidden = true;
+  // LINES LENT BY G, Dec 12, 2026, 8:35 PM MT, row O3449: where the strip is not drawn, the hand shows of the
+  // build what the lessons' own file shows, the HUD's rows at their place (the third screens helper's
+  // ./first-hand-rows.ts, PICK J98; addendum 037, rule 6). To undo: the call.
+  if (under !== null) { under.hidden = true; layBuildRows(elements, under, file, state, ui); }
   // THE DETAIL ON DEMAND (rule 4; the second screens helper's src/ui/binders/hand-detail.ts, his word of
   // 1:16 PM MT): the sheet over the card or the caption over the tool the finger has rested on, laid last.
   // Null or absent: nothing changes.

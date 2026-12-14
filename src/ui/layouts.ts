@@ -238,6 +238,8 @@ const momentLists = new Map<Family, readonly string[]>();
  * asking, which its holder may change: it is asked for every control of a composing where the page has no
  * save (src/app/core.ts `shut`, through `where`), and going through every carried file's name each time was
  * a fault (tests/ui/moments-once.test.ts).
+ * PICK J38 (the app builder's lend names the cure's place and not its shape): kept by family, and a copy
+ * handed, so no caller can change what is kept. To undo: make the list at each asking.
  */
 export function layoutMoments(family: Family = 'computer'): string[] {
   let made = momentLists.get(family);

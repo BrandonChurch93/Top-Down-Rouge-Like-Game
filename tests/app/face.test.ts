@@ -10,7 +10,7 @@
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../src/data/index';
-import { hashState, levelId } from '../../src/sim/contract/index';
+import { STEER_GRID, hashState, levelId } from '../../src/sim/contract/index';
 import type { Core } from '../../src/app/core';
 import { MOUSE_FACE, STICK_FACE, faceOfPointer, faceOfStick, faceTold } from '../../src/app/inputs/face';
 import { PAD, PAD_AXES, PadReader } from '../../src/app/inputs/gamepad';
@@ -95,7 +95,11 @@ describe('the side the right stick tells: past the controller\'s dead zone, the 
       expect(reader.read(pad([0, 0], [x, y]), true, false).aim).toEqual({ x: 0, y: 0 });
     }
     const out = reader.read(pad([0, 0], [-REACH / HALF, DEAD]), true, false);
-    expect(out.aim).toEqual({ x: -REACH / HALF, y: DEAD });
+    // Both sticks by the one rule (row O3153, clause (f)): the aim is what the left stick steers of the same lean.
+    const same = new PadReader().read(pad([-REACH / HALF, DEAD], [0, 0]), true, false).steer;
+    expect(out.aim).toEqual({ x: same.x / STEER_GRID, y: same.y / STEER_GRID });
+    expect(Math.sign(out.aim.x)).toBe(-1);
+    expect(Math.sign(out.aim.y)).toBe(1);
     // The right stick steers nothing, and the left one aims nothing.
     expect(out.steer).toEqual({ x: 0, y: 0 });
     const left = reader.read(pad([1, 0], [0, 0]), true, false);

@@ -19,6 +19,7 @@ import { layPointedRules } from '../pointed-rule';
 import { laySaveStatus } from '../save-status-row';
 import type { Banner } from './g2/trouble';
 import { viewIn } from './g2/view';
+import { DEVICE_PARTS, bindDeviceCaps, capHolders, deviceMoment } from '../device-caps';
 
 export const screens = ['settings'] as const;
 
@@ -50,8 +51,17 @@ export const SHAKE = {
   setting: 'screen_shake_pct', by: 'reduce_motion', forced: 'slider_forced_zero', plain: 'group_display', words: 'menu.settings.shake_reduced',
   under: ['focus_group_tab', 'focus_rail_and_row'], built: '_forced_zero_not_approved',
 } as const;
-/** The moments that hold the Screen shake row's two forms, pair by pair: [the plain list's, the forced list's]. */
-export const shakePairs = (): (readonly [string, string])[] => [[SHAKE.plain, SHAKE.forced], ...SHAKE.under.map((m) => [m, `${m}${SHAKE.built}`] as const)];
+/**
+ * The moments that hold the Screen shake row's two forms, pair by pair: [the plain list's, the forced list's].
+ * After the screen's own pairs, the pair of each for each device: a screen bound on the moment the data's builder
+ * laid for a device (src/ui/device-caps.ts `screenElements`) takes its forced list from that device's moment of
+ * the forced list (`deviceMoment` names both; a pair whose files are not carried is asked for and not found).
+ * PICK J57 (game-plan/GAME-PLAN-settings.md l.254 and LR402 name the caps of a device and no pair of its moments): the devices' pairs stand after the screen's own. To undo: `own` alone.
+ */
+export const shakePairs = (): (readonly [string, string])[] => {
+  const own: (readonly [string, string])[] = [[SHAKE.plain, SHAKE.forced], ...SHAKE.under.map((m) => [m, `${m}${SHAKE.built}`] as const)];
+  return [...own, ...(Object.keys(DEVICE_PARTS) as (keyof typeof DEVICE_PARTS)[]).flatMap((by) => own.map(([plain, forced]) => [deviceMoment(plain, by), deviceMoment(forced, by)] as const))];
+};
 /** The row that is dim unless another setting stands at one choice, and its reason line (GAME-PLAN-settings.md l.50, LR399). */
 export const NEEDS = { setting: 'mouse_steer_hold_required', by: 'mouse_control_mode', choice: 'steer', reason: 'menu.settings.needs_steer' } as const;
 const DISABLED = 'disabled';
@@ -221,6 +231,8 @@ const bindRows: Binder = (elements, ctx) => {
  * THE LINED WELL (the look sample's line settings 172; src/ui/lined-well.ts): every well by code of the tree is the kit's row, in its own box.
  */
 export const bind: Binder = (elements, ctx) => {
+  // THE LEGEND'S CAPS ARE THE DEVICE'S USED LAST (floor reader 7's fault 47, row O3150; src/ui/device-caps.ts): the keys' as the plain list lays them, a controller's as the list under its focus does.
+  bindDeviceCaps(capHolders(elements), ctx, { keys: SHAKE.plain, pad: SHAKE.under[0] });
   bindRows(elements, ctx);
   laySaveStatus(elements, viewIn<SettingsView>(ctx)?.save, ctx);
   layPointedRules(elements);

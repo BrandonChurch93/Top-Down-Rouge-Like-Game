@@ -4,7 +4,7 @@
 // lists' fixture where the road hands none. See src/ui/bind.ts for a binder's shape.
 import { levels } from '../../data/index';
 import { NO_VALUE, clockText, count, each, kids, named, setPips, setText, setVars } from '../bind';
-import type { Binder } from '../bind';
+import type { BindContext, Binder } from '../bind';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { layOwnPointedRules } from '../own-rules';
 import { wordWidth } from '../own-words';
@@ -57,8 +57,8 @@ export function resumeMoment(view: ResumeView, discarding = false, moments: read
 /**
  * The moment with a tile's name plate. Given the moments the family holds a layout of (the road's
  * `where.moments`), `resumeMoment` names it for a view with a tile named: the sideways phone alone holds it
- * (the other shapes write the names under the tiles, game-plan/SCREENS-menus.md l.545). STATED: the lists
- * composed no plate over the restart note (`boss_note`); a tile named there shows no name.
+ * (the other shapes write the names under the tiles, game-plan/SCREENS-menus.md l.545). The lists composed no
+ * plate over the restart note (`boss_note`): a tile named there takes the plate of this moment (`lendTip`).
  */
 export const TILE_NAME = 'tile_name';
 
@@ -272,6 +272,10 @@ const [X, Y, W, H] = [0, 1, 2, 3] as const;
 /** dk/widgets.py l.3573: the pointer of a plate under its thing is the part turned half round, in degrees. */
 const HALF_TURN = 180;
 const SIDES = ['above', 'below'] as const;
+/** The lines of the saved run: its land, its level and its saved time, by the names the files give them. */
+const RUN_LINE = /^saved run line \d+$/;
+/** A box by its place and size. */
+interface Spot { x: number; y: number; w: number; h: number }
 type Side = (typeof SIDES)[number];
 /** The Text size and the window a file was composed for: what the measure of a name needs. */
 export type Room = Pick<LayoutFile, 'shape' | 'text_scale'>;
@@ -308,6 +312,16 @@ function origins(elements: LayoutElement[]): Map<LayoutElement, [number, number]
  * faces the tile. Without the table of widths (src/ui/own-words.ts) the plate keeps the file's width.
  * STATED: the lists' plate takes two lines for a name wider than their cap (dk/shapes.py l.148), a cap
  * src/data does not hold; here a name stands on one line.
+ *
+ * THE SAVED RUN'S LINES (row O3819 of the keeper's list, from part (b) of row O1750). The lists kept the plate
+ * off the head's word alone, so under the first tile of a row it reached over the end of the saved land, the
+ * level and the saved time, which stand beside the rows: their last letters were covered while a name showed.
+ * PICK J109 (game-plan/SCREENS-menus.md l.545: "saved land and `Level {level}`, `Saved time {wave clock}`"
+ * are the panel's own words; no line of the plan says where the plate stands against them): where the plate
+ * would lie on the box of a saved run's line it is slid sideways, the shorter way, till it stands clear of
+ * every such box, as the lists slide it at the design box's side; its pointer stays at the tile's middle and
+ * inside the plate, and a side of the tile where no such place is to be had is not taken. A plate that
+ * reaches no line stands where the lists laid it. To undo it: `across` returns `laidX` wherever the head's word is not met.
  */
 function nameTile(elements: LayoutElement[], named: string | undefined, room: Room | undefined, pad: number | null): void {
   const t = tipOf(elements);
@@ -333,19 +347,27 @@ function nameTile(elements: LayoutElement[], named: string | undefined, room: Ro
   const within = room === undefined ? null : designBox(room.shape as Family);
   const heads = [...each(elements)].filter((el) => el.name === HEAD_WORD && el.box !== undefined).map((el) => ({ x: at.get(el)![X]! + el.box![X]!, y: at.get(el)![Y]! + el.box![Y]!, w: el.box![W]!, h: el.box![H]! }));
   const cx = anchor.x + anchor.w / 2;
-  const x = within === null ? cx - tw / 2 : Math.min(Math.max(cx - tw / 2, within.x), within.x + within.width - tw);
+  const laidX = within === null ? cx - tw / 2 : Math.min(Math.max(cx - tw / 2, within.x), within.x + within.width - tw);
   const pad_ = (words as Loose)['pad'];
   const inset = (typeof pad_ === 'number' ? pad_ : 0) + pw / 2;
-  const px = Math.min(Math.max(cx, x + inset), x + tw - inset);
   const plateAt = (side: Side): number => (side === 'above' ? anchor.y - ph - th : anchor.y + anchor.h + ph);
-  const clear = (side: Side): boolean => {
-    const y = plateAt(side);
-    if (within !== null && (y < within.y - TOL || y + th > within.y + within.height + TOL)) return false;
-    return !heads.some((a) => a.x < x + tw - TOL && a.x + a.w > x + TOL && a.y < y + th - TOL && a.y + a.h > y + TOL);
+  const lines = [...each(elements)].filter((el) => RUN_LINE.test(el.name) && el.box !== undefined).map((el) => ({ x: at.get(el)![X]! + el.box![X]!, y: at.get(el)![Y]! + el.box![Y]!, w: el.box![W]!, h: el.box![H]! }));
+  const meets = (a: Spot, b: Spot): boolean => a.x < b.x + b.w - TOL && a.x + a.w > b.x + TOL && a.y < b.y + b.h - TOL && a.y + a.h > b.y + TOL;
+  /** Where the plate stands across at a height: where the lists lay it, else slid the shorter way clear of the saved run's lines; null where it stands clear nowhere. */
+  const across = (y: number): number | null => {
+    if (within !== null && (y < within.y - TOL || y + th > within.y + within.height + TOL)) return null;
+    const free = (v: number): boolean => ![...heads, ...lines].some((a) => meets(a, { x: v, y, w: tw, h: th }));
+    if (free(laidX)) return laidX;
+    const rows = lines.filter((a) => meets(a, { x: a.x, y, w: a.w, h: th }));
+    const slid = [Math.max(...rows.map((a) => a.x + a.w)), Math.min(...rows.map((a) => a.x)) - tw].sort((a, b) => Math.abs(a - laidX) - Math.abs(b - laidX));
+    const holds = (v: number): boolean => Number.isFinite(v) && cx >= v + inset - TOL && cx <= v + tw - inset + TOL && (within === null || (v >= within.x - TOL && v + tw <= within.x + within.width + TOL));
+    return slid.find((v) => holds(v) && free(v)) ?? null;
   };
-  const side = SIDES.find(clear);
-  if (side === undefined) throw new Error(`The Resume panel's name plate of "${id}" stands clear of the head's word on neither side of its tile.`);
+  const side = SIDES.find((s) => across(plateAt(s)) !== null);
+  if (side === undefined) throw new Error(`The Resume panel's name plate of "${id}" stands clear of the head's word and of the saved run's lines on neither side of its tile.`);
   const y = plateAt(side);
+  const x = across(y)!;
+  const px = Math.min(Math.max(cx, x + inset), x + tw - inset);
   const [ox, oy] = at.get(tip)!;
   const top = side === 'above' ? y : y - ph + into;
   tip.box = [x - ox, top - oy, tw, th + ph - into];
@@ -355,10 +377,29 @@ function nameTile(elements: LayoutElement[], named: string | undefined, room: Ro
 }
 
 /**
- * Lay a view over a copy of a file of the panel. With the file's `room` the name plate of a tile (the sideways
- * phone's `tile_name`) takes the width of the name it shows.
+ * THE PLATE OF A TILE NAMED WHERE THE FILE HOLDS NONE (the rest of row O471 of the keeper's list). The plan
+ * asks the name of a tile tapped or in focus on the sideways phone and names no moment it is left out of
+ * (game-plan/SCREENS-menus.md l.545, LR500); the lists composed the plate in `tile_name` alone, so at a run
+ * saved inside a boss fight (`boss_note`) a tile named showed nothing on the one shape that writes no name
+ * under a tile.
+ * PICK J102 (SCREENS-menus.md l.545; no line of the plan says where the plate stands over the restart note):
+ * the plate is the family's own, a copy of the one its moment `tile_name` holds at the same Text size
+ * (BindContext.sibling), laid last, over all, and placed by the lists' own rule as there (`nameTile`). Where
+ * no such moment is to hand (a family that writes its names under its tiles, a file bound by hand, the page
+ * before the file has come) nothing is laid. To undo it: `show` called without `sibling`.
  */
-export function show(elements: LayoutElement[], view: ResumeView, room?: Room): void {
+function lendTip(elements: LayoutElement[], named: string | undefined, sibling: BindContext['sibling']): void {
+  if (named === undefined || sibling === undefined || tipOf(elements) !== null) return;
+  const lent = tipOf(sibling(TILE_NAME)?.elements ?? []);
+  if (lent !== null) elements.push(structuredClone(lent.tip));
+}
+
+/**
+ * Lay a view over a copy of a file of the panel. With the file's `room` the name plate of a tile (the sideways
+ * phone's `tile_name`) takes the width of the name it shows. With the family's other moments to hand
+ * (`sibling`) a tile named on a file that holds no plate takes the family's (`lendTip`).
+ */
+export function show(elements: LayoutElement[], view: ResumeView, room?: Room, sibling?: BindContext['sibling']): void {
   setText(named(elements, 'wallet'), count(view.wallet));
   setVars(elements, 'menu.main.land_line', { land: landOf(view.open.land), level: view.open.level });
   // LINES LENT BY G3, 4:37 AM Dec 12, 2026, row O3065 (V1's red 49bf7623404a558164968082070a3a0161a85059): the menu
@@ -371,6 +412,7 @@ export function show(elements: LayoutElement[], view: ResumeView, room?: Room): 
   setVars(elements, 'menu.resume.level', { level: run.level });
   setVars(elements, 'menu.resume.clock', { clock: clockText(run.clock) });
   showLand(elements, run.land);
+  lendTip(elements, view.named, sibling);
   const pad = tipPad(elements, room);
   showCells(elements, run);
   nameTile(elements, view.named, room, pad);
@@ -384,7 +426,7 @@ export function show(elements: LayoutElement[], view: ResumeView, room?: Room): 
  * run's values leaves those values as the file holds them.
  */
 export const bind: Binder = walleted((elements, ctx) => {
-  show(elements, viewIn<ResumeView>(ctx) ?? shownView(), ctx.file);
+  show(elements, viewIn<ResumeView>(ctx) ?? shownView(), ctx.file, ctx.sibling);
   // Every stand-in of the pointed rule that is this screen's own is laid from the kit (src/ui/pointed-rule.ts:
   // arm, star, arm mirrored in the rule's own box), after the view; a rule of the screen copied behind it stays
   // as that screen's own binder leaves it (src/ui/own-rules.ts).

@@ -172,7 +172,7 @@ describe('the Bestiary\'s pages of the build\'s own: a land\'s page with a body\
     for (const p of laid) expect(carried.find((f) => nameOfFile(f) === nameOfFile(p))!.file, nameOfFile(p)).toEqual(JSON.parse(written(p.file)));
   });
 
-  it('the folder lent for them holds each file as laid here, and no other', () => {
+  it('the folder lent for them holds each file as laid here, and no other', (ctx) => {
     const lent = `${root}pipeline/compose/layouts/${SCREEN}`;
     const to = process.env['LAY_PAIRS'];
     if (to !== undefined) {
@@ -180,7 +180,8 @@ describe('the Bestiary\'s pages of the build\'s own: a land\'s page with a body\
       for (const p of laid) writeFileSync(`${root}${to}/${nameOfFile(p)}`, written(p.file));
       console.log(`bestiary pairs: ${laid.length} files laid in ${to}/`);
     }
-    if (!existsSync(lent)) { console.log('bestiary pairs: the lent folder is not checked out here; nothing was compared'); return; }
+    // Where the lent folder is not laid nothing can be compared: the test is told SKIPPED, not passed (its row stands in tests/tools/skips.list.ts).
+    if (!existsSync(lent)) ctx.skip();
     // The folder's other files are the wide tile's samples (tests/ui/binders/codex_bestiary_lands.test.ts).
     expect(readdirSync(lent).filter((name) => !name.startsWith(WIDE_SAMPLE)).sort()).toEqual(laid.map(nameOfFile).sort());
     for (const p of laid) expect(readFileSync(`${lent}/${nameOfFile(p)}`, 'utf8'), nameOfFile(p)).toBe(written(p.file));

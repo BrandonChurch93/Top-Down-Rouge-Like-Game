@@ -8,6 +8,7 @@ import type { Binder } from '../bind';
 import type { RunUi } from '../flow';
 import type { LayoutElement } from '../layouts';
 import { settingNumber } from '../../data/index';
+import { NO_TICK } from '../../sim/contract/state';
 import type { State } from '../../sim/contract/types';
 import { ticksOf } from '../../sim/contract/ticks';
 import { bind as bindWarning, hudKeys } from './boss_warning';
@@ -63,8 +64,6 @@ export interface LessonFacts {
   firstHandHoldsTools: boolean;
   /** Whether the window's family and Text size hold a file of a moment of teach_captions (the app's: hasLayout). Left out, the window holds no file of the build's. */
   holds?: (moment: string) => boolean;
-  /** Whether the rider has steered this run. Left out, it is read from the state (hasSteered) until the contract holds the tick of the first steer. */
-  steered?: boolean;
 }
 /**
  * The lessons to mark as seen in the save: those that stood a step ago, on a plate the layout held, and stand
@@ -80,19 +79,12 @@ export const FIRST = 1;
 export interface LessonNow { moment: string; keys: string[] }
 
 /**
- * Whether the rider has steered. PICK (game-plan/SCREENS-run.md l.907, "fades as soon as the player steers"):
- * until the contract holds the tick of the first steer (asked of CONTRACT 3), a rider that steers, moves or
- * has moved this step has steered; the app may say it outright (LessonFacts.steered).
- */
-export function hasSteered(state: State): boolean {
-  const { steer, vel, pos, prev } = state.rider;
-  return steer.x !== 0 || steer.y !== 0 || vel.x !== 0 || vel.y !== 0 || pos.x !== prev.x || pos.y !== prev.y;
-}
-
-/**
  * The lesson due on a state, or null. Each lesson is shown once, the first time its moment is reached, on any
  * run (Screen 15): a lesson the account had seen is never due.
- * - The ride's: from the Ride until the rider steers or `teach_ride_caption_s` has run.
+ * - The ride's: from the Ride until the first steer that moves the knight (the contract's `stats.firstSteerTick`,
+ *   written by the rider at the end of its step; game-plan/SCREENS-run.md l.905, "clears `Hold to ride` once the
+ *   knight rides"; rows O84 and O1436 of work/OWED.md: the binder's own guess from one step's steer, speed and
+ *   place, PICK 10, is gone) or until `teach_ride_caption_s` has run.
  * - The first card's: on the run's first hand, until the hand closes. The tools' stands beside it where the
  *   layout holds both; else on the next hand, alone (the moment of the second hand).
  * - The first chest's: on the run's first chest, the reveal's while the show plays, the summary's before Collect.
@@ -127,8 +119,7 @@ export function lessonNow(state: State, facts: LessonFacts): LessonNow | null {
     const due = stats.bossStartTicks.length === 0 && !seen(FIRST_BOSS) && !seen(FIRST_BOSS_ALT);
     return due ? { moment: facts.paletteDefault ? BOSS_MOMENTS.marks : BOSS_MOMENTS.alt, keys: [key] } : null;
   }
-  const steered = facts.steered ?? hasSteered(state);
-  if (!seen(RIDE) && !seen(RIDE_POINT) && !steered && clock.tick < ticksOf(rideCaptionSeconds())) {
+  if (!seen(RIDE) && !seen(RIDE_POINT) && stats.firstSteerTick === NO_TICK && clock.tick < ticksOf(rideCaptionSeconds())) {
     return { moment: rideMoment(facts.device, facts.holds ?? (() => false)), keys: [facts.device === 'mouse_point' ? RIDE_POINT : RIDE] };
   }
   return null;

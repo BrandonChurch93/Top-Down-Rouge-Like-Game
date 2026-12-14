@@ -149,6 +149,24 @@
       "cannot_save_unreadable_not_approved",
       "other_tab_unreadable_not_approved"
     ],
+    "level_up": [
+      "hand_standard_keys_not_approved",
+      "hand_standard_pad_not_approved",
+      "hand_pick_banish_keys_not_approved",
+      "hand_pick_banish_pad_not_approved",
+      "hand_pick_hold_keys_not_approved",
+      "hand_pick_hold_pad_not_approved",
+      "hand_held_card_keys_not_approved",
+      "hand_held_card_pad_not_approved",
+      "hand_tools_used_up_keys_not_approved",
+      "hand_tools_used_up_pad_not_approved",
+      "hand_fallback_only_keys_not_approved",
+      "hand_fallback_only_pad_not_approved",
+      "hand_short_two_items_heal_keys_not_approved",
+      "hand_short_two_items_heal_pad_not_approved",
+      "hand_short_one_item_heal_gold_keys_not_approved",
+      "hand_short_one_item_heal_gold_pad_not_approved"
+    ],
     "banish_confirm": [
       "banish_carried_not_approved",
       "banish_new_not_approved"

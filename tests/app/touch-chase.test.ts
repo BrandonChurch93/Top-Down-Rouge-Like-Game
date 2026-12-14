@@ -46,17 +46,18 @@ const REST: Point = { x: 0, y: 0 };
 /** The drags of the lead's order, in radii to one side. */
 const DRAGS = Array.from({ length: Math.ceil(heldRadii?.() ?? 0) + 2 }, (_, i) => i + 1);
 
-/** The stick's steer of a finger this far from a middle, as the stick read it before the cure (src/app/inputs/touch.ts `steer`). */
+/**
+ * The stick's steer of a finger this far from a middle, by the stick's own rule (src/app/inputs/stick-tilt.ts,
+ * row O3153): asked of a FIXED stick leaned as far from its place, whose middle never chases, so that the
+ * rule is typed in one place and not here.
+ */
 function steerFrom(d: Point, read: Read = start): Point {
-  const sens = Number(read(SENS));
-  let x = (d.x / R) * sens, y = (d.y / R) * sens;
-  const len = Math.sqrt(x * x + y * y);
-  if (len < Number(read(DEAD))) return { x: 0, y: 0 };
-  if (len > 1) { x /= len; y /= len; }
-  return { x: Math.round(x * STEER_GRID), y: Math.round(y * STEER_GRID) };
+  const still = new Stick(R, (name) => (name === MODE ? FIXED : read(name)));
+  still.begin(0, LAND.x, LAND.y, LAND);
+  still.move(LAND.x + d.x, LAND.y + d.y);
+  return still.steer();
 }
 
-/** A finger down at LAND, dragged `radii` to the right a px a move; then back to the left until the steer turns left: the px it came back. */
 function turnAfter(radii: number, read: Read = start): { back: number; stick: TouchStick; farthest: number } {
   const stick = new Stick(R, read);
   stick.begin(0, LAND.x, LAND.y, REST);
@@ -149,7 +150,8 @@ describe('fixed: the middle does not move', () => {
       expect(middleOf(stick)).toEqual(LAND);
       let back = 0;
       while (stick.steer().x >= 0 && back < (radii + 2) * R) { back += STEP; stick.move(LAND.x + radii * R - back, LAND.y); }
-      const wanted = radii * R + (settingNumber(DEAD) / settingNumber(SENS)) * R;
+      // The dead zone is the finger's share of the radius, before the sensitivity (row O3153, clause (e)).
+      const wanted = radii * R + settingNumber(DEAD) * R;
       expect(back).toBeGreaterThanOrEqual(wanted);
       expect(back).toBeLessThan(wanted + STEP + STEP);
     });
@@ -173,7 +175,8 @@ describe('the player\'s sensitivity is the one read', () => {
       // radius, over the sensitivity) where that is longer, so that the gallop stays in reach.
       expect(held).toBe(Math.max(CHASE!, settingNumber('steer_full_tilt') / sens));
       const { back, farthest } = turnAfter(DRAGS[DRAGS.length - 1]!, read);
-      const wanted = held * R + (settingNumber(DEAD) / sens) * R;
+      // The dead zone is the finger's share of the radius, before the sensitivity (row O3153, clause (e)).
+      const wanted = held * R + settingNumber(DEAD) * R;
       expect(back).toBeGreaterThanOrEqual(wanted - STEP);
       expect(back).toBeLessThan(wanted + STEP + STEP);
       expect(farthest).toBeLessThanOrEqual(held * R + HAIR);

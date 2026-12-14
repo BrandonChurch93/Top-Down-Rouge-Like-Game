@@ -2,12 +2,15 @@
 // (game-plan/GAME-PLAN-settings.md l.276 to l.295, Xbox labels). A button is an intent on its fresh press only.
 // The buttons of the rows of the controller's list of Remap keys (l.309) are read from what the app holds of
 // them and, for a row it holds nothing of, from the plan's own tables.
-import { planTable, settingNumber } from '../../data/index';
+import { planTable, proseNumber, settingNumber } from '../../data/index';
 import { STEER_GRID } from '../../sim/contract/index';
 import type { Bindings, Keys } from '../../ui/binders/remap_keys';
 import { settingRow } from '../../ui/settings-rows';
 import type { Intent } from './intents';
 import { PLAN_KEYS, PLAN_MAP, QUICKS, ROW, TURN_WAYS, bound, capsIn, planKeyRows } from './keyboard';
+import { stickSteer } from './stick-tilt';
+import type { StickRamp } from './stick-tilt';
+import type { ReadSetting } from './touch';
 
 /** The places of the standard mapping (W3C Gamepad, "Standard Gamepad"): names of buttons, not numbers of the game. */
 export const PAD = { a: 0, b: 1, x: 2, y: 3, lb: 4, rb: 5, lt: 6, rt: 7, menu: 9, up: 12, down: 13, left: 14, right: 15 } as const;
@@ -225,6 +228,12 @@ export function boundButton(kept: Keys | undefined, family: string, action: stri
   return recap(bound(kept === undefined ? ownButtons(family) : recap(kept, undefined, family), action, slot, key), family, undefined);
 }
 
+/** The setting of the row Controller dead zone (GAME-PLAN-settings.md l.52). */
+const DEAD_ZONE = 'gamepad_deadzone';
+/** The lean at which a stick of the controller reaches the full tilt, and the full tilt itself (BALANCE-feel.md l.261, l.513). */
+const FULL_TILT = settingNumber('steer_full_tilt');
+/** The lean at which a stick of the controller reaches the whole tilt: the plan's outer saturation (BALANCE-feel.md l.281), the data's value of the prose. */
+const OUTER_SATURATION = proseNumber('gamepad_outer_saturation');
 /** `id`: the browser's word of the controller (W3C Gamepad, `Gamepad.id`), where the page hands it. */
 export interface PadLike { connected: boolean; axes: readonly number[]; buttons: readonly { pressed: boolean }[]; id?: string }
 
@@ -260,6 +269,14 @@ export class PadReader {
   /** The controller went and the next read is its coming back: what is held then is held, not fresh. */
   private back = false;
   /**
+   * `setting`: the player's settings, by the touch stick's own door (./touch `ReadSetting`): the app hands the
+   * store's, so that the dead zone of both sticks is the one the Settings' row Controller dead zone holds
+   * (GAME-PLAN-settings.md l.52: "Radial dead zone on both controller sticks", 0.05 to 0.35, device local;
+   * floor reader 7's fault 48, row O3151: the reader took the data's start value, and the row changed nothing).
+   * Absent: the data's own start value, as a reader made by a test stands.
+   */
+  constructor(private readonly setting: ReadSetting = () => settingNumber(DEAD_ZONE)) {}
+  /**
    * `onPause`: the screen has tabs the shoulders switch (Pause; the Settings, GAME-PLAN-settings.md l.297).
    * `bindings`: what the app holds of the buttons the player set (Remap keys) and of the family of the caps;
    * absent, or a row it does not name: the row's own button (`ownButtons`).
@@ -280,7 +297,7 @@ export class PadReader {
    * the quick pick off the ride; the hand alone takes it (./intents).
    */
   read(pad: PadLike, ride: boolean, onPause: boolean, bindings?: Bindings, listen = false): PadRead {
-    const dead = settingNumber('gamepad_deadzone');
+    const dead = Number(this.setting(DEAD_ZONE));
     const down = (i: number): boolean => pad.buttons[i]?.pressed === true;
     const fresh = (i: number): boolean => down(i) && this.was[i] !== true;
     const family = bindings?.prompts;
@@ -302,8 +319,17 @@ export class PadReader {
     const lifted = this.was.flatMap((was, i) => (was && !down(i) ? [i] : []));
     let x = pad.axes[PAD_AXES.leftX] ?? 0;
     let y = pad.axes[PAD_AXES.leftY] ?? 0;
-    let len = Math.sqrt(x * x + y * y);
-    if (len < dead) { x = 0; y = 0; len = 0; } else if (len > 1) { x /= len; y /= len; len = 1; }
+    // THE TILT OF A STICK, one rule for both sticks and for the touch stick (./stick-tilt; the lead's ruling of
+    // Dec 11, 2026, 11:57 AM MT, row O3153, floor reader 7's fault 49; BALANCE-feel.md l.281: "radial scaled
+    // dead zone ... (outer saturation ...) on both sticks"; l.261 and l.513): nothing inside the dead zone, from
+    // nothing at its edge in a line to `steer_full_tilt` at a lean of `steer_full_tilt`, from there in a line to
+    // the whole tilt at the outer saturation, up to the grid. The rider's curve makes the speed of the tilt
+    // (src/sim/rider/index.ts `speedShareOfTilt`).
+    const ramp: StickRamp = { dead, full: FULL_TILT, whole: OUTER_SATURATION, fullTilt: FULL_TILT };
+    const tilt = stickSteer(x, y, ramp);
+    x = tilt.x / STEER_GRID;
+    y = tilt.y / STEER_GRID;
+    const len = Math.sqrt(x * x + y * y);
     if (len === 0) {
       x = (down(PAD.right) ? 1 : 0) - (down(PAD.left) ? 1 : 0);
       y = (down(PAD.down) ? 1 : 0) - (down(PAD.up) ? 1 : 0);
@@ -313,7 +339,9 @@ export class PadReader {
     const active = len > 0 || pad.buttons.some((b) => b.pressed);
     const ax = pad.axes[PAD_AXES.rightX] ?? 0;
     const ay = pad.axes[PAD_AXES.rightY] ?? 0;
-    const aim = Math.sqrt(ax * ax + ay * ay) < dead ? { x: 0, y: 0 } : { x: ax, y: ay };
+    /** The right stick by the same function (clause (f) of the ruling): its tilt, as shares of the whole. */
+    const aimed = stickSteer(ax, ay, ramp);
+    const aim = { x: aimed.x / STEER_GRID, y: aimed.y / STEER_GRID };
     if (this.back) {
       // A controller that comes back: a button or a lean held at that moment is no press and no focus step until
       // it has been at rest (the lead's ruling of Dec 2, 11:18 PM MT). It still steers: a hold is a hold.

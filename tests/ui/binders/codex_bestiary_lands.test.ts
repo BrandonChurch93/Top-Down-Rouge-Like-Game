@@ -302,7 +302,7 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
     expect(OWED.length).toBeGreaterThan(0);
   });
 
-  it('THE WIDE TILE\'s sample files (not approved; shown from outside, to look at): the lent folder holds each as laid here', () => {
+  it('THE WIDE TILE\'s sample files (not approved; shown from outside, to look at): the lent folder holds each as laid here', (ctx) => {
     // To lay them: LAY_WIDE=pipeline/compose/layouts/codex_bestiary npx vitest run tests/ui/binders/codex_bestiary_lands.test.ts
     // then node src/ui/carry-screen.mjs codex_bestiary. One file a window that has a name the columns do not hold: its first such land,
     // every second body met and the bodies of those names with them, so the page shows both forms of the tile.
@@ -331,7 +331,8 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
       for (const sample of samples) writeFileSync(`${root}${to}/${sample.name}`, sample.written);
       console.log(`bestiary: ${samples.length} sample files of the wide tile laid in ${to}/`);
     }
-    if (!existsSync(lent)) { console.log('bestiary: the lent folder is not checked out here; nothing was compared'); return; }
+    // Where the lent folder is not laid nothing can be compared: the test is told SKIPPED, not passed (its row stands in tests/tools/skips.list.ts).
+    if (!existsSync(lent)) ctx.skip();
     for (const sample of samples) expect(readFileSync(`${lent}/${sample.name}`, 'utf8'), sample.name).toBe(sample.written);
   });
 

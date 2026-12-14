@@ -5071,6 +5071,966 @@
    "bytes": 8993,
    "notApproved": true
   },
+  "level_up/hand_standard_keys_not_approved_computer.json": {
+   "sha256": "cba0210f0e84a21a2aec499558344dc6023631c69c6cf6db5cf0c2ac5538d742",
+   "bytes": 41625,
+   "notApproved": true
+  },
+  "level_up/hand_standard_keys_not_approved_computer_t125.json": {
+   "sha256": "e81200e1675f6dc0d1fb6f254fff8733d330f8c1984585baa9450514baf78eaf",
+   "bytes": 39247,
+   "notApproved": true
+  },
+  "level_up/hand_standard_keys_not_approved_computer_t150.json": {
+   "sha256": "e82af8f0d64b5b64835e566229c2beb50a257cbe885f51b9895e747f811c48c7",
+   "bytes": 38313,
+   "notApproved": true
+  },
+  "level_up/hand_standard_keys_not_approved_ipad.json": {
+   "sha256": "89233778e4c5aa1832f1ab47fff8b13ceca902567bb3ed1a8e502ed90b816a0f",
+   "bytes": 41577,
+   "notApproved": true
+  },
+  "level_up/hand_standard_keys_not_approved_ipad_t125.json": {
+   "sha256": "07fc1c5cea618753b94ba251fc1bcd695f8b9bdfe22933a41a9078aa13423743",
+   "bytes": 38219,
+   "notApproved": true
+  },
+  "level_up/hand_standard_keys_not_approved_ipad_t150.json": {
+   "sha256": "8e7232b052fdc9ec51ceb3e947029a9f1d74f78a9bcefdcce2ae840e045e6570",
+   "bytes": 37645,
+   "notApproved": true
+  },
+  "level_up/hand_standard_keys_not_approved_upright_phone.json": {
+   "sha256": "2bbc234fee516c7bac3de9b58f92737698d761a71df3c9f159eb8c307e782d1f",
+   "bytes": 38053,
+   "notApproved": true
+  },
+  "level_up/hand_standard_keys_not_approved_upright_phone_t125.json": {
+   "sha256": "d9f3b850c0c7e77c954fbb3cbc8d9246492c94c47297f13c05335912ac126d86",
+   "bytes": 34108,
+   "notApproved": true
+  },
+  "level_up/hand_standard_keys_not_approved_upright_phone_t150.json": {
+   "sha256": "cf2542ca34cac2cededeacc5ebe739a7686ba0c4ceb9af5620f2ad09bc44b740",
+   "bytes": 24713,
+   "notApproved": true
+  },
+  "level_up/hand_standard_keys_not_approved_sideways_phone.json": {
+   "sha256": "385b836ef6bbaf3a660553bb885b01675d825c8d0ad0bfe2fb7d17d93faeefbf",
+   "bytes": 35210,
+   "notApproved": true
+  },
+  "level_up/hand_standard_keys_not_approved_sideways_phone_t125.json": {
+   "sha256": "16caf4506aae4bc2556fe13470ad4824203735086d21de863dd287213f4d304f",
+   "bytes": 31530,
+   "notApproved": true
+  },
+  "level_up/hand_standard_keys_not_approved_sideways_phone_t150.json": {
+   "sha256": "2e78b7a8c0634c9029dcbc86c5f98b5600614b343cb995faff5cdb315459dc92",
+   "bytes": 31186,
+   "notApproved": true
+  },
+  "level_up/hand_standard_pad_not_approved_computer.json": {
+   "sha256": "fbe78eeed773608cacb0f28ea641c64c9b3c78ddf7df1ffb5299a6457abc43a8",
+   "bytes": 40915,
+   "notApproved": true
+  },
+  "level_up/hand_standard_pad_not_approved_computer_t125.json": {
+   "sha256": "534716f8fe58075b1a8cb0e0a7eaafe0a02215a940f0282beda62071211e5bbd",
+   "bytes": 38537,
+   "notApproved": true
+  },
+  "level_up/hand_standard_pad_not_approved_computer_t150.json": {
+   "sha256": "812d883a7acbcbe22f0988ce0ef95dbccf8e9df4bc11423d74ee0b063c7ee06c",
+   "bytes": 37604,
+   "notApproved": true
+  },
+  "level_up/hand_standard_pad_not_approved_ipad.json": {
+   "sha256": "185405afad7a6232c3fbb78f2a4714c280688d5d2ffdf5202b371b4d236335b5",
+   "bytes": 40867,
+   "notApproved": true
+  },
+  "level_up/hand_standard_pad_not_approved_ipad_t125.json": {
+   "sha256": "90086ca95f332b6958993cff3babdf2c6b45229f947a1c355d824994c7c30c51",
+   "bytes": 37509,
+   "notApproved": true
+  },
+  "level_up/hand_standard_pad_not_approved_ipad_t150.json": {
+   "sha256": "efab7e1b217b2ca8c912946b43994e623fdc83f5a2ac63c78d9dd8e7599e8260",
+   "bytes": 36935,
+   "notApproved": true
+  },
+  "level_up/hand_standard_pad_not_approved_upright_phone.json": {
+   "sha256": "ec49d4139c5dd9b1c1b5280136a54a975c8b2132818b22d5ff5863a1bb69ffc2",
+   "bytes": 37341,
+   "notApproved": true
+  },
+  "level_up/hand_standard_pad_not_approved_upright_phone_t125.json": {
+   "sha256": "ae0008d886d22876d02eb65f020ec8f859bce26839edf60eec3e1047c8c3620e",
+   "bytes": 33396,
+   "notApproved": true
+  },
+  "level_up/hand_standard_pad_not_approved_upright_phone_t150.json": {
+   "sha256": "7b483a22e4e113dce2bd8468375dd379806f3a985906a40cef94e5e3ab6b874e",
+   "bytes": 24001,
+   "notApproved": true
+  },
+  "level_up/hand_standard_pad_not_approved_sideways_phone.json": {
+   "sha256": "e78926d13fe76d097d34e23d5c635616d347e404c89dc9f3ad66810c17f9d5c0",
+   "bytes": 34498,
+   "notApproved": true
+  },
+  "level_up/hand_standard_pad_not_approved_sideways_phone_t125.json": {
+   "sha256": "b34967131fa9ad71b458125ce8dc0ebe1f0a1a4eda78f3d578ef06bf79bf4bfc",
+   "bytes": 30818,
+   "notApproved": true
+  },
+  "level_up/hand_standard_pad_not_approved_sideways_phone_t150.json": {
+   "sha256": "5c750907a31cef104a322a6b132a9f88af4286bde0799e640e715240df467f06",
+   "bytes": 30474,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_keys_not_approved_computer.json": {
+   "sha256": "9d5cabb4191855fa6938b81d483d0a826365b5a519e4b00f85e3d83662402959",
+   "bytes": 42386,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_keys_not_approved_computer_t125.json": {
+   "sha256": "ed7e5229432ec37e6db14cbbbe9d4fd52682f9e123f6d05b6324b3cae8e1042a",
+   "bytes": 40008,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_keys_not_approved_computer_t150.json": {
+   "sha256": "62a8a759ffb762c12486685acf970ae2ca8462e308bc06688a81f293cd8d5997",
+   "bytes": 39074,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_keys_not_approved_ipad.json": {
+   "sha256": "e8d17db04951e6d49503a28a70ef6b014c342bd2bce6b2b509b5a9335237db4e",
+   "bytes": 42339,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_keys_not_approved_ipad_t125.json": {
+   "sha256": "aa480e52bbdf13fa6782ac6156c848eb47f625c2e6d1a6bfb024899d65e93f8c",
+   "bytes": 39205,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_keys_not_approved_ipad_t150.json": {
+   "sha256": "4d69f478b33ae400aba0657f4a00e7a02217f621c908423c40917239cb2d7bf2",
+   "bytes": 38630,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_keys_not_approved_upright_phone.json": {
+   "sha256": "43ba479f18080b5b77f0139571f4e88e4041cecb27d14127a9949e92b886231b",
+   "bytes": 39161,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_keys_not_approved_upright_phone_t125.json": {
+   "sha256": "ff32233cddf2b4e5d7806be8ecd172cf946503e09af135a3d0133914e4bc46e0",
+   "bytes": 35055,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_keys_not_approved_upright_phone_t150.json": {
+   "sha256": "82f27a94297d6a903272612f7799bd84d4584fd1c1b3316cbc4e4c6f955dfc7a",
+   "bytes": 25427,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_keys_not_approved_sideways_phone.json": {
+   "sha256": "e67d3c052900c227a9553233cc3021a525c3ce2f9e7723d30701810b2d68aae7",
+   "bytes": 36216,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_keys_not_approved_sideways_phone_t125.json": {
+   "sha256": "b623726ed6f35ed20f268fd571819b26b3144cf63babe1e1ff806df39477a0f1",
+   "bytes": 32536,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_keys_not_approved_sideways_phone_t150.json": {
+   "sha256": "a8f66e86bf3d3fa532428bdaa18fb27b20e55043a5c35323570a58302aada2cb",
+   "bytes": 32177,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_pad_not_approved_computer.json": {
+   "sha256": "4fa0055ad8d7101a1a34e425d9ef61f9a14ee612f4014fe49a9b3f68efcfa933",
+   "bytes": 41676,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_pad_not_approved_computer_t125.json": {
+   "sha256": "d1db578db11ff8addbc3af4bb66137d24a211863a21939dfa8e7b1b77c24f1ee",
+   "bytes": 39298,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_pad_not_approved_computer_t150.json": {
+   "sha256": "141c5ff42fe5aaf259fee1af3da9b4abe9bd8cf15d26ccd2f6c9f933dc888259",
+   "bytes": 38365,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_pad_not_approved_ipad.json": {
+   "sha256": "72ac5250da5e66619ad59bc96308d42a69c4938900f85d91991da27108f76fa5",
+   "bytes": 41629,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_pad_not_approved_ipad_t125.json": {
+   "sha256": "78029f8a44a999e968b58c00bab9a3730aa5abaaf085c13a245f4e370daede78",
+   "bytes": 38495,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_pad_not_approved_ipad_t150.json": {
+   "sha256": "5ccc3b47709b1afebe9e5b809100dd2346ffded18c8ce5f970b1ea953263d967",
+   "bytes": 37920,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_pad_not_approved_upright_phone.json": {
+   "sha256": "a2ba3996b0ede75df3a32ae6652f1127bcd744408ee5711f278d6db320ed1926",
+   "bytes": 38449,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_pad_not_approved_upright_phone_t125.json": {
+   "sha256": "b759c8e51d5015c633c4d9db4f99398370f626a13345ff63ff9150ca589a5c7f",
+   "bytes": 34343,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_pad_not_approved_upright_phone_t150.json": {
+   "sha256": "b74af801e4ca91107863718b46607f83a23f30bbe2b45b19c872ca3a71b33ab3",
+   "bytes": 24715,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_pad_not_approved_sideways_phone.json": {
+   "sha256": "d4ed50b04e07f52ad3ff43f4e689aef4df0b5268a0a809d7f13b873651ffa4a5",
+   "bytes": 35504,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_pad_not_approved_sideways_phone_t125.json": {
+   "sha256": "e92c97f50835ce0f1adad0ba6f62e351381c7f59113165f8feeac65841a192c1",
+   "bytes": 31824,
+   "notApproved": true
+  },
+  "level_up/hand_pick_banish_pad_not_approved_sideways_phone_t150.json": {
+   "sha256": "1665a28a6f1f81c063e946bdb21fd826e9fe583977275ab1412e40be3b4da1a6",
+   "bytes": 31465,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_keys_not_approved_computer.json": {
+   "sha256": "b6d8e3a08a52862314f35c184b6bc4a16172e1850c21c55efb1e630d0a26bcda",
+   "bytes": 42377,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_keys_not_approved_computer_t125.json": {
+   "sha256": "448d8bdabdcf43893a7174fdaf4097e4489360b25cb8c6e47d03413911ded336",
+   "bytes": 39999,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_keys_not_approved_computer_t150.json": {
+   "sha256": "ffcd47f401e70c7c9fbfd50d1d8a012e5d81dac69b5d877c2be6fac38b0bdafb",
+   "bytes": 39065,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_keys_not_approved_ipad.json": {
+   "sha256": "98394c7dcd36de1c1a57e5bb7f98ebac5975eb3998c6e73c0ac9eb318834fb6e",
+   "bytes": 42330,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_keys_not_approved_ipad_t125.json": {
+   "sha256": "7291c1de03ff791cc1362c14230cde2248e8e4e796f69809154fd70f31918cc7",
+   "bytes": 39196,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_keys_not_approved_ipad_t150.json": {
+   "sha256": "116533411e8df7028c970e7b1d80f7284ae5a68d2bbd768610608f658d686c4a",
+   "bytes": 38621,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_keys_not_approved_upright_phone.json": {
+   "sha256": "f11c9a3361029575d9383bcfab9c49a445344ca4e99d6ee78d9fbbddc228e8a3",
+   "bytes": 39148,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_keys_not_approved_upright_phone_t125.json": {
+   "sha256": "a6952866c4f9e65f7628e3901e1a5ee7e32a5735e988d50a65a60be5f04c2585",
+   "bytes": 35042,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_keys_not_approved_upright_phone_t150.json": {
+   "sha256": "cc02053a8dbd72a01d5e887e20ea87b0d3aa0984cf06a41291a997e08ec7d861",
+   "bytes": 25416,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_keys_not_approved_sideways_phone.json": {
+   "sha256": "912f0128c4a0b3c0813f39beb64d091ededa05f4929c3e81af3c37dd8d801752",
+   "bytes": 36203,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_keys_not_approved_sideways_phone_t125.json": {
+   "sha256": "9bdbe5798b8d89455787051f0071df78c9a3b6a9d7dc4628b154e9828a6a782e",
+   "bytes": 32523,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_keys_not_approved_sideways_phone_t150.json": {
+   "sha256": "30b1e577ba503cc8aa6155e8980a6d442d948e54526b2890b24bceb2e8b3177b",
+   "bytes": 32166,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_pad_not_approved_computer.json": {
+   "sha256": "7646a17dbd72d5a2203d2abbc2da87959c98a28b0927625ead6bc402225f85ce",
+   "bytes": 41667,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_pad_not_approved_computer_t125.json": {
+   "sha256": "6ce9c23d335877c194d74434490838a0d8b108bc90f727c82ee17753499e316d",
+   "bytes": 39289,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_pad_not_approved_computer_t150.json": {
+   "sha256": "ef455099f33de71046a89696e3b1f3b6a1505d5d586041658bd7d566ff5d92a5",
+   "bytes": 38356,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_pad_not_approved_ipad.json": {
+   "sha256": "ae728f4459e77de51d47a22ae286e5dd17d87395b4bb3c808a73fd187b5908f0",
+   "bytes": 41620,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_pad_not_approved_ipad_t125.json": {
+   "sha256": "71c44288e5dfb40bd9b112a3295c8d8b340b8fef3b154bec568ea44955e7b369",
+   "bytes": 38486,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_pad_not_approved_ipad_t150.json": {
+   "sha256": "3d28280d17560b0074cdc0a9b2676b57fec3e2d4da266afbe3f287bb96ddf735",
+   "bytes": 37911,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_pad_not_approved_upright_phone.json": {
+   "sha256": "2e9bdaf83d302bc1f05aad13ab90a5a72c5e61de2f0d1fc4a9dc199d4bc703a0",
+   "bytes": 38436,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_pad_not_approved_upright_phone_t125.json": {
+   "sha256": "1466b78fcfc4f720df03d3b8d21d6fb5ac72f3089f93fb38ae500e0c420fee82",
+   "bytes": 34330,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_pad_not_approved_upright_phone_t150.json": {
+   "sha256": "839eb161903d16c85a28ad5b628e52f43b1e7c9c29bfd75ab8cbd4ea51df28c5",
+   "bytes": 24704,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_pad_not_approved_sideways_phone.json": {
+   "sha256": "86abb33d81c9db2254dcbb2a5cd11331655060ef5f9fdf9e553e447463d387d3",
+   "bytes": 35491,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_pad_not_approved_sideways_phone_t125.json": {
+   "sha256": "e9850690983e9ac779777ab02295c5ca3359f6d3cee24c746aa29cfe502c2da4",
+   "bytes": 31811,
+   "notApproved": true
+  },
+  "level_up/hand_pick_hold_pad_not_approved_sideways_phone_t150.json": {
+   "sha256": "4411410bb924490c48a626a034db93cd92a11ab9fc440f39c3d8a5c6f43a64b0",
+   "bytes": 31454,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_keys_not_approved_computer.json": {
+   "sha256": "e9c42f27a4b3abf1e1f61f6ab6d8e8091159e5a320dd9e0a722ecfc0183fade9",
+   "bytes": 42133,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_keys_not_approved_computer_t125.json": {
+   "sha256": "f60f6f06aee071a34f73443353c41dd2e40b107a31c63090c9acf0ad9f67801b",
+   "bytes": 39755,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_keys_not_approved_computer_t150.json": {
+   "sha256": "84561c9bbfb1690049231a36d090d72b8ae47a0466d2f4aad4f15a5b5d32cbac",
+   "bytes": 38818,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_keys_not_approved_ipad.json": {
+   "sha256": "d52ed4bc8ac70d96637ce8ae5c522befc45c238a7bb0729d15796975d649d741",
+   "bytes": 42085,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_keys_not_approved_ipad_t125.json": {
+   "sha256": "3b094ff004acc4413e1b487be8a3ddd75baddaae505b4ef624ddd46fe4c1c1a2",
+   "bytes": 38745,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_keys_not_approved_ipad_t150.json": {
+   "sha256": "fad6b205c84d984c75185fee003ec91402e9847b8e6b9f4b4e4fddd56eb7a70e",
+   "bytes": 38148,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_keys_not_approved_upright_phone.json": {
+   "sha256": "9aa92c06fd06ec7691d635d4e4da705629ed90b274d83ccf8fa909766ba21f5d",
+   "bytes": 38346,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_keys_not_approved_upright_phone_t125.json": {
+   "sha256": "399bc8d4b7481e3d1bd4e2a503f7cc22f6f91b59d3874fcbaf504d07ec3ffa8a",
+   "bytes": 34401,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_keys_not_approved_upright_phone_t150.json": {
+   "sha256": "934471182b9ee41820da347545bb33a2f5a2202c20a692d3c8c3ee742e18aa2f",
+   "bytes": 25006,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_keys_not_approved_sideways_phone.json": {
+   "sha256": "f738cc33c0ded6622acc9193cf0fcdea2273298b233983ec446d2632d20317ae",
+   "bytes": 35503,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_keys_not_approved_sideways_phone_t125.json": {
+   "sha256": "ce5592ffc66c8c4dcb2a683eecd3314036997782706b7fd55849216631183ca2",
+   "bytes": 31824,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_keys_not_approved_sideways_phone_t150.json": {
+   "sha256": "bdacfe33ea9bcd24e927de56acde90be3898fb79a92519c2ab63eb098a486546",
+   "bytes": 31479,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_pad_not_approved_computer.json": {
+   "sha256": "63b58ba515d8bedd67808c2bedbb62e22bb7e425fbe499f277016171c0d74f97",
+   "bytes": 41423,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_pad_not_approved_computer_t125.json": {
+   "sha256": "9fa94ec9c0ae5efd60d40acdc9800927b18ab0e8dd0aa0812b057555b911ccea",
+   "bytes": 39045,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_pad_not_approved_computer_t150.json": {
+   "sha256": "de28c3102c40f2ccc270fe172b4b123d406ca3e65a5cfcd3a4e6af9420958cac",
+   "bytes": 38109,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_pad_not_approved_ipad.json": {
+   "sha256": "e6a82f575be9d445b05f935946426400f39c26eae07e7af339af53863fcb3453",
+   "bytes": 41375,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_pad_not_approved_ipad_t125.json": {
+   "sha256": "6f8a7eda5d3236709f1dba92f396494d9a27af68c36d4cd1394cd67c3fa3213b",
+   "bytes": 38035,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_pad_not_approved_ipad_t150.json": {
+   "sha256": "f6bd6fa0c56bdcde37aead852227079f6201d05990a69fd2ead5cde2b8a0c1c7",
+   "bytes": 37438,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_pad_not_approved_upright_phone.json": {
+   "sha256": "d3e0f11de383777df0fcb0f15224a4423f21b75e9e8dc21a5c93787d79010547",
+   "bytes": 37634,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_pad_not_approved_upright_phone_t125.json": {
+   "sha256": "77e0e92b921c696dd759fcc8c437f7f73e9efc8f30e58a5b26870aa266814422",
+   "bytes": 33689,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_pad_not_approved_upright_phone_t150.json": {
+   "sha256": "87040bc9784fc30dc19dc35a3a249b5be2fe9512ea42e40d1f95fc9969a33085",
+   "bytes": 24294,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_pad_not_approved_sideways_phone.json": {
+   "sha256": "1185f567f10965bd88eae1c936de7ab6ee6101bdc341a094f1686104f3243364",
+   "bytes": 34791,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_pad_not_approved_sideways_phone_t125.json": {
+   "sha256": "c68d2f18145dbbc2ea80b2728475b0ec1537c003713da13b87487166f6fe0ed5",
+   "bytes": 31112,
+   "notApproved": true
+  },
+  "level_up/hand_held_card_pad_not_approved_sideways_phone_t150.json": {
+   "sha256": "8a4d9cce60342378927469bc9cdc831d3e2ea8c5b19e389f40e8353f587aa294",
+   "bytes": 30767,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_keys_not_approved_computer.json": {
+   "sha256": "21b51ffeb7772842f582ca8eee77afd7e527493685e158f067ff45eaa4272a68",
+   "bytes": 41696,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_keys_not_approved_computer_t125.json": {
+   "sha256": "370e17af49b574684a6423c66610099da1397d3bf1571832239e221611ec3888",
+   "bytes": 39318,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_keys_not_approved_computer_t150.json": {
+   "sha256": "fc1bd458f1dfd2b67ed8db9b98f9bc58bbd81313770c99b55a400622cceef95f",
+   "bytes": 38378,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_keys_not_approved_ipad.json": {
+   "sha256": "1003b579b4a1d1752f191b8a714fc528448a5c36dd633c72be094d9180821c71",
+   "bytes": 41648,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_keys_not_approved_ipad_t125.json": {
+   "sha256": "94130ec9af8f53e74db14ba823c9b60b70a8fe0b924d7db54ed44844bb4a4696",
+   "bytes": 38284,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_keys_not_approved_ipad_t150.json": {
+   "sha256": "de9409ab5b2d285c962b7cbc040b5148a1481a08b4dd362aac5bc6cb0137268c",
+   "bytes": 37710,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_keys_not_approved_upright_phone.json": {
+   "sha256": "228d1041efa94fb4c53e9e5267ab54c2ce61566a13c0ff3b081badeda4777e9b",
+   "bytes": 38106,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_keys_not_approved_upright_phone_t125.json": {
+   "sha256": "8bb7f741d2a4146b3a5811033c79453ccf144a2d7114cac13fa3510ad8400d48",
+   "bytes": 34161,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_keys_not_approved_upright_phone_t150.json": {
+   "sha256": "35867c409b8f78f22f1a6ecb7a64fb3163f319d27b913c4dd9345164ea315025",
+   "bytes": 24766,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_keys_not_approved_sideways_phone.json": {
+   "sha256": "7f2922d88d5dd088f677382cb3912737c7a24cfd2b2abd35473e2ab30ca0c533",
+   "bytes": 35263,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_keys_not_approved_sideways_phone_t125.json": {
+   "sha256": "04159108155e58eda779450c3e10a418e33d020aabc6e5d4f8e66e56a7e1d92d",
+   "bytes": 31583,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_keys_not_approved_sideways_phone_t150.json": {
+   "sha256": "895a51c0936ebe156d3f5b6ee00ee4d97558f8ba8a8fd8f6304759333587097e",
+   "bytes": 31239,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_pad_not_approved_computer.json": {
+   "sha256": "bd7c759011e5acd6c29c7a5f1efa50440c1142fb4423df061ece1c0d2584013b",
+   "bytes": 40986,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_pad_not_approved_computer_t125.json": {
+   "sha256": "76d548730d2045e685775e1b651dbe30dce75e230a9607a821e73ce9dea4e9db",
+   "bytes": 38608,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_pad_not_approved_computer_t150.json": {
+   "sha256": "9a8af9b7ab43709cad1256b9371c9dd1b65e63e7ce9aebd2deed49017afccec9",
+   "bytes": 37669,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_pad_not_approved_ipad.json": {
+   "sha256": "eec218646833c4d8169c5d4a3d1dfbe2cbceeac47225a6f1779b80f1f508b62b",
+   "bytes": 40938,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_pad_not_approved_ipad_t125.json": {
+   "sha256": "f715e7ee28a9e0c9d07fbe39eaad382d27f188f0b5976c8427cd860940417904",
+   "bytes": 37574,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_pad_not_approved_ipad_t150.json": {
+   "sha256": "c05c7146294be1408a30e99fd0b8cb91fdb3cd57424d3bc3591543d5834392e7",
+   "bytes": 37000,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_pad_not_approved_upright_phone.json": {
+   "sha256": "ca0634e71a1b3ac050accc20cbe9beed89e333e922cb9726b964fe1feb385f9a",
+   "bytes": 37394,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_pad_not_approved_upright_phone_t125.json": {
+   "sha256": "746dff89cc0b1e57104b8bf4c25cd9c81b6947f59195f21318154da5c2189c27",
+   "bytes": 33449,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_pad_not_approved_upright_phone_t150.json": {
+   "sha256": "3ede30ee8c183dfecfbef161bcdf0b0b85a76607b6f2c57d564a62963562cbb7",
+   "bytes": 24054,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_pad_not_approved_sideways_phone.json": {
+   "sha256": "982e14b0ea0532fc27e6ea98ff573f28393429aedeb85d0b603ed55aae4cff6f",
+   "bytes": 34551,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_pad_not_approved_sideways_phone_t125.json": {
+   "sha256": "dd66dbbc140fc08b47e828927a83a80224cb669eb3b128d24216a6d907dd70e9",
+   "bytes": 30871,
+   "notApproved": true
+  },
+  "level_up/hand_tools_used_up_pad_not_approved_sideways_phone_t150.json": {
+   "sha256": "26207a859e73b7bbb23e27ea292555e7aca7827fe4c606d3de9a542c8f266323",
+   "bytes": 30527,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_keys_not_approved_computer.json": {
+   "sha256": "fcbbe6ff61f5305e63f447a854211a8e87e191ae50a0c69ae10cee4cddedfff1",
+   "bytes": 45294,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_keys_not_approved_computer_t125.json": {
+   "sha256": "9d80c881f1d9064c042c47e88a5d76bd3525115c003d5210a5d2a533ff9b3854",
+   "bytes": 38192,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_keys_not_approved_computer_t150.json": {
+   "sha256": "aacf660cb0907b99c186f095c4ad42ecc43f3cd5c5e84415928163070fb42cd8",
+   "bytes": 37253,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_keys_not_approved_ipad.json": {
+   "sha256": "2f930047fe7e83e706e5ab5431ecc95de691c684cb47e96ae136e26003d1d2f8",
+   "bytes": 46306,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_keys_not_approved_ipad_t125.json": {
+   "sha256": "6863cd4910846f5f8613353cbfc3191c7f96981280d27a5f320ccf491a9194fe",
+   "bytes": 37169,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_keys_not_approved_ipad_t150.json": {
+   "sha256": "f55cd817043679a0f57fd78dc43a58157d159802a1cb56595fd4cbbacb08caf6",
+   "bytes": 37810,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_keys_not_approved_upright_phone.json": {
+   "sha256": "72cea80da10f592b2a79a6a7dd7f856978aeaf566ca4fb94e91190fe603270a9",
+   "bytes": 39881,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_keys_not_approved_upright_phone_t125.json": {
+   "sha256": "52ae5fd0a8995527d05cb7bf60be3f0abef40d66a3da7f8748e23f1ddd60edb6",
+   "bytes": 39427,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_keys_not_approved_upright_phone_t150.json": {
+   "sha256": "6752dedb04b33ae7a267de4636dd020854c083e8798990c820b9ef1d40873e73",
+   "bytes": 38904,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_keys_not_approved_sideways_phone.json": {
+   "sha256": "84f0924c8482aafd08c01a4605b371b3e7c11eebc12c9399963b99065c607cb4",
+   "bytes": 37713,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_keys_not_approved_sideways_phone_t125.json": {
+   "sha256": "29c71dcb2814f2f9db2c36d0d7da64057015f07746cf71dcefe38b5e9b102f4c",
+   "bytes": 37602,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_keys_not_approved_sideways_phone_t150.json": {
+   "sha256": "c02e902eca6f244734ddb73c21e8d18110329d5cd3b71c0bc41bd2c99b61a36e",
+   "bytes": 37087,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_pad_not_approved_computer.json": {
+   "sha256": "5dee84d26ded8ace480661895c4ffd1cd1699b297fb0fa4d794ebd36cc7d5575",
+   "bytes": 44821,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_pad_not_approved_computer_t125.json": {
+   "sha256": "9545837dcdbde39a8db4f5f4af3c453772b0f5beaf8ec4ef2fccc100e77df41a",
+   "bytes": 37719,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_pad_not_approved_computer_t150.json": {
+   "sha256": "340b8c22d760d3c0aa1dc75f4efb9b3e39f2270d26daa7f95fb917c1d58d107b",
+   "bytes": 36781,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_pad_not_approved_ipad.json": {
+   "sha256": "a329bf569c077fcd3f085305e15567dd496713ba0c215329156da21d8d72ac72",
+   "bytes": 45833,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_pad_not_approved_ipad_t125.json": {
+   "sha256": "95caec4056149e330d8d0041fd4f17319307d292342e47690c69b97bc6620886",
+   "bytes": 36696,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_pad_not_approved_ipad_t150.json": {
+   "sha256": "58335b56be44170144678db98731e8cc53c9aec88b266044f9b5386b488b1c51",
+   "bytes": 37337,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_pad_not_approved_upright_phone.json": {
+   "sha256": "63ea0a54d68aed9a198b6b55fc8067f137f0a48f370e4414c3d4946310a160ca",
+   "bytes": 39406,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_pad_not_approved_upright_phone_t125.json": {
+   "sha256": "6b47d79dd56ad506c813266f7b030d0ef2573596f18721720d80f21b192a0595",
+   "bytes": 38952,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_pad_not_approved_upright_phone_t150.json": {
+   "sha256": "53044bdc068f03038580ed1af152e7eff83b19b82cca540427ac075b0d9c1447",
+   "bytes": 38429,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_pad_not_approved_sideways_phone.json": {
+   "sha256": "b9d07a1a3a09222c7aca4928415d8679a2617c3a20fc71d426ac199d67fd9cca",
+   "bytes": 37238,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_pad_not_approved_sideways_phone_t125.json": {
+   "sha256": "a4263e19298e72e5429fccf557e18a67056d9e694f256ba7ab3e6a0012987297",
+   "bytes": 37127,
+   "notApproved": true
+  },
+  "level_up/hand_fallback_only_pad_not_approved_sideways_phone_t150.json": {
+   "sha256": "efbd327b8d1def839b4772060828366de2cf59a4f9941e1db25acd48a0420f00",
+   "bytes": 36612,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_keys_not_approved_computer.json": {
+   "sha256": "0c5ca9efc1cac93d175356f8da354737c84a83b03ddd3b2e16a00ae885a123e6",
+   "bytes": 51045,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_keys_not_approved_computer_t125.json": {
+   "sha256": "a21cda3c9a829b88aa97630a0522cc7873f67dfb070118dc73b1b0d4ac60331e",
+   "bytes": 43957,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_keys_not_approved_computer_t150.json": {
+   "sha256": "940033299f8a96ddee83bb3d51574cb1b959c6b196b6edc8fdaf187e6c1192ff",
+   "bytes": 43025,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_keys_not_approved_ipad.json": {
+   "sha256": "3ae7076372cdf08cfee300025ef1e331cf509655397daed2093507c5268a75a1",
+   "bytes": 51214,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_keys_not_approved_ipad_t125.json": {
+   "sha256": "e2e979c13412f9d024c86d189ce9cf03cc6de6a638036f2cf4262296e5ad0fb1",
+   "bytes": 42926,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_keys_not_approved_ipad_t150.json": {
+   "sha256": "f48ba39ecb1ce99c194ecf80606445267f3cf9ea9487d547806648a9d10f16a5",
+   "bytes": 43961,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_keys_not_approved_upright_phone.json": {
+   "sha256": "5d9f7cbf5287a42b138096f52e785bd738ae07e7d1cc19d893cf1e49ccbf33b0",
+   "bytes": 45748,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_keys_not_approved_upright_phone_t125.json": {
+   "sha256": "6527ec1665794d4f51e78b39f84574b4f3c97ec81add027ee466ae4904c808c2",
+   "bytes": 43538,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_keys_not_approved_upright_phone_t150.json": {
+   "sha256": "a19a6a2c7b2ca7c4eda1009da3feff4e6cc9550584cc51ee668bac3d1ea3ffcf",
+   "bytes": 43185,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_keys_not_approved_sideways_phone.json": {
+   "sha256": "b7c291d53cfe763f4a4d3304503e125388dc23f1b28ae8d1c16c002249813d5b",
+   "bytes": 43522,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_keys_not_approved_sideways_phone_t125.json": {
+   "sha256": "cfa36d471ec711288da4e97bce26cf08c7f29df22f079e863ff94f98f47ce7b3",
+   "bytes": 41543,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_keys_not_approved_sideways_phone_t150.json": {
+   "sha256": "a1ae857f7ff125b20636095faf2631f641ccec01f2b44ff7d701922094c04e26",
+   "bytes": 41200,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_pad_not_approved_computer.json": {
+   "sha256": "9282887d60299e332e64a33ca3a1bf92dd0a8c888b88f054584a14d6923cefc8",
+   "bytes": 50335,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_pad_not_approved_computer_t125.json": {
+   "sha256": "7b3d69837fe7d99de7149e90619fc38242b9443870f600bd1231b67ebb1ab540",
+   "bytes": 43247,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_pad_not_approved_computer_t150.json": {
+   "sha256": "5851c5cb4e7c87e4a2314da6dd53d3868b48271792584c5a398985d203766785",
+   "bytes": 42316,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_pad_not_approved_ipad.json": {
+   "sha256": "f490a976ae6847ac761662a71f5ebb1df9b49114db2191eb213b962bae69c99a",
+   "bytes": 50504,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_pad_not_approved_ipad_t125.json": {
+   "sha256": "f6c74ab4686a99c64994c402afcf2499ede7131579f132a7a6d4b0c8c0b883c8",
+   "bytes": 42216,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_pad_not_approved_ipad_t150.json": {
+   "sha256": "0e3c0b2949fee4ef5363bd688f9eb002463da44cdae87f165bee826dbf69e593",
+   "bytes": 43251,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_pad_not_approved_upright_phone.json": {
+   "sha256": "c3b784d75fb0a526d31e2b73d83c72ef846b57875d312aa537e1898811ae5c97",
+   "bytes": 45036,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_pad_not_approved_upright_phone_t125.json": {
+   "sha256": "861ce57db2d7052d8aa6145a1dc063fb8ab25b58b92a6395d61f80b38e2d1bef",
+   "bytes": 42826,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_pad_not_approved_upright_phone_t150.json": {
+   "sha256": "9a2d5304d08329a0fc11e53f8ccc0b46a9e7686c01519d342b7f7e4483f9c9b1",
+   "bytes": 42473,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_pad_not_approved_sideways_phone.json": {
+   "sha256": "f0171d04ef63821b5ec3c940d94cd5b1b29eea3975f0846bf37ce4b8436d0057",
+   "bytes": 42810,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_pad_not_approved_sideways_phone_t125.json": {
+   "sha256": "ada252dc159a1ce5f75ef6c1653105b9a50764c3339dd30b6dd7b75d9a42ae39",
+   "bytes": 40831,
+   "notApproved": true
+  },
+  "level_up/hand_short_two_items_heal_pad_not_approved_sideways_phone_t150.json": {
+   "sha256": "ac1ec6c7b24cfa29c6c9535d3cccfe00399f0d1db5aa5a8e9434c1254213ce3f",
+   "bytes": 40488,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_keys_not_approved_computer.json": {
+   "sha256": "04a4247daff3c83ca47c0847d817fdae0fe85e29999e0d27105a3f1d3fe6eee0",
+   "bytes": 50328,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_keys_not_approved_computer_t125.json": {
+   "sha256": "66d918f26ef29f3fd412541cbf585d8e8696caf7085146ebb236b1d6b07d09a7",
+   "bytes": 43280,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_keys_not_approved_computer_t150.json": {
+   "sha256": "ef0188ce7a398cc649d34c47e174c96553d4d17a510fbc63cb81e73227f52d2b",
+   "bytes": 42346,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_keys_not_approved_ipad.json": {
+   "sha256": "c7386075d9eaba02346229be67ac0c545a149725fc30186b53cd4c02a2af9621",
+   "bytes": 50903,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_keys_not_approved_ipad_t125.json": {
+   "sha256": "fff8555bb45d19af7491caaad47ea643ba3587087d1c69322c2d9fae0dfaef1d",
+   "bytes": 42247,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_keys_not_approved_ipad_t150.json": {
+   "sha256": "27c25a634a5f7ecc9902dac572196e2d5022bc995a57eb1403734a219696758b",
+   "bytes": 44486,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_keys_not_approved_upright_phone.json": {
+   "sha256": "c775e5dca06e7a4a0fe0ff37ac6fb7cf4c45ccbcf3f64ecbb4710b56a73c2a1e",
+   "bytes": 44874,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_keys_not_approved_upright_phone_t125.json": {
+   "sha256": "99e49943dee1c2b7272714e1bcf92034541de3076b1dd51f51225ce7f1e18000",
+   "bytes": 43918,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_keys_not_approved_upright_phone_t150.json": {
+   "sha256": "2eff85a8300b9f581f59f04af7231e3dfe1522b1e281cb96f0ea171a1e3d3fcf",
+   "bytes": 43562,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_keys_not_approved_sideways_phone.json": {
+   "sha256": "67c12be558a0c18cd9aeeaae948a603987b73663b0e73b6ca9358e8ccdcd91d8",
+   "bytes": 42683,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_keys_not_approved_sideways_phone_t125.json": {
+   "sha256": "f5e3c41ad3bea14ff6d302ef116bb9d49f110866fddb14626ca3f16f63b5a103",
+   "bytes": 41949,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_keys_not_approved_sideways_phone_t150.json": {
+   "sha256": "d765989625f7ebda0ebaef7c244d67672183ad05c80e4426e8755f5ce62933dc",
+   "bytes": 41437,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_pad_not_approved_computer.json": {
+   "sha256": "a493aab9dd284606058694ec77c9c4fd8336a57814b0889fd45605e0e654b5bc",
+   "bytes": 49618,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_pad_not_approved_computer_t125.json": {
+   "sha256": "3b1c7fad833e415372399b2ebdc22aab6dccdd2d8aaef93b61eaf8511d2df8fb",
+   "bytes": 42570,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_pad_not_approved_computer_t150.json": {
+   "sha256": "6716c678fa0cdd2411ce58292e2ad27c3847f774b9e8d0d6941851514d630155",
+   "bytes": 41637,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_pad_not_approved_ipad.json": {
+   "sha256": "9cbe9ebe76aa37d2adb4b493c571e44d034a6efafde53faae75af67d56bf8fa3",
+   "bytes": 50193,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_pad_not_approved_ipad_t125.json": {
+   "sha256": "e0add7e5f7e5e9ba75771e418c7df7f97b126ab53f9ffa80d5ec0cd542a88b17",
+   "bytes": 41537,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_pad_not_approved_ipad_t150.json": {
+   "sha256": "d0d2f46d3f34ed8961171761f16b94517426bd6ed45cda131547fc60f5d1d9bf",
+   "bytes": 43776,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_pad_not_approved_upright_phone.json": {
+   "sha256": "2ec7dac4895c2401ba052f6230724a4bb04fbc3d4f173bf324b27799664f22fd",
+   "bytes": 44162,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_pad_not_approved_upright_phone_t125.json": {
+   "sha256": "f774f89000a27f280177aaaa63c0604956251c74dc5bd994a00c51304a212a92",
+   "bytes": 43206,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_pad_not_approved_upright_phone_t150.json": {
+   "sha256": "eba9d6106cf3bfdaf63b8fb2aa912e8e947a544fe31e01efc60784fbb9f982ee",
+   "bytes": 42850,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_pad_not_approved_sideways_phone.json": {
+   "sha256": "298b41c5c6cb30a04dc3580bde73b1e7ed828844aea81738bb91549cc7eed636",
+   "bytes": 41971,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_pad_not_approved_sideways_phone_t125.json": {
+   "sha256": "8d36c7d93f7f5f5e55c7a17c8b85e76731c32e757909860eb8efdc49014fb305",
+   "bytes": 41237,
+   "notApproved": true
+  },
+  "level_up/hand_short_one_item_heal_gold_pad_not_approved_sideways_phone_t150.json": {
+   "sha256": "a82186f106f97e2fd9be3da38f7c5944b0468925cea6597779c716046d4b06c4",
+   "bytes": 40725,
+   "notApproved": true
+  },
   "banish_confirm/banish_carried_not_approved_computer.json": {
    "sha256": "de559431febcc248053c32a377ec1cf96799f9fd72e051e5cb14435da3b48583",
    "bytes": 45956,

@@ -5,6 +5,7 @@
 // word that shares its plate with a picture stands in the middle of the room the picture leaves"). The page's own check
 // is the command tests/ui/words-middle-page-check.mjs; its table of looks is held here to the carried layouts.
 // Every number below is the test's own (a made look's boxes and rows), none of the game's; the words are no words of the game.
+import './fit/limit-files';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CUT_SAID, MET, MET_SAID, OFF, judge, metWhere, pickBetween, sharedWords, toldFace } from './words-middle.mjs';
@@ -801,6 +802,66 @@ describe('the verdict of a word beside a picture over a word', () => {
   }, LIMIT_MS);
 });
 
+// A NAME OVER A PICTURE, A WORD BESIDE THE PICTURE (row O3288; floor reader 9's measure of Dec 11, 2026, 11:06 PM MT on the built page of main e6621f0f: the
+// bound Pause's Build on the upright phone at Text 100, the stored ride of seed 20261202 at step 44530). A row of the Build lays its name over its pips and a
+// word beside the pips on the pips' own rows. The pips stand under the name, so the name was "a word with a picture" and the word beside the pips one with none;
+// where the name was short enough to end left of that word ("Censer") the rule of row O2142 above called the word a word BESIDE the name and its pips, counted
+// ONE line and read each for itself (13.3 px and 29 px low), while the row of a longer name ("Greatsword"), the same form with the same readings apart, was read
+// as two lines together, at 0. A picture that shares its rows with the bare word as the words of one row do stands on THAT word's row and is no picture of the
+// word over or under it: the two are lines of the plate whatever the name's length.
+describe('the verdict of a name over a picture with a word beside the picture on its rows', () => {
+  const tall = { ...BOX, height: 120 };
+  const middle = tall.y + tall.height / 2;
+  /** Half the air between the two lines. */
+  const AIR = 4;
+  const onTall = (made: ReturnType<typeof word>) => ({ item: made.item, ink: { ...made.ink, face: [tall.x, tall.y, tall.x + tall.width - 1, tall.y + tall.height - 1] } });
+  /** Where the word beside the picture begins across, and the rooms' own inset of a made word's ink (`word`). */
+  const BESIDE_AT = 240;
+  const INSET = 20;
+  const SHORT = 100;
+  const LONG = 220;
+  /** The name: the first line, its ink from 130; `wide` is its room. */
+  const name = (wide: number, by = 0): ReturnType<typeof onTall> => onTall(word('ABC', middle - AIR - BODY - by, middle - AIR - by, 0, 110, wide));
+  /** The word beside the picture: the second line. */
+  const second = (by = 0): ReturnType<typeof onTall> => onTall(word('DEF', middle + AIR - by, middle + AIR + BODY - by, 0, BESIDE_AT, 140));
+  /** The picture: under the name at the plate's left, on the rows of the second line. */
+  const pips = (by = 0): typeof BOX => ({ x: 130, y: middle + AIR + 1 - by, width: 60, height: BODY - 2 });
+  const judgedOf = (things: Parameters<typeof look>[0]) => rowsOf(things).rows.filter((r) => r.judged).map((r) => [r.text, r.block, r.off, r.down]);
+
+  it('as made here the short name ends left of the word beside the picture and the long name laps it across', () => {
+    expect(name(SHORT).ink.ink[2]).toBeLessThanOrEqual(second().ink.ink[0]);
+    expect(name(LONG).ink.ink[2]).toBeGreaterThan(second().ink.ink[0]);
+    expect(pips().x + pips().width).toBeLessThanOrEqual(BESIDE_AT + INSET);
+  }, LIMIT_MS);
+
+  it('a long name and the word beside the picture are two lines of the plate, read together, as before', () => {
+    expect(judgedOf([piece(PLATE, tall), piece(PICTURE, pips()), name(LONG), second()])).toEqual([['ABC / DEF', true, false, 0]]);
+  }, LIMIT_MS);
+
+  it('a short name and the word beside the picture are two lines of the plate too, read together', () => {
+    expect(judgedOf([piece(PLATE, tall), piece(PICTURE, pips()), name(SHORT), second()])).toEqual([['ABC / DEF', true, false, 0]]);
+  }, LIMIT_MS);
+
+  it('the two lines that stand more than the rule allows over the middle of the face are off together, by the same figure under a short name as under a long one', () => {
+    const by = OFF + 1;
+    const off = (wide: number) => judgedOf([piece(PLATE, tall), piece(PICTURE, pips(by)), name(wide, by), second(by)]);
+    expect(off(SHORT)).toEqual([['ABC / DEF', true, true, -by]]);
+    expect(off(SHORT)).toEqual(off(LONG));
+  }, LIMIT_MS);
+
+  it('a picture over a word that shares under half its rows with the word beside is that word\'s own still: each is read for itself, as before', () => {
+    // The form of row O2142 (the pips over a price at the right, the name beside the two on the middle of the plate), with the picture let down until it shares
+    // rows with the name, but under half of its own.
+    const picture = { x: 380, y: middle - BODY / 2 - 12 + 5, width: 60, height: 12 };
+    const room = (picture.y + picture.height + tall.y + tall.height) / 2;
+    const left = onTall(word('ABC', middle - BODY / 2, middle + BODY / 2, 0, 110, 140));
+    const right = onTall(word('DEF', room - BODY / 2, room + BODY / 2, 0, 340, 140));
+    expect(Math.min(picture.y + picture.height, left.ink.ink[3]) - Math.max(picture.y, left.ink.ink[1])).toBeLessThan(picture.height / 2);
+    const rows = rowsOf([piece(PLATE, tall), piece(PICTURE, picture), left, right]).rows;
+    expect(rows.filter((r) => r.judged).map((r) => [r.text, r.block, r.stacked])).toEqual([['ABC', false, false], ['DEF', false, true]]);
+  }, LIMIT_MS);
+});
+
 describe('the verdict of a word on its container, across', () => {
   const CENTRE = BOX.x + BOX.width / 2;
   const TOP = MIDDLE - BODY / 2;
@@ -1104,6 +1165,32 @@ describe('the verdict of a word the kit seats, across', () => {
   it('where the page reads a thing painted on the face in the rows of such a word, the room of the two ends there', () => {
     const stud = END - 40;
     expect(verdictOf(pairAt((laid.from + stud) / 2, LETTERS - 30, stud), 'ABC')).toEqual([[true, false, 0, 'seat']]);
+  }, LIMIT_MS);
+
+  // A PLATE GROWN FOR A SECOND LINE UNDER ITS WORD (the keeper's row O3220; src/ui/seat.ts `seatTall`): the seat's lengths along the plate are reckoned from the
+  // plate's height less what the lines beyond the first under its word add, so the rule and its gap stand where they stand on the plate without that line.
+  const GROWN = 40;
+  const GBOX = { ...SBOX, height: SBOX.height + GROWN };
+  const GEND = GBOX.x + GBOX.width - (edges[ON]!.flat_ends![1]! * GBOX.height) / edges[ON]!.size[1]!;
+  /** On the grown plate: a seated word the rule pushes, its letters from `from`, over two short lines with no picture, the second `GROWN` under the first. */
+  const grownAt = (from: number) => {
+    const top = GBOX.y + BODY;
+    const [first, second] = [top + BODY + BODY, top + BODY + BODY + GROWN];
+    const upper = word('ABC', top, top + BODY, 0, from - 20, LETTERS + 40);
+    const lines = [word('DEF', first, first + BODY, 0, GBOX.x + GBOX.width / 2 - SHORT / 2 - 20, SHORT + 40), word('GHI', second, second + BODY, 0, GBOX.x + GBOX.width / 2 - SHORT / 2 - 20, SHORT + 40)];
+    const ground = [RULE, GBOX.y, Math.floor(GEND), GBOX.y + GBOX.height - 1];
+    const whole = { x: GBOX.x, width: GBOX.width };
+    return [
+      piece(ON, GBOX),
+      { item: { ...upper.item, rect: { ...upper.item.rect, ...whole }, icon: { piece: { part: ITS_ICON }, h: 20, gap: 10, side: 'left', alpha: 1 } }, ink: { ...upper.ink, face: ground, icon: [laid.seat.x, laid.seat.x + laid.seat.width] } },
+      ...lines.map((line) => ({ item: { ...line.item, rect: { ...line.item.rect, ...whole } }, ink: { ...line.ink, face: ground } })),
+    ];
+  };
+
+  it('on a plate grown for a second line under its word the seat is that of the plate without the line: the word in the middle of the room between that rule\'s gap and the end of the grown plate\'s face is right, in the seat\'s place', () => {
+    expect(seatIn(GBOX, { part: SEAT_PART, row: SEAT_ROW, seat: SEAT } as unknown as SeatOf, HAIR_PX, SBOX.height).from).toBeCloseTo(laid.from, 6);
+    expect(seatIn(GBOX, { part: SEAT_PART, row: SEAT_ROW, seat: SEAT } as unknown as SeatOf, HAIR_PX).from - laid.from).toBeGreaterThan(OFF);
+    expect(verdictOf(grownAt((laid.from + GEND) / 2 - LETTERS / 2), 'ABC')).toEqual([[true, false, 0, 'seat']]);
   }, LIMIT_MS);
 
   it('a seated word clear of the gap over a line that is clear of it too has no such place', () => {

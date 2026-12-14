@@ -28,6 +28,7 @@ import { screens as REVIVE_SCREENS } from '../ui/binders/revive_prompt';
 import { STANDS, TURNED } from '../ui/binders/g2/turn';
 import { barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
 import { thinUnder } from '../ui/slots-thin';
+import { OVER_DEPTH, tellRiderOver } from '../ui/status-row-over';
 import { markerBodies, smallBarParts } from '../ui/small-bar-part';
 import type { BarKind } from '../ui/hud-top';
 import type { Composed, Depth, Scroll } from '../ui/compose';
@@ -132,6 +133,7 @@ export interface AppGame extends Game {
    * (src/ui/paint.ts `Kit.late`): none where the ride's list (src/app/ride-list.ts) was true. For the page's check.
    */
   lateAsks(): string[];
+  unheldAsks(): string[];
   /** What the kit did of the item pictures at the hands (src/ui/paint.ts `Kit.handed`): null where the kit tells none. For the page's measure. */
   handed(): Handed | null;
   /**
@@ -445,6 +447,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // counter), straight on the painter's root. What moves of the painter's own is told it by `painter.move`.
   const chestPaint: ChestShowLayers = chestShowLayers();
   for (const name of Object.keys(chestPaint) as (keyof ChestShowLayers)[]) painter.guest(CHEST_SHOW_SEATS[name], chestPaint[name]);
+  if (scene.riderOver !== undefined) painter.guest(OVER_DEPTH, scene.riderOver); // O2148, O3808: the scene's second picture of the knight, seated over the marks of the boss's status row (src/ui/status-row-over.ts).
   /** The screen of the chest: the one screen the show is drawn on (src/ui/flow.ts). */
   const CHEST_SCREEN = 'chest';
   /** The calm frame of the show (src/app/chest-show/index.ts, its moment `calm`), and a light that is whole. */
@@ -455,7 +458,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const HAND_SCREEN = 'level_up';
   const focus = new Focus();
   const keys = new KeySteer();
-  const pad = new PadReader();
+  const pad = new PadReader((name) => core.store.setting(name));
   // The stick reads the player's own rows of it (the Settings' Controls), not the data's start.
   const stick = playerStick((name) => core.store.setting(name));
   const ringColor = parsePaint(styles.focus_ring.gold)!.color;
@@ -1171,7 +1174,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // frame fades into is laid from the facts the core gives for it (`fades`).
     const told = fades ? fade.ui : core.ui();
     const facts = state !== null && state === wholeFor ? atRest(told) : told;
-    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, facts, !core.fixed(), sibling, core.view(), core.flashing());
+    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, whole, state, facts, !core.fixed(), sibling, core.view(), core.flashing(), source.moment);
     // UNDER THE FALLEN PROMPT THE CLEAR PATCH STANDS ON THE RIDER (row O1381; src/ui/revive-patch.ts, floor reader
     // 7's; SCREENS-run.md l.1129): the carried ground's clear patch is written with its middle on the rider's ground
     // pivot as the view shows it, after the binder's work. The ride stands still under the prompt, so the place
@@ -1300,7 +1303,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!plated && !core.fixed() && state !== null && ((facts as RunUiFacts).resultsRise ?? null) !== null) {
       const [resting, view, flashing, review, over] = [atRest(facts), core.view(), core.flashing(), core.review, core.state() !== null];
       risen = () => {
-        let rest = bound(screen.id, whole, state, resting, true, sibling, view, flashing);
+        let rest = bound(screen.id, whole, state, resting, true, sibling, view, flashing, source.moment);
         if (review !== null) rest = review.lay(rest, screen, sibling);
         // The save's banner stands on the results at rest as on their rise (above).
         rest = underSaveBanner(rest, troubled, bannerForm, changedState) ?? rest;
@@ -1428,6 +1431,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // `tellFieldHalted`): told before each drawing, so no run begun anew keeps a word of the last.
     tellFieldHalted(scene as TakesFieldHalted, core.state(), core.ui());
     tellCovered(scene, laidNow, core.layout()); // O2577: the box of the run's clock, so that the scene draws what stands under it thin (src/app/world.ts `tellCovered`).
+    tellRiderOver(scene, laidNow, core.layout()); // O2148, O3808: the boxes of the boss's status row's marks, so that the scene draws the knight a second time over them (src/ui/status-row-over.ts `tellRiderOver`).
     // (After a lost card's return the world waits for the land's sheets to be loaded again: `world.returning`.)
     const shown = state !== null && !world.entering() && !world.returning();
     scene.root.visible = shown;
@@ -2402,7 +2406,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // names the switch is told as the played game is (row O3102: the check of what a player's page holds rides
     // the driven drive); a recording names none and keeps the ruling.
     world.card((sheet) => { stage?.renderer.texture.initSource(sheet.source); }, !driven || dev.cardTold === true);
-    kit.card?.((picture) => { stage?.renderer.texture.initSource(picture.source); }); // and each picture of the kit a ride can show, at the ride's telling (src/ui/paint.ts `Kit.card`)
+    kit.card?.((picture) => { stage?.renderer.texture.initSource(picture.source); }, !driven); // and each picture of the kit a ride can show, at the ride's telling; the played game lets the kit close the bitmap of each one sent, the driven drive never, as above (src/ui/paint.ts `Kit.card`, O1871)
     // A lost drawing context (exact-rules l.195, I6: "handled the same way: it is noticed, the game pauses, the
     // pictures load again and the run goes on from the pause"): the held input goes, the ride is paused and
     // saved as for a page out of sight, and nothing steps until a press after the context is back
@@ -2417,7 +2421,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         // PICK (the order says "Resume is held"; exact-rules l.195 names no look for it): held as every press is
         // while the card is gone (`core.pressed` false: the press is dropped), and no new look is drawn for the
         // control; the screen over the world is drawn as it stands. Easiest to undo: this one line.
-        if (event !== 'lost') { void world.back().then((newest) => { if (newest) core.contextBack(); }); return; }
+        if (event !== 'lost') { void Promise.all([world.back(), kit.again?.()]).then(([newest]) => { if (newest) core.contextBack(); }); return; } // the kit's closed pictures are made anew of their files beside the sheets (src/ui/paint.ts `Kit.again`, O1871), both answered before the hold ends
         world.lost();
         letGo();
         const paused = core.contextLost();
@@ -2539,6 +2543,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     playback(on) { core.setPlayback(on); },
     world: () => world.report(),
     lateAsks: () => [...(kit.late?.() ?? [])],
+    unheldAsks: () => [...(kit.unheld?.() ?? [])],
     handed: () => kit.handed?.() ?? null,
     kitParts: () => ({ twoParts, whole: kit.whole?.() ?? true, ...(kit.tally?.() ?? { asked: 0, come: 0 }), first: firstLaid, faced: kit.faced?.() ?? true }),
     laid: () => (composed === null ? null : laidAs),

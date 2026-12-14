@@ -103,6 +103,7 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
   const kept = new Set(look.between === undefined || look.between === null ? [] : sharedWords(items, look.between));
   const unread = [];
   const NOT_READ = 'not read: the screen shown between holds the same word';
+  const TOUCHED = "ink that touches another word's lines outside that word's room";
   /** The kit's seat: the word `seat` of the one row of the register that carries it (the plates it stands on, the icons it is for, its lengths as shares of the plate's height). */
   const seat = Object.values(register).find((row) => row?.seat !== undefined)?.seat;
   const kindOf = (it) => {
@@ -203,6 +204,8 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     if (cont === null || area(items[cont[0]].rect) >= GROUND_SHARE * W * H) { count('bare words'); continue; }
     if (items[cont[0]].turn || t.turn) { count('on a tilted thing'); continue; }
     if (k.edge) { lose(cont, t); count('ink at the edge of where it was looked for'); continue; }
+    // Row O2967: its ink touches ink that the measure left to another word's lines outside that word's room; whose ink it is the pictures do not say.
+    if (k.touched) { lose(cont, t); count(TOUCHED); continue; }
     if (inks.some((o) => o.n !== n && o.ink !== undefined && o.ink[0] < k.ink[2] && o.ink[2] > k.ink[0] && o.ink[1] < k.ink[3] && o.ink[3] > k.ink[1]
       && (Math.max(o.ink[1], k.ink[1]) < tr.y || Math.min(o.ink[3], k.ink[3]) > tr.y + tr.height || Math.max(o.ink[0], k.ink[0]) < tr.x || Math.min(o.ink[2], k.ink[2]) > tr.x + tr.width))) { count('ink outside its room where another word\'s ink stands'); continue; }
     const high = k.ink[3] - k.ink[1]; const wide = k.ink[2] - k.ink[0];
@@ -239,10 +242,23 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
     const picturesOf = ([k, , shaded]) => picturesOver(j, shaded >= 0 ? shaded : items.length, k.ink[0], k.ink[2], k.ink[1], k.ink[3], cr, true);
     const laid = groups.map((g) => {
       const over = g.words.flatMap(picturesOf);
-      return { bare: over.length === 0, control: over.some((p) => kindOf(p) === 'plate'), x0: Math.min(...g.words.map(([k]) => k.ink[0])), x1: Math.max(...g.words.map(([k]) => k.ink[2])),
-        y0: Math.min(g.y0, ...over.map((p) => p.rect.y)), y1: Math.max(g.y1, ...over.map((p) => p.rect.y + p.rect.height)) };
+      return { bare: over.length === 0, control: over.some((p) => kindOf(p) === 'plate'), x0: Math.min(...g.words.map(([k]) => k.ink[0])), x1: Math.max(...g.words.map(([k]) => k.ink[2])), over, g };
     });
-    const beside = (a, b) => a.bare && !b.bare && !b.control && (a.x1 <= b.x0 || b.x1 <= a.x0) && Math.min(groups[laid.indexOf(a)].y1, b.y1) - Math.max(groups[laid.indexOf(a)].y0, b.y0) > ONE_ROW_SHARE * (groups[laid.indexOf(a)].y1 - groups[laid.indexOf(a)].y0);
+    // A PICTURE ON THE BARE WORD'S OWN ROW (row O3288: the Pause's Build, a name over its pips, the rank's word beside the pips; MEASURED by floor reader 9 on the
+    // built page of main e6621f0f, Dec 11, 2026, the upright phone at Text 100: the short name "Censer" ends left of the word beside the pips and was read alone,
+    // 13.3 px low, its row's other words alone 29 px low, where the row of "Greatsword", the same form with the same readings apart, was read together at 0). A
+    // picture that shares its rows with the bare word as the words of one row do (`ONE_ROW_SHARE` of the lower of the two) stands ON THAT WORD'S ROW: it is no
+    // picture of the word over or under it, which is then a line over or under that row, and the two are lines of the plate, as they are where the name is longer.
+    // What is left to the other word is its own: a picture clear over or under it that shares no row so with the bare word (the pips over a price) is one thing
+    // with it standing up, and the bare word stands beside the two as before.
+    const onRowOf = (p, g) => Math.min(p.rect.y + p.rect.height, g.y1) - Math.max(p.rect.y, g.y0) > ONE_ROW_SHARE * Math.min(p.rect.height, g.y1 - g.y0);
+    const beside = (a, b) => {
+      if (!a.bare || b.bare || b.control || !(a.x1 <= b.x0 || b.x1 <= a.x0)) return false;
+      const own = b.over.filter((p) => !onRowOf(p, a.g));
+      if (own.length === 0) return false;
+      const y0 = Math.min(b.g.y0, ...own.map((p) => p.rect.y)); const y1 = Math.max(b.g.y1, ...own.map((p) => p.rect.y + p.rect.height));
+      return Math.min(a.g.y1, y1) - Math.max(a.g.y0, y0) > ONE_ROW_SHARE * (a.g.y1 - a.g.y0);
+    };
     // The lines of the container: its rows, less each row that stands beside another (counted once, with the row it stands beside).
     const lines = groups.length - laid.filter((a) => laid.some((b) => b !== a && beside(a, b))).length;
     for (let g = groups.length - 1; g >= 0; g -= 1) {
@@ -429,7 +445,14 @@ export function judge(look, register, edges, faces = /** @type {Record<string, {
       // rule pushes, is judged as any word beside its picture.
       const st = !block && ws.length === 1 ? ws[0][1] : null;
       if (st !== null && seat !== undefined && st.icon && (st.icon.alpha ?? 1) > 0 && (st.icon.side ?? 'left') === 'left' && seat.icons.includes(st.icon.piece?.part) && c.piece && seat.on.includes(c.piece.part)) {
-        const along = cr.height * Math.max(1, seat.across_least !== undefined ? (seat.across_least * cr.width) / (seat.across * cr.height) : 1);
+        // A PLATE GROWN FOR A FURTHER LINE UNDER ITS WORD (src/ui/seat.ts `seatTall`; the keeper's row O3220): the seat's lengths along the plate are reckoned from the
+        // plate's height less what the lines beyond the first under its word add (from the foot of the first such line to the foot of the last), so the rule and
+        // its gap stand where they stand on the same plate without those lines. A line is one of the plate's words with no picture whose middle lies at or under
+        // the seated word's foot.
+        const feet = groups.flatMap((g) => g.words.map(([, t]) => t)).filter((t) => t !== st && !t.icon && t.rect.y + t.rect.height / HALF >= st.rect.y + st.rect.height).map((t) => t.rect.y + t.rect.height).sort((a, b) => a - b);
+        const less = feet.length > 1 && cr.height - (feet[feet.length - 1] - feet[0]) > 0 ? feet[feet.length - 1] - feet[0] : 0;
+        const tall = cr.height - less;
+        const along = tall * Math.max(1, seat.across_least !== undefined ? (seat.across_least * cr.width) / (seat.across * tall) : 1);
         const after = cr.x + seat.rule_in * along + Math.max(seat.rule_thick * along, RULE_HAIR_PX) / HALF + seat.gap * along;
         // THE LINES OF A SEATED PLATE ARE MOVED TOGETHER (src/ui/seat.ts `lineFrom`, src/ui/paint.ts `stackOn`): a seated word its own room lays clear of the gap, on a
         // plate with a line that has no picture, set in the middle, whose own room would lay ITS ink before the gap (the line under the word, the wider of the two),

@@ -9,6 +9,7 @@ import { codexHead } from '../codex-head';
 import type { Kept } from './g2/account';
 import { titleInRoom } from '../head-room';
 import type { LayoutElement, LayoutFile } from '../layouts';
+import { nameOnMiddle } from '../name-middle';
 import { closeRoom, fitPills, growOwnWords, ownNeeds, pillPads } from '../own-words';
 import type { Hold, Picked } from '../own-words';
 import { fusions, levels, relics, views, weapons } from '../../data/index';
@@ -187,6 +188,9 @@ export const isDark = (tile: LayoutElement): boolean => kids(tile).some((k) => k
 export function chosenIn(elements: LayoutElement[]): string | null {
   const tiles = tilesOf(elements);
   const plain = new Set(tiles.map((t) => t.tile.part));
+  // An entry not met that is the chosen one is a silhouette under its padlock that wears the chosen tile's glow (`show`, row O3267): no file composed holds one.
+  const glowing = tiles.filter((t) => isDark(t.tile) && (t.tile as Loose)['effect'] !== undefined);
+  if (glowing.length === 1) return glowing[0]!.id;
   // The chosen tile wears a part no other tile of the list wears.
   return tiles.find((t) => tiles.filter((o) => o.tile.part === t.tile.part).length === 1 && plain.size > 1 && !isDark(t.tile))?.id ?? null;
 }
@@ -299,7 +303,6 @@ export function show(elements: LayoutElement[], view: ArmouryView, room?: Room):
   const tiles = tilesOf(elements);
   const sample = chosenIn(elements);
   const chosen = view.chosen ?? sample;
-  if (chosen !== null && !isMet(view, chosen)) throw new Error(`The Armoury's layouts hold no detail of an entry not met ("${chosen}").`);
   if (chosen !== sample && (sample === null || armouryMoment(chosen!) !== armouryMoment(sample))) {
     throw new Error(`The Armoury's detail of "${chosen}" is the moment ${chosen === null ? null : armouryMoment(chosen)}, not this file's (the detail of "${sample}").`);
   }
@@ -322,12 +325,19 @@ export function show(elements: LayoutElement[], view: ArmouryView, room?: Room):
     tile.name = `${TILE}${head}`;
     wear(tile, head, worn);
   }
-  if (chosen !== sample && look !== null) {
+  // The chosen entry's tile wears the chosen look, met or not: an entry not met stays a silhouette under its
+  // padlock (`wear` above) in the chosen well, whose rim says which entry the detail shows (row O3267; PICK J85,
+  // LR487 point 30 with LR514's note: what marks a tile is drawn on a locked tile as on any tile; the dim of a
+  // locked tile's ground is allowed there, not asked, and a layout's `effect` alone is painted by no one).
+  if (chosen !== null && look !== null && (chosen !== sample || !isMet(view, chosen))) {
     const to = tiles.find((t) => t.id === chosen)?.tile as Loose | undefined;
     if (to !== undefined) { to.part = look.part; if (look.effect !== undefined) to['effect'] = look.effect; }
   }
   if (chosen !== null && sample !== null && chosen !== sample) retarget(elements, sample, chosen);
   showDetail(elements, view, chosen);
+  if (chosen !== null && !isMet(view, chosen)) veil(elements, chosen, dark);
+  // The name of the entry shown stands by the middle of its box (the kit's row (n); ../name-middle.ts, where the composer's pass for a file no binder lays is too).
+  nameOnMiddle(elements);
   if (room === undefined) return [];
   growOwnWords(elements, room, isOwn, composed);
   return fitPills(elements, room, pillHold, pads!);
@@ -484,11 +494,77 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
   if (where !== null) where.vars = { ...where.vars, land: landOf(at.land).name, level: count(at.level) };
 }
 
+const FOUND_WHERE = 'menu.codex.found_where';
+/** The composed boxes stand on halves of a unit (dk/box.py `r05`): a number of the layout, none of the game. */
+const HALVES = 2;
+/**
+ * THE DARK FORM: the detail of an entry the account has not met (the keeper's row O3267; the lead's ruling fr7r7
+ * of Dec 11, 2026, 7:44 PM MT: "the detail shows its dark form with menu.codex.unmet (Not yet found,
+ * GAME-PLAN-text.md l.594) and, for an evolved form or a fusion, its hint (l.597, l.598); no name and no lore").
+ * PICK J84 (no list composed this state; NOT APPROVED, as the Bestiary's lock's detail is, ./codex_bestiary.ts
+ * `veil`), laid over the file of the entry's own moment after `retarget` and `showDetail`:
+ *   the picture is the silhouette under a padlock, worn off the tile the file composed dark (`wear`), the padlock
+ *   at that tile's share of the picture's room, in its middle, at its foot;
+ *   `menu.codex.unmet` stands where the name stood, in the style of the dark words (`LINE_STYLES.dark`);
+ *   the material is not shown, and the hint stands where the lists set the words of an entry without one, right
+ *   under the rule (the fusion's files, the four windows);
+ *   the hint: an evolved form's `menu.codex.hint_evolve`, a fusion's `menu.codex.hint_fuse`, and for a found
+ *   weapon not yet revealed where it is found (`menu.codex.found_where`, GAME-PLAN-text.md l.599, "Unseen found
+ *   weapon"), as the row of the next weapon to find says it;
+ *   no recipe's box is shown (l.598, "recipes found by play"), nor the notice of a weapon revealed, nor the row
+ *   of the next weapon to find (the lists' proposal 4: "under a dark entry it is left out, as that entry says
+ *   where it is found itself").
+ * To undo: the throw of an entry not met back in `show`, and `press` and `bindView` asking `isMet` again.
+ */
+function veil(elements: LayoutElement[], chosen: string, dark: LayoutElement | null): void {
+  const detail = named(elements, 'detail');
+  if (detail === null) return;
+  if (dark === null) throw new Error(`The Armoury's layout holds no sample tile of an entry not met to show the detail of "${chosen}" by.`);
+  const [X, Y, W, H] = [0, 1, 2, 3] as const;
+  const head = `${UNMET}${chosen}${PICTURE}`;
+  const portrait = kids(detail).find((k) => k.name === `${TILE}${nameOf(chosen)}${PICTURE}`);
+  if (portrait !== undefined) {
+    wear(portrait, head, dark);
+    portrait.name = `${TILE}${head}`;
+    const lock = kids(portrait).find((k) => k.name.endsWith(PADLOCK));
+    const sampleLock = kids(dark).find((k) => k.name.endsWith(PADLOCK));
+    const picture = kids(portrait).find((k) => k.picture !== undefined);
+    if (lock !== undefined && sampleLock !== undefined && picture !== undefined) {
+      const [wide, high] = [portrait.box![W]!, portrait.box![H]!];
+      // The padlock's side by its share of the dark tile's room, on the halves the lists' boxes stand on.
+      const toHalf = (v: number): number => Math.round(v * HALVES) / HALVES;
+      const side = toHalf((sampleLock.box![H]! / Math.min(dark.box![W]!, dark.box![H]!)) * Math.min(wide, high));
+      lock.box = [toHalf((wide - side) / HALVES), high - picture.box![X]! - side, side, side];
+      lock.icon_h = side;
+    }
+  }
+  const title = named([detail], 'entry name');
+  if (title !== null) { title.text_key = UNMET_KEY; delete title.vars; title.style = LINE_STYLES.dark[0]; }
+  const material = named([detail], 'entry material');
+  const body = named([detail], 'entry words');
+  if (body !== null) {
+    const at = foundAt(chosen);
+    if (at !== null) { body.text_key = FOUND_WHERE; body.vars = { land: landOf(at.land).name, level: count(at.level) }; }
+    else { body.text_key = fusions[chosen] === undefined ? HINT_EVOLVE : HINT_FUSE; delete body.vars; }
+    body.style = LINE_STYLES.dark[1];
+    // Under the rule, where the lists set the words of an entry without a material (the fusion's files, the four windows).
+    const rule = named([detail], 'entry rule');
+    if (rule !== null) { const [x, , w, h] = body.box!; body.box = [x!, rule.box![Y]! + rule.box![H]!, w!, h!]; }
+  }
+  if (material !== null) material.hidden = true;
+  for (const el of each([detail])) if (BOX.test(el.name)) el.hidden = true;
+  for (const name of ['revealed', 'row next to find']) { const el = named([detail], name); if (el !== null) el.hidden = true; }
+}
+
 /** The road's view as the binder lays it: the first section named where no chip was pressed yet (the PICK in `bindView`). */
 export const atRest = (view: ArmouryView): ArmouryView => (view.section === undefined ? { ...view, section: Object.values(SECTION_CHIPS)[0]! } : view);
 /**
  * The road's view laid over a file: `show` with the first section lit where no chip was pressed (`atRest`), and
  * on each section's chip what a press of it brings (`bringSections`: the list jumps).
+ * PICK J2 (RULES.md of codex_armoury l.22, "The chips jump the list", says nothing of a file laid with no
+ * road): what a press brings is laid here alone and not by `show`, which lays a file as its account, element
+ * for element (tests/ui/binders/codex_armoury.test.ts), so a file opened from outside stands as written.
+ * To undo: call `bringSections` at the end of `show`.
  */
 export function onRoad(elements: LayoutElement[], view: ArmouryView, room?: Room): void {
   show(elements, atRest(view), room);
@@ -512,7 +588,7 @@ const bindView: Binder = (elements, ctx) => {
   // opens, and the files of a fusion's detail were composed with the list far down under another chip): the
   // chip lit is the section last gone to by a chip, the first where none was. A list moved by the wheel, a
   // drag or the keys moves no chip until the list's place is handed to the binder. To undo: `given` as it is.
-  if (given !== undefined && (chosen === null || (isMet(given, chosen) && sample !== null && armouryMoment(chosen) === armouryMoment(sample)))) {
+  if (given !== undefined && (chosen === null || (sample !== null && armouryMoment(chosen) === armouryMoment(sample)))) {
     onRoad(elements, given, ctx.file);
     return;
   }
@@ -526,6 +602,8 @@ const bindView: Binder = (elements, ctx) => {
  */
 export const bind: Binder = codexHead((elements, ctx) => {
   bindView(elements, ctx);
+  // A file left as composed (a moment this account cannot reach) lays its name as every other does.
+  nameOnMiddle(elements);
   // The sections' row rests with a cut chip at its edge where the four do not fit (LR247 (19), as the Bestiary's; ../chips-rest.ts).
   for (const el of each(elements)) if (el.clip === 'x') restCut(el, ctx.file);
   layPointedRules(elements);
@@ -569,8 +647,11 @@ export function press(view: ArmouryView, control: string): Step<ArmouryView> | n
   if (tab !== null) return tab;
   const section = SECTION_CHIPS[control];
   if (section !== undefined) return { kind: 'stay', view: { ...view, section } };
-  const entry = entries().find((id) => controlOf(`${TILE}${nameOf(id)}`) === control) ?? linkOf(control);
-  return entry !== undefined && entry !== null && isMet(view, entry) ? { kind: 'stay', view: { ...view, chosen: entry } } : null;
+  const entry = tileEntries().get(control) ?? linkOf(control);
+  if (entry !== undefined && entry !== null) return isMet(view, entry) || linkOf(control) === entry ? { kind: 'stay', view: { ...view, chosen: entry } } : null;
+  // The tile of an entry not met answers as a body of the Bestiary not met does (row O3267): its detail is the dark form (`veil`).
+  const unmet = darkEntries().get(control);
+  return unmet !== undefined && !isMet(view, unmet) ? { kind: 'stay', view: { ...view, chosen: unmet } } : null;
 }
 /** The three links of a recipe's box, in the order the lists composed them. */
 const LINKS = [0, 1, 2] as const;
@@ -579,7 +660,34 @@ const LINKS = [0, 1, 2] as const;
  * matching relic and evolved form"; l.523, "link targets"), or null for what is no link.
  */
 export function linkOf(control: string): string | null {
-  const recipes: Recipe[] = [...baseWeapons().map((id): Recipe => ({ kind: 'evolve', id })), ...Object.keys(fusions).map((id): Recipe => ({ kind: 'fuse', id }))];
-  for (const recipe of recipes) for (const at of LINKS) if (controlOf(`${TILE}${recipe.kind} ${recipe.id} link ${at + 1}`) === control) return linksOf(recipe)[at];
-  return null;
+  return linkEntries().get(control) ?? null;
 }
+/**
+ * The entry a control's id opens, made once: the first of the entries (or of the links, in the recipes' order)
+ * that bears the id, as the search it stands for found it. The entries, their names and the recipes are the
+ * data's and do not change while the page stands; a press is asked for every control of a composing where
+ * the page has no save (src/app/core.ts `shut`), and going through every name each time was a fault
+ * (tests/ui/binders/codex_armoury-press-once.test.ts).
+ * PICK J39 (RULES.md of codex_armoury l.22 and its rules 25 and 26 name what a press does and not when its
+ * tables are made): made once, being read from src/data and the carried files alone. To undo: go through
+ * `pairs` at each asking.
+ */
+function once(pairs: () => Iterable<readonly [string, string]>): () => ReadonlyMap<string, string> {
+  let made: Map<string, string> | null = null;
+  return () => {
+    if (made === null) {
+      made = new Map();
+      for (const [control, entry] of pairs()) if (!made.has(control)) made.set(control, entry);
+    }
+    return made;
+  };
+}
+/** The entry of each tile, by the tile's control. */
+const tileEntries = once(() => entries().map((id) => [controlOf(`${TILE}${nameOf(id)}`), id] as const));
+/** The entry of each tile of an entry not met, by that tile's control. */
+const darkEntries = once(() => entries().map((id) => [controlOf(`${TILE}${UNMET}${id}`), id] as const));
+/** The entry each link of a recipe's box leads to, by the link's control. */
+const linkEntries = once(function* links() {
+  const recipes: Recipe[] = [...baseWeapons().map((id): Recipe => ({ kind: 'evolve', id })), ...Object.keys(fusions).map((id): Recipe => ({ kind: 'fuse', id }))];
+  for (const recipe of recipes) for (const at of LINKS) yield [controlOf(`${TILE}${recipe.kind} ${recipe.id} link ${at + 1}`), linksOf(recipe)[at]] as const;
+});

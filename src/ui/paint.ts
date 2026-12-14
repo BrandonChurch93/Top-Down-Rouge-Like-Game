@@ -41,7 +41,7 @@ import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-str
 import { litBands, litRuns, type Lit } from './lit';
 import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellOf, wellShape, framePieces, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { wholeBox } from './whole-px';
-import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
+import { GAP_YIELDS, HAIR_PX, iconIn, lineFrom, seatIn, seatOf, seatTall, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
 import { baseUnder, capsOf, faceEnds, inkColumn, inkPlace, inkRow, paintedClear, wordInk } from './strip-words';
@@ -127,6 +127,39 @@ export interface Kit {
    */
   late?(): readonly string[];
   /**
+   * THE ROWS ASKED FOR AND NOT HELD (the keeper's row O2001; the lead's order of Dec 11, 2026, 7:54 AM MT:
+   * "one count more beside late for a part of a row not held in a ride, a failing test first"): the address of
+   * every picture of the register's rows that a painter asked the kit for (`texture`) while a ride's holding
+   * stood, the word of a ride or of the time over one, and that this holding does not name (`heldIn`: the
+   * telling let it go), in their order, since the kit was made. The painter is given nothing for it, as before,
+   * and lays the part as its stand-in or as nothing: the counting changes no answer. The played check and any
+   * test that plays a ride read it as empty, as they read `late`.
+   * COUNTED: each address once a telling, however many times its screen is drawn. NOT COUNTED: a row the
+   * holding names (one that failed stands in `faults`; one on its way comes); a single picture (`late`); a row
+   * of another window or another land; an asking in the menus or before any telling; an asking while a telling
+   * is being carried out (the screen of the time before is drawn again without its rows then: "a part asked
+   * meanwhile is" its stand-in, `hold`). A kit that loads nothing of its own counts none.
+   * PICKS J41 to J44 (the lead's order above names "one count more beside late" and nothing of its shape):
+   *  J41. The name `unheld`.
+   *  J42. Counted under the word of a ride AND of the time over one, both being a ride's holdings that let
+   *       rows go. To undo: the ride's word alone.
+   *  J43. Not counted while a telling is being carried out (`hold`'s own word of the stand-in).
+   *  J44. Each address once a telling, as `late`.
+   */
+  unheld?(): readonly string[];
+  /**
+   * A LAYING THAT IS NOT SHOWN (`unheld`; MEASURED in a played ride on the line before this, the computer's
+   * window: the count held the Title's two paintings at a ride's first picture, asked by no screen a player
+   * saw). A painter that lays a screen no picture shows says so here, `true` before it and `false` after:
+   * what is asked of the kit meanwhile is not counted. Layings aside may lie in each other; the kit counts
+   * again when the last has ended. Nothing else of the kit hears it: what `texture` gives is the same.
+   * PICK J45 (`ScreenPainter.ahead`'s own word, "The kit hears nothing of the screen laid ahead"; the order of
+   * `unheld` names no way): the painter TELLS the kit of a laying that is not shown; the kit does not guess it
+   * from the calls it hears. To undo: take this call and its callers' lines out; `unheld` then counts
+   * what a laying not shown asks.
+   */
+  aside?(on: boolean): void;
+  /**
    * THE KIT IN TWO PARTS (the lead's ruling of Dec 6, 2026, 12:48 AM MT on the first load: "(1) the kit in two
    * parts"; MEASURED by the sheets builder at 12:44 AM MT on the built site, the iPad's window: the kit's 220
    * pictures are 26,413,464 B before the Title, the Title's own about 15 files). A kit made `behind` (`kitOf`'s
@@ -197,8 +230,41 @@ export interface Kit {
    * list; one asked for after the telling (`late`). A call that throws stops neither the pictures after it
    * nor the telling: the library lays that picture at its first drawing, as before. Absent on a kit that
    * loads nothing; a kit given no call sends nothing and holds as before.
+   * `closes` (row O1871, the lead's ruling of Dec 10, 2026, 10:57 PM MT: "no bitmap stays alive beside its texture
+   * when nothing reads it again"): THE BITMAP OF A PICTURE SENT IS CLOSED. The library reads a picture's bitmap
+   * when it lays the picture on the card; a picture sent here lies there and is held there, so its bitmap is a
+   * second copy of its pixels, four bytes each, that nothing reads again (MEASURED by floor reader 8 on main
+   * caf5e0f3: 169 such bitmaps alive in a ride, 115.7 to 136.6 megabytes by window). The loader closes it and
+   * puts its one blank in its place (`KitIo.carded`). FROM THEN THE PICTURE STAYS ON THE CARD FOR AS LONG AS THE
+   * KIT HOLDS IT: the library's word is not given back at the word after and the kit does not free it from the
+   * card, since nothing could lay it there again; it leaves the card when the kit lets it go whole. PICK (the
+   * ruling names no way; easiest to undo: the page's one word): kept on the card, over a bitmap made anew of
+   * bytes fetched anew at every ride's end, which would be a fetch and an unpacking of every row of a ride each
+   * time a ride ends, to save the card what it held through the ride. THE PAGE THAT GIVES THIS WORD CALLS
+   * `again` WHEN ITS CARD COMES BACK AFTER A LOSS. Not given, or false (the driven drive: the lead's ruling of
+   * Dec 6, 2026, 9:51 PM MT on the sheets, "its bitmaps stay, and a recording is the same whether or not its
+   * card was lost"): nothing is closed and every word above stands as before.
+   * WHAT IS NOT CLOSED, since it IS read again: a picture the kit does not hold on the card. The library frees
+   * such a picture from the card after a minute undrawn and lays it again from its bitmap in the frame that
+   * next draws it: every picture of the menus, the rows of over, a picture asked late in a ride.
+   * PICK J23 (the ruling of the sheets above; row O1871 names no drive): the driven drive closes nothing, so no
+   * stored ride and no judged look moves. To undo: the page gives `closes` on the driven drive too.
    */
-  card?(send: (picture: Texture) => void): void;
+  card?(send: (picture: Texture) => void, closes?: boolean): void;
+  /**
+   * THE CARD WAS LOST AND IS BACK (row O1871; game-plan/STORES.md l.174: "A lost graphics context is noticed and
+   * survived: the pictures load again"). Every picture whose bitmap the kit closed (`card` with `closes`) is given
+   * a bitmap again, made of its file's bytes (kept, or fetched anew), the library is told it changed, it is sent
+   * to the card through the page's call and closed anew. Answers when every such picture has been tried: one
+   * whose file did not come stays as it was (empty on the new card) and stops no other; asked again, it is tried
+   * again. On a kit that closed nothing it answers at once. The page waits for it before it lets the game go on.
+   * PICK J24 (STORES.md l.174 names no case of a file that does not come): the answer does not wait for such a
+   * picture, a game held for good being worse than a plate not drawn; the files come from the browser's own
+   * store in the common case. NOT PROVED on a page with the net cut. To undo: answer when every file has come.
+   * PICK J25 (the same line): every return makes every closed picture anew, with no memory of which came at
+   * the return before, a return being a new card. To undo: keep which came and make the others alone.
+   */
+  again?(): Promise<void>;
   /**
    * THE ITEM PICTURES GO TO THE CARD AT THE HAND THAT SHOWS THEM (`ITEMS_AT_THE_HAND`; the lead's order of
    * Dec 7, 2026, 4:28 AM MT). The page tells here, once a picture drawn and before its painter is shown, every
@@ -296,11 +362,34 @@ export interface KitIo {
   unload(address: string): Promise<void>;
   /** The bytes of a file alone, fetched and kept: no picture is made of them (`Kit.bring`). Absent on a loader that keeps no bytes. */
   keep?(address: string): Promise<void>;
+  /**
+   * THE PICTURE IS ON THE CARD AND HELD THERE (`Kit.card`, O1871): its bitmap is closed and the one blank stands in
+   * its place. True where it was closed now; false where it was closed before, is not this loader's, has no
+   * bitmap that can be closed, or the browser makes no blank. Absent on a loader that cannot make a closed
+   * picture anew: nothing is closed there.
+   */
+  carded?(address: string): boolean;
+  /**
+   * A CLOSED PICTURE HAS A BITMAP AGAIN (`Kit.again`): made of the file's bytes, the kept ones or, for a file whose
+   * bytes are not kept, fetched anew, and set in the picture's source; nothing is told to the library. True where
+   * the picture has it now; false where it was not closed, or was let go while its bytes came. Rejects where the
+   * file did not come: the picture stays closed.
+   */
+  again?(address: string): Promise<boolean>;
 }
 const ASSETS: KitIo = { load: (address) => Assets.load<Texture>(address), unload: (address) => Assets.unload(address) };
 
 /** How a file's bytes are fetched and a picture is made of them: the browser's own; a test gives its own. */
-export interface KitBytes { fetch(address: string): Promise<Blob>; picture(bytes: Blob): Promise<Texture> }
+export interface KitBytes {
+  fetch(address: string): Promise<Blob>;
+  picture(bytes: Blob): Promise<Texture>;
+  /** The bitmap alone of a file's bytes, as `picture` makes it (`KitIo.again`). Absent: no closed picture can be made anew, and none is closed. */
+  unpack?(bytes: Blob): Promise<Unpacked>;
+  /** The one blank that stands in a closed bitmap's place; null where the browser makes none. Absent: none is closed. */
+  blank?(): Promise<Unpacked | null>;
+}
+/** An unpacked picture: what the browser makes of a file's bytes, four bytes a pixel, until it is closed. */
+export interface Unpacked { close(): void }
 const BROWSER: KitBytes = {
   fetch: async (address) => {
     const got = await fetch(address);
@@ -309,6 +398,9 @@ const BROWSER: KitBytes = {
   },
   // As the canvas's own loader makes a picture of a file (pixi.js, loadTextures): the bitmap as it is, its alpha multiplied in when it is sent to the card.
   picture: async (bytes) => new Texture({ source: new ImageSource({ resource: await createImageBitmap(bytes), alphaMode: 'premultiply-alpha-on-upload' }) }),
+  unpack: (bytes) => createImageBitmap(bytes),
+  // One pixel is the smallest bitmap there is; a browser with no ImageData makes none, and nothing is closed there.
+  blank: () => (typeof ImageData === 'function' ? createImageBitmap(new ImageData(1, 1)).then((made) => made, () => null) : Promise.resolve(null)),
 };
 
 /** A loader that keeps the bytes of some files, with what it has fetched and what it keeps, for a test and the ledger. */
@@ -322,10 +414,30 @@ export interface KeptIo extends KitIo { /** How many times each address was fetc
  * bytes dropped once its picture is made (it is never let go, or is fetched again if it is). Letting a picture
  * go destroys it and closes its bitmap: the unpacked picture leaves memory, the packed file stays.
  * The canvas's own `Assets.unload` drops the bytes with the picture, so it cannot do this.
+ *
+ * THE UNPACKED PICTURE OF A PICTURE HELD ON THE CARD IS LET GO (`carded`, `again`; row O1871, the lead's ruling of
+ * Dec 10, 2026, 10:57 PM MT, on floor reader 8's measure on main caf5e0f3: "169 bitmaps of the kit and the single
+ * pictures stand alive in a ride [...], none closed, 115.7 to 136.6 megabytes by window, each a second copy of
+ * pixels that are on the graphics card already"; his working pick: "no bitmap stays alive beside its texture when
+ * nothing reads it again"). In the form of the sheets' loader (src/world/sheets/load.ts, the lead's ruling of
+ * Dec 6, 2026, 9:00 PM MT): the bitmap is closed and ONE blank of one pixel stands in its place, the same for
+ * every picture, never closed (a closed bitmap sent to a card is a fault of the card, the blank is none: MEASURED
+ * there). The library reads a picture's bitmap again only when it lays the picture on a card anew: `again` gives
+ * it one, made of the file's bytes, for the card that came back after a loss (game-plan/STORES.md l.174).
+ * The blank is asked for with the first picture; until it has come, and in a browser that makes none, nothing is closed.
  */
 export function keptIo(keep: (address: string) => boolean, bytes: KitBytes = BROWSER): KeptIo {
   const held = new Map<string, Blob>();
   const made = new Map<string, Texture>();
+  // The pictures whose bitmap is closed (`carded`): the blank stands in their source.
+  const closed = new Set<string>();
+  let blank: Unpacked | null = null;
+  let blankAsked = false;
+  const askBlank = (): void => {
+    if (blankAsked || bytes.blank === undefined || bytes.unpack === undefined) return;
+    blankAsked = true;
+    void bytes.blank().then((got) => { blank = got; }, () => undefined);
+  };
   const fetched = new Map<string, number>();
   // The files on their way, each once: bytes asked for again while they come (`keep`, then `load`) are that same coming.
   const fetching = new Map<string, Promise<Blob>>();
@@ -345,8 +457,11 @@ export function keptIo(keep: (address: string) => boolean, bytes: KitBytes = BRO
   };
   return {
     load: async (address) => {
+      askBlank();
       const picture = await bytes.picture(await packedOf(address));
       made.set(address, picture);
+      // A picture made anew has a bitmap of its own.
+      closed.delete(address);
       return picture;
     },
     // THE BYTES ALONE (`Kit.bring`): a file `keep` names is fetched and kept, and no picture is made; one not named is not fetched (its bytes would be dropped).
@@ -354,12 +469,34 @@ export function keptIo(keep: (address: string) => boolean, bytes: KitBytes = BRO
     unload: (address) => {
       const picture = made.get(address);
       made.delete(address);
+      // A closed picture holds the blank, which is every closed picture's: it is never closed.
+      const shut = closed.delete(address);
       if (picture !== undefined && !picture.destroyed) {
         const bitmap = picture.source.resource as { close?: () => void } | null;
         picture.destroy(true);
-        bitmap?.close?.();
+        if (!shut && bitmap !== blank) bitmap?.close?.();
       }
       return Promise.resolve();
+    },
+    carded: (address) => {
+      const picture = made.get(address);
+      if (picture === undefined || picture.destroyed || blank === null || closed.has(address)) return false;
+      const bitmap = picture.source.resource as Partial<Unpacked> | null;
+      if (bitmap === null || bitmap === blank || typeof bitmap.close !== 'function') return false;
+      picture.source.resource = blank;
+      closed.add(address);
+      bitmap.close();
+      return true;
+    },
+    again: async (address) => {
+      const picture = made.get(address);
+      if (picture === undefined || picture.destroyed || !closed.has(address) || bytes.unpack === undefined) return false;
+      const bitmap = await bytes.unpack(await packedOf(address));
+      // Let go, loaded anew or given a bitmap by another asking while this one came: this bitmap is no one's.
+      if (made.get(address) !== picture || picture.destroyed || !closed.has(address)) { bitmap.close(); return false; }
+      closed.delete(address);
+      picture.source.resource = bitmap;
+      return true;
     },
     fetched: () => fetched,
     kept: () => new Map([...held].map(([address, packed]) => [address, packed.size])),
@@ -699,6 +836,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   // THE RIDE'S PICTURES ON THE CARD (`Kit.card`): the page's call, and each picture the ride told holds there with the library's word of it as it was.
   let toCard: ((picture: Texture) => void) | null = null;
   const onCard = new Map<Texture, boolean>();
+  // THE BITMAPS CLOSED (`Kit.card` with `closes`, O1871): the page's leave, and each picture closed with the library's word of it as it was before the kit first held it on the card.
+  let closes = false;
+  const shut = new Map<Texture, boolean>();
   // THE ITEM PICTURES AT THE HAND (`ITEMS_AT_THE_HAND`): the list of the ride told, what the page told as
   // coming and the painter as laid at the last picture drawn, and each single picture a hand has on the card
   // with the library's word of it as it was.
@@ -709,9 +849,38 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const handedSo: Handed = { sent: 0, most: 0, drawnFirst: 0, freed: 0 };
   const sendAll = (): void => {
     if (toCard === null) return;
-    for (const picture of [...onCard.keys(), ...[...shown.values()].map((held) => held.picture)]) {
-      try { toCard(picture); } catch { /* the library lays it in the frame that first draws it */ }
+    const names = new Map([...textures].map(([address, picture]) => [picture, address] as const));
+    for (const [picture, was] of onCard) {
+      let lies = true;
+      try { toCard(picture); } catch { lies = false; /* the library lays it in the frame that first draws it */ }
+      // It lies on the card and is held there: its bitmap is a second copy nothing reads again (O1871). One that was not sent keeps its bitmap: the library lays it from that.
+      const address = names.get(picture);
+      if (lies && closes && address !== undefined && !shut.has(picture) && io?.carded?.(address) === true) shut.set(picture, was);
     }
+    for (const held of shown.values()) {
+      try { toCard(held.picture); } catch { /* the library lays it in the frame that first draws it */ }
+    }
+  };
+  const again = (): Promise<void> => {
+    // After the telling that stands, so that no picture is let go under it.
+    last = last.catch(() => undefined).then(async () => {
+      const from = io;
+      if (from === null || from.again === undefined) return;
+      await Promise.all([...textures].filter(([, picture]) => shut.has(picture) && !picture.destroyed).map(([address, picture]) => from.again!(address).then((has) => {
+        if (!has || picture.destroyed || textures.get(address) !== picture) return;
+        const was = shut.get(picture) ?? true;
+        shut.delete(picture);
+        // The library's own word for a picture changed by another hand: a card that holds its empty copy takes it anew.
+        picture.source.update();
+        let lies = toCard !== null;
+        try { toCard?.(picture); } catch { lies = false; }
+        if (lies && closes && from.carded?.(address) === true) { shut.set(picture, was); return; }
+        // Not closed anew: it has its bitmap, and is the library's to let go again unless a ride holds it on the card.
+        if (!onCard.has(picture)) picture.source.autoGarbageCollect = was;
+      }).then(undefined, () => undefined)));
+    });
+    // It never fails: a picture that did not come stays as it was, and the page goes on.
+    return last.then(undefined, () => undefined);
   };
   /** A single picture of the list is held on the card for a hand, the library's word of it kept; false where the kit has it not. */
   const keep = (address: string): boolean => {
@@ -746,13 +915,42 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     for (const [address, held] of [...shown]) {
       if (told.has(address) || laidLast.has(address)) continue;
       shown.delete(address);
-      if (!held.picture.destroyed) { held.picture.source.autoGarbageCollect = held.was; held.picture.source.unload(); }
+      // (A picture whose bitmap is closed stays on the card: nothing could lay it there again.)
+      if (!held.picture.destroyed && !shut.has(held.picture)) { held.picture.source.autoGarbageCollect = held.was; held.picture.source.unload(); }
       handedSo.freed += 1;
     }
+  };
+  // THE ROWS ASKED FOR AND NOT HELD (`Kit.unheld`): what a painter asked for under a ride's holding that the
+  // holding does not name. `rows`: every row of the window and the land at the telling that stands; `named`:
+  // those of them its holding keeps; `counted`: those counted since that telling; `tellings`: the tellings
+  // begun and not yet carried out (an asking meanwhile is not counted).
+  const unheld: string[] = [];
+  let rows: ReadonlySet<string> = new Set();
+  let named: ReadonlySet<string> = new Set();
+  let counted = new Set<string>();
+  let tellings = 0;
+  // The layings that are not shown, begun and not ended (`Kit.aside`): an asking meanwhile is not counted.
+  let asides = 0;
+  const aside = (on: boolean): void => { asides = on ? asides + 1 : Math.max(0, asides - 1); };
+  const give = (address: string): Texture | undefined => {
+    const texture = textures.get(address);
+    if (texture !== undefined) given?.add(address);
+    if (texture === undefined && io !== null && tellings === 0 && asides === 0 && at !== null && at !== MENUS && rows.has(address) && !named.has(address) && !counted.has(address)) {
+      counted.add(address);
+      unheld.push(address);
+    }
+    return texture;
   };
   const hold = (word: Hold, asked?: readonly string[]): Promise<void> => {
     // What the kit has or has on its way at the telling itself, before the page draws on (`quiet`).
     const had = new Set([...textures.keys(), ...wanted.keys()]);
+    // A telling begun: until it is carried out, a row asked for is not counted (`Kit.unheld`).
+    tellings += 1;
+    // What the kit gives from here to the end of the telling's own turn (`given`, `quiet`): the pictures of a
+    // screen that is laid after the telling, before the page's turn is over.
+    const since = new Set<string>();
+    given = since;
+    void Promise.resolve().then(() => { if (given === since) given = null; });
     // A call that failed (a loader that threw) does not stop the calls after it.
     last = last.catch(() => undefined).then(async () => {
       const turned = word !== at;
@@ -775,6 +973,10 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       const mine = family();
       const here = land();
       const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine, here).filter((address) => !shortened || rides.has(address) || textures.has(address) || coming.has(address)));
+      // What this telling's holding names of the rows of the window and the land, and a new count of the rows asked for beside it (`Kit.unheld`).
+      rows = new Set(addressesOf(register, mine, here));
+      named = held;
+      counted = new Set();
       // A ride told with its list: the single pictures follow the list, those of it loaded with the rest below.
       if (word === RIDE && asked !== undefined) {
         const list = new Set(asked);
@@ -784,6 +986,10 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       // A ride left asks for none of its single pictures any more: one still on its way is not held when it comes.
       if (left) wanted.clear();
       const letGo = async (): Promise<void> => {
+        // A SCREEN OF THE RIDE LAID IN THE TELLING'S OWN TURN (`quiet`, below; row O3070): a picture the time
+        // before had, that the list does not name and that the kit gave after the telling, stays: it is counted
+        // a late ask here, once, and is held through the ride as a late ask is, with nothing fetched.
+        if (begun) for (const address of since) if (textures.has(address) && !held.has(address) && !wanted.has(address)) { late.push(address); wanted.set(address, Promise.resolve()); }
         const gone = [...textures.keys()].filter((address) => !held.has(address) && !wanted.has(address));
         if (gone.length === 0) return;
         for (const address of gone) textures.delete(address);
@@ -812,10 +1018,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       // A ride left: its single pictures go when the menus' own have come, so the screen that is left keeps its pictures until the menus can be drawn. A turn at the menus: the same of the family left.
       if (stays) await letGo();
       // What the ride before held on the card is the library's to let go again, as it was (`Kit.card`).
-      for (const [picture, was] of onCard) if (!picture.destroyed) picture.source.autoGarbageCollect = was;
+      // But a picture whose bitmap is closed (`Kit.card` with `closes`) stays on the card while the kit holds it: nothing could lay it there again.
+      for (const [picture, was] of onCard) if (!picture.destroyed && !shut.has(picture)) picture.source.autoGarbageCollect = was;
       onCard.clear();
+      for (const picture of [...shut.keys()]) if (picture.destroyed) shut.delete(picture);
       // So is what a hand held there (`ITEMS_AT_THE_HAND`); a ride left takes with it what it was told and what it laid.
-      for (const held of shown.values()) if (!held.picture.destroyed) held.picture.source.autoGarbageCollect = held.was;
+      for (const held of shown.values()) if (!held.picture.destroyed && !shut.has(held.picture)) held.picture.source.autoGarbageCollect = held.was;
       const near = new Set(left ? [] : [...toCome, ...laidLast, ...shown.keys()]);
       shown.clear();
       if (left) { toCome = []; laidLast = new Set(); }
@@ -828,17 +1036,21 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
           const single = asked !== undefined && wanted.has(address);
           // What the ride can show, the rows of a ride and the single pictures of its list, stays on the card through it.
           if (rides.has(address) || (single && !atHand)) {
-            onCard.set(texture, texture.source.autoGarbageCollect);
+            // (Of a picture closed in a ride before, the library's word as it was before the kit first held it.)
+            onCard.set(texture, shut.get(texture) ?? texture.source.autoGarbageCollect);
             texture.source.autoGarbageCollect = false;
           // `ITEMS_AT_THE_HAND`: of the list's single pictures the telling holds there only what the ride left off
           // showing (a screen of over behind a pause was closed): what was told or laid last. The rest go at their hand.
           } else if (single && atHand && list !== null && list.has(address) && near.has(address)) keep(address);
           // The card's copy of what a going ride never draws (`CARD_FREED_AT_RIDE`): the picture stays the kit's.
-          else if (frees) texture.source.unload();
+          else if (frees && !shut.has(texture)) texture.source.unload();
         }
         sendAll();
       }
     });
+    // The telling carried out, or failed: a row asked for from now is counted again.
+    const done = (): void => { tellings -= 1; };
+    void last.then(done, done);
     return last;
   };
   const watch = (redraw: () => void): (() => void) => { watchers.add(redraw); return () => { watchers.delete(redraw); }; };
@@ -860,14 +1072,29 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
    * in that drawing too (a screen of the ride laid after the telling, in the page's same turn, that lacks a
    * picture: counted and served) and at every drawing after it (the Pause, a Level up, the Treasure show).
    * A ride LEFT is `leaving`, as it was.
+   * PICK J32 (the lead's g3p32 (2), "The cure over it, yours to choose", names no word turned from): a turn to
+   * a ride from ANY word (a menu, a ride that is over) is such a turn (`begun`); a ride left is not. To undo:
+   * `begun` from the menus' word alone.
    * PICK (the order names what must hold and leaves the cure to this file's owner): the pictures go where they
    * went, before the ride's own are waited for, so no picture of a menu is held beside a ride's any longer than
    * before (the lead's order of Dec 6, 2026, 5:32 AM MT: "no frame holds both"); the screen under the telling
    * is drawn without them exactly as it was drawn without its ROWS before this cure (`heldIn`), in the same
-   * drawing. NOT HELD by this rule: a screen of the ride that draws a picture the time BEFORE the telling had
-   * asked for and the list does not name asks for it at its next drawing, not in this one (it is counted then).
+   * drawing.
+   * A SCREEN OF THE RIDE THAT DRAWS A PICTURE THE TIME BEFORE THE TELLING HAD and the list does not name (row
+   * O3070; tests/ui/paint-ride-screen-keeps-picture.test.ts). This rule used to leave it out: the screen, laid
+   * in the page's own turn after the telling, was drawn with the picture, lost it at the telling, was not heard
+   * in that drawing and asked at its next one. Now the kit notes what it gives from the telling to the end of
+   * the telling's own turn (`given`): of what the telling would let go, a picture given in that time is one a
+   * screen laid after the telling draws, and it STAYS (`hold`, `letGo`): never gone, so the screen is never
+   * drawn without it, nothing is fetched back, and it is counted a late ask at the telling, once (the list
+   * lacks it; `Kit.late`). PICK (the row asks that the case be held and names no way): by the turn, since an
+   * asking carries no word of who asks; a screen that stood BEFORE the telling and is drawn again by it is the
+   * screen the ride is begun from, and is not heard, as above. NOT HELD: a screen of the ride laid in a LATER
+   * turn while the telling is not yet answered (the page lays none: src/app/game.ts waits for `world.holding`).
    */
   let quiet: ReadonlySet<string> | null = null;
+  // What the kit has given since the last telling, to the end of that telling's own turn; null after it.
+  let given: Set<string> | null = null;
   const ask = (address: string): void => {
     if (io === null || leaving || quiet?.has(address) === true || wanted.has(address)) return;
     // A row of a land that is not the one told is not fetched at a screen's asking (`LandTeller`).
@@ -876,12 +1103,13 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     wanted.set(address, load(io, address));
   };
   const asked = (): Promise<void> => Promise.all([...wanted.values()]).then(() => undefined);
-  const card = (send: (picture: Texture) => void): void => {
+  const card = (send: (picture: Texture) => void, leave = false): void => {
     toCard = send;
+    closes = leave;
     // A ride told before the page had its renderer is sent now.
     sendAll();
   };
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, card, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
+  return { register, texture: give, face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked, late: () => late, unheld: () => unheld, aside, card, again, take, rest, short, bring, toBring, whole: () => rested, lacks, tally, faced: () => faced, shows, beat, handed: () => ({ ...handedSo }) };
 }
 
 /**
@@ -906,7 +1134,9 @@ export function asksOf(kit: Kit, composed: Composed): string[] {
   const asked = new Set<string>();
   const hears: Kit = { register: kit.register, texture: (address) => { asked.add(address); return kit.texture(address); }, face: kit.face, stamp: kit.stamp, ready: kit.ready, faults: kit.faults };
   const painter = new ScreenPainter(hears);
-  try { painter.show(composed, null, null); } finally { painter.destroy(); }
+  // No picture shows this laying: what it asks for is not counted among the rows not held (`Kit.aside`).
+  kit.aside?.(true);
+  try { painter.show(composed, null, null); } finally { painter.destroy(); kit.aside?.(false); }
   return [...asked].sort();
 }
 
@@ -1399,8 +1629,8 @@ type Laid4 = { at: number; a: number; r: number; g: number; b: number };
 
 /** What the painter reads of the seat a word stands by (`ScreenPainter.seatUnder`): the seat, its plate, where it is laid, where the room after its rule ends, and how far the plate's face is clear in a word's rows. */
 /** The lines of a seated plate: each made once; how far they are moved together (`lead`), and of the line that is pushed that far its lean and the middle of its own room. */
-type Stack = { lead: number; lean: number; middle: number; clear: number; texts: Map<Item, Text> };
-type SeatUnder = { of: SeatOf; plate: Item; laid: Seated; to: number | null; clearTo: ((top: number, foot: number) => number) | null };
+type Stack = { lead: number; lean: number; letters: boolean; middle: number; from: number; clear: number; texts: Map<Item, Text> };
+type SeatUnder = { of: SeatOf; plate: Item; laid: Seated; to: number | null; clearTo: ((top: number, foot: number) => number) | null; faceTo: ((top: number, foot: number) => number) | null };
 const laidStops = (stops: Radial['stops']): Laid4[] => stops.map(({ at, paint }) => ({ at, a: paint.alpha, r: ((paint.color >> 16) & BYTE_TOP) * paint.alpha, g: ((paint.color >> 8) & BYTE_TOP) * paint.alpha, b: (paint.color & BYTE_TOP) * paint.alpha }));
 
 /**
@@ -1819,6 +2049,13 @@ export class ScreenPainter {
     if (fresh) spillOthers(IDLE_WORDS_BYTES);
   }
 
+  /** A word made and not drawn goes back to lie idle under its label: the next asked for like it is that one, and none is left behind. */
+  private rest(text: Text): void {
+    const list = this.pool.get(text.label) ?? [];
+    list.push(text);
+    this.pool.set(text.label, list);
+  }
+
   /** A word that lies idle under a label, taken out of where it lay: one of the screen before, else one made ahead; none where none lies. */
   protected idle(label: string): Text | undefined {
     return this.pool.get(label)?.pop() ?? this.aheadIdle.get(label)?.pop();
@@ -1859,6 +2096,7 @@ export class ScreenPainter {
     if (composed === null) return;
     const stood = this.shown;
     this.quiet = true;
+    this.kit.aside?.(true);
     try {
       this.key = AHEAD_KEY;
       this.show(composed, null, null);
@@ -1878,6 +2116,7 @@ export class ScreenPainter {
       this.shown = stood;
     } finally {
       this.quiet = false;
+      this.kit.aside?.(false);
     }
   }
 
@@ -2004,6 +2243,13 @@ export class ScreenPainter {
    * stands between, and so does an item that carries a `clip`, alone in its holder (`Cut`), and one that carries
    * a `turn`, alone in its (`turned`; K2 of O1280). The items that follow
    * one another with one window's `fade` are laid so in that window's holder (`Faded`), under its one mask.
+   * PICK of row O915 (the lead's ruling of 11:59 PM MT in the third screens' helper's record of Dec 4, 2026,
+   * 12:00 AM MT: not built now, "built then if a critic's comparison or a page check of the gate fails by a
+   * line's drift"): A CANVAS A LINE IS NOT BUILT. A word of many lines is made by this painter as one canvas
+   * (`layingOf`), so its later lines stand 1 to 3 px under the record's
+   * rows on a phone; the page's check of the words reads the painted pixels, the drift in them, and holds
+   * every judged word within its bound at Text 100 in the four windows, so the term is not met. To build it:
+   * each line of such a word a canvas of its own at its own row of the layout.
    */
   private lay(items: readonly Item[], depths: readonly Depth[] = []): void {
     // The guests this screen names a depth for, in the order of their places (`Depth.at`).
@@ -2087,6 +2333,7 @@ export class ScreenPainter {
       else for (const one of drawn) into.addChild(one);
     };
     this.stacks.clear();
+    this.talls.clear();
     for (let i = 0; i < items.length; i += 1) {
       const item = items[i]!;
       // A moved depth ends before the item after its last; one begins at its first, over a guest seated at it.
@@ -2143,6 +2390,7 @@ export class ScreenPainter {
       this.pool.set(text.label, list);
     }
     this.stacks.clear();
+    this.talls.clear();
   }
 
   /**
@@ -2501,7 +2749,7 @@ export class ScreenPainter {
     const drawn = lay(this.kit.register, plate.piece, on);
     const face = paintedClear(drawn, on, { kind: 'plate', left: 0, right: 0 });
     const faceAt = face !== null && face.kind === 'plate' ? face.faceAt : undefined;
-    const laid = seatIn(on, of, HAIR_PX);
+    const laid = seatIn(on, of, HAIR_PX, this.tallOf(plate, items));
     const whole = 'cut' in drawn ? paintedClear({ ...drawn, cut: { left: Number.POSITIVE_INFINITY, right: Number.POSITIVE_INFINITY } }, on, { kind: 'plate', left: 0, right: 0 }) : null;
     const shapeAt = whole !== null && whole.kind === 'plate' && whole.faceAt !== undefined ? whole.faceAt : faceAt;
     const first = Math.floor(on.y);
@@ -2523,7 +2771,46 @@ export class ScreenPainter {
       for (let row = Math.floor(top); row < foot; row += 1) if (rows[row - first] === true) end = Math.min(end, on.x + on.width - faceAt(row - on.y, row + 1 - on.y).right);
       return end;
     };
-    return { of, plate, laid, to: faceEnds(drawn, on)?.right ?? null, clearTo };
+    // `faceTo`: where the face itself ends in EVERY row from `top` to `foot`, its own shape (a cut corner) and what is painted on it alike.
+    const faceTo = faceAt === undefined ? null : (top: number, foot: number): number => {
+      let end = Number.POSITIVE_INFINITY;
+      for (let row = Math.max(first, Math.floor(top)); row < foot && row < on.y + on.height; row += 1) end = Math.min(end, on.x + on.width - faceAt(row - on.y, row + 1 - on.y).right);
+      return end;
+    };
+    return { of, plate, laid, to: faceEnds(drawn, on)?.right ?? null, clearTo, faceTo };
+  }
+
+  /** The height each seated plate of the drawing being laid is reckoned from, by the plate: read once. */
+  private readonly talls = new Map<Item, number>();
+
+  /**
+   * The height a plate's seat is reckoned from (src/ui/seat.ts `seatTall`; the keeper's row O3220): the plate's
+   * own, less what the lines beyond the first under its seated word add to it. The plate's words are those it is
+   * the plate of by the seat's own rule (the last thing drawn before a word that holds the word's middle); the
+   * seated word is the first of them that carries an icon of the seat's, the lines those that carry none.
+   */
+  private tallOf(plate: Exclude<Item, { kind: 'text' }>, items: readonly Item[]): number {
+    const had = this.talls.get(plate);
+    if (had !== undefined) return had;
+    const holds = (rect: Rect, inner: Rect): boolean => { const x = inner.x + inner.width / 2, y = inner.y + inner.height / 2; return x >= rect.x && x <= rect.x + rect.width && y >= rect.y && y <= rect.y + rect.height; };
+    const from = items.indexOf(plate);
+    let word: Rect | null = null;
+    const lines: Rect[] = [];
+    for (let i = from + 1; i < items.length; i += 1) {
+      const one = items[i]!;
+      if (one.kind !== 'text' || !holds(plate.rect, one.rect)) continue;
+      // Another thing drawn between the plate and the word that holds the word's middle is the word's plate, not this one.
+      let covered = false;
+      for (let k = i - 1; k > from && !covered; k -= 1) covered = items[k]!.kind !== 'text' && holds(items[k]!.rect, one.rect);
+      if (covered) continue;
+      if (one.icon === undefined) lines.push(one.rect);
+      else if (word === null && this.seatFor(one.icon)) word = one.rect;
+    }
+    // The lines a list's window leaves wholly out of sight are the plate's lines still (src/ui/compose.ts `hid`): the seat of a plate so cut is that of the plate whole in sight.
+    if (plate.kind === 'rect' && plate.hid !== undefined) for (const one of plate.hid) if (one.kind === 'text' && one.icon === undefined) lines.push(one.rect);
+    const tall = word === null ? plate.rect.height : seatTall(plate.rect, word, lines);
+    this.talls.set(plate, tall);
+    return tall;
   }
 
   /**
@@ -2548,6 +2835,9 @@ export class ScreenPainter {
   /** The lines of each seated plate of the drawing being laid, by the plate: each made once, how far they are moved together, and the lean of the line that is pushed that far. */
   private readonly stacks = new Map<Item, Stack>();
 
+  /** Where the room of a line ends that stands at its size in the room of its word, past its own box (`stackOn`, row O2902): by the line, told anew each time its plate's lines are made. */
+  private readonly pastOwn = new WeakMap<Item, number>();
+
   /**
    * The lines of a seated plate (the word the painter seats and the words with no icon on the same plate), each
    * fitted in the room after the rule, and their `lead`: the most any of them is pushed by the rule. They are
@@ -2559,26 +2849,125 @@ export class ScreenPainter {
     const had = this.stacks.get(on.plate);
     if (had !== undefined) return had;
     const from = on.laid.from;
-    const stack: Stack = { lead: 0, lean: 0, middle: 0, clear: Number.POSITIVE_INFINITY, texts: new Map<Item, Text>() };
+    const stack: Stack = { lead: 0, lean: 0, letters: false, middle: 0, from, clear: Number.POSITIVE_INFINITY, texts: new Map<Item, Text>() };
     const lines: (Item & { kind: 'text' })[] = [];
-    items.forEach((one, i) => {
-      if (one.kind !== 'text' || (one.icon !== undefined && !this.seatFor(one.icon)) || this.seatUnder(one, items, i)?.plate !== on.plate) return;
+    const take = (one: Item & { kind: 'text' }): void => {
       const text = this.word({ ...one, rect: { ...one.rect, x: from, width: Math.max(0, one.rect.x + one.rect.width - from) } }, true);
       stack.texts.set(one, text);
       lines.push(one);
       // THE LINES OF A PLATE STAND IN ONE ROOM (`roomAfter`): it ends at what is painted on the face in the rows of any of them.
       const rows = this.rowsAfter(one, text);
       stack.clear = Math.min(stack.clear, on.clearTo?.(rows.top, rows.foot) ?? Number.POSITIVE_INFINITY);
+    };
+    items.forEach((one, i) => {
+      if (one.kind !== 'text' || (one.icon !== undefined && !this.seatFor(one.icon)) || this.seatUnder(one, items, i)?.plate !== on.plate) return;
+      take(one);
     });
+    // THE LINES A LIST'S WINDOW LEAVES WHOLLY OUT OF SIGHT ARE THE PLATE'S LINES STILL (src/ui/compose.ts `hid`; row O3220): they end the room and lead as they do in
+    // sight, so the word does not leap as the window crosses the line under it. They are measured and never drawn.
+    // PICK J83 (row O2901's rule, a word stands a pixel higher for each pixel its list has moved, names no word out of sight): read here and in `seatUnder`, as
+    // src/ui/compose.ts `hid` carries them. To undo: read the lines in sight alone at both places.
+    const hid = on.plate.kind === 'rect' ? (on.plate.hid ?? []).filter((one): one is Item & { kind: 'text' } => one.kind === 'text' && one.icon === undefined) : [];
+    for (const one of hid) take(one);
+    this.wordRoom(on, stack, lines);
+    // PICK J108 (the third screens helper's, the join of the cards builder's 800de67b under the lead's ruling pr300 of Dec 13, 2026, which gives the join and names no
+    // order of the two): the loop of row O2902 stands AFTER `wordRoom` and after the lines out of sight are taken, so its room of the order is the room as the seated
+    // word's own rows end it (J79), and a line the list's window leaves out of sight is made as it is in sight (J83: the word does not leap). The loop's own lines are
+    // the cards builder's, word for word. To undo: set the loop before the lines out of sight are taken.
+    // THE LINE UNDER A SEATED WORD STANDS UNDER IT, AT ITS SIZE (row O2902: on the sideways phone at Text 150 the
+    // line of the land under LEVEL SELECT stood up to 8 px left of its word). A line with no picture, one line set
+    // in the middle, that the layout lays on the middle of its seated word, and that its OWN room after the rule
+    // made smaller, filled that room: its middle was its own room's, and its word stands in the middle of the room
+    // of the order (`roomAfter`). Where the room of the order holds such a line at its size it is drawn at its size
+    // in that room (`pastOwn`: `roomAfter` reads its end there), and so goes with its word by its ink (`after`);
+    // where it does not, it is laid as before.
+    // PICK (the lead's ruling pr296 of Dec 13, 2026, 5:44 AM MT, on his order of Dec 8, 2026, 12:16 AM MT, which
+    // says where the line's ink stands and not whether the line may leave its own box to stand so; no line of the
+    // plan says it): "a line under its word MAY END PAST ITS OWN BOX, on these bounds: (1) never past the room of
+    // the order: the inner rim of the plate's face, or where the face is clear of what is painted in the rows of
+    // the lines ..., the lesser of the two; no ink on a rivet, a stud or another piece of the button; (2) nothing
+    // drawn smaller than today, and the line never larger than the size its layout names for it at that Text size
+    // ...; (3) a line that does not fit that room at its size stays where it is today ...: no cure by size".
+    // TO UNDO: take this loop out (`pastOwn` then holds nothing, and `roomAfter` reads every line's own box's end);
+    // every line is fitted in its own room as before, and tests/ui/land-line-under-word.test.ts names the lines
+    // that stand off again.
+    // The rows of the line as it stands at its size are asked too (it is taller there than it was): where a thing
+    // is painted on the face in them before that room's end, the line is laid as before.
+    const to = on.to === null ? null : Math.min(on.to, stack.clear);
+    const seatedMiddles = lines.filter((one) => one.icon !== undefined).map((one) => one.rect.x + one.rect.width / 2);
     for (const one of lines) {
-      const text = stack.texts.get(one)!;
-      const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
-      const room = this.roomAfter(one, on, width, stack.clear, text);
-      const pushed = wordFrom(one.rect, from, width, one.align, room.to, room.lean) - wordFrom(one.rect, Number.NEGATIVE_INFINITY, width, one.align);
-      if (pushed > stack.lead) [stack.lead, stack.lean, stack.middle] = [pushed, room.lean, one.rect.x + one.rect.width / 2];
+      this.pastOwn.delete(one);
+      const own = one.rect.x + one.rect.width;
+      if (to === null || one.icon !== undefined || one.align !== 'center' || one.lines !== 1 || stack.texts.get(one)!.scale.x >= 1 || to <= own) continue;
+      if (!seatedMiddles.some((middle) => Math.abs(one.rect.x + one.rect.width / 2 - middle) <= HAIR_PX)) continue;
+      const laidIn = (width: number): Text => { this.rest(stack.texts.get(one)!); const made = this.word({ ...one, rect: { ...one.rect, x: from, width } }, true); stack.texts.set(one, made); return made; };
+      const made = laidIn(to - from);
+      const rows = this.rowsAfter(one, made);
+      if (made.scale.x < 1 || (on.clearTo?.(rows.top, rows.foot) ?? Number.POSITIVE_INFINITY) < to) laidIn(Math.max(0, own - from));
+      else this.pastOwn.set(one, to);
     }
+    // A LINE THE PLATE'S ROOM DOES NOT HOLD LEADS NO OTHER (row O3220): where the room ends before the face's end (a rivet, the word's own rows), the lines it holds are
+    // set in its middle and go together; one it does not hold fills its own room (a line made smaller by it) and would push them to the room's end. Where it holds none
+    // that the rule pushes, every line may lead, as before.
+    // PICKS J80, J81 (row O3220 names the fault and no rule of which line leads): a line the plate's room does not hold leads no other; a line with a word laid by
+    // letters goes by letters, as the word (`stack.letters`). To undo: `leads(false)` alone.
+    const leads = (heldOnly: boolean): void => {
+      for (const one of lines) {
+        const text = stack.texts.get(one)!;
+        const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
+        if (heldOnly && (on.to === null || stack.clear >= on.to || width > stack.clear - stack.from)) continue;
+        const room = this.roomAfter(one, on, width, stack, text);
+        const pushed = wordFrom(one.rect, stack.from, width, one.align, room.to, room.lean) - wordFrom(one.rect, Number.NEGATIVE_INFINITY, width, one.align);
+        if (pushed > stack.lead) [stack.lead, stack.lean, stack.letters, stack.middle] = [pushed, room.lean, room.letters, one.rect.x + one.rect.width / 2];
+      }
+    };
+    leads(true);
+    if (stack.lead === 0) leads(false);
+    for (const one of hid) { stack.texts.get(one)?.destroy(); stack.texts.delete(one); }
     this.stacks.set(on.plate, stack);
     return stack;
+  }
+
+  /**
+   * THE SEATED WORD'S OWN ROWS END THE ROOM OF ITS PLATE'S LINES (row O3220: a plate grown for a second line under
+   * its word; MEASURED on the second screens' helper's twins of 645d1f08, the sideways phone at Text 150). A
+   * plate's picture is laid by its height, so on the grown plate its ends stand further in, and the word stands
+   * in the upper rows, where the face narrows to a cut corner or bears the upper rivet:
+   * (a) where the word's ink, set in the middle of the room so far, would end past the face's end in the rows of
+   * its own capitals (`faceTo`: the plate's shape and what is painted on it alike), the room ends there, for
+   * every line of the plate (they go together): the second plate, the word 611.9 px wide, 5.5 px of its ink on
+   * the corner's rim, in a room of 625.9 to it;
+   * (b) where the room to that end does not hold the word at its size, THE GAP AFTER THE RULE YIELDS what lacks,
+   * no more than `GAP_YIELDS` of itself: the room begins that much nearer the rule and the word fills it, the
+   * socket and the rule stay where every other button of the column has them, nothing is made smaller and no
+   * ink lies on a rivet: the gold plate, 602.6 px to the rivet for the same word.
+   * Only the seated word is read: no line under a word of main's is moved by this. A word neither holds is laid
+   * as before (`roomAfter`).
+   * PICK J79 (row O3220 names the fault; UI5-1's RESUME paints one line under a word and no word in a corner's
+   * rows): (a) above, the seated word's own rows end the room of its plate's lines; (b) is J78, at
+   * src/ui/seat.ts `GAP_YIELDS`. To undo: leave this function at its first line.
+   */
+  private wordRoom(on: SeatUnder, stack: Stack, lines: readonly (Item & { kind: 'text' })[]): void {
+    const word = lines.find((one) => one.icon !== undefined);
+    if (word === undefined || on.to === null || on.faceTo === null || word.align !== 'center' || word.lines !== 1) return;
+    const from = on.laid.from;
+    const text = stack.texts.get(word)!;
+    const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
+    const own = word.rect.x + word.rect.width;
+    if (width > Math.min(own, on.to) - from) return;
+    const ink = wordInk(word.text, word.sizePx * text.scale.y, word.weight);
+    if (ink === null) return;
+    const rows = this.rowsAfter(word, text);
+    const mine = on.faceTo(rows.top, rows.foot);
+    // The room so far: to a rivet in the rows of any line where that holds the word, else to the end of the face.
+    const held = stack.clear < on.to && width <= stack.clear - from;
+    const room = Math.min(own, held ? stack.clear : on.to);
+    const lean = (ink.left - ink.right) / 2;
+    const inkEnd = Math.max(from, from + (room - from - width) / 2 - lean) + width - ink.right;
+    if (inkEnd <= mine) return;
+    const gap = from - (on.laid.rule.x + on.laid.rule.width);
+    if (width <= mine - from) stack.clear = mine;
+    else if (width <= mine - from + gap * GAP_YIELDS) [stack.clear, stack.from] = [mine, mine - width];
   }
 
   /**
@@ -2593,10 +2982,13 @@ export class ScreenPainter {
    * no face of, and a line `width` wide that the room between the rule and that rim does not hold at its size
    * ("where a word would not fit that room at its size: ... make nothing smaller").
    */
-  private roomAfter(item: Item & { kind: 'text' }, on: SeatUnder, width: number, clear: number, text: Text): { to: number; end: number; lean: number } {
-    const own = item.rect.x + item.rect.width;
-    const from = on.laid.from;
-    if (on.to === null || width > Math.min(own, on.to) - from) return { to: own, end: own, lean: 0 };
+  private roomAfter(item: Item & { kind: 'text' }, on: SeatUnder, width: number, stack: Stack, text: Text): { to: number; end: number; lean: number; letters: boolean } {
+    // Its own room's end; of a line under its word that stands at its size in the room of the order, that room's (`stackOn`, `pastOwn`: the lead's ruling pr296 of Dec 13, 2026, 5:44 AM MT).
+    const own = this.pastOwn.get(item) ?? item.rect.x + item.rect.width;
+    // Where the room begins: after the rule's gap, or nearer the rule by what the gap yields to the plate's word (`wordRoom`).
+    const from = stack.from;
+    const clear = stack.clear;
+    if (on.to === null || width > Math.min(own, on.to) - from) return { to: own, end: own, lean: 0, letters: true };
     const size = item.sizePx * text.scale.y;
     const ink = item.lines === 1 ? wordInk(item.text, size, item.weight) : null;
     const lean = ink === null ? 0 : (ink.left - ink.right) / 2;
@@ -2615,9 +3007,9 @@ export class ScreenPainter {
     // it (MEASURED on the built page of 7faa1b4a, iPad, Main Menu at Text 150: "LEVEL SELECT" 6.3 px left on the
     // gold plate, the line under it in a room that ends 8 px before the rivet).
     const end = Math.min(own, face);
-    if (item.align !== 'center') return { to: end, end, lean };
+    if (item.align !== 'center') return { to: end, end, lean, letters: false };
     const most = own + lean + (own + lean - from - width);
-    return { to: Math.min(face, Math.max(own, most)), end, lean };
+    return { to: Math.min(face, Math.max(own, most)), end, lean, letters: false };
   }
 
   /**
@@ -2655,13 +3047,16 @@ export class ScreenPainter {
     const text = stack.texts.get(item) ?? this.word({ ...item, rect: { ...item.rect, x: from, width: Math.max(0, item.rect.x + item.rect.width - from) } }, true);
     const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
     // The lines go together by their ink: a line is moved as far as the one pushed furthest, less what its own ink leans more than that one's.
-    const room = this.roomAfter(item, on, width, stack.clear, text);
+    const room = this.roomAfter(item, on, width, stack, text);
     // A line the layout lays on the middle of that one (within a hair: a line under its word, its box a part of a point aside) stands on it by its ink.
     const aside = item.rect.x + item.rect.width / 2 - stack.middle;
-    const lead = stack.lead > 0 ? stack.lead + stack.lean - room.lean - (item.align === 'center' && Math.abs(aside) <= HAIR_PX ? aside : 0) : 0;
+    // A line that goes with one laid by its letters (`letters`: the room after the rule does not hold that one at its size) goes by its letters too, as the layout lays the two.
+    const lead = stack.lead > 0 ? stack.lead + stack.lean - (stack.letters ? 0 : room.lean) - (item.align === 'center' && Math.abs(aside) <= HAIR_PX ? aside : 0) : 0;
     // No line ends past its own room (`end`), however far it goes with the others: the room it is set in the middle of may end after it (`to`).
-    const at = lineFrom(item.rect, from, width, item.align, lead, room.to, room.lean);
-    text.position.set(Math.round(Math.min(at, Math.max(from, room.end - width))), this.rowsAfter(item, text).y);
+    // Only the plate's word starts nearer the rule than its gap, where the gap yields to it (`wordRoom`): a line under it is set in the same room and starts no nearer than the gap.
+    const least = item.icon !== undefined ? stack.from : from;
+    const at = lineFrom(item.rect, stack.from, width, item.align, lead, room.to, room.lean);
+    text.position.set(Math.round(Math.max(least, Math.min(at, Math.max(least, room.end - width)))), this.rowsAfter(item, text).y);
     return text;
   }
 

@@ -240,7 +240,7 @@ const TODAY: Record<string, string> = {
 // (lay_measure.mjs, `byMiddle`). None of its four words hangs a tail, and by that reading every cell holds on the
 // pill as it ships (short since KIT 167, the page's lay unmoved). The plain test of (x) below names the day a word
 // with a tail stands on the pill. The red that said so: assets-src/ui-kit/red/, KIT 168 (1 failed of 48).
-const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'r', 'x', 'y'];
+const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'n', 'r', 'v', 'x', 'y'];
 
 describe('the page\'s own faults of lay, measured on the painted still (KIT 53)', { timeout: READS_MS }, () => {
   /** The rows' cells as they were measured, group by group, before the tests (a cell's two stills are gone by then);

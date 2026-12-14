@@ -1,10 +1,11 @@
 // Touch: the virtual stick (game-plan/BALANCE-feel.md, the touch stick; the settings touch_stick_*). A touch
 // that lands in the lower part of the window and on no control is the stick: floating, it is centred where
-// the finger landed and comes after a finger dragged far (the chase, below). Its lean, past the dead zone and
-// times the sensitivity, is the steering.
+// the finger landed and comes after a finger dragged far (the chase, below). Its lean past the dead zone is the
+// steering, by the one rule of a stick's tilt (./stick-tilt).
 import { proseNumber, settingNumber, settingWord } from '../../data/index';
 import { touchStickRadiusPt } from '../open';
-import { STEER_GRID } from '../../sim/contract/index';
+import { stickSteer } from './stick-tilt';
+import type { StickRamp } from './stick-tilt';
 
 const PCT = 100; // per cent: a unit
 
@@ -159,28 +160,30 @@ export class TouchStick {
   middle(): { x: number; y: number } | null { return this.origin === null ? null : { ...this.origin }; }
   /** Where the finger on the stick is, in the same px; null with none on it. For the drawn knob (src/app/stick-look.ts). */
   finger(): { x: number; y: number } | null { return this.origin === null ? null : { ...this.at }; }
-  /** The lean of a finger this far from the stick's middle: shares of a full lean, times the sensitivity. */
-  private lean(dx: number, dy: number): { x: number; y: number; len: number } {
-    const sensitivity = Number(this.read(SENSITIVITY));
-    const x = (dx / this.reachPx) * sensitivity;
-    const y = (dy / this.reachPx) * sensitivity;
-    return { x, y, len: Math.sqrt(x * x + y * y) };
-  }
   /**
    * A finger this far from where it landed is inside the stick's dead zone: the stick steers nothing there, and
    * a finger on a control of a list has not left its tap (src/app/inputs/tap.ts). One reading for both.
+   * The dead zone is the finger's share of the stick's radius, BEFORE the sensitivity (GAME-PLAN-settings.md
+   * l.47, "Inner neutral zone as share of touch stick radius"; BALANCE-feel.md l.272; the lead's ruling of
+   * Dec 11, 2026, 11:57 AM MT, clause (e), row O3153): the sensitivity moves the drag to the full tilt (l.273)
+   * and leaves the neutral place of the finger where the player set it.
    */
   rests(dx: number, dy: number): boolean {
-    return this.lean(dx, dy).len < Number(this.read(DEAD_ZONE));
+    return Math.hypot(dx, dy) / this.reachPx < Number(this.read(DEAD_ZONE));
   }
+  /**
+   * The places of the stick, shares of its radius (./stick-tilt): the dead zone the player's; the full tilt at
+   * `steer_full_tilt` of the radius over the sensitivity (BALANCE-feel.md l.261, l.273); the whole tilt at the
+   * radius over the sensitivity.
+   */
+  private ramp(): StickRamp {
+    const sensitivity = Number(this.read(SENSITIVITY)), fullTilt = settingNumber('steer_full_tilt');
+    return { dead: Number(this.read(DEAD_ZONE)), full: fullTilt / sensitivity, whole: 1 / sensitivity, fullTilt };
+  }
+  /** The steer of the finger on the stick, by the one rule of a stick's tilt (./stick-tilt). */
   steer(): { x: number; y: number } {
     if (this.origin === null) return { x: 0, y: 0 };
-    if (this.rests(this.at.x - this.origin.x, this.at.y - this.origin.y)) return { x: 0, y: 0 };
-    const lean = this.lean(this.at.x - this.origin.x, this.at.y - this.origin.y);
-    const len = lean.len;
-    let { x, y } = lean;
-    if (len > 1) { x /= len; y /= len; }
-    return { x: Math.round(x * STEER_GRID), y: Math.round(y * STEER_GRID) };
+    return stickSteer((this.at.x - this.origin.x) / this.reachPx, (this.at.y - this.origin.y) / this.reachPx, this.ramp());
   }
 }
 

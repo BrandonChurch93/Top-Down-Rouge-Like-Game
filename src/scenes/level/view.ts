@@ -235,6 +235,9 @@ export const dimFacts = { runs: 0, relaid: 0, stencilParts: 0, turns: 0 };
 const NO_ITEMS: readonly DrawItem[] = [];
 /** The one row of the knight's own store of boxes (LaidBoxes asks an id of a row; he is one): a name, no number of the game. */
 const RIDER_ROW = 0;
+/** How many numbers the view keeps of a box told for the knight's second picture (x, y, w, h), and a box's corners: counts, no number of the game. */
+const OVER_WORDS = 4;
+const OVER_CORNERS = 4;
 
 /**
  * The most shapes made for their numbers kept before the view lets some go; past it the shapes the last
@@ -678,6 +681,10 @@ export class LevelView implements LevelScene {
     this.root.addChild(this.warmth.box);
     // The frame of a diagnostic view stays the scene's last child, over all.
     this.root.addChild(this.frame);
+    // The knight's second picture (riderOver): the node is no child of the root; its box, and the shape it is cut to.
+    this.riderOver.addChild(this.overCut, this.overBox);
+    this.riderOver.mask = this.overCut;
+    this.riderOver.visible = false;
   }
 
   /**
@@ -968,6 +975,152 @@ export class LevelView implements LevelScene {
   }
 
   /**
+   * THE KNIGHT A SECOND TIME, OVER THE PAGE'S MARKS (src/contracts/level-scene.ts, `setRiderOver` and
+   * `riderOver`; the keeper's rows O2148 and O3808; game-plan/SCREENS-run.md l.993, of the boss's bar: "Never
+   * covers the knight"; the lead's sh3bs of Dec 13, 2026, 2:31 PM MT: "where a mark lies on the knights
+   * picture the knight is drawn whole over it, by his own outline", and his sh3bt of 2:38 PM MT, the yes
+   * to this door and this node in the place of the resting scene's builder).
+   * The node is the scene's own and in no layer of `root`: the page seats it over its marks. It holds one
+   * box, placed as the tick's picture's box is, and in it a second part for every part the tick's own
+   * picture laid for the knight's own items (kinds.ts, isKnight: not the ring of his safety), in the order
+   * laid: the same shape or the same frame at the same place, size, turn, tint and strength, flat where
+   * that one is. The node is cut to the boxes told (one shape of them, the node's mask). It is laid only
+   * in a picture where the box about his pictures (riderBox) touches a box told; in every other it is hidden
+   * and nothing is written. Nothing of the rules is read or moved: what it copies is what draw() laid.
+   * NOT FOLLOWED (named, as the yes asks): the picture before a cut under Reduce motion, which fades over
+   * the tick's picture (fade) and under this node; a knight laid by shapes alone (a stand-in's: riderBox
+   * says null), who is not drawn a second time.
+   */
+  readonly riderOver = new Container();
+  private readonly overBox = new Container();
+  private readonly overCut = new Graphics();
+  /** The boxes told, OVER_WORDS numbers a box, in the canvas's pixels. */
+  private readonly overBoxes: number[] = [];
+  /** The stretches of the tick's picture's parts laid for the knight's own items: the first and the one after the last, a pair an item. */
+  private readonly overRuns: number[] = [];
+  /** The second parts, pooled as a layer's are: a shape a place, and the picture after it where one was asked. */
+  private readonly overParts: Graphics[] = [];
+  private readonly overPics: (FlatPicture | undefined)[] = [];
+
+  setRiderOver(boxes: readonly WindowBox[] | null): void {
+    const kept = this.overBoxes;
+    const count = boxes ? boxes.length : 0;
+    let same = kept.length === count * OVER_WORDS;
+    for (let i = 0, at = 0; same && i < count; i++) {
+      const b = boxes![i]!;
+      same = kept[at++] === b.x && kept[at++] === b.y && kept[at++] === b.w && kept[at++] === b.h;
+    }
+    if (same) return;
+    kept.length = 0;
+    this.overCut.clear();
+    for (let i = 0; i < count; i++) {
+      const b = boxes![i]!;
+      kept.push(b.x, b.y, b.w, b.h);
+      this.overCut.rect(b.x, b.y, b.w, b.h);
+    }
+    if (count > 0) this.overCut.fill(WHITE);
+    else this.riderOver.visible = false;
+  }
+
+  /** Whether the box about the knight's pictures of the tick's picture, in L, touches a box told, in the canvas's pixels. */
+  private overTouches(laid: LaidBox): boolean {
+    const box = this.world.box;
+    const k = box.scale.x;
+    const c = Math.cos(box.rotation);
+    const s = Math.sin(box.rotation);
+    let x0 = Infinity;
+    let y0 = Infinity;
+    let x1 = -Infinity;
+    let y1 = -Infinity;
+    for (let i = 0; i < OVER_CORNERS; i++) {
+      const lx = ((i & 1) === 0 ? laid.x0 : laid.x1) - box.pivot.x;
+      const ly = ((i & 2) === 0 ? laid.y0 : laid.y1) - box.pivot.y;
+      const x = box.position.x + (lx * c - ly * s) * k;
+      const y = box.position.y + (lx * s + ly * c) * k;
+      if (x < x0) x0 = x;
+      if (x > x1) x1 = x;
+      if (y < y0) y0 = y;
+      if (y > y1) y1 = y;
+    }
+    const kept = this.overBoxes;
+    for (let at = 0; at < kept.length; at += OVER_WORDS) {
+      const bx = kept[at]!;
+      const by = kept[at + 1]!;
+      if (x1 > bx && x0 < bx + kept[at + 2]! && y1 > by && y0 < by + kept[at + 3]!) return true;
+    }
+    return false;
+  }
+
+  /** After the tick's picture is laid: the knight's parts of it a second time in the node, or the node hidden. */
+  private layRiderOver(): void {
+    const node = this.riderOver;
+    const runs = this.overRuns;
+    const laid = this.overBoxes.length > 0 && runs.length > 0 ? this.riderWorld.of(RIDER_ROW) : null;
+    if (!laid || !this.overTouches(laid)) {
+      if (node.visible) node.visible = false;
+      return;
+    }
+    const world = this.world;
+    const box = this.overBox;
+    box.position.copyFrom(world.box.position);
+    box.scale.copyFrom(world.box.scale);
+    box.pivot.copyFrom(world.box.pivot);
+    box.rotation = world.box.rotation;
+    let used = 0;
+    for (let r = 0; r < runs.length; r += 2) {
+      for (let i = runs[r]!; i < runs[r + 1]!; i++) {
+        const shape = world.parts[i];
+        const from = world.pics[i];
+        const pictured = from !== undefined && from.visible;
+        if (!pictured && !(shape && shape.visible)) continue;
+        let g = this.overParts[used];
+        if (!g) {
+          g = new Graphics(this.shapes.disc);
+          this.overParts.push(g);
+          box.addChild(g);
+        }
+        let pic = this.overPics[used];
+        used++;
+        if (pictured) {
+          if (!pic) {
+            pic = new FlatPicture(from.texture);
+            this.overPics[used - 1] = pic;
+            box.addChildAt(pic, box.getChildIndex(g) + 1);
+          } else if (pic.texture !== from.texture) {
+            pic.texture = from.texture;
+          }
+          g.visible = false;
+          pic.flat = from.flat;
+          pic.anchor.copyFrom(from.anchor);
+          pic.position.copyFrom(from.position);
+          pic.scale.copyFrom(from.scale);
+          pic.rotation = from.rotation;
+          pic.tint = from.tint;
+          pic.alpha = from.alpha;
+          pic.blendMode = from.blendMode;
+          pic.visible = true;
+        } else {
+          if (pic) pic.visible = false;
+          if (g.context !== shape!.context) g.context = shape!.context;
+          g.position.copyFrom(shape!.position);
+          g.scale.copyFrom(shape!.scale);
+          g.rotation = shape!.rotation;
+          g.tint = shape!.tint;
+          g.alpha = shape!.alpha;
+          g.blendMode = shape!.blendMode;
+          g.visible = true;
+        }
+      }
+    }
+    for (let i = used; i < this.overParts.length; i++) {
+      this.overParts[i]!.visible = false;
+      const pic = this.overPics[i];
+      if (pic) pic.visible = false;
+    }
+    node.visible = used > 0;
+  }
+
+  /**
    * The box on the ground, in L, about the pictures the last draw() laid for ONE item of the kind `enemy` or
    * `health`, the `i`-th of them counted from 0 in the order laid, in the tick's picture; null where `i` is
    * no place of one (past the last, under 0, no whole number). What `sink.coverBox` answers a painter at the
@@ -1100,6 +1253,7 @@ export class LevelView implements LevelScene {
     this.fade(state, alpha);
     const list = this.model.list(state, alpha);
     this.lay(this.world, list);
+    this.layRiderOver();
     this.litState = null;
     // What ownMarks answers from: this picture's list, who laid its marks, and the container as it was set.
     const box = this.world.box;
@@ -1211,6 +1365,7 @@ export class LevelView implements LevelScene {
     this.laid.reset();
     this.riderLaid = layer === this.ghost ? this.riderGhost : this.riderWorld;
     this.riderLaid.reset();
+    if (layer === this.world) this.overRuns.length = 0;
     this.cover = layer === this.ghost ? this.coverGhost : this.coverWorld;
     this.cover.reset();
     this.stood = layer === this.ghost ? this.stoodGhost : this.stoodWorld;
@@ -1274,7 +1429,10 @@ export class LevelView implements LevelScene {
       if (listed && !this.run) this.beginRun(layer, where);
       // A mark's line is laid less what the standing solids laid before it (stood-cut.ts).
       // In the view `light` every thing is its row's shape, in the light's tint.
+      // The knight's own item in the tick's picture: where its parts begin, for his second picture (riderOver).
+      const overFrom = this.riderLaying && layer === this.world && !this.run ? layer.used : -1;
       layItem(it, it.line === true && this.lineCut ? this.stood.lineSink(sink) : sink, this.onPainter, this.litFlat);
+      if (overFrom >= 0 && this.into === layer) this.overRuns.push(overFrom, layer.used);
       // A maker's item has laid: its kept box grows by the pictures of this picture, about the body's place.
       if (grown && this.bodyLaying && grown.has(it.id)) {
         const box = this.laid.of(it.id);
@@ -2288,6 +2446,9 @@ export class LevelView implements LevelScene {
     this.grown.clear();
     // And the marks of the last picture (own-marks.ts): no picture stands.
     this.own.reset();
+    // Nor the knight's second picture (riderOver); the boxes told stand, as the page's word.
+    this.overRuns.length = 0;
+    this.riderOver.visible = false;
   }
 
   /** How many parts the last picture laid, and how many the pool holds: for the measure of the dev page. */
@@ -2325,6 +2486,7 @@ export class LevelView implements LevelScene {
     this.smokeCap.drop();
     this.warmGround.drop();
     this.root.destroy({ children: true });
+    this.riderOver.destroy({ children: true });
     // The places' own textures (piece): windows on the packs' sheets, which are not this view's to destroy.
     for (const own of [this.world, this.ghost]) for (const layer of layersOf(own)) for (const cut of layer.cuts) if (cut) cut.destroy(false);
     for (const ctx of Object.values(this.shapes)) ctx.destroy();

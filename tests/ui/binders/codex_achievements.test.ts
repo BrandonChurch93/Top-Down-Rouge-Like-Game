@@ -5,8 +5,10 @@ import { describe, expect, it } from 'vitest';
 import { NO_VALUE, count, each, named, share } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { saveA, saveB } from '../../../src/ui/binders/fixtures/account';
-import { achievementIds, achievementsMoment, bind, chosenIn, isDone, rewardOf, rowsOf, screens, show, shownView, targetOf } from '../../../src/ui/binders/codex_achievements';
+import { achievementIds, achievementsMoment, bind, chosenIn, isDone, rewardOf, rowsOf, screens, show, shownView, targetOf, viewOf } from '../../../src/ui/binders/codex_achievements';
 import type { AchievementsView } from '../../../src/ui/binders/codex_achievements';
+import { emptyKept } from '../../../src/ui/binders/g2/account';
+import type { Kept } from '../../../src/ui/binders/g2/account';
 import { freshRunUi } from '../../../src/ui/flow';
 import { nameOf, words } from '../../../src/ui/words';
 import { WINDOWS, asCarried, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
@@ -209,6 +211,71 @@ describe('the binder of the Achievements', () => {
     expect(bound(SCREEN, file, null, freshRunUi(), true)).not.toBe(file);
     expect(JSON.stringify(file)).toBe(before);
     expect(bound(SCREEN, file, null, freshRunUi(), false)).toBe(file);
+  });
+});
+
+// The keeper's row O3257 (floor reader 3's find, his red tests/app/achievements-unmoved-task-reads-nought.test.ts):
+// on a player's own save every task not yet moved read the mark of no value, `– of 18`, where the plan reads 0
+// (game-plan/GAME-PLAN-exact-rules.md I3, "Achievements shows tasks and progress before the first achievement";
+// LEAD-RULINGS.md LR139, "Every count shown to the player reads `{done} of {count}`"; game-plan/SCREENS-menus.md,
+// "Rider of Every Beast is 0 of 9 in A"). A new save holds no figure of any task and the settlement writes a
+// figure only when it rose (src/app/deeds.ts `layDeeds`, which reads a missing one as 0). The one line held with
+// the app's builder (7:51 PM MT, Dec 11, 2026): the view of an account takes a missing record as 0, for every
+// task of the catalogue; `show` keeps the mark for a view that holds no figure (a page with no save).
+describe('the Achievements of a player\'s own account: a task that has not moved reads 0 of its target, never the mark of no value (O3257)', () => {
+  /** The count of a thing that has not happened. */
+  const NOUGHT = 0;
+  const account = (achievements: Record<string, number>): Kept => ({ ...emptyKept(), records: { ...emptyKept().records, achievements } });
+  /** The first task of the catalogue with room to move and not be done. */
+  const moved = achievementIds().find((id) => targetOf(id) - 1 > NOUGHT)!;
+  const tally = (id: string, done: number | string): string => words('menu.achievements.progress', { done: typeof done === 'number' ? count(done) : done, count: count(targetOf(id)) });
+  /** The rows of a file under a view whose tally is not the one named, by the task's name. */
+  const rowsNot = (elements: Parameters<typeof show>[0], line: (id: string) => string): string[] => rowsOf(elements).filter((r) => said(named([r.row], `${r.head} count`)!) !== line(r.id)).map((r) => r.head);
+
+  it('the view of an account with no record of any task, as a new save holds it, holds a nought for every task of the catalogue', () => {
+    expect(viewOf(account({})).done).toEqual(Object.fromEntries(achievementIds().map((id) => [id, NOUGHT])));
+    expect(viewOf(account({})).granted).toEqual([]);
+  });
+
+  it('the view of an account with one task moved holds that task\'s own figure and a nought for every other', () => {
+    const figure = targetOf(moved) - 1;
+    expect(viewOf(account({ [moved]: figure })).done).toEqual(Object.fromEntries(achievementIds().map((id) => [id, id === moved ? figure : NOUGHT])));
+  });
+
+  it('in every file each row of such an account reads 0 of its target, and its bar stands empty', () => {
+    const wrong: string[] = [];
+    for (const { moment, family, size, file } of files) {
+      const elements = laid(file, viewOf(account({})));
+      const off = rowsNot(elements, (id) => tally(id, NOUGHT));
+      if (off.length > 0) wrong.push(`${moment} ${family}${size}: ${off.join(', ')}`);
+      for (const r of rowsOf(elements)) expect(named([r.row], `${r.head} bar fill`)!.amount).toBe(share(NOUGHT, targetOf(r.id)));
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('in every file with the panel each task chosen of such an account reads 0 of its target there too', () => {
+    const panelled = files.filter((f) => chosenIn(f.file.elements) !== null && doneIn(f.file.elements).length === 0);
+    expect(panelled.length).toBeGreaterThan(0);
+    const wrong: string[] = [];
+    for (const { moment, family, size, file } of panelled) {
+      for (const chosen of achievementIds()) {
+        const elements = laid(file, { ...viewOf(account({})), chosen });
+        const goal = named(elements, 'chosen goal and count')!;
+        const want = words(named(file.elements, 'chosen goal and count')!.text_key!, { goal: words(`achievement.${chosen}.task`, { count: count(targetOf(chosen)) }), done: count(NOUGHT), count: count(targetOf(chosen)) });
+        if (said(goal) !== want) wrong.push(`${moment} ${family}${size} ${nameOf(chosen)}: ${said(goal)}`);
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('beside a task that moved, every other row reads 0 of its target and the moved one its own figure', () => {
+    const figure = targetOf(moved) - 1;
+    for (const { file } of files) expect(rowsNot(laid(file, viewOf(account({ [moved]: figure }))), (id) => tally(id, id === moved ? figure : NOUGHT))).toEqual([]);
+  });
+
+  it('GUARD: a view that holds no figure of a task (a page with no save) keeps the mark of no value in its row', () => {
+    const bare: AchievementsView = { wallet: viewOfA.wallet, done: {}, granted: [] };
+    for (const { file } of files) expect(rowsNot(laid(file, bare), (id) => tally(id, NO_VALUE))).toEqual([]);
   });
 });
 

@@ -18,10 +18,10 @@ import { freshRunUi, runScreen } from '../../src/ui/flow';
 import { BAR_KINDS, barKindOf, barMomentFile, barMomentsOf, bossBarFile, hudTopShare, stripBottomPx } from '../../src/ui/hud-top';
 import type { BarKind } from '../../src/ui/hud-top';
 import type { LayoutElement } from '../../src/ui/layouts';
-import { boxAt, chipPx, markName, PIP_KIND, pipMost, pipName, ROOM_NAME, ROW_KINDS, rowFootPx, rowTopPx } from '../../src/ui/status-row';
+import { boxAt, chipPx, markName, METER_LOOK, meterName, PIP_KIND, pipForm, pipMost, pipName, ROOM_NAME, ROW_KINDS, ROW_LOOK, rowFootPx, rowTopPx } from '../../src/ui/status-row';
 import { BAR, barStatuses, bindStatusRow, referenceLayout, stacksOf } from '../../src/ui/status-row-bar';
 import { layoutWindow, pinnedRect, textScales } from '../../src/ui/window-rule';
-import type { Pin, Rect, WindowLayout } from '../../src/ui/window-rule';
+import type { Family, Pin, Rect, WindowLayout } from '../../src/ui/window-rule';
 import { WINDOW_NAMES, windowOf } from '../app/helpers';
 import { TEXT_SIZES, layout, runState, stand, warn } from './binders/boss_helpers';
 
@@ -59,6 +59,18 @@ function bound(state: State, see: (elements: LayoutElement[], lay: WindowLayout,
     see(elements, lay, name);
   }
 }
+/**
+ * What a bound row shows of Chill's stacks (the lead's sh3bo of Dec 13, 2026, 9:31 AM MT: on the computer a meter
+ * of parts, in every touch family the rounds of today): the names of its rounds, and the fills of its meter's parts.
+ */
+const chillOf = (elements: LayoutElement[]): { rounds: string[]; parts: (string | undefined)[] } => ({
+  rounds: elements.filter((el) => el.shape === 'ellipse' && el.name.startsWith(markName(PIP_KIND))).map((el) => el.name),
+  parts: elements.filter((el) => el.name.startsWith(`${meterName(PIP_KIND)} `)).map((el) => el.fill),
+});
+/** What a row of a family owes for a count of stacks: by the family's form, so many rounds, or the most parts with so many lit. */
+const chillOwed = (family: Family, stacks: number): { rounds: string[]; parts: (string | undefined)[] } => (pipForm(family) === 'meter'
+  ? { rounds: [], parts: Array.from({ length: pipMost() }, (_, i) => (i < stacks ? ROW_LOOK.blue : METER_LOOK.unlit)) }
+  : { rounds: Array.from({ length: stacks }, (_, i) => [pipName(PIP_KIND, i + 1, false), pipName(PIP_KIND, i + 1, true)]).flat(), parts: [] });
 const ofRow = (elements: LayoutElement[]): LayoutElement[] => elements.filter((el) => el.name === ROOM_NAME || ROW_KINDS.some((kind) => el.name.startsWith(markName(kind))));
 const rectOf = (el: LayoutElement, lay: WindowLayout): Rect => {
   const [x, y, width, height] = el.box as [number, number, number, number];
@@ -180,27 +192,25 @@ describe('the row of status marks under the boss\'s bar, bound', () => {
     expect(barStatuses(state, reader).stacks).toEqual({ [PIP_KIND]: pipMost() });
   });
 
-  it('Chill carries as many pips as the stacks the reader tells, and one where no stack is told', () => {
+  it('Chill shows as many stacks as the reader tells, and one where no stack is told, in the form of the file\'s family', () => {
     const { state, body } = standing('bar');
     body.shown = [PIP_KIND];
     const file = layout('boss_bar', barMomentsOf('bar')[0]);
-    const pips = (reader?: typeof stacksOf): string[] => {
+    const pips = (reader?: typeof stacksOf): ReturnType<typeof chillOf> => {
       const elements = structuredClone(file.elements);
       bindStatusRow(elements, file, state, fightOfKind.bar.fight, referenceLayout(file.shape), reader);
-      return elements.filter((el) => el.shape === 'ellipse' && el.name.startsWith(markName(PIP_KIND))).map((el) => el.name);
+      return chillOf(elements);
     };
-    const names = (count: number): string[] => Array.from({ length: count }, (_, i) => [pipName(PIP_KIND, i + 1, false), pipName(PIP_KIND, i + 1, true)]).flat();
     expect(statusRow(body, state.clock.tick).chill).toBe(0);
-    expect(pips()).toEqual(names(1));
-    for (let stacks = 1; stacks <= pipMost(); stacks++) expect(pips(() => ({ [PIP_KIND]: stacks }))).toEqual(names(stacks));
+    expect(pips()).toEqual(chillOwed(file.shape, 1));
+    for (let stacks = 1; stacks <= pipMost(); stacks++) expect(pips(() => ({ [PIP_KIND]: stacks }))).toEqual(chillOwed(file.shape, stacks));
   });
 
   // THE STAND-IN IS GONE (the keeper's row O2020; the weapons builder's reader `statusRow` of src/sim/weapons/frame, on main since round T60): where no
   // reader is handed, the stacks are the ones that stand on the body by his reader. The Chill is laid by the frame's own hand, as a weapon lays it.
-  it('where no reader is handed the stacks of Chill are the weapons\' reader\'s: the bar bound by its own binder shows as many pips as stand on the body, in every window at every Text size', () => {
+  it('where no reader is handed the stacks of Chill are the weapons\' reader\'s: the bar bound by its own binder shows as many stacks as stand on the body, in the form of the window\'s family, in every window at every Text size', () => {
     const { state, body } = standing('bar');
     const fire = { state, ctx: new SimCtx(state, data, {} as Modules), now: state.clock.tick } as unknown as Fire;
-    const names = (count: number): string[] => Array.from({ length: count }, (_, i) => [pipName(PIP_KIND, i + 1, false), pipName(PIP_KIND, i + 1, true)]).flat();
     expect(pipMost()).toBeGreaterThan(1);
     for (let stacks = 1; stacks <= pipMost(); stacks++) {
       addChill(fire, body);
@@ -209,8 +219,8 @@ describe('the row of status marks under the boss\'s bar, bound', () => {
       expect(stacksOf(state, body.id)).toEqual({ [PIP_KIND]: stacks });
       expect(barStatuses(state).stacks).toEqual({ [PIP_KIND]: stacks });
       let seen = 0;
-      bound(state, (elements, _lay, name) => {
-        expect(elements.filter((el) => el.shape === 'ellipse' && el.name.startsWith(markName(PIP_KIND))).map((el) => el.name), `${name}, ${stacks} stacks`).toEqual(names(stacks));
+      bound(state, (elements, lay, name) => {
+        expect(chillOf(elements), `${name}, ${stacks} stacks`).toEqual(chillOwed(lay.family, stacks));
         seen += 1;
       });
       expect(seen).toBe(WINDOWS.length * TEXT_SIZES.length);

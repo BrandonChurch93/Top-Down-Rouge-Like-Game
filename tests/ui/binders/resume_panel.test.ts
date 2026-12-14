@@ -52,6 +52,35 @@ function runOf(w: number, r: number): SavedRun {
   };
 }
 const viewOf = (run: SavedRun): ResumeView => ({ ...shownView(), run });
+/**
+ * THE PLATE THE LISTS LAID ON A SAVED RUN'S LINE (row O3819 of the keeper's list; PICK J109 at `nameTile` of
+ * src/ui/binders/resume_panel.ts): the binder slides it across, clear of the line. `slid` is a file as
+ * carried with that one move, made here from the file's own boxes: the plate's near side at the far side of
+ * the lines it lay on, its pointer left where it stood over the tile; `by` is how far. A file whose plate
+ * lies on no line, or that holds no plate, comes back as carried, `by` nothing.
+ */
+function slid(carriedFile: LayoutElement[]): { elements: LayoutElement[]; by: number } {
+  const elements = structuredClone(carriedFile);
+  const at = new Map<LayoutElement, number[]>();
+  const walk = (list: LayoutElement[], x: number, y: number): void => {
+    for (const el of list) {
+      if (el.box === undefined) continue;
+      const [bx, by, w, h] = el.box as [number, number, number, number];
+      at.set(el, [x + bx, y + by, x + bx + w, y + by + h]);
+      walk(kids(el), x + bx, y + by);
+    }
+  };
+  walk(elements, 0, 0);
+  const tip = [...each(elements)].find((el) => el.name.startsWith('tile name, ') && kids(el).length > 0);
+  const plate = tip === undefined ? undefined : kids(tip).find((k) => k.name_id !== undefined);
+  if (tip === undefined || plate === undefined || tip.hidden === true) return { elements, by: 0 };
+  const [left, top, right, bottom] = at.get(plate)!;
+  const lain = [...at].filter(([el, [l, t, r, b]]) => /^saved run line \d+$/.test(el.name) && l! < right! && r! > left! && t! < bottom! && b! > top!);
+  const by = Math.max(left!, ...lain.map(([, [, , r]]) => r!)) - left!;
+  tip.box = tip.box!.map((v, i) => (i === 0 ? v + by : v));
+  for (const k of kids(tip)) if (k !== plate) k.box = k.box!.map((v, i) => (i === 0 ? v - by : v));
+  return { elements, by };
+}
 
 /** The panel as it must stand with `view` shown, against the file as carried. */
 function expectShown(elements: LayoutElement[], file: LayoutFile, view: ResumeView): void {
@@ -134,12 +163,12 @@ describe('the binder of the Resume Run panel', () => {
     expect(momentsOf(SCREEN).length * files.length).toBeGreaterThan(0);
   });
 
-  it('Save A shown over a file of Save A is the file as carried: every moment but the boss note\'s, every family and text size', () => {
+  it('Save A shown over a file of Save A is the file as carried, but for a name plate the lists laid on a saved run\'s line, which stands slid clear of it: every moment but the boss note\'s, every family and text size', () => {
     for (const { moment, file } of readable) {
       const elements = boundBy(bind, SCREEN, file);
       expectShown(elements, file, shownView());
       // The boss note's file is a layout fixture with a clock of its own (its `notes`); every other is Save A.
-      if (moment !== 'boss_note') expect(elements).toEqual(ruled(file.elements));
+      if (moment !== 'boss_note') expect(elements).toEqual(ruled(slid(file.elements).elements));
     }
   });
 
@@ -348,14 +377,20 @@ describe('the name plate of a tile (the sideways phone: game-plan/SCREENS-menus.
     expect(resumeMoment(atBoss, false, held)).toBe(resumeMoment({ ...atBoss, named: undefined }));
   });
 
-  it('lays the file\'s own plate where the lists laid it: the rule of the plate gives the composed box at each Text size', () => {
+  it('lays the file\'s own plate where the lists laid it, slid clear of the saved run\'s line it lay on there and no further: the rule of the plate gives the composed box at each Text size, moved across by that alone', () => {
     for (const { file } of tips) {
+      // Row O3819: the lists laid the plate of the file's own tile on the saved run's lines; `slid` is the file with the plate off them.
+      const want = slid(file.elements);
+      expect(want.by).toBeGreaterThanOrEqual(0);
       const elements = structuredClone(file.elements);
       show(elements, saved, file);
-      expect(elements).toEqual(file.elements);
+      expect(elements).toEqual(want.elements);
       const named = structuredClone(file.elements);
       show(named, { ...saved, named: tipOf(file.elements).plate.name_id! }, file);
-      expect(named).toEqual(file.elements);
+      expect(named).toEqual(want.elements);
+      // Laid a second time over its own work, the plate stands still.
+      show(named, { ...saved, named: tipOf(file.elements).plate.name_id! }, file);
+      expect(named).toEqual(want.elements);
     }
   });
 

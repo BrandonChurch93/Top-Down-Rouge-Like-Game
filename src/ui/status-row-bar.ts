@@ -9,7 +9,8 @@ import { bossStands, named } from './bind';
 import { barKindOf, bossBarFile, stripBottomPx } from './hud-top';
 import type { BarFight } from './hud-top';
 import type { LayoutElement, LayoutFile } from './layouts';
-import { chipPx, layRow, PIP_KIND, rowElements, ROW_KINDS } from './status-row';
+import { chipPx, layRow, PIP_KIND, pipForm, rowElements, ROW_KINDS, shapesOf } from './status-row';
+import { overSeat } from './status-row-over';
 import type { Stacks } from './status-row';
 import { layoutWindow, pinnedRect, referenceSize, referenceWindow } from './window-rule';
 import type { Family, Pin, WindowLayout } from './window-rule';
@@ -79,7 +80,9 @@ export function barStatuses(state: State, reader: StacksReader = stacksOf): { sh
  * and the marks the bar's bodies show. The row's top stands under the foot of the block of the fight's KIND of
  * bar (the deepest of the kind's moments, src/ui/hud-top.ts: the number the camera is told), so it stands in
  * one place through a fight whatever the moment; its left end is the left end of this file's bar. A file that
- * holds no bar, or a fight with no boss standing, gets nothing.
+ * holds no bar, or a fight with no boss standing, gets nothing. The pips are drawn in the form of the window's
+ * family (the one table of forms in src/ui/status-row.ts: the lead's sh3bo, addendum 062): THE LINE BELOW that
+ * calls `pipForm` is where the game's row takes its form, and no other file of src names it.
  */
 export function bindStatusRow(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, state: State, fight: BarFight | null, lay: WindowLayout = referenceLayout(file.shape as Family), reader: StacksReader = stacksOf): void {
   const bar = named(elements, BAR);
@@ -89,5 +92,9 @@ export function bindStatusRow(elements: LayoutElement[], file: Pick<LayoutFile, 
   const left = pinnedRect(lay, { x, y, width, height }, pin).x;
   const foot = stripBottomPx(bossBarFile(lay, Math.round(file.text_scale * PER_CENT), barKindOf(fight)), lay, ['row', 'boss']);
   const { shown, stacks } = barStatuses(state, reader);
-  elements.push(...rowElements(layRow(left, foot, chipPx(lay), shown, stacks), lay, pin));
+  const row = layRow(left, foot, chipPx(lay), shown, stacks, shapesOf(), pipForm(lay.family));
+  elements.push(...rowElements(row, lay, pin));
+  // THE KNIGHT OVER A MARK (rows O2148 and O3808; src/ui/status-row-over.ts): after the last mark of a row that
+  // shows one, the depth the page seats the scene's second picture of the knight at. It draws nothing.
+  if (row.marks.length > 0) elements.push(overSeat(row, lay, pin));
 }

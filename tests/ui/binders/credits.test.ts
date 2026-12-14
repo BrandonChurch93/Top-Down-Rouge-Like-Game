@@ -9,12 +9,14 @@ import { WELL, bind, creditsMoment, screens, show, shownView } from '../../../sr
 import { freshRunUi } from '../../../src/ui/flow';
 import { words } from '../../../src/ui/words';
 import { runState } from './boss_helpers';
-import { WINDOWS, boundBy, everyFile, fileOf, inWindow, keysOf, momentsOf, said, wordFaults } from './screens3_helpers';
+import { WINDOWS, boundBy, everyFile, fileOf, inWindow, keysOf, momentsOf, ownMomentOf, ownMoments, said, wordFaults } from './screens3_helpers';
 import * as reducer from '../../../src/ui/binders/credits';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
 
 const SCREEN = 'credits';
+/** The moment a moment of a device stands for (the data's builder's `<moment>_keys_not_approved`, `<moment>_pad_not_approved`); itself where it is no device's. */
+const own = ownMomentOf(SCREEN);
 const files = everyFile(SCREEN);
 const TO_MAP = 'menu.credits.to_map';
 
@@ -37,10 +39,10 @@ describe('the binder of the Credits', () => {
 
   it('each road has its moment, and every moment of the folder is a road\'s: WORLD MAP shows only in the finale', () => {
     const roads = [true, false].flatMap((finale) => [true, false].flatMap((paused) => [true, false].map((endingSeen) => ({ finale, paused, endingSeen }))));
-    expect([...new Set(roads.map(creditsMoment))].sort()).toEqual(momentsOf(SCREEN).sort());
+    expect([...new Set(roads.map(creditsMoment))].sort()).toEqual(ownMoments(SCREEN).sort());
     for (const road of roads) {
       const moment = creditsMoment(road);
-      for (const c of files.filter((f) => f.moment === moment)) {
+      for (const c of files.filter((f) => own(f.moment) === moment)) {
         expect(keysOf(c.file.elements).has(TO_MAP)).toBe(road.finale);
         // Over a paused run the ground is the run: its HUD is in the file. No other ground has one.
         expect(keysOf(c.file.elements).has('run.hud.clock')).toBe(!road.finale && road.paused);
@@ -69,10 +71,11 @@ describe('the binder of the Credits', () => {
     const state = runState();
     for (const window of WINDOWS) {
       for (const moment of momentsOf(SCREEN)) {
-        const made = inWindow(bind, SCREEN, moment, window, moment === 'from_settings_paused' ? state : null);
-        expect(made).not.toBeNull();
-        expect(made!.items.length).toBeGreaterThan(0);
-        expect(made!.controls.some((k) => k.id === TO_MAP)).toBe(moment === 'first_viewing');
+        const made = inWindow(bind, SCREEN, moment, window, own(moment) === 'from_settings_paused' ? state : null);
+        // A road's own moment is laid for every window; a moment of a device for the windows that take that device alone.
+        if (made === null) { expect(own(moment), `${moment} in ${window}`).not.toBe(moment); continue; }
+        expect(made.items.length).toBeGreaterThan(0);
+        expect(made.controls.some((k) => k.id === TO_MAP)).toBe(own(moment) === 'first_viewing');
       }
     }
   });
@@ -92,7 +95,7 @@ describe('the Credits\' reducer', () => {
   it('takes every control a composed moment leaves live: WORLD MAP in the finale, and Back alone (the road\'s) on a later viewing', () => {
     for (const moment of momentsOf(SCREEN)) {
       const ids = liveControls(bind, SCREEN, moment);
-      expect(ids, moment).toEqual(moment === creditsMoment({ finale: true, paused: false, endingSeen: false }) ? [reducer.TO_MAP] : []);
+      expect(ids, moment).toEqual(own(moment) === creditsMoment({ finale: true, paused: false, endingSeen: false }) ? [reducer.TO_MAP] : []);
       expect(pressFaults((id) => reducer.press(shownView(), id) !== null, ids, DEAD), moment).toEqual([]);
     }
   });
