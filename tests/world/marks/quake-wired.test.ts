@@ -73,6 +73,11 @@
 //   it and the wall; the Quake's band then reaches beyond the wall behind the stone. All the laws of the
 //   strip are asked on it, and one more on all four rides: no ivory line beyond the wall's face but for a
 //   hair, and on the fourth ride the band lies over such places (the cut is no empty word there).
+//   THE EDGES' LISTING AND THE BREADTH ARE HELD SINCE (O2627, its rest): on all four rides the mark's other
+//   listing, its edges (a boss's mark has no pale line: kit/addenda/029, rule 6), lays the ivory line where
+//   the ground's lays it and none beyond the wall's face; and on both listings the line is as wide as the
+//   mark's pale edge and no wider (numbers.ts, PICK 26). NOT held: the pale line of a holed mark of the
+//   enemies at the wall (paint.ts, lineOf), and the edges' line where a box stands near (edgesLess).
 // No number of the game is typed: the band is read off the rules' hazard, the ticks' sizes off numbers.ts.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
@@ -81,7 +86,7 @@ import { levels } from '../../../src/data/index';
 import type { Hazard, HazardShape, LevelId } from '../../../src/sim/contract/index';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { REDUCE_MOTION_BIT, SHOCK_TICKS, STRIP, chevronStep, paintNumbers } from '../../../src/world/marks/numbers';
-import { hazard } from '../../../src/world/marks/paint';
+import { hazard, widths } from '../../../src/world/marks/paint';
 import { packState } from '../../../src/world/marks/dev/pack-state';
 import { standingStone } from '../../../src/sim/boss/breaker-la7';
 import { bossBody, bossFixture, hazard as hazardOf, inside, own, rideTo, tick, warn } from '../../sim/boss/helpers';
@@ -94,6 +99,8 @@ vi.setConfig({ testTimeout: RIDE_LIMIT_MS });
 const POINT_L = 1 / 96;
 const EPS = 1e-9;
 const HAIR = 0.01;
+/** The test's own: how near the face of the ring's wall a place is called beside the wall (L). */
+const BESIDE = 0.25;
 /** The test's own: the most ticks it waits for a thing of the fight (a limit of the test, no number of the game). */
 const WAIT_LIMIT = 100_000;
 /** The parts of a picture between two ticks the list is asked at. */
@@ -753,6 +760,42 @@ describe.each(HOLE_RIDES)('MARKS 210: the strip behind the Boggart\'s stone, the
     }
     expect(lined, 'places where the ground\'s listing lays the line').toBeGreaterThan(0);
     if (ask.wall === true) expect(beyond, 'places of a side beyond the wall\'s face, on the edges').toBeGreaterThan(0);
+  });
+
+  it('the ivory line is as wide as the mark\'s pale edge and no wider, on the ground\'s listing and on the edges\', beside the ring\'s wall too', () => {
+    // The line's width is the mark's own pale edge (numbers.ts, PICK 26; LA7 l.53: "a thin ivory line").
+    const LINE = widths(n, POINT_L, true, 0).pale;
+    let asked = 0;
+    let beside = 0;
+    for (const s of sheltered()) {
+      const at = `${s.step} ${s.k}`;
+      const h = holeOf(s);
+      const listings: [string, Part[]][] = [['ground', laid(s.items[0]![0]!)]];
+      for (const it of s.every) if (it.edges === true) listings.push(['edges', laid(it, true)]);
+      for (const [what, parts] of listings) {
+        const ivory = reader(parts.filter((p) => p.colour === STRIP.line));
+        for (const side of [-1, 1]) {
+          for (let i = 0; i <= ALONG * 4; i++) {
+            const u = (h.size2 - HAIR) * ((2 * i) / (ALONG * 4) - 1);
+            // Half a hair inside the side, where the laws above read the line.
+            const p = inHole(h, u, side * (h.size - HAIR / 2));
+            if (ivory(p.x, p.y) === 0) continue;
+            // Half a hair deeper in the hole than the line is wide: nothing.
+            const past = inHole(h, u, side * (h.size - LINE - HAIR / 2));
+            expect(ivory(past.x, past.y), `${at}: the ${what}'s ivory line is wider than the mark's pale edge, ${u.toFixed(3)} L along`).toBe(0);
+            // Half a hair short of its breadth: the line, where that place lies inside the wall's face by a hair.
+            const deep = inHole(h, u, side * (h.size - LINE + HAIR / 2));
+            const off = s.ring.r - Math.hypot(deep.x - s.ring.x, deep.y - s.ring.y);
+            if (off < HAIR) continue;
+            asked++;
+            if (off < BESIDE) beside++;
+            expect(ivory(deep.x, deep.y), `${at}: the ${what}'s ivory line is thinner than the mark's pale edge, ${u.toFixed(3)} L along`).toBeGreaterThan(0);
+          }
+        }
+      }
+    }
+    expect(asked, 'places where the line\'s breadth is asked').toBeGreaterThan(0);
+    if (ask.wall === true) expect(beside, 'of them, places beside the wall').toBeGreaterThan(0);
   });
 });
 
