@@ -27,6 +27,8 @@ const KIND = 'capsule';
 const R = fusionRow(ID);
 /** The Hunt's arrows are the Longbow's (BALANCE-weapons.md l.1121): their range is its. */
 const RANGE = settingNumber('w_longbow_range_L');
+/** Row O3726: the Hunt's own pierce count; with it at 1 or more each arrow's hit says `pierces`, a falcon's dive none (the_wild_hunt.ts, `fly`). */
+const PIERCE = settingNumber('f_wildhunt_pierce');
 const open = (fx: WallFixture): number => (fx.slot.own['arrows'] as unknown[]).length;
 
 for (const w of walledLevels()) {
@@ -85,6 +87,9 @@ for (const w of walledLevels()) {
       expect(RANGE).toBeGreaterThan(ride.off);
       expect(ride.shots).toBeGreaterThan(1);
       expect(ride.hits).toBeGreaterThan(0);
+      // Row O3726: the count above takes the falcons' dives too. Only the hits that pierce are the arrows' own.
+      expect(PIERCE).toBeGreaterThan(0);
+      expect(ride.pierced).toBeGreaterThan(0);
       expect(ride.onFace).toBeGreaterThan(0);
       expect(ride.past).toBe(0);
     });

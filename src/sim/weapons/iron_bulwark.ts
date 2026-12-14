@@ -83,7 +83,7 @@ function tick(f: Fire): void {
       const result = hit(f, e, damage, { from: at, area: true });
       push(f, e, at, reach);
       // PICK (BALANCE-weapons.md l.575, "Evolved Bleed: 1 stack per wave hit"): the row names no Bleed time
-      // of its own, so the stack lasts the base status_bleed_s (the check counts 3.0 s, check_weapons.py l.262).
+      // of its own, so the stack lasts the base status_bleed_s (the check counts 3.0 s, check_weapons.py l.262). To undo: the time handed to this `addBleed`.
       if (bleeds) addBleed(f, e, result.basis, num('status_bleed_s'));
     }
   }
@@ -103,9 +103,9 @@ function fireOf(state: State, ctx: Ctx, slot: Slot): Fire {
  * out at once and the pulse clock restarts. False when the Bulwark is not carried, no charge is ready, or
  * another charge blocked inside w_bulwark_block_gap_s.
  * PICK (BALANCE-weapons.md l.572, l.573): with two charges each spent charge recharges on its own clock, as
- * the check counts it (check_weapons.py l.259: pulse x charges / (2 x recharge)).
+ * the check counts it (check_weapons.py l.259: pulse x charges / (2 x recharge)). To undo: one clock for both charges in `bulwarkBlock`.
  * PICK (BALANCE-weapons.md l.586, "Attack speed shortens pulse and recharge"): the recharge is scaled as a
- * period is (BALANCE-build.md l.35).
+ * period is (BALANCE-build.md l.35). To undo: the recharge read without the attack rate.
  */
 export function bulwarkBlock(state: State, ctx: Ctx): boolean {
   const slot = state.build.weapons.find((s) => s.item === ID);

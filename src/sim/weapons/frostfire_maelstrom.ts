@@ -20,13 +20,13 @@ function tick(f: Fire): void {
   const delay = row(f, 'fire_delay_s');
   // PICK (BALANCE-weapons.md l.1033, "rings' last radius, grown in 0.6 s", and l.1115 give the growing time in
   // words alone; l.1239, "Frostfire Maelstrom as Pyre Nova"): the time a ring grows is the Pyre's own hit
-  // span, w_pyre_hit_s, and the ring's start radius and band are the Pyre's.
+  // span, w_pyre_hit_s, and the ring's start radius and band are the Pyre's. To undo: the name read into `grow`.
   const grow = num('w_pyre_hit_s');
   // The attack ends as the fire ring has grown; a period shorter than that scales both (weapon_anim_scale_rule).
   const scale = animScale(periodS(f, cooldown), delay + grow);
   const rings = ownList<Ring>(f.own, 'rings');
   // PICK (BALANCE-weapons.md l.1032, "cooldown, start of ice ring to the next", names no wind-up): the ice
-  // ring starts to grow on the tick the cooldown starts; the Pyre's wind-up is not kept.
+  // ring starts to grow on the tick the cooldown starts; the Pyre's wind-up is not kept. To undo: the `at` of the two rings pushed below.
   // The tick the next attack falls on, as the cooldown holds it before this tick's turn (frame.ts, cycle).
   const due = ownNumber(f.own, 'nextAt', f.now);
   const starts = cycle(f, cooldown);
@@ -44,7 +44,7 @@ function tick(f: Fire): void {
     // tell lies for the Pyre's own wind-up, w_pyre_windup_s scaled as the attack, BEFORE the cooldown ends,
     // and never from sooner than the tick after the attack before it began. So the first attack of a carry
     // has none. ONE tell an attack: the fire ring crosses the ground the ice ring is then on, and the ice
-    // ring shows it. The circle is the Pyre's tell (pyre_nova.ts). The lead's working values of 6:16 PM MT.
+    // ring shows it. The circle is the Pyre's tell (pyre_nova.ts). The lead's working values of 6:16 PM MT. To undo: this one `show` and its `from`.
     const from = Math.max(due - f.ctx.ticks(num('w_pyre_windup_s') * scale), ownNumber(f.own, 'startAt', f.now) + 1);
     if (f.now >= from && f.now < due) show(f, `tell@${due}`, { kind: 'circle', x: at.x, y: at.y, r: last }, { from, until: due - 1, phase: 'tell' });
   }
@@ -72,14 +72,14 @@ function tick(f: Fire): void {
         continue;
       }
       // "a foe still Frozen when it is hit shatters: that hit deals 1.5 x damage" (l.1115).
-      // PICK (l.1115 names no end of the Freeze at a shatter): the shatter does not thaw the foe.
+      // PICK (BALANCE-weapons.md l.1115 names no end of the Freeze at a shatter): the shatter does not thaw the foe. To undo: end the foe's Freeze here, after the hit.
       const mult = frozen(f, e) ? shatter : 1;
       // The beat `shatter` (game-plan/SOUND.md l.349, "The fire ring hits a foe that is still Frozen").
       if (frozen(f, e)) beat(f, 'shatter', e.pos);
       const result = hit(f, e, damage, { local: mult, from: at, area: true });
       push(f, e, at, reach);
-      // PICK (l.1115, "that hit deals 1.5 x damage"; check_weapons.py l.490 burns on the ring's damage): the
-      // Burn's basis is the fire ring's hit without the shatter.
+      // PICK (BALANCE-weapons.md l.1115, "that hit deals 1.5 x damage"; check_weapons.py l.490 burns on the ring's damage): the
+      // Burn's basis is the fire ring's hit without the shatter. To undo: `result.basis` whole, without the division.
       addBurn(f, e, result.basis / mult);
     }
   }

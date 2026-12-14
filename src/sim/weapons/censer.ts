@@ -51,7 +51,7 @@ function tick(f: Fire): void {
   const inside = foes(f.state).filter((b) => inCircle(b, at.x, at.y, radius)).sort((a, b) => a.id - b.id);
   // PICK (game-plan/SOUND.md l.322, "once for the whole circle when it burns, however many foes are inside;
   // no play for each foe and none for each tick of damage"): the beat `burn` is sent once on a tick of the
-  // circle that burns one foe or more, and on no tick that burns none.
+  // circle that burns one foe or more, and on no tick that burns none. To undo: the test before this `beat`.
   if (inside.length > 0) beat(f, 'burn', at);
   // Stable id order (BALANCE-build.md l.200: deaths are processed in stable id order).
   for (const e of inside) {
