@@ -496,7 +496,7 @@ export const RAISED = { look: 'barrier', foot: 'foot', passing: 'passing', shatt
  * sinking's last three"). The pictures and every word below are the knights' painter's part's
  * (assets-src/body-la1-castellan-vane-pikes/, RECIPE.md "For whoever lays it", part.json, keys/index.json; its
  * mail of Dec 5, 2026, 8:58 AM MT), copied here and held to that part by a test (tests/world/floors/
- * raised.test.ts) wherever the part stands on the tree; none is a number of the plan:
+ * raised.test.ts), which asks that the part stands on the tree (row O3988); none is a number of the plan:
  *  - `part`, `rise`, `stand`, `band`: the part and its frames: the three keys of the rise (the sinking is the
  *    same keys last to first), the clump that stands, the three flat pieces of the band (clump n takes
  *    band (n mod 3) + 1).
