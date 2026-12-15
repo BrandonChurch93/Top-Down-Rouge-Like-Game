@@ -84,7 +84,10 @@ describe('the wing sweep listed to the step the knight\'s wing begins to close',
     const one = { ...base, state: 'live', stateSince: SWEPT, until: SWEPT, t: 1 } as unknown as WorldItem;
     const kept = { ...one, endAt: SWEPT, keptUntil: SWEPT + LIFE } as unknown as WorldItem;
     for (const c of paint(one, SWEPT)) { expect(c.t).toBe(0); expect(c.paint).toBe(1); }
-    for (const c of paint(kept, SWEPT + LIFE)) { expect(c.t).toBe(1); expect(c.paint).toBe(1); expect(c.light).toBe(1); }
+    // the kept box on its last listed tick lays its two crescents (src/contracts/world.ts l.635 to l.639: the last tick the scene lists it, its kept time spent whole): counted, so that the loop under it asks of something (row O4126)
+    const last = paint(kept, SWEPT + LIFE);
+    expect(last).toHaveLength(2);
+    for (const c of last) { expect(c.t).toBe(1); expect(c.paint).toBe(1); expect(c.light).toBe(1); }
     expect(paint(kept, SWEPT + LIFE + 1)).toEqual([]);
     expect(paint(one, SWEPT + LIFE)).toEqual([]);
   });
