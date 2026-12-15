@@ -138,5 +138,14 @@ describe(`the land's picture on the Resume card (the look sample's line ${LINE})
   it('title.102, the cure held (the keeper\'s rows O2620 and O1598): the painter is told a picture for the land on the Resume card of Main, in every file that holds it', () => {
     expect(CARDS.length).toBeGreaterThan(NONE);
     expect(CARDS.filter((c) => !laidFor(c.file, CARD_PICTURE).some((item) => artOf(item) !== undefined)).map((c) => c.name)).toEqual([]);
+    // WHICH picture, and not only that one is told (row O3956): in each file the one address told for the card's
+    // picture is the file of the pack's row named by the land's code, as the page asks it: its path under the site's
+    // own folder. The line above is green with any address; this one is not.
+    const pack = JSON.parse(readFileSync(here(`${PICTURES_AT}pack.json`), 'utf8')) as { sheets: { file: string; name: string }[] };
+    const row = pack.sheets.find((sheet) => sheet.name === `${NAMED}${LAND}`);
+    expect(row, `a row named ${NAMED}${LAND}`).toBeDefined();
+    const asked = PICTURES_AT.slice(PICTURES_AT.indexOf('/') + 1) + row!.file;
+    const told = CARDS.map((c) => ({ file: c.name, told: laidFor(c.file, CARD_PICTURE).map(artOf).filter((address) => address !== undefined) }));
+    expect(told.filter((c) => JSON.stringify(c.told) !== JSON.stringify([asked]))).toEqual([]);
   }, WALK_MS);
 });
