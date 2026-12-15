@@ -468,8 +468,12 @@ describe('Fae Glamour: the copy', () => {
     expect(c).toEqual(c0);
     bed.state.rider.pos = { ...c };
     bed.state.rider.prev = { ...c };
+    const first = bed.state.nextId.hazard;
     bed.step(1);
     expect(copies(bed, e)).toHaveLength(0);
+    // None was laid and taken away within the tick either: a copy laid on him would be ended by the body's own
+    // card on this tick and swept at its end, and the line above would see none. Every hazard the tick made stands.
+    expect(bed.state.hazards.filter((h) => h.id >= first)).toHaveLength(bed.state.nextId.hazard - first);
   });
 
   it('is not laid where a solid stands between the body and the point, and is laid once the solid is gone (l.594)', () => {
